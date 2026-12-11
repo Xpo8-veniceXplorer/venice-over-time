@@ -82,6 +82,16 @@
         "en": "Martinelli (2003) published radiocarbon dates on structural timbers from cores beneath the basilica. The updated model places these, later remeasurements and a newly dated pole in one phase after a start date of 828 that it assumes from tradition, and finds them consistent with timbers older than the 11th-century basilica. It assigns none of them to the first church, and their radiocarbon ages range from 1176 to 905 BP. The date of each first-church reading therefore stays C, inferred from the will and the traditional chronology.",
         "it": "Martinelli (2003) ha pubblicato datazioni al radiocarbonio di legni strutturali provenienti dai carotaggi sotto la basilica. Il modello aggiornato colloca queste date, le successive rimisurazioni e un palo datato di recente in un’unica fase posteriore a un inizio nell’828, che assume dalla tradizione, e le ritiene compatibili con legni anteriori alla basilica dell’XI secolo. Non ne attribuisce nessuna alla prima chiesa e le età radiocarboniche vanno da 1176 a 905 BP. La data di ciascuna lettura della prima chiesa resta perciò C, dedotta dal testamento e dalla cronologia tradizionale."
       }
+    },
+    "john-deacon-976": {
+      "title": "John the Deacon, Istoria Veneticorum, ed. Monticolo (1890), p. 139: the fire of 976 and the atrium of San Marco",
+      "url": "https://archive.org/details/cronachevenezian00mont/page/139/mode/1up",
+      "rights": "Internet Archive scan of the 1890 edition. Historical facts cited."
+    },
+    "john-deacon-1001": {
+      "title": "John the Deacon, Istoria Veneticorum, ed. Monticolo (1890): Pietro I Orseolo’s repairs, Pietro II Orseolo’s palace works and Otto III in the eastern tower (1001)",
+      "url": "https://archive.org/details/cronachevenezian00mont",
+      "rights": "Internet Archive scan of the 1890 edition. Historical facts cited."
     }
   },
   "features": [
@@ -109,7 +119,8 @@
       "properties": {
         "id": "ducal-castrum",
         "eras": [
-          "c840"
+          "c840",
+          "c1000"
         ],
         "kind": "building",
         "height": 7,
@@ -173,7 +184,8 @@
       "properties": {
         "id": "ducal-castrum-towers",
         "eras": [
-          "c840"
+          "c840",
+          "c1000"
         ],
         "kind": "building",
         "height": 13,
@@ -217,7 +229,8 @@
       "properties": {
         "id": "ducal-castrum-hall",
         "eras": [
-          "c840"
+          "c840",
+          "c1000"
         ],
         "kind": "building",
         "height": 9,
@@ -395,7 +408,8 @@
       "properties": {
         "id": "ducal-first-dorigo",
         "eras": [
-          "c840"
+          "c840",
+          "c1000"
         ],
         "kind": "building",
         "height": 7,
@@ -443,7 +457,8 @@
       "properties": {
         "id": "ducal-first-dorigo-atrium",
         "eras": [
-          "c840"
+          "c840",
+          "c1000"
         ],
         "kind": "building",
         "height": 4,
@@ -1076,5 +1091,109 @@
         "site": "ducal-centre"
       }
     }
-  ]
+  ],
+  "c1000SiteEvidence": {
+    "ducal-castrum": {
+      "kind": "surface",
+      "height": 0,
+      "surfaceColour": "rgba(129, 122, 108, 0.55)",
+      "note": {
+        "en": "The castle of the doges at c. 1000. In 976 the rebels could not force it; they fired the houses opposite, and the fire took the palace. Pietro I Orseolo repaired it, and in 1001 Otto III lodged within its walls (John the Deacon; date B). The footprint is the enclosure of c. 840 (C). No source gives its height, and after 900 the detailed site takes no grade D, so it is drawn as a plan on the ground without height or roof.",
+        "it": "Il castello dei dogi intorno al 1000. Nel 976 i ribelli non riuscirono a forzarlo; appiccarono il fuoco alle case di fronte, e l’incendio raggiunse il palazzo. Pietro I Orseolo lo restaurò, e nel 1001 Ottone III alloggiò entro le sue mura (Giovanni Diacono; data B). L’impronta è la cinta dell’840 circa (C). Nessuna fonte ne dà l’altezza, e dopo il 900 il sito di dettaglio non ammette il grado D, perciò è disegnato come pianta sul terreno senza altezza né copertura."
+      },
+      "grades": {
+        "height": "N",
+        "roof": "N",
+        "date": "B"
+      },
+      "sourceIds": [
+        "lorenzoni",
+        "palazzo-muve",
+        "john-deacon-976",
+        "john-deacon-1001"
+      ]
+    },
+    "ducal-castrum-towers": {
+      "kind": "surface",
+      "height": 0,
+      "surfaceColour": "rgba(129, 122, 108, 0.55)",
+      "note": {
+        "en": "The towers of the castle at c. 1000. John the Deacon names only the eastern tower, where Otto III lodged in 1001 (B for that tower, the easternmost of the three drawn). The towers at the Molo and at the treasury corner follow Lorenzoni’s tentative identification, and Dorigo reads the west side towards the brolo as a blind wall with towers, so the record, which draws all three, is dated C. The footprints are the towers of c. 840 (C). No source gives their height, and after 900 the detailed site takes no grade D, so they are drawn as plans on the ground without height or roof.",
+        "it": "Le torri del castello intorno al 1000. Giovanni Diacono nomina solo la torre orientale, dove Ottone III alloggiò nel 1001 (B per quella torre, la più orientale delle tre disegnate). Le torri del Molo e dell’angolo del tesoro seguono l’identificazione proposta con cautela da Lorenzoni, e Dorigo legge il lato occidentale verso il brolo come un muro cieco con torri; perciò la scheda, che le disegna tutte e tre, ha data C. Le impronte sono le torri dell’840 circa (C). Nessuna fonte ne dà l’altezza, e dopo il 900 il sito di dettaglio non ammette il grado D, perciò sono disegnate come piante sul terreno senza altezza né copertura."
+      },
+      "grades": {
+        "height": "N",
+        "roof": "N",
+        "date": "C"
+      },
+      "sourceIds": [
+        "lorenzoni",
+        "palazzo-muve",
+        "john-deacon-976",
+        "john-deacon-1001"
+      ]
+    },
+    "ducal-castrum-hall": {
+      "kind": "surface",
+      "height": 0,
+      "surfaceColour": "rgba(129, 122, 108, 0.55)",
+      "note": {
+        "en": "The palace hall at c. 1000. Pietro II Orseolo finished the palace works and built a chapel inside it, clad in marble and gold (John the Deacon; date B). The footprint is the hall of c. 840 (C). No source gives its height, and after 900 the detailed site takes no grade D, so it is drawn as a plan on the ground without height or roof.",
+        "it": "La sala del palazzo intorno al 1000. Pietro II Orseolo completò i lavori del palazzo e vi costruì una cappella rivestita di marmo e d’oro (Giovanni Diacono; data B). L’impronta è la sala dell’840 circa (C). Nessuna fonte ne dà l’altezza, e dopo il 900 il sito di dettaglio non ammette il grado D, perciò è disegnato come pianta sul terreno senza altezza né copertura."
+      },
+      "grades": {
+        "height": "N",
+        "roof": "N",
+        "date": "B"
+      },
+      "sourceIds": [
+        "lorenzoni",
+        "palazzo-muve",
+        "john-deacon-976",
+        "john-deacon-1001"
+      ]
+    },
+    "ducal-first-dorigo": {
+      "reading": null,
+      "kind": "surface",
+      "height": 0,
+      "surfaceColour": "rgba(169, 158, 144, 0.6)",
+      "note": {
+        "en": "The first San Marco as Pietro I Orseolo repaired it after the fire of 976, in Dorigo’s reading of the plan. c. 1000 draws this plan alone, with its atrium: John the Deacon names the doors of San Marco’s atrium in 976, and Di Lenardo et al. favour the crypt-based plan with an atrium against the surviving fabric. The other three readings belong to c. 840, where the reader can choose among them. John the Deacon records the fire and the repair (date B); Demus reads a repair, not a rebuilding. The footprint is that of the reading (C). No source gives its height, and after 900 the detailed site takes no grade D, so it is drawn as a plan on the ground without height or roof.",
+        "it": "Il primo San Marco restaurato da Pietro I Orseolo dopo l’incendio del 976, nella lettura della pianta di Dorigo. Il 1000 circa rappresenta solo questa pianta, con il suo atrio: Giovanni Diacono nomina le porte dell’atrio di San Marco nel 976, e Di Lenardo et al. preferiscono la pianta basata sulla cripta, con atrio, nel confronto con le strutture superstiti. Le altre tre letture appartengono all’840 circa, dove il lettore può scegliere tra di esse. Giovanni Diacono registra l’incendio e il restauro (data B); Demus vi legge un restauro, non una ricostruzione. L’impronta è quella della lettura (C). Nessuna fonte ne dà l’altezza, e dopo il 900 il sito di dettaglio non ammette il grado D, perciò è disegnato come pianta sul terreno senza altezza né copertura."
+      },
+      "grades": {
+        "height": "N",
+        "roof": "N",
+        "date": "B"
+      },
+      "sourceIds": [
+        "lorenzoni",
+        "di-lenardo-2025",
+        "procuratoria-chronology",
+        "john-deacon-976"
+      ]
+    },
+    "ducal-first-dorigo-atrium": {
+      "reading": null,
+      "kind": "surface",
+      "height": 0,
+      "surfaceColour": "rgba(169, 158, 144, 0.6)",
+      "note": {
+        "en": "The atrium of the first San Marco in Dorigo’s reading, drawn with his plan, the one c. 1000 shows. John the Deacon names its doors in 976, when Pietro IV Candiano tried to escape through them from the burning palace (B for 976). He records that Pietro I Orseolo restored the church and the palace after the fire, but says nothing more of the atrium, so that it still stood around 1000 is inferred (date C). The footprint is that of the reading (C). No source gives its height, and after 900 the detailed site takes no grade D, so it is drawn as a plan on the ground without height or roof.",
+        "it": "L’atrio del primo San Marco nella lettura di Dorigo, disegnato con la sua pianta, quella che il 1000 circa rappresenta. Giovanni Diacono ne nomina le porte nel 976, quando Pietro IV Candiano tentò di fuggire da lì dal palazzo in fiamme (B per il 976). Registra che Pietro I Orseolo restaurò la chiesa e il palazzo dopo l’incendio, ma non dice altro dell’atrio, perciò che esistesse ancora intorno al 1000 è dedotto (data C). L’impronta è quella della lettura (C). Nessuna fonte ne dà l’altezza, e dopo il 900 il sito di dettaglio non ammette il grado D, perciò è disegnato come pianta sul terreno senza altezza né copertura."
+      },
+      "grades": {
+        "height": "N",
+        "roof": "N",
+        "date": "C"
+      },
+      "sourceIds": [
+        "lorenzoni",
+        "di-lenardo-2025",
+        "procuratoria-chronology",
+        "john-deacon-976"
+      ]
+    }
+  }
 }

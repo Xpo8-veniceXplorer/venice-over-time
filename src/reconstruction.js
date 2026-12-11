@@ -16,6 +16,7 @@ import { attachMostoFrontage } from './mosto-1913-frontage.js'
 import { attachParadisoFrontage } from './paradiso-frontage.js'
 import { attachQueriniFrontage } from './querini-frontage.js'
 import { attachRoofscape } from './roofscape.js'
+import { attachBoats, hasBoats } from './boats.js'
 import { attachBridgeDecks, attachGroundShadows, attachQuayWalls } from './ground-relief.js'
 import { attachPeriodGround } from './period-ground.js'
 import { bridge1500Forms } from './bridges-1500.js'
@@ -51,7 +52,8 @@ export function createPeriodSceneLayer({ eraId, grade, onBusy }) {
   if (gate) landmarks.push(gate)
   return renderLandmarks(landmarks,
     grade ? id => id === gate?.id ? 'B' : evidenceGrade(eraId, id, grade) : undefined, eraId,
-    grade ? undefined : (map, scene, origin, scale) => {
+    grade ? hasBoats(eraId) ? (map, scene, origin, scale) => attachBoats(map, scene, eraId, origin, scale, { grade }) : undefined
+      : (map, scene, origin, scale) => {
       const fittings = attachCityRoofFittings(map, scene, eraId, origin, scale)
       const removeCampoFixtures = attachCampoFixtures(scene, eraId, origin, scale)
       const removeRoofs = attachRoofscape(map, scene, eraId, origin, scale, undefined, onBusy, fittings.setRoofs)
@@ -73,11 +75,13 @@ export function createPeriodSceneLayer({ eraId, grade, onBusy }) {
       const removeGround = attachPeriodGround(map, eraId, origin, scale)
       const removeShadows = attachGroundShadows(map, scene, origin, scale, cityShadowCasters)
       const removeQuays = attachQuayWalls(map, scene, origin, scale)
+      const removeBoats = attachBoats(map, scene, eraId, origin, scale)
       const removeBridges = eraId === 'today' || eraId === '1500' ? attachBridgeDecks(map, scene, origin, scale,
         landmarks.filter(({ id }) => id.startsWith('ponte-')).map(({ coordinate }) => coordinate),
         eraId === '1500' ? bridge1500Forms : undefined) : undefined
       return () => {
         removeBridges?.()
+        removeBoats()
         removeQuays()
         removeShadows()
         removeGround()

@@ -1750,5 +1750,41 @@
   "minor-islands/c1886": {},
   "minor-islands/1913": {},
   "minor-islands/1997": {},
-  "minor-islands/today": {}
+  "minor-islands/today": {},
+  "rivoalto/c1000": {
+    "independent": {
+      "status": "passed",
+      "reviewer": "Independent review of the c. 1000 edition (GPT Sol)",
+      "date": "2026-12-11",
+      "note": {
+        "en": "The 12 m campanile base stands on dry ground at all three modelled water levels. The tidal basin still covers most of the site of the early square in the model. Six of Rivoalto’s 22 terrain cells change class between low and high water, covering about 2.2 km².",
+        "it": "Il basamento del campanile, di 12 m di lato, poggia su terreno emerso in tutti e tre gli scenari del modello. Il bacino di marea occupa ancora gran parte dell’area dell’antica piazza nel modello. Sei delle 22 unità di terreno di Rivoalto cambiano classe tra lo scenario di acqua bassa e quello di acqua alta, per circa 2,2 km²."
+      },
+      "record": "/reviews/district-audits/rivoalto-c1000-independent.json"
+    }
+  },
+  "northern-lagoon/c1000": {
+    "independent": {
+      "status": "passed",
+      "reviewer": "Independent review of the c. 1000 edition (GPT Sol)",
+      "date": "2026-12-11",
+      "note": {
+        "en": "Dikes mark the approximate outlines of three salt-pan complexes at Murano, each about 10 hectares. At Torcello, a tint represents the mosaic floor laid in 864–867, before the cathedral rebuilding begun in 1008. The pattern and colours of the mosaic remain unknown.",
+        "it": "Gli argini indicano il perimetro approssimativo di tre complessi di saline a Murano, di circa 10 ettari ciascuno. A Torcello, una tinta rappresenta il pavimento a mosaico posato tra l’864 e l’867, prima della ricostruzione della cattedrale avviata nel 1008. Il disegno e i colori del mosaico restano ignoti."
+      },
+      "record": "/reviews/district-audits/northern-lagoon-c1000-independent.json"
+    }
+  },
+  "lido-mainland-edge/c1000": {
+    "independent": {
+      "status": "passed",
+      "reviewer": "Independent review of the c. 1000 edition (GPT Sol)",
+      "date": "2026-12-11",
+      "note": {
+        "en": "The Fusina marker gives the approximate excavation locality. Whether its eighth-century timber structure was still in use around 1000 remains uncertain. An edge label points to Sant’Ilario, where documents name two abbey churches from 883.",
+        "it": "Il segnaposto di Fusina indica la zona approssimativa degli scavi. Resta incerto se la struttura lignea dell’VIII secolo fosse ancora in uso intorno al Mille. Un’etichetta al margine della mappa indica Sant’Ilario, dove i documenti attestano due chiese abbaziali a partire dall’883."
+      },
+      "record": "/reviews/district-audits/lido-mainland-edge-c1000-independent.json"
+    }
+  }
 }

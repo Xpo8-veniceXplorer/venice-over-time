@@ -12,7 +12,7 @@ import { readState, stateURL, torcelloHouseReading } from '../src/state.js'
 import { earlyInventory } from '../scripts/early-coverage.mjs'
 import { arcadeReading } from '../src/grand-canal-arcades.js'
 
-const eras = ['421', 'c540', 'c700', 'c840']
+const eras = ['421', 'c540', 'c700', 'c840', 'c1000']
 const ones = {
   en: ['', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve',
     'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen'],
@@ -27,7 +27,7 @@ function numberWord(n, locale) {
   return word[0].toUpperCase() + word.slice(1)
 }
 
-test('each northern row from 421 to c. 840 states its water-sensitive cells and area from the audit', () => {
+test('each northern row from 421 to c. 1000 states its water-sensitive cells and area from the audit', () => {
   assert.deepEqual([18, 20, 21, 34].map(n => numberWord(n, 'it')), ['Diciotto', 'Venti', 'Ventuno', 'Trentaquattro'])
   const audit = auditEarlyPolygons()
   for (const eraId of eras) {
@@ -49,7 +49,7 @@ test('each northern row from 421 to c. 840 states its water-sensitive cells and 
   }
 })
 
-test('northern terrain and roofless sites before 900 grade the roof not applicable', () => {
+test('northern terrain to c. 1000 and roofless sites before 900 grade the roof not applicable', () => {
   for (const eraId of eras) {
     for (const { properties } of earlyLandscape(eraId).features) assert.equal(properties.grades.roof, 'N', properties.id)
   }

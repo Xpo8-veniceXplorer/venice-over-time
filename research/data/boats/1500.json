@@ -1,0 +1,2611 @@
+{
+ "edition": "1500",
+ "sources": {
+  "debarbari": {
+   "title": {
+    "en": "Jacopo de’ Barbari, View of Venice (1500), Cleveland Museum of Art 1949.565",
+    "it": "Jacopo de’ Barbari, Veduta di Venezia (1500), Cleveland Museum of Art 1949.565"
+   },
+   "url": "https://www.clevelandart.org/art/1949.565",
+   "date": "1500"
+  },
+  "carpaccio-rialto": {
+   "title": {
+    "en": "Vittore Carpaccio, Miracle of the Relic of the Cross at the Ponte di Rialto, Gallerie dell’Accademia (Commons file)",
+    "it": "Vittore Carpaccio, Miracolo della reliquia della Croce al ponte di Rialto, Gallerie dell’Accademia (file di Commons)"
+   },
+   "url": "https://commons.wikimedia.org/wiki/File:Accademia_-_Miracle_of_the_Holy_Cross_at_Rialto_by_Vittore_Carpaccio.jpg",
+   "date": "c. 1494–1496"
+  },
+  "carpaccio-rialto-yorck": {
+   "title": {
+    "en": "Vittore Carpaccio, Miracle of the Relic of the Cross at the Ponte di Rialto (Yorck Project reproduction on Commons)",
+    "it": "Vittore Carpaccio, Miracolo della reliquia della Croce al ponte di Rialto (riproduzione Yorck Project su Commons)"
+   },
+   "url": "https://commons.wikimedia.org/wiki/File:Vittore_Carpaccio_-_The_Miracle_of_the_Relic_of_the_Cross_at_the_Ponte_di_Rialto_-_Gallerie_dell'Accademia_Venice.jpg",
+   "date": "c. 1494–1496"
+  },
+  "carpaccio-ursula": {
+   "title": {
+    "en": "Vittore Carpaccio, Meeting of the Betrothed and Departure of the Pilgrims, Saint Ursula cycle, Gallerie dell’Accademia (Commons file)",
+    "it": "Vittore Carpaccio, Incontro e partenza dei fidanzati, ciclo di sant’Orsola, Gallerie dell’Accademia (file di Commons)"
+   },
+   "url": "https://commons.wikimedia.org/wiki/File:Accademia_-_Incontro_e_partenza_dei_fidanzati_-_Vittore_Carpaccio.jpg",
+   "date": "1495"
+  },
+  "michael-galleys": {
+   "title": {
+    "en": "The Book of Michael of Rhodes (1434): galleys, Museo Galileo project site",
+    "it": "Il libro di Michele da Rodi (1434): le galee, sito del progetto del Museo Galileo"
+   },
+   "url": "https://brunelleschi.imss.fi.it/michaelofrhodes/ships_galleys.html",
+   "date": "1434"
+  },
+  "michael-sailing": {
+   "title": {
+    "en": "The Book of Michael of Rhodes (1434): sailing ships, Museo Galileo project site",
+    "it": "Il libro di Michele da Rodi (1434): le navi a vela, sito del progetto del Museo Galileo"
+   },
+   "url": "https://brunelleschi.imss.fi.it/michaelofrhodes/ships_sailing.html",
+   "date": "1434"
+  },
+  "michael-sails": {
+   "title": {
+    "en": "The Book of Michael of Rhodes (1434): sails and rigging, Museo Galileo project site",
+    "it": "Il libro di Michele da Rodi (1434): vele e attrezzatura, sito del progetto del Museo Galileo"
+   },
+   "url": "https://brunelleschi.imss.fi.it/michaelofrhodes/ships_sails.html",
+   "date": "1434"
+  },
+  "penzo-boccalama": {
+   "title": {
+    "en": "Gilberto Penzo, the galley and the rascona of San Marco in Boccalama",
+    "it": "Gilberto Penzo, la galea e la rascona di San Marco in Boccalama"
+   },
+   "url": "https://www.veniceboats.com/it-flotta-archeologia-boccalama.htm",
+   "date": "14th-century wrecks, excavated 2001"
+  },
+  "penzo-parade": {
+   "title": {
+    "en": "Gilberto Penzo, Venetian parade boats: bissone, peote and bucintori",
+    "it": "Gilberto Penzo, le imbarcazioni da parata veneziane: bissone, peote e bucintori"
+   },
+   "url": "https://www.veniceboats.com/it-flotta-barche-e-navi-da-parata.htm"
+  },
+  "penzo-navi-sottili": {
+   "title": {
+    "en": "Gilberto Penzo, Venetian oared ships: galleys, galleasses and their boats",
+    "it": "Gilberto Penzo, le navi sottili veneziane: galee, galeazze e loro barche"
+   },
+   "url": "https://www.veniceboats.com/it-flotta-navi-navi-sottili.htm"
+  },
+  "penzo-navi-grosse": {
+   "title": {
+    "en": "Gilberto Penzo, Venetian sailing ships: round ships and their depictions",
+    "it": "Gilberto Penzo, le navi grosse veneziane: navi tonde e loro raffigurazioni"
+   },
+   "url": "https://www.veniceboats.com/it-flotta-navi-navi-grosse.htm"
+  },
+  "penzo-models": {
+   "title": {
+    "en": "Gilberto Penzo, models of Venetian work boats",
+    "it": "Gilberto Penzo, modelli di barche da lavoro veneziane"
+   },
+   "url": "https://www.veniceboats.com/it-modelli-barche-lavoro.htm"
+  },
+  "wiki-bucintoro": {
+   "title": {
+    "en": "Bucintoro, Italian Wikipedia (revision 152308675)",
+    "it": "Bucintoro, Wikipedia in italiano (revisione 152308675)"
+   },
+   "url": "https://it.wikipedia.org/w/index.php?title=Bucintoro&oldid=152308675",
+   "date": "2026-09-03"
+  },
+  "wiki-gondola": {
+   "title": {
+    "en": "Gondola, Italian Wikipedia (revision 152935227)",
+    "it": "Gondola, Wikipedia in italiano (revisione 152935227)"
+   },
+   "url": "https://it.wikipedia.org/w/index.php?title=Gondola&oldid=152935227",
+   "date": "2026-10-16"
+  },
+  "wiki-burchio": {
+   "title": {
+    "en": "Burchio, Italian Wikipedia (revision 149200177)",
+    "it": "Burchio, Wikipedia in italiano (revisione 149200177)"
+   },
+   "url": "https://it.wikipedia.org/w/index.php?title=Burchio&oldid=149200177",
+   "date": "2026-02-02"
+  },
+  "osm-darsena-vecchia": {
+   "title": {
+    "en": "OpenStreetMap way 960676911, Darsena Arsenale Vecchio",
+    "it": "OpenStreetMap, via 960676911, Darsena Arsenale Vecchio"
+   },
+   "url": "https://www.openstreetmap.org/way/960676911"
+  },
+  "osm-darsena-grande": {
+   "title": {
+    "en": "OpenStreetMap way 173629659 v23, Darsena Grande",
+    "it": "OpenStreetMap, via 173629659 v23, Darsena Grande"
+   },
+   "url": "https://www.openstreetmap.org/way/173629659/history/23"
+  }
+ },
+ "types": {
+  "gondola": {
+   "name": {
+    "en": "gondola",
+    "it": "gondola"
+   },
+   "description": {
+    "en": "The Venetian passenger boat around 1500: shorter, wider and lower than today’s, the same at both ends, with a removable cabin (felze), rowed standing from the stern.",
+    "it": "La barca da passeggeri veneziana intorno al 1500: più corta, più larga e più bassa di quella odierna, uguale alle due estremità, con una cabina smontabile (felze), vogata in piedi da poppa."
+   },
+   "years": [
+    1094,
+    2026
+   ],
+   "form": {
+    "hull": "gondola",
+    "lengthM": 9.5,
+    "beamM": 1.6,
+    "freeboardM": 0.35,
+    "bowRiseM": 0.5,
+    "sternRiseM": 0.5,
+    "deckhouses": [
+     {
+      "from": 0.4,
+      "to": 0.62,
+      "widthShare": 0.8,
+      "heightM": 1.1,
+      "colour": "#45382e"
+     }
+    ],
+    "colours": {
+     "hull": "#272525"
+    }
+   },
+   "grades": {
+    "footprint": {
+     "grade": "C",
+     "reason": {
+      "en": "No gondola of 1500 was measured. Wikipedia reads Gentile Bellini’s painting of about 1500 as showing gondolas shorter and wider than today’s 10.85 × 1.5 m, and Carpaccio’s match it; the atlas draws 9.5 × 1.6 m.",
+      "it": "Nessuna gondola del 1500 fu misurata. Wikipedia legge nel dipinto di Gentile Bellini del 1500 circa gondole più corte e più larghe delle attuali, di 10,85 × 1,5 m, e quelle di Carpaccio concordano; l’atlante le disegna di 9,5 × 1,6 m."
+     },
+     "sourceIds": [
+      "wiki-gondola",
+      "carpaccio-rialto"
+     ]
+    },
+    "height": {
+     "grade": "C",
+     "reason": {
+      "en": "Carpaccio’s gondolas sit very low, their decks just above the water and their ends rising only a little; read against the standing oarsmen, that gives 0.35 m of freeboard, ends 0.5 m higher and a cabin 1.1 m high.",
+      "it": "Le gondole di Carpaccio stanno molto basse, con i ponti appena sopra l’acqua e le estremità poco rialzate; confrontate con i rematori in piedi danno 0,35 m di bordo libero, estremità più alte di 0,5 m e una cabina alta 1,1 m."
+     },
+     "sourceIds": [
+      "carpaccio-rialto",
+      "wiki-gondola"
+     ]
+    },
+    "appearance": {
+     "grade": "B",
+     "reason": {
+      "en": "Carpaccio’s Rialto canvas shows dark pitched hulls and the felze as an arched frame under a dark cover; the colours are the mean of the two reproductions sampled, which differ in tone. The woodcut shows the same form.",
+      "it": "La tela di Carpaccio a Rialto mostra scafi scuri impeciati e il felze come un’armatura ad archi sotto una copertura scura; i colori sono la media delle due riproduzioni campionate, che differiscono nel tono. La xilografia mostra la stessa forma."
+     },
+     "sourceIds": [
+      "carpaccio-rialto",
+      "carpaccio-rialto-yorck",
+      "debarbari"
+     ]
+    },
+    "date": {
+     "grade": "B",
+     "reason": {
+      "en": "A ducal privilege of 1094 first names the gondola; Carpaccio’s canvas of about 1494–1496 and the woodcut of 1500 show this form.",
+      "it": "Un privilegio dogale del 1094 nomina per primo la gondola; la tela di Carpaccio del 1494–1496 circa e la xilografia del 1500 mostrano questa forma."
+     },
+     "sourceIds": [
+      "wiki-gondola",
+      "carpaccio-rialto",
+      "debarbari"
+     ]
+    }
+   }
+  },
+  "barca": {
+   "name": {
+    "en": "rowing boat (barca)",
+    "it": "barca a remi"
+   },
+   "description": {
+    "en": "The everyday flat-bottomed boat of the lagoon, rowed standing by one to four oarsmen, for goods, fishing and errands.",
+    "it": "La barca di tutti i giorni della laguna, a fondo piatto, vogata in piedi da uno a quattro rematori, per merci, pesca e commissioni."
+   },
+   "years": [
+    1494,
+    2026
+   ],
+   "form": {
+    "hull": "flat",
+    "lengthM": 8,
+    "beamM": 1.5,
+    "freeboardM": 0.4,
+    "bowRiseM": 0.2,
+    "sternRiseM": 0.15,
+    "colours": {
+     "hull": "#272525"
+    }
+   },
+   "grades": {
+    "footprint": {
+     "grade": "C",
+     "reason": {
+      "en": "The length is that of the traditional sandolo, whose 1:10 model by Penzo is 80 cm long; the woodcut’s small rowed boats stand in the same proportion to their oarsmen. The beam of 1.5 m is inferred.",
+      "it": "La lunghezza è quella del sandolo tradizionale, il cui modello in scala 1:10 di Penzo è lungo 80 cm; le piccole barche a remi della xilografia stanno nella stessa proporzione con i rematori. La larghezza di 1,5 m è dedotta."
+     },
+     "sourceIds": [
+      "penzo-models",
+      "debarbari"
+     ]
+    },
+    "height": {
+     "grade": "C",
+     "reason": {
+      "en": "The woodcut and Carpaccio draw these boats as low as the gondolas, with the oarsmen standing high above the gunwale; 0.4 m of freeboard is inferred.",
+      "it": "La xilografia e Carpaccio disegnano queste barche basse come le gondole, con i rematori in piedi ben sopra la falchetta; il bordo libero di 0,4 m è dedotto."
+     },
+     "sourceIds": [
+      "debarbari",
+      "carpaccio-rialto"
+     ]
+    },
+    "appearance": {
+     "grade": "C",
+     "reason": {
+      "en": "The plain open form is the woodcut’s. Carpaccio paints the boats round Rialto dark with pitch, but which of them are working boats is not certain, so the colour is inferred from the gondolas.",
+      "it": "La forma semplice e aperta è quella della xilografia. Carpaccio dipinge scure di pece le barche intorno a Rialto, ma non è certo quali siano barche da lavoro, perciò il colore è dedotto dalle gondole."
+     },
+     "sourceIds": [
+      "debarbari",
+      "carpaccio-rialto"
+     ]
+    },
+    "date": {
+     "grade": "B",
+     "reason": {
+      "en": "The woodcut shows many such boats under way and moored in 1500; the range starts at the earliest dated view used here, though the type is older.",
+      "it": "La xilografia mostra molte barche di questo tipo in navigazione e ormeggiate nel 1500; l’intervallo parte dalla prima veduta datata usata qui, anche se il tipo è più antico."
+     },
+     "sourceIds": [
+      "debarbari",
+      "carpaccio-rialto"
+     ]
+    }
+   }
+  },
+  "burchio": {
+   "name": {
+    "en": "cargo boat (burchio)",
+    "it": "burchio"
+   },
+   "description": {
+    "en": "A large flat-bottomed cargo boat of the lagoon and rivers, with a raised pointed bow, a cabin aft and a mast, also poled or rowed.",
+    "it": "Grossa barca da carico a fondo piatto della laguna e dei fiumi, con la prua a punta rialzata, una cabina a poppa e un albero; si spingeva anche con pertiche o remi."
+   },
+   "years": [
+    1500,
+    2026
+   ],
+   "form": {
+    "hull": "flat",
+    "lengthM": 20,
+    "beamM": 5,
+    "freeboardM": 0.8,
+    "bowRiseM": 0.8,
+    "sternRiseM": 0.3,
+    "deckhouses": [
+     {
+      "from": 0.1,
+      "to": 0.65,
+      "widthShare": 0.7,
+      "heightM": 1.6,
+      "colour": "#45382e"
+     }
+    ],
+    "masts": [
+     {
+      "at": 0.55,
+      "heightM": 11,
+      "rig": "lug",
+      "yardM": 7
+     }
+    ],
+    "colours": {
+     "hull": "#272525",
+     "rig": "#957373"
+    }
+   },
+   "grades": {
+    "footprint": {
+     "grade": "C",
+     "reason": {
+      "en": "Wikipedia gives burchi 20–35 m long; the atlas takes the low end, 20 × 5 m, with the beam in the proportion of the 14th-century flat-bottomed rascona found at Boccalama, 23.6 × 6 m. The woodcut’s cargo boats are drawn smaller than its ships.",
+      "it": "Wikipedia indica burchi lunghi 20–35 m; l’atlante prende il valore minimo, 20 × 5 m, con la larghezza nella proporzione della rascona a fondo piatto del Trecento trovata a Boccalama, di 23,6 × 6 m. I burchi della xilografia sono disegnati più piccoli delle navi."
+     },
+     "sourceIds": [
+      "wiki-burchio",
+      "penzo-boccalama",
+      "debarbari"
+     ]
+    },
+    "height": {
+     "grade": "D",
+     "reason": {
+      "en": "No burchio of 1500 was measured: 0.8 m of freeboard, a cabin 1.6 m high and an 11 m mast are placeholders in the woodcut’s proportions.",
+      "it": "Nessun burchio del 1500 fu misurato: 0,8 m di bordo libero, una cabina alta 1,6 m e un albero di 11 m sono valori provvisori nelle proporzioni della xilografia."
+     },
+     "sourceIds": [
+      "debarbari"
+     ]
+    },
+    "appearance": {
+     "grade": "C",
+     "reason": {
+      "en": "The woodcut draws cargo boats with a cabin aft and one mast at the Molo and at Rialto; Wikipedia’s later burchio has two masts with lug sails. No painting of 1500 gives their colour, so the hull takes the gondolas’ pitch.",
+      "it": "La xilografia disegna al Molo e a Rialto barche da carico con una cabina a poppa e un albero; il burchio più tardo descritto da Wikipedia ha due alberi con vele al terzo. Nessun dipinto del 1500 ne dà il colore, perciò lo scafo prende la pece delle gondole."
+     },
+     "sourceIds": [
+      "debarbari",
+      "wiki-burchio",
+      "carpaccio-rialto"
+     ]
+    },
+    "date": {
+     "grade": "B",
+     "reason": {
+      "en": "The woodcut shows such cargo boats, with cabins and masts, at the Molo and at Rialto in 1500.",
+      "it": "La xilografia mostra barche da carico di questo tipo, con cabina e albero, al Molo e a Rialto nel 1500."
+     },
+     "sourceIds": [
+      "debarbari"
+     ]
+    }
+   }
+  },
+  "nave-latina": {
+   "name": {
+    "en": "lateen ship (nave latina)",
+    "it": "nave latina"
+   },
+   "description": {
+    "en": "A two-masted round-hulled merchant ship with lateen sails, the common carrier of bulk goods: rounder and much shorter than a galley.",
+    "it": "Nave mercantile dallo scafo tondo, a due alberi con vele latine, il comune vettore delle merci alla rinfusa: più tonda e molto più corta di una galea."
+   },
+   "years": [
+    1434,
+    1500
+   ],
+   "form": {
+    "hull": "round",
+    "lengthM": 18.6,
+    "beamM": 8.4,
+    "freeboardM": 2.0,
+    "bowRiseM": 0.8,
+    "sternRiseM": 1.5,
+    "deckhouses": [
+     {
+      "from": 0,
+      "to": 0.18,
+      "widthShare": 0.85,
+      "heightM": 2.0,
+      "colour": "#b78170"
+     }
+    ],
+    "masts": [
+     {
+      "at": 0.7,
+      "heightM": 22,
+      "rig": "lateen",
+      "yardM": 22
+     },
+     {
+      "at": 0.3,
+      "heightM": 15,
+      "rig": "lateen",
+      "yardM": 15
+     }
+    ],
+    "colours": {
+     "hull": "#654e55",
+     "rig": "#957373"
+    }
+   },
+   "grades": {
+    "footprint": {
+     "grade": "C",
+     "reason": {
+      "en": "Michael of Rhodes gives the nave latina of 1434 as 12 paces on deck by 24 feet, 18.6 × 8.4 m; carried to 1500 unchanged.",
+      "it": "Michele da Rodi dà la nave latina del 1434 di 12 passi in coperta per 24 piedi, 18,6 × 8,4 m; riportata al 1500 senza modifiche."
+     },
+     "sourceIds": [
+      "michael-sailing"
+     ]
+    },
+    "height": {
+     "grade": "C",
+     "reason": {
+      "en": "Michael gives a depth of 9.5 feet, 3.33 m, and a foremast three times the breadth; less the draught that is about 22 m above the water, with 2 m of freeboard. The mizzen and the yards are inferred.",
+      "it": "Michele dà un’altezza di 9,5 piedi, 3,33 m, e un albero di prua lungo tre volte la larghezza; tolta l’immersione, sono circa 22 m sopra l’acqua, con 2 m di bordo libero. La mezzana e le antenne sono dedotte."
+     },
+     "sourceIds": [
+      "michael-sailing",
+      "michael-sails"
+     ]
+    },
+    "appearance": {
+     "grade": "C",
+     "reason": {
+      "en": "The woodcut draws many two-masted lateen ships at the Molo and along the Riva. Their colours are taken from the round ships in Carpaccio’s Saint Ursula canvas of 1495, a related type.",
+      "it": "La xilografia disegna molte navi latine a due alberi al Molo e lungo la Riva. I colori sono presi dalle navi tonde della tela di sant’Orsola di Carpaccio del 1495, un tipo affine."
+     },
+     "sourceIds": [
+      "debarbari",
+      "carpaccio-ursula"
+     ]
+    },
+    "date": {
+     "grade": "B",
+     "reason": {
+      "en": "Michael of Rhodes describes the type in 1434, and the woodcut shows two-masted lateen ships in the basin in 1500.",
+      "it": "Michele da Rodi descrive il tipo nel 1434 e la xilografia mostra navi latine a due alberi nel bacino nel 1500."
+     },
+     "sourceIds": [
+      "michael-sailing",
+      "debarbari"
+     ]
+    }
+   }
+  },
+  "nave": {
+   "name": {
+    "en": "round ship (nave)",
+    "it": "nave tonda"
+   },
+   "description": {
+    "en": "The large sailing merchant ship of 1500: a deep round hull with castles at bow and stern, a square-rigged mainmast and foremast and a lateen mizzen.",
+    "it": "La grande nave mercantile a vela del 1500: scafo tondo e profondo con castelli a prua e a poppa, albero maestro e trinchetto a vela quadra e mezzana latina."
+   },
+   "years": [
+    1495,
+    1500
+   ],
+   "form": {
+    "hull": "round",
+    "lengthM": 20.2,
+    "beamM": 9.5,
+    "freeboardM": 3.0,
+    "bowRiseM": 0.5,
+    "sternRiseM": 1.0,
+    "deckhouses": [
+     {
+      "from": 0,
+      "to": 0.25,
+      "widthShare": 0.9,
+      "heightM": 3.0,
+      "colour": "#b78170"
+     },
+     {
+      "from": 0.82,
+      "to": 1,
+      "widthShare": 0.8,
+      "heightM": 2.2,
+      "colour": "#b78170"
+     }
+    ],
+    "masts": [
+     {
+      "at": 0.5,
+      "heightM": 26,
+      "rig": "square",
+      "yardM": 17
+     },
+     {
+      "at": 0.86,
+      "heightM": 18,
+      "rig": "square",
+      "yardM": 11
+     },
+     {
+      "at": 0.18,
+      "heightM": 16,
+      "rig": "lateen",
+      "yardM": 14
+     }
+    ],
+    "colours": {
+     "hull": "#654e55",
+     "rig": "#957373"
+    }
+   },
+   "grades": {
+    "footprint": {
+     "grade": "C",
+     "reason": {
+      "en": "Michael of Rhodes gives the square-rigged nave of 1434 as 13 paces on deck by 27 feet, 20.2 × 9.5 m. The largest ships the woodcut draws were probably bigger by 1500, but no length and beam of a dated Venetian nave of 1500 could be read.",
+      "it": "Michele da Rodi dà la nave quadra del 1434 di 13 passi in coperta per 27 piedi, 20,2 × 9,5 m. Le navi più grandi disegnate dalla xilografia erano probabilmente maggiori nel 1500, ma non si è potuta leggere la lunghezza e la larghezza di una nave veneziana datata al 1500."
+     },
+     "sourceIds": [
+      "michael-sailing",
+      "debarbari"
+     ]
+    },
+    "height": {
+     "grade": "C",
+     "reason": {
+      "en": "Michael gives a depth of 14 feet, 4.9 m; the freeboard is 3 m. The mainmast follows his rule of three times the breadth, about 26 m above the water; the other masts and the yards are scaled from the woodcut.",
+      "it": "Michele dà un’altezza di 14 piedi, 4,9 m; il bordo libero è di 3 m. L’albero maestro segue la sua regola delle tre volte la larghezza, circa 26 m sopra l’acqua; gli altri alberi e i pennoni sono in scala con la xilografia."
+     },
+     "sourceIds": [
+      "michael-sailing",
+      "debarbari"
+     ]
+    },
+    "appearance": {
+     "grade": "B",
+     "reason": {
+      "en": "Carpaccio’s Saint Ursula canvas of 1495 paints three-masted round ships with dark brown hulls and paler castles, sampled for the colours; the woodcut draws the same form in the basin.",
+      "it": "La tela di sant’Orsola di Carpaccio del 1495 dipinge navi tonde a tre alberi con scafi bruno scuro e castelli più chiari, campionati per i colori; la xilografia disegna la stessa forma nel bacino."
+     },
+     "sourceIds": [
+      "carpaccio-ursula",
+      "debarbari"
+     ]
+    },
+    "date": {
+     "grade": "B",
+     "reason": {
+      "en": "Carpaccio’s canvas of 1495 and the woodcut of 1500 show three-masted round ships at Venice.",
+      "it": "La tela di Carpaccio del 1495 e la xilografia del 1500 mostrano navi tonde a tre alberi a Venezia."
+     },
+     "sourceIds": [
+      "carpaccio-ursula",
+      "debarbari"
+     ]
+    }
+   }
+  },
+  "great-galley": {
+   "name": {
+    "en": "merchant galley (galea grossa)",
+    "it": "galea grossa da mercato"
+   },
+   "description": {
+    "en": "The state-built great galley that carried Venice’s most valuable cargoes in convoy: a long oared hull, broader than a war galley, with two lateen masts.",
+    "it": "La galea grossa costruita dallo Stato che portava in convoglio le merci più preziose di Venezia: lungo scafo a remi, più largo di una galea da guerra, con due alberi a vela latina."
+   },
+   "years": [
+    1434,
+    1500
+   ],
+   "form": {
+    "hull": "galley",
+    "lengthM": 42.4,
+    "beamM": 7,
+    "freeboardM": 1.4,
+    "bowRiseM": 0.6,
+    "sternRiseM": 1.2,
+    "deckhouses": [
+     {
+      "from": 0,
+      "to": 0.1,
+      "widthShare": 0.8,
+      "heightM": 1.8,
+      "colour": "#b78170"
+     }
+    ],
+    "masts": [
+     {
+      "at": 0.6,
+      "heightM": 20,
+      "rig": "lateen",
+      "yardM": 32
+     },
+     {
+      "at": 0.86,
+      "heightM": 14,
+      "rig": "lateen",
+      "yardM": 22
+     }
+    ],
+    "colours": {
+     "hull": "#654e55",
+     "rig": "#957373"
+    }
+   },
+   "grades": {
+    "footprint": {
+     "grade": "C",
+     "reason": {
+      "en": "Michael of Rhodes gives the galley of Flanders of 1434 as 36.9 × 6.1 m on deck; Theodoro de Nicolò’s manuscript of the mid-16th century, as Penzo reports it, gives the great galley 48.0 × 7.9 m over the posts. The atlas draws 1500 midway, 42.4 × 7 m.",
+      "it": "Michele da Rodi dà la galea di Fiandra del 1434 di 36,9 × 6,1 m in coperta; il manoscritto di Theodoro de Nicolò della metà del Cinquecento, come lo riporta Penzo, dà la galea grossa di 48,0 × 7,9 m fra le sommità delle aste. L’atlante disegna il 1500 a metà strada, 42,4 × 7 m."
+     },
+     "sourceIds": [
+      "michael-galleys",
+      "penzo-navi-sottili"
+     ]
+    },
+    "height": {
+     "grade": "C",
+     "reason": {
+      "en": "Michael gives a depth of 2.74 m and de Nicolò 3.12 m, so 1.4 m of freeboard is drawn. He gives each galley two lateen masts and draws a yard almost as long as the ship; the mast heights are inferred.",
+      "it": "Michele dà un’altezza di 2,74 m e de Nicolò di 3,12 m, perciò si disegnano 1,4 m di bordo libero. Assegna a ogni galea due alberi a vela latina e disegna un’antenna lunga quasi quanto la nave; le altezze degli alberi sono dedotte."
+     },
+     "sourceIds": [
+      "michael-galleys",
+      "michael-sails",
+      "penzo-navi-sottili"
+     ]
+    },
+    "appearance": {
+     "grade": "C",
+     "reason": {
+      "en": "The woodcut draws a galley rigged with two masts, with its oar frame and raised stern, in the Arsenale’s 1325 basin. No painting used here shows a galley’s colours, so they follow Carpaccio’s round ships.",
+      "it": "La xilografia disegna nella darsena del 1325 dell’Arsenale una galea armata con due alberi, con il telaio dei remi e la poppa rialzata. Nessun dipinto usato qui mostra i colori di una galea, perciò seguono le navi tonde di Carpaccio."
+     },
+     "sourceIds": [
+      "debarbari",
+      "carpaccio-ursula"
+     ]
+    },
+    "date": {
+     "grade": "B",
+     "reason": {
+      "en": "Michael of Rhodes describes the merchant galleys in 1434, and the woodcut shows a rigged galley in the Arsenale in 1500.",
+      "it": "Michele da Rodi descrive le galee da mercato nel 1434 e la xilografia mostra una galea armata nell’Arsenale nel 1500."
+     },
+     "sourceIds": [
+      "michael-galleys",
+      "debarbari"
+     ]
+    }
+   }
+  },
+  "light-galley": {
+   "name": {
+    "en": "light galley (galea sottile)",
+    "it": "galea sottile"
+   },
+   "description": {
+    "en": "The war galley of the Venetian fleet: long, low and narrow, its oars grouped in threes on each bench, with one lateen mast.",
+    "it": "La galea da guerra della flotta veneziana: lunga, bassa e stretta, con i remi a gruppi di tre per banco e un albero a vela latina."
+   },
+   "years": [
+    1300,
+    1500
+   ],
+   "form": {
+    "hull": "galley",
+    "lengthM": 40,
+    "beamM": 5,
+    "freeboardM": 1.0,
+    "bowRiseM": 0.5,
+    "sternRiseM": 1.0,
+    "deckhouses": [
+     {
+      "from": 0,
+      "to": 0.08,
+      "widthShare": 0.8,
+      "heightM": 1.6,
+      "colour": "#b78170"
+     }
+    ],
+    "masts": [
+     {
+      "at": 0.6,
+      "heightM": 16,
+      "rig": "lateen",
+      "yardM": 28
+     }
+    ],
+    "colours": {
+     "hull": "#654e55",
+     "rig": "#957373"
+    }
+   },
+   "grades": {
+    "footprint": {
+     "grade": "C",
+     "reason": {
+      "en": "The 14th-century galley excavated at San Marco in Boccalama is 38 × 5 m; de Nicolò’s light galley of the mid-16th century, as Penzo reports it, is 42.4 × 5.0 m over the posts. The atlas draws 1500 at 40 × 5 m. Michael of Rhodes’s pages on its dimensions are lost.",
+      "it": "La galea del Trecento scavata a San Marco in Boccalama misura 38 × 5 m; la galea sottile di de Nicolò, della metà del Cinquecento, come la riporta Penzo, misura 42,4 × 5,0 m fra le sommità delle aste. L’atlante disegna il 1500 a 40 × 5 m. Le pagine di Michele da Rodi sulle sue misure sono perdute."
+     },
+     "sourceIds": [
+      "penzo-boccalama",
+      "penzo-navi-sottili",
+      "michael-galleys"
+     ]
+    },
+    "height": {
+     "grade": "D",
+     "reason": {
+      "en": "De Nicolò’s depth of 1.73 m gives about 1 m of freeboard, but no mast or yard was found: the 16 m mast and 28 m yard are placeholders, with the woodcut’s single mast.",
+      "it": "L’altezza di 1,73 m data da de Nicolò dà circa 1 m di bordo libero, ma non si sono trovati l’albero né l’antenna: l’albero di 16 m e l’antenna di 28 m sono valori provvisori, con l’unico albero della xilografia."
+     },
+     "sourceIds": [
+      "debarbari",
+      "penzo-navi-sottili"
+     ]
+    },
+    "appearance": {
+     "grade": "C",
+     "reason": {
+      "en": "The woodcut draws low galleys with oar frames and one mast, rowed off Castello and laid up in the Arsenale; the Boccalama graffito shows the oars in threes. Colours follow Carpaccio’s round ships.",
+      "it": "La xilografia disegna galee basse con il telaio dei remi e un albero, a remi davanti a Castello e in disarmo nell’Arsenale; il graffito di Boccalama mostra i remi a gruppi di tre. I colori seguono le navi tonde di Carpaccio."
+     },
+     "sourceIds": [
+      "debarbari",
+      "penzo-boccalama",
+      "carpaccio-ursula"
+     ]
+    },
+    "date": {
+     "grade": "B",
+     "reason": {
+      "en": "The Boccalama galley shows the type in the 14th century, and the woodcut shows light galleys in 1500.",
+      "it": "La galea di Boccalama attesta il tipo nel Trecento e la xilografia mostra galee sottili nel 1500."
+     },
+     "sourceIds": [
+      "penzo-boccalama",
+      "debarbari"
+     ]
+    }
+   }
+  },
+  "light-galley-laid-up": {
+   "name": {
+    "en": "light galley, laid up (galea sottile in disarmo)",
+    "it": "galea sottile in disarmo"
+   },
+   "description": {
+    "en": "A light galley laid up in the Arsenale’s old basin with no mast or yard, as the woodcut draws the galleys beside the Bucintoro.",
+    "it": "Una galea sottile in disarmo nella darsena vecchia dell’Arsenale, senza albero né antenna, come la xilografia disegna le galee accanto al Bucintoro."
+   },
+   "years": [
+    1300,
+    1500
+   ],
+   "form": {
+    "hull": "galley",
+    "lengthM": 40,
+    "beamM": 5,
+    "freeboardM": 1.0,
+    "bowRiseM": 0.5,
+    "sternRiseM": 1.0,
+    "deckhouses": [
+     {
+      "from": 0,
+      "to": 0.08,
+      "widthShare": 0.8,
+      "heightM": 1.6,
+      "colour": "#b78170"
+     }
+    ],
+    "masts": [],
+    "colours": {
+     "hull": "#654e55"
+    }
+   },
+   "grades": {
+    "footprint": {
+     "grade": "C",
+     "reason": {
+      "en": "The 14th-century galley excavated at San Marco in Boccalama is 38 × 5 m; de Nicolò’s light galley of the mid-16th century, as Penzo reports it, is 42.4 × 5.0 m over the posts. The atlas draws 1500 at 40 × 5 m. Michael of Rhodes’s pages on its dimensions are lost.",
+      "it": "La galea del Trecento scavata a San Marco in Boccalama misura 38 × 5 m; la galea sottile di de Nicolò, della metà del Cinquecento, come la riporta Penzo, misura 42,4 × 5,0 m fra le sommità delle aste. L’atlante disegna il 1500 a 40 × 5 m. Le pagine di Michele da Rodi sulle sue misure sono perdute."
+     },
+     "sourceIds": [
+      "penzo-boccalama",
+      "penzo-navi-sottili",
+      "michael-galleys"
+     ]
+    },
+    "height": {
+     "grade": "C",
+     "reason": {
+      "en": "De Nicolò’s depth of 1.73 m gives about 1 m of freeboard. Laid up, the galley carries no mast, as the woodcut draws it in the old basin.",
+      "it": "L’altezza di 1,73 m data da de Nicolò dà circa 1 m di bordo libero. In disarmo la galea non porta l’albero, come la xilografia la disegna nella darsena vecchia."
+     },
+     "sourceIds": [
+      "debarbari",
+      "penzo-navi-sottili"
+     ]
+    },
+    "appearance": {
+     "grade": "C",
+     "reason": {
+      "en": "The woodcut draws the galleys in the Arsenale’s old basin as low hulls without masts. Colours follow Carpaccio’s round ships.",
+      "it": "La xilografia disegna le galee nella darsena vecchia dell’Arsenale come scafi bassi senza alberi. I colori seguono le navi tonde di Carpaccio."
+     },
+     "sourceIds": [
+      "debarbari",
+      "carpaccio-ursula"
+     ]
+    },
+    "date": {
+     "grade": "B",
+     "reason": {
+      "en": "The Boccalama galley shows the type in the 14th century, and the woodcut shows light galleys in 1500.",
+      "it": "La galea di Boccalama attesta il tipo nel Trecento e la xilografia mostra galee sottili nel 1500."
+     },
+     "sourceIds": [
+      "penzo-boccalama",
+      "debarbari"
+     ]
+    }
+   }
+  },
+  "bucintoro": {
+   "name": {
+    "en": "Bucintoro of 1449",
+    "it": "Bucintoro del 1449"
+   },
+   "description": {
+    "en": "The doge’s ceremonial galley for the Marriage of the Sea, with rowers below and a covered saloon above. The hull of 1449 served until 1526 and lay afloat in the Arsenale’s old basin.",
+    "it": "La galea cerimoniale del doge per lo Sposalizio del mare, con i rematori sotto e una sala coperta sopra. Lo scafo del 1449 servì fino al 1526 e stava in acqua nella darsena vecchia dell’Arsenale."
+   },
+   "years": [
+    1449,
+    1526
+   ],
+   "form": {
+    "hull": "galley",
+    "lengthM": 34.8,
+    "beamM": 7.3,
+    "freeboardM": 1.6,
+    "bowRiseM": 0.6,
+    "sternRiseM": 1.2,
+    "deckhouses": [
+     {
+      "from": 0.1,
+      "to": 0.85,
+      "widthShare": 0.9,
+      "heightM": 2.4,
+      "colour": "#6b4a3a"
+     }
+    ],
+    "colours": {
+     "hull": "#4a3a33"
+    }
+   },
+   "grades": {
+    "footprint": {
+     "grade": "C",
+     "reason": {
+      "en": "No dimension of the 1449 hull is known. The atlas takes the last Bucintoro’s 34.8 × 7.3 m from Penzo; the woodcut draws the 1449 hull about as long as the two galleys beside it.",
+      "it": "Non si conosce alcuna misura dello scafo del 1449. L’atlante prende i 34,8 × 7,3 m dell’ultimo Bucintoro da Penzo; la xilografia disegna lo scafo del 1449 lungo all’incirca quanto le due galee accanto."
+     },
+     "sourceIds": [
+      "penzo-parade",
+      "debarbari"
+     ]
+    },
+    "height": {
+     "grade": "C",
+     "reason": {
+      "en": "Every known Bucintoro had two decks, rowers below and passengers above; the woodcut draws a low hull under an enclosed upper saloon. A 1.6 m deck and a 2.4 m saloon are inferred.",
+      "it": "Ogni Bucintoro conosciuto aveva due ponti, i rematori sotto e i passeggeri sopra; la xilografia disegna uno scafo basso sotto una sala superiore chiusa. Un ponte a 1,6 m e una sala di 2,4 m sono dedotti."
+     },
+     "sourceIds": [
+      "penzo-parade",
+      "debarbari"
+     ]
+    },
+    "appearance": {
+     "grade": "C",
+     "reason": {
+      "en": "The form is the woodcut’s: a long hull with a latticed, roofed upper saloon. No painting of the 1449 hull gives its colours, so the dark wood is a placeholder.",
+      "it": "La forma è quella della xilografia: uno scafo lungo con una sala superiore a graticcio e coperta. Nessun dipinto dello scafo del 1449 ne dà i colori, perciò il legno scuro è provvisorio."
+     },
+     "sourceIds": [
+      "debarbari"
+     ]
+    },
+    "date": {
+     "grade": "B",
+     "reason": {
+      "en": "Penzo dates the hull to 1449 under Doge Francesco Foscari and its successor to 1526; the woodcut shows it in the Arsenale in 1500, and Wikipedia notes that the Senate found it old in 1492.",
+      "it": "Penzo data lo scafo al 1449 sotto il doge Francesco Foscari e il successore al 1526; la xilografia lo mostra nell’Arsenale nel 1500 e Wikipedia ricorda che nel 1492 il Senato lo giudicava vecchio."
+     },
+     "sourceIds": [
+      "penzo-parade",
+      "debarbari",
+      "wiki-bucintoro"
+     ]
+    }
+   }
+  }
+ },
+ "moored": {
+  "rio": {
+   "per100m": [
+    1,
+    2.5,
+    6
+   ],
+   "mix": {
+    "gondola": 0.5,
+    "barca": 0.5
+   }
+  },
+  "canal": {
+   "per100m": [
+    0.5,
+    2,
+    6
+   ],
+   "mix": {
+    "gondola": 0.5,
+    "barca": 0.35,
+    "burchio": 0.15
+   }
+  },
+  "open": {
+   "per100m": [
+    0.5,
+    1.5,
+    4
+   ],
+   "mix": {
+    "barca": 0.45,
+    "gondola": 0.2,
+    "burchio": 0.25,
+    "nave-latina": 0.1
+   }
+  },
+  "grade": "C",
+  "reason": {
+   "en": "The woodcut draws few boats along palace fronts, about 0.1–0.2 per 100 m of bank on sampled stretches of the Grand Canal, but crowds them at landings, about 6 per 100 m at the Rialto market, and Carpaccio packs them below the bridge. The working values lie between: on the 1500 banks they give about 2,550 boats, a quarter of the roughly 10,000 gondolas counted in 1580.",
+   "it": "La xilografia disegna poche barche lungo le facciate dei palazzi, circa 0,1–0,2 ogni 100 m di riva nei tratti campione del Canal Grande, ma le affolla agli approdi, circa 6 ogni 100 m al mercato di Rialto, e Carpaccio le stipa sotto il ponte. I valori di lavoro stanno nel mezzo: sulle rive del 1500 danno circa 2.550 barche, un quarto delle circa 10.000 gondole contate nel 1580."
+  },
+  "sourceIds": [
+   "debarbari",
+   "carpaccio-rialto",
+   "wiki-gondola"
+  ]
+ },
+ "underWay": {
+  "rio": {
+   "count": [
+    30,
+    80,
+    160
+   ],
+   "mix": {
+    "gondola": 0.6,
+    "barca": 0.4
+   }
+  },
+  "canal": {
+   "count": [
+    40,
+    55,
+    70
+   ],
+   "mix": {
+    "gondola": 0.6,
+    "barca": 0.3,
+    "burchio": 0.1
+   }
+  },
+  "open": {
+   "count": [
+    50,
+    70,
+    90
+   ],
+   "mix": {
+    "barca": 0.55,
+    "gondola": 0.3,
+    "burchio": 0.1,
+    "nave-latina": 0.05
+   }
+  },
+  "grade": "C",
+  "reason": {
+   "en": "Counted on the woodcut: about 55 boats under way on the Grand Canal and about 70 on the open water round the city. The print hides most rii, so their count takes a fifth of the Grand Canal’s rate, about 80 boats on some 40 km of rio. Each boat is placed by rule, not where the print draws it.",
+   "it": "Contate sulla xilografia: circa 55 barche in navigazione sul Canal Grande e circa 70 nelle acque aperte intorno alla città. La stampa nasconde gran parte dei rii, perciò il loro numero usa un quinto della frequenza del Canal Grande, circa 80 barche su circa 40 km di rii. Ogni barca è collocata dalla regola, non dove la stampa la disegna."
+  },
+  "sourceIds": [
+   "debarbari"
+  ]
+ },
+ "berths": [
+  {
+   "id": "1500-molo-1",
+   "type": "nave-latina",
+   "coordinate": [
+    12.340523,
+    45.43278
+   ],
+   "bearing": 248,
+   "position": {
+    "grade": "B",
+    "reason": {
+     "en": "The woodcut draws this vessel moored off the Molo. The basin fit of five control points, with a held-out median error of 26 m, carries its waterline here, 40–110 m off the quay.",
+     "it": "La xilografia disegna questa imbarcazione ormeggiata al largo del Molo. L’adattamento del bacino su cinque punti di controllo, con errore mediano di verifica di 26 m, ne porta qui la linea di galleggiamento, a 40–110 m dalla riva."
+    },
+    "sourceIds": [
+     "debarbari"
+    ]
+   }
+  },
+  {
+   "id": "1500-molo-2",
+   "type": "nave-latina",
+   "coordinate": [
+    12.340854,
+    45.432817
+   ],
+   "bearing": 158,
+   "position": {
+    "grade": "B",
+    "reason": {
+     "en": "The woodcut draws this vessel moored off the Molo. The basin fit of five control points, with a held-out median error of 26 m, carries its waterline here, 40–110 m off the quay.",
+     "it": "La xilografia disegna questa imbarcazione ormeggiata al largo del Molo. L’adattamento del bacino su cinque punti di controllo, con errore mediano di verifica di 26 m, ne porta qui la linea di galleggiamento, a 40–110 m dalla riva."
+    },
+    "sourceIds": [
+     "debarbari"
+    ]
+   }
+  },
+  {
+   "id": "1500-molo-3",
+   "type": "nave-latina",
+   "coordinate": [
+    12.340809,
+    45.433047
+   ],
+   "bearing": 248,
+   "position": {
+    "grade": "B",
+    "reason": {
+     "en": "The woodcut draws this vessel moored off the Molo. The basin fit of five control points, with a held-out median error of 26 m, carries its waterline here, 40–110 m off the quay.",
+     "it": "La xilografia disegna questa imbarcazione ormeggiata al largo del Molo. L’adattamento del bacino su cinque punti di controllo, con errore mediano di verifica di 26 m, ne porta qui la linea di galleggiamento, a 40–110 m dalla riva."
+    },
+    "sourceIds": [
+     "debarbari"
+    ]
+   }
+  },
+  {
+   "id": "1500-molo-4",
+   "type": "nave-latina",
+   "coordinate": [
+    12.341319,
+    45.432792
+   ],
+   "bearing": 158,
+   "position": {
+    "grade": "B",
+    "reason": {
+     "en": "The woodcut draws this vessel moored off the Molo. The basin fit of five control points, with a held-out median error of 26 m, carries its waterline here, 40–110 m off the quay.",
+     "it": "La xilografia disegna questa imbarcazione ormeggiata al largo del Molo. L’adattamento del bacino su cinque punti di controllo, con errore mediano di verifica di 26 m, ne porta qui la linea di galleggiamento, a 40–110 m dalla riva."
+    },
+    "sourceIds": [
+     "debarbari"
+    ]
+   }
+  },
+  {
+   "id": "1500-molo-5",
+   "type": "nave-latina",
+   "coordinate": [
+    12.341609,
+    45.4328
+   ],
+   "bearing": 158,
+   "position": {
+    "grade": "B",
+    "reason": {
+     "en": "The woodcut draws this vessel moored off the Molo. The basin fit of five control points, with a held-out median error of 26 m, carries its waterline here, 40–110 m off the quay.",
+     "it": "La xilografia disegna questa imbarcazione ormeggiata al largo del Molo. L’adattamento del bacino su cinque punti di controllo, con errore mediano di verifica di 26 m, ne porta qui la linea di galleggiamento, a 40–110 m dalla riva."
+    },
+    "sourceIds": [
+     "debarbari"
+    ]
+   }
+  },
+  {
+   "id": "1500-molo-6",
+   "type": "burchio",
+   "coordinate": [
+    12.341707,
+    45.433179
+   ],
+   "bearing": 248,
+   "position": {
+    "grade": "B",
+    "reason": {
+     "en": "The woodcut draws this vessel moored off the Molo. The basin fit of five control points, with a held-out median error of 26 m, carries its waterline here, 40–110 m off the quay.",
+     "it": "La xilografia disegna questa imbarcazione ormeggiata al largo del Molo. L’adattamento del bacino su cinque punti di controllo, con errore mediano di verifica di 26 m, ne porta qui la linea di galleggiamento, a 40–110 m dalla riva."
+    },
+    "sourceIds": [
+     "debarbari"
+    ]
+   }
+  },
+  {
+   "id": "1500-paglia-1",
+   "type": "nave-latina",
+   "coordinate": [
+    12.342138,
+    45.43261
+   ],
+   "bearing": 175,
+   "position": {
+    "grade": "B",
+    "reason": {
+     "en": "The woodcut draws this vessel moored off the Molo. The basin fit of five control points, with a held-out median error of 26 m, carries its waterline here, 40–110 m off the quay.",
+     "it": "La xilografia disegna questa imbarcazione ormeggiata al largo del Molo. L’adattamento del bacino su cinque punti di controllo, con errore mediano di verifica di 26 m, ne porta qui la linea di galleggiamento, a 40–110 m dalla riva."
+    },
+    "sourceIds": [
+     "debarbari"
+    ]
+   }
+  },
+  {
+   "id": "1500-paglia-2",
+   "type": "nave-latina",
+   "coordinate": [
+    12.342342,
+    45.432692
+   ],
+   "bearing": 175,
+   "position": {
+    "grade": "B",
+    "reason": {
+     "en": "The woodcut draws this vessel moored off the Molo. The basin fit of five control points, with a held-out median error of 26 m, carries its waterline here, 40–110 m off the quay.",
+     "it": "La xilografia disegna questa imbarcazione ormeggiata al largo del Molo. L’adattamento del bacino su cinque punti di controllo, con errore mediano di verifica di 26 m, ne porta qui la linea di galleggiamento, a 40–110 m dalla riva."
+    },
+    "sourceIds": [
+     "debarbari"
+    ]
+   }
+  },
+  {
+   "id": "1500-paglia-3",
+   "type": "nave-latina",
+   "coordinate": [
+    12.342319,
+    45.433225
+   ],
+   "bearing": 265,
+   "position": {
+    "grade": "B",
+    "reason": {
+     "en": "The woodcut draws this vessel moored off the Molo. The basin fit of five control points, with a held-out median error of 26 m, carries its waterline here, 40–110 m off the quay.",
+     "it": "La xilografia disegna questa imbarcazione ormeggiata al largo del Molo. L’adattamento del bacino su cinque punti di controllo, con errore mediano di verifica di 26 m, ne porta qui la linea di galleggiamento, a 40–110 m dalla riva."
+    },
+    "sourceIds": [
+     "debarbari"
+    ]
+   }
+  },
+  {
+   "id": "1500-bacino-nave-1",
+   "type": "nave",
+   "coordinate": [
+    12.34202,
+    45.431343
+   ],
+   "bearing": 85,
+   "position": {
+    "grade": "C",
+    "reason": {
+     "en": "The woodcut draws a large ship with four masts at anchor in the basin, drawn here as the three-masted nave. The basin fit places it here, but the fit’s check across the basin misses by 164 m. Its bowsprit, hawse and anchor cable at the east end put the bow to the east.",
+     "it": "La xilografia disegna una grande nave a quattro alberi alla fonda nel bacino, resa qui come la nave a tre alberi. L’adattamento del bacino la colloca qui, ma la verifica dell’adattamento attraverso il bacino sbaglia di 164 m. Il bompresso, la cubia e la gomena dell’ancora all’estremità orientale mettono la prua a est."
+    },
+    "sourceIds": [
+     "debarbari"
+    ]
+   }
+  },
+  {
+   "id": "1500-bacino-nave-2",
+   "type": "nave",
+   "coordinate": [
+    12.338987,
+    45.430927
+   ],
+   "bearing": 265,
+   "position": {
+    "grade": "C",
+    "reason": {
+     "en": "The woodcut draws a large three-masted ship at anchor in the basin. The basin fit places it here, but the fit’s check across the basin misses by 164 m.",
+     "it": "La xilografia disegna una grande nave a tre alberi alla fonda nel bacino. L’adattamento del bacino la colloca qui, ma la verifica dell’adattamento attraverso il bacino sbaglia di 164 m."
+    },
+    "sourceIds": [
+     "debarbari"
+    ]
+   }
+  },
+  {
+   "id": "1500-dogana-nave-1",
+   "type": "nave",
+   "coordinate": [
+    12.33779,
+    45.431966
+   ],
+   "bearing": 85,
+   "position": {
+    "grade": "C",
+    "reason": {
+     "en": "The woodcut draws three large ships at anchor off the customs point. The basin fit places them here, at the western edge of its control points, where it is weak. Its bowsprit, hawse and anchor cable at the east end put the bow to the east.",
+     "it": "La xilografia disegna tre grandi navi alla fonda davanti alla punta della Dogana. L’adattamento del bacino le colloca qui, al margine occidentale dei suoi punti di controllo, dove è debole. Il bompresso, la cubia e la gomena dell’ancora all’estremità orientale mettono la prua a est."
+    },
+    "sourceIds": [
+     "debarbari"
+    ]
+   }
+  },
+  {
+   "id": "1500-dogana-nave-2",
+   "type": "nave",
+   "coordinate": [
+    12.337889,
+    45.431583
+   ],
+   "bearing": 175,
+   "position": {
+    "grade": "C",
+    "reason": {
+     "en": "The woodcut draws three large ships at anchor off the customs point. The basin fit places them here, at the western edge of its control points, where it is weak.",
+     "it": "La xilografia disegna tre grandi navi alla fonda davanti alla punta della Dogana. L’adattamento del bacino le colloca qui, al margine occidentale dei suoi punti di controllo, dove è debole."
+    },
+    "sourceIds": [
+     "debarbari"
+    ]
+   }
+  },
+  {
+   "id": "1500-dogana-nave-3",
+   "type": "nave",
+   "coordinate": [
+    12.33814,
+    45.430767
+   ],
+   "bearing": 70,
+   "position": {
+    "grade": "C",
+    "reason": {
+     "en": "The woodcut draws three large ships at anchor off the customs point. The basin fit places them here, at the western edge of its control points, where it is weak. Its bowsprit and anchor cable at the east end and its rudder at the west put the bow to the east.",
+     "it": "La xilografia disegna tre grandi navi alla fonda davanti alla punta della Dogana. L’adattamento del bacino le colloca qui, al margine occidentale dei suoi punti di controllo, dove è debole. Il bompresso e la gomena dell’ancora a est e il timone a ovest mettono la prua a est."
+    },
+    "sourceIds": [
+     "debarbari"
+    ]
+   }
+  },
+  {
+   "id": "1500-riva-inner-1",
+   "type": "nave-latina",
+   "coordinate": [
+    12.34311,
+    45.433483
+   ],
+   "bearing": 180,
+   "position": {
+    "grade": "C",
+    "reason": {
+     "en": "The woodcut draws a row of ships moored off the Riva degli Schiavoni. Each keeps its order and spacing between the Ponte della Paglia and the Arsenale canal, mapped onto the 1500 quay 30 m out; the basin fit does not reach this far east.",
+     "it": "La xilografia disegna una fila di navi ormeggiate davanti alla Riva degli Schiavoni. Ognuna conserva l’ordine e la distanza che ha nella stampa tra il Ponte della Paglia e il rio dell’Arsenale, riportati sulla riva del 1500 a 30 m dalla banchina; l’adattamento del bacino non arriva così a est."
+    },
+    "sourceIds": [
+     "debarbari"
+    ]
+   }
+  },
+  {
+   "id": "1500-riva-inner-2",
+   "type": "nave-latina",
+   "coordinate": [
+    12.343347,
+    45.433476
+   ],
+   "bearing": 180,
+   "position": {
+    "grade": "C",
+    "reason": {
+     "en": "The woodcut draws a row of ships moored off the Riva degli Schiavoni. Each keeps its order and spacing between the Ponte della Paglia and the Arsenale canal, mapped onto the 1500 quay 30 m out; the basin fit does not reach this far east.",
+     "it": "La xilografia disegna una fila di navi ormeggiate davanti alla Riva degli Schiavoni. Ognuna conserva l’ordine e la distanza che ha nella stampa tra il Ponte della Paglia e il rio dell’Arsenale, riportati sulla riva del 1500 a 30 m dalla banchina; l’adattamento del bacino non arriva così a est."
+    },
+    "sourceIds": [
+     "debarbari"
+    ]
+   }
+  },
+  {
+   "id": "1500-riva-inner-3",
+   "type": "nave-latina",
+   "coordinate": [
+    12.343566,
+    45.433512
+   ],
+   "bearing": 180,
+   "position": {
+    "grade": "C",
+    "reason": {
+     "en": "The woodcut draws a row of ships moored off the Riva degli Schiavoni. Each keeps its order and spacing between the Ponte della Paglia and the Arsenale canal, mapped onto the 1500 quay 30 m out; the basin fit does not reach this far east.",
+     "it": "La xilografia disegna una fila di navi ormeggiate davanti alla Riva degli Schiavoni. Ognuna conserva l’ordine e la distanza che ha nella stampa tra il Ponte della Paglia e il rio dell’Arsenale, riportati sulla riva del 1500 a 30 m dalla banchina; l’adattamento del bacino non arriva così a est."
+    },
+    "sourceIds": [
+     "debarbari"
+    ]
+   }
+  },
+  {
+   "id": "1500-riva-inner-4",
+   "type": "nave-latina",
+   "coordinate": [
+    12.343784,
+    45.433523
+   ],
+   "bearing": 180,
+   "position": {
+    "grade": "C",
+    "reason": {
+     "en": "The woodcut draws a row of ships moored off the Riva degli Schiavoni. Each keeps its order and spacing between the Ponte della Paglia and the Arsenale canal, mapped onto the 1500 quay 30 m out; the basin fit does not reach this far east.",
+     "it": "La xilografia disegna una fila di navi ormeggiate davanti alla Riva degli Schiavoni. Ognuna conserva l’ordine e la distanza che ha nella stampa tra il Ponte della Paglia e il rio dell’Arsenale, riportati sulla riva del 1500 a 30 m dalla banchina; l’adattamento del bacino non arriva così a est."
+    },
+    "sourceIds": [
+     "debarbari"
+    ]
+   }
+  },
+  {
+   "id": "1500-riva-inner-5",
+   "type": "nave-latina",
+   "coordinate": [
+    12.345278,
+    45.433462
+   ],
+   "bearing": 180,
+   "position": {
+    "grade": "C",
+    "reason": {
+     "en": "The woodcut draws a row of ships moored off the Riva degli Schiavoni. Each keeps its order and spacing between the Ponte della Paglia and the Arsenale canal, mapped onto the 1500 quay 30 m out; the basin fit does not reach this far east.",
+     "it": "La xilografia disegna una fila di navi ormeggiate davanti alla Riva degli Schiavoni. Ognuna conserva l’ordine e la distanza che ha nella stampa tra il Ponte della Paglia e il rio dell’Arsenale, riportati sulla riva del 1500 a 30 m dalla banchina; l’adattamento del bacino non arriva così a est."
+    },
+    "sourceIds": [
+     "debarbari"
+    ]
+   }
+  },
+  {
+   "id": "1500-riva-inner-6",
+   "type": "nave",
+   "coordinate": [
+    12.34557,
+    45.433438
+   ],
+   "bearing": 180,
+   "position": {
+    "grade": "C",
+    "reason": {
+     "en": "The woodcut draws a row of ships moored off the Riva degli Schiavoni. Each keeps its order and spacing between the Ponte della Paglia and the Arsenale canal, mapped onto the 1500 quay 30 m out; the basin fit does not reach this far east.",
+     "it": "La xilografia disegna una fila di navi ormeggiate davanti alla Riva degli Schiavoni. Ognuna conserva l’ordine e la distanza che ha nella stampa tra il Ponte della Paglia e il rio dell’Arsenale, riportati sulla riva del 1500 a 30 m dalla banchina; l’adattamento del bacino non arriva così a est."
+    },
+    "sourceIds": [
+     "debarbari"
+    ]
+   }
+  },
+  {
+   "id": "1500-riva-inner-7",
+   "type": "nave",
+   "coordinate": [
+    12.345789,
+    45.43342
+   ],
+   "bearing": 180,
+   "position": {
+    "grade": "C",
+    "reason": {
+     "en": "The woodcut draws a row of ships moored off the Riva degli Schiavoni. Each keeps its order and spacing between the Ponte della Paglia and the Arsenale canal, mapped onto the 1500 quay 30 m out; the basin fit does not reach this far east.",
+     "it": "La xilografia disegna una fila di navi ormeggiate davanti alla Riva degli Schiavoni. Ognuna conserva l’ordine e la distanza che ha nella stampa tra il Ponte della Paglia e il rio dell’Arsenale, riportati sulla riva del 1500 a 30 m dalla banchina; l’adattamento del bacino non arriva così a est."
+    },
+    "sourceIds": [
+     "debarbari"
+    ]
+   }
+  },
+  {
+   "id": "1500-riva-inner-8",
+   "type": "nave",
+   "coordinate": [
+    12.345971,
+    45.433404
+   ],
+   "bearing": 180,
+   "position": {
+    "grade": "C",
+    "reason": {
+     "en": "The woodcut draws a row of ships moored off the Riva degli Schiavoni. Each keeps its order and spacing between the Ponte della Paglia and the Arsenale canal, mapped onto the 1500 quay 30 m out; the basin fit does not reach this far east.",
+     "it": "La xilografia disegna una fila di navi ormeggiate davanti alla Riva degli Schiavoni. Ognuna conserva l’ordine e la distanza che ha nella stampa tra il Ponte della Paglia e il rio dell’Arsenale, riportati sulla riva del 1500 a 30 m dalla banchina; l’adattamento del bacino non arriva così a est."
+    },
+    "sourceIds": [
+     "debarbari"
+    ]
+   }
+  },
+  {
+   "id": "1500-riva-inner-9",
+   "type": "nave",
+   "coordinate": [
+    12.346117,
+    45.433321
+   ],
+   "bearing": 180,
+   "position": {
+    "grade": "C",
+    "reason": {
+     "en": "The woodcut draws a row of ships moored off the Riva degli Schiavoni. Each keeps its order and spacing between the Ponte della Paglia and the Arsenale canal, mapped onto the 1500 quay 30 m out; the basin fit does not reach this far east.",
+     "it": "La xilografia disegna una fila di navi ormeggiate davanti alla Riva degli Schiavoni. Ognuna conserva l’ordine e la distanza che ha nella stampa tra il Ponte della Paglia e il rio dell’Arsenale, riportati sulla riva del 1500 a 30 m dalla banchina; l’adattamento del bacino non arriva così a est."
+    },
+    "sourceIds": [
+     "debarbari"
+    ]
+   }
+  },
+  {
+   "id": "1500-riva-inner-10",
+   "type": "nave",
+   "coordinate": [
+    12.346355,
+    45.43334
+   ],
+   "bearing": 180,
+   "position": {
+    "grade": "C",
+    "reason": {
+     "en": "The woodcut draws a row of ships moored off the Riva degli Schiavoni. Each keeps its order and spacing between the Ponte della Paglia and the Arsenale canal, mapped onto the 1500 quay 30 m out; the basin fit does not reach this far east.",
+     "it": "La xilografia disegna una fila di navi ormeggiate davanti alla Riva degli Schiavoni. Ognuna conserva l’ordine e la distanza che ha nella stampa tra il Ponte della Paglia e il rio dell’Arsenale, riportati sulla riva del 1500 a 30 m dalla banchina; l’adattamento del bacino non arriva così a est."
+    },
+    "sourceIds": [
+     "debarbari"
+    ]
+   }
+  },
+  {
+   "id": "1500-riva-inner-11",
+   "type": "nave-latina",
+   "coordinate": [
+    12.346769,
+    45.433298
+   ],
+   "bearing": 180,
+   "position": {
+    "grade": "C",
+    "reason": {
+     "en": "The woodcut draws a row of ships moored off the Riva degli Schiavoni. Each keeps its order and spacing between the Ponte della Paglia and the Arsenale canal, mapped onto the 1500 quay 30 m out; the basin fit does not reach this far east.",
+     "it": "La xilografia disegna una fila di navi ormeggiate davanti alla Riva degli Schiavoni. Ognuna conserva l’ordine e la distanza che ha nella stampa tra il Ponte della Paglia e il rio dell’Arsenale, riportati sulla riva del 1500 a 30 m dalla banchina; l’adattamento del bacino non arriva così a est."
+    },
+    "sourceIds": [
+     "debarbari"
+    ]
+   }
+  },
+  {
+   "id": "1500-riva-inner-12",
+   "type": "nave-latina",
+   "coordinate": [
+    12.347006,
+    45.433312
+   ],
+   "bearing": 180,
+   "position": {
+    "grade": "C",
+    "reason": {
+     "en": "The woodcut draws a row of ships moored off the Riva degli Schiavoni. Each keeps its order and spacing between the Ponte della Paglia and the Arsenale canal, mapped onto the 1500 quay 30 m out; the basin fit does not reach this far east.",
+     "it": "La xilografia disegna una fila di navi ormeggiate davanti alla Riva degli Schiavoni. Ognuna conserva l’ordine e la distanza che ha nella stampa tra il Ponte della Paglia e il rio dell’Arsenale, riportati sulla riva del 1500 a 30 m dalla banchina; l’adattamento del bacino non arriva così a est."
+    },
+    "sourceIds": [
+     "debarbari"
+    ]
+   }
+  },
+  {
+   "id": "1500-riva-inner-13",
+   "type": "nave",
+   "coordinate": [
+    12.347484,
+    45.433212
+   ],
+   "bearing": 180,
+   "position": {
+    "grade": "C",
+    "reason": {
+     "en": "The woodcut draws a row of ships moored off the Riva degli Schiavoni. Each keeps its order and spacing between the Ponte della Paglia and the Arsenale canal, mapped onto the 1500 quay 30 m out; the basin fit does not reach this far east.",
+     "it": "La xilografia disegna una fila di navi ormeggiate davanti alla Riva degli Schiavoni. Ognuna conserva l’ordine e la distanza che ha nella stampa tra il Ponte della Paglia e il rio dell’Arsenale, riportati sulla riva del 1500 a 30 m dalla banchina; l’adattamento del bacino non arriva così a est."
+    },
+    "sourceIds": [
+     "debarbari"
+    ]
+   }
+  },
+  {
+   "id": "1500-riva-outer-1",
+   "type": "nave",
+   "coordinate": [
+    12.342782,
+    45.432912
+   ],
+   "bearing": 180,
+   "position": {
+    "grade": "C",
+    "reason": {
+     "en": "The woodcut draws a second row of ships moored side by side further out off the Riva degli Schiavoni. Each keeps its order and spacing between the Ponte della Paglia and the Arsenale canal, mapped onto the 1500 quay 90 m out.",
+     "it": "La xilografia disegna una seconda fila di navi ormeggiate fianco a fianco più al largo della Riva degli Schiavoni. Ognuna conserva l’ordine e la distanza che ha nella stampa tra il Ponte della Paglia e il rio dell’Arsenale, riportati sulla riva del 1500 a 90 m dalla banchina."
+    },
+    "sourceIds": [
+     "debarbari"
+    ]
+   }
+  },
+  {
+   "id": "1500-riva-outer-2",
+   "type": "nave",
+   "coordinate": [
+    12.343128,
+    45.432945
+   ],
+   "bearing": 180,
+   "position": {
+    "grade": "C",
+    "reason": {
+     "en": "The woodcut draws a second row of ships moored side by side further out off the Riva degli Schiavoni. Each keeps its order and spacing between the Ponte della Paglia and the Arsenale canal, mapped onto the 1500 quay 90 m out.",
+     "it": "La xilografia disegna una seconda fila di navi ormeggiate fianco a fianco più al largo della Riva degli Schiavoni. Ognuna conserva l’ordine e la distanza che ha nella stampa tra il Ponte della Paglia e il rio dell’Arsenale, riportati sulla riva del 1500 a 90 m dalla banchina."
+    },
+    "sourceIds": [
+     "debarbari"
+    ]
+   }
+  },
+  {
+   "id": "1500-riva-outer-3",
+   "type": "nave",
+   "coordinate": [
+    12.343365,
+    45.432936
+   ],
+   "bearing": 180,
+   "position": {
+    "grade": "C",
+    "reason": {
+     "en": "The woodcut draws a second row of ships moored side by side further out off the Riva degli Schiavoni. Each keeps its order and spacing between the Ponte della Paglia and the Arsenale canal, mapped onto the 1500 quay 90 m out.",
+     "it": "La xilografia disegna una seconda fila di navi ormeggiate fianco a fianco più al largo della Riva degli Schiavoni. Ognuna conserva l’ordine e la distanza che ha nella stampa tra il Ponte della Paglia e il rio dell’Arsenale, riportati sulla riva del 1500 a 90 m dalla banchina."
+    },
+    "sourceIds": [
+     "debarbari"
+    ]
+   }
+  },
+  {
+   "id": "1500-riva-outer-4",
+   "type": "nave",
+   "coordinate": [
+    12.343638,
+    45.432977
+   ],
+   "bearing": 180,
+   "position": {
+    "grade": "C",
+    "reason": {
+     "en": "The woodcut draws a second row of ships moored side by side further out off the Riva degli Schiavoni. Each keeps its order and spacing between the Ponte della Paglia and the Arsenale canal, mapped onto the 1500 quay 90 m out.",
+     "it": "La xilografia disegna una seconda fila di navi ormeggiate fianco a fianco più al largo della Riva degli Schiavoni. Ognuna conserva l’ordine e la distanza che ha nella stampa tra il Ponte della Paglia e il rio dell’Arsenale, riportati sulla riva del 1500 a 90 m dalla banchina."
+    },
+    "sourceIds": [
+     "debarbari"
+    ]
+   }
+  },
+  {
+   "id": "1500-riva-outer-5",
+   "type": "nave",
+   "coordinate": [
+    12.343894,
+    45.43299
+   ],
+   "bearing": 180,
+   "position": {
+    "grade": "C",
+    "reason": {
+     "en": "The woodcut draws a second row of ships moored side by side further out off the Riva degli Schiavoni. Each keeps its order and spacing between the Ponte della Paglia and the Arsenale canal, mapped onto the 1500 quay 90 m out.",
+     "it": "La xilografia disegna una seconda fila di navi ormeggiate fianco a fianco più al largo della Riva degli Schiavoni. Ognuna conserva l’ordine e la distanza che ha nella stampa tra il Ponte della Paglia e il rio dell’Arsenale, riportati sulla riva del 1500 a 90 m dalla banchina."
+    },
+    "sourceIds": [
+     "debarbari"
+    ]
+   }
+  },
+  {
+   "id": "1500-riva-outer-6",
+   "type": "nave",
+   "coordinate": [
+    12.344076,
+    45.432997
+   ],
+   "bearing": 180,
+   "position": {
+    "grade": "C",
+    "reason": {
+     "en": "The woodcut draws a second row of ships moored side by side further out off the Riva degli Schiavoni. Each keeps its order and spacing between the Ponte della Paglia and the Arsenale canal, mapped onto the 1500 quay 90 m out.",
+     "it": "La xilografia disegna una seconda fila di navi ormeggiate fianco a fianco più al largo della Riva degli Schiavoni. Ognuna conserva l’ordine e la distanza che ha nella stampa tra il Ponte della Paglia e il rio dell’Arsenale, riportati sulla riva del 1500 a 90 m dalla banchina."
+    },
+    "sourceIds": [
+     "debarbari"
+    ]
+   }
+  },
+  {
+   "id": "1500-riva-outer-7",
+   "type": "nave",
+   "coordinate": [
+    12.344276,
+    45.432997
+   ],
+   "bearing": 180,
+   "position": {
+    "grade": "C",
+    "reason": {
+     "en": "The woodcut draws a second row of ships moored side by side further out off the Riva degli Schiavoni. Each keeps its order and spacing between the Ponte della Paglia and the Arsenale canal, mapped onto the 1500 quay 90 m out.",
+     "it": "La xilografia disegna una seconda fila di navi ormeggiate fianco a fianco più al largo della Riva degli Schiavoni. Ognuna conserva l’ordine e la distanza che ha nella stampa tra il Ponte della Paglia e il rio dell’Arsenale, riportati sulla riva del 1500 a 90 m dalla banchina."
+    },
+    "sourceIds": [
+     "debarbari"
+    ]
+   }
+  },
+  {
+   "id": "1500-riva-outer-8",
+   "type": "nave",
+   "coordinate": [
+    12.344513,
+    45.432997
+   ],
+   "bearing": 180,
+   "position": {
+    "grade": "C",
+    "reason": {
+     "en": "The woodcut draws a second row of ships moored side by side further out off the Riva degli Schiavoni. Each keeps its order and spacing between the Ponte della Paglia and the Arsenale canal, mapped onto the 1500 quay 90 m out.",
+     "it": "La xilografia disegna una seconda fila di navi ormeggiate fianco a fianco più al largo della Riva degli Schiavoni. Ognuna conserva l’ordine e la distanza che ha nella stampa tra il Ponte della Paglia e il rio dell’Arsenale, riportati sulla riva del 1500 a 90 m dalla banchina."
+    },
+    "sourceIds": [
+     "debarbari"
+    ]
+   }
+  },
+  {
+   "id": "1500-riva-outer-9",
+   "type": "nave-latina",
+   "coordinate": [
+    12.344732,
+    45.432979
+   ],
+   "bearing": 180,
+   "position": {
+    "grade": "C",
+    "reason": {
+     "en": "The woodcut draws a second row of ships moored side by side further out off the Riva degli Schiavoni. Each keeps its order and spacing between the Ponte della Paglia and the Arsenale canal, mapped onto the 1500 quay 90 m out.",
+     "it": "La xilografia disegna una seconda fila di navi ormeggiate fianco a fianco più al largo della Riva degli Schiavoni. Ognuna conserva l’ordine e la distanza che ha nella stampa tra il Ponte della Paglia e il rio dell’Arsenale, riportati sulla riva del 1500 a 90 m dalla banchina."
+    },
+    "sourceIds": [
+     "debarbari"
+    ]
+   }
+  },
+  {
+   "id": "1500-riva-outer-10",
+   "type": "nave-latina",
+   "coordinate": [
+    12.344932,
+    45.432959
+   ],
+   "bearing": 180,
+   "position": {
+    "grade": "C",
+    "reason": {
+     "en": "The woodcut draws a second row of ships moored side by side further out off the Riva degli Schiavoni. Each keeps its order and spacing between the Ponte della Paglia and the Arsenale canal, mapped onto the 1500 quay 90 m out.",
+     "it": "La xilografia disegna una seconda fila di navi ormeggiate fianco a fianco più al largo della Riva degli Schiavoni. Ognuna conserva l’ordine e la distanza che ha nella stampa tra il Ponte della Paglia e il rio dell’Arsenale, riportati sulla riva del 1500 a 90 m dalla banchina."
+    },
+    "sourceIds": [
+     "debarbari"
+    ]
+   }
+  },
+  {
+   "id": "1500-riva-outer-11",
+   "type": "nave-latina",
+   "coordinate": [
+    12.345133,
+    45.432939
+   ],
+   "bearing": 180,
+   "position": {
+    "grade": "C",
+    "reason": {
+     "en": "The woodcut draws a second row of ships moored side by side further out off the Riva degli Schiavoni. Each keeps its order and spacing between the Ponte della Paglia and the Arsenale canal, mapped onto the 1500 quay 90 m out.",
+     "it": "La xilografia disegna una seconda fila di navi ormeggiate fianco a fianco più al largo della Riva degli Schiavoni. Ognuna conserva l’ordine e la distanza che ha nella stampa tra il Ponte della Paglia e il rio dell’Arsenale, riportati sulla riva del 1500 a 90 m dalla banchina."
+    },
+    "sourceIds": [
+     "debarbari"
+    ]
+   }
+  },
+  {
+   "id": "1500-riva-outer-12",
+   "type": "nave-latina",
+   "coordinate": [
+    12.345333,
+    45.433067
+   ],
+   "bearing": 180,
+   "position": {
+    "grade": "C",
+    "reason": {
+     "en": "The woodcut draws a second row of ships moored side by side further out off the Riva degli Schiavoni. Each keeps its order and spacing between the Ponte della Paglia and the Arsenale canal, mapped onto the 1500 quay 90 m out.",
+     "it": "La xilografia disegna una seconda fila di navi ormeggiate fianco a fianco più al largo della Riva degli Schiavoni. Ognuna conserva l’ordine e la distanza che ha nella stampa tra il Ponte della Paglia e il rio dell’Arsenale, riportati sulla riva del 1500 a 90 m dalla banchina."
+    },
+    "sourceIds": [
+     "debarbari"
+    ]
+   }
+  },
+  {
+   "id": "1500-riva-outer-13",
+   "type": "nave-latina",
+   "coordinate": [
+    12.345534,
+    45.432903
+   ],
+   "bearing": 180,
+   "position": {
+    "grade": "C",
+    "reason": {
+     "en": "The woodcut draws a second row of ships moored side by side further out off the Riva degli Schiavoni. Each keeps its order and spacing between the Ponte della Paglia and the Arsenale canal, mapped onto the 1500 quay 90 m out.",
+     "it": "La xilografia disegna una seconda fila di navi ormeggiate fianco a fianco più al largo della Riva degli Schiavoni. Ognuna conserva l’ordine e la distanza che ha nella stampa tra il Ponte della Paglia e il rio dell’Arsenale, riportati sulla riva del 1500 a 90 m dalla banchina."
+    },
+    "sourceIds": [
+     "debarbari"
+    ]
+   }
+  },
+  {
+   "id": "1500-riva-outer-14",
+   "type": "nave-latina",
+   "coordinate": [
+    12.345734,
+    45.432885
+   ],
+   "bearing": 180,
+   "position": {
+    "grade": "C",
+    "reason": {
+     "en": "The woodcut draws a second row of ships moored side by side further out off the Riva degli Schiavoni. Each keeps its order and spacing between the Ponte della Paglia and the Arsenale canal, mapped onto the 1500 quay 90 m out.",
+     "it": "La xilografia disegna una seconda fila di navi ormeggiate fianco a fianco più al largo della Riva degli Schiavoni. Ognuna conserva l’ordine e la distanza che ha nella stampa tra il Ponte della Paglia e il rio dell’Arsenale, riportati sulla riva del 1500 a 90 m dalla banchina."
+    },
+    "sourceIds": [
+     "debarbari"
+    ]
+   }
+  },
+  {
+   "id": "1500-riva-outer-15",
+   "type": "nave-latina",
+   "coordinate": [
+    12.345934,
+    45.432867
+   ],
+   "bearing": 180,
+   "position": {
+    "grade": "C",
+    "reason": {
+     "en": "The woodcut draws a second row of ships moored side by side further out off the Riva degli Schiavoni. Each keeps its order and spacing between the Ponte della Paglia and the Arsenale canal, mapped onto the 1500 quay 90 m out.",
+     "it": "La xilografia disegna una seconda fila di navi ormeggiate fianco a fianco più al largo della Riva degli Schiavoni. Ognuna conserva l’ordine e la distanza che ha nella stampa tra il Ponte della Paglia e il rio dell’Arsenale, riportati sulla riva del 1500 a 90 m dalla banchina."
+    },
+    "sourceIds": [
+     "debarbari"
+    ]
+   }
+  },
+  {
+   "id": "1500-riva-outer-16",
+   "type": "nave-latina",
+   "coordinate": [
+    12.346171,
+    45.432846
+   ],
+   "bearing": 180,
+   "position": {
+    "grade": "C",
+    "reason": {
+     "en": "The woodcut draws a second row of ships moored side by side further out off the Riva degli Schiavoni. Each keeps its order and spacing between the Ponte della Paglia and the Arsenale canal, mapped onto the 1500 quay 90 m out.",
+     "it": "La xilografia disegna una seconda fila di navi ormeggiate fianco a fianco più al largo della Riva degli Schiavoni. Ognuna conserva l’ordine e la distanza che ha nella stampa tra il Ponte della Paglia e il rio dell’Arsenale, riportati sulla riva del 1500 a 90 m dalla banchina."
+    },
+    "sourceIds": [
+     "debarbari"
+    ]
+   }
+  },
+  {
+   "id": "1500-riva-outer-17",
+   "type": "nave",
+   "coordinate": [
+    12.346386,
+    45.432828
+   ],
+   "bearing": 180,
+   "position": {
+    "grade": "C",
+    "reason": {
+     "en": "The woodcut draws a second row of ships moored side by side further out off the Riva degli Schiavoni. Each keeps its order and spacing between the Ponte della Paglia and the Arsenale canal, mapped onto the 1500 quay 90 m out.",
+     "it": "La xilografia disegna una seconda fila di navi ormeggiate fianco a fianco più al largo della Riva degli Schiavoni. Ognuna conserva l’ordine e la distanza che ha nella stampa tra il Ponte della Paglia e il rio dell’Arsenale, riportati sulla riva del 1500 a 90 m dalla banchina."
+    },
+    "sourceIds": [
+     "debarbari"
+    ]
+   }
+  },
+  {
+   "id": "1500-riva-outer-18",
+   "type": "nave",
+   "coordinate": [
+    12.346714,
+    45.432824
+   ],
+   "bearing": 180,
+   "position": {
+    "grade": "C",
+    "reason": {
+     "en": "The woodcut draws a second row of ships moored side by side further out off the Riva degli Schiavoni. Each keeps its order and spacing between the Ponte della Paglia and the Arsenale canal, mapped onto the 1500 quay 90 m out.",
+     "it": "La xilografia disegna una seconda fila di navi ormeggiate fianco a fianco più al largo della Riva degli Schiavoni. Ognuna conserva l’ordine e la distanza che ha nella stampa tra il Ponte della Paglia e il rio dell’Arsenale, riportati sulla riva del 1500 a 90 m dalla banchina."
+    },
+    "sourceIds": [
+     "debarbari"
+    ]
+   }
+  },
+  {
+   "id": "1500-riva-outer-19",
+   "type": "nave-latina",
+   "coordinate": [
+    12.347024,
+    45.43277
+   ],
+   "bearing": 180,
+   "position": {
+    "grade": "C",
+    "reason": {
+     "en": "The woodcut draws a second row of ships moored side by side further out off the Riva degli Schiavoni. Each keeps its order and spacing between the Ponte della Paglia and the Arsenale canal, mapped onto the 1500 quay 90 m out.",
+     "it": "La xilografia disegna una seconda fila di navi ormeggiate fianco a fianco più al largo della Riva degli Schiavoni. Ognuna conserva l’ordine e la distanza che ha nella stampa tra il Ponte della Paglia e il rio dell’Arsenale, riportati sulla riva del 1500 a 90 m dalla banchina."
+    },
+    "sourceIds": [
+     "debarbari"
+    ]
+   }
+  },
+  {
+   "id": "1500-riva-outer-20",
+   "type": "nave-latina",
+   "coordinate": [
+    12.347334,
+    45.432709
+   ],
+   "bearing": 180,
+   "position": {
+    "grade": "C",
+    "reason": {
+     "en": "The woodcut draws a second row of ships moored side by side further out off the Riva degli Schiavoni. Each keeps its order and spacing between the Ponte della Paglia and the Arsenale canal, mapped onto the 1500 quay 90 m out.",
+     "it": "La xilografia disegna una seconda fila di navi ormeggiate fianco a fianco più al largo della Riva degli Schiavoni. Ognuna conserva l’ordine e la distanza che ha nella stampa tra il Ponte della Paglia e il rio dell’Arsenale, riportati sulla riva del 1500 a 90 m dalla banchina."
+    },
+    "sourceIds": [
+     "debarbari"
+    ]
+   }
+  },
+  {
+   "id": "1500-castello-1",
+   "type": "nave-latina",
+   "coordinate": [
+    12.348843,
+    45.432453
+   ],
+   "bearing": 218,
+   "position": {
+    "grade": "C",
+    "reason": {
+     "en": "The woodcut draws ships moored off the Castello shore between the Arsenale canal and Sant’Antonio. Each keeps its order along the 1500 shore, 30, 90 or 190 m out as the print’s rows suggest; the eastern fit is too weak to place them.",
+     "it": "La xilografia disegna navi ormeggiate davanti alla riva di Castello tra il rio dell’Arsenale e Sant’Antonio. Ognuna conserva il suo ordine lungo la riva del 1500, a 30, 90 o 190 m come suggeriscono le file della stampa; l’adattamento orientale è troppo debole per collocarle."
+    },
+    "sourceIds": [
+     "debarbari"
+    ]
+   }
+  },
+  {
+   "id": "1500-castello-2",
+   "type": "nave-latina",
+   "coordinate": [
+    12.349377,
+    45.432189
+   ],
+   "bearing": 218,
+   "position": {
+    "grade": "C",
+    "reason": {
+     "en": "The woodcut draws ships moored off the Castello shore between the Arsenale canal and Sant’Antonio. Each keeps its order along the 1500 shore, 30, 90 or 190 m out as the print’s rows suggest; the eastern fit is too weak to place them.",
+     "it": "La xilografia disegna navi ormeggiate davanti alla riva di Castello tra il rio dell’Arsenale e Sant’Antonio. Ognuna conserva il suo ordine lungo la riva del 1500, a 30, 90 o 190 m come suggeriscono le file della stampa; l’adattamento orientale è troppo debole per collocarle."
+    },
+    "sourceIds": [
+     "debarbari"
+    ]
+   }
+  },
+  {
+   "id": "1500-castello-3",
+   "type": "nave",
+   "coordinate": [
+    12.349892,
+    45.431906
+   ],
+   "bearing": 218,
+   "position": {
+    "grade": "C",
+    "reason": {
+     "en": "The woodcut draws ships moored off the Castello shore between the Arsenale canal and Sant’Antonio. Each keeps its order along the 1500 shore, 30, 90 or 190 m out as the print’s rows suggest; the eastern fit is too weak to place them.",
+     "it": "La xilografia disegna navi ormeggiate davanti alla riva di Castello tra il rio dell’Arsenale e Sant’Antonio. Ognuna conserva il suo ordine lungo la riva del 1500, a 30, 90 o 190 m come suggeriscono le file della stampa; l’adattamento orientale è troppo debole per collocarle."
+    },
+    "sourceIds": [
+     "debarbari"
+    ]
+   }
+  },
+  {
+   "id": "1500-castello-4",
+   "type": "nave-latina",
+   "coordinate": [
+    12.350422,
+    45.431638
+   ],
+   "bearing": 218,
+   "position": {
+    "grade": "C",
+    "reason": {
+     "en": "The woodcut draws ships moored off the Castello shore between the Arsenale canal and Sant’Antonio. Each keeps its order along the 1500 shore, 30, 90 or 190 m out as the print’s rows suggest; the eastern fit is too weak to place them.",
+     "it": "La xilografia disegna navi ormeggiate davanti alla riva di Castello tra il rio dell’Arsenale e Sant’Antonio. Ognuna conserva il suo ordine lungo la riva del 1500, a 30, 90 o 190 m come suggeriscono le file della stampa; l’adattamento orientale è troppo debole per collocarle."
+    },
+    "sourceIds": [
+     "debarbari"
+    ]
+   }
+  },
+  {
+   "id": "1500-castello-5",
+   "type": "nave",
+   "coordinate": [
+    12.352251,
+    45.430794
+   ],
+   "bearing": 218,
+   "position": {
+    "grade": "C",
+    "reason": {
+     "en": "The woodcut draws ships moored off the Castello shore between the Arsenale canal and Sant’Antonio. Each keeps its order along the 1500 shore, 30, 90 or 190 m out as the print’s rows suggest; the eastern fit is too weak to place them.",
+     "it": "La xilografia disegna navi ormeggiate davanti alla riva di Castello tra il rio dell’Arsenale e Sant’Antonio. Ognuna conserva il suo ordine lungo la riva del 1500, a 30, 90 o 190 m come suggeriscono le file della stampa; l’adattamento orientale è troppo debole per collocarle."
+    },
+    "sourceIds": [
+     "debarbari"
+    ]
+   }
+  },
+  {
+   "id": "1500-castello-6",
+   "type": "nave-latina",
+   "coordinate": [
+    12.352925,
+    45.430486
+   ],
+   "bearing": 218,
+   "position": {
+    "grade": "C",
+    "reason": {
+     "en": "The woodcut draws ships moored off the Castello shore between the Arsenale canal and Sant’Antonio. Each keeps its order along the 1500 shore, 30, 90 or 190 m out as the print’s rows suggest; the eastern fit is too weak to place them.",
+     "it": "La xilografia disegna navi ormeggiate davanti alla riva di Castello tra il rio dell’Arsenale e Sant’Antonio. Ognuna conserva il suo ordine lungo la riva del 1500, a 30, 90 o 190 m come suggeriscono le file della stampa; l’adattamento orientale è troppo debole per collocarle."
+    },
+    "sourceIds": [
+     "debarbari"
+    ]
+   }
+  },
+  {
+   "id": "1500-castello-7",
+   "type": "nave",
+   "coordinate": [
+    12.353519,
+    45.430212
+   ],
+   "bearing": 218,
+   "position": {
+    "grade": "C",
+    "reason": {
+     "en": "The woodcut draws ships moored off the Castello shore between the Arsenale canal and Sant’Antonio. Each keeps its order along the 1500 shore, 30, 90 or 190 m out as the print’s rows suggest; the eastern fit is too weak to place them.",
+     "it": "La xilografia disegna navi ormeggiate davanti alla riva di Castello tra il rio dell’Arsenale e Sant’Antonio. Ognuna conserva il suo ordine lungo la riva del 1500, a 30, 90 o 190 m come suggeriscono le file della stampa; l’adattamento orientale è troppo debole per collocarle."
+    },
+    "sourceIds": [
+     "debarbari"
+    ]
+   }
+  },
+  {
+   "id": "1500-castello-8",
+   "type": "nave-latina",
+   "coordinate": [
+    12.354233,
+    45.430069
+   ],
+   "bearing": 218,
+   "position": {
+    "grade": "C",
+    "reason": {
+     "en": "The woodcut draws ships moored off the Castello shore between the Arsenale canal and Sant’Antonio. Each keeps its order along the 1500 shore, 30, 90 or 190 m out as the print’s rows suggest; the eastern fit is too weak to place them.",
+     "it": "La xilografia disegna navi ormeggiate davanti alla riva di Castello tra il rio dell’Arsenale e Sant’Antonio. Ognuna conserva il suo ordine lungo la riva del 1500, a 30, 90 o 190 m come suggeriscono le file della stampa; l’adattamento orientale è troppo debole per collocarle."
+    },
+    "sourceIds": [
+     "debarbari"
+    ]
+   }
+  },
+  {
+   "id": "1500-castello-9",
+   "type": "nave-latina",
+   "coordinate": [
+    12.354843,
+    45.429766
+   ],
+   "bearing": 218,
+   "position": {
+    "grade": "C",
+    "reason": {
+     "en": "The woodcut draws ships moored off the Castello shore between the Arsenale canal and Sant’Antonio. Each keeps its order along the 1500 shore, 30, 90 or 190 m out as the print’s rows suggest; the eastern fit is too weak to place them.",
+     "it": "La xilografia disegna navi ormeggiate davanti alla riva di Castello tra il rio dell’Arsenale e Sant’Antonio. Ognuna conserva il suo ordine lungo la riva del 1500, a 30, 90 o 190 m come suggeriscono le file della stampa; l’adattamento orientale è troppo debole per collocarle."
+    },
+    "sourceIds": [
+     "debarbari"
+    ]
+   }
+  },
+  {
+   "id": "1500-castello-10",
+   "type": "nave",
+   "coordinate": [
+    12.355336,
+    45.429464
+   ],
+   "bearing": 218,
+   "position": {
+    "grade": "C",
+    "reason": {
+     "en": "The woodcut draws ships moored off the Castello shore between the Arsenale canal and Sant’Antonio. Each keeps its order along the 1500 shore, 30, 90 or 190 m out as the print’s rows suggest; the eastern fit is too weak to place them.",
+     "it": "La xilografia disegna navi ormeggiate davanti alla riva di Castello tra il rio dell’Arsenale e Sant’Antonio. Ognuna conserva il suo ordine lungo la riva del 1500, a 30, 90 o 190 m come suggeriscono le file della stampa; l’adattamento orientale è troppo debole per collocarle."
+    },
+    "sourceIds": [
+     "debarbari"
+    ]
+   }
+  },
+  {
+   "id": "1500-castello-11",
+   "type": "nave-latina",
+   "coordinate": [
+    12.355812,
+    45.429146
+   ],
+   "bearing": 218,
+   "position": {
+    "grade": "C",
+    "reason": {
+     "en": "The woodcut draws ships moored off the Castello shore between the Arsenale canal and Sant’Antonio. Each keeps its order along the 1500 shore, 30, 90 or 190 m out as the print’s rows suggest; the eastern fit is too weak to place them.",
+     "it": "La xilografia disegna navi ormeggiate davanti alla riva di Castello tra il rio dell’Arsenale e Sant’Antonio. Ognuna conserva il suo ordine lungo la riva del 1500, a 30, 90 o 190 m come suggeriscono le file della stampa; l’adattamento orientale è troppo debole per collocarle."
+    },
+    "sourceIds": [
+     "debarbari"
+    ]
+   }
+  },
+  {
+   "id": "1500-castello-12",
+   "type": "nave-latina",
+   "coordinate": [
+    12.350071,
+    45.431533
+   ],
+   "bearing": 218,
+   "position": {
+    "grade": "C",
+    "reason": {
+     "en": "The woodcut draws ships moored off the Castello shore between the Arsenale canal and Sant’Antonio. Each keeps its order along the 1500 shore, 30, 90 or 190 m out as the print’s rows suggest; the eastern fit is too weak to place them.",
+     "it": "La xilografia disegna navi ormeggiate davanti alla riva di Castello tra il rio dell’Arsenale e Sant’Antonio. Ognuna conserva il suo ordine lungo la riva del 1500, a 30, 90 o 190 m come suggeriscono le file della stampa; l’adattamento orientale è troppo debole per collocarle."
+    },
+    "sourceIds": [
+     "debarbari"
+    ]
+   }
+  },
+  {
+   "id": "1500-castello-13",
+   "type": "nave",
+   "coordinate": [
+    12.35143,
+    45.430527
+   ],
+   "bearing": 218,
+   "position": {
+    "grade": "C",
+    "reason": {
+     "en": "The woodcut draws ships moored off the Castello shore between the Arsenale canal and Sant’Antonio. Each keeps its order along the 1500 shore, 30, 90 or 190 m out as the print’s rows suggest; the eastern fit is too weak to place them.",
+     "it": "La xilografia disegna navi ormeggiate davanti alla riva di Castello tra il rio dell’Arsenale e Sant’Antonio. Ognuna conserva il suo ordine lungo la riva del 1500, a 30, 90 o 190 m come suggeriscono le file della stampa; l’adattamento orientale è troppo debole per collocarle."
+    },
+    "sourceIds": [
+     "debarbari"
+    ]
+   }
+  },
+  {
+   "id": "1500-castello-14",
+   "type": "nave",
+   "coordinate": [
+    12.352269,
+    45.430144
+   ],
+   "bearing": 218,
+   "position": {
+    "grade": "C",
+    "reason": {
+     "en": "The woodcut draws ships moored off the Castello shore between the Arsenale canal and Sant’Antonio. Each keeps its order along the 1500 shore, 30, 90 or 190 m out as the print’s rows suggest; the eastern fit is too weak to place them.",
+     "it": "La xilografia disegna navi ormeggiate davanti alla riva di Castello tra il rio dell’Arsenale e Sant’Antonio. Ognuna conserva il suo ordine lungo la riva del 1500, a 30, 90 o 190 m come suggeriscono le file della stampa; l’adattamento orientale è troppo debole per collocarle."
+    },
+    "sourceIds": [
+     "debarbari"
+    ]
+   }
+  },
+  {
+   "id": "1500-castello-15",
+   "type": "nave",
+   "coordinate": [
+    12.353375,
+    45.429833
+   ],
+   "bearing": 218,
+   "position": {
+    "grade": "C",
+    "reason": {
+     "en": "The woodcut draws ships moored off the Castello shore between the Arsenale canal and Sant’Antonio. Each keeps its order along the 1500 shore, 30, 90 or 190 m out as the print’s rows suggest; the eastern fit is too weak to place them.",
+     "it": "La xilografia disegna navi ormeggiate davanti alla riva di Castello tra il rio dell’Arsenale e Sant’Antonio. Ognuna conserva il suo ordine lungo la riva del 1500, a 30, 90 o 190 m come suggeriscono le file della stampa; l’adattamento orientale è troppo debole per collocarle."
+    },
+    "sourceIds": [
+     "debarbari"
+    ]
+   }
+  },
+  {
+   "id": "1500-castello-16",
+   "type": "nave",
+   "coordinate": [
+    12.354255,
+    45.4294
+   ],
+   "bearing": 218,
+   "position": {
+    "grade": "C",
+    "reason": {
+     "en": "The woodcut draws ships moored off the Castello shore between the Arsenale canal and Sant’Antonio. Each keeps its order along the 1500 shore, 30, 90 or 190 m out as the print’s rows suggest; the eastern fit is too weak to place them.",
+     "it": "La xilografia disegna navi ormeggiate davanti alla riva di Castello tra il rio dell’Arsenale e Sant’Antonio. Ognuna conserva il suo ordine lungo la riva del 1500, a 30, 90 o 190 m come suggeriscono le file della stampa; l’adattamento orientale è troppo debole per collocarle."
+    },
+    "sourceIds": [
+     "debarbari"
+    ]
+   }
+  },
+  {
+   "id": "1500-castello-17",
+   "type": "nave",
+   "coordinate": [
+    12.355434,
+    45.428596
+   ],
+   "bearing": 218,
+   "position": {
+    "grade": "C",
+    "reason": {
+     "en": "The woodcut draws ships moored off the Castello shore between the Arsenale canal and Sant’Antonio. Each keeps its order along the 1500 shore, 30, 90 or 190 m out as the print’s rows suggest; the eastern fit is too weak to place them.",
+     "it": "La xilografia disegna navi ormeggiate davanti alla riva di Castello tra il rio dell’Arsenale e Sant’Antonio. Ognuna conserva il suo ordine lungo la riva del 1500, a 30, 90 o 190 m come suggeriscono le file della stampa; l’adattamento orientale è troppo debole per collocarle."
+    },
+    "sourceIds": [
+     "debarbari"
+    ]
+   }
+  },
+  {
+   "id": "1500-castello-18",
+   "type": "nave",
+   "coordinate": [
+    12.346799,
+    45.431767
+   ],
+   "bearing": 218,
+   "position": {
+    "grade": "C",
+    "reason": {
+     "en": "The woodcut draws ships moored off the Castello shore between the Arsenale canal and Sant’Antonio. Each keeps its order along the 1500 shore, 30, 90 or 190 m out as the print’s rows suggest; the eastern fit is too weak to place them.",
+     "it": "La xilografia disegna navi ormeggiate davanti alla riva di Castello tra il rio dell’Arsenale e Sant’Antonio. Ognuna conserva il suo ordine lungo la riva del 1500, a 30, 90 o 190 m come suggeriscono le file della stampa; l’adattamento orientale è troppo debole per collocarle."
+    },
+    "sourceIds": [
+     "debarbari"
+    ]
+   }
+  },
+  {
+   "id": "1500-castello-19",
+   "type": "nave",
+   "coordinate": [
+    12.348682,
+    45.430747
+   ],
+   "bearing": 218,
+   "position": {
+    "grade": "C",
+    "reason": {
+     "en": "The woodcut draws ships moored off the Castello shore between the Arsenale canal and Sant’Antonio. Each keeps its order along the 1500 shore, 30, 90 or 190 m out as the print’s rows suggest; the eastern fit is too weak to place them.",
+     "it": "La xilografia disegna navi ormeggiate davanti alla riva di Castello tra il rio dell’Arsenale e Sant’Antonio. Ognuna conserva il suo ordine lungo la riva del 1500, a 30, 90 o 190 m come suggeriscono le file della stampa; l’adattamento orientale è troppo debole per collocarle."
+    },
+    "sourceIds": [
+     "debarbari"
+    ]
+   }
+  },
+  {
+   "id": "1500-castello-galley-1",
+   "type": "light-galley",
+   "coordinate": [
+    12.349657,
+    45.429433
+   ],
+   "bearing": 127,
+   "position": {
+    "grade": "C",
+    "reason": {
+     "en": "The woodcut draws two galleys at rest and two under oars on the open water south-east of Castello, towards San Nicolò. They are placed 260–330 m off the Castello shore in the same order.",
+     "it": "La xilografia disegna due galee ferme e due a remi nelle acque aperte a sud-est di Castello, verso San Nicolò. Sono collocate a 260–330 m dalla riva di Castello nello stesso ordine."
+    },
+    "sourceIds": [
+     "debarbari"
+    ]
+   }
+  },
+  {
+   "id": "1500-castello-galley-2",
+   "type": "light-galley",
+   "coordinate": [
+    12.35028,
+    45.428928
+   ],
+   "bearing": 127,
+   "position": {
+    "grade": "C",
+    "reason": {
+     "en": "The woodcut draws two galleys at rest and two under oars on the open water south-east of Castello, towards San Nicolò. They are placed 260–330 m off the Castello shore in the same order.",
+     "it": "La xilografia disegna due galee ferme e due a remi nelle acque aperte a sud-est di Castello, verso San Nicolò. Sono collocate a 260–330 m dalla riva di Castello nello stesso ordine."
+    },
+    "sourceIds": [
+     "debarbari"
+    ]
+   }
+  },
+  {
+   "id": "1500-castello-galley-3",
+   "type": "light-galley",
+   "coordinate": [
+    12.353048,
+    45.427157
+   ],
+   "bearing": 117,
+   "position": {
+    "grade": "C",
+    "reason": {
+     "en": "The woodcut draws two galleys at rest and two under oars on the open water south-east of Castello, towards San Nicolò. They are placed 260–330 m off the Castello shore in the same order.",
+     "it": "La xilografia disegna due galee ferme e due a remi nelle acque aperte a sud-est di Castello, verso San Nicolò. Sono collocate a 260–330 m dalla riva di Castello nello stesso ordine."
+    },
+    "sourceIds": [
+     "debarbari"
+    ]
+   }
+  },
+  {
+   "id": "1500-castello-galley-4",
+   "type": "light-galley",
+   "coordinate": [
+    12.353925,
+    45.426346
+   ],
+   "bearing": 117,
+   "position": {
+    "grade": "C",
+    "reason": {
+     "en": "The woodcut draws two galleys at rest and two under oars on the open water south-east of Castello, towards San Nicolò. They are placed 260–330 m off the Castello shore in the same order.",
+     "it": "La xilografia disegna due galee ferme e due a remi nelle acque aperte a sud-est di Castello, verso San Nicolò. Sono collocate a 260–330 m dalla riva di Castello nello stesso ordine."
+    },
+    "sourceIds": [
+     "debarbari"
+    ]
+   }
+  },
+  {
+   "id": "1500-arsenale-bucintoro",
+   "type": "bucintoro",
+   "coordinate": [
+    12.350699,
+    45.4363
+   ],
+   "bearing": 20,
+   "position": {
+    "grade": "C",
+    "reason": {
+     "en": "The woodcut draws the Bucintoro afloat at the north end of the Arsenale’s old basin, as Wikipedia and Penzo also read it. The eastern fit is poor, so it lies on the axis of the basin’s plan.",
+     "it": "La xilografia disegna il Bucintoro in acqua all’estremità nord della darsena vecchia dell’Arsenale, come leggono anche Wikipedia e Penzo. L’adattamento orientale è debole, perciò sta sull’asse della pianta della darsena."
+    },
+    "sourceIds": [
+     "debarbari",
+     "wiki-bucintoro",
+     "penzo-parade",
+     "osm-darsena-vecchia"
+    ]
+   }
+  },
+  {
+   "id": "1500-arsenale-galley-1",
+   "type": "light-galley-laid-up",
+   "coordinate": [
+    12.350399,
+    45.435902
+   ],
+   "bearing": 20,
+   "position": {
+    "grade": "C",
+    "reason": {
+     "en": "The woodcut draws two galley hulls without masts beside the Bucintoro in the old basin. They lie side by side on the axis of the basin’s plan, south of it.",
+     "it": "La xilografia disegna due scafi di galea senza alberi accanto al Bucintoro nella darsena vecchia. Stanno affiancati sull’asse della pianta della darsena, a sud di esso."
+    },
+    "sourceIds": [
+     "debarbari",
+     "osm-darsena-vecchia"
+    ]
+   }
+  },
+  {
+   "id": "1500-arsenale-galley-2",
+   "type": "light-galley-laid-up",
+   "coordinate": [
+    12.350567,
+    45.435859
+   ],
+   "bearing": 20,
+   "position": {
+    "grade": "C",
+    "reason": {
+     "en": "The woodcut draws two galley hulls without masts beside the Bucintoro in the old basin. They lie side by side on the axis of the basin’s plan, south of it.",
+     "it": "La xilografia disegna due scafi di galea senza alberi accanto al Bucintoro nella darsena vecchia. Stanno affiancati sull’asse della pianta della darsena, a sud di esso."
+    },
+    "sourceIds": [
+     "debarbari",
+     "osm-darsena-vecchia"
+    ]
+   }
+  },
+  {
+   "id": "1500-arsenale-great-galley",
+   "type": "great-galley",
+   "coordinate": [
+    12.353934,
+    45.435859
+   ],
+   "bearing": 110,
+   "position": {
+    "grade": "C",
+    "reason": {
+     "en": "The woodcut draws a galley rigged with two masts, and another hull to its east, along the north row of covered slips of the 1325 basin. They lie 15 m off that row’s front on the 1500 plan of the basin.",
+     "it": "La xilografia disegna una galea armata con due alberi, e un altro scafo a est, lungo la fila nord degli scali coperti della darsena del 1325. Stanno a 15 m dal fronte di quella fila sulla pianta del 1500 della darsena."
+    },
+    "sourceIds": [
+     "debarbari",
+     "osm-darsena-grande"
+    ]
+   }
+  },
+  {
+   "id": "1500-arsenale-galley-3",
+   "type": "light-galley",
+   "coordinate": [
+    12.354657,
+    45.435675
+   ],
+   "bearing": 110,
+   "position": {
+    "grade": "C",
+    "reason": {
+     "en": "The woodcut draws a galley rigged with two masts, and another hull to its east, along the north row of covered slips of the 1325 basin. They lie 15 m off that row’s front on the 1500 plan of the basin.",
+     "it": "La xilografia disegna una galea armata con due alberi, e un altro scafo a est, lungo la fila nord degli scali coperti della darsena del 1325. Stanno a 15 m dal fronte di quella fila sulla pianta del 1500 della darsena."
+    },
+    "sourceIds": [
+     "debarbari",
+     "osm-darsena-grande"
+    ]
+   }
+  },
+  {
+   "id": "1500-dogana-south-1",
+   "type": "nave-latina",
+   "coordinate": [
+    12.336999,
+    45.430655
+   ],
+   "bearing": 133,
+   "position": {
+    "grade": "C",
+    "reason": {
+     "en": "The woodcut draws a row of ships moored stern-on along the Giudecca-canal side of the customs point. They are laid along the 1500 bank 22 m out, one every 25 m from the tip.",
+     "it": "La xilografia disegna una fila di navi ormeggiate di poppa lungo il lato della punta della Dogana sul canale della Giudecca. Sono disposte lungo la riva del 1500 a 22 m, una ogni 25 m dalla punta."
+    },
+    "sourceIds": [
+     "debarbari"
+    ]
+   }
+  },
+  {
+   "id": "1500-dogana-south-2",
+   "type": "nave-latina",
+   "coordinate": [
+    12.336724,
+    45.430527
+   ],
+   "bearing": 133,
+   "position": {
+    "grade": "C",
+    "reason": {
+     "en": "The woodcut draws a row of ships moored stern-on along the Giudecca-canal side of the customs point. They are laid along the 1500 bank 22 m out, one every 25 m from the tip.",
+     "it": "La xilografia disegna una fila di navi ormeggiate di poppa lungo il lato della punta della Dogana sul canale della Giudecca. Sono disposte lungo la riva del 1500 a 22 m, una ogni 25 m dalla punta."
+    },
+    "sourceIds": [
+     "debarbari"
+    ]
+   }
+  },
+  {
+   "id": "1500-dogana-south-3",
+   "type": "nave-latina",
+   "coordinate": [
+    12.336446,
+    45.430401
+   ],
+   "bearing": 133,
+   "position": {
+    "grade": "C",
+    "reason": {
+     "en": "The woodcut draws a row of ships moored stern-on along the Giudecca-canal side of the customs point. They are laid along the 1500 bank 22 m out, one every 25 m from the tip.",
+     "it": "La xilografia disegna una fila di navi ormeggiate di poppa lungo il lato della punta della Dogana sul canale della Giudecca. Sono disposte lungo la riva del 1500 a 22 m, una ogni 25 m dalla punta."
+    },
+    "sourceIds": [
+     "debarbari"
+    ]
+   }
+  },
+  {
+   "id": "1500-dogana-south-4",
+   "type": "nave-latina",
+   "coordinate": [
+    12.33617,
+    45.430273
+   ],
+   "bearing": 133,
+   "position": {
+    "grade": "C",
+    "reason": {
+     "en": "The woodcut draws a row of ships moored stern-on along the Giudecca-canal side of the customs point. They are laid along the 1500 bank 22 m out, one every 25 m from the tip.",
+     "it": "La xilografia disegna una fila di navi ormeggiate di poppa lungo il lato della punta della Dogana sul canale della Giudecca. Sono disposte lungo la riva del 1500 a 22 m, una ogni 25 m dalla punta."
+    },
+    "sourceIds": [
+     "debarbari"
+    ]
+   }
+  },
+  {
+   "id": "1500-dogana-north-1",
+   "type": "nave-latina",
+   "coordinate": [
+    12.336592,
+    45.431208
+   ],
+   "bearing": 5,
+   "position": {
+    "grade": "C",
+    "reason": {
+     "en": "Behind the customs sheds the woodcut shows the masts of about five ships moored in the mouth of the Grand Canal. Three are laid along the 1500 bank 21 m out, 30 m apart.",
+     "it": "Dietro i magazzini della Dogana la xilografia mostra gli alberi di circa cinque navi ormeggiate alla bocca del Canal Grande. Tre sono disposte lungo la riva del 1500 a 21 m, a 30 m l’una dall’altra."
+    },
+    "sourceIds": [
+     "debarbari"
+    ]
+   }
+  },
+  {
+   "id": "1500-dogana-north-2",
+   "type": "nave-latina",
+   "coordinate": [
+    12.336209,
+    45.431234
+   ],
+   "bearing": 5,
+   "position": {
+    "grade": "C",
+    "reason": {
+     "en": "Behind the customs sheds the woodcut shows the masts of about five ships moored in the mouth of the Grand Canal. Three are laid along the 1500 bank 21 m out, 30 m apart.",
+     "it": "Dietro i magazzini della Dogana la xilografia mostra gli alberi di circa cinque navi ormeggiate alla bocca del Canal Grande. Tre sono disposte lungo la riva del 1500 a 21 m, a 30 m l’una dall’altra."
+    },
+    "sourceIds": [
+     "debarbari"
+    ]
+   }
+  },
+  {
+   "id": "1500-dogana-north-3",
+   "type": "nave-latina",
+   "coordinate": [
+    12.335827,
+    45.43126
+   ],
+   "bearing": 5,
+   "position": {
+    "grade": "C",
+    "reason": {
+     "en": "Behind the customs sheds the woodcut shows the masts of about five ships moored in the mouth of the Grand Canal. Three are laid along the 1500 bank 21 m out, 30 m apart.",
+     "it": "Dietro i magazzini della Dogana la xilografia mostra gli alberi di circa cinque navi ormeggiate alla bocca del Canal Grande. Tre sono disposte lungo la riva del 1500 a 21 m, a 30 m l’una dall’altra."
+    },
+    "sourceIds": [
+     "debarbari"
+    ]
+   }
+  }
+ ],
+ "exclusions": [
+  {
+   "reason": {
+    "en": "The small craft rafted against the Molo and the Riva in the woodcut, and the ships whose masts alone show among the rows, are left to the mooring rule instead of being placed one by one.",
+    "it": "Le piccole imbarcazioni affiancate contro il Molo e la Riva nella xilografia, e le navi di cui si vedono solo gli alberi tra le file, sono lasciate alla regola degli ormeggi invece di essere collocate una per una."
+   }
+  },
+  {
+   "reason": {
+    "en": "The galley hulls drawn under the covered slips of the Arsenale, and the ship on the stocks in its open yard, stand on land and are not drawn as boats.",
+    "it": "Gli scafi di galea disegnati sotto gli scali coperti dell’Arsenale e la nave in costruzione sullo scalo del cantiere scoperto stanno a terra e non sono disegnati come imbarcazioni."
+   }
+  },
+  {
+   "reason": {
+    "en": "The sailing boats and rowed boats the woodcut draws far out on the lagoon, beyond the reach of the under-way rule, are not drawn; the boats under sail are drawn with their sails furled like the rest.",
+    "it": "Le barche a vela e a remi che la xilografia disegna lontano nella laguna, oltre la portata della regola della navigazione, non sono disegnate; le barche a vela sono disegnate con le vele raccolte come le altre."
+   }
+  }
+ ]
+}

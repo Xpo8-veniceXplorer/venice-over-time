@@ -11,7 +11,7 @@ import { sanNicoloId } from '../src/early-san-nicolo.js'
 import { earlySiteFeatures } from '../src/early-sites.js'
 
 const edge = 'lido-mainland-edge'
-const eras = ['421', 'c540', 'c700', 'c840']
+const eras = ['421', 'c540', 'c700', 'c840', 'c1000']
 const audit = auditEarlyPolygons()
 const edgeTerrain = eraId => audit.editions.find(edition => edition.eraId === eraId).terrain
   .filter(record => record.areaIds.includes(edge))
@@ -47,7 +47,7 @@ test('each Lido row states the number and area of its water-sensitive cells', ()
     assert.ok(limit.en.startsWith(count.en[sensitive.length]) || limit.en.includes(` ${count.en[sensitive.length]} `), eraId)
     assert.ok(limit.en.includes(`about ${km2.toFixed(1)} km²`), eraId)
     assert.ok(limit.it.includes(count.it[sensitive.length]) && limit.it.includes(`circa ${km2.toFixed(1).replace('.', ',')} km²`), eraId)
-    assert.equal(accuracy.en, 'Reconstructed from archaeology. No picture survives.')
+    assert.equal(accuracy.en, editions('en').find(era => era.id === eraId).accuracy)
   }
 })
 

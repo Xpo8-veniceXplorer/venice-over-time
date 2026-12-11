@@ -22,24 +22,31 @@ const along = line => line.slice(1).flatMap((b, i) => {
   const steps = Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]) * 4)
   return Array.from({ length: steps + 1 }, (_, k) => [a[0] + (b[0] - a[0]) * k / steps, a[1] + (b[1] - a[1]) * k / steps])
 })
+/** An upright triangle as `lowestOver` reads it: the line it stands on, between its two corners farthest apart in plan,
+ * and each corner's height and place along that line. */
+function standing(t) {
+  const corners = [0, 1, 2].map(k => [t[k * 3], t[k * 3 + 1], t[k * 3 + 2]])
+  const pairs = [[0, 1], [1, 2], [0, 2]].map(([i, j]) => [i, j, Math.hypot(corners[j][0] - corners[i][0], corners[j][1] - corners[i][1])])
+  const [i, j, length] = pairs.reduce((best, pair) => pair[2] > best[2] ? pair : best)
+  if (!(length > 0)) return undefined
+  const [dx, dy] = [(corners[j][0] - corners[i][0]) / length, (corners[j][1] - corners[i][1]) / length]
+  return { dx, dy, across: corners[i][0] * dy - corners[i][1] * dx, along: corners.map(([x, y]) => x * dx + y * dy), heights: corners.map(c => c[2]) }
+}
+
 /** The lowest height over a point of the upright triangles standing on a line through it, or Infinity where none does. */
 function lowestOver(triangles, [px, py]) {
   let lowest = Infinity
-  for (const t of triangles) {
-    const corners = [0, 1, 2].map(k => [t[k * 3], t[k * 3 + 1], t[k * 3 + 2]])
-    // The triangle stands on the line between its two corners farthest apart in plan.
-    const pairs = [[0, 1], [1, 2], [0, 2]].map(([i, j]) => [i, j, Math.hypot(corners[j][0] - corners[i][0], corners[j][1] - corners[i][1])])
-    const [i, j, length] = pairs.reduce((best, pair) => pair[2] > best[2] ? pair : best)
-    if (!(length > 0)) continue
-    const [dx, dy] = [(corners[j][0] - corners[i][0]) / length, (corners[j][1] - corners[i][1]) / length]
-    const offset = ([x, y]) => (x - px) * dx + (y - py) * dy
-    if (Math.abs((corners[i][0] - px) * dy - (corners[i][1] - py) * dx) > 0.01) continue
-    const u = corners.map(offset)
+  for (const line of triangles) {
+    if (!line) continue
+    const { dx, dy, across, along, heights } = line
+    if (Math.abs(across - (px * dy - py * dx)) > 0.01) continue
+    const here = px * dx + py * dy
+    const u = along.map(value => value - here)
     for (const [a, b] of [[0, 1], [1, 2], [2, 0]]) {
       if (Math.min(u[a], u[b]) > 0.005 || Math.max(u[a], u[b]) < -0.005) continue
       const share = Math.abs(u[b] - u[a]) < 1e-6 ? 0 : Math.min(1, Math.max(0, -u[a] / (u[b] - u[a])))
-      lowest = Math.min(lowest, corners[a][2] + (corners[b][2] - corners[a][2]) * share,
-        ...(Math.abs(u[a] - u[b]) < 1e-6 ? [corners[a][2], corners[b][2]] : []))
+      lowest = Math.min(lowest, heights[a] + (heights[b] - heights[a]) * share,
+        ...(Math.abs(u[a] - u[b]) < 1e-6 ? [heights[a], heights[b]] : []))
     }
   }
   return lowest
@@ -49,9 +56,15 @@ test('on the relief at every water level, no ground rises through a conjectural 
   for (const edition of editions) {
     const blocks = prepareEarlyBlocks(outputs[edition])
     for (const water of /** @type {const} */ (['low', 'working', 'high'])) {
-      const ground = (x, y) => reliefHeight(edition, water, lngLat(x, y))
+      // The relief under a point, read once for each millimetre.
+      const heights = new Map()
+      const ground = (x, y) => {
+        const key = Math.round(x * 1000) * 2 ** 26 + Math.round(y * 1000)
+        if (!heights.has(key)) heights.set(key, reliefHeight(edition, water, lngLat(x, y)))
+        return heights.get(key)
+      }
       const group = earlyBlockRoofGroup(blocks, origin, scale, '', { water, ground: point => reliefHeight(edition, water, point) })
-      /** @type {Map<string, number[][]>} */
+      /** @type {Map<string, ReturnType<typeof standing>[]>} */
       const upright = new Map()
       const drawn = new Set()
       for (const mesh of group.children) {
@@ -67,7 +80,7 @@ test('on the relief at every water level, no ground rises through a conjectural 
           if (id) drawn.add(id)
           if (wall || fence) {
             if (!upright.has(id)) upright.set(id, [])
-            upright.get(id).push([...positions.subarray(i, i + 9)])
+            upright.get(id).push(standing([...positions.subarray(i, i + 9)]))
           }
           if (wall) continue
           for (let k = i; k < i + 9 && k < positions.length; k += 3) {

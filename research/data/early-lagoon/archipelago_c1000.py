@@ -1,0 +1,261 @@
+"""Draw the Rivoalto islands at c. 1000 on the c. 840 archipelago of archipelago.py.
+
+research/notes/early/pre1000/island-geography.md (sections 4, 6 and 8), land-and-water-use.md and synthesis.md set
+what changed by c. 1000. Run from the repository root after archipelago.py:
+
+    uv run --with 'shapely==2.1.2' python -B research/data/early-lagoon/archipelago_c1000.py
+
+1. Natural ground. The firm ground and marsh islands of c. 840, unchanged: the note keeps the natural ground of
+   c. 840, and the water rises only 7 cm between the editions. Two marsh islands join them: the palude of San
+   Gregorio and the marsh of San Giorgio, which the 982 grant names.
+2. Made ground, Ammerman's soil won by fill. A patch round each place the research adds at c. 1000 (the eastern
+   reclamations licensed in 864–887, the Rialto Nova island round San Giovanni Elemosinario, the upper bend at
+   San Cassiano and Santa Maria Mater Domini, Luprio round San Giacomo dall'Orio, the join from San Marco to the
+   Rialto rise, and the churches of San Silvestro and San Samuele), Pietro Tribuno's civitas strip from the ducal
+   castle to Santa Maria Zobenigo, and eastern Dorsoduro along the Giudecca canal. Each patch is an ellipse with a
+   seeded wobble, as in archipelago.py. The made ground keeps off the firm ground, the lakes, the canal and the
+   places where the research puts no houses before 1000 (NEVER).
+3. Grand Canal. The centre line of c. 840 at narrower widths, within the note's 50–90 m north of Rialto and
+   90–130 m south. The strip each bank gains is made ground where it adjoins the islands.
+4. Lakes and ponds. The lakes of c. 840, the Badoer, Luprio and Frari waters grown into the marsh and made ground
+   round them, the piscina Poncianica added, and seeded ponds in the marsh, each kept a rim off the firm ground.
+   The fill round San Silvestro takes the church out of its piscina.
+5. Creeks. Those of c. 840 stay in rivoalto-archipelago.json; the made ground and lakes cover the ones they fill.
+6. Closed water (land-and-water-use.md). One salt-pan complex at the edge of the Rialto group, on the Luprio margin,
+   three at Murano, and the mill lake of San Giorgio. Each complex is a rectangle of the area of an older, cramped
+   complex; its position is a choice among the zones the note gives.
+
+The random wobble comes from SEED, so two runs give the same file. The c. 840 file is not changed.
+"""
+
+import json
+import math
+import random
+from pathlib import Path
+
+from shapely.geometry import Point, Polygon, shape
+from shapely.ops import unary_union
+
+from archipelago import (
+    LAKE_RIM, MIN_ISLAND_M2, SIMPLIFY_M, WOBBLE, bearing_along, blob, clean, draw, grand_canal, metres, multipolygon,
+    parts, point,
+)
+
+OUTPUT = Path(__file__).with_name("rivoalto-archipelago-c1000.json")
+BATHYMETRY = Path(__file__).with_name("bathymetry-2002.json")
+SEED = 1000
+
+# Grand Canal widths at c. 1000 at the measuring points of archipelago.py: about 10% narrower than c. 840 in the
+# northern reach and 15–20% in the southern, where the banks gained most.
+GRAND_CANAL_WIDTHS = [
+    ("San Marcuola", (12.32868, 45.44293), 58),
+    ("San Stae", (12.33064, 45.44132), 78),
+    ("Ca' d'Oro", (12.33391, 45.44088), 84),
+    ("Rialto bridge", (12.33593, 45.43804), 60),
+    ("Sant'Angelo", (12.33239, 45.43566), 118),
+    ("Ca' Foscari bend", (12.3266, 45.4345), 116),
+    ("Accademia", (12.32891, 45.43166), 122),
+]
+# Metres. The strip a bank gains from the narrower canal is made ground within this distance of the islands.
+BANK_REACH = 20
+
+# Made ground: (place, [lon, lat], hectares, aspect, bearing in degrees east of north, or None to follow the Grand
+# Canal). The positions are the parish cores of research/data/period-city/medieval-edges.json, the church locators of
+# research/data/early-1000-1100.json, or the places island-geography.md (section 8) names.
+MADE = [
+    # The reclamations "contra orientem" of 864–887, east of the Rialto rise towards Castello: between Santa Maria
+    # Formosa and San Lorenzo, Sant'Antonin between San Lorenzo and the Bragora, and San Martino between the Gemine
+    # and the Olivolo channel.
+    ("santa-maria-formosa-east", (12.3434, 45.4374), 2.5, 1.4, 90),
+    ("san-martino", (12.3482, 45.4345), 3.5, 1.4, 60),
+    ("sant-antonin", (12.3463, 45.4358), 2.0, 1.4, 20),
+    # The small Rialto Nova island round San Giovanni Elemosinario.
+    ("san-giovanni-elemosinario", (12.334528, 45.438694), 3.0, 1.4, None),
+    # The upper bend between San Cassiano and Santa Maria Mater Domini.
+    ("upper-bend", (12.3312, 45.4400), 3.5, 1.5, None),
+    # Luprio's tumbe round San Giacomo dall'Orio.
+    ("san-giacomo-dall-orio", (12.3277, 45.4399), 4.0, 1.4, None),
+    # From the ducal ground to the San Zulian rise at San Teodoro, and on to the Rialto rise at San Salvador.
+    ("san-teodoro", (12.3396, 45.4352), 1.0, 1.3, 0),
+    ("san-salvador", (12.33655, 45.43669), 2.0, 1.4, None),
+    # The churches of c. 1000 that stood in the water or marsh of c. 840: San Silvestro in its piscina, and San
+    # Samuele, whose 9th–11th-century floors were excavated, in the San Samuele marsh.
+    ("san-silvestro", (12.3334, 45.43743), 0.4, 1.2, None),
+    ("san-samuele", (12.32829, 45.43362), 0.6, 1.3, None),
+]
+# Pietro Tribuno's civitas strip of c. 900, from the ducal castle west to Santa Maria Zobenigo, 150–250 m deep
+# behind the bank (early-1000-1100.json, part tribuno-civitas). The ducal ground of c. 840 holds its eastern end; the
+# strip stops at the rio Batario, which crossed the Piazza until the late 12th century, about 50 m short of it.
+CIVITAS = [
+    (12.33215, 45.43205), (12.3340, 45.4321), (12.3356, 45.43225), (12.3372, 45.4327), (12.3384, 45.4331),
+    (12.33855, 45.4352), (12.3362, 45.43475), (12.3340, 45.4342), (12.3322, 45.4339), (12.3318, 45.4330),
+]
+# Metres. The strips are drawn with straight sides, like later fill, and corners rounded to this radius.
+CORNER = 20
+# Eastern Dorsoduro, made habitable in 864–887, along the Giudecca canal from Sant'Agnese to San Vio, about 100 m deep
+# from the canal's bank in the 2002 survey. The palude of San Gregorio, east of it, stays marsh.
+DORSODURO = [
+    (12.3262, 45.4285), (12.3332, 45.4278), (12.3332, 45.4296), (12.3300, 45.4298), (12.3262, 45.4306),
+]
+# Where the research puts no houses at any edition before c. 1000 (island-geography.md, section 8):
+# (place, [lon, lat], radius in metres). The made ground stays out of these discs.
+NEVER = [
+    ("north-cannaregio", (12.3290, 45.4472), 300),
+    ("biria", (12.3395, 45.4420), 120),
+    ("west-dorsoduro", (12.3110, 45.4330), 300),
+    ("san-gregorio-marsh", (12.3346, 45.4301), 50),
+    ("luprio-dorsoduro-marsh", (12.32473, 45.43571), 120),
+    ("frari-san-toma-ponds", (12.32636, 45.43687), 120),
+    ("san-pietro-marsh", (12.3575, 45.4385), 150),
+    ("east-castello", (12.3660, 45.4345), 250),
+    ("giudecca", (12.32366, 45.42687), 300),
+]
+# Natural marsh added at c. 1000: (place, [lon, lat], hectares, aspect, bearing).
+MARSH = [
+    # The palude of San Gregorio, south of the church to the rio terà dei Catecumeni, named until 1263–1292.
+    ("san-gregorio", (12.3346, 45.4301), 1.5, 1.5, 80),
+    # San Giorgio's marshes in the 982 grant, on the island south of San Marco.
+    ("san-giorgio", (12.3441, 45.4285), 4.5, 1.4, 70),
+]
+# The dry ground of San Giorgio Maggiore in 982: the church, its building and the vineyard beside it.
+SAN_GIORGIO_GROUND = ("san-giorgio-maggiore", (12.3435, 45.42915), 1.0, 1.4, 70)
+# Lakes at c. 1000 (island-geography.md, section 6): (lake, [lon, lat], hectares). Each joins the lake of c. 840 at
+# the same place, if any, and grows into the marsh and made ground round it, a rim off the firm ground.
+LAKES = [
+    # The Badoer lake, a mill lake by 1038.
+    ("lacus-badovariorum", (12.32241, 45.4403), 3.5),
+    ("lacus-luprio", (12.3262, 45.4411), 2.5),
+    # The lago dei Frari with the ponds at San Tomà, San Stin and San Pantalon.
+    ("lago-dei-frari", (12.32636, 45.43687), 3.5),
+    # North-west of San Giovanni Elemosinario, by the rio delle Becarie; filled for San Matteo in 1155.
+    ("piscina-poncianica", (12.3339, 45.4393), 1.0),
+]
+# Ponds in the marsh, beyond the named lakes: Dorigo counts about sixty ponds inside the later city in the 12th–13th
+# centuries, and the note puts the inner lakes and ponds at 10–20 ha by c. 1000. Their number, places and sizes are
+# seeded: PONDS ponds of POND_HECTARES, at least POND_APART metres apart, each a rim inside the marsh.
+PONDS = 22
+POND_HECTARES = (0.2, 0.3)
+POND_APART = 80
+# Closed water. Salt-pan complexes of 20–30 pans, about 10–15 ha each (Hocquet): (complex, [lon, lat] of its centre,
+# length and width in metres, bearing of its length in degrees east of north).
+SALT_PANS = {
+    # One complex at the edge of the Rialto group. Hocquet places salt pans on the margins of the Luprio marsh on both
+    # banks until about 1107, in west Dorsoduro until 1081 and in Castello from before 1046. The Luprio margin is
+    # chosen, on the flats west of the marsh between Luprio and Dorsoduro, beside the Luprio nucleus.
+    "rivoalto": [("luprio-margin", (12.3215, 45.4364), 380, 320, 0)],
+    # Three of the five complexes Hocquet counts at Murano in 1000–1050, against the edge of the Murano islands. One is
+    # De Arcones of 958, between the Murano marsh and the public channel to Torcello; the places of the others are
+    # chosen.
+    "murano": [
+        ("de-arcones", (12.3631, 45.4626), 350, 300, 60),
+        ("murano-north", (12.3500, 45.4653), 350, 300, 90),
+        ("murano-west", (12.3401, 45.4570), 350, 300, 0),
+    ],
+}
+# The lake of the ducal mill on San Giorgio, to be rebuilt in 982: (lake, [lon, lat], hectares). A tide-mill lake
+# was 1–5 ha (land-and-water-use.md).
+MILL_LAKES = [("san-giorgio", (12.3451, 45.4280), 1.5)]
+
+
+def rectangle(lonlat, length, width, bearing):
+    """A rectangle in local metres round a centre, its length `bearing` degrees east of north."""
+    centre, turn = point(lonlat), math.radians(bearing)
+    along = (math.sin(turn) * length / 2, math.cos(turn) * length / 2)
+    across = (math.cos(turn) * width / 2, -math.sin(turn) * width / 2)
+    return Polygon([(centre.x + sa * along[0] + sc * across[0], centre.y + sa * along[1] + sc * across[1])
+                    for sa, sc in ((-1, -1), (1, -1), (1, 1), (-1, 1))])
+
+
+def ellipse(rng, axis, entry, wobble=WOBBLE):
+    """A seeded patch of a MADE or MARSH entry, laid along the Grand Canal if it gives no bearing."""
+    _, lonlat, hectares, aspect, bearing = entry
+    centre = point(lonlat)
+    angle = bearing_along(axis, centre) if bearing is None else math.radians(90 - bearing)
+    return blob(rng, centre, hectares, aspect, angle, wobble)
+
+
+def strip(points):
+    """A straight-sided outline with rounded corners."""
+    outline = Polygon([point(lonlat) for lonlat in points])
+    return outline.buffer(-CORNER, quad_segs=4).buffer(CORNER, quad_segs=4)
+
+
+def ponds(rng, room):
+    """PONDS seeded ponds inside the room, apart from each other."""
+    west, south, east, north = room.bounds
+    placed = []
+    while len(placed) < PONDS:
+        hectares = rng.uniform(*POND_HECTARES)
+        at = Point(rng.uniform(west, east), rng.uniform(south, north))
+        reach = math.sqrt(hectares * 10_000 / math.pi) * 1.3
+        if room.buffer(-reach - LAKE_RIM).contains(at) and all(at.distance(other) >= POND_APART for other, _ in placed):
+            placed.append((at, blob(rng, at, hectares, 1.3, rng.uniform(0, math.pi))))
+    return unary_union([pond for _, pond in placed])
+
+
+def pieces(geometry):
+    """The areas of a geometry, without slivers."""
+    return unary_union([part for part in parts(geometry) if part.area >= MIN_ISLAND_M2])
+
+
+def main():
+    rng = random.Random(SEED)
+    c840 = draw()
+    axis, firm, islands = c840["axis"], c840["firm"], c840["islands"]
+    canal, widths = grand_canal(axis, c840["sites"], GRAND_CANAL_WIDTHS)
+    survey = metres(shape(json.loads(BATHYMETRY.read_text(encoding="utf-8"))["channels"]))
+
+    gregorio, giorgio = (ellipse(rng, axis, entry) for entry in MARSH)
+    church = ellipse(rng, axis, SAN_GIORGIO_GROUND)
+    patches = [ellipse(rng, axis, entry) for entry in MADE]
+    silvestro = patches[[entry[0] for entry in MADE].index("san-silvestro")]
+    never = unary_union([point(lonlat).buffer(radius, quad_segs=16) for _, lonlat, radius in NEVER])
+    fill = unary_union([*patches, strip(CIVITAS), strip(DORSODURO).difference(survey)])
+    fill = clean(fill.difference(never).difference(firm).difference(gregorio).difference(canal))
+
+    rimmed = firm.buffer(LAKE_RIM, quad_segs=8)
+    grown = unary_union([blob(rng, point(lonlat), hectares, 1.2, rng.uniform(0, math.pi)) for _, lonlat, hectares in LAKES])
+    lakes = unary_union([c840["lakes"], grown.intersection(unary_union([islands, fill]))]).difference(rimmed)
+    marsh = islands.difference(rimmed).difference(lakes.buffer(LAKE_RIM, quad_segs=8)).difference(fill)
+    lakes = unary_union([lakes, ponds(rng, marsh)]).difference(silvestro).difference(canal)
+    lakes = pieces(lakes).simplify(SIMPLIFY_M)
+    # The strip each bank gains where the canal narrows, however thin.
+    bank = pieces(c840["canal"].difference(canal).intersection(islands.buffer(BANK_REACH, quad_segs=4)).difference(never))
+    made = unary_union([fill, bank]).simplify(SIMPLIFY_M).difference(firm).difference(lakes)
+
+    mill = unary_union([blob(rng, point(lonlat), hectares, 1.3, rng.uniform(0, math.pi)) for _, lonlat, hectares in MILL_LAKES])
+    salt = {group: unary_union([rectangle(*entry[1:]) for entry in entries]) for group, entries in SALT_PANS.items()}
+
+    OUTPUT.write_text(json.dumps({
+        "method": {
+            "inputs": ["research/data/early-lagoon/archipelago.py (the c. 840 archipelago, drawn again in memory)",
+                       "research/notes/early/pre1000/island-geography.md (areas, widths, places and the zones without houses)",
+                       "research/notes/early/pre1000/land-and-water-use.md (lakes, salt pans and mill lakes)",
+                       "research/data/early-1000-1100.json (the civitas strip and church locators)",
+                       "research/data/early-lagoon/bathymetry-2002.json channels (kept out of the Dorsoduro strip)"],
+            "seed": SEED, "bankReachM": BANK_REACH,
+            "made": [[name, list(lonlat), hectares] for name, lonlat, hectares, *_ in MADE],
+            "civitas": [list(lonlat) for lonlat in CIVITAS],
+            "dorsoduro": [list(lonlat) for lonlat in DORSODURO],
+            "marsh": [[name, list(lonlat), hectares] for name, lonlat, hectares, *_ in MARSH],
+            "sanGiorgioGround": [SAN_GIORGIO_GROUND[0], list(SAN_GIORGIO_GROUND[1]), SAN_GIORGIO_GROUND[2]],
+            "lakes": [[name, list(lonlat), hectares] for name, lonlat, hectares in LAKES],
+            "saltPans": {group: [[name, list(lonlat), length, width] for name, lonlat, length, width, _ in entries]
+                         for group, entries in SALT_PANS.items()},
+            "millLakes": [[name, list(lonlat), hectares] for name, lonlat, hectares in MILL_LAKES],
+        },
+        "neverBefore1000": [[name, list(lonlat), radius] for name, lonlat, radius in NEVER],
+        "grandCanalWidths": widths,
+        "grandCanal": multipolygon(canal.simplify(SIMPLIFY_M)),
+        "made": multipolygon(made),
+        "lakes": multipolygon(lakes),
+        "sanGregorioMarsh": multipolygon(gregorio.simplify(SIMPLIFY_M)),
+        "sanGiorgioMarsh": multipolygon(giorgio.difference(church).difference(mill).simplify(SIMPLIFY_M)),
+        "sanGiorgioGround": multipolygon(church.difference(mill).simplify(SIMPLIFY_M)),
+        "millLakes": multipolygon(mill.simplify(SIMPLIFY_M)),
+        "saltPans": {group: multipolygon(pans) for group, pans in salt.items()},
+    }, separators=(",", ":")) + "\n")
+
+
+if __name__ == "__main__":
+    main()

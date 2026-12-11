@@ -1,3 +1,4 @@
+import { boatCard } from './boat-evidence.js'
 import { roofFittingCard } from './roof-fitting-evidence.js'
 import { campoFixtureCard } from './campo-fixture-evidence.js'
 import dorsoduroTodayAudit from '../public/reviews/district-audits/dorsoduro-today.json' with { type: 'json' }
@@ -347,6 +348,7 @@ export function santaCroce1913SampleCard(audit, id, locale) {
 export function featureCard(eraId, featureId, locale, properties = {}) {
   if (featureId === 'roof-fitting') return roofFittingCard(eraId, properties, locale)
   if (featureId === 'campo-fixture') return campoFixtureCard(eraId, properties, locale)
+  if (featureId === 'boat') return boatCard(eraId, properties, locale)
   const marketId = properties.building_id
   const market = featureId === 'ordinary-building' && marketRoof1997(eraId, marketId)
   if (market) {
