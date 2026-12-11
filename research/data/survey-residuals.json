@@ -2601,6 +2601,36 @@
       "area": "giudecca",
       "status": "not-covered",
       "reason": "The 1808 vector release has no building polygon in the Giudecca production area, so it supplies no Giudecca footprint to check."
+    },
+    {
+      "sheetId": "epfl-1808/murano",
+      "area": "murano",
+      "status": "not-covered",
+      "reason": "The 1808 vector release has no building polygon in the Murano production area, so it supplies no Murano footprint to check."
+    },
+    {
+      "sheetId": "epfl-1808/burano-torcello",
+      "area": "burano-torcello",
+      "status": "not-covered",
+      "reason": "The 1808 vector release has no building polygon in the Burano–Torcello production area, so it supplies no Burano–Torcello footprint to check."
+    },
+    {
+      "sheetId": "epfl-1808/sant-erasmo",
+      "area": "sant-erasmo",
+      "status": "not-covered",
+      "reason": "The 1808 vector release has no building polygon in the Sant’Erasmo production area, so it supplies no Sant’Erasmo footprint to check."
+    },
+    {
+      "sheetId": "epfl-1808/lido",
+      "area": "lido",
+      "status": "not-covered",
+      "reason": "The 1808 vector release has no building polygon in the Lido production area, so it supplies no Lido footprint to check."
+    },
+    {
+      "sheetId": "epfl-1808/minor-islands",
+      "area": "minor-islands",
+      "status": "not-covered",
+      "reason": "The 1808 vector release has no building polygon in the minor islands production area, so it supplies no minor islands footprint to check."
     }
   ],
   "austrianSheets": [

@@ -21,6 +21,7 @@ from shapely.geometry import LineString, box, mapping, shape
 
 from ..ctrn_survey import SOURCE_ID as CTRN
 from ..ctrn_survey import survey_records
+from .islands import AREAS as ISLAND_AREAS
 
 ROOT = Path(__file__).resolve().parents[2]
 DATA = ROOT / 'research' / 'data'
@@ -134,8 +135,11 @@ def parcel_ids(parcels):
 
 
 def production_areas():
+    """The city's production areas. The 1808 register maps no island area (research/data/survey-residuals.json)."""
     groups = defaultdict(list)
     for feature in json.loads((DATA / 'production-areas.geojson').read_text())['features']:
+        if feature['properties']['areaId'] in ISLAND_AREAS:
+            continue
         groups[feature['properties']['areaId']].append(project(polygonal(shape(feature['geometry']))))
     return {slug: union_all(parts) for slug, parts in sorted(groups.items())}
 

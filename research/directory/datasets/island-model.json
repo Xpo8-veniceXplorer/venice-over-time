@@ -1,0 +1,151 @@
+[
+ {
+  "path": "research/data/islands/murano.json",
+  "title": {
+   "en": "Dated input of the Murano island area",
+   "it": "Dati datati dell’area insulare Murano"
+  },
+  "summary": {
+   "en": "The editions from 1500 to 1997 for which the Murano area builder supplies built extent, kept and removed outlines, a storey rule, dated land and water, landmark states, grades and sources (research/notes/city/islands-bake.md). It supplies none yet, so the area draws no building before Today.",
+   "it": "Le edizioni dal 1500 al 1997 per cui chi costruisce l’area Murano fornisce l’estensione edificata, le sagome mantenute e tolte, una regola dei piani, terre e acque datate, gli stati dei monumenti, i gradi e le fonti (research/notes/city/islands-bake.md). Per ora non ne fornisce alcuna, perciò l’area non disegna edifici prima di oggi."
+  },
+  "editions": [
+   "1500",
+   "c1729",
+   "1846",
+   "c1863",
+   "c1886",
+   "1913",
+   "1997"
+  ],
+  "areas": [],
+  "places": [],
+  "licence": "CC-BY-4.0"
+ },
+ {
+  "path": "research/data/islands/burano-torcello.json",
+  "title": {
+   "en": "Dated input of the Burano–Torcello island area",
+   "it": "Dati datati dell’area insulare Burano–Torcello"
+  },
+  "summary": {
+   "en": "The editions from 1500 to 1997 for which the Burano–Torcello area builder supplies built extent, kept and removed outlines, a storey rule, dated land and water, landmark states, grades and sources (research/notes/city/islands-bake.md). It supplies none yet, so the area draws no building before Today.",
+   "it": "Le edizioni dal 1500 al 1997 per cui chi costruisce l’area Burano–Torcello fornisce l’estensione edificata, le sagome mantenute e tolte, una regola dei piani, terre e acque datate, gli stati dei monumenti, i gradi e le fonti (research/notes/city/islands-bake.md). Per ora non ne fornisce alcuna, perciò l’area non disegna edifici prima di oggi."
+  },
+  "editions": [
+   "1500",
+   "c1729",
+   "1846",
+   "c1863",
+   "c1886",
+   "1913",
+   "1997"
+  ],
+  "areas": [],
+  "places": [],
+  "licence": "CC-BY-4.0"
+ },
+ {
+  "path": "research/data/islands/sant-erasmo.json",
+  "title": {
+   "en": "Dated input of the Sant’Erasmo island area",
+   "it": "Dati datati dell’area insulare Sant’Erasmo"
+  },
+  "summary": {
+   "en": "The editions from 1500 to 1997 for which the Sant’Erasmo area builder supplies built extent, kept and removed outlines, a storey rule, dated land and water, landmark states, grades and sources (research/notes/city/islands-bake.md). It supplies none yet, so the area draws no building before Today.",
+   "it": "Le edizioni dal 1500 al 1997 per cui chi costruisce l’area Sant’Erasmo fornisce l’estensione edificata, le sagome mantenute e tolte, una regola dei piani, terre e acque datate, gli stati dei monumenti, i gradi e le fonti (research/notes/city/islands-bake.md). Per ora non ne fornisce alcuna, perciò l’area non disegna edifici prima di oggi."
+  },
+  "editions": [
+   "1500",
+   "c1729",
+   "1846",
+   "c1863",
+   "c1886",
+   "1913",
+   "1997"
+  ],
+  "areas": [],
+  "places": [],
+  "licence": "CC-BY-4.0"
+ },
+ {
+  "path": "research/data/islands/lido.json",
+  "title": {
+   "en": "Dated input of the Lido island area",
+   "it": "Dati datati dell’area insulare Lido"
+  },
+  "summary": {
+   "en": "The editions from 1500 to 1997 for which the Lido area builder supplies built extent, kept and removed outlines, a storey rule, dated land and water, landmark states, grades and sources (research/notes/city/islands-bake.md). It supplies none yet, so the area draws no building before Today.",
+   "it": "Le edizioni dal 1500 al 1997 per cui chi costruisce l’area Lido fornisce l’estensione edificata, le sagome mantenute e tolte, una regola dei piani, terre e acque datate, gli stati dei monumenti, i gradi e le fonti (research/notes/city/islands-bake.md). Per ora non ne fornisce alcuna, perciò l’area non disegna edifici prima di oggi."
+  },
+  "editions": [
+   "1500",
+   "c1729",
+   "1846",
+   "c1863",
+   "c1886",
+   "1913",
+   "1997"
+  ],
+  "areas": [],
+  "places": [],
+  "licence": "CC-BY-4.0"
+ },
+ {
+  "path": "research/data/islands/minor-islands.json",
+  "title": {
+   "en": "Dated input of the minor islands island area",
+   "it": "Dati datati dell’area insulare isole minori"
+  },
+  "summary": {
+   "en": "The editions from 1500 to 1997 for which the minor islands area builder supplies built extent, kept and removed outlines, a storey rule, dated land and water, landmark states, grades and sources (research/notes/city/islands-bake.md). It supplies none yet, so the area draws no building before Today.",
+   "it": "Le edizioni dal 1500 al 1997 per cui chi costruisce l’area isole minori fornisce l’estensione edificata, le sagome mantenute e tolte, una regola dei piani, terre e acque datate, gli stati dei monumenti, i gradi e le fonti (research/notes/city/islands-bake.md). Per ora non ne fornisce alcuna, perciò l’area non disegna edifici prima di oggi."
+  },
+  "editions": [
+   "1500",
+   "c1729",
+   "1846",
+   "c1863",
+   "c1886",
+   "1913",
+   "1997"
+  ],
+  "areas": [],
+  "places": [],
+  "licence": "CC-BY-4.0"
+ },
+ {
+  "path": "research/data/period-city/island-stock.geojson.gz",
+  "title": {
+   "en": "Today’s island building stock",
+   "it": "L’edificato insulare di oggi"
+  },
+  "summary": {
+   "en": "Every Today building of the five island areas: its footprint from the Regione Veneto building survey (IODL 2.0) or an OpenStreetMap outline (ODbL), its area, eaves height and how it was found (2008 LiDAR, OpenStreetMap tags, storey rule or type median), its façade type and its six grades. Written by scripts/island-stock.py.",
+   "it": "Ogni edificio di oggi delle cinque aree insulari: l’impronta dal rilievo degli edifici della Regione Veneto (IODL 2.0) o da una sagoma OpenStreetMap (ODbL), l’area, l’altezza di gronda e il modo in cui è stata ricavata (LiDAR del 2008, attributi OpenStreetMap, regola dei piani o mediana del tipo), il tipo di facciata e i sei gradi. Scritto da scripts/island-stock.py."
+  },
+  "editions": [
+   "today"
+  ],
+  "areas": [],
+  "places": [],
+  "licence": "ODbL-1.0"
+ },
+ {
+  "path": "research/data/period-city/island-stock-summary.json",
+  "title": {
+   "en": "Island stock summary",
+   "it": "Riepilogo dell’edificato insulare"
+  },
+  "summary": {
+   "en": "Counts for each island area: survey footprints, OpenStreetMap outlines and drawn walls, walls by footprint source, height method and grade, and the agreement of the LiDAR eaves proxy with OpenStreetMap heights and storey counts, with the source dates and the LiDAR cells read.",
+   "it": "Conteggi per ciascuna area insulare: impronte del rilievo, sagome OpenStreetMap e muri disegnati, muri per fonte dell’impronta, metodo dell’altezza e grado, e la concordanza dell’indicatore di gronda LiDAR con le altezze e i piani di OpenStreetMap, con le date delle fonti e le celle LiDAR lette."
+  },
+  "editions": [
+   "today"
+  ],
+  "areas": [],
+  "places": [],
+  "licence": "CC-BY-4.0"
+ }
+]

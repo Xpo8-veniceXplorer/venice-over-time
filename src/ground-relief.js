@@ -3,7 +3,7 @@ import {
   MeshLambertMaterial, NotEqualStencilFunc, ReplaceStencilOp, ShapeUtils, Vector2,
 } from 'three'
 import { bridgeDeckZoom } from './city-ground.js'
-import { cityModelBounds } from './lagoon-coverage.js'
+import { cityBounds, insideBounds, insideModel } from './lagoon-coverage.js'
 import { shadowStep } from './key-light.js'
 
 // Shadows lie just above the map's ground fills.
@@ -400,7 +400,7 @@ function inside([x, y], ring) {
  */
 export function attachBridgeDecks(map, scene, origin, scale, landmarks, forms) {
   const shadow = shadowMaterial()
-  const [west, south, east, north] = cityModelBounds
+  const [west, south, east, north] = cityBounds
   return attachTiles(map, scene, origin, scale, {
     casters: [{ layer: forms ? 'city-1500-bridges' : 'city-present-bridges', source: 'venice', sourceLayer: 'transportation' }],
     material: new MeshLambertMaterial({ vertexColors: true, side: DoubleSide }),
@@ -428,10 +428,13 @@ export function attachBridgeDecks(map, scene, origin, scale, landmarks, forms) {
       for (const [key, parts] of bridges) {
         const form = forms?.get(key)
         if (forms && !form) continue
-        // Outside the city model the lagoon context masks the map's bridges.
-        const clipped = parts.map(ring => [
+        // Outside the model the lagoon context masks the map's bridges. A bridge that reaches the city rectangle is cut
+        // at its edge, and an island bridge stands whole inside its island area.
+        const city = parts.some(ring => ring.some(point => insideBounds(point, cityBounds)))
+        if (!city && !parts.some(ring => ring.some(point => insideModel(point)))) continue
+        const clipped = city ? parts.map(ring => [
           ([lng]) => lng - west, ([lng]) => east - lng, ([, lat]) => lat - south, ([, lat]) => north - lat,
-        ].reduce(clipPolygon, ring)).filter(ring => ring.length >= 3)
+        ].reduce(clipPolygon, ring)).filter(ring => ring.length >= 3) : parts
         if (!clipped.length) continue
         const local = clipped.map(ring => ring.map(toLocal))
         const xs = local.flat().map(([x]) => x)

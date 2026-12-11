@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import test from 'node:test'
+import { islandAreas } from '../src/island-evidence.js'
 import { gunzipSync } from 'node:zlib'
 
 const attributes = ['appearance', 'date', 'footprint', 'height', 'position', 'roof']
@@ -18,7 +19,9 @@ test('the 1846 parcel export is traceable and reconciles to its summary', () => 
   const areas = JSON.parse(readFileSync(new URL('../research/data/production-areas.geojson', import.meta.url), 'utf8'))
   const cadastre = JSON.parse(readFileSync(new URL('../public/cadastre/source.json', import.meta.url), 'utf8'))
   /** @type {Record<string, number>} */
-  const byArea = Object.fromEntries(areas.features.map(({ properties }) => [properties.areaId, 0]))
+  // The 1808 register maps no island area (scripts/period_city/parcels_1846.py, production_areas).
+  const byArea = Object.fromEntries(areas.features.filter(({ properties }) => !Object.hasOwn(islandAreas, properties.areaId))
+    .map(({ properties }) => [properties.areaId, 0]))
   /** @type {Record<string, number>} */
   const byPersistence = {}
   /** @type {Record<string, number>} */
