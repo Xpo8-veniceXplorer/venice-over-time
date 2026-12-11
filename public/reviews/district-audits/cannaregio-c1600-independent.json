@@ -1,0 +1,299 @@
+{
+  "area": "cannaregio",
+  "edition": "c1600",
+  "key": "cannaregio/c1600",
+  "stage": "independent",
+  "status": "passed",
+  "reviewer": "Independent final review · Cannaregio c. 1600 (Claude Opus 5.5)",
+  "date": "2026-12-11",
+  "note": {
+    "en": "Passed: 3 of 185 applicable checks fail (1.6%), under the 2% threshold, so the three are fixed without a re-check. The 12 sampled houses stand in 1500 and c. 1729 on their 1808 parcels and hold at C. The reclaimed Fondamente Nove band also empties eight older roof units, 600 m² along its inner edge; Ca’ Vendramin keeps the wing of 1614 in its outline; and the San Giovanni Grisostomo bell tower is drawn finished although its own sources date completion to about 1604.",
+    "it": "Superata: 3 delle 185 verifiche applicabili danno esito negativo (1,6%), sotto la soglia del 2%, perciò le tre si correggono senza una nuova verifica. Le 12 case estratte stanno nel 1500 e nel 1729 circa sulle loro particelle del 1808 e reggono al grado C. La fascia di bonifica delle Fondamente Nove svuota anche otto unità di tetto più antiche, 600 m² lungo il suo margine interno; Ca’ Vendramin conserva nella sagoma l’ala del 1614; e il campanile di San Giovanni Grisostomo è disegnato finito, benché le sue stesse fonti ne datino il completamento al 1604 circa."
+  },
+  "record": "/reviews/district-audits/cannaregio-c1600-independent.json",
+  "reviewedHead": "7eb2636d8b32868adbc471d2c1f1999437d4ce30",
+  "method": {
+    "en": "Independent final review by Claude (Opus 5.5), which did not build c. 1600 or sign any of its earlier records, of origin/period-city-c1600 at 7eb2636d in its own checkout, in one pass. Twelve ordinary walls were drawn from the published tiles in the SHA-256 order of auditPlan in scripts/evidence-audit.mjs, from the population that scripts/city-audit-tiles.mjs piped to scripts/city-audit-inventory.py --era c1600 gives, and each was compared with its pinned EPFL 1808 parcel and register entry (release 15dafe2, checksums verified), with its 1500 variant and with its reader card in English and Italian. Every feature and event of the c. 1600 coverage row and every dated change of the packet in the area were traced to the event register, research/data/period-city/c1600-build.json, the c1600 entries of bake-overrides.json and their sources. The c. 1600 runs were decoded from the tiles to find ground built in both 1500 and c. 1729 but empty in c. 1600, and walls that overlap in c. 1600. Boats were tested against the c. 1600 walls and land surfaces, and the wellheads against the walls. A local build was opened in headless Chromium at the fixed review cameras of scripts/review-cameras.mjs and at close cameras on the dated sites, comparing 1500, c. 1600 and c. 1729. Screenshots stayed outside the checkout.",
+    "it": "Revisione finale indipendente di Claude (Opus 5.5), che non ha costruito il 1600 circa né firmato alcuna delle sue schede precedenti, su origin/period-city-c1600 a 7eb2636d, in una propria copia e in un solo passaggio. Dodici muri ordinari sono stati estratti dalle tessere pubblicate nell’ordine SHA-256 di auditPlan in scripts/evidence-audit.mjs, dalla popolazione che scripts/city-audit-tiles.mjs passato a scripts/city-audit-inventory.py --era c1600 restituisce, e ciascuno è stato confrontato con la particella EPFL del 1808 fissata e la sua voce di catasto (versione 15dafe2, impronte verificate), con la sua variante del 1500 e con la sua scheda nel lettore in inglese e in italiano. Ogni elemento ed evento della riga di copertura del 1600 circa e ogni cambiamento datato del pacchetto nell’area sono stati ricondotti al registro degli eventi, a research/data/period-city/c1600-build.json, alle voci c1600 di bake-overrides.json e alle loro fonti. Le serie del 1600 circa sono state decodificate dalle tessere per trovare il suolo costruito sia nel 1500 sia nel 1729 circa ma vuoto nel 1600 circa, e i muri che nel 1600 circa si sovrappongono. Le barche sono state confrontate con i muri e le superfici di terra del 1600 circa, e le vere da pozzo con i muri. Una build locale è stata aperta in Chromium headless dalle inquadrature fisse di scripts/review-cameras.mjs e da inquadrature ravvicinate sui siti datati, confrontando 1500, 1600 circa e 1729 circa. Le schermate sono rimaste fuori dalla copia di lavoro."
+  },
+  "sample": {
+    "run": "cannaregio-c1600-final-7eb2636d",
+    "drawnAt": "7eb2636d8b32868adbc471d2c1f1999437d4ce30",
+    "population": 3915,
+    "drawMethod": "auditPlan order of scripts/evidence-audit.mjs (SHA-256 of [area, era, run, id]); the first 12 IDs. Population from scripts/city-audit-tiles.mjs piped to scripts/city-audit-inventory.py --area cannaregio --era c1600.",
+    "ordinary": [
+      "roof-epfl1808-12040-block-fbefdd972d86974c",
+      "roof-epfl1808-14010-block-f638962bb2d06c4f",
+      "roof-epfl1808-12957-block-f4ba7ebb2a942e32",
+      "roof-epfl1808-10345-block-d7adcd09c5778797",
+      "roof-epfl1808-11247-block-5531eed3bd8b2cc2",
+      "roof-epfl1808-13664-block-fa059b645c35bc75",
+      "roof-epfl1808-8352-block-e9e01aba1be57a06",
+      "roof-epfl1808-14051-block-54a8eb5e8959beff",
+      "roof-epfl1808-10751-block-c649657539742614",
+      "roof-epfl1808-11474-block-796d2eaef769114a",
+      "roof-epfl1808-12224-block-509e1bd712ce87fe",
+      "roof-epfl1808-13660-block-fa059b645c35bc75"
+    ],
+    "mandatory": {
+      "features": [
+        "ponte-delle-guglie",
+        "ponte-degli-scalzi",
+        "rio-barba-frutariol-fill-before",
+        "rio-dei-do-ponti-cristo-fill-before",
+        "rio-dei-do-ponti-drio-la-chiesa-fill-before",
+        "rio-morto-farsetti-fill-before",
+        "rio-de-la-crea-fill-before",
+        "teatro-san-giovanni-grisostomo-built-site",
+        "fondamente-nove-sacche-filled-site-c1600",
+        "santa-lucia-before-rail-yards",
+        "san-michele-lagoon-before-cemetery",
+        "rio-de-san-leonardo"
+      ],
+      "events": [
+        "guglie-stone-replacement",
+        "ponte-delle-guglie-1823",
+        "ponte-delle-guglie-1987",
+        "ponte-degli-scalzi-1858",
+        "ponte-degli-scalzi-1934",
+        "period-city-rio-barba-frutariol-fill",
+        "period-city-rio-dei-do-ponti-cristo-fill",
+        "period-city-rio-dei-do-ponti-drio-la-chiesa-fill",
+        "period-city-rio-morto-farsetti-fill",
+        "period-city-rio-de-la-crea-fill",
+        "period-city-fondamente-nove-sacche-filled",
+        "period-city-teatro-san-giovanni-grisostomo-built",
+        "santa-lucia-1861",
+        "santa-lucia-1934",
+        "lagoon-railway-bridge",
+        "leonardo-fill"
+      ]
+    },
+    "datedChanges": [
+      {
+        "id": "ca-vendramin-calergi-built",
+        "checks": 6,
+        "state": "roof units of 1808 parcel 6199 (roof-epfl1808-11522-*)"
+      },
+      {
+        "id": "ghetto-novissimo",
+        "checks": 6,
+        "state": "houses of the event’s sixteen 1808 parcels, kept from c. 1729 with the recorded reason; all also stand in 1500"
+      },
+      {
+        "id": "santa-maria-di-nazareth-built",
+        "checks": 1,
+        "state": "reverted: the four c. 1729 walls are left out and 1500 draws nothing there, so the site is open ground"
+      },
+      {
+        "id": "santa-sofia-restructured",
+        "checks": 6,
+        "state": "reverted: the 1500 church at 9 m and bell tower at 19.21 m (height, roof and appearance D, as in 1500)"
+      },
+      {
+        "id": "san-marziale-rebuilt",
+        "checks": 6,
+        "state": "reverted: the 1500 church at 9 m"
+      },
+      {
+        "id": "santi-apostoli-rebuilt",
+        "checks": 6,
+        "state": "complete in 1575: the c. 1729 church (osm-1388008450-44637b01ae25cd79) stands"
+      },
+      {
+        "id": "san-felice-rebuilt",
+        "checks": 6,
+        "state": "complete in 1531: the c. 1729 church (osm-19269730-1c789dc784a60408) stands"
+      },
+      {
+        "id": "san-giovanni-grisostomo-campanile-built",
+        "checks": 6,
+        "state": "kept complete (osm-1629510362-14bba8ce62308626)"
+      },
+      {
+        "id": "fondamente-nove-quay",
+        "checks": 1,
+        "state": "kept as “after”: no edition draws a quay line; its 1600 state is recorded on the reclaimed band"
+      }
+    ]
+  },
+  "score": {
+    "applicable": 185,
+    "failed": 3,
+    "failurePercent": 1.6,
+    "threshold": 2,
+    "status": "passed",
+    "parts": {
+      "ordinary": 72,
+      "mandatoryFeatures": 53,
+      "mandatoryEvents": 16,
+      "datedChanges": 44
+    },
+    "basis": "Ordinary walls count six attributes. Each feature of the c. 1600 coverage row counts its grades other than N, and each event of the row its date. Each further dated change of the packet in the area counts the grades other than N of the c. 1600 feature that carries it, or its date where nothing is drawn. As in the c. 1729 San Polo record, features outside these checks that share a failure’s cause are listed for the fix, not scored."
+  },
+  "checks": [
+    {
+      "draw": 1,
+      "id": "roof-epfl1808-12040-block-fbefdd972d86974c",
+      "result": "holds",
+      "record": "wall matches 1808 parcel geometry 12040 (building): IoU 0.978, 98% inside; register: “Magazzeno d'affitto; Porzione di casa d'affitto in un piano unita al N° 6662”. Stands in 1500 with the same outline (IoU 1.0) and in c. 1729, so its presence in 1600 is bracketed. Height 6.2 m, the c. 1729 estimate (1500: 6.2 m). Grades CCCCCC, record b57, façade casa. All six hold at C."
+    },
+    {
+      "draw": 2,
+      "id": "roof-epfl1808-14010-block-f638962bb2d06c4f",
+      "result": "holds",
+      "record": "wall matches 1808 parcel geometry 14010 (building): IoU 0.996, 100% inside; register: “Simile [Casa d'affitto]”. Stands in 1500 with the same outline (IoU 1.0) and in c. 1729, so its presence in 1600 is bracketed. Height 12.4 m, the c. 1729 estimate (1500: 9.3 m). Grades CCCCCC, record b57, façade palazzetto. All six hold at C."
+    },
+    {
+      "draw": 3,
+      "id": "roof-epfl1808-12957-block-f4ba7ebb2a942e32",
+      "result": "holds",
+      "record": "wall matches 1808 parcel geometry 12957 (building): IoU 0.99, 100% inside; register: “Bottega e Magazzeno d'affitto - Seguono li subalterni delli Numeri di Mappa 7485. 7486. 7487. 7488; Casa d'affitto in parte del primo piano;”. Stands in 1500 with the same outline (IoU 1.0) and in c. 1729, so its presence in 1600 is bracketed. Height 15.5 m, the c. 1729 estimate (1500: 12.4 m). Grades CCCCCC, record b58, façade casa-a-schiera. All six hold at C."
+    },
+    {
+      "draw": 4,
+      "id": "roof-epfl1808-10345-block-d7adcd09c5778797",
+      "result": "holds",
+      "record": "wall matches 1808 parcel geometry 10345 (building): IoU 0.97, 98% inside; register: “Botteghe due d'affitto; Porzione di casa d'affitto al primo piano superiore al N° 5141; Porzione di casa di propria abitazione al secondo pi”. Stands in 1500 with the same outline (IoU 1.0) and in c. 1729, so its presence in 1600 is bracketed. Height 9.3 m, the c. 1729 estimate (1500: 6.2 m). Grades CCCCCC, record b56, façade casa. All six hold at C."
+    },
+    {
+      "draw": 5,
+      "id": "roof-epfl1808-11247-block-5531eed3bd8b2cc2",
+      "result": "holds",
+      "record": "wall matches 1808 parcel geometry 11247 (building, courtyard): IoU 0.723, 100% inside; register: “Casa d'affitto, e corte”. Stands in 1500 with the same outline (IoU 1.0) and in c. 1729, so its presence in 1600 is bracketed. Height 12.4 m, the c. 1729 estimate (1500: 9.3 m). Grades CCCCCC, record b57, façade palazzo. All six hold at C."
+    },
+    {
+      "draw": 6,
+      "id": "roof-epfl1808-13664-block-fa059b645c35bc75",
+      "result": "holds",
+      "record": "wall matches 1808 parcel geometry 13664 (building): IoU 0.99, 99% inside; register: “Casa e magazzeno d'affitto ”. Stands in 1500 with the same outline (IoU 1.0) and in c. 1729, so its presence in 1600 is bracketed. Height 9.3 m, the c. 1729 estimate (1500: 6.2 m). Grades CCCCCC, record b57, façade casa. All six hold at C."
+    },
+    {
+      "draw": 7,
+      "id": "roof-epfl1808-8352-block-e9e01aba1be57a06",
+      "result": "holds",
+      "record": "wall matches 1808 parcel geometry 8352 (building, courtyard): IoU 0.719, 100% inside; register: “Casa corte botega d'affitto”. Stands in 1500 with the same outline (IoU 1.0) and in c. 1729, so its presence in 1600 is bracketed. Height 9.3 m, the c. 1729 estimate (1500: 6.2 m). Grades CCCCCC, record b57, façade casa. All six hold at C."
+    },
+    {
+      "draw": 8,
+      "id": "roof-epfl1808-14051-block-54a8eb5e8959beff",
+      "result": "holds",
+      "record": "wall matches 1808 parcel geometry 14051 (building): IoU 0.985, 99% inside; register: “Botteghe due d'affitto; Porzione di casa d'affitto in tre piani unita al N° 8472”. Stands in 1500 with the same outline (IoU 1.0) and in c. 1729, so its presence in 1600 is bracketed. Height 6.2 m, the c. 1729 estimate (1500: 6.2 m). Grades CCCCCC, record b57, façade casa-a-schiera. All six hold at C."
+    },
+    {
+      "draw": 9,
+      "id": "roof-epfl1808-10751-block-c649657539742614",
+      "result": "holds",
+      "record": "wall matches 1808 parcel geometry 10751 (building): IoU 0.988, 100% inside; register: “Casa d'affitto”. Stands in 1500 with the same outline (IoU 1.0) and in c. 1729, so its presence in 1600 is bracketed. Height 6.2 m, the c. 1729 estimate (1500: 6.2 m). Grades CCCCCC, record b56, façade casa. All six hold at C."
+    },
+    {
+      "draw": 10,
+      "id": "roof-epfl1808-11474-block-796d2eaef769114a",
+      "result": "holds",
+      "record": "wall matches 1808 parcel geometry 11474 (building): IoU 0.99, 99% inside; register: “Casa con magazzeno d'affitto”. Stands in 1500 with the same outline (IoU 1.0) and in c. 1729, so its presence in 1600 is bracketed. Height 9.3 m, the c. 1729 estimate (1500: 6.2 m). Grades CCCCCC, record b56, façade palazzetto. All six hold at C."
+    },
+    {
+      "draw": 11,
+      "id": "roof-epfl1808-12224-block-509e1bd712ce87fe",
+      "result": "holds",
+      "record": "wall matches 1808 parcel geometry 12224 (building): IoU 0.982, 99% inside; register: “Casa di proprio uso”. Stands in 1500 with the same outline (IoU 1.0) and in c. 1729, so its presence in 1600 is bracketed. Height 6.2 m, the c. 1729 estimate (1500: 6.2 m). Grades CCCCCC, record b57, façade casa. All six hold at C."
+    },
+    {
+      "draw": 12,
+      "id": "roof-epfl1808-13660-block-fa059b645c35bc75",
+      "result": "holds",
+      "record": "wall matches 1808 parcel geometry 13660 (building, courtyard): IoU 0.68, 99% inside; register: “Casa d'affitto ”. Stands in 1500 with the same outline (IoU 1.0) and in c. 1729, so its presence in 1600 is bracketed. Height 6.2 m, the c. 1729 estimate (1500: 6.2 m). Grades CCCCCC, record b57, façade casa. All six hold at C."
+    }
+  ],
+  "failures": [
+    {
+      "id": "fondamente-nove-sacche-filled-site-c1600",
+      "attribute": "footprint",
+      "grade": "C",
+      "supportsGrade": false,
+      "record": "The reclaimed band is the 1500 water band (215,961 m²), but the c. 1600 treatment also removes the 1500 state of eight roof units whose 1500 outlines lie wholly outside the band (0% inside) on land built in 1500 and c. 1729. Their c. 1729 outlines lie 52–92% inside the band, so neither variant stands in c. 1600, and 600 m² of old fabric is bare along the band’s inner edge, between 12.336° and 12.342° E. Comparing 1500 and c. 1600 from the same camera (12.33760, 45.44345, zoom 18, pitch 45, bearing 200) shows the missing houses. The open question c1600-site-edges names this kind of edge, but the fix needs no new evidence.",
+      "sameCause": [
+        "roof-epfl1808-11095-way-20596-block-530e4796b5828514",
+        "roof-epfl1808-11114-block-530e4796b5828514",
+        "roof-epfl1808-11124-block-530e4796b5828514",
+        "roof-epfl1808-11184-block-82244e52a76e9780",
+        "roof-epfl1808-11230-block-c21bde1bcd5dd5ef",
+        "roof-epfl1808-8079-block-2857cb2bc150c697",
+        "roof-epfl1808-8394-block-f69dfdd1096a50f1",
+        "roof-epfl1808-8414-block-7c02a5a4e9a4323a"
+      ],
+      "fix": "Extend the 1500 variant of a unit to slot 0.5 where its 1500 outline lies outside the band and its c. 1729 successor is left out, or cut the c. 1729 outline at the band; then re-bake."
+    },
+    {
+      "id": "ca-vendramin-calergi-built",
+      "walls": [
+        "roof-epfl1808-11522-block-796d2eaef769114a",
+        "roof-epfl1808-11522-way-21660-block-796d2eaef769114a"
+      ],
+      "attribute": "footprint",
+      "grade": "C",
+      "supportsGrade": false,
+      "record": "The two roof units of 1808 parcel 6199 (1,034 m² and 870 m²) are carried back from c. 1729 with footprint C and the card’s generic note. The event row and the open question c1600-ca-vendramin-wing both say that this parcel already includes the wing Scamozzi enlarged over the garden in 1614 (Italian Wikipedia: “Nel 1614 i proprietari fecero ampliare l’ala destra … su progetto di Vincenzo Scamozzi”), so the drawn outline shows in 1600 a wing of 1614. The card neither says so nor cites ca-vendramin-calergi-built, which no wall or card cites.",
+      "fix": "Grade the footprint to what the evidence supports and say in the card that the outline includes the 1614 wing (or cut the wing once a source locates it), and cite the event on the palace’s units."
+    },
+    {
+      "id": "osm-1629510362-14bba8ce62308626",
+      "attribute": "date",
+      "grade": "C",
+      "supportsGrade": false,
+      "record": "The San Giovanni Grisostomo bell tower stands finished in c. 1600. Its event runs 1590–1604 and its own card says that Stringa’s edition of Sansovino (1604) has it “just finished” (“in questi giorni”) and that Levi (1890) says it was finished only in Stringa’s time. Only Italian Wikipedia gives 1590. The packet lists the event as complete without a recorded reason for preferring 1590, and the build rule marks works under way in 1600 as sites.",
+      "fix": "Mark the tower as a work under way in 1600, or record why 1590 is preferred over the contemporary account and grade the date to match."
+    }
+  ],
+  "observations": [
+    "Chimneys and altane: research/data/roof-fitting-rules.json has no c1600 edition, so fittingForm returns nothing and c. 1600 draws no chimney or altana anywhere, while 1500 and c. 1729 draw them from the same cameras (compare the Vendramin and Fondamente Nove frames). Not scored, as the fittings have their own records, but the edition looks barer than both neighbours and Arzenti’s view. Add c1600 to the rules with forms supported in both 1500 and c. 1729.",
+    "Carried-back cards: research/notes/city/period-city-1600.md says the reader adds that a feature is carried back from c. 1729 because no dated change between 1600 and 1729 removes it (C). No card does: pipelineEvidence replaces the ordinary note, and the sampled cards give the 1808 note with Ughi and the 1808 register for the date. The reasoning is recorded in the edition’s ordinary-building note and area panel, so the sampled dates hold at C, but the research note or the reader needs correcting.",
+    "Edition note: “checked against plans of 1597–1630” overstates the comparison. The plan compared is Scolari’s impression of 1603–1655, whose state the builder found to be after 1631, and Arzenti’s is a view of 1620–1630. The Italian matches the English.",
+    "Italian: the edition note, the c. 1600 notes of the sites, the market frontage, the Rialto roof and the wellhead dates, and the sampled cards (records b56, b57, b58, b59, b80 and b7 and their appearance sections) say the same in both languages.",
+    "Event rows: the six new rows (loggetta-built, prigioni-nuove-built, fabbriche-vecchie-built, fabbriche-nuove-built, ca-vendramin-calergi-built, arsenale-novissimo-slips-built) are graded C with primaryRecordMissing and corroborationPending, and their secondary sources say what the rows report. Only prigioni-nuove-built is cited by a tile or card, so the reader shows no dated change for the Fabbriche Vecchie, the Fabbriche Nuove or Ca’ Vendramin in c. 1600.",
+    "The Teatro San Giovanni Grisostomo site locator, carried from 1500, keeps footprint, height, roof and appearance D, where the c. 1600 locators give N to what is not drawn. It is a site locator, not a detailed site, and the 1500 review accepted it. Its outline also reaches about a metre over the rio, where moored boat c1600-m-o00paj overlaps it by 5.8 m² while lying on the water.",
+    "The Santa Sofia bell tower takes its 1500 state with height, roof and appearance D, as in 1500. It is a pipeline wall on a reverted site, not one of the detailed sites, so the D rule for detailed sites does not apply.",
+    "The open question c1600-ca-vendramin-wing is filed under cannaregio/c1729; cannaregio/c1600 now exists in the register.",
+    "The tall church components at 12.3389, 45.4430 (osm-1388040650-d2ec5bf8447f8245, 27 m), where the Gesuiti church of 1715–1729 stands, lie mostly in the reclaimed band and are left out in c. 1600, and 1500 draws no earlier church there, so c. 1600 shows none. That follows 1500 and is not scored here."
+  ],
+  "visual": {
+    "method": "Local vite build of 7eb2636d served on 127.0.0.1, headless Chromium 1280 × 800, the fixed cameras of scripts/review-cameras.mjs for the area and for its detailed sites, and close cameras at zoom 18 comparing 1500, c. 1600 and c. 1729. Screenshots kept outside the checkout.",
+    "files": [
+      "cannaregio-c1600-overview",
+      "cannaregio-c1600-boundary",
+      "ponte-delle-guglie-c1600-first",
+      "ponte-delle-guglie-c1600-second",
+      "ponte-delle-guglie-c1600-third",
+      "close: Fondamente Nove band 12.33760, 45.44345, zoom 18, pitch 45, bearing 200 (1500, c1600, c1729)",
+      "close: Ca’ Vendramin 12.33020, 45.44275, zoom 18, pitch 50, bearing 330 (1500, c1600, c1729)",
+      "close: Grisostomo tower 12.33714, 45.43923, zoom 18, pitch 60, bearing 200",
+      "close: Scalzi site 12.32210, 45.44135, zoom 18, pitch 50, bearing 0",
+      "close: Santa Sofia 12.33500, 45.44100, zoom 18, pitch 55, bearing 330",
+      "close: San Marziale 12.33285, 45.44392, zoom 18, pitch 55, bearing 0",
+      "close: Teatro San Giovanni Grisostomo 12.33812, 45.43898, zoom 18, pitch 50, bearing 0",
+      "close: Ghetto Novissimo 12.32850, 45.44480, zoom 18, pitch 50, bearing 0"
+    ],
+    "consoleErrors": 0,
+    "observation": "The Guglie arch, the reclaimed Fondamente Nove band, the open Scalzi site, the reverted Santa Sofia and San Marziale and the finished Grisostomo tower read as the build intends. Nothing floats. The gap failure shows from the Fondamente Nove camera: houses that stand in 1500 and c. 1729 along the band’s inner edge are missing in c. 1600.",
+    "boats": "696 c. 1600 boats in the area; no hull overlaps a c. 1600 wall, and none lies on c. 1600 land, reclaimed ground or a site locator except the one moored over the Grisostomo theatre locator’s edge on the rio.",
+    "wellheads": "Campo San Geremia (17.9 m from the nearest c. 1600 wall) and Campo Santi Apostoli (7.5 m) stand in c. 1600 as campo-fixtures-c1600.json lists, on open ground, graded C, C, C, N, C, C with the c. 1600 date reason."
+  },
+  "sources": [
+    "research/notes/city/period-city-1600.md and research/data/period-city/c1600.json: the 36 dated changes, the 25 reverted events and the source images.",
+    "research/data/period-city/c1600-build.json and the c1600 entries of research/data/period-city/bake-overrides.json.",
+    "research/data/period-city/events.json: every event of the three areas that changes between 1500 and c. 1729, and the six new rows.",
+    "research/directory/datasets/c1600-edition.json, research/directory/sources/c1600-edition.json and research/directory/gaps/c1600-edition.json: bilingual, and their claims match the build.",
+    "EPFL 1808 parcels and register entries, release 15dafe2, both checksums matching public/cadastre/source.json and scripts/period_city/bake.py.",
+    "Read online: canalgrandevenezia.it entries 57 and 59 (1520–1522, 1554 and about two years), Italian Wikipedia on Ca’ Vendramin Calergi (1614 wing) and on San Giovanni Grisostomo (1590 tower), the Rijksmuseum record and Commons files of Scolari’s plan and of Arzenti’s view (resolve)."
+  ],
+  "registryEntry": {
+    "status": "passed",
+    "reviewer": "Independent final review · Cannaregio c. 1600 (Claude Opus 5.5)",
+    "date": "2026-12-11",
+    "note": {
+      "en": "Passed: 3 of 185 applicable checks fail (1.6%), under the 2% threshold, so the three are fixed without a re-check. The 12 sampled houses stand in 1500 and c. 1729 on their 1808 parcels and hold at C. The reclaimed Fondamente Nove band also empties eight older roof units, 600 m² along its inner edge; Ca’ Vendramin keeps the wing of 1614 in its outline; and the San Giovanni Grisostomo bell tower is drawn finished although its own sources date completion to about 1604.",
+      "it": "Superata: 3 delle 185 verifiche applicabili danno esito negativo (1,6%), sotto la soglia del 2%, perciò le tre si correggono senza una nuova verifica. Le 12 case estratte stanno nel 1500 e nel 1729 circa sulle loro particelle del 1808 e reggono al grado C. La fascia di bonifica delle Fondamente Nove svuota anche otto unità di tetto più antiche, 600 m² lungo il suo margine interno; Ca’ Vendramin conserva nella sagoma l’ala del 1614; e il campanile di San Giovanni Grisostomo è disegnato finito, benché le sue stesse fonti ne datino il completamento al 1604 circa."
+    },
+    "record": "/reviews/district-audits/cannaregio-c1600-independent.json"
+  }
+}
