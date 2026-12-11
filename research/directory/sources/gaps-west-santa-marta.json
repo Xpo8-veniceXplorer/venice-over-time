@@ -4,7 +4,7 @@
     "title": "Santa Marta residence, construction site layout",
     "holder": "CMB",
     "type": "map",
-    "rights": "holder",
+    "rights": "unverified",
     "note": {
       "en": "CMB’s public project image identifies work areas and circulation. Date and reuse terms are unconfirmed.",
       "it": "La tavola pubblica di CMB individua aree di cantiere e percorsi. Data e condizioni di riuso da verificare."
@@ -17,19 +17,65 @@
     "type": "article",
     "rights": "cleared",
     "note": {
-      "en": "Public-domain newspaper report naming engineer Giuseppe Minio at work on the Magazzini Generali and describing the canal-side operation.",
+      "en": "The newspaper names Giuseppe Minio at work on the warehouses and describes the future rail link and quay operations.",
       "it": "Cronaca in pubblico dominio che nomina l’ingegnere Giuseppe Minio al lavoro ai Magazzini Generali e descrive l’attività prevista sulla banchina."
     }
   },
   {
     "url": "https://archive.org/details/GV1882-06/page/n89/mode/1up",
-    "title": "Gazzetta di Venezia, June 1882, scan leaf 89, notice mentioning the projected Cotonificio",
+    "title": "Gazzetta di Venezia, 24 June 1882, no. 167, p. 2, projected Cotonificio",
     "holder": "Biblioteca Nazionale Marciana / Internet Archive",
     "type": "article",
     "rights": "cleared",
     "note": {
       "en": "Public-domain city news that refers to the cotton mill as about to be realised.",
       "it": "Cronaca cittadina in pubblico dominio che presenta il cotonificio come di prossima attuazione."
+    }
+  },
+  {
+    "url": "https://archive.org/details/GV1882-04/page/n77/mode/1up",
+    "title": "Gazzetta di Venezia, 21 April 1882, p. 2, changes to the Magazzini Generali project",
+    "holder": "Biblioteca Nazionale Marciana / Internet Archive",
+    "type": "article",
+    "rights": "unverified",
+    "note": {
+      "en": "Lists modifications to the warehouse project previously deliberated on 22 December 1879.",
+      "it": "Elenca modifiche al progetto dei magazzini già discusso il 22 dicembre 1879."
+    }
+  },
+  {
+    "url": "https://www.anteferma.it/aob/index.php/antefermaopenbooks/catalog/book/PGV_DBB_o",
+    "title": "La Grande Venezia: Le strategie dello Iacp-Ater e il progetto per la città",
+    "creator": "Vittorio De Battisti Besi",
+    "date": "2024",
+    "holder": "Anteferma Edizioni",
+    "type": "book",
+    "rights": "unverified",
+    "note": {
+      "en": "The book is published under CC BY-NC-SA 4.0. Check rights for each reproduced archive plate or photograph.",
+      "it": "Il libro è pubblicato con licenza CC BY-NC-SA 4.0. Per ogni tavola d’archivio o fotografia riprodotta occorre verificare i diritti."
+    }
+  },
+  {
+    "url": "https://carezzonico.visitmuve.it/la-sede-e-la-storia/",
+    "title": "Ca’ Rezzonico, la sede e la storia",
+    "holder": "Fondazione Musei Civici di Venezia",
+    "type": "web",
+    "rights": "unverified",
+    "note": {
+      "en": "The museum’s Italian account dates the Bon and Rezzonico campaigns and the interruption after 1682.",
+      "it": "La scheda italiana del museo data i cantieri Bon e Rezzonico e l’interruzione dopo il 1682."
+    }
+  },
+  {
+    "url": "https://carezzonico.visitmuve.it/en/layout-and-collections/first-floor/",
+    "title": "Ca’ Rezzonico, collection on the first floor",
+    "holder": "Fondazione Musei Civici di Venezia",
+    "type": "web",
+    "rights": "unverified",
+    "note": {
+      "en": "The ballroom and Nuptial Allegory Room entries date surviving frescoes to 1751 and winter 1757.",
+      "it": "Le schede del salone da ballo e della sala dell’Allegoria nuziale datano gli affreschi conservati al 1751 e all’inverno del 1757."
     }
   }
 ]
