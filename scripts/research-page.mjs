@@ -155,8 +155,12 @@ export function buildIndex(root = repoRoot) {
     }
   }
   for (const entry of [...notes, ...datasets]) entry.rendered = entry.path.endsWith('.md') && entry.public !== false
-  // A file tied only to places, such as an island register, has no areas; the page reads an empty list for it.
-  for (const entry of [...notes, ...datasets]) entry.areas ??= []
+  // A file tied only to places, such as an island register, has no areas, and a file about no one date has no
+  // editions; the page reads an empty list for each.
+  for (const entry of [...notes, ...datasets]) {
+    entry.areas ??= []
+    entry.editions ??= []
+  }
   // A question tied only to places has no area–editions; the page reads an empty list for it.
   for (const gap of directory.gaps) gap.areaEditions ??= []
   return {
