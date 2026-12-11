@@ -5,7 +5,9 @@ import maplibregl from 'maplibre-gl'
 import { Box3, Mesh } from 'three'
 import { featureEvidence } from '../src/city-evidence.js'
 import { landmarkDefinitions } from '../src/city-landmarks.js'
-import { sanMartinoLean, sanMartinoTower, sanMartinoTowerId, sanMartinoId } from '../src/burano-torcello-sites.js'
+import { sanMartinoLean, sanMartinoTower, sanMartinoTowerId, sanMartinoId, santaCaterinaTowerId } from '../src/burano-torcello-sites.js'
+import { landmarkMaterialId } from '../src/engraving.js'
+import { islandSurfaceRevisions } from '../src/island-evidence.js'
 import { insideRing, tileFeatures } from './support/tile-walls.js'
 
 const input = JSON.parse(readFileSync(new URL('../research/data/islands/burano-torcello.json', import.meta.url), 'utf8'))
@@ -147,4 +149,70 @@ test('San Martino’s tower leans south by the surveyed tangent from 1913, stand
   for (const era of ['c1886', '1913', '1997', 'today']) assert.ok(finials(era).includes('landmark-iron'), era)
   const earlier = new Box3().setFromObject(tower('1500').build(false))
   assert.ok(earlier.max.z < 45 && earlier.max.z > 40)
+})
+
+test('Santa Caterina’s bell tower stands on its own beside the church wall, with its dated top', () => {
+  const tower = era => landmarkDefinitions(era).find(({ id }) => id === santaCaterinaTowerId)
+  for (const era of eras) assert.ok(tower(era), era)
+  const top = era => new Box3().setFromObject(tower(era).build(false)).max.z
+  // The tiled top before the restoration of 1762, the domed belfry of the 1779 view after it.
+  assert.ok(top('1500') > 18 && top('1500') < 20)
+  assert.equal(top('c1729'), top('1500'))
+  for (const era of ['1846', '1913', 'today']) assert.ok(top(era) > 23 && top(era) < 25, era)
+  // The church's wall gives way to the tower, so the 1500 tile draws the church at its own height beside it.
+  const church = walls.filter(wall => wall.building_id === 'island-ctrn-cde82aba-f223-4e7f-9ee2-2fdc1f3f5ff8' && wall.first === 0)
+  assert.ok(church.length)
+  const [outer] = input.sites[santaCaterinaTowerId].clearance.coordinates
+  for (const wall of church) {
+    assert.ok(wall.height < 10)
+    assert.ok(!wall.rings().flat().some(point => insideRing(point, outer) &&
+      Math.min(...outer.slice(1).map((corner, k) => segment(point, outer[k], corner))) > 0.5))
+  }
+  assert.equal(featureEvidence('1500', santaCaterinaTowerId).attributes.date.grade, 'B')
+  assert.equal(featureEvidence('1846', santaCaterinaTowerId).attributes.height.grade, 'C')
+})
+
+test('the sites render in brick, as their records say, and the 1500 Torcello campanile is dated C', () => {
+  for (const era of eras) {
+    for (const id of ['torcello-cathedral', 'santa-fosca', ...(era === '1500' ? [] : [sanMartinoId])]) {
+      assert.match(landmarkMaterialId('wall', era, id), /-brick$/, `${era} ${id}`)
+      assert.equal(landmarkMaterialId('roof', era, id), 'clay-roof-tile', `${era} ${id}`)
+    }
+  }
+  const campanile = featureEvidence('1500', 'torcello-bell-tower').attributes.date
+  assert.equal(campanile.grade, 'C')
+  assert.match(campanile.note.en, /presence in 1500 is B/)
+})
+
+test('San Martino’s church of 1500 is a locator with its own record and no footprint', () => {
+  assert.ok(!landmarkDefinitions('1500').some(({ id }) => id === sanMartinoId))
+  const id = 'burano-torcello-san-martino-before-rebuilding'
+  const record = featureEvidence('1500', id)
+  assert.equal(record.state, 'present')
+  assert.deepEqual(Object.values(record.attributes).map(({ grade }) => grade).join(''), 'CNNNNC')
+  assert.equal(featureEvidence('c1729', id).state, 'outside-edition')
+  const { features } = JSON.parse(readFileSync(new URL('../public/city/revisions.geojson', import.meta.url), 'utf8'))
+  const locator = features.find(({ properties }) => properties.id === id)
+  assert.deepEqual(locator.properties, { id, kind: 'site-locator', first: 0, last: 0, area: 'burano-torcello' })
+})
+
+test('an island surface keeps its own grades in each edition, and flat ground has no height or roof', () => {
+  const source = { id: 'plan', title: 'A dated plan', url: 'https://example.org/plan' }
+  const entry = (grades) => ({ sources: [source], note: { en: 'Note.', it: 'Nota.' },
+    surfaces: [{ id: 'sacca-sessola', kind: 'water', geometry: {}, ...(grades && { grades }) }] })
+  const revisions = islandSurfaceRevisions({ 'minor-islands': { editions: {
+    '1500': entry(), c1863: entry({ position: 'C', footprint: 'D', height: 'N', roof: 'N', appearance: 'C', date: 'B' }) } } })
+  const sessola = revisions['minor-islands-sacca-sessola']
+  assert.deepEqual([sessola.first, sessola.last], [0, 3])
+  assert.equal(sessola.editions['1500'].grades.height, 'N')
+  assert.equal(sessola.editions['1500'].grades.roof, 'N')
+  assert.equal(sessola.editions.c1863.grades.footprint, 'D')
+  assert.equal(sessola.editions.c1863.grades.date, 'B')
+  // The published record reads the edition's own grades.
+  const canal = featureEvidence('1846', 'burano-torcello-mazzorbo-canal-before-1927')
+  assert.equal(canal.attributes.height.grade, 'N')
+  assert.equal(canal.attributes.roof.grade, 'N')
+  for (const { properties } of JSON.parse(readFileSync(new URL('../public/city/revisions.geojson', import.meta.url), 'utf8')).features) {
+    if (properties.id.startsWith('burano-torcello-')) assert.equal(properties.area, 'burano-torcello', properties.id)
+  }
 })

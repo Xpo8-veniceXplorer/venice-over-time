@@ -9,6 +9,7 @@ export const torcelloBellTowerId = 'torcello-bell-tower'
 export const santaFoscaId = 'santa-fosca'
 export const sanMartinoId = 'san-martino-burano'
 export const sanMartinoTowerId = 'san-martino-bell-tower'
+export const santaCaterinaTowerId = 'santa-caterina-bell-tower'
 const torcelloIds = [torcelloCathedralId, torcelloBellTowerId, santaFoscaId]
 
 // The survey card in the 2023 Patriarchate report (p. 12): out of plumb 1.699 m to the south over 26.44 m and 0.027 m
@@ -16,6 +17,10 @@ const torcelloIds = [torcelloCathedralId, torcelloBellTowerId, santaFoscaId]
 export const sanMartinoLean = { south: 1.699 / 26.44, west: 0.027 / 26.22 }
 // The tower's height and base in the same report: 53 m on a base of about 6.20 m.
 export const sanMartinoTower = { height: 53, base: 6.2 }
+// Santa Caterina's tower at Mazzorbo: the centre and face bearing of its OpenStreetMap outline (way 176655086, about
+// 3.9 × 4.5 m), drawn as a 4.2 m square. The Tironi–Sandi view of about 1779 shows the tower rising about 3.75 times its
+// width above the church's eaves; on the 7.5 m eaves of the church's wall that puts the bell chamber's cornice at 17.7 m.
+export const santaCaterinaTower = { centre: /** @type {[number, number]} */ ([12.406014, 45.483879]), bearing: 153.3, side: 4.2, eaves: 17.7 }
 
 /** The states of the sites in an edition, from the area's dated input. Today keeps the 1997 states. */
 export function siteStates(eraId) {
@@ -27,6 +32,15 @@ const osm = bi('© OpenStreetMap contributors, ODbL 1.0.', '© OpenStreetMap con
 const source = (id, name, archive, url, depiction, rights = undefined) =>
   addReference(id, name, archive, url, { title: bi(name, name), depiction, ...(rights && { rights }) })
 const sources = {
+  caterinaTower: source('bt-osm-santa-caterina-tower', 'OpenStreetMap · Santa Caterina bell tower, Mazzorbo (way 176655086)', 'OpenStreetMap',
+    'https://www.openstreetmap.org/way/176655086', bi('Standing outline', 'Sagoma attuale'), bi('© OpenStreetMap contributors, ODbL 1.0.', '© OpenStreetMap contributors, ODbL 1.0.')),
+  caterinaHistory: source('bt-santa-caterina-wikipedia', 'Wikipedia · Chiesa dei Santi Pietro e Caterina (Venezia)', 'Wikipedia',
+    'https://it.wikipedia.org/wiki/Chiesa_dei_Santi_Pietro_e_Caterina_(Venezia)',
+    bi('The tower, of unknown date, restored in 1762; a bell of 1318', 'Il campanile, di data ignota, restaurato nel 1762; una campana del 1318'), bi('CC BY-SA 4.0', 'CC BY-SA 4.0')),
+  tironiMazzorbo: source('bt-tironi-sandi-mazzorbo', 'Antonio Sandi after Francesco Tironi · Mazzorbo (about 1779)', 'Wikimedia Commons',
+    'https://commons.wikimedia.org/wiki/File:Antonio_Sandi,_Mazzorbo,_incisione_tratta_da_disegno_di_Francesco_Tironi.jpg',
+    bi('Engraving of about 1779: Santa Caterina’s tower with a domed belfry above the church and its walled garden', 'Incisione del 1779 circa: il campanile di Santa Caterina con la cella a cupola sopra la chiesa e il giardino murato'),
+    bi('Public domain', 'Pubblico dominio')),
   woodcut: source('bt-woodcut-placements', 'de’ Barbari woodcut · label placements (VPC_Cartography)', 'Venice Project Center',
     'https://raw.githubusercontent.com/veniceprojectcenter/VPC_Cartography/319cba7b883454ee3f07c32db59cd1264f27d479/data/placements.csv',
     bi('1500 woodcut: the bell towers of Burano (VPC 1231) and a tower beside TORCELLO (VPC 1229)', 'Xilografia del 1500: i campanili di Burano (VPC 1231) e una torre accanto a TORCELLO (VPC 1229)')),
@@ -123,16 +137,18 @@ export function buranoTorcelloEvidence(eraId, id) {
         : bi('The standing outline carried back: no dated plan of the group is registered.', 'La sagoma attuale riportata indietro: non è registrata alcuna pianta datata del complesso.'),
       height: shape,
       roof: bi(shape.en + roofs.en + (roofPhoto ? ' The 2016 photograph shows the standing roof.' : ''), shape.it + roofs.it + (roofPhoto ? ' La fotografia del 2016 mostra il tetto attuale.' : '')),
-      appearance: bi('Brick walls and curved tiles, from the heritage records of the standing buildings.', 'Muri in mattoni e coppi, dalle schede dei beni conservati.'),
+      appearance: bi('Brick walls under curved tiles. The 2016 photograph of the bell tower and Paolo Monti’s 1977 photograph of Santa Fosca show the brick fabric of the standing group, and the cathedral’s is inferred from them; the heritage records give the curved tiles (C).',
+        'Muri in mattoni sotto coppi. La fotografia del campanile del 2016 e quella di Santa Fosca di Paolo Monti del 1977 mostrano la muratura in mattoni del complesso conservato, e quella della cattedrale ne è dedotta; le schede dei beni danno i coppi (C).'),
       date: woodcutTower
-        ? bi('The woodcut draws a tower beside its TORCELLO inscription (VPC 1229): its presence in 1500 is depicted (B). That it is the cathedral’s bell tower is inferred (C).',
-          'La xilografia disegna una torre accanto alla scritta TORCELLO (VPC 1229): la presenza nel 1500 è raffigurata (B). Che sia il campanile della cattedrale è dedotto (C).')
+        ? bi('The woodcut draws a tower beside its TORCELLO inscription (VPC 1229): the depicted tower’s presence in 1500 is B. That it is the cathedral’s bell tower is inferred, so the modelled tower’s date is C.',
+          'La xilografia disegna una torre accanto alla scritta TORCELLO (VPC 1229): la presenza della torre raffigurata nel 1500 vale B. Che sia il campanile della cattedrale è dedotto, perciò la data della torre modellata vale C.')
         : bi(`The building stands from its medieval rebuilding to Today; no source registered here depicts it at ${year === 2026 ? 'the present date' : `the date of this edition, ${year}`}, so its state is carried (C).`,
           `L’edificio sta in piedi dalla ricostruzione medievale a oggi; nessuna fonte registrata qui lo raffigura ${year === 2026 ? 'alla data attuale' : `alla data di questa edizione, ${year}`}, perciò il suo stato è riportato (C).`),
     }
     const dated = eraId === '1846' || eraId === 'c1863' ? [sources.ruskin] : eraId === '1913' ? [sources.molmentiTorcello] : []
-    return record(id, form, `C${today ? 'B' : 'C'}C${roofPhoto ? 'B' : 'C'}C${woodcutTower ? 'B' : 'C'}`, notes, {
-      position: [outline], footprint: [outline], height: own, roof: [...own, ...dated], appearance: own.slice(1),
+    return record(id, form, `C${today ? 'B' : 'C'}C${roofPhoto ? 'B' : 'C'}CC`, notes, {
+      position: [outline], footprint: [outline], height: own, roof: [...own, ...dated],
+      appearance: [...own.slice(1), sources.towerPhoto, sources.foscaPhoto],
       date: woodcutTower ? [sources.woodcut] : [...own, ...dated],
     })
   }
@@ -145,7 +161,8 @@ export function buranoTorcelloEvidence(eraId, id) {
       height: bi('Latin cross with three naves and a transept under an unfinished gabled front with a higher centre. The model takes the middle half of the plan as the nave, with walls to 14 m eaves and a 22° gable, and lean-to aisles from 10.5 m, as on the Torcello cathedral model of a plan of similar size. No measured height is registered: inferred (C).',
         'Croce latina a tre navate con transetto, dietro una facciata a capanna incompiuta con la parte centrale più alta. Il modello assegna alla navata centrale la metà mediana della pianta, con muri fino alla gronda di 14 m e un tetto a due falde di 22°, e navatelle a una falda dalla gronda di 10,5 m, come nel modello della cattedrale di Torcello, di pianta simile. Non è registrata alcuna altezza misurata: dedotta (C).'),
       roof: bi('A tiled gable over the nave and lean-to roofs over the aisles, at the atlas pitch of 22°: the higher centre of the front implies a raised nave (C).', 'Un tetto a due falde in coppi sulla navata e tetti a una falda sulle navatelle, alla pendenza di 22° dell’atlante: la parte centrale più alta della facciata indica una navata rialzata (C).'),
-      appearance: bi('Brick walls and curved tiles, as the register describes the standing church.', 'Muri in mattoni e coppi, come il registro descrive la chiesa attuale.'),
+      appearance: bi('Brick walls under curved tiles, inferred: the church’s gabled front is recorded as unfinished and the tower beside it is brick (2023 report); the fabric is not observed (C).',
+        'Muri in mattoni sotto coppi, per deduzione: la facciata a capanna della chiesa è registrata come incompiuta e il campanile accanto è in mattoni (relazione del 2023); la tessitura non è osservata (C).'),
       date: bi('Rebuilt in the 16th century and reconsecrated in 1645 (Wikipedia); the 2023 report calls the standing church late 16th-century. The edition follows the rebuilding.',
         'Ricostruita nel XVI secolo e riconsacrata nel 1645 (Wikipedia); la relazione del 2023 dice la chiesa attuale della fine del Cinquecento. L’edizione segue la ricostruzione.'),
     }
@@ -154,6 +171,7 @@ export function buranoTorcelloEvidence(eraId, id) {
       roof: [sources.churchHistory, sources.report], appearance: [sources.report], date: [sources.churchHistory, sources.report],
     })
   }
+  if (id === santaCaterinaTowerId) return santaCaterinaRecord(eraId, state, today)
   if (id !== sanMartinoTowerId) return undefined
   const earlier = state === 'earlier-tower'
   const leaning = state.startsWith('leaning')
@@ -198,4 +216,35 @@ export function buranoTorcelloEvidence(eraId, id) {
     height: [sources.report, sources.marra, ...dated], roof: [sources.report], appearance: [sources.report],
     date: [sources.churchHistory, sources.report, sources.marra],
   })
+}
+
+/** Santa Caterina's bell tower at Mazzorbo, which the woodcut draws in 1500 (VPC 1228). */
+function santaCaterinaRecord(eraId, state, today) {
+  const dome = state === 'dome'
+  const woodcut = eraId === '1500'
+  const notes = {
+    position: bi('The OpenStreetMap outline of the standing tower, carried back: the woodcut and the 1779 view place it beside the church, as it stands.',
+      'La sagoma OpenStreetMap della torre attuale, riportata indietro: la xilografia e la veduta del 1779 la collocano accanto alla chiesa, come oggi.'),
+    footprint: bi('The mapped outline, about 3.9 × 4.5 m, drawn as a 4.2 m square on its faces. The church’s surveyed footprint takes in the tower, which is cut from it.',
+      'La sagoma cartografata, di circa 3,9 × 4,5 m, disegnata come un quadrato di 4,2 m sui suoi lati. L’impronta rilevata della chiesa comprende la torre, che ne è tolta.'),
+    height: bi('No measured height is registered. The Tironi–Sandi view of about 1779 shows the tower rising about 3.75 times its width above the church’s eaves; on the 4.2 m side and the church wall’s 7.5 m eaves that puts the bell chamber’s cornice at 17.7 m. Inferred (C).',
+      'Non è registrata alcuna altezza misurata. La veduta Tironi–Sandi del 1779 circa mostra la torre salire circa 3,75 volte la sua larghezza sopra la gronda della chiesa; sul lato di 4,2 m e sulla gronda di 7,5 m del muro della chiesa la cornice della cella cade a 17,7 m. Dedotta (C).'),
+    roof: dome
+      ? bi('The domed belfry of the 1779 view: a cornice with small pediments, an eight-sided drum, a ribbed dome, a lantern and a cross. Wikipedia records a restoration in 1762, and whether it gave the tower this top is open, so the dome is drawn from 1846 (C); its covering is not recorded.',
+        'La cella a cupola della veduta del 1779: una cornice con piccoli timpani, un tamburo a otto lati, una cupola costolonata, una lanterna e una croce. Wikipedia registra un restauro nel 1762, e resta aperto se abbia dato alla torre questa cima, perciò la cupola è disegnata dal 1846 (C); il manto non è documentato.')
+      : bi('Before the restoration of 1762 the top is drawn as the tiled pavilion roof of the lagoon’s medieval towers, the form the regional record gives the Torcello campanile; the woodcut gives the silhouette only (C).',
+        'Prima del restauro del 1762 la cima è disegnata con il tetto a padiglione in coppi delle torri medievali della laguna, la forma che la scheda regionale dà al campanile di Torcello; la xilografia dà solo il profilo (C).'),
+    appearance: bi('Brick with stone trim, as the lagoon’s medieval towers; the 1779 view shows the fabric only in line (C).', 'Mattoni con finiture in pietra, come le torri medievali della laguna; la veduta del 1779 mostra la muratura solo a tratto (C).'),
+    date: woodcut
+      ? bi('The woodcut draws the bell tower of Santa Caterina at Mazzorbo on the horizon, which the label register names (VPC 1228): its presence in 1500 is depicted (B). A bell dated 1318 hangs in it.',
+        'La xilografia disegna all’orizzonte il campanile di Santa Caterina a Mazzorbo, che il registro delle etichette nomina (VPC 1228): la presenza nel 1500 è raffigurata (B). Vi è appesa una campana datata 1318.')
+      : bi('The tower, of unknown date, stood beside the church rebuilt in 1283–1291 and was restored in 1762 (Wikipedia); it stands today. Its state at this edition is carried (C).',
+        'La torre, di data ignota, stava accanto alla chiesa ricostruita nel 1283–1291 e fu restaurata nel 1762 (Wikipedia); è tuttora in piedi. Il suo stato in questa edizione è riportato (C).'),
+  }
+  return record(santaCaterinaTowerId, bi('Mazzorbo · Santa Caterina bell tower', 'Mazzorbo · Campanile di Santa Caterina'),
+    `C${today ? 'B' : 'C'}CCC${woodcut ? 'B' : 'C'}`, notes, {
+      position: [sources.caterinaTower, ...(woodcut ? [sources.woodcut] : [sources.tironiMazzorbo])], footprint: [sources.caterinaTower],
+      height: [sources.tironiMazzorbo, sources.caterinaTower], roof: dome ? [sources.tironiMazzorbo, sources.caterinaHistory] : [sources.woodcut, sources.towerRecord],
+      appearance: [sources.tironiMazzorbo], date: woodcut ? [sources.woodcut, sources.caterinaHistory] : [sources.caterinaHistory],
+    })
 }

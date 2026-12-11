@@ -30,7 +30,9 @@ GRADES = {'A', 'B', 'C', 'D'}
 # The editions an area's dated input can supply. Today always draws the island stock.
 INPUT_EDITIONS = tuple(era for era in SLOT if era != 'today')
 # Kinds of the surface revisions (public/city/revisions.geojson) that the style draws as dated ground or water.
-SURFACE_KINDS = {'water', 'land', 'reclaimed', 'garden'}
+# A site locator marks a documented building whose footprint is not established, without drawing one. Paved ground is
+# the edition's paving, which the citywide paving draws on the islands only from these surfaces.
+SURFACE_KINDS = {'water', 'land', 'reclaimed', 'garden', 'paved', 'site-locator'}
 HEIGHT_RULES = {'storey-rule', 'today'}
 # The city's calibrated storey height for OpenStreetMap storey counts (research/data/period-city/modern-summary.json).
 LEVEL_HEIGHT = json.loads((DATA / 'period-city' / 'modern-summary.json').read_text())['calibration']['storeyHeightM']
@@ -184,6 +186,10 @@ def validate(data, area, scope):
                 for key in ('label', 'note'):
                     if key in surface and not (isinstance(surface[key], dict) and text(surface[key].get('en')) and text(surface[key].get('it'))):
                         problems.append(f'{where}: surface {surface["id"]} needs an English and an Italian {key}')
+                # A surface may grade itself; an attribute that does not apply to flat ground, such as its height, is N.
+                if 'grades' in surface and not (isinstance(surface['grades'], dict) and set(surface['grades']) == set(ATTRIBUTES)
+                                                and set(surface['grades'].values()) <= GRADES | {'N'}):
+                    problems.append(f'{where}: surface {surface["id"]} grades must give A–D or N for each of {", ".join(ATTRIBUTES)}')
         landmarks = entry.get('landmarks', {})
         if not isinstance(landmarks, dict) or not all(text(key) and text(value) for key, value in landmarks.items()):
             problems.append(f'{where}: landmarks must map landmark ids to states')
@@ -372,8 +378,9 @@ def surfaces(surface, inputs):
     for area in AREAS:
         for era, entry in inputs[area]['editions'].items():
             for item in entry.get('surfaces', []):
+                # Each island surface names its area, so the city style can tell it from the city's own revisions.
                 surface(f'{area}-{item["id"]}', item['kind'], SLOT[era], SLOT[era], make_valid(project(shape(item['geometry']))),
-                        exclude_buildings=item['kind'] == 'water')
+                        exclude_buildings=item['kind'] == 'water', area=area)
             if entry.get('surfaces'):
                 record[area]['surfaces'][era] = len(entry['surfaces'])
             # The landmark states wait for the island detailed sites, which read them from this record.

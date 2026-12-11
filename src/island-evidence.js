@@ -49,27 +49,48 @@ const inputs = /** @type {Record<keyof typeof islandAreas, {editions: Record<str
 const inputSources = (areaId, entry) => entry.sources.map((/** @type {{id: string, title: string, url: string}} */ { id, title, url }) =>
   addReference(`${areaId}-${id}`, title, new URL(url).hostname, url, { title: bi(title, title) }))
 
+// A flat surface has no height or roof unless its input grades them.
+const flatGrades = { position: 'C', footprint: 'C', height: 'N', roof: 'N', appearance: 'C', date: 'C' }
+const notApplicable = bi('This attribute does not apply to a flat surface or a site locator, which draws no building.',
+  'L’attributo non si applica a una superficie piana o a un localizzatore di sito, che non disegna alcun edificio.')
+
 /**
  * The dated land and water of the island inputs, as surface revisions under the IDs the bake gives them
- * (`<area>-<surface id>`), each spanning the editions that draw it. They are flat, so they have no roof.
+ * (`<area>-<surface id>`), each spanning the editions that draw it, with the surface's own grades.
  * @type {Record<string, {area: string, first: number, last: number, label: {en: string, it: string}, sourceIds: string[],
- *   events: never[], note: {en: string, it: string}}>}
+ *   events: never[], note: {en: string, it: string}, grades: Record<string, string>, attributes: Record<string, any>,
+ *   editions: Record<string, {grades: Record<string, string>, attributes: Record<string, any>}>}>}
  */
-export const islandRevisions = {}
-for (const [areaId, input] of Object.entries(inputs)) {
-  for (const [eraId, entry] of Object.entries(input.editions)) {
-    const edition = evidenceEditionIds.indexOf(eraId)
-    for (const surface of entry.surfaces ?? []) {
-      const id = `${areaId}-${surface.id}`
-      const known = islandRevisions[id]
-      islandRevisions[id] = {
-        area: areaId, first: Math.min(known?.first ?? edition, edition), last: Math.max(known?.last ?? edition, edition),
-        label: surface.label ?? bi(`Dated ${surface.kind}`, `Superficie datata (${surface.kind})`),
-        sourceIds: [...new Set([...(known?.sourceIds ?? []), ...inputSources(areaId, entry)])], events: [],
-        note: surface.note ?? entry.note,
+export const islandRevisions = islandSurfaceRevisions(inputs)
+
+/**
+ * The surface revisions of a set of island inputs, keyed by area.
+ * @param {Record<string, {editions: Record<string, any>}>} inputs
+ */
+export function islandSurfaceRevisions(inputs) {
+  /** @type {typeof islandRevisions} */
+  const revisions = {}
+  for (const [areaId, input] of Object.entries(inputs)) {
+    for (const [eraId, entry] of Object.entries(input.editions)) {
+      const edition = evidenceEditionIds.indexOf(eraId)
+      for (const surface of entry.surfaces ?? []) {
+        const id = `${areaId}-${surface.id}`
+        const known = revisions[id]
+        const sourceIds = [...new Set([...(known?.sourceIds ?? []), ...inputSources(areaId, entry)])]
+        const grades = { ...flatGrades, ...surface.grades }
+        const attributes = Object.fromEntries(Object.entries(grades).filter(([, grade]) => grade === 'N')
+          .map(([attribute]) => [attribute, { grade: 'N', sourceIds, note: notApplicable }]))
+        revisions[id] = {
+          area: areaId, first: Math.min(known?.first ?? edition, edition), last: Math.max(known?.last ?? edition, edition),
+          label: surface.label ?? bi(`Dated ${surface.kind}`, `Superficie datata (${surface.kind})`),
+          sourceIds, events: [], note: surface.note ?? entry.note, grades, attributes,
+          // A surface the input repeats in several editions keeps each edition's own grades.
+          editions: { ...known?.editions, [eraId]: { grades, attributes } },
+        }
       }
     }
   }
+  return revisions
 }
 
 /**

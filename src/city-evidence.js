@@ -433,10 +433,13 @@ export function featureEvidence(eraId, id) {
     const sourceIds = uniqueLinks([...new Set([...revision.sourceIds, ...events.flatMap(({ sourceIds }) => sourceIds)])])
     const state = edition >= first && edition <= last ? 'present' : 'outside-edition'
     // Revisions are flat surfaces of water, ground, paving, decks or track, so by default they have no roof.
-    const grades = revision.grades ? evidenceAttributes.map(attribute => revision.grades[attribute]) : volume ? 'CCDDDC' : 'CCCNCC'
+    // An island surface keeps each edition's own grades (src/island-evidence.js).
+    const dated = revision.editions?.[eraId]
+    const own = dated?.grades ?? revision.grades
+    const grades = own ? evidenceAttributes.map(attribute => own[attribute]) : volume ? 'CCDDDC' : 'CCCNCC'
     const record = entry(id, area, state, label, grades, sourceIds, note, events)
     if (!volume && record.attributes.roof.grade === 'N') record.attributes.roof.note = openSurface
-    Object.assign(record.attributes, revision.attributes)
+    Object.assign(record.attributes, dated?.attributes ?? revision.attributes)
     return record
   }
   if (eraId === sanLorenzo1500.edition && id === sanLorenzo1500.id) {
