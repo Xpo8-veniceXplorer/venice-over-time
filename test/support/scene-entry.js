@@ -35,13 +35,19 @@ class TestMap {
     for (const fn of this.listeners.get(event) ?? []) fn(data)
   }
 
-  addLayer(layer) {
-    this.layers.set(layer.id, layer)
-    layer.onAdd(this, gl)
+  // Custom layers draw in the style's order: one added before a style layer draws under those added on top.
+  addLayer(layer, before) {
+    const rank = (/** @type {string | undefined} */ id) => {
+      const index = id ? this.style.layers.findIndex(item => item.id === id) : -1
+      return index < 0 ? Infinity : index
+    }
+    layer.before = rank(before)
+    this.layers = new Map([...this.layers, [layer.id, layer]].sort(([, a], [, b]) => a.before - b.before))
+    layer.onAdd?.(this, gl)
   }
 
   removeLayer(id) {
-    this.layers.get(id).onRemove(this, gl)
+    this.layers.get(id).onRemove?.(this, gl)
     this.layers.delete(id)
   }
 
@@ -72,6 +78,8 @@ class TestMap {
   }
   getLayer(id) { return this.layers.get(id) ?? this.style.layers.find(layer => layer.id === id) }
   getFilter(id) { return this.getLayer(id)?.filter }
+  getPaintProperty(id, name) { return this.getLayer(id)?.paint?.[name] }
+  getLayoutProperty(id, name) { return this.getLayer(id)?.layout?.[name] }
   addImage(id, image) { this.images.set(id, image) }
   // geography.js takes the early relief off before it replaces a loaded style.
   getStyle() { return this.style }
@@ -170,6 +178,7 @@ export function installSceneDoubles() {
         constructor(options) { super(options); maps.push(this) }
       } },
       WebGLRenderer: class {
+        capabilities = { getMaxAnisotropy: () => 1 }
         resetState() {}
         setViewport() {}
         clearStencil() {}
@@ -203,7 +212,7 @@ export function installSceneDoubles() {
       if (specifier.endsWith('.css') || specifier === '@fontsource-variable/roboto') url = 'scene:css'
       if (specifier === 'maplibre-gl') url = 'scene:map'
       if (specifier === 'openseadragon') url = 'scene:print'
-      if (specifier === 'three' && context.parentURL?.endsWith('/src/engraving.js')) url = 'scene:three'
+      if (specifier === 'three' && /\/src\/(engraving|period-ground)\.js$/.test(context.parentURL ?? '')) url = 'scene:three'
       return url ? { url, shortCircuit: true } : next(specifier, context)
     },
     load(url, context, next) {
