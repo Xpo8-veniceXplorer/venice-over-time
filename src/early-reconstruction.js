@@ -4,6 +4,7 @@ import { caDaMosto } from './ca-da-mosto.js'
 import { ordinaryEarlyRoof } from './early-appearance.js'
 import { drawsEarlyBlocks } from './early-block-groups.js'
 import { earlyBlockRoofs } from './early-block-roofs.js'
+import { attachBoats, hasBoats } from './boats.js'
 import { earlyArcadeLandmarks } from './early-arcades.js'
 import { arsenaleMeshIds, earlyArsenaleLandmarks } from './early-arsenale.js'
 import { earlyDonatoLandmarks } from './early-donato.js'
@@ -227,7 +228,10 @@ export function createPeriodSceneLayer({ eraId, grade, reading, arcades = '', wa
     })(map, scene, origin, scale) : undefined
     const removeShadows = grade ? undefined : attachGroundShadows(map, scene, origin, scale, earlyShadowCasters,
       extrusionGround, relief ? lngLat => reliefHeight(eraId, water, lngLat, sites) : undefined)
+    // The boats of c. 1200 and c. 1346 float on the flat working water; c. 700 and c. 840 draw theirs with the roofs.
+    const removeBoats = hasBoats(eraId) && !relief ? attachBoats(map, scene, eraId, origin, scale, { grade, waterZ: 0 }) : undefined
     return () => {
+      removeBoats?.()
       removeShadows?.()
       removeRoofs?.()
     }

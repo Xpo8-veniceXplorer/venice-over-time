@@ -269,6 +269,8 @@ export function mountMap(
       if (locator) return onInspect('early-site', { id: locator.properties.id })
       const roof = periodLayer?.pickFaceRecord(event.point, primary.getCanvas(), features)
       if (roof) return onInspect('early-block', { id: roof })
+      const boat = periodLayer?.pickBoat(event.point, primary.getCanvas(), features)
+      if (boat) return onInspect('city-boat', boat)
       const landmark = periodLayer?.pickLandmark(event.point, primary.getCanvas(), features)
       if (landmark) return onInspect('early-site', { id: landmark })
 
