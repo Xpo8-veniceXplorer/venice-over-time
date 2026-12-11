@@ -1,22 +1,19 @@
 [
   {
-    "id": "piazza-tirali-pavement",
-    "areaEditions": ["san-marco/c1729", "san-marco/1846", "san-marco/c1863", "san-marco/c1886", "san-marco/1913", "san-marco/1997", "san-marco/today"],
-    "places": ["piazza-san-marco"],
-    "status": "source",
-    "text": {
-      "en": "Tirali’s pavement of trachyte with white Istrian-stone bands is dated 1723–1734, but no registered source places its bands, so the square takes the edition’s generic trachyte from 1846. How far the works had got by c. 1729 is not dated either, so c. 1729 keeps the brick of 1500 as a hold.",
-      "it": "La pavimentazione di Tirali in trachite con fasce bianche di pietra d’Istria è datata al 1723–1734, ma nessuna fonte registrata ne colloca le fasce, perciò dal 1846 la piazza ha la trachite generica dell’edizione. Nemmeno l’avanzamento dei lavori verso il 1729 è datato, perciò il 1729 circa conserva come riserva il laterizio del 1500."
-    },
-    "settle": {
-      "en": "A measured plan or a registered orthophoto of the bands, and a dated record or view of the works around 1729.",
-      "it": "Una pianta rilevata o un’ortofoto georiferita delle fasce, e un documento o una veduta datati dei lavori intorno al 1729."
-    }
-  },
-  {
     "id": "doges-palace-measured-elevations",
-    "areaEditions": ["san-marco/1500", "san-marco/c1729", "san-marco/1846", "san-marco/c1863", "san-marco/c1886", "san-marco/1913", "san-marco/1997", "san-marco/today"],
-    "places": ["palazzo-ducale"],
+    "areaEditions": [
+      "san-marco/1500",
+      "san-marco/c1729",
+      "san-marco/1846",
+      "san-marco/c1863",
+      "san-marco/c1886",
+      "san-marco/1913",
+      "san-marco/1997",
+      "san-marco/today"
+    ],
+    "places": [
+      "palazzo-ducale"
+    ],
     "status": "source",
     "text": {
       "en": "The palace model takes its eaves and arcade soffit from the CTRN survey, but its bay counts, loggia and window levels, window positions and balconies are schematic, so its height stays C and its form is B only where a dated view shows it.",
@@ -26,35 +23,67 @@
       "en": "A measured elevation of the basin, Piazzetta and canal fronts.",
       "it": "Un prospetto rilevato dei fronti sul bacino, sulla Piazzetta e sul rio."
     },
-    "notes": ["research/notes/city/period-city.md"]
+    "notes": [
+      "research/notes/city/period-city.md",
+      "research/notes/registers/gaps-piazza-and-medieval-evidence.md"
+    ],
+    "work": {
+      "checked": "2026-12-11",
+      "result": {
+        "en": "Cicognara, Diedo and Selva, vol. I, explain the two exterior orders and the doubled upper arcade in the commentary to plates 22–23. Plates 27–28 cover the rio opposite the prisons and a portal. The authors expressly say that they drew only a portion of the long rio front to retain detail. The irregular window levels at the turn by the Ponte della Paglia cannot be repeated along the missing frontage.",
+        "it": "Cicognara, Diedo e Selva, vol. I, spiegano i due ordini esterni e il raddoppio delle arcate superiori nel commento alle tavole 22–23. Le tavole 27–28 riguardano il rio di fronte alle Prigioni e un portale. Gli autori precisano di avere riprodotto solo una porzione del lungo prospetto sul rio per mantenerne leggibili i particolari. Le quote irregolari delle finestre presso il risvolto sul Ponte della Paglia non si possono ripetere lungo la facciata mancante."
+      },
+      "next": {
+        "en": "Consult the full measured exterior elevations in the palace conservation archive or the Soprintendenza’s survey files. Match bay positions, opening and balcony heights and the common level datum across the Molo, Piazzetta and the entire rio front before grading the model.",
+        "it": "Consultare i prospetti esterni di rilievo nell’archivio dei restauri del palazzo o nei rilievi della Soprintendenza. Collegare campate, quote di finestre e poggioli e il riferimento altimetrico comune al Molo, alla Piazzetta e all’intero fronte sul rio prima di rivedere il grado del modello."
+      },
+      "sources": [
+        "https://archive.org/details/gri_33125014243980"
+      ]
+    }
   },
   {
     "id": "piazzetta-columns-dimensions",
-    "areaEditions": ["san-marco/1500", "san-marco/c1729", "san-marco/1846", "san-marco/c1863", "san-marco/c1886", "san-marco/1913", "san-marco/1997", "san-marco/today"],
-    "places": ["piazza-san-marco"],
+    "areaEditions": [
+      "san-marco/1500",
+      "san-marco/c1729",
+      "san-marco/1846",
+      "san-marco/c1863",
+      "san-marco/c1886",
+      "san-marco/1913",
+      "san-marco/1997",
+      "san-marco/today"
+    ],
+    "places": [
+      "piazza-san-marco"
+    ],
     "status": "source",
     "text": {
-      "en": "No cited source measures the columns of San Marco and San Todaro, their bases or their figures, so the model proportions them schematically (height C). The columns are not drawn in c. 1346, where the research rates them safe, because that edition needs its own early feature.",
-      "it": "Nessuna fonte citata misura le colonne di San Marco e San Todaro, le loro basi o le loro figure, perciò il modello le proporziona in modo schematico (altezza C). Le colonne non sono disegnate nel 1346 circa, dove la ricerca le ritiene certe, perché quell’edizione richiede un proprio elemento."
+      "en": "Vendrasco published dimensions for the shafts, capitals and figures of the two Piazzetta columns. The dimensions of their octagonal lower pedestals and steps are still needed to replace the model’s schematic proportions (height C). The c. 1346 placement requires its own early feature.",
+      "it": "Il Vendrasco pubblicò misure dei fusti, dei capitelli e delle figure delle due colonne della Piazzetta. Per sostituire le proporzioni schematiche del modello (altezza C) restano da reperire le misure dei basamenti ottagoni inferiori e dei gradini. La collocazione del 1346 circa richiede un elemento specifico per l’edizione antica."
     },
     "settle": {
       "en": "A survey or published measurement of the shafts, capitals, bases and statues.",
       "it": "Un rilievo o una misura pubblicata di fusti, capitelli, basi e statue."
     },
-    "notes": ["research/notes/early/early-1200-1346.md"]
-  },
-  {
-    "id": "piazza-flagpoles",
-    "areaEditions": ["san-marco/c1729", "san-marco/1846", "san-marco/c1863", "san-marco/c1886", "san-marco/1913", "san-marco/1997", "san-marco/today"],
-    "places": ["piazza-san-marco", "basilica-di-san-marco"],
-    "status": "source",
-    "text": {
-      "en": "The three flagpoles before the Basilica are not drawn: no registered source places them or dates their bronze bases and masts.",
-      "it": "Le tre antenne davanti alla Basilica non sono disegnate: nessuna fonte registrata le colloca o ne data i basamenti bronzei e gli alberi."
-    },
-    "settle": {
-      "en": "A source for the bases’ date and a plan or orthophoto that places the three masts.",
-      "it": "Una fonte per la data dei basamenti e una pianta o un’ortofoto che collochi i tre alberi."
+    "notes": [
+      "research/notes/early/early-1200-1346.md",
+      "research/notes/registers/gaps-piazza-and-medieval-evidence.md"
+    ],
+    "work": {
+      "checked": "2026-12-11",
+      "result": {
+        "en": "Surveyor Giovanni Antonio Vendrasco (1892), pp. 14–15 and 25, reports shafts about 12 m tall and 1.60 m in mean diameter, capitals 1 m high and 1.70 m across at the top, and abaci almost 1 m high and over 3 m across. He describes three steps under each octagonal lower base. San Todaro is 3 m high and the animal nearly 4 m long. Clemente Colpi’s dimensioned lion plate gives 2.00 m to the top of the head above the plinth, 3.00 m along the plinth and 1.40 m beyond it for the tail. The wings rise above the head dimension. The diagrams distinguish the 1815 restoration. Neither Vendrasco’s description nor Quadri’s site plan supplies the measured section of the lower octagonal bases.",
+        "it": "Il geometra Giovanni Antonio Vendrasco (1892), pp. 14–15 e 25, indica fusti alti circa 12 m con diametro medio di 1,60 m, capitelli alti 1 m e larghi 1,70 m in sommità, abachi alti quasi 1 m e larghi oltre 3 m. Descrive tre gradini sotto ciascuna base inferiore ottagona. San Todaro è alto 3 m e l’animale è lungo quasi 4 m. La tavola quotata del leone di Clemente Colpi indica 2,00 m dal piano d’appoggio alla sommità della testa, 3,00 m lungo lo zoccolo e 1,40 m di sporgenza della coda. Le ali superano la quota della testa. Il disegno distingue le parti restaurate nel 1815. Né la descrizione di Vendrasco né la pianta del Quadri forniscono la sezione misurata delle basi ottagone inferiori."
+      },
+      "next": {
+        "en": "Obtain the conservation survey of both lower pedestals from the Comune or the Soprintendenza. Check footprint widths, tread widths and rises against the adjoining pavement, and distinguish the historic San Todaro statue measured in 1892 from its outdoor replacement.",
+        "it": "Reperire presso il Comune o la Soprintendenza il rilievo conservativo dei due basamenti inferiori. Verificare larghezze in pianta, pedate e alzate rispetto al selciato adiacente, distinguendo il San Todaro misurato nel 1892 dalla copia esposta all’aperto."
+      },
+      "sources": [
+        "https://archive.org/details/marcoetodaroledu00vend",
+        "https://archive.org/details/gri_33125008634996/page/n48/mode/1up"
+      ]
     }
   }
 ]

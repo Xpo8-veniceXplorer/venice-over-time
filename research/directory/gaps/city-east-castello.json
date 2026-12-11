@@ -10,8 +10,8 @@
     ],
     "status": "source",
     "text": {
-      "en": "Five 1808 roof units in each of 1500 and c. 1729 lie 44–100% inside the traced Darsena basins, which are approximate envelopes, and the woodcut leaves the Arsenale’s building footprints and basin outline unresolved. Whether those buildings stood in 1500 or c. 1729 needs a dated plan of the Arsenale.",
-      "it": "Cinque unità di copertura del 1808, sia nel 1500 sia nel 1729 circa, ricadono per il 44–100% dentro le darsene tracciate, che sono inviluppi approssimativi, e la xilografia lascia irrisolti gli impianti degli edifici e il contorno dei bacini dell’Arsenale. Per sapere se quegli edifici esistessero nel 1500 o nel 1729 circa serve una pianta datata dell’Arsenale."
+      "en": "The Cleveland first-state woodcut’s eastern sheets distinguish water lanes and series of covered slips, with roofs obscuring the inner pier margins. The BnF Combatti sheet V separates the Nuovo and Novissima basins, each with linear slip ranges, before the later consolidation. That sheet supplies a nineteenth-century comparison, with no parcel-scale controls at the five earlier roof units.",
+      "it": "Le tavole orientali del primo stato di Cleveland distinguono specchi d’acqua e file di tezoni, con margini interni nascosti. Il foglio V Combatti separa Nuovo e Novissima prima del loro accorpamento. Il confronto ottocentesco non definisce le cinque unità anteriori."
     },
     "settle": {
       "en": "A dated plan of the Arsenale for each edition.",
@@ -20,8 +20,24 @@
     "notes": [
       "research/notes/districts/castello.md",
       "research/notes/city/period-city-blocks.md",
-      "research/notes/city/period-city.md"
-    ]
+      "research/notes/city/period-city.md",
+      "research/notes/registers/gaps-east-arsenale-works.md"
+    ],
+    "work": {
+      "checked": "2026-12-11",
+      "result": {
+        "en": "The Cleveland first-state woodcut’s eastern sheets distinguish water lanes and series of covered slips, with roofs obscuring the inner pier margins. The BnF Combatti sheet V separates the Nuovo and Novissima basins, each with linear slip ranges, before the later consolidation. That sheet supplies a nineteenth-century comparison, with no parcel-scale controls at the five earlier roof units.",
+        "it": "Le tavole orientali del primo stato di Cleveland distinguono specchi d’acqua e file di tezoni, con margini interni nascosti. Il foglio V Combatti separa Nuovo e Novissima prima del loro accorpamento. Il confronto ottocentesco non definisce le cinque unità anteriori."
+      },
+      "next": {
+        "en": "Find a dated plan for each early state with the specific water-edge buildings separable, and fit the basins to stable wall and canal corners.",
+        "it": "Reperire una pianta datata per ogni stato antico, distinguendo gli edifici sul margine, e adattare le darsene a spigoli stabili."
+      },
+      "sources": [
+        "https://www.clevelandart.org/art/1949.565",
+        "https://commons.wikimedia.org/wiki/Special:Redirect/page/121225978"
+      ]
+    }
   },
   {
     "id": "city-east-arsenale-sixteenth-century-works",
@@ -34,16 +50,32 @@
     ],
     "status": "source",
     "text": {
-      "en": "The completion of the Corderie and the building of the Arsenale Novissimo and the Gaggiandre are visible changes between 1500 and c. 1729 that have no dated event, because no dated source for them has been read.",
-      "it": "Il completamento delle Corderie e la costruzione dell’Arsenale Novissimo e delle Gaggiandre sono cambiamenti visibili tra il 1500 e il 1729 circa privi di un evento datato, perché non è stata letta alcuna fonte datata."
+      "en": "The Gaggiandre survey history on Venice the Future gives 1568–73 for the two waterside slips and marks the Sansovino attribution as such. The source register’s dated leads identify Novissimo shed campaigns in 1527 and 1544 and a Corderie façade inscription of 1583 for Antonio da Ponte’s rebuilding. The campaign dates require collation with their separate records, especially which date belongs to a basin versus a shed.",
+      "it": "Venice the Future data le due Gaggiandre al 1568–73 e segnala l’attribuzione a Sansovino. Le piste del registro indicano tezoni del Novissimo nel 1527 e 1544 e una lapide del 1583 sulle Corderie. Occorre confrontare i documenti delle singole fasi e distinguere bacini e tettoie."
     },
     "settle": {
       "en": "A dated source for each campaign of works.",
       "it": "Una fonte datata per ciascuna campagna di lavori."
     },
     "notes": [
-      "research/notes/city/period-city-events.md"
-    ]
+      "research/notes/city/period-city-events.md",
+      "research/notes/registers/gaps-east-arsenale-works.md"
+    ],
+    "work": {
+      "checked": "2026-12-11",
+      "result": {
+        "en": "The Gaggiandre survey history on Venice the Future gives 1568–73 for the two waterside slips and marks the Sansovino attribution as such. The source register’s dated leads identify Novissimo shed campaigns in 1527 and 1544 and a Corderie façade inscription of 1583 for Antonio da Ponte’s rebuilding. The campaign dates require collation with their separate records, especially which date belongs to a basin versus a shed.",
+        "it": "Venice the Future data le due Gaggiandre al 1568–73 e segnala l’attribuzione a Sansovino. Le piste del registro indicano tezoni del Novissimo nel 1527 e 1544 e una lapide del 1583 sulle Corderie. Occorre confrontare i documenti delle singole fasi e distinguere bacini e tettoie."
+      },
+      "next": {
+        "en": "Read the Corderie façade inscription directly and find the dated Senate or Arsenal magistracy appropriations or contracts for Novissimo and Gaggiandre.",
+        "it": "Leggere direttamente la lapide delle Corderie e reperire delibere o appalti datati del Senato o dei Provveditori per Novissimo e Gaggiandre."
+      },
+      "sources": [
+        "https://www.venicethefuture.com/schede/it/316-aliusid=316.htm",
+        "https://asve.arianna4.cloud/patrimonio/cc886106-db84-4fcc-bf62-91dae30fb716"
+      ]
+    }
   },
   {
     "id": "city-east-arsenale-gate-1500",
@@ -55,8 +87,8 @@
     ],
     "status": "source",
     "text": {
-      "en": "In the 1500 model the lengths, tower heights and earlier crown profiles of the Arsenale gate are approximate, and the towers’ roof and crenellation details are inferred.",
-      "it": "Nel modello del 1500 le lunghezze, le altezze delle torri e i profili più antichi dei coronamenti della porta dell’Arsenale sono approssimativi, e i dettagli di copertura e merlatura delle torri sono dedotti."
+      "en": "The Cleveland impression shows the gate near the front of the rows of slips. Wall and vessel overlap interrupts the base. The towers’ relative position is readable, while their individual depths, elevations and crenellations cannot be measured as an orthogonal survey from the engraving.",
+      "it": "Nel primo stato di Cleveland la porta si riconosce davanti ai tezoni. La sovrapposizione tra muri e imbarcazioni interrompe la base. Si leggono le posizioni relative delle torri, non spessori, altezze o merli come da rilievo ortogonale."
     },
     "settle": {
       "en": "A measured survey or a dated depiction of the gate towers around 1500.",
@@ -64,8 +96,23 @@
     },
     "notes": [
       "research/notes/city/landmark-source-comparisons.md",
-      "research/notes/city/city-landmarks.md"
-    ]
+      "research/notes/city/city-landmarks.md",
+      "research/notes/registers/gaps-east-arsenale-works.md"
+    ],
+    "work": {
+      "checked": "2026-12-11",
+      "result": {
+        "en": "The Cleveland impression shows the gate near the front of the rows of slips. Wall and vessel overlap interrupts the base. The towers’ relative position is readable, while their individual depths, elevations and crenellations cannot be measured as an orthogonal survey from the engraving.",
+        "it": "Nel primo stato di Cleveland la porta si riconosce davanti ai tezoni. La sovrapposizione tra muri e imbarcazioni interrompe la base. Si leggono le posizioni relative delle torri, non spessori, altezze o merli come da rilievo ortogonale."
+      },
+      "next": {
+        "en": "Find a measured gate survey with dating of retained fabric, or a second early elevation showing the full crowns and tower bases.",
+        "it": "Reperire rilievo stratigrafico quotato della porta o altro prospetto antico con coronamenti e basi completi."
+      },
+      "sources": [
+        "https://www.clevelandart.org/art/1949.565"
+      ]
+    }
   },
   {
     "id": "city-east-arsenale-isolotto-report",
@@ -78,16 +125,31 @@
     ],
     "status": "source",
     "text": {
-      "en": "The demolition of the double row of buildings on the Isolotto, 1875–1881, cites La Società veneta per imprese e costruzioni pubbliche (Bassano, 1881, pp. 56–78) through Carraro, but the volume has not been inspected or found online.",
-      "it": "La demolizione della doppia fila di edifici sull’Isolotto, 1875–1881, cita La Società veneta per imprese e costruzioni pubbliche (Bassano, 1881, pp. 56–78) tramite Carraro, ma il volume non è stato esaminato né trovato in rete."
+      "en": "The Internet Archive full-title catalogue search for La Società Veneta per Imprese e Costruzioni Pubbliche returned no item. Menichelli, pp. 146–147 and 150–151, records first demolition in 1875, ongoing work at the end of 1878 and the completed state in fig. 16 in 1881. On p. 144 n. 34 he cites p. 61 of the 1881 publication. The original pp. 56–78 remain uninspected.",
+      "it": "La ricerca del titolo nell’Internet Archive non ha restituito il volume. Menichelli, pp. 146–147 e 150–151, documenta primi abbattimenti nel 1875, prosecuzione nel 1878 e compimento nella fig. 16 del 1881. Cita il p. 61 della pubblicazione del 1881; le pp. 56–78 restano da leggere."
     },
     "settle": {
       "en": "An inspection of pp. 56–78 of the 1881 volume.",
       "it": "L’esame delle pp. 56–78 del volume del 1881."
     },
     "notes": [
-      "research/notes/city/period-city-events.md"
-    ]
+      "research/notes/city/period-city-events.md",
+      "research/notes/registers/gaps-east-arsenale-works.md"
+    ],
+    "work": {
+      "checked": "2026-12-11",
+      "result": {
+        "en": "The Internet Archive full-title catalogue search for La Società Veneta per Imprese e Costruzioni Pubbliche returned no item. Menichelli, pp. 146–147 and 150–151, records first demolition in 1875, ongoing work at the end of 1878 and the completed state in fig. 16 in 1881. On p. 144 n. 34 he cites p. 61 of the 1881 publication. The original pp. 56–78 remain uninspected.",
+        "it": "La ricerca del titolo nell’Internet Archive non ha restituito il volume. Menichelli, pp. 146–147 e 150–151, documenta primi abbattimenti nel 1875, prosecuzione nel 1878 e compimento nella fig. 16 del 1881. Cita il p. 61 della pubblicazione del 1881; le pp. 56–78 restano da leggere."
+      },
+      "next": {
+        "en": "Locate and inspect the Bassano 1881 volume, pp. 56–78, checking whether its figures and narrative distinguish the two rows and final demolition.",
+        "it": "Localizzare e leggere il volume Bassano 1881, pp. 56–78, verificando se testo e figure distinguono le due file e l’abbattimento finale."
+      },
+      "sources": [
+        "https://ateneoveneto.org/wp-content/uploads/2023/06/2.CCVIII.20.1_Menichelli.pdf"
+      ]
+    }
   },
   {
     "id": "city-east-arsenale-maggiore-c1886",
@@ -100,16 +162,32 @@
     ],
     "status": "source",
     "text": {
-      "en": "The guidebook inset hides the inland end of the Bacino Maggiore, so its complete c. 1886 footprint and the exact coordinates of its head and sill are unresolved. The completion date of its extension to 160 m, and the level and endpoints of the length that Lloyd’s Register lists in 1890, are undocumented.",
-      "it": "Il riquadro della guida nasconde l’estremità interna del Bacino Maggiore, per cui l’impianto completo del 1886 circa e le coordinate esatte di testata e soglia restano irrisolti. La data di completamento dell’allungamento a 160 m, e il livello e gli estremi della lunghezza che il Lloyd’s Register riporta nel 1890, non sono documentati."
+      "en": "Menichelli, pp. 145–146, distinguishes the proposed 135 m from the first completed 125 m basin, temporary pumps in late 1879 and the installation of permanent pumps in May 1880. Figure 15 is the 1880 works state. The extension discussed in the 1887 contract is a later measurement problem, and the inland end is beyond the guidebook inset.",
+      "it": "Menichelli, pp. 145–146, distingue i 135 m proposti dai 125 m realizzati e le pompe provvisorie del 1879 da quelle definitive del maggio 1880. La fig. 15 mostra lo stato 1880. Il prolungamento del contratto 1887 è successivo e la testata è oltre il riquadro della guida."
     },
     "settle": {
       "en": "Large-scale works plans of the dock and its extension.",
       "it": "Piante dei lavori a grande scala del bacino e del suo allungamento."
     },
     "notes": [
-      "research/notes/districts/castello.md"
-    ]
+      "research/notes/districts/castello.md",
+      "research/notes/registers/gaps-east-arsenale-works.md"
+    ],
+    "work": {
+      "checked": "2026-12-11",
+      "result": {
+        "en": "Menichelli, pp. 145–146, distinguishes the proposed 135 m from the first completed 125 m basin, temporary pumps in late 1879 and the installation of permanent pumps in May 1880. Figure 15 is the 1880 works state. The extension discussed in the 1887 contract is a later measurement problem, and the inland end is beyond the guidebook inset.",
+        "it": "Menichelli, pp. 145–146, distingue i 135 m proposti dai 125 m realizzati e le pompe provvisorie del 1879 da quelle definitive del maggio 1880. La fig. 15 mostra lo stato 1880. Il prolungamento del contratto 1887 è successivo e la testata è oltre il riquadro della guida."
+      },
+      "next": {
+        "en": "Find a large-scale original outline for the initial works and the 1887 extension with their measurement endpoints and levels.",
+        "it": "Reperire le piante originali in grande scala delle opere iniziali e del prolungamento del 1887, con estremi e quota delle lunghezze."
+      },
+      "sources": [
+        "https://ateneoveneto.org/wp-content/uploads/2023/06/2.CCVIII.20.1_Menichelli.pdf",
+        "https://asve.arianna4.cloud/patrimonio/920b6fa6-0f6d-45d1-b789-a2e8327549d5"
+      ]
+    }
   },
   {
     "id": "city-east-arsenale-piemonte-1913",
@@ -121,8 +199,8 @@
     ],
     "status": "source",
     "text": {
-      "en": "Menichelli dates a second expansion cycle to 1903–17, which leaves the Arsenale’s exact configuration in 1913 and the stages of the Principe di Piemonte dock open. The dock’s dates of 1910–15 rest on one unsourced local history, and the scene shows a headland in 1913 that the event’s default contradicts.",
-      "it": "Menichelli data un secondo ciclo di ampliamenti al 1903–17, che lascia aperte la configurazione esatta dell’Arsenale nel 1913 e le fasi del bacino Principe di Piemonte. Le date del bacino, 1910–15, si basano su una sola storia locale priva di fonti, e la scena mostra nel 1913 un promontorio che il valore predefinito dell’evento contraddice."
+      "en": "In Tardivo’s 1911 photoplan, native x 5000–6050 and y 0–820, a continuous made edge and a bare work area lie north of the two older occupied docks. The headland or works platform was already distinguishable before the completed basin. Menichelli, p. 151 n. 52, names Carlo Marzolla’s 1924 dock account, pp. 327–347, a specific lead for the stages between the photo and operation.",
+      "it": "Nel fotopiano Tardivo del 1911 (x 5000–6050, y 0–820) si vedono argine continuo e area di lavoro a nord dei due bacini occupati. La piattaforma era distinguibile prima del bacino finito. Menichelli, p. 151 nota 52, indica Marzolla 1924, pp. 327–347, per le fasi."
     },
     "settle": {
       "en": "A dated record of the 1903–17 works.",
@@ -133,8 +211,24 @@
       "research/notes/districts/ordinary-audit-findings.md",
       "research/notes/city/period-city.md",
       "research/notes/city/period-city-events.md",
-      "research/notes/city/event-sources-audit.md"
-    ]
+      "research/notes/city/event-sources-audit.md",
+      "research/notes/registers/gaps-east-arsenale-works.md"
+    ],
+    "work": {
+      "checked": "2026-12-11",
+      "result": {
+        "en": "In Tardivo’s 1911 photoplan, native x 5000–6050 and y 0–820, a continuous made edge and a bare work area lie north of the two older occupied docks. The headland or works platform was already distinguishable before the completed basin. Menichelli, p. 151 n. 52, names Carlo Marzolla’s 1924 dock account, pp. 327–347, a specific lead for the stages between the photo and operation.",
+        "it": "Nel fotopiano Tardivo del 1911 (x 5000–6050, y 0–820) si vedono argine continuo e area di lavoro a nord dei due bacini occupati. La piattaforma era distinguibile prima del bacino finito. Menichelli, p. 151 nota 52, indica Marzolla 1924, pp. 327–347, per le fasi."
+      },
+      "next": {
+        "en": "Read Marzolla’s account and find a 1913 works drawing or photograph that separates reclaimed land, excavation and operating basin.",
+        "it": "Leggere Marzolla e reperire disegno o foto del cantiere nel 1913 che distingua colmata, scavo e bacino attivo."
+      },
+      "sources": [
+        "https://www.conoscerevenezia.it/wp-content/uploads/2026/01/Fotopiano-1911.jpg",
+        "https://ateneoveneto.org/wp-content/uploads/2023/06/2.CCVIII.20.1_Menichelli.pdf"
+      ]
+    }
   },
   {
     "id": "city-east-arsenale-iscag-plans",
@@ -147,8 +241,8 @@
     ],
     "status": "archive",
     "text": {
-      "en": "Did the 28 house-typed walls on the 1808 lagoon north and east of the Novissima, and the three walls on the San Daniele parcels, stand inside the Arsenale? Menichelli’s reproductions of the 1880 and 1881 works plans are too coarse to tell, so their façade type and appearance are graded D.",
-      "it": "I 28 muri di tipo abitativo sulla laguna del 1808 a nord e a est della Novissima, e i tre muri sulle particelle di San Daniele, stavano dentro l’Arsenale? Le riproduzioni di Menichelli delle piante dei lavori del 1880 e del 1881 sono troppo grossolane per stabilirlo, per cui tipo di facciata e aspetto hanno grado D."
+      "en": "Menichelli’s captions fix the sheet/condition dates: fig. 15, EM 14/A 951, drawn 1881 for 31 December 1880, and fig. 16, EM 14/A 952, drawn 1882 for 31 December 1881. The reproductions show the scheme-wide difference. Individual wall outlines on the Novissima and San Daniele margins cannot be verified at that scale.",
+      "it": "Le didascalie di Menichelli distinguono data del foglio e stato: EM 14/A 951, redatto nel 1881 per il 31 dicembre 1880, e 952, nel 1882 per il 31 dicembre 1881. La riproduzione mostra le fasi generali ma non distingue i singoli muri."
     },
     "settle": {
       "en": "Full-resolution reproductions of ISCAG, EM 14/A 951 and 952, with terms for publishing outlines georeferenced from them.",
@@ -156,8 +250,23 @@
     },
     "holder": "Istituto Storico e di Cultura dell’Arma del Genio (ISCAG), Rome",
     "notes": [
-      "research/notes/city/period-city.md"
-    ]
+      "research/notes/city/period-city.md",
+      "research/notes/registers/gaps-east-arsenale-works.md"
+    ],
+    "work": {
+      "checked": "2026-12-11",
+      "result": {
+        "en": "Menichelli’s captions fix the sheet/condition dates: fig. 15, EM 14/A 951, drawn 1881 for 31 December 1880, and fig. 16, EM 14/A 952, drawn 1882 for 31 December 1881. The reproductions show the scheme-wide difference. Individual wall outlines on the Novissima and San Daniele margins cannot be verified at that scale.",
+        "it": "Le didascalie di Menichelli distinguono data del foglio e stato: EM 14/A 951, redatto nel 1881 per il 31 dicembre 1880, e 952, nel 1882 per il 31 dicembre 1881. La riproduzione mostra le fasi generali ma non distingue i singoli muri."
+      },
+      "next": {
+        "en": "Obtain ISCAG’s full-resolution 951 and 952 and publication terms for tracing, then match each suspect wall to the original strokes.",
+        "it": "Ottenere dall’ISCAG i fogli 951 e 952 ad alta risoluzione e le condizioni per la pubblicazione, poi verificare ciascun muro sul disegno."
+      },
+      "sources": [
+        "https://ateneoveneto.org/wp-content/uploads/2023/06/2.CCVIII.20.1_Menichelli.pdf"
+      ]
+    }
   },
   {
     "id": "city-east-arsenale-cantieri-building",
@@ -170,16 +279,31 @@
     ],
     "status": "source",
     "text": {
-      "en": "One building stands on the 1808 Cantieri water beside the submarine, with no traced shipyard land under it and no source for its use.",
-      "it": "Un edificio sorge sull’acqua dei Cantieri del 1808 accanto al sottomarino, senza terreno del cantiere tracciato sotto di sé e senza una fonte sul suo uso."
+      "en": "The 1911 Tardivo frame distinguishes covered structures and the embanked working surfaces along the Arsenale’s basin from the open slips. The target beside the present submarine needs a match to one named works-plan building. The overhead depiction cannot identify which workshop used that position.",
+      "it": "Il fotopiano Tardivo del 1911 distingue corpi coperti, aree di lavoro arginate e scali aperti. L’edificio accanto al sottomarino attuale richiede un abbinamento a una fabbrica nominata su una pianta; la vista dall’alto non ne identifica l’uso."
     },
     "settle": {
       "en": "A dated plan or record of the building and its use.",
       "it": "Una pianta o un documento datato dell’edificio e del suo uso."
     },
     "notes": [
-      "research/notes/city/period-city.md"
-    ]
+      "research/notes/city/period-city.md",
+      "research/notes/registers/gaps-east-arsenale-works.md"
+    ],
+    "work": {
+      "checked": "2026-12-11",
+      "result": {
+        "en": "The 1911 Tardivo frame distinguishes covered structures and the embanked working surfaces along the Arsenale’s basin from the open slips. The target beside the present submarine needs a match to one named works-plan building. The overhead depiction cannot identify which workshop used that position.",
+        "it": "Il fotopiano Tardivo del 1911 distingue corpi coperti, aree di lavoro arginate e scali aperti. L’edificio accanto al sottomarino attuale richiede un abbinamento a una fabbrica nominata su una pianta; la vista dall’alto non ne identifica l’uso."
+      },
+      "next": {
+        "en": "Match the target wall to a dated site plan or naval property inventory that records building number, use and ground status.",
+        "it": "Abbinare il muro a una pianta di cantiere o a un inventario navale datato con numero, uso e stato del suolo."
+      },
+      "sources": [
+        "https://www.conoscerevenezia.it/wp-content/uploads/2026/01/Fotopiano-1911.jpg"
+      ]
+    }
   },
   {
     "id": "city-east-arsenale-galeazze-roof",
@@ -192,16 +316,32 @@
     ],
     "status": "source",
     "text": {
-      "en": "OpenStreetMap tags the roof of the Galeazze sheds as ruins, and no dated photograph shows it, so the roof is graded D.",
-      "it": "OpenStreetMap indica la copertura delle tettoie delle Galeazze come rudere, e nessuna fotografia datata la mostra, per cui la copertura ha grado D."
+      "en": "Menichelli, p. 146 n. 38, distinguishes one of the three east slips demolished for construction and two substantially altered in their masonry. This narrows which surviving structures a photograph must show. The Tardivo view is overhead and the passage does not give the roof form or a dated removal.",
+      "it": "Menichelli, p. 146 nota 38, distingue uno dei tre squeri orientali demolito e due rimaneggiati nelle murature. Il fotopiano è zenitale e il passo non attesta la forma o la rimozione datata dei tetti."
     },
     "settle": {
       "en": "A dated photograph of the sheds’ roof.",
       "it": "Una fotografia datata della copertura delle tettoie."
     },
     "notes": [
-      "research/notes/city/period-city.md"
-    ]
+      "research/notes/city/period-city.md",
+      "research/notes/registers/gaps-east-arsenale-works.md"
+    ],
+    "work": {
+      "checked": "2026-12-11",
+      "result": {
+        "en": "Menichelli, p. 146 n. 38, distinguishes one of the three east slips demolished for construction and two substantially altered in their masonry. This narrows which surviving structures a photograph must show. The Tardivo view is overhead and the passage does not give the roof form or a dated removal.",
+        "it": "Menichelli, p. 146 nota 38, distingue uno dei tre squeri orientali demolito e due rimaneggiati nelle murature. Il fotopiano è zenitale e il passo non attesta la forma o la rimozione datata dei tetti."
+      },
+      "next": {
+        "en": "Find a dated photograph or measured roofing section identifying which of the remaining Galeazze sheds it depicts.",
+        "it": "Reperire foto datata o sezione quotata della copertura che identifichi quale dei tezoni superstiti delle Galeazze è raffigurato."
+      },
+      "sources": [
+        "https://ateneoveneto.org/wp-content/uploads/2023/06/2.CCVIII.20.1_Menichelli.pdf",
+        "https://www.conoscerevenezia.it/wp-content/uploads/2026/01/Fotopiano-1911.jpg"
+      ]
+    }
   },
   {
     "id": "city-east-arsenale-lamierini",
@@ -218,16 +358,31 @@
     ],
     "status": "source",
     "text": {
-      "en": "The Lamierini shed stands on ground that the 1808 register maps as lagoon, yet it is drawn from 1500 to 1913, and its construction date is open.",
-      "it": "Il capannone dei Lamierini sorge su un terreno che il catasto del 1808 indica come laguna, eppure è disegnato dal 1500 al 1913, e la data della sua costruzione è aperta."
+      "en": "The later nineteenth-century Arsenale works plans identify changes in northern land and building rows at campaign scale. Their published captions and the account at pp. 149–151 do not use the name Lamierini for an identifiable footprint. The comparison is insufficient to date this shed on the polygon recorded as lagoon in the 1808 vectors.",
+      "it": "Le piante ottocentesche localizzano mutamenti di terreno e fabbriche a scala di campagna. Didascalie e testo alle pp. 149–151 non collegano il nome Lamierini a una sagoma identificabile. Rimane da datare il capannone sul terreno allora lagunare."
     },
     "settle": {
       "en": "A dated record of the shed’s construction.",
       "it": "Un documento datato della costruzione del capannone."
     },
     "notes": [
-      "research/notes/city/period-city.md"
-    ]
+      "research/notes/city/period-city.md",
+      "research/notes/registers/gaps-east-arsenale-works.md"
+    ],
+    "work": {
+      "checked": "2026-12-11",
+      "result": {
+        "en": "The later nineteenth-century Arsenale works plans identify changes in northern land and building rows at campaign scale. Their published captions and the account at pp. 149–151 do not use the name Lamierini for an identifiable footprint. The comparison is insufficient to date this shed on the polygon recorded as lagoon in the 1808 vectors.",
+        "it": "Le piante ottocentesche localizzano mutamenti di terreno e fabbriche a scala di campagna. Didascalie e testo alle pp. 149–151 non collegano il nome Lamierini a una sagoma identificabile. Rimane da datare il capannone sul terreno allora lagunare."
+      },
+      "next": {
+        "en": "Locate a construction or commissioning entry for Lamierini in the naval property or works inventory and tie its identifier to the building footprint.",
+        "it": "Reperire un atto di costruzione o consegna dei Lamierini nell’inventario navale e collegarne il numero alla sagoma."
+      },
+      "sources": [
+        "https://ateneoveneto.org/wp-content/uploads/2023/06/2.CCVIII.20.1_Menichelli.pdf"
+      ]
+    }
   },
   {
     "id": "city-east-arsenale-crossings-1846-1913",
@@ -240,16 +395,33 @@
     ],
     "status": "source",
     "text": {
-      "en": "Which crossings stood at the Arsenale water entrance in 1846 and in 1913? The 1846 plan and views are inconclusive at bridge scale, so both sites are unmodeled, and a photograph published in 1919 shows a low iron bridge at the outer site whose exposure and installation dates are unknown, so the 1913 scene omits it.",
-      "it": "Quali ponti stavano all’ingresso acqueo dell’Arsenale nel 1846 e nel 1913? Nel 1846 pianta e vedute non sono risolutive alla scala dei ponti, per cui entrambi i siti non sono modellati, e una fotografia pubblicata nel 1919 mostra nel sito esterno un ponte basso in ferro di cui non si conoscono le date di scatto e di posa, per cui la scena del 1913 lo omette."
+      "en": "Combatti BnF sheet V allows a closer look at the outer channel and building blocks, but its date and edition differ from the Correr updated copy. The nineteenth-century Ponti view documents the inner metal span. Cotterill’s 1919 printed view gives a latest bound for the outer iron span; without exposure metadata or a dated installation record it remains unsafe to place that span in 1913.",
+      "it": "Il foglio V Combatti BnF consente una lettura più ravvicinata del canale e delle fabbriche ma è distinto dall’esemplare aggiornato del Correr. Ponti documenta il ponte interno metallico. Cotterill 1919 dà il termine ante quem per il ponte esterno, non la sua presenza certa nel 1913."
     },
     "settle": {
       "en": "Dated views or works records of each crossing.",
       "it": "Vedute datate o documenti dei lavori di ciascun ponte."
     },
     "notes": [
-      "research/notes/districts/arsenale-crossings.md"
-    ]
+      "research/notes/districts/arsenale-crossings.md",
+      "research/notes/registers/gaps-east-arsenale-works.md"
+    ],
+    "work": {
+      "checked": "2026-12-11",
+      "result": {
+        "en": "Combatti BnF sheet V allows a closer look at the outer channel and building blocks, but its date and edition differ from the Correr updated copy. The nineteenth-century Ponti view documents the inner metal span. Cotterill’s 1919 printed view gives a latest bound for the outer iron span; without exposure metadata or a dated installation record it remains unsafe to place that span in 1913.",
+        "it": "Il foglio V Combatti BnF consente una lettura più ravvicinata del canale e delle fabbriche ma è distinto dall’esemplare aggiornato del Correr. Ponti documenta il ponte interno metallico. Cotterill 1919 dà il termine ante quem per il ponte esterno, non la sua presenza certa nel 1913."
+      },
+      "next": {
+        "en": "Find each crossing on a dated Combatti or official works sheet, and date the outer span by a photograph’s exposure or a construction entry by 1913.",
+        "it": "Individuare i due attraversamenti nella pianta Combatti o in rilievi ufficiali datati, e datare il ponte esterno con esposizione fotografica o atto entro il 1913."
+      },
+      "sources": [
+        "https://commons.wikimedia.org/wiki/Special:Redirect/page/121225978",
+        "https://commons.wikimedia.org/wiki/File:Ponti,_Carlo_(ca._1823-1893)_-_Venezia_-_Portale_dell%27Arsenale.jpg",
+        "https://archive.org/details/italyfromdanteto1919cott/page/n407/mode/1up"
+      ]
+    }
   },
   {
     "id": "city-east-arsenale-crossings-forms",
@@ -266,16 +438,32 @@
     ],
     "status": "source",
     "text": {
-      "en": "The meshes of the Arsenale entrance crossings are illustrative: historic landing dimensions, measured elevations and moving mechanisms are open. So are the twentieth-century replacement dates beyond the attribution of the outer bridge to Miozzi, and the installation date of the inner timber crossing.",
-      "it": "I modelli dei ponti all’ingresso dell’Arsenale sono illustrativi: restano aperti le dimensioni storiche degli approdi, le quote misurate e i meccanismi mobili. Restano aperte anche le date delle sostituzioni novecentesche oltre all’attribuzione del ponte esterno a Miozzi, e la data di posa del ponte interno in legno."
+      "en": "Conoscere Venezia’s bridge entry describes the present outer crossing as an iron-and-wood structure with wooden parapets, attributed to Miozzi in the 1930s. The timber deck in Carlevarijs plate 62 establishes an older visible ramp profile. The sources do not supply moving hardware, measured elevations or the date of the present inner timber bridge.",
+      "it": "La voce Conoscere Venezia attribuisce a Miozzi negli anni Trenta il ponte esterno in ferro e legno con parapetti lignei. La tavola 62 di Carlevarijs documenta il profilo a rampe di un predecessore. Mancano meccanismi, quote e data del ponte ligneo interno attuale."
     },
     "settle": {
       "en": "Measured drawings and dated works records of both crossings.",
       "it": "Disegni quotati e documenti datati dei lavori di entrambi i ponti."
     },
     "notes": [
-      "research/notes/districts/arsenale-crossings.md"
-    ]
+      "research/notes/districts/arsenale-crossings.md",
+      "research/notes/registers/gaps-east-arsenale-works.md"
+    ],
+    "work": {
+      "checked": "2026-12-11",
+      "result": {
+        "en": "Conoscere Venezia’s bridge entry describes the present outer crossing as an iron-and-wood structure with wooden parapets, attributed to Miozzi in the 1930s. The timber deck in Carlevarijs plate 62 establishes an older visible ramp profile. The sources do not supply moving hardware, measured elevations or the date of the present inner timber bridge.",
+        "it": "La voce Conoscere Venezia attribuisce a Miozzi negli anni Trenta il ponte esterno in ferro e legno con parapetti lignei. La tavola 62 di Carlevarijs documenta il profilo a rampe di un predecessore. Mancano meccanismi, quote e data del ponte ligneo interno attuale."
+      },
+      "next": {
+        "en": "Find Miozzi’s measured drawings and naval works records for both sites, including the dated replacement sequence and the leaf mechanism if installed.",
+        "it": "Reperire disegni quotati di Miozzi e carte navali per entrambi i siti, con sequenza datata delle sostituzioni e meccanismo mobile se presente."
+      },
+      "sources": [
+        "https://www.conoscerevenezia.it/?p=36411",
+        "https://archive.org/details/gri_33125008240109/page/n130/mode/1up"
+      ]
+    }
   },
   {
     "id": "city-east-sant-elena-reclamation",
@@ -286,8 +474,8 @@
     ],
     "status": "archive",
     "text": {
-      "en": "The date and full outline of the Sant’Elena reclamation are unresolved: the guidebooks clip the land at their frames, and the fill after 1911 has no dated depiction between the 1913 plan and the August 1996 aerial. The municipal files on Sant’Elena for 1884–89 and 1920 have not been consulted.",
-      "it": "Data e contorno completo della bonifica di Sant’Elena restano irrisolti: le guide tagliano il terreno ai margini della cornice, e l’interramento successivo al 1911 non ha raffigurazioni datate tra la pianta del 1913 e l’aerofoto dell’agosto 1996. I fascicoli municipali su Sant’Elena del 1884–89 e del 1920 non sono stati consultati."
+      "en": "Carraro reproduces the AMV plans of the 12 June 1884 exchange and the 2 July 1889 handover following the 12 May 1887 contract on p. 60 (1890–1894 I/4/11 and Contratti C/2 no. 1862). The first shows alternate blocks of proposed fill and the second shades three municipal areas. On p. 62, Setti’s 13 January 1920 plan (1915–1920 I/4/10) distinguishes yellow ground proposed for fill from red works under way. The 1911 Tardivo crop (x 5900–6700, y 1580–2290) shows the already embanked ground beside the Giardini. Together these date separate stages and leave the original file texts and a registered as-built perimeter to check.",
+      "it": "Carraro, p. 60, riproduce permuta del 12 giugno 1884 e planimetria della consegna del 2 luglio 1889 dopo il contratto del 12 maggio 1887 (AMV 1890–1894 I/4/11 e Contratti C/2 n. 1862). A p. 62 Setti, 13 gennaio 1920 (1915–1920 I/4/10), distingue in giallo il progetto e in rosso la colmata in corso. Tardivo 1911 mostra terreno già arginato presso i Giardini. Restano testi originali e perimetro realizzato georeferenziato."
     },
     "settle": {
       "en": "Archivio Municipale di Venezia, 1890-1894, I/4/11 and Contratti C/2 n. 1862, and 1915-1920, I/4/10.",
@@ -296,8 +484,25 @@
     "holder": "Archivio Municipale di Venezia",
     "notes": [
       "research/notes/districts/castello.md",
-      "research/notes/city/period-city-events.md"
-    ]
+      "research/notes/city/period-city-events.md",
+      "research/notes/registers/gaps-east-castello-waterfront-and-giardini.md"
+    ],
+    "work": {
+      "checked": "2026-12-11",
+      "result": {
+        "en": "Carraro reproduces the AMV plans of the 12 June 1884 exchange and the 2 July 1889 handover following the 12 May 1887 contract on p. 60 (1890–1894 I/4/11 and Contratti C/2 no. 1862). The first shows alternate blocks of proposed fill and the second shades three municipal areas. On p. 62, Setti’s 13 January 1920 plan (1915–1920 I/4/10) distinguishes yellow ground proposed for fill from red works under way. The 1911 Tardivo crop (x 5900–6700, y 1580–2290) shows the already embanked ground beside the Giardini. Together these date separate stages and leave the original file texts and a registered as-built perimeter to check.",
+        "it": "Carraro, p. 60, riproduce permuta del 12 giugno 1884 e planimetria della consegna del 2 luglio 1889 dopo il contratto del 12 maggio 1887 (AMV 1890–1894 I/4/11 e Contratti C/2 n. 1862). A p. 62 Setti, 13 gennaio 1920 (1915–1920 I/4/10), distingue in giallo il progetto e in rosso la colmata in corso. Tardivo 1911 mostra terreno già arginato presso i Giardini. Restano testi originali e perimetro realizzato georeferenziato."
+      },
+      "next": {
+        "en": "Read the file texts and register the 1884, 1889 and 1920 plates separately against verified outlines. Check an as-built survey rather than treating the proposed polygons as completed fill.",
+        "it": "Leggere gli atti e georeferenziare separatamente le tavole 1884, 1889 e 1920 su contorni verificati. Confrontare un rilievo dello stato realizzato con i poligoni di progetto."
+      },
+      "sources": [
+        "https://www.conoscerevenezia.it/wp-content/uploads/2026/01/Fotopiano-1911.jpg",
+        "https://www.conoscerevenezia.it/?p=123544",
+        "https://www.insula.it/images/pdf/resource/quadernipdf/Q17-08.pdf"
+      ]
+    }
   },
   {
     "id": "city-east-sant-elena-islet",
@@ -311,8 +516,8 @@
     ],
     "status": "source",
     "text": {
-      "en": "No registered edition plan reaches Sant’Elena and the 1808 cadastre does not cover it, so the islet before the reclamation is a schematic disc with an unknown shoreline. Its church and monastery are not drawn from 1500 to 1913.",
-      "it": "Nessuna pianta di edizione registrata arriva a Sant’Elena e il catasto del 1808 non la copre, per cui l’isoletta prima della bonifica è un disco schematico dalla riva ignota. Chiesa e monastero non sono disegnati dal 1500 al 1913."
+      "en": "The BnF Combatti sheet V shows the Giardini wedge and water toward the independent island. Its eastern frame leaves the islet’s building outlines unresolved, as the 1846 comparison does. The ASVe fond 3052 catalogue places the Olivetan institution in the surviving archival record and provides a source lead for an island property plan.",
+      "it": "Il foglio V Combatti BnF mostra il cuneo dei Giardini e l’acqua verso l’isola separata. La cornice non definisce le sagome dell’isoletta. Il catalogo ASVe 3052 individua il fondo olivetano per la ricerca di una pianta patrimoniale."
     },
     "settle": {
       "en": "A dated plan of the islet and its monastery.",
@@ -320,8 +525,24 @@
     },
     "notes": [
       "research/notes/city/period-city.md",
-      "research/notes/districts/castello.md"
-    ]
+      "research/notes/districts/castello.md",
+      "research/notes/registers/gaps-east-castello-waterfront-and-giardini.md"
+    ],
+    "work": {
+      "checked": "2026-12-11",
+      "result": {
+        "en": "The BnF Combatti sheet V shows the Giardini wedge and water toward the independent island. Its eastern frame leaves the islet’s building outlines unresolved, as the 1846 comparison does. The ASVe fond 3052 catalogue places the Olivetan institution in the surviving archival record and provides a source lead for an island property plan.",
+        "it": "Il foglio V Combatti BnF mostra il cuneo dei Giardini e l’acqua verso l’isola separata. La cornice non definisce le sagome dell’isoletta. Il catalogo ASVe 3052 individua il fondo olivetano per la ricerca di una pianta patrimoniale."
+      },
+      "next": {
+        "en": "Find a sheet centred on the islet before reclamation, preferably in the Olivetan archives, and test the church and cloister alignment separately from the shore.",
+        "it": "Reperire una pianta centrata sull’isoletta prima della colmata, preferibilmente nel fondo olivetano, e verificare distintamente chiesa, chiostro e riva."
+      },
+      "sources": [
+        "https://commons.wikimedia.org/wiki/Special:Redirect/page/121225978",
+        "https://asve.arianna4.cloud/patrimonio/4df2e6a8-31c1-473e-874d-ef1a8214fb4f"
+      ]
+    }
   },
   {
     "id": "city-east-giardini-clearances",
@@ -333,8 +554,8 @@
     ],
     "status": "archive",
     "text": {
-      "en": "The 1808 register postdates the clearances of 1807–08 for the Napoleonic gardens, so the c. 1729 scene has no roof units for the buildings cleared there, and they remain untraced. The Prefettura dell’Adriatico files on the gardens have not been consulted.",
-      "it": "Il catasto del 1808 è posteriore agli sgomberi del 1807–08 per i giardini napoleonici, per cui la scena del 1729 circa non ha unità di copertura per gli edifici demoliti in quell’area, che restano non tracciati. I fascicoli della Prefettura dell’Adriatico sui giardini non sono stati consultati."
+      "en": "Filipponi, p. 30 n. 12, locates decree 261 in the official bulletin, ASVe b. 28 part III, pp. 1188–1203. Carraro, pp. 57 and 62 nn. 2–5, quotes the 1810 Venturelli and Selva reports in b. 307 fasc. 1, the 7 March 1809 revision in b. 230 fasc. 3, and art. 1 of the 17 March 1810 specification in b. 468 fasc. 10. The specification discusses removing foundations below water level and reusing the spoil. The quotations identify the clearance mechanism and especially the Sant’Antonio hospital, with building-by-building outlines still unverified.",
+      "it": "Filipponi, p. 30 nota 12, localizza il decreto 261. Carraro, pp. 57 e 62 note 2–5, cita rapporti Venturelli e Selva del 1810 in b. 307 fasc. 1, revisione del 7 marzo 1809 in b. 230 fasc. 3 e art. 1 del capitolato del 17 marzo 1810 in b. 468 fasc. 10. Il testo descrive rimozione di fondazioni e reimpiego dei materiali. Mancano le sagome di ciascun edificio."
     },
     "settle": {
       "en": "ASVe, Prefettura dell’Adriatico, b. 230, b. 307 fasc. 1 and b. 468 fasc. 10, with the 1807 decree n. 261.",
@@ -343,8 +564,26 @@
     "holder": "Archivio di Stato di Venezia",
     "notes": [
       "research/notes/city/period-city.md",
-      "research/notes/city/period-city-events.md"
-    ]
+      "research/notes/city/period-city-events.md",
+      "research/notes/registers/gaps-east-castello-waterfront-and-giardini.md"
+    ],
+    "work": {
+      "checked": "2026-12-11",
+      "result": {
+        "en": "Filipponi, p. 30 n. 12, locates decree 261 in the official bulletin, ASVe b. 28 part III, pp. 1188–1203. Carraro, pp. 57 and 62 nn. 2–5, quotes the 1810 Venturelli and Selva reports in b. 307 fasc. 1, the 7 March 1809 revision in b. 230 fasc. 3, and art. 1 of the 17 March 1810 specification in b. 468 fasc. 10. The specification discusses removing foundations below water level and reusing the spoil. The quotations identify the clearance mechanism and especially the Sant’Antonio hospital, with building-by-building outlines still unverified.",
+        "it": "Filipponi, p. 30 nota 12, localizza il decreto 261. Carraro, pp. 57 e 62 note 2–5, cita rapporti Venturelli e Selva del 1810 in b. 307 fasc. 1, revisione del 7 marzo 1809 in b. 230 fasc. 3 e art. 1 del capitolato del 17 marzo 1810 in b. 468 fasc. 10. Il testo descrive rimozione di fondazioni e reimpiego dei materiali. Mancano le sagome di ciascun edificio."
+      },
+      "next": {
+        "en": "Read decree 261 in full and inspect the original attachments in b. 230, b. 307 fasc. 1 and b. 468 fasc. 10 for pre-demolition plans and individually named clearances.",
+        "it": "Leggere integralmente il decreto 261 e vedere gli allegati originali in b. 230, b. 307 fasc. 1 e b. 468 fasc. 10 per piante ante demolizione e singoli edifici."
+      },
+      "sources": [
+        "https://edizionicafoscari.unive.it/media/pdf/article/mdccc-1800/2013/2/art-10.14277-2280-8841-MDCCC-2-13-3.pdf",
+        "https://www.treccani.it/enciclopedia/giannantonio-selva_(Dizionario-Biografico)/",
+        "https://commons.wikimedia.org/wiki/Special:Redirect/page/121225978",
+        "https://www.insula.it/images/pdf/resource/quadernipdf/Q17-08.pdf"
+      ]
+    }
   },
   {
     "id": "city-east-biennale-1913-footprints",
@@ -356,8 +595,8 @@
     ],
     "status": "source",
     "text": {
-      "en": "The 1913 guidebook marks only a generalized site for the exhibition palace, which reused older buildings and was enlarged until 1977, and gives too little to locate the pavilions of 1907–1912. A period plan of the grounds and scaled drawings are needed for their footprints, heights and roofs.",
-      "it": "La guida del 1913 segna solo un sito generico per il palazzo dell’esposizione, che riutilizzò edifici precedenti e fu ampliato fino al 1977, e non basta a collocare i padiglioni del 1907–1912. Servono una pianta dell’area dell’epoca e disegni in scala per impianti, altezze e coperture."
+      "en": "La Biennale’s detailed exhibition history identifies the French and Swedish pavilions as built in 1912 and records the 1914 transfer of the Swedish pavilion to the Netherlands. The venue list uses the later national name and credits Gustav Ferdinand Boberg to the 1912 building. The 1911 Tardivo photoplan shows separate roofs and the larger palace, with a photographic join through the garden, and predates the French and Swedish openings. The 1913 Baedeker mark is generalized.",
+      "it": "La storia espositiva della Biennale indica i padiglioni francese e svedese del 1912 e il passaggio di quello svedese ai Paesi Bassi nel 1914. L’elenco delle sedi usa il nome nazionale successivo e attribuisce a Gustav Ferdinand Boberg il fabbricato del 1912. Il fotopiano Tardivo del 1911 mostra tetti distinti e il palazzo maggiore, con una giunta, ma precede le due aperture. La Baedeker 1913 schematizza il sito."
     },
     "settle": {
       "en": "A dated plan of the exhibition grounds and scaled drawings of each building.",
@@ -366,8 +605,26 @@
     "notes": [
       "research/notes/districts/castello.md",
       "research/notes/city/period-city-events.md",
-      "research/notes/city/period-city.md"
-    ]
+      "research/notes/city/period-city.md",
+      "research/notes/registers/gaps-east-castello-waterfront-and-giardini.md"
+    ],
+    "work": {
+      "checked": "2026-12-11",
+      "result": {
+        "en": "La Biennale’s detailed exhibition history identifies the French and Swedish pavilions as built in 1912 and records the 1914 transfer of the Swedish pavilion to the Netherlands. The venue list uses the later national name and credits Gustav Ferdinand Boberg to the 1912 building. The 1911 Tardivo photoplan shows separate roofs and the larger palace, with a photographic join through the garden, and predates the French and Swedish openings. The 1913 Baedeker mark is generalized.",
+        "it": "La storia espositiva della Biennale indica i padiglioni francese e svedese del 1912 e il passaggio di quello svedese ai Paesi Bassi nel 1914. L’elenco delle sedi usa il nome nazionale successivo e attribuisce a Gustav Ferdinand Boberg il fabbricato del 1912. Il fotopiano Tardivo del 1911 mostra tetti distinti e il palazzo maggiore, con una giunta, ma precede le due aperture. La Baedeker 1913 schematizza il sito."
+      },
+      "next": {
+        "en": "Find an indexed 1912 or 1913 exhibition plan and scaled drawings or dated surveys for the footprints, heights and roof forms of each named building.",
+        "it": "Reperire una pianta espositiva indicizzata del 1912 o 1913 e disegni in scala o rilievi datati per sagome, altezze e coperture di ciascun edificio."
+      },
+      "sources": [
+        "https://www.labiennale.org/en/venues/giardini-della-biennale",
+        "https://www.conoscerevenezia.it/wp-content/uploads/2026/01/Fotopiano-1911.jpg",
+        "https://commons.wikimedia.org/wiki/File:Venice_center_1913_map.jpg",
+        "https://www.labiennale.org/en/history-biennale-arte"
+      ]
+    }
   },
   {
     "id": "city-east-british-pavilion-cafe",
@@ -380,16 +637,31 @@
     ],
     "status": "source",
     "text": {
-      "en": "Search snippets say the British pavilion of 1909 remodelled a café-restaurant of 1887, which would put a building on its site from 1887. The page could not be opened, so nothing was changed.",
-      "it": "Alcuni estratti di ricerca indicano che il padiglione britannico del 1909 trasformò un caffè-ristorante del 1887, il che collocherebbe un edificio sul sito dal 1887. La pagina non si è potuta aprire, per cui nulla è stato modificato."
+      "en": "La Biennale’s Giardini chronology lists the 1909 British pavilion by Edwin Alfred Rickards. Its relevant section gives the pavilion opening phase but no 1887 café date. The British Council pavilion routes tried directly did not supply a history in this check. The earlier café therefore remains a lead for a separate building phase.",
+      "it": "La cronologia della Biennale attribuisce a Edwin Alfred Rickards il padiglione britannico del 1909, senza datare un caffè nel 1887. Gli indirizzi del British Council provati direttamente non hanno restituito la scheda storica. Il caffè precedente resta una pista."
     },
     "settle": {
       "en": "The British Council’s history of its pavilion, or another dated record of the café.",
       "it": "La storia del padiglione del British Council, o un altro documento datato del caffè."
     },
     "notes": [
-      "research/notes/city/event-sources-audit.md"
-    ]
+      "research/notes/city/event-sources-audit.md",
+      "research/notes/registers/gaps-east-castello-waterfront-and-giardini.md"
+    ],
+    "work": {
+      "checked": "2026-12-11",
+      "result": {
+        "en": "La Biennale’s Giardini chronology lists the 1909 British pavilion by Edwin Alfred Rickards. Its relevant section gives the pavilion opening phase but no 1887 café date. The British Council pavilion routes tried directly did not supply a history in this check. The earlier café therefore remains a lead for a separate building phase.",
+        "it": "La cronologia della Biennale attribuisce a Edwin Alfred Rickards il padiglione britannico del 1909, senza datare un caffè nel 1887. Gli indirizzi del British Council provati direttamente non hanno restituito la scheda storica. Il caffè precedente resta una pista."
+      },
+      "next": {
+        "en": "Find the British Council pavilion history or the Comune’s 1887 concession, plan or dated photograph identifying the café at the pavilion site.",
+        "it": "Reperire la storia del padiglione del British Council o concessione, pianta o foto comunale del 1887 che identifichi il caffè sul sito."
+      },
+      "sources": [
+        "https://www.labiennale.org/en/venues/giardini-della-biennale"
+      ]
+    }
   },
   {
     "id": "city-east-australian-pavilion",
@@ -402,8 +674,8 @@
     ],
     "status": "source",
     "text": {
-      "en": "Philip Cox’s Australian pavilion of 1988 has no digitized outline and OpenStreetMap’s history yields none, so the 1997 scene gives only its site. Independent reports bracket the start of its replacement between August 2013 and 1 August 2014, but none dates it.",
-      "it": "Il padiglione australiano di Philip Cox del 1988 non ha una sagoma digitalizzata e la cronologia di OpenStreetMap non ne fornisce, per cui la scena del 1997 ne indica solo il sito. Resoconti indipendenti collocano l’inizio della sua sostituzione tra l’agosto 2013 e il 1° agosto 2014, ma nessuno lo data."
+      "en": "Norman Day reported on 24 March 2014 that the 1988 Cox pavilion had been removed and the Denton Corker Marshall building was already under construction. Stephen Neille’s separate 1 August 2014 ArchitectureAU report still describes the new pavilion under construction. ArchDaily records completion ahead of its May 2015 opening. The narrower removal bracket leaves the exact start, the 1988 plan and the former roof and walls open.",
+      "it": "Norman Day il 24 marzo 2014 riferisce che il padiglione Cox del 1988 era già rimosso e quello di Denton Corker Marshall in cantiere. Nel contributo distinto del 1° agosto 2014 Stephen Neille riferisce che il cantiere era ancora in corso. ArchDaily documenta il nuovo padiglione finito prima dell’apertura nel maggio 2015. Restano il giorno d’inizio, la pianta e le forme del padiglione del 1988."
     },
     "settle": {
       "en": "A dated plan of the 1988 pavilion and a record of the start of its replacement.",
@@ -412,8 +684,25 @@
     "notes": [
       "research/notes/city/period-city-events.md",
       "research/notes/city/period-city.md",
-      "research/notes/city/event-sources-audit.md"
-    ]
+      "research/notes/city/event-sources-audit.md",
+      "research/notes/registers/gaps-east-castello-waterfront-and-giardini.md"
+    ],
+    "work": {
+      "checked": "2026-12-11",
+      "result": {
+        "en": "Norman Day reported on 24 March 2014 that the 1988 Cox pavilion had been removed and the Denton Corker Marshall building was already under construction. Stephen Neille’s separate 1 August 2014 ArchitectureAU report still describes the new pavilion under construction. ArchDaily records completion ahead of its May 2015 opening. The narrower removal bracket leaves the exact start, the 1988 plan and the former roof and walls open.",
+        "it": "Norman Day il 24 marzo 2014 riferisce che il padiglione Cox del 1988 era già rimosso e quello di Denton Corker Marshall in cantiere. Nel contributo distinto del 1° agosto 2014 Stephen Neille riferisce che il cantiere era ancora in corso. ArchDaily documenta il nuovo padiglione finito prima dell’apertura nel maggio 2015. Restano il giorno d’inizio, la pianta e le forme del padiglione del 1988."
+      },
+      "next": {
+        "en": "Find Cox’s dated site and floor plans and the demolition or site-handover record for the replacement.",
+        "it": "Reperire planimetria e piante datate di Cox e verbale di demolizione o consegna del nuovo cantiere."
+      },
+      "sources": [
+        "https://architectureau.com/articles/venice-biennale-australian-pavilion-set-to-return-home/",
+        "https://www.archdaily.com/618303/denton-corker-marshall-completes-new-australian-pavilion-in-venice",
+        "https://architectureau.com/articles/augmented-australia-review/"
+      ]
+    }
   },
   {
     "id": "city-east-palasport-1997",
@@ -422,8 +711,8 @@
     ],
     "status": "source",
     "text": {
-      "en": "The 1977 opening of the Palasport Gianquinto rests on the Reyer club history, and the August 1996 aerial bounds only the latest year. The 1997 wall polygon is inferred from later surveys, and its height is unresolved.",
-      "it": "L’apertura del Palasport Gianquinto nel 1977 si basa sulla storia della società Reyer, e l’aerofoto dell’agosto 1996 fissa solo l’anno più tardo possibile. Il poligono dei muri del 1997 è dedotto da rilievi successivi, e la sua altezza resta irrisolta."
+      "en": "The Reyer history assigns the Palasport opening to 1977. The August 1996 AIMA coverage in the Castello district packet can place the roof over the site by the flight date, with no reliable eaves height or commissioning date from the image. The roof position does not establish a dimensioned wall perimeter.",
+      "it": "La storia Reyer indica l’apertura nel 1977. La copertura AIMA dell’agosto 1996 nel fascicolo Castello colloca il tetto sul sito entro il volo, senza quota di gronda o data di collaudo. La sagoma del tetto non fornisce il perimetro quotato dei muri."
     },
     "settle": {
       "en": "A dated record of the opening and a dated survey of the hall.",
@@ -431,8 +720,24 @@
     },
     "notes": [
       "research/notes/districts/castello.md",
-      "research/notes/city/event-sources-audit.md"
-    ]
+      "research/notes/city/event-sources-audit.md",
+      "research/notes/registers/gaps-east-castello-waterfront-and-giardini.md"
+    ],
+    "work": {
+      "checked": "2026-12-11",
+      "result": {
+        "en": "The Reyer history assigns the Palasport opening to 1977. The August 1996 AIMA coverage in the Castello district packet can place the roof over the site by the flight date, with no reliable eaves height or commissioning date from the image. The roof position does not establish a dimensioned wall perimeter.",
+        "it": "La storia Reyer indica l’apertura nel 1977. La copertura AIMA dell’agosto 1996 nel fascicolo Castello colloca il tetto sul sito entro il volo, senza quota di gronda o data di collaudo. La sagoma del tetto non fornisce il perimetro quotato dei muri."
+      },
+      "next": {
+        "en": "Find the 1977 opening notice or municipal acceptance and a date-matched plan and section of the hall.",
+        "it": "Reperire avviso inaugurale o collaudo comunale del 1977 e pianta e sezione datate del palazzetto."
+      },
+      "sources": [
+        "https://www.reyer.it/storia/",
+        "https://wms.pcn.minambiente.it/ogc?map=/ms_ogc/WMS_v1.3/raster/ortofoto_bn_94.map&service=WMS&request=GetCapabilities&version=1.3.0"
+      ]
+    }
   },
   {
     "id": "city-east-stadio-penzo",
@@ -441,16 +746,32 @@
     ],
     "status": "source",
     "text": {
-      "en": "The Stadio Penzo is dated 1910–1913 from La Nuova Venezia and the English Wikipedia, and their independence is not shown.",
-      "it": "Lo Stadio Penzo è datato 1910–1913 da La Nuova Venezia e dalla Wikipedia inglese, di cui non è dimostrata l’indipendenza."
+      "en": "The September 1913 Gazzetta sports column “L’A. C. Udinese a Venezia”, scan leaf 80, names the Sant’Elena field as the venue for Udine and Venezia’s first teams. Carraro p. 62 and p. 63 n. 42 places the eventual sports field in a series of site variants, citing AMV 1921–1925 II/2/7 for the location and AMV 1926–1930 IX/2/2 prot. 10371/1926 for the construction. The 1913 notice establishes football use at Sant’Elena. It does not demonstrate that the later structure or alignment already existed.",
+      "it": "La rubrica «L’A. C. Udinese a Venezia» del settembre 1913, immagine 80, attesta partite sul campo di Sant’Elena. Carraro, p. 62 e p. 63 nota 42, rinvia ad AMV 1921–1925 II/2/7 per la scelta del sito e AMV 1926–1930 IX/2/2 prot. 10371/1926 per la costruzione. Il campo del 1913 non attesta la struttura successiva o il suo allineamento."
     },
     "settle": {
       "en": "A primary record or a second independent source for the date.",
       "it": "Un documento primario o una seconda fonte indipendente per la data."
     },
     "notes": [
-      "research/notes/city/event-sources-audit.md"
-    ]
+      "research/notes/city/event-sources-audit.md",
+      "research/notes/registers/gaps-east-castello-waterfront-and-giardini.md"
+    ],
+    "work": {
+      "checked": "2026-12-11",
+      "result": {
+        "en": "The September 1913 Gazzetta sports column “L’A. C. Udinese a Venezia”, scan leaf 80, names the Sant’Elena field as the venue for Udine and Venezia’s first teams. Carraro p. 62 and p. 63 n. 42 places the eventual sports field in a series of site variants, citing AMV 1921–1925 II/2/7 for the location and AMV 1926–1930 IX/2/2 prot. 10371/1926 for the construction. The 1913 notice establishes football use at Sant’Elena. It does not demonstrate that the later structure or alignment already existed.",
+        "it": "La rubrica «L’A. C. Udinese a Venezia» del settembre 1913, immagine 80, attesta partite sul campo di Sant’Elena. Carraro, p. 62 e p. 63 nota 42, rinvia ad AMV 1921–1925 II/2/7 per la scelta del sito e AMV 1926–1930 IX/2/2 prot. 10371/1926 per la costruzione. Il campo del 1913 non attesta la struttura successiva o il suo allineamento."
+      },
+      "next": {
+        "en": "Find the initial ground-works and opening records around 1910–13. Collate the location variants and the 1926 construction file to distinguish the earlier pitch from the later stadium.",
+        "it": "Reperire i primi atti di sistemazione e apertura del 1910–13 e confrontare varianti e pratica edilizia del 1926 per distinguere campo iniziale e stadio successivo."
+      },
+      "sources": [
+        "https://archive.org/details/GV1913-09/page/n80/mode/1up",
+        "https://www.insula.it/images/pdf/resource/quadernipdf/Q17-08.pdf"
+      ]
+    }
   },
   {
     "id": "city-east-sant-elena-housing",
@@ -459,34 +780,33 @@
     ],
     "status": "source",
     "text": {
-      "en": "The Sant’Elena housing of 1923–1996 rests on independent kinds of source, but none of them dates individual buildings.",
-      "it": "Le case di Sant’Elena del 1923–1996 si basano su fonti di tipo indipendente, ma nessuna data i singoli edifici."
+      "en": "Carraro p. 61 reproduces Marsich’s 1906 proposed lot and use plan (AMV 1905–1909 X/4/12), and p. 62 reproduces the 1924 definitive lot plan as published in August 1926. The southern built-up sector appears on the 1933 ENIT plan. These records separate planning and first depicted occupation but do not date individual construction within each parcel.",
+      "it": "Carraro, p. 61, riproduce le proposte di lotti e destinazioni di Marsich del 1906 (AMV 1905–1909 X/4/12) e a p. 62 il piano definitivo del 1924 pubblicato nell’agosto 1926. La pianta ENIT 1933 mostra un settore meridionale edificato. Restano le date dei singoli fabbricati."
     },
     "settle": {
       "en": "Construction dates for the individual buildings.",
       "it": "Date di costruzione dei singoli edifici."
     },
     "notes": [
-      "research/notes/city/event-sources-audit.md"
-    ]
-  },
-  {
-    "id": "city-east-riva-dell-impero",
-    "areaEditions": [
-      "castello/1997"
+      "research/notes/city/event-sources-audit.md",
+      "research/notes/registers/gaps-east-castello-waterfront-and-giardini.md"
     ],
-    "status": "contested",
-    "text": {
-      "en": "Wikipedia, Canal Grande di Venezia and La Voce di Venezia are independent of one another but disagree on whether to date the Riva dell’Impero to 1937 or to 1941.",
-      "it": "Wikipedia, Canal Grande di Venezia e La Voce di Venezia sono indipendenti tra loro ma non concordano se datare la Riva dell’Impero al 1937 o al 1941."
-    },
-    "settle": {
-      "en": "A primary record of the works.",
-      "it": "Un documento primario dei lavori."
-    },
-    "notes": [
-      "research/notes/city/event-sources-audit.md"
-    ]
+    "work": {
+      "checked": "2026-12-11",
+      "result": {
+        "en": "Carraro p. 61 reproduces Marsich’s 1906 proposed lot and use plan (AMV 1905–1909 X/4/12), and p. 62 reproduces the 1924 definitive lot plan as published in August 1926. The southern built-up sector appears on the 1933 ENIT plan. These records separate planning and first depicted occupation but do not date individual construction within each parcel.",
+        "it": "Carraro, p. 61, riproduce le proposte di lotti e destinazioni di Marsich del 1906 (AMV 1905–1909 X/4/12) e a p. 62 il piano definitivo del 1924 pubblicato nell’agosto 1926. La pianta ENIT 1933 mostra un settore meridionale edificato. Restano le date dei singoli fabbricati."
+      },
+      "next": {
+        "en": "Consult dated housing project maps or building permits against pre-war and later aerial imagery, with construction years for each parcel.",
+        "it": "Confrontare piani d’edilizia o titoli edilizi datati con foto aeree anteriori alla guerra e successive, indicando l’anno per particella."
+      },
+      "sources": [
+        "https://www.conoscerevenezia.it/wp-content/uploads/2026/01/Fotopiano-1911.jpg",
+        "https://www.conoscerevenezia.it/?p=123547",
+        "https://www.insula.it/images/pdf/resource/quadernipdf/Q17-08.pdf"
+      ]
+    }
   },
   {
     "id": "city-east-santa-ternita-tower",
@@ -498,8 +818,8 @@
     ],
     "status": "source",
     "text": {
-      "en": "The Gazzetta di Venezia gives Santa Ternita’s bell tower as 22 m tall when it fell in 1880, after it had been cut down by half at a time no source gives. Its earlier height and the date of the reduction are unknown, so the tower stands at 22 m with height D.",
-      "it": "La Gazzetta di Venezia attribuisce al campanile di Santa Ternita un’altezza di 22 m al momento del crollo nel 1880, dopo che era stato dimezzato in un momento che nessuna fonte indica. L’altezza precedente e la data della riduzione non sono note, per cui il campanile è alto 22 m con altezza D."
+      "en": "Levi, no. 174, pp. 106–107, locates the tower beside low houses at a corner of the campo and describes its pointed form before reduction. He says it was halved many years earlier, converted to a house after 1810 and fell on 13 December 1880 at 4:10 pm. The grammar leaves the precise reduction date open. The contemporary press gives the height at collapse, not the earlier summit.",
+      "it": "Levi, n. 174, pp. 106–107, colloca la torre in un angolo del campo, descrive la cuspide precedente e registra dimezzamento, uso abitativo e crollo il 13 dicembre 1880 alle 16:10. La data esatta della riduzione e l’altezza precedente restano aperte."
     },
     "settle": {
       "en": "A dated record or view of the tower before its reduction.",
@@ -507,8 +827,24 @@
     },
     "notes": [
       "research/notes/city/period-city.md",
-      "research/notes/city/period-city-events.md"
-    ]
+      "research/notes/city/period-city-events.md",
+      "research/notes/registers/gaps-east-castello-churches-and-fronts.md"
+    ],
+    "work": {
+      "checked": "2026-12-11",
+      "result": {
+        "en": "Levi, no. 174, pp. 106–107, locates the tower beside low houses at a corner of the campo and describes its pointed form before reduction. He says it was halved many years earlier, converted to a house after 1810 and fell on 13 December 1880 at 4:10 pm. The grammar leaves the precise reduction date open. The contemporary press gives the height at collapse, not the earlier summit.",
+        "it": "Levi, n. 174, pp. 106–107, colloca la torre in un angolo del campo, descrive la cuspide precedente e registra dimezzamento, uso abitativo e crollo il 13 dicembre 1880 alle 16:10. La data esatta della riduzione e l’altezza precedente restano aperte."
+      },
+      "next": {
+        "en": "Find a dated account or view before the reduction, then compare against the post-reduction legal survey or newspaper description.",
+        "it": "Reperire atto o veduta datata prima della riduzione e confrontarla con rilievo o cronaca successiva."
+      },
+      "sources": [
+        "https://archive.org/details/icampanilidivene00levi",
+        "https://archive.org/details/GV1880-12/page/n55/mode/1up"
+      ]
+    }
   },
   {
     "id": "city-east-san-severo",
@@ -519,8 +855,8 @@
     ],
     "status": "source",
     "text": {
-      "en": "No source gives the form of San Severo, razed in 1829, so the prisons later built on its site stand in for it in 1500 and c. 1729. The prisons themselves have no replacement footprint or date in the event list.",
-      "it": "Nessuna fonte indica la forma di San Severo, rasa al suolo nel 1829, per cui le prigioni costruite poi sul sito la sostituiscono nel 1500 e nel 1729 circa. Le prigioni stesse non hanno un impianto sostitutivo né una data nell’elenco degli eventi."
+      "en": "Cicogna’s Inscrizioni III, p. 100 n. 1, reports during the first half of 1829 that the church is being pulled down and political prisons are being built on its site. This supplies the date and relation of the two works. The BnF Combatti plan depicts the subsequent urban fabric, so it cannot supply the plan of the earlier church without an independent predecessor survey.",
+      "it": "Cicogna, Inscrizioni III, p. 100 nota 1, registra nel primo semestre 1829 la demolizione in corso e la contemporanea costruzione delle prigioni politiche sul sito. Combatti mostra il tessuto successivo e non dà la pianta della chiesa precedente."
     },
     "settle": {
       "en": "A dated plan of the church and a dated record of the prisons’ construction.",
@@ -528,8 +864,24 @@
     },
     "notes": [
       "research/notes/city/period-city.md",
-      "research/notes/city/period-city-events.md"
-    ]
+      "research/notes/city/period-city-events.md",
+      "research/notes/registers/gaps-east-castello-churches-and-fronts.md"
+    ],
+    "work": {
+      "checked": "2026-12-11",
+      "result": {
+        "en": "Cicogna’s Inscrizioni III, p. 100 n. 1, reports during the first half of 1829 that the church is being pulled down and political prisons are being built on its site. This supplies the date and relation of the two works. The BnF Combatti plan depicts the subsequent urban fabric, so it cannot supply the plan of the earlier church without an independent predecessor survey.",
+        "it": "Cicogna, Inscrizioni III, p. 100 nota 1, registra nel primo semestre 1829 la demolizione in corso e la contemporanea costruzione delle prigioni politiche sul sito. Combatti mostra il tessuto successivo e non dà la pianta della chiesa precedente."
+      },
+      "next": {
+        "en": "Find a pre-1829 church plan, and match the first prison design and its boundaries against the later map.",
+        "it": "Reperire la pianta della chiesa anteriore al 1829 e confrontare il primo progetto delle carceri e i limiti con la pianta successiva."
+      },
+      "sources": [
+        "https://archive.org/details/delleinscrizioni03cico/page/n111/mode/1up",
+        "https://commons.wikimedia.org/wiki/Special:Redirect/page/121225978"
+      ]
+    }
   },
   {
     "id": "city-east-castello-suppressed-churches",
@@ -541,16 +893,33 @@
     ],
     "status": "source",
     "text": {
-      "en": "Several Castello churches have no dated outline of what was demolished or kept: San Provolo, made into houses in 1818; San Giovanni Laterano, whose oratory went soon after 1806; the Celestia, demolished after 1810 on no dated source; and San Daniele (1839) and the Santo Sepolcro, which the 1808 register folds into their convents’ outlines.",
-      "it": "Diverse chiese di Castello non hanno una sagoma datata di ciò che fu demolito o conservato: San Provolo, trasformata in case nel 1818; San Giovanni Laterano, il cui oratorio scomparve poco dopo il 1806; la Celestia, demolita dopo il 1810 senza fonte datata; San Daniele (1839) e il Santo Sepolcro, che il catasto del 1808 ingloba nelle sagome dei rispettivi conventi."
+      "en": "Filipponi, pp. 37–38, reads San Giovanni Laterano in the revised Combatti legend as a public school, confirming reuse at the site while leaving the lost oratory unresolved. The ASVe fonds identify separate institutions for the Celestia and San Daniele. Neither file-level catalogue response supplies the dated church-and-convent plans. San Provolo and Santo Sepolcro still need their own pre-conversion outlines.",
+      "it": "Filipponi, pp. 37–38, legge nella legenda Combatti una scuola a San Giovanni Laterano, confermando riuso ma non la pianta dell’oratorio. I fondi Celestia e San Daniele non danno piante datate nelle schede consultate. Restano da separare anche San Provolo e Santo Sepolcro."
     },
     "settle": {
       "en": "Dated plans of each site that separate the church from its convent or from later houses.",
       "it": "Piante datate di ciascun sito che distinguano la chiesa dal convento o dalle case successive."
     },
     "notes": [
-      "research/notes/city/period-city-events.md"
-    ]
+      "research/notes/city/period-city-events.md",
+      "research/notes/registers/gaps-east-castello-churches-and-fronts.md"
+    ],
+    "work": {
+      "checked": "2026-12-11",
+      "result": {
+        "en": "Filipponi, pp. 37–38, reads San Giovanni Laterano in the revised Combatti legend as a public school, confirming reuse at the site while leaving the lost oratory unresolved. The ASVe fonds identify separate institutions for the Celestia and San Daniele. Neither file-level catalogue response supplies the dated church-and-convent plans. San Provolo and Santo Sepolcro still need their own pre-conversion outlines.",
+        "it": "Filipponi, pp. 37–38, legge nella legenda Combatti una scuola a San Giovanni Laterano, confermando riuso ma non la pianta dell’oratorio. I fondi Celestia e San Daniele non danno piante datate nelle schede consultate. Restano da separare anche San Provolo e Santo Sepolcro."
+      },
+      "next": {
+        "en": "Check suppression inventories and any attached pre-conversion plans for each of the five establishments, preserving church, oratory, convent and replacement houses as separate observations.",
+        "it": "Verificare inventari di soppressione e piante allegate per ciascuno dei cinque istituti, distinguendo chiesa, oratorio, convento e case successive."
+      },
+      "sources": [
+        "https://edizionicafoscari.unive.it/media/pdf/article/mdccc-1800/2013/2/art-10.14277-2280-8841-MDCCC-2-13-3.pdf",
+        "https://asve.arianna4.cloud/patrimonio/b9b8a20c-2a1e-4682-b957-0c2b323af38b",
+        "https://asve.arianna4.cloud/patrimonio/6e5b3ec6-0b7d-4247-ad04-6b76b02eb041"
+      ]
+    }
   },
   {
     "id": "city-east-castello-undated-fills",
@@ -565,16 +934,33 @@
     ],
     "status": "source",
     "text": {
-      "en": "The fills of the Darsena delle Galeazze (1810) and the Isola delle Vergini (1869–71) are visible changes that have no dated event, because no dated source for them has been read.",
-      "it": "Gli interramenti della Darsena delle Galeazze (1810) e dell’Isola delle Vergini (1869–71) sono cambiamenti visibili privi di un evento datato, perché non è stata letta alcuna fonte datata."
+      "en": "Casoni’s 1829 guide describes the Galeazze as riparto 22, giving a post-1810 comparison. Menichelli p. 146 discusses a later partial filling of the Galeazze canal for large slips. Carraro pp. 58–59 distinguishes the fill of the Paludo degli Ebrei, which diverted the Fondamente Nuove canal, from incorporation of the Vergini island for storage. These are separate operations and cannot alone date the candidate 1810 and 1869–71 fills.",
+      "it": "Casoni descrive nel 1829 il riparto 22 alle Galeazze. Menichelli, p. 146, documenta un interramento parziale posteriore per i grandi scali. Carraro, pp. 58–59, distingue la colmata del Paludo degli Ebrei dall’incorporazione della Vergini come deposito. Restano aperti gli interventi del 1810 e del 1869–71."
     },
     "settle": {
       "en": "A dated source for each fill.",
       "it": "Una fonte datata per ciascun interramento."
     },
     "notes": [
-      "research/notes/city/period-city-events.md"
-    ]
+      "research/notes/city/period-city-events.md",
+      "research/notes/registers/gaps-east-castello-churches-and-fronts.md"
+    ],
+    "work": {
+      "checked": "2026-12-11",
+      "result": {
+        "en": "Casoni’s 1829 guide describes the Galeazze as riparto 22, giving a post-1810 comparison. Menichelli p. 146 discusses a later partial filling of the Galeazze canal for large slips. Carraro pp. 58–59 distinguishes the fill of the Paludo degli Ebrei, which diverted the Fondamente Nuove canal, from incorporation of the Vergini island for storage. These are separate operations and cannot alone date the candidate 1810 and 1869–71 fills.",
+        "it": "Casoni descrive nel 1829 il riparto 22 alle Galeazze. Menichelli, p. 146, documenta un interramento parziale posteriore per i grandi scali. Carraro, pp. 58–59, distingue la colmata del Paludo degli Ebrei dall’incorporazione della Vergini come deposito. Restano aperti gli interventi del 1810 e del 1869–71."
+      },
+      "next": {
+        "en": "Find records explicitly identifying the 1810 Galeazze reach and the 1869–71 Vergini works limits, avoiding conflation with the later Paludo fill.",
+        "it": "Reperire atti che identifichino il tratto Galeazze del 1810 e i limiti delle opere 1869–71 alla Vergini, distinguendo la successiva colmata del Paludo."
+      },
+      "sources": [
+        "https://archive.org/details/guidaperlarsena00casogoog",
+        "https://ateneoveneto.org/wp-content/uploads/2023/06/2.CCVIII.20.1_Menichelli.pdf",
+        "https://www.insula.it/images/pdf/resource/quadernipdf/Q17-08.pdf"
+      ]
+    }
   },
   {
     "id": "city-east-san-giuseppe-convent",
@@ -584,16 +970,33 @@
     ],
     "status": "source",
     "text": {
-      "en": "At their scale the c. 1886 and 1913 plans are not legible at San Giuseppe di Castello, so the convent’s ranges in those editions are not read; the nuns gave the convent to the city as a school only in 1912.",
-      "it": "Alla loro scala le piante del 1886 circa e del 1913 non sono leggibili a San Giuseppe di Castello, per cui i corpi del convento in quelle edizioni non sono letti; le suore cedettero il convento al comune come scuola solo nel 1912."
+      "en": "The BnF Combatti sheet V separates building blocks on the north side of the Giardini and shows the Rio di San Giuseppe and bridge approach. Carraro p. 57 identifies the convent as a fixed point in the much earlier garden works. The ASVe convent fonds 3114 ends in 1807, making the municipal school transfer papers a better lead for a plan at the target date.",
+      "it": "Il foglio V Combatti BnF distingue le fabbriche a nord dei Giardini e mostra rio di San Giuseppe e approccio al ponte. Carraro, p. 57, localizza il convento nella fase dei giardini. Il fondo ASVe 3114 termina nel 1807; per il 1912 sono più pertinenti le carte del trasferimento scolastico."
     },
     "settle": {
       "en": "A dated plan or photograph of the convent between 1886 and 1913.",
       "it": "Una pianta o una fotografia datata del convento tra il 1886 e il 1913."
     },
     "notes": [
-      "research/notes/city/period-city.md"
-    ]
+      "research/notes/city/period-city.md",
+      "research/notes/registers/gaps-east-castello-churches-and-fronts.md"
+    ],
+    "work": {
+      "checked": "2026-12-11",
+      "result": {
+        "en": "The BnF Combatti sheet V separates building blocks on the north side of the Giardini and shows the Rio di San Giuseppe and bridge approach. Carraro p. 57 identifies the convent as a fixed point in the much earlier garden works. The ASVe convent fonds 3114 ends in 1807, making the municipal school transfer papers a better lead for a plan at the target date.",
+        "it": "Il foglio V Combatti BnF distingue le fabbriche a nord dei Giardini e mostra rio di San Giuseppe e approccio al ponte. Carraro, p. 57, localizza il convento nella fase dei giardini. Il fondo ASVe 3114 termina nel 1807; per il 1912 sono più pertinenti le carte del trasferimento scolastico."
+      },
+      "next": {
+        "en": "Locate the 1912 municipal gift or school conversion plan and compare the courtyard and wing layout with the 1911 photoplan.",
+        "it": "Reperire la planimetria della donazione o del riuso scolastico del 1912 e confrontare corti e ali con il fotopiano 1911."
+      },
+      "sources": [
+        "https://commons.wikimedia.org/wiki/Special:Redirect/page/121225978",
+        "https://www.insula.it/images/pdf/resource/quadernipdf/Q17-08.pdf",
+        "https://asve.arianna4.cloud/patrimonio/e3119eb6-deab-428b-907a-d2fb41878ef8"
+      ]
+    }
   },
   {
     "id": "city-east-santi-giovanni-e-paolo-1500",
@@ -605,16 +1008,32 @@
     ],
     "status": "source",
     "text": {
-      "en": "The 1500 candidate places Santi Giovanni e Paolo between its west front and apse from the overlap of an 1808 parcel and the modern outline. Its minor attachments, heights and 1500 walls remain open.",
-      "it": "Il candidato del 1500 colloca Santi Giovanni e Paolo tra facciata ovest e abside in base alla sovrapposizione tra una particella del 1808 e la sagoma moderna. Annessi minori, altezze e muri del 1500 restano aperti."
+      "en": "The first-state woodcut depicts the basilica’s south flank and the open campo. Filipponi, p. 31, identifies a detailed plan of the complex by Cesare Fustinelli, Museo Correr M. s. P.d. c 818, made for adapting it to a civic hospital. That is a specific later survey lead to compare against the nave and apse, not a measured 1500 record.",
+      "it": "La xilografia mostra fianco sud e campo aperto. Filipponi, p. 31, segnala la pianta dettagliata di Cesare Fustinelli per la trasformazione in ospedale, Correr M. s. P.d. c 818. È un confronto misurabile successivo, non un rilievo del 1500."
     },
     "settle": {
       "en": "A dated plan or measured survey of the church around 1500.",
       "it": "Una pianta datata o un rilievo misurato della chiesa intorno al 1500."
     },
     "notes": [
-      "research/notes/districts/castello.md"
-    ]
+      "research/notes/districts/castello.md",
+      "research/notes/registers/gaps-east-castello-churches-and-fronts.md"
+    ],
+    "work": {
+      "checked": "2026-12-11",
+      "result": {
+        "en": "The first-state woodcut depicts the basilica’s south flank and the open campo. Filipponi, p. 31, identifies a detailed plan of the complex by Cesare Fustinelli, Museo Correr M. s. P.d. c 818, made for adapting it to a civic hospital. That is a specific later survey lead to compare against the nave and apse, not a measured 1500 record.",
+        "it": "La xilografia mostra fianco sud e campo aperto. Filipponi, p. 31, segnala la pianta dettagliata di Cesare Fustinelli per la trasformazione in ospedale, Correr M. s. P.d. c 818. È un confronto misurabile successivo, non un rilievo del 1500."
+      },
+      "next": {
+        "en": "Read the Fustinelli plan for baseline structure, then seek dated building archaeology or pre-1500 drawings to identify original walls and attachments.",
+        "it": "Leggere la pianta Fustinelli per le strutture di riferimento e reperire rilievi stratigrafici o disegni datati per muri e annessi originari."
+      },
+      "sources": [
+        "https://www.clevelandart.org/art/1949.565",
+        "https://edizionicafoscari.unive.it/media/pdf/article/mdccc-1800/2013/2/art-10.14277-2280-8841-MDCCC-2-13-3.pdf"
+      ]
+    }
   },
   {
     "id": "city-east-papadopoli-front-c1886",
@@ -623,16 +1042,31 @@
     ],
     "status": "source",
     "text": {
-      "en": "Ongania’s plate 56 shows the Marcello–Pindemonte–Papadopoli front on the Rio di Santa Marina, but its exposure date is unknown and the oblique views leave both limits of the front unregistered. The placement of its bays, balconies and trim, and its dimensions, colour, materials and roof, are on hold.",
-      "it": "La tavola 56 di Ongania mostra il fronte Marcello–Pindemonte–Papadopoli sul rio di Santa Marina, ma la data dello scatto è ignota e le vedute oblique lasciano non registrati entrambi i limiti del fronte. La collocazione di campate, balconi e cornici, e dimensioni, colore, materiali e copertura, restano sospese."
+      "en": "Ongania plate 56, scan leaf 126, shows the former Marcello front at left at high obliquity, including a projecting balcony and a line of openings below the eaves. In the Getty edition the plate list supplies a November 1892 bound. The framing and shadow obscure the frontage termini, and the exposure date is still unknown.",
+      "it": "La tav. 56 di Ongania, immagine 126, mostra a sinistra il fronte già Marcello, molto obliquo, con balcone e aperture sotto gronda. L’elenco tavole data al novembre 1892 il limite editoriale. Inquadratura e ombra nascondono gli estremi, e la ripresa non è datata."
     },
     "settle": {
       "en": "A dated, registrable view or survey of the front.",
       "it": "Una veduta o un rilievo datato e registrabile del fronte."
     },
     "notes": [
-      "research/notes/districts/castello-papadopoli-c1886.md"
-    ]
+      "research/notes/districts/castello-papadopoli-c1886.md",
+      "research/notes/registers/gaps-east-castello-churches-and-fronts.md"
+    ],
+    "work": {
+      "checked": "2026-12-11",
+      "result": {
+        "en": "Ongania plate 56, scan leaf 126, shows the former Marcello front at left at high obliquity, including a projecting balcony and a line of openings below the eaves. In the Getty edition the plate list supplies a November 1892 bound. The framing and shadow obscure the frontage termini, and the exposure date is still unknown.",
+        "it": "La tav. 56 di Ongania, immagine 126, mostra a sinistra il fronte già Marcello, molto obliquo, con balcone e aperture sotto gronda. L’elenco tavole data al novembre 1892 il limite editoriale. Inquadratura e ombra nascondono gli estremi, e la ripresa non è datata."
+      },
+      "next": {
+        "en": "Find a dated frontal or opposite-bank view showing both corners, or survey the period parcel envelope and tie the depicted bays to it.",
+        "it": "Reperire veduta datata più frontale con entrambi gli angoli o rilievo del perimetro storico cui riferire le campate."
+      },
+      "sources": [
+        "https://archive.org/details/gri_33125000913786/page/n126/mode/1up"
+      ]
+    }
   },
   {
     "id": "city-east-pieta-front-1913",
@@ -641,16 +1075,31 @@
     ],
     "status": "source",
     "text": {
-      "en": "Léon’s October 1912 autochrome places the arched front on the Rio della Pietà, but the camera station, height and calibration are uncertain, and the front’s exact materials and finish colours are unresolved.",
-      "it": "L’autocromia di Léon dell’ottobre 1912 colloca il fronte ad archi sul rio della Pietà, ma stazione, altezza e calibrazione della fotocamera sono incerte, e materiali e colori esatti delle finiture restano irrisolti."
+      "en": "In Léon plate A 4 015, the warm-toned range on the right has two rows of arched openings and the projecting feature in front of the nearer row. The further bridge and pale west-bank balcony give ordering controls. Other masonry in the foreground blocks the near edge, and the museum preview provides no known camera calibration or finish specification.",
+      "it": "Nella lastra A 4 015 di Léon il corpo caldo sulla destra mostra due file di aperture arcuate e una sporgenza. Ponte lontano e balcone chiaro di fronte danno l’ordine. Il primo piano occlude il limite vicino; mancano calibrazione e specifiche delle finiture."
     },
     "settle": {
       "en": "A measured survey or dated close views of the front.",
       "it": "Un rilievo misurato o vedute ravvicinate datate del fronte."
     },
     "notes": [
-      "research/notes/districts/castello-pieta-1913-frontage.md"
-    ]
+      "research/notes/districts/castello-pieta-1913-frontage.md",
+      "research/notes/registers/gaps-east-castello-churches-and-fronts.md"
+    ],
+    "work": {
+      "checked": "2026-12-11",
+      "result": {
+        "en": "In Léon plate A 4 015, the warm-toned range on the right has two rows of arched openings and the projecting feature in front of the nearer row. The further bridge and pale west-bank balcony give ordering controls. Other masonry in the foreground blocks the near edge, and the museum preview provides no known camera calibration or finish specification.",
+        "it": "Nella lastra A 4 015 di Léon il corpo caldo sulla destra mostra due file di aperture arcuate e una sporgenza. Ponte lontano e balcone chiaro di fronte danno l’ordine. Il primo piano occlude il limite vicino; mancano calibrazione e specifiche delle finiture."
+      },
+      "next": {
+        "en": "Find a measured elevation or second dated near-frontal photo with the two palazzo corners visible, then use known masonry points to constrain the camera and surface measurements.",
+        "it": "Reperire prospetto quotato o seconda foto coeva quasi frontale con entrambi gli spigoli, usando punti murari noti per calibrazione e misure."
+      },
+      "sources": [
+        "https://collections.albert-kahn.hauts-de-seine.fr/document/rio-della-pieta-et-campanile-sant-antonin/617a7a43cf8b8968b337e725"
+      ]
+    }
   },
   {
     "id": "city-east-fraterna-front-1913",
@@ -659,16 +1108,32 @@
     ],
     "status": "source",
     "text": {
-      "en": "Léon’s October 1912 autochrome shows the northern part of the west façade at Castello 3347–3348, on the Campiello de la Fraterna. The full historic bay count, exact dimensions and finishes, roof, other elevations and continuity into 1913 remain unresolved.",
-      "it": "L’autocromia di Léon dell’ottobre 1912 mostra la parte settentrionale della facciata ovest a Castello 3347–3348, in Campiello de la Fraterna. Restano irrisolti il numero storico completo delle campate, dimensioni e finiture esatte, copertura, altri prospetti e continuità fino al 1913."
+      "en": "A 4 033 shows two complete arcs and a cropped third above the Trattoria alla R. Marina sign. The 2018 comparison shows four full lower arcs and different surface treatment. Matching the left edge and arch rhythm gives a modern hypothesis for the missing bay without dating it to 1912 or 1913.",
+      "it": "La A 4 033 mostra due archi interi e un terzo tagliato sopra l’insegna Trattoria alla R. Marina. Nel 2018 si vedono quattro archi completi e altra finitura. Bordo sinistro e ritmo suggeriscono un’ipotesi moderna per la campata fuori campo senza datarla al 1912–13."
     },
     "settle": {
       "en": "Dated views or a survey of the whole façade around 1913.",
       "it": "Vedute datate o un rilievo dell’intera facciata intorno al 1913."
     },
     "notes": [
-      "research/notes/city/period-appearance.md"
-    ]
+      "research/notes/city/period-appearance.md",
+      "research/notes/registers/gaps-east-castello-churches-and-fronts.md"
+    ],
+    "work": {
+      "checked": "2026-12-11",
+      "result": {
+        "en": "A 4 033 shows two complete arcs and a cropped third above the Trattoria alla R. Marina sign. The 2018 comparison shows four full lower arcs and different surface treatment. Matching the left edge and arch rhythm gives a modern hypothesis for the missing bay without dating it to 1912 or 1913.",
+        "it": "La A 4 033 mostra due archi interi e un terzo tagliato sopra l’insegna Trattoria alla R. Marina. Nel 2018 si vedono quattro archi completi e altra finitura. Bordo sinistro e ritmo suggeriscono un’ipotesi moderna per la campata fuori campo senza datarla al 1912–13."
+      },
+      "next": {
+        "en": "Find a dated complete elevation or full-width view where the southernmost arches, eaves and ground floor are visible together.",
+        "it": "Reperire prospetto datato o foto dell’intero fronte con archi meridionali, gronda e piano terreno leggibili insieme."
+      },
+      "sources": [
+        "https://collections.albert-kahn.hauts-de-seine.fr/document/trattoria-alla-r-marina-place-de-la-fraterna/617a7a43cf8b8968b337e737",
+        "https://commons.wikimedia.org/wiki/File:Campiello_fraterna_venezia_01.jpg"
+      ]
+    }
   },
   {
     "id": "city-east-via-garibaldi-altana",
@@ -681,15 +1146,30 @@
     ],
     "status": "source",
     "text": {
-      "en": "A photograph of 12 August 2023 shows a rooftop altana by the east end of Via Garibaldi, but no source places the deck on a single building component, so its placement is on hold. Its installation date, and whether it stood on 17 September 1997, are unknown.",
-      "it": "Una fotografia del 12 agosto 2023 mostra un’altana sul tetto presso l’estremità orientale di Via Garibaldi, ma nessuna fonte colloca la piattaforma su un singolo corpo di fabbrica, per cui la sua collocazione è sospesa. Non si conoscono la data di installazione né se esistesse il 17 settembre 1997."
+      "en": "In Abxbay’s 12 August 2023 view, three front piers are visible over the ochre front and the access housing projects above the left return; the rear pier feet remain concealed. The visible eaves and shutter openings provide candidate repeat-photo control points. The August 1996 and 2012 comparisons in the altana note still leave the deck footprint unresolved and cannot establish installation by September 1997.",
+      "it": "Nella foto di Abxbay del 12 agosto 2023 si vedono tre pilastri davanti e il casotto sopra il ritorno sinistro, ma non le basi posteriori. Gronda e finestre sono possibili riferimenti per altre riprese. I confronti aerei non risolvono sagoma o installazione entro settembre 1997."
     },
     "settle": {
       "en": "A rectified outline of the deck or surveyed control points on the house, with a dated record of its installation.",
       "it": "Un contorno rettificato della piattaforma o punti di controllo rilevati sulla casa, con un documento datato della sua installazione."
     },
     "notes": [
-      "research/notes/districts/castello-today-altana.md"
-    ]
+      "research/notes/districts/castello-today-altana.md",
+      "research/notes/registers/gaps-east-castello-churches-and-fronts.md"
+    ],
+    "work": {
+      "checked": "2026-12-11",
+      "result": {
+        "en": "In Abxbay’s 12 August 2023 view, three front piers are visible over the ochre front and the access housing projects above the left return; the rear pier feet remain concealed. The visible eaves and shutter openings provide candidate repeat-photo control points. The August 1996 and 2012 comparisons in the altana note still leave the deck footprint unresolved and cannot establish installation by September 1997.",
+        "it": "Nella foto di Abxbay del 12 agosto 2023 si vedono tre pilastri davanti e il casotto sopra il ritorno sinistro, ma non le basi posteriori. Gronda e finestre sono possibili riferimenti per altre riprese. I confronti aerei non risolvono sagoma o installazione entro settembre 1997."
+      },
+      "next": {
+        "en": "Obtain a second calibrated or rectified view identifying rear supports and roof component, plus an installation record or dated photograph showing the deck by the target date.",
+        "it": "Reperire una seconda veduta calibrata o rettificata con appoggi posteriori e unità di tetto, insieme a un atto o foto datata per l’installazione entro il riferimento."
+      },
+      "sources": [
+        "https://commons.wikimedia.org/wiki/File:Altana_venezia.jpg"
+      ]
+    }
   }
 ]

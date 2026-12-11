@@ -152,14 +152,19 @@ function gapCard(gap) {
   const places = (gap.places ?? []).map(id => index.places.find(place => place.id === id)).filter(Boolean)
     .map(place => `<a class="tag" href="${h(routeHref({ place: place.id }))}">${h(place.name)}</a>`).join('')
   const work = gap.work
+  const citations = (work?.sources ?? []).map(url => {
+    const source = index.sources[sourceIndex(url)]
+    return `<a href="${h(routeHref({ source: url }))}">${h(source.title)}</a>`
+  })
   return `<article class="gap gap--${h(gap.status)}">
-    <div class="gap__head">${work ? tag(t.priority(work.priority)) : ''}${gapStatus(gap.status)}${shown}${keys.length > 4 ? tag('+' + (keys.length - 4)) : ''}${places}</div>
+    <div class="gap__head">${work?.priority ? tag(t.priority(work.priority)) : ''}${gapStatus(gap.status)}${shown}${keys.length > 4 ? tag('+' + (keys.length - 4)) : ''}${places}</div>
     <p class="gap__text">${h(local(gap.text))}</p>
     ${gap.id === 'city-east-sampled-wall-heights' ? `<p>${Object.entries(index.sampledEaves.editions).map(([era, sample]) =>
       h(t.eaves(edition(era), sample))).join('<br>')}<br><a href="${h(github('scripts/check-sampled-eaves.mjs'))}">${h(index.sampledEaves.run)}</a></p>` : ''}
     <p class="gap__settle"><b>${h(t.settle)}:</b> ${h(local(gap.settle))}</p>
     ${work ? `<dl class="meta"><dt>${h(t.checked)} · <time>${h(work.checked)}</time></dt><dd>${h(local(work.result))}</dd>
-      <dt>${h(t.nextSource)}</dt><dd>${h(local(work.next))}</dd></dl>
+      <dt>${h(t.nextSource)}</dt><dd>${h(local(work.next))}</dd>
+      ${citations.length ? `<dt>${h(t.tabs.sources)}</dt><dd>${citations.join(' · ')}</dd>` : ''}</dl>
       ${work.request ? `<a href="${h(github('docs/human-actions.md#' + work.request))}">${h(t.archiveEnquiry)}</a>` : ''}` : ''}
     <p class="gap__foot">${gap.holder ? `<span>${h(t.holder)}: ${h(gap.holder)}</span>` : ''}${(gap.notes ?? []).map(path => {
       const note = index.notes.find(entry => entry.path === path)

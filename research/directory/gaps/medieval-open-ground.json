@@ -22,7 +22,22 @@
       "research/notes/early/early-1200-1346.md",
       "research/notes/city/period-city.md",
       "research/notes/early/gaps-lagoon-medieval-monuments.md"
-    ]
+    ],
+    "work": {
+      "checked": "2026-12-11",
+      "result": {
+        "en": "The relocated San Geminiano is attributable by c. 1200 and the 1341 resolution authorises the granaries. Confirm which bays stood in 1346 from building payments and individually date the hospital, procurators’ buildings, inns and Beccheria through their own sources.",
+        "it": "Il San Geminiano ricostruito è attribuibile entro il 1200 circa e la deliberazione del 1341 autorizza i granai."
+      },
+      "next": {
+        "en": "A dated building history for each traced building, such as the medieval phases in di Lenardo et al. (2025), §§3.1 and 3.3, that places it before 1200 or before 1346.",
+        "it": "Verificare quali corpi erano in piedi nel 1346 dai pagamenti di fabbrica e datare separatamente ospizio, edifici procuratorii, osterie e Beccheria tramite le relative fonti."
+      },
+      "sources": [
+        "https://infoscience.epfl.ch/server/api/core/bitstreams/df7202bc-5f38-4201-9ed3-42894a83cf37/content",
+        "https://www.treccani.it/enciclopedia/le-espressioni-d-arte-gli-edifici_(Storia-di-Venezia)/"
+      ]
+    }
   },
   {
     "id": "medieval-zanipolo-works",
@@ -42,7 +57,23 @@
       "research/notes/early/medieval.md",
       "research/notes/early/early-1200-1346.md",
       "research/notes/early/gaps-lagoon-medieval-sites.md"
-    ]
+    ],
+    "work": {
+      "checked": "2026-12-11",
+      "result": {
+        "en": "The 1234 gift concerns flooded ground. Moretti locates the precinct between Santa Maria Formosa and Santa Marina. The convent’s inscription records a 1368 milestone. Neither source places the east wall or a specific chapel before 1346.",
+        "it": "La donazione del 1234 concerne terreno allagato. Moretti individua il recinto tra Santa Maria Formosa e Santa Marina. L’iscrizione ricordata dal convento attesta una fase del 1368. Nessuna delle fonti colloca il muro orientale o una cappella specifica prima del 1346."
+      },
+      "next": {
+        "en": "Locate a wall or chapel before 1346 through a dated burial inserted in its original fabric, a building payment with an identifiable bay or a measured stratigraphic elevation.",
+        "it": "Collocare almeno un muro o una cappella entro il 1346 mediante una sepoltura datata inserita nella muratura originaria, un pagamento che identifichi una campata o un rilievo stratigrafico."
+      },
+      "sources": [
+        "https://www.persee.fr/doc/mefr_1123-9891_2004_num_116_2_10144",
+        "https://santigiovanniepaolo.it/en/mission-and-history/",
+        "https://www.treccani.it/enciclopedia/la-conquista-e-l-organizzazione-dello-spazio-urbano_(Storia-di-Venezia)/"
+      ]
+    }
   },
   {
     "id": "medieval-institutional-lots",
@@ -75,6 +106,20 @@
       "research/notes/city/period-city-medieval-blocks.md",
       "research/notes/early/early-1200-1346.md",
       "research/notes/early/gaps-lagoon-medieval-urban-ground.md"
-    ]
+    ],
+    "work": {
+      "checked": "2026-12-11",
+      "result": {
+        "en": "Niero pp. 129–131 follows the San Piero hospice on Giudecca from Pietro Brustolado's 1316 will, ASVe, Procuratori de Supra b. 43, through a further room grant in 1561, the Savi alle Decime 1611 no. 420, and 1809 parcels 371–372, the hospice and private oratory. The inscribed door jamb on Ponte Lungo locates the complex. Niero documents four chambers before the 1561 addition but records no fourteenth-century plan. This is a parcel-level documentary example of institutional occupancy by c. 1346, with three centuries of changes between foundation and register.",
+        "it": "Niero segue l’ospizio di San Piero alla Giudecca dal testamento di Pietro Brustolado del 1316 (Procuratori de Supra, b. 43) alla concessione di una stanza nel 1561, alla dichiarazione del 1611 (Savi alle Decime, n. 420) e alle particelle 371–372 del 1809, relative all’ospizio e all’oratorio privato. Uno stipite con iscrizione sul Ponte Lungo localizza il complesso. Sono documentate quattro stanze prima dell’aggiunta del 1561. La successione degli atti consente di individuare un insediamento assistenziale intorno al 1346, ma non ne restituisce la pianta trecentesca."
+      },
+      "next": {
+        "en": "Join the omitted lot IDs to named deeds using this kind of title history, then measure the middle-date occupancy where a building account or survey identifies it. The hospice does not determine the use of the other vacant blocks in 1200 or 1346.",
+        "it": "Collegare gli identificativi dei lotti esclusi ai rogiti nominativi tramite le successioni di proprietà e misurare l’occupazione alla data pertinente dove la individuino conti di fabbrica o rilievi. L’ospizio non determina l’uso degli altri isolati vuoti nel 1200 o nel 1346."
+      },
+      "sources": [
+        "https://web.archive.org/web/20260902171640id_/https://iris.unive.it/bitstream/10579/5624/1/Def.%20EDILIZIAMINOREAVENEZIAXIIIXIVSECOLOMARINANIERO.pdf"
+      ]
+    }
   }
 ]
