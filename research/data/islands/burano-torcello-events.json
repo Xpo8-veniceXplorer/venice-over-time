@@ -51,8 +51,8 @@
       ],
       "grade": "B",
       "note": {
-        "en": "The woodcut draws a tower beside its TORCELLO inscription, VPC's unnamed Belltower 7 (see the dropped label 1225 in the woodcut label register). Presence and silhouette B. Its identity as the cathedral campanile is inferred (C), so the point is today's campanile and label-only.",
-        "it": "La xilografia disegna una torre accanto alla scritta TORCELLO, il Belltower 7 senza nome del VPC (si veda l'etichetta scartata 1225 nel registro delle etichette). Presenza e profilo B. La sua identificazione con il campanile della cattedrale è un'inferenza (C), quindi il punto è il campanile attuale ed è solo un'etichetta."
+        "en": "The woodcut draws a tower beside its TORCELLO inscription, VPC 1229 “Belltower 7”; the woodcut label register discards VPC 1225, which names the cathedral but traces another tower. Presence and silhouette B. Its identity as the cathedral campanile is inferred (C), so the point is today's campanile and label-only.",
+        "it": "La xilografia disegna una torre accanto alla scritta TORCELLO, VPC 1229 «Belltower 7»; il registro delle etichette scarta VPC 1225, che nomina la cattedrale ma traccia un'altra torre. Presenza e profilo B. La sua identificazione con il campanile della cattedrale è un'inferenza (C), quindi il punto è il campanile attuale ed è solo un'etichetta."
       }
     },
     {
@@ -270,12 +270,12 @@
     {
       "id": "bt-burano-santa-barbara",
       "label": {
-        "en": "Oratory of Santa Barbara, Burano",
-        "it": "Oratorio di Santa Barbara, Burano"
+        "en": "Santa Barbara's relics brought to an oratory, Burano",
+        "it": "Reliquie di santa Barbara portate in un oratorio, Burano"
       },
-      "kind": "construction",
-      "earliest": "1811",
-      "latest": "1811",
+      "kind": "presence",
+      "earliest": null,
+      "latest": "1811-03",
       "location": [
         12.41831,
         45.48423
@@ -287,8 +287,8 @@
       ],
       "grade": "C",
       "note": {
-        "en": "An oratory beside San Martino received Santa Barbara's relics from the suppressed San Giovanni Evangelista of Torcello in March 1811. Its form and footprint are not described; the point is the present chapel and is label-only.",
-        "it": "Un oratorio accanto a San Martino ricevette nel marzo 1811 le reliquie di santa Barbara dal soppresso San Giovanni Evangelista di Torcello. Forma e sagoma non sono descritte; il punto è la cappella attuale ed è solo un'etichetta."
+        "en": "In March 1811 Santa Barbara's relics were brought from the suppressed San Giovanni Evangelista of Torcello to an oratory beside San Martino, so the oratory stood by then; when it was built is not given. Its form and footprint are not described; the point is the present chapel and is label-only.",
+        "it": "Nel marzo 1811 le reliquie di santa Barbara furono portate dal soppresso San Giovanni Evangelista di Torcello in un oratorio accanto a San Martino, che quindi esisteva a quella data; quando fu costruito non è detto. Forma e sagoma non sono descritte; il punto è la cappella attuale ed è solo un'etichetta."
       }
     },
     {
@@ -628,8 +628,8 @@
       ],
       "grade": "C",
       "note": {
-        "en": "A continuation of the Mazzorbo canal dug in 1927 split the island of Santa Caterina and formed a third, uninhabited islet. The point is approximate; trace the line on the 1994 orthophoto.",
-        "it": "Un prolungamento del canale di Mazzorbo scavato nel 1927 tagliò in due l'isola di Santa Caterina e formò un terzo isolotto disabitato. Il punto è approssimato; il tracciato va ricavato dall'ortofoto del 1994."
+        "en": "A continuation of the Mazzorbo canal dug in 1927 split the island of Santa Caterina and formed a third, uninhabited islet. The point is approximate; trace the line on the orthophoto of 1994–1998.",
+        "it": "Un prolungamento del canale di Mazzorbo scavato nel 1927 tagliò in due l'isola di Santa Caterina e formò un terzo isolotto disabitato. Il punto è approssimato; il tracciato va ricavato dall'ortofoto del 1994–1998."
       }
     },
     {
@@ -678,8 +678,8 @@
       ],
       "grade": "C",
       "note": {
-        "en": "Approved in 1984; the first houses were finished in summer 1985 (Wikipedia), and the census gives execution 1986–1995: a first lot of 36 dwellings along a central spine, then 15 more. Two and three storeys, never above 10 m, brick with coloured render and pitched roofs in coppi. The 1994 orthophoto shows the first lot (A for 1994); its presence in 1997 is C. The point is approximate; take outlines from the orthophoto and OpenStreetMap.",
-        "it": "Approvato nel 1984; le prime case furono ultimate nell'estate 1985 (Wikipedia), e il censimento indica l'esecuzione nel 1986–1995: un primo lotto di 36 alloggi lungo una spina centrale, poi altri 15. Due e tre piani, mai oltre 10 m, muratura in mattoni con intonaco colorato e tetti a falde in coppi. L'ortofoto del 1994 mostra il primo lotto (A per il 1994); la sua presenza nel 1997 è C. Il punto è approssimato; le sagome vanno prese dall'ortofoto e da OpenStreetMap."
+        "en": "Approved in 1984; the first houses were finished in summer 1985 (Wikipedia), and the census gives execution 1986–1995: a first lot of 36 dwellings along a central spine, then 15 more. Two and three storeys, never above 10 m, brick with coloured render and pitched roofs in coppi. The national orthophoto of 1994–1998 shows housing there, corroborating presence within that window (C). The point is approximate; take outlines from the orthophoto and OpenStreetMap.",
+        "it": "Approvato nel 1984; le prime case furono ultimate nell'estate 1985 (Wikipedia), e il censimento indica l'esecuzione nel 1986–1995: un primo lotto di 36 alloggi lungo una spina centrale, poi altri 15. Due e tre piani, mai oltre 10 m, muratura in mattoni con intonaco colorato e tetti a falde in coppi. L'ortofoto nazionale del 1994–1998 vi mostra le case, a conferma della presenza in quella finestra (C). Il punto è approssimato; le sagome vanno prese dall'ortofoto e da OpenStreetMap."
       }
     },
     {
@@ -754,8 +754,8 @@
       ],
       "grade": "C",
       "note": {
-        "en": "In 1871 only the strong foundations of the Borgognoni church and convent remained (Battaglini, p. 58). Ground-level remains only; no standing building after 1825.",
-        "it": "Nel 1871 della chiesa e del convento dei Borgognoni restavano solo le robuste fondamenta (Battaglini, p. 58). Solo resti a livello del suolo; nessun edificio in elevato dopo il 1825."
+        "en": "In 1871 only the strong foundations of the Borgognoni church and convent remained (Battaglini, p. 58). The ruin is attested in 1825 and the foundations in 1871; how much of it stood in between is open.",
+        "it": "Nel 1871 della chiesa e del convento dei Borgognoni restavano solo le robuste fondamenta (Battaglini, p. 58). La rovina è attestata nel 1825 e le fondamenta nel 1871; quanto ne restasse nel frattempo resta aperto."
       }
     },
     {
@@ -1292,8 +1292,8 @@
         "roofs": "C"
       },
       "note": {
-        "en": "The national 1994 orthophoto measures the built extent of Burano and Mazzorbo at its own date (A for 1994); its flight date over the islands is unconfirmed, and it was not checked over Torcello or the small islands. Carried to 17 September 1997 that is persistence, C. The frames of 29 April 1994 and 31 August 1999 are catalogue records without images; the cited 1999 frame covers Burano and Torcello but not Sant'Ariano, La Cura or Santa Cristina, which other frames of the same flights list (1994venezia_05, 1999venetocent_36C). The 1994 CTR elements for Burano and Mazzorbo were not downloaded. Hold any footprint whose 1997 state these sources do not resolve. Heights carried back from LiDAR while the footprint is unchanged: C.",
-        "it": "L'ortofoto nazionale del 1994 misura l'estensione edificata di Burano e Mazzorbo alla sua data (A per il 1994); la data del volo sulle isole non è confermata, e non è stata verificata su Torcello né sulle isolette. Riportata al 17 settembre 1997 è persistenza, C. I fotogrammi del 29 aprile 1994 e del 31 agosto 1999 sono schede di catalogo senza immagini; il fotogramma del 1999 citato copre Burano e Torcello ma non Sant'Ariano, La Cura né Santa Cristina, che altri fotogrammi degli stessi voli includono (1994venezia_05, 1999venetocent_36C). Gli elementi CTR del 1994 per Burano e Mazzorbo non sono stati scaricati. Sospendere ogni sagoma il cui stato nel 1997 queste fonti non risolvono. Altezze riportate indietro dal LiDAR finché la sagoma è invariata: C."
+        "en": "The national orthophoto series was flown in 1994–1998 and its flight-date layer failed, so it cannot say which side of 17 September 1997 an image shows: it corroborates presence within that window (C), on Burano and part of Mazzorbo, and was not checked over Torcello or the small islands. The frames of 29 April 1994 and 31 August 1999 are catalogue records without images; the cited 1999 frame covers Burano and Torcello but not Sant'Ariano, La Cura or Santa Cristina, which other frames of the same flights list (1994venezia_05, 1999venetocent_36C). The 1994 CTR elements for Burano and Mazzorbo were not downloaded. Footprints without dated evidence are held. Heights carried back from LiDAR while the footprint is unchanged: C.",
+        "it": "La serie nazionale di ortofoto fu ripresa nel 1994–1998 e lo strato delle date di volo non ha risposto, quindi non dice da che parte del 17 settembre 1997 cada un'immagine: conferma la presenza entro quella finestra (C), su Burano e parte di Mazzorbo, e non è stata verificata su Torcello né sulle isolette. I fotogrammi del 29 aprile 1994 e del 31 agosto 1999 sono schede di catalogo senza immagini; il fotogramma del 1999 citato copre Burano e Torcello ma non Sant'Ariano, La Cura né Santa Cristina, che altri fotogrammi degli stessi voli includono (1994venezia_05, 1999venetocent_36C). Gli elementi CTR del 1994 per Burano e Mazzorbo non sono stati scaricati. Le sagome senza prova datata sono sospese. Altezze riportate indietro dal LiDAR finché la sagoma è invariata: C."
       }
     },
     "today": {
@@ -1301,7 +1301,8 @@
         "https://idt2-geoserver.regione.veneto.it/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=rv:edifici_veneto_feb2022&bbox=45.4690,12.3760,45.5150,12.4650,urn:ogc:def:crs:EPSG::4326&outputFormat=application/json&count=5000",
         "https://www.openstreetmap.org/copyright",
         "https://gaia.arpa.veneto.it/layers/geonode:v_edifici",
-        "https://wms.pcn.minambiente.it/ogc?map=/ms_ogc/WMS_v1.3/servizi-LiDAR/LIDAR_VENETO.map&service=wms&request=getCapabilities&version=1.3.0"
+        "https://wms.pcn.minambiente.it/ogc?map=/ms_ogc/WMS_v1.3/servizi-LiDAR/LIDAR_VENETO.map&service=wms&request=getCapabilities&version=1.3.0",
+        "https://idt2.regione.veneto.it/geoportal/catalog/search/resource/details.page?uuid=r_veneto:edifici_veneto"
       ],
       "grades": {
         "builtExtent": "C",
@@ -1310,8 +1311,8 @@
         "roofs": "C"
       },
       "note": {
-        "en": "The regional building layer measures 1,195 outlines in the area's box, updated in 2010 or 2006: A at those dates. Present-day persistence is C until each outline is checked against a recent dated orthophoto; OpenStreetMap outlines are likewise C until checked. Heights are A only where a LiDAR first-return surface and terrain model both cover the feature; coverage of the northern islands is unverified (human-only action 28), so heights are held there. Roof colour A only from a dated colour orthophoto, at its date.",
-        "it": "Lo strato regionale degli edifici misura 1.195 sagome nel riquadro dell'area, aggiornate nel 2010 o nel 2006: A a quelle date. La persistenza a oggi vale C finché ogni sagoma non è verificata su un'ortofoto datata recente; anche le sagome OpenStreetMap valgono C finché non verificate. Le altezze sono A solo dove una superficie LiDAR al primo ritorno e un modello del terreno coprono entrambi l'elemento; la copertura delle isole settentrionali non è verificata (azione umana 28), quindi lì le altezze sono sospese. Colore dei tetti A solo da un'ortofoto a colori datata, alla sua data."
+        "en": "The regional building layer, an extract of February 2022 derived from the CTR and the topographic geodatabases, returns 1,195 outlines in the area's box with update years 2010 or 2006, not survey dates: C, and A only where an outline's survey date is confirmed. OpenStreetMap outlines are likewise C until checked. Heights are A only where a LiDAR first-return surface and terrain model both cover the feature; coverage of the northern islands is unverified (human-only action 28), so heights are held there. Roof colour A only from a dated colour orthophoto, at its date.",
+        "it": "Lo strato regionale degli edifici, un'estrazione del febbraio 2022 derivata dalla CTR e dai geodatabase topografici, restituisce 1.195 sagome nel riquadro dell'area con anni di aggiornamento 2010 o 2006, non date di rilievo: C, e A solo dove la data di rilievo di una sagoma è confermata. Anche le sagome OpenStreetMap valgono C finché non verificate. Le altezze sono A solo dove una superficie LiDAR al primo ritorno e un modello del terreno coprono entrambi l'elemento; la copertura delle isole settentrionali non è verificata (azione umana 28), quindi lì le altezze sono sospese. Colore dei tetti A solo da un'ortofoto a colori datata, alla sua data."
       }
     }
   }

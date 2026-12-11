@@ -308,14 +308,14 @@
   },
   {
     "url": "http://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_bn_94.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.4080%2C45.4820%2C12.4230%2C45.4900&width=1000&height=750&format=image%2Fpng&styles=&request=GetMap&layers=OI.ORTOIMMAGINI.1994.32",
-    "title": "Ortofoto 1994, WMS GetMap over Burano and Mazzorbo",
-    "date": "1994",
+    "title": "Ortofoto 1994–1998, WMS GetMap over Burano and part of Mazzorbo",
+    "date": "1994–1998",
     "holder": "Ministero dell'Ambiente, Geoportale Nazionale",
     "type": "photo",
     "rights": "unverified",
     "note": {
-      "en": "Black-and-white orthophoto of the 1994 national flight over Burano and Mazzorbo, fetched 11 December 2026. Burano is built over almost entirely and two flight strips meet across it; on Mazzorbo the De Carlo housing stands beside the bridge. The flight-date layer returned a database error on the same day.",
-      "it": "Ortofoto in bianco e nero del volo nazionale del 1994 su Burano e Mazzorbo, scaricata l’11 dicembre 2026. Burano è edificata quasi per intero e due strisciate vi si incontrano; a Mazzorbo le case di De Carlo sorgono accanto al ponte. Lo stesso giorno lo strato delle date di volo ha restituito un errore di database."
+      "en": "Black-and-white orthophoto of the national series acquired in 1994–1998, fetched 11 December 2026 over Burano and part of Mazzorbo. Burano is built over almost entirely and two flight strips meet across it; De Carlo's housing stands on Mazzorbo. The flight-date layer returned a database error, so the image corroborates presence within 1994–1998 only.",
+      "it": "Ortofoto in bianco e nero della serie nazionale acquisita nel 1994–1998, scaricata l’11 dicembre 2026 su Burano e parte di Mazzorbo. Burano è edificata quasi per intero e due strisciate vi si incontrano; a Mazzorbo sorgono le case di De Carlo. Lo strato delle date di volo ha restituito un errore di database, quindi l’immagine conferma la presenza solo entro il 1994–1998."
     }
   },
   {
@@ -393,13 +393,13 @@
   {
     "url": "https://idt2-geoserver.regione.veneto.it/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=rv:edifici_veneto_feb2022&bbox=45.4690,12.3760,45.5150,12.4650,urn:ogc:def:crs:EPSG::4326&outputFormat=application/json&count=5000",
     "title": "Edifici del Veneto (rv:edifici_veneto_feb2022), WFS request over Burano–Torcello",
-    "date": "2006–2010 (layer of February 2022)",
+    "date": "extract of February 2022; update years 2006 and 2010",
     "holder": "Regione del Veneto, Infrastruttura dati territoriali",
     "type": "dataset",
     "rights": "unverified",
     "note": {
-      "en": "Returns 1,195 building outlines in the box 12.376–12.465 E, 45.469–45.515 N, 1,033 updated in 2010 and 162 in 2006, at the 1:5000 scale with type and use codes and no height. Measured outlines at those dates; their present-day persistence is unchecked.",
-      "it": "Restituisce 1.195 sagome di edifici nel riquadro 12,376–12,465 E, 45,469–45,515 N, 1.033 aggiornate nel 2010 e 162 nel 2006, alla scala 1:5000 con codici di tipo e uso e senza altezza. Sagome misurate a quelle date; la loro persistenza a oggi non è verificata."
+      "en": "Returns 1,195 building outlines in the box 12.376–12.465 E, 45.469–45.515 N, with update year (anno_agg) 2010 for 1,033 and 2006 for 162, type and use codes and no height. The layer's metadata calls it an extract of buildings derived from the CTR and the topographic geodatabases; the update years are not survey dates.",
+      "it": "Restituisce 1.195 sagome di edifici nel riquadro 12,376–12,465 E, 45,469–45,515 N, con anno di aggiornamento (anno_agg) 2010 per 1.033 e 2006 per 162, codici di tipo e uso e senza altezza. I metadati dello strato lo dicono un’estrazione degli edifici derivati dalla CTR e dai geodatabase topografici; gli anni di aggiornamento non sono date di rilievo."
     }
   },
   {
