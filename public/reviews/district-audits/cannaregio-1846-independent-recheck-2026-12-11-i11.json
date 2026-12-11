@@ -1,0 +1,1452 @@
+{
+  "area": "cannaregio",
+  "edition": "1846",
+  "key": "cannaregio/1846",
+  "stage": "independent",
+  "status": "passed",
+  "reviewer": "Independent I11 recheck · Cannaregio",
+  "date": "2026-12-11",
+  "note": {
+    "en": "The San Giovanni Grisostomo bell tower card now gives 1590–1604 beside the encyclopaedia and Stringa’s 1604 Sansovino and says that Levi (§77) gives no year, and the 17 walls that read “1 storeys” and “1 piani” now read “1 storey” and “1 piano”. A sweep of all 16,274 cards of the 4,068 buildings drawn finds no storey count of one in the plural; 141 buildings read the singular. The dated rows of 8 events on 113 features, of 2 event surfaces and of 10 sampled cards whose citations or label changed cite every linked source once under the label of their basis, in both languages.",
+    "it": "La scheda del campanile di San Giovanni Grisostomo dà ora il 1590–1604 accanto all’enciclopedia e al Sansovino dello Stringa del 1604 e dice che Levi (§77) non indica un anno, e i 17 muri che riportavano «1 storeys» e «1 piani» riportano ora «1 storey» e «1 piano». Un controllo di tutte le 16.274 schede dei 4.068 edifici disegnati non trova alcun numero di piani pari a uno al plurale; 141 edifici riportano il singolare. Le righe datate di 8 eventi su 113 elementi, di 2 superfici d’evento e di 10 schede campione di cui sono cambiate citazioni o dicitura citano una sola volta ogni fonte collegata, con la dicitura della sua base, in entrambe le lingue."
+  },
+  "record": "/reviews/district-audits/cannaregio-1846-independent-recheck-2026-12-11-i11.json",
+  "reviewedHead": "0ca977d637c76d36cdd2f832b3c513a520a20ca4",
+  "rechecks": "/reviews/district-audits/cannaregio-1846-independent-recheck-2026-12-10-i9-i10.json",
+  "method": {
+    "en": "Claude Opus 5.5 (claude-opus-5-5), an independent reviewer that built none of the I11 changes, on commit 0ca977d6 (the I11 bake with its follow-up on unlinked primary records and repeated links). Read AGENTS.md, the row’s I9–I10 re-check record of 10 December, bake-i11-corrections.json (perRow, surfaces, entries, holds), the I11 section of research/notes/city/period-city.md, src/event-citations.js, src/pipeline-evidence.js, src/review-reader.js, test/i11-rebake.test.js, test/dated-change-rule.test.js and events.json. Took what each cited source gives from the event notes of events.json and from the I9–I10 record, which read Corner, Stringa and Levi §77 in their scans; opened Levi (1890) §51 on Santa Fosca in the archive.org OCR text. Decoded every z16 building tile, gave each feature the area that contains its anchor point in production-areas.geojson, and rendered featureCard in English and Italian for every distinct wall and roof feature the edition draws in the area and for each of the area’s event surfaces in the edition: searched every card for a storey count of one in the plural (the pattern of test/i11-rebake.test.js), compared every dated-change row’s range, label and links with its event under the dated-change rule, and checked that no list on the card repeats a link. Built the site (npm run build), served it with vite preview and drove Google Chrome through Playwright (PLAYWRIGHT_CHROMIUM_CHANNEL=chrome, headless, 1280 × 800 window, 1280 × 576 map): opened each card by a map click at the centre of a vertical zoom 18 camera, in English and Italian with every section open, moving the click up to 28 px where it hit a chimney, and opened the event surfaces in the date grade view (inspect=date); compared the record ID, the six grades and the card text with the tile and with featureCard, and read each note and dated-change row in both languages. Ran npm run lint, npm run typecheck and npm test. Screenshots and scratch files stayed in a temporary folder outside the checkout.",
+    "it": "Claude Opus 5.5 (claude-opus-5-5), revisore indipendente che non ha prodotto nessuna delle modifiche dell’I11, sul commit 0ca977d6 (l’elaborazione I11 con il suo seguito sulle fonti primarie senza collegamento e sui collegamenti ripetuti). Letti AGENTS.md, il resoconto della riverifica I9–I10 del 10 dicembre per la riga, bake-i11-corrections.json (perRow, surfaces, entries, holds), la sezione I11 di research/notes/city/period-city.md, src/event-citations.js, src/pipeline-evidence.js, src/review-reader.js, test/i11-rebake.test.js, test/dated-change-rule.test.js ed events.json. Quanto dà ciascuna fonte citata è stato preso dalle note degli eventi di events.json e dal resoconto I9–I10, che ha letto Corner, lo Stringa e il §77 del Levi nelle scansioni; aperto il §51 del Levi (1890) su Santa Fosca nel testo OCR di archive.org. Decodificate tutte le tessere z16 degli edifici, assegnato a ogni elemento la zona che ne contiene il punto di ancoraggio in production-areas.geojson e generata con featureCard, in inglese e in italiano, la scheda di ogni elemento distinto di muro e di tetto che l’edizione disegna nella zona e di ogni superficie d’evento della zona nell’edizione: cercato in ogni scheda un numero di piani pari a uno al plurale (lo schema di test/i11-rebake.test.js), confrontati intervallo, dicitura e collegamenti di ogni riga dei cambiamenti datati con il suo evento secondo la regola dei cambiamenti datati, e verificato che nessun elenco della scheda ripeta un collegamento. Costruito il sito (npm run build), servito con vite preview e guidato Google Chrome con Playwright (PLAYWRIGHT_CHROMIUM_CHANNEL=chrome, headless, finestra 1280 × 800, mappa 1280 × 576): aperta ogni scheda con un clic sulla mappa al centro di una camera verticale a zoom 18, in inglese e in italiano con tutte le sezioni aperte, spostando il clic fino a 28 px dove colpiva un comignolo, e aperte le superfici d’evento nella vista dei gradi della data (inspect=date); confrontati l’identificativo del record, i sei gradi e il testo della scheda con la tessera e con featureCard, e lette in entrambe le lingue ogni nota e ogni riga dei cambiamenti datati. Eseguiti npm run lint, npm run typecheck e npm test. Schermate e file di lavoro sono rimasti in una cartella temporanea fuori dal checkout."
+  },
+  "checked": {
+    "scope": {
+      "I11": {
+        "citation": 92,
+        "text": 142,
+        "label": 63,
+        "renumbered": 3
+      },
+      "causes": [
+        "event-citations",
+        "event-labels",
+        "grisostomo-tower",
+        "storey-singular"
+      ],
+      "eventSurfaces": 2,
+      "i9i10Failures": 18
+    },
+    "features": [
+      {
+        "id": "osm-1629510362-14bba8ce62308626",
+        "i9i10Failure": "uncited-range-year and Levi text",
+        "tile": {
+          "z16Tiles": [
+            "35013/23461"
+          ],
+          "height": 25.26,
+          "heightSource": "period-city-persisted",
+          "grades": "CCDCCC",
+          "evidence": "c38",
+          "events": [
+            "san-giovanni-grisostomo-campanile-built"
+          ]
+        },
+        "reader": {
+          "clicks": {
+            "en": {
+              "url": "/?view=3d&era=1846&cam=12.3371421%2C45.4392305%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1846 / osm-1629510362-14bba8ce62308626",
+              "cardTextSha256": "bfbfc1ad1380092f4f04615cf8529d11613cea6fcef20496b8fd7fa2691cbad7"
+            },
+            "it": {
+              "url": "/it/?view=3d&era=1846&cam=12.3371421%2C45.4392305%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1846 / osm-1629510362-14bba8ce62308626",
+              "cardTextSha256": "93aa76a2ef90c8e0b14f75776f8672abd7fbd7dd843ba0d07fd38576ac5f77a6"
+            }
+          },
+          "cardGradesMatchTile": true,
+          "matchesFeatureCard": true,
+          "englishItalianAgree": true,
+          "datedRows": [
+            "1590–1604, Primary record or independent corroboration needed, 2 linked sources"
+          ]
+        },
+        "event": {
+          "id": "san-giovanni-grisostomo-campanile-built",
+          "range": "1590–1604",
+          "dateGrade": "C",
+          "basis": "pending",
+          "label": {
+            "en": "Primary record or independent corroboration needed",
+            "it": "Serve una fonte primaria o una conferma indipendente"
+          },
+          "linkedSources": [
+            "Wikipedia (it), Chiesa di San Giovanni Grisostomo",
+            "Francesco Sansovino and Giovanni Stringa, Venetia città nobilissima et singolare (Venezia, 1604), book III, c. 143"
+          ],
+          "printedYears": {
+            "1590": "Wikipedia (it), Chiesa di San Giovanni Grisostomo, oldid 153271867",
+            "1604": "Sansovino and Stringa, Venetia città nobilissima (1604), book III, c. 143"
+          }
+        },
+        "citesRightSources": true,
+        "labelMatchesBasis": true,
+        "text": {
+          "en": "The note says that Levi (1890, §77, p. 47) gives an overall height of 21 m and has the tower finished only in Stringa’s time, without a year, and that Stringa (1604, book III, c. 143) has it just finished (“in questi giorni”), as the I9–I10 record read both; the Italian says the same, with “libro III”. The height and roof rows cite Levi’s page n48.",
+          "it": "La nota dice che Levi (1890, §77, p. 47) dà un’altezza complessiva di 21 m e il campanile ultimato solo al tempo dello Stringa, senza un anno, e che lo Stringa (1604, libro III, c. 143) lo dice appena ultimato («in questi giorni»), come il resoconto I9–I10 li ha letti; l’inglese dice lo stesso. Le righe dell’altezza e del tetto citano la pagina n48 del Levi."
+        },
+        "result": "passed"
+      },
+      {
+        "id": "epfl1808-10204",
+        "i9i10Failure": "storey-plural",
+        "tile": {
+          "z16Tiles": [
+            "35013/23461"
+          ],
+          "height": 6.2,
+          "heightSource": "epfl-1808-parcels",
+          "grades": "CCCCCC",
+          "evidence": "p33",
+          "events": []
+        },
+        "reader": {
+          "clicks": {
+            "en": {
+              "url": "/?view=3d&era=1846&cam=12.336139%2C45.440739%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1846 / epfl1808-10204",
+              "cardTextSha256": "a2660500dff5f87a010598c820b6a1ed4f9011b021d49d0fcdd566927017a6b0"
+            },
+            "it": {
+              "url": "/it/?view=3d&era=1846&cam=12.336139%2C45.440739%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1846 / epfl1808-10204",
+              "cardTextSha256": "b27c86ce5d4dba1573d35dfaa26d58adf50ce2738bb085f83e237d39b5e3bc00"
+            }
+          },
+          "cardGradesMatchTile": true,
+          "matchesFeatureCard": true,
+          "englishItalianAgree": true,
+          "datedRows": []
+        },
+        "text": {
+          "en": "The note reads “1 similar nearby surveyed footprint with 1 storey at 3.1 m each” and “1 sagoma simile vicina rilevata: 1 piano di 3,1 m”.",
+          "it": "La nota riporta «1 similar nearby surveyed footprint with 1 storey at 3.1 m each» e «1 sagoma simile vicina rilevata: 1 piano di 3,1 m»."
+        },
+        "result": "passed"
+      },
+      {
+        "id": "epfl1808-10273",
+        "i9i10Failure": "storey-plural",
+        "tile": {
+          "z16Tiles": [
+            "35013/23460"
+          ],
+          "height": 6.2,
+          "heightSource": "epfl-1808-parcels",
+          "grades": "CCCCCC",
+          "evidence": "p33",
+          "events": []
+        },
+        "reader": {
+          "clicks": {
+            "en": {
+              "url": "/?view=3d&era=1846&cam=12.335692%2C45.44115%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1846 / epfl1808-10273",
+              "cardTextSha256": "097d1f064765c8b2633f4020e70667da33647e2656ea23c0792b51143bee0117"
+            },
+            "it": {
+              "url": "/it/?view=3d&era=1846&cam=12.335692%2C45.44115%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1846 / epfl1808-10273",
+              "cardTextSha256": "b9f12b4ad976b622273e576bef2dff914522a05cd225d440eafb7d478b9b24e0"
+            }
+          },
+          "cardGradesMatchTile": true,
+          "matchesFeatureCard": true,
+          "englishItalianAgree": true,
+          "datedRows": []
+        },
+        "text": {
+          "en": "The note reads “1 similar nearby surveyed footprint with 1 storey at 3.1 m each” and “1 sagoma simile vicina rilevata: 1 piano di 3,1 m”.",
+          "it": "La nota riporta «1 similar nearby surveyed footprint with 1 storey at 3.1 m each» e «1 sagoma simile vicina rilevata: 1 piano di 3,1 m»."
+        },
+        "result": "passed"
+      },
+      {
+        "id": "epfl1808-12220",
+        "i9i10Failure": "storey-plural",
+        "tile": {
+          "z16Tiles": [
+            "35012/23459"
+          ],
+          "height": 6.2,
+          "heightSource": "epfl-1808-parcels",
+          "grades": "CCCCCC",
+          "evidence": "p33",
+          "events": []
+        },
+        "reader": {
+          "clicks": {
+            "en": {
+              "url": "/?view=3d&era=1846&cam=12.328345%2C45.446574%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1846 / epfl1808-12220",
+              "cardTextSha256": "e08e0c3612e63b0e08d4ea2d62ed10bbb12ff65650c2fb72ea8db574486ce1ab"
+            },
+            "it": {
+              "url": "/it/?view=3d&era=1846&cam=12.328345%2C45.446574%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1846 / epfl1808-12220",
+              "cardTextSha256": "4b83b5f6d23a61f195874723fe704e2aad9e23579004dafb9e35c8593cdae085"
+            }
+          },
+          "cardGradesMatchTile": true,
+          "matchesFeatureCard": true,
+          "englishItalianAgree": true,
+          "datedRows": []
+        },
+        "text": {
+          "en": "The note reads “1 similar nearby surveyed footprint with 1 storey at 3.1 m each” and “1 sagoma simile vicina rilevata: 1 piano di 3,1 m”.",
+          "it": "La nota riporta «1 similar nearby surveyed footprint with 1 storey at 3.1 m each» e «1 sagoma simile vicina rilevata: 1 piano di 3,1 m»."
+        },
+        "result": "passed"
+      },
+      {
+        "id": "epfl1808-13029",
+        "i9i10Failure": "storey-plural",
+        "tile": {
+          "z16Tiles": [
+            "35011/23459"
+          ],
+          "height": 6.2,
+          "heightSource": "epfl-1808-parcels",
+          "grades": "CCCCCC",
+          "evidence": "p33",
+          "events": []
+        },
+        "reader": {
+          "clicks": {
+            "en": {
+              "url": "/?view=3d&era=1846&cam=12.323146%2C45.445052%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1846 / epfl1808-13029",
+              "cardTextSha256": "5e6a327adb28010cb1f33728d840da87bab435adeef7d8dd9e991edbd2e7e4a8"
+            },
+            "it": {
+              "url": "/it/?view=3d&era=1846&cam=12.323146%2C45.445052%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1846 / epfl1808-13029",
+              "cardTextSha256": "98088e088dfff64e8351cc235f18da08da259e65a6d6c304b44efb2087fc5b07"
+            }
+          },
+          "cardGradesMatchTile": true,
+          "matchesFeatureCard": true,
+          "englishItalianAgree": true,
+          "datedRows": []
+        },
+        "text": {
+          "en": "The note reads “1 similar nearby surveyed footprint with 1 storey at 3.1 m each” and “1 sagoma simile vicina rilevata: 1 piano di 3,1 m”.",
+          "it": "La nota riporta «1 similar nearby surveyed footprint with 1 storey at 3.1 m each» e «1 sagoma simile vicina rilevata: 1 piano di 3,1 m»."
+        },
+        "result": "passed"
+      },
+      {
+        "id": "epfl1808-13069",
+        "i9i10Failure": "storey-plural",
+        "tile": {
+          "z16Tiles": [
+            "35011/23459"
+          ],
+          "height": 6.2,
+          "heightSource": "epfl-1808-parcels",
+          "grades": "CCCCCC",
+          "evidence": "p119",
+          "events": []
+        },
+        "reader": {
+          "clicks": {
+            "en": {
+              "url": "/?view=3d&era=1846&cam=12.322513%2C45.44528%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1846 / epfl1808-13069",
+              "cardTextSha256": "3631b57d2962d4a0dd2e9779b731d5d858770e63cbf19429d90cd1b723432de0"
+            },
+            "it": {
+              "url": "/it/?view=3d&era=1846&cam=12.322513%2C45.44528%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1846 / epfl1808-13069",
+              "cardTextSha256": "c30cce5e753550bc9513dc610169f8fcdfbdae6eebe544a5b33717cca7a61700"
+            }
+          },
+          "cardGradesMatchTile": true,
+          "matchesFeatureCard": true,
+          "englishItalianAgree": true,
+          "datedRows": []
+        },
+        "text": {
+          "en": "The note reads “1 similar nearby surveyed footprint with 1 storey at 3.1 m each” and “1 sagoma simile vicina rilevata: 1 piano di 3,1 m”.",
+          "it": "La nota riporta «1 similar nearby surveyed footprint with 1 storey at 3.1 m each» e «1 sagoma simile vicina rilevata: 1 piano di 3,1 m»."
+        },
+        "result": "passed"
+      },
+      {
+        "id": "epfl1808-13576",
+        "i9i10Failure": "storey-plural",
+        "tile": {
+          "z16Tiles": [
+            "35010/23459"
+          ],
+          "height": 6.2,
+          "heightSource": "epfl-1808-parcels",
+          "grades": "CCCCCC",
+          "evidence": "p119",
+          "events": []
+        },
+        "reader": {
+          "clicks": {
+            "en": {
+              "url": "/?view=3d&era=1846&cam=12.320981%2C45.445278%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1846 / epfl1808-13576",
+              "cardTextSha256": "55d28babd4fd301db7faf431cb76c126a4f9496bc650fc689b8ff2fd4e9f4668"
+            },
+            "it": {
+              "url": "/it/?view=3d&era=1846&cam=12.320981%2C45.445278%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1846 / epfl1808-13576",
+              "cardTextSha256": "66117e2fed08945e47abf4ff5ac24e9f24f383c5bf84bc64e0fcaf70cbf9a4f0"
+            }
+          },
+          "cardGradesMatchTile": true,
+          "matchesFeatureCard": true,
+          "englishItalianAgree": true,
+          "datedRows": []
+        },
+        "text": {
+          "en": "The note reads “1 similar nearby surveyed footprint with 1 storey at 3.1 m each” and “1 sagoma simile vicina rilevata: 1 piano di 3,1 m”.",
+          "it": "La nota riporta «1 similar nearby surveyed footprint with 1 storey at 3.1 m each» e «1 sagoma simile vicina rilevata: 1 piano di 3,1 m»."
+        },
+        "result": "passed"
+      },
+      {
+        "id": "epfl1808-13719",
+        "i9i10Failure": "storey-plural",
+        "tile": {
+          "z16Tiles": [
+            "35011/23460"
+          ],
+          "height": 3.1,
+          "heightSource": "epfl-1808-parcels",
+          "grades": "CCCCCC",
+          "evidence": "p121",
+          "events": []
+        },
+        "reader": {
+          "clicks": {
+            "en": {
+              "url": "/?view=3d&era=1846&cam=12.322148%2C45.443091%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1846 / epfl1808-13719",
+              "cardTextSha256": "0e1eb579818faf68ec861b57f89eb203c891b4934771ab2fd5a28c49865c2c5c"
+            },
+            "it": {
+              "url": "/it/?view=3d&era=1846&cam=12.322148%2C45.443091%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1846 / epfl1808-13719",
+              "cardTextSha256": "2898c7a7fdbfbf62f5939d112301ede811729fb75a4c5f90cc8204f1f1f0d629"
+            }
+          },
+          "cardGradesMatchTile": true,
+          "matchesFeatureCard": true,
+          "englishItalianAgree": true,
+          "datedRows": []
+        },
+        "text": {
+          "en": "The note reads “1 similar nearby surveyed footprint with 1 storey at 3.1 m each” and “1 sagoma simile vicina rilevata: 1 piano di 3,1 m”.",
+          "it": "La nota riporta «1 similar nearby surveyed footprint with 1 storey at 3.1 m each» e «1 sagoma simile vicina rilevata: 1 piano di 3,1 m»."
+        },
+        "result": "passed"
+      },
+      {
+        "id": "epfl1808-13720",
+        "i9i10Failure": "storey-plural",
+        "tile": {
+          "z16Tiles": [
+            "35011/23460"
+          ],
+          "height": 3.1,
+          "heightSource": "epfl-1808-parcels",
+          "grades": "CCCCCC",
+          "evidence": "p122",
+          "events": []
+        },
+        "reader": {
+          "clicks": {
+            "en": {
+              "url": "/?view=3d&era=1846&cam=12.322258%2C45.442904%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1846 / epfl1808-13720",
+              "cardTextSha256": "256c324f41cd9abf886652807d322c1436d57b52fa54eb208998f34fa0c83849"
+            },
+            "it": {
+              "url": "/it/?view=3d&era=1846&cam=12.322258%2C45.442904%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1846 / epfl1808-13720",
+              "cardTextSha256": "77ed9c932ce1ffd456a4375690235355ff73efbb9e8815a49e6fbc539506c2fd"
+            }
+          },
+          "cardGradesMatchTile": true,
+          "matchesFeatureCard": true,
+          "englishItalianAgree": true,
+          "datedRows": []
+        },
+        "text": {
+          "en": "The note reads “1 similar nearby surveyed footprint with 1 storey at 3.1 m each” and “1 sagoma simile vicina rilevata: 1 piano di 3,1 m”.",
+          "it": "La nota riporta «1 similar nearby surveyed footprint with 1 storey at 3.1 m each» e «1 sagoma simile vicina rilevata: 1 piano di 3,1 m»."
+        },
+        "result": "passed"
+      },
+      {
+        "id": "epfl1808-13723",
+        "i9i10Failure": "storey-plural",
+        "tile": {
+          "z16Tiles": [
+            "35011/23460"
+          ],
+          "height": 3.1,
+          "heightSource": "epfl-1808-parcels",
+          "grades": "CCCCCC",
+          "evidence": "p123",
+          "events": []
+        },
+        "reader": {
+          "clicks": {
+            "en": {
+              "url": "/?view=3d&era=1846&cam=12.322452%2C45.443038%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1846 / epfl1808-13723",
+              "cardTextSha256": "49a187bd56651d0a043c58d6e388077d85a6026252914f6472865b5ba5dc2ec3"
+            },
+            "it": {
+              "url": "/it/?view=3d&era=1846&cam=12.322452%2C45.443038%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1846 / epfl1808-13723",
+              "cardTextSha256": "643177e3704c94b286e399d92ab2a4ff4d1943af812fcdb993a2aa696b6e2cbc"
+            }
+          },
+          "cardGradesMatchTile": true,
+          "matchesFeatureCard": true,
+          "englishItalianAgree": true,
+          "datedRows": []
+        },
+        "text": {
+          "en": "The note reads “1 similar nearby surveyed footprint with 1 storey at 3.1 m each” and “1 sagoma simile vicina rilevata: 1 piano di 3,1 m”.",
+          "it": "La nota riporta «1 similar nearby surveyed footprint with 1 storey at 3.1 m each» e «1 sagoma simile vicina rilevata: 1 piano di 3,1 m»."
+        },
+        "result": "passed"
+      },
+      {
+        "id": "epfl1808-13724",
+        "i9i10Failure": "storey-plural",
+        "tile": {
+          "z16Tiles": [
+            "35011/23460"
+          ],
+          "height": 3.1,
+          "heightSource": "epfl-1808-parcels",
+          "grades": "CCCCCC",
+          "evidence": "p123",
+          "events": []
+        },
+        "reader": {
+          "clicks": {
+            "en": {
+              "url": "/?view=3d&era=1846&cam=12.322497%2C45.443071%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1846 / epfl1808-13724",
+              "cardTextSha256": "8fc4296bf0dbb10fb69529051801c2faefebe3aa016863bd98cdb5637d2f2837"
+            },
+            "it": {
+              "url": "/it/?view=3d&era=1846&cam=12.322497%2C45.443071%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1846 / epfl1808-13724",
+              "cardTextSha256": "5e8c486bd649dc4d3816aabcfc98d4e6023a49868ad2fab4bf67e9886d9ae0c7"
+            }
+          },
+          "cardGradesMatchTile": true,
+          "matchesFeatureCard": true,
+          "englishItalianAgree": true,
+          "datedRows": []
+        },
+        "text": {
+          "en": "The note reads “1 similar nearby surveyed footprint with 1 storey at 3.1 m each” and “1 sagoma simile vicina rilevata: 1 piano di 3,1 m”.",
+          "it": "La nota riporta «1 similar nearby surveyed footprint with 1 storey at 3.1 m each» e «1 sagoma simile vicina rilevata: 1 piano di 3,1 m»."
+        },
+        "result": "passed"
+      },
+      {
+        "id": "epfl1808-13725",
+        "i9i10Failure": "storey-plural",
+        "tile": {
+          "z16Tiles": [
+            "35011/23460"
+          ],
+          "height": 3.1,
+          "heightSource": "epfl-1808-parcels",
+          "grades": "CCCCCC",
+          "evidence": "p123",
+          "events": []
+        },
+        "reader": {
+          "clicks": {
+            "en": {
+              "url": "/?view=3d&era=1846&cam=12.322543%2C45.443103%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1846 / epfl1808-13725",
+              "cardTextSha256": "15279cdf8df28c98eddbf1adab45e224ec51ab0b89092e00b0b9d87bc1a939af"
+            },
+            "it": {
+              "url": "/it/?view=3d&era=1846&cam=12.322543%2C45.443103%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1846 / epfl1808-13725",
+              "cardTextSha256": "4d522580ec58d288f3386211019f0971ae24894c2e43c23378f48e3a10695c74"
+            }
+          },
+          "cardGradesMatchTile": true,
+          "matchesFeatureCard": true,
+          "englishItalianAgree": true,
+          "datedRows": []
+        },
+        "text": {
+          "en": "The note reads “1 similar nearby surveyed footprint with 1 storey at 3.1 m each” and “1 sagoma simile vicina rilevata: 1 piano di 3,1 m”.",
+          "it": "La nota riporta «1 similar nearby surveyed footprint with 1 storey at 3.1 m each» e «1 sagoma simile vicina rilevata: 1 piano di 3,1 m»."
+        },
+        "result": "passed"
+      },
+      {
+        "id": "epfl1808-13726",
+        "i9i10Failure": "storey-plural",
+        "tile": {
+          "z16Tiles": [
+            "35011/23460"
+          ],
+          "height": 3.1,
+          "heightSource": "epfl-1808-parcels",
+          "grades": "CCCCCC",
+          "evidence": "p123",
+          "events": []
+        },
+        "reader": {
+          "clicks": {
+            "en": {
+              "url": "/?view=3d&era=1846&cam=12.32261%2C45.443149%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1846 / epfl1808-13726",
+              "cardTextSha256": "27efc418b52df98d6b1f022c2a51ea7a93dd0a908e13713dd4cd0f48f152ef13"
+            },
+            "it": {
+              "url": "/it/?view=3d&era=1846&cam=12.32261%2C45.443149%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1846 / epfl1808-13726",
+              "cardTextSha256": "9f74beed66e9f22572f4a948caccf92e4bdf84510930a8ba0725dc3b7d10bf24"
+            }
+          },
+          "cardGradesMatchTile": true,
+          "matchesFeatureCard": true,
+          "englishItalianAgree": true,
+          "datedRows": []
+        },
+        "text": {
+          "en": "The note reads “1 similar nearby surveyed footprint with 1 storey at 3.1 m each” and “1 sagoma simile vicina rilevata: 1 piano di 3,1 m”.",
+          "it": "La nota riporta «1 similar nearby surveyed footprint with 1 storey at 3.1 m each» e «1 sagoma simile vicina rilevata: 1 piano di 3,1 m»."
+        },
+        "result": "passed"
+      },
+      {
+        "id": "epfl1808-13729",
+        "i9i10Failure": "storey-plural",
+        "tile": {
+          "z16Tiles": [
+            "35011/23460"
+          ],
+          "height": 3.1,
+          "heightSource": "epfl-1808-parcels",
+          "grades": "CCCCCC",
+          "evidence": "p123",
+          "events": []
+        },
+        "reader": {
+          "clicks": {
+            "en": {
+              "url": "/?view=3d&era=1846&cam=12.322717%2C45.443223%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1846 / epfl1808-13729",
+              "cardTextSha256": "32e1f21fb103ebcd83918c75189064f59419a15c29d53985ddafc79c0d4a5379"
+            },
+            "it": {
+              "url": "/it/?view=3d&era=1846&cam=12.322717%2C45.443223%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1846 / epfl1808-13729",
+              "cardTextSha256": "03cb43a23f4f60ba9721478425afed224253f4c87cd4d729bdb15b78fd172160"
+            }
+          },
+          "cardGradesMatchTile": true,
+          "matchesFeatureCard": true,
+          "englishItalianAgree": true,
+          "datedRows": []
+        },
+        "text": {
+          "en": "The note reads “1 similar nearby surveyed footprint with 1 storey at 3.1 m each” and “1 sagoma simile vicina rilevata: 1 piano di 3,1 m”.",
+          "it": "La nota riporta «1 similar nearby surveyed footprint with 1 storey at 3.1 m each» e «1 sagoma simile vicina rilevata: 1 piano di 3,1 m»."
+        },
+        "result": "passed"
+      },
+      {
+        "id": "epfl1808-13732",
+        "i9i10Failure": "storey-plural",
+        "tile": {
+          "z16Tiles": [
+            "35011/23460"
+          ],
+          "height": 3.1,
+          "heightSource": "epfl-1808-parcels",
+          "grades": "CCCCCC",
+          "evidence": "p123",
+          "events": []
+        },
+        "reader": {
+          "clicks": {
+            "en": {
+              "url": "/?view=3d&era=1846&cam=12.322638%2C45.443258%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1846 / epfl1808-13732",
+              "cardTextSha256": "2c0b38175c830a188131f2ebc777a3ae30e254543c6023f0e0594963cb6341e5"
+            },
+            "it": {
+              "url": "/it/?view=3d&era=1846&cam=12.322638%2C45.443258%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1846 / epfl1808-13732",
+              "cardTextSha256": "2c2db8fc8cc9522ba2c6f70dd331259b280bbedf2f53e235284824ee25ad93ea"
+            }
+          },
+          "cardGradesMatchTile": true,
+          "matchesFeatureCard": true,
+          "englishItalianAgree": true,
+          "datedRows": []
+        },
+        "text": {
+          "en": "The note reads “1 similar nearby surveyed footprint with 1 storey at 3.1 m each” and “1 sagoma simile vicina rilevata: 1 piano di 3,1 m”.",
+          "it": "La nota riporta «1 similar nearby surveyed footprint with 1 storey at 3.1 m each» e «1 sagoma simile vicina rilevata: 1 piano di 3,1 m»."
+        },
+        "result": "passed"
+      },
+      {
+        "id": "epfl1808-13733",
+        "i9i10Failure": "storey-plural",
+        "tile": {
+          "z16Tiles": [
+            "35011/23460"
+          ],
+          "height": 3.1,
+          "heightSource": "epfl-1808-parcels",
+          "grades": "CCCCCC",
+          "evidence": "p122",
+          "events": []
+        },
+        "reader": {
+          "clicks": {
+            "en": {
+              "url": "/?view=3d&era=1846&cam=12.322736%2C45.443332%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1846 / epfl1808-13733",
+              "cardTextSha256": "c8bd6c0cf99f3c213630202f030695538f8e35748609a55372c6af30ea2aee54"
+            },
+            "it": {
+              "url": "/it/?view=3d&era=1846&cam=12.322736%2C45.443332%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1846 / epfl1808-13733",
+              "cardTextSha256": "6212b2e1a8945f853f6a89ba7e99887f0b1f7d5bc509dd2c2619ed94d34ac3c1"
+            }
+          },
+          "cardGradesMatchTile": true,
+          "matchesFeatureCard": true,
+          "englishItalianAgree": true,
+          "datedRows": []
+        },
+        "text": {
+          "en": "The note reads “1 similar nearby surveyed footprint with 1 storey at 3.1 m each” and “1 sagoma simile vicina rilevata: 1 piano di 3,1 m”.",
+          "it": "La nota riporta «1 similar nearby surveyed footprint with 1 storey at 3.1 m each» e «1 sagoma simile vicina rilevata: 1 piano di 3,1 m»."
+        },
+        "result": "passed"
+      },
+      {
+        "id": "epfl1808-13734",
+        "i9i10Failure": "storey-plural",
+        "tile": {
+          "z16Tiles": [
+            "35011/23460"
+          ],
+          "height": 3.1,
+          "heightSource": "epfl-1808-parcels",
+          "grades": "CCCCCC",
+          "evidence": "p122",
+          "events": []
+        },
+        "reader": {
+          "clicks": {
+            "en": {
+              "url": "/?view=3d&era=1846&cam=12.322804%2C45.443384%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1846 / epfl1808-13734",
+              "cardTextSha256": "79df727ed6270d77c8a8ea31fc1b57c1b029585e4220b9c3d1d33f5188807962"
+            },
+            "it": {
+              "url": "/it/?view=3d&era=1846&cam=12.322804%2C45.443384%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1846 / epfl1808-13734",
+              "cardTextSha256": "1dec3c8d9459786c1d9d09877786fa6d79741d4449fe17b894d62a155be800fa"
+            }
+          },
+          "cardGradesMatchTile": true,
+          "matchesFeatureCard": true,
+          "englishItalianAgree": true,
+          "datedRows": []
+        },
+        "text": {
+          "en": "The note reads “1 similar nearby surveyed footprint with 1 storey at 3.1 m each” and “1 sagoma simile vicina rilevata: 1 piano di 3,1 m”.",
+          "it": "La nota riporta «1 similar nearby surveyed footprint with 1 storey at 3.1 m each» e «1 sagoma simile vicina rilevata: 1 piano di 3,1 m»."
+        },
+        "result": "passed"
+      },
+      {
+        "id": "epfl1808-13735",
+        "i9i10Failure": "storey-plural",
+        "tile": {
+          "z16Tiles": [
+            "35011/23460"
+          ],
+          "height": 3.1,
+          "heightSource": "epfl-1808-parcels",
+          "grades": "CCCCCC",
+          "evidence": "p122",
+          "events": []
+        },
+        "reader": {
+          "clicks": {
+            "en": {
+              "url": "/?view=3d&era=1846&cam=12.322901%2C45.443458%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1846 / epfl1808-13735",
+              "cardTextSha256": "fa8bb1262185f2fa3213e121d3c8186794bea8679b1b544d769993914cb43176"
+            },
+            "it": {
+              "url": "/it/?view=3d&era=1846&cam=12.322901%2C45.443458%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1846 / epfl1808-13735",
+              "cardTextSha256": "110d56ae8dd3e1b6cf78332f3b28bf8c689e6e20ebda5ee3ac0b223f35d5fd16"
+            }
+          },
+          "cardGradesMatchTile": true,
+          "matchesFeatureCard": true,
+          "englishItalianAgree": true,
+          "datedRows": []
+        },
+        "text": {
+          "en": "The note reads “1 similar nearby surveyed footprint with 1 storey at 3.1 m each” and “1 sagoma simile vicina rilevata: 1 piano di 3,1 m”.",
+          "it": "La nota riporta «1 similar nearby surveyed footprint with 1 storey at 3.1 m each» e «1 sagoma simile vicina rilevata: 1 piano di 3,1 m»."
+        },
+        "result": "passed"
+      }
+    ],
+    "cardSweep": {
+      "scope": "every wall and roof feature the edition draws in the area, rendered with featureCard in English and Italian",
+      "buildings": 4068,
+      "tileFeatures": 9228,
+      "distinctFeatures": 8137,
+      "cards": 16274,
+      "pattern": "(?<![\\d.,])1 (storeys|piani)\\b",
+      "plural": 0,
+      "singularBuildings": 141,
+      "cardsListingALinkTwice": 0,
+      "browser": {
+        "cards": 60,
+        "plural": 0
+      }
+    },
+    "eventCardSweep": {
+      "events": 8,
+      "featureEventPairs": 113,
+      "datedRowsRendered": 452,
+      "byBasis": {
+        "primary": 4,
+        "pending": 4
+      },
+      "citationFailures": 0,
+      "labelFailures": 0
+    },
+    "changedCardSample": {
+      "sampled": 10,
+      "of": 91,
+      "rule": "one card per event group of perRow citation and label, alternating label changes and citation-only changes, a wall before a roof unit",
+      "cards": [
+        {
+          "id": "epfl1808-12079",
+          "events": [
+            "anconetta-oratory-demolished"
+          ],
+          "labelChangedByI11": false,
+          "evidence": "p7",
+          "clicks": {
+            "en": {
+              "url": "/?view=3d&era=1846&cam=12.329105%2C45.443992%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                7,
+                7
+              ],
+              "recordId": "1846 / epfl1808-12079",
+              "cardTextSha256": "a81d7651388398b2300a40e857154269a518f0db18ae224e2f73e6e9558d1065"
+            },
+            "it": {
+              "url": "/it/?view=3d&era=1846&cam=12.329105%2C45.443992%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                7,
+                7
+              ],
+              "recordId": "1846 / epfl1808-12079",
+              "cardTextSha256": "8848f9f2797a5e56ff0a187561a6be558d601c102972627788a6540d16d70af2"
+            }
+          },
+          "cardGradesMatchTile": true,
+          "matchesFeatureCard": true,
+          "datedRows": [
+            "1855, Primary record or independent corroboration needed, 2 linked sources"
+          ],
+          "citesAllLinkedSources": true,
+          "repeatsNoLink": true,
+          "labelFitsBasis": true,
+          "readsCorrectlyInItalian": true
+        },
+        {
+          "id": "epfl1808-11558",
+          "events": [
+            "santa-maria-dei-servi-demolished"
+          ],
+          "labelChangedByI11": true,
+          "evidence": "p7",
+          "clicks": {
+            "en": {
+              "url": "/?view=3d&era=1846&cam=12.331135%2C45.443983%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1846 / epfl1808-11558",
+              "cardTextSha256": "c902b9c40a6955e720f3d3318b4126279e204d2dbf8c8e7af307f79674b6bd72"
+            },
+            "it": {
+              "url": "/it/?view=3d&era=1846&cam=12.331135%2C45.443983%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1846 / epfl1808-11558",
+              "cardTextSha256": "82d80bc504b7946bc520b95d9d83569d17b6051f0327bc3b607f36219d13a362"
+            }
+          },
+          "cardGradesMatchTile": true,
+          "matchesFeatureCard": true,
+          "datedRows": [
+            "1812–1815, Primary record, 4 linked sources"
+          ],
+          "citesAllLinkedSources": true,
+          "repeatsNoLink": true,
+          "labelFitsBasis": true,
+          "readsCorrectlyInItalian": true
+        },
+        {
+          "id": "epfl1808-13943",
+          "events": [
+            "santa-lucia-rail-yard"
+          ],
+          "labelChangedByI11": false,
+          "evidence": "p58",
+          "clicks": {
+            "en": {
+              "url": "/?view=3d&era=1846&cam=12.319654%2C45.442258%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                7,
+                0
+              ],
+              "recordId": "1846 / epfl1808-13943",
+              "cardTextSha256": "45b3b0250e78e886a087e6b75febd0345bfc82b88ef1a52989726f4b837dcb01"
+            },
+            "it": {
+              "url": "/it/?view=3d&era=1846&cam=12.319654%2C45.442258%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                7,
+                0
+              ],
+              "recordId": "1846 / epfl1808-13943",
+              "cardTextSha256": "1024ec966b0182a4d0d54a8c5343985df56fb56c4473366899d25ce38bab67b1"
+            }
+          },
+          "cardGradesMatchTile": true,
+          "matchesFeatureCard": true,
+          "datedRows": [
+            "1846–1863, Primary record or independent corroboration needed, 2 linked sources"
+          ],
+          "citesAllLinkedSources": true,
+          "repeatsNoLink": true,
+          "labelFitsBasis": true,
+          "readsCorrectlyInItalian": true
+        },
+        {
+          "id": "epfl1808-13931",
+          "events": [
+            "santa-lucia-first-station",
+            "santa-lucia-rail-yard"
+          ],
+          "labelChangedByI11": true,
+          "evidence": "p36",
+          "clicks": {
+            "en": {
+              "url": "/?view=3d&era=1846&cam=12.321626%2C45.4411%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                7,
+                0
+              ],
+              "recordId": "1846 / epfl1808-13931",
+              "cardTextSha256": "5a1952660760eeb023cb02461e2d956c918a121ff91265086afb8e3ebc7fc298"
+            },
+            "it": {
+              "url": "/it/?view=3d&era=1846&cam=12.321626%2C45.4411%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                7,
+                0
+              ],
+              "recordId": "1846 / epfl1808-13931",
+              "cardTextSha256": "5da996b469e9e1303ed0a84decdca12934502a8f0b225aa2c1c6da22737590a8"
+            }
+          },
+          "cardGradesMatchTile": true,
+          "matchesFeatureCard": true,
+          "datedRows": [
+            "1860–1866, Primary record, 2 linked sources",
+            "1846–1863, Primary record or independent corroboration needed, 2 linked sources"
+          ],
+          "citesAllLinkedSources": true,
+          "repeatsNoLink": true,
+          "labelFitsBasis": true,
+          "readsCorrectlyInItalian": true
+        },
+        {
+          "id": "osm-18047380-4d563db149ddc73c",
+          "events": [
+            "macello-san-giobbe"
+          ],
+          "labelChangedByI11": false,
+          "evidence": "e113",
+          "clicks": {
+            "en": {
+              "url": "/?view=3d&era=1846&cam=12.317585%2C45.444348%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1846 / osm-18047380-4d563db149ddc73c",
+              "cardTextSha256": "11962760cfad89b7928f89629c2e9fa5965eb4b8cac45c10a775dc362a0b062b"
+            },
+            "it": {
+              "url": "/it/?view=3d&era=1846&cam=12.317585%2C45.444348%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1846 / osm-18047380-4d563db149ddc73c",
+              "cardTextSha256": "191c3e6b5ece2775b338b8602cd77d59f98bf55ebfcd0d0454028e42f8bf4e9f"
+            }
+          },
+          "cardGradesMatchTile": true,
+          "matchesFeatureCard": true,
+          "datedRows": [
+            "1841–1843, Primary record or independent corroboration needed, 3 linked sources"
+          ],
+          "citesAllLinkedSources": true,
+          "repeatsNoLink": true,
+          "labelFitsBasis": true,
+          "readsCorrectlyInItalian": true
+        },
+        {
+          "id": "epfl1808-13933",
+          "events": [
+            "santa-lucia-first-station"
+          ],
+          "labelChangedByI11": true,
+          "evidence": "p43",
+          "clicks": {
+            "en": {
+              "url": "/?view=3d&era=1846&cam=12.321234%2C45.441465%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                7,
+                0
+              ],
+              "recordId": "1846 / epfl1808-13933",
+              "cardTextSha256": "0dd43be1c1ddbd4dda3eaeb81e86166bc373ffe4b53389f2b396a93415871e4a"
+            },
+            "it": {
+              "url": "/it/?view=3d&era=1846&cam=12.321234%2C45.441465%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                7,
+                0
+              ],
+              "recordId": "1846 / epfl1808-13933",
+              "cardTextSha256": "05fcd1facf40bb26a181d7f290b73f624946f7c60fb7d90ce89f3c93c6423718"
+            }
+          },
+          "cardGradesMatchTile": true,
+          "matchesFeatureCard": true,
+          "datedRows": [
+            "1860–1866, Primary record, 2 linked sources"
+          ],
+          "citesAllLinkedSources": true,
+          "repeatsNoLink": true,
+          "labelFitsBasis": true,
+          "readsCorrectlyInItalian": true
+        },
+        {
+          "id": "epfl1808-15873-way-18307",
+          "events": [
+            "santa-lucia-church-demolished",
+            "santa-lucia-first-station",
+            "santa-lucia-rail-yard"
+          ],
+          "labelChangedByI11": true,
+          "evidence": "p138",
+          "clicks": {
+            "en": {
+              "url": "/?view=3d&era=1846&cam=12.320987%2C45.44073%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1846 / epfl1808-15873-way-18307",
+              "cardTextSha256": "b0ae174900aecf179ee73d5dc4b341ad2f011a6053f5db5266edd216a5c10b4e"
+            },
+            "it": {
+              "url": "/it/?view=3d&era=1846&cam=12.320987%2C45.44073%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1846 / epfl1808-15873-way-18307",
+              "cardTextSha256": "11b17248dcd80266f6aa39732dca565ac48af3e6e7d02979dcec616420ddf63d"
+            }
+          },
+          "cardGradesMatchTile": true,
+          "matchesFeatureCard": true,
+          "datedRows": [
+            "1860–1863, Primary record, 5 linked sources",
+            "1860–1866, Primary record, 2 linked sources",
+            "1846–1863, Primary record or independent corroboration needed, 2 linked sources"
+          ],
+          "citesAllLinkedSources": true,
+          "repeatsNoLink": true,
+          "labelFitsBasis": true,
+          "readsCorrectlyInItalian": true
+        },
+        {
+          "id": "epfl1808-7983",
+          "events": [
+            "santa-maria-nova-demolished"
+          ],
+          "labelChangedByI11": true,
+          "evidence": "p163",
+          "clicks": {
+            "en": {
+              "url": "/?view=3d&era=1846&cam=12.339098%2C45.439846%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1846 / epfl1808-7983",
+              "cardTextSha256": "3b3448dcb0d72f9ec494a33ab54bbb1994e91a23d18f3c7134286ef7a2f1ae76"
+            },
+            "it": {
+              "url": "/it/?view=3d&era=1846&cam=12.339098%2C45.439846%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1846 / epfl1808-7983",
+              "cardTextSha256": "f2982f198c3eccd4fee1f6c5c2b4e245d08b38323c2316a7a4691e658a343359"
+            }
+          },
+          "cardGradesMatchTile": true,
+          "matchesFeatureCard": true,
+          "datedRows": [
+            "1852–1853, Primary record, 4 linked sources"
+          ],
+          "citesAllLinkedSources": true,
+          "repeatsNoLink": true,
+          "labelFitsBasis": true,
+          "readsCorrectlyInItalian": true
+        },
+        {
+          "id": "epfl1808-15878",
+          "events": [
+            "santa-maria-dei-servi-demolished"
+          ],
+          "labelChangedByI11": true,
+          "evidence": "p9",
+          "clicks": {
+            "en": {
+              "url": "/?view=3d&era=1846&cam=12.330859%2C45.444687%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1846 / epfl1808-15878",
+              "cardTextSha256": "3571bc4760106db3ae5e49c8acf3d4197d9ad14939283c8ea6985ffcda8faea6"
+            },
+            "it": {
+              "url": "/it/?view=3d&era=1846&cam=12.330859%2C45.444687%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1846 / epfl1808-15878",
+              "cardTextSha256": "0fb8ba3b982afeedf564b94eef50c4625b94a8c34797d66759497327114a7eca"
+            }
+          },
+          "cardGradesMatchTile": true,
+          "matchesFeatureCard": true,
+          "datedRows": [
+            "1812–1815, Primary record, 4 linked sources"
+          ],
+          "citesAllLinkedSources": true,
+          "repeatsNoLink": true,
+          "labelFitsBasis": true,
+          "readsCorrectlyInItalian": true
+        },
+        {
+          "id": "epfl1808-13934",
+          "events": [
+            "santa-lucia-first-station",
+            "santa-lucia-rail-yard"
+          ],
+          "labelChangedByI11": true,
+          "evidence": "p9",
+          "clicks": {
+            "en": {
+              "url": "/?view=3d&era=1846&cam=12.32141%2C45.441001%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                7,
+                0
+              ],
+              "recordId": "1846 / epfl1808-13934",
+              "cardTextSha256": "52575159b1bac35644d2aa0c9764388529664e4dd9be11649a602c42a002659a"
+            },
+            "it": {
+              "url": "/it/?view=3d&era=1846&cam=12.32141%2C45.441001%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                7,
+                0
+              ],
+              "recordId": "1846 / epfl1808-13934",
+              "cardTextSha256": "13a7de54ef30103a39bdd1ff398389e571c24b9e1162aaaa515c04bc569a1d7e"
+            }
+          },
+          "cardGradesMatchTile": true,
+          "matchesFeatureCard": true,
+          "datedRows": [
+            "1860–1866, Primary record, 2 linked sources",
+            "1846–1863, Primary record or independent corroboration needed, 2 linked sources"
+          ],
+          "citesAllLinkedSources": true,
+          "repeatsNoLink": true,
+          "labelFitsBasis": true,
+          "readsCorrectlyInItalian": true
+        }
+      ]
+    },
+    "eventSurfaces": [
+      {
+        "id": "rio-morto-farsetti-fill-before",
+        "event": "rio-morto-farsetti-fill",
+        "range": "1818–1915",
+        "i11": {
+          "kinds": [
+            "citation",
+            "label"
+          ],
+          "citedBefore": 1,
+          "citedAfter": 3,
+          "labelBefore": "lead",
+          "labelAfter": "primary-record"
+        },
+        "label": "Primary record",
+        "linkedSources": 3,
+        "clicks": {
+          "en": {
+            "url": "/?view=3d&era=1846&cam=12.3287259%2C45.4442796%2C18%2C0%2C0&inspect=date",
+            "action": "map click in the date grade view",
+            "pixelOffsetFromMapCentre": [
+              0,
+              0
+            ],
+            "recordId": "1846 / rio-morto-farsetti-fill-before",
+            "cardTextSha256": "6318f4f6f812596ef23b31460a7fc1a0d1275d69011ae21a9c8c1fb5eb6b42e8"
+          },
+          "it": {
+            "url": "/it/?view=3d&era=1846&cam=12.3287259%2C45.4442796%2C18%2C0%2C0&inspect=date",
+            "action": "map click in the date grade view",
+            "pixelOffsetFromMapCentre": [
+              0,
+              0
+            ],
+            "recordId": "1846 / rio-morto-farsetti-fill-before",
+            "cardTextSha256": "9364bb1f9bc88eff98d995259a2daac10491cc52ced8fafe12adecc12769fce8"
+          }
+        },
+        "matchesFeatureCard": true,
+        "citesAllLinkedSources": true,
+        "labelFitsBasis": true,
+        "repeatsNoLink": true
+      },
+      {
+        "id": "rio-de-la-crea-reopened-before",
+        "event": "rio-de-la-crea-reopened",
+        "range": "1998–2012",
+        "i11": {
+          "kinds": [
+            "citation"
+          ],
+          "citedBefore": 1,
+          "citedAfter": 3,
+          "labelBefore": "lead",
+          "labelAfter": "lead"
+        },
+        "label": "Primary record or independent corroboration needed",
+        "linkedSources": 3,
+        "clicks": {
+          "en": {
+            "url": "/?view=3d&era=1846&cam=12.321376%2C45.4448035%2C18%2C0%2C0&inspect=date",
+            "action": "map click in the date grade view",
+            "pixelOffsetFromMapCentre": [
+              0,
+              0
+            ],
+            "recordId": "1846 / rio-de-la-crea-reopened-before",
+            "cardTextSha256": "0dd5d3f7e67f43eeaebab25ab9341047a6e972405ec4435d0aabae5d06b9f9c3"
+          },
+          "it": {
+            "url": "/it/?view=3d&era=1846&cam=12.321376%2C45.4448035%2C18%2C0%2C0&inspect=date",
+            "action": "map click in the date grade view",
+            "pixelOffsetFromMapCentre": [
+              0,
+              0
+            ],
+            "recordId": "1846 / rio-de-la-crea-reopened-before",
+            "cardTextSha256": "70c9ec668653f409e98b9bc76973888542c011320cea6af8f3ced433191256d8"
+          }
+        },
+        "matchesFeatureCard": true,
+        "citesAllLinkedSources": true,
+        "labelFitsBasis": true,
+        "repeatsNoLink": true
+      }
+    ],
+    "failures": [],
+    "observations": [
+      {
+        "name": "One-language event source titles",
+        "note": {
+          "en": "Event source titles in events.json are written once and served to both languages, as the Italian check of December 2026 records (italian-check-2026-12.json, oneLanguageForBoth.eventSourceTitles, outstanding). Because I11 shows every linked source, Italian cards now print more of them, for example “Francesco Sansovino and Giovanni Stringa, … (Venezia, 1604), book III, c. 143”, “Napoleonic cadastre of 1808, vector edition by EPFL …” and “Wikipedia (it), Rio terà, chronological list of fills”. The Italian labels, notes and headings read correctly; the titles need the schema change that record names, and do not change this result.",
+          "it": "I titoli delle fonti degli eventi in events.json sono scritti una volta e serviti in entrambe le lingue, come registra il controllo dell’italiano di dicembre 2026 (italian-check-2026-12.json, oneLanguageForBoth.eventSourceTitles, in sospeso). Poiché l’I11 mostra ogni fonte collegata, le schede italiane ne stampano ora di più, per esempio «Francesco Sansovino and Giovanni Stringa, … (Venezia, 1604), book III, c. 143», «Napoleonic cadastre of 1808, vector edition by EPFL …» e «Wikipedia (it), Rio terà, chronological list of fills». Diciture, note e intestazioni italiane si leggono correttamente; i titoli richiedono la modifica di schema indicata da quel resoconto e non cambiano questo esito."
+        }
+      },
+      {
+        "name": "“1 storey … each”",
+        "note": {
+          "en": "A storey count of one now agrees in number, but the English parcel note keeps “each”: “with 1 storey at 3.1 m each” and “footprint area: 1 storey at 3.1 m each”. The Italian “1 piano di 3,1 m” reads correctly. A wording nit that does not change the result.",
+          "it": "Il numero dei piani pari a uno ora concorda, ma la nota inglese della particella conserva “each”: “with 1 storey at 3.1 m each” e “footprint area: 1 storey at 3.1 m each”. L’italiano «1 piano di 3,1 m» si legge correttamente. Una questione di forma che non cambia l’esito."
+        }
+      }
+    ],
+    "holdsCarried": [
+      {
+        "name": "The 1808 cadastre as the primary record of later changes",
+        "source": "bake-i11-corrections.json holds",
+        "reason": "21 event surfaces, 20 of them fills whose primary record is the 1808 cadastre, and 32 events that walls cite have a linked primary record, so their rows read “Primary record”, as the dated-change rule (test/dated-change-rule.test.js) counts it, although for a change long after 1808, such as the Rio de l’Isola fill of 1966–67, the record dates one end only. The coordinator accepted this: the label states the kind of source, and the C grade and its note carry the uncertainty."
+      }
+    ]
+  }
+}

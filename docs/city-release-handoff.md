@@ -1,12 +1,61 @@
 # Citywide release handoff
 
+## Release candidate pass — 11 December 2026
+
+The release candidate is Git revision `f44e6ca0f9030c16b1d02f373e96e0291dfe48e1`, collection `f7cdf4fe3eabaaf50d042de87dcc9d83ba7a0e3e1dd0199e6caec91580e35a3e`, with 2,526 manifested files. It follows the I9, I10 and I11 bakes and the relief fixes, after all 86 area–editions passed their re-checks. Every check below ran on that revision. Code review then changed two things:
+- the landmark cards now cite the dated event list's sources for twelve dated observations, among them the 1902 and 1912 newspaper reports on the Campanile;
+- the rights check's font rule is narrower.
+
+On the final head `b421d6bc` (collection `bf93493f93af8921517f6e8db1033af01bf6fff7f22ab806b20b11dfdd756c01`, 2,526 files), these checks passed again:
+- lint and typecheck;
+- `npm test` (1,033);
+- the build and the rights check (2,526 of 2,526);
+- the Python suite (84);
+- the browser suite (169 passed).
+
+The staging rehearsal, the dossier and the phone runs below were not repeated, because those fixes change only card text and the check script. Node.js 22.18.0, Chrome through `PLAYWRIGHT_CHROMIUM_CHANNEL=chrome`. Logs, staging copies and images stayed outside the repository.
+
+| Check | Result |
+| --- | --- |
+| `npm run lint`, `npm run typecheck`, `npm run build` | Pass |
+| `npm test` | `# tests 1032`, `# pass 1032`, `# fail 0` |
+| `uv run --python 3.13 --with 'pyproj==3.8.0' --with 'shapely==2.2.0' python -B -m unittest discover -s test -p '*_test.py'` | 84 tests, OK |
+| `PLAYWRIGHT_CHROMIUM_CHANNEL=chrome npm run test:e2e` | 169 passed in 7.7 min |
+| `node scripts/rights-check.mjs dist` | Every one of the 2,526 manifest entries matches one row of [Rights](rights.md) |
+| Staging publish, rollback and restore | Pass. See below |
+| `node scripts/review-cameras.mjs` against the staged candidate | 150 records and 394 images in 409 s, as the plan specifies |
+| `node scripts/measure-city.mjs` against `vite preview` | See below |
+
+**Staging.** The predecessor was `main` at `82dc893b`, collection `6fcdf5b0b09548b3a8aa896b90943ef27c35409f6d7be9cb2ed7c8f06f4e0430`, with 2,441 files. The rehearsal ran `scripts/release/stage.mjs` and `serve.mjs` in a temporary staging directory in this order:
+1. stage the predecessor;
+2. publish the candidate;
+3. roll back to the predecessor;
+4. restore the candidate.
+
+After each switch:
+- `/`, `/it/` and `/collection-manifest.json` answered `307` with `Cache-Control: no-store` and a `Location` in the active release;
+- the query string was kept (`/?era=1846&view=3d`).
+
+While the predecessor was active, the candidate's pinned root and a pinned city tile still answered `200` with `public, max-age=31536000, immutable`. Every body of both collections matched its manifest's SHA-256 over HTTP: 2,526 of 2,526 and 2,441 of 2,441, with the four entry pages read at their canonical directory URLs. The public host and its drill remain [row 20](human-actions.md#actions).
+
+**Phone emulation.** The harness emulated a 390 × 844 viewport, DPR 2, a 4× CPU slowdown and 10 Mbit/s down. Three runs of the candidate and two of the predecessor ran back to back on the same machine, while other work kept its load average near 5–7. The values are ranges over the runs.
+
+| Scene | Build | FPS | Frame p95 | Worst frame | Peak sampled JS heap | Cold load |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| Rialto, dense | Candidate | 56.2 | 18.9–19.0 ms | 118–125 ms | 162–189 MB | 7.64–7.70 s, 5.65 MB |
+| Rialto, dense | `main` | 55.9–56.2 | 19.3–19.5 ms | 123–127 ms | 190–193 MB | 7.68–7.70 s, 5.61 MB |
+| Accademia, boundary | Candidate | 47.3–48.4 | 20.9–29.5 ms | 175–229 ms | 217–227 MB | 8.70–8.81 s, 6.48 MB |
+| Accademia, boundary | `main` | 47.0–49.4 | 20.2–34.5 ms | 157–218 ms | 223–257 MB | 8.78–8.79 s, 6.45 MB |
+
+The candidate measures the same as its predecessor. Against the 29 November run at `451a0c1d` (Accademia 60.0 fps, 151.7 MB), the Accademia scene is slower and heavier in both builds. The cause lies in `main` between those dates or in the machine's load, not in this candidate. The physical-phone budgets remain [row 19](human-actions.md#actions).
+
 ## Fourteen-edition research preview
 
 The preview adds six schematic lagoon editions (421, c. 540, c. 700, c. 840, c. 1200 and c. 1346) to the eight city editions from 1500 through Today. The build publishes **86 area–edition records** at `reviews/coverage.json`, with **30 early records** at `reviews/early-coverage.json` and **56 city records** at `district-tracings/coverage.json`. Paths are relative to the versioned English entry. The early rows link source IDs, modeled features, landscape features, alternate readings and review gaps. The early polygon audit at `reviews/early-polygon-audit.json` records engineering checks for terrain in all six early editions and for sites before 900. The **48 bilingual early landmark records** cover eight sites across six editions and distinguish documented presence, supported absence and unresolved states. [Coverage generator](../scripts/early-coverage.mjs) · [Early polygon audit](../research/notes/early/polygon-audit.md) · [Early landmark register](../research/notes/early/early-landmark-history.md) · [Early lagoon evidence](../research/notes/early/early-lagoon.md)
 
 The fixed draw `source-verification-8058ed684a30-1` contains **2,784 ordinary samples** and 862 mandatory record appearances in 56 packets for 1500 through Today. These packets define the work for the city building audit. [Draw](../public/reviews/building-draws.json) · [Production inventory](../research/notes/city/city-production-inventory.md) · [Review procedure](../research/notes/city/city-evidence.md#assemble-a-review)
 
-The 12 pre-900 area–edition rows use a census of dated sites and terrain. The engineering audit enumerates 54 site records, including five alternative features, and 58 site polygon parts. It checks 235 terrain polygons across the low, working and high water scenarios. The other 18 early rows cover c. 1200 and c. 1346. On 29 November 2026 the review register records 74 of the 86 area–editions as accepted: all 30 early rows and 44 of the 56 city rows. The 12 open rows and what closes them are listed in [release status](release-status.md). [Early polygon audit](../research/notes/early/polygon-audit.md) · [Review register](../research/data/city-reviews.json)
+The 12 pre-900 area–edition rows use a census of dated sites and terrain. The engineering audit enumerates 54 site records, including five alternative features, and 58 site polygon parts. It checks 235 terrain polygons across the low, working and high water scenarios. The other 18 early rows cover c. 1200 and c. 1346. Since 9 December 2026 the review register records all 86 area–editions as accepted: all 30 early rows, with an archaeology stage for each of the 12 before 900, and all 56 city rows. Features changed after a row passed are re-checked on their own, and [release status](release-status.md) lists those re-checks and what remains open. [Early polygon audit](../research/notes/early/polygon-audit.md) · [Review register](../research/data/city-reviews.json)
 
 The fixed-camera plan calls for **394 images**. The city portion has 192 landmark approaches, 112 district views, three Santa Chiara trace details and two views of the north Piazza frontage in 1500 and c. 1729. The 85 early views include area overviews and boundaries, the 421 water scenarios, and matched Altinum, Torcello and ducal basin comparisons, including the four c. 840 San Marco readings and both c. 1200 Grand Canal arcade readings. The c. 700 and c. 840 editions each add views of Altinum, Ammiana and the port quarter at Torcello. Record the completed capture count and manifest version from the actual dossier run. [Capture plan and generator](../scripts/review-cameras.mjs) · [Camera tests](../test/early-review-cameras.test.js)
 
@@ -56,7 +105,7 @@ Chrome kept a baseline Rialto print tab usable after publication. The candidate 
 
 ### Release gates still open
 
-- **Historical verification.** Each area–edition passes one review, after its last re-bake, by a reviewer who did not build it, plus an archaeology review for 421 to c. 840. The register records the reviewer, date and decision. On 29 November 2026, 74 of 86 have passed. [Release status](release-status.md) tracks the 12 open rows, the held-out cadastral residuals and the height checks. Historical, archaeological and native Italian opinions are optional, and any that arrive are filed beside the reviews ([row 21](human-actions.md#actions)). [Early coverage](../scripts/early-coverage.mjs) · [Cadastral results](../research/notes/city/cadastre.md) · [Survey evidence](../research/notes/city/city-survey-evidence.md) · [Italian editorial check](italian-editorial-check.md) · [City review records](../research/data/city-reviews.json)
+- **Historical verification.** Each area–edition passes one review, after its last re-bake, by a reviewer who did not build it, plus an archaeology review for 421 to c. 840. The register records the reviewer, date and decision. All 86 had passed by 9 December 2026. [Release status](release-status.md) tracks the re-checks of features changed since, the held-out cadastral residuals and the height checks. Historical, archaeological and native Italian opinions are optional, and any that arrive are filed beside the reviews ([row 21](human-actions.md#actions)). [Early coverage](../scripts/early-coverage.mjs) · [Cadastral results](../research/notes/city/cadastre.md) · [Survey evidence](../research/notes/city/city-survey-evidence.md) · [Italian editorial check](italian-editorial-check.md) · [City review records](../research/data/city-reviews.json)
 - **Device acceptance.** Run the two saved orbits on a physical midrange phone with total process or GPU memory profiling. Record frame times, bytes and memory, verify the 30 fps target and establish cold-load and date-switch budgets on that device. [Release criteria](citywide-3d-delivery-plan.md#citywide-release-checks)
 - **Rights.** Obtain and file written clearance for each proposed use of Austrian cadastral reproductions, control points and derived geometry as applicable. Confirm aerial and early manuscript reuse terms before distributing restricted material. [Rights of the distributed files](rights.md) lists each file group in the build, with its source, terms and credit, and the points the owner still has to check. [Archive procedure](#archival-material-and-independent-review) · [Aerial rights](../research/notes/city/city-survey-evidence.md) · [Medieval source terms](../research/notes/early/early-1200-1346.md)
 - **Human-only actions.** Archive requests, permissions, purchases, the phone run and public deployment are listed with their status and ready-to-send drafts. [Human-only actions](human-actions.md)

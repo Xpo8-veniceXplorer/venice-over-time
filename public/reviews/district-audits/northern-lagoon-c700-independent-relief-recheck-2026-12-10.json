@@ -1,0 +1,99 @@
+{
+  "area": "northern-lagoon",
+  "edition": "c700",
+  "key": "northern-lagoon/c700",
+  "stage": "independent",
+  "status": "passed",
+  "reviewer": "Independent relief re-check · early rows (Claude Opus 5.5)",
+  "date": "2026-12-10",
+  "record": "/reviews/district-audits/northern-lagoon-c700-independent-relief-recheck-2026-12-10.json",
+  "note": {
+    "en": "At low, working and high water the relief stands the Altinum spoliation marker at 53.0, 49.0 and 45.0 m, the Ammiana cemetery at 18.4, 14.4 and 10.4 m and the first Torcello cathedral at 18.8, 14.8 and 10.8 m (×20), so the six site markers stay on modelled land as the archaeology record states, and all 90 cell and level classes it cites match the relief. The edition draws no building volumes or shadows, so nothing can float or sink. Blending lifts at most 0.24% of the row’s 41–86 km² of water and flats by more than 1 m, up to 3.4 m.",
+    "it": "Con acqua bassa, di riferimento e alta il rilievo porta il segno della spoliazione di Altino a 53,0, 49,0 e 45,0 m, il cimitero di Ammiana a 18,4, 14,4 e 10,4 m e la prima cattedrale di Torcello a 18,8, 14,8 e 10,8 m (×20), per cui i sei segni dei siti restano su terreno emerso come indica la scheda archeologica, e tutte le 90 classi per unità e livello che essa cita corrispondono al rilievo. L’edizione non disegna volumi né ombre, quindi nulla può restare sospeso o affondare. La fusione tra i campioni di quota solleva di oltre 1 m al massimo lo 0,24% dei 41–86 km² di acqua e velme della sezione, fino a 3,4 m."
+  },
+  "method": {
+    "en": "Independent relief re-check by Claude Opus 5.5 (claude-opus-5-5), which did not build the relief, in its own worktree at 898ed0bf, the merge of PR #376. It read src/early-relief.js, the PR’s changes to the copy, reader, reconstruction, map, shadow and landmark code, the MapLibre 5.24.1 extrusion and terrain code the relief relies on, and this row’s archaeology record. It ran the relief unit tests, an independent scanline audit of every height pixel in the model frame at zooms 12 and 14, measurements of each site, landmark, volume and shadow against the drawn ground, and Playwright captures in Chrome of the saved early review cameras at low, working and high water on a production build served by vite preview, with edition, water, view and language swaps.",
+    "it": "Riverifica indipendente del rilievo di Claude Opus 5.5 (claude-opus-5-5), che non ha costruito il rilievo, in una propria copia di lavoro a 898ed0bf, l’unione della PR #376. Ha letto src/early-relief.js, le modifiche della PR a testi, lettore, ricostruzione, mappa, ombre e monumenti, il codice di estrusione e di terreno di MapLibre 5.24.1 su cui il rilievo si basa e la scheda archeologica di questa sezione. Ha eseguito i test unitari del rilievo, una verifica indipendente per righe di scansione di ogni pixel di quota nel riquadro del modello agli zoom 12 e 14, misure di ogni sito, monumento, volume e ombra rispetto al terreno disegnato e catture Playwright in Chrome delle inquadrature di revisione salvate con acqua bassa, di riferimento e alta su una build di produzione servita da vite preview, con cambi di edizione, livello dell’acqua, vista e lingua."
+  },
+  "scope": "Relief-only re-check of PR #376, which stands the editions before 900 on exaggerated relief in the 3D view, at the low, working and high water levels. Everything else in the row passed earlier and is out of scope.",
+  "reviewedHead": "898ed0bfc29d1c410e89d6c24393d7506939c3a5",
+  "previousReview": {
+    "record": "/reviews/district-audits/northern-lagoon-c700-independent-recheck.json",
+    "status": "passed"
+  },
+  "archaeologyRecord": "/reviews/district-audits/northern-lagoon-c700-archaeology-navigation-recheck.json",
+  "verdict": "APPROVE",
+  "findings": [],
+  "nits": [
+    "Note wording: “The whole lagoon spans less than 3 m of height” holds for the drawn land and marsh, which rise at most 2.67 m above the water (53.4 m at ×20 in c840 at low water), but the model’s cell surfaces span −3.95 to +1.68 m ZMPS. “The land and marsh rise less than 3 m above the water” would be exact. The Italian sentence carries the same wording.",
+    "Pins are re-placed only when the camera moves or the window resizes, so after the height tiles arrive they can sit off the relief until the next move: up to 1 px in this row’s captures.",
+    "Creeks narrower than a height sample (3.4 m at zoom 14) and the sub-sample edge of every bank are drawn up to a few metres above the water by MapLibre’s blending; this is a resolution limit, small at the zooms where each tile zoom is used.",
+    "Diagonal banks show fine shading striations from the pixel-stepped cell edges; cosmetic."
+  ],
+  "checks": [
+    {
+      "id": "anchoring",
+      "question": "Does any site, landmark, marker or shadow float above the relief or sink into it?",
+      "result": "passed",
+      "detail": "All six site records are ground markers draped on the relief (Altinum spoliation 53.0/49.0/45.0 m; Torcello port bank, canal housing, first cathedral and baptistery on the Torcello land cells; Ammiana cemetery 18.4/14.4/10.4 m). The c700 scene has no period-scene layer, so no volumes, landmarks or shadows. Pins were within 1 px of a fresh projection after the height tiles arrived."
+    },
+    {
+      "id": "water-and-classes",
+      "question": "Does any water or tidal flat rise up a bank, or does land read as water or water as land against the terrain classes?",
+      "result": "passed",
+      "detail": "Across the model frame at zoom 14 every pixel whose sample lies in a channel or flat cell is drawn at 0 and every land and marsh pixel above 0, at all three levels; 23/21/14 of the edition’s 38 cells stand above the water at low/working/high, up to 53/49/45 m. Between samples MapLibre blends heights, so water and flats beside a bank or in a creek narrower than a sample lie partly above the water: in this row 0.24% / 3.4 m, 0.13% / 3.3 m, 0.06% / 2 m of water and flats (40.803/72.074/86.177 km²) is drawn more than 1 m up at zoom 14 (share / highest, low/working/high). On the zoom 9 tiles used by overview cameras this reaches 7.84% and 38.8 m, about one screen pixel at those zooms. Land never reads as water. Row areas are approximated by boxes: northern lagoon north of 45.47°N, Rivoalto 12.30–12.37°E by 45.42–45.45°N, the rest Lido and mainland edge."
+    },
+    {
+      "id": "frame-seams-spikes-holes",
+      "question": "Does the relief stay inside the model frame, without seams, spikes or holes?",
+      "result": "passed",
+      "detail": "At zoom 14 the 208 height tiles over the frame hold 49,816,151 pixels inside it at each level. An independent even-odd scanline found no gap or overlap between cells, no raised-cell pixel at 0, no pixel above its cell’s height and no non-zero pixel within one pixel of the frame or beyond it; the zoom 12 audit agrees. Steps across tile edges stay within 1.0045 times the bank rise per pixel, the change in pixel size with latitude. Views at the west, north, south and north-west frame edges show the ground meeting the frame without a wall or gap."
+    },
+    {
+      "id": "exaggeration-text",
+      "question": "Is the exaggeration stated in both languages, and does the Italian say what the English says?",
+      "result": "passed",
+      "detail": "The 3D tag reads “relief ×20” and “rilievo ×20” in the browser, only in the plain 3D view of the four editions. The edition notes carry the Relief / Rilievo paragraph in both languages for these four editions only (unit test). The Italian matches the English sentence by sentence, with barene for marsh and velme for flats. See the wording nit."
+    },
+    {
+      "id": "height-grade",
+      "question": "Are the relief heights graded D?",
+      "result": "passed",
+      "detail": "All 38 terrain cells of c700 carry height grade D, and the note says the heights stay grade D. D is allowed for height before 900."
+    },
+    {
+      "id": "archaeology",
+      "question": "Does anything in the relief contradict the row’s archaeology record?",
+      "result": "passed",
+      "detail": "30 cell classes cited by the archaeology record (90 cell and level pairs) agree with the relief. The Ammiana cemetery and the Torcello site markers stand on raised land at all three levels, as the record states."
+    },
+    {
+      "id": "no-leak",
+      "question": "Does the relief leak into c1200, c1346 or any city edition?",
+      "result": "passed",
+      "detail": "withRelief returns the plain style for c1200 and c1346 (unit test). In the browser, c1200, c1346, 1500, 1846 and Today in 3D, the flat view, the 1500 terrain reference and the height and position inspection views had no terrain, no early-relief source and no relief tag; c1200 and c1346 keep their painted banks."
+    },
+    {
+      "id": "style-swap",
+      "question": "Does the relief come off cleanly when the style is replaced?",
+      "result": "passed",
+      "detail": "geography.js takes the terrain off before setStyle. In-app swaps c840 → c700 → c1200 → c1346 → c540 → 421 → 1500 → c840, water working → high → low, 3D → flat → 3D, and two rapid triple swaps left terrain exactly on the relief editions, with the tile URL carrying the chosen level and no console error or warning. The style-swap and restore unit tests pass."
+    },
+    {
+      "id": "saved-cameras",
+      "question": "Do the saved early review cameras load with the relief at each level?",
+      "result": "passed",
+      "detail": "6 saved cameras × 3 levels: all 18 captures had terrain on early-relief, the hillshade, no painted banks, the relief tag and no console error."
+    }
+  ],
+  "registryEntry": {
+    "status": "passed",
+    "reviewer": "Independent relief re-check · early rows (Claude Opus 5.5)",
+    "date": "2026-12-10",
+    "note": {
+      "en": "At low, working and high water the relief stands the Altinum spoliation marker at 53.0, 49.0 and 45.0 m, the Ammiana cemetery at 18.4, 14.4 and 10.4 m and the first Torcello cathedral at 18.8, 14.8 and 10.8 m (×20), so the six site markers stay on modelled land as the archaeology record states, and all 90 cell and level classes it cites match the relief. The edition draws no building volumes or shadows, so nothing can float or sink. Blending lifts at most 0.24% of the row’s 41–86 km² of water and flats by more than 1 m, up to 3.4 m.",
+      "it": "Con acqua bassa, di riferimento e alta il rilievo porta il segno della spoliazione di Altino a 53,0, 49,0 e 45,0 m, il cimitero di Ammiana a 18,4, 14,4 e 10,4 m e la prima cattedrale di Torcello a 18,8, 14,8 e 10,8 m (×20), per cui i sei segni dei siti restano su terreno emerso come indica la scheda archeologica, e tutte le 90 classi per unità e livello che essa cita corrispondono al rilievo. L’edizione non disegna volumi né ombre, quindi nulla può restare sospeso o affondare. La fusione tra i campioni di quota solleva di oltre 1 m al massimo lo 0,24% dei 41–86 km² di acqua e velme della sezione, fino a 3,4 m."
+    },
+    "record": "/reviews/district-audits/northern-lagoon-c700-independent-relief-recheck-2026-12-10.json"
+  }
+}

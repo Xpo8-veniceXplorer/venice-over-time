@@ -638,7 +638,10 @@ test('the Redentore locator belongs to the 1500 reconstruction', () => {
   assert.deepEqual(feature.geometry, { type: 'Point', coordinates: [12.332519, 45.425252] })
   assert.deepEqual(feature.properties, { id: 'redentore-pre-church-site', kind: 'site-locator', first: 0, last: 0 })
   const id = 'osm-19269850-a0fa32e2eb24a983'
-  for (const [lon, lat, early, later] of [[12.3325189, 45.4252525, false, false], [12.3323284, 45.4246265, false, true],
+  // The friary behind the apse now gives way to the model's plan from c. 1729, and its side beside the church stands
+  // from c. 1729, where the 1500 circle still clears the site (landmark-cutouts.json).
+  for (const [lon, lat, early, later] of [[12.3325189, 45.4252525, false, false], [12.3323284, 45.4246265, false, false],
+    [12.3326981, 45.424979, false, true],
     [12.3327704, 45.425132, true, true], [12.3331575, 45.4247545, true, true]]) {
     const zoom = 16
     const point = maplibregl.MercatorCoordinate.fromLngLat([lon, lat])

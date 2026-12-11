@@ -1,0 +1,183 @@
+{
+  "area": "santa-croce",
+  "edition": "today",
+  "key": "santa-croce/today",
+  "stage": "independent",
+  "status": "passed",
+  "reviewer": "Independent I9–I10 recheck · Santa Croce",
+  "date": "2026-12-10",
+  "note": {
+    "en": "I10 restored the two outlines the 22 m circle cut into arcs, osm-19269730-0dea2483dbda9d5b to 1,811 m² and -915d4d7ee4f7cd3d to 517 m², at their unchanged CTRN heights of 13.06 m and 15.45 m. No wall reaches more than 0.06 m into the model plan or overlaps another, and from the saved San Stae cameras both end straight at the church.",
+    "it": "L’I10 ha ripristinato le due sagome che il cerchio di 22 m tagliava ad arco, osm-19269730-0dea2483dbda9d5b a 1.811 m² e -915d4d7ee4f7cd3d a 517 m², alle altezze CTRN invariate di 13,06 m e 15,45 m. Nessun muro entra nella pianta del modello per più di 0,06 m né si sovrappone a un altro, e dalle camere salvate di San Stae entrambe finiscono dritte contro la chiesa."
+  },
+  "record": "/reviews/district-audits/santa-croce-today-independent-recheck-2026-12-10-i9-i10.json",
+  "reviewedHead": "edbff34204f9f228617fca777b42bed11936eb5d",
+  "rechecks": "/reviews/district-audits/santa-croce-today-independent-i9.json",
+  "method": {
+    "en": "Claude Opus 5.5 (claude-opus-5-5), an independent reviewer that built none of these changes, on commit edbff342 (the I10 bake, with the I9 bake in its history); the I10 base commit 23bb810d gave the before state. Read AGENTS.md, bake-i9-corrections.json and bake-i10-corrections.json (perRow, acceptedRowsTouched, entries, holds), the I9 and I10 sections of research/notes/city/period-city.md, the second pass of research/notes/city/event-sources-audit.md, events.json, tile-evidence.json, landmark-cutouts.json, bell-towers.json, the continuity route record and test/i10-rebake.test.js. Opened the cited sources: Corner’s Notizie storiche (1758) in the archive.org OCR text and page images, Stringa’s 1604 Sansovino in its page image, Levi’s I campanili di Venezia (1890) in its OCR text, and the cited Italian encyclopaedia revisions as wikitext. Decoded every z16 building tile, and the base commit’s tiles where walls changed, and compared the walls cell by cell (0.1–0.2 m, each cell read in its own tile). Drew the walls and tracks over the 1846, Ettling c. 1863, Wagner & Debes c. 1886 and Baedeker 1913 plan tiles. Built the site (npm run build), served it with vite preview and drove Google Chrome through Playwright (PLAYWRIGHT_CHROMIUM_CHANNEL=chrome, headless, 1280 × 800 window, 1280 × 576 map): opened the card of every changed feature that the edition draws by a map click at the centre of a vertical zoom 18 camera, in English and Italian with every section open, moving the click up to 28 px where it hit a chimney, and compared the record ID, the six grades and the note with the tile and with featureCard run on the tile’s properties; looked at the station, port, San Stae and bell-tower cameras of the continuity record and src/review-cameras.js. A click on a roof shows the same note without the closing “1808 parcel:” reference, which only the wall carries. Ran npm run lint, npm run typecheck and npm test. Screenshots and scratch files stayed in a temporary folder outside the checkout.",
+    "it": "Claude Opus 5.5 (claude-opus-5-5), revisore indipendente che non ha prodotto nessuna di queste modifiche, sul commit edbff342 (l’elaborazione I10, con l’elaborazione I9 nella sua storia); il commit di base dell’I10, 23bb810d, ha dato lo stato precedente. Letti AGENTS.md, bake-i9-corrections.json e bake-i10-corrections.json (perRow, acceptedRowsTouched, entries, holds), le sezioni I9 e I10 di research/notes/city/period-city.md, il secondo passaggio di research/notes/city/event-sources-audit.md, events.json, tile-evidence.json, landmark-cutouts.json, bell-towers.json, il registro del percorso di continuità e test/i10-rebake.test.js. Aperte le fonti citate: le Notizie storiche di Corner (1758) nel testo OCR e nelle immagini delle pagine di archive.org, il Sansovino dello Stringa del 1604 nell’immagine della pagina, I campanili di Venezia del Levi (1890) nel testo OCR e le revisioni citate dell’enciclopedia italiana come wikitesto. Decodificate tutte le tessere z16 degli edifici, e quelle del commit di base dove i muri sono cambiati, e confrontati i muri cella per cella (0,1–0,2 m, ogni cella letta nella propria tessera). Disegnati i muri e i binari sopra le tessere delle piante del 1846, di Ettling (1863 circa), di Wagner & Debes (1886 circa) e del Baedeker (1913). Costruito il sito (npm run build), servito con vite preview e guidato Google Chrome con Playwright (PLAYWRIGHT_CHROMIUM_CHANNEL=chrome, headless, finestra 1280 × 800, mappa 1280 × 576): aperta la scheda di ogni elemento cambiato che l’edizione disegna con un clic sulla mappa al centro di una camera verticale a zoom 18, in inglese e in italiano con tutte le sezioni aperte, spostando il clic fino a 28 px dove colpiva un comignolo, e confrontati l’identificativo del record, i sei gradi e la nota con la tessera e con featureCard eseguita sulle proprietà della tessera; osservate le camere della stazione, del porto, di San Stae e dei campanili del registro di continuità e di src/review-cameras.js. Un clic sul tetto mostra la stessa nota senza il riferimento finale “Particella del 1808:”, che porta solo il muro. Eseguiti npm run lint, npm run typecheck e npm test. Schermate e file di lavoro sono rimasti in una cartella temporanea fuori dal checkout."
+  },
+  "checked": {
+    "scope": {
+      "I9": {},
+      "I10": {
+        "geometry": 2
+      }
+    },
+    "features": [
+      {
+        "id": "osm-19269730-0dea2483dbda9d5b",
+        "changedBy": {
+          "I10": [
+            "geometry"
+          ]
+        },
+        "tile": {
+          "z16Tiles": [
+            "35012/23460"
+          ],
+          "height": 13.06,
+          "heightSource": "period-city-today",
+          "grades": "CBCCCC",
+          "evidence": "t1",
+          "events": []
+        },
+        "i10Change": [
+          {
+            "cause": "landmark-plans",
+            "before": "13.06 m period-city-today CBCCCC t1",
+            "after": "13.06 m period-city-today CBCCCC t1"
+          }
+        ],
+        "reader": {
+          "clicks": {
+            "en": {
+              "url": "/?view=3d&era=today&cam=12.3305029%2C45.4416215%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "today / osm-19269730-0dea2483dbda9d5b",
+              "cardTextSha256": "875b849477ebd98e0905400d5f610df7f0b6fc4479533dd521dc6b7544dca79d"
+            },
+            "it": {
+              "url": "/it/?view=3d&era=today&cam=12.3305029%2C45.4416215%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "today / osm-19269730-0dea2483dbda9d5b",
+              "cardTextSha256": "63dde35cf51d349e07fd42e416b107bf74cdf10963df1b4a25c80680dd7fdde1"
+            }
+          },
+          "cardGradesMatchTile": true,
+          "englishItalianAgree": true,
+          "datedRows": []
+        },
+        "geometry": {
+          "beforeM2": 1708.2,
+          "afterM2": 1810.9,
+          "insideModelPlanM2": 0.0,
+          "maxDepthInsidePlanM": 0.06,
+          "overlapWithOtherWallsM2": 0.0,
+          "check": "The wall ends on the model plan: no part reaches more than the stated depth into it (tile rounding), no wall overlaps another, and from the San Stae cameras the frontage ends straight where the circle left an arc."
+        },
+        "cameras": [
+          "/?view=3d&era=today&place=san-stae&cam=12.33064%2C45.44132%2C18%2C0%2C0",
+          "/?view=3d&era=today&place=san-stae&cam=12.33064%2C45.44132%2C17.50%2C55.0%2C230.0",
+          "/?view=3d&era=today&place=san-stae&cam=12.33064%2C45.44132%2C17.80%2C55.0%2C110.0",
+          "/?view=3d&era=today&cam=12.33035%2C45.44112%2C18%2C58%2C20",
+          "/?view=3d&era=today&cam=12.33035%2C45.44112%2C18%2C58%2C250"
+        ],
+        "evidence": "landmark-cutouts.json: the plan of the San Stae model this edition draws; test/i10-rebake.test.js finds every model vertex inside it.",
+        "grades": "Grades unchanged where the wall stood before; a restored wall takes its record’s grades and height (D height where the card calls it a placeholder).",
+        "citesRightSources": true,
+        "cardsShowTileGrades": true,
+        "englishItalianAgree": true,
+        "result": "passed"
+      },
+      {
+        "id": "osm-19269730-915d4d7ee4f7cd3d",
+        "changedBy": {
+          "I10": [
+            "geometry"
+          ]
+        },
+        "tile": {
+          "z16Tiles": [
+            "35012/23460"
+          ],
+          "height": 15.45,
+          "heightSource": "period-city-today",
+          "grades": "CBCCCC",
+          "evidence": "t1",
+          "events": []
+        },
+        "i10Change": [
+          {
+            "cause": "landmark-plans",
+            "before": "15.45 m period-city-today CBCCCC t1",
+            "after": "15.45 m period-city-today CBCCCC t1"
+          }
+        ],
+        "reader": {
+          "clicks": {
+            "en": {
+              "url": "/?view=3d&era=today&cam=12.330565%2C45.4410622%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "today / osm-19269730-915d4d7ee4f7cd3d",
+              "cardTextSha256": "632b6f34c2b573361188f3888357a266536896fec6553f6f518723afc675cff0"
+            },
+            "it": {
+              "url": "/it/?view=3d&era=today&cam=12.330565%2C45.4410622%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "today / osm-19269730-915d4d7ee4f7cd3d",
+              "cardTextSha256": "0924ed917638e3f58d21b6ce55d619611a3cdb388fb579e35dfbc5ba4101ef78"
+            }
+          },
+          "cardGradesMatchTile": true,
+          "englishItalianAgree": true,
+          "datedRows": []
+        },
+        "geometry": {
+          "beforeM2": 290.4,
+          "afterM2": 516.8,
+          "insideModelPlanM2": 0.96,
+          "maxDepthInsidePlanM": 0.06,
+          "overlapWithOtherWallsM2": 0.0,
+          "check": "The wall ends on the model plan: no part reaches more than the stated depth into it (tile rounding), no wall overlaps another, and from the San Stae cameras the frontage ends straight where the circle left an arc."
+        },
+        "cameras": [
+          "/?view=3d&era=today&place=san-stae&cam=12.33064%2C45.44132%2C18%2C0%2C0",
+          "/?view=3d&era=today&place=san-stae&cam=12.33064%2C45.44132%2C17.50%2C55.0%2C230.0",
+          "/?view=3d&era=today&place=san-stae&cam=12.33064%2C45.44132%2C17.80%2C55.0%2C110.0",
+          "/?view=3d&era=today&cam=12.33035%2C45.44112%2C18%2C58%2C20",
+          "/?view=3d&era=today&cam=12.33035%2C45.44112%2C18%2C58%2C250"
+        ],
+        "evidence": "landmark-cutouts.json: the plan of the San Stae model this edition draws; test/i10-rebake.test.js finds every model vertex inside it.",
+        "grades": "Grades unchanged where the wall stood before; a restored wall takes its record’s grades and height (D height where the card calls it a placeholder).",
+        "citesRightSources": true,
+        "cardsShowTileGrades": true,
+        "englishItalianAgree": true,
+        "result": "passed"
+      }
+    ],
+    "wordingSample": {
+      "sampled": 0,
+      "of": 0,
+      "cards": []
+    },
+    "failures": [],
+    "holdsCarried": []
+  }
+}

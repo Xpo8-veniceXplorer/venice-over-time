@@ -1,0 +1,480 @@
+{
+  "area": "san-polo",
+  "edition": "c1729",
+  "key": "san-polo/c1729",
+  "stage": "independent",
+  "status": "corrections-required",
+  "reviewer": "Independent I9–I10 recheck · San Polo",
+  "date": "2026-12-10",
+  "note": {
+    "en": "I9 moved the range cited by the 2 San Rocco cards to 1725–1732 and changed the wording of 12 cards. Corner (1758, p. 379) supports the 1725 start, but the cards cite only the encyclopaedia, which gives 1726, and the church’s note still says the restructuring of 1726–32 had begun. The 10 reworded cards sampled out of 12 read correctly in both languages.",
+    "it": "L’I9 ha spostato a 1725–1732 l’intervallo citato dalle 2 schede di San Rocco e cambiato il testo di 12 schede. Corner (1758, p. 379) sostiene l’inizio nel 1725, ma le schede citano solo l’enciclopedia, che dà il 1726, e la nota della chiesa dice ancora che la ristrutturazione del 1726–32 era iniziata. Le 10 schede riformulate campionate su 12 si leggono correttamente in entrambe le lingue."
+  },
+  "record": "/reviews/district-audits/san-polo-c1729-independent-recheck-2026-12-10-i9-i10.json",
+  "reviewedHead": "edbff34204f9f228617fca777b42bed11936eb5d",
+  "rechecks": "/reviews/district-audits/san-polo-c1729-independent-i9.json",
+  "method": {
+    "en": "Claude Opus 5.5 (claude-opus-5-5), an independent reviewer that built none of these changes, on commit edbff342 (the I10 bake, with the I9 bake in its history); the I10 base commit 23bb810d gave the before state. Read AGENTS.md, bake-i9-corrections.json and bake-i10-corrections.json (perRow, acceptedRowsTouched, entries, holds), the I9 and I10 sections of research/notes/city/period-city.md, the second pass of research/notes/city/event-sources-audit.md, events.json, tile-evidence.json, landmark-cutouts.json, bell-towers.json, the continuity route record and test/i10-rebake.test.js. Opened the cited sources: Corner’s Notizie storiche (1758) in the archive.org OCR text and page images, Stringa’s 1604 Sansovino in its page image, Levi’s I campanili di Venezia (1890) in its OCR text, and the cited Italian encyclopaedia revisions as wikitext. Decoded every z16 building tile, and the base commit’s tiles where walls changed, and compared the walls cell by cell (0.1–0.2 m, each cell read in its own tile). Drew the walls and tracks over the 1846, Ettling c. 1863, Wagner & Debes c. 1886 and Baedeker 1913 plan tiles. Built the site (npm run build), served it with vite preview and drove Google Chrome through Playwright (PLAYWRIGHT_CHROMIUM_CHANNEL=chrome, headless, 1280 × 800 window, 1280 × 576 map): opened the card of every changed feature that the edition draws by a map click at the centre of a vertical zoom 18 camera, in English and Italian with every section open, moving the click up to 28 px where it hit a chimney, and compared the record ID, the six grades and the note with the tile and with featureCard run on the tile’s properties; looked at the station, port, San Stae and bell-tower cameras of the continuity record and src/review-cameras.js. A click on a roof shows the same note without the closing “1808 parcel:” reference, which only the wall carries. Ran npm run lint, npm run typecheck and npm test. Screenshots and scratch files stayed in a temporary folder outside the checkout.",
+    "it": "Claude Opus 5.5 (claude-opus-5-5), revisore indipendente che non ha prodotto nessuna di queste modifiche, sul commit edbff342 (l’elaborazione I10, con l’elaborazione I9 nella sua storia); il commit di base dell’I10, 23bb810d, ha dato lo stato precedente. Letti AGENTS.md, bake-i9-corrections.json e bake-i10-corrections.json (perRow, acceptedRowsTouched, entries, holds), le sezioni I9 e I10 di research/notes/city/period-city.md, il secondo passaggio di research/notes/city/event-sources-audit.md, events.json, tile-evidence.json, landmark-cutouts.json, bell-towers.json, il registro del percorso di continuità e test/i10-rebake.test.js. Aperte le fonti citate: le Notizie storiche di Corner (1758) nel testo OCR e nelle immagini delle pagine di archive.org, il Sansovino dello Stringa del 1604 nell’immagine della pagina, I campanili di Venezia del Levi (1890) nel testo OCR e le revisioni citate dell’enciclopedia italiana come wikitesto. Decodificate tutte le tessere z16 degli edifici, e quelle del commit di base dove i muri sono cambiati, e confrontati i muri cella per cella (0,1–0,2 m, ogni cella letta nella propria tessera). Disegnati i muri e i binari sopra le tessere delle piante del 1846, di Ettling (1863 circa), di Wagner & Debes (1886 circa) e del Baedeker (1913). Costruito il sito (npm run build), servito con vite preview e guidato Google Chrome con Playwright (PLAYWRIGHT_CHROMIUM_CHANNEL=chrome, headless, finestra 1280 × 800, mappa 1280 × 576): aperta la scheda di ogni elemento cambiato che l’edizione disegna con un clic sulla mappa al centro di una camera verticale a zoom 18, in inglese e in italiano con tutte le sezioni aperte, spostando il clic fino a 28 px dove colpiva un comignolo, e confrontati l’identificativo del record, i sei gradi e la nota con la tessera e con featureCard eseguita sulle proprietà della tessera; osservate le camere della stazione, del porto, di San Stae e dei campanili del registro di continuità e di src/review-cameras.js. Un clic sul tetto mostra la stessa nota senza il riferimento finale “Particella del 1808:”, che porta solo il muro. Eseguiti npm run lint, npm run typecheck e npm test. Schermate e file di lavoro sono rimasti in una cartella temporanea fuori dal checkout."
+  },
+  "checked": {
+    "scope": {
+      "I9": {
+        "date": 2,
+        "text": 12
+      },
+      "I10": {}
+    },
+    "features": [
+      {
+        "id": "osm-1388437500-a4595043605d1312",
+        "changedBy": {
+          "I9": [
+            "date"
+          ]
+        },
+        "tile": {
+          "z16Tiles": [
+            "35011/23461",
+            "35011/23462"
+          ],
+          "height": 9,
+          "heightSource": "period-city-event",
+          "grades": "CCCCCC",
+          "evidence": "e22",
+          "events": [
+            "san-rocco-rebuilt"
+          ]
+        },
+        "reader": {
+          "clicks": {
+            "en": {
+              "url": "/?view=3d&era=c1729&cam=12.3253225%2C45.4369146%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "c1729 / osm-1388437500-a4595043605d1312",
+              "cardTextSha256": "71ea2a54fca21932af1e82cc1a0e74590557fe6bb6d6f7013cec4f0e89106061"
+            },
+            "it": {
+              "url": "/it/?view=3d&era=c1729&cam=12.3253225%2C45.4369146%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "c1729 / osm-1388437500-a4595043605d1312",
+              "cardTextSha256": "1b90340ab1984d8d83e221ad5497d9cd9d5a4688ace6ca2146955a7f465eba13"
+            }
+          },
+          "cardGradesMatchTile": true,
+          "englishItalianAgree": true,
+          "datedRows": [
+            "1725–1732, date grade C"
+          ]
+        },
+        "event": {
+          "id": "san-rocco-rebuilt",
+          "i9Change": "earliest 1726 → 1725",
+          "range": "1725–1732",
+          "dateGrade": "C"
+        },
+        "evidence": "Corner (1758), p. 379, in the page image (n448): the renewal “principiata poscia nell’anno 1725 e ridotta nel corso di qualche anno a perfezione”. The cited encyclopaedia revision (oldid 145878685, wikitext): “Tra 1726 e 1732 la chiesa venne ristrutturata radicalmente”.",
+        "grades": "C is honest: Corner gives 1725 and the encyclopaedia 1726, and the 1732 end rests on the encyclopaedia alone.",
+        "evidenceMatchesRange": true,
+        "citesRightSources": false,
+        "geometry": "Unchanged by I9 (byte-identical tiles); the wall draws only in the editions on its side of the event, as the event’s effect gives.",
+        "cardsShowTileGrades": true,
+        "englishItalianAgree": true,
+        "result": "failed",
+        "failure": {
+          "en": "The dated-change row gives the I9 range 1725–1732 but cites only the encyclopaedia (Wikipedia it, Chiesa di San Rocco), which gives 1726; Corner (1758) p. 379, the source of 1725, is neither named nor cited. The bake cites an event’s first secondary source (src/pipeline-evidence.js), and src/event-corroboration.js adds a second account only for events raised to B. The c. 1729 note still says Scalfarotto’s restructuring of 1726–32 had begun, against the dated row’s 1725–1732.",
+          "it": "La riga del cambiamento datato dà l’intervallo I9 1725–1732 ma cita solo l’enciclopedia (Wikipedia it, Chiesa di San Rocco), che dà il 1726; Corner (1758) p. 379, fonte del 1725, non è né nominato né citato. L’elaborazione cita la prima fonte secondaria dell’evento (src/pipeline-evidence.js), e src/event-corroboration.js aggiunge un secondo resoconto solo per gli eventi saliti al grado B. La nota del 1729 circa dice ancora che la ristrutturazione dello Scalfarotto del 1726–32 era iniziata, contro il 1725–1732 della riga datata."
+        }
+      },
+      {
+        "id": "roof-epfl1808-15937-block-577cb208c5b9024e",
+        "changedBy": {
+          "I9": [
+            "date"
+          ]
+        },
+        "tile": {
+          "z16Tiles": [
+            "35011/23461",
+            "35011/23462"
+          ],
+          "height": 9,
+          "heightSource": "period-city-blocks",
+          "grades": "CCCCCC",
+          "evidence": "e99",
+          "events": [
+            "san-rocco-rebuilt"
+          ]
+        },
+        "reader": {
+          "clicks": {
+            "en": {
+              "url": "/?view=3d&era=c1729&cam=12.3250331%2C45.4371289%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "c1729 / roof-epfl1808-15937-block-577cb208c5b9024e",
+              "cardTextSha256": "d6d3ef3901c29adf53f4b39dbff73af0fc6a7aa341f43cce06f4a1ea7b61b01b"
+            },
+            "it": {
+              "url": "/it/?view=3d&era=c1729&cam=12.3250331%2C45.4371289%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "c1729 / roof-epfl1808-15937-block-577cb208c5b9024e",
+              "cardTextSha256": "c7762abbf0dc09b44f9f5630801e4c8d758820d80462a1d4be8a593d07cc5b0b"
+            }
+          },
+          "cardGradesMatchTile": true,
+          "englishItalianAgree": true,
+          "datedRows": [
+            "1725–1732, date grade C"
+          ]
+        },
+        "event": {
+          "id": "san-rocco-rebuilt",
+          "i9Change": "earliest 1726 → 1725",
+          "range": "1725–1732",
+          "dateGrade": "C"
+        },
+        "evidence": "Corner (1758), p. 379, in the page image (n448): the renewal “principiata poscia nell’anno 1725 e ridotta nel corso di qualche anno a perfezione”. The cited encyclopaedia revision (oldid 145878685, wikitext): “Tra 1726 e 1732 la chiesa venne ristrutturata radicalmente”.",
+        "grades": "C is honest: Corner gives 1725 and the encyclopaedia 1726, and the 1732 end rests on the encyclopaedia alone.",
+        "evidenceMatchesRange": true,
+        "citesRightSources": false,
+        "geometry": "Unchanged by I9 (byte-identical tiles); the wall draws only in the editions on its side of the event, as the event’s effect gives.",
+        "cardsShowTileGrades": true,
+        "englishItalianAgree": true,
+        "result": "failed",
+        "failure": {
+          "en": "The dated-change row gives the I9 range 1725–1732 but cites only the encyclopaedia (Wikipedia it, Chiesa di San Rocco), which gives 1726; Corner (1758) p. 379, the source of 1725, is neither named nor cited. The bake cites an event’s first secondary source (src/pipeline-evidence.js), and src/event-corroboration.js adds a second account only for events raised to B. The c. 1729 note still says Scalfarotto’s restructuring of 1726–32 had begun, against the dated row’s 1725–1732.",
+          "it": "La riga del cambiamento datato dà l’intervallo I9 1725–1732 ma cita solo l’enciclopedia (Wikipedia it, Chiesa di San Rocco), che dà il 1726; Corner (1758) p. 379, fonte del 1725, non è né nominato né citato. L’elaborazione cita la prima fonte secondaria dell’evento (src/pipeline-evidence.js), e src/event-corroboration.js aggiunge un secondo resoconto solo per gli eventi saliti al grado B. La nota del 1729 circa dice ancora che la ristrutturazione dello Scalfarotto del 1726–32 era iniziata, contro il 1725–1732 della riga datata."
+        }
+      }
+    ],
+    "wordingSample": {
+      "sampled": 10,
+      "of": 12,
+      "cards": [
+        {
+          "id": "osm-18041640-ad1ed85fce4e8716",
+          "evidence": "b5",
+          "clicks": {
+            "en": {
+              "url": "/?view=3d&era=c1729&cam=12.3351327%2C45.4381746%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "c1729 / osm-18041640-ad1ed85fce4e8716",
+              "cardTextSha256": "eae062da7c4af7a510c2b5aac49cf5d44ea58446dfe53c53d757eb8ca0f4deac"
+            },
+            "it": {
+              "url": "/it/?view=3d&era=c1729&cam=12.3351327%2C45.4381746%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "c1729 / osm-18041640-ad1ed85fce4e8716",
+              "cardTextSha256": "1634d6f780f2b25e19536716a7d1898e0f2ecc4a5081e093f4555ec0f8af59ca"
+            }
+          },
+          "cardGradesMatchTile": true,
+          "readsCorrectly": true
+        },
+        {
+          "id": "osm-19269730-46761328914815a2",
+          "evidence": "f6",
+          "clicks": {
+            "en": {
+              "url": "/?view=3d&era=c1729&cam=12.3309706%2C45.4364177%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "c1729 / osm-19269730-46761328914815a2",
+              "cardTextSha256": "82502337c4379ffc1aa462a4c0f706fc4e453892ca452cb879fc15750eafd7e4"
+            },
+            "it": {
+              "url": "/it/?view=3d&era=c1729&cam=12.3309706%2C45.4364177%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "c1729 / osm-19269730-46761328914815a2",
+              "cardTextSha256": "ac28ae335b312fda93c25720d80ea31a77fc4cb3632985b91060f14070156629"
+            }
+          },
+          "cardGradesMatchTile": true,
+          "readsCorrectly": true
+        },
+        {
+          "id": "osm-19269990-7ad6075d130cf0ca",
+          "evidence": "b1",
+          "clicks": {
+            "en": {
+              "url": "/?view=3d&era=c1729&cam=12.3320503%2C45.439303%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "c1729 / osm-19269990-7ad6075d130cf0ca",
+              "cardTextSha256": "381a1b59203109d67ab9337864afcda05b7c5009f53eafa5192bef9c65529b7c"
+            },
+            "it": {
+              "url": "/it/?view=3d&era=c1729&cam=12.3320503%2C45.439303%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "c1729 / osm-19269990-7ad6075d130cf0ca",
+              "cardTextSha256": "01212c6907c12db71cbec4a11fffafb2b6c537536512a62c7dfa76029aa2f57e"
+            }
+          },
+          "cardGradesMatchTile": true,
+          "readsCorrectly": true
+        },
+        {
+          "id": "osm-19269990-d983e2e31e90b589",
+          "evidence": "b1",
+          "clicks": {
+            "en": {
+              "url": "/?view=3d&era=c1729&cam=12.3355229%2C45.4384691%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "c1729 / osm-19269990-d983e2e31e90b589",
+              "cardTextSha256": "de2ea555e71dcb6c303a4d0b92a388977c038d4970e530b75e642967cea65a23"
+            },
+            "it": {
+              "url": "/it/?view=3d&era=c1729&cam=12.3355229%2C45.4384691%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "c1729 / osm-19269990-d983e2e31e90b589",
+              "cardTextSha256": "3819d0fde50bbc14ce67f8369fde92f51fa426ea95c787e152fa5f82bdc24896"
+            }
+          },
+          "cardGradesMatchTile": true,
+          "readsCorrectly": true
+        },
+        {
+          "id": "osm-19270230-2f0e0b6f4ccef09f",
+          "evidence": "b1",
+          "clicks": {
+            "en": {
+              "url": "/?view=3d&era=c1729&cam=12.335552%2C45.438527%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                10,
+                0
+              ],
+              "recordId": "c1729 / osm-19270230-2f0e0b6f4ccef09f",
+              "cardTextSha256": "ab8ccb0aebc36ab0d36db65c2a0e2141fcba90cf8ecae472480dc91e019ffc47"
+            },
+            "it": {
+              "url": "/it/?view=3d&era=c1729&cam=12.335552%2C45.438527%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                10,
+                0
+              ],
+              "recordId": "c1729 / osm-19270230-2f0e0b6f4ccef09f",
+              "cardTextSha256": "356c24851b56e6af1dd58723685838ac3685703f9a07c60fc06c5d9be18cf032"
+            }
+          },
+          "cardGradesMatchTile": true,
+          "readsCorrectly": true
+        },
+        {
+          "id": "osm-20223010-43d4ed3fa41ff253",
+          "evidence": "b7",
+          "clicks": {
+            "en": {
+              "url": "/?view=3d&era=c1729&cam=12.3287143%2C45.4389453%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "c1729 / osm-20223010-43d4ed3fa41ff253",
+              "cardTextSha256": "9718881f1203d076d2ba72152f238a90ac3421f6fac1081d672cb7c35c956bf3"
+            },
+            "it": {
+              "url": "/it/?view=3d&era=c1729&cam=12.3287143%2C45.4389453%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "c1729 / osm-20223010-43d4ed3fa41ff253",
+              "cardTextSha256": "a9cb04e6267bdca3354e8c60ccf606c9acd3d3fd7c61babc4dcd92c1dd6324c5"
+            }
+          },
+          "cardGradesMatchTile": true,
+          "readsCorrectly": true
+        },
+        {
+          "id": "osm-20223010-54bfc881731a438c",
+          "evidence": "f14",
+          "clicks": {
+            "en": {
+              "url": "/?view=3d&era=c1729&cam=12.3354627%2C45.4381815%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "c1729 / osm-20223010-54bfc881731a438c",
+              "cardTextSha256": "aff7ac2036a85f0355242452ccbebda5da93ef69522b1b80bdbb87523ddc1067"
+            },
+            "it": {
+              "url": "/it/?view=3d&era=c1729&cam=12.3354627%2C45.4381815%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "c1729 / osm-20223010-54bfc881731a438c",
+              "cardTextSha256": "c268a3e89b32d1ffa48cb637c5543ff55ac61a0bb07c74d477f0c14b6eef9f25"
+            }
+          },
+          "cardGradesMatchTile": true,
+          "readsCorrectly": true
+        },
+        {
+          "id": "osm-20223010-b9c34f4a5d1594dc",
+          "evidence": "b1",
+          "clicks": {
+            "en": {
+              "url": "/?view=3d&era=c1729&cam=12.334071%2C45.4391141%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "c1729 / osm-20223010-b9c34f4a5d1594dc",
+              "cardTextSha256": "a3eb7ef86a02c7bfb7bf41cef5eba13751fd3382a3ce92f12aae8e2748e82b8d"
+            },
+            "it": {
+              "url": "/it/?view=3d&era=c1729&cam=12.334071%2C45.4391141%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "c1729 / osm-20223010-b9c34f4a5d1594dc",
+              "cardTextSha256": "56dce5cdcddf849eb070ce1b4ccbb7e0d72067f1533ea11247f92c44fc07be93"
+            }
+          },
+          "cardGradesMatchTile": true,
+          "readsCorrectly": true
+        },
+        {
+          "id": "osm-20717560-863167b90d968d29",
+          "evidence": "b1",
+          "clicks": {
+            "en": {
+              "url": "/?view=3d&era=c1729&cam=12.3354663%2C45.438587%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                10,
+                0
+              ],
+              "recordId": "c1729 / osm-20717560-863167b90d968d29",
+              "cardTextSha256": "e628fbd8a6c7d507183c708e4d6ec020d4b6035b296f39c0a27b7433220c6276"
+            },
+            "it": {
+              "url": "/it/?view=3d&era=c1729&cam=12.3354663%2C45.438587%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                10,
+                0
+              ],
+              "recordId": "c1729 / osm-20717560-863167b90d968d29",
+              "cardTextSha256": "ffc900b69cae2506dd47207addb938f333fab70d249ad70541e9bf36d36b5f55"
+            }
+          },
+          "cardGradesMatchTile": true,
+          "readsCorrectly": true
+        },
+        {
+          "id": "osm-66393180-ac9f027d075e5f18",
+          "evidence": "b7",
+          "clicks": {
+            "en": {
+              "url": "/?view=3d&era=c1729&cam=12.328289%2C45.4392543%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "c1729 / osm-66393180-ac9f027d075e5f18",
+              "cardTextSha256": "c0dabffdbfe92d2a28ba601f41f6645579825373cedb2701fbba12b7e12852be"
+            },
+            "it": {
+              "url": "/it/?view=3d&era=c1729&cam=12.328289%2C45.4392543%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "c1729 / osm-66393180-ac9f027d075e5f18",
+              "cardTextSha256": "331a09c1c73c2193f44a43f1ec07844736448f5358171ad8671a66d93ade46e1"
+            }
+          },
+          "cardGradesMatchTile": true,
+          "readsCorrectly": true
+        }
+      ]
+    },
+    "failures": [
+      {
+        "feature": "osm-1388437500-a4595043605d1312",
+        "edition": "c1729",
+        "camera": "/?view=3d&era=c1729&cam=12.3253225%2C45.4369146%2C18%2C0%2C0",
+        "cause": {
+          "en": "The dated-change row gives the I9 range 1725–1732 but cites only the encyclopaedia (Wikipedia it, Chiesa di San Rocco), which gives 1726; Corner (1758) p. 379, the source of 1725, is neither named nor cited. The bake cites an event’s first secondary source (src/pipeline-evidence.js), and src/event-corroboration.js adds a second account only for events raised to B. The c. 1729 note still says Scalfarotto’s restructuring of 1726–32 had begun, against the dated row’s 1725–1732.",
+          "it": "La riga del cambiamento datato dà l’intervallo I9 1725–1732 ma cita solo l’enciclopedia (Wikipedia it, Chiesa di San Rocco), che dà il 1726; Corner (1758) p. 379, fonte del 1725, non è né nominato né citato. L’elaborazione cita la prima fonte secondaria dell’evento (src/pipeline-evidence.js), e src/event-corroboration.js aggiunge un secondo resoconto solo per gli eventi saliti al grado B. La nota del 1729 circa dice ancora che la ristrutturazione dello Scalfarotto del 1726–32 era iniziata, contro il 1725–1732 della riga datata."
+        }
+      },
+      {
+        "feature": "roof-epfl1808-15937-block-577cb208c5b9024e",
+        "edition": "c1729",
+        "camera": "/?view=3d&era=c1729&cam=12.3250331%2C45.4371289%2C18%2C0%2C0",
+        "cause": {
+          "en": "The dated-change row gives the I9 range 1725–1732 but cites only the encyclopaedia (Wikipedia it, Chiesa di San Rocco), which gives 1726; Corner (1758) p. 379, the source of 1725, is neither named nor cited. The bake cites an event’s first secondary source (src/pipeline-evidence.js), and src/event-corroboration.js adds a second account only for events raised to B. The c. 1729 note still says Scalfarotto’s restructuring of 1726–32 had begun, against the dated row’s 1725–1732.",
+          "it": "La riga del cambiamento datato dà l’intervallo I9 1725–1732 ma cita solo l’enciclopedia (Wikipedia it, Chiesa di San Rocco), che dà il 1726; Corner (1758) p. 379, fonte del 1725, non è né nominato né citato. L’elaborazione cita la prima fonte secondaria dell’evento (src/pipeline-evidence.js), e src/event-corroboration.js aggiunge un secondo resoconto solo per gli eventi saliti al grado B. La nota del 1729 circa dice ancora che la ristrutturazione dello Scalfarotto del 1726–32 era iniziata, contro il 1725–1732 della riga datata."
+        }
+      }
+    ],
+    "holdsCarried": [
+      {
+        "name": "Tower volume 14856 before 1846",
+        "source": "bake-i10-corrections.json holds",
+        "reason": "San Giovanni Elemosinario’s tower overlaps osm-20223010-54bfc881731a438c by 3.93 m² in 1500 and c. 1729 (measured on the tiles), unchanged by I10 and held for the Rialto coppi faces; not a change of this row."
+      }
+    ]
+  }
+}

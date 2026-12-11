@@ -1,0 +1,82 @@
+{
+ "note": {
+  "en": "Heights that the city bake (scripts/city-geography.py, height_overrides) gives single walls in the editions where the building stands unchanged, read from dated photographs where the carried-back height failed against them (research/data/carried-back-height-checks.json, the rows with result fail). The wall keeps its own record: the height takes the photograph and the survey as its sources and the reading as its note, and grades B in the edition the photograph dates where the reading is sound, C where it is carried to another edition or the view is too distant to show one wall's height. editions gives the height grade in each edition.",
+  "it": "Altezze che l’elaborazione della città (scripts/city-geography.py, height_overrides) assegna a singoli muri nelle edizioni in cui l’edificio è invariato, lette su fotografie datate dove l’altezza riportata all’indietro non vi corrispondeva (research/data/carried-back-height-checks.json, le righe con esito fail). Il muro conserva la propria scheda: l’altezza prende come fonti la fotografia e il rilievo e come nota la lettura, con grado B nell’edizione che la fotografia data quando la lettura è solida e C quando è riportata a un’altra edizione o la veduta è troppo lontana per mostrare l’altezza di un solo muro. editions indica il grado dell’altezza in ciascuna edizione."
+ },
+ "sources": {
+  "hallwyl-panorama-salute-1883": {
+   "title": "Hallwylska museet, Fotografi över Venedig (Naya no. 294, “Venezia. Panorama”), LSH 107355, 1883",
+   "url": "https://commons.wikimedia.org/wiki/File:Fotografi_%C3%B6ver_Venedig_-_Hallwylska_museet_-_107355.tif"
+  },
+  "hallwyl-rialto-1880": {
+   "title": "Hallwylska museet, Fotografi av Canal Grande och Rialtobron i Venedig (“Venezia, Canal Grande. Ponte di Rialto.”), LSH 103014, 1880–1881",
+   "url": "https://commons.wikimedia.org/wiki/File:Fotografi_av_Canal_Grande_och_Rialtobron_i_Venedig_-_Hallwylska_museet_-_103014.tif"
+  },
+  "rijksmuseum-campanile-salute": {
+   "title": "Rijksmuseum, Panoramafoto van de Fondamente Salute en Giudecca in Venetië, genomen vanaf de Campanile (“Venezia – Panorama dal campanile di S. Marco verso la Salute”), RP-F-F01002-I, 1860–1881",
+   "url": "https://id.rijksmuseum.nl/200346245"
+  }
+ },
+ "walls": [
+  {
+   "id": "epfl1808-6505",
+   "building": "Palazzi Minotto and Barbarigo, between Ca’ Corner della Ca’ Granda and Santa Maria del Giglio",
+   "heightM": 17.2,
+   "editions": {"1846": "C", "c1863": "C", "c1886": "B", "1913": "C"},
+   "sources": ["hallwyl-panorama-salute-1883", "arpav-ctrn-edifici"],
+   "survey": ["2836139", "2834316"],
+   "note": {
+    "en": "The eaves are drawn at 17.2 m, in place of the parcel pipeline’s estimate. Naya’s panorama from the Salute, dated 1883 (Hallwylska museet, LSH 107355), shows the two fronts east of Ca’ Corner della Ca’ Granda: a narrow house of four levels and a dormer, and a broader one of five levels with balconies, Gothic windows and a water door. The present CTRN records inside the parcel put their eaves 14.38 m (2834316) and 17.16 m (2836139) above the foot, matching the two fronts, so the whole parcel takes the 17.2 m of the main front and the narrow house is drawn about 3 m too high. Graded B in c. 1886, the edition of the photograph, and C in the other editions, to which it is carried for the unchanged Gothic fronts.",
+    "it": "La gronda è disegnata a 17,2 m, in luogo della stima della pipeline particellare. Il panorama di Naya dalla Salute, datato 1883 (Hallwylska museet, LSH 107355), mostra i due fronti a est di Ca’ Corner della Ca’ Granda: una casa stretta di quattro livelli e un abbaino e una più larga di cinque livelli con poggioli, finestre gotiche e porta d’acqua. I record CTRN attuali nella particella pongono la gronda a 14,38 m (2834316) e a 17,16 m (2836139) sopra il piede, come i due fronti: l’intera particella prende quindi i 17,2 m del fronte principale e la casa stretta è disegnata circa 3 m più alta. Grado B nel 1886 circa, l’edizione della fotografia, e C nelle altre edizioni, a cui è riportata per i fronti gotici rimasti invariati."
+   }
+  },
+  {
+   "id": "epfl1808-4374",
+   "building": "Palazzo Bembo, Riva del Carbon, beside Palazzo Dolfin Manin",
+   "heightM": 18.9,
+   "editions": {"1846": "C", "c1863": "C", "c1886": "B", "1913": "C"},
+   "sources": ["hallwyl-rialto-1880", "arpav-ctrn-edifici"],
+   "survey": ["2847603"],
+   "note": {
+    "en": "The eaves are drawn at 18.9 m, in place of the parcel pipeline’s estimate. A photograph of the Grand Canal and the Rialto bridge taken from downstream in 1880–81 (Hallwylska museet, LSH 103014) shows the Gothic front between the Dolfin Manin portico and the Riva del Carbon reaching the main cornice of Sansovino’s palace next door; the mooring posts hide its lower floors, so its storeys are not counted. The present CTRN record 2847603, which covers most of the parcel, puts the eaves 18.89 m above the foot. Graded B in c. 1886, the edition of the photograph, and C in the other editions, to which it is carried for the unchanged Gothic front.",
+    "it": "La gronda è disegnata a 18,9 m, in luogo della stima della pipeline particellare. Una fotografia del Canal Grande e del ponte di Rialto presa da valle nel 1880–81 (Hallwylska museet, LSH 103014) mostra il fronte gotico tra il portico di palazzo Dolfin Manin e la riva del Carbon arrivare al cornicione principale del palazzo del Sansovino accanto; le paline nascondono i piani bassi, perciò i piani non sono contati. Il record CTRN attuale 2847603, che copre gran parte della particella, pone la gronda a 18,89 m sopra il piede. Grado B nel 1886 circa, l’edizione della fotografia, e C nelle altre edizioni, a cui è riportata per il fronte gotico rimasto invariato."
+   }
+  },
+  {
+   "id": "epfl1808-6639",
+   "building": "Palazzo Dolfin Manin, Riva del Carbon, beside Palazzo Bembo",
+   "heightM": 18.09,
+   "editions": {"1846": "C", "c1863": "C", "c1886": "B", "1913": "C"},
+   "sources": ["hallwyl-rialto-1880", "arpav-ctrn-edifici"],
+   "survey": ["2846311", "2844665"],
+   "note": {
+    "en": "The eaves are drawn at 18.09 m, in place of the parcel pipeline’s estimate. The photograph of the Grand Canal and the Rialto bridge taken from downstream in 1880–81 (Hallwylska museet, LSH 103014), which shows Palazzo Bembo next door reaching this palace’s main cornice, shows Sansovino’s canal front with its portico and its cornice level with Bembo’s. The present CTRN record 2846311, which spans the canal front (epfl1808-6640) and the front of this parcel, puts its eaves 18.09 m above the foot, and record 2844665, behind it over about half the parcel, 19.03 m. Graded B in c. 1886, the edition of the photograph, and C in the other editions, to which it is carried for the unchanged canal front.",
+    "it": "La gronda è disegnata a 18,09 m, in luogo della stima della pipeline particellare. La fotografia del Canal Grande e del ponte di Rialto presa da valle nel 1880–81 (Hallwylska museet, LSH 103014), in cui palazzo Bembo accanto arriva al cornicione principale di questo palazzo, mostra il fronte sul canale del Sansovino con il portico e il cornicione allo stesso livello di quello di Bembo. Il record CTRN attuale 2846311, che si estende sul fronte verso il canale (epfl1808-6640) e sul fronte di questa particella, pone la gronda a 18,09 m sopra il piede, e il record 2844665, dietro di esso su circa metà della particella, a 19,03 m. Grado B nel 1886 circa, l’edizione della fotografia, e C nelle altre edizioni, a cui è riportata per il fronte sul canale rimasto invariato."
+   }
+  },
+  {
+   "id": "epfl1808-6640",
+   "building": "The canal front of Palazzo Dolfin Manin over its portico, Riva del Carbon",
+   "heightM": 18.09,
+   "editions": {"1846": "C", "c1863": "C", "c1886": "B", "1913": "C"},
+   "sources": ["hallwyl-rialto-1880", "arpav-ctrn-edifici"],
+   "survey": ["2846311", "2846312"],
+   "note": {
+    "en": "The eaves are drawn at 18.09 m, in place of the parcel pipeline’s estimate, over the 3.1 m opening of the portico. This strip is the canal front of Palazzo Dolfin Manin, whose palace parcel (epfl1808-6639) stands behind it. The photograph of the Grand Canal and the Rialto bridge taken from downstream in 1880–81 (Hallwylska museet, LSH 103014) shows Sansovino’s front rising in one plane from the portico to the main cornice, level with Palazzo Bembo’s. The present CTRN records over the strip share the palace’s eaves: 2846311, over 59% of it, puts them 18.09 m above the foot, and 2846312, over 38%, is the volume above the portico, whose underside lies about 5.5 m above the foot of 2846311. The opening keeps the parcel pipeline’s 3.1 m, so the portico is drawn lower than the survey shows. Graded B in c. 1886, the edition of the photograph, and C in the other editions, to which it is carried for the unchanged canal front.",
+    "it": "La gronda è disegnata a 18,09 m, in luogo della stima della pipeline particellare, sopra l’apertura di 3,1 m del portico. Questa striscia è il fronte sul canale di palazzo Dolfin Manin, la cui particella del palazzo (epfl1808-6639) sta alle sue spalle. La fotografia del Canal Grande e del ponte di Rialto presa da valle nel 1880–81 (Hallwylska museet, LSH 103014) mostra il fronte del Sansovino salire in un solo piano dal portico al cornicione principale, allo stesso livello di quello di palazzo Bembo. I record CTRN attuali sulla striscia hanno la stessa gronda del palazzo: il 2846311, sul 59% di essa, la pone a 18,09 m sopra il piede, e il 2846312, sul 38%, è il volume sopra il portico, la cui base sta circa 5,5 m sopra il piede del 2846311. L’apertura mantiene i 3,1 m della pipeline particellare, perciò il portico è disegnato più basso di quanto mostri il rilievo. Grado B nel 1886 circa, l’edizione della fotografia, e C nelle altre edizioni, a cui è riportata per il fronte sul canale rimasto invariato."
+   }
+  },
+  {
+   "id": "osm-23828290-e5d7a6c83c9af12d",
+   "building": "The row of houses on the Giudecca fondamenta west of the Redentore",
+   "heightM": 8.4,
+   "editions": {"1846": "C", "c1863": "C", "c1886": "C", "1913": "C"},
+   "sources": ["rijksmuseum-campanile-salute", "arpav-ctrn-edifici"],
+   "survey": [],
+   "note": {
+    "en": "The eaves are drawn at 8.4 m, in place of the storey rule. A panorama from the San Marco campanile towards the Salute, dated 1860–1881 (Rijksmuseum, RP-F-F01002-I), shows the fondamenta west of the Redentore lined with houses of two and three storeys; none rises to the four storeys of the rule. The view is about a kilometre away, so the houses of this long outline are counted together. The 12 present CTRN records whose centre lies inside the drawn outline have a median eaves of 8.42 m above the foot (3.29–14.15 m); the 14 that touch it give the same median, and the 10 lying at least four-fifths inside it 8.78 m. The wall stands at 8.4 m, within half a metre of each count and within the two and three storeys of the photograph. Graded C, because so distant a view shows no height for one wall, in c. 1863 and in 1846, c. 1886 and 1913, to which it is carried for a row that the present survey still measures low.",
+    "it": "La gronda è disegnata a 8,4 m, in luogo della regola dei piani. Un panorama dal campanile di San Marco verso la Salute, datato 1860–1881 (Rijksmuseum, RP-F-F01002-I), mostra la fondamenta a ovest del Redentore fiancheggiata da case di due e tre piani; nessuna arriva ai quattro piani della regola. La veduta è a circa un chilometro, perciò le case di questa lunga sagoma sono contate insieme. I 12 record CTRN attuali con il centro dentro la sagoma disegnata hanno una gronda mediana di 8,42 m sopra il piede (3,29–14,15 m); i 14 che la toccano danno la stessa mediana, e i 10 che vi cadono almeno per quattro quinti 8,78 m. Il muro sta a 8,4 m, entro mezzo metro da ciascun conteggio ed entro i due e tre piani della fotografia. Grado C, perché una veduta così lontana non mostra l’altezza di un solo muro, nel 1863 circa e nel 1846, nel 1886 circa e nel 1913, a cui è riportata per una fila che il rilievo attuale misura ancora bassa."
+   }
+  }
+ ]
+}

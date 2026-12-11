@@ -4,7 +4,7 @@ import maplibregl from 'maplibre-gl'
 import { BackSide, Color, FrontSide, Mesh, Scene, Vector3 } from 'three'
 import {
   attachBridgeDecks, attachGroundShadows, attachQuayWalls, bridgeDeck, bridgeRise, bridgeTread, planarShadow, prismShadow, quayBands,
-  quayDepth, quayShadow, quayWall, shadowFade,
+  quayDepth, quayShadow, quayWall, shadowFade, shadowOnGround,
 } from '../src/ground-relief.js'
 import { keyLight, shadowStep } from '../src/key-light.js'
 
@@ -39,6 +39,22 @@ test('a prism shadow covers the ground on the far side of the footprint from the
   assert.ok(!covered(positions, [10 + dx + 1, 10 + dy + 1]), 'beyond the shadow')
   // Every vertex lies just above the ground fills.
   for (let i = 2; i < positions.length; i += 3) assert.ok(positions[i] > 0 && positions[i] < 0.1)
+})
+
+test('a shadow on the relief keeps only the ground at its prism\'s level', () => {
+  // A 10 m square terrace at 8 m above water lying at 0 beyond x = 6.
+  const positions = []
+  prismShadow([[[0, 0], [10, 0], [10, 10], [0, 10], [0, 0]]], 12, positions)
+  const ground = ([x]) => (x < 6 ? 8 : 0)
+  const kept = shadowOnGround(positions, ground, 8)
+  assert.ok(kept.length > 0 && kept.length % 9 === 0)
+  for (let i = 0; i < kept.length; i += 3) {
+    assert.ok(kept[i] < 6, `kept a point at x = ${kept[i]}`)
+    assert.equal(kept[i + 2], positions[2], 'the pieces stay flat')
+  }
+  // Every piece is at most a metre across, and the ground at the level is all kept.
+  for (const point of [[4, 11], [4.5, 12], [4.9, 13]]) assert.ok(covered(kept, point), String(point))
+  assert.ok(!covered(kept, [8, 12]))
 })
 
 test('a courtyard is shaded by its own walls', () => {

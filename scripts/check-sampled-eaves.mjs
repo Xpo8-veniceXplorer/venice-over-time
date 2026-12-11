@@ -44,7 +44,8 @@ export function checkSampledEaves(collection = resolve(root, 'public'), sourceRo
       if (!id) continue
       const wall = wallsAt(lng,lat).find(p => p.building_id === id && p.first <= edition && edition <= p.last)
       if (!wall) throw new Error('Sample wall missing in its edition at its saved anchor: ' + id)
-      const row = {area:packet.area, edition:packet.eraId, id, ...(id !== sampled && {sampled}), heightM:wall.height}
+      const row = {area:packet.area, edition:packet.eraId, id, ...(id !== sampled && {sampled}), heightM:wall.height,
+        method:wall.height_method ?? wall.height_source, grade:wall.height_grade}
       // CTRN survey volumes, and stock walls whose pipeline height is a CTRN eaves record (height_source_id).
       if (wall.height_source === 'arpav-ctrn-edifici' || wall.height_method === 'arpav-ctrn-edifici') {
         const record = survey.get(String(wall.height_source_id))
