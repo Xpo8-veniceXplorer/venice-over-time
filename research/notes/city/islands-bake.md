@@ -45,6 +45,7 @@ Each area has one file, `research/data/islands/<area>.json`, which only its area
       "keep": ["island-ctrn-…"],
       "remove": ["island-ctrn-…"],
       "height": { "rule": "storey-rule", "storeyCap": 3 },
+      "heights": { "island-ctrn-…": 20 },
       "surfaces": [{ "id": "sacca-san-mattia-1846", "kind": "water", "geometry": {} }],
       "landmarks": { "murano-donato": "present" },
       "grades": { "position": "C", "footprint": "C", "height": "C", "roof": "C", "appearance": "D", "date": "B" },
@@ -58,6 +59,7 @@ Each area has one file, `research/data/islands/<area>.json`, which only its area
 - `editions` takes the editions from 1500 to 1997 by their ids. An edition left out draws no island building. Today always draws the island stock.
 - `builtExtent` holds the polygons, in longitude and latitude, where the edition's ordinary buildings stand. An island outline stands if its representative point lies inside, or if `keep` lists its ID, unless `remove` lists it. The IDs are those of the stock file: `island-ctrn-<classid>` or `island-osm-<way|relation>-<id>`.
 - `height.rule` is `storey-rule`, two storeys below 50 m², three below 180 m² and four above at 3.1 m, capped at `storeyCap` storeys if given; or `today`, which keeps the Today height. The default is the storey rule.
+- `heights`, optional, gives a building its own height in metres by ID, where a dated source gives one, such as a hotel's storeys; the entry's note gives the reasoning.
 - `surfaces` gives the edition's dated land and water: shorelines, reclamations, filled or dug channels and islands that did not yet exist. Each takes a `kind` of `water`, `land`, `reclaimed` or `garden` and joins the [surface revisions](../../../public/city/revisions.geojson) for that edition, from which the style and the shore tiles draw it. Water also clears the island walls beneath it. The bake starts from modern water, so an island made later, such as Sacca Sessola, stands in every edition until an entry draws water over it.
 - `landmarks` records the state of the area's detailed sites by id. The bake writes them to the `islands` record of [bake overrides](../../data/period-city/bake-overrides.json) for the island landmark models to read.
 - Every entry gives `grades` for all six attributes, its `sources`, each with an id, a title and an https link, and an English and an Italian `note`. Every wall the entry places carries that note, those sources and those grades.

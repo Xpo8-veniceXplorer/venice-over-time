@@ -28,11 +28,10 @@ def entry(**changes):
 
 
 class DatedInput(unittest.TestCase):
-    def test_the_checked_in_inputs_are_valid_and_supply_no_edition_yet(self):
+    def test_the_checked_in_inputs_are_valid(self):
         inputs = islands.load_inputs()
         self.assertEqual(sorted(inputs), sorted(islands.AREAS))
         self.assertTrue(islands.restricted_sources())
-        self.assertTrue(all(not data['editions'] for data in inputs.values()))
 
     def test_without_input_an_outline_stands_only_in_today(self):
         self.assertEqual(islands.standing_slots({}, 'island-ctrn-a', Point(0, 0)), [SLOT['today']])
@@ -60,6 +59,7 @@ class DatedInput(unittest.TestCase):
     def test_validation_accepts_a_complete_entry_on_its_own_area(self):
         murano = mapping(box(12.350, 45.455, 12.355, 45.458))
         valid = dict(area='murano', editions={'1846': entry(builtExtent=murano, keep=['island-ctrn-a'], height={'rule': 'today'},
+                                                             heights={'island-ctrn-a': 20.0},
                                                              surfaces=[dict(id='sacca', kind='water', geometry=murano)],
                                                              landmarks={'murano-donato': 'present'})})
         self.assertIs(islands.validate(valid, 'murano', self.scope()), valid)
@@ -90,6 +90,8 @@ class DatedInput(unittest.TestCase):
             (dict(area='murano', editions={'1846': entry(builtExtent=dict(type='Point', coordinates=[12.35, 45.45]))}),
              'builtExtent must be'),
             (dict(area='murano', editions={'1846': entry(keep='island-ctrn-a')}), 'keep must be a list'),
+            (dict(area='murano', editions={'1846': entry(heights={'island-ctrn-a': '20 m'})}), 'heights must map'),
+            (dict(area='murano', editions={'1846': entry(heights={'island-ctrn-elsewhere': 20})}), 'heights names IDs outside'),
             (dict(area='murano', editions={'1846': entry(landmarks=['murano-donato'])}), 'landmarks must map'),
             (dict(area='murano', editions={'1846': entry(remove=['island-ctrn-elsewhere'])}), 'outside the murano stock'),
             (dict(area='murano', editions={'1846': entry(builtExtent=mapping(box(12.40, 45.48, 12.42, 45.49)))}),

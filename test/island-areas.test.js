@@ -63,7 +63,10 @@ test('the five island areas join the production areas with names, extents and 40
     // Island rows carry their own geometry notes, not the city's 1808 or Austrian pipelines.
     assert.doesNotMatch(row.geometry.en, /1808|Austrian|ARPAV/, `${row.areaId}/${row.eraId}`)
     assert.equal(Object.keys(row.grades).length, 6)
-    if (row.eraId !== 'today') assert.ok(Object.values(row.grades).every(grade => grade === 'D'), `${row.areaId}/${row.eraId}`)
+    // An edition the area's dated input supplies carries its entry's grades; any other before Today is a placeholder.
+    const entry = read(`research/data/islands/${row.areaId}.json`).editions[row.eraId]
+    if (entry) assert.deepEqual(row.grades, entry.grades, `${row.areaId}/${row.eraId}`)
+    else if (row.eraId !== 'today') assert.ok(Object.values(row.grades).every(grade => grade === 'D'), `${row.areaId}/${row.eraId}`)
   }
 })
 

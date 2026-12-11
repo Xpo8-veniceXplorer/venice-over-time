@@ -2,7 +2,8 @@
 // (research/notes/city/islands-bake.md). Today rests on the island stock of scripts/island-stock.py; every earlier
 // edition draws no island building until the area's dated input, research/data/islands/<area>.json, supplies it.
 import summary from '../research/data/period-city/island-stock-summary.json' with { type: 'json' }
-import { bilingual as bi } from './evidence-sources.js'
+import lido from '../research/data/islands/lido.json' with { type: 'json' }
+import { addReference, bilingual as bi } from './evidence-sources.js'
 import { evidenceAttributes, evidenceEditionIds } from './evidence-editions.js'
 
 export const islandAreas = {
@@ -24,6 +25,10 @@ export const islandAreas = {
     check: bi('Check each island’s foundation, enlargement and loss against the minor islands’ register.', 'Verificare fondazione, ampliamenti e scomparsa di ciascuna isola sul registro delle isole minori.') },
 }
 
+// The areas whose dated input supplies editions (research/data/islands/<area>.json).
+/** @type {Partial<Record<keyof typeof islandAreas, { editions: Record<string, unknown> }>>} */
+const datedInputs = { lido }
+
 // Grades run from A to D; a tie takes the weaker grade.
 const commonest = (/** @type {Record<string, number>} */ counts) =>
   Object.entries(counts).sort(([a, m], [b, n]) => n - m || b.localeCompare(a))[0]?.[0] ?? 'D'
@@ -37,6 +42,17 @@ const total = (counts, keys) => keys.reduce((sum, key) => sum + (counts[key] ?? 
  */
 export function islandCoverage(areaId, eraId) {
   const file = `research/data/islands/${areaId}.json`
+  // An edition that the area's dated input supplies carries that entry's note, grades and sources.
+  const entry = /** @type {Record<string, any>} */ (datedInputs[areaId]?.editions ?? {})[eraId]
+  if (entry) {
+    return {
+      note: bi(entry.note.en, entry.note.it),
+      grades: entry.grades,
+      sourceIds: entry.sources.map((/** @type {{id: string, title: string, url: string}} */ { id, title, url }) =>
+        addReference(id, title, new URL(url).hostname, url)),
+      candidateSourceIds: [],
+    }
+  }
   if (eraId !== 'today') {
     return {
       note: bi(`No island building stands in this edition until the area’s dated input, ${file}, supplies it. The ground and water are today’s, so later reclamations and lost islands are not yet dated.${eraId === '1997' ? ' The aerial flights near September 1997 have not yet been checked for the islands.' : ''}`,

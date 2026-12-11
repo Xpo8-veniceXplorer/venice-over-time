@@ -34,7 +34,7 @@ SURFACE_KINDS = {'water', 'land', 'reclaimed', 'garden'}
 HEIGHT_RULES = {'storey-rule', 'today'}
 # The city's calibrated storey height for OpenStreetMap storey counts (research/data/period-city/modern-summary.json).
 LEVEL_HEIGHT = json.loads((DATA / 'period-city' / 'modern-summary.json').read_text())['calibration']['storeyHeightM']
-ENTRY_KEYS = {'builtExtent', 'keep', 'remove', 'height', 'surfaces', 'landmarks', 'grades', 'sources', 'note'}
+ENTRY_KEYS = {'builtExtent', 'keep', 'remove', 'height', 'heights', 'surfaces', 'landmarks', 'grades', 'sources', 'note'}
 # The pipeline sources of the Today island stock (scripts/island-stock.py).
 SOURCES = {
     'veneto-edifici-2010': ('Regione del Veneto, Edifici del Veneto (CTRN building layer, 2010 update)',
@@ -158,6 +158,12 @@ def validate(data, area, scope):
         if not isinstance(rule, dict) or rule.get('rule') not in HEIGHT_RULES or set(rule) - {'rule', 'storeyCap'} or \
                 isinstance(cap, bool) or not isinstance(cap, int) or cap < 1:
             problems.append(f'{where}: height needs a rule of {sorted(HEIGHT_RULES)} and an optional whole storeyCap')
+        heights = entry.get('heights', {})
+        if not isinstance(heights, dict) or not all(isinstance(value, (int, float)) and not isinstance(value, bool) and value > 0
+                                                    for value in heights.values()):
+            problems.append(f'{where}: heights must map building IDs to heights in metres')
+        elif unknown := sorted(set(heights) - scope['stock']):
+            problems.append(f'{where}: heights names IDs outside the {area} stock: {", ".join(unknown[:5])}')
         surfaces = entry.get('surfaces', [])
         if not isinstance(surfaces, list):
             problems.append(f'{where}: surfaces must be a list')
@@ -357,6 +363,8 @@ def stock(building, evidence, masks, inputs, record):
                 entry = entries[era]
                 rule = entry.get('height', {'rule': 'storey-rule'})
                 height = props['height'] if rule.get('rule') == 'today' else storey_height(footprint, rule)
+                # A dated source can give one building its own height, such as a hotel's storeys.
+                height = entry.get('heights', {}).get(props['id'], height)
                 grades = entry['grades']
                 key = dated_record(evidence, entry, rule)
                 changes = dict(height_source='period-city-typology', height_method='island-dated-input')

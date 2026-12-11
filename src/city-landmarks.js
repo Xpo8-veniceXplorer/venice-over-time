@@ -18,6 +18,7 @@ import { frari1913Edition, frari1913Landmark } from './frari-1913.js'
 import { sanGiorgio1913Crossing } from './san-giorgio-1913.js'
 import { LandmarkGeometry } from './landmark-geometry.js'
 import { arsenaleGate } from './scene-location.js'
+import { lidoSanNicolo } from './lido-san-nicolo.js'
 
 const years = new Map(editions('en').map(({ id, year }) => [id, year]))
 
@@ -311,6 +312,9 @@ export function landmarkDefinitions(eraId) {
     pickable: true, build: vittorioEmanueleMonument })
   const scalzi = scalziDefinition(year)
   if (scalzi) landmarks.push(scalzi)
+  // The Lido's detailed site (research/data/islands/lido.json, landmarks).
+  const sanNicolo = lidoSanNicolo(eraId)
+  if (sanNicolo) landmarks.push(sanNicolo)
   if (year >= 2008) landmarks.push({ id: 'ponte-della-costituzione', coordinate: [12.319437, 45.438842], bearing: -52, build: overview => costituzione(overview) })
   return landmarks
 }

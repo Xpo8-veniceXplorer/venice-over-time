@@ -2092,8 +2092,9 @@ if __name__ == '__main__':
             if ISLAND_GROUND.intersects(footprint):
                 for index in between(props['first'], props['last']):
                     city_walls[index].append(footprint)
+    # The island landmark models, such as San Nicolò al Lido, clear their plans as the city's do.
     island_masks = {index: unary_union([geometry for first, last, geometry in build_masks if first <= index <= last] +
-                                       city_walls[index]) for index in SLOTS}
+                                       city_walls[index] + [pipelines.landmark_models[index]]) for index in SLOTS}
     islands.stock(building, evidence, island_masks, island_inputs, island_record)
     # The parts that tag their own roof (research/data/period-city/tagged-roofs.json) reach its top in the overview ridges too.
     bake.ridges_to_rise(buildings)

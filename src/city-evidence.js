@@ -783,7 +783,10 @@ export const coverageRows = Object.entries(productionAreas).flatMap(([areaId, { 
       const { review, status } = areaReview(areaId, eraId)
       return {
         area: name, label: islandAreas[/** @type {keyof typeof islandAreas} */ (areaId)].label, areaId, eraId, extent, owner: name,
-        review, status, geometry: island.note, featureIds: [], sourceIds: island.sourceIds, eventIds: [],
+        review, status, geometry: island.note, sourceIds: island.sourceIds, eventIds: [],
+        // The area's dated land and water and its detailed site.
+        featureIds: [...revisionIds(eraId).filter((id) => revisions[id].area === areaId), ...Object.keys(modeledVolumes).filter((id) =>
+          modeledVolumes[id].area === areaId && featureEvidence(eraId, id).state === 'present')],
         candidateSourceIds: island.candidateSourceIds, grades: island.grades, gaps: [check],
         // A city row's optional audits and historical notes have no island counterpart yet.
         fixedPacketAudit: undefined, fixedAudit: undefined, historicalNote: undefined, additionalHistoricalNotes: undefined,

@@ -12,6 +12,7 @@ import { datedEvent, placeEvents } from './evidence-landmarks.js'
 import { eventSourceIds, eventStatus } from './event-citations.js'
 import { waterfrontRevisions, waterfrontVolumes } from './waterfront-evidence.js'
 import { cemeteryHistory, cityLeaflet, islandHistory } from './city-cemetery.js'
+import { lidoSanNicoloVolumes, lidoSurfaces } from './lido-evidence.js'
 
 addReference('arsenale-works', 'Le trasformazioni dell’Arsenale', 'Ateneo Veneto · Claudio Menichelli, pp. 145–151, figs. 15–16', 'https://ateneoveneto.org/wp-content/uploads/2023/06/2.CCVIII.20.1_Menichelli.pdf')
 const maggioreContract = addReference('arsenale-maggiore-contract-1887', 'Camera dei deputati · Allegato n. 8', '1887 · cap. 37, pp. 52–53',
@@ -281,6 +282,7 @@ for (const [event, sourceIds] of fillSources) {
 
 export const revisions = {
   ...eventRevisions,
+  ...lidoSurfaces,
   ...waterfrontRevisions,
   ...giudecca1846Revisions,
   ...giudecca1863Revisions,
@@ -492,6 +494,7 @@ const monumentHeight = bi(
 
 export const modeledVolumes = {
   ...waterfrontVolumes,
+  ...lidoSanNicoloVolumes,
   'atlas-transport-1': revision('cannaregio', 2, 2, 'Schematic early station volume', 'Volume schematico della prima stazione', ['1846', 'c1863'], western),
   'atlas-transport-2': revision('cannaregio', 4, 5, 'Schematic railway terminus volume', 'Volume schematico del capolinea ferroviario', ['c1863', '1913'], western),
   'atlas-transport-3': revision('cannaregio', 4, 5, 'Schematic railway yard volume', 'Volume schematico dello scalo ferroviario', ['c1863', '1913'], western),

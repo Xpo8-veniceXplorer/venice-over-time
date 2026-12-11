@@ -1,0 +1,77 @@
+import assert from 'node:assert/strict'
+import { readFileSync, readdirSync } from 'node:fs'
+import test from 'node:test'
+import { landmarkDefinitions } from '../src/city-landmarks.js'
+import { featureEvidence } from '../src/city-evidence.js'
+import { lidoSanNicoloStates } from '../src/lido-san-nicolo.js'
+import { insideRing, tileFeatures } from './support/tile-walls.js'
+
+const read = (/** @type {string} */ path) => JSON.parse(readFileSync(new URL('../' + path, import.meta.url), 'utf8'))
+const eras = ['1500', 'c1729', '1846', 'c1863', 'c1886', '1913', '1997', 'today']
+const lido = read('research/data/islands/lido.json')
+const revisions = read('public/city/revisions.geojson').features
+const desBains = 'island-ctrn-31ff4c39-5c7a-4b2e-a5ab-ff13da9b0345'
+const smeChurch = 'island-ctrn-11126232-749b-45d3-9a40-57ccbe6c9b0d'
+// The Lido's walls in the z14 tiles, which hold every wall at least once, with their outer rings in degrees.
+const walls = readdirSync(new URL('../public/city/tiles/14/', import.meta.url)).flatMap(x =>
+  readdirSync(new URL(`../public/city/tiles/14/${x}/`, import.meta.url)).flatMap(file =>
+    tileFeatures(14, Number(x), Number(file.slice(0, -4))).map(feature => ({ feature, x: Number(x), y: Number(file.slice(0, -4)) }))))
+  .filter(({ feature }) => feature.properties.tier === 'wall' && feature.properties.island_area === 'lido')
+  .map(({ feature, x, y }) => {
+    const { geometry } = feature.toGeoJSON(x, y, 14)
+    return { ...feature.properties, rings: geometry.type === 'Polygon' ? [geometry.coordinates[0]] : geometry.coordinates.map(polygon => polygon[0]) }
+  })
+const standing = (/** @type {string} */ era) => walls.filter(wall => wall.first <= eras.indexOf(era) && eras.indexOf(era) <= wall.last)
+const ids = (/** @type {string} */ era) => new Set(standing(era).map(wall => wall.building_id))
+
+test('the Grand Hotel des Bains, built in 1899–1900, is absent in c. 1886 and stands in 1913 at its dated height', () => {
+  assert.ok(!ids('c1886').has(desBains))
+  const hotel = standing('1913').filter(wall => wall.building_id === desBains)
+  assert.ok(hotel.length > 0)
+  assert.ok(hotel.every(wall => wall.height === 18.6), JSON.stringify(hotel.map(wall => wall.height)))
+})
+
+test('from 1846 to c. 1886 the Lido draws only Malamocco’s old core and Santa Maria Elisabetta’s church', () => {
+  const core = lido.editions['1846'].builtExtent.coordinates[0]
+  for (const era of ['1846', 'c1863', 'c1886']) {
+    const outside = standing(era).filter(wall => wall.building_id !== smeChurch &&
+      !wall.rings.flat().some((/** @type {[number, number]} */ point) => insideRing(point, core)))
+    assert.deepEqual(outside.map(wall => wall.building_id), [], era)
+    assert.ok(ids(era).has(smeChurch), era)
+    // Sheds and placeholder heights are held, so every wall carries a carried-back height.
+    for (const id of lido.editions[era].remove) assert.ok(!ids(era).has(id), `${era} ${id}`)
+  }
+})
+
+test('1997 holds every ordinary building and draws only the buildings dated across it', () => {
+  assert.deepEqual([...ids('1997')].sort(), [...lido.editions['1997'].keep].sort())
+  // Today draws the whole stock, less the survey outlines that San Nicolò's model replaces.
+  assert.ok(ids('today').size > 4000)
+})
+
+test('the San Nicolò jetty is water before the 1880s and loses its MOSE widening in 1913 and 1997', () => {
+  const surface = (/** @type {string} */ id) => revisions.find(({ properties }) => properties.id === `lido-${id}`)
+  const jetty = revisions.filter(({ properties }) => properties.id === 'lido-san-nicolo-jetty-before-1878')
+  assert.deepEqual(jetty.map(({ properties }) => eras[properties.first]).sort(), ['1500', '1846', 'c1729', 'c1863', 'c1886'].sort())
+  assert.ok(jetty.every(({ properties }) => properties.kind === 'water' && properties.first === properties.last))
+  const widening = revisions.filter(({ properties }) => properties.id === 'lido-san-nicolo-jetty-mose-widening')
+  assert.deepEqual(widening.map(({ properties }) => eras[properties.first]).sort(), ['1913', '1997'])
+  // Nothing of the MOSE works, begun on 14 May 2003, stands in 1997: no wall reaches the widened root of the jetty.
+  const root = /** @type {[number, number][]} */ ([[12.4005, 45.4255], [12.4165, 45.4255], [12.4165, 45.4316], [12.4005, 45.4316], [12.4005, 45.4255]])
+  assert.deepEqual(standing('1997').filter(wall => wall.rings.flat().some((/** @type {[number, number]} */ point) => insideRing(point, root))), [])
+  assert.equal(surface('alberoni-jetty-before-1839').properties.kind, 'water')
+})
+
+test('San Nicolò al Lido is drawn in every edition from 1500 in the state the dated input records, with no D grade', () => {
+  for (const era of eras) {
+    const site = landmarkDefinitions(era).find(({ id }) => id.startsWith('lido-san-nicolo'))
+    assert.ok(site, era)
+    if (era !== 'today') assert.equal(lido.editions[era].landmarks['san-nicolo'], lidoSanNicoloStates[/** @type {keyof typeof lidoSanNicoloStates} */ (era)], era)
+    const record = featureEvidence(era, site.id)
+    assert.equal(record.state, 'present', era)
+    assert.ok(Object.values(record.attributes).every(({ grade }) => ['A', 'B', 'C'].includes(grade)), era)
+  }
+  // The c. 1346 ground patch is not carried forward, and 1500 draws the Romanesque basilica, not the church of 1627.
+  assert.equal(landmarkDefinitions('1500').find(({ id }) => id.startsWith('lido-san-nicolo'))?.id, 'lido-san-nicolo-1500')
+  assert.equal(landmarkDefinitions('c1729').find(({ id }) => id.startsWith('lido-san-nicolo'))?.id, 'lido-san-nicolo')
+})
