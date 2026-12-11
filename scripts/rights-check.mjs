@@ -15,7 +15,7 @@ const rows = [
   ['`assets/roboto-*.woff2`', /^assets\/roboto-[^/]+\.woff2$/],
   ['`assets/plus-jakarta-sans-*.woff2`', /^assets\/plus-jakarta-sans-[^/]+\.woff2$/],
   ['`third-party-notices.txt`', /^third-party-notices\.txt$/],
-  ['`modern/font/*.pbf`, `modern/font/OFL.txt`', /^modern\/font\//],
+  ['`modern/font/*.pbf`, `modern/font/OFL.txt`', /^modern\/font\/(?:[^/]+\.pbf|OFL\.txt)$/],
   ['`assets/icon-*.svg`, `pocket.svg`', /^(assets\/icon-[^/]+\.svg|pocket\.svg)$/],
   ['`vx-logo.png`, `vx-pin.svg`', /^vx-(logo\.png|pin\.svg)$/],
   ['`engraving/sprite*.json`, `engraving/sprite*.png`', /^engraving\/sprite[^/]*\.(json|png)$/],
