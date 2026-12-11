@@ -28,5 +28,31 @@
       "early-murano"
     ],
     "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "research/notes/city/islands-murano.md",
+    "title": {
+      "en": "Murano in 3D, 1500 to Today",
+      "it": "Murano in 3D, dal 1500 a oggi"
+    },
+    "summary": {
+      "en": "How the Murano island area is drawn in each edition: ordinary buildings from 1846 to 1913 where the undated 1:5000 plan of about 1870–1890 draws built land, fitted with an affine transform over 11 control points (held out, a median 20.4 m and at most 46.5 m off); in 1500 and c. 1729 only the bank frontage that the de’ Barbari woodcut and that plan bracket; in 1997 the outlines the CTR raster of 1994 draws (107 of 1,245 are not); Sacca San Mattia and Sacca Serenella as water to 1913. Santi Maria e Donato and its bell tower are carried from 1500 to Today with their measurements from Rahtgens (1903) and Forcellini’s survey of 1862: the south annexes before the restoration, A only in c. 1863, and the tower at 45 m. It records the measured hours per unit and the open work.",
+      "it": "Come è disegnata l’area insulare di Murano in ogni edizione: edifici ordinari dal 1846 al 1913 dove la pianta 1:5000 non datata del 1870–1890 circa disegna terreno costruito, adattata con una trasformazione affine su 11 punti di controllo (esclusi uno alla volta, in mediana a 20,4 m e al massimo a 46,5 m); nel 1500 e nel 1729 circa solo il fronte lungo le rive delimitato dalla xilografia di de’ Barbari e da quella pianta; nel 1997 le sagome che il raster CTR del 1994 disegna (107 su 1.245 no); la Sacca San Mattia e la Sacca Serenella come acqua fino al 1913. I Santi Maria e Donato e il campanile sono portati dal 1500 a oggi con le misure di Rahtgens (1903) e del rilievo di Forcellini del 1862: gli annessi a sud prima del restauro, A solo nel 1863 circa, e il campanile a 45 m. Registra le ore misurate per unità e il lavoro aperto."
+    },
+    "editions": [
+      "1500",
+      "c1729",
+      "1846",
+      "c1863",
+      "c1886",
+      "1913",
+      "1997",
+      "today"
+    ],
+    "areas": [
+      "murano"
+    ],
+    "places": [],
+    "licence": "CC-BY-4.0"
   }
 ]

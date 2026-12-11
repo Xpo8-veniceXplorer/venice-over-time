@@ -6,8 +6,8 @@
   ],
   "status": "archive",
   "text": {
-   "en": "The IUAV index lists the 1994 and 1999 frames over the Lido but serves no image: on 11 December 2026 its URL field was empty and the 1994 frames are prints. The national flight-date layer returned a database error, so the 1994–1998 orthophoto cannot date a building over the Lido. The 1997 edition therefore holds every ordinary building.",
-   "it": "L’indice IUAV elenca i fotogrammi del 1994 e del 1999 sul Lido ma non fornisce immagini: l’11 dicembre 2026 il campo URL era vuoto e i fotogrammi del 1994 sono stampe. Lo strato nazionale delle date di volo ha restituito un errore di database, perciò l’ortofoto 1994–1998 non può datare un edificio sul Lido. L’edizione del 1997 sospende quindi ogni edificio ordinario."
+   "en": "The IUAV index lists the 1994 and 1999 frames over the Lido but serves no image: on 11 December 2026 its URL field was empty and the 1994 frames are prints. The national flight-date layer returned a database error, so the 1994–1998 orthophoto cannot date a building over the Lido. The 1997 edition therefore draws ordinary buildings only as the built-up land of the 17 September 1997 Landsat scene, a block group at 30 m.",
+   "it": "L’indice IUAV elenca i fotogrammi del 1994 e del 1999 sul Lido ma non fornisce immagini: l’11 dicembre 2026 il campo URL era vuoto e i fotogrammi del 1994 sono stampe. Lo strato nazionale delle date di volo ha restituito un errore di database, perciò l’ortofoto 1994–1998 non può datare un edificio sul Lido. L’edizione del 1997 disegna quindi gli edifici ordinari solo come costruito della scena Landsat del 17 settembre 1997, un gruppo di isolati a 30 m."
   },
   "settle": {
    "en": "Scans of the IUAV frames 1994venezia and 1999venetocent over the Lido, or a confirmed local date of the national orthophoto there.",
@@ -43,12 +43,12 @@
   ],
   "status": "source",
   "text": {
-   "en": "Baedeker's 1913 plan prints buildings that no dated source identifies with a modern outline, among them the Stabilimento dei Bagni, the Colonia Bagni Marini, the bathing cabins and most villas, and the canals of the Parco and the Giardini Pubblici since filled. A modern outline inside a printed block may be a later house, and the island input draws only outlines of the Today stock, so they are held.",
-   "it": "La pianta di Baedeker del 1913 stampa edifici che nessuna fonte datata identifica con una sagoma moderna, tra cui lo Stabilimento dei Bagni, la Colonia Bagni Marini, le cabine e la maggior parte delle ville, e i canali del Parco e dei Giardini Pubblici poi interrati. Una sagoma moderna dentro un blocco stampato può essere una casa successiva, e i dati delle isole disegnano solo sagome del patrimonio odierno, perciò sono sospesi."
+   "en": "Baedeker's 1913 plan prints the canals of the Parco and the Giardini Pubblici, since filled, which the 1913 edition does not yet draw as water; its buildings are traced from it as block groups at the plan's scale, so their outlines are generalised.",
+   "it": "La pianta di Baedeker del 1913 stampa i canali del Parco e dei Giardini Pubblici, poi interrati, che l'edizione del 1913 non disegna ancora come acqua; i suoi edifici vi sono ricalcati come gruppi di isolati alla scala della pianta, perciò le loro sagome sono generalizzate."
   },
   "settle": {
-   "en": "The plan's buildings and canals drawn from the plan itself, as block groups once the island input can draw them, or dated records that identify more villas.",
-   "it": "Gli edifici e i canali della pianta disegnati dalla pianta stessa, come gruppi di isolati quando i dati delle isole potranno disegnarli, o schede datate che identifichino altre ville."
+   "en": "The plan's canals traced as dated water, and a larger-scale dated plan of the resort before 1913 for the buildings' outlines.",
+   "it": "I canali della pianta ricalcati come acqua datata, e una pianta datata a scala maggiore della località prima del 1913 per le sagome degli edifici."
   },
   "notes": [
    "research/notes/city/lido-dated-input.md"

@@ -23,8 +23,12 @@ const walls = readdirSync(new URL('../public/city/tiles/14/', import.meta.url)).
     const { geometry } = feature.toGeoJSON(x, y, 14)
     return { ...feature.properties, rings: geometry.type === 'Polygon' ? [geometry.coordinates[0]] : geometry.coordinates.map(polygon => polygon[0]) }
   })
-const standing = (/** @type {string} */ era) => walls.filter(wall => wall.first <= eras.indexOf(era) && eras.indexOf(era) <= wall.last)
+const inEdition = (/** @type {string} */ era) => walls.filter(wall => wall.first <= eras.indexOf(era) && eras.indexOf(era) <= wall.last)
+// Single outlines, and the block groups' units, which the input draws where the evidence is at block scale.
+const standing = (/** @type {string} */ era) => inEdition(era).filter(wall => wall.height_source !== 'period-city-blocks')
+const units = (/** @type {string} */ era, /** @type {string} */ group) => inEdition(era).filter(wall => wall.building_id.startsWith(`island-block-lido-${group}`))
 const ids = (/** @type {string} */ era) => new Set(standing(era).map(wall => wall.building_id))
+const insideAny = (/** @type {any} */ wall, /** @type {[number, number][]} */ ring) => wall.rings.flat().some((/** @type {[number, number]} */ point) => insideRing(point, ring))
 
 test('the Grand Hotel des Bains, built in 1899–1900, is absent in c. 1886 and stands in 1913 at its dated height', () => {
   assert.ok(!ids('c1886').has(desBains))
@@ -45,6 +49,16 @@ test('from 1846 to c. 1886 the Lido draws only Malamocco’s old core and Santa 
   }
 })
 
+test('Malamocco is a block group on its old core in 1500 and c. 1729, with only its dated buildings as outlines', () => {
+  const core = lido.editions['1846'].builtExtent.coordinates[0]
+  for (const era of ['1500', 'c1729']) {
+    const village = units(era, 'malamocco-village')
+    assert.ok(village.length > 100, era)
+    assert.ok(village.every(wall => insideAny(wall, core) && wall.footprint_grade === 'D'), era)
+    assert.deepEqual([...ids(era)].sort(), [...lido.editions[era].keep].sort(), era)
+  }
+})
+
 test('churches and the bell tower take their own heights, never the house storey rule', () => {
   const heightOf = (/** @type {string} */ era, /** @type {string} */ id) => [...new Set(standing(era).filter(wall => wall.building_id === id).map(wall => wall.height))]
   for (const era of ['1500', 'c1729']) {
@@ -57,17 +71,28 @@ test('churches and the bell tower take their own heights, never the house storey
   for (const era of ['c1729', '1846', 'c1886', '1913', '1997']) assert.deepEqual(heightOf(era, malamoccoTower), [19], era)
 })
 
-test('1913 keeps a modern outline only where a dated source identifies the building', () => {
+test('1913 keeps a modern outline only where a dated source identifies the building, and traces the rest from the plan', () => {
   const core = lido.editions['1913'].builtExtent.coordinates[0]
   const named = new Set(lido.editions['1913'].keep)
   assert.equal(named.size, 11)
-  const others = standing('1913').filter(wall => !named.has(wall.building_id) &&
-    !wall.rings.flat().some((/** @type {[number, number]} */ point) => insideRing(point, core)))
+  const others = standing('1913').filter(wall => !named.has(wall.building_id) && !insideAny(wall, core))
   assert.deepEqual(others.map(wall => wall.building_id), [])
+  // The plan's lost buildings are whole traced groups, the Stabilimento and the Colonia among them, dated B by the plan.
+  for (const group of ['plan-buildings', 'bathing-cabins', 'stabilimento-dei-bagni', 'colonia-bagni-marini']) {
+    const drawn = units('1913', group)
+    assert.ok(drawn.length > 0, group)
+    assert.ok(drawn.every(wall => wall.date_grade === 'B' && wall.first === 5 && wall.last === 5), group)
+  }
+  assert.ok(units('1913', 'bathing-cabins').every(wall => wall.height === 3.1))
 })
 
-test('1997 holds every ordinary building and draws only the buildings dated across it', () => {
+test('1997 draws its dated buildings singly and the Landsat scene’s built-up land as block units', () => {
   assert.deepEqual([...ids('1997')].sort(), [...lido.editions['1997'].keep].sort())
+  const built = units('1997', 'built-up-1997')
+  assert.ok(built.length > 1000)
+  assert.ok(built.every(wall => wall.position_grade === 'C' && wall.footprint_grade === 'D'))
+  // None stands on the MOSE widening or the San Nicolò jetty, and none before or after 1997.
+  assert.ok(built.every(wall => wall.first === 6 && wall.last === 6))
   // Today draws the whole stock, less the survey outlines that San Nicolò's model replaces.
   assert.ok(ids('today').size > 4000)
 })
@@ -81,7 +106,7 @@ test('the San Nicolò jetty is water before the 1880s and loses its MOSE widenin
   assert.deepEqual(widening.map(({ properties }) => eras[properties.first]).sort(), ['1913', '1997'])
   // Nothing of the MOSE works, begun on 14 May 2003, stands in 1997: no wall reaches the widened root of the jetty.
   const root = /** @type {[number, number][]} */ ([[12.4005, 45.4255], [12.4165, 45.4255], [12.4165, 45.4316], [12.4005, 45.4316], [12.4005, 45.4255]])
-  assert.deepEqual(standing('1997').filter(wall => wall.rings.flat().some((/** @type {[number, number]} */ point) => insideRing(point, root))), [])
+  assert.deepEqual(inEdition('1997').filter(wall => insideAny(wall, root)).map(wall => wall.building_id), [])
   assert.equal(surface('alberoni-jetty-before-1839').properties.kind, 'water')
   // No shore is derived from the 1878 map, whose reuse is unconfirmed: the early editions keep today's beach as a
   // placeholder. The pools of the held 1997 stock are not water.

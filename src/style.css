@@ -818,6 +818,71 @@ body:has(#reader:target) #app {
 .story-copy {
   padding: 13px;
 }
+/* The form at this date and its six grades (mockups/research-v2/1-map.html). */
+.form-card {
+  margin-top: 10px;
+  padding: 13px;
+  border-radius: 12px;
+  background: #f9fafb;
+  border: 1px solid var(--line);
+}
+.form-card h3 {
+  font-size: 1rem;
+  margin-top: 8px;
+}
+.grade-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 4px;
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.grade-cards li {
+  border-radius: 8px;
+  border-left: 3px solid currentColor;
+  background: #fff;
+  min-width: 0;
+}
+.grade-cards a {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 7px;
+  color: inherit;
+  text-decoration: none;
+}
+.grade-cards a:hover small {
+  color: var(--dark);
+  text-decoration: underline;
+}
+.grade-cards b {
+  font-size: 1rem;
+}
+.grade-cards small {
+  font-size: 0.66rem;
+  line-height: 1.2;
+  color: var(--muted);
+  min-width: 0;
+}
+.grade-cards .grade-a { color: #167d75; }
+.grade-cards .grade-b { color: #5477ad; }
+.grade-cards .grade-c { color: #c69338; }
+.grade-cards .grade-d { color: #a74661; }
+.grade-cards .grade-n { color: var(--muted); }
+.form-card .grade-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  margin-top: 8px;
+  font-size: 0.66rem;
+  color: var(--muted);
+}
+.research-place {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+}
 .story-copy > p:not(.evidence),
 .across details p {
   font-size: 0.82rem;
@@ -1708,6 +1773,9 @@ dialog input {
   .segments button {
     padding: 0 4px;
   }
+  .mast {
+    column-gap: 3px;
+  }
 }
 @media (prefers-reduced-motion: reduce) {
   * {
@@ -1803,11 +1871,11 @@ dialog input {
   display: none;
 }
 @media (max-width: 760px) {
-  /* Two rows: the title, language and research menu, then the view switch with Share and
-     Contribute under the research menu, so the title keeps its full width. */
+  /* Two rows: the title, language and research menu, then the view switch with Share,
+     Contribute and the account under the research menu, so the title keeps its full width. */
   .mast {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) auto auto auto;
+    grid-template-columns: minmax(0, 1fr) auto auto auto auto;
   }
   .mast-actions {
     display: contents;
@@ -1816,7 +1884,7 @@ dialog input {
     grid-area: 1 / 2;
   }
   .docs-menu {
-    grid-area: 1 / 3 / 2 / 5;
+    grid-area: 1 / 3 / 2 / 6;
   }
   .docs-menu summary {
     display: flex;
@@ -1829,6 +1897,9 @@ dialog input {
   }
   .mast-actions .contribute {
     grid-area: 2 / 4;
+  }
+  #account {
+    grid-area: 2 / 5;
   }
   .brand > div {
     min-width: 0;
@@ -2250,10 +2321,13 @@ dialog input {
 .mast-actions .contribute .icon {
   display: none;
 }
-@media (max-width: 1040px) {
+/* Headers narrower than 1281px drop the separate GitHub link, so the account fits; the research menu still links it. */
+@media (max-width: 1280px) {
   .mast-actions .github {
     display: none;
   }
+}
+@media (max-width: 1040px) {
   /* Share keeps its name for screen readers; the copy notice reports the result. */
   #share span {
     position: absolute;
@@ -2264,7 +2338,7 @@ dialog input {
     white-space: nowrap;
   }
 }
-@media (max-width: 760px) {
+@media (max-width: 1040px) {
   .mast-actions .contribute {
     padding: 0 9px;
   }
@@ -2274,6 +2348,89 @@ dialog input {
   .mast-actions .contribute span {
     display: none;
   }
+}
+/* On phones the three icon buttons together match the research menu above them. */
+@media (max-width: 760px) {
+  #share,
+  .mast-actions .contribute,
+  #account {
+    padding: 0 4px;
+  }
+}
+
+/* The VeniceXplorer account: the header button, its name only from 1440px, and the sign-in dialog. */
+#account span {
+  max-width: 12ch;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+@media (max-width: 1439px) {
+  #account span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    clip-path: inset(50%);
+  }
+}
+.account form {
+  display: grid;
+  gap: 10px;
+}
+.account label {
+  display: grid;
+  gap: 4px;
+  color: var(--dark);
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+.account input {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  font-weight: 400;
+}
+.account small {
+  margin-top: -6px;
+  color: var(--muted);
+  font-size: 0.75rem;
+  line-height: 1.4;
+}
+.account .account-message {
+  margin: 0;
+  color: var(--brick);
+}
+.account .account-message.ok {
+  color: var(--navy);
+}
+.account-message:empty {
+  display: none;
+}
+.account-submit {
+  width: 100%;
+  min-height: 40px;
+  border-radius: 8px;
+  background: var(--navy);
+  color: #fff;
+}
+.account-submit:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+.account .account-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 14px 0 0;
+}
+.account-links a,
+.account-links button {
+  padding: 0;
+  background: none;
+  color: var(--navy);
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-decoration: underline;
 }
 
 /* The research menu: the research directory, the reader and the project's documents. */

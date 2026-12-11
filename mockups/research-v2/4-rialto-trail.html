@@ -1,0 +1,818 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ponte di Rialto · Evidence trail</title>
+<meta name="description" content="Static mockup: the Ponte di Rialto place page in the research directory, Evidence trail view, at 1846 with Footprint picked.">
+<style>
+:root {
+  font-family: 'Roboto Variable', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  color: #1d2530;
+  background: #fff;
+  font-synthesis: none;
+  --ink: #1d2530;
+  --dark: #14314f;
+  --navy: #0f3f63;
+  --pale: #f3f4f6;
+  --brick: #970610;
+  --rose: #fdecec;
+  --sand: #f7f7f8;
+  --line: #e5e7eb;
+  --muted: #65687b;
+  --lagoon: #d7e9ea;
+  --land: #fbfaf6;
+  --parch: #efe3c8;
+  --parch2: #e7dabf;
+  --sepia: #8b7650;
+  /* evidence grades */
+  --ga: #167d75;
+  --gb: #5477ad;
+  --gc: #c69338;
+  --gd: #a74661;
+  --gn: #9ca3af;
+  /* open-question types */
+  --q-source: #a74661;
+  --q-archive: #5477ad;
+  --q-contested: #c69338;
+  --q-rights: #65687b;
+  --mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+* { box-sizing: border-box; }
+
+body { margin: 0; background: #fff; overflow-x: hidden; }
+h1, h2, h3, h4, p { margin: 0; }
+a { color: var(--dark); }
+:focus-visible { outline: 3px solid #126baf; outline-offset: 2px; }
+.icon { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.wrap { max-width: 1440px; margin: 0 auto; padding: 0 32px; }
+.rule { display: inline-block; width: 22px; height: 3px; border-radius: 3px; background: var(--brick); flex: none; }
+.eyebrow { font-size: .72rem; font-weight: 700; color: var(--muted); }
+
+/* ---------- buttons ---------- */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-height: 38px; padding: 0 14px; border: 1px solid var(--line); border-radius: 8px; background: #fff; color: var(--dark); font-size: .86rem; font-weight: 500; text-decoration: none; white-space: nowrap; }
+.btn:hover { border-color: #c9cdd4; background: var(--sand); }
+.btn .icon { width: 17px; height: 17px; }
+.btn.main { background: var(--brick); border-color: var(--brick); color: #fff; font-weight: 700; box-shadow: 0 2px 6px #97061033; }
+.btn.main:hover { filter: brightness(1.08); }
+.btn.navy { background: var(--navy); border-color: var(--navy); color: #fff; font-weight: 700; }
+.btn.navy:hover { filter: brightness(1.12); }
+.btn.sm { min-height: 32px; padding: 0 11px; font-size: .78rem; }
+
+/* ---------- research-directory header (shared with 2-directory.html) ---------- */
+.kbd { display: inline-grid; place-items: center; min-width: 22px; height: 22px; padding: 0 6px; border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 6px; background: #fff; color: var(--muted); font-size: .68rem; font-weight: 700; line-height: 1; }
+.hdr { display: grid; grid-template-columns: minmax(0, 1fr) minmax(260px, 440px) minmax(0, 1fr); grid-template-areas: "brand search actions"; align-items: center; gap: 24px; height: 72px; padding: 0 32px; background: #fff; border-bottom: 1px solid var(--line); }
+.hdr-brand { grid-area: brand; display: flex; align-items: center; gap: 14px; min-width: 0; text-decoration: none; }
+.hdr-brand img { display: block; height: 40px; width: auto; }
+.hdr-div { flex: none; width: 1px; height: 32px; background: var(--line); }
+.hdr-title { min-width: 0; }
+.hdr-title b { display: block; color: var(--dark); font-size: 1.02rem; font-weight: 700; letter-spacing: -.01em; white-space: nowrap; }
+.hdr-title small { display: block; margin-top: 2px; color: var(--muted); font-size: .72rem; font-weight: 500; white-space: nowrap; }
+.hdr-search { grid-area: search; display: flex; align-items: center; gap: 9px; height: 40px; padding: 0 8px 0 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--sand); color: #8a8d9b; font-size: .875rem; text-decoration: none; }
+.hdr-search .icon { width: 17px; height: 17px; color: var(--muted); }
+.hdr-search span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hdr-search:hover { border-color: #c9ced6; background: #fff; }
+.hdr-actions { grid-area: actions; display: flex; align-items: center; justify-content: flex-end; gap: 8px; }
+.hdr-actions .btn { min-height: 36px; }
+.crumbs { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 16px 0 0; font-size: .8rem; color: var(--muted); }
+.crumbs a { color: var(--dark); font-weight: 500; text-decoration: none; }
+.crumbs a:hover { text-decoration: underline; }
+.crumbs .sep { color: #b3b7c2; }
+.crumbs [aria-current] { color: var(--brick); font-weight: 600; }
+
+/* ---------- compact hero (shared with 3-rialto.html) ---------- */
+.hero { display: grid; grid-template-columns: 232px minmax(0, 1fr) auto; gap: 28px; align-items: center; padding: 22px 0 30px; border-bottom: 1px solid var(--line); }
+.hero-art { display: block; width: 232px; height: 128px; border-radius: 14px; overflow: hidden; background: var(--parch); }
+.hero-art svg { display: block; width: 100%; height: 100%; }
+.place-label { display: flex; align-items: center; gap: 8px; }
+.hero h1 { margin: 8px 0 4px; color: var(--dark); font-size: 2.35rem; line-height: 1.05; letter-spacing: -.025em; }
+.aka { font-size: .95rem; color: var(--muted); }
+.coords { margin-top: 6px; font-size: .78rem; color: var(--muted); }
+.coords a { font-weight: 500; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.hero-side { align-self: start; display: grid; justify-items: end; gap: 10px; }
+.hero-side small { font-size: .72rem; color: var(--muted); }
+.toggle { display: inline-flex; gap: 2px; padding: 4px; border-radius: 999px; background: var(--pale); }
+.toggle a { display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-height: 38px; padding: 0 18px; border-radius: 999px; color: var(--dark); font-size: .88rem; font-weight: 500; text-decoration: none; white-space: nowrap; }
+.toggle a:hover { background: #e9ebef; }
+.toggle a .icon { width: 16px; height: 16px; }
+.toggle [aria-current='page'] { background: #fff; color: var(--brick); font-weight: 700; box-shadow: 0 1px 3px #0000001f; }
+.toggle [aria-current='page']:hover { background: #fff; }
+
+/* ---------- explanation and pickers ---------- */
+.lead { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 24px; align-items: end; padding: 34px 0 6px; }
+.lead h2 { display: flex; align-items: center; gap: 10px; font-size: 1.3rem; color: var(--dark); letter-spacing: -.015em; }
+.lead p { max-width: 96ch; margin-top: 8px; font-size: .96rem; line-height: 1.6; color: #3b4252; }
+.lead p b { color: var(--brick); font-weight: 700; }
+.howto { display: flex; gap: 18px; font-size: .76rem; color: var(--muted); white-space: nowrap; }
+.howto span { display: inline-flex; align-items: center; gap: 7px; }
+.howto i { display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: var(--pale); color: var(--dark); font-style: normal; font-size: .68rem; font-weight: 700; }
+.howto .pathkey i { background: var(--brick); color: #fff; }
+
+.pick { margin-top: 26px; }
+.pick-h { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 12px; margin-bottom: 12px; }
+.pick-h h3 { display: inline-flex; align-items: center; gap: 8px; font-size: .92rem; color: var(--dark); letter-spacing: -.01em; }
+.pick-h h3 i { display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: var(--dark); color: #fff; font-style: normal; font-size: .66rem; font-weight: 700; }
+.pick-h small { font-size: .76rem; color: var(--muted); }
+
+/* date filmstrip */
+.film { display: flex; gap: 0; padding: 14px 10px; border-radius: 14px; overflow-x: auto; scrollbar-width: thin;
+  background:
+    radial-gradient(circle, var(--land) 2.2px, transparent 2.8px) 0 1px / 16px 9px repeat-x,
+    radial-gradient(circle, var(--land) 2.2px, transparent 2.8px) 0 calc(100% - 1px) / 16px 9px repeat-x,
+    var(--parch); }
+.fgroup { flex: var(--n, 1) 1 auto; display: grid; align-content: start; gap: 6px; padding: 0 8px; }
+.fgroup + .fgroup { border-left: 1px solid #d8c7a0; }
+.fgroup > span { padding-left: 2px; font-size: .68rem; font-weight: 700; color: #7a6540; white-space: nowrap; }
+.fgroup > div { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(max-content, 1fr); gap: 4px; }
+.fr { display: grid; grid-template-columns: 30px auto; gap: 8px; align-items: center; padding: 6px 10px 6px 6px; border-radius: 9px; color: var(--ink); text-decoration: none; }
+.fr:hover { background: #f6eedb; }
+.fr svg { display: block; width: 30px; height: 39px; border-radius: 5px; }
+.fr b { display: block; font-size: .84rem; line-height: 1.2; white-space: nowrap; }
+.fr .fp { display: flex; gap: 2px; margin-top: 5px; }
+.fr .fp i { width: 8px; height: 8px; border-radius: 2px; background: var(--grade); }
+.fr .fp .a { --grade: var(--ga); } .fr .fp .b { --grade: var(--gb); } .fr .fp .c { --grade: var(--gc); } .fr .fp .d { --grade: var(--gd); }
+.fr em { display: block; margin-top: 4px; font-style: normal; font-size: .64rem; font-weight: 600; color: #8a7a5c; white-space: nowrap; }
+.fr.early b { color: #6d6150; }
+.fr[aria-current='true'] { background: #fff; box-shadow: 0 0 0 2px var(--brick), 0 4px 10px -4px #97061055; }
+.fr[aria-current='true'] b { color: var(--brick); }
+
+/* grade picker */
+.gcards { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; }
+.gcard { display: flex; flex-direction: column; gap: 8px; padding: 13px 14px 12px; border-top: 3px solid var(--grade); border-radius: 12px; background: var(--sand); color: var(--ink); text-decoration: none; }
+.gcard:hover { background: #f0f1f3; }
+.gcard .top { display: flex; align-items: center; gap: 9px; }
+.gcard .top b { display: block; font-size: .9rem; line-height: 1.2; color: var(--dark); }
+.gcard .top em { display: block; font-style: normal; font-size: .68rem; font-weight: 700; color: var(--muted); }
+.gcard p { flex: 1; font-size: .76rem; line-height: 1.5; color: var(--muted); }
+.gcard .foot { display: flex; flex-wrap: wrap; gap: 3px 10px; font-size: .68rem; font-weight: 600; color: var(--dark); }
+.gcard.c { --grade: var(--gc); }
+.gcard[aria-current='true'] { background: var(--rose); box-shadow: 0 0 0 1.5px var(--brick); }
+.gcard[aria-current='true'] .top b { color: var(--brick); }
+.gcard[aria-current='true'] p { color: var(--ink); }
+.g { display: inline-grid; place-items: center; flex: none; width: 22px; height: 22px; border-radius: 5px; background: var(--grade); color: #fff; font-size: .74rem; font-weight: 700; line-height: 1; font-style: normal; }
+.g.a { --grade: var(--ga); } .g.b { --grade: var(--gb); } .g.c { --grade: var(--gc); } .g.d { --grade: var(--gd); } .g.n { --grade: var(--gn); }
+.gcard .top .g { width: 26px; height: 26px; font-size: .82rem; }
+.legend { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; margin-top: 12px; font-size: .72rem; color: var(--muted); }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.legend .g { width: 18px; height: 18px; font-size: .64rem; }
+
+/* ---------- the trail ---------- */
+.trail { margin-top: 44px; scroll-margin-top: 90px; }
+.trail-head { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin-bottom: 6px; }
+.trail-head h2 { font-size: 1.3rem; color: var(--dark); letter-spacing: -.015em; }
+.trail-head h2 .g { width: 24px; height: 24px; margin-left: 4px; vertical-align: 2px; font-size: .8rem; }
+.seg { display: inline-flex; gap: 2px; margin-left: auto; padding: 4px; border-radius: 8px; background: var(--pale); }
+.seg a { display: inline-flex; align-items: center; gap: 6px; min-height: 32px; padding: 0 14px; border-radius: 6px; color: var(--dark); font-size: .82rem; font-weight: 500; text-decoration: none; }
+.seg a .icon { width: 15px; height: 15px; }
+.seg [aria-current='page'] { background: #fff; color: var(--brick); font-weight: 700; box-shadow: 0 1px 3px #0000001f; }
+.trail-sub { max-width: 100ch; margin-bottom: 16px; font-size: .86rem; line-height: 1.55; color: var(--muted); }
+
+.panel { display: grid; grid-template-columns: minmax(0, 1fr) 340px; border-radius: 18px; background: var(--sand); overflow: hidden; }
+.diagram { min-width: 0; padding: 20px 20px 18px; display: flex; flex-direction: column; }
+.cv-scroll { overflow-x: auto; overflow-y: hidden; padding-bottom: 4px; scrollbar-width: thin; }
+.cv-inner { position: relative; width: 990px; }
+.cv-head { position: relative; height: 36px; border-bottom: 1px solid var(--line); }
+.cv-head span { position: absolute; top: 4px; display: flex; align-items: center; gap: 7px; font-size: .76rem; font-weight: 700; color: var(--dark); white-space: nowrap; }
+.cv-head i { display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 1px var(--line); font-style: normal; font-size: .64rem; }
+.cv { position: relative; height: 588px; margin-top: 14px; }
+.edges { position: absolute; left: 0; top: 0; width: 990px; height: 588px; overflow: visible; }
+.edges .e { fill: none; stroke: #cdd3db; stroke-width: 1.4; }
+.edges .ctx { stroke: #9ca3af; stroke-dasharray: 5 4; }
+.edges .halo { fill: none; stroke: #f6d4d6; stroke-width: 9; stroke-linecap: round; }
+.edges .on { fill: none; stroke: var(--brick); stroke-width: 2.4; stroke-linecap: round; }
+.edges .dot { fill: var(--brick); stroke: #fff; stroke-width: 2; }
+
+.nd { position: absolute; display: block; padding: 10px 12px 11px; border-radius: 10px; background: #fff; color: var(--ink); text-decoration: none; box-shadow: 0 1px 2px #14314f12, 0 0 0 1px #14314f0b; }
+.nd:hover { box-shadow: 0 0 0 1.5px var(--dark); }
+.nd .k { display: block; font-size: 9.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.nd .t { display: block; margin-top: 4px; font-size: 12.5px; font-weight: 700; line-height: 1.28; color: var(--dark); }
+.nd p { margin-top: 5px; font-size: 11px; line-height: 1.42; }
+.nd .m { display: block; margin-top: 6px; font-size: 10.5px; font-weight: 500; line-height: 1.4; color: var(--muted); }
+.nd .mn { display: block; margin-top: 5px; font-family: var(--mono); font-size: 10px; line-height: 1.45; color: var(--muted); overflow-wrap: anywhere; }
+.nd .row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 7px; }
+.nd.on { box-shadow: 0 0 0 1.5px var(--brick), 0 6px 14px -8px #97061055; }
+.nd.sel { background: var(--rose); box-shadow: 0 0 0 2px var(--brick), 0 8px 18px -8px #97061077; }
+.nd.sel .t { color: var(--brick); }
+.nd.ctx { background: transparent; box-shadow: none; border: 1.3px dashed #9ca3af; }
+.nd.ctx:hover { border-color: var(--dark); }
+.nd.held { background: repeating-linear-gradient(135deg, #fff 0 7px, #f1f2f4 7px 14px); }
+.nd.feat .t { font-size: 14px; color: var(--brick); }
+.nd.gr { display: flex; align-items: center; gap: 8px; padding: 7px 10px; }
+.nd.gr .g { width: 20px; height: 20px; font-size: .68rem; }
+.nd.gr b { font-size: 11.5px; color: var(--dark); }
+.nd.gr small { margin-left: auto; font-size: 10px; font-weight: 500; color: var(--muted); white-space: nowrap; }
+.nd.gr.big { padding: 10px 10px; }
+.nd.gr.big b { display: block; font-size: 12.5px; color: var(--brick); }
+.nd.gr.big small { display: block; margin: 2px 0 0; }
+.nd .open { position: absolute; right: -11px; top: calc(50% - 11px); display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--brick); color: #fff; box-shadow: 0 0 0 3px var(--sand); }
+.nd .open .icon { width: 13px; height: 13px; stroke-width: 2.8; }
+.cv .more-note { position: absolute; font-size: 10.5px; font-weight: 500; color: var(--muted); }
+.cv .subhead { position: absolute; font-size: 9.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+
+/* badges */
+.rights { display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px 2px 6px; border: 1px solid var(--line); border-radius: 6px; background: #fff; color: var(--dark); font-size: .67rem; font-weight: 600; white-space: nowrap; }
+.rights .icon { width: 12px; height: 12px; stroke-width: 2.3; }
+.rights.unverified { color: var(--muted); }
+.rights.restricted { background: var(--pale); border-color: #c8ccd3; }
+.nd .rights { font-size: 9.5px; padding: 1px 7px 1px 5px; }
+.nd .rights .icon { width: 11px; height: 11px; }
+.qs { display: inline-flex; align-items: center; gap: 5px; padding: 2px 8px; border-radius: 6px; font-size: .66rem; font-weight: 700; white-space: nowrap; }
+.qs::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+.qs--source { background: #f6e6eb; color: var(--q-source); }
+.qs--archive { background: #e8eef7; color: var(--q-archive); }
+.qs--contested { background: #f8efdc; color: #93691b; }
+.qs--rights { background: var(--pale); color: var(--q-rights); }
+.nd .qs { font-size: 9.5px; }
+.passed { display: inline-flex; align-items: center; gap: 3px; padding: 1px 7px 1px 5px; border-radius: 6px; background: var(--pale); color: var(--dark); font-size: .64rem; font-weight: 700; white-space: nowrap; }
+.passed .icon { width: 11px; height: 11px; stroke-width: 2.6; }
+.tags { display: flex; flex-wrap: wrap; gap: 5px; }
+.tag { display: inline-flex; align-items: center; gap: 4px; padding: 3px 8px; border-radius: 6px; background: var(--pale); color: var(--dark); font-size: .68rem; font-weight: 600; text-decoration: none; white-space: nowrap; }
+.tag.date { background: var(--rose); color: var(--brick); font-weight: 700; }
+
+.trail-legend { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; margin-top: auto; padding-top: 16px; font-size: .74rem; color: var(--muted); }
+.trail-legend span { display: inline-flex; align-items: center; gap: 8px; }
+.trail-legend svg { width: 28px; height: 10px; flex: none; }
+.trail-legend .lock { width: 15px; height: 15px; }
+.trail-legend .hint { margin-left: auto; }
+
+/* the drawer */
+.drawer { position: relative; min-width: 0; background: #fff; box-shadow: -14px 0 28px -20px #14314f40; }
+.drawer-in { position: absolute; inset: 0; overflow-y: auto; padding: 20px 22px 56px; scrollbar-width: thin; }
+.drawer::after { content: ""; position: absolute; left: 0; right: 8px; bottom: 0; height: 64px; background: linear-gradient(#fff0, #fff 80%); pointer-events: none; }
+.dlinks { display: grid; gap: 14px; }
+.dlinks h4 { display: flex; align-items: center; gap: 6px; }
+.dlinks h4 .icon { width: 13px; height: 13px; stroke-width: 2.4; }
+.dr-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.dr-top .eyebrow { display: inline-flex; align-items: center; gap: 7px; color: var(--brick); }
+.dr-x { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--pale); color: var(--dark); text-decoration: none; }
+.dr-x .icon { width: 15px; height: 15px; }
+.dr-kind { display: flex; align-items: center; gap: 7px; margin-top: 14px; font-size: .74rem; font-weight: 600; color: var(--muted); }
+.dr-kind .icon { width: 15px; height: 15px; }
+.dr-kind .rights { margin-left: 4px; }
+.dr-kind .rights .icon { width: 12px; height: 12px; }
+.drawer h3 { margin-top: 6px; font-size: 1.08rem; line-height: 1.3; color: var(--dark); letter-spacing: -.01em; }
+.dr-by { margin-top: 4px; font-size: .84rem; color: var(--muted); }
+.dr-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+.dsec { margin-top: 18px; }
+.dsec h4 { margin-bottom: 7px; font-size: .7rem; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); }
+.dsec > p { font-size: .82rem; line-height: 1.55; }
+.dsec dl { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 5px 14px; margin: 0; font-size: .8rem; line-height: 1.4; }
+.dsec dt { color: var(--muted); font-weight: 500; }
+.dsec dd { margin: 0; overflow-wrap: anywhere; }
+.dsec .url { font-family: var(--mono); font-size: .7rem; }
+.finding { display: flex; gap: 9px; margin-top: 8px; font-size: .78rem; line-height: 1.5; }
+.finding .g { width: 20px; height: 20px; margin-top: 1px; font-size: .66rem; }
+.finding b { color: var(--dark); }
+.rec-title { font-size: .8rem; font-weight: 700; color: var(--dark); }
+.mono { font-family: var(--mono); font-size: .68rem; line-height: 1.5; color: var(--muted); overflow-wrap: anywhere; }
+.links { margin: 0; padding: 0; list-style: none; font-size: .8rem; line-height: 1.4; }
+.links li { padding: 6px 0; }
+.links li + li { border-top: 1px solid var(--line); }
+.links a { font-weight: 600; text-decoration: none; }
+.links a:hover { text-decoration: underline; }
+.links small { display: block; margin-top: 2px; font-family: var(--mono); font-size: .66rem; color: var(--muted); overflow-wrap: anywhere; }
+.dr-more { display: inline-flex; align-items: center; gap: 6px; margin-top: 18px; color: var(--brick); font-size: .82rem; font-weight: 700; text-decoration: none; }
+.dr-more .icon { width: 15px; height: 15px; }
+
+/* ---------- page footer ---------- */
+.pfoot { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 48px 0 0; padding: 26px 0 40px; border-top: 1px solid var(--line); }
+.pfoot a { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 4px 14px; align-items: center; padding: 14px 16px; border-radius: 14px; color: var(--ink); text-decoration: none; }
+.pfoot a:hover { background: var(--sand); }
+.pfoot .ic { grid-row: span 2; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px; background: var(--pale); color: var(--dark); }
+.pfoot .ic .icon { width: 19px; height: 19px; }
+.pfoot b { font-size: .95rem; color: var(--dark); }
+.pfoot small { font-size: .78rem; color: var(--muted); }
+.pfoot a.go .ic { background: var(--rose); color: var(--brick); }
+.pfoot a.go b { color: var(--brick); }
+
+/* ---------- mockup state frames ---------- */
+.states { margin-top: 10px; padding: 40px 0 64px; background: var(--pale); border-top: 1px solid var(--line); }
+.frame-cap { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-bottom: 14px; scroll-margin-top: 90px; }
+.frame-cap .state { padding: 4px 8px; border-radius: 6px; background: var(--navy); color: #fff; font-size: .68rem; font-weight: 700; }
+.frame-cap b { font-size: 1rem; color: var(--dark); letter-spacing: -.01em; }
+.frame-cap small { flex-basis: 100%; font-size: .8rem; line-height: 1.5; color: var(--muted); }
+.frame { padding: 26px 28px 28px; border-radius: 16px; background: #fff; box-shadow: 0 2px 10px 2px #00000010; }
+
+/* table view */
+.ttable { width: 100%; border-collapse: collapse; font-size: .8rem; }
+.ttable th, .ttable td { padding: 12px 14px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; line-height: 1.5; }
+.ttable thead th { padding-top: 4px; padding-bottom: 10px; font-size: .68rem; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); }
+.ttable tbody tr:last-child > * { border-bottom: 0; }
+.ttable tbody th { font-weight: 600; color: var(--dark); }
+.ttable tr.on > :first-child { box-shadow: inset 3px 0 0 var(--brick); }
+.ttable tr.sel th { color: var(--brick); }
+.ttable tr.sel > * { background: var(--rose); }
+.ttable tr.held th { color: #4b5263; }
+.ttable .what { color: #3b4252; }
+.stepno { display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; color: var(--dark); font-weight: 700; }
+.stepno i { display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: var(--pale); font-style: normal; font-size: .64rem; }
+tr.on .stepno i { background: var(--brick); color: #fff; }
+.ttable .gcell { display: inline-flex; align-items: center; gap: 7px; }
+.ttable .gcell .g { width: 18px; height: 18px; font-size: .64rem; }
+.swipe { display: none; }
+
+/* ---------- responsive ---------- */
+@media (max-width: 1240px) {
+  .gcards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .lead { grid-template-columns: minmax(0, 1fr); }
+  .howto { flex-wrap: wrap; white-space: normal; }
+}
+@media (max-width: 1080px) {
+  .hdr { grid-template-columns: auto minmax(0, 1fr) auto; gap: 16px; }
+  .hdr-title small { display: none; }
+}
+@media (max-width: 720px) {
+  .hdr { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "brand actions" "search search"; height: auto; gap: 10px 12px; padding: 12px 16px; }
+  .hdr-brand { gap: 10px; }
+  .hdr-brand img { height: 32px; }
+  .hdr-div { height: 26px; }
+  .hdr-title b { font-size: .92rem; }
+  .hdr-actions { gap: 6px; }
+  .hdr-actions .btn { min-height: 34px; padding: 0 10px; }
+  .hdr-actions .btn .txt { display: none; }
+}
+@media (max-width: 1100px) {
+  .panel { grid-template-columns: minmax(0, 1fr); }
+  .drawer { box-shadow: 0 -14px 28px -22px #14314f40; }
+  .drawer-in { position: static; padding-bottom: 22px; }
+  .drawer::after { display: none; }
+  .hero { grid-template-columns: 200px minmax(0, 1fr); }
+  .hero-art { width: 200px; height: 112px; }
+  .hero-side { grid-column: 1 / -1; justify-items: start; }
+}
+@media (max-width: 760px) {
+  .wrap { padding: 0 16px; }
+  .hero { grid-template-columns: minmax(0, 1fr); gap: 16px; padding-top: 16px; }
+  .hero-art { width: 100%; height: 132px; }
+  .hero h1 { font-size: 2rem; }
+  .hero-actions .btn { flex: 1 1 auto; }
+  .hero-side, .toggle { width: 100%; }
+  .toggle a { flex: 1; padding: 0 10px; }
+  .lead h2 { font-size: 1.15rem; }
+  .lead p { font-size: .9rem; }
+  .gcards { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 6px; }
+  .gcard { flex: none; width: 236px; scroll-snap-align: start; }
+  .trail-head h2 { font-size: 1.12rem; }
+  .seg { margin-left: 0; }
+  .diagram { padding: 16px 12px 14px; }
+  .trail-legend .hint { margin-left: 0; }
+  .pfoot { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+  .pfoot a { padding: 12px 6px; }
+  .frame { padding: 18px 14px 18px; }
+  .ttable thead { display: none; }
+  .ttable, .ttable tbody, .ttable tr, .ttable th, .ttable td { display: block; width: 100%; }
+  .ttable tr { padding: 12px 12px 12px 14px; border-bottom: 1px solid var(--line); }
+  .ttable tbody tr:last-child { border-bottom: 0; }
+  .ttable th, .ttable td { padding: 3px 0; border: 0; }
+  .ttable tr.on { box-shadow: inset 3px 0 0 var(--brick); }
+  .ttable tr.on > :first-child { box-shadow: none; }
+  .ttable tr.sel { background: var(--rose); }
+  .ttable tr.sel > * { background: transparent; }
+  .ttable td.stepc { margin-bottom: 4px; }
+  .ttable td.empty { display: none; }
+  .swipe { display: flex; align-items: center; gap: 6px; margin-bottom: 10px; font-size: .74rem; font-weight: 600; color: var(--muted); }
+  .swipe .icon { width: 14px; height: 14px; }
+}
+@media (max-width: 420px) {
+  .hdr { gap: 10px 8px; }
+  .hdr-brand { gap: 8px; }
+  .hdr-brand img { height: 28px; }
+  .hdr-div { display: none; }
+  .hdr-title b { font-size: .88rem; }
+  .hdr-actions { gap: 5px; }
+  .hdr-actions .btn { padding: 0 9px; }
+}
+</style>
+</head>
+<body>
+
+<!-- Line icons: stroke 1.9, round caps, currentColor -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></symbol>
+    <symbol id="i-map" viewBox="0 0 24 24"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></symbol>
+    <symbol id="i-cube" viewBox="0 0 24 24"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9z"/><path d="m4 7.5 8 4.5 8-4.5M12 12v9"/></symbol>
+    <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></symbol>
+    <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 9"/></symbol>
+    <symbol id="i-trail" viewBox="0 0 24 24"><circle cx="6" cy="19" r="2.5"/><circle cx="18" cy="5" r="2.5"/><path d="M8.5 19H16a3.5 3.5 0 0 0 0-7H8a3.5 3.5 0 0 1 0-7h7.5"/></symbol>
+    <symbol id="i-graph" viewBox="0 0 24 24"><circle cx="5" cy="12" r="2.2"/><circle cx="19" cy="6" r="2.2"/><circle cx="19" cy="18" r="2.2"/><path d="M7.2 12c5 0 5-6 9.6-6M7.2 12c5 0 5 6 9.6 6"/></symbol>
+    <symbol id="i-rows" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7"/></symbol>
+    <symbol id="i-q" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.4a2.5 2.5 0 1 1 3.4 2.4c-.7.3-1 .9-1 1.7M12 17h.01"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M3 5h6a3 3 0 0 1 3 3v12a2.5 2.5 0 0 0-2.5-2.5H3z"/><path d="M21 5h-6a3 3 0 0 0-3 3v12a2.5 2.5 0 0 1 2.5-2.5H21z"/></symbol>
+    <symbol id="i-ext" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+    <symbol id="i-ar" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-al" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
+    <symbol id="i-cr" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+
+    <!-- parchment thumbnails for the date frames (from the map's date chips) -->
+    <symbol id="th-medieval" viewBox="0 0 40 52"><rect width="40" height="52" fill="#e7dabf"/><path d="M6 46V24l4-5 4 5v22M20 46V18l5-8 5 8v28M33 46V28" fill="none" stroke="#9c8558" stroke-width="1.2"/><path d="M0 46h40" stroke="#9c8558"/><path d="M0 49c5-2 8 2 13 0s8 2 13 0 8 2 14 0" fill="none" stroke="#b49c6e"/></symbol>
+    <symbol id="th-print" viewBox="0 0 40 52"><rect width="40" height="52" fill="#e7dabf"/><path d="M-2 34 42 18M-2 44 42 28" stroke="#b49c6e" stroke-width="7" opacity=".55"/><path d="M4 12h6v5H4zM13 9h5v7h-5zM22 13h7v5h-7zM31 10h5v6h-5zM6 22h8v4H6zM18 20h6v5h-6zM28 22h8v4h-8z" fill="#d1bf96" stroke="#9c8558" stroke-width=".7"/></symbol>
+    <symbol id="th-plan" viewBox="0 0 40 52"><rect width="40" height="52" fill="#e7dabf"/><path d="M-2 30C10 22 18 40 42 26" stroke="#c9d6cf" stroke-width="6" fill="none"/><path d="M3 4h9v8H3zM15 5h8v6h-8zM26 3h11v9H26zM3 15h7v7H3zM13 14h10v6H13zM28 15h9v6h-9zM4 36h9v7H4zM16 37h8v10h-8zM27 34h10v6H27zM28 43h9v6h-9z" fill="#d1bf96" stroke="#9c8558" stroke-width=".6"/></symbol>
+    <symbol id="th-modern" viewBox="0 0 40 52"><rect width="40" height="52" fill="#e7dabf"/><path d="M-2 30C10 22 18 40 42 26" stroke="#bfd3d4" stroke-width="6" fill="none"/><path d="M3 4h9v8H3zM15 5h8v6h-8zM26 3h11v9H26zM3 15h7v7H3zM13 14h10v6H13zM28 15h9v6h-9zM4 36h9v7H4zM16 37h8v10h-8zM27 34h10v6H27zM28 43h9v6h-9z" fill="#f4efe2" stroke="#a6957a" stroke-width=".6"/></symbol>
+  </defs>
+</svg>
+
+<!-- ================= Research-directory header ================= -->
+<header class="hdr">
+  <a class="hdr-brand" href="2-directory.html">
+    <img src="../../public/vx-logo.png" alt="VeniceXplorer">
+    <span class="hdr-div" aria-hidden="true"></span>
+    <span class="hdr-title"><b>Research directory</b><small>Everything behind the map</small></span>
+  </a>
+  <a class="hdr-search" href="2-directory.html" role="search" aria-label="Search the research directory"><svg class="icon"><use href="#i-search"/></svg><span>Search places, sources, notes…</span><span class="kbd" style="flex:none">⌘K</span></a>
+  <nav class="hdr-actions" aria-label="Site">
+    <a class="btn" href="1-map.html"><svg class="icon"><use href="#i-map"/></svg><span class="txt">Back to the map</span></a>
+    <a class="btn" href="#" lang="it" aria-label="Italiano">IT</a>
+    <a class="btn navy" href="#">Sign in</a>
+  </nav>
+</header>
+
+<main>
+<div class="wrap">
+  <nav class="crumbs" aria-label="Breadcrumb">
+    <a href="2-directory.html">Research directory</a><span class="sep">›</span>
+    <a href="2-directory.html">Places</a><span class="sep">›</span>
+    <a href="3-rialto.html">Ponte di Rialto</a><span class="sep">›</span>
+    <span aria-current="page">Evidence trail</span>
+  </nav>
+
+  <!-- ================= Compact hero (shared with the Visual view) ================= -->
+  <section class="hero" aria-labelledby="place-title">
+    <span class="hero-art" aria-hidden="true">
+      <svg viewBox="10 0 300 150" preserveAspectRatio="xMidYMid slice">
+        <rect x="0" y="0" width="320" height="150" fill="#efe3c8"/>
+        <g stroke="#8b7650" stroke-width=".5" opacity=".35"><path d="M30 14h40M210 10h52M120 6h30M250 22h30"/></g>
+        <g transform="translate(0 30)" fill="none" stroke="#8b7650" stroke-width="1" stroke-linecap="round">
+          <path d="M0 72h320" opacity=".5"/>
+          <path d="M8 77h22M44 77h30M92 79h18M226 77h28M266 79h20M290 77h22M20 82h16M250 83h24" opacity=".6"/>
+          <path d="M18 68 120 42h80l102 26"/>
+          <path d="M18 72 120 46h80l102 26" opacity=".6"/>
+          <path d="M78 72Q160 18 242 72"/>
+          <path d="M86 72Q160 26 234 72" opacity=".5"/>
+          <path d="M40 62v-7l10-6 10 6v4M60 57v-6l10-6 10 6v4M80 52v-6l10-6 10 6v4M100 47v-6l10-6 10 6v4"/>
+          <path d="M280 62v-7l-10-6-10 6v4M260 57v-6l-10-6-10 6v4M240 52v-6l-10-6-10 6v4M220 47v-6l-10-6-10 6v4"/>
+          <path d="M144 42V26q16-14 32 0v16M150 42V30q10-9 20 0v12M140 26l20-14 20 14"/>
+        </g>
+        <g transform="translate(0 30)" stroke="#8b7650" stroke-width=".5" opacity=".45"><path d="M100 76h120M110 80h100M120 84h80M130 90h60M40 92h30M240 94h36"/></g>
+      </svg>
+    </span>
+    <div>
+      <p class="place-label eyebrow"><span class="rule"></span>Place · San Polo / San Marco</p>
+      <h1 id="place-title">Ponte di Rialto</h1>
+      <p class="aka">Rialto Bridge · Ponte de Rialto</p>
+      <p class="coords">12.33593° E, 45.43804° N · <a href="#">coordinate source</a></p>
+      <div class="hero-actions">
+        <a class="btn main" href="1-map.html"><svg class="icon"><use href="#i-map"/></svg>Open on the map at 1500</a>
+        <a class="btn" href="1-map.html"><svg class="icon"><use href="#i-cube"/></svg>Open in 3D</a>
+        <a class="btn" href="#"><svg class="icon"><use href="#i-link"/></svg>Copy link</a>
+      </div>
+    </div>
+    <div class="hero-side">
+      <nav class="toggle" aria-label="Page view">
+        <a href="3-rialto.html"><svg class="icon"><use href="#i-image"/></svg>Visual</a>
+        <a href="#trail" aria-current="page"><svg class="icon"><use href="#i-trail"/></svg>Evidence trail</a>
+      </nav>
+      <small>Same place, same evidence, shown as a trail</small>
+    </div>
+  </section>
+
+  <!-- ================= What the trail shows ================= -->
+  <section class="lead" aria-labelledby="how">
+    <div>
+      <h2 id="how"><span class="rule"></span>How do we know?</h2>
+      <p>Every shape on the map rests on evidence. Pick a date and one of the six things we grade, then read the trail from left to right: what the map shows, how sure we are, the record that explains it, the sources behind it, the research that uses them and what is still unknown. <b>The brick line is the path you picked.</b></p>
+    </div>
+    <div class="howto" aria-hidden="true">
+      <span><i>1</i>Pick a date</span>
+      <span><i>2</i>Pick what to trace</span>
+      <span class="pathkey"><i>3</i>Follow the brick line</span>
+    </div>
+  </section>
+
+  <!-- 1 · date filmstrip -->
+  <section class="pick" aria-labelledby="pick-date">
+    <div class="pick-h"><h3 id="pick-date"><i>1</i>Pick a date</h3><small>Every map date where a crossing stands here. Each frame’s six squares are its grades: position, footprint, height, roof, appearance, date.</small></div>
+    <nav class="film" aria-label="Map dates for the Ponte di Rialto">
+      <div class="fgroup" style="--n:2"><span>Early crossings · located, not graded</span><div>
+        <a class="fr early" href="#"><svg><use href="#th-medieval"/></svg><span><b>c. 1200</b><em>On boats</em></span></a>
+        <a class="fr early" href="#"><svg><use href="#th-medieval"/></svg><span><b>c. 1346</b><em>On piles</em></span></a>
+      </div></div>
+      <div class="fgroup"><span>Timber bridge</span><div>
+        <a class="fr" href="#"><svg><use href="#th-print"/></svg><span><b>1500</b><span class="fp"><i class="c"></i><i class="c"></i><i class="c"></i><i class="b"></i><i class="b"></i><i class="b"></i></span></span></a>
+      </div></div>
+      <div class="fgroup" style="--n:7"><span>Stone arch with shops · built 1588–1591</span><div>
+        <a class="fr" href="#"><svg><use href="#th-plan"/></svg><span><b>c. 1729</b><span class="fp"><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="b"></i><i class="c"></i></span></span></a>
+        <a class="fr" href="#trail" aria-current="true"><svg><use href="#th-plan"/></svg><span><b>1846</b><span class="fp"><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i></span></span></a>
+        <a class="fr" href="#"><svg><use href="#th-plan"/></svg><span><b>c. 1863</b><span class="fp"><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i></span></span></a>
+        <a class="fr" href="#"><svg><use href="#th-plan"/></svg><span><b>c. 1886</b><span class="fp"><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i></span></span></a>
+        <a class="fr" href="#"><svg><use href="#th-plan"/></svg><span><b>1913</b><span class="fp"><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i></span></span></a>
+        <a class="fr" href="#"><svg><use href="#th-modern"/></svg><span><b>1997</b><span class="fp"><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i></span></span></a>
+        <a class="fr" href="#"><svg><use href="#th-modern"/></svg><span><b>Today</b><span class="fp"><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i></span></span></a>
+      </div></div>
+    </nav>
+  </section>
+
+  <!-- 2 · grade picker -->
+  <section class="pick" id="grades" aria-labelledby="pick-grade">
+    <div class="pick-h"><h3 id="pick-grade"><i>2</i>Pick what to trace at 1846</h3><small>The six things the map grades for every feature</small></div>
+    <nav class="gcards" aria-label="Attribute to trace">
+      <a class="gcard c" href="#"><span class="top"><span class="g c">C</span><span><b>Position</b><em>Inferred</em></span></span><p>No finding is recorded at this date. The coordinate comes from OpenStreetMap relation 2289364.</p><span class="foot"><span>0 findings</span><span>1 source</span></span></a>
+      <a class="gcard c" href="#trail" aria-current="true"><span class="top"><span class="g c">C</span><span><b>Footprint</b><em>Inferred</em></span></span><p>Between the end piers the model matches Rondelet’s 1841 drawing. Its landings and flights miss his plan by more than the audit’s tolerance.</p><span class="foot"><span>1 finding</span><span>3 sources</span><span>2 questions</span></span></a>
+      <a class="gcard c" href="#"><span class="top"><span class="g c">C</span><span><b>Height</b><em>Inferred</em></span></span><p>Most heights are within the 1 m target, but the flights descend 3.87 m to the quay where the plate draws about 2.0 m.</p><span class="foot"><span>1 finding</span><span>1 source</span></span></a>
+      <a class="gcard c" href="#"><span class="top"><span class="g c">C</span><span><b>Roof</b><em>Inferred</em></span></span><p>Canaletto and two photochroms show the shop-row and central roofs. Each shop’s own gable is schematic.</p><span class="foot"><span>1 finding</span><span>3 sources</span></span></a>
+      <a class="gcard c" href="#"><span class="top"><span class="g c">C</span><span><b>Appearance</b><em>Inferred</em></span></span><p>No finding is recorded at 1846. At c. 1729, Canaletto’s view from the south gives Appearance B.</p><span class="foot"><span>0 findings</span><span>see c. 1729</span></span></a>
+      <a class="gcard c" href="#"><span class="top"><span class="g c">C</span><span><b>Date</b><em>Inferred</em></span></span><p>No attribute finding. The record cites six sources that date the stone bridge to 1588–1591.</p><span class="foot"><span>0 findings</span><span>6 sources</span></span></a>
+    </nav>
+    <p class="legend">Evidence grades:<span><i class="g a">A</i>measured</span><span><i class="g b">B</i>depicted</span><span><i class="g c">C</i>inferred</span><span><i class="g d">D</i>placeholder</span><span><i class="g n">N</i>not applicable</span></p>
+  </section>
+
+  <!-- ================= The trail ================= -->
+  <section class="trail" id="trail" aria-labelledby="trail-title">
+    <div class="trail-head">
+      <span class="rule"></span>
+      <h2 id="trail-title">The trail for Footprint <span class="g c">C</span></h2>
+      <nav class="seg" aria-label="Show the trail as"><a href="#trail" aria-current="page"><svg class="icon"><use href="#i-graph"/></svg>Diagram</a><a href="#state-2"><svg class="icon"><use href="#i-rows"/></svg>Table</a></nav>
+    </div>
+    <p class="trail-sub">Ponte di Rialto at 1846. The footprint is inferred: the drawing nearest this date fits the bridge between its end piers, but not its approaches. Select any step to open its entry in the panel.</p>
+
+    <div class="panel">
+      <div class="diagram">
+        <p class="swipe"><svg class="icon"><use href="#i-ar"/></svg>Scroll sideways to follow the trail</p>
+        <div class="cv-scroll" tabindex="0" aria-label="Trail diagram, scrolls sideways on small screens">
+          <div class="cv-inner">
+            <div class="cv-head" aria-hidden="true">
+              <span style="left:0"><i>1</i>Feature</span>
+              <span style="left:152px"><i>2</i>Grade</span>
+              <span style="left:284px"><i>3</i>Map record and finding</span>
+              <span style="left:466px"><i>4</i>Sources</span>
+              <span style="left:668px"><i>5</i>Notes and data</span>
+              <span style="left:844px"><i>6</i>Open questions</span>
+            </div>
+
+            <div class="cv">
+              <svg class="edges" viewBox="0 0 990 588" aria-hidden="true">
+                <!-- also cited -->
+                <path class="e" d="M122 40C138 40 136 118 152 118"/>
+                <path class="e" d="M122 40C138 40 136 162 152 162"/>
+                <path class="e" d="M122 40C138 40 136 206 152 206"/>
+                <path class="e" d="M122 40C138 40 136 250 152 250"/>
+                <path class="e" d="M122 40C138 40 136 294 152 294"/>
+                <path class="e" d="M256 40C270 40 270 238 284 238"/>
+                <path class="e" d="M438 238C452 238 452 172 466 172"/>
+                <path class="e" d="M438 238C452 238 452 290 466 290"/>
+                <path class="e" d="M640 40C654 40 654 188 668 188"/>
+                <path class="e" d="M640 172C654 172 654 70 668 70"/>
+                <path class="e" d="M640 172C654 172 654 188 668 188"/>
+                <path class="e" d="M640 290C654 290 654 188 668 188"/>
+                <path class="e" d="M640 404C654 404 654 352 668 352"/>
+                <path class="e" d="M640 404C654 404 654 476 668 476"/>
+                <path class="e" d="M816 70C830 70 830 176 844 176"/>
+                <path class="e" d="M816 352C830 352 830 352 844 352"/>
+                <!-- same place, context -->
+                <path class="e ctx" d="M256 40C270 40 270 346 284 346"/>
+                <path class="e ctx" d="M438 346C452 346 452 404 466 404"/>
+                <!-- the path picked -->
+                <path class="halo" d="M122 40H844"/>
+                <path class="on" d="M122 40H844"/>
+                <circle class="dot" cx="122" cy="40" r="4"/><circle class="dot" cx="152" cy="40" r="4"/>
+                <circle class="dot" cx="256" cy="40" r="4"/><circle class="dot" cx="284" cy="40" r="4"/>
+                <circle class="dot" cx="438" cy="40" r="4"/><circle class="dot" cx="466" cy="40" r="4"/>
+                <circle class="dot" cx="640" cy="40" r="4"/><circle class="dot" cx="668" cy="40" r="4"/>
+                <circle class="dot" cx="816" cy="40" r="4"/><circle class="dot" cx="844" cy="40" r="4"/>
+              </svg>
+
+              <!-- 1 feature -->
+              <a class="nd feat on" href="3-rialto.html" style="left:0;top:12px;width:122px">
+                <span class="k">Feature · 1846</span>
+                <span class="t">Ponte di Rialto</span>
+                <p>Stone arch with shops</p>
+                <span class="m">San Polo / San Marco</span>
+                <span class="row"><span class="passed"><svg class="icon"><use href="#i-check"/></svg>Passed review</span></span>
+              </a>
+
+              <!-- 2 grades -->
+              <a class="nd gr big on" href="#grades" style="left:152px;top:12px;width:104px"><span class="g c">C</span><span><b>Footprint</b><small>Inferred</small></span></a>
+              <span class="subhead" style="left:152px;top:84px">Other grades</span>
+              <a class="nd gr" href="#grades" style="left:152px;top:100px;width:104px"><span class="g c">C</span><b>Position</b></a>
+              <a class="nd gr" href="#grades" style="left:152px;top:144px;width:104px"><span class="g c">C</span><b>Height</b></a>
+              <a class="nd gr" href="#grades" style="left:152px;top:188px;width:104px"><span class="g c">C</span><b>Roof</b></a>
+              <a class="nd gr" href="#grades" style="left:152px;top:232px;width:104px"><span class="g c">C</span><b>Appearance</b></a>
+              <a class="nd gr" href="#grades" style="left:152px;top:276px;width:104px"><span class="g c">C</span><b>Date</b></a>
+
+              <!-- 3 map record and finding -->
+              <a class="nd on" href="#state-2" style="left:284px;top:12px;width:154px">
+                <span class="k">Map record · finding</span>
+                <span class="t">Footprint C · 1846</span>
+                <p>Between the end piers the model matches Rondelet’s 1841 drawing. Its landings and flights miss his plan by more than the tolerance.</p>
+                <span class="mn">ponte-di-rialto · San Polo</span>
+              </a>
+              <a class="nd" href="#state-2" style="left:284px;top:212px;width:154px">
+                <span class="k">Map record · also cited</span>
+                <span class="t">Cited, no finding</span>
+                <p>The 2011 survey and the modern steps in OSM</p>
+              </a>
+              <a class="nd ctx" href="#state-2" style="left:284px;top:320px;width:154px">
+                <span class="k">Same place · context</span>
+                <span class="t">The bridge’s approaches</span>
+                <p>1846 parcels at both ends, checked on the Austrian cadastre. Not on the record.</p>
+              </a>
+
+              <!-- 4 sources -->
+              <a class="nd sel" href="#drawer" style="left:466px;top:12px;width:174px">
+                <span class="open" title="Open in the panel"><svg class="icon"><use href="#i-cr"/></svg></span>
+                <span class="k">Source · Book · 1841</span>
+                <span class="t">Rondelet, Saggio storico sul ponte di Rialto</span>
+                <span class="row"><span class="rights"><svg class="icon"><use href="#i-check"/></svg>Cleared</span><span class="m" style="margin:0">Cited in 3 files</span></span>
+              </a>
+              <a class="nd" href="#" style="left:466px;top:146px;width:174px">
+                <span class="k">Source · Article · 2011</span>
+                <span class="t">Guerra and Fanello, survey of the Ponte di Rialto</span>
+                <span class="row"><span class="rights unverified"><svg class="icon"><use href="#i-q"/></svg>Unverified</span><span class="m" style="margin:0">Cited in 2 files</span></span>
+              </a>
+              <a class="nd" href="#" style="left:466px;top:264px;width:174px">
+                <span class="k">Source · Map feature</span>
+                <span class="t">OSM way 450089474 · steps</span>
+                <span class="row"><span class="rights"><svg class="icon"><use href="#i-check"/></svg>Cleared</span><span class="m" style="margin:0">Cited in 2 files</span></span>
+              </a>
+              <a class="nd held" href="#" style="left:466px;top:378px;width:174px">
+                <span class="k">Source · Archive record</span>
+                <span class="t">Austrian cadastre, San Marco sheet II</span>
+                <span class="mn">ASVE_MA_003229 · 1838–1846</span>
+                <span class="row"><span class="rights restricted"><svg class="icon"><use href="#i-lock"/></svg>Restricted · awaiting clearance</span></span>
+                <span class="m">Catalogue text only · in 9 files</span>
+              </a>
+
+              <!-- 5 notes and data -->
+              <a class="nd on" href="#" style="left:668px;top:12px;width:148px">
+                <span class="k">Research note</span>
+                <span class="t">Dated views and measured survey leads</span>
+                <span class="m">42 sources · 13 questions cite it</span>
+              </a>
+              <a class="nd" href="#" style="left:668px;top:162px;width:148px">
+                <span class="k">Atlas code · 2 files</span>
+                <span class="mn">evidence-landmarks.js<br>review-reader.js</span>
+              </a>
+              <a class="nd" href="#" style="left:668px;top:326px;width:148px">
+                <span class="k">Research note</span>
+                <span class="t">Rialto and Accademia parcel reconciliation pilot</span>
+                <span class="m">10 sources · 1846</span>
+              </a>
+              <a class="nd held" href="#" style="left:668px;top:450px;width:148px">
+                <span class="k">Data file · withheld</span>
+                <span class="t">Rialto to Accademia parcel reconciliation</span>
+                <span class="row"><span class="rights restricted"><svg class="icon"><use href="#i-lock"/></svg>Catalogue text only</span></span>
+                <span class="m">No GitHub link</span>
+              </a>
+              <span class="more-note" style="left:668px;top:568px">+7 more files cite the sheet</span>
+
+              <!-- 6 open questions -->
+              <a class="nd on" href="3-rialto.html#questions" style="left:844px;top:12px;width:146px">
+                <span class="qs qs--source">Needs a source</span>
+                <p>The model’s ground length is unresolved. Guerra and Fanello’s survey would check it.</p>
+              </a>
+              <a class="nd" href="3-rialto.html#questions" style="left:844px;top:150px;width:146px">
+                <span class="qs qs--source">Needs a source</span>
+                <p>The 2011 numeric survey is known only from its abstract.</p>
+              </a>
+              <span class="more-note" style="left:844px;top:240px">+2 more cite the same note</span>
+              <a class="nd" href="3-rialto.html#questions" style="left:844px;top:326px;width:146px">
+                <span class="qs qs--rights">On hold for rights</span>
+                <p>No written clearance yet for any use of the Austrian cadastre sheets of 1838–1846.</p>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="trail-legend">
+          <span><svg viewBox="0 0 28 10" aria-hidden="true"><path d="M2 5h24" stroke="#f6d4d6" stroke-width="8" stroke-linecap="round"/><path d="M2 5h24" stroke="#970610" stroke-width="2.4" stroke-linecap="round"/></svg>The path picked</span>
+          <span><svg viewBox="0 0 28 10" aria-hidden="true"><path d="M1 5h26" stroke="#cdd3db" stroke-width="1.6"/></svg>Also cited</span>
+          <span><svg viewBox="0 0 28 10" aria-hidden="true"><path d="M1 5h26" stroke="#9ca3af" stroke-width="1.6" stroke-dasharray="5 4"/></svg>Same place, not on the bridge’s map record</span>
+          <span><svg class="icon lock" aria-hidden="true"><use href="#i-lock"/></svg>Restricted: catalogue description only</span>
+          <span class="hint">Other grades: pick a card above</span>
+        </div>
+      </div>
+
+      <!-- the open detail drawer -->
+      <aside class="drawer" id="drawer" aria-labelledby="dr-title">
+       <div class="drawer-in">
+        <div class="dr-top"><span class="eyebrow"><span class="rule"></span>Step 4 · on the path picked</span><a class="dr-x" href="#trail" aria-label="Close the panel"><svg class="icon"><use href="#i-x"/></svg></a></div>
+        <p class="dr-kind"><svg class="icon"><use href="#i-book"/></svg>Book · Source<span class="rights"><svg class="icon"><use href="#i-check"/></svg>Cleared</span></p>
+        <h3 id="dr-title">Saggio storico sul ponte di Rialto in Venezia, p. 26 and tav. IV</h3>
+        <p class="dr-by">Antonio Rondelet · 1841 · Internet Archive</p>
+        <div class="dr-actions">
+          <a class="btn sm main" href="#"><svg class="icon"><use href="#i-ext"/></svg>Open the original</a>
+          <a class="btn sm" href="#"><svg class="icon"><use href="#i-copy"/></svg>Copy citation</a>
+          <a class="btn sm" href="#"><svg class="icon"><use href="#i-link"/></svg>Copy link</a>
+        </div>
+
+        <div class="dsec">
+          <h4>What it shows and how the research uses it</h4>
+          <p>Rondelet’s history of the Rialto Bridge, printed in Mantua in 1841 after a French edition of 1837. Page 26 and plate IV are cited for the bridge’s form and dimensions.</p>
+        </div>
+
+        <div class="dsec dlinks">
+          <div>
+            <h4><svg class="icon"><use href="#i-al"/></svg>Feeds</h4>
+            <ul class="links">
+              <li>2 findings at 1846: Footprint C, Height C</li>
+              <li>2 open questions on the bridge’s dimensions</li>
+            </ul>
+          </div>
+          <div>
+            <h4><svg class="icon"><use href="#i-ar"/></svg>Cited in 3 files</h4>
+            <ul class="links">
+              <li><a href="#">Dated views and measured survey leads</a><small>research/notes/city/landmark-source-comparisons.md</small></li>
+              <li><a href="#">Atlas code</a><small>src/evidence-landmarks.js</small></li>
+              <li><a href="#">Atlas code</a><small>src/review-reader.js</small></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="dsec">
+          <h4>Map records citing this source</h4>
+          <p class="rec-title">Ponte di Rialto · Stone arch with shops · San Polo · 1846</p>
+          <p class="mono">Mantova: fratelli Negretti, 1841 · p. 26, Tav. III and Tav. IV</p>
+          <p class="finding"><span class="g c">C</span><span><b>Footprint.</b> Rondelet’s measured drawing (1837 in French, 1841 in Italian) is the survey nearest to this edition. … Those approaches miss the plan by more than the audit’s tolerance, so the footprint is C, although the bridge between the end piers matches the drawing.</span></p>
+          <p class="finding"><span class="g c">C</span><span><b>Height.</b> Re-checks of the built model on 29 November 2026 found most of its heights within the audit’s 1 m target. … That relative height misses the plate by 1.9 m, because the scene draws the quay at the level of the water, so the height stays C.</span></p>
+          <p class="mono" style="margin-top:8px">6 more records for the same feature: c. 1729 · c. 1863 · c. 1886 · 1913 · 1997 · Today</p>
+        </div>
+
+        <div class="dsec">
+          <h4>Record</h4>
+          <dl>
+            <dt>Creator</dt><dd>Antonio Rondelet</dd>
+            <dt>Date</dt><dd>1841</dd>
+            <dt>Holder</dt><dd>Internet Archive</dd>
+            <dt>Type</dt><dd>Book</dd>
+            <dt>Reuse</dt><dd><span class="rights"><svg class="icon"><use href="#i-check"/></svg>Cleared</span></dd>
+            <dt>Link</dt><dd><a class="url" href="#">archive.org/details/bub_gb_BxgZGCNA6pcC/page/n39/mode/1up</a></dd>
+          </dl>
+        </div>
+
+        <div class="dsec">
+          <h4>Used for</h4>
+          <div class="tags"><span class="tag date">1500</span><span class="tag date">c. 1729</span><span class="tag date">1846</span><span class="tag date">c. 1863</span><span class="tag date">c. 1886</span><span class="tag date">1913</span><span class="tag date">1997</span><span class="tag date">Today</span><span class="tag">San Polo</span></div>
+        </div>
+
+        <a class="dr-more" href="2-directory.html">Open the full entry in the directory<svg class="icon"><use href="#i-ar"/></svg></a>
+       </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ================= Page footer links ================= -->
+  <footer class="pfoot">
+    <a href="3-rialto.html"><span class="ic"><svg class="icon"><use href="#i-al"/></svg></span><b>Back to the visual page</b><small>The bridge’s story, forms and sources in pictures</small></a>
+    <a href="3-rialto.html#questions"><span class="ic"><svg class="icon"><use href="#i-q"/></svg></span><b>All questions about this bridge</b><small>8 open questions across every date</small></a>
+    <a class="go" href="3-rialto.html#submit"><span class="ic"><svg class="icon"><use href="#i-plus"/></svg></span><b>Submit a source or correction</b><small>Know a survey, a view or a document? Send it in.</small></a>
+  </footer>
+</div>
+</main>
+
+<!-- ================= State 2 · the same trail as a table ================= -->
+<section class="states" aria-labelledby="state-2-title">
+  <div class="wrap">
+    <div class="frame-cap" id="state-2">
+      <span class="state">State 2</span>
+      <b id="state-2-title">Table view: the Diagram | Table switch set to Table</b>
+      <small>The same trail, row by row, for readers who prefer a list to a diagram. It replaces the diagram and the panel; everything above it on the page stays the same. Rows with a brick edge are the path picked.</small>
+    </div>
+    <div class="frame">
+      <div class="trail-head">
+        <span class="rule"></span>
+        <h2>The trail for Footprint <span class="g c">C</span></h2>
+        <nav class="seg" aria-label="Show the trail as"><a href="#trail"><svg class="icon"><use href="#i-graph"/></svg>Diagram</a><a href="#state-2" aria-current="page"><svg class="icon"><use href="#i-rows"/></svg>Table</a></nav>
+      </div>
+      <p class="trail-sub">Ponte di Rialto at 1846 · 13 rows · the selected source is shaded</p>
+      <table class="ttable">
+        <thead><tr><th style="width:124px">Step</th><th style="width:28%">Entry</th><th>What it says</th><th style="width:200px">Reuse or status</th><th style="width:170px">Links</th></tr></thead>
+        <tbody>
+          <tr class="on"><td class="stepc"><span class="stepno"><i>1</i>Feature</span></td><th>Ponte di Rialto · 1846</th><td class="what">Stone arch with shops · San Polo / San Marco</td><td><span class="passed"><svg class="icon"><use href="#i-check"/></svg>Passed review</span></td><td>23 notes and data files</td></tr>
+          <tr class="on"><td class="stepc"><span class="stepno"><i>2</i>Grade</span></td><th><span class="gcell"><span class="g c">C</span>Footprint</span></th><td class="what">Inferred</td><td class="empty">—</td><td>1 finding · 3 sources</td></tr>
+          <tr class="on"><td class="stepc"><span class="stepno"><i>3</i>Finding</span></td><th>Map record ponte-di-rialto, 1846</th><td class="what">Between the end piers the model matches Rondelet’s 1841 drawing; its landings and flights miss his plan by more than the audit’s tolerance.</td><td class="empty">—</td><td>Cites Rondelet</td></tr>
+          <tr class="on sel"><td class="stepc"><span class="stepno"><i>4</i>Source</span></td><th>Rondelet, Saggio storico sul ponte di Rialto in Venezia (1841), p. 26 and tav. IV</th><td class="what">Cited for the bridge’s form and dimensions.</td><td><span class="rights"><svg class="icon"><use href="#i-check"/></svg>Cleared</span></td><td>Cited in 3 files</td></tr>
+          <tr><td class="stepc"><span class="stepno"><i>4</i>Source</span></td><th>Guerra and Fanello, Il rilievo dei monumenti come strumento di conoscenza (2011)</th><td class="what">Survey study by photogrammetry and laser scanning. The record has no file attached.</td><td><span class="rights unverified"><svg class="icon"><use href="#i-q"/></svg>Unverified</span></td><td>Cited in 2 files</td></tr>
+          <tr><td class="stepc"><span class="stepno"><i>4</i>Source</span></td><th>OpenStreetMap way 450089474 · Ponte di Rialto, steps</th><td class="what">One of the nine ways for the steps and landings, cited as the modern reference for them.</td><td><span class="rights"><svg class="icon"><use href="#i-check"/></svg>Cleared</span></td><td>Cited in 2 files</td></tr>
+          <tr class="held"><td class="stepc"><span class="stepno"><i>4</i>Context</span></td><th>Austrian cadastre, San Marco sheet II (ASVE_MA_003229)</th><td class="what">Catalogue description only: sheet covering the Rialto and San Salvador area.</td><td><span class="rights restricted"><svg class="icon"><use href="#i-lock"/></svg>Restricted · awaiting clearance</span></td><td>Cited in 9 files</td></tr>
+          <tr class="on"><td class="stepc"><span class="stepno"><i>5</i>Note</span></td><th>Dated views and measured survey leads</th><td class="what"><span class="mono">research/notes/city/landmark-source-comparisons.md</span></td><td><span class="rights"><svg class="icon"><use href="#i-check"/></svg>CC BY 4.0</span></td><td>Cites 42 sources</td></tr>
+          <tr><td class="stepc"><span class="stepno"><i>5</i>Note</span></td><th>Rialto and Accademia parcel reconciliation pilot</th><td class="what"><span class="mono">research/notes/city/rialto-accademia-parcel-check.md</span></td><td><span class="rights"><svg class="icon"><use href="#i-check"/></svg>CC BY 4.0</span></td><td>Cites 10 sources</td></tr>
+          <tr class="held"><td class="stepc"><span class="stepno"><i>5</i>Data file</span></td><th>Rialto to Accademia parcel reconciliation</th><td class="what">Withheld until the archive clears that use. Catalogue description only.</td><td><span class="rights restricted"><svg class="icon"><use href="#i-lock"/></svg>Restricted · awaiting clearance</span></td><td>Cites 12 sources</td></tr>
+          <tr class="on"><td class="stepc"><span class="stepno"><i>6</i>Question</span></td><th>The stone Rialto model matches 20 of the 21 dimensions on Rondelet’s 1841 drawing, but its ground length is unresolved.</th><td class="what">What would settle it: Guerra and Fanello’s numeric survey, compared with the model.</td><td><span class="qs qs--source">Needs a source</span></td><td>Holder: Università Iuav di Venezia</td></tr>
+          <tr><td class="stepc"><span class="stepno"><i>6</i>Question</span></td><th>Guerra and Fanello’s 2011 survey is known only from its abstract.</th><td class="what">What would settle it: the same numeric survey, compared with the model.</td><td><span class="qs qs--source">Needs a source</span></td><td>Holder: IUAV</td></tr>
+          <tr><td class="stepc"><span class="stepno"><i>6</i>Question</span></td><th>No written clearance yet for any use of the Austrian cadastre sheets of 1838–1846.</th><td class="what">What would settle it: the archive’s written clearance for each proposed use, with its credit line and any fee.</td><td><span class="qs qs--rights">On hold for rights</span></td><td>Holder: Archivio di Stato di Venezia</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+</body>
+</html>

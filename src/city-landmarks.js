@@ -11,13 +11,21 @@ import { scalziDefinition } from './landmark-scalzi.js'
 import { medievalProcuratie, procuratie1500Anchor, procuratie1500Bearing, procuratie1500Id } from './landmark-procuratie.js'
 import { alaNapoleonica1886Landmark, alaNapoleonicaLandmark } from './landmark-ala-napoleonica.js'
 import { clockTower1500 } from './landmark-clock-tower.js'
+import { dogesPalace } from './landmark-doges-palace.js'
+import { basilica } from './landmark-basilica.js'
+import { loggetta, piazzettaColumns } from './landmark-piazzetta.js'
+import { basilicaAnchor, basilicaBearing, basilicaId, dogesPalaceAnchor, dogesPalaceBearing, dogesPalaceId, loggettaId,
+  piazzettaColumnsAnchor, piazzettaColumnsId } from './san-marco-models.js'
 import { trinita1500 } from './trinita-1500.js'
 import { sanPoloMarketC1729 } from './san-polo-market-c1729.js'
 import { railwayApproach1846 } from './railway-1846-approach.js'
 import { frari1913Edition, frari1913Landmark } from './frari-1913.js'
 import { sanGiorgio1913Crossing } from './san-giorgio-1913.js'
+import { minorIslandsLandmarks } from './minor-islands-landmarks.js'
 import { LandmarkGeometry } from './landmark-geometry.js'
+import { muranoDonatoLandmarks } from './murano-donato-editions.js'
 import { arsenaleGate } from './scene-location.js'
+import { buranoTorcelloLandmarks } from './burano-torcello-sites.js'
 import { lidoSanNicolo } from './lido-san-nicolo.js'
 
 const years = new Map(editions('en').map(({ id, year }) => [id, year]))
@@ -291,7 +299,12 @@ export function landmarkDefinitions(eraId) {
     { id: 'ponte-delle-guglie', coordinate: [12.325543, 45.443652], bearing: -22, build: overview => guglie(year, overview) },
     { id: 'san-stae', coordinate: [12.33064, 45.44132], bearing: 34, build: overview => sanStae(year < 1709, overview, eraId === 'c1729') },
     { id: 'arsenale', coordinate: arsenaleGate, bearing: 6, build: overview => arsenale(year, overview) },
+    { id: dogesPalaceId, coordinate: dogesPalaceAnchor, bearing: dogesPalaceBearing, build: overview => dogesPalace(year, overview) },
+    { id: basilicaId, coordinate: basilicaAnchor, bearing: basilicaBearing, build: basilica },
+    { id: piazzettaColumnsId, coordinate: piazzettaColumnsAnchor, bearing: 0, build: piazzettaColumns },
   ]
+  // Sansovino's Loggetta, built in 1537–1549 against the Campanile, shares the tower's frame.
+  if (year >= 1549) landmarks.push({ id: loggettaId, coordinate: [12.33905, 45.43404], bearing: -20, build: overview => loggetta(year, overview) })
   if (eraId === '1500') landmarks.push(sanLorenzoBridge, eufemiaBellTower1500)
   if (eraId === '1500') landmarks.push({ id: procuratie1500Id, coordinate: procuratie1500Anchor,
     bearing: procuratie1500Bearing, build: medievalProcuratie })
@@ -316,6 +329,9 @@ export function landmarkDefinitions(eraId) {
   const sanNicolo = lidoSanNicolo(eraId)
   if (sanNicolo) landmarks.push(sanNicolo)
   if (year >= 2008) landmarks.push({ id: 'ponte-della-costituzione', coordinate: [12.319437, 45.438842], bearing: -52, build: overview => costituzione(overview) })
+  landmarks.push(...buranoTorcelloLandmarks(eraId))
+  landmarks.push(...minorIslandsLandmarks(eraId))
+  landmarks.push(...muranoDonatoLandmarks(eraId))
   return landmarks
 }
 

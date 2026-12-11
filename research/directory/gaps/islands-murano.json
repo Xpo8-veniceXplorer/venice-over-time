@@ -6,8 +6,8 @@
     ],
     "status": "archive",
     "text": {
-      "en": "The Napoleonic sheets of 1807–1816 record Murano around 1810, after the suppressions of 1806–1810 had begun but before most of the demolitions dated here. Carried back to c. 1729 they support only C. The ASVe shows the series only on reading-room terminals, and neither the Murano sheets’ own survey date nor whether Murano forms its own group was checked.",
-      "it": "I fogli napoleonici del 1807–1816 registrano Murano intorno al 1810, dopo l’inizio delle soppressioni del 1806–1810 ma prima della maggior parte delle demolizioni qui datate. Riportati al 1729 circa danno solo C. L’Archivio di Stato mostra la serie solo dalle postazioni della sala di studio, e non si sono verificati né la data di rilievo dei fogli di Murano né se Murano formi un gruppo a sé."
+      "en": "CIRCE identifies Murano as a separate census district, 2704212. Records for scans 005438 and 005440 establish where to find the main-island maps. The 1834 update on 005440 does not establish the survey date. The surviving churches and convents around 1810 still need to be read on the sheets before using them as comparisons for c. 1729.",
+      "it": "CIRCE identifica Murano come comune censuario distinto, 2704212. Le schede delle scansioni 005438 e 005440 localizzano le mappe dell’isola principale. L’aggiornamento del 1834 sul foglio 005440 non data il rilievo. Per usarle come confronto per il 1729 circa, occorre leggere sulle mappe quali chiese e conventi fossero ancora presenti attorno al 1810."
     },
     "settle": {
       "en": "A reading-room consultation or reproduction order of the Murano sheets, recording their survey date and which churches, convents and palaces stood and where.",
@@ -15,7 +15,8 @@
     },
     "holder": "Archivio di Stato di Venezia",
     "notes": [
-      "research/notes/registers/islands-murano.md"
+      "research/notes/registers/islands-murano.md",
+      "research/notes/registers/gaps-cartography-murano.md"
     ]
   },
   {
@@ -33,7 +34,8 @@
       "it": "Un atto di demolizione datato, oppure lo stato della chiesa nei fogli austriaci del 1838–1846, e una fonte datata per ciò che sorge sul suo sito in campo Santo Stefano."
     },
     "notes": [
-      "research/notes/registers/islands-murano.md"
+      "research/notes/registers/islands-murano.md",
+      "research/notes/registers/gaps-cartography-murano.md"
     ]
   },
   {
@@ -52,7 +54,8 @@
     },
     "holder": "IUAV, Centro CIRCE",
     "notes": [
-      "research/notes/registers/islands-murano.md"
+      "research/notes/registers/islands-murano.md",
+      "research/notes/registers/gaps-cartography-murano.md"
     ]
   },
   {
@@ -70,7 +73,8 @@
       "it": "La scheda di catalogo del detentore e una copia ad alta risoluzione di ciascuna, con la data; per la pianta 1:5000, una copia adattabile ai canali."
     },
     "notes": [
-      "research/notes/registers/islands-murano.md"
+      "research/notes/registers/islands-murano.md",
+      "research/notes/registers/gaps-cartography-murano.md"
     ]
   },
   {
@@ -80,15 +84,16 @@
     ],
     "status": "source",
     "text": {
-      "en": "Zanetti’s Guida di Murano (1866), the fullest description of the island around 1863, with its glassworks, churches and lithographed views, could not be read: Google Books refused automated access.",
-      "it": "La Guida di Murano di Zanetti (1866), la descrizione più completa dell’isola intorno al 1863, con vetrerie, chiese e vedute litografiche, non si è potuta leggere: Google Libri ha negato l’accesso automatico."
+      "en": "The Google Books record for Zanetti’s Guida di Murano gives Antonelli, 1866 and 416 pages. Sample page requests returned placeholders and the public PDF and EPUB did not yield a usable copy. The guide’s glassworks, churches and lithographic views remain unread.",
+      "it": "La scheda Google Libri della Guida di Murano di Zanetti indica Antonelli, 1866 e 416 pagine. Le pagine campionate hanno restituito immagini sostitutive e il PDF e l’EPUB pubblici non hanno dato una copia utilizzabile. Restano da leggere i passi su vetrerie e chiese e le vedute litografiche."
     },
     "settle": {
       "en": "A reading of the guide, in the Google Books full view or the 1996 facsimile, recording the glassworks and buildings it places and the dates it gives.",
       "it": "Una lettura della guida, nella vista completa di Google Libri o nella ristampa anastatica del 1996, che registri le vetrerie e gli edifici che colloca e le date che fornisce."
     },
     "notes": [
-      "research/notes/registers/islands-murano.md"
+      "research/notes/registers/islands-murano.md",
+      "research/notes/registers/gaps-cartography-murano.md"
     ]
   },
   {
@@ -98,15 +103,16 @@
     ],
     "status": "source",
     "text": {
-      "en": "No dated plan or photograph of Murano for 1913 was found. Murano lies on IGM 1:25,000 sheet 51 II NE “Venezia”, but no edition of that sheet between 1887 and 1920 was found online.",
-      "it": "Non si è trovata alcuna pianta o fotografia di Murano datata al 1913. Murano sta sulla tavoletta IGM 1:25.000 51 II NE «Venezia», ma non si è trovata in rete un’edizione della tavoletta tra il 1887 e il 1920."
+      "en": "Baedeker’s 1913 itinerary locates churches, landings and named glassworks on Murano. An island-wide dated plan or photographs and the survey date of a suitable edition of IGM sheet 51 II NE are still missing.",
+      "it": "L’itinerario del Baedeker del 1913 localizza a Murano chiese, approdi e vetrerie nominate. Restano da reperire una pianta o fotografie datate con copertura dell’isola e la data di rilievo di un’edizione pertinente del foglio IGM 51 II NE."
     },
     "settle": {
       "en": "An edition of IGM sheet 51 II NE between 1887 and 1920 with its survey date, or a dated plan or photographs of Murano around 1913.",
       "it": "Un’edizione della tavoletta IGM 51 II NE tra il 1887 e il 1920 con la data di rilievo, oppure una pianta o fotografie datate di Murano intorno al 1913."
     },
     "notes": [
-      "research/notes/registers/islands-murano.md"
+      "research/notes/registers/islands-murano.md",
+      "research/notes/registers/gaps-cartography-murano.md"
     ]
   },
   {
@@ -124,7 +130,8 @@
       "it": "Una lettura delle schede di Murano in un browser, che registri per ciascun edificio la datazione, i piani e il tetto, e la base catastale delle date."
     },
     "notes": [
-      "research/notes/registers/islands-murano.md"
+      "research/notes/registers/islands-murano.md",
+      "research/notes/registers/gaps-cartography-murano.md"
     ]
   },
   {
@@ -142,7 +149,8 @@
       "it": "Un adattamento storico dell’isoletta: la xilografia adattata con punti di controllo, i fogli napoleonici, o i fogli austriaci quando l’autorizzazione per le isole sarà confermata."
     },
     "notes": [
-      "research/notes/registers/islands-murano.md"
+      "research/notes/registers/islands-murano.md",
+      "research/notes/registers/gaps-cartography-murano.md"
     ]
   },
   {
@@ -160,7 +168,8 @@
       "it": "Una pianta o fotografia datata del 1912–1934 che mostri il traliccio in ferro e la cavana del guardiano."
     },
     "notes": [
-      "research/notes/registers/islands-murano.md"
+      "research/notes/registers/islands-murano.md",
+      "research/notes/registers/gaps-cartography-murano.md"
     ]
   },
   {
@@ -170,8 +179,8 @@
     ],
     "status": "source",
     "text": {
-      "en": "The national black-and-white orthophoto (layer “1994”) is recorded as flown in August 1996 over the city, but its flight-date query over Murano failed with a server error on 11 December 2026, and its redistribution terms are unresolved. Until both are settled it grades presence at B, not footprints at A.",
-      "it": "L’ortofoto nazionale in bianco e nero (strato «1994») risulta volata nell’agosto 1996 sulla città, ma la richiesta della data di volo su Murano è fallita per un errore del server l’11 dicembre 2026 e i termini di ridistribuzione non sono chiariti. Finché entrambi non sono risolti dà la presenza di grado B, non impronte di grado A."
+      "en": "National AIMA record 128090w dates the orthophoto to August 1996 at the samples on Murano, Serenella and San Mattia, before the edition date of 17 September 1997. This meets the sampled date requirement. Reuse terms and full parcel comparisons remain open.",
+      "it": "Il record nazionale AIMA 128090w data l’ortofoto all’agosto 1996 nei campioni di Murano, Serenella e San Mattia, prima del 17 settembre 1997, data dell’edizione. Il requisito di datazione nei punti campionati è soddisfatto. Restano aperti il riuso e i confronti particellari completi."
     },
     "settle": {
       "en": "A successful flight-date query over Murano, or the AIMA metadata for the flight, and the terms for reuse of the image.",
@@ -179,7 +188,8 @@
     },
     "holder": "Ministero dell'Ambiente (Geoportale Nazionale)",
     "notes": [
-      "research/notes/registers/islands-murano.md"
+      "research/notes/registers/islands-murano.md",
+      "research/notes/registers/gaps-cartography-murano.md"
     ]
   }
 ]

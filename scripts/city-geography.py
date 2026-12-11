@@ -77,8 +77,8 @@ build_masks = []
 masked_surfaces = {}
 
 
-def surface(name, kind, first, last, geometry, exclude_buildings=False):
-    periods.append(feature(geometry, id=name, kind=kind, first=first, last=last))
+def surface(name, kind, first, last, geometry, exclude_buildings=False, **properties):
+    periods.append(feature(geometry, id=name, kind=kind, first=first, last=last, **properties))
     if exclude_buildings:
         build_masks.append((first, last, geometry))
         masked_surfaces[name] = geometry
@@ -1872,9 +1872,18 @@ if __name__ == '__main__':
     pipelines = bake.Context(project, geographic)
     pipelines.landmark_models = landmark_models()
     event_water = bake.event_surfaces(pipelines, surface)
-    # The island areas' dated land and water, before the extraction so that their water masks the stock too.
+    # The island areas' dated land and water join the published revisions and mask the island walls, but no city
+    # pipeline reads them: island water far from a city wall would still change its overlay with the city's masks. City
+    # stock on island ground gives way to the island stock in any case (extract_buildings).
     island_inputs = islands.load_inputs()
-    island_record = islands.surfaces(surface, island_inputs)
+    islands.reader_inputs(island_inputs)
+    island_periods, island_masks_dated = [], []
+
+    def island_surface(name, kind, first, last, geometry, exclude_buildings=False, **properties):
+        island_periods.append(feature(geometry, id=name, kind=kind, first=first, last=last, **properties))
+        if exclude_buildings:
+            island_masks_dated.append((first, last, geometry))
+    island_record = islands.surfaces(island_surface, island_inputs)
     # The registered c. 1729 and 1846 plans draw built ground and gardens where these two schematic lagoon
     # traces overlap land that the 1808 register maps (research/notes/city/period-city.md), so the register wins there.
     trimmed_traces = {name: trim_to_register(name, pipelines.register_land)
@@ -1911,7 +1920,7 @@ if __name__ == '__main__':
     for scene in giudecca_scenes.values():
         periods.extend(scene['features'])
     surface('redentore-pre-church-site', 'site-locator', 0, 0, project(Point(12.332519, 45.425252)))
-    persist(OUT / 'revisions.geojson', periods)
+    persist(OUT / 'revisions.geojson', periods + island_periods)
     persist(OUT / 'giudecca-1997.geojson', dated_surfaces(), edition='1997-09-17', attribution=[
         {'credit': '© OpenStreetMap contributors', 'licence': 'https://opendatacommons.org/licenses/odbl/1-0/'},
         {'credit': 'Edifici (CTRN), ARPA Veneto (ARPAV)', 'licence': 'https://creativecommons.org/licenses/by/3.0/',
@@ -2092,9 +2101,8 @@ if __name__ == '__main__':
             if ISLAND_GROUND.intersects(footprint):
                 for index in between(props['first'], props['last']):
                     city_walls[index].append(footprint)
-    # The island landmark models, such as San Nicolò al Lido, clear their plans as the city's do.
-    island_masks = {index: unary_union([geometry for first, last, geometry in build_masks if first <= index <= last] +
-                                       city_walls[index] + [pipelines.landmark_models[index]]) for index in SLOTS}
+    island_masks = {index: unary_union([geometry for first, last, geometry in [*build_masks, *island_masks_dated]
+                                        if first <= index <= last] + city_walls[index]) for index in SLOTS}
     islands.stock(building, evidence, island_masks, island_inputs, island_record)
     # The parts that tag their own roof (research/data/period-city/tagged-roofs.json) reach its top in the overview ridges too.
     bake.ridges_to_rise(buildings)

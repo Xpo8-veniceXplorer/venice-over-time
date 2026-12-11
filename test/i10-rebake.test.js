@@ -107,8 +107,7 @@ test('the Molino Stucky stands in 1997 on its held envelope, with the orthophoto
 })
 
 test('each landmark clearance holds every vertex of the models its editions draw', () => {
-  const ids = { 'san-stae-medieval': 'san-stae', 'san-stae': 'san-stae', salute: 'santa-maria-della-salute', redentore: 'il-redentore',
-    'lido-san-nicolo-1500': 'lido-san-nicolo-1500', 'lido-san-nicolo': 'lido-san-nicolo' }
+  const ids = { 'san-stae-medieval': 'san-stae', 'san-stae': 'san-stae', salute: 'santa-maria-della-salute', redentore: 'il-redentore' }
   for (const [name, site] of Object.entries(cutouts.sites)) {
     for (const era of site.editions) {
       const { model } = landmarkModels(era).find(({ id }) => id === ids[name])

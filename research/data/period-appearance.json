@@ -127,6 +127,32 @@
       "url": "https://www.rct.uk/collection/400517/venice-the-molo-with-the-prisons-and-the-doges-palace",
       "note": { "en": "The painting shows the basin front and grey roofs on the basin wing and the south end of the canal wing. The review inspected the public-domain Wikimedia Commons reproduction.", "it": "Il dipinto mostra il fronte sul bacino e i tetti grigi dell’ala sul bacino e dell’estremità sud dell’ala sul rio. La revisione ha esaminato la riproduzione di pubblico dominio su Wikimedia Commons." }
     },
+    "palazzo-ducale-bellini-1496": {
+      "kind": "painting",
+      "title": { "en": "Gentile Bellini, Processione in piazza San Marco, 1496, Gallerie dell’Accademia, cat. 567", "it": "Gentile Bellini, Processione in piazza San Marco, 1496, Gallerie dell’Accademia, cat. 567" },
+      "url": "https://www.gallerieaccademia.it/opera/processione-in-piazza-san-marco/",
+      "note": { "en": "At its right edge the painting shows the north end of the Piazzetta front: the arcade, the loggia and the upper wall in a pink and white lozenge pattern.", "it": "Al margine destro il dipinto mostra l’estremità nord del fronte sulla Piazzetta: il portico, la loggia e il paramento superiore a losanghe rosa e bianche." },
+      "scope": { "buildingId": "palazzo-ducale", "eraIds": ["1500"], "fields": ["colour"] }
+    },
+    "palazzo-ducale-canaletto-1743": {
+      "kind": "painting",
+      "title": { "en": "Canaletto, Venice: The Molo with the Prisons and the Doges’ Palace, 1743, Royal Collection RCIN 400517", "it": "Canaletto, Venezia: il Molo con le Prigioni e il Palazzo Ducale, 1743, Royal Collection RCIN 400517" },
+      "url": "https://www.rct.uk/collection/400517/venice-the-molo-with-the-prisons-and-the-doges-palace",
+      "note": { "en": "The painting shows the basin front with its arcade, loggia and pink and white lozenge wall under a crenellated parapet.", "it": "Il dipinto mostra il fronte sul bacino con il portico, la loggia e il paramento a losanghe rosa e bianche sotto una merlatura." },
+      "scope": { "buildingId": "palazzo-ducale", "eraIds": ["c1729"], "fields": ["colour"] }
+    },
+    "piazzetta-columns-itwiki": {
+      "kind": "study",
+      "title": { "en": "Italian Wikipedia, ‘Colonne di San Marco e San Todaro’", "it": "Wikipedia in italiano, ‘Colonne di San Marco e San Todaro’" },
+      "url": "https://it.wikipedia.org/wiki/Colonne_di_San_Marco_e_San_Todaro",
+      "note": { "en": "Names red Egyptian stone for San Todaro’s shaft and Troad stone for San Marco’s, bases of Istrian stone and capitals of pink-streaked Verona stone, a bronze lion and a marble Saint Theodore. It gives no dimensions.", "it": "Indica marmo rosso egiziano per il fusto di San Todaro e marmo troadense per quello di San Marco, basi in pietra d’Istria e capitelli in pietra veronese con striature rosa, un leone in bronzo e un San Teodoro in marmo. Non riporta dimensioni." }
+    },
+    "loggetta-procuratoria": {
+      "kind": "study",
+      "title": { "en": "Procuratoria di San Marco, ‘La Loggetta’", "it": "Procuratoria di San Marco, ‘La Loggetta’" },
+      "url": "https://www.basilicasanmarco.it/basilica/campanile-2/la-loggetta/",
+      "note": { "en": "Dates the Loggetta to 1537–1549, the podium and the side portals to 1663, Antonio Gai’s bronze gate to 1735–37 and the rebuilding after the 1902 collapse to 1912, when the brick side walls were faced with marble. It names marble reliefs and bronze statues but no stones.", "it": "Data la Loggetta al 1537–1549, il podio e i portali laterali al 1663, il cancello in bronzo di Antonio Gai al 1735–37 e la ricostruzione dopo il crollo del 1902 al 1912, quando i fianchi in laterizio furono rivestiti di marmo. Cita rilievi in marmo e statue in bronzo ma nessuna pietra." }
+    },
     "fregnan-facade-drawing": {
       "kind": "study",
       "title": { "en": "Ex-Fregnan Lot 1, AP Iuav elevation NP069743 (Maranelli, fig. 2)", "it": "Ex Fregnan, lotto 1, prospetto AP Iuav NP069743 (Maranelli, fig. 2)" },
@@ -1001,156 +1027,257 @@
         "en": "Giorgione and Titian painted the replacement building in 1508, after the earlier fondaco burned in 1505.",
         "it": "Giorgione e Tiziano affrescarono il nuovo edificio nel 1508, dopo l’incendio del fondaco precedente nel 1505."
       }
+    },
+    "torcello-campanile-photo-2016": {
+      "kind": "colour-photo",
+      "title": {
+        "en": "José Luiz, Campanile – Santa Maria Assunta (Torcello), photograph of 14 September 2016, Wikimedia Commons",
+        "it": "José Luiz, Campanile – Santa Maria Assunta (Torcello), fotografia del 14 settembre 2016, Wikimedia Commons"
+      },
+      "url": "https://commons.wikimedia.org/wiki/File:Campanile_-_Santa_Maria_Assunta_(Torcello)_-_Venice_2016.jpg",
+      "note": {
+        "en": "Shows the brick fabric of the standing bell tower (CC BY-SA 4.0).",
+        "it": "Mostra la muratura in mattoni del campanile conservato (CC BY-SA 4.0)."
+      }
+    },
+    "santa-fosca-monti-1977": {
+      "kind": "monochrome",
+      "title": {
+        "en": "Paolo Monti, Servizio fotografico (Venezia, 1977), BEIC 6358102, Wikimedia Commons",
+        "it": "Paolo Monti, Servizio fotografico (Venezia, 1977), BEIC 6358102, Wikimedia Commons"
+      },
+      "url": "https://commons.wikimedia.org/wiki/File:Paolo_Monti_-_Servizio_fotografico_(Venezia,_1977)_-_BEIC_6358102.jpg",
+      "note": {
+        "en": "Shows the brick walls of Santa Fosca and its portico in 1977, in black and white (CC BY-SA 4.0).",
+        "it": "Mostra in bianco e nero i muri in mattoni di Santa Fosca e del portico nel 1977 (CC BY-SA 4.0)."
+      }
+    },
+    "burano-san-martino-report-2023": {
+      "kind": "document",
+      "title": {
+        "en": "Lionello and Romaro, San Martino bell tower, Burano, proposal card 249 (Patriarcato di Venezia, 2023)",
+        "it": "Lionello e Romaro, campanile di San Martino, Burano, scheda di proposta progettuale 249 (Patriarcato di Venezia, 2023)"
+      },
+      "url": "https://www.patriarcatovenezia.it/ufficio-amministrativo/wp-content/uploads/sites/8/2023/08/scheda-di-proposta-progettuale-249.pdf",
+      "note": {
+        "en": "Describes a brick tower with Istrian stone pediments over the bell chamber and a brick spire, beside the late 16th-century church.",
+        "it": "Descrive un campanile in mattoni con timpani in pietra d’Istria sopra la cella e cuspide in mattoni, accanto alla chiesa della fine del Cinquecento."
+      }
+    },
+    "mazzorbo-tironi-sandi-1779": {
+      "kind": "monochrome",
+      "title": {
+        "en": "Antonio Sandi after Francesco Tironi, Mazzorbo, engraving of about 1779, Wikimedia Commons",
+        "it": "Antonio Sandi da Francesco Tironi, Mazzorbo, incisione del 1779 circa, Wikimedia Commons"
+      },
+      "url": "https://commons.wikimedia.org/wiki/File:Antonio_Sandi,_Mazzorbo,_incisione_tratta_da_disegno_di_Francesco_Tironi.jpg",
+      "note": {
+        "en": "Shows Santa Caterina’s bell tower in line, with masonry coursing and stone trim at the belfry.",
+        "it": "Mostra a tratto il campanile di Santa Caterina, con la tessitura muraria e le finiture in pietra della cella."
+      }
     }
   },
   "overrides": {
+    "basilica-di-san-marco": [
+      {
+        "eraIds": ["1500", "c1729", "1846", "c1863", "c1886", "1913", "1997", "today"],
+        "wall": { "value": "marble", "grade": "C", "sourceIds": ["san-marco-facade"], "note": { "en": "The Procuratoria documents the marble revetment of the fronts. The model and the mapped body take one marble tone; the colours of individual slabs and columns are not drawn.", "it": "La Procuratoria documenta il rivestimento marmoreo dei fronti. Il modello e il corpo cartografato usano un’unica tinta di marmo; i colori delle singole lastre e colonne non sono disegnati." } },
+        "trim": { "value": "marble", "grade": "C", "sourceIds": ["san-marco-facade"], "note": { "en": "The archivolts, columns, crowning and pinnacles are drawn in the marble of the fronts.", "it": "Archivolti, colonne, coronamento e pinnacoli sono resi nel marmo dei fronti." } },
+        "roof": { "value": "lead", "grade": "C", "sourceIds": ["san-marco-sant-alipio", "san-marco-facade"], "note": { "en": "The raised outer domes and the roofs are drawn in lead, as the Procuratoria dates the lead-covered timber shells to the 13th century.", "it": "Le cupole esterne rialzate e le coperture sono rese in piombo, poiché la Procuratoria data al XIII secolo le sovracupole lignee rivestite di piombo." } },
+        "facade": { "value": "none", "grade": "C", "sourceIds": ["san-marco-facade"], "note": { "en": "The model draws the west front itself, so no ordinary façade type applies.", "it": "Il modello disegna direttamente la facciata occidentale, perciò non si applica alcun tipo di facciata ordinaria." } }
+      }
+    ],
+    "piazzetta-columns": [
+      {
+        "eraIds": ["1500", "c1729", "1846", "c1863", "c1886", "1913", "1997", "today"],
+        "wall": { "value": "istrian-stone", "grade": "C", "sourceIds": ["piazzetta-columns-itwiki"], "note": { "en": "The stepped bases are Istrian stone.", "it": "Le basi a gradini sono in pietra d’Istria." } },
+        "trim": { "value": "verona-red-stone", "grade": "C", "sourceIds": ["piazzetta-columns-itwiki"], "note": { "en": "The capitals are pink-streaked Verona stone. The shafts’ display colours are illustrative.", "it": "I capitelli sono in pietra veronese con striature rosa. Le tinte dei fusti sono indicative." } },
+        "roof": { "value": "unspecified", "grade": "C", "sourceIds": ["piazzetta-columns-itwiki"], "note": { "en": "A column has no roof: the lion and the saint stand on the capitals.", "it": "Una colonna non ha copertura: il leone e il santo poggiano sui capitelli." } },
+        "facade": { "value": "none", "grade": "C", "sourceIds": ["piazzetta-columns-itwiki"] }
+      }
+    ],
+    "loggetta-del-sansovino": [
+      {
+        "eraIds": ["c1729", "1846", "c1863", "c1886", "1913", "1997", "today"],
+        "wall": { "value": "marble", "grade": "C", "sourceIds": ["loggetta-procuratoria"], "note": { "en": "The front is drawn in one marble tone. The Procuratoria names marble reliefs but not the stones of the front, whose colours are not drawn. Before the 1912 rebuilding the side walls are brick.", "it": "Il prospetto è reso in un’unica tinta di marmo. La Procuratoria cita rilievi in marmo ma non le pietre del prospetto, i cui colori non sono disegnati. Prima della ricostruzione del 1912 i fianchi sono in laterizio." } },
+        "trim": { "value": "marble", "grade": "C", "sourceIds": ["loggetta-procuratoria"] },
+        "roof": { "value": "unspecified", "grade": "C", "sourceIds": ["loggetta-procuratoria"], "note": { "en": "The flat top behind the crowning balustrade is not described.", "it": "La copertura piana dietro la balaustra di coronamento non è descritta." } },
+        "facade": { "value": "none", "grade": "C", "sourceIds": ["loggetta-procuratoria"] }
+      }
+    ],
+    "palazzo-ducale": [
+      {
+        "eraIds": ["1500"],
+        "wall": { "value": "verona-red-stone", "grade": "C", "sourceIds": ["doges-palace-muve-guide"], "note": { "en": "The upper wall of the basin and Piazzetta fronts is a lozenge pattern of white and pink stone. The model draws it pink, with the white lattice laid over it. No cited source names the pink stone, so the material is inferred.", "it": "Il paramento superiore dei fronti sul bacino e sulla Piazzetta è un disegno a losanghe di pietra bianca e rosa. Il modello lo rende rosa, con il reticolo bianco sovrapposto. Nessuna fonte citata indica la pietra rosa, perciò il materiale è dedotto." } },
+        "colour": { "value": "#dfbcab", "grade": "B", "sourceIds": ["palazzo-ducale-bellini-1496"], "note": { "en": "Display colour of the pink and white lozenge wall seen at a distance. The white lattice is drawn separately.", "it": "Tinta di rappresentazione del paramento a losanghe rosa e bianche visto a distanza. Il reticolo bianco è disegnato a parte." } },
+        "trim": { "value": "istrian-stone", "grade": "C", "sourceIds": ["doges-palace-muve-guide", "lazzarini-istrian-stone"], "note": { "en": "The arcade, the loggia, the lattice, the parapet and the canal front are drawn in a pale Istrian stone. No cited source names their stone.", "it": "Il portico, la loggia, il reticolo, la merlatura e il fronte sul rio sono resi in pietra d’Istria chiara. Nessuna fonte citata ne indica la pietra." } },
+        "roof": { "value": "lead", "grade": "C", "sourceIds": ["doges-palace-muve-guide"], "note": { "en": "MUVE names the Piombi prisons after the lead roof. The roofs drawn are the wings’ own hipped and gabled roofs from the city tiles.", "it": "MUVE ricorda che le prigioni dei Piombi prendono nome dal tetto di piombo. I tetti disegnati sono le coperture a padiglione e a capanna delle ali nei tasselli della città." } },
+        "facade": { "value": "none", "grade": "C", "sourceIds": ["doges-palace-muve-guide"], "note": { "en": "The model draws the fronts itself, so no ordinary façade type applies.", "it": "Il modello disegna direttamente i fronti, perciò non si applica alcun tipo di facciata ordinaria." } }
+      },
+      {
+        "eraIds": ["c1729"],
+        "wall": { "value": "verona-red-stone", "grade": "C", "sourceIds": ["doges-palace-muve-guide"], "note": { "en": "The upper wall of the basin and Piazzetta fronts is a lozenge pattern of white and pink stone. The model draws it pink, with the white lattice laid over it. No cited source names the pink stone, so the material is inferred.", "it": "Il paramento superiore dei fronti sul bacino e sulla Piazzetta è un disegno a losanghe di pietra bianca e rosa. Il modello lo rende rosa, con il reticolo bianco sovrapposto. Nessuna fonte citata indica la pietra rosa, perciò il materiale è dedotto." } },
+        "colour": { "value": "#dfbcab", "grade": "B", "sourceIds": ["palazzo-ducale-canaletto-1743"], "note": { "en": "Display colour of the pink and white lozenge wall seen at a distance. The white lattice is drawn separately.", "it": "Tinta di rappresentazione del paramento a losanghe rosa e bianche visto a distanza. Il reticolo bianco è disegnato a parte." } },
+        "trim": { "value": "istrian-stone", "grade": "C", "sourceIds": ["doges-palace-muve-guide", "lazzarini-istrian-stone"], "note": { "en": "The arcade, the loggia, the lattice, the parapet and the canal front are drawn in a pale Istrian stone. No cited source names their stone.", "it": "Il portico, la loggia, il reticolo, la merlatura e il fronte sul rio sono resi in pietra d’Istria chiara. Nessuna fonte citata ne indica la pietra." } },
+        "roof": { "value": "lead", "grade": "C", "sourceIds": ["doges-palace-muve-guide"], "note": { "en": "MUVE names the Piombi prisons after the lead roof. The roofs drawn are the wings’ own hipped and gabled roofs from the city tiles.", "it": "MUVE ricorda che le prigioni dei Piombi prendono nome dal tetto di piombo. I tetti disegnati sono le coperture a padiglione e a capanna delle ali nei tasselli della città." } },
+        "facade": { "value": "none", "grade": "C", "sourceIds": ["doges-palace-muve-guide"], "note": { "en": "The model draws the fronts itself, so no ordinary façade type applies.", "it": "Il modello disegna direttamente i fronti, perciò non si applica alcun tipo di facciata ordinaria." } }
+      },
+      {
+        "eraIds": ["1846", "c1863", "c1886", "1913", "1997", "today"],
+        "wall": { "value": "verona-red-stone", "grade": "C", "sourceIds": ["doges-palace-muve-guide"], "note": { "en": "The upper wall of the basin and Piazzetta fronts is a lozenge pattern of white and pink stone. The model draws it pink, with the white lattice laid over it. No cited source names the pink stone, so the material is inferred.", "it": "Il paramento superiore dei fronti sul bacino e sulla Piazzetta è un disegno a losanghe di pietra bianca e rosa. Il modello lo rende rosa, con il reticolo bianco sovrapposto. Nessuna fonte citata indica la pietra rosa, perciò il materiale è dedotto." } },
+        "colour": { "value": "#dfbcab", "grade": "C", "sourceIds": ["doges-palace-canaletto-1743", "doges-palace-muve-guide"], "note": { "en": "Display colour of the pink and white lozenge wall, carried from Canaletto’s 1743 view: MUVE records that the restorations after the fires preserved the palace’s appearance. The white lattice is drawn separately.", "it": "Tinta di rappresentazione del paramento a losanghe rosa e bianche, ripresa dalla veduta di Canaletto del 1743: MUVE ricorda che i restauri dopo gli incendi conservarono l’aspetto del palazzo. Il reticolo bianco è disegnato a parte." } },
+        "trim": { "value": "istrian-stone", "grade": "C", "sourceIds": ["doges-palace-muve-guide", "lazzarini-istrian-stone"], "note": { "en": "The arcade, the loggia, the lattice, the parapet and the canal front are drawn in a pale Istrian stone. No cited source names their stone.", "it": "Il portico, la loggia, il reticolo, la merlatura e il fronte sul rio sono resi in pietra d’Istria chiara. Nessuna fonte citata ne indica la pietra." } },
+        "roof": { "value": "lead", "grade": "C", "sourceIds": ["doges-palace-muve-guide"], "note": { "en": "MUVE names the Piombi prisons after the lead roof. The roofs drawn are the wings’ own hipped and gabled roofs from the city tiles.", "it": "MUVE ricorda che le prigioni dei Piombi prendono nome dal tetto di piombo. I tetti disegnati sono le coperture a padiglione e a capanna delle ali nei tasselli della città." } },
+        "facade": { "value": "none", "grade": "C", "sourceIds": ["doges-palace-muve-guide"], "note": { "en": "The model draws the fronts itself, so no ordinary façade type applies.", "it": "Il modello disegna direttamente i fronti, perciò non si applica alcun tipo di facciata ordinaria." } }
+      }
+    ],
     "osm-4308969490-58f59cd31c6c6efb": [
       {
         "eraIds": ["1500"],
-        "wall": { "value": "istrian-stone", "grade": "C", "sourceIds": ["doges-palace-muve-guide", "lazzarini-istrian-stone"], "note": { "en": "The atlas draws the wing as a plain mass in a pale stone tone. The arcade, the loggia and the white and pink lozenge wall of the basin and Piazzetta fronts are not drawn, and no cited source names the stone of the canal front.", "it": "L’atlante disegna l’ala come un volume semplice in un tono di pietra chiara. Il portico, la loggia e il paramento a losanghe bianche e rosa dei fronti sul bacino e sulla Piazzetta non sono disegnati, e nessuna fonte citata indica la pietra del fronte sul rio." } },
-        "colour": { "value": "#ded7c2", "grade": "C", "sourceIds": ["doges-palace-muve-guide"], "note": { "en": "Display colour of the pale stone. The lozenge pattern’s white and pink are not drawn.", "it": "Tinta di rappresentazione della pietra chiara. Il bianco e il rosa delle losanghe non sono disegnati." } },
+        "wall": { "value": "istrian-stone", "grade": "C", "sourceIds": ["doges-palace-muve-guide", "lazzarini-istrian-stone"], "note": { "en": "From 1500 the palace model draws the wing’s fronts: the arcade, the loggia and the white and pink lozenge wall of the basin and Piazzetta fronts, and a pale stone front on the canal. No cited source names the stone of the canal front.", "it": "Dal 1500 il modello del palazzo disegna i fronti dell’ala: il portico, la loggia e il paramento a losanghe bianche e rosa dei fronti sul bacino e sulla Piazzetta, e un fronte sul rio in pietra chiara. Nessuna fonte citata indica la pietra del fronte sul rio." } },
+        "colour": { "value": "#ded7c2", "grade": "C", "sourceIds": ["doges-palace-muve-guide"], "note": { "en": "Display colour of the pale stone. The palace model draws the lozenge pattern’s white and pink.", "it": "Tinta di rappresentazione della pietra chiara. Il modello del palazzo disegna il bianco e il rosa delle losanghe." } },
         "roof": { "value": "lead", "grade": "C", "sourceIds": ["doges-palace-osm-430896949-v12", "doges-palace-muve-guide"], "note": { "en": "Lead, as OpenStreetMap tags roof:material metal on the wing and MUVE names the Piombi prisons after the lead roof. The sources do not date the lead or say which wing covers the Piombi. The colour drawn is the material’s (C).", "it": "Piombo, come indica OpenStreetMap con roof:material metal sull’ala e come ricorda MUVE per le prigioni dei Piombi. Le fonti non datano il piombo né dicono quale ala copra i Piombi. Il colore disegnato è quello del materiale (C)." } }
       },
       {
         "eraIds": ["c1729"],
-        "wall": { "value": "istrian-stone", "grade": "C", "sourceIds": ["doges-palace-muve-guide", "lazzarini-istrian-stone"], "note": { "en": "The atlas draws the wing as a plain mass in a pale stone tone. The arcade, the loggia and the white and pink lozenge wall of the basin and Piazzetta fronts are not drawn, and no cited source names the stone of the canal front.", "it": "L’atlante disegna l’ala come un volume semplice in un tono di pietra chiara. Il portico, la loggia e il paramento a losanghe bianche e rosa dei fronti sul bacino e sulla Piazzetta non sono disegnati, e nessuna fonte citata indica la pietra del fronte sul rio." } },
-        "colour": { "value": "#ded7c2", "grade": "C", "sourceIds": ["doges-palace-muve-guide"], "note": { "en": "Display colour of the pale stone. The lozenge pattern’s white and pink are not drawn.", "it": "Tinta di rappresentazione della pietra chiara. Il bianco e il rosa delle losanghe non sono disegnati." } },
+        "wall": { "value": "istrian-stone", "grade": "C", "sourceIds": ["doges-palace-muve-guide", "lazzarini-istrian-stone"], "note": { "en": "From 1500 the palace model draws the wing’s fronts: the arcade, the loggia and the white and pink lozenge wall of the basin and Piazzetta fronts, and a pale stone front on the canal. No cited source names the stone of the canal front.", "it": "Dal 1500 il modello del palazzo disegna i fronti dell’ala: il portico, la loggia e il paramento a losanghe bianche e rosa dei fronti sul bacino e sulla Piazzetta, e un fronte sul rio in pietra chiara. Nessuna fonte citata indica la pietra del fronte sul rio." } },
+        "colour": { "value": "#ded7c2", "grade": "C", "sourceIds": ["doges-palace-muve-guide"], "note": { "en": "Display colour of the pale stone. The palace model draws the lozenge pattern’s white and pink.", "it": "Tinta di rappresentazione della pietra chiara. Il modello del palazzo disegna il bianco e il rosa delle losanghe." } },
         "roof": { "value": "lead", "grade": "C", "sourceIds": ["doges-palace-osm-430896949-v12", "doges-palace-muve-guide", "doges-palace-canaletto-1743"], "note": { "en": "Lead, as OpenStreetMap tags roof:material metal on the wing and MUVE names the Piombi prisons after the lead roof. The sources do not date the lead or say which wing covers the Piombi. The colour drawn is the lead’s: Canaletto’s grey roofs of 1743 support it on the basin wing and the south end of the canal wing (B); elsewhere it follows the material (C).", "it": "Piombo, come indica OpenStreetMap con roof:material metal sull’ala e come ricorda MUVE per le prigioni dei Piombi. Le fonti non datano il piombo né dicono quale ala copra i Piombi. Il colore disegnato è quello del piombo: i tetti grigi di Canaletto del 1743 lo confermano sull’ala del bacino e sull’estremità sud dell’ala sul rio (B); altrove segue il materiale (C)." } }
       },
       {
         "eraIds": ["1846"],
-        "wall": { "value": "istrian-stone", "grade": "C", "sourceIds": ["doges-palace-muve-guide", "lazzarini-istrian-stone"], "note": { "en": "The atlas draws the wing as a plain mass in a pale stone tone. The arcade, the loggia and the white and pink lozenge wall of the basin and Piazzetta fronts are not drawn, and no cited source names the stone of the canal front.", "it": "L’atlante disegna l’ala come un volume semplice in un tono di pietra chiara. Il portico, la loggia e il paramento a losanghe bianche e rosa dei fronti sul bacino e sulla Piazzetta non sono disegnati, e nessuna fonte citata indica la pietra del fronte sul rio." } },
-        "colour": { "value": "#ded7c2", "grade": "C", "sourceIds": ["doges-palace-muve-guide"], "note": { "en": "Display colour of the pale stone. The lozenge pattern’s white and pink are not drawn.", "it": "Tinta di rappresentazione della pietra chiara. Il bianco e il rosa delle losanghe non sono disegnati." } },
+        "wall": { "value": "istrian-stone", "grade": "C", "sourceIds": ["doges-palace-muve-guide", "lazzarini-istrian-stone"], "note": { "en": "From 1500 the palace model draws the wing’s fronts: the arcade, the loggia and the white and pink lozenge wall of the basin and Piazzetta fronts, and a pale stone front on the canal. No cited source names the stone of the canal front.", "it": "Dal 1500 il modello del palazzo disegna i fronti dell’ala: il portico, la loggia e il paramento a losanghe bianche e rosa dei fronti sul bacino e sulla Piazzetta, e un fronte sul rio in pietra chiara. Nessuna fonte citata indica la pietra del fronte sul rio." } },
+        "colour": { "value": "#ded7c2", "grade": "C", "sourceIds": ["doges-palace-muve-guide"], "note": { "en": "Display colour of the pale stone. The palace model draws the lozenge pattern’s white and pink.", "it": "Tinta di rappresentazione della pietra chiara. Il modello del palazzo disegna il bianco e il rosa delle losanghe." } },
         "roof": { "value": "lead", "grade": "C", "sourceIds": ["doges-palace-osm-430896949-v12", "doges-palace-muve-guide"], "note": { "en": "Lead, as OpenStreetMap tags roof:material metal on the wing and MUVE names the Piombi prisons after the lead roof. The sources do not date the lead or say which wing covers the Piombi. The colour drawn is the material’s (C).", "it": "Piombo, come indica OpenStreetMap con roof:material metal sull’ala e come ricorda MUVE per le prigioni dei Piombi. Le fonti non datano il piombo né dicono quale ala copra i Piombi. Il colore disegnato è quello del materiale (C)." } }
       },
       {
         "eraIds": ["c1863"],
-        "wall": { "value": "istrian-stone", "grade": "C", "sourceIds": ["doges-palace-muve-guide", "lazzarini-istrian-stone"], "note": { "en": "The atlas draws the wing as a plain mass in a pale stone tone. The arcade, the loggia and the white and pink lozenge wall of the basin and Piazzetta fronts are not drawn, and no cited source names the stone of the canal front.", "it": "L’atlante disegna l’ala come un volume semplice in un tono di pietra chiara. Il portico, la loggia e il paramento a losanghe bianche e rosa dei fronti sul bacino e sulla Piazzetta non sono disegnati, e nessuna fonte citata indica la pietra del fronte sul rio." } },
-        "colour": { "value": "#ded7c2", "grade": "C", "sourceIds": ["doges-palace-muve-guide"], "note": { "en": "Display colour of the pale stone. The lozenge pattern’s white and pink are not drawn.", "it": "Tinta di rappresentazione della pietra chiara. Il bianco e il rosa delle losanghe non sono disegnati." } },
+        "wall": { "value": "istrian-stone", "grade": "C", "sourceIds": ["doges-palace-muve-guide", "lazzarini-istrian-stone"], "note": { "en": "From 1500 the palace model draws the wing’s fronts: the arcade, the loggia and the white and pink lozenge wall of the basin and Piazzetta fronts, and a pale stone front on the canal. No cited source names the stone of the canal front.", "it": "Dal 1500 il modello del palazzo disegna i fronti dell’ala: il portico, la loggia e il paramento a losanghe bianche e rosa dei fronti sul bacino e sulla Piazzetta, e un fronte sul rio in pietra chiara. Nessuna fonte citata indica la pietra del fronte sul rio." } },
+        "colour": { "value": "#ded7c2", "grade": "C", "sourceIds": ["doges-palace-muve-guide"], "note": { "en": "Display colour of the pale stone. The palace model draws the lozenge pattern’s white and pink.", "it": "Tinta di rappresentazione della pietra chiara. Il modello del palazzo disegna il bianco e il rosa delle losanghe." } },
         "roof": { "value": "lead", "grade": "C", "sourceIds": ["doges-palace-osm-430896949-v12", "doges-palace-muve-guide"], "note": { "en": "Lead, as OpenStreetMap tags roof:material metal on the wing and MUVE names the Piombi prisons after the lead roof. The sources do not date the lead or say which wing covers the Piombi. The colour drawn is the material’s (C).", "it": "Piombo, come indica OpenStreetMap con roof:material metal sull’ala e come ricorda MUVE per le prigioni dei Piombi. Le fonti non datano il piombo né dicono quale ala copra i Piombi. Il colore disegnato è quello del materiale (C)." } }
       },
       {
         "eraIds": ["c1886"],
-        "wall": { "value": "istrian-stone", "grade": "C", "sourceIds": ["doges-palace-muve-guide", "lazzarini-istrian-stone"], "note": { "en": "The atlas draws the wing as a plain mass in a pale stone tone. The arcade, the loggia and the white and pink lozenge wall of the basin and Piazzetta fronts are not drawn, and no cited source names the stone of the canal front.", "it": "L’atlante disegna l’ala come un volume semplice in un tono di pietra chiara. Il portico, la loggia e il paramento a losanghe bianche e rosa dei fronti sul bacino e sulla Piazzetta non sono disegnati, e nessuna fonte citata indica la pietra del fronte sul rio." } },
-        "colour": { "value": "#ded7c2", "grade": "C", "sourceIds": ["doges-palace-muve-guide"], "note": { "en": "Display colour of the pale stone. The lozenge pattern’s white and pink are not drawn.", "it": "Tinta di rappresentazione della pietra chiara. Il bianco e il rosa delle losanghe non sono disegnati." } },
+        "wall": { "value": "istrian-stone", "grade": "C", "sourceIds": ["doges-palace-muve-guide", "lazzarini-istrian-stone"], "note": { "en": "From 1500 the palace model draws the wing’s fronts: the arcade, the loggia and the white and pink lozenge wall of the basin and Piazzetta fronts, and a pale stone front on the canal. No cited source names the stone of the canal front.", "it": "Dal 1500 il modello del palazzo disegna i fronti dell’ala: il portico, la loggia e il paramento a losanghe bianche e rosa dei fronti sul bacino e sulla Piazzetta, e un fronte sul rio in pietra chiara. Nessuna fonte citata indica la pietra del fronte sul rio." } },
+        "colour": { "value": "#ded7c2", "grade": "C", "sourceIds": ["doges-palace-muve-guide"], "note": { "en": "Display colour of the pale stone. The palace model draws the lozenge pattern’s white and pink.", "it": "Tinta di rappresentazione della pietra chiara. Il modello del palazzo disegna il bianco e il rosa delle losanghe." } },
         "roof": { "value": "lead", "grade": "C", "sourceIds": ["doges-palace-osm-430896949-v12", "doges-palace-muve-guide"], "note": { "en": "Lead, as OpenStreetMap tags roof:material metal on the wing and MUVE names the Piombi prisons after the lead roof. The sources do not date the lead or say which wing covers the Piombi. The colour drawn is the material’s (C).", "it": "Piombo, come indica OpenStreetMap con roof:material metal sull’ala e come ricorda MUVE per le prigioni dei Piombi. Le fonti non datano il piombo né dicono quale ala copra i Piombi. Il colore disegnato è quello del materiale (C)." } }
       },
       {
         "eraIds": ["1913"],
-        "wall": { "value": "istrian-stone", "grade": "C", "sourceIds": ["doges-palace-muve-guide", "lazzarini-istrian-stone"], "note": { "en": "The atlas draws the wing as a plain mass in a pale stone tone. The arcade, the loggia and the white and pink lozenge wall of the basin and Piazzetta fronts are not drawn, and no cited source names the stone of the canal front.", "it": "L’atlante disegna l’ala come un volume semplice in un tono di pietra chiara. Il portico, la loggia e il paramento a losanghe bianche e rosa dei fronti sul bacino e sulla Piazzetta non sono disegnati, e nessuna fonte citata indica la pietra del fronte sul rio." } },
-        "colour": { "value": "#ded7c2", "grade": "C", "sourceIds": ["doges-palace-muve-guide"], "note": { "en": "Display colour of the pale stone. The lozenge pattern’s white and pink are not drawn.", "it": "Tinta di rappresentazione della pietra chiara. Il bianco e il rosa delle losanghe non sono disegnati." } },
+        "wall": { "value": "istrian-stone", "grade": "C", "sourceIds": ["doges-palace-muve-guide", "lazzarini-istrian-stone"], "note": { "en": "From 1500 the palace model draws the wing’s fronts: the arcade, the loggia and the white and pink lozenge wall of the basin and Piazzetta fronts, and a pale stone front on the canal. No cited source names the stone of the canal front.", "it": "Dal 1500 il modello del palazzo disegna i fronti dell’ala: il portico, la loggia e il paramento a losanghe bianche e rosa dei fronti sul bacino e sulla Piazzetta, e un fronte sul rio in pietra chiara. Nessuna fonte citata indica la pietra del fronte sul rio." } },
+        "colour": { "value": "#ded7c2", "grade": "C", "sourceIds": ["doges-palace-muve-guide"], "note": { "en": "Display colour of the pale stone. The palace model draws the lozenge pattern’s white and pink.", "it": "Tinta di rappresentazione della pietra chiara. Il modello del palazzo disegna il bianco e il rosa delle losanghe." } },
         "roof": { "value": "lead", "grade": "C", "sourceIds": ["doges-palace-osm-430896949-v12", "doges-palace-muve-guide"], "note": { "en": "Lead, as OpenStreetMap tags roof:material metal on the wing and MUVE names the Piombi prisons after the lead roof. The sources do not date the lead or say which wing covers the Piombi. The colour drawn is the material’s (C).", "it": "Piombo, come indica OpenStreetMap con roof:material metal sull’ala e come ricorda MUVE per le prigioni dei Piombi. Le fonti non datano il piombo né dicono quale ala copra i Piombi. Il colore disegnato è quello del materiale (C)." } }
       },
       {
         "eraIds": ["1997"],
-        "wall": { "value": "istrian-stone", "grade": "C", "sourceIds": ["doges-palace-muve-guide", "lazzarini-istrian-stone"], "note": { "en": "The atlas draws the wing as a plain mass in a pale stone tone. The arcade, the loggia and the white and pink lozenge wall of the basin and Piazzetta fronts are not drawn, and no cited source names the stone of the canal front.", "it": "L’atlante disegna l’ala come un volume semplice in un tono di pietra chiara. Il portico, la loggia e il paramento a losanghe bianche e rosa dei fronti sul bacino e sulla Piazzetta non sono disegnati, e nessuna fonte citata indica la pietra del fronte sul rio." } },
-        "colour": { "value": "#ded7c2", "grade": "C", "sourceIds": ["doges-palace-muve-guide"], "note": { "en": "Display colour of the pale stone. The lozenge pattern’s white and pink are not drawn.", "it": "Tinta di rappresentazione della pietra chiara. Il bianco e il rosa delle losanghe non sono disegnati." } },
+        "wall": { "value": "istrian-stone", "grade": "C", "sourceIds": ["doges-palace-muve-guide", "lazzarini-istrian-stone"], "note": { "en": "From 1500 the palace model draws the wing’s fronts: the arcade, the loggia and the white and pink lozenge wall of the basin and Piazzetta fronts, and a pale stone front on the canal. No cited source names the stone of the canal front.", "it": "Dal 1500 il modello del palazzo disegna i fronti dell’ala: il portico, la loggia e il paramento a losanghe bianche e rosa dei fronti sul bacino e sulla Piazzetta, e un fronte sul rio in pietra chiara. Nessuna fonte citata indica la pietra del fronte sul rio." } },
+        "colour": { "value": "#ded7c2", "grade": "C", "sourceIds": ["doges-palace-muve-guide"], "note": { "en": "Display colour of the pale stone. The palace model draws the lozenge pattern’s white and pink.", "it": "Tinta di rappresentazione della pietra chiara. Il modello del palazzo disegna il bianco e il rosa delle losanghe." } },
         "roof": { "value": "lead", "grade": "C", "sourceIds": ["doges-palace-osm-430896949-v12", "doges-palace-muve-guide"], "note": { "en": "Lead, as OpenStreetMap tags roof:material metal on the wing and MUVE names the Piombi prisons after the lead roof. The sources do not date the lead or say which wing covers the Piombi. The colour drawn is the material’s (C).", "it": "Piombo, come indica OpenStreetMap con roof:material metal sull’ala e come ricorda MUVE per le prigioni dei Piombi. Le fonti non datano il piombo né dicono quale ala copra i Piombi. Il colore disegnato è quello del materiale (C)." } }
       },
       {
         "eraIds": ["today"],
-        "wall": { "value": "istrian-stone", "grade": "C", "sourceIds": ["doges-palace-muve-guide", "lazzarini-istrian-stone"], "note": { "en": "The atlas draws the wing as a plain mass in a pale stone tone. The arcade, the loggia and the white and pink lozenge wall of the basin and Piazzetta fronts are not drawn, and no cited source names the stone of the canal front.", "it": "L’atlante disegna l’ala come un volume semplice in un tono di pietra chiara. Il portico, la loggia e il paramento a losanghe bianche e rosa dei fronti sul bacino e sulla Piazzetta non sono disegnati, e nessuna fonte citata indica la pietra del fronte sul rio." } },
-        "colour": { "value": "#ded7c2", "grade": "C", "sourceIds": ["doges-palace-muve-guide"], "note": { "en": "Display colour of the pale stone. The lozenge pattern’s white and pink are not drawn.", "it": "Tinta di rappresentazione della pietra chiara. Il bianco e il rosa delle losanghe non sono disegnati." } },
+        "wall": { "value": "istrian-stone", "grade": "C", "sourceIds": ["doges-palace-muve-guide", "lazzarini-istrian-stone"], "note": { "en": "From 1500 the palace model draws the wing’s fronts: the arcade, the loggia and the white and pink lozenge wall of the basin and Piazzetta fronts, and a pale stone front on the canal. No cited source names the stone of the canal front.", "it": "Dal 1500 il modello del palazzo disegna i fronti dell’ala: il portico, la loggia e il paramento a losanghe bianche e rosa dei fronti sul bacino e sulla Piazzetta, e un fronte sul rio in pietra chiara. Nessuna fonte citata indica la pietra del fronte sul rio." } },
+        "colour": { "value": "#ded7c2", "grade": "C", "sourceIds": ["doges-palace-muve-guide"], "note": { "en": "Display colour of the pale stone. The palace model draws the lozenge pattern’s white and pink.", "it": "Tinta di rappresentazione della pietra chiara. Il modello del palazzo disegna il bianco e il rosa delle losanghe." } },
         "roof": { "value": "lead", "grade": "C", "sourceIds": ["doges-palace-osm-430896949-v12", "doges-palace-muve-guide"], "note": { "en": "Lead, as OpenStreetMap tags roof:material metal on the wing and MUVE names the Piombi prisons after the lead roof. The sources do not date the lead or say which wing covers the Piombi. The colour drawn is the #D8D5D8 that OpenStreetMap tags as roof:colour (C).", "it": "Piombo, come indica OpenStreetMap con roof:material metal sull’ala e come ricorda MUVE per le prigioni dei Piombi. Le fonti non datano il piombo né dicono quale ala copra i Piombi. Il colore disegnato è il #D8D5D8 che OpenStreetMap indica come roof:colour (C)." } }
       }
     ],
     "osm-4310037262-9a9c323a96cad073": [
       {
         "eraIds": ["1500"],
-        "wall": { "value": "istrian-stone", "grade": "C", "sourceIds": ["doges-palace-muve-guide", "lazzarini-istrian-stone"], "note": { "en": "The atlas draws the wing as a plain mass in a pale stone tone. The arcade, the loggia and the white and pink lozenge wall of the basin and Piazzetta fronts are not drawn, and no cited source names the stone of the canal front.", "it": "L’atlante disegna l’ala come un volume semplice in un tono di pietra chiara. Il portico, la loggia e il paramento a losanghe bianche e rosa dei fronti sul bacino e sulla Piazzetta non sono disegnati, e nessuna fonte citata indica la pietra del fronte sul rio." } },
-        "colour": { "value": "#ded7c2", "grade": "C", "sourceIds": ["doges-palace-muve-guide"], "note": { "en": "Display colour of the pale stone. The lozenge pattern’s white and pink are not drawn.", "it": "Tinta di rappresentazione della pietra chiara. Il bianco e il rosa delle losanghe non sono disegnati." } },
+        "wall": { "value": "istrian-stone", "grade": "C", "sourceIds": ["doges-palace-muve-guide", "lazzarini-istrian-stone"], "note": { "en": "From 1500 the palace model draws the wing’s fronts: the arcade, the loggia and the white and pink lozenge wall of the basin and Piazzetta fronts, and a pale stone front on the canal. No cited source names the stone of the canal front.", "it": "Dal 1500 il modello del palazzo disegna i fronti dell’ala: il portico, la loggia e il paramento a losanghe bianche e rosa dei fronti sul bacino e sulla Piazzetta, e un fronte sul rio in pietra chiara. Nessuna fonte citata indica la pietra del fronte sul rio." } },
+        "colour": { "value": "#ded7c2", "grade": "C", "sourceIds": ["doges-palace-muve-guide"], "note": { "en": "Display colour of the pale stone. The palace model draws the lozenge pattern’s white and pink.", "it": "Tinta di rappresentazione della pietra chiara. Il modello del palazzo disegna il bianco e il rosa delle losanghe." } },
         "roof": { "value": "lead", "grade": "C", "sourceIds": ["doges-palace-osm-431003726-v7", "doges-palace-muve-guide"], "note": { "en": "Lead, as OpenStreetMap tags roof:material metal on the wing and MUVE names the Piombi prisons after the lead roof. The sources do not date the lead or say which wing covers the Piombi. The colour drawn is the material’s (C).", "it": "Piombo, come indica OpenStreetMap con roof:material metal sull’ala e come ricorda MUVE per le prigioni dei Piombi. Le fonti non datano il piombo né dicono quale ala copra i Piombi. Il colore disegnato è quello del materiale (C)." } }
       },
       {
         "eraIds": ["c1729"],
-        "wall": { "value": "istrian-stone", "grade": "C", "sourceIds": ["doges-palace-muve-guide", "lazzarini-istrian-stone"], "note": { "en": "The atlas draws the wing as a plain mass in a pale stone tone. The arcade, the loggia and the white and pink lozenge wall of the basin and Piazzetta fronts are not drawn, and no cited source names the stone of the canal front.", "it": "L’atlante disegna l’ala come un volume semplice in un tono di pietra chiara. Il portico, la loggia e il paramento a losanghe bianche e rosa dei fronti sul bacino e sulla Piazzetta non sono disegnati, e nessuna fonte citata indica la pietra del fronte sul rio." } },
-        "colour": { "value": "#ded7c2", "grade": "C", "sourceIds": ["doges-palace-muve-guide"], "note": { "en": "Display colour of the pale stone. The lozenge pattern’s white and pink are not drawn.", "it": "Tinta di rappresentazione della pietra chiara. Il bianco e il rosa delle losanghe non sono disegnati." } },
+        "wall": { "value": "istrian-stone", "grade": "C", "sourceIds": ["doges-palace-muve-guide", "lazzarini-istrian-stone"], "note": { "en": "From 1500 the palace model draws the wing’s fronts: the arcade, the loggia and the white and pink lozenge wall of the basin and Piazzetta fronts, and a pale stone front on the canal. No cited source names the stone of the canal front.", "it": "Dal 1500 il modello del palazzo disegna i fronti dell’ala: il portico, la loggia e il paramento a losanghe bianche e rosa dei fronti sul bacino e sulla Piazzetta, e un fronte sul rio in pietra chiara. Nessuna fonte citata indica la pietra del fronte sul rio." } },
+        "colour": { "value": "#ded7c2", "grade": "C", "sourceIds": ["doges-palace-muve-guide"], "note": { "en": "Display colour of the pale stone. The palace model draws the lozenge pattern’s white and pink.", "it": "Tinta di rappresentazione della pietra chiara. Il modello del palazzo disegna il bianco e il rosa delle losanghe." } },
         "roof": { "value": "lead", "grade": "C", "sourceIds": ["doges-palace-osm-431003726-v7", "doges-palace-muve-guide", "doges-palace-canaletto-1743"], "note": { "en": "Lead, as OpenStreetMap tags roof:material metal on the wing and MUVE names the Piombi prisons after the lead roof. The sources do not date the lead or say which wing covers the Piombi. The colour drawn is the lead’s: Canaletto’s grey roofs of 1743 support it on the basin wing and the south end of the canal wing (B); elsewhere it follows the material (C).", "it": "Piombo, come indica OpenStreetMap con roof:material metal sull’ala e come ricorda MUVE per le prigioni dei Piombi. Le fonti non datano il piombo né dicono quale ala copra i Piombi. Il colore disegnato è quello del piombo: i tetti grigi di Canaletto del 1743 lo confermano sull’ala del bacino e sull’estremità sud dell’ala sul rio (B); altrove segue il materiale (C)." } }
       },
       {
         "eraIds": ["1846"],
-        "wall": { "value": "istrian-stone", "grade": "C", "sourceIds": ["doges-palace-muve-guide", "lazzarini-istrian-stone"], "note": { "en": "The atlas draws the wing as a plain mass in a pale stone tone. The arcade, the loggia and the white and pink lozenge wall of the basin and Piazzetta fronts are not drawn, and no cited source names the stone of the canal front.", "it": "L’atlante disegna l’ala come un volume semplice in un tono di pietra chiara. Il portico, la loggia e il paramento a losanghe bianche e rosa dei fronti sul bacino e sulla Piazzetta non sono disegnati, e nessuna fonte citata indica la pietra del fronte sul rio." } },
-        "colour": { "value": "#ded7c2", "grade": "C", "sourceIds": ["doges-palace-muve-guide"], "note": { "en": "Display colour of the pale stone. The lozenge pattern’s white and pink are not drawn.", "it": "Tinta di rappresentazione della pietra chiara. Il bianco e il rosa delle losanghe non sono disegnati." } },
+        "wall": { "value": "istrian-stone", "grade": "C", "sourceIds": ["doges-palace-muve-guide", "lazzarini-istrian-stone"], "note": { "en": "From 1500 the palace model draws the wing’s fronts: the arcade, the loggia and the white and pink lozenge wall of the basin and Piazzetta fronts, and a pale stone front on the canal. No cited source names the stone of the canal front.", "it": "Dal 1500 il modello del palazzo disegna i fronti dell’ala: il portico, la loggia e il paramento a losanghe bianche e rosa dei fronti sul bacino e sulla Piazzetta, e un fronte sul rio in pietra chiara. Nessuna fonte citata indica la pietra del fronte sul rio." } },
+        "colour": { "value": "#ded7c2", "grade": "C", "sourceIds": ["doges-palace-muve-guide"], "note": { "en": "Display colour of the pale stone. The palace model draws the lozenge pattern’s white and pink.", "it": "Tinta di rappresentazione della pietra chiara. Il modello del palazzo disegna il bianco e il rosa delle losanghe." } },
         "roof": { "value": "lead", "grade": "C", "sourceIds": ["doges-palace-osm-431003726-v7", "doges-palace-muve-guide"], "note": { "en": "Lead, as OpenStreetMap tags roof:material metal on the wing and MUVE names the Piombi prisons after the lead roof. The sources do not date the lead or say which wing covers the Piombi. The colour drawn is the material’s (C).", "it": "Piombo, come indica OpenStreetMap con roof:material metal sull’ala e come ricorda MUVE per le prigioni dei Piombi. Le fonti non datano il piombo né dicono quale ala copra i Piombi. Il colore disegnato è quello del materiale (C)." } }
       },
       {
         "eraIds": ["c1863"],
-        "wall": { "value": "istrian-stone", "grade": "C", "sourceIds": ["doges-palace-muve-guide", "lazzarini-istrian-stone"], "note": { "en": "The atlas draws the wing as a plain mass in a pale stone tone. The arcade, the loggia and the white and pink lozenge wall of the basin and Piazzetta fronts are not drawn, and no cited source names the stone of the canal front.", "it": "L’atlante disegna l’ala come un volume semplice in un tono di pietra chiara. Il portico, la loggia e il paramento a losanghe bianche e rosa dei fronti sul bacino e sulla Piazzetta non sono disegnati, e nessuna fonte citata indica la pietra del fronte sul rio." } },
-        "colour": { "value": "#ded7c2", "grade": "C", "sourceIds": ["doges-palace-muve-guide"], "note": { "en": "Display colour of the pale stone. The lozenge pattern’s white and pink are not drawn.", "it": "Tinta di rappresentazione della pietra chiara. Il bianco e il rosa delle losanghe non sono disegnati." } },
+        "wall": { "value": "istrian-stone", "grade": "C", "sourceIds": ["doges-palace-muve-guide", "lazzarini-istrian-stone"], "note": { "en": "From 1500 the palace model draws the wing’s fronts: the arcade, the loggia and the white and pink lozenge wall of the basin and Piazzetta fronts, and a pale stone front on the canal. No cited source names the stone of the canal front.", "it": "Dal 1500 il modello del palazzo disegna i fronti dell’ala: il portico, la loggia e il paramento a losanghe bianche e rosa dei fronti sul bacino e sulla Piazzetta, e un fronte sul rio in pietra chiara. Nessuna fonte citata indica la pietra del fronte sul rio." } },
+        "colour": { "value": "#ded7c2", "grade": "C", "sourceIds": ["doges-palace-muve-guide"], "note": { "en": "Display colour of the pale stone. The palace model draws the lozenge pattern’s white and pink.", "it": "Tinta di rappresentazione della pietra chiara. Il modello del palazzo disegna il bianco e il rosa delle losanghe." } },
         "roof": { "value": "lead", "grade": "C", "sourceIds": ["doges-palace-osm-431003726-v7", "doges-palace-muve-guide"], "note": { "en": "Lead, as OpenStreetMap tags roof:material metal on the wing and MUVE names the Piombi prisons after the lead roof. The sources do not date the lead or say which wing covers the Piombi. The colour drawn is the material’s (C).", "it": "Piombo, come indica OpenStreetMap con roof:material metal sull’ala e come ricorda MUVE per le prigioni dei Piombi. Le fonti non datano il piombo né dicono quale ala copra i Piombi. Il colore disegnato è quello del materiale (C)." } }
       },
       {
         "eraIds": ["c1886"],
-        "wall": { "value": "istrian-stone", "grade": "C", "sourceIds": ["doges-palace-muve-guide", "lazzarini-istrian-stone"], "note": { "en": "The atlas draws the wing as a plain mass in a pale stone tone. The arcade, the loggia and the white and pink lozenge wall of the basin and Piazzetta fronts are not drawn, and no cited source names the stone of the canal front.", "it": "L’atlante disegna l’ala come un volume semplice in un tono di pietra chiara. Il portico, la loggia e il paramento a losanghe bianche e rosa dei fronti sul bacino e sulla Piazzetta non sono disegnati, e nessuna fonte citata indica la pietra del fronte sul rio." } },
-        "colour": { "value": "#ded7c2", "grade": "C", "sourceIds": ["doges-palace-muve-guide"], "note": { "en": "Display colour of the pale stone. The lozenge pattern’s white and pink are not drawn.", "it": "Tinta di rappresentazione della pietra chiara. Il bianco e il rosa delle losanghe non sono disegnati." } },
+        "wall": { "value": "istrian-stone", "grade": "C", "sourceIds": ["doges-palace-muve-guide", "lazzarini-istrian-stone"], "note": { "en": "From 1500 the palace model draws the wing’s fronts: the arcade, the loggia and the white and pink lozenge wall of the basin and Piazzetta fronts, and a pale stone front on the canal. No cited source names the stone of the canal front.", "it": "Dal 1500 il modello del palazzo disegna i fronti dell’ala: il portico, la loggia e il paramento a losanghe bianche e rosa dei fronti sul bacino e sulla Piazzetta, e un fronte sul rio in pietra chiara. Nessuna fonte citata indica la pietra del fronte sul rio." } },
+        "colour": { "value": "#ded7c2", "grade": "C", "sourceIds": ["doges-palace-muve-guide"], "note": { "en": "Display colour of the pale stone. The palace model draws the lozenge pattern’s white and pink.", "it": "Tinta di rappresentazione della pietra chiara. Il modello del palazzo disegna il bianco e il rosa delle losanghe." } },
         "roof": { "value": "lead", "grade": "C", "sourceIds": ["doges-palace-osm-431003726-v7", "doges-palace-muve-guide"], "note": { "en": "Lead, as OpenStreetMap tags roof:material metal on the wing and MUVE names the Piombi prisons after the lead roof. The sources do not date the lead or say which wing covers the Piombi. The colour drawn is the material’s (C).", "it": "Piombo, come indica OpenStreetMap con roof:material metal sull’ala e come ricorda MUVE per le prigioni dei Piombi. Le fonti non datano il piombo né dicono quale ala copra i Piombi. Il colore disegnato è quello del materiale (C)." } }
       },
       {
         "eraIds": ["1913"],
-        "wall": { "value": "istrian-stone", "grade": "C", "sourceIds": ["doges-palace-muve-guide", "lazzarini-istrian-stone"], "note": { "en": "The atlas draws the wing as a plain mass in a pale stone tone. The arcade, the loggia and the white and pink lozenge wall of the basin and Piazzetta fronts are not drawn, and no cited source names the stone of the canal front.", "it": "L’atlante disegna l’ala come un volume semplice in un tono di pietra chiara. Il portico, la loggia e il paramento a losanghe bianche e rosa dei fronti sul bacino e sulla Piazzetta non sono disegnati, e nessuna fonte citata indica la pietra del fronte sul rio." } },
-        "colour": { "value": "#ded7c2", "grade": "C", "sourceIds": ["doges-palace-muve-guide"], "note": { "en": "Display colour of the pale stone. The lozenge pattern’s white and pink are not drawn.", "it": "Tinta di rappresentazione della pietra chiara. Il bianco e il rosa delle losanghe non sono disegnati." } },
+        "wall": { "value": "istrian-stone", "grade": "C", "sourceIds": ["doges-palace-muve-guide", "lazzarini-istrian-stone"], "note": { "en": "From 1500 the palace model draws the wing’s fronts: the arcade, the loggia and the white and pink lozenge wall of the basin and Piazzetta fronts, and a pale stone front on the canal. No cited source names the stone of the canal front.", "it": "Dal 1500 il modello del palazzo disegna i fronti dell’ala: il portico, la loggia e il paramento a losanghe bianche e rosa dei fronti sul bacino e sulla Piazzetta, e un fronte sul rio in pietra chiara. Nessuna fonte citata indica la pietra del fronte sul rio." } },
+        "colour": { "value": "#ded7c2", "grade": "C", "sourceIds": ["doges-palace-muve-guide"], "note": { "en": "Display colour of the pale stone. The palace model draws the lozenge pattern’s white and pink.", "it": "Tinta di rappresentazione della pietra chiara. Il modello del palazzo disegna il bianco e il rosa delle losanghe." } },
         "roof": { "value": "lead", "grade": "C", "sourceIds": ["doges-palace-osm-431003726-v7", "doges-palace-muve-guide"], "note": { "en": "Lead, as OpenStreetMap tags roof:material metal on the wing and MUVE names the Piombi prisons after the lead roof. The sources do not date the lead or say which wing covers the Piombi. The colour drawn is the material’s (C).", "it": "Piombo, come indica OpenStreetMap con roof:material metal sull’ala e come ricorda MUVE per le prigioni dei Piombi. Le fonti non datano il piombo né dicono quale ala copra i Piombi. Il colore disegnato è quello del materiale (C)." } }
       },
       {
         "eraIds": ["1997"],
-        "wall": { "value": "istrian-stone", "grade": "C", "sourceIds": ["doges-palace-muve-guide", "lazzarini-istrian-stone"], "note": { "en": "The atlas draws the wing as a plain mass in a pale stone tone. The arcade, the loggia and the white and pink lozenge wall of the basin and Piazzetta fronts are not drawn, and no cited source names the stone of the canal front.", "it": "L’atlante disegna l’ala come un volume semplice in un tono di pietra chiara. Il portico, la loggia e il paramento a losanghe bianche e rosa dei fronti sul bacino e sulla Piazzetta non sono disegnati, e nessuna fonte citata indica la pietra del fronte sul rio." } },
-        "colour": { "value": "#ded7c2", "grade": "C", "sourceIds": ["doges-palace-muve-guide"], "note": { "en": "Display colour of the pale stone. The lozenge pattern’s white and pink are not drawn.", "it": "Tinta di rappresentazione della pietra chiara. Il bianco e il rosa delle losanghe non sono disegnati." } },
+        "wall": { "value": "istrian-stone", "grade": "C", "sourceIds": ["doges-palace-muve-guide", "lazzarini-istrian-stone"], "note": { "en": "From 1500 the palace model draws the wing’s fronts: the arcade, the loggia and the white and pink lozenge wall of the basin and Piazzetta fronts, and a pale stone front on the canal. No cited source names the stone of the canal front.", "it": "Dal 1500 il modello del palazzo disegna i fronti dell’ala: il portico, la loggia e il paramento a losanghe bianche e rosa dei fronti sul bacino e sulla Piazzetta, e un fronte sul rio in pietra chiara. Nessuna fonte citata indica la pietra del fronte sul rio." } },
+        "colour": { "value": "#ded7c2", "grade": "C", "sourceIds": ["doges-palace-muve-guide"], "note": { "en": "Display colour of the pale stone. The palace model draws the lozenge pattern’s white and pink.", "it": "Tinta di rappresentazione della pietra chiara. Il modello del palazzo disegna il bianco e il rosa delle losanghe." } },
         "roof": { "value": "lead", "grade": "C", "sourceIds": ["doges-palace-osm-431003726-v7", "doges-palace-muve-guide"], "note": { "en": "Lead, as OpenStreetMap tags roof:material metal on the wing and MUVE names the Piombi prisons after the lead roof. The sources do not date the lead or say which wing covers the Piombi. The colour drawn is the material’s (C).", "it": "Piombo, come indica OpenStreetMap con roof:material metal sull’ala e come ricorda MUVE per le prigioni dei Piombi. Le fonti non datano il piombo né dicono quale ala copra i Piombi. Il colore disegnato è quello del materiale (C)." } }
       },
       {
         "eraIds": ["today"],
-        "wall": { "value": "istrian-stone", "grade": "C", "sourceIds": ["doges-palace-muve-guide", "lazzarini-istrian-stone"], "note": { "en": "The atlas draws the wing as a plain mass in a pale stone tone. The arcade, the loggia and the white and pink lozenge wall of the basin and Piazzetta fronts are not drawn, and no cited source names the stone of the canal front.", "it": "L’atlante disegna l’ala come un volume semplice in un tono di pietra chiara. Il portico, la loggia e il paramento a losanghe bianche e rosa dei fronti sul bacino e sulla Piazzetta non sono disegnati, e nessuna fonte citata indica la pietra del fronte sul rio." } },
-        "colour": { "value": "#ded7c2", "grade": "C", "sourceIds": ["doges-palace-muve-guide"], "note": { "en": "Display colour of the pale stone. The lozenge pattern’s white and pink are not drawn.", "it": "Tinta di rappresentazione della pietra chiara. Il bianco e il rosa delle losanghe non sono disegnati." } },
+        "wall": { "value": "istrian-stone", "grade": "C", "sourceIds": ["doges-palace-muve-guide", "lazzarini-istrian-stone"], "note": { "en": "From 1500 the palace model draws the wing’s fronts: the arcade, the loggia and the white and pink lozenge wall of the basin and Piazzetta fronts, and a pale stone front on the canal. No cited source names the stone of the canal front.", "it": "Dal 1500 il modello del palazzo disegna i fronti dell’ala: il portico, la loggia e il paramento a losanghe bianche e rosa dei fronti sul bacino e sulla Piazzetta, e un fronte sul rio in pietra chiara. Nessuna fonte citata indica la pietra del fronte sul rio." } },
+        "colour": { "value": "#ded7c2", "grade": "C", "sourceIds": ["doges-palace-muve-guide"], "note": { "en": "Display colour of the pale stone. The palace model draws the lozenge pattern’s white and pink.", "it": "Tinta di rappresentazione della pietra chiara. Il modello del palazzo disegna il bianco e il rosa delle losanghe." } },
         "roof": { "value": "lead", "grade": "C", "sourceIds": ["doges-palace-osm-431003726-v7", "doges-palace-muve-guide"], "note": { "en": "Lead, as OpenStreetMap tags roof:material metal on the wing and MUVE names the Piombi prisons after the lead roof. The sources do not date the lead or say which wing covers the Piombi. The colour drawn is the #D8D5D8 that OpenStreetMap tags as roof:colour (C).", "it": "Piombo, come indica OpenStreetMap con roof:material metal sull’ala e come ricorda MUVE per le prigioni dei Piombi. Le fonti non datano il piombo né dicono quale ala copra i Piombi. Il colore disegnato è il #D8D5D8 che OpenStreetMap indica come roof:colour (C)." } }
       }
     ],
     "osm-4310037190-6f0b0bf09fdbd928": [
       {
         "eraIds": ["1500"],
-        "wall": { "value": "istrian-stone", "grade": "C", "sourceIds": ["doges-palace-muve-guide", "lazzarini-istrian-stone"], "note": { "en": "The atlas draws the wing as a plain mass in a pale stone tone. The arcade, the loggia and the white and pink lozenge wall of the basin and Piazzetta fronts are not drawn, and no cited source names the stone of the canal front.", "it": "L’atlante disegna l’ala come un volume semplice in un tono di pietra chiara. Il portico, la loggia e il paramento a losanghe bianche e rosa dei fronti sul bacino e sulla Piazzetta non sono disegnati, e nessuna fonte citata indica la pietra del fronte sul rio." } },
-        "colour": { "value": "#ded7c2", "grade": "C", "sourceIds": ["doges-palace-muve-guide"], "note": { "en": "Display colour of the pale stone. The lozenge pattern’s white and pink are not drawn.", "it": "Tinta di rappresentazione della pietra chiara. Il bianco e il rosa delle losanghe non sono disegnati." } },
+        "wall": { "value": "istrian-stone", "grade": "C", "sourceIds": ["doges-palace-muve-guide", "lazzarini-istrian-stone"], "note": { "en": "From 1500 the palace model draws the wing’s fronts: the arcade, the loggia and the white and pink lozenge wall of the basin and Piazzetta fronts, and a pale stone front on the canal. No cited source names the stone of the canal front.", "it": "Dal 1500 il modello del palazzo disegna i fronti dell’ala: il portico, la loggia e il paramento a losanghe bianche e rosa dei fronti sul bacino e sulla Piazzetta, e un fronte sul rio in pietra chiara. Nessuna fonte citata indica la pietra del fronte sul rio." } },
+        "colour": { "value": "#ded7c2", "grade": "C", "sourceIds": ["doges-palace-muve-guide"], "note": { "en": "Display colour of the pale stone. The palace model draws the lozenge pattern’s white and pink.", "it": "Tinta di rappresentazione della pietra chiara. Il modello del palazzo disegna il bianco e il rosa delle losanghe." } },
         "roof": { "value": "lead", "grade": "C", "sourceIds": ["doges-palace-osm-431003719-v6", "doges-palace-muve-guide"], "note": { "en": "Lead, as OpenStreetMap tags roof:material metal on the wing and MUVE names the Piombi prisons after the lead roof. The sources do not date the lead or say which wing covers the Piombi. The colour drawn is the material’s (C).", "it": "Piombo, come indica OpenStreetMap con roof:material metal sull’ala e come ricorda MUVE per le prigioni dei Piombi. Le fonti non datano il piombo né dicono quale ala copra i Piombi. Il colore disegnato è quello del materiale (C)." } }
       },
       {
         "eraIds": ["c1729"],
-        "wall": { "value": "istrian-stone", "grade": "C", "sourceIds": ["doges-palace-muve-guide", "lazzarini-istrian-stone"], "note": { "en": "The atlas draws the wing as a plain mass in a pale stone tone. The arcade, the loggia and the white and pink lozenge wall of the basin and Piazzetta fronts are not drawn, and no cited source names the stone of the canal front.", "it": "L’atlante disegna l’ala come un volume semplice in un tono di pietra chiara. Il portico, la loggia e il paramento a losanghe bianche e rosa dei fronti sul bacino e sulla Piazzetta non sono disegnati, e nessuna fonte citata indica la pietra del fronte sul rio." } },
-        "colour": { "value": "#ded7c2", "grade": "C", "sourceIds": ["doges-palace-muve-guide"], "note": { "en": "Display colour of the pale stone. The lozenge pattern’s white and pink are not drawn.", "it": "Tinta di rappresentazione della pietra chiara. Il bianco e il rosa delle losanghe non sono disegnati." } },
+        "wall": { "value": "istrian-stone", "grade": "C", "sourceIds": ["doges-palace-muve-guide", "lazzarini-istrian-stone"], "note": { "en": "From 1500 the palace model draws the wing’s fronts: the arcade, the loggia and the white and pink lozenge wall of the basin and Piazzetta fronts, and a pale stone front on the canal. No cited source names the stone of the canal front.", "it": "Dal 1500 il modello del palazzo disegna i fronti dell’ala: il portico, la loggia e il paramento a losanghe bianche e rosa dei fronti sul bacino e sulla Piazzetta, e un fronte sul rio in pietra chiara. Nessuna fonte citata indica la pietra del fronte sul rio." } },
+        "colour": { "value": "#ded7c2", "grade": "C", "sourceIds": ["doges-palace-muve-guide"], "note": { "en": "Display colour of the pale stone. The palace model draws the lozenge pattern’s white and pink.", "it": "Tinta di rappresentazione della pietra chiara. Il modello del palazzo disegna il bianco e il rosa delle losanghe." } },
         "roof": { "value": "lead", "grade": "C", "sourceIds": ["doges-palace-osm-431003719-v6", "doges-palace-muve-guide", "doges-palace-canaletto-1743"], "note": { "en": "Lead, as OpenStreetMap tags roof:material metal on the wing and MUVE names the Piombi prisons after the lead roof. The sources do not date the lead or say which wing covers the Piombi. The colour drawn is the lead’s: Canaletto’s grey roofs of 1743 support it on the basin wing and the south end of the canal wing (B); elsewhere it follows the material (C).", "it": "Piombo, come indica OpenStreetMap con roof:material metal sull’ala e come ricorda MUVE per le prigioni dei Piombi. Le fonti non datano il piombo né dicono quale ala copra i Piombi. Il colore disegnato è quello del piombo: i tetti grigi di Canaletto del 1743 lo confermano sull’ala del bacino e sull’estremità sud dell’ala sul rio (B); altrove segue il materiale (C)." } }
       },
       {
         "eraIds": ["1846"],
-        "wall": { "value": "istrian-stone", "grade": "C", "sourceIds": ["doges-palace-muve-guide", "lazzarini-istrian-stone"], "note": { "en": "The atlas draws the wing as a plain mass in a pale stone tone. The arcade, the loggia and the white and pink lozenge wall of the basin and Piazzetta fronts are not drawn, and no cited source names the stone of the canal front.", "it": "L’atlante disegna l’ala come un volume semplice in un tono di pietra chiara. Il portico, la loggia e il paramento a losanghe bianche e rosa dei fronti sul bacino e sulla Piazzetta non sono disegnati, e nessuna fonte citata indica la pietra del fronte sul rio." } },
-        "colour": { "value": "#ded7c2", "grade": "C", "sourceIds": ["doges-palace-muve-guide"], "note": { "en": "Display colour of the pale stone. The lozenge pattern’s white and pink are not drawn.", "it": "Tinta di rappresentazione della pietra chiara. Il bianco e il rosa delle losanghe non sono disegnati." } },
+        "wall": { "value": "istrian-stone", "grade": "C", "sourceIds": ["doges-palace-muve-guide", "lazzarini-istrian-stone"], "note": { "en": "From 1500 the palace model draws the wing’s fronts: the arcade, the loggia and the white and pink lozenge wall of the basin and Piazzetta fronts, and a pale stone front on the canal. No cited source names the stone of the canal front.", "it": "Dal 1500 il modello del palazzo disegna i fronti dell’ala: il portico, la loggia e il paramento a losanghe bianche e rosa dei fronti sul bacino e sulla Piazzetta, e un fronte sul rio in pietra chiara. Nessuna fonte citata indica la pietra del fronte sul rio." } },
+        "colour": { "value": "#ded7c2", "grade": "C", "sourceIds": ["doges-palace-muve-guide"], "note": { "en": "Display colour of the pale stone. The palace model draws the lozenge pattern’s white and pink.", "it": "Tinta di rappresentazione della pietra chiara. Il modello del palazzo disegna il bianco e il rosa delle losanghe." } },
         "roof": { "value": "lead", "grade": "C", "sourceIds": ["doges-palace-osm-431003719-v6", "doges-palace-muve-guide"], "note": { "en": "Lead, as OpenStreetMap tags roof:material metal on the wing and MUVE names the Piombi prisons after the lead roof. The sources do not date the lead or say which wing covers the Piombi. The colour drawn is the material’s (C).", "it": "Piombo, come indica OpenStreetMap con roof:material metal sull’ala e come ricorda MUVE per le prigioni dei Piombi. Le fonti non datano il piombo né dicono quale ala copra i Piombi. Il colore disegnato è quello del materiale (C)." } }
       },
       {
         "eraIds": ["c1863"],
-        "wall": { "value": "istrian-stone", "grade": "C", "sourceIds": ["doges-palace-muve-guide", "lazzarini-istrian-stone"], "note": { "en": "The atlas draws the wing as a plain mass in a pale stone tone. The arcade, the loggia and the white and pink lozenge wall of the basin and Piazzetta fronts are not drawn, and no cited source names the stone of the canal front.", "it": "L’atlante disegna l’ala come un volume semplice in un tono di pietra chiara. Il portico, la loggia e il paramento a losanghe bianche e rosa dei fronti sul bacino e sulla Piazzetta non sono disegnati, e nessuna fonte citata indica la pietra del fronte sul rio." } },
-        "colour": { "value": "#ded7c2", "grade": "C", "sourceIds": ["doges-palace-muve-guide"], "note": { "en": "Display colour of the pale stone. The lozenge pattern’s white and pink are not drawn.", "it": "Tinta di rappresentazione della pietra chiara. Il bianco e il rosa delle losanghe non sono disegnati." } },
+        "wall": { "value": "istrian-stone", "grade": "C", "sourceIds": ["doges-palace-muve-guide", "lazzarini-istrian-stone"], "note": { "en": "From 1500 the palace model draws the wing’s fronts: the arcade, the loggia and the white and pink lozenge wall of the basin and Piazzetta fronts, and a pale stone front on the canal. No cited source names the stone of the canal front.", "it": "Dal 1500 il modello del palazzo disegna i fronti dell’ala: il portico, la loggia e il paramento a losanghe bianche e rosa dei fronti sul bacino e sulla Piazzetta, e un fronte sul rio in pietra chiara. Nessuna fonte citata indica la pietra del fronte sul rio." } },
+        "colour": { "value": "#ded7c2", "grade": "C", "sourceIds": ["doges-palace-muve-guide"], "note": { "en": "Display colour of the pale stone. The palace model draws the lozenge pattern’s white and pink.", "it": "Tinta di rappresentazione della pietra chiara. Il modello del palazzo disegna il bianco e il rosa delle losanghe." } },
         "roof": { "value": "lead", "grade": "C", "sourceIds": ["doges-palace-osm-431003719-v6", "doges-palace-muve-guide"], "note": { "en": "Lead, as OpenStreetMap tags roof:material metal on the wing and MUVE names the Piombi prisons after the lead roof. The sources do not date the lead or say which wing covers the Piombi. The colour drawn is the material’s (C).", "it": "Piombo, come indica OpenStreetMap con roof:material metal sull’ala e come ricorda MUVE per le prigioni dei Piombi. Le fonti non datano il piombo né dicono quale ala copra i Piombi. Il colore disegnato è quello del materiale (C)." } }
       },
       {
         "eraIds": ["c1886"],
-        "wall": { "value": "istrian-stone", "grade": "C", "sourceIds": ["doges-palace-muve-guide", "lazzarini-istrian-stone"], "note": { "en": "The atlas draws the wing as a plain mass in a pale stone tone. The arcade, the loggia and the white and pink lozenge wall of the basin and Piazzetta fronts are not drawn, and no cited source names the stone of the canal front.", "it": "L’atlante disegna l’ala come un volume semplice in un tono di pietra chiara. Il portico, la loggia e il paramento a losanghe bianche e rosa dei fronti sul bacino e sulla Piazzetta non sono disegnati, e nessuna fonte citata indica la pietra del fronte sul rio." } },
-        "colour": { "value": "#ded7c2", "grade": "C", "sourceIds": ["doges-palace-muve-guide"], "note": { "en": "Display colour of the pale stone. The lozenge pattern’s white and pink are not drawn.", "it": "Tinta di rappresentazione della pietra chiara. Il bianco e il rosa delle losanghe non sono disegnati." } },
+        "wall": { "value": "istrian-stone", "grade": "C", "sourceIds": ["doges-palace-muve-guide", "lazzarini-istrian-stone"], "note": { "en": "From 1500 the palace model draws the wing’s fronts: the arcade, the loggia and the white and pink lozenge wall of the basin and Piazzetta fronts, and a pale stone front on the canal. No cited source names the stone of the canal front.", "it": "Dal 1500 il modello del palazzo disegna i fronti dell’ala: il portico, la loggia e il paramento a losanghe bianche e rosa dei fronti sul bacino e sulla Piazzetta, e un fronte sul rio in pietra chiara. Nessuna fonte citata indica la pietra del fronte sul rio." } },
+        "colour": { "value": "#ded7c2", "grade": "C", "sourceIds": ["doges-palace-muve-guide"], "note": { "en": "Display colour of the pale stone. The palace model draws the lozenge pattern’s white and pink.", "it": "Tinta di rappresentazione della pietra chiara. Il modello del palazzo disegna il bianco e il rosa delle losanghe." } },
         "roof": { "value": "lead", "grade": "C", "sourceIds": ["doges-palace-osm-431003719-v6", "doges-palace-muve-guide"], "note": { "en": "Lead, as OpenStreetMap tags roof:material metal on the wing and MUVE names the Piombi prisons after the lead roof. The sources do not date the lead or say which wing covers the Piombi. The colour drawn is the material’s (C).", "it": "Piombo, come indica OpenStreetMap con roof:material metal sull’ala e come ricorda MUVE per le prigioni dei Piombi. Le fonti non datano il piombo né dicono quale ala copra i Piombi. Il colore disegnato è quello del materiale (C)." } }
       },
       {
         "eraIds": ["1913"],
-        "wall": { "value": "istrian-stone", "grade": "C", "sourceIds": ["doges-palace-muve-guide", "lazzarini-istrian-stone"], "note": { "en": "The atlas draws the wing as a plain mass in a pale stone tone. The arcade, the loggia and the white and pink lozenge wall of the basin and Piazzetta fronts are not drawn, and no cited source names the stone of the canal front.", "it": "L’atlante disegna l’ala come un volume semplice in un tono di pietra chiara. Il portico, la loggia e il paramento a losanghe bianche e rosa dei fronti sul bacino e sulla Piazzetta non sono disegnati, e nessuna fonte citata indica la pietra del fronte sul rio." } },
-        "colour": { "value": "#ded7c2", "grade": "C", "sourceIds": ["doges-palace-muve-guide"], "note": { "en": "Display colour of the pale stone. The lozenge pattern’s white and pink are not drawn.", "it": "Tinta di rappresentazione della pietra chiara. Il bianco e il rosa delle losanghe non sono disegnati." } },
+        "wall": { "value": "istrian-stone", "grade": "C", "sourceIds": ["doges-palace-muve-guide", "lazzarini-istrian-stone"], "note": { "en": "From 1500 the palace model draws the wing’s fronts: the arcade, the loggia and the white and pink lozenge wall of the basin and Piazzetta fronts, and a pale stone front on the canal. No cited source names the stone of the canal front.", "it": "Dal 1500 il modello del palazzo disegna i fronti dell’ala: il portico, la loggia e il paramento a losanghe bianche e rosa dei fronti sul bacino e sulla Piazzetta, e un fronte sul rio in pietra chiara. Nessuna fonte citata indica la pietra del fronte sul rio." } },
+        "colour": { "value": "#ded7c2", "grade": "C", "sourceIds": ["doges-palace-muve-guide"], "note": { "en": "Display colour of the pale stone. The palace model draws the lozenge pattern’s white and pink.", "it": "Tinta di rappresentazione della pietra chiara. Il modello del palazzo disegna il bianco e il rosa delle losanghe." } },
         "roof": { "value": "lead", "grade": "C", "sourceIds": ["doges-palace-osm-431003719-v6", "doges-palace-muve-guide"], "note": { "en": "Lead, as OpenStreetMap tags roof:material metal on the wing and MUVE names the Piombi prisons after the lead roof. The sources do not date the lead or say which wing covers the Piombi. The colour drawn is the material’s (C).", "it": "Piombo, come indica OpenStreetMap con roof:material metal sull’ala e come ricorda MUVE per le prigioni dei Piombi. Le fonti non datano il piombo né dicono quale ala copra i Piombi. Il colore disegnato è quello del materiale (C)." } }
       },
       {
         "eraIds": ["1997"],
-        "wall": { "value": "istrian-stone", "grade": "C", "sourceIds": ["doges-palace-muve-guide", "lazzarini-istrian-stone"], "note": { "en": "The atlas draws the wing as a plain mass in a pale stone tone. The arcade, the loggia and the white and pink lozenge wall of the basin and Piazzetta fronts are not drawn, and no cited source names the stone of the canal front.", "it": "L’atlante disegna l’ala come un volume semplice in un tono di pietra chiara. Il portico, la loggia e il paramento a losanghe bianche e rosa dei fronti sul bacino e sulla Piazzetta non sono disegnati, e nessuna fonte citata indica la pietra del fronte sul rio." } },
-        "colour": { "value": "#ded7c2", "grade": "C", "sourceIds": ["doges-palace-muve-guide"], "note": { "en": "Display colour of the pale stone. The lozenge pattern’s white and pink are not drawn.", "it": "Tinta di rappresentazione della pietra chiara. Il bianco e il rosa delle losanghe non sono disegnati." } },
+        "wall": { "value": "istrian-stone", "grade": "C", "sourceIds": ["doges-palace-muve-guide", "lazzarini-istrian-stone"], "note": { "en": "From 1500 the palace model draws the wing’s fronts: the arcade, the loggia and the white and pink lozenge wall of the basin and Piazzetta fronts, and a pale stone front on the canal. No cited source names the stone of the canal front.", "it": "Dal 1500 il modello del palazzo disegna i fronti dell’ala: il portico, la loggia e il paramento a losanghe bianche e rosa dei fronti sul bacino e sulla Piazzetta, e un fronte sul rio in pietra chiara. Nessuna fonte citata indica la pietra del fronte sul rio." } },
+        "colour": { "value": "#ded7c2", "grade": "C", "sourceIds": ["doges-palace-muve-guide"], "note": { "en": "Display colour of the pale stone. The palace model draws the lozenge pattern’s white and pink.", "it": "Tinta di rappresentazione della pietra chiara. Il modello del palazzo disegna il bianco e il rosa delle losanghe." } },
         "roof": { "value": "lead", "grade": "C", "sourceIds": ["doges-palace-osm-431003719-v6", "doges-palace-muve-guide"], "note": { "en": "Lead, as OpenStreetMap tags roof:material metal on the wing and MUVE names the Piombi prisons after the lead roof. The sources do not date the lead or say which wing covers the Piombi. The colour drawn is the material’s (C).", "it": "Piombo, come indica OpenStreetMap con roof:material metal sull’ala e come ricorda MUVE per le prigioni dei Piombi. Le fonti non datano il piombo né dicono quale ala copra i Piombi. Il colore disegnato è quello del materiale (C)." } }
       },
       {
         "eraIds": ["today"],
-        "wall": { "value": "istrian-stone", "grade": "C", "sourceIds": ["doges-palace-muve-guide", "lazzarini-istrian-stone"], "note": { "en": "The atlas draws the wing as a plain mass in a pale stone tone. The arcade, the loggia and the white and pink lozenge wall of the basin and Piazzetta fronts are not drawn, and no cited source names the stone of the canal front.", "it": "L’atlante disegna l’ala come un volume semplice in un tono di pietra chiara. Il portico, la loggia e il paramento a losanghe bianche e rosa dei fronti sul bacino e sulla Piazzetta non sono disegnati, e nessuna fonte citata indica la pietra del fronte sul rio." } },
-        "colour": { "value": "#ded7c2", "grade": "C", "sourceIds": ["doges-palace-muve-guide"], "note": { "en": "Display colour of the pale stone. The lozenge pattern’s white and pink are not drawn.", "it": "Tinta di rappresentazione della pietra chiara. Il bianco e il rosa delle losanghe non sono disegnati." } },
+        "wall": { "value": "istrian-stone", "grade": "C", "sourceIds": ["doges-palace-muve-guide", "lazzarini-istrian-stone"], "note": { "en": "From 1500 the palace model draws the wing’s fronts: the arcade, the loggia and the white and pink lozenge wall of the basin and Piazzetta fronts, and a pale stone front on the canal. No cited source names the stone of the canal front.", "it": "Dal 1500 il modello del palazzo disegna i fronti dell’ala: il portico, la loggia e il paramento a losanghe bianche e rosa dei fronti sul bacino e sulla Piazzetta, e un fronte sul rio in pietra chiara. Nessuna fonte citata indica la pietra del fronte sul rio." } },
+        "colour": { "value": "#ded7c2", "grade": "C", "sourceIds": ["doges-palace-muve-guide"], "note": { "en": "Display colour of the pale stone. The palace model draws the lozenge pattern’s white and pink.", "it": "Tinta di rappresentazione della pietra chiara. Il modello del palazzo disegna il bianco e il rosa delle losanghe." } },
         "roof": { "value": "lead", "grade": "C", "sourceIds": ["doges-palace-osm-431003719-v6", "doges-palace-muve-guide"], "note": { "en": "Lead, as OpenStreetMap tags roof:material metal on the wing and MUVE names the Piombi prisons after the lead roof. The sources do not date the lead or say which wing covers the Piombi. The colour drawn is the #D8D5D8 that OpenStreetMap tags as roof:colour (C).", "it": "Piombo, come indica OpenStreetMap con roof:material metal sull’ala e come ricorda MUVE per le prigioni dei Piombi. Le fonti non datano il piombo né dicono quale ala copra i Piombi. Il colore disegnato è il #D8D5D8 che OpenStreetMap indica come roof:colour (C)." } }
       }
     ],
@@ -1964,7 +2091,7 @@
       },
       {
         "eraIds": ["c1346"],
-        "wall": { "value": "altinella-brick", "grade": "C", "sourceIds": ["period-appearance-plan"] },
+        "wall": { "value": "marble", "grade": "C", "sourceIds": ["san-marco-facade", "period-appearance-plan"], "note": { "en": "The Procuratoria documents the stone and marble revetment of the medieval fronts, and the plan gives the basilica its marble skin by c. 1346. The side walls are drawn in the marble of the west front; their revetment in c. 1346 is inferred.", "it": "La Procuratoria documenta il rivestimento in pietra e marmo dei fronti medievali, e il piano attribuisce alla basilica il suo rivestimento marmoreo entro il 1346 circa. I muri laterali sono resi nel marmo della facciata occidentale; il loro rivestimento intorno al 1346 è dedotto." } },
         "trim": { "value": "marble", "grade": "C", "sourceIds": ["period-appearance-plan"] },
         "roof": { "value": "lead", "grade": "C", "sourceIds": ["period-appearance-plan"] },
         "facade": { "value": "none", "grade": "C", "sourceIds": ["period-appearance-plan"] }
@@ -2125,6 +2252,200 @@
         "trim": { "value": "istrian-stone", "grade": "C", "sourceIds": ["rialto-stone-history"] },
         "roof": { "value": "sheet-metal", "grade": "C", "sourceIds": ["rialto-stone-history", "rialto-arendt-2024"] },
         "facade": { "value": "rialto-stone-bridge", "grade": "C", "sourceIds": ["rialto-stone-history"] }
+      }
+    ],
+    "torcello-cathedral": [
+      {
+        "eraIds": [
+          "1500",
+          "c1729",
+          "1846",
+          "c1863",
+          "c1886",
+          "1913",
+          "1997",
+          "today"
+        ],
+        "wall": {
+          "value": "altinella-brick",
+          "grade": "C",
+          "sourceIds": [
+            "torcello-campanile-photo-2016",
+            "santa-fosca-monti-1977"
+          ],
+          "note": {
+            "en": "Romanesque brick: the 2016 and 1977 photographs show the brick fabric of the standing bell tower and Santa Fosca, and the cathedral’s is inferred from them. The atlas draws the medieval brick it uses from c. 1200; the fabric of individual walls is not observed.",
+            "it": "Mattoni romanici: le fotografie del 2016 e del 1977 mostrano la muratura in mattoni del campanile e di Santa Fosca conservati, e quella della cattedrale ne è dedotta. L’atlante disegna il mattone medievale che usa dal 1200 circa; la tessitura delle singole pareti non è osservata."
+          }
+        },
+        "roof": {
+          "value": "clay-roof-tile",
+          "grade": "C",
+          "sourceIds": [
+            "torcello-cathedral-iccd"
+          ],
+          "note": {
+            "en": "The heritage record gives a two-pitched roof of curved tiles.",
+            "it": "La scheda indica un tetto a due falde in coppi."
+          }
+        }
+      }
+    ],
+    "santa-fosca": [
+      {
+        "eraIds": [
+          "1500",
+          "c1729",
+          "1846",
+          "c1863",
+          "c1886",
+          "1913",
+          "1997",
+          "today"
+        ],
+        "wall": {
+          "value": "altinella-brick",
+          "grade": "C",
+          "sourceIds": [
+            "santa-fosca-monti-1977"
+          ],
+          "note": {
+            "en": "Romanesque brick: the 2016 and 1977 photographs show the brick fabric of the standing bell tower and Santa Fosca, and the cathedral’s is inferred from them. The atlas draws the medieval brick it uses from c. 1200; the fabric of individual walls is not observed.",
+            "it": "Mattoni romanici: le fotografie del 2016 e del 1977 mostrano la muratura in mattoni del campanile e di Santa Fosca conservati, e quella della cattedrale ne è dedotta. L’atlante disegna il mattone medievale che usa dal 1200 circa; la tessitura delle singole pareti non è osservata."
+          }
+        },
+        "roof": {
+          "value": "clay-roof-tile",
+          "grade": "C",
+          "sourceIds": [
+            "torcello-santa-fosca-iccd"
+          ],
+          "note": {
+            "en": "The heritage record gives a covering of curved tiles.",
+            "it": "La scheda indica una copertura in coppi."
+          }
+        }
+      }
+    ],
+    "torcello-bell-tower": [
+      {
+        "eraIds": [
+          "1500",
+          "c1729",
+          "1846",
+          "c1863",
+          "c1886",
+          "1913",
+          "1997",
+          "today"
+        ],
+        "wall": {
+          "value": "altinella-brick",
+          "grade": "C",
+          "sourceIds": [
+            "torcello-campanile-photo-2016"
+          ],
+          "note": {
+            "en": "Romanesque brick: the 2016 and 1977 photographs show the brick fabric of the standing bell tower and Santa Fosca, and the cathedral’s is inferred from them. The atlas draws the medieval brick it uses from c. 1200; the fabric of individual walls is not observed.",
+            "it": "Mattoni romanici: le fotografie del 2016 e del 1977 mostrano la muratura in mattoni del campanile e di Santa Fosca conservati, e quella della cattedrale ne è dedotta. L’atlante disegna il mattone medievale che usa dal 1200 circa; la tessitura delle singole pareti non è osservata."
+          }
+        },
+        "roof": {
+          "value": "clay-roof-tile",
+          "grade": "C",
+          "sourceIds": [
+            "torcello-campanile-iccd"
+          ],
+          "note": {
+            "en": "The regional record gives a pavilion roof of curved tiles.",
+            "it": "La scheda regionale indica una copertura a padiglione in coppi."
+          }
+        }
+      }
+    ],
+    "santa-caterina-bell-tower": [
+      {
+        "eraIds": [
+          "1500",
+          "c1729",
+          "1846",
+          "c1863",
+          "c1886",
+          "1913",
+          "1997",
+          "today"
+        ],
+        "wall": {
+          "value": "altinella-brick",
+          "grade": "C",
+          "sourceIds": [
+            "mazzorbo-tironi-sandi-1779"
+          ],
+          "note": {
+            "en": "Medieval brick, as the lagoon’s medieval towers; the 1779 view shows the tower’s coursing in line, not its material.",
+            "it": "Mattoni medievali, come le torri medievali della laguna; la veduta del 1779 mostra a tratto la tessitura della torre, non il materiale."
+          }
+        }
+      }
+    ],
+    "san-martino-burano": [
+      {
+        "eraIds": [
+          "c1729",
+          "1846",
+          "c1863",
+          "c1886",
+          "1913",
+          "1997",
+          "today"
+        ],
+        "wall": {
+          "value": "gothic-brick",
+          "grade": "C",
+          "sourceIds": [
+            "burano-san-martino-report-2023"
+          ],
+          "note": {
+            "en": "Brick, inferred: the church’s gabled front is recorded as unfinished, and the tower beside it is brick (2023 report). The atlas’s later brick stands for it; the fabric is not observed.",
+            "it": "Mattoni, per deduzione: la facciata a capanna della chiesa è registrata come incompiuta, e il campanile accanto è in mattoni (relazione del 2023). Il mattone tardo dell’atlante la rappresenta; la tessitura non è osservata."
+          }
+        },
+        "roof": {
+          "value": "clay-roof-tile",
+          "grade": "C",
+          "sourceIds": [
+            "burano-san-martino-report-2023"
+          ],
+          "note": {
+            "en": "Curved tiles, as on the lagoon’s churches; the report does not describe the roof.",
+            "it": "Coppi, come sulle chiese della laguna; la relazione non descrive il tetto."
+          }
+        }
+      }
+    ],
+    "san-martino-bell-tower": [
+      {
+        "eraIds": [
+          "1500",
+          "c1729",
+          "1846",
+          "c1863",
+          "c1886",
+          "1913",
+          "1997",
+          "today"
+        ],
+        "wall": {
+          "value": "gothic-brick",
+          "grade": "C",
+          "sourceIds": [
+            "burano-san-martino-report-2023"
+          ],
+          "note": {
+            "en": "The report describes a brick tower and a brick spire; in 1500 the earlier tower is drawn in the same brick.",
+            "it": "La relazione descrive un campanile e una cuspide in mattoni; nel 1500 la torre precedente è disegnata nello stesso mattone."
+          }
+        }
       }
     ]
   }

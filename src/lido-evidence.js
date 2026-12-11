@@ -1,6 +1,6 @@
-// The evidence of the Lido's dated land and water (research/data/islands/lido.json) and of San Nicolò al Lido from 1500
-// to Today (src/lido-san-nicolo.js), graded by the Lido register (research/notes/registers/islands-lido.md). San Nicolò
-// is a detailed site, so no attribute is D.
+// The evidence of San Nicolò al Lido from 1500 to Today (src/lido-san-nicolo.js), graded by the Lido register
+// (research/notes/registers/islands-lido.md). San Nicolò is a detailed site, so no attribute is D. The Lido's dated land
+// and water carry their own labels, notes and grades in research/data/islands/lido.json.
 import { addReference, bilingual as bi } from './evidence-sources.js'
 
 const inspected = { acquisition: 'inspected' }
@@ -34,14 +34,13 @@ const orthophoto2012 = addReference('lido-san-nicolo-orthophoto-2012', 'AGEA 201
 const roofType = bi('The roofs are pitched and covered in curved clay tiles (coppi), as the woodcut of 1500 shows across the lagoon’s churches and houses. Pitch, eaves projection and the apse coverings are inferred, so the roof is C.',
   'I tetti sono a falde e coperti di coppi, come la xilografia del 1500 mostra per le chiese e le case della laguna. Pendenza, sporgenza di gronda e coperture delle absidi sono dedotte, perciò il tetto è C.')
 
-export const lidoSanNicoloVolumes = {
+const records = {
   'lido-san-nicolo-1500': {
-    area: 'lido', first: 0, last: 0, events: [],
+    editions: ['1500'],
     label: bi('San Nicolò al Lido · Romanesque church and monastery blocks', 'San Nicolò al Lido · chiesa romanica e corpi del monastero'),
     sourceIds: [survey, history, monastery, ...today],
     note: bi('Bernardello and Merlo find the medieval layout unchanged in plan from the eleventh century until the church of 1627–1628, so the Romanesque basilica of the c. 1346 model stands in 1500, without that model’s ground patch. Beside it stand the eastern block, whose fabric survives in the east wing, and the western block, extended as the dormitory between 1451 and 1496. The refectory begun in 1496, the cloister of 1530, the Council of Ten’s house, the walls and the bell tower first shown in 1559 are held, and so is the ground around the precinct.',
       'Bernardello e Merlo trovano l’impianto medievale invariato dall’XI secolo fino alla chiesa del 1627–1628, perciò nel 1500 sta la basilica romanica del modello del 1346 circa, senza la sua area di terreno. Accanto stanno il corpo orientale, la cui muratura sopravvive nell’ala est, e il corpo occidentale, ampliato come dormitorio tra il 1451 e il 1496. Il refettorio avviato nel 1496, il chiostro del 1530, la casa del Consiglio dei dieci, le mura e il campanile, mostrati per la prima volta nel 1559, sono sospesi, come il terreno attorno al recinto.'),
-    grades: { position: 'C', footprint: 'C', height: 'C', roof: 'C', appearance: 'C', date: 'C' },
     attributes: {
       position: { grade: 'C', sourceIds: [survey, monastery], note: bi('The basilica keeps the c. 1346 model’s fit to the surviving south arcade. The two blocks follow the 2010 survey outline of the monastery’s east and west wings, where their fabric survives.',
         'La basilica mantiene la collocazione del modello del 1346 circa sull’arcata meridionale superstite. I due corpi seguono la sagoma del rilievo del 2010 delle ali est e ovest del monastero, dove sopravvive la loro muratura.') },
@@ -57,12 +56,11 @@ export const lidoSanNicoloVolumes = {
     },
   },
   'lido-san-nicolo': {
-    area: 'lido', first: 1, last: 7, events: [],
+    editions: ['c1729', '1846', 'c1863', 'c1886', '1913', '1997', 'today'],
     label: bi('San Nicolò al Lido · church of 1627–1628, bell tower and monastery', 'San Nicolò al Lido · chiesa del 1627–1628, campanile e monastero'),
     sourceIds: [history, levi, church, monastery, ...today],
     note: bi('The church rebuilt in 1626–1628 (Levi; the San Nicolò studies) stands west of the Romanesque basilica, whose south arcade survives in the monastery’s north wing. Round the cloister of 1530 stand the four ranges, with the west range raised as the dormitory in 1584. The bell tower, about 38 m high, has a fifteenth-century shaft and a seventeenth-century belfry (Levi, 1890); the bell tower is shown in 1559 and Denaix labels it in 1809–1811. The form is the same in every edition from c. 1729: the fort’s barracks, the Council of Ten’s house and the walls are held.',
       'La chiesa rifatta nel 1626–1628 (Levi; gli studi su San Nicolò) sta a ovest della basilica romanica, la cui arcata meridionale sopravvive nell’ala nord del monastero. Attorno al chiostro del 1530 stanno le quattro ali, con l’ala ovest sopraelevata come dormitorio nel 1584. Il campanile, alto circa 38 m, ha la canna del Quattrocento e la cella del Seicento (Levi, 1890); il campanile è mostrato nel 1559 e Denaix lo indica nel 1809–1811. La forma è la stessa in ogni edizione dal 1729 circa: la caserma del forte, la casa del Consiglio dei dieci e le mura sono sospese.'),
-    grades: { position: 'C', footprint: 'C', height: 'C', roof: 'C', appearance: 'C', date: 'C' },
     attributes: {
       position: { grade: 'C', sourceIds: [church, monastery, orthophoto2012, ...today], note: bi('The church and monastery follow the 2010 survey outlines. The bell tower has no survey outline of its own; it stands at the round cap that the 2012 national orthophoto shows on the church’s north flank, which relief displacement may shift by a few metres.',
         'Chiesa e monastero seguono le sagome del rilievo del 2010. Il campanile non ha una sagoma di rilievo propria; sta presso la cuspide rotonda che l’ortofoto nazionale del 2012 mostra sul fianco nord della chiesa, che lo spostamento prospettico può scostare di qualche metro.') },
@@ -80,42 +78,16 @@ export const lidoSanNicoloVolumes = {
   },
 }
 
-// The dated land and water of research/data/islands/lido.json, as the bake names them in the surface revisions.
-const reference = (/** @type {string} */ id, /** @type {string} */ title, /** @type {string} */ url) =>
-  addReference(id, title, new URL(url).hostname, url, inspected)
-const inlet1878 = reference('mose-1878', 'The Lido inlet in 1878, MOSE site', 'https://mosevenezia.eu/wp-content/uploads/2024/11/MOSE_bocca-lido-storia-1878.jpg')
-const inlet1897 = reference('mose-1897', 'The Lido inlet in 1897–1901, MOSE site', 'https://mosevenezia.eu/wp-content/uploads/2024/11/MOSE_bocca-lido-storia-1897.jpg')
-const dalpaos = reference('dalpaos-2010', 'D’Alpaos, L’evoluzione morfologica della laguna di Venezia (2010)',
-  'https://www.comune.venezia.it/sites/default/files/publicCPSM2/pubblicazioni/D_Alpaos_ICPSM_L_evoluzione_morfologica_della_laguna_di_Venezia_2010.pdf')
-const mose = reference('mose-chronology', 'MOSE, chronology of the works', 'https://mosevenezia.eu/cronologia/')
-const orthophoto = reference('orthophoto-1994-1998', 'National black-and-white orthophoto 1994–1998 (Geoportale Nazionale), WMS',
-  'https://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_bn_94.map&service=WMS&request=GetCapabilities&version=1.3.0')
-const rocchetta = reference('rocchetta', 'fortificazioni.net, Batteria Rocchetta', 'https://www.fortificazioni.net/batterie/Rocchetta.htm')
-const outline = 'osm-islands-2026-12-11'
-const open = { position: 'C', footprint: 'C', height: 'C', roof: 'N', appearance: 'C', date: 'C' }
-const surface = (/** @type {number} */ first, /** @type {number} */ last, /** @type {string} */ en, /** @type {string} */ it,
-  /** @type {string[]} */ sourceIds, /** @type {{en: string, it: string}} */ note) =>
-  ({ area: 'lido', first, last, label: bi(en, it), sourceIds, events: [], note, grades: open })
 
-export const lidoSurfaces = {
-  'lido-san-nicolo-jetty-before-1878': surface(0, 4, 'Lido inlet before the San Nicolò jetty', 'Bocca di Lido prima del molo di San Nicolò',
-    [inlet1878, inlet1897, dalpaos, outline], bi(
-      'The map of 1878 shows the Lido inlet without jetties, and the map of 1897–1901 shows the San Nicolò jetty running out from the north end of the Lido; D’Alpaos gives the jetties as finished in 1892. The jetty’s registered outline east of where it leaves the beach is water until then, and in c. 1886, when the arm’s extent is unknown, it is held and not drawn. The shore of the north tip, which grew after the jetty, is not dated, so today’s beach stands.',
-      'La carta del 1878 mostra la bocca di Lido senza moli, e quella del 1897–1901 mostra il molo di San Nicolò che parte dall’estremità nord del Lido; D’Alpaos dà i moli come finiti nel 1892. La sagoma registrata del molo, a est del punto in cui lascia la spiaggia, è acqua fino ad allora, e nel 1886 circa, quando l’estensione del braccio non è nota, è sospesa e non disegnata. La riva della punta nord, cresciuta dopo il molo, non è datata, perciò resta la spiaggia di oggi.')),
-  'lido-san-nicolo-jetty-mose-widening': surface(5, 6, 'MOSE widening of the San Nicolò jetty', 'Allargamento del MOSE del molo di San Nicolò',
-    [mose, orthophoto, inlet1897, outline], bi(
-      'The MOSE works, begun on 14 May 2003, widened the existing San Nicolò jetty. Before them the jetty is the narrow arm of the 1994–1998 national orthophoto, a 14 m band about the centreline read on it, so the rest of today’s jetty root is water in 1913 and 1997.',
-      'I lavori del MOSE, iniziati il 14 maggio 2003, allargarono il molo di San Nicolò esistente. Prima il molo è il braccio stretto dell’ortofoto nazionale 1994–1998, una fascia di 14 m attorno all’asse letto su di essa, perciò il resto della radice odierna del molo è acqua nel 1913 e nel 1997.')),
-  'lido-alberoni-jetty-before-1839': surface(0, 1, 'Malamocco inlet before the Alberoni jetty', 'Bocca di Malamocco prima del molo degli Alberoni',
-    [dalpaos, outline], bi(
-      'D’Alpaos shows the project map of 1839 and gives the north jetty of the Malamocco inlet as finished in 1845, so its registered outline is water in 1500 and c. 1729. The Alberoni’s shore, which grew after the jetty, is not dated, so today’s shore stands.',
-      'D’Alpaos mostra la carta di progetto del 1839 e dà il molo nord della bocca di Malamocco come finito nel 1845, perciò la sua sagoma registrata è acqua nel 1500 e nel 1729 circa. La riva degli Alberoni, cresciuta dopo il molo, non è datata, perciò resta quella di oggi.')),
-  'lido-modern-swimming-pools': surface(0, 6, 'Ground under the modern swimming pools', 'Terreno sotto le piscine moderne',
-    [outline], bi(
-      'The model’s water is today’s, which on the Lido includes the swimming pools of the hotels and villas that OpenStreetMap maps. No source dates a pool before 1913, so the pools are ground from 1500 to 1913. In 1997 the hotels and villas they belong to are held, so their pools are not drawn as water either.',
-      'L’acqua del modello è quella di oggi, che al Lido comprende le piscine degli alberghi e delle ville cartografate da OpenStreetMap. Nessuna fonte data una piscina prima del 1913, perciò le piscine sono terreno dal 1500 al 1913. Nel 1997 gli alberghi e le ville cui appartengono sono sospesi, perciò nemmeno le loro piscine sono disegnate come acqua.')),
-  'lido-rocchetta-moat-before-1849': surface(0, 2, 'Ground before the Batteria Rocchetta’s moat', 'Terreno prima del fossato della Batteria Rocchetta',
-    [rocchetta, outline], bi(
-      'The Batteria Rocchetta, an open battery with a moat 10–14 m wide, was built by the Austrians in 1849–1850. Its moat, OpenStreetMap water polygon 146174757, is ground before then.',
-      'La Batteria Rocchetta, una batteria aperta con un fossato largo 10–14 m, fu costruita dagli Austriaci nel 1849–1850. Il suo fossato, il poligono d’acqua 146174757 di OpenStreetMap, è terreno prima di allora.')),
+/** San Nicolò's evidence record in an edition that draws the form, as the island landmarks' are. @param {string} eraId @param {string} id */
+export function lidoEvidence(eraId, id) {
+  const record = Object.hasOwn(records, id) ? records[/** @type {keyof typeof records} */ (id)] : undefined
+  if (!record || !record.editions.includes(eraId)) return undefined
+  const { label, note, attributes } = record
+  const sourceIds = [...new Set(Object.values(attributes).flatMap(attribute => attribute.sourceIds))]
+  return { id, area: 'lido', state: 'present', form: label, note, attributes, sourceIds, events: [] }
 }
+
+/** The modelled landmarks drawn in an edition. @param {string} eraId */
+export const lidoFeatureIds = (/** @type {string} */ eraId) =>
+  Object.entries(records).filter(([, { editions }]) => editions.includes(eraId)).map(([id]) => id)

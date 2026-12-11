@@ -234,10 +234,27 @@ export function attachQuayWalls(map, scene, origin, scale) {
 }
 
 // The present-day bridges step up over the water from both quays. Their outlines come from the
-// map. The rise, tread depth and fascia are illustrative.
-export const bridgeTread = 0.45
+// map. The rise, steps, landing and fascia are illustrative: straight flights of even steps up to a level
+// landing at the crown, with trachyte treads and an Istrian stone edge and riser to each step.
+const bridgeTread = 0.45
 const fasciaDepth = 0.6
-const [deckColour, riserColour, fasciaColour] = ['#aaa398', '#d9d2c4', '#e4ded2'].map(colour => new Color(colour).toArray())
+// At most this rise to a step, and at least this depth to a tread, in metres.
+const [stepRise, stepDepth] = [0.15, 0.3]
+// The Istrian stone edge along the front of each tread.
+const nosing = 0.12
+const [deckColour, stepColour, fasciaColour] = ['#bab3a7', '#ebe5d9', '#e4ded2'].map(colour => new Color(colour).toArray())
+// Over the water a stone deck stands on an arch that springs from the quay walls just above the tide line.
+// Its sides are brick between a stone string course under the treads and a stone ring round the arch.
+// The arch's shape and the depths are illustrative.
+const springing = -quayBands[1].bottom
+const [course, archRing, crownDepth, deckDepth] = [0.2, 0.3, 0.45, 0.3]
+// The arch is drawn in this many straight pieces between its springings.
+const archSegments = 8
+const [brickColour, soffitColour] = ['#8f6d5b', '#6e5446'].map(colour => new Color(colour).toArray())
+// A parapet runs along each side of the flights and landing: a stone wall with a coping, or a rail on posts.
+// Its top follows a line a metre above the deck. The sizes are illustrative.
+const parapetHeight = 1
+const [parapetDepth, railDepth, postWidth, postSpacing] = [0.25, 0.08, 0.12, 1.5]
 
 /** The height of a bridge's crown above its landings, from its length in metres. */
 export const bridgeRise = (/** @type {number} */ length) => Math.min(2.4, Math.max(0.8, 0.15 * length))
@@ -246,6 +263,9 @@ export const bridgeRise = (/** @type {number} */ length) => Math.min(2.4, Math.m
 // each one flat, gently ramped or arched; the rises are illustrative (research/notes/city/bridges-1500.md).
 const [timberDeckColour, timberFasciaColour] = ['#9a7a58', '#6f5640'].map(colour => new Color(colour).toArray())
 const timberFascia = 0.3
+// Over the water a timber deck stands on pairs of posts, a few metres apart, set in from its sides. The spacing
+// and sizes are illustrative.
+const [bentSpacing, postSide, postInset] = [3, 0.25, 0.3]
 
 /** The crown of a timber bridge above its landings, from the profile the woodcut shows and its length in metres. */
 export function timberRise(/** @type {'flat' | 'ramped' | 'arched'} */ profile, /** @type {number} */ length) {
@@ -273,22 +293,53 @@ export function clipPolygon(polygon, distance) {
 }
 
 /**
- * A stepped deck over a bridge outline: flat treads that rise to a crown along the outline's
- * long axis, risers between them and a stone fascia below each edge, which opens the span over the water.
+ * The steps of a stone deck from 0 to `length` metres: a flight up from each end to a level landing at the
+ * crown, `rise` metres up. A flight too short for steps that low and deep rises less. Each tread above a
+ * lower neighbour has a stone edge on that side.
+ * @param {number} length @param {number} rise
+ * @returns {{from: number, to: number, z: number, colour: number[]}[]}
+ */
+function stoneSteps(length, rise) {
+  const landing = Math.min(4, Math.max(1, 0.2 * length))
+  const flight = (length - landing) / 2
+  const risers = Math.max(2, Math.min(Math.ceil(rise / stepRise - 1e-9), Math.floor(flight / stepDepth) + 1))
+  const [depth, step] = [flight / (risers - 1), Math.min(stepRise, rise / risers)]
+  const up = Array.from({ length: risers - 1 }, (_, i) => ({ from: i * depth, to: (i + 1) * depth, z: (i + 1) * step }))
+  const treads = [...up, { from: flight, to: length - flight, z: risers * step },
+    ...up.map(({ from, to, z }) => ({ from: length - to, to: length - from, z })).reverse()]
+  return treads.flatMap(({ from, to, z }, i) => {
+    const [lowBefore, lowAfter] = [(treads[i - 1]?.z ?? 0) < z, (treads[i + 1]?.z ?? 0) < z]
+    const [edgeFrom, edgeTo] = [lowBefore ? from + nosing : from, lowAfter ? to - nosing : to]
+    return [
+      ...(lowBefore ? [{ from, to: edgeFrom, z, colour: stepColour }] : []),
+      { from: edgeFrom, to: edgeTo, z, colour: deckColour },
+      ...(lowAfter ? [{ from: edgeTo, to, z, colour: stepColour }] : []),
+    ]
+  })
+}
+
+/**
+ * A stepped deck over a bridge outline: flights of stone steps that rise to a level landing at the crown
+ * along the footpath over it. Where its centre line crosses water, the deck stands on an arch between
+ * the shores. Elsewhere a stone fascia below each edge opens the span over the water.
  * The tiles cut a bridge into overlapping parts. The parts share one frame, so their treads meet.
  * A bridge too short to step lies flat. With a timber profile the deck rises smoothly, without risers.
  * @param {number[][][]} parts The outline's parts in metres, each closed or open.
  * @param {number[]} positions
  * @param {number[]} colours
  * @param {'flat' | 'ramped' | 'arched'} [timber]
+ * @param {{paths?: number[][][], shores?: number[][][], parapets?: string}} [options] `paths`: the map's footpaths
+ *   over bridges, and `shores`: the shore lines, with the water on their right, both as lines in metres.
+ *   `parapets`: `walls` or `rails` along the sides of a rising deck, and none otherwise.
  * @returns {number} The length spanned.
  */
-export function bridgeDeck(parts, positions, colours, timber) {
+export function bridgeDeck(parts, positions, colours, timber, { paths = [], shores = [], parapets } = {}) {
   const rings = parts.map(ring => ring.length > 1 && ring[0][0] === ring.at(-1)[0] && ring[0][1] === ring.at(-1)[1]
     ? ring.slice(0, -1) : ring).filter(ring => ring.length >= 3)
   const points = rings.flat()
   if (!points.length) return 0
-  // The long axis of the outline, from its second moments.
+  // The deck steps along the footpath over it. Without one, it steps along the outline's long axis, from its
+  // second moments. Landings that run along the quays can make an outline longest along the canal.
   const cx = points.reduce((sum, [x]) => sum + x, 0) / points.length
   const cy = points.reduce((sum, [, y]) => sum + y, 0) / points.length
   let xx = 0
@@ -299,7 +350,19 @@ export function bridgeDeck(parts, positions, colours, timber) {
     xy += (x - cx) * (y - cy)
     yy += (y - cy) ** 2
   }
-  const angle = Math.atan2(2 * xy, xx - yy) / 2
+  // The footpath's direction is the length-weighted mean of its segments inside the outline, with each
+  // angle doubled so that opposite directions agree.
+  let [pc, ps] = [0, 0]
+  for (const path of paths) {
+    for (let i = 1; i < path.length; i++) {
+      const [[ax, ay], [bx, by]] = [path[i - 1], path[i]]
+      if (!rings.some(ring => inside([(ax + bx) / 2, (ay + by) / 2], ring))) continue
+      const [length, doubled] = [Math.hypot(bx - ax, by - ay), 2 * Math.atan2(by - ay, bx - ax)]
+      pc += length * Math.cos(doubled)
+      ps += length * Math.sin(doubled)
+    }
+  }
+  const angle = (pc || ps ? Math.atan2(ps, pc) : Math.atan2(2 * xy, xx - yy)) / 2
   const axis = [Math.cos(angle), Math.sin(angle)]
   const along = (/** @type {number[]} */ [x, y]) => (x - cx) * axis[0] + (y - cy) * axis[1]
   const spans = points.map(along)
@@ -311,38 +374,139 @@ export function bridgeDeck(parts, positions, colours, timber) {
   const stepped = length >= 3 && (length <= 60 || Boolean(timber))
   const smooth = stepped && Boolean(timber)
   const rise = stepped ? smooth ? timberRise(timber, length) : bridgeRise(length) : 0
-  const treads = stepped ? Math.max(4, Math.round(length / bridgeTread)) : 1
-  const height = (/** @type {number} */ tread) => stepped ? rise * Math.sin(Math.PI * (tread + 0.5) / treads) : flatDeck
-  // A smooth deck follows the same curve through every point along the axis.
+  // A smooth deck follows the same curve through every point along the axis, cut into even slices.
   const surface = (/** @type {number[]} */ point) => rise * Math.sin(Math.PI * Math.min(1, Math.max(0, (along(point) - start) / length)))
+  // The stretches of a rising deck's centre line over the water, each from a shore whose water lies ahead to one behind.
+  /** @type {number[][]} */
+  const crossings = []
+  for (const shore of stepped ? shores : []) {
+    for (let i = 1; i < shore.length; i++) {
+      const [[ax, ay], [bx, by]] = [shore[i - 1], shore[i]]
+      const [dx, dy, qx, qy] = [bx - ax, by - ay, ax - cx, ay - cy]
+      // Positive where the water lies ahead along the axis.
+      const facing = axis[0] * dy - axis[1] * dx
+      if (Math.abs(facing) < 1e-9) continue
+      const [s, t] = [(qx * dy - qy * dx) / facing, (qx * axis[1] - qy * axis[0]) / facing]
+      // A shore just past an end of the deck still bounds the water under it.
+      if (t >= 0 && t <= 1 && s > start - 0.5 && s < start + length + 0.5) crossings.push([s, facing])
+    }
+  }
+  /** @type {number[][]} */
+  const water = []
+  let bank
+  for (const [s, facing] of crossings.sort(([a], [b]) => a - b)) {
+    if (facing > 0) bank = s
+    else if (bank !== undefined) {
+      const [from, to] = [Math.max(start, bank), Math.min(start + length, s)]
+      if (to - from >= 1) water.push([from, to])
+      bank = undefined
+    }
+  }
+  const cuts = water.flatMap(([from, to]) => Array.from({ length: archSegments + 1 }, (_, k) => from + (to - from) * k / archSegments))
+  const planks = Math.max(4, Math.round(length / bridgeTread))
+  const slices = (smooth ? Array.from({ length: planks }, (_, i) => ({ from: length * i / planks, to: length * (i + 1) / planks, z: 0, colour: timberDeckColour }))
+    : stepped ? stoneSteps(length, rise) : [{ from: 0, to: length, z: flatDeck, colour: deckColour }])
+    .map(slice => ({ ...slice, from: start + slice.from, to: start + slice.to }))
+    // Each slice ends at a shore, so its sides stand either on the street or over the water. Over the water
+    // the slices are cut often enough to follow the arch, however long the treads above it.
+    .flatMap(slice => {
+      const ends = [slice.from, ...cuts.filter(cut => cut > slice.from + 1e-6 && cut < slice.to - 1e-6), slice.to]
+      return ends.slice(1).map((to, i) => ({ ...slice, from: ends[i], to }))
+    })
+  // A line through the feet of the risers runs under every tread. The arch keeps below it.
+  const feet = [[start, 0], ...slices.flatMap((slice, i) => slices[i + 1] && slices[i + 1].z !== slice.z
+    ? [[slice.to, Math.min(slice.z, slices[i + 1].z)]] : []), [start + length, 0]]
+  const under = (/** @type {number} */ s) => {
+    const i = feet.findIndex(([at]) => at >= s)
+    // Both ends stand on the street, also where rounding puts a point just past one.
+    if (i < 1) return 0
+    const [[s0, z0], [s1, z1]] = [feet[i - 1], feet[i]]
+    return z0 + (z1 - z0) * (s - s0) / (s1 - s0)
+  }
+  // A stone deck stands on arches and a timber one on posts.
+  const arches = smooth ? [] : water.map(([from, to]) => ({ from, to, crown: under((from + to) / 2) - crownDepth }))
+  /** The underside of an arch, half an ellipse from its springing on each shore. */
+  const intrados = (arch, /** @type {number} */ s) => Math.min(under(s) - deckDepth,
+    springing + (arch.crown - springing) * Math.sqrt(Math.max(0, 1 - (2 * (s - arch.from) / (arch.to - arch.from) - 1) ** 2)))
   const quad = (a, b, za, zb, colour) => {
     positions.push(a[0], a[1], za, b[0], b[1], za, b[0], b[1], zb, a[0], a[1], za, b[0], b[1], zb, a[0], a[1], zb)
     for (let vertex = 0; vertex < 6; vertex++) colours.push(...colour)
   }
-  for (let tread = 0; tread < treads; tread++) {
-    const from = start + length * tread / treads
-    const to = start + length * (tread + 1) / treads
-    for (const ring of rings) treadPiece(ring, tread, from, to)
+  /** A wall below the edge from a to b, from a0 to a1 metres at a and from b0 to b1 at b. */
+  const wall = (a, b, a0, a1, b0, b1, colour) => {
+    if (a1 - a0 < 1e-6 && b1 - b0 < 1e-6) return
+    positions.push(a[0], a[1], a0, b[0], b[1], b0, b[0], b[1], b1, a[0], a[1], a0, b[0], b[1], b1, a[0], a[1], a1)
+    for (let vertex = 0; vertex < 6; vertex++) colours.push(...colour)
+  }
+  slices.forEach((slice, i) => {
+    for (const ring of rings) treadPiece(ring, slice, slices[i + 1])
+  })
+  for (const [from, to] of smooth ? water : []) {
+    const bents = Math.max(1, Math.ceil((to - from) / bentSpacing))
+    for (let bent = 0; bent < bents; bent++) posts(from + (to - from) * (bent + 0.5) / bents)
   }
   return length
 
-  function treadPiece(ring, tread, from, to) {
+  /** A pair of posts from the water up to the planking, across the deck at s metres along it. */
+  function posts(s) {
+    const across = (/** @type {number[]} */ [x, y]) => (y - cy) * axis[0] - (x - cx) * axis[1]
+    const cut = rings.flatMap(ring => clipPolygon(clipPolygon(ring, point => along(point) - s + 0.01), point => s + 0.01 - along(point)))
+    if (!cut.length) return
+    const sides = [Math.min(...cut.map(across)) + postInset, Math.max(...cut.map(across)) - postInset]
+    if (sides[1] - sides[0] < postSide) return
+    const at = (/** @type {number} */ u, /** @type {number} */ v) => [cx + u * axis[0] - v * axis[1], cy + u * axis[1] + v * axis[0]]
+    const half = postSide / 2
+    for (const v of sides) {
+      const corners = [at(s - half, v - half), at(s + half, v - half), at(s + half, v + half), at(s - half, v + half)]
+      const top = Math.min(...corners.map(surface))
+      corners.forEach((corner, i) => wall(corner, corners[(i + 1) % 4], -quayDepth, top, -quayDepth, top, timberFasciaColour))
+    }
+  }
+
+  function treadPiece(ring, { from, to, z, colour }, next) {
     const piece = clipPolygon(clipPolygon(ring, point => along(point) - from), point => to - along(point))
     if (piece.length < 3) return
     if (smooth) return plankPiece(ring, piece, from, to)
-    const z = height(tread)
-    for (const [a, b, c] of ShapeUtils.triangulateShape(piece.map(([x, y]) => new Vector2(x, y)), [])) {
+    const triangles = ShapeUtils.triangulateShape(piece.map(([x, y]) => new Vector2(x, y)), [])
+    for (const [a, b, c] of triangles) {
       for (const index of [a, b, c]) positions.push(piece[index][0], piece[index][1], z)
-      for (let vertex = 0; vertex < 3; vertex++) colours.push(...deckColour)
+      for (let vertex = 0; vertex < 3; vertex++) colours.push(...colour)
+    }
+    if (!stepped) return
+    const arch = arches.find(({ from: bank, to: other }) => bank < (from + to) / 2 && (from + to) / 2 < other)
+    // The underside of the arch below the tread.
+    for (const [a, b, c] of arch ? triangles : []) {
+      for (const index of [a, b, c]) positions.push(piece[index][0], piece[index][1], intrados(arch, along(piece[index])))
+      for (let vertex = 0; vertex < 3; vertex++) colours.push(...soffitColour)
     }
     for (let i = 0; i < piece.length; i++) {
       const a = piece[i]
       const b = piece[(i + 1) % piece.length]
-      const onCut = [from, to].some(cut => Math.abs(along(a) - cut) < 1e-6 && Math.abs(along(b) - cut) < 1e-6)
-      if (!onCut) {
-        if (stepped && !continues(ring, a, b)) quad(a, b, z, Math.max(0, z - fasciaDepth), fasciaColour)
-      // The riser up to the next tread stands on the shared cut.
-      } else if (tread + 1 < treads && Math.abs(along(a) - to) < 1e-6) quad(a, b, z, height(tread + 1), riserColour)
+      const on = (/** @type {number} */ cut) => Math.abs(along(a) - cut) < 1e-6 && Math.abs(along(b) - cut) < 1e-6
+      if (!on(from) && !on(to)) {
+        if (!continues(ring, a, b)) {
+          side(a, b, z, arch)
+          parapet(ring, a, b, z, z, from, to)
+        }
+      // The riser to the next tread stands on the shared cut, and the first and last rise from the street.
+      } else if (on(to) && (next?.z ?? 0) !== z) quad(a, b, z, next?.z ?? 0, stepColour)
+      else if (on(from) && from === start) quad(a, b, 0, z, stepColour)
+    }
+  }
+
+  /**
+   * The side of a tread below an outer edge. Without a shore it is a fascia. Otherwise it is brick under a
+   * stone string course, down to the street, or over the water down to the arch and its stone ring.
+   */
+  function side(a, b, z, arch) {
+    if (!arches.length) return quad(a, b, z, Math.max(0, z - fasciaDepth), fasciaColour)
+    const [atA, atB] = [a, b].map(point => {
+      const bottom = arch ? intrados(arch, along(point)) : 0
+      const top = Math.max(bottom, z - course)
+      return [bottom, arch ? Math.min(top, bottom + archRing) : bottom, top, z]
+    })
+    for (const [band, colour] of [fasciaColour, brickColour, fasciaColour].entries()) {
+      wall(a, b, atA[band], atA[band + 1], atB[band], atB[band + 1], colour)
     }
   }
 
@@ -360,7 +524,43 @@ export function bridgeDeck(parts, positions, colours, timber) {
       const [ba, bb] = [Math.max(0, ta - timberFascia), Math.max(0, tb - timberFascia)]
       positions.push(a[0], a[1], ba, b[0], b[1], bb, b[0], b[1], tb, a[0], a[1], ba, b[0], b[1], tb, a[0], a[1], ta)
       for (let vertex = 0; vertex < 6; vertex++) colours.push(...timberFasciaColour)
+      parapet(ring, a, b, ta, tb, from, to)
     }
+  }
+
+  /**
+   * A parapet on an outer edge of the deck, at za and zb metres at its ends, in the slice from `from` to `to`.
+   * It runs along the sides, within 45° of the axis, and leaves the ends open.
+   */
+  function parapet(ring, a, b, za, zb, from, to) {
+    const span = Math.hypot(b[0] - a[0], b[1] - a[1])
+    if (!stepped || !span || !['walls', 'rails'].includes(parapets) || Math.abs(along(b) - along(a)) < span * Math.SQRT1_2) return
+    const [ta, tb] = [a, b].map(point => (smooth ? surface(point) : under(along(point))) + parapetHeight)
+    const colour = smooth ? timberFasciaColour : fasciaColour
+    if (parapets === 'rails') {
+      wall(a, b, ta - railDepth, ta, tb - railDepth, tb, colour)
+      // A post at every multiple of the spacing along the axis, so the parts of the deck share them.
+      // Each post stands whole on the edge that holds its centre, and none stands past an end of the deck. An end
+      // on a cut takes the cut's own value, so a post on the cut stands on exactly one of the slices that share it.
+      const [sa, sb] = [a, b].map(point => [from, to].find(cut => Math.abs(along(point) - cut) < 1e-6) ?? along(point))
+      const point = (/** @type {number} */ t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t]
+      const [first, last] = [Math.max(Math.min(sa, sb), start + postWidth), Math.min(Math.max(sa, sb), start + length - postWidth)]
+      for (let m = Math.ceil(first / postSpacing); m * postSpacing < last; m++) {
+        const t = (m * postSpacing - sa) / (sb - sa)
+        const [base, top] = [za + (zb - za) * t, ta + (tb - ta) * t]
+        const half = postWidth / 2 / span
+        wall(point(t - half), point(t + half), base, top, base, top, colour)
+      }
+      return
+    }
+    // A wall with its inner face a parapet's depth inside the edge, and a coping across its top.
+    const normal = [(a[1] - b[1]) / span * parapetDepth, (b[0] - a[0]) / span * parapetDepth]
+    const inward = inside([(a[0] + b[0] + normal[0] * 0.2) / 2, (a[1] + b[1] + normal[1] * 0.2) / 2], ring) ? 1 : -1
+    const [ia, ib] = [a, b].map(([x, y]) => [x + inward * normal[0], y + inward * normal[1]])
+    wall(a, b, za, ta, zb, tb, colour)
+    wall(ia, ib, za, ta, zb, tb, colour)
+    positions.push(a[0], a[1], ta, b[0], b[1], tb, ib[0], ib[1], tb, a[0], a[1], ta, ib[0], ib[1], tb, ia[0], ia[1], ta)
+    for (let vertex = 0; vertex < 6; vertex++) colours.push(...stepColour)
   }
 
   /** Whether another part of the bridge carries on past this edge of a part, where a tile cut it. */
@@ -402,7 +602,9 @@ export function attachBridgeDecks(map, scene, origin, scale, landmarks, forms) {
   const shadow = shadowMaterial()
   const [west, south, east, north] = cityBounds
   return attachTiles(map, scene, origin, scale, {
-    casters: [{ layer: forms ? 'city-1500-bridges' : 'city-present-bridges', source: 'venice', sourceLayer: 'transportation' }],
+    // The bridges rebuild when the shores their arches spring from load.
+    casters: [{ layer: forms ? 'city-1500-bridges' : 'city-present-bridges', source: 'venice', sourceLayer: 'transportation' },
+      { layer: 'city-water-depth', source: 'shore', sourceLayer: 'shore' }],
     material: new MeshLambertMaterial({ vertexColors: true, side: DoubleSide }),
     colours: true,
     shadow,
@@ -423,6 +625,18 @@ export function attachBridgeDecks(map, scene, origin, scale, landmarks, forms) {
           bridges.get(key).push(polygon[0])
         }
       }
+      /** The lines among features, in metres, each with its bounds. */
+      const lines = (/** @type {import('maplibre-gl').GeoJSONFeature[]} */ found) => found
+        .flatMap(({ geometry }) => geometry.type === 'LineString' ? [geometry.coordinates] : geometry.type === 'MultiLineString' ? geometry.coordinates : [])
+        .map(line => {
+          const local = line.map(toLocal)
+          const [xs, ys] = [local.map(([x]) => x), local.map(([, y]) => y)]
+          return { local, bounds: [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)] }
+        })
+      // The footpaths over the bridges, from the same tiles, and the shores they cross.
+      const paths = lines(map.querySourceFeatures('venice', { sourceLayer: 'transportation', filter: ['==', ['get', 'brunnel'], 'bridge'] })
+        .filter(({ properties }) => properties.brunnel === 'bridge'))
+      const shores = lines(map.querySourceFeatures('shore', { sourceLayer: 'shore' }))
       const near = 12
       const anchors = landmarks.map(toLocal)
       for (const [key, parts] of bridges) {
@@ -441,7 +655,14 @@ export function attachBridgeDecks(map, scene, origin, scale, landmarks, forms) {
         const ys = local.flat().map(([, y]) => y)
         if (anchors.some(([x, y]) => x > Math.min(...xs) - near && x < Math.max(...xs) + near &&
           y > Math.min(...ys) - near && y < Math.max(...ys) + near)) continue
-        bridgeDeck(local, positions, colours, form && form.material !== 'stone' ? form.profile : undefined)
+        const [minX, minY, maxX, maxY] = [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)]
+        // With half a metre to spare, for a shore just past an end of the deck.
+        const nearby = (/** @type {{local: number[][], bounds: number[]}[]} */ found) => found
+          .filter(({ bounds: [w, s, e, n] }) => w <= maxX + 0.5 && e >= minX - 0.5 && s <= maxY + 0.5 && n >= minY - 0.5)
+          .map(({ local }) => local)
+        // Today's bridges have stone parapets. A 1500 bridge has the parapets the woodcut shows, or none where they are unclear.
+        bridgeDeck(local, positions, colours, form && form.material !== 'stone' ? form.profile : undefined,
+          { paths: nearby(paths), shores: nearby(shores), parapets: form ? form.parapets : 'walls' })
       }
     },
   })
@@ -513,8 +734,10 @@ export function attachTiles(map, scene, origin, scale, { casters, material, rend
   let shown = false
 
   function remove(key) {
-    for (const mesh of tiles.get(key) ?? []) scene.remove(mesh)
-    tiles.get(key)?.[0]?.geometry.dispose()
+    for (const mesh of tiles.get(key) ?? []) {
+      scene.remove(mesh)
+      mesh.geometry.dispose()
+    }
     tiles.delete(key)
   }
 
@@ -530,8 +753,11 @@ export function attachTiles(map, scene, origin, scale, { casters, material, rend
     mesh.renderOrder = renderOrder
     const meshes = [mesh]
     if (shadow) {
-      // The same geometry, flattened onto the ground along the key light.
-      const flat = new Mesh(geometry, shadow)
+      // The same geometry, flattened onto the ground along the key light. What lies below the street,
+      // such as an arch over the water, flattens where it stands instead of throwing a shadow towards the sun.
+      const above = new BufferGeometry()
+      above.setAttribute('position', new Float32BufferAttribute(positions.map((value, i) => i % 3 === 2 ? Math.max(0, value) : value), 3))
+      const flat = new Mesh(above, shadow)
       flat.matrixAutoUpdate = false
       flat.matrix.copy(planarShadow)
       flat.renderOrder = -10

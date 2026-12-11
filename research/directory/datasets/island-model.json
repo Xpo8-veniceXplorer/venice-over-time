@@ -6,8 +6,8 @@
    "it": "Dati datati dell’area insulare Murano"
   },
   "summary": {
-   "en": "The editions from 1500 to 1997 for which the Murano area builder supplies built extent, kept and removed outlines, a storey rule, dated land and water, landmark states, grades and sources (research/notes/city/islands-bake.md). It supplies none yet, so the area draws no building before Today.",
-   "it": "Le edizioni dal 1500 al 1997 per cui chi costruisce l’area Murano fornisce l’estensione edificata, le sagome mantenute e tolte, una regola dei piani, terre e acque datate, gli stati dei monumenti, i gradi e le fonti (research/notes/city/islands-bake.md). Per ora non ne fornisce alcuna, perciò l’area non disegna edifici prima di oggi."
+   "en": "The editions from 1500 to 1997 for which the Murano area builder supplies built extent, kept and removed outlines, a storey rule, dated land and water, landmark states, grades and sources (research/notes/city/islands-bake.md). It supplies all seven: the plan of about 1880 for 1846–1913, the bank frontage for 1500 and c. 1729, the 1994 CTR raster for 1997 and the Sacche as water to 1913, written by scripts/island-murano.py (research/notes/city/islands-murano.md).",
+   "it": "Le edizioni dal 1500 al 1997 per cui chi costruisce l’area Murano fornisce l’estensione edificata, le sagome mantenute e tolte, una regola dei piani, terre e acque datate, gli stati dei monumenti, i gradi e le fonti (research/notes/city/islands-bake.md). Le fornisce tutte e sette: la pianta del 1880 circa per il 1846–1913, il fronte lungo le rive per il 1500 e il 1729 circa, il raster CTR del 1994 per il 1997 e le Sacche come acqua fino al 1913, scritte da scripts/island-murano.py (research/notes/city/islands-murano.md)."
   },
   "editions": [
    "1500",
@@ -75,8 +75,8 @@
    "it": "Dati datati dell’area insulare Lido"
   },
   "summary": {
-   "en": "The Lido's dated input to the city bake for every edition from 1500 to 1997: Malamocco's old core, the buildings that dated sources identify in 1913 and 1997, the churches', bell tower's and hotels' own heights, the dated jetties, the Batteria Rocchetta's moat and the pools, San Nicolò's landmark states, grades and sources (research/notes/city/lido-dated-input.md).",
-   "it": "I dati datati del Lido per il calcolo della città in ogni edizione dal 1500 al 1997: il nucleo antico di Malamocco, gli edifici che le fonti datate identificano nel 1913 e nel 1997, le altezze proprie delle chiese, del campanile e degli alberghi, i moli datati, il fossato della Batteria Rocchetta e le piscine, gli stati di San Nicolò, i gradi e le fonti (research/notes/city/lido-dated-input.md)."
+   "en": "The Lido's dated input to the city bake for every edition from 1500 to 1997: Malamocco's old core, as a block group in 1500 and c. 1729 and on its outlines from 1846, the buildings that dated sources identify, the 1913 plan's buildings traced as block groups, 1997's built-up land from the Landsat scene of that day, the churches', bell tower's and hotels' own heights, the dated jetties, the Batteria Rocchetta's moat and the pools, San Nicolò's clearance and landmark states, grades and sources (research/notes/city/lido-dated-input.md).",
+   "it": "I dati datati del Lido per il calcolo della città in ogni edizione dal 1500 al 1997: il nucleo antico di Malamocco, come gruppo di isolati nel 1500 e nel 1729 circa e sulle sue sagome dal 1846, gli edifici che le fonti datate identificano, gli edifici della pianta del 1913 ricalcati come gruppi di isolati, il costruito del 1997 dalla scena Landsat di quel giorno, le altezze proprie delle chiese, del campanile e degli alberghi, i moli datati, il fossato della Batteria Rocchetta e le piscine, l'area di rispetto e gli stati di San Nicolò, i gradi e le fonti (research/notes/city/lido-dated-input.md)."
   },
   "editions": [
    "1500",
@@ -100,8 +100,8 @@
    "it": "Dati datati dell’area insulare isole minori"
   },
   "summary": {
-   "en": "The editions from 1500 to 1997 for which the minor islands area builder supplies built extent, kept and removed outlines, a storey rule, dated land and water, landmark states, grades and sources (research/notes/city/islands-bake.md). It supplies none yet, so the area draws no building before Today.",
-   "it": "Le edizioni dal 1500 al 1997 per cui chi costruisce l’area isole minori fornisce l’estensione edificata, le sagome mantenute e tolte, una regola dei piani, terre e acque datate, gli stati dei monumenti, i gradi e le fonti (research/notes/city/islands-bake.md). Per ora non ne fornisce alcuna, perciò l’area non disegna edifici prima di oggi."
+   "en": "The minor islands’ dated input from 1500 to 1997, after the area’s register: the outlines each edition keeps, the height rule, Sacca Sessola and the Tresse fill as lagoon before they were made, the landmark states of San Lazzaro and Poveglia, grades, sources and bilingual notes (research/notes/city/minor-islands-build.md).",
+   "it": "I dati datati delle isole minori dal 1500 al 1997, secondo il registro dell’area: le sagome che ogni edizione conserva, la regola delle altezze, Sacca Sessola e la colmata delle Tresse come laguna prima della loro formazione, gli stati dei monumenti di San Lazzaro e Poveglia, i gradi, le fonti e le note bilingui (research/notes/city/minor-islands-build.md)."
   },
   "editions": [
    "1500",
