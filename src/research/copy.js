@@ -8,7 +8,7 @@ const types = {
 
 export const copy = {
   en: {
-    brand: 'Venice Over Time', research: 'Research', map: 'Map', directory: 'Research directory', mainNav: 'Main', breadcrumb: 'Breadcrumb', sections: 'Directory sections',
+    brand: 'Venice Over Time', research: 'Research', backToMap: 'Back to the map', directory: 'Research directory', mainNav: 'Main', breadcrumb: 'Breadcrumb', sections: 'Directory sections',
     title: 'Everything behind the map',
     lede: 'Every research note, data file and source behind the reconstruction, with its reuse terms and what the research uses it for. The open questions show what is still missing.',
     stats: { notes: 'notes', datasets: 'data files', sources: 'sources', places: 'places', questions: 'open questions', files: 'notes and data files' },
@@ -52,7 +52,7 @@ export const copy = {
     notFound: 'This entry is not in the directory.', back: 'Back to the directory', loadFailed: 'The research directory could not load.', accessed: 'accessed',
   },
   it: {
-    brand: 'Venezia nel tempo', research: 'Ricerca', map: 'Mappa', directory: 'Repertorio della ricerca', mainNav: 'Principale', breadcrumb: 'Percorso', sections: 'Sezioni del repertorio',
+    brand: 'Venezia nel tempo', research: 'Ricerca', backToMap: 'Torna alla mappa', directory: 'Repertorio della ricerca', mainNav: 'Principale', breadcrumb: 'Percorso', sections: 'Sezioni del repertorio',
     title: 'Tutto ciò che sta dietro la mappa',
     lede: 'Tutte le note di ricerca, i dati e le fonti della ricostruzione, con le condizioni di riuso e l’uso che ne fa la ricerca. Le questioni aperte mostrano che cosa manca ancora.',
     stats: { notes: 'note', datasets: 'file di dati', sources: 'fonti', places: 'luoghi', questions: 'questioni aperte', files: 'note e file di dati' },

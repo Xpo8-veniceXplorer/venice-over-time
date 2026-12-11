@@ -1,6 +1,6 @@
 // The public research directory at /research/ and /it/research/. It reads research/directory.json, built from
 // research/directory/ by scripts/research-page.mjs, and renders each view from the query string.
-import '@fontsource-variable/plus-jakarta-sans'
+import '@fontsource-variable/roboto'
 import './research.css'
 import { copy } from './copy.js'
 import { evidenceAttributes } from '../evidence-editions.js'
@@ -45,9 +45,10 @@ const crumbs = items => `<nav class="crumbs" aria-label="${h(t.breadcrumb)}">${i
 function header() {
   const query = location.search
   return `<header class="site-header"><div class="site-header__inner">
-    <a class="brand" href="${h(mapPath)}"><span class="brand__mark"></span>${h(t.brand)}</a>
-    <nav class="site-nav" aria-label="${h(t.mainNav)}"><a href="${h(mapPath)}">${h(t.map)}</a><a href="?" aria-current="page">${h(t.research)}</a></nav>
-    <div class="lang"><a href="${h(root + '/research/' + query)}" lang="en"${locale === 'en' ? ' aria-current="true"' : ''}>EN</a><a href="${h(root + '/it/research/' + query)}" lang="it"${locale === 'it' ? ' aria-current="true"' : ''}>IT</a></div>
+    <a class="brand" href="?"><img class="brand__logo" src="${h(root)}/vx-logo.png" alt="VeniceXplorer" width="94" height="40"><span class="brand__divider" aria-hidden="true"></span>
+      <span class="brand__text"><b>${h(t.directory)}</b><small>${h(t.title)}</small></span></a>
+    <nav class="site-actions" aria-label="${h(t.mainNav)}"><a class="btn-map" href="${h(mapPath)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2Zm0 0v14m6-12v14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><span>${h(t.backToMap)}</span></a>
+      <div class="lang"><a href="${h(root + '/research/' + query)}" lang="en"${locale === 'en' ? ' aria-current="true"' : ''}>EN</a><a href="${h(root + '/it/research/' + query)}" lang="it"${locale === 'it' ? ' aria-current="true"' : ''}>IT</a></div></nav>
   </div></header>`
 }
 
