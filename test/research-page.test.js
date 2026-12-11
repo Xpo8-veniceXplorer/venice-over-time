@@ -163,12 +163,13 @@ test('an area page opens the map on that area, not on Rialto', async () => {
 
 test('priority questions appear first and point to the existing enquiry', () => {
   const index = buildIndex()
-  const priorities = index.gaps.filter(gap => gap.work)
+  const worked = index.gaps.filter(gap => gap.work)
+  const priorities = worked.filter(gap => gap.work.priority !== undefined)
   assert.ok(priorities.length)
   assert.deepEqual(index.gaps.slice(0, priorities.length), priorities)
   const actions = readFileSync(new URL('../docs/human-actions.md', import.meta.url), 'utf8')
   const headings = new Set(renderNote('docs/human-actions.md', actions).headings.map(heading => heading.id))
-  for (const gap of priorities) {
+  for (const gap of worked) {
     assert.ok(filterGaps(index, { ...parseRoute(''), q: gap.id }).includes(gap))
     if (gap.work.request) assert.ok(headings.has(gap.work.request), gap.id + ' archive request')
   }

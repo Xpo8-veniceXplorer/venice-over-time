@@ -10,8 +10,8 @@
   ],
   "status": "archive",
   "text": {
-   "en": "Two plans of 1665 in the Archivio di Stato may place the Carmini bell tower beside the Ponte de le Pazienze, but neither is digitised: Miscellanea mappe 719, a plan of the apse and of the side facing the Riello (14 July 1665), and Miscellanea mappe 900, a plan of houses in Calle de le Pazienze and the church, presented to the Provveditori di comun (17 June 1665).",
-   "it": "Due piante del 1665 all'Archivio di Stato potrebbero collocare il campanile dei Carmini presso il ponte de le Pazienze, ma nessuna è digitalizzata: Miscellanea mappe 719, pianta dell'abside e del lato verso il Riello (14 luglio 1665), e Miscellanea mappe 900, pianta di case in calle de le Pazienze e della chiesa, presentata ai Provveditori di comun (17 giugno 1665)."
+   "en": "The individual catalogue records confirm the two submissions and their subjects. Neither public entry supplies the image needed to locate the tower.",
+   "it": "Le schede individuali confermano le due presentazioni e il loro oggetto. Nessuna contiene l’immagine necessaria per individuare il campanile."
   },
   "settle": {
    "en": "Reproductions of Miscellanea mappe 719 and 900, read for the position and footprint of the tower.",
@@ -19,8 +19,25 @@
   },
   "holder": "Archivio di Stato di Venezia",
   "notes": [
-   "research/notes/registers/dorsoduro-giudecca.md"
-  ]
+   "research/notes/registers/dorsoduro-giudecca.md",
+   "research/notes/registers/gaps-west-dorsoduro-churches-and-shore.md"
+  ],
+  "work": {
+   "checked": "2026-12-11",
+   "result": {
+    "en": "The public ASVe records identify 719 as a joined sheet of the apse and Riello side presented on 14 July and 900 as the 17 June submission on the Calle delle Pazienze houses and church. Both item responses had an empty digitalObjects list. Levi describes a removed tower and its replacement near the Pazienze bridge. The plan descriptions identify which edges to compare, while the absence of corresponding images precludes a footprint reading or deciding whether each drawing shows the same tower.",
+    "it": "Le schede ASVe indicano il n. 719 come foglio in due parti con l’abside e il lato del Riello, presentato il 14 luglio 1665, e il n. 900 come disegno delle case in Calle delle Pazienze e della chiesa, presentato il 17 giugno. Per entrambi la scheda pubblica manca di immagini. Levi descrive un campanile rimosso e il suo sostituto presso il ponte delle Pazienze. Le descrizioni dei disegni individuano i margini da confrontare e lasciano aperto se il campanile raffigurato sia lo stesso."
+   },
+   "next": {
+    "en": "Read both sheets or their reproductions for the tower’s position and footprint, including the two-piece join and endorsements of 719. Match the bridge and Riello against the footprints in the 17 June sheet and distinguish existing walls from proposals.",
+    "it": "Leggere i due fogli o le riproduzioni per localizzare il campanile e ricavarne la sagoma in pianta. Controllare la giunzione e le annotazioni del 719 e confrontare ponte e Riello con le sagome sul disegno del 17 giugno, distinguendo muri esistenti e opere proposte."
+   },
+   "sources": [
+    "https://asve.arianna4.cloud/patrimonio/483a2675-c4f7-4f08-bf12-f8c4167ce1a3",
+    "https://asve.arianna4.cloud/patrimonio/7f3cc34f-aead-4f85-a0b9-13246c1c9af4",
+    "https://archive.org/details/icampanilidivene00levi"
+   ]
+  }
  },
  {
   "id": "dorsoduro-giudecca-reg-zattere-1800s-plans",
@@ -29,8 +46,8 @@
   ],
   "status": "archive",
   "text": {
-   "en": "Two nineteenth-century plans of the Zattere in the Archivio di Stato are catalogued but not digitised: Miscellanea mappe 637, a plan and elevation of the Seminary's boundary wall on the Zattere (9 March 1823), and Miscellanea mappe 1294, a partial survey of the Giudecca canal with the exact site of the salt warehouses (1800–1899).",
-   "it": "Due piante ottocentesche delle Zattere all'Archivio di Stato sono catalogate ma non digitalizzate: Miscellanea mappe 637, pianta e alzato del muro di cinta del Seminario alle Zattere (9 marzo 1823), e Miscellanea mappe 1294, topografia parziale del canale della Giudecca con l'esatta ubicazione dei magazzini del sale (1800–1899)."
+   "en": "The 1823 wall and the century-wide salt-store survey are catalogue leads. Piccoli’s 1733 sheet supplies a dated comparison for the warehouses and canals.",
+   "it": "Il muro del 1823 e il rilievo ottocentesco dei magazzini sono piste di catalogo. Il foglio Piccoli del 1733 offre un confronto datato per i magazzini e i rii."
   },
   "settle": {
    "en": "Reproductions of both sheets, read for the Seminary wall and the salt-warehouse frontage, with the date of the undated survey.",
@@ -38,8 +55,25 @@
   },
   "holder": "Archivio di Stato di Venezia",
   "notes": [
-   "research/notes/registers/dorsoduro-giudecca.md"
-  ]
+   "research/notes/registers/dorsoduro-giudecca.md",
+   "research/notes/registers/gaps-west-dorsoduro-churches-and-shore.md"
+  ],
+  "work": {
+   "checked": "2026-12-11",
+   "result": {
+    "en": "The catalogue record for Miscellanea mappe 637 describes a plan and elevation of the Seminary boundary dated 9 March 1823. The record for 1294 gives the salt-warehouse subject and 1800–1899 range, with the survey year unknown. Neither record listed an image. The digitised drawing of Domenico Piccoli’s 20 May 1733 soundings identifies the numbered salt stores and the separate Rio dell’Umiltà and Rio dei Saloni. It documents the earlier frontage for comparison once the nineteenth-century sheet can be read.",
+    "it": "La scheda di Miscellanea mappe 637 descrive una pianta e un prospetto del recinto del Seminario del 9 marzo 1823. La scheda 1294 indica i magazzini del sale come soggetto e il 1800–1899 come intervallo, lasciando incerto l’anno del rilievo. Le due schede sono prive di immagini. Il disegno digitalizzato degli scandagli di Domenico Piccoli del 20 maggio 1733 individua i depositi numerati e i distinti rii dell’Umiltà e dei Saloni. Documenta il fronte precedente da confrontare con il rilievo ottocentesco quando questo sarà consultabile."
+   },
+   "next": {
+    "en": "Read the plan and elevation of 637 for the wall line and gate, then examine 1294’s scale, endorsements and warehouse numbers against Piccoli and the nineteenth-century customs reorganisation to date its survey.",
+    "it": "Leggere le riproduzioni dei due fogli. Sul 637 individuare il tracciato del muro del Seminario e il cancello. Sul 1294 leggere il fronte dei magazzini, controllare scala, annotazioni e numerazione e riscontrarle con Piccoli e con il riordino doganale ottocentesco per datare il rilievo."
+   },
+   "sources": [
+    "https://asve.arianna4.cloud/patrimonio/4a17a779-0799-4aea-94c1-ff7b45a26613",
+    "https://asve.arianna4.cloud/patrimonio/fde97520-5081-4e67-9eef-2de3c3ccc85c",
+    "https://asve.arianna4.cloud/patrimonio/c3c5ca8d-0c61-4acd-a887-c08f0d3a8016"
+   ]
+  }
  },
  {
   "id": "dorsoduro-giudecca-reg-san-giacomo-plan",
@@ -48,8 +82,8 @@
   ],
   "status": "archive",
   "text": {
-   "en": "The plan of the monastery of San Giacomo alla Giudecca (Archivio di Stato, Miscellanea mappe 595, 1700–1799) is catalogued but not digitised. With the dated drawing of the church front of 1722, it would give the convent behind it.",
-   "it": "La pianta del monastero di San Giacomo alla Giudecca (Archivio di Stato, Miscellanea mappe 595, 1700–1799) è catalogata ma non digitalizzata. Insieme al disegno datato della fronte della chiesa del 1722, darebbe il convento retrostante."
+   "en": "The measured 1722 drawing fixes the shore-side court and church frontage. Miscellanea mappe 595 has a broad catalogue date and no public image of the convent behind them.",
+   "it": "Il disegno quotato del 1722 fissa il campo verso la riva e il fronte della chiesa. La scheda di Miscellanea mappe 595 offre una datazione ampia e nessuna immagine pubblica del convento retrostante."
   },
   "settle": {
    "en": "A reproduction of Miscellanea mappe 595, with a date for the plan.",
@@ -57,8 +91,24 @@
   },
   "holder": "Archivio di Stato di Venezia",
   "notes": [
-   "research/notes/registers/dorsoduro-giudecca.md"
-  ]
+   "research/notes/registers/dorsoduro-giudecca.md",
+   "research/notes/registers/gaps-west-giudecca-frontages.md"
+  ],
+  "work": {
+   "checked": "2026-12-11",
+   "result": {
+    "en": "The Archivio di Stato di Venezia catalogue assigns Miscellanea mappe 595, the monastery plan, to 1700–1799. The public record gives no image or reuse grant. In Piccoli’s separate drawing of 18 July 1722, b. 54, dis. 41, the labelled church and its two stepped thresholds face the paved forecourt, the casetta and a separately dimensioned water stair. The church meets the edge of that drawing. It locates the quay-side front and leaves the internal convent layout unknown.",
+    "it": "La scheda dell’Archivio di Stato di Venezia data al 1700–1799 la pianta del monastero, Miscellanea mappe 595. La scheda pubblica è priva di immagine e di autorizzazione al riuso. Nell’altro foglio di Piccoli, del 18 luglio 1722, b. 54, dis. 41, la chiesa, identificata dalla scritta e dalle due soglie a gradini, si affaccia sul sagrato lastricato, sulla casetta e su una scala d’acqua quotata a parte. La chiesa arriva al limite della tavola. Il disegno colloca il fronte sulla riva e lascia ignota la disposizione interna del convento."
+   },
+   "next": {
+    "en": "A reproduction of Miscellanea mappe 595 and a date for the plan. Read both sides and compare its layout with the thresholds and quay alignment on the 1722 sheet.",
+    "it": "Una riproduzione di Miscellanea mappe 595, con una data per la pianta. Esaminare recto e verso e confrontare la disposizione con le soglie e l’allineamento della riva nel foglio del 1722."
+   },
+   "sources": [
+    "https://asve.arianna4.cloud/patrimonio/e7f6ad9c-76a7-4c7f-beb1-62db4bea952d",
+    "https://asve.arianna4.cloud/patrimonio/568afef7-0916-4113-a423-2c16fd3f34cf"
+   ]
+  }
  },
  {
   "id": "dorsoduro-giudecca-reg-santa-marta-municipal-files",
@@ -70,8 +120,8 @@
   ],
   "status": "archive",
   "text": {
-   "en": "The municipal files behind the decisions printed in the Gazzetta di Venezia in 1882–1885 have not been found: the Cotonificio's requests of 6 and 23 May 1882, the urgent cession of the Rio dei Secchi at Santa Marta in January 1883, and Forcellini's project of 31 July 1878 for the Magazzini generali. They would place the filled stretch of the Rio dei Secchi and date the start of both works. No online catalogue was found; the holder is presumably the Comune di Venezia's historical archive.",
-   "it": "Non sono stati trovati i fascicoli comunali dietro le delibere pubblicate dalla Gazzetta di Venezia nel 1882–1885: le domande del Cotonificio del 6 e del 23 maggio 1882, la cessione d'urgenza del rio dei Secchi a Santa Marta nel gennaio 1883 e il progetto Forcellini del 31 luglio 1878 per i Magazzini generali. Collocherebbero il tratto interrato del rio dei Secchi e daterebbero l'inizio dei due cantieri. Non si è trovato un catalogo in rete; il detentore è presumibilmente l'archivio storico del Comune di Venezia."
+   "en": "The contemporary press identifies the Council and the Royal Extraordinary Delegate as decision-makers. The relevant archival series still need verification. Forcellini’s drawings, the Secchi cession plan and the original Cotonificio applications still need custody and shelfmark verification.",
+   "it": "La stampa coeva identifica il Consiglio e il Regio Delegato straordinario come autorità deliberanti. Le serie archivistiche pertinenti restano da verificare. Restano da verificare la collocazione dei disegni di Forcellini, della pianta di cessione dei Secchi e delle domande originali del Cotonificio."
   },
   "settle": {
    "en": "The council and Giunta files for these decisions, with Forcellini's plan and any plan of the cession.",
@@ -79,7 +129,27 @@
   },
   "holder": "Archivio storico del Comune di Venezia (presumed)",
   "notes": [
-   "research/notes/registers/dorsoduro-giudecca.md"
-  ]
+   "research/notes/registers/dorsoduro-giudecca.md",
+   "research/notes/registers/gaps-west-santa-marta.md"
+  ],
+  "work": {
+   "checked": "2026-12-11",
+   "result": {
+    "en": "The Comune’s archive landing page returned an access block on direct retrieval. The council summary of 30 May 1882 names the Cotonificio request to build at its own risk and the 15 m strip left on the Giudecca frontage. The 16 January 1883 report places the rio cession under the Royal Extraordinary Delegate. The retrospective report of 17 April 1885 attributes the warehouse design of 31 July 1878 to Forcellini and points back to the council proceeding of 22 December 1879 and amendments dated 28 April 1882. The 21 April 1882 issue also reports approval of modifications. The August 1886 article names Minio as the concession company's engineer. The press identifies the decision-makers and the documents to look for. The existence of distinct archival series, their custody, the shelfmarks and the original attachments remain unverified.",
+    "it": "L’accesso diretto alla pagina dell’Archivio storico comunale è stato bloccato. Nella cronaca consiliare del 30 maggio 1882 compaiono la richiesta del Cotonificio di costruire a proprio rischio e la fascia di 15 m da lasciare sulla riva della Giudecca. Il resoconto del 16 gennaio 1883 attribuisce la cessione del rio al Regio delegato straordinario. La retrospettiva del 17 aprile 1885 attribuisce a Forcellini il progetto dei magazzini del 31 luglio 1878 e rinvia alla seduta del 22 dicembre 1879 e alle modifiche datate 28 aprile 1882. Anche il numero del 21 aprile 1882 riferisce l’approvazione di modifiche al progetto. Nell’agosto 1886 Minio figura come ingegnere della società concessionaria. Le cronache individuano i decisori e orientano la ricerca degli atti. Restano da verificare l’effettiva esistenza di serie distinte, la custodia, le segnature e gli allegati originali."
+   },
+   "next": {
+    "en": "Seek the original Council and Giunta files, including the proceedings of 22 December 1879 and April 1882 for Forcellini’s project, the Cotonificio applications of 6 and 23 May 1882, and the Royal Extraordinary Delegate’s decisions from the first half of January 1883. Look for Forcellini’s drawings and first-lot records and the Secchi cession deed with any annexed plan. Verify the series, custody and shelfmarks in the finding aids.",
+    "it": "Cercare i fascicoli originali di Consiglio e Giunta, a partire dagli atti del 22 dicembre 1879 e dell’aprile 1882 sul progetto Forcellini e dalle domande del Cotonificio del 6 e 23 maggio 1882, e le decisioni del Regio delegato straordinario della prima metà del gennaio 1883. Reperire i disegni di Forcellini e gli atti del primo lotto, oltre all’atto di cessione del Rio dei Secchi con l’eventuale pianta. Verificare serie, custodia e segnature negli strumenti di ricerca."
+   },
+   "sources": [
+    "https://archive.org/details/GV1882-05/page/n114/mode/1up",
+    "https://archive.org/details/GV1883-01/page/n58/mode/1up",
+    "https://archive.org/details/GV1882-04/page/n77/mode/1up",
+    "https://archive.org/details/GV1885-04/page/n63/mode/1up",
+    "https://archive.org/details/GV1886-08/page/n14/mode/1up",
+    "https://www.comune.venezia.it/it/content/archivio-storico"
+   ]
+  }
  }
 ]

@@ -9,6 +9,7 @@ landmark states, grades and sources.
 from hashlib import sha256
 import gzip
 import json
+import math
 from math import atan2, degrees, hypot
 from pathlib import Path
 import re
@@ -38,7 +39,7 @@ SURFACE_KINDS = {'water', 'land', 'reclaimed', 'garden', 'paved', 'site-locator'
 HEIGHT_RULES = {'storey-rule', 'today'}
 # The city's calibrated storey height for OpenStreetMap storey counts (research/data/period-city/modern-summary.json).
 LEVEL_HEIGHT = json.loads((DATA / 'period-city' / 'modern-summary.json').read_text())['calibration']['storeyHeightM']
-ENTRY_KEYS = {'builtExtent', 'keep', 'remove', 'height', 'surfaces', 'blockGroups', 'landmarks', 'grades', 'sources', 'note'}
+ENTRY_KEYS = {'builtExtent', 'keep', 'remove', 'height', 'heights', 'surfaces', 'blockGroups', 'landmarks', 'grades', 'sources', 'note'}
 # A block group is massing where the evidence is at block scale: a polygon on the edition's land, drawn as one wall with
 # its storeys, a period façade type and a generated roof, as the city's block-group roof units are
 # (research/notes/city/islands-bake.md#block-groups).
@@ -208,6 +209,22 @@ def validate(data, area, scope):
         if not isinstance(rule, dict) or rule.get('rule') not in HEIGHT_RULES or set(rule) - {'rule', 'storeyCap'} or \
                 isinstance(cap, bool) or not isinstance(cap, int) or cap < 1:
             problems.append(f'{where}: height needs a rule of {sorted(HEIGHT_RULES)} and an optional whole storeyCap')
+        # A building's own height: finite metres, its grade, its reasoning and the entry's sources that give it.
+        heights = entry.get('heights', {})
+        listed = entry.get('sources')
+        entry_sources = {source.get('id') for source in listed if isinstance(source, dict)} if isinstance(listed, list) else set()
+        if not isinstance(heights, dict) or not all(
+                isinstance(value, dict) and set(value) == {'metres', 'grade', 'note', 'sources'} and
+                isinstance(value['metres'], (int, float)) and not isinstance(value['metres'], bool) and
+                math.isfinite(value['metres']) and value['metres'] > 0 and value['grade'] in GRADES and
+                isinstance(value['note'], dict) and text(value['note'].get('en')) and text(value['note'].get('it')) and
+                isinstance(value['sources'], list) and value['sources'] and
+                all(isinstance(item, str) for item in value['sources']) and set(value['sources']) <= entry_sources
+                for value in heights.values()):
+            problems.append(f'{where}: heights must map building IDs to finite metres, a grade, a bilingual note and the '
+                            f'entry sources that give them')
+        elif unknown := sorted(set(heights) - scope['stock']):
+            problems.append(f'{where}: heights names IDs outside the {area} stock: {", ".join(unknown[:5])}')
         surfaces = entry.get('surfaces', [])
         if not isinstance(surfaces, list):
             problems.append(f'{where}: surfaces must be a list')
@@ -423,11 +440,16 @@ def today_record(evidence, props):
                         {'roof': roof, 'appearance': roof})
 
 
-def dated_record(evidence, entry, rule):
-    """The evidence key of an island wall that an area's dated input places in an earlier edition."""
+def dated_record(evidence, entry, rule, own=None):
+    """The evidence key of an island wall that an area's dated input places in an earlier edition. `own` is the wall's
+    own height from the entry's `heights`, whose note and sources replace the height rule's."""
     for source in entry['sources']:
         evidence.cite(source['id'], source['title'], source['url'])
     ids = [source['id'] for source in entry['sources']]
+    if own is not None:
+        # The card is headed by the record's kind, so a wall with its own dated height is not called a storey-rule house.
+        sources = {attribute: ids for attribute in ATTRIBUTES} | {'height': own['sources']}
+        return evidence.key('i', 'island-height', entry['note'], sources, {'height': own['note']})
     if rule.get('rule', 'storey-rule') == 'storey-rule':
         cap = f' capped at {rule["storeyCap"]} storeys' if 'storeyCap' in rule else ''
         cap_it = f' con un massimo di {rule["storeyCap"]} piani' if 'storeyCap' in rule else ''
@@ -437,7 +459,8 @@ def dated_record(evidence, entry, rule):
         height = (' The height is the Today height, assuming the building persisted.',
                   ' L’altezza è quella odierna, nell’ipotesi che l’edificio sia rimasto.')
     note = {'en': entry['note']['en'] + height[0], 'it': entry['note']['it'] + height[1]}
-    return evidence.key('i', 'typology', note, {attribute: ids for attribute in ATTRIBUTES})
+    kind = 'typology' if rule.get('rule', 'storey-rule') == 'storey-rule' else 'island-persisted'
+    return evidence.key('i', kind, note, {attribute: ids for attribute in ATTRIBUTES})
 
 
 def surfaces(surface, inputs):
@@ -472,13 +495,15 @@ def block_record(evidence, group):
         evidence.cite(source['id'], source['title'], source['url'])
     ids = [source['id'] for source in group['sources']]
     storeys = group['storeys']
+    # One storey reads in the singular.
+    floors = {'en': f'{storeys} storey' + ('s' if storeys != 1 else ''), 'it': f'{storeys} pian' + ('i' if storeys != 1 else 'o')}
     if group.get('whole'):
-        note = {'en': f'{group["note"]["en"]} It is drawn as one mass of {storeys} storeys at 3.1 m, with the façade of its type and a roof generated along its long axis.',
-                'it': f'{group["note"]["it"]} È disegnato come un’unica massa di {storeys} piani di 3,1 m, con la facciata del suo tipo e un tetto generato lungo l’asse maggiore.'}
+        note = {'en': f'{group["note"]["en"]} It is drawn as one mass of {floors["en"]} at 3.1 m, with the façade of its type and a roof generated along its long axis.',
+                'it': f'{group["note"]["it"]} È disegnato come un’unica massa di {floors["it"]} di 3,1 m, con la facciata del suo tipo e un tetto generato lungo l’asse maggiore.'}
         return evidence.key('i', 'block-group', note, {attribute: ids for attribute in ATTRIBUTES})
     depth = group.get('depth', ROW_DEPTH)
-    note = {'en': f'{group["note"]["en"]} Its built land is rendered typologically, after the Venetian row house of Trincanato’s Venezia minore: a row of roof units along the streets, canals and quays it faces, each with its own pitched roof and of {storeys} storeys give or take one, with the block’s interior left open as courtyards and gardens. The row’s {depth:g} m depth is illustrative and the 8–12 m between its subdivision points a nominal spacing; neither is taken from Trincanato’s plates. The units are not individual buildings, so their footprints are D.',
-            'it': f'{group["note"]["it"]} Il costruito è reso per tipologia, secondo la casa a schiera veneziana di Venezia minore di Trincanato: una fila di unità di copertura lungo le calli, i canali e le fondamenta su cui affaccia, ciascuna con il proprio tetto a falde e di {storeys} piani, uno in più o in meno, con l’interno dell’isolato lasciato aperto come corti e orti. La profondità di {depth:g} m della fila è indicativa e gli 8–12 m fra i punti di suddivisione una spaziatura nominale; nessuna delle due è tratta dalle tavole di Trincanato. Le unità non sono singoli edifici, perciò le loro impronte hanno grado D.'}
+    note = {'en': f'{group["note"]["en"]} Its built land is rendered typologically, after the Venetian row house of Trincanato’s Venezia minore: a row of roof units along the streets, canals and quays it faces, each with its own pitched roof and of {floors["en"]} give or take one, with the block’s interior left open as courtyards and gardens. The row’s {depth:g} m depth is illustrative and the 8–12 m between its subdivision points a nominal spacing; neither is taken from Trincanato’s plates. The units are not individual buildings, so their footprints are D.',
+            'it': f'{group["note"]["it"]} Il costruito è reso per tipologia, secondo la casa a schiera veneziana di Venezia minore di Trincanato: una fila di unità di copertura lungo le calli, i canali e le fondamenta su cui affaccia, ciascuna con il proprio tetto a falde e di {floors["it"]}, uno in più o in meno, con l’interno dell’isolato lasciato aperto come corti e orti. La profondità di {depth:g} m della fila è indicativa e gli 8–12 m fra i punti di suddivisione una spaziatura nominale; nessuna delle due è tratta dalle tavole di Trincanato. Le unità non sono singoli edifici, perciò le loro impronte hanno grado D.'}
     sources = {attribute: ids for attribute in ATTRIBUTES}
     for attribute in ('footprint', 'height', 'roof', 'appearance'):
         sources[attribute] = ids + [ROW_SOURCE]
@@ -628,7 +653,11 @@ def stock(building, evidence, masks, inputs, record):
                 rule = entry.get('height', {'rule': 'storey-rule'})
                 height = props['height'] if rule.get('rule') == 'today' else storey_height(footprint, rule)
                 grades = entry['grades']
-                key = dated_record(evidence, entry, rule)
+                # A dated source can give one building its own height, such as a church's or a hotel's.
+                own = entry.get('heights', {}).get(props['id'])
+                if own is not None:
+                    height, grades = own['metres'], dict(grades, height=own['grade'])
+                key = dated_record(evidence, entry, rule, own)
                 changes = dict(height_source='period-city-typology', height_method='island-dated-input')
                 record[area]['datedWalls'][era] = record[area]['datedWalls'].get(era, 0) + 1
             for polygon in getattr(part, 'geoms', [part]):

@@ -16,6 +16,7 @@ import { santErasmoWorkEvidence } from './sant-erasmo-works-evidence.js'
 import { areaReview } from './area-review.js'
 import { islandAreas, islandCoverage, islandRevisions } from './island-evidence.js'
 import { minorIslandsEvidence } from './minor-islands-evidence.js'
+import { lidoEvidence } from './lido-evidence.js'
 export { reviewStages } from './area-review.js'
 import { addReference, bilingual as bi, evidenceSources } from './evidence-sources.js'
 import sanPoloMarket from '../research/data/san-polo-market-c1729.json' with { type: 'json' }
@@ -272,6 +273,8 @@ export function featureEvidence(eraId, id) {
   }
   const minorIslands = minorIslandsEvidence(eraId, id)
   if (minorIslands) return minorIslands
+  const lido = lidoEvidence(eraId, id)
+  if (lido) return lido
   const garden = cityGardenEvidence(eraId, id)
   if (garden) return garden
   const cemetery = cityCemeteryEvidence(eraId, id)

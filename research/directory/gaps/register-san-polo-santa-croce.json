@@ -1,163 +1,304 @@
 [
-  {
-    "id": "san-polo-santa-croce-reg-fondaco-turchi-plans",
-    "areaEditions": [
-      "santa-croce/c1729",
-      "santa-croce/1846",
-      "santa-croce/c1863"
-    ],
-    "status": "archive",
-    "text": {
-      "en": "The ASVe catalogue lists five 18th-century plans of the Fondaco dei Turchi, Miscellanea mappe 571/1–5, “Pianta del fondaco dei Turchi”. They are digitised but not online: the record for 571/1 gives digital-image code 2136 and names Bernardino Maccaruzzi as author. They would show the building before its restoration of the 1860s.",
-      "it": "Il catalogo dell’ASVe elenca cinque piante settecentesche del Fondaco dei Turchi, Miscellanea mappe 571/1–5, «Pianta del fondaco dei Turchi». Sono digitalizzate ma non in rete: la scheda di 571/1 indica il codice immagine digitale 2136 e Bernardino Maccaruzzi come autore. Mostrerebbero l’edificio prima del restauro degli anni Sessanta dell’Ottocento."
-    },
-    "settle": {
-      "en": "Reproductions of Miscellanea mappe 571/1–5, with their dates and the archive’s written permission to publish.",
-      "it": "Le riproduzioni di Miscellanea mappe 571/1–5, con le loro date e il nulla osta scritto dell’archivio alla pubblicazione."
-    },
-    "holder": "Archivio di Stato di Venezia",
-    "notes": [
-      "research/notes/registers/san-polo-santa-croce.md"
-    ]
+ {
+  "id": "san-polo-santa-croce-reg-fondaco-turchi-plans",
+  "areaEditions": [
+   "santa-croce/c1729",
+   "santa-croce/1846",
+   "santa-croce/c1863"
+  ],
+  "status": "archive",
+  "text": {
+   "en": "The catalogue identifies all five sheets of the bound Maccaruzzi fascicle. The individual dates, measured plan content and permission remain open.",
+   "it": "Il catalogo identifica tutti e cinque i fogli del fascicolo legato di Maccaruzzi. Restano aperti le date, il contenuto dei rilievi e il nulla osta."
   },
-  {
-    "id": "san-polo-santa-croce-reg-gesu-e-maria-plans",
-    "areaEditions": [
-      "santa-croce/c1729",
-      "santa-croce/1846"
-    ],
-    "status": "archive",
-    "text": {
-      "en": "The ASVe catalogue lists three 17th-century plans of the Gesù e Maria monastery by the Rio della Croce, Miscellanea mappe 1013/1–3. They are digitised but not online; 1013/1 has digital-image code 1029. They would draw the monastery’s bank on the Rio de Gesù e Maria before the fill.",
-      "it": "Il catalogo dell’ASVe elenca tre piante seicentesche del monastero di Gesù e Maria presso il rio della Croce, Miscellanea mappe 1013/1–3. Sono digitalizzate ma non in rete; 1013/1 ha il codice immagine digitale 1029. Disegnerebbero la riva del monastero sul rio de Gesù e Maria prima dell’interramento."
-    },
-    "settle": {
-      "en": "Reproductions of Miscellanea mappe 1013/1–3, read against the 1808 parcels.",
-      "it": "Le riproduzioni di Miscellanea mappe 1013/1–3, lette a confronto con le particelle del 1808."
-    },
-    "holder": "Archivio di Stato di Venezia",
-    "notes": [
-      "research/notes/registers/san-polo-santa-croce.md"
-    ]
+  "settle": {
+   "en": "Reproductions of Miscellanea mappe 571/1–5, with their dates and the archive’s written permission to publish.",
+   "it": "Le riproduzioni di Miscellanea mappe 571/1–5, con le loro date e il nulla osta scritto dell’archivio alla pubblicazione."
   },
-  {
-    "id": "san-polo-santa-croce-reg-rialto-island-map",
-    "areaEditions": [
-      "san-polo/c1729"
-    ],
-    "status": "archive",
-    "text": {
-      "en": "The ASVe catalogue lists an undated 18th-century “Mappa dell’isola di Rialto”, Miscellanea mappe 174, of part of the Grand Canal and the Rialto streets, endorsed as drawn for the Provveditori di Comun by the surveyor “Mazzoni Antonio”; the catalogue’s author link reads “Mezzani, Antonio”. It is digitised, with image code 1677, but not online.",
-      "it": "Il catalogo dell’ASVe elenca una «Mappa dell’isola di Rialto» settecentesca non datata, Miscellanea mappe 174, di una parte del Canal Grande e delle contrade di Rialto. L’attergato la attribuisce al «Perito Mazzoni Antonio» per i Provveditori di Comun; nel catalogo l’autore collegato è «Mezzani, Antonio». È digitalizzata, con codice immagine 1677, ma non in rete."
-    },
-    "settle": {
-      "en": "A reproduction of Miscellanea mappe 174 and a date for it, for example from Mazzoni’s other dated sheets.",
-      "it": "Una riproduzione di Miscellanea mappe 174 e una sua data, ricavabile per esempio dagli altri fogli datati del Mazzoni."
-    },
-    "holder": "Archivio di Stato di Venezia",
-    "notes": [
-      "research/notes/registers/san-polo-santa-croce.md"
-    ]
-  },
-  {
-    "id": "san-polo-santa-croce-reg-rialto-bridge-drawings",
-    "areaEditions": [
-      "san-polo/c1729",
-      "san-polo/1846",
-      "san-polo/today"
-    ],
-    "status": "archive",
-    "text": {
-      "en": "The works archive of the stone Rialto bridge, Provveditori alla fabbrica del ponte di Rialto (1587–1596), keeps its drawings in folder 18. The catalogue says they cannot be handled but are fully reproduced. The reproductions are not online, so the construction dimensions have not been compared with the model.",
-      "it": "L’archivio dei lavori del ponte di pietra di Rialto, Provveditori alla fabbrica del ponte di Rialto (1587–1596), conserva i disegni nella cartella 18. Il catalogo dice che non sono consultabili ma integralmente riprodotti. Le riproduzioni non sono in rete, quindi le misure di costruzione non sono state confrontate con il modello."
-    },
-    "settle": {
-      "en": "The reproductions of folder 18 and the contracts in bb. 3–4, compared with the model and with the Academy’s measurements.",
-      "it": "Le riproduzioni della cartella 18 e i contratti delle bb. 3–4, confrontati con il modello e con le misure dell’Accademia."
-    },
-    "holder": "Archivio di Stato di Venezia",
-    "notes": [
-      "research/notes/registers/san-polo-santa-croce.md"
-    ]
-  },
-  {
-    "id": "san-polo-santa-croce-reg-pesaro-papers",
-    "areaEditions": [
-      "santa-croce/c1729"
-    ],
-    "status": "archive",
-    "text": {
-      "en": "The Pesaro of San Stae family papers (89 buste, in the Gradenigo di Rio Marin archive) are where the start of works at Ca’ Pesaro, given as 1628, 1652 or 1659, would be recorded. The catalogue lists them only by busta and processo.",
-      "it": "Le carte della famiglia Pesaro di San Stae (89 buste, nell’archivio Gradenigo di Rio Marin) sono il luogo in cui sarebbe registrato l’avvio dei lavori di Ca’ Pesaro, dato al 1628, al 1652 o al 1659. Il catalogo le descrive solo per busta e processo."
-    },
-    "settle": {
-      "en": "A dated contract, account or deliberation for the start of works, found in the Pesaro papers.",
-      "it": "Un contratto, un conto o una deliberazione datati per l’avvio dei lavori, trovati nelle carte Pesaro."
-    },
-    "holder": "Archivio di Stato di Venezia",
-    "notes": [
-      "research/notes/registers/san-polo-santa-croce.md"
-    ]
-  },
-  {
-    "id": "san-polo-santa-croce-reg-gherro-memorie",
-    "areaEditions": [
-      "santa-croce/1846",
-      "santa-croce/c1863",
-      "santa-croce/c1886",
-      "santa-croce/1913"
-    ],
-    "status": "archive",
-    "text": {
-      "en": "Tassini (1885) gives the demolition of the Teatro San Cassiano in 1812. He cites Gherro’s manuscript Memorie di Venezia, in the Museo Correr, only for the reuse of its materials in a new theatre at Adria. Whether Gherro gives the year has not been checked, and no shelfmark was found.",
-      "it": "Tassini (1885) data la demolizione del teatro di San Cassiano al 1812. Cita le Memorie di Venezia manoscritte del Gherro, al Museo Correr, solo per il reimpiego dei materiali in un nuovo teatro ad Adria. Non si è verificato se il Gherro indichi anche l’anno, e non è stata trovata la segnatura."
-    },
-    "settle": {
-      "en": "Locate the Gherro manuscript in the Correr catalogue and read its entry on the theatre.",
-      "it": "Individuare il manoscritto del Gherro nel catalogo del Correr e leggerne la notizia sul teatro."
-    },
-    "holder": "Biblioteca del Museo Correr",
-    "notes": [
-      "research/notes/registers/san-polo-santa-croce.md"
-    ]
-  },
-  {
-    "id": "san-polo-santa-croce-reg-giacomelli-works-photos",
-    "areaEditions": [
-      "santa-croce/1997"
-    ],
-    "status": "archive",
-    "text": {
-      "en": "According to the Dizionario Biografico, the Giacomelli studio took 1,200 photographs of the road bridge, Piazzale Roma terminal and Rio Nuovo works begun in 1930–31. The Comune acquired the archive in 1995. Its online catalogue could not be opened.",
-      "it": "Secondo il Dizionario Biografico, lo studio Giacomelli scattò 1.200 fotografie dei lavori del ponte automobilistico, del terminal di piazzale Roma e del rio Nuovo, avviati nel 1930-31. Il Comune acquisì l’archivio nel 1995. Il suo catalogo in rete non si è potuto aprire."
-    },
-    "settle": {
-      "en": "Dated Giacomelli photographs of the first works at Piazzale Roma, with the Comune’s reuse terms.",
-      "it": "Fotografie Giacomelli datate dei primi lavori di piazzale Roma, con le condizioni di riuso del Comune."
-    },
-    "holder": "Comune di Venezia, Archivio fotografico",
-    "notes": [
-      "research/notes/registers/san-polo-santa-croce.md"
-    ]
-  },
-  {
-    "id": "san-polo-santa-croce-reg-marittima-chamber-files",
-    "areaEditions": [
-      "santa-croce/c1886",
-      "santa-croce/1913"
-    ],
-    "status": "archive",
-    "text": {
-      "en": "The Chamber of Commerce files on the Stazione Marittima, 1880–1912 (Camera di commercio, Posizioni diverse, sottoserie 024, with the register in b. 123), are not online. They are the nearest archive series to the port works of c. 1886 and 1913.",
-      "it": "Le pratiche della Camera di commercio sulla Stazione marittima, 1880–1912 (Camera di commercio, Posizioni diverse, sottoserie 024, con il protocollo nella b. 123), non sono in rete. Sono la serie d’archivio più vicina ai lavori del porto del c. 1886 e del 1913."
-    },
-    "settle": {
-      "en": "Dated plans or reports in these files for the first basin, the quays and the western mole.",
-      "it": "Piante o relazioni datate in queste pratiche per il primo bacino, le banchine e il molo di ponente."
-    },
-    "holder": "Archivio di Stato di Venezia",
-    "notes": [
-      "research/notes/registers/san-polo-santa-croce.md"
-    ]
+  "holder": "Archivio di Stato di Venezia",
+  "notes": [
+   "research/notes/registers/san-polo-santa-croce.md",
+   "research/notes/registers/gaps-west-santa-croce-and-rialto-archive-items.md"
+  ],
+  "work": {
+   "checked": "2026-12-11",
+   "result": {
+    "en": "Each of the five ASVe item records describes one part of a five-sheet fascicle. The full archival identifiers are digital image code 2136, photographs 698–702 and microfilm p.p. 2237–2241. The fifth record transcribes the endorsement “N. 30. N. 2”. Maccaruzzi’s name and the eighteenth-century range come from the catalogue. The individual public responses attach no digital objects. Berchet’s 1860 plate I provides a later pre-restoration façade comparison and cannot establish which floor or design phase each Maccaruzzi sheet depicts.",
+    "it": "Le schede 571/1–5 descrivono un fascicolo legato di Bernardino Maccaruzzi: digitale 2136, foto 698–702, micro p.p. 2237–2241. Il quinto foglio è schedato con l’attergato «N. 30. N. 2»."
+   },
+   "next": {
+    "en": "Read the bound sequence and endorsements in order using photo 698–702 or micro p.p. 2237–2241. Identify the stages against the 1860 pre-restoration view and verify the archive’s written publication terms.",
+    "it": "Leggere le cinque riproduzioni nella sequenza originale, stabilire le date dei disegni e verificare il nulla osta dell’ASVe per la pubblicazione."
+   },
+   "sources": [
+    "https://asve.arianna4.cloud/patrimonio/f74ad86e-4afe-4d96-97af-df03ff2ee78a",
+    "https://asve.arianna4.cloud/patrimonio/46666ed4-ee11-490b-9d3a-b9515a4bf72e",
+    "https://asve.arianna4.cloud/patrimonio/692f231b-9b82-4fb4-90f8-adec22784ccc",
+    "https://asve.arianna4.cloud/patrimonio/edf35014-d611-4769-9edb-a8672761f057",
+    "https://asve.arianna4.cloud/patrimonio/04f9b2cb-3c3e-4d4e-8431-56498acbcf93",
+    "https://books.google.com/books?id=DFxHAAAAYAAJ&pg=PT2"
+   ]
   }
+ },
+ {
+  "id": "san-polo-santa-croce-reg-gesu-e-maria-plans",
+  "areaEditions": [
+   "santa-croce/c1729",
+   "santa-croce/1846"
+  ],
+  "status": "archive",
+  "text": {
+   "en": "Individual codes and the Businello place-name identify where to look. The monastery bank and its tie to the 1808 parcels still need the plans.",
+   "it": "I codici individuali e il toponimo Businello individuano le fonti. Per la riva del monastero e il raccordo con le particelle del 1808 servono ancora le piante."
+  },
+  "settle": {
+   "en": "Reproductions of Miscellanea mappe 1013/1–3, read against the 1808 parcels.",
+   "it": "Le riproduzioni di Miscellanea mappe 1013/1–3, lette a confronto con le particelle del 1808."
+  },
+  "holder": "Archivio di Stato di Venezia",
+  "notes": [
+   "research/notes/registers/san-polo-santa-croce.md",
+   "research/notes/registers/gaps-west-santa-croce-and-rialto-archive-items.md"
+  ],
+  "work": {
+   "checked": "2026-12-11",
+   "result": {
+    "en": "The linked ASVe items have image codes 1029, 1028 and 1027 for 1013/1, /2 and /3 respectively, photographs 1251–1253 and microfilm 86/11–13. The catalogue dates 1013/1–3 to the seventeenth century, places them at Rio della Crose and lists no linked images. The separate 1 September 1625 MM 546 concerns Commissionaria Tron properties surveyed by Vincenzo Di Anzoli and has digital code 1930, photo 655 and “Disegno del loco detto Businello” on the back. Tassini’s p. 371 identifies Businello with Campo della Lana, where the convent later stood. Negri’s 1874 inventory 104/ME leads to fonds 3126, 1521–1807. These are independent routes to place descriptions. None allows the position of a bank to be read without the drawings.",
+    "it": "Le piante seicentesche 1013/1–3 hanno i codici digitali 1029/1028/1027, foto 1251–53, micro 86/11–13. Le tre schede di catalogo non hanno immagini allegate. Il disegno di Businello del 1º settembre 1625 è conservato separatamente come MM 546. L’inventario Negri 104/ME individua gli atti del monastero."
+   },
+   "next": {
+    "en": "Match all three sheets to the 1625 Businello map and the original 1808 Santa Croce parcels, checking which quay or rio is named in the plan and boundary descriptions.",
+    "it": "Confrontare tutte e tre le piante con la MM 546 di Businello del 1625 e con le particelle originali di Santa Croce del 1808. Verificare quale rio o riva è indicato nei disegni e nelle descrizioni dei confini."
+   },
+   "sources": [
+    "https://asve.arianna4.cloud/patrimonio/278c713b-a778-4a1c-a988-c3f61e5e8d39",
+    "https://asve.arianna4.cloud/patrimonio/90adf04d-f7b5-4395-93c1-78f6d31c8f20",
+    "https://asve.arianna4.cloud/patrimonio/7fe76dbf-fa0a-4368-becc-b187c56d91a6",
+    "https://asve.arianna4.cloud/patrimonio/cb2aaa92-84cf-42ae-bec0-ed94f5a42afe",
+    "https://asve.arianna4.cloud/patrimonio/ff289094-3aa3-4f23-930e-4da8d6ff8949",
+    "https://archive.org/details/bub_gb_O6jAykzH6-sC"
+   ]
+  }
+ },
+ {
+  "id": "san-polo-santa-croce-reg-rialto-island-map",
+  "areaEditions": [
+   "san-polo/c1729"
+  ],
+  "status": "archive",
+  "text": {
+   "en": "The shelfmark and image code are confirmed. The endorsement and linked authority give different surname spellings, and the map itself remains undated.",
+   "it": "Segnatura e codice immagine sono confermati. L’attergato e l’autorità collegata differiscono per il cognome e la mappa resta senza data precisa."
+  },
+  "settle": {
+   "en": "A reproduction of Miscellanea mappe 174 and a date for it, for example from Mazzoni’s other dated sheets.",
+   "it": "Una riproduzione di Miscellanea mappe 174 e una sua data, ricavabile per esempio dagli altri fogli datati del Mazzoni."
+  },
+  "holder": "Archivio di Stato di Venezia",
+  "notes": [
+   "research/notes/registers/san-polo-santa-croce.md",
+   "research/notes/registers/gaps-west-santa-croce-and-rialto-archive-items.md"
+  ],
+  "work": {
+   "checked": "2026-12-11",
+   "result": {
+    "en": "Miscellanea mappe 174 lists digital code 1677, photo 208, micro 110 p.p. and an empty public digital-object list. The archived endorsement describes streets at Rialto and a part of the Grand Canal drawn for the Provveditori di Comun by “Perito Mazzoni Antonio”. The catalogue links “Mezzani, Antonio”. Mazzoni’s separately dated 19 July 1779 Riva di Biasio drawing, Savi b. 796 dis. 1, gives a legitimate handwriting and survey-style comparator. A similar name in a catalogue is insufficient to date the Rialto sheet.",
+    "it": "MM 174 reca il codice digitale 1677, foto 208 e micro 110 p.p. La scheda collega Mezzani, mentre l’attergato trascritto nomina il perito Mazzoni Antonio."
+   },
+   "next": {
+    "en": "Examine code 1677 or micro 110 p.p. including the verso. Compare the hands, endorsing offices and displayed survey units with signed Mazzoni sheets and identify the mapped frontage at Rialto.",
+    "it": "Leggere fronte e verso e confrontare scrittura, scale e ufficio con il foglio firmato da Mazzoni per la riva di Biasio del 19 luglio 1779."
+   },
+   "sources": [
+    "https://asve.arianna4.cloud/patrimonio/b099cc36-4ece-4b6c-8b21-9a00dc57044f",
+    "https://asve.arianna4.cloud/patrimonio/cb91f80e-662b-485e-89e1-d6ce25627657"
+   ]
+  }
+ },
+ {
+  "id": "san-polo-santa-croce-reg-rialto-bridge-drawings",
+  "areaEditions": [
+   "san-polo/c1729",
+   "san-polo/1846",
+   "san-polo/today"
+  ],
+  "status": "archive",
+  "text": {
+   "en": "The archive identifies the construction drawings and contracts. The measured Academy and Rondelet references provide separate datums for a comparison still to be made.",
+   "it": "L’archivio individua disegni e contratti di costruzione. I rilievi dell’Accademia e di Rondelet offrono riferimenti distinti per il confronto ancora da svolgere."
+  },
+  "settle": {
+   "en": "The reproductions of folder 18 and the contracts in bb. 3–4, compared with the model and with the Academy’s measurements.",
+   "it": "Le riproduzioni della cartella 18 e i contratti delle bb. 3–4, confrontati con il modello e con le misure dell’Accademia."
+  },
+  "holder": "Archivio di Stato di Venezia",
+  "notes": [
+   "research/notes/registers/san-polo-santa-croce.md",
+   "research/notes/registers/gaps-west-santa-croce-and-rialto-archive-items.md"
+  ],
+  "work": {
+   "checked": "2026-12-11",
+   "result": {
+    "en": "ASVe fonds 0815 groups 19 drawings under cartella 18 and identifies the contracts in bb. 3–4 and payment orders in bb. 5–10. The fonds metadata reports complete reproductions because the originals in cartella 18 are unavailable for consultation. The checked public child response exposed no cartella 18 images. The Academy’s survey in the Fabbriche I p. 141 measures the arch span as 83 Venetian feet, thickness as 4 feet, rise above the springing as 18 feet 5 inches, and back width excluding the balustrades as 66 feet. In Rondelet tav. IV the 27.6 m waterline opening is measured at a different elevation from the approximately 28.8 m chord. That distinction is necessary for comparing construction ordinates, rather than treating the two recorded widths as conflicting.",
+    "it": "Il fondo 0815 segnala riproduzioni complete dei disegni di cartella 18, i cui originali non sono consultabili. In piedi veneziani, il rilievo dell’Accademia dà 83 piedi di luce, 4 piedi di spessore dell’arco, 18 piedi e 5 pollici di monta sopra il piano d’imposta e 66 piedi di larghezza al dorso esclusi i parapetti. Nella tav. IV di Rondelet la luce al pelo dell’acqua è di 27,6 m e la corda, misurata a una quota diversa, è di circa 28,8 m."
+   },
+   "next": {
+    "en": "Consult the complete reproductions of the cartella 18 drawings and the contract schedules in bb. 3–4 for ground lengths, arch ordinates and rise datum. Compare the dimensions with the atlas model, the Academy’s survey of the built bridge and Rondelet’s waterline section.",
+    "it": "Consultare le riproduzioni integrali della cartella 18 e i contratti delle bb. 3–4 per confrontare lunghezze, ordinate dell’arco e quota d’imposta con il modello, il rilievo dell’Accademia e la sezione al pelo dell’acqua di Rondelet."
+   },
+   "sources": [
+    "https://asve.arianna4.cloud/patrimonio/f367cb1e-6bea-4064-b12b-4782706d3799",
+    "https://archive.org/details/gri_33125014243980/page/n330/mode/1up",
+    "https://archive.org/details/bub_gb_BxgZGCNA6pcC/page/n39/mode/1up"
+   ]
+  }
+ },
+ {
+  "id": "san-polo-santa-croce-reg-pesaro-papers",
+  "areaEditions": [
+   "santa-croce/c1729"
+  ],
+  "status": "archive",
+  "text": {
+   "en": "The Pesaro catalogue gives the ordering of the papers. The link from the 1649 commission and the 1659 chronology to a dated construction account is still missing.",
+   "it": "Il catalogo Pesaro indica l’ordinamento delle carte. Manca ancora il collegamento fra la commissione del 1649, la cronologia del 1659 e un conto di costruzione datato."
+  },
+  "settle": {
+   "en": "A dated contract, account or deliberation for the start of works, found in the Pesaro papers.",
+   "it": "Un contratto, un conto o una deliberazione datati per l’avvio dei lavori, trovati nelle carte Pesaro."
+  },
+  "holder": "Archivio di Stato di Venezia",
+  "notes": [
+   "research/notes/registers/san-polo-santa-croce.md",
+   "research/notes/registers/gaps-west-santa-croce-and-rialto-archive-items.md"
+  ],
+  "work": {
+   "checked": "2026-12-11",
+   "result": {
+    "en": "The catalogue for Pesaro di San Stae within Gradenigo di Rio Marin lists 89 buste arranged in processi by type and property. The public child response returned no entries for the construction file. Hopkins cites Fiocco’s Palazzo Pesaro, 1925 pp. 377–403 for Giovanni’s 1649 commission, and Biadene for the prior 1637 alteration. MUVE dates commencement in 1659. A contract or foundation payment would distinguish the new work from repairs to the old holding and the commission itself.",
+    "it": "Le 89 buste delle carte Pesaro di San Stae sono ordinate per tipo di processo e proprietà. La scheda pubblica non individua il fascicolo del primo cantiere. Fiocco è una pista per la commissione del 1649."
+   },
+   "next": {
+    "en": "Use Fiocco’s primary references to select Giovanni and Leonardo Pesaro’s San Stae property processi in the 89 buste. Identify the first dated account that provisions or pays for construction on the whole palace site.",
+    "it": "Seguire i riferimenti di Fiocco ai processi relativi alla proprietà sul Canal Grande e individuare un contratto, conto o deliberazione che documenti l’avvio materiale."
+   },
+   "sources": [
+    "https://asve.arianna4.cloud/patrimonio/066d2d9d-db0a-423d-b991-4ec2648606ae",
+    "https://www.treccani.it/enciclopedia/baldassare-longhena_(Dizionario-Biografico)/",
+    "https://capesaro.visitmuve.it/it/il-museo/la-sede-e-la-storia/il-palazzo/"
+   ]
+  }
+ },
+ {
+  "id": "san-polo-santa-croce-reg-gherro-memorie",
+  "areaEditions": [
+   "santa-croce/1846",
+   "santa-croce/c1863",
+   "santa-croce/c1886",
+   "santa-croce/1913"
+  ],
+  "status": "archive",
+  "text": {
+   "en": "The printed citations locate Gherro’s annotated collection family. The exact theatre passage and whether it supplies the year are still unverified.",
+   "it": "Le citazioni a stampa indirizzano alla raccolta annotata del Gherro. Restano da individuare il passo sul teatro e l’eventuale indicazione dell’anno."
+  },
+  "settle": {
+   "en": "Locate the Gherro manuscript in the Correr catalogue and read its entry on the theatre.",
+   "it": "Individuare il manoscritto del Gherro nel catalogo del Correr e leggerne la notizia sul teatro."
+  },
+  "holder": "Biblioteca del Museo Correr",
+  "notes": [
+   "research/notes/registers/san-polo-santa-croce.md",
+   "research/notes/registers/gaps-west-santa-croce-and-rialto-archive-items.md"
+  ],
+  "work": {
+   "checked": "2026-12-11",
+   "result": {
+    "en": "Tassini 1885 pp. 99–100 dates the demolition to 1812 and invokes Gherro for the use of building material in Adria. Levi §45 quotes Gherro’s “memorie delle stampe” on San Marcuola, and §98 cites Museo Civico “Stampe I” and vol. IV plate BB in his discussion of San Marco. These are concrete collection leads for an annotation beside a print. They are different subjects and cannot identify the theatre’s shelfmark. The Correr’s published fonds list had no named Gherro heading, and the public Manus search returned no usable entry.",
+    "it": "Tassini cita Gherro per il reimpiego dei materiali ad Adria. Levi rinvia alla raccolta di stampe annotate (Stampe I e vol. IV, tav. BB) per altri soggetti. L’elenco dei fondi Correr non ha dato una segnatura per il passo sul teatro."
+   },
+   "next": {
+    "en": "Find the Gherro print-volume concordance from “Stampe I” and vol. IV plate BB, then read the San Cassiano annotation and check whether it records both an 1812 demolition and subsequent material re-use.",
+    "it": "Rintracciare la concordanza della raccolta di stampe e leggere la nota sul San Cassiano per verificare se indichi anche l’anno di demolizione."
+   },
+   "sources": [
+    "http://asa.archiviostudiadriatici.it/islandora/object/libria:96839",
+    "https://archive.org/details/icampanilidivene00levi",
+    "https://correr.visitmuve.it/wp-content/uploads/sites/3/2026/01/ELENCO-FONDI.pdf"
+   ]
+  }
+ },
+ {
+  "id": "san-polo-santa-croce-reg-giacomelli-works-photos",
+  "areaEditions": [
+   "santa-croce/1997"
+  ],
+  "status": "archive",
+  "text": {
+   "en": "Two identified photographs show the pre-existing buildings and the 1933 inauguration. The first physical fill, the conflicting 1930 caption and 1931 start, and reuse terms remain open.",
+   "it": "Due fotografie identificate mostrano gli edifici preesistenti e l’inaugurazione del 1933. Restano aperti il primo imbonimento, il rapporto fra la didascalia 1930 e l’avvio 1931 e le condizioni di riuso."
+  },
+  "settle": {
+   "en": "Dated Giacomelli photographs of the first works at Piazzale Roma, with the Comune’s reuse terms.",
+   "it": "Fotografie Giacomelli datate dei primi lavori di piazzale Roma, con le condizioni di riuso del Comune."
+  },
+  "holder": "Comune di Venezia, Archivio fotografico",
+  "notes": [
+   "research/notes/registers/san-polo-santa-croce.md",
+   "research/notes/registers/gaps-west-santa-croce-and-rialto-archive-items.md"
+  ],
+  "work": {
+   "checked": "2026-12-11",
+   "result": {
+    "en": "Barbieri p. 27 fig. F.04 reproduces GN000154, captioned 1930, with Sant’Andrea’s church and surrounding buildings still standing and disturbed ground in the foreground. The preceding commentary p. 26 describes it as an early works photograph and gives the terminal works 27 July 1931–25 April 1933. The printed caption and prose differ. The photo alone cannot assign the foreground disturbance to the first terminal fill. GN000217, fig. F.07 p. 33, shows the Rio Novo inauguration crowd on the Tre Ponti arches on 25 April 1933. Barbieri p. 130 lists Motta’s December 1931 and Miozzi’s April 1933 accounts. Resini’s DBI entry groups 1,200 images for the bridge, terminal and canal. Access via the archived thesis supplied the two pictures, with no Comune reuse terms for the originals.",
+    "it": "La didascalia di GN000154 (p. 27) indica il 1930. La fotografia mostra Sant’Andrea, gli edifici preesistenti e il terreno smosso in primo piano. Barbieri (p. 26) la descrive come immagine dei primi lavori e colloca l’inizio del cantiere al 27 luglio 1931. La discordanza lascia aperte la data dello scatto e quella del primo imbonimento del piazzale. GN000217, p. 33, mostra la folla ai Tre Ponti all’apertura del rio Novo il 25 aprile 1933."
+   },
+   "next": {
+    "en": "Read GN000154’s original negative register and envelope for the exposure date, then identify the earliest dated frame showing identifiable demolition, excavation or fill for the arrival square. Check the Comune’s terms for reproducing or tracing it.",
+    "it": "Controllare data di ripresa e busta del negativo GN000154, individuare la prima immagine datata di demolizione, scavo o imbonimento del piazzale e verificare le condizioni comunali di riuso."
+   },
+   "sources": [
+    "https://web.archive.org/web/20261002025517id_/https://www.albumdivenezia.it/Archivi/AlbumVE/Files/ADV_TesiLaurea_ArchivioGiacomelli_FrancescoBarbieri.pdf",
+    "https://www.treccani.it/enciclopedia/pietro-giacomelli_(Dizionario-Biografico)/"
+   ]
+  }
+ },
+ {
+  "id": "san-polo-santa-croce-reg-marittima-chamber-files",
+  "areaEditions": [
+   "santa-croce/c1886",
+   "santa-croce/1913"
+  ],
+  "status": "archive",
+  "text": {
+   "en": "The Chamber’s printed notice establishes the 1880 service start. The b. 123 register and the associated port drawings and reports remain inaccessible in the public catalogue.",
+   "it": "L’avviso a stampa della Camera documenta l’avvio del servizio nel 1880. Il protocollo nella b. 123 e le piante e relazioni collegate restano inaccessibili nel catalogo pubblico."
+  },
+  "settle": {
+   "en": "Dated plans or reports in these files for the first basin, the quays and the western mole.",
+   "it": "Piante o relazioni datate in queste pratiche per il primo bacino, le banchine e il molo di ponente."
+  },
+  "holder": "Archivio di Stato di Venezia",
+  "notes": [
+   "research/notes/registers/san-polo-santa-croce.md",
+   "research/notes/registers/gaps-west-santa-croce-port-and-terminal.md"
+  ],
+  "work": {
+   "checked": "2026-12-11",
+   "result": {
+    "en": "The ASVe record for subseries 024 supplies the 1880–1912 register locator in b. 123, with no published child units in the checked catalogue response. The Gazzetta notice p. 2 of 18 April 1880 is issued by that Chamber and specifies the 1 May start of service. The 15 January 1870 report already describes works under way at Santa Chiara. Genio civile inventory 602 lists early wall, cut and head-wall files in bb. 378–380, 3/1/31–33 nos. 192, 197–198 and 202 (1870–71). These notices and catalogue locators distinguish the construction from the first operational basin, and show why a series beginning in 1880 may contain the handover and later quay work but can miss initial construction.",
+    "it": "La sottoserie 024 individua nella b. 123 il protocollo del 1880–1912. L’avviso camerale del 18 aprile 1880 annuncia il servizio dal 1º maggio. I fascicoli del Genio civile offrono una pista distinta per la fase di costruzione."
+   },
+   "next": {
+    "en": "Use b. 123 to locate the April–May 1880 service opening file and any drawings for handover, then the 1907–12 Ponente extension dossiers. Seek the 1915 final acceptance in the successor Genio Civile records.",
+    "it": "Leggere il protocollo e individuare consegna e piante iniziali, lotti 1907–12 e il successivo collaudo presso il Genio civile."
+   },
+   "sources": [
+    "https://asve.arianna4.cloud/patrimonio/c08d26a1-98be-4f80-ad94-e34dfca1dabc",
+    "https://archive.org/details/GV1880-04/page/n64/mode/1up",
+    "https://archive.org/details/GV1870-01/page/n48/mode/1up",
+    "https://asve.arianna4.cloud/cdn-images/201428.pdf"
+   ]
+  }
+ }
 ]
