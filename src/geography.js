@@ -5,7 +5,7 @@ import { measureOrbit } from './orbit-benchmark.js'
 import { siteAtPoint } from './relief-pick.js'
 import { insideFootprint, settlementEditions } from './state.js'
 import { modernStyle } from './modern.js'
-import { insideBounds, insideModel, lagoonBounds, lagoonMinZoom, lagoonReferenceStyle } from './lagoon-coverage.js'
+import { frameCamera, insideBounds, insideModel, lagoonBounds, lagoonMinZoom, lagoonReferenceStyle } from './lagoon-coverage.js'
 import { addDistrictTraces } from './district-tracings.js'
 import { evidenceAttributes, evidenceEditionIds } from './city-evidence.js'
 import { sceneLocation } from './scene-location.js'
@@ -173,10 +173,20 @@ export function mountMap(
     pitchWithRotate: true,
     locale: locale === 'it' ? { 'Map.Title': 'Mappa di Venezia' } : {},
   }
+  // The early scene stops at the lagoon frame, and maxBounds holds only the level, unrotated view inside it, so a
+  // turned or tilted view would see where the landscape ends. The camera keeps the whole view inside the frame.
+  // The northern frame shows the ground beyond the atlas on purpose. An unsized map, like MapLibre, is left alone.
+  /** @param {{center: maplibregl.LngLat, zoom: number, bearing: number, pitch: number}} next */
+  const fitFrame = ({ center, zoom, bearing, pitch }) => {
+    if (current.mode !== 'early' || frame || !base.clientWidth || !base.clientHeight) return {}
+    const fit = frameCamera({ center: center.toArray(), zoom, bearing, pitch, width: base.clientWidth, height: base.clientHeight }, lagoonBounds)
+    return { ...fit, center: maplibregl.LngLat.convert(/** @type {[number, number]} */ (fit.center)) }
+  }
   const primary = new maplibregl.Map({
     ...options,
     ...cameraLimits,
     transformConstrain: frame ? constrainNorthernFrame : null,
+    transformCameraUpdate: fitFrame,
     container: base,
     style: style(),
     canvasContextAttributes: { antialias: city },
@@ -701,15 +711,27 @@ export function mountMap(
     onCamera(camera(), true, fittingNorthern)
     status()
   })
+  // MapLibre places the first camera before it sizes the map and resizes without the camera hook, and a camera restored
+  // under the previous edition takes that edition's fit, so each of these refits the camera it asks for.
+  /** @param {{center?: number[], zoom?: number, pitch?: number}} [wanted] */
+  function holdFrame({ center = primary.getCenter().toArray(), zoom = primary.getZoom(), pitch = primary.getPitch() } = {}) {
+    const next = { center: maplibregl.LngLat.convert(/** @type {[number, number]} */ (center)), zoom, bearing: primary.getBearing(), pitch }
+    const fit = { ...next, ...fitFrame(next) }
+    const now = primary.getCenter()
+    if (fit.pitch !== primary.getPitch() || fit.zoom !== primary.getZoom() || fit.center.lng !== now.lng || fit.center.lat !== now.lat)
+      primary.jumpTo({ center: next.center, zoom, pitch })
+  }
   configureComparison()
   const observer = new ResizeObserver(() => {
     primary.resize()
     comparison?.resize()
     if (fittingNorthern) fitNorthern()
+    holdFrame()
     positionPins()
   })
   observer.observe(host)
   if (fittingNorthern) fitNorthern()
+  holdFrame({ pitch: state.camera.pitch })
   positionPins()
   status()
   return {
@@ -771,6 +793,7 @@ export function mountMap(
       } else if (splitChanged) configureComparison()
       applySplit(next.split)
       if (frame !== next.frame) move(next.camera, next.frame)
+      holdFrame(next.camera)
       positionPins()
       status()
       if (wasLoadingScene) {
