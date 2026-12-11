@@ -66,11 +66,11 @@ Il testo della Gazzetta del luglio 1857 contiene una notizia che nomina esplicit
 
 ### `islands-lido-jetty-dates`
 
-**Advanced · Approfondita**
+**Open · Aperta**
 
-The inspected MOSE slider map for 1878 shows only the modern red dashed overlays along both arms; the solid linework provides neither jetty there. On the 1897–1901 plate solid works follow both coasts and protrude past the inlet, with the southern arm rooted at San Nicolò. Baedeker 1913 p. 416 gives one mole from 1894. That single date and D’Alpaos’s 1892 summary leave works starts, yearly lengths and completion of each arm open.
+The previously cited MOSE plates show modern dashed overlays over the two jetty arms in 1878 and solid depictions of both works in 1897–1901, with the southern arm rooted at San Nicolò. D’Alpaos gives 1892 for the jetties and Baedeker 1913 p. 416 dates one unnamed mole to 1894. The starts, yearly lengths and completion dates of the individual arms remain open.
 
-Nell’immagine del 1878 effettivamente letta dalla serie MOSE, su entrambe le braccia compaiono solo i tratteggi rossi moderni; l’incisione continua non dà i moli. Nella tavola 1897–1901, linee continue seguono entrambe le coste e sporgono oltre la bocca, con il braccio meridionale innestato a San Nicolò. Baedeker 1913 p. 416 indica una diga dal 1894. La data unica e il 1892 di sintesi di D’Alpaos lasciano aperti inizi, lunghezze annue e ultimazioni delle due braccia.
+Le tavole MOSE già citate mostrano tratteggi moderni sui due bracci dei moli nel 1878 e raffigurano entrambe le opere con linee continue nel 1897–1901, con il braccio meridionale innestato a San Nicolò. D’Alpaos dà il 1892 per i moli e Baedeker 1913, p. 416, data un molo senza nome al 1894. Restano aperti l’inizio, le lunghezze annue e l’ultimazione dei singoli bracci dei moli.
 
 **Next evidence** · Find Genio Civile/Magistrato alle Acque plans or works accounts between 1878 and 1901 that label north and south separately and give a surveyed length or completion status by year.
 
@@ -88,7 +88,7 @@ Il rapporto di Treporti «2012. Al via la prima barriera del Mose», pp. 2–3, 
 
 **Next evidence** · Match official as-built plans and dated orthophotos to the pre-2003 arms, then document the outer breakwaters, port, island, expanded San Nicolò jetty and temporary Malamocco peninsula as individually dated features.
 
-**Prossima prova** · Collegare elaborati conformi al costruito e ortofoto datate alle braccia prima del 2003, poi documentare dighe foranee, porto, isola, allargamento del molo di San Nicolò e penisola provvisoria di Malamocco con date distinte.
+**Prossima prova** · Collegare elaborati conformi al costruito e ortofoto datate ai bracci dei moli prima del 2003, poi documentare dighe foranee, porto, isola, allargamento del molo di San Nicolò e penisola provvisoria di Malamocco con date distinte.
 
 [MOSE Lido works](https://mosevenezia.eu/bocca-di-lido/) · [Treporti report](https://mosevenezia.eu/wp-content/uploads/2024/11/MOSE_Cantiere-Bocca-Lido-Treporti.pdf) · [San Nicolò report](https://mosevenezia.eu/wp-content/uploads/2024/11/MOSE_Cantiere-Bocca-Lido-SanNicolo.pdf) · [2024 imagery method](gaps-cartography-city-surveys.md#reproducing-the-imagery-and-footprint-queries)
 
@@ -96,15 +96,15 @@ Il rapporto di Treporti «2012. Al via la prima barriera del Mose», pp. 2–3, 
 
 **Advanced · Approfondita**
 
-The CIRCE public index returned zero records with principal years 1996–1997 using the Lido envelope 12.318,45.344,12.391,45.434. The same envelope returned 69 records from the 1994 Venice and 1999 central Veneto flight codes, including 19_511 (3 May 1994, object 73047) and 48_1362 (31 August 1999, object 87245). The MASE OI.DATEVOLO.1994 point queries at Santa Maria Elisabetta, San Nicolò, Malamocco and Alberoni returned database exceptions. Neither result excludes dates in another archive or dates missing from the index.
+A repeat MASE query on 11 December 2026 dated the sampled AIMA imagery to August 1996, before 17 September 1997. San Nicolò and Santa Maria Elisabetta returned 128130w, Malamocco 149010w and Alberoni 148080w. The independent CIRCE Lido envelope returned 69 rows in the 1994 and 1999 flight codes and zero under both the 1996–1997 principal-year and frame-date filters. The AIMA records are national. The regional or IUAV original sought for the Lido still needs to be located.
 
-L’indice CIRCE pubblico restituisce zero record con anno principale 1996–1997 nell’inviluppo del Lido 12,318/45,344/12,391/45,434. Nello stesso inviluppo i codici dei voli Venezia 1994 e Veneto centrale 1999 danno 69 record, fra cui 19_511 (3 maggio 1994, object ID 73047) e 48_1362 (31 agosto 1999, object ID 87245). Le interrogazioni MASE OI.DATEVOLO.1994 a Santa Maria Elisabetta, San Nicolò, Malamocco e Alberoni hanno restituito errori del database. I risultati non escludono riprese in altri fondi o date assenti nell’indice.
+La nuova interrogazione MASE dell’11 dicembre 2026 data le immagini AIMA campionate all’agosto 1996, prima del 17 settembre 1997. San Nicolò e Santa Maria Elisabetta danno 128130w, Malamocco 149010w e Alberoni 148080w. Nell’inviluppo CIRCE del Lido i codici di volo del 1994 e 1999 danno 69 righe e i due filtri sugli anni principali e sulle date dei fotogrammi 1996–1997 ne danno zero. I record AIMA sono nazionali. Resta da trovare l’originale regionale o IUAV cercato per il Lido.
 
-**Next evidence** · Get flight/date records from the Regione or restart the MASE index checks at the four points, looking for a record dated 1996–1997 with sufficient local detail. Obtain terms with the actual frame before any publication.
+**Next evidence** · Locate the regional or IUAV flight of 1996–1997 over the Lido. Obtain original-scale images and terms for the relevant AIMA records and check coverage and parcel-level changes against the 1994 and 1999 originals.
 
-**Prossima prova** · Reperire i record di volo e ripresa dalla Regione o ripetere le interrogazioni MASE nei quattro punti quando il servizio sarà disponibile, cercando una ripresa del 1996–1997 con dettaglio locale. Acquisire le condizioni insieme al fotogramma prima di pubblicarlo.
+**Prossima prova** · Localizzare il volo regionale o IUAV del 1996–1997 sul Lido. Ottenere immagini alla scala originale e condizioni di utilizzo per i record AIMA pertinenti e verificare copertura e variazioni particellari sugli originali del 1994 e del 1999.
 
-[IUAV layer](https://services1.arcgis.com/eXYpYpb2YAyfczgX/arcgis/rest/services/foto_aeree_vista/FeatureServer/1) · [Reproducible envelope](gaps-cartography-city-surveys.md#reproducing-the-imagery-and-footprint-queries)
+[Sample points and query parameters](gaps-cartography-city-surveys.md#reproducing-the-imagery-and-footprint-queries) · [IUAV frame layer](https://services1.arcgis.com/eXYpYpb2YAyfczgX/arcgis/rest/services/foto_aeree_vista/FeatureServer/1)
 
 ### `islands-lido-fort-dates`
 
@@ -112,11 +112,11 @@ L’indice CIRCE pubblico restituisce zero record con anno principale 1996–199
 
 Baedeker 1913 p. 412 calls Quattro Fontane dismantled while still using it as a landmark. On pp. 412–413 the large new fort is passed between Malamocco and Alberoni, before the guide mentions the two forts of the inlet and three new forts on Pellestrina. The itinerary alone does not identify it as the Rocchetta battery. Denaix sheet 29 shows the San Nicolò enclosure by 1811; Bernardello and Merlo p. 68 n. 41 cite the 1715 fortification plan ISCAG X A 634, a different construction phase.
 
-Baedeker 1913 p. 412 chiama Quattro Fontane disarmato e lo usa ancora come caposaldo. Alle pp. 412–413 il grande forte nuovo è superato tra Malamocco e Alberoni, prima dei due forti della bocca e dei tre forti nuovi di Pellestrina. L’itinerario da solo non lo identifica con la batteria Rocchetta. Denaix foglio 29 mostra la cinta di San Nicolò entro il 1811; Bernardello e Merlo p. 68 n. 41 citano la pianta delle fortificazioni del 1715 ISCAG X A 634, di altra fase costruttiva.
+Baedeker 1913 p. 412 chiama Quattro Fontane smantellato e lo usa ancora come caposaldo. Alle pp. 412–413 il grande forte nuovo è superato tra Malamocco e Alberoni, prima dei due forti della bocca e dei tre forti nuovi di Pellestrina. L’itinerario da solo non lo identifica con la batteria Rocchetta. Denaix foglio 29 mostra la cinta di San Nicolò entro il 1811; Bernardello e Merlo p. 68 n. 41 citano la pianta delle fortificazioni del 1715 ISCAG X A 634, di altra fase costruttiva.
 
-**Next evidence** · Read the ISCAG 1715 plan and Napoleonic intervention plans for San Nicolò, find dated military inventories for Malamocco, Rocchetta and Alberoni, and match Baedeker’s new fort to an independently dated named plan along the same itinerary.
+**Next evidence** · Read dated Austrian and Italian military plans for the forts, including San Nicolò’s Napoleonic phase, and identify Baedeker’s large new fort from a route or works plan. Seek records for the 1924 Malamocco adaptation or demolition, the Alberoni golf concession and opening, and any 1936 runway demolition at San Nicolò.
 
-**Prossima prova** · Leggere la pianta ISCAG del 1715 e i progetti napoleonici di San Nicolò, trovare inventari militari datati per Malamocco, Rocchetta e Alberoni e abbinare il forte nuovo di Baedeker a una pianta nominativa indipendente dello stesso itinerario.
+**Prossima prova** · Leggere piante militari austriache e italiane datate, anche per la fase napoleonica di San Nicolò, e identificare il grande forte nuovo di Baedeker mediante una pianta del percorso o delle opere. Cercare gli atti sull’adattamento o la demolizione del forte di Malamocco nel 1924, sulla concessione e apertura del golf agli Alberoni e sugli eventuali abbattimenti per la pista di San Nicolò nel 1936.
 
 [Baedeker p. 412](https://archive.org/details/northernitalyi00karl/page/412/mode/1up) · [Denaix sheet 29](https://phaidra.unipd.it/detail/o:329331) · [Bernardello and Merlo](https://ateneoveneto.org/wp-content/uploads/2023/06/Ateneo_Veneto_3_CCVIII_20_2_Bernardello-Merlo.pdf)
 

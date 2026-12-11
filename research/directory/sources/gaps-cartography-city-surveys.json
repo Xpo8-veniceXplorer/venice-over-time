@@ -39,8 +39,20 @@
     "type": "dataset",
     "rights": "unverified",
     "note": {
-      "en": "The XML gives metadata creation and synchronization timestamps. The inspected fields supply neither an exposure date nor item-specific reuse terms.",
-      "it": "Il documento XML riporta i tempi di creazione e sincronizzazione dei metadati. Nei campi consultati non figurano la data di ripresa né condizioni di riuso specifiche per la tessera."
+      "en": "The Esri creation, synchronization and modification fields record catalogue management. The inspected fields supply neither an exposure date nor item-specific reuse terms.",
+      "it": "I campi Esri di creazione, sincronizzazione e modifica riguardano la gestione del catalogo. Nei campi consultati non figurano la data di ripresa né le condizioni di riuso specifiche."
+    }
+  },
+  {
+    "url": "https://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_bn_94.map&SERVICE=WMS&VERSION=1.3.0&REQUEST=GetFeatureInfo&CRS=EPSG%3A4326&BBOX=45.45550%2C12.35450%2C45.45650%2C12.35550&WIDTH=101&HEIGHT=101&I=50&J=50&STYLES=&FORMAT=image%2Fpng&LAYERS=OI.DATEVOLO.1994&QUERY_LAYERS=OI.DATEVOLO.1994&INFO_FORMAT=text%2Fplain",
+    "title": "AIMA flight date over Murano, MASE OI.DATEVOLO.1994 GetFeatureInfo",
+    "date": "August 1996",
+    "holder": "Ministero dell’Ambiente e della Sicurezza Energetica",
+    "type": "dataset",
+    "rights": "unverified",
+    "note": {
+      "en": "At 12.35500 E, 45.45600 N the WMS date layer gave object 5374, nome 128090w and data 8/1996 on 11 December 2026. This dates the sample point.",
+      "it": "L’11 dicembre 2026 lo strato delle date WMS a 12,35500 E, 45,45600 N ha dato oggetto 5374, nome 128090w e data 8/1996. Il risultato data il punto campione."
     }
   }
 ]

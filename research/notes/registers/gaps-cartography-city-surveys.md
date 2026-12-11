@@ -14,24 +14,39 @@ The imagery and footprint checks ran on 11 December 2026. On the Veneto regional
 
 Le verifiche delle immagini e delle impronte risalgono all’11 dicembre 2026. Il `GetMap` WMS regionale 1.1.1 con strato `rv:ortofoto_agea_2024`, riquadro longitudine-latitudine 12,333/45,435/12,341/45,441 e 1.024 × 768 pixel ha restituito un JPEG di 265.795 byte. Al centro, `GetFeatureInfo` ha dato solo i valori 169/143/143/255 dello strato di sintesi. Una verifica indipendente del coordinatore della ricerca con WMS 1.3.0, ordine latitudine-longitudine e riquadro sopra indicato ha dato HTTP 200, un PNG di 38.316 byte con firma valida e dimensioni IHDR di 128 × 128 pixel. Le risposte non forniscono la data di volo, le condizioni di riuso o un campionamento urbano completo.
 
-The IUAV CIRCE footprint layer `foto_aeree_vista/FeatureServer/1` used `f=json`, `where=anno_principale IN ('1996','1997')`, `geometryType=esriGeometryEnvelope`, `inSR=4326`, `spatialRel=esriSpatialRelIntersects`, `outFields=OBJECTID,ID_FOTOG,VOLO,DATA_FOTO,DISPONIB,URL` and `returnGeometry=false`. Each of the following `geometry` values returned an empty features array. The query tests the public index’s principal-year field. Flight-level years can differ from frame dates, and negative index results leave holdings outside IUAV and MASE’s AIMA mosaic open. The same envelopes returned coverage records on the 1994 and 1999 flight-code query. [IUAV footprint layer](https://services1.arcgis.com/eXYpYpb2YAyfczgX/arcgis/rest/services/foto_aeree_vista/FeatureServer/1)
+The IUAV CIRCE footprint layer `foto_aeree_vista/FeatureServer/1` was rechecked on 11 December 2026. Use `f=json`, `geometryType=esriGeometryEnvelope`, `inSR=4326`, `spatialRel=esriSpatialRelIntersects`, `outFields=OBJECTID,ID_FOTOG,VOLO,DATA_FOTO,DISPONIB,URL` and `returnGeometry=false`. In each envelope both `where=anno_principale IN ('1996','1997')` and `where=DATA_FOTO LIKE '%1996%' OR DATA_FOTO LIKE '%1997%'` gave zero rows. The counts below use `where=VOLO IN ('1994venezia','1999venetocent')`. They count index rows, which can repeat a photograph. The original northern envelope stopped west of Santa Cristina. The expanded envelope and the Santa Cristina overlap query include its anchor at 12.45402 E, 45.50882 N. [IUAV footprint layer](https://services1.arcgis.com/eXYpYpb2YAyfczgX/arcgis/rest/services/foto_aeree_vista/FeatureServer/1)
 
-Lo strato delle impronte IUAV CIRCE ha restituito un elenco vuoto per ciascun inviluppo con il filtro sull’anno principale 1996 o 1997 e intersezione spaziale. L’anno principale del volo può differire dalla data del fotogramma e il risultato non copre fondi estranei a IUAV o il mosaico AIMA del MASE. I medesimi inviluppi hanno dato record interrogando i codici di volo del 1994 e del 1999.
+Lo strato delle impronte IUAV CIRCE è stato verificato di nuovo l’11 dicembre 2026. In ciascun inviluppo l’intersezione spaziale ha dato zero righe sia con il filtro sugli anni principali 1996 o 1997 sia con il filtro testuale sulle date dei fotogrammi. I risultati in tabella contano le righe d’indice per i codici dei voli del 1994 e del 1999. Più righe possono riferirsi alla stessa fotografia. L’inviluppo settentrionale originario terminava a ovest di Santa Cristina. L’inviluppo ampliato e quello locale comprendono il suo punto a 12,45402 E, 45,50882 N.
 
-| Area | `geometry` (W, S, E, N) |
+| Area | `geometry` (W, S, E, N) | CIRCE 1994/1999 rows · Righe |
+| --- | --- | ---: |
+| City · Città | `12.306,45.420,12.374,45.454` | 48 |
+| Lido | `12.318,45.344,12.391,45.434` | 69 |
+| Northern, original · Settentrionale, originario | `12.393,45.477,12.447,45.513` | 48 |
+| Northern, expanded · Settentrionale, ampliato | `12.393,45.477,12.462,45.513` | 50 |
+| Santa Cristina | `12.451,45.507,12.457,45.512` | 6 (4 photographs · fotografie) |
+| Murano | `12.329,45.447,12.373,45.468` | 37 |
+
+Earlier MASE date-layer requests returned database errors. The repeat on 11 December 2026 used WMS 1.3.0 `GetFeatureInfo`, `CRS=EPSG:4326`, `LAYERS=OI.DATEVOLO.1994`, `QUERY_LAYERS=OI.DATEVOLO.1994`, `STYLES=`, `FORMAT=image/png`, and `INFO_FORMAT=text/plain`. Each `BBOX` extended 0.0005° from the sample centre in latitude-first order (S,W,N,E), with `WIDTH=101`, `HEIGHT=101`, `I=50` and `J=50`. All 13 point queries returned `fonte=AIMA` and `data=8/1996`. The responses place the sampled exposures before 17 September 1997. The national series spans 1994–1998 and the point records give neither a day of exposure nor image reuse terms. [MASE WMS capabilities](https://wms.pcn.minambiente.it/ogc?map=/ms_ogc/WMS_v1.3/raster/ortofoto_bn_94.map&service=WMS&request=GetCapabilities&version=1.3.0) · [Murano sample request](https://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_bn_94.map&SERVICE=WMS&VERSION=1.3.0&REQUEST=GetFeatureInfo&CRS=EPSG%3A4326&BBOX=45.45550%2C12.35450%2C45.45650%2C12.35550&WIDTH=101&HEIGHT=101&I=50&J=50&STYLES=&FORMAT=image%2Fpng&LAYERS=OI.DATEVOLO.1994&QUERY_LAYERS=OI.DATEVOLO.1994&INFO_FORMAT=text%2Fplain)
+
+Dopo i precedenti errori dello strato MASE, la nuova interrogazione dell’11 dicembre 2026 ha dato `fonte=AIMA` e `data=8/1996` in tutti i 13 punti qui elencati. Le riprese campionate precedono il 17 settembre 1997. La serie nazionale copre gli anni 1994–1998. Le risposte puntuali non danno giorno di ripresa o condizioni di riuso e la copertura completa richiede l’quadro di volo o le impronte dei fotogrammi.
+
+| AIMA `nome` (object ID) | Sample centres · Centri dei campioni (longitude, latitude) |
 | --- | --- |
-| City · Città | `12.306,45.420,12.374,45.454` |
-| Lido | `12.318,45.344,12.391,45.434` |
-| Burano, Mazzorbo, Torcello and Santa Cristina | `12.393,45.477,12.447,45.513` |
-| Murano | `12.329,45.447,12.373,45.468` |
+| 128090w (5374) | Murano (12.35500, 45.45600), Serenella (12.33900, 45.45300), San Mattia (12.34600, 45.45900), Mazzorbo (12.40579, 45.48397) |
+| 128100w (5365) | Burano (12.41600, 45.48600), Torcello (12.41932, 45.49833) |
+| 128060w (5296) | Sant’Ariano (12.43673, 45.50298), La Cura (12.44251, 45.50540), Santa Cristina (12.45402, 45.50882) |
+| 128130w (5440) | San Nicolò (12.38085, 45.42793), Santa Maria Elisabetta (12.36893, 45.41722) |
+| 149010w (5504) | Malamocco (12.33831, 45.37245) |
+| 148080w (5580) | Alberoni (12.31950, 45.34400) |
 
 ### `city-east-austrian-sheets-clearance`
 
 **Advanced · Approfondita**
 
-The owner’s entry of 10 December in human-only action 1 records received clearance for city-sheet crops, control points and derived geometry in the publication and public repository, with credit and without further reuse. The actual reference, issue date and required wording are still absent there. The archive's published procedure says even fee-exempt open-access use is communicated by application and the archive sends a nulla osta.
+In human-only action 1, the owner reports having received permission for publishing city-sheet crops, control points and derived geometry with credit and without further reuse. The issued act, date, exact credit and permitted uses still need filing. Written confirmation for the island sheets remains open under action 30. The archive's published procedure says even fee-exempt open-access use is communicated by application and the archive sends a nulla osta.
 
-L’annotazione del proprietario del 10 dicembre nell’azione umana 1 attesta il nulla osta per ritagli, punti di controllo e geometrie derivate dai fogli urbani nella pubblicazione e nel deposito pubblico, con credito e senza ulteriore riuso. Vi mancano ancora il riferimento, la data di rilascio e la dicitura prescritta. La procedura pubblicata dall’archivio prevede la domanda anche per l’accesso aperto esente da canone e l’invio del nulla osta da parte dell’archivio.
+Nell’azione umana 1 il proprietario riferisce di avere ricevuto il nulla osta per la pubblicazione di ritagli, punti di controllo e geometrie derivate dai fogli urbani, con credito e senza ulteriore riuso. Restano da depositare l’atto, la data, il credito esatto e gli usi autorizzati. La conferma scritta per i fogli insulari resta aperta nell’azione 30. La procedura pubblicata dall’archivio prevede la domanda anche per l’accesso aperto esente da canone e l’invio del nulla osta da parte dell’archivio.
 
 **Next evidence** · File the issued reference, date, exact credit and any fee or restriction for each permitted city-sheet use under action 1. Confirm the agreement against the Dorsoduro IV and IX entries in rights item 5.
 
@@ -61,9 +76,9 @@ The geometry references in event `santa-maria-dei-servi-demolished` distinguish 
 
 I riferimenti geometrici dell’evento `santa-maria-dei-servi-demolished` distinguono la sagoma EPFL del 1808 dalle posizioni di taglio stabilite sul foglio VIII di Cannaregio. La CC BY 4.0 dell’EPFL riguarda il vettore del 1808. L’annotazione del proprietario nell’azione 1 comprende genericamente le geometrie derivate; il punto 5 dei diritti chiede ancora espressamente come sia coperto questo risultato misto.
 
-**Next evidence** · Record the owner’s decision about these cut positions in rights item 5 and, if the decision relies on the permission for derived geometry, verify and cite that wording from the filed act.
+**Next evidence** · File the issued act under action 1 and verify whether its terms cover the Servi cut positions. Record the decision, permitted uses and exact credit in rights item 5.
 
-**Prossima prova** · Registrare al punto 5 la decisione del proprietario sui punti di taglio e, se la decisione si fonda sul nulla osta per le geometrie derivate, verificare e citare quella dicitura nell’atto depositato.
+**Prossima prova** · Depositare l’atto nell’azione 1 e verificare se le sue condizioni comprendono le posizioni di taglio dei Servi. Registrare la decisione, gli usi ammessi e il credito esatto al punto 5 dei diritti.
 
 [Event register](../../data/period-city/events.json) · [Rights, item 5](../../../docs/rights.md#for-the-owner-to-check) · [EPFL release](https://doi.org/10.5281/zenodo.16761169)
 
@@ -177,7 +192,7 @@ Gli identificativi SBN RAV0233192 e VEA0039294 distinguono Venezia minore (1948)
 
 **Prossima prova** · Consultare un esemplare di ciascuna edizione con tavole e indici. Iniziare da una tavola con numerazione di sestiere presente nei campioni di case disegnati e abbinare sezione, prospetto e data del rilievo alla sagoma.
 
-[Trincanato, SBN](https://opac.sbn.it/bid/RAV0233192) · [Gianighian and Pavanini, SBN](https://opac.sbn.it/bid/VEA0039294) · [Façade types](../city/period-appearance.md#ordinary-building-façades)
+[Trincanato, SBN](https://opac.sbn.it/bid/RAV0233192) · [Gianighian and Pavanini, SBN](https://opac.sbn.it/bid/VEA0039294) · [Façade types](../city/period-appearance.md#façade-types-for-ordinary-walls)
 
 ### `city-east-display-views`
 
@@ -197,9 +212,9 @@ La richiesta d’uso delle immagini dell’Accademia comprende la pubblicazione 
 
 **Advanced · Approfondita**
 
-The IUAV frame layer returns zero records with 1996 or 1997 as the principal flight year in the city envelope 12.306–12.374 E, 45.420–45.454 N. Its 86991–86993 identify three colour frames from 31 August 1999. The online request for 45_1285 expressly limits email addresses to iuav.it and the 636 × 600 preview can show the townscape but not settle the 17 roofs. The Region’s IODL statement covers its own 1978–2013 JPEGs; the specific holder’s full-resolution files still need confirmation.
+All 17 inconclusive roofs have August 1996 and 9 July 1998 observations and fall within the 1999 frames 45_1284 and 45_1285. Three photographs from 1997 failed to identify the disputed roof parts. The city-envelope queries in the public IUAV layer returned zero rows under both 1996–1997 date filters described above. Its 86991–86993 identify three colour frames from 31 August 1999. The online request for 45_1285 expressly limits email addresses to iuav.it and the 636 × 600 preview can show the townscape but not settle the 17 roofs. The Region’s IODL statement covers its own 1978–2013 JPEGs; the specific holder’s full-resolution files still need confirmation.
 
-Lo strato dei fotogrammi IUAV restituisce zero record con anno principale di volo 1996 o 1997 nell’inviluppo urbano 12,306–12,374 E, 45,420–45,454 N. I record 86991–86993 identificano tre fotogrammi a colori del 31 agosto 1999. La richiesta online del 45_1285 ammette espressamente solo indirizzi iuav.it e l’anteprima da 636 × 600 mostra l’insieme urbano senza risolvere i 17 tetti. La dichiarazione IODL della Regione riguarda i propri JPEG del 1978–2013; la copertura per i file integrali specifici va confermata.
+Tutti i 17 tetti incerti hanno riscontri dell’agosto 1996 e del 9 luglio 1998 e ricadono nei fotogrammi del 1999 45_1284 e 45_1285. Tre fotografie del 1997 non consentono di identificare le parti controverse. Nell’inviluppo urbano lo strato pubblico IUAV dà zero righe con entrambi i filtri 1996–1997 descritti sopra. I record 86991–86993 identificano tre fotogrammi a colori del 31 agosto 1999. La richiesta online del 45_1285 ammette espressamente solo indirizzi iuav.it e l’anteprima da 636 × 600 mostra l’insieme urbano senza risolvere i 17 tetti. La dichiarazione IODL della Regione riguarda i propri JPEG del 1978–2013; la copertura per i file integrali specifici va confermata.
 
 **Next evidence** · Obtain colour originals 45_1284–1286 under action 15, with the frame-specific reuse terms, and inspect the 17 listed roof locations. Seek elevation photographs for storey checks.
 
@@ -229,9 +244,9 @@ The Veneto WMS now lists ortofoto_agea_2024 with its full and overview layers. A
 
 Il WMS del Veneto elenca ora ortofoto_agea_2024 con gli strati integrale e di sintesi. Un GetMap a 12,333–12,341 E, 45,435–45,441 N ha restituito un JPEG di 1.024 × 768. GetFeatureInfo nello stesso punto ha dato RGB e alfa sullo strato di sintesi, senza data di ripresa o licenza. La finestra verifica l’accesso; restano il campionamento dei tetti e i diritti delle riprese.
 
-AGEA’s national record lists Veneto among six regions with 20 cm imagery acquired in 2024. Its image catalogue returned primary tile 128134, object 7319, for the point 12.33775 E, 45.43450 N in the second test window (EPSG:4326, spatial intersection, category 1). The tile record gives a 0.20 m pixel size. Its XML dates the creation and synchronization of the metadata. An exposure index is still needed to date the imagery at this point and across the city. The link between the regional mosaic and the national tile, and the terms for publishing palette derivatives, also need documentation.
+AGEA’s national record lists Veneto among six regions with 20 cm imagery acquired in 2024. Its image catalogue returned primary tile 128134, object 7319, for the point 12.33775 E, 45.43450 N in the second test window (EPSG:4326, spatial intersection, category 1). The tile record gives a 0.20 m pixel size. Its Esri creation, synchronization and modification timestamps describe catalogue management. An exposure index is still needed to date the imagery at this point and across the city. The link between the regional mosaic and the national tile, and the terms for publishing palette derivatives, also need documentation.
 
-La scheda nazionale AGEA comprende il Veneto fra le sei regioni con immagini a 20 cm acquisite nel 2024. Nel catalogo del mosaico, la query puntuale a 12,33775 E, 45,43450 N nella seconda finestra di prova (EPSG:4326, intersezione spaziale, categoria 1) restituisce la tessera primaria 128134, oggetto 7319. La scheda indica un pixel di 0,20 m. Le date nel documento XML riguardano la creazione e la sincronizzazione dei metadati. Per datare le riprese al punto e nel resto della città occorre il quadro dei fotogrammi. Restano da documentare la corrispondenza tra mosaico regionale e tessera nazionale e le condizioni per pubblicare le tavolozze derivate. [RNDT / AGEA](https://data.europa.eu/api/hub/search/datasets/agea-oi-ortoimmagini-m006) · [Tile 128134 / Tessera 128134](https://geoportale.agea.gov.it/image/rest/services/AgEA/Ortofoto_AgEA_2024/ImageServer/7319?f=pjson) · [Item metadata / Metadati](https://geoportale.agea.gov.it/image/rest/services/AgEA/Ortofoto_AgEA_2024/ImageServer/7319/info/metadata)
+La scheda nazionale AGEA comprende il Veneto fra le sei regioni con immagini a 20 cm acquisite nel 2024. Nel catalogo del mosaico, la query puntuale a 12,33775 E, 45,43450 N nella seconda finestra di prova (EPSG:4326, intersezione spaziale, categoria 1) restituisce la tessera primaria 128134, oggetto 7319. La scheda indica un pixel di 0,20 m. Le date Esri di creazione, sincronizzazione e modifica riguardano la gestione del catalogo. Per datare le riprese al punto e nel resto della città occorre il quadro dei fotogrammi. Restano da documentare la corrispondenza tra mosaico regionale e tessera nazionale e le condizioni per pubblicare le tavolozze derivate. [RNDT / AGEA](https://data.europa.eu/api/hub/search/datasets/agea-oi-ortoimmagini-m006) · [Tile 128134 / Tessera 128134](https://geoportale.agea.gov.it/image/rest/services/AgEA/Ortofoto_AgEA_2024/ImageServer/7319?f=pjson) · [Item metadata / Metadati](https://geoportale.agea.gov.it/image/rest/services/AgEA/Ortofoto_AgEA_2024/ImageServer/7319/info/metadata)
 
 **Next evidence** · Find the regional AGEA 2024 flight index and data-specific terms, then sample the full-resolution layer against the Today roof masks using period-palettes.py. File its date range, output and provenance in the bake wave.
 
@@ -283,11 +298,11 @@ Lo strato GeoNode ARPAV e il GetCapabilities WFS di GeoServer hanno resettato la
 
 ### `city-east-sampled-wall-heights`
 
-**Advanced · Approfondita**
+**Open · Aperta**
 
-The last shipped sample still has 233 of 322 matched eaves in 1997 and 585 of 662 Today. The August 1996 and May 2012 orthophotos identify persistent roof blocks at the two bridge pilots, with no elevation measurement. The current height code uses centroid attachment and a separate tall-part rule. It needs full ARPAV volume rings to test the lane, court and party-wall cases.
+The 10 December sample has 233 of 322 matched eaves in 1997 and 585 of 662 Today. The other 89 walls in 1997 and 77 Today publish height at C. Across those 166 cases, 100 lack a usable nearby record, 50 have a nearby unattached record, 10 tall parts keep their tag, two are kept walls, three have records of their own and one 1997 wall follows an inconclusive aerial check. The existing bridge-pilot orthophotos document persistent roof blocks. The wall elevations and the rule for tall parts still need evidence.
 
-L’ultimo campione pubblicato ha ancora 233 gronde abbinate su 322 nel 1997 e 585 su 662 a Oggi. Le ortofoto di agosto 1996 e maggio 2012 identificano blocchi di tetti persistenti presso i due ponti pilota, senza misure di elevazione. Il codice attuale usa l’associazione per centroide e una regola separata per le parti alte. Servono gli anelli volumetrici ARPAV integri per verificare i casi di calle, corte e muro comune.
+Nel campione del 10 dicembre le gronde abbinate sono 233 su 322 nel 1997 e 585 su 662 in Oggi. Gli altri 89 muri nel 1997 e 77 in Oggi pubblicano l’altezza al grado C. Dei 166 casi, 100 non hanno un record vicino utilizzabile, 50 hanno un record vicino non associato, 10 parti alte conservano l’attributo, due sono muri conservati, tre hanno record propri e un muro del 1997 segue una verifica aerea non risolutiva. Le ortofoto già esaminate presso i due ponti pilota documentano blocchi di tetti persistenti. Restano da verificare le quote dei muri e la regola per le parti alte.
 
 **Next evidence** · Pair the 1997 sampled wall anchors with dated elevations to test persistence. Review the non-tower parts tagged at least 20 m with the San Marco review and retest the 50 unattached nearby survey records with full polygons.
 
@@ -307,4 +322,4 @@ La nota di ricerca registra le tre correzioni recepite nella ricostruzione I10 p
 
 **Prossima prova** · Usare fotografie datate dei 102 candidati registrati per raggiungere 30 muri nelle sette aree, almeno due alla Giudecca. Confrontare entro un piano, documentare ogni corrispondenza e applicare le nuove correzioni in una ricostruzione coordinata.
 
-[Comparison method and corrections](../city/city-survey-evidence.md#carried-back-heights) · [Candidates and checks](../../data/carried-back-height-checks.json) · [Overrides](../../data/period-city/height-overrides.json)
+[Comparison method and corrections](../city/city-survey-evidence.md#carried-back-heights-against-dated-views) · [Candidates and checks](../../data/carried-back-height-checks.json) · [Overrides](../../data/period-city/height-overrides.json)

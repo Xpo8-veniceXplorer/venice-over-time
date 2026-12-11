@@ -66,7 +66,7 @@ Le quattro voci Commons identificano i file caricati ma non gli esemplari detenu
 
 ### `islands-murano-zanetti-guide-1866`
 
-**Advanced · Approfondita**
+**Open · Aperta**
 
 The Google Books full-view bibliographic record gives Antonelli, 1866, 416 pages and exposes ordered numbered page descriptors. The public PDF and EPUB requests did not return a usable book, and sampled printed pages 1, 3, 39, 143, 326, 394 and 405 returned the same placeholder image. Zanetti’s separate 1861 and 1881 works provide archival context and manufacturers’ names without replacing the 1866 itinerary.
 
@@ -138,12 +138,12 @@ La scheda BUR 2020 n. 8 dà una torre di ferro del 1912 e la sostituzione in pie
 
 **Advanced · Approfondita**
 
-MASE’s OI.DATEVOLO.1994 returned a database exception at 12.3550 E, 45.4560 N, 12.3390/45.4530 at Serenella and 12.3460/45.4590 at San Mattia. Its capabilities document gives only a national 1994–1998 window. The CIRCE 1994 and 1999 previews independently establish both dated coverage observations, with no date transfer to the AIMA frame and no terms for reusing that image.
+On 11 December 2026, MASE OI.DATEVOLO.1994 returned AIMA record 128090w and August 1996 at Murano, Serenella and San Mattia. This verifies the source month at the three points before the 17 September 1997 map edition. The national black-and-white series still spans 1994–1998. The 1994 and 1999 CIRCE previews give independent coverage checks. The AIMA date points leave full footprint comparison and image-specific reuse open.
 
-MASE OI.DATEVOLO.1994 ha restituito un errore del database a 12,3550 E, 45,4560 N, a 12,3390/45,4530 alla Serenella e a 12,3460/45,4590 a San Mattia. Il documento di capacità dà soltanto l’intervallo nazionale 1994–1998. Le anteprime CIRCE 1994 e 1999 attestano indipendentemente due osservazioni datate senza trasferirle alla ripresa AIMA e senza chiarirne i termini di riuso.
+L’11 dicembre 2026 MASE OI.DATEVOLO.1994 ha restituito il record AIMA 128090w e agosto 1996 a Murano, Serenella e San Mattia. È verificato il mese di ripresa nei tre punti, anteriore all’edizione del 17 settembre 1997. La serie nazionale in bianco e nero copre il 1994–1998. Le anteprime CIRCE del 1994 e del 1999 danno verifiche di copertura indipendenti. Restano aperti il confronto completo delle sagome e il riuso specifico dell’immagine AIMA.
 
-**Next evidence** · Obtain a valid GetFeatureInfo or source-flight index for the three sample points and the mosaic’s image-specific publication terms. If more than one flight covers the group, document each locality separately.
+**Next evidence** · Obtain the reuse terms for AIMA 128090w and the full-resolution image. Map its coverage and check the full parcel outlines against locally fitted originals of the two CIRCE flights.
 
-**Prossima prova** · Ottenere un GetFeatureInfo valido o l’indice dei voli per i tre punti campione e le condizioni di pubblicazione specifiche del mosaico. Se il gruppo è coperto da più voli, documentare separatamente i singoli settori.
+**Prossima prova** · Ottenere le condizioni di riuso per AIMA 128090w e l’immagine a piena risoluzione. Rilevarne la copertura e confrontare le sagome particellari complete con gli originali dei due voli CIRCE adattati localmente.
 
-[MASE flight index capabilities](https://wms.pcn.minambiente.it/ogc?map=/ms_ogc/WMS_v1.3/raster/ortofoto_bn_94.map&service=WMS&request=GetCapabilities&version=1.3.0) · [Murano aerial comparisons](islands-murano.md#1997)
+[Sample points and query parameters](gaps-cartography-city-surveys.md#reproducing-the-imagery-and-footprint-queries) · [Murano aerial comparisons](islands-murano.md#1997)
