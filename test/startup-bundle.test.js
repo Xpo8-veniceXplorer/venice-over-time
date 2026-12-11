@@ -19,8 +19,9 @@ test('the startup script leaves the inspector, Three.js and MapLibre to later ch
   }
   const entry = chunks.get(scripts[0])
   const modules = modulesLoadedWith(entry.fileName)
+  // The island areas' dated inputs load with the inspector, so all five can grow without reaching the startup script.
   for (const excluded of [/\/node_modules\/three\//, /\/node_modules\/maplibre-gl\//, /\/src\/review-reader\.js$/, /\/src\/evidence-cards\//, /\/src\/city-evidence\.js$/,
-    /\/data\/giudecca-1997\.json$/])
+    /\/data\/giudecca-1997\.json$/, /\/src\/island-evidence\.js$/, /\/research\/data\/islands\//])
     assert.ok(!modules.some(id => excluded.test(id)), String(excluded))
 
   const inspector = chunkOf('/src/review-reader.js')

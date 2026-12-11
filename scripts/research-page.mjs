@@ -17,6 +17,8 @@ import { indexSourceUses } from './research-source-uses.mjs'
 export const githubBase = 'https://github.com/AuvreyDurelle/vx-interactive-old-map/blob/main/'
 export const indexFile = 'research/directory.json'
 export const sourcesFile = 'research/sources.csv'
+// The map's place panel reads this small file rather than the whole index or the evidence code behind it.
+export const placeFormsFile = 'research/place-forms.json'
 export const noteFile = path => 'research/note/' + path.replace(/^research\/notes\//, '').replace(/\.md$/, '').replace(/\//g, '--') + '.html'
 
 const attributes = ['position', 'footprint', 'height', 'roof', 'appearance', 'date']
@@ -153,11 +155,17 @@ export function buildIndex(root = repoRoot) {
     }
   }
   for (const entry of [...notes, ...datasets]) entry.rendered = entry.path.endsWith('.md') && entry.public !== false
+  // A file tied only to places, such as an island register, has no areas, and a file about no one date has no
+  // editions; the page reads an empty list for each.
+  for (const entry of [...notes, ...datasets]) {
+    entry.areas ??= []
+    entry.editions ??= []
+  }
   // A question tied only to places has no area–editions; the page reads an empty list for it.
   for (const gap of directory.gaps) gap.areaEditions ??= []
   return {
     github: githubBase,
-    editions: english.map((era, i) => ({ id: era.id, label: { en: era.label, it: italian[i].label }, title: { en: era.title, it: italian[i].title } })),
+    editions: english.map((era, i) => ({ id: era.id, year: era.year, thumbnail: era.thumbnail, label: { en: era.label, it: italian[i].label }, title: { en: era.title, it: italian[i].title } })),
     areas: (cameras => [...new Set(Object.keys(reviews).map(key => key.split('/')[0]))].map(id => ({ id, name: areaNames.get(id) ?? { en: id, it: id }, camera: cameras[id] })))(areaCameras(root, areaNames)),
     areaEditions: Object.entries(reviews).map(([key, stages]) => ({ key, stages, status: reviewStatus(stages, key.split('/')[1]) })),
     notes, datasets, sources,
@@ -188,6 +196,7 @@ export function researchAssets(root = repoRoot) {
     assets.set(noteFile(note.path), html)
   }
   assets.set(indexFile, JSON.stringify(index))
+  assets.set(placeFormsFile, JSON.stringify(Object.fromEntries(index.places.filter(place => place.forms.length).map(place => [place.id, place.forms]))))
   return assets
 }
 
@@ -207,7 +216,7 @@ export function researchPagePlugin() {
       })
       server.middlewares.use((req, res, next) => {
         const path = decodeURIComponent(req.url?.slice(1).split('?')[0] ?? '')
-        if (path !== indexFile && path !== sourcesFile && !path.startsWith('research/note/')) return next()
+        if (path !== indexFile && path !== sourcesFile && path !== placeFormsFile && !path.startsWith('research/note/')) return next()
         assets ??= researchAssets()
         if (!assets.has(path)) return next()
         res.setHeader('Content-Type', path.endsWith('.json') ? 'application/json' : path.endsWith('.csv') ? 'text/csv; charset=utf-8' : 'text/html; charset=utf-8')

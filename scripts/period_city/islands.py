@@ -6,13 +6,15 @@ The input also carries the edition's dated land and water, which join the surfac
 landmark states, grades and sources.
 """
 
+from hashlib import sha256
 import gzip
 import json
+from math import atan2, degrees, hypot
 from pathlib import Path
 import re
 
-from shapely import STRtree, make_valid, transform, union_all
-from shapely.geometry import box, shape
+from shapely import STRtree, line_merge, make_valid, prepare, transform, union_all, voronoi_polygons
+from shapely.geometry import MultiPoint, box, shape
 
 from .slots import ERA, SLOT, SLOTS
 
@@ -30,11 +32,28 @@ GRADES = {'A', 'B', 'C', 'D'}
 # The editions an area's dated input can supply. Today always draws the island stock.
 INPUT_EDITIONS = tuple(era for era in SLOT if era != 'today')
 # Kinds of the surface revisions (public/city/revisions.geojson) that the style draws as dated ground or water.
-SURFACE_KINDS = {'water', 'land', 'reclaimed', 'garden'}
+# A site locator marks a documented building whose footprint is not established, without drawing one. Paved ground is
+# the edition's paving, which the citywide paving draws on the islands only from these surfaces.
+SURFACE_KINDS = {'water', 'land', 'reclaimed', 'garden', 'paved', 'site-locator'}
 HEIGHT_RULES = {'storey-rule', 'today'}
 # The city's calibrated storey height for OpenStreetMap storey counts (research/data/period-city/modern-summary.json).
 LEVEL_HEIGHT = json.loads((DATA / 'period-city' / 'modern-summary.json').read_text())['calibration']['storeyHeightM']
-ENTRY_KEYS = {'builtExtent', 'keep', 'remove', 'height', 'surfaces', 'landmarks', 'grades', 'sources', 'note'}
+ENTRY_KEYS = {'builtExtent', 'keep', 'remove', 'height', 'surfaces', 'blockGroups', 'landmarks', 'grades', 'sources', 'note'}
+# A block group is massing where the evidence is at block scale: a polygon on the edition's land, drawn as one wall with
+# its storeys, a period façade type and a generated roof, as the city's block-group roof units are
+# (research/notes/city/islands-bake.md#block-groups).
+BLOCK_KEYS = {'id', 'geometry', 'storeys', 'type', 'grades', 'sources', 'note', 'frontage', 'depth', 'whole'}
+# A block group is drawn as a typological rendering of its built land: a band of row houses along the streets, canals
+# and quays it faces, after the Venetian row house (Trincanato, Venezia minore), split into roof units along the frontage,
+# with the block's interior left open (research/notes/city/islands-bake.md#block-groups). The 12 m depth is illustrative
+# and the 8–12 m widths a nominal spacing between subdivision points; no dimension was taken from Trincanato's plates.
+ROW_DEPTH = 12
+ROW_WIDTHS = (8, 9, 10, 11, 12)
+ROW_SOURCE = 'trincanato-venezia-minore-1948'
+# The façade types of src/facade-types.js, and `none` for a church, tower or works that takes no house façade.
+FACADE_TYPES = {'casa', 'casa-a-schiera', 'palazzetto', 'palazzo', 'institutional', 'industrial', 'none'}
+BLOCK_SOURCE = 'period-city-blocks'
+SLUG = r'[a-z0-9]+(?:-[a-z0-9]+)*'
 # The pipeline sources of the Today island stock (scripts/island-stock.py).
 SOURCES = {
     'veneto-edifici-2010': ('Regione del Veneto, Edifici del Veneto (CTRN building layer, 2010 update)',
@@ -125,11 +144,42 @@ def validate(data, area, scope):
     def text(value):
         return isinstance(value, str) and value.strip() != ''
 
+    def cited(where, item, what):
+        # Every entry and block group is a dated claim, so it carries its grades, its sources and its note.
+        grades = item.get('grades')
+        if not isinstance(grades, dict) or set(grades) != set(ATTRIBUTES) or not set(grades.values()) <= GRADES:
+            problems.append(f'{where}: {what} grades must give A–D for each of {", ".join(ATTRIBUTES)}')
+        sources = item.get('sources')
+        if not isinstance(sources, list) or not sources:
+            problems.append(f'{where}: {what} must cite its sources')
+            sources = []
+        for source in sources:
+            if not isinstance(source, dict) or not all(text(source.get(key)) for key in ('id', 'title', 'url')) or \
+                    not str(source.get('url')).startswith('https://'):
+                problems.append(f'{where}: each source needs an id, a title and an https link')
+            elif source.get('rights') == 'restricted' or source.get('public') is False or \
+                    link(source['url']) in {link(url) for url in scope['restricted']}:
+                problems.append(f'{where}: source {source["id"]} is restricted and cannot be published')
+        note = item.get('note')
+        if not isinstance(note, dict) or not (text(note.get('en')) and text(note.get('it'))):
+            problems.append(f'{where}: {what} needs an English and an Italian note')
+
     def owned(geometry, where, what):
         if not scope['own'].covers(geometry):
             problems.append(f'{where}: {what} leaves the area and the water around it')
         if geometry.intersection(scope['others']).area > 0:
             problems.append(f'{where}: {what} reaches the city or another island area')
+
+    sites = data.get('sites', {})
+    if not isinstance(sites, dict):
+        problems.append('sites must map landmark ids to their clearances')
+        sites = {}
+    for identifier, site in sites.items():
+        clearance = polygonal(site.get('clearance')) if isinstance(site, dict) and set(site) == {'clearance'} else None
+        if clearance is None or not re.fullmatch(r'[a-z0-9]+(?:-[a-z0-9]+)*', str(identifier)):
+            problems.append(f'{area}/sites: each site needs a slug id and only a valid polygonal clearance')
+        else:
+            owned(clearance, f'{area}/sites', f'clearance {identifier}')
 
     for era, entry in editions.items():
         where = f'{area}/{era}'
@@ -170,27 +220,60 @@ def validate(data, area, scope):
                                 f'{sorted(SURFACE_KINDS)}')
             else:
                 owned(geometry, where, f'surface {surface["id"]}')
+                for key in ('label', 'note'):
+                    if key in surface and not (isinstance(surface[key], dict) and text(surface[key].get('en')) and text(surface[key].get('it'))):
+                        problems.append(f'{where}: surface {surface["id"]} needs an English and an Italian {key}')
+                # A surface may grade itself; an attribute that does not apply to flat ground, such as its height, is N.
+                if 'grades' in surface and not (isinstance(surface['grades'], dict) and set(surface['grades']) == set(ATTRIBUTES)
+                                                and set(surface['grades'].values()) <= GRADES | {'N'}):
+                    problems.append(f'{where}: surface {surface["id"]} grades must give A–D or N for each of {", ".join(ATTRIBUTES)}')
         landmarks = entry.get('landmarks', {})
         if not isinstance(landmarks, dict) or not all(text(key) and text(value) for key, value in landmarks.items()):
             problems.append(f'{where}: landmarks must map landmark ids to states')
-        # Every entry is a dated claim, so it carries its grades, its sources and its note.
-        grades = entry.get('grades')
-        if not isinstance(grades, dict) or set(grades) != set(ATTRIBUTES) or not set(grades.values()) <= GRADES:
-            problems.append(f'{where}: grades must give A–D for each of {", ".join(ATTRIBUTES)}')
-        sources = entry.get('sources')
-        if not isinstance(sources, list) or not sources:
-            problems.append(f'{where}: an entry must cite its sources')
-            sources = []
-        for source in sources:
-            if not isinstance(source, dict) or not all(text(source.get(key)) for key in ('id', 'title', 'url')) or \
-                    not str(source.get('url')).startswith('https://'):
-                problems.append(f'{where}: each source needs an id, a title and an https link')
-            elif source.get('rights') == 'restricted' or source.get('public') is False or \
-                    link(source['url']) in {link(url) for url in scope['restricted']}:
-                problems.append(f'{where}: source {source["id"]} is restricted and cannot be published')
-        note = entry.get('note')
-        if not isinstance(note, dict) or not (text(note.get('en')) and text(note.get('it'))):
-            problems.append(f'{where}: an entry needs an English and an Italian note')
+        cited(where, entry, 'an entry')
+        groups = entry.get('blockGroups', [])
+        if not isinstance(groups, list):
+            problems.append(f'{where}: blockGroups must be a list')
+            groups = []
+        named, drawn = set(), []
+        for group in groups:
+            if not isinstance(group, dict) or set(group) - BLOCK_KEYS or not re.fullmatch(SLUG, str(group.get('id', ''))) or \
+                    group['id'] in named:
+                problems.append(f'{where}: each block group needs a unique slug id and only the keys {sorted(BLOCK_KEYS)}')
+                continue
+            named.add(group['id'])
+            label = f'{where}: block group {group["id"]}'
+            geometry = polygonal(group.get('geometry'))
+            if geometry is None:
+                problems.append(f'{label} needs a valid polygonal geometry')
+            else:
+                owned(geometry, where, f'block group {group["id"]}')
+                drawn.append(geometry)
+            storeys = group.get('storeys')
+            if isinstance(storeys, bool) or not isinstance(storeys, int) or not 1 <= storeys <= 8:
+                problems.append(f'{label} needs a whole number of storeys from 1 to 8')
+            if group.get('type') not in FACADE_TYPES:
+                problems.append(f'{label} needs a façade type of {sorted(FACADE_TYPES)}')
+            depth = group.get('depth', ROW_DEPTH)
+            if isinstance(depth, bool) or not isinstance(depth, (int, float)) or not 4 <= depth <= 30:
+                problems.append(f'{label} needs a row depth from 4 to 30 m')
+            if not isinstance(group.get('whole', False), bool):
+                problems.append(f'{label}: whole must be true or false')
+            if 'frontage' in group:
+                frontage = group['frontage']
+                if not isinstance(frontage, dict) or frontage.get('type') not in ('LineString', 'MultiLineString'):
+                    problems.append(f'{label} needs its frontage as a LineString or MultiLineString')
+                else:
+                    try:
+                        lines = project(shape(frontage))
+                    except (KeyError, IndexError, TypeError, ValueError, AttributeError):
+                        lines = None
+                    if lines is None or lines.is_empty or not scope['own'].covers(lines):
+                        problems.append(f'{label}: frontage must be valid lines on the area and the water around it')
+            cited(where, group, f'block group {group["id"]}')
+        # Two groups of one edition would draw the same ground twice.
+        if len(drawn) > 1 and sum(item.area for item in drawn) - union_all(drawn).area > 1:
+            problems.append(f'{where}: block groups overlap')
     if problems:
         raise ValueError(f'research/data/islands/{area}.json: ' + '; '.join(problems))
     return data
@@ -209,6 +292,51 @@ def load_inputs(stock_ids=None):
                            context(area, areas, stock_ids[area], restricted)) for area in AREAS}
 
 
+def reader_inputs(inputs, path=INPUTS / 'reader-inputs.json'):
+    """Write the inputs without their geometry for the reader (src/island-evidence.js): each edition's note and grades,
+    and indices into its area's sources and surfaces, which each area lists once. A surface is every key of the input
+    but its geometry, so one repeated across editions keeps each edition's own label, note and grades."""
+    slim = {}
+    for area in AREAS:
+        sources, surfaces, editions = [], [], {}
+
+        def index(rows, row):
+            if row not in rows:
+                rows.append(row)
+            return rows.index(row)
+        for era, entry in inputs[area]['editions'].items():
+            editions[era] = {'note': entry['note'], 'grades': entry['grades'],
+                             'sources': [index(sources, source) for source in entry['sources']]}
+            if entry.get('surfaces'):
+                editions[era]['surfaces'] = [index(surfaces, {key: value for key, value in item.items() if key != 'geometry'})
+                                             for item in entry['surfaces']]
+        slim[area] = {'sources': sources, 'surfaces': surfaces, 'editions': editions}
+    text = json.dumps(slim, ensure_ascii=False, separators=(',', ':'), sort_keys=True) + '\n'
+    if path is not None:
+        path.write_text(text)
+    return text
+
+
+def clearances(inputs):
+    """Each area's detailed-site clearances in the metric frame: the plans of the landmark models that draw those sites
+    in every edition, Today included, which no island wall enters."""
+    return {area: union_all([make_valid(project(shape(site['clearance']))) for site in inputs[area].get('sites', {}).values()])
+            for area in AREAS}
+
+
+_EXTENTS = {}
+
+
+def projected(extent):
+    """A built extent in the metric frame, prepared once per input object, which is held so its id is not reused."""
+    held, geometry = _EXTENTS.get(id(extent), (None, None))
+    if held is not extent:
+        geometry = make_valid(project(shape(extent)))
+        prepare(geometry)
+        _EXTENTS[id(extent)] = (extent, geometry)
+    return geometry
+
+
 def stands(entry, identifier, anchor):
     """Whether an island outline stands in an edition entry: kept by ID, or inside the built extent, unless removed."""
     if entry is None or identifier in entry.get('remove', []):
@@ -216,7 +344,7 @@ def stands(entry, identifier, anchor):
     if identifier in entry.get('keep', []):
         return True
     extent = entry.get('builtExtent')
-    return extent is not None and make_valid(project(shape(extent))).covers(anchor)
+    return extent is not None and projected(extent).covers(anchor)
 
 
 def standing_slots(entries, identifier, anchor):
@@ -318,8 +446,9 @@ def surfaces(surface, inputs):
     for area in AREAS:
         for era, entry in inputs[area]['editions'].items():
             for item in entry.get('surfaces', []):
+                # Each island surface names its area, so the city style can tell it from the city's own revisions.
                 surface(f'{area}-{item["id"]}', item['kind'], SLOT[era], SLOT[era], make_valid(project(shape(item['geometry']))),
-                        exclude_buildings=item['kind'] == 'water')
+                        exclude_buildings=item['kind'] == 'water', area=area)
             if entry.get('surfaces'):
                 record[area]['surfaces'][era] = len(entry['surfaces'])
             # The landmark states wait for the island detailed sites, which read them from this record.
@@ -328,14 +457,153 @@ def surfaces(surface, inputs):
     return record
 
 
+def ridge_bearing(polygon):
+    """The true bearing of a part's long axis, clockwise from north modulo 180, along which its roof ridge runs."""
+    corners = list(polygon.minimum_rotated_rectangle.exterior.coords)[:3]
+    sides = [(corners[1][0] - corners[0][0], corners[1][1] - corners[0][1]), (corners[2][0] - corners[1][0], corners[2][1] - corners[1][1])]
+    east, north = max(sides, key=lambda side: hypot(*side))
+    return round(degrees(atan2(east, north)) % 180, 1)
+
+
+def block_record(evidence, group):
+    """The evidence key of a block group's walls: its note with how it is drawn, its sources, and for a typological
+    rendering the row-house type that shapes its units."""
+    for source in group['sources']:
+        evidence.cite(source['id'], source['title'], source['url'])
+    ids = [source['id'] for source in group['sources']]
+    storeys = group['storeys']
+    if group.get('whole'):
+        note = {'en': f'{group["note"]["en"]} It is drawn as one mass of {storeys} storeys at 3.1 m, with the façade of its type and a roof generated along its long axis.',
+                'it': f'{group["note"]["it"]} È disegnato come un’unica massa di {storeys} piani di 3,1 m, con la facciata del suo tipo e un tetto generato lungo l’asse maggiore.'}
+        return evidence.key('i', 'block-group', note, {attribute: ids for attribute in ATTRIBUTES})
+    depth = group.get('depth', ROW_DEPTH)
+    note = {'en': f'{group["note"]["en"]} Its built land is rendered typologically, after the Venetian row house of Trincanato’s Venezia minore: a row of roof units along the streets, canals and quays it faces, each with its own pitched roof and of {storeys} storeys give or take one, with the block’s interior left open as courtyards and gardens. The row’s {depth:g} m depth is illustrative and the 8–12 m between its subdivision points a nominal spacing; neither is taken from Trincanato’s plates. The units are not individual buildings, so their footprints are D.',
+            'it': f'{group["note"]["it"]} Il costruito è reso per tipologia, secondo la casa a schiera veneziana di Venezia minore di Trincanato: una fila di unità di copertura lungo le calli, i canali e le fondamenta su cui affaccia, ciascuna con il proprio tetto a falde e di {storeys} piani, uno in più o in meno, con l’interno dell’isolato lasciato aperto come corti e orti. La profondità di {depth:g} m della fila è indicativa e gli 8–12 m fra i punti di suddivisione una spaziatura nominale; nessuna delle due è tratta dalle tavole di Trincanato. Le unità non sono singoli edifici, perciò le loro impronte hanno grado D.'}
+    sources = {attribute: ids for attribute in ATTRIBUTES}
+    for attribute in ('footprint', 'height', 'roof', 'appearance'):
+        sources[attribute] = ids + [ROW_SOURCE]
+    return evidence.key('i', 'block-units', note, sources)
+
+
+def unit_grades(group):
+    """A typological unit keeps its group's position, height and date; its footprint is D, and its roof and its
+    façade, by type, are C."""
+    return {**group['grades'], 'footprint': 'D', 'roof': 'C', 'appearance': 'C'}
+
+
+def row_units(part, frontage, depth, name):
+    """Split a block group's part into roof units along the edges it fronts. Returns (unit name, polygon, ridge bearing)
+    for each unit, in the order of the frontage. A part narrower than two row depths is filled; a wider one keeps its
+    interior open, and a part of about two houses or less is one unit. A group without a frontage fronts its whole
+    boundary; where a group gives its frontage, a part the frontage does not reach has no row: it stays open, unless it is
+    narrower than two row depths, when it is filled. Seeds a nominal 8–12 m apart along the frontage, the spacing drawn
+    from the hash of the part's name, divide the band into cells, so the same input gives the same units."""
+    narrow = part.buffer(-depth).is_empty
+    if frontage is None:
+        front = part.boundary
+    else:
+        front = frontage.intersection(part.buffer(1))
+        if front.is_empty:
+            if not narrow:
+                return []
+            front = part.boundary
+    # A part of about two houses or less is one unit.
+    if part.area <= 2 * ROW_WIDTHS[-1] * depth:
+        return [(name, part, ridge_bearing(part))]
+    # The band ends square where the frontage stops, as a row does against a garden.
+    band = part if narrow else part.intersection(front.buffer(depth, cap_style='flat'))
+    merged = line_merge(front) if front.geom_type == 'MultiLineString' else front
+    lines = [line for line in getattr(merged, 'geoms', [merged]) if line.geom_type == 'LineString' and line.length > 0]
+    seeds, bearings = [], []
+    for line in lines:
+        at, step = 0.0, 0
+        while at < line.length:
+            width = ROW_WIDTHS[int(sha256(f'{name}-{len(seeds)}'.encode()).hexdigest(), 16) % len(ROW_WIDTHS)]
+            middle = min(at + width / 2, line.length)
+            point = line.interpolate(middle)
+            ahead, behind = line.interpolate(min(middle + 1, line.length)), line.interpolate(max(middle - 1, 0))
+            seeds.append(point)
+            bearings.append(round(degrees(atan2(ahead.x - behind.x, ahead.y - behind.y)) % 180, 1))
+            at += width
+            step += 1
+    if len(seeds) < 2:
+        return [(name, band, ridge_bearing(band))] if not band.is_empty else []
+    cells = voronoi_polygons(MultiPoint(seeds), extend_to=band.envelope.buffer(depth * 4))
+    units = []
+    for cell in cells.geoms:
+        index = next(i for i, seed in enumerate(seeds) if cell.covers(seed))
+        piece = cell.intersection(band)
+        parts = sorted((p for p in getattr(piece, 'geoms', [piece]) if p.geom_type == 'Polygon' and p.area >= MIN_AREA),
+                       key=lambda p: -p.area)
+        for order, polygon in enumerate(parts):
+            units.append((index, order, polygon, bearings[index]))
+    return [(f'{name}-u{index + 1}' + (f'-{order + 1}' if order else ''), polygon, bearing)
+            for index, order, polygon, bearing in sorted(units, key=lambda unit: unit[:2])]
+
+
+def unit_storeys(name, storeys):
+    """A unit's storeys: the group's, one more or one fewer by the hash of the unit's name, from 1 to 8."""
+    return max(1, min(8, storeys + int(sha256(name.encode()).hexdigest(), 16) % 3 - 1))
+
+
+def block_groups(building, evidence, masks, inputs, record, rows, tree, cleared, walls):
+    """Draw each edition's block groups as merged massing on the ground that the edition's island walls, dated water and
+    detailed sites leave, each part one wall with the group's storeys, façade type and a ridge along its long axis."""
+    # A wall unchanged between consecutive editions is drawn once across them, as the city's walls are.
+    walls_by_form = {}
+    for area in AREAS:
+        record[area]['blockWalls'] = {}
+        for era, entry in inputs[area]['editions'].items():
+            edition = SLOT[era]
+            taken = union_all([masks[edition], cleared[area], *walls.get((area, edition), [])])
+            for group in entry.get('blockGroups', []):
+                key = block_record(evidence, group)
+                geometry = make_valid(project(shape(group['geometry'])))
+                frontage = make_valid(project(shape(group['frontage']))) if 'frontage' in group else None
+                rest = geometry.difference(taken) if taken.intersects(geometry) else geometry
+                parts = sorted((part for part in getattr(rest, 'geoms', [rest]) if part.geom_type == 'Polygon' and part.area >= MIN_AREA),
+                               key=lambda part: -part.area)
+                for index, part in enumerate(parts):
+                    identifier = f'island-block-{area}-{group["id"]}' + (f'-{index + 1}' if index else '')
+                    if group.get('whole'):
+                        units, grades = [(identifier, part, ridge_bearing(part))], group['grades']
+                    else:
+                        units, grades = row_units(part, frontage, group.get('depth', ROW_DEPTH), identifier), unit_grades(group)
+                    for name, unit, bearing in units:
+                        drawn = unit.simplify(0.4)
+                        if drawn.is_empty or drawn.area < MIN_AREA:
+                            continue
+                        if area_owner(drawn, rows, tree) != area:
+                            record[area]['detachedFragments'] += 1
+                            continue
+                        storeys = group['storeys'] if group.get('whole') else unit_storeys(name, group['storeys'])
+                        form = (area, name, drawn.wkt, round(storeys * STOREY, 2), key, group['type'], bearing,
+                                tuple(grades[attribute] for attribute in ATTRIBUTES))
+                        walls_by_form.setdefault(form, (drawn, []))[1].append(edition)
+                        record[area]['blockWalls'][era] = record[area]['blockWalls'].get(era, 0) + 1
+    for (area, name, _, height, key, facade, bearing, grades), (drawn, editions) in walls_by_form.items():
+        editions = sorted(editions)
+        runs = [[editions[0]]]
+        for edition in editions[1:]:
+            runs[-1].append(edition) if edition == runs[-1][-1] + 1 else runs.append([edition])
+        for run in runs:
+            building(run[0], run[-1], drawn, height, sum(map(ord, name)) % 6, name, drawn.representative_point(),
+                     evidence_id=key, facade_type=facade, island_area=area, height_source=BLOCK_SOURCE,
+                     height_method='island-block-group', ridge_deg=bearing,
+                     **{f'{attribute}_grade': grade for attribute, grade in zip(ATTRIBUTES, grades)})
+
+
 def stock(building, evidence, masks, inputs, record):
     """Draw the island stock in Today and in each edition whose dated input places it. Returns the bake record."""
     with gzip.open(STOCK, 'rt') as source:
         features = json.load(source)['features']
     rows = [(area, polygon) for area, items in area_polygons().items() for polygon in items]
     tree = STRtree([polygon for _, polygon in rows])
+    cleared = clearances(inputs)
     for area in AREAS:
         record[area].update(todayWalls=0, datedWalls={}, detachedFragments=0)
+    # The walls each area draws in each edition, which its block groups give way to.
+    walls = {}
     for item in features:
         props = item['properties']
         area = props['area']
@@ -344,6 +612,8 @@ def stock(building, evidence, masks, inputs, record):
         anchor = footprint.representative_point()
         for edition in standing_slots(entries, props['id'], anchor):
             part = footprint.difference(masks[edition]) if masks[edition].intersects(footprint) else footprint
+            # A detailed site's model draws its own building, so the island walls end where its plan begins.
+            part = part.difference(cleared[area]) if cleared[area].intersects(part) else part
             if part.area < MIN_AREA:
                 continue
             era = ERA[edition]
@@ -373,4 +643,6 @@ def stock(building, evidence, masks, inputs, record):
                 building(edition, edition, drawn, height, sum(map(ord, props['id'])) % 6,
                          props['id'], anchor, evidence_id=key, facade_type=props['facade'], island_area=area,
                          **changes, **{f'{attribute}_grade': grades[attribute] for attribute in ATTRIBUTES})
+                walls.setdefault((area, edition), []).append(drawn)
+    block_groups(building, evidence, masks, inputs, record, rows, tree, cleared, walls)
     return record

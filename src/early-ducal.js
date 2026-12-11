@@ -87,10 +87,9 @@ function contariniRoof(raised, overview) {
   return g.finish(raised ? 'Lead-covered outer domes' : 'Low masonry domes')
 }
 
-function horse(g, y) {
-  const x = -23.6
-  const plinth = 11.35
-  g.box(x, y, 9.96, 2.4, 1.5, plinth - 9.96, 'trim')
+/** One gilded horse on its plinth, facing west. The city model from 1500 reuses it on its own terrace. */
+export function horse(g, y, x = -23.6, plinth = 11.35, base = 9.96) {
+  g.box(x, y, base, 2.4, 1.5, plinth - base, 'trim')
   const volume = (dx, dz, width, depth, height) => {
     const body = new SphereGeometry(1, 10, 7)
     g.add(body.scale(width, depth, height).translate(x + dx, y, plinth + dz), 'gilt')
