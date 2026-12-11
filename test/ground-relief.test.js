@@ -338,14 +338,15 @@ test('over the water a timber bridge stands on pairs of posts, and a stone one o
   assert.equal(centres.size, 4, [...centres].join(' '))
   assert.ok(feet.every(([x]) => Math.abs(x - 4.5) < 0.2 || Math.abs(x - 7.5) < 0.2), 'evenly along the canal')
   assert.ok(feet.every(([, y]) => y > 0.1 && y < 2.9), 'set in from the sides')
-  // Each post stops under the planking.
+  // Each post rises to meet the planking and stays under it.
   const rise = timberRise('ramped', 12)
+  const tops = []
   for (let i = 0; i < positions.length; i += 3) {
     const [x, y, z] = positions.slice(i, i + 3)
-    if (feet.some(([fx, fy]) => Math.hypot(fx - x, fy - y) < 1e-9)) {
-      assert.ok(z <= rise * Math.sin(Math.PI * x / 12) - 0.3 + 1e-6 || z === -quayDepth)
-    }
+    if (z !== -quayDepth && feet.some(([fx, fy]) => Math.hypot(fx - x, fy - y) < 1e-9)) tops.push(rise * Math.sin(Math.PI * x / 12) - z)
   }
+  // A post's top is level, so it meets the planking at its lowest corner and lies a little under it uphill.
+  assert.ok(tops.length && tops.every(gap => gap >= -1e-6 && gap < 0.05) && Math.min(...tops) < 1e-6, `gaps under the planking ${tops}`)
   assert.equal(footings('ramped', []).feet.length, 0, 'no posts without a shore')
   // A 7 m reach takes three bents, so none stand more than 3 m apart.
   const xs = footings('ramped', [[[2, -5], [2, 8]], [[9, 8], [9, -5]]]).feet.map(([x]) => x).sort((a, b) => a - b)
@@ -372,6 +373,21 @@ test('a parapet stands a metre above the deck at any heading', () => {
     const top = Math.max(...positions.filter((_, i) => i % 3 === 2))
     assert.ok(top <= bridgeRise(12) + 1 + 1e-6, `heading ${k}: ${top}`)
   }
+})
+
+test('every rail post keeps its width wherever the deck is cut', () => {
+  // The shores put a cut over the water 1 mm before the post 3 m along the deck.
+  const positions = []
+  bridgeDeck([[[0, 0], [12, 0], [12, 3], [0, 3]]], positions, [], 'ramped',
+    { parapets: 'rails', shores: [[[2.999, -5], [2.999, 8]], [[10.999, 8], [10.999, -5]]] })
+  const widths = []
+  for (let i = 0; i < positions.length; i += 18) {
+    const [ax, ay, a0, bx, by] = positions.slice(i, i + 5)
+    // A rail post stands about a metre tall on the deck: the rail is 8 cm deep, the fascia 30 cm, and the posts under
+    // the deck stand in the water.
+    if (a0 >= 0 && positions[i + 17] - a0 > 0.5 && positions[i + 2] === positions[i + 5]) widths.push(Math.hypot(bx - ax, by - ay))
+  }
+  assert.ok(widths.length && widths.every(width => Math.abs(width - 0.12) < 1e-6), `post widths ${widths}`)
 })
 
 test('a deck takes the shape of an irregular outline, closed or open', () => {
@@ -598,6 +614,25 @@ test('Today springs each arch from the shores in view, and the arch casts no sha
   const [timberDeck] = early.children.filter(child => child instanceof Mesh)
   assert.ok(Math.max(...heights(timberDeck)) <= timberRise('flat', 12) + 1e-6)
   disposeEarly()
+})
+
+test('a timber bridge whose deck ends at the far shore still stands on posts', async () => {
+  const at = ([x, y]) => [12.335 + x / 78117, 45.435 + y / 111132]
+  const tile = { z: 14, x: 1, y: 1 }
+  const map = new FakeMap({ zoom: 16, layers: { 'city-1500-bridges': {}, 'city-water-depth': {} }, features: [
+    { source: 'venice', id: 6, tile, properties: { class: 'bridge' },
+      geometry: { type: 'Polygon', coordinates: [[[0, 0], [12, 0], [12, 3], [0, 3], [0, 0]].map(at)] } },
+    // The far shore lies 4 mm past the end of the deck.
+    ...[[[3, -5], [3, 8]], [[12.004, 8], [12.004, -5]]]
+      .map(line => ({ source: 'shore', tile, properties: {}, geometry: { type: 'LineString', coordinates: line.map(at) } })),
+  ] })
+  const scene = new Scene()
+  const dispose = attachBridgeDecks(/** @type {any} */ (map), scene, origin, scale, [],
+    new Map([[6, { material: 'timber', profile: 'flat', parapets: 'none' }]]))
+  await settle()
+  const [deck] = scene.children.filter(child => child instanceof Mesh)
+  assert.ok(Math.min(...[...deck.geometry.getAttribute('position').array].filter((_, i) => i % 3 === 2)) < -1, 'posts down to the water')
+  dispose()
 })
 
 test('a bridge across the edge of the city model is cut at the edge', async () => {

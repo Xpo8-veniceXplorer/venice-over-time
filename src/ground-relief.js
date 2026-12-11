@@ -447,7 +447,7 @@ export function bridgeDeck(parts, positions, colours, timber, { paths = [], shor
   }
   return length
 
-  /** A pair of posts from the water to the planking, across the deck at s metres along it. */
+  /** A pair of posts from the water up to the planking, across the deck at s metres along it. */
   function posts(s) {
     const across = (/** @type {number[]} */ [x, y]) => (y - cy) * axis[0] - (x - cx) * axis[1]
     const cut = rings.flatMap(ring => clipPolygon(clipPolygon(ring, point => along(point) - s + 0.01), point => s + 0.01 - along(point)))
@@ -458,7 +458,7 @@ export function bridgeDeck(parts, positions, colours, timber, { paths = [], shor
     const half = postSide / 2
     for (const v of sides) {
       const corners = [at(s - half, v - half), at(s + half, v - half), at(s + half, v + half), at(s - half, v + half)]
-      const top = Math.min(...corners.map(surface)) - timberFascia
+      const top = Math.min(...corners.map(surface))
       corners.forEach((corner, i) => wall(corner, corners[(i + 1) % 4], -quayDepth, top, -quayDepth, top, timberFasciaColour))
     }
   }
@@ -540,14 +540,15 @@ export function bridgeDeck(parts, positions, colours, timber, { paths = [], shor
     if (parapets === 'rails') {
       wall(a, b, ta - railDepth, ta, tb - railDepth, tb, colour)
       // A post at every multiple of the spacing along the axis, so the parts of the deck share them.
+      // Each post stands whole on the edge that holds its centre, and none stands past an end of the deck.
       const [sa, sb] = [along(a), along(b)]
       const point = (/** @type {number} */ t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t]
-      for (let m = Math.ceil(Math.min(sa, sb) / postSpacing); m * postSpacing < Math.max(sa, sb); m++) {
+      const [first, last] = [Math.max(Math.min(sa, sb), start + postWidth), Math.min(Math.max(sa, sb), start + length - postWidth)]
+      for (let m = Math.ceil(first / postSpacing); m * postSpacing < last; m++) {
         const t = (m * postSpacing - sa) / (sb - sa)
         const [base, top] = [za + (zb - za) * t, ta + (tb - ta) * t]
-        // Each post keeps within its edge, so none stands past the end of the deck.
         const half = postWidth / 2 / span
-        wall(point(Math.max(0, t - half)), point(Math.min(1, t + half)), base, top, base, top, colour)
+        wall(point(t - half), point(t + half), base, top, base, top, colour)
       }
       return
     }
@@ -654,8 +655,10 @@ export function attachBridgeDecks(map, scene, origin, scale, landmarks, forms) {
         if (anchors.some(([x, y]) => x > Math.min(...xs) - near && x < Math.max(...xs) + near &&
           y > Math.min(...ys) - near && y < Math.max(...ys) + near)) continue
         const [minX, minY, maxX, maxY] = [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)]
+        // With half a metre to spare, for a shore just past an end of the deck.
         const nearby = (/** @type {{local: number[][], bounds: number[]}[]} */ found) => found
-          .filter(({ bounds: [w, s, e, n] }) => w <= maxX && e >= minX && s <= maxY && n >= minY).map(({ local }) => local)
+          .filter(({ bounds: [w, s, e, n] }) => w <= maxX + 0.5 && e >= minX - 0.5 && s <= maxY + 0.5 && n >= minY - 0.5)
+          .map(({ local }) => local)
         // Today's bridges have stone parapets. A 1500 bridge has the parapets the woodcut shows, or none where they are unclear.
         bridgeDeck(local, positions, colours, form && form.material !== 'stone' ? form.profile : undefined,
           { paths: nearby(paths), shores: nearby(shores), parapets: form ? form.parapets : 'walls' })
