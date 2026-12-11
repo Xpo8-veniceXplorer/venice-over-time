@@ -110,3 +110,17 @@ test('a closed yard holds only the vessels placed one by one', () => {
   assert.deepEqual(inside.map(({ id }) => id), ['1500-yard-galley'])
   assert.ok(boats.some(boat => boat.rule === 'moored' && boat.x > 200), 'moored boats stay on the basin outside the yard')
 })
+
+test('a hull clears land that lies between the points of its outline', () => {
+  // A post of land 0.6 m across under the galley's side, midway between the old probes at every 10 m.
+  const post = (x, y) => x >= 404.7 && x <= 405.3 && y >= 2.2 && y <= 2.8
+  const posted = { ...context, water: (x, y) => context.water(x, y) && !post(x, y) }
+  const galley = placeBoats({ ...record, moored: undefined, underWay: undefined }, posted).boats.find(({ id }) => id === '1500-galley')
+  const along = [Math.sin(galley.bearing * Math.PI / 180), Math.cos(galley.bearing * Math.PI / 180)]
+  for (let s = -galley.length / 2; s <= galley.length / 2; s += 0.25) {
+    for (let t = -galley.beam / 2; t <= galley.beam / 2; t += 0.25) {
+      const [x, y] = [galley.x + along[0] * s + along[1] * t, galley.y + along[1] * s - along[0] * t]
+      assert.ok(posted.water(x, y), `the galley covers land at ${x.toFixed(2)}, ${y.toFixed(2)}`)
+    }
+  }
+})

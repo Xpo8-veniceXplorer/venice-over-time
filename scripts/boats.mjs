@@ -23,6 +23,8 @@ export const cityEditions = ['1500', 'c1729', '1846', 'c1863', 'c1886', '1913', 
 // The block-group editions float their boats on the early lagoon's working water and the canals of their city.
 export const earlyEditions = ['c1200', 'c1346']
 export const boatEditions = [...earlyEditions, ...cityEditions]
+// The modern piers and landing stages stand only in the editions that draw them; before 1997 they are not carried back.
+const pierEditions = ['1997', 'today']
 // Until 1913 the Arsenale is a closed state, then naval, yard: its basins hold only the vessels placed one by one,
 // never the moored boats or the boats under way.
 export const closedYardEditions = ['c1200', 'c1346', '1500', 'c1729', '1846', 'c1863', 'c1886', '1913']
@@ -62,14 +64,17 @@ export function unitHash(key) {
   return (hash >>> 0) / 2 ** 32
 }
 
-/** The corners and side midpoints of a boat's footprint, with its centre. */
+/** Points over a boat's whole footprint, its outline included, no more than half a metre apart. */
 export function footprint([x, y], bearing, length, beam) {
   const along = [Math.sin(bearing * radians), Math.cos(bearing * radians)]
   const across = [along[1], -along[0]]
-  const points = [[x, y]]
-  for (const s of [-0.5, -0.25, 0, 0.25, 0.5]) {
-    for (const t of [-0.5, 0.5]) {
-      points.push([x + along[0] * s * length + across[0] * t * beam, y + along[1] * s * length + across[1] * t * beam])
+  const sides = Math.ceil(length / 0.5)
+  const ends = Math.ceil(beam / 0.5)
+  const points = []
+  for (let i = 0; i <= sides; i++) {
+    for (let j = 0; j <= ends; j++) {
+      const [s, t] = [(i / sides - 0.5) * length, (j / ends - 0.5) * beam]
+      points.push([x + along[0] * s + across[0] * t, y + along[1] * s + across[1] * t])
     }
   }
   return points
@@ -147,12 +152,15 @@ function pick(mix, unit) {
  * @returns {{boats: {id: string, type: string, x: number, y: number, bearing: number, rule: string, water: string,
  *   area: string, nudgedM: number, length: number, beam: number}[], stats: Record<string, Record<string, number>>}}
  */
-export function placeBoats(record, { water, blocked, areaAt, nearestArea, shores, exact = () => true, deep = water, yard = () => false }) {
+export function placeBoats(record, { water, blocked, areaAt, nearestArea, shores, exact = water, deep = water, yard = () => false }) {
   const fleet = new Fleet()
   const size = type => record.types[type].form
-  const fits = boat => footprint([boat.x, boat.y], boat.bearing, boat.length, boat.beam)
-    .every(([x, y]) => water(x, y) && !blocked(x, y)) && fleet.clear(boat) &&
-    footprint([boat.x, boat.y], boat.bearing, boat.length, boat.beam).every(([x, y]) => exact(x, y))
+  // The raster finds the banks and their widths; whether a hull lies on water is read from the water polygons
+  // themselves, as the 1 m cells along a bank can fall either side of it.
+  const fits = boat => {
+    const points = footprint([boat.x, boat.y], boat.bearing, boat.length, boat.beam)
+    return points.every(([x, y]) => !blocked(x, y)) && fleet.clear(boat) && points.every(([x, y]) => exact(x, y))
+  }
   // A boat is checked where it ships: at its rounded coordinate and whole-degree heading.
   const make = (id, type, x, y, bearing, rule, area, nudgedM = 0, water = '') => {
     const [shippedX, shippedY] = toLocal(toLngLat([x, y]).map(value => +value.toFixed(7)))
@@ -364,10 +372,22 @@ export function exactWater(id) {
     const ys = rings[0].map(([, y]) => y)
     return { rings, water, box: [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)] }
   }))
+  // Each 50 m cell lists the ground polygons whose box meets it, last painted first.
+  const cells = new Map()
+  const cell = (/** @type {number} */ x, /** @type {number} */ y) => Math.floor(x / 50) + ',' + Math.floor(y / 50)
+  for (let k = ground.length - 1; k >= 0; k--) {
+    const [x0, y0, x1, y1] = ground[k].box
+    for (let i = Math.floor(x0 / 50); i <= Math.floor(x1 / 50); i++) {
+      for (let j = Math.floor(y0 / 50); j <= Math.floor(y1 / 50); j++) {
+        const key = i + ',' + j
+        if (!cells.has(key)) cells.set(key, [])
+        cells.get(key).push(ground[k])
+      }
+    }
+  }
   const tiles = new Map()
   return (/** @type {number} */ x, /** @type {number} */ y) => {
-    for (let k = ground.length - 1; k >= 0; k--) {
-      const { rings, water, box } = ground[k]
+    for (const { rings, water, box } of cells.get(cell(x, y)) ?? []) {
       if (x >= box[0] && x <= box[2] && y >= box[1] && y <= box[3] && inside([x, y], rings)) return water
     }
     const [u, v] = tileOf(toLngLat([x, y]))
@@ -495,11 +515,12 @@ export function editionContext(id) {
   for (let tx = Math.floor(u0); tx <= Math.floor(u1); tx++) {
     for (let ty = Math.floor(v0); ty <= Math.floor(v1); ty++) {
       for (const rings of waterFeatures(id, tx, ty)) water.fill(rings, 1)
-      // Bridges and piers from the pinned modern map: no boat lies under a bridge or against a pier.
+      // Bridges from the pinned modern map, and the piers in the editions that draw them: no boat lies under a bridge
+      // or against a pier.
       const transport = readTile(join(root, 'public/modern', `${zoom}/${tx}/${ty}.pbf`))?.layers.transportation
       for (let i = 0; i < (transport?.length ?? 0); i++) {
         const feature = transport.feature(i)
-        if (feature.properties.brunnel !== 'bridge' && feature.properties.class !== 'pier') continue
+        if (feature.properties.brunnel !== 'bridge' && !(feature.properties.class === 'pier' && pierEditions.includes(id))) continue
         for (const ring of feature.loadGeometry()) {
           const line = ring.map(({ x, y }) => toLocal(fromTile(x, y, tx, ty)))
           for (let k = 1; k < line.length; k++) mark(blocked, line[k - 1], line[k], 4)

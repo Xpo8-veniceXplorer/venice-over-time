@@ -17,10 +17,14 @@ export const boatEditionIds = Object.keys(urls)
 /** @type {Map<string, Promise<any>>} */
 const records = new Map()
 
-/** The edition's boat record, fetched once. @param {string} eraId */
+/** The edition's boat record, fetched once; a failed fetch is tried again next time. @param {string} eraId */
 export function loadBoatRecord(eraId) {
   if (!records.has(eraId)) {
-    records.set(eraId, fetch(urls[eraId]).then(response => response.ok ? response.json() : Promise.reject(new Error(response.statusText))))
+    records.set(eraId, fetch(urls[eraId]).then(response => response.ok ? response.json() : Promise.reject(new Error(response.statusText)))
+      .catch(error => {
+        records.delete(eraId)
+        throw error
+      }))
   }
   return records.get(eraId)
 }

@@ -41,7 +41,7 @@ Every boat lies wholly on the edition's water. It keeps 4 m from a bridge or pie
 
 [`src/boat-forms.js`](../../../src/boat-forms.js) builds a low mesh for each type from its form. The sails are furled on their yards, because every boat is moored or at anchor. [`src/boats.js`](../../../src/boats.js) draws one instanced mesh for each type.
 
-- **Level.** The boats float at the foot of the quay walls, 2 m below the street. In c. 1200 and c. 1346 they float on the flat working water.
+- **Level.** The boats float at the foot of the quay walls, 2 m below the street. In c. 1200 and c. 1346 they float on the flat working water they were placed on, so the low and high water scenarios leave them out.
 - **Distance.** Vessels 20 m long or more show from any distance. Smaller boats show from zoom 15.5, within 700 m of the map's centre.
 - **Inspection.** In the inspection modes each boat takes the colour of its grade for the inspected attribute.
 - **Reader.** Selecting a boat opens its record: type, description, size, rule, any move, its six graded attributes with their reasons, and its sources.

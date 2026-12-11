@@ -229,8 +229,10 @@ export function createPeriodSceneLayer({ eraId, grade, reading, arcades = '', wa
     })(map, scene, origin, scale) : undefined
     const removeShadows = grade ? undefined : attachGroundShadows(map, scene, origin, scale, earlyShadowCasters,
       extrusionGround, relief ? lngLat => reliefHeight(eraId, water, lngLat, sites) : undefined)
-    // The boats of c. 1200 and c. 1346 float on the flat working water; c. 700 and c. 840 draw theirs with the roofs.
-    const removeBoats = hasBoats(eraId) && !relief ? attachBoats(map, scene, eraId, origin, scale, { grade, waterZ: 0 }) : undefined
+    // The boats of c. 1200 and c. 1346 float on the flat working water they were placed on, so the low and high water
+    // scenarios leave them out; c. 700 and c. 840 draw theirs with the roofs.
+    const removeBoats = hasBoats(eraId) && !relief && water === 'working'
+      ? attachBoats(map, scene, eraId, origin, scale, { grade, waterZ: 0 }) : undefined
     // The medieval city's trodden ground at its true size (src/period-ground.js).
     const removeGround = grade ? undefined : attachPeriodGround(map, eraId, origin, scale)
     return () => {
