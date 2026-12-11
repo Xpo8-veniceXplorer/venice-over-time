@@ -9,5 +9,38 @@
       "en": "Lists ortofoto_agea_2024 and its full and overview layers. A Venice GetMap request returned imagery on 11 December 2026. The layer group gives no flight date or reuse terms.",
       "it": "Elenca ortofoto_agea_2024 con gli strati integrale e di sintesi. Una richiesta GetMap su Venezia ha restituito un’immagine l’11 dicembre 2026. Il gruppo non riporta date di volo o condizioni di riuso."
     }
+  },
+  {
+    "url": "https://data.europa.eu/api/hub/search/datasets/agea-oi-ortoimmagini-m006",
+    "title": "Ortofoto AgEA volo 2024, RNDT record agea:OI:ORTOIMMAGINI:d006",
+    "holder": "AGEA / Repertorio nazionale dei dati territoriali",
+    "type": "dataset",
+    "rights": "unverified",
+    "note": {
+      "en": "The provenance names Veneto among the six regions covered by 20 cm imagery acquired in 2024. The distribution points to the AGEA image service.",
+      "it": "La provenienza include il Veneto tra le sei regioni coperte da immagini a 20 cm acquisite nel 2024. La distribuzione rimanda al servizio immagini AGEA."
+    }
+  },
+  {
+    "url": "https://geoportale.agea.gov.it/image/rest/services/AgEA/Ortofoto_AgEA_2024/ImageServer/7319?f=pjson",
+    "title": "Ortofoto AgEA 2024, Veneto tile 128134, object 7319",
+    "holder": "AGEA",
+    "type": "dataset",
+    "rights": "unverified",
+    "note": {
+      "en": "Primary mosaic item returned by the point query at 12.33775 E, 45.43450 N. The item identifies the tile and the 0.20 m pixel size.",
+      "it": "Elemento primario del mosaico restituito dalla query a 12,33775 E, 45,43450 N. La scheda identifica la tessera e la dimensione del pixel di 0,20 m."
+    }
+  },
+  {
+    "url": "https://geoportale.agea.gov.it/image/rest/services/AgEA/Ortofoto_AgEA_2024/ImageServer/7319/info/metadata",
+    "title": "Metadata for AGEA mosaic item 7319",
+    "holder": "AGEA",
+    "type": "dataset",
+    "rights": "unverified",
+    "note": {
+      "en": "The XML gives metadata creation and synchronization timestamps. The inspected fields supply neither an exposure date nor item-specific reuse terms.",
+      "it": "Il documento XML riporta i tempi di creazione e sincronizzazione dei metadati. Nei campi consultati non figurano la data di ripresa né condizioni di riuso specifiche per la tessera."
+    }
   }
 ]

@@ -611,8 +611,8 @@
     ],
     "status": "source",
     "text": {
-      "en": "The Veneto WMS now lists ortofoto_agea_2024 with its full and overview layers. A GetMap at 12.333–12.341 E, 45.435–45.441 N returned a 1,024 × 768 JPEG. GetFeatureInfo there returned RGB and alpha on the overview, with no capture date or licence. The tested roof window confirms access and leaves the palette sample and flight-level rights open.",
-      "it": "Il WMS del Veneto elenca ora ortofoto_agea_2024 con gli strati integrale e di sintesi. Un GetMap a 12,333–12,341 E, 45,435–45,441 N ha restituito un JPEG di 1.024 × 768. GetFeatureInfo nello stesso punto ha dato RGB e alfa sullo strato di sintesi, senza data di ripresa o licenza. La finestra verifica l’accesso; restano il campionamento dei tetti e i diritti delle riprese."
+      "en": "The Veneto WMS now lists ortofoto_agea_2024 with its full and overview layers. A GetMap at 12.333–12.341 E, 45.435–45.441 N returned a 1,024 × 768 JPEG. GetFeatureInfo there returned RGB and alpha on the overview, with no capture date or licence. AGEA’s national 2024 mosaic returns 20 cm tile 128134 for a point in central Venice. The exposure dates, relation to the regional mosaic, palette sample and terms for publishing derived colours remain open.",
+      "it": "Il WMS del Veneto elenca ora ortofoto_agea_2024 con gli strati integrale e di sintesi. Un GetMap a 12,333–12,341 E, 45,435–45,441 N ha restituito un JPEG di 1.024 × 768. GetFeatureInfo nello stesso punto ha dato RGB e alfa sullo strato di sintesi, senza data di ripresa o licenza. Il mosaico nazionale AGEA del 2024 restituisce la tessera 128134 a 20 cm in un punto di Venezia. Restano aperti le date di ripresa, la corrispondenza con il mosaico regionale, il campionamento delle coperture e le condizioni per pubblicare i colori derivati."
     },
     "settle": {
       "en": "Find the regional AGEA 2024 flight index and data-specific terms, then sample the full-resolution layer against the Today roof masks using period-palettes.py. File its date range, output and provenance in the bake wave.",
