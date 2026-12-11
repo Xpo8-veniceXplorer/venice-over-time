@@ -14,15 +14,16 @@
     ],
     "status": "source",
     "text": {
-      "en": "The western Cannaregio traces use the atlas-wide registration of each plan, with no local fit. Local stable ground points and held-out errors are still needed to reconcile the 1846 church–peninsula seam at Santa Lucia, check the two c. 1729 San Leonardo bank widths and retrace the railway shorelines before they serve as land–water masks.",
-      "it": "I tracciati della Cannaregio occidentale usano la registrazione generale di ciascuna pianta, senza un adattamento locale. Servono ancora punti stabili a terra ed errori indipendenti locali per conciliare la giunzione del 1846 tra chiesa e penisola a Santa Lucia, verificare le larghezze delle due rive di San Leonardo nel 1729 circa e ritracciare le rive ferroviarie prima di usarle come maschere di terra e acqua."
+      "en": "The revised 1846 BPL plan shows the Santa Lucia canal bank and the route of San Leonardo. The 1911 Tardivo scan, x 650–1650 and y 1180–1830 at its native 7,416-pixel width, has a hard vertical assembly join through the railway approach and a lost patch to its east. A fit across that join would confound the true shore with plate position. The local 1846 church fit and both San Leonardo bank residuals remain open.",
+      "it": "La pianta BPL corretta al 1846 mostra riva di Santa Lucia e tracciato di San Leonardo. Il fotopiano Tardivo contiene una giunta verticale e una lacuna sulla testata ferroviaria, nel ritaglio x 650–1650, y 1180–1830. Restano adattamento locale e scarti delle rive."
     },
     "settle": {
-      "en": "A local fit with held-out errors at the two sites and a second tracing pass of the railway shorelines.",
-      "it": "Un adattamento locale con errori indipendenti nei due siti e un secondo tracciamento delle rive ferroviarie."
+      "en": "Fit the independent 1846 and Ughi image patches on stable bridge or canal corners with separate held-out points, and read railway margins separately on either side of the 1911 join.",
+      "it": "Adattare separatamente i ritagli 1846 e Ughi con spigoli stabili e punti di verifica indipendenti, poi rileggere i bordi ferroviari ai due lati della giunta del 1911."
     },
     "notes": [
-      "research/notes/districts/cannaregio.md"
+      "research/notes/districts/cannaregio.md",
+      "research/notes/registers/gaps-east-western-cannaregio.md"
     ]
   },
   {
@@ -35,16 +36,17 @@
     ],
     "status": "source",
     "text": {
-      "en": "No complete, independently dated footprint or measured elevation of the Santa Lucia church is known, and the inland extent of the 1808 parcel used for 1846 is unverified. Which railway facilities stood beside the church when the lagoon crossing opened in 1846 is also unresolved.",
-      "it": "Non si conosce un impianto completo e datato in modo indipendente né un prospetto misurato della chiesa di Santa Lucia, e l’estensione verso l’interno della particella del 1808 usata per il 1846 non è verificata. Resta irrisolto anche quali impianti ferroviari stessero accanto alla chiesa all’apertura del ponte sulla laguna nel 1846."
+      "en": "Muttoni’s volume 4, p. 22, plates XXII–XXIII, gives the half-elevation and section and a full plan with a numerical bar. His text describes the built church’s then unfinished exterior. Bonaldi’s dated canal photograph shows the church before removal. Filipponi’s Combatti account, pp. 36–37, dates publication of the revised plan to 1856 and identifies a railway terminal complex. This plan cannot assign each facility to opening day in 1846.",
+      "it": "Muttoni, vol. 4, p. 22, tavv. XXII–XXIII, dà prospetto, sezione e pianta con scala numerica, descrivendo l’esterno allora incompiuto. Bonaldi mostra la chiesa prima dell’abbattimento. Filipponi, pp. 36–37, riconosce il complesso ferroviario nella pianta pubblicata nel 1856, che non data i manufatti al giorno d’apertura del 1846."
     },
     "settle": {
-      "en": "A dated plan or measured drawing of the church, and a dated plan of the terminal at its opening.",
-      "it": "Una pianta datata o un rilievo misurato della chiesa, e una pianta datata del terminale alla sua apertura."
+      "en": "Reconcile Muttoni’s scale and inland walls with parcel LG and find the opening-stage terminal works plan, dated to the first service across the lagoon.",
+      "it": "Raccordare scala e muri interni di Muttoni alla particella LG e reperire il piano delle opere per l’apertura del servizio lagunare."
     },
     "notes": [
       "research/notes/districts/cannaregio.md",
-      "research/notes/city/city-sources.md"
+      "research/notes/city/city-sources.md",
+      "research/notes/registers/gaps-east-western-cannaregio.md"
     ]
   },
   {
@@ -59,17 +61,18 @@
     ],
     "status": "source",
     "text": {
-      "en": "The first Santa Lucia station of 1861 has no defensible building footprint, because the guidebook plans merge the passenger building with the train shed, and only the yard extent is traced. Dimensioned plans of the station, its platform roofs, spur and small pier are still needed, and the c. 1886 passenger frontage’s materials, colours, side walls, rear plan and roof remain open.",
-      "it": "La prima stazione di Santa Lucia del 1861 non ha un impianto difendibile, perché le piante delle guide fondono il fabbricato viaggiatori con la tettoia dei binari, e solo l’estensione dello scalo è tracciata. Servono ancora piante quotate della stazione, delle pensiline, del raccordo e del piccolo molo, e per il fronte viaggiatori del 1886 circa restano aperti materiali, colori, pareti laterali, pianta posteriore e copertura."
+      "en": "The Tardivo 1911 railway detail (native x 650–1650, y 1180–1830) distinguishes the fan of tracks from their covered ranges and shows the curved shore to the south of the bridgehead. The view fixes a later stage of the yard. It does not distinguish the exact 1861 building from the adjacent sheds at that earlier date or give the c. 1886 passenger frontage elevation.",
+      "it": "Il ritaglio ferroviario Tardivo del 1911 (x 650–1650, y 1180–1830) distingue ventaglio dei binari, corpi coperti e riva curva a sud della testata. È una fase successiva e non separa fabbricato del 1861 e tettoie né dà il prospetto del 1886 circa."
     },
     "settle": {
-      "en": "Dimensioned plans and dated elevations of the station and its later reworks.",
-      "it": "Piante quotate e prospetti datati della stazione e dei suoi rifacimenti successivi."
+      "en": "Find the 1861 passenger building and platform roof plans plus dimensioned elevations and dated rework drawings, including pier and spur.",
+      "it": "Reperire piante del fabbricato viaggiatori e delle tettoie del 1861, prospetti quotati e disegni datati dei rifacimenti, del pontile e del binario di raccordo."
     },
     "notes": [
       "research/notes/districts/cannaregio.md",
       "research/notes/city/period-city-events.md",
-      "research/notes/city/period-city.md"
+      "research/notes/city/period-city.md",
+      "research/notes/registers/gaps-east-western-cannaregio.md"
     ]
   },
   {
@@ -83,16 +86,17 @@
     ],
     "status": "source",
     "text": {
-      "en": "The start of the present station’s construction in 1936 has independent sources, but its completion in 1952 rests on Wikipedia alone.",
-      "it": "L’inizio della costruzione della stazione attuale, nel 1936, ha fonti indipendenti, ma il completamento nel 1952 si basa solo su Wikipedia."
+      "en": "The 1911 photoplan shows the earlier railway layout, and the Ferrovie.it chronology addresses the bridge’s capacity and subsequent approach changes. Neither establishes acceptance or opening of the present terminal in 1952. An institutional history or contemporary reporting on that milestone remains necessary.",
+      "it": "Il fotopiano del 1911 mostra la configurazione precedente e la cronologia Ferrovie.it riguarda capacità del ponte e modifiche degli accessi. Nessuna delle due fonti documenta collaudo o apertura della stazione attuale nel 1952."
     },
     "settle": {
-      "en": "A primary record or a second independent source for the completion.",
-      "it": "Un documento primario o una seconda fonte indipendente per il completamento."
+      "en": "Find a 1952 Ferrovie dello Stato annual report, handover record or independent dated opening notice and identify the milestone meant by completion.",
+      "it": "Reperire relazione annuale FS, verbale di consegna o notizia indipendente del 1952 e precisare quale fase sia indicata come ultimazione."
     },
     "notes": [
       "research/notes/city/event-sources-audit.md",
-      "research/notes/city/period-city-events.md"
+      "research/notes/city/period-city-events.md",
+      "research/notes/registers/gaps-east-western-cannaregio.md"
     ]
   },
   {
@@ -102,15 +106,16 @@
     ],
     "status": "source",
     "text": {
-      "en": "The woodcut’s Cannaregio frontages cannot yet be transferred to map coordinates: its composite perspective and the lack of independent ground controls leave block boundaries unresolved. The bank-scale house group above San Geremia has held-out offsets of 12–72 m.",
-      "it": "I fronti della xilografia a Cannaregio non si possono ancora trasferire in coordinate: la prospettiva composita e la mancanza di punti di controllo indipendenti a terra lasciano irrisolti i confini degli isolati. Il gruppo di case a scala di riva sopra San Geremia ha scarti di controllo di 12–72 m."
+      "en": "Cleveland’s western sheets permit pairing the canal bend and the San Geremia group. The visible church and house rooftops sit above ground and differ in relief displacement. The 1789 disegno of Punta di San Giobbe is independently dated but too late to be a 1500 control without a demonstrated persistent corner. It provides a target for testing a later shoreline only.",
+      "it": "La xilografia di Cleveland consente di accostare il gomito del canale e il gruppo di San Geremia. I tetti sono elevati e subiscono spostamenti diversi. Il disegno di San Giobbe del 1789 è datato ma non costituisce punto fisso del 1500 senza prova di continuità."
     },
     "settle": {
-      "en": "Independent 1500 ground controls in western Cannaregio.",
-      "it": "Punti di controllo a terra indipendenti per il 1500 nella Cannaregio occidentale."
+      "en": "Identify independently documented bank-level corners west of San Geremia and check a local placement on independent points, especially near the sheet join.",
+      "it": "Individuare spigoli a livello di riva a ovest di San Geremia con continuità documentata e verificare un adattamento locale su punti indipendenti, soprattutto presso la giunta."
     },
     "notes": [
-      "research/notes/districts/cannaregio.md"
+      "research/notes/districts/cannaregio.md",
+      "research/notes/registers/gaps-east-western-cannaregio.md"
     ]
   },
   {
@@ -120,15 +125,16 @@
     ],
     "status": "source",
     "text": {
-      "en": "Above San Geremia the woodcut shows short runs of pitched houses with small upper openings, but leaves the individual house fronts and the shapes of their openings unresolved. The 1500 doorway positions, storey count, trim and roof material of these houses remain open.",
-      "it": "Sopra San Geremia la xilografia mostra brevi file di case a falde con piccole aperture ai piani alti, ma lascia irrisolti i singoli fronti e la forma delle aperture. Restano aperti posizione delle porte, numero dei piani, finiture e materiale di copertura di queste case nel 1500."
+      "en": "In San Geremia’s 1514 b. 34 return 1, canvas 3 lists houses and separate upper and lower rented units. Some names and bounds are lost at the tear. The woodcut resolves runs of roofs along this reach without securely pairing them with those taxed units. The written distinctions establish possible subdivisions, not facade specifications.",
+      "it": "Nella b. 34, condizione 1 del 1514, l’immagine 3 elenca case e unità locate a diversi livelli. La lacuna interrompe nomi e confini. La xilografia mostra file di tetti senza abbinamento sicuro alle unità fiscali. Le divisioni documentarie non misurano i prospetti."
     },
     "settle": {
-      "en": "A dated depiction or record that separates the individual fronts on this reach.",
-      "it": "Una raffigurazione o un documento datato che distingua i singoli fronti di questo tratto."
+      "en": "Find an address chain or named abuttals in further San Geremia returns that can be matched to a depicted run and to the later parcels. Seek a dated elevation for openings and materials.",
+      "it": "Cercare nelle altre condizioni di San Geremia confini concatenati riferibili a una fila raffigurata e alle particelle successive, e un prospetto datato per aperture e materiali."
     },
     "notes": [
-      "research/notes/districts/cannaregio.md"
+      "research/notes/districts/cannaregio.md",
+      "research/notes/registers/gaps-east-western-cannaregio.md"
     ]
   },
   {
@@ -141,16 +147,17 @@
     ],
     "status": "source",
     "text": {
-      "en": "The woodcut shows the timber Guglie crossing on four rows of piles, but the mechanism of its central deck and the bridge’s dimensions remain uncertain, and no source supplies measured landings for it.",
-      "it": "La xilografia mostra il ponte in legno delle Guglie su quattro file di pali, ma il meccanismo dell’impalcato centrale e le dimensioni del ponte restano incerti, e nessuna fonte ne fornisce approdi misurati."
+      "en": "Tassini’s Cannaregio entry distinguishes the timber predecessor and the stone bridge of 1580. Cleveland’s first-state view opposite San Geremia shows the approach deck and piles. The profile alone cannot distinguish a removable centre from a fixed short rise, or recover length and width at landing level.",
+      "it": "La voce Cannaregio di Tassini distingue il ponte di legno dalla ricostruzione in pietra del 1580. Nel primo stato di Cleveland si vedono tavolato e pali. Il profilo non chiarisce se il rialzo centrale fosse mobile e non dà misure delle testate."
     },
     "settle": {
-      "en": "A dated description or drawing of the timber bridge before the stone arch of 1580.",
-      "it": "Una descrizione o un disegno datato del ponte in legno precedente all’arco in pietra del 1580."
+      "en": "Find a pre-1580 bridge contract, timber repair or measured drawing specifying the deck and landings.",
+      "it": "Reperire appalto, riparazione lignea o disegno quotato anteriore al 1580 che descriva tavolato e testate."
     },
     "notes": [
       "research/notes/city/city-landmarks.md",
-      "research/notes/city/landmark-source-comparisons.md"
+      "research/notes/city/landmark-source-comparisons.md",
+      "research/notes/registers/gaps-east-western-cannaregio.md"
     ]
   },
   {
@@ -163,15 +170,16 @@
     ],
     "status": "source",
     "text": {
-      "en": "The 1500 Sant’Alvise candidate locates the church from the shared part of the 1808 parcel and the modern outline. Its 1500 walls, tower base and heights are unresolved.",
-      "it": "Il candidato del 1500 per Sant’Alvise colloca la chiesa sulla parte comune tra la particella del 1808 e la sagoma moderna. Muri, base del campanile e altezze del 1500 restano irrisolti."
+      "en": "The roof mass adjoining the Campanile in Cleveland’s Sant’Alvise sector and its position by the canal identify the church group. Ughi’s separately dated symbol is a control for position but cannot establish the precise 1500 sacristy or tower outline. The 1808-to-modern overlap is still a proxy.",
+      "it": "Il volume presso il campanile nella veduta di Cleveland e la posizione rispetto al rio identificano il gruppo. Il simbolo di Ughi verifica il sito ma non definisce sagrestia o base del campanile nel 1500. L’intersezione tra catasto 1808 e moderno resta indicativa."
     },
     "settle": {
-      "en": "A dated plan or description of the church around 1500.",
-      "it": "Una pianta o una descrizione datata della chiesa intorno al 1500."
+      "en": "Find a datable visitation, early plan or measured building archaeology distinguishing original wall runs from additions.",
+      "it": "Reperire visita pastorale databile, pianta antica o rilievo stratigrafico che separi muri originari e aggiunte."
     },
     "notes": [
-      "research/notes/districts/cannaregio.md"
+      "research/notes/districts/cannaregio.md",
+      "research/notes/registers/gaps-east-western-cannaregio.md"
     ]
   },
   {
@@ -184,15 +192,16 @@
     ],
     "status": "source",
     "text": {
-      "en": "The 1500 Ca’ d’Oro is located by the overlap of the 1808 parcel and the present outline, which differ. Its exact plan in 1500 is unresolved, and Franchetti’s restoration rules out reading the present courtyard as a dated plan of the original.",
-      "it": "La Ca’ d’Oro del 1500 è collocata dalla sovrapposizione tra la particella del 1808 e la sagoma attuale, che non coincidono. L’impianto esatto nel 1500 resta irrisolto, e il restauro di Franchetti esclude di leggere il cortile attuale come una pianta datata di quello originale."
+      "en": "The façade contract printed by Cecchetti (Archivio veneto 31, pp. 201–204) gives the dimensions of the corner returns and merlons. The Franchetti biography records a reconstructed open stair and loss or removal of later additions after the purchase in 1894. The combination constrains the exterior front and warns against deriving the court’s 1500 plan solely from present fabric.",
+      "it": "Il contratto edito da Cecchetti, Archivio veneto 31, pp. 201–204, misura risvolti e merli. La biografia Franchetti registra il rifacimento della scala esterna e le alterazioni rimosse dopo l’acquisto del 1894. Il cortile attuale non fissa la pianta del 1500."
     },
     "settle": {
-      "en": "A plan or survey of the palace made before Franchetti’s restoration.",
-      "it": "Una pianta o un rilievo del palazzo anteriore al restauro di Franchetti."
+      "en": "Locate a pre-1894 measured plan in Gamba or the Franchetti papers, and compare against the original building account’s court and room dimensions.",
+      "it": "Reperire una pianta quotata anteriore al 1894 in Gamba o nelle carte Franchetti e confrontarla con le misure originarie di corte e stanze."
     },
     "notes": [
-      "research/notes/city/city-evidence.md"
+      "research/notes/city/city-evidence.md",
+      "research/notes/registers/gaps-east-western-cannaregio.md"
     ]
   },
   {
@@ -205,15 +214,16 @@
     ],
     "status": "source",
     "text": {
-      "en": "On Ughi’s plan a dark, continuous edge along the Calle del Ghetto Novo is read as a frontage group. The individual buildings within it need stronger evidence, and the group should be compared with historical parish records before it is used as volumetric geometry.",
-      "it": "Sulla pianta di Ughi un bordo scuro e continuo lungo la Calle del Ghetto Novo è letto come gruppo di fronti. I singoli edifici al suo interno richiedono prove più solide, e il gruppo va confrontato con i registri parrocchiali storici prima di usarlo come volume."
+      "en": "The ASVe catalogue locates later floor plans drawn by Giorgio Fossati for the Scuola di San Rocco, Miscellanea mappe 500/1–9, and Saba di Piero, 704/1 and following. Their first item records provide no image. The 1740 condition index 122 is accessible but its cover is an index, while the Ughi frontage treatment represents a group.",
+      "it": "Il catalogo ASVe localizza le piante Fossati degli stabili di San Rocco (500/1–9) e di Saba di Piero (704/1 e seguenti). Le prime schede non danno immagini. Il registro 122 è l’indice del 1740, mentre Ughi rappresenta la cortina in gruppo."
     },
     "settle": {
-      "en": "Parish or property records that identify the buildings on this frontage around 1729.",
-      "it": "Registri parrocchiali o fondiari che identifichino gli edifici di questo fronte intorno al 1729."
+      "en": "Read the underlying conditions and correlate their abuttals with the Fossati suites and Ughi before dividing the frontage into houses.",
+      "it": "Leggere le condizioni e collegarne le adiacenze alle serie Fossati e a Ughi prima di dividere la cortina in singole case."
     },
     "notes": [
-      "research/notes/districts/cannaregio.md"
+      "research/notes/districts/cannaregio.md",
+      "research/notes/registers/gaps-east-western-cannaregio.md"
     ]
   },
   {
@@ -227,15 +237,16 @@
     ],
     "status": "source",
     "text": {
-      "en": "The 1633 date of the Ghetto Novissimo rests on Wikipedia and ghettovenezia.com, and their independence is not shown.",
-      "it": "La data del 1633 del Ghetto Novissimo si basa su Wikipedia e su ghettovenezia.com, di cui non è dimostrata l’indipendenza."
+      "en": "The public bibliographic record OL1771801M confirms the 1991 study La città degli ebrei without offering a full text. Concina’s separate urban-history chapter points to the book in note 27 after discussing the copper works and early housing, but the cited passage supplies no 1633 decree.",
+      "it": "La scheda bibliografica OL1771801M conferma il volume La città degli ebrei del 1991 senza testo integrale. La nota 27 del capitolo di Concina rinvia al volume dopo la trattazione di fonderia e prime case, senza riportare il decreto del 1633."
     },
     "settle": {
-      "en": "A primary record or a second independent source for the date.",
-      "it": "Un documento primario o una seconda fonte indipendente per la data."
+      "en": "Check Concina, Camerino and Calabi for the 1633 act’s shelfmark and collate the act or an independent publication of its date.",
+      "it": "Verificare in Concina, Camerino e Calabi la segnatura dell’atto del 1633 e confrontare il documento o un’edizione indipendente."
     },
     "notes": [
-      "research/notes/city/event-sources-audit.md"
+      "research/notes/city/event-sources-audit.md",
+      "research/notes/registers/gaps-east-western-cannaregio.md"
     ]
   },
   {
@@ -464,15 +475,16 @@
     ],
     "status": "source",
     "text": {
-      "en": "The buildings that went up on the cleared Corpus Domini ground have no footprint: a long range and a house on the Austrian sheet, the railway wax works (c. 1863), warehouses (c. 1886) and the Direzione Compartimentale (1913).",
-      "it": "Gli edifici sorti sull’area sgomberata del Corpus Domini non hanno un impianto: un corpo lungo e una casa sul foglio austriaco, la fabbrica di cera della ferrovia (1863 circa), magazzini (1886 circa) e la Direzione Compartimentale (1913)."
+      "en": "Filippini’s 23 February 1753 sheet, SEA Disegni dagli Atti b. 57 dis. 9, labels the long convent boundary “Muro per Monastero del Corpus Domini” and measures the old and new cavana polygons at the lagoon edge. This provides an independent pre-rail control for shoreline use. It is earlier than the separate railway-era buildings to be identified.",
+      "it": "Il foglio Filippini del 23 febbraio 1753 (SEA b. 57 dis. 9) indica il muro del monastero e misura recinto e scavo delle cavane sul bordo lagunare. È un controllo pre-ferroviario e precede i fabbricati successivi da identificare."
     },
     "settle": {
-      "en": "Dated plans of the site that give each building’s outline.",
-      "it": "Piante datate del sito che diano la sagoma di ciascun edificio."
+      "en": "Find the sale or railway acquisition survey and successive dated yard plans locating the wax works, warehouses and Direzione separately.",
+      "it": "Reperire rilievo di vendita o acquisto ferroviario e piante successive che localizzino separatamente cereria, magazzini e Direzione."
     },
     "notes": [
-      "research/notes/city/period-city-events.md"
+      "research/notes/city/period-city-events.md",
+      "research/notes/registers/gaps-east-western-cannaregio.md"
     ]
   },
   {
@@ -490,46 +502,6 @@
     "settle": {
       "en": "A dated plan that separates the Patronato’s buildings.",
       "it": "Una pianta datata che distingua gli edifici del Patronato."
-    },
-    "notes": [
-      "research/notes/city/period-city-events.md"
-    ]
-  },
-  {
-    "id": "city-east-scalzi-church",
-    "areaEditions": [
-      "cannaregio/1500",
-      "cannaregio/c1729"
-    ],
-    "places": [
-      "gli-scalzi"
-    ],
-    "status": "source",
-    "text": {
-      "en": "The Scalzi church is a visible change between 1500 and c. 1729 that has no dated event, because no dated source for its construction has been read.",
-      "it": "La chiesa degli Scalzi è un cambiamento visibile tra il 1500 e il 1729 circa privo di un evento datato, perché non è stata letta alcuna fonte datata sulla sua costruzione."
-    },
-    "settle": {
-      "en": "A dated source for the church’s construction.",
-      "it": "Una fonte datata sulla costruzione della chiesa."
-    },
-    "notes": [
-      "research/notes/city/period-city-events.md"
-    ]
-  },
-  {
-    "id": "city-east-ex-saffa-housing",
-    "areaEditions": [
-      "cannaregio/1997"
-    ],
-    "status": "source",
-    "text": {
-      "en": "The ex-Saffa housing of 1981–85 is a visible change that has no dated event, because no dated source for it has been read.",
-      "it": "Le case dell’ex Saffa del 1981–85 sono un cambiamento visibile privo di un evento datato, perché non è stata letta alcuna fonte datata."
-    },
-    "settle": {
-      "en": "A dated source for the housing’s construction.",
-      "it": "Una fonte datata sulla costruzione delle case."
     },
     "notes": [
       "research/notes/city/period-city-events.md"
