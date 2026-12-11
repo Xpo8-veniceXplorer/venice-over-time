@@ -245,3 +245,21 @@ export function placeTrail(index, placeId, era, attribute) {
   const gaps = index.gaps.filter(gap => gap.places?.includes(placeId) && (!gap.areaEditions.length || gap.areaEditions.some(key => key.endsWith('/' + era))))
   return { records, files: [...files.values()].sort((a, b) => Number(b.picked) - Number(a.picked)), gaps }
 }
+
+/**
+ * How the search reads what was typed: a year that names one of the map's dates, such as "1500" or "c. 1729",
+ * becomes that date, and the remaining words, other than numbers, name any places whose name or other names hold them all.
+ */
+export function readQuery(index, query) {
+  let era = ''
+  const words = String(query ?? '').replace(/(?:^|\s)(?:c\.?\s*)?(\d{3,4})(?=\s|$)/, (match, year) => {
+    const found = index.editions.find(item => item.year === Number(year))
+    if (!found) return match
+    era = found.id
+    return ' '
+  }).replace(/\s+/g, ' ').trim()
+  // A year that names no map date stays a search word, but it never names a place.
+  const name = words.split(' ').filter(word => !/^\d+$/.test(word)).join(' ')
+  const places = name ? index.places.filter(place => matchesQuery([place.name, ...place.aliases], name)) : []
+  return { era, words, places }
+}

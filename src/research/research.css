@@ -735,3 +735,19 @@ a.node:hover { text-decoration: none; box-shadow: var(--shadow); }
   .trail { grid-template-columns: 1fr; padding: 14px; }
   .trail__column + .trail__column::before { display: none; }
 }
+
+/* ---------- Search, read as (mockups/research-v2/2-directory.html) ---------- */
+
+.read-as { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 12px; }
+.read-as__label { font-size: .74rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); margin-right: 4px; }
+.read-as__chip { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 8px; background: var(--surface-2); color: var(--ink); font-size: .88rem; }
+.read-as__chip small { color: var(--ink-3); }
+a.read-as__chip:hover { text-decoration: none; background: var(--accent-soft); }
+.read-as__chip--on { background: var(--accent); color: var(--accent-ink); font-weight: 600; }
+a.read-as__chip--on:hover { background: var(--accent-strong); }
+.read-as__chip--add { border: 1px dashed var(--line-2); background: transparent; }
+.pinned { margin: 24px 0 8px; }
+.pinned .cards { margin-top: 10px; }
+.card--place { border-left: 3px solid var(--accent); }
+.card__form { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 8px; font-size: .84rem; color: var(--ink-2); }
+.card__form .grade { width: 20px; height: 20px; font-size: .7rem; }

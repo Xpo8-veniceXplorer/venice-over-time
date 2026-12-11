@@ -9,7 +9,7 @@ import { illustration } from '../markup.js'
 import { eraBands, timelinePositions } from '../timeline.js'
 import {
   areaMapQuery, byHolder, coveringFiles, fileCovers, filterFiles, filterGaps, filterPlaces, filterSources, httpUrl, parseRoute, placeSources, routeHref,
-  placeTrail, sourceUse, submissionHref, submissionMail, tabs, yearPosition,
+  placeTrail, readQuery, sourceUse, submissionHref, submissionMail, tabs, yearPosition,
 } from './model.js'
 
 const mount = /** @type {HTMLElement} */ (document.getElementById('research'))
@@ -215,14 +215,24 @@ function browse(route) {
       <p class="legend">${['passed', 'corrections', 'pending'].map(status => `<span><i class="cell--${status}"></i>${h(t.review[status])}</span>`).join('')}</p>`
   }
   const districts = pills(t.areaLabel, route.district, index.areas.map(item => [item.id, local(item.name)]), 'district', route)
+  const reading = route.q ? readQuery(index, route.q) : null
+  const eraName = id => { const era = index.editions.find(item => item.id === id); return [local(era?.label), local(era?.title)].filter(Boolean).join(' · ') }
+  const readAs = reading && (reading.era || reading.places.length || route.era) ? `<div class="read-as"><span class="read-as__label">${h(t.readAs)}</span>
+    ${reading.words ? `<span class="read-as__chip">${h(t.words)} <b>${h(reading.words)}</b></span>` : ''}
+    ${route.era ? `<a class="read-as__chip read-as__chip--on" href="${h(routeHref({ ...filters(route), era: '' }))}" aria-label="${h(t.removeDate)}">${h(eraName(route.era))} <span aria-hidden="true">×</span></a>` : ''}
+    ${reading.era && reading.era !== route.era ? `<a class="read-as__chip read-as__chip--add" href="${h(routeHref({ ...filters(route), q: reading.words, era: reading.era }))}">+ ${h(eraName(reading.era))} <small>${h(t.asDate)}</small></a>` : ''}
+    ${reading.places.slice(0, 3).map(place => `<a class="read-as__chip" href="${h(routeHref({ place: place.id }))}">${h(place.name)} <small>${h(t.placeTag)}</small></a>`).join('')}</div>` : ''
+  const pinned = reading?.places.length && tab !== 'places' ? `<section class="pinned"><h2 class="h4">${h(t.pinned)}</h2><div class="cards">${reading.places.slice(0, 3).map(place => `<a class="card card--place" href="${h(routeHref({ place: place.id }))}">
+    <small>${h(place.district)}</small><h3>${h(place.name)}</h3><p>${h(t.observations(place.observations.length))}${place.forms.length ? ' · ' + h(t.modeled) : ''}</p>
+    ${(form => form ? `<p class="card__form"><span>${h(edition(form.edition))} · ${h(local(form.form))}</span>${gradeRow(form.grades)}</p>` : '')(place.forms.find(form => form.edition === (route.era || reading.era)) ?? place.forms.at(-1))}</a>`).join('')}</div></section>` : ''
   return `<main class="page"><p class="eyebrow">${h(t.directory)}</p><h1 class="title">${h(t.title)}</h1><p class="lede">${h(t.lede)}</p>
     <div class="stat-row">${counts()}</div>
     <form class="search" role="search" data-search><svg class="search__icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
       <input class="search__input" type="search" name="q" value="${h(route.q)}" placeholder="${h(t.search)}" aria-label="${h(t.search)}" autocomplete="off"></form>
-    <p class="search__hint">${h(t.searchHint)}</p>
+    <p class="search__hint">${h(t.searchHint)}</p>${readAs}
     ${tab === 'places' ? '' : dateFilter(route)}${tab === 'places' ? '' : districts}
     <nav class="tabs" aria-label="${h(t.sections)}">${tabs.map(name => `<a class="tab" href="${h(routeHref({ ...filters(route), tab: name === 'sources' ? '' : name, type: '', status: '' }))}" aria-current="${name === tab ? 'page' : 'false'}">${h(t.tabs[name])}<span class="tab__count">${h(tabCount(name))}</span></a>`).join('')}</nav>
-    ${body}</main>`
+    ${pinned}${body}</main>`
 }
 
 const tabCount = name => ({ sources: index.sources.length, notes: index.notes.length + index.datasets.length, places: index.places.length, questions: index.gaps.length, areas: index.areaEditions.length })[name].toLocaleString(locale === 'it' ? 'it-IT' : 'en-GB')

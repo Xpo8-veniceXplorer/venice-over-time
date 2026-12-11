@@ -274,3 +274,20 @@ test('a place route names its view and the attribute its trail follows', () => {
   assert.deepEqual([route.page, route.id, route.view, route.era, route.attr], ['place', 'ponte-di-rialto', 'trail', '1846', 'roof'])
   assert.deepEqual([parseRoute('?place=x&view=other&attr=colour').view, parseRoute('?place=x&view=other&attr=colour').attr], ['', ''])
 })
+
+test('a search reads a typed edition year as a date and pins the places it names', async () => {
+  const { readQuery } = await import('../src/research/model.js')
+  const index = {
+    editions: [{ id: '1500', year: 1500 }, { id: 'c1729', year: 1729 }, { id: 'today', year: 2026 }],
+    places: [
+      { id: 'ponte-di-rialto', name: 'Ponte di Rialto', aliases: ['Rialto Bridge'], district: 'San Polo', observations: [] },
+      { id: 'frari', name: 'Frari', aliases: [], district: 'San Polo', observations: [{ title: { en: 'Near Rialto', it: '' }, text: { en: '', it: '' } }] },
+    ],
+  }
+  const read = q => { const { era, words, places } = readQuery(index, q); return [era, words, places.map(place => place.id)] }
+  assert.deepEqual(read('rialto 1500'), ['1500', 'rialto', ['ponte-di-rialto']])
+  assert.deepEqual(read('c. 1729 Ughi'), ['c1729', 'Ughi', []])
+  assert.deepEqual(read('1600 rialto bridge'), ['', '1600 rialto bridge', ['ponte-di-rialto']])
+  assert.deepEqual(read('ASVE_MA_001500'), ['', 'ASVE_MA_001500', []])
+  assert.deepEqual(read('1500'), ['1500', '', []])
+})
