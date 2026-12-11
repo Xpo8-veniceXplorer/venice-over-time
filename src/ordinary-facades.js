@@ -14,6 +14,7 @@ import { isRamoQuintoTodayWall, ramoQuintoTodayFrontage, ramoQuintoTodayMesh } f
 import { santElenaFrontage, santElenaFrontageMesh } from './sant-elena-frontage.js'
 import { campo1501Frontage, campo1501Mesh } from './santa-croce-campo-frontage.js'
 import { santaCroceFrontage } from './santa-croce-c1729-frontage.js'
+import { monumentIds, withoutIds } from './san-marco-models.js'
 
 const { MercatorCoordinate } = maplibregl
 const fadeStart = 16.75
@@ -655,6 +656,7 @@ export function attachOrdinaryFacades(map, scene, eraId, origin, scale, appearan
     /** @type {WallFeature[]} */
     const features = map.querySourceFeatures('buildings', { sourceLayer: 'buildings', filter: ['all',
       ['==', ['get', 'tier'], 'wall'], ['<=', ['get', 'first'], edition], ['>=', ['get', 'last'], edition],
+      withoutIds(monumentIds),
     ] })
     // Tile coordinates are canonical, even when the view overzooms the source.
     const canonical = features.filter(

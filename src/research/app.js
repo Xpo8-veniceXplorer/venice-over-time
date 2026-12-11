@@ -1,11 +1,15 @@
 // The public research directory at /research/ and /it/research/. It reads research/directory.json, built from
 // research/directory/ by scripts/research-page.mjs, and renders each view from the query string.
-import '@fontsource-variable/plus-jakarta-sans'
+import '@fontsource-variable/roboto'
 import './research.css'
 import { copy } from './copy.js'
 import { evidenceAttributes } from '../evidence-editions.js'
+import { contact, repository } from '../contribute.js'
+import { illustration } from '../markup.js'
+import { eraBands, timelinePositions } from '../timeline.js'
 import {
-  areaMapQuery, byHolder, coveringFiles, fileCovers, filterFiles, filterGaps, filterPlaces, filterSources, httpUrl, parseRoute, routeHref, sourceUse, tabs,
+  areaMapQuery, byHolder, coveringFiles, fileCovers, filterFiles, filterGaps, filterPlaces, filterSources, httpUrl, parseRoute, placeSources, routeHref,
+  placeTrail, readQuery, searchRoute, sourceUse, submissionHref, submissionMail, tabs, yearPosition,
 } from './model.js'
 
 const mount = /** @type {HTMLElement} */ (document.getElementById('research'))
@@ -45,9 +49,10 @@ const crumbs = items => `<nav class="crumbs" aria-label="${h(t.breadcrumb)}">${i
 function header() {
   const query = location.search
   return `<header class="site-header"><div class="site-header__inner">
-    <a class="brand" href="${h(mapPath)}"><span class="brand__mark"></span>${h(t.brand)}</a>
-    <nav class="site-nav" aria-label="${h(t.mainNav)}"><a href="${h(mapPath)}">${h(t.map)}</a><a href="?" aria-current="page">${h(t.research)}</a></nav>
-    <div class="lang"><a href="${h(root + '/research/' + query)}" lang="en"${locale === 'en' ? ' aria-current="true"' : ''}>EN</a><a href="${h(root + '/it/research/' + query)}" lang="it"${locale === 'it' ? ' aria-current="true"' : ''}>IT</a></div>
+    <a class="brand" href="?"><img class="brand__logo" src="${h(root)}/vx-logo.png" alt="VeniceXplorer" width="94" height="40"><span class="brand__divider" aria-hidden="true"></span>
+      <span class="brand__text"><b>${h(t.directory)}</b><small>${h(t.title)}</small></span></a>
+    <nav class="site-actions" aria-label="${h(t.mainNav)}"><a class="btn-map" href="${h(mapPath)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2Zm0 0v14m6-12v14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><span>${h(t.backToMap)}</span></a>
+      <div class="lang"><a href="${h(root + '/research/' + query)}" lang="en"${locale === 'en' ? ' aria-current="true"' : ''}>EN</a><a href="${h(root + '/it/research/' + query)}" lang="it"${locale === 'it' ? ' aria-current="true"' : ''}>IT</a></div></nav>
   </div></header>`
 }
 
@@ -56,13 +61,13 @@ function footer() {
     <p>${h(t.licenceLine)} · <a href="${h(github('LICENSE-RESEARCH.md'))}">${h(t.licenceTerms)}</a></p></footer>`
 }
 
-function dateFilter(route) {
-  const chip = era => `<a class="date-chip" href="${h(routeHref({ ...filters(route), era: route.era === era.id ? '' : era.id }))}" aria-pressed="${route.era === era.id}">${h(local(era.label))}</a>`
+function dateFilter(route, dateHref) {
+  const chip = era => `<a class="date-chip" href="${h(dateHref(era.id))}" aria-pressed="${route.era === era.id}">${h(local(era.label))}</a>`
   const group = (label, list) => `<div class="dates__group"><span class="dates__label">${h(label)}</span><div class="dates__row">${list.map(chip).join('')}</div></div>`
   return `<div class="dates" role="group" aria-label="${h(t.dates)}">${group(t.lagoon, index.editions.filter(era => early.includes(era.id)))}${group(t.city, index.editions.filter(era => !early.includes(era.id)))}</div>`
 }
 
-const filters = route => ({ tab: route.tab === 'sources' ? '' : route.tab, q: route.q, era: route.era, district: route.district, type: route.type, status: route.status })
+const filters = route => ({ tab: route.tab === 'sources' ? '' : route.tab, q: route.q, era: route.era, district: route.district, type: route.type, status: route.status, exact: route.exact })
 
 function pills(label, current, options, key, route) {
   return `<div class="pills" role="group" aria-label="${h(label)}"><span class="pills__label">${h(label)}</span>${[['', t.all], ...options].map(([value, text]) =>
@@ -176,23 +181,24 @@ function matrix(eras, caption) {
     }).join('')}</tr>`).join('')}</tbody></table></div></section>`
 }
 
-function browse(route) {
+function browse(typed) {
+  const route = searchRoute(index, typed)
   const tab = route.tab
   let body = ''
   if (tab === 'sources') {
     const results = filterSources(index, route)
     const shown = results.slice(0, (route.show || 1) * pageSize)
     const selected = route.page === 'source' ? sourceIndex(route.id) : -1
-    body = `${pills(t.typeLabel, route.type, Object.keys(t.types).filter(type => index.sources.some(source => source.type === type)).map(type => [type, t.types[type]]), 'type', route)}
+    body = `${pills(t.typeLabel, route.type, Object.keys(t.types).filter(type => index.sources.some(source => source.type === type)).map(type => [type, t.types[type]]), 'type', typed)}
       <div class="split${route.page === 'source' ? ' split--open' : ''}"><div class="split__list"><p class="list-meta">${h(t.results(results.length))}</p>
-      ${shown.map(({ source, i }) => sourceRow(source, route, i === selected)).join('') || `<p class="empty">${h(t.none)}</p>`}${more(route, shown.length, results.length)}</div>
+      ${shown.map(({ source, i }) => sourceRow(source, typed, i === selected)).join('') || `<p class="empty">${h(t.none)}</p>`}${more(typed, shown.length, results.length)}</div>
       <div class="split__panel">${selected >= 0 ? sourcePanel(selected) : route.page === 'source' ? `<div class="panel panel--hint"><p>${h(t.uncatalogued)}</p><p class="url">${httpUrl(route.id) ? `<a class="link-out" href="${h(httpUrl(route.id))}">${h(route.id)}</a>` : h(route.id)}</p></div>`
         : `<div class="panel panel--hint"><p>${h(t.pickSource)}</p></div>`}</div></div>`
   } else if (tab === 'notes') {
     const results = filterFiles(index, route)
     const shown = results.slice(0, (route.show || 1) * pageSize)
-    body = `${pills(t.typeLabel, route.type, [['note', t.notesOnly], ['dataset', t.datasetsOnly]], 'type', route)}<p class="list-meta">${h(t.results(results.length))}</p>
-      <div class="list">${shown.map(fileRow).join('') || `<p class="empty">${h(t.none)}</p>`}</div>${more(route, shown.length, results.length)}`
+    body = `${pills(t.typeLabel, route.type, [['note', t.notesOnly], ['dataset', t.datasetsOnly]], 'type', typed)}<p class="list-meta">${h(t.results(results.length))}</p>
+      <div class="list">${shown.map(fileRow).join('') || `<p class="empty">${h(t.none)}</p>`}</div>${more(typed, shown.length, results.length)}`
   } else if (tab === 'places') {
     const results = filterPlaces(index, route)
     body = `<p class="list-meta">${h(t.results(results.length))}</p><div class="cards">${results.map(place => `<a class="card" href="${h(routeHref({ place: place.id }))}">
@@ -200,8 +206,8 @@ function browse(route) {
   } else if (tab === 'questions') {
     const results = filterGaps(index, route)
     const shown = results.slice(0, (route.show || 1) * pageSize)
-    body = `${pills(t.statusLabel, route.status, Object.entries(t.gapStatus), 'status', route)}<p class="list-meta">${h(t.results(results.length))}</p>
-      <div class="gaps">${shown.map(gapCard).join('') || `<p class="empty">${h(t.none)}</p>`}</div>${more(route, shown.length, results.length)}
+    body = `${pills(t.statusLabel, route.status, Object.entries(t.gapStatus), 'status', typed)}<p class="list-meta">${h(t.results(results.length))}</p>
+      <div class="gaps">${shown.map(gapCard).join('') || `<p class="empty">${h(t.none)}</p>`}</div>${more(typed, shown.length, results.length)}
       <aside class="callout"><h2>${h(t.helpTitle)}</h2><p>${h(t.helpText)}</p></aside>`
   } else {
     const accepted = index.areaEditions.filter(item => item.status === 'passed').length
@@ -209,15 +215,31 @@ function browse(route) {
     body = `<p class="lede"><strong>${h(t.accepted(accepted, index.areaEditions.length))}</strong> · <a href="${h(datasetHref('research/data/city-reviews.json'))}">${h(t.reviewAsOf(latest))}</a></p><p>${h(t.matrixNote)}</p>${matrix(early, t.lagoonRows)}${matrix(index.editions.map(era => era.id).filter(id => !early.includes(id)), t.cityRows)}
       <p class="legend">${['passed', 'corrections', 'pending'].map(status => `<span><i class="cell--${status}"></i>${h(t.review[status])}</span>`).join('')}</p>`
   }
-  const districts = pills(t.areaLabel, route.district, index.areas.map(item => [item.id, local(item.name)]), 'district', route)
+  const districts = pills(t.areaLabel, route.district, index.areas.map(item => [item.id, local(item.name)]), 'district', typed)
+  const reading = typed.q ? readQuery(index, typed.q) : null
+  const eraName = id => { const era = index.editions.find(item => item.id === id); return [local(era?.label), local(era?.title)].filter(Boolean).join(' · ') }
+  // Links keep the words as typed. Clearing the date in use, whether read from those words or chosen, searches the
+  // words alone. Choosing the typed year's date reads it from the words again; choosing another drops a typed year
+  // that was read as the date.
+  const dateHref = id => routeHref(route.era === id
+    ? { ...filters(typed), era: '', exact: route !== typed || reading?.era ? '1' : '' }
+    : id === reading?.era ? { ...filters(typed), era: '', exact: '' } : { ...filters(typed), era: id, q: route.q, exact: '' })
+  const readAs = reading && (reading.era || reading.places.length || route.era) ? `<div class="read-as"><span class="read-as__label">${h(t.readAs)}</span>
+    ${reading.words ? `<span class="read-as__chip">${h(t.words)} <b>${h(reading.words)}</b></span>` : ''}
+    ${route.era ? `<a class="read-as__chip read-as__chip--on" href="${h(dateHref(route.era))}" aria-label="${h(t.removeDate)}">${h(eraName(route.era))} <span aria-hidden="true">×</span></a>` : ''}
+    ${typed.exact && reading.era ? `<a class="read-as__chip read-as__chip--add" href="${h(routeHref({ ...filters(typed), exact: '' }))}">+ ${h(eraName(reading.era))} <small>${h(t.asDate)}</small></a>` : ''}
+    ${reading.places.slice(0, 3).map(place => `<a class="read-as__chip" href="${h(routeHref({ place: place.id }))}">${h(place.name)} <small>${h(t.placeTag)}</small></a>`).join('')}</div>` : ''
+  const pinned = reading?.places.length && tab !== 'places' ? `<section class="pinned"><h2 class="h4">${h(t.pinned)}</h2><div class="cards">${reading.places.slice(0, 3).map(place => `<a class="card card--place" href="${h(routeHref({ place: place.id }))}">
+    <small>${h(place.district)}</small><h3>${h(place.name)}</h3><p>${h(t.observations(place.observations.length))}${place.forms.length ? ' · ' + h(t.modeled) : ''}</p>
+    ${(form => form ? `<p class="card__form"><span>${h(edition(form.edition))} · ${h(local(form.form))}</span>${gradeRow(form.grades)}</p>` : '')(place.forms.find(form => form.edition === (route.era || reading.era)) ?? place.forms.at(-1))}</a>`).join('')}</div></section>` : ''
   return `<main class="page"><p class="eyebrow">${h(t.directory)}</p><h1 class="title">${h(t.title)}</h1><p class="lede">${h(t.lede)}</p>
     <div class="stat-row">${counts()}</div>
     <form class="search" role="search" data-search><svg class="search__icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-      <input class="search__input" type="search" name="q" value="${h(route.q)}" placeholder="${h(t.search)}" aria-label="${h(t.search)}" autocomplete="off"></form>
-    <p class="search__hint">${h(t.searchHint)}</p>
-    ${tab === 'places' ? '' : dateFilter(route)}${tab === 'places' ? '' : districts}
-    <nav class="tabs" aria-label="${h(t.sections)}">${tabs.map(name => `<a class="tab" href="${h(routeHref({ ...filters(route), tab: name === 'sources' ? '' : name, type: '', status: '' }))}" aria-current="${name === tab ? 'page' : 'false'}">${h(t.tabs[name])}<span class="tab__count">${h(tabCount(name))}</span></a>`).join('')}</nav>
-    ${body}</main>`
+      <input class="search__input" type="search" name="q" value="${h(typed.q)}" placeholder="${h(t.search)}" aria-label="${h(t.search)}" autocomplete="off"></form>
+    <p class="search__hint">${h(t.searchHint)}</p>${readAs}
+    ${tab === 'places' ? '' : dateFilter(route, dateHref)}${tab === 'places' ? '' : districts}
+    <nav class="tabs" aria-label="${h(t.sections)}">${tabs.map(name => `<a class="tab" href="${h(routeHref({ ...filters(typed), tab: name === 'sources' ? '' : name, type: '', status: '' }))}" aria-current="${name === tab ? 'page' : 'false'}">${h(t.tabs[name])}<span class="tab__count">${h(tabCount(name))}</span></a>`).join('')}</nav>
+    ${pinned}${body}</main>`
 }
 
 const tabCount = name => ({ sources: index.sources.length, notes: index.notes.length + index.datasets.length, places: index.places.length, questions: index.gaps.length, areas: index.areaEditions.length })[name].toLocaleString(locale === 'it' ? 'it-IT' : 'en-GB')
@@ -254,6 +276,179 @@ function filePage(kind, path) {
       </aside></div></main>`
 }
 
+const gradeRow = grades => `<span class="grades">${[...grades].map((grade, i) =>
+  `<span class="grade grade--${h(grade.toLowerCase())}" title="${h(t.attributes[i] + ' · ' + grade)}">${h(grade)}</span>`).join('')}</span>`
+const editionThumb = id => {
+  const era = index.editions.find(item => item.id === id)
+  return era?.thumbnail ? `<img src="${h(root + era.thumbnail)}" alt="" loading="lazy">` : id === 'today' ? illustration('th-today', root) : ''
+}
+/** A row for each label along a line, so that labels nearer than `gap` to the last one on a row move to the next row. */
+const labelRows = (positions, gap, count) => {
+  const ends = []
+  return positions.map(position => {
+    let row = ends.findIndex(end => position - end >= gap)
+    if (row < 0) row = ends.length < count ? ends.length : ends.indexOf(Math.min(...ends))
+    ends[row] = position
+    return row
+  })
+}
+const shortLabel = id => edition(id).split(' · ')[0]
+const section = (id, title, note, body) => `<section class="section place-section" id="${id}"><p class="eyebrow">${h(t.nav[id])}</p><h2 class="section-title">${h(title)}</h2>${note ? `<p class="section-note">${h(note)}</p>` : ''}${body}</section>`
+
+/** The map's own timeline: each edition at its place, the era bands, and dated events between them. */
+function axis() {
+  const years = index.editions.map(era => era.year)
+  const positions = timelinePositions(years)
+  const bands = eraBands(index.editions)
+  const edge = k => k === 0 ? 0 : k === bands.length ? 1 : (positions[bands[k - 1].last] + positions[bands[k].first]) / 2
+  return { years, positions, bands, edge, at: year => yearPosition(year, years, positions) }
+}
+
+function placeStory(place, sourceLink) {
+  if (!place.observations.length) return ''
+  const { positions, bands, edge, at } = axis()
+  const modelled = new Set(place.forms.filter(form => form.state !== 'absent').map(form => form.edition))
+  const date = item => local(item.dateLabel) || item.year
+  const rows = labelRows(place.observations.map(item => at(item.year)), .17, 4)
+  return section('story', t.storyTitle, t.storyNote, `<div class="axis-wrap"><div class="axis">
+    <div class="axis__flags">${(spots => place.observations.map((item, k) => `<a class="flag${spots[k] > .82 ? ' flag--end' : ''}" style="--at:${spots[k].toFixed(4)};--row:${rows[k]}" href="#event-${k}"><b>${h(date(item))}</b><span>${h(local(item.title))}</span></a>`).join(''))(place.observations.map(item => at(item.year)))}</div>
+    <div class="axis__ticks">${index.editions.map((era, i) => `<span class="tick${modelled.has(era.id) ? ' tick--on' : ''}" style="--at:${positions[i].toFixed(4)}">${h(shortLabel(era.id))}</span>`).join('')}</div>
+    <div class="axis__bands">${bands.map((band, k) => `<span style="--from:${edge(k).toFixed(4)};--to:${edge(k + 1).toFixed(4)}">${h(t.bands[band.id])}</span>`).join('')}</div>
+  </div></div>
+  <ol class="events">${place.observations.map((item, k) => `<li class="event" id="event-${k}"><span class="event__date">${h(date(item))}</span><h3>${h(local(item.title))}</h3><p>${h(local(item.text))}</p>
+    <p class="event__sources">${sourceLink(item.url, item.source)}${item.citations.map(cite => sourceLink(cite.url, local(cite.title))).join('')}</p></li>`).join('')}</ol>`)
+}
+
+function placeForms(place, id) {
+  if (!place.forms.length) return ''
+  const mapAt = era => mapPath + '?view=3d&era=' + encodeURIComponent(era) + '&place=' + encodeURIComponent(id)
+  return section('forms', t.formsTitle, t.gradesNote, `<div class="filmstrip">${place.forms.map(form => `<a class="frame${form.state === 'absent' ? ' frame--absent' : ''}" href="${h(mapAt(form.edition))}">
+      <span class="frame__image">${editionThumb(form.edition)}</span><b>${h(edition(form.edition))}</b><span class="frame__form">${h(form.state === 'absent' ? t.absent : local(form.form))}</span>${gradeRow(form.grades)}</a>`).join('')}</div>
+    <div class="table-wrap"><table class="forms"><thead><tr><th scope="col">${h(t.date)}</th><th scope="col">${h(t.form)}</th>${t.attributes.map(name => `<th scope="col">${h(name)}</th>`).join('')}<th></th></tr></thead>
+      <tbody>${place.forms.map(form => `<tr><th scope="row">${h(edition(form.edition))}</th><td>${h(form.state === 'absent' ? t.absent : local(form.form))}</td>${[...form.grades].map(grade => `<td><span class="grade grade--${h(grade.toLowerCase())}">${h(grade)}</span></td>`).join('')}
+        <td><a href="${h(mapAt(form.edition))}">${h(t.onMapShort)}</a></td></tr>`).join('')}</tbody></table></div>`)
+}
+
+/** Each source as a dot in the year it was made, with a line down to every map date it is evidence for. */
+function placeSourceGraph(items) {
+  if (!items.length) return ''
+  const { positions, at } = axis()
+  const width = 1000, base = 196, x = fraction => 28 + fraction * (width - 56)
+  const stacks = new Map()
+  const dots = items.filter(item => item.year).map(item => {
+    const px = x(at(item.year)), slot = Math.round(px / 12), n = stacks.get(slot) ?? 0
+    stacks.set(slot, n + 1)
+    return { ...item, px, py: base - 40 - n * 13 }
+  })
+  const undated = items.filter(item => !item.year)
+  const editionX = new Map(index.editions.map((era, i) => [era.id, x(positions[i])]))
+  const named = new Set([...dots].sort((a, b) => b.editions.length - a.editions.length || b.source.citedBy.length - a.source.citedBy.length).slice(0, 5).map(dot => dot.i))
+  const name = source => { const text = source.creator || source.title; return text.length > 30 ? text.slice(0, 29) + '…' : text }
+  const types = Object.entries(items.reduce((counts, { source }) => ({ ...counts, [source.type]: (counts[source.type] ?? 0) + 1 }), {})).sort((a, b) => b[1] - a[1])
+  const svg = `<svg class="graph" viewBox="0 0 ${width} 236" role="img" aria-label="${h(t.graphLabel)}">
+    ${dots.flatMap(dot => dot.editions.map(id => `<line class="graph__link" x1="${dot.px.toFixed(1)}" y1="${dot.py}" x2="${editionX.get(id)?.toFixed(1)}" y2="${base}"/>`)).join('')}
+    <line class="graph__axis" x1="28" y1="${base}" x2="${width - 28}" y2="${base}"/>
+    ${index.editions.map((era, i) => `<line class="graph__tick" x1="${x(positions[i]).toFixed(1)}" y1="${base}" x2="${x(positions[i]).toFixed(1)}" y2="${base + 6}"/><text class="graph__year" x="${x(positions[i]).toFixed(1)}" y="${base + 22 + (i % 2) * 13}">${h(shortLabel(era.id))}</text>`).join('')}
+    ${dots.map(dot => `<a href="${h(routeHref({ source: dot.source.url }))}"><circle class="graph__dot${dot.editions.length ? '' : ' graph__dot--story'}" cx="${dot.px.toFixed(1)}" cy="${dot.py}" r="5"/><title>${h(dot.source.title)} · ${h(dot.source.date)}</title></a>`).join('')}
+    ${(labels => { const rows = labelRows(labels.map(dot => dot.px), 190, 4); return labels.map((dot, k) => `<line class="graph__leader" x1="${dot.px.toFixed(1)}" y1="${22 + rows[k] * 17}" x2="${dot.px.toFixed(1)}" y2="${dot.py - 7}"/><text class="graph__label" x="${dot.px.toFixed(1)}" y="${18 + rows[k] * 17}">${h(name(dot.source))} · ${dot.year}</text>`).join('') })(dots.filter(dot => named.has(dot.i)).sort((a, b) => a.px - b.px))}
+  </svg>`
+  return section('sources', t.sourcesTitle, t.sourcesNote(dots.length, items.length), `<div class="type-counts">${types.map(([type, n]) => `<span class="pill">${h(t.types[type] ?? type)} <b>${n}</b></span>`).join('')}</div>
+    <div class="graph-wrap">${svg}</div>
+    ${undated.length ? `<h3 class="h4 undated">${h(t.undated(undated.length))}</h3><ul class="chips">${undated.map(({ source }) => `<li><a href="${h(routeHref({ source: source.url }))}">${h(source.title)}</a> <small>${h(source.holder)}</small></li>`).join('')}</ul>` : ''}`)
+}
+
+function placeFiles(notes, datasets) {
+  const files = [...notes.map(entry => ['note', entry]), ...datasets.map(entry => ['dataset', entry])]
+  if (!files.length) return ''
+  return section('notes', t.notesTitle, '', `<ul class="file-list">${files.map(([kind, entry]) => `<li><a href="${h(fileHref(kind, entry.path))}"><span class="tag">${h(kind === 'note' ? t.note : t.dataset)}</span><b>${h(local(entry.title))}</b><small class="mono">${h(entry.path)}</small></a></li>`).join('')}</ul>`)
+}
+
+function submitForm(place) {
+  const kinds = Object.entries(t.kinds).map(([kind, [label, note]], i) => `<label class="choice"><input type="radio" name="kind" value="${kind}"${i ? '' : ' checked'}><span><b>${h(label)}</b><small>${h(note)}</small></span></label>`).join('')
+  const check = (name, value, label) => `<label class="check"><input type="checkbox" name="${name}" value="${h(value)}"><span>${h(label)}</span></label>`
+  return section('submit', t.submitTitle, t.submitIntro, `<form class="submit" data-submit="${h(place.id)}">
+    <fieldset><legend>${h(t.submitKind)}</legend><div class="choices">${kinds}</div></fieldset>
+    <fieldset><legend>${h(t.submitDates)}</legend><div class="checks">${(place.forms.length ? place.forms.map(form => form.edition) : index.editions.map(era => era.id)).map(id => check('edition', edition(id), edition(id))).join('')}</div></fieldset>
+    <fieldset><legend>${h(t.submitAttributes)}</legend><div class="checks">${t.attributes.map(name => check('attribute', name, name)).join('')}</div></fieldset>
+    <div class="fields"><label>${h(t.submitTitleField)}<input name="title" autocomplete="off"></label><label>${h(t.submitYear)}<input name="year" inputmode="numeric" autocomplete="off"></label></div>
+    <label>${h(t.submitReference)}<input name="reference" autocomplete="off"></label>
+    <label>${h(t.submitShows)}<textarea name="shows" rows="4" required></textarea></label>
+    <label>${h(t.submitRights)}<input name="rights" autocomplete="off"></label>
+    <div class="panel__actions"><button class="btn btn--primary" type="submit" value="github">${h(t.submitGithub)}</button><button class="btn" type="submit" value="email">${h(t.submitEmail)}</button></div>
+    <p class="muted">${h(t.submitNote)}</p></form>`)
+}
+
+function viewToggle(id, current) {
+  return `<nav class="view-toggle" aria-label="${h(t.view)}">${[['visual', routeHref({ place: id })], ['trail', routeHref({ place: id, view: 'trail' })]].map(([name, href]) =>
+    `<a href="${h(href)}"${name === current ? ' aria-current="page"' : ''}>${h(t[name])}</a>`).join('')}</nav>`
+}
+
+function placeHero(place, sources, gaps, mapHref) {
+  const modelled = place.forms.filter(form => form.state !== 'absent')
+  const latest = modelled.at(-1)
+  const sourceLink = (url, text) => sourceIndex(url) >= 0 ? `<a href="${h(routeHref({ source: url }))}">${h(text)}</a>` : `<a class="link-out" href="${h(url)}">${h(text)}</a>`
+  const stat = (n, label) => `<div class="stat"><b>${n.toLocaleString(locale === 'it' ? 'it-IT' : 'en-GB')}</b><span>${h(label)}</span></div>`
+  return `<section class="place-hero"><div class="place-hero__text">
+      <p class="eyebrow">${h([t.place, place.district].filter(Boolean).join(' · '))}</p><h1 class="title">${h(place.name)}</h1>
+      ${place.aliases.length ? `<p class="lede">${h(place.aliases.join(' · '))}</p>` : ''}
+      ${place.coordinate ? `<p class="file-meta">${h(place.coordinate[0].toFixed(5))}° E, ${h(place.coordinate[1].toFixed(5))}° N${place.coordinateSource ? ' · ' + sourceLink(place.coordinateSource, t.coordinateSource) : ''}</p>` : ''}
+      <div class="stat-row">${stat(place.observations.length, t.placeStats.observations)}${modelled.length ? stat(modelled.length, t.placeStats.modelled) : ''}${stat(sources.length, t.placeStats.sources)}${stat(gaps.length, t.placeStats.questions)}</div>
+      <div class="panel__actions"><a class="btn btn--primary" href="${h(mapHref)}">${h(t.onMap)}</a>${copyButton(t.copyLink, location.href)}</div>
+    </div>${latest ? `<aside class="glance"><span class="glance__strip">${modelled.map(form => `<span title="${h(edition(form.edition))}">${editionThumb(form.edition)}<small>${h(shortLabel(form.edition))}</small></span>`).join('')}</span><div class="glance__body"><p class="h4">${h(t.glance)} · ${h(edition(latest.edition))}</p>
+      <h2>${h(local(latest.form))}</h2>${gradeRow(latest.grades)}<p class="muted">${h(t.modelledAt(modelled.length))}</p></div></aside>` : ''}</section>`
+}
+
+/** The secondary view of a place: one attribute at one date, followed from the map record to its sources and the research. */
+function trailPage(id, route) {
+  const place = index.places.find(item => item.id === id)
+  if (!place) return missing()
+  document.title = place.name + ' · ' + t.trail + ' · ' + t.brand
+  const forms = place.forms.filter(form => form.state !== 'absent')
+  const findingsAt = era => evidenceAttributes.reduce((n, name) => n + placeTrail(index, id, era, name).records.filter(record => record.finding).length, 0)
+  const era = forms.some(form => form.edition === route.era) ? route.era
+    : forms.reduce((best, form) => findingsAt(form.edition) > findingsAt(best) ? form.edition : best, forms[0]?.edition ?? '')
+  const form = forms.find(item => item.edition === era)
+  const counts = Object.fromEntries(evidenceAttributes.map(name => [name, placeTrail(index, id, era, name).records.filter(record => record.finding).length]))
+  const attr = route.attr || evidenceAttributes.find(name => counts[name]) || evidenceAttributes[0]
+  const grade = name => form?.grades[evidenceAttributes.indexOf(name)] ?? ''
+  const href = values => routeHref({ place: id, view: 'trail', era, attr, ...values })
+  const trail = placeTrail(index, id, era, attr)
+  const found = trail.records.filter(record => record.finding), cited = trail.records.filter(record => !record.finding)
+  const picked = new Set(found[0]?.sources ?? [])
+  const unique = list => [...new Set(list.flatMap(record => record.sources))]
+  const sources = unique(found), others = unique(cited).filter(source => !sources.includes(source))
+  const node = (on, body, href = '') => href ? `<a class="node${on ? ' node--picked' : ''}" href="${h(href)}">${body}</a>` : `<div class="node${on ? ' node--picked' : ''}">${body}</div>`
+  const column = (n, name, body) => `<div class="trail__column"><h3 class="trail__head"><span>${n}</span>${h(t.columns[name])}</h3>${body}</div>`
+  const g = grade(attr)
+  const header = `<section class="place-hero place-hero--compact"><div class="place-hero__text"><p class="eyebrow">${h([t.place, place.district].filter(Boolean).join(' · '))}</p><h1 class="title">${h(place.name)}</h1>
+    ${place.aliases.length ? `<p class="lede">${h(place.aliases.join(' · '))}</p>` : ''}</div></section>
+    <div class="place-bar">${viewToggle(id, 'trail')}</div>`
+  if (!forms.length) return `<main class="page place">${crumbs([[t.research, '?'], [t.tabs.places, routeHref({ tab: 'places' })], [place.name, routeHref({ place: id })], [t.trail]])}${header}<p class="section-note">${h(t.noRecords)}</p></main>`
+  return `<main class="page place">${crumbs([[t.research, '?'], [t.tabs.places, routeHref({ tab: 'places' })], [place.name, routeHref({ place: id })], [t.trail]])}
+    ${header}
+    <section class="section place-section"><h2 class="section-title">${h(t.trailTitle)}</h2><p class="section-note">${h(t.trailIntro)}</p>
+      <h3 class="trail__step"><span>1</span>${h(t.pickDate)}</h3>
+      <div class="filmstrip filmstrip--dates">${forms.map(item => `<a class="frame" href="${h(href({ era: item.edition, attr: '' }))}"${item.edition === era ? ' aria-current="true"' : ''}>
+        <span class="frame__image">${editionThumb(item.edition)}</span><b>${h(edition(item.edition))}</b>${gradeRow(item.grades)}</a>`).join('')}</div>
+      <h3 class="trail__step"><span>2</span>${h(t.pickAttribute)} · ${h(edition(era))}</h3>
+      <div class="trail-attrs">${evidenceAttributes.map((name, i) => `<a class="trail-attr" href="${h(href({ attr: name }))}"${name === attr ? ' aria-current="true"' : ''}>
+        <span class="grade grade--${h(grade(name).toLowerCase())}">${h(grade(name))}</span><b>${h(t.attributes[i])}</b><small>${h(t.gradeNames[grade(name)] ?? '')} · ${h(t.findings(counts[name]))}</small></a>`).join('')}</div>
+      <p class="muted trail-legend">${h(t.gradesNote)}</p>
+    </section>
+    <section class="trail" aria-label="${h(t.trailTitle)}">
+      ${column(1, 'feature', node(true, `<small>${h(edition(era))}</small><b>${h(place.name)}</b><span>${h(local(form.form))}</span><small>${h(place.district)}</small>`))}
+      ${column(2, 'grade', node(true, `<span class="grade grade--${h(g.toLowerCase())}">${h(g)}</span><b>${h(t.attributes[evidenceAttributes.indexOf(attr)])}</b><span>${h(t.gradeNames[g] ?? '')}</span>`))}
+      ${column(3, 'records', (found.map((record, k) => node(!k, `<small>${h(local(record.use.title))} · ${h(record.finding.grade)} · ${h(t.placeStats.sources)} ${record.sources.length}</small><p>${h(local(record.finding.note))}</p><small class="mono">${h(record.use.feature)}</small>`)).join('') || `<p class="muted">${h(t.noFinding)}</p>`)
+        + (others.length ? `<p class="trail__aside">${h(t.alsoCited)} (${others.length})</p>` : ''))}
+      ${column(4, 'sources', (sourceNode => (sources.map(sourceNode).join('') || (others.length ? '' : `<p class="muted">${h(t.noRecords)}</p>`))
+        + (others.length ? `<details class="trail__more"><summary>${h(t.alsoCited)} (${others.length})</summary>${others.map(sourceNode).join('')}</details>` : ''))(source => node(picked.has(source), `<small>${h([t.typeOne[source.type], source.date].filter(Boolean).join(' · '))}</small><b>${h(source.title)}</b>${rights(source.rights)}`, routeHref({ source: source.url }))))}
+      ${column(5, 'files', (fileNode => trail.files.slice(0, 8).map(fileNode).join('')
+        + (trail.files.length > 8 ? `<details class="trail__more"><summary>${h(t.showAll(trail.files.length))}</summary>${trail.files.slice(8).map(fileNode).join('')}</details>` : '') || `<p class="muted">${h(t.noFiles)}</p>`)(
+        ({ kind, entry, picked: on }) => node(on, `<small>${h(kind === 'note' ? t.note : t.dataset)}</small><b>${h(local(entry.title))}</b>`, fileHref(kind, entry.path))))}
+      ${column(6, 'questions', trail.gaps.map(gap => node(false, `${gapStatus(gap.status)}<p>${h(local(gap.text))}</p>`, routeHref({ place: id }) + '#questions')).join('') || `<p class="muted">${h(t.noQuestions)}</p>`)}
+    </section></main>`
+}
+
 function placePage(id) {
   const place = index.places.find(item => item.id === id)
   if (!place) return missing()
@@ -261,24 +456,16 @@ function placePage(id) {
   const notes = index.notes.filter(entry => entry.places?.includes(id))
   const datasets = index.datasets.filter(entry => entry.places?.includes(id))
   const gaps = index.gaps.filter(gap => gap.places?.includes(id))
+  const sources = placeSources(index, id)
   const sourceLink = (url, text) => sourceIndex(url) >= 0 ? `<a href="${h(routeHref({ source: url }))}">${h(text)}</a>` : `<a class="link-out" href="${h(url)}">${h(text)}</a>`
   const mapHref = mapPath + '?' + new URLSearchParams({ ...(place.era ? { era: place.era } : {}), place: id }).toString()
-  return `<main class="page">${crumbs([[t.research, '?'], [t.tabs.places, routeHref({ tab: 'places' })], [place.name]])}
-    <p class="eyebrow">${h(t.place)}</p><h1 class="title">${h(place.name)}</h1>
-    <p class="lede">${h([...place.aliases, place.district].filter(Boolean).join(' · '))}</p>
-    ${place.coordinate ? `<p class="file-meta">${h(place.coordinate[0].toFixed(5))}° E, ${h(place.coordinate[1].toFixed(5))}° N${place.coordinateSource ? ' · ' + sourceLink(place.coordinateSource, t.coordinateSource) : ''}</p>` : ''}
-    <div class="panel__actions"><a class="btn btn--primary" href="${h(mapHref)}">${h(t.onMap)}</a>${copyButton(t.copyLink, location.href)}</div>
-    <div class="two-col"><div>
-      <section class="section"><h2>${h(t.acrossTime)}</h2><ol class="timeline">${place.observations.map(item => `<li><span class="timeline__date">${h(local(item.dateLabel) || item.year)}</span>
-        <div><h3>${h(local(item.title))}</h3><p>${h(local(item.text))}</p><p class="timeline__sources">${sourceLink(item.url, item.source)}${item.citations.map(cite => ' · ' + sourceLink(cite.url, local(cite.title))).join('')}</p></div></li>`).join('')}</ol></section>
-      ${place.forms.length ? `<section class="section"><h2>${h(t.forms)}</h2><p class="muted">${h(t.gradesNote)}</p><div class="table-wrap"><table class="forms"><thead><tr><th scope="col">${h(t.date)}</th><th scope="col">${h(t.form)}</th>${t.attributes.map(name => `<th scope="col">${h(name)}</th>`).join('')}<th></th></tr></thead>
-        <tbody>${place.forms.map(form => `<tr><th scope="row">${h(edition(form.edition))}</th><td>${h(form.state === 'absent' ? t.absent : local(form.form))}</td>${[...form.grades].map(grade => `<td><span class="grade grade--${h(grade.toLowerCase())}">${h(grade)}</span></td>`).join('')}
-          <td><a href="${h(mapPath + '?view=3d&era=' + encodeURIComponent(form.edition) + '&place=' + encodeURIComponent(id))}">${h(t.onMapShort)}</a></td></tr>`).join('')}</tbody></table></div></section>` : ''}
-      ${gaps.length ? `<section class="section"><h2>${h(t.questionsHere)}</h2><div class="gaps">${gaps.map(gapCard).join('')}</div></section>` : ''}
-    </div><aside class="rail">
-      ${notes.length ? `<section class="panel"><div class="panel__section"><h2 class="h4">${h(t.notesLabel)} (${notes.length})</h2><ul class="links">${notes.map(entry => `<li><a href="${h(noteHref(entry.path))}">${h(local(entry.title))}</a><small>${h(entry.path)}</small></li>`).join('')}</ul></div></section>` : ''}
-      ${datasets.length ? `<section class="panel"><div class="panel__section"><h2 class="h4">${h(t.datasetsLabel)} (${datasets.length})</h2><ul class="links">${datasets.map(entry => `<li><a href="${h(datasetHref(entry.path))}">${h(local(entry.title))}</a><small>${h(entry.path)}</small></li>`).join('')}</ul></div></section>` : ''}
-    </aside></div></main>`
+  const nav = [['story', place.observations.length], ['forms', place.forms.length], ['sources', sources.length], ['notes', notes.length + datasets.length], ['questions', gaps.length], ['submit', -1]].filter(([, n]) => n)
+  return `<main class="page place">${crumbs([[t.research, '?'], [t.tabs.places, routeHref({ tab: 'places' })], [place.name]])}
+    ${placeHero(place, sources, gaps, mapHref)}
+    <div class="place-bar">${viewToggle(id, 'visual')}<nav class="section-nav" aria-label="${h(t.sections)}">${nav.map(([name, n]) => `<a href="#${name}">${h(t.nav[name])}${n > 0 ? `<span class="tab__count">${n}</span>` : ''}</a>`).join('')}</nav></div>
+    ${placeStory(place, sourceLink)}${placeForms(place, id)}${placeSourceGraph(sources)}${placeFiles(notes, datasets)}
+    ${gaps.length ? section('questions', t.questionsTitle, '', `<div class="gaps">${gaps.map(gapCard).join('')}</div>`) : ''}
+    ${submitForm(place)}</main>`
 }
 
 function areaPage(key) {
@@ -346,15 +533,19 @@ function render() {
   copyTexts.clear()
   document.title = t.research + ' · ' + t.brand
   const page = route.page === 'note' ? filePage('note', route.id) : route.page === 'dataset' ? filePage('dataset', route.id)
-    : route.page === 'place' ? placePage(route.id) : route.page === 'ae' ? areaPage(route.id) : browse(route)
+    : route.page === 'place' ? (route.view === 'trail' ? trailPage(route.id, route) : placePage(route.id)) : route.page === 'ae' ? areaPage(route.id) : browse(route)
   const search = document.activeElement instanceof HTMLInputElement && document.activeElement.name === 'q' ? document.activeElement.selectionStart : null
   mount.innerHTML = header() + page + footer()
   if (search !== null) {
     const input = mount.querySelector('input[name="q"]')
     if (input instanceof HTMLInputElement) { input.focus(); input.setSelectionRange(search, search) }
   }
+  // A narrow screen scrolls the place's timeline to its first event rather than to 421.
+  const axisWrap = mount.querySelector('.axis-wrap'), firstFlag = mount.querySelector('.flag')
+  if (axisWrap instanceof HTMLElement && firstFlag instanceof HTMLElement) axisWrap.scrollLeft = Math.max(0, firstFlag.offsetLeft - 24)
   const tabRow = mount.querySelector('.tabs'), current = mount.querySelector('.tab[aria-current="page"]')
   if (tabRow instanceof HTMLElement && current instanceof HTMLElement) tabRow.scrollLeft = current.offsetLeft - tabRow.offsetLeft - 16
+  if (location.hash && route.page !== 'note' && route.page !== 'dataset') document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView()
   loadNote()
 }
 
@@ -369,9 +560,23 @@ mount.addEventListener('input', event => {
   const input = event.target
   if (!(input instanceof HTMLInputElement) || input.name !== 'q') return
   clearTimeout(typing)
-  typing = setTimeout(() => navigate(routeHref({ ...filters(parseRoute(location.search)), q: input.value }), { replace: true, scroll: false }), 180)
+  typing = setTimeout(() => navigate(routeHref({ ...filters(parseRoute(location.search)), q: input.value, exact: '' }), { replace: true, scroll: false }), 180)
 })
-mount.addEventListener('submit', event => event.preventDefault())
+mount.addEventListener('submit', event => {
+  event.preventDefault()
+  const form = event.target
+  if (!(form instanceof HTMLFormElement) || !form.dataset.submit) return
+  const place = index.places.find(item => item.id === form.dataset.submit)
+  const data = new FormData(form)
+  const text = name => String(data.get(name) ?? '').trim()
+  const values = {
+    kind: text('kind'), place: { id: place.id, name: place.name }, view: location.href,
+    editions: data.getAll('edition').map(String), attributes: data.getAll('attribute').map(String),
+    title: text('title'), year: text('year'), reference: text('reference'), shows: text('shows'), rights: text('rights'),
+  }
+  if (event.submitter instanceof HTMLButtonElement && event.submitter.value === 'email') location.href = submissionMail(contact, values)
+  else window.open(submissionHref(repository, values), '_blank', 'noopener')
+})
 mount.addEventListener('click', async event => {
   const target = /** @type {Element} */ (event.target)
   const button = target.closest('[data-copy]')

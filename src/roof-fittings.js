@@ -8,6 +8,7 @@ import { evidenceEditionIds } from './city-evidence.js'
 import { ordinaryRoofFitting, roofHeightSampler } from './roof-fitting-placement.js'
 import { roofFittingEvidence, carpaccioChimneys } from './roof-fitting-evidence.js'
 import { appearanceFor } from './period-materials.js'
+import { monumentIds, withoutIds } from './san-marco-models.js'
 
 const { LngLat, MercatorCoordinate } = maplibregl
 
@@ -230,6 +231,7 @@ export function attachCityRoofFittings(map, scene, eraId, origin, scale) {
       ['<=', ['get', 'first'], edition], ['>=', ['get', 'last'], edition],
       ['>=', ['get', 'building_lon'], center.lng - longitude], ['<=', ['get', 'building_lon'], center.lng + longitude],
       ['>=', ['get', 'building_lat'], center.lat - latitude], ['<=', ['get', 'building_lat'], center.lat + latitude],
+      withoutIds(monumentIds),
     ] })
     const ordinary = new Map()
     for (const wall of features) {

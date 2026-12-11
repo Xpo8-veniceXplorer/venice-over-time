@@ -1,0 +1,6239 @@
+{
+ "method": "research/notes/city/islands-murano.md#1997",
+ "note": {
+  "en": "Each Today outline of Murano against the CTR raster of 1994 (element 128093), read through the regional WMS at 0.39 m a pixel as one mosaic. inside is the share of ink within the outline shrunk by 0.8 m, edge the share within 0.6 m of its edge. An outline is carried to 1997 at C with at least 15% inside, the raster’s hatching, which a single line crossing it does not reach; below 4% inside and 15% along its edge the raster draws nothing there and it is absent; anything between is disputed and held.",
+  "it": "Ogni sagoma odierna di Murano confrontata con il raster CTR del 1994 (elemento 128093), letto dal WMS regionale a 0,39 m per pixel come un unico mosaico. inside è la quota d’inchiostro entro la sagoma ristretta di 0,8 m, edge entro 0,6 m dal suo bordo. Una sagoma è riportata al 1997 con grado C con almeno il 15% all’interno, il tratteggio del raster, che una singola linea che la attraversa non raggiunge; sotto il 4% all’interno e il 15% lungo il bordo il raster non vi disegna nulla ed è assente; ogni caso intermedio è controverso e resta in sospeso."
+ },
+ "counts": {
+  "carried": 1065,
+  "disputed": 102,
+  "absent": 78
+ },
+ "outlines": {
+  "island-ctrn-0045c463-6181-4773-989b-881195cecdb5": {
+   "inside": 0.204,
+   "edge": 0.177,
+   "decision": "carried"
+  },
+  "island-ctrn-0086b459-e8a2-40ca-b8ca-af7b6c73a01d": {
+   "inside": 0.0,
+   "edge": 0.0,
+   "decision": "absent"
+  },
+  "island-ctrn-008c4cc0-2193-4f28-ad21-f231554235d9": {
+   "inside": 0.222,
+   "edge": 0.204,
+   "decision": "carried"
+  },
+  "island-ctrn-0130ed74-d9cd-4900-af75-3261e9fc0ba6": {
+   "inside": 0.031,
+   "edge": 0.136,
+   "decision": "absent"
+  },
+  "island-ctrn-01c9dffa-11e3-4b44-a565-770901b99732": {
+   "inside": 0.252,
+   "edge": 0.585,
+   "decision": "carried"
+  },
+  "island-ctrn-01d58131-06b4-436b-9ef6-f535ae55269a": {
+   "inside": 0.251,
+   "edge": 0.481,
+   "decision": "carried"
+  },
+  "island-ctrn-02073157-4605-41d2-bb62-8b1cb4f42eec": {
+   "inside": 0.485,
+   "edge": 0.188,
+   "decision": "carried"
+  },
+  "island-ctrn-027131f8-5cd9-4b66-89fd-ced18d23fd9b": {
+   "inside": 0.336,
+   "edge": 0.199,
+   "decision": "carried"
+  },
+  "island-ctrn-02c059c9-456e-4d3a-a4f3-f32d54d32375": {
+   "inside": 0.189,
+   "edge": 0.827,
+   "decision": "carried"
+  },
+  "island-ctrn-02e63d7f-2c73-40cf-9322-a5f1893ae57a": {
+   "inside": 0.201,
+   "edge": 0.718,
+   "decision": "carried"
+  },
+  "island-ctrn-0326cad5-f318-4a04-807a-da94e71c7fef": {
+   "inside": 0.285,
+   "edge": 0.275,
+   "decision": "carried"
+  },
+  "island-ctrn-03729f11-cb3b-4839-a87e-c249b1fa6bcf": {
+   "inside": 0.328,
+   "edge": 0.313,
+   "decision": "carried"
+  },
+  "island-ctrn-037f8c08-fe00-4a36-ac6b-92faa6631186": {
+   "inside": 0.236,
+   "edge": 0.357,
+   "decision": "carried"
+  },
+  "island-ctrn-03800620-98dd-4eaa-9c8a-81af4db970aa": {
+   "inside": 0.258,
+   "edge": 0.146,
+   "decision": "carried"
+  },
+  "island-ctrn-03820657-ca44-4970-bd7e-e52d2a18da61": {
+   "inside": 0.233,
+   "edge": 0.269,
+   "decision": "carried"
+  },
+  "island-ctrn-03e29d27-a486-4b14-9ba8-527d2984273a": {
+   "inside": 0.165,
+   "edge": 0.15,
+   "decision": "carried"
+  },
+  "island-ctrn-03f9d7a3-6943-4b46-8080-e91f304a3a03": {
+   "inside": 0.027,
+   "edge": 0.03,
+   "decision": "absent"
+  },
+  "island-ctrn-042760c4-4f0b-41a7-abce-20a5a5a0208c": {
+   "inside": 0.258,
+   "edge": 0.356,
+   "decision": "carried"
+  },
+  "island-ctrn-0487a754-adef-42fa-bf47-4df3b63d5fba": {
+   "inside": 0.299,
+   "edge": 0.33,
+   "decision": "carried"
+  },
+  "island-ctrn-04aedd7c-031a-4c70-bc3a-443ff0cba45a": {
+   "inside": 0.026,
+   "edge": 0.138,
+   "decision": "absent"
+  },
+  "island-ctrn-04d3bed8-e674-4aaa-a1c8-f57944a38259": {
+   "inside": 0.292,
+   "edge": 0.502,
+   "decision": "carried"
+  },
+  "island-ctrn-04e2cc75-fe98-4990-aa77-e0cfb09405d3": {
+   "inside": 0.328,
+   "edge": 0.222,
+   "decision": "carried"
+  },
+  "island-ctrn-0508ba25-bfa4-4360-ae41-7e00ec504a2e": {
+   "inside": 0.195,
+   "edge": 0.553,
+   "decision": "carried"
+  },
+  "island-ctrn-06059fa5-b9eb-4f16-af84-40ce1cb3eb43": {
+   "inside": 0.239,
+   "edge": 0.119,
+   "decision": "carried"
+  },
+  "island-ctrn-06ff49b2-b41d-441e-9f1e-5c29a963f779": {
+   "inside": 0.303,
+   "edge": 0.32,
+   "decision": "carried"
+  },
+  "island-ctrn-07108f9d-2532-4d89-a452-58bf40d78eb8": {
+   "inside": 0.134,
+   "edge": 0.158,
+   "decision": "disputed"
+  },
+  "island-ctrn-07b28309-50c8-4ff1-b3ff-62800a53e5d0": {
+   "inside": 0.187,
+   "edge": 0.577,
+   "decision": "carried"
+  },
+  "island-ctrn-084ed4b1-c860-4989-b508-d5fd97cc82d2": {
+   "inside": 0.125,
+   "edge": 0.115,
+   "decision": "disputed"
+  },
+  "island-ctrn-08a51195-f53f-4ab3-abd1-00d110702140": {
+   "inside": 0.67,
+   "edge": 0.308,
+   "decision": "carried"
+  },
+  "island-ctrn-08d2725f-27e8-4d49-866b-15a218c44e5c": {
+   "inside": 0.194,
+   "edge": 0.242,
+   "decision": "carried"
+  },
+  "island-ctrn-08f031c2-d549-44fc-b86d-901757a3a434": {
+   "inside": 0.292,
+   "edge": 0.279,
+   "decision": "carried"
+  },
+  "island-ctrn-0961a6ee-b247-46c1-b9ca-7bed962a3e44": {
+   "inside": 0.225,
+   "edge": 0.232,
+   "decision": "carried"
+  },
+  "island-ctrn-0995e8b1-346d-4456-b0b4-e018b3c5962d": {
+   "inside": 0.239,
+   "edge": 0.2,
+   "decision": "carried"
+  },
+  "island-ctrn-09962c39-3839-4b47-a01a-70d40898d4e4": {
+   "inside": 0.295,
+   "edge": 0.251,
+   "decision": "carried"
+  },
+  "island-ctrn-09abde5b-ff43-4e67-a2de-9fd56235a437": {
+   "inside": 0.0,
+   "edge": 0.295,
+   "decision": "disputed"
+  },
+  "island-ctrn-09c09f50-09bd-421b-88d0-70286b1e3c04": {
+   "inside": 0.326,
+   "edge": 0.362,
+   "decision": "carried"
+  },
+  "island-ctrn-0a0d0d6c-d9ae-4e88-ba8c-b9e80e1fcb40": {
+   "inside": 0.367,
+   "edge": 0.503,
+   "decision": "carried"
+  },
+  "island-ctrn-0ae977b0-c390-4a9d-9737-b3aec0989b0f": {
+   "inside": 0.173,
+   "edge": 0.154,
+   "decision": "carried"
+  },
+  "island-ctrn-0afdf4c2-e0eb-48bb-a190-8e64ebecc190": {
+   "inside": 0.29,
+   "edge": 0.343,
+   "decision": "carried"
+  },
+  "island-ctrn-0b2f1853-41b0-4d3e-954b-3fbf1124708e": {
+   "inside": 0.233,
+   "edge": 0.486,
+   "decision": "carried"
+  },
+  "island-ctrn-0c3236b1-836a-4dca-b44c-006a761e2243": {
+   "inside": 0.337,
+   "edge": 0.303,
+   "decision": "carried"
+  },
+  "island-ctrn-0c33d965-f1d8-4861-90dc-9a7be865cd46": {
+   "inside": 0.286,
+   "edge": 0.229,
+   "decision": "carried"
+  },
+  "island-ctrn-0c43440e-bdd5-4adb-a87d-dd943fd69e6b": {
+   "inside": 0.426,
+   "edge": 0.386,
+   "decision": "carried"
+  },
+  "island-ctrn-0c76fd90-81aa-404f-b64d-3f02b04dbc79": {
+   "inside": 0.079,
+   "edge": 0.057,
+   "decision": "disputed"
+  },
+  "island-ctrn-0ca82123-5b63-4ea3-b160-dc7636392d37": {
+   "inside": 0.221,
+   "edge": 0.257,
+   "decision": "carried"
+  },
+  "island-ctrn-0cd53d06-9ae9-4f89-b816-f4a6b2eac8fd": {
+   "inside": 0.215,
+   "edge": 0.228,
+   "decision": "carried"
+  },
+  "island-ctrn-0cfe7b05-21ab-4d26-b5df-c7e23c857bc1": {
+   "inside": 0.224,
+   "edge": 0.279,
+   "decision": "carried"
+  },
+  "island-ctrn-0d00eac8-76a1-40d5-8b34-092dc82f7170": {
+   "inside": 0.191,
+   "edge": 0.166,
+   "decision": "carried"
+  },
+  "island-ctrn-0d1763e6-4a0a-4267-9ff3-4fbd48cb5107": {
+   "inside": 0.117,
+   "edge": 0.227,
+   "decision": "disputed"
+  },
+  "island-ctrn-0db7abf1-39b9-4ae8-9f0e-4c509f8c2823": {
+   "inside": 0.337,
+   "edge": 0.15,
+   "decision": "carried"
+  },
+  "island-ctrn-0ddb6751-5634-4872-bb33-819213008da8": {
+   "inside": 0.256,
+   "edge": 0.384,
+   "decision": "carried"
+  },
+  "island-ctrn-0dfaabaf-5dc6-41d8-bb1d-8ac497ad60de": {
+   "inside": 0.172,
+   "edge": 0.156,
+   "decision": "carried"
+  },
+  "island-ctrn-0e127882-eaa4-464d-af95-d37c71c19a99": {
+   "inside": 0.27,
+   "edge": 0.292,
+   "decision": "carried"
+  },
+  "island-ctrn-0e6bca5c-ec2c-45b4-90b5-62b182a9b0e3": {
+   "inside": 0.087,
+   "edge": 0.038,
+   "decision": "disputed"
+  },
+  "island-ctrn-0ea3d9f1-e0c2-41ae-8afc-b9814a55f4d8": {
+   "inside": 0.266,
+   "edge": 0.275,
+   "decision": "carried"
+  },
+  "island-ctrn-0ebac66e-bb1c-415f-a711-c9145bfabc07": {
+   "inside": 0.251,
+   "edge": 0.293,
+   "decision": "carried"
+  },
+  "island-ctrn-0f07c0c3-33fc-47f8-819f-bb7ad1221054": {
+   "inside": 0.196,
+   "edge": 0.09,
+   "decision": "carried"
+  },
+  "island-ctrn-0f2b1cea-4867-4739-b838-1be84ab323b2": {
+   "inside": 0.294,
+   "edge": 0.499,
+   "decision": "carried"
+  },
+  "island-ctrn-0f3b2bb1-279d-4216-a3f1-b5d0c60859fb": {
+   "inside": 0.215,
+   "edge": 0.42,
+   "decision": "carried"
+  },
+  "island-ctrn-0f41584b-2dde-4b62-9fb8-23333cdb21c9": {
+   "inside": 0.273,
+   "edge": 0.309,
+   "decision": "carried"
+  },
+  "island-ctrn-0f4ace46-815e-4f38-acf0-e08d22d62c3f": {
+   "inside": 0.308,
+   "edge": 0.217,
+   "decision": "carried"
+  },
+  "island-ctrn-0f906ed3-f85f-4427-96ca-9bf0a2429bf7": {
+   "inside": 0.271,
+   "edge": 0.088,
+   "decision": "carried"
+  },
+  "island-ctrn-0fc6bd7d-bc77-4ccd-aae0-e68270ba0446": {
+   "inside": 0.306,
+   "edge": 0.195,
+   "decision": "carried"
+  },
+  "island-ctrn-0fcc4ece-e93f-4605-b18f-dd9183b14507": {
+   "inside": 0.212,
+   "edge": 0.317,
+   "decision": "carried"
+  },
+  "island-ctrn-0ff4bdc2-b9d0-445b-927f-2102ec960680": {
+   "inside": 0.182,
+   "edge": 0.306,
+   "decision": "carried"
+  },
+  "island-ctrn-10364bea-8018-403b-a5e4-664b603d0c38": {
+   "inside": 0.313,
+   "edge": 0.261,
+   "decision": "carried"
+  },
+  "island-ctrn-104313f7-46ea-4d78-a6db-e56ce2171bcd": {
+   "inside": 0.039,
+   "edge": 0.311,
+   "decision": "disputed"
+  },
+  "island-ctrn-104e18c7-ee74-46f6-a627-4a4467058691": {
+   "inside": 0.215,
+   "edge": 0.697,
+   "decision": "carried"
+  },
+  "island-ctrn-1057c70c-b5ce-4206-80d5-ca390d97eee1": {
+   "inside": 0.352,
+   "edge": 0.097,
+   "decision": "carried"
+  },
+  "island-ctrn-10bf693c-4cc2-4705-9221-d1da3e525cbb": {
+   "inside": 0.228,
+   "edge": 0.342,
+   "decision": "carried"
+  },
+  "island-ctrn-10d36fe8-6382-4ad5-bcd3-1383c6fee3fd": {
+   "inside": 0.251,
+   "edge": 0.7,
+   "decision": "carried"
+  },
+  "island-ctrn-111f182d-ca80-44a7-8cfd-144775b4a584": {
+   "inside": 0.267,
+   "edge": 0.313,
+   "decision": "carried"
+  },
+  "island-ctrn-11728cbe-0d92-4828-93f8-f9c13b978995": {
+   "inside": 0.0,
+   "edge": 0.034,
+   "decision": "absent"
+  },
+  "island-ctrn-11c38121-42d2-427c-b2b3-308503bddeee": {
+   "inside": 0.269,
+   "edge": 0.242,
+   "decision": "carried"
+  },
+  "island-ctrn-1201e94f-004f-427e-97c8-0e9fcb877292": {
+   "inside": 0.382,
+   "edge": 0.281,
+   "decision": "carried"
+  },
+  "island-ctrn-1252e63a-235b-44c6-9a31-e2d0d0c145f3": {
+   "inside": 0.323,
+   "edge": 0.16,
+   "decision": "carried"
+  },
+  "island-ctrn-12ec3f0c-862a-428c-a9cf-dde62faa0c92": {
+   "inside": 0.277,
+   "edge": 0.236,
+   "decision": "carried"
+  },
+  "island-ctrn-13715656-7b08-4f2e-a1d1-ae4e54c7d00c": {
+   "inside": 0.176,
+   "edge": 0.2,
+   "decision": "carried"
+  },
+  "island-ctrn-1371b6a7-1e07-494b-a9c8-1fdde1a67fbb": {
+   "inside": 0.247,
+   "edge": 0.261,
+   "decision": "carried"
+  },
+  "island-ctrn-13a610bc-b8b3-42cc-95d3-27ded835967b": {
+   "inside": 0.222,
+   "edge": 0.416,
+   "decision": "carried"
+  },
+  "island-ctrn-13aa8421-e98a-4106-bfc3-cfb69e838ddf": {
+   "inside": 0.007,
+   "edge": 0.401,
+   "decision": "disputed"
+  },
+  "island-ctrn-13aabb6d-ba5c-4622-bb6c-ca9f5a51ce2f": {
+   "inside": 0.198,
+   "edge": 0.271,
+   "decision": "carried"
+  },
+  "island-ctrn-13af9620-9e4a-4981-9a55-eec9c438e758": {
+   "inside": 0.189,
+   "edge": 0.387,
+   "decision": "carried"
+  },
+  "island-ctrn-13d8f573-b319-4f6b-b163-13440e6c6529": {
+   "inside": 0.206,
+   "edge": 0.291,
+   "decision": "carried"
+  },
+  "island-ctrn-13fa1d3b-8369-413b-b0f8-fcdfe1fd5ad2": {
+   "inside": 0.265,
+   "edge": 0.231,
+   "decision": "carried"
+  },
+  "island-ctrn-14418506-7fa4-4ffe-b844-81dd35dabf0b": {
+   "inside": 0.227,
+   "edge": 0.317,
+   "decision": "carried"
+  },
+  "island-ctrn-14b77d06-94b3-47ea-9207-84826c16e9d3": {
+   "inside": 0.096,
+   "edge": 0.073,
+   "decision": "disputed"
+  },
+  "island-ctrn-152fc5ca-0bf6-42da-a924-206774c2c5d9": {
+   "inside": 0.292,
+   "edge": 0.341,
+   "decision": "carried"
+  },
+  "island-ctrn-153867d4-06ef-46a1-b615-ab23c5ce7c6a": {
+   "inside": 0.31,
+   "edge": 0.252,
+   "decision": "carried"
+  },
+  "island-ctrn-15736423-f968-47d2-b3c8-8f85ab48e281": {
+   "inside": 0.274,
+   "edge": 0.158,
+   "decision": "carried"
+  },
+  "island-ctrn-157ff503-3dd6-4db5-a7ad-4acabd204327": {
+   "inside": 0.205,
+   "edge": 0.403,
+   "decision": "carried"
+  },
+  "island-ctrn-158fbb3f-433f-4f2b-8afe-b119527389ba": {
+   "inside": 0.226,
+   "edge": 0.67,
+   "decision": "carried"
+  },
+  "island-ctrn-15978c66-5c22-45b3-8d85-b621e42b9da6": {
+   "inside": 0.258,
+   "edge": 0.74,
+   "decision": "carried"
+  },
+  "island-ctrn-15b74964-075d-4cf5-b831-e25cb83c6e75": {
+   "inside": 0.336,
+   "edge": 0.263,
+   "decision": "carried"
+  },
+  "island-ctrn-15f44a37-61cc-42f8-a452-95b116b3827a": {
+   "inside": 0.417,
+   "edge": 0.138,
+   "decision": "carried"
+  },
+  "island-ctrn-161e4e6f-e36b-4cb5-958e-d9c45fb649ea": {
+   "inside": 0.222,
+   "edge": 0.242,
+   "decision": "carried"
+  },
+  "island-ctrn-168597ee-7dba-45b1-b11b-c4174d1ba60d": {
+   "inside": 0.285,
+   "edge": 0.226,
+   "decision": "carried"
+  },
+  "island-ctrn-168901d8-77fd-495c-b892-35c2da51ad45": {
+   "inside": 0.327,
+   "edge": 0.313,
+   "decision": "carried"
+  },
+  "island-ctrn-16e454c5-f82a-4e89-8181-325d4577b755": {
+   "inside": 0.187,
+   "edge": 0.228,
+   "decision": "carried"
+  },
+  "island-ctrn-1711384a-af4d-4d27-9bc6-63336454e071": {
+   "inside": 0.229,
+   "edge": 0.213,
+   "decision": "carried"
+  },
+  "island-ctrn-172a4a94-0c24-4e66-b124-92450b85e9f9": {
+   "inside": 0.228,
+   "edge": 0.116,
+   "decision": "carried"
+  },
+  "island-ctrn-1779b68b-8a1b-4b26-addb-b309a9b39599": {
+   "inside": 0.248,
+   "edge": 0.373,
+   "decision": "carried"
+  },
+  "island-ctrn-179a4c13-a932-4d71-8517-9da497a96961": {
+   "inside": 0.275,
+   "edge": 0.294,
+   "decision": "carried"
+  },
+  "island-ctrn-17dfb02c-0457-4e22-b742-805db3d513a9": {
+   "inside": 0.097,
+   "edge": 0.5,
+   "decision": "disputed"
+  },
+  "island-ctrn-18140b48-d2d6-44c3-b76e-72d2d2ab6f7b": {
+   "inside": 0.344,
+   "edge": 0.509,
+   "decision": "carried"
+  },
+  "island-ctrn-1815fb95-e920-4e73-a2dd-4c5544cc6108": {
+   "inside": 0.283,
+   "edge": 0.124,
+   "decision": "carried"
+  },
+  "island-ctrn-18455fe9-2759-472f-b14c-3c133d132be3": {
+   "inside": 0.231,
+   "edge": 0.256,
+   "decision": "carried"
+  },
+  "island-ctrn-1855e227-6525-49c0-9710-f04cd47881c1": {
+   "inside": 0.179,
+   "edge": 0.259,
+   "decision": "carried"
+  },
+  "island-ctrn-18696969-a89f-4a1d-893a-697f28d200f5": {
+   "inside": 0.281,
+   "edge": 0.323,
+   "decision": "carried"
+  },
+  "island-ctrn-1916b55e-46d3-4de2-b467-62b68e48f0a6": {
+   "inside": 0.092,
+   "edge": 0.112,
+   "decision": "disputed"
+  },
+  "island-ctrn-1925cac7-f2c9-4149-8776-74e2fbefceec": {
+   "inside": 0.275,
+   "edge": 0.274,
+   "decision": "carried"
+  },
+  "island-ctrn-1a1ccde5-bc24-4904-b673-62d002bcd8fd": {
+   "inside": 0.392,
+   "edge": 0.347,
+   "decision": "carried"
+  },
+  "island-ctrn-1a492e7e-0b88-4394-a55e-6edf522bf957": {
+   "inside": 0.222,
+   "edge": 0.373,
+   "decision": "carried"
+  },
+  "island-ctrn-1a4f4349-7591-432f-940c-9ceef4a846d8": {
+   "inside": 0.286,
+   "edge": 0.219,
+   "decision": "carried"
+  },
+  "island-ctrn-1aa056f2-4017-4116-b1fd-df1b37595669": {
+   "inside": 0.082,
+   "edge": 0.185,
+   "decision": "disputed"
+  },
+  "island-ctrn-1aba8f6d-8a04-4b30-89d8-8793eae04e57": {
+   "inside": 0.034,
+   "edge": 0.146,
+   "decision": "absent"
+  },
+  "island-ctrn-1b365d38-1de4-4727-8bfb-605e40aee29d": {
+   "inside": 0.229,
+   "edge": 0.312,
+   "decision": "carried"
+  },
+  "island-ctrn-1bdcc243-f6e1-4451-a681-40935732620d": {
+   "inside": 0.295,
+   "edge": 0.206,
+   "decision": "carried"
+  },
+  "island-ctrn-1bf34cf1-320e-487b-be75-38747a2c1a9b": {
+   "inside": 0.118,
+   "edge": 0.487,
+   "decision": "disputed"
+  },
+  "island-ctrn-1bf907ba-7f26-4c5d-a9ac-fef9116412f5": {
+   "inside": 0.273,
+   "edge": 0.254,
+   "decision": "carried"
+  },
+  "island-ctrn-1c5ebcd5-abc9-45f5-bc38-cbec07bc2cb3": {
+   "inside": 0.275,
+   "edge": 0.189,
+   "decision": "carried"
+  },
+  "island-ctrn-1c7fd6e7-03ad-445c-a795-40476a2c1c60": {
+   "inside": 0.342,
+   "edge": 0.55,
+   "decision": "carried"
+  },
+  "island-ctrn-1c8f176e-f4d5-4927-b899-042742ffc250": {
+   "inside": 0.325,
+   "edge": 0.219,
+   "decision": "carried"
+  },
+  "island-ctrn-1ca4630d-77a7-4968-9ca0-dd6135d02a16": {
+   "inside": 0.551,
+   "edge": 0.629,
+   "decision": "carried"
+  },
+  "island-ctrn-1ca66377-2da9-4e9d-aa58-9bdd8f7b406c": {
+   "inside": 0.188,
+   "edge": 0.336,
+   "decision": "carried"
+  },
+  "island-ctrn-1cba3a83-a95a-4f61-ad75-71514041628d": {
+   "inside": 0.265,
+   "edge": 0.179,
+   "decision": "carried"
+  },
+  "island-ctrn-1d3801c6-9447-472b-b79b-2a16c300b5a2": {
+   "inside": 0.341,
+   "edge": 0.125,
+   "decision": "carried"
+  },
+  "island-ctrn-1d4bdc5a-162f-4a89-8b35-171a8cdea172": {
+   "inside": 0.178,
+   "edge": 0.183,
+   "decision": "carried"
+  },
+  "island-ctrn-1d8c142a-3fec-4a1a-a17a-f5e210d08c97": {
+   "inside": 0.27,
+   "edge": 0.51,
+   "decision": "carried"
+  },
+  "island-ctrn-1e13de25-d84b-403a-94c1-216648c728c4": {
+   "inside": 0.758,
+   "edge": 0.51,
+   "decision": "carried"
+  },
+  "island-ctrn-1e4958a9-6df7-42d6-b8ef-53e4c5367677": {
+   "inside": 0.224,
+   "edge": 0.365,
+   "decision": "carried"
+  },
+  "island-ctrn-1e5edbac-99ce-4208-a0e2-0251dfca9682": {
+   "inside": 0.356,
+   "edge": 0.507,
+   "decision": "carried"
+  },
+  "island-ctrn-1ed9084d-67a3-4a2c-bc95-40a85eb24267": {
+   "inside": 0.318,
+   "edge": 0.177,
+   "decision": "carried"
+  },
+  "island-ctrn-1f247a23-4a65-437b-8c63-56429cfad9c5": {
+   "inside": 0.221,
+   "edge": 0.239,
+   "decision": "carried"
+  },
+  "island-ctrn-1f4ca5fd-57d0-41d0-8950-b626ae4ee8d5": {
+   "inside": 0.324,
+   "edge": 0.391,
+   "decision": "carried"
+  },
+  "island-ctrn-1f7e3bd4-7d34-43e3-b46b-71fa8edc8ffc": {
+   "inside": 0.386,
+   "edge": 0.598,
+   "decision": "carried"
+  },
+  "island-ctrn-1f897965-b8bf-454a-84df-b10fd84789ca": {
+   "inside": 0.332,
+   "edge": 0.18,
+   "decision": "carried"
+  },
+  "island-ctrn-1f99c084-442b-4bc2-9486-120abbc66f82": {
+   "inside": 0.221,
+   "edge": 0.195,
+   "decision": "carried"
+  },
+  "island-ctrn-1fbd05ee-f802-4045-8594-4d50c09d5de8": {
+   "inside": 0.09,
+   "edge": 0.296,
+   "decision": "disputed"
+  },
+  "island-ctrn-1fedf373-b4f2-41a6-b1af-17b8f7e07fd9": {
+   "inside": 0.197,
+   "edge": 0.271,
+   "decision": "carried"
+  },
+  "island-ctrn-204d4951-109c-45ad-b3e3-2b2ab08d8b7e": {
+   "inside": 0.192,
+   "edge": 0.64,
+   "decision": "carried"
+  },
+  "island-ctrn-2083821c-584b-4cbf-9243-dd16485571bc": {
+   "inside": 0.306,
+   "edge": 0.22,
+   "decision": "carried"
+  },
+  "island-ctrn-20a063fe-289c-494b-a803-8de2128143a5": {
+   "inside": 0.473,
+   "edge": 0.452,
+   "decision": "carried"
+  },
+  "island-ctrn-20c2e26c-e590-4cb8-8e28-75799c99b82c": {
+   "inside": 0.36,
+   "edge": 0.163,
+   "decision": "carried"
+  },
+  "island-ctrn-20d7d9ab-dcc1-4dfc-8f81-128a8e94cc9d": {
+   "inside": 0.0,
+   "edge": 0.0,
+   "decision": "absent"
+  },
+  "island-ctrn-21889233-d5b1-4852-9708-331ab6cfa1c2": {
+   "inside": 0.491,
+   "edge": 0.145,
+   "decision": "carried"
+  },
+  "island-ctrn-21950ffd-9e41-4de4-b07e-48483c92a817": {
+   "inside": 0.25,
+   "edge": 0.655,
+   "decision": "carried"
+  },
+  "island-ctrn-21bbe315-59d4-44ec-a7c5-f67035325e33": {
+   "inside": 0.289,
+   "edge": 0.389,
+   "decision": "carried"
+  },
+  "island-ctrn-2227b428-ce3b-4515-a935-ab0c547f1471": {
+   "inside": 0.269,
+   "edge": 0.334,
+   "decision": "carried"
+  },
+  "island-ctrn-222cfabc-5683-40a6-8d9e-2185491c8b93": {
+   "inside": 0.282,
+   "edge": 0.273,
+   "decision": "carried"
+  },
+  "island-ctrn-22873dd3-efa0-4e75-9c9c-1f296fa174cc": {
+   "inside": 0.256,
+   "edge": 0.231,
+   "decision": "carried"
+  },
+  "island-ctrn-22b5c26e-d7ff-494b-a8ba-d239b28de235": {
+   "inside": 0.26,
+   "edge": 0.194,
+   "decision": "carried"
+  },
+  "island-ctrn-22c2bd6d-a1b0-424a-b06e-d8e02b38f9ae": {
+   "inside": 0.254,
+   "edge": 0.277,
+   "decision": "carried"
+  },
+  "island-ctrn-22f1bde3-3f65-4f42-8a48-a82ff2ba138c": {
+   "inside": 0.349,
+   "edge": 0.248,
+   "decision": "carried"
+  },
+  "island-ctrn-235784c4-68a8-4f72-9ef9-11755f16422f": {
+   "inside": 0.319,
+   "edge": 0.226,
+   "decision": "carried"
+  },
+  "island-ctrn-2360d966-ccf8-417d-88ad-6eb99d5237ed": {
+   "inside": 0.223,
+   "edge": 0.454,
+   "decision": "carried"
+  },
+  "island-ctrn-2454ab6d-3b45-4a2c-938a-e7ba825fcc92": {
+   "inside": 0.292,
+   "edge": 0.248,
+   "decision": "carried"
+  },
+  "island-ctrn-245f1c7d-2ac4-488e-875c-f15516602229": {
+   "inside": 0.315,
+   "edge": 0.518,
+   "decision": "carried"
+  },
+  "island-ctrn-24744445-607d-49ca-94ee-c1fa9c5dc23a": {
+   "inside": 0.179,
+   "edge": 0.198,
+   "decision": "carried"
+  },
+  "island-ctrn-248eeb5a-914c-4a31-b4bf-385b956ed222": {
+   "inside": 0.198,
+   "edge": 0.403,
+   "decision": "carried"
+  },
+  "island-ctrn-249d0b4a-ebee-4edb-9d6f-d0ee6d69a5ab": {
+   "inside": 0.379,
+   "edge": 0.301,
+   "decision": "carried"
+  },
+  "island-ctrn-259a4ccc-7476-4876-a82c-1bd612e44434": {
+   "inside": 0.221,
+   "edge": 0.609,
+   "decision": "carried"
+  },
+  "island-ctrn-25e09796-6d6e-4870-a90d-ecbda13c232c": {
+   "inside": 0.26,
+   "edge": 0.227,
+   "decision": "carried"
+  },
+  "island-ctrn-25fbea95-f7ce-4eca-961c-b4707001a8bb": {
+   "inside": 0.226,
+   "edge": 0.103,
+   "decision": "carried"
+  },
+  "island-ctrn-2638ef03-8f5d-40d0-9c34-184e25df35b6": {
+   "inside": 0.174,
+   "edge": 0.172,
+   "decision": "carried"
+  },
+  "island-ctrn-265ab149-6fcf-4b3e-9877-07ac951ebaf4": {
+   "inside": 0.242,
+   "edge": 0.425,
+   "decision": "carried"
+  },
+  "island-ctrn-26723680-0cf9-468f-ab6b-f746e8d9333b": {
+   "inside": 0.195,
+   "edge": 0.172,
+   "decision": "carried"
+  },
+  "island-ctrn-26b2ff2f-9c57-4efb-9fb8-5e2e7c4edc23": {
+   "inside": 0.215,
+   "edge": 0.613,
+   "decision": "carried"
+  },
+  "island-ctrn-26cb9788-2d29-4cc9-a61d-5d70945a07b1": {
+   "inside": 0.271,
+   "edge": 0.128,
+   "decision": "carried"
+  },
+  "island-ctrn-26ded271-4fc8-4124-b14e-50d1f35667b9": {
+   "inside": 0.215,
+   "edge": 0.139,
+   "decision": "carried"
+  },
+  "island-ctrn-26ecb3c7-b6f9-49df-bb37-03dbca99faa4": {
+   "inside": 0.366,
+   "edge": 0.22,
+   "decision": "carried"
+  },
+  "island-ctrn-26fbabf0-a588-4405-b560-58aecc26b759": {
+   "inside": 0.253,
+   "edge": 0.286,
+   "decision": "carried"
+  },
+  "island-ctrn-2720a80d-83f4-49b9-8df5-fecd614c1583": {
+   "inside": 0.217,
+   "edge": 0.573,
+   "decision": "carried"
+  },
+  "island-ctrn-279ab973-6c89-4735-b3d5-14f745b166ab": {
+   "inside": 0.256,
+   "edge": 0.264,
+   "decision": "carried"
+  },
+  "island-ctrn-27a15f56-31fb-4a89-9125-eb1e402c0f2c": {
+   "inside": 0.177,
+   "edge": 0.193,
+   "decision": "carried"
+  },
+  "island-ctrn-27cddbf9-2d52-4f38-9128-6d130f9cffe2": {
+   "inside": 0.268,
+   "edge": 0.159,
+   "decision": "carried"
+  },
+  "island-ctrn-282a95ca-26bc-49a5-8e56-a9b36946545a": {
+   "inside": 0.193,
+   "edge": 0.238,
+   "decision": "carried"
+  },
+  "island-ctrn-282afd7e-92fc-41e8-96b4-be80537a3003": {
+   "inside": 0.267,
+   "edge": 0.321,
+   "decision": "carried"
+  },
+  "island-ctrn-2835c42b-cb9d-495b-9e63-00c7b149b5ab": {
+   "inside": 0.305,
+   "edge": 0.251,
+   "decision": "carried"
+  },
+  "island-ctrn-2850c11a-da8f-4359-a70c-52f4ef07b5ae": {
+   "inside": 0.271,
+   "edge": 0.271,
+   "decision": "carried"
+  },
+  "island-ctrn-286b8743-dc78-4b9b-b14d-47121b0afeb0": {
+   "inside": 0.0,
+   "edge": 0.0,
+   "decision": "absent"
+  },
+  "island-ctrn-28f1ac78-0ede-4d74-9d0c-d52c668305b4": {
+   "inside": 0.277,
+   "edge": 0.389,
+   "decision": "carried"
+  },
+  "island-ctrn-29045c1b-2c2d-4e98-99c8-212f2198fa05": {
+   "inside": 0.349,
+   "edge": 0.199,
+   "decision": "carried"
+  },
+  "island-ctrn-290776a8-fc64-412c-941f-d331cd084cdb": {
+   "inside": 0.482,
+   "edge": 0.259,
+   "decision": "carried"
+  },
+  "island-ctrn-2a9accf7-de3c-4e98-ae3a-0346d3a03d60": {
+   "inside": 0.25,
+   "edge": 0.257,
+   "decision": "carried"
+  },
+  "island-ctrn-2b020814-c16c-4a62-b3f2-134ddb197e8f": {
+   "inside": 0.264,
+   "edge": 0.556,
+   "decision": "carried"
+  },
+  "island-ctrn-2b32b857-e031-43e5-a3c3-8b4f4b07b817": {
+   "inside": 0.314,
+   "edge": 0.419,
+   "decision": "carried"
+  },
+  "island-ctrn-2b8fbb9f-d263-4909-8827-2cb1eb5db18e": {
+   "inside": 0.269,
+   "edge": 0.19,
+   "decision": "carried"
+  },
+  "island-ctrn-2c09c25e-542d-4807-a6f0-7e556c51d385": {
+   "inside": 0.229,
+   "edge": 0.368,
+   "decision": "carried"
+  },
+  "island-ctrn-2c140d8f-d1e2-4b97-8309-d4e73b197937": {
+   "inside": 0.202,
+   "edge": 0.622,
+   "decision": "carried"
+  },
+  "island-ctrn-2c98a9e7-a5a2-4e6c-8c55-dac62be80502": {
+   "inside": 0.298,
+   "edge": 0.404,
+   "decision": "carried"
+  },
+  "island-ctrn-2c9b8895-5c9f-40bb-95ed-1b9772f4ba8b": {
+   "inside": 0.354,
+   "edge": 0.234,
+   "decision": "carried"
+  },
+  "island-ctrn-2ce45750-5574-4324-83b5-54b466eca403": {
+   "inside": 0.26,
+   "edge": 0.417,
+   "decision": "carried"
+  },
+  "island-ctrn-2d17068e-9b92-4bfe-91e3-8a70766a1ddd": {
+   "inside": 0.369,
+   "edge": 0.39,
+   "decision": "carried"
+  },
+  "island-ctrn-2d831dcd-d2bc-4033-92be-e5af9381ae4a": {
+   "inside": 0.285,
+   "edge": 0.153,
+   "decision": "carried"
+  },
+  "island-ctrn-2db8d7c3-1d35-488f-b018-2d4b702c16be": {
+   "inside": 0.33,
+   "edge": 0.339,
+   "decision": "carried"
+  },
+  "island-ctrn-2dbe85e7-0f58-4851-b612-22b4ad5dda5d": {
+   "inside": 0.188,
+   "edge": 0.629,
+   "decision": "carried"
+  },
+  "island-ctrn-2eea3421-e97c-4d02-b05a-9743d8875c71": {
+   "inside": 0.332,
+   "edge": 0.25,
+   "decision": "carried"
+  },
+  "island-ctrn-2ef8d893-da9f-4ae2-bbad-274bf9f2938b": {
+   "inside": 0.227,
+   "edge": 0.471,
+   "decision": "carried"
+  },
+  "island-ctrn-2efc31b3-c0a9-49ea-9aba-fbe1a69606f1": {
+   "inside": 0.0,
+   "edge": 0.0,
+   "decision": "absent"
+  },
+  "island-ctrn-2f2e1da6-5918-4668-b307-f9a9c37de82c": {
+   "inside": 0.183,
+   "edge": 0.673,
+   "decision": "carried"
+  },
+  "island-ctrn-2f5ba03b-586e-449f-ab78-567a8a689a8a": {
+   "inside": 0.186,
+   "edge": 0.417,
+   "decision": "carried"
+  },
+  "island-ctrn-2f61527a-0761-4bbc-9d54-5553bc98865c": {
+   "inside": 0.249,
+   "edge": 0.161,
+   "decision": "carried"
+  },
+  "island-ctrn-2f91a832-d11b-465c-9826-facee653e3e5": {
+   "inside": 0.234,
+   "edge": 0.549,
+   "decision": "carried"
+  },
+  "island-ctrn-2fb5d3e7-0f7f-4055-8820-04d961824f3c": {
+   "inside": 0.364,
+   "edge": 0.747,
+   "decision": "carried"
+  },
+  "island-ctrn-2fe292f0-c0f6-4282-898c-f64d4a07f6f3": {
+   "inside": 0.226,
+   "edge": 0.24,
+   "decision": "carried"
+  },
+  "island-ctrn-2ff9072b-f394-4f8f-98f6-a4cd0e01a2a3": {
+   "inside": 0.226,
+   "edge": 0.124,
+   "decision": "carried"
+  },
+  "island-ctrn-3005bc4d-2531-4163-8bee-f5a77fcef8a0": {
+   "inside": 0.295,
+   "edge": 0.387,
+   "decision": "carried"
+  },
+  "island-ctrn-3027b480-7aa6-4632-9f20-126823b16a5b": {
+   "inside": 0.24,
+   "edge": 0.305,
+   "decision": "carried"
+  },
+  "island-ctrn-308c0a52-3e64-403e-9e84-a2e174fdfdc1": {
+   "inside": 0.394,
+   "edge": 0.449,
+   "decision": "carried"
+  },
+  "island-ctrn-3091fa67-ee1b-459b-99fd-2e9cd0e80332": {
+   "inside": 0.258,
+   "edge": 0.196,
+   "decision": "carried"
+  },
+  "island-ctrn-3122ea37-ea49-4d15-9dfa-c257076ebb16": {
+   "inside": 0.188,
+   "edge": 0.195,
+   "decision": "carried"
+  },
+  "island-ctrn-312b148b-731a-4563-a42c-4fee4207f5a2": {
+   "inside": 0.19,
+   "edge": 0.756,
+   "decision": "carried"
+  },
+  "island-ctrn-313ef088-d5b5-43dc-b81b-569f9954315f": {
+   "inside": 0.331,
+   "edge": 0.607,
+   "decision": "carried"
+  },
+  "island-ctrn-31549586-0746-417b-9b1c-742f294a331c": {
+   "inside": 0.283,
+   "edge": 0.255,
+   "decision": "carried"
+  },
+  "island-ctrn-31665116-5060-48c8-8911-aed46121af6a": {
+   "inside": 0.123,
+   "edge": 0.287,
+   "decision": "disputed"
+  },
+  "island-ctrn-318992a5-5127-482d-a86b-54a0412baae2": {
+   "inside": 0.279,
+   "edge": 0.219,
+   "decision": "carried"
+  },
+  "island-ctrn-320f9e2f-d0ce-4ccc-8a27-55c695bdfdfc": {
+   "inside": 0.284,
+   "edge": 0.581,
+   "decision": "carried"
+  },
+  "island-ctrn-3215594d-5c06-4c55-9ba2-911003c7c3b2": {
+   "inside": 0.279,
+   "edge": 0.415,
+   "decision": "carried"
+  },
+  "island-ctrn-324540cb-0cf1-4488-bf7f-bbdc7e58ff0d": {
+   "inside": 0.198,
+   "edge": 0.298,
+   "decision": "carried"
+  },
+  "island-ctrn-32e9c0af-03c6-4b11-854e-168f8aec0018": {
+   "inside": 0.307,
+   "edge": 0.117,
+   "decision": "carried"
+  },
+  "island-ctrn-3385923b-a8b0-4ca7-bf3b-8ef02e2f4c87": {
+   "inside": 0.204,
+   "edge": 0.357,
+   "decision": "carried"
+  },
+  "island-ctrn-33a16543-0356-4af1-a84b-5214b158c7c7": {
+   "inside": 0.328,
+   "edge": 0.183,
+   "decision": "carried"
+  },
+  "island-ctrn-33e6e2f3-1c1c-4711-9f9a-627fc01f9726": {
+   "inside": 0.353,
+   "edge": 0.548,
+   "decision": "carried"
+  },
+  "island-ctrn-34072100-b3d8-44f7-942e-e33e65f0edfe": {
+   "inside": 0.0,
+   "edge": 0.026,
+   "decision": "absent"
+  },
+  "island-ctrn-3419252e-66e1-4c17-8485-ef7af05410d8": {
+   "inside": 0.333,
+   "edge": 0.535,
+   "decision": "carried"
+  },
+  "island-ctrn-3488c2bd-d396-4e8b-8aad-75323bf5d43b": {
+   "inside": 0.284,
+   "edge": 0.256,
+   "decision": "carried"
+  },
+  "island-ctrn-34a43b98-1480-4942-a95e-fc59933a71a3": {
+   "inside": 0.218,
+   "edge": 0.14,
+   "decision": "carried"
+  },
+  "island-ctrn-34bf7ff6-b8a8-430a-b5d3-f5e8f3facd3e": {
+   "inside": 0.11,
+   "edge": 0.128,
+   "decision": "disputed"
+  },
+  "island-ctrn-34c0d015-47d1-4abd-b6c6-dc9b8a53e979": {
+   "inside": 0.263,
+   "edge": 0.19,
+   "decision": "carried"
+  },
+  "island-ctrn-34c43f91-6ba0-4852-acdf-804dd0237766": {
+   "inside": 0.222,
+   "edge": 0.275,
+   "decision": "carried"
+  },
+  "island-ctrn-34eea628-0b85-4131-92dd-0d85498aef80": {
+   "inside": 0.053,
+   "edge": 0.029,
+   "decision": "disputed"
+  },
+  "island-ctrn-351b7ba0-ff01-4f81-a24b-396434efad4c": {
+   "inside": 0.296,
+   "edge": 0.173,
+   "decision": "carried"
+  },
+  "island-ctrn-3567e97f-0279-465a-bab6-c0f4db536e13": {
+   "inside": 0.366,
+   "edge": 0.213,
+   "decision": "carried"
+  },
+  "island-ctrn-35805576-8bc6-4c28-998f-26a7a4486a50": {
+   "inside": 0.338,
+   "edge": 0.332,
+   "decision": "carried"
+  },
+  "island-ctrn-367494e2-ecf9-4f51-967b-24292e20d895": {
+   "inside": 0.327,
+   "edge": 0.304,
+   "decision": "carried"
+  },
+  "island-ctrn-36ab94cf-1770-4859-a022-194d75255806": {
+   "inside": 0.357,
+   "edge": 0.192,
+   "decision": "carried"
+  },
+  "island-ctrn-375aafda-c8ee-44ea-bdc5-4d9fdabb1c47": {
+   "inside": 0.187,
+   "edge": 0.178,
+   "decision": "carried"
+  },
+  "island-ctrn-3762f985-370c-48c8-a793-26ec86e5fc34": {
+   "inside": 0.37,
+   "edge": 0.323,
+   "decision": "carried"
+  },
+  "island-ctrn-37918742-2621-4816-a58c-75222ca96711": {
+   "inside": 0.515,
+   "edge": 0.404,
+   "decision": "carried"
+  },
+  "island-ctrn-381d2c69-9734-4c11-aee3-03d353bcff73": {
+   "inside": 0.318,
+   "edge": 0.29,
+   "decision": "carried"
+  },
+  "island-ctrn-383d58b6-36f3-4c53-8d64-3c555599ccab": {
+   "inside": 0.113,
+   "edge": 0.152,
+   "decision": "disputed"
+  },
+  "island-ctrn-389e82b4-ed65-4235-b975-281d15a1e83f": {
+   "inside": 0.422,
+   "edge": 0.354,
+   "decision": "carried"
+  },
+  "island-ctrn-38ddf012-dbe5-49e2-b52d-08690da36faa": {
+   "inside": 0.249,
+   "edge": 0.145,
+   "decision": "carried"
+  },
+  "island-ctrn-38e32734-a726-4a00-b1fa-c2e05f9fc6a1": {
+   "inside": 0.252,
+   "edge": 0.703,
+   "decision": "carried"
+  },
+  "island-ctrn-39103760-8e1a-4bda-a457-cab115cddf70": {
+   "inside": 0.42,
+   "edge": 0.234,
+   "decision": "carried"
+  },
+  "island-ctrn-394300e9-8b41-4523-8f0a-20f17ed2c4cd": {
+   "inside": 0.27,
+   "edge": 0.265,
+   "decision": "carried"
+  },
+  "island-ctrn-3952cf71-8cb7-4038-a800-0dd5fec6b4ff": {
+   "inside": 0.032,
+   "edge": 0.059,
+   "decision": "absent"
+  },
+  "island-ctrn-397ccf84-161d-4306-b288-14a2ac650da9": {
+   "inside": 0.178,
+   "edge": 0.406,
+   "decision": "carried"
+  },
+  "island-ctrn-39d4b2dd-afa4-4df6-b910-e323cfd931aa": {
+   "inside": 0.409,
+   "edge": 0.421,
+   "decision": "carried"
+  },
+  "island-ctrn-39edb701-cdcc-4f00-9f7c-0812a77467cc": {
+   "inside": 0.248,
+   "edge": 0.392,
+   "decision": "carried"
+  },
+  "island-ctrn-3a064e89-e295-441c-a4cf-47da4b464e39": {
+   "inside": 0.167,
+   "edge": 0.19,
+   "decision": "carried"
+  },
+  "island-ctrn-3a0b105d-f471-4843-aa10-d683a0744cab": {
+   "inside": 0.443,
+   "edge": 0.507,
+   "decision": "carried"
+  },
+  "island-ctrn-3a12518c-8338-4841-afd2-60d7717d6488": {
+   "inside": 0.097,
+   "edge": 0.063,
+   "decision": "disputed"
+  },
+  "island-ctrn-3a19ef79-8c93-4ef3-b90e-f3ba9b3836f2": {
+   "inside": 0.228,
+   "edge": 0.35,
+   "decision": "carried"
+  },
+  "island-ctrn-3a6a17ba-459e-4c6a-9791-eaf4fc4dbeee": {
+   "inside": 0.251,
+   "edge": 0.203,
+   "decision": "carried"
+  },
+  "island-ctrn-3a8e1062-9656-4275-96ec-0635c9b9bcb1": {
+   "inside": 0.333,
+   "edge": 0.603,
+   "decision": "carried"
+  },
+  "island-ctrn-3aa4fb6e-1d71-4b10-9bcb-d2db4b0fbc3d": {
+   "inside": 0.232,
+   "edge": 0.474,
+   "decision": "carried"
+  },
+  "island-ctrn-3aba1edc-0591-4b1d-bc1c-e3315b18845e": {
+   "inside": 0.214,
+   "edge": 0.316,
+   "decision": "carried"
+  },
+  "island-ctrn-3aba63b0-aa1a-4b62-89e2-26e57d5d9a35": {
+   "inside": 0.294,
+   "edge": 0.395,
+   "decision": "carried"
+  },
+  "island-ctrn-3ac29dcb-24a6-489c-a3db-ce488a82dc1b": {
+   "inside": 0.315,
+   "edge": 0.319,
+   "decision": "carried"
+  },
+  "island-ctrn-3b455f83-00ab-4c1e-9c60-73a107a0c6fd": {
+   "inside": 0.0,
+   "edge": 0.0,
+   "decision": "absent"
+  },
+  "island-ctrn-3b4f0f70-dbd6-4eb4-9796-aff03da7794b": {
+   "inside": 0.29,
+   "edge": 0.313,
+   "decision": "carried"
+  },
+  "island-ctrn-3bb553b1-40a8-493c-b395-6c7b9c846579": {
+   "inside": 0.259,
+   "edge": 0.541,
+   "decision": "carried"
+  },
+  "island-ctrn-3bb57499-3f87-42f6-854a-2a85a63994aa": {
+   "inside": 0.264,
+   "edge": 0.234,
+   "decision": "carried"
+  },
+  "island-ctrn-3bb83114-dd71-497c-99c2-1289ad3bdc85": {
+   "inside": 0.272,
+   "edge": 0.302,
+   "decision": "carried"
+  },
+  "island-ctrn-3c0b20cd-cfc7-4806-b9fd-974cac110d77": {
+   "inside": 0.26,
+   "edge": 0.394,
+   "decision": "carried"
+  },
+  "island-ctrn-3c2c424c-e0a6-42d5-b671-054b981f0941": {
+   "inside": 0.27,
+   "edge": 0.263,
+   "decision": "carried"
+  },
+  "island-ctrn-3c2e04f7-4029-4df8-8e69-e4cacd1c526c": {
+   "inside": 0.217,
+   "edge": 0.119,
+   "decision": "carried"
+  },
+  "island-ctrn-3c77a0af-cdcc-43c6-a95e-49c80da8c790": {
+   "inside": 0.404,
+   "edge": 0.494,
+   "decision": "carried"
+  },
+  "island-ctrn-3cb3f3eb-18d0-4112-b3a6-fcc4dcf2550f": {
+   "inside": 0.401,
+   "edge": 0.139,
+   "decision": "carried"
+  },
+  "island-ctrn-3cea649a-b27e-47b5-ae96-677ecf3598de": {
+   "inside": 0.216,
+   "edge": 0.726,
+   "decision": "carried"
+  },
+  "island-ctrn-3d1483d8-b4da-410f-85f3-28d1717bab34": {
+   "inside": 0.176,
+   "edge": 0.218,
+   "decision": "carried"
+  },
+  "island-ctrn-3d3803e4-1636-48e3-93b6-6c1f0dcbc2f5": {
+   "inside": 0.208,
+   "edge": 0.101,
+   "decision": "carried"
+  },
+  "island-ctrn-3d3d2af4-5e4e-4b73-ab59-b93d09413b3f": {
+   "inside": 0.277,
+   "edge": 0.303,
+   "decision": "carried"
+  },
+  "island-ctrn-3d9fdebd-96e3-4f3d-bee2-820f1dddee72": {
+   "inside": 0.228,
+   "edge": 0.206,
+   "decision": "carried"
+  },
+  "island-ctrn-3dbe528f-140a-43e1-9c7c-2911cf568cd9": {
+   "inside": 0.063,
+   "edge": 0.152,
+   "decision": "disputed"
+  },
+  "island-ctrn-3dd288cc-71bc-46dc-a4ab-46add2816edb": {
+   "inside": 0.248,
+   "edge": 0.279,
+   "decision": "carried"
+  },
+  "island-ctrn-3e42b1d0-a999-4b4c-aee8-7a5b228b9c36": {
+   "inside": 0.34,
+   "edge": 0.183,
+   "decision": "carried"
+  },
+  "island-ctrn-3e655be1-f228-49a4-aae0-af5c2c0d63fd": {
+   "inside": 0.199,
+   "edge": 0.267,
+   "decision": "carried"
+  },
+  "island-ctrn-3ec656ed-2881-48a6-938e-5d057713d746": {
+   "inside": 0.204,
+   "edge": 0.509,
+   "decision": "carried"
+  },
+  "island-ctrn-3ecd8420-d4f2-4dcd-ae8a-2dfc33488ecf": {
+   "inside": 0.274,
+   "edge": 0.439,
+   "decision": "carried"
+  },
+  "island-ctrn-3f0bdaf8-83d3-43d7-9bd2-42ac6464ce0d": {
+   "inside": 0.36,
+   "edge": 0.272,
+   "decision": "carried"
+  },
+  "island-ctrn-3f4254b9-7ec5-4d22-a4b5-bcfcbfdc2cec": {
+   "inside": 0.3,
+   "edge": 0.504,
+   "decision": "carried"
+  },
+  "island-ctrn-3f69be86-5f6b-46cb-98ba-911a937083c5": {
+   "inside": 0.421,
+   "edge": 0.633,
+   "decision": "carried"
+  },
+  "island-ctrn-3f6bfc5f-f0d8-4980-b14f-60c238cf6d65": {
+   "inside": 0.316,
+   "edge": 0.256,
+   "decision": "carried"
+  },
+  "island-ctrn-3f759d51-b9dc-4d59-a33a-e087800ee7e0": {
+   "inside": 0.182,
+   "edge": 0.387,
+   "decision": "carried"
+  },
+  "island-ctrn-3f847e32-f267-4041-9c74-49fa1045938a": {
+   "inside": 0.0,
+   "edge": 0.016,
+   "decision": "absent"
+  },
+  "island-ctrn-3f88f12f-a4ff-4447-9646-4990a3b19815": {
+   "inside": 0.224,
+   "edge": 0.142,
+   "decision": "carried"
+  },
+  "island-ctrn-3fb146b2-32cc-4a48-b1d7-ba35df09274f": {
+   "inside": 0.358,
+   "edge": 0.204,
+   "decision": "carried"
+  },
+  "island-ctrn-405fa1b1-59ce-4956-bbca-44d315707d89": {
+   "inside": 0.345,
+   "edge": 0.488,
+   "decision": "carried"
+  },
+  "island-ctrn-406080f7-599b-4aa0-9128-eb93b8a5cc49": {
+   "inside": 0.274,
+   "edge": 0.287,
+   "decision": "carried"
+  },
+  "island-ctrn-407bd62d-a81d-4562-bd5a-93e49e1522f6": {
+   "inside": 0.0,
+   "edge": 0.0,
+   "decision": "absent"
+  },
+  "island-ctrn-409e0b0d-4634-4ed4-abff-668cedb2ce40": {
+   "inside": 0.312,
+   "edge": 0.605,
+   "decision": "carried"
+  },
+  "island-ctrn-40b51e77-a4d3-4702-8b90-9efad50bb7e8": {
+   "inside": 0.277,
+   "edge": 0.309,
+   "decision": "carried"
+  },
+  "island-ctrn-40f8c4d8-586c-4196-826b-af18465a11be": {
+   "inside": 0.204,
+   "edge": 0.234,
+   "decision": "carried"
+  },
+  "island-ctrn-411ef201-e735-41de-85e4-9878b2b45c2b": {
+   "inside": 0.034,
+   "edge": 0.489,
+   "decision": "disputed"
+  },
+  "island-ctrn-4130eaa2-7b75-4817-98e2-1d58fb0e5a6d": {
+   "inside": 0.262,
+   "edge": 0.47,
+   "decision": "carried"
+  },
+  "island-ctrn-41979c63-922d-4230-9a3e-7bbcd715452d": {
+   "inside": 0.272,
+   "edge": 0.408,
+   "decision": "carried"
+  },
+  "island-ctrn-41ba5ab7-248f-4e6a-b24d-3386597832d6": {
+   "inside": 0.214,
+   "edge": 0.717,
+   "decision": "carried"
+  },
+  "island-ctrn-41cdb235-09e5-4ec2-8238-3abefb6d288c": {
+   "inside": 0.283,
+   "edge": 0.317,
+   "decision": "carried"
+  },
+  "island-ctrn-41daf043-f6d0-4c14-a3fe-90313a14c3c9": {
+   "inside": 0.153,
+   "edge": 0.403,
+   "decision": "carried"
+  },
+  "island-ctrn-41f925de-3613-4176-8d5f-22a2defd0714": {
+   "inside": 0.331,
+   "edge": 0.388,
+   "decision": "carried"
+  },
+  "island-ctrn-42124032-0aa9-4d48-ac46-1f1baa61e739": {
+   "inside": 0.306,
+   "edge": 0.514,
+   "decision": "carried"
+  },
+  "island-ctrn-421c4dd1-d5ee-4ec9-af90-ca9cb605fb73": {
+   "inside": 0.128,
+   "edge": 0.333,
+   "decision": "disputed"
+  },
+  "island-ctrn-421e35ac-690f-431b-a4f9-d359b94fcb34": {
+   "inside": 0.391,
+   "edge": 0.277,
+   "decision": "carried"
+  },
+  "island-ctrn-42507e84-74ef-48fa-9f36-602eff986534": {
+   "inside": 0.224,
+   "edge": 0.345,
+   "decision": "carried"
+  },
+  "island-ctrn-42d1f6bb-f3ce-4af1-97f9-5b20ebef7b37": {
+   "inside": 0.287,
+   "edge": 0.168,
+   "decision": "carried"
+  },
+  "island-ctrn-42dd7cf1-6985-407d-adb4-b6b2cd668fc0": {
+   "inside": 0.264,
+   "edge": 0.101,
+   "decision": "carried"
+  },
+  "island-ctrn-4335f6b2-240e-493c-a3ee-5ccf20da9ef4": {
+   "inside": 0.135,
+   "edge": 0.119,
+   "decision": "disputed"
+  },
+  "island-ctrn-43442c50-8b54-4ba3-94f3-3f2a17cd01dd": {
+   "inside": 0.195,
+   "edge": 0.159,
+   "decision": "carried"
+  },
+  "island-ctrn-4373f178-73f8-4d28-a83a-bf5700696002": {
+   "inside": 0.266,
+   "edge": 0.427,
+   "decision": "carried"
+  },
+  "island-ctrn-44020166-87d6-4c0c-b0df-1b2a67cb0d1d": {
+   "inside": 0.273,
+   "edge": 0.34,
+   "decision": "carried"
+  },
+  "island-ctrn-443a1729-2b81-48c2-a7d4-73a3895af212": {
+   "inside": 0.329,
+   "edge": 0.24,
+   "decision": "carried"
+  },
+  "island-ctrn-44425131-38b2-4e00-8f52-677d03b6a4b1": {
+   "inside": 0.087,
+   "edge": 0.161,
+   "decision": "disputed"
+  },
+  "island-ctrn-44606c03-cdf7-4a85-bb16-7f83f5e908f0": {
+   "inside": 0.307,
+   "edge": 0.38,
+   "decision": "carried"
+  },
+  "island-ctrn-4462d09c-0810-41ac-88d2-e23ac1dd9633": {
+   "inside": 0.279,
+   "edge": 0.389,
+   "decision": "carried"
+  },
+  "island-ctrn-44a8b243-b941-4632-81a3-2d407a933c85": {
+   "inside": 0.23,
+   "edge": 0.195,
+   "decision": "carried"
+  },
+  "island-ctrn-44aad6bd-e5be-4ae7-9a5b-3c6cd505e67b": {
+   "inside": 0.235,
+   "edge": 0.479,
+   "decision": "carried"
+  },
+  "island-ctrn-44c8d581-3060-408d-b483-07b79fb2bdf7": {
+   "inside": 0.218,
+   "edge": 0.321,
+   "decision": "carried"
+  },
+  "island-ctrn-44cda232-3baa-47a8-84af-fbd5dffbc69f": {
+   "inside": 0.384,
+   "edge": 0.228,
+   "decision": "carried"
+  },
+  "island-ctrn-4516102f-05da-4554-a2b2-54dd41cd68c2": {
+   "inside": 0.425,
+   "edge": 0.431,
+   "decision": "carried"
+  },
+  "island-ctrn-454c66ad-d0ed-4481-9211-fc300d68a979": {
+   "inside": 0.316,
+   "edge": 0.216,
+   "decision": "carried"
+  },
+  "island-ctrn-455b20b5-cb0e-482f-a05e-5526d2cf225f": {
+   "inside": 0.301,
+   "edge": 0.118,
+   "decision": "carried"
+  },
+  "island-ctrn-455edf82-74bc-4c90-aa2f-f7f96bafa598": {
+   "inside": 0.297,
+   "edge": 0.196,
+   "decision": "carried"
+  },
+  "island-ctrn-45a50ab6-9684-4bfa-94a6-dc9c1629416e": {
+   "inside": 0.351,
+   "edge": 0.689,
+   "decision": "carried"
+  },
+  "island-ctrn-45d4d7ce-6a34-4ff6-83b1-07a5625e51d4": {
+   "inside": 0.247,
+   "edge": 0.214,
+   "decision": "carried"
+  },
+  "island-ctrn-45e45f5c-5414-4231-b6f6-551406f18d4e": {
+   "inside": 0.307,
+   "edge": 0.203,
+   "decision": "carried"
+  },
+  "island-ctrn-4640476d-097f-4c35-81b7-e51fa158365a": {
+   "inside": 0.275,
+   "edge": 0.256,
+   "decision": "carried"
+  },
+  "island-ctrn-46486760-000f-4663-9712-c3652bd7fd4d": {
+   "inside": 0.273,
+   "edge": 0.314,
+   "decision": "carried"
+  },
+  "island-ctrn-466da703-33ab-45d7-b802-e8dc78223efa": {
+   "inside": 0.682,
+   "edge": 0.289,
+   "decision": "carried"
+  },
+  "island-ctrn-46a06307-38c6-4015-9124-9d70c7dbf1f1": {
+   "inside": 0.116,
+   "edge": 0.391,
+   "decision": "disputed"
+  },
+  "island-ctrn-4719e93c-e71f-438a-ad15-25474a64f4c5": {
+   "inside": 0.085,
+   "edge": 0.174,
+   "decision": "disputed"
+  },
+  "island-ctrn-472c932f-6d30-4687-bd3b-4b2ee5bb232f": {
+   "inside": 0.287,
+   "edge": 0.211,
+   "decision": "carried"
+  },
+  "island-ctrn-4753044f-4f14-43ed-a60f-d905224d296e": {
+   "inside": 0.25,
+   "edge": 0.106,
+   "decision": "carried"
+  },
+  "island-ctrn-477570c1-7d01-455b-9b21-aa5ca8cb843d": {
+   "inside": 0.251,
+   "edge": 0.543,
+   "decision": "carried"
+  },
+  "island-ctrn-47832f27-7a4e-4a45-883a-92ba3d1b932c": {
+   "inside": 0.187,
+   "edge": 0.52,
+   "decision": "carried"
+  },
+  "island-ctrn-47ae67d1-08b4-4df2-b9db-50f9c8f3c63e": {
+   "inside": 0.267,
+   "edge": 0.196,
+   "decision": "carried"
+  },
+  "island-ctrn-48104f7b-2d49-4def-a353-e1b1ec98ad93": {
+   "inside": 0.235,
+   "edge": 0.347,
+   "decision": "carried"
+  },
+  "island-ctrn-482b078b-dd76-410d-a03e-a14b2f551e37": {
+   "inside": 0.217,
+   "edge": 0.168,
+   "decision": "carried"
+  },
+  "island-ctrn-482f0d38-c2dc-4f13-9e56-3f32316e1aee": {
+   "inside": 0.388,
+   "edge": 0.326,
+   "decision": "carried"
+  },
+  "island-ctrn-484e3756-3a65-4293-8886-e34f5cc7bb41": {
+   "inside": 0.177,
+   "edge": 0.129,
+   "decision": "carried"
+  },
+  "island-ctrn-485dadee-463a-49f8-8c6f-4d2861803948": {
+   "inside": 0.27,
+   "edge": 0.466,
+   "decision": "carried"
+  },
+  "island-ctrn-48971d9a-dadb-4493-acf8-ece039c1d4ab": {
+   "inside": 0.286,
+   "edge": 0.424,
+   "decision": "carried"
+  },
+  "island-ctrn-48af0321-2408-428b-ae32-a33722d8ccf8": {
+   "inside": 0.15,
+   "edge": 0.092,
+   "decision": "carried"
+  },
+  "island-ctrn-48f45d73-47d3-444b-b111-9f3b083ee0fd": {
+   "inside": 0.452,
+   "edge": 0.251,
+   "decision": "carried"
+  },
+  "island-ctrn-4904f0bc-ca46-4398-b355-543efbc4884f": {
+   "inside": 0.288,
+   "edge": 0.185,
+   "decision": "carried"
+  },
+  "island-ctrn-4912d26d-7d16-48ec-b62d-1e63c73960db": {
+   "inside": 0.439,
+   "edge": 0.26,
+   "decision": "carried"
+  },
+  "island-ctrn-4963c81f-e656-43b7-9859-495f0ddd74fa": {
+   "inside": 0.219,
+   "edge": 0.27,
+   "decision": "carried"
+  },
+  "island-ctrn-4986eeb2-e0a5-4c10-9d20-08298c7c9e1f": {
+   "inside": 0.34,
+   "edge": 0.136,
+   "decision": "carried"
+  },
+  "island-ctrn-49a87d6d-2387-4896-89b7-5ab441f30fa8": {
+   "inside": 0.326,
+   "edge": 0.668,
+   "decision": "carried"
+  },
+  "island-ctrn-49ef4c68-2a87-4304-9929-2eb08a1a5c6d": {
+   "inside": 0.0,
+   "edge": 0.04,
+   "decision": "absent"
+  },
+  "island-ctrn-4a117eea-ce8d-4c58-b461-2191695a7d9a": {
+   "inside": 0.228,
+   "edge": 0.192,
+   "decision": "carried"
+  },
+  "island-ctrn-4a594bd4-4828-4505-814d-6bb2d8d8d24f": {
+   "inside": 0.211,
+   "edge": 0.5,
+   "decision": "carried"
+  },
+  "island-ctrn-4ac4bbf4-bf7b-4acb-8469-3f44efc9d6ac": {
+   "inside": 0.357,
+   "edge": 0.353,
+   "decision": "carried"
+  },
+  "island-ctrn-4b04b615-2015-431b-a839-d053f8c4d14b": {
+   "inside": 0.309,
+   "edge": 0.484,
+   "decision": "carried"
+  },
+  "island-ctrn-4b2016a9-adc8-497f-ade1-79db40dce7d9": {
+   "inside": 0.006,
+   "edge": 0.133,
+   "decision": "absent"
+  },
+  "island-ctrn-4b4ee00a-5f70-4b5e-9bee-294d79d78f03": {
+   "inside": 0.178,
+   "edge": 0.208,
+   "decision": "carried"
+  },
+  "island-ctrn-4b73c88c-4873-46ba-9456-8c99cba179ad": {
+   "inside": 0.241,
+   "edge": 0.363,
+   "decision": "carried"
+  },
+  "island-ctrn-4b9a8d65-57be-402a-a85c-543246026e59": {
+   "inside": 0.217,
+   "edge": 0.616,
+   "decision": "carried"
+  },
+  "island-ctrn-4bd816f7-e7ef-4be7-b726-a8960652e1a1": {
+   "inside": 0.265,
+   "edge": 0.298,
+   "decision": "carried"
+  },
+  "island-ctrn-4c366319-2cfa-4b90-b3d2-fde7cf24befb": {
+   "inside": 0.0,
+   "edge": 0.0,
+   "decision": "absent"
+  },
+  "island-ctrn-4c7f8e8e-b934-4b1b-b8f1-906f40d1cf6b": {
+   "inside": 0.073,
+   "edge": 0.291,
+   "decision": "disputed"
+  },
+  "island-ctrn-4ca286c4-852d-4c52-98e1-6ec4edfcda4c": {
+   "inside": 0.211,
+   "edge": 0.425,
+   "decision": "carried"
+  },
+  "island-ctrn-4cacf8fe-17c1-4c2a-a226-26c6a09de36a": {
+   "inside": 0.263,
+   "edge": 0.488,
+   "decision": "carried"
+  },
+  "island-ctrn-4ce50954-542f-4251-ba8e-a839ff124228": {
+   "inside": 0.0,
+   "edge": 0.0,
+   "decision": "absent"
+  },
+  "island-ctrn-4ce8bdb4-5420-4481-abe7-0eaa7e882b5a": {
+   "inside": 0.167,
+   "edge": 0.175,
+   "decision": "carried"
+  },
+  "island-ctrn-4d4df597-1121-4f6c-bf75-e5feaa3f81a1": {
+   "inside": 0.161,
+   "edge": 0.58,
+   "decision": "carried"
+  },
+  "island-ctrn-4d61a0d8-aedd-4dfe-bd11-1b1e6c29a9e7": {
+   "inside": 0.25,
+   "edge": 0.508,
+   "decision": "carried"
+  },
+  "island-ctrn-4d6f43ef-594a-4838-8be9-6d6be1be1889": {
+   "inside": 0.357,
+   "edge": 0.188,
+   "decision": "carried"
+  },
+  "island-ctrn-4da50bd8-71a9-416d-b1a0-7442d25d5470": {
+   "inside": 0.2,
+   "edge": 0.224,
+   "decision": "carried"
+  },
+  "island-ctrn-4dca8ad7-6b3b-4225-a702-5bd8aa324243": {
+   "inside": 0.31,
+   "edge": 0.13,
+   "decision": "carried"
+  },
+  "island-ctrn-4e777ef5-ec62-470b-a4ff-7b6ac202ee33": {
+   "inside": 0.245,
+   "edge": 0.334,
+   "decision": "carried"
+  },
+  "island-ctrn-4f203092-191e-4811-bb89-78b6064802fd": {
+   "inside": 0.326,
+   "edge": 0.233,
+   "decision": "carried"
+  },
+  "island-ctrn-4f9a0bb7-45d9-4de1-9179-0d8474e4d066": {
+   "inside": 0.0,
+   "edge": 0.0,
+   "decision": "absent"
+  },
+  "island-ctrn-4fadec73-3abd-44af-845a-27d6b2caf739": {
+   "inside": 0.0,
+   "edge": 0.0,
+   "decision": "absent"
+  },
+  "island-ctrn-4fc6de99-cf37-4f51-a397-9741b53fcd80": {
+   "inside": 0.196,
+   "edge": 0.474,
+   "decision": "carried"
+  },
+  "island-ctrn-4fe09c28-cfa1-4329-976b-b434b495ef84": {
+   "inside": 0.18,
+   "edge": 0.188,
+   "decision": "carried"
+  },
+  "island-ctrn-4feb8f15-cfa4-4e9a-b30e-802c6fb012e4": {
+   "inside": 0.266,
+   "edge": 0.613,
+   "decision": "carried"
+  },
+  "island-ctrn-4ffef383-fa28-49ad-8cd8-7ab21ac9395f": {
+   "inside": 0.277,
+   "edge": 0.413,
+   "decision": "carried"
+  },
+  "island-ctrn-50d32009-1fdb-4a4a-ac28-058b90fb43e6": {
+   "inside": 0.279,
+   "edge": 0.161,
+   "decision": "carried"
+  },
+  "island-ctrn-5126bd5b-454a-4100-b6de-020b8a417ed4": {
+   "inside": 0.317,
+   "edge": 0.308,
+   "decision": "carried"
+  },
+  "island-ctrn-51496038-a479-45fa-86e7-979d5398b2fb": {
+   "inside": 0.292,
+   "edge": 0.441,
+   "decision": "carried"
+  },
+  "island-ctrn-518d21da-bddc-47af-81b2-327ce8ed5f1c": {
+   "inside": 0.243,
+   "edge": 0.149,
+   "decision": "carried"
+  },
+  "island-ctrn-51ae4a72-ac95-4994-b17e-d96b8005a7a7": {
+   "inside": 0.172,
+   "edge": 0.189,
+   "decision": "carried"
+  },
+  "island-ctrn-51b0d3c7-4033-4016-9321-1029f1708deb": {
+   "inside": 0.36,
+   "edge": 0.322,
+   "decision": "carried"
+  },
+  "island-ctrn-51ca8fee-e03c-4427-97f2-8b85e4643108": {
+   "inside": 0.242,
+   "edge": 0.495,
+   "decision": "carried"
+  },
+  "island-ctrn-51d44379-4ab0-415d-9435-836e3b3b4cee": {
+   "inside": 0.324,
+   "edge": 0.268,
+   "decision": "carried"
+  },
+  "island-ctrn-51d8a057-68f8-40fd-bbb5-6082448089ff": {
+   "inside": 0.297,
+   "edge": 0.375,
+   "decision": "carried"
+  },
+  "island-ctrn-51fe79b8-b80c-4528-86a7-cda797432f7c": {
+   "inside": 0.188,
+   "edge": 0.688,
+   "decision": "carried"
+  },
+  "island-ctrn-520bac50-4893-4919-86d6-f712d2a893f3": {
+   "inside": 0.197,
+   "edge": 0.791,
+   "decision": "carried"
+  },
+  "island-ctrn-521a8cea-f0f0-41d0-bff7-298592564067": {
+   "inside": 0.524,
+   "edge": 0.492,
+   "decision": "carried"
+  },
+  "island-ctrn-522528a6-9b5d-4f3d-ae39-724169fb0563": {
+   "inside": 0.193,
+   "edge": 0.173,
+   "decision": "carried"
+  },
+  "island-ctrn-52b6c0c3-c902-411c-aa76-a29ea4d82a53": {
+   "inside": 0.252,
+   "edge": 0.151,
+   "decision": "carried"
+  },
+  "island-ctrn-52cb9ef1-d836-470a-9606-76d68a177e38": {
+   "inside": 0.389,
+   "edge": 0.209,
+   "decision": "carried"
+  },
+  "island-ctrn-53154fd8-a486-415d-95f3-2a4fab8d2579": {
+   "inside": 0.228,
+   "edge": 0.383,
+   "decision": "carried"
+  },
+  "island-ctrn-5315e955-e1e5-4054-9922-83f11faa6345": {
+   "inside": 0.223,
+   "edge": 0.674,
+   "decision": "carried"
+  },
+  "island-ctrn-5382419d-2ab2-4395-925c-4f5d09d47ab4": {
+   "inside": 0.101,
+   "edge": 0.281,
+   "decision": "disputed"
+  },
+  "island-ctrn-53cd1200-8037-463b-a3a5-1123e5524e79": {
+   "inside": 0.212,
+   "edge": 0.158,
+   "decision": "carried"
+  },
+  "island-ctrn-54090fef-81c1-4c1b-9484-a2ce17db0d8f": {
+   "inside": 0.317,
+   "edge": 0.435,
+   "decision": "carried"
+  },
+  "island-ctrn-542cc6b2-d6ee-41e0-9816-e231e949c7ae": {
+   "inside": 0.165,
+   "edge": 0.119,
+   "decision": "carried"
+  },
+  "island-ctrn-544eca76-4e8f-4bdf-ab32-14b807c0ef3d": {
+   "inside": 0.249,
+   "edge": 0.163,
+   "decision": "carried"
+  },
+  "island-ctrn-546c6675-2522-470a-b35b-06237626f15f": {
+   "inside": 0.253,
+   "edge": 0.42,
+   "decision": "carried"
+  },
+  "island-ctrn-54d3a5fd-7874-4cee-89e1-96163b776d2a": {
+   "inside": 0.304,
+   "edge": 0.193,
+   "decision": "carried"
+  },
+  "island-ctrn-552febee-6eff-40ab-aa37-99e8fa838148": {
+   "inside": 0.273,
+   "edge": 0.142,
+   "decision": "carried"
+  },
+  "island-ctrn-55f1ecaf-3095-4ecc-8e92-a185f24035e9": {
+   "inside": 0.2,
+   "edge": 0.594,
+   "decision": "carried"
+  },
+  "island-ctrn-55f4e4a2-810c-46f3-98fa-153d31b0cec3": {
+   "inside": 0.246,
+   "edge": 0.107,
+   "decision": "carried"
+  },
+  "island-ctrn-56a1e09d-0768-4a85-ae52-23715f15ba56": {
+   "inside": 0.248,
+   "edge": 0.369,
+   "decision": "carried"
+  },
+  "island-ctrn-5778fdfc-ae36-4fe1-998b-7cf3ab3e5558": {
+   "inside": 0.306,
+   "edge": 0.59,
+   "decision": "carried"
+  },
+  "island-ctrn-5785a12d-0554-4f84-a2f8-e67b3e1ccffc": {
+   "inside": 0.304,
+   "edge": 0.234,
+   "decision": "carried"
+  },
+  "island-ctrn-584c37bf-e5d1-4278-bc19-9d0cb236c27c": {
+   "inside": 0.565,
+   "edge": 0.341,
+   "decision": "carried"
+  },
+  "island-ctrn-5888416e-99f2-451f-b7e0-8e1cb376be09": {
+   "inside": 0.33,
+   "edge": 0.347,
+   "decision": "carried"
+  },
+  "island-ctrn-58a3db02-9c54-4ae8-b442-6063b33f57b2": {
+   "inside": 0.206,
+   "edge": 0.325,
+   "decision": "carried"
+  },
+  "island-ctrn-58f7f26c-9f13-4032-9fe4-29fc2a370bba": {
+   "inside": 0.39,
+   "edge": 0.321,
+   "decision": "carried"
+  },
+  "island-ctrn-59005ed0-e61a-48d7-83a2-5c620f70ac13": {
+   "inside": 0.24,
+   "edge": 0.651,
+   "decision": "carried"
+  },
+  "island-ctrn-59d6aaa6-2788-4f13-bf64-bd762f9eb76e": {
+   "inside": 0.248,
+   "edge": 0.457,
+   "decision": "carried"
+  },
+  "island-ctrn-59f6473c-02c4-4263-b76f-9a7c99a76929": {
+   "inside": 0.27,
+   "edge": 0.292,
+   "decision": "carried"
+  },
+  "island-ctrn-5a015461-a58d-4a51-9339-36a26d9c0553": {
+   "inside": 0.272,
+   "edge": 0.232,
+   "decision": "carried"
+  },
+  "island-ctrn-5a901e23-7b97-48c2-9576-dd199f9419fd": {
+   "inside": 0.294,
+   "edge": 0.157,
+   "decision": "carried"
+  },
+  "island-ctrn-5aa72b09-fc86-482c-9614-ee9667db57ca": {
+   "inside": 0.2,
+   "edge": 0.169,
+   "decision": "carried"
+  },
+  "island-ctrn-5aae62f3-488d-4a9c-acc9-93d1c4145cbe": {
+   "inside": 0.272,
+   "edge": 0.449,
+   "decision": "carried"
+  },
+  "island-ctrn-5b2f7048-e482-4f71-832d-392fa8dd35d3": {
+   "inside": 0.315,
+   "edge": 0.323,
+   "decision": "carried"
+  },
+  "island-ctrn-5b3aebf2-eeab-451c-9241-cd0f03f5dba4": {
+   "inside": 0.28,
+   "edge": 0.189,
+   "decision": "carried"
+  },
+  "island-ctrn-5bbc996e-1fed-44b5-90f5-0b611d57a0d9": {
+   "inside": 0.257,
+   "edge": 0.525,
+   "decision": "carried"
+  },
+  "island-ctrn-5bc72f19-5917-42e2-92e0-3732cb630cd0": {
+   "inside": 0.213,
+   "edge": 0.627,
+   "decision": "carried"
+  },
+  "island-ctrn-5bcabb16-74b1-445d-a1b0-ab83baa3e3fd": {
+   "inside": 0.386,
+   "edge": 0.384,
+   "decision": "carried"
+  },
+  "island-ctrn-5c823bf1-da10-4eae-a83c-f722651795d1": {
+   "inside": 0.0,
+   "edge": 0.0,
+   "decision": "absent"
+  },
+  "island-ctrn-5d65fd94-062c-4880-a65a-ac98ed152b00": {
+   "inside": 0.243,
+   "edge": 0.466,
+   "decision": "carried"
+  },
+  "island-ctrn-5ddbe64c-146a-4da7-aae6-78839fde8eea": {
+   "inside": 0.394,
+   "edge": 0.212,
+   "decision": "carried"
+  },
+  "island-ctrn-5de95afc-0115-469d-9d4c-440274a07d18": {
+   "inside": 0.273,
+   "edge": 0.382,
+   "decision": "carried"
+  },
+  "island-ctrn-5e0720d4-e947-464a-ba28-ab4d7054ba2f": {
+   "inside": 0.327,
+   "edge": 0.334,
+   "decision": "carried"
+  },
+  "island-ctrn-5e49f964-5f47-484d-893d-927e38230a2a": {
+   "inside": 0.295,
+   "edge": 0.315,
+   "decision": "carried"
+  },
+  "island-ctrn-5e707a24-66ab-402d-a47e-7fc868f63815": {
+   "inside": 0.231,
+   "edge": 0.14,
+   "decision": "carried"
+  },
+  "island-ctrn-5eb35432-8f3f-4aac-b6a0-b8ff6f686fa4": {
+   "inside": 0.19,
+   "edge": 0.23,
+   "decision": "carried"
+  },
+  "island-ctrn-5ef7f32f-d6fe-4515-a153-d7cfd209cba8": {
+   "inside": 0.0,
+   "edge": 0.0,
+   "decision": "absent"
+  },
+  "island-ctrn-5f8730a6-48e5-46be-ad7f-8f522ce21be5": {
+   "inside": 0.257,
+   "edge": 0.378,
+   "decision": "carried"
+  },
+  "island-ctrn-5f9c5a50-0b2d-4aab-9462-edf4f9c5b879": {
+   "inside": 0.214,
+   "edge": 0.493,
+   "decision": "carried"
+  },
+  "island-ctrn-5fa2e0f4-0401-450e-bad4-954edc4cb021": {
+   "inside": 0.23,
+   "edge": 0.394,
+   "decision": "carried"
+  },
+  "island-ctrn-5febe939-7861-4900-9cf2-900689d527b4": {
+   "inside": 0.299,
+   "edge": 0.225,
+   "decision": "carried"
+  },
+  "island-ctrn-602f8f99-f099-4229-889a-2909b006d3b6": {
+   "inside": 0.285,
+   "edge": 0.344,
+   "decision": "carried"
+  },
+  "island-ctrn-604a5b53-ca24-4c37-890f-52ff233261fd": {
+   "inside": 0.22,
+   "edge": 0.144,
+   "decision": "carried"
+  },
+  "island-ctrn-60513161-e681-4cf0-8ea2-7e6113d89c3a": {
+   "inside": 0.188,
+   "edge": 0.514,
+   "decision": "carried"
+  },
+  "island-ctrn-60da2a08-d9a8-47b9-8d78-1ce5e36956c4": {
+   "inside": 0.273,
+   "edge": 0.338,
+   "decision": "carried"
+  },
+  "island-ctrn-61174985-2bee-4562-9d2b-f7adfa9f169a": {
+   "inside": 0.217,
+   "edge": 0.367,
+   "decision": "carried"
+  },
+  "island-ctrn-617b08f9-8306-46b3-a951-e22b4a77048e": {
+   "inside": 0.143,
+   "edge": 0.165,
+   "decision": "disputed"
+  },
+  "island-ctrn-61c05d75-163a-4ad8-8231-6ef8ad224f2e": {
+   "inside": 0.264,
+   "edge": 0.256,
+   "decision": "carried"
+  },
+  "island-ctrn-61f7b3d3-cb4e-41d8-814e-8d99baa170d0": {
+   "inside": 0.346,
+   "edge": 0.172,
+   "decision": "carried"
+  },
+  "island-ctrn-6200b702-2419-4cba-9f8c-30e1ebcb7251": {
+   "inside": 0.228,
+   "edge": 0.131,
+   "decision": "carried"
+  },
+  "island-ctrn-6206b3ee-bb18-4e97-b9ed-5bcc015efe8f": {
+   "inside": 0.179,
+   "edge": 0.225,
+   "decision": "carried"
+  },
+  "island-ctrn-6213b4eb-f14e-46fd-b50f-f9b8279fb25a": {
+   "inside": 0.739,
+   "edge": 0.236,
+   "decision": "carried"
+  },
+  "island-ctrn-622098b8-e054-4ba4-82f9-85d4efca6324": {
+   "inside": 0.032,
+   "edge": 0.051,
+   "decision": "absent"
+  },
+  "island-ctrn-627a89f9-d399-4569-85a6-fce3e9ea2f30": {
+   "inside": 0.0,
+   "edge": 0.0,
+   "decision": "absent"
+  },
+  "island-ctrn-634ae794-68f2-44e5-a3ae-f4e65d3feae5": {
+   "inside": 0.285,
+   "edge": 0.345,
+   "decision": "carried"
+  },
+  "island-ctrn-63776950-275f-4b69-ab2f-686357a191aa": {
+   "inside": 0.314,
+   "edge": 0.209,
+   "decision": "carried"
+  },
+  "island-ctrn-6380b97e-79ea-47da-9379-bbdc28552d79": {
+   "inside": 0.145,
+   "edge": 0.263,
+   "decision": "disputed"
+  },
+  "island-ctrn-63aad8b1-f008-45ee-aba9-977607b6cc09": {
+   "inside": 0.601,
+   "edge": 0.416,
+   "decision": "carried"
+  },
+  "island-ctrn-63ac1c7e-87db-4115-a1d7-b36aa0b7509a": {
+   "inside": 0.292,
+   "edge": 0.338,
+   "decision": "carried"
+  },
+  "island-ctrn-63df5751-7955-4f28-ba16-1b57da4e5e7c": {
+   "inside": 0.436,
+   "edge": 0.467,
+   "decision": "carried"
+  },
+  "island-ctrn-63f158ab-d143-4d93-9720-b25ebc10154a": {
+   "inside": 0.269,
+   "edge": 0.202,
+   "decision": "carried"
+  },
+  "island-ctrn-6424d2e3-5705-4d50-a400-d6a9c61cc1be": {
+   "inside": 0.235,
+   "edge": 0.344,
+   "decision": "carried"
+  },
+  "island-ctrn-648024ef-b2e1-4fec-a426-233055c473d9": {
+   "inside": 0.204,
+   "edge": 0.217,
+   "decision": "carried"
+  },
+  "island-ctrn-648276e3-22ad-430a-88cf-538765e1e49f": {
+   "inside": 0.444,
+   "edge": 0.394,
+   "decision": "carried"
+  },
+  "island-ctrn-6491039c-3b37-40fb-a9cf-de79a8e0c951": {
+   "inside": 0.336,
+   "edge": 0.309,
+   "decision": "carried"
+  },
+  "island-ctrn-649cbcb8-aa0c-4521-81a9-887523a18862": {
+   "inside": 0.223,
+   "edge": 0.341,
+   "decision": "carried"
+  },
+  "island-ctrn-64eebc33-0b1d-4498-b39f-9d8c7e8abbf2": {
+   "inside": 0.448,
+   "edge": 0.344,
+   "decision": "carried"
+  },
+  "island-ctrn-6597134f-b611-4cb5-95ba-799d9f123733": {
+   "inside": 0.223,
+   "edge": 0.751,
+   "decision": "carried"
+  },
+  "island-ctrn-65a15c3d-4d2b-42eb-ab0b-ab4a538ff907": {
+   "inside": 0.479,
+   "edge": 0.253,
+   "decision": "carried"
+  },
+  "island-ctrn-65da633d-215a-45c7-95de-f8ae7bf5767d": {
+   "inside": 0.567,
+   "edge": 0.648,
+   "decision": "carried"
+  },
+  "island-ctrn-65f0ea25-e3ba-4865-bef8-1b6418f1db3c": {
+   "inside": 0.26,
+   "edge": 0.114,
+   "decision": "carried"
+  },
+  "island-ctrn-66009a81-5ee6-41f2-b04c-d4af7fa618c4": {
+   "inside": 0.0,
+   "edge": 0.062,
+   "decision": "absent"
+  },
+  "island-ctrn-660759d7-e56c-4e27-ba05-dc2ad08bb80e": {
+   "inside": 0.293,
+   "edge": 0.29,
+   "decision": "carried"
+  },
+  "island-ctrn-661b7627-d917-46e1-97f3-91e2836f5f86": {
+   "inside": 0.116,
+   "edge": 0.275,
+   "decision": "disputed"
+  },
+  "island-ctrn-662dc012-ac6c-4118-bf58-bcd97446bcbc": {
+   "inside": 0.266,
+   "edge": 0.162,
+   "decision": "carried"
+  },
+  "island-ctrn-66311d9c-62d9-4722-be62-9fcdcee39b93": {
+   "inside": 0.233,
+   "edge": 0.323,
+   "decision": "carried"
+  },
+  "island-ctrn-66496702-950c-45db-a3b5-46c63f05c8c4": {
+   "inside": 0.24,
+   "edge": 0.64,
+   "decision": "carried"
+  },
+  "island-ctrn-668cb1b8-8217-4bf0-87fc-477ba199b05d": {
+   "inside": 0.285,
+   "edge": 0.211,
+   "decision": "carried"
+  },
+  "island-ctrn-67734ede-6411-41c0-8bf6-df8def08f337": {
+   "inside": 0.0,
+   "edge": 0.22,
+   "decision": "disputed"
+  },
+  "island-ctrn-67c66bd7-fa59-48fa-a9a4-3a2c57d0a584": {
+   "inside": 0.188,
+   "edge": 0.31,
+   "decision": "carried"
+  },
+  "island-ctrn-67f0778b-a0ac-4b92-88cf-2ddd2bd80a44": {
+   "inside": 0.148,
+   "edge": 0.207,
+   "decision": "disputed"
+  },
+  "island-ctrn-682ab4a6-54b1-412f-a1b8-246cc58f6ff4": {
+   "inside": 0.211,
+   "edge": 0.403,
+   "decision": "carried"
+  },
+  "island-ctrn-6841da8c-b140-45f9-8382-0cae0f262f7e": {
+   "inside": 0.27,
+   "edge": 0.614,
+   "decision": "carried"
+  },
+  "island-ctrn-68f50569-46d2-4e8b-a248-b98bcca6c2e9": {
+   "inside": 0.242,
+   "edge": 0.224,
+   "decision": "carried"
+  },
+  "island-ctrn-68fed448-464f-4791-8a4a-7b51f5d403a5": {
+   "inside": 0.207,
+   "edge": 0.658,
+   "decision": "carried"
+  },
+  "island-ctrn-6900dddc-02a3-4b60-8db7-bb56966f44f3": {
+   "inside": 0.297,
+   "edge": 0.247,
+   "decision": "carried"
+  },
+  "island-ctrn-695c71eb-8ea8-4665-990d-5658cd83e6aa": {
+   "inside": 0.272,
+   "edge": 0.244,
+   "decision": "carried"
+  },
+  "island-ctrn-69d0efe7-c848-483a-8016-084797763e13": {
+   "inside": 0.315,
+   "edge": 0.22,
+   "decision": "carried"
+  },
+  "island-ctrn-6a19fa4c-0a38-48ea-bd7f-a4c067407971": {
+   "inside": 0.43,
+   "edge": 0.236,
+   "decision": "carried"
+  },
+  "island-ctrn-6a77a51b-af2c-4e52-a349-d3390798cdf4": {
+   "inside": 0.06,
+   "edge": 0.361,
+   "decision": "disputed"
+  },
+  "island-ctrn-6ab9a9b0-1efa-465e-9d0a-a2e284108ae4": {
+   "inside": 0.112,
+   "edge": 0.153,
+   "decision": "disputed"
+  },
+  "island-ctrn-6acbf228-a6f3-4aa4-85f8-3dc25323afb5": {
+   "inside": 0.347,
+   "edge": 0.287,
+   "decision": "carried"
+  },
+  "island-ctrn-6b03ebf2-ae39-439e-9721-2cd85ed5b9ec": {
+   "inside": 0.417,
+   "edge": 0.179,
+   "decision": "carried"
+  },
+  "island-ctrn-6b0b02a0-87eb-4405-ac59-ddbfb7be127f": {
+   "inside": 0.335,
+   "edge": 0.337,
+   "decision": "carried"
+  },
+  "island-ctrn-6b391e67-8f8e-4124-94d9-3c2d61e80458": {
+   "inside": 0.276,
+   "edge": 0.372,
+   "decision": "carried"
+  },
+  "island-ctrn-6b88b49b-de67-45f3-9c93-da3408c1152c": {
+   "inside": 0.157,
+   "edge": 0.197,
+   "decision": "carried"
+  },
+  "island-ctrn-6ba3ff0b-aad4-4269-8010-b15c918b0799": {
+   "inside": 0.197,
+   "edge": 0.451,
+   "decision": "carried"
+  },
+  "island-ctrn-6bbd2061-7dd9-47fb-929f-28de28bed26e": {
+   "inside": 0.24,
+   "edge": 0.481,
+   "decision": "carried"
+  },
+  "island-ctrn-6c82a3bd-448b-4d5d-9c03-7480f625e5b8": {
+   "inside": 0.016,
+   "edge": 0.401,
+   "decision": "disputed"
+  },
+  "island-ctrn-6c8317d7-2910-4210-a418-62029fa8b18c": {
+   "inside": 0.145,
+   "edge": 0.189,
+   "decision": "disputed"
+  },
+  "island-ctrn-6c9f4310-e6f3-4d71-8225-c452f983c022": {
+   "inside": 0.282,
+   "edge": 0.24,
+   "decision": "carried"
+  },
+  "island-ctrn-6ccbff66-5474-49fc-9877-bbacfaa329f3": {
+   "inside": 0.211,
+   "edge": 0.635,
+   "decision": "carried"
+  },
+  "island-ctrn-6ce8d0be-c38c-4927-bf48-39f768a13142": {
+   "inside": 0.293,
+   "edge": 0.325,
+   "decision": "carried"
+  },
+  "island-ctrn-6d413965-f227-4851-8e82-312c20e89117": {
+   "inside": 0.4,
+   "edge": 0.283,
+   "decision": "carried"
+  },
+  "island-ctrn-6dca0633-992a-47ec-aa7a-35846716c1f2": {
+   "inside": 0.33,
+   "edge": 0.184,
+   "decision": "carried"
+  },
+  "island-ctrn-6df8208b-69af-45f1-8385-8ce8d5f50cab": {
+   "inside": 0.247,
+   "edge": 0.184,
+   "decision": "carried"
+  },
+  "island-ctrn-6e4bd5c1-a201-4423-9574-06dedb10e865": {
+   "inside": 0.0,
+   "edge": 0.041,
+   "decision": "absent"
+  },
+  "island-ctrn-6e535e17-92b2-4912-adab-bfb028754d71": {
+   "inside": 0.25,
+   "edge": 0.368,
+   "decision": "carried"
+  },
+  "island-ctrn-6ee0e3ee-78f6-4294-bb3f-61ab28068b03": {
+   "inside": 0.206,
+   "edge": 0.172,
+   "decision": "carried"
+  },
+  "island-ctrn-6fbdce02-490c-4ddc-b7f4-529c35bae23d": {
+   "inside": 0.202,
+   "edge": 0.358,
+   "decision": "carried"
+  },
+  "island-ctrn-705fbd7d-83ef-4dcc-bf29-649253b1e616": {
+   "inside": 0.335,
+   "edge": 0.093,
+   "decision": "carried"
+  },
+  "island-ctrn-707a56b9-2ad6-4b52-b77d-81b63f05cdf8": {
+   "inside": 0.259,
+   "edge": 0.392,
+   "decision": "carried"
+  },
+  "island-ctrn-709e4451-a258-4dad-9ec3-10ed3975c7ec": {
+   "inside": 0.359,
+   "edge": 0.201,
+   "decision": "carried"
+  },
+  "island-ctrn-70b59743-0e86-4af6-aef8-e6d62a66a382": {
+   "inside": 0.201,
+   "edge": 0.615,
+   "decision": "carried"
+  },
+  "island-ctrn-70d1fa02-3258-4cae-bf79-41ae1ac14e60": {
+   "inside": 0.243,
+   "edge": 0.423,
+   "decision": "carried"
+  },
+  "island-ctrn-712a418b-0528-4e11-afdb-0164a94d3822": {
+   "inside": 0.164,
+   "edge": 0.325,
+   "decision": "carried"
+  },
+  "island-ctrn-71676d3e-144e-4613-85e5-f0a53475dc46": {
+   "inside": 0.75,
+   "edge": 0.174,
+   "decision": "carried"
+  },
+  "island-ctrn-71fbc1c4-7314-4009-a055-99f91836da17": {
+   "inside": 0.0,
+   "edge": 0.299,
+   "decision": "disputed"
+  },
+  "island-ctrn-72090276-23ad-4404-b505-eef512293836": {
+   "inside": 0.28,
+   "edge": 0.223,
+   "decision": "carried"
+  },
+  "island-ctrn-7216ddeb-27bc-4f30-9d74-664d08552ba1": {
+   "inside": 0.0,
+   "edge": 0.0,
+   "decision": "absent"
+  },
+  "island-ctrn-724b01e1-ff0b-4584-87f9-7340e65a3b4e": {
+   "inside": 0.282,
+   "edge": 0.494,
+   "decision": "carried"
+  },
+  "island-ctrn-726642b1-9424-4dfc-8d6b-0baf3c8985db": {
+   "inside": 0.293,
+   "edge": 0.439,
+   "decision": "carried"
+  },
+  "island-ctrn-72bc61f6-c96f-42f9-b06c-94f6eb1a694c": {
+   "inside": 0.0,
+   "edge": 0.362,
+   "decision": "disputed"
+  },
+  "island-ctrn-72db0418-fbb8-467e-8c7e-4b39422b9b7e": {
+   "inside": 0.282,
+   "edge": 0.289,
+   "decision": "carried"
+  },
+  "island-ctrn-72fa3ae3-851d-4ded-a9cf-15e38ee2e39c": {
+   "inside": 0.248,
+   "edge": 0.271,
+   "decision": "carried"
+  },
+  "island-ctrn-7345c168-7818-4442-b82f-162601be849a": {
+   "inside": 0.206,
+   "edge": 0.141,
+   "decision": "carried"
+  },
+  "island-ctrn-73535777-7da6-48bc-bef4-622d20feb75d": {
+   "inside": 0.295,
+   "edge": 0.367,
+   "decision": "carried"
+  },
+  "island-ctrn-73a1b373-1eae-4e5e-a52f-296e715cdc2e": {
+   "inside": 0.21,
+   "edge": 0.538,
+   "decision": "carried"
+  },
+  "island-ctrn-73ac2deb-7acb-48a8-b805-9dd520d67ac4": {
+   "inside": 0.735,
+   "edge": 0.536,
+   "decision": "carried"
+  },
+  "island-ctrn-74109ba7-37d9-4004-8cee-b6d03b0db978": {
+   "inside": 0.207,
+   "edge": 0.724,
+   "decision": "carried"
+  },
+  "island-ctrn-7422f073-7a87-4d5b-8c19-167a7dbb70be": {
+   "inside": 0.268,
+   "edge": 0.186,
+   "decision": "carried"
+  },
+  "island-ctrn-7423d82c-2a69-476f-abe1-38e2f3845972": {
+   "inside": 0.234,
+   "edge": 0.534,
+   "decision": "carried"
+  },
+  "island-ctrn-746a6f50-3b38-482a-9978-37e17e65f5fb": {
+   "inside": 0.356,
+   "edge": 0.369,
+   "decision": "carried"
+  },
+  "island-ctrn-74855610-906a-45d4-b923-1dae96f3f2b4": {
+   "inside": 0.177,
+   "edge": 0.18,
+   "decision": "carried"
+  },
+  "island-ctrn-74c20225-df4d-45bc-add8-ef105bb13bb1": {
+   "inside": 0.33,
+   "edge": 0.295,
+   "decision": "carried"
+  },
+  "island-ctrn-74d62da3-2229-4e10-b527-96f45faf39b3": {
+   "inside": 0.57,
+   "edge": 0.292,
+   "decision": "carried"
+  },
+  "island-ctrn-752832cb-e238-41c0-bc39-4aa08182ff60": {
+   "inside": 0.275,
+   "edge": 0.322,
+   "decision": "carried"
+  },
+  "island-ctrn-7530c82a-e9c1-4fb3-ae91-733b6242dc91": {
+   "inside": 0.231,
+   "edge": 0.345,
+   "decision": "carried"
+  },
+  "island-ctrn-75889716-511e-4027-90a6-277406cb5611": {
+   "inside": 0.182,
+   "edge": 0.291,
+   "decision": "carried"
+  },
+  "island-ctrn-75dc475b-0871-4fe1-9c10-6b022d37ef95": {
+   "inside": 0.265,
+   "edge": 0.32,
+   "decision": "carried"
+  },
+  "island-ctrn-75e077fd-c0ad-47d2-b23a-648af0240225": {
+   "inside": 0.391,
+   "edge": 0.419,
+   "decision": "carried"
+  },
+  "island-ctrn-7664d1d3-2824-48cb-8f34-e03f43951638": {
+   "inside": 0.548,
+   "edge": 0.262,
+   "decision": "carried"
+  },
+  "island-ctrn-76b4bbde-3586-4837-8fcf-15a511d98884": {
+   "inside": 0.564,
+   "edge": 0.207,
+   "decision": "carried"
+  },
+  "island-ctrn-76cebde4-35f5-4b46-86a7-c1b8ac788f8a": {
+   "inside": 0.316,
+   "edge": 0.153,
+   "decision": "carried"
+  },
+  "island-ctrn-76d1ce74-b9d1-46a2-925f-ad32c66cd3d4": {
+   "inside": 0.329,
+   "edge": 0.16,
+   "decision": "carried"
+  },
+  "island-ctrn-76d39b13-8d02-4e7d-840a-2cd3fef85d71": {
+   "inside": 0.234,
+   "edge": 0.668,
+   "decision": "carried"
+  },
+  "island-ctrn-76e1abef-4ea9-4840-b36a-924c11a5cec9": {
+   "inside": 0.24,
+   "edge": 0.156,
+   "decision": "carried"
+  },
+  "island-ctrn-76ec6fe9-0edf-45ef-9ae3-d1dc344da70a": {
+   "inside": 0.248,
+   "edge": 0.474,
+   "decision": "carried"
+  },
+  "island-ctrn-774b381e-ca19-4cce-afd6-4925badd7220": {
+   "inside": 0.202,
+   "edge": 0.517,
+   "decision": "carried"
+  },
+  "island-ctrn-77778b6f-a585-4850-981d-784b25218398": {
+   "inside": 0.43,
+   "edge": 0.331,
+   "decision": "carried"
+  },
+  "island-ctrn-78226237-7853-4d30-846c-619ceb1a46dc": {
+   "inside": 0.315,
+   "edge": 0.25,
+   "decision": "carried"
+  },
+  "island-ctrn-782f1fd2-469d-4410-882d-a0fbcb72af4e": {
+   "inside": 0.0,
+   "edge": 0.051,
+   "decision": "absent"
+  },
+  "island-ctrn-78321fbd-5ed9-448c-9456-c03596e25c6b": {
+   "inside": 0.36,
+   "edge": 0.278,
+   "decision": "carried"
+  },
+  "island-ctrn-78538729-2017-4423-9728-bc075733d5e1": {
+   "inside": 0.381,
+   "edge": 0.154,
+   "decision": "carried"
+  },
+  "island-ctrn-788767b9-f9ed-44e6-a3e7-990460ca865f": {
+   "inside": 0.252,
+   "edge": 0.397,
+   "decision": "carried"
+  },
+  "island-ctrn-78a2c391-c80f-4c2e-b123-b5cdfc3df439": {
+   "inside": 0.319,
+   "edge": 0.275,
+   "decision": "carried"
+  },
+  "island-ctrn-78a77eaa-52cd-437d-90b5-c5292e2b3d1d": {
+   "inside": 0.159,
+   "edge": 0.239,
+   "decision": "carried"
+  },
+  "island-ctrn-78eea4c0-722f-4ff6-8e41-0a05f58bced3": {
+   "inside": 0.029,
+   "edge": 0.039,
+   "decision": "absent"
+  },
+  "island-ctrn-790bddb0-9086-47d4-9a85-9960c2618864": {
+   "inside": 0.474,
+   "edge": 0.366,
+   "decision": "carried"
+  },
+  "island-ctrn-798ed747-d139-430a-ac5f-27481e415f5f": {
+   "inside": 0.399,
+   "edge": 0.327,
+   "decision": "carried"
+  },
+  "island-ctrn-79fe6c8a-5e67-4764-9f86-209442a9ddbe": {
+   "inside": 0.604,
+   "edge": 0.448,
+   "decision": "carried"
+  },
+  "island-ctrn-7a07a6e4-4ee3-4130-9365-f10ff21e060e": {
+   "inside": 0.123,
+   "edge": 0.177,
+   "decision": "disputed"
+  },
+  "island-ctrn-7a368b01-4387-42eb-aa8e-95ce6c22e945": {
+   "inside": 0.792,
+   "edge": 0.536,
+   "decision": "carried"
+  },
+  "island-ctrn-7a4e03f5-d471-42be-9705-bf5c617fe70d": {
+   "inside": 0.21,
+   "edge": 0.499,
+   "decision": "carried"
+  },
+  "island-ctrn-7a9c6b6a-e005-4ebb-a4d3-1d781dd44e41": {
+   "inside": 0.0,
+   "edge": 0.146,
+   "decision": "absent"
+  },
+  "island-ctrn-7ab8b9b2-ae0d-41c2-9d48-a21b96d2e174": {
+   "inside": 0.327,
+   "edge": 0.2,
+   "decision": "carried"
+  },
+  "island-ctrn-7aec3ae0-aac0-441b-8441-dbc5a0ebda78": {
+   "inside": 0.239,
+   "edge": 0.31,
+   "decision": "carried"
+  },
+  "island-ctrn-7b08e628-3bb4-48ff-87b6-6282b0b092a4": {
+   "inside": 0.26,
+   "edge": 0.134,
+   "decision": "carried"
+  },
+  "island-ctrn-7b0e812a-3475-4c56-8eb6-55dbe293ddfd": {
+   "inside": 0.27,
+   "edge": 0.577,
+   "decision": "carried"
+  },
+  "island-ctrn-7b52a526-ccc3-43fa-a2d3-c4674b9dfa41": {
+   "inside": 0.242,
+   "edge": 0.717,
+   "decision": "carried"
+  },
+  "island-ctrn-7b530992-b04d-43d3-aebf-dc8af65bc6b2": {
+   "inside": 0.173,
+   "edge": 0.344,
+   "decision": "carried"
+  },
+  "island-ctrn-7b7de177-e1eb-4492-91f2-cb0e59037e01": {
+   "inside": 0.265,
+   "edge": 0.138,
+   "decision": "carried"
+  },
+  "island-ctrn-7bd0b1c4-3c42-413f-9ffe-dde1677ecb09": {
+   "inside": 0.246,
+   "edge": 0.239,
+   "decision": "carried"
+  },
+  "island-ctrn-7bf3ed97-51ed-4ea4-a203-88c5d788c4a8": {
+   "inside": 0.47,
+   "edge": 0.225,
+   "decision": "carried"
+  },
+  "island-ctrn-7c159774-7e8d-407c-a2c0-fd2ac010da53": {
+   "inside": 0.102,
+   "edge": 0.252,
+   "decision": "disputed"
+  },
+  "island-ctrn-7c19f93c-e3ee-4636-99b9-1dd1e97c7bea": {
+   "inside": 0.312,
+   "edge": 0.429,
+   "decision": "carried"
+  },
+  "island-ctrn-7c77fd65-0373-495d-b843-5e6b1dfacbb6": {
+   "inside": 0.236,
+   "edge": 0.125,
+   "decision": "carried"
+  },
+  "island-ctrn-7cd34b63-d3a6-4cd7-b268-1617d9da1658": {
+   "inside": 0.173,
+   "edge": 0.264,
+   "decision": "carried"
+  },
+  "island-ctrn-7d9e9968-ff3f-4bcf-8163-26c660e9cbba": {
+   "inside": 0.115,
+   "edge": 0.045,
+   "decision": "disputed"
+  },
+  "island-ctrn-7dc20ccf-2e8b-4efc-9d7c-124944c51947": {
+   "inside": 0.0,
+   "edge": 0.0,
+   "decision": "absent"
+  },
+  "island-ctrn-7dd1d159-ffa7-468c-ae30-5a9350364353": {
+   "inside": 0.239,
+   "edge": 0.102,
+   "decision": "carried"
+  },
+  "island-ctrn-7de8d574-76bf-4d91-be38-451440bc5709": {
+   "inside": 0.307,
+   "edge": 0.198,
+   "decision": "carried"
+  },
+  "island-ctrn-7df5a95e-7cd3-4b13-9e78-103d33621cd1": {
+   "inside": 0.34,
+   "edge": 0.221,
+   "decision": "carried"
+  },
+  "island-ctrn-7df61a13-d09a-4046-aa56-d8c8e8739151": {
+   "inside": 0.253,
+   "edge": 0.243,
+   "decision": "carried"
+  },
+  "island-ctrn-7e53ccb6-6e75-4944-a5d2-134520e06549": {
+   "inside": 0.231,
+   "edge": 0.191,
+   "decision": "carried"
+  },
+  "island-ctrn-7e7153c4-65e9-4284-ac4e-cf920f800015": {
+   "inside": 0.249,
+   "edge": 0.353,
+   "decision": "carried"
+  },
+  "island-ctrn-7e7cee00-5e58-4345-b7fa-8d361d592413": {
+   "inside": 0.427,
+   "edge": 0.325,
+   "decision": "carried"
+  },
+  "island-ctrn-7e998cfd-9c59-4b69-8a61-fda560679c3b": {
+   "inside": 0.19,
+   "edge": 0.171,
+   "decision": "carried"
+  },
+  "island-ctrn-7eccdb1f-f07d-419c-bbb6-a4b12906a84d": {
+   "inside": 0.198,
+   "edge": 0.619,
+   "decision": "carried"
+  },
+  "island-ctrn-7ee8a786-7321-436e-a8a1-edd94c72893a": {
+   "inside": 0.217,
+   "edge": 0.293,
+   "decision": "carried"
+  },
+  "island-ctrn-7f30797d-2513-411f-ad9a-8474d4b82d91": {
+   "inside": 0.225,
+   "edge": 0.208,
+   "decision": "carried"
+  },
+  "island-ctrn-8002f8ba-a017-4bc5-bc48-c62a32e698ce": {
+   "inside": 0.245,
+   "edge": 0.295,
+   "decision": "carried"
+  },
+  "island-ctrn-802a2a69-3055-4b96-b9ed-c99a2c537fef": {
+   "inside": 0.313,
+   "edge": 0.475,
+   "decision": "carried"
+  },
+  "island-ctrn-8043f624-2a83-4ba3-9ee9-35cefbc39224": {
+   "inside": 0.202,
+   "edge": 0.646,
+   "decision": "carried"
+  },
+  "island-ctrn-807c140a-1e49-45d0-a0a7-b0fda42ac8bb": {
+   "inside": 0.186,
+   "edge": 0.471,
+   "decision": "carried"
+  },
+  "island-ctrn-808a1893-8827-441e-8176-75739f534ef0": {
+   "inside": 0.256,
+   "edge": 0.278,
+   "decision": "carried"
+  },
+  "island-ctrn-80a95361-3344-4802-bc05-4416c52bb9e3": {
+   "inside": 0.244,
+   "edge": 0.194,
+   "decision": "carried"
+  },
+  "island-ctrn-80d53a84-dcf8-4960-8285-765a2790429f": {
+   "inside": 0.262,
+   "edge": 0.328,
+   "decision": "carried"
+  },
+  "island-ctrn-80ec0970-b484-44c1-858f-077424a6dacd": {
+   "inside": 0.269,
+   "edge": 0.254,
+   "decision": "carried"
+  },
+  "island-ctrn-812a3ced-e9e2-405c-8cc1-cd22c70b2448": {
+   "inside": 0.222,
+   "edge": 0.248,
+   "decision": "carried"
+  },
+  "island-ctrn-8150e8e3-f781-48d8-b890-216d33c445a7": {
+   "inside": 0.136,
+   "edge": 0.21,
+   "decision": "disputed"
+  },
+  "island-ctrn-818d43ea-320c-4082-9914-cccff4f09035": {
+   "inside": 0.77,
+   "edge": 0.247,
+   "decision": "carried"
+  },
+  "island-ctrn-81977c8b-27e9-44a6-855d-41df838d8266": {
+   "inside": 0.375,
+   "edge": 0.183,
+   "decision": "carried"
+  },
+  "island-ctrn-81a43d4a-02ca-4d2d-b86d-d24bc4a9667c": {
+   "inside": 0.319,
+   "edge": 0.272,
+   "decision": "carried"
+  },
+  "island-ctrn-81aa921f-2d9b-433c-aa73-2841d006fe50": {
+   "inside": 0.163,
+   "edge": 0.411,
+   "decision": "carried"
+  },
+  "island-ctrn-81c4c93a-b7e1-493d-86de-b9c82f51119e": {
+   "inside": 0.038,
+   "edge": 0.121,
+   "decision": "absent"
+  },
+  "island-ctrn-82231efc-042e-4c8c-a8c1-18629d13abab": {
+   "inside": 0.078,
+   "edge": 0.026,
+   "decision": "disputed"
+  },
+  "island-ctrn-8224cf57-fa72-46d5-bb13-c6cd3ab42385": {
+   "inside": 0.4,
+   "edge": 0.265,
+   "decision": "carried"
+  },
+  "island-ctrn-823893c6-d679-421e-be1d-e4b2f65275c3": {
+   "inside": 0.233,
+   "edge": 0.089,
+   "decision": "carried"
+  },
+  "island-ctrn-826386e2-9550-4769-a189-560a8c0445cd": {
+   "inside": 0.0,
+   "edge": 0.0,
+   "decision": "absent"
+  },
+  "island-ctrn-82aba300-1fe8-4f28-9e40-d881453cc096": {
+   "inside": 0.213,
+   "edge": 0.732,
+   "decision": "carried"
+  },
+  "island-ctrn-8344104a-03c9-4480-8f07-effeed177fd6": {
+   "inside": 0.0,
+   "edge": 0.0,
+   "decision": "absent"
+  },
+  "island-ctrn-8372d1f6-bccc-487e-9bf6-5f8937fe8cee": {
+   "inside": 0.144,
+   "edge": 0.268,
+   "decision": "disputed"
+  },
+  "island-ctrn-8382c66e-31f4-4a1a-b3ec-6e02457b9bc0": {
+   "inside": 0.251,
+   "edge": 0.541,
+   "decision": "carried"
+  },
+  "island-ctrn-83c8b31e-81b9-467a-8088-ef620a6716d1": {
+   "inside": 0.195,
+   "edge": 0.345,
+   "decision": "carried"
+  },
+  "island-ctrn-83cffb2b-b1a2-478a-a20f-f6cb8b8db456": {
+   "inside": 0.285,
+   "edge": 0.306,
+   "decision": "carried"
+  },
+  "island-ctrn-83f3d712-a33a-4b3f-bd0b-6f072124e39e": {
+   "inside": 0.322,
+   "edge": 0.314,
+   "decision": "carried"
+  },
+  "island-ctrn-842f72af-163f-4014-9897-3a0486c38658": {
+   "inside": 0.318,
+   "edge": 0.548,
+   "decision": "carried"
+  },
+  "island-ctrn-844cbc1e-4150-4eef-a1a7-39bff05f58f6": {
+   "inside": 0.29,
+   "edge": 0.324,
+   "decision": "carried"
+  },
+  "island-ctrn-847149fa-da1c-4c4a-8522-bf75fe069725": {
+   "inside": 0.123,
+   "edge": 0.307,
+   "decision": "disputed"
+  },
+  "island-ctrn-84c42885-5532-45df-a76d-fd6b51486696": {
+   "inside": 0.223,
+   "edge": 0.483,
+   "decision": "carried"
+  },
+  "island-ctrn-84e7f71c-289f-4d3b-9290-6d9ca1560a77": {
+   "inside": 0.5,
+   "edge": 0.196,
+   "decision": "carried"
+  },
+  "island-ctrn-850ba640-487d-48f3-9803-f33abbc200bd": {
+   "inside": 0.327,
+   "edge": 0.582,
+   "decision": "carried"
+  },
+  "island-ctrn-8522d1bf-c999-4b30-81ea-ef5577327ded": {
+   "inside": 0.0,
+   "edge": 0.0,
+   "decision": "absent"
+  },
+  "island-ctrn-853a90c8-ffe4-4ba0-a406-0265736ee9a8": {
+   "inside": 0.258,
+   "edge": 0.11,
+   "decision": "carried"
+  },
+  "island-ctrn-8583070e-485e-49fb-ac2f-88b1909cb61d": {
+   "inside": 0.222,
+   "edge": 0.349,
+   "decision": "carried"
+  },
+  "island-ctrn-86cf42ef-6422-4798-81b8-23b14d3c7e2a": {
+   "inside": 0.201,
+   "edge": 0.35,
+   "decision": "carried"
+  },
+  "island-ctrn-87174817-c018-4f78-8ba1-47ae4eca092f": {
+   "inside": 0.255,
+   "edge": 0.493,
+   "decision": "carried"
+  },
+  "island-ctrn-871989c3-51e1-4a74-aa89-4860581c8870": {
+   "inside": 0.228,
+   "edge": 0.21,
+   "decision": "carried"
+  },
+  "island-ctrn-87c215e4-90f1-44b4-9a3f-37bbd8a93e7e": {
+   "inside": 0.154,
+   "edge": 0.211,
+   "decision": "carried"
+  },
+  "island-ctrn-87e5c410-7147-4409-b96b-911ea7afbb54": {
+   "inside": 0.219,
+   "edge": 0.572,
+   "decision": "carried"
+  },
+  "island-ctrn-880f68cb-cd94-4df0-9dd0-b309e308ebd2": {
+   "inside": 0.214,
+   "edge": 0.64,
+   "decision": "carried"
+  },
+  "island-ctrn-882f0ddc-7eee-483e-aae2-42f903b8cc8b": {
+   "inside": 0.755,
+   "edge": 0.22,
+   "decision": "carried"
+  },
+  "island-ctrn-89049a70-9354-4efb-944b-1b08354143d7": {
+   "inside": 0.414,
+   "edge": 0.639,
+   "decision": "carried"
+  },
+  "island-ctrn-890b76b6-1834-40a0-8872-86338dd9c7cf": {
+   "inside": 0.18,
+   "edge": 0.231,
+   "decision": "carried"
+  },
+  "island-ctrn-893922de-e046-4b63-bed0-f4ca6c9c1abc": {
+   "inside": 0.256,
+   "edge": 0.267,
+   "decision": "carried"
+  },
+  "island-ctrn-895b555c-c7ef-4f52-a055-632f0dd014c4": {
+   "inside": 0.156,
+   "edge": 0.114,
+   "decision": "carried"
+  },
+  "island-ctrn-89ac1b68-44cc-4755-8fc9-908222f857fa": {
+   "inside": 0.145,
+   "edge": 0.466,
+   "decision": "disputed"
+  },
+  "island-ctrn-89ba48bf-6872-437e-ba24-e82fdb18b5bf": {
+   "inside": 0.371,
+   "edge": 0.59,
+   "decision": "carried"
+  },
+  "island-ctrn-89e794b3-76e9-477d-a52c-740ff0ee49ea": {
+   "inside": 0.045,
+   "edge": 0.079,
+   "decision": "disputed"
+  },
+  "island-ctrn-89f58cc0-e2fe-47ee-a935-c5ae4898e3d9": {
+   "inside": 0.073,
+   "edge": 0.054,
+   "decision": "disputed"
+  },
+  "island-ctrn-89f5cab7-ce5a-4340-8d48-3eecfefd8582": {
+   "inside": 0.269,
+   "edge": 0.756,
+   "decision": "carried"
+  },
+  "island-ctrn-8a418780-f075-47c4-9329-3309b464541b": {
+   "inside": 0.0,
+   "edge": 0.0,
+   "decision": "absent"
+  },
+  "island-ctrn-8a62dcd6-4498-450b-8677-fceefd75136f": {
+   "inside": 0.234,
+   "edge": 0.22,
+   "decision": "carried"
+  },
+  "island-ctrn-8acc3324-1f08-4bc8-9b28-853cea42750f": {
+   "inside": 0.202,
+   "edge": 0.35,
+   "decision": "carried"
+  },
+  "island-ctrn-8aecfb39-0223-46f1-ab5a-b18337f865ac": {
+   "inside": 0.244,
+   "edge": 0.316,
+   "decision": "carried"
+  },
+  "island-ctrn-8b5ec490-750b-4a09-8bd7-03d04a4e73b1": {
+   "inside": 0.177,
+   "edge": 0.235,
+   "decision": "carried"
+  },
+  "island-ctrn-8be22455-17bf-46d3-86ac-8fe4a96f3260": {
+   "inside": 0.237,
+   "edge": 0.345,
+   "decision": "carried"
+  },
+  "island-ctrn-8c3c199b-0e60-4f95-b689-494623de1f99": {
+   "inside": 0.334,
+   "edge": 0.432,
+   "decision": "carried"
+  },
+  "island-ctrn-8c446a02-0114-451b-bacd-8681da7ab54a": {
+   "inside": 0.224,
+   "edge": 0.315,
+   "decision": "carried"
+  },
+  "island-ctrn-8c5bfe8d-610b-4c45-a473-361521c8d8b9": {
+   "inside": 0.0,
+   "edge": 0.0,
+   "decision": "absent"
+  },
+  "island-ctrn-8c5cd0c2-01c6-4fe7-8c2a-33a9fde9c111": {
+   "inside": 0.258,
+   "edge": 0.163,
+   "decision": "carried"
+  },
+  "island-ctrn-8c5e090f-101b-4143-8f09-2059fea8eec8": {
+   "inside": 0.301,
+   "edge": 0.25,
+   "decision": "carried"
+  },
+  "island-ctrn-8c5fc2c7-ab18-4129-8158-7c1b48bae19e": {
+   "inside": 0.309,
+   "edge": 0.328,
+   "decision": "carried"
+  },
+  "island-ctrn-8c7338ae-12dd-41fc-8b9a-9c13f0bb9cb9": {
+   "inside": 0.322,
+   "edge": 0.23,
+   "decision": "carried"
+  },
+  "island-ctrn-8cc599f7-4e24-49df-ac67-843f3b6baeec": {
+   "inside": 0.56,
+   "edge": 0.14,
+   "decision": "carried"
+  },
+  "island-ctrn-8d112f2d-040d-4b19-ad7e-ae73d0d643a7": {
+   "inside": 0.401,
+   "edge": 0.482,
+   "decision": "carried"
+  },
+  "island-ctrn-8d6095e3-7c95-40f2-9864-8a55c48c5d3d": {
+   "inside": 0.215,
+   "edge": 0.212,
+   "decision": "carried"
+  },
+  "island-ctrn-8d975220-3b06-4b4e-8963-1686cbb21531": {
+   "inside": 0.034,
+   "edge": 0.083,
+   "decision": "absent"
+  },
+  "island-ctrn-8da132d5-1415-45c5-9aa9-490e2e47b6e2": {
+   "inside": 0.331,
+   "edge": 0.393,
+   "decision": "carried"
+  },
+  "island-ctrn-8e0b728a-be44-4c04-aeac-6be72d0659d9": {
+   "inside": 0.223,
+   "edge": 0.348,
+   "decision": "carried"
+  },
+  "island-ctrn-8e1a5fb5-f94e-4dc7-8c26-5f96921a71a7": {
+   "inside": 0.269,
+   "edge": 0.34,
+   "decision": "carried"
+  },
+  "island-ctrn-8e231fac-a4da-46db-9aad-4e1e2886d1fb": {
+   "inside": 0.188,
+   "edge": 0.336,
+   "decision": "carried"
+  },
+  "island-ctrn-8e2a0afb-377d-4881-bc43-b9d27f34eb73": {
+   "inside": 0.201,
+   "edge": 0.389,
+   "decision": "carried"
+  },
+  "island-ctrn-8e497279-bf02-4f79-8a1e-e5f2dc6b724a": {
+   "inside": 0.119,
+   "edge": 0.331,
+   "decision": "disputed"
+  },
+  "island-ctrn-8e726c28-2e4a-4e5d-876b-506998e4f05b": {
+   "inside": 0.185,
+   "edge": 0.703,
+   "decision": "carried"
+  },
+  "island-ctrn-8e96ea58-2b21-41ee-9ca2-e92d5cca5f2a": {
+   "inside": 0.322,
+   "edge": 0.23,
+   "decision": "carried"
+  },
+  "island-ctrn-8e9f8470-5343-46b7-92e7-db5adf66d40f": {
+   "inside": 0.211,
+   "edge": 0.265,
+   "decision": "carried"
+  },
+  "island-ctrn-8f7d6ab5-196e-4f93-8c54-8f018b5043f6": {
+   "inside": 0.0,
+   "edge": 0.0,
+   "decision": "absent"
+  },
+  "island-ctrn-8fbe6c45-a26f-4215-a04e-3dbb85455739": {
+   "inside": 0.361,
+   "edge": 0.207,
+   "decision": "carried"
+  },
+  "island-ctrn-8fc49889-9406-4499-b8f9-2c97e6455c8a": {
+   "inside": 0.179,
+   "edge": 0.203,
+   "decision": "carried"
+  },
+  "island-ctrn-8fe27257-5d49-4d59-b134-1b4cec82cefa": {
+   "inside": 0.275,
+   "edge": 0.271,
+   "decision": "carried"
+  },
+  "island-ctrn-9001c4e8-fdb2-49d4-9d84-2e96da764354": {
+   "inside": 0.262,
+   "edge": 0.209,
+   "decision": "carried"
+  },
+  "island-ctrn-903a2e7b-35f1-4752-abaf-5c20a134f58a": {
+   "inside": 0.275,
+   "edge": 0.24,
+   "decision": "carried"
+  },
+  "island-ctrn-906aeaa0-ec63-44ee-a7ea-e77c31dd88e8": {
+   "inside": 0.258,
+   "edge": 0.29,
+   "decision": "carried"
+  },
+  "island-ctrn-90acd3c4-04ee-4d03-8b39-8327b4229276": {
+   "inside": 0.444,
+   "edge": 0.199,
+   "decision": "carried"
+  },
+  "island-ctrn-90c52d0b-3105-46e4-a086-1275c7ddb8ca": {
+   "inside": 0.216,
+   "edge": 0.563,
+   "decision": "carried"
+  },
+  "island-ctrn-90cb2ada-8867-462e-bfe6-2ac0204f0835": {
+   "inside": 0.271,
+   "edge": 0.206,
+   "decision": "carried"
+  },
+  "island-ctrn-9106fb6e-52aa-4578-a1f1-dc88afef3315": {
+   "inside": 0.296,
+   "edge": 0.313,
+   "decision": "carried"
+  },
+  "island-ctrn-916dec2f-a0ae-4643-8a29-6d2899054b6e": {
+   "inside": 0.596,
+   "edge": 0.208,
+   "decision": "carried"
+  },
+  "island-ctrn-9184a585-ec83-4ff3-a13d-2426d5e54591": {
+   "inside": 0.22,
+   "edge": 0.318,
+   "decision": "carried"
+  },
+  "island-ctrn-9186e95c-6d4b-42f2-8443-db65ddc8c25a": {
+   "inside": 0.071,
+   "edge": 0.064,
+   "decision": "disputed"
+  },
+  "island-ctrn-919831e6-23cf-4a43-b62e-3fcad39df4fd": {
+   "inside": 0.309,
+   "edge": 0.245,
+   "decision": "carried"
+  },
+  "island-ctrn-91b82b68-9d7e-43e2-8b87-9f81e38424b2": {
+   "inside": 0.094,
+   "edge": 0.25,
+   "decision": "disputed"
+  },
+  "island-ctrn-91cad360-8153-4f40-98b1-99f4b23ce663": {
+   "inside": 0.399,
+   "edge": 0.267,
+   "decision": "carried"
+  },
+  "island-ctrn-921bc42f-9314-4771-8d3e-eb670240a276": {
+   "inside": 0.627,
+   "edge": 0.468,
+   "decision": "carried"
+  },
+  "island-ctrn-92debf67-b34f-4581-92ca-0a62af4429d9": {
+   "inside": 0.286,
+   "edge": 0.122,
+   "decision": "carried"
+  },
+  "island-ctrn-92faedef-60ca-40cb-b651-e075994f7765": {
+   "inside": 0.033,
+   "edge": 0.11,
+   "decision": "absent"
+  },
+  "island-ctrn-931c9916-9467-4a59-b3d6-60bcc3c32f8b": {
+   "inside": 0.218,
+   "edge": 0.34,
+   "decision": "carried"
+  },
+  "island-ctrn-9365799a-b200-433d-a04b-6aefe7873fef": {
+   "inside": 0.312,
+   "edge": 0.404,
+   "decision": "carried"
+  },
+  "island-ctrn-93ce9c5c-67c5-4e2c-a835-ea8acf495875": {
+   "inside": 0.217,
+   "edge": 0.363,
+   "decision": "carried"
+  },
+  "island-ctrn-93f9ef9c-e1ef-40ac-a90e-e63baea608a3": {
+   "inside": 0.202,
+   "edge": 0.258,
+   "decision": "carried"
+  },
+  "island-ctrn-9425f819-680d-4f8e-b71c-866533a1f542": {
+   "inside": 0.237,
+   "edge": 0.226,
+   "decision": "carried"
+  },
+  "island-ctrn-94368c8e-be2d-40b4-9750-fbeecfd23cb1": {
+   "inside": 0.249,
+   "edge": 0.285,
+   "decision": "carried"
+  },
+  "island-ctrn-9442e999-e072-455e-bd2c-054dd1ac2282": {
+   "inside": 0.46,
+   "edge": 0.348,
+   "decision": "carried"
+  },
+  "island-ctrn-944d299e-b173-4961-8ac9-04d4bf1033c7": {
+   "inside": 0.261,
+   "edge": 0.306,
+   "decision": "carried"
+  },
+  "island-ctrn-948a570d-d961-4283-900d-3340fd2bc311": {
+   "inside": 0.247,
+   "edge": 0.419,
+   "decision": "carried"
+  },
+  "island-ctrn-94971a3c-1e21-4735-841e-0b1d02ae8255": {
+   "inside": 0.317,
+   "edge": 0.214,
+   "decision": "carried"
+  },
+  "island-ctrn-94d63480-45d9-49b7-997e-3ea21aee0991": {
+   "inside": 0.33,
+   "edge": 0.196,
+   "decision": "carried"
+  },
+  "island-ctrn-94d8707b-4679-4579-a2a4-ceb7aabb1fc4": {
+   "inside": 0.28,
+   "edge": 0.482,
+   "decision": "carried"
+  },
+  "island-ctrn-95144136-4448-4af7-85de-0edc1af0a334": {
+   "inside": 0.06,
+   "edge": 0.144,
+   "decision": "disputed"
+  },
+  "island-ctrn-95ba5a0c-fc9b-4f83-aad7-df33fb71b698": {
+   "inside": 0.294,
+   "edge": 0.429,
+   "decision": "carried"
+  },
+  "island-ctrn-95d9e68b-578d-40a5-81c4-35aaf3c6a6ff": {
+   "inside": 0.175,
+   "edge": 0.364,
+   "decision": "carried"
+  },
+  "island-ctrn-95f60fbd-9c06-4024-8741-1f790f7df66c": {
+   "inside": 0.277,
+   "edge": 0.216,
+   "decision": "carried"
+  },
+  "island-ctrn-961ea58c-14ae-4937-bf04-bcbf5be215fd": {
+   "inside": 0.345,
+   "edge": 0.414,
+   "decision": "carried"
+  },
+  "island-ctrn-9640ba4b-0fc2-4b08-83f7-157a02fb5e51": {
+   "inside": 0.306,
+   "edge": 0.254,
+   "decision": "carried"
+  },
+  "island-ctrn-9693dae3-2cd9-480c-a909-80f20cb7725d": {
+   "inside": 0.318,
+   "edge": 0.216,
+   "decision": "carried"
+  },
+  "island-ctrn-969d50e5-84fa-453a-8172-934040603424": {
+   "inside": 0.269,
+   "edge": 0.183,
+   "decision": "carried"
+  },
+  "island-ctrn-96e2b86c-a97c-48ac-bbc3-2e30810124f2": {
+   "inside": 0.223,
+   "edge": 0.295,
+   "decision": "carried"
+  },
+  "island-ctrn-97c6fbfb-5d2e-43ad-a465-f93c62ef1b61": {
+   "inside": 0.384,
+   "edge": 0.199,
+   "decision": "carried"
+  },
+  "island-ctrn-981b6e51-eb06-49ac-97e6-865cf2c51f12": {
+   "inside": 0.263,
+   "edge": 0.485,
+   "decision": "carried"
+  },
+  "island-ctrn-98646ffc-00fd-497f-ba75-2079d3598133": {
+   "inside": 0.058,
+   "edge": 0.034,
+   "decision": "disputed"
+  },
+  "island-ctrn-986b88c5-ccee-438f-9d13-b8ae221406f0": {
+   "inside": 0.242,
+   "edge": 0.285,
+   "decision": "carried"
+  },
+  "island-ctrn-988790c0-2977-45da-8d75-6524fffc1b0e": {
+   "inside": 0.155,
+   "edge": 0.159,
+   "decision": "carried"
+  },
+  "island-ctrn-98964db0-9011-46c7-aa5f-9ed5b4b1f848": {
+   "inside": 0.202,
+   "edge": 0.734,
+   "decision": "carried"
+  },
+  "island-ctrn-98fa491a-eba0-4b57-8dac-55a1fe86bbea": {
+   "inside": 0.287,
+   "edge": 0.187,
+   "decision": "carried"
+  },
+  "island-ctrn-98fc0cc1-72b5-4e42-928e-ab24ddb9ebda": {
+   "inside": 0.309,
+   "edge": 0.528,
+   "decision": "carried"
+  },
+  "island-ctrn-990cad4a-0620-48d0-bc75-cf6d3a639935": {
+   "inside": 0.201,
+   "edge": 0.149,
+   "decision": "carried"
+  },
+  "island-ctrn-993a63ac-e5bf-48ce-894b-e241058cdd5d": {
+   "inside": 0.218,
+   "edge": 0.254,
+   "decision": "carried"
+  },
+  "island-ctrn-996b7112-ebe9-42c4-aa13-d6a6e92f8eef": {
+   "inside": 0.233,
+   "edge": 0.596,
+   "decision": "carried"
+  },
+  "island-ctrn-99847afa-6b9c-47dd-9f10-091a640b14aa": {
+   "inside": 0.238,
+   "edge": 0.525,
+   "decision": "carried"
+  },
+  "island-ctrn-9984f31a-ed37-4ea2-8d30-aa1e759100c7": {
+   "inside": 0.273,
+   "edge": 0.134,
+   "decision": "carried"
+  },
+  "island-ctrn-9a4091e3-51b9-464f-9f89-d74f57f185c8": {
+   "inside": 0.221,
+   "edge": 0.141,
+   "decision": "carried"
+  },
+  "island-ctrn-9a6d3b1e-4b28-4345-99d3-e935d078c51a": {
+   "inside": 0.263,
+   "edge": 0.242,
+   "decision": "carried"
+  },
+  "island-ctrn-9a7afbeb-e19c-4154-893e-a50bb4a46828": {
+   "inside": 0.259,
+   "edge": 0.584,
+   "decision": "carried"
+  },
+  "island-ctrn-9a8218f8-801e-41de-ae37-40c05026c76b": {
+   "inside": 0.309,
+   "edge": 0.351,
+   "decision": "carried"
+  },
+  "island-ctrn-9a9544cf-ae6c-45f3-925c-92eec67211cc": {
+   "inside": 0.036,
+   "edge": 0.063,
+   "decision": "absent"
+  },
+  "island-ctrn-9ac88311-aa4b-489a-9ac1-b100331ce493": {
+   "inside": 0.321,
+   "edge": 0.316,
+   "decision": "carried"
+  },
+  "island-ctrn-9b0c76a1-72cb-4e3d-81e6-6079f6cb8602": {
+   "inside": 0.171,
+   "edge": 0.249,
+   "decision": "carried"
+  },
+  "island-ctrn-9b476735-41d5-4563-a07b-ac92c08796d3": {
+   "inside": 0.233,
+   "edge": 0.256,
+   "decision": "carried"
+  },
+  "island-ctrn-9b8e4df0-f8d1-402d-913f-c13e3c7eaa4d": {
+   "inside": 0.272,
+   "edge": 0.155,
+   "decision": "carried"
+  },
+  "island-ctrn-9c9876be-f29c-4546-998e-f52535960302": {
+   "inside": 0.329,
+   "edge": 0.271,
+   "decision": "carried"
+  },
+  "island-ctrn-9caa2c75-91b6-4366-979f-537bb5f821c3": {
+   "inside": 0.209,
+   "edge": 0.306,
+   "decision": "carried"
+  },
+  "island-ctrn-9cc7d605-3936-4891-af6e-feb855e83677": {
+   "inside": 0.338,
+   "edge": 0.353,
+   "decision": "carried"
+  },
+  "island-ctrn-9d942e56-7c38-4d57-b46c-624f9eced407": {
+   "inside": 0.372,
+   "edge": 0.216,
+   "decision": "carried"
+  },
+  "island-ctrn-9dab1ac2-95ce-440d-901d-0776bae78f25": {
+   "inside": 0.405,
+   "edge": 0.402,
+   "decision": "carried"
+  },
+  "island-ctrn-9dbb648a-fc66-4403-9d0e-cef5801695cb": {
+   "inside": 0.265,
+   "edge": 0.336,
+   "decision": "carried"
+  },
+  "island-ctrn-9df699b6-eb92-4b35-b694-e1ff05aad894": {
+   "inside": 0.363,
+   "edge": 0.252,
+   "decision": "carried"
+  },
+  "island-ctrn-9e59a35c-d699-4d53-ad4f-3bc758c11a30": {
+   "inside": 0.278,
+   "edge": 0.446,
+   "decision": "carried"
+  },
+  "island-ctrn-9ea44851-dc70-4817-a165-5a42568930af": {
+   "inside": 0.343,
+   "edge": 0.676,
+   "decision": "carried"
+  },
+  "island-ctrn-9eb38f89-4c32-4958-a394-8df1a9418d90": {
+   "inside": 0.268,
+   "edge": 0.602,
+   "decision": "carried"
+  },
+  "island-ctrn-9ebf2fb5-876e-4fd5-aec3-2ce13a3a7849": {
+   "inside": 0.245,
+   "edge": 0.253,
+   "decision": "carried"
+  },
+  "island-ctrn-9ee6776c-bfb4-43bd-a3bc-775aa36172a2": {
+   "inside": 0.189,
+   "edge": 0.134,
+   "decision": "carried"
+  },
+  "island-ctrn-9f3ce6a3-2551-42de-80f7-50c6871bc90b": {
+   "inside": 0.311,
+   "edge": 0.194,
+   "decision": "carried"
+  },
+  "island-ctrn-9fb45a73-044c-4612-a730-0ea803b0ee54": {
+   "inside": 0.315,
+   "edge": 0.374,
+   "decision": "carried"
+  },
+  "island-ctrn-9fba613f-2e41-48f3-b100-43e514f6bfb7": {
+   "inside": 0.258,
+   "edge": 0.293,
+   "decision": "carried"
+  },
+  "island-ctrn-9fea6652-6ce2-42ca-89f8-78a1581fd34b": {
+   "inside": 0.277,
+   "edge": 0.326,
+   "decision": "carried"
+  },
+  "island-ctrn-a02c5956-5ac2-49fc-8996-79f0829ff720": {
+   "inside": 0.342,
+   "edge": 0.326,
+   "decision": "carried"
+  },
+  "island-ctrn-a068c24f-204d-4241-9400-563c1d10d407": {
+   "inside": 0.078,
+   "edge": 0.333,
+   "decision": "disputed"
+  },
+  "island-ctrn-a0968af0-9584-49b4-96be-340049f2cfe3": {
+   "inside": 0.155,
+   "edge": 0.31,
+   "decision": "carried"
+  },
+  "island-ctrn-a0fd7d24-3668-41c9-ab0c-489a5715ec0c": {
+   "inside": 0.217,
+   "edge": 0.226,
+   "decision": "carried"
+  },
+  "island-ctrn-a1107fe1-dad4-44e7-9f2b-ddc8e6052e45": {
+   "inside": 0.325,
+   "edge": 0.368,
+   "decision": "carried"
+  },
+  "island-ctrn-a13692bf-86c8-464d-a105-31509a32fba9": {
+   "inside": 0.033,
+   "edge": 0.116,
+   "decision": "absent"
+  },
+  "island-ctrn-a1b0d412-885f-40de-a251-073383ed1e9c": {
+   "inside": 0.058,
+   "edge": 0.145,
+   "decision": "disputed"
+  },
+  "island-ctrn-a1e78d3c-d72d-4925-a6f1-0afa287aa9d3": {
+   "inside": 0.202,
+   "edge": 0.545,
+   "decision": "carried"
+  },
+  "island-ctrn-a215c257-9fb7-44bf-90fb-cc6d061c89e9": {
+   "inside": 0.268,
+   "edge": 0.337,
+   "decision": "carried"
+  },
+  "island-ctrn-a249adfd-1c46-4d25-b4cc-52e988c2d0a2": {
+   "inside": 0.215,
+   "edge": 0.595,
+   "decision": "carried"
+  },
+  "island-ctrn-a24c7ba7-545f-4054-bbbc-9e76215d2d94": {
+   "inside": 0.252,
+   "edge": 0.542,
+   "decision": "carried"
+  },
+  "island-ctrn-a25a1fb5-44b4-463d-9ef1-4eb0ce0d9dbc": {
+   "inside": 0.186,
+   "edge": 0.455,
+   "decision": "carried"
+  },
+  "island-ctrn-a27b80b6-fe6e-4dc4-a0de-d803711b6570": {
+   "inside": 0.295,
+   "edge": 0.276,
+   "decision": "carried"
+  },
+  "island-ctrn-a281cdfa-a3ee-484e-9d51-203a20a3a14c": {
+   "inside": 0.235,
+   "edge": 0.23,
+   "decision": "carried"
+  },
+  "island-ctrn-a2cf37ac-8b53-4643-b663-6cce0f3ee269": {
+   "inside": 0.194,
+   "edge": 0.12,
+   "decision": "carried"
+  },
+  "island-ctrn-a3025bc4-12f3-4d0f-8d46-e952e85a0b4d": {
+   "inside": 0.128,
+   "edge": 0.025,
+   "decision": "disputed"
+  },
+  "island-ctrn-a34e8df5-9d4e-489c-b2d3-cfa01635a2e7": {
+   "inside": 0.333,
+   "edge": 0.235,
+   "decision": "carried"
+  },
+  "island-ctrn-a359be2b-777f-4c87-8ef9-78bebf2ad1eb": {
+   "inside": 0.214,
+   "edge": 0.077,
+   "decision": "carried"
+  },
+  "island-ctrn-a37dbd3f-f236-46ac-9ac1-f2fb6dca83d0": {
+   "inside": 0.17,
+   "edge": 0.199,
+   "decision": "carried"
+  },
+  "island-ctrn-a3ae5716-e721-4631-9e3e-4e17289f84df": {
+   "inside": 0.299,
+   "edge": 0.292,
+   "decision": "carried"
+  },
+  "island-ctrn-a3dcf233-a3e0-4e62-8ae5-5ea197de30c7": {
+   "inside": 0.357,
+   "edge": 0.332,
+   "decision": "carried"
+  },
+  "island-ctrn-a43e0e27-8826-4272-8ed7-8b491ae2c871": {
+   "inside": 0.283,
+   "edge": 0.476,
+   "decision": "carried"
+  },
+  "island-ctrn-a44d6591-a146-4de5-a810-544b42e7ef4d": {
+   "inside": 0.214,
+   "edge": 0.652,
+   "decision": "carried"
+  },
+  "island-ctrn-a501adf1-0159-4aec-98f9-387125ac21b5": {
+   "inside": 0.224,
+   "edge": 0.452,
+   "decision": "carried"
+  },
+  "island-ctrn-a50b9d53-8681-4821-9176-3e663a3d1c93": {
+   "inside": 0.364,
+   "edge": 0.311,
+   "decision": "carried"
+  },
+  "island-ctrn-a532c28d-9be6-4390-b830-5c9f459d5468": {
+   "inside": 0.304,
+   "edge": 0.235,
+   "decision": "carried"
+  },
+  "island-ctrn-a5ce32e8-e14f-438a-a0b7-0d1f49eb9f56": {
+   "inside": 0.219,
+   "edge": 0.525,
+   "decision": "carried"
+  },
+  "island-ctrn-a63c4781-4fd5-4704-9018-aafdb9ed46d7": {
+   "inside": 0.126,
+   "edge": 0.197,
+   "decision": "disputed"
+  },
+  "island-ctrn-a640f0b5-3319-4e86-ac61-aa59bc905f7b": {
+   "inside": 0.552,
+   "edge": 0.611,
+   "decision": "carried"
+  },
+  "island-ctrn-a6850734-8a7a-4f2d-9d83-9a93367e4496": {
+   "inside": 0.281,
+   "edge": 0.425,
+   "decision": "carried"
+  },
+  "island-ctrn-a6b38369-091e-4e7f-92a7-04655701b955": {
+   "inside": 0.203,
+   "edge": 0.25,
+   "decision": "carried"
+  },
+  "island-ctrn-a6ce2d8c-b9e0-40fb-8c0a-18f85b51b496": {
+   "inside": 0.253,
+   "edge": 0.759,
+   "decision": "carried"
+  },
+  "island-ctrn-a73ec728-8481-40e6-ade0-af6641bc5457": {
+   "inside": 0.229,
+   "edge": 0.249,
+   "decision": "carried"
+  },
+  "island-ctrn-a782d7c1-5463-4c12-a46e-e7a77222afc3": {
+   "inside": 0.396,
+   "edge": 0.233,
+   "decision": "carried"
+  },
+  "island-ctrn-a793011f-f269-4da4-97f6-9cbe46ea5555": {
+   "inside": 0.252,
+   "edge": 0.368,
+   "decision": "carried"
+  },
+  "island-ctrn-a7a4a9e6-cd5b-4b9b-9d1e-b8e9f868c4d4": {
+   "inside": 0.231,
+   "edge": 0.127,
+   "decision": "carried"
+  },
+  "island-ctrn-a7ca1d7b-cac6-433b-b5dc-0a0a4818e747": {
+   "inside": 0.255,
+   "edge": 0.491,
+   "decision": "carried"
+  },
+  "island-ctrn-a7e67aaf-d27c-471e-8b8d-4cc0c6ecbea4": {
+   "inside": 0.238,
+   "edge": 0.591,
+   "decision": "carried"
+  },
+  "island-ctrn-a7e8702d-848a-4014-a8f9-69ac229b4001": {
+   "inside": 0.0,
+   "edge": 0.0,
+   "decision": "absent"
+  },
+  "island-ctrn-a8344356-b196-4563-b20e-f8bd1110a666": {
+   "inside": 0.285,
+   "edge": 0.345,
+   "decision": "carried"
+  },
+  "island-ctrn-a8350a9a-fde6-4dfd-bffc-ec86c2f5db5c": {
+   "inside": 0.182,
+   "edge": 0.564,
+   "decision": "carried"
+  },
+  "island-ctrn-a87c8bbf-9d6d-43cf-9038-9dd3d68811a6": {
+   "inside": 0.187,
+   "edge": 0.716,
+   "decision": "carried"
+  },
+  "island-ctrn-a897f5f6-cc3f-4136-afbe-f49d0ea871f2": {
+   "inside": 0.254,
+   "edge": 0.534,
+   "decision": "carried"
+  },
+  "island-ctrn-a8d99b57-260b-4719-bd69-4c432b715574": {
+   "inside": 0.332,
+   "edge": 0.503,
+   "decision": "carried"
+  },
+  "island-ctrn-a8fafd1c-2150-4800-8b9a-e95cfde198ac": {
+   "inside": 0.036,
+   "edge": 0.048,
+   "decision": "absent"
+  },
+  "island-ctrn-a91d2b35-9e68-4754-95fc-3d3d4d6bb455": {
+   "inside": 0.193,
+   "edge": 0.343,
+   "decision": "carried"
+  },
+  "island-ctrn-a93c57f2-0f8a-481f-b8cb-8ce2975d8fbe": {
+   "inside": 0.277,
+   "edge": 0.356,
+   "decision": "carried"
+  },
+  "island-ctrn-a9a6d1a3-282f-4d0d-a046-af26daaf3925": {
+   "inside": 0.27,
+   "edge": 0.146,
+   "decision": "carried"
+  },
+  "island-ctrn-a9e61ffe-5059-4f1a-96df-b013ddaccfb1": {
+   "inside": 0.192,
+   "edge": 0.792,
+   "decision": "carried"
+  },
+  "island-ctrn-aa1e724f-0e82-49c7-8f56-98070fbfefa1": {
+   "inside": 0.21,
+   "edge": 0.193,
+   "decision": "carried"
+  },
+  "island-ctrn-aa561bf1-e652-4db3-819a-a816d4045aa2": {
+   "inside": 0.336,
+   "edge": 0.174,
+   "decision": "carried"
+  },
+  "island-ctrn-aa995797-e4f5-4702-b503-3bb90be6f1b4": {
+   "inside": 0.222,
+   "edge": 0.26,
+   "decision": "carried"
+  },
+  "island-ctrn-aac023de-eb49-4ebe-aae0-19b2c6754762": {
+   "inside": 0.246,
+   "edge": 0.57,
+   "decision": "carried"
+  },
+  "island-ctrn-aad1cf77-513e-4c2d-bb16-265acb0833eb": {
+   "inside": 0.179,
+   "edge": 0.567,
+   "decision": "carried"
+  },
+  "island-ctrn-ab3861f1-73d2-4598-ae21-2e16fb02e572": {
+   "inside": 0.298,
+   "edge": 0.204,
+   "decision": "carried"
+  },
+  "island-ctrn-ab5035c3-be84-4f3b-83ca-50dbeb808b13": {
+   "inside": 0.239,
+   "edge": 0.345,
+   "decision": "carried"
+  },
+  "island-ctrn-ab5bbbdc-92a6-4788-83fa-0c8f3d7cbb56": {
+   "inside": 0.152,
+   "edge": 0.188,
+   "decision": "carried"
+  },
+  "island-ctrn-ab7bd1e1-bbfa-4ede-acd5-4c7c3862a091": {
+   "inside": 0.237,
+   "edge": 0.255,
+   "decision": "carried"
+  },
+  "island-ctrn-abb24bec-c0d6-423e-94bd-97e634124000": {
+   "inside": 0.296,
+   "edge": 0.669,
+   "decision": "carried"
+  },
+  "island-ctrn-abd71f8b-669e-4587-8b54-63c379c01dd0": {
+   "inside": 0.188,
+   "edge": 0.113,
+   "decision": "carried"
+  },
+  "island-ctrn-acbe6272-ac6c-4b62-8a7f-ebdd86df25d5": {
+   "inside": 0.798,
+   "edge": 0.182,
+   "decision": "carried"
+  },
+  "island-ctrn-acde4b99-f28a-4842-bf35-b0d5fb6b2c2b": {
+   "inside": 0.262,
+   "edge": 0.196,
+   "decision": "carried"
+  },
+  "island-ctrn-ad185dd9-a5b3-4bbb-bf07-9323edab9eab": {
+   "inside": 0.198,
+   "edge": 0.277,
+   "decision": "carried"
+  },
+  "island-ctrn-ad5aaac0-5a03-4211-bc93-a4fb3644c6aa": {
+   "inside": 0.284,
+   "edge": 0.463,
+   "decision": "carried"
+  },
+  "island-ctrn-adf1bb43-911f-4227-864c-3e49c1a19a17": {
+   "inside": 0.263,
+   "edge": 0.284,
+   "decision": "carried"
+  },
+  "island-ctrn-adf8694e-348e-48b7-9aea-b6f6e11bf9ad": {
+   "inside": 0.28,
+   "edge": 0.126,
+   "decision": "carried"
+  },
+  "island-ctrn-ae0202ed-b2dc-4174-bca8-54d03233732a": {
+   "inside": 0.347,
+   "edge": 0.167,
+   "decision": "carried"
+  },
+  "island-ctrn-ae36e668-7173-4c6d-b816-a92531c3bc85": {
+   "inside": 0.157,
+   "edge": 0.249,
+   "decision": "carried"
+  },
+  "island-ctrn-ae429e4d-69df-468b-8042-83286c5a364b": {
+   "inside": 0.29,
+   "edge": 0.383,
+   "decision": "carried"
+  },
+  "island-ctrn-ae4bc005-a4cc-49cb-8fa4-bd1bd18212b5": {
+   "inside": 0.0,
+   "edge": 0.0,
+   "decision": "absent"
+  },
+  "island-ctrn-ae78a00d-20f7-4a22-9e17-02a68ecf18c6": {
+   "inside": 0.274,
+   "edge": 0.505,
+   "decision": "carried"
+  },
+  "island-ctrn-ae7dff5b-b966-43d9-a147-944af7ef491b": {
+   "inside": 0.0,
+   "edge": 0.0,
+   "decision": "absent"
+  },
+  "island-ctrn-af104232-d26e-4d57-bfe1-30d44d618010": {
+   "inside": 0.247,
+   "edge": 0.425,
+   "decision": "carried"
+  },
+  "island-ctrn-af2b3cca-6687-44b7-92c1-8bb9b573f9d7": {
+   "inside": 0.273,
+   "edge": 0.402,
+   "decision": "carried"
+  },
+  "island-ctrn-afa3fb65-1f39-4237-ae65-d6a81961af38": {
+   "inside": 0.277,
+   "edge": 0.097,
+   "decision": "carried"
+  },
+  "island-ctrn-afe20219-1201-4fe9-b2ce-289c1e801dce": {
+   "inside": 0.311,
+   "edge": 0.31,
+   "decision": "carried"
+  },
+  "island-ctrn-afe3b6e6-32e7-4529-8cd5-3e2941e219ac": {
+   "inside": 0.0,
+   "edge": 0.286,
+   "decision": "disputed"
+  },
+  "island-ctrn-afedb8c2-cf9c-44be-8ee2-983f6c007907": {
+   "inside": 0.263,
+   "edge": 0.474,
+   "decision": "carried"
+  },
+  "island-ctrn-b02967bc-2466-4399-b506-54bc1b47bdeb": {
+   "inside": 0.23,
+   "edge": 0.207,
+   "decision": "carried"
+  },
+  "island-ctrn-b050aa18-da4a-40b5-b507-80faf130ed05": {
+   "inside": 0.189,
+   "edge": 0.383,
+   "decision": "carried"
+  },
+  "island-ctrn-b0db20b1-5b2a-499c-8dfb-814f98e8f4c7": {
+   "inside": 0.283,
+   "edge": 0.57,
+   "decision": "carried"
+  },
+  "island-ctrn-b1a72ff2-3646-41da-8276-53ff8ec2ec72": {
+   "inside": 0.223,
+   "edge": 0.324,
+   "decision": "carried"
+  },
+  "island-ctrn-b1b34ccb-2d39-474b-9e31-4480a65fc701": {
+   "inside": 0.305,
+   "edge": 0.24,
+   "decision": "carried"
+  },
+  "island-ctrn-b1be4b3e-f6fb-43c8-896d-5da3cb08dba2": {
+   "inside": 0.286,
+   "edge": 0.503,
+   "decision": "carried"
+  },
+  "island-ctrn-b213afc7-f915-4fb4-833e-8313d2d3949e": {
+   "inside": 0.177,
+   "edge": 0.308,
+   "decision": "carried"
+  },
+  "island-ctrn-b21b87a8-180d-4146-8928-814423cd748b": {
+   "inside": 0.295,
+   "edge": 0.289,
+   "decision": "carried"
+  },
+  "island-ctrn-b23431f9-c0cc-47d1-99aa-9c26620c70e8": {
+   "inside": 0.525,
+   "edge": 0.339,
+   "decision": "carried"
+  },
+  "island-ctrn-b24e5e6e-1296-464f-92b8-c824869799a0": {
+   "inside": 0.191,
+   "edge": 0.354,
+   "decision": "carried"
+  },
+  "island-ctrn-b2500c48-e4d1-4e22-bdd1-69d0c4a85357": {
+   "inside": 0.257,
+   "edge": 0.185,
+   "decision": "carried"
+  },
+  "island-ctrn-b2a8a182-dd7e-4db5-a91a-2351c67e4a8a": {
+   "inside": 0.227,
+   "edge": 0.551,
+   "decision": "carried"
+  },
+  "island-ctrn-b2dad85d-38a9-468b-9a0e-c632682628ea": {
+   "inside": 0.0,
+   "edge": 0.0,
+   "decision": "absent"
+  },
+  "island-ctrn-b2f2b063-704d-42c1-b4c4-8aef0e4ccf66": {
+   "inside": 0.162,
+   "edge": 0.381,
+   "decision": "carried"
+  },
+  "island-ctrn-b3447c75-308d-4b2e-86c8-04a2ccfedd0d": {
+   "inside": 0.284,
+   "edge": 0.418,
+   "decision": "carried"
+  },
+  "island-ctrn-b34e2214-4012-425a-81e9-010313253338": {
+   "inside": 0.598,
+   "edge": 0.395,
+   "decision": "carried"
+  },
+  "island-ctrn-b37e1f74-7718-4c5b-b260-f587702c054d": {
+   "inside": 0.096,
+   "edge": 0.412,
+   "decision": "disputed"
+  },
+  "island-ctrn-b4711289-a89d-4007-8d0e-3f5a4bfe5be2": {
+   "inside": 0.376,
+   "edge": 0.191,
+   "decision": "carried"
+  },
+  "island-ctrn-b4787da1-0722-48e9-be6e-b97e66941b93": {
+   "inside": 0.051,
+   "edge": 0.149,
+   "decision": "disputed"
+  },
+  "island-ctrn-b498d23c-ea25-45d5-ab2d-62bbd44ef972": {
+   "inside": 0.247,
+   "edge": 0.409,
+   "decision": "carried"
+  },
+  "island-ctrn-b51b7d77-56db-4396-b0cb-74b03dd0e581": {
+   "inside": 0.169,
+   "edge": 0.602,
+   "decision": "carried"
+  },
+  "island-ctrn-b522f98d-4d1d-4086-9458-75d47d379cd3": {
+   "inside": 0.19,
+   "edge": 0.254,
+   "decision": "carried"
+  },
+  "island-ctrn-b5b5c786-2eaf-4ff0-84e9-e1adb5ed08d7": {
+   "inside": 0.336,
+   "edge": 0.394,
+   "decision": "carried"
+  },
+  "island-ctrn-b5cb40c0-e73e-44ea-8686-81e46a86f704": {
+   "inside": 0.342,
+   "edge": 0.343,
+   "decision": "carried"
+  },
+  "island-ctrn-b6569034-1a86-4319-bbca-e30cffddcb62": {
+   "inside": 0.269,
+   "edge": 0.338,
+   "decision": "carried"
+  },
+  "island-ctrn-b6e54387-971d-4a00-8893-e53b40a3e6bb": {
+   "inside": 0.039,
+   "edge": 0.033,
+   "decision": "absent"
+  },
+  "island-ctrn-b70345bd-283e-4fee-bb14-5545c7e87654": {
+   "inside": 0.333,
+   "edge": 0.524,
+   "decision": "carried"
+  },
+  "island-ctrn-b79e6e6b-faac-454c-bb1d-720bd2f7c736": {
+   "inside": 0.302,
+   "edge": 0.227,
+   "decision": "carried"
+  },
+  "island-ctrn-b7a9321e-e6a1-4574-a098-ac532f3d4e10": {
+   "inside": 0.234,
+   "edge": 0.289,
+   "decision": "carried"
+  },
+  "island-ctrn-b7df6246-e1a1-4428-893b-f99dfa2ffb51": {
+   "inside": 0.0,
+   "edge": 0.0,
+   "decision": "absent"
+  },
+  "island-ctrn-b80c82e1-c0ee-466a-bdcb-e88291b9b9ab": {
+   "inside": 0.211,
+   "edge": 0.216,
+   "decision": "carried"
+  },
+  "island-ctrn-b820f1ef-469d-482e-9804-b3460ef13911": {
+   "inside": 0.203,
+   "edge": 0.122,
+   "decision": "carried"
+  },
+  "island-ctrn-b82bc92e-7266-4cfd-8c82-910cb12cffe7": {
+   "inside": 0.309,
+   "edge": 0.294,
+   "decision": "carried"
+  },
+  "island-ctrn-b8552334-7222-4689-bd6c-f7b4f25d79c6": {
+   "inside": 0.162,
+   "edge": 0.804,
+   "decision": "carried"
+  },
+  "island-ctrn-b86e7b69-e304-4ac5-abfa-dcb21264c304": {
+   "inside": 0.177,
+   "edge": 0.366,
+   "decision": "carried"
+  },
+  "island-ctrn-b89a7ee8-9bde-4494-aa65-4281126501b4": {
+   "inside": 0.331,
+   "edge": 0.144,
+   "decision": "carried"
+  },
+  "island-ctrn-b91d3fda-114e-4582-b4a9-eac8869f2cba": {
+   "inside": 0.064,
+   "edge": 0.16,
+   "decision": "disputed"
+  },
+  "island-ctrn-b9479446-ec5f-45cc-94c5-f9c72fff1f30": {
+   "inside": 0.163,
+   "edge": 0.288,
+   "decision": "carried"
+  },
+  "island-ctrn-b9503dba-6088-49b4-8519-e65141961bc2": {
+   "inside": 0.21,
+   "edge": 0.585,
+   "decision": "carried"
+  },
+  "island-ctrn-b9e3919a-f804-436e-a152-ccf8eccfbad1": {
+   "inside": 0.212,
+   "edge": 0.436,
+   "decision": "carried"
+  },
+  "island-ctrn-ba2383fd-9a0f-4625-9dab-ff87abea776e": {
+   "inside": 0.307,
+   "edge": 0.587,
+   "decision": "carried"
+  },
+  "island-ctrn-ba6c3da5-22bc-4d98-9d69-d1d9cbceca3d": {
+   "inside": 0.151,
+   "edge": 0.594,
+   "decision": "carried"
+  },
+  "island-ctrn-ba7e411d-1b00-4648-8520-d8619340a2e0": {
+   "inside": 0.106,
+   "edge": 0.207,
+   "decision": "disputed"
+  },
+  "island-ctrn-baeefc4f-d09c-452d-b037-7b6ab32b4c81": {
+   "inside": 0.241,
+   "edge": 0.195,
+   "decision": "carried"
+  },
+  "island-ctrn-bb3f5bad-398d-4408-866f-bdd59149ce35": {
+   "inside": 0.195,
+   "edge": 0.506,
+   "decision": "carried"
+  },
+  "island-ctrn-bb514081-d461-4c5f-9a4f-9873830a3737": {
+   "inside": 0.207,
+   "edge": 0.739,
+   "decision": "carried"
+  },
+  "island-ctrn-bb983a06-cbc1-4beb-aa58-57933c575aef": {
+   "inside": 0.686,
+   "edge": 0.179,
+   "decision": "carried"
+  },
+  "island-ctrn-bbaa34eb-b661-454d-9141-80d42576c5d8": {
+   "inside": 0.474,
+   "edge": 0.264,
+   "decision": "carried"
+  },
+  "island-ctrn-bbb72055-74e7-486e-9cd0-ea5844f9fc42": {
+   "inside": 0.333,
+   "edge": 0.205,
+   "decision": "carried"
+  },
+  "island-ctrn-bbc499d6-79a6-4908-957a-ed679a255fa1": {
+   "inside": 0.227,
+   "edge": 0.62,
+   "decision": "carried"
+  },
+  "island-ctrn-bc952cf1-7b78-480d-9fe3-7524657f1f54": {
+   "inside": 0.422,
+   "edge": 0.461,
+   "decision": "carried"
+  },
+  "island-ctrn-bce24586-283c-46f5-ba98-868655bc72ab": {
+   "inside": 0.231,
+   "edge": 0.331,
+   "decision": "carried"
+  },
+  "island-ctrn-bcefef99-f841-416f-9536-d2e5c19e98b7": {
+   "inside": 0.267,
+   "edge": 0.242,
+   "decision": "carried"
+  },
+  "island-ctrn-bd357d5b-f2e2-4037-ad71-db6560a71e58": {
+   "inside": 0.196,
+   "edge": 0.176,
+   "decision": "carried"
+  },
+  "island-ctrn-be034cfe-c8b8-48af-9c80-049f4dcfcbe0": {
+   "inside": 0.148,
+   "edge": 0.21,
+   "decision": "disputed"
+  },
+  "island-ctrn-be1e64c2-aad1-4466-bea9-a5053dffc62d": {
+   "inside": 0.426,
+   "edge": 0.405,
+   "decision": "carried"
+  },
+  "island-ctrn-be46ef6b-5b27-4d7f-b5fa-ec75faf1d725": {
+   "inside": 0.247,
+   "edge": 0.22,
+   "decision": "carried"
+  },
+  "island-ctrn-be5e9b0c-0c09-4753-98c7-c11973f849bd": {
+   "inside": 0.384,
+   "edge": 0.142,
+   "decision": "carried"
+  },
+  "island-ctrn-bee83f81-078d-4f73-9bad-72e532005a29": {
+   "inside": 0.3,
+   "edge": 0.271,
+   "decision": "carried"
+  },
+  "island-ctrn-bef23c26-38b2-4509-b67d-a5255030c269": {
+   "inside": 0.117,
+   "edge": 0.12,
+   "decision": "disputed"
+  },
+  "island-ctrn-bf47309c-41f9-4e97-acb1-18d9a5174b54": {
+   "inside": 0.229,
+   "edge": 0.238,
+   "decision": "carried"
+  },
+  "island-ctrn-bf984691-48e8-44bd-926b-2644b0e5240e": {
+   "inside": 0.234,
+   "edge": 0.176,
+   "decision": "carried"
+  },
+  "island-ctrn-bfc65935-56be-46e2-8c79-2fd1bfa16d62": {
+   "inside": 0.156,
+   "edge": 0.14,
+   "decision": "carried"
+  },
+  "island-ctrn-bfeb25e2-36ac-4466-b2e5-3db28db790b8": {
+   "inside": 0.344,
+   "edge": 0.204,
+   "decision": "carried"
+  },
+  "island-ctrn-c0282e28-e877-41ee-8462-e555b9cee112": {
+   "inside": 0.276,
+   "edge": 0.143,
+   "decision": "carried"
+  },
+  "island-ctrn-c0901116-436d-4c9e-9a7f-a3345f110b9f": {
+   "inside": 0.083,
+   "edge": 0.478,
+   "decision": "disputed"
+  },
+  "island-ctrn-c104ec18-ed95-412c-bf52-716ca644b9c6": {
+   "inside": 0.225,
+   "edge": 0.466,
+   "decision": "carried"
+  },
+  "island-ctrn-c179f06d-d4ab-4507-a107-f4fdb95d2729": {
+   "inside": 0.241,
+   "edge": 0.197,
+   "decision": "carried"
+  },
+  "island-ctrn-c17a3fb4-1e9f-4e3a-ae72-58a75a309d9c": {
+   "inside": 0.235,
+   "edge": 0.081,
+   "decision": "carried"
+  },
+  "island-ctrn-c18c9139-f440-42a7-82d5-4fb439dac64f": {
+   "inside": 0.197,
+   "edge": 0.627,
+   "decision": "carried"
+  },
+  "island-ctrn-c1c2886f-8fe1-493d-a237-84458c9331ae": {
+   "inside": 0.273,
+   "edge": 0.241,
+   "decision": "carried"
+  },
+  "island-ctrn-c1dc0614-1c2d-451a-82a8-32b0aad4a9fc": {
+   "inside": 0.232,
+   "edge": 0.263,
+   "decision": "carried"
+  },
+  "island-ctrn-c2142888-e290-4fbe-bc38-7529d6159909": {
+   "inside": 0.091,
+   "edge": 0.328,
+   "decision": "disputed"
+  },
+  "island-ctrn-c225c647-440a-430e-a582-dded29dd0978": {
+   "inside": 0.0,
+   "edge": 0.0,
+   "decision": "absent"
+  },
+  "island-ctrn-c2b45ac1-bbfd-4c06-bb81-a1f594cc69d4": {
+   "inside": 0.29,
+   "edge": 0.304,
+   "decision": "carried"
+  },
+  "island-ctrn-c2d0cc38-bc60-421c-9a71-3ed08c232e9f": {
+   "inside": 0.4,
+   "edge": 0.495,
+   "decision": "carried"
+  },
+  "island-ctrn-c2d626b1-1d00-4c6c-b978-8b5f1ce1d48e": {
+   "inside": 0.273,
+   "edge": 0.176,
+   "decision": "carried"
+  },
+  "island-ctrn-c2e49a0d-a7ef-494b-8066-ae9acc33d042": {
+   "inside": 0.285,
+   "edge": 0.366,
+   "decision": "carried"
+  },
+  "island-ctrn-c3870725-01e8-4497-bb87-293f785587d9": {
+   "inside": 0.26,
+   "edge": 0.639,
+   "decision": "carried"
+  },
+  "island-ctrn-c3e85da8-b16a-4fc0-baae-dba2d7e12bdc": {
+   "inside": 0.0,
+   "edge": 0.152,
+   "decision": "disputed"
+  },
+  "island-ctrn-c3f594cd-db44-4c20-86b9-3c709d610fb3": {
+   "inside": 0.234,
+   "edge": 0.127,
+   "decision": "carried"
+  },
+  "island-ctrn-c41e5007-5fdb-49e2-ba24-033d98c8a327": {
+   "inside": 0.31,
+   "edge": 0.368,
+   "decision": "carried"
+  },
+  "island-ctrn-c46e3310-dc10-47fd-a6d3-873ac8c3df09": {
+   "inside": 0.264,
+   "edge": 0.616,
+   "decision": "carried"
+  },
+  "island-ctrn-c491bf6a-da0d-44e8-965a-26543ade0493": {
+   "inside": 0.328,
+   "edge": 0.144,
+   "decision": "carried"
+  },
+  "island-ctrn-c4d0d55e-bc3a-445b-83d3-74fb1158f6fe": {
+   "inside": 0.047,
+   "edge": 0.263,
+   "decision": "disputed"
+  },
+  "island-ctrn-c4dbe121-35ec-4c17-8585-a08e9deb4e45": {
+   "inside": 0.206,
+   "edge": 0.339,
+   "decision": "carried"
+  },
+  "island-ctrn-c51ab861-f94e-4f1b-a7fa-09e0d31d95ee": {
+   "inside": 0.316,
+   "edge": 0.392,
+   "decision": "carried"
+  },
+  "island-ctrn-c5485abd-70cd-4bbf-9b4f-0d9ebd7a5146": {
+   "inside": 0.207,
+   "edge": 0.508,
+   "decision": "carried"
+  },
+  "island-ctrn-c54ccccf-0afa-4be2-b8a4-c04b9676d0a8": {
+   "inside": 0.307,
+   "edge": 0.352,
+   "decision": "carried"
+  },
+  "island-ctrn-c5630993-b6ad-4750-99ae-2b7a8576bb60": {
+   "inside": 0.237,
+   "edge": 0.381,
+   "decision": "carried"
+  },
+  "island-ctrn-c5d56ebf-ba32-478e-9b78-dd68131104e3": {
+   "inside": 0.269,
+   "edge": 0.278,
+   "decision": "carried"
+  },
+  "island-ctrn-c60f92fa-c27c-451d-9d8d-5feab5cbdb16": {
+   "inside": 0.158,
+   "edge": 0.149,
+   "decision": "carried"
+  },
+  "island-ctrn-c6996932-6c94-4ff8-a6ca-d82a799674c1": {
+   "inside": 0.545,
+   "edge": 0.114,
+   "decision": "carried"
+  },
+  "island-ctrn-c6e26c08-1c87-48b5-ac8c-978f2b75fcdf": {
+   "inside": 0.102,
+   "edge": 0.391,
+   "decision": "disputed"
+  },
+  "island-ctrn-c702cadb-987b-4ca1-804b-c802ba517299": {
+   "inside": 0.224,
+   "edge": 0.638,
+   "decision": "carried"
+  },
+  "island-ctrn-c75627c4-60d2-4803-a7bf-803f41366e2b": {
+   "inside": 0.0,
+   "edge": 0.0,
+   "decision": "absent"
+  },
+  "island-ctrn-c7ccb775-99e4-4464-acbc-9989ed94edf2": {
+   "inside": 0.228,
+   "edge": 0.567,
+   "decision": "carried"
+  },
+  "island-ctrn-c84afe80-021f-456d-bd47-a8ace5540828": {
+   "inside": 0.119,
+   "edge": 0.237,
+   "decision": "disputed"
+  },
+  "island-ctrn-c8613621-1a9b-4f03-9c3e-268c954321f8": {
+   "inside": 0.208,
+   "edge": 0.486,
+   "decision": "carried"
+  },
+  "island-ctrn-c8c4b1f5-40d1-4de8-9bbf-adc4b75f9b54": {
+   "inside": 0.0,
+   "edge": 0.0,
+   "decision": "absent"
+  },
+  "island-ctrn-c9b7bc4b-cadf-4007-a437-e836c70cb764": {
+   "inside": 0.358,
+   "edge": 0.314,
+   "decision": "carried"
+  },
+  "island-ctrn-c9d3ace4-d3f9-4b66-90e4-ba3f48af10cf": {
+   "inside": 0.173,
+   "edge": 0.392,
+   "decision": "carried"
+  },
+  "island-ctrn-ca163d45-b263-4c29-a91d-a930d05877c6": {
+   "inside": 0.232,
+   "edge": 0.336,
+   "decision": "carried"
+  },
+  "island-ctrn-ca993100-e052-4f10-91e0-36ee7ec70544": {
+   "inside": 0.315,
+   "edge": 0.183,
+   "decision": "carried"
+  },
+  "island-ctrn-caa405a4-8f22-4ff9-aefc-b3da3521d609": {
+   "inside": 0.633,
+   "edge": 0.496,
+   "decision": "carried"
+  },
+  "island-ctrn-cafaeb1b-1791-4b5d-a11e-aff4080759fb": {
+   "inside": 0.185,
+   "edge": 0.361,
+   "decision": "carried"
+  },
+  "island-ctrn-cb0b76c3-95d3-43f5-a262-e25a08205cd7": {
+   "inside": 0.152,
+   "edge": 0.303,
+   "decision": "carried"
+  },
+  "island-ctrn-cb2a8803-7563-405b-b291-0560819d0813": {
+   "inside": 0.146,
+   "edge": 0.137,
+   "decision": "disputed"
+  },
+  "island-ctrn-cba94dd5-0677-4524-8222-b5461b122a62": {
+   "inside": 0.362,
+   "edge": 0.236,
+   "decision": "carried"
+  },
+  "island-ctrn-cc4b1e5d-ca1d-433c-869a-9bfc9b7751d2": {
+   "inside": 0.308,
+   "edge": 0.301,
+   "decision": "carried"
+  },
+  "island-ctrn-cc6168c0-1a68-4934-a36a-0cd7a4894bb2": {
+   "inside": 0.289,
+   "edge": 0.258,
+   "decision": "carried"
+  },
+  "island-ctrn-cc663683-30cf-489d-91b3-36a450843d64": {
+   "inside": 0.167,
+   "edge": 0.584,
+   "decision": "carried"
+  },
+  "island-ctrn-ccc439dd-2dfb-4644-a287-ba80d859d5ed": {
+   "inside": 0.176,
+   "edge": 0.136,
+   "decision": "carried"
+  },
+  "island-ctrn-cd1f19cc-251e-4913-af9b-8d8f0b7055a6": {
+   "inside": 0.154,
+   "edge": 0.196,
+   "decision": "carried"
+  },
+  "island-ctrn-cd40f89f-7b2e-42aa-a8e7-61eeeb6fa614": {
+   "inside": 0.213,
+   "edge": 0.249,
+   "decision": "carried"
+  },
+  "island-ctrn-cde6be99-cb29-4ef7-9c2a-271549f61c2e": {
+   "inside": 0.336,
+   "edge": 0.198,
+   "decision": "carried"
+  },
+  "island-ctrn-ce712332-5b3f-4ab1-b6e2-16e72a5601e0": {
+   "inside": 0.23,
+   "edge": 0.589,
+   "decision": "carried"
+  },
+  "island-ctrn-cea20c6b-e53f-4d8c-92c7-394eff2fd991": {
+   "inside": 0.0,
+   "edge": 0.0,
+   "decision": "absent"
+  },
+  "island-ctrn-cee6ff66-a2c5-44a9-8578-3c718bac8041": {
+   "inside": 0.373,
+   "edge": 0.337,
+   "decision": "carried"
+  },
+  "island-ctrn-cef2d129-af87-4a84-b9ae-cd2026956d80": {
+   "inside": 0.292,
+   "edge": 0.19,
+   "decision": "carried"
+  },
+  "island-ctrn-cef6b958-35c9-4ebb-a2e8-a5df5a0ed012": {
+   "inside": 0.369,
+   "edge": 0.41,
+   "decision": "carried"
+  },
+  "island-ctrn-ceff79cd-f3d8-4e59-b522-7471e8795895": {
+   "inside": 0.178,
+   "edge": 0.295,
+   "decision": "carried"
+  },
+  "island-ctrn-cf159caf-7f18-4d4f-bbd7-cb0a8c64616e": {
+   "inside": 0.644,
+   "edge": 0.247,
+   "decision": "carried"
+  },
+  "island-ctrn-cf222ea0-ca93-4245-8745-b7011a6cd9fe": {
+   "inside": 0.243,
+   "edge": 0.454,
+   "decision": "carried"
+  },
+  "island-ctrn-cf476437-1c2c-40aa-9e7b-395eac542939": {
+   "inside": 0.281,
+   "edge": 0.421,
+   "decision": "carried"
+  },
+  "island-ctrn-cf5dbc0e-d56f-4f9a-971f-8bc88c5c3c2e": {
+   "inside": 0.309,
+   "edge": 0.401,
+   "decision": "carried"
+  },
+  "island-ctrn-cfaa0547-92f2-4b17-b775-99d00098839a": {
+   "inside": 0.246,
+   "edge": 0.235,
+   "decision": "carried"
+  },
+  "island-ctrn-cfafec14-778c-4a15-a437-7da22c190b79": {
+   "inside": 0.247,
+   "edge": 0.297,
+   "decision": "carried"
+  },
+  "island-ctrn-cfc3d2f5-6161-4a1b-8228-8dfe27b7d5c9": {
+   "inside": 0.233,
+   "edge": 0.133,
+   "decision": "carried"
+  },
+  "island-ctrn-cfdc2169-c25e-4968-b672-cbcff06fe42e": {
+   "inside": 0.286,
+   "edge": 0.503,
+   "decision": "carried"
+  },
+  "island-ctrn-cfdf1430-a91c-48a4-a36d-6151abbefe1b": {
+   "inside": 0.659,
+   "edge": 0.522,
+   "decision": "carried"
+  },
+  "island-ctrn-d043e181-e5d1-42dd-bd49-b25309423e31": {
+   "inside": 0.0,
+   "edge": 0.064,
+   "decision": "absent"
+  },
+  "island-ctrn-d04af35a-d3d5-4506-8563-d9e009a21ad3": {
+   "inside": 0.245,
+   "edge": 0.224,
+   "decision": "carried"
+  },
+  "island-ctrn-d086f13f-47ba-4eb5-8afa-f02419514858": {
+   "inside": 0.264,
+   "edge": 0.319,
+   "decision": "carried"
+  },
+  "island-ctrn-d0c8a3bb-3dab-42d4-bb5f-5553ad97f286": {
+   "inside": 0.275,
+   "edge": 0.46,
+   "decision": "carried"
+  },
+  "island-ctrn-d0e15ba1-d2fd-4de4-bea1-900dd5c9e5b9": {
+   "inside": 0.238,
+   "edge": 0.272,
+   "decision": "carried"
+  },
+  "island-ctrn-d104254e-3875-4226-a302-25f907ad8fea": {
+   "inside": 0.106,
+   "edge": 0.269,
+   "decision": "disputed"
+  },
+  "island-ctrn-d13ea5c2-10cc-46e8-bc28-4a105f22e976": {
+   "inside": 0.36,
+   "edge": 0.238,
+   "decision": "carried"
+  },
+  "island-ctrn-d142c109-a064-475e-a471-1a70f658fe7a": {
+   "inside": 0.0,
+   "edge": 0.0,
+   "decision": "absent"
+  },
+  "island-ctrn-d197ad9f-a70c-419e-9e52-eac3c37c86d7": {
+   "inside": 0.202,
+   "edge": 0.539,
+   "decision": "carried"
+  },
+  "island-ctrn-d23306f6-8a2f-4d37-b9e8-4680424770ac": {
+   "inside": 0.178,
+   "edge": 0.117,
+   "decision": "carried"
+  },
+  "island-ctrn-d29e2e70-8c5a-4f33-93e4-bc6234c13529": {
+   "inside": 0.3,
+   "edge": 0.175,
+   "decision": "carried"
+  },
+  "island-ctrn-d2cd2b89-9845-4905-9c7d-377a2beaaaea": {
+   "inside": 0.417,
+   "edge": 0.228,
+   "decision": "carried"
+  },
+  "island-ctrn-d2d9455f-b6de-4132-b0d8-c6eed46799aa": {
+   "inside": 0.189,
+   "edge": 0.312,
+   "decision": "carried"
+  },
+  "island-ctrn-d3262a26-9ef6-44d0-8337-144c04704731": {
+   "inside": 0.31,
+   "edge": 0.142,
+   "decision": "carried"
+  },
+  "island-ctrn-d34eb2df-424f-4280-9965-1617abb77f1b": {
+   "inside": 0.274,
+   "edge": 0.668,
+   "decision": "carried"
+  },
+  "island-ctrn-d3656ccc-2ad9-4ec9-9049-3a9273bf7c55": {
+   "inside": 0.22,
+   "edge": 0.349,
+   "decision": "carried"
+  },
+  "island-ctrn-d37c9ca1-47af-45cb-8706-a407f782bc9d": {
+   "inside": 0.295,
+   "edge": 0.389,
+   "decision": "carried"
+  },
+  "island-ctrn-d3cfe805-1e85-41a1-b21f-b77c2cfbffaf": {
+   "inside": 0.288,
+   "edge": 0.545,
+   "decision": "carried"
+  },
+  "island-ctrn-d3df7c73-40e0-45df-b83b-b5d54cfe8553": {
+   "inside": 0.309,
+   "edge": 0.822,
+   "decision": "carried"
+  },
+  "island-ctrn-d476bbc6-5c55-49dc-b429-53159ce7c4d5": {
+   "inside": 0.241,
+   "edge": 0.421,
+   "decision": "carried"
+  },
+  "island-ctrn-d4bd6327-e20b-478c-a1c4-4a41d4a622fb": {
+   "inside": 0.074,
+   "edge": 0.112,
+   "decision": "disputed"
+  },
+  "island-ctrn-d4eab757-04ac-4462-9e9f-6557e0a455bc": {
+   "inside": 0.204,
+   "edge": 0.26,
+   "decision": "carried"
+  },
+  "island-ctrn-d5bdb4de-b49b-4b8b-9be7-38410e0dab34": {
+   "inside": 0.232,
+   "edge": 0.322,
+   "decision": "carried"
+  },
+  "island-ctrn-d5c2aef0-a364-485a-8de3-e914c2d6915f": {
+   "inside": 0.0,
+   "edge": 0.223,
+   "decision": "disputed"
+  },
+  "island-ctrn-d5e102cf-36ea-4227-ad46-184216cb6c33": {
+   "inside": 0.224,
+   "edge": 0.339,
+   "decision": "carried"
+  },
+  "island-ctrn-d63c096e-d409-4f6c-88ac-82f8c6c1a4a6": {
+   "inside": 0.212,
+   "edge": 0.201,
+   "decision": "carried"
+  },
+  "island-ctrn-d67c5ca9-4cad-4026-906c-fb7c51f10ee2": {
+   "inside": 0.212,
+   "edge": 0.405,
+   "decision": "carried"
+  },
+  "island-ctrn-d68846da-9322-40be-aad2-74127f221b93": {
+   "inside": 0.035,
+   "edge": 0.095,
+   "decision": "absent"
+  },
+  "island-ctrn-d6893f1a-ba4b-4443-b82d-7efe9fcc69ff": {
+   "inside": 0.099,
+   "edge": 0.196,
+   "decision": "disputed"
+  },
+  "island-ctrn-d6d67791-2433-4fbb-8f9b-3b659dddfefa": {
+   "inside": 0.227,
+   "edge": 0.239,
+   "decision": "carried"
+  },
+  "island-ctrn-d774ab4d-911b-4a9c-8ab0-a8177000b0e9": {
+   "inside": 0.223,
+   "edge": 0.133,
+   "decision": "carried"
+  },
+  "island-ctrn-d7778246-6fcf-4795-aa1e-81cc0e8fa15b": {
+   "inside": 0.359,
+   "edge": 0.126,
+   "decision": "carried"
+  },
+  "island-ctrn-d7872240-2315-4713-bc44-54e17c6a2109": {
+   "inside": 0.423,
+   "edge": 0.56,
+   "decision": "carried"
+  },
+  "island-ctrn-d7bb7414-0c9b-44af-8e12-f6b9b3c67d27": {
+   "inside": 0.516,
+   "edge": 0.282,
+   "decision": "carried"
+  },
+  "island-ctrn-d7d0bc20-3458-4896-ab0a-00e417af3861": {
+   "inside": 0.293,
+   "edge": 0.173,
+   "decision": "carried"
+  },
+  "island-ctrn-d7d2ff83-5136-44f2-8043-0b35ed849b5a": {
+   "inside": 0.209,
+   "edge": 0.214,
+   "decision": "carried"
+  },
+  "island-ctrn-d7d39811-cff2-459d-8567-e43c0bb8ee69": {
+   "inside": 0.433,
+   "edge": 0.255,
+   "decision": "carried"
+  },
+  "island-ctrn-d821f5f5-4edf-433e-a996-8e1a7bafc2af": {
+   "inside": 0.222,
+   "edge": 0.327,
+   "decision": "carried"
+  },
+  "island-ctrn-d88c9db9-f255-4e05-bd7b-ba753e8d547b": {
+   "inside": 0.223,
+   "edge": 0.223,
+   "decision": "carried"
+  },
+  "island-ctrn-d8a25a0f-6145-42ae-96dc-90caf41810ab": {
+   "inside": 0.278,
+   "edge": 0.669,
+   "decision": "carried"
+  },
+  "island-ctrn-d8bc6f12-130b-4905-b86e-b4cdfc8f1810": {
+   "inside": 0.121,
+   "edge": 0.171,
+   "decision": "disputed"
+  },
+  "island-ctrn-d8dbfbd9-5624-4b27-8c12-f68dcb9b7925": {
+   "inside": 0.327,
+   "edge": 0.247,
+   "decision": "carried"
+  },
+  "island-ctrn-d8dd497c-c0c8-4f05-a143-f6fc6f4ee373": {
+   "inside": 0.458,
+   "edge": 0.173,
+   "decision": "carried"
+  },
+  "island-ctrn-d993b7d3-b36b-4544-a02e-33a29f6fb9ec": {
+   "inside": 0.293,
+   "edge": 0.277,
+   "decision": "carried"
+  },
+  "island-ctrn-da2a9525-0f46-4b4b-9324-81d74e987852": {
+   "inside": 0.14,
+   "edge": 0.324,
+   "decision": "disputed"
+  },
+  "island-ctrn-da528836-3b7d-4165-ab01-427003712921": {
+   "inside": 0.302,
+   "edge": 0.197,
+   "decision": "carried"
+  },
+  "island-ctrn-da59fbcf-0659-4f59-9cea-a04d978aa419": {
+   "inside": 0.247,
+   "edge": 0.523,
+   "decision": "carried"
+  },
+  "island-ctrn-dad86e21-aba3-40ed-9e7d-f22468ea2025": {
+   "inside": 0.28,
+   "edge": 0.254,
+   "decision": "carried"
+  },
+  "island-ctrn-daf33104-d440-41d3-a8b0-bc64266a74d2": {
+   "inside": 0.192,
+   "edge": 0.489,
+   "decision": "carried"
+  },
+  "island-ctrn-daf77816-addc-47e7-8a8d-54919608022f": {
+   "inside": 0.23,
+   "edge": 0.496,
+   "decision": "carried"
+  },
+  "island-ctrn-db82fd96-29ce-44c7-8047-8407019abb48": {
+   "inside": 0.816,
+   "edge": 0.407,
+   "decision": "carried"
+  },
+  "island-ctrn-dbcad900-6eb8-4c5c-a27c-11f33cfe1eda": {
+   "inside": 0.248,
+   "edge": 0.169,
+   "decision": "carried"
+  },
+  "island-ctrn-dbe7a68f-eea2-48b1-bf1e-ea24dbcdabd3": {
+   "inside": 0.225,
+   "edge": 0.285,
+   "decision": "carried"
+  },
+  "island-ctrn-dc2714f9-d22d-41a9-8983-a90a55341a70": {
+   "inside": 0.293,
+   "edge": 0.551,
+   "decision": "carried"
+  },
+  "island-ctrn-dc3e2e16-07c3-4de3-9039-0b37045b613a": {
+   "inside": 0.0,
+   "edge": 0.238,
+   "decision": "disputed"
+  },
+  "island-ctrn-dc6658de-397a-42db-9d4d-6e4eddd8b01d": {
+   "inside": 0.27,
+   "edge": 0.299,
+   "decision": "carried"
+  },
+  "island-ctrn-dc96a544-0a40-45ca-bbfd-eee6dd593b62": {
+   "inside": 0.257,
+   "edge": 0.263,
+   "decision": "carried"
+  },
+  "island-ctrn-dcb099f0-cf36-4c35-ab09-b16c99cf28ca": {
+   "inside": 0.264,
+   "edge": 0.5,
+   "decision": "carried"
+  },
+  "island-ctrn-dcd2928a-92fe-4f90-888e-a0a099818f40": {
+   "inside": 0.273,
+   "edge": 0.163,
+   "decision": "carried"
+  },
+  "island-ctrn-dd5d6e31-ee3c-4db5-a34c-b47fbc00a211": {
+   "inside": 0.101,
+   "edge": 0.204,
+   "decision": "disputed"
+  },
+  "island-ctrn-dd73eff1-545c-49f8-87c5-bdfec8f74ffe": {
+   "inside": 0.244,
+   "edge": 0.329,
+   "decision": "carried"
+  },
+  "island-ctrn-dd7de0b7-6c4d-4842-8a0f-56759bc87f03": {
+   "inside": 0.0,
+   "edge": 0.0,
+   "decision": "absent"
+  },
+  "island-ctrn-dd9fdd50-c52d-419d-877b-29c29c95d5a0": {
+   "inside": 0.21,
+   "edge": 0.338,
+   "decision": "carried"
+  },
+  "island-ctrn-ddb30faf-3ea2-4d55-8be6-ac9c8e48ea7d": {
+   "inside": 0.343,
+   "edge": 0.584,
+   "decision": "carried"
+  },
+  "island-ctrn-ddd2cae3-5c3d-4ff7-9944-b86e6260cedb": {
+   "inside": 0.196,
+   "edge": 0.6,
+   "decision": "carried"
+  },
+  "island-ctrn-de6a4741-c8c0-4117-917d-322e8352c3e2": {
+   "inside": 0.201,
+   "edge": 0.251,
+   "decision": "carried"
+  },
+  "island-ctrn-de7eec89-afff-482e-8587-d775151a3c8d": {
+   "inside": 0.255,
+   "edge": 0.524,
+   "decision": "carried"
+  },
+  "island-ctrn-df1eaace-d4b5-4033-9421-7f1b6f5351b5": {
+   "inside": 0.187,
+   "edge": 0.333,
+   "decision": "carried"
+  },
+  "island-ctrn-df270e7b-cc12-4bc1-987c-1adecbe6d674": {
+   "inside": 0.213,
+   "edge": 0.243,
+   "decision": "carried"
+  },
+  "island-ctrn-df3d30cc-550a-4436-a4cf-1b2d24ff41fa": {
+   "inside": 0.227,
+   "edge": 0.546,
+   "decision": "carried"
+  },
+  "island-ctrn-df7fbc3d-19a5-4f5c-9555-f3732b81a828": {
+   "inside": 0.173,
+   "edge": 0.445,
+   "decision": "carried"
+  },
+  "island-ctrn-df9bfc0a-2faa-42b8-9ac5-31917123d9e6": {
+   "inside": 0.205,
+   "edge": 0.151,
+   "decision": "carried"
+  },
+  "island-ctrn-dfbd7335-deb9-4e25-9773-2593d147a5e0": {
+   "inside": 0.21,
+   "edge": 0.151,
+   "decision": "carried"
+  },
+  "island-ctrn-dfc021bf-7d4f-4da6-b029-9d6b73857228": {
+   "inside": 0.206,
+   "edge": 0.182,
+   "decision": "carried"
+  },
+  "island-ctrn-e02629d0-8023-4482-9b2f-af3a09911406": {
+   "inside": 0.303,
+   "edge": 0.322,
+   "decision": "carried"
+  },
+  "island-ctrn-e037577f-89cd-4d62-8f24-6a3650f877dc": {
+   "inside": 0.571,
+   "edge": 0.31,
+   "decision": "carried"
+  },
+  "island-ctrn-e0a354a4-d716-48d1-afa1-ffd70fc5cb72": {
+   "inside": 0.232,
+   "edge": 0.214,
+   "decision": "carried"
+  },
+  "island-ctrn-e0e1f527-852f-4109-8e99-42d8ad1e21b4": {
+   "inside": 0.293,
+   "edge": 0.46,
+   "decision": "carried"
+  },
+  "island-ctrn-e161a9f8-79e4-45eb-8b20-82c7456112a4": {
+   "inside": 0.264,
+   "edge": 0.429,
+   "decision": "carried"
+  },
+  "island-ctrn-e1b9f3a8-c437-475d-ae84-0be3c843b4dc": {
+   "inside": 0.353,
+   "edge": 0.15,
+   "decision": "carried"
+  },
+  "island-ctrn-e1eb6a33-73e6-4b2e-b420-39646580f15f": {
+   "inside": 0.126,
+   "edge": 0.196,
+   "decision": "disputed"
+  },
+  "island-ctrn-e1fb5809-e5b3-4a57-9d8f-3a2baab0726c": {
+   "inside": 0.462,
+   "edge": 0.38,
+   "decision": "carried"
+  },
+  "island-ctrn-e2a9f412-0a69-49c6-80ff-ef1549ef1c70": {
+   "inside": 0.248,
+   "edge": 0.35,
+   "decision": "carried"
+  },
+  "island-ctrn-e2ae4c7f-5cab-4e37-aa27-b51b16a5cbf9": {
+   "inside": 0.296,
+   "edge": 0.482,
+   "decision": "carried"
+  },
+  "island-ctrn-e2e5516d-d137-4a1e-9509-5de6ce40e0e0": {
+   "inside": 0.208,
+   "edge": 0.393,
+   "decision": "carried"
+  },
+  "island-ctrn-e2f4ee64-ddb3-483b-9c62-711277972310": {
+   "inside": 0.738,
+   "edge": 0.15,
+   "decision": "carried"
+  },
+  "island-ctrn-e2fc8846-a19e-43b6-88e1-a08bc273c8fd": {
+   "inside": 0.235,
+   "edge": 0.163,
+   "decision": "carried"
+  },
+  "island-ctrn-e3051ee7-9572-4375-adc2-c47ba8ae582a": {
+   "inside": 0.189,
+   "edge": 0.248,
+   "decision": "carried"
+  },
+  "island-ctrn-e30c7529-9ba9-47b5-990d-94ef1c764165": {
+   "inside": 0.395,
+   "edge": 0.366,
+   "decision": "carried"
+  },
+  "island-ctrn-e3135228-7d72-4212-9b6b-2f0d58ed53a7": {
+   "inside": 0.043,
+   "edge": 0.226,
+   "decision": "disputed"
+  },
+  "island-ctrn-e31f8cb5-a24e-4b18-90fa-eee6c2d71a72": {
+   "inside": 0.182,
+   "edge": 0.747,
+   "decision": "carried"
+  },
+  "island-ctrn-e3587aa7-c5f6-40fa-b2ab-2db1697566b3": {
+   "inside": 0.176,
+   "edge": 0.081,
+   "decision": "carried"
+  },
+  "island-ctrn-e38e6d77-4951-4cd7-8ec4-7ca2b734330a": {
+   "inside": 0.263,
+   "edge": 0.248,
+   "decision": "carried"
+  },
+  "island-ctrn-e3e86645-ee1a-4490-a638-ad8f470d8a86": {
+   "inside": 0.328,
+   "edge": 0.31,
+   "decision": "carried"
+  },
+  "island-ctrn-e3f4b77b-e9d4-411c-b6ec-1eb53711752c": {
+   "inside": 0.198,
+   "edge": 0.585,
+   "decision": "carried"
+  },
+  "island-ctrn-e3fe4fe6-2f95-487a-80d4-95ab100a7eb8": {
+   "inside": 0.279,
+   "edge": 0.162,
+   "decision": "carried"
+  },
+  "island-ctrn-e45b1603-6d3f-4764-bee8-a9ff1192a4c1": {
+   "inside": 0.36,
+   "edge": 0.303,
+   "decision": "carried"
+  },
+  "island-ctrn-e4993295-339a-4c79-87e8-6c9c995d05bb": {
+   "inside": 0.229,
+   "edge": 0.057,
+   "decision": "carried"
+  },
+  "island-ctrn-e4f1fe2b-7b09-4abb-a62c-874a00ed889b": {
+   "inside": 0.481,
+   "edge": 0.241,
+   "decision": "carried"
+  },
+  "island-ctrn-e4f4cd78-2754-4104-a7d1-8097cf2a850c": {
+   "inside": 0.268,
+   "edge": 0.261,
+   "decision": "carried"
+  },
+  "island-ctrn-e506db7b-2fab-4ef0-8992-282e6a44162b": {
+   "inside": 0.279,
+   "edge": 0.318,
+   "decision": "carried"
+  },
+  "island-ctrn-e50e60cc-506e-4dcd-a7f9-a957d32a11d4": {
+   "inside": 0.302,
+   "edge": 0.251,
+   "decision": "carried"
+  },
+  "island-ctrn-e519d341-f9d4-41ed-8341-9eb86371f4e9": {
+   "inside": 0.315,
+   "edge": 0.224,
+   "decision": "carried"
+  },
+  "island-ctrn-e51dea91-1327-4226-bb05-edba01a014c6": {
+   "inside": 0.262,
+   "edge": 0.342,
+   "decision": "carried"
+  },
+  "island-ctrn-e52396b6-e059-4cd0-9404-d656fbb1e22b": {
+   "inside": 0.237,
+   "edge": 0.455,
+   "decision": "carried"
+  },
+  "island-ctrn-e548d92e-582c-427a-a89a-e8721e325acd": {
+   "inside": 0.222,
+   "edge": 0.517,
+   "decision": "carried"
+  },
+  "island-ctrn-e571f9ef-d060-4b71-ba03-02ada03d696a": {
+   "inside": 0.0,
+   "edge": 0.0,
+   "decision": "absent"
+  },
+  "island-ctrn-e5ad9b4a-df72-4fef-8214-a9f5b648c978": {
+   "inside": 0.283,
+   "edge": 0.313,
+   "decision": "carried"
+  },
+  "island-ctrn-e5d7b3ff-31a3-4fe3-a7bf-202baeeffeb3": {
+   "inside": 0.232,
+   "edge": 0.52,
+   "decision": "carried"
+  },
+  "island-ctrn-e5fa4146-5c28-479d-afda-a1e4e281fab4": {
+   "inside": 0.223,
+   "edge": 0.68,
+   "decision": "carried"
+  },
+  "island-ctrn-e6418a77-c722-4eeb-902c-4172c1cbed9e": {
+   "inside": 0.0,
+   "edge": 0.042,
+   "decision": "absent"
+  },
+  "island-ctrn-e6689210-8e8a-4a64-b305-6422c5b97270": {
+   "inside": 0.274,
+   "edge": 0.273,
+   "decision": "carried"
+  },
+  "island-ctrn-e683a9c6-25b7-477f-97ba-6100c356beac": {
+   "inside": 0.244,
+   "edge": 0.319,
+   "decision": "carried"
+  },
+  "island-ctrn-e69ea090-cead-4c24-99a6-1d2e83a5465e": {
+   "inside": 0.264,
+   "edge": 0.287,
+   "decision": "carried"
+  },
+  "island-ctrn-e6e17972-4ebb-4e38-88ab-9b6e15aacdee": {
+   "inside": 0.286,
+   "edge": 0.542,
+   "decision": "carried"
+  },
+  "island-ctrn-e75470ba-e89b-47c5-9b0f-81493061df3d": {
+   "inside": 0.274,
+   "edge": 0.216,
+   "decision": "carried"
+  },
+  "island-ctrn-e75b8480-e5b5-4659-b55a-7e6c4e7e43dd": {
+   "inside": 0.419,
+   "edge": 0.334,
+   "decision": "carried"
+  },
+  "island-ctrn-e7675da2-8d2f-4863-992c-fe0f64b99ed2": {
+   "inside": 0.343,
+   "edge": 0.449,
+   "decision": "carried"
+  },
+  "island-ctrn-e772d620-ccb5-4395-a8ff-ec0ba72b5451": {
+   "inside": 0.201,
+   "edge": 0.112,
+   "decision": "carried"
+  },
+  "island-ctrn-e77c5e80-98d7-4bfd-92b1-d8dd73d751f3": {
+   "inside": 0.208,
+   "edge": 0.665,
+   "decision": "carried"
+  },
+  "island-ctrn-e7b3705a-4d57-4394-bd39-ce209afa4268": {
+   "inside": 0.241,
+   "edge": 0.774,
+   "decision": "carried"
+  },
+  "island-ctrn-e877dcd4-25a7-4da4-baf3-6182ac85b2aa": {
+   "inside": 0.204,
+   "edge": 0.671,
+   "decision": "carried"
+  },
+  "island-ctrn-e8c842c2-9709-4b13-aa83-8a8e92b424fc": {
+   "inside": 0.309,
+   "edge": 0.327,
+   "decision": "carried"
+  },
+  "island-ctrn-e90668ed-22ad-4e4f-9248-2b7a6d92c36d": {
+   "inside": 0.282,
+   "edge": 0.41,
+   "decision": "carried"
+  },
+  "island-ctrn-e90bc003-3351-4a24-ad4b-1de00fb5301f": {
+   "inside": 0.175,
+   "edge": 0.191,
+   "decision": "carried"
+  },
+  "island-ctrn-e9101147-0441-40d7-ba55-00270106535b": {
+   "inside": 0.22,
+   "edge": 0.238,
+   "decision": "carried"
+  },
+  "island-ctrn-e91b6aec-66df-49eb-bbbf-a5f6b0cb12e2": {
+   "inside": 0.204,
+   "edge": 0.579,
+   "decision": "carried"
+  },
+  "island-ctrn-e9216a03-6274-491e-a628-5242566b9c6f": {
+   "inside": 0.3,
+   "edge": 0.225,
+   "decision": "carried"
+  },
+  "island-ctrn-e933e098-b456-4f8a-a94d-c266edf953db": {
+   "inside": 0.257,
+   "edge": 0.33,
+   "decision": "carried"
+  },
+  "island-ctrn-e97f6882-fd5d-4d01-90b4-8abcb85b1e01": {
+   "inside": 0.292,
+   "edge": 0.189,
+   "decision": "carried"
+  },
+  "island-ctrn-e9817e3c-b181-4eae-b73f-f3d1a0e993a2": {
+   "inside": 0.266,
+   "edge": 0.483,
+   "decision": "carried"
+  },
+  "island-ctrn-e98f0d5f-f899-4aa0-a1c7-21ed32bd7bd3": {
+   "inside": 0.255,
+   "edge": 0.762,
+   "decision": "carried"
+  },
+  "island-ctrn-e9aa312b-28a7-4efa-8f8b-425ddc62e532": {
+   "inside": 0.318,
+   "edge": 0.381,
+   "decision": "carried"
+  },
+  "island-ctrn-e9d430fe-bd12-4fa1-9bc3-71e3635db33f": {
+   "inside": 0.336,
+   "edge": 0.416,
+   "decision": "carried"
+  },
+  "island-ctrn-ea0ad185-e917-496a-862e-ad683b861b0c": {
+   "inside": 0.19,
+   "edge": 0.541,
+   "decision": "carried"
+  },
+  "island-ctrn-ea203a59-a3e9-499f-8be4-857befe59136": {
+   "inside": 0.226,
+   "edge": 0.152,
+   "decision": "carried"
+  },
+  "island-ctrn-ea3071e4-45e0-44ec-bae6-b49906545c59": {
+   "inside": 0.246,
+   "edge": 0.199,
+   "decision": "carried"
+  },
+  "island-ctrn-ea318390-457c-454a-83ec-69a3f44da20d": {
+   "inside": 0.0,
+   "edge": 0.0,
+   "decision": "absent"
+  },
+  "island-ctrn-ea364b1b-1b96-47f2-b97e-39741ff926ce": {
+   "inside": 0.224,
+   "edge": 0.349,
+   "decision": "carried"
+  },
+  "island-ctrn-ea46a9b3-2103-4b7e-8efc-3ec48609768d": {
+   "inside": 0.453,
+   "edge": 0.277,
+   "decision": "carried"
+  },
+  "island-ctrn-ea588568-5a8c-43af-9807-7606fb09dc3c": {
+   "inside": 0.283,
+   "edge": 0.164,
+   "decision": "carried"
+  },
+  "island-ctrn-ea799069-b679-48f5-a7c0-085ebaa3188b": {
+   "inside": 0.329,
+   "edge": 0.286,
+   "decision": "carried"
+  },
+  "island-ctrn-ea9d2388-ab3e-4282-9d8c-f4d078fbe7f7": {
+   "inside": 0.251,
+   "edge": 0.317,
+   "decision": "carried"
+  },
+  "island-ctrn-eab95927-7b3b-494a-961a-c490521da8d1": {
+   "inside": 0.258,
+   "edge": 0.27,
+   "decision": "carried"
+  },
+  "island-ctrn-eab9f7ef-3754-416d-ae75-1de2592dcb5a": {
+   "inside": 0.008,
+   "edge": 0.252,
+   "decision": "disputed"
+  },
+  "island-ctrn-eadeadc3-5aa4-48f2-b37f-d7454283259c": {
+   "inside": 0.037,
+   "edge": 0.126,
+   "decision": "absent"
+  },
+  "island-ctrn-eb9e9015-6454-43bf-bb7d-c7ced7e859de": {
+   "inside": 0.167,
+   "edge": 0.174,
+   "decision": "carried"
+  },
+  "island-ctrn-ebbc02bb-f47c-42cc-9199-e8b234f74a64": {
+   "inside": 0.241,
+   "edge": 0.26,
+   "decision": "carried"
+  },
+  "island-ctrn-ec279a3c-d76c-4fae-a631-04ab20681af8": {
+   "inside": 0.235,
+   "edge": 0.512,
+   "decision": "carried"
+  },
+  "island-ctrn-ec553404-2112-4ceb-8494-f0bf14a50f37": {
+   "inside": 0.308,
+   "edge": 0.494,
+   "decision": "carried"
+  },
+  "island-ctrn-ec617584-addc-45b9-ba8a-674c13db30cc": {
+   "inside": 0.218,
+   "edge": 0.365,
+   "decision": "carried"
+  },
+  "island-ctrn-eceffe2e-5f25-4e9b-b4bd-bfeb56c2a7f0": {
+   "inside": 0.205,
+   "edge": 0.19,
+   "decision": "carried"
+  },
+  "island-ctrn-ed06ccef-2f48-4acd-86a1-448cd8fbee3c": {
+   "inside": 0.0,
+   "edge": 0.0,
+   "decision": "absent"
+  },
+  "island-ctrn-edc24884-9653-4f1c-b9ef-173c53f12901": {
+   "inside": 0.349,
+   "edge": 0.249,
+   "decision": "carried"
+  },
+  "island-ctrn-edd575e0-2154-48fd-beab-b0384bbfe3ac": {
+   "inside": 0.0,
+   "edge": 0.096,
+   "decision": "absent"
+  },
+  "island-ctrn-ee2eccac-76b7-416d-b903-d598d7dc4ec8": {
+   "inside": 0.205,
+   "edge": 0.701,
+   "decision": "carried"
+  },
+  "island-ctrn-ef33670e-f9f9-43a0-8e23-d9d7b415e297": {
+   "inside": 0.231,
+   "edge": 0.499,
+   "decision": "carried"
+  },
+  "island-ctrn-ef34b189-4874-4b76-b79e-b663c765dae8": {
+   "inside": 0.0,
+   "edge": 0.293,
+   "decision": "disputed"
+  },
+  "island-ctrn-ef49483d-8156-4668-b681-ccc89423493e": {
+   "inside": 0.0,
+   "edge": 0.31,
+   "decision": "disputed"
+  },
+  "island-ctrn-ef6d8d25-56d5-484d-a67e-e9b436a64686": {
+   "inside": 0.236,
+   "edge": 0.236,
+   "decision": "carried"
+  },
+  "island-ctrn-efab0af4-43c4-47fc-b946-3544a4532677": {
+   "inside": 0.207,
+   "edge": 0.442,
+   "decision": "carried"
+  },
+  "island-ctrn-efd83991-1a76-48f3-8be7-81080c2c077e": {
+   "inside": 0.202,
+   "edge": 0.437,
+   "decision": "carried"
+  },
+  "island-ctrn-efda045e-3fb2-48cc-a833-9af22302332d": {
+   "inside": 0.178,
+   "edge": 0.478,
+   "decision": "carried"
+  },
+  "island-ctrn-efe22efd-d0af-4561-bed6-d39f66f606cb": {
+   "inside": 0.182,
+   "edge": 0.064,
+   "decision": "carried"
+  },
+  "island-ctrn-f01c2864-e5c7-4bae-89c6-50a039a46875": {
+   "inside": 0.282,
+   "edge": 0.24,
+   "decision": "carried"
+  },
+  "island-ctrn-f03d8628-0905-490c-aa34-2b0b330f860a": {
+   "inside": 0.372,
+   "edge": 0.274,
+   "decision": "carried"
+  },
+  "island-ctrn-f06d37a7-b4d1-435d-b433-37c7b1a5533a": {
+   "inside": 0.306,
+   "edge": 0.237,
+   "decision": "carried"
+  },
+  "island-ctrn-f09197d8-8be0-4e6c-81f8-fe6a75dcfb7f": {
+   "inside": 0.455,
+   "edge": 0.511,
+   "decision": "carried"
+  },
+  "island-ctrn-f105eda8-954b-4f28-8d5a-64b08c2f9331": {
+   "inside": 0.33,
+   "edge": 0.273,
+   "decision": "carried"
+  },
+  "island-ctrn-f109ceab-b06d-4bb6-8b2d-a103175a0ad6": {
+   "inside": 0.303,
+   "edge": 0.176,
+   "decision": "carried"
+  },
+  "island-ctrn-f142096a-dd74-432a-a25b-0de1119c1152": {
+   "inside": 0.255,
+   "edge": 0.771,
+   "decision": "carried"
+  },
+  "island-ctrn-f1841825-1482-43d5-ae4b-7fe565aa416d": {
+   "inside": 0.176,
+   "edge": 0.153,
+   "decision": "carried"
+  },
+  "island-ctrn-f26af6ef-6864-4238-8311-f2245815d984": {
+   "inside": 0.229,
+   "edge": 0.371,
+   "decision": "carried"
+  },
+  "island-ctrn-f285b0ca-55e4-49d7-a2b9-c36361efe3c6": {
+   "inside": 0.33,
+   "edge": 0.296,
+   "decision": "carried"
+  },
+  "island-ctrn-f2b08a38-8711-4012-b799-7dfe144e83fc": {
+   "inside": 0.214,
+   "edge": 0.084,
+   "decision": "carried"
+  },
+  "island-ctrn-f2cf9097-f791-4b33-9925-77d411a01c6d": {
+   "inside": 0.241,
+   "edge": 0.495,
+   "decision": "carried"
+  },
+  "island-ctrn-f2ff0abc-5353-4bf7-a849-6c60c1da6272": {
+   "inside": 0.233,
+   "edge": 0.202,
+   "decision": "carried"
+  },
+  "island-ctrn-f394638b-8c7a-4da6-b3ed-5140928a1638": {
+   "inside": 0.207,
+   "edge": 0.646,
+   "decision": "carried"
+  },
+  "island-ctrn-f3b75585-7412-452f-aeff-56744cb64a27": {
+   "inside": 0.062,
+   "edge": 0.004,
+   "decision": "disputed"
+  },
+  "island-ctrn-f438523e-f5fa-4a94-a3ce-da7f30c8346c": {
+   "inside": 0.193,
+   "edge": 0.249,
+   "decision": "carried"
+  },
+  "island-ctrn-f4f9e4ef-5c61-413f-b319-d7f88b110193": {
+   "inside": 0.235,
+   "edge": 0.626,
+   "decision": "carried"
+  },
+  "island-ctrn-f504c6aa-0e32-4149-a493-ac82c2300825": {
+   "inside": 0.334,
+   "edge": 0.509,
+   "decision": "carried"
+  },
+  "island-ctrn-f50d2456-79c2-4732-9e9d-be2d4f348b8f": {
+   "inside": 0.281,
+   "edge": 0.36,
+   "decision": "carried"
+  },
+  "island-ctrn-f63625e6-ebb5-4926-be6e-de00232e6423": {
+   "inside": 0.304,
+   "edge": 0.334,
+   "decision": "carried"
+  },
+  "island-ctrn-f662bb0c-467f-4f3b-ba94-23c9079136f7": {
+   "inside": 0.256,
+   "edge": 0.412,
+   "decision": "carried"
+  },
+  "island-ctrn-f711dbe0-0324-444d-aaa8-2d48f4d2a785": {
+   "inside": 0.309,
+   "edge": 0.214,
+   "decision": "carried"
+  },
+  "island-ctrn-f7353de3-84b0-42af-8669-3e6245cd2d3c": {
+   "inside": 0.358,
+   "edge": 0.417,
+   "decision": "carried"
+  },
+  "island-ctrn-f76060f1-0478-44d8-89da-589a4de58493": {
+   "inside": 0.321,
+   "edge": 0.191,
+   "decision": "carried"
+  },
+  "island-ctrn-f7669f9e-15d1-4404-a5b1-72dac7b4399b": {
+   "inside": 0.308,
+   "edge": 0.211,
+   "decision": "carried"
+  },
+  "island-ctrn-f76f3739-f769-4fca-9824-25d64652e51a": {
+   "inside": 0.31,
+   "edge": 0.322,
+   "decision": "carried"
+  },
+  "island-ctrn-f77c14b5-b619-482c-8564-f487a88a107d": {
+   "inside": 0.249,
+   "edge": 0.285,
+   "decision": "carried"
+  },
+  "island-ctrn-f794742d-76e8-495b-8796-d39de8783d58": {
+   "inside": 0.223,
+   "edge": 0.722,
+   "decision": "carried"
+  },
+  "island-ctrn-f7c4ce07-fa1e-44a3-8b67-94a81c4b7a21": {
+   "inside": 0.289,
+   "edge": 0.279,
+   "decision": "carried"
+  },
+  "island-ctrn-f7d47868-e3f2-4bc6-81e7-4f9e7e6e3844": {
+   "inside": 0.196,
+   "edge": 0.217,
+   "decision": "carried"
+  },
+  "island-ctrn-f7f7692d-2421-4723-9d89-defa115c1b74": {
+   "inside": 0.328,
+   "edge": 0.354,
+   "decision": "carried"
+  },
+  "island-ctrn-f7fab738-dc91-4781-bfbe-b2353fd07b6a": {
+   "inside": 0.212,
+   "edge": 0.206,
+   "decision": "carried"
+  },
+  "island-ctrn-f85f32e5-e770-4c3c-9037-1f7ede188010": {
+   "inside": 0.198,
+   "edge": 0.303,
+   "decision": "carried"
+  },
+  "island-ctrn-f863b1ff-a741-4d93-af5d-df3e51266c13": {
+   "inside": 0.113,
+   "edge": 0.138,
+   "decision": "disputed"
+  },
+  "island-ctrn-f8733cf5-a314-4c7b-9741-492e4503a251": {
+   "inside": 0.299,
+   "edge": 0.238,
+   "decision": "carried"
+  },
+  "island-ctrn-f883448a-e756-4255-8253-311207f18835": {
+   "inside": 0.481,
+   "edge": 0.358,
+   "decision": "carried"
+  },
+  "island-ctrn-f8e434ce-2b9a-4772-9eef-59d4a9dce812": {
+   "inside": 0.002,
+   "edge": 0.272,
+   "decision": "disputed"
+  },
+  "island-ctrn-f9571f11-19e4-4f1d-8efe-6675445333bc": {
+   "inside": 0.386,
+   "edge": 0.398,
+   "decision": "carried"
+  },
+  "island-ctrn-f9b07dbe-192b-483b-8b88-df7a54d6328b": {
+   "inside": 0.265,
+   "edge": 0.308,
+   "decision": "carried"
+  },
+  "island-ctrn-fa90fad2-e09d-46b3-9491-8b8cfe3689df": {
+   "inside": 0.015,
+   "edge": 0.031,
+   "decision": "absent"
+  },
+  "island-ctrn-facf39a9-c56c-4a02-855b-93e9b491a5be": {
+   "inside": 0.303,
+   "edge": 0.244,
+   "decision": "carried"
+  },
+  "island-ctrn-fae9f8de-7bf1-43c2-a4e8-a39aefbaca98": {
+   "inside": 0.17,
+   "edge": 0.352,
+   "decision": "carried"
+  },
+  "island-ctrn-fb0246ad-4556-4c05-8865-ad313ba04cf5": {
+   "inside": 0.156,
+   "edge": 0.3,
+   "decision": "carried"
+  },
+  "island-ctrn-fb04306d-b23e-40a8-b4f6-52617bb29c56": {
+   "inside": 0.624,
+   "edge": 0.23,
+   "decision": "carried"
+  },
+  "island-ctrn-fbb00476-c686-4597-a0a7-467b0b2df920": {
+   "inside": 0.145,
+   "edge": 0.336,
+   "decision": "disputed"
+  },
+  "island-ctrn-fc6217dd-3448-4480-a490-02cca8e11447": {
+   "inside": 0.373,
+   "edge": 0.258,
+   "decision": "carried"
+  },
+  "island-ctrn-fc65f247-468d-4f4f-b0de-1374d7ab87c1": {
+   "inside": 0.239,
+   "edge": 0.265,
+   "decision": "carried"
+  },
+  "island-ctrn-fcb41d82-4fe7-4afb-9b1c-ee2cf13c05c4": {
+   "inside": 0.255,
+   "edge": 0.41,
+   "decision": "carried"
+  },
+  "island-ctrn-fcd7b50c-3cb4-4831-a54d-58ebaddd358e": {
+   "inside": 0.561,
+   "edge": 0.356,
+   "decision": "carried"
+  },
+  "island-ctrn-fd16aadf-165e-47b2-a10b-572141ec408b": {
+   "inside": 0.0,
+   "edge": 0.0,
+   "decision": "absent"
+  },
+  "island-ctrn-fd1872e0-c0f5-4ac5-af1e-5688686af18e": {
+   "inside": 0.294,
+   "edge": 0.275,
+   "decision": "carried"
+  },
+  "island-ctrn-fd4ad003-72e7-43de-a776-c9f33b8feaa1": {
+   "inside": 0.262,
+   "edge": 0.368,
+   "decision": "carried"
+  },
+  "island-ctrn-fd5a1ae1-f25c-4113-9992-a966b0dbaedb": {
+   "inside": 0.219,
+   "edge": 0.267,
+   "decision": "carried"
+  },
+  "island-ctrn-fdb84104-ec42-4351-b3ed-9ef08ab0f1db": {
+   "inside": 0.155,
+   "edge": 0.183,
+   "decision": "carried"
+  },
+  "island-ctrn-fdcf15d8-f6f6-49e7-a8f7-2454d6b565f9": {
+   "inside": 0.232,
+   "edge": 0.685,
+   "decision": "carried"
+  },
+  "island-ctrn-fe0766ec-7764-43b9-a790-7f4cde03dc5d": {
+   "inside": 0.227,
+   "edge": 0.231,
+   "decision": "carried"
+  },
+  "island-ctrn-fe07a9fc-c028-40c1-ba1f-e2131bae3ced": {
+   "inside": 0.944,
+   "edge": 0.57,
+   "decision": "carried"
+  },
+  "island-ctrn-fe190779-9bf7-43e5-ab5a-6e5182de80bc": {
+   "inside": 0.242,
+   "edge": 0.272,
+   "decision": "carried"
+  },
+  "island-ctrn-fe3bcdbc-a11a-47a0-bc94-59138fed6cec": {
+   "inside": 0.091,
+   "edge": 0.157,
+   "decision": "disputed"
+  },
+  "island-ctrn-fe76173d-fd58-4d46-9989-41cac1c841ad": {
+   "inside": 0.379,
+   "edge": 0.309,
+   "decision": "carried"
+  },
+  "island-ctrn-fe9428a7-790c-4cce-84ec-42f23238abec": {
+   "inside": 0.124,
+   "edge": 0.304,
+   "decision": "disputed"
+  },
+  "island-ctrn-fe98e58f-013c-4a34-a971-4ce3b6e80e0e": {
+   "inside": 0.242,
+   "edge": 0.109,
+   "decision": "carried"
+  },
+  "island-ctrn-fea03c93-0f50-45d0-82b6-989713a86705": {
+   "inside": 0.279,
+   "edge": 0.226,
+   "decision": "carried"
+  },
+  "island-ctrn-fea1fa95-3df9-4524-829f-898bd98ef562": {
+   "inside": 0.225,
+   "edge": 0.46,
+   "decision": "carried"
+  },
+  "island-ctrn-feaadab7-4b48-4913-8100-44028f5d647d": {
+   "inside": 0.241,
+   "edge": 0.191,
+   "decision": "carried"
+  },
+  "island-ctrn-ff4179a1-a15c-48d2-aad8-d2da95f5ea5c": {
+   "inside": 0.403,
+   "edge": 0.194,
+   "decision": "carried"
+  },
+  "island-ctrn-ff5a4abd-0705-40d5-8d29-247800ad9d46": {
+   "inside": 0.283,
+   "edge": 0.351,
+   "decision": "carried"
+  },
+  "island-ctrn-ff75c708-438e-47c4-8479-c918a5954ef1": {
+   "inside": 0.278,
+   "edge": 0.351,
+   "decision": "carried"
+  },
+  "island-ctrn-ff7b1110-4957-4ef4-9111-b8c8f6da37b9": {
+   "inside": 0.158,
+   "edge": 0.174,
+   "decision": "carried"
+  },
+  "island-ctrn-ff85fe1c-6c75-4720-a0de-6f0107935585": {
+   "inside": 0.304,
+   "edge": 0.432,
+   "decision": "carried"
+  },
+  "island-ctrn-ffd07f87-55c2-4b81-8ffd-06a987c81713": {
+   "inside": 0.035,
+   "edge": 0.037,
+   "decision": "absent"
+  },
+  "island-ctrn-ffd2dfea-c326-4bfd-b980-5e9cbe03f243": {
+   "inside": 0.253,
+   "edge": 0.597,
+   "decision": "carried"
+  },
+  "island-ctrn-ffdb7658-c61e-41c6-8f04-3fe79a7e7622": {
+   "inside": 0.236,
+   "edge": 0.262,
+   "decision": "carried"
+  },
+  "island-osm-way-142020769": {
+   "inside": 0.563,
+   "edge": 0.135,
+   "decision": "carried"
+  },
+  "island-osm-way-142020896": {
+   "inside": 0.164,
+   "edge": 0.261,
+   "decision": "carried"
+  },
+  "island-osm-way-142020971": {
+   "inside": 0.786,
+   "edge": 0.326,
+   "decision": "carried"
+  },
+  "island-osm-way-142021039": {
+   "inside": 0.149,
+   "edge": 0.254,
+   "decision": "disputed"
+  },
+  "island-osm-way-142021097": {
+   "inside": 0.19,
+   "edge": 0.406,
+   "decision": "carried"
+  },
+  "island-osm-way-142021172": {
+   "inside": 0.413,
+   "edge": 0.171,
+   "decision": "carried"
+  },
+  "island-osm-way-142021172-2": {
+   "inside": 0.333,
+   "edge": 0.46,
+   "decision": "carried"
+  },
+  "island-osm-way-142022169": {
+   "inside": 0.168,
+   "edge": 0.523,
+   "decision": "carried"
+  },
+  "island-osm-way-142022409": {
+   "inside": 0.022,
+   "edge": 0.14,
+   "decision": "absent"
+  },
+  "island-osm-way-142022473": {
+   "inside": 0.077,
+   "edge": 0.24,
+   "decision": "disputed"
+  },
+  "island-osm-way-142022484": {
+   "inside": 0.091,
+   "edge": 0.118,
+   "decision": "disputed"
+  },
+  "island-osm-way-142022488": {
+   "inside": 0.407,
+   "edge": 0.307,
+   "decision": "carried"
+  },
+  "island-osm-way-142022489": {
+   "inside": 0.583,
+   "edge": 0.406,
+   "decision": "carried"
+  },
+  "island-osm-way-142022513": {
+   "inside": 0.0,
+   "edge": 0.026,
+   "decision": "absent"
+  },
+  "island-osm-way-142022545": {
+   "inside": 0.0,
+   "edge": 0.0,
+   "decision": "absent"
+  },
+  "island-osm-way-142022567": {
+   "inside": 0.58,
+   "edge": 0.227,
+   "decision": "carried"
+  },
+  "island-osm-way-142022600": {
+   "inside": 0.308,
+   "edge": 0.203,
+   "decision": "carried"
+  },
+  "island-osm-way-142022608": {
+   "inside": 0.0,
+   "edge": 0.073,
+   "decision": "absent"
+  },
+  "island-osm-way-142022620": {
+   "inside": 0.672,
+   "edge": 0.318,
+   "decision": "carried"
+  },
+  "island-osm-way-142022644": {
+   "inside": 0.104,
+   "edge": 0.106,
+   "decision": "disputed"
+  },
+  "island-osm-way-142022654": {
+   "inside": 0.278,
+   "edge": 0.5,
+   "decision": "carried"
+  },
+  "island-osm-way-142022664": {
+   "inside": 0.0,
+   "edge": 0.248,
+   "decision": "disputed"
+  },
+  "island-osm-way-142022685": {
+   "inside": 0.515,
+   "edge": 0.175,
+   "decision": "carried"
+  },
+  "island-osm-way-142022692": {
+   "inside": 0.0,
+   "edge": 0.059,
+   "decision": "absent"
+  },
+  "island-osm-way-142022776": {
+   "inside": 0.0,
+   "edge": 0.005,
+   "decision": "absent"
+  },
+  "island-osm-way-142022777": {
+   "inside": 0.0,
+   "edge": 0.0,
+   "decision": "absent"
+  },
+  "island-osm-way-142022828": {
+   "inside": 0.185,
+   "edge": 0.067,
+   "decision": "carried"
+  },
+  "island-osm-way-142022851": {
+   "inside": 0.0,
+   "edge": 0.061,
+   "decision": "absent"
+  },
+  "island-osm-way-142022860": {
+   "inside": 0.0,
+   "edge": 0.077,
+   "decision": "absent"
+  },
+  "island-osm-way-142022881": {
+   "inside": 0.0,
+   "edge": 0.18,
+   "decision": "disputed"
+  },
+  "island-osm-way-142022903": {
+   "inside": 0.021,
+   "edge": 0.246,
+   "decision": "disputed"
+  },
+  "island-osm-way-142023094": {
+   "inside": 0.447,
+   "edge": 0.275,
+   "decision": "carried"
+  },
+  "island-osm-way-142023105": {
+   "inside": 0.397,
+   "edge": 0.385,
+   "decision": "carried"
+  },
+  "island-osm-way-142023120": {
+   "inside": 0.208,
+   "edge": 0.318,
+   "decision": "carried"
+  },
+  "island-osm-way-142023292": {
+   "inside": 0.314,
+   "edge": 0.418,
+   "decision": "carried"
+  },
+  "island-osm-way-142023448": {
+   "inside": 0.226,
+   "edge": 0.242,
+   "decision": "carried"
+  },
+  "island-osm-way-142023538": {
+   "inside": 0.237,
+   "edge": 0.288,
+   "decision": "carried"
+  },
+  "island-osm-way-142023570": {
+   "inside": 0.191,
+   "edge": 0.242,
+   "decision": "carried"
+  },
+  "island-osm-way-142023572": {
+   "inside": 0.0,
+   "edge": 0.108,
+   "decision": "absent"
+  },
+  "island-osm-way-142023582": {
+   "inside": 0.437,
+   "edge": 0.512,
+   "decision": "carried"
+  },
+  "island-osm-way-142023583": {
+   "inside": 0.097,
+   "edge": 0.402,
+   "decision": "disputed"
+  },
+  "island-osm-way-142023626": {
+   "inside": 0.0,
+   "edge": 0.046,
+   "decision": "absent"
+  },
+  "island-osm-way-142023652": {
+   "inside": 0.0,
+   "edge": 0.024,
+   "decision": "absent"
+  },
+  "island-osm-way-142023653": {
+   "inside": 0.523,
+   "edge": 0.516,
+   "decision": "carried"
+  },
+  "island-osm-way-142023711": {
+   "inside": 0.387,
+   "edge": 0.273,
+   "decision": "carried"
+  },
+  "island-osm-way-142023737": {
+   "inside": 0.643,
+   "edge": 0.485,
+   "decision": "carried"
+  },
+  "island-osm-way-142023743": {
+   "inside": 0.03,
+   "edge": 0.199,
+   "decision": "disputed"
+  },
+  "island-osm-way-142023762": {
+   "inside": 0.318,
+   "edge": 0.32,
+   "decision": "carried"
+  },
+  "island-osm-way-142023767": {
+   "inside": 0.307,
+   "edge": 0.167,
+   "decision": "carried"
+  },
+  "island-osm-way-142023767-2": {
+   "inside": 0.067,
+   "edge": 0.187,
+   "decision": "disputed"
+  },
+  "island-osm-way-142023773": {
+   "inside": 0.49,
+   "edge": 0.545,
+   "decision": "carried"
+  },
+  "island-osm-way-142023776": {
+   "inside": 0.166,
+   "edge": 0.378,
+   "decision": "carried"
+  },
+  "island-osm-way-142023867": {
+   "inside": 0.142,
+   "edge": 0.796,
+   "decision": "disputed"
+  },
+  "island-osm-way-1457111129": {
+   "inside": 0.38,
+   "edge": 0.158,
+   "decision": "carried"
+  }
+ }
+}
