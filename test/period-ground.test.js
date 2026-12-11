@@ -105,7 +105,9 @@ test('the true-size ground lies under the water and over every dated layer that 
     const style = cityStyle(eraId)
     const ids = style.layers.map(layer => layer.id)
     const plan = groundPlan(style.layers)
-    assert.equal(plan.base, 'city-water', eraId)
+    // Under the water, and under the bare island ground inside the city rectangle.
+    assert.equal(plan.base, 'city-ground-islands', eraId)
+    assert.ok(ids.indexOf(plan.base) < ids.indexOf('city-water'), eraId)
     const overlaid = plan.overlays.map(({ layer }) => layer)
     for (const { layer, before } of plan.overlays) {
       // Each draws right above its layer, under anything drawn after it.

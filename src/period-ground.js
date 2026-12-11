@@ -4,7 +4,7 @@ import {
 } from 'three'
 import { cityGroundMaterial } from './city-ground.js'
 import { attachTiles, clipPolygon, localFrame } from './ground-relief.js'
-import { cityModelBounds } from './lagoon-coverage.js'
+import { cityBounds } from './lagoon-coverage.js'
 
 // The open ground of a city edition at its true size, in the 3D scene: brick on edge in herringbone
 // panels framed by Istrian stone strips, trachyte masegni in running courses, and bare earth on new
@@ -512,7 +512,7 @@ export function attachPeriodGround(map, eraId, origin, scale) {
     // The base: a grid over the city model, so no triangle spans the whole city.
     const base = new Scene()
     const toLocal = localFrame(origin, scale)
-    const [west, south, east, north] = cityModelBounds
+    const [west, south, east, north] = cityBounds
     const [x0, y0] = toLocal([west, south])
     const [x1, y1] = toLocal([east, north])
     const cell = 250
@@ -533,6 +533,9 @@ export function attachPeriodGround(map, eraId, origin, scale) {
     layer('period-ground', plan.base, base)
   }
 
+  const [cityWest, citySouth, cityEast, cityNorth] = cityBounds
+  /** @type {((point: number[]) => number)[]} */
+  const citySides = [([lng]) => lng - cityWest, ([lng]) => cityEast - lng, ([, lat]) => lat - citySouth, ([, lat]) => cityNorth - lat]
   const removers = []
   for (const [index, { layer: target, before, fill, casters = [target], groundOnly }] of plan.overlays.entries()) {
     const scene = new Scene()
@@ -546,7 +549,8 @@ export function attachPeriodGround(map, eraId, origin, scale) {
       active: () => true,
       build(features, toLocal, positions, colours) {
         const { tile } = /** @type {{tile?: {z: number, x: number, y: number}}} */ (/** @type {unknown} */ (features[0] ?? {}))
-        const sides = tile ? tileSides(tile) : []
+        // The city's ground stops at the city rectangle; the island areas around it draw their own.
+        const sides = [...tile ? tileSides(tile) : [], ...citySides]
         // Paint order: the fill's sort key, then the source's own order.
         const ordered = features.map((feature, i) => ({ feature, i, key: Number(patternImage(sortKey, feature.properties) ?? 0) }))
           .sort((a, b) => a.key - b.key || a.i - b.i)

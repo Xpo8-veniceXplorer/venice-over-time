@@ -3,7 +3,11 @@ import test from 'node:test'
 import { createPropertyExpression, featureFilter, latest } from '@maplibre/maplibre-gl-style-spec'
 import { cityGroundImage, cityGroundMaterial, cityGroundPattern } from '../src/city-ground.js'
 import { cityStyle } from '../src/city-style.js'
-import { cityModelBounds } from '../src/lagoon-coverage.js'
+import { cityBounds } from '../src/lagoon-coverage.js'
+import { islandAreas } from '../src/island-evidence.js'
+import { islandGround } from '../scripts/city-ground-islands.mjs'
+import cityGroundIslands from '../src/city-ground-islands.json' with { type: 'json' }
+import { readFileSync } from 'node:fs'
 
 globalThis.location ??= /** @type {any} */ (new URL('https://atlas.test/'))
 const editions = ['1500', 'c1729', '1846', 'c1863', 'c1886', '1913', '1997', 'today']
@@ -52,7 +56,11 @@ test('the normal render paves all open ground under the water, and the inspectio
     assert.deepEqual(base.map(layer => layer.id), ['city-ground-far', 'city-ground'], eraId)
     // A fill, not a background: MapLibre asks for a missing pattern image only for fills.
     assert.deepEqual(base.map(layer => [layer.type, layer.source]), [['fill', 'city-ground'], ['fill', 'city-ground']], eraId)
-    assert.deepEqual(style.sources['city-ground'].data.coordinates[0][2], [cityModelBounds[2], cityModelBounds[3]], eraId)
+    // The city rectangle; the island areas around it draw their own ground.
+    assert.deepEqual(style.sources['city-ground'].data.coordinates[0][2], [cityBounds[2], cityBounds[3]], eraId)
+    // Where an island area reaches into the rectangle, bare ground lies over the paving and under the water.
+    assert.equal(ids.indexOf('city-ground-islands'), ids.indexOf('city-ground') + 1, eraId)
+    assert.equal(style.sources['city-ground-islands'].data, cityGroundIslands, eraId)
     // Between them the two cover every zoom.
     assert.equal(base[0].maxzoom, base[1].minzoom, eraId)
     assert.equal(base[0].minzoom, undefined, eraId)
@@ -85,6 +93,8 @@ test('no fill in any edition paints open ground in a flat colour', () => {
     for (const layer of style.layers) {
       // The context mask lies outside the city model.
       if (layer.type !== 'fill' || layer.id.startsWith('lagoon-context')) continue
+      // The island areas' ground inside the rectangle, left bare for the island builds.
+      if (layer.id === 'city-ground-islands') continue
       // Bare ground under a translucent garden or plan, which then covers it.
       if (layer.id.endsWith('-underfill')) {
         const over = style.layers[ids.indexOf(layer.id) + 1]
@@ -130,4 +140,16 @@ test('other kinds in a ground layer keep their colour, so later features still c
   assert.equal(image('garden'), 'city-solid-#829264')
   assert.equal(image('land'), 'city-ground-trachyte')
   assert.equal(image('reclaimed'), 'city-ground-earth')
+})
+
+test('the island ground left bare inside the city rectangle is the island areas’ own, up to date', () => {
+  const areas = JSON.parse(readFileSync(new URL('../research/data/production-areas.geojson', import.meta.url), 'utf8')).features
+  assert.deepEqual(cityGroundIslands, JSON.parse(JSON.stringify(islandGround(areas, cityBounds))))
+  const [west, south, east, north] = cityBounds
+  // La Certosa, the Vignole and San Secondo reach into the rectangle.
+  assert.ok(cityGroundIslands.features.length >= 3)
+  for (const { properties, geometry } of cityGroundIslands.features) {
+    assert.ok(Object.hasOwn(islandAreas, properties.areaId), properties.areaId)
+    for (const [lng, lat] of geometry.coordinates.flat()) assert.ok(lng >= west && lng <= east && lat >= south && lat <= north)
+  }
 })

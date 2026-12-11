@@ -120,8 +120,11 @@ test('the water carries the lagoon textures in the normal render only', () => {
       // Each water fill is followed by its wide and close versions of the texture.
       assert.deepEqual(ids.slice(ids.indexOf(water) + 1, ids.indexOf(water) + 3), [water + '-texture-far', water + '-texture'], era)
     }
-    // The open ground carries the edition's paving (test/city-ground.test.js), not a lagoon texture.
-    assert.deepEqual(style.layers.filter(ground).map(layer => layer.id), [], era)
+    // The faint grain lies on the bare ground under the city's paving (test/city-ground.test.js), which the island
+    // areas around the city rectangle keep.
+    assert.deepEqual(style.layers.filter(ground).map(layer => layer.id), ['city-ground-texture'], era)
+    assert.equal(ids.indexOf('city-ground-texture'), ids.indexOf('city-paper') + 1, era)
+    assert.ok(ids.indexOf('city-ground-texture') < ids.indexOf('city-ground-far'), era)
     const patterned = style.layers.filter(textured)
     assert.ok(patterned.length >= 4, era)
     for (const layer of /** @type {any[]} */ (patterned)) {

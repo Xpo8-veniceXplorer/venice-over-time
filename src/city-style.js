@@ -12,7 +12,8 @@ import { cadastreLayer, cadastreSource } from './cadastre-1808.js'
 import { modernStyle } from './modern.js'
 import { applyReviewStyle, gradeColors } from './review-style.js'
 import { releasePath } from './release-path.js'
-import { cityModelBounds, contextFadeSource, contextLand, contextWater, lagoonContextSource } from './lagoon-coverage.js'
+import { cityBounds, cityModelBounds, contextFadeSource, contextLand, contextWater, lagoonContextSource } from './lagoon-coverage.js'
+import cityGroundIslands from './city-ground-islands.json' with { type: 'json' }
 import { railwayOpeningIds } from './railway-1846-evidence.js'
 import { dorsoduro1846Plan } from './dorsoduro-1846-ordinary.js'
 import { santaLucia1913Locator, santaLucia1913LocatorLayer, santaLuciaFrontageEvidence } from './santa-lucia-frontage-evidence.js'
@@ -46,9 +47,12 @@ function mix(from, to, share) {
     .toString(16).padStart(2, '0')).join('')
 }
 
-/** The city model's rectangle, which the edition's paving covers. @returns {import('maplibre-gl').GeoJSONSourceSpecification} */
+/**
+ * The city rectangle, which the edition's paving covers. The island areas around it draw their own ground.
+ * @returns {import('maplibre-gl').GeoJSONSourceSpecification}
+ */
 function cityGroundSource() {
-  const [west, south, east, north] = cityModelBounds
+  const [west, south, east, north] = cityBounds
   return {
     type: 'geojson',
     data: { type: 'Polygon', coordinates: [[[west, south], [east, south], [east, north], [west, north], [west, south]]] },
@@ -210,7 +214,10 @@ export function cityStyle(era, { cadastre = false, grade = '', tracings = false 
           bounds: cityModelBounds,
         },
       } : {}),
-      ...(plain ? { 'city-ground': cityGroundSource() } : {}),
+      ...(plain ? {
+        'city-ground': cityGroundSource(),
+        'city-ground-islands': { type: 'geojson', data: /** @type {GeoJSON.FeatureCollection} */ (cityGroundIslands) },
+      } : {}),
       revisions: { type: 'geojson', data: location.origin + releasePath('/city/revisions.geojson') },
       ...(detailed1846 ? { 'dorsoduro-1846-plan': { type: 'geojson', data: dorsoduro1846Plan } } : {}),
       ...(detailed1846 ? { 'railway-1846': { type: 'geojson', data: location.origin + releasePath('/city/railway-1846.geojson') } } : {}),
@@ -247,6 +254,12 @@ export function cityStyle(era, { cadastre = false, grade = '', tracings = false 
         ...(far ? { maxzoom: cityGroundNearZoom } : { minzoom: cityGroundNearZoom }),
         paint: { 'fill-pattern': cityGroundPattern(id, far), 'fill-antialias': false },
       })) : []),
+      // La Certosa, the Vignole and San Secondo reach into the rectangle; their ground is left bare for the
+      // island builds (scripts/city-ground-islands.mjs).
+      ...(plain ? [/** @type {import('maplibre-gl').FillLayerSpecification} */ ({
+        id: 'city-ground-islands', type: 'fill', source: 'city-ground-islands',
+        paint: { 'fill-color': land, 'fill-antialias': false },
+      })] : []),
       {
         id: 'city-water',
         type: 'fill',
@@ -617,6 +630,16 @@ export function cityStyle(era, { cadastre = false, grade = '', tracings = false 
     // Ripples and swell over each water fill, drawn by the early editions' texture
     // sprite. As there, each zoom range packs one version of the texture per tile.
     style.sprite = earlyTextureSprite
+    // The faint grain of worn stone and brick dust on the bare ground the paving leaves to the island builds.
+    style.layers.splice(style.layers.findIndex(layer => layer.id === 'city-paper') + 1, 0, {
+      id: 'city-ground-texture',
+      type: 'background',
+      paint: { 'background-pattern': texture('settled-far'), 'background-opacity': 0.9 },
+    })
+    style.layers.splice(style.layers.findIndex(layer => layer.id === 'city-ground-islands') + 1, 0, {
+      id: 'city-ground-islands-texture', type: 'fill', source: 'city-ground-islands',
+      paint: { 'fill-pattern': texture('settled-far'), 'fill-opacity': 0.9, 'fill-antialias': false },
+    })
     /** @type {[string, import('maplibre-gl').FilterSpecification | undefined][]} */
     const waters = [['city-water', undefined], ['city-historic-ground', undefined], ['city-giudecca-water', undefined],
       ['city-giudecca-c1863-ground', ['all', surfaces, ['==', ['get', 'kind'], 'giudecca-c1863-water']]]]
