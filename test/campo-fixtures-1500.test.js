@@ -61,10 +61,12 @@ test('every drawn fixture records its reading and resolves six graded attributes
   }
 })
 
-test('the drawn fixtures stand apart from each other', () => {
+test('no two drawn fixtures overlap', () => {
+  // The widest footprint is a wellhead's step. Two squares that far apart across their diagonal cannot overlap.
+  const reach = campoFixtureForms.wellhead.step[0] * Math.SQRT2
   for (const [i, a] of campoFixtures1500.entries()) {
     for (const b of campoFixtures1500.slice(i + 1)) {
-      assert.ok(metres(a.coordinate, b.coordinate) > 10, `${a.id} and ${b.id}`)
+      assert.ok(metres(a.coordinate, b.coordinate) > reach, `${a.id} and ${b.id}`)
     }
   }
 })
@@ -140,8 +142,9 @@ test('only the 1500 scene gets the meshes, one instance per fixture on the groun
   const scale = origin.meterInMercatorCoordinateUnits()
   for (const eraId of evidenceEditionIds.filter(id => id !== '1500')) {
     const scene = new Scene()
-    attachCampoFixtures(scene, eraId, origin, scale)()
+    const remove = attachCampoFixtures(scene, eraId, origin, scale)
     assert.equal(scene.children.length, 0, eraId)
+    remove()
   }
   const scene = new Scene()
   const remove = attachCampoFixtures(scene, '1500', origin, scale)

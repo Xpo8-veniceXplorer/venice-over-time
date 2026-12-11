@@ -74,7 +74,6 @@ export function attachCampoFixtures(scene, eraId, origin, scale) {
       mesh.setMatrixAt(index, transform.matrix)
     })
     mesh.userData.campoFixtures = fixtures.map(campoFixtureEvidence)
-    mesh.computeBoundingBox()
     mesh.computeBoundingSphere()
     scene.add(mesh)
     return mesh
