@@ -34,6 +34,8 @@ const waterShade = '#1d4341'
 const kerb = '#efe9dc'
 const road = '#b1a99c'
 const garden = '#829264'
+// Burial fields of lawn, gravel paths and grave slabs: the plain land tone 45% of the way to the garden tone.
+const cemetery = '#a6a88a'
 const reclamation = '#d8c89a'
 
 /** Blend two hex colours. */
@@ -247,6 +249,16 @@ export function cityStyle(era, { cadastre = false, grade = '', tracings = false 
           'line-opacity': 0.56,
           'line-width': ['interpolate', ['linear'], ['zoom'], 13, 0.4, 17, 1.7],
         },
+      },
+      // The modern map's cemetery land (San Michele), under its lawns and gardens.
+      {
+        id: 'city-present-cemetery',
+        type: 'fill',
+        source: 'venice',
+        'source-layer': 'landuse',
+        layout: { visibility: edition >= 6 ? 'visible' : 'none' },
+        filter: ['==', ['get', 'class'], 'cemetery'],
+        paint: { 'fill-color': cemetery },
       },
       {
         id: 'city-present-gardens',
