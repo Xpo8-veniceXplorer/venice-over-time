@@ -17,7 +17,6 @@ import { datedGround } from './shore-tiles.mjs'
 import { earlyLandscape } from '../src/early-landscape.js'
 import { earlySiteFeatures } from '../src/early-sites.js'
 import { giudeccaWaterTile, omittedWaterIds } from '../src/giudecca-water.js'
-import arsenale from '../research/data/district-work/castello-arsenale-precinct.json' with { type: 'json' }
 
 const root = fileURLToPath(new URL('../', import.meta.url))
 export const cityEditions = ['1500', 'c1729', '1846', 'c1863', 'c1886', '1913', '1997', 'today']
@@ -25,7 +24,7 @@ export const cityEditions = ['1500', 'c1729', '1846', 'c1863', 'c1886', '1913', 
 export const earlyEditions = ['c1200', 'c1346']
 export const boatEditions = [...earlyEditions, ...cityEditions]
 // Until 1913 the Arsenale is a closed state, then naval, yard: its basins hold only the vessels placed one by one,
-// never the moored boats or the boats under way. Its extent is the outer ring of the 1808 register's precinct.
+// never the moored boats or the boats under way.
 export const closedYardEditions = ['c1200', 'c1346', '1500', 'c1729', '1846', 'c1863', 'c1886', '1913']
 export const cityAreas = ['cannaregio', 'castello', 'dorsoduro', 'san-marco', 'san-polo', 'santa-croce', 'giudecca']
 const extent = 4096
@@ -437,12 +436,20 @@ export function waterTest(id) {
   }
 }
 
+// The Arsenale's walled water: the Darsena Vecchia, the Darsena Grande, the Canal delle Galeazze and the Novissima,
+// traced on the c. 1729 water around the 1808 register's precinct (research/data/district-work/
+// castello-arsenale-precinct.json). It closes at the water gate the atlas models (src/city-landmarks.js) and at the
+// circuit wall Ughi draws along the lagoon, and leaves out the rii outside the west wall and the Vergini canals.
+const arsenaleYard = [[12.35035, 45.43488], [12.351282, 45.434604], [12.354449, 45.434189], [12.355269, 45.434604],
+  [12.355321, 45.435631], [12.358295, 45.435865], [12.358679, 45.436928], [12.354359, 45.437973], [12.350833, 45.43864],
+  [12.351064, 45.438532], [12.35045, 45.43668], [12.3497, 45.435], [12.34985, 45.43487]]
+
 /** The closed Arsenale of an edition, as a lookup in local metres. @param {string} id @param {number[]} bounds */
 function closedYard(id, bounds) {
   if (!closedYardEditions.includes(id)) return () => false
-  const grid = new Grid(bounds)
-  for (const polygon of arsenale.precinct.geometry.coordinates) grid.fill([polygon[0].map(toLocal)], 1)
-  return (/** @type {number} */ x, /** @type {number} */ y) => grid.at(x, y) === 1
+  const yard = new Grid(bounds)
+  yard.fill([arsenaleYard.map(toLocal)], 1)
+  return (/** @type {number} */ x, /** @type {number} */ y) => yard.at(x, y) === 1
 }
 
 /** The water, banks and areas of a block-group edition. Its dated buildings are kept clear, among them the

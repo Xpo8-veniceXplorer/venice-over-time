@@ -199,8 +199,8 @@
         "it": "gondola con felze"
       },
       "description": {
-        "en": "The black baroque gondola of the early 18th century, about 8.5 m long and still symmetrical in plan, with an iron at the bow and a removable black cabin, the felze.",
-        "it": "La gondola nera barocca del primo Settecento, lunga circa 8,5 m e ancora simmetrica in pianta, con il ferro a prua e la cabina nera smontabile, il felze."
+        "en": "The black baroque gondola of the early 18th century, still symmetrical in plan, with an iron at the bow and a removable black cabin, the felze.",
+        "it": "La gondola nera barocca del primo Settecento, ancora simmetrica in pianta, con il ferro a prua e la cabina nera smontabile, il felze."
       },
       "years": [1709, 1765],
       "form": {
@@ -934,12 +934,12 @@
       "id": "c1729-galea-ca-di-dio",
       "type": "galea",
       "coordinate": [12.3478, 45.433],
-      "bearing": 290,
+      "bearing": 200,
       "position": {
         "grade": "C",
         "reason": {
-          "en": "Canaletto paints a galley moored a little off the eastern Riva degli Schiavoni, looking west along the Riva from its eastern end (1724–30), and Ughi draws one further out off the Arsenale canal. It is placed about 35 m off the Riva at the Ca’ di Dio, heading west as Canaletto shows it.",
-          "it": "Canaletto dipinge una galea ormeggiata poco al largo della Riva degli Schiavoni orientale, guardando verso ovest lungo la Riva dalla sua estremità orientale (1724–30), e Ughi ne disegna una più al largo, davanti al rio dell’Arsenale. È posta a circa 35 m dalla Riva alla Ca’ di Dio, con la prua a ovest come la mostra Canaletto."
+          "en": "Canaletto paints a galley moored a little off the eastern Riva degli Schiavoni, looking west along the Riva from its eastern end (1724–30), and Ughi draws one further out off the Arsenale canal. It is placed about 35 m off the Riva at the Ca’ di Dio, moored stern to the Riva with its bow out into the basin, as Canaletto shows it broadside to the view.",
+          "it": "Canaletto dipinge una galea ormeggiata poco al largo della Riva degli Schiavoni orientale, guardando verso ovest lungo la Riva dalla sua estremità orientale (1724–30), e Ughi ne disegna una più al largo, davanti al rio dell’Arsenale. È posta a circa 35 m dalla Riva alla Ca’ di Dio, ormeggiata di poppa verso la Riva con la prua verso il bacino, come Canaletto la mostra di fianco nella veduta."
         },
         "sourceIds": ["canaletto-riva-khm", "ughi-bacino-detail"]
       }
@@ -1080,8 +1080,8 @@
     },
     {
       "reason": {
-        "en": "No ship of the line is drawn. The last four of the San Lorenzo Zustinian class stood about 70% built under the Arsenale’s roofed slips through the 1720s and were launched only in 1739–46, and none of the views read for this record shows a ship of the line in the basin.",
-        "it": "Non è disegnato alcun vascello. Gli ultimi quattro della classe San Lorenzo Zustinian restarono costruiti per circa il 70% sotto gli scali coperti dell’Arsenale per tutti gli anni Venti e furono varati solo nel 1739–46, e nessuna delle vedute lette per questo registro mostra un vascello nel bacino."
+        "en": "No ship of the line is drawn, though the class was in service. The last four of the San Lorenzo Zustinian class stood about 70% built under the Arsenale’s roofed slips through the 1720s and were launched only in 1739–46, and none of the views read for this record shows a ship of the line in the basin.",
+        "it": "Non è disegnato alcun vascello, benché la classe fosse in servizio. Gli ultimi quattro della classe San Lorenzo Zustinian restarono costruiti per circa il 70% sotto gli scali coperti dell’Arsenale per tutti gli anni Venti e furono varati solo nel 1739–46, e nessuna delle vedute lette per questo registro mostra un vascello nel bacino."
       }
     },
     {
