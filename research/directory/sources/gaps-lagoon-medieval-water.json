@@ -1,0 +1,35 @@
+[
+  {
+    "url": "https://psmsl.org/data/obtaining/stations/168.php",
+    "title": "PSMSL tide-gauge station 168, Venezia (Punta della Salute)",
+    "holder": "Permanent Service for Mean Sea Level",
+    "type": "dataset",
+    "rights": "unverified",
+    "note": {
+      "en": "Station record identifying the Punta della Salute series and its 1909–2000 coverage. The datum documentation puts its revised local reference below IGM1897.",
+      "it": "Scheda della stazione che identifica la serie di Punta della Salute e il periodo 1909–2000. La documentazione altimetrica colloca il riferimento locale rivisto sotto l’IGM1897."
+    }
+  },
+  {
+    "url": "https://psmsl.org/data/obtaining/rlr.annual.data/168.rlrdata",
+    "title": "Venezia (Punta della Salute) annual Revised Local Reference data",
+    "holder": "Permanent Service for Mean Sea Level",
+    "type": "dataset",
+    "rights": "unverified",
+    "note": {
+      "en": "Annual station 168 data. The 2000 row is 7148 mm on the Revised Local Reference with annual flag 000.",
+      "it": "Dati annuali della stazione 168. La riga del 2000 dà 7148 mm sul riferimento locale rivisto con indicatore annuale 000."
+    }
+  },
+  {
+    "url": "https://psmsl.org/data/obtaining/rlr.diagrams/168.php",
+    "title": "Venezia (Punta della Salute) Revised Local Reference datum information",
+    "holder": "Permanent Service for Mean Sea Level",
+    "type": "dataset",
+    "rights": "unverified",
+    "note": {
+      "en": "Datum documentation for station 168. The Revised Local Reference is 6.893 m below the primary benchmark of the 1897 datum.",
+      "it": "Documentazione altimetrica della stazione 168. Il riferimento locale rivisto è 6,893 m sotto il caposaldo principale del riferimento del 1897."
+    }
+  }
+]

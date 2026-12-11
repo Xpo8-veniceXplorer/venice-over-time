@@ -3,8 +3,8 @@ import test from 'node:test'
 import maplibregl from 'maplibre-gl'
 import { BackSide, Color, FrontSide, Mesh, Scene, Vector3 } from 'three'
 import {
-  attachBridgeDecks, attachGroundShadows, attachQuayWalls, bridgeDeck, bridgeRise, bridgeTread, planarShadow, prismShadow, quayBands,
-  quayDepth, quayShadow, quayWall, shadowFade, shadowOnGround,
+  attachBridgeDecks, attachGroundShadows, attachQuayWalls, bridgeDeck, bridgeRise, planarShadow, prismShadow, quayBands,
+  quayDepth, quayShadow, quayWall, shadowFade, shadowOnGround, timberRise,
 } from '../src/ground-relief.js'
 import { keyLight, shadowStep } from '../src/key-light.js'
 
@@ -199,7 +199,7 @@ function treads(positions) {
 }
 const area = ([ax, ay, , bx, by, , cx, cy]) => Math.abs((bx - ax) * (cy - ay) - (cx - ax) * (by - ay)) / 2
 
-test('a bridge steps up from both quays to a crown over the middle of the span', () => {
+test('a bridge climbs even steps from both quays to a level landing at its crown', () => {
   // A 12 m by 3 m bridge running north-east, as an open ring.
   const [c, s] = [Math.cos(0.6), Math.sin(0.6)]
   const corner = (u, v) => [100 + u * c - v * s, 50 + u * s + v * c]
@@ -212,17 +212,201 @@ test('a bridge steps up from both quays to a crown over the middle of the span',
   // The treads tile the outline without gaps or overlaps.
   assert.ok(Math.abs(tops.reduce((sum, triangle) => sum + area(triangle), 0) - 36) < 1e-6)
   const heights = [...new Set(tops.map(triangle => Number(triangle[2].toFixed(9))))].sort((a, b) => a - b)
-  assert.equal(heights.length, Math.ceil(Math.round(12 / bridgeTread) / 2), 'symmetric treads share their heights')
-  assert.ok(Math.abs(heights.at(-1) - bridgeRise(12)) < 0.05, 'the crown')
-  assert.ok(heights[0] > 0 && heights[0] < 0.2, 'the first step off the quay')
-  // The tread at each end is low and the middle is the crown.
+  assert.ok(Math.abs(heights.at(-1) - bridgeRise(12)) < 1e-9, 'the crown')
+  // Every step rises the same, from the street to the first tread and on up to the landing.
+  const rises = [0, ...heights].slice(1).map((height, i) => height - [0, ...heights][i])
+  assert.ok(rises.every(rise => Math.abs(rise - rises[0]) < 1e-6 && rise <= 0.15 + 1e-9), `rises ${rises}`)
   const along = triangle => ((triangle[0] + triangle[3] + triangle[6]) / 3 - 100) * c + ((triangle[1] + triangle[4] + triangle[7]) / 3 - 50) * s
-  const end = tops.filter(triangle => along(triangle) < 0.5)
-  const middle = tops.filter(triangle => Math.abs(along(triangle) - 6) < 0.3)
-  assert.ok(end.every(triangle => Math.abs(triangle[2] - heights[0]) < 1e-6))
-  assert.ok(middle.every(triangle => Math.abs(triangle[2] - heights.at(-1)) < 1e-6))
+  // The tread at each end is the first step and the middle is level at the crown.
+  assert.ok(tops.filter(triangle => along(triangle) < 0.1 || along(triangle) > 11.9).every(triangle => Math.abs(triangle[2] - heights[0]) < 1e-6))
+  assert.ok(tops.filter(triangle => Math.abs(along(triangle) - 6) < 1).every(triangle => Math.abs(triangle[2] - heights.at(-1)) < 1e-6))
+  // Each step's front edge and riser are pale stone, and its tread is darker.
+  const stone = new Color('#ebe5d9').toArray()
+  const isStone = i => colours.slice(i, i + 3).every((value, channel) => Math.abs(value - stone[channel]) < 1e-6)
+  const edges = new Set()
+  for (let i = 0; i < positions.length; i += 9) {
+    const flat = positions[i + 2] === positions[i + 5] && positions[i + 5] === positions[i + 8]
+    if (flat && isStone(i)) edges.add(positions[i + 2].toFixed(6))
+  }
+  assert.equal(edges.size, heights.length, 'a stone edge on every tread and on the landing')
   // Nothing dips below the street, where the map's flat ground would not hide it.
   for (let i = 2; i < positions.length; i += 3) assert.ok(positions[i] >= 0)
+})
+
+test('a bridge steps along the footpath over it, not along the long side of its outline', () => {
+  // Wide landings along both quays make the outline longest along the canal, which runs east to west.
+  const ring = [[-8, 0], [8, 0], [8, 2], [2, 2], [2, 8], [8, 8], [8, 10], [-8, 10], [-8, 8], [-2, 8], [-2, 2], [-8, 2]]
+  const positions = []
+  assert.ok(Math.abs(bridgeDeck([ring], positions, [], undefined, { paths: [[[0, -1], [0, 11]]] }) - 10) < 1e-9)
+  const heightAt = point => Math.max(...treads(positions).filter(triangle => covered(triangle, point)).map(triangle => triangle[2]))
+  assert.ok(heightAt([0, 5]) > heightAt([0, 0.5]) + 1, 'the crown over the canal')
+  for (const x of [-7, 7]) assert.ok(Math.abs(heightAt([x, 1]) - heightAt([0, 1])) < 1e-6, `level along the landing at ${x}`)
+})
+
+// A canal from x = 3 to x = 9 m, its shores running north up the west bank and south down the east bank.
+const canal = [[[3, -5], [3, 8]], [[9, 8], [9, -5]]]
+
+test('over the water a stone bridge stands on an arch that springs from the quay walls', () => {
+  const positions = []
+  const colours = []
+  bridgeDeck([[[0, 0], [12, 0], [12, 3], [0, 3]]], positions, colours, undefined, { shores: canal })
+  const vertices = []
+  for (let i = 0; i < positions.length; i += 3) vertices.push({ at: positions.slice(i, i + 3), colour: colours.slice(i, i + 3) })
+  // Only the arch goes below the street, between the shores, and it springs just above the tide line.
+  const below = vertices.filter(({ at }) => at[2] < -1e-9)
+  assert.ok(below.length && below.every(({ at }) => at[0] > 3 - 1e-6 && at[0] < 9 + 1e-6))
+  assert.ok(Math.abs(Math.min(...below.map(({ at }) => at[2])) + quayBands[1].bottom) < 1e-6)
+  const soffit = new Color('#6e5446').toArray()
+  const isSoffit = ({ colour }) => colour.every((value, channel) => Math.abs(value - soffit[channel]) < 1e-6)
+  const underside = vertices.filter(isSoffit)
+  assert.ok(underside.every(({ at }) => at[0] > 3 - 1e-6 && at[0] < 9 + 1e-6), 'no underside over the quays')
+  // The opening rises above the street over the middle of the canal, and the arch keeps under every tread.
+  const crown = underside.filter(({ at }) => Math.abs(at[0] - 6) < 0.5)
+  assert.ok(crown.length && crown.every(({ at }) => at[2] > 0))
+  const tops = []
+  for (let i = 0; i < positions.length; i += 9) {
+    const triangle = positions.slice(i, i + 9)
+    if (triangle[2] === triangle[5] && triangle[5] === triangle[8] && !isSoffit({ colour: colours.slice(i, i + 3) })) tops.push(triangle)
+  }
+  for (const { at } of underside) {
+    const tread = Math.min(...tops.filter(triangle => covered(triangle, at)).map(triangle => triangle[2]))
+    assert.ok(at[2] <= tread - 0.3 + 1e-6, `arch at ${at[0].toFixed(2)} m: ${at[2].toFixed(2)} under a tread at ${tread.toFixed(2)}`)
+  }
+})
+
+test('a narrow canal under a long landing still opens an arch', () => {
+  // An 18 m deck whose 3.6 m landing spans the whole 2.8 m canal.
+  const positions = []
+  bridgeDeck([[[0, 0], [18, 0], [18, 3], [0, 3]]], positions, [], undefined, { shores: [[[7.6, -5], [7.6, 8]], [[10.4, 8], [10.4, -5]]] })
+  const middle = []
+  for (let i = 0; i < positions.length; i += 3) if (Math.abs(positions[i] - 9) < 0.3) middle.push(positions[i + 2])
+  // Some surface over the middle of the canal is the arch, above the street, between the springing and the landing.
+  assert.ok(middle.some(z => z > 0 && z < bridgeRise(18) - 0.3), `heights ${middle}`)
+  assert.ok(Math.min(...middle) > -0.5, 'no flat soffit at the springing')
+})
+
+test('parapets run a metre high along the sides of a bridge and leave its ends open', () => {
+  const ring = [[0, 0], [12, 0], [12, 3], [0, 3]]
+  const plain = []
+  bridgeDeck([ring], plain, [])
+  /** The heights of the vertices above the plain deck's treads, with where they stand. */
+  const raised = parapets => {
+    const positions = []
+    bridgeDeck([ring], positions, [], undefined, { parapets })
+    const result = []
+    for (let i = 0; i < positions.length; i += 3) {
+      const at = positions.slice(i, i + 3)
+      const tread = Math.max(...treads(plain).filter(triangle => covered(triangle, at)).map(triangle => triangle[2]))
+      if (at[2] > tread + 0.2) result.push({ at, above: at[2] - tread })
+    }
+    return result
+  }
+  for (const parapets of ['walls', 'rails']) {
+    const high = raised(parapets)
+    assert.ok(high.length, parapets)
+    // A wall is a parapet's depth thick and a rail stands on the edge itself.
+    const reach = parapets === 'walls' ? 0.25 + 1e-6 : 1e-6
+    assert.ok(high.every(({ at }) => at[1] <= reach || at[1] >= 3 - reach), `${parapets} only along the sides`)
+    assert.ok(high.every(({ above }) => above <= 1 + 1e-6) && high.some(({ above }) => above > 0.85), `${parapets} a metre high`)
+  }
+  // Where the woodcut leaves them unclear, no parapets are drawn.
+  assert.equal(raised('unclear').length, 0)
+})
+
+test('a timber bridge on posts with rails keeps its rail a metre above the curve of its deck', () => {
+  const positions = []
+  bridgeDeck([[[0, 0], [12, 0], [12, 3], [0, 3]]], positions, [], 'ramped', { parapets: 'rails' })
+  const rise = timberRise('ramped', 12)
+  const top = Math.max(...positions.filter((_, i) => i % 3 === 2))
+  assert.ok(Math.abs(top - (rise + 1)) < 0.05, `rail at ${top}`)
+})
+
+test('over the water a timber bridge stands on pairs of posts, and a stone one on its arch', () => {
+  const ring = [[0, 0], [12, 0], [12, 3], [0, 3]]
+  /** The vertices that reach the water. */
+  const footings = (timber, shores) => {
+    const positions = []
+    bridgeDeck([ring], positions, [], timber, { shores })
+    const feet = []
+    for (let i = 0; i < positions.length; i += 3) if (Math.abs(positions[i + 2] + quayDepth) < 1e-9) feet.push(positions.slice(i, i + 3))
+    return { feet, positions }
+  }
+  const { feet, positions } = footings('ramped', canal)
+  assert.ok(feet.every(([x]) => x > 3 && x < 9), 'only over the canal')
+  // Two bents across the 6 m canal, each a post near either side of the deck.
+  const centres = new Set(feet.map(([x, y]) => `${Math.round((x - 1.5) / 3)},${y < 1.5}`))
+  assert.equal(centres.size, 4, [...centres].join(' '))
+  assert.ok(feet.every(([x]) => Math.abs(x - 4.5) < 0.2 || Math.abs(x - 7.5) < 0.2), 'evenly along the canal')
+  assert.ok(feet.every(([, y]) => y > 0.1 && y < 2.9), 'set in from the sides')
+  // Each post rises to meet the planking and stays under it.
+  const rise = timberRise('ramped', 12)
+  const tops = []
+  for (let i = 0; i < positions.length; i += 3) {
+    const [x, y, z] = positions.slice(i, i + 3)
+    if (z !== -quayDepth && feet.some(([fx, fy]) => Math.hypot(fx - x, fy - y) < 1e-9)) tops.push(rise * Math.sin(Math.PI * x / 12) - z)
+  }
+  // A post's top is level, so it meets the planking at its lowest corner and lies a little under it uphill.
+  assert.ok(tops.length && tops.every(gap => gap >= -1e-6 && gap < 0.05) && Math.min(...tops) < 1e-6, `gaps under the planking ${tops}`)
+  assert.equal(footings('ramped', []).feet.length, 0, 'no posts without a shore')
+  // A 7 m reach takes three bents, so none stand more than 3 m apart.
+  const xs = footings('ramped', [[[2, -5], [2, 8]], [[9, 8], [9, -5]]]).feet.map(([x]) => x).sort((a, b) => a - b)
+  assert.equal(xs.filter((x, i) => !i || x - xs[i - 1] > 1).length, 3)
+  // The far shore lies 4 mm past the end of the deck.
+  assert.ok(footings('ramped', [[[3, -5], [3, 8]], [[12.004, 8], [12.004, -5]]]).feet.length, 'posts where the deck ends at the far shore')
+  assert.equal(footings(undefined, canal).feet.length, 0, 'a stone bridge stands on its arch')
+})
+
+test('a short bridge keeps its steps low and lowers its crown instead', () => {
+  const positions = []
+  bridgeDeck([[[0, 0], [3, 0], [3, 2], [0, 2]]], positions, [])
+  const heights = [0, ...new Set(treads(positions).map(triangle => Number(triangle[2].toFixed(9))))].sort((a, b) => a - b)
+  assert.ok(heights.slice(1).every((height, i) => height - heights[i] <= 0.15 + 1e-9), `heights ${heights}`)
+})
+
+test('a parapet stands a metre above the deck at any heading', () => {
+  // Rounding at the far end of some headings once carried the first flight's slope along the whole parapet.
+  for (let k = 0; k < 40; k++) {
+    const [c, s] = [Math.cos(k * 0.0137), Math.sin(k * 0.0137)]
+    const corner = (u, v) => [137.3 + u * c - v * s, -52.9 + u * s + v * c]
+    const positions = []
+    bridgeDeck([[corner(0, 0), corner(12, 0), corner(12, 3), corner(0, 3)]], positions, [], undefined, { parapets: 'walls' })
+    const top = Math.max(...positions.filter((_, i) => i % 3 === 2))
+    assert.ok(top <= bridgeRise(12) + 1 + 1e-6, `heading ${k}: ${top}`)
+  }
+})
+
+test('every rail post keeps its width wherever the deck is cut', () => {
+  // The shores put a cut over the water 1 mm before the post 3 m along the deck.
+  const positions = []
+  bridgeDeck([[[0, 0], [12, 0], [12, 3], [0, 3]]], positions, [], 'ramped',
+    { parapets: 'rails', shores: [[[2.999, -5], [2.999, 8]], [[10.999, 8], [10.999, -5]]] })
+  const widths = []
+  for (let i = 0; i < positions.length; i += 18) {
+    const [ax, ay, a0, bx, by] = positions.slice(i, i + 5)
+    // A rail post stands about a metre tall on the deck: the rail is 8 cm deep, the fascia 30 cm, and the posts under
+    // the deck stand in the water.
+    if (a0 >= 0 && positions[i + 17] - a0 > 0.5 && positions[i + 2] === positions[i + 5]) widths.push(Math.hypot(bx - ax, by - ay))
+  }
+  assert.ok(widths.length && widths.every(width => Math.abs(width - 0.12) < 1e-6), `post widths ${widths}`)
+})
+
+test('each rail post stands once at any heading, also where it falls on a cut', () => {
+  // The 8 m reach is cut every metre, so the posts every 1.5 m fall on some cuts.
+  for (let k = 0; k < 16; k++) {
+    const [c, s] = [Math.cos(k * 0.00625), Math.sin(k * 0.00625)]
+    const turn = ([x, y]) => [x * c - y * s, x * s + y * c]
+    const positions = []
+    bridgeDeck([[[0, 0], [12, 0], [12, 3], [0, 3]].map(turn)], positions, [], 'ramped',
+      { parapets: 'rails', shores: [[[2, -5], [2, 8]], [[10, 8], [10, -5]]].map(line => line.map(turn)) })
+    const widths = []
+    for (let i = 0; i < positions.length; i += 18) {
+      const [ax, ay, a0, bx, by] = positions.slice(i, i + 5)
+      if (a0 >= 0 && positions[i + 17] - a0 > 0.5 && positions[i + 2] === positions[i + 5]) widths.push(Math.hypot(bx - ax, by - ay))
+    }
+    // Seven posts along each side, 1.5 m apart, none at the ends.
+    assert.equal(widths.length, 14, `heading ${k}`)
+    assert.ok(widths.every(width => Math.abs(width - 0.12) < 1e-6), `heading ${k}: ${widths}`)
+  }
 })
 
 test('a deck takes the shape of an irregular outline, closed or open', () => {
@@ -399,6 +583,75 @@ test('Today builds the bridges in view as one mesh and skips those outside the c
   assert.ok(Math.max(...xs) - Math.min(...xs) < 15)
   dispose()
   assert.equal(scene.children.length, 0)
+})
+
+test('Today steps each bridge along the footpath the map draws over it', async () => {
+  // The T-shaped outline above, in degrees about the scene's origin, with its footpath.
+  const at = ([x, y]) => [12.335 + x / 78117, 45.435 + y / 111132]
+  const ring = [[-8, 0], [8, 0], [8, 2], [2, 2], [2, 8], [8, 8], [8, 10], [-8, 10], [-8, 8], [-2, 8], [-2, 2], [-8, 2], [-8, 0]]
+  const tile = { z: 14, x: 1, y: 1 }
+  const map = new FakeMap({ zoom: 16, layers: { 'city-present-bridges': {} }, features: [
+    { source: 'venice', id: 3, tile, properties: { class: 'bridge' }, geometry: { type: 'Polygon', coordinates: [ring.map(at)] } },
+    { source: 'venice', id: 4, tile, properties: { class: 'path', brunnel: 'bridge' }, geometry: { type: 'LineString', coordinates: [at([0, -1]), at([0, 11])] } },
+  ] })
+  const scene = new Scene()
+  const dispose = attachBridgeDecks(/** @type {any} */ (map), scene, origin, scale, [])
+  await settle()
+  const [deck] = scene.children.filter(child => child instanceof Mesh)
+  const positions = [...deck.geometry.getAttribute('position').array]
+  const top = Math.max(...positions.filter((_, i) => i % 3 === 2))
+  // The crown lies over the canal, not out along the landings.
+  for (let i = 0; i < positions.length; i += 3) {
+    if (positions[i + 2] === top) assert.ok(positions[i + 1] > 1.9 && positions[i + 1] < 8.1, `crown at ${positions[i + 1].toFixed(2)} m`)
+  }
+  dispose()
+})
+
+test('Today springs each arch from the shores in view, and the arch casts no shadow towards the sun', async () => {
+  const at = ([x, y]) => [12.335 + x / 78117, 45.435 + y / 111132]
+  const tile = { z: 14, x: 1, y: 1 }
+  const map = new FakeMap({ zoom: 16, layers: { 'city-present-bridges': {}, 'city-water-depth': {} }, features: [
+    { source: 'venice', id: 5, tile, properties: { class: 'bridge' },
+      geometry: { type: 'Polygon', coordinates: [[[0, 0], [12, 0], [12, 3], [0, 3], [0, 0]].map(at)] } },
+    ...canal.map(line => ({ source: 'shore', tile, properties: {}, geometry: { type: 'LineString', coordinates: line.map(at) } })),
+  ] })
+  const scene = new Scene()
+  const dispose = attachBridgeDecks(/** @type {any} */ (map), scene, origin, scale, [])
+  await settle()
+  const [deck, shade] = scene.children.filter(child => child instanceof Mesh)
+  const heights = mesh => [...mesh.geometry.getAttribute('position').array].filter((_, i) => i % 3 === 2)
+  assert.ok(Math.min(...heights(deck)) < -1, 'the arch springs near the water')
+  assert.ok(Math.min(...heights(shade)) >= 0, 'the shadow keeps to the street')
+  assert.ok(Math.max(...heights(deck)) > bridgeRise(12) + 0.8, 'stone parapets')
+  dispose()
+  // In 1500 the same bridge read as timber with unclear parapets has none.
+  map.layers = { 'city-1500-bridges': {}, 'city-water-depth': {} }
+  const early = new Scene()
+  const disposeEarly = attachBridgeDecks(/** @type {any} */ (map), early, origin, scale, [],
+    new Map([[5, { material: 'timber', profile: 'flat', parapets: 'unclear' }]]))
+  await settle()
+  const [timberDeck] = early.children.filter(child => child instanceof Mesh)
+  assert.ok(Math.max(...heights(timberDeck)) <= timberRise('flat', 12) + 1e-6)
+  disposeEarly()
+})
+
+test('a timber bridge whose deck ends at the far shore still stands on posts', async () => {
+  const at = ([x, y]) => [12.335 + x / 78117, 45.435 + y / 111132]
+  const tile = { z: 14, x: 1, y: 1 }
+  const map = new FakeMap({ zoom: 16, layers: { 'city-1500-bridges': {}, 'city-water-depth': {} }, features: [
+    { source: 'venice', id: 6, tile, properties: { class: 'bridge' },
+      geometry: { type: 'Polygon', coordinates: [[[0, 0], [12, 0], [12, 3], [0, 3], [0, 0]].map(at)] } },
+    // The far shore lies 4 mm past the end of the deck.
+    ...[[[3, -5], [3, 8]], [[12.004, 8], [12.004, -5]]]
+      .map(line => ({ source: 'shore', tile, properties: {}, geometry: { type: 'LineString', coordinates: line.map(at) } })),
+  ] })
+  const scene = new Scene()
+  const dispose = attachBridgeDecks(/** @type {any} */ (map), scene, origin, scale, [],
+    new Map([[6, { material: 'timber', profile: 'flat', parapets: 'none' }]]))
+  await settle()
+  const [deck] = scene.children.filter(child => child instanceof Mesh)
+  assert.ok(Math.min(...[...deck.geometry.getAttribute('position').array].filter((_, i) => i % 3 === 2)) < -1, 'posts down to the water')
+  dispose()
 })
 
 test('a bridge across the edge of the city model is cut at the edge', async () => {

@@ -1,5 +1,1409 @@
 {
   "area": "burano-torcello",
   "note": "The dated input of this island area for the city bake. Each edition from 1500 to 1997 that it supplies draws island buildings, land and water; an edition it leaves out draws no island building. Schema: research/notes/city/islands-bake.md.",
-  "editions": {}
+  "sites": {
+    "torcello-cathedral": {
+      "clearance": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [12.4195112, 45.4982092],
+            [12.4194532, 45.498141],
+            [12.4190127, 45.4983091],
+            [12.4191736, 45.498528],
+            [12.4196274, 45.498364],
+            [12.4195637, 45.4982811],
+            [12.4195783, 45.4982645],
+            [12.4195761, 45.4982505],
+            [12.4195678, 45.4982349],
+            [12.4195531, 45.4982222],
+            [12.4195333, 45.4982149],
+            [12.4195112, 45.4982092]
+          ]
+        ]
+      }
+    },
+    "santa-fosca": {
+      "clearance": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [12.4188616, 45.4982419],
+            [12.4189363, 45.4982067],
+            [12.4188904, 45.4981516],
+            [12.4188963, 45.4981309],
+            [12.41889, 45.4981151],
+            [12.418876, 45.4980989],
+            [12.4188409, 45.4980949],
+            [12.4187592, 45.4980061],
+            [12.4186814, 45.498031],
+            [12.4187056, 45.4980592],
+            [12.4185813, 45.4981095],
+            [12.4185535, 45.4981733],
+            [12.4186298, 45.4982648],
+            [12.4187262, 45.4982915],
+            [12.4188616, 45.4982419]
+          ]
+        ]
+      }
+    },
+    "torcello-bell-tower": {
+      "clearance": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [12.4197234, 45.4981357],
+            [12.4197735, 45.4981167],
+            [12.419707, 45.498025],
+            [12.4195811, 45.4980702],
+            [12.4195671, 45.4980529],
+            [12.4195217, 45.498069],
+            [12.4196027, 45.4981835],
+            [12.4196112, 45.4981805],
+            [12.4196282, 45.4982046],
+            [12.4197438, 45.4981641],
+            [12.4197234, 45.4981357]
+          ]
+        ]
+      }
+    },
+    "san-martino-burano": {
+      "clearance": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [12.4187638, 45.4842837],
+            [12.4187638, 45.4842847],
+            [12.418892, 45.4843097],
+            [12.418893, 45.4843077],
+            [12.4190832, 45.4843438],
+            [12.4191381, 45.4841986],
+            [12.4191609, 45.4841323],
+            [12.4189668, 45.4840988],
+            [12.4188949, 45.4840846],
+            [12.4189285, 45.4840461],
+            [12.4187941, 45.4839963],
+            [12.4188143, 45.483968],
+            [12.4187805, 45.483956],
+            [12.4187142, 45.4840524],
+            [12.4186769, 45.4840458],
+            [12.4186013, 45.4840269],
+            [12.4185596, 45.484012],
+            [12.4185316, 45.48405],
+            [12.4185222, 45.4840469],
+            [12.418514, 45.4840623],
+            [12.418492, 45.4841125],
+            [12.4185021, 45.4841146],
+            [12.4184621, 45.4842195],
+            [12.4185201, 45.4842325],
+            [12.418518, 45.4842376],
+            [12.4187638, 45.4842837]
+          ]
+        ]
+      }
+    },
+    "santa-caterina-bell-tower": {
+      "clearance": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [12.4059702, 45.4838892],
+            [12.4060285, 45.4839098],
+            [12.4060578, 45.4838688],
+            [12.406018, 45.4838545],
+            [12.406001, 45.483846],
+            [12.4059702, 45.4838892]
+          ]
+        ]
+      }
+    },
+    "san-martino-bell-tower": {
+      "clearance": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [12.4185341, 45.4840562],
+            [12.4185797, 45.4839954],
+            [12.4184982, 45.4839651],
+            [12.4184883, 45.4839782],
+            [12.418475, 45.4839733],
+            [12.4184709, 45.4839787],
+            [12.4184524, 45.483973],
+            [12.4184099, 45.4840418],
+            [12.4185137, 45.4840734],
+            [12.4185258, 45.4840532],
+            [12.4185341, 45.4840562]
+          ]
+        ]
+      }
+    }
+  },
+  "editions": {
+    "1500": {
+      "keep": [
+        "island-ctrn-cde82aba-f223-4e7f-9ee2-2fdc1f3f5ff8"
+      ],
+      "height": {
+        "rule": "today"
+      },
+      "surfaces": [
+        {
+          "id": "mazzorbo-canal-before-1927",
+          "kind": "land",
+          "label": {
+            "en": "Mazzorbo · Santa Caterina’s island before the canal of 1927",
+            "it": "Mazzorbo · L’isola di Santa Caterina prima del canale del 1927"
+          },
+          "note": {
+            "en": "A continuation of the Mazzorbo canal dug in 1927 split the island of Santa Caterina and formed a third island, uninhabited and without bridges (Wikipedia, Mazzorbo). Before 1927 its line is land. The channel is traced on the national orthophoto of 1994–1998, between the islet’s embankment and the island’s shore, and closed straight across its two mouths, where the earlier shore is not recorded (C).",
+            "it": "Una prosecuzione del canale di Mazzorbo scavata nel 1927 divise l’isola di Santa Caterina e formò una terza isola, disabitata e senza ponti (Wikipedia, Mazzorbo). Prima del 1927 il suo tracciato è terra. Il canale è ricalcato sull’ortofoto nazionale del 1994–1998, fra l’argine dell’isolotto e la riva dell’isola, e chiuso in linea retta alle due bocche, dove la riva precedente non è documentata (C)."
+          },
+          "grades": {
+            "position": "C",
+            "footprint": "C",
+            "height": "N",
+            "roof": "N",
+            "appearance": "C",
+            "date": "C"
+          },
+          "geometry": {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [12.402621, 45.4863],
+                [12.404956, 45.487024],
+                [12.405316, 45.486814],
+                [12.404999, 45.486676],
+                [12.40451, 45.48651],
+                [12.404008, 45.486344],
+                [12.40357, 45.486191],
+                [12.403078, 45.485924],
+                [12.402778, 45.485687],
+                [12.402621, 45.4863]
+              ]
+            ]
+          }
+        },
+        {
+          "id": "san-martino-before-rebuilding",
+          "kind": "site-locator",
+          "label": {
+            "en": "Burano · San Martino before its 16th-century rebuilding",
+            "it": "Burano · San Martino prima della ricostruzione cinquecentesca"
+          },
+          "note": {
+            "en": "Burano’s parish church of San Martino stood here in 1500: Sanudo called it the cathedral in 1512, and it was rebuilt in the 16th century and reconsecrated in 1645 (Wikipedia, San Martino; Wikipedia, Burano). The church of 1500 is undescribed, so the register gives it as a label with no footprint: the locator marks the standing church’s site and draws no building. Its position is inferred from the rebuilding on the same site (C).",
+            "it": "Qui sorgeva nel 1500 la chiesa parrocchiale di San Martino di Burano: Sanudo la chiamò cattedrale nel 1512, e fu ricostruita nel XVI secolo e riconsacrata nel 1645 (Wikipedia, San Martino; Wikipedia, Burano). La chiesa del 1500 non è descritta, perciò il registro la dà come etichetta senza sagoma: il localizzatore segna il sito della chiesa attuale e non disegna alcun edificio. La posizione è dedotta dalla ricostruzione sullo stesso sito (C)."
+          },
+          "grades": {
+            "position": "C",
+            "footprint": "N",
+            "height": "N",
+            "roof": "N",
+            "appearance": "N",
+            "date": "C"
+          },
+          "geometry": {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [12.418938, 45.484194],
+                [12.418929, 45.484163],
+                [12.418904, 45.484137],
+                [12.418867, 45.484119],
+                [12.418823, 45.484113],
+                [12.418779, 45.484119],
+                [12.418742, 45.484137],
+                [12.418717, 45.484163],
+                [12.418708, 45.484194],
+                [12.418717, 45.484225],
+                [12.418742, 45.484251],
+                [12.418779, 45.484269],
+                [12.418823, 45.484275],
+                [12.418867, 45.484269],
+                [12.418904, 45.484251],
+                [12.418929, 45.484225],
+                [12.418938, 45.484194]
+              ]
+            ]
+          }
+        }
+      ],
+      "landmarks": {
+        "san-martino-bell-tower": "earlier-tower",
+        "san-martino-burano": "label",
+        "santa-caterina-bell-tower": "pavilion",
+        "santa-fosca": "present",
+        "torcello-bell-tower": "present",
+        "torcello-cathedral": "present"
+      },
+      "grades": {
+        "position": "C",
+        "footprint": "C",
+        "height": "D",
+        "roof": "C",
+        "appearance": "D",
+        "date": "C"
+      },
+      "sources": [
+        {
+          "id": "vpc-placements",
+          "title": "de’ Barbari woodcut, label placements (VPC_Cartography, commit 319cba7)",
+          "url": "https://raw.githubusercontent.com/veniceprojectcenter/VPC_Cartography/319cba7b883454ee3f07c32db59cd1264f27d479/data/placements.csv"
+        },
+        {
+          "id": "wikipedia-santa-caterina-mazzorbo",
+          "title": "Wikipedia, Chiesa dei Santi Pietro e Caterina (Venezia)",
+          "url": "https://it.wikipedia.org/wiki/Chiesa_dei_Santi_Pietro_e_Caterina_(Venezia)"
+        },
+        {
+          "id": "osm-santa-caterina-mazzorbo",
+          "title": "OpenStreetMap, Santa Caterina, Mazzorbo (way 176654997)",
+          "url": "https://www.openstreetmap.org/way/176654997"
+        },
+        {
+          "id": "wikipedia-san-martino-burano",
+          "title": "Wikipedia, Chiesa di San Martino (Venezia, Burano)",
+          "url": "https://it.wikipedia.org/wiki/Chiesa_di_San_Martino_(Venezia,_Burano)"
+        },
+        {
+          "id": "wikipedia-burano",
+          "title": "Wikipedia, Burano",
+          "url": "https://it.wikipedia.org/wiki/Burano"
+        },
+        {
+          "id": "wikipedia-mazzorbo",
+          "title": "Wikipedia, Mazzorbo",
+          "url": "https://it.wikipedia.org/wiki/Mazzorbo"
+        },
+        {
+          "id": "mase-orthophoto-1994-1998",
+          "title": "MASE national orthophoto, black and white, 1994–1998 (WMS, layer OI.ORTOIMMAGINI.1994.32)",
+          "url": "https://wms.pcn.minambiente.it/ogc?map=/ms_ogc/WMS_v1.3/raster/ortofoto_bn_94.map&service=WMS&request=GetCapabilities&version=1.3.0"
+        }
+      ],
+      "note": {
+        "en": "The woodcut of 1500 draws Burano, Mazzorbo and Torcello only at the horizon, with the bell towers of Burano and Mazzorbo and a tower beside the TORCELLO inscription, and no plan of the northern islands of this date was found. Santa Caterina of Mazzorbo, rebuilt in 1283–1291, stands on its present outline; its bell tower, which the survey takes into the church’s footprint, is cut from it and modelled on its own. Ordinary buildings are held, as the register holds them: none is drawn as an individual outline without open dated evidence. San Martino and its bell tower, Santa Caterina’s bell tower and the Torcello cathedral, its bell tower and Santa Fosca are modelled sites with their own records. San Martino’s church of 1500 is undescribed, so it has no footprint. The continuation of the Mazzorbo canal dug in 1927, which split the island of Santa Caterina and cut off an uninhabited islet (Wikipedia, Mazzorbo), is land: the channel is traced on the 1994–1998 orthophoto and closed straight across its mouths (C).",
+        "it": "La xilografia del 1500 disegna Burano, Mazzorbo e Torcello solo all’orizzonte, con i campanili di Burano e di Mazzorbo e una torre accanto alla scritta TORCELLO, e non si è trovata alcuna pianta delle isole settentrionali di questa data. Santa Caterina di Mazzorbo, ricostruita nel 1283–1291, sta sulla sagoma attuale; il campanile, che il rilievo include nell’impronta della chiesa, ne è tolto e modellato a sé. Gli edifici ordinari sono sospesi, come li sospende il registro: nessuno è disegnato come sagoma singola senza una prova datata aperta. San Martino con il suo campanile, il campanile di Santa Caterina e la cattedrale di Torcello con il campanile e Santa Fosca sono siti modellati con schede proprie. La chiesa di San Martino del 1500 non è descritta, perciò non ha sagoma. La prosecuzione del canale di Mazzorbo scavata nel 1927, che divise l’isola di Santa Caterina e staccò un isolotto disabitato (Wikipedia, Mazzorbo), è terra: il canale è ricalcato sull’ortofoto del 1994–1998 e chiuso in linea retta alle due bocche (C)."
+      }
+    },
+    "c1729": {
+      "keep": [
+        "island-ctrn-cde82aba-f223-4e7f-9ee2-2fdc1f3f5ff8",
+        "island-ctrn-1db151eb-2212-4ff3-9bb1-04bd96691831"
+      ],
+      "height": {
+        "rule": "today"
+      },
+      "surfaces": [
+        {
+          "id": "mazzorbo-canal-before-1927",
+          "kind": "land",
+          "label": {
+            "en": "Mazzorbo · Santa Caterina’s island before the canal of 1927",
+            "it": "Mazzorbo · L’isola di Santa Caterina prima del canale del 1927"
+          },
+          "note": {
+            "en": "A continuation of the Mazzorbo canal dug in 1927 split the island of Santa Caterina and formed a third island, uninhabited and without bridges (Wikipedia, Mazzorbo). Before 1927 its line is land. The channel is traced on the national orthophoto of 1994–1998, between the islet’s embankment and the island’s shore, and closed straight across its two mouths, where the earlier shore is not recorded (C).",
+            "it": "Una prosecuzione del canale di Mazzorbo scavata nel 1927 divise l’isola di Santa Caterina e formò una terza isola, disabitata e senza ponti (Wikipedia, Mazzorbo). Prima del 1927 il suo tracciato è terra. Il canale è ricalcato sull’ortofoto nazionale del 1994–1998, fra l’argine dell’isolotto e la riva dell’isola, e chiuso in linea retta alle due bocche, dove la riva precedente non è documentata (C)."
+          },
+          "grades": {
+            "position": "C",
+            "footprint": "C",
+            "height": "N",
+            "roof": "N",
+            "appearance": "C",
+            "date": "C"
+          },
+          "geometry": {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [12.402621, 45.4863],
+                [12.404956, 45.487024],
+                [12.405316, 45.486814],
+                [12.404999, 45.486676],
+                [12.40451, 45.48651],
+                [12.404008, 45.486344],
+                [12.40357, 45.486191],
+                [12.403078, 45.485924],
+                [12.402778, 45.485687],
+                [12.402621, 45.4863]
+              ]
+            ]
+          }
+        }
+      ],
+      "landmarks": {
+        "san-martino-bell-tower": "upright",
+        "san-martino-burano": "rebuilt",
+        "santa-caterina-bell-tower": "pavilion",
+        "santa-fosca": "present",
+        "torcello-bell-tower": "present",
+        "torcello-cathedral": "present"
+      },
+      "grades": {
+        "position": "C",
+        "footprint": "C",
+        "height": "D",
+        "roof": "C",
+        "appearance": "D",
+        "date": "C"
+      },
+      "sources": [
+        {
+          "id": "wikipedia-santa-caterina-mazzorbo",
+          "title": "Wikipedia, Chiesa dei Santi Pietro e Caterina (Venezia)",
+          "url": "https://it.wikipedia.org/wiki/Chiesa_dei_Santi_Pietro_e_Caterina_(Venezia)"
+        },
+        {
+          "id": "osm-santa-caterina-mazzorbo",
+          "title": "OpenStreetMap, Santa Caterina, Mazzorbo (way 176654997)",
+          "url": "https://www.openstreetmap.org/way/176654997"
+        },
+        {
+          "id": "wikipedia-burano",
+          "title": "Wikipedia, Burano",
+          "url": "https://it.wikipedia.org/wiki/Burano"
+        },
+        {
+          "id": "osm-santa-maria-delle-grazie-burano",
+          "title": "OpenStreetMap, Santa Maria delle Grazie (the Cappuccine), Burano (way 176657496)",
+          "url": "https://www.openstreetmap.org/way/176657496"
+        },
+        {
+          "id": "wikipedia-san-martino-burano",
+          "title": "Wikipedia, Chiesa di San Martino (Venezia, Burano)",
+          "url": "https://it.wikipedia.org/wiki/Chiesa_di_San_Martino_(Venezia,_Burano)"
+        },
+        {
+          "id": "paoletti-1837-mazzorbo-burano",
+          "title": "Paoletti, Il fiore di Venezia, vol. I (1837), pp. 127–128",
+          "url": "https://archive.org/details/ilfioredivenezia01paol/page/n152/mode/2up"
+        },
+        {
+          "id": "tironi-sandi-mazzorbo",
+          "title": "Antonio Sandi after Francesco Tironi, Mazzorbo (about 1779)",
+          "url": "https://commons.wikimedia.org/wiki/File:Antonio_Sandi,_Mazzorbo,_incisione_tratta_da_disegno_di_Francesco_Tironi.jpg"
+        },
+        {
+          "id": "tironi-sandi-torcello",
+          "title": "Antonio Sandi after Francesco Tironi, Torcello (about 1779)",
+          "url": "https://commons.wikimedia.org/wiki/File:Sandi_Tironi_Torcello.jpg"
+        },
+        {
+          "id": "wikipedia-mazzorbo",
+          "title": "Wikipedia, Mazzorbo",
+          "url": "https://it.wikipedia.org/wiki/Mazzorbo"
+        },
+        {
+          "id": "mase-orthophoto-1994-1998",
+          "title": "MASE national orthophoto, black and white, 1994–1998 (WMS, layer OI.ORTOIMMAGINI.1994.32)",
+          "url": "https://wms.pcn.minambiente.it/ogc?map=/ms_ogc/WMS_v1.3/raster/ortofoto_bn_94.map&service=WMS&request=GetCapabilities&version=1.3.0"
+        }
+      ],
+      "note": {
+        "en": "No survey of the islands of about 1729 was found; the Tironi–Sandi views of about 1779 show silhouettes, not outlines. Santa Caterina of Mazzorbo, rebuilt in 1283–1291, stands on its present outline; its bell tower, which the survey takes into the church’s footprint, is cut from it and modelled on its own. The Cappuccine church of Santa Maria delle Grazie, built in 1533, stands on its present outline. Ordinary buildings are held, as the register holds them: none is drawn as an individual outline without open dated evidence. San Martino and its bell tower, Santa Caterina’s bell tower and the Torcello cathedral, its bell tower and Santa Fosca are modelled sites with their own records. The churches and convents suppressed in 1806–1810 still stood, but their sites are not established, so they are not drawn. The continuation of the Mazzorbo canal dug in 1927, which split the island of Santa Caterina and cut off an uninhabited islet (Wikipedia, Mazzorbo), is land: the channel is traced on the 1994–1998 orthophoto and closed straight across its mouths (C).",
+        "it": "Non si è trovato alcun rilievo delle isole del 1729 circa; le vedute Tironi–Sandi del 1779 circa mostrano profili, non sagome. Santa Caterina di Mazzorbo, ricostruita nel 1283–1291, sta sulla sagoma attuale; il campanile, che il rilievo include nell’impronta della chiesa, ne è tolto e modellato a sé. La chiesa delle Cappuccine, Santa Maria delle Grazie, costruita nel 1533, sta sulla sagoma attuale. Gli edifici ordinari sono sospesi, come li sospende il registro: nessuno è disegnato come sagoma singola senza una prova datata aperta. San Martino con il suo campanile, il campanile di Santa Caterina e la cattedrale di Torcello con il campanile e Santa Fosca sono siti modellati con schede proprie. Le chiese e i conventi soppressi nel 1806–1810 erano ancora in piedi, ma i loro siti non sono accertati, perciò non sono disegnati. La prosecuzione del canale di Mazzorbo scavata nel 1927, che divise l’isola di Santa Caterina e staccò un isolotto disabitato (Wikipedia, Mazzorbo), è terra: il canale è ricalcato sull’ortofoto del 1994–1998 e chiuso in linea retta alle due bocche (C)."
+      }
+    },
+    "1846": {
+      "keep": [
+        "island-ctrn-cde82aba-f223-4e7f-9ee2-2fdc1f3f5ff8",
+        "island-ctrn-1db151eb-2212-4ff3-9bb1-04bd96691831",
+        "island-ctrn-5fbd50c7-f5a2-426c-9761-9e4193820b99",
+        "island-ctrn-10df806f-99bd-439a-b4c4-69fadc474bd3"
+      ],
+      "height": {
+        "rule": "today"
+      },
+      "surfaces": [
+        {
+          "id": "mazzorbo-canal-before-1927",
+          "kind": "land",
+          "label": {
+            "en": "Mazzorbo · Santa Caterina’s island before the canal of 1927",
+            "it": "Mazzorbo · L’isola di Santa Caterina prima del canale del 1927"
+          },
+          "note": {
+            "en": "A continuation of the Mazzorbo canal dug in 1927 split the island of Santa Caterina and formed a third island, uninhabited and without bridges (Wikipedia, Mazzorbo). Before 1927 its line is land. The channel is traced on the national orthophoto of 1994–1998, between the islet’s embankment and the island’s shore, and closed straight across its two mouths, where the earlier shore is not recorded (C).",
+            "it": "Una prosecuzione del canale di Mazzorbo scavata nel 1927 divise l’isola di Santa Caterina e formò una terza isola, disabitata e senza ponti (Wikipedia, Mazzorbo). Prima del 1927 il suo tracciato è terra. Il canale è ricalcato sull’ortofoto nazionale del 1994–1998, fra l’argine dell’isolotto e la riva dell’isola, e chiuso in linea retta alle due bocche, dove la riva precedente non è documentata (C)."
+          },
+          "grades": {
+            "position": "C",
+            "footprint": "C",
+            "height": "N",
+            "roof": "N",
+            "appearance": "C",
+            "date": "C"
+          },
+          "geometry": {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [12.402621, 45.4863],
+                [12.404956, 45.487024],
+                [12.405316, 45.486814],
+                [12.404999, 45.486676],
+                [12.40451, 45.48651],
+                [12.404008, 45.486344],
+                [12.40357, 45.486191],
+                [12.403078, 45.485924],
+                [12.402778, 45.485687],
+                [12.402621, 45.4863]
+              ]
+            ]
+          }
+        }
+      ],
+      "landmarks": {
+        "san-martino-bell-tower": "upright-angel",
+        "san-martino-burano": "rebuilt",
+        "santa-caterina-bell-tower": "dome",
+        "santa-fosca": "present",
+        "torcello-bell-tower": "present",
+        "torcello-cathedral": "present"
+      },
+      "grades": {
+        "position": "C",
+        "footprint": "C",
+        "height": "D",
+        "roof": "C",
+        "appearance": "D",
+        "date": "C"
+      },
+      "sources": [
+        {
+          "id": "wikipedia-santa-caterina-mazzorbo",
+          "title": "Wikipedia, Chiesa dei Santi Pietro e Caterina (Venezia)",
+          "url": "https://it.wikipedia.org/wiki/Chiesa_dei_Santi_Pietro_e_Caterina_(Venezia)"
+        },
+        {
+          "id": "osm-santa-caterina-mazzorbo",
+          "title": "OpenStreetMap, Santa Caterina, Mazzorbo (way 176654997)",
+          "url": "https://www.openstreetmap.org/way/176654997"
+        },
+        {
+          "id": "osm-santa-maria-delle-grazie-burano",
+          "title": "OpenStreetMap, Santa Maria delle Grazie (the Cappuccine), Burano (way 176657496)",
+          "url": "https://www.openstreetmap.org/way/176657496"
+        },
+        {
+          "id": "wikipedia-burano",
+          "title": "Wikipedia, Burano",
+          "url": "https://it.wikipedia.org/wiki/Burano"
+        },
+        {
+          "id": "osm-palazzo-del-consiglio-torcello",
+          "title": "OpenStreetMap, Palazzo del Consiglio, Torcello (way 176657628)",
+          "url": "https://www.openstreetmap.org/way/176657628"
+        },
+        {
+          "id": "osm-palazzo-dell-archivio-torcello",
+          "title": "OpenStreetMap, Palazzo dell’Archivio, Torcello (way 132932927)",
+          "url": "https://www.openstreetmap.org/way/132932927"
+        },
+        {
+          "id": "paoletti-1837-mazzorbo-burano",
+          "title": "Paoletti, Il fiore di Venezia, vol. I (1837), pp. 127–128",
+          "url": "https://archive.org/details/ilfioredivenezia01paol/page/n152/mode/2up"
+        },
+        {
+          "id": "venezia-e-le-sue-lagune-1847-burano",
+          "title": "Venezia e le sue lagune (1847), vol. II, part 2, pp. 507–509",
+          "url": "https://archive.org/details/veneziaelesuelag22corr/page/n538/mode/2up"
+        },
+        {
+          "id": "ruskin-stones-ii-torcello",
+          "title": "Ruskin, The Stones of Venice, vol. II (1853), ch. 2, p. 18",
+          "url": "https://www.lancaster.ac.uk/fass/ruskin/eSoV/texts/vol10/vol10p18.html"
+        },
+        {
+          "id": "wikipedia-mazzorbo",
+          "title": "Wikipedia, Mazzorbo",
+          "url": "https://it.wikipedia.org/wiki/Mazzorbo"
+        },
+        {
+          "id": "mase-orthophoto-1994-1998",
+          "title": "MASE national orthophoto, black and white, 1994–1998 (WMS, layer OI.ORTOIMMAGINI.1994.32)",
+          "url": "https://wms.pcn.minambiente.it/ogc?map=/ms_ogc/WMS_v1.3/raster/ortofoto_bn_94.map&service=WMS&request=GetCapabilities&version=1.3.0"
+        }
+      ],
+      "note": {
+        "en": "The cadastre sheets of the Burano group of 1841–1846 are restricted until the archive confirms that the clearance covers them (human-only action 30), so this edition rests on the 1837 and 1847 accounts: Burano dense and crowded with buildings, Mazzorbo mostly orchards, Torcello a few damaged buildings, two churches and the palaces on the square. Santa Caterina of Mazzorbo, rebuilt in 1283–1291, stands on its present outline; its bell tower, which the survey takes into the church’s footprint, is cut from it and modelled on its own. The Cappuccine church of Santa Maria delle Grazie, built in 1533, stands on its present outline. At Torcello the Palazzo del Consiglio and the Palazzo dell’Archivio stand on their present outlines on the square, as the 1847 guide and Ruskin describe them. Ordinary buildings are held, as the register holds them: none is drawn as an individual outline without open dated evidence. San Martino and its bell tower, Santa Caterina’s bell tower and the Torcello cathedral, its bell tower and Santa Fosca are modelled sites with their own records. The continuation of the Mazzorbo canal dug in 1927, which split the island of Santa Caterina and cut off an uninhabited islet (Wikipedia, Mazzorbo), is land: the channel is traced on the 1994–1998 orthophoto and closed straight across its mouths (C).",
+        "it": "I fogli catastali del gruppo di Burano del 1841–1846 restano riservati finché l’archivio non conferma che l’autorizzazione li comprende (azione umana 30), perciò questa edizione si fonda sulle descrizioni del 1837 e del 1847: Burano densa e gremita di fabbriche, Mazzorbo soprattutto orti, Torcello pochi edifici guasti, due chiese e i palazzi sulla piazza. Santa Caterina di Mazzorbo, ricostruita nel 1283–1291, sta sulla sagoma attuale; il campanile, che il rilievo include nell’impronta della chiesa, ne è tolto e modellato a sé. La chiesa delle Cappuccine, Santa Maria delle Grazie, costruita nel 1533, sta sulla sagoma attuale. A Torcello il palazzo del Consiglio e il palazzo dell’Archivio stanno sulle sagome attuali sulla piazza, come li descrivono la guida del 1847 e Ruskin. Gli edifici ordinari sono sospesi, come li sospende il registro: nessuno è disegnato come sagoma singola senza una prova datata aperta. San Martino con il suo campanile, il campanile di Santa Caterina e la cattedrale di Torcello con il campanile e Santa Fosca sono siti modellati con schede proprie. La prosecuzione del canale di Mazzorbo scavata nel 1927, che divise l’isola di Santa Caterina e staccò un isolotto disabitato (Wikipedia, Mazzorbo), è terra: il canale è ricalcato sull’ortofoto del 1994–1998 e chiuso in linea retta alle due bocche (C)."
+      }
+    },
+    "c1863": {
+      "keep": [
+        "island-ctrn-cde82aba-f223-4e7f-9ee2-2fdc1f3f5ff8",
+        "island-ctrn-1db151eb-2212-4ff3-9bb1-04bd96691831",
+        "island-ctrn-5fbd50c7-f5a2-426c-9761-9e4193820b99",
+        "island-ctrn-10df806f-99bd-439a-b4c4-69fadc474bd3"
+      ],
+      "height": {
+        "rule": "today"
+      },
+      "surfaces": [
+        {
+          "id": "mazzorbo-canal-before-1927",
+          "kind": "land",
+          "label": {
+            "en": "Mazzorbo · Santa Caterina’s island before the canal of 1927",
+            "it": "Mazzorbo · L’isola di Santa Caterina prima del canale del 1927"
+          },
+          "note": {
+            "en": "A continuation of the Mazzorbo canal dug in 1927 split the island of Santa Caterina and formed a third island, uninhabited and without bridges (Wikipedia, Mazzorbo). Before 1927 its line is land. The channel is traced on the national orthophoto of 1994–1998, between the islet’s embankment and the island’s shore, and closed straight across its two mouths, where the earlier shore is not recorded (C).",
+            "it": "Una prosecuzione del canale di Mazzorbo scavata nel 1927 divise l’isola di Santa Caterina e formò una terza isola, disabitata e senza ponti (Wikipedia, Mazzorbo). Prima del 1927 il suo tracciato è terra. Il canale è ricalcato sull’ortofoto nazionale del 1994–1998, fra l’argine dell’isolotto e la riva dell’isola, e chiuso in linea retta alle due bocche, dove la riva precedente non è documentata (C)."
+          },
+          "grades": {
+            "position": "C",
+            "footprint": "C",
+            "height": "N",
+            "roof": "N",
+            "appearance": "C",
+            "date": "C"
+          },
+          "geometry": {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [12.402621, 45.4863],
+                [12.404956, 45.487024],
+                [12.405316, 45.486814],
+                [12.404999, 45.486676],
+                [12.40451, 45.48651],
+                [12.404008, 45.486344],
+                [12.40357, 45.486191],
+                [12.403078, 45.485924],
+                [12.402778, 45.485687],
+                [12.402621, 45.4863]
+              ]
+            ]
+          }
+        }
+      ],
+      "landmarks": {
+        "san-martino-bell-tower": "upright-angel",
+        "san-martino-burano": "rebuilt",
+        "santa-caterina-bell-tower": "dome",
+        "santa-fosca": "present",
+        "torcello-bell-tower": "present",
+        "torcello-cathedral": "present"
+      },
+      "grades": {
+        "position": "C",
+        "footprint": "C",
+        "height": "D",
+        "roof": "C",
+        "appearance": "D",
+        "date": "C"
+      },
+      "sources": [
+        {
+          "id": "wikipedia-santa-caterina-mazzorbo",
+          "title": "Wikipedia, Chiesa dei Santi Pietro e Caterina (Venezia)",
+          "url": "https://it.wikipedia.org/wiki/Chiesa_dei_Santi_Pietro_e_Caterina_(Venezia)"
+        },
+        {
+          "id": "osm-santa-caterina-mazzorbo",
+          "title": "OpenStreetMap, Santa Caterina, Mazzorbo (way 176654997)",
+          "url": "https://www.openstreetmap.org/way/176654997"
+        },
+        {
+          "id": "osm-santa-maria-delle-grazie-burano",
+          "title": "OpenStreetMap, Santa Maria delle Grazie (the Cappuccine), Burano (way 176657496)",
+          "url": "https://www.openstreetmap.org/way/176657496"
+        },
+        {
+          "id": "wikipedia-burano",
+          "title": "Wikipedia, Burano",
+          "url": "https://it.wikipedia.org/wiki/Burano"
+        },
+        {
+          "id": "osm-palazzo-del-consiglio-torcello",
+          "title": "OpenStreetMap, Palazzo del Consiglio, Torcello (way 176657628)",
+          "url": "https://www.openstreetmap.org/way/176657628"
+        },
+        {
+          "id": "osm-palazzo-dell-archivio-torcello",
+          "title": "OpenStreetMap, Palazzo dell’Archivio, Torcello (way 132932927)",
+          "url": "https://www.openstreetmap.org/way/132932927"
+        },
+        {
+          "id": "paoletti-1837-mazzorbo-burano",
+          "title": "Paoletti, Il fiore di Venezia, vol. I (1837), pp. 127–128",
+          "url": "https://archive.org/details/ilfioredivenezia01paol/page/n152/mode/2up"
+        },
+        {
+          "id": "venezia-e-le-sue-lagune-1847-burano",
+          "title": "Venezia e le sue lagune (1847), vol. II, part 2, pp. 507–509",
+          "url": "https://archive.org/details/veneziaelesuelag22corr/page/n538/mode/2up"
+        },
+        {
+          "id": "ruskin-stones-ii-torcello",
+          "title": "Ruskin, The Stones of Venice, vol. II (1853), ch. 2, p. 18",
+          "url": "https://www.lancaster.ac.uk/fass/ruskin/eSoV/texts/vol10/vol10p18.html"
+        },
+        {
+          "id": "wikipedia-mazzorbo",
+          "title": "Wikipedia, Mazzorbo",
+          "url": "https://it.wikipedia.org/wiki/Mazzorbo"
+        },
+        {
+          "id": "mase-orthophoto-1994-1998",
+          "title": "MASE national orthophoto, black and white, 1994–1998 (WMS, layer OI.ORTOIMMAGINI.1994.32)",
+          "url": "https://wms.pcn.minambiente.it/ogc?map=/ms_ogc/WMS_v1.3/raster/ortofoto_bn_94.map&service=WMS&request=GetCapabilities&version=1.3.0"
+        }
+      ],
+      "note": {
+        "en": "The 1846 baseline carried forward: no survey or dated photograph of the islands of this date was found. Santa Caterina of Mazzorbo, rebuilt in 1283–1291, stands on its present outline; its bell tower, which the survey takes into the church’s footprint, is cut from it and modelled on its own. The Cappuccine church of Santa Maria delle Grazie, built in 1533, stands on its present outline. At Torcello the Palazzo del Consiglio and the Palazzo dell’Archivio stand on their present outlines on the square, as the 1847 guide and Ruskin describe them. Ordinary buildings are held, as the register holds them: none is drawn as an individual outline without open dated evidence. San Martino and its bell tower, Santa Caterina’s bell tower and the Torcello cathedral, its bell tower and Santa Fosca are modelled sites with their own records. The friars returned to San Francesco del Deserto in 1858; no dated outline of the convent is registered, so it is not drawn. The continuation of the Mazzorbo canal dug in 1927, which split the island of Santa Caterina and cut off an uninhabited islet (Wikipedia, Mazzorbo), is land: the channel is traced on the 1994–1998 orthophoto and closed straight across its mouths (C).",
+        "it": "La base del 1846 riportata avanti: non si è trovato alcun rilievo né fotografia datata delle isole di questa data. Santa Caterina di Mazzorbo, ricostruita nel 1283–1291, sta sulla sagoma attuale; il campanile, che il rilievo include nell’impronta della chiesa, ne è tolto e modellato a sé. La chiesa delle Cappuccine, Santa Maria delle Grazie, costruita nel 1533, sta sulla sagoma attuale. A Torcello il palazzo del Consiglio e il palazzo dell’Archivio stanno sulle sagome attuali sulla piazza, come li descrivono la guida del 1847 e Ruskin. Gli edifici ordinari sono sospesi, come li sospende il registro: nessuno è disegnato come sagoma singola senza una prova datata aperta. San Martino con il suo campanile, il campanile di Santa Caterina e la cattedrale di Torcello con il campanile e Santa Fosca sono siti modellati con schede proprie. I frati tornarono a San Francesco del Deserto nel 1858; non è registrata alcuna sagoma datata del convento, perciò non è disegnato. La prosecuzione del canale di Mazzorbo scavata nel 1927, che divise l’isola di Santa Caterina e staccò un isolotto disabitato (Wikipedia, Mazzorbo), è terra: il canale è ricalcato sull’ortofoto del 1994–1998 e chiuso in linea retta alle due bocche (C)."
+      }
+    },
+    "c1886": {
+      "keep": [
+        "island-ctrn-cde82aba-f223-4e7f-9ee2-2fdc1f3f5ff8",
+        "island-ctrn-1db151eb-2212-4ff3-9bb1-04bd96691831",
+        "island-ctrn-5fbd50c7-f5a2-426c-9761-9e4193820b99",
+        "island-ctrn-10df806f-99bd-439a-b4c4-69fadc474bd3"
+      ],
+      "height": {
+        "rule": "today"
+      },
+      "surfaces": [
+        {
+          "id": "mazzorbo-canal-before-1927",
+          "kind": "land",
+          "label": {
+            "en": "Mazzorbo · Santa Caterina’s island before the canal of 1927",
+            "it": "Mazzorbo · L’isola di Santa Caterina prima del canale del 1927"
+          },
+          "note": {
+            "en": "A continuation of the Mazzorbo canal dug in 1927 split the island of Santa Caterina and formed a third island, uninhabited and without bridges (Wikipedia, Mazzorbo). Before 1927 its line is land. The channel is traced on the national orthophoto of 1994–1998, between the islet’s embankment and the island’s shore, and closed straight across its two mouths, where the earlier shore is not recorded (C).",
+            "it": "Una prosecuzione del canale di Mazzorbo scavata nel 1927 divise l’isola di Santa Caterina e formò una terza isola, disabitata e senza ponti (Wikipedia, Mazzorbo). Prima del 1927 il suo tracciato è terra. Il canale è ricalcato sull’ortofoto nazionale del 1994–1998, fra l’argine dell’isolotto e la riva dell’isola, e chiuso in linea retta alle due bocche, dove la riva precedente non è documentata (C)."
+          },
+          "grades": {
+            "position": "C",
+            "footprint": "C",
+            "height": "N",
+            "roof": "N",
+            "appearance": "C",
+            "date": "C"
+          },
+          "geometry": {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [12.402621, 45.4863],
+                [12.404956, 45.487024],
+                [12.405316, 45.486814],
+                [12.404999, 45.486676],
+                [12.40451, 45.48651],
+                [12.404008, 45.486344],
+                [12.40357, 45.486191],
+                [12.403078, 45.485924],
+                [12.402778, 45.485687],
+                [12.402621, 45.4863]
+              ]
+            ]
+          }
+        }
+      ],
+      "landmarks": {
+        "san-martino-bell-tower": "upright-cross",
+        "san-martino-burano": "rebuilt",
+        "santa-caterina-bell-tower": "dome",
+        "santa-fosca": "present",
+        "torcello-bell-tower": "present",
+        "torcello-cathedral": "present"
+      },
+      "grades": {
+        "position": "C",
+        "footprint": "C",
+        "height": "D",
+        "roof": "C",
+        "appearance": "D",
+        "date": "C"
+      },
+      "sources": [
+        {
+          "id": "wikipedia-santa-caterina-mazzorbo",
+          "title": "Wikipedia, Chiesa dei Santi Pietro e Caterina (Venezia)",
+          "url": "https://it.wikipedia.org/wiki/Chiesa_dei_Santi_Pietro_e_Caterina_(Venezia)"
+        },
+        {
+          "id": "osm-santa-caterina-mazzorbo",
+          "title": "OpenStreetMap, Santa Caterina, Mazzorbo (way 176654997)",
+          "url": "https://www.openstreetmap.org/way/176654997"
+        },
+        {
+          "id": "osm-santa-maria-delle-grazie-burano",
+          "title": "OpenStreetMap, Santa Maria delle Grazie (the Cappuccine), Burano (way 176657496)",
+          "url": "https://www.openstreetmap.org/way/176657496"
+        },
+        {
+          "id": "wikipedia-burano",
+          "title": "Wikipedia, Burano",
+          "url": "https://it.wikipedia.org/wiki/Burano"
+        },
+        {
+          "id": "osm-palazzo-del-consiglio-torcello",
+          "title": "OpenStreetMap, Palazzo del Consiglio, Torcello (way 176657628)",
+          "url": "https://www.openstreetmap.org/way/176657628"
+        },
+        {
+          "id": "osm-palazzo-dell-archivio-torcello",
+          "title": "OpenStreetMap, Palazzo dell’Archivio, Torcello (way 132932927)",
+          "url": "https://www.openstreetmap.org/way/132932927"
+        },
+        {
+          "id": "paoletti-1837-mazzorbo-burano",
+          "title": "Paoletti, Il fiore di Venezia, vol. I (1837), pp. 127–128",
+          "url": "https://archive.org/details/ilfioredivenezia01paol/page/n152/mode/2up"
+        },
+        {
+          "id": "venezia-e-le-sue-lagune-1847-burano",
+          "title": "Venezia e le sue lagune (1847), vol. II, part 2, pp. 507–509",
+          "url": "https://archive.org/details/veneziaelesuelag22corr/page/n538/mode/2up"
+        },
+        {
+          "id": "ruskin-stones-ii-torcello",
+          "title": "Ruskin, The Stones of Venice, vol. II (1853), ch. 2, p. 18",
+          "url": "https://www.lancaster.ac.uk/fass/ruskin/eSoV/texts/vol10/vol10p18.html"
+        },
+        {
+          "id": "battaglini-1871-pp58-59",
+          "title": "Battaglini, Torcello antica e moderna (1871), pp. 58–59",
+          "url": "https://archive.org/details/torcelloanticaem00batt/page/n67/mode/2up"
+        },
+        {
+          "id": "battaglini-1871-pp74-75",
+          "title": "Battaglini, Torcello antica e moderna (1871), pp. 74–75",
+          "url": "https://archive.org/details/torcelloanticaem00batt/page/n83/mode/2up"
+        },
+        {
+          "id": "museo-di-torcello-history",
+          "title": "Museo di Torcello, building and history",
+          "url": "https://torcello.visitmuve.it/en/building-and-history/"
+        },
+        {
+          "id": "patriarcato-2023-san-martino",
+          "title": "Lionello and Romaro, San Martino bell tower, Burano, proposal card 249 (2023)",
+          "url": "https://www.patriarcatovenezia.it/ufficio-amministrativo/wp-content/uploads/sites/8/2023/08/scheda-di-proposta-progettuale-249.pdf"
+        },
+        {
+          "id": "wikipedia-mazzorbo",
+          "title": "Wikipedia, Mazzorbo",
+          "url": "https://it.wikipedia.org/wiki/Mazzorbo"
+        },
+        {
+          "id": "mase-orthophoto-1994-1998",
+          "title": "MASE national orthophoto, black and white, 1994–1998 (WMS, layer OI.ORTOIMMAGINI.1994.32)",
+          "url": "https://wms.pcn.minambiente.it/ogc?map=/ms_ogc/WMS_v1.3/raster/ortofoto_bn_94.map&service=WMS&request=GetCapabilities&version=1.3.0"
+        }
+      ],
+      "note": {
+        "en": "The 1846 baseline carried forward with the dated changes: Battaglini (1871) records the churches lost at Torcello and the Palazzo Pretorio gone but for one arch; the Palazzo del Consiglio was restored in 1870–1872 and the Archivio in 1887–1889; the lace school of 1872 took an existing palace. Santa Caterina of Mazzorbo, rebuilt in 1283–1291, stands on its present outline; its bell tower, which the survey takes into the church’s footprint, is cut from it and modelled on its own. The Cappuccine church of Santa Maria delle Grazie, built in 1533, stands on its present outline. At Torcello the Palazzo del Consiglio and the Palazzo dell’Archivio stand on their present outlines on the square, as the 1847 guide and Ruskin describe them. Ordinary buildings are held, as the register holds them: none is drawn as an individual outline without open dated evidence. San Martino and its bell tower, Santa Caterina’s bell tower and the Torcello cathedral, its bell tower and Santa Fosca are modelled sites with their own records. The continuation of the Mazzorbo canal dug in 1927, which split the island of Santa Caterina and cut off an uninhabited islet (Wikipedia, Mazzorbo), is land: the channel is traced on the 1994–1998 orthophoto and closed straight across its mouths (C).",
+        "it": "La base del 1846 riportata avanti con i cambiamenti datati: Battaglini (1871) registra le chiese scomparse a Torcello e il palazzo Pretorio ridotto a un arco; il palazzo del Consiglio fu restaurato nel 1870–1872 e l’Archivio nel 1887–1889; la scuola di merletti del 1872 occupò un palazzo esistente. Santa Caterina di Mazzorbo, ricostruita nel 1283–1291, sta sulla sagoma attuale; il campanile, che il rilievo include nell’impronta della chiesa, ne è tolto e modellato a sé. La chiesa delle Cappuccine, Santa Maria delle Grazie, costruita nel 1533, sta sulla sagoma attuale. A Torcello il palazzo del Consiglio e il palazzo dell’Archivio stanno sulle sagome attuali sulla piazza, come li descrivono la guida del 1847 e Ruskin. Gli edifici ordinari sono sospesi, come li sospende il registro: nessuno è disegnato come sagoma singola senza una prova datata aperta. San Martino con il suo campanile, il campanile di Santa Caterina e la cattedrale di Torcello con il campanile e Santa Fosca sono siti modellati con schede proprie. La prosecuzione del canale di Mazzorbo scavata nel 1927, che divise l’isola di Santa Caterina e staccò un isolotto disabitato (Wikipedia, Mazzorbo), è terra: il canale è ricalcato sull’ortofoto del 1994–1998 e chiuso in linea retta alle due bocche (C)."
+      }
+    },
+    "1913": {
+      "keep": [
+        "island-ctrn-cde82aba-f223-4e7f-9ee2-2fdc1f3f5ff8",
+        "island-ctrn-1db151eb-2212-4ff3-9bb1-04bd96691831",
+        "island-ctrn-5fbd50c7-f5a2-426c-9761-9e4193820b99",
+        "island-ctrn-10df806f-99bd-439a-b4c4-69fadc474bd3"
+      ],
+      "height": {
+        "rule": "today"
+      },
+      "surfaces": [
+        {
+          "id": "mazzorbo-canal-before-1927",
+          "kind": "land",
+          "label": {
+            "en": "Mazzorbo · Santa Caterina’s island before the canal of 1927",
+            "it": "Mazzorbo · L’isola di Santa Caterina prima del canale del 1927"
+          },
+          "note": {
+            "en": "A continuation of the Mazzorbo canal dug in 1927 split the island of Santa Caterina and formed a third island, uninhabited and without bridges (Wikipedia, Mazzorbo). Before 1927 its line is land. The channel is traced on the national orthophoto of 1994–1998, between the islet’s embankment and the island’s shore, and closed straight across its two mouths, where the earlier shore is not recorded (C).",
+            "it": "Una prosecuzione del canale di Mazzorbo scavata nel 1927 divise l’isola di Santa Caterina e formò una terza isola, disabitata e senza ponti (Wikipedia, Mazzorbo). Prima del 1927 il suo tracciato è terra. Il canale è ricalcato sull’ortofoto nazionale del 1994–1998, fra l’argine dell’isolotto e la riva dell’isola, e chiuso in linea retta alle due bocche, dove la riva precedente non è documentata (C)."
+          },
+          "grades": {
+            "position": "C",
+            "footprint": "C",
+            "height": "N",
+            "roof": "N",
+            "appearance": "C",
+            "date": "C"
+          },
+          "geometry": {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [12.402621, 45.4863],
+                [12.404956, 45.487024],
+                [12.405316, 45.486814],
+                [12.404999, 45.486676],
+                [12.40451, 45.48651],
+                [12.404008, 45.486344],
+                [12.40357, 45.486191],
+                [12.403078, 45.485924],
+                [12.402778, 45.485687],
+                [12.402621, 45.4863]
+              ]
+            ]
+          }
+        }
+      ],
+      "landmarks": {
+        "san-martino-bell-tower": "leaning-cross",
+        "san-martino-burano": "rebuilt",
+        "santa-caterina-bell-tower": "dome",
+        "santa-fosca": "present",
+        "torcello-bell-tower": "present",
+        "torcello-cathedral": "present"
+      },
+      "grades": {
+        "position": "C",
+        "footprint": "C",
+        "height": "D",
+        "roof": "C",
+        "appearance": "D",
+        "date": "C"
+      },
+      "sources": [
+        {
+          "id": "wikipedia-santa-caterina-mazzorbo",
+          "title": "Wikipedia, Chiesa dei Santi Pietro e Caterina (Venezia)",
+          "url": "https://it.wikipedia.org/wiki/Chiesa_dei_Santi_Pietro_e_Caterina_(Venezia)"
+        },
+        {
+          "id": "osm-santa-caterina-mazzorbo",
+          "title": "OpenStreetMap, Santa Caterina, Mazzorbo (way 176654997)",
+          "url": "https://www.openstreetmap.org/way/176654997"
+        },
+        {
+          "id": "osm-santa-maria-delle-grazie-burano",
+          "title": "OpenStreetMap, Santa Maria delle Grazie (the Cappuccine), Burano (way 176657496)",
+          "url": "https://www.openstreetmap.org/way/176657496"
+        },
+        {
+          "id": "wikipedia-burano",
+          "title": "Wikipedia, Burano",
+          "url": "https://it.wikipedia.org/wiki/Burano"
+        },
+        {
+          "id": "osm-palazzo-del-consiglio-torcello",
+          "title": "OpenStreetMap, Palazzo del Consiglio, Torcello (way 176657628)",
+          "url": "https://www.openstreetmap.org/way/176657628"
+        },
+        {
+          "id": "osm-palazzo-dell-archivio-torcello",
+          "title": "OpenStreetMap, Palazzo dell’Archivio, Torcello (way 132932927)",
+          "url": "https://www.openstreetmap.org/way/132932927"
+        },
+        {
+          "id": "paoletti-1837-mazzorbo-burano",
+          "title": "Paoletti, Il fiore di Venezia, vol. I (1837), pp. 127–128",
+          "url": "https://archive.org/details/ilfioredivenezia01paol/page/n152/mode/2up"
+        },
+        {
+          "id": "venezia-e-le-sue-lagune-1847-burano",
+          "title": "Venezia e le sue lagune (1847), vol. II, part 2, pp. 507–509",
+          "url": "https://archive.org/details/veneziaelesuelag22corr/page/n538/mode/2up"
+        },
+        {
+          "id": "ruskin-stones-ii-torcello",
+          "title": "Ruskin, The Stones of Venice, vol. II (1853), ch. 2, p. 18",
+          "url": "https://www.lancaster.ac.uk/fass/ruskin/eSoV/texts/vol10/vol10p18.html"
+        },
+        {
+          "id": "museo-di-torcello-history",
+          "title": "Museo di Torcello, building and history",
+          "url": "https://torcello.visitmuve.it/en/building-and-history/"
+        },
+        {
+          "id": "molmenti-mantovani-1904-burano",
+          "title": "Molmenti and Mantovani, Le isole della laguna veneta (1904), Mazzorbo – Burano",
+          "url": "https://archive.org/details/leisoledellalagu08molmuoft/page/n113/mode/2up"
+        },
+        {
+          "id": "molmenti-mantovani-1904-torcello",
+          "title": "Molmenti and Mantovani, Le isole della laguna veneta (1904), Torcello",
+          "url": "https://archive.org/details/leisoledellalagu08molmuoft/page/n132/mode/2up"
+        },
+        {
+          "id": "wikipedia-mazzorbo",
+          "title": "Wikipedia, Mazzorbo",
+          "url": "https://it.wikipedia.org/wiki/Mazzorbo"
+        },
+        {
+          "id": "mase-orthophoto-1994-1998",
+          "title": "MASE national orthophoto, black and white, 1994–1998 (WMS, layer OI.ORTOIMMAGINI.1994.32)",
+          "url": "https://wms.pcn.minambiente.it/ogc?map=/ms_ogc/WMS_v1.3/raster/ortofoto_bn_94.map&service=WMS&request=GetCapabilities&version=1.3.0"
+        }
+      ],
+      "note": {
+        "en": "The 1846 baseline carried forward. Molmenti and Mantovani (1904) describe Mazzorbo’s scattered houses and Santa Caterina, Burano’s crowded houses and Torcello’s square with the Archivio, the Consiglio, the cathedral and Santa Fosca; their photographs show Burano’s fronts and the leaning tower in 1904, not the outlines of 1913. Santa Caterina of Mazzorbo, rebuilt in 1283–1291, stands on its present outline; its bell tower, which the survey takes into the church’s footprint, is cut from it and modelled on its own. The Cappuccine church of Santa Maria delle Grazie, built in 1533, stands on its present outline. At Torcello the Palazzo del Consiglio and the Palazzo dell’Archivio stand on their present outlines on the square, as the 1847 guide and Ruskin describe them. Ordinary buildings are held, as the register holds them: none is drawn as an individual outline without open dated evidence. San Martino and its bell tower, Santa Caterina’s bell tower and the Torcello cathedral, its bell tower and Santa Fosca are modelled sites with their own records. The continuation of the Mazzorbo canal dug in 1927, which split the island of Santa Caterina and cut off an uninhabited islet (Wikipedia, Mazzorbo), is land: the channel is traced on the 1994–1998 orthophoto and closed straight across its mouths (C).",
+        "it": "La base del 1846 riportata avanti. Molmenti e Mantovani (1904) descrivono le case sparse di Mazzorbo e Santa Caterina, le case fitte di Burano e la piazza di Torcello con l’Archivio, il Consiglio, la cattedrale e Santa Fosca; le loro fotografie mostrano i fronti di Burano e il campanile pendente nel 1904, non le sagome del 1913. Santa Caterina di Mazzorbo, ricostruita nel 1283–1291, sta sulla sagoma attuale; il campanile, che il rilievo include nell’impronta della chiesa, ne è tolto e modellato a sé. La chiesa delle Cappuccine, Santa Maria delle Grazie, costruita nel 1533, sta sulla sagoma attuale. A Torcello il palazzo del Consiglio e il palazzo dell’Archivio stanno sulle sagome attuali sulla piazza, come li descrivono la guida del 1847 e Ruskin. Gli edifici ordinari sono sospesi, come li sospende il registro: nessuno è disegnato come sagoma singola senza una prova datata aperta. San Martino con il suo campanile, il campanile di Santa Caterina e la cattedrale di Torcello con il campanile e Santa Fosca sono siti modellati con schede proprie. La prosecuzione del canale di Mazzorbo scavata nel 1927, che divise l’isola di Santa Caterina e staccò un isolotto disabitato (Wikipedia, Mazzorbo), è terra: il canale è ricalcato sull’ortofoto del 1994–1998 e chiuso in linea retta alle due bocche (C)."
+      }
+    },
+    "1997": {
+      "builtExtent": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [12.418153, 45.500308],
+              [12.419396, 45.50001],
+              [12.422114, 45.49983],
+              [12.422303, 45.499763],
+              [12.42418, 45.500544],
+              [12.425088, 45.500851],
+              [12.426138, 45.501073],
+              [12.426284, 45.501205],
+              [12.42669, 45.501252],
+              [12.426972, 45.501549],
+              [12.427234, 45.501575],
+              [12.427476, 45.50145],
+              [12.427448, 45.501351],
+              [12.426637, 45.500754],
+              [12.426066, 45.500182],
+              [12.42492, 45.50002],
+              [12.424499, 45.499886],
+              [12.422782, 45.498932],
+              [12.422165, 45.498993],
+              [12.421991, 45.499084],
+              [12.4216, 45.499055],
+              [12.420164, 45.499205],
+              [12.418302, 45.49916],
+              [12.417646, 45.49924],
+              [12.417033, 45.499561],
+              [12.416856, 45.499876],
+              [12.416884, 45.500194],
+              [12.417183, 45.500584],
+              [12.417388, 45.500627],
+              [12.418033, 45.500513],
+              [12.418153, 45.500308]
+            ]
+          ],
+          [
+            [
+              [12.409542, 45.498386],
+              [12.408489, 45.499298],
+              [12.40851, 45.499572],
+              [12.408865, 45.499968],
+              [12.409957, 45.500568],
+              [12.410844, 45.501263],
+              [12.411457, 45.501885],
+              [12.411924, 45.502585],
+              [12.412292, 45.50352],
+              [12.4121, 45.504572],
+              [12.411744, 45.505223],
+              [12.411993, 45.505318],
+              [12.412306, 45.50532],
+              [12.41251, 45.505275],
+              [12.413199, 45.504803],
+              [12.413497, 45.504492],
+              [12.413602, 45.503589],
+              [12.413534, 45.50285],
+              [12.413242, 45.502197],
+              [12.412979, 45.50185],
+              [12.412546, 45.501598],
+              [12.411797, 45.501397],
+              [12.410967, 45.500713],
+              [12.410969, 45.500532],
+              [12.410415, 45.500247],
+              [12.410209, 45.499939],
+              [12.410437, 45.499685],
+              [12.410642, 45.499665],
+              [12.410781, 45.499408],
+              [12.410964, 45.499429],
+              [12.411181, 45.499351],
+              [12.411503, 45.499409],
+              [12.41211, 45.499764],
+              [12.412311, 45.499663],
+              [12.412507, 45.499703],
+              [12.412818, 45.499516],
+              [12.412658, 45.499008],
+              [12.412881, 45.499058],
+              [12.413296, 45.498909],
+              [12.413937, 45.499101],
+              [12.414189, 45.499352],
+              [12.414605, 45.500071],
+              [12.415064, 45.501365],
+              [12.415268, 45.501511],
+              [12.415743, 45.501643],
+              [12.416544, 45.501814],
+              [12.416803, 45.501799],
+              [12.416991, 45.501722],
+              [12.417042, 45.501568],
+              [12.416551, 45.499982],
+              [12.416938, 45.499445],
+              [12.417474, 45.499071],
+              [12.418159, 45.498908],
+              [12.418392, 45.498982],
+              [12.418821, 45.498969],
+              [12.420655, 45.498863],
+              [12.42086, 45.498787],
+              [12.421046, 45.498832],
+              [12.421597, 45.498715],
+              [12.422503, 45.49845],
+              [12.423019, 45.498044],
+              [12.423796, 45.497695],
+              [12.424587, 45.497487],
+              [12.426738, 45.497384],
+              [12.426981, 45.497286],
+              [12.427, 45.497003],
+              [12.424583, 45.495218],
+              [12.4244, 45.494999],
+              [12.424031, 45.494941],
+              [12.423548, 45.494705],
+              [12.423542, 45.494484],
+              [12.422799, 45.494215],
+              [12.421669, 45.494074],
+              [12.420948, 45.494351],
+              [12.420392, 45.494375],
+              [12.420076, 45.494617],
+              [12.421139, 45.495093],
+              [12.421068, 45.495439],
+              [12.421511, 45.495979],
+              [12.421646, 45.495969],
+              [12.421688, 45.495836],
+              [12.422165, 45.495958],
+              [12.422407, 45.495814],
+              [12.422666, 45.496264],
+              [12.422591, 45.496913],
+              [12.421405, 45.497364],
+              [12.421105, 45.497411],
+              [12.42064, 45.497211],
+              [12.420159, 45.497117],
+              [12.41904, 45.496604],
+              [12.418395, 45.496491],
+              [12.417628, 45.496113],
+              [12.417244, 45.495745],
+              [12.417398, 45.495508],
+              [12.417362, 45.495422],
+              [12.417826, 45.49513],
+              [12.418076, 45.494711],
+              [12.418365, 45.494616],
+              [12.41834, 45.494162],
+              [12.418885, 45.493408],
+              [12.418212, 45.492621],
+              [12.418084, 45.49231],
+              [12.418295, 45.491119],
+              [12.418591, 45.490672],
+              [12.418517, 45.489805],
+              [12.418094, 45.489241],
+              [12.417575, 45.488967],
+              [12.4172, 45.48895],
+              [12.416341, 45.489305],
+              [12.415061, 45.490479],
+              [12.414707, 45.491655],
+              [12.414655, 45.492522],
+              [12.414511, 45.492511],
+              [12.414422, 45.492603],
+              [12.414454, 45.492763],
+              [12.414652, 45.492895],
+              [12.414388, 45.492817],
+              [12.414213, 45.492989],
+              [12.413745, 45.493148],
+              [12.413379, 45.493804],
+              [12.409827, 45.497804],
+              [12.409542, 45.498386]
+            ],
+            [
+              [12.422305, 45.495734],
+              [12.422211, 45.495692],
+              [12.422233, 45.495678],
+              [12.422305, 45.495734]
+            ]
+          ],
+          [
+            [
+              [12.413119, 45.485877],
+              [12.412961, 45.485954],
+              [12.413129, 45.486743],
+              [12.413351, 45.486932],
+              [12.413616, 45.486874],
+              [12.414074, 45.487395],
+              [12.414033, 45.487541],
+              [12.414407, 45.487707],
+              [12.416572, 45.487396],
+              [12.417314, 45.487458],
+              [12.418502, 45.48741],
+              [12.419496, 45.487173],
+              [12.419714, 45.486954],
+              [12.420184, 45.4868],
+              [12.420686, 45.486519],
+              [12.421472, 45.485647],
+              [12.42153, 45.484838],
+              [12.42131, 45.484419],
+              [12.420982, 45.484106],
+              [12.419876, 45.483818],
+              [12.419894, 45.483695],
+              [12.419314, 45.483323],
+              [12.418574, 45.483091],
+              [12.418141, 45.483243],
+              [12.417669, 45.482969],
+              [12.417299, 45.483229],
+              [12.417061, 45.483267],
+              [12.416808, 45.483481],
+              [12.416431, 45.483455],
+              [12.416125, 45.483715],
+              [12.415861, 45.483801],
+              [12.415624, 45.484043],
+              [12.415447, 45.484076],
+              [12.414689, 45.484594],
+              [12.414662, 45.48485],
+              [12.413428, 45.485372],
+              [12.413119, 45.485877]
+            ]
+          ],
+          [
+            [
+              [12.414817, 45.473193],
+              [12.415129, 45.473646],
+              [12.41533, 45.473765],
+              [12.416214, 45.473677],
+              [12.416935, 45.47406],
+              [12.417425, 45.47419],
+              [12.418072, 45.474169],
+              [12.418576, 45.473975],
+              [12.418632, 45.473218],
+              [12.418188, 45.473081],
+              [12.418058, 45.472686],
+              [12.416471, 45.472174],
+              [12.415805, 45.472294],
+              [12.415224, 45.472269],
+              [12.414817, 45.473193]
+            ]
+          ],
+          [
+            [
+              [12.40272, 45.485779],
+              [12.402974, 45.486003],
+              [12.403562, 45.486303],
+              [12.405259, 45.48687],
+              [12.405713, 45.486514],
+              [12.406047, 45.485964],
+              [12.40565, 45.486682],
+              [12.405814, 45.486913],
+              [12.4068, 45.487266],
+              [12.408769, 45.487766],
+              [12.410774, 45.488796],
+              [12.41097, 45.48882],
+              [12.412135, 45.489329],
+              [12.412774, 45.489365],
+              [12.414184, 45.488139],
+              [12.413891, 45.487875],
+              [12.406664, 45.483769],
+              [12.405189, 45.483199],
+              [12.405078, 45.483223],
+              [12.404636, 45.483711],
+              [12.404796, 45.483851],
+              [12.404657, 45.483842],
+              [12.404578, 45.483945],
+              [12.403083, 45.484008],
+              [12.402757, 45.484947],
+              [12.402853, 45.485065],
+              [12.40272, 45.485779]
+            ],
+            [
+              [12.406088, 45.48586],
+              [12.406127, 45.485733],
+              [12.40611, 45.485807],
+              [12.406088, 45.48586]
+            ],
+            [
+              [12.406146, 45.485648],
+              [12.406032, 45.48457],
+              [12.405678, 45.484264],
+              [12.406126, 45.484448],
+              [12.406146, 45.485648]
+            ],
+            [
+              [12.405584, 45.484205],
+              [12.405265, 45.484073],
+              [12.405263, 45.484055],
+              [12.405463, 45.48413],
+              [12.405584, 45.484205]
+            ]
+          ],
+          [
+            [
+              [12.398425, 45.490101],
+              [12.399666, 45.49043],
+              [12.401343, 45.490662],
+              [12.401507, 45.490766],
+              [12.401728, 45.490707],
+              [12.404157, 45.491419],
+              [12.404201, 45.491707],
+              [12.408182, 45.493337],
+              [12.410318, 45.494089],
+              [12.411153, 45.494457],
+              [12.411453, 45.49422],
+              [12.41175, 45.493664],
+              [12.411826, 45.493033],
+              [12.411767, 45.491571],
+              [12.411997, 45.491514],
+              [12.41229, 45.491258],
+              [12.412734, 45.490607],
+              [12.412589, 45.490231],
+              [12.41089, 45.489404],
+              [12.409238, 45.48844],
+              [12.408201, 45.488012],
+              [12.406898, 45.487631],
+              [12.406103, 45.487448],
+              [12.405449, 45.487399],
+              [12.404485, 45.487646],
+              [12.401513, 45.489198],
+              [12.40117, 45.489257],
+              [12.400811, 45.489498],
+              [12.3994, 45.48946],
+              [12.398624, 45.489294],
+              [12.397473, 45.489212],
+              [12.396786, 45.489365],
+              [12.39659, 45.48955],
+              [12.3966, 45.489692],
+              [12.396798, 45.489837],
+              [12.397396, 45.490075],
+              [12.398425, 45.490101]
+            ]
+          ]
+        ]
+      },
+      "remove": [
+        "island-ctrn-03f75705-0603-43c9-a9f6-003965645a92",
+        "island-ctrn-061e969c-5b21-406d-bf03-363b9311d478",
+        "island-ctrn-086a423f-cd60-4e6f-ad5a-a71dc38a8f1a",
+        "island-ctrn-0c9a1a91-930a-4e61-b982-c6c9b9cfe357",
+        "island-ctrn-10dc162b-9599-4e6e-b8e1-d77223899634",
+        "island-ctrn-11fa3209-e2fa-4857-ae59-fe763322ad97",
+        "island-ctrn-1e7434c5-1a88-48cf-832d-e14b0701814e",
+        "island-ctrn-20f4bf4d-bba6-4b60-821c-8ccefd83f96b",
+        "island-ctrn-228cf0fd-a6fa-43c1-ba62-15c9492c1973",
+        "island-ctrn-31fae2b4-192f-4a27-9b42-3d8b7d173063",
+        "island-ctrn-38bbe297-2a7e-44cb-b302-ac3bf9596f46",
+        "island-ctrn-3afc65b3-8a9c-48a8-9ed1-c4d259208043",
+        "island-ctrn-3f575c16-c5b2-4bbb-8de8-a8e8717a3bac",
+        "island-ctrn-3f917b91-ecd9-4956-8973-ccbc667b01eb",
+        "island-ctrn-40af7bde-396a-4927-b820-33ad0f30c4bd",
+        "island-ctrn-447012c7-ad05-4e7c-aaba-16cd4ec64ada",
+        "island-ctrn-44a1eea2-d826-41c6-870f-795f80105871",
+        "island-ctrn-47fd6447-5d1f-4a15-9033-4ce57f210c37",
+        "island-ctrn-49a749c0-eeba-4d49-a3a5-9570f3356344",
+        "island-ctrn-4aded251-9df5-4f7c-9df1-e8cbb29ccdf7",
+        "island-ctrn-4fd97115-9895-47db-ab72-9ade3f720aa2",
+        "island-ctrn-50147fae-d1a8-4840-81ff-37ae438b447b",
+        "island-ctrn-54d994fc-3c21-4378-95b9-64ec4cf2ca66",
+        "island-ctrn-5a643b55-aab6-4131-ac66-e2d8a9ab9866",
+        "island-ctrn-5ad781e1-073f-44be-8834-d96904d5273a",
+        "island-ctrn-8022a886-1839-44e9-bb18-92ab327fc58d",
+        "island-ctrn-831d03aa-f3f6-4ce2-a059-863e9f11c694",
+        "island-ctrn-85b51ed2-f062-4ada-9a9d-81b354965ca3",
+        "island-ctrn-85e4886d-c845-4534-813b-a0b61c7f0352",
+        "island-ctrn-870284f4-1e41-4618-89a2-05a72ec59f9c",
+        "island-ctrn-88d31e5f-0fee-4314-b856-52fbcc1e0bca",
+        "island-ctrn-88ee35b2-6b72-4e37-9669-d05e602ebb41",
+        "island-ctrn-8a4b5dbf-60ce-4566-b481-5f3b07910a68",
+        "island-ctrn-8ba37516-fb96-4652-ad6a-c30ed989cdb1",
+        "island-ctrn-8ba6edc6-7667-4e66-af17-14e69765763d",
+        "island-ctrn-92aa3330-5eb1-4da1-ae89-f89f1f44494e",
+        "island-ctrn-972ff704-41f6-44d7-9286-1e778193a763",
+        "island-ctrn-9a4ebc42-9607-457a-836a-64c89a251f7f",
+        "island-ctrn-9bd75dbb-1edb-4046-b94d-9d8fabdf23a9",
+        "island-ctrn-a0d7df11-d3a4-44d2-91eb-e487bb85d4e3",
+        "island-ctrn-a1437ae0-8173-4e0e-9b1e-fb6ebdcd0465",
+        "island-ctrn-a769e016-e837-4bdd-96a8-a74e6754d953",
+        "island-ctrn-acecbd0e-aa50-4575-8a70-75e1eeb8a28d",
+        "island-ctrn-b2bbe622-dc67-4735-8816-25f6f3f3169d",
+        "island-ctrn-b5f8bda9-c297-4fae-afff-bb0d590220b6",
+        "island-ctrn-c12b7ecd-f35a-4eb4-8d45-8fca0a218c87",
+        "island-ctrn-c24bee21-9a96-4195-a0d5-f899634ad242",
+        "island-ctrn-cfbcf0c6-9e32-4bb9-96d2-cbe957c2d651",
+        "island-ctrn-d2d063ec-88be-4674-9f00-ddc95e11277c",
+        "island-ctrn-d52213ed-eab0-4b9e-88e2-9f2b96d397f4",
+        "island-ctrn-d7fadac9-b991-4b4c-9bf1-4bdcf3f22519",
+        "island-ctrn-e2516cad-2d38-4ddc-b869-b809407047c3",
+        "island-ctrn-e3f7bea2-9489-4687-8e18-e1d080ec7f6f",
+        "island-ctrn-e547a86e-cd13-4c8b-8e27-1281b728a01e",
+        "island-ctrn-e81019ee-0e3d-4e06-b029-e83198e0156e",
+        "island-ctrn-ef309640-9507-4722-b7e7-b3b36f02e044",
+        "island-ctrn-f4ceffbf-eff4-424d-b6df-70d892fe67a0",
+        "island-ctrn-fbddc935-ae36-4b54-8f93-bca9e2b53740",
+        "island-ctrn-ff5e96e1-4ab4-4f76-96ad-dd4b29323afa",
+        "island-osm-way-1450680269",
+        "island-osm-way-1526874898",
+        "island-osm-way-176652261",
+        "island-osm-way-176655034",
+        "island-osm-way-176655037",
+        "island-osm-way-176655051",
+        "island-osm-way-176655055",
+        "island-osm-way-176655068",
+        "island-osm-way-176655096",
+        "island-osm-way-176655098",
+        "island-osm-way-176655105",
+        "island-osm-way-176655121",
+        "island-osm-way-176655140",
+        "island-osm-way-176655214",
+        "island-osm-way-176655236",
+        "island-osm-way-176657521",
+        "island-osm-way-176657556",
+        "island-osm-way-176657592"
+      ],
+      "height": {
+        "rule": "today"
+      },
+      "landmarks": {
+        "san-martino-bell-tower": "leaning-cross",
+        "san-martino-burano": "rebuilt",
+        "santa-caterina-bell-tower": "dome",
+        "santa-fosca": "present",
+        "torcello-bell-tower": "present",
+        "torcello-cathedral": "present"
+      },
+      "grades": {
+        "position": "C",
+        "footprint": "C",
+        "height": "D",
+        "roof": "C",
+        "appearance": "D",
+        "date": "C"
+      },
+      "sources": [
+        {
+          "id": "mase-orthophoto-1994-1998",
+          "title": "MASE national orthophoto, black and white, 1994–1998 (WMS, layer OI.ORTOIMMAGINI.1994.32)",
+          "url": "https://wms.pcn.minambiente.it/ogc?map=/ms_ogc/WMS_v1.3/raster/ortofoto_bn_94.map&service=WMS&request=GetCapabilities&version=1.3.0"
+        },
+        {
+          "id": "veneto-edifici",
+          "title": "Regione del Veneto, Edifici del Veneto",
+          "url": "https://idt2.regione.veneto.it/geoportal/catalog/search/resource/details.page?uuid=r_veneto:edifici_veneto"
+        },
+        {
+          "id": "osm-copyright",
+          "title": "OpenStreetMap contributors, ODbL 1.0",
+          "url": "https://www.openstreetmap.org/copyright"
+        },
+        {
+          "id": "census-de-carlo-mazzorbo",
+          "title": "Ministero della cultura, Censimento delle architetture contemporanee, Complesso residenziale a Mazzorbo",
+          "url": "https://censimentoarchitetturecontemporanee.cultura.gov.it/scheda-opera?id=1259"
+        },
+        {
+          "id": "wikipedia-de-carlo-mazzorbo",
+          "title": "Wikipedia, Complesso residenziale Giancarlo De Carlo a Mazzorbo",
+          "url": "https://it.wikipedia.org/wiki/Complesso_residenziale_Giancarlo_De_Carlo_a_Mazzorbo"
+        }
+      ],
+      "note": {
+        "en": "Each Today outline on Burano, Mazzorbo, Mazzorbetto, Torcello, San Pieretto and San Francesco del Deserto was compared with the national black-and-white orthophoto of 1994–1998 (WMS requests at about 0.5 m per pixel over each island, December 2026). The series’ flight-date layer fails, so the image cannot be placed on either side of 17 September 1997: it corroborates presence within that window (C). Outlines stand where the image shows a building. One outline of 1,582 m² on Mazzorbo stands on a cleared site in the image and is removed. 76 isolated outlines under 40 m² away from Burano, which the image cannot resolve, are held pending evidence. De Carlo’s housing on Mazzorbo, built 1986–1995, stands. Crevan, Madonna del Monte, Sant’Ariano and La Cura were not checked and are held. Buildings on the image that the Today outlines lack, such as one range at San Francesco del Deserto, are not traced. Heights carry back from Today, where no LiDAR covers these islands and most follow the storey rule (D).",
+        "it": "Ogni sagoma odierna di Burano, Mazzorbo, Mazzorbetto, Torcello, San Pieretto e San Francesco del Deserto è stata confrontata con l’ortofoto nazionale in bianco e nero del 1994–1998 (richieste WMS a circa 0,5 m per pixel su ogni isola, dicembre 2026). Lo strato delle date di volo non risponde, perciò l’immagine non si colloca da una parte o dall’altra del 17 settembre 1997: conferma la presenza entro quella finestra (C). Le sagome stanno dove l’immagine mostra un edificio. Una sagoma di 1.582 m² a Mazzorbo sta su un’area sgombra nell’immagine ed è tolta. 76 sagome isolate sotto i 40 m² lontano da Burano, che l’immagine non risolve, sono sospese in attesa di prove. Il complesso di De Carlo a Mazzorbo, costruito nel 1986–1995, è presente. Crevan, Madonna del Monte, Sant’Ariano e La Cura non sono state verificate e sono sospese. Gli edifici dell’immagine che le sagome odierne non hanno, come un corpo a San Francesco del Deserto, non sono ricalcati. Le altezze sono quelle odierne: nessun LiDAR copre queste isole e la maggior parte segue la regola dei piani (D)."
+      }
+    }
+  }
 }

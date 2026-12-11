@@ -21,7 +21,7 @@ globalThis.location ??= /** @type {any} */ (new URL('http://bake.invalid/'))
 const root = fileURLToPath(new URL('../public/', import.meta.url))
 const editions = ['1500', 'c1729', '1846', 'c1863', 'c1886', '1913', '1997', 'today']
 // The style layers that turn modern water into dated land or land into dated water.
-const groundLayers = new Set(['city-historic-ground', 'city-raised-ground', 'city-raised-ground-1846',
+const groundLayers = new Set(['city-historic-ground', 'city-island-ground', 'city-raised-ground', 'city-raised-ground-1846',
   'city-filled-streets', 'city-giudecca-1846-ground', 'city-giudecca-c1863-ground',
   'city-giudecca-land', 'city-giudecca-water', 'city-giudecca-square', 'city-giudecca-building'])
 // Timber landing decks and canopies stand over the bank, so the shore runs beneath

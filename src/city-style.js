@@ -1,9 +1,9 @@
 import { omittedWaterIds } from './giudecca-water.js'
 import { dogesPalacePaint } from './doges-palace.js'
 import { addCityPaving } from './city-paving.js'
-import { addCityGardens } from './city-gardens.js'
+import { addCityGardens, cityGardenLayerId } from './city-gardens.js'
 import { addCityCemetery } from './city-cemetery.js'
-import { bridgeDeckZoom, cityGroundPattern } from './city-ground.js'
+import { bridgeDeckZoom, cityGroundFill, cityGroundNearZoom, cityGroundPattern } from './city-ground.js'
 import { bridge1500Filter, bridge1500Stone } from './bridges-1500.js'
 import { appearanceFor, ordinaryWallColour, periodMaterials } from './period-materials.js'
 import { domesticWallPaint } from './domestic-facades.js'
@@ -12,7 +12,8 @@ import { cadastreLayer, cadastreSource } from './cadastre-1808.js'
 import { modernStyle } from './modern.js'
 import { applyReviewStyle, gradeColors } from './review-style.js'
 import { releasePath } from './release-path.js'
-import { cityModelBounds, contextFadeSource, contextLand, contextWater, lagoonContextSource } from './lagoon-coverage.js'
+import { cityBounds, cityModelBounds, contextFadeSource, contextLand, contextWater, lagoonContextSource } from './lagoon-coverage.js'
+import cityGroundIslands from './city-ground-islands.json' with { type: 'json' }
 import { railwayOpeningIds } from './railway-1846-evidence.js'
 import { dorsoduro1846Plan } from './dorsoduro-1846-ordinary.js'
 import { santaLucia1913Locator, santaLucia1913LocatorLayer, santaLuciaFrontageEvidence } from './santa-lucia-frontage-evidence.js'
@@ -47,6 +48,18 @@ function mix(from, to, share) {
 }
 
 /**
+ * The city rectangle, which the edition's paving covers. The island areas around it draw their own ground.
+ * @returns {import('maplibre-gl').GeoJSONSourceSpecification}
+ */
+function cityGroundSource() {
+  const [west, south, east, north] = cityBounds
+  return {
+    type: 'geojson',
+    data: { type: 'Polygon', coordinates: [[[west, south], [east, south], [east, north], [west, north], [west, south]]] },
+  }
+}
+
+/**
  * A length of `value` metres on the ground at every zoom, never under `minimum` pixels.
  * @returns {import('maplibre-gl').ExpressionSpecification}
  */
@@ -73,6 +86,24 @@ export function cityStyle(era, { cadastre = false, grade = '', tracings = false 
   const detailed1846 = id === '1846' && !cadastre && !tracings
   const plain = !cadastre && !grade && !tracings
   const { water, land, paving } = palettes[plain ? 'plain' : 'inspection']
+  // In the normal render, open ground carries the edition's paving and new reclamations bare earth.
+  const groundSquare = '#d1c7b7'
+  /** @type {Record<string, 'paving' | 'earth'>} */
+  const ground = { [land]: 'paving', [paving]: 'paving', [groundSquare]: 'paving', [reclamation]: 'earth' }
+  const groundFill = (/** @type {unknown} */ colour) => plain ? { 'fill-pattern': cityGroundFill(id, colour, ground) } : {}
+  /** @type {import('maplibre-gl').ExpressionSpecification} */
+  const raisedColour = ['match', ['get', 'kind'],
+    'garden', garden,
+    'reclaimed', reclamation,
+    'rail', road,
+    'road', road,
+    'canopy-projection', '#dbcaae',
+    'deck', '#af8b63',
+    // An island area's dated paved ground (research/data/islands/<area>.json), in the edition's paving.
+    'paved', paving,
+    land]
+  /** @type {import('maplibre-gl').ExpressionSpecification} */
+  const giudeccaC1863Colour = ['match', ['get', 'kind'], 'giudecca-c1863-group', '#9f8e7f', 'giudecca-c1863-water', water, land]
   const baseWater = giudecca ? 'giudecca-water' : 'venice'
   const appearance = appearanceFor(id)
   // The helpers accept an expression wherever they place the period fallback.
@@ -88,6 +119,8 @@ export function cityStyle(era, { cadastre = false, grade = '', tracings = false 
   if (id === '1913' && !tracings) walls.push(['!', ['has', 'landmark_anchor']])
   /** @type {import('maplibre-gl').FilterSpecification} */
   const surfaces = ['all', dated, ['==', ['geometry-type'], 'Polygon']]
+  /** @type {import('maplibre-gl').ExpressionSpecification} */
+  const islandBare = ['all', ['has', 'area'], ['in', ['get', 'kind'], ['literal', ['land', 'reclaimed']]]]
   // Shore lines come from each edition's water and dated ground, with the seams
   // between adjacent water polygons removed (scripts/shore-tiles.mjs). Water lies
   // to their right.
@@ -185,6 +218,10 @@ export function cityStyle(era, { cadastre = false, grade = '', tracings = false 
           bounds: cityModelBounds,
         },
       } : {}),
+      ...(plain ? {
+        'city-ground': cityGroundSource(),
+        'city-ground-islands': { type: 'geojson', data: /** @type {GeoJSON.FeatureCollection} */ (cityGroundIslands) },
+      } : {}),
       revisions: { type: 'geojson', data: location.origin + releasePath('/city/revisions.geojson') },
       ...(detailed1846 ? { 'dorsoduro-1846-plan': { type: 'geojson', data: dorsoduro1846Plan } } : {}),
       ...(detailed1846 ? { 'railway-1846': { type: 'geojson', data: location.origin + releasePath('/city/railway-1846.geojson') } } : {}),
@@ -209,25 +246,31 @@ export function cityStyle(era, { cadastre = false, grade = '', tracings = false 
         type: 'background',
         paint: { 'background-color': land },
       },
-      ...(plain ? /** @type {import('maplibre-gl').LayerSpecification[]} */ ([{
-        id: 'city-paving',
+      // The edition's paving over all its open ground: brick in Istrian stone frames, later trachyte
+      // slabs. The water and dated ground draw over it. In the 3D scene, period-ground.js lays the
+      // same materials at their true size over this. A fill over the city model rather than a
+      // background, so MapLibre asks for the pattern image when it first draws it. Separate zoom
+      // ranges, so each tile packs one version of the pattern.
+      ...(plain ? [true, false].map(far => /** @type {import('maplibre-gl').FillLayerSpecification} */ ({
+        id: 'city-ground' + (far ? '-far' : ''),
         type: 'fill',
-        source: 'venice',
-        'source-layer': 'transportation',
+        source: 'city-ground',
+        ...(far ? { maxzoom: cityGroundNearZoom } : { minzoom: cityGroundNearZoom }),
+        paint: { 'fill-pattern': cityGroundPattern(id, far), 'fill-antialias': false },
+      })) : []),
+      // La Certosa, the Vignole and San Secondo reach into the rectangle; their ground is left bare for the
+      // island builds (scripts/city-ground-islands.mjs).
+      ...(plain ? [/** @type {import('maplibre-gl').FillLayerSpecification} */ ({
+        id: 'city-ground-islands', type: 'fill', source: 'city-ground-islands',
+        paint: { 'fill-color': land, 'fill-antialias': false },
+      })] : []),
+      // Today's ground is modern, so the islands keep the paved campi and fondamente the map draws as pedestrian
+      // areas. Earlier editions pave an island only where its dated input gives paved ground.
+      ...(plain && id === 'today' ? [/** @type {import('maplibre-gl').FillLayerSpecification} */ ({
+        id: 'city-island-paving', type: 'fill', source: 'venice', 'source-layer': 'transportation',
         filter: ['all', ['==', ['geometry-type'], 'Polygon'], ['==', ['get', 'class'], 'path']],
-        paint: { 'fill-color': paving, 'fill-antialias': false },
-      },
-      // The edition's paving of the campi: brick in Istrian stone frames, later trachyte slabs.
-      // Separate zoom ranges, so each tile packs one version of the pattern.
-      ...[true, false].map(far => ({
-        id: 'city-paving-pattern' + (far ? '-far' : ''),
-        type: 'fill',
-        source: 'venice',
-        'source-layer': 'transportation',
-        ...(far ? { minzoom: 14, maxzoom: 16.5 } : { minzoom: 16.5 }),
-        filter: ['all', ['==', ['geometry-type'], 'Polygon'], ['==', ['get', 'class'], 'path']],
-        paint: { 'fill-pattern': cityGroundPattern(id, far), 'fill-antialias': false, 'fill-opacity': far ? 0.8 : 1 },
-      }))]) : []),
+        paint: { 'fill-color': paving, ...groundFill(paving), 'fill-antialias': false },
+      })] : []),
       {
         id: 'city-water',
         type: 'fill',
@@ -277,20 +320,25 @@ export function cityStyle(era, { cadastre = false, grade = '', tracings = false 
         filter: ['all', surfaces, ['==', ['get', 'kind'], 'water']],
         paint: { 'fill-color': water, 'fill-antialias': false },
       },
+      // An island area's dated land and reclamations stay bare in every edition: island ground was mostly gardens,
+      // fields, marsh or yards. Only its `paved` surfaces pave it (research/data/islands/<area>.json).
+      ...(plain ? [/** @type {import('maplibre-gl').FillLayerSpecification} */ ({
+        id: 'city-island-ground',
+        type: 'fill',
+        source: 'revisions',
+        filter: ['all', surfaces, islandBare],
+        paint: { 'fill-color': land, 'fill-antialias': false },
+      })] : []),
       {
         id: 'city-raised-ground',
         type: 'fill',
         source: 'revisions',
-        filter: ['all', surfaces, ['in', ['get', 'kind'], ['literal', ['land', 'reclaimed', 'garden', 'rail', 'road', 'canopy-projection', 'deck']]]],
+        filter: /** @type {import('maplibre-gl').FilterSpecification} */ (['all', surfaces,
+          ['in', ['get', 'kind'], ['literal', ['land', 'reclaimed', 'garden', 'rail', 'road', 'canopy-projection', 'deck', 'paved']]],
+          ...(plain ? [/** @type {import('maplibre-gl').ExpressionSpecification} */ (['!', islandBare])] : [])]),
         paint: {
-          'fill-color': ['match', ['get', 'kind'],
-            'garden', garden,
-            'reclaimed', reclamation,
-            'rail', road,
-            'road', road,
-            'canopy-projection', '#dbcaae',
-            'deck', '#af8b63',
-            land],
+          'fill-color': raisedColour,
+          ...groundFill(raisedColour),
           'fill-outline-color': ['match', ['get', 'kind'],
             'garden', '#92956e', 'reclaimed', '#aa956e', 'canopy-projection', '#ad9679', 'deck', '#826546', '#cfba93'],
         },
@@ -311,6 +359,8 @@ export function cityStyle(era, { cadastre = false, grade = '', tracings = false 
         type: 'line',
         source: 'revisions',
         filter: ['all', dated, ['==', ['get', 'kind'], 'street']],
+        // The filled canals lie on the map's present land, which the normal render already paves.
+        ...(plain ? { layout: { visibility: 'none' } } : {}),
         paint: {
           'line-color': paving,
           'line-width': ['interpolate', ['linear'], ['zoom'], 13, 1, 18, 7],
@@ -322,7 +372,7 @@ export function cityStyle(era, { cadastre = false, grade = '', tracings = false 
           type: 'fill',
           source: 'revisions',
           filter: ['all', surfaces, ['==', ['get', 'kind'], 'street-fill']],
-          paint: { 'fill-color': paving },
+          paint: { 'fill-color': paving, ...groundFill(paving) },
         },
       ]) : []),
       ...(id === '1846' && !cadastre && !tracings ? /** @type {import('maplibre-gl').LayerSpecification[]} */ ([{
@@ -345,9 +395,8 @@ export function cityStyle(era, { cadastre = false, grade = '', tracings = false 
           ['giudecca-c1863-shore', 'giudecca-c1863-group', 'giudecca-c1863-water']]]],
         layout: { 'fill-sort-key': ['match', ['get', 'kind'], 'giudecca-c1863-group', 1, 0] },
         paint: {
-          'fill-color': ['match', ['get', 'kind'],
-            'giudecca-c1863-group', '#9f8e7f',
-            'giudecca-c1863-water', water, land],
+          'fill-color': giudeccaC1863Colour,
+          ...groundFill(giudeccaC1863Colour),
           'fill-antialias': false,
         },
       }]) : []),
@@ -481,6 +530,15 @@ export function cityStyle(era, { cadastre = false, grade = '', tracings = false 
   if (!cadastre && !tracings) addCityPaving(style, id, grade)
   if (!cadastre && !tracings) addCityGardens(style, id, grade, garden)
   if (!cadastre && !tracings) addCityCemetery(style, id, grade, cemetery)
+  if (plain) {
+    // The translucent gardens and plans lie over bare ground, as before the paving, not over the paving.
+    for (const translucent of ['city-present-gardens', cityGardenLayerId, 'city-giudecca-1846-ground']) {
+      const index = style.layers.findIndex(layer => layer.id === translucent)
+      const layer = style.layers[index]
+      if (layer?.type !== 'fill') continue
+      style.layers.splice(index, 0, { ...layer, id: translucent + '-underfill', paint: { 'fill-color': land, 'fill-antialias': false } })
+    }
+  }
   if (id === '1500' && !cadastre && !tracings) {
     style.layers.push({
       id: 'city-redentore-locator',
@@ -548,7 +606,7 @@ export function cityStyle(era, { cadastre = false, grade = '', tracings = false 
     /** @type {import('maplibre-gl').FilterSpecification} */
     const extruded = ['all', dated, ['==', ['get', 'kind'], 'giudecca-building'], ['has', 'height']]
     for (const [offset, [kind, colour]] of [
-      ['land', land], ['water', water], ['square', '#d1c7b7'], ['building', '#9f8e7f'],
+      ['land', land], ['water', water], ['square', groundSquare], ['building', '#9f8e7f'],
     ].entries()) {
       style.layers.splice(insertAt + offset, 0, {
         id: 'city-giudecca-' + kind,
@@ -559,6 +617,7 @@ export function cityStyle(era, { cadastre = false, grade = '', tracings = false 
           ['==', ['get', 'kind'], 'giudecca-' + kind], ...(kind === 'building' ? [['!', ['has', 'height']]] : [])])),
         paint: {
           'fill-color': graded(colour),
+          ...(kind === 'land' || kind === 'square' ? groundFill(colour) : {}),
           'fill-antialias': kind === 'square' || kind === 'building',
         },
       })
@@ -593,12 +652,23 @@ export function cityStyle(era, { cadastre = false, grade = '', tracings = false 
     // Ripples and swell over each water fill, drawn by the early editions' texture
     // sprite. As there, each zoom range packs one version of the texture per tile.
     style.sprite = earlyTextureSprite
-    // A faint mottle and grain of worn stone and brick dust over the open ground.
-    style.layers.splice(style.layers.findIndex(layer => layer.id === 'city-paving') + 1, 0, {
+    // The faint grain of worn stone and brick dust on the bare ground the paving leaves to the island builds.
+    style.layers.splice(style.layers.findIndex(layer => layer.id === 'city-paper') + 1, 0, {
       id: 'city-ground-texture',
       type: 'background',
       paint: { 'background-pattern': texture('settled-far'), 'background-opacity': 0.9 },
     })
+    style.layers.splice(style.layers.findIndex(layer => layer.id === 'city-ground-islands') + 1, 0, {
+      id: 'city-ground-islands-texture', type: 'fill', source: 'city-ground-islands',
+      paint: { 'fill-pattern': texture('settled-far'), 'fill-opacity': 0.9, 'fill-antialias': false },
+    })
+    const islandGround = style.layers.find(layer => layer.id === 'city-island-ground')
+    if (islandGround?.type === 'fill') {
+      style.layers.splice(style.layers.indexOf(islandGround) + 1, 0, {
+        ...islandGround, id: 'city-island-ground-texture',
+        paint: { 'fill-pattern': texture('settled-far'), 'fill-opacity': 0.9, 'fill-antialias': false },
+      })
+    }
     /** @type {[string, import('maplibre-gl').FilterSpecification | undefined][]} */
     const waters = [['city-water', undefined], ['city-historic-ground', undefined], ['city-giudecca-water', undefined],
       ['city-giudecca-c1863-ground', ['all', surfaces, ['==', ['get', 'kind'], 'giudecca-c1863-water']]]]
@@ -630,8 +700,11 @@ export function cityStyle(era, { cadastre = false, grade = '', tracings = false 
     // Timber decks, canopies and the present or 1500 bridges stand over it, and the
     // lagoon context still masks everything outside the city model.
     const raised = style.layers.find(layer => layer.id === 'city-raised-ground')
+    // The decks and canopies are solid, so they keep the plain fill without the ground's pattern.
+    const overhangPaint = Object.fromEntries(Object.entries(raised?.type === 'fill' ? raised.paint ?? {} : {})
+      .filter(([key]) => key !== 'fill-pattern'))
     const overhangs = raised?.type === 'fill' ? [{
-      ...raised, id: 'city-overhangs',
+      ...raised, id: 'city-overhangs', paint: overhangPaint,
       filter: /** @type {import('maplibre-gl').FilterSpecification} */ (['all', surfaces,
         ['in', ['get', 'kind'], ['literal', ['deck', 'canopy-projection']]]]),
     }] : []
@@ -644,6 +717,8 @@ export function cityStyle(era, { cadastre = false, grade = '', tracings = false 
       filter: ['all', ['==', ['geometry-type'], 'Polygon'], ['in', ['get', 'class'], ['literal', ['bridge', 'pier']]]],
       paint: {
         'fill-color': ['match', ['get', 'class'], 'pier', paving, bridgeStone],
+        // The stone moles and quays mapped as piers are paved like the ground they leave from.
+        ...groundFill(['match', ['get', 'class'], 'pier', paving, bridgeStone]),
         'fill-outline-color': '#9d9384',
         // Closer in, the period scene steps each bridge up over the water.
         'fill-opacity': ['step', ['zoom'], 1, bridgeDeckZoom, ['match', ['get', 'class'], 'bridge', 0, 1]],
