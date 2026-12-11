@@ -326,14 +326,14 @@ def derive(buildings, periods, context, evidence, building, feature, cutouts, su
         locator = treatment.get('locator')
         if not locator:
             continue
-        if 'point' in locator:
-            point = project(Point(*locator['point']))
-        else:
-            # The point of the event's outline nearest the named place, such as San Giorgio's front towards the basin.
-            outline = union_all([context.course(way) for ref in events[event_id]['geometryRef'] for way in ref.get('ways', [])])
-            edge = outline.exterior if outline.geom_type == 'Polygon' else outline
-            point = edge.interpolate(edge.project(project(Point(*locator['towards']))))
-        mark(locator['id'], event_id, 'site-locator', point, locator['note'], locator['grades'])
+        # A strip of the event's outline along its side towards the named place, such as San Giorgio's front towards the
+        # basin, as deep as the build gives.
+        outline = union_all([context.course(way) for ref in events[event_id]['geometryRef'] for way in ref.get('ways', [])])
+        ring = list((outline.exterior if outline.geom_type == 'Polygon' else outline).coords)
+        towards = project(Point(*locator['towards']))
+        side = min((LineString(pair) for pair in zip(ring, ring[1:])), key=towards.distance)
+        strip = outline.intersection(side.buffer(locator['depthMetres'], cap_style='flat'))
+        mark(locator['id'], event_id, 'site-locator', strip, locator['note'], locator['grades'])
 
     return dict(
         rule=build['rule'],

@@ -17,9 +17,16 @@ The edition id is `c1600`, at slot 0.5 between 1500 and c. 1729, with mask bit 8
 - **Works under way.** The Prigioni Nuove (1589–1614), San Pietro di Castello (1596–1619), San Lorenzo (1592–1602), San Nicola da Tolentino (1591–1602), San Luca (1550–1617) and the Teatro San Luca (1595–1622) draw nothing of either edition in c. 1600. A site locator marks each, with position and footprint C, height, roof and appearance N because no building is drawn, and the event’s date grade.
 - **Procuratie Nuove.** The c. 1729 range is cut back to ten arcades from its east end, at 3.43 m an arcade, the module of Longhena’s seven bays in di Lenardo et al. (2025). All six attributes are C. The rest of the south side is a site locator.
 - **Fondamente Nove.** The 100 m band behind today’s quay, lagoon in 1500, is bare reclaimed ground without buildings in c. 1600: the sacche were filled from 1588, and on 11 June 1599 the last sacca by the Crociferi still lacked 50 passi of embankment.
-- **San Giorgio Maggiore.** The church stands complete and a point locator marks the façade, which was under way or not begun.
+- **San Giorgio Maggiore.** The church stands complete and a site locator 6 m deep marks the façade along its front, which was under way or not begun.
 - **Surfaces.** Seven c. 1729 or 1500 surfaces are built back: the c. 1729 Arsenale water and Rio de Castelo, the c. 1729 San Cassiano theatre site, and the four 1500 theatre sites of the reverted halls. The bake records every decision under `c1600` in [`bake-overrides.json`](../../data/period-city/bake-overrides.json).
 - **Islands and bridges.** The five island areas have no c. 1600 input, so c. 1600 draws no island buildings or models, and the reader says so. Ordinary bridges are not drawn. Both are open questions in the research directory.
+
+### Comparisons
+
+The built edition was compared by eye with the Rijksmuseum impression of Scolari’s plan (RP-P-1952-235, the Commons file at 3,840 pixels) and with Arzenti’s view (the Commons file at 3,840 pixels), at the Rialto, Piazzetta, basin and Grand Canal mouth cameras. Neither was traced or measured.
+
+- **The Scolari impression shows a state after 1631.** It draws Santa Maria della Salute with its dome beside the label of the Trinità, San Giorgio Maggiore with its finished façade and dome beside the old pointed campanile, a continuous range labelled Procuratie Nuove on the south side of the Piazza, and a quay with built lots along the whole Fondamente Nove. Each of these is later than 1600, so at those sites c. 1600 follows the dated records instead: the Trinità, which stood until 1631, the façade under way, ten arcades and a bare reclaimed band. The impression agrees with c. 1600 on the stone Rialto, the Library, the Zecca, the Procuratie Vecchie and the Redentore, which all stood by 1600.
+- **Arzenti’s colours.** The view shows red-brown roofs, plaster in pink, ochre and cream, white Istrian stone on the Library, the Procuratie Vecchie, the Doge’s Palace and the stone Rialto with its arcaded shop rows, and a brick campanile under its spire. The c. 1600 palette, joined from 1500 and c. 1729, falls within that range. The view is 20–30 years later and schematic, so it supports C and grades no colour B.
 
 ## Source image
 

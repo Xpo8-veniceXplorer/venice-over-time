@@ -1019,7 +1019,7 @@
   "id": "teatro-san-cassiano-rebuilt-site-c1729",
   "event": "teatro-san-cassiano-rebuilt",
   "kind": "site-locator",
-  "first": 1,
+  "first": 0.5,
   "last": 1,
   "area": "santa-croce",
   "title": {
@@ -1062,7 +1062,7 @@
   "event": "teatro-san-giovanni-grisostomo-built",
   "kind": "site-locator",
   "first": 0,
-  "last": 0,
+  "last": 0.5,
   "area": "cannaregio",
   "title": {
    "en": "Teatro San Giovanni Grisostomo built",
@@ -1150,7 +1150,7 @@
   "event": "teatro-san-moise-built",
   "kind": "site-locator",
   "first": 0,
-  "last": 0,
+  "last": 0.5,
   "area": "san-marco",
   "title": {
    "en": "Teatro San Moisè built",
@@ -1192,7 +1192,7 @@
   "event": "teatro-san-samuele-built",
   "kind": "site-locator",
   "first": 0,
-  "last": 0,
+  "last": 0.5,
   "area": "san-marco",
   "title": {
    "en": "Teatro San Samuele built",
@@ -1234,7 +1234,7 @@
   "event": "teatro-sant-angelo-built",
   "kind": "site-locator",
   "first": 0,
-  "last": 0,
+  "last": 0.5,
   "area": "san-marco",
   "title": {
    "en": "Teatro Sant’Angelo built",
@@ -1342,6 +1342,357 @@
   "note": {
    "en": "This end of the Rio de la Crea was filled in 1834–35 and reopened between 1998 and 2012, so it is a street until then.",
    "it": "Questo tratto del Rio de la Crea fu interrato nel 1834–35 e riaperto tra il 1998 e il 2012: fino ad allora è una calle."
+  }
+ },
+ {
+  "id": "fondamente-nove-sacche-filled-site-c1600",
+  "event": "fondamente-nove-sacche-filled",
+  "kind": "reclaimed",
+  "first": 0.5,
+  "last": 0.5,
+  "area": "cannaregio",
+  "title": {
+   "en": "Sacche behind the Fondamente Nove filled and sold as lots",
+   "it": "Imbonimento e lottizzazione delle sacche dietro le Fondamente Nuove"
+  },
+  "earliest": 1588,
+  "latest": 1641,
+  "dateGrade": "B",
+  "sources": [
+   {
+    "title": "Ludovica Galeazzo, «Dalli Crosechieri fino alla Misericordia». La terza tranche delle Fondamente Nuove, Ateneo Veneto CCVI, 18/II (2019)",
+    "url": "https://ateneoveneto.org/wp-content/uploads/2023/06/Galeazzo.pdf"
+   },
+   {
+    "title": "Elena Svalduz, “Atorno questa nostra città”: dai marginamenti cinquecenteschi alle Fondamente Nuove, Insula Quaderni 17",
+    "url": "https://www.insula.it/images/pdf/resource/quadernipdf/Q17-04.pdf"
+   }
+  ],
+  "basis": "primary",
+  "primaryLinked": false,
+  "primaryRecord": {
+   "title": "Land sales of the Savi ed esecutori alle acque: ASVe, SEA, reg. 347, c. 23r (24 June 1593); reg. 323, cc. 22r–23v (30 August 1595) to cc. 135v–136v (8 July 1641)",
+   "note": {
+    "en": "Cited by Svalduz (note 54) and Galeazzo (2019), pp. 46–47. Not inspected.",
+    "it": "Citate da Svalduz (nota 54) e da Galeazzo (2019), pp. 46–47. Non consultate."
+   },
+   "inspected": false
+  },
+  "note": {
+   "en": "The sacche behind the Fondamente Nove were being filled from 1588 and sold from 1593, and the quay was built from 1588 to 1607. A record of 11 June 1599 still required 36 passi of embankment on the lagoon side and 14 along the rio at the last sacca by the Crociferi (Galeazzo, p. 44 n. 49). c. 1600 draws the 100 m band behind today’s quay as bare reclaimed ground without buildings, because no source places the houses built on the lots by 1600. The extent of the finished quay in 1600 is open. Height and roof do not apply to open ground.",
+   "it": "Le sacche dietro le Fondamente Nove furono interrate dal 1588 e vendute dal 1593, e la fondamenta fu costruita dal 1588 al 1607. Un atto dell’11 giugno 1599 richiedeva ancora 36 passi di arginatura verso la laguna e 14 lungo il rio nell’ultima sacca presso i Crociferi (Galeazzo, p. 44 n. 49). Il 1600 circa disegna la fascia di 100 m dietro la fondamenta attuale come terreno di bonifica nudo e senza edifici, perché nessuna fonte colloca le case costruite sui lotti entro il 1600. L’estensione della fondamenta finita nel 1600 resta aperta. Altezza e copertura non si applicano a un terreno aperto."
+  },
+  "grades": {
+   "position": "C",
+   "footprint": "C",
+   "height": "N",
+   "roof": "N",
+   "appearance": "C",
+   "date": "B"
+  }
+ },
+ {
+  "id": "prigioni-nuove-built-site-c1600",
+  "event": "prigioni-nuove-built",
+  "kind": "site-locator",
+  "first": 0.5,
+  "last": 0.5,
+  "area": "castello",
+  "title": {
+   "en": "Prigioni Nuove built on the Riva",
+   "it": "Costruzione delle Prigioni Nuove sulla riva"
+  },
+  "earliest": 1589,
+  "latest": 1614,
+  "dateGrade": "C",
+  "sources": [
+   {
+    "title": "Ministero della cultura, Palazzo delle prigioni",
+    "url": "https://cultura.gov.it/luogo/palazzo-delle-prigioni"
+   },
+   {
+    "title": "MUVE, Palazzo Ducale, Le Prigioni",
+    "url": "https://palazzoducale.visitmuve.it/percorsi-e-collezioni/le-prigioni/"
+   }
+  ],
+  "basis": "pending",
+  "note": {
+   "en": "The Prigioni Nuove were under construction in 1600: the works resumed under Antonio da Ponte in 1589 and Antonio and Tommaso Contin finished them in 1614. The site is marked on the 1808 parcel of the prisons and no building is drawn, because no plan or view of 1597–1600 shows how far the works had risen.",
+   "it": "Nel 1600 le Prigioni Nuove erano in costruzione: i lavori ripresero con Antonio da Ponte nel 1589 e Antonio e Tommaso Contin li conclusero nel 1614. Il sito è segnato sulla particella delle prigioni del 1808 e non si disegna alcun edificio, perché nessuna pianta o veduta del 1597–1600 mostra fin dove fossero giunti i lavori."
+  },
+  "grades": {
+   "position": "C",
+   "footprint": "C",
+   "height": "N",
+   "roof": "N",
+   "appearance": "N",
+   "date": "C"
+  }
+ },
+ {
+  "id": "procuratie-nuove-built-site-c1600",
+  "event": "procuratie-nuove-built",
+  "kind": "site-locator",
+  "first": 0.5,
+  "last": 0.5,
+  "area": "san-marco",
+  "title": {
+   "en": "Procuratie Nuove built",
+   "it": "Costruzione delle Procuratie Nuove"
+  },
+  "earliest": 1583,
+  "latest": 1660,
+  "dateGrade": "C",
+  "sources": [
+   {
+    "title": "Wikipedia (it), Procuratie Nuove",
+    "url": "https://it.wikipedia.org/wiki/Procuratie_Nuove"
+   },
+   {
+    "title": "Gianmario Guidarelli, Scamozzi, Vincenzo, Dizionario Biografico degli Italiani, vol. 91 (2018)",
+    "url": "https://www.treccani.it/enciclopedia/vincenzo-scamozzi_(Dizionario-Biografico)/"
+   }
+  ],
+  "basis": "pending",
+  "note": {
+   "en": "The south side of the Piazza west of the first ten arcades of the Procuratie Nuove: the old procurators’ houses were cleared in 1581–1591 and the new range was still rising, with twenty arcades by 1611. The site is marked and no building is drawn, because no plan or view of 1597–1600 shows the state of the works.",
+   "it": "Il lato sud della Piazza a ovest delle prime dieci arcate delle Procuratie Nuove: le vecchie case dei procuratori furono demolite nel 1581–1591 e il nuovo corpo era ancora in costruzione, con venti arcate entro il 1611. Il sito è segnato e non si disegna alcun edificio, perché nessuna pianta o veduta del 1597–1600 mostra lo stato dei lavori."
+  },
+  "grades": {
+   "position": "C",
+   "footprint": "C",
+   "height": "N",
+   "roof": "N",
+   "appearance": "N",
+   "date": "C"
+  }
+ },
+ {
+  "id": "san-lorenzo-rebuilt-site-c1600",
+  "event": "san-lorenzo-rebuilt",
+  "kind": "site-locator",
+  "first": 0.5,
+  "last": 0.5,
+  "area": "castello",
+  "title": {
+   "en": "San Lorenzo rebuilt",
+   "it": "Ricostruzione di San Lorenzo"
+  },
+  "earliest": 1592,
+  "latest": 1602,
+  "dateGrade": "C",
+  "sources": [
+   {
+    "title": "Wikipedia (it), Chiesa di San Lorenzo (Venezia)",
+    "url": "https://it.wikipedia.org/w/index.php?title=Chiesa_di_San_Lorenzo_(Venezia)&oldid=152614102"
+   }
+  ],
+  "basis": "pending",
+  "note": {
+   "en": "San Lorenzo was being rebuilt in 1600 (1592–1602). The site is marked on the present outline and no building is drawn, because no source shows the state of the works in 1600.",
+   "it": "Nel 1600 San Lorenzo era in ricostruzione (1592–1602). Il sito è segnato sulla sagoma attuale e non si disegna alcun edificio, perché nessuna fonte mostra lo stato dei lavori nel 1600."
+  },
+  "grades": {
+   "position": "C",
+   "footprint": "C",
+   "height": "N",
+   "roof": "N",
+   "appearance": "N",
+   "date": "C"
+  }
+ },
+ {
+  "id": "san-luca-rebuilt-site-c1600",
+  "event": "san-luca-rebuilt",
+  "kind": "site-locator",
+  "first": 0.5,
+  "last": 0.5,
+  "area": "san-marco",
+  "title": {
+   "en": "San Luca rebuilt",
+   "it": "Ricostruzione di San Luca"
+  },
+  "earliest": 1550,
+  "latest": 1617,
+  "dateGrade": "C",
+  "sources": [
+   {
+    "title": "Wikipedia (it), Chiesa di San Luca (Venezia)",
+    "url": "https://it.wikipedia.org/w/index.php?title=Chiesa_di_San_Luca_(Venezia)&oldid=144587608"
+   }
+  ],
+  "basis": "pending",
+  "note": {
+   "en": "San Luca was being rebuilt in 1600 (1550–1617). The site is marked on the present outline and no building is drawn, because no source shows the state of the works in 1600.",
+   "it": "Nel 1600 San Luca era in ricostruzione (1550–1617). Il sito è segnato sulla sagoma attuale e non si disegna alcun edificio, perché nessuna fonte mostra lo stato dei lavori nel 1600."
+  },
+  "grades": {
+   "position": "C",
+   "footprint": "C",
+   "height": "N",
+   "roof": "N",
+   "appearance": "N",
+   "date": "C"
+  }
+ },
+ {
+  "id": "san-nicola-da-tolentino-built-site-c1600",
+  "event": "san-nicola-da-tolentino-built",
+  "kind": "site-locator",
+  "first": 0.5,
+  "last": 0.5,
+  "area": "santa-croce",
+  "title": {
+   "en": "San Nicola da Tolentino built by Scamozzi",
+   "it": "Costruzione di San Nicola da Tolentino di Scamozzi"
+  },
+  "earliest": 1591,
+  "latest": 1602,
+  "dateGrade": "B",
+  "sources": [
+   {
+    "title": "Wikipedia (it), Chiesa di San Nicola da Tolentino (Venezia)",
+    "url": "https://it.wikipedia.org/wiki/Chiesa_di_San_Nicola_da_Tolentino_(Venezia)"
+   },
+   {
+    "title": "Flaminio Corner, Notizie storiche delle chiese e monasteri di Venezia, e di Torcello (Padova, 1758), p. 409",
+    "url": "https://archive.org/details/notiziestoriched00corn/page/n480/mode/1up"
+   }
+  ],
+  "basis": "independent",
+  "note": {
+   "en": "San Nicola da Tolentino was being built in 1600 (1591–1602). The site is marked on the present outline and no building is drawn, because no source shows the state of the works in 1600.",
+   "it": "Nel 1600 San Nicola da Tolentino era in costruzione (1591–1602). Il sito è segnato sulla sagoma attuale e non si disegna alcun edificio, perché nessuna fonte mostra lo stato dei lavori nel 1600."
+  },
+  "grades": {
+   "position": "C",
+   "footprint": "C",
+   "height": "N",
+   "roof": "N",
+   "appearance": "N",
+   "date": "B"
+  }
+ },
+ {
+  "id": "san-pietro-di-castello-rebuilt-site-c1600",
+  "event": "san-pietro-di-castello-rebuilt",
+  "kind": "site-locator",
+  "first": 0.5,
+  "last": 0.5,
+  "area": "castello",
+  "title": {
+   "en": "San Pietro di Castello rebuilt",
+   "it": "Ricostruzione di San Pietro di Castello"
+  },
+  "earliest": 1596,
+  "latest": 1619,
+  "dateGrade": "C",
+  "sources": [
+   {
+    "title": "Wikipedia (it), Basilica di San Pietro di Castello",
+    "url": "https://it.wikipedia.org/w/index.php?title=Basilica_di_San_Pietro_di_Castello&oldid=153397125"
+   }
+  ],
+  "basis": "pending",
+  "note": {
+   "en": "San Pietro di Castello was being rebuilt in 1600 (1596–1619). The site is marked on the present outline and no building is drawn, because no source shows the state of the works in 1600.",
+   "it": "Nel 1600 San Pietro di Castello era in ricostruzione (1596–1619). Il sito è segnato sulla sagoma attuale e non si disegna alcun edificio, perché nessuna fonte mostra lo stato dei lavori nel 1600."
+  },
+  "grades": {
+   "position": "C",
+   "footprint": "C",
+   "height": "N",
+   "roof": "N",
+   "appearance": "N",
+   "date": "C"
+  }
+ },
+ {
+  "id": "teatro-san-luca-built-site-c1600",
+  "event": "teatro-san-luca-built",
+  "kind": "site-locator",
+  "first": 0.5,
+  "last": 0.5,
+  "area": "san-marco",
+  "title": {
+   "en": "Teatro San Luca (Vendramin) built",
+   "it": "Costruzione del Teatro San Luca (Vendramin)"
+  },
+  "earliest": 1595,
+  "latest": 1622,
+  "dateGrade": "C",
+  "sources": [
+   {
+    "title": "Wikipedia (it), Teatro Goldoni (Venezia)",
+    "url": "https://it.wikipedia.org/wiki/Teatro_San_Luca"
+   },
+   {
+    "title": "Wikipedia (en), Teatro Goldoni (Venice)",
+    "url": "https://en.wikipedia.org/wiki/Teatro_Goldoni_(Venice)"
+   },
+   {
+    "title": "Venezia e le sue lagune, vol. 2, part 2 (Venezia, 1847), p. 398",
+    "url": "https://archive.org/details/veneziaelesuelag22corr/page/n421/mode/1up"
+   }
+  ],
+  "basis": "pending",
+  "note": {
+   "en": "The Teatro San Luca was being built in 1600 (1595–1622). The site is marked on the hall that the 1808 register names, and no building is drawn, because no source shows the state of the works in 1600.",
+   "it": "Nel 1600 il Teatro San Luca era in costruzione (1595–1622). Il sito è segnato sulla sala indicata dal catasto del 1808 e non si disegna alcun edificio, perché nessuna fonte mostra lo stato dei lavori nel 1600."
+  },
+  "grades": {
+   "position": "C",
+   "footprint": "C",
+   "height": "N",
+   "roof": "N",
+   "appearance": "N",
+   "date": "C"
+  }
+ },
+ {
+  "id": "san-giorgio-maggiore-facade-c1600",
+  "event": "san-giorgio-maggiore-church",
+  "kind": "site-locator",
+  "first": 0.5,
+  "last": 0.5,
+  "area": "san-marco",
+  "title": {
+   "en": "Palladio’s San Giorgio Maggiore built",
+   "it": "Costruzione di San Giorgio Maggiore di Palladio"
+  },
+  "earliest": 1565,
+  "latest": 1611,
+  "dateGrade": "C",
+  "sources": [
+   {
+    "title": "Palladio Museum, San Giorgio Maggiore",
+    "url": "https://mediateca.palladiomuseum.org/palladio/opera.php?id=34"
+   },
+   {
+    "title": "Francesco Sansovino, Venetia città nobilissima et singolare (Venezia, 1581), book V, cc. 81v–82r",
+    "url": "https://archive.org/details/bub_gb_sq5Jp3rZIJYC/page/n185/mode/1up"
+   },
+   {
+    "title": "Guido Beltramini, Palladio, Andrea, Dizionario Biografico degli Italiani, vol. 80 (2014)",
+    "url": "https://www.treccani.it/enciclopedia/andrea-palladio_(Dizionario-Biografico)/"
+   },
+   {
+    "title": "Flaminio Corner, Notizie storiche delle chiese e monasteri di Venezia, e di Torcello (Padova, 1758), p. 484",
+    "url": "https://archive.org/details/notiziestoriched00corn/page/n557/mode/1up"
+   }
+  ],
+  "basis": "pending",
+  "note": {
+   "en": "The façade of San Giorgio Maggiore was under way or not yet begun in 1600: Beltramini dates its construction to 1597–1610 and the event register also gives 1607–1611. The church behind it is drawn complete; the façade is marked as a strip 6 m deep along the front, where it stands today, because no record or view shows its state in 1600. The strip draws no building, so it has no height, roof or appearance.",
+   "it": "Nel 1600 la facciata di San Giorgio Maggiore era in corso o non ancora iniziata: Beltramini ne data la costruzione al 1597–1610 e il registro degli eventi indica anche il 1607–1611. La chiesa retrostante è disegnata completa; la facciata è segnata da una fascia profonda 6 m lungo il fronte, dove sorge oggi, perché nessun documento o veduta ne mostra lo stato nel 1600. La fascia non disegna alcun edificio, perciò non ha altezza, copertura né aspetto."
+  },
+  "grades": {
+   "position": "C",
+   "footprint": "C",
+   "height": "N",
+   "roof": "N",
+   "appearance": "N",
+   "date": "C"
   }
  }
 ]

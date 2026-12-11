@@ -111,8 +111,8 @@
     "san-giorgio-maggiore-church": {
       "treatment": "after",
       "reason": {
-        "en": "Palladio’s church body was complete by 1600; only the façade, built 1597–1610 or 1607–1611, was under way or not begun. c. 1600 draws the c. 1729 outline and marks the façade at the west front.",
-        "it": "Il corpo della chiesa di Palladio era completo entro il 1600; solo la facciata, costruita nel 1597–1610 o nel 1607–1611, era in corso o non ancora iniziata. Il 1600 circa disegna la sagoma del 1729 circa e segna la facciata sul fronte ovest."
+        "en": "Palladio’s church body was complete by 1600; only the façade, built 1597–1610 or 1607–1611, was under way or not begun. c. 1600 draws the c. 1729 outline and marks the façade along the front.",
+        "it": "Il corpo della chiesa di Palladio era completo entro il 1600; solo la facciata, costruita nel 1597–1610 o nel 1607–1611, era in corso o non ancora iniziata. Il 1600 circa disegna la sagoma del 1729 circa e segna la facciata lungo il fronte."
       },
       "locator": {
         "id": "san-giorgio-maggiore-facade-c1600",
@@ -120,17 +120,18 @@
           12.33905,
           45.43404
         ],
+        "depthMetres": 6,
         "grades": {
           "position": "C",
-          "footprint": "N",
+          "footprint": "C",
           "height": "N",
           "roof": "N",
           "appearance": "N",
           "date": "C"
         },
         "note": {
-          "en": "The façade of San Giorgio Maggiore was under way or not yet begun in 1600: Beltramini dates its construction to 1597–1610 and the event register also gives 1607–1611. The church behind it is drawn complete; the façade is marked at the west front, where it stands today, because no record or view shows its state in 1600. A point marker has no footprint, height, roof or appearance.",
-          "it": "Nel 1600 la facciata di San Giorgio Maggiore era in corso o non ancora iniziata: Beltramini ne data la costruzione al 1597–1610 e il registro degli eventi indica anche il 1607–1611. La chiesa retrostante è disegnata completa; la facciata è segnata sul fronte ovest, dove sorge oggi, perché nessun documento o veduta ne mostra lo stato nel 1600. Un segnaposto puntuale non ha sagoma, altezza, copertura né aspetto."
+          "en": "The façade of San Giorgio Maggiore was under way or not yet begun in 1600: Beltramini dates its construction to 1597–1610 and the event register also gives 1607–1611. The church behind it is drawn complete; the façade is marked as a strip 6 m deep along the front, where it stands today, because no record or view shows its state in 1600. The strip draws no building, so it has no height, roof or appearance.",
+          "it": "Nel 1600 la facciata di San Giorgio Maggiore era in corso o non ancora iniziata: Beltramini ne data la costruzione al 1597–1610 e il registro degli eventi indica anche il 1607–1611. La chiesa retrostante è disegnata completa; la facciata è segnata da una fascia profonda 6 m lungo il fronte, dove sorge oggi, perché nessun documento o veduta ne mostra lo stato nel 1600. La fascia non disegna alcun edificio, perciò non ha altezza, copertura né aspetto."
         }
       }
     },
