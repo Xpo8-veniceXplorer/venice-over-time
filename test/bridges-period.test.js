@@ -194,7 +194,8 @@ function formatProblems(files) {
     if (!['high', 'medium'].includes(bridge.confidence)) fail(id, 'confidence')
     if (Object.keys(bridge.grades ?? {}).sort().join() !== [...attributes].sort().join()) fail(id, 'grades name the seven attributes')
     for (const [attribute, { grade, reason } = {}] of Object.entries(bridge.grades ?? {})) {
-      if (attribute === 'roof' ? grade !== 'N' : !['A', 'B', 'C'].includes(grade)) fail(id, `${attribute} grade ${grade}`)
+      // A bridge has no roof, and only a colour source of the date grades a colour, at B (the accuracy standard).
+      if (!(attribute === 'roof' ? ['N'] : attribute === 'colour' ? ['B', 'C'] : ['A', 'B', 'C']).includes(grade)) fail(id, `${attribute} grade ${grade}`)
       if (!bilingual(reason)) fail(id, attribute + ' reasoning')
     }
   }
@@ -302,8 +303,8 @@ test('the format check passes the fixture and names each fault put into it', () 
   assert.deepEqual(after(({ outline }) => { outline.last = date(1870, 'in', 'rio-de-sant-agnese-south-fill', 'A') }), [
     'ponte-fixture-outline: last year is outside event rio-de-sant-agnese-south-fill', 'ponte-fixture-outline: last grade is above event rio-de-sant-agnese-south-fill',
   ])
-  assert.deepEqual(after(({ timber }) => { timber.grades.roof.grade = 'C'; timber.grades.height.grade = 'D' }),
-    ['ponte-fixture-timber: height grade D', 'ponte-fixture-timber: roof grade C'])
+  assert.deepEqual(after(({ timber }) => { timber.grades.roof.grade = 'C'; timber.grades.height.grade = 'D'; timber.grades.colour.grade = 'A' }),
+    ['ponte-fixture-timber: height grade D', 'ponte-fixture-timber: roof grade C', 'ponte-fixture-timber: colour grade A'])
   assert.deepEqual(after(({ timber }) => { timber.forms[0].material = 'unclear'; timber.colour = 'grey' }),
     ['ponte-fixture-timber: unknown field colour', 'ponte-fixture-timber: form 0 material'])
   assert.deepEqual(after(({ iron }) => { iron.id = 'ponte-fixture-timber' }), ['ponte-fixture-timber: listed twice'])
