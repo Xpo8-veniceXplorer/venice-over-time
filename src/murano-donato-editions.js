@@ -197,7 +197,7 @@ function lighthouse(overview) {
 export function muranoDonatoLandmarks(eraId) {
   const state = muranoDonatoStates[/** @type {keyof typeof muranoDonatoStates} */ (eraId)]
   if (!state) return []
-  const year = { 1500: 1500, c1729: 1729, 1846: 1846, c1863: 1863, c1886: 1886, 1913: 1913, 1997: 1997, today: 2026 }[eraId] ?? 0
+  const year = { 1500: 1500, c1600: 1600, c1729: 1729, 1846: 1846, c1863: 1863, c1886: 1886, 1913: 1913, 1997: 1997, today: 2026 }[eraId] ?? 0
   return [
     { id: muranoDonatoId, coordinate: donatoAnchor, bearing: donatoBearing, pickable: true, checkExtrusions: true,
       build: (/** @type {boolean} */ overview) => church(state, year, overview) },

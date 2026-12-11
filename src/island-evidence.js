@@ -72,7 +72,11 @@ export function islandSurfaceRevisions(inputs) {
   /** @type {typeof islandRevisions} */
   const revisions = {}
   for (const [areaId, input] of Object.entries(inputs)) {
-    for (const [eraId, entry] of Object.entries(input.editions)) {
+    // c. 1600 is built back from c. 1729, so it draws every c. 1729 surface: no island change that c. 1600 reverts names
+    // a surface (research/data/period-city/c1600-build.json).
+    const editions = Object.entries(input.editions)
+    if (input.editions.c1729) editions.push(['c1600', input.editions.c1729])
+    for (const [eraId, entry] of editions) {
       const edition = editionSlot(eraId)
       for (const surface of entry.surfaces ?? []) {
         const id = `${areaId}-${surface.id}`
@@ -86,7 +90,7 @@ export function islandSurfaceRevisions(inputs) {
           label: surface.label ?? bi(`Dated ${surface.kind}`, `Superficie datata (${surface.kind})`),
           sourceIds, events: [], note: surface.note ?? entry.note, grades, attributes,
           // A surface the input repeats in several editions keeps each edition's own grades. Its range can span an
-          // edition the input does not name, such as c. 1600 between 1500 and c. 1729, so the editions are listed.
+          // edition that does not draw it, so the editions are listed.
           editions: { ...known?.editions, [eraId]: { grades, attributes } },
           inputEditions: [...(known?.inputEditions ?? []), eraId],
         }
@@ -94,6 +98,30 @@ export function islandSurfaceRevisions(inputs) {
     }
   }
   return revisions
+}
+
+// What c. 1600 reverts to its 1500 state in each island area (research/data/period-city/c1600-build.json).
+const c1600Reverts = {
+  murano: bi(' Palazzo Giustinian, rebuilt for the bishops from 1689, is not drawn, as in 1500.',
+    ' Palazzo Giustinian, ricostruito per i vescovi dal 1689, non è disegnato, come nel 1500.'),
+  'burano-torcello': bi(' San Martino’s bell tower is the earlier tower of 1500, as the standing one dates from 1703–1714.',
+    ' Il campanile di San Martino è la torre precedente del 1500, poiché quella attuale data dal 1703–1714.'),
+}
+
+/**
+ * An island area's c. 1600 entry, built back from its c. 1729 input as the city is (scripts/period_city/c1600.py), or
+ * undefined where the area has no c. 1729 input.
+ * @param {keyof typeof islandAreas} areaId
+ */
+function builtBack(areaId) {
+  const entry = inputs[areaId].editions.c1729
+  if (!entry) return undefined
+  const reverted = c1600Reverts[/** @type {keyof typeof c1600Reverts} */ (areaId)] ?? bi('', '')
+  return {
+    ...entry,
+    note: bi(`c. 1600 is built back from c. 1729 by the city’s rule: what the c. 1729 input draws stands in c. 1600 too, unless a change dated after 1600 takes its 1500 state.${reverted.en} ${entry.note.en}`,
+      `Il 1600 circa è ricostruito a ritroso dal 1729 circa con la regola della città: ciò che il dato del 1729 circa disegna è presente anche nel 1600 circa, salvo che un cambiamento datato dopo il 1600 prenda il suo stato del 1500.${reverted.it} ${entry.note.it}`),
+  }
 }
 
 /**
@@ -104,7 +132,7 @@ export function islandCoverage(areaId, eraId) {
   const file = `research/data/islands/${areaId}.json`
   // The landmarks an area models in the edition.
   const landmarkIds = areaId === 'minor-islands' ? minorIslandsFeatureIds(eraId) : []
-  const entry = inputs[areaId].editions[eraId]
+  const entry = eraId === 'c1600' ? builtBack(areaId) : inputs[areaId].editions[eraId]
   if (entry) {
     // The edition's dated input: its note, grades and sources are those of every island wall it places.
     return {
@@ -113,17 +141,6 @@ export function islandCoverage(areaId, eraId) {
       sourceIds: inputSources(areaId, entry),
       candidateSourceIds: [],
       featureIds: [...landmarkIds, ...(entry.surfaces ?? []).map((/** @type {{id: string}} */ { id }) => `${areaId}-${id}`)],
-    }
-  }
-  if (eraId === 'c1600') {
-    // c. 1600 is built back from c. 1729 in the city alone (scripts/period_city/c1600.py).
-    return {
-      note: bi(`c. 1600 is built back from c. 1729 in the city only, and the area’s dated input, ${file}, names no c. 1600 state, so no island building or model stands here. The ground and water are today’s. Building this area for c. 1600 is an open question (c1600-islands).`,
-        `Il 1600 circa è ricostruito a ritroso dal 1729 circa solo per la città, e i dati datati dell’area, ${file}, non indicano uno stato del 1600 circa, perciò qui non sorge alcun edificio o modello insulare. Suolo e acque sono quelli odierni. La costruzione di quest’area per il 1600 circa è una questione aperta (c1600-islands).`),
-      grades: Object.fromEntries(evidenceAttributes.map(attribute => [attribute, 'D'])),
-      sourceIds: ['today'],
-      candidateSourceIds: ['c1600', 'c1600-arzenti'],
-      featureIds: landmarkIds,
     }
   }
   if (eraId !== 'today') {

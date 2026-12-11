@@ -102,6 +102,53 @@ class Runs(unittest.TestCase):
         self.assertEqual(c1600.outcome([run(0, 5)], [run(0, 0), run(1, 5)]), 'left-out')
 
 
+ISLAND_INPUTS = {area: json.loads((SCRIPTS.parent / f'research/data/islands/{area}.json').read_text(encoding='utf-8'))
+                 for area in ('murano', 'burano-torcello', 'sant-erasmo', 'lido', 'minor-islands')}
+
+
+class Islands(unittest.TestCase):
+    def test_every_island_event_reaching_past_1600_is_decided(self):
+        decided = c1600.island_decisions(BUILD, ISLAND_INPUTS)
+        self.assertEqual(decided['murano']['palazzo-giustinian-bishops']['treatment'], 'revert')
+        self.assertEqual(decided['burano-torcello']['bt-burano-campanile-1703']['treatment'], 'revert')
+        # The Lido has no dated input before Today, so its events need no decision.
+        self.assertNotIn('lido', decided)
+
+    def test_an_undecided_island_event_is_refused(self):
+        build = copy.deepcopy(BUILD)
+        del build['islands']['events']['minor-islands']['san-lazzaro-1717-mekhitar']
+        with self.assertRaisesRegex(ValueError, 'san-lazzaro-1717-mekhitar'):
+            c1600.island_decisions(build, ISLAND_INPUTS)
+
+    def test_a_revert_must_name_what_c1729_draws(self):
+        build = copy.deepcopy(BUILD)
+        build['islands']['events']['murano']['palazzo-giustinian-bishops']['blockGroups'] = ['palazzo-nowhere']
+        with self.assertRaisesRegex(ValueError, 'palazzo-nowhere'):
+            c1600.island_decisions(build, ISLAND_INPUTS)
+
+    def test_island_dates_are_read_from_numbers_years_and_iso_dates(self):
+        self.assertEqual([c1600.year(value) for value in (1689, '1703', '1716-07-11', None)], [1689, 1703, 1716, None])
+
+    def test_c1600_takes_the_c1729_landmarks_but_the_1500_state_where_it_reverts(self):
+        states = c1600.island_landmarks(c1600.island_decisions(BUILD, ISLAND_INPUTS), ISLAND_INPUTS)
+        self.assertEqual(states['burano-torcello']['san-martino-bell-tower'], 'earlier-tower')
+        self.assertEqual(states['burano-torcello']['san-martino-burano'], 'rebuilt')
+        self.assertEqual(states['sant-erasmo'], {'forte-sant-andrea': 'visentini-view', 'tezon-grande': 'standing'})
+        self.assertEqual(states['murano'], {'murano-donato': 'pre-restoration'})
+        self.assertEqual(states['minor-islands'], {'poveglia-bell-tower': 'present', 'san-lazzaro-degli-armeni': 'held'})
+        self.assertNotIn('lido', states)
+
+    def test_a_reverted_landmark_with_no_1500_state_is_not_drawn(self):
+        decided = {'sant-erasmo': {'x': {'treatment': 'revert', 'landmarks': ['tezon-grande'], 'note': {}}}}
+        self.assertEqual(c1600.island_landmarks(decided, ISLAND_INPUTS)['sant-erasmo'], {'forte-sant-andrea': 'visentini-view'})
+
+    def test_a_reverted_block_group_is_its_site(self):
+        decided = c1600.island_decisions(BUILD, ISLAND_INPUTS)
+        sites = c1600.island_sites(decided, ISLAND_INPUTS, [], lambda geometry: geometry)
+        self.assertEqual(set(sites), {'murano/palazzo-giustinian-bishops'})
+        self.assertGreater(sites['murano/palazzo-giustinian-bishops'].area, 0)
+
+
 class Arcades(unittest.TestCase):
     def test_ten_arcades_are_measured_from_the_east_end_along_the_range(self):
         # A range 130 m long and 16 m deep running east–west; ten bays of 3.43 m from its east end.

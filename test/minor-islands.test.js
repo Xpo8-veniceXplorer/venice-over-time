@@ -7,6 +7,7 @@ import { landmarkDefinitions } from '../src/city-landmarks.js'
 import { povegliaTop, povegliaTowerEditions, sanLazzaroStates, towerTop } from '../src/minor-islands-evidence.js'
 import { povegliaTowerId, sanLazzaroChurchId, sanLazzaroTowerId } from '../src/minor-islands-landmarks.js'
 import { tileFeatures } from './support/tile-walls.js'
+import { editionAtSlot } from '../src/evidence-editions.js'
 
 const read = (/** @type {string} */ path) => JSON.parse(readFileSync(new URL('../' + path, import.meta.url), 'utf8'))
 const input = read('research/data/islands/minor-islands.json').editions
@@ -108,11 +109,13 @@ test('Sacca Sessola, the Tresse fill and the later fills of San Lazzaro, San Ser
   const revisions = read('public/city/revisions.geojson').features.map((/** @type {any} */ { properties }) => properties)
     .filter((/** @type {any} */ { id }) => id.startsWith('minor-islands-'))
   const at = (/** @type {string} */ prefix) => revisions.filter((/** @type {any} */ { id }) => id.startsWith(prefix))
-    .map((/** @type {any} */ { kind, first, last }) => `${kind} ${eras[first]}–${eras[last]}`)
-  assert.deepEqual(at('minor-islands-sacca-sessola'), ['water 1500–1500', 'water c1729–c1729', 'water 1846–1846', 'reclaimed c1863–c1863'])
-  assert.deepEqual(at('minor-islands-tresse-nuova'), ['water 1500–1500', 'water c1729–c1729', 'water 1846–1846', 'water c1863–c1863', 'water c1886–c1886', 'water 1913–1913'])
-  assert.deepEqual(at('minor-islands-san-lazzaro-fills'), eras.slice(0, 6).map(era => `water ${era}–${era}`))
+    .map((/** @type {any} */ { kind, first, last }) => `${kind} ${editionAtSlot(first)}–${editionAtSlot(last)}`)
+  // c. 1600 is built back from c. 1729 (scripts/period_city/c1600.py), so each c. 1729 surface stands from c. 1600.
+  const own = (/** @type {string} */ era) => `water ${era === 'c1729' ? 'c1600' : era}–${era}`
+  assert.deepEqual(at('minor-islands-sacca-sessola'), ['water 1500–1500', 'water c1600–c1729', 'water 1846–1846', 'reclaimed c1863–c1863'])
+  assert.deepEqual(at('minor-islands-tresse-nuova'), ['water 1500–1500', 'water c1600–c1729', 'water 1846–1846', 'water c1863–c1863', 'water c1886–c1886', 'water 1913–1913'])
+  assert.deepEqual(at('minor-islands-san-lazzaro-fills'), eras.slice(0, 6).map(own))
   for (const island of ['san-servolo', 'san-clemente']) {
-    assert.deepEqual(at(`minor-islands-${island}-fills`), eras.slice(0, 4).map(era => `water ${era}–${era}`), island)
+    assert.deepEqual(at(`minor-islands-${island}-fills`), eras.slice(0, 4).map(own), island)
   }
 })

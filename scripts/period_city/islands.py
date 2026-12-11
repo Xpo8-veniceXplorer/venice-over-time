@@ -29,8 +29,8 @@ MARGIN = 330
 STOREY = 3.1
 ATTRIBUTES = ('position', 'footprint', 'height', 'roof', 'appearance', 'date')
 GRADES = {'A', 'B', 'C', 'D'}
-# The editions an area's dated input can supply. Today always draws the island stock. c. 1600 is derived from its
-# neighbours in the city only (scripts/period_city/c1600.py); the island areas are an open gap there.
+# The editions an area's dated input can supply. Today always draws the island stock. c. 1600 is built back from c. 1729
+# after the bake, in the island areas as in the city (scripts/period_city/c1600.py).
 INPUT_EDITIONS = tuple(era for era in ERAS if era != 'today')
 # Kinds of the surface revisions (public/city/revisions.geojson) that the style draws as dated ground or water.
 # A site locator marks a documented building whose footprint is not established, without drawing one. Paved ground is

@@ -2106,7 +2106,8 @@ if __name__ == '__main__':
     islands.stock(building, evidence, island_masks, island_inputs, island_record)
     # c. 1600 is built back from the c. 1729 and 1500 runs once every other edition is drawn (scripts/period_city/c1600.py).
     surface_rows = json.loads(bake.SURFACES.read_text())
-    c1600_record = c1600.derive(buildings, periods, pipelines, evidence, building, feature, LANDMARK_CUTOUTS, surface_rows)
+    c1600_record = c1600.derive(buildings, periods, pipelines, evidence, building, feature, LANDMARK_CUTOUTS, surface_rows,
+                                island_periods, island_inputs)
     bake.SURFACES.write_text(json.dumps(surface_rows, ensure_ascii=False, indent=1) + '\n')
     event_water['surfaces'] = [row['id'] for row in surface_rows]
     persist(OUT / 'revisions.geojson', periods + island_periods)

@@ -163,5 +163,118 @@
         "it": "San Stae fu ricostruita rivolta al canale dal 1678, con la facciata di Domenico Rossi del 1709 (src/evidence-landmarks.js). Il registro degli eventi non ha una riga per essa, perciò il 1600 circa prende lo stato del 1500 dentro le piante dei due modelli, dove è disegnata la chiesa precedente."
       }
     }
+  },
+  "islands": {
+    "note": {
+      "en": "The island areas are built back from c. 1729 by the same rule, from their dated inputs (research/data/islands/<area>.json) and dated events (research/data/islands/<area>-events.json). Every event of an area with dated inputs whose dates reach past 1600 and begin by 1729 is decided here, except a depiction or a record of presence. `revert` gives c. 1600 the 1500 state of the block groups, kept outlines, surfaces and landmark models it names. `after` keeps the c. 1729 state, with the reason. `undrawn` records why neither input draws the change. The Lido has no dated input before Today, so c. 1600 draws it as 1500 and c. 1729 do.",
+      "it": "Le aree insulari sono ricostruite a ritroso dal 1729 circa con la stessa regola, dai loro dati datati (research/data/islands/<area>.json) e dagli eventi datati (research/data/islands/<area>-events.json). Ogni evento di un’area con dati datati le cui date vanno oltre il 1600 e iniziano entro il 1729 è deciso qui, salvo una raffigurazione o un’attestazione di presenza. `revert` dà al 1600 circa lo stato del 1500 dei gruppi di isolati, delle sagome mantenute, delle superfici e dei modelli dei monumenti che nomina. `after` mantiene lo stato del 1729 circa, con la ragione. `undrawn` registra perché nessuno dei due dati disegna il cambiamento. Il Lido non ha dati datati prima di Oggi, perciò il 1600 circa lo disegna come il 1500 e il 1729 circa."
+    },
+    "events": {
+      "murano": {
+        "palazzo-giustinian-bishops": {
+          "treatment": "revert",
+          "blockGroups": [
+            "palazzo-giustinian"
+          ],
+          "note": {
+            "en": "Bishop Marco Giustinian rebuilt the palace from 1689, and the c. 1729 input draws the rebuilt palace. The Gothic house before it has no recorded form, and 1500 draws nothing there, so neither does c. 1600.",
+            "it": "Il vescovo Marco Giustinian ricostruì il palazzo dal 1689, e il dato del 1729 circa disegna il palazzo ricostruito. La casa gotica precedente non ha una forma documentata e il 1500 non vi disegna nulla, perciò nemmeno il 1600 circa."
+          }
+        },
+        "san-donato-baptistery-demolished": {
+          "treatment": "undrawn",
+          "reason": {
+            "en": "The baptistery stood until 1719, but neither the 1500 nor the c. 1729 model of Santi Maria e Donato draws it, its form being unrecorded, so c. 1600 does not draw it either.",
+            "it": "Il battistero rimase in piedi fino al 1719, ma né il modello del 1500 né quello del 1729 circa dei Santi Maria e Donato lo disegna, perché la sua forma non è documentata, perciò non lo disegna nemmeno il 1600 circa."
+          }
+        }
+      },
+      "burano-torcello": {
+        "bt-burano-san-martino-church": {
+          "treatment": "after",
+          "reason": {
+            "en": "The 2023 Patriarchate report calls the standing church late 16th-century, so it stood by 1600; the reconsecration of 1645 followed. c. 1600 keeps the rebuilt church of c. 1729.",
+            "it": "La relazione del Patriarcato del 2023 dice la chiesa attuale della fine del Cinquecento, perciò esisteva nel 1600; la riconsacrazione del 1645 venne dopo. Il 1600 circa mantiene la chiesa ricostruita del 1729 circa."
+          }
+        },
+        "bt-burano-campanile-1703": {
+          "treatment": "revert",
+          "landmarks": [
+            "san-martino-bell-tower"
+          ],
+          "note": {
+            "en": "Wikipedia dates the standing tower to 1703–1714 and the 2023 report calls it 18th-century, so c. 1600 draws the earlier tower of 1500. Marra (1970) calls the tower 16th-century; if he is right it stood in 1600 (open question islands-burano-torcello-campanile-date).",
+            "it": "Wikipedia data il campanile attuale al 1703–1714 e la relazione del 2023 lo dice settecentesco, perciò il 1600 circa disegna la torre precedente del 1500. Marra (1970) dice il campanile cinquecentesco; se ha ragione, esisteva nel 1600 (questione aperta islands-burano-torcello-campanile-date)."
+          }
+        },
+        "bt-burano-campanile-lean": {
+          "treatment": "undrawn",
+          "reason": {
+            "en": "The lean belongs to the tower of 1703–1714, which c. 1600 does not draw, and the editions before 1913 draw that tower plumb.",
+            "it": "La pendenza appartiene al campanile del 1703–1714, che il 1600 circa non disegna, e le edizioni anteriori al 1913 disegnano quel campanile a piombo."
+          }
+        },
+        "bt-mdm-rosario-1712": {
+          "treatment": "undrawn",
+          "reason": {
+            "en": "The church of 1712 is a label only: its site is not established, so neither input draws it.",
+            "it": "La chiesa del 1712 è solo un’etichetta: il suo sito non è accertato, perciò nessuno dei due dati la disegna."
+          }
+        }
+      },
+      "sant-erasmo": {
+        "se-certosa-powder-house": {
+          "treatment": "undrawn",
+          "reason": {
+            "en": "The powder house is not located on a dated survey, so neither input draws it.",
+            "it": "Il casello delle polveri non è localizzato su un rilievo datato, perciò nessuno dei due dati lo disegna."
+          }
+        },
+        "se-sant-andrea-lunette": {
+          "treatment": "undrawn",
+          "reason": {
+            "en": "The model of Visentini’s view draws the keep, the gate front and one wall, not the lunette on the gorge front, so the fort finished in 1570–71 stands in c. 1600 as in c. 1729.",
+            "it": "Il modello della veduta di Visentini disegna il mastio, il fronte della porta e un muro, non la lunetta sul fronte di gola, perciò il forte compiuto nel 1570–71 sta nel 1600 circa come nel 1729 circa."
+          }
+        },
+        "se-old-church": {
+          "treatment": "after",
+          "reason": {
+            "en": "The old parish church’s site locator stands in 1500 and c. 1729 alike, as its loss is dated only to between 1120 and 1813, so c. 1600 keeps it.",
+            "it": "Il localizzatore della vecchia chiesa parrocchiale compare sia nel 1500 sia nel 1729 circa, poiché la sua scomparsa è datata solo fra il 1120 e il 1813, perciò il 1600 circa lo mantiene."
+          }
+        }
+      },
+      "minor-islands": {
+        "sant-angelo-lightning": {
+          "treatment": "undrawn",
+          "reason": {
+            "en": "A label only: the input draws no building on Sant’Angelo della Polvere in 1500 or c. 1729.",
+            "it": "Solo un’etichetta: il dato non disegna alcun edificio a Sant’Angelo della Polvere nel 1500 né nel 1729 circa."
+          }
+        },
+        "san-clemente-1646-hermitage": {
+          "treatment": "undrawn",
+          "reason": {
+            "en": "A label only: the input draws no building on San Clemente in 1500 or c. 1729, and the island’s water and fills are the same in both.",
+            "it": "Solo un’etichetta: il dato non disegna alcun edificio a San Clemente nel 1500 né nel 1729 circa, e le acque e i riempimenti dell’isola sono gli stessi in entrambi."
+          }
+        },
+        "san-giorgio-in-alga-1716-fire": {
+          "treatment": "undrawn",
+          "reason": {
+            "en": "A label only: the input draws no building on San Giorgio in Alga in 1500 or c. 1729.",
+            "it": "Solo un’etichetta: il dato non disegna alcun edificio a San Giorgio in Alga nel 1500 né nel 1729 circa."
+          }
+        },
+        "san-lazzaro-1717-mekhitar": {
+          "treatment": "undrawn",
+          "reason": {
+            "en": "The register holds San Lazzaro’s buildings in 1500 and c. 1729, and the island’s water and fills are the same in both, so c. 1600 holds them too.",
+            "it": "Il registro tiene in sospeso gli edifici di San Lazzaro nel 1500 e nel 1729 circa, e le acque e i riempimenti dell’isola sono gli stessi in entrambi, perciò anche il 1600 circa li tiene in sospeso."
+          }
+        }
+      }
+    }
   }
 }

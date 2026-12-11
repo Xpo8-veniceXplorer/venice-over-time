@@ -14,6 +14,8 @@ export const santErasmoWorkIds = [tezonGrandeId, torreMassimilianaId, casemateId
 /** Whether a structure stands in an edition, from the area's dated input. Today draws every one. @param {string} eraId @param {string} id */
 export function santErasmoWorkStands(eraId, id) {
   if (eraId === 'today') return santErasmoWorkIds.includes(id)
+  // c. 1600 is built back from c. 1729 (research/data/period-city/c1600-build.json).
+  if (eraId === 'c1600') return santErasmoWorkStands('c1729', id)
   return /** @type {Record<string, { landmarks?: Record<string, string> }>} */ (input.editions)[eraId]?.landmarks?.[id] === 'standing'
 }
 

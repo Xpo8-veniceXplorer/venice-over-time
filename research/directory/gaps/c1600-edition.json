@@ -1,33 +1,5 @@
 [
   {
-    "id": "c1600-islands",
-    "areaEditions": [
-      "murano/1500",
-      "murano/c1729",
-      "burano-torcello/1500",
-      "burano-torcello/c1729",
-      "sant-erasmo/1500",
-      "sant-erasmo/c1729",
-      "lido/1500",
-      "lido/c1729",
-      "minor-islands/1500",
-      "minor-islands/c1729"
-    ],
-    "status": "source",
-    "text": {
-      "en": "The five island areas are not built for c. 1600. Their dated inputs name no c. 1600 state, so the c. 1600 scene draws no island buildings or island models there, and shows only the island ground and water that stand in both 1500 and c. 1729. The reader says so for each island area.",
-      "it": "Le cinque aree insulari non sono costruite per il 1600 circa. I loro dati datati non indicano uno stato del 1600 circa, perciò la scena del 1600 circa non vi disegna edifici né modelli insulari e mostra solo il terreno e l’acqua delle isole presenti sia nel 1500 sia nel 1729 circa. Il lettore lo dice per ciascuna area insulare."
-    },
-    "settle": {
-      "en": "Once the island pull requests merge, build each island area’s c. 1600 input back from its c. 1729 input, as the city does, with the dated island changes between 1600 and 1729 reverted.",
-      "it": "Una volta unite le richieste di modifica delle isole, ricostruire il dato del 1600 circa di ciascuna area insulare a ritroso da quello del 1729 circa, come per la città, annullando i cambiamenti insulari datati tra il 1600 e il 1729."
-    },
-    "notes": [
-      "research/notes/city/period-city-1600.md",
-      "research/notes/city/islands-bake.md"
-    ]
-  },
-  {
     "id": "c1600-ordinary-bridges",
     "areaEditions": [
       "cannaregio/1500",

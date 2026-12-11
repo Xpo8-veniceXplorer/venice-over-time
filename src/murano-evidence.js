@@ -9,7 +9,7 @@ export const muranoLighthouseId = 'murano-lighthouse'
 export const muranoLighthouseEras = ['1997', 'today']
 /** The state of the site in each edition, as research/data/islands/murano.json records it; Today keeps the restored form. */
 export const muranoDonatoStates = /** @type {const} */ ({
-  1500: 'medieval', c1729: 'pre-restoration', 1846: 'pre-restoration', c1863: 'pre-restoration',
+  1500: 'medieval', c1600: 'pre-restoration', c1729: 'pre-restoration', 1846: 'pre-restoration', c1863: 'pre-restoration',
   c1886: 'restored', 1913: 'restored', 1997: 'restored', today: 'restored',
 })
 
@@ -64,8 +64,8 @@ function churchRecord(eraId) {
   const survey1862 = eraId === 'c1863'
   const restored = state === 'restored'
   const annexes = state === 'pre-restoration'
-    ? bi(` The sacristy and baptistery range along the south side, of the sixteenth or seventeenth century, stands as Forcellini measured it${eraId === 'c1729' ? '' : ', with the Cappella Filomena of 1838 beside the south aisle'}.`,
-      ` Il corpo della sacrestia e del battistero lungo il lato sud, del Cinque o Seicento, è come lo misurò Forcellini${eraId === 'c1729' ? '' : ', con la cappella Filomena del 1838 accanto alla navata sud'}.`)
+    ? bi(` The sacristy and baptistery range along the south side, of the sixteenth or seventeenth century, stands as Forcellini measured it${['c1600', 'c1729'].includes(eraId) ? '' : ', with the Cappella Filomena of 1838 beside the south aisle'}.`,
+      ` Il corpo della sacrestia e del battistero lungo il lato sud, del Cinque o Seicento, è come lo misurò Forcellini${['c1600', 'c1729'].includes(eraId) ? '' : ', con la cappella Filomena del 1838 accanto alla navata sud'}.`)
     : restored ? bi(' The restoration of 1858–1873 cleared the south side; the sacristy and baptistery chapel it built on the north side are drawn as ordinary buildings.',
       ' Il restauro del 1858–1873 liberò il lato sud; la sacrestia e la cappella battesimale costruite sul lato nord sono disegnate come edifici ordinari.')
       : bi(' The old baptistery west of the church, pulled down in 1719, has no recorded form and is not drawn; the south annexes came later.',

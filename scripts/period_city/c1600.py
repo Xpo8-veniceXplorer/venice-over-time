@@ -11,10 +11,13 @@ research/notes/city/period-city-1600.md#how-the-bake-builds-it describes the rul
 - Inside a work under way nothing of either edition stands in c. 1600, and a site locator marks the works. The
   Procuratie Nuove keep their first ten arcades.
 
-Only city features are derived. The island areas have no c. 1600 input, so they are left as the slot arithmetic gives.
+The island areas are built by the same rule from their dated inputs (scripts/period_city/islands.py). The build's
+`islands` table decides each dated island event that reaches past 1600: a `revert` gives c. 1600 the 1500 state of the
+block groups, kept outlines, surfaces and landmark models it names.
 """
 
 import json
+import re
 from collections import Counter, defaultdict
 from pathlib import Path
 
@@ -25,11 +28,15 @@ from .bake import ATTRIBUTES, event_record
 from .slots import SLOT
 
 DATA = Path(__file__).resolve().parents[2] / 'research' / 'data' / 'period-city'
+ISLANDS = DATA.parent / 'islands'
 PACKET = DATA / 'c1600.json'
 BUILD = DATA / 'c1600-build.json'
 C1600, EARLY, LATE = SLOT['c1600'], SLOT['1500'], SLOT['c1729']
 MIN_AREA = 18
 TREATMENTS = {'after', 'revert', 'site', 'partial'}
+ISLAND_TREATMENTS = {'after', 'revert', 'undrawn'}
+# Island events that record a depiction or a presence change nothing that an edition draws.
+UNCHANGING = {'depiction', 'presence'}
 
 
 def load():
@@ -178,6 +185,91 @@ def sites(buildings, periods, context, events, plan, build):
     return footprints
 
 
+def year(value):
+    """The year of an island event's date, which the event files give as a number, a year or an ISO date."""
+    match = re.match(r'\d{4}', str(value)) if value is not None else None
+    return int(match.group()) if match else None
+
+
+def island_decisions(build, inputs, events_of=None):
+    """The c. 1600 decision for each island event, by area. Every event of an area with a 1500 or c. 1729 input whose
+    dates reach past 1600 and begin by 1729 must be decided, other than a depiction or a record of presence."""
+    events_of = events_of or (lambda area: json.loads((ISLANDS / f'{area}-events.json').read_text())['events'])
+    decided = build['islands']['events']
+    for area, rows in decided.items():
+        for event_id, row in rows.items():
+            if row['treatment'] not in ISLAND_TREATMENTS:
+                raise ValueError(f'{area} {event_id}: unknown c. 1600 treatment {row["treatment"]}')
+            needed = 'note' if row['treatment'] == 'revert' else 'reason'
+            if needed not in row:
+                raise ValueError(f'{area} {event_id}: a {row["treatment"]} decision needs a {needed}')
+    for area, data in inputs.items():
+        editions = data['editions']
+        if '1500' not in editions and 'c1729' not in editions:
+            continue
+        known = set()
+        for event in events_of(area):
+            known.add(event['id'])
+            if event['kind'] in UNCHANGING:
+                continue
+            earliest, latest = year(event.get('earliest')), year(event.get('latest'))
+            start = earliest if earliest is not None else latest
+            end = latest if latest is not None else earliest
+            if start is not None and start <= 1729 and end > 1600 and event['id'] not in decided.get(area, {}):
+                raise ValueError(f'{area} {event["id"]}: dated {earliest}–{latest} without a c. 1600 decision')
+        unknown = set(decided.get(area, {})) - known
+        if unknown:
+            raise ValueError(f'{area}: c. 1600 decides events the area does not record: {sorted(unknown)}')
+        for event_id, row in decided.get(area, {}).items():
+            late = editions.get('c1729', {})
+            named = {'blockGroups': {item['id'] for item in late.get('blockGroups', [])}, 'keep': set(late.get('keep', [])),
+                     'surfaces': {item['id'] for item in late.get('surfaces', [])},
+                     'landmarks': set(late.get('landmarks', {})) | set(editions.get('1500', {}).get('landmarks', {}))}
+            for key, names in named.items():
+                missing = set(row.get(key, [])) - names
+                if missing:
+                    raise ValueError(f'{area} {event_id}: c. 1729 has no {key} {sorted(missing)}')
+    return decided
+
+
+def island_landmarks(decided, inputs):
+    """The landmark states of each island area in c. 1600: those of c. 1729, with the 1500 state, or none, where c. 1600
+    reverts a later change."""
+    states = {}
+    for area, data in inputs.items():
+        editions = data['editions']
+        if 'c1729' not in editions:
+            continue
+        reverted = {name for row in decided.get(area, {}).values() if row['treatment'] == 'revert'
+                    for name in row.get('landmarks', [])}
+        early = editions.get('1500', {}).get('landmarks', {})
+        late = editions['c1729'].get('landmarks', {})
+        chosen = {name: early.get(name) if name in reverted else state for name, state in late.items()}
+        states[area] = {name: state for name, state in sorted(chosen.items()) if state is not None}
+    return states
+
+
+def island_sites(decided, inputs, buildings, project):
+    """The footprint of each reverted island change in the metric frame: the c. 1729 block groups, kept outlines and
+    surfaces it names."""
+    footprints = {}
+    for area, rows in decided.items():
+        late = inputs[area]['editions'].get('c1729', {})
+        for event_id, row in rows.items():
+            if row['treatment'] != 'revert':
+                continue
+            parts = [polygonal(project(shape(item['geometry']))) for item in late.get('blockGroups', [])
+                     if item['id'] in row.get('blockGroups', [])]
+            parts += [polygonal(project(shape(item['geometry']))) for item in late.get('surfaces', [])
+                      if item['id'] in row.get('surfaces', [])]
+            parts += [polygonal(project(shape(item['geometry']))) for item in buildings
+                      if item['properties'].get('island_area') == area and item['properties']['building_id'] in row.get('keep', [])]
+            footprint = union_all([part.buffer(0) for part in parts if not part.is_empty])
+            if not footprint.is_empty:
+                footprints[f'{area}/{event_id}'] = footprint
+    return footprints
+
+
 def landmark_sites(context, build, cutouts):
     project = context.project
     return {site_id: union_all([project(shape(cutouts[name]['polygon'])) for name in row['cutouts']])
@@ -212,16 +304,20 @@ def outcome(before, after):
     return 'left-out'
 
 
-def derive(buildings, periods, context, evidence, building, feature, cutouts, surface_rows):
+def derive(buildings, periods, context, evidence, building, feature, cutouts, surface_rows, island_periods=(), island_inputs=None):
     """Give slot 0.5 to the runs that stand in c. 1600, draw the partial states and mark the sites. `building` and
-    `feature` are the bake's wall and GeoJSON writers. Returns the bake record, and adds the site rows to
-    `surface_rows` (research/data/period-city/event-surfaces.json)."""
+    `feature` are the bake's wall and GeoJSON writers. `island_periods` are the island areas' dated surfaces and
+    `island_inputs` their dated inputs (scripts/period_city/islands.py). Returns the bake record, and adds the site rows
+    to `surface_rows` (research/data/period-city/event-surfaces.json)."""
     packet, build = load()
     events = context.events
     plan = treatments(events, packet, build)
     footprints = sites(buildings, periods, context, events, plan, build)
     reverted = {event_id: footprint for event_id, footprint in footprints.items() if plan[event_id] == 'revert'}
     reverted.update(landmark_sites(context, build, cutouts))
+    island_inputs = island_inputs or {}
+    decided = island_decisions(build, island_inputs)
+    reverted.update(island_sites(decided, island_inputs, buildings, context.project))
     marked = {event_id: footprint for event_id, footprint in footprints.items() if plan[event_id] in ('site', 'partial')}
     zones = [(event_id, 'revert', footprint) for event_id, footprint in sorted(reverted.items())] + \
             [(event_id, 'site', footprint) for event_id, footprint in sorted(marked.items())]
@@ -240,10 +336,9 @@ def derive(buildings, periods, context, evidence, building, feature, cutouts, su
 
     project = context.project
     partial_walls = []
+    island_walls = defaultdict(Counter)
     for item in buildings:
         props = item['properties']
-        if 'island_area' in props:
-            continue
         before = runs(props)
         if not any(touches(run) for run in before):
             continue
@@ -252,13 +347,15 @@ def derive(buildings, periods, context, evidence, building, feature, cutouts, su
         revised = runs_for_c1600(before, kind)
         if revised != before:
             apply_runs(props, revised)
-        if props['tier'] == 'wall':
+        if props['tier'] == 'wall' and 'island_area' in props:
+            island_walls[props['island_area']][outcome(before, revised)] += 1
+        elif props['tier'] == 'wall':
             counts[event_id or 'outside-sites'][outcome(before, revised)] += 1
             if kind == 'site' and plan.get(event_id) == 'partial' and any(run['first'] <= LATE <= run['last'] for run in before):
                 partial_walls.append((item, geometry))
     # Water and ground that stand in both editions persist through a work under way, so a site changes no surface.
     surfaces_extended = {}
-    for item in periods:
+    for item in [*periods, *island_periods]:
         props = item['properties']
         before = runs(props)
         if not any(touches(run) for run in before):
@@ -342,4 +439,9 @@ def derive(buildings, periods, context, evidence, building, feature, cutouts, su
         landmarkReverts=sorted(build['landmarkReverts']),
         walls={key: dict(sorted(value.items())) for key, value in sorted(counts.items())},
         surfacesBuiltBack=sorted({key[0] for key in surfaces_extended}),
+        islands={area: dict(
+            events={event_id: row['treatment'] for event_id, row in sorted(decided.get(area, {}).items())},
+            landmarks=landmarks,
+            walls=dict(sorted(island_walls[area].items())),
+        ) for area, landmarks in sorted(island_landmarks(decided, island_inputs).items())},
     )

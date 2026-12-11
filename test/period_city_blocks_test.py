@@ -50,7 +50,10 @@ class PeriodBlocksTest(unittest.TestCase):
         event = next(row for row in self.events if row['id'] == 'via-eugenia-fill')
         key = ('public/city/revisions.geojson', 'rio-de-castelo')
         for slot, (props, water) in enumerate(repository[key]):
-            self.assertEqual(props['first'], slot)
+            # c. 1600 (slot 0.5) is built back from the c. 1729 water (scripts/period_city/c1600.py), so a run ends in its
+            # edition and may start earlier.
+            self.assertEqual(props['last'], slot)
+            self.assertLessEqual(props['first'], slot)
             masks, _, _, _ = edition_events([event], slot, {}, {}, repository)
             self.assertTrue(water.equals(masks[event['id']]))
 

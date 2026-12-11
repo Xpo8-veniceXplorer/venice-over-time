@@ -17,7 +17,13 @@ import { editions } from '../src/catalog.js'
 import { editionAtSlot, editionBit, editionSlot, editionTable, evidenceEditionIds } from '../src/evidence-editions.js'
 import { cityStyle } from '../src/city-style.js'
 import { landmarkDefinitions } from '../src/city-landmarks.js'
-import { featureEvidence } from '../src/city-evidence.js'
+import { featureEvidence, revisionIds } from '../src/city-evidence.js'
+import { islandCoverage } from '../src/island-evidence.js'
+import { siteStates } from '../src/burano-torcello-evidence.js'
+import { santAndreaFortState } from '../src/sant-andrea-fort-evidence.js'
+import { santErasmoWorkStands, tezonGrandeId } from '../src/sant-erasmo-works-evidence.js'
+import { muranoCampanileId, muranoDonatoId, muranoDonatoStates } from '../src/murano-evidence.js'
+import { povegliaTowerEditions, povegliaTowerId, sanLazzaroStates } from '../src/minor-islands-evidence.js'
 import { appearanceFor } from '../src/period-materials.js'
 import { basilicaId, dogesPalaceId, loggettaId, piazzettaColumnsId } from '../src/san-marco-models.js'
 import cutouts from '../research/data/period-city/landmark-cutouts.json' with { type: 'json' }
@@ -169,4 +175,48 @@ test('the San Marco models stand in c. 1600 in their 1600 state, with no podium,
   const sites = new Set(Object.keys(cutouts.sites))
   for (const id of [dogesPalaceId, basilicaId, piazzettaColumnsId, loggettaId]) assert.ok(!sites.has(id), id)
   for (const { cutouts: names } of Object.values(build.landmarkReverts)) for (const name of names) assert.ok(sites.has(name), name)
+})
+
+test('the island areas are built back from c. 1729, with Palazzo Giustinian and Burano’s bell tower in their 1500 state', () => {
+  const record = overrides.c1600.islands
+  assert.deepEqual(Object.keys(record), ['burano-torcello', 'minor-islands', 'murano', 'sant-erasmo'])
+  // Each area's landmark models take the states the bake derives.
+  assert.deepEqual(siteStates('c1600'), record['burano-torcello'].landmarks)
+  assert.equal(siteStates('c1600')['san-martino-bell-tower'], 'earlier-tower')
+  assert.equal(santAndreaFortState('c1600'), record['sant-erasmo'].landmarks['forte-sant-andrea'])
+  assert.equal(santErasmoWorkStands('c1600', tezonGrandeId), record['sant-erasmo'].landmarks[tezonGrandeId] === 'standing')
+  assert.equal(muranoDonatoStates.c1600, record.murano.landmarks[muranoDonatoId])
+  assert.equal(povegliaTowerEditions.includes('c1600'), record['minor-islands'].landmarks['poveglia-bell-tower'] === 'present')
+  assert.equal(sanLazzaroStates.c1600, record['minor-islands'].landmarks['san-lazzaro-degli-armeni'])
+  // Outside the reverted block group, the island walls of c. 1600 are those of c. 1729.
+  const giustinian = id => id.startsWith('island-block-murano-palazzo-giustinian')
+  const island = at => new Set(walls.filter(p => String(p.building_id).startsWith('island-') && p.first <= at && at <= p.last)
+    .map(p => p.building_id))
+  const late = island(editionSlot('c1729'))
+  assert.ok([...late].some(giustinian))
+  assert.deepEqual([...island(slot)].sort(), [...late].filter(id => !giustinian(id)).sort())
+  // So are their dated surfaces, in the bake and in the reader.
+  const surfaces = at => revisions.filter(p => p.area && p.first <= at && at <= p.last).map(p => p.id).sort()
+  assert.deepEqual(surfaces(slot), surfaces(editionSlot('c1729')))
+  const read = eraId => revisionIds(eraId).filter(id => surfaces(editionSlot('c1729')).includes(id)).sort()
+  assert.deepEqual(read('c1600'), read('c1729'))
+  // The area cards say so and keep c. 1729's grades; the Lido, with no dated input, reads as in c. 1729.
+  assert.match(islandCoverage('murano', 'c1600').note.en, /built back from c\. 1729.*Palazzo Giustinian/)
+  assert.deepEqual(islandCoverage('murano', 'c1600').grades, islandCoverage('murano', 'c1729').grades)
+  assert.deepEqual(islandCoverage('lido', 'c1600'), islandCoverage('lido', 'c1729'))
+  // The island models are graded A to C, or N: no D in a detailed site. Burano's earlier tower is carried from the
+  // woodcut of 1500, so its date is C in c. 1600.
+  const models = ['torcello-cathedral', 'santa-fosca', 'torcello-bell-tower', 'san-martino-burano', 'santa-caterina-bell-tower',
+    'san-martino-bell-tower', 'forte-sant-andrea', tezonGrandeId, muranoDonatoId, muranoCampanileId, povegliaTowerId]
+  for (const id of models) {
+    const evidence = featureEvidence('c1600', id)
+    assert.ok(evidence, id)
+    for (const [attribute, { grade, note }] of Object.entries(evidence.attributes)) {
+      assert.match(grade, /^[ABCN]$/, `${id} ${attribute}`)
+      assert.ok(note.en && note.it, `${id} ${attribute}`)
+    }
+  }
+  assert.equal(featureEvidence('c1600', 'san-martino-bell-tower').attributes.date.grade, 'C')
+  assert.equal(featureEvidence('1500', 'san-martino-bell-tower').attributes.date.grade, 'B')
+  assert.match(featureEvidence('c1600', 'forte-sant-andrea').attributes.date.note.en, /carried back to c\. 1600/)
 })

@@ -15,7 +15,7 @@ export const sanLazzaroAnchor = [12.3618467, 45.4125323]
 export const sanLazzaroBearing = -8.1
 /** Each edition's state, as `landmarks['san-lazzaro-degli-armeni']` in research/data/islands/minor-islands.json. */
 export const sanLazzaroStates = {
-  '1500': 'held', c1729: 'held', '1846': 'bell-tower', c1863: 'bell-tower', c1886: 'bell-tower',
+  '1500': 'held', c1600: 'held', c1729: 'held', '1846': 'bell-tower', c1863: 'bell-tower', c1886: 'bell-tower',
   '1913': 'bell-tower-and-church', '1997': 'bell-tower-and-church', today: 'bell-tower-and-church',
 }
 /** The editions that draw each part. */
@@ -33,8 +33,9 @@ export const povegliaTowerId = 'poveglia-campanile'
 export const povegliaAnchor = [12.3317981, 45.3810993]
 // The outline's sides run 37° west of north and 53° east of north.
 export const povegliaBearing = -37
-/** The editions that draw it: the register holds Poveglia's buildings in 1500 and admits the tower from c. 1729. */
-export const povegliaTowerEditions = ['c1729', '1846', 'c1863', 'c1886', '1913', '1997', 'today']
+/** The editions that draw it: the register holds Poveglia's buildings in 1500 and admits the tower from c. 1729, which
+ * c. 1600 is built back from (research/data/period-city/c1600-build.json). */
+export const povegliaTowerEditions = ['c1600', 'c1729', '1846', 'c1863', 'c1886', '1913', '1997', 'today']
 // The tower's highest return in the same survey.
 export const povegliaTop = 35.5
 
@@ -211,8 +212,10 @@ function churchEvidence(eraId) {
 function povegliaEvidence(eraId) {
   const { en, it } = carried(eraId)
   const today = eraId === 'today'
-  const plateGrade = eraId === 'c1729' ? 'persists to c. 1729 from the plate of 1735–1738' : 'is carried forward from the plate of 1735–1738'
-  const plateGradeIt = eraId === 'c1729' ? 'è riportata al 1729 circa dalla tavola del 1735–1738' : 'è riportata in avanti dalla tavola del 1735–1738'
+  const plateGrade = eraId === 'c1729' ? 'persists to c. 1729 from the plate of 1735–1738'
+    : eraId === 'c1600' ? 'is carried back to c. 1600 from the plate of 1735–1738' : 'is carried forward from the plate of 1735–1738'
+  const plateGradeIt = eraId === 'c1729' ? 'è riportata al 1729 circa dalla tavola del 1735–1738'
+    : eraId === 'c1600' ? 'è riportata al 1600 circa dalla tavola del 1735–1738' : 'è riportata in avanti dalla tavola del 1735–1738'
   return {
     label: bi('Poveglia · bell tower of San Vitale', 'Poveglia · campanile di San Vitale'),
     note: bi('Of the old pieve of San Vitale only the bell tower survives, kept as a lighthouse. Visentini’s plate of 1735–1738 shows it with a pyramid roof, and a photograph of 2024 a tall octagonal brick spire. The model stands on today’s mapped outline and rises to the top the 2008 surface model measures.',

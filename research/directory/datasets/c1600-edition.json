@@ -6,8 +6,8 @@
       "it": "Come la cottura costruisce il 1600 circa"
     },
     "summary": {
-      "en": "The build decisions for the c. 1600 edition that the research packet leaves to the bake: the rule that builds c. 1600 back from c. 1729, the treatment of each dated change between 1500 and c. 1729 that is not simply kept (the Ghetto Novissimo enclosure kept, the works under way in 1600 marked as sites, the Procuratie Nuove cut back to ten arcades, San Giorgio’s façade marked), the San Stae site reverted from its landmark model, and the bilingual notes and grades of the sites.",
-      "it": "Le decisioni di costruzione dell’edizione del 1600 circa che il pacchetto di ricerca lascia alla cottura: la regola che ricostruisce il 1600 circa a ritroso dal 1729 circa, il trattamento di ciascun cambiamento datato tra il 1500 e il 1729 circa che non viene semplicemente mantenuto (la recinzione del Ghetto Novissimo mantenuta, i cantieri aperti nel 1600 segnati come siti, le Procuratie Nuove ridotte a dieci arcate, la facciata di San Giorgio segnata), il sito di San Stae ripristinato in base al suo modello, e le note e i gradi bilingui dei siti."
+      "en": "The build decisions for the c. 1600 edition that the research packet leaves to the bake: the rule that builds c. 1600 back from c. 1729, the treatment of each dated change between 1500 and c. 1729 that is not simply kept (the Ghetto Novissimo enclosure kept, the works under way in 1600 marked as sites, the Procuratie Nuove cut back to ten arcades, San Giorgio’s façade marked), the San Stae site reverted from its landmark model, and the bilingual notes and grades of the sites, and the decision for each dated island event between 1600 and 1729 that builds the five island areas back from their c. 1729 inputs: Palazzo Giustinian at Murano and Burano’s bell tower reverted to their 1500 state, the rest kept or recorded as undrawn.",
+      "it": "Le decisioni di costruzione dell’edizione del 1600 circa che il pacchetto di ricerca lascia alla cottura: la regola che ricostruisce il 1600 circa a ritroso dal 1729 circa, il trattamento di ciascun cambiamento datato tra il 1500 e il 1729 circa che non viene semplicemente mantenuto (la recinzione del Ghetto Novissimo mantenuta, i cantieri aperti nel 1600 segnati come siti, le Procuratie Nuove ridotte a dieci arcate, la facciata di San Giorgio segnata), il sito di San Stae ripristinato in base al suo modello, e le note e i gradi bilingui dei siti, e la decisione per ciascun evento insulare datato tra il 1600 e il 1729 che ricostruisce le cinque aree insulari a ritroso dai loro dati del 1729 circa: Palazzo Giustinian a Murano e il campanile di Burano riportati al loro stato del 1500, gli altri mantenuti o registrati come non disegnati."
     },
     "editions": [
       "1500",
@@ -15,12 +15,17 @@
       "c1729"
     ],
     "areas": [
+      "burano-torcello",
       "cannaregio",
       "castello",
       "dorsoduro",
       "giudecca",
+      "lido",
+      "minor-islands",
+      "murano",
       "san-marco",
       "san-polo",
+      "sant-erasmo",
       "santa-croce"
     ],
     "places": [
