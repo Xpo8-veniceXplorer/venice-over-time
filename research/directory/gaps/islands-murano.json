@@ -6,12 +6,12 @@
     ],
     "status": "archive",
     "text": {
-      "en": "The Napoleonic sheets of 1807–1816 are the best source for carrying Murano back to c. 1729, before the suppressions of 1806–1810 and the demolitions that followed. The ASVe shows the series only on reading-room terminals, and whether Murano forms its own group was not checked.",
-      "it": "I fogli napoleonici del 1807–1816 sono la fonte migliore per riportare Murano al 1729 circa, prima delle soppressioni del 1806–1810 e delle demolizioni successive. L’Archivio di Stato mostra la serie solo dalle postazioni della sala di studio, e non si è verificato se Murano formi un gruppo a sé."
+      "en": "The Napoleonic sheets of 1807–1816 record Murano around 1810, after the suppressions of 1806–1810 had begun but before most of the demolitions dated here. Carried back to c. 1729 they support only C. The ASVe shows the series only on reading-room terminals, and neither the Murano sheets’ own survey date nor whether Murano forms its own group was checked.",
+      "it": "I fogli napoleonici del 1807–1816 registrano Murano intorno al 1810, dopo l’inizio delle soppressioni del 1806–1810 ma prima della maggior parte delle demolizioni qui datate. Riportati al 1729 circa danno solo C. L’Archivio di Stato mostra la serie solo dalle postazioni della sala di studio, e non si sono verificati né la data di rilievo dei fogli di Murano né se Murano formi un gruppo a sé."
     },
     "settle": {
-      "en": "A reading-room consultation or reproduction order of the Murano sheets, recording which churches, convents and palaces stood and where.",
-      "it": "Una consultazione in sala o un ordine di riproduzione dei fogli di Murano, che registri quali chiese, conventi e palazzi esistevano e dove."
+      "en": "A reading-room consultation or reproduction order of the Murano sheets, recording their survey date and which churches, convents and palaces stood and where.",
+      "it": "Una consultazione in sala o un ordine di riproduzione dei fogli di Murano, che registri la data di rilievo e quali chiese, conventi e palazzi esistevano e dove."
     },
     "holder": "Archivio di Stato di Venezia",
     "notes": [
@@ -98,12 +98,12 @@
     ],
     "status": "source",
     "text": {
-      "en": "No dated plan or photograph of Murano for 1913 was found. The IGM 1:25,000 sheet that covers Murano, and its survey and edition dates, were not identified.",
-      "it": "Non si è trovata alcuna pianta o fotografia di Murano datata al 1913. Non si è identificata la tavoletta IGM 1:25.000 che copre Murano, né le sue date di rilievo e di edizione."
+      "en": "No dated plan or photograph of Murano for 1913 was found. Murano lies on IGM 1:25,000 sheet 51 II NE “Venezia”, but no edition of that sheet between 1887 and 1920 was found online.",
+      "it": "Non si è trovata alcuna pianta o fotografia di Murano datata al 1913. Murano sta sulla tavoletta IGM 1:25.000 51 II NE «Venezia», ma non si è trovata in rete un’edizione della tavoletta tra il 1887 e il 1920."
     },
     "settle": {
-      "en": "The IGM sheet covering Murano in an edition between 1887 and 1920, or a dated plan or photographs of Murano around 1913.",
-      "it": "La tavoletta IGM che copre Murano in un’edizione tra il 1887 e il 1920, oppure una pianta o fotografie datate di Murano intorno al 1913."
+      "en": "An edition of IGM sheet 51 II NE between 1887 and 1920 with its survey date, or a dated plan or photographs of Murano around 1913.",
+      "it": "Un’edizione della tavoletta IGM 51 II NE tra il 1887 e il 1920 con la data di rilievo, oppure una pianta o fotografie datate di Murano intorno al 1913."
     },
     "notes": [
       "research/notes/registers/islands-murano.md"
@@ -123,6 +123,61 @@
       "en": "A reading of the Murano records in a browser, recording each building’s dating, storeys and roof, and the cadastral basis of the dates.",
       "it": "Una lettura delle schede di Murano in un browser, che registri per ciascun edificio la datazione, i piani e il tetto, e la base catastale delle date."
     },
+    "notes": [
+      "research/notes/registers/islands-murano.md"
+    ]
+  },
+  {
+    "id": "islands-murano-san-mattia-islet",
+    "places": [
+      "early-murano"
+    ],
+    "status": "source",
+    "text": {
+      "en": "San Mattia stood on its own walled islet north of Murano in 1500, inside today’s Sacca San Mattia. Its outline and position before the fills are known only from the woodcut and later views. The events place it with a label point on today’s Fondamenta San Mattia, which is not its site.",
+      "it": "San Mattia sorgeva su una propria isoletta murata a nord di Murano nel 1500, dentro l’odierna Sacca San Mattia. Il suo perimetro e la sua posizione prima delle colmate sono noti solo dalla xilografia e da vedute successive. Gli eventi la indicano con un punto d’etichetta sull’odierna fondamenta San Mattia, che non è il suo sito."
+    },
+    "settle": {
+      "en": "A historical fit of the islet: the woodcut fitted with held-out points, the Napoleonic sheets, or the Austrian sheets once the island clearance is confirmed.",
+      "it": "Un adattamento storico dell’isoletta: la xilografia adattata con punti di controllo, i fogli napoleonici, o i fogli austriaci quando l’autorizzazione per le isole sarà confermata."
+    },
+    "notes": [
+      "research/notes/registers/islands-murano.md"
+    ]
+  },
+  {
+    "id": "islands-murano-iron-lighthouse-site",
+    "places": [
+      "early-murano"
+    ],
+    "status": "source",
+    "text": {
+      "en": "The iron lighthouse of 1912 stood inland of the stone tower that replaced it in 1934–1936. Its site is held: the event gives the present tower as a reference point only.",
+      "it": "Il faro in ferro del 1912 sorgeva più all’interno della torre in pietra che lo sostituì nel 1934–1936. Il sito resta in sospeso: l’evento dà la torre attuale solo come punto di riferimento."
+    },
+    "settle": {
+      "en": "A dated plan or photograph of 1912–1934 showing the iron tower and its keeper’s boat shelter.",
+      "it": "Una pianta o fotografia datata del 1912–1934 che mostri il traliccio in ferro e la cavana del guardiano."
+    },
+    "notes": [
+      "research/notes/registers/islands-murano.md"
+    ]
+  },
+  {
+    "id": "islands-murano-1997-orthophoto-date",
+    "places": [
+      "early-murano"
+    ],
+    "status": "source",
+    "text": {
+      "en": "The national black-and-white orthophoto (layer “1994”) is recorded as flown in August 1996 over the city, but its flight-date query over Murano failed with a server error on 11 December 2026, and its redistribution terms are unresolved. Until both are settled it grades presence at B, not footprints at A.",
+      "it": "L’ortofoto nazionale in bianco e nero (strato «1994») risulta volata nell’agosto 1996 sulla città, ma la richiesta della data di volo su Murano è fallita per un errore del server l’11 dicembre 2026 e i termini di ridistribuzione non sono chiariti. Finché entrambi non sono risolti dà la presenza di grado B, non impronte di grado A."
+    },
+    "settle": {
+      "en": "A successful flight-date query over Murano, or the AIMA metadata for the flight, and the terms for reuse of the image.",
+      "it": "Una richiesta della data di volo su Murano andata a buon fine, o i metadati AIMA del volo, e i termini di riuso dell’immagine."
+    },
+    "holder": "Ministero dell'Ambiente (Geoportale Nazionale)",
     "notes": [
       "research/notes/registers/islands-murano.md"
     ]
