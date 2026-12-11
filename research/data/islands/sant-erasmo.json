@@ -1,13 +1,9 @@
 {
   "area": "sant-erasmo",
   "note": "The dated input of this island area for the city bake. Each edition from 1500 to 1997 that it supplies draws island buildings, land and water; an edition it leaves out draws no island building. Schema: research/notes/city/islands-bake.md. Evidence: research/notes/registers/islands-sant-erasmo.md.",
-  "detailedSites": {
+  "sites": {
     "forte-sant-andrea": {
-      "stock": [
-        "island-ctrn-94a8cbf2-32d2-43c5-a889-c42cafc18ab7",
-        "island-osm-way-959080482",
-        "island-osm-way-959080483"
-      ]
+      "clearance": {"type": "Polygon", "coordinates": [[[12.38165, 45.4342333], [12.3816358, 45.4342524], [12.3816297, 45.4342483], [12.3815083, 45.4343397], [12.3814781, 45.4343915], [12.3816103, 45.4344788], [12.3816783, 45.4344575], [12.3817985, 45.4343671], [12.3818322, 45.4343423], [12.3818357, 45.4343412], [12.3818365, 45.4343884], [12.3818343, 45.434407], [12.3818781, 45.434583], [12.381888, 45.4346309], [12.3818979, 45.4347016], [12.3819006, 45.4347351], [12.381902, 45.4348215], [12.3818973, 45.4349298], [12.3825494, 45.4353491], [12.3823439, 45.4358339], [12.3824134, 45.4358808], [12.3826397, 45.43533], [12.381995, 45.4348957], [12.381998, 45.4348256], [12.3819989, 45.4347309], [12.3819902, 45.4346454], [12.3819721, 45.4345488], [12.3819469, 45.4344584], [12.3818898, 45.4343214], [12.3818878, 45.4343199], [12.3819304, 45.4342906], [12.3817297, 45.4341551], [12.3816825, 45.4341902], [12.381688, 45.4341938], [12.3815704, 45.4341748], [12.3814416, 45.4341565], [12.381315, 45.4341462], [12.3811625, 45.4341404], [12.3810512, 45.4341424], [12.3809447, 45.4341476], [12.3808822, 45.434153], [12.380277, 45.4337364], [12.3799905, 45.4338382], [12.3800135, 45.4338774], [12.3802914, 45.4337807], [12.3803046, 45.4337888], [12.3803077, 45.4337925], [12.3803089, 45.4337967], [12.3803071, 45.4338046], [12.3803174, 45.4338117], [12.3803009, 45.4338237], [12.3808527, 45.4342177], [12.3809973, 45.4342071], [12.3810537, 45.434204], [12.3811157, 45.434203], [12.3811663, 45.4342035], [12.3812948, 45.4342085], [12.3813828, 45.4342143], [12.3815182, 45.4342287], [12.381576, 45.4342366], [12.3816019, 45.4342338], [12.38165, 45.4342333]]]}
     }
   },
   "editions": {
@@ -15,9 +11,13 @@
       "keep": [],
       "surfaces": [
         {
-          "id": "certosa-ground-1500",
+          "id": "certosa-ground",
           "kind": "land",
           "geometry": {"type": "Polygon", "coordinates": [[[12.3738114, 45.4320889], [12.3739189, 45.4327076], [12.3746208, 45.4330825], [12.3751284, 45.4336742], [12.3751832, 45.4337525], [12.3755272, 45.433747], [12.3757291, 45.4338072], [12.3758806, 45.4339312], [12.3767187, 45.4341225], [12.3772589, 45.4343032], [12.3776224, 45.4344556], [12.377991, 45.4346433], [12.3782384, 45.4348276], [12.3785009, 45.4351429], [12.3786827, 45.4354476], [12.3787332, 45.4356169], [12.378701, 45.4357622], [12.3786225, 45.4359376], [12.378519, 45.4361155], [12.3783262, 45.4362608], [12.3781262, 45.4363778], [12.3780543, 45.4363783], [12.3779856, 45.4363585], [12.377847, 45.4361876], [12.3775429, 45.4363132], [12.3776424, 45.436461], [12.3776437, 45.4365181], [12.3776055, 45.4365586], [12.3770067, 45.4367663], [12.3761954, 45.4371048], [12.3752976, 45.4375251], [12.375219, 45.4374229], [12.3750385, 45.4374593], [12.374926, 45.4374357], [12.3748392, 45.4373169], [12.3736936, 45.4354595], [12.3735974, 45.4350985], [12.3711191, 45.4340084], [12.3681269, 45.4327919], [12.3679949, 45.4326926], [12.3678415, 45.4321635], [12.3680593, 45.4321204], [12.368594, 45.4318412], [12.3687878, 45.4316774], [12.3689265, 45.4315977], [12.3695548, 45.4312982], [12.3696874, 45.4312977], [12.3700797, 45.4313286], [12.3718153, 45.4315772], [12.3718592, 45.4315626], [12.3718765, 45.4315864], [12.3733492, 45.4317977], [12.3735926, 45.4318632], [12.3736157, 45.4320552], [12.3738114, 45.4320889]]]},
+          "label": {
+            "en": "Ground of the Certosa",
+            "it": "Suolo della Certosa"
+          },
           "note": {
             "en": "The Certosa's ground is drawn on today's island outline, OpenStreetMap way 23077631 version 31. The documents date a priory here from 1199, Visentini's plate of 1735–38 shows the monastery and Denaix's survey of 1809–1811 the island with its monastery, fields and vineyards, so the island's presence and position are C. No open dated source gives its shoreline: Denaix cannot be traced while its reuse is open, and land is reported reclaimed after 1485, so the outline is D. The ground carries no building, since the monastery's footprint is held and no present outline on the island is drawn before Today.",
             "it": "Il suolo della Certosa è disegnato sul contorno odierno dell'isola, elemento OpenStreetMap 23077631, versione 31. I documenti datano qui un priorato dal 1199, la lastra di Visentini del 1735–38 mostra il monastero e il rilievo di Denaix del 1809–1811 l'isola con il monastero, i campi e le vigne, perciò presenza e posizione dell'isola sono C. Nessuna fonte aperta datata ne dà la linea di riva: Denaix non si può ricalcare finché il riuso resta aperto, e si riferiscono terreni bonificati dopo il 1485, perciò il contorno è D. Il suolo non porta edifici: il sedime del monastero resta in sospeso e nessuna sagoma odierna dell'isola è disegnata prima di Oggi."
@@ -95,9 +95,13 @@
       },
       "surfaces": [
         {
-          "id": "certosa-ground-c1729",
+          "id": "certosa-ground",
           "kind": "land",
           "geometry": {"type": "Polygon", "coordinates": [[[12.3738114, 45.4320889], [12.3739189, 45.4327076], [12.3746208, 45.4330825], [12.3751284, 45.4336742], [12.3751832, 45.4337525], [12.3755272, 45.433747], [12.3757291, 45.4338072], [12.3758806, 45.4339312], [12.3767187, 45.4341225], [12.3772589, 45.4343032], [12.3776224, 45.4344556], [12.377991, 45.4346433], [12.3782384, 45.4348276], [12.3785009, 45.4351429], [12.3786827, 45.4354476], [12.3787332, 45.4356169], [12.378701, 45.4357622], [12.3786225, 45.4359376], [12.378519, 45.4361155], [12.3783262, 45.4362608], [12.3781262, 45.4363778], [12.3780543, 45.4363783], [12.3779856, 45.4363585], [12.377847, 45.4361876], [12.3775429, 45.4363132], [12.3776424, 45.436461], [12.3776437, 45.4365181], [12.3776055, 45.4365586], [12.3770067, 45.4367663], [12.3761954, 45.4371048], [12.3752976, 45.4375251], [12.375219, 45.4374229], [12.3750385, 45.4374593], [12.374926, 45.4374357], [12.3748392, 45.4373169], [12.3736936, 45.4354595], [12.3735974, 45.4350985], [12.3711191, 45.4340084], [12.3681269, 45.4327919], [12.3679949, 45.4326926], [12.3678415, 45.4321635], [12.3680593, 45.4321204], [12.368594, 45.4318412], [12.3687878, 45.4316774], [12.3689265, 45.4315977], [12.3695548, 45.4312982], [12.3696874, 45.4312977], [12.3700797, 45.4313286], [12.3718153, 45.4315772], [12.3718592, 45.4315626], [12.3718765, 45.4315864], [12.3733492, 45.4317977], [12.3735926, 45.4318632], [12.3736157, 45.4320552], [12.3738114, 45.4320889]]]},
+          "label": {
+            "en": "Ground of the Certosa",
+            "it": "Suolo della Certosa"
+          },
           "note": {
             "en": "The Certosa's ground is drawn on today's island outline, OpenStreetMap way 23077631 version 31. The documents date a priory here from 1199, Visentini's plate of 1735–38 shows the monastery and Denaix's survey of 1809–1811 the island with its monastery, fields and vineyards, so the island's presence and position are C. No open dated source gives its shoreline: Denaix cannot be traced while its reuse is open, and land is reported reclaimed after 1485, so the outline is D. The ground carries no building, since the monastery's footprint is held and no present outline on the island is drawn before Today.",
             "it": "Il suolo della Certosa è disegnato sul contorno odierno dell'isola, elemento OpenStreetMap 23077631, versione 31. I documenti datano qui un priorato dal 1199, la lastra di Visentini del 1735–38 mostra il monastero e il rilievo di Denaix del 1809–1811 l'isola con il monastero, i campi e le vigne, perciò presenza e posizione dell'isola sono C. Nessuna fonte aperta datata ne dà la linea di riva: Denaix non si può ricalcare finché il riuso resta aperto, e si riferiscono terreni bonificati dopo il 1485, perciò il contorno è D. Il suolo non porta edifici: il sedime del monastero resta in sospeso e nessuna sagoma odierna dell'isola è disegnata prima di Oggi."
@@ -187,9 +191,13 @@
       },
       "surfaces": [
         {
-          "id": "certosa-ground-1846",
+          "id": "certosa-ground",
           "kind": "land",
           "geometry": {"type": "Polygon", "coordinates": [[[12.3738114, 45.4320889], [12.3739189, 45.4327076], [12.3746208, 45.4330825], [12.3751284, 45.4336742], [12.3751832, 45.4337525], [12.3755272, 45.433747], [12.3757291, 45.4338072], [12.3758806, 45.4339312], [12.3767187, 45.4341225], [12.3772589, 45.4343032], [12.3776224, 45.4344556], [12.377991, 45.4346433], [12.3782384, 45.4348276], [12.3785009, 45.4351429], [12.3786827, 45.4354476], [12.3787332, 45.4356169], [12.378701, 45.4357622], [12.3786225, 45.4359376], [12.378519, 45.4361155], [12.3783262, 45.4362608], [12.3781262, 45.4363778], [12.3780543, 45.4363783], [12.3779856, 45.4363585], [12.377847, 45.4361876], [12.3775429, 45.4363132], [12.3776424, 45.436461], [12.3776437, 45.4365181], [12.3776055, 45.4365586], [12.3770067, 45.4367663], [12.3761954, 45.4371048], [12.3752976, 45.4375251], [12.375219, 45.4374229], [12.3750385, 45.4374593], [12.374926, 45.4374357], [12.3748392, 45.4373169], [12.3736936, 45.4354595], [12.3735974, 45.4350985], [12.3711191, 45.4340084], [12.3681269, 45.4327919], [12.3679949, 45.4326926], [12.3678415, 45.4321635], [12.3680593, 45.4321204], [12.368594, 45.4318412], [12.3687878, 45.4316774], [12.3689265, 45.4315977], [12.3695548, 45.4312982], [12.3696874, 45.4312977], [12.3700797, 45.4313286], [12.3718153, 45.4315772], [12.3718592, 45.4315626], [12.3718765, 45.4315864], [12.3733492, 45.4317977], [12.3735926, 45.4318632], [12.3736157, 45.4320552], [12.3738114, 45.4320889]]]},
+          "label": {
+            "en": "Ground of the Certosa",
+            "it": "Suolo della Certosa"
+          },
           "note": {
             "en": "The Certosa's ground is drawn on today's island outline, OpenStreetMap way 23077631 version 31. The documents date a priory here from 1199, Visentini's plate of 1735–38 shows the monastery and Denaix's survey of 1809–1811 the island with its monastery, fields and vineyards, so the island's presence and position are C. No open dated source gives its shoreline: Denaix cannot be traced while its reuse is open, and land is reported reclaimed after 1485, so the outline is D. The ground carries no building, since the monastery's footprint is held and no present outline on the island is drawn before Today.",
             "it": "Il suolo della Certosa è disegnato sul contorno odierno dell'isola, elemento OpenStreetMap 23077631, versione 31. I documenti datano qui un priorato dal 1199, la lastra di Visentini del 1735–38 mostra il monastero e il rilievo di Denaix del 1809–1811 l'isola con il monastero, i campi e le vigne, perciò presenza e posizione dell'isola sono C. Nessuna fonte aperta datata ne dà la linea di riva: Denaix non si può ricalcare finché il riuso resta aperto, e si riferiscono terreni bonificati dopo il 1485, perciò il contorno è D. Il suolo non porta edifici: il sedime del monastero resta in sospeso e nessuna sagoma odierna dell'isola è disegnata prima di Oggi."
@@ -299,9 +307,13 @@
       },
       "surfaces": [
         {
-          "id": "certosa-ground-c1863",
+          "id": "certosa-ground",
           "kind": "land",
           "geometry": {"type": "Polygon", "coordinates": [[[12.3738114, 45.4320889], [12.3739189, 45.4327076], [12.3746208, 45.4330825], [12.3751284, 45.4336742], [12.3751832, 45.4337525], [12.3755272, 45.433747], [12.3757291, 45.4338072], [12.3758806, 45.4339312], [12.3767187, 45.4341225], [12.3772589, 45.4343032], [12.3776224, 45.4344556], [12.377991, 45.4346433], [12.3782384, 45.4348276], [12.3785009, 45.4351429], [12.3786827, 45.4354476], [12.3787332, 45.4356169], [12.378701, 45.4357622], [12.3786225, 45.4359376], [12.378519, 45.4361155], [12.3783262, 45.4362608], [12.3781262, 45.4363778], [12.3780543, 45.4363783], [12.3779856, 45.4363585], [12.377847, 45.4361876], [12.3775429, 45.4363132], [12.3776424, 45.436461], [12.3776437, 45.4365181], [12.3776055, 45.4365586], [12.3770067, 45.4367663], [12.3761954, 45.4371048], [12.3752976, 45.4375251], [12.375219, 45.4374229], [12.3750385, 45.4374593], [12.374926, 45.4374357], [12.3748392, 45.4373169], [12.3736936, 45.4354595], [12.3735974, 45.4350985], [12.3711191, 45.4340084], [12.3681269, 45.4327919], [12.3679949, 45.4326926], [12.3678415, 45.4321635], [12.3680593, 45.4321204], [12.368594, 45.4318412], [12.3687878, 45.4316774], [12.3689265, 45.4315977], [12.3695548, 45.4312982], [12.3696874, 45.4312977], [12.3700797, 45.4313286], [12.3718153, 45.4315772], [12.3718592, 45.4315626], [12.3718765, 45.4315864], [12.3733492, 45.4317977], [12.3735926, 45.4318632], [12.3736157, 45.4320552], [12.3738114, 45.4320889]]]},
+          "label": {
+            "en": "Ground of the Certosa",
+            "it": "Suolo della Certosa"
+          },
           "note": {
             "en": "The Certosa's ground is drawn on today's island outline, OpenStreetMap way 23077631 version 31. The documents date a priory here from 1199, Visentini's plate of 1735–38 shows the monastery and Denaix's survey of 1809–1811 the island with its monastery, fields and vineyards, so the island's presence and position are C. No open dated source gives its shoreline: Denaix cannot be traced while its reuse is open, and land is reported reclaimed after 1485, so the outline is D. The ground carries no building, since the monastery's footprint is held and no present outline on the island is drawn before Today.",
             "it": "Il suolo della Certosa è disegnato sul contorno odierno dell'isola, elemento OpenStreetMap 23077631, versione 31. I documenti datano qui un priorato dal 1199, la lastra di Visentini del 1735–38 mostra il monastero e il rilievo di Denaix del 1809–1811 l'isola con il monastero, i campi e le vigne, perciò presenza e posizione dell'isola sono C. Nessuna fonte aperta datata ne dà la linea di riva: Denaix non si può ricalcare finché il riuso resta aperto, e si riferiscono terreni bonificati dopo il 1485, perciò il contorno è D. Il suolo non porta edifici: il sedime del monastero resta in sospeso e nessuna sagoma odierna dell'isola è disegnata prima di Oggi."
@@ -416,9 +428,13 @@
       },
       "surfaces": [
         {
-          "id": "certosa-ground-c1886",
+          "id": "certosa-ground",
           "kind": "land",
           "geometry": {"type": "Polygon", "coordinates": [[[12.3738114, 45.4320889], [12.3739189, 45.4327076], [12.3746208, 45.4330825], [12.3751284, 45.4336742], [12.3751832, 45.4337525], [12.3755272, 45.433747], [12.3757291, 45.4338072], [12.3758806, 45.4339312], [12.3767187, 45.4341225], [12.3772589, 45.4343032], [12.3776224, 45.4344556], [12.377991, 45.4346433], [12.3782384, 45.4348276], [12.3785009, 45.4351429], [12.3786827, 45.4354476], [12.3787332, 45.4356169], [12.378701, 45.4357622], [12.3786225, 45.4359376], [12.378519, 45.4361155], [12.3783262, 45.4362608], [12.3781262, 45.4363778], [12.3780543, 45.4363783], [12.3779856, 45.4363585], [12.377847, 45.4361876], [12.3775429, 45.4363132], [12.3776424, 45.436461], [12.3776437, 45.4365181], [12.3776055, 45.4365586], [12.3770067, 45.4367663], [12.3761954, 45.4371048], [12.3752976, 45.4375251], [12.375219, 45.4374229], [12.3750385, 45.4374593], [12.374926, 45.4374357], [12.3748392, 45.4373169], [12.3736936, 45.4354595], [12.3735974, 45.4350985], [12.3711191, 45.4340084], [12.3681269, 45.4327919], [12.3679949, 45.4326926], [12.3678415, 45.4321635], [12.3680593, 45.4321204], [12.368594, 45.4318412], [12.3687878, 45.4316774], [12.3689265, 45.4315977], [12.3695548, 45.4312982], [12.3696874, 45.4312977], [12.3700797, 45.4313286], [12.3718153, 45.4315772], [12.3718592, 45.4315626], [12.3718765, 45.4315864], [12.3733492, 45.4317977], [12.3735926, 45.4318632], [12.3736157, 45.4320552], [12.3738114, 45.4320889]]]},
+          "label": {
+            "en": "Ground of the Certosa",
+            "it": "Suolo della Certosa"
+          },
           "note": {
             "en": "The Certosa's ground is drawn on today's island outline, OpenStreetMap way 23077631 version 31. The documents date a priory here from 1199, Visentini's plate of 1735–38 shows the monastery and Denaix's survey of 1809–1811 the island with its monastery, fields and vineyards, so the island's presence and position are C. No open dated source gives its shoreline: Denaix cannot be traced while its reuse is open, and land is reported reclaimed after 1485, so the outline is D. The ground carries no building, since the monastery's footprint is held and no present outline on the island is drawn before Today.",
             "it": "Il suolo della Certosa è disegnato sul contorno odierno dell'isola, elemento OpenStreetMap 23077631, versione 31. I documenti datano qui un priorato dal 1199, la lastra di Visentini del 1735–38 mostra il monastero e il rilievo di Denaix del 1809–1811 l'isola con il monastero, i campi e le vigne, perciò presenza e posizione dell'isola sono C. Nessuna fonte aperta datata ne dà la linea di riva: Denaix non si può ricalcare finché il riuso resta aperto, e si riferiscono terreni bonificati dopo il 1485, perciò il contorno è D. Il suolo non porta edifici: il sedime del monastero resta in sospeso e nessuna sagoma odierna dell'isola è disegnata prima di Oggi."
@@ -538,9 +554,13 @@
       },
       "surfaces": [
         {
-          "id": "certosa-ground-1913",
+          "id": "certosa-ground",
           "kind": "land",
           "geometry": {"type": "Polygon", "coordinates": [[[12.3738114, 45.4320889], [12.3739189, 45.4327076], [12.3746208, 45.4330825], [12.3751284, 45.4336742], [12.3751832, 45.4337525], [12.3755272, 45.433747], [12.3757291, 45.4338072], [12.3758806, 45.4339312], [12.3767187, 45.4341225], [12.3772589, 45.4343032], [12.3776224, 45.4344556], [12.377991, 45.4346433], [12.3782384, 45.4348276], [12.3785009, 45.4351429], [12.3786827, 45.4354476], [12.3787332, 45.4356169], [12.378701, 45.4357622], [12.3786225, 45.4359376], [12.378519, 45.4361155], [12.3783262, 45.4362608], [12.3781262, 45.4363778], [12.3780543, 45.4363783], [12.3779856, 45.4363585], [12.377847, 45.4361876], [12.3775429, 45.4363132], [12.3776424, 45.436461], [12.3776437, 45.4365181], [12.3776055, 45.4365586], [12.3770067, 45.4367663], [12.3761954, 45.4371048], [12.3752976, 45.4375251], [12.375219, 45.4374229], [12.3750385, 45.4374593], [12.374926, 45.4374357], [12.3748392, 45.4373169], [12.3736936, 45.4354595], [12.3735974, 45.4350985], [12.3711191, 45.4340084], [12.3681269, 45.4327919], [12.3679949, 45.4326926], [12.3678415, 45.4321635], [12.3680593, 45.4321204], [12.368594, 45.4318412], [12.3687878, 45.4316774], [12.3689265, 45.4315977], [12.3695548, 45.4312982], [12.3696874, 45.4312977], [12.3700797, 45.4313286], [12.3718153, 45.4315772], [12.3718592, 45.4315626], [12.3718765, 45.4315864], [12.3733492, 45.4317977], [12.3735926, 45.4318632], [12.3736157, 45.4320552], [12.3738114, 45.4320889]]]},
+          "label": {
+            "en": "Ground of the Certosa",
+            "it": "Suolo della Certosa"
+          },
           "note": {
             "en": "The Certosa's ground is drawn on today's island outline, OpenStreetMap way 23077631 version 31. The documents date a priory here from 1199, Visentini's plate of 1735–38 shows the monastery and Denaix's survey of 1809–1811 the island with its monastery, fields and vineyards, so the island's presence and position are C. No open dated source gives its shoreline: Denaix cannot be traced while its reuse is open, and land is reported reclaimed after 1485, so the outline is D. The ground carries no building, since the monastery's footprint is held and no present outline on the island is drawn before Today.",
             "it": "Il suolo della Certosa è disegnato sul contorno odierno dell'isola, elemento OpenStreetMap 23077631, versione 31. I documenti datano qui un priorato dal 1199, la lastra di Visentini del 1735–38 mostra il monastero e il rilievo di Denaix del 1809–1811 l'isola con il monastero, i campi e le vigne, perciò presenza e posizione dell'isola sono C. Nessuna fonte aperta datata ne dà la linea di riva: Denaix non si può ricalcare finché il riuso resta aperto, e si riferiscono terreni bonificati dopo il 1485, perciò il contorno è D. Il suolo non porta edifici: il sedime del monastero resta in sospeso e nessuna sagoma odierna dell'isola è disegnata prima di Oggi."
@@ -666,9 +686,13 @@
       },
       "surfaces": [
         {
-          "id": "certosa-ground-1997",
+          "id": "certosa-ground",
           "kind": "land",
           "geometry": {"type": "Polygon", "coordinates": [[[12.3738114, 45.4320889], [12.3739189, 45.4327076], [12.3746208, 45.4330825], [12.3751284, 45.4336742], [12.3751832, 45.4337525], [12.3755272, 45.433747], [12.3757291, 45.4338072], [12.3758806, 45.4339312], [12.3767187, 45.4341225], [12.3772589, 45.4343032], [12.3776224, 45.4344556], [12.377991, 45.4346433], [12.3782384, 45.4348276], [12.3785009, 45.4351429], [12.3786827, 45.4354476], [12.3787332, 45.4356169], [12.378701, 45.4357622], [12.3786225, 45.4359376], [12.378519, 45.4361155], [12.3783262, 45.4362608], [12.3781262, 45.4363778], [12.3780543, 45.4363783], [12.3779856, 45.4363585], [12.377847, 45.4361876], [12.3775429, 45.4363132], [12.3776424, 45.436461], [12.3776437, 45.4365181], [12.3776055, 45.4365586], [12.3770067, 45.4367663], [12.3761954, 45.4371048], [12.3752976, 45.4375251], [12.375219, 45.4374229], [12.3750385, 45.4374593], [12.374926, 45.4374357], [12.3748392, 45.4373169], [12.3736936, 45.4354595], [12.3735974, 45.4350985], [12.3711191, 45.4340084], [12.3681269, 45.4327919], [12.3679949, 45.4326926], [12.3678415, 45.4321635], [12.3680593, 45.4321204], [12.368594, 45.4318412], [12.3687878, 45.4316774], [12.3689265, 45.4315977], [12.3695548, 45.4312982], [12.3696874, 45.4312977], [12.3700797, 45.4313286], [12.3718153, 45.4315772], [12.3718592, 45.4315626], [12.3718765, 45.4315864], [12.3733492, 45.4317977], [12.3735926, 45.4318632], [12.3736157, 45.4320552], [12.3738114, 45.4320889]]]},
+          "label": {
+            "en": "Ground of the Certosa",
+            "it": "Suolo della Certosa"
+          },
           "note": {
             "en": "The Certosa's ground is drawn on today's island outline, OpenStreetMap way 23077631 version 31. The documents date a priory here from 1199, Visentini's plate of 1735–38 shows the monastery and Denaix's survey of 1809–1811 the island with its monastery, fields and vineyards, so the island's presence and position are C. No open dated source gives its shoreline: Denaix cannot be traced while its reuse is open, and land is reported reclaimed after 1485, so the outline is D. The ground carries no building, since the monastery's footprint is held and no present outline on the island is drawn before Today.",
             "it": "Il suolo della Certosa è disegnato sul contorno odierno dell'isola, elemento OpenStreetMap 23077631, versione 31. I documenti datano qui un priorato dal 1199, la lastra di Visentini del 1735–38 mostra il monastero e il rilievo di Denaix del 1809–1811 l'isola con il monastero, i campi e le vigne, perciò presenza e posizione dell'isola sono C. Nessuna fonte aperta datata ne dà la linea di riva: Denaix non si può ricalcare finché il riuso resta aperto, e si riferiscono terreni bonificati dopo il 1485, perciò il contorno è D. Il suolo non porta edifici: il sedime del monastero resta in sospeso e nessuna sagoma odierna dell'isola è disegnata prima di Oggi."

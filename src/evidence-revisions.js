@@ -282,11 +282,10 @@ for (const [event, sourceIds] of fillSources) {
 
 export const revisions = {
   ...eventRevisions,
+  ...islandRevisions,
   ...waterfrontRevisions,
   ...giudecca1846Revisions,
   ...giudecca1863Revisions,
-  // The dated land and water of the island areas' inputs (research/data/islands/<area>.json).
-  ...islandRevisions,
   'redentore-pre-church-site': {
     ...revision('giudecca', 0, 0, 'Giudecca waterfront before Il Redentore',
       'Riva della Giudecca prima del Redentore', redentoreSources, [], bi(

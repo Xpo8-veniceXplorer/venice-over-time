@@ -10,6 +10,8 @@ import { balbiEvidenceFor, balbiId } from './balbi-evidence.js'
 import { cityPavingAttributes, cityPavingFor, cityPavingId, cityPavingLabel } from './city-paving.js'
 import { cityGardenEvidence } from './city-gardens.js'
 import { cityCemeteryEvidence } from './city-cemetery.js'
+import { buranoTorcelloEvidence } from './burano-torcello-evidence.js'
+import { santAndreaFortEvidence } from './sant-andrea-fort-evidence.js'
 import { areaReview } from './area-review.js'
 import { islandAreas, islandCoverage } from './island-evidence.js'
 export { reviewStages } from './area-review.js'
@@ -22,7 +24,6 @@ import { giudecca1997FeatureIds, giudeccaEvidence } from './giudecca-evidence.js
 import { dieciSaviChimney } from './dieci-savi-chimney.js'
 import { doganaEvidence, doganaEvidenceFor } from './dogana-c1729-evidence.js'
 import { carminiEdition, carminiEvidence, carminiTowerId } from './carmini-1846-evidence.js'
-import { santAndreaFortEvidence, santAndreaFortId, santAndreaFortState } from './sant-andrea-fort-evidence.js'
 import { fondacoTurchiEdition, fondacoTurchiEvidence, fondacoTurchiId } from './fondaco-turchi-evidence.js'
 import { fondaco1913Evidence } from './fondaco-1913-evidence.js'
 import { ordinaryReviewRecord, ordinaryReviewSource } from './ordinary-review.js'
@@ -262,6 +263,10 @@ export function featureEvidence(eraId, id) {
   if (garden) return garden
   const cemetery = cityCemeteryEvidence(eraId, id)
   if (cemetery) return cemetery
+  const island = buranoTorcelloEvidence(eraId, id)
+  if (island) return island
+  const fort = santAndreaFortEvidence(eraId, id)
+  if (fort) return fort
   if (id === cityPavingId) {
     const paving = cityPavingFor(eraId)
     if (!paving) return undefined
@@ -293,8 +298,6 @@ export function featureEvidence(eraId, id) {
       'Il museo data A 4 007 all’ottobre 1912. L’edizione del 1913 ripropone l’aspetto visibile nella lastra.') }
     return record
   }
-  const fort = santAndreaFortEvidence(eraId, id)
-  if (fort) return fort
   if (eraId === carminiEdition && id === carminiTowerId) {
     const { label, note, attributes } = carminiEvidence
     const sourceIds = [...new Set(Object.values(attributes).flatMap(attribute => attribute.sourceIds))]
@@ -430,10 +433,13 @@ export function featureEvidence(eraId, id) {
     const sourceIds = uniqueLinks([...new Set([...revision.sourceIds, ...events.flatMap(({ sourceIds }) => sourceIds)])])
     const state = edition >= first && edition <= last ? 'present' : 'outside-edition'
     // Revisions are flat surfaces of water, ground, paving, decks or track, so by default they have no roof.
-    const grades = revision.grades ? evidenceAttributes.map(attribute => revision.grades[attribute]) : volume ? 'CCDDDC' : 'CCCNCC'
+    // An island surface keeps each edition's own grades (src/island-evidence.js).
+    const dated = revision.editions?.[eraId]
+    const own = dated?.grades ?? revision.grades
+    const grades = own ? evidenceAttributes.map(attribute => own[attribute]) : volume ? 'CCDDDC' : 'CCCNCC'
     const record = entry(id, area, state, label, grades, sourceIds, note, events)
     if (!volume && record.attributes.roof.grade === 'N') record.attributes.roof.note = openSurface
-    Object.assign(record.attributes, revision.attributes)
+    Object.assign(record.attributes, dated?.attributes ?? revision.attributes)
     return record
   }
   if (eraId === sanLorenzo1500.edition && id === sanLorenzo1500.id) {
@@ -784,13 +790,9 @@ export const coverageRows = Object.entries(productionAreas).flatMap(([areaId, { 
       // An island area has its own stock and dated input, not the city's pipelines (src/island-evidence.js).
       const island = islandCoverage(/** @type {keyof typeof islandAreas} */ (areaId), eraId)
       const { review, status } = areaReview(areaId, eraId)
-      // The area's dated surfaces and its detailed site in this edition.
-      const featureIds = [...revisionIds(eraId).filter((id) => revisions[id].area === areaId),
-        ...(areaId === 'sant-erasmo' && santAndreaFortState(eraId) ? [santAndreaFortId] : [])]
-      const sourceIds = [...new Set([...island.sourceIds, ...featureIds.flatMap((id) => featureEvidence(eraId, id).sourceIds)])]
       return {
         area: name, label: islandAreas[/** @type {keyof typeof islandAreas} */ (areaId)].label, areaId, eraId, extent, owner: name,
-        review, status, geometry: island.note, featureIds, sourceIds, eventIds: [],
+        review, status, geometry: island.note, featureIds: island.featureIds ?? [], sourceIds: island.sourceIds, eventIds: [],
         candidateSourceIds: island.candidateSourceIds, grades: island.grades, gaps: [check],
         // A city row's optional audits and historical notes have no island counterpart yet.
         fixedPacketAudit: undefined, fixedAudit: undefined, historicalNote: undefined, additionalHistoricalNotes: undefined,

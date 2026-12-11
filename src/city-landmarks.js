@@ -16,9 +16,10 @@ import { sanPoloMarketC1729 } from './san-polo-market-c1729.js'
 import { railwayApproach1846 } from './railway-1846-approach.js'
 import { frari1913Edition, frari1913Landmark } from './frari-1913.js'
 import { sanGiorgio1913Crossing } from './san-giorgio-1913.js'
-import { santAndreaFort } from './sant-andrea-fort.js'
 import { LandmarkGeometry } from './landmark-geometry.js'
 import { arsenaleGate } from './scene-location.js'
+import { buranoTorcelloLandmarks } from './burano-torcello-sites.js'
+import { santAndreaFort } from './sant-andrea-fort.js'
 
 const years = new Map(editions('en').map(({ id, year }) => [id, year]))
 
@@ -313,7 +314,8 @@ export function landmarkDefinitions(eraId) {
   const scalzi = scalziDefinition(year)
   if (scalzi) landmarks.push(scalzi)
   if (year >= 2008) landmarks.push({ id: 'ponte-della-costituzione', coordinate: [12.319437, 45.438842], bearing: -52, build: overview => costituzione(overview) })
-  // The detailed site of the sant-erasmo island area, in the form its dated input records.
+  landmarks.push(...buranoTorcelloLandmarks(eraId))
+  // The Sant'Andrea fort, the sant-erasmo area's detailed site, in the form its dated input records.
   const fort = santAndreaFort(eraId)
   if (fort) landmarks.push(fort)
   return landmarks

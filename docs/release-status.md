@@ -202,7 +202,7 @@ CI runs lint, typecheck, `npm test` and the build, but not the browser suite. #3
 | Usability: sharing, keyboard, both languages, the original print, slow or missing assets, no WebGL | Done | E2e: the missing roof asset retries, the missing city tile recovery, "WebGL failure leaves dated observations and citations readable", keyboard place selection, and "keeps the early record and its citation readable without WebGL or JavaScript". | The phone run, row 19 |
 | Publication: tests, typecheck, lint, build and e2e on the release candidate | Done | See [Checks on the candidate](#checks-on-the-candidate). | — |
 | Publication: validate feature dates, manifests, source links and asset references | Done | `scripts/validate.js` runs in the build. `test/release.test.js` checks manifests and damaged assets. `npm run check:links` checks the external source URLs. Links into this repository return 404 while it is private ([row 26](human-actions.md#actions)). | Person: row 26. |
-| Publication: restore the preceding manifest once in staging | Done locally | The candidate was published over `main`'s collection (`82dc893b`), rolled back and restored. Redirects were `307 no-store` at every switch. Pinned candidate URLs stayed `200 immutable` during the rollback, and all 2,526 and 2,441 bodies matched their manifests. | Person: [row 20](human-actions.md#actions) on the public host. |
+| Publication: restore the preceding manifest once in staging | Done locally and on the AWS host | The candidate was published over `main`'s collection (`82dc893b`), rolled back and restored. Redirects were `307 no-store` at every switch. Pinned candidate URLs stayed `200 immutable` during the rollback, and all 2,526 and 2,441 bodies matched their manifests. On 11 December 2026 the same drill passed behind the preview password at `vx-old-map.venicexplorer.com` ([row 20](human-actions.md#actions)). | Person: opening the AWS host to everyone ([row 20](human-actions.md#actions)). |
 | Corrections after launch identify the feature and edition | Done | E2e: "a sampled building reopens at its recorded camera with a readable feature ID". | — |
 | Rights and credits for every source | Human-only | Every city evidence source has a rights statement. `node scripts/rights-check.mjs dist` maps every file in the candidate's manifest to a row of [Rights](rights.md). See [Rights](#rights). | Person: rows 1–11, 15–18 and 22–25 for the material each names, and row 20 for the final check of the distributed assets. |
 | Italian and English text | Done | See [Italian and English](#italian-and-english). | A native proof is optional ([row 21](human-actions.md#actions)). |
@@ -237,7 +237,7 @@ CI runs lint, typecheck, `npm test` and the build, but not the browser suite. #3
 
 - **Before public release:**
   - row 19: the phone run and its budgets;
-  - row 20: acceptance, the host, the public rollback drill and the final rights check of the distributed assets;
+  - row 20: acceptance and the final rights check of the distributed assets, then opening the AWS host to everyone;
   - row 26: the move to the `VeniceXplorer` organisation, making the repository public, and the agents' account.
 - **To publish geometry derived from the Austrian sheets, and the sheets' measured errors:** row 1.
 - **Upgrades:** rows 2–18, 22–25 and 27–29 raise specific grades or allow images to be shown. The current release is graded without them. Row 21 (specialist and native proof) is optional.

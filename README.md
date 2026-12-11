@@ -45,7 +45,7 @@ npm run test:e2e
 npm run preview
 ```
 
-To run the browser suite with a local Chrome installation, set `PLAYWRIGHT_CHROMIUM_CHANNEL=chrome`. The build validates source records, footprints, tile availability and bilingual observations. Serve the contents of `dist/` at the root of a static host. Preserve its directories and serve both language index files. Publish the complete build together. A previous build or Git revision reproduces the previous collection.
+To run the browser suite with a local Chrome installation, set `PLAYWRIGHT_CHROMIUM_CHANNEL=chrome`. The build validates source records, footprints, tile availability and bilingual observations. Serve the contents of `dist/` at the root of a static host. Preserve its directories and serve both language index files. Publish the complete build together. A previous build or Git revision reproduces the previous collection. The atlas's own host is AWS, at `vx-old-map.venicexplorer.com` ([publish and restore on AWS](docs/city-release-handoff.md#publish-and-restore-on-aws)).
 
 Archive permissions, purchases, the physical-phone run, public deployment and optional specialist reviews need a person. They are listed with their status and drafts in [Human-only actions](docs/human-actions.md).
 

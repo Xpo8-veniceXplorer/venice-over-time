@@ -1,0 +1,1407 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ponte di Rialto · Research directory</title>
+<meta name="description" content="Static mockup: the Ponte di Rialto place page in the VeniceXplorer research directory, Visual view.">
+<style>
+:root{
+  font-family:'Roboto Variable',Roboto,'Helvetica Neue',Arial,sans-serif;color:#1d2530;font-synthesis:none;
+  --ink:#1d2530;--body:#3b4452;
+  --dark:#14314f;--navy:#0f3f63;--pale:#f3f4f6;--brick:#970610;--rose:#fdecec;--sand:#f7f7f8;--line:#e5e7eb;--muted:#65687b;
+  --lagoon:#d7e9ea;--land:#fbfaf6;--parch:#efe3c8;--parch2:#e7dabf;
+  --gA:#167d75;--gB:#5477ad;--gC:#c69338;--gD:#a74661;--gN:#9ca3af;
+  --q-source:#a74661;--q-archive:#5477ad;--q-contested:#c69338;--q-rights:#65687b;
+  --wrap:1376px;--pad:32px;--mono:ui-monospace,'SF Mono',Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+
+html,body{margin:0;background:#fff}
+body{-webkit-font-smoothing:antialiased}
+a{color:var(--dark)}
+h1,h2,h3,h4,p,ol,ul,dl,dd,figure{margin:0}
+ol,ul{padding:0;list-style:none}
+:focus-visible{outline:3px solid #126baf;outline-offset:2px}
+.icon{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.sprite{position:absolute;width:0;height:0;overflow:hidden}
+.mono{font-family:var(--mono);font-size:.72rem;color:var(--muted);overflow-wrap:anywhere}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 var(--pad)}
+.rule{display:inline-block;width:22px;height:3px;border-radius:3px;background:var(--brick);flex:none}
+.kbd{display:inline-grid;place-items:center;min-width:22px;height:22px;padding:0 6px;border:1px solid var(--line);border-bottom-width:2px;border-radius:6px;background:#fff;color:var(--muted);font-size:.68rem;font-weight:700;line-height:1}
+.axis-scroll,.graph-scroll,.strip-scroll,.tbl-scroll{position:relative}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* Buttons and chips */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:38px;padding:0 14px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--dark);font:inherit;font-size:.84rem;font-weight:500;text-decoration:none;white-space:nowrap;cursor:pointer}
+.btn .icon{width:17px;height:17px}
+.btn:hover{border-color:#c9ced6;background:var(--sand)}
+.btn.primary{background:var(--brick);border-color:var(--brick);color:#fff;font-weight:700}
+.btn.primary:hover{background:#7f050d}
+.btn.navy{background:var(--navy);border-color:var(--navy);color:#fff;font-weight:700}
+.btn.navy:hover{background:var(--dark)}
+.btn.quiet{border-color:transparent;background:transparent;padding:0 8px;font-weight:600}
+.btn.quiet:hover{background:var(--pale)}
+.btn.sm{min-height:32px;padding:0 11px;font-size:.78rem}
+.btn.sm .icon{width:15px;height:15px}
+.chip{display:inline-flex;align-items:center;gap:5px;padding:2px 8px;border-radius:6px;background:var(--pale);color:var(--dark);font-size:.7rem;font-weight:650;line-height:1.55;white-space:nowrap;text-decoration:none}
+.chip .icon{width:12px;height:12px;stroke-width:2.3}
+a.chip:hover{background:#e7e9ed}
+.dp{display:inline-flex;align-items:center;padding:2px 8px;border-radius:6px;background:var(--rose);color:var(--brick);font-size:.7rem;font-weight:700;line-height:1.55;white-space:nowrap;text-decoration:none}
+a.dp:hover{background:#f9dcdc}
+.dp--more{background:var(--pale);color:var(--muted)}
+.dp--prop{background:#fff;border:1px dashed #d4b3b5;color:#8a4a50;line-height:1.4}
+.qs{display:inline-flex;align-items:center;gap:6px;padding:2px 8px;border-radius:6px;font-size:.7rem;font-weight:700;line-height:1.55;white-space:nowrap;text-decoration:none}
+.qs::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.qs--source{background:#f6e6eb;color:var(--q-source)}
+.qs--archive{background:#e8eef7;color:var(--q-archive)}
+.qs--contested{background:#f8efdc;color:#93691b}
+.qs--rights{background:var(--pale);color:var(--q-rights)}
+.rb{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:6px;font-size:.7rem;font-weight:650;line-height:1.55;white-space:nowrap}
+.rb--cleared{background:#e3f1ef;color:#11615b}
+.rb--holder{background:#e8eef7;color:#3c5d92}
+.rb--unverified{background:#f8efdc;color:#80601d}
+.g{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:6px;background:var(--grade);color:#fff;font-size:.72rem;font-weight:700;flex:none}
+.gA{--grade:var(--gA)}.gB{--grade:var(--gB)}.gC{--grade:var(--gC)}.gD{--grade:var(--gD)}.gN{--grade:var(--gN)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;font-size:.74rem;color:var(--muted)}
+.legend>span{display:inline-flex;align-items:center;gap:6px}
+.legend .g{width:18px;height:18px;font-size:.62rem;border-radius:5px}
+
+/* Shared research-directory header */
+.hdr{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,440px) minmax(0,1fr);grid-template-areas:"brand search actions";align-items:center;gap:24px;height:72px;padding:0 32px;background:#fff;border-bottom:1px solid var(--line)}
+.hdr-brand{grid-area:brand;display:flex;align-items:center;gap:14px;min-width:0;text-decoration:none}
+.hdr-brand img{display:block;height:40px;width:auto}
+.hdr-div{flex:none;width:1px;height:32px;background:var(--line)}
+.hdr-title{min-width:0}
+.hdr-title b{display:block;color:var(--dark);font-size:1.02rem;font-weight:700;letter-spacing:-.01em;white-space:nowrap}
+.hdr-title small{display:block;margin-top:2px;color:var(--muted);font-size:.72rem;font-weight:500;white-space:nowrap}
+.hdr-search{grid-area:search;display:flex;align-items:center;gap:9px;height:40px;padding:0 8px 0 12px;border:1px solid var(--line);border-radius:10px;background:var(--sand);color:#8a8d9b;font-size:.875rem;text-decoration:none}
+.hdr-search .icon{width:17px;height:17px;color:var(--muted)}
+.hdr-search span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hdr-search:hover{border-color:#c9ced6;background:#fff}
+.hdr-actions{grid-area:actions;display:flex;align-items:center;justify-content:flex-end;gap:8px}
+.hdr-actions .btn{min-height:36px}
+
+/* Breadcrumb and view toggle */
+.crumbbar{display:flex;align-items:center;justify-content:space-between;gap:12px 20px;flex-wrap:wrap;padding-top:18px}
+.crumbs{display:flex;align-items:center;flex-wrap:wrap;gap:6px;font-size:.8rem;color:var(--muted)}
+.crumbs a{color:var(--muted);text-decoration:none;font-weight:500}
+.crumbs a:hover{color:var(--brick)}
+.crumbs [aria-current]{color:var(--dark);font-weight:600}
+.crumbs .sep{color:#b9bcc6}
+.views{display:inline-flex;align-items:center;gap:10px}
+.views small{font-size:.72rem;color:var(--muted);font-weight:600}
+.seg{display:inline-flex;padding:4px;background:var(--pale);border-radius:9px;gap:2px}
+.seg a{display:inline-flex;align-items:center;gap:7px;min-height:34px;padding:0 14px;border-radius:7px;color:var(--dark);font-size:.84rem;font-weight:500;text-decoration:none;white-space:nowrap}
+.seg a .icon{width:16px;height:16px}
+.seg a:hover{background:#e9eaee}
+.seg a[aria-current=page]{background:#fff;color:var(--brick);font-weight:700;box-shadow:0 1px 3px #0000001f}
+
+/* Hero */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:56px;align-items:center;padding-top:36px;padding-bottom:56px}
+.kicker{display:flex;align-items:center;gap:10px;font-size:.78rem;font-weight:700;color:var(--brick);letter-spacing:.02em}
+.kicker span{display:inline-flex;align-items:center;gap:6px;color:var(--muted);font-weight:600}
+.kicker span .icon{width:15px;height:15px}
+.hero h1{margin-top:14px;font-size:3.4rem;line-height:1.02;letter-spacing:-.035em;color:var(--dark)}
+.aka{margin-top:12px;font-size:1.02rem;color:var(--muted)}
+.aka b{color:var(--body);font-weight:500}
+.coords{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin-top:10px;font-size:.78rem;color:var(--muted)}
+.coords code{font-family:var(--mono);font-size:.76rem;color:var(--body)}
+.coords a{color:var(--muted);font-weight:500}
+.coords a:hover{color:var(--brick)}
+.lede{margin-top:22px;max-width:56ch;font-size:1.06rem;line-height:1.62;color:var(--body)}
+.stats{display:flex;flex-wrap:wrap;gap:0;margin-top:28px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.stat{flex:1 1 0;min-width:96px;padding:14px 16px 13px 0;text-decoration:none;color:inherit}
+.stat+.stat{padding-left:16px;border-left:1px solid var(--line)}
+.stat b{display:block;font-size:1.7rem;line-height:1.05;color:var(--dark);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.stat b small{font-size:.9rem;color:var(--muted);font-weight:600;letter-spacing:0}
+.stat span{display:block;margin-top:5px;font-size:.76rem;color:var(--muted);font-weight:500;line-height:1.3}
+.stat:hover b{color:var(--brick)}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+.fig{position:relative}
+.fig-frame{border-radius:18px;overflow:hidden;background:var(--parch);box-shadow:0 1px 0 #0000000a}
+.hero-eng{display:block;width:100%;height:auto}
+.hero-eng .h{fill:none;stroke:#6f5232;stroke-width:1.15;stroke-linecap:round;stroke-linejoin:round}
+.hero-eng .hf{fill:none;stroke:#9a7d58;stroke-width:.65;stroke-linecap:round;stroke-linejoin:round}
+.hero-eng .far{opacity:.5}
+.hero-eng .refl{stroke-dasharray:3 4;opacity:.55}
+.hero-eng .fill{fill:#efe3c8;stroke:none}
+.inset{position:absolute;left:-22px;bottom:58px;width:176px;padding:6px;border-radius:12px;background:#fff;box-shadow:0 12px 28px -10px #14314f40,0 0 0 1px #14314f0d}
+.inset svg{display:block;width:100%;height:auto;border-radius:7px}
+.inset p{display:flex;justify-content:space-between;align-items:center;gap:6px;padding:6px 4px 2px;font-size:.7rem;color:var(--muted)}
+.inset b{color:var(--dark);font-size:.74rem}
+.figcap{display:flex;justify-content:space-between;gap:16px;margin-top:12px;font-size:.76rem;line-height:1.5;color:var(--muted)}
+.figcap b{color:var(--dark);font-weight:600}
+.figcap span:last-child{flex:none;white-space:nowrap}
+
+/* Sticky section nav */
+.secnav{position:sticky;top:0;z-index:20;background:#ffffffeb;backdrop-filter:saturate(1.4) blur(8px);-webkit-backdrop-filter:saturate(1.4) blur(8px);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.secnav .wrap{display:flex;align-items:center;gap:4px;overflow-x:auto;scrollbar-width:none}
+.secnav .wrap::-webkit-scrollbar{display:none}
+.secnav a{position:relative;display:inline-flex;align-items:center;gap:7px;min-height:54px;padding:0 14px;color:var(--body);font-size:.88rem;font-weight:500;text-decoration:none;white-space:nowrap}
+.secnav a i{font-style:normal;font-size:.72rem;color:var(--muted);font-weight:600}
+.secnav a:hover{color:var(--brick)}
+.secnav a[aria-current=true]{color:var(--brick);font-weight:700}
+.secnav a[aria-current=true]::after{content:"";position:absolute;left:14px;right:14px;bottom:-1px;height:3px;border-radius:3px 3px 0 0;background:var(--brick)}
+.secnav .spacer{flex:1}
+.secnav .mini{display:inline-flex;align-items:center;gap:8px;color:var(--muted);font-size:.78rem;font-weight:600;white-space:nowrap}
+.secnav .mini .icon{width:16px;height:16px}
+
+/* Sections */
+.sec{padding:88px 0 8px;scroll-margin-top:56px}
+.sh{display:flex;align-items:flex-end;justify-content:space-between;gap:20px 40px;flex-wrap:wrap;margin-bottom:34px}
+.sh>div:first-child{max-width:760px}
+.eyebrow{display:flex;align-items:center;gap:9px;font-size:.74rem;font-weight:700;color:var(--brick);letter-spacing:.06em;text-transform:uppercase}
+.sh h2{margin-top:12px;font-size:2.1rem;line-height:1.12;letter-spacing:-.025em;color:var(--dark)}
+.sh h2 .n{font-size:1.2rem;color:var(--muted);font-weight:500;letter-spacing:0;margin-left:6px}
+.sh p{margin-top:12px;font-size:1rem;line-height:1.62;color:var(--body)}
+.keyrow{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:.76rem;color:var(--muted)}
+.keyrow span{display:inline-flex;align-items:center;gap:7px}
+.k-obs,.k-note{display:inline-block;width:11px;height:11px;border-radius:50%;border:2px solid var(--brick);background:#fff}
+.k-obs{background:var(--brick)}
+.k-range{display:inline-block;width:26px;height:8px;border-radius:4px;background:repeating-linear-gradient(90deg,#c69338 0 4px,transparent 4px 7px)}
+
+/* Story: time axis */
+.axis-scroll{overflow-x:auto;margin:0 -12px;padding:4px 12px 10px;scrollbar-width:thin}
+.axis{position:relative;min-width:1180px;height:346px}
+.evl{position:absolute;display:flex;flex-direction:column;gap:2px;width:max-content;max-width:8.7%;min-height:44px;padding:1px 9px 0;text-decoration:none;color:var(--ink);border-color:#d9b9bb}
+.evl--L{border-left:1.5px solid #d9b9bb}
+.evl--R{border-right:1.5px solid #d9b9bb;text-align:right;align-items:flex-end}
+.evl::after{content:"";position:absolute;top:100%;height:var(--drop);width:1.5px;background:#d9b9bb}
+.evl--L::after{left:-1.5px}
+.evl--R::after{right:-1.5px}
+.evl--obs{border-color:#c46a71}
+.evl--obs::after{background:#c46a71}
+.evl b{font-size:.8rem;color:var(--dark);white-space:nowrap;line-height:1.2}
+.evl span{font-size:.72rem;color:var(--body);line-height:1.3}
+.evl:hover b{color:var(--brick)}
+.ax-line{position:absolute;left:0;right:0;height:2px;margin-top:-1px;background:#d3d7de;border-radius:2px}
+.ax-range{position:absolute;height:8px;border-radius:4px;background:repeating-linear-gradient(90deg,#c69338 0 4px,transparent 4px 7px)}
+.mk{position:absolute;z-index:2;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:#fff;border:2px solid var(--brick)}
+.mk--obs{background:var(--brick);box-shadow:0 0 0 2px #fff}
+.lane{position:absolute;left:0;right:0;height:20px}
+.lane .ls{position:absolute;top:0;height:20px;display:flex;align-items:center;justify-content:center;overflow:hidden;border-radius:5px;font-size:.66rem;font-weight:700;white-space:nowrap;box-shadow:inset 0 0 0 1px #ffffff,inset 0 0 0 2px #0000}
+.lane .ls span{overflow:hidden;text-overflow:ellipsis;padding:0 7px}
+.ls--none{background:repeating-linear-gradient(135deg,#eef0f3 0 3px,#fff 3px 7px);color:var(--muted)}
+.ls--ferry{background:var(--lagoon);color:#2d5c60}
+.ls--boats{background:#efe0c2;color:#6d5330}
+.ls--timber{background:#e3c79b;color:#5b4122}
+.ls--stone{background:#d5dce3;color:#33475b}
+.tks{position:absolute;left:0;right:0;height:46px}
+.tk{position:absolute;top:0;display:flex;flex-direction:column;align-items:center;transform:translateX(-50%)}
+.tk i{display:block;width:1px;height:6px;background:#9ca3af}
+.tk--lo i{height:22px}
+.tk b{margin-top:2px;padding:1px 5px;border-radius:5px;font-size:.68rem;font-weight:600;color:var(--muted);white-space:nowrap;line-height:1.3}
+.tk--sel b{background:var(--rose);color:var(--brick);font-weight:700}
+.ebs{position:absolute;left:0;right:0;height:24px;border-top:1px solid var(--line)}
+.eb{position:absolute;top:0;height:24px;display:flex;align-items:center;justify-content:center;gap:5px;border-left:1px solid var(--line);font-size:.7rem;color:var(--muted);white-space:nowrap;overflow:hidden}
+.eb:first-child{border-left:0}
+.eb b{color:var(--dark);font-weight:650}
+.start-at{position:absolute;top:0;width:1px;height:1px}
+.swipe{display:none}
+.axis-note{margin-top:10px;font-size:.76rem;color:var(--muted)}
+
+/* Story: cards */
+.eras{margin-top:52px;display:grid;gap:56px}
+.era-row{display:grid;grid-template-columns:200px minmax(0,1fr);gap:36px;align-items:start}
+.era-head{position:sticky;top:76px;padding-top:4px}
+.era-head b{display:block;font-size:1.06rem;color:var(--dark);letter-spacing:-.01em}
+.era-head span{display:block;margin-top:4px;font-size:.78rem;color:var(--muted);line-height:1.5}
+.era-head i{display:block;width:28px;height:3px;border-radius:2px;margin-bottom:12px;background:var(--line)}
+.era-head i.lagoon{background:#9cc6c9}.era-head i.medieval{background:#d9b77e}.era-head i.republic{background:#c46a71}.era-head i.modern{background:#8aa0b6}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px 32px}
+.ev{min-width:0;scroll-margin-top:72px}
+.ev-ill{display:block;width:100%;height:auto;aspect-ratio:2/1;border-radius:12px;background:var(--parch)}
+.ev-when{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;margin-top:16px}
+.ev-when b{font-size:.95rem;color:var(--dark);letter-spacing:-.01em}
+.ev h3{margin-top:6px;font-size:1.08rem;line-height:1.3;color:var(--dark);letter-spacing:-.012em}
+.ev p.tx{margin-top:7px;font-size:.88rem;line-height:1.6;color:var(--body)}
+.ev-foot{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:12px}
+.ev--now .ev-ill{box-shadow:0 0 0 2px var(--brick)}
+.ev--now .ev-when b{color:var(--brick)}
+.obs-tag{display:inline-flex;align-items:center;gap:5px;font-size:.7rem;font-weight:600;color:var(--muted)}
+.obs-tag::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--brick)}
+.obs-tag--note::before{background:#fff;box-shadow:inset 0 0 0 2px var(--brick)}
+.ev-map{display:inline-flex;align-items:center;gap:4px;font-size:.7rem;font-weight:600;color:var(--dark);text-decoration:none;padding:2px 8px;border-radius:6px;background:var(--pale)}
+.ev-map .icon{width:12px;height:12px;stroke-width:2.3}
+.ev-map:hover{color:var(--brick)}
+.gp{display:inline-flex;align-items:center;gap:6px;padding:2px 8px 2px 3px;border-radius:7px;background:color-mix(in srgb,var(--grade) 12%,#fff);color:color-mix(in srgb,var(--grade) 80%,#000);font-size:.7rem;font-weight:650;line-height:1.55}
+.gp .g{width:18px;height:18px;font-size:.62rem;border-radius:5px}
+.bp{display:inline-flex;align-items:center;gap:5px;padding:2px 8px;border-radius:7px;border:1px solid var(--line);color:var(--body);font-size:.7rem;font-weight:600;line-height:1.45;white-space:nowrap}
+.src{display:inline-flex;align-items:center;gap:6px;max-width:100%;padding:3px 9px 3px 4px;border-radius:999px;background:#fff;border:1px solid var(--line);color:var(--dark);font-size:.72rem;font-weight:600;text-decoration:none;line-height:1.35}
+.src .icon{width:20px;height:20px;padding:3.5px;border-radius:50%;background:var(--rose);color:var(--brick);stroke-width:2.2}
+.src span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.src:hover{border-color:var(--brick);color:var(--brick)}
+.src--note .icon{background:var(--pale);color:var(--dark)}
+
+/* Forms */
+.strip-scroll{overflow-x:auto;margin:0 -12px;padding:4px 12px 12px;scrollbar-width:thin}
+.strip{display:grid;grid-template-columns:.82fr repeat(10,minmax(0,1fr));gap:10px;min-width:1260px}
+.fr{display:flex;flex-direction:column;gap:6px;min-width:0;padding:8px 8px 12px;border-radius:14px}
+.fr svg{display:block;width:100%;height:auto;aspect-ratio:3/2;border-radius:9px;background:var(--parch)}
+.fr .d{margin-top:4px;font-size:.9rem;font-weight:700;color:var(--dark)}
+.fr .n{font-size:.72rem;line-height:1.35;color:var(--body);min-height:2.7em}
+.mat{display:inline-flex;align-items:center;gap:5px;width:fit-content;font-style:normal;font-size:.66rem;font-weight:700;padding:1px 7px;border-radius:5px}
+.mat--timber{background:#f1e2c6;color:#6d4b22}
+.mat--stone{background:#e3e8ed;color:#33475b}
+.mat--none{background:var(--pale);color:var(--muted)}
+.g6{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:3px;margin-top:4px}
+.g6 .g{width:100%;height:20px;border-radius:4px;font-size:.66rem}
+.g6k{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:3px;font-size:.56rem;font-weight:700;color:#9a9dab;text-align:center}
+.g6--na{display:flex;align-items:center;justify-content:center;height:20px;margin-top:4px;border-radius:4px;border:1px dashed #d1d5db;font-size:.62rem;color:var(--muted);font-weight:600}
+.fr--now{background:var(--rose)}
+.fr--now .d{color:var(--brick)}
+.fr--none{opacity:.85}
+.fr--none svg{filter:saturate(.6)}
+.forms-key{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24px;align-items:center;margin-top:14px}
+.forms-key p{font-size:.76rem;color:var(--muted)}
+.tbl-scroll{overflow-x:auto;margin-top:44px;scrollbar-width:thin}
+.forms{width:100%;min-width:900px;border-collapse:collapse;font-size:.84rem}
+.forms caption{text-align:left;padding-bottom:12px;font-size:1.02rem;font-weight:700;color:var(--dark)}
+.forms caption span{display:block;margin-top:4px;font-size:.78rem;font-weight:400;color:var(--muted)}
+.forms th,.forms td{padding:11px 10px;border-top:1px solid var(--line);text-align:left;vertical-align:middle}
+.forms thead th{border-top:0;font-size:.7rem;color:var(--muted);font-weight:700;letter-spacing:.02em}
+.forms thead th.c,.forms td.c{text-align:center}
+.forms tbody th{font-weight:700;color:var(--dark);white-space:nowrap}
+.forms td.srcs{font-size:.76rem;color:var(--muted)}
+.forms td.go a{display:inline-flex;align-items:center;gap:4px;font-weight:600;font-size:.78rem;text-decoration:none}
+.forms td.go a:hover{color:var(--brick)}
+.forms td.go .icon{width:14px;height:14px}
+.forms tr.now{background:var(--rose)}
+.forms tr.now th,.forms tr.now td:nth-child(2){color:var(--brick)}
+.forms tr.pre td,.forms tr.pre th{color:var(--muted)}
+
+/* Sources graph */
+.src-layout{display:grid;grid-template-columns:minmax(0,1fr) 372px;gap:40px;align-items:start}
+.typebar{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:18px}
+.tp{display:inline-flex;align-items:center;gap:6px;min-height:32px;padding:0 11px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--dark);font-size:.76rem;font-weight:500;text-decoration:none;white-space:nowrap}
+.tp em{font-style:normal;color:var(--muted);font-size:.7rem;font-weight:600}
+.tp:hover{border-color:#c9ced6}
+.tp[aria-pressed=true]{background:var(--dark);border-color:var(--dark);color:#fff;font-weight:700}
+.tp[aria-pressed=true] em{color:#c9d3df}
+.graph-scroll{overflow-x:auto;margin:0 -12px;padding:0 12px 6px;scrollbar-width:thin}
+.graph{position:relative;min-width:860px}
+.sky{position:relative}
+.fan{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible}
+.fl{stroke:#0f3f63;stroke-opacity:.1;stroke-width:1;vector-effect:non-scaling-stroke}
+.fl--key{stroke-opacity:.34}
+.fl--sel{stroke:var(--brick);stroke-opacity:1;stroke-width:2}
+.ld{stroke:#14314f;stroke-opacity:.45;stroke-width:1;vector-effect:non-scaling-stroke}
+.ld--sel{stroke:var(--brick);stroke-opacity:.9}
+.dot{position:absolute;z-index:2;width:9px;height:9px;margin:-4.5px 0 0 -4.5px;border-radius:50%;background:#fff;border:1.5px solid var(--dark)}
+.dot:hover{background:var(--brick);border-color:var(--brick)}
+.dot--key{background:var(--dark)}
+.dot--open{border:1.5px dashed #8a8d9b}
+.dot--sel{z-index:3;width:15px;height:15px;margin:-7.5px 0 0 -7.5px;background:var(--brick);border:2px solid #fff;box-shadow:0 0 0 1.5px var(--brick),0 3px 8px #97061055}
+.slab{position:absolute;z-index:4;height:22px;padding:3px 8px;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--dark);font-size:.68rem;font-weight:600;white-space:nowrap;line-height:1.3}
+.slab--sel{border-color:var(--brick);color:var(--brick);font-weight:700;box-shadow:0 2px 8px #97061022}
+.graph .tks{position:relative;height:46px;border-top:2px solid #d3d7de}
+.graph .ebs{position:relative}
+.graph-key{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:16px;font-size:.74rem;color:var(--muted)}
+.graph-key span{display:inline-flex;align-items:center;gap:7px}
+.graph-key i{display:inline-block;width:9px;height:9px;border-radius:50%;border:1.5px solid var(--dark);background:#fff}
+.graph-key i.key{background:var(--dark)}
+.graph-key i.open{border-style:dashed;border-color:#8a8d9b}
+.graph-key i.sel{width:12px;height:12px;background:var(--brick);border:2px solid #fff;box-shadow:0 0 0 1.5px var(--brick)}
+.undated{margin-top:30px;padding-top:22px;border-top:1px solid var(--line)}
+.undated h3{font-size:.92rem;color:var(--dark)}
+.undated h3 span{color:var(--muted);font-weight:500}
+.undated p{margin-top:4px;font-size:.78rem;color:var(--muted)}
+.ulist{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.ulist a{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:8px;background:var(--sand);color:var(--dark);font-size:.76rem;font-weight:500;text-decoration:none}
+.ulist a small{color:var(--muted);font-size:.68rem}
+.ulist a:hover{background:var(--pale);color:var(--brick)}
+
+/* Source drawer */
+.drawer{position:sticky;top:76px;border-radius:18px;background:var(--sand);padding:18px 18px 20px}
+.drawer-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.drawer-top p{display:flex;align-items:center;gap:6px;font-size:.72rem;font-weight:700;color:var(--muted)}
+.drawer-top p .icon{width:15px;height:15px}
+.drawer-top a{display:grid;place-items:center;width:30px;height:30px;border-radius:8px;background:#fff;color:var(--muted)}
+.drawer-top a .icon{width:15px;height:15px}
+.d-eng{display:block;width:100%;height:96px;margin-top:12px;border-radius:12px;background:var(--parch)}
+.d-pills{display:flex;flex-wrap:wrap;gap:5px;margin-top:14px}
+.drawer h3{margin-top:10px;font-size:1.3rem;line-height:1.2;color:var(--dark);letter-spacing:-.015em}
+.drawer .by{margin-top:4px;font-size:.8rem;color:var(--muted)}
+.d-acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.drawer h4{margin-top:20px;font-size:.78rem;font-weight:700;color:var(--dark)}
+.drawer p.tx{margin-top:6px;font-size:.84rem;line-height:1.58;color:var(--body)}
+.rec{display:grid;grid-template-columns:70px minmax(0,1fr);gap:5px 12px;margin-top:8px;font-size:.8rem}
+.rec dt{color:var(--muted);font-weight:600}
+.rec dd{overflow-wrap:anywhere}
+.used{margin-top:8px;padding:12px;border-radius:12px;background:#fff}
+.used b{display:block;font-size:.82rem;color:var(--dark)}
+.used small{display:block;margin-top:2px;font-size:.72rem;color:var(--muted)}
+.used .g6{margin-top:10px}
+.used .g6 .g{height:22px}
+.used .g6k{margin-top:3px}
+.d-also{margin-top:8px;font-size:.78rem;color:var(--muted);line-height:1.5}
+.d-also b{color:var(--dark)}
+.cited{display:grid;gap:2px;margin-top:6px}
+.cited a{display:flex;gap:9px;align-items:flex-start;padding:7px 8px;border-radius:8px;text-decoration:none;color:var(--dark);font-size:.8rem;font-weight:500;line-height:1.35}
+.cited a:hover{background:#fff}
+.cited a .icon{width:16px;height:16px;margin-top:1px;color:var(--muted)}
+.cited a small{display:block;margin-top:2px;font-family:var(--mono);font-size:.66rem;color:var(--muted);overflow-wrap:anywhere}
+.d-more{display:inline-flex;margin-top:8px;font-size:.78rem;font-weight:700;color:var(--brick);text-decoration:none}
+
+/* Notes and data */
+.nd{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 56px}
+.nd h3{display:flex;align-items:baseline;gap:8px;padding-bottom:10px;font-size:.92rem;color:var(--dark);border-bottom:1px solid var(--line)}
+.nd h3 span{color:var(--muted);font-weight:500;font-size:.82rem}
+.nrow{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:12px;align-items:baseline;padding:12px 4px;border-bottom:1px solid var(--line);text-decoration:none;color:inherit}
+.nrow:hover{background:var(--sand)}
+.more-rows>summary{display:flex;align-items:center;gap:6px;padding:14px 4px;list-style:none;cursor:pointer;font-size:.84rem;font-weight:700;color:var(--brick)}
+.more-rows>summary::-webkit-details-marker{display:none}
+.more-rows>summary::after{content:"";width:6px;height:6px;margin-left:2px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg) translateY(-2px)}
+.more-rows[open]>summary{display:none}
+.nrow .icon{width:17px;height:17px;color:var(--muted);align-self:start;margin-top:1px}
+.nrow b{display:block;font-size:.88rem;font-weight:600;color:var(--dark);line-height:1.35}
+.nrow:hover b{color:var(--brick)}
+.nrow .mono{display:block;margin-top:2px}
+.nrow em{font-style:normal;font-size:.72rem;color:var(--muted);white-space:nowrap;text-align:right}
+.nrow em .lk{color:#8b3550}
+
+/* Questions */
+.qfilters{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:26px}
+.qf{display:inline-flex;align-items:center;gap:7px;min-height:34px;padding:0 13px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--dark);font-size:.8rem;font-weight:500;text-decoration:none;white-space:nowrap}
+.qf b{font-weight:700}
+.qf i{width:8px;height:8px;border-radius:50%}
+.qf:hover{border-color:#c9ced6}
+.qf[aria-pressed=true]{background:var(--dark);border-color:var(--dark);color:#fff}
+.qd--source{background:var(--q-source)}.qd--archive{background:var(--q-archive)}.qd--contested{background:var(--q-contested)}.qd--rights{background:var(--q-rights)}
+.qgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.q{display:flex;flex-direction:column;gap:12px;min-width:0;padding:20px;border-radius:16px;background:var(--sand)}
+.q-head{display:flex;flex-wrap:wrap;gap:5px;align-items:center}
+.prio{display:inline-flex;align-items:center;padding:2px 8px;border-radius:6px;background:#fff;border:1px dashed #c9ced6;color:var(--muted);font-size:.68rem;font-weight:600;line-height:1.45;white-space:nowrap}
+.q-id{margin-left:auto;font-family:var(--mono);font-size:.6rem;color:#a3a6b2;overflow-wrap:anywhere;text-align:right}
+.q-text{font-size:.92rem;line-height:1.52;color:var(--ink);font-weight:500}
+.q-settle{padding:10px 12px;border-radius:10px;background:#fff;font-size:.82rem;line-height:1.5;color:var(--body)}
+.q-settle b{display:block;margin-bottom:2px;font-size:.7rem;color:var(--dark)}
+.q-work{display:grid;gap:3px;font-size:.8rem;line-height:1.5}
+.q-work dt{display:flex;align-items:center;gap:6px;margin-top:4px;font-size:.7rem;font-weight:700;color:var(--dark)}
+.q-work dt .icon{width:13px;height:13px;color:var(--brick)}
+.q-work dd{color:var(--body)}
+.q-work .none{color:var(--muted)}
+.q-holder{display:flex;gap:7px;align-items:flex-start;font-size:.76rem;line-height:1.45;color:var(--muted)}
+.q-holder .icon{width:15px;height:15px;margin-top:1px}
+.q-holder b{color:var(--dark);margin-right:3px}
+.q-foot{display:flex;flex-direction:column;gap:10px;margin-top:auto}
+.q-note{display:flex;align-items:center;gap:8px;font-size:.78rem;font-weight:600;text-decoration:none;color:var(--dark)}
+.q-note .icon{width:16px;height:16px;color:var(--muted)}
+.q-note small{color:var(--muted);font-weight:500}
+.q-note:hover{color:var(--brick)}
+.q-acts{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding-top:12px;border-top:1px solid var(--line)}
+.q-acts .btn{min-height:32px;padding:0 10px;font-size:.78rem;background:#fff}
+.q-acts .btn .icon{width:15px;height:15px}
+.q--help{justify-content:center;background:#fff;border:1.5px dashed #d4d7dd}
+.q--help>.icon{width:26px;height:26px;color:var(--brick)}
+.q--help h3{font-size:1.05rem;line-height:1.3;color:var(--dark)}
+.q--help p{font-size:.86rem;line-height:1.55;color:var(--body)}
+.q--help .q-acts{border-top:0;padding-top:4px}
+.q-acts .btn.navy{background:var(--navy);border-color:var(--navy);color:#fff}
+
+/* Discussion */
+.dbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px}
+.dfilters{display:flex;flex-wrap:wrap;gap:6px}
+.sort{display:inline-flex;align-items:center;gap:8px;font-size:.76rem;color:var(--muted);font-weight:600}
+.sort .seg a{min-height:30px;padding:0 11px;font-size:.78rem}
+.dlayout{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:40px;align-items:start}
+.threads{border-top:1px solid var(--line)}
+.th{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 16px;padding:16px 14px;border-bottom:1px solid var(--line);text-decoration:none;color:inherit}
+.th:hover{background:var(--sand)}
+.th[aria-current=true]{background:var(--rose);border-radius:12px;border-bottom-color:transparent}
+.th-top{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.th b{grid-column:1/-1;font-size:.95rem;line-height:1.38;color:var(--dark)}
+.th[aria-current=true] b{color:var(--brick)}
+.th-meta{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;font-size:.74rem;color:var(--muted)}
+.th-meta .who{display:inline-flex;align-items:center;gap:6px;color:var(--body);font-weight:600}
+.th-stats{display:flex;align-items:center;gap:12px;font-size:.74rem;color:var(--muted);white-space:nowrap}
+.th-stats span{display:inline-flex;align-items:center;gap:4px}
+.th-stats .icon{width:14px;height:14px}
+.dt{display:inline-flex;align-items:center;padding:2px 8px;border-radius:6px;font-size:.68rem;font-weight:700;line-height:1.55;white-space:nowrap}
+.dt--question{background:#e8eef7;color:#3c5d92}
+.dt--correction{background:#f6e6eb;color:#8b3550}
+.dt--source{background:#e3f1ef;color:#11615b}
+.dt--general{background:var(--pale);color:var(--body)}
+.ds{display:inline-flex;align-items:center;gap:5px;padding:2px 8px;border-radius:999px;font-size:.68rem;font-weight:700;line-height:1.5;white-space:nowrap;border:1px solid var(--line);color:var(--body);background:#fff}
+.ds::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.ds--open{color:#3c5d92}
+.ds--answered{color:#11615b}
+.ds--correction{color:#8b3550}
+.ds--map{color:var(--brick);border-color:#f0c6c9;background:var(--rose)}
+.role{display:inline-flex;align-items:center;gap:4px;padding:1px 7px;border-radius:5px;font-size:.64rem;font-weight:700;line-height:1.5}
+.role--team{background:var(--navy);color:#fff}
+.role--contrib{background:var(--pale);color:var(--dark)}
+.av{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--parch2);color:#5e4728;font-size:.66rem;font-weight:700;flex:none}
+.av--team{background:var(--dark);color:#fff}
+.av-lg{width:34px;height:34px;font-size:.78rem}
+.thread{padding:4px 0}
+.thread h3{font-size:1.25rem;line-height:1.3;color:var(--dark);letter-spacing:-.015em}
+.thread .th-top{margin-bottom:10px}
+.linked{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:10px;font-size:.76rem;color:var(--muted)}
+.post{display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;padding:18px 0;border-bottom:1px solid var(--line)}
+.post:first-of-type{border-top:1px solid var(--line);margin-top:16px}
+.post--reply{padding-left:24px;grid-template-columns:34px minmax(0,1fr)}
+.post-head{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;font-size:.78rem;color:var(--muted)}
+.post-head b{color:var(--dark);font-size:.84rem}
+.post p{margin-top:6px;font-size:.88rem;line-height:1.6;color:var(--body)}
+.post-acts{display:flex;align-items:center;gap:4px;margin-top:8px}
+.post-acts a{display:inline-flex;align-items:center;gap:5px;padding:4px 8px;border-radius:7px;font-size:.74rem;font-weight:600;color:var(--muted);text-decoration:none}
+.post-acts a:hover{background:var(--pale);color:var(--dark)}
+.post-acts a .icon{width:14px;height:14px}
+.post-acts a.on{color:var(--brick)}
+.reply{margin-top:20px;padding:14px;border-radius:14px;background:var(--sand)}
+.reply label{display:block;font-size:.76rem;font-weight:700;color:var(--dark)}
+.reply textarea{display:block;width:100%;min-height:84px;margin-top:8px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;font:inherit;font-size:.86rem;resize:vertical}
+.reply-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-top:10px;font-size:.74rem;color:var(--muted)}
+.state{display:inline-flex;align-items:center;gap:6px;margin-top:26px;font-size:.66rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.state::before{content:"";width:16px;height:1px;background:#c9ced6}
+.signin{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:center;margin-top:8px;padding:16px;border-radius:14px;border:1px dashed #c9ced6;background:#fff}
+.signin .icon{width:22px;height:22px;color:var(--dark)}
+.signin b{display:block;font-size:.9rem;color:var(--dark)}
+.signin p{margin-top:2px;font-size:.8rem;color:var(--muted)}
+.signin .signin-f{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px}
+.signin input{flex:1 1 220px;min-width:0;height:38px;padding:0 12px;border:1px solid var(--line);border-radius:8px;font:inherit;font-size:.86rem}
+.modnote{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin-top:28px;padding-top:16px;border-top:1px solid var(--line);font-size:.78rem;color:var(--muted)}
+.modnote .icon{width:16px;height:16px}
+.modnote a{font-weight:600}
+
+/* Submit */
+.sub{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:56px;align-items:start}
+.form{display:grid;gap:26px}
+.fld>.lab{display:flex;align-items:baseline;gap:8px;font-size:.86rem;font-weight:700;color:var(--dark)}
+.fld>.lab small{font-weight:500;color:var(--muted);font-size:.76rem}
+.fld>.help{margin-top:3px;font-size:.76rem;color:var(--muted)}
+.opts{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.opt{position:relative;display:inline-flex}
+.opt input{position:absolute;opacity:0;width:1px;height:1px}
+.opt span{display:inline-flex;align-items:center;gap:7px;min-height:36px;padding:0 13px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--dark);font-size:.82rem;font-weight:500;cursor:pointer;white-space:nowrap}
+.opt span .icon{width:16px;height:16px}
+.opt input:checked+span{background:var(--dark);border-color:var(--dark);color:#fff;font-weight:700}
+.opt input:focus-visible+span{outline:3px solid #126baf;outline-offset:2px}
+.opt--sm span{min-height:30px;padding:0 10px;font-size:.76rem}
+.opt--big span{min-height:auto;padding:12px 16px;border-radius:12px;flex-direction:column;align-items:flex-start;gap:2px;white-space:normal}
+.opt--big span small{font-size:.72rem;font-weight:500;color:var(--muted)}
+.opt--big input:checked+span small{color:#c9d3df}
+.kinds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
+.kinds .opt,.kinds .opt span{width:100%}
+.about{margin-top:10px;padding:14px;border-radius:14px;background:var(--sand);display:grid;gap:12px}
+.about>div{display:grid;grid-template-columns:96px minmax(0,1fr);gap:10px;align-items:start}
+.about>div>span{padding-top:7px;font-size:.74rem;font-weight:700;color:var(--muted)}
+.about .opts{margin-top:0}
+.placechip{display:inline-flex;align-items:center;gap:8px;padding:5px 6px 5px 10px;border-radius:999px;background:#fff;border:1px solid var(--line);font-size:.82rem;font-weight:600;color:var(--dark);width:fit-content}
+.placechip .icon{width:16px;height:16px;color:var(--brick)}
+.placechip a{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--pale);color:var(--muted)}
+.placechip a .icon{width:12px;height:12px;color:inherit}
+.in{display:block;width:100%;height:42px;margin-top:10px;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:#fff;font:inherit;font-size:.88rem;color:var(--ink)}
+.in::placeholder,.ta::placeholder{color:#9a9dab}
+.ta{display:block;width:100%;min-height:110px;margin-top:10px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;font:inherit;font-size:.88rem;line-height:1.5;resize:vertical}
+.in--year{max-width:160px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) 180px;gap:16px}
+.drop{display:flex;align-items:center;gap:14px;margin-top:10px;padding:18px;border:1.5px dashed #c9ced6;border-radius:14px;background:#fff;cursor:pointer}
+.drop input{position:absolute;opacity:0;width:1px;height:1px}
+.drop .icon{width:26px;height:26px;color:var(--dark)}
+.drop b{display:block;font-size:.86rem;color:var(--dark)}
+.drop small{display:block;margin-top:2px;font-size:.74rem;color:var(--muted)}
+.drop:hover{border-color:var(--dark)}
+.rights{margin-top:12px;padding:14px;border-radius:14px;background:var(--sand);display:grid;gap:12px}
+.rights p{font-size:.8rem;font-weight:700;color:var(--dark)}
+.rights p small{display:block;font-weight:500;color:var(--muted);margin-top:2px}
+.selbox{display:block;width:100%;max-width:340px;height:38px;padding:0 10px;border:1px solid var(--line);border-radius:8px;background:#fff;font:inherit;font-size:.84rem;color:var(--ink)}
+.who-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;border-radius:12px;background:var(--sand);font-size:.82rem;color:var(--body)}
+.who-row b{color:var(--dark)}
+.who-row .icon{width:16px;height:16px;color:var(--gA)}
+.who-row span{display:inline-flex;align-items:center;gap:7px}
+.submit-row{display:flex;flex-wrap:wrap;align-items:center;gap:14px 18px}
+.submit-row p{flex:1 1 280px;font-size:.8rem;line-height:1.55;color:var(--muted)}
+.recent h3{display:flex;align-items:baseline;gap:8px;font-size:1.02rem;color:var(--dark)}
+.recent h3 span{font-weight:500;color:var(--muted);font-size:.84rem}
+.recent>p{margin-top:4px;font-size:.8rem;color:var(--muted)}
+.sublist{margin-top:14px;border-top:1px solid var(--line)}
+.si{padding:18px 0;border-bottom:1px solid var(--line)}
+.si-top{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.si b{display:block;margin-top:8px;font-size:.9rem;line-height:1.4;color:var(--dark)}
+.si-meta{margin-top:4px;font-size:.74rem;color:var(--muted)}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin-top:12px}
+.steps li{position:relative;padding-top:12px;font-size:.66rem;font-weight:600;color:#9a9dab;line-height:1.3}
+.steps li::before{content:"";position:absolute;top:0;left:0;right:0;height:4px;border-radius:2px;background:#e6e8ec}
+.steps li.done{color:var(--dark)}
+.steps li.done::before{background:var(--gA)}
+.steps li.now{color:var(--brick);font-weight:700}
+.steps li.now::before{background:repeating-linear-gradient(90deg,var(--brick) 0 6px,#f0c6c9 6px 10px)}
+.steps li.final::before{background:var(--brick)}
+.steps li.final{color:var(--brick);font-weight:700}
+.si-link{display:inline-flex;align-items:center;gap:6px;margin-top:10px;font-size:.78rem;font-weight:700;color:var(--brick);text-decoration:none}
+.si-link .icon{width:15px;height:15px}
+.si-link:hover{text-decoration:underline}
+.credit{display:block;margin-top:6px;font-size:.74rem;color:var(--muted)}
+
+/* Footer */
+.foot{margin-top:110px;padding:28px 0 40px;border-top:1px solid var(--line);background:var(--sand)}
+.foot .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px 32px;font-size:.78rem;color:var(--muted)}
+.foot a{color:var(--muted);font-weight:600}
+.foot nav{display:flex;flex-wrap:wrap;gap:6px 18px}
+
+/* Responsive */
+@media (max-width:1240px){
+  .hero{gap:40px}
+  .hero h1{font-size:2.9rem}
+  .src-layout{grid-template-columns:minmax(0,1fr)}
+  .drawer{position:static;max-width:680px}
+  .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .qgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:1080px){
+  .hdr{grid-template-columns:auto minmax(0,1fr) auto;gap:16px}
+  .hdr-title small{display:none}
+  .hero{grid-template-columns:minmax(0,1fr)}
+  .fig{max-width:720px}
+  .era-row{grid-template-columns:minmax(0,1fr);gap:18px}
+  .era-head{position:static;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+  .era-head i{display:none}
+  .dlayout,.sub{grid-template-columns:minmax(0,1fr)}
+  .nd{grid-template-columns:minmax(0,1fr);gap:36px}
+}
+@media (max-width:720px){
+  :root{--pad:16px}
+  .hdr{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"brand actions" "search search";height:auto;gap:10px 12px;padding:12px 16px}
+  .hdr-brand{gap:10px}
+  .hdr-brand img{height:32px}
+  .hdr-div{height:26px}
+  .hdr-title b{font-size:.92rem}
+  .hdr-actions{gap:6px}
+  .hdr-actions .btn{min-height:34px;padding:0 10px}
+  .hdr-actions .btn .txt{display:none}
+  .hdr-search .kbd{display:none}
+  .crumbbar{padding-top:14px}
+  .views small{display:none}
+  .views,.views .seg{width:100%}
+  .views .seg a{flex:1;justify-content:center;padding:0 8px}
+  .hero{padding-top:22px;padding-bottom:36px;gap:28px}
+  .hero h1{font-size:2.35rem}
+  .lede{font-size:.98rem}
+  .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+  .stat{min-width:0;padding:12px 10px 11px 0}
+  .stat+.stat{padding-left:10px}
+  .stat:nth-child(4){border-left:0;padding-left:0}
+  .stat:nth-child(n+4){border-top:1px solid var(--line)}
+  .stat b{font-size:1.35rem}
+  .acts .btn{flex:1 1 auto}
+  .inset{left:10px;bottom:auto;top:10px;width:128px;padding:4px}
+  .inset p{font-size:.62rem;padding:4px 2px 1px}
+  .inset b{font-size:.66rem}
+  .figcap{flex-direction:column;gap:4px}
+  .figcap span:last-child{white-space:normal}
+  .secnav a{min-height:48px;padding:0 10px;font-size:.84rem}
+  .secnav a[aria-current=true]::after{left:10px;right:10px}
+  .secnav .mini{display:none}
+  .sec{padding-top:64px}
+  .start-at{scroll-initial-target:nearest}
+  .typebar{flex-wrap:nowrap;overflow-x:auto;margin:0 -16px 14px;padding:0 16px 4px;scrollbar-width:none}
+  .swipe{display:flex;align-items:center;gap:6px;margin-bottom:6px;font-size:.74rem;font-weight:600;color:var(--muted)}
+  .swipe .icon{width:15px;height:15px}
+  .sh{margin-bottom:24px}
+  .sh h2{font-size:1.6rem}
+  .sh p{font-size:.94rem}
+  .cards{grid-template-columns:minmax(0,1fr);gap:34px}
+  .qgrid{grid-template-columns:minmax(0,1fr)}
+  .kinds{grid-template-columns:minmax(0,1fr)}
+  .about>div{grid-template-columns:minmax(0,1fr);gap:6px}
+  .about>div>span{padding-top:0}
+  .two{grid-template-columns:minmax(0,1fr)}
+  .post--reply{padding-left:0}
+  .th{grid-template-columns:minmax(0,1fr)}
+  .nrow{grid-template-columns:22px minmax(0,1fr)}
+  .nrow em{grid-column:2;text-align:left}
+}
+@media (max-width: 420px) { .hdr { gap: 10px 8px; } .hdr-brand { gap: 8px; } .hdr-brand img { height: 28px; } .hdr-div { display: none; } .hdr-title b { font-size: .88rem; } .hdr-actions { gap: 5px; } .hdr-actions .btn { padding: 0 9px; } }
+</style>
+</head>
+<body>
+
+<svg class="sprite" aria-hidden="true">
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></symbol>
+<symbol id="i-map" viewBox="0 0 24 24"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2zM9 4v14M15 6v14"/></symbol>
+<symbol id="i-cube" viewBox="0 0 24 24"><path d="M12 3 4 7.5v9L12 21l8-4.5v-9zM4 7.5l8 4.5 8-4.5M12 12v9"/></symbol>
+<symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a1 1 0 0 1 1-1h10"/></symbol>
+<symbol id="i-source" viewBox="0 0 24 24"><path d="M7 3h10v18l-5-4-5 4z"/></symbol>
+<symbol id="i-note" viewBox="0 0 24 24"><path d="M7 3h7l5 5v13H7zM14 3v5h5M10 13h6M10 17h6"/></symbol>
+<symbol id="i-data" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 10h16M4 15h16M10 10v10"/></symbol>
+<symbol id="i-arrow-r" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+<symbol id="i-ext" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4 10-10"/></symbol>
+<symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+<symbol id="i-bridge" viewBox="0 0 24 24"><path d="M3 16h18M4 16a8 6 0 0 1 16 0M8 16v-2.6M12 16v-4M16 16v-2.6"/></symbol>
+<symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H10l-6 4z"/></symbol>
+<symbol id="i-thumb" viewBox="0 0 24 24"><path d="M7 11v9H4v-9zM7 11l4-7a2 2 0 0 1 3 2l-1 4h5a2 2 0 0 1 2 2.3l-1.2 6A2 2 0 0 1 16.8 20H7"/></symbol>
+<symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></symbol>
+<symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5M5 20h14"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+<symbol id="i-landmark" viewBox="0 0 24 24"><path d="M4 21V10l8-6 8 6v11M3 21h18M10 21v-5h4v5"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 5 6v6c0 4.5 3 7.5 7 9 4-1.5 7-4.5 7-9V6z"/></symbol>
+<symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 8"/></symbol>
+<symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+<symbol id="i-trail" viewBox="0 0 24 24"><circle cx="6" cy="5" r="2"/><circle cx="18" cy="12" r="2"/><circle cx="6" cy="19" r="2"/><path d="M8 5h5a5 5 0 0 1 0 7M16 12h-5a5 5 0 0 0 0 7H8"/></symbol>
+<symbol id="i-reply" viewBox="0 0 24 24"><path d="M10 8 4 13l6 5M4 13h10a6 6 0 0 1 6 6"/></symbol>
+<symbol id="i-merge" viewBox="0 0 24 24"><circle cx="6" cy="5" r="2"/><circle cx="6" cy="19" r="2"/><circle cx="18" cy="12" r="2"/><path d="M6 7v10M6 7c0 3 3 5 10 5"/></symbol>
+<symbol id="bi-tidal" viewBox="0 0 200 100"><rect width="200" height="100" fill="#efe3c8"/><g fill="none" stroke="#7a5c3a" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"><path d="M14 58c10-7 28-8 40-2s26 6 34-1M118 50c12-6 30-6 42 0s20 5 30 1M40 78c12-5 26-5 36 0s22 4 30-1"/><circle cx="100" cy="50" r="9" stroke-dasharray="2.5 2.5"/></g><circle cx="100" cy="50" r="2" fill="#7a5c3a"/><g fill="none" stroke="#9a7d58" stroke-width=".6" stroke-linecap="round"><path d="M22 56v-6M26 55v-8M30 55v-5M130 48v-7M134 48v-5M138 48v-8M60 76v-6M64 76v-8M68 76v-5"/><path d="M0 30q6-2 12 0t12 0 12 0 12 0 12 0 12 0M110 26q6-2 12 0t12 0 12 0 12 0 12 0 12 0 12 0M6 92q6-2 12 0t12 0 12 0 12 0 12 0 12 0 12 0 12 0 12 0 12 0 12 0 12 0 12 0 12 0 12 0 12 0M120 70q6-2 12 0t12 0 12 0 12 0 12 0"/></g></symbol>
+<symbol id="bi-ferry" viewBox="0 0 200 100"><rect width="200" height="100" fill="#efe3c8"/><g fill="none" stroke="#7a5c3a" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"><path d="M0 64h46l4 10M200 64h-46l-4 10"/><path d="M8 64V50l7-6 7 6v14M26 64V53l6-5 6 5v11M160 64V51l7-6 7 6v13M180 64V54l6-5 6 5v10"/><path d="M82 78h34l-5 5H87z"/><path d="M96 78V66M96 66l-1-4M96 69l5 3M101 72l12 14"/><circle cx="96" cy="60" r="2.2"/></g><g fill="none" stroke="#9a7d58" stroke-width=".6" stroke-linecap="round"><path d="M8 50h14M26 53h12M160 51h14M180 54h12M12 58v6M30 59v5M166 57v7M184 59v5"/><path d="M54 86q5-2 10 0t10 0 10 0 10 0 10 0 10 0 10 0 10 0 10 0M44 93q5-2 10 0t10 0 10 0 10 0 10 0 10 0 10 0 10 0 10 0 10 0 10 0"/><path d="M52 70C80 60 120 60 148 70" stroke-dasharray="3 3"/></g></symbol>
+<symbol id="bi-boats" viewBox="0 0 200 100"><rect width="200" height="100" fill="#efe3c8"/><g fill="none" stroke="#7a5c3a" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"><path d="M0 62h34l3 12M200 62h-34l-3 12"/><path d="M34 59h132M34 62h132"/><path d="M33 64h18l-3 6H36zM55 64h18l-3 6H58zM77 64h18l-3 6H80zM99 64h18l-3 6h-12zM121 64h18l-3 6h-12zM143 64h18l-3 6h-12z"/><path d="M6 62V48l7-6 7 6v14M182 62V50l7-6 7 6v12"/></g><g fill="none" stroke="#9a7d58" stroke-width=".6" stroke-linecap="round"><path d="M34 53h132M40 59v-6M52 59v-6M64 59v-6M76 59v-6M88 59v-6M100 59v-6M112 59v-6M124 59v-6M136 59v-6M148 59v-6M160 59v-6"/><path d="M30 82q5-2 10 0t10 0 10 0 10 0 10 0 10 0 10 0 10 0 10 0 10 0 10 0 10 0 10 0 10 0M20 90q5-2 10 0t10 0 10 0 10 0 10 0 10 0 10 0 10 0 10 0 10 0 10 0 10 0 10 0 10 0 10 0 10 0"/></g></symbol>
+<symbol id="bi-piles" viewBox="0 0 200 100"><rect width="200" height="100" fill="#efe3c8"/><g fill="none" stroke="#7a5c3a" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"><path d="M0 62h22M200 62h-22"/><path d="M22 60L86 50M22 63L86 53M178 60L114 50M178 63L114 53"/><path d="M30 62v22M46 60v24M62 57v27M78 55v29M170 62v22M154 60v24M138 57v27M122 55v29"/><path d="M86 50L95 30M89 51L98 31M114 50L105 30M111 51L102 31"/></g><g fill="none" stroke="#9a7d58" stroke-width=".6" stroke-linecap="round"><path d="M22 54L86 44M178 54L114 44M30 59v-5M46 57v-5M62 54v-5M78 52v-5M170 59v-5M154 57v-5M138 54v-5M122 52v-5"/><path d="M30 70L46 78M46 70L62 78M62 68L78 76M170 70L154 78M154 70L138 78M138 68L122 76"/><path d="M95 30l3 1M105 30l-3 1"/><path d="M10 88q5-2 10 0t10 0 10 0 10 0 10 0 10 0 10 0 10 0 10 0 10 0 10 0 10 0 10 0 10 0 10 0 10 0 10 0 10 0M84 80q5-2 10 0t10 0 10 0"/></g></symbol>
+<symbol id="bi-broken" viewBox="0 0 200 100"><rect width="200" height="100" fill="#efe3c8"/><g fill="none" stroke="#7a5c3a" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"><path d="M0 62h22M200 62h-22"/><path d="M22 60L70 52.5M22 63L70 55.5M178 60L134 53M178 63L134 56"/><path d="M70 52.5l3 2-2 1.5 3 1.5M134 53l-3 2 2 1.5-3 1.5"/><path d="M30 62v22M46 60v24M62 57v27M170 62v22M154 60v24M138 57v27"/><path d="M82 80L112 69M84 83L114 72"/><path d="M98 88l8-13"/></g><g fill="none" stroke="#9a7d58" stroke-width=".6" stroke-linecap="round"><path d="M22 54L70 46.5M178 54L134 47"/><path d="M30 70L46 78M46 70L62 78M170 70L154 78M154 70L138 78"/><path d="M74 86q5-2 10 0t10 0 10 0 10 0 10 0 10 0M80 92q5-2 10 0t10 0 10 0 10 0M10 90q5-2 10 0t10 0 10 0 10 0M150 90q5-2 10 0t10 0 10 0 10 0"/><path d="M86 76l-4-4M118 74l4-4"/></g></symbol>
+<symbol id="bi-collapse" viewBox="0 0 200 100"><rect width="200" height="100" fill="#efe3c8"/><g fill="none" stroke="#7a5c3a" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"><path d="M0 64h20M200 64h-20"/><path d="M20 64L62 52L94 80M180 64L138 52L106 80"/><path d="M34 60v24M48 56v28M152 56v28M166 60v24"/><path d="M64 58l10-8 8 9-10 8zM136 58l-10-8-8 9 10 8z"/><path d="M28 61V50h11v8M161 58v-8h11v11"/></g><g fill="none" stroke="#9a7d58" stroke-width=".6" stroke-linecap="round"><path d="M27 50l6-5 7 5M160 50l6-5 7 5"/><path d="M78 86q5-2 10 0t10 0 10 0 10 0 10 0M84 92q5-2 10 0t10 0 10 0M10 90q5-2 10 0t10 0 10 0 10 0M150 90q5-2 10 0t10 0 10 0 10 0"/><path d="M92 72l-4-7M108 72l4-7M100 70v-8"/></g></symbol>
+<symbol id="bi-shops" viewBox="0 0 200 100"><rect width="200" height="100" fill="#efe3c8"/><g fill="none" stroke="#7a5c3a" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"><path d="M0 64h20M200 64h-20"/><path d="M20 64L84 46M180 64L116 46M84 46h32"/><path d="M34 60v24M50 55v29M66 51v33M82 46v38M166 60v24M150 55v29M134 51v33M118 46v38"/><path d="M24 61V49H36V61M37 57.5V45.5H49V57.5M50 54V42H62V54M63 50V38H75V50M164 61V49H176V61M151 57.5V45.5H163V57.5M138 54V42H150V54M125 50V38H137V50"/><path d="M23 49L30 44.5L37 49M36 45.5L43 41L50 45.5M49 42L56 37.5L63 42M62 38L69 33.5L76 38M163 49L170 44.5L177 49M150 45.5L157 41L164 45.5M137 42L144 37.5L151 42M124 38L131 33.5L138 38"/></g><g fill="none" stroke="#9a7d58" stroke-width=".6" stroke-linecap="round"><path d="M28 61v-6h4v6M41 57.5v-6h4v6M54 54v-6h4v6M67 50v-6h4v6M168 61v-6h4v6M155 57.5v-6h4v6M142 54v-6h4v6M129 50v-6h4v6"/><path d="M88 46v-5M96 46v-5M104 46v-5M112 46v-5M86 41h28"/><path d="M34 72L50 80M50 70L66 78M150 70L134 78M166 72L150 80"/><path d="M10 90q5-2 10 0t10 0 10 0 10 0 10 0 10 0 10 0 10 0 10 0 10 0 10 0 10 0 10 0 10 0 10 0 10 0 10 0 10 0"/></g></symbol>
+<symbol id="bi-leaves" viewBox="0 0 200 100"><rect width="200" height="100" fill="#efe3c8"/><g fill="none" stroke="#7a5c3a" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"><path d="M0 66h18M200 66h-18"/><path d="M18 66L80 46M182 66L120 46"/><path d="M30 62v22M44 58v26M58 53v31M72 49v35M170 62v22M156 58v26M142 53v31M128 49v35"/><path d="M80 46V24M120 46V24M77 24h46"/><path d="M80 46L92 28M83 47L95 29M120 46L108 28M117 47L105 29"/><path d="M26 61.8v-10h10v6.6M40 57.3v-10h10v6.6M54 52.8v-10h10v6.6M174 61.8v-10h-10v6.6M160 57.3v-10h-10v6.6M146 52.8v-10h-10v6.6"/></g><g fill="none" stroke="#9a7d58" stroke-width=".6" stroke-linecap="round"><path d="M18 60L80 40M182 60L120 40"/><path d="M92 28L80 24M108 28L120 24"/><path d="M25 51.8l6-4 6 4M39 47.3l6-4 6 4M53 42.8l6-4 6 4M175 51.8l-6-4-6 4M161 47.3l-6-4-6 4M147 42.8l-6-4-6 4"/><path d="M30 70L44 78M44 68L58 76M156 68L142 76M170 70L156 78"/><path d="M10 90q5-2 10 0t10 0 10 0 10 0 10 0 10 0 10 0 10 0 10 0 10 0 10 0 10 0 10 0 10 0 10 0 10 0 10 0 10 0M88 82q5-2 10 0t10 0"/></g></symbol>
+<symbol id="bi-build" viewBox="0 0 200 100"><rect width="200" height="100" fill="#efe3c8"/><g fill="none" stroke="#7a5c3a" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"><path d="M0 66h20v18M200 66h-20v18M20 66h16v18M180 66h-16v18"/><path d="M36 84Q100 26 164 84"/><path d="M28 84Q64 42 100 41"/><path d="M100 41Q136 42 172 84" stroke-dasharray="3 3"/><path d="M60 64V84M140 64V84M60 64L100 57L140 64"/></g><g fill="none" stroke="#9a7d58" stroke-width=".6" stroke-linecap="round"><path d="M100 84L50 70M100 84L68 60M100 84L86 57M100 84L100 56M100 84L114 57M100 84L132 60M100 84L150 70"/><path d="M38 80l-7 1M45 72l-7-2M54 64l-6-4M66 58l-4-5M80 54l-2-6M93 52l-1-7"/><path d="M188 66V16M188 18L162 28M162 28v10M159 38h6v4h-6z"/><path d="M10 92q5-2 10 0t10 0 10 0 10 0 10 0 10 0 10 0 10 0 10 0 10 0 10 0 10 0 10 0 10 0 10 0 10 0 10 0 10 0"/></g></symbol>
+<symbol id="bi-arch" viewBox="0 0 200 100"><rect width="200" height="100" fill="#efe3c8"/><g fill="none" stroke="#7a5c3a" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"><path d="M0 66h24M200 66h-24M24 66v18M176 66v18"/><path d="M34 84Q100 30 166 84"/><path d="M26 84Q100 18 174 84"/><path d="M10 66L100 44L190 66"/><path d="M10 60L100 38L190 60"/></g><g fill="none" stroke="#9a7d58" stroke-width=".6" stroke-linecap="round"><path d="M18 58.5v5M26 56.6v5M34 54.6v5M42 52.7v5M50 50.7v5M58 48.8v5M66 46.8v5M74 44.9v5M82 42.9v5M90 40.9v5M182 58.5v5M174 56.6v5M166 54.6v5M158 52.7v5M150 50.7v5M142 48.8v5M134 46.8v5M126 44.9v5M118 42.9v5M110 40.9v5"/><path d="M47.2 73.3L41 72.6M60.4 66.7L55.5 63.6M73.6 61.3L70.7 57.7M86.8 58.9L85.4 54.1M100 57V51M113.2 58.9L114.6 54.1M126.4 61.3L129.3 57.7M139.6 66.7L144.5 63.6M152.8 73.3L159 72.6"/><path d="M28 76h12M160 76h12M28 70h18M154 70h18"/><path d="M10 92q5-2 10 0t10 0 10 0 10 0 10 0 10 0 10 0 10 0 10 0 10 0 10 0 10 0 10 0 10 0 10 0 10 0 10 0 10 0M70 88h20M106 90h22"/></g></symbol>
+<symbol id="bi-stone" viewBox="0 0 200 100"><rect width="200" height="100" fill="#efe3c8"/><path fill="#efe3c8" d="M22 63.8V44.8H38.5V63.8ZM38.5 59.6V40.6H55V59.6ZM55 55.4V36.4H71.5V55.4ZM71.5 51.2V32.2H88V51.2ZM161.5 63.8V44.8H178V63.8ZM145 59.6V40.6H161.5V59.6ZM128.5 55.4V36.4H145V55.4ZM112 51.2V32.2H128.5V51.2ZM86 46V26L100 17L114 26V46Z"/><g fill="none" stroke="#7a5c3a" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"><path d="M22 63.8V47.8H38.5V63.8M38.5 59.6V43.6H55V59.6M55 55.4V39.4H71.5V55.4M71.5 51.2V35.2H88V51.2M178 63.8V47.8H161.5V63.8M161.5 59.6V43.6H145V59.6M145 55.4V39.4H128.5V55.4M128.5 51.2V35.2H112V51.2"/><path d="M21 47.8L23 44.8H37.5L39.5 47.8M37.5 43.6L39.5 40.6H54L56 43.6M54 39.4L56 36.4H70.5L72.5 39.4M70.5 35.2L72.5 32.2H87L89 35.2M179 47.8L177 44.8H162.5L160.5 47.8M162.5 43.6L160.5 40.6H146L144 43.6M146 39.4L144 36.4H129.5L127.5 39.4M129.5 35.2L127.5 32.2H113L111 35.2"/><path d="M88 46V27H112V46M86 27H114M86 27L100 18L114 27M94 46V36a6 6 0 0 1 12 0V46"/></g><g fill="none" stroke="#9a7d58" stroke-width=".55" stroke-linecap="round"><path d="M27.3 58V54.8a3 3 0 0 1 6 0V58M43.8 54V50.6a3 3 0 0 1 6 0V54M60.3 50V46.4a3 3 0 0 1 6 0V50M76.8 46V42.2a3 3 0 0 1 6 0V46M166.8 58V54.8a3 3 0 0 1 6 0V58M150.3 54V50.6a3 3 0 0 1 6 0V54M133.8 50V46.4a3 3 0 0 1 6 0V50M117.3 46V42.2a3 3 0 0 1 6 0V46"/></g><path fill="#efe3c8" d="M14 62L100 40L186 62L186 68L178 68L178 84L172 84Q100 22 28 84L22 84L22 68L14 68Z"/><g fill="none" stroke="#7a5c3a" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"><path d="M0 68h22M200 68h-22M22 68v16M178 68v16"/><path d="M34 84Q100 30 166 84"/><path d="M28 84Q100 22 172 84"/><path d="M14 68L100 46L186 68"/><path d="M14 62L100 40L186 62"/></g><g fill="none" stroke="#9a7d58" stroke-width=".55" stroke-linecap="round"><path d="M20 61v4.8M27 59.3v4.8M34 57.5v4.8M41 55.7v4.8M48 53.9v4.8M55 52.1v4.8M62 50.3v4.8M69 48.5v4.8M76 46.7v4.8M83 45v4.8M90 43.2v4.8M180 61v4.8M173 59.3v4.8M166 57.5v4.8M159 55.7v4.8M152 53.9v4.8M145 52.1v4.8M138 50.3v4.8M131 48.5v4.8M124 46.7v4.8M117 45v4.8M110 43.2v4.8"/><path d="M47.2 73.3L42.4 72.8M60.4 66.7L56.8 64.2M73.6 61.3L71.2 58M86.8 58.9L85.6 54.2M100 57V53M113.2 58.9L114.4 54.2M126.4 61.3L128.8 58M139.6 66.7L143.2 64.2M152.8 73.3L157.6 72.8"/><path d="M24 76h12M164 76h12M24 70h20M156 70h20M31 64h24M145 64h24M55 58h14M131 58h14M80 52h40"/><path d="M10 92q5-2 10 0t10 0 10 0 10 0 10 0 10 0 10 0 10 0 10 0 10 0 10 0 10 0 10 0 10 0 10 0 10 0 10 0 10 0M66 88h20M108 90h24M90 96h20"/></g></symbol>
+<symbol id="bi-plan" viewBox="0 0 200 100"><rect width="200" height="100" fill="#efe3c8"/><g fill="none" stroke="#9a7d58" stroke-width=".6" stroke-linecap="round"><path d="M6 6h30v24H6zM42 4h28v26H42zM130 4h30v26h-30zM166 8h28v22h-28zM8 72h26v22H8zM40 72h32v22H40zM128 72h30v22h-30zM164 72h30v22h-30z"/><path d="M6 12l8-6M6 20l14-10M10 28l20-14M18 30l18-12M28 30l8-6M42 10l6-6M42 18l12-8M42 26l18-12M50 30l20-14M60 30l10-6M130 12l8-8M130 20l14-12M134 28l20-16M144 30l16-12M154 30l6-4M166 16l8-6M166 24l14-10M172 30l20-14M182 30l12-8M8 80l10-8M8 88l18-14M14 94l20-14M24 94l10-6M40 80l10-8M40 88l20-14M46 94l24-18M58 94l14-10M128 80l10-8M128 88l20-14M134 94l24-18M146 94l12-8M164 80l10-8M164 88l20-14M170 94l24-18M182 94l12-8"/><path d="M96 30v44M104 30v44M80 26h40M80 29h40M80 75h40M80 78h40"/><path d="M86 34l10-4M86 40l10-6M86 46l10-6M86 52l10-6M86 58l10-6M86 64l10-6M86 70l10-6M104 34l10-4M104 40l10-6M104 46l10-6M104 52l10-6M104 58l10-6M104 64l10-6M104 70l10-6"/><path d="M6 46q6-2 12 0t12 0 12 0 12 0 12 0M130 58q6-2 12 0t12 0 12 0 12 0 12 0"/></g><g fill="none" stroke="#7a5c3a" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"><path d="M0 36h80M120 36h80M0 66h80M120 66h80"/><path d="M80 22h40v60H80z"/><path d="M86 30h10v44H86zM104 30h10v44h-10z"/><path d="M186 44v-8M183 40l3-4 3 4"/></g><text x="124" y="51" font-size="7" font-style="italic" fill="#7a5c3a" font-family="Georgia,serif">Ponte di Rialto</text></symbol>
+<symbol id="bi-measure" viewBox="0 0 200 100"><rect width="200" height="100" fill="#efe3c8"/><g fill="none" stroke="#b8a27e" stroke-width=".3"><path d="M0 10h200M0 20h200M0 30h200M0 40h200M0 50h200M0 60h200M0 70h200M0 80h200M0 90h200M20 0v100M40 0v100M60 0v100M80 0v100M100 0v100M120 0v100M140 0v100M160 0v100M180 0v100"/></g><g fill="none" stroke="#7a5c3a" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"><path d="M0 72h28M200 72h-28M24 72v6M176 72v6"/><path d="M30 72Q100 22 170 72"/><path d="M24 72Q100 12 176 72"/><path d="M14 58L100 36L186 58"/></g><g fill="none" stroke="#9a7d58" stroke-width=".6" stroke-linecap="round"><path d="M14 52L100 30L186 52"/><path d="M30 84h140M30 80v8M170 80v8"/><path d="M100 72V47" stroke-dasharray="2 2"/></g><path fill="#7a5c3a" d="M30 84l5-2v4zM170 84l-5-2v4zM100 47l-2 4h4zM100 72l-2-4h4z"/><text x="100" y="96" text-anchor="middle" font-size="7.5" fill="#6f5232" font-family="Georgia,serif">28.83 m</text><text x="104" y="64" font-size="7" fill="#6f5232" font-family="Georgia,serif">6.39 m</text></symbol>
+<symbol id="bi-scan" viewBox="0 0 200 100"><rect width="200" height="100" fill="#efe3c8"/><g fill="none" stroke="#7a5c3a" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"><path d="M0 66h24M176 66h8M24 66v18M176 66v18"/><path d="M34 84Q100 30 166 84"/><path d="M26 84Q100 18 174 84"/><path d="M10 66L100 44L176 62.6"/><path d="M188 72v12M188 84l-5 9M188 84l5 9M184 66h8v6h-8z"/></g><g fill="none" stroke="#9a7d58" stroke-width=".6" stroke-linecap="round" stroke-dasharray="2 2"><path d="M184 69L153 73M184 69L140 67M184 69L126 61.5M184 69L113 59M184 69L100 57"/></g><g fill="#7a5c3a"><circle cx="40.6" cy="78.4" r="1"/><circle cx="47.2" cy="73.3" r="1"/><circle cx="53.8" cy="69.7" r="1"/><circle cx="60.4" cy="66.7" r="1"/><circle cx="67" cy="63.8" r="1"/><circle cx="73.6" cy="61.3" r="1"/><circle cx="80.2" cy="59.9" r="1"/><circle cx="86.8" cy="58.9" r="1"/><circle cx="93.4" cy="57.4" r="1"/><circle cx="100" cy="57" r="1"/><circle cx="106.6" cy="57.4" r="1"/><circle cx="113.2" cy="58.9" r="1"/><circle cx="119.8" cy="59.9" r="1"/><circle cx="126.4" cy="61.3" r="1"/><circle cx="133" cy="63.8" r="1"/><circle cx="139.6" cy="66.7" r="1"/><circle cx="146.2" cy="69.7" r="1"/><circle cx="152.8" cy="73.3" r="1"/><circle cx="159.4" cy="78.4" r="1"/><circle cx="60" cy="56" r=".8"/><circle cx="72" cy="52" r=".8"/><circle cx="84" cy="48.6" r=".8"/><circle cx="96" cy="45.6" r=".8"/><circle cx="108" cy="45.8" r=".8"/><circle cx="120" cy="48.6" r=".8"/><circle cx="132" cy="51.6" r=".8"/><circle cx="144" cy="54.8" r=".8"/></g><g fill="none" stroke="#9a7d58" stroke-width=".6" stroke-linecap="round"><path d="M10 92q5-2 10 0t10 0 10 0 10 0 10 0 10 0 10 0 10 0 10 0 10 0 10 0 10 0 10 0 10 0 10 0 10 0 10 0"/></g></symbol>
+<symbol id="bi-scaffold" viewBox="0 0 200 100"><use href="#bi-stone"/><g fill="none" stroke="#6f5232" stroke-width=".8" stroke-linecap="round"><path d="M110 22V68M122 22V66M134 24V64M146 28V64M158 34V66M170 40V68M108 26h64M108 38h64M108 50h64M108 62h64"/></g><g fill="none" stroke="#9a7d58" stroke-width=".55" stroke-linecap="round"><path d="M110 26l12 12M122 26l12 12M134 26l12 12M146 26l12 12M158 38l12 12M110 38l12 12M134 50l12 12M146 50l12 12"/></g><path fill="#efe3c8" fill-opacity=".75" stroke="#6f5232" stroke-width=".7" d="M112 28h22v20h-22z"/><g fill="none" stroke="#9a7d58" stroke-width=".5"><path d="M112 32h22M112 36h22M112 40h22M112 44h22"/></g></symbol>
+</svg>
+
+<header class="hdr">
+  <a class="hdr-brand" href="2-directory.html">
+    <img src="../../public/vx-logo.png" alt="VeniceXplorer">
+    <span class="hdr-div" aria-hidden="true"></span>
+    <span class="hdr-title"><b>Research directory</b><small>Everything behind the map</small></span>
+  </a>
+  <a class="hdr-search" href="2-directory.html" role="search" aria-label="Search the research directory"><svg class="icon"><use href="#i-search"/></svg><span>Search places, sources, notes…</span><span class="kbd" style="flex:none">⌘K</span></a>
+  <nav class="hdr-actions" aria-label="Site">
+    <a class="btn" href="1-map.html"><svg class="icon"><use href="#i-map"/></svg><span class="txt">Back to the map</span></a>
+    <a class="btn" href="#top" lang="it" aria-label="Italiano">IT</a>
+    <a class="btn navy" href="#discussion">Sign in</a>
+  </nav>
+</header>
+
+<div class="wrap crumbbar" id="top">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="2-directory.html">Research directory</a><span class="sep">›</span><a href="2-directory.html">Places</a><span class="sep">›</span><span aria-current="page">Ponte di Rialto</span></nav>
+  <div class="views"><small>View</small><div class="seg" role="group" aria-label="Page view"><a href="3-rialto.html" aria-current="page"><svg class="icon"><use href="#i-eye"/></svg>Visual</a><a href="4-rialto-trail.html"><svg class="icon"><use href="#i-trail"/></svg>Evidence trail</a></div></div>
+</div>
+
+<section class="wrap hero" aria-label="Ponte di Rialto">
+  <div>
+    <p class="kicker">Place <span><svg class="icon"><use href="#i-pin"/></svg>San Polo / San Marco</span></p>
+    <h1>Ponte di Rialto</h1>
+    <p class="aka">Also called <b>Rialto Bridge</b> · <b>Ponte de Rialto</b></p>
+    <p class="coords"><code>12.33593° E, 45.43804° N</code><span>·</span><a href="https://www.openstreetmap.org/relation/2289364">Coordinate from OpenStreetMap relation 2289364</a></p>
+    <p class="lede">One crossing of the Grand Canal, rebuilt again and again: a bridge of boats about 1173, timber on piles from 1255, and the single stone arch of 1588–1591 that still stands. Every form the map draws here is graded against its sources.</p>
+    <div class="stats">
+      <a class="stat" href="#story"><b>6</b><span>dated observations</span></a>
+      <a class="stat" href="#forms"><b>10 <small>of 14</small></b><span>map dates modelled</span></a>
+      <a class="stat" href="#sources"><b>36</b><span>sources</span></a>
+      <a class="stat" href="#questions"><b>8</b><span>open questions</span></a>
+      <a class="stat" href="#discussion"><b>5</b><span>discussions</span></a>
+    </div>
+    <div class="acts">
+      <a class="btn primary" href="1-map.html"><svg class="icon"><use href="#i-map"/></svg>Open on the map at 1500</a>
+      <a class="btn" href="1-map.html"><svg class="icon"><use href="#i-cube"/></svg>Open in 3D</a>
+      <a class="btn" href="#top"><svg class="icon"><use href="#i-link"/></svg>Copy link</a>
+    </div>
+  </div>
+  <figure class="fig">
+    <div class="fig-frame"><svg class="hero-eng" viewBox="0 0 640 400" role="img" aria-label="Line drawing of the stone Ponte di Rialto: one arch, two stepped rows of shops and a central loggia over the Grand Canal"><rect width="640" height="400" fill="#efe3c8"/><path class="hf" d="M40 64c18-8 40-8 58 0M70 58c14-10 36-10 52 0M420 48c20-9 46-9 66 0M452 42c14-8 34-8 48 0M540 84c16-6 34-6 50 0"/><path class="hf far" d="M160 286h330M172 286v-12h18v12M194 286v-16h14v16M212 286v-10h22v10M238 286v-18h16v18M258 286v-12h20v12M282 286v-20h14v20M300 286v-14h22v14M326 286v-18h16v18M346 286v-11h20v11M370 286v-16h18v16M392 286v-12h22v12M418 286v-19h14v19M436 286v-13h20v13M460 286v-15h18v15"/><path class="hf far" d="M150 214h10v-14h16v14h8v-22h12v22h6v-10h18v10h12v-18h10v18h8v-26h9v26h10v-14h20v14h6v-20h14v20h10v-12h18v12h8v-24h10v24h12v-16h14v16h6v-10h20v10h10v-18h12v18"/><path class="fill" d="M6 268V156h108v112Z M528 268V146h108v122Z"/><path class="h" d="M6 268V156h108v112 M2 156h116M4 150h112 M24 150v-10h8v10M84 150v-12h8v12M22 140l6-6 6 6M82 138l6-6 6 6 M16 196v-16a5 5 0 0 1 10 0v16 M36 196v-16a5 5 0 0 1 10 0v16 M56 196v-16a5 5 0 0 1 10 0v16 M76 196v-16a5 5 0 0 1 10 0v16 M96 196v-16a5 5 0 0 1 10 0v16 M16 226v-16a5 5 0 0 1 10 0v16 M36 226v-16a5 5 0 0 1 10 0v16 M56 226v-16a5 5 0 0 1 10 0v16 M76 226v-16a5 5 0 0 1 10 0v16 M96 226v-16a5 5 0 0 1 10 0v16 M16 256v-16a5 5 0 0 1 10 0v16 M36 256v-16a5 5 0 0 1 10 0v16 M56 256v-16a5 5 0 0 1 10 0v16 M76 256v-16a5 5 0 0 1 10 0v16 M96 256v-16a5 5 0 0 1 10 0v16"/><path class="hf" d="M8 168h104 M8 198h104 M8 228h104 M8 258h104"/><path class="h" d="M528 268V146h108v122 M524 146h116 M528 146v-8h6v8M540 146v-8h6v8M552 146v-8h6v8M564 146v-8h6v8M576 146v-8h6v8M588 146v-8h6v8M600 146v-8h6v8M612 146v-8h6v8M624 146v-8h6v8 M538 184v-14a4 4 0 0 1 8 0v14 M556 184v-14a4 4 0 0 1 8 0v14 M574 184v-14a4 4 0 0 1 8 0v14 M592 184v-14a4 4 0 0 1 8 0v14 M610 184v-14a4 4 0 0 1 8 0v14 M626 184v-14a4 4 0 0 1 8 0v14 M538 214v-14a4 4 0 0 1 8 0v14 M556 214v-14a4 4 0 0 1 8 0v14 M574 214v-14a4 4 0 0 1 8 0v14 M592 214v-14a4 4 0 0 1 8 0v14 M610 214v-14a4 4 0 0 1 8 0v14 M626 214v-14a4 4 0 0 1 8 0v14 M532 268v-24a9 9 0 0 1 18 0v24 M553 268v-24a9 9 0 0 1 18 0v24 M574 268v-24a9 9 0 0 1 18 0v24 M595 268v-24a9 9 0 0 1 18 0v24 M616 268v-24a9 9 0 0 1 18 0v24"/><path class="hf" d="M530 158h104 M530 188h104 M530 218h104 M530 236h104"/><path class="h" d="M0 268h120v32M640 268h-120v32"/><path class="hf" d="M0 276h120M520 276h120 M0 284h120M520 284h120 M0 292h120M520 292h120"/><path class="fill" d="M104 263.2V203.2H134.5V263.2ZM134.5 253.6V193.6H165V253.6ZM165 244V184H195.5V244ZM195.5 234.4V174.4H226V234.4ZM226 224.8V164.8H256.5V224.8ZM256.5 215.2V155.2H287V215.2ZM505.5 263.2V203.2H536V263.2ZM475 253.6V193.6H505.5V253.6ZM444.5 244V184H475V244ZM414 234.4V174.4H444.5V234.4ZM383.5 224.8V164.8H414V224.8ZM353 215.2V155.2H383.5V215.2Z"/><path class="fill" d="M283 200V120L320 96L357 120V200Z"/><path class="h" d="M104 263.2V213.2H134.5V263.2M102.5 213.2L107 203.2H131.5L136 213.2M113.2 257.2V229.2a6 6 0 0 1 12 0V257.2M134.5 253.6V203.6H165V253.6M133 203.6L137.5 193.6H162L166.5 203.6M143.8 247.6V219.6a6 6 0 0 1 12 0V247.6M165 244V194H195.5V244M163.5 194L168 184H192.5L197 194M174.2 238V210a6 6 0 0 1 12 0V238M195.5 234.4V184.4H226V234.4M194 184.4L198.5 174.4H223L227.5 184.4M204.8 228.4V200.4a6 6 0 0 1 12 0V228.4M226 224.8V174.8H256.5V224.8M224.5 174.8L229 164.8H253.5L258 174.8M235.2 218.8V190.8a6 6 0 0 1 12 0V218.8M256.5 215.2V165.2H287V215.2M255 165.2L259.5 155.2H284L288.5 165.2M265.8 209.2V181.2a6 6 0 0 1 12 0V209.2M505.5 263.2V213.2H536V263.2M504 213.2L508.5 203.2H533L537.5 213.2M514.8 257.2V229.2a6 6 0 0 1 12 0V257.2M475 253.6V203.6H505.5V253.6M473.5 203.6L478 193.6H502.5L507 203.6M484.2 247.6V219.6a6 6 0 0 1 12 0V247.6M444.5 244V194H475V244M443 194L447.5 184H472L476.5 194M453.8 238V210a6 6 0 0 1 12 0V238M414 234.4V184.4H444.5V234.4M412.5 184.4L417 174.4H441.5L446 184.4M423.2 228.4V200.4a6 6 0 0 1 12 0V228.4M383.5 224.8V174.8H414V224.8M382 174.8L386.5 164.8H411L415.5 174.8M392.8 218.8V190.8a6 6 0 0 1 12 0V218.8M353 215.2V165.2H383.5V215.2M351.5 165.2L356 155.2H380.5L385 165.2M362.2 209.2V181.2a6 6 0 0 1 12 0V209.2"/><path class="hf" d="M108 212.2v-8M111.2 212.2v-8M114.4 212.2v-8M117.6 212.2v-8M120.8 212.2v-8M124 212.2v-8M127.2 212.2v-8M116.2 209.2a3 3 0 0 1 6 0M138.5 202.6v-8M141.7 202.6v-8M144.9 202.6v-8M148.1 202.6v-8M151.3 202.6v-8M154.5 202.6v-8M157.7 202.6v-8M146.8 199.6a3 3 0 0 1 6 0M169 193v-8M172.2 193v-8M175.4 193v-8M178.6 193v-8M181.8 193v-8M185 193v-8M188.2 193v-8M177.2 190a3 3 0 0 1 6 0M199.5 183.4v-8M202.7 183.4v-8M205.9 183.4v-8M209.1 183.4v-8M212.3 183.4v-8M215.5 183.4v-8M218.7 183.4v-8M207.8 180.4a3 3 0 0 1 6 0M230 173.8v-8M233.2 173.8v-8M236.4 173.8v-8M239.6 173.8v-8M242.8 173.8v-8M246 173.8v-8M249.2 173.8v-8M238.2 170.8a3 3 0 0 1 6 0M260.5 164.2v-8M263.7 164.2v-8M266.9 164.2v-8M270.1 164.2v-8M273.3 164.2v-8M276.5 164.2v-8M279.7 164.2v-8M268.8 161.2a3 3 0 0 1 6 0M509.5 212.2v-8M512.7 212.2v-8M515.9 212.2v-8M519.1 212.2v-8M522.3 212.2v-8M525.5 212.2v-8M528.7 212.2v-8M517.8 209.2a3 3 0 0 1 6 0M479 202.6v-8M482.2 202.6v-8M485.4 202.6v-8M488.6 202.6v-8M491.8 202.6v-8M495 202.6v-8M498.2 202.6v-8M487.2 199.6a3 3 0 0 1 6 0M448.5 193v-8M451.7 193v-8M454.9 193v-8M458.1 193v-8M461.3 193v-8M464.5 193v-8M467.7 193v-8M456.8 190a3 3 0 0 1 6 0M418 183.4v-8M421.2 183.4v-8M424.4 183.4v-8M427.6 183.4v-8M430.8 183.4v-8M434 183.4v-8M437.2 183.4v-8M426.2 180.4a3 3 0 0 1 6 0M387.5 173.8v-8M390.7 173.8v-8M393.9 173.8v-8M397.1 173.8v-8M400.3 173.8v-8M403.5 173.8v-8M406.7 173.8v-8M395.8 170.8a3 3 0 0 1 6 0M357 164.2v-8M360.2 164.2v-8M363.4 164.2v-8M366.6 164.2v-8M369.8 164.2v-8M373 164.2v-8M376.2 164.2v-8M365.2 161.2a3 3 0 0 1 6 0"/><path class="h" d="M287 200V122H353V200M283 122H357M283 122L320 98L357 122M287 128H353M299 200V146a21 21 0 0 1 42 0V200M292 200V128M348 200V128"/><path class="hf" d="M320 106l-6 8h12zM303 146h34M296 134h48"/><path class="fill" d="M104 246 L320 178 L536 246 L536 268 L520 268 L520 300 L500 300 L500 300 L491 292 L482 284.4 L473 277.2 L464 270.5 L455 264.1 L446 258.2 L437 252.6 L428 247.5 L419 242.8 L410 238.5 L401 234.6 L392 231.1 L383 228 L374 225.4 L365 223.1 L356 221.3 L347 219.8 L338 218.8 L329 218.2 L320 218 L311 218.2 L302 218.8 L293 219.8 L284 221.3 L275 223.1 L266 225.4 L257 228 L248 231.1 L239 234.6 L230 238.5 L221 242.8 L212 247.5 L203 252.6 L194 258.2 L185 264.1 L176 270.5 L167 277.2 L158 284.4 L149 292 L140 300 L140 300 L120 300 L120 268 L104 268Z"/><path class="fill" d="M104 268L320 200L536 268L536 246L320 178L104 246Z"/><path class="hf" d="M252.1 222H278.2M361.8 222H387.9M226.7 230H249.1M390.9 230H413.3M201.3 238H229.1M410.9 238H438.7M175.9 246H212.8M427.2 246H464.1M150.5 254H198.7M441.3 254H489.5M125.1 262H186.1M453.9 262H514.9M122 270H174.7M465.3 270H518M122 278H164M476 278H518M122 286H154.1M485.9 286H518M122 294H144.7M495.3 294H518"/><path class="h" d="M150 300Q320 152 490 300"/><path class="h" d="M140 300Q320 136 500 300"/><path class="hf" d="M161.3 290.5L152 289.4M172.7 281.6L164 279.6M184 273.4L176 270.5M195.3 265.8L188 262.1M206.7 258.9L200 254.4M218 252.6L212 247.5M229.3 247L224 241.3M240.7 242.1L236 235.9M252 237.8L248 231.1M263.3 234.2L260 227.1M274.7 231.3L272 223.8M286 229L284 221.3M297.3 227.3L296 219.5M308.7 226.3L308 218.4M320 226L320 218M331.3 226.3L332 218.4M342.7 227.3L344 219.5M354 229L356 221.3M365.3 231.3L368 223.8M376.7 234.2L380 227.1M388 237.8L392 231.1M399.3 242.1L404 235.9M410.7 247L416 241.3M422 252.6L428 247.5M433.3 258.9L440 254.4M444.7 265.8L452 262.1M456 273.4L464 270.5M467.3 281.6L476 279.6M478.7 290.5L488 289.4"/><path class="h" d="M314.9 226.1L313.9 214.1H326.1L325.1 226.1"/><path class="h" d="M120 268V300M520 268V300M104 268H120M520 268H536"/><path class="h" d="M104 268L320 200L536 268"/><path class="h" d="M100 246L320 178L540 246M102 249L320 181L538 249"/><path class="hf" d="M110 249.1V264.1M116.5 247.1V262.1M123 245V260M129.5 243V258M136 240.9V255.9M142.5 238.9V253.9M149 236.8V251.8M155.5 234.8V249.8M162 232.7V247.7M168.5 230.7V245.7M175 228.6V243.6M181.5 226.6V241.6M188 224.6V239.6M194.5 222.5V237.5M201 220.5V235.5M207.5 218.4V233.4M214 216.4V231.4M220.5 214.3V229.3M227 212.3V227.3M233.5 210.2V225.2M240 208.2V223.2M246.5 206.1V221.1M253 204.1V219.1M259.5 202V217M266 200V215M272.5 198V213M279 195.9V210.9M285.5 193.9V208.9M292 191.8V206.8M298.5 189.8V204.8M305 187.7V202.7M311.5 185.7V200.7M324.5 184.4V199.4M331 186.5V201.5M337.5 188.5V203.5M344 190.6V205.6M350.5 192.6V207.6M357 194.6V209.6M363.5 196.7V211.7M370 198.7V213.7M376.5 200.8V215.8M383 202.8V217.8M389.5 204.9V219.9M396 206.9V221.9M402.5 209V224M409 211V226M415.5 213.1V228.1M422 215.1V230.1M428.5 217.2V232.2M435 219.2V234.2M441.5 221.2V236.2M448 223.3V238.3M454.5 225.3V240.3M461 227.4V242.4M467.5 229.4V244.4M474 231.5V246.5M480.5 233.5V248.5M487 235.6V250.6M493.5 237.6V252.6M500 239.7V254.7M506.5 241.7V256.7M513 243.8V258.8M519.5 245.8V260.8M526 247.9V262.9"/><path class="hf" d="M-10 310q5 -2.2 10 0t10 0M34 310q5 -2.2 10 0t10 0M78 310q5 -2.2 10 0t10 0M122 310q5 -2.2 10 0t10 0M166 310q5 -2.2 10 0t10 0M210 310q5 -2.2 10 0t10 0M254 310q5 -2.2 10 0t10 0M298 310q5 -2.2 10 0t10 0M342 310q5 -2.2 10 0t10 0M386 310q5 -2.2 10 0t10 0M430 310q5 -2.2 10 0t10 0M474 310q5 -2.2 10 0t10 0M518 310q5 -2.2 10 0t10 0M562 310q5 -2.2 10 0t10 0M606 310q5 -2.2 10 0t10 0M10 322q5 -2.2 10 0t10 0M54 322q5 -2.2 10 0t10 0M98 322q5 -2.2 10 0t10 0M142 322q5 -2.2 10 0t10 0M186 322q5 -2.2 10 0t10 0M230 322q5 -2.2 10 0t10 0M274 322q5 -2.2 10 0t10 0M318 322q5 -2.2 10 0t10 0M362 322q5 -2.2 10 0t10 0M406 322q5 -2.2 10 0t10 0M450 322q5 -2.2 10 0t10 0M494 322q5 -2.2 10 0t10 0M538 322q5 -2.2 10 0t10 0M582 322q5 -2.2 10 0t10 0M626 322q5 -2.2 10 0t10 0M-10 334q5 -2.2 10 0t10 0M34 334q5 -2.2 10 0t10 0M78 334q5 -2.2 10 0t10 0M122 334q5 -2.2 10 0t10 0M166 334q5 -2.2 10 0t10 0M210 334q5 -2.2 10 0t10 0M254 334q5 -2.2 10 0t10 0M298 334q5 -2.2 10 0t10 0M342 334q5 -2.2 10 0t10 0M386 334q5 -2.2 10 0t10 0M430 334q5 -2.2 10 0t10 0M474 334q5 -2.2 10 0t10 0M518 334q5 -2.2 10 0t10 0M562 334q5 -2.2 10 0t10 0M606 334q5 -2.2 10 0t10 0M10 346q5 -2.2 10 0t10 0M54 346q5 -2.2 10 0t10 0M98 346q5 -2.2 10 0t10 0M142 346q5 -2.2 10 0t10 0M186 346q5 -2.2 10 0t10 0M230 346q5 -2.2 10 0t10 0M274 346q5 -2.2 10 0t10 0M318 346q5 -2.2 10 0t10 0M362 346q5 -2.2 10 0t10 0M406 346q5 -2.2 10 0t10 0M450 346q5 -2.2 10 0t10 0M494 346q5 -2.2 10 0t10 0M538 346q5 -2.2 10 0t10 0M582 346q5 -2.2 10 0t10 0M626 346q5 -2.2 10 0t10 0M-10 358q5 -2.2 10 0t10 0M34 358q5 -2.2 10 0t10 0M78 358q5 -2.2 10 0t10 0M122 358q5 -2.2 10 0t10 0M166 358q5 -2.2 10 0t10 0M210 358q5 -2.2 10 0t10 0M254 358q5 -2.2 10 0t10 0M298 358q5 -2.2 10 0t10 0M342 358q5 -2.2 10 0t10 0M386 358q5 -2.2 10 0t10 0M430 358q5 -2.2 10 0t10 0M474 358q5 -2.2 10 0t10 0M518 358q5 -2.2 10 0t10 0M562 358q5 -2.2 10 0t10 0M606 358q5 -2.2 10 0t10 0M10 370q5 -2.2 10 0t10 0M54 370q5 -2.2 10 0t10 0M98 370q5 -2.2 10 0t10 0M142 370q5 -2.2 10 0t10 0M186 370q5 -2.2 10 0t10 0M230 370q5 -2.2 10 0t10 0M274 370q5 -2.2 10 0t10 0M318 370q5 -2.2 10 0t10 0M362 370q5 -2.2 10 0t10 0M406 370q5 -2.2 10 0t10 0M450 370q5 -2.2 10 0t10 0M494 370q5 -2.2 10 0t10 0M538 370q5 -2.2 10 0t10 0M582 370q5 -2.2 10 0t10 0M626 370q5 -2.2 10 0t10 0M-10 382q5 -2.2 10 0t10 0M34 382q5 -2.2 10 0t10 0M78 382q5 -2.2 10 0t10 0M122 382q5 -2.2 10 0t10 0M166 382q5 -2.2 10 0t10 0M210 382q5 -2.2 10 0t10 0M254 382q5 -2.2 10 0t10 0M298 382q5 -2.2 10 0t10 0M342 382q5 -2.2 10 0t10 0M386 382q5 -2.2 10 0t10 0M430 382q5 -2.2 10 0t10 0M474 382q5 -2.2 10 0t10 0M518 382q5 -2.2 10 0t10 0M562 382q5 -2.2 10 0t10 0M606 382q5 -2.2 10 0t10 0M10 394q5 -2.2 10 0t10 0M54 394q5 -2.2 10 0t10 0M98 394q5 -2.2 10 0t10 0M142 394q5 -2.2 10 0t10 0M186 394q5 -2.2 10 0t10 0M230 394q5 -2.2 10 0t10 0M274 394q5 -2.2 10 0t10 0M318 394q5 -2.2 10 0t10 0M362 394q5 -2.2 10 0t10 0M406 394q5 -2.2 10 0t10 0M450 394q5 -2.2 10 0t10 0M494 394q5 -2.2 10 0t10 0M538 394q5 -2.2 10 0t10 0M582 394q5 -2.2 10 0t10 0M626 394q5 -2.2 10 0t10 0"/><path class="hf refl" d="M150 300Q320 448 490 300"/><path class="hf" d="M250 306h40M300 312h50M236 318h30M330 320h44M270 326h36M312 334h30M180 310h22M420 312h26M210 330h20M398 328h24"/><path class="fill" d="M370 334Q420 344 470 330L478 318L470 326Q420 338 372 330Z"/><path class="h" d="M370 334Q420 344 470 330L478 318M370 334L362 324M478 318v-7M475 312h7M475 315h7M384 334v-15M384 319l-3-6M384 322l6 3M378 308l22 34"/><path class="hf" d="M374 331Q420 340 466 328"/><circle class="h" cx="384" cy="309" r="3"/><path class="h" d="M40 322Q70 328 104 320L108 314M40 322l-4-6M60 320v-8h10v6"/></svg></div>
+    <div class="inset"><svg viewBox="0 0 200 100" aria-hidden="true"><use href="#bi-leaves"/></svg><p><b>1500</b>Timber ramps, lifting leaves</p></div>
+    <figcaption class="figcap"><span><b>The stone bridge as the map draws it from c. 1729 to Today:</b> one arch, two stepped rows of shops and a central loggia, after Rondelet’s measured elevation of 1841.</span><span>Inset · the timber bridge at 1500</span></figcaption>
+  </figure>
+</section>
+
+<nav class="secnav" aria-label="On this page"><div class="wrap">
+  <a href="#story" aria-current="true">Story <i>15</i></a>
+  <a href="#forms">Forms <i>10</i></a>
+  <a href="#sources">Sources <i>36</i></a>
+  <a href="#notes">Notes <i>23</i></a>
+  <a href="#questions">Questions <i>8</i></a>
+  <a href="#discussion">Discussion <i>5</i></a>
+  <a href="#submit">Submit</a>
+  <span class="spacer"></span>
+  <span class="mini"><svg class="icon"><use href="#i-bridge"/></svg>Ponte di Rialto</span>
+</div></nav>
+
+<main>
+
+<section class="sec" id="story" aria-labelledby="story-h">
+  <div class="wrap">
+    <div class="sh">
+      <div>
+        <p class="eyebrow"><span class="rule"></span>Story</p>
+        <h2 id="story-h">What happened when</h2>
+        <p>Eight and a half centuries at one crossing, laid on the map’s own timeline. Each flag is an event from the research; below the line, the form the bridge had and the dates the map draws.</p>
+      </div>
+      <div class="keyrow">
+        <span><i class="k-obs"></i>Dated observation, shown on the map</span>
+        <span><i class="k-note"></i>Event from the research notes</span>
+        <span><i class="k-range"></i>Contested date</span>
+      </div>
+    </div>
+
+    <p class="swipe"><svg class="icon"><use href="#i-arrow-r"/></svg>Swipe the line to move through time</p>
+    <div class="axis-scroll"><div class="axis" aria-label="Time axis from 421 to today with fifteen events at the Rialto crossing, the forms of the bridge and the map’s fourteen dates"><span class="start-at" style="left:16%" aria-hidden="true"></span><a class="evl evl--R evl--note" href="#ev-1173" style="right:73.97%;top:156px;--drop:16px"><b>1173 · c. 1180</b><span>Bridge of boats</span></a><a class="evl evl--L evl--note" href="#ev-1255" style="left:31.52%;top:104px;--drop:68px"><b>1255</b><span>Rebuilt on piles</span></a><a class="evl evl--L evl--note" href="#ev-1310" style="left:36.04%;top:156px;--drop:16px"><b>1310</b><span>Broken in the Tiepolo plot</span></a><a class="evl evl--R evl--note" href="#ev-1432" style="right:53.74%;top:52px;--drop:120px"><b>1431–1432</b><span>Rebuilt with shops</span></a><a class="evl evl--R evl--note" href="#ev-1444" style="right:52.73%;top:0px;--drop:172px"><b>c. 1444</b><span>Collapse</span></a><a class="evl evl--L evl--note" href="#ev-1500" style="left:51.66%;top:0px;--drop:172px"><b>1496 · 1500</b><span>Painted, then printed</span></a><a class="evl evl--L evl--obs" href="#ev-1588" style="left:59.3%;top:104px;--drop:68px"><b>1588–1591</b><span>The stone arch is built</span></a><a class="evl evl--R evl--obs" href="#ev-1729" style="right:29%;top:156px;--drop:16px"><b>c. 1729</b><span>On Ughi’s plan</span></a><a class="evl evl--L evl--note" href="#ev-1841" style="left:77.7%;top:104px;--drop:68px"><b>1841</b><span>Rondelet measures it</span></a><a class="evl evl--R evl--note" href="#ev-2011" style="right:4.59%;top:156px;--drop:16px"><b>2011</b><span>Laser survey</span></a><a class="evl evl--R evl--obs" href="#ev-2016" style="right:3.72%;top:104px;--drop:68px"><b>2016</b><span>Restored</span></a><span class="ax-line" style="top:216px"></span><span class="ax-range" style="left:26.02%;width:6.24%;top:212px" title="First bridge: 1173, c. 1180 or before 1264 · contested"></span><i class="mk mk--note" style="left:26.02%;top:216px" title="1173"></i><i class="mk mk--note" style="left:26.28%;top:216px" title="1180"></i><i class="mk mk--note" style="left:31.52%;top:216px" title="1255"></i><i class="mk mk--note" style="left:36.04%;top:216px" title="1310"></i><i class="mk mk--note" style="left:46.26%;top:216px" title="1432"></i><i class="mk mk--note" style="left:47.27%;top:216px" title="1444"></i><i class="mk mk--note" style="left:51.66%;top:216px" title="1496"></i><i class="mk mk--obs" style="left:52%;top:216px" title="1500"></i><i class="mk mk--obs" style="left:59.3%;top:216px" title="1588"></i><i class="mk mk--obs" style="left:59.47%;top:216px" title="1590"></i><i class="mk mk--obs" style="left:59.55%;top:216px" title="1591"></i><i class="mk mk--obs" style="left:71%;top:216px" title="1729"></i><i class="mk mk--note" style="left:77.7%;top:216px" title="1841"></i><i class="mk mk--note" style="left:95.41%;top:216px" title="2011"></i><i class="mk mk--obs" style="left:96.28%;top:216px" title="2016"></i><div class="lane" style="top:232px"><span class="ls ls--none" style="left:0%;width:20.5%"><span>Tidal area · Rivoalto</span></span><span class="ls ls--ferry" style="left:20.5%;width:5.52%"><span>Ferries</span></span><span class="ls ls--boats" style="left:26.02%;width:5.5%"><span>Boats</span></span><span class="ls ls--timber" style="left:31.52%;width:27.78%"><span>Timber, on piles · with shops from 1432</span></span><span class="ls ls--stone" style="left:59.3%;width:40.7%"><span>Stone arch with shops · 1591 to today</span></span></div><div class="tks" style="top:258px"><span class="tk tk--hi" style="left:2%"><i></i><b>421</b></span><span class="tk tk--lo" style="left:6%"><i></i><b>c. 540</b></span><span class="tk tk--hi" style="left:10%"><i></i><b>c. 700</b></span><span class="tk tk--lo" style="left:14%"><i></i><b>c. 840</b></span><span class="tk tk--hi" style="left:27%"><i></i><b>c. 1200</b></span><span class="tk tk--lo" style="left:39%"><i></i><b>c. 1346</b></span><span class="tk tk--hi tk--sel" style="left:52%"><i></i><b>1500</b></span><span class="tk tk--lo" style="left:71%"><i></i><b>c. 1729</b></span><span class="tk tk--hi" style="left:78%"><i></i><b>1846</b></span><span class="tk tk--lo" style="left:81.5%"><i></i><b>c. 1863</b></span><span class="tk tk--hi" style="left:85%"><i></i><b>c. 1886</b></span><span class="tk tk--lo" style="left:88.5%"><i></i><b>1913</b></span><span class="tk tk--hi" style="left:93%"><i></i><b>1997</b></span><span class="tk tk--lo" style="left:98%"><i></i><b>Today</b></span></div><div class="ebs" style="top:312px"><span class="eb eb--lagoon" style="left:0%;width:20.5%"><b>Lagoon</b> 421–c. 840</span><span class="eb eb--medieval" style="left:20.5%;width:25%"><b>Medieval city</b> c. 1200–c. 1346</span><span class="eb eb--republic" style="left:45.5%;width:29%"><b>Republic</b> 1500–c. 1729</span><span class="eb eb--modern" style="left:74.5%;width:25.5%"><b>Modern</b> 1846–Today</span></div></div></div>
+    <p class="axis-note">Each map date gets its own place on the line, as on the map’s date dock, and years in between fall between them. The amber stretch is the first bridge’s contested date: 1173, about 1180, or the 13th century before 1264.</p>
+
+    <div class="eras">
+
+      <div class="era-row">
+        <div class="era-head"><i class="lagoon"></i><b>Lagoon</b><span>421–c. 840 on the map · before any bridge</span></div>
+        <div class="cards">
+          <article class="ev" id="ev-0">
+            <svg class="ev-ill" viewBox="0 0 200 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#bi-ferry"/></svg>
+            <p class="ev-when"><b>Before 1173</b><span class="obs-tag obs-tag--note">From the notes</span></p>
+            <h3>Ferries, and no bridge</h3>
+            <p class="tx">The map marks the Rialto tidal area at 421, its tidal flats at c. 540 and the Rivoalto banks at c. 700 and c. 840, each with a locator only. Into the twelfth century the canal here was crossed by ferry.</p>
+            <div class="ev-foot"><span class="bp">Locator only</span><a class="src src--note" href="7-note.html"><svg class="icon"><use href="#i-note"/></svg><span>c. 1000 and c. 1100 · The Orseolo city</span></a></div>
+          </article>
+        </div>
+      </div>
+
+      <div class="era-row">
+        <div class="era-head"><i class="medieval"></i><b>Medieval city</b><span>c. 1200 and c. 1346 on the map · boats, then timber on piles</span></div>
+        <div class="cards">
+          <article class="ev" id="ev-1173">
+            <svg class="ev-ill" viewBox="0 0 200 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#bi-boats"/></svg>
+            <p class="ev-when"><b>1173 or c. 1180</b><a class="ev-map" href="1-map.html"><svg class="icon"><use href="#i-map"/></svg>Drawn at c. 1200</a></p>
+            <h3>The first crossing, on boats</h3>
+            <p class="tx">After a ferry accident on 24 December 1172, a crossing was laid on boats: in 1173 by Malgarotto’s account, about 1180 by Dorigo’s. Agazzi reads the documents as placing the first bridge in the 13th century, before 1264.</p>
+            <div class="ev-foot"><span class="gp gC"><span class="g">C</span>Date inferred</span><a class="qs qs--contested" href="#questions">Contested</a><a class="src" href="2-directory.html"><svg class="icon"><use href="#i-source"/></svg><span>Conoscere Venezia · Malgarotto</span></a><a class="src" href="2-directory.html"><svg class="icon"><use href="#i-source"/></svg><span>Dorigo, 1995</span></a></div>
+          </article>
+          <article class="ev" id="ev-1255">
+            <svg class="ev-ill" viewBox="0 0 200 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#bi-piles"/></svg>
+            <p class="ev-when"><b>1255</b><a class="ev-map" href="1-map.html"><svg class="icon"><use href="#i-map"/></svg>Drawn at c. 1346</a></p>
+            <h3>Rebuilt wider, on piles</h3>
+            <p class="tx">A chronicle quoted by Malgarotto calls the rebuilt bridge “molto maggiore et più largo”: on piles, with a centre that could be raised. Its ramps, width and height are not recorded.</p>
+            <div class="ev-foot"><span class="gp gC"><span class="g">C</span>Date inferred</span><a class="src" href="2-directory.html"><svg class="icon"><use href="#i-source"/></svg><span>Conoscere Venezia · Malgarotto</span></a></div>
+          </article>
+          <article class="ev" id="ev-1310">
+            <svg class="ev-ill" viewBox="0 0 200 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#bi-broken"/></svg>
+            <p class="ev-when"><b>1310</b><span class="obs-tag obs-tag--note">From the notes</span></p>
+            <h3>Broken in the Tiepolo conspiracy</h3>
+            <p class="tx">Tiepolo’s conspirators broke the bridge in 1310. Dorigo points to the Council of Ten’s decision of 5 November 1310 on the Querini house at Rialto. The bridge was then rebuilt.</p>
+            <div class="ev-foot"><span class="bp">Confidence high · two accounts</span><a class="src" href="2-directory.html"><svg class="icon"><use href="#i-source"/></svg><span>Conoscere Venezia · Malgarotto</span></a><a class="src" href="2-directory.html"><svg class="icon"><use href="#i-source"/></svg><span>Dorigo, 1995</span></a></div>
+          </article>
+          <article class="ev" id="ev-1432">
+            <svg class="ev-ill" viewBox="0 0 200 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#bi-shops"/></svg>
+            <p class="ev-when"><b>1431–1432</b><span class="obs-tag obs-tag--note">From the notes</span></p>
+            <h3>Rebuilt, now with shops</h3>
+            <p class="tx">The timber bridge was rebuilt in 1431–1432, now lined with shops. The one source for the date prints it as “1342”.</p>
+            <div class="ev-foot"><span class="bp">Confidence medium</span><a class="src" href="2-directory.html"><svg class="icon"><use href="#i-source"/></svg><span>Conoscere Venezia · Malgarotto</span></a></div>
+          </article>
+          <article class="ev" id="ev-1444">
+            <svg class="ev-ill" viewBox="0 0 200 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#bi-collapse"/></svg>
+            <p class="ev-when"><b>c. 1444</b><span class="obs-tag obs-tag--note">From the notes</span></p>
+            <h3>A collapse</h3>
+            <p class="tx">The medieval landmark table records that the rebuilt timber bridge collapsed about 1444.</p>
+            <div class="ev-foot"><span class="bp">Not graded</span><a class="src src--note" href="7-note.html"><svg class="icon"><use href="#i-note"/></svg><span>c. 1200 and c. 1346 · Romanesque and Gothic Venice</span></a></div>
+          </article>
+        </div>
+      </div>
+
+      <div class="era-row">
+        <div class="era-head"><i class="republic"></i><b>Republic</b><span>1500 and c. 1729 on the map · from timber to stone</span></div>
+        <div class="cards">
+          <article class="ev" id="ev-1496">
+            <svg class="ev-ill" viewBox="0 0 200 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#bi-shops"/></svg>
+            <p class="ev-when"><b>1496</b><span class="obs-tag obs-tag--note">From the notes</span></p>
+            <h3>Carpaccio paints the timber bridge</h3>
+            <p class="tx">In Carpaccio’s Miracle of the Relic of the Cross, boarded shop ranges stand on the fixed ramps, with the piles below. It is painted in perspective, not to scale.</p>
+            <div class="ev-foot"><span class="gp gB"><span class="g">B</span>Depicted</span><a class="src" href="2-directory.html"><svg class="icon"><use href="#i-source"/></svg><span>Gallerie dell’Accademia · cat. 566</span></a></div>
+          </article>
+          <article class="ev ev--now" id="ev-1500">
+            <svg class="ev-ill" viewBox="0 0 200 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#bi-leaves"/></svg>
+            <p class="ev-when"><b>1500</b><span class="obs-tag">Dated observation</span><a class="ev-map" href="1-map.html"><svg class="icon"><use href="#i-map"/></svg>On the map at 1500</a></p>
+            <h3>A wooden crossing</h3>
+            <p class="tx">In Jacopo de’ Barbari’s woodcut, sloping ramps lead to the central span of a timber bridge over the Grand Canal, its lifting leaves raised.</p>
+            <div class="ev-foot"><span class="gp gB"><span class="g">B</span>Date depicted</span><a class="src" href="5-source-view-of-venice.html"><svg class="icon"><use href="#i-source"/></svg><span>Cleveland Museum of Art · 1949.565</span></a></div>
+          </article>
+          <article class="ev" id="ev-1588">
+            <svg class="ev-ill" viewBox="0 0 200 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#bi-build"/></svg>
+            <p class="ev-when"><b>9 June 1588</b><span class="obs-tag">Dated observation</span></p>
+            <h3>From timber to stone</h3>
+            <p class="tx">After the Senate’s decision of 1587, the first stone of Antonio da Ponte’s bridge was laid on 9 June 1588, as Giovanni Stringa, who watched the works, recorded. A single arch would leave the canal open to boats.</p>
+            <div class="ev-foot"><span class="gp gA"><span class="g">A</span>Primary record</span><a class="src" href="2-directory.html"><svg class="icon"><use href="#i-source"/></svg><span>Stringa (ed.), Sansovino, 1604</span></a><a class="src" href="2-directory.html"><svg class="icon"><use href="#i-source"/></svg><span>Italia.it</span></a></div>
+          </article>
+          <article class="ev" id="ev-1590">
+            <svg class="ev-ill" viewBox="0 0 200 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#bi-arch"/></svg>
+            <p class="ev-when"><b>1590</b><span class="obs-tag">Dated observation</span></p>
+            <h3>The stone arch is closed</h3>
+            <p class="tx">Petrecca’s Dizionario Biografico entry has the arch completed in the course of 1590, and the shops then begun. Malgarotto quotes a chronicle in which people first walked on it in August 1590; the month rests on his quotation alone.</p>
+            <div class="ev-foot"><span class="bp">Corroborated · two accounts</span><a class="src" href="2-directory.html"><svg class="icon"><use href="#i-source"/></svg><span>Petrecca, DBI vol. 32, 1986</span></a><a class="src" href="2-directory.html"><svg class="icon"><use href="#i-source"/></svg><span>Conoscere Venezia</span></a></div>
+          </article>
+          <article class="ev" id="ev-1591">
+            <svg class="ev-ill" viewBox="0 0 200 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#bi-stone"/></svg>
+            <p class="ev-when"><b>1591</b><span class="obs-tag">Dated observation</span></p>
+            <h3>The bridge and its shops are completed</h3>
+            <p class="tx">Morosini’s history records one arch, three streets and two rows of shops. Stringa counted twenty-four shops, and the dedication slab is dated MDXCI. Only Malgarotto puts the shops’ completion in 1592.</p>
+            <div class="ev-foot"><span class="gp gA"><span class="g">A</span>Contemporary record</span><a class="src" href="2-directory.html"><svg class="icon"><use href="#i-source"/></svg><span>Morosini, Historia Veneta</span></a><a class="src" href="2-directory.html"><svg class="icon"><use href="#i-source"/></svg><span>Inscription dated 1591</span></a></div>
+          </article>
+          <article class="ev" id="ev-1729">
+            <svg class="ev-ill" viewBox="0 0 200 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#bi-plan"/></svg>
+            <p class="ev-when"><b>c. 1729</b><span class="obs-tag">Dated observation</span><a class="ev-map" href="1-map.html"><svg class="icon"><use href="#i-map"/></svg>Drawn at c. 1729</a></p>
+            <h3>Rialto on Ughi’s plan</h3>
+            <p class="tx">Ughi labels the crossing “Ponte di Rialto”. The plan shows passages between blocks of shops, with steps leading down to both banks of the Grand Canal.</p>
+            <div class="ev-foot"><span class="bp">Period depiction</span><a class="src" href="2-directory.html"><svg class="icon"><use href="#i-source"/></svg><span>Library of Congress · 2006629148, Rialto detail</span></a></div>
+          </article>
+        </div>
+      </div>
+
+      <div class="era-row">
+        <div class="era-head"><i class="modern"></i><b>Modern</b><span>1846 to Today on the map · measured, surveyed, restored</span></div>
+        <div class="cards">
+          <article class="ev" id="ev-1841">
+            <svg class="ev-ill" viewBox="0 0 200 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#bi-measure"/></svg>
+            <p class="ev-when"><b>1841</b><span class="obs-tag obs-tag--note">From the notes</span></p>
+            <h3>Rondelet measures the arch</h3>
+            <p class="tx">Rondelet’s history of the bridge (Mantua, 1841, after a French edition of 1837) gives a chord of 28.83 m, a rise of 6.39 m and 22.93 m between the balustrades. The stone model follows his figures, re-checked on 29 November 2026.</p>
+            <div class="ev-foot"><span class="bp">Measured drawing</span><a class="src" href="2-directory.html"><svg class="icon"><use href="#i-source"/></svg><span>Rondelet, Saggio storico, p. 26 and tav. IV</span></a></div>
+          </article>
+          <article class="ev" id="ev-2011">
+            <svg class="ev-ill" viewBox="0 0 200 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#bi-scan"/></svg>
+            <p class="ev-when"><b>2011</b><span class="obs-tag obs-tag--note">From the notes</span></p>
+            <h3>A laser survey, known only from its abstract</h3>
+            <p class="tx">Guerra and Fanello surveyed the bridge by pavement photogrammetry and a laser scan of the arch soffit, and found slight deformation in the northeast section. Their numeric survey is not available.</p>
+            <div class="ev-foot"><a class="qs qs--source" href="#questions">Needs a source</a><a class="src" href="2-directory.html"><svg class="icon"><use href="#i-source"/></svg><span>Università Iuav di Venezia · AIR</span></a></div>
+          </article>
+          <article class="ev" id="ev-2016">
+            <svg class="ev-ill" viewBox="0 0 200 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#bi-scaffold"/></svg>
+            <p class="ev-when"><b>2016</b><span class="obs-tag">Dated observation</span></p>
+            <h3>Restoration of the stone bridge</h3>
+            <p class="tx">The bridge restoration funded by OTB was completed in the second half of the year. Pedestrians kept crossing during the works.</p>
+            <div class="ev-foot"><span class="bp">Record needed</span><a class="src" href="2-directory.html"><svg class="icon"><use href="#i-source"/></svg><span>OTB Foundation</span></a></div>
+          </article>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="forms" aria-labelledby="forms-h">
+  <div class="wrap">
+    <div class="sh">
+      <div>
+        <p class="eyebrow"><span class="rule"></span>Forms</p>
+        <h2 id="forms-h">How it looked at each date</h2>
+        <p>The map models the bridge at 10 of its 14 dates. Each frame is the reconstructed form at that date, with the evidence grade for each of its six attributes.</p>
+      </div>
+      <div class="legend" aria-label="Evidence grades">
+        <span><span class="g gA">A</span>measured</span><span><span class="g gB">B</span>depicted</span><span><span class="g gC">C</span>inferred</span><span><span class="g gD">D</span>placeholder</span><span><span class="g gN">N</span>not applicable</span>
+      </div>
+    </div>
+
+    <div class="strip-scroll"><ol class="strip">
+      <li class="fr fr--none"><svg viewBox="0 0 200 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#bi-tidal"/></svg><b class="d">421–c. 840</b><span class="n">Tidal area, then Rivoalto banks</span><em class="mat mat--none">No bridge</em><span class="g6--na">Locator only</span></li>
+      <li class="fr"><svg viewBox="0 0 200 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#bi-boats"/></svg><b class="d">c. 1200</b><span class="n">Crossing on boats</span><em class="mat mat--timber">Boats</em><span class="g6"><span class="g gC" title="Position · C inferred">C</span><span class="g gC" title="Footprint · C inferred">C</span><span class="g gC" title="Height · C inferred">C</span><span class="g gN" title="Roof · N not applicable">N</span><span class="g gC" title="Appearance · C inferred">C</span><span class="g gC" title="Date · C inferred">C</span></span><span class="g6k"><span>P</span><span>F</span><span>H</span><span>R</span><span>A</span><span>D</span></span></li>
+      <li class="fr"><svg viewBox="0 0 200 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#bi-piles"/></svg><b class="d">c. 1346</b><span class="n">Timber bridge on piles</span><em class="mat mat--timber">Timber</em><span class="g6"><span class="g gC" title="Position · C inferred">C</span><span class="g gC" title="Footprint · C inferred">C</span><span class="g gC" title="Height · C inferred">C</span><span class="g gN" title="Roof · N not applicable">N</span><span class="g gC" title="Appearance · C inferred">C</span><span class="g gC" title="Date · C inferred">C</span></span><span class="g6k"><span>P</span><span>F</span><span>H</span><span>R</span><span>A</span><span>D</span></span></li>
+      <li class="fr fr--now"><svg viewBox="0 0 200 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#bi-leaves"/></svg><b class="d">1500</b><span class="n">Timber ramps and lifting leaves</span><em class="mat mat--timber">Timber</em><span class="g6"><span class="g gC" title="Position · C inferred">C</span><span class="g gC" title="Footprint · C inferred">C</span><span class="g gC" title="Height · C inferred">C</span><span class="g gB" title="Roof · B depicted">B</span><span class="g gB" title="Appearance · B depicted">B</span><span class="g gB" title="Date · B depicted">B</span></span><span class="g6k"><span>P</span><span>F</span><span>H</span><span>R</span><span>A</span><span>D</span></span></li>
+      <li class="fr"><svg viewBox="0 0 200 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#bi-stone"/></svg><b class="d">c. 1729</b><span class="n">Stone arch with shops</span><em class="mat mat--stone">Stone</em><span class="g6"><span class="g gC" title="Position · C inferred">C</span><span class="g gC" title="Footprint · C inferred">C</span><span class="g gC" title="Height · C inferred">C</span><span class="g gC" title="Roof · C inferred">C</span><span class="g gB" title="Appearance · B depicted">B</span><span class="g gC" title="Date · C inferred">C</span></span><span class="g6k"><span>P</span><span>F</span><span>H</span><span>R</span><span>A</span><span>D</span></span></li>
+      <li class="fr"><svg viewBox="0 0 200 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#bi-stone"/></svg><b class="d">1846</b><span class="n">Stone arch with shops</span><em class="mat mat--stone">Stone</em><span class="g6"><span class="g gC">C</span><span class="g gC">C</span><span class="g gC">C</span><span class="g gC">C</span><span class="g gC">C</span><span class="g gC">C</span></span><span class="g6k"><span>P</span><span>F</span><span>H</span><span>R</span><span>A</span><span>D</span></span></li>
+      <li class="fr"><svg viewBox="0 0 200 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#bi-stone"/></svg><b class="d">c. 1863</b><span class="n">Stone arch with shops</span><em class="mat mat--stone">Stone</em><span class="g6"><span class="g gC">C</span><span class="g gC">C</span><span class="g gC">C</span><span class="g gC">C</span><span class="g gC">C</span><span class="g gC">C</span></span><span class="g6k"><span>P</span><span>F</span><span>H</span><span>R</span><span>A</span><span>D</span></span></li>
+      <li class="fr"><svg viewBox="0 0 200 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#bi-stone"/></svg><b class="d">c. 1886</b><span class="n">Stone arch with shops</span><em class="mat mat--stone">Stone</em><span class="g6"><span class="g gC">C</span><span class="g gC">C</span><span class="g gC">C</span><span class="g gC">C</span><span class="g gC">C</span><span class="g gC">C</span></span><span class="g6k"><span>P</span><span>F</span><span>H</span><span>R</span><span>A</span><span>D</span></span></li>
+      <li class="fr"><svg viewBox="0 0 200 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#bi-stone"/></svg><b class="d">1913</b><span class="n">Stone arch with shops</span><em class="mat mat--stone">Stone</em><span class="g6"><span class="g gC">C</span><span class="g gC">C</span><span class="g gC">C</span><span class="g gC">C</span><span class="g gC">C</span><span class="g gC">C</span></span><span class="g6k"><span>P</span><span>F</span><span>H</span><span>R</span><span>A</span><span>D</span></span></li>
+      <li class="fr"><svg viewBox="0 0 200 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#bi-stone"/></svg><b class="d">1997</b><span class="n">Stone arch with shops</span><em class="mat mat--stone">Stone</em><span class="g6"><span class="g gC">C</span><span class="g gC">C</span><span class="g gC">C</span><span class="g gC">C</span><span class="g gC">C</span><span class="g gC">C</span></span><span class="g6k"><span>P</span><span>F</span><span>H</span><span>R</span><span>A</span><span>D</span></span></li>
+      <li class="fr"><svg viewBox="0 0 200 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#bi-stone"/></svg><b class="d">Today</b><span class="n">Stone arch with shops</span><em class="mat mat--stone">Stone</em><span class="g6"><span class="g gC">C</span><span class="g gC">C</span><span class="g gC">C</span><span class="g gC">C</span><span class="g gC">C</span><span class="g gC">C</span></span><span class="g6k"><span>P</span><span>F</span><span>H</span><span>R</span><span>A</span><span>D</span></span></li>
+    </ol></div>
+    <div class="forms-key"><p>P position · F footprint · H height · R roof · A appearance · D date. Nothing here is graded D: the open crossings have no roof (N), and every other attribute is A, B or C with its reasoning recorded.</p></div>
+
+    <div class="tbl-scroll">
+      <table class="forms">
+        <caption>Reconstructed forms<span>One row per map date. The 1500 row is highlighted, the date the hero’s map link opens.</span></caption>
+        <thead><tr><th scope="col">Date</th><th scope="col">Form</th><th scope="col" class="c">Position</th><th scope="col" class="c">Footprint</th><th scope="col" class="c">Height</th><th scope="col" class="c">Roof</th><th scope="col" class="c">Appearance</th><th scope="col" class="c">Date</th><th scope="col">Main sources</th><th scope="col"><span class="sr">Map</span></th></tr></thead>
+        <tbody>
+          <tr class="pre"><th scope="row">421–c. 840</th><td>Locator only: Rialto tidal area, tidal flats, Rivoalto banks</td><td class="c" colspan="6">Not modelled as a bridge</td><td class="srcs">Place catalogue</td><td class="go"><a href="1-map.html"><svg class="icon"><use href="#i-map"/></svg>Map</a></td></tr>
+          <tr><th scope="row">c. 1200</th><td>Crossing on boats</td><td class="c"><span class="g gC">C</span></td><td class="c"><span class="g gC">C</span></td><td class="c"><span class="g gC">C</span></td><td class="c"><span class="g gN">N</span></td><td class="c"><span class="g gC">C</span></td><td class="c"><span class="g gC">C</span></td><td class="srcs">Malgarotto · Dorigo 1995</td><td class="go"><a href="1-map.html"><svg class="icon"><use href="#i-map"/></svg>Map</a></td></tr>
+          <tr><th scope="row">c. 1346</th><td>Timber bridge on piles</td><td class="c"><span class="g gC">C</span></td><td class="c"><span class="g gC">C</span></td><td class="c"><span class="g gC">C</span></td><td class="c"><span class="g gN">N</span></td><td class="c"><span class="g gC">C</span></td><td class="c"><span class="g gC">C</span></td><td class="srcs">Malgarotto · Dorigo 1995</td><td class="go"><a href="1-map.html"><svg class="icon"><use href="#i-map"/></svg>Map</a></td></tr>
+          <tr class="now"><th scope="row">1500</th><td>Timber ramps and lifting leaves</td><td class="c"><span class="g gC">C</span></td><td class="c"><span class="g gC">C</span></td><td class="c"><span class="g gC">C</span></td><td class="c"><span class="g gB">B</span></td><td class="c"><span class="g gB">B</span></td><td class="c"><span class="g gB">B</span></td><td class="srcs">de’ Barbari 1500 · Carpaccio 1496</td><td class="go"><a href="1-map.html"><svg class="icon"><use href="#i-map"/></svg>Map</a></td></tr>
+          <tr><th scope="row">c. 1729</th><td>Stone arch with shops</td><td class="c"><span class="g gC">C</span></td><td class="c"><span class="g gC">C</span></td><td class="c"><span class="g gC">C</span></td><td class="c"><span class="g gC">C</span></td><td class="c"><span class="g gB">B</span></td><td class="c"><span class="g gC">C</span></td><td class="srcs">Rondelet 1841 · Canaletto 1740s · Ughi</td><td class="go"><a href="1-map.html"><svg class="icon"><use href="#i-map"/></svg>Map</a></td></tr>
+          <tr><th scope="row">1846</th><td>Stone arch with shops</td><td class="c"><span class="g gC">C</span></td><td class="c"><span class="g gC">C</span></td><td class="c"><span class="g gC">C</span></td><td class="c"><span class="g gC">C</span></td><td class="c"><span class="g gC">C</span></td><td class="c"><span class="g gC">C</span></td><td class="srcs">Rondelet 1841 · Canaletto · photochroms</td><td class="go"><a href="1-map.html"><svg class="icon"><use href="#i-map"/></svg>Map</a></td></tr>
+          <tr><th scope="row">c. 1863</th><td>Stone arch with shops</td><td class="c"><span class="g gC">C</span></td><td class="c"><span class="g gC">C</span></td><td class="c"><span class="g gC">C</span></td><td class="c"><span class="g gC">C</span></td><td class="c"><span class="g gC">C</span></td><td class="c"><span class="g gC">C</span></td><td class="srcs">Rondelet 1841 · Canaletto · photochroms</td><td class="go"><a href="1-map.html"><svg class="icon"><use href="#i-map"/></svg>Map</a></td></tr>
+          <tr><th scope="row">c. 1886</th><td>Stone arch with shops</td><td class="c"><span class="g gC">C</span></td><td class="c"><span class="g gC">C</span></td><td class="c"><span class="g gC">C</span></td><td class="c"><span class="g gC">C</span></td><td class="c"><span class="g gC">C</span></td><td class="c"><span class="g gC">C</span></td><td class="srcs">Rondelet 1841 · photochroms 1185 and 1101</td><td class="go"><a href="1-map.html"><svg class="icon"><use href="#i-map"/></svg>Map</a></td></tr>
+          <tr><th scope="row">1913</th><td>Stone arch with shops</td><td class="c"><span class="g gC">C</span></td><td class="c"><span class="g gC">C</span></td><td class="c"><span class="g gC">C</span></td><td class="c"><span class="g gC">C</span></td><td class="c"><span class="g gC">C</span></td><td class="c"><span class="g gC">C</span></td><td class="srcs">Rondelet 1841 · photochroms 1185 and 1101</td><td class="go"><a href="1-map.html"><svg class="icon"><use href="#i-map"/></svg>Map</a></td></tr>
+          <tr><th scope="row">1997</th><td>Stone arch with shops</td><td class="c"><span class="g gC">C</span></td><td class="c"><span class="g gC">C</span></td><td class="c"><span class="g gC">C</span></td><td class="c"><span class="g gC">C</span></td><td class="c"><span class="g gC">C</span></td><td class="c"><span class="g gC">C</span></td><td class="srcs">Rondelet 1841 · orthophotos 1996 and 1998</td><td class="go"><a href="1-map.html"><svg class="icon"><use href="#i-map"/></svg>Map</a></td></tr>
+          <tr><th scope="row">Today</th><td>Stone arch with shops</td><td class="c"><span class="g gC">C</span></td><td class="c"><span class="g gC">C</span></td><td class="c"><span class="g gC">C</span></td><td class="c"><span class="g gC">C</span></td><td class="c"><span class="g gC">C</span></td><td class="c"><span class="g gC">C</span></td><td class="srcs">Rondelet 1841 · CTRN · photograph of 2024</td><td class="go"><a href="1-map.html"><svg class="icon"><use href="#i-map"/></svg>Map</a></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="sources" aria-labelledby="sources-h">
+  <div class="wrap">
+    <div class="sh">
+      <div>
+        <p class="eyebrow"><span class="rule"></span>Sources</p>
+        <h2 id="sources-h">Sources at the dates they were made</h2>
+        <p>Each dot is a source cited for the bridge, placed in the year it was made. Lines run down to the map dates it is evidence for. 25 of the 36 sources carry a date; the 11 undated ones, mostly web pages and map features, are listed under the graph.</p>
+      </div>
+    </div>
+    <div class="src-layout">
+      <div>
+        <div class="typebar" role="group" aria-label="Source type">
+          <a class="tp" href="#sources" aria-pressed="true">All types <em>36</em></a>
+          <a class="tp" href="#sources">Paintings, prints and drawings <em>6</em></a>
+          <a class="tp" href="#sources">Photographs <em>5</em></a>
+          <a class="tp" href="#sources">Web pages <em>5</em></a>
+          <a class="tp" href="#sources">Books <em>4</em></a>
+          <a class="tp" href="#sources">Encyclopedias <em>4</em></a>
+          <a class="tp" href="#sources">Map features <em>3</em></a>
+          <a class="tp" href="#sources">Plans and maps <em>2</em></a>
+          <a class="tp" href="#sources">Archive records <em>2</em></a>
+          <a class="tp" href="#sources">Articles and reports <em>2</em></a>
+          <a class="tp" href="#sources">Aerial images <em>2</em></a>
+          <a class="tp" href="#sources">Datasets <em>1</em></a>
+        </div>
+        <p class="swipe"><svg class="icon"><use href="#i-arrow-r"/></svg>Swipe the graph to see every date</p>
+    <div class="graph-scroll"><div class="graph" aria-label="Twenty-five dated sources placed by the year they were made, with lines to the map dates they support. The selected source is Jacopo de’ Barbari’s View of Venice of 1500."><span class="start-at" style="left:40%" aria-hidden="true"></span><div class="sky" style="height:252px"><svg class="fan" viewBox="0 0 1000 252" preserveAspectRatio="none" aria-hidden="true"><line x1="516.6" y1="154" x2="520" y2="252" class="fl fl--key"/><line x1="520" y1="172" x2="520" y2="252" class="fl fl--sel"/><line x1="606.3" y1="172" x2="710" y2="252" class="fl fl--key"/><line x1="606.3" y1="172" x2="780" y2="252" class="fl fl--key"/><line x1="606.3" y1="172" x2="815" y2="252" class="fl fl--key"/><line x1="606.3" y1="172" x2="850" y2="252" class="fl fl--key"/><line x1="606.3" y1="172" x2="885" y2="252" class="fl fl--key"/><line x1="606.3" y1="172" x2="930" y2="252" class="fl fl--key"/><line x1="606.3" y1="172" x2="980" y2="252" class="fl fl--key"/><line x1="688.4" y1="172" x2="710" y2="252" class="fl"/><line x1="702.5" y1="172" x2="710" y2="252" class="fl"/><line x1="702.5" y1="172" x2="780" y2="252" class="fl"/><line x1="702.5" y1="172" x2="815" y2="252" class="fl"/><line x1="702.5" y1="172" x2="850" y2="252" class="fl"/><line x1="702.5" y1="172" x2="885" y2="252" class="fl"/><line x1="702.5" y1="172" x2="930" y2="252" class="fl"/><line x1="702.5" y1="172" x2="980" y2="252" class="fl"/><line x1="710" y1="163" x2="710" y2="252" class="fl fl--key"/><line x1="719.6" y1="172" x2="710" y2="252" class="fl fl--key"/><line x1="719.6" y1="172" x2="780" y2="252" class="fl fl--key"/><line x1="719.6" y1="172" x2="815" y2="252" class="fl fl--key"/><line x1="777" y1="172" x2="710" y2="252" class="fl fl--key"/><line x1="777" y1="172" x2="780" y2="252" class="fl fl--key"/><line x1="777" y1="172" x2="815" y2="252" class="fl fl--key"/><line x1="777" y1="172" x2="850" y2="252" class="fl fl--key"/><line x1="777" y1="172" x2="885" y2="252" class="fl fl--key"/><line x1="777" y1="172" x2="930" y2="252" class="fl fl--key"/><line x1="777" y1="172" x2="980" y2="252" class="fl fl--key"/><line x1="861.7" y1="172" x2="780" y2="252" class="fl fl--key"/><line x1="861.7" y1="172" x2="815" y2="252" class="fl fl--key"/><line x1="861.7" y1="172" x2="850" y2="252" class="fl fl--key"/><line x1="861.7" y1="172" x2="885" y2="252" class="fl fl--key"/><line x1="861.7" y1="163" x2="780" y2="252" class="fl"/><line x1="861.7" y1="163" x2="815" y2="252" class="fl"/><line x1="861.7" y1="163" x2="850" y2="252" class="fl"/><line x1="861.7" y1="163" x2="885" y2="252" class="fl"/><line x1="924.1" y1="172" x2="710" y2="252" class="fl"/><line x1="924.1" y1="172" x2="780" y2="252" class="fl"/><line x1="924.1" y1="172" x2="815" y2="252" class="fl"/><line x1="924.1" y1="172" x2="850" y2="252" class="fl"/><line x1="924.1" y1="172" x2="885" y2="252" class="fl"/><line x1="924.1" y1="172" x2="930" y2="252" class="fl"/><line x1="924.1" y1="172" x2="980" y2="252" class="fl"/><line x1="928.9" y1="163" x2="270" y2="252" class="fl fl--key"/><line x1="928.9" y1="163" x2="390" y2="252" class="fl fl--key"/><line x1="929.5" y1="154" x2="930" y2="252" class="fl"/><line x1="931.7" y1="145" x2="930" y2="252" class="fl"/><line x1="954.1" y1="163" x2="710" y2="252" class="fl"/><line x1="954.1" y1="163" x2="780" y2="252" class="fl"/><line x1="954.1" y1="163" x2="815" y2="252" class="fl"/><line x1="954.1" y1="163" x2="850" y2="252" class="fl"/><line x1="954.1" y1="163" x2="885" y2="252" class="fl"/><line x1="954.1" y1="163" x2="930" y2="252" class="fl"/><line x1="954.1" y1="163" x2="980" y2="252" class="fl"/><line x1="976.6" y1="163" x2="930" y2="252" class="fl"/><line x1="976.6" y1="163" x2="980" y2="252" class="fl"/><line x1="980" y1="154" x2="980" y2="252" class="fl"/><line x1="520" y1="30" x2="520" y2="167" class="ld ld--sel"/><line x1="719.6" y1="30" x2="719.6" y2="167" class="ld"/><line x1="928.9" y1="30" x2="928.9" y2="158" class="ld"/><line x1="710" y1="66" x2="710" y2="158" class="ld"/><line x1="861.7" y1="66" x2="861.7" y2="167" class="ld"/><line x1="516.6" y1="102" x2="516.6" y2="149" class="ld"/><line x1="606.3" y1="102" x2="606.3" y2="167" class="ld"/><line x1="777" y1="102" x2="777" y2="167" class="ld"/></svg><a class="dot dot--key t-view" href="#sources" style="left:51.66%;top:154px" title="Miracolo della reliquia della Croce al ponte di Rialto · Vittore Carpaccio · 1496"></a><a class="dot dot--sel t-view" href="#sources" style="left:52%;top:172px" title="View of Venice · Jacopo de’ Barbari · 1500"></a><a class="dot dot--open t-archive" href="#sources" style="left:59.22%;top:172px" title="Provveditori alla fabbrica del ponte di Rialto · ASVe · 1587–1596"></a><a class="dot dot--key t-book" href="#sources" style="left:60.63%;top:172px" title="Venetia città nobilissima et singolare, ed. Giovanni Stringa · 1604"></a><a class="dot dot--open t-map" href="#sources" style="left:61.13%;top:163px" title="Title print with a small plan and the Rialto bridge · Giacomo Franco · 1610"></a><a class="dot dot--open t-view" href="#sources" style="left:62.37%;top:172px" title="View of Venice · Gian Battista Arzenti · 1620–1630"></a><a class="dot dot--open t-web" href="#sources" style="left:64.45%;top:172px" title="Venetia, anonymous copy after Giacomo Franco’s plan of 1597 · dealer record · 1640–1660"></a><a class="dot dot--open t-archive" href="#sources" style="left:65.69%;top:172px" title="Savi ed esecutori alle acque, b. 118, dis. 8 · Ponte di Rialto (adiacenze) · 14 July 1665"></a><a class="dot t-view" href="#sources" style="left:68.84%;top:172px" title="Altra veduta del ponte di Rialto · Luca Carlevarijs · 1703"></a><a class="dot t-book" href="#sources" style="left:70.25%;top:172px" title="Andrea Morosini, Historia Veneta, year 1591 · 1720 edition"></a><a class="dot dot--key t-map" href="#sources" style="left:71%;top:163px" title="Iconografica rappresentatione della inclita città di Venezia · Lodovico Ughi · c. 1729"></a><a class="dot dot--key t-view" href="#sources" style="left:71.96%;top:172px" title="The Grand Canal from the Palazzo Dolfin-Manin to the Rialto Bridge · Canaletto · 1740s"></a><a class="dot dot--key t-book" href="#sources" style="left:77.7%;top:172px" title="Saggio storico sul ponte di Rialto in Venezia · Antonio Rondelet · 1841"></a><a class="dot dot--open t-book" href="#sources" style="left:80.47%;top:172px" title="Le fabbriche e i monumenti cospicui di Venezia, vol. I, p. 141 · 1858"></a><a class="dot dot--key t-photo" href="#sources" style="left:86.17%;top:172px" title="The Rialto Bridge, Venice · photochrom no. 1185 · c. 1890–1900"></a><a class="dot t-photo" href="#sources" style="left:86.17%;top:163px" title="The Rialto Bridge, Venice · photochrom no. 1101 · c. 1890–1900"></a><a class="dot t-encyclopedia" href="#sources" style="left:92.41%;top:172px" title="Da Ponte, Antonio · Mauro Petrecca · Dizionario Biografico degli Italiani · 1986"></a><a class="dot dot--key t-encyclopedia" href="#sources" style="left:92.89%;top:163px" title="Le espressioni d’arte: gli edifici · Wladimiro Dorigo · 1995"></a><a class="dot t-image" href="#sources" style="left:92.95%;top:154px" title="Ponte di Rialto · AIMA frame 128130w · August 1996"></a><a class="dot t-image" href="#sources" style="left:93.17%;top:145px" title="Ponte di Rialto · colour orthophoto, sheet 128130 · 9 July 1998"></a><a class="dot dot--open t-article" href="#sources" style="left:95.41%;top:172px" title="Il rilievo dei monumenti come strumento di conoscenza. Il caso studio del Ponte di Rialto · 2011"></a><a class="dot t-photo" href="#sources" style="left:95.41%;top:163px" title="Inscription Ponte Rialto.jpg · 3 June 2011"></a><a class="dot dot--open t-article" href="#sources" style="left:97.48%;top:172px" title="The Medieval Rialto · Michela Agazzi · 2023"></a><a class="dot t-photo" href="#sources" style="left:97.66%;top:163px" title="Rialto Bridge from roof terrace, Venice · 20 September 2024"></a><a class="dot t-photo" href="#sources" style="left:98%;top:154px" title="Steps and shops of the Rialto Bridge in the evening · 14 July 2026"></a><span class="slab slab--sel" style="left:calc(52% - 10px);top:8px">de’ Barbari · 1500</span><span class="slab" style="left:calc(71.96% - 3px);top:8px">Canaletto · 1740s</span><span class="slab" style="left:calc(92.89% + 10px);transform:translateX(-100%);top:8px">Dorigo · 1995</span><span class="slab" style="left:calc(71% + 3px);transform:translateX(-100%);top:44px">Ughi · c. 1729</span><span class="slab" style="left:calc(86.17% + 10px);transform:translateX(-100%);top:44px">Photochroms · c. 1895</span><span class="slab" style="left:calc(51.66% - 2px);transform:translateX(-100%);top:80px">Carpaccio · 1496</span><span class="slab" style="left:calc(60.63% - 10px);top:80px">Stringa · 1604</span><span class="slab" style="left:77.7%;transform:translateX(-50%);top:80px">Rondelet · 1841</span></div><div class="tks tks--graph"><span class="tk tk--hi" style="left:2%"><i></i><b>421</b></span><span class="tk tk--lo" style="left:6%"><i></i><b>c. 540</b></span><span class="tk tk--hi" style="left:10%"><i></i><b>c. 700</b></span><span class="tk tk--lo" style="left:14%"><i></i><b>c. 840</b></span><span class="tk tk--hi" style="left:27%"><i></i><b>c. 1200</b></span><span class="tk tk--lo" style="left:39%"><i></i><b>c. 1346</b></span><span class="tk tk--hi tk--sel" style="left:52%"><i></i><b>1500</b></span><span class="tk tk--lo" style="left:71%"><i></i><b>c. 1729</b></span><span class="tk tk--hi" style="left:78%"><i></i><b>1846</b></span><span class="tk tk--lo" style="left:81.5%"><i></i><b>c. 1863</b></span><span class="tk tk--hi" style="left:85%"><i></i><b>c. 1886</b></span><span class="tk tk--lo" style="left:88.5%"><i></i><b>1913</b></span><span class="tk tk--hi" style="left:93%"><i></i><b>1997</b></span><span class="tk tk--lo" style="left:98%"><i></i><b>Today</b></span></div><div class="ebs ebs--graph"><span class="eb eb--lagoon" style="left:0%;width:20.5%"><b>Lagoon</b> 421–c. 840</span><span class="eb eb--medieval" style="left:20.5%;width:25%"><b>Medieval city</b> c. 1200–c. 1346</span><span class="eb eb--republic" style="left:45.5%;width:29%"><b>Republic</b> 1500–c. 1729</span><span class="eb eb--modern" style="left:74.5%;width:25.5%"><b>Modern</b> 1846–Today</span></div></div></div>
+        <div class="graph-key">
+          <span><i class="sel"></i>Selected</span>
+          <span><i class="key"></i>Named source</span>
+          <span><i></i>Other dated source</span>
+          <span><i class="open"></i>Not yet used for a map date (cited by an open question or a proposed date)</span>
+        </div>
+        <div class="undated">
+          <h3>Undated <span>· 11 sources</span></h3>
+          <p>They support the bridge without a year of their own: modern references, pinned encyclopedia revisions and map features.</p>
+          <div class="ulist">
+            <a href="2-directory.html">Ponte di Rialto <small>Conoscere Venezia</small></a>
+            <a href="2-directory.html">Ponte di Rialto <small>Italia.it</small></a>
+            <a href="2-directory.html">Rialto Bridge <small>OTB Foundation</small></a>
+            <a href="2-directory.html">Rialto Bridge <small>ItalyScapes</small></a>
+            <a href="2-directory.html">Rialto Bridge, rev. 1381445524 <small>Wikipedia (English)</small></a>
+            <a href="2-directory.html">Ponte di Rialto, rev. 152410314 <small>Wikipedia (Italian)</small></a>
+            <a href="2-directory.html">Canaletto, P511, catalogue entry <small>Wallace Collection</small></a>
+            <a href="2-directory.html">Relation 2289364 <small>OpenStreetMap</small></a>
+            <a href="2-directory.html">Way 450089474, steps <small>OpenStreetMap</small></a>
+            <a href="2-directory.html">Way 450089509, footprint <small>OpenStreetMap</small></a>
+            <a href="2-directory.html">Edifici (CTRN) <small>ARPA Veneto</small></a>
+          </div>
+        </div>
+      </div>
+
+      <aside class="drawer" aria-label="Selected source">
+        <div class="drawer-top"><p><svg class="icon"><use href="#i-source"/></svg>Source · View · selected on the graph</p><a href="#sources" aria-label="Close"><svg class="icon"><use href="#i-x"/></svg></a></div>
+        <svg class="d-eng" viewBox="0 0 340 96" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="340" height="96" fill="#efe3c8"/><g fill="none" stroke="#7a5a2f" stroke-width=".8" stroke-linecap="round" opacity=".75"><path d="M0 62h340"/><path d="M6 70q8-2 16 0t16 0 16 0 16 0 16 0 16 0 16 0 16 0 16 0 16 0 16 0 16 0 16 0 16 0 16 0 16 0 16 0 16 0 16 0 16 0 16 0"/><path d="M0 79q10-2 20 0t20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0"/><path d="M10 88q12-2 24 0t24 0 24 0 24 0 24 0 24 0 24 0 24 0 24 0 24 0 24 0 24 0 24 0 24 0"/><path d="M14 62v-10h12v10M30 62v-14h10v14M44 62v-9h16v9M64 62v-16h9v16M77 62v-11h14v11"/><path d="M14 52l6-4 6 4M30 48l5-4 5 4M64 46l4-3 5 3"/><path d="M104 62V30h8v32M102 30h12M104 30l4-12 4 12M106 38h4M106 46h4"/><path d="M120 62v-12h30v12M124 50a11 11 0 0 1 22 0M131 40v-4M152 62v-10a6 6 0 0 1 12 0v10M170 62v-8a5 5 0 0 1 10 0v8"/><path d="M188 62v-15h26v15M188 47h26M192 51v4M198 51v4M204 51v4M210 51v4M218 62v-12h18v12M240 62v-17h11v17M255 62v-10h20v10M279 62v-14h9v14M292 62v-8h22v8M318 62v-12h12v12"/><path d="M240 45l5-5 6 5M279 48l4-4 5 4"/><path d="M60 74l14 0-4 3h-8zM66 74v-9l6 5M210 80h20l-4 3h-12zM218 80v-11l7 6"/><path d="M150 84h12l-3 2h-6z"/></g></svg>
+        <div class="d-pills"><span class="dp">Made 1500</span><span class="dp">Used here for 1500</span><span class="rb rb--cleared">Cleared · CC0</span></div>
+        <h3>View of Venice</h3>
+        <p class="by">Jacopo de’ Barbari · 1500 · Cleveland Museum of Art</p>
+        <div class="d-acts"><a class="btn sm navy" href="5-source-view-of-venice.html"><svg class="icon"><use href="#i-arrow-r"/></svg>Open source page</a><a class="btn sm" href="https://www.clevelandart.org/art/1949.565"><svg class="icon"><use href="#i-ext"/></svg>Open the original</a><a class="btn sm" href="#sources"><svg class="icon"><use href="#i-copy"/></svg>Copy citation</a></div>
+        <h4>What it shows of the bridge</h4>
+        <p class="tx">Sloped timber ramps and the raised leaves of the drawbridge. The woodcut is not to scale and no measured dimension of the timber bridge was found, so its 46 m length follows the later stone bridge and the deck’s width and heights are estimated.</p>
+        <h4>Record</h4>
+        <dl class="rec"><dt>Creator</dt><dd>Jacopo de’ Barbari</dd><dt>Date</dt><dd>1500</dd><dt>Holder</dt><dd>Cleveland Museum of Art, 1949.565</dd><dt>Type</dt><dd>View · woodcut</dd><dt>Reuse</dt><dd><span class="rb rb--cleared">Cleared</span> CC0 image</dd><dt>Link</dt><dd><a href="https://www.clevelandart.org/art/1949.565">clevelandart.org/art/1949.565</a></dd></dl>
+        <h4>Used for this bridge</h4>
+        <div class="used"><b>Timber ramps and lifting leaves · 1500</b><small>Ponte di Rialto · San Polo</small><span class="g6"><span class="g gC">C</span><span class="g gC">C</span><span class="g gC">C</span><span class="g gB">B</span><span class="g gB">B</span><span class="g gB">B</span></span><span class="g6k"><span>P</span><span>F</span><span>H</span><span>R</span><span>A</span><span>D</span></span></div>
+        <p class="d-also">Across the atlas it is the main source for the 1500 edition and is used for all <b>14 dates</b>, in <b>47 map records</b>.</p>
+        <h4>Cited in 53 files</h4>
+        <div class="cited">
+          <a href="7-note.html"><svg class="icon"><use href="#i-note"/></svg><span>1500 · View of Venice<small>research/notes/city/woodcut-1500.md</small></span></a>
+          <a href="7-note.html"><svg class="icon"><use href="#i-note"/></svg><span>Dated views and measured survey leads<small>research/notes/city/landmark-source-comparisons.md</small></span></a>
+          <a href="7-note.html"><svg class="icon"><use href="#i-data"/></svg><span>1500 woodcut control points<small>research/data/woodcut-controls.json</small></span></a>
+        </div>
+        <a class="d-more" href="5-source-view-of-venice.html">All 53 on the source page →</a>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="notes" aria-labelledby="notes-h">
+  <div class="wrap">
+    <div class="sh">
+      <div>
+        <p class="eyebrow"><span class="rule"></span>Notes and data</p>
+        <h2 id="notes-h">Notes and data <span class="n">23</span></h2>
+        <p>The research notes and data files that cover the bridge, with the map dates each one covers. All are CC BY 4.0.</p>
+      </div>
+    </div>
+    <div class="nd">
+      <div>
+        <h3>Notes <span>15</span></h3>
+        <a class="nrow" href="7-note.html"><svg class="icon"><use href="#i-note"/></svg><span><b>Landmark models</b><span class="mono">research/notes/city/city-landmarks.md</span></span><em>c. 1200–Today</em></a>
+        <a class="nrow" href="7-note.html"><svg class="icon"><use href="#i-note"/></svg><span><b>Dated views and measured survey leads</b><span class="mono">research/notes/city/landmark-source-comparisons.md</span></span><em>1500 · c. 1729 · 1913 · 1997</em></a>
+        <a class="nrow" href="7-note.html"><svg class="icon"><use href="#i-note"/></svg><span><b>c. 1200 and c. 1346 · Romanesque and Gothic Venice</b><span class="mono">research/notes/early/early-1200-1346.md</span></span><em>c. 1200 · c. 1346</em></a>
+        <a class="nrow" href="7-note.html"><svg class="icon"><use href="#i-note"/></svg><span><b>Venice c. 1200 and c. 1346</b><span class="mono">research/notes/early/medieval.md</span></span><em>c. 1200 · c. 1346</em></a>
+        <a class="nrow" href="7-note.html"><svg class="icon"><use href="#i-note"/></svg><span><b>Dated states of the eight detailed city sites before 1500</b><span class="mono">research/notes/early/early-landmark-history.md</span></span><em>421–c. 1346</em></a>
+        <a class="nrow" href="7-note.html"><svg class="icon"><use href="#i-note"/></svg><span><b>1500 · View of Venice</b><span class="mono">research/notes/city/woodcut-1500.md</span></span><em>1500</em></a>
+        <a class="nrow" href="7-note.html"><svg class="icon"><use href="#i-note"/></svg><span><b>c. 1600 · Palladio and the stone Rialto</b><span class="mono">research/notes/city/period-city-1600.md</span></span><em>proposed c. 1600</em></a>
+        <a class="nrow" href="7-note.html"><svg class="icon"><use href="#i-note"/></svg><span><b>Rialto block-group candidates from Ughi</b><span class="mono">research/notes/city/rialto-block-pilot.md</span></span><em>c. 1729</em></a>
+        <details class="more-rows"><summary>Show 7 more notes</summary>
+        <a class="nrow" href="7-note.html"><svg class="icon"><use href="#i-note"/></svg><span><b>Geographic checks on the 1500 woodcut</b><span class="mono">research/notes/city/woodcut-1500-alignment.md</span></span><em>1500</em></a>
+        <a class="nrow" href="7-note.html"><svg class="icon"><use href="#i-note"/></svg><span><b>Rialto and Accademia parcel reconciliation pilot</b><span class="mono">research/notes/city/rialto-accademia-parcel-check.md</span></span><em>1846</em></a>
+        <a class="nrow" href="7-note.html"><svg class="icon"><use href="#i-note"/></svg><span><b>Building parcels for 1846–1913</b><span class="mono">research/notes/city/period-city.md</span></span><em>1500–Today</em></a>
+        <a class="nrow" href="7-note.html"><svg class="icon"><use href="#i-note"/></svg><span><b>What Venice looked like at each date</b><span class="mono">research/notes/city/period-appearance.md</span></span><em>all 14 dates</em></a>
+        <a class="nrow" href="7-note.html"><svg class="icon"><use href="#i-note"/></svg><span><b>Survey heights and near-1997 aerial evidence</b><span class="mono">research/notes/city/city-survey-evidence.md</span></span><em>1997 · Today</em></a>
+        <a class="nrow" href="7-note.html"><svg class="icon"><use href="#i-note"/></svg><span><b>c. 1000 and c. 1100 · The Orseolo city and the Contarini basilica</b><span class="mono">research/notes/early/early-1000-1100.md</span></span><em>proposed c. 1000, c. 1100</em></a>
+        <a class="nrow" href="7-note.html"><svg class="icon"><use href="#i-note"/></svg><span><b>Land and water between the early settlements, 6th century to c. 1100</b><span class="mono">research/notes/early/pre1000/land-and-water-use.md</span></span><em>421–c. 840</em></a>
+        </details>
+      </div>
+      <div>
+        <h3>Data files <span>8</span></h3>
+        <a class="nrow" href="7-note.html"><svg class="icon"><use href="#i-data"/></svg><span><b>Place catalogue</b><span class="mono">research/data/places.json</span></span><em>6 observations</em></a>
+        <a class="nrow" href="7-note.html"><svg class="icon"><use href="#i-data"/></svg><span><b>Medieval site record, c. 1200 and c. 1346</b><span class="mono">research/data/early-medieval.json</span></span><em>c. 1200 · c. 1346</em></a>
+        <a class="nrow" href="7-note.html"><svg class="icon"><use href="#i-data"/></svg><span><b>Rialto bridge cutout</b><span class="mono">research/data/period-city/rialto-cutout.json</span></span><em>c. 1729–Today</em></a>
+        <a class="nrow" href="7-note.html"><svg class="icon"><use href="#i-data"/></svg><span><b>Rialto c. 1729: blocks on the San Marco side</b><span class="mono">research/data/district-work/rialto-san-marco.json</span></span><em>c. 1729</em></a>
+        <a class="nrow" href="7-note.html"><svg class="icon"><use href="#i-data"/></svg><span><b>Rialto c. 1729: blocks on the San Polo side</b><span class="mono">research/data/district-work/rialto-san-polo.json</span></span><em>c. 1729</em></a>
+        <a class="nrow" href="7-note.html"><svg class="icon"><use href="#i-data"/></svg><span><b>1500 woodcut control points</b><span class="mono">research/data/woodcut-controls.json</span></span><em>1500</em></a>
+        <a class="nrow" href="7-note.html"><svg class="icon"><use href="#i-data"/></svg><span><b>Venice c. 1600</b><span class="mono">research/data/period-city/c1600.json</span></span><em>proposed c. 1600</em></a>
+        <a class="nrow" href="7-note.html"><svg class="icon"><use href="#i-data"/></svg><span><b>Venice c. 1000 and c. 1100</b><span class="mono">research/data/early-1000-1100.json</span></span><em>proposed c. 1000, c. 1100</em></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="questions" aria-labelledby="q-h">
+  <div class="wrap">
+    <div class="sh">
+      <div>
+        <p class="eyebrow"><span class="rule"></span>Questions</p>
+        <h2 id="q-h">Questions raised <span class="n">8</span></h2>
+        <p>What the research could not settle about this bridge. Each question says what would settle it. If you hold the answer, discuss it or send the source.</p>
+      </div>
+    </div>
+    <div class="qfilters" role="group" aria-label="Question type">
+      <a class="qf" href="#questions" aria-pressed="true"><b>All</b> 8</a>
+      <a class="qf" href="#questions"><i class="qd--source"></i>Needs a source <b>3</b></a>
+      <a class="qf" href="#questions"><i class="qd--archive"></i>Waiting on an archive <b>1</b></a>
+      <a class="qf" href="#questions"><i class="qd--contested"></i>Contested reading <b>3</b></a>
+      <a class="qf" href="#questions"><i class="qd--rights"></i>On hold for rights <b>1</b></a>
+    </div>
+    <div class="qgrid">
+
+      <article class="q">
+        <div class="q-head"><span class="qs qs--source">Needs a source</span><span class="prio">Not in the research queue</span></div>
+        <div class="q-head"><a class="dp" href="6-area-san-marco-1500.html">San Marco · c. 1729</a><a class="dp" href="6-area-san-marco-1500.html">San Marco · 1846</a><a class="dp" href="6-area-san-marco-1500.html">San Polo · c. 1729</a><span class="dp dp--more">+11</span></div>
+        <p class="q-text">The stone Rialto model matches 20 of the 21 dimensions on Rondelet’s 1841 drawing, but its ground length is unresolved. Guerra and Fanello’s 2011 photogrammetric and laser survey, which would give a modern numeric check, is not available.</p>
+        <p class="q-settle"><b>What would settle it</b>Guerra and Fanello’s numeric survey, compared with the model.</p>
+        <dl class="q-work"><dt><svg class="icon"><use href="#i-clock"/></svg>Last check · <time datetime="2026-11-29">29 Nov 2026</time></dt><dd>A re-check of the built model confirmed the ramp, landings and side flights against Rondelet’s plates. The ground length is still open.</dd><dt><svg class="icon"><use href="#i-arrow-r"/></svg>Next source to check</dt><dd>The drawings of the Provveditori alla fabbrica del ponte di Rialto, folder 18, at the Archivio di Stato.</dd></dl>
+        <div class="q-foot"><span class="q-holder"><svg class="icon"><use href="#i-landmark"/></svg><span><b>Holder</b>Università Iuav di Venezia</span></span><a class="q-note" href="7-note.html"><svg class="icon"><use href="#i-note"/></svg>Dated views and measured survey leads</a>
+          <div class="q-acts"><a class="btn sm" href="#discussion"><svg class="icon"><use href="#i-chat"/></svg>Discuss</a><a class="btn sm" href="#submit"><svg class="icon"><use href="#i-plus"/></svg>I have a source</a><span class="q-id">city-east-rialto-dimensions</span></div></div>
+      </article>
+
+      <article class="q">
+        <div class="q-head"><span class="qs qs--source">Needs a source</span><span class="prio">Not in the research queue</span></div>
+        <div class="q-head"><a class="dp" href="6-area-san-marco-1500.html">San Polo · c. 1729</a><a class="dp" href="6-area-san-marco-1500.html">San Polo · 1846</a><a class="dp" href="6-area-san-marco-1500.html">San Polo · c. 1863</a><span class="dp dp--more">+4</span></div>
+        <p class="q-text">Guerra and Fanello’s 2011 survey of the bridge, by pavement photogrammetry and a laser scan of the arch soffit, is known only from its abstract. The stone model follows Rondelet’s measured drawing of 1841, while the landmark table still gives approximate dimensions from a tourism page.</p>
+        <p class="q-settle"><b>What would settle it</b>Guerra and Fanello’s numeric survey, compared with the model.</p>
+        <dl class="q-work"><dt><svg class="icon"><use href="#i-clock"/></svg>Last check · <time datetime="2026-12-10">10 Dec 2026</time></dt><dd>The Academy’s own measurements, printed in 1858, agree on the span, rise and width but give no ground length.</dd><dt><svg class="icon"><use href="#i-arrow-r"/></svg>Next source to check</dt><dd>The survey itself: the Iuav record (AIR 11578/48288) has no file attached.</dd></dl>
+        <div class="q-foot"><span class="q-holder"><svg class="icon"><use href="#i-landmark"/></svg><span><b>Holder</b>IUAV</span></span><a class="q-note" href="7-note.html"><svg class="icon"><use href="#i-note"/></svg>Dated views and measured survey leads <small>+1 note</small></a>
+          <div class="q-acts"><a class="btn sm" href="#discussion"><svg class="icon"><use href="#i-chat"/></svg>Discuss</a><a class="btn sm" href="#submit"><svg class="icon"><use href="#i-plus"/></svg>I have a source</a><span class="q-id">city-west-rialto-numeric-survey</span></div></div>
+      </article>
+
+      <article class="q">
+        <div class="q-head"><span class="qs qs--archive">Waiting on an archive</span><span class="prio">Not in the research queue</span></div>
+        <div class="q-head"><a class="dp" href="6-area-san-marco-1500.html">San Polo · c. 1729</a><a class="dp" href="6-area-san-marco-1500.html">San Polo · 1846</a><a class="dp" href="6-area-san-marco-1500.html">San Polo · Today</a></div>
+        <p class="q-text">The works archive of the stone bridge, Provveditori alla fabbrica del ponte di Rialto (1587–1596), keeps its drawings in folder 18. The catalogue says they cannot be handled but are fully reproduced. The reproductions are not online, so the construction dimensions have not been compared with the model.</p>
+        <p class="q-settle"><b>What would settle it</b>The reproductions of folder 18 and the contracts in bb. 3–4, compared with the model and with the Academy’s measurements.</p>
+        <dl class="q-work"><dt><svg class="icon"><use href="#i-clock"/></svg>Last check · <time datetime="2026-12-10">10 Dec 2026</time></dt><dd>The archive’s catalogue lists 17 buste, 59 parchments and 19 drawings for the works of 1587–1596.</dd><dt><svg class="icon"><use href="#i-arrow-r"/></svg>Next source to check</dt><dd>Ask the Archivio di Stato for the folder 18 reproductions.</dd></dl>
+        <div class="q-foot"><span class="q-holder"><svg class="icon"><use href="#i-landmark"/></svg><span><b>Holder</b>Archivio di Stato di Venezia</span></span><a class="q-note" href="7-note.html"><svg class="icon"><use href="#i-note"/></svg>San Polo and Santa Croce source register</a>
+          <div class="q-acts"><a class="btn sm" href="#discussion"><svg class="icon"><use href="#i-chat"/></svg>Discuss</a><a class="btn sm" href="#submit"><svg class="icon"><use href="#i-plus"/></svg>I have a source</a><span class="q-id">san-polo-santa-croce-reg-rialto-bridge-drawings</span></div></div>
+      </article>
+
+      <article class="q">
+        <div class="q-head"><span class="qs qs--contested">Contested reading</span><span class="prio">Not in the research queue</span></div>
+        <div class="q-head"><a class="dp" href="6-area-san-marco-1500.html">San Polo · c. 1346</a><a class="dp" href="6-area-san-marco-1500.html">San Marco · c. 1346</a></div>
+        <p class="q-text">Did the Rialto bridge of 1255 have ramps like those in Carpaccio’s painting, or a flat deck? Its dimensions, the number of piles and its state around 1346 are inferred.</p>
+        <p class="q-settle"><b>What would settle it</b>A dated description or depiction of the 1255 bridge.</p>
+        <dl class="q-work"><dt><svg class="icon"><use href="#i-clock"/></svg>Last check</dt><dd class="none">No check logged yet.</dd></dl>
+        <div class="q-foot"><a class="q-note" href="7-note.html"><svg class="icon"><use href="#i-note"/></svg>c. 1200 and c. 1346 · Romanesque and Gothic Venice <small>+1 note</small></a>
+          <div class="q-acts"><a class="btn sm" href="#discussion"><svg class="icon"><use href="#i-chat"/></svg>Discuss · 3 replies</a><a class="btn sm" href="#submit"><svg class="icon"><use href="#i-plus"/></svg>I have a source</a><span class="q-id">early-rialto-1255-bridge</span></div></div>
+      </article>
+
+      <article class="q">
+        <div class="q-head"><span class="qs qs--contested">Contested reading</span><span class="prio">Not in the research queue</span></div>
+        <div class="q-head"><a class="dp" href="6-area-san-marco-1500.html">San Polo · c. 1200</a><a class="dp" href="6-area-san-marco-1500.html">San Marco · c. 1200</a></div>
+        <p class="q-text">When and how was the first Rialto crossing built? It is dated 1173 (Conoscere Venezia) or c. 1180 (Dorigo), and whether it was a pontoon or stood partly on piles is contested.</p>
+        <p class="q-settle"><b>What would settle it</b>A primary record of the first crossing.</p>
+        <dl class="q-work"><dt><svg class="icon"><use href="#i-clock"/></svg>Last check</dt><dd class="none">No check logged yet.</dd></dl>
+        <div class="q-foot"><a class="q-note" href="7-note.html"><svg class="icon"><use href="#i-note"/></svg>c. 1200 and c. 1346 · Romanesque and Gothic Venice <small>+2 notes</small></a>
+          <div class="q-acts"><a class="btn sm" href="#discussion"><svg class="icon"><use href="#i-chat"/></svg>Discuss</a><a class="btn sm" href="#submit"><svg class="icon"><use href="#i-plus"/></svg>I have a source</a><span class="q-id">early-rialto-first-crossing</span></div></div>
+      </article>
+
+      <article class="q">
+        <div class="q-head"><span class="qs qs--contested">Contested reading</span><span class="prio">Not in the research queue</span></div>
+        <div class="q-head"><span class="dp dp--prop">Proposed c. 1000 and c. 1100</span></div>
+        <p class="q-text">Dorigo dates the first Rialto bridge to about 1180 from chronicles; Agazzi reads the documents as placing it in the 13th century, before 1264.</p>
+        <p class="q-settle"><b>What would settle it</b>The documents cited by Cessi and Alberti (1934), pp. 163–164, read against the chronicle dates.</p>
+        <dl class="q-work"><dt><svg class="icon"><use href="#i-clock"/></svg>Last check</dt><dd class="none">No check logged yet.</dd></dl>
+        <div class="q-foot"><a class="q-note" href="7-note.html"><svg class="icon"><use href="#i-note"/></svg>c. 1000 and c. 1100 · The Orseolo city</a>
+          <div class="q-acts"><a class="btn sm" href="#discussion"><svg class="icon"><use href="#i-chat"/></svg>Discuss</a><a class="btn sm" href="#submit"><svg class="icon"><use href="#i-plus"/></svg>I have a source</a><span class="q-id">c1000-rialto-first-bridge</span></div></div>
+      </article>
+
+      <article class="q">
+        <div class="q-head"><span class="qs qs--source">Needs a source</span><span class="prio">Not in the research queue</span></div>
+        <div class="q-head"><span class="dp dp--prop">Proposed c. 1600</span></div>
+        <p class="q-text">The recommended c. 1600 source, Scolari’s plan in the Rijksmuseum, is dated only 1603–1655, and its relation to Salvioni’s plan of 1597 is unsettled. No open copy of Salvioni’s or Franco’s plan of 1597 was found.</p>
+        <p class="q-settle"><b>What would settle it</b>Schulz, The printed plans and panoramic views of Venice (1970), nn. 60–63, and an open digitisation of the 1597 plans.</p>
+        <dl class="q-work"><dt><svg class="icon"><use href="#i-clock"/></svg>Last check</dt><dd class="none">No check logged yet.</dd></dl>
+        <div class="q-foot"><a class="q-note" href="7-note.html"><svg class="icon"><use href="#i-note"/></svg>c. 1600 · Palladio and the stone Rialto</a>
+          <div class="q-acts"><a class="btn sm" href="#discussion"><svg class="icon"><use href="#i-chat"/></svg>Discuss</a><a class="btn sm" href="#submit"><svg class="icon"><use href="#i-plus"/></svg>I have a source</a><span class="q-id">c1600-source-plate</span></div></div>
+      </article>
+
+      <article class="q">
+        <div class="q-head"><span class="qs qs--rights">On hold for rights</span><span class="prio">Not in the research queue</span></div>
+        <div class="q-head"><a class="dp" href="6-area-san-marco-1500.html">San Marco · 1500</a><a class="dp" href="6-area-san-marco-1500.html">San Polo · 1500</a><a class="dp" href="6-area-san-marco-1500.html">San Marco · c. 1346</a><span class="dp dp--more">+3</span></div>
+        <p class="q-text">The atlas links to Carpaccio’s Rialto, Bellini’s Procession, Canaletto’s Grand Canal mouth and stone Rialto, the National Gallery and Wallace Collection Canalettos and the Bodley 264 miniature, but may not yet show thumbnails or crops of them beside the 3D scene.</p>
+        <p class="q-settle"><b>What would settle it</b>Each holder’s written permission, asked for separately for a full-image thumbnail and for crops.</p>
+        <dl class="q-work"><dt><svg class="icon"><use href="#i-clock"/></svg>Last check</dt><dd class="none">No check logged yet.</dd></dl>
+        <div class="q-foot"><span class="q-holder"><svg class="icon"><use href="#i-landmark"/></svg><span><b>Holders</b>Gallerie dell’Accademia, Royal Collection Trust, Philadelphia Art Museum, National Gallery, Wallace Collection and Bodleian Libraries</span></span><a class="q-note" href="7-note.html"><svg class="icon"><use href="#i-note"/></svg>What Venice looked like at each date <small>+1 note</small></a>
+          <div class="q-acts"><a class="btn sm" href="#discussion"><svg class="icon"><use href="#i-chat"/></svg>Discuss</a><a class="btn sm" href="#submit"><svg class="icon"><use href="#i-plus"/></svg>I have a source</a><span class="q-id">city-east-display-views</span></div></div>
+      </article>
+
+      <article class="q q--help">
+        <svg class="icon"><use href="#i-chat"/></svg>
+        <h3>Know something these questions miss?</h3>
+        <p>Ask a new question about the bridge, or send the record, page or photograph that settles one of these. The research team answers in the thread.</p>
+        <div class="q-acts"><a class="btn sm navy" href="#discussion"><svg class="icon"><use href="#i-plus"/></svg>Ask a question</a><a class="btn sm" href="#submit"><svg class="icon"><use href="#i-upload"/></svg>Send a source</a></div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="discussion" aria-labelledby="d-h">
+  <div class="wrap">
+    <div class="sh">
+      <div>
+        <p class="eyebrow"><span class="rule"></span>Discussion</p>
+        <h2 id="d-h">Discussion <span class="n">5</span></h2>
+        <p>Talk about this place with the research team and other readers. Posts use your VeniceXplorer account, not GitHub, and every post is moderated.</p>
+      </div>
+      <a class="btn primary" href="#discussion"><svg class="icon"><use href="#i-plus"/></svg>Start a discussion</a>
+    </div>
+    <div class="dbar">
+      <div class="dfilters" role="group" aria-label="Thread type">
+        <a class="qf" href="#discussion" aria-pressed="true"><b>All</b> 5</a>
+        <a class="qf" href="#discussion">Questions <b>2</b></a>
+        <a class="qf" href="#discussion">Corrections <b>1</b></a>
+        <a class="qf" href="#discussion">Sources <b>1</b></a>
+        <a class="qf" href="#discussion">General <b>1</b></a>
+      </div>
+      <div class="sort">Sort<div class="seg" role="group" aria-label="Sort"><a href="#discussion" aria-current="page">Newest</a><a href="#discussion">Most helpful</a></div></div>
+    </div>
+
+    <div class="dlayout">
+      <div class="threads">
+        <a class="th" href="#thread-1255" aria-current="true">
+          <span class="th-top"><span class="dt dt--question">Question</span><span class="ds ds--open">Open</span></span>
+          <b>Did the 1255 bridge have ramps, or a flat deck?</b>
+          <span class="th-meta"><span class="who"><span class="av">GR</span>Giulia R.</span><span class="role role--contrib">Contributor</span><span>4 Dec 2026</span></span>
+          <span class="th-stats"><span><svg class="icon"><use href="#i-chat"/></svg>3</span><span><svg class="icon"><use href="#i-thumb"/></svg>14</span></span>
+        </a>
+        <a class="th" href="#discussion">
+          <span class="th-top"><span class="dt dt--question">Question</span><span class="ds ds--answered">Answered</span></span>
+          <b>Why does c. 1200 show a bridge of boats if the first bridge may be later?</b>
+          <span class="th-meta"><span class="who"><span class="av">AK</span>Anna K.</span><span>28 Nov 2026</span></span>
+          <span class="th-stats"><span><svg class="icon"><use href="#i-chat"/></svg>2</span><span><svg class="icon"><use href="#i-thumb"/></svg>9</span></span>
+        </a>
+        <a class="th" href="#discussion">
+          <span class="th-top"><span class="dt dt--correction">Correction</span><span class="ds ds--correction">Became a correction</span></span>
+          <b>The span: Rondelet’s 28.83 m or Wikipedia’s 31.80 m?</b>
+          <span class="th-meta"><span class="who"><span class="av">TH</span>Tom H.</span><span class="role role--contrib">Contributor</span><span>21 Nov 2026</span></span>
+          <span class="th-stats"><span><svg class="icon"><use href="#i-chat"/></svg>2</span><span><svg class="icon"><use href="#i-thumb"/></svg>7</span></span>
+        </a>
+        <a class="th" href="#discussion">
+          <span class="th-top"><span class="dt dt--source">Source</span><span class="ds ds--map">Added to the map</span></span>
+          <b>Photochrom no. 1185 shows the southern shop-row roof</b>
+          <span class="th-meta"><span class="who"><span class="av">LB</span>Luca B.</span><span>12 Nov 2026</span></span>
+          <span class="th-stats"><span><svg class="icon"><use href="#i-chat"/></svg>1</span><span><svg class="icon"><use href="#i-thumb"/></svg>5</span></span>
+        </a>
+        <a class="th" href="#discussion">
+          <span class="th-top"><span class="dt dt--general">General</span><span class="ds ds--open">Open</span></span>
+          <b>Where to stand to compare the 1500 woodcut with today’s bridge</b>
+          <span class="th-meta"><span class="who"><span class="av">SW</span>Sam W.</span><span>2 Nov 2026</span></span>
+          <span class="th-stats"><span><svg class="icon"><use href="#i-chat"/></svg>4</span><span><svg class="icon"><use href="#i-thumb"/></svg>3</span></span>
+        </a>
+      </div>
+
+      <article class="thread" id="thread-1255">
+        <div class="th-top"><span class="dt dt--question">Question</span><span class="ds ds--open">Open</span></div>
+        <h3>Did the 1255 bridge have ramps, or a flat deck?</h3>
+        <p class="linked">Linked to <a class="qs qs--contested" href="#questions">Contested reading · early-rialto-1255-bridge</a><a class="dp" href="#ev-1255">1255</a></p>
+
+        <div class="post">
+          <span class="av av-lg">GR</span>
+          <div>
+            <p class="post-head"><b>Giulia R.</b><span class="role role--contrib">Contributor</span><span>4 Dec 2026</span></p>
+            <p>Carpaccio’s 1496 painting shows ramps with shop ranges on the timber bridge. Is there anything that says whether the 1255 bridge already had ramps, or was it flat? The c. 1346 scene draws fixed decks with a centre that lifts.</p>
+            <p class="post-acts"><a href="#thread-1255"><svg class="icon"><use href="#i-thumb"/></svg>Helpful · 14</a><a href="#thread-1255"><svg class="icon"><use href="#i-reply"/></svg>Reply</a><a href="#thread-1255"><svg class="icon"><use href="#i-flag"/></svg>Report</a></p>
+          </div>
+        </div>
+        <div class="post post--reply">
+          <span class="av av-lg av--team">CM</span>
+          <div>
+            <p class="post-head"><b>Chiara M.</b><span class="role role--team"><svg class="icon" style="width:11px;height:11px"><use href="#i-check"/></svg>Research team</span><span>5 Dec 2026</span></p>
+            <p>Nothing we have read settles it. The chronicle Malgarotto quotes gives the 1255 rebuild as wider and on piles, opening at the centre, but no profile. The c. 1346 scene draws fixed decks and the movable centre at grade C, and the question stays open as a contested reading. A dated description or depiction of the 1255 bridge would settle it.</p>
+            <p class="post-acts"><a class="on" href="#thread-1255"><svg class="icon"><use href="#i-thumb"/></svg>Helpful · 9</a><a href="#thread-1255"><svg class="icon"><use href="#i-reply"/></svg>Reply</a><a href="#thread-1255"><svg class="icon"><use href="#i-flag"/></svg>Report</a></p>
+          </div>
+        </div>
+        <div class="post post--reply">
+          <span class="av av-lg">MP</span>
+          <div>
+            <p class="post-head"><b>Marco P.</b><span class="role role--contrib">Contributor</span><span>6 Dec 2026</span></p>
+            <p>Dorigo’s chapter in the Storia di Venezia is cited for the 1310 break. I can check the printed volume for anything on the deck before then, and send it through the form if I find a page.</p>
+            <p class="post-acts"><a href="#thread-1255"><svg class="icon"><use href="#i-thumb"/></svg>Helpful · 3</a><a href="#thread-1255"><svg class="icon"><use href="#i-reply"/></svg>Reply</a><a href="#thread-1255"><svg class="icon"><use href="#i-flag"/></svg>Report</a></p>
+          </div>
+        </div>
+
+        <div class="post post--reply">
+          <span class="av av-lg">GR</span>
+          <div>
+            <p class="post-head"><b>Giulia R.</b><span class="role role--contrib">Contributor</span><span>7 Dec 2026</span></p>
+            <p>Thanks, both. I’ll keep the question open until something dated turns up.</p>
+            <p class="post-acts"><a href="#thread-1255"><svg class="icon"><use href="#i-thumb"/></svg>Helpful · 1</a><a href="#thread-1255"><svg class="icon"><use href="#i-reply"/></svg>Reply</a><a href="#thread-1255"><svg class="icon"><use href="#i-flag"/></svg>Report</a></p>
+          </div>
+        </div>
+
+        <div class="reply">
+          <label for="reply-box">Reply to this discussion</label>
+          <textarea id="reply-box" placeholder="Add what you know. Cite a source with its page, folio or shelfmark if you can."></textarea>
+          <div class="reply-foot"><span>Posting as <b>reader@example.com</b> · your first post waits for review</span><a class="btn sm navy" href="#thread-1255">Post reply</a></div>
+        </div>
+
+        <p class="state">When signed out</p>
+        <div class="signin">
+          <svg class="icon"><use href="#i-mail"/></svg>
+          <div><b>Sign in with your email to post.</b><p>We send a one-time link, no password.</p></div>
+          <div class="signin-f"><label class="sr" for="signin-email">Email</label><input id="signin-email" type="email" placeholder="you@example.com"><a class="btn sm navy" href="#discussion">Send me a link</a></div>
+        </div>
+      </article>
+    </div>
+
+    <p class="modnote"><svg class="icon"><use href="#i-shield"/></svg><span>Posts are moderated. A new account’s first post waits for review.</span><a href="#discussion">Community guidelines</a><a href="#discussion">Report abuse</a></p>
+  </div>
+</section>
+
+<section class="sec" id="submit" aria-labelledby="s-h">
+  <div class="wrap">
+    <div class="sh">
+      <div>
+        <p class="eyebrow"><span class="rule"></span>Submit</p>
+        <h2 id="s-h">Submit a source or correction</h2>
+        <p>Know a record, a measurement or a picture we have missed? Send it here. The research team checks every submission against its source.</p>
+      </div>
+    </div>
+    <div class="sub">
+      <div class="form" role="group" aria-label="Submit a source or correction">
+        <div class="fld">
+          <p class="lab">What are you sending?</p>
+          <div class="kinds">
+            <label class="opt opt--big"><input type="radio" name="kind" checked><span><b>Source</b><small>A record, book, plan or view</small></span></label>
+            <label class="opt opt--big"><input type="radio" name="kind"><span><b>Correction</b><small>Something on the map or here is wrong</small></span></label>
+            <label class="opt opt--big"><input type="radio" name="kind"><span><b>Photo or scan</b><small>An image you took or hold</small></span></label>
+          </div>
+        </div>
+
+        <div class="fld">
+          <p class="lab">What is it about?</p>
+          <div class="about">
+            <div><span>Place</span><span class="placechip"><svg class="icon"><use href="#i-pin"/></svg>Ponte di Rialto<a href="#submit" aria-label="Remove"><svg class="icon"><use href="#i-x"/></svg></a></span></div>
+            <div><span>Dates</span><div class="opts">
+              <label class="opt opt--sm"><input type="checkbox"><span>c. 1200</span></label>
+              <label class="opt opt--sm"><input type="checkbox" checked><span>c. 1346</span></label>
+              <label class="opt opt--sm"><input type="checkbox"><span>1500</span></label>
+              <label class="opt opt--sm"><input type="checkbox"><span>c. 1729</span></label>
+              <label class="opt opt--sm"><input type="checkbox"><span>1846</span></label>
+              <label class="opt opt--sm"><input type="checkbox"><span>c. 1863</span></label>
+              <label class="opt opt--sm"><input type="checkbox"><span>c. 1886</span></label>
+              <label class="opt opt--sm"><input type="checkbox"><span>1913</span></label>
+              <label class="opt opt--sm"><input type="checkbox"><span>1997</span></label>
+              <label class="opt opt--sm"><input type="checkbox"><span>Today</span></label>
+              <label class="opt opt--sm"><input type="checkbox"><span>Not sure</span></label>
+            </div></div>
+            <div><span>Attributes</span><div class="opts">
+              <label class="opt opt--sm"><input type="checkbox"><span>Position</span></label>
+              <label class="opt opt--sm"><input type="checkbox"><span>Footprint</span></label>
+              <label class="opt opt--sm"><input type="checkbox" checked><span>Height</span></label>
+              <label class="opt opt--sm"><input type="checkbox"><span>Roof</span></label>
+              <label class="opt opt--sm"><input type="checkbox" checked><span>Appearance</span></label>
+              <label class="opt opt--sm"><input type="checkbox"><span>Date</span></label>
+            </div></div>
+          </div>
+        </div>
+
+        <div class="fld two">
+          <label><span class="lab" style="display:block;font-size:.86rem;font-weight:700;color:var(--dark)">Link or citation</span><input class="in" type="text" placeholder="A URL, or author, title, page, folio or shelfmark"></label>
+          <label><span class="lab" style="display:block;font-size:.86rem;font-weight:700;color:var(--dark)">Year it was made</span><input class="in in--year" type="text" inputmode="numeric" placeholder="e.g. 1496"></label>
+        </div>
+
+        <div class="fld">
+          <label for="shows" class="lab">What does it show? <small>Plain words are fine</small></label>
+          <textarea id="shows" class="ta" placeholder="What it shows of the bridge, and which part of the map it supports or contradicts. For example: the deck’s profile, the number of piles, or the date of a change."></textarea>
+        </div>
+
+        <div class="fld">
+          <p class="lab">Photos and scans <small>Optional · JPEG, PNG, TIFF or PDF</small></p>
+          <label class="drop"><input type="file" multiple accept="image/*,.pdf"><svg class="icon"><use href="#i-upload"/></svg><span><b>Add photos or scans</b><small>Drop files here or choose them. Up to 10 files, 25 MB each.</small></span></label>
+          <div class="rights">
+            <div><p>Who holds the rights?<small>We record the rights of every image before it enters the research.</small></p>
+              <div class="opts">
+                <label class="opt opt--sm"><input type="radio" name="holder" checked><span>I do: I took it</span></label>
+                <label class="opt opt--sm"><input type="radio" name="holder"><span>A museum, archive or library</span></label>
+                <label class="opt opt--sm"><input type="radio" name="holder"><span>Someone else</span></label>
+                <label class="opt opt--sm"><input type="radio" name="holder"><span>I don’t know</span></label>
+              </div></div>
+            <div><p>Which licence?</p>
+              <select class="selbox" aria-label="Licence"><option>CC BY 4.0 · credit me by name</option><option>CC0 · no rights reserved</option><option>CC BY-SA 4.0</option><option>Public domain (old work)</option><option>The holder’s terms · I will name them</option><option>Not sure</option></select></div>
+          </div>
+        </div>
+
+        <div class="who-row"><span><svg class="icon"><use href="#i-check"/></svg>Signed in as <b>reader@example.com</b></span><a href="#submit">Not you?</a></div>
+
+        <div class="submit-row">
+          <a class="btn primary" href="#recent"><svg class="icon"><use href="#i-arrow-r"/></svg>Submit for review</a>
+          <p>The research team reviews each submission against its source and credits accepted ones by name, in the directory entry and in the change that adds them to the map.</p>
+        </div>
+      </div>
+
+      <aside class="recent" id="recent" aria-label="Recent submissions">
+        <h3>Recent submissions for this place <span>4</span></h3>
+        <p>Each one shows where it is in review.</p>
+        <ol class="sublist">
+          <li class="si">
+            <span class="si-top"><span class="dt dt--correction">Correction</span><span class="ds ds--map">On the map</span></span>
+            <b>The ramp and the end flights don’t follow Rondelet’s plates</b>
+            <p class="si-meta">Tom H. · sent 24 Nov 2026 · Height, Footprint · 1846 to Today</p>
+            <ol class="steps"><li class="done">Received</li><li class="done">Under review</li><li class="done">Accepted</li><li class="final">On the map</li></ol>
+            <a class="si-link" href="https://github.com/AuvreyDurelle/vx-interactive-old-map/pull/323"><svg class="icon"><use href="#i-merge"/></svg>Merged change #323 · Rialto height re-check</a>
+            <span class="credit">Credited to Tom H. in the change and on the bridge’s evidence trail.</span>
+          </li>
+          <li class="si">
+            <span class="si-top"><span class="dt dt--source">Source</span><span class="ds ds--answered">Accepted</span></span>
+            <b>Le fabbriche e i monumenti cospicui di Venezia (1858), p. 141: the Academy’s measurements</b>
+            <p class="si-meta">Marco P. · sent 8 Dec 2026 · Footprint, Height · c. 1729 to Today</p>
+            <ol class="steps"><li class="done">Received</li><li class="done">Under review</li><li class="done">Accepted</li><li class="now">On the map</li></ol>
+            <span class="credit">Added to the San Polo register. Waits for the next re-bake to reach the map.</span>
+          </li>
+          <li class="si">
+            <span class="si-top"><span class="dt dt--general">Photo or scan</span><span class="ds ds--open">Under review</span></span>
+            <b>Close photograph of the 1591 dedication slab</b>
+            <p class="si-meta">Anna K. · sent 10 Dec 2026 · Date · own photo, CC BY 4.0</p>
+            <ol class="steps"><li class="done">Received</li><li class="now">Under review</li><li>Accepted</li><li>On the map</li></ol>
+          </li>
+          <li class="si">
+            <span class="si-top"><span class="dt dt--source">Source</span><span class="ds">Received</span></span>
+            <b>Provveditori alla fabbrica del ponte di Rialto, folder 18: photographs of the reproductions</b>
+            <p class="si-meta">Giulia R. · sent 11 Dec 2026 · Footprint, Height · Today</p>
+            <ol class="steps"><li class="now">Received</li><li>Under review</li><li>Accepted</li><li>On the map</li></ol>
+          </li>
+        </ol>
+      </aside>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>VeniceXplorer · Venice Over Time research directory · research text and data CC BY 4.0, sources under their own terms</span>
+    <nav aria-label="Footer"><a href="2-directory.html">Directory</a><a href="1-map.html">Map</a><a href="#discussion">Community guidelines</a><a href="#top">Back to top</a></nav>
+  </div>
+</footer>
+
+</body>
+</html>

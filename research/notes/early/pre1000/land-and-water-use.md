@@ -182,11 +182,15 @@ John the Deacon counts fleets, not traffic. [John the Deacon, pp. 113-158](https
 
 | Place and edition | Small boats moored | Small boats under way | Seagoing ships moored |
 | --- | --- | --- | --- |
+| Rialto, c. 700 | 15–40 potential moorings before landing and water constraints | 4–12 | 2–5 if a navigable landing is available |
 | Rialto and basin, c. 840 | One per 1-2 houses at house landings | 5-15 | 2-6, none in the small rii |
 | Rialto and basin, c. 1000 | One per 1-2 houses | 15-40 | 5-12 in the Grand Canal and the basin |
 | Torcello, c. 700 | One per 1-2 houses | 5-15 | 2-6 at the quay |
+| Torcello, c. 840 | 40–200 potential moorings before landing and water constraints | 9–22 | 3–7 where the depth allows |
 | Torcello, c. 1000 | One per 1-2 houses | 10-25 | 3-8 |
 | A fishing water, c. 1000-1100 | — | Up to about 16 (the 1185 count) | — |
+
+The Rialto c. 700 and Torcello c. 840 ranges are conditional estimates derived from the household totals and the comparison ranges above. [Inputs, scaling and rounding](../gaps-archaeology-water-and-images.md#pre1000-water-traffic-counts--settled-as-a-modelling-estimate)
 
 **Placement.** Ships keep to channels deep enough for them. Only small boats cross the flats, except at extreme low tide. [Housley et al. 2004, p. 142](https://repository.royalholloway.ac.uk/file/3f95bce6-3672-f586-14f6-db35113d5cee/8/ThatSinkingFeeling.pdf) (C)
 

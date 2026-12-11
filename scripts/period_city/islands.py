@@ -27,13 +27,12 @@ MARGIN = 330
 STOREY = 3.1
 ATTRIBUTES = ('position', 'footprint', 'height', 'roof', 'appearance', 'date')
 GRADES = {'A', 'B', 'C', 'D'}
-# A flat surface of land or water has no height or roof, so its own grades may be N.
-SURFACE_GRADES = GRADES | {'N'}
-SLUG = r'[a-z0-9]+(?:-[a-z0-9]+)*'
 # The editions an area's dated input can supply. Today always draws the island stock.
 INPUT_EDITIONS = tuple(era for era in SLOT if era != 'today')
 # Kinds of the surface revisions (public/city/revisions.geojson) that the style draws as dated ground or water.
-SURFACE_KINDS = {'water', 'land', 'reclaimed', 'garden'}
+# A site locator marks a documented building whose footprint is not established, without drawing one. Paved ground is
+# the edition's paving, which the citywide paving draws on the islands only from these surfaces.
+SURFACE_KINDS = {'water', 'land', 'reclaimed', 'garden', 'paved', 'site-locator'}
 HEIGHT_RULES = {'storey-rule', 'today'}
 # The city's calibrated storey height for OpenStreetMap storey counts (research/data/period-city/modern-summary.json).
 LEVEL_HEIGHT = json.loads((DATA / 'period-city' / 'modern-summary.json').read_text())['calibration']['storeyHeightM']
@@ -128,20 +127,22 @@ def validate(data, area, scope):
     def text(value):
         return isinstance(value, str) and value.strip() != ''
 
-    # The stock outlines that an island detailed site's own model draws instead, in every edition and Today.
-    sites = data.get('detailedSites', {})
-    if not isinstance(sites, dict) or not all(
-            re.fullmatch(SLUG, str(key)) and isinstance(value, dict) and set(value) == {'stock'} and isinstance(value['stock'], list)
-            and value['stock'] and all(isinstance(item, str) for item in value['stock']) for key, value in sites.items()):
-        problems.append('detailedSites must map site ids to {"stock": [building IDs]}')
-    elif unknown := sorted({item for value in sites.values() for item in value['stock']} - scope['stock']):
-        problems.append(f'detailedSites names IDs outside the {area} stock: {", ".join(unknown[:5])}')
-
     def owned(geometry, where, what):
         if not scope['own'].covers(geometry):
             problems.append(f'{where}: {what} leaves the area and the water around it')
         if geometry.intersection(scope['others']).area > 0:
             problems.append(f'{where}: {what} reaches the city or another island area')
+
+    sites = data.get('sites', {})
+    if not isinstance(sites, dict):
+        problems.append('sites must map landmark ids to their clearances')
+        sites = {}
+    for identifier, site in sites.items():
+        clearance = polygonal(site.get('clearance')) if isinstance(site, dict) and set(site) == {'clearance'} else None
+        if clearance is None or not re.fullmatch(r'[a-z0-9]+(?:-[a-z0-9]+)*', str(identifier)):
+            problems.append(f'{area}/sites: each site needs a slug id and only a valid polygonal clearance')
+        else:
+            owned(clearance, f'{area}/sites', f'clearance {identifier}')
 
     for era, entry in editions.items():
         where = f'{area}/{era}'
@@ -177,21 +178,18 @@ def validate(data, area, scope):
         for surface in surfaces:
             geometry = polygonal(surface.get('geometry')) if isinstance(surface, dict) else None
             if geometry is None or surface.get('kind') not in SURFACE_KINDS or \
-                    not re.fullmatch(SLUG, str(surface.get('id', ''))):
+                    not re.fullmatch(r'[a-z0-9]+(?:-[a-z0-9]+)*', str(surface.get('id', ''))):
                 problems.append(f'{where}: each surface needs a slug id, a valid polygonal geometry and a kind of '
                                 f'{sorted(SURFACE_KINDS)}')
             else:
                 owned(geometry, where, f'surface {surface["id"]}')
-                # A surface may grade and explain itself; otherwise it takes its entry's grades and note.
-                if set(surface) - {'id', 'kind', 'geometry', 'note', 'grades'}:
-                    problems.append(f'{where}: surface {surface["id"]} has unknown keys')
-                own = surface.get('grades')
-                if own is not None and (not isinstance(own, dict) or set(own) != set(ATTRIBUTES) or
-                                        not set(own.values()) <= SURFACE_GRADES):
+                for key in ('label', 'note'):
+                    if key in surface and not (isinstance(surface[key], dict) and text(surface[key].get('en')) and text(surface[key].get('it'))):
+                        problems.append(f'{where}: surface {surface["id"]} needs an English and an Italian {key}')
+                # A surface may grade itself; an attribute that does not apply to flat ground, such as its height, is N.
+                if 'grades' in surface and not (isinstance(surface['grades'], dict) and set(surface['grades']) == set(ATTRIBUTES)
+                                                and set(surface['grades'].values()) <= GRADES | {'N'}):
                     problems.append(f'{where}: surface {surface["id"]} grades must give A–D or N for each of {", ".join(ATTRIBUTES)}')
-                own = surface.get('note')
-                if own is not None and not (isinstance(own, dict) and text(own.get('en')) and text(own.get('it'))):
-                    problems.append(f'{where}: surface {surface["id"]} needs an English and an Italian note')
         landmarks = entry.get('landmarks', {})
         if not isinstance(landmarks, dict) or not all(text(key) and text(value) for key, value in landmarks.items()):
             problems.append(f'{where}: landmarks must map landmark ids to states')
@@ -229,6 +227,13 @@ def load_inputs(stock_ids=None):
     restricted = restricted_sources()
     return {area: validate(json.loads((INPUTS / f'{area}.json').read_text()), area,
                            context(area, areas, stock_ids[area], restricted)) for area in AREAS}
+
+
+def clearances(inputs):
+    """Each area's detailed-site clearances in the metric frame: the plans of the landmark models that draw those sites
+    in every edition, Today included, which no island wall enters."""
+    return {area: union_all([make_valid(project(shape(site['clearance']))) for site in inputs[area].get('sites', {}).values()])
+            for area in AREAS}
 
 
 def stands(entry, identifier, anchor):
@@ -340,8 +345,9 @@ def surfaces(surface, inputs):
     for area in AREAS:
         for era, entry in inputs[area]['editions'].items():
             for item in entry.get('surfaces', []):
+                # Each island surface names its area, so the city style can tell it from the city's own revisions.
                 surface(f'{area}-{item["id"]}', item['kind'], SLOT[era], SLOT[era], make_valid(project(shape(item['geometry']))),
-                        exclude_buildings=item['kind'] == 'water')
+                        exclude_buildings=item['kind'] == 'water', area=area)
             if entry.get('surfaces'):
                 record[area]['surfaces'][era] = len(entry['surfaces'])
             # The landmark states wait for the island detailed sites, which read them from this record.
@@ -356,22 +362,19 @@ def stock(building, evidence, masks, inputs, record):
         features = json.load(source)['features']
     rows = [(area, polygon) for area, items in area_polygons().items() for polygon in items]
     tree = STRtree([polygon for _, polygon in rows])
-    replaced = {area: {identifier for site in inputs[area].get('detailedSites', {}).values() for identifier in site['stock']}
-                for area in AREAS}
+    cleared = clearances(inputs)
     for area in AREAS:
         record[area].update(todayWalls=0, datedWalls={}, detachedFragments=0)
-        if replaced[area]:
-            record[area]['replacedBySites'] = len(replaced[area])
     for item in features:
         props = item['properties']
         area = props['area']
-        if props['id'] in replaced[area]:
-            continue
         entries = inputs[area]['editions']
         footprint = make_valid(project(shape(item['geometry'])))
         anchor = footprint.representative_point()
         for edition in standing_slots(entries, props['id'], anchor):
             part = footprint.difference(masks[edition]) if masks[edition].intersects(footprint) else footprint
+            # A detailed site's model draws its own building, so the island walls end where its plan begins.
+            part = part.difference(cleared[area]) if cleared[area].intersects(part) else part
             if part.area < MIN_AREA:
                 continue
             era = ERA[edition]

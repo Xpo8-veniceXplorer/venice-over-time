@@ -48,6 +48,13 @@ test('the dated buildings stand only from the edition their sources support', ()
   assert.deepEqual(slots('island-ctrn-5d9e6dae-1e62-4336-9172-52abe701fa56'), after(2)) // Torre Massimiliana, 1843–44
   assert.deepEqual(slots('island-ctrn-4e774c80-d8fa-4ddb-9735-b9941c10346d'), after(6)) // parish church, 1928–29
   const dated = walls.filter(wall => wall.island_area === 'sant-erasmo' && Number(wall.first) <= 6)
+  // Each carries the grades of its edition's entry: the storey rule is not checked for a tower, a casemate or a hall.
+  const editions = read('research/data/islands/sant-erasmo.json').editions
+  for (const wall of dated) {
+    for (const [attribute, grade] of Object.entries(editions[eras[wall.first]].grades)) {
+      assert.equal(wall[`${attribute}_grade`], grade, `${wall.building_id} ${eras[wall.first]} ${attribute}`)
+    }
+  }
   assert.deepEqual([...new Set(dated.map(wall => wall.building_id))].sort(), ['island-ctrn-4e774c80-d8fa-4ddb-9735-b9941c10346d',
     'island-ctrn-4fa337be-6b09-45ec-bd2a-4b8cf35e188e', 'island-ctrn-5d9e6dae-1e62-4336-9172-52abe701fa56',
     'island-ctrn-89dff16c-d55e-4c9f-8619-0c1ec026daa6'])
