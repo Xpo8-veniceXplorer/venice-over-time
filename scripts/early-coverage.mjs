@@ -85,6 +85,7 @@ const landscapeAreas = {
   'malamocco-inlet': [edge],
   'medieval-grand-canal': ['cannaregio', 'dorsoduro', 'san-marco', 'san-polo', 'santa-croce'],
   'murano-flats': [north],
+  'murano-salt-pans': [north],
   'northern-margin': [north],
   olivolo: ['castello'],
   'olivolo-channel': ['castello'],
@@ -94,6 +95,15 @@ const landscapeAreas = {
   'rivoalto-flats': city.filter(area => area !== 'giudecca'),
   'rivoalto-creeks': city.filter(area => area !== 'giudecca'),
   'rivoalto-marsh-islands': city.filter(area => area !== 'giudecca'),
+  // What c. 1000 adds to the archipelago (research/data/early-lagoon/archipelago_c1000.py).
+  'rivoalto-made-ground': city.filter(area => area !== 'giudecca'),
+  'rivoalto-lakes': city.filter(area => area !== 'giudecca'),
+  // On the flats between Luprio and Dorsoduro.
+  'rivoalto-salt-pans': ['santa-croce', 'dorsoduro'],
+  'san-gregorio-marsh': ['dorsoduro'],
+  'san-giorgio-ground': ['san-marco'],
+  'san-giorgio-marsh': ['san-marco'],
+  'san-giorgio-mill-lake': ['san-marco'],
   'rivoalto-north': ['cannaregio', 'santa-croce'],
   'rivoalto-south': ['san-marco', 'san-polo'],
   'san-francesco-bank': [north],
@@ -130,9 +140,12 @@ const rialtoAreas = {
   'medieval-fondaco-tedeschi': ['san-marco'],
 }
 
+// Before c. 1200 the Rivoalto row holds the ground of all seven city areas (src/early-editions.js).
+const rivoaltoEras = new Set(earlyCoverageRows.filter(row => row.areaId === 'rivoalto').map(row => row.eraId))
+
 function featureAreas(era, owners, key) {
   if (!owners) throw new Error('Missing historical coverage ownership: ' + key)
-  return [...new Set(owners.map(area => earlyEditionIds.indexOf(era) < 4 && city.includes(area) ? 'rivoalto' : area))]
+  return [...new Set(owners.map(area => rivoaltoEras.has(era) && city.includes(area) ? 'rivoalto' : area))]
 }
 
 function siteAreaIds(era, id, site) {

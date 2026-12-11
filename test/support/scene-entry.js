@@ -151,7 +151,7 @@ export function installSceneDoubles() {
     getElementById: get,
     createElement: () => new Element(),
   })
-  get('chips').children = Array.from({ length: 14 }, () => new Element())
+  get('chips').children = Array.from({ length: 15 }, () => new Element())
   const matchMedia = () => ({ matches: false, addEventListener() {} })
   const window = Object.assign(new EventTarget(), { matchMedia })
   function setURL(url) {

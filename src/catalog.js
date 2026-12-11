@@ -55,6 +55,28 @@ const earlyCityAnchors = {
     'palazzo-ducale': anchor('Ducal enclosure', 'Recinto ducale', 'structure'),
     'basilica-di-san-marco': anchor('First church of San Marco', 'Prima chiesa di San Marco', 'structure'),
   },
+  c1000: {
+    'ponte-di-rialto': anchor('Rialto forum', 'Foro di Rialto', 'locator', {
+      text: {
+        en: 'John the Deacon names the Rialto forum by 942–959. From a deed of 1112, Dorigo places it between San Bartolomeo and Santi Apostoli, on the left bank near the later bridge. In 976 a slaughter market lay on the far bank. No bridge crossed the Grand Canal: the first dates from 1173 or about 1180. The forum’s extent and form remain unknown.',
+        it: 'Giovanni Diacono nomina il foro di Rialto entro il 942–959. Sulla base di un atto del 1112, Dorigo lo colloca tra San Bartolomeo e Santi Apostoli, sulla riva sinistra presso il futuro ponte. Nel 976 un mercato della carne si trovava sulla riva opposta. Nessun ponte attraversava il Canal Grande: il primo risale al 1173 o al 1180 circa. Estensione e forma del foro restano ignote.',
+      },
+      source: 'Wladimiro Dorigo · Medieval buildings',
+      url: 'https://www.treccani.it/enciclopedia/le-espressioni-d-arte-gli-edifici_(Storia-di-Venezia)/',
+    }),
+    'palazzo-ducale': anchor('Ducal castle', 'Castello ducale', 'structure', {
+      text: {
+        en: 'The ducal castle on the basin burned in the revolt of 976. Pietro I Orseolo had it repaired at his own cost, with San Marco. Its walls and towers faced the brolo, the later Piazzetta. Its plan and height remain uncertain.',
+        it: 'Il castello ducale sul bacino bruciò nella rivolta del 976. Pietro I Orseolo lo fece restaurare a proprie spese, insieme a San Marco. Mura e torri guardavano verso il brolo, la futura Piazzetta. Pianta e altezza restano incerte.',
+      },
+    }),
+    'basilica-di-san-marco': anchor('First church of San Marco', 'Prima chiesa di San Marco', 'structure', {
+      text: {
+        en: 'The first church of San Marco burned in 976 with the palace, San Teodoro, Santa Maria Zobenigo and about 300 houses. Pietro I Orseolo had it repaired at his own cost. Its plan, height and roof around 1000 remain uncertain.',
+        it: 'La prima chiesa di San Marco bruciò nel 976 con il palazzo, San Teodoro, Santa Maria Zobenigo e circa 300 case. Pietro I Orseolo la fece restaurare a proprie spese. Pianta, altezza e copertura intorno al Mille restano incerte.',
+      },
+    }),
+  },
   c1200: {
     'ponte-di-rialto': anchor('Rialto crossing on boats', 'Passaggio di Rialto su barche', 'structure', {
       ...medievalBridge,

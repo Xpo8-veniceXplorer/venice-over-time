@@ -12,8 +12,8 @@ const records = plannedReviewRecords()
 const early = records.filter(row => row.eraId)
 const photos = early.flatMap(row => row.photos)
 
-test('gallery adds the 30 early coverage rows and retains the 307 legacy photos and adds two Piazza views', () => {
-  assert.equal(early.length, 30)
+test('gallery adds the 33 early coverage rows and retains the 307 legacy photos and adds two Piazza views', () => {
+  assert.equal(early.length, 33)
   assert.deepEqual(early.map(row => [row.area,row.eraId]), earlyCoverageRows.map(row => [row.areaId,row.eraId]))
   const legacyRows = records.filter(row => !row.eraId)
   const legacy = legacyRows.flatMap(row => row.photos)
@@ -21,7 +21,7 @@ test('gallery adds the 30 early coverage rows and retains the 307 legacy photos 
   assert.equal(districts.length, 56)
   assert.deepEqual(districts.map(row => [row.area,row.photos[0].eraId]), coverageRows.map(row => [row.areaId,row.eraId]))
   assert.equal(legacy.length, 309)
-  assert.equal(legacy.length + photos.length, 394)
+  assert.equal(legacy.length + photos.length, 402)
   assert.deepEqual(new Set(legacy.map(photo => photo.eraId)), new Set(legacyEditions('en').map(era => era.id)))
   assert.equal(new Set(records.flatMap(row => row.photos.map(photo => photo.file))).size, legacy.length + photos.length)
   assert.deepEqual(early.map(row => row.state), earlyCoverageRows.map(row => row.review.independent.status))
@@ -71,8 +71,8 @@ test('Altinum, Torcello and the ducal basin keep one camera across their compari
     ['altinum', ['421','c540','c700','c840']],
     ['torcello port', ['c700','c840']],
     ['ammiana', ['c700','c840']],
-    ['torcello', ['421','c540','c700','c840','c1200','c1346']],
-    ['ducal', ['c700','c840','c1200','c1346']],
+    ['torcello', ['421','c540','c700','c840','c1000','c1200','c1346']],
+    ['ducal', ['c700','c840','c1000','c1200','c1346']],
   ]) {
     const matching = photos.filter(photo => photo.approach === approach || (approach === 'ducal' && photo.approach.startsWith('ducal ')))
     assert.deepEqual([...new Set(matching.map(photo => photo.eraId))], eraIds)
@@ -106,6 +106,10 @@ test('northern review frames follow the published sites and describe the dated e
       assert.equal(port?.place, 'early-torcello')
       assert.match(port.caption, row.eraId === 'c700' ? /quay and housing find locations/ : /Area 5000.*stripping and abandonment/)
       assert.equal(row.photos.find(photo => photo.approach === 'ammiana')?.place, 'early-ammiana')
+    }
+    if (row.eraId === 'c1000') {
+      assert.equal(altinum, undefined)
+      assert.match(torcello.caption, /before the cathedral rebuilding begun in 1008/)
     }
   }
 })
@@ -142,10 +146,10 @@ test('the 421 marsh comparison distinguishes the foundation tradition from water
   assert.match(overview.caption, /low and high water models/)
 })
 
-test('Lido journeys through c. 840 select an area and preserve explicitly linked places', () => {
+test('Lido journeys through c. 1000 select an area and preserve explicitly linked places', () => {
   const journeys = photos.filter(photo => photo.area === 'lido-mainland-edge')
-  assert.deepEqual([...new Set(journeys.map(photo => photo.eraId))], ['421', 'c540', 'c700', 'c840'])
-  assert.equal(journeys.length, 8)
+  assert.deepEqual([...new Set(journeys.map(photo => photo.eraId))], ['421', 'c540', 'c700', 'c840', 'c1000'])
+  assert.equal(journeys.length, 10)
   for (const photo of journeys) {
     const { eraId:era, area, place, camera } = photo
     for (const water of ['low', 'working', 'high']) {

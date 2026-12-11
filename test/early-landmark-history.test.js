@@ -5,7 +5,7 @@ import { earlyEditionIds } from '../src/early-editions.js'
 import { earlyLandmarkHistory, earlyLandmarksForEra } from '../src/early-landmark-history.js'
 
 test('each early edition has one bilingual, sourced state for each original detailed landmark', () => {
-  assert.equal(earlyLandmarkHistory.length, 48)
+  assert.equal(earlyLandmarkHistory.length, 56)
   assert.ok(Object.isFrozen(earlyLandmarkHistory))
   for (const eraId of earlyEditionIds) {
     const rows = earlyLandmarksForEra(eraId)
@@ -38,6 +38,10 @@ test('dated transitions distinguish known absences from undocumented site condit
     assert.equal(stateOf('c1200', siteId), 'present')
     assert.equal(stateOf('c1346', siteId), 'present')
   }
+  // By c. 1000 the campanile shaft stands without a modelled height; there is no Rialto bridge and no Arsenale yet.
+  assert.equal(stateOf('c1000', 'campanile-di-san-marco'), 'present')
+  assert.match(earlyLandmarksForEra('c1000').find(row => row.siteId === 'campanile-di-san-marco').note.en, /No height is modelled/)
+  for (const siteId of ['ponte-di-rialto', 'san-stae', 'ponte-delle-guglie', 'arsenale']) assert.equal(stateOf('c1000', siteId), 'absent', siteId)
   assert.equal(stateOf('c1200', 'ponte-delle-guglie'), 'absent')
   assert.equal(stateOf('c1346', 'ponte-delle-guglie'), 'present')
   for (const siteId of ['ponte-dell-accademia', 'santa-maria-della-salute', 'il-redentore']) {

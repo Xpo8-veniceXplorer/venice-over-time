@@ -44,6 +44,7 @@ const northernPlaceRecords = {
     c540: 'torcello-port-warehouse',
     c700: torcello.featureId,
     c840: torcello.featureId,
+    c1000: torcello.featureId,
     c1200: 'torcello-cathedral-orseolo',
     c1346: 'torcello-cathedral-orseolo',
   },
@@ -347,7 +348,8 @@ export function earlyStory(era, place, observation, state, locale, terrainHref, 
   const showScene = oldAnchor || (rivoalto421 && place.id === 'ponte-di-rialto')
   const id = place.recordId ?? northernPlaceRecords[place.id]?.[era.id]
   const record = id && earlySiteRecord(id, era.id, state.reading, undefined, state.inscription ?? '')
-  const inscription = id === torcello.featureId && record ? inscriptionControls(state, locale, record.sources) : ''
+  // The inscription readings date the first church, so they apply only to the editions they cover.
+  const inscription = id === torcello.featureId && record && torcello.eras.includes(era.id) ? inscriptionControls(state, locale, record.sources) : ''
   const donatoView = place.id === 'early-murano' && donatoEras.includes(era.id)
     ? `<button class="notes" data-approach="murano-donato">${locale === 'it' ? 'Vedi l’abside dal canale' : 'View the apse from the canal'}</button>` : ''
   const donatoCard = donatoView && era.id === 'c1200'

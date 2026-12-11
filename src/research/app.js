@@ -14,7 +14,7 @@ const root = mount.dataset.root ?? '..'
 const t = copy[locale]
 const mapPath = root + (locale === 'it' ? '/it/' : '/')
 const pageSize = 50
-const early = ['421', 'c540', 'c700', 'c840', 'c1200', 'c1346']
+const early = ['421', 'c540', 'c700', 'c840', 'c1000', 'c1200', 'c1346']
 const copyTexts = new Map()
 /** @type {any} */
 let index
