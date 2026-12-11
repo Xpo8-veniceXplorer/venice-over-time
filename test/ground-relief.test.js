@@ -363,8 +363,8 @@ test('Today builds the bridges in view as one mesh and skips those outside the c
   const part = (tile, lng) => ({ source: 'venice', id: 7, tile, properties: { class: 'bridge' }, geometry: square(lng, 45.435, 0.00008) })
   const features = [
     part({ z: 14, x: 1, y: 1 }, 12.33500), part({ z: 14, x: 2, y: 1 }, 12.33505),
-    // Beyond the city model's east edge, where the lagoon context masks the map.
-    { source: 'venice', id: 8, tile: { z: 14, x: 3, y: 1 }, properties: { class: 'bridge' }, geometry: square(12.38, 45.435) },
+    // Outside the model, on the Treporti shore, where the lagoon context masks the map.
+    { source: 'venice', id: 8, tile: { z: 14, x: 3, y: 1 }, properties: { class: 'bridge' }, geometry: square(12.45, 45.465) },
     { source: 'venice', id: 9, tile: { z: 14, x: 1, y: 1 }, properties: { class: 'pier' }, geometry: square(12.336, 45.435) },
   ]
   // The view starts with only the pier's tile loaded, which builds nothing.

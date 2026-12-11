@@ -15,7 +15,7 @@ import { findEditionTrace, loadTraceRecord, traceFromHits, traceInEdition } from
 import { evidenceAttributes, evidenceEditionIds } from './evidence-editions.js'
 import { districtCamera, isComparisonCamera, nearestPlace, reviewCamera } from './review-cameras.js'
 import { sceneLocation } from './scene-location.js'
-import { cityModelBounds, insideBounds } from './lagoon-coverage.js'
+import { insideModel } from './lagoon-coverage.js'
 import { earlyCoverageRows, reliefEditions, reliefExaggeration } from './early-editions.js'
 import { releasePath } from './release-path.js'
 import { camerlenghiSource, camerlenghiView, hasCamerlenghiView } from './camerlenghi-1913.js'
@@ -805,7 +805,7 @@ document.addEventListener('click', (event) => {
   if (button.hasAttribute('data-compare-today')) {
     // Within Today's 3D city the button opens the split. Beyond it, and from the early flat view, it moves to Today's map.
     const [lng, lat] = state.camera.center
-    if (state.view === '3d' && insideBounds([lng, lat], cityModelBounds)) {
+    if (state.view === '3d' && insideModel([lng, lat])) {
       state.todaySplit = true
       record(true)
       return refresh()

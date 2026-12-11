@@ -1,0 +1,543 @@
+[
+ {
+  "url": "https://idt2.regione.veneto.it/geoportal/catalog/search/resource/details.page?uuid=r_veneto%3Aedifici_veneto",
+  "title": "Edifici del Veneto (r_veneto:edifici_veneto), metadata record",
+  "creator": "Regione del Veneto",
+  "date": "2022-03-01",
+  "holder": "Regione del Veneto",
+  "type": "dataset",
+  "rights": "cleared",
+  "note": {
+   "en": "The regional building layer, the CTRN survey footprints at 1:5,000 updated in 2010, published as rv:edifici_veneto_feb2022 on the IDT2 geoserver under IODL 2.0. The island stock takes its footprints from it; it carries no heights.",
+   "it": "Lo strato regionale degli edifici, le impronte del rilievo CTRN a 1:5.000 aggiornate al 2010, pubblicato come rv:edifici_veneto_feb2022 sul geoserver IDT2 con licenza IODL 2.0. Lo stock insulare ne ricava le impronte; non contiene altezze."
+  }
+ },
+ {
+  "url": "https://www.openstreetmap.org/way/16307813",
+  "title": "OpenStreetMap way 16307813 v50 · Murano",
+  "holder": "OpenStreetMap",
+  "type": "map-feature",
+  "rights": "cleared",
+  "note": {
+   "en": "The island outline of Murano (version 50, read on 11 December 2026), which draws it in the Murano production area.",
+   "it": "Il contorno insulare di Murano (versione 50, letto l’11 dicembre 2026), che lo disegna nell’area di produzione Murano."
+  }
+ },
+ {
+  "url": "https://www.openstreetmap.org/relation/19474065",
+  "title": "OpenStreetMap relation 19474065 v2 · Burano",
+  "holder": "OpenStreetMap",
+  "type": "map-feature",
+  "rights": "cleared",
+  "note": {
+   "en": "The island outline of Burano (version 2, read on 11 December 2026), which draws it in the Burano–Torcello production area.",
+   "it": "Il contorno insulare di Burano (versione 2, letto l’11 dicembre 2026), che lo disegna nell’area di produzione Burano–Torcello."
+  }
+ },
+ {
+  "url": "https://www.openstreetmap.org/relation/19474680",
+  "title": "OpenStreetMap relation 19474680 v2 · Mazzorbo",
+  "holder": "OpenStreetMap",
+  "type": "map-feature",
+  "rights": "cleared",
+  "note": {
+   "en": "The island outline of Mazzorbo (version 2, read on 11 December 2026), which draws it in the Burano–Torcello production area.",
+   "it": "Il contorno insulare di Mazzorbo (versione 2, letto l’11 dicembre 2026), che lo disegna nell’area di produzione Burano–Torcello."
+  }
+ },
+ {
+  "url": "https://www.openstreetmap.org/way/57403010",
+  "title": "OpenStreetMap way 57403010 v19 · Mazzorbetto",
+  "holder": "OpenStreetMap",
+  "type": "map-feature",
+  "rights": "cleared",
+  "note": {
+   "en": "The island outline of Mazzorbetto (version 19, read on 11 December 2026), which draws it in the Burano–Torcello production area.",
+   "it": "Il contorno insulare di Mazzorbetto (versione 19, letto l’11 dicembre 2026), che lo disegna nell’area di produzione Burano–Torcello."
+  }
+ },
+ {
+  "url": "https://www.openstreetmap.org/way/57402446",
+  "title": "OpenStreetMap way 57402446 v20 · Torcello",
+  "holder": "OpenStreetMap",
+  "type": "map-feature",
+  "rights": "cleared",
+  "note": {
+   "en": "The island outline of Torcello (version 20, read on 11 December 2026), which draws it in the Burano–Torcello production area.",
+   "it": "Il contorno insulare di Torcello (versione 20, letto l’11 dicembre 2026), che lo disegna nell’area di produzione Burano–Torcello."
+  }
+ },
+ {
+  "url": "https://www.openstreetmap.org/way/4717752",
+  "title": "OpenStreetMap way 4717752 v20 · San Francesco del Deserto",
+  "holder": "OpenStreetMap",
+  "type": "map-feature",
+  "rights": "cleared",
+  "note": {
+   "en": "The island outline of San Francesco del Deserto (version 20, read on 11 December 2026), which draws it in the Burano–Torcello production area.",
+   "it": "Il contorno insulare di San Francesco del Deserto (versione 20, letto l’11 dicembre 2026), che lo disegna nell’area di produzione Burano–Torcello."
+  }
+ },
+ {
+  "url": "https://www.openstreetmap.org/way/57402550",
+  "title": "OpenStreetMap way 57402550 v5 · San Pieretto",
+  "holder": "OpenStreetMap",
+  "type": "map-feature",
+  "rights": "cleared",
+  "note": {
+   "en": "The island outline of San Pieretto (version 5, read on 11 December 2026), which draws it in the Burano–Torcello production area.",
+   "it": "Il contorno insulare di San Pieretto (versione 5, letto l’11 dicembre 2026), che lo disegna nell’area di produzione Burano–Torcello."
+  }
+ },
+ {
+  "url": "https://www.openstreetmap.org/way/119030959",
+  "title": "OpenStreetMap way 119030959 v10 · Crevan",
+  "holder": "OpenStreetMap",
+  "type": "map-feature",
+  "rights": "cleared",
+  "note": {
+   "en": "The island outline of Crevan (version 10, read on 11 December 2026), which draws it in the Burano–Torcello production area.",
+   "it": "Il contorno insulare di Crevan (versione 10, letto l’11 dicembre 2026), che lo disegna nell’area di produzione Burano–Torcello."
+  }
+ },
+ {
+  "url": "https://www.openstreetmap.org/relation/19817236",
+  "title": "OpenStreetMap relation 19817236 v1 · Madonna del Monte",
+  "holder": "OpenStreetMap",
+  "type": "map-feature",
+  "rights": "cleared",
+  "note": {
+   "en": "The island outline of Madonna del Monte (version 1, read on 11 December 2026), which draws it in the Burano–Torcello production area.",
+   "it": "Il contorno insulare di Madonna del Monte (versione 1, letto l’11 dicembre 2026), che lo disegna nell’area di produzione Burano–Torcello."
+  }
+ },
+ {
+  "url": "https://www.openstreetmap.org/way/57986355",
+  "title": "OpenStreetMap way 57986355 v10 · Sant’Ariano",
+  "holder": "OpenStreetMap",
+  "type": "map-feature",
+  "rights": "cleared",
+  "note": {
+   "en": "The island outline of Sant’Ariano (version 10, read on 11 December 2026), which draws it in the Burano–Torcello production area.",
+   "it": "Il contorno insulare di Sant’Ariano (versione 10, letto l’11 dicembre 2026), che lo disegna nell’area di produzione Burano–Torcello."
+  }
+ },
+ {
+  "url": "https://www.openstreetmap.org/way/57401714",
+  "title": "OpenStreetMap way 57401714 v12 · La Cura",
+  "holder": "OpenStreetMap",
+  "type": "map-feature",
+  "rights": "cleared",
+  "note": {
+   "en": "The island outline of La Cura (version 12, read on 11 December 2026), which draws it in the Burano–Torcello production area.",
+   "it": "Il contorno insulare di La Cura (versione 12, letto l’11 dicembre 2026), che lo disegna nell’area di produzione Burano–Torcello."
+  }
+ },
+ {
+  "url": "https://www.openstreetmap.org/relation/15795542",
+  "title": "OpenStreetMap relation 15795542 v2 · Sant’Erasmo",
+  "holder": "OpenStreetMap",
+  "type": "map-feature",
+  "rights": "cleared",
+  "note": {
+   "en": "The island outline of Sant’Erasmo (version 2, read on 11 December 2026), which draws it in the Sant’Erasmo production area.",
+   "it": "Il contorno insulare di Sant’Erasmo (versione 2, letto l’11 dicembre 2026), che lo disegna nell’area di produzione Sant’Erasmo."
+  }
+ },
+ {
+  "url": "https://www.openstreetmap.org/relation/3375271",
+  "title": "OpenStreetMap relation 3375271 v5 · Le Vignole",
+  "holder": "OpenStreetMap",
+  "type": "map-feature",
+  "rights": "cleared",
+  "note": {
+   "en": "The island outline of Le Vignole (version 5, read on 11 December 2026), which draws it in the Sant’Erasmo production area.",
+   "it": "Il contorno insulare di Le Vignole (versione 5, letto l’11 dicembre 2026), che lo disegna nell’area di produzione Sant’Erasmo."
+  }
+ },
+ {
+  "url": "https://www.openstreetmap.org/way/959080484",
+  "title": "OpenStreetMap way 959080484 v3 · Sant’Andrea",
+  "holder": "OpenStreetMap",
+  "type": "map-feature",
+  "rights": "cleared",
+  "note": {
+   "en": "The island outline of Sant’Andrea (version 3, read on 11 December 2026), which draws it in the Sant’Erasmo production area.",
+   "it": "Il contorno insulare di Sant’Andrea (versione 3, letto l’11 dicembre 2026), che lo disegna nell’area di produzione Sant’Erasmo."
+  }
+ },
+ {
+  "url": "https://www.openstreetmap.org/way/119030511",
+  "title": "OpenStreetMap way 119030511 v16 · Lazzaretto Nuovo",
+  "holder": "OpenStreetMap",
+  "type": "map-feature",
+  "rights": "cleared",
+  "note": {
+   "en": "The island outline of Lazzaretto Nuovo (version 16, read on 11 December 2026), which draws it in the Sant’Erasmo production area.",
+   "it": "Il contorno insulare di Lazzaretto Nuovo (versione 16, letto l’11 dicembre 2026), che lo disegna nell’area di produzione Sant’Erasmo."
+  }
+ },
+ {
+  "url": "https://www.openstreetmap.org/way/23077631",
+  "title": "OpenStreetMap way 23077631 v31 · La Certosa",
+  "holder": "OpenStreetMap",
+  "type": "map-feature",
+  "rights": "cleared",
+  "note": {
+   "en": "The island outline of La Certosa (version 31, read on 11 December 2026), which draws it in the Sant’Erasmo production area.",
+   "it": "Il contorno insulare di La Certosa (versione 31, letto l’11 dicembre 2026), che lo disegna nell’area di produzione Sant’Erasmo."
+  }
+ },
+ {
+  "url": "https://www.openstreetmap.org/relation/2681475",
+  "title": "OpenStreetMap relation 2681475 v11 · Lido",
+  "holder": "OpenStreetMap",
+  "type": "map-feature",
+  "rights": "cleared",
+  "note": {
+   "en": "The island outline of Lido (version 11, read on 11 December 2026), which draws it in the Lido production area.",
+   "it": "Il contorno insulare di Lido (versione 11, letto l’11 dicembre 2026), che lo disegna nell’area di produzione Lido."
+  }
+ },
+ {
+  "url": "https://www.openstreetmap.org/way/172262441",
+  "title": "OpenStreetMap way 172262441 v14 · San Servolo",
+  "holder": "OpenStreetMap",
+  "type": "map-feature",
+  "rights": "cleared",
+  "note": {
+   "en": "The island outline of San Servolo (version 14, read on 11 December 2026), which draws it in the minor islands production area.",
+   "it": "Il contorno insulare di San Servolo (versione 14, letto l’11 dicembre 2026), che lo disegna nell’area di produzione isole minori."
+  }
+ },
+ {
+  "url": "https://www.openstreetmap.org/way/23074594",
+  "title": "OpenStreetMap way 23074594 v29 · San Lazzaro degli Armeni",
+  "holder": "OpenStreetMap",
+  "type": "map-feature",
+  "rights": "cleared",
+  "note": {
+   "en": "The island outline of San Lazzaro degli Armeni (version 29, read on 11 December 2026), which draws it in the minor islands production area.",
+   "it": "Il contorno insulare di San Lazzaro degli Armeni (versione 29, letto l’11 dicembre 2026), che lo disegna nell’area di produzione isole minori."
+  }
+ },
+ {
+  "url": "https://www.openstreetmap.org/way/23074603",
+  "title": "OpenStreetMap way 23074603 v17 · San Clemente",
+  "holder": "OpenStreetMap",
+  "type": "map-feature",
+  "rights": "cleared",
+  "note": {
+   "en": "The island outline of San Clemente (version 17, read on 11 December 2026), which draws it in the minor islands production area.",
+   "it": "Il contorno insulare di San Clemente (versione 17, letto l’11 dicembre 2026), che lo disegna nell’area di produzione isole minori."
+  }
+ },
+ {
+  "url": "https://www.openstreetmap.org/way/23074620",
+  "title": "OpenStreetMap way 23074620 v15 · Sacca Sessola",
+  "holder": "OpenStreetMap",
+  "type": "map-feature",
+  "rights": "cleared",
+  "note": {
+   "en": "The island outline of Sacca Sessola (version 15, read on 11 December 2026), which draws it in the minor islands production area.",
+   "it": "Il contorno insulare di Sacca Sessola (versione 15, letto l’11 dicembre 2026), che lo disegna nell’area di produzione isole minori."
+  }
+ },
+ {
+  "url": "https://www.openstreetmap.org/way/47207246",
+  "title": "OpenStreetMap way 47207246 v18 · La Grazia",
+  "holder": "OpenStreetMap",
+  "type": "map-feature",
+  "rights": "cleared",
+  "note": {
+   "en": "The island outline of La Grazia (version 18, read on 11 December 2026), which draws it in the minor islands production area.",
+   "it": "Il contorno insulare di La Grazia (versione 18, letto l’11 dicembre 2026), che lo disegna nell’area di produzione isole minori."
+  }
+ },
+ {
+  "url": "https://www.openstreetmap.org/way/23074615",
+  "title": "OpenStreetMap way 23074615 v16 · Santo Spirito",
+  "holder": "OpenStreetMap",
+  "type": "map-feature",
+  "rights": "cleared",
+  "note": {
+   "en": "The island outline of Santo Spirito (version 16, read on 11 December 2026), which draws it in the minor islands production area.",
+   "it": "Il contorno insulare di Santo Spirito (versione 16, letto l’11 dicembre 2026), che lo disegna nell’area di produzione isole minori."
+  }
+ },
+ {
+  "url": "https://www.openstreetmap.org/relation/3375307",
+  "title": "OpenStreetMap relation 3375307 v3 · Poveglia",
+  "holder": "OpenStreetMap",
+  "type": "map-feature",
+  "rights": "cleared",
+  "note": {
+   "en": "The island outline of Poveglia (version 3, read on 11 December 2026), which draws it in the minor islands production area.",
+   "it": "Il contorno insulare di Poveglia (versione 3, letto l’11 dicembre 2026), che lo disegna nell’area di produzione isole minori."
+  }
+ },
+ {
+  "url": "https://www.openstreetmap.org/way/95196479",
+  "title": "OpenStreetMap way 95196479 v8 · Ottagono di Poveglia",
+  "holder": "OpenStreetMap",
+  "type": "map-feature",
+  "rights": "cleared",
+  "note": {
+   "en": "The island outline of Ottagono di Poveglia (version 8, read on 11 December 2026), which draws it in the minor islands production area.",
+   "it": "Il contorno insulare di Ottagono di Poveglia (versione 8, letto l’11 dicembre 2026), che lo disegna nell’area di produzione isole minori."
+  }
+ },
+ {
+  "url": "https://www.openstreetmap.org/way/23077212",
+  "title": "OpenStreetMap way 23077212 v13 · Ex Poveglia",
+  "holder": "OpenStreetMap",
+  "type": "map-feature",
+  "rights": "cleared",
+  "note": {
+   "en": "The island outline of Ex Poveglia (version 13, read on 11 December 2026), which draws it in the minor islands production area.",
+   "it": "Il contorno insulare di Ex Poveglia (versione 13, letto l’11 dicembre 2026), che lo disegna nell’area di produzione isole minori."
+  }
+ },
+ {
+  "url": "https://www.openstreetmap.org/way/8418972",
+  "title": "OpenStreetMap way 8418972 v26 · Lazzaretto Vecchio",
+  "holder": "OpenStreetMap",
+  "type": "map-feature",
+  "rights": "cleared",
+  "note": {
+   "en": "The island outline of Lazzaretto Vecchio (version 26, read on 11 December 2026), which draws it in the minor islands production area.",
+   "it": "Il contorno insulare di Lazzaretto Vecchio (versione 26, letto l’11 dicembre 2026), che lo disegna nell’area di produzione isole minori."
+  }
+ },
+ {
+  "url": "https://www.openstreetmap.org/way/23074644",
+  "title": "OpenStreetMap way 23074644 v16 · San Secondo",
+  "holder": "OpenStreetMap",
+  "type": "map-feature",
+  "rights": "cleared",
+  "note": {
+   "en": "The island outline of San Secondo (version 16, read on 11 December 2026), which draws it in the minor islands production area.",
+   "it": "Il contorno insulare di San Secondo (versione 16, letto l’11 dicembre 2026), che lo disegna nell’area di produzione isole minori."
+  }
+ },
+ {
+  "url": "https://www.openstreetmap.org/way/23074658",
+  "title": "OpenStreetMap way 23074658 v10 · San Giorgio in Alga",
+  "holder": "OpenStreetMap",
+  "type": "map-feature",
+  "rights": "cleared",
+  "note": {
+   "en": "The island outline of San Giorgio in Alga (version 10, read on 11 December 2026), which draws it in the minor islands production area.",
+   "it": "Il contorno insulare di San Giorgio in Alga (versione 10, letto l’11 dicembre 2026), che lo disegna nell’area di produzione isole minori."
+  }
+ },
+ {
+  "url": "https://www.openstreetmap.org/way/23124038",
+  "title": "OpenStreetMap way 23124038 v9 · Sant’Angelo della Polvere",
+  "holder": "OpenStreetMap",
+  "type": "map-feature",
+  "rights": "cleared",
+  "note": {
+   "en": "The island outline of Sant’Angelo della Polvere (version 9, read on 11 December 2026), which draws it in the minor islands production area.",
+   "it": "Il contorno insulare di Sant’Angelo della Polvere (versione 9, letto l’11 dicembre 2026), che lo disegna nell’area di produzione isole minori."
+  }
+ },
+ {
+  "url": "https://www.openstreetmap.org/way/107637330",
+  "title": "OpenStreetMap way 107637330 v10 · Isola Nuova delle Tresse",
+  "holder": "OpenStreetMap",
+  "type": "map-feature",
+  "rights": "cleared",
+  "note": {
+   "en": "The island outline of Isola Nuova delle Tresse (version 10, read on 11 December 2026), which draws it in the minor islands production area.",
+   "it": "Il contorno insulare di Isola Nuova delle Tresse (versione 10, letto l’11 dicembre 2026), che lo disegna nell’area di produzione isole minori."
+  }
+ },
+ {
+  "url": "https://www.openstreetmap.org/way/157271376",
+  "title": "OpenStreetMap way 157271376 v11 · Isola delle Tresse",
+  "holder": "OpenStreetMap",
+  "type": "map-feature",
+  "rights": "cleared",
+  "note": {
+   "en": "The island outline of Isola delle Tresse (version 11, read on 11 December 2026), which draws it in the minor islands production area.",
+   "it": "Il contorno insulare di Isola delle Tresse (versione 11, letto l’11 dicembre 2026), che lo disegna nell’area di produzione isole minori."
+  }
+ },
+ {
+  "url": "https://www.openstreetmap.org/way/23077378",
+  "title": "OpenStreetMap way 23077378 v16 · San Giacomo in Paludo",
+  "holder": "OpenStreetMap",
+  "type": "map-feature",
+  "rights": "cleared",
+  "note": {
+   "en": "The island outline of San Giacomo in Paludo (version 16, read on 11 December 2026), which draws it in the minor islands production area.",
+   "it": "Il contorno insulare di San Giacomo in Paludo (versione 16, letto l’11 dicembre 2026), che lo disegna nell’area di produzione isole minori."
+  }
+ },
+ {
+  "url": "https://www.openstreetmap.org/way/4720054",
+  "title": "OpenStreetMap way 4720054 v13 · Carbonera",
+  "holder": "OpenStreetMap",
+  "type": "map-feature",
+  "rights": "cleared",
+  "note": {
+   "en": "The island outline of Carbonera (version 13, read on 11 December 2026), which draws it in the minor islands production area.",
+   "it": "Il contorno insulare di Carbonera (versione 13, letto l’11 dicembre 2026), che lo disegna nell’area di produzione isole minori."
+  }
+ },
+ {
+  "url": "https://www.openstreetmap.org/way/57688940",
+  "title": "OpenStreetMap way 57688940 v8 · Buel del Lovo",
+  "holder": "OpenStreetMap",
+  "type": "map-feature",
+  "rights": "cleared",
+  "note": {
+   "en": "The island outline of Buel del Lovo (version 8, read on 11 December 2026), which draws it in the minor islands production area.",
+   "it": "Il contorno insulare di Buel del Lovo (versione 8, letto l’11 dicembre 2026), che lo disegna nell’area di produzione isole minori."
+  }
+ },
+ {
+  "url": "https://www.openstreetmap.org/way/23033444",
+  "title": "OpenStreetMap way 23033444 v16 · Isola Tessera",
+  "holder": "OpenStreetMap",
+  "type": "map-feature",
+  "rights": "cleared",
+  "note": {
+   "en": "The island outline of Isola Tessera (version 16, read on 11 December 2026), which draws it in the minor islands production area.",
+   "it": "Il contorno insulare di Isola Tessera (versione 16, letto l’11 dicembre 2026), che lo disegna nell’area di produzione isole minori."
+  }
+ },
+ {
+  "url": "https://www.openstreetmap.org/way/23077271",
+  "title": "OpenStreetMap way 23077271 v14 · Campalto",
+  "holder": "OpenStreetMap",
+  "type": "map-feature",
+  "rights": "cleared",
+  "note": {
+   "en": "The island outline of Campalto (version 14, read on 11 December 2026), which draws it in the minor islands production area.",
+   "it": "Il contorno insulare di Campalto (versione 14, letto l’11 dicembre 2026), che lo disegna nell’area di produzione isole minori."
+  }
+ },
+ {
+  "url": "https://www.openstreetmap.org/way/40917075",
+  "title": "OpenStreetMap way 40917075 v13 · Isola di San Giuliano",
+  "holder": "OpenStreetMap",
+  "type": "map-feature",
+  "rights": "cleared",
+  "note": {
+   "en": "The island outline of Isola di San Giuliano (version 13, read on 11 December 2026), which draws it in the minor islands production area.",
+   "it": "Il contorno insulare di Isola di San Giuliano (versione 13, letto l’11 dicembre 2026), che lo disegna nell’area di produzione isole minori."
+  }
+ },
+ {
+  "url": "https://www.openstreetmap.org/way/1353139419",
+  "title": "OpenStreetMap way 1353139419 v2 · Isola del Bacan",
+  "holder": "OpenStreetMap",
+  "type": "map-feature",
+  "rights": "cleared",
+  "note": {
+   "en": "The island outline of Isola del Bacan (version 2, read on 11 December 2026), which draws it in the minor islands production area.",
+   "it": "Il contorno insulare di Isola del Bacan (versione 2, letto l’11 dicembre 2026), che lo disegna nell’area di produzione isole minori."
+  }
+ },
+ {
+  "url": "https://www.openstreetmap.org/way/23077219",
+  "title": "OpenStreetMap way 23077219 v12 · Isola Fisolo",
+  "holder": "OpenStreetMap",
+  "type": "map-feature",
+  "rights": "cleared",
+  "note": {
+   "en": "The island outline of Isola Fisolo (version 12, read on 11 December 2026), which draws it in the minor islands production area.",
+   "it": "Il contorno insulare di Isola Fisolo (versione 12, letto l’11 dicembre 2026), che lo disegna nell’area di produzione isole minori."
+  }
+ },
+ {
+  "url": "https://www.openstreetmap.org/way/93486706",
+  "title": "OpenStreetMap way 93486706 v6 · Campana",
+  "holder": "OpenStreetMap",
+  "type": "map-feature",
+  "rights": "cleared",
+  "note": {
+   "en": "The island outline of Campana (version 6, read on 11 December 2026), which draws it in the minor islands production area.",
+   "it": "Il contorno insulare di Campana (versione 6, letto l’11 dicembre 2026), che lo disegna nell’area di produzione isole minori."
+  }
+ },
+ {
+  "url": "https://www.openstreetmap.org/way/160484107",
+  "title": "OpenStreetMap way 160484107 v8 · Ottagono Alberoni",
+  "holder": "OpenStreetMap",
+  "type": "map-feature",
+  "rights": "cleared",
+  "note": {
+   "en": "The island outline of Ottagono Alberoni (version 8, read on 11 December 2026), which draws it in the minor islands production area.",
+   "it": "Il contorno insulare di Ottagono Alberoni (versione 8, letto l’11 dicembre 2026), che lo disegna nell’area di produzione isole minori."
+  }
+ },
+ {
+  "url": "https://www.openstreetmap.org/way/157328491",
+  "title": "OpenStreetMap way 157328491 v9 · Ottagono San Pietro",
+  "holder": "OpenStreetMap",
+  "type": "map-feature",
+  "rights": "cleared",
+  "note": {
+   "en": "The island outline of Ottagono San Pietro (version 9, read on 11 December 2026), which draws it in the minor islands production area.",
+   "it": "Il contorno insulare di Ottagono San Pietro (versione 9, letto l’11 dicembre 2026), che lo disegna nell’area di produzione isole minori."
+  }
+ },
+ {
+  "url": "https://www.openstreetmap.org/way/146055198",
+  "title": "OpenStreetMap way 146055198 v9 · Ottagono Abbandonato",
+  "holder": "OpenStreetMap",
+  "type": "map-feature",
+  "rights": "cleared",
+  "note": {
+   "en": "The island outline of Ottagono Abbandonato (version 9, read on 11 December 2026), which draws it in the minor islands production area.",
+   "it": "Il contorno insulare di Ottagono Abbandonato (versione 9, letto l’11 dicembre 2026), che lo disegna nell’area di produzione isole minori."
+  }
+ },
+ {
+  "url": "https://www.openstreetmap.org/way/23077749",
+  "title": "OpenStreetMap way 23077749 v19 · Santa Cristina",
+  "holder": "OpenStreetMap",
+  "type": "map-feature",
+  "rights": "cleared",
+  "note": {
+   "en": "The island outline of Santa Cristina (version 19, read on 11 December 2026), which draws it in the minor islands production area.",
+   "it": "Il contorno insulare di Santa Cristina (versione 19, letto l’11 dicembre 2026), che lo disegna nell’area di produzione isole minori."
+  }
+ },
+ {
+  "url": "https://www.openstreetmap.org/way/23086470",
+  "title": "OpenStreetMap way 23086470 v16 · Motta San Lorenzo",
+  "holder": "OpenStreetMap",
+  "type": "map-feature",
+  "rights": "cleared",
+  "note": {
+   "en": "The island outline of Motta San Lorenzo (version 16, read on 11 December 2026), which draws it in the minor islands production area.",
+   "it": "Il contorno insulare di Motta San Lorenzo (versione 16, letto l’11 dicembre 2026), che lo disegna nell’area di produzione isole minori."
+  }
+ },
+ {
+  "url": "https://www.openstreetmap.org/way/57364670",
+  "title": "OpenStreetMap way 57364670 v9 · Motta dei Cunicci",
+  "holder": "OpenStreetMap",
+  "type": "map-feature",
+  "rights": "cleared",
+  "note": {
+   "en": "The island outline of Motta dei Cunicci (version 9, read on 11 December 2026), which draws it in the minor islands production area.",
+   "it": "Il contorno insulare di Motta dei Cunicci (versione 9, letto l’11 dicembre 2026), che lo disegna nell’area di produzione isole minori."
+  }
+ },
+ {
+  "url": "https://www.openstreetmap.org/way/133962045",
+  "title": "OpenStreetMap way 133962045 v8 · Monte dell’Oro",
+  "holder": "OpenStreetMap",
+  "type": "map-feature",
+  "rights": "cleared",
+  "note": {
+   "en": "The island outline of Monte dell’Oro (version 8, read on 11 December 2026), which draws it in the minor islands production area.",
+   "it": "Il contorno insulare di Monte dell’Oro (versione 8, letto l’11 dicembre 2026), che lo disegna nell’area di produzione isole minori."
+  }
+ }
+]

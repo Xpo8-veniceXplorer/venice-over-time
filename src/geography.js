@@ -4,7 +4,7 @@ import { calleOrbiWallId, formentiSouthWallId, parcel2091WallId } from './domest
 import { measureOrbit } from './orbit-benchmark.js'
 import { insideFootprint } from './state.js'
 import { modernStyle } from './modern.js'
-import { cityModelBounds, insideBounds, lagoonBounds, lagoonMinZoom, lagoonReferenceStyle } from './lagoon-coverage.js'
+import { insideBounds, insideModel, lagoonBounds, lagoonMinZoom, lagoonReferenceStyle } from './lagoon-coverage.js'
 import { addDistrictTraces } from './district-tracings.js'
 import { evidenceAttributes, evidenceEditionIds } from './city-evidence.js'
 import { sceneLocation } from './scene-location.js'
@@ -276,7 +276,7 @@ export function mountMap(
         if (feature) return onInspect(feature.layer, feature.properties,
           feature.layer === 'city-buildings' ? primary.getCanvas() : undefined)
       }
-      if (!['cadastre', 'tracings'].includes(inspection) && !insideBounds(event.lngLat.toArray(), cityModelBounds)) return
+      if (!['cadastre', 'tracings'].includes(inspection) && !insideModel(event.lngLat.toArray())) return
       const towerLayers = ['city-spire-overview', 'city-belfry-overview', 'city-belfry-detail']
       const normalLayers = ['city-buildings', ...towerLayers, 'city-redentore-locator', 'city-site-locator', 'city-fire-damaged-footprint', 'city-filled-streets',
         'city-giudecca-building-roofs', 'city-giudecca-building-walls',
@@ -381,9 +381,9 @@ export function mountMap(
       return onStatus(city || current.mode === 'early' ? 'cityFailed' : 'baseFailed')
     if (failed) return onStatus('failed')
     const center = primary.getCenter().toArray()
-    if (city && current.mode !== 'early' && !insideBounds(center, cityModelBounds))
+    if (city && current.mode !== 'early' && !insideModel(center))
       return onStatus('outsideModel')
-    if (showsToday() && !insideBounds(center, cityModelBounds)) return onStatus('outsideToday')
+    if (showsToday() && !insideModel(center)) return onStatus('outsideToday')
     if (!city && current.mode === 'survey' && view !== 'today') {
       const inside = current.footprint
         ? insideFootprint(center, current.footprint)
