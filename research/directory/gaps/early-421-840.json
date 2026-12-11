@@ -8,8 +8,8 @@
     ],
     "status": "source",
     "text": {
-      "en": "Does the Origo civitatum Italie seu Venetiarum, also called the Chronicon Altinate, give the year 421? Ammerman et al. say the consular story first appears there but cite no passage, and an OCR search of Simonsfeld’s edition found none.",
-      "it": "L’Origo civitatum Italie seu Venetiarum, detta anche Chronicon Altinate, riporta l’anno 421? Ammerman e colleghi vi collocano la prima comparsa del racconto dei consoli, ma non citano alcun passo, e una ricerca OCR nell’edizione di Simonsfeld non ne ha trovati."
+      "en": "Rossi’s Rialto migration passage is undated. The notices giving 421 that were checked occur in annalistic material. The attribution to the Origo remains unverified because Cessi’s edition pages could not be consulted.",
+      "it": "Il passo di Rossi sul trasferimento a Rialto è privo di data. Le notizie verificate che riportano il 421 appartengono a materiale annalistico. L’attribuzione all’Origo resta da verificare sulle pagine dell’edizione Cessi, che non si sono potute consultare."
     },
     "settle": {
       "en": "A passage and recension citation from Cessi’s 1933 edition, checked against its preface and index and against Rossi’s 1845 edition.",
@@ -17,7 +17,8 @@
     },
     "holder": "Istituto storico italiano per il Medio Evo",
     "notes": [
-      "research/notes/early/early-421-540.md"
+      "research/notes/early/early-421-540.md",
+      "research/notes/early/gaps-archaeology-founding.md"
     ]
   },
   {
@@ -29,8 +30,8 @@
     ],
     "status": "source",
     "text": {
-      "en": "Two secondary sources name the Metz Annales Veneti and the Annales Venetici breves as the earliest witnesses for the year 421. Neither text has been read in full, and the holder of the Metz manuscript has not been identified.",
-      "it": "Due fonti secondarie indicano negli Annales Veneti di Metz e negli Annales Venetici breves i primi testimoni dell’anno 421. Nessuno dei due testi è stato letto per intero, e non si sa ancora chi conservi il manoscritto di Metz."
+      "en": "Sauerland and Simonsfeld print the two 421 notices. Sauerland identifies the Metz witness as von Salis no. 8 in the municipal library in 1894. Its current holding and survival remain unconfirmed.",
+      "it": "Sauerland e Simonsfeld pubblicano le due notizie del 421. Sauerland identifica il testimone di Metz con il n. 8 della raccolta von Salis, allora nella biblioteca civica. Sede attuale e sopravvivenza del codice restano da confermare."
     },
     "settle": {
       "en": "A reading of the Annales Venetici breves in MGH SS 14, pp. 69–72, and of the Metz Annales once their holder is identified.",
@@ -38,7 +39,8 @@
     },
     "holder": "Monumenta Germaniae Historica",
     "notes": [
-      "research/notes/early/early-421-540.md"
+      "research/notes/early/early-421-540.md",
+      "research/notes/early/gaps-archaeology-founding.md"
     ]
   },
   {
@@ -50,8 +52,8 @@
     ],
     "status": "source",
     "text": {
-      "en": "Treccani says the founding day of 25 March already appears in Martino da Canal’s Estoires de Venise, but gives no passage. His founding chapter gives only the year 421.",
-      "it": "Secondo la Treccani la data del 25 marzo compare già nelle Estoires de Venise di Martino da Canal, ma il passo non è indicato. Il capitolo sulla fondazione riporta soltanto l’anno 421."
+      "en": "The founding chapter (I.IV, Limentani p. 6) gives only 421. Polidori's searchable text yielded no foundation notice giving 25 March.",
+      "it": "Il capitolo di fondazione (I.IV, Limentani p. 6) dà solo il 421. Il testo ricercabile di Polidori non ha restituito una notizia di fondazione al 25 marzo."
     },
     "settle": {
       "en": "A search for 25 March in Limentani’s 1972 edition or in Riccardiana MS 1919, the only manuscript witness.",
@@ -59,7 +61,8 @@
     },
     "holder": "Biblioteca Riccardiana, Florence",
     "notes": [
-      "research/notes/early/early-421-540.md"
+      "research/notes/early/early-421-540.md",
+      "research/notes/early/gaps-archaeology-founding.md"
     ]
   },
   {
@@ -71,8 +74,8 @@
     ],
     "status": "source",
     "text": {
-      "en": "Jacopo Dondi’s chronicle, the first attested witness to the dated story of three Paduan consuls at Rialto, is known here only through Treccani. Lazzarini’s partial edition of 1915–16, Franceschini’s study of 1939–40 and the two manuscripts have not been read.",
-      "it": "La cronaca di Jacopo Dondi, primo testimone sicuro del racconto datato dei tre consoli padovani a Rialto, è nota qui solo attraverso la Treccani. Non sono stati letti né l’edizione parziale di Lazzarini (1915–16), né lo studio di Franceschini (1939–40), né i due manoscritti."
+      "en": "The published transcription dates the alleged decree to 16 March and the laying of the foundations to 25 March at about noon. Its manuscript variants remain unchecked.",
+      "it": "La trascrizione edita data il presunto decreto al 16 marzo e la posa delle fondazioni al 25 marzo verso mezzogiorno. Le varianti dei manoscritti restano da controllare."
     },
     "settle": {
       "en": "A reading of Lazzarini and Franceschini, or of Marciana Lat. X 34 and Padua, Biblioteca del Seminario, ms. 11.",
@@ -80,27 +83,8 @@
     },
     "holder": "Istituto Veneto di Scienze, Lettere ed Arti; Biblioteca Nazionale Marciana",
     "notes": [
-      "research/notes/early/early-421-540.md"
-    ]
-  },
-  {
-    "id": "early-421-sanudo-diarii-scan",
-    "areaEditions": [
-      "rivoalto/421",
-      "northern-lagoon/421",
-      "lido-mainland-edge/421"
-    ],
-    "status": "source",
-    "text": {
-      "en": "Sanudo’s 1514 entry calling San Giacomo di Rialto the first church, built on 25 March 421, is cited from the printed Diarii, vol. 17 (1886), col. 461. No scan of that volume has been located.",
-      "it": "La nota di Sanudo del 1514, che chiama San Giacomo di Rialto la prima chiesa, edificata il 25 marzo 421, è citata dai Diarii a stampa, vol. 17 (1886), col. 461. Non è stata trovata una scansione di quel volume."
-    },
-    "settle": {
-      "en": "A scan of volume 17 that confirms the passage.",
-      "it": "Una scansione del volume 17 che confermi il passo."
-    },
-    "notes": [
-      "research/notes/early/early-421-540.md"
+      "research/notes/early/early-421-540.md",
+      "research/notes/early/gaps-archaeology-founding.md"
     ]
   },
   {
@@ -121,7 +105,8 @@
     },
     "holder": "Biblioteca Apostolica Vaticana",
     "notes": [
-      "research/notes/early/early-421-540.md"
+      "research/notes/early/early-421-540.md",
+      "research/notes/early/gaps-archaeology-founding.md"
     ]
   },
   {
@@ -142,7 +127,8 @@
     },
     "holder": "Bibliothèque nationale de France, Département des Manuscrits",
     "notes": [
-      "research/notes/early/early-421-540.md"
+      "research/notes/early/early-421-540.md",
+      "research/notes/early/gaps-archaeology-founding.md"
     ]
   },
   {
@@ -162,7 +148,8 @@
       "it": "Il parere di uno specialista sul luogo descritto dalla lettera."
     },
     "notes": [
-      "research/notes/early/early-421-540.md"
+      "research/notes/early/early-421-540.md",
+      "research/notes/early/gaps-archaeology-founding.md"
     ]
   },
   {
@@ -174,8 +161,8 @@
     ],
     "status": "source",
     "text": {
-      "en": "Mommsen and Fontes Istriae date Variae 12.24 to 537–538. A date of 538 with a later revision argued by Bjornlie is also reported but unverified, and the commentaries of Giardina et al. (2015, vol. 5) and Bjornlie (2019) remain on the list of sources to acquire.",
-      "it": "Mommsen e Fontes Istriae datano Variae 12.24 al 537–538. È riportata anche una datazione al 538, con una revisione successiva sostenuta da Bjornlie, che non è verificata, e i commenti di Giardina e colleghi (2015, vol. 5) e di Bjornlie (2019) restano tra le fonti da acquisire."
+      "en": "The context of XII.22 and Mommsen's editorial dating support 537–538 for XII.24. The proposed date of a later revision or publication still needs its commentary citation.",
+      "it": "Il contesto di XII.22 e la datazione editoriale di Mommsen sostengono il 537–538 per XII.24. Manca ancora il riferimento nel commento per la proposta di una revisione o pubblicazione successiva."
     },
     "settle": {
       "en": "A reading of both commentaries on the date of the letter and of the collection.",
@@ -183,28 +170,8 @@
     },
     "holder": "L’Erma di Bretschneider; University of California Press",
     "notes": [
-      "research/notes/early/early-421-540.md"
-    ]
-  },
-  {
-    "id": "early-c540-chronicles-altinum",
-    "areaEditions": [
-      "northern-lagoon/c540"
-    ],
-    "places": [
-      "early-altinum"
-    ],
-    "status": "source",
-    "text": {
-      "en": "The chronicles of Prosper and Hydatius and the Gallic Chronicle of 452 record Attila’s invasion of Italy, but they have not been checked for any mention of Altinum.",
-      "it": "Le cronache di Prospero e di Idazio e la Chronica Gallica del 452 registrano l’invasione dell’Italia da parte di Attila, ma non sono state controllate per eventuali menzioni di Altino."
-    },
-    "settle": {
-      "en": "A reading of the three chronicles for Altinum.",
-      "it": "La lettura delle tre cronache alla ricerca di Altino."
-    },
-    "notes": [
-      "research/notes/early/early-421-540.md"
+      "research/notes/early/early-421-540.md",
+      "research/notes/early/gaps-archaeology-founding.md"
     ]
   },
   {
@@ -229,7 +196,8 @@
     "notes": [
       "research/notes/early/early-421-540.md",
       "research/notes/early/north.md",
-      "research/notes/early/421-pilot.md"
+      "research/notes/early/421-pilot.md",
+      "research/notes/early/gaps-archaeology-northern-sites.md"
     ]
   },
   {
@@ -244,8 +212,8 @@
     ],
     "status": "archive",
     "text": {
-      "en": "No registered plans are openly available for the 2025–2026 excavations of the episcopal church and the forum, the Campo Rialto trench or the harbour gate. The church uses its reported 30 × 20 m outline, and the proposed palace and porch await a published plan and phase attribution.",
-      "it": "Non sono disponibili piante georeferenziate degli scavi 2025–2026 della chiesa episcopale e del foro, del saggio di Campo Rialto e della porta-approdo. La chiesa usa il contorno riportato di 30 × 20 m, e il possibile palazzo e il portico attendono una pianta pubblicata e un’attribuzione di fase."
+      "en": "Published dimensions cover the harbour gate and hall at Altinum. The church, forum and Campo Rialto trenches and the corners of both gate towers still require surveyed WGS84 ties and permission to publish the coordinates. The proposed residence and portico also need phase assignments.",
+      "it": "Ad Altino sono pubblicate le dimensioni della porta portuale e dell’aula. Per i saggi della chiesa, del foro e di Campo Rialto e gli spigoli delle due torri servono riferimenti rilevati in WGS84 e il permesso di pubblicare le coordinate. Per la presunta residenza e il portico resta da stabilire la fase."
     },
     "settle": {
       "en": "The surveyed trench plans and the corners of both gate towers tied to WGS84, with permission to publish their coordinates.",
@@ -255,7 +223,8 @@
     "notes": [
       "research/notes/early/early-421-540.md",
       "research/notes/early/north.md",
-      "research/notes/early/421-pilot.md"
+      "research/notes/early/421-pilot.md",
+      "research/notes/early/gaps-archaeology-northern-sites.md"
     ]
   },
   {
@@ -269,8 +238,8 @@
     ],
     "status": "contested",
     "text": {
-      "en": "Which Altinum monuments were roofed in 421, which were being stripped by c. 540, and was the church complete by 421? The forum stripping is not securely dated, and no published stripping date was found for the wall, possible odeon, amphitheatre, canal or gate.",
-      "it": "Quali monumenti di Altino avevano ancora un tetto nel 421, quali venivano spogliati verso il 540, e la chiesa era finita nel 421? La spoliazione del foro non è datata con sicurezza, e per le mura, il possibile odeon, l’anfiteatro, il canale e la porta non è stata trovata alcuna data di spoliazione pubblicata."
+      "en": "At Altinum, reuse at the harbour gate and stripping in the forum are locally attested. Which monuments retained roofs in 421, whether the church was complete then, and which monuments were being stripped by c. 540 still require independently dated contexts, including in the forum.",
+      "it": "Ad Altino sono attestati riusi presso la porta portuale e spoliazioni nel foro. Per stabilire quali monumenti conservassero il tetto nel 421, se la chiesa fosse già completa e quali edifici fossero in corso di spoliazione attorno al 540 servono contesti datati indipendentemente, anche nel foro."
     },
     "settle": {
       "en": "Published stripping dates for each monument and a phased report on the church.",
@@ -278,7 +247,8 @@
     },
     "notes": [
       "research/notes/early/early-421-540.md",
-      "research/notes/early/north.md"
+      "research/notes/early/north.md",
+      "research/notes/early/gaps-archaeology-northern-sites.md"
     ]
   },
   {
@@ -303,7 +273,8 @@
     "holder": "Ministero della cultura, Geoportale Nazionale per l’Archeologia",
     "notes": [
       "research/notes/early/north.md",
-      "research/notes/early/421-pilot.md"
+      "research/notes/early/421-pilot.md",
+      "research/notes/early/gaps-archaeology-northern-sites.md"
     ]
   },
   {
@@ -319,15 +290,16 @@
     ],
     "status": "contested",
     "text": {
-      "en": "How far did the lagoon reach at Altinum in 421 and c. 840?",
-      "it": "Fin dove arrivava la laguna ad Altino nel 421 e verso l’840?"
+      "en": "Altinum’s canals and gate document Roman navigable access. How far the tidal lagoon reached at Altinum in 421 and c. 840 still needs local dated shoreline evidence tied to a common datum.",
+      "it": "I canali e la porta di Altino documentano un accesso navigabile in età romana. Per delimitare la laguna soggetta a marea presso Altino nel 421 e attorno all’840 servono testimonianze locali della linea di riva, datate e riferite a un datum comune."
     },
     "settle": {
       "en": "Dated shoreline evidence near Altinum tied to the datum, read by a specialist.",
       "it": "Prove datate della linea di riva presso Altino, collegate al riferimento altimetrico e lette da uno specialista."
     },
     "notes": [
-      "research/notes/early/early-lagoon.md"
+      "research/notes/early/early-lagoon.md",
+      "research/notes/early/gaps-archaeology-northern-sites.md"
     ]
   },
   {
@@ -353,7 +325,8 @@
     "notes": [
       "research/notes/early/early-421-540.md",
       "research/notes/early/early-700-840.md",
-      "research/notes/early/north.md"
+      "research/notes/early/north.md",
+      "research/notes/early/gaps-archaeology-northern-sites.md"
     ]
   },
   {
@@ -375,7 +348,8 @@
       "it": "Misure e datazioni rilevate per la banchina del Periodo VI e il magazzino del Periodo V, lette da uno specialista alla luce delle due interpretazioni."
     },
     "notes": [
-      "research/notes/early/early-421-540.md"
+      "research/notes/early/early-421-540.md",
+      "research/notes/early/gaps-archaeology-northern-sites.md"
     ]
   },
   {
@@ -390,8 +364,8 @@
     ],
     "status": "contested",
     "text": {
-      "en": "Where does the stone dated 639 come from? It is read as belonging to Torcello (Lazzarini, Pertusi), as brought from Cittanova and reused (Cessi), or as of doubtful authenticity and origin (Gelichi 2010). Pertusi’s 1962 study has not been read.",
-      "it": "Da dove viene la lapide datata 639? È attribuita a Torcello (Lazzarini, Pertusi), ritenuta portata da Cittanova e reimpiegata (Cessi), oppure considerata di autenticità e provenienza dubbie (Gelichi 2010). Lo studio di Pertusi del 1962 non è stato letto."
+      "en": "The inscription’s dating formula yields 639. Its authenticity and original setting remain disputed. Lazzarini and Pertusi associate it with Torcello, Cessi proposed reuse from Cittanova, and Gelichi questioned its authenticity and origin.",
+      "it": "La formula cronologica dell’iscrizione dà il 639. Restano discusse l’autenticità e la collocazione originaria. Lazzarini e Pertusi la riferiscono a Torcello, Cessi ipotizzò il reimpiego da Cittanova e Gelichi ne mise in dubbio autenticità e origine."
     },
     "settle": {
       "en": "A specialist judgment on the stone’s provenance, informed by Pertusi’s study.",
@@ -400,7 +374,8 @@
     "notes": [
       "research/notes/early/early-700-840.md",
       "research/notes/early/early-1200-1346.md",
-      "research/notes/early/north.md"
+      "research/notes/early/north.md",
+      "research/notes/early/gaps-archaeology-northern-sites.md"
     ]
   },
   {
@@ -422,7 +397,8 @@
       "it": "Il metodo di datazione della sepoltura e la data di interramento del canale indicati nella relazione di scavo."
     },
     "notes": [
-      "research/notes/early/early-700-840.md"
+      "research/notes/early/early-700-840.md",
+      "research/notes/early/gaps-archaeology-northern-sites.md"
     ]
   },
   {
@@ -446,7 +422,8 @@
       "it": "Materiali di copertura provenienti dagli scavi, oppure il parere di uno specialista sui resti delle case."
     },
     "notes": [
-      "research/notes/early/early-700-840.md"
+      "research/notes/early/early-700-840.md",
+      "research/notes/early/gaps-archaeology-northern-sites.md"
     ]
   },
   {
@@ -464,8 +441,8 @@
     ],
     "status": "archive",
     "text": {
-      "en": "The San Lorenzo di Ammiana plans and levels have not been obtained, including Gelichi et al. 2012, pp. 9–56, and Moine 2011. The form of the earliest building and, in c. 1200 and c. 1346, the positions and dates of individual walls and the extent of the nunnery remain unresolved.",
-      "it": "Le piante e le quote di San Lorenzo di Ammiana non sono state acquisite, compresi Gelichi e colleghi 2012, pp. 9–56, e Moine 2011. Restano irrisolti la forma dell’edificio più antico e, nel 1200 circa e nel 1346 circa, la posizione e la data dei singoli muri e l’estensione del monastero femminile."
+      "en": "Published material locates the Motta and sector UTS 1000 at San Lorenzo di Ammiana. The earliest building plan, the positions and dates of individual walls at c. 1200 and c. 1346, and the extent of the nunnery at those dates still require surveyed phase plans.",
+      "it": "Le pubblicazioni localizzano la Motta e il settore UTS 1000 a San Lorenzo di Ammiana. Per la pianta del primo edificio, la posizione e datazione dei singoli muri attorno al 1200 e al 1346 e l’estensione del monastero femminile alle due date servono piante di fase rilevate."
     },
     "settle": {
       "en": "The surveyed plans and levels, with permission to publish their coordinates.",
@@ -474,7 +451,8 @@
     "holder": "Università Ca’ Foscari Venezia; Soprintendenza Archeologia, belle arti e paesaggio per la città metropolitana di Venezia",
     "notes": [
       "research/notes/early/early-421-540.md",
-      "research/notes/early/north.md"
+      "research/notes/early/north.md",
+      "research/notes/early/gaps-archaeology-northern-sites.md"
     ]
   },
   {
@@ -496,7 +474,8 @@
       "it": "La relazione completa del 2012 e Gelichi (2016), pp. 267–268."
     },
     "notes": [
-      "research/notes/early/north.md"
+      "research/notes/early/north.md",
+      "research/notes/early/gaps-archaeology-northern-sites.md"
     ]
   },
   {
@@ -517,7 +496,8 @@
       "it": "La sequenza di scavo del riporto, letta da uno specialista."
     },
     "notes": [
-      "research/notes/early/early-421-540.md"
+      "research/notes/early/early-421-540.md",
+      "research/notes/early/gaps-archaeology-northern-sites.md"
     ]
   },
   {
@@ -531,8 +511,8 @@
     ],
     "status": "archive",
     "text": {
-      "en": "The full plan, walls, roof and survey registration of the timber building at Sparesera remain unresolved, as do the extent of the later courtyard and the local shoreline and ground level. The Lio Piccolo reports, Vivere d’acqua (2019) and surveyed sections with benchmark ties are needed.",
-      "it": "Restano irrisolti la pianta completa, i muri, il tetto e la georeferenziazione dell’edificio in legno di Sparesera, come pure l’estensione del cortile successivo e la quota locale della riva e del terreno. Servono le relazioni su Lio Piccolo, Vivere d’acqua (2019) e sezioni rilevate collegate a capisaldi."
+      "en": "At Sparesera the published dimensions describe exposed parts of the timber building. Its full plan, walls and roof, the later courtyard limits, and the shoreline and ground levels remain uncertain. The campaigns still need to be aligned to survey benchmarks.",
+      "it": "A Sparesera le dimensioni pubblicate descrivono le parti esposte dell’edificio ligneo. Rimangono incerti la pianta completa, le pareti e il tetto, i limiti del cortile successivo, la linea di riva e le quote del terreno. Le campagne vanno ancora raccordate a capisaldi di rilievo."
     },
     "settle": {
       "en": "The surveyed plans and levels, with permission to publish their coordinates.",
@@ -541,7 +521,8 @@
     "holder": "Università Ca’ Foscari Venezia; Soprintendenza Archeologia, belle arti e paesaggio per la città metropolitana di Venezia",
     "notes": [
       "research/notes/early/early-421-540.md",
-      "research/notes/early/north.md"
+      "research/notes/early/north.md",
+      "research/notes/early/gaps-archaeology-northern-sites.md"
     ]
   },
   {
@@ -563,7 +544,8 @@
       "it": "Un contesto di scavo datato per le sponde, letto da uno specialista."
     },
     "notes": [
-      "research/notes/early/early-421-540.md"
+      "research/notes/early/early-421-540.md",
+      "research/notes/early/gaps-archaeology-northern-sites.md"
     ]
   },
   {
@@ -577,8 +559,8 @@
     ],
     "status": "archive",
     "text": {
-      "en": "The plan and dates of the north-bank revetments rest on summaries. The AMS dates come from a boat in the adjoining 1993 trench, so the revetments’ date stays C, and Ammerman and McClennen’s Venice before San Marco (2001) and surveyed sections with benchmark ties have not been obtained.",
-      "it": "La pianta e le date delle palificate della riva nord si basano su sintesi. Le date AMS provengono da una barca del vicino saggio del 1993, perciò la datazione delle palificate resta C, e non sono stati acquisiti Venice before San Marco di Ammerman e McClennen (2001) né sezioni rilevate collegate a capisaldi."
+      "en": "At San Francesco del Deserto the AMS measurements date the boat in the adjoining 1993 trench. The chronology of the north-bank revetments remains provisional at grade C pending the excavators’ plan, dated contexts and surveyed levels.",
+      "it": "A San Francesco del Deserto le misure AMS datano l’imbarcazione nel saggio adiacente del 1993. La cronologia delle difese della riva nord resta provvisoria, di grado C, in attesa della pianta di scavo, dei contesti datati e delle quote rilevate."
     },
     "settle": {
       "en": "The excavators’ plan, dates and surveyed levels.",
@@ -587,7 +569,8 @@
     "holder": "The authors; Soprintendenza Archeologia, belle arti e paesaggio per la città metropolitana di Venezia",
     "notes": [
       "research/notes/early/early-421-540.md",
-      "research/notes/early/north.md"
+      "research/notes/early/north.md",
+      "research/notes/early/gaps-archaeology-northern-sites.md"
     ]
   },
   {
@@ -613,7 +596,8 @@
       "it": "Una lettura di ciascuna in biblioteca o da browser, registrata con le verifiche."
     },
     "notes": [
-      "research/notes/early/north.md"
+      "research/notes/early/north.md",
+      "research/notes/early/gaps-archaeology-northern-sites.md"
     ]
   },
   {
@@ -637,7 +621,8 @@
     },
     "holder": "Cierre Edizioni; Soprintendenza Archeologia, belle arti e paesaggio per la città metropolitana di Venezia",
     "notes": [
-      "research/notes/early/early-421-540.md"
+      "research/notes/early/early-421-540.md",
+      "research/notes/early/gaps-archaeology-northern-sites.md"
     ]
   },
   {
@@ -657,32 +642,8 @@
     },
     "notes": [
       "research/notes/early/early-421-540.md",
-      "research/notes/early/early-lagoon.md"
-    ]
-  },
-  {
-    "id": "early-equilo-position",
-    "areaEditions": [
-      "northern-lagoon/421",
-      "northern-lagoon/c540",
-      "northern-lagoon/c700",
-      "northern-lagoon/c840"
-    ],
-    "places": [
-      "early-equilo"
-    ],
-    "status": "source",
-    "text": {
-      "en": "The Le Mure site at Equilo is placed from a Wikidata point. Its coordinates have not been verified against the excavators’ map.",
-      "it": "Il sito delle Mure a Equilo è collocato in base a un punto di Wikidata. Le sue coordinate non sono state verificate sulla carta degli scavatori."
-    },
-    "settle": {
-      "en": "The site located from Cadamuro et al. 2015, fig. 5.",
-      "it": "La localizzazione del sito dalla fig. 5 di Cadamuro e colleghi 2015."
-    },
-    "notes": [
-      "research/notes/early/early-421-540.md",
-      "research/notes/early/early-700-840.md"
+      "research/notes/early/early-lagoon.md",
+      "research/notes/early/gaps-archaeology-northern-sites.md"
     ]
   },
   {
@@ -696,15 +657,16 @@
     ],
     "status": "source",
     "text": {
-      "en": "The excavation monograph Ricerche archeologiche a Cittanova (1989) has not been read. The settlement is described from Cadamuro, Cianciosi and Negrelli (2015).",
-      "it": "La monografia di scavo Ricerche archeologiche a Cittanova (1989) non è stata letta. L’insediamento è descritto in base a Cadamuro, Cianciosi e Negrelli (2015)."
+      "en": "The 2015 plans reproduce two figures from the 1989 monograph, for Areas 2000 and 4000. The original field reports and elevations still need checking.",
+      "it": "Le piante pubblicate nel 2015 riproducono due figure della monografia del 1989, delle Aree 2000 e 4000. Rimangono da leggere le relazioni e le quote originali."
     },
     "settle": {
       "en": "A reading of the 1989 monograph.",
       "it": "La lettura della monografia del 1989."
     },
     "notes": [
-      "research/notes/early/early-700-840.md"
+      "research/notes/early/early-700-840.md",
+      "research/notes/early/gaps-archaeology-northern-sites.md"
     ]
   },
   {
@@ -727,7 +689,8 @@
     },
     "holder": "Soprintendenza Archeologia, belle arti e paesaggio per la città metropolitana di Venezia; the authors",
     "notes": [
-      "research/notes/early/early-421-540.md"
+      "research/notes/early/early-421-540.md",
+      "research/notes/early/gaps-archaeology-rialto.md"
     ]
   },
   {
@@ -750,7 +713,8 @@
     },
     "notes": [
       "research/notes/early/rivoalto.md",
-      "research/notes/early/early-700-840.md"
+      "research/notes/early/early-700-840.md",
+      "research/notes/early/gaps-archaeology-rialto.md"
     ]
   },
   {
@@ -774,7 +738,8 @@
     "holder": "Soprintendenza Archeologia, belle arti e paesaggio per la città metropolitana di Venezia; Università Ca’ Foscari Venezia",
     "notes": [
       "research/notes/early/early-700-840.md",
-      "research/notes/early/rivoalto.md"
+      "research/notes/early/rivoalto.md",
+      "research/notes/early/gaps-archaeology-rialto.md"
     ]
   },
   {
@@ -790,20 +755,20 @@
     "status": "archive",
     "work": {
       "priority": 10,
-      "checked": "2026-12-09",
+      "checked": "2026-12-11",
       "result": {
-        "en": "The published core summaries support a former channel under the basilica. The location and timing of its fill depend on the individual sections.",
-        "it": "Le sintesi pubblicate dei carotaggi documentano un antico canale sotto la basilica. Posizione e cronologia dell’interramento dipendono dalle singole sezioni."
+        "en": "The published sample table and site figure identify the numbered cores and dated material. The corrigendum reports 1440 ± 60 BP for OxA-4521. The original stratigraphic logs and Forlati's ties still need checking.",
+        "it": "La tabella e la figura pubblicate identificano i carotaggi numerati e i materiali datati. Il corrigendum riporta 1440 ± 60 BP per OxA-4521. Restano da verificare i log stratigrafici originali e i riferimenti di Forlati."
       },
       "next": {
-        "en": "Compare the 73 drawings listed in Ammerman et al., Table S1, with Forlati’s excavation levels and their benchmarks for c. 700 and c. 840.",
-        "it": "Confrontare i 73 disegni elencati nella tabella S1 di Ammerman e altri con le quote degli scavi Forlati e i relativi capisaldi per il 700 e l’840 circa."
+        "en": "At the Procuratoria, match BS4, B5, M1 and S6 to the original core logs, benchmark heights and Forlati's trench sections, then test the lateral continuity of the canal fill.",
+        "it": "Presso la Procuratoria associare BS4, B5, M1 e S6 ai log originali, alle quote dei capisaldi e alle sezioni di Forlati, quindi verificare la continuità laterale della colmata del canale."
       },
       "request": "8-procuratoria-di-san-marco"
     },
     "text": {
-      "en": "The canal filled under the later basilica and the ground of the ducal centre rest on published summaries of the San Marco cores. The drawings of the 73 cores (Ammerman et al. 2017, Table S1) and Forlati’s excavation records have not been seen.",
-      "it": "Il canale interrato sotto la futura basilica e il terreno del centro ducale si basano su sintesi pubblicate dei carotaggi di San Marco. I disegni dei 73 carotaggi (Ammerman e colleghi 2017, tabella S1) e la documentazione di scavo di Forlati non sono stati visti."
+      "en": "Published samples and site figures constrain local dates around San Marco. The canal reconstruction still depends on the unpublished core sections and Forlati's excavation levels.",
+      "it": "I campioni e le figure pubblicati vincolano alcune datazioni a San Marco. La ricostruzione del canale dipende ancora dalle sezioni inedite dei carotaggi e dalle quote di scavo di Forlati."
     },
     "settle": {
       "en": "The core drawings and Forlati’s records, with benchmark ties.",
@@ -812,7 +777,8 @@
     "holder": "Procuratoria di San Marco",
     "notes": [
       "research/notes/early/early-700-840.md",
-      "research/notes/early/rivoalto.md"
+      "research/notes/early/rivoalto.md",
+      "research/notes/early/gaps-archaeology-rialto.md"
     ]
   },
   {
@@ -834,7 +800,8 @@
     },
     "notes": [
       "research/notes/early/rivoalto.md",
-      "research/notes/early/early-700-840.md"
+      "research/notes/early/early-700-840.md",
+      "research/notes/early/gaps-archaeology-rialto.md"
     ]
   },
   {
@@ -854,7 +821,8 @@
     },
     "holder": "Laboratorio Dendrodata, Verona",
     "notes": [
-      "research/notes/early/early-700-840.md"
+      "research/notes/early/early-700-840.md",
+      "research/notes/early/gaps-archaeology-rialto.md"
     ]
   },
   {
@@ -877,7 +845,8 @@
     },
     "notes": [
       "research/notes/early/early-700-840.md",
-      "research/notes/early/rivoalto.md"
+      "research/notes/early/rivoalto.md",
+      "research/notes/early/gaps-archaeology-rialto.md"
     ]
   },
   {
@@ -895,7 +864,8 @@
       "it": "Il parere di uno specialista sui siti di bonifica datati."
     },
     "notes": [
-      "research/notes/early/early-700-840.md"
+      "research/notes/early/early-700-840.md",
+      "research/notes/early/gaps-archaeology-rialto.md"
     ]
   },
   {
@@ -919,7 +889,8 @@
     },
     "notes": [
       "research/notes/early/early-700-840.md",
-      "research/notes/early/early-lagoon.md"
+      "research/notes/early/early-lagoon.md",
+      "research/notes/early/gaps-archaeology-rialto.md"
     ]
   },
   {
@@ -939,7 +910,8 @@
     },
     "notes": [
       "research/notes/early/early-700-840.md",
-      "research/notes/early/rivoalto.md"
+      "research/notes/early/rivoalto.md",
+      "research/notes/early/gaps-archaeology-rialto.md"
     ]
   },
   {
@@ -958,7 +930,8 @@
     },
     "notes": [
       "research/notes/early/early-700-840.md",
-      "research/notes/early/rivoalto.md"
+      "research/notes/early/rivoalto.md",
+      "research/notes/early/gaps-archaeology-rialto.md"
     ]
   },
   {
@@ -976,7 +949,8 @@
       "it": "Il primo documento sicuro per ciascuna chiesa."
     },
     "notes": [
-      "research/notes/early/early-700-840.md"
+      "research/notes/early/early-700-840.md",
+      "research/notes/early/gaps-archaeology-rialto.md"
     ]
   },
   {
@@ -997,7 +971,8 @@
     "holder": "Archivio di Stato di Venezia; Archivio di Stato di Padova",
     "notes": [
       "research/notes/early/early-700-840.md",
-      "research/notes/early/rivoalto.md"
+      "research/notes/early/rivoalto.md",
+      "research/notes/early/gaps-archaeology-rialto.md"
     ]
   },
   {
@@ -1009,15 +984,16 @@
     ],
     "status": "source",
     "text": {
-      "en": "Three editions on the c. 700 and c. 840 list of sources to acquire have not been obtained: Cessi’s Documenti I (1940–42), Berto’s edition of John the Deacon (1999) and the Frankish royal annals for 810.",
-      "it": "Tre edizioni dell’elenco delle fonti da acquisire per il 700 circa e l’840 circa non sono state acquisite: i Documenti I di Cessi (1940–42), l’edizione di Giovanni Diacono curata da Berto (1999) e gli annali regi franchi per l’810."
+      "en": "Cessi I and the Annales regni Francorum have been identified and checked against the events. Berto's edition still needs collation with Monticolo.",
+      "it": "Cessi I e gli Annales regni Francorum sono identificati e confrontati con gli eventi. L'edizione Berto resta da collazionare con Monticolo."
     },
     "settle": {
       "en": "Copies of the three editions, checked against the readings in the event list.",
       "it": "Copie delle tre edizioni, confrontate con le letture dell’elenco degli eventi."
     },
     "notes": [
-      "research/notes/early/early-700-840.md"
+      "research/notes/early/early-700-840.md",
+      "research/notes/early/gaps-archaeology-rialto.md"
     ]
   },
   {
@@ -1041,7 +1017,8 @@
     },
     "notes": [
       "research/notes/early/rivoalto.md",
-      "research/notes/early/early-700-840.md"
+      "research/notes/early/early-700-840.md",
+      "research/notes/early/gaps-archaeology-rialto.md"
     ]
   },
   {
@@ -1070,7 +1047,8 @@
       "research/notes/early/rivoalto.md",
       "research/notes/early/polygon-audit.md",
       "research/notes/early/medieval.md",
-      "research/notes/early/early-1200-1346.md"
+      "research/notes/early/early-1200-1346.md",
+      "research/notes/early/gaps-archaeology-rialto.md"
     ]
   },
   {
@@ -1081,15 +1059,16 @@
     ],
     "status": "source",
     "text": {
-      "en": "Several secondary works for c. 700 and c. 840 have not been read in full: Schulz, “The origins of Venice” (2010), of which only the prehistoric pages were read, Dorigo’s Venezia origini (1983) and the Figshare models accompanying Di Lenardo et al. (2025).",
-      "it": "Alcune opere secondarie per il 700 circa e l’840 circa non sono state lette per intero: Schulz, “The origins of Venice” (2010), di cui sono state lette solo le pagine sulla preistoria, Venezia origini di Dorigo (1983) e i modelli su Figshare che accompagnano Di Lenardo e colleghi (2025)."
+      "en": "Schulz's full essay was retrieved and the comparison by Di Lenardo et al. was identified. Dorigo's original volumes and the model files still need examination.",
+      "it": "Il saggio integrale di Schulz è stato recuperato e la comparazione di Di Lenardo et al. è individuata. Restano i volumi originali di Dorigo e l'ispezione dei file dei modelli."
     },
     "settle": {
       "en": "A reading of each work.",
       "it": "La lettura di ciascuna opera."
     },
     "notes": [
-      "research/notes/early/early-700-840.md"
+      "research/notes/early/early-700-840.md",
+      "research/notes/early/gaps-archaeology-rialto.md"
     ]
   },
   {
@@ -1111,7 +1090,8 @@
     },
     "notes": [
       "research/notes/early/early-700-840.md",
-      "research/notes/early/ducal.md"
+      "research/notes/early/ducal.md",
+      "research/notes/early/gaps-archaeology-rialto.md"
     ]
   },
   {
@@ -1133,7 +1113,8 @@
     },
     "notes": [
       "research/notes/early/rivoalto.md",
-      "research/notes/early/early-700-840.md"
+      "research/notes/early/early-700-840.md",
+      "research/notes/early/gaps-archaeology-rialto.md"
     ]
   },
   {
@@ -1146,8 +1127,8 @@
     ],
     "status": "contested",
     "text": {
-      "en": "Where exactly was the first San Marco built? Giustiniano’s will places it within the territory of San Zaccaria and gives no plan or location, while Dorigo puts it beside an existing San Teodoro. The scene uses the later site as an approximate placement.",
-      "it": "Dove sorgeva esattamente il primo San Marco? Il testamento di Giustiniano lo colloca nel territorio di San Zaccaria senza indicarne pianta o posizione, mentre Dorigo lo pone accanto a un San Teodoro già esistente. La scena usa il sito successivo come collocazione approssimata."
+      "en": "Giustiniano’s will places the first San Marco in the territory of San Zaccaria. Later chronicles describe its relation to the palace or San Teodoro. The precise site of the ninth-century church is still unknown.",
+      "it": "Il testamento di Giustiniano colloca il primo San Marco nel territorio di San Zaccaria. Cronache successive ne descrivono la posizione rispetto al palazzo o a San Teodoro. Il sito preciso della chiesa del IX secolo resta ignoto."
     },
     "settle": {
       "en": "Excavated or documentary evidence that fixes the church’s site.",
@@ -1155,7 +1136,8 @@
     },
     "notes": [
       "research/notes/early/early-700-840.md",
-      "research/notes/early/ducal.md"
+      "research/notes/early/ducal.md",
+      "research/notes/early/gaps-archaeology-rialto.md"
     ]
   },
   {
@@ -1177,7 +1159,8 @@
     },
     "notes": [
       "research/notes/early/early-700-840.md",
-      "research/notes/early/ducal.md"
+      "research/notes/early/ducal.md",
+      "research/notes/early/gaps-archaeology-rialto.md"
     ]
   },
   {
@@ -1190,8 +1173,8 @@
     ],
     "status": "contested",
     "text": {
-      "en": "Was the ducal seat a late antique or Byzantine fort that Agnello adapted, or did he build it? Galli, Dorigo, Lorenzoni and Fozzati read the surviving fabric differently, MUVE considers the 9th-century palace lost, and the number of towers and the stone’s type and source are unresolved.",
-      "it": "La sede ducale era un forte tardoantico o bizantino adattato da Agnello, oppure fu lui a costruirla? Galli, Dorigo, Lorenzoni e Fozzati leggono in modo diverso le murature superstiti, il MUVE considera perduto il palazzo del IX secolo, e restano irrisolti il numero delle torri e il tipo e la provenienza della pietra."
+      "en": "The excavators provisionally date the separate Piazzetta tower base after 1000. It remains unclear whether Agnello adapted an existing late antique or Byzantine fort or built a new one, how many towers the early residence had, and what stone was used and where it came from.",
+      "it": "Gli scavatori datano provvisoriamente a dopo il 1000 la base di torre distinta dai muri della Piazzetta. Restano aperti il riuso da parte di Agnello di un forte tardoantico o bizantino oppure la costruzione ex novo, il numero delle torri della prima sede ducale e il tipo e la provenienza della pietra."
     },
     "settle": {
       "en": "A specialist reading of the surviving fabric.",
@@ -1199,7 +1182,8 @@
     },
     "notes": [
       "research/notes/early/early-700-840.md",
-      "research/notes/early/ducal.md"
+      "research/notes/early/ducal.md",
+      "research/notes/early/gaps-archaeology-rialto.md"
     ]
   }
 ]
