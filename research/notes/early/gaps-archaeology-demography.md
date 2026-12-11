@@ -10,7 +10,7 @@ Castagnetti's *Insediamenti e populi*, main text and n. 166, identifies Cessi II
 
 **Testo proposto.** Castagnetti stima attorno al 30% i contribuenti fuori Rialto e attribuisce al gruppo realtino molti nomi senza località. L'appendice dell'altro capitolo non pubblica il n. 70 di Cessi.
 
-**Next / Prossima verifica.** Obtain Cessi II no. 70 and tabulate signed or tagged locality, explicit residence and unknown, keeping the unknowns visible both in the numerator and denominator. / Acquisire Cessi II n. 70 e contare località indicata, residenza esplicita e casi ignoti, mantenendo questi ultimi visibili nel calcolo.
+**Next / Prossima verifica.** Read Cessi II no. 70 and tabulate explicitly located Rialto payers, explicitly located non-Rialto payers and payers with unknown residence. Give bounds for the Rialto share, or state how the unknowns are assigned. / Leggere Cessi II n. 70 e contare separatamente i contribuenti con residenza attestata a Rialto, quelli attestati altrove e quelli di residenza ignota. Indicare i limiti della quota realtina o esplicitare come si attribuiscono gli ignoti.
 
 ### `pre1000-written-record-demography-population-series-methods` · Open
 
@@ -26,11 +26,11 @@ The public Chandler V2 CSV contains one Venice row, with 37,500 in AD 906, 45,00
 
 Monticolo p. 131 places the wall “a capite rivuli de Castello” to Santa Maria *de Iubianico*, with the chain from its end to the edge of San Gregorio across the bank. “Capite” supplies a starting point on a small channel, and the editor's note identifies Castello with Olivolo. Dorigo's compact ducal reading instead keeps the line close to the palace. In the fire passage p. 139, the ignition is across a *rivulus* from the palace. Flames reach the palace and the three churches of San Marco, San Teodoro and Zobenigo, and burn “plus quam trecente mansiones”. This gives a count and named damage, with no closed fire perimeter. The 2025 walls in the Piazzetta are potentially ducal-complex fabric with uncertain relation to 897. The Vendramin fire reported in Gobbo via Fecchio belongs to a broader ninth–tenth-century interval, with no linkage to this event. [Wall, Monticolo p. 131](https://archive.org/details/cronachevenezian00mont/page/131/mode/1up) · [Fire, p. 139](https://archive.org/details/cronachevenezian00mont/page/139/mode/1up) · [Piazzetta walls](https://www.archeomedia.net/venezia-archeologia-in-piazza-san-marco/) · [Vendramin fire discussion](https://hdl.handle.net/11577/3499594)
 
-**Proposed text.** The chronicle names the ends of the wall and describes fire damage. The count of over three hundred mansiones gives no perimeter for the burned area.
+**Proposed text.** The chronicle names the ends of Pietro Tribuno’s wall, but the eastern end is disputed between the ducal castle and Olivolo. The depth of the enclosed settlement in 897 and the perimeter of the 976 fire remain unknown. The reported loss of over 300 mansiones cannot establish either area.
 
-**Testo proposto.** La cronaca nomina estremi del muro e danni dell'incendio. Le oltre trecento mansiones non delimitano la superficie bruciata.
+**Testo proposto.** La cronaca nomina gli estremi del muro di Pietro Tribuno, ma quello orientale è discusso fra il castello ducale e Olivolo. Restano ignote la profondità dell’abitato racchiuso nell’897 e l’estensione dell’incendio del 976. Le oltre 300 mansiones perdute non bastano a delimitare le due aree.
 
-**Next / Prossima verifica.** Find a dated wall cut, dated 976 burn horizon or deed boundary between the named buildings and record separately the wall width and the area consumed by fire. / Individuare un muro datato, un livello attribuibile all'incendio del 976 o un confine fra gli edifici, distinguendo larghezza della cinta e area bruciata.
+**Next / Prossima verifica.** Locate dated wall cuts or deed boundaries to test the eastern endpoint and the depth of the enclosed civitas. Independently map dated 976 burn deposits between San Marco and Santa Maria Zobenigo. / Localizzare tagli di muro datati o confini attestati negli atti per verificare l’estremo orientale e la profondità dell’abitato racchiuso. Cartografare separatamente i livelli d’incendio datati al 976 fra San Marco e Santa Maria Zobenigo.
 
 ### `pre1000-written-record-demography-warship-crews` · Open
 

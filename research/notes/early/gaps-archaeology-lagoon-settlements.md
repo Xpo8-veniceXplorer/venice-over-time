@@ -38,9 +38,9 @@ The 2018 project statement reports dense timber occupation, several hearths and 
 
 Calaon pp. 73–74 takes a combined 32 ha from historical mapping and divides it into buildable and other uses for a maximum population. He does not tabulate the three island shares. The 2013 guide's area assumptions for historical maps measure a later landscape. The ASVe record in the island register identifies the group catalogue; no restricted Austrian sheet was consulted for this check. [Museum guide](https://www.museoditorcello.cittametropolitana.ve.it/sites/default/files/pagina_base/LIBRO_Torcello_abitata_ITA-ING_LR%20CALAON.pdf) · [Island register, catalogue evidence](../registers/islands-burano-torcello.md)
 
-**Proposed text.** The published 32 hectares cover the entire group. The island-by-island areas remain unknown.
+**Proposed text.** Calaon’s 32 ha of emerged land and 8 ha of usable ground refer to the Torcello–Mazzorbo–Burano group. Neither category has been measured per island, so their contributions to the proposed ceiling of 600 houses remain unknown.
 
-**Testo proposto.** I 32 ettari riguardano il gruppo intero e non assegnano superfici alle singole isole.
+**Testo proposto.** I 32 ha di terre emerse e gli 8 ha di suolo utilizzabile indicati da Calaon si riferiscono all’insieme Torcello–Mazzorbo–Burano. Entrambe le superfici restano da misurare per isola, così come il contributo di ciascuna al limite proposto di 600 case.
 
 **Next / Prossima verifica.** Register Savi ed Esecutori alle Acque b. 525 and the 1809 Napoleonic mapping, documenting use categories, positional error and the date of every island-edge inference. / Registrare SEA b. 525 e cartografia napoleonica del 1809, indicando classi d'uso, errore di posizione e data di ogni inferenza sui margini.
 
@@ -68,9 +68,9 @@ The 840 pact attests Buriano as a community. Rando's episcopal privilege discuss
 
 Calaon's dense planned Area 1000 housing belongs to a specific trench. His population argument extrapolates three islands and the guide calls the result a maximum. Crouzet-Pavan's archival argument concerns longer institutional and demographic decline. Dated settlement at the bishop's centre can intensify while outlying occupation contracts. The book review was checked as a bibliographical route and supplies no tenable quantitative decade for peak settlement. [Calaon, pp. 61–74](https://www.museoditorcello.cittametropolitana.ve.it/sites/default/files/pagina_base/LIBRO_Torcello_abitata_ITA-ING_LR%20CALAON.pdf) · [Review of Crouzet-Pavan](https://www.persee.fr/doc/hsr_1254-728x_1996_num_5_1_986_t1_0275_0000_2)
 
-**Proposed text.** Observed density beside the basilica and the documentary evidence for decline concern different geographic areas.
+**Proposed text.** The excavators report dense tenth- to eleventh-century occupation beside the basilica. Crouzet-Pavan places the start of Torcello’s decline before 1000. Whether the settlement was at its peak or declining around 1000 remains open. Different geographic coverage is one explanation to test.
 
-**Testo proposto.** La densità osservata accanto alla basilica e il declino documentario riguardano scale territoriali diverse.
+**Testo proposto.** Gli scavatori segnalano un’occupazione densa fra X e XI secolo accanto alla basilica. Crouzet-Pavan colloca prima del 1000 l’inizio del declino di Torcello. Resta da stabilire se attorno al 1000 l’abitato fosse al culmine o in declino. La diversa copertura geografica è un’ipotesi da verificare.
 
 **Next / Prossima verifica.** Read Crouzet-Pavan's dated tenth–eleventh-century documents and compare occupation and abandonment phases outside the church and cistern district. / Leggere i documenti di X–XI secolo di Crouzet-Pavan e confrontare occupazione e abbandono al di fuori della chiesa e del quartiere della cisterna.
 
@@ -170,8 +170,8 @@ SAAME Venezia 2 describes monks living in marsh at San Servolo and the obligatio
 
 Corrò et al. fig. 22 and pp. 140–148 publish transects and DOG 1/2 references near the monastery. The environmental study distinguishes palaeochannel fill from neighbouring natural surfaces. Moine, Corrò and Primon's larger regional reading places alder and ash in freshwater settings. One calibrated age on an older river deposit cannot determine the outer edge of the woodland inside the atlas frame. [Field sections and methods](http://www.rmoa.unina.it/3166/1/474-1647-2-PB.pdf) · [Regional volume](https://iris.unive.it/retrieve/e4239ddc-99b2-7180-e053-3705fe0a3322/mira-libro-cianografica-compressed.pdf)
 
-**Proposed text.** The Dogaletto cores distinguish a former channel from its surroundings. The extent of vegetation west of Fusina still needs spatially distributed evidence.
+**Proposed text.** The Dogaletto cores identify a former channel. The extents of both the alder–ash woodland and the Brenta delta plain west of Fusina before c. 1000 still need dated cores across the area.
 
-**Testo proposto.** I carotaggi del Dogaletto distinguono paleoalveo e terreno circostante. I singoli punti non fissano l'estensione della vegetazione a ovest di Fusina.
+**Testo proposto.** I carotaggi di Dogaletto individuano un antico canale. Per delimitare sia il bosco di ontani e frassini sia la pianura deltizia del Brenta a ovest di Fusina prima del 1000 circa servono carote datate distribuite nell’area.
 
 **Next / Prossima verifica.** Combine the Chioggia–Malamocco CARG core locations, Marcello–Spada and Pirazzoli profiles on the scene grid, using dated facies and palaeobotanical identifications. / Combinare sulla griglia le posizioni CARG Chioggia–Malamocco e i profili Marcello–Spada e Pirazzoli, con facies datate e identificazioni paleobotaniche.

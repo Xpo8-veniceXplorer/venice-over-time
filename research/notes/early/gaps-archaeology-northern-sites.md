@@ -18,9 +18,9 @@ Ninfo et al.'s 2007 aerial evidence and the 2019 *Prima dello scavo* republicati
 
 ArcheoVeneto's Porta-Approdo record gives a 9 m square court and two 7.40 m square tower bases. The hdl record for the 2020 survey and the public visual locator in AltCA3D fig. 4 give routes to the survey rather than a pair of tower-corner coordinates. In the 2026 field account, the wall robber trenches and the south-west corner support an east-facing hall about 30 × 20 m. Its relationship to the portico and possible episcopal residence is still a phase interpretation. The 2023 Campo Rialto report records occupation in the late fifth to early sixth century and the road into the sixth. The reported dimensions and dates cannot be placed as survey geometry without the trench grids. [Porta-Approdo](https://archeoveneto.beniculturali.unipd.it/stampe/stampa_scheda_estesa.php?recid=144) · [2020 survey](https://hdl.handle.net/10278/5012301) · [AltCA3D](https://doi.org/10.5194/isprs-archives-XLVIII-M-2-2023-491-2023) · [2026 church field account](https://www.archeomedia.net/altino-ve-la-chiesa-piu-antica-del-territorio-veneziano-riemerge-dallo-scavo-di-ca-foscari/) · [Campo Rialto discussion](north.md#altinum)
 
-**Proposed text.** Dimensions of the harbour gate and hall are published. The church, forum and Campo Rialto trenches and the tower corners still need to be tied to the survey grid.
+**Proposed text.** Published dimensions cover the harbour gate and hall at Altinum. The church, forum and Campo Rialto trenches and the corners of both gate towers still require surveyed WGS84 ties and permission to publish the coordinates. The proposed residence and portico also need phase assignments.
 
-**Testo proposto.** Le misure della porta-approdo e dell'aula sono pubblicate. Restano da correlare alla rete di rilievo le trincee della chiesa, del foro e di Campo Rialto e gli spigoli delle torri.
+**Testo proposto.** Ad Altino sono pubblicate le dimensioni della porta portuale e dell’aula. Per i saggi della chiesa, del foro e di Campo Rialto e gli spigoli delle due torri servono riferimenti rilevati in WGS84 e il permesso di pubblicare le coordinate. Per la presunta residenza e il portico resta da stabilire la fase.
 
 **Next / Prossima verifica.** Obtain the plans and sections with survey benchmarks for all four interventions, including both gate towers and attribution of the portico and residence to contexts. / Acquisire piante e sezioni con capisaldi per tutti e quattro gli interventi, comprese entrambe le torri e l'attribuzione del portico e della residenza ai contesti.
 
@@ -28,9 +28,9 @@ ArcheoVeneto's Porta-Approdo record gives a 9 m square court and two 7.40 m squa
 
 The Porta-Approdo record's late phase puts a lime kiln in a disused warehouse and builds a wall from reused blocks. This dates adaptation in the gate quarter to the third–fourth centuries. The 2026 forum report distinguishes stripping in several phases. The church account dates foundations from material in robber trenches and proposes dismantling in the early seventh century, with the proposed link to the Torcello inscription carrying separate uncertainty. Agreement between the late antique reuse contexts and occupation of the episcopal quarter supports continuity in the city. Roof and stripping dates for the theatre, odeon and amphitheatre need their own contexts. [Porta-Approdo](https://archeoveneto.beniculturali.unipd.it/stampe/stampa_scheda_estesa.php?recid=144) · [2026 forum campaign](https://www.ilgiornaledellarte.com/Articolo/Ad-Altino-riemergono-il-foro-le-botteghe-e-un-tratto-della-via-Annia) · [Church field account](https://www.archeomedia.net/altino-ve-la-chiesa-piu-antica-del-territorio-veneziano-riemerge-dallo-scavo-di-ca-foscari/)
 
-**Proposed text.** Reuse at the harbour gate and stripping in the forum are locally attested. The foundation interval for the hall spans 421, leaving its state of construction in that year uncertain.
+**Proposed text.** At Altinum, reuse at the harbour gate and stripping in the forum are locally attested. Which monuments retained roofs in 421, whether the church was complete then, and which monuments were being stripped by c. 540 still require independently dated contexts, including in the forum.
 
-**Testo proposto.** Il riuso alla porta-approdo e le fasi di spoliazione del foro documentano interventi locali. L'intervallo di fondazione dell'aula attraversa il 421 e lascia incerto lo stato dei lavori in quell'anno.
+**Testo proposto.** Ad Altino sono attestati riusi presso la porta portuale e spoliazioni nel foro. Per stabilire quali monumenti conservassero il tetto nel 421, se la chiesa fosse già completa e quali edifici fossero in corso di spoliazione attorno al 540 servono contesti datati indipendentemente, anche nel foro.
 
 **Next / Prossima verifica.** Find individually dated collapse or robber cuts at the wall, odeon, theatre, amphitheatre and gate, use fills in the canal, and an independently phased church foundation or floor. / Reperire crolli o tagli di spoliazione datati per mura, odeon, teatro, anfiteatro e porta, colmate d'uso nel canale e una fondazione o un piano della chiesa con fase indipendente.
 
@@ -48,9 +48,9 @@ The Ministry's written GNA terms have separate headings for standard MOSI data a
 
 The aerial Roman canal plan and the surveyed gate are evidence of a navigable connection. Their mapped centreline and the geophysical depth of buried structures do not date the edge of tidal water. The geological sheet's *Unità di Torcello*, p. 78 fig. 42, gives a post-Roman unit above an older surface in a core near Burano–Torcello. Its thickness and facies describe that location. They leave the inland extent of the tidal reach at Altinum unresolved. The historic late antique texts refer to a regional coast. [Altinum field and geophysics volume](https://doi.org/10.30687/978-88-6969-284-0) · [CARG sheet 128 reading](../registers/northern-lagoon.md) · [Cassiodorus](https://fontesistrie.eu/537_CV3)
 
-**Proposed text.** The canals and gate document Roman navigable access. The core near Burano and Torcello records a local sequence. The tidal edge at Altinum still needs local evidence.
+**Proposed text.** Altinum’s canals and gate document Roman navigable access. How far the tidal lagoon reached at Altinum in 421 and c. 840 still needs local dated shoreline evidence tied to a common datum.
 
-**Testo proposto.** I canali e la porta documentano il collegamento navigabile romano. La carota presso Burano–Torcello documenta una successione locale e non vincola il margine tidale ad Altino.
+**Testo proposto.** I canali e la porta di Altino documentano un accesso navigabile in età romana. Per delimitare la laguna soggetta a marea presso Altino nel 421 e attorno all’840 servono testimonianze locali della linea di riva, datate e riferite a un datum comune.
 
 **Next / Prossima verifica.** Use dated core transects between the gate channel, the mainland levee and the former lagoon, with facies indicating tidal versus freshwater conditions and surface heights on a common datum. / Usare transetti di carote datate fra canale della porta, dosso di terraferma e antica laguna, con facies tidali o dolciacquicole e quote riferite a un datum comune.
 
@@ -80,9 +80,9 @@ Ruggini interprets the Polish excavations' repeated alluvial layers as a fifth�
 
 The diplomatic transcription marks supplied letters in the building formula and provincial title. “In hunc locum suum” supplies no toponym. The stone's 1895 findspot in a wall by the sanctuary is its reuse context. Gelichi's p. 13 n. 55 distinguishes Lazzarini and Pertusi's attribution from his own doubts. The excavation chronology of the separate baptistery provides a late seventh to early eighth-century comparison, while the new Altinum church and the Cessi suggestion of Cittanova provide distinct alternative provenances. The public record of Pertusi's argument was not recovered in full. [Diplomatic transcription](https://locusglobus.it/index.php/storia-economia-societa/le-origini-di-venezia/255-le-origini-di-venezia-l-epigrafe-lapidea-del-639-nella-chiesa-di-santa-maria-madre-di-dio-a-torcello) · [Gelichi, p. 13](https://iris.unive.it/bitstream/10278/25964/1/venezia%20reti%20medievali%20gelichi_10_2.pdf) · [Baptistery and first church](early-700-840.md#torcello-cathedral-454982-n-124193-e-50-m)
 
-**Proposed text.** The reused inscription records a dedication datable to 639. Its place formula leaves the proposed original settings unresolved.
+**Proposed text.** The inscription’s dating formula yields 639. Its authenticity and original setting remain disputed. Lazzarini and Pertusi associate it with Torcello, Cessi proposed reuse from Cittanova, and Gelichi questioned its authenticity and origin.
 
-**Testo proposto.** La lapide trasmette una dedica databile al 639 e fu trovata in un contesto di reimpiego. La formula sul luogo non permette di scegliere fra le provenienze proposte.
+**Testo proposto.** La formula cronologica dell’iscrizione dà il 639. Restano discusse l’autenticità e la collocazione originaria. Lazzarini e Pertusi la riferiscono a Torcello, Cessi ipotizzò il reimpiego da Cittanova e Gelichi ne mise in dubbio autenticità e origine.
 
 **Next / Prossima verifica.** Read Pertusi's 1962 argument and compare the recorded 1895 find context and stone fabric with Cittanova, Altinum and the excavated church phase at Torcello. / Leggere Pertusi 1962 e confrontare il contesto di rinvenimento del 1895 e il materiale della lapide con Cittanova, Altino e la fase ecclesiastica scavata a Torcello.
 
@@ -112,9 +112,9 @@ Calaon's *Torcello abitata*, pp. 61–62, describes two floors in the model for 
 
 The 2012 report preview fig. 1 locates the Motta on CTR 128062 and pp. 9–11 set out the documentary and environmental background. The 2007 field report identifies UTS 1000 in the north-western excavation sector. Its stone and altinelle footings and few surviving courses give masonry evidence. The ASVe catalogue locates the monastery's remaining parchments in Santa Maria degli Angeli b. 11 A. A charter about chapels does not assign a surviving wall to a particular abbey building. The Wayback copy of Moine's thesis returned an incomplete PDF on this retrieval. [Excavation preview](https://www.insegnadelgiglio.it/wp-content/uploads/2012/12/archeologia-medievale-XXXIX-anteprima.pdf) · [2007 field report](https://web.archive.org/web/20080929023253/http://www.arcmed-venezia.it/lorenzo.html) · [ASVe, fondo 3200](https://asve.arianna4.cloud/patrimonio/1ac14d6f-aacf-4d1c-b922-695c4b4cfb93) · [Moine thesis copy](https://web.archive.org/web/20170815071607/http://dspace.unive.it/bitstream/handle/10579/4631/Moine_955796_tesi.pdf?sequence=1)
 
-**Proposed text.** The location of the Motta and sector UTS 1000 are published. Attribution of surviving walls to the cloister or church requires phase plans.
+**Proposed text.** Published material locates the Motta and sector UTS 1000 at San Lorenzo di Ammiana. The earliest building plan, the positions and dates of individual walls at c. 1200 and c. 1346, and the extent of the nunnery at those dates still require surveyed phase plans.
 
-**Testo proposto.** La posizione della Motta e il settore UTS 1000 sono pubblicati. L'attribuzione delle murature al chiostro o alla chiesa richiede le piante di fase.
+**Testo proposto.** Le pubblicazioni localizzano la Motta e il settore UTS 1000 a San Lorenzo di Ammiana. Per la pianta del primo edificio, la posizione e datazione dei singoli muri attorno al 1200 e al 1346 e l’estensione del monastero femminile alle due date servono piante di fase rilevate.
 
 **Next / Prossima verifica.** Check Moine's figs. 4.13–4.14 and the complete 2012 report against the original UTS benchmark and context register. Obtain reuse terms for any traced footprint. / Verificare Moine, figg. 4.13–4.14, e il rapporto integrale del 2012 sui capisaldi UTS e sul registro delle US. Acquisire le condizioni per eventuali ricalchi.
 
@@ -142,9 +142,9 @@ The 2012 preview describes the Motta as a low, flooding-prone setting today and 
 
 The stage audit cites Cottica et al. 2026 pp. 201–203 for seven posts, a 1.5 m trench and two later wall runs 8.2 and 12.8 m long, some 12 m apart. The 2022 university field announcement gives a preliminary C-shaped reading, which should be separated from the later interpretation of a partial warehouse foundation. The DOI for the 2024 field report resolves to the D4GNA concessions map. The 2026 deposited PDF was identified but the repository supplied a challenge page. Wall lengths provide partial observed dimensions and leave the complete perimeter and bearing open. [2022 field announcement](https://www.unive.it/pag/14024/?tx_news_pi1%5Bnews%5D=13348&cHash=d9504dbb10ee46b1bd065fdb116710c2) · [2024 report DOI](https://doi.org/10.60976/veneto_2024_01) · [2026 monograph chapter record](https://iris.unive.it/handle/10278/5101855)
 
-**Proposed text.** Published dimensions describe exposed portions. The warehouse and courtyard plans require alignment of the excavation campaigns.
+**Proposed text.** At Sparesera the published dimensions describe exposed parts of the timber building. Its full plan, walls and roof, the later courtyard limits, and the shoreline and ground levels remain uncertain. The campaigns still need to be aligned to survey benchmarks.
 
-**Testo proposto.** Le dimensioni note provengono dalle parti esposte. La pianta complessiva del magazzino e quella del cortile richiedono l'allineamento delle campagne.
+**Testo proposto.** A Sparesera le dimensioni pubblicate descrivono le parti esposte dell’edificio ligneo. Rimangono incerti la pianta completa, le pareti e il tetto, i limiti del cortile successivo, la linea di riva e le quote del terreno. Le campagne vanno ancora raccordate a capisaldi di rilievo.
 
 **Next / Prossima verifica.** Obtain the 2021–24 phase overlays and benchmarked sections with surveyed corners and the extent of observation along the Rigà, together with reuse terms. / Acquisire sovrapposizioni di fase 2021–24 e sezioni quotate con spigoli rilevati e limiti di osservazione lungo il Rigà, con le condizioni di riuso.
 
@@ -162,9 +162,9 @@ The villa's oyster tank is a separate excavated installation attributed to the f
 
 The published dating discussion separates the AD 425–550 AMS evidence on the boat from archaeological phasing of the bank revetments. The boat was found in the adjacent 1993 trench, which prevents that measurement from directly dating the driving of the bank piles. The friars' history and Corner p. 602 concern the medieval chapel and give no plan of the ancient bank. The report and book listing remain leads for measured sections. [Housley et al. pp. 147–149, cited in the scene audit](north.md#evidence-limits-and-open-acquisitions) · [Corner](https://archive.org/details/notiziestoriched00corn/page/n683/mode/1up) · [Island history](https://www.sanfrancescodeldeserto.it/storia.html)
 
-**Proposed text.** AMS measurements date the wreck in the adjacent 1993 trench. The embankment phases have their own stratigraphic dates.
+**Proposed text.** At San Francesco del Deserto the AMS measurements date the boat in the adjoining 1993 trench. The chronology of the north-bank revetments remains provisional at grade C pending the excavators’ plan, dated contexts and surveyed levels.
 
-**Testo proposto.** Le misure AMS datano il relitto del saggio adiacente del 1993. Le fasi dell'argine mantengono una datazione stratigrafica propria.
+**Testo proposto.** A San Francesco del Deserto le misure AMS datano l’imbarcazione nel saggio adiacente del 1993. La cronologia delle difese della riva nord resta provvisoria, di grado C, in attesa della pianta di scavo, dei contesti datati e delle quote rilevate.
 
 **Next / Prossima verifica.** Find the Ammerman and McClennen plan and section showing the boat and successive revetments, with elevations, timber IDs and dated stratigraphic contacts. / Reperire pianta e sezione di Ammerman e McClennen con relitto e argini successivi, quote, identificativi dei legni e contatti stratigrafici datati.
 

@@ -80,9 +80,9 @@ John the Deacon, Monticolo p. 131, states that the chain went from the wall to t
 
 Ca' Vendramin has a floor-level hearth, drains and post cuts that Fecchio reads as possible raised internal surfaces. Torcello's Area 1000 two-level reconstruction uses large supports and structure in negative. Hedeby House 1 has preserved wattle of walls and gable from which its approximately 2 m wall and 40° pitch can be inferred. The comparison demonstrates the kind of physical evidence needed locally. [Fecchio](https://hdl.handle.net/11577/3499594) · [Torcello guide](https://www.museoditorcello.cittametropolitana.ve.it/sites/default/files/pagina_base/LIBRO_Torcello_abitata_ITA-ING_LR%20CALAON.pdf) · [Hedeby House 1](https://haithabu.de/de/haus-1-herberge_copy)
 
-**Proposed text.** Lagoon excavations document surfaces and supports. The surviving gable from Hedeby offers an external comparison. Lagoon heights and roof pitches remain undetermined.
+**Proposed text.** Lagoon excavations document surfaces and supports. The surviving gable at Hedeby offers an external comparison. Lagoon wall heights, roof pitches and the relative shares of thatched and shingled roofs before c. 1000 remain undetermined.
 
-**Testo proposto.** I contesti lagunari attestano piani e sostegni. Il timpano conservato a Hedeby è un confronto esterno, non una misura per la laguna.
+**Testo proposto.** Gli scavi lagunari documentano superfici e sostegni. Il timpano conservato a Hedeby offre un confronto esterno. Restano indeterminate in laguna l’altezza delle pareti, la pendenza dei tetti e la quota relativa di coperture in paglia e in scandole prima del 1000 circa.
 
 **Next / Prossima verifica.** Find a local sealed collapse or burn layer with identified thatch, shingle or roof carpentry and the preserved section of a wall or gable. / Trovare un crollo o incendio sigillato con paglia, scandole o carpenteria di copertura identificata e una sezione conservata di muro o timpano.
 
@@ -94,7 +94,7 @@ Agazzi pp. 4–7 quotes the 1051 division (CDV 114) with `solarii`, `mansiones`,
 
 **Testo proposto.** La divisione del 1051 distingue solarii, mansiones e spazi non edificati. Il senso dei termini nei sei atti richiesti resta da collazionare.
 
-**Next / Prossima verifica.** Read CDV 15, 83, 109, 171, 172 and 269 against the catalogue entries, quoting the clause and recording whether room, storey or property is being enumerated. / Leggere CDV 15, 83, 109, 171, 172 e 269 sul catalogo e citare il passo, distinguendo vano, piano o immobile enumerato.
+**Next / Prossima verifica.** Read CDV 15, 83, 109, 171, 172 and 269 alongside Dorigo’s catalogue. Quote the clauses needed to test the meanings of solarium and paliadicia and identify what each deed counts. / Leggere CDV 15, 83, 109, 171, 172 e 269 insieme al catalogo di Dorigo. Citare le clausole utili a verificare i significati di solarium e paliadicia e chiarire che cosa conti ciascun atto.
 
 ### `pre1000-houses-and-building-house-plans` · Open
 
@@ -130,9 +130,9 @@ The atlas' affine reading of the small Ammerman reproduction estimates 78 ha of 
 
 VASLE §4.4.53 gives at least 42 ha for Hamwic and about 4.5% excavated, with streets, plots, houses and workshops in the eighth–ninth centuries. That is roughly 1.9 ha sampled with uneven coverage. Ambrosiani describes settlement in Birka's Black Earth and the separate burial sample, and the small archaeological window limits house totals. Recent Kaupang metalwork research identifies activity in the excavated plots and its distinct use phases. These three sources demonstrate why equating total plots, excavated structures and contemporaneous households would give different denominators. The Morton, Andrews, Cowie–Blackmore and Skre site totals remain to be checked in the reports. [Hamwic VASLE](https://intarch.ac.uk/journal/issue25/2/4.4.53.html) · [Ambrosiani](https://pub.raa.se/dokumentation/85651c11-d49f-4c7f-ac8a-e57257c8e956/original/1) · [Kaupang plot study](https://doi.org/10.1017/eaa.2023.42)
 
-**Proposed text.** Published site areas and excavated windows are available for some emporia. Counts of contemporary houses by phase still need checking.
+**Proposed text.** For Hamwic, Lundenwic, Kaupang and Birka, the house counts by phase and the ratio between excavated and total settled area still need checking. The total settled areas at Kaupang and Birka remain unresolved.
 
-**Testo proposto.** I dati di superficie e le finestre di scavo sono noti per alcuni empori. Restano da verificare i conteggi di case coeve per fase.
+**Testo proposto.** Per Hamwic, Lundenwic, Kaupang e Birka restano da verificare il numero di case per fase e il rapporto tra superficie scavata e superficie abitata complessiva. Per Kaupang e Birka l’estensione totale dell’abitato resta incerta.
 
 **Next / Prossima verifica.** Extract excavated area and phase-specific dwellings, excluding workshops and replacement structures, from the four site report sets. / Estrarre superficie scavata e abitazioni per fase, escludendo officine e rifacimenti, dalle quattro serie di rapporti.
 

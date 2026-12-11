@@ -138,9 +138,9 @@ Fecchio 2023 p. 94 fig. 1 reproduces Gobbo's p. 44 survey with a Soprintendenza 
 
 Fecchio's fig. 1 and pp. 94–95 return the requested p. 44 image and the substance of Gobbo pp. 43–49. The hearth and drainage belong to the early timber occupation. Fecchio reports rebuilding in brick around the eleventh century after a fire placed in the ninth–tenth centuries. The pottery includes older amphorae and a second-half seventh–eighth-century component. Original pages 47–49 and the fire's unit assignments were not retrieved. [Fecchio](https://hdl.handle.net/11577/3499594)
 
-**Proposed text.** The reprint supplies the survey from p. 44. The summary distinguishes the timber house, fire and rebuilding in brick.
+**Proposed text.** At Ca’ Vendramin the reprinted survey and Fecchio’s account distinguish the timber house, fire and rebuilding in brick. Gobbo’s full observed plan, the limits and date of the burnt deposit, and the date of the well still need checking.
 
-**Testo proposto.** La ristampa restituisce il rilievo di p. 44 e la sintesi distingue casa lignea, incendio e rifacimento in laterizio.
+**Testo proposto.** A Ca’ Vendramin il rilievo riprodotto e la sintesi di Fecchio distinguono la casa lignea, l’incendio e la ricostruzione in laterizio. Restano da verificare la pianta completa di quanto osservato da Gobbo, l’estensione e la data del deposito incendiato e la data del pozzo.
 
 **Next / Prossima verifica.** Read Gobbo pp. 47–49 for the destruction deposit, dating and limits of the burned surface, and compare those units with the figure. / Leggere Gobbo pp. 47–49 per deposito di distruzione, datazione e limiti della superficie bruciata e confrontare le US con la figura.
 
@@ -158,11 +158,11 @@ Fozzati and Bortoletto, fig. 2 and pp. 130–143, link named archaeological site
 
 Fecchio's fig. 1 shows one partly excavated timber house at Ca' Vendramin with an exterior court and drainage. The Priuli Manfrin dates for brushwood and reed surfaces and a stake enclosure show different uses in Cannaregio. Calaon's architectural synthesis concerns timber construction and estimates urban density. Gelichi's archipelago interpretation treats the isolated excavated windows as patches. The sample of house footprint plus open spaces cannot yield a proportion for the whole district. [Fecchio](https://hdl.handle.net/11577/3499594) · [Priuli Manfrin paper](https://doi.org/10.5281/zenodo.10643179) · [Calaon](https://iris.unive.it/bitstream/10278/5112087/1/2022%20Per-aquam-ad-astra_Calaon%202022.pdf) · [Gelichi](https://doi.org/10.1484/J.JUA.5.121531)
 
-**Proposed text.** Excavation exposes a house and courtyard and other open-air uses. An entire contemporary block is needed to measure the share built over.
+**Proposed text.** A house and courtyard at Ca’ Vendramin and open-air uses at Priuli Manfrin document individual plots. The proportions of built and open ground in the Rialto archipelago at c. 840 and c. 1000 require continuous ninth- to eleventh-century occupation plans.
 
-**Testo proposto.** I contesti scavati mostrano una casa con corte e altri usi all'aperto. Manca un isolato coevo da cui misurare la quota edificata.
+**Testo proposto.** Una casa con corte a Ca’ Vendramin e gli usi all’aperto a Priuli Manfrin documentano singoli lotti. Per misurare le quote di terreno edificato e scoperto nell’arcipelago realtino attorno all’840 e al 1000 servono piante continue dell’occupazione fra IX e XI secolo.
 
-**Next / Prossima verifica.** Obtain the Malibran domestic phase or another continuous tenth–eleventh-century set of house plots, with excavated area and plot edges. / Acquisire la fase abitativa del Malibran o altri lotti contigui di X–XI secolo, con superficie scavata e limiti dei lotti.
+**Next / Prossima verifica.** Obtain the Malibran domestic phase or another continuous ninth- to eleventh-century group of plots. Measure both built and open areas within the observed boundaries for the relevant phases. / Acquisire la fase abitativa del Malibran o altri lotti contigui fra IX e XI secolo. Misurare sia la superficie edificata sia quella scoperta entro i limiti osservati per le fasi pertinenti.
 
 ## Churches, the palace and the chronicles
 
@@ -250,9 +250,9 @@ The DOI resolves to the publisher, where a complete text was not returned. Loren
 
 Ongania's *Documenti*, p. 5 nos. 17–18 and pp. 5–6 no. 20, print successive claims about the first church. Dandolo puts it in an angle of the palace. Marciana It. VII 1800, an anonymous chronicle ending in 1606, places it beside San Teodoro. The will gives `infra territorio sancti Zacharie` and arranges materials. Dandolo's Pastorello text at p. 73 describes San Teodoro inside the walls of San Marco in the chronicler's own day. It establishes a later relative placement and leaves the ninth-century footprint open. [Ongania, printed documents](https://archive.org/details/gri_33125014620641/page/n44/mode/1up) · [Will of Giustiniano](https://saame.it/fonte/documenti-veneziani-venezia-4/)
 
-**Proposed text.** The will names the territory of San Zaccaria. Later chronicles describe the relation to the palace and San Teodoro. The ninth-century plan remains undetermined.
+**Proposed text.** Giustiniano’s will places the first San Marco in the territory of San Zaccaria. Later chronicles describe its relation to the palace or San Teodoro. The precise site of the ninth-century church is still unknown.
 
-**Testo proposto.** Il testamento indica il territorio di San Zaccaria. Le cronache tarde descrivono la relazione con il palazzo e San Teodoro senza fissare la pianta del IX secolo.
+**Testo proposto.** Il testamento di Giustiniano colloca il primo San Marco nel territorio di San Zaccaria. Cronache successive ne descrivono la posizione rispetto al palazzo o a San Teodoro. Il sito preciso della chiesa del IX secolo resta ignoto.
 
 **Next / Prossima verifica.** Tie a dated foundation contact or deed boundary for the ninth-century church to the palace and the excavated sequence under the basilica. / Collegare un contatto di fondazione datato o un confine documentario del IX secolo al palazzo e alla sequenza scavata sotto la basilica.
 
@@ -270,9 +270,9 @@ Ongania's *Documenti*, p. 6 no. 22, transcribes Marciana It. VII 1800, p. 12, �
 
 The new Piazzetta campaign found wall runs 60–110 cm thick with a red floor abutting and paving above. The separate square tower base is after 1000 according to the reported excavators' chronology. John the Deacon's narrative of the ducal seat and Dandolo's later account support a palace in the basin, while neither provides a composition of the excavated fabric. The tower's material and date cannot be assigned to the much earlier Agnello scenario. [Piazzetta field account](https://www.archeomedia.net/venezia-archeologia-in-piazza-san-marco/) · [Excavation comparison](pre1000/followups-and-recent.md) · [Palace traditions](ducal.md)
 
-**Proposed text.** The Piazzetta walls and tower base are distinct contexts. The tower base dates after 1000. The date of the earliest palace remains open.
+**Proposed text.** The excavators provisionally date the separate Piazzetta tower base after 1000. It remains unclear whether Agnello adapted an existing late antique or Byzantine fort or built a new one, how many towers the early residence had, and what stone was used and where it came from.
 
-**Testo proposto.** I muri della Piazzetta e la base della torre sono contesti distinti. La base posteriore al Mille non data l'origine del palazzo.
+**Testo proposto.** Gli scavatori datano provvisoriamente a dopo il 1000 la base di torre distinta dai muri della Piazzetta. Restano aperti il riuso da parte di Agnello di un forte tardoantico o bizantino oppure la costruzione ex novo, il numero delle torri della prima sede ducale e il tipo e la provenienza della pietra.
 
 **Next / Prossima verifica.** Obtain material, bonding, mortar dates and associations for the wall runs under the red floor and compare them with known later palace fabric. / Acquisire materiali, legature, datazioni delle malte e relazioni dei muri rispetto al pavimento rosso e confrontarli con le fasi note del palazzo.
 
@@ -290,8 +290,8 @@ The 2023–25 coverage identifies three contexts with different dating: the nort
 
 The San Geminiano stone-lined multiple grave includes two bodies in place and earlier remains moved aside, according to the follow-up coverage. A published cemetery range of eighth–twelfth centuries refers to the separately reported cemetery with about fifty burials. In the Piazzetta, paving gives a relative upper bound for wall fabric and the square tower base has a distinct stratigraphic argument. The public notices leave sample associations and plans outstanding. [Campaign context table](pre1000/followups-and-recent.md) · [Burials announcement](https://www.veneziatoday.it/attualita/tombe-san-marco-medioevo-soprintendenza.html)
 
-**Proposed text.** The announced dates concern the cemetery in front of the basilica. The date of the San Geminiano multiple burial still needs its own sample evidence.
+**Proposed text.** The provisional eighth- to twelfth-century range concerns the cemetery in front of the basilica. Its individual samples, the date of the San Geminiano grave, and the plans and dates of the Piazzetta walls and adjoining dock still require publication.
 
-**Testo proposto.** Le date annunciate per il cimitero davanti alla basilica non risolvono la cronologia della sepoltura multipla di San Geminiano.
+**Testo proposto.** L’intervallo provvisorio fra VIII e XII secolo riguarda il cimitero davanti alla basilica. Restano da pubblicare i dati dei singoli campioni, la data della tomba di San Geminiano e le piante e le date dei muri della Piazzetta e dell’approdo adiacente.
 
 **Next / Prossima verifica.** Match each individual buried at San Geminiano to radiocarbon sample and calibrated interval and compare dated contacts with the Piazzetta wall and paving plans. / Associare ciascun individuo di San Geminiano a campione e intervallo calibrato e confrontare i contatti datati con le piante di muri e pavimenti della Piazzetta.
