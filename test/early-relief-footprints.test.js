@@ -115,11 +115,18 @@ function drawnShadow(polygon, top, base, level, groundAt) {
   return { points, share: area(kept) / area(whole) }
 }
 
-/** The cell holding a point, in Mercator units. */
-function cellAt(cells, [x, y]) {
-  return cells.find(({ box: [left, top, right, bottom], edges }) => x >= left && x <= right && y >= top && y <= bottom &&
-    edges.filter(([ax, ay, bx, by]) => (ay > y) !== (by > y) && x < ax + (y - ay) * (bx - ax) / (by - ay)).length % 2)
+/** The cell holding each point of a row at Mercator `y`, by x, with each cell's crossings of the row worked out once. */
+function cellsAlong(cells, y) {
+  const spans = cells.filter(({ box }) => y >= box[1] && y <= box[3]).map(cell => ({
+    cell,
+    crossings: cell.edges.filter(([, ay, , by]) => (ay > y) !== (by > y)).map(([ax, ay, bx, by]) => ax + (y - ay) * (bx - ax) / (by - ay)),
+  }))
+  return (/** @type {number} */ x) => spans.find(({ cell: { box }, crossings }) => x >= box[0] && x <= box[2] &&
+    crossings.filter(crossing => x < crossing).length % 2)?.cell
 }
+
+/** The cell holding a point, in Mercator units. */
+const cellAt = (cells, [x, y]) => cellsAlong(cells, y)(x)
 
 /** The lowest and highest of many numbers. */
 const extent = (/** @type {number[]} */ values) => values.reduce(([low, high], value) =>
@@ -217,11 +224,12 @@ test('the terraces raise the water only as quays and steepen no other bank beyon
           // Every other pixel of a cell at the water, within a bank's reach of a terrace, stays at the water.
           const reach = 60 * pixel
           for (let row = 0; row < size; row += 2) {
+            const cellOnRow = cellsAlong(cells, at(0, row)[1])
             for (let column = 0; column < size; column += 2) {
               const [px, py] = at(column, row)
               if (quay.has(row * size + column) ||
                 !boxes.some(box => px >= box[0] - reach && px <= box[2] + reach && py >= box[1] - reach && py <= box[3] + reach)) continue
-              const cell = cellAt(cells, [px, py])
+              const cell = cellOnRow(px)
               if (cell?.height !== 0) continue
               assert.equal(tile[row * size + column], 0, `${eraId} ${water} ${options.reading} ${cell.id} at ${column}, ${row} of ${key}`)
               checked++
