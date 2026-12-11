@@ -37,12 +37,39 @@ test('the salt works stand on the c. 540 tidal flat at every water level', () =>
 })
 
 test('the fish pond lies on the tidal flat and its fenced mouth opens on the channel', () => {
-  const [[pond], [fence]] = polygonsOf(feature(fishPond).geometry)
+  const [[pond], [fence], [mouth]] = polygonsOf(feature(fishPond).geometry)
   for (const water of waterLevels) {
-    const classes = pond.map(point => terrainClass(point, water))
-    // The two corners at the end of the mouth touch the channel; the rest of the bank stands on the flat.
-    assert.equal(classes.filter(kind => kind === 'channel').length, 2, water)
-    assert.ok(classes.every(kind => ['channel', 'mudflat'].includes(kind)), water)
-    for (const point of fence) assert.equal(terrainClass(point, water), 'mudflat', `${water} ${point}`)
+    for (const point of [...pond, ...fence]) assert.equal(terrainClass(point, water), 'mudflat', `${water} ${point}`)
+    // The outer corners of the mouth touch the channel.
+    assert.equal(mouth.slice(0, -1).filter(point => terrainClass(point, water) === 'channel').length, 2, water)
+    assert.ok(mouth.every(point => ['channel', 'mudflat'].includes(terrainClass(point, water))), water)
+  }
+})
+
+// Metres east and north of the Sparesera markers.
+const local = ([lng, lat]) => [(lng - 12.4831) * 111195 * Math.cos(45.4935 * Math.PI / 180), (lat - 45.4935) * 111195]
+const cross = (o, a, b) => (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0])
+const crosses = ([a, b], [c, d]) => cross(c, d, a) * cross(c, d, b) < 0 && cross(a, b, c) * cross(a, b, d) < 0
+const toSegment = (p, [a, b]) => {
+  const [dx, dy] = [b[0] - a[0], b[1] - a[1]]
+  const t = Math.max(0, Math.min(1, ((p[0] - a[0]) * dx + (p[1] - a[1]) * dy) / (dx * dx + dy * dy)))
+  return Math.hypot(p[0] - a[0] - t * dx, p[1] - a[1] - t * dy)
+}
+
+test('the parts of each water work stay apart, so each MultiPolygon is valid', () => {
+  for (const id of [saltWorks, fishPond]) {
+    const parts = polygonsOf(feature(id).geometry).map(rings => rings.map(ring => ring.map(local)))
+    const segments = rings => rings.flatMap(ring => ring.slice(1).map((point, i) => [ring[i], point]))
+    for (const [i, a] of parts.entries()) {
+      for (const b of parts.slice(i + 1)) {
+        for (const [one, other] of [[a, b], [b, a]]) {
+          for (const point of one.flat()) {
+            assert.ok(!(insideRing(point, other[0]) && !other.slice(1).some(hole => insideRing(point, hole))), `${id}: a part lies inside another`)
+            assert.ok(Math.min(...segments(other).map(segment => toSegment(point, segment))) > 0.2, `${id}: parts touch`)
+          }
+        }
+        assert.ok(!segments(a).some(s => segments(b).some(t => crosses(s, t))), `${id}: parts cross`)
+      }
+    }
   }
 })
