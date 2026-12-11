@@ -1,0 +1,59 @@
+{
+  "area": "northern-lagoon",
+  "edition": "c540",
+  "key": "northern-lagoon/c540",
+  "stage": "independent",
+  "status": "passed",
+  "reviewer": "Independent water-works re-check · Northern lagoon c. 540 (GPT-6.2 Sol)",
+  "date": "2026-12-11",
+  "record": "/reviews/district-audits/northern-lagoon-c540-independent-water-works-recheck-2026-12-11.json",
+  "note": {
+    "en": "The Sparesera salt works’ date is consistently graded D because the banks are undated and the possible salt warehouse was dismantled around the middle of the fifth century. Both languages make clear that Cassiodorus names no salt-working site, and both wording corrections are resolved.",
+    "it": "La datazione delle saline di Sparesera è classificata coerentemente con il grado D perché gli argini non sono datati e il possibile magazzino del sale fu smantellato verso la metà del V secolo. Entrambe le versioni linguistiche chiariscono che Cassiodoro non nomina alcun sito di produzione del sale, ed entrambe le correzioni di formulazione sono state recepite."
+  },
+  "method": {
+    "en": "Re-check by GPT-6.2 Sol (gpt-6.2-sol, high reasoning effort), which built neither record, of commit ad622ffb6 against the revision cited in the original independent review. It checked the site and source notes in both languages against the editor addendum and the research note, and measured the distance from the documented Sparesera anchor to the nearest polygon edge. All 28 tests across the four water-works, polygon-audit, reader-evidence and site-record test files passed, including the polygon audit’s comparison of the current grades with the editor addendum.",
+    "it": "Riverifica di GPT-6.2 Sol (gpt-6.2-sol, ragionamento alto), che non ha prodotto nessuna delle due schede, sul commit ad622ffb6 rispetto alla revisione citata nella verifica indipendente originaria. Ha riscontrato le note del sito e della fonte in entrambe le lingue con l’integrazione editoriale e la nota di ricerca e ha misurato la distanza dal punto di riferimento documentato di Sparesera al bordo più vicino del poligono. Tutti i 28 test dei quattro file sulle opere idrauliche, sulla verifica dei poligoni, sulle evidenze del lettore e sulle schede dei siti sono passati, compreso il confronto tra i gradi attuali e quelli dell’integrazione editoriale nella verifica dei poligoni."
+  },
+  "scope": "Re-check of the failed date grade of lio-piccolo-salt-works, the text the independent review asked for and its two nits, and that the fix changed nothing else.",
+  "reviewedHead": "ad622ffb6694779817f2771dcdd7ebc0e324dc7a",
+  "previousReview": {
+    "record": "/reviews/district-audits/northern-lagoon-c540-independent-water-works-2026-12-11.json",
+    "status": "corrections-required"
+  },
+  "verdict": "APPROVE",
+  "findings": [],
+  "nits": [],
+  "checks": [
+    {
+      "id": "date",
+      "result": "passed",
+      "detail": "The data packet, editor addendum and research note agree on D, the addendum records correctedFrom C, and both languages attribute the later stripping to the villa."
+    },
+    {
+      "id": "cassiodorus-text",
+      "result": "passed",
+      "detail": "The site and source notes state in both languages that Cassiodorus names no place."
+    },
+    {
+      "id": "nits",
+      "result": "passed",
+      "detail": "The Italian uses “vasche di concentrazione”, and the stated distance of about 130 m matches the nearest-edge measurement of about 131.5 m."
+    },
+    {
+      "id": "unchanged-otherwise",
+      "result": "passed",
+      "detail": "The diff is limited to the requested corrections and their review records, with identical geometry, fish-pond data, sources and other grades."
+    }
+  ],
+  "registryEntry": {
+    "status": "passed",
+    "reviewer": "Independent water-works re-check · Northern lagoon c. 540 (GPT-6.2 Sol)",
+    "date": "2026-12-11",
+    "note": {
+      "en": "The Sparesera salt works’ date is consistently graded D because the banks are undated and the possible salt warehouse was dismantled around the middle of the fifth century. Both languages make clear that Cassiodorus names no salt-working site, and both wording corrections are resolved.",
+      "it": "La datazione delle saline di Sparesera è classificata coerentemente con il grado D perché gli argini non sono datati e il possibile magazzino del sale fu smantellato verso la metà del V secolo. Entrambe le versioni linguistiche chiariscono che Cassiodoro non nomina alcun sito di produzione del sale, ed entrambe le correzioni di formulazione sono state recepite."
+    },
+    "record": "/reviews/district-audits/northern-lagoon-c540-independent-water-works-recheck-2026-12-11.json"
+  }
+}
