@@ -4,14 +4,14 @@
     "areaEditions": ["santa-croce/1500"],
     "status": "source",
     "text": {
-      "en": "De’ Barbari labels Santa Chiara near the western mouth of the Grand Canal, but buildings, perspective and the wind figure obscure the island, so a closed outline of Santa Chiara in 1500 remains open. The western mole lies at or beyond the obscured edge of the view.",
-      "it": "De’ Barbari indica Santa Chiara presso la bocca occidentale del Canal Grande, ma edifici, prospettiva e la figura del vento nascondono l’isola, per cui resta aperto un contorno chiuso di Santa Chiara nel 1500. Il molo occidentale cade sul margine nascosto della veduta o oltre."
+      "en": "A catalogue record identifies a copy of a 1551 plan of the opposite bank. The woodcut identifies Santa Chiara, and a readable near-period shore outline is still missing.",
+      "it": "Una scheda individua la copia di una pianta del 1551 della riva opposta. La xilografia individua Santa Chiara e manca ancora un contorno leggibile della costa di data vicina."
     },
     "settle": {
       "en": "A dated plan or view of the western shore from around 1500.",
       "it": "Una pianta o una veduta datata della riva occidentale risalente al 1500 circa."
     },
-    "notes": ["research/notes/districts/santa-croce.md"]
+    "notes": ["research/notes/districts/santa-croce.md", "research/notes/registers/gaps-west-santa-croce-churches-and-registration.md"]
   },
   {
     "id": "city-west-santa-croce-san-stae-earlier-church",
@@ -19,14 +19,14 @@
     "places": ["san-stae"],
     "status": "source",
     "text": {
-      "en": "The ground position of San Stae’s earlier church is open. The 1500 model follows Veneziamuseo’s reading of the woodcut, a church parallel to the canal with its apse on the Rio de San Stae, and Carlevarijs’s 1703 plate gives no evidence of its footprint, nave or tower.",
-      "it": "Resta aperta la posizione a terra della chiesa di San Stae precedente. Il modello del 1500 segue la lettura della xilografia data da Veneziamuseo, una chiesa parallela al canale con l’abside sul rio de San Stae, e la tavola di Carlevarijs del 1703 non dice nulla della sua impronta, della navata o del campanile."
+      "en": "The named woodcut precinct precedes Grassi’s documented 1678 rebuilding. The earlier canal-parallel church and its apse still lack a dated ground plan.",
+      "it": "Il complesso nominato nella xilografia precede la ricostruzione del 1678 di Grassi. Mancano ancora una pianta datata della chiesa parallela al canale e il riscontro dell’abside."
     },
     "settle": {
       "en": "A dated plan of the earlier church.",
       "it": "Una pianta datata della chiesa precedente."
     },
-    "notes": ["research/notes/districts/santa-croce.md", "research/notes/city/landmark-source-comparisons.md"]
+    "notes": ["research/notes/districts/santa-croce.md", "research/notes/city/landmark-source-comparisons.md", "research/notes/registers/gaps-west-santa-croce-churches-and-registration.md"]
   },
   {
     "id": "city-west-santa-croce-san-stae-c1729-facade",
@@ -34,14 +34,14 @@
     "places": ["san-stae"],
     "status": "source",
     "text": {
-      "en": "San Stae’s quay width, the depth and exact form of Rossi’s façade, the full church volume, the forecourt boundary and the quay junction need measured drawings. The sizes, colour and carving of the portal and the chronology of changes to its door are also unresolved.",
-      "it": "Per la larghezza della riva di San Stae, la profondità e la forma esatta della facciata di Rossi, il volume completo della chiesa, il limite del sagrato e il raccordo con la riva servono rilievi. Restano incerti anche dimensioni, colore e intaglio del portale e la cronologia delle modifiche alla porta."
+      "en": "The executed front and steps are visible in period views. The competition engravings and Ughi’s map do not give measured dimensions for the built façade and quay.",
+      "it": "La facciata e i gradini costruiti si vedono nelle vedute d’epoca. Le incisioni di concorso e la pianta di Ughi non danno misure della facciata eseguita e della riva."
     },
     "settle": {
       "en": "Measured drawings of the church and its quay.",
       "it": "Rilievi della chiesa e della sua riva."
     },
-    "notes": ["research/notes/districts/santa-croce.md", "research/notes/city/landmark-source-comparisons.md"]
+    "notes": ["research/notes/districts/santa-croce.md", "research/notes/city/landmark-source-comparisons.md", "research/notes/registers/gaps-west-santa-croce-churches-and-registration.md"]
   },
   {
     "id": "city-west-santa-croce-san-stae-bell-tower",
@@ -49,14 +49,14 @@
     "places": ["san-stae"],
     "status": "contested",
     "text": {
-      "en": "San Stae’s modelled bell-tower shaft is 4.7 m square against about 6–7 m in both outlines, and its lead spire disagrees with Veneziamuseo’s nearly flat tiled roof with a dormer. CTRN unit 2839967 is 30.25 m from foot to eaves against the modelled 28.9 m, and the position has no aerial check.",
-      "it": "Il fusto del campanile di San Stae nel modello misura 4,7 m di lato contro circa 6–7 m in entrambe le sagome, e la sua cuspide di piombo contrasta con il tetto di coppi quasi piano con abbaino descritto da Veneziamuseo. L’unità CTRN 2839967 misura 30,25 m dal piede alla gronda contro i 28,9 m del modello, e la posizione non ha un controllo sulle foto aeree."
+      "en": "The August 1996, July 1998 and May 2012 imagery supports the rear tower locality. Relief displacement and the simplified CTRN unit leave the exact shaft and roof disputed.",
+      "it": "Le riprese di agosto 1996, luglio 1998 e maggio 2012 riscontrano il sito posteriore del campanile. Spostamento prospettico e sagoma CTRN semplificata lasciano incerte le misure del fusto e la copertura."
     },
     "settle": {
       "en": "The close-scale CTRN outline, the 1994 and 2012 orthophotos and a dated view of the tower’s roof.",
       "it": "La sagoma CTRN a grande scala, le ortofoto del 1994 e del 2012 e una veduta datata del tetto del campanile."
     },
-    "notes": ["research/notes/city/landmark-source-comparisons.md"]
+    "notes": ["research/notes/city/landmark-source-comparisons.md", "research/notes/registers/gaps-west-santa-croce-churches-and-registration.md"]
   },
   {
     "id": "city-west-santa-croce-1846-sheet-join-railway",
@@ -119,14 +119,14 @@
     "areaEditions": ["santa-croce/1500", "santa-croce/c1729", "santa-croce/1846", "santa-croce/c1863", "santa-croce/c1886", "santa-croce/1913", "santa-croce/1997", "santa-croce/today"],
     "status": "source",
     "text": {
-      "en": "The Santa Croce contours at the bend of the Grand Canal and along the western port need joint review before integration, and their alignment with the Cannaregio and Dorsoduro boundaries remains open.",
-      "it": "I contorni di Santa Croce alla curva del Canal Grande e lungo il porto occidentale richiedono una revisione congiunta prima dell’integrazione, e resta aperto il loro allineamento con i confini di Cannaregio e di Dorsoduro."
+      "en": "The period comparisons identify repeatable crossings and bank junctions. The complete common-edge check against both neighbours’ registrations is still open.",
+      "it": "I confronti datati individuano attraversamenti e raccordi di riva verificabili. Resta aperto il controllo completo dei margini comuni rispetto alle georeferenziazioni dei due sestieri adiacenti."
     },
     "settle": {
       "en": "A joint check of the shared edges against each edition’s registered plan.",
       "it": "Una verifica congiunta dei margini comuni sulla pianta georeferenziata di ciascuna edizione."
     },
-    "notes": ["research/notes/districts/santa-croce.md"]
+    "notes": ["research/notes/districts/santa-croce.md", "research/notes/registers/gaps-west-santa-croce-churches-and-registration.md"]
   },
   {
     "id": "city-west-santa-croce-san-zan-degola-1500",
@@ -134,56 +134,56 @@
     "places": ["san-giovanni-decollato"],
     "status": "source",
     "text": {
-      "en": "The woodcut names San Zan Degolà and shows its tall campanile, but the tower’s base and dimensions are unresolved. A four-vertex comparison with the 1808 building leaves the depicted wall, openings and roof unassigned to the medieval core, so the core stays flat.",
-      "it": "La xilografia indica San Zan Degolà e ne mostra l’alto campanile, ma base e dimensioni della torre restano incerte. Il confronto su quattro vertici con l’edificio del 1808 non permette di attribuire al nucleo medievale il muro, le aperture e il tetto raffigurati, per cui il nucleo resta piatto."
+      "en": "The woodcut identifies the church and earlier tower. Levi reports the tower was rebuilt. A measured medieval wall and shaft record remains missing.",
+      "it": "La xilografia individua la chiesa e il campanile precedente. Levi riferisce il rifacimento della torre. Manca ancora un rilievo delle murature medievali e del fusto."
     },
     "settle": {
       "en": "A dated plan or measured record of the medieval church and its tower.",
       "it": "Una pianta datata o un rilievo della chiesa medievale e del suo campanile."
     },
-    "notes": ["research/notes/districts/santa-croce.md", "research/notes/districts/ordinary-audit-findings.md"]
+    "notes": ["research/notes/districts/santa-croce.md", "research/notes/districts/ordinary-audit-findings.md", "research/notes/registers/gaps-west-santa-croce-churches-and-registration.md"]
   },
   {
     "id": "city-west-santa-croce-san-giacomo-dall-orio-1500",
     "areaEditions": ["santa-croce/1500"],
     "status": "source",
     "text": {
-      "en": "The 1500 candidate for San Giacomo dall’Orio shows only the three projecting ends of the fifteenth-century apses, taken from the present mapped outline. Their exact 1500 wall positions, dimensions and roof heights are unresolved.",
-      "it": "La proposta del 1500 per San Giacomo dall’Orio mostra solo le tre estremità sporgenti delle absidi quattrocentesche, ricavate dalla sagoma mappata attuale. Posizione esatta dei muri, dimensioni e altezze delle coperture nel 1500 restano incerte."
+      "en": "The parish chronology and 1808 parcel support three fifteenth-century apses facing the campo. Their 1500 dimensions and the effects of subsequent works remain unresolved.",
+      "it": "Cronologia parrocchiale e particella del 1808 sostengono tre absidi quattrocentesche verso il campo. Restano aperte le misure nel 1500 e le conseguenze dei lavori successivi."
     },
     "settle": {
       "en": "A measured survey of the apses with a dated account of the later works on the church.",
       "it": "Un rilievo delle absidi con un resoconto datato dei lavori successivi sulla chiesa."
     },
-    "notes": ["research/notes/city/city-evidence.md"]
+    "notes": ["research/notes/city/city-evidence.md", "research/notes/registers/gaps-west-santa-croce-churches-and-registration.md"]
   },
   {
     "id": "city-west-santa-croce-1500-registration",
     "areaEditions": ["santa-croce/1500"],
     "status": "source",
     "text": {
-      "en": "The western regional fit of the 1500 woodcut has a P90 of 665 m, and the registration of Santa Croce’s ordinary rows is still open.",
-      "it": "L’adattamento regionale occidentale della xilografia del 1500 ha un P90 di 665 m, e la georeferenziazione delle file di edilizia corrente di Santa Croce è ancora aperta."
+      "en": "Ponte Bembo gives a verified local crossing. The ordinary rows still require independent inland and western ground controls because the church silhouettes and regional fit leave local distortion.",
+      "it": "Ponte Bembo fornisce un attraversamento locale verificato. Per le file ordinarie servono altri controlli di terreno interni e occidentali, perché profili delle chiese e adattamento regionale lasciano distorsioni locali."
     },
     "settle": {
       "en": "Verified local anchors for the woodcut in Santa Croce.",
       "it": "Punti di ancoraggio locali e verificati per la xilografia a Santa Croce."
     },
-    "notes": ["research/notes/city/period-city-blocks.md"]
+    "notes": ["research/notes/city/period-city-blocks.md", "research/notes/registers/gaps-west-santa-croce-churches-and-registration.md"]
   },
   {
     "id": "city-west-santa-croce-c1729-bank-positions",
     "areaEditions": ["santa-croce/c1729"],
     "status": "source",
     "text": {
-      "en": "Three Ughi blocks near San Giacomo dall’Orio are registered to the 1808 cadastre, with nearby checks of 8.3 and 14.8 m and 40.1 m at the Rio Marin mouth. Their exact bank positions and the infill date of the western canal branch remain open for historical review.",
-      "it": "Tre isolati di Ughi presso San Giacomo dall’Orio sono georeferenziati sul catasto del 1808, con scarti di 8,3 e 14,8 m nelle vicinanze e di 40,1 m alla foce del rio Marin. La posizione esatta delle rive e la data d’interramento del ramo occidentale del canale restano aperte alla verifica storica."
+      "en": "Riva di Biasio’s inlet is labelled filled in 1779. Its identity with the western branch by Ca Giusto has not been established, and the branch fill date stays open.",
+      "it": "Il rio alla riva di Biasio risulta otturato nel 1779. Non è accertato che coincida con il ramo occidentale presso Ca Giusto, la cui data d’interramento resta aperta."
     },
     "settle": {
       "en": "A dated record of the fill of the western canal branch.",
       "it": "Un documento datato dell’interramento del ramo occidentale del canale."
     },
-    "notes": ["research/notes/districts/santa-croce.md"]
+    "notes": ["research/notes/districts/santa-croce.md", "research/notes/registers/gaps-west-santa-croce-churches-and-registration.md"]
   },
   {
     "id": "city-west-santa-croce-fondaco-dei-turchi-c1863",
@@ -363,13 +363,13 @@
     "areaEditions": ["santa-croce/1500", "santa-croce/c1729", "santa-croce/1846"],
     "status": "source",
     "text": {
-      "en": "Levi (1890) gives San Simeon Profeta’s bell tower as about 23 m high and says it was rebuilt several times, but no source dates the rebuildings. Its height in 1500, c. 1729 and 1846 is therefore not established and is graded D.",
-      "it": "Levi (1890) indica il campanile di San Simeon Profeta alto circa 23 m e dice che fu ricostruito più volte, ma nessuna fonte data le ricostruzioni. La sua altezza nel 1500, nel 1729 circa e nel 1846 non è quindi accertata e ha grado D."
+      "en": "Levi distinguishes the 1733 church works from undated tower rebuilds. His roughly 23 m refers to the standing tower of his description.",
+      "it": "Levi distingue i lavori della chiesa del 1733 dai rifacimenti non datati del campanile. I circa 23 m riguardano la torre descritta nella sua epoca."
     },
     "settle": {
       "en": "Dated records of the tower’s rebuildings.",
       "it": "Documenti datati delle ricostruzioni del campanile."
     },
-    "notes": ["research/notes/city/period-city.md"]
+    "notes": ["research/notes/city/period-city.md", "research/notes/registers/gaps-west-santa-croce-churches-and-registration.md"]
   }
 ]
