@@ -121,14 +121,14 @@
     "areaEditions": ["dorsoduro/1846"],
     "status": "source",
     "text": {
-      "en": "The enlargement of the Santa Marta beach rests on a single account, Randolfi’s “around 1800”, and no second source has been found. A short shore trace leaves the perimeter of the fill open.",
-      "it": "L’ampliamento della spiaggia di Santa Marta si fonda su una sola testimonianza, l’indicazione «intorno al 1800» di Randolfi, e non è stata trovata una seconda fonte. Un breve tracciato della riva lascia aperto il perimetro dell’imbonimento."
+      "en": "The 1753 and 1776 surveys locate the Giudecca-side beach. Randolfi’s c. 1800 date and the extent of the enlargement still need a second source.",
+      "it": "I rilievi del 1753 e del 1776 individuano la spiaggia sul canale della Giudecca. La data intorno al 1800 e l’estensione dell’ampliamento richiedono ancora un secondo riscontro."
     },
     "settle": {
       "en": "A dated plan or works record of the fill, or a second independent account.",
       "it": "Una pianta o un documento datati dell’imbonimento, oppure una seconda testimonianza indipendente."
     },
-    "notes": ["research/notes/city/event-sources-audit.md", "research/notes/city/period-city-blocks.md"]
+    "notes": ["research/notes/city/event-sources-audit.md", "research/notes/city/period-city-blocks.md", "research/notes/registers/gaps-west-dorsoduro-churches-and-shore.md"]
   },
   {
     "id": "city-west-dorsoduro-case-nove-houses",
@@ -163,14 +163,14 @@
     "areaEditions": ["dorsoduro/c1729", "dorsoduro/1846"],
     "status": "source",
     "text": {
-      "en": "The fill of the Sacca de la Toleta (1777) has not been entered among the dated events, because no dated source was read for it.",
-      "it": "L’interramento della sacca de la Toleta (1777) non è stato inserito tra gli eventi datati, perché non è stata letta alcuna fonte datata."
+      "en": "Tassini links the Toleta names to a crossing. The proposed 1777 fill date and the former inlet’s outline lack a dated record.",
+      "it": "Tassini collega i toponimi della Toletta a un attraversamento. La data proposta del 1777 e il contorno dell’antica insenatura restano privi di un documento datato."
     },
     "settle": {
       "en": "A dated record of the fill and the outline of the water it replaced.",
       "it": "Un documento datato dell’interramento e il contorno dello specchio d’acqua che sostituì."
     },
-    "notes": ["research/notes/city/period-city-events.md"]
+    "notes": ["research/notes/city/period-city-events.md", "research/notes/registers/gaps-west-dorsoduro-churches-and-shore.md"]
   },
   {
     "id": "city-west-dorsoduro-gesuati",
@@ -292,74 +292,46 @@
     "notes": ["research/notes/city/landmark-source-comparisons.md", "research/notes/city/city-landmarks.md", "research/notes/registers/gaps-west-dorsoduro-structures.md"]
   },
   {
-    "id": "city-west-dorsoduro-san-basilio-demolished",
-    "areaEditions": ["dorsoduro/1846"],
-    "status": "source",
-    "text": {
-      "en": "The demolition of San Basilio (San Basegio) in 1824 rests on Wikipedia, which cites Tassini, and on Conoscere Venezia; their independence is not shown, and no primary record has been found.",
-      "it": "La demolizione di San Basilio (San Basegio) nel 1824 poggia su Wikipedia, che cita Tassini, e su Conoscere Venezia; la loro indipendenza non è dimostrata e non è stato trovato alcun documento coevo."
-    },
-    "settle": {
-      "en": "The demolition record, or a second account shown to be independent.",
-      "it": "Il documento della demolizione, oppure una seconda testimonianza di cui sia dimostrata l’indipendenza."
-    },
-    "notes": ["research/notes/city/event-sources-audit.md"]
-  },
-  {
     "id": "city-west-dorsoduro-umilta-demolished",
     "areaEditions": ["dorsoduro/1846"],
     "status": "source",
     "text": {
-      "en": "The demolition of Santa Maria dell’Umiltà for the Seminary garden, dated 1821–24, rests on Tassini and on Wikipedia, which cites Corner and Zorzi; their independence is not shown.",
-      "it": "La demolizione di Santa Maria dell’Umiltà per l’orto del Seminario, datata 1821–24, poggia su Tassini e su Wikipedia, che cita Corner e Zorzi; la loro indipendenza non è dimostrata."
+      "en": "Cigogna independently identifies the church as already demolished. Tassini gives 1824 for the three buildings, and the original Seminary works chronology remains to be checked.",
+      "it": "Cigogna attesta indipendentemente che la chiesa era già demolita. Tassini indica il 1824 per i tre edifici e resta da verificare la cronologia originale dei lavori del Seminario."
     },
     "settle": {
       "en": "The demolition record, or a second account shown to be independent.",
       "it": "Il documento della demolizione, oppure una seconda testimonianza di cui sia dimostrata l’indipendenza."
     },
-    "notes": ["research/notes/city/event-sources-audit.md"]
+    "notes": ["research/notes/city/event-sources-audit.md", "research/notes/registers/gaps-west-dorsoduro-churches-and-shore.md"]
   },
   {
     "id": "city-west-dorsoduro-san-vio-dates",
     "areaEditions": ["dorsoduro/1846", "dorsoduro/c1886"],
     "status": "source",
     "text": {
-      "en": "The demolition of San Vio in 1813 and the chapel built on its site in 1864–72 both rest on Tassini and on Wikipedia, which cites him, so neither date has an independent source.",
-      "it": "La demolizione di San Vio nel 1813 e la cappella costruita sul suo sedime nel 1864–72 poggiano entrambe su Tassini e su Wikipedia, che lo cita: nessuna delle due date ha una fonte indipendente."
+      "en": "The June 1865 Gazzetta confirms the new chapel and its blessing on 25 June. The 1813 demolition of the older church still needs independent dating.",
+      "it": "La Gazzetta del giugno 1865 conferma la nuova cappella e la benedizione del 25 giugno. La demolizione della chiesa precedente nel 1813 richiede ancora una datazione indipendente."
     },
     "settle": {
-      "en": "Primary records of the demolition and of the chapel’s construction, or independent second accounts.",
-      "it": "Documenti coevi della demolizione e della costruzione della cappella, oppure seconde testimonianze indipendenti."
+      "en": "A primary record or independent second account of the 1813 demolition.",
+      "it": "Un documento coevo o una seconda testimonianza indipendente della demolizione del 1813."
     },
-    "notes": ["research/notes/city/event-sources-audit.md"]
+    "notes": ["research/notes/city/event-sources-audit.md", "research/notes/registers/gaps-west-dorsoduro-churches-and-shore.md"]
   },
   {
     "id": "city-west-dorsoduro-san-vio-chapel-outline",
     "areaEditions": ["dorsoduro/c1886", "dorsoduro/1913"],
     "status": "source",
     "text": {
-      "en": "The San Vio chapel’s 42 m² outline lies inside a larger modern building component, so no wall carries the chapel in c. 1886 and 1913, and the atlas invents no geometry for it.",
-      "it": "La sagoma di 42 m² della cappella di San Vio ricade dentro un corpo di fabbrica moderno più grande, per cui nessun muro rappresenta la cappella nelle edizioni del 1886 circa e del 1913, e l’atlante non ne inventa la geometria."
+      "en": "The 1865 report distinguishes the oratory from the larger Biondetti property. Its wall line inside the modern building component remains unverified.",
+      "it": "La notizia del 1865 distingue l’oratorio dal più ampio stabilimento Biondetti. La posizione dei muri entro il corpo di fabbrica odierno resta da verificare."
     },
     "settle": {
       "en": "A dated plan that separates the chapel from the surrounding building.",
       "it": "Una pianta datata che distingua la cappella dall’edificio circostante."
     },
-    "notes": ["research/notes/city/period-city.md"]
-  },
-  {
-    "id": "city-west-dorsoduro-incurabili-demolished",
-    "areaEditions": ["dorsoduro/1846"],
-    "status": "source",
-    "text": {
-      "en": "The demolition of the church of the Incurabili in 1831 rests on Tassini and on Wikipedia, which cites Corner and Zorzi; their independence is not shown.",
-      "it": "La demolizione della chiesa degli Incurabili nel 1831 poggia su Tassini e su Wikipedia, che cita Corner e Zorzi; la loro indipendenza non è dimostrata."
-    },
-    "settle": {
-      "en": "The demolition record, or a second account shown to be independent.",
-      "it": "Il documento della demolizione, oppure una seconda testimonianza di cui sia dimostrata l’indipendenza."
-    },
-    "notes": ["research/notes/city/event-sources-audit.md"]
+    "notes": ["research/notes/city/period-city.md", "research/notes/registers/gaps-west-dorsoduro-churches-and-shore.md"]
   },
   {
     "id": "city-west-dorsoduro-cotonificio-start",
@@ -380,15 +352,15 @@
     "areaEditions": ["dorsoduro/1500", "dorsoduro/c1729"],
     "status": "archive",
     "text": {
-      "en": "The Zattere decree of 8 February 1519 m.v. has not been read in the original registers: ASVe, Savi ed esecutori alle acque, reg. 330, cc. 24r–v, and Senato, Terra, reg. 21, cc. 87r–v.",
-      "it": "Il decreto delle Zattere dell’8 febbraio 1519 m.v. non è stato letto nei registri originali: ASVe, Savi ed esecutori alle acque, reg. 330, cc. 24r–v, e Senato, Terra, reg. 21, cc. 87r–v."
+      "en": "Svalduz quotes the route and identifies the Senate order and its Savi copy. The two sets of original folios still need collation.",
+      "it": "Svalduz cita il percorso e individua la deliberazione del Senato e la copia dei Savi. Restano da collazionare i due originali."
     },
     "settle": {
       "en": "A reading of the decree in the two registers at the Archivio di Stato.",
       "it": "La lettura del decreto nei due registri all’Archivio di Stato."
     },
     "holder": "Archivio di Stato di Venezia",
-    "notes": ["research/notes/city/period-city-events.md"]
+    "notes": ["research/notes/city/period-city-events.md", "research/notes/registers/gaps-west-dorsoduro-churches-and-shore.md"]
   },
   {
     "id": "city-west-dorsoduro-san-trovaso-cupola",
