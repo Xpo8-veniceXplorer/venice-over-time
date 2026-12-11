@@ -10,7 +10,7 @@ Evidence checked 2026-12-11. The headings preserve the original research-directo
 
 **Aperto, riscontro parziale.** Nel foglio superiore di Minneapolis la torre bassa sorge accanto al complesso dei Crociferi e la riva passa davanti. Anche a Cleveland (1523, 469) la lettura colloca la torre sul lato edificato. Laguna dis. 150 pone i confini irregolari dietro il rettifilo. Restano adattamento e confronto con la torre attuale.
 
-[Minneapolis impression](https://commons.wikimedia.org/?curid=81225227) · [Cleveland impression](https://www.clevelandart.org/art/1949.565) · [ASVe, Laguna dis. 150](https://asve.arianna4.cloud/patrimonio/79e3ba47-84b9-4a5b-a6f4-1bd6abbb4def)
+[Minneapolis impression](https://commons.wikimedia.org/wiki/File:Jacopo_de%27_Barbari_-_View_of_Venice_-_Minneapolis_Institute_of_Art.jpg) · [Cleveland impression](https://www.clevelandart.org/art/1949.565) · [ASVe, Laguna dis. 150](https://asve.arianna4.cloud/patrimonio/79e3ba47-84b9-4a5b-a6f4-1bd6abbb4def)
 
 **Next evidence.** Register the short local shore and the church or tower base on dated controls and test both against the 100 m mask, keeping the later quay line distinct.
 
@@ -34,7 +34,7 @@ Evidence checked 2026-12-11. The headings preserve the original research-directo
 
 **Aperto, riscontro parziale.** Le 24 voci del registro riportano chiesa, pixel della prova di Cleveland e assenza di sagoma separata. L’esemplare Minneapolis conferma forme leggibili nei pressi di Sant’Alvise e San Pantalon. Levi nn. 3, 28 e 49 offre riscontri ottocenteschi per Sant’Alvise, San Cassiano e San Felice. Restano da verificare esistenza e sagome attuali per ciascuna torre.
 
-[Minneapolis impression](https://commons.wikimedia.org/?curid=81225227) · [Levi, nos. 3, 28, 49](https://archive.org/details/icampanilidivene00levi)
+[Minneapolis impression](https://commons.wikimedia.org/wiki/File:Jacopo_de%27_Barbari_-_View_of_Venice_-_Minneapolis_Institute_of_Art.jpg) · [Levi, nos. 3, 28, 49](https://archive.org/details/icampanilidivene00levi)
 
 **Next evidence.** For each of the 24 churches, confirm survival from a dated current survey or view and match one separate shaft polygon to the regional or mapped building-part data.
 
@@ -46,7 +46,7 @@ Evidence checked 2026-12-11. The headings preserve the original research-directo
 
 **Aperto, riscontro parziale.** Levi, «S. Vitale», n. 176 p. 108, distingue il crollo medievale dalla torre superstite, che ritiene risalire almeno al Cinquecento. La cuspide opposta alla Carità (600, 775) è vicina alla scritta San Samuele anche nell’altro esemplare. Il limite non identifica la cuspide del 1500.
 
-[Levi, p. 108](https://archive.org/details/icampanilidivene00levi) · [Minneapolis impression](https://commons.wikimedia.org/?curid=81225227)
+[Levi, p. 108](https://archive.org/details/icampanilidivene00levi) · [Minneapolis impression](https://commons.wikimedia.org/wiki/File:Jacopo_de%27_Barbari_-_View_of_Venice_-_Minneapolis_Institute_of_Art.jpg)
 
 **Next evidence.** Find a dated pre- or early-sixteenth-century contract or labelled view that places San Vidal’s standing tower and resolves the rival San Samuele reading.
 

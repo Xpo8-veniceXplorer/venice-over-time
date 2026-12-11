@@ -10,7 +10,7 @@ Evidence checked 2026-12-11. The headings preserve the original research-directo
 
 **Aperto, riscontro parziale.** Nell’esemplare di Minneapolis, attorno alla giunta centrale e alla Basilica, rimane la stessa fitta sequenza tra San Paterniano e San Moisè. I punti Cleveland sono (995, 763), (1010, 849) e (1444, 784). Non compare un nome presso le arcate né si distinguono le due testate moderne alternative.
 
-[Minneapolis impression, full scan](https://commons.wikimedia.org/?curid=81225227) · [Cleveland impression](https://www.clevelandart.org/art/1949.565)
+[Minneapolis impression, full scan](https://commons.wikimedia.org/wiki/File:Jacopo_de%27_Barbari_-_View_of_Venice_-_Minneapolis_Institute_of_Art.jpg) · [Cleveland impression](https://www.clevelandart.org/art/1949.565)
 
 **Next evidence.** Find a pre-1500 repair, grant or property description that identifies each crossing by named banks or calle, and reconcile its placement with the engraving.
 
@@ -22,7 +22,7 @@ Evidence checked 2026-12-11. The headings preserve the original research-directo
 
 **Aperto, riscontro parziale.** I fogli superiori a sinistra di Minneapolis mostrano canale, attraversamenti e fabbriche come nell’esemplare di Cleveland. Lustraferi e Aseo rinviano a (926, 363); Sant’Antonio o Correr a (1003, 431); Erbe e Cristo a (1489, 644) e (1484, 661), fra tetti e rive. Mancano testate nominabili con certezza.
 
-[Minneapolis impression](https://commons.wikimedia.org/?curid=81225227) · [Cleveland impression](https://www.clevelandart.org/art/1949.565)
+[Minneapolis impression](https://commons.wikimedia.org/wiki/File:Jacopo_de%27_Barbari_-_View_of_Venice_-_Minneapolis_Institute_of_Art.jpg) · [Cleveland impression](https://www.clevelandart.org/art/1949.565)
 
 **Next evidence.** Match each arch to a dated land or bridge record with both banks, then check whether the contemporary and modern named crossing is the same.
 
@@ -34,7 +34,7 @@ Evidence checked 2026-12-11. The headings preserve the original research-directo
 
 **Aperto, riscontro parziale.** A Minneapolis ricorrono gli stessi segni ambigui dietro la Basilica, a San Zaninovo, San Martin, San Daniele, Rielo e nei gruppi K191, Pignate, San Maurizio e Zobenigo. L’arco presso (20600, 8110) è appena a sinistra di s. domenego, su un lungo rio dietro la chiesa. Ughi distingue il rettilineo rio di Castello e Sant’Anna: la continuità favorisce il rio di Castello per K276. Restano da localizzare le testate.
 
-[Minneapolis impression](https://commons.wikimedia.org/?curid=81225227) · [Ughi, Castello sheet](https://www.loc.gov/item/2006629148/) · [Cleveland impression](https://www.clevelandart.org/art/1949.565)
+[Minneapolis impression](https://commons.wikimedia.org/wiki/File:Jacopo_de%27_Barbari_-_View_of_Venice_-_Minneapolis_Institute_of_Art.jpg) · [Ughi, Castello sheet](https://www.loc.gov/item/2006629148/) · [Cleveland impression](https://www.clevelandart.org/art/1949.565)
 
 **Next evidence.** Use a pre-fill plan with identifiable abuttals west of San Domenico to test K276, and find named bridges, dated works or abuttals for the remaining paired candidates.
 
@@ -46,7 +46,7 @@ Evidence checked 2026-12-11. The headings preserve the original research-directo
 
 **Aperto, riscontro parziale.** Nel foglio inferiore sinistro di Minneapolis si distinguono arcata, campanile e S con segno cruciforme. Non si legge il nome esteso. Verso est la successiva cuspide nominata è San Giovanni Battista. Levi p. 28 indica Santa Croce, mentre la sequenza dei rii ha suggerito Sant’Eufemia. L’esemplare non dà un secondo toponimo.
 
-[Minneapolis impression](https://commons.wikimedia.org/?curid=81225227) · [Cleveland impression](https://www.clevelandart.org/art/1949.565) · [Levi, p. 28](https://archive.org/details/icampanilidivene00levi)
+[Minneapolis impression](https://commons.wikimedia.org/wiki/File:Jacopo_de%27_Barbari_-_View_of_Venice_-_Minneapolis_Institute_of_Art.jpg) · [Cleveland impression](https://www.clevelandart.org/art/1949.565) · [Levi, p. 28](https://archive.org/details/icampanilidivene00levi)
 
 **Next evidence.** Tie the depicted spire to a dated independent plan or description with plot and canal order from San Biagio to San Giovanni Battista, then identify the adjacent arch and K5 together.
 
@@ -58,7 +58,7 @@ Evidence checked 2026-12-11. The headings preserve the original research-directo
 
 **Aperto, riscontro parziale.** I fogli occidentali di Minneapolis ripetono le arcate a San Tomà, San Boldo, Sant’Aponal e San Cassiano. A Dorsoduro Carità e San Vio sono sotto la giunta; gli archi interni sono sopra o presso di essa. I rii verso K113 e K127 si perdono dietro le fabbriche. La diversa giunta non risolve i raccordi né il numero dei ponti K121–122.
 
-[Minneapolis impression](https://commons.wikimedia.org/?curid=81225227) · [Cleveland impression](https://www.clevelandart.org/art/1949.565)
+[Minneapolis impression](https://commons.wikimedia.org/wiki/File:Jacopo_de%27_Barbari_-_View_of_Venice_-_Minneapolis_Institute_of_Art.jpg) · [Cleveland impression](https://www.clevelandart.org/art/1949.565)
 
 **Next evidence.** Use a dated plan or abuttal list with the southern canal topology and check each candidate group there, especially surviving versus filled reaches across the join.
 
