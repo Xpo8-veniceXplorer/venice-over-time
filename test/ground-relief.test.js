@@ -390,6 +390,25 @@ test('every rail post keeps its width wherever the deck is cut', () => {
   assert.ok(widths.length && widths.every(width => Math.abs(width - 0.12) < 1e-6), `post widths ${widths}`)
 })
 
+test('each rail post stands once at any heading, also where it falls on a cut', () => {
+  // The 8 m reach is cut every metre, so the posts every 1.5 m fall on some cuts.
+  for (let k = 0; k < 16; k++) {
+    const [c, s] = [Math.cos(k * 0.00625), Math.sin(k * 0.00625)]
+    const turn = ([x, y]) => [x * c - y * s, x * s + y * c]
+    const positions = []
+    bridgeDeck([[[0, 0], [12, 0], [12, 3], [0, 3]].map(turn)], positions, [], 'ramped',
+      { parapets: 'rails', shores: [[[2, -5], [2, 8]], [[10, 8], [10, -5]]].map(line => line.map(turn)) })
+    const widths = []
+    for (let i = 0; i < positions.length; i += 18) {
+      const [ax, ay, a0, bx, by] = positions.slice(i, i + 5)
+      if (a0 >= 0 && positions[i + 17] - a0 > 0.5 && positions[i + 2] === positions[i + 5]) widths.push(Math.hypot(bx - ax, by - ay))
+    }
+    // Seven posts along each side, 1.5 m apart, none at the ends.
+    assert.equal(widths.length, 14, `heading ${k}`)
+    assert.ok(widths.every(width => Math.abs(width - 0.12) < 1e-6), `heading ${k}: ${widths}`)
+  }
+})
+
 test('a deck takes the shape of an irregular outline, closed or open', () => {
   const ring = [[0, 0], [9, -0.5], [10, 1], [9, 3], [0, 2.5], [0, 0]]
   const positions = []

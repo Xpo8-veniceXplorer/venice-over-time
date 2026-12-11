@@ -486,7 +486,7 @@ export function bridgeDeck(parts, positions, colours, timber, { paths = [], shor
       if (!on(from) && !on(to)) {
         if (!continues(ring, a, b)) {
           side(a, b, z, arch)
-          parapet(ring, a, b, z, z)
+          parapet(ring, a, b, z, z, from, to)
         }
       // The riser to the next tread stands on the shared cut, and the first and last rise from the street.
       } else if (on(to) && (next?.z ?? 0) !== z) quad(a, b, z, next?.z ?? 0, stepColour)
@@ -524,15 +524,15 @@ export function bridgeDeck(parts, positions, colours, timber, { paths = [], shor
       const [ba, bb] = [Math.max(0, ta - timberFascia), Math.max(0, tb - timberFascia)]
       positions.push(a[0], a[1], ba, b[0], b[1], bb, b[0], b[1], tb, a[0], a[1], ba, b[0], b[1], tb, a[0], a[1], ta)
       for (let vertex = 0; vertex < 6; vertex++) colours.push(...timberFasciaColour)
-      parapet(ring, a, b, ta, tb)
+      parapet(ring, a, b, ta, tb, from, to)
     }
   }
 
   /**
-   * A parapet on an outer edge of the deck, at za and zb metres at its ends. It runs along the sides,
-   * within 45° of the axis, and leaves the ends open.
+   * A parapet on an outer edge of the deck, at za and zb metres at its ends, in the slice from `from` to `to`.
+   * It runs along the sides, within 45° of the axis, and leaves the ends open.
    */
-  function parapet(ring, a, b, za, zb) {
+  function parapet(ring, a, b, za, zb, from, to) {
     const span = Math.hypot(b[0] - a[0], b[1] - a[1])
     if (!stepped || !span || !['walls', 'rails'].includes(parapets) || Math.abs(along(b) - along(a)) < span * Math.SQRT1_2) return
     const [ta, tb] = [a, b].map(point => (smooth ? surface(point) : under(along(point))) + parapetHeight)
@@ -540,8 +540,9 @@ export function bridgeDeck(parts, positions, colours, timber, { paths = [], shor
     if (parapets === 'rails') {
       wall(a, b, ta - railDepth, ta, tb - railDepth, tb, colour)
       // A post at every multiple of the spacing along the axis, so the parts of the deck share them.
-      // Each post stands whole on the edge that holds its centre, and none stands past an end of the deck.
-      const [sa, sb] = [along(a), along(b)]
+      // Each post stands whole on the edge that holds its centre, and none stands past an end of the deck. An end
+      // on a cut takes the cut's own value, so a post on the cut stands on exactly one of the slices that share it.
+      const [sa, sb] = [a, b].map(point => [from, to].find(cut => Math.abs(along(point) - cut) < 1e-6) ?? along(point))
       const point = (/** @type {number} */ t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t]
       const [first, last] = [Math.max(Math.min(sa, sb), start + postWidth), Math.min(Math.max(sa, sb), start + length - postWidth)]
       for (let m = Math.ceil(first / postSpacing); m * postSpacing < last; m++) {
