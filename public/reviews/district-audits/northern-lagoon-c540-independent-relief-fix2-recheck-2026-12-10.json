@@ -1,0 +1,104 @@
+{
+  "area": "northern-lagoon",
+  "edition": "c540",
+  "key": "northern-lagoon/c540",
+  "stage": "independent",
+  "status": "passed",
+  "reviewer": "Independent second relief fix re-check · early rows (Claude Opus 5.5)",
+  "date": "2026-12-10",
+  "record": "/reviews/district-audits/northern-lagoon-c540-independent-relief-fix2-recheck-2026-12-10.json",
+  "note": {
+    "en": "The warehouse and, in the alternative reading, both timber houses stand level on the surface of the Torcello port cell at 14.4, 10.6 and 6.8 m at low, working and high water (×20), −0.37 m ZMPS at every level, with no wall buried and their whole shadows on the ground. The relief changes only in a 76 × 47 m patch at the port and lowers no pixel; the water rises only at high water in the houses reading, as an 11 m² quay on the shore cell, and the default reading levels no house. The Altinum hall stays level at 52.8, 49.0 and 45.2 m.",
+    "it": "Il magazzino e, nella lettura alternativa, le due case lignee poggiano in piano sulla superficie dell’unità portuale di Torcello a 14,4, 10,6 e 6,8 m con acqua bassa, di riferimento e alta (×20), a −0,37 m ZMPS a ogni livello, senza muri sepolti e con le ombre interamente sul terreno. Il rilievo cambia solo in un’area di 76 × 47 m presso il porto e non abbassa alcun pixel; l’acqua si alza solo con acqua alta nella lettura delle case, come una banchina di 11 m² sull’unità della riva, e la lettura predefinita non livella alcuna casa. L’aula di Altino resta in piano a 52,8, 49,0 e 45,2 m."
+  },
+  "method": {
+    "en": "Independent re-check of the second relief fix by Claude Opus 5.5 (claude-opus-5-5), which built neither the relief nor its fixes and found neither earlier failure, on branch relief-fix2-recheck at 0c0ecc16. It read the three fix commits in src/early-relief.js, src/ground-relief.js, src/early-reconstruction.js, src/relief-pick.js and src/copy.js, the four failed relief records, this row’s archaeology records and the research notes on Torcello’s quay and warehouse and on the water levels. In Node it measured every extruded polygon of both readings at low, working and high water from the zoom 14 height tiles: the cell under MapLibre’s standing point, the ground every 0.5 m under the footprint and the shadow that shadowOnGround keeps, sampled every 0.25 m. It compared every height pixel of the model frame at zooms 9 to 14, in both readings and at every level, with the relief before any terrace (edbff342) for raised water, land at the water, lowered ground, bank steepness, tile seams and single-pixel extremes. In Chrome, with Playwright on production builds of 0c0ecc16, 93ada9dd and edbff342 served by vite preview, it read the terrain under the warehouse and the houses with queryTerrainElevation at the failed records’ cameras in both readings and all three levels, compared enlarged overview crops, clicked the centre of every early site in view at 48 saved and close 3D cameras on all three builds and at 43 flat cameras of the four editions and 32 3D and flat cameras of c1200 and c1346 on two, and compared the new and old picking rules over 18,890 click points on the same rendered frames. It ran lint, typecheck, the unit tests and the 79 end-to-end tests of six picking and viewer specs.",
+    "it": "Riverifica indipendente della seconda correzione del rilievo di Claude Opus 5.5 (claude-opus-5-5), che non ha costruito né il rilievo né le correzioni e non ha rilevato nessuno dei due errori precedenti, sul ramo relief-fix2-recheck a 0c0ecc16. Ha letto i tre commit della correzione in src/early-relief.js, src/ground-relief.js, src/early-reconstruction.js, src/relief-pick.js e src/copy.js, le quattro schede del rilievo respinte, le schede archeologiche di questa sezione e le note di ricerca sul molo e sul magazzino di Torcello e sui livelli dell’acqua. In Node ha misurato ogni poligono estruso di entrambe le letture con acqua bassa, di riferimento e alta sulle tessere di quota dello zoom 14: l’unità sotto il punto su cui MapLibre lo colloca, il terreno ogni 0,5 m sotto la sagoma e l’ombra che shadowOnGround conserva, campionata ogni 0,25 m. Ha confrontato ogni pixel di quota del riquadro del modello agli zoom da 9 a 14, in entrambe le letture e a ogni livello, con il rilievo precedente a ogni piano (edbff342), cercando acqua sollevata, terra al livello dell’acqua, terreno abbassato, pendenza delle rive, giunzioni tra tessere ed estremi di un solo pixel. In Chrome, con Playwright su build di produzione di 0c0ecc16, 93ada9dd e edbff342 servite da vite preview, ha letto con queryTerrainElevation il terreno sotto il magazzino e le case dalle inquadrature delle schede respinte in entrambe le letture e ai tre livelli, ha confrontato ritagli ingranditi delle viste d’insieme, ha cliccato il centro di ogni sito antico visibile da 48 inquadrature 3D salvate e ravvicinate su tutte e tre le build e da 43 inquadrature in piano delle quattro edizioni e 32 inquadrature 3D e in piano del c. 1200 e del c. 1346 su due, e ha confrontato la nuova e la vecchia regola di selezione su 18.890 punti di clic negli stessi fotogrammi. Ha eseguito lint, controllo dei tipi, i test unitari e i 79 test end-to-end di sei specifiche sulla selezione e sul visualizzatore."
+  },
+  "scope": "Re-check of the three commits of the second fix to PR #376's relief: each early building on a terrace at the surface of its own cell, a quay where the terrace meets the water, shadows kept to the terrace, tiles per reading, picking by the nearest outline and the amended reader note, at the low, working and high water levels. Everything else in the row passed earlier and is out of scope.",
+  "reviewedHead": "0c0ecc163cbd6f2cb3692762ae1a2b33f7017277",
+  "previousReview": {
+    "record": "/reviews/district-audits/northern-lagoon-c540-independent-relief-fix-recheck-2026-12-10.json",
+    "status": "corrections-required"
+  },
+  "archaeologyRecord": "/reviews/district-audits/northern-lagoon-c540-archaeology-navigation-recheck.json",
+  "verdict": "APPROVE",
+  "findings": [],
+  "nits": [
+    "The quay is the footprint plus one blending diagonal of each tile’s own pixel, so it widens with the pixel at lower zooms. Water pixels raised to the terrace height number 1 and 3 (45 and 135 m²) at zoom 13 at high water in the default and houses readings, 5 and 9 (897 and 1,615 m²) at zoom 12 and 5 and 8 (3,585 and 5,736 m²) at zoom 11, both at high water, 1, 2 and 8 (2,874, 5,749 and 22,995 m²) at zoom 10 and 1, 4 and 8 (11,548, 46,192 and 92,383 m²) at zoom 9 at low, working and high water, on c540-lagoon-channels-1, c540-torcello-delta-1 and c540-torcello-shore-1. The fixer’s 11 m² holds at zoom 14 only. The northern overview (zoom 11.7) draws zoom 10 tiles, where a raised pixel is about 3 screen pixels; 9× crops against edbff342 show no visible change.",
+    "The built-out bank lifts 73 pixels of c540-torcello-shore-1 (115 with the houses) above the cell’s 6.2 and 2.4 m surface, to at most 14.4 and 10.6 m at low and working water; the fill keeps the shore cell’s colour.",
+    "Before any fix and still: the 1.2 px Lio Piccolo courtyard at the northern boundary camera opens the Treporti shoals on all three builds."
+  ],
+  "checks": [
+    {
+      "id": "anchoring",
+      "question": "Does every building stand on its own cell’s surface, with no wall buried?",
+      "result": "passed",
+      "detail": "The warehouse and, with the houses, both timber houses stand level on c540-torcello-port-1 at 14.40, 10.60 and 6.80 m at low, working and high water. The ground every 0.5 m under each footprint equals MapLibre’s standing height within 0.01 m in Node, and queryTerrainElevation in Chrome gives that height across each footprint at the failed records’ warehouse and houses cameras, in both readings and at all three levels. No footprint crosses a cell edge and no wall is buried. The Altinum hall’s anchor and the ground under its footprint stay at 52.8, 49.0 and 45.2 m in both readings."
+    },
+    {
+      "id": "shadows",
+      "question": "Does any drawn shadow float more than 0.5 m, and is the part left out acceptable?",
+      "result": "passed",
+      "detail": "All three Torcello volumes draw their whole shadow at every level, and the ground under it stays within 0.25 m of the terrace (0.25 m for the warehouse at high water, 0.08 m for the western house). The earlier float of up to 5.4 m is gone and nothing is left out."
+    },
+    {
+      "id": "archaeology",
+      "question": "Does the relief agree with the row’s archaeology records and the research notes?",
+      "result": "passed",
+      "detail": "The archaeology record keeps c540-torcello-port-1 as land at all three levels and places the warehouse and the timber houses on it. All three now stand on its surface, −0.37 m ZMPS at every level, so the first fix’s 0.34 m drop at high water is gone. The cell’s surface lies 0.72, 0.53 and 0.34 m above the scenario’s mean sea level. Housley et al.’s 1 m rule bounds floors, which the model does not draw, and that surface is the lagoon model’s grade D height, accepted at the archaeology stage. A quay is defensible here: the research notes describe the Period VI quay of reused limestone on imported clay and the warehouse’s canal-side plinth. The cell classes the record cites stand as drawn before: every land and marsh pixel above the water and every water and flat pixel at it, apart from the quay. Outside the patch at the port no pixel changed, so Sparesera and Altinum are untouched."
+    },
+    {
+      "id": "water-and-classes",
+      "question": "Does the water stay level except at the quays?",
+      "result": "passed",
+      "detail": "At zoom 14 the default reading raises no water or flat pixel at any level. With the houses, at high water, one pixel (11 m²) of c540-torcello-shore-1, mudflat at that level, stands at 6.8 m beside the western house as its quay. At zooms 9 to 14 no water or flat pixel is raised outside a footprint’s blending margin, and no land or marsh pixel lies at the water. At lower zooms the margin, and so the quay, grows with the pixel (see nits)."
+    },
+    {
+      "id": "relief-outside-terraces",
+      "question": "How does the relief change around the terrace, and does any bank exceed the revetment slope?",
+      "result": "passed",
+      "detail": "Every changed pixel at zoom 14 lies within 5.1 pixels (17 m) of the terrace and its shadows, between 12.41876 and 12.41974°E and 45.49838 and 45.49880°N: 156, 156 and 49 pixels at low, working and high water in the default reading and 220, 220 and 68 with the houses. No pixel is lower than before any terrace at any zoom, reading or level. At low and working water no step is steeper than the bank slope; at high water 26 and 36 pixel pairs are, up to 3.00 times it, the revetment slope, all within a revetment’s reach of the water. 421 and c700 are identical to edbff342 at every pixel of zooms 9 to 14, and in c540 Rivoalto and the Lido and mainland edge are unchanged."
+    },
+    {
+      "id": "frame-seams-spikes-holes",
+      "question": "Does the relief stay free of seams, spikes and holes?",
+      "result": "passed",
+      "detail": "Steps across tile edges outside the quays stay within 1.0044 times the bank rise at zooms 9 to 14, as before any terrace. The terraces add no single-pixel extreme at any zoom or level, so the four small extremes the first fix left at high water are gone. The close captures show no seam at the terrace edges."
+    },
+    {
+      "id": "readings",
+      "question": "Does the relief follow the drawn reading?",
+      "result": "passed",
+      "detail": "The height tiles carry the houses reading in the browser (early-relief://c540/high/dorigo+timber-houses/… against early-relief://c540/high/dorigo/…). The default reading terraces only the warehouse, so it shows nothing of the houses’ terraces: 156 changed pixels at low water against 220 with the houses, and no raised water at any level."
+    },
+    {
+      "id": "picking",
+      "question": "Does a click on the relief open the site drawn there, and is picking elsewhere unchanged?",
+      "result": "passed",
+      "detail": "Clicking the centre of every early site in view at 48 saved and close 3D cameras of the four editions opened the clicked site 120 times in 138 on 0c0ecc16, 122 in 137 on 93ada9dd and 103 in 137 on edbff342; in c540, 22 of 23, 21 of 22 and 18 of 22. The only c540 difference from 93ada9dd is the Torcello port bank, whose centre is in view at the close houses camera only on 0c0ecc16 and opens the bank. The northern overview opens all 7 sites in view on both fixes, against 5 before them. Comparing the new and old rules on the same rendered frames over 18,890 click points around every early site up to 40 px across, the rule changes no pick in c540. In the flat view 110 clicks at 43 cameras of the four editions, and 503 clicks at 32 3D and flat cameras of c1200 and c1346, gave the same result on 0c0ecc16 and edbff342; none of these views has terrain, so the fallback cannot run there, and the city editions never call it. The 79 end-to-end tests of six picking and viewer specs pass, among them the c540 Torcello houses reading."
+    },
+    {
+      "id": "exaggeration-text",
+      "question": "Does the reader note describe the relief, and does the Italian say what the English says?",
+      "result": "passed",
+      "detail": "The tag reads “relief ×20” and “rilievo ×20”. The amended sentence, “Each building stands on level ground at the height of the land it was built on, cut into its bank or built out from it, and where that ground reaches the water it ends in a quay”, matches what the relief draws at zoom 14. The Italian, “Ogni edificio poggia su un piano livellato alla quota della terra su cui fu costruito, scavato nella riva o costruito in avanti da essa, e dove quel piano raggiunge l’acqua termina con una banchina”, says the same clause by clause, and the earlier nit on “da essa” is fixed. In the browser the note shows in both languages in the four relief editions and not in c1200."
+    },
+    {
+      "id": "saved-cameras",
+      "question": "Do the saved early cameras load with the relief and without errors?",
+      "result": "passed",
+      "detail": "The 48 saved and close 3D cameras loaded with terrain on early-relief and no console error or warning on all three builds, and the failed records’ Torcello cameras loaded in both readings at all three levels without error."
+    }
+  ],
+  "registryEntry": {
+    "status": "passed",
+    "reviewer": "Independent second relief fix re-check · early rows (Claude Opus 5.5)",
+    "date": "2026-12-10",
+    "note": {
+      "en": "The warehouse and, in the alternative reading, both timber houses stand level on the surface of the Torcello port cell at 14.4, 10.6 and 6.8 m at low, working and high water (×20), −0.37 m ZMPS at every level, with no wall buried and their whole shadows on the ground. The relief changes only in a 76 × 47 m patch at the port and lowers no pixel; the water rises only at high water in the houses reading, as an 11 m² quay on the shore cell, and the default reading levels no house. The Altinum hall stays level at 52.8, 49.0 and 45.2 m.",
+      "it": "Il magazzino e, nella lettura alternativa, le due case lignee poggiano in piano sulla superficie dell’unità portuale di Torcello a 14,4, 10,6 e 6,8 m con acqua bassa, di riferimento e alta (×20), a −0,37 m ZMPS a ogni livello, senza muri sepolti e con le ombre interamente sul terreno. Il rilievo cambia solo in un’area di 76 × 47 m presso il porto e non abbassa alcun pixel; l’acqua si alza solo con acqua alta nella lettura delle case, come una banchina di 11 m² sull’unità della riva, e la lettura predefinita non livella alcuna casa. L’aula di Altino resta in piano a 52,8, 49,0 e 45,2 m."
+    },
+    "record": "/reviews/district-audits/northern-lagoon-c540-independent-relief-fix2-recheck-2026-12-10.json"
+  }
+}

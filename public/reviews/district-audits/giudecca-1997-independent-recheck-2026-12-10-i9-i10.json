@@ -1,0 +1,219 @@
+{
+  "area": "giudecca",
+  "edition": "1997",
+  "key": "giudecca/1997",
+  "stage": "independent",
+  "status": "passed",
+  "reviewer": "Independent I9–I10 recheck · Giudecca",
+  "date": "2026-12-10",
+  "note": {
+    "en": "The Molino Stucky now stands in 1997 on its 9,757 m² envelope at 11 m, graded CCDCCB: the MASE flights of August 1996 and 9 July 1998 both show the mill, and its long shadows fit the 21.93 m CTRN eaves that make 11 m a placeholder. The Redentore’s plan restores draw 9 at 357 m² and 4.9 m from CTRN 2813121 and straightens two neighbours, without overlapping the 1997 Giudecca scene. The I9 notes, rewritten in English, appear with the same meaning in both languages on all 10 cards sampled.",
+    "it": "Il Molino Stucky ora c’è nel 1997 sul suo ingombro di 9.757 m² a 11 m, con gradi CCDCCB: i voli MASE dell’agosto 1996 e del 9 luglio 1998 mostrano entrambi il mulino, e le sue ombre lunghe concordano con la gronda CTRN di 21,93 m che rende provvisori gli 11 m. La pianta del Redentore restituisce l’estrazione n. 9, 357 m² a 4,9 m dal record CTRN 2813121, e raddrizza due vicini, senza sovrapporsi alla scena della Giudecca del 1997. Le note di I9, riscritte in inglese, compaiono con lo stesso senso nelle due lingue su tutte le 10 schede campionate."
+  },
+  "record": "/reviews/district-audits/giudecca-1997-independent-recheck-2026-12-10-i9-i10.json",
+  "reviewedHead": "edbff34204f9f228617fca777b42bed11936eb5d",
+  "rechecks": "/reviews/district-audits/giudecca-1997-independent-recheck-2026-12-09.json",
+  "method": {
+    "en": "Claude Opus 5.5 (claude-opus-5-5), at head edbff34204f9f228617fca777b42bed11936eb5d on branch recheck-i9-i10-south, not an author of the I9 or I10 bakes or the Dogana commit. Read bake-i9-corrections.json and bake-i10-corrections.json (perRow, acceptedRowsTouched, entries, holds), the I9 and I10 sections of research/notes/city/period-city.md, the second pass of research/notes/city/event-sources-audit.md, continuity-route-2026-12.json, landmark-cutouts.json and test/i10-rebake.test.js. Decoded every z16 tile at this head and at the I10 base 23bb810d, clipped each wall fragment to its tile core and compared every changed wall of the row by edition run, area, height, six grades, evidence key and height method. Rasterised the walls of each edition at 0.25 m (0.05 m for single pairs) within 70–140 m of the Salute, the Dogana, the Redentore and the Molino Stucky to find overlaps between different walls, the model clearances and the 1997 Giudecca scene, measured how far any wall reaches into a clearance, and listed every separate ring under 15 m². Rendered the changed cards with featureCard from src/review-reader.js in English and Italian and compared their grades with the tile properties, and opened cards by a map click in local Chrome (Playwright, channel chrome, headless, 1280 × 800) against npm run build served by vite preview, with screenshots at the continuity route cameras and close cameras at zoom 18. node --test test/i10-rebake.test.js test/dogana-later-editions.test.js test/dogana-c1729.test.js test/giudecca-1913-audit.test.js test/event-corroboration.test.js: 22 of 22 pass. Screenshots and scratch scripts stayed in a temporary folder outside the checkout. For the fondamenta row, recomputed the CTRN medians inside its outline from research/data/ctrn-venice.json.gz and read the Rijksmuseum panorama RP-F-F01002-I at full resolution (IIIF crop west of the Redentore). For draw 9, read the Rijksmuseum photograph RP-F-F02137 (1851–1900) and the I10 hold, and measured the anchor and target against the reassembled outline. For the Molino Stucky, fetched the MASE flight index and the 1994 and 2000 orthophoto series at the mill from the national WMS.",
+    "it": "Claude Opus 5.5 (claude-opus-5-5), sul commit edbff34204f9f228617fca777b42bed11936eb5d del ramo recheck-i9-i10-south, non autore delle elaborazioni I9 e I10 né del commit della Dogana. Letti bake-i9-corrections.json e bake-i10-corrections.json (perRow, acceptedRowsTouched, entries, holds), le sezioni I9 e I10 di research/notes/city/period-city.md, il secondo passaggio di research/notes/city/event-sources-audit.md, continuity-route-2026-12.json, landmark-cutouts.json e test/i10-rebake.test.js. Decodificate tutte le tessere z16 di questo commit e della base di I10, 23bb810d, ritagliato ogni frammento di muro ai limiti della sua tessera e confrontato ogni muro cambiato della sezione per intervallo di edizioni, superficie, altezza, sei gradi, chiave di evidenza e metodo dell’altezza. Rasterizzati a 0,25 m (0,05 m per le singole coppie) i muri di ogni edizione entro 70–140 m dalla Salute, dalla Dogana, dal Redentore e dal Molino Stucky per trovare sovrapposizioni tra muri diversi, con gli sgomberi dei modelli e con la scena della Giudecca del 1997, misurato quanto un muro entra in uno sgombero ed elencato ogni anello separato sotto i 15 m². Generate le schede cambiate con featureCard di src/review-reader.js in inglese e in italiano e confrontati i gradi con le proprietà delle tessere, e aperte schede con un clic sulla mappa in Chrome locale (Playwright, canale chrome, headless, 1280 × 800) sulla build di npm run build servita da vite preview, con schermate alle inquadrature del percorso di continuità e a inquadrature ravvicinate a zoom 18. node --test test/i10-rebake.test.js test/dogana-later-editions.test.js test/dogana-c1729.test.js test/giudecca-1913-audit.test.js test/event-corroboration.test.js: 22 test su 22 superati. Schermate e script di lavoro sono rimasti in una cartella temporanea fuori dal checkout. Per la fila della fondamenta, ricalcolate le mediane CTRN nella sua sagoma da research/data/ctrn-venice.json.gz e letto alla massima risoluzione il panorama del Rijksmuseum RP-F-F01002-I (ritaglio IIIF a ovest del Redentore). Per l’estrazione n. 9, letti la fotografia del Rijksmuseum RP-F-F02137 (1851–1900) e la sospensione di I10, e misurati il punto fissato e il punto corretto rispetto alla sagoma ricomposta. Per il Molino Stucky, scaricati dal WMS nazionale l’indice dei voli MASE e le ortofoto delle serie 1994 e 2000 sul mulino."
+  },
+  "checked": {
+    "changes": {
+      "i9": {
+        "reader-notes": "research/data/giudecca-1997.json English observations rewritten (89 features); no bake output"
+      },
+      "i10": {
+        "added": 1,
+        "geometry": 3,
+        "height": 3
+      },
+      "dogana": "not in this area"
+    },
+    "i9ReaderNotes": {
+      "features": 119,
+      "distinctNotes": 52,
+      "italianMissing": 0,
+      "sampled": [
+        "giudecca-ex-fregnan-lot-1-ctrn-2826083-1997",
+        "giudecca-building-osm-138804274",
+        "giudecca-building-osm-138843483",
+        "giudecca-land-sacca-fisola-03",
+        "giudecca-building-osm-138804160",
+        "giudecca-square-osm-1490237956",
+        "giudecca-building-osm-791404735",
+        "giudecca-rio-san-biagio",
+        "giudecca-rio-ponte-longo",
+        "giudecca-building-osm-138803063"
+      ],
+      "check": "Each sampled card shows the rewritten English note and its Italian from research/data/giudecca-1997-notes-it.json, with the grades of the file in both languages. All 52 pairs were read: the English now states what the map shows, and the Italian says the same.",
+      "result": "pass"
+    },
+    "features": [
+      {
+        "id": "osm-20804210-f6726d0537930a01",
+        "name": "Molino Stucky",
+        "kind": [
+          "added"
+        ],
+        "cause": "molino-stucky",
+        "editions": "1997",
+        "before": "absent",
+        "after": "9,757.44 m², 11 m, held-envelope, CCDCCB, y118 (the same envelope as 1913 and Today)",
+        "orthophotos": {
+          "1994 series (B/W, AIMA)": "OI.DATEVOLO.1994 at the mill: frame 127160w, August 1996",
+          "2000 series (colour)": "OI.DATEVOLO.2000 at the mill: frame 127160, 9 July 1998",
+          "seen": "Both show the mill complex standing on the island between the Lavraneri and the Rio di San Biagio, with long shadows across the water that fit the surveyed eaves."
+        },
+        "ctrn": "Records centred in the outline with every vertex within 1.5 m: 18, lower median eaves 21.93 m, as the card says; so 11 m is a placeholder and height D is honest.",
+        "card": "EN and IT show CCDCCB as the tile carries and the same note; date sources MASE colour orthophoto of 9 July 1998 and the AIMA black-and-white orthophoto.",
+        "scene": "No overlap with any 1997 Giudecca scene building, water or square.",
+        "result": "pass"
+      },
+      {
+        "id": "osm-1388010670-43eb866cb603c690",
+        "name": "Giudecca 1913 draw 9, west of the Redentore",
+        "kind": [
+          "geometry",
+          "height"
+        ],
+        "cause": "landmark-plans",
+        "editions": "1997",
+        "before": "24.68 m², 3.71 m, osm-levels, CCCCCC, y13",
+        "after": "357.18 m², 4.9 m, lower median CTRN eaves (record 2813121), CCCCCC, y9",
+        "geometry": "Ends straight at the Redentore plan; no part inside the clearance; one ring.",
+        "card": "EN and IT agree; the card shows the tile’s grades.",
+        "result": "pass"
+      },
+      {
+        "id": "osm-19269850-a0fa32e2eb24a983",
+        "name": "Redentore friary block",
+        "kind": [
+          "geometry",
+          "height"
+        ],
+        "cause": "landmark-plans, pipeline-medians",
+        "editions": "1997",
+        "before": "6,112.26 m², 8.49 m, CTRN lower median, CCCCCC, y9",
+        "after": "6,408.34 m², 8.34 m, CTRN lower median, CCCCCC, y9",
+        "geometry": "The friary on the church’s east side is drawn again and the separate 45.1 m² piece the circle cut off is joined to the block; it reaches 0.107 m into the 0.25 m margin, one tile unit, and stays at least 0.14 m from the model.",
+        "result": "pass"
+      },
+      {
+        "id": "osm-23828290-631e6af086a09453",
+        "kind": [
+          "geometry"
+        ],
+        "cause": "landmark-plans",
+        "editions": "1997",
+        "before": "1,473.39 m², 8.69 m",
+        "after": "1,563.38 m², 8.69 m",
+        "geometry": "Ends straight at the Redentore plan with no part inside the clearance.",
+        "result": "pass"
+      },
+      {
+        "id": "osm-19269850-8f63d52bff5da220",
+        "kind": [
+          "height"
+        ],
+        "cause": "pipeline-medians",
+        "before": "8.45 m, ctrn-block-median, y27",
+        "after": "8.34 m, ctrn-block-median, CCCCCC, y27",
+        "result": "pass"
+      }
+    ],
+    "clearance": {
+      "polygon": "research/data/period-city/landmark-cutouts.json sites.redentore, the model plan plus 0.25 m, editions c1729–today",
+      "maxDepthIntoMarginM": {
+        "osm-19269850-a0fa32e2eb24a983": 0.107,
+        "others": 0
+      },
+      "modelWalls": "The Redentore model’s side bodies stand 17.0 m (src/landmark-churches.js), above every neighbour.",
+      "overlapsBetweenWallsWithin110m": "osm-19269850-8a51c325e78fecec | osm-19269850-a0fa32e2eb24a983: 0.25 m² in 1846–today, the same before I10",
+      "separateRingsUnder15M2": "none",
+      "scene1997": "giudecca-building-osm-138803429 (5.21 m) stands on 358.3 m² that the stock wall osm-19269850-a0fa32e2eb24a983 covers in Today and leaves to it in 1997; it lies 3.06 m from the clearance polygon"
+    },
+    "i9Text": {
+      "changed": 0,
+      "note": "The I9 bake changes no tile card of this row; its reader notes are checked under i9ReaderNotes."
+    },
+    "beforeShownAfterDate": "none: the Redentore model and its clearance start in c. 1729; the Stucky stands from c. 1886",
+    "failures": []
+  },
+  "observations": [
+    {
+      "kind": "wording",
+      "feature": "osm-20804210-f6726d0537930a01",
+      "text": {
+        "en": "The Stucky card names the orthophoto series, “of 1994” and “of 2000”, while the flights over the mill are August 1996 and 9 July 1998, the date the cited colour reference gives. Both bracket the edition, so date B stands; the card could give the flight dates.",
+        "it": "La scheda dello Stucky nomina le serie delle ortofoto, «del 1994» e «del 2000», mentre i voli sul mulino sono dell’agosto 1996 e del 9 luglio 1998, la data indicata dal riferimento a colori citato. Entrambi comprendono l’edizione, perciò la data B resta; la scheda potrebbe dare le date dei voli."
+      }
+    },
+    {
+      "kind": "geometry",
+      "feature": "osm-20804210-f6726d0537930a01, osm-23827960-75080402db68ff79",
+      "text": {
+        "en": "The Stucky envelope and its 8.16 m neighbour overlap by 0.58 m² along a 7 m edge, the same sliver as in 1913 and Today; it appears in 1997 only because the mill now stands, and it is not visible at the route cameras.",
+        "it": "L’ingombro dello Stucky e il vicino di 8,16 m si sovrappongono per 0,58 m² lungo un lato di 7 m, la stessa striscia del 1913 e di oggi; compare nel 1997 solo perché ora il mulino c’è, e non si vede dalle inquadrature del percorso."
+      }
+    },
+    {
+      "kind": "pre-existing",
+      "feature": "osm-23828290-e5d7a6c83c9af12d",
+      "text": {
+        "en": "In 1997 the fondamenta row draws only a 2.35 m² piece at 10.23 m (12.32907, 45.42525), as at the I10 base; I10 did not change it.",
+        "it": "Nel 1997 la fila della fondamenta disegna solo un pezzo di 2,35 m² a 10,23 m (12,32907, 45,42525), come nella base di I10; I10 non l’ha cambiato."
+      }
+    }
+  ],
+  "visual": {
+    "cameraPaths": [
+      "/?view=3d&era=1997&place=il-redentore&cam=12.33238%2C45.42495%2C17.8%2C0%2C0",
+      "/?view=3d&era=1997&place=il-redentore&cam=12.33238%2C45.42495%2C16.9%2C55%2C300",
+      "/?view=3d&era=1997&place=il-redentore&cam=12.33201%2C45.42476%2C18%2C60%2C90",
+      "/?view=3d&era=1997&place=il-redentore&cam=12.33235%2C45.42530%2C18%2C60%2C180",
+      "/?view=3d&era=1997&place=sacca-fisola&cam=12.31950%2C45.42830%2C16.8%2C55%2C200",
+      "/?view=3d&era=1997&place=sacca-fisola&cam=12.31900%2C45.42750%2C17.3%2C0%2C0",
+      "/?view=3d&era=1997&place=sacca-fisola&cam=12.318896%2C45.427706%2C18%2C0%2C0"
+    ]
+  },
+  "sources": [
+    "research/data/period-city/landmark-cutouts.json",
+    "research/data/ctrn-venice.json.gz",
+    "src/landmark-churches.js",
+    "https://commons.wikimedia.org/wiki/File:Venezia-Chiesa_del_redentore_alla_Giudecca,_RP-F-F02137.jpg",
+    "research/data/giudecca-1997.json",
+    "research/data/giudecca-1997-notes-it.json",
+    "public/city/giudecca-1997.geojson",
+    "https://wms.pcn.minambiente.it/ogc?map=/ms_ogc/WMS_v1.3/raster/ortofoto_bn_94.map&service=WMS&request=GetCapabilities",
+    "https://wms.pcn.minambiente.it/ogc?map=/ms_ogc/WMS_v1.3/raster/ortofoto_colore_00.map&service=WMS&request=GetCapabilities"
+  ],
+  "reviewedObjects": {
+    "public/city/tiles": "06f5cc30f67949493c140a77ac84c0802cf7f202",
+    "public/roofscape": "c236f6aad2410ae031b71aacf18182adf533bde7",
+    "research/data/period-city/tile-evidence.json": "972518fbf1e88e84bb256e927ea35e99e0ec8093",
+    "research/data/period-city/events.json": "8fbb2e153b22b725c471f0e3e340d534c6b7ffde",
+    "research/data/period-city/height-overrides.json": "f24c921a685111011f8e8a928d09b4445f55f49f",
+    "research/data/period-city/landmark-cutouts.json": "6af6e39859bf58b4c60fa6849f18475165dcc140",
+    "research/data/period-city/bell-towers.json": "66bfad72cf35cdb59a482ee833ab3a47c2c473ff",
+    "research/data/carried-back-height-checks.json": "6383f71d43fc1a6ffda54a5d6197f6b658024589",
+    "research/data/giudecca-1997.json": "0d78747e1c614cf66f385cf5322da92c958e9cdf",
+    "research/data/giudecca-1997-notes-it.json": "16b1852fae541eeb79ff58cc1ca155e8a195b2ba",
+    "public/city/giudecca-1997.geojson": "57771df02cec1cdf5e05e608c7e408bed6f2ac6d",
+    "src/city-evidence.js": "579837b83786b9a4f21cfe60ca3df949a95423c0",
+    "src/giudecca-1913-audit.js": "a963e67bb5bb33262a759eb56d30e83789698706",
+    "src/review-reader.js": "cb51d29465114a3c77cfde31ef99a266d04fb899",
+    "public/reviews/district-audits/bake-i9-corrections.json": "3a33e6358ea98587ffb8667f302663fc80f03059",
+    "public/reviews/district-audits/bake-i10-corrections.json": "a31cc7f00ed79a8106a262aeb10ff5083b471d4f",
+    "public/reviews/district-audits/continuity-route-2026-12.json": "a77b806e45f91510c963c245d6cf79f420edbc1c"
+  },
+  "registryEntry": {
+    "status": "passed",
+    "reviewer": "Independent I9–I10 recheck · Giudecca",
+    "date": "2026-12-10",
+    "note": {
+      "en": "The Molino Stucky now stands in 1997 on its 9,757 m² envelope at 11 m, graded CCDCCB: the MASE flights of August 1996 and 9 July 1998 both show the mill, and its long shadows fit the 21.93 m CTRN eaves that make 11 m a placeholder. The Redentore’s plan restores draw 9 at 357 m² and 4.9 m from CTRN 2813121 and straightens two neighbours, without overlapping the 1997 Giudecca scene. The I9 notes, rewritten in English, appear with the same meaning in both languages on all 10 cards sampled.",
+      "it": "Il Molino Stucky ora c’è nel 1997 sul suo ingombro di 9.757 m² a 11 m, con gradi CCDCCB: i voli MASE dell’agosto 1996 e del 9 luglio 1998 mostrano entrambi il mulino, e le sue ombre lunghe concordano con la gronda CTRN di 21,93 m che rende provvisori gli 11 m. La pianta del Redentore restituisce l’estrazione n. 9, 357 m² a 4,9 m dal record CTRN 2813121, e raddrizza due vicini, senza sovrapporsi alla scena della Giudecca del 1997. Le note di I9, riscritte in inglese, compaiono con lo stesso senso nelle due lingue su tutte le 10 schede campionate."
+    },
+    "record": "/reviews/district-audits/giudecca-1997-independent-recheck-2026-12-10-i9-i10.json"
+  }
+}

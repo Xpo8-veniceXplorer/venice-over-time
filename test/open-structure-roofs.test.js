@@ -85,7 +85,9 @@ test('the stone Rialto cites its span readings and dated roof depictions', () =>
   for (const [year, id, status, sourceIds] of [
     [1590, 'ponte-di-rialto-1590', 'corroborated', ['ponte-di-rialto-1590', 'rialto-dbi-da-ponte']],
     [1591, 'ponte-di-rialto-1592', 'contemporary-record',
-      ['ponte-di-rialto-1591', 'rialto-stringa-1604', 'rialto-inscription-1591', 'rialto-malgarotto-1592']],
+      ['ponte-di-rialto-1591', 'rialto-stringa-1604', 'rialto-inscription-1591', 'rialto-malgarotto-1592',
+        // The dated event list's own source for the same change (test/place-event-sources.test.js).
+        'period-city-event-rialto-stone-bridge-source-2']],
   ]) {
     const event = rialtoEvents.find(({ earliest }) => earliest === year)
     assert.deepEqual([event.id, event.latest, event.status, event.sourceIds], [id, year, status, sourceIds], String(year))

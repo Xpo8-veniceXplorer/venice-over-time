@@ -1,0 +1,397 @@
+{
+  "area": "san-marco",
+  "edition": "1913",
+  "key": "san-marco/1913",
+  "stage": "independent",
+  "status": "corrections-required",
+  "reviewer": "Independent I9 and I10 recheck · San Marco",
+  "date": "2026-12-10",
+  "note": {
+    "en": "I10 raised Palazzi Minotto and Barbarigo (epfl1808-6505) from 12.4 m to 17.2 m and Palazzo Bembo (epfl1808-4374) from 9.3 m to 18.9 m, graded C here, and both heights match the 1883 and 1880–81 Hallwyl photographs and CTRN records 2836139 (17.16 m) and 2847603 (18.89 m), with their roofs raised with them and no overlap with their neighbours. I9 moved the end of the Ala Napoleonica’s range on 4 walls from 1866 to 1847, as the 1847 Venezia e le sue lagune supports, but the cards cite only the Correr page, which gives neither 1810 nor 1847. A sample of 10 of the 562 text-only cards reads correctly in both languages.",
+    "it": "I10 ha alzato i palazzi Minotto e Barbarigo (epfl1808-6505) da 12,4 m a 17,2 m e palazzo Bembo (epfl1808-4374) da 9,3 m a 18,9 m, con grado C in questa edizione, ed entrambe le altezze corrispondono alle fotografie Hallwyl del 1883 e del 1880–81 e ai record CTRN 2836139 (17,16 m) e 2847603 (18,89 m), con i tetti alzati insieme ai muri e senza sovrapposizioni con i vicini. I9 ha spostato la fine dell’intervallo dell’Ala Napoleonica su 4 muri dal 1866 al 1847, come sostiene Venezia e le sue lagune del 1847, ma le schede citano solo la pagina del Correr, che non dà né il 1810 né il 1847. Un campione di 10 delle 562 schede cambiate solo nel testo si legge correttamente in entrambe le lingue."
+  },
+  "record": "/reviews/district-audits/san-marco-1913-independent-recheck-2026-12-10-i9-i10.json",
+  "reviewedHead": "edbff34204f9f228617fca777b42bed11936eb5d",
+  "rechecks": "/reviews/district-audits/san-marco-1913-independent-i9.json",
+  "scope": "The features that the I9 and I10 bakes changed in this row (bake-i9-corrections.json and bake-i10-corrections.json, perRow); the rest of the accepted row stands.",
+  "method": {
+    "en": "A re-check of only the features that the I9 and I10 bakes changed in this row, by a Claude agent (claude-opus-5-5) that built neither bake and wrote none of the row’s earlier review records, on branch recheck-i9-i10-east from edbff342. Read the I9 and I10 bake records (perRow, acceptedRowsTouched, holds), the I9 and I10 sections of research/notes/city/period-city.md, the audit’s second pass of 10 December 2026, events.json, event-surfaces.json, height-overrides.json, carried-back-height-checks.json, the continuity route’s finding bell-tower-roof-overlap and test/i10-rebake.test.js. Opened the sources behind each changed date: the encyclopaedia pages the cards cite, the Correr page, the OCR text of Venezia e le sue lagune (1847), vol. 2, part 2, pp. 374 and 398, and Cicogna’s Inscrizioni, vol. 3; for the heights, the two Hallwyl photographs on Wikimedia Commons at 3,840 px and the CTRN records in research/data/ctrn-venice.json.gz. Decoded every z16 building tile and, for I10, the tiles of the same cells at the base commit 23bb810d, and measured outlines, overlaps, strips and roof tiers in the bake’s metric frame on a 0.1–0.2 m grid. Rendered every changed card with featureCard in English and Italian and compared its six grades with the tile’s; sampled 10 text-only cards per row, or all where fewer. Ran npm run build and vite preview, and drove Google Chrome headless (Playwright, 1280 × 800) to the district cameras of src/review-cameras.js and to close cameras on each changed feature, opening the failing cards by a map click. Ran npm run lint, npm run typecheck and npm test.",
+    "it": "Una riverifica dei soli elementi che le elaborazioni I9 e I10 hanno cambiato in questa riga, svolta da un agente Claude (claude-opus-5-5) che non ha prodotto nessuna delle due elaborazioni né scritto alcuna delle precedenti schede di revisione della riga, sul ramo recheck-i9-i10-east da edbff342. Letti i registri delle elaborazioni I9 e I10 (perRow, acceptedRowsTouched, holds), le sezioni I9 e I10 di research/notes/city/period-city.md, il secondo passaggio della verifica del 10 dicembre 2026, events.json, event-surfaces.json, height-overrides.json, carried-back-height-checks.json, il rilievo bell-tower-roof-overlap del percorso di continuità e test/i10-rebake.test.js. Aperte le fonti di ogni data cambiata: le pagine dell’enciclopedia citate dalle schede, la pagina del Correr, il testo OCR di Venezia e le sue lagune (1847), vol. 2, parte 2, pp. 374 e 398, e le Inscrizioni di Cicogna, vol. 3; per le altezze, le due fotografie Hallwyl su Wikimedia Commons a 3.840 px e i record CTRN in research/data/ctrn-venice.json.gz. Decodificate tutte le tessere z16 degli edifici e, per I10, le tessere delle stesse celle al commit di base 23bb810d, misurando sagome, sovrapposizioni, strisce e livelli dei tetti nel sistema metrico dell’elaborazione su una griglia di 0,1–0,2 m. Generate con featureCard tutte le schede cambiate, in inglese e in italiano, confrontandone i sei gradi con quelli della tessera; campionate 10 schede cambiate solo nel testo per riga, o tutte dove sono meno. Eseguiti npm run build e vite preview, e guidato Google Chrome headless (Playwright, 1280 × 800) alle inquadrature di sestiere di src/review-cameras.js e a inquadrature ravvicinate su ogni elemento cambiato, aprendo con un clic sulla mappa le schede che non superano la verifica. Eseguiti npm run lint, npm run typecheck e npm test."
+  },
+  "checked": {
+    "i9": {
+      "datedRows": [
+        {
+          "id": "osm-1388006700-77e889127e35a22c",
+          "event": "ala-napoleonica-built",
+          "evidenceKey": "c62",
+          "kinds": [
+            "date"
+          ],
+          "rangeBefore": "1810–1866",
+          "rangeAfter": "1810–1847",
+          "eventDateGrade": "C",
+          "matchesEventsJson": true,
+          "cardLabel": "lead",
+          "cardSources": [
+            "Fondazione Musei Civici, Museo Correr: the building"
+          ],
+          "citedSourcesSupportRange": false,
+          "sameInBothLanguages": true,
+          "result": "fail",
+          "note": "events.json: 1810–1847, C, pending. The 1847 Venezia e le sue lagune, vol. 2, part 2, p. 374, has the wing “eretta nel 1810 dal cav. Giuseppe Soli” and describes it finished (OCR text read). The only source on the card is the Correr page, which gives neither 1810 nor 1847, only that the wing was finished in the nineteenth century under Austrian rule (opened 10 December 2026). The editions do not change: 1846, inside the range, already showed the wing."
+        },
+        {
+          "id": "osm-20658830-b818462088a70d73",
+          "event": "ala-napoleonica-built",
+          "evidenceKey": "c63",
+          "kinds": [
+            "date"
+          ],
+          "rangeBefore": "1810–1866",
+          "rangeAfter": "1810–1847",
+          "eventDateGrade": "C",
+          "matchesEventsJson": true,
+          "cardLabel": "lead",
+          "cardSources": [
+            "Fondazione Musei Civici, Museo Correr: the building"
+          ],
+          "citedSourcesSupportRange": false,
+          "sameInBothLanguages": true,
+          "result": "fail",
+          "note": "events.json: 1810–1847, C, pending. The 1847 Venezia e le sue lagune, vol. 2, part 2, p. 374, has the wing “eretta nel 1810 dal cav. Giuseppe Soli” and describes it finished (OCR text read). The only source on the card is the Correr page, which gives neither 1810 nor 1847, only that the wing was finished in the nineteenth century under Austrian rule (opened 10 December 2026). The editions do not change: 1846, inside the range, already showed the wing."
+        },
+        {
+          "id": "osm-23733090-75f796aeef7cc5a6",
+          "event": "ala-napoleonica-built",
+          "evidenceKey": "e115",
+          "kinds": [
+            "date"
+          ],
+          "rangeBefore": "1810–1866",
+          "rangeAfter": "1810–1847",
+          "eventDateGrade": "C",
+          "matchesEventsJson": true,
+          "cardLabel": "lead",
+          "cardSources": [
+            "Fondazione Musei Civici, Museo Correr: the building"
+          ],
+          "citedSourcesSupportRange": false,
+          "sameInBothLanguages": true,
+          "result": "fail",
+          "note": "events.json: 1810–1847, C, pending. The 1847 Venezia e le sue lagune, vol. 2, part 2, p. 374, has the wing “eretta nel 1810 dal cav. Giuseppe Soli” and describes it finished (OCR text read). The only source on the card is the Correr page, which gives neither 1810 nor 1847, only that the wing was finished in the nineteenth century under Austrian rule (opened 10 December 2026). The editions do not change: 1846, inside the range, already showed the wing."
+        },
+        {
+          "id": "osm-66393180-97159c7b0f21cecd",
+          "event": "ala-napoleonica-built",
+          "evidenceKey": "e115",
+          "kinds": [
+            "date"
+          ],
+          "rangeBefore": "1810–1866",
+          "rangeAfter": "1810–1847",
+          "eventDateGrade": "C",
+          "matchesEventsJson": true,
+          "cardLabel": "lead",
+          "cardSources": [
+            "Fondazione Musei Civici, Museo Correr: the building"
+          ],
+          "citedSourcesSupportRange": false,
+          "sameInBothLanguages": true,
+          "result": "fail",
+          "note": "events.json: 1810–1847, C, pending. The 1847 Venezia e le sue lagune, vol. 2, part 2, p. 374, has the wing “eretta nel 1810 dal cav. Giuseppe Soli” and describes it finished (OCR text read). The only source on the card is the Correr page, which gives neither 1810 nor 1847, only that the wing was finished in the nineteenth century under Austrian rule (opened 10 December 2026). The editions do not change: 1846, inside the range, already showed the wing."
+        }
+      ]
+    },
+    "i10": {
+      "heights": [
+        {
+          "id": "epfl1808-6505",
+          "building": "Palazzi Minotto and Barbarigo",
+          "kinds": [
+            "height",
+            "source",
+            "text"
+          ],
+          "heightBeforeM": 12.4,
+          "heightAfterM": 17.2,
+          "heightGrade": "C",
+          "gradesTile": "CCCCCC",
+          "gradesCard": "CCCCCC",
+          "evidenceKey": "p256",
+          "heightMethod": "dated-photograph",
+          "roofTier": {
+            "baseM": 17.2,
+            "topM": 18.15
+          },
+          "ridgeTopM": 19.0,
+          "photograph": {
+            "source": "hallwyl-panorama-salute-1883",
+            "commonsDate": "1883",
+            "readAtPx": 3840,
+            "seen": "East of Ca’ Corner della Ca’ Granda: a narrow front of four levels with a dormer, then a broader front of five levels with Gothic windows, two balconied levels and a water door, its eaves above the narrow front’s.",
+            "matchesReading": true
+          },
+          "ctrn": {
+            "2836139": {
+              "piede": 1.03,
+              "gronda": 18.19,
+              "altezza": 17.16
+            },
+            "2834316": {
+              "piede": 0.81,
+              "gronda": 15.19,
+              "altezza": 14.38
+            }
+          },
+          "neighbours": {
+            "epfl1808-6494": {
+              "heightM": 12.4,
+              "sharedEdgeM": 41.5,
+              "overlapM2": 0.24
+            },
+            "osm-19269730-8a043ee567f3c280": {
+              "heightM": 28.84,
+              "name": "Ca’ Corner della Ca’ Granda"
+            }
+          },
+          "continuity1997": "The 1997 walls on the parcel stand at 15.34 m (CTRN 2836134) and 18.19 m (CTRN 2836140).",
+          "result": "pass",
+          "note": "The 0.24 m² overlap with epfl1808-6494 is tile rounding along the shared edge. The note says that the narrow house is drawn about 3 m too high, which the 14.38 m record confirms. The card opens with the parcel pipeline’s superseded sentence (“Height inferred from the footprint area: 4 storeys…”) before “The eaves are drawn at 17.2 m, in place of the parcel pipeline’s estimate”."
+        },
+        {
+          "id": "epfl1808-4374",
+          "building": "Palazzo Bembo, Riva del Carbon",
+          "kinds": [
+            "height",
+            "source",
+            "text"
+          ],
+          "heightBeforeM": 9.3,
+          "heightAfterM": 18.9,
+          "heightGrade": "C",
+          "gradesTile": "CCCCCC",
+          "gradesCard": "CCCCCC",
+          "evidenceKey": "p257",
+          "heightMethod": "dated-photograph",
+          "roofTier": {
+            "baseM": 18.9,
+            "topM": 19.85
+          },
+          "ridgeTopM": 20.7,
+          "photograph": {
+            "source": "hallwyl-rialto-1880",
+            "commonsDate": "1880–1881",
+            "readAtPx": 3840,
+            "seen": "From downstream, the Gothic front beside the Dolfin Manin portico reaches about the level of that palace’s main cornice; the mooring posts hide its lower floors.",
+            "matchesReading": true
+          },
+          "ctrn": {
+            "2847603": {
+              "piede": 1.02,
+              "gronda": 19.91,
+              "altezza": 18.89
+            }
+          },
+          "neighbours": {
+            "epfl1808-4385": {
+              "heightM": 15.5,
+              "sharedEdgeM": 22.5,
+              "overlapM2": 0
+            }
+          },
+          "continuity1997": "The 1997 and Today wall on the parcel, osm-3121113672-95575cf6b32e6158, stands at 19.91 m from the same CTRN record (eaves above the datum).",
+          "result": "pass",
+          "note": "The card opens with the parcel pipeline’s superseded sentence (“Height inferred from 1 similar nearby surveyed footprint with 3 storeys…”) before “The eaves are drawn at 18.9 m, in place of the parcel pipeline’s estimate”."
+        }
+      ],
+      "test": "test/i10-rebake.test.js, “the heights read from dated photographs stand on their walls with the photograph on the card”, passes."
+    },
+    "grades": {
+      "featuresChanged": 567,
+      "cardRendersCompared": 1134,
+      "mismatches": 0,
+      "what": "Every feature that I9 or I10 changed in this row (date, grade, event, source, height, geometry and text kinds): the six grades in the English and Italian card header equal the tile’s."
+    },
+    "textSample": {
+      "sampled": "10 of 562",
+      "checks": "Both languages show the I9 wording of the record; no leftover “la unità”, “il 8x%”, “il ottavo”, “dal CTRN”, “1 sagome” or plural “1 … footprints”, and no doubled word; the numbers of the English and Italian notes agree.",
+      "cards": [
+        {
+          "id": "epfl1808-1",
+          "record": "p5",
+          "change": "note.en: footprints → footprint | note.it: sagome simili vicine rilevate: → sagoma simile vicina rilevata:",
+          "numbersMatch": true,
+          "bothLanguagesShowChange": true
+        },
+        {
+          "id": "epfl1808-12526",
+          "record": "p5",
+          "change": "note.en: footprints → footprint | note.it: sagome simili vicine rilevate: → sagoma simile vicina rilevata:",
+          "numbersMatch": true,
+          "bothLanguagesShowChange": true
+        },
+        {
+          "id": "epfl1808-14224",
+          "record": "p13",
+          "change": "note.en: footprints → footprint | note.it: sagome simili vicine rilevate: → sagoma simile vicina rilevata:",
+          "numbersMatch": true,
+          "bothLanguagesShowChange": true
+        },
+        {
+          "id": "epfl1808-1925",
+          "record": "p5",
+          "change": "note.en: footprints → footprint | note.it: sagome simili vicine rilevate: → sagoma simile vicina rilevata:",
+          "numbersMatch": true,
+          "bothLanguagesShowChange": true
+        },
+        {
+          "id": "epfl1808-3450",
+          "record": "p13",
+          "change": "note.en: footprints → footprint | note.it: sagome simili vicine rilevate: → sagoma simile vicina rilevata:",
+          "numbersMatch": true,
+          "bothLanguagesShowChange": true
+        },
+        {
+          "id": "epfl1808-5120",
+          "record": "p5",
+          "change": "note.en: footprints → footprint | note.it: sagome simili vicine rilevate: → sagoma simile vicina rilevata:",
+          "numbersMatch": true,
+          "bothLanguagesShowChange": true
+        },
+        {
+          "id": "epfl1808-6447",
+          "record": "p13",
+          "change": "note.en: footprints → footprint | note.it: sagome simili vicine rilevate: → sagoma simile vicina rilevata:",
+          "numbersMatch": true,
+          "bothLanguagesShowChange": true
+        },
+        {
+          "id": "epfl1808-6631",
+          "record": "p212",
+          "change": "",
+          "numbersMatch": true,
+          "bothLanguagesShowChange": true
+        },
+        {
+          "id": "epfl1808-6956",
+          "record": "p5",
+          "change": "note.en: footprints → footprint | note.it: sagome simili vicine rilevate: → sagoma simile vicina rilevata:",
+          "numbersMatch": true,
+          "bothLanguagesShowChange": true
+        },
+        {
+          "id": "epfl1808-7138",
+          "record": "p25",
+          "change": "",
+          "numbersMatch": true,
+          "bothLanguagesShowChange": true
+        }
+      ],
+      "result": "pass"
+    }
+  },
+  "failures": [
+    {
+      "feature": [
+        "osm-1388006700-77e889127e35a22c",
+        "osm-20658830-b818462088a70d73",
+        "osm-23733090-75f796aeef7cc5a6",
+        "osm-66393180-97159c7b0f21cecd"
+      ],
+      "edition": "1913",
+      "camera": "/?era=1913&view=3d&cam=12.337253,45.433666,18.00,0.0,0.0",
+      "click": [
+        640,
+        368
+      ],
+      "attribute": "date (dated-change row)",
+      "cause": {
+        "en": "The row prints 1810–1847, the range I9 published for ala-napoleonica-built, but cites only the Correr page, which gives neither 1810 nor 1847; both years come from Venezia e le sue lagune (1847), vol. 2, part 2, p. 374, with the encyclopaedia’s Procuratie Nuove page for 1810, which the card does not cite.",
+        "it": "La riga riporta 1810–1847, l’intervallo che I9 ha pubblicato per ala-napoleonica-built, ma cita solo la pagina del Correr, che non dà né il 1810 né il 1847; entrambi gli anni vengono da Venezia e le sue lagune (1847), vol. 2, parte 2, p. 374, con la pagina dell’enciclopedia sulle Procuratie Nuove per il 1810, che la scheda non cita."
+      },
+      "proposedFix": "Cite the account that gives the changed year beside the baked source, as src/pipeline-evidence.js already does for Santa Maria della Fava and Santa Maria Nova (datedBy): Venezia e le sue lagune (1847), vol. 2, part 2, p. 374, https://archive.org/details/veneziaelesuelag22corr/page/n391/mode/1up. No re-bake is needed."
+    }
+  ],
+  "observations": [
+    {
+      "feature": "epfl1808-6639",
+      "edition": "1913",
+      "camera": "/?era=1913&view=3d&cam=12.33522,45.43688,18.00,60.0,80.0",
+      "blocking": false,
+      "en": "The palace next to Palazzo Bembo across Calle Bembo, on CTRN 2846311 (18.09 m above the foot), is drawn as 1808 parcel epfl1808-6639 at 12.4 m, the palazzo storey rule. With Bembo now at 18.9 m it stands 6.5 m lower, although the 1880–81 photograph that grades Bembo shows Bembo’s front reaching the main cornice of Sansovino’s Palazzo Dolfin Manin next door. The parcel’s height did not change in I10; it is a candidate for the same check against LSH 103014 in the next height wave.",
+      "it": "Il palazzo accanto a palazzo Bembo oltre la calle Bembo, sul record CTRN 2846311 (18,09 m sopra il piede), è disegnato come particella del 1808 epfl1808-6639 a 12,4 m, secondo la regola dei piani dei palazzi. Con Bembo ora a 18,9 m risulta più basso di 6,5 m, benché la fotografia del 1880–81 che dà il grado a Bembo mostri il fronte di Bembo arrivare al cornicione principale di palazzo Dolfin Manin del Sansovino accanto. L’altezza della particella non è cambiata in I10; è candidata alla stessa verifica su LSH 103014 nella prossima tornata delle altezze."
+    },
+    {
+      "feature": "research/data/carried-back-height-checks.json, public/reviews/district-audits/bake-i10-corrections.json",
+      "blocking": false,
+      "en": "The two palaces’ rows in the height checks now say “applied” but keep \"grade\": \"C\" and the sentence that the fix waits for the next bake wave, while height-overrides.json and the tiles grade c. 1886 B. The I10 record’s hold “Editions without a photograph reading” still says that those rows record the fixes as proposed.",
+      "it": "Le righe dei due palazzi nelle verifiche delle altezze dicono ora «applied» ma mantengono \"grade\": \"C\" e la frase secondo cui la correzione attende la prossima tornata, mentre height-overrides.json e le tessere danno al 1886 circa il grado B. La sospensione «Editions without a photograph reading» del registro I10 dice ancora che quelle righe registrano le correzioni come proposte."
+    }
+  ],
+  "visual": {
+    "browser": "Google Chrome (Playwright, PLAYWRIGHT_CHROMIUM_CHANNEL=chrome), headless, --enable-unsafe-swiftshader",
+    "viewport": {
+      "width": 1280,
+      "height": 800
+    },
+    "cameraPaths": [
+      "/?era=1913&view=3d&cam=12.3345,45.4345,14.6,35,78",
+      "/?era=1913&view=3d&cam=12.32894,45.43169,17.05,52,238",
+      "/?era=1913&view=3d&cam=12.337253,45.433666,18.00,0.0,0.0",
+      "/?era=1913&place=santa-maria-della-salute&view=3d&cam=12.33270,45.43160,17.90,60.0,300.0",
+      "/?era=1913&place=ponte-di-rialto&view=3d&cam=12.33522,45.43688,18.00,60.0,80.0",
+      "/?era=1913&place=ponte-di-rialto&view=3d&cam=12.33522,45.43688,18.00,0.0,0.0"
+    ],
+    "errors": 0
+  },
+  "sources": [
+    "public/reviews/district-audits/bake-i9-corrections.json",
+    "public/reviews/district-audits/bake-i10-corrections.json",
+    "research/notes/city/period-city.md",
+    "research/notes/city/event-sources-audit.md",
+    "research/data/period-city/events.json",
+    "research/data/period-city/tile-evidence.json",
+    "https://correr.visitmuve.it/en/building-and-history/",
+    "https://archive.org/details/veneziaelesuelag22corr/page/n391/mode/1up",
+    "src/pipeline-evidence.js",
+    "research/data/period-city/height-overrides.json",
+    "research/data/carried-back-height-checks.json",
+    "research/data/ctrn-venice.json.gz",
+    "https://commons.wikimedia.org/wiki/File:Fotografi_%C3%B6ver_Venedig_-_Hallwylska_museet_-_107355.tif",
+    "https://commons.wikimedia.org/wiki/File:Fotografi_av_Canal_Grande_och_Rialtobron_i_Venedig_-_Hallwylska_museet_-_103014.tif",
+    "https://en.wikipedia.org/wiki/Palazzo_Bembo",
+    "test/i10-rebake.test.js"
+  ],
+  "reviewedObjects": {
+    "public/city/tiles": "06f5cc30f67949493c140a77ac84c0802cf7f202",
+    "public/roofscape": "c236f6aad2410ae031b71aacf18182adf533bde7",
+    "research/data/period-city/tile-evidence.json": "972518fbf1e88e84bb256e927ea35e99e0ec8093",
+    "research/data/period-city/events.json": "8fbb2e153b22b725c471f0e3e340d534c6b7ffde",
+    "research/data/period-city/event-surfaces.json": "c42cc18c6c2fbc97869654c187b4e45194c7902c",
+    "research/data/period-city/height-overrides.json": "f24c921a685111011f8e8a928d09b4445f55f49f",
+    "research/data/carried-back-height-checks.json": "6383f71d43fc1a6ffda54a5d6197f6b658024589",
+    "research/data/period-city/bell-towers.json": "66bfad72cf35cdb59a482ee833ab3a47c2c473ff",
+    "research/data/ctrn-venice.json.gz": "e48b52a3a4a545f46889ff7d62980a68f5b03fd7",
+    "public/reviews/district-audits/bake-i9-corrections.json": "3a33e6358ea98587ffb8667f302663fc80f03059",
+    "public/reviews/district-audits/bake-i10-corrections.json": "a31cc7f00ed79a8106a262aeb10ff5083b471d4f",
+    "public/reviews/district-audits/continuity-route-2026-12.json": "a77b806e45f91510c963c245d6cf79f420edbc1c",
+    "src/review-reader.js": "cb51d29465114a3c77cfde31ef99a266d04fb899",
+    "src/pipeline-evidence.js": "073228dcdd6509076558c37ab002a5f5bac3bfad",
+    "src/event-corroboration.js": "fc9fd9c3a9754a5ed2ad78d1fcf8ed15db5e0f1c",
+    "src/evidence-revisions.js": "83cad3ffeb383736e85d00a7ea3a5a5e78735901",
+    "test/i10-rebake.test.js": "217311f1ae12d6d1b4bfb88427a46c7396fc463e",
+    "research/notes/city/event-sources-audit.md": "38aa0962fe849042eb8c1da7d8e3e3afc283b789",
+    "research/notes/city/period-city.md": "d5578ed74cd4bb3e9cc34cf03c2c6b2f1211a280"
+  },
+  "registryEntry": {
+    "status": "corrections-required",
+    "reviewer": "Independent I9 and I10 recheck · San Marco",
+    "date": "2026-12-10",
+    "note": {
+      "en": "I10 raised Palazzi Minotto and Barbarigo (epfl1808-6505) from 12.4 m to 17.2 m and Palazzo Bembo (epfl1808-4374) from 9.3 m to 18.9 m, graded C here, and both heights match the 1883 and 1880–81 Hallwyl photographs and CTRN records 2836139 (17.16 m) and 2847603 (18.89 m), with their roofs raised with them and no overlap with their neighbours. I9 moved the end of the Ala Napoleonica’s range on 4 walls from 1866 to 1847, as the 1847 Venezia e le sue lagune supports, but the cards cite only the Correr page, which gives neither 1810 nor 1847. A sample of 10 of the 562 text-only cards reads correctly in both languages.",
+      "it": "I10 ha alzato i palazzi Minotto e Barbarigo (epfl1808-6505) da 12,4 m a 17,2 m e palazzo Bembo (epfl1808-4374) da 9,3 m a 18,9 m, con grado C in questa edizione, ed entrambe le altezze corrispondono alle fotografie Hallwyl del 1883 e del 1880–81 e ai record CTRN 2836139 (17,16 m) e 2847603 (18,89 m), con i tetti alzati insieme ai muri e senza sovrapposizioni con i vicini. I9 ha spostato la fine dell’intervallo dell’Ala Napoleonica su 4 muri dal 1866 al 1847, come sostiene Venezia e le sue lagune del 1847, ma le schede citano solo la pagina del Correr, che non dà né il 1810 né il 1847. Un campione di 10 delle 562 schede cambiate solo nel testo si legge correttamente in entrambe le lingue."
+    },
+    "record": "/reviews/district-audits/san-marco-1913-independent-recheck-2026-12-10-i9-i10.json"
+  }
+}

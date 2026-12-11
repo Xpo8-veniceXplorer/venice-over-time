@@ -11,12 +11,12 @@ from period_city.slots import following, preceding
 ROOT = Path(__file__).resolve().parents[1]
 EDITION = 6
 APPROVED = json.loads((ROOT / 'research/data/giudecca-1997.json').read_text())['features']
-# These stock IDs are single envelopes for the two ex-Fregnan lots and
-# the restored mill. The neighboring industrial roof has a different ID.
+# These stock IDs are single envelopes for the two ex-Fregnan lots. The scene has no building for the Molino Stucky,
+# which both orthophotos show (research/data/period-city/post-1997.json, molino-stucky-hotel), so its stock envelope,
+# osm-20804210-f6726d0537930a01, stands in 1997 as in 1913 and Today.
 HELD_ENVELOPES = {
     'osm-20804210-d6f167d0264d1558',
     'osm-20804210-7fffe6c949b2c3d5',
-    'osm-20804210-f6726d0537930a01',
 }
 
 

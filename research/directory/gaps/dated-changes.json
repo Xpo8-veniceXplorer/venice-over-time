@@ -1,0 +1,55 @@
+[
+  {
+    "id": "dated-changes-corroboration",
+    "areaEditions": [
+      "cannaregio/c1729",
+      "cannaregio/1846",
+      "cannaregio/c1863",
+      "cannaregio/1997",
+      "cannaregio/today",
+      "castello/1500",
+      "castello/c1729",
+      "castello/1846",
+      "castello/1913",
+      "castello/1997",
+      "castello/today",
+      "dorsoduro/c1729",
+      "dorsoduro/1846",
+      "dorsoduro/c1886",
+      "dorsoduro/1997",
+      "san-marco/c1729",
+      "san-marco/1846",
+      "san-marco/c1863",
+      "san-marco/1913",
+      "san-marco/1997",
+      "san-polo/c1729",
+      "san-polo/1846",
+      "santa-croce/c1729",
+      "santa-croce/1846",
+      "santa-croce/c1863",
+      "santa-croce/c1886",
+      "santa-croce/1913",
+      "santa-croce/1997",
+      "giudecca/c1729",
+      "giudecca/1846",
+      "giudecca/c1863",
+      "giudecca/c1886",
+      "giudecca/1913",
+      "giudecca/1997",
+      "giudecca/today"
+    ],
+    "status": "source",
+    "text": {
+      "en": "119 of the 230 dated changes in the event list have neither a primary record nor two independent sources that support both ends of their range, so their dates stay at grade C. Each one’s corroborationPending field in research/data/period-city/events.json says what is missing.",
+      "it": "119 delle 230 trasformazioni datate dell’elenco degli eventi non hanno né un documento primario né due fonti indipendenti che sostengano entrambi gli estremi dell’intervallo, perciò le loro date restano al grado C. Per ciascuna il campo corroborationPending di research/data/period-city/events.json indica che cosa manca."
+    },
+    "settle": {
+      "en": "For each event, a primary record, such as a works record, decree, dated survey, dated photograph or contemporary report, or a second source independent of the first that dates both ends of its range.",
+      "it": "Per ciascun evento, un documento primario, come un fascicolo di lavori, un decreto, un rilievo datato, una fotografia datata o una cronaca coeva, oppure una seconda fonte indipendente dalla prima che dati entrambi gli estremi dell’intervallo."
+    },
+    "notes": [
+      "research/notes/city/event-sources-audit.md",
+      "research/notes/city/period-city-events.md"
+    ]
+  }
+]

@@ -2,12 +2,30 @@ import { LatheGeometry, SphereGeometry, Vector2 } from 'three'
 import { LandmarkGeometry } from './landmark-geometry.js'
 import { doganaEvidence } from './dogana-c1729-evidence.js'
 
-// The warehouse wall stands at the 12.4 m that the parcel pipeline estimates for the 1808 roof unit of parcel 5769
-// (public/reviews/district-audits/bake-i4-corrections.json). The tower is drawn on a 5 m base and lifted onto it.
-export const doganaWarehouseHeight = 12.4
+// The warehouse wall the platform stands on in each edition's city tiles (public/city/tiles/16/35013/23463.pbf).
+// In c. 1729 the present outline is kept under the tower at the 12.4 m that the parcel pipeline estimates for the
+// 1808 roof unit of parcel 5769 (public/reviews/district-audits/bake-i4-corrections.json). From 1846 to 1913 the
+// 1808 parcels stop about 1 m short of the surveyed tower, so it stands on the east end of the apex parcel 5770,
+// at the same estimate, 6.6 m north-west of the surveyed point: the nearest point where the whole platform rests
+// on that wall. In 1997 and Today the wall takes the 8.96 m eaves that CTRN surveys for the warehouse.
+const surveyed = /** @type {[number, number]} */ ([12.336856, 45.430914])
+const onParcel5770 = /** @type {[number, number]} */ ([12.336793, 45.430953])
+const outline = { wallId: 'osm-19269730-6bfe1bc016e5b557', coordinate: surveyed }
+const parcel5770 = { wallId: 'epfl1808-5770', height: 12.4, coordinate: onParcel5770 }
+export const doganaSeats = {
+  c1729: { ...outline, height: 12.4 },
+  '1846': parcel5770,
+  c1863: parcel5770,
+  c1886: parcel5770,
+  '1913': parcel5770,
+  '1997': { ...outline, height: 8.96 },
+  today: { ...outline, height: 8.96 },
+}
+// The tower is drawn on a 5 m base and lifted onto the wall.
 const drawnBase = 5
 
-function belvedere() {
+/** @param {number} wallHeight */
+function belvedere(wallHeight) {
   const g = new LandmarkGeometry()
   // The warehouse wall supplies the base below the terrace. Its roof
   // remains visible around the modeled tower.
@@ -45,15 +63,20 @@ function belvedere() {
   sphere(.08, 0, 23.03, .17, 'bronze')
   g.profile([[-.55, 23.08], [-.7, 23.54], [-1.18, 23.17], [-1.26, 22.78], [-.96, 22.63]], 0, .13, 'bronze')
   const model = g.finish('Dogana da Mar belvedere')
-  for (const mesh of /** @type {import('three').Mesh[]} */ (model.children)) mesh.geometry.translate(0, 0, doganaWarehouseHeight - drawnBase)
+  for (const mesh of /** @type {import('three').Mesh[]} */ (model.children)) mesh.geometry.translate(0, 0, wallHeight - drawnBase)
   return model
 }
 
-export const doganaC1729 = {
-  id: doganaEvidence.id,
-  coordinate: /** @type {[number, number]} */ ([12.336856, 45.430914]),
-  bearing: -99,
-  pickable: true,
-  checkExtrusions: true,
-  build: belvedere,
+/** The belvedere and crown from c. 1729, after the warehouses were completed in 1682, to Today. @param {string} eraId */
+export function doganaFor(eraId) {
+  const seat = Object.hasOwn(doganaSeats, eraId) ? doganaSeats[/** @type {keyof typeof doganaSeats} */ (eraId)] : undefined
+  if (!seat) return
+  return {
+    id: doganaEvidence.id,
+    coordinate: seat.coordinate,
+    bearing: -99,
+    pickable: true,
+    checkExtrusions: true,
+    build: () => belvedere(seat.height),
+  }
 }

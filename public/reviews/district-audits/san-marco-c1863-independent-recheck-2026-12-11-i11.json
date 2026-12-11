@@ -1,0 +1,429 @@
+{
+  "area": "san-marco",
+  "edition": "c1863",
+  "key": "san-marco/c1863",
+  "stage": "independent",
+  "status": "corrections-required",
+  "reviewer": "Independent I11 recheck · San Marco",
+  "date": "2026-12-11",
+  "note": {
+    "en": "The 4 Ala Napoleonica walls now cite Venezia e le sue lagune (1847), p. 374, and the Procuratie Nuove encyclopaedia page for 1810–1847, and the 84 dated-change rows of the cards I11 changed cite each linked source of their 8 events once, under the right label, in both languages. Palazzo Dolfin Manin (epfl1808-6639) now stands at 18.09 m, the eaves of CTRN 2846311, graded C, and its roof rose with it. Its canal front over the portico, which the 1880–81 photograph shows rising in one plane to the main cornice, is still the separate parcel epfl1808-6640 at 9.3 m, so a 3.7 m deep strip stands 8.79 m below the palace behind it.",
+    "it": "I 4 muri dell’Ala Napoleonica citano ora Venezia e le sue lagune (1847), p. 374, e la voce dell’enciclopedia sulle Procuratie Nuove per il 1810–1847, e le 84 righe dei cambiamenti datati delle schede cambiate da I11 citano una volta ciascuna fonte collegata dei loro 8 eventi, sotto la dicitura giusta, in entrambe le lingue. Palazzo Dolfin Manin (epfl1808-6639) sta ora a 18,09 m, la gronda del record CTRN 2846311, con grado C, e il tetto è salito con i muri. Il fronte sul canale sopra il portico, che la fotografia del 1880–81 mostra salire in un solo piano fino al cornicione principale, è ancora la particella separata epfl1808-6640 a 9,3 m, perciò una striscia profonda 3,7 m sta 8,79 m più in basso del palazzo retrostante."
+  },
+  "record": "/reviews/district-audits/san-marco-c1863-independent-recheck-2026-12-11-i11.json",
+  "reviewedHead": "0ca977d637c76d36cdd2f832b3c513a520a20ca4",
+  "rechecks": "/reviews/district-audits/san-marco-c1863-independent-recheck-2026-12-10-i9-i10.json",
+  "scope": "The I9 and I10 re-check failures of this row and the features that the I11 bake changed in it (bake-i11-corrections.json, perRow and surfaces), with Palazzo Dolfin Manin and its neighbours at the Riva del Carbon; the rest of the accepted row stands.",
+  "method": {
+    "en": "A re-check of the I11 bake by a Claude agent (claude-opus-5-5) that built none of the I9, I10 or I11 bakes and wrote none of the row’s earlier review records, on branch recheck-i11-east from 0ca977d6. Read the row’s I9 and I10 re-check record, the I11 bake record (entries, perRow, surfaces, holds), the I11 section of research/notes/city/period-city.md, src/event-citations.js, test/i11-rebake.test.js and test/dated-change-rule.test.js, and took each event’s basis and linked sources from events.json under that rule. Rendered every feature and event site that I11 changed in the row with featureCard in English and Italian, compared each dated-change row’s label and links with events.json, looked for any link listed twice in one list and compared the six card grades with the tile’s; then read a seeded sample of 10 of those cards in both languages. Checked with the archive.org page maps and full-text search that each changed citation lands on the page it names. For Palazzo Dolfin Manin, read the Hallwyl photograph LSH 103014 on Wikimedia Commons at 3,840 px and the CTRN records in research/data/ctrn-venice.json.gz, decoded the z16 building tiles and roofscape chunk 0_0 at this commit and at the base commit 213dc304, and measured outlines, shared edges, overlaps, slivers and roof heights in UTM 33N with Shapely. Ran npm run build and vite preview, and drove Google Chrome headless (Playwright, 1280 × 800) to the cameras of the I9 and I10 failures and to the Riva del Carbon, opening each card by a map click at / and /it/. Ran npm run lint, npm run typecheck and npm test.",
+    "it": "Una riverifica dell’elaborazione I11 svolta da un agente Claude (claude-opus-5-5) che non ha prodotto nessuna delle elaborazioni I9, I10 e I11 né scritto alcuna delle precedenti schede di revisione della riga, sul ramo recheck-i11-east da 0ca977d6. Letti la scheda di riverifica I9 e I10 della riga, il registro dell’elaborazione I11 (entries, perRow, surfaces, holds), la sezione I11 di research/notes/city/period-city.md, src/event-citations.js, test/i11-rebake.test.js e test/dated-change-rule.test.js, ricavando da events.json, secondo quella regola, la base e le fonti collegate di ogni evento. Generate con featureCard, in inglese e in italiano, le schede di tutti gli elementi e i siti di eventi che I11 ha cambiato nella riga, confrontando la dicitura e i collegamenti di ogni riga dei cambiamenti datati con events.json, cercando collegamenti ripetuti in uno stesso elenco e confrontando i sei gradi della scheda con quelli della tessera; poi letto in entrambe le lingue un campione di 10 di quelle schede in ordine fisso. Verificato con le mappe delle pagine e la ricerca nel testo di archive.org che ogni citazione cambiata porti alla pagina che indica. Per palazzo Dolfin Manin, letti la fotografia Hallwyl LSH 103014 su Wikimedia Commons a 3.840 px e i record CTRN in research/data/ctrn-venice.json.gz, decodificate le tessere z16 degli edifici e il blocco 0_0 dei tetti a questo commit e al commit di base 213dc304, misurando in UTM 33N con Shapely sagome, lati in comune, sovrapposizioni, fessure e altezze dei tetti. Eseguiti npm run build e vite preview, e guidato Google Chrome headless (Playwright, 1280 × 800) alle inquadrature delle mancanze I9 e I10 e alla riva del Carbon, aprendo ogni scheda con un clic sulla mappa in / e in /it/. Eseguiti npm run lint, npm run typecheck e npm test."
+  },
+  "checked": {
+    "i11": {
+      "failuresRechecked": [
+        {
+          "previousFailure": [
+            "osm-1388006700-77e889127e35a22c",
+            "osm-20658830-b818462088a70d73",
+            "osm-23733090-75f796aeef7cc5a6",
+            "osm-66393180-97159c7b0f21cecd"
+          ],
+          "event": "ala-napoleonica-built",
+          "evidenceKeys": [
+            "c62",
+            "c63",
+            "e115"
+          ],
+          "printed": "1810–1847",
+          "eventDateGrade": "C",
+          "basis": "pending",
+          "expectedLabel": {
+            "en": "Primary record or independent corroboration needed",
+            "it": "Serve una fonte primaria o una conferma indipendente"
+          },
+          "cardLabel": {
+            "en": "Primary record or independent corroboration needed",
+            "it": "Serve una fonte primaria o una conferma indipendente"
+          },
+          "cardSources": [
+            "Fondazione Musei Civici, Museo Correr: the building",
+            "Wikipedia (it), Procuratie Nuove",
+            "Venezia e le sue lagune, vol. 2, part 2 (Venezia, 1847), p. 374"
+          ],
+          "yearsAndSources": {
+            "1810": "Venezia e le sue lagune (1847), p. 374, and Wikipedia (it), Procuratie Nuove",
+            "1847": "Venezia e le sue lagune (1847), p. 374 (the wing described finished)"
+          },
+          "linksLandOnCitedPage": true,
+          "repeatedLinks": 0,
+          "sameInBothLanguages": true,
+          "browser": {
+            "camera": "/?era=c1863&view=3d&cam=12.337253,45.433666,18.00,0.0,0.0",
+            "click": [
+              600,
+              368
+            ],
+            "opened": "c1863 / osm-20658830-b818462088a70d73",
+            "locales": [
+              "/",
+              "/it/"
+            ]
+          },
+          "result": "pass",
+          "note": "events.json: 1810–1847, C, corroboration pending. The 1847 link (page n391) opens p. 374, where full-text search finds “eretta nel 1810 dal cav. Giuseppe Soli”. All four walls carry the same row. At the I9 and I10 click (640, 368) the camera now opens a roof fitting, a short masonry chimney on osm-1388006700-77e889127e35a22c, so the card was opened at (600, 368)."
+        }
+      ],
+      "dolfinManin": {
+        "id": "epfl1808-6639",
+        "building": "Palazzo Dolfin Manin, Riva del Carbon",
+        "kinds": [
+          "height",
+          "source",
+          "text"
+        ],
+        "heightBeforeM": 12.4,
+        "heightAfterM": 18.09,
+        "heightGrade": "C",
+        "gradesTile": "BACCCC",
+        "gradesCard": "BACCCC",
+        "evidenceKey": "p259",
+        "heightMethod": "dated-photograph",
+        "outline": {
+          "areaM2": 970.0,
+          "differenceFromBaseM2": 0.0
+        },
+        "roofTier": {
+          "baseM": 18.09,
+          "topM": 19.04
+        },
+        "ridgeTier": {
+          "baseM": 19.04,
+          "topM": 19.89
+        },
+        "roofscapeMesh": {
+          "chunk": "0_0",
+          "baseCommitM": "12.50–16.94",
+          "nowM": "18.25–22.62"
+        },
+        "photograph": {
+          "source": "hallwyl-rialto-1880",
+          "commonsDate": "1880–1881",
+          "readAtPx": 3840,
+          "seen": "From downstream on the San Marco bank, the ground-floor portico of Palazzo Dolfin Manin carries the two upper orders in the same plane up to the main cornice and the roof. Palazzo Bembo’s Gothic front, nearer the camera behind the mooring posts, reaches about that cornice.",
+          "matchesReading": true
+        },
+        "ctrn": {
+          "2846311": {
+            "piede": 1.1,
+            "gronda": 19.19,
+            "altezza": 18.09,
+            "shareOfParcel": 0.265,
+            "shareOfPorticoStrip": 0.586
+          },
+          "2844665": {
+            "piede": 1.28,
+            "gronda": 20.31,
+            "altezza": 19.03,
+            "shareOfParcel": 0.575
+          }
+        },
+        "neighbours": {
+          "epfl1808-6640": {
+            "name": "portico on the canal front",
+            "heightM": 9.3,
+            "baseM": 3.1,
+            "depthM": 3.7,
+            "lengthM": 21.2,
+            "sharedEdgeM": 21.8,
+            "overlapM2": 0
+          },
+          "epfl1808-6642": {
+            "heightM": 9.3,
+            "distanceM": 1.27,
+            "overlapM2": 0
+          },
+          "epfl1808-6643": {
+            "heightM": 6.2,
+            "distanceM": 1.27,
+            "overlapM2": 0
+          },
+          "epfl1808-6645": {
+            "heightM": 12.4,
+            "distanceM": 1.42,
+            "overlapM2": 0
+          },
+          "epfl1808-6666": {
+            "heightM": 9.3,
+            "distanceM": 1.87,
+            "overlapM2": 0
+          },
+          "epfl1808-4374": {
+            "name": "Palazzo Bembo",
+            "heightM": 18.9,
+            "distanceM": 7.07,
+            "overlapM2": 0
+          }
+        },
+        "slivers": "Within 1.5 m of the outline, 0.63 m² of open ground narrower than 0.8 m, in 4 pieces of at most 0.38 m², all at tile rounding; no wall overlaps it.",
+        "otherHeightsChangedNearby": "None: within 90 m only this wall changed height from the base commit, and no outline changed.",
+        "cardHeading": {
+          "en": "Building from the 1808 cadastre",
+          "it": "Edificio dal catasto del 1808"
+        },
+        "cardNoteMatchesOverride": true,
+        "heightCheckRow": "research/data/carried-back-height-checks.json gives the fix as applied in I11 with grades by edition (B in c. 1886, C in 1846, c. 1863 and 1913).",
+        "browser": {
+          "camera": "/?era=c1863&place=ponte-di-rialto&view=3d&cam=12.33545,45.43704,18.00,60.0,130.0",
+          "click": [
+            590,
+            330
+          ],
+          "opened": "c1863 / epfl1808-6639",
+          "locales": [
+            "/",
+            "/it/"
+          ]
+        },
+        "test": "test/i11-rebake.test.js, “Palazzo Dolfin Manin stands at the cornice of Palazzo Bembo beside it”, passes.",
+        "checks": {
+          "height": "pass",
+          "grades": "pass",
+          "card": "pass",
+          "roof": "pass",
+          "overlapsAndGaps": "pass",
+          "canalFront": "fail"
+        },
+        "result": "fail",
+        "note": "The wall itself is right: 18.09 m is the eaves of CTRN 2846311, which the photograph shows level with Bembo’s 18.9 m cornice, the grades are honest (B only in c. 1886, the photograph’s edition), the card reads the override in both languages and the roof mesh rose by 5.69 m with the walls. The card opens with the parcel pipeline’s superseded sentence (“Height inferred from the footprint area: 4 storeys at 3.1 m each”) before “The eaves are drawn at 18.09 m, in place of the parcel pipeline’s estimate”, as Bembo’s does. What fails is the canal front: the portico strip epfl1808-6640 in front of the wall stays at 9.3 m (see failures)."
+      },
+      "changedCards": {
+        "features": 45,
+        "eventSites": 0,
+        "events": 8,
+        "datedRowsPerLanguage": 84,
+        "labelMismatches": 0,
+        "missingLinks": 0,
+        "repeatedLinks": 0,
+        "unlinkedPrimaryRecordsFirst": true,
+        "what": "Every wall, roof unit and event site of perRow citation and label and of surfaces for this row, rendered in English and Italian: each dated-change row’s label against the event’s basis in events.json (test/dated-change-rule.test.js), its links against the event’s linked sources in order, any unlinked primary record first by title and note, and no link twice in one list."
+      }
+    },
+    "grades": {
+      "featuresChanged": 109,
+      "cardRendersCompared": 320,
+      "mismatches": 0,
+      "what": "Every feature that I11 changed in this row (every kind in perRow), in every tile piece and both languages: the six grades in the card header equal the tile’s."
+    },
+    "sample": {
+      "seed": "sha256(\"i11-recheck|san-marco/c1863|\" + event or feature id), one feature per event first, then at most two per event",
+      "sampled": "10 of 45",
+      "checks": "Both languages: every linked source of each dated event cited once and in order, no link repeated in any list, the label fits the basis, and the Italian title, label and note read correctly.",
+      "cards": [
+        {
+          "id": "campanile-epfl1808-15886",
+          "event": "san-bartolomeo-rebuilt",
+          "label": "Primary record or independent corroboration needed",
+          "sources": 2,
+          "allLinkedSources": true,
+          "labelFitsBasis": true,
+          "repeatedLinks": 0,
+          "italianCorrect": true
+        },
+        {
+          "id": "osm-3978244592-6130e9187370a4aa",
+          "event": "san-giorgio-campanile-rebuilt",
+          "label": "Primary record or independent corroboration needed",
+          "sources": 3,
+          "allLinkedSources": true,
+          "labelFitsBasis": true,
+          "repeatedLinks": 0,
+          "italianCorrect": true
+        },
+        {
+          "id": "osm-19270230-aaa9b8a3e0f98a0f",
+          "event": "libreria-sansoviniana-built",
+          "label": "Primary record or independent corroboration needed",
+          "sources": 3,
+          "allLinkedSources": true,
+          "labelFitsBasis": true,
+          "repeatedLinks": 0,
+          "italianCorrect": true
+        },
+        {
+          "id": "osm-8136074632-c1565ce5798a3966",
+          "event": "san-giorgio-maggiore-church",
+          "label": "Primary record or independent corroboration needed",
+          "sources": 4,
+          "allLinkedSources": true,
+          "labelFitsBasis": true,
+          "repeatedLinks": 0,
+          "italianCorrect": true
+        },
+        {
+          "id": "epfl1808-2937",
+          "event": "campo-manin-san-paternian",
+          "label": "Primary record",
+          "sources": 3,
+          "allLinkedSources": true,
+          "labelFitsBasis": true,
+          "repeatedLinks": 0,
+          "italianCorrect": true
+        },
+        {
+          "id": "osm-176512910-b8eaaf018f5ede51",
+          "event": "procuratie-nuove-built",
+          "label": "Primary record or independent corroboration needed",
+          "sources": 2,
+          "allLinkedSources": true,
+          "labelFitsBasis": true,
+          "repeatedLinks": 0,
+          "italianCorrect": true
+        },
+        {
+          "id": "osm-1661389262-86318e5dd1a6d2c5",
+          "event": "san-salvador-campanile-completed",
+          "label": "Primary record or independent corroboration needed",
+          "sources": 2,
+          "allLinkedSources": true,
+          "labelFitsBasis": true,
+          "repeatedLinks": 0,
+          "italianCorrect": true
+        },
+        {
+          "id": "osm-21069800-f3b950f125753f8f",
+          "event": "san-giorgio-maggiore-church",
+          "label": "Primary record or independent corroboration needed",
+          "sources": 4,
+          "allLinkedSources": true,
+          "labelFitsBasis": true,
+          "repeatedLinks": 0,
+          "italianCorrect": true
+        },
+        {
+          "id": "osm-2063332422-cf0164ae50bc9d32",
+          "event": "libreria-sansoviniana-built",
+          "label": "Primary record or independent corroboration needed",
+          "sources": 3,
+          "allLinkedSources": true,
+          "labelFitsBasis": true,
+          "repeatedLinks": 0,
+          "italianCorrect": true
+        },
+        {
+          "id": "osm-176512910-07658f2688430445",
+          "event": "procuratie-nuove-built",
+          "label": "Primary record or independent corroboration needed",
+          "sources": 2,
+          "allLinkedSources": true,
+          "labelFitsBasis": true,
+          "repeatedLinks": 0,
+          "italianCorrect": true
+        }
+      ],
+      "result": "pass",
+      "textChanges": "35 of the 36 text changes of the row read “1 storey” and “1 piano” in both languages; the 36th is the Dolfin Manin note."
+    }
+  },
+  "failures": [
+    {
+      "feature": [
+        "epfl1808-6640",
+        "epfl1808-6639"
+      ],
+      "edition": "c1863",
+      "camera": "/?era=c1863&place=ponte-di-rialto&view=3d&cam=12.33545,45.43704,18.00,60.0,130.0",
+      "click": [
+        640,
+        400
+      ],
+      "attribute": "height (canal front of Palazzo Dolfin Manin)",
+      "cause": {
+        "en": "I11 raised Palazzo Dolfin Manin (epfl1808-6639) to 18.09 m, but the canal front that the photograph LSH 103014 (1880–81) shows is the 1808 parcel in front of it, epfl1808-6640: a strip 21.2 m long and 3.7 m deep that the parcel pipeline draws as two storeys over a 3.1 m opening, from 3.1 to 9.3 m, graded C. The photograph shows Sansovino’s front over the portico rising in one plane to the main cornice, level with Palazzo Bembo’s; CTRN 2846311 (18.09 m above the foot) covers 59% of the strip, and the 1997 and Today wall osm-20223010-4a7a58536bffeb4f, drawn from that record, covers all of it at 19.19 m. On the map the canal front is a 9.3 m portico block with the palace set back 3.7 m behind it and 8.79 m higher, so the card’s “canal front with its portico and its cornice level with Bembo’s” is not what is drawn, and the strip misses the dated view by almost three storeys. epfl1808-6640 did not change in I11.",
+        "it": "I11 ha alzato palazzo Dolfin Manin (epfl1808-6639) a 18,09 m, ma il fronte sul canale che mostra la fotografia LSH 103014 (1880–81) è la particella del 1808 davanti a esso, epfl1808-6640: una striscia lunga 21,2 m e profonda 3,7 m che la pipeline particellare disegna come due piani sopra un passaggio di 3,1 m, da 3,1 a 9,3 m, con grado C. La fotografia mostra il fronte del Sansovino sopra il portico salire in un solo piano fino al cornicione principale, allo stesso livello di quello di palazzo Bembo; il record CTRN 2846311 (18,09 m sopra il piede) copre il 59% della striscia, e il muro del 1997 e di oggi osm-20223010-4a7a58536bffeb4f, tratto da quel record, la copre tutta a 19,19 m. Sulla mappa il fronte sul canale è un blocco del portico di 9,3 m, con il palazzo arretrato di 3,7 m e più alto di 8,79 m, perciò il «fronte sul canale del Sansovino con il portico e il cornicione allo stesso livello di quello di Bembo» della scheda non è ciò che è disegnato, e la striscia si discosta dalla veduta datata di quasi tre piani. epfl1808-6640 non è cambiata in I11."
+      },
+      "proposedFix": "Draw the upper volume of epfl1808-6640 up to 18.09 m, the eaves of CTRN 2846311, in 1846–1913, keeping its 3.1 m opening as the portico: a row in research/data/period-city/height-overrides.json with the photograph and the survey as its sources and the grades of epfl1808-6639 (B in c. 1886, C elsewhere), a note saying that it is the portico under Sansovino’s front, and a row in carried-back-height-checks.json; then re-bake the tiles and roofs."
+    }
+  ],
+  "observations": [
+    {
+      "feature": "events.json secondarySources[].title",
+      "blocking": false,
+      "en": "Source titles come from events.json, which gives each source one title, so Italian cards show them in English, such as “Venezia e le sue lagune, vol. 2, part 2 (Venezia, 1847)”, “enlarged by Giovanni Stringa” and “Wikipedia (it), Rio terà, chronological list of fills”. The labels, notes and the rest of the Italian text are correct. Italian titles for the sources would settle it.",
+      "it": "I titoli delle fonti vengono da events.json, che dà a ogni fonte un solo titolo, perciò le schede in italiano li mostrano in inglese, come «Venezia e le sue lagune, vol. 2, part 2 (Venezia, 1847)», «enlarged by Giovanni Stringa» e «Wikipedia (it), Rio terà, chronological list of fills». Le diciture, le note e il resto del testo italiano sono corretti. Titoli italiani per le fonti risolverebbero la questione."
+    },
+    {
+      "feature": "epfl1808-6639",
+      "edition": "c1863",
+      "blocking": false,
+      "en": "The Dolfin Manin card opens with the parcel pipeline’s superseded sentence, “Height inferred from the footprint area: 4 storeys at 3.1 m each”, before “The eaves are drawn at 18.09 m, in place of the parcel pipeline’s estimate”, as the Bembo card does, which the I10 re-check accepted. Dropping the superseded sentence where an override applies would read more plainly.",
+      "it": "La scheda di Dolfin Manin si apre con la frase superata della pipeline particellare, «Altezza desunta dalla superficie in pianta: 4 piani di 3,1 m», prima di «La gronda è disegnata a 18,09 m, in luogo della stima della pipeline particellare», come quella di Bembo, accettata dalla riverifica I10. Togliere la frase superata dove si applica una correzione renderebbe la lettura più chiara."
+    }
+  ],
+  "visual": {
+    "browser": "Google Chrome (Playwright, PLAYWRIGHT_CHROMIUM_CHANNEL=chrome), headless, --enable-unsafe-swiftshader",
+    "viewport": {
+      "width": 1280,
+      "height": 800
+    },
+    "cameraPaths": [
+      "/?era=c1863&view=3d&cam=12.337253,45.433666,18.00,0.0,0.0",
+      "/?era=c1863&place=ponte-di-rialto&view=3d&cam=12.33522,45.43688,18.00,60.0,80.0",
+      "/?era=c1863&place=ponte-di-rialto&view=3d&cam=12.33545,45.43704,18.00,60.0,130.0",
+      "/?era=c1863&place=ponte-di-rialto&view=3d&cam=12.33545,45.43704,18.00,60.0,30.0"
+    ],
+    "locales": [
+      "/",
+      "/it/"
+    ],
+    "errors": 0
+  },
+  "sources": [
+    "public/reviews/district-audits/bake-i11-corrections.json",
+    "public/reviews/district-audits/san-marco-c1863-independent-recheck-2026-12-10-i9-i10.json",
+    "research/notes/city/period-city.md",
+    "research/data/period-city/events.json",
+    "research/data/period-city/tile-evidence.json",
+    "research/data/period-city/event-surfaces.json",
+    "src/event-citations.js",
+    "src/pipeline-evidence.js",
+    "test/i11-rebake.test.js",
+    "test/dated-change-rule.test.js",
+    "research/data/period-city/height-overrides.json",
+    "research/data/carried-back-height-checks.json",
+    "research/data/ctrn-venice.json.gz",
+    "research/data/period-city/parcels-1846.geojson.gz",
+    "https://archive.org/details/veneziaelesuelag22corr/page/n391/mode/1up",
+    "https://it.wikipedia.org/wiki/Procuratie_Nuove",
+    "https://correr.visitmuve.it/en/building-and-history/",
+    "https://commons.wikimedia.org/wiki/File:Fotografi_av_Canal_Grande_och_Rialtobron_i_Venedig_-_Hallwylska_museet_-_103014.tif"
+  ],
+  "reviewedObjects": {
+    "public/city/tiles": "96ef8efb73341096056edc7a6aed88f1652fc35b",
+    "public/roofscape": "84c326e541fc67501d19fcdbb9c703143caf681a",
+    "research/data/period-city/tile-evidence.json": "593d5b7367391ad2dc6635b280d9f32a22688e73",
+    "research/data/period-city/events.json": "6cddf5b9796a9832d392b2bbd74cf83d7a0692f4",
+    "research/data/period-city/event-surfaces.json": "7770acae9541346e943bf502f911402d94421ff3",
+    "research/data/period-city/height-overrides.json": "a218a4899a53e11308d564041fc33fb3a48bcab6",
+    "research/data/carried-back-height-checks.json": "a5d31cc4642981806a25e230db3f54ee260883f0",
+    "research/data/ctrn-venice.json.gz": "e48b52a3a4a545f46889ff7d62980a68f5b03fd7",
+    "research/data/period-city/parcels-1846.geojson.gz": "150f4e4c8be8cb29c30985cdb9c88af515b9a41d",
+    "public/reviews/district-audits/bake-i11-corrections.json": "7b58a0d59b52a83e8eab7abf23f2cc8edce2e37e",
+    "src/review-reader.js": "a59e9645d2762880ec812cc62869fb4987690ae3",
+    "src/pipeline-evidence.js": "bde1aeeed4e3a3ee5b3c7edc06daecb6ade94ae6",
+    "src/evidence-revisions.js": "b0981c33a96653a3d97744465a3a727a3a252534",
+    "src/event-citations.js": "dd5abfb8c801c81b6a3fa4ae51e240a5ab340c13",
+    "test/i11-rebake.test.js": "1481c74b9ac92fe06880555ea76c361d32c1483e",
+    "test/dated-change-rule.test.js": "8ac31ece073e7d1459fbbde7e27628a0622b0465",
+    "research/notes/city/period-city.md": "30b4de5c66c58841f6745c39615fb91157e00b1a"
+  },
+  "registryEntry": {
+    "status": "corrections-required",
+    "reviewer": "Independent I11 recheck · San Marco",
+    "date": "2026-12-11",
+    "note": {
+      "en": "The 4 Ala Napoleonica walls now cite Venezia e le sue lagune (1847), p. 374, and the Procuratie Nuove encyclopaedia page for 1810–1847, and the 84 dated-change rows of the cards I11 changed cite each linked source of their 8 events once, under the right label, in both languages. Palazzo Dolfin Manin (epfl1808-6639) now stands at 18.09 m, the eaves of CTRN 2846311, graded C, and its roof rose with it. Its canal front over the portico, which the 1880–81 photograph shows rising in one plane to the main cornice, is still the separate parcel epfl1808-6640 at 9.3 m, so a 3.7 m deep strip stands 8.79 m below the palace behind it.",
+      "it": "I 4 muri dell’Ala Napoleonica citano ora Venezia e le sue lagune (1847), p. 374, e la voce dell’enciclopedia sulle Procuratie Nuove per il 1810–1847, e le 84 righe dei cambiamenti datati delle schede cambiate da I11 citano una volta ciascuna fonte collegata dei loro 8 eventi, sotto la dicitura giusta, in entrambe le lingue. Palazzo Dolfin Manin (epfl1808-6639) sta ora a 18,09 m, la gronda del record CTRN 2846311, con grado C, e il tetto è salito con i muri. Il fronte sul canale sopra il portico, che la fotografia del 1880–81 mostra salire in un solo piano fino al cornicione principale, è ancora la particella separata epfl1808-6640 a 9,3 m, perciò una striscia profonda 3,7 m sta 8,79 m più in basso del palazzo retrostante."
+    },
+    "record": "/reviews/district-audits/san-marco-c1863-independent-recheck-2026-12-11-i11.json"
+  }
+}

@@ -1,0 +1,267 @@
+{
+  "area": "san-marco",
+  "edition": "c1729",
+  "key": "san-marco/c1729",
+  "stage": "independent",
+  "status": "passed",
+  "reviewer": "Independent I11 recheck · San Marco",
+  "date": "2026-12-11",
+  "note": {
+    "en": "I11 changed the citations or labels of 114 walls and roof units and 2 event sites in this row, and no outline, height or grade. The Teatro San Benedetto site now reads “Two independent sources” for its 1755 date, grade B, and cites both encyclopaedias, the 1847 account (p. 398) and Groppo (1766). The 184 dated-change rows of the changed cards, on 26 events, cite each linked source once under the label of the event’s basis in both languages, and a sample of 10 cards reads correctly in English and Italian.",
+    "it": "I11 ha cambiato le citazioni o le diciture di 114 muri e unità di tetto e di 2 siti di eventi in questa riga, e nessuna sagoma, altezza o grado. Il sito del Teatro San Benedetto riporta ora «Due fonti indipendenti» per la data del 1755, di grado B, e cita entrambe le enciclopedie, il resoconto del 1847 (p. 398) e Groppo (1766). Le 184 righe dei cambiamenti datati delle schede cambiate, su 26 eventi, citano una volta ciascuna fonte collegata sotto la dicitura della base dell’evento in entrambe le lingue, e un campione di 10 schede si legge correttamente in inglese e in italiano."
+  },
+  "record": "/reviews/district-audits/san-marco-c1729-independent-recheck-2026-12-11-i11.json",
+  "reviewedHead": "0ca977d637c76d36cdd2f832b3c513a520a20ca4",
+  "rechecks": "/reviews/district-audits/san-marco-c1729-independent-recheck-2026-12-10-i9-i10.json",
+  "scope": "The I9 and I10 re-check failures of this row and the features that the I11 bake changed in it (bake-i11-corrections.json, perRow and surfaces); the rest of the accepted row stands.",
+  "method": {
+    "en": "A re-check of the I11 bake by a Claude agent (claude-opus-5-5) that built none of the I9, I10 or I11 bakes and wrote none of the row’s earlier review records, on branch recheck-i11-east from 0ca977d6. Read the row’s I9 and I10 re-check record, the I11 bake record (entries, perRow, surfaces, holds), the I11 section of research/notes/city/period-city.md, src/event-citations.js, test/i11-rebake.test.js and test/dated-change-rule.test.js, and took each event’s basis and linked sources from events.json under that rule. Rendered every feature and event site that I11 changed in the row with featureCard in English and Italian, compared each dated-change row’s label and links with events.json, looked for any link listed twice in one list and compared the six card grades with the tile’s; then read a seeded sample of 10 of those cards in both languages. Checked with the archive.org page maps and full-text search that each changed citation lands on the page it names. Ran npm run build and vite preview, and drove Google Chrome headless (Playwright, 1280 × 800) to the cameras of the I9 and I10 failures, opening each card by a map click at / and /it/. Ran npm run lint, npm run typecheck and npm test.",
+    "it": "Una riverifica dell’elaborazione I11 svolta da un agente Claude (claude-opus-5-5) che non ha prodotto nessuna delle elaborazioni I9, I10 e I11 né scritto alcuna delle precedenti schede di revisione della riga, sul ramo recheck-i11-east da 0ca977d6. Letti la scheda di riverifica I9 e I10 della riga, il registro dell’elaborazione I11 (entries, perRow, surfaces, holds), la sezione I11 di research/notes/city/period-city.md, src/event-citations.js, test/i11-rebake.test.js e test/dated-change-rule.test.js, ricavando da events.json, secondo quella regola, la base e le fonti collegate di ogni evento. Generate con featureCard, in inglese e in italiano, le schede di tutti gli elementi e i siti di eventi che I11 ha cambiato nella riga, confrontando la dicitura e i collegamenti di ogni riga dei cambiamenti datati con events.json, cercando collegamenti ripetuti in uno stesso elenco e confrontando i sei gradi della scheda con quelli della tessera; poi letto in entrambe le lingue un campione di 10 di quelle schede in ordine fisso. Verificato con le mappe delle pagine e la ricerca nel testo di archive.org che ogni citazione cambiata porti alla pagina che indica. Eseguiti npm run build e vite preview, e guidato Google Chrome headless (Playwright, 1280 × 800) alle inquadrature delle mancanze I9 e I10, aprendo ogni scheda con un clic sulla mappa in / e in /it/. Eseguiti npm run lint, npm run typecheck e npm test."
+  },
+  "checked": {
+    "i11": {
+      "failuresRechecked": [
+        {
+          "previousFailure": [
+            "teatro-san-benedetto-built-site"
+          ],
+          "event": "teatro-san-benedetto-built",
+          "evidenceKeys": [],
+          "printed": "1755",
+          "eventDateGrade": "B",
+          "basis": "independent",
+          "expectedLabel": {
+            "en": "Two independent sources",
+            "it": "Due fonti indipendenti"
+          },
+          "cardLabel": {
+            "en": "Two independent sources",
+            "it": "Due fonti indipendenti"
+          },
+          "cardSources": [
+            "Wikipedia (it), Teatro San Benedetto",
+            "Wikipedia (en), Teatro San Benedetto",
+            "Venezia e le sue lagune, vol. 2, part 2 (Venezia, 1847), p. 398",
+            "Antonio Groppo, Notizia generale de’ teatri della città di Venezia (Venezia, 1766), section XVI"
+          ],
+          "yearsAndSources": {
+            "1755": "all four; the English encyclopaedia and the 1847 account are the two marked independent"
+          },
+          "linksLandOnCitedPage": true,
+          "repeatedLinks": 0,
+          "sameInBothLanguages": true,
+          "browser": {
+            "camera": "/?era=c1729&view=3d&cam=12.33340,45.43530,17.80,55.0,20.0",
+            "click": [
+              560,
+              360
+            ],
+            "opened": "c1729 / teatro-san-benedetto-built-site",
+            "locales": [
+              "/",
+              "/it/"
+            ]
+          },
+          "result": "pass",
+          "note": "events.json: 1755, B, no primary record, two independent sources and nothing pending. The card’s date grade B now sits under “Two independent sources” / “Due fonti indipendenti”, and the row cites all four linked sources in events.json order. The 1847 link (page n421) opens p. 398, next to Groppo’s and the encyclopaedias’ 1755."
+        }
+      ],
+      "changedCards": {
+        "features": 114,
+        "eventSites": 2,
+        "events": 26,
+        "datedRowsPerLanguage": 184,
+        "labelMismatches": 0,
+        "missingLinks": 0,
+        "repeatedLinks": 0,
+        "unlinkedPrimaryRecordsFirst": true,
+        "what": "Every wall, roof unit and event site of perRow citation and label and of surfaces for this row, rendered in English and Italian: each dated-change row’s label against the event’s basis in events.json (test/dated-change-rule.test.js), its links against the event’s linked sources in order, any unlinked primary record first by title and note, and no link twice in one list."
+      }
+    },
+    "grades": {
+      "featuresChanged": 114,
+      "cardRendersCompared": 358,
+      "mismatches": 0,
+      "what": "Every feature that I11 changed in this row (every kind in perRow), in every tile piece and both languages: the six grades in the card header equal the tile’s."
+    },
+    "sample": {
+      "seed": "sha256(\"i11-recheck|san-marco/c1729|\" + event or feature id), one feature per event first, then at most two per event",
+      "sampled": "10 of 116",
+      "checks": "Both languages: every linked source of each dated event cited once and in order, no link repeated in any list, the label fits the basis, and the Italian title, label and note read correctly.",
+      "cards": [
+        {
+          "id": "san-marco-c1729-procuratie-vecchie-west-wing",
+          "event": "procuratie-vecchie-rebuilt",
+          "label": "Primary record or independent corroboration needed",
+          "sources": 3,
+          "allLinkedSources": true,
+          "labelFitsBasis": true,
+          "repeatedLinks": 0,
+          "italianCorrect": true
+        },
+        {
+          "id": "roof-epfl1808-11623-block-1feeb00238e23d17",
+          "event": "teatro-san-samuele-built",
+          "label": "Primary record or independent corroboration needed",
+          "sources": 3,
+          "allLinkedSources": true,
+          "labelFitsBasis": true,
+          "repeatedLinks": 0,
+          "italianCorrect": true
+        },
+        {
+          "id": "roof-epfl1808-15880-block-82091f1df6da748d",
+          "event": "sant-angelo-demolished",
+          "label": "Primary record or independent corroboration needed",
+          "sources": 3,
+          "allLinkedSources": true,
+          "labelFitsBasis": true,
+          "repeatedLinks": 0,
+          "italianCorrect": true
+        },
+        {
+          "id": "roof-epfl1808-8505-block-72538774de5ee660",
+          "event": "fenice-first-theatre",
+          "label": "Primary record or independent corroboration needed",
+          "sources": 5,
+          "allLinkedSources": true,
+          "labelFitsBasis": true,
+          "repeatedLinks": 0,
+          "italianCorrect": true
+        },
+        {
+          "id": "roof-epfl1808-2937-block-1ea0a1666c51d345",
+          "event": "campo-manin-san-paternian",
+          "label": "Primary record",
+          "sources": 3,
+          "allLinkedSources": true,
+          "labelFitsBasis": true,
+          "repeatedLinks": 0,
+          "italianCorrect": true
+        },
+        {
+          "id": "roof-epfl1808-2848-block-1ea0a1666c51d345",
+          "event": "rio-de-san-paternian-fill",
+          "label": "Primary record",
+          "sources": 3,
+          "allLinkedSources": true,
+          "labelFitsBasis": true,
+          "repeatedLinks": 0,
+          "italianCorrect": true
+        },
+        {
+          "id": "rio-de-le-colonne-fill-before",
+          "event": "rio-de-le-colonne-fill",
+          "label": "Primary record",
+          "sources": 3,
+          "allLinkedSources": true,
+          "labelFitsBasis": true,
+          "repeatedLinks": 0,
+          "italianCorrect": true
+        },
+        {
+          "id": "san-marco-c1729-san-geminiano",
+          "event": "san-geminiano-rebuilt",
+          "label": "Primary record or independent corroboration needed",
+          "sources": 4,
+          "allLinkedSources": true,
+          "labelFitsBasis": true,
+          "repeatedLinks": 0,
+          "italianCorrect": true
+        },
+        {
+          "id": "roof-epfl1808-3561-way-7940-block-48d15f5a21d22ab5",
+          "event": "rio-dei-assassini-fill",
+          "label": "Primary record",
+          "sources": 3,
+          "allLinkedSources": true,
+          "labelFitsBasis": true,
+          "repeatedLinks": 0,
+          "italianCorrect": true
+        },
+        {
+          "id": "osm-1388006700-8b09422820375b29",
+          "event": "san-giorgio-maggiore-church",
+          "label": "Primary record or independent corroboration needed",
+          "sources": 4,
+          "allLinkedSources": true,
+          "labelFitsBasis": true,
+          "repeatedLinks": 0,
+          "italianCorrect": true
+        }
+      ],
+      "result": "pass"
+    }
+  },
+  "failures": [],
+  "observations": [
+    {
+      "feature": "events.json secondarySources[].title",
+      "blocking": false,
+      "en": "Source titles come from events.json, which gives each source one title, so Italian cards show them in English, such as “Venezia e le sue lagune, vol. 2, part 2 (Venezia, 1847)”, “enlarged by Giovanni Stringa” and “Wikipedia (it), Rio terà, chronological list of fills”. The labels, notes and the rest of the Italian text are correct. Italian titles for the sources would settle it.",
+      "it": "I titoli delle fonti vengono da events.json, che dà a ogni fonte un solo titolo, perciò le schede in italiano li mostrano in inglese, come «Venezia e le sue lagune, vol. 2, part 2 (Venezia, 1847)», «enlarged by Giovanni Stringa» e «Wikipedia (it), Rio terà, chronological list of fills». Le diciture, le note e il resto del testo italiano sono corretti. Titoli italiani per le fonti risolverebbero la questione."
+    },
+    {
+      "feature": "osm-20223010-4a7a58536bffeb4f",
+      "edition": "c1729",
+      "blocking": false,
+      "en": "Palazzo Dolfin Manin, which Sansovino began in 1536, stands in c. 1729 as the modern outline osm-20223010-4a7a58536bffeb4f at 12.4 m, the estimate of the block roof unit it replaces, 5.69 m below the 18.09 m that I11 gives it from 1846 on the 1880–81 photograph and CTRN 2846311. It did not change in I11; it is a candidate for the same check in the next height wave.",
+      "it": "Palazzo Dolfin Manin, iniziato dal Sansovino nel 1536, compare nel 1729 circa come sagoma moderna osm-20223010-4a7a58536bffeb4f a 12,4 m, la stima dell’unità di tetto dell’isolato che sostituisce, 5,69 m sotto i 18,09 m che I11 gli dà dal 1846 sulla fotografia del 1880–81 e sul record CTRN 2846311. Non è cambiata in I11; è candidata alla stessa verifica nella prossima tornata delle altezze."
+    }
+  ],
+  "visual": {
+    "browser": "Google Chrome (Playwright, PLAYWRIGHT_CHROMIUM_CHANNEL=chrome), headless, --enable-unsafe-swiftshader",
+    "viewport": {
+      "width": 1280,
+      "height": 800
+    },
+    "cameraPaths": [
+      "/?era=c1729&view=3d&cam=12.33340,45.43530,17.80,55.0,20.0"
+    ],
+    "locales": [
+      "/",
+      "/it/"
+    ],
+    "errors": 0
+  },
+  "sources": [
+    "public/reviews/district-audits/bake-i11-corrections.json",
+    "public/reviews/district-audits/san-marco-c1729-independent-recheck-2026-12-10-i9-i10.json",
+    "research/notes/city/period-city.md",
+    "research/data/period-city/events.json",
+    "research/data/period-city/tile-evidence.json",
+    "research/data/period-city/event-surfaces.json",
+    "src/event-citations.js",
+    "src/pipeline-evidence.js",
+    "test/i11-rebake.test.js",
+    "test/dated-change-rule.test.js",
+    "https://it.wikipedia.org/wiki/Teatro_San_Benedetto",
+    "https://en.wikipedia.org/wiki/Teatro_San_Benedetto",
+    "https://archive.org/details/veneziaelesuelag22corr/page/n421/mode/1up",
+    "https://archive.org/details/notiziageneraled00grop"
+  ],
+  "reviewedObjects": {
+    "public/city/tiles": "96ef8efb73341096056edc7a6aed88f1652fc35b",
+    "research/data/period-city/tile-evidence.json": "593d5b7367391ad2dc6635b280d9f32a22688e73",
+    "research/data/period-city/events.json": "6cddf5b9796a9832d392b2bbd74cf83d7a0692f4",
+    "research/data/period-city/event-surfaces.json": "7770acae9541346e943bf502f911402d94421ff3",
+    "public/reviews/district-audits/bake-i11-corrections.json": "7b58a0d59b52a83e8eab7abf23f2cc8edce2e37e",
+    "src/review-reader.js": "a59e9645d2762880ec812cc62869fb4987690ae3",
+    "src/pipeline-evidence.js": "bde1aeeed4e3a3ee5b3c7edc06daecb6ade94ae6",
+    "src/evidence-revisions.js": "b0981c33a96653a3d97744465a3a727a3a252534",
+    "src/event-citations.js": "dd5abfb8c801c81b6a3fa4ae51e240a5ab340c13",
+    "test/i11-rebake.test.js": "1481c74b9ac92fe06880555ea76c361d32c1483e",
+    "test/dated-change-rule.test.js": "8ac31ece073e7d1459fbbde7e27628a0622b0465",
+    "research/notes/city/period-city.md": "30b4de5c66c58841f6745c39615fb91157e00b1a"
+  },
+  "registryEntry": {
+    "status": "passed",
+    "reviewer": "Independent I11 recheck · San Marco",
+    "date": "2026-12-11",
+    "note": {
+      "en": "I11 changed the citations or labels of 114 walls and roof units and 2 event sites in this row, and no outline, height or grade. The Teatro San Benedetto site now reads “Two independent sources” for its 1755 date, grade B, and cites both encyclopaedias, the 1847 account (p. 398) and Groppo (1766). The 184 dated-change rows of the changed cards, on 26 events, cite each linked source once under the label of the event’s basis in both languages, and a sample of 10 cards reads correctly in English and Italian.",
+      "it": "I11 ha cambiato le citazioni o le diciture di 114 muri e unità di tetto e di 2 siti di eventi in questa riga, e nessuna sagoma, altezza o grado. Il sito del Teatro San Benedetto riporta ora «Due fonti indipendenti» per la data del 1755, di grado B, e cita entrambe le enciclopedie, il resoconto del 1847 (p. 398) e Groppo (1766). Le 184 righe dei cambiamenti datati delle schede cambiate, su 26 eventi, citano una volta ciascuna fonte collegata sotto la dicitura della base dell’evento in entrambe le lingue, e un campione di 10 schede si legge correttamente in inglese e in italiano."
+    },
+    "record": "/reviews/district-audits/san-marco-c1729-independent-recheck-2026-12-11-i11.json"
+  }
+}

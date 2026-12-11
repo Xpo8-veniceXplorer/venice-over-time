@@ -1,0 +1,471 @@
+{
+  "area": "cannaregio",
+  "edition": "c1886",
+  "key": "cannaregio/c1886",
+  "stage": "independent",
+  "status": "corrections-required",
+  "reviewer": "Independent I9–I10 recheck · Cannaregio",
+  "date": "2026-12-10",
+  "note": {
+    "en": "I10 removed epfl1808-13941 and epfl1808-13943, 167 m² and 364 m², from the 1846 line and the station yard, which the Wagner & Debes plan draws there, so no house stands on a track. The San Giovanni Grisostomo bell tower card gives the I9 range 1590–1604 but cites only the encyclopaedia, which gives 1590. 17 reworded cards read “1 storeys” and “1 piani”.",
+    "it": "L’I10 ha tolto epfl1808-13941 ed epfl1808-13943, di 167 m² e 364 m², dalla linea del 1846 e dallo scalo della stazione, che la pianta di Wagner & Debes disegna in quel punto, perciò nessuna casa sta su un binario. La scheda del campanile di San Giovanni Grisostomo dà l’intervallo I9 1590–1604 ma cita solo l’enciclopedia, che dà il 1590. 17 schede riformulate scrivono “1 storeys” e “1 piani”."
+  },
+  "record": "/reviews/district-audits/cannaregio-c1886-independent-recheck-2026-12-10-i9-i10.json",
+  "reviewedHead": "edbff34204f9f228617fca777b42bed11936eb5d",
+  "rechecks": "/reviews/district-audits/cannaregio-c1886-independent-i9.json",
+  "method": {
+    "en": "Claude Opus 5.5 (claude-opus-5-5), an independent reviewer that built none of these changes, on commit edbff342 (the I10 bake, with the I9 bake in its history); the I10 base commit 23bb810d gave the before state. Read AGENTS.md, bake-i9-corrections.json and bake-i10-corrections.json (perRow, acceptedRowsTouched, entries, holds), the I9 and I10 sections of research/notes/city/period-city.md, the second pass of research/notes/city/event-sources-audit.md, events.json, tile-evidence.json, landmark-cutouts.json, bell-towers.json, the continuity route record and test/i10-rebake.test.js. Opened the cited sources: Corner’s Notizie storiche (1758) in the archive.org OCR text and page images, Stringa’s 1604 Sansovino in its page image, Levi’s I campanili di Venezia (1890) in its OCR text, and the cited Italian encyclopaedia revisions as wikitext. Decoded every z16 building tile, and the base commit’s tiles where walls changed, and compared the walls cell by cell (0.1–0.2 m, each cell read in its own tile). Drew the walls and tracks over the 1846, Ettling c. 1863, Wagner & Debes c. 1886 and Baedeker 1913 plan tiles. Built the site (npm run build), served it with vite preview and drove Google Chrome through Playwright (PLAYWRIGHT_CHROMIUM_CHANNEL=chrome, headless, 1280 × 800 window, 1280 × 576 map): opened the card of every changed feature that the edition draws by a map click at the centre of a vertical zoom 18 camera, in English and Italian with every section open, moving the click up to 28 px where it hit a chimney, and compared the record ID, the six grades and the note with the tile and with featureCard run on the tile’s properties; looked at the station, port, San Stae and bell-tower cameras of the continuity record and src/review-cameras.js. A click on a roof shows the same note without the closing “1808 parcel:” reference, which only the wall carries. Ran npm run lint, npm run typecheck and npm test. Screenshots and scratch files stayed in a temporary folder outside the checkout.",
+    "it": "Claude Opus 5.5 (claude-opus-5-5), revisore indipendente che non ha prodotto nessuna di queste modifiche, sul commit edbff342 (l’elaborazione I10, con l’elaborazione I9 nella sua storia); il commit di base dell’I10, 23bb810d, ha dato lo stato precedente. Letti AGENTS.md, bake-i9-corrections.json e bake-i10-corrections.json (perRow, acceptedRowsTouched, entries, holds), le sezioni I9 e I10 di research/notes/city/period-city.md, il secondo passaggio di research/notes/city/event-sources-audit.md, events.json, tile-evidence.json, landmark-cutouts.json, bell-towers.json, il registro del percorso di continuità e test/i10-rebake.test.js. Aperte le fonti citate: le Notizie storiche di Corner (1758) nel testo OCR e nelle immagini delle pagine di archive.org, il Sansovino dello Stringa del 1604 nell’immagine della pagina, I campanili di Venezia del Levi (1890) nel testo OCR e le revisioni citate dell’enciclopedia italiana come wikitesto. Decodificate tutte le tessere z16 degli edifici, e quelle del commit di base dove i muri sono cambiati, e confrontati i muri cella per cella (0,1–0,2 m, ogni cella letta nella propria tessera). Disegnati i muri e i binari sopra le tessere delle piante del 1846, di Ettling (1863 circa), di Wagner & Debes (1886 circa) e del Baedeker (1913). Costruito il sito (npm run build), servito con vite preview e guidato Google Chrome con Playwright (PLAYWRIGHT_CHROMIUM_CHANNEL=chrome, headless, finestra 1280 × 800, mappa 1280 × 576): aperta la scheda di ogni elemento cambiato che l’edizione disegna con un clic sulla mappa al centro di una camera verticale a zoom 18, in inglese e in italiano con tutte le sezioni aperte, spostando il clic fino a 28 px dove colpiva un comignolo, e confrontati l’identificativo del record, i sei gradi e la nota con la tessera e con featureCard eseguita sulle proprietà della tessera; osservate le camere della stazione, del porto, di San Stae e dei campanili del registro di continuità e di src/review-cameras.js. Un clic sul tetto mostra la stessa nota senza il riferimento finale “Particella del 1808:”, che porta solo il muro. Eseguiti npm run lint, npm run typecheck e npm test. Schermate e file di lavoro sono rimasti in una cartella temporanea fuori dal checkout."
+  },
+  "checked": {
+    "scope": {
+      "I9": {
+        "date": 1,
+        "text": 559
+      },
+      "I10": {
+        "removed": 2
+      }
+    },
+    "features": [
+      {
+        "id": "osm-1629510362-14bba8ce62308626",
+        "changedBy": {
+          "I9": [
+            "date"
+          ]
+        },
+        "tile": {
+          "z16Tiles": [
+            "35013/23461"
+          ],
+          "height": 25.26,
+          "heightSource": "period-city-persisted",
+          "grades": "CCDCCC",
+          "evidence": "c38",
+          "events": [
+            "san-giovanni-grisostomo-campanile-built"
+          ]
+        },
+        "reader": {
+          "clicks": {
+            "en": {
+              "url": "/?view=3d&era=c1886&cam=12.3371421%2C45.4392305%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "c1886 / osm-1629510362-14bba8ce62308626",
+              "cardTextSha256": "9543c56bf4ee01e9b7c04aed6cf23f10a71026ffdb6585f431394845328ae4e2"
+            },
+            "it": {
+              "url": "/it/?view=3d&era=c1886&cam=12.3371421%2C45.4392305%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "c1886 / osm-1629510362-14bba8ce62308626",
+              "cardTextSha256": "f62b9033abd7afb819a21796c817827dc6e0ed0d033c058dd1a00369804b3900"
+            }
+          },
+          "cardGradesMatchTile": true,
+          "englishItalianAgree": true,
+          "datedRows": [
+            "1590–1604, date grade C"
+          ]
+        },
+        "event": {
+          "id": "san-giovanni-grisostomo-campanile-built",
+          "i9Change": "latest 1590 → 1604",
+          "range": "1590–1604",
+          "dateGrade": "C"
+        },
+        "evidence": "Stringa’s edition of Sansovino (1604), book III, c. 143, in the page image (n380): through the parish priest “fu in questi giorni fatto ridur a fine un bello, & ricco campanile”. Levi (1890), §77, p. 47, in the archive.org OCR text: “Il campanile fu compiuto soltanto ai tempi dello Stringa … È alto metri 21”, with no year. The cited encyclopaedia revision (oldid 153271867, wikitext): “Nel 1590 venne ultimato il campanile attuale”.",
+        "grades": "C is honest: the encyclopaedia’s 1590 and Stringa’s 1604 disagree, and Levi derives from Stringa.",
+        "evidenceMatchesRange": true,
+        "citesRightSources": false,
+        "geometry": "Unchanged by I9 (byte-identical tiles); the wall draws only in the editions on its side of the event, as the event’s effect gives.",
+        "cardsShowTileGrades": true,
+        "englishItalianAgree": true,
+        "result": "failed",
+        "failure": {
+          "en": "The dated-change row gives the I9 range 1590–1604 but cites only the encyclopaedia (Wikipedia it, Chiesa di San Giovanni Grisostomo), which gives 1590; Stringa’s 1604 Sansovino, the source of 1604, is neither named nor cited. The bake cites an event’s first secondary source (src/pipeline-evidence.js), and src/event-corroboration.js adds a second account only for events raised to B. The note also says Levi (1890, p. 47) gives the tower completed in 1590; Levi’s §77 says it was completed only in Stringa’s time and gives no year.",
+          "it": "La riga del cambiamento datato dà l’intervallo I9 1590–1604 ma cita solo l’enciclopedia (Wikipedia it, Chiesa di San Giovanni Grisostomo), che dà il 1590; il Sansovino dello Stringa del 1604, fonte del 1604, non è né nominato né citato. L’elaborazione cita la prima fonte secondaria dell’evento (src/pipeline-evidence.js), e src/event-corroboration.js aggiunge un secondo resoconto solo per gli eventi saliti al grado B. La nota dice inoltre che Levi (1890, p. 47) dà il campanile ultimato nel 1590; il §77 del Levi dice che fu compiuto soltanto ai tempi dello Stringa e non dà alcun anno."
+        }
+      },
+      {
+        "id": "epfl1808-13941",
+        "changedBy": {
+          "I10": [
+            "removed"
+          ]
+        },
+        "tile": {
+          "drawn": false
+        },
+        "i10Change": [
+          {
+            "cause": "railway",
+            "before": "9.3 m epfl-1808-parcels CCCCCC p7",
+            "after": "absent"
+          }
+        ],
+        "geometry": {
+          "beforeM2": 167.4,
+          "afterM2": 0.0,
+          "check": "Not drawn in this edition: both tracks of the 1846 line (railway-bridge-1846, open from January 1846, date A) cross it. On the Wagner & Debes c. 1886 overlay its outline lies on the ground of the Stazione della Strada Ferrata. From the vertical station camera no house stands on a main-line or yard track."
+        },
+        "cameras": [
+          "/?view=3d&era=c1886&cam=12.31966%2C45.44238%2C18%2C0%2C0",
+          "/?view=3d&era=c1886&place=santa-lucia&cam=12.32080%2C45.44050%2C16.90%2C55.0%2C40.0"
+        ],
+        "grades": "Not applicable: the house is removed here.",
+        "result": "passed"
+      },
+      {
+        "id": "epfl1808-13943",
+        "changedBy": {
+          "I10": [
+            "removed"
+          ]
+        },
+        "tile": {
+          "drawn": false
+        },
+        "i10Change": [
+          {
+            "cause": "railway",
+            "before": "12.4 m epfl-1808-parcels CCCCCC p56",
+            "after": "absent"
+          }
+        ],
+        "geometry": {
+          "beforeM2": 364.2,
+          "afterM2": 0.0,
+          "check": "Not drawn in this edition: it lies inside the yard that Ettling draws (santa-lucia-rail-yard), under the yard tracks. On the Wagner & Debes c. 1886 overlay its outline lies on the ground of the Stazione della Strada Ferrata. From the vertical station camera no house stands on a main-line or yard track."
+        },
+        "cameras": [
+          "/?view=3d&era=c1886&cam=12.31966%2C45.44238%2C18%2C0%2C0",
+          "/?view=3d&era=c1886&place=santa-lucia&cam=12.32080%2C45.44050%2C16.90%2C55.0%2C40.0"
+        ],
+        "grades": "Not applicable: the house is removed here.",
+        "result": "passed"
+      }
+    ],
+    "wordingSample": {
+      "sampled": 10,
+      "of": 559,
+      "cards": [
+        {
+          "id": "epfl1808-10276",
+          "evidence": "p29",
+          "clicks": {
+            "en": {
+              "url": "/?view=3d&era=c1886&cam=12.3358247%2C45.4410921%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "c1886 / epfl1808-10276",
+              "cardTextSha256": "b71a7d6004c37ca888a19e852edc6b061afb4ca2b4740c5c2bf8f27e07b03269"
+            },
+            "it": {
+              "url": "/it/?view=3d&era=c1886&cam=12.3358247%2C45.4410921%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "c1886 / epfl1808-10276",
+              "cardTextSha256": "b30879e6c6f233a7ebe19a6e09cb25e29ae46b4acc12af95dd1dce66719bb8e1"
+            }
+          },
+          "cardGradesMatchTile": true,
+          "readsCorrectly": true
+        },
+        {
+          "id": "epfl1808-10627",
+          "evidence": "p38",
+          "clicks": {
+            "en": {
+              "url": "/?view=3d&era=c1886&cam=12.3360677%2C45.4428548%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "c1886 / epfl1808-10627",
+              "cardTextSha256": "03a49fafbce6e7053e1bf2b9313a5e14a75227e85c7c92c31b7eb2fd9de2adc0"
+            },
+            "it": {
+              "url": "/it/?view=3d&era=c1886&cam=12.3360677%2C45.4428548%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "c1886 / epfl1808-10627",
+              "cardTextSha256": "49d20e108dca84e7605fdad6a570c845d78d829520ed1c4c5743152ddaf4d5f6"
+            }
+          },
+          "cardGradesMatchTile": true,
+          "readsCorrectly": true
+        },
+        {
+          "id": "epfl1808-10694",
+          "evidence": "p19",
+          "clicks": {
+            "en": {
+              "url": "/?view=3d&era=c1886&cam=12.3355472%2C45.4419106%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "c1886 / epfl1808-10694",
+              "cardTextSha256": "ee0aa9b5945de7b3433370e59fb732bbbc3d9975f455195f1d1cacb9f7d5691d"
+            },
+            "it": {
+              "url": "/it/?view=3d&era=c1886&cam=12.3355472%2C45.4419106%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "c1886 / epfl1808-10694",
+              "cardTextSha256": "47e7562ce63b95c3b4003d2fca536aa4bfbfe14d851087ff054d86a6369ec04f"
+            }
+          },
+          "cardGradesMatchTile": true,
+          "readsCorrectly": true
+        },
+        {
+          "id": "epfl1808-10773",
+          "evidence": "p29",
+          "clicks": {
+            "en": {
+              "url": "/?view=3d&era=c1886&cam=12.3363692%2C45.4410638%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                10,
+                0
+              ],
+              "recordId": "c1886 / epfl1808-10773",
+              "cardTextSha256": "6f16866d252c16f2ec18f4b80517560c4757af1356e0333ae51dd1343f520cb9"
+            },
+            "it": {
+              "url": "/it/?view=3d&era=c1886&cam=12.3363692%2C45.4410638%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                10,
+                0
+              ],
+              "recordId": "c1886 / epfl1808-10773",
+              "cardTextSha256": "093a651d306638f9a01eb9d286d6428e2ce1325348d872a9e9682248b5bee7ec"
+            }
+          },
+          "cardGradesMatchTile": true,
+          "readsCorrectly": true
+        },
+        {
+          "id": "epfl1808-11459",
+          "evidence": "p19",
+          "clicks": {
+            "en": {
+              "url": "/?view=3d&era=c1886&cam=12.3315438%2C45.4426904%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "c1886 / epfl1808-11459",
+              "cardTextSha256": "f0c28fe65fb6ce928786600e962b6a841ed1d26e2997447bb242f6cd2eaa7b7a"
+            },
+            "it": {
+              "url": "/it/?view=3d&era=c1886&cam=12.3315438%2C45.4426904%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "c1886 / epfl1808-11459",
+              "cardTextSha256": "ade3938c98a6b1de5a8d8119c2ae9f6e540a47a6bc4657430d521add696a4c89"
+            }
+          },
+          "cardGradesMatchTile": true,
+          "readsCorrectly": true
+        },
+        {
+          "id": "epfl1808-12383",
+          "evidence": "p19",
+          "clicks": {
+            "en": {
+              "url": "/?view=3d&era=c1886&cam=12.328696%2C45.4445321%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "c1886 / epfl1808-12383",
+              "cardTextSha256": "eeb5ba0ca5f76c0447075d2dfd2796e0f9d681680d6dc4a7fb1d03adc1e70745"
+            },
+            "it": {
+              "url": "/it/?view=3d&era=c1886&cam=12.328696%2C45.4445321%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "c1886 / epfl1808-12383",
+              "cardTextSha256": "55fc3fdb5df791c15b05d2fca210396671f5d66a81c83e111989d7a72b793f92"
+            }
+          },
+          "cardGradesMatchTile": true,
+          "readsCorrectly": true
+        },
+        {
+          "id": "epfl1808-12387",
+          "evidence": "p19",
+          "clicks": {
+            "en": {
+              "url": "/?view=3d&era=c1886&cam=12.3281344%2C45.4447096%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "c1886 / epfl1808-12387",
+              "cardTextSha256": "aa888f8d21a59585130ed360750ca484839fad1efec0a2f08a8496fe6d34670c"
+            },
+            "it": {
+              "url": "/it/?view=3d&era=c1886&cam=12.3281344%2C45.4447096%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "c1886 / epfl1808-12387",
+              "cardTextSha256": "29a0719975850b80f167d96bb3a77557a2709bd403939f6af4a0b4f3ded8e0b8"
+            }
+          },
+          "cardGradesMatchTile": true,
+          "readsCorrectly": true
+        },
+        {
+          "id": "epfl1808-12728",
+          "evidence": "p5",
+          "clicks": {
+            "en": {
+              "url": "/?view=3d&era=c1886&cam=12.3262005%2C45.445037%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                10,
+                0
+              ],
+              "recordId": "c1886 / epfl1808-12728",
+              "cardTextSha256": "88de6dc2d36c1a81dc76053ad9768b0e0cdb23cfaa4145120bdbf558bc1e7920"
+            },
+            "it": {
+              "url": "/it/?view=3d&era=c1886&cam=12.3262005%2C45.445037%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                10,
+                0
+              ],
+              "recordId": "c1886 / epfl1808-12728",
+              "cardTextSha256": "71231cb6e4b568c1b5e8c205bc76bf66ae677e3cd86715f3de5c4520987b6697"
+            }
+          },
+          "cardGradesMatchTile": true,
+          "readsCorrectly": true
+        },
+        {
+          "id": "epfl1808-13766",
+          "evidence": "p19",
+          "clicks": {
+            "en": {
+              "url": "/?view=3d&era=c1886&cam=12.3243461%2C45.4439931%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "c1886 / epfl1808-13766",
+              "cardTextSha256": "c26c6e53d1e3dda02ce0b8871c76cc0dba8fe3cf8f1ccf2818e8225b4b3e08c7"
+            },
+            "it": {
+              "url": "/it/?view=3d&era=c1886&cam=12.3243461%2C45.4439931%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "c1886 / epfl1808-13766",
+              "cardTextSha256": "3a925b569428dc479be8ffcf439ae82b4c71377873054d41a0efb0c422e89159"
+            }
+          },
+          "cardGradesMatchTile": true,
+          "readsCorrectly": true
+        },
+        {
+          "id": "epfl1808-15740",
+          "evidence": "p137",
+          "clicks": {
+            "en": {
+              "url": "/?view=3d&era=c1886&cam=12.3396511%2C45.4392374%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "c1886 / epfl1808-15740",
+              "cardTextSha256": "f08f8382b3e6eac50ae7135009d344335cfd1e3a378044b4506eadb9341137a2"
+            },
+            "it": {
+              "url": "/it/?view=3d&era=c1886&cam=12.3396511%2C45.4392374%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "c1886 / epfl1808-15740",
+              "cardTextSha256": "8fd55b62ad7cc50f9bf8fa6e9a83f55107c7bdf3568af9be3d4f316dd3c0a1db"
+            }
+          },
+          "cardGradesMatchTile": true,
+          "readsCorrectly": true
+        }
+      ]
+    },
+    "failures": [
+      {
+        "feature": "osm-1629510362-14bba8ce62308626",
+        "edition": "c1886",
+        "camera": "/?view=3d&era=c1886&cam=12.3371421%2C45.4392305%2C18%2C0%2C0",
+        "cause": {
+          "en": "The dated-change row gives the I9 range 1590–1604 but cites only the encyclopaedia (Wikipedia it, Chiesa di San Giovanni Grisostomo), which gives 1590; Stringa’s 1604 Sansovino, the source of 1604, is neither named nor cited. The bake cites an event’s first secondary source (src/pipeline-evidence.js), and src/event-corroboration.js adds a second account only for events raised to B. The note also says Levi (1890, p. 47) gives the tower completed in 1590; Levi’s §77 says it was completed only in Stringa’s time and gives no year.",
+          "it": "La riga del cambiamento datato dà l’intervallo I9 1590–1604 ma cita solo l’enciclopedia (Wikipedia it, Chiesa di San Giovanni Grisostomo), che dà il 1590; il Sansovino dello Stringa del 1604, fonte del 1604, non è né nominato né citato. L’elaborazione cita la prima fonte secondaria dell’evento (src/pipeline-evidence.js), e src/event-corroboration.js aggiunge un secondo resoconto solo per gli eventi saliti al grado B. La nota dice inoltre che Levi (1890, p. 47) dà il campanile ultimato nel 1590; il §77 del Levi dice che fu compiuto soltanto ai tempi dello Stringa e non dà alcun anno."
+        }
+      },
+      {
+        "feature": "epfl1808-10204, epfl1808-10273, epfl1808-12220, epfl1808-13029, epfl1808-13069, epfl1808-13576, epfl1808-13719, epfl1808-13720, epfl1808-13723, epfl1808-13724, epfl1808-13725, epfl1808-13726, epfl1808-13729, epfl1808-13732, epfl1808-13733, epfl1808-13734, epfl1808-13735",
+        "edition": "c1886",
+        "camera": "/?view=3d&era=c1886&cam=12.3361219%2C45.4407169%2C18%2C0%2C0",
+        "cause": {
+          "en": "These 17 walls changed wording in I9 (parcel-singular, italian-grammar). Their note now reads “Height inferred from 1 similar nearby surveyed footprint with 1 storeys at 3.1 m each” and “Altezza desunta da 1 sagoma simile vicina rilevata: 1 piani di 3,1 m”: I9 made the footprint count singular but left the storey count plural in both languages.",
+          "it": "Questi 17 muri hanno cambiato testo con l’I9 (parcel-singular, italian-grammar). La loro nota ora dice “Height inferred from 1 similar nearby surveyed footprint with 1 storeys at 3.1 m each” e “Altezza desunta da 1 sagoma simile vicina rilevata: 1 piani di 3,1 m”: l’I9 ha reso singolare il numero delle sagome ma ha lasciato plurale quello dei piani in entrambe le lingue."
+        }
+      }
+    ],
+    "holdsCarried": [
+      {
+        "name": "Yard tracks into the train shed",
+        "source": "bake-i10-corrections.json holds",
+        "reason": "rail-yard-track-0 to -2 run into the schematic shed atlas-transport-2, as tracks into a train shed do. Kept."
+      }
+    ]
+  }
+}
