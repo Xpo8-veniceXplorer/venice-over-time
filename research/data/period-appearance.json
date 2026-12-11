@@ -481,6 +481,18 @@
         "it": "Orso dichiara di aver costruito la cattedrale di Olivolo dalle fondamenta."
       }
     },
+    "dorigo-equilo-churches": {
+      "kind": "study",
+      "title": {
+        "en": "Dorigo (1995), the early churches of Equilo",
+        "it": "Dorigo (1995), le chiese altomedievali di Equilo"
+      },
+      "url": "https://hrcak.srce.hr/file/164313",
+      "note": {
+        "en": "Dorigo’s measured plans of San Mauro and Santa Maria at Equilo give the generic early lagoon church. Where no document or excavation describes a church of c. 840, its walls may have been timber or masonry.",
+        "it": "Le piante misurate da Dorigo di San Mauro e di Santa Maria a Equilo forniscono la chiesa lagunare altomedievale tipo. Dove nessun documento o scavo descrive una chiesa dell’840 circa, i muri potevano essere di legno o in muratura."
+      }
+    },
     "lorenzoni-san-zaccaria": {
       "kind": "study",
       "title": {
@@ -1761,6 +1773,42 @@
         "colour": { "value": "#a99e90", "grade": "D", "sourceIds": ["orso-olivolo", "gelichi-castello-excavations"], "note": { "en": "The swatch is an illustrative render colour. The historic exterior colour is unknown.", "it": "Il campione indica una tinta di resa schematica. Il colore storico dell’esterno è ignoto." } },
         "roof": { "value": "unspecified", "grade": "D", "sourceIds": ["orso-olivolo", "gelichi-castello-excavations"], "note": { "en": "The flat top closes the schematic volume. The period covering is unknown.", "it": "La sommità piana chiude il volume schematico. La copertura dell’epoca è ignota." } },
         "facade": { "value": "none", "grade": "D", "sourceIds": ["orso-olivolo", "gelichi-castello-excavations"] }
+      }
+    ],
+    "san-moise-early-church": [
+      {
+        "eraIds": ["c840"],
+        "wall": { "value": "unspecified", "grade": "D", "sourceIds": ["dorigo-equilo-churches"], "note": { "en": "John the Deacon names the church and its plebanus but not its fabric. Whether its walls were timber or masonry is unknown.", "it": "Giovanni Diacono nomina la chiesa e il suo pievano ma non i materiali. Non si sa se i muri fossero di legno o in muratura." } },
+        "colour": { "value": "#a99e90", "grade": "D", "sourceIds": ["dorigo-equilo-churches"], "note": { "en": "The swatch is an illustrative render colour. The historic exterior colour is unknown.", "it": "Il campione indica una tinta di resa schematica. Il colore storico dell’esterno è ignoto." } },
+        "roof": { "value": "unspecified", "grade": "D", "sourceIds": ["dorigo-equilo-churches"], "note": { "en": "The flat top closes the schematic volume. The timber roof and its covering are unknown.", "it": "La sommità piana chiude il volume schematico. Il tetto di legno e la sua copertura sono ignoti." } },
+        "facade": { "value": "none", "grade": "D", "sourceIds": ["dorigo-equilo-churches"] }
+      }
+    ],
+    "san-severo-early-church": [
+      {
+        "eraIds": ["c840"],
+        "wall": { "value": "unspecified", "grade": "D", "sourceIds": ["dorigo-equilo-churches"], "note": { "en": "John the Deacon names the church but not its fabric. Whether its walls were timber or masonry is unknown.", "it": "Giovanni Diacono nomina la chiesa ma non i materiali. Non si sa se i muri fossero di legno o in muratura." } },
+        "colour": { "value": "#a99e90", "grade": "D", "sourceIds": ["dorigo-equilo-churches"], "note": { "en": "The swatch is an illustrative render colour. The historic exterior colour is unknown.", "it": "Il campione indica una tinta di resa schematica. Il colore storico dell’esterno è ignoto." } },
+        "roof": { "value": "unspecified", "grade": "D", "sourceIds": ["dorigo-equilo-churches"], "note": { "en": "The flat top closes the schematic volume. The timber roof and its covering are unknown.", "it": "La sommità piana chiude il volume schematico. Il tetto di legno e la sua copertura sono ignoti." } },
+        "facade": { "value": "none", "grade": "D", "sourceIds": ["dorigo-equilo-churches"] }
+      }
+    ],
+    "san-gregorio-early-church": [
+      {
+        "eraIds": ["c840"],
+        "wall": { "value": "unspecified", "grade": "D", "sourceIds": ["dorigo-equilo-churches"], "note": { "en": "John the Deacon names the church but not its fabric. Whether its walls were timber or masonry is unknown.", "it": "Giovanni Diacono nomina la chiesa ma non i materiali. Non si sa se i muri fossero di legno o in muratura." } },
+        "colour": { "value": "#a99e90", "grade": "D", "sourceIds": ["dorigo-equilo-churches"], "note": { "en": "The swatch is an illustrative render colour. The historic exterior colour is unknown.", "it": "Il campione indica una tinta di resa schematica. Il colore storico dell’esterno è ignoto." } },
+        "roof": { "value": "unspecified", "grade": "D", "sourceIds": ["dorigo-equilo-churches"], "note": { "en": "The flat top closes the schematic volume. The timber roof and its covering are unknown.", "it": "La sommità piana chiude il volume schematico. Il tetto di legno e la sua copertura sono ignoti." } },
+        "facade": { "value": "none", "grade": "D", "sourceIds": ["dorigo-equilo-churches"] }
+      }
+    ],
+    "san-servolo-early-church": [
+      {
+        "eraIds": ["c840"],
+        "wall": { "value": "unspecified", "grade": "D", "sourceIds": ["dorigo-equilo-churches"], "note": { "en": "The privilege of 819 names the church but not its fabric. Whether its walls were timber or masonry is unknown.", "it": "Il privilegio dell’819 nomina la chiesa ma non i materiali. Non si sa se i muri fossero di legno o in muratura." } },
+        "colour": { "value": "#a99e90", "grade": "D", "sourceIds": ["dorigo-equilo-churches"], "note": { "en": "The swatch is an illustrative render colour. The historic exterior colour is unknown.", "it": "Il campione indica una tinta di resa schematica. Il colore storico dell’esterno è ignoto." } },
+        "roof": { "value": "unspecified", "grade": "D", "sourceIds": ["dorigo-equilo-churches"], "note": { "en": "The flat top closes the schematic volume. The timber roof and its covering are unknown.", "it": "La sommità piana chiude il volume schematico. Il tetto di legno e la sua copertura sono ignoti." } },
+        "facade": { "value": "none", "grade": "D", "sourceIds": ["dorigo-equilo-churches"] }
       }
     ],
     "san-zaccaria-early-church": [

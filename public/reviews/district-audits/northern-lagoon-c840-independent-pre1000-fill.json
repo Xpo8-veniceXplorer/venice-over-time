@@ -1,0 +1,63 @@
+{
+  "area": "northern-lagoon",
+  "edition": "c840",
+  "key": "northern-lagoon/c840",
+  "stage": "independent",
+  "status": "passed",
+  "reviewer": "Independent re-check of the natural archipelago and conjectural settlement (GPT Sol)",
+  "date": "2026-12-11",
+  "note": {
+    "en": "At Murano the terrain has no modelled bank near the church, so 40 households occupy inland rows with no landings. At Ammiana the 0.50 ha San Lorenzo islet holds nine households from a wider community estimated at 10–25.",
+    "it": "A Murano il terreno del modello non presenta rive vicino alla chiesa, perciò 40 nuclei familiari sono disposti in file all’interno, senza approdi. Ad Ammiana l’isolotto di San Lorenzo, di 0,50 ha, ospita nove nuclei familiari di una comunità più ampia, stimata tra 10 e 25."
+  },
+  "record": "/reviews/district-audits/northern-lagoon-c840-independent-pre1000-fill.json",
+  "method": {
+    "en": "Independent re-check by GPT Sol (gpt-6.2-sol, high reasoning effort), a different model family from the author, in the branch’s own checkout. It read the scene data, the generated settlement files, the English and Italian reader text and the research notes, spot-checked the cited sources, ran the checks listed below, and after each fix re-checked only the items that had failed.",
+    "it": "Riverifica indipendente di GPT Sol (gpt-6.2-sol, ragionamento elevato), di una famiglia di modelli diversa da quella dell’autore, nella copia del ramo. Ha letto i dati della scena, i file generati degli insediamenti, i testi in inglese e in italiano e le note di ricerca, ha controllato a campione le fonti citate, ha eseguito le verifiche elencate qui sotto e, dopo ogni correzione, ha riverificato solo le voci non superate."
+  },
+  "scope": "Re-check after the pre-1000 fill: the natural archipelago terrain fitted to measured areas, the ground where dated evidence proves occupation, the conjectural houses with their landings, boats, fences and yards, and the four c. 840 churches.",
+  "reviewedHead": "5f905433794341e1ebca2fc0b7bf5b33cb6b398f",
+  "reviewRounds": 2,
+  "previousReview": {
+    "record": "/reviews/district-audits/northern-lagoon-c840-independent-recheck.json",
+    "status": "passed"
+  },
+  "verdict": "passed",
+  "findings": [
+    {
+      "id": "F2",
+      "severity": "should",
+      "record": "Torcello and Ammiana landings",
+      "claim": "Landing cards described moored boats.",
+      "outcome": "resolved in 5f905433."
+    },
+    {
+      "id": "F9",
+      "severity": "should",
+      "record": "c840-settlement-murano",
+      "claim": "The card described a canal strip although all 80 buildings stand inland without landings.",
+      "outcome": "resolved in 5f905433."
+    },
+    {
+      "id": "F10",
+      "severity": "should",
+      "record": "c840-settlement-ammiana",
+      "claim": "The card gave 10–25 houses while nine fit on 0.50 ha.",
+      "outcome": "resolved in 5f905433."
+    }
+  ],
+  "checksRun": [
+    "Read-only buildEditions() reproduced the GeoJSON byte for byte.",
+    "GeoJSON group counts and earlyBlockCard() confirmed Murano’s inland placement and Ammiana’s extent and subset wording."
+  ],
+  "registryEntry": {
+    "status": "passed",
+    "reviewer": "Independent re-check of the natural archipelago and conjectural settlement (GPT Sol)",
+    "date": "2026-12-11",
+    "note": {
+      "en": "At Murano the terrain has no modelled bank near the church, so 40 households occupy inland rows with no landings. At Ammiana the 0.50 ha San Lorenzo islet holds nine households from a wider community estimated at 10–25.",
+      "it": "A Murano il terreno del modello non presenta rive vicino alla chiesa, perciò 40 nuclei familiari sono disposti in file all’interno, senza approdi. Ad Ammiana l’isolotto di San Lorenzo, di 0,50 ha, ospita nove nuclei familiari di una comunità più ampia, stimata tra 10 e 25."
+    },
+    "record": "/reviews/district-audits/northern-lagoon-c840-independent-pre1000-fill.json"
+  }
+}

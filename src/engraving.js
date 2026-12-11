@@ -139,18 +139,20 @@ function extrusionPoint(coordinate, height, matrix) {
 
 // MapLibre returns extrusion hits front to back with evaluated paint heights. Compare the
 // closest vector surface to the Three.js mesh along the same click ray, in model metres.
-function extrusionBeforeMesh(feature, hit, localToMercator) {
+// On the early relief MapLibre raises each extrusion by the ground under its footprint, which `ground` gives.
+function extrusionBeforeMesh(feature, hit, localToMercator, ground = undefined) {
   if (feature?.layer.type !== 'fill-extrusion') return false
   const geometry = feature.geometry
   const polygons = geometry.type === 'Polygon' ? [geometry.coordinates] : geometry.coordinates
   const matrix = localToMercator.elements
-  const base = feature.layer.paint['fill-extrusion-base'] ?? 0
-  const top = feature.layer.paint['fill-extrusion-height']
   const intersection = new THREE.Vector3()
   const closer = (a, b, c) => hit.ray.intersectTriangle(a, b, c, false, intersection) &&
     hit.ray.origin.distanceToSquared(intersection) < hit.distance ** 2
 
   for (const polygon of polygons) {
+    const lift = ground?.(polygon[0]) ?? 0
+    const base = (feature.layer.paint['fill-extrusion-base'] ?? 0) + lift
+    const top = feature.layer.paint['fill-extrusion-height'] + lift
     const rings = polygon.map(ring => ring.slice(0, -1).map(coordinate => extrusionPoint(coordinate, top, matrix)))
     for (const ring of rings) {
       for (let i = 0; i < ring.length; i++) {
@@ -202,6 +204,7 @@ export function landmarkNearView({ coordinate: [lng, lat], bounds = [lng, lat, l
  * @param {((id: string, tone: string) => keyof typeof gradeColors) | undefined} gradeFor
  * @param {string} eraId
  * @param {(map: import('maplibre-gl').Map, scene: THREE.Scene, origin: maplibregl.MercatorCoordinate, scale: number) => () => void} [attachRoofs]
+ * @param {(ring: number[][]) => number} [ground] The ground under an extrusion's outer ring, where the map stands on relief.
  * @returns {import('maplibre-gl').CustomLayerInterface & {
  *   pickFaceRecord(point: { x: number, y: number }, canvas: HTMLCanvasElement, foreground?: import('maplibre-gl').MapGeoJSONFeature[]): string | undefined,
  *   pickLandmark(point: { x: number, y: number }, canvas: HTMLCanvasElement, foreground?: import('maplibre-gl').MapGeoJSONFeature[]): string | undefined,
@@ -211,7 +214,7 @@ export function landmarkNearView({ coordinate: [lng, lat], bounds = [lng, lat, l
  *   pickOrdinarySurface(point: { x: number, y: number }, canvas: HTMLCanvasElement, features: import('maplibre-gl').MapGeoJSONFeature[], map: import('maplibre-gl').Map): object | undefined
  * }}
  */
-export function createPeriodSceneLayer(landmarks, gradeFor, eraId, attachRoofs) {
+export function createPeriodSceneLayer(landmarks, gradeFor, eraId, attachRoofs, ground) {
   const scene = new THREE.Scene()
   const camera = new THREE.Camera()
   camera.matrixAutoUpdate = false
@@ -360,7 +363,8 @@ export function createPeriodSceneLayer(landmarks, gradeFor, eraId, attachRoofs) 
     type: 'custom',
     renderingMode: '3d',
     onAdd(map, gl) {
-      if (!landmarks.length) return
+      // A scene with no landmarks still carries roofs, as the conjectural houses of c. 700.
+      if (!landmarks.length && !attachRoofs) return
 
       const origin = maplibregl.MercatorCoordinate.fromLngLat([12.335, 45.435])
       const scale = origin.meterInMercatorCoordinateUnits()
@@ -475,7 +479,7 @@ export function createPeriodSceneLayer(landmarks, gradeFor, eraId, attachRoofs) 
       if (!(hit?.object instanceof THREE.Mesh) || hit.faceIndex === undefined) return
       const landmark = pickLandmarkHit(point, canvas)
       if ((landmark && landmark.distance < hit.distance) ||
-          foreground.some(feature => extrusionBeforeMesh(feature, hit, localToMercator))) return
+          foreground.some(feature => extrusionBeforeMesh(feature, hit, localToMercator, ground))) return
       const { ids, faces } = hit.object.geometry.userData.faceRecords
       return ids[faces[hit.faceIndex]]
     },
@@ -484,7 +488,7 @@ export function createPeriodSceneLayer(landmarks, gradeFor, eraId, attachRoofs) 
       if (!hit) return
       const { id, checkExtrusions } = pickableMeshes.get(hit.object)
       if (checkExtrusions && foreground.some(feature => feature.properties.id !== id &&
-          extrusionBeforeMesh(feature, hit, localToMercator))) return
+          extrusionBeforeMesh(feature, hit, localToMercator, ground))) return
       return id
     },
     pickCityLandmark(point, map) {

@@ -1,0 +1,41 @@
+{
+  "area": "rivoalto",
+  "edition": "c540",
+  "key": "rivoalto/c540",
+  "stage": "independent",
+  "status": "passed",
+  "reviewer": "Independent re-check of the natural archipelago and conjectural settlement (GPT Sol)",
+  "date": "2026-12-11",
+  "note": {
+    "en": "Around 540 the model shows Rivoalto’s rises at marsh level. The ten terrain records show a tidal landscape with no buildings.",
+    "it": "Intorno al 540 il modello colloca i dossi di Rivoalto alla quota delle barene. Le dieci schede del terreno descrivono un paesaggio di marea privo di edifici."
+  },
+  "record": "/reviews/district-audits/rivoalto-c540-independent-pre1000-fill.json",
+  "method": {
+    "en": "Independent re-check by GPT Sol (gpt-6.2-sol, high reasoning effort), a different model family from the author, in the branch’s own checkout. It read the scene data, the generated settlement files, the English and Italian reader text and the research notes, spot-checked the cited sources, ran the checks listed below, and after each fix re-checked only the items that had failed.",
+    "it": "Riverifica indipendente di GPT Sol (gpt-6.2-sol, ragionamento elevato), di una famiglia di modelli diversa da quella dell’autore, nella copia del ramo. Ha letto i dati della scena, i file generati degli insediamenti, i testi in inglese e in italiano e le note di ricerca, ha controllato a campione le fonti citate, ha eseguito le verifiche elencate qui sotto e, dopo ogni correzione, ha riverificato solo le voci non superate."
+  },
+  "scope": "Re-check after the pre-1000 fill: the natural archipelago terrain fitted to measured areas, the ground where dated evidence proves occupation, the conjectural houses with their landings, boats, fences and yards, and the four c. 840 churches.",
+  "reviewedHead": "5f905433794341e1ebca2fc0b7bf5b33cb6b398f",
+  "reviewRounds": 2,
+  "previousReview": {
+    "record": "/reviews/district-audits/rivoalto-c540-independent-recheck.json",
+    "status": "passed"
+  },
+  "verdict": "passed",
+  "findings": [],
+  "checksRun": [
+    "earlyInventory() returned ten terrain records and zero site records.",
+    "The terrain measurement at 2508ded5 returned 10 cells, 5 sensitive, 7.2077 km²; all seven Grand Canal widths met the target bands."
+  ],
+  "registryEntry": {
+    "status": "passed",
+    "reviewer": "Independent re-check of the natural archipelago and conjectural settlement (GPT Sol)",
+    "date": "2026-12-11",
+    "note": {
+      "en": "Around 540 the model shows Rivoalto’s rises at marsh level. The ten terrain records show a tidal landscape with no buildings.",
+      "it": "Intorno al 540 il modello colloca i dossi di Rivoalto alla quota delle barene. Le dieci schede del terreno descrivono un paesaggio di marea privo di edifici."
+    },
+    "record": "/reviews/district-audits/rivoalto-c540-independent-pre1000-fill.json"
+  }
+}

@@ -1,0 +1,352 @@
+{
+  "area": "northern-lagoon",
+  "edition": "c700",
+  "key": "northern-lagoon/c700",
+  "stage": "archaeology",
+  "status": "passed",
+  "reviewer": "Independent archaeology re-check of the natural archipelago and conjectural settlement (GPT Sol)",
+  "date": "2026-12-11",
+  "note": {
+    "en": "Four conjectural merchant ships are drawn in the deep channels off Torcello. Their centres lie approximately 70–80 m from the centre of the schematic quay.",
+    "it": "Quattro navi mercantili congetturali sono raffigurate nei canali profondi davanti a Torcello. I loro centri distano circa 70–80 m dal centro della banchina schematica."
+  },
+  "record": "/reviews/district-audits/northern-lagoon-c700-archaeology-pre1000-fill.json",
+  "method": {
+    "en": "Independent re-check by GPT Sol (gpt-6.2-sol, high reasoning effort), a different model family from the author, in the branch’s own checkout. It read the scene data, the generated settlement files, the English and Italian reader text and the research notes, spot-checked the cited sources, ran the checks listed below, and after each fix re-checked only the items that had failed.",
+    "it": "Riverifica indipendente di GPT Sol (gpt-6.2-sol, ragionamento elevato), di una famiglia di modelli diversa da quella dell’autore, nella copia del ramo. Ha letto i dati della scena, i file generati degli insediamenti, i testi in inglese e in italiano e le note di ricerca, ha controllato a campione le fonti citate, ha eseguito le verifiche elencate qui sotto e, dopo ogni correzione, ha riverificato solo le voci non superate."
+  },
+  "scope": "Re-check after the pre-1000 fill: the natural archipelago terrain fitted to measured areas, the ground where dated evidence proves occupation, the conjectural houses with their landings, boats, fences and yards, and the four c. 840 churches.",
+  "reviewedHead": "5f905433794341e1ebca2fc0b7bf5b33cb6b398f",
+  "reviewRounds": 2,
+  "previousReview": {
+    "record": "/reviews/district-audits/northern-lagoon-c700-archaeology-navigation-recheck.json",
+    "status": "passed"
+  },
+  "verdict": "passed",
+  "findings": [
+    {
+      "id": "F8",
+      "severity": "should",
+      "record": "c700-torcello-ship-001 to -004",
+      "claim": "The method called them ships at the Torcello quay while they sit 68–80 m offshore.",
+      "outcome": "resolved in 5f905433."
+    },
+    {
+      "id": "nit",
+      "severity": "nit",
+      "record": "research/data/early-settlement.json ships reason; method note",
+      "claim": "Say the distance is measured to the centre of the quay.",
+      "outcome": "fixed in 7eabe78c without a further round."
+    }
+  ],
+  "checksRun": [
+    "A read-only geometry check found four ships, 68–80 m centre to centre and 55–62 m from the quay’s nearest edge.",
+    "auditEarlyPolygons() and the 10 Shapely waterfront tests passed."
+  ],
+  "checks": [
+    {
+      "id": "terrain-records",
+      "result": "passed",
+      "records": [
+        {
+          "id": "c700-altinum-1",
+          "grades": {
+            "position": "C",
+            "footprint": "D",
+            "height": "D",
+            "roof": "N",
+            "appearance": "D",
+            "date": "D"
+          },
+          "sensitive": false
+        },
+        {
+          "id": "c700-ammiana-1",
+          "grades": {
+            "position": "C",
+            "footprint": "D",
+            "height": "D",
+            "roof": "N",
+            "appearance": "D",
+            "date": "D"
+          },
+          "sensitive": true
+        },
+        {
+          "id": "c700-ammiana-motta-1",
+          "grades": {
+            "position": "C",
+            "footprint": "D",
+            "height": "D",
+            "roof": "N",
+            "appearance": "D",
+            "date": "D"
+          },
+          "sensitive": false
+        },
+        {
+          "id": "c700-costanziaco-1",
+          "grades": {
+            "position": "C",
+            "footprint": "D",
+            "height": "D",
+            "roof": "N",
+            "appearance": "D",
+            "date": "D"
+          },
+          "sensitive": true
+        },
+        {
+          "id": "c700-costanziaco-la-cura-1",
+          "grades": {
+            "position": "C",
+            "footprint": "D",
+            "height": "D",
+            "roof": "N",
+            "appearance": "D",
+            "date": "D"
+          },
+          "sensitive": true
+        },
+        {
+          "id": "c700-east-barrier-1",
+          "grades": {
+            "position": "C",
+            "footprint": "D",
+            "height": "D",
+            "roof": "N",
+            "appearance": "D",
+            "date": "D"
+          },
+          "sensitive": false
+        },
+        {
+          "id": "c700-lagoon-1",
+          "grades": {
+            "position": "C",
+            "footprint": "D",
+            "height": "D",
+            "roof": "N",
+            "appearance": "D",
+            "date": "D"
+          },
+          "sensitive": false
+        },
+        {
+          "id": "c700-lagoon-channels-1",
+          "grades": {
+            "position": "D",
+            "footprint": "D",
+            "height": "D",
+            "roof": "N",
+            "appearance": "D",
+            "date": "D"
+          },
+          "sensitive": false
+        },
+        {
+          "id": "c700-lagoon-marshes-1",
+          "grades": {
+            "position": "D",
+            "footprint": "D",
+            "height": "D",
+            "roof": "N",
+            "appearance": "D",
+            "date": "D"
+          },
+          "sensitive": true
+        },
+        {
+          "id": "c700-landward-marsh-1",
+          "grades": {
+            "position": "C",
+            "footprint": "D",
+            "height": "D",
+            "roof": "N",
+            "appearance": "D",
+            "date": "D"
+          },
+          "sensitive": true
+        },
+        {
+          "id": "c700-mainland-1",
+          "grades": {
+            "position": "C",
+            "footprint": "D",
+            "height": "D",
+            "roof": "N",
+            "appearance": "D",
+            "date": "D"
+          },
+          "sensitive": false
+        },
+        {
+          "id": "c700-murano-flats-1",
+          "grades": {
+            "position": "C",
+            "footprint": "D",
+            "height": "D",
+            "roof": "N",
+            "appearance": "D",
+            "date": "D"
+          },
+          "sensitive": true
+        },
+        {
+          "id": "c700-northern-margin-1",
+          "grades": {
+            "position": "C",
+            "footprint": "D",
+            "height": "D",
+            "roof": "N",
+            "appearance": "D",
+            "date": "D"
+          },
+          "sensitive": true
+        },
+        {
+          "id": "c700-piave-vecchia-1",
+          "grades": {
+            "position": "D",
+            "footprint": "D",
+            "height": "D",
+            "roof": "N",
+            "appearance": "D",
+            "date": "D"
+          },
+          "sensitive": false
+        },
+        {
+          "id": "c700-san-francesco-marsh-1",
+          "grades": {
+            "position": "C",
+            "footprint": "D",
+            "height": "D",
+            "roof": "N",
+            "appearance": "D",
+            "date": "D"
+          },
+          "sensitive": true
+        },
+        {
+          "id": "c700-sant-erasmo-1",
+          "grades": {
+            "position": "C",
+            "footprint": "D",
+            "height": "D",
+            "roof": "N",
+            "appearance": "D",
+            "date": "D"
+          },
+          "sensitive": false
+        },
+        {
+          "id": "c700-sant-erasmo-inlet-1",
+          "grades": {
+            "position": "D",
+            "footprint": "D",
+            "height": "D",
+            "roof": "N",
+            "appearance": "D",
+            "date": "D"
+          },
+          "sensitive": false
+        },
+        {
+          "id": "c700-sile-inflow-1",
+          "grades": {
+            "position": "D",
+            "footprint": "D",
+            "height": "D",
+            "roof": "N",
+            "appearance": "D",
+            "date": "D"
+          },
+          "sensitive": false
+        },
+        {
+          "id": "c700-torcello-cathedral-ground-1",
+          "grades": {
+            "position": "C",
+            "footprint": "D",
+            "height": "D",
+            "roof": "N",
+            "appearance": "D",
+            "date": "D"
+          },
+          "sensitive": false
+        },
+        {
+          "id": "c700-torcello-channel-1",
+          "grades": {
+            "position": "D",
+            "footprint": "D",
+            "height": "D",
+            "roof": "N",
+            "appearance": "D",
+            "date": "D"
+          },
+          "sensitive": false
+        },
+        {
+          "id": "c700-torcello-delta-1",
+          "grades": {
+            "position": "C",
+            "footprint": "D",
+            "height": "D",
+            "roof": "N",
+            "appearance": "D",
+            "date": "D"
+          },
+          "sensitive": true
+        },
+        {
+          "id": "c700-torcello-port-1",
+          "grades": {
+            "position": "C",
+            "footprint": "D",
+            "height": "D",
+            "roof": "N",
+            "appearance": "D",
+            "date": "D"
+          },
+          "sensitive": false
+        },
+        {
+          "id": "c700-torcello-shore-1",
+          "grades": {
+            "position": "C",
+            "footprint": "D",
+            "height": "D",
+            "roof": "N",
+            "appearance": "D",
+            "date": "D"
+          },
+          "sensitive": true
+        },
+        {
+          "id": "c700-treporti-flats-1",
+          "grades": {
+            "position": "C",
+            "footprint": "D",
+            "height": "D",
+            "roof": "N",
+            "appearance": "D",
+            "date": "D"
+          },
+          "sensitive": false
+        }
+      ]
+    }
+  ],
+  "registryEntry": {
+    "status": "passed",
+    "reviewer": "Independent archaeology re-check of the natural archipelago and conjectural settlement (GPT Sol)",
+    "date": "2026-12-11",
+    "note": {
+      "en": "Four conjectural merchant ships are drawn in the deep channels off Torcello. Their centres lie approximately 70–80 m from the centre of the schematic quay.",
+      "it": "Quattro navi mercantili congetturali sono raffigurate nei canali profondi davanti a Torcello. I loro centri distano circa 70–80 m dal centro della banchina schematica."
+    },
+    "record": "/reviews/district-audits/northern-lagoon-c700-archaeology-pre1000-fill.json"
+  }
+}

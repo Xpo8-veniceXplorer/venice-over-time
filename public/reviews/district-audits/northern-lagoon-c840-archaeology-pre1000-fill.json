@@ -1,0 +1,345 @@
+{
+  "area": "northern-lagoon",
+  "edition": "c840",
+  "key": "northern-lagoon/c840",
+  "stage": "archaeology",
+  "status": "passed",
+  "reviewer": "Independent archaeology re-check of the natural archipelago and conjectural settlement (GPT Sol)",
+  "date": "2026-12-11",
+  "note": {
+    "en": "The dated reclamation at Murano and the recorded community at Ammiana anchor the reconstruction. The conjectural buildings at both sites and the nine landings on Ammiana’s islet carry date grade C.",
+    "it": "La ricostruzione si basa sulla bonifica datata di Murano e sulla comunità documentata di Ammiana. Gli edifici congetturali di entrambi i siti e i nove approdi dell’isolotto di Ammiana hanno una datazione di grado C."
+  },
+  "record": "/reviews/district-audits/northern-lagoon-c840-archaeology-pre1000-fill.json",
+  "method": {
+    "en": "Independent re-check by GPT Sol (gpt-6.2-sol, high reasoning effort), a different model family from the author, in the branch’s own checkout. It read the scene data, the generated settlement files, the English and Italian reader text and the research notes, spot-checked the cited sources, ran the checks listed below, and after each fix re-checked only the items that had failed.",
+    "it": "Riverifica indipendente di GPT Sol (gpt-6.2-sol, ragionamento elevato), di una famiglia di modelli diversa da quella dell’autore, nella copia del ramo. Ha letto i dati della scena, i file generati degli insediamenti, i testi in inglese e in italiano e le note di ricerca, ha controllato a campione le fonti citate, ha eseguito le verifiche elencate qui sotto e, dopo ogni correzione, ha riverificato solo le voci non superate."
+  },
+  "scope": "Re-check after the pre-1000 fill: the natural archipelago terrain fitted to measured areas, the ground where dated evidence proves occupation, the conjectural houses with their landings, boats, fences and yards, and the four c. 840 churches.",
+  "reviewedHead": "5f905433794341e1ebca2fc0b7bf5b33cb6b398f",
+  "reviewRounds": 2,
+  "previousReview": {
+    "record": "/reviews/district-audits/northern-lagoon-c840-archaeology-navigation-recheck.json",
+    "status": "passed"
+  },
+  "verdict": "passed",
+  "findings": [
+    {
+      "id": "F4",
+      "severity": "should",
+      "record": "c840-settlement-murano, c840-settlement-ammiana",
+      "claim": "Date A for the pact's named communities was inherited by individual conjectural houses.",
+      "outcome": "resolved in 5f905433: conjectural buildings take date C."
+    }
+  ],
+  "checksRun": [
+    "A read-only GeoJSON profile check confirmed date C for building and landing profiles.",
+    "Five focused node test files passed 53/53; git diff --check passed."
+  ],
+  "checks": [
+    {
+      "id": "terrain-records",
+      "result": "passed",
+      "records": [
+        {
+          "id": "c840-altinum-1",
+          "grades": {
+            "position": "C",
+            "footprint": "D",
+            "height": "D",
+            "roof": "N",
+            "appearance": "D",
+            "date": "D"
+          },
+          "sensitive": false
+        },
+        {
+          "id": "c840-ammiana-1",
+          "grades": {
+            "position": "C",
+            "footprint": "D",
+            "height": "D",
+            "roof": "N",
+            "appearance": "D",
+            "date": "D"
+          },
+          "sensitive": true
+        },
+        {
+          "id": "c840-ammiana-motta-1",
+          "grades": {
+            "position": "C",
+            "footprint": "D",
+            "height": "D",
+            "roof": "N",
+            "appearance": "D",
+            "date": "D"
+          },
+          "sensitive": false
+        },
+        {
+          "id": "c840-costanziaco-1",
+          "grades": {
+            "position": "C",
+            "footprint": "D",
+            "height": "D",
+            "roof": "N",
+            "appearance": "D",
+            "date": "D"
+          },
+          "sensitive": true
+        },
+        {
+          "id": "c840-costanziaco-la-cura-1",
+          "grades": {
+            "position": "C",
+            "footprint": "D",
+            "height": "D",
+            "roof": "N",
+            "appearance": "D",
+            "date": "D"
+          },
+          "sensitive": true
+        },
+        {
+          "id": "c840-east-barrier-1",
+          "grades": {
+            "position": "C",
+            "footprint": "D",
+            "height": "D",
+            "roof": "N",
+            "appearance": "D",
+            "date": "D"
+          },
+          "sensitive": false
+        },
+        {
+          "id": "c840-lagoon-1",
+          "grades": {
+            "position": "C",
+            "footprint": "D",
+            "height": "D",
+            "roof": "N",
+            "appearance": "D",
+            "date": "D"
+          },
+          "sensitive": false
+        },
+        {
+          "id": "c840-lagoon-channels-1",
+          "grades": {
+            "position": "D",
+            "footprint": "D",
+            "height": "D",
+            "roof": "N",
+            "appearance": "D",
+            "date": "D"
+          },
+          "sensitive": false
+        },
+        {
+          "id": "c840-lagoon-marshes-1",
+          "grades": {
+            "position": "D",
+            "footprint": "D",
+            "height": "D",
+            "roof": "N",
+            "appearance": "D",
+            "date": "D"
+          },
+          "sensitive": true
+        },
+        {
+          "id": "c840-landward-marsh-1",
+          "grades": {
+            "position": "C",
+            "footprint": "D",
+            "height": "D",
+            "roof": "N",
+            "appearance": "D",
+            "date": "D"
+          },
+          "sensitive": true
+        },
+        {
+          "id": "c840-mainland-1",
+          "grades": {
+            "position": "C",
+            "footprint": "D",
+            "height": "D",
+            "roof": "N",
+            "appearance": "D",
+            "date": "D"
+          },
+          "sensitive": false
+        },
+        {
+          "id": "c840-murano-flats-1",
+          "grades": {
+            "position": "C",
+            "footprint": "D",
+            "height": "D",
+            "roof": "N",
+            "appearance": "D",
+            "date": "D"
+          },
+          "sensitive": true
+        },
+        {
+          "id": "c840-northern-margin-1",
+          "grades": {
+            "position": "C",
+            "footprint": "D",
+            "height": "D",
+            "roof": "N",
+            "appearance": "D",
+            "date": "D"
+          },
+          "sensitive": true
+        },
+        {
+          "id": "c840-piave-vecchia-1",
+          "grades": {
+            "position": "D",
+            "footprint": "D",
+            "height": "D",
+            "roof": "N",
+            "appearance": "D",
+            "date": "D"
+          },
+          "sensitive": false
+        },
+        {
+          "id": "c840-san-francesco-marsh-1",
+          "grades": {
+            "position": "C",
+            "footprint": "D",
+            "height": "D",
+            "roof": "N",
+            "appearance": "D",
+            "date": "D"
+          },
+          "sensitive": true
+        },
+        {
+          "id": "c840-sant-erasmo-1",
+          "grades": {
+            "position": "C",
+            "footprint": "D",
+            "height": "D",
+            "roof": "N",
+            "appearance": "D",
+            "date": "D"
+          },
+          "sensitive": false
+        },
+        {
+          "id": "c840-sant-erasmo-inlet-1",
+          "grades": {
+            "position": "D",
+            "footprint": "D",
+            "height": "D",
+            "roof": "N",
+            "appearance": "D",
+            "date": "D"
+          },
+          "sensitive": false
+        },
+        {
+          "id": "c840-sile-inflow-1",
+          "grades": {
+            "position": "D",
+            "footprint": "D",
+            "height": "D",
+            "roof": "N",
+            "appearance": "D",
+            "date": "D"
+          },
+          "sensitive": false
+        },
+        {
+          "id": "c840-torcello-cathedral-ground-1",
+          "grades": {
+            "position": "C",
+            "footprint": "D",
+            "height": "D",
+            "roof": "N",
+            "appearance": "D",
+            "date": "D"
+          },
+          "sensitive": false
+        },
+        {
+          "id": "c840-torcello-channel-1",
+          "grades": {
+            "position": "D",
+            "footprint": "D",
+            "height": "D",
+            "roof": "N",
+            "appearance": "D",
+            "date": "D"
+          },
+          "sensitive": false
+        },
+        {
+          "id": "c840-torcello-delta-1",
+          "grades": {
+            "position": "C",
+            "footprint": "D",
+            "height": "D",
+            "roof": "N",
+            "appearance": "D",
+            "date": "D"
+          },
+          "sensitive": true
+        },
+        {
+          "id": "c840-torcello-port-1",
+          "grades": {
+            "position": "C",
+            "footprint": "D",
+            "height": "D",
+            "roof": "N",
+            "appearance": "D",
+            "date": "D"
+          },
+          "sensitive": false
+        },
+        {
+          "id": "c840-torcello-shore-1",
+          "grades": {
+            "position": "C",
+            "footprint": "D",
+            "height": "D",
+            "roof": "N",
+            "appearance": "D",
+            "date": "D"
+          },
+          "sensitive": true
+        },
+        {
+          "id": "c840-treporti-flats-1",
+          "grades": {
+            "position": "C",
+            "footprint": "D",
+            "height": "D",
+            "roof": "N",
+            "appearance": "D",
+            "date": "D"
+          },
+          "sensitive": true
+        }
+      ]
+    }
+  ],
+  "registryEntry": {
+    "status": "passed",
+    "reviewer": "Independent archaeology re-check of the natural archipelago and conjectural settlement (GPT Sol)",
+    "date": "2026-12-11",
+    "note": {
+      "en": "The dated reclamation at Murano and the recorded community at Ammiana anchor the reconstruction. The conjectural buildings at both sites and the nine landings on Ammiana’s islet carry date grade C.",
+      "it": "La ricostruzione si basa sulla bonifica datata di Murano e sulla comunità documentata di Ammiana. Gli edifici congetturali di entrambi i siti e i nove approdi dell’isolotto di Ammiana hanno una datazione di grado C."
+    },
+    "record": "/reviews/district-audits/northern-lagoon-c840-archaeology-pre1000-fill.json"
+  }
+}
