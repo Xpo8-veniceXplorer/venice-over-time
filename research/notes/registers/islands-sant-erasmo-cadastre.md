@@ -45,6 +45,6 @@ A faint pencil rectangle in parcel 667 may be a later or erased outline. Fields 
 
 ## What this means for the build, once action 30 is filed
 
-- The six modern outlines on the west of the Certosa cannot be kept in 1846. Trace the seven structures above after a fit, and keep only those a later dated source confirms in c. 1863 to 1913.
+- The six modern outlines that the bake drew on the west of the Certosa before PR #392 must not return in 1846. Trace the seven structures above after a fit, and keep only those a later dated source confirms in c. 1863 to 1913.
 - The Torre Massimiliana is not on the 1841 correction. It enters the 1846 edition from its dated construction (1843–44), not from the sheet.
 - The Lazzaretto Nuovo's bastioned wall and the Sant'Erasmo and Vignole works are on the 1841 correction. Their construction dates still come from the public sources (C), not from the sheet.
