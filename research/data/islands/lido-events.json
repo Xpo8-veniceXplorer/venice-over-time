@@ -333,29 +333,105 @@
       ],
       "grade": "C",
       "note": {
-        "en": "An Istrian-stone sea wall about 5 km long from Ca’ Bianca to near the Alberoni, part of the works of 1744–1782 under Zendrini. D’Alpaos places a trial wall at the Capitello near the Malamocco inlet in 1738 and gives completion as 1785. The dates of the Lido section itself were not found. The alignment is provisional: the landward edge of today’s shore, sampled from the OpenStreetMap snapshot. It must be checked against Denaix’s sea embankment (sheets 33–34) and dated imagery.",
-        "it": "Una diga in pietra d’Istria lunga circa 5 km da Ca’ Bianca fin presso gli Alberoni, parte dei lavori del 1744–1782 sotto Zendrini. D’Alpaos colloca un murazzo sperimentale al Capitello presso la bocca di Malamocco nel 1738 e dà il completamento nel 1785. Le date del solo tratto del Lido non sono state trovate. Il tracciato è provvisorio: il margine verso terra della riva attuale, campionato dall’estratto OpenStreetMap. Va verificato sull’argine a mare di Denaix (fogli 33–34) e su immagini datate."
+        "en": "An Istrian-stone sea wall about 5 km long from Ca’ Bianca to near the Alberoni, part of the works of 1744–1782 under Zendrini. D’Alpaos places a trial wall at the Capitello near the Malamocco inlet in 1738 and gives completion as 1785. The dates of the Lido section itself were not found. The alignment is provisional: the landward edge of today’s shore, sampled every 0.0015° of latitude from the OpenStreetMap snapshot and tested against its water polygons. It must be checked against Denaix’s sea embankment (sheets 33–34) and dated imagery.",
+        "it": "Una diga in pietra d’Istria lunga circa 5 km da Ca’ Bianca fin presso gli Alberoni, parte dei lavori del 1744–1782 sotto Zendrini. D’Alpaos colloca un murazzo sperimentale al Capitello presso la bocca di Malamocco nel 1738 e dà il completamento nel 1785. Le date del solo tratto del Lido non sono state trovate. Il tracciato è provvisorio: il margine verso terra della riva attuale, campionato ogni 0,0015° di latitudine dall’estratto OpenStreetMap e verificato sui suoi poligoni d’acqua. Va verificato sull’argine a mare di Denaix (fogli 33–34) e su immagini datate."
       },
       "alignment": [
         [
-          12.357,
+          12.3572,
           45.392
         ],
         [
+          12.3559,
+          45.3905
+        ],
+        [
+          12.3549,
+          45.389
+        ],
+        [
+          12.3538,
+          45.3875
+        ],
+        [
+          12.3528,
+          45.386
+        ],
+        [
           12.352,
-          45.385
+          45.3845
         ],
         [
-          12.3454,
-          45.375
+          12.3509,
+          45.383
         ],
         [
-          12.3384,
+          12.3499,
+          45.3815
+        ],
+        [
+          12.3491,
+          45.38
+        ],
+        [
+          12.3476,
+          45.3785
+        ],
+        [
+          12.3467,
+          45.377
+        ],
+        [
+          12.3458,
+          45.3755
+        ],
+        [
+          12.3448,
+          45.374
+        ],
+        [
+          12.3439,
+          45.3725
+        ],
+        [
+          12.3431,
+          45.371
+        ],
+        [
+          12.3419,
+          45.3695
+        ],
+        [
+          12.3408,
+          45.368
+        ],
+        [
+          12.3396,
+          45.3665
+        ],
+        [
+          12.3385,
           45.365
         ],
         [
-          12.3332,
-          45.357
+          12.3373,
+          45.3635
+        ],
+        [
+          12.3361,
+          45.362
+        ],
+        [
+          12.3349,
+          45.3605
+        ],
+        [
+          12.3343,
+          45.359
+        ],
+        [
+          12.334,
+          45.3575
         ]
       ]
     },
@@ -393,7 +469,7 @@
         "it": "Forte (batteria) Quattro Fontane"
       },
       "kind": "fort",
-      "earliest": 1814,
+      "earliest": null,
       "latest": 1838,
       "location": [
         12.36752,
@@ -408,34 +484,8 @@
       ],
       "grade": "C",
       "note": {
-        "en": "A beach battery of several storeys with a water moat, “built before 1838”, shown on an Austrian plan. The earliest year is the start of Austrian rule, a reasoned bound. Italian Wikipedia gives 1838. Baedeker 1913 calls it dismantled. It was demolished in 1934–1936 and its casemate kept under the Casinò. The position is the Casinò’s.",
-        "it": "Una batteria da spiaggia di più piani con fossato d’acqua, «costruita prima del 1838», riprodotta da una pianta austriaca. L’anno più antico è l’inizio del dominio austriaco, un limite ragionato. Wikipedia in italiano dà il 1838. Baedeker 1913 la dice smantellata. Fu demolita nel 1934–1936 e la sua casamatta conservata sotto il Casinò. La posizione è quella del Casinò."
-      }
-    },
-    {
-      "id": "forte-malamocco",
-      "label": {
-        "en": "Forte Malamocco",
-        "it": "Forte Malamocco"
-      },
-      "kind": "fort",
-      "earliest": 1814,
-      "latest": 1847,
-      "location": [
-        12.34198,
-        45.37165
-      ],
-      "osm": "node/2345312294",
-      "primary": "https://www.fortificazioni.net/forti/Malamocco.htm",
-      "sources": [
-        "https://www.fortificazioni.net/forti/Malamocco.htm",
-        "https://it.wikipedia.org/wiki/Lido_di_Venezia",
-        "https://phaidra.unipd.it/detail/o:329335"
-      ],
-      "grade": "C",
-      "note": {
-        "en": "Built by the Austrians “before 1847”, with a water moat and a loopholed wall facing the sea. The earliest year is the start of Austrian rule, a reasoned bound. Its adaptation for a sanatorium began around 1924, and its entrance survives. Italian Wikipedia instead has it built in 1847 and demolished in 1924. Denaix shows an earlier “Fortino di Malamocco” on the shore north of the village in 1809–1811, whose date is not known.",
-        "it": "Costruito dagli austriaci «prima del 1847», con un fossato d’acqua e una cortina con feritoie verso il mare. L’anno più antico è l’inizio del dominio austriaco, un limite ragionato. Verso il 1924 iniziò il suo adattamento a sanatorio, e l’ingresso esiste ancora. Wikipedia in italiano invece lo dice costruito nel 1847 e demolito nel 1924. Denaix mostra nel 1809–1811 un più antico «Fortino di Malamocco» sulla riva a nord del paese, di data ignota."
+        "en": "A beach battery of several storeys with a water moat, “built before 1838”, shown on an Austrian plan. No source places its start, so the earliest year is left empty. Italian Wikipedia gives 1838. Baedeker 1913 calls it dismantled. It was demolished in 1934–1936 and its casemate kept under the Casinò. The position is the Casinò’s.",
+        "it": "Una batteria da spiaggia di più piani con fossato d’acqua, «costruita prima del 1838», riprodotta da una pianta austriaca. Nessuna fonte ne colloca l’inizio, quindi l’anno più antico resta vuoto. Wikipedia in italiano dà il 1838. Baedeker 1913 la dice smantellata. Fu demolita nel 1934–1936 e la sua casamatta conservata sotto il Casinò. La posizione è quella del Casinò."
       }
     },
     {
@@ -460,6 +510,32 @@
       "note": {
         "en": "D’Alpaos shows the project map of 1839 and gives the jetty as finished in 1845. The south jetty, on the Pellestrina side outside this area, was finished in 1872, after the Prony commission’s project of 1806. Position approximate, at the jetty’s root.",
         "it": "D’Alpaos riproduce la mappa di progetto del 1839 e dà il molo finito nel 1845. Il molo sud, dal lato di Pellestrina e fuori da quest’area, fu finito nel 1872, dopo il progetto della commissione Prony del 1806. Posizione approssimata, alla radice del molo."
+      }
+    },
+    {
+      "id": "forte-malamocco",
+      "label": {
+        "en": "Forte Malamocco",
+        "it": "Forte Malamocco"
+      },
+      "kind": "fort",
+      "earliest": null,
+      "latest": 1847,
+      "location": [
+        12.34198,
+        45.37165
+      ],
+      "osm": "node/2345312294",
+      "primary": "https://www.fortificazioni.net/forti/Malamocco.htm",
+      "sources": [
+        "https://www.fortificazioni.net/forti/Malamocco.htm",
+        "https://it.wikipedia.org/wiki/Lido_di_Venezia",
+        "https://phaidra.unipd.it/detail/o:329335"
+      ],
+      "grade": "C",
+      "note": {
+        "en": "Built by the Austrians “before 1847”, with a water moat and a loopholed wall facing the sea. No source places its start, so the earliest year is left empty. Its adaptation for a sanatorium began around 1924, and its entrance survives. Italian Wikipedia instead has it built in 1847 and demolished in 1924. Denaix shows an earlier “Fortino di Malamocco” on the shore north of the village in 1809–1811, whose date is not known.",
+        "it": "Costruito dagli austriaci «prima del 1847», con un fossato d’acqua e una cortina con feritoie verso il mare. Nessuna fonte ne colloca l’inizio, quindi l’anno più antico resta vuoto. Verso il 1924 iniziò il suo adattamento a sanatorio, e l’ingresso esiste ancora. Wikipedia in italiano invece lo dice costruito nel 1847 e demolito nel 1924. Denaix mostra nel 1809–1811 un più antico «Fortino di Malamocco» sulla riva a nord del paese, di data ignota."
       }
     },
     {
@@ -534,8 +610,8 @@
       ],
       "grade": "C",
       "note": {
-        "en": "Rebuilt from 1867 with 108 cabins, described by a poster of 25 June 1868. The Società Civile Bagni Lido took it over in 1872, and by 1883 it had 600 cabins. Baedeker 1886 describes the baths with a café-restaurant and an open-air theatre, and Baedeker 1889 adds chalets. Its geometry before the 1913 plan is held. Position approximate.",
-        "it": "Ricostruito dal 1867 con 108 camerini, descritto da un manifesto del 25 giugno 1868. La Società Civile Bagni Lido lo rilevò nel 1872 e nel 1883 contava 600 camerini. Baedeker 1886 descrive i bagni con un caffè-ristorante e un teatro all’aperto, e Baedeker 1889 aggiunge gli chalet. La sua geometria prima della pianta del 1913 è sospesa. Posizione approssimata."
+        "en": "Rebuilt from 1867 with 108 cabins, described by a poster of 25 June 1868. The Società Civile Bagni Lido took it over in 1872, and by 1883 it had 600 cabins. Baedeker 1886 describes the baths with a café-restaurant and an open-air theatre. Chalets are first attested in Baedeker 1889, among the guides consulted. Its footprint before the 1913 plan is held, because the Stabilimento was enlarged in 1908. The position is a locator, approximate.",
+        "it": "Ricostruito dal 1867 con 108 camerini, descritto da un manifesto del 25 giugno 1868. La Società Civile Bagni Lido lo rilevò nel 1872 e nel 1883 contava 600 camerini. Baedeker 1886 descrive i bagni con un caffè-ristorante e un teatro all’aperto. Gli chalet sono attestati per la prima volta in Baedeker 1889, tra le guide consultate. La sua impronta prima della pianta del 1913 è sospesa, perché lo Stabilimento fu ampliato nel 1908. La posizione è un riferimento, approssimato."
       }
     },
     {
@@ -561,8 +637,8 @@
       ],
       "grade": "C",
       "note": {
-        "en": "Opened for scrofulous children at Quattro Fontane in 1868 (Vanzan Marchini) or 1869 (Nicoletto). Neither Baedeker of 1886 nor of 1889 mentions it. Baedeker 1913 draws it as the Colonia Bagni Marini between the public gardens and the shore. Presence in c. 1886 is C from the founding histories. Position C, approximate, from the 1913 plan.",
-        "it": "Aperto per i bambini scrofolosi alle Quattro Fontane nel 1868 (Vanzan Marchini) o nel 1869 (Nicoletto). Né Baedeker 1886 né Baedeker 1889 lo nominano. Baedeker 1913 lo disegna come Colonia Bagni Marini tra i giardini pubblici e la riva. La presenza nel 1886 circa è C dalle storie della fondazione. Posizione C, approssimata, dalla pianta del 1913."
+        "en": "Opened for scrofulous children at Quattro Fontane in 1868 (Vanzan Marchini) or 1869 (Nicoletto). Neither Baedeker of 1886 nor of 1889 mentions it. Baedeker 1913 draws it as the Colonia Bagni Marini between the public gardens and the shore. Presence in c. 1886 is C from the founding histories. Its c. 1886 footprint is held. The position is a locator, approximate, from the 1913 plan.",
+        "it": "Aperto per i bambini scrofolosi alle Quattro Fontane nel 1868 (Vanzan Marchini) o nel 1869 (Nicoletto). Né Baedeker 1886 né Baedeker 1889 lo nominano. Baedeker 1913 lo disegna come Colonia Bagni Marini tra i giardini pubblici e la riva. La presenza nel 1886 circa è C dalle storie della fondazione. La sua impronta nel 1886 circa è sospesa. La posizione è un riferimento, approssimato, dalla pianta del 1913."
       }
     },
     {
@@ -587,8 +663,8 @@
       ],
       "grade": "C",
       "note": {
-        "en": "Italian Wikipedia dates the steamer link to 1872, without a note. Baedeker 1886 describes the landing with a café and a tram to the baths, and Baedeker 1913 draws the landings beside the church. The historic landing’s geometry is to be drawn from the 1913 plan. The position is a modern locator on the riva, approximate. Today’s ferry berths are modern pontoons in the water.",
-        "it": "Wikipedia in italiano data al 1872 il collegamento con i vaporetti, senza nota. Baedeker 1886 descrive l’approdo con un caffè e un tram per i bagni, e Baedeker 1913 disegna gli approdi accanto alla chiesa. La geometria dell’approdo storico va disegnata dalla pianta del 1913. La posizione è un riferimento moderno sulla riva, approssimato. Gli imbarcaderi attuali sono pontoni moderni in acqua."
+        "en": "Italian Wikipedia dates the steamer link to 1872, without a note. Baedeker 1886 describes the landing with a café and a tram to the baths, and Baedeker 1913 draws the landings beside the church. The landing’s 1913 geometry is to be drawn from the 1913 plan; its c. 1886 geometry is held. The position is a modern locator on the riva, approximate. Today’s ferry berths are modern pontoons in the water.",
+        "it": "Wikipedia in italiano data al 1872 il collegamento con i vaporetti, senza nota. Baedeker 1886 descrive l’approdo con un caffè e un tram per i bagni, e Baedeker 1913 disegna gli approdi accanto alla chiesa. La geometria dell’approdo nel 1913 va disegnata dalla pianta del 1913; quella del 1886 circa è sospesa. La posizione è un riferimento moderno sulla riva, approssimato. Gli imbarcaderi attuali sono pontoni moderni in acqua."
       }
     },
     {
@@ -1045,8 +1121,8 @@
       ],
       "grade": "C",
       "note": {
-        "en": "The works began officially on 14 May 2003. At the Lido inlet the existing San Nicolò jetty was widened, and a 9 ha island, a refuge harbour and a curved outer breakwater of about 1 km were added. At the Malamocco inlet the additions are a lock on the Pellestrina side, a curved outer breakwater of 1,280 m and a temporary construction peninsula. The pages give no completion dates; all stand Today. 1997 keeps the jetties of the 1994 and 1998 flights. Position approximate, at the San Nicolò jetty’s root.",
-        "it": "I lavori iniziarono ufficialmente il 14 maggio 2003. Alla bocca di Lido fu ampliato il molo esistente di San Nicolò e furono aggiunti un’isola di 9 ettari, un porto rifugio e una scogliera curvilinea esterna di circa 1 km. Alla bocca di Malamocco sono stati aggiunti una conca sul lato di Pellestrina, una scogliera curvilinea esterna di 1.280 m e una penisola provvisoria di cantiere. Le pagine non danno date di completamento; tutto esiste oggi. Il 1997 conserva i moli dei voli del 1994 e del 1998. Posizione approssimata, alla radice del molo di San Nicolò."
+        "en": "The works began officially on 14 May 2003. At the Lido inlet the existing San Nicolò jetty was widened, and a 9 ha island, a refuge harbour and a curved outer breakwater of about 1 km were added. At the Malamocco inlet the additions are a lock on the Pellestrina side, a curved outer breakwater of 1,280 m and a temporary construction peninsula. The pages give no completion dates. The permanent works stand Today. The construction peninsula was temporary, so its Today geometry is held until dated imagery shows its current extent. 1997 keeps the jetties of the 1994 and 1999 frames. Position approximate, at the San Nicolò jetty’s root.",
+        "it": "I lavori iniziarono ufficialmente il 14 maggio 2003. Alla bocca di Lido fu ampliato il molo esistente di San Nicolò e furono aggiunti un’isola di 9 ettari, un porto rifugio e una scogliera curvilinea esterna di circa 1 km. Alla bocca di Malamocco sono stati aggiunti una conca sul lato di Pellestrina, una scogliera curvilinea esterna di 1.280 m e una penisola provvisoria di cantiere. Le pagine non danno date di completamento. Le opere permanenti esistono oggi. La penisola di cantiere era provvisoria, quindi la sua geometria attuale è sospesa finché immagini datate non ne mostrano l’estensione attuale. Il 1997 conserva i moli dei fotogrammi del 1994 e del 1999. Posizione approssimata, alla radice del molo di San Nicolò."
       }
     }
   ],
@@ -1061,31 +1137,29 @@
       "grades": {
         "footprint": "C for San Nicolò’s church and its eastern and western blocks, Malamocco and the cemetery ground; held elsewhere",
         "height": "C at San Nicolò, a detailed site that allows no D; D only for ordinary village houses",
-        "roof": "C at San Nicolò, where the c. 1346 model’s D covering must be raised or held"
+        "roof": "C at San Nicolò, where the c. 1346 model’s D covering must be raised or held",
+        "ground": "held at San Nicolò: the c. 1346 model’s ground patch (D footprint, height and appearance) is not carried forward"
       },
       "note": {
-        "en": "San Nicolò is a detailed site: the Romanesque church from the c. 1346 model, with the eastern block and the western dormitory block. The refectory begun in 1496, the cloister, the Council of Ten’s house, the walls and the campanile are held. The Castel Vecchio is present but its geometry is held. Malamocco village and church and the Jewish cemetery’s ground stand among fields. No dated depiction was read.",
-        "it": "San Nicolò è un sito dettagliato: la chiesa romanica dal modello del 1346 circa, con il corpo orientale e il corpo occidentale del dormitorio. Il refettorio avviato nel 1496, il chiostro, la casa del Consiglio dei dieci, le mura e il campanile sono sospesi. Il Castel Vecchio è presente ma la sua geometria è sospesa. Il paese e la chiesa di Malamocco e il terreno del cimitero ebraico stanno tra i campi. Non è stata letta alcuna raffigurazione datata."
+        "en": "San Nicolò is a detailed site: the Romanesque church from the c. 1346 model, with the eastern block and the western dormitory block. The refectory begun in 1496, the cloister, the Council of Ten’s house, the walls and the campanile are held. The Castel Vecchio is present but its geometry is held. The c. 1346 model’s ground patch is not carried forward, and the 1500 ground needs its own evidence. Malamocco village and church and the Jewish cemetery’s ground stand among fields. No dated depiction was read.",
+        "it": "San Nicolò è un sito dettagliato: la chiesa romanica dal modello del 1346 circa, con il corpo orientale e il corpo occidentale del dormitorio. Il refettorio avviato nel 1496, il chiostro, la casa del Consiglio dei dieci, le mura e il campanile sono sospesi. Il Castel Vecchio è presente ma la sua geometria è sospesa. L’area di terreno del modello del 1346 circa non si riporta avanti, e il terreno del 1500 richiede prove proprie. Il paese e la chiesa di Malamocco e il terreno del cimitero ebraico stanno tra i campi. Non è stata letta alcuna raffigurazione datata."
       }
     },
     "c1729": {
       "builtExtent": [
-        "https://www.fortificazioni.net/forti/Alberoni.htm",
         "https://ateneoveneto.org/wp-content/uploads/2023/06/Ateneo_Veneto_3_CCVIII_20_2_Bernardello-Merlo.pdf",
-        "https://it.wikipedia.org/wiki/Murazzi_(Venezia)",
-        "https://phaidra.unipd.it/detail/o:329331",
-        "https://phaidra.unipd.it/detail/o:329332",
-        "https://phaidra.unipd.it/detail/o:329334",
-        "https://phaidra.unipd.it/detail/o:329335",
-        "https://phaidra.unipd.it/detail/o:329336"
+        "https://doi.org/10.3280/oa-1430-c910",
+        "https://www.fortificazioni.net/forti/Alberoni.htm",
+        "https://www.treccani.it/enciclopedia/malamocco_%28Enciclopedia-Italiana%29/",
+        "https://it.wikipedia.org/wiki/Lido_di_Venezia"
       ],
       "grades": {
-        "footprint": "C from modern outlines in the old cores, checked for presence against Denaix; held where no open source gives the form",
+        "footprint": "C block groups only where dated evidence supports persistence to c. 1729: San Nicolò’s 1627–1628 church and the monastery wings dated before 1729, Malamocco’s village core and church, Santa Maria Elisabetta and the Jewish cemetery’s ground; held elsewhere",
         "height": "C; D for ordinary houses where nothing more is known"
       },
       "note": {
-        "en": "The 1846 baseline without the Murazzi and every work dated after 1729. San Nicolò’s precinct (the church, the cloister of 1530, the barracks of 1591–1596) and the Forte Alberoni stand. No Austrian sheet is used.",
-        "it": "La base del 1846 senza i Murazzi e senza ogni opera datata dopo il 1729. Il recinto di San Nicolò (la chiesa, il chiostro del 1530, la caserma del 1591–1596) e il Forte Alberoni esistono. Non si usa alcun foglio austriaco."
+        "en": "Denaix establishes presence only in 1809–1811, so it does not carry the 1846 stock back. Draw C block groups where dated evidence supports persistence to c. 1729, each with its reason, and hold the rest: the scattered farmhouses, the barracks of 1591–1596 and the Forte Alberoni, which stood by 1726 but whose form is undrawn before Denaix. No Austrian sheet is used.",
+        "it": "Denaix attesta la presenza solo nel 1809–1811, quindi non riporta indietro il patrimonio del 1846. Disegnare gruppi di isolati con grado C dove prove datate sostengono la persistenza fino al 1729 circa, ciascuno con la sua ragione, e sospendere il resto: le case rurali sparse, la caserma del 1591–1596 e il Forte Alberoni, che esisteva nel 1726 ma la cui forma non è disegnata prima di Denaix. Non si usa alcun foglio austriaco."
       }
     },
     "1846": {
@@ -1145,12 +1219,12 @@
         "https://mosevenezia.eu/wp-content/uploads/2024/11/MOSE_bocca-lido-storia-1897.jpg"
       ],
       "grades": {
-        "footprint": "C for the old cores and dated works; C for the resort’s first core, placed from the 1913 plan; held for the Lido inlet’s jetties",
+        "footprint": "C for the old cores and dated works; held for the resort’s first core, which has presence and approximate locators only; held for the Lido inlet’s jetties",
         "height": "C"
       },
       "note": {
-        "en": "The c. 1863 baseline plus the resort’s first core, which Baedeker 1886 dates: the landing café, the tram, the baths with their café-restaurant and the open-air theatre. The chalets date only from 1889. The Ospizio Marino is C for presence and position. The Lido inlet’s jetties are held.",
-        "it": "La base del 1863 circa più il primo nucleo balneare, che Baedeker 1886 data: il caffè all’approdo, il tram, i bagni con il caffè-ristorante e il teatro all’aperto. Gli chalet sono datati solo dal 1889. L’Ospizio Marino è C per presenza e posizione. I moli della bocca di Lido sono sospesi."
+        "en": "The c. 1863 baseline plus the resort’s first core, which Baedeker 1886 dates: the landing café, the tram, the baths with their café-restaurant and the open-air theatre. They are presence and approximate locators only; their footprints are held, because the 1913 plan postdates the Stabilimento’s enlargement of 1908. Chalets are first attested in 1889, among the guides consulted. The Ospizio Marino is C for presence, with its footprint held. The Lido inlet’s jetties are held.",
+        "it": "La base del 1863 circa più il primo nucleo balneare, che Baedeker 1886 data: il caffè all’approdo, il tram, i bagni con il caffè-ristorante e il teatro all’aperto. Sono solo presenza e riferimenti approssimati; le loro impronte sono sospese, perché la pianta del 1913 è posteriore all’ampliamento dello Stabilimento del 1908. Gli chalet sono attestati per la prima volta nel 1889, tra le guide consultate. L’Ospizio Marino è C per presenza, con l’impronta sospesa. I moli della bocca di Lido sono sospesi."
       }
     },
     "1913": {
@@ -1173,6 +1247,7 @@
     },
     "1997": {
       "builtExtent": [
+        "https://services1.arcgis.com/eXYpYpb2YAyfczgX/arcgis/rest/services/foto_aeree_vista/FeatureServer/1",
         "https://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_bn_94.map&service=WMS&request=GetCapabilities&version=1.3.0",
         "http://wms.pcn.minambiente.it/ogc?map=/ms_ogc/WMS_v1.3/raster/ortofoto_colore_00.map",
         "https://idt2.regione.veneto.it/portfolio/aereofototeca/",
@@ -1180,12 +1255,12 @@
         "https://www.istat.it/storage/cartografia/variabili-censuarie/dati-cpa_2011.zip"
       ],
       "grades": {
-        "footprint": "A where both the 1994 and the 1998 flights show the building; held where only one does",
-        "height": "C, carried back from the later measurements"
+        "footprint": "A only where frames with verified local capture dates either side of 17 September 1997 (such as 3 May 1994 and 31 August 1999) both show the outline, with reciprocal overlap of at least 80% and no edge displaced more than 3 m after a local fit; C where the building is in both but the outline differs; held where only one frame shows it",
+        "height": "C, carried back from a later measurement only to a building whose 1997 footprint matches the measured one by the same test; a rebuilt or demolished building needs its own dated or reasoned height evidence, or its height is held"
       },
       "note": {
-        "en": "Build from the dated flights: keep buildings in both, remove those in neither, hold those in only one, and restore from the orthophotos those since demolished, residential or not. The jetties are those of the flights, without the MOSE additions. The census is a check only.",
-        "it": "Costruire dai voli datati: conservare gli edifici presenti in entrambi, togliere quelli assenti da entrambi, sospendere quelli presenti in uno solo e ripristinare dalle ortofoto quelli poi demoliti, residenziali o no. I moli sono quelli dei voli, senza le aggiunte del MOSE. Il censimento serve solo da controllo."
+        "en": "Build from dated frames, not from Today minus a count. Keep buildings in both bracketing frames, remove those in neither, hold those in only one, and restore from the frames those since demolished, residential or not. The national black-and-white orthophoto series was flown over several years and its Lido date was not confirmed, so it is a check, not a dated bracket. The jetties are those of the frames, without the MOSE additions. The census is a check only.",
+        "it": "Costruire da fotogrammi datati, non da oggi meno un conteggio. Conservare gli edifici presenti in entrambi i fotogrammi che racchiudono la data, togliere quelli assenti da entrambi, sospendere quelli presenti in uno solo e ripristinare dai fotogrammi quelli poi demoliti, residenziali o no. La serie nazionale di ortofoto in bianco e nero fu volata in più anni e la sua data sul Lido non è confermata, quindi serve da controllo, non da limite datato. I moli sono quelli dei fotogrammi, senza le aggiunte del MOSE. Il censimento serve solo da controllo."
       }
     },
     "today": {
@@ -1200,12 +1275,12 @@
         "https://www.istat.it/storage/cartografia/basi_territoriali/WGS_84_UTM/2011/R05_11_WGS84.zip"
       ],
       "grades": {
-        "footprint": "A where an outline is checked against a dated orthophoto and the date recorded; otherwise C",
+        "footprint": "A only where an orthophoto with a recorded capture date no earlier than November 2024 shows the matching outline, with reciprocal overlap of at least 80% and no edge displaced more than 3 m after a local fit; C where the outline is matched only on an older image",
         "height": "C from the CTRN eaves, as in the city; A for the 2008 state only where the PST surface model minus the terrain model covers the building"
       },
       "note": {
-        "en": "CTRN and OpenStreetMap outlines once the extracts reach the Lido, with the MOSE structures and the widened San Nicolò jetty. The LiDAR coverage of the Lido is unchecked.",
-        "it": "Contorni CTRN e OpenStreetMap una volta estesi gli estratti al Lido, con le strutture del MOSE e il molo di San Nicolò ampliato. La copertura LiDAR del Lido non è verificata."
+        "en": "CTRN and OpenStreetMap outlines once the extracts reach the Lido, with the permanent MOSE structures and the widened San Nicolò jetty. The temporary construction peninsula at Malamocco is held until dated imagery shows its current extent. The LiDAR coverage of the Lido is unchecked.",
+        "it": "Contorni CTRN e OpenStreetMap una volta estesi gli estratti al Lido, con le strutture permanenti del MOSE e il molo di San Nicolò ampliato. La penisola provvisoria di cantiere a Malamocco è sospesa finché immagini datate non ne mostrano l’estensione attuale. La copertura LiDAR del Lido non è verificata."
       }
     }
   },
