@@ -7,8 +7,8 @@
     ],
     "status": "source",
     "text": {
-      "en": "In San Marco and Cannaregio 24 present-day bridges are drawn in 1997 only by the layer’s rule, with no earlier dated source, and five bridges in the former ENEL works at San Giobbe are held in 1997. The August 1996 AIMA orthophoto would show which stood by 1996, but its PCN map service returned a server error on 11 December 2026.",
-      "it": "A San Marco e Cannaregio 24 ponti attuali sono disegnati nel 1997 solo per la regola dello strato, senza fonti datate precedenti, e cinque ponti nell’ex area ENEL a San Giobbe sono sospesi nel 1997. L’ortofoto AIMA dell’agosto 1996 mostrerebbe quali esistevano entro il 1996, ma il servizio cartografico del PCN ha restituito un errore del server l’11 dicembre 2026."
+      "en": "In San Marco and Cannaregio 19 present-day bridges are drawn in 1997 only by the layer’s rule, with no earlier dated source, and five bridges in the former ENEL works at San Giobbe are held in 1997. The August 1996 AIMA orthophoto would show which stood by 1996, but its PCN map service returned a server error on 11 December 2026.",
+      "it": "A San Marco e Cannaregio 19 ponti attuali sono disegnati nel 1997 solo per la regola dello strato, senza fonti datate precedenti, e cinque ponti nell’ex area ENEL a San Giobbe sono sospesi nel 1997. L’ortofoto AIMA dell’agosto 1996 mostrerebbe quali esistevano entro il 1996, ma il servizio cartografico del PCN ha restituito un errore del server l’11 dicembre 2026."
     },
     "settle": {
       "en": "A reading of the August 1996 orthophoto (OI.ORTOIMMAGINI.1994.32) at each of those crossings, recorded in the area files.",
@@ -28,8 +28,8 @@
     ],
     "status": "archive",
     "text": {
-      "en": "The 22 crossings in San Marco and Cannaregio first dated by the 1808 cadastre rest on the EPFL vectors, which their authors report as less accurate at bridges. None was checked against the original sheets: the sheet register lists only the Austrian series, and no Austrian sheet of either area is registered where those crossings lie.",
-      "it": "I 22 attraversamenti di San Marco e Cannaregio datati per la prima volta dal catasto del 1808 poggiano sui vettori EPFL, che i loro autori indicano come meno accurati in corrispondenza dei ponti. Nessuno è stato verificato sui fogli originali: il registro dei fogli elenca solo la serie austriaca, e nessun foglio austriaco delle due aree è georeferenziato dove si trovano quegli attraversamenti."
+      "en": "The 29 crossings in San Marco and Cannaregio first dated by the 1808 cadastre rest on the EPFL vectors, read on the full release, which their authors report as less accurate at bridges. None was checked against the original sheets: the sheet register lists only the Austrian series, and no Austrian sheet of either area is registered where those crossings lie.",
+      "it": "I 29 attraversamenti di San Marco e Cannaregio datati per la prima volta dal catasto del 1808 poggiano sui vettori EPFL, letti sul rilascio completo, che i loro autori indicano come meno accurati in corrispondenza dei ponti. Nessuno è stato verificato sui fogli originali: il registro dei fogli elenca solo la serie austriaca, e nessun foglio austriaco delle due aree è georeferenziato dove si trovano quegli attraversamenti."
     },
     "settle": {
       "en": "A check of each of those crossings on the Napoleonic sheets in the archive’s reading room, or on registered Austrian sheets once the archive clears their use, recorded as restricted sheet checks.",
@@ -85,6 +85,29 @@
     "settle": {
       "en": "A reading of each crossing on the 1846 and Ettling scans at full resolution and on a finer copy of the 1913 sheet, recorded in `seen`.",
       "it": "Una lettura di ogni attraversamento sulle scansioni del 1846 e di Ettling a piena risoluzione e su una copia più fine del foglio del 1913, registrata in `seen`."
+    },
+    "notes": [
+      "research/notes/city/bridges-1729-1997.md"
+    ]
+  },
+  {
+    "id": "bridges-san-marco-rio-de-ca-michiel-water",
+    "areaEditions": [
+      "san-marco/c1729",
+      "san-marco/1846",
+      "san-marco/c1863",
+      "san-marco/c1886",
+      "san-marco/1913",
+      "san-marco/1997"
+    ],
+    "status": "source",
+    "text": {
+      "en": "The map draws no water for the Rio de Ca’ Michiel (OpenStreetMap waterway 1756599512), about 3 m wide in the 1808 release, in any edition. Its crossing, basemap bridge 5578157252, stood from c. 1729 on Ughi’s plan and the 1808 release, but is held because its stepped deck would stand on paving.",
+      "it": "La mappa non disegna acqua per il rio de Ca’ Michiel (corso d’acqua OpenStreetMap 1756599512), largo circa 3 m nel rilascio del 1808, in alcuna edizione. Il suo attraversamento, ponte 5578157252 della mappa di base, esisteva dal 1729 circa secondo la pianta di Ughi e il rilascio del 1808, ma è sospeso perché il suo impalcato a gradini poggerebbe sul selciato."
+    },
+    "settle": {
+      "en": "The rio drawn as water in the shore bake for each edition, after which the crossing can be drawn from c. 1729.",
+      "it": "Il rio disegnato come acqua nel calcolo delle rive per ogni edizione, dopo di che l’attraversamento può essere disegnato dal 1729 circa."
     },
     "notes": [
       "research/notes/city/bridges-1729-1997.md"

@@ -453,7 +453,7 @@
       "forms": [
         {
           "from": 1729,
-          "to": 1883,
+          "to": 1850,
           "material": "stone",
           "profile": "arched",
           "parapets": "none",
@@ -462,6 +462,19 @@
           "reading": {
             "en": "No dated view of this bridge was read, so its form is the type of the date: an arch of brick with Istrian-stone dressings and steps. Before the iron railings of the 19th century most such bridges had no parapets, as the Ponte Chiodo still shows (Conoscere Venezia). The rise is illustrative.",
             "it": "Non è stata letta alcuna veduta datata di questo ponte, per cui la forma è quella tipica dell’epoca: un arco in mattoni con finiture e gradini in pietra d’Istria. Prima delle ringhiere in ferro dell’Ottocento la maggior parte di questi ponti era priva di parapetti, come mostra ancora il ponte Chiodo (Conoscere Venezia). L’alzata è indicativa."
+          }
+        },
+        {
+          "from": 1850,
+          "to": 1883,
+          "material": "stone",
+          "profile": "arched",
+          "parapets": "rails",
+          "source": "https://www.conoscerevenezia.it/?p=118890",
+          "grade": "C",
+          "reading": {
+            "en": "The bridge as it stands today, with iron railings. Iron railings and bridges spread in Venice from the second half of the 19th century (Conoscere Venezia’s list of iron bridges), so the railings are drawn from 1850; the year is an inference.",
+            "it": "Il ponte com’è oggi, con ringhiere in ferro. Ringhiere e ponti in ferro si diffusero a Venezia dalla seconda metà dell’Ottocento (elenco dei ponti in ghisa di Conoscere Venezia), per cui le ringhiere sono disegnate dal 1850; l’anno è un’inferenza."
           }
         },
         {
@@ -768,116 +781,6 @@
       "lonLat": [
         12.331544,
         45.434159
-      ],
-      "first": {
-        "year": 1729,
-        "bound": "by",
-        "source": "c1729",
-        "grade": "B",
-        "reading": {
-          "en": "Ughi’s plan of c. 1729, read on the Library of Congress master at full resolution, draws a deck across the canal at this crossing. The crossing is identified by its canal and the streets it joins, not by position: the plan’s 90th-percentile residual is 68 m.",
-          "it": "La pianta di Ughi del 1729 circa, letta a piena risoluzione sul master della Library of Congress, disegna un impalcato sul rio in questo attraversamento. L’attraversamento è identificato dal rio e dalle calli che collega, non dalla posizione: lo scarto al 90° percentile della pianta è di 68 m."
-        }
-      },
-      "last": null,
-      "forms": [
-        {
-          "from": 1729,
-          "to": 1850,
-          "material": "stone",
-          "profile": "arched",
-          "parapets": "none",
-          "source": "https://www.conoscerevenezia.it/?p=37238",
-          "grade": "C",
-          "reading": {
-            "en": "No dated view of this bridge was read, so its form is the type of the date: an arch of brick with Istrian-stone dressings and steps. Before the iron railings of the 19th century most such bridges had no parapets, as the Ponte Chiodo still shows (Conoscere Venezia). The rise is illustrative.",
-            "it": "Non è stata letta alcuna veduta datata di questo ponte, per cui la forma è quella tipica dell’epoca: un arco in mattoni con finiture e gradini in pietra d’Istria. Prima delle ringhiere in ferro dell’Ottocento la maggior parte di questi ponti era priva di parapetti, come mostra ancora il ponte Chiodo (Conoscere Venezia). L’alzata è indicativa."
-          }
-        },
-        {
-          "from": 1850,
-          "to": null,
-          "material": "stone",
-          "profile": "arched",
-          "parapets": "rails",
-          "source": "https://www.conoscerevenezia.it/?p=118890",
-          "grade": "C",
-          "reading": {
-            "en": "The bridge as it stands today, with iron railings. Iron railings and bridges spread in Venice from the second half of the 19th century (Conoscere Venezia’s list of iron bridges), so the railings are drawn from 1850; the year is an inference.",
-            "it": "Il ponte com’è oggi, con ringhiere in ferro. Ringhiere e ponti in ferro si diffusero a Venezia dalla seconda metà dell’Ottocento (elenco dei ponti in ghisa di Conoscere Venezia), per cui le ringhiere sono disegnate dal 1850; l’anno è un’inferenza."
-          }
-        }
-      ],
-      "seen": {
-        "c1729": true,
-        "1846": null,
-        "c1863": null,
-        "c1886": true,
-        "1913": null,
-        "1997": null
-      },
-      "confidence": "high",
-      "grades": {
-        "position": {
-          "grade": "B",
-          "reason": {
-            "en": "Ughi draws the crossing at this canal and these quays. It is drawn on the present-day outline, assuming its landings unchanged since c. 1729.",
-            "it": "Ughi disegna l’attraversamento su questo rio e queste rive. È disegnato sulla sagoma attuale, assumendo invariati gli appoggi dal 1729 circa."
-          }
-        },
-        "footprint": {
-          "grade": "C",
-          "reason": {
-            "en": "The present-day outline of the crossing is carried back. No plan or view of the date gives its span or width.",
-            "it": "Si riporta indietro la sagoma attuale dell’attraversamento. Nessuna pianta o veduta dell’epoca ne dà luce o larghezza."
-          }
-        },
-        "height": {
-          "grade": "C",
-          "reason": {
-            "en": "The deck follows the recorded profile, but no source here measures a rise, so the rise is illustrative.",
-            "it": "L’impalcato segue il profilo registrato, ma nessuna fonte qui ne misura l’alzata, che è quindi indicativa."
-          }
-        },
-        "roof": {
-          "grade": "N",
-          "reason": {
-            "en": "Not applicable: a bridge has no roof.",
-            "it": "Non applicabile: un ponte non ha copertura."
-          }
-        },
-        "material": {
-          "grade": "C",
-          "reason": {
-            "en": "No dated view or photograph of this bridge was read. The material follows the type of the date, the present bridge or the dated rebuilding the form names.",
-            "it": "Non è stata letta alcuna veduta o fotografia datata di questo ponte. Il materiale segue il tipo dell’epoca, il ponte attuale o la ricostruzione datata indicata nella forma."
-          }
-        },
-        "colour": {
-          "grade": "C",
-          "reason": {
-            "en": "The plans and the black-and-white sources grade no colour. The Istrian-stone, timber or iron tone is inferred from the material.",
-            "it": "Le piante e le fonti in bianco e nero non attestano alcun colore. Il tono di pietra d’Istria, legno o ferro è dedotto dal materiale."
-          }
-        },
-        "date": {
-          "grade": "B",
-          "reason": {
-            "en": "The first date, by 1729, comes from Ughi’s plan of c. 1729. A dated plan depicts it.",
-            "it": "La prima data, entro il 1729, viene dalla pianta di Ughi del 1729 circa. Una pianta datata la raffigura."
-          }
-        }
-      }
-    },
-    {
-      "id": "san-marco-ponte-5578157252",
-      "name": "Ponte senza nome (5578157252)",
-      "features": [
-        5578157252
-      ],
-      "lonLat": [
-        12.33173,
-        45.435256
       ],
       "first": {
         "year": 1729,
@@ -2931,6 +2834,19 @@
       "forms": [
         {
           "from": 1729,
+          "to": 1850,
+          "material": "stone",
+          "profile": "arched",
+          "parapets": "none",
+          "source": "https://www.conoscerevenezia.it/?p=37238",
+          "grade": "C",
+          "reading": {
+            "en": "No dated view of this bridge was read, so its form is the type of the date: an arch of brick with Istrian-stone dressings and steps. Before the iron railings of the 19th century most such bridges had no parapets, as the Ponte Chiodo still shows (Conoscere Venezia). The rise is illustrative.",
+            "it": "Non è stata letta alcuna veduta datata di questo ponte, per cui la forma è quella tipica dell’epoca: un arco in mattoni con finiture e gradini in pietra d’Istria. Prima delle ringhiere in ferro dell’Ottocento la maggior parte di questi ponti era priva di parapetti, come mostra ancora il ponte Chiodo (Conoscere Venezia). L’alzata è indicativa."
+          }
+        },
+        {
+          "from": 1850,
           "to": null,
           "material": "stone",
           "profile": "arched",
@@ -2938,8 +2854,8 @@
           "source": "today",
           "grade": "C",
           "reading": {
-            "en": "The present stone arch with stone parapets, carried back; no dated view of this crossing was read, so the parapets are illustrative.",
-            "it": "L’attuale arco in pietra con parapetti in pietra, riportato indietro; non è stata letta alcuna veduta datata di questo attraversamento, per cui i parapetti sono indicativi."
+            "en": "The bridge as it stands today, with stone parapets. No dated record shows parapets before the 19th century, so by the area’s rule they are drawn from 1850, the year iron railings and parapets spread in Venice; the year is an inference.",
+            "it": "Il ponte com’è oggi, con parapetti in pietra. Nessun documento datato mostra parapetti prima dell’Ottocento, per cui secondo la regola dell’area sono disegnati dal 1850, quando ringhiere e parapetti si diffusero a Venezia; l’anno è un’inferenza."
           }
         }
       ],
@@ -3015,19 +2931,19 @@
         45.434505
       ],
       "first": {
-        "year": 1797,
+        "year": 1618,
         "bound": "by",
         "source": "https://www.conoscerevenezia.it/?p=34903",
         "grade": "C",
         "reading": {
-          "en": "The arms of the Provveditori di Comun on the arch date the bridge to the Republic, which ended in 1797 (Conoscere Venezia). Ughi does not show a deck here that can be told from its neighbours, and the 1808 vectors map no street across the water, so the date rests on the arms. Wagner & Debes shows the crossing in c. 1886.",
-          "it": "Gli stemmi dei Provveditori di Comun sull’arco datano il ponte all’epoca della Repubblica, caduta nel 1797 (Conoscere Venezia). Ughi non vi mostra un impalcato distinguibile da quelli vicini e i vettori del 1808 non tracciano strade sull’acqua, per cui la data poggia sugli stemmi. Wagner & Debes mostra l’attraversamento nel 1886 circa."
+          "en": "Conoscere Venezia records a resident “sul Ponte dei Dai” in 1618 and the bridge rebuilt “per vetustà” in 1747 (Malgarotto, Il Gazzettino, 1931), so it stood in c. 1729, and the arms of the Provveditori di Comun on the arch are of the Republic. Ughi shows no deck here that can be told from its neighbours, and the EPFL vectors of 1808, read on the full release, map a street across the water at the outline.",
+          "it": "Conoscere Venezia registra un’abitante “sul Ponte dei Dai” nel 1618 e il ponte rifatto “per vetustà” nel 1747 (Malgarotto, Il Gazzettino, 1931), per cui esisteva nel 1729 circa, e gli stemmi dei Provveditori di Comun sull’arco sono dell’epoca della Repubblica. Ughi non vi mostra un impalcato distinguibile da quelli vicini, e i vettori EPFL del 1808, letti sul rilascio completo, tracciano una strada sull’acqua sulla sagoma."
         }
       },
       "last": null,
       "forms": [
         {
-          "from": 1797,
+          "from": 1618,
           "to": 1850,
           "material": "stone",
           "profile": "arched",
@@ -3064,10 +2980,10 @@
       "confidence": "medium",
       "grades": {
         "position": {
-          "grade": "C",
+          "grade": "B",
           "reason": {
-            "en": "No plan of the date places the crossing; the present-day outline is carried back from Today.",
-            "it": "Nessuna pianta dell’epoca colloca l’attraversamento; la sagoma attuale è riportata indietro dall’edizione attuale."
+            "en": "The 1808 cadastre maps a street across this canal between these quays. The vectors are less accurate at bridges, so the crossing is drawn on its present-day outline.",
+            "it": "Il catasto del 1808 traccia una strada su questo rio tra queste rive. I vettori sono meno accurati in corrispondenza dei ponti, per cui l’attraversamento è disegnato sulla sagoma attuale."
           }
         },
         "footprint": {
@@ -3108,8 +3024,8 @@
         "date": {
           "grade": "C",
           "reason": {
-            "en": "The first date, by 1797, comes from a dated record. It rests on an inference or a secondary record.",
-            "it": "La prima data, entro il 1797, viene da un documento datato. Si basa su un’inferenza o su una fonte secondaria."
+            "en": "The first date, by 1618, comes from a dated record. It rests on an inference or a secondary record.",
+            "it": "La prima data, entro il 1618, viene da un documento datato. Si basa su un’inferenza o su una fonte secondaria."
           }
         }
       }
@@ -3125,28 +3041,41 @@
         45.436325
       ],
       "first": {
-        "year": 1997,
+        "year": 1808,
         "bound": "by",
-        "source": "today",
-        "grade": "C",
+        "source": "epfl-1808",
+        "grade": "B",
         "reading": {
-          "en": "No registered plan, the 1808 vectors or any record read here shows this crossing before 1997, and nothing records it as built after 17 September 1997. As the layer’s rule for 1997 sets, the present-day bridge is drawn in 1997 at grade C; the August 1996 orthophoto could not be checked (see the open questions).",
-          "it": "Né le piante georeferenziate, né i vettori del 1808, né i documenti consultati mostrano questo attraversamento prima del 1997, e nulla lo registra come costruito dopo il 17 settembre 1997. Secondo la regola dello strato per il 1997, il ponte attuale è disegnato nel 1997 con grado C; l’ortofoto dell’agosto 1996 non ha potuto essere verificata (vedi le questioni aperte)."
+          "en": "The EPFL vectors of the 1808 Napoleonic cadastre map a street across the water at this crossing, so it stood in 1808. Ughi’s plan of c. 1729 shows no deck here that can be told from its neighbours, so the crossing is drawn from 1846.",
+          "it": "I vettori EPFL del catasto napoleonico del 1808 tracciano una strada sull’acqua in questo attraversamento, che quindi esisteva nel 1808. La pianta di Ughi del 1729 circa non vi mostra un impalcato distinguibile da quelli vicini, perciò l’attraversamento è disegnato dal 1846."
         }
       },
       "last": null,
       "forms": [
         {
-          "from": 1997,
+          "from": 1808,
+          "to": 1850,
+          "material": "stone",
+          "profile": "arched",
+          "parapets": "none",
+          "source": "https://www.conoscerevenezia.it/?p=37238",
+          "grade": "C",
+          "reading": {
+            "en": "No dated view of this bridge was read, so its form is the type of the date: an arch of brick with Istrian-stone dressings and steps. Before the iron railings of the 19th century most such bridges had no parapets, as the Ponte Chiodo still shows (Conoscere Venezia). The rise is illustrative.",
+            "it": "Non è stata letta alcuna veduta datata di questo ponte, per cui la forma è quella tipica dell’epoca: un arco in mattoni con finiture e gradini in pietra d’Istria. Prima delle ringhiere in ferro dell’Ottocento la maggior parte di questi ponti era priva di parapetti, come mostra ancora il ponte Chiodo (Conoscere Venezia). L’alzata è indicativa."
+          }
+        },
+        {
+          "from": 1850,
           "to": null,
           "material": "stone",
           "profile": "arched",
           "parapets": "rails",
-          "source": "today",
+          "source": "https://www.conoscerevenezia.it/?p=118890",
           "grade": "C",
           "reading": {
-            "en": "The present stone arch with iron railings, carried back; no dated view of this crossing was read.",
-            "it": "L’attuale arco in pietra con ringhiere in ferro, riportato indietro; non è stata letta alcuna veduta datata di questo attraversamento."
+            "en": "The bridge as it stands today, with iron railings. Iron railings and bridges spread in Venice from the second half of the 19th century (Conoscere Venezia’s list of iron bridges), so the railings are drawn from 1850; the year is an inference.",
+            "it": "Il ponte com’è oggi, con ringhiere in ferro. Ringhiere e ponti in ferro si diffusero a Venezia dalla seconda metà dell’Ottocento (elenco dei ponti in ghisa di Conoscere Venezia), per cui le ringhiere sono disegnate dal 1850; l’anno è un’inferenza."
           }
         }
       ],
@@ -3161,10 +3090,10 @@
       "confidence": "medium",
       "grades": {
         "position": {
-          "grade": "C",
+          "grade": "B",
           "reason": {
-            "en": "No plan of the date places the crossing; the present-day outline is carried back from Today.",
-            "it": "Nessuna pianta dell’epoca colloca l’attraversamento; la sagoma attuale è riportata indietro dall’edizione attuale."
+            "en": "The 1808 cadastre maps a street across this canal between these quays. The vectors are less accurate at bridges, so the crossing is drawn on its present-day outline.",
+            "it": "Il catasto del 1808 traccia una strada su questo rio tra queste rive. I vettori sono meno accurati in corrispondenza dei ponti, per cui l’attraversamento è disegnato sulla sagoma attuale."
           }
         },
         "footprint": {
@@ -3203,10 +3132,10 @@
           }
         },
         "date": {
-          "grade": "C",
+          "grade": "B",
           "reason": {
-            "en": "The first date, by 1997, comes from its presence today, with no record of construction after 1997. It rests on an inference or a secondary record.",
-            "it": "La prima data, entro il 1997, viene dalla presenza attuale, senza notizia di costruzione dopo il 1997. Si basa su un’inferenza o su una fonte secondaria."
+            "en": "The first date, by 1808, comes from the 1808 cadastre. A dated plan depicts it.",
+            "it": "La prima data, entro il 1808, viene dal catasto del 1808. Una pianta datata la raffigura."
           }
         }
       }
@@ -3539,28 +3468,41 @@
         45.435414
       ],
       "first": {
-        "year": 1997,
+        "year": 1808,
         "bound": "by",
-        "source": "today",
-        "grade": "C",
+        "source": "epfl-1808",
+        "grade": "B",
         "reading": {
-          "en": "No registered plan, the 1808 vectors or any record read here shows this crossing before 1997, and nothing records it as built after 17 September 1997. As the layer’s rule for 1997 sets, the present-day bridge is drawn in 1997 at grade C; the August 1996 orthophoto could not be checked (see the open questions).",
-          "it": "Né le piante georeferenziate, né i vettori del 1808, né i documenti consultati mostrano questo attraversamento prima del 1997, e nulla lo registra come costruito dopo il 17 settembre 1997. Secondo la regola dello strato per il 1997, il ponte attuale è disegnato nel 1997 con grado C; l’ortofoto dell’agosto 1996 non ha potuto essere verificata (vedi le questioni aperte)."
+          "en": "The EPFL vectors of the 1808 Napoleonic cadastre map a street across the water at this crossing, so it stood in 1808. Ughi’s plan of c. 1729 shows no deck here that can be told from its neighbours, so the crossing is drawn from 1846.",
+          "it": "I vettori EPFL del catasto napoleonico del 1808 tracciano una strada sull’acqua in questo attraversamento, che quindi esisteva nel 1808. La pianta di Ughi del 1729 circa non vi mostra un impalcato distinguibile da quelli vicini, perciò l’attraversamento è disegnato dal 1846."
         }
       },
       "last": null,
       "forms": [
         {
-          "from": 1997,
+          "from": 1808,
+          "to": 1850,
+          "material": "stone",
+          "profile": "arched",
+          "parapets": "none",
+          "source": "https://www.conoscerevenezia.it/?p=37238",
+          "grade": "C",
+          "reading": {
+            "en": "No dated view of this bridge was read, so its form is the type of the date: an arch of brick with Istrian-stone dressings and steps. Before the iron railings of the 19th century most such bridges had no parapets, as the Ponte Chiodo still shows (Conoscere Venezia). The rise is illustrative.",
+            "it": "Non è stata letta alcuna veduta datata di questo ponte, per cui la forma è quella tipica dell’epoca: un arco in mattoni con finiture e gradini in pietra d’Istria. Prima delle ringhiere in ferro dell’Ottocento la maggior parte di questi ponti era priva di parapetti, come mostra ancora il ponte Chiodo (Conoscere Venezia). L’alzata è indicativa."
+          }
+        },
+        {
+          "from": 1850,
           "to": null,
           "material": "stone",
           "profile": "arched",
           "parapets": "rails",
-          "source": "today",
+          "source": "https://www.conoscerevenezia.it/?p=118890",
           "grade": "C",
           "reading": {
-            "en": "The present stone arch with iron railings, carried back; no dated view of this crossing was read.",
-            "it": "L’attuale arco in pietra con ringhiere in ferro, riportato indietro; non è stata letta alcuna veduta datata di questo attraversamento."
+            "en": "The bridge as it stands today, with iron railings. Iron railings and bridges spread in Venice from the second half of the 19th century (Conoscere Venezia’s list of iron bridges), so the railings are drawn from 1850; the year is an inference.",
+            "it": "Il ponte com’è oggi, con ringhiere in ferro. Ringhiere e ponti in ferro si diffusero a Venezia dalla seconda metà dell’Ottocento (elenco dei ponti in ghisa di Conoscere Venezia), per cui le ringhiere sono disegnate dal 1850; l’anno è un’inferenza."
           }
         }
       ],
@@ -3575,10 +3517,10 @@
       "confidence": "medium",
       "grades": {
         "position": {
-          "grade": "C",
+          "grade": "B",
           "reason": {
-            "en": "No plan of the date places the crossing; the present-day outline is carried back from Today.",
-            "it": "Nessuna pianta dell’epoca colloca l’attraversamento; la sagoma attuale è riportata indietro dall’edizione attuale."
+            "en": "The 1808 cadastre maps a street across this canal between these quays. The vectors are less accurate at bridges, so the crossing is drawn on its present-day outline.",
+            "it": "Il catasto del 1808 traccia una strada su questo rio tra queste rive. I vettori sono meno accurati in corrispondenza dei ponti, per cui l’attraversamento è disegnato sulla sagoma attuale."
           }
         },
         "footprint": {
@@ -3617,10 +3559,10 @@
           }
         },
         "date": {
-          "grade": "C",
+          "grade": "B",
           "reason": {
-            "en": "The first date, by 1997, comes from its presence today, with no record of construction after 1997. It rests on an inference or a secondary record.",
-            "it": "La prima data, entro il 1997, viene dalla presenza attuale, senza notizia di costruzione dopo il 1997. Si basa su un’inferenza o su una fonte secondaria."
+            "en": "The first date, by 1808, comes from the 1808 cadastre. A dated plan depicts it.",
+            "it": "La prima data, entro il 1808, viene dal catasto del 1808. Una pianta datata la raffigura."
           }
         }
       }
@@ -3649,6 +3591,19 @@
       "forms": [
         {
           "from": 1808,
+          "to": 1850,
+          "material": "stone",
+          "profile": "arched",
+          "parapets": "none",
+          "source": "https://www.conoscerevenezia.it/?p=37238",
+          "grade": "C",
+          "reading": {
+            "en": "No dated view of this bridge was read, so its form is the type of the date: an arch of brick with Istrian-stone dressings and steps. Before the iron railings of the 19th century most such bridges had no parapets, as the Ponte Chiodo still shows (Conoscere Venezia). The rise is illustrative.",
+            "it": "Non è stata letta alcuna veduta datata di questo ponte, per cui la forma è quella tipica dell’epoca: un arco in mattoni con finiture e gradini in pietra d’Istria. Prima delle ringhiere in ferro dell’Ottocento la maggior parte di questi ponti era priva di parapetti, come mostra ancora il ponte Chiodo (Conoscere Venezia). L’alzata è indicativa."
+          }
+        },
+        {
+          "from": 1850,
           "to": null,
           "material": "stone",
           "profile": "arched",
@@ -3656,8 +3611,8 @@
           "source": "today",
           "grade": "C",
           "reading": {
-            "en": "The present stone arch with stone parapets, carried back; no dated view of this crossing was read, so the parapets are illustrative.",
-            "it": "L’attuale arco in pietra con parapetti in pietra, riportato indietro; non è stata letta alcuna veduta datata di questo attraversamento, per cui i parapetti sono indicativi."
+            "en": "The bridge as it stands today, with stone parapets. No dated record shows parapets before the 19th century, so by the area’s rule they are drawn from 1850, the year iron railings and parapets spread in Venice; the year is an inference.",
+            "it": "Il ponte com’è oggi, con parapetti in pietra. Nessun documento datato mostra parapetti prima dell’Ottocento, per cui secondo la regola dell’area sono disegnati dal 1850, quando ringhiere e parapetti si diffusero a Venezia; l’anno è un’inferenza."
           }
         }
       ],
@@ -3746,15 +3701,28 @@
       "forms": [
         {
           "from": 1729,
+          "to": 1847,
+          "material": "stone",
+          "profile": "arched",
+          "parapets": "none",
+          "source": "https://www.conoscerevenezia.it/?p=37238",
+          "grade": "C",
+          "reading": {
+            "en": "No dated view of this bridge was read, so its form is the type of the date: an arch of brick with Istrian-stone dressings and steps. Before the iron railings of the 19th century most such bridges had no parapets, as the Ponte Chiodo still shows (Conoscere Venezia). The rise is illustrative.",
+            "it": "Non è stata letta alcuna veduta datata di questo ponte, per cui la forma è quella tipica dell’epoca: un arco in mattoni con finiture e gradini in pietra d’Istria. Prima delle ringhiere in ferro dell’Ottocento la maggior parte di questi ponti era priva di parapetti, come mostra ancora il ponte Chiodo (Conoscere Venezia). L’alzata è indicativa."
+          }
+        },
+        {
+          "from": 1847,
           "to": null,
           "material": "stone",
           "profile": "arched",
           "parapets": "walls",
-          "source": "today",
+          "source": "https://www.conoscerevenezia.it/?p=34711",
           "grade": "C",
           "reading": {
-            "en": "The present stone arch with stone parapets, carried back; no dated view of this crossing was read, so the parapets are illustrative.",
-            "it": "L’attuale arco in pietra con parapetti in pietra, riportato indietro; non è stata letta alcuna veduta datata di questo attraversamento, per cui i parapetti sono indicativi."
+            "en": "Rebuilt in the old style and widened in 1847 (Conoscere Venezia), with the stone parapets it keeps today.",
+            "it": "Ricostruito in stile antico e allargato nel 1847 (Conoscere Venezia), con i parapetti in pietra che conserva oggi."
           }
         }
       ],
@@ -3830,28 +3798,41 @@
         45.432066
       ],
       "first": {
-        "year": 1997,
+        "year": 1808,
         "bound": "by",
-        "source": "today",
-        "grade": "C",
+        "source": "epfl-1808",
+        "grade": "B",
         "reading": {
-          "en": "No registered plan, the 1808 vectors or any record read here shows this crossing before 1997, and nothing records it as built after 17 September 1997. As the layer’s rule for 1997 sets, the present-day bridge is drawn in 1997 at grade C; the August 1996 orthophoto could not be checked (see the open questions).",
-          "it": "Né le piante georeferenziate, né i vettori del 1808, né i documenti consultati mostrano questo attraversamento prima del 1997, e nulla lo registra come costruito dopo il 17 settembre 1997. Secondo la regola dello strato per il 1997, il ponte attuale è disegnato nel 1997 con grado C; l’ortofoto dell’agosto 1996 non ha potuto essere verificata (vedi le questioni aperte)."
+          "en": "The EPFL vectors of the 1808 Napoleonic cadastre map a street across the water at this crossing, so it stood in 1808. Ughi’s plan of c. 1729 shows no deck here that can be told from its neighbours, so the crossing is drawn from 1846.",
+          "it": "I vettori EPFL del catasto napoleonico del 1808 tracciano una strada sull’acqua in questo attraversamento, che quindi esisteva nel 1808. La pianta di Ughi del 1729 circa non vi mostra un impalcato distinguibile da quelli vicini, perciò l’attraversamento è disegnato dal 1846."
         }
       },
       "last": null,
       "forms": [
         {
-          "from": 1997,
+          "from": 1808,
+          "to": 1850,
+          "material": "stone",
+          "profile": "arched",
+          "parapets": "none",
+          "source": "https://www.conoscerevenezia.it/?p=37238",
+          "grade": "C",
+          "reading": {
+            "en": "No dated view of this bridge was read, so its form is the type of the date: an arch of brick with Istrian-stone dressings and steps. Before the iron railings of the 19th century most such bridges had no parapets, as the Ponte Chiodo still shows (Conoscere Venezia). The rise is illustrative.",
+            "it": "Non è stata letta alcuna veduta datata di questo ponte, per cui la forma è quella tipica dell’epoca: un arco in mattoni con finiture e gradini in pietra d’Istria. Prima delle ringhiere in ferro dell’Ottocento la maggior parte di questi ponti era priva di parapetti, come mostra ancora il ponte Chiodo (Conoscere Venezia). L’alzata è indicativa."
+          }
+        },
+        {
+          "from": 1850,
           "to": null,
           "material": "stone",
           "profile": "arched",
           "parapets": "rails",
-          "source": "today",
+          "source": "https://www.conoscerevenezia.it/?p=118890",
           "grade": "C",
           "reading": {
-            "en": "The present stone arch with iron railings, carried back; no dated view of this crossing was read.",
-            "it": "L’attuale arco in pietra con ringhiere in ferro, riportato indietro; non è stata letta alcuna veduta datata di questo attraversamento."
+            "en": "The bridge as it stands today, with iron railings. Iron railings and bridges spread in Venice from the second half of the 19th century (Conoscere Venezia’s list of iron bridges), so the railings are drawn from 1850; the year is an inference.",
+            "it": "Il ponte com’è oggi, con ringhiere in ferro. Ringhiere e ponti in ferro si diffusero a Venezia dalla seconda metà dell’Ottocento (elenco dei ponti in ghisa di Conoscere Venezia), per cui le ringhiere sono disegnate dal 1850; l’anno è un’inferenza."
           }
         }
       ],
@@ -3866,10 +3847,10 @@
       "confidence": "medium",
       "grades": {
         "position": {
-          "grade": "C",
+          "grade": "B",
           "reason": {
-            "en": "No plan of the date places the crossing; the present-day outline is carried back from Today.",
-            "it": "Nessuna pianta dell’epoca colloca l’attraversamento; la sagoma attuale è riportata indietro dall’edizione attuale."
+            "en": "The 1808 cadastre maps a street across this canal between these quays. The vectors are less accurate at bridges, so the crossing is drawn on its present-day outline.",
+            "it": "Il catasto del 1808 traccia una strada su questo rio tra queste rive. I vettori sono meno accurati in corrispondenza dei ponti, per cui l’attraversamento è disegnato sulla sagoma attuale."
           }
         },
         "footprint": {
@@ -3908,10 +3889,10 @@
           }
         },
         "date": {
-          "grade": "C",
+          "grade": "B",
           "reason": {
-            "en": "The first date, by 1997, comes from its presence today, with no record of construction after 1997. It rests on an inference or a secondary record.",
-            "it": "La prima data, entro il 1997, viene dalla presenza attuale, senza notizia di costruzione dopo il 1997. Si basa su un’inferenza o su una fonte secondaria."
+            "en": "The first date, by 1808, comes from the 1808 cadastre. A dated plan depicts it.",
+            "it": "La prima data, entro il 1808, viene dal catasto del 1808. Una pianta datata la raffigura."
           }
         }
       }
@@ -3940,7 +3921,7 @@
       "forms": [
         {
           "from": 1729,
-          "to": 1895,
+          "to": 1850,
           "material": "stone",
           "profile": "arched",
           "parapets": "none",
@@ -3949,6 +3930,19 @@
           "reading": {
             "en": "No dated view of this bridge was read, so its form is the type of the date: an arch of brick with Istrian-stone dressings and steps. Before the iron railings of the 19th century most such bridges had no parapets, as the Ponte Chiodo still shows (Conoscere Venezia). The rise is illustrative.",
             "it": "Non è stata letta alcuna veduta datata di questo ponte, per cui la forma è quella tipica dell’epoca: un arco in mattoni con finiture e gradini in pietra d’Istria. Prima delle ringhiere in ferro dell’Ottocento la maggior parte di questi ponti era priva di parapetti, come mostra ancora il ponte Chiodo (Conoscere Venezia). L’alzata è indicativa."
+          }
+        },
+        {
+          "from": 1850,
+          "to": 1895,
+          "material": "stone",
+          "profile": "arched",
+          "parapets": "rails",
+          "source": "https://www.conoscerevenezia.it/?p=118890",
+          "grade": "C",
+          "reading": {
+            "en": "The bridge as it stands today, with iron railings. Iron railings and bridges spread in Venice from the second half of the 19th century (Conoscere Venezia’s list of iron bridges), so the railings are drawn from 1850; the year is an inference.",
+            "it": "Il ponte com’è oggi, con ringhiere in ferro. Ringhiere e ponti in ferro si diffusero a Venezia dalla seconda metà dell’Ottocento (elenco dei ponti in ghisa di Conoscere Venezia), per cui le ringhiere sono disegnate dal 1850; l’anno è un’inferenza."
           }
         },
         {
@@ -4341,17 +4335,43 @@
         45.432619
       ],
       "first": {
-        "year": 1997,
+        "year": 1808,
         "bound": "by",
-        "source": "today",
-        "grade": "C",
+        "source": "epfl-1808",
+        "grade": "B",
         "reading": {
-          "en": "No registered plan, the 1808 vectors or any record read here shows this crossing before 1997, and nothing records it as built after 17 September 1997. As the layer’s rule for 1997 sets, the present-day bridge is drawn in 1997 at grade C; the August 1996 orthophoto could not be checked (see the open questions).",
-          "it": "Né le piante georeferenziate, né i vettori del 1808, né i documenti consultati mostrano questo attraversamento prima del 1997, e nulla lo registra come costruito dopo il 17 settembre 1997. Secondo la regola dello strato per il 1997, il ponte attuale è disegnato nel 1997 con grado C; l’ortofoto dell’agosto 1996 non ha potuto essere verificata (vedi le questioni aperte)."
+          "en": "The EPFL vectors of the 1808 Napoleonic cadastre map a street across the water at this crossing, so it stood in 1808. Ughi’s plan of c. 1729 shows no deck here that can be told from its neighbours, so the crossing is drawn from 1846.",
+          "it": "I vettori EPFL del catasto napoleonico del 1808 tracciano una strada sull’acqua in questo attraversamento, che quindi esisteva nel 1808. La pianta di Ughi del 1729 circa non vi mostra un impalcato distinguibile da quelli vicini, perciò l’attraversamento è disegnato dal 1846."
         }
       },
       "last": null,
       "forms": [
+        {
+          "from": 1808,
+          "to": 1850,
+          "material": "stone",
+          "profile": "arched",
+          "parapets": "none",
+          "source": "https://www.conoscerevenezia.it/?p=37238",
+          "grade": "C",
+          "reading": {
+            "en": "No dated view of this bridge was read, so its form is the type of the date: an arch of brick with Istrian-stone dressings and steps. Before the iron railings of the 19th century most such bridges had no parapets, as the Ponte Chiodo still shows (Conoscere Venezia). The rise is illustrative.",
+            "it": "Non è stata letta alcuna veduta datata di questo ponte, per cui la forma è quella tipica dell’epoca: un arco in mattoni con finiture e gradini in pietra d’Istria. Prima delle ringhiere in ferro dell’Ottocento la maggior parte di questi ponti era priva di parapetti, come mostra ancora il ponte Chiodo (Conoscere Venezia). L’alzata è indicativa."
+          }
+        },
+        {
+          "from": 1850,
+          "to": 1997,
+          "material": "stone",
+          "profile": "arched",
+          "parapets": "rails",
+          "source": "https://www.conoscerevenezia.it/?p=118890",
+          "grade": "C",
+          "reading": {
+            "en": "The bridge as it stands today, with iron railings. Iron railings and bridges spread in Venice from the second half of the 19th century (Conoscere Venezia’s list of iron bridges), so the railings are drawn from 1850; the year is an inference.",
+            "it": "Il ponte com’è oggi, con ringhiere in ferro. Ringhiere e ponti in ferro si diffusero a Venezia dalla seconda metà dell’Ottocento (elenco dei ponti in ghisa di Conoscere Venezia), per cui le ringhiere sono disegnate dal 1850; l’anno è un’inferenza."
+          }
+        },
         {
           "from": 1997,
           "to": null,
@@ -4361,8 +4381,8 @@
           "source": "today",
           "grade": "C",
           "reading": {
-            "en": "The present iron deck with iron railings, carried back; no dated view of this crossing was read.",
-            "it": "L’attuale impalcato in ferro con ringhiere in ferro, riportato indietro; non è stata letta alcuna veduta datata di questo attraversamento."
+            "en": "The present iron deck, carried back to 1997 only: no record dates its building, and iron footbridges were built in Venice only from the second half of the 19th century.",
+            "it": "L’attuale impalcato in ferro, riportato indietro solo al 1997: nessun documento ne data la costruzione, e i ponti pedonali in ferro furono costruiti a Venezia solo dalla seconda metà dell’Ottocento."
           }
         }
       ],
@@ -4377,10 +4397,10 @@
       "confidence": "medium",
       "grades": {
         "position": {
-          "grade": "C",
+          "grade": "B",
           "reason": {
-            "en": "No plan of the date places the crossing; the present-day outline is carried back from Today.",
-            "it": "Nessuna pianta dell’epoca colloca l’attraversamento; la sagoma attuale è riportata indietro dall’edizione attuale."
+            "en": "The 1808 cadastre maps a street across this canal between these quays. The vectors are less accurate at bridges, so the crossing is drawn on its present-day outline.",
+            "it": "Il catasto del 1808 traccia una strada su questo rio tra queste rive. I vettori sono meno accurati in corrispondenza dei ponti, per cui l’attraversamento è disegnato sulla sagoma attuale."
           }
         },
         "footprint": {
@@ -4419,10 +4439,10 @@
           }
         },
         "date": {
-          "grade": "C",
+          "grade": "B",
           "reason": {
-            "en": "The first date, by 1997, comes from its presence today, with no record of construction after 1997. It rests on an inference or a secondary record.",
-            "it": "La prima data, entro il 1997, viene dalla presenza attuale, senza notizia di costruzione dopo il 1997. Si basa su un’inferenza o su una fonte secondaria."
+            "en": "The first date, by 1808, comes from the 1808 cadastre. A dated plan depicts it.",
+            "it": "La prima data, entro il 1808, viene dal catasto del 1808. Una pianta datata la raffigura."
           }
         }
       }
@@ -4768,7 +4788,7 @@
       "forms": [
         {
           "from": 1808,
-          "to": 1858,
+          "to": 1850,
           "material": "stone",
           "profile": "arched",
           "parapets": "none",
@@ -4777,6 +4797,19 @@
           "reading": {
             "en": "No dated view of this bridge was read, so its form is the type of the date: an arch of brick with Istrian-stone dressings and steps. Before the iron railings of the 19th century most such bridges had no parapets, as the Ponte Chiodo still shows (Conoscere Venezia). The rise is illustrative.",
             "it": "Non è stata letta alcuna veduta datata di questo ponte, per cui la forma è quella tipica dell’epoca: un arco in mattoni con finiture e gradini in pietra d’Istria. Prima delle ringhiere in ferro dell’Ottocento la maggior parte di questi ponti era priva di parapetti, come mostra ancora il ponte Chiodo (Conoscere Venezia). L’alzata è indicativa."
+          }
+        },
+        {
+          "from": 1850,
+          "to": 1858,
+          "material": "stone",
+          "profile": "arched",
+          "parapets": "rails",
+          "source": "https://www.conoscerevenezia.it/?p=118890",
+          "grade": "C",
+          "reading": {
+            "en": "The bridge as it stands today, with iron railings. Iron railings and bridges spread in Venice from the second half of the 19th century (Conoscere Venezia’s list of iron bridges), so the railings are drawn from 1850; the year is an inference.",
+            "it": "Il ponte com’è oggi, con ringhiere in ferro. Ringhiere e ponti in ferro si diffusero a Venezia dalla seconda metà dell’Ottocento (elenco dei ponti in ghisa di Conoscere Venezia), per cui le ringhiere sono disegnate dal 1850; l’anno è un’inferenza."
           }
         },
         {
@@ -5513,7 +5546,7 @@
       "forms": [
         {
           "from": 1729,
-          "to": 1880,
+          "to": 1850,
           "material": "stone",
           "profile": "arched",
           "parapets": "none",
@@ -5522,6 +5555,19 @@
           "reading": {
             "en": "No dated view of this bridge was read, so its form is the type of the date: an arch of brick with Istrian-stone dressings and steps. Before the iron railings of the 19th century most such bridges had no parapets, as the Ponte Chiodo still shows (Conoscere Venezia). The rise is illustrative.",
             "it": "Non è stata letta alcuna veduta datata di questo ponte, per cui la forma è quella tipica dell’epoca: un arco in mattoni con finiture e gradini in pietra d’Istria. Prima delle ringhiere in ferro dell’Ottocento la maggior parte di questi ponti era priva di parapetti, come mostra ancora il ponte Chiodo (Conoscere Venezia). L’alzata è indicativa."
+          }
+        },
+        {
+          "from": 1850,
+          "to": 1880,
+          "material": "stone",
+          "profile": "arched",
+          "parapets": "rails",
+          "source": "https://www.conoscerevenezia.it/?p=118890",
+          "grade": "C",
+          "reading": {
+            "en": "The bridge as it stands today, with iron railings. Iron railings and bridges spread in Venice from the second half of the 19th century (Conoscere Venezia’s list of iron bridges), so the railings are drawn from 1850; the year is an inference.",
+            "it": "Il ponte com’è oggi, con ringhiere in ferro. Ringhiere e ponti in ferro si diffusero a Venezia dalla seconda metà dell’Ottocento (elenco dei ponti in ghisa di Conoscere Venezia), per cui le ringhiere sono disegnate dal 1850; l’anno è un’inferenza."
           }
         },
         {
@@ -5615,8 +5661,8 @@
         "source": "https://www.conoscerevenezia.it/?p=35666",
         "grade": "C",
         "reading": {
-          "en": "Conoscere Venezia records the bridge as built at the start of the 20th century to restore the way from the Calle Vallaresso to the Molo, on the site of an earlier Ponte della Sanità. The 1913 Baedeker sheet does not resolve it, so it is dated by 1913 from that record.",
-          "it": "Conoscere Venezia registra il ponte come costruito all’inizio del Novecento per ripristinare il percorso dalla Calle Vallaresso al Molo, sul luogo di un precedente ponte della Sanità. Il foglio Baedeker del 1913 non lo risolve, per cui è datato entro il 1913 da quel documento."
+          "en": "Conoscere Venezia records the bridge as built at the start of the 20th century to restore the way from the Calle Vallaresso to the Molo, on the site of an earlier Ponte della Sanità. The 1913 Baedeker sheet does not resolve it, so it is dated by 1913 from that record. “Inizio del Novecento” does not strictly bound the date to 1913, so the date is graded C.",
+          "it": "Conoscere Venezia registra il ponte come costruito all’inizio del Novecento per ripristinare il percorso dalla Calle Vallaresso al Molo, sul luogo di un precedente ponte della Sanità. Il foglio Baedeker del 1913 non lo risolve, per cui è datato entro il 1913 da quel documento. “Inizio del Novecento” non limita rigorosamente la data al 1913, per cui la data è graduata C."
         }
       },
       "last": null,
@@ -5817,7 +5863,7 @@
       "forms": [
         {
           "from": 1729,
-          "to": 1871,
+          "to": 1850,
           "material": "stone",
           "profile": "arched",
           "parapets": "none",
@@ -5826,6 +5872,19 @@
           "reading": {
             "en": "No dated view of this bridge was read, so its form is the type of the date: an arch of brick with Istrian-stone dressings and steps. Before the iron railings of the 19th century most such bridges had no parapets, as the Ponte Chiodo still shows (Conoscere Venezia). The rise is illustrative.",
             "it": "Non è stata letta alcuna veduta datata di questo ponte, per cui la forma è quella tipica dell’epoca: un arco in mattoni con finiture e gradini in pietra d’Istria. Prima delle ringhiere in ferro dell’Ottocento la maggior parte di questi ponti era priva di parapetti, come mostra ancora il ponte Chiodo (Conoscere Venezia). L’alzata è indicativa."
+          }
+        },
+        {
+          "from": 1850,
+          "to": 1871,
+          "material": "stone",
+          "profile": "arched",
+          "parapets": "rails",
+          "source": "https://www.conoscerevenezia.it/?p=118890",
+          "grade": "C",
+          "reading": {
+            "en": "The bridge as it stands today, with iron railings. Iron railings and bridges spread in Venice from the second half of the 19th century (Conoscere Venezia’s list of iron bridges), so the railings are drawn from 1850; the year is an inference.",
+            "it": "Il ponte com’è oggi, con ringhiere in ferro. Ringhiere e ponti in ferro si diffusero a Venezia dalla seconda metà dell’Ottocento (elenco dei ponti in ghisa di Conoscere Venezia), per cui le ringhiere sono disegnate dal 1850; l’anno è un’inferenza."
           }
         },
         {
@@ -5931,7 +5990,7 @@
       "reason": "not-confirmed",
       "note": {
         "en": "Not confirmed in the earlier editions: Ughi’s plan of c. 1729 shows no deck here that can be identified, and the crossing is first dated by the 1808 cadastre.",
-        "it": "Non confermato nelle edizioni precedenti: la pianta di Ughi del 1729 circa non vi mostra un impalcato identificabile, e l’attraversamento è datato per la prima volta da il catasto del 1808."
+        "it": "Non confermato nelle edizioni precedenti: la pianta di Ughi del 1729 circa non vi mostra un impalcato identificabile, e l’attraversamento è datato per la prima volta dal catasto del 1808."
       },
       "candidates": [
         5602837502
@@ -5947,7 +6006,7 @@
       "reason": "not-confirmed",
       "note": {
         "en": "Not confirmed in the earlier editions: Ughi’s plan of c. 1729 shows no deck here that can be identified, and the crossing is first dated by its dated record.",
-        "it": "Non confermato nelle edizioni precedenti: la pianta di Ughi del 1729 circa non vi mostra un impalcato identificabile, e l’attraversamento è datato per la prima volta da il documento datato."
+        "it": "Non confermato nelle edizioni precedenti: la pianta di Ughi del 1729 circa non vi mostra un impalcato identificabile, e l’attraversamento è datato per la prima volta dal documento datato."
       },
       "candidates": [
         5578173002
@@ -6010,7 +6069,7 @@
       "reason": "not-confirmed",
       "note": {
         "en": "Not confirmed in the earlier editions: Ughi’s plan of c. 1729 shows no deck here that can be identified, and the crossing is first dated by the 1808 cadastre.",
-        "it": "Non confermato nelle edizioni precedenti: la pianta di Ughi del 1729 circa non vi mostra un impalcato identificabile, e l’attraversamento è datato per la prima volta da il catasto del 1808."
+        "it": "Non confermato nelle edizioni precedenti: la pianta di Ughi del 1729 circa non vi mostra un impalcato identificabile, e l’attraversamento è datato per la prima volta dal catasto del 1808."
       },
       "candidates": [
         5602856642
@@ -6025,7 +6084,7 @@
       "reason": "not-confirmed",
       "note": {
         "en": "Not confirmed in the earlier editions: Ughi’s plan of c. 1729 shows no deck here that can be identified, and the crossing is first dated by the 1808 cadastre.",
-        "it": "Non confermato nelle edizioni precedenti: la pianta di Ughi del 1729 circa non vi mostra un impalcato identificabile, e l’attraversamento è datato per la prima volta da il catasto del 1808."
+        "it": "Non confermato nelle edizioni precedenti: la pianta di Ughi del 1729 circa non vi mostra un impalcato identificabile, e l’attraversamento è datato per la prima volta dal catasto del 1808."
       },
       "candidates": [
         5602862442
@@ -6076,7 +6135,7 @@
       "reason": "not-confirmed",
       "note": {
         "en": "Not confirmed in the earlier editions: Ughi’s plan of c. 1729 shows no deck here that can be identified, and the crossing is first dated by the 1808 cadastre.",
-        "it": "Non confermato nelle edizioni precedenti: la pianta di Ughi del 1729 circa non vi mostra un impalcato identificabile, e l’attraversamento è datato per la prima volta da il catasto del 1808."
+        "it": "Non confermato nelle edizioni precedenti: la pianta di Ughi del 1729 circa non vi mostra un impalcato identificabile, e l’attraversamento è datato per la prima volta dal catasto del 1808."
       },
       "candidates": [
         5602884482
@@ -6091,7 +6150,7 @@
       "reason": "not-confirmed",
       "note": {
         "en": "Not confirmed in the earlier editions: Ughi’s plan of c. 1729 shows no deck here that can be identified, and the crossing is first dated by the 1808 cadastre.",
-        "it": "Non confermato nelle edizioni precedenti: la pianta di Ughi del 1729 circa non vi mostra un impalcato identificabile, e l’attraversamento è datato per la prima volta da il catasto del 1808."
+        "it": "Non confermato nelle edizioni precedenti: la pianta di Ughi del 1729 circa non vi mostra un impalcato identificabile, e l’attraversamento è datato per la prima volta dal catasto del 1808."
       },
       "candidates": [
         5562997622
@@ -6125,41 +6184,22 @@
       "reason": "not-confirmed",
       "note": {
         "en": "Not confirmed in the earlier editions: Ughi’s plan of c. 1729 shows no deck here that can be identified, and the crossing is first dated by the 1808 cadastre.",
-        "it": "Non confermato nelle edizioni precedenti: la pianta di Ughi del 1729 circa non vi mostra un impalcato identificabile, e l’attraversamento è datato per la prima volta da il catasto del 1808."
+        "it": "Non confermato nelle edizioni precedenti: la pianta di Ughi del 1729 circa non vi mostra un impalcato identificabile, e l’attraversamento è datato per la prima volta dal catasto del 1808."
       },
       "candidates": [
         5561342992
       ]
     },
     {
-      "id": "san-marco-ponte-dei-dai",
-      "name": "Ponte dei Dai",
+      "id": "san-marco-ponte-de-le-acque",
+      "name": "Ponte de le Acque",
       "editions": [
         "c1729"
       ],
       "reason": "not-confirmed",
       "note": {
-        "en": "Not confirmed in the earlier editions: Ughi’s plan of c. 1729 shows no deck here that can be identified, and the crossing is first dated by the Provveditori di Comun arms.",
-        "it": "Non confermato nelle edizioni precedenti: la pianta di Ughi del 1729 circa non vi mostra un impalcato identificabile, e l’attraversamento è datato per la prima volta da gli stemmi dei Provveditori di Comun."
-      },
-      "candidates": [
-        5563028672
-      ]
-    },
-    {
-      "id": "san-marco-ponte-de-le-acque",
-      "name": "Ponte de le Acque",
-      "editions": [
-        "c1729",
-        "1846",
-        "c1863",
-        "c1886",
-        "1913"
-      ],
-      "reason": "not-confirmed",
-      "note": {
-        "en": "No registered plan, the 1808 vectors or any record read shows this crossing before 1997, so it is held in the earlier editions until a dated source confirms it.",
-        "it": "Né le piante georeferenziate, né i vettori del 1808, né i documenti consultati mostrano questo attraversamento prima del 1997, per cui è sospeso nelle edizioni precedenti finché una fonte datata non lo confermi."
+        "en": "Not confirmed in the earlier editions: Ughi’s plan of c. 1729 shows no deck here that can be identified, and the crossing is first dated by the 1808 cadastre.",
+        "it": "Non confermato nelle edizioni precedenti: la pianta di Ughi del 1729 circa non vi mostra un impalcato identificabile, e l’attraversamento è datato per la prima volta dal catasto del 1808."
       },
       "candidates": [
         5561350102
@@ -6188,16 +6228,12 @@
       "id": "san-marco-ponte-dei-consorzi",
       "name": "Ponte dei Consorzi",
       "editions": [
-        "c1729",
-        "1846",
-        "c1863",
-        "c1886",
-        "1913"
+        "c1729"
       ],
       "reason": "not-confirmed",
       "note": {
-        "en": "No registered plan, the 1808 vectors or any record read shows this crossing before 1997, so it is held in the earlier editions until a dated source confirms it.",
-        "it": "Né le piante georeferenziate, né i vettori del 1808, né i documenti consultati mostrano questo attraversamento prima del 1997, per cui è sospeso nelle edizioni precedenti finché una fonte datata non lo confermi."
+        "en": "Not confirmed in the earlier editions: Ughi’s plan of c. 1729 shows no deck here that can be identified, and the crossing is first dated by the 1808 cadastre.",
+        "it": "Non confermato nelle edizioni precedenti: la pianta di Ughi del 1729 circa non vi mostra un impalcato identificabile, e l’attraversamento è datato per la prima volta dal catasto del 1808."
       },
       "candidates": [
         5563108442
@@ -6212,7 +6248,7 @@
       "reason": "not-confirmed",
       "note": {
         "en": "Not confirmed in the earlier editions: Ughi’s plan of c. 1729 shows no deck here that can be identified, and the crossing is first dated by the 1808 cadastre.",
-        "it": "Non confermato nelle edizioni precedenti: la pianta di Ughi del 1729 circa non vi mostra un impalcato identificabile, e l’attraversamento è datato per la prima volta da il catasto del 1808."
+        "it": "Non confermato nelle edizioni precedenti: la pianta di Ughi del 1729 circa non vi mostra un impalcato identificabile, e l’attraversamento è datato per la prima volta dal catasto del 1808."
       },
       "candidates": [
         5563108462
@@ -6222,16 +6258,12 @@
       "id": "san-marco-ponte-5562390342",
       "name": "Ponte senza nome (5562390342)",
       "editions": [
-        "c1729",
-        "1846",
-        "c1863",
-        "c1886",
-        "1913"
+        "c1729"
       ],
       "reason": "not-confirmed",
       "note": {
-        "en": "No registered plan, the 1808 vectors or any record read shows this crossing before 1997, so it is held in the earlier editions until a dated source confirms it.",
-        "it": "Né le piante georeferenziate, né i vettori del 1808, né i documenti consultati mostrano questo attraversamento prima del 1997, per cui è sospeso nelle edizioni precedenti finché una fonte datata non lo confermi."
+        "en": "Not confirmed in the earlier editions: Ughi’s plan of c. 1729 shows no deck here that can be identified, and the crossing is first dated by the 1808 cadastre.",
+        "it": "Non confermato nelle edizioni precedenti: la pianta di Ughi del 1729 circa non vi mostra un impalcato identificabile, e l’attraversamento è datato per la prima volta dal catasto del 1808."
       },
       "candidates": [
         5562390342
@@ -6246,7 +6278,7 @@
       "reason": "not-confirmed",
       "note": {
         "en": "Not confirmed in the earlier editions: Ughi’s plan of c. 1729 shows no deck here that can be identified, and the crossing is first dated by the 1808 cadastre.",
-        "it": "Non confermato nelle edizioni precedenti: la pianta di Ughi del 1729 circa non vi mostra un impalcato identificabile, e l’attraversamento è datato per la prima volta da il catasto del 1808."
+        "it": "Non confermato nelle edizioni precedenti: la pianta di Ughi del 1729 circa non vi mostra un impalcato identificabile, e l’attraversamento è datato per la prima volta dal catasto del 1808."
       },
       "candidates": [
         5562390322
@@ -6294,16 +6326,12 @@
       "id": "san-marco-ponte-5602730052",
       "name": "Ponte senza nome (5602730052)",
       "editions": [
-        "c1729",
-        "1846",
-        "c1863",
-        "c1886",
-        "1913"
+        "c1729"
       ],
       "reason": "not-confirmed",
       "note": {
-        "en": "No registered plan, the 1808 vectors or any record read shows this crossing before 1997, so it is held in the earlier editions until a dated source confirms it.",
-        "it": "Né le piante georeferenziate, né i vettori del 1808, né i documenti consultati mostrano questo attraversamento prima del 1997, per cui è sospeso nelle edizioni precedenti finché una fonte datata non lo confermi."
+        "en": "Not confirmed in the earlier editions: Ughi’s plan of c. 1729 shows no deck here that can be identified, and the crossing is first dated by the 1808 cadastre.",
+        "it": "Non confermato nelle edizioni precedenti: la pianta di Ughi del 1729 circa non vi mostra un impalcato identificabile, e l’attraversamento è datato per la prima volta dal catasto del 1808."
       },
       "candidates": [
         5602730052
@@ -6337,7 +6365,7 @@
       "reason": "not-confirmed",
       "note": {
         "en": "Not confirmed in the earlier editions: Ughi’s plan of c. 1729 shows no deck here that can be identified, and the crossing is first dated by the 1808 cadastre.",
-        "it": "Non confermato nelle edizioni precedenti: la pianta di Ughi del 1729 circa non vi mostra un impalcato identificabile, e l’attraversamento è datato per la prima volta da il catasto del 1808."
+        "it": "Non confermato nelle edizioni precedenti: la pianta di Ughi del 1729 circa non vi mostra un impalcato identificabile, e l’attraversamento è datato per la prima volta dal catasto del 1808."
       },
       "candidates": [
         5602760612
@@ -6393,7 +6421,7 @@
       "reason": "not-confirmed",
       "note": {
         "en": "Not confirmed in the earlier editions: Ughi’s plan of c. 1729 shows no deck here that can be identified, and the crossing is first dated by its dated record.",
-        "it": "Non confermato nelle edizioni precedenti: la pianta di Ughi del 1729 circa non vi mostra un impalcato identificabile, e l’attraversamento è datato per la prima volta da il documento datato."
+        "it": "Non confermato nelle edizioni precedenti: la pianta di Ughi del 1729 circa non vi mostra un impalcato identificabile, e l’attraversamento è datato per la prima volta dal documento datato."
       },
       "candidates": [
         5558029692
@@ -6436,6 +6464,26 @@
       },
       "candidates": [
         1388032252
+      ]
+    },
+    {
+      "id": "san-marco-ponte-5578157252",
+      "name": "Ponte senza nome (5578157252)",
+      "editions": [
+        "c1729",
+        "1846",
+        "c1863",
+        "c1886",
+        "1913",
+        "1997"
+      ],
+      "reason": "not-confirmed",
+      "note": {
+        "en": "The crossing of the Rio de Ca’ Michiel stood: Ughi draws a deck across the Rio di Ca’ Pesaro beside the outline in c. 1729, and the full 1808 release maps a street over the water here. It is held because the map draws no water for this rio in any edition, so its stepped deck would stand on paving. It returns once the rio is drawn (see the open questions).",
+        "it": "L’attraversamento del rio de Ca’ Michiel esisteva: Ughi disegna un impalcato sul rio di Ca’ Pesaro accanto alla sagoma nel 1729 circa, e il rilascio completo del 1808 vi traccia una strada sopra l’acqua. È sospeso perché la mappa non disegna acqua per questo rio in alcuna edizione, per cui il suo impalcato a gradini poggerebbe sul selciato. Tornerà quando il rio sarà disegnato (vedi le questioni aperte)."
+      },
+      "candidates": [
+        5578157252
       ]
     },
     {
