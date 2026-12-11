@@ -4,7 +4,7 @@ import maplibregl from 'maplibre-gl'
 import { BackSide, Color, FrontSide, Mesh, Scene, Vector3 } from 'three'
 import {
   attachBridgeDecks, attachGroundShadows, attachQuayWalls, bridgeDeck, bridgeRise, planarShadow, prismShadow, quayBands,
-  quayDepth, quayShadow, quayWall, shadowFade, shadowOnGround,
+  quayDepth, quayShadow, quayWall, shadowFade, shadowOnGround, timberRise,
 } from '../src/ground-relief.js'
 import { keyLight, shadowStep } from '../src/key-light.js'
 
@@ -273,6 +273,42 @@ test('over the water a stone bridge stands on an arch that springs from the quay
   }
 })
 
+test('parapets run a metre high along the sides of a bridge and leave its ends open', () => {
+  const ring = [[0, 0], [12, 0], [12, 3], [0, 3]]
+  const plain = []
+  bridgeDeck([ring], plain, [])
+  /** The heights of the vertices above the plain deck's treads, with where they stand. */
+  const raised = parapets => {
+    const positions = []
+    bridgeDeck([ring], positions, [], undefined, { parapets })
+    const result = []
+    for (let i = 0; i < positions.length; i += 3) {
+      const at = positions.slice(i, i + 3)
+      const tread = Math.max(...treads(plain).filter(triangle => covered(triangle, at)).map(triangle => triangle[2]))
+      if (at[2] > tread + 0.2) result.push({ at, above: at[2] - tread })
+    }
+    return result
+  }
+  for (const parapets of ['walls', 'rails']) {
+    const high = raised(parapets)
+    assert.ok(high.length, parapets)
+    // A wall is a parapet's depth thick and a rail stands on the edge itself.
+    const reach = parapets === 'walls' ? 0.25 + 1e-6 : 1e-6
+    assert.ok(high.every(({ at }) => at[1] <= reach || at[1] >= 3 - reach), `${parapets} only along the sides`)
+    assert.ok(high.every(({ above }) => above <= 1 + 1e-6) && high.some(({ above }) => above > 0.85), `${parapets} a metre high`)
+  }
+  // Where the woodcut leaves them unclear, no parapets are drawn.
+  assert.equal(raised('unclear').length, 0)
+})
+
+test('a timber bridge on posts with rails keeps its rail a metre above the curve of its deck', () => {
+  const positions = []
+  bridgeDeck([[[0, 0], [12, 0], [12, 3], [0, 3]]], positions, [], 'ramped', { parapets: 'rails' })
+  const rise = timberRise('ramped', 12)
+  const top = Math.max(...positions.filter((_, i) => i % 3 === 2))
+  assert.ok(Math.abs(top - (rise + 1)) < 0.05, `rail at ${top}`)
+})
+
 test('a deck takes the shape of an irregular outline, closed or open', () => {
   const ring = [[0, 0], [9, -0.5], [10, 1], [9, 3], [0, 2.5], [0, 0]]
   const positions = []
@@ -486,7 +522,17 @@ test('Today springs each arch from the shores in view, and the arch casts no sha
   const heights = mesh => [...mesh.geometry.getAttribute('position').array].filter((_, i) => i % 3 === 2)
   assert.ok(Math.min(...heights(deck)) < -1, 'the arch springs near the water')
   assert.ok(Math.min(...heights(shade)) >= 0, 'the shadow keeps to the street')
+  assert.ok(Math.max(...heights(deck)) > bridgeRise(12) + 0.8, 'stone parapets')
   dispose()
+  // In 1500 the same bridge read as timber with unclear parapets has none.
+  map.layers = { 'city-1500-bridges': {}, 'city-water-depth': {} }
+  const early = new Scene()
+  const disposeEarly = attachBridgeDecks(/** @type {any} */ (map), early, origin, scale, [],
+    new Map([[5, { material: 'timber', profile: 'flat', parapets: 'unclear' }]]))
+  await settle()
+  const [timberDeck] = early.children.filter(child => child instanceof Mesh)
+  assert.ok(Math.max(...heights(timberDeck)) <= timberRise('flat', 12) + 1e-6)
+  disposeEarly()
 })
 
 test('a bridge across the edge of the city model is cut at the edge', async () => {

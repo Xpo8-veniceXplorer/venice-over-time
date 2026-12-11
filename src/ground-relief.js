@@ -249,6 +249,10 @@ const [deckColour, stepColour, fasciaColour] = ['#bab3a7', '#ebe5d9', '#e4ded2']
 const springing = -quayBands[1].bottom
 const [course, archRing, crownDepth, deckDepth] = [0.2, 0.3, 0.45, 0.3]
 const [brickColour, soffitColour] = ['#8f6d5b', '#6e5446'].map(colour => new Color(colour).toArray())
+// A parapet runs along each side of the flights and landing: a stone wall with a coping, or a rail on posts.
+// Its top follows a line a metre above the deck. The sizes are illustrative.
+const parapetHeight = 1
+const [parapetDepth, railDepth, postWidth, postSpacing] = [0.25, 0.08, 0.12, 1.5]
 
 /** The height of a bridge's crown above its landings, from its length in metres. */
 export const bridgeRise = (/** @type {number} */ length) => Math.min(2.4, Math.max(0.8, 0.15 * length))
@@ -318,11 +322,12 @@ function stoneSteps(length, rise) {
  * @param {number[]} positions
  * @param {number[]} colours
  * @param {'flat' | 'ramped' | 'arched'} [timber]
- * @param {{paths?: number[][][], shores?: number[][][]}} [options] `paths`: the map's footpaths over bridges,
- *   and `shores`: the shore lines, with the water on their right, both as lines in metres.
+ * @param {{paths?: number[][][], shores?: number[][][], parapets?: string}} [options] `paths`: the map's footpaths
+ *   over bridges, and `shores`: the shore lines, with the water on their right, both as lines in metres.
+ *   `parapets`: `walls` or `rails` along the sides of a rising deck, and none otherwise.
  * @returns {number} The length spanned.
  */
-export function bridgeDeck(parts, positions, colours, timber, { paths = [], shores = [] } = {}) {
+export function bridgeDeck(parts, positions, colours, timber, { paths = [], shores = [], parapets } = {}) {
   const rings = parts.map(ring => ring.length > 1 && ring[0][0] === ring.at(-1)[0] && ring[0][1] === ring.at(-1)[1]
     ? ring.slice(0, -1) : ring).filter(ring => ring.length >= 3)
   const points = rings.flat()
@@ -446,7 +451,10 @@ export function bridgeDeck(parts, positions, colours, timber, { paths = [], shor
       const b = piece[(i + 1) % piece.length]
       const on = (/** @type {number} */ cut) => Math.abs(along(a) - cut) < 1e-6 && Math.abs(along(b) - cut) < 1e-6
       if (!on(from) && !on(to)) {
-        if (!continues(ring, a, b)) side(a, b, z, arch)
+        if (!continues(ring, a, b)) {
+          side(a, b, z, arch)
+          parapet(ring, a, b, z, z)
+        }
       // The riser to the next tread stands on the shared cut, and the first and last rise from the street.
       } else if (on(to) && (next?.z ?? 0) !== z) quad(a, b, z, next?.z ?? 0, stepColour)
       else if (on(from) && from === start) quad(a, b, 0, z, stepColour)
@@ -483,7 +491,41 @@ export function bridgeDeck(parts, positions, colours, timber, { paths = [], shor
       const [ba, bb] = [Math.max(0, ta - timberFascia), Math.max(0, tb - timberFascia)]
       positions.push(a[0], a[1], ba, b[0], b[1], bb, b[0], b[1], tb, a[0], a[1], ba, b[0], b[1], tb, a[0], a[1], ta)
       for (let vertex = 0; vertex < 6; vertex++) colours.push(...timberFasciaColour)
+      parapet(ring, a, b, ta, tb)
     }
+  }
+
+  /**
+   * A parapet on an outer edge of the deck, at za and zb metres at its ends. It runs along the sides,
+   * within 45° of the axis, and leaves the ends open.
+   */
+  function parapet(ring, a, b, za, zb) {
+    const span = Math.hypot(b[0] - a[0], b[1] - a[1])
+    if (!stepped || !['walls', 'rails'].includes(parapets) || Math.abs(along(b) - along(a)) < span * Math.SQRT1_2) return
+    const [ta, tb] = [a, b].map(point => (smooth ? surface(point) : under(along(point))) + parapetHeight)
+    const colour = smooth ? timberFasciaColour : fasciaColour
+    if (parapets === 'rails') {
+      wall(a, b, ta - railDepth, ta, tb - railDepth, tb, colour)
+      // A post at every multiple of the spacing along the axis, so the parts of the deck share them.
+      const [sa, sb] = [along(a), along(b)]
+      const point = (/** @type {number} */ t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t]
+      for (let m = Math.ceil(Math.min(sa, sb) / postSpacing); m * postSpacing < Math.max(sa, sb); m++) {
+        const t = (m * postSpacing - sa) / (sb - sa)
+        const [base, top] = [za + (zb - za) * t, ta + (tb - ta) * t]
+        // Each post keeps within its edge, so none stands past the end of the deck.
+        const half = postWidth / 2 / span
+        wall(point(Math.max(0, t - half)), point(Math.min(1, t + half)), base, top, base, top, colour)
+      }
+      return
+    }
+    // A wall with its inner face a parapet's depth inside the edge, and a coping across its top.
+    const normal = [(a[1] - b[1]) / span * parapetDepth, (b[0] - a[0]) / span * parapetDepth]
+    const inward = inside([(a[0] + b[0] + normal[0] * 0.2) / 2, (a[1] + b[1] + normal[1] * 0.2) / 2], ring) ? 1 : -1
+    const [ia, ib] = [a, b].map(([x, y]) => [x + inward * normal[0], y + inward * normal[1]])
+    wall(a, b, za, ta, zb, tb, colour)
+    wall(ia, ib, za, ta, zb, tb, colour)
+    positions.push(a[0], a[1], ta, b[0], b[1], tb, ib[0], ib[1], tb, a[0], a[1], ta, ib[0], ib[1], tb, ia[0], ia[1], ta)
+    for (let vertex = 0; vertex < 6; vertex++) colours.push(...stepColour)
   }
 
   /** Whether another part of the bridge carries on past this edge of a part, where a tile cut it. */
@@ -581,8 +623,9 @@ export function attachBridgeDecks(map, scene, origin, scale, landmarks, forms) {
         const [minX, minY, maxX, maxY] = [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)]
         const nearby = (/** @type {{local: number[][], bounds: number[]}[]} */ found) => found
           .filter(({ bounds: [w, s, e, n] }) => w <= maxX && e >= minX && s <= maxY && n >= minY).map(({ local }) => local)
+        // Today's bridges have stone parapets. A 1500 bridge has the parapets the woodcut shows, or none where they are unclear.
         bridgeDeck(local, positions, colours, form && form.material !== 'stone' ? form.profile : undefined,
-          { paths: nearby(paths), shores: nearby(shores) })
+          { paths: nearby(paths), shores: nearby(shores), parapets: form ? form.parapets : 'walls' })
       }
     },
   })
