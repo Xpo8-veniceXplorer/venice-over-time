@@ -32,8 +32,8 @@
     "work": {
       "checked": "2026-12-11",
       "result": {
-        "en": "The exhibition record verifies the folio.",
-        "it": "Il catalogo della mostra verifica la carta."
+        "en": "The exhibition record identifies the Venice plan on fol. 7r of Marciana Lat. Z. 399 (=1610). The 1,536 × 2,126 derivative and its measured registration errors do not support exact siting of individual parish features.",
+        "it": "La scheda della mostra identifica la pianta di Venezia a c. 7r del ms. Marciano Lat. Z. 399 (=1610). La copia a 1.536 × 2.126 pixel e gli errori misurati di georeferenziazione non permettono di collocare con precisione i singoli elementi parrocchiali."
       },
       "next": {
         "en": "Obtain the Marciana colour master of Lat. Z. 399 (=1610), c. 7r, the applicable commercial-use terms and Marcon’s chapter before fitting damaged symbols.",
@@ -131,11 +131,11 @@
       "checked": "2026-12-11",
       "result": {
         "en": "The earlier BnF catalogue reading identifies a sketch of Rome.",
-        "it": "La precedente lettura del catalogo BnF identifica uno schizzo di Roma. Far controllare all’istituto i fascicoli cartografici, i margini e le carte aggiunte del Latin 4939 per la pianta di Venezia, con indicazione della carta se presente."
+        "it": "La precedente lettura del catalogo BnF identifica uno schizzo di Roma."
       },
       "next": {
         "en": "Ask the holding institution to check the map gatherings, margins and any inserted folios of Latin 4939 for the Venice plan and to give its folio if present.",
-        "it": "La risposta della BnF dopo il controllo del manoscritto."
+        "it": "Far controllare all’istituto i fascicoli cartografici, i margini e le carte aggiunte del Latin 4939 per la pianta di Venezia, con indicazione della carta se presente."
       },
       "sources": [
         "https://archivesetmanuscrits.bnf.fr/ark:/12148/cc638305",
@@ -257,8 +257,8 @@
     "work": {
       "checked": "2026-12-11",
       "result": {
-        "en": "The museum’s catalogue image supports the 1496 appearance.",
-        "it": "L’immagine del catalogo museale documenta l’aspetto del 1496."
+        "en": "The Accademia catalogue identifies Bellini’s signed 1496 Procession, inv. 567. Its 1,535 × 800 image shows the portico and loggia of the old north range, red paving with light bands and the sequence of mosaic lunettes. The crowd obscures parts of the lower fronts.",
+        "it": "Il catalogo dell’Accademia identifica la Processione firmata e datata 1496 di Bellini, inv. 567. Nell’immagine a 1.535 × 800 pixel si distinguono il portico e la loggia dell’antico lato nord, la pavimentazione rossa con fasce chiare e la sequenza delle lunette musive. La folla copre parte dei fronti inferiori."
       },
       "next": {
         "en": "Obtain the museum’s high-resolution file and written publication terms for the specific intended use.",
@@ -1877,12 +1877,12 @@
     "work": {
       "checked": "2026-12-11",
       "result": {
-        "en": "Partly settled. Four demolished churches have named church parcels, and San Simeon Piccolo has a church parcel distinct from its entrance. Distinguish the church from its attached rooms on the two components of each of Santa Ternita BV and Santa Marina YY.",
-        "it": "Parzialmente risolta. Quattro chiese demolite hanno una particella nominativa e San Simeon Piccolo ha una particella ecclesiastica distinta dall’andito. Distinguere la chiesa dai locali annessi nei due poligoni di ciascuna delle particelle Santa Ternita BV e Santa Marina YY. Localizzare i vani ecclesiastici in Santa Lucia LC e Santa Sofia HA e rintracciare Santa Croce da un foglio della Giudecca o una pianta conventuale anteriore alla soppressione."
+        "en": "Partly settled. Four demolished churches have named church parcels, and San Simeon Piccolo has a church parcel distinct from its entrance.",
+        "it": "Parzialmente risolta. Quattro chiese demolite hanno una particella nominativa e San Simeon Piccolo ha una particella ecclesiastica distinta dall’andito."
       },
       "next": {
-        "en": "Locate the church rooms within Santa Lucia LC and Santa Sofia HA and trace Santa Croce from a Giudecca sheet or a pre-suppression convent plan. Check rebuilding history before carrying any of these outlines back to the medieval editions.",
-        "it": "Verificare le ricostruzioni prima di riportare i perimetri alle edizioni medievali."
+        "en": "Distinguish the church from its attached rooms on the two components of each of Santa Ternita BV and Santa Marina YY. Locate the church rooms within Santa Lucia LC and Santa Sofia HA and trace Santa Croce from a Giudecca sheet or a pre-suppression convent plan. Check rebuilding history before carrying any of these outlines back to the medieval editions.",
+        "it": "Distinguere la chiesa dai locali annessi nei due poligoni di ciascuna delle particelle Santa Ternita BV e Santa Marina YY. Localizzare i vani ecclesiastici in Santa Lucia LC e Santa Sofia HA e rintracciare Santa Croce da un foglio della Giudecca o una pianta conventuale anteriore alla soppressione. Verificare le ricostruzioni prima di riportare i perimetri alle edizioni medievali."
       },
       "sources": [
         "https://github.com/epfl-timemachine/venice-1808-landregister/tree/15dafe2f9d72bbcc4b6bec59f54ea1b95fa5c717"
@@ -2039,7 +2039,8 @@
       },
       "request": "3-marciana-fra-paolinos-plan-and-sabbadinos-brondolo-map",
       "sources": [
-        "https://www.clevelandart.org/art/1949.565"
+        "https://www.clevelandart.org/art/1949.565",
+        "https://www.internetculturale.it/jmms/cacheman/normal/marciana/Biblioteca_nazionale_Marciana_-_Venezia/oai.193.206.197.121.18.VE0049.CSTOR.243.14917/19.jpg"
       ]
     },
     "text": {

@@ -36,6 +36,8 @@ Evidence checked 2026-12-11. The headings preserve the original research-directo
 
 [Existing 1846 comparison](https://www.conoscerevenezia.it/?p=121103)
 
+[January house auction](https://archive.org/details/GUV1852-01/page/n127/mode/1up) · [February repetition](https://archive.org/details/GUV1852-02/page/n8/mode/1up) · [July Serravalle notice](https://archive.org/details/GUV1853-07/page/n32/mode/1up)
+
 **Next evidence.** Seek a contract or Demanio disposal and demolition account for the Venetian church by San Canzian in 1852–53, or an original page report identifying that parish.
 
 **Prossima verifica.** Cercare un contratto o conto demaniale per la chiesa veneziana presso San Canzian nel 1852–53, o una notizia coeva che identifichi la parrocchia.

@@ -1157,8 +1157,8 @@
       "priority": 8,
       "checked": "2026-12-11",
       "result": {
-        "en": "The BPL scan commonwealth:ht250964g carries the revision through 1846 and omits the railway station. The 1808 vector has water along 88% of the checked Cristo way (EPFL way/21781) while Drio la Chiesa divides into street and buildings. Romanelli’s 1818 segment proves the Guglie–Anconetta reach, and the later historical map label alone would leave the start of each fill uncertain. The Lista di Spagna and Pensieri edition defaults remain provisional.",
-        "it": "La scansione BPL commonwealth:ht250964g reca la revisione fino al 1846 e omette la stazione. Il vettore del 1808 ha acqua lungo l’88% del tratto del Cristo verificato (EPFL way/21781), mentre Drio la Chiesa è ripartito fra strada ed edifici. Il segmento di Romanelli del 1818 documenta Guglie–Anconetta; un’etichetta della pianta successiva da sola lascerebbe incerto l’inizio dei singoli interramenti. Restano provvisorie le date predefinite per Lista di Spagna e Pensieri."
+        "en": "The BPL scan commonwealth:ht250964g carries the revision through 1846 and omits the railway station. The 1808 vector has water along 88% of the checked Cristo way (EPFL way/21781) while Drio la Chiesa divides into street and buildings. The Strada Nova account, citing Romanelli, assigns the Guglie–Anconetta work to 1818. The revised map records a later state. Neither identifies the start of both fills. The Lista di Spagna and Pensieri edition defaults remain provisional.",
+        "it": "La scansione BPL commonwealth:ht250964g reca la revisione fino al 1846 e omette la stazione. Il vettore del 1808 ha acqua lungo l’88% del tratto del Cristo verificato (EPFL way/21781), mentre Drio la Chiesa è ripartito fra strada ed edifici. La voce sulla Strada Nova, con rinvio a Romanelli, data al 1818 i lavori fra Guglie e Anconetta. La pianta riveduta documenta uno stato successivo. Nessuna delle due fonti identifica l’inizio di entrambi gli interramenti. Restano provvisorie le date predefinite per Lista di Spagna e Pensieri."
       },
       "next": {
         "en": "Match Cristo and Drio la Chiesa separately on the revised plan using their junctions as local controls. Compare the same points on the dated Austrian sheet once the written terms are filed. Match the station approach and Pensieri to contemporary work files to resolve the edition cut-off.",
@@ -1166,7 +1166,9 @@
       },
       "request": "1-asve-austrian-cadastre-sheets",
       "sources": [
-        "https://ark.digitalcommonwealth.org/ark:/50959/ht2509636"
+        "https://ark.digitalcommonwealth.org/ark:/50959/ht2509636",
+        "https://doi.org/10.5281/zenodo.16761169",
+        "https://it.wikipedia.org/wiki/Strada_Nova"
       ]
     },
     "text": {
@@ -1261,7 +1263,8 @@
         "it": "Cercare per ciascuna chiesa sospesa planimetrie, visite o prospetti anteriori alla ricostruzione. Iniziare dai disegni di progetto di San Stae per confrontare le murature e dagli atti di fondazione o possesso della Fava e della Scuola Dalmata."
       },
       "sources": [
-        "https://tile.loc.gov/image-services/iiif/service:gmd:gmd6:g6714:g6714v:ct001653/full/4000,/0/default.jpg"
+        "https://tile.loc.gov/image-services/iiif/service:gmd:gmd6:g6714:g6714v:ct001653/full/4000,/0/default.jpg",
+        "https://commons.wikimedia.org/wiki/File:Plate_91-_View_of_the_Mocenigo_Palace_in_Campo_San_Stae,_Venice,_1703,_from_the_series_%27The_buildings_and_views_of_Venice%27_(Le_fabriche_e_vedute_di_Venezia)_MET_DP832224.jpg"
       ]
     }
   },
