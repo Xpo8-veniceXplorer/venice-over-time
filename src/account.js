@@ -28,8 +28,11 @@ export async function openAccount(dialog, host, locale, changed) {
   const a = copy[locale].account
   // The account emails' language (the pool's custom email sender reads it on sign-up and resend).
   const clientMetadata = { locale }
-  // The email and password of an account that waits for its emailed code.
+  // The email and password of an account that waits for its emailed code, and whether Cognito has taken the code.
   let pending
+  // The account view in the dialog. Once other content replaces it, answers that arrive late leave the dialog alone.
+  let shown
+  const active = () => shown.isConnected
   const field = (name, label, type, extra = '') =>
     `<label>${h(label)}<input name="${name}" type="${type}" ${extra} required></label>`
   const message = '<p class="account-message" role="alert"></p>'
@@ -54,7 +57,7 @@ export async function openAccount(dialog, host, locale, changed) {
   }
   const focusFirst = () => /** @type {HTMLElement | null} */ (host.querySelector('input, .account-submit'))?.focus()
   const say = (text, ok = false) => {
-    const line = host.querySelector('.account-message')
+    const line = shown.querySelector('.account-message')
     line.textContent = text
     line.classList.toggle('ok', ok)
   }
@@ -74,14 +77,15 @@ export async function openAccount(dialog, host, locale, changed) {
   async function enter(email, password) {
     const { nextStep } = await signIn({ username: email, password })
     if (nextStep.signInStep === 'CONFIRM_SIGN_UP') {
-      // An account that never entered its code gets a fresh one, as on venicexplorer.com.
+      // An account that never entered its code gets a fresh one, as on venicexplorer.com. The code form opens
+      // first, so a code that arrived earlier still works when Cognito refuses to send another.
+      pending = { email, password, confirmed: false }
+      if (active()) show('confirm')
       await resendSignUpCode({ username: email, options: { clientMetadata } })
-      pending = { email, password }
-      show('confirm')
       return
     }
     if (nextStep.signInStep !== 'DONE') return nextStep.signInStep === 'RESET_PASSWORD' ? 'reset' : 'failed'
-    dialog.close()
+    if (active()) dialog.close()
     changed(await currentUser(), a.signedIn)
   }
   const steps = {
@@ -95,16 +99,19 @@ export async function openAccount(dialog, host, locale, changed) {
         // custom:role 0 is a visitor's account on venicexplorer.com.
         options: { userAttributes: { email, given_name: firstName, family_name: lastName, 'custom:role': '0' }, clientMetadata },
       })
-      pending = { email, password }
-      show('confirm')
+      pending = { email, password, confirmed: false }
+      if (active()) show('confirm')
     },
     async confirm({ code }) {
-      await confirmSignUp({ username: pending.email, confirmationCode: code })
+      // After a sign-in that failed, a retry only signs in: Cognito refuses a second confirmation.
+      if (!pending.confirmed) await confirmSignUp({ username: pending.email, confirmationCode: code })
+      pending.confirmed = true
       return enter(pending.email, pending.password)
     },
   }
   function show(view, user) {
     host.innerHTML = `<div class="account">${views[view](user)}</div>`
+    shown = host.firstElementChild
     const form = host.querySelector('form')
     if (form) form.onsubmit = event => {
       event.preventDefault()
@@ -122,7 +129,7 @@ export async function openAccount(dialog, host, locale, changed) {
       leave.disabled = true
       // Amplify removes this browser's tokens even when it cannot reach Cognito to revoke them.
       await signOut()
-      dialog.close()
+      if (active()) dialog.close()
       changed(null, a.signedOut)
     }
     if (dialog.open) focusFirst()

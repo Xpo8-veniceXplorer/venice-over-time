@@ -6,8 +6,10 @@ const jwt = payload => ['{"alg":"none"}', JSON.stringify(payload), 'signature'].
 /**
  * Stands in for the Cognito user pool's API, so Amplify runs its real sign-up, SRP sign-in and sign-out in the
  * browser. It holds one account, Jane Doe's, accepts the code 123456, and records the calls the page makes.
+ * `resendRefused` refuses new codes, `signInFailures` refuses that many sign-ins and `held` delays each sign-in's
+ * answer until it resolves.
  */
-async function stubCognito(page, { confirmed = false, wrongPassword = false } = {}) {
+async function stubCognito(page, { confirmed = false, wrongPassword = false, resendRefused = false, signInFailures = 0, held = undefined } = {}) {
   const calls = []
   await page.route(/^https:\/\/cognito-idp\.us-east-1\.amazonaws\.com\//, async route => {
     const cors = { 'access-control-allow-origin': '*', 'access-control-allow-headers': '*', 'access-control-allow-methods': 'POST' }
@@ -20,8 +22,9 @@ async function stubCognito(page, { confirmed = false, wrongPassword = false } = 
     const delivery = { CodeDeliveryDetails: { DeliveryMedium: 'EMAIL', AttributeName: 'email', Destination: 'j***@e***' } }
     const now = Math.floor(Date.now() / 1000)
     if (action === 'SignUp') return reply(200, { UserConfirmed: false, UserSub: 'jane', ...delivery })
-    if (action === 'ResendConfirmationCode') return reply(200, delivery)
+    if (action === 'ResendConfirmationCode') return resendRefused ? refuse('LimitExceededException') : reply(200, delivery)
     if (action === 'ConfirmSignUp') {
+      if (confirmed) return refuse('NotAuthorizedException')
       if (body.ConfirmationCode !== '123456') return refuse('CodeMismatchException')
       confirmed = true
       return reply(200, {})
@@ -34,7 +37,9 @@ async function stubCognito(page, { confirmed = false, wrongPassword = false } = 
       })
     }
     if (action === 'RespondToAuthChallenge') {
+      await held
       if (wrongPassword) return refuse('NotAuthorizedException')
+      if (signInFailures-- > 0) return refuse('TooManyRequestsException')
       return reply(200, {
         ChallengeParameters: {},
         AuthenticationResult: {
@@ -164,4 +169,58 @@ test('a wrong password keeps the form open with Cognito’s refusal', async ({ p
   await expect(dialog.getByRole('alert')).toHaveText('Incorrect email or password.')
   await expect(dialog.getByRole('button', { name: 'Sign in' })).toBeEnabled()
   await expect(page.locator('#account')).toHaveText('Sign in')
+})
+
+test('an account that Cognito sends no new code can still enter the code it already has', async ({ page }) => {
+  await stubCognito(page, { resendRefused: true })
+  await visit(page, '/')
+  await page.locator('#account').click()
+  const dialog = page.getByRole('dialog')
+  await dialog.getByLabel('Email').fill('jane@example.org')
+  await dialog.getByLabel('Password').fill('Gondola1!')
+  await dialog.getByRole('button', { name: 'Sign in' }).click()
+  await expect(dialog.getByRole('heading', { name: 'Check your email' })).toBeVisible()
+  await expect(dialog.getByRole('alert')).toHaveText('Too many attempts. Try again later.')
+  await dialog.getByLabel('Code').fill('123456')
+  await dialog.getByRole('button', { name: 'Confirm' }).click()
+  await expect(dialog).toBeHidden()
+  await expect(page.locator('#account')).toHaveText('Jane')
+})
+
+test('after Cognito takes the code, a failed sign-in is retried without the code', async ({ page }) => {
+  // Amplify retries a throttled request twice, so three refusals reach the page.
+  const calls = await stubCognito(page, { signInFailures: 3 })
+  await visit(page, '/')
+  await page.locator('#account').click()
+  const dialog = page.getByRole('dialog')
+  await dialog.getByLabel('Email').fill('jane@example.org')
+  await dialog.getByLabel('Password').fill('Gondola1!')
+  await dialog.getByRole('button', { name: 'Sign in' }).click()
+  await dialog.getByLabel('Code').fill('123456')
+  await dialog.getByRole('button', { name: 'Confirm' }).click()
+  await expect(dialog.getByRole('alert')).toHaveText('Too many attempts. Try again later.')
+  await dialog.getByRole('button', { name: 'Confirm' }).click()
+  await expect(dialog).toBeHidden()
+  await expect(page.locator('#account')).toHaveText('Jane')
+  expect(calls.filter(({ action }) => action === 'ConfirmSignUp')).toHaveLength(1)
+})
+
+test('a sign-in that answers after the dialog shows other notes leaves them open and still shows the name', async ({ page }) => {
+  let answer
+  await stubCognito(page, { confirmed: true, held: new Promise(resolve => { answer = resolve }) })
+  await visit(page, '/')
+  await page.locator('#account').click()
+  const dialog = page.getByRole('dialog')
+  await dialog.getByLabel('Email').fill('jane@example.org')
+  await dialog.getByLabel('Password').fill('Gondola1!')
+  await dialog.getByRole('button', { name: 'Sign in' }).click()
+  await page.keyboard.press('Escape')
+  await expect(dialog).toBeHidden()
+  await page.locator('#survey-credit').click()
+  await expect(dialog).toBeVisible()
+  const notes = await page.locator('#dialog-content').innerHTML()
+  answer()
+  await expect(page.locator('#account')).toHaveText('Jane')
+  await expect(dialog).toBeVisible()
+  expect(await page.locator('#dialog-content').innerHTML()).toBe(notes)
 })
