@@ -1,0 +1,228 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: >-
+  Venice over time on AWS. A private S3 bucket holds one directory per release
+  under releases/<manifest-version>/. CloudFront serves it, and a viewer-request
+  function does what scripts/release/serve.mjs does locally: it sends the entry
+  points to the release named by the key value store's "current" key. While the
+  store's "access" key is not "public", every request needs the preview
+  password. Deploy in us-east-1, where CloudFront requires its certificate.
+
+Parameters:
+  DomainName:
+    Type: String
+    Default: vx-old-map.venicexplorer.com
+  HostedZoneId:
+    Type: AWS::Route53::HostedZone::Id
+    Description: The Route 53 zone that holds DomainName
+
+Resources:
+  Bucket:
+    Type: AWS::S3::Bucket
+    DeletionPolicy: Retain
+    UpdateReplacePolicy: Retain
+    Properties:
+      OwnershipControls:
+        Rules:
+          - ObjectOwnership: BucketOwnerEnforced
+      PublicAccessBlockConfiguration:
+        BlockPublicAcls: true
+        BlockPublicPolicy: true
+        IgnorePublicAcls: true
+        RestrictPublicBuckets: true
+
+  # ListBucket lets S3 answer 404 rather than 403 for a missing file.
+  BucketPolicy:
+    Type: AWS::S3::BucketPolicy
+    Properties:
+      Bucket: !Ref Bucket
+      PolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Principal:
+              Service: cloudfront.amazonaws.com
+            Action: s3:GetObject
+            Resource: !Sub '${Bucket.Arn}/*'
+            Condition:
+              StringEquals:
+                AWS:SourceArn: !Sub 'arn:aws:cloudfront::${AWS::AccountId}:distribution/${Distribution}'
+          - Effect: Allow
+            Principal:
+              Service: cloudfront.amazonaws.com
+            Action: s3:ListBucket
+            Resource: !GetAtt Bucket.Arn
+            Condition:
+              StringEquals:
+                AWS:SourceArn: !Sub 'arn:aws:cloudfront::${AWS::AccountId}:distribution/${Distribution}'
+
+  OriginAccessControl:
+    Type: AWS::CloudFront::OriginAccessControl
+    Properties:
+      OriginAccessControlConfig:
+        Name: !Sub '${AWS::StackName}-bucket'
+        OriginAccessControlOriginType: s3
+        SigningBehavior: always
+        SigningProtocol: sigv4
+
+  Store:
+    Type: AWS::CloudFront::KeyValueStore
+    Properties:
+      Name: !Sub '${AWS::StackName}-release'
+      Comment: current is the live manifest version; access is "public" or the base64 preview credentials
+
+  ViewerRequest:
+    Type: AWS::CloudFront::Function
+    Properties:
+      Name: !Sub '${AWS::StackName}-viewer-request'
+      AutoPublish: true
+      FunctionConfig:
+        Comment: Preview password and release redirects, as scripts/release/serve.mjs
+        Runtime: cloudfront-js-2.0
+        KeyValueStoreAssociations:
+          - KeyValueStoreARN: !GetAtt Store.Arn
+      FunctionCode: |
+        import cf from 'cloudfront'
+
+        const store = cf.kvs()
+        const documents = {
+          '/': '/',
+          '/index.html': '/',
+          '/it': '/it/',
+          '/it/': '/it/',
+          '/it/index.html': '/it/',
+          '/research': '/research/',
+          '/research/': '/research/',
+          '/research/index.html': '/research/',
+          '/it/research': '/it/research/',
+          '/it/research/': '/it/research/',
+          '/it/research/index.html': '/it/research/',
+        }
+        const manifest = '/collection-manifest.json'
+        const immutable = 'public, max-age=31536000, immutable'
+
+        function reply(statusCode, headers) {
+          const response = { statusCode: statusCode, headers: { 'cache-control': { value: 'no-store' } } }
+          Object.keys(headers).forEach(name => { response.headers[name] = { value: headers[name] } })
+          return response
+        }
+
+        function search(querystring) {
+          const parts = []
+          Object.keys(querystring).forEach(name => {
+            const entry = querystring[name]
+            const values = entry.multiValue || [entry]
+            values.forEach(item => { parts.push(name + '=' + item.value) })
+          })
+          return parts.length ? '?' + parts.join('&') : ''
+        }
+
+        async function read(key) {
+          try { return await store.get(key) }
+          catch (error) { return '' }
+        }
+
+        async function handler(event) {
+          const request = event.request
+          const access = await read('access')
+          if (!access) return reply(503, {})
+          if (access !== 'public') {
+            const credentials = request.headers.authorization
+            if (!credentials || credentials.value !== 'Basic ' + access)
+              return reply(401, { 'www-authenticate': 'Basic realm="Venice over time preview", charset="UTF-8"' })
+          }
+
+          const path = request.uri
+          const current = documents[path] || (path === manifest ? manifest : '')
+          if (current) {
+            const version = await read('current')
+            if (!/^[a-f0-9]{64}$/.test(version)) return reply(503, {})
+            return reply(307, { location: '/releases/' + version + current + search(request.querystring) })
+          }
+
+          const release = path.match(/^\/releases\/([a-f0-9]{64})(\/.*)?$/)
+          if (!release) return reply(404, {})
+          const version = release[1]
+          const asset = release[2] || ''
+          const document = documents[asset || '/']
+          if (document && asset !== document)
+            return reply(308, {
+              location: '/releases/' + version + document + search(request.querystring),
+              'cache-control': immutable,
+            })
+          if (document) request.uri = '/releases/' + version + document + 'index.html'
+          return request
+        }
+
+  Certificate:
+    Type: AWS::CertificateManager::Certificate
+    Properties:
+      DomainName: !Ref DomainName
+      ValidationMethod: DNS
+      DomainValidationOptions:
+        - DomainName: !Ref DomainName
+          HostedZoneId: !Ref HostedZoneId
+
+  Distribution:
+    Type: AWS::CloudFront::Distribution
+    Properties:
+      DistributionConfig:
+        Enabled: true
+        Comment: Venice over time atlas
+        Aliases:
+          - !Ref DomainName
+        HttpVersion: http2and3
+        IPV6Enabled: true
+        PriceClass: PriceClass_100
+        ViewerCertificate:
+          AcmCertificateArn: !Ref Certificate
+          SslSupportMethod: sni-only
+          MinimumProtocolVersion: TLSv1.2_2021
+        Origins:
+          - Id: releases
+            DomainName: !GetAtt Bucket.RegionalDomainName
+            OriginAccessControlId: !GetAtt OriginAccessControl.Id
+            S3OriginConfig:
+              OriginAccessIdentity: ''
+        DefaultCacheBehavior:
+          TargetOriginId: releases
+          ViewerProtocolPolicy: redirect-to-https
+          AllowedMethods: [GET, HEAD]
+          CachedMethods: [GET, HEAD]
+          Compress: true
+          # Managed-CachingOptimized: honours each object's Cache-Control and
+          # keys gzip and Brotli copies separately.
+          CachePolicyId: 658327ea-f89d-4fab-a63d-7e88639e58f6
+          FunctionAssociations:
+            - EventType: viewer-request
+              FunctionARN: !GetAtt ViewerRequest.FunctionMetadata.FunctionARN
+
+  # Z2FDTNDATAQYW2 is the fixed hosted zone of every CloudFront alias target.
+  RecordIPv4:
+    Type: AWS::Route53::RecordSet
+    Properties:
+      HostedZoneId: !Ref HostedZoneId
+      Name: !Ref DomainName
+      Type: A
+      AliasTarget:
+        DNSName: !GetAtt Distribution.DomainName
+        HostedZoneId: Z2FDTNDATAQYW2
+
+  RecordIPv6:
+    Type: AWS::Route53::RecordSet
+    Properties:
+      HostedZoneId: !Ref HostedZoneId
+      Name: !Ref DomainName
+      Type: AAAA
+      AliasTarget:
+        DNSName: !GetAtt Distribution.DomainName
+        HostedZoneId: Z2FDTNDATAQYW2
+
+Outputs:
+  Bucket:
+    Value: !Ref Bucket
+  Store:
+    Value: !GetAtt Store.Arn
+  Distribution:
+    Value: !Ref Distribution
+  Function:
+    Value: !Ref ViewerRequest
