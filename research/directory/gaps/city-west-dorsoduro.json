@@ -4,44 +4,91 @@
     "areaEditions": ["dorsoduro/1846"],
     "status": "rights",
     "text": {
-      "en": "Two features in the 1846 Dorsoduro layer are read on the Austrian cadastral sheets: the Santa Marta foreshore line on sheet IV and the Calle del Zuccaro locator on sheet IX. Ten further study traces on sheets VI, IX and X wait on reuse terms before their geometry can be published.",
-      "it": "Due elementi dello strato di Dorsoduro del 1846 sono letti sui fogli del catasto austriaco: la linea della riva di Santa Marta sul foglio IV e il riferimento di calle del Zuccaro sul foglio IX. Altri dieci tracciati di studio sui fogli VI, IX e X attendono le condizioni di riuso prima che se ne possa pubblicare la geometria."
+      "en": "The project recorded receipt of written clearance on 10 December 2026 for the proposed Austrian sheet uses, including the public repository. Its reference, date and credit line still need filing for the two shipped Dorsoduro readings and ten study traces.",
+      "it": "Il progetto ha registrato il 10 dicembre 2026 il ricevimento del nulla osta scritto per gli usi proposti dei fogli austriaci, compreso il repository pubblico. Restano da registrare protocollo, data e dicitura di credito per le due letture di Dorsoduro già pubblicate e i dieci tracciati di studio."
     },
     "settle": {
       "en": "The Archivio di Stato di Venezia’s written clearance (nulla osta) for geometry derived from these sheets.",
       "it": "Il nulla osta scritto dell’Archivio di Stato di Venezia per la geometria ricavata da questi fogli."
     },
     "holder": "Archivio di Stato di Venezia",
-    "notes": ["research/notes/districts/dorsoduro.md"]
+    "notes": ["research/notes/districts/dorsoduro.md", "research/notes/registers/gaps-west-dorsoduro-rights.md"],
+    "work": {
+      "checked": "2026-12-11",
+      "result": {
+        "en": "The project recorded receipt of written clearance on 10 December 2026 for the proposed Austrian sheet uses, including the public repository. Its reference, date and credit line still need filing for the two shipped Dorsoduro readings and ten study traces.",
+        "it": "Il progetto ha registrato il 10 dicembre 2026 il ricevimento del nulla osta scritto per gli usi proposti dei fogli austriaci, compreso il repository pubblico. Restano da registrare protocollo, data e dicitura di credito per le due letture di Dorsoduro già pubblicate e i dieci tracciati di studio."
+      },
+      "next": {
+        "en": "File the ASVe instrument with its reference, date and exact credit. Match its authorised uses to the two Dorsoduro readings and study files on sheets IV, VI, IX and X.",
+        "it": "Depositare l’atto dell’ASVe con il riferimento di protocollo, la data e la dicitura esatta del credito. Riscontrare gli usi autorizzati con le due letture di Dorsoduro e i file di studio dei fogli IV, VI, IX e X."
+      },
+      "sources": [
+        "https://archiviodistatovenezia.it/servizi-al-pubblico/servizio-di-fotoriproduzione/uso-di-immagini-di-documenti/"
+      ]
+    }
   },
   {
     "id": "city-west-dorsoduro-orthophoto-outline-terms",
     "areaEditions": ["dorsoduro/1997", "dorsoduro/today"],
     "status": "rights",
     "text": {
-      "en": "Nine Dorsoduro study outlines traced on the AIMA orthophotos of August 1996, and three traced on the AGEA orthophoto of 30 May 2012, wait on the ministry’s answer: whether such outlines may be published, and with what credit.",
-      "it": "Nove sagome di studio di Dorsoduro ricavate dalle ortofoto AIMA dell’agosto 1996, e tre ricavate dall’ortofoto AGEA del 30 maggio 2012, attendono la risposta del ministero: se si possano pubblicare e con quale dicitura di credito."
+      "en": "The AIMA and AGEA layer metadata require credit for the public viewing service. The Geoportale’s CC BY 4.0 notice applies to download-service data. Publication terms remain unconfirmed for nine outlines traced from the August 1996 view and three from the 30 May 2012 view.",
+      "it": "I metadati degli strati AIMA e AGEA richiedono di citare il servizio pubblico di consultazione. L’avviso CC BY 4.0 del Geoportale riguarda i dati del servizio di scaricamento. Restano da confermare le condizioni di pubblicazione per nove contorni tracciati dalla vista dell’agosto 1996 e tre da quella del 30 maggio 2012."
     },
     "settle": {
       "en": "The ministry’s written terms for publishing outlines traced from the two orthophotos.",
       "it": "Le condizioni scritte del ministero per pubblicare sagome ricavate dalle due ortofoto."
     },
     "holder": "Ministero dell’Ambiente e della Sicurezza Energetica, Geoportale Nazionale",
-    "notes": ["research/notes/districts/dorsoduro.md", "research/notes/city/city-survey-evidence.md"]
+    "notes": ["research/notes/districts/dorsoduro.md", "research/notes/city/city-survey-evidence.md", "research/notes/registers/gaps-west-dorsoduro-rights.md"],
+    "work": {
+      "checked": "2026-12-11",
+      "result": {
+        "en": "The AIMA and AGEA layer metadata require credit for the public viewing service. The Geoportale’s CC BY 4.0 notice applies to download-service data. Publication terms remain unconfirmed for nine outlines traced from the August 1996 view and three from the 30 May 2012 view.",
+        "it": "I metadati degli strati AIMA e AGEA richiedono di citare il servizio pubblico di consultazione. L’avviso CC BY 4.0 del Geoportale riguarda i dati del servizio di scaricamento. Restano da confermare le condizioni di pubblicazione per nove contorni tracciati dalla vista dell’agosto 1996 e tre da quella del 30 maggio 2012."
+      },
+      "next": {
+        "en": "The ministry’s written terms for publishing outlines traced from the two orthophotos.",
+        "it": "Le condizioni scritte del ministero per pubblicare sagome ricavate dalle due ortofoto."
+      },
+      "sources": [
+        "https://wms.pcn.minambiente.it/ogc?map=/ms_ogc/WMS_v1.3/raster/ortofoto_bn_94.map&service=WMS&request=GetCapabilities&version=1.3.0",
+        "https://wms.pcn.minambiente.it/ogc?map=/ms_ogc/WMS_v1.3/raster/ortofoto_colore_12.map&service=WMS&request=GetCapabilities&version=1.3.0",
+        "https://gn.mase.gov.it/portale/note-legali"
+      ]
+    }
   },
   {
     "id": "city-west-dorsoduro-cubo-court",
     "areaEditions": ["dorsoduro/1997", "dorsoduro/today"],
     "status": "source",
     "text": {
-      "en": "When the open court of the Santa Marta Cubo was made is unknown. The frames of 1998, 2006 and 2012 show a continuous roof, a photograph shows the court open on 19 December 2019, and the mapped ring changed only in 2024; the exact aperture of the court is also unresolved.",
-      "it": "Non si sa quando sia stata aperta la corte del Cubo di Santa Marta. I fotogrammi del 1998, del 2006 e del 2012 mostrano una copertura continua, una fotografia mostra la corte aperta il 19 dicembre 2019 e il perimetro sulla mappa è cambiato solo nel 2024; resta incerta anche l’ampiezza esatta dell’apertura."
+      "en": "CMB dates the overall conversion to September 2017–October 2019. Its 30 April 2018 milestone is for the Parallelepipedo. A photograph with EXIF dated 19 December 2019 records the Cubo court after opening. The roof cut date and aperture dimensions remain open.",
+      "it": "CMB data la trasformazione complessiva al periodo settembre 2017–ottobre 2019. Il 30 aprile 2018 riguarda il Parallelepipedo. Una foto con data EXIF del 19 dicembre 2019 documenta la corte aperta del Cubo. Restano aperte la data del taglio del tetto e le misure dell’apertura."
     },
     "settle": {
       "en": "A dated record of the 2017–19 conversion works that shows the court.",
       "it": "Un documento datato dei lavori di riconversione del 2017–19 che mostri la corte."
     },
-    "notes": ["research/notes/districts/dorsoduro.md", "research/notes/city/period-city-events.md"]
+    "notes": ["research/notes/districts/dorsoduro.md", "research/notes/city/period-city-events.md", "research/notes/registers/gaps-west-santa-marta.md"],
+    "work": {
+      "checked": "2026-12-11",
+      "result": {
+        "en": "CMB's project timeline gives 20 February 2017 for contracting, September 2017 to October 2019 for the overall works, and 30 April 2018 specifically for completion of the Parallelepipedo. Its site plan shows the Cubo-size block in the lower left as one work area labelled “scavi + carpenterie”. The drawing lacks a dated roof plan or dimensioned central opening. CDP's opening press release of 9 December 2019, pp. 1–2, lists the Cubo as one of three rehabilitated buildings and describes the shared outside green area. The photograph with the original EXIF timestamp of 19 December 2019 shows the Cubo court already open. The 1998, 2006 and 2012 frames still show a continuous roof, and the mapped ring changed in 2024. The roof-cut date and the finished aperture remain unresolved.",
+        "it": "CMB data il contratto al 20 febbraio 2017, i lavori complessivi al periodo settembre 2017–ottobre 2019 e la conclusione dei lavori del solo Parallelepipedo al 30 aprile 2018. Nella planimetria di cantiere il blocco delle dimensioni del Cubo in basso a sinistra è indicato come area «scavi + carpenterie», priva di uno schema datato della copertura e delle quote del vuoto centrale. Il comunicato CDP del 9 dicembre 2019 (pp. 1–2) include il Cubo tra i tre edifici riqualificati e descrive il verde comune esterno. La foto, datata 19 dicembre 2019 dai metadati EXIF originali, mostra la corte del Cubo già aperta. Nei fotogrammi del 1998, 2006 e 2012 il tetto è ancora continuo. Il contorno in mappa è cambiato nel 2024. La data di apertura del tetto e le dimensioni del vuoto realizzato restano da determinare."
+      },
+      "next": {
+        "en": "Find a dated record of the 2017–19 conversion showing the court, such as a Cubo roof-demolition drawing or a CMB work-log entry. An as-built roof plan is needed to measure the glazed flanks and clear opening.",
+        "it": "Reperire un documento datato dei lavori di riconversione del 2017–19 che mostri la corte, per esempio un elaborato di demolizione della copertura del Cubo o un’annotazione nel giornale di cantiere CMB. Per misurare le fasce vetrate e il vuoto della corte serve la pianta della copertura come realizzata."
+      },
+      "sources": [
+        "https://www.cmbcarpi.com/progetti/studentato-di-santa-marta",
+        "https://www.cmbcarpi.com/wp-content/uploads/2020/11/cmb-planimetria-studentato-santa-marta-hall-residence-planimetry-venice-venezia.jpg",
+        "https://www.cdp.it/resources/cms/documents/CS_Inagurazione%20Santa%20Marta_2019-12-09.pdf",
+        "https://static.wixstatic.com/media/c85242_930bb168de994ac090d14846c795b79c~mv2.jpg"
+      ]
+    }
   },
   {
     "id": "city-west-dorsoduro-carmini-campanile-1846",
@@ -49,171 +96,300 @@
     "places": ["santa-maria-dei-carmini"],
     "status": "source",
     "text": {
-      "en": "The heights, roof covering and statue of the Carmini bell tower in 1846 are unresolved. The model takes its silhouette from Levi’s study of 1890, which postdates the edition.",
-      "it": "Altezze, copertura e statua del campanile dei Carmini nel 1846 restano da stabilire. Il modello ne riprende la sagoma dallo studio di Levi del 1890, successivo all’edizione."
+      "en": "The 1847 guide records Sardi’s earlier works. Levi’s 1890 plate and 66 m figure still supply a later tower comparison, with the 1846 summit materials and height unresolved.",
+      "it": "La guida del 1847 ricorda l’intervento anteriore di Sardi. Tavola e quota di 66 m di Levi (1890) offrono un confronto posteriore. Restano ignoti materiali e altezza della sommità nel 1846."
     },
     "settle": {
       "en": "A dated view or measured drawing of the tower from around 1846.",
       "it": "Una veduta datata o un rilievo del campanile risalenti al 1846 circa."
     },
-    "notes": ["research/notes/districts/dorsoduro.md"]
+    "notes": ["research/notes/districts/dorsoduro.md", "research/notes/registers/gaps-west-dorsoduro-structures.md"],
+    "work": {
+      "checked": "2026-12-11",
+      "result": {
+        "en": "The 1847 description p. 144 cites the repair by Giuseppe Sardi and the 1688 inscription. Levi §26, p. 23, describes a 66 m tower with architectural upper turret and plate II M gives an open belfry, shallow cap and figure. Both the chronology of the straightening and the later depicted silhouette are solid readings. The intervening change of a summit figure or cap covering could only be checked on a dated elevation. The 1665 catalogue entries concern land beside the Riello and do not supply an 1846 profile.",
+        "it": "La descrizione del 1847 (p. 144) cita il raddrizzamento di Giuseppe Sardi e l’iscrizione del 1688. Levi (§ 26, p. 23) indica nel 1890 un campanile di 66 m con torretta sommitale e la tav. II M mostra la cella aperta, il basso coronamento e una figura. Le schede dei disegni del 1665 riguardano il terreno sul Riello. Altezza, copertura e statua nel 1846 restano da verificare con un riscontro vicino a quell’anno."
+      },
+      "next": {
+        "en": "Find a dated view or measured drawing of the tower from around 1846, ideally from the Ponte de le Pazienze side. Check the parish fabric account between the 1847 and 1890 descriptions for changes to the cap or summit figure.",
+        "it": "Reperire una veduta datata o un rilievo del campanile del 1846 circa, preferibilmente dal lato del Ponte de le Pazienze. Verificare nei conti di fabbrica della parrocchia tra le descrizioni del 1847 e del 1890 eventuali interventi sul coronamento o sulla figura sommitale."
+      },
+      "sources": [
+        "https://archive.org/details/veneziaelesuelag22corr/page/n155/mode/1up",
+        "https://archive.org/details/icampanilidivene00levi/page/n24/mode/1up",
+        "https://archive.org/details/icampanilidivene00levi/page/n120/mode/1up"
+      ]
+    }
   },
   {
     "id": "city-west-dorsoduro-formenti-riosa-1997",
     "areaEditions": ["dorsoduro/1997"],
     "status": "source",
     "text": {
-      "en": "No source shows the east face of the Formenti–Riosa building at Santa Marta on 17 September 1997. The CIRCE oblique view cannot isolate it, and the capture dates and addresses of street views h3 and h4 are unconfirmed, so its openings, materials, colours, storeys and eaves stay at grade D.",
-      "it": "Nessuna fonte mostra la facciata est dell’edificio Formenti–Riosa a Santa Marta al 17 settembre 1997. La veduta obliqua del CIRCE non permette di isolarla, e date e indirizzi delle vedute stradali h3 e h4 non sono confermati: aperture, materiali, colori, piani e gronda restano di grado D."
+      "en": "CIRCE h3 and h4 match photographs published by Donatelli in 1928. The captions identify a main street and a campiello, without civic numbers or exposure dates. Building 35’s east façade still needs period evidence for its openings, materials, colours, storeys and eaves on 17 September 1997.",
+      "it": "Le fotografie CIRCE h3 e h4 coincidono con immagini pubblicate da Donatelli nel 1928. Le didascalie indicano un’arteria e un campiello, senza numeri civici o date di scatto. Per aperture, materiali, colori, piani e gronda della facciata est dell’edificio 35 al 17 settembre 1997 serve ancora una fonte dell’epoca."
     },
     "settle": {
       "en": "A dated photograph of the east face close to September 1997, or confirmed dates and addresses for views h3 and h4.",
       "it": "Una fotografia datata della facciata est vicina al settembre 1997, oppure date e indirizzi confermati per le vedute h3 e h4."
     },
-    "notes": ["research/notes/districts/dorsoduro.md"]
+    "notes": ["research/notes/districts/dorsoduro.md", "research/notes/registers/gaps-west-santa-marta.md"],
+    "work": {
+      "checked": "2026-12-11",
+      "result": {
+        "en": "I compared the two CIRCE JPEGs to the photographs reproduced by De Battisti Besi. h3 matches fig. 51 (p. 139), from Donatelli 1928, p. 97, “L’arteria principale, con in primo piano una bottega”. The arched window above a balcony at left, two pedestrians in the middle distance and the shop at right coincide. h4 matches fig. 47 (p. 137), from Donatelli 1928, p. 96, “Un caratteristico campiello”. The shop piers, wall fountain and tall passage arch coincide. This places both photographs at or before publication in 1928, with different sorts of street space described in the captions. Neither caption supplies a civic number or capture day. De Battisti Besi's fig. 49 labels a separate photo as Calle Larga Ca’ Matta. The printed views cannot establish finishes or changes to building 35’s east face by September 1997.",
+        "it": "La foto CIRCE h3 coincide con la fig. 51 di De Battisti Besi (p. 139), tratta da Donatelli 1928, p. 97, «L’arteria principale, con in primo piano una bottega». Corrispondono la finestra ad arco sopra il balcone a sinistra, i due pedoni e la bottega a destra. La foto h4 coincide con la fig. 47 (p. 137), da Donatelli 1928, p. 96, «Un caratteristico campiello», per i pilastri della bottega, la fontana a parete e l’alto arco del passaggio. Entrambe furono scattate entro la pubblicazione del 1928. Le didascalie lasciano incerti i civici e le date di ripresa. La fig. 49, attribuita a Calle Larga Ca’ Matta, è una terza foto. Le immagini storiche lasciano indeterminate le finiture e le modifiche del fronte est dell’edificio 35 al settembre 1997."
+      },
+      "next": {
+        "en": "Confirm the dates and addresses of h3 and h4 by finding the originals or matching the shop and passage in Donatelli, pp. 96–97, to the numbered 1920s lot plan. To establish the east façade in 1997, seek a photograph or elevation record of building 35 at the Formenti–Riosa junction dated close to 17 September 1997 in the ATER or municipal property files.",
+        "it": "Confermare date e indirizzi di h3 e h4 rintracciando gli originali o confrontando la bottega e il passaggio delle pp. 96–97 di Donatelli con la pianta numerata dei lotti degli anni Venti. Per stabilire l’aspetto della facciata est nel 1997, cercare nei fascicoli ATER o negli atti comunali di proprietà una foto o un prospetto datato vicino al 17 settembre 1997 dell’edificio 35 all’incrocio Formenti–Riosa."
+      },
+      "sources": [
+        "https://circe.iuav.it/Venetotra2guerre/02/image/h3.jpg",
+        "https://circe.iuav.it/Venetotra2guerre/02/image/h4.jpg",
+        "https://www.anteferma.it/aob/index.php/antefermaopenbooks/catalog/download/PGV_DBB_o/33/180?inline=1#page=141"
+      ]
+    }
   },
   {
     "id": "city-west-dorsoduro-ater-santa-marta-files",
     "areaEditions": ["dorsoduro/1997"],
     "status": "archive",
     "text": {
-      "en": "Two sets of ATER Venezia files have not been consulted: fald. 451 and 460, for the numbered lots and original elevations at Ca’ Matta, and fald. 460 and 462, for the IACP estates at Santa Marta (1920–34). They are leads for housing façades that stay at grade D in 1997.",
-      "it": "Due gruppi di fascicoli dell’ATER Venezia non sono ancora stati consultati: i fald. 451 e 460, per i lotti numerati e i prospetti originali di Ca’ Matta, e i fald. 460 e 462, per i quartieri IACP di Santa Marta (1920–34). Sono piste per facciate di case che nel 1997 restano di grado D."
+      "en": "For Ca’ Matta’s numbered lots, ATER 451 identifies the 1930 fourth group and 460 documents the October 1934 housing. For the wider Santa Marta IACP estates, the records are in 460 and 462. For the abandoned 1927 plan, De Battisti Besi cites 462/2 in the text and 462/5.a with an author’s reworking in the joint caption to figs. 45–46. The originals, approved lot layouts and elevations still need comparison. The façades as they stood in 1997 remain unverified.",
+      "it": "Per i lotti numerati di Ca’ Matta, ATER 451 individua il quarto gruppo del 1930 e il fald. 460 documenta gli alloggi dell’ottobre 1934. Per l’insieme dei quartieri IACP di Santa Marta i riferimenti sono i fald. 460 e 462. Per il piano del 1927 poi accantonato, De Battisti Besi cita 462/2 nel testo e 462/5.a con una rielaborazione dell’autore nella didascalia comune delle figg. 45–46. Restano da confrontare gli originali, le piante approvate dei lotti e i prospetti. L’aspetto delle facciate nel 1997 resta da verificare."
     },
     "settle": {
       "en": "Consultation of the ATER files, with copies of the lot plans and elevations.",
       "it": "La consultazione dei fascicoli ATER, con copia delle planimetrie dei lotti e dei prospetti."
     },
     "holder": "ATER Venezia",
-    "notes": ["research/notes/districts/dorsoduro.md", "research/notes/city/period-city-events.md"]
+    "notes": ["research/notes/districts/dorsoduro.md", "research/notes/city/period-city-events.md", "research/notes/registers/gaps-west-santa-marta.md"],
+    "work": {
+      "checked": "2026-12-11",
+      "result": {
+        "en": "De Battisti Besi cites Bertanza’s proposal for the fourth group in Calle Ca’ Matta, 20 March 1930, under ATER Santa Marta fald. 451. Fald. 460 includes the list of groups to be inaugurated on 28 October 1934 and the 26 October 1934 Gazzettino extract. Fald. 462/3 has the first-lot nulla osta of 3 August 1922, and the prose and apparatus assign Bertanza’s 24 March 1927 plan to 462/2. The joint caption to figs. 45–46 credits 462/5.a and the author’s reworking. The original is needed to reconcile the references. The book reproduces the plan as fig. 45 and explains on p. 133 that the proposal was set aside before the 1930 submission. The proposed demolition and lot boundaries can orient the estate but leave the approved layouts and 1997 elevations unresolved. The files and original elevations were not consulted. The appendix says “662” for the 5 August 1922 loan where the footnote and bibliography give 462, n. 39798 IV°.",
+        "it": "De Battisti Besi cita nel fald. ATER Santa Marta 451 il progetto del quarto gruppo in Calle Ca’ Matta, presentato da Bertanza il 20 marzo 1930. Nel 460 indica l’elenco dei gruppi da inaugurare il 28 ottobre 1934 e l’estratto del Gazzettino del 26 ottobre. Per il primo lotto cita il nulla osta del 3 agosto 1922 nel fald. 462/3. Il testo e l’apparato assegnano al 462/2 il piano del 24 marzo 1927, mentre la didascalia congiunta delle figg. 45–46 accredita il 462/5.a e la rielaborazione dell’autore. A p. 133 il piano riprodotto in fig. 45 risulta accantonato prima della presentazione del progetto del 1930. I confini dei lotti e le demolizioni disegnate sono proposte. Restano da verificare le sistemazioni approvate e l’aspetto delle facciate nel 1997. Per il mutuo del 5 agosto 1922 l’appendice indica «662», a fronte di 462, n. 39798 IV°, nella nota e nella bibliografia. I fascicoli e i prospetti originali restano da consultare."
+      },
+      "next": {
+        "en": "Consult the ATER files and obtain copies of the numbered lot plans and original elevations. Compare the 20 March 1930 project in fald. 451 with approved plans and the October 1934 records in fald. 460, checking later alterations separately. Start the earlier estate sequence with fald. 462/3, nulla osta of 3 August 1922, and verify the two references for the 1927 plan against the originals.",
+        "it": "Consultare i fascicoli ATER e ottenere copia delle piante numerate dei lotti e dei prospetti originali. Confrontare il progetto del 20 marzo 1930 (fald. 451) con gli elaborati approvati e con gli atti dell’ottobre 1934 (fald. 460), verificando a parte le modifiche posteriori. Per il primo lotto partire dal nulla osta del 3 agosto 1922 (fald. 462/3) e riscontrare sugli originali le due segnature del piano del 1927."
+      },
+      "sources": [
+        "https://doi.org/10.57623/979-12-5953-082-0",
+        "https://www.anteferma.it/aob/index.php/antefermaopenbooks/catalog/download/PGV_DBB_o/33/180?inline=1#page=136"
+      ]
+    }
   },
   {
     "id": "city-west-tolentini-pre-works-surveys",
     "areaEditions": ["dorsoduro/1997", "santa-croce/1997"],
     "status": "archive",
     "text": {
-      "en": "Insula’s Tolentini works began in September 1997. Their original photographs, pre-works surveys or site log could show when work reached the Condulmer quay and its original sill level, and how the Gaffaro and Magazen frontages looked; all three keep grade D for 17 September 1997.",
-      "it": "I lavori di Insula ai Tolentini sono iniziati nel settembre 1997. Le fotografie originali, i rilievi precedenti ai lavori o il giornale di cantiere potrebbero indicare quando il cantiere raggiunse la fondamenta Condulmer e quale fosse la quota originaria della soglia, e come si presentassero i fronti sul Gaffaro e sul Magazen; tutti e tre restano di grado D al 17 settembre 1997."
+      "en": "The published first-lot plan identifies the Condulmer and Magazen works and gives a September 1997 programme start and target level. It does not date work at the three frontage sample points or give the original Condulmer sill level.",
+      "it": "La pianta pubblicata del primo stralcio individua i lavori a Condulmer e al Magazen e indica l’avvio a settembre 1997 e la quota di progetto. Restano ignoti la data di intervento ai tre fronti campionati e il livello originario della soglia a Condulmer."
     },
     "settle": {
       "en": "Insula’s pre-works survey and site photographs for the Tolentini works.",
       "it": "Il rilievo precedente ai lavori e le fotografie di cantiere di Insula per l’intervento dei Tolentini."
     },
     "holder": "Insula",
-    "notes": ["research/notes/districts/dorsoduro.md", "research/notes/districts/santa-croce.md"]
+    "notes": ["research/notes/districts/dorsoduro.md", "research/notes/districts/santa-croce.md", "research/notes/registers/gaps-west-santa-marta.md"],
+    "work": {
+      "checked": "2026-12-11",
+      "result": {
+        "en": "Lo Re's first-stralcio plan in fig. 1 and the text on pp. 28–29 identify the Condulmer quay and Magazen, place the programme agreement in September 1996, describe an overall start in September 1997 and distinguish removal of paving, quay consolidation and reinstatement to design level. The target is at least +100 cm relative to the Salute tide gauge. The text gives no original sill elevation or day for a particular sector. Insula’s lot 2 sheet is explicitly a 2013–15 intervention and cannot supply photographs of the earlier starting state.",
+        "it": "La fig. 1 e le pp. 28–29 di Lo Re individuano nel primo stralcio la fondamenta Condulmer e il Magazen, datano l’accordo di programma al settembre 1996 e l’avvio complessivo al settembre 1997. Distinguono la rimozione della pavimentazione, il consolidamento della riva e il ripristino a quota di progetto, almeno +100 cm sullo zero mareografico della Salute. Restano da accertare la quota originaria della soglia Condulmer e la data di inizio su ciascun tratto, anche per lo stato dei fronti al 17 settembre 1997. La scheda Insula del lotto 2 riguarda un intervento del 2013–15."
+      },
+      "next": {
+        "en": "First-stralcio survey sections and photographic index annexed to the September 1996 agreement, plus the September 1997 site log for Condulmer, Gaffaro and Magazen.",
+        "it": "Reperire le sezioni del rilievo precedente ai lavori e la documentazione fotografica del primo stralcio allegata all’accordo del settembre 1996, oltre al giornale di cantiere del settembre 1997 per Condulmer, Gaffaro e Magazen."
+      },
+      "sources": [
+        "https://insula.it/images/pdf/resource/quadernipdf/Q02-06.pdf#page=2",
+        "https://sezione-storica.insula.it/interventi/isola-dei-tolentini-lotto-2/"
+      ]
+    }
   },
   {
     "id": "city-west-dorsoduro-rio-dei-sechi",
     "areaEditions": ["dorsoduro/c1886", "dorsoduro/1913", "dorsoduro/1997"],
     "status": "source",
     "text": {
-      "en": "The Rio dei Sechi was partly filled before 1898 at a place no source locates, so c. 1886 and 1913 keep the canal open by default. The infill and street levels along the Sechi bank also need dating before a 1997 façade there can be matched.",
-      "it": "Il rio dei Sechi fu interrato in parte prima del 1898, in un punto che nessuna fonte individua, per cui le edizioni del 1886 circa e del 1913 lo lasciano aperto. Anche l’interramento e le quote stradali lungo la riva dei Sechi vanno datati prima di poter riconoscere lì una facciata del 1997."
+      "en": "The 1882 request specified part of the Rio dei Sechi. The January 1883 cession summary gives no limits. The warehouse scheme described in 1885 included a bridge, and a 1927 plan and a view published in 1931 identify the retained canal beside the IACP housing. The precise limits on the 1886 and 1913 plans and the later bank levels remain open.",
+      "it": "La domanda del 1882 riguarda parte del rio dei Sechi. Il resoconto della cessione del gennaio 1883 non ne precisa i limiti. Il progetto dei magazzini descritto nel 1885 prevedeva un ponte, e una pianta del 1927 e una veduta pubblicata nel 1931 individuano il rio rimasto presso le case IACP. Restano aperti i limiti esatti sulle piante del 1886 e del 1913 e i livelli successivi della riva."
     },
     "settle": {
       "en": "A reading of the c. 1886 and 1913 plans along the rio, or a dated works record of the partial fill.",
       "it": "La lettura delle piante del 1886 circa e del 1913 lungo il rio, oppure un documento datato dell’interramento parziale."
     },
-    "notes": ["research/notes/districts/dorsoduro.md", "research/notes/city/period-city-events.md"]
+    "notes": ["research/notes/districts/dorsoduro.md", "research/notes/city/period-city-events.md", "research/notes/registers/gaps-west-santa-marta.md"],
+    "work": {
+      "checked": "2026-12-11",
+      "result": {
+        "en": "The May 1882 council report distinguishes the portion requested for fill inside the cotton-mill site from the wider rio. The January 1883 summary reports an urgent cession without giving its boundaries. The warehouse scheme described retrospectively in April 1885 included an iron crossing. De Battisti Besi's fig. 39, after Zorzi (1931), shows the Rio dei Secchi ending beside the Cotonificio. The 1927 regulating plan fig. 45 and the photograph of the Fondamenta dei Secchi, fig. 50, place the retained reach along the southern edge of the later housing, beside Calle Larga Santa Marta. The map caption “dopo il 1881” gives no survey year. The later plan and photograph explain what survived into the housing campaign and leave the exact line in 1886 and 1913 and the 1997 sill levels open.",
+        "it": "Nella cronaca consiliare del maggio 1882 si chiede di interrare una porzione del rio nel sedime del Cotonificio. Il resoconto del gennaio 1883 riferisce l’urgenza della cessione senza precisarne i limiti. Il progetto dei magazzini ripreso nella cronaca retrospettiva dell’aprile 1885 prevedeva un ponte in ferro. La fig. 39 di De Battisti Besi, da Zorzi (1931), mostra il Rio dei Secchi terminare accanto al Cotonificio. Il piano regolatore del 1927 (fig. 45) e la fotografia della Fondamenta dei Secchi (fig. 50) collocano il tratto rimasto a sud delle case, accanto a Calle Larga Santa Marta. La didascalia «dopo il 1881» è priva di un anno di rilievo. Rimangono incerte la linea delle rive nel 1886 circa e nel 1913 e le quote delle soglie nel 1997."
+      },
+      "next": {
+        "en": "Read the banks on the c. 1886 and 1913 plans, or find a dated record of the partial fill. Look for the January 1883 cession deed and any attached plan. Compare the join to the bridge on Forcellini’s project with the retaining wall shown in fig. 50 and seek dated bank and sill levels for 1997.",
+        "it": "Leggere le rive nelle piante del 1886 circa e del 1913, oppure reperire un atto datato dell’interramento parziale. Cercare l’atto di cessione del gennaio 1883 e l’eventuale pianta allegata. Confrontare il raccordo al ponte nel progetto Forcellini con il muro di sostegno nella fig. 50 e cercare le quote datate della riva e delle soglie per il 1997."
+      },
+      "sources": [
+        "https://archive.org/details/GV1882-05/page/n114/mode/1up",
+        "https://archive.org/details/GV1883-01/page/n58/mode/1up",
+        "https://archive.org/details/GV1885-04/page/n63/mode/1up",
+        "https://www.anteferma.it/aob/index.php/antefermaopenbooks/catalog/download/PGV_DBB_o/33/180?inline=1#page=141"
+      ]
+    }
   },
   {
     "id": "city-west-dorsoduro-santa-marta-beach",
     "areaEditions": ["dorsoduro/1846"],
     "status": "source",
     "text": {
-      "en": "The enlargement of the Santa Marta beach rests on a single account, Randolfi’s “around 1800”, and no second source has been found. A short shore trace leaves the perimeter of the fill open.",
-      "it": "L’ampliamento della spiaggia di Santa Marta si fonda su una sola testimonianza, l’indicazione «intorno al 1800» di Randolfi, e non è stata trovata una seconda fonte. Un breve tracciato della riva lascia aperto il perimetro dell’imbonimento."
+      "en": "The 1753 and 1776 surveys locate the Giudecca-side beach. Randolfi’s c. 1800 date and the extent of the enlargement still need a second source.",
+      "it": "I rilievi del 1753 e del 1776 individuano la spiaggia sul canale della Giudecca. La data intorno al 1800 e l’estensione dell’ampliamento richiedono ancora un secondo riscontro."
     },
     "settle": {
       "en": "A dated plan or works record of the fill, or a second independent account.",
       "it": "Una pianta o un documento datati dell’imbonimento, oppure una seconda testimonianza indipendente."
     },
-    "notes": ["research/notes/city/event-sources-audit.md", "research/notes/city/period-city-blocks.md"]
+    "notes": ["research/notes/city/event-sources-audit.md", "research/notes/city/period-city-blocks.md", "research/notes/registers/gaps-west-dorsoduro-churches-and-shore.md"],
+    "work": {
+      "checked": "2026-12-11",
+      "result": {
+        "en": "Pastori’s 12 August 1776 plan labels the strip in front of the monastery “Spiaggia, o sia palude” and gives widths of 12, 28 and twice 36 Venetian feet. The larger 1753 Filippini sheet also shows the strip beside the Giudecca canal and the channel behind the monastery as a separate feature. Randolfi §6 identifies the Magazzini Generali site with the old beach and reports its enlargement around 1800. The retrospective 1821 image in De Battisti Besi fig. 38 labels reclamation toward Scomenzera, across the Santa Marta settlement from the Giudecca-side strip. It cannot date the perimeter of this beach work.",
+        "it": "Nella pianta di Pastori del 12 agosto 1776 la fascia davanti al monastero è indicata come «Spiaggia, o sia palude» e misura 12, 28 e, in due punti, 36 piedi veneziani. Il foglio di Filippini del 1753 mostra la fascia sul canale della Giudecca e, separatamente, il rio dietro il monastero. Randolfi (§ 6) colloca i Magazzini Generali sulla vecchia spiaggia e ne riferisce l’ampliamento intorno al 1800. La fig. 38 di De Battisti Besi, che raffigura Santa Marta nel 1821, segnala un interramento verso la Scomenzera, sull’altro lato dell’abitato rispetto alla spiaggia sulla Giudecca. Il perimetro e la data dell’ampliamento della spiaggia restano incerti."
+      },
+      "next": {
+        "en": "Find a dated plan or works record for the fill, or a second independent account. Compare the original drawing reproduced as the 1821 state by Zorzi with the measured 1776 shore. Look specifically for a dated works or concession drawing along the Giudecca side in the Savi ed esecutori alle acque reports following Pastori b. 59 dis. 9.",
+        "it": "Serve una pianta o un atto di cantiere datato dell’imbonimento, oppure una seconda testimonianza indipendente. Confrontare l’originale riprodotto da Zorzi per lo stato del 1821 con il rilievo del 1776. Cercare un elaborato datato di lavori o di concessione sulla Giudecca nelle relazioni dei Savi ed esecutori alle acque successive al disegno di Pastori, b. 59, dis. 9."
+      },
+      "sources": [
+        "https://asve.arianna4.cloud/patrimonio/f1d80826-b538-4c47-9136-2b42913f91d3",
+        "https://asve.arianna4.cloud/patrimonio/bcb95acb-8132-413f-8430-a036b1d6fbfa",
+        "https://www.insula.it/images/pdf/resource/quadernipdf/Q04-05.pdf",
+        "https://www.anteferma.it/aob/index.php/antefermaopenbooks/catalog/download/PGV_DBB_o/33/180?inline=1#page=141"
+      ]
+    }
   },
   {
     "id": "city-west-dorsoduro-case-nove-houses",
     "areaEditions": ["dorsoduro/c1886", "dorsoduro/1913"],
     "status": "source",
     "text": {
-      "en": "The six houses on Calle de le Case Nove at Santa Marta are not among the dated events, because no dated source was read for them. They are probably the railway workers’ houses that Fano records behind the Magazzini Generali in 1920.",
-      "it": "Le sei case di calle de le Case Nove a Santa Marta non sono tra gli eventi datati, perché non è stata letta alcuna fonte datata. Sono probabilmente le case dei ferrovieri che Fano registra dietro i Magazzini Generali nel 1920."
+      "en": "Fano and Fano record railway housing already built by 9 August 1920. A later account places railway-cooperative blocks after the first IACP campaign. Whether the accounts refer to the same buildings is uncertain. Neither identifies the six present Case Nove blocks by lot or dates their construction.",
+      "it": "Fano e Fano attestano case per ferrovieri già costruite al 9 agosto 1920. Una storia locale colloca fabbricati della cooperativa ferroviaria dopo il primo intervento IACP. Resta incerto se le due fonti si riferiscano agli stessi edifici. Nessuna individua per lotto i sei fabbricati odierni delle Case Nove o ne data la costruzione."
     },
     "settle": {
       "en": "A dated plan or record of when the six houses were built.",
       "it": "Una pianta o un documento datati della costruzione delle sei case."
     },
-    "notes": ["research/notes/city/period-city-events.md"]
+    "notes": ["research/notes/city/period-city-events.md", "research/notes/registers/gaps-west-santa-marta.md"],
+    "work": {
+      "checked": "2026-12-11",
+      "result": {
+        "en": "De Battisti Besi, p. 122, quotes Fano and Fano's 9 August 1920 note about builders already having put up railway-worker housing behind the Magazzini Generali (ATER Santa Marta fald. 462/5). It gives neither a building count nor a lot number. The local housing history separately associates railway-cooperative construction with blocks after the 1924–28 first IACP campaign. These statements could refer to different groups. The photograph gallery and aerial review distinguish the six present bars, and De Battisti Besi’s figs. 45–46 show the railway property and IACP works area as distinct. Neither plan identifies all six present bars as the houses documented by 9 August 1920.",
+        "it": "De Battisti Besi (p. 122) cita la nota di Fano e Fano del 9 agosto 1920 (ATER, Santa Marta, fald. 462/5), secondo cui dietro i Magazzini Generali erano già state costruite case per ferrovieri. La nota citata è priva di numeri di lotto e di un conteggio delle case. La storia locale dell’edilizia associa invece alla cooperativa dei ferrovieri blocchi successivi al primo intervento IACP del 1924–28. Potrebbero essere gruppi diversi. Foto e viste aeree distinguono i sei corpi attuali, mentre le figg. 45–46 separano i terreni ferroviari dall’area IACP e lasciano aperta l’identificazione dei sei corpi con le case già costruite al 9 agosto 1920."
+      },
+      "next": {
+        "en": "Find a dated plan or record of construction for the six Case Nove buildings. The catalogue lists the Fano note and a project annex separately in ATER fald. 462/5. Verify their relationship before matching building numbers to Case Nove or to an FF.SS. or Cooperativa dei Ferrovieri completion schedule.",
+        "it": "Serve una pianta o un documento datato della costruzione delle sei Case Nove. Il repertorio elenca separatamente nel fald. 462/5 la nota Fano e un allegato di progetto. Verificarne il rapporto prima di accostare i numeri dei fabbricati alle Case Nove o a un elenco di ultimazione delle FF.SS. o della Cooperativa dei Ferrovieri."
+      },
+      "sources": [
+        "https://doi.org/10.57623/979-12-5953-082-0",
+        "https://www.conoscerevenezia.it/?p=43647"
+      ]
+    }
   },
   {
     "id": "city-west-dorsoduro-campo-di-marte",
     "areaEditions": ["dorsoduro/1846", "dorsoduro/c1863", "dorsoduro/c1886", "dorsoduro/1913"],
     "status": "source",
     "text": {
-      "en": "The date of the Campo di Marte reclamation in Dorsoduro has not been entered among the dated events, because no dated source was read for it.",
-      "it": "La data dell’imbonimento del Campo di Marte a Dorsoduro non è stata inserita tra gli eventi datati, perché non è stata letta alcuna fonte datata."
+      "en": "The 1882 council report describes an existing Campo di Marte along the Scomenzera. A retrospective plan depicting Santa Marta in 1821 marks “INTERRIMENTO” near the site, whose original survey and works date still need verification.",
+      "it": "Il resoconto comunale del 1882 descrive il Campo di Marte già esistente lungo la Scomenzera. Una pianta retrospettiva che raffigura Santa Marta nel 1821 indica «INTERRIMENTO» nelle vicinanze, ma restano da verificare il rilievo originale e la data del lavoro."
     },
     "settle": {
       "en": "A dated plan or works record of the reclamation.",
       "it": "Una pianta o un documento datati dei lavori di imbonimento."
     },
-    "notes": ["research/notes/city/period-city-events.md"]
-  },
-  {
-    "id": "city-west-dorsoduro-magazzini-generali",
-    "areaEditions": ["dorsoduro/c1886", "dorsoduro/1913"],
-    "status": "source",
-    "text": {
-      "en": "The Magazzini Generali (1885–96) are a visible change that has not been entered among the dated events, because no dated source was read for them.",
-      "it": "I Magazzini Generali (1885–96) sono un cambiamento visibile non ancora inserito tra gli eventi datati, perché non è stata letta alcuna fonte datata."
-    },
-    "settle": {
-      "en": "A dated source for the construction of the warehouses.",
-      "it": "Una fonte datata sulla costruzione dei magazzini."
-    },
-    "notes": ["research/notes/city/period-city-events.md"]
+    "notes": ["research/notes/city/period-city-events.md", "research/notes/registers/gaps-west-santa-marta.md"],
+    "work": {
+      "checked": "2026-12-11",
+      "result": {
+        "en": "The 1882 council report locates the parade ground along the Canale di Scomenzera toward the Marittima, separately from the mill's proposed occupation on the Giudecca side. Scalfuroto’s 1784 drawing shows water along the earlier frontage. De Battisti Besi’s fig. 38 reproduces a plan depicting Santa Marta in 1821. It labels the area across the channel from the long Santa Marta settlement “INTERRIMENTO”. Fig. 39, from the same 1931 publication, has “Campo di Marte” on that inner side between the Scomenzera and the head of Rio dei Secchi. These are retrospective illustrations. The date 1928 printed on p. 121 for the Campo’s creation conflicts with the 1882 primary report of the cession of an existing parade ground. The figures and cession narrow the location and suggest an early nineteenth-century lead, while the original reclamation plan, the parcel match and the completion date remain uncertain.",
+        "it": "La cronaca consiliare del 1882 colloca il campo di esercitazioni lungo la Scomenzera verso la Marittima e distingue l’area chiesta dal Cotonificio sul lato della Giudecca. Nel disegno del 1784 di Scalfuroto si vede acqua lungo la riva precedente. La fig. 38 di De Battisti Besi riproduce una pianta che raffigura Santa Marta nel 1821 e reca la scritta «INTERRIMENTO» sul lato opposto del canale rispetto all’abitato. La fig. 39, anch’essa dalla pubblicazione del 1931, indica «Campo di Marte» su quel lato interno tra la Scomenzera e la testa del Rio dei Secchi. Il 1928 indicato a p. 121 per la creazione del campo è incompatibile con il resoconto del 1882 della cessione di un campo già esistente. Le immagini retrospettive restringono la zona da cercare e suggeriscono una pista per il primo Ottocento. Il rilievo originale, la corrispondenza del lotto e la data dell’imbonimento restano da verificare."
+      },
+      "next": {
+        "en": "Find a dated plan or works record of the reclamation. Identify the original behind Zorzi’s 1931 illustration of Santa Marta in 1821 and compare the area marked “INTERRIMENTO” against the parade-ground parcel in the Ministry’s cession referenced in May 1882.",
+        "it": "Reperire una pianta o un atto di cantiere datato dell’imbonimento. Identificare l’originale dell’illustrazione di Zorzi del 1931 che raffigura Santa Marta nel 1821 e confrontare la zona «INTERRIMENTO» con il lotto del Campo di Marte nell’atto di cessione ministeriale citato nel maggio 1882."
+      },
+      "sources": [
+        "https://archive.org/details/GV1882-05/page/n114/mode/1up",
+        "https://www.anteferma.it/aob/index.php/antefermaopenbooks/catalog/download/PGV_DBB_o/33/180?inline=1#page=141",
+        "https://asve.arianna4.cloud/patrimonio/8e37e451-de6f-45d3-9634-4a291138b7fe"
+      ]
+    }
   },
   {
     "id": "city-west-dorsoduro-sacca-de-la-toleta",
     "areaEditions": ["dorsoduro/c1729", "dorsoduro/1846"],
     "status": "source",
     "text": {
-      "en": "The fill of the Sacca de la Toleta (1777) has not been entered among the dated events, because no dated source was read for it.",
-      "it": "L’interramento della sacca de la Toleta (1777) non è stato inserito tra gli eventi datati, perché non è stata letta alcuna fonte datata."
+      "en": "Tassini links the Toleta names to a crossing. The proposed 1777 fill date and the former inlet’s outline lack a dated record.",
+      "it": "Tassini collega i toponimi della Toletta a un attraversamento. La data proposta del 1777 e il contorno dell’antica insenatura restano privi di un documento datato."
     },
     "settle": {
       "en": "A dated record of the fill and the outline of the water it replaced.",
       "it": "Un documento datato dell’interramento e il contorno dello specchio d’acqua che sostituì."
     },
-    "notes": ["research/notes/city/period-city-events.md"]
-  },
-  {
-    "id": "city-west-dorsoduro-ca-rezzonico",
-    "areaEditions": ["dorsoduro/c1729"],
-    "places": ["ca-rezzonico"],
-    "status": "source",
-    "text": {
-      "en": "Ca’ Rezzonico is a visible change that has not been entered among the dated events, because no dated source was read for its construction.",
-      "it": "Ca’ Rezzonico è un cambiamento visibile non ancora inserito tra gli eventi datati, perché non è stata letta alcuna fonte datata sulla sua costruzione."
-    },
-    "settle": {
-      "en": "A dated source for the stages of the palace’s construction.",
-      "it": "Una fonte datata sulle fasi di costruzione del palazzo."
-    },
-    "notes": ["research/notes/city/period-city-events.md"]
+    "notes": ["research/notes/city/period-city-events.md", "research/notes/registers/gaps-west-dorsoduro-churches-and-shore.md"],
+    "work": {
+      "checked": "2026-12-11",
+      "result": {
+        "en": "Tassini’s 1872 p. 742 entry groups Sacca, Ramo, Calle, Rio and Ponte under “Toletta”, attributing the name to a board crossing. It does not identify a 1777 project. The absence of Toleta/Toletta in the inspected ASVe Miscellanea mappe title search leaves open the possibility of a drawing filed under SS. Gervasio e Protasio or an adjoining owner. The entry identifies a place group and supplies no pre-fill water edge.",
+        "it": "Alla voce «Toletta» (ed. 1872, p. 742) Tassini riunisce Sacca, Ramo, Calle, Rio e Ponte e fa derivare il nome da un passaggio su un’asse. Il contorno dell’acqua prima del presunto interramento e il progetto del 1777 restano da documentare. La ricerca per titolo in Miscellanea mappe con Toleta e Toletta è risultata senza esito. Un disegno potrebbe essere schedato sotto la parrocchia dei SS. Gervasio e Protasio o sotto il nome di un proprietario confinante."
+      },
+      "next": {
+        "en": "Find the 1777 application or terminazione in the Savi ed esecutori alle acque by the SS. Gervasio e Protasio parish and match any accompanying drawing to the Sacca and Ramo della Toletta to establish the outline of the water filled.",
+        "it": "Cercare la domanda o terminazione del 1777 negli atti dei Savi ed esecutori alle acque per la parrocchia dei SS. Gervasio e Protasio. Confrontare un eventuale allegato con la Sacca e il Ramo della Toletta per ricostruire il contorno dello specchio d’acqua interrato."
+      },
+      "sources": [
+        "https://archive.org/details/bub_gb_O6jAykzH6-sC"
+      ]
+    }
   },
   {
     "id": "city-west-dorsoduro-gesuati",
     "areaEditions": ["dorsoduro/1500", "dorsoduro/c1729"],
     "status": "source",
     "text": {
-      "en": "No earlier building on the Gesuati site is recorded, so the 1500 edition leaves the site open, a coverage gap the 1500 review notes. The church was under construction around 1729, and no dated source was read for its state then.",
-      "it": "Sul sito dei Gesuati non è documentato alcun edificio precedente, per cui l’edizione del 1500 lascia il sito vuoto, una lacuna che la revisione del 1500 segnala. Attorno al 1729 la chiesa era in costruzione, e non è stata letta alcuna fonte datata sul suo stato in quel momento."
+      "en": "Corner identifies the earlier Visitazione beside the later Rosario. The new frontage, steps and landing on the flap of Piccoli’s July 1729 survey appear to represent the proposed quay design. The structures on Massari’s actual footprint before construction and the building progress inland by 1729 still need evidence.",
+      "it": "Corner identifica la Visitazione, chiesa più antica accanto al futuro Rosario. La nuova facciata, la scalinata e l’approdo sulla ribalta del rilievo di Piccoli del luglio 1729 sembrano rappresentare il progetto per la riva. Restano da documentare le preesistenze sul sedime effettivo di Massari e lo stato dei lavori all’interno nel 1729."
     },
     "settle": {
       "en": "A dated record of what stood on the site before 1724 and of how far the works had gone by 1729.",
       "it": "Un documento datato di ciò che sorgeva sul sito prima del 1724 e dello stato dei lavori nel 1729."
     },
-    "notes": ["research/notes/city/period-city-events.md"]
+    "notes": ["research/notes/city/period-city-events.md", "research/notes/registers/gaps-west-dorsoduro-early-works.md"],
+    "work": {
+      "checked": "2026-12-11",
+      "result": {
+        "en": "Corner’s account identifies a fifteenth-century San Girolamo oratory adjoining the cloister and describes the Visitazione as its replacement on the same spot. Patriarch Tommaso Donà laid its first stone and Giovanni of Tiberias consecrated it on 21 December 1524. This identifies the old church independently of the modern report summarized in the register, which dates its start to 1494 and façade to 1504. Corner describes the Dominicans founding the new Rosario a short distance away and dates the ceremonial first stone to 17 May 1726 and the beginning of services to 1743. Repishti gives 1725 as the start of the campaign, including extensive foundation works, and 1743 as Massari’s last payment and structural completion. The dates describe different milestones.",
+        "it": "Corner descrive la Visitazione come costruita sul posto dell’oratorio quattrocentesco di San Girolamo, adiacente al chiostro. Il patriarca Tommaso Donà posò la prima pietra e Giovanni di Tiberiade la consacrò il 21 dicembre 1524. Il resoconto moderno citato nel registro data al 1494 l’avvio e al 1504 la facciata. La Visitazione sorge accanto al Rosario di Massari. La sua identificazione lascia aperta la questione di che cosa occupasse il sedime del Rosario nel 1500. Corner data al 17 maggio 1726 la posa cerimoniale della prima pietra del Rosario e al 1743 l’inizio delle funzioni. Repishti data al 1725 l’avvio della campagna, comprese le opere di fondazione, e al 1743 l’ultimo pagamento a Massari e il completamento strutturale."
+      },
+      "next": {
+        "en": "Find a dated record of what stood on Massari’s footprint before 1724 and of the works’ progress by 1729. For the earlier site, check the property records behind Martina Minini’s 26 January 2001 history of the former monastery, held in copy at Don Orione-Artigianelli. For 1729, read the report transmitted with Piccoli’s 14 July drawing in the Savi ed esecutori alle acque papers for the condition of the convent and works behind the surveyed quay.",
+        "it": "Serve un documento datato su ciò che occupava il sedime di Massari prima del 1724 e sullo stato dei lavori entro il 1729. Per il sedime, verificare gli atti di proprietà alla base della storia dell’ex monastero redatta da Martina Minini il 26 gennaio 2001, conservata in copia presso Don Orione-Artigianelli. Per i lavori, consultare la relazione trasmessa con il disegno del 14 luglio 1729 negli atti dei Savi ed esecutori alle acque e verificare lo stato del convento e del cantiere dietro la fondamenta."
+      },
+      "sources": [
+        "https://archive.org/details/notiziestoriched00corn/page/n515/mode/1up",
+        "https://www.treccani.it/enciclopedia/giorgio-massari_(Dizionario-Biografico)/",
+        "https://asve.arianna4.cloud/patrimonio/3b6401ae-6548-4252-b4eb-b4b771cc7cdf",
+        "https://asve.arianna4.cloud/patrimonio/35650cc0-de30-4fb6-b541-3b57dc4d61e4"
+      ]
+    }
   },
   {
     "id": "city-west-dorsoduro-dogana-start",
@@ -221,14 +397,30 @@
     "places": ["punta-della-dogana"],
     "status": "source",
     "text": {
-      "en": "The completion of the Dogana da Mar in 1682 has independent support, but the start of works in 1676 rests on one chain: the Dizionario Biografico and Venezia e le sue lagune both draw on Lazzari.",
-      "it": "Il completamento della Dogana da Mar nel 1682 ha conferme indipendenti, ma l’avvio dei lavori nel 1676 poggia su un’unica tradizione: il Dizionario Biografico e Venezia e le sue lagune derivano entrambi da Lazzari."
+      "en": "1675 is a decision date, and completion in 1682 is independently attested. The actual beginning of works after the 1676 invitation still rests on the Lazzari chain.",
+      "it": "Il 1675 è la data della decisione e il completamento del 1682 ha riscontro indipendente. L’avvio effettivo del cantiere dopo l’invito del 1676 dipende ancora dalla tradizione di Lazzari."
     },
     "settle": {
       "en": "A works record of 1676, or an account of the start that does not derive from Lazzari.",
       "it": "Un documento dei lavori del 1676, oppure una testimonianza sull’avvio che non derivi da Lazzari."
     },
-    "notes": ["research/notes/city/event-sources-audit.md"]
+    "notes": ["research/notes/city/event-sources-audit.md", "research/notes/registers/gaps-west-dorsoduro-structures.md"],
+    "work": {
+      "checked": "2026-12-11",
+      "result": {
+        "en": "The Venice volume dated 1847, pp. 399–400, identifies the 1675 Senate decision, the Benoni project selected despite the higher estimate, and directs readers to Lazzari’s 1840 account. The DBI Benoni entry gives the invitation of 29 August 1676 and says execution followed immediately, with finish in 1682. It lists Lazzari among its sources and gives no separate citation for the start of execution, so it supplies no independent confirmation of a 1676 start. Martinelli’s 1684 Ritratto, p. 27, concerns Benoni’s work at Santa Maria Zobenigo, and the guide’s Dogana officials section is administrative. Neither traces the warehouse start. The Pinault history independently records the completed 1682 form.",
+        "it": "Venezia e le sue lagune (1847, pp. 399–400) riporta la decisione del Senato del 1675, la scelta del progetto di Benoni malgrado il preventivo più alto e il rinvio al resoconto di Lazzari del 1840. La voce su Benoni del DBI data l’invito al 29 agosto 1676 e parla di esecuzione immediata, conclusa nel 1682. Include Lazzari tra le fonti e manca di un riferimento specifico per l’avvio, che resta privo di conferma indipendente. Nel Ritratto di Martinelli del 1684, p. 27, il riferimento a Benoni riguarda Santa Maria Zobenigo. La sezione sugli ufficiali della Dogana ha contenuto amministrativo. La storia della Pinault Collection conferma indipendentemente l’assetto compiuto nel 1682."
+      },
+      "next": {
+        "en": "Find a 1676 works record or an independent account of when work started. Look for a Procuratori authorisation or payment after the invitation of 29 August 1676, using the competition and Dogana sources in Lazzari or Hopkins as an index.",
+        "it": "Serve un atto di cantiere del 1676 o una testimonianza indipendente da Lazzari sull’avvio. Cercare negli atti dei Procuratori un’autorizzazione o un pagamento dopo l’invito del 29 agosto 1676, usando come indice i riferimenti al concorso e alla Dogana in Lazzari o Hopkins."
+      },
+      "sources": [
+        "https://archive.org/details/veneziaelesuelag22corr/page/n422/mode/1up",
+        "https://www.treccani.it/enciclopedia/giuseppe-benoni_(Dizionario-Biografico)/",
+        "https://www.pinaultcollection.com/palazzograssi/en/punta-della-dogana"
+      ]
+    }
   },
   {
     "id": "city-west-dorsoduro-dogana-belvedere-height",
@@ -236,14 +428,29 @@
     "places": ["punta-della-dogana"],
     "status": "contested",
     "text": {
-      "en": "The Dogana belvedere stands on the 12.4 m warehouse and reaches about 31 m, but the surveyed eaves of the present warehouse are at about 9 m, so the tower may stand 3.4 m too high.",
-      "it": "Il belvedere della Dogana poggia sul magazzino alto 12,4 m e arriva a circa 31 m, ma la gronda rilevata del magazzino attuale è a circa 9 m: la torre potrebbe essere 3,4 m troppo alta."
+      "en": "The CTRN eaves and model base differ by about 3.4 m. The restoration account identifies the separate tower pavilion but supplies no common sectional datum.",
+      "it": "Le gronde CTRN e la base del modello differiscono di circa 3,4 m. Il resoconto del restauro individua il padiglione terminale ma non fornisce una quota comune di sezione."
     },
     "settle": {
       "en": "A measured section of the warehouse and the belvedere.",
       "it": "Una sezione rilevata del magazzino e del belvedere."
     },
-    "notes": ["research/notes/city/period-city.md"]
+    "notes": ["research/notes/city/period-city.md", "research/notes/registers/gaps-west-dorsoduro-structures.md"],
+    "work": {
+      "checked": "2026-12-11",
+      "result": {
+        "en": "The commissioned 2007–09 restoration account describes the courtyard, timber trusses and cube inserted in the interior. The images and the eighteenth-century Canaletto view distinguish the warehouse eaves line, upper balustrade, tower and Fortuna. A measured eaves value near 9 m applies to the warehouse in the atlas CTRN comparison. The model’s 12.4 m reference places the whole tower path approximately 3.4 m higher if the anchor represents the same level. The finished tower occupies an articulated end pavilion, so the warehouse eaves cannot alone define the tower’s floor datum.",
+        "it": "La relazione sul restauro del 2007–09 descrive la corte, le capriate lignee e il cubo inserito all’interno. Le immagini e la veduta settecentesca di Canaletto distinguono la gronda del magazzino, la balaustra superiore, la torre e la Fortuna. Nel confronto con il rilievo CTRN la gronda del magazzino è a circa 9 m. Il riferimento di 12,4 m usato nel modello alzerebbe tutto il percorso della torre di circa 3,4 m se riguardasse la stessa quota. La torre sorge su un padiglione terminale articolato, perciò la gronda del magazzino da sola lascia incerta la quota del suo piano di appoggio."
+      },
+      "next": {
+        "en": "A dimensioned transverse or axial section through the last warehouse bay and belvedere from the 2007–09 restoration survey, showing eaves, terrace and statue elevation relative to one datum.",
+        "it": "Serve una sezione trasversale o assiale quotata dell’ultima campata del magazzino e del belvedere, da cercare nel rilievo del restauro del 2007–09, con gronda, terrazza e statua riferite allo stesso zero altimetrico."
+      },
+      "sources": [
+        "https://www.pinaultcollection.com/palazzograssi/en/punta-della-dogana",
+        "https://commons.wikimedia.org/wiki/File:Canaletto_(Venice_1697-Venice_1768)_-_Venice,_The_Molo_towards_the_Dogana_and_S._Maria_della_Salute_-_RCIN_400977_-_Royal_Collection.jpg"
+      ]
+    }
   },
   {
     "id": "city-west-dorsoduro-salute-measured-record",
@@ -251,14 +458,29 @@
     "places": ["santa-maria-della-salute"],
     "status": "source",
     "text": {
-      "en": "The Salute’s executed footprint and dome diameter have no measured record of the built church. Plates 213 and 214 of 1858 set its principal heights, but the date of their measurement is unestablished, and the finial, roof radius and other dome details remain approximate.",
-      "it": "Per l’impronta e il diametro della cupola della Salute come furono costruite manca un rilievo della chiesa. Le tavole 213 e 214 del 1858 ne fissano le altezze principali, ma la data delle misure non è accertata, e il pinnacolo, il raggio della copertura e gli altri dettagli della cupola restano approssimati."
+      "en": "Plate 214 supports approximate printed spans of 25.5 m externally and 21.4 m inside the coffered shell. The measurement date and exact built plan and dome geometry remain unverified.",
+      "it": "La tavola 214 consente stime grafiche di circa 25,5 m all’esterno e 21,4 m all’interno del guscio a cassettoni. Restano da verificare la data del rilievo e le geometrie esatte di pianta e cupola."
     },
     "settle": {
       "en": "A dated measured survey of the built church.",
       "it": "Un rilievo datato della chiesa costruita."
     },
-    "notes": ["research/notes/city/landmark-source-comparisons.md", "research/notes/city/city-landmarks.md"]
+    "notes": ["research/notes/city/landmark-source-comparisons.md", "research/notes/city/city-landmarks.md", "research/notes/registers/gaps-west-dorsoduro-structures.md"],
+    "work": {
+      "checked": "2026-12-11",
+      "result": {
+        "en": "In the 1,055 × 1,500 scan of plate 214 the 0–50 Venetian-foot scale bar spans roughly 341 px. The timber profile at its bottom springing spans about 500 px excluding the moulding tips, indicating about 25.5 m in the printed section. The inner coffered face near its base spans about 420 px or 21.4 m. The line picks carry several pixels of uncertainty, and the section radius varies with level. These are readings of the same printed measured section that gives the lantern intervals, so they are not independent dimensions or surveyed plan coordinates. Plate 213 gives an axial section and its own 168 ft elevation to D. The dates of the underlying measurements and their correspondence to the built roof and floor plan still need an executed survey.",
+        "it": "Nella scansione di 1.055 × 1.500 pixel della tav. 214 la scala da 0 a 50 piedi veneziani occupa circa 341 pixel. Alla base il profilo ligneo misura circa 500 pixel, escluse le estremità delle modanature, pari a circa 25,5 m nella sezione. La faccia interna cassettonata presso la base misura circa 420 pixel, pari a 21,4 m. La lettura dei tratti ha un’incertezza di alcuni pixel e il raggio varia con la quota. Queste misure e gli intervalli del lanternino provengono dalla stessa sezione a stampa. La tav. 213 mostra la sezione assiale con 168 piedi di altezza fino a D. Restano da stabilire la data delle misure e la loro corrispondenza con la pianta e la copertura costruite."
+      },
+      "next": {
+        "en": "A dated executed plan and roof section from the basilica or monuments office, with the timber springing, masonry dome and lantern dimensions keyed to its survey datum.",
+        "it": "Reperire presso la basilica o l’ufficio di tutela un rilievo datato dell’edificio costruito, con pianta e sezione della copertura, quote dell’imposta lignea, della cupola in muratura e del lanternino riferite allo zero del rilievo."
+      },
+      "sources": [
+        "https://archive.org/details/gri_33125014244046/page/n300/mode/1up",
+        "https://archive.org/details/gri_33125014244046/page/n298/mode/1up"
+      ]
+    }
   },
   {
     "id": "city-west-dorsoduro-accademia-iron-bridge-start",
@@ -266,14 +488,31 @@
     "places": ["ponte-dell-accademia"],
     "status": "source",
     "text": {
-      "en": "Revellini and Tassini independently date the opening of the iron Accademia bridge to 1854, but the start of works, about 1852, rests on Revellini alone. No works record has been found, and Miozzi’s 1932 report on the bridge is not available online.",
-      "it": "Revellini e Tassini datano in modo indipendente l’apertura del ponte in ferro dell’Accademia al 1854, ma l’avvio dei lavori, attorno al 1852, poggia sul solo Revellini. Non è stato trovato alcun documento dei lavori, e la relazione di Miozzi del 1932 sul ponte non è consultabile in rete."
+      "en": "The 10 May 1852 resolution and November 1854 notices bracket the Neville works. The site-delivery or physical construction start still lacks a direct record.",
+      "it": "La deliberazione del 10 maggio 1852 e gli avvisi del novembre 1854 delimitano il cantiere Neville. Manca l’atto di consegna o un documento dell’avvio materiale."
     },
     "settle": {
       "en": "A works record of 1852–54, or a second source that dates the start independently.",
       "it": "Un documento dei lavori del 1852–54, oppure una seconda fonte che dati l’avvio in modo indipendente."
     },
-    "notes": ["research/notes/city/event-sources-audit.md", "research/notes/city/period-city-events.md"]
+    "notes": ["research/notes/city/event-sources-audit.md", "research/notes/city/period-city-events.md", "research/notes/registers/gaps-west-dorsoduro-structures.md"],
+    "work": {
+      "checked": "2026-12-11",
+      "result": {
+        "en": "The May 1852 Gazzetta uffiziale reports the 10 May municipal resolution authorising an iron bridge between San Vitale and Carità on Neville’s system. The municipal notice signed on 17 November 1854 and published the next day schedules public opening for 20 November at 2 p.m. The Comune’s Art Bonus account gives 20 November as the opening date. A search of the available Gazzetta scans for June–December 1852 and January, April, July and October 1853 for the crossing, Neville and the works found travel and other references to Neville without a site delivery or foundation date. The primary reports bound the possible window behind Revellini’s estimate of about two years.",
+        "it": "La Gazzetta uffiziale di maggio 1852 riporta la delibera del 10 maggio che autorizza il ponte in ferro tra San Vitale e la Carità secondo il sistema Neville. L’avviso comunale firmato il 17 novembre 1854 e pubblicato il 18 fissa l’apertura al pubblico per il 20 novembre alle ore 14. Anche la scheda comunale Art Bonus data l’apertura al 20 novembre. La ricerca nelle scansioni della Gazzetta di giugno–dicembre 1852 e gennaio, aprile, luglio e ottobre 1853 ha trovato viaggi e altre menzioni di Neville, senza una data per la consegna del cantiere o le fondazioni. Gli atti coevi circoscrivono l’intervallo compatibile con la stima di circa due anni di Revellini. L’inizio materiale resta da datare."
+      },
+      "next": {
+        "en": "Find an 1852–54 works record or an independent source dating the start. Check the municipal works papers for Neville’s signed contract, the site-delivery record or a pier or abutment work entry following the resolution of 10 May.",
+        "it": "Serve un documento dei lavori del 1852–54 o una seconda fonte che dati l’avvio in modo indipendente. Cercare negli atti comunali il contratto firmato da Neville, il verbale di consegna o una registrazione dei lavori a pile o spalle dopo la delibera del 10 maggio."
+      },
+      "sources": [
+        "https://archive.org/details/GUV1852-05/page/n47/mode/1up",
+        "https://archive.org/details/GUV1854-11/page/n98/mode/1up",
+        "https://artbonus.gov.it/ponte-dellaccademia.html",
+        "https://air.iuav.it/handle/11578/275735"
+      ]
+    }
   },
   {
     "id": "city-west-dorsoduro-accademia-rebuild-start",
@@ -281,14 +520,29 @@
     "places": ["ponte-dell-accademia"],
     "status": "source",
     "text": {
-      "en": "Art Bonus dates visible works on the Accademia bridge to 1985, but the 1984 start of the rebuilding rests on Wikipedia, and the designer’s project list could not be reopened. Ballio’s article on the 1984–86 rebuild, in L’Industria Italiana delle Costruzioni no. 194 (December 1987), is not available online.",
-      "it": "Art Bonus data al 1985 i lavori visibili sul ponte dell’Accademia, ma l’avvio della ricostruzione nel 1984 poggia su Wikipedia, e l’elenco dei progetti del progettista non si è potuto riaprire. L’articolo di Ballio sulla ricostruzione del 1984–86, in L’Industria Italiana delle Costruzioni n. 194 (dicembre 1987), non è consultabile in rete."
+      "en": "The Comune records steel bracing work in 1985. A 1984 start of on-site work still needs Ballio’s report or the original contract record.",
+      "it": "Il Comune documenta i controventi metallici del 1985. L’avvio materiale nel 1984 richiede ancora l’articolo di Ballio o un atto di cantiere."
     },
     "settle": {
       "en": "Ballio’s article read in print, or another dated record of the start of works.",
       "it": "L’articolo di Ballio letto su carta, oppure un altro documento datato dell’avvio dei lavori."
     },
-    "notes": ["research/notes/city/event-sources-audit.md", "research/notes/city/period-city-events.md"]
+    "notes": ["research/notes/city/event-sources-audit.md", "research/notes/city/period-city-events.md", "research/notes/registers/gaps-west-dorsoduro-structures.md"],
+    "work": {
+      "checked": "2026-12-11",
+      "result": {
+        "en": "The Comune’s Art Bonus narrative dates installation of steel cross-bracing to 1985 and separately dates replacement of structural arches to 1948. The Ballio project list returned a challenge page. Crossref's title search yielded a later journal article about the bridge rather than the December 1987 construction report. The evidence fixes an activity in the 1985 project window and cannot establish that the 1984 date refers to physical work rather than planning or award.",
+        "it": "La scheda comunale Art Bonus data al 1985 la posa delle controventature d’acciaio e al 1948 la sostituzione degli archi portanti. L’elenco dei progetti di Ballio ha restituito una pagina di verifica dell’accesso e la ricerca del titolo su Crossref ha trovato un articolo successivo. Il 1985 è attestato per la posa delle controventature, mentre il 1984 potrebbe indicare progettazione, affidamento o inizio dei lavori."
+      },
+      "next": {
+        "en": "Read Ballio’s December 1987 report in L’Industria Italiana delle Costruzioni no. 194 or the Comune’s site delivery / first settlement for the 1984–86 bridge contract.",
+        "it": "Leggere su carta l’articolo di Ballio in L’Industria Italiana delle Costruzioni n. 194 (dicembre 1987) o reperire un altro documento datato dell’avvio, come il verbale di consegna o la prima liquidazione comunale dell’appalto del 1984–86."
+      },
+      "sources": [
+        "https://artbonus.gov.it/ponte-dellaccademia.html",
+        "https://www.slideshare.net/giulioballio/0004progetti"
+      ]
+    }
   },
   {
     "id": "city-west-dorsoduro-accademia-iron-bridge-colour",
@@ -296,14 +550,30 @@
     "places": ["ponte-dell-accademia"],
     "status": "source",
     "text": {
-      "en": "The colour of the exposed finish on the iron Accademia bridge is unknown, both at its opening in 1854 and in c. 1863, c. 1886 and 1913. The municipal notice of November 1854 gives no coating details.",
-      "it": "Non si conosce il colore della finitura a vista del ponte in ferro dell’Accademia, né all’apertura nel 1854 né nelle edizioni del 1863 circa, del 1886 circa e del 1913. L’avviso municipale del novembre 1854 non dice nulla delle vernici."
+      "en": "The opening notice and later monochrome views establish the lattice and relative tone. The coating colour and repainting sequence remain open.",
+      "it": "L’avviso di apertura e le successive vedute monocrome documentano il traliccio e il tono relativo. Restano aperti il colore della vernice e la sequenza delle riverniciature."
     },
     "settle": {
       "en": "Dated evidence of the coats applied at the opening and in later repainting.",
       "it": "Testimonianze datate delle vernici stese all’apertura e nelle riverniciature successive."
     },
-    "notes": ["research/notes/city/period-appearance.md"]
+    "notes": ["research/notes/city/period-appearance.md", "research/notes/registers/gaps-west-dorsoduro-structures.md"],
+    "work": {
+      "checked": "2026-12-11",
+      "result": {
+        "en": "The municipal notice signed on 17 November 1854 and published on 18 November schedules opening for 20 November at 2 p.m. and regulates access, without a paint schedule. The Rijksmuseum monochrome view RP-F series COLLECT.638113 shows the lattice darker than the water-side masonry. The Iuav 1933 dismantling sequence shows lattice panels and underside from other angles, also in monochrome. Surface value across distinct exposures supplies a tonal observation and cannot identify an original pigment or the dates of later coats.",
+        "it": "L’avviso comunale firmato il 17 novembre 1854 e pubblicato il 18 fissa l’apertura per il 20 novembre alle ore 14 e regola il passaggio. Le vernici sono assenti dalle prescrizioni pubblicate. Nella fotografia in bianco e nero del Rijksmuseum (COLLECT.638113) la struttura reticolare appare più scura della muratura sulla riva. Le foto Iuav dello smontaggio del 1933 mostrano reticolo e intradosso da altre angolazioni, sempre in bianco e nero. Le immagini permettono un confronto tonale e lasciano incerti il pigmento originario e la cronologia delle mani successive."
+      },
+      "next": {
+        "en": "Locate the Neville specification’s paint and protective coating clause, then look for repainting tenders naming pigment or finish before c. 1863, c. 1886 and 1913.",
+        "it": "Cercare nel capitolato Neville la clausola su verniciatura e rivestimento protettivo e negli appalti di riverniciatura anteriori al 1863 circa, al 1886 circa e al 1913 indicazioni datate sul pigmento o sulla finitura."
+      },
+      "sources": [
+        "https://archive.org/details/GUV1854-11/page/n98/mode/1up",
+        "https://hdl.handle.net/10934/RM0001.COLLECT.638113",
+        "https://www.iuav.it/it/ateneo/archivio-progetti%E2%80%93petit-tour/06"
+      ]
+    }
   },
   {
     "id": "city-west-dorsoduro-accademia-dimensions",
@@ -311,133 +581,207 @@
     "places": ["ponte-dell-accademia"],
     "status": "source",
     "text": {
-      "en": "The historic alignment, tread geometry and structural dimensions of the Accademia bridges are still approximations, as are the iron bridge’s metalwork, deck details and the positions of its historical landings. Trovò and Chiarelli’s study of the bridge is catalogued with restricted full text.",
-      "it": "L’allineamento storico, la geometria dei gradini e le dimensioni strutturali dei ponti dell’Accademia sono ancora approssimati, come la carpenteria metallica, i dettagli dell’impalcato e la posizione degli approdi storici del ponte in ferro. Lo studio di Trovò e Chiarelli sul ponte è catalogato con testo integrale ad accesso riservato."
+      "en": "The 1933 photographs show the completed timber bridge beside the iron bridge during its dismantling. The reported spans do not settle the offset between the two bridges’ landings on each bank, the tread geometry, the structural dimensions or the iron bridge’s metalwork and deck details. These need measured drawings.",
+      "it": "Le fotografie del 1933 mostrano il ponte in legno ultimato accanto al ponte in ferro in via di smontaggio. Restano da verificare su rilievi lo scarto tra gli approdi dei due ponti su ciascuna riva, la geometria delle pedate, le misure strutturali, la carpenteria metallica e i particolari dell’impalcato del ponte in ferro."
     },
     "settle": {
       "en": "Measured drawings of each bridge, with the positions of its landings.",
       "it": "Rilievi di ciascun ponte, con la posizione dei suoi approdi."
     },
-    "notes": ["research/notes/city/landmark-source-comparisons.md", "research/notes/city/city-landmarks.md"]
-  },
-  {
-    "id": "city-west-dorsoduro-san-basilio-demolished",
-    "areaEditions": ["dorsoduro/1846"],
-    "status": "source",
-    "text": {
-      "en": "The demolition of San Basilio (San Basegio) in 1824 rests on Wikipedia, which cites Tassini, and on Conoscere Venezia; their independence is not shown, and no primary record has been found.",
-      "it": "La demolizione di San Basilio (San Basegio) nel 1824 poggia su Wikipedia, che cita Tassini, e su Conoscere Venezia; la loro indipendenza non è dimostrata e non è stato trovato alcun documento coevo."
-    },
-    "settle": {
-      "en": "The demolition record, or a second account shown to be independent.",
-      "it": "Il documento della demolizione, oppure una seconda testimonianza di cui sia dimostrata l’indipendenza."
-    },
-    "notes": ["research/notes/city/event-sources-audit.md"]
+    "notes": ["research/notes/city/landmark-source-comparisons.md", "research/notes/city/city-landmarks.md", "research/notes/registers/gaps-west-dorsoduro-structures.md"],
+    "work": {
+      "checked": "2026-12-11",
+      "result": {
+        "en": "The Comune’s Art Bonus record gives 50 m clear span for Neville’s single girder. The 1933 Iuav photographs show the completed timber bridge beside the older bridge during dismantling, confirming distinct alignments for the two approaches. A load-test image establishes the stepped profile in 1933. The source register attributes a 48 m span and 6 m rise for the timber arch to Revellini. The Trovò–Chiarelli full text and Revellini handle did not open directly on this check. The photo series cannot furnish exact surveyed tread positions or the offset between the two bridges’ landings on each bank.",
+        "it": "La scheda comunale Art Bonus indica 50 m di luce libera per la trave unica di Neville. Le foto Iuav del 1933 mostrano il ponte ligneo ultimato accanto al ponte in ferro durante lo smontaggio e confermano che gli accessi seguivano due allineamenti distinti. Un’immagine della prova di carico documenta il profilo a gradini nel 1933. Il registro attribuisce a Revellini i 48 m di luce e i 6 m di freccia dell’arco ligneo. Il testo integrale di Trovò e Chiarelli e il collegamento a Revellini non erano accessibili nella verifica. Restano da misurare la posizione esatta delle pedate e, su ciascuna riva, lo scarto tra gli approdi dei due ponti."
+      },
+      "next": {
+        "en": "Find measured drawings of both bridges with their landings. Tie Neville’s ironwork drawings and Miozzi’s dated site plan in the Iuav archive to the two palazzo or quay corners shown in the 1933 coexistence photographs. Obtain the 1980s as-built deck and stair sections separately.",
+        "it": "Reperire i rilievi di entrambi i ponti con la posizione degli approdi. Riferire i disegni della struttura in ferro di Neville e la planimetria datata di Miozzi nell’archivio Iuav ai due spigoli di palazzo o di riva riconoscibili nelle immagini del 1933. Acquisire anche le sezioni dell’impalcato e delle scale come costruite negli anni Ottanta."
+      },
+      "sources": [
+        "https://artbonus.gov.it/ponte-dellaccademia.html",
+        "https://www.iuav.it/it/ateneo/archivio-progetti%E2%80%93petit-tour/06",
+        "https://air.iuav.it/handle/11578/275735",
+        "https://air.iuav.it/handle/11578/313477"
+      ]
+    }
   },
   {
     "id": "city-west-dorsoduro-umilta-demolished",
     "areaEditions": ["dorsoduro/1846"],
     "status": "source",
     "text": {
-      "en": "The demolition of Santa Maria dell’Umiltà for the Seminary garden, dated 1821–24, rests on Tassini and on Wikipedia, which cites Corner and Zorzi; their independence is not shown.",
-      "it": "La demolizione di Santa Maria dell’Umiltà per l’orto del Seminario, datata 1821–24, poggia su Tassini e su Wikipedia, che cita Corner e Zorzi; la loro indipendenza non è dimostrata."
+      "en": "Cigogna independently identifies the church as already demolished. Tassini gives 1824 for the three buildings, and the original Seminary works chronology remains to be checked.",
+      "it": "Cigogna attesta indipendentemente che la chiesa era già demolita. Tassini indica il 1824 per i tre edifici e resta da verificare la cronologia originale dei lavori del Seminario."
     },
     "settle": {
       "en": "The demolition record, or a second account shown to be independent.",
       "it": "Il documento della demolizione, oppure una seconda testimonianza di cui sia dimostrata l’indipendenza."
     },
-    "notes": ["research/notes/city/event-sources-audit.md"]
+    "notes": ["research/notes/city/event-sources-audit.md", "research/notes/registers/gaps-west-dorsoduro-churches-and-shore.md"],
+    "work": {
+      "checked": "2026-12-11",
+      "result": {
+        "en": "Tassini’s “Umiltà (Ponte della)” assigns 1824 to the clearance of church, convent and the nearby San Filippo Neri oratory for the garden. Cigogna I p. 271 already calls the church demolished while correcting the attribution of an A.T. epitaph. This independently attests the church’s disappearance. The passage gives no demolition date or account of the other two buildings. The archive catalogue describes a 9 March 1823 Seminary enclosure plan and elevation, and the public record lists no image with which to check the site.",
+        "it": "Alla voce «Umiltà (Ponte della)» Tassini attribuisce al 1824 la demolizione della chiesa, del convento e del vicino oratorio di San Filippo Neri per ricavare il giardino. Cigogna (I, p. 271), nel correggere l’attribuzione dell’epitaffio A.T., attesta indipendentemente che la chiesa era già demolita. Il passo lascia incerti l’anno della demolizione e la sorte degli altri due edifici. La scheda archivistica di Miscellanea mappe 637 descrive una pianta e un prospetto del recinto del Seminario del 9 marzo 1823 e manca di una riproduzione consultabile."
+      },
+      "next": {
+        "en": "Find the demolition record or an independent account giving the date. Read Miscellanea mappe 637 together with the Seminary’s 1823–24 work account for extending the garden, distinguishing the removal of the three buildings from the new enclosure wall.",
+        "it": "Reperire l’atto della demolizione o una seconda testimonianza indipendente che la dati. Confrontare Miscellanea mappe 637 con i conti dei lavori del Seminario del 1823–24 per l’ampliamento del giardino e distinguere la rimozione dei tre edifici dalla costruzione del muro di cinta."
+      },
+      "sources": [
+        "https://archive.org/details/bub_gb_O6jAykzH6-sC",
+        "https://archive.org/details/delleinscrizioni01cico/page/271/mode/1up",
+        "https://asve.arianna4.cloud/patrimonio/4a17a779-0799-4aea-94c1-ff7b45a26613"
+      ]
+    }
   },
   {
     "id": "city-west-dorsoduro-san-vio-dates",
     "areaEditions": ["dorsoduro/1846", "dorsoduro/c1886"],
     "status": "source",
     "text": {
-      "en": "The demolition of San Vio in 1813 and the chapel built on its site in 1864–72 both rest on Tassini and on Wikipedia, which cites him, so neither date has an independent source.",
-      "it": "La demolizione di San Vio nel 1813 e la cappella costruita sul suo sedime nel 1864–72 poggiano entrambe su Tassini e su Wikipedia, che lo cita: nessuna delle due date ha una fonte indipendente."
+      "en": "The June 1865 Gazzetta describes the newly erected chapel and its blessing on 25 June 1865. The construction dates of the chapel and an independent date for the reported 1813 demolition of the earlier church remain open.",
+      "it": "La Gazzetta del giugno 1865 descrive la cappella appena edificata e la benedizione del 25 giugno 1865. Restano da precisare le date di costruzione della cappella e da verificare con una fonte indipendente la demolizione della chiesa precedente, attribuita al 1813."
     },
     "settle": {
       "en": "Primary records of the demolition and of the chapel’s construction, or independent second accounts.",
       "it": "Documenti coevi della demolizione e della costruzione della cappella, oppure seconde testimonianze indipendenti."
     },
-    "notes": ["research/notes/city/event-sources-audit.md"]
+    "notes": ["research/notes/city/event-sources-audit.md", "research/notes/registers/gaps-west-dorsoduro-churches-and-shore.md"],
+    "work": {
+      "checked": "2026-12-11",
+      "result": {
+        "en": "“Atti diversi” in the June 1865 Gazzetta p. 871 describes a newly erected oratory commissioned and paid for by Biondetti, designed by Pividor, blessed on Sunday 25 June. Its reference to the former church identifies the reused site without a demolition year. Tassini p. 777 separately gives the blessing date and places the old church’s demolition in 1813. Moschini II p. 324 places the old church’s two patron statues at Spirito Santo by 1815. The transfer brackets the loss of the original setting but need not coincide with demolition. The June 1865 notice anchors the reconstruction more closely than the former 1864–72 range.",
+        "it": "Negli «Atti diversi» della Gazzetta di giugno 1865 (p. 871), l’oratorio fatto costruire a spese di Biondetti su progetto di Pividor risulta già eretto e benedetto domenica 25 giugno. Il giornale lo colloca sul sito della chiesa precedente. Tassini (p. 777) riporta a sua volta la data della benedizione e colloca nel 1813 la demolizione della chiesa. Nel 1815 Moschini (II, p. 324) registra le due statue dei patroni a Spirito Santo. Il trasferimento attesta la perdita della loro collocazione originaria entro quella data, mentre la demolizione del 1813 rimane attestata da Tassini."
+      },
+      "next": {
+        "en": "The question calls for primary records or independent accounts of both the demolition and the chapel’s construction. The 1865 blessing is documented. Find a primary record or an independent account of the 1813 demolition, starting with the Demanio disposition or removal account under San Vio and the former parish title SS. Vito e Modesto.",
+        "it": "Il quesito richiede documenti coevi o fonti indipendenti per la demolizione e la costruzione della cappella. La benedizione del 1865 è documentata. Per la demolizione del 1813 serve un atto coevo o una testimonianza indipendente. Cercare il provvedimento del Demanio o il conto dei lavori di rimozione sotto San Vio e sotto il titolo parrocchiale dei SS. Vito e Modesto."
+      },
+      "sources": [
+        "https://archive.org/details/GUV1865-06/page/n78/mode/1up",
+        "https://archive.org/details/bub_gb_O6jAykzH6-sC",
+        "https://archive.org/details/guidaperlacittdi02mosc"
+      ]
+    }
   },
   {
     "id": "city-west-dorsoduro-san-vio-chapel-outline",
     "areaEditions": ["dorsoduro/c1886", "dorsoduro/1913"],
     "status": "source",
     "text": {
-      "en": "The San Vio chapel’s 42 m² outline lies inside a larger modern building component, so no wall carries the chapel in c. 1886 and 1913, and the atlas invents no geometry for it.",
-      "it": "La sagoma di 42 m² della cappella di San Vio ricade dentro un corpo di fabbrica moderno più grande, per cui nessun muro rappresenta la cappella nelle edizioni del 1886 circa e del 1913, e l’atlante non ne inventa la geometria."
+      "en": "The 1865 report distinguishes the oratory from the larger Biondetti property. Its wall line inside the modern building component remains unverified.",
+      "it": "La notizia del 1865 distingue l’oratorio dal più ampio stabilimento Biondetti. La posizione dei muri entro il corpo di fabbrica odierno resta da verificare."
     },
     "settle": {
       "en": "A dated plan that separates the chapel from the surrounding building.",
       "it": "Una pianta datata che distingua la cappella dall’edificio circostante."
     },
-    "notes": ["research/notes/city/period-city.md"]
-  },
-  {
-    "id": "city-west-dorsoduro-incurabili-demolished",
-    "areaEditions": ["dorsoduro/1846"],
-    "status": "source",
-    "text": {
-      "en": "The demolition of the church of the Incurabili in 1831 rests on Tassini and on Wikipedia, which cites Corner and Zorzi; their independence is not shown.",
-      "it": "La demolizione della chiesa degli Incurabili nel 1831 poggia su Tassini e su Wikipedia, che cita Corner e Zorzi; la loro indipendenza non è dimostrata."
-    },
-    "settle": {
-      "en": "The demolition record, or a second account shown to be independent.",
-      "it": "Il documento della demolizione, oppure una seconda testimonianza di cui sia dimostrata l’indipendenza."
-    },
-    "notes": ["research/notes/city/event-sources-audit.md"]
+    "notes": ["research/notes/city/period-city.md", "research/notes/registers/gaps-west-dorsoduro-churches-and-shore.md"],
+    "work": {
+      "checked": "2026-12-11",
+      "result": {
+        "en": "The 1865 report explicitly places the Pividor oratory on part of the old church parcel, where the Stabilimento Biondetti stood. It establishes that the named oratory and the surrounding property cannot share a single inferred footprint. The atlas’s 42 m² selection lies inside a larger modern component. Neither the newspaper column nor Tassini p. 777 supplies a dividing wall or a measured outline.",
+        "it": "La Gazzetta del 1865 colloca l’oratorio di Pividor su una parte del sedime della vecchia chiesa, dove sorgeva lo Stabilimento Biondetti. I 42 m² individuati nell’atlante ricadono dentro un corpo di fabbrica moderno più ampio. Il resoconto giornalistico e Tassini (p. 777) lasciano irrisolti il contorno misurato e la posizione del muro divisorio."
+      },
+      "next": {
+        "en": "Find a dated plan separating the chapel from the surrounding building, such as Pividor’s ground-floor drawing or a plan attached to the municipal Biondetti works permit filed before 25 June 1865, then register the oratory’s walls separately from the establishment.",
+        "it": "Serve una pianta datata che distingua la cappella dall’edificio circostante. Cercare la pianta del piano terra di Pividor o un elaborato allegato al permesso edilizio Biondetti, da ricercare negli atti anteriori al 25 giugno 1865, e collocare i muri dell’oratorio separatamente da quelli dello stabilimento."
+      },
+      "sources": [
+        "https://archive.org/details/GUV1865-06/page/n78/mode/1up",
+        "https://archive.org/details/bub_gb_O6jAykzH6-sC"
+      ]
+    }
   },
   {
     "id": "city-west-dorsoduro-cotonificio-start",
     "areaEditions": ["dorsoduro/c1886"],
     "status": "source",
     "text": {
-      "en": "For the Cotonificio Veneziano at Santa Marta, Randolfi and Carraro date the land cession and request of 1882, not the start of works. An 1883 account and the c. 1886 plan bound only the end.",
-      "it": "Per il Cotonificio Veneziano a Santa Marta, Randolfi e Carraro datano la cessione del terreno e la domanda del 1882, non l’avvio dei lavori. Un resoconto del 1883 e la pianta del 1886 circa fissano soltanto il termine finale."
+      "en": "Permission to build at the company’s risk was reported in May 1882. June reporting still calls the mill imminent, and in January 1883 the authority acts to accelerate erection. The day building started remains open.",
+      "it": "Il permesso di costruire a rischio della società è riportato nel maggio 1882. A giugno il cotonificio è ancora detto imminente e nel gennaio 1883 l’autorità interviene per accelerarne la costruzione. Resta ignoto il giorno di avvio del cantiere."
     },
     "settle": {
       "en": "A dated record of the start of building works.",
       "it": "Un documento datato dell’avvio dei lavori edilizi."
     },
-    "notes": ["research/notes/city/event-sources-audit.md"]
+    "notes": ["research/notes/city/event-sources-audit.md", "research/notes/registers/gaps-west-santa-marta.md"],
+    "work": {
+      "checked": "2026-12-11",
+      "result": {
+        "en": "In the 30 May 1882 council chronicle the company requests permission to build at its own risk pending cessions, and the Council allows occupation of the site while the proposed street and canal suppression awaits separate proceedings. The 24 June 1882 Gazzetta, no. 167, p. 2, in a discussion of Venetian factory labour and the Baschiera firm, calls the Cotonificio “che sta per attuarsi”. In January 1883 the Royal Extraordinary Delegate treated the cession as urgent to accelerate construction. The 4 November 1883 notice advertises inauguration the following morning. The Iuav site history dates formation of the company to 1882 and opening of the building to 1883. The physical start of construction remains undated.",
+        "it": "Nella cronaca del 30 maggio 1882 la società chiede di costruire a proprio rischio in attesa delle cessioni. Il Consiglio consente l’occupazione dell’area e rinvia la soppressione di calli e rio a un procedimento distinto. Il 24 giugno 1882 la Gazzetta (n. 167, p. 2), parlando della manodopera veneziana e dell’impresa Baschiera, descrive il Cotonificio «che sta per attuarsi». Nel gennaio 1883 il Regio delegato straordinario giudica urgente la cessione per accelerare la costruzione. L’avviso del 4 novembre 1883 annuncia l’inaugurazione per la mattina seguente. La storia del sito Iuav data al 1882 la costituzione della società e al 1883 l’apertura dell’edificio. L’avvio materiale dei lavori resta senza data."
+      },
+      "next": {
+        "en": "Find a dated record of the start of construction, such as the work order or site log following the company’s 6 and 23 May 1882 applications, or the first contractor payment in the Cotonificio corporate records used by Nadia Maria Filippini, Cotonificio Veneziano (2008).",
+        "it": "Serve un atto datato dell’inizio della costruzione, come l’ordine di avvio o il giornale di cantiere successivo alle domande del 6 e 23 maggio 1882, o il primo pagamento all’appaltatore nelle carte societarie consultate da Nadia Maria Filippini per Cotonificio Veneziano (2008)."
+      },
+      "sources": [
+        "https://archive.org/details/GV1882-05/page/n114/mode/1up",
+        "https://archive.org/details/GV1882-06/page/n89/mode/1up",
+        "https://archive.org/details/GV1883-01/page/n58/mode/1up",
+        "https://archive.org/details/GV1883-11/page/n10/mode/1up"
+      ]
+    }
   },
   {
     "id": "city-west-dorsoduro-zattere-decree",
     "areaEditions": ["dorsoduro/1500", "dorsoduro/c1729"],
     "status": "archive",
     "text": {
-      "en": "The Zattere decree of 8 February 1519 m.v. has not been read in the original registers: ASVe, Savi ed esecutori alle acque, reg. 330, cc. 24r–v, and Senato, Terra, reg. 21, cc. 87r–v.",
-      "it": "Il decreto delle Zattere dell’8 febbraio 1519 m.v. non è stato letto nei registri originali: ASVe, Savi ed esecutori alle acque, reg. 330, cc. 24r–v, e Senato, Terra, reg. 21, cc. 87r–v."
+      "en": "Svalduz quotes the route and identifies the Senate order and its Savi copy. The two sets of original folios still need collation.",
+      "it": "Svalduz cita il percorso e individua la deliberazione del Senato e la copia dei Savi. Restano da collazionare i due originali."
     },
     "settle": {
       "en": "A reading of the decree in the two registers at the Archivio di Stato.",
       "it": "La lettura del decreto nei due registri all’Archivio di Stato."
     },
     "holder": "Archivio di Stato di Venezia",
-    "notes": ["research/notes/city/period-city-events.md"]
+    "notes": ["research/notes/city/period-city-events.md", "research/notes/registers/gaps-west-dorsoduro-churches-and-shore.md"],
+    "work": {
+      "checked": "2026-12-11",
+      "result": {
+        "en": "Svalduz transcribes the order of 8 February 1519 more veneto (8 February 1520 in modern year numbering) to build the fondamenta “da Santa Marta fino a i Saleri et Doana da Mar”. In Q17-04 nn. 15 and 37 she identifies the Senate original, ASVe, Senato Terra reg. 21 cc. 87r–v, and its copy in Savi ed esecutori alle acque reg. 330 cc. 24r–v. Her later quotations on funding and construction belong to other decisions. The checked material did not include images of the two sets of folios, so the wording and the register variants remain unchecked.",
+        "it": "Svalduz (Q17-04, nn. 15 e 37) trascrive l’ordine dell’8 febbraio 1519 m.v. (8 febbraio 1520 secondo il computo moderno dell’anno) di costruire la fondamenta «da Santa Marta fino a i Saleri et Doana da Mar». Indica l’originale del Senato (ASVe, Senato Terra, reg. 21, cc. 87r–v) e la copia dei Savi ed esecutori alle acque (reg. 330, cc. 24r–v). Le citazioni successive su finanziamento e lavori riguardano altre delibere. Nel materiale consultato mancavano le immagini delle carte dei due registri. La lezione e le eventuali varianti restano da controllare."
+      },
+      "next": {
+        "en": "Collate ASVe, Senato Terra reg. 21 cc. 87r–v with Savi ed esecutori alle acque reg. 330 cc. 24r–v, transcribing the termini and any appropriation or implementation clauses.",
+        "it": "Collazionare le carte dei due registri all’ASVe e trascrivere i capi della fondamenta e le eventuali clausole di stanziamento o di esecuzione."
+      },
+      "sources": [
+        "https://www.insula.it/images/pdf/resource/quadernipdf/Q17-04.pdf"
+      ]
+    }
   },
   {
     "id": "city-west-dorsoduro-san-trovaso-cupola",
-    "areaEditions": [
-      "dorsoduro/1846",
-      "dorsoduro/c1863",
-      "dorsoduro/c1886",
-      "dorsoduro/1913"
-    ],
+    "areaEditions": ["dorsoduro/1846", "dorsoduro/c1863", "dorsoduro/c1886", "dorsoduro/1913"],
     "status": "source",
     "text": {
-      "en": "Levi gives San Trovaso’s tower as 56 m and says the cupola was taken down for the telegraph shortly before 1890. The date of removal and the elevations before and after it remain unresolved.",
-      "it": "Levi indica 56 m per il campanile di San Trovaso e scrive che la cupola fu rimossa per il telegrafo poco prima del 1890. Restano da accertare la data della rimozione e le quote prima e dopo i lavori."
+      "en": "Levi gives recent removal for the telegraph and a 56 m height without a cap datum. The installation date and comparable profiles before and after remain unknown.",
+      "it": "Levi riferisce una recente rimozione per il telegrafo e un’altezza di 56 m senza riferimento alla copertura. Restano ignote la data d’installazione e le quote confrontabili prima e dopo."
     },
     "settle": {
       "en": "A dated works record for the telegraph installation and an elevation or survey distinguishing the shaft, cupola and summit.",
       "it": "Un documento datato sui lavori per il telegrafo e un prospetto o un rilievo che distingua canna, cupola e sommità."
     },
-    "notes": [
-      "research/notes/city/period-city.md"
-    ]
+    "notes": ["research/notes/city/period-city.md", "research/notes/registers/gaps-west-dorsoduro-structures.md"],
+    "work": {
+      "checked": "2026-12-11",
+      "result": {
+        "en": "Levi, §59, p. 39, separates the cupola of the earlier church's Cappella maggiore from the tower cap. The paragraph after the 1591 church completion calls the campanile 56 m, says the cupola was recently removed for the telegraph, and gives a 1690 inscription at its base. The wording does not place the 56 m immediately before or after the removal. I searched 1886 Gazzetta OCR for San Trovaso with cupola, campanile and telegraph, without a verified local works match. The atlas roof tag sums to 36 m and has a different date and datum.",
+        "it": "Levi (§ 59, p. 39) distingue la cupola della cappella maggiore della chiesa precedente dal coronamento del campanile. Dopo aver datato al 1591 il completamento della chiesa, indica per il campanile 56 m, riferisce che la cupola era stata rimossa di recente per il telegrafo e cita un’iscrizione del 1690 alla base. Il passo lascia incerto se i 56 m precedano o seguano la rimozione. La ricerca nell’OCR della Gazzetta del 1886 non ha restituito un riscontro dei lavori. I 36 m ricavati dal modello dell’atlante si riferiscono a un’altra data e a un altro riferimento di quota."
+      },
+      "next": {
+        "en": "Find a dated telegraph works record, such as the Regio Telegrafo installation concession or parish works book for San Trovaso before 1890. Compare an elevation or survey distinguishing the shaft, cupola and summit with the standing shaft on a common datum. A pre-installation photograph could help locate the cupola.",
+        "it": "Reperire un atto datato dei lavori del telegrafo, come la concessione del Regio Telegrafo o il registro dei lavori della parrocchia anteriore al 1890. Confrontare un prospetto o rilievo che distingua canna, cupola e sommità con la canna esistente, usando lo stesso riferimento altimetrico. Una foto anteriore all’installazione può aiutare a individuare la cupola."
+      },
+      "sources": [
+        "https://archive.org/details/icampanilidivene00levi/page/n40/mode/1up"
+      ]
+    }
   }
 ]

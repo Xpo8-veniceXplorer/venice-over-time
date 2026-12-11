@@ -40,9 +40,11 @@ La pianta BPL aggiornata al 1846 mostra Sant’Isepo presso i giardini nella par
 
 **Open · Aperta**
 
-The BPL scan commonwealth:ht250964g carries the revision through 1846 and omits the railway station. The 1808 vector has water along 88% of the checked Cristo way (EPFL way/21781) while Drio la Chiesa divides into street and buildings. Romanelli’s 1818 segment proves the Guglie–Anconetta reach, and the later historical map label alone would leave the start of each fill uncertain. The Lista di Spagna and Pensieri edition defaults remain provisional.
+The BPL scan commonwealth:ht250964g carries the revision through 1846 and omits the railway station. The 1808 vector has water along 88% of the checked Cristo way (EPFL way/21781) while Drio la Chiesa divides into street and buildings. The Strada Nova account, citing Romanelli, assigns the Guglie–Anconetta work to 1818. The revised map records a later state. Neither identifies the start of both fills. The Lista di Spagna and Pensieri edition defaults remain provisional.
 
-La scansione BPL commonwealth:ht250964g reca la revisione fino al 1846 e omette la stazione. Il vettore del 1808 ha acqua lungo l’88% del tratto del Cristo verificato (EPFL way/21781), mentre Drio la Chiesa è ripartito fra strada ed edifici. Il segmento di Romanelli del 1818 documenta Guglie–Anconetta; un’etichetta della pianta successiva da sola lascerebbe incerto l’inizio dei singoli interramenti. Restano provvisorie le date predefinite per Lista di Spagna e Pensieri.
+La scansione BPL commonwealth:ht250964g reca la revisione fino al 1846 e omette la stazione. Il vettore del 1808 ha acqua lungo l’88% del tratto del Cristo verificato (EPFL way/21781), mentre Drio la Chiesa è ripartito fra strada ed edifici. La voce sulla Strada Nova, con rinvio a Romanelli, data al 1818 i lavori fra Guglie e Anconetta. La pianta riveduta documenta uno stato successivo. Nessuna delle due fonti identifica l’inizio di entrambi gli interramenti. Restano provvisorie le date predefinite per Lista di Spagna e Pensieri.
+
+[EPFL, 1808 register and geometry](https://doi.org/10.5281/zenodo.16761169) · [Strada Nova, attribution to Romanelli](https://it.wikipedia.org/wiki/Strada_Nova)
 
 **Next evidence** · Match Cristo and Drio la Chiesa separately on the revised plan using their junctions as local controls. Compare the same points on the dated Austrian sheet once the written terms are filed. Match the station approach and Pensieri to contemporary work files to resolve the edition cut-off.
 
@@ -71,6 +73,8 @@ Le Curiosità del 1872 e gli Edifici del 1885 sono testimonianze dello stesso Ta
 Ughi’s shaded church signs place buildings within street blocks. Their symbols and the 68 m district-scale P90 do not give standing walls or eaves. The separate Carlevarijs Campo San Stae print centres the neighbouring Mocenigo palace and leaves the pre-Rossi church without a measured façade or nave. The same present-footprint fallback cannot establish the old Fava chapel or predecessor of the Scuola Dalmata.
 
 I simboli ombreggiati delle chiese in Ughi situano gli edifici nei loro isolati. I simboli e il P90 di 68 m a scala di quartiere non forniscono murature o gronde. La distinta veduta di Carlevarijs su campo San Stae è incentrata sul vicino palazzo Mocenigo e lascia la chiesa precedente a Rossi senza facciata o navata misurate. L’impiego della sagoma attuale non consente di ricostruire l’antica cappella della Fava o la sede precedente della Scuola Dalmata.
+
+[Carlevarijs, plate 91, Campo San Stae (1703)](https://commons.wikimedia.org/wiki/File:Plate_91-_View_of_the_Mocenigo_Palace_in_Campo_San_Stae,_Venice,_1703,_from_the_series_%27The_buildings_and_views_of_Venice%27_(Le_fabriche_e_vedute_di_Venezia)_MET_DP832224.jpg)
 
 **Next evidence** · Find a pre-rebuilding foundation plan, visitation or prospect for each held church. Begin with the San Stae project drawings for the old-to-new wall comparison and the foundation or possession papers for the Fava and Scuola Dalmata.
 

@@ -1,0 +1,560 @@
+{
+  "sources": {
+    "cassiodorus-variae-12-24": {
+      "title": "Cassiodorus, Variae XII.24 (537–538) · Fontes Istriae Medii Aevi",
+      "url": "https://fontesistrie.eu/537_CV3",
+      "note": {
+        "en": "The prefect tells the maritime tribunes that their whole effort goes into working the salt pans and that they live chiefly on fish. The letter names no place, and Dorigo doubted that it describes this lagoon.",
+        "it": "Il prefetto scrive ai tribuni marittimi che tutto il loro impegno è rivolto alle saline e che vivono soprattutto di pesce. La lettera non nomina alcun luogo e Dorigo dubitava che descriva questa laguna."
+      },
+      "rights": {
+        "en": "Latin text after Paris, BnF lat. 2186, an early 13th-century copy. Cited for the salt pans and the fishing.",
+        "it": "Testo latino secondo Parigi, BnF lat. 2186, copia del primo Duecento. Citato per le saline e la pesca."
+      }
+    },
+    "sparesera-2024-season": {
+      "title": "Storie & Archeostorie, Lio Piccolo: the 2024 season at the Roman villa (4 July 2024)",
+      "url": "https://storiearcheostorie.com/2024/07/04/venezia-lio-piccolo-nuove-scoperte-nella-villa-romana-dallo-scavo-riemergono-le-stanze-di-servi-e-schiavi-e-le-strutture-per-la-produzione-del-sale-foto-video/",
+      "rights": {
+        "en": "Press account of the Ca’ Foscari excavation. Cited for the amphora-lined banks that probably enclosed salt pans, the timber warehouse and the net weights. No image reused.",
+        "it": "Resoconto giornalistico dello scavo di Ca’ Foscari. Citato per gli argini con anfore che probabilmente delimitavano saline, per il magazzino ligneo e per i pesi da rete. Nessuna immagine riutilizzata."
+      }
+    },
+    "sparesera-cottica-2026": {
+      "title": "Cottica, Calaon et al., Lio Piccolo – località Sparesera: una villa romana sul litorale altinate (2026), pp. 199–204",
+      "url": "https://iris.unive.it/handle/10278/5101855",
+      "rights": {
+        "en": "Antichità Altoadriatiche 98. Cited for the amphora-lined banks and net weights as economic context and for the stripping of the villa between the late sixth and the seventh century.",
+        "it": "Antichità Altoadriatiche 98. Citato per gli argini con anfore e i pesi da rete come contesto economico e per lo spoglio della villa tra la fine del VI e il VII secolo."
+      }
+    },
+    "hocquet-saline": {
+      "title": "Hocquet, Le saline, in Storia di Venezia (Treccani), sections 1–3",
+      "url": "https://www.treccani.it/enciclopedia/le-saline_(Storia-di-Venezia)/",
+      "rights": {
+        "en": "Cited for the parts of a lagoon salt-pan complex named in deeds from 958 onwards: outer dike, first basins, concentration basins and pans about 10.5 m wide.",
+        "it": "Citato per le parti di una salina lagunare nominate negli atti dal 958 in poi: argine esterno, morarii, corboli e saline larghe circa 10,5 m."
+      }
+    },
+    "della-mora-2022": {
+      "title": "Della Mora, Lio Piccolo e Lio Maggiore: topografie e potenziale archeologico degli antichi lidi Altinati (MA thesis, Ca’ Foscari, 2021/2022)",
+      "url": "https://unitesi.unive.it/retrieve/46d9fe33-c058-4981-bf93-2660a3d326f6/858809-1261113.pdf",
+      "rights": {
+        "en": "Cited, through the northern-lagoon source register, for the timber-caisson banks of fish ponds or salt pans grouped near building sites along the Lio Piccolo shore.",
+        "it": "Citata, attraverso il registro delle fonti della laguna nord, per gli argini a cassone ligneo di peschiere o saline raggruppati presso gli edifici lungo la riva di Lio Piccolo."
+      }
+    },
+    "zug-tucci-pesca": {
+      "title": "Zug Tucci, Pesca e caccia in laguna, in Storia di Venezia (Treccani), section 2",
+      "url": "https://www.treccani.it/enciclopedia/pesca-e-caccia-in-laguna_(Storia-di-Venezia)/",
+      "rights": {
+        "en": "Cited for the lagoon fish enclosures of the documents, whose mouths were closed by fences of upright reeds that let the tide through but held the fish.",
+        "it": "Citato per le valli da pesca lagunari dei documenti, la cui bocca era chiusa da grisiole di canne verticali che lasciavano passare la marea ma trattenevano il pesce."
+      }
+    }
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                12.48196,
+                45.492569
+              ],
+              [
+                12.480769,
+                45.491885
+              ],
+              [
+                12.481378,
+                45.491363
+              ],
+              [
+                12.482569,
+                45.492047
+              ],
+              [
+                12.48196,
+                45.492569
+              ]
+            ],
+            [
+              [
+                12.481955,
+                45.492537
+              ],
+              [
+                12.482524,
+                45.49205
+              ],
+              [
+                12.481383,
+                45.491395
+              ],
+              [
+                12.480814,
+                45.491882
+              ],
+              [
+                12.481955,
+                45.492537
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                12.481955,
+                45.492533
+              ],
+              [
+                12.480819,
+                45.491882
+              ],
+              [
+                12.480939,
+                45.491779
+              ],
+              [
+                12.482074,
+                45.492431
+              ],
+              [
+                12.481955,
+                45.492533
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                12.482086,
+                45.492421
+              ],
+              [
+                12.481526,
+                45.492099
+              ],
+              [
+                12.481737,
+                45.491918
+              ],
+              [
+                12.482298,
+                45.49224
+              ],
+              [
+                12.482086,
+                45.492421
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                12.481511,
+                45.492091
+              ],
+              [
+                12.480951,
+                45.491769
+              ],
+              [
+                12.481162,
+                45.491588
+              ],
+              [
+                12.481722,
+                45.49191
+              ],
+              [
+                12.481511,
+                45.492091
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                12.48231,
+                45.492229
+              ],
+              [
+                12.482197,
+                45.492165
+              ],
+              [
+                12.482406,
+                45.491986
+              ],
+              [
+                12.482519,
+                45.492051
+              ],
+              [
+                12.48231,
+                45.492229
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                12.482182,
+                45.492156
+              ],
+              [
+                12.482069,
+                45.492091
+              ],
+              [
+                12.482278,
+                45.491912
+              ],
+              [
+                12.482391,
+                45.491977
+              ],
+              [
+                12.482182,
+                45.492156
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                12.482054,
+                45.492083
+              ],
+              [
+                12.481941,
+                45.492018
+              ],
+              [
+                12.48215,
+                45.491839
+              ],
+              [
+                12.482263,
+                45.491904
+              ],
+              [
+                12.482054,
+                45.492083
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                12.481926,
+                45.492009
+              ],
+              [
+                12.481813,
+                45.491944
+              ],
+              [
+                12.482022,
+                45.491766
+              ],
+              [
+                12.482135,
+                45.49183
+              ],
+              [
+                12.481926,
+                45.492009
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                12.481799,
+                45.491936
+              ],
+              [
+                12.481686,
+                45.491871
+              ],
+              [
+                12.481895,
+                45.491692
+              ],
+              [
+                12.482007,
+                45.491757
+              ],
+              [
+                12.481799,
+                45.491936
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                12.481671,
+                45.491863
+              ],
+              [
+                12.481558,
+                45.491798
+              ],
+              [
+                12.481767,
+                45.491619
+              ],
+              [
+                12.48188,
+                45.491684
+              ],
+              [
+                12.481671,
+                45.491863
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                12.481543,
+                45.491789
+              ],
+              [
+                12.48143,
+                45.491724
+              ],
+              [
+                12.481639,
+                45.491546
+              ],
+              [
+                12.481752,
+                45.49161
+              ],
+              [
+                12.481543,
+                45.491789
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                12.481415,
+                45.491716
+              ],
+              [
+                12.481302,
+                45.491651
+              ],
+              [
+                12.481511,
+                45.491472
+              ],
+              [
+                12.481624,
+                45.491537
+              ],
+              [
+                12.481415,
+                45.491716
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                12.481287,
+                45.491642
+              ],
+              [
+                12.481174,
+                45.491578
+              ],
+              [
+                12.481383,
+                45.491399
+              ],
+              [
+                12.481496,
+                45.491464
+              ],
+              [
+                12.481287,
+                45.491642
+              ]
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "lio-piccolo-salt-works",
+        "eras": [
+          "c540"
+        ],
+        "kind": "block",
+        "height": 0,
+        "label": {
+          "en": "Lio Piccolo · Conjectural salt works",
+          "it": "Lio Piccolo · Saline ipotetiche"
+        },
+        "note": {
+          "en": "In a letter of 537–538 Cassiodorus tells the maritime tribunes that their whole effort goes into the salt pans. He names no place. At Sparesera the excavators report many amphora-lined banks around the Roman villa, which probably enclosed salt pans, and a heavy timber warehouse, dismantled around the middle of the fifth century, that may have stored salt. The banks are undated, so whether salt was still made here around 540 is uncertain. The villa was stripped only between the late sixth and the seventh century. This schematic complex of about 0.9 ha stands on the tidal flat beside the channel, south-west of the villa. An outer bank encloses a first basin on the channel side, two concentration basins and nine pans about 11 m wide. The layout borrows the parts that lagoon deeds name from 958 onwards. Its size, position, bank height, date and condition around 540 are conjectural.",
+          "it": "In una lettera del 537–538 Cassiodoro scrive ai tribuni marittimi che tutto il loro impegno è rivolto alle saline, senza nominare alcun luogo. A Sparesera gli archeologi segnalano attorno alla villa romana numerosi argini con anfore, che probabilmente delimitavano saline, e un robusto magazzino ligneo, smantellato verso la metà del V secolo, forse destinato al sale. Gli argini non sono datati, quindi resta incerto se intorno al 540 vi si producesse ancora sale. La villa fu spogliata solo tra la fine del VI e il VII secolo. Questo complesso schematico di circa 0,9 ha sorge sulla velma lungo il canale, a sud-ovest della villa. Un argine esterno racchiude una prima vasca sul lato del canale, due vasche di concentrazione e nove saline larghe circa 11 m. La disposizione riprende le parti che gli atti lagunari nominano dal 958 in poi. Dimensioni, posizione, quota degli argini, datazione e stato intorno al 540 sono ipotetici."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "D",
+          "height": "D",
+          "roof": "N",
+          "appearance": "D",
+          "date": "D"
+        },
+        "sourceIds": [
+          "cassiodorus-variae-12-24",
+          "sparesera-2024-season",
+          "sparesera-cottica-2026",
+          "hocquet-saline"
+        ],
+        "site": "lio-piccolo",
+        "surfaceColour": "rgba(232, 236, 226, 0.6)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                12.482317,
+                45.492774
+              ],
+              [
+                12.482198,
+                45.492706
+              ],
+              [
+                12.482162,
+                45.492736
+              ],
+              [
+                12.482103,
+                45.492702
+              ],
+              [
+                12.482138,
+                45.492671
+              ],
+              [
+                12.482019,
+                45.492603
+              ],
+              [
+                12.482279,
+                45.49238
+              ],
+              [
+                12.482577,
+                45.492551
+              ],
+              [
+                12.482317,
+                45.492774
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                12.482161,
+                45.492745
+              ],
+              [
+                12.482091,
+                45.492705
+              ],
+              [
+                12.482094,
+                45.492702
+              ],
+              [
+                12.482164,
+                45.492742
+              ],
+              [
+                12.482161,
+                45.492745
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                12.482133,
+                45.492761
+              ],
+              [
+                12.482073,
+                45.492727
+              ],
+              [
+                12.482093,
+                45.49271
+              ],
+              [
+                12.482152,
+                45.492745
+              ],
+              [
+                12.482133,
+                45.492761
+              ]
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "lio-piccolo-fish-pond",
+        "eras": [
+          "c540"
+        ],
+        "kind": "block",
+        "height": 0,
+        "label": {
+          "en": "Lio Piccolo · Conjectural fish pond",
+          "it": "Lio Piccolo · Peschiera ipotetica"
+        },
+        "note": {
+          "en": "Fishing mattered at the Sparesera villa, where the excavators found lead and terracotta net weights. Cassiodorus writes in 537–538 that the people of maritime Venetia live chiefly on fish. Della Mora reads the timber-caisson banks along the Lio Piccolo shore as banks of fish ponds or salt pans, grouped near building sites. No late antique fish pond has been identified or excavated in the lagoon. This schematic pond of about 0.1 ha lies beside the conjectural salt works. Its mouth opens on the channel and is closed by a reed fence that lets the tide through but holds the fish, as in the enclosures of later documents. Its existence around 540, its size, position and form are conjectural.",
+          "it": "La pesca contava nella villa di Sparesera, dove gli archeologi hanno trovato pesi da rete in piombo e in terracotta. Nel 537–538 Cassiodoro scrive che gli abitanti della Venezia marittima vivono soprattutto di pesce. Della Mora interpreta gli argini a cassone ligneo lungo la riva di Lio Piccolo come argini di peschiere o di saline, raggruppati presso gli edifici. In laguna non è stata identificata né scavata alcuna peschiera tardoantica. Questa peschiera schematica di circa 0,1 ha si trova accanto alle saline ipotetiche. La bocca si apre sul canale ed è chiusa da una grisiola di canne, che lascia passare la marea ma trattiene il pesce, come nelle valli dei documenti successivi. L’esistenza intorno al 540, le dimensioni, la posizione e la forma sono ipotetiche."
+        },
+        "grades": {
+          "position": "D",
+          "footprint": "D",
+          "height": "D",
+          "roof": "N",
+          "appearance": "D",
+          "date": "D"
+        },
+        "sourceIds": [
+          "sparesera-2024-season",
+          "cassiodorus-variae-12-24",
+          "della-mora-2022",
+          "zug-tucci-pesca"
+        ],
+        "site": "lio-piccolo",
+        "surfaceColour": "rgba(84, 120, 112, 0.35)"
+      }
+    }
+  ]
+}

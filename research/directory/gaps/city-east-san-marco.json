@@ -9,8 +9,8 @@
     ],
     "status": "source",
     "text": {
-      "en": "The woodcut shows the San Giorgio monastery before Palladio’s works, with steep roofs, a tall pointed bell tower and walled gardens, but foreground buildings obscure its ground edges. The earlier church and monastery remain a documented presence with unresolved footprints.",
-      "it": "La xilografia mostra il monastero di San Giorgio prima dei lavori di Palladio, con tetti ripidi, un alto campanile a punta e giardini cintati, ma gli edifici in primo piano ne nascondono i margini a terra. Chiesa e monastero precedenti restano una presenza documentata con impianti irrisolti."
+      "en": "The San Giorgio group in the Cleveland first-state woodcut, at the island in the lower right, places the pointed tower inland of the visible waterfront buildings. The CISA refectory chronology distinguishes the work of 1560–63 from an earlier campaign begun about two decades before it. This adds a mid-sixteenth-century building phase between the depicted complex and the completed Palladian works, with the older ground plan still unresolved.",
+      "it": "La xilografia di Cleveland colloca la torre a cuspide all’interno rispetto alle fabbriche visibili sulla riva. La scheda CISA del refettorio distingue il cantiere del 1560–63 da una fase iniziata circa vent’anni prima. Resta da localizzare la pianta del complesso più antico."
     },
     "settle": {
       "en": "A dated plan of the complex before the works of the 1560s.",
@@ -19,8 +19,25 @@
     "notes": [
       "research/notes/districts/san-marco.md",
       "research/notes/districts/ordinary-audit-findings.md",
-      "research/notes/city/period-city.md"
-    ]
+      "research/notes/city/period-city.md",
+      "research/notes/registers/gaps-east-towers-and-san-giorgio.md"
+    ],
+    "work": {
+      "checked": "2026-12-11",
+      "result": {
+        "en": "The San Giorgio group in the Cleveland first-state woodcut, at the island in the lower right, places the pointed tower inland of the visible waterfront buildings. The CISA refectory chronology distinguishes the work of 1560–63 from an earlier campaign begun about two decades before it. This adds a mid-sixteenth-century building phase between the depicted complex and the completed Palladian works, with the older ground plan still unresolved.",
+        "it": "La xilografia di Cleveland colloca la torre a cuspide all’interno rispetto alle fabbriche visibili sulla riva. La scheda CISA del refettorio distingue il cantiere del 1560–63 da una fase iniziata circa vent’anni prima. Resta da localizzare la pianta del complesso più antico."
+      },
+      "next": {
+        "en": "Inspect the map listed in ASVe fonds 3004 and any pre-1560 contracts with site diagrams for a footprint of the older church and ranges.",
+        "it": "Esaminare la mappa del fondo ASVe 3004 e i contratti anteriori al 1560 con disegni per ricostruire la pianta di chiesa e fabbriche precedenti."
+      },
+      "sources": [
+        "https://www.clevelandart.org/art/1949.565",
+        "https://mediateca.palladiomuseum.org/palladio/opera.php?id=36",
+        "https://asve.arianna4.cloud/patrimonio/62d034d1-986b-4a01-ab77-b823dc8c193b"
+      ]
+    }
   },
   {
     "id": "city-east-san-giorgio-church-dates",
@@ -33,8 +50,8 @@
     ],
     "status": "source",
     "text": {
-      "en": "The Palladian church’s works, dated 1565–1611, rest on the Palladio Museum and the Dizionario Biografico, which count as one source. Sansovino (1581) supports the works but neither of their bounds.",
-      "it": "I lavori della chiesa palladiana, datati 1565–1611, si basano sul Palladio Museum e sul Dizionario Biografico, che valgono come una sola fonte. Sansovino (1581) conferma i lavori ma nessuno dei due estremi."
+      "en": "Corner (1758), p. 484, dates the laying of foundations under Abbot Andrea Pampuro to 1564 and consecration to 4 January 1610. CISA dates Palladio’s project model to November 1565–March 1566, contracts with stonecutters and masons to the following January, and the façade campaign to 1607–11. These are separately identified milestones. They leave the foundation date and the completion of the final façade to be reconciled with the original records.",
+      "it": "Corner (1758), p. 484, data al 1564 le fondazioni sotto Andrea Pampuro e al 4 gennaio 1610 la consacrazione. Il CISA colloca il modello nel novembre 1565–marzo 1566, i contratti nel gennaio successivo e la facciata nel 1607–11. Restano da verificare sui documenti le fondazioni e la fine della facciata."
     },
     "settle": {
       "en": "A primary record or an independent source for the start and the completion.",
@@ -42,8 +59,24 @@
     },
     "notes": [
       "research/notes/city/event-sources-audit.md",
-      "research/notes/districts/san-marco.md"
-    ]
+      "research/notes/districts/san-marco.md",
+      "research/notes/registers/gaps-east-towers-and-san-giorgio.md"
+    ],
+    "work": {
+      "checked": "2026-12-11",
+      "result": {
+        "en": "Corner (1758), p. 484, dates the laying of foundations under Abbot Andrea Pampuro to 1564 and consecration to 4 January 1610. CISA dates Palladio’s project model to November 1565–March 1566, contracts with stonecutters and masons to the following January, and the façade campaign to 1607–11. These are separately identified milestones. They leave the foundation date and the completion of the final façade to be reconciled with the original records.",
+        "it": "Corner (1758), p. 484, data al 1564 le fondazioni sotto Andrea Pampuro e al 4 gennaio 1610 la consacrazione. Il CISA colloca il modello nel novembre 1565–marzo 1566, i contratti nel gennaio successivo e la facciata nel 1607–11. Restano da verificare sui documenti le fondazioni e la fine della facciata."
+      },
+      "next": {
+        "en": "Inspect the abbey’s foundation and masonry contracts, and the final façade payment or account, distinguishing consecration from completion.",
+        "it": "Consultare contratti di fondazione e muratura dell’abbazia e il saldo della facciata, distinguendo la consacrazione dal compimento."
+      },
+      "sources": [
+        "https://archive.org/details/notiziestoriched00corn/page/n557/mode/1up",
+        "https://mediateca.palladiomuseum.org/palladio/opera.php?id=34"
+      ]
+    }
   },
   {
     "id": "city-east-san-giorgio-campanile-chronology",
@@ -56,8 +89,8 @@
     ],
     "status": "source",
     "text": {
-      "en": "Levi (1890) records that San Giorgio’s earlier pointed tower fell in 1774 and the present one was finished on 24 December 1791, but no source dates the start of the rebuilding or gives the earlier tower’s height or footprint. The exact sequence of construction and removal still needs primary records.",
-      "it": "Levi (1890) riporta che il precedente campanile a punta di San Giorgio crollò nel 1774 e che quello attuale fu finito il 24 dicembre 1791, ma nessuna fonte data l’inizio della ricostruzione né indica altezza e impianto del campanile precedente. La sequenza esatta di costruzione e demolizione richiede ancora documenti di prima mano."
+      "en": "Levi’s no. 67 gives the collapse as 27 February 1774 and completion of the Buratti tower as 24 December 1791, adding that the executed design differed from the drawing. Bassi’s DBI entry confirms the collapse and completion years and specifies the divergence at the spire. Neither passage reproduces an original collapse report or the first rebuilding payment.",
+      "it": "Levi, voce 67, dà il 27 febbraio 1774 e il 24 dicembre 1791, con modifiche al progetto di Buratti. Bassi nel DBI conferma gli anni e precisa che la cuspide si discosta dal disegno. I passi non riproducono l’atto del crollo né il primo pagamento."
     },
     "settle": {
       "en": "Primary records of the collapse and of the rebuilding works.",
@@ -66,8 +99,24 @@
     "notes": [
       "research/notes/districts/san-marco.md",
       "research/notes/city/period-city.md",
-      "research/notes/city/event-sources-audit.md"
-    ]
+      "research/notes/city/event-sources-audit.md",
+      "research/notes/registers/gaps-east-towers-and-san-giorgio.md"
+    ],
+    "work": {
+      "checked": "2026-12-11",
+      "result": {
+        "en": "Levi’s no. 67 gives the collapse as 27 February 1774 and completion of the Buratti tower as 24 December 1791, adding that the executed design differed from the drawing. Bassi’s DBI entry confirms the collapse and completion years and specifies the divergence at the spire. Neither passage reproduces an original collapse report or the first rebuilding payment.",
+        "it": "Levi, voce 67, dà il 27 febbraio 1774 e il 24 dicembre 1791, con modifiche al progetto di Buratti. Bassi nel DBI conferma gli anni e precisa che la cuspide si discosta dal disegno. I passi non riproducono l’atto del crollo né il primo pagamento."
+      },
+      "next": {
+        "en": "Find the 1774 abbey report or a contemporary notice and the rebuilding contract, accounts or proceedings in ASVe fonds 3004.",
+        "it": "Reperire il rapporto abbaziale o una notizia coeva del 1774 e il contratto, i conti o le deliberazioni della ricostruzione nel fondo ASVe 3004."
+      },
+      "sources": [
+        "https://archive.org/details/icampanilidivene00levi",
+        "https://www.treccani.it/enciclopedia/benedetto-buratti_(Dizionario-Biografico)/"
+      ]
+    }
   },
   {
     "id": "city-east-san-giorgio-campanile-height",
@@ -82,16 +131,32 @@
     ],
     "status": "contested",
     "text": {
-      "en": "How tall was San Giorgio’s bell tower of 1791 before the twentieth century? The atlas carries back Mazzoleni’s 1970 model to 68.8 m, which does not reconcile with Levi’s 63 m, and Levi notes nineteenth-century alterations without describing them.",
-      "it": "Quanto era alto il campanile di San Giorgio del 1791 prima del Novecento? L’atlante riporta indietro il modello di Mazzoleni del 1970, alto 68,8 m, che non si concilia con i 63 m di Levi, e Levi ricorda modifiche ottocentesche senza descriverle."
+      "en": "Levi, no. 67, states approximately 63 m for the rebuilt tower and explicitly mentions nineteenth-century changes. He gives no benchmark or specified top point. Bassi’s account that the executed spire departed from Buratti’s design further limits the use of a design elevation to test the 68.8 m measured in 1970.",
+      "it": "Levi, voce 67, scrive circa 63 m e ricorda modifiche ottocentesche, senza quota di riferimento né punto sommitale. La cuspide eseguita differiva dal disegno di Buratti secondo Bassi. Il confronto con i 68,8 m del 1970 resta aperto."
     },
     "settle": {
       "en": "A dated measured drawing or photograph of the tower before 1913.",
       "it": "Un disegno quotato o una fotografia datata del campanile anteriore al 1913."
     },
     "notes": [
-      "research/notes/city/period-city.md"
-    ]
+      "research/notes/city/period-city.md",
+      "research/notes/registers/gaps-east-towers-and-san-giorgio.md"
+    ],
+    "work": {
+      "checked": "2026-12-11",
+      "result": {
+        "en": "Levi, no. 67, states approximately 63 m for the rebuilt tower and explicitly mentions nineteenth-century changes. He gives no benchmark or specified top point. Bassi’s account that the executed spire departed from Buratti’s design further limits the use of a design elevation to test the 68.8 m measured in 1970.",
+        "it": "Levi, voce 67, scrive circa 63 m e ricorda modifiche ottocentesche, senza quota di riferimento né punto sommitale. La cuspide eseguita differiva dal disegno di Buratti secondo Bassi. Il confronto con i 68,8 m del 1970 resta aperto."
+      },
+      "next": {
+        "en": "Find a pre-1913 measured elevation or a dated calibrated photograph with a scale and identifiable base and summit. Compare these with Mazzoleni sheets R0000084 and R0000083.",
+        "it": "Reperire un prospetto quotato o una fotografia datata e calibrabile anteriore al 1913, con base e sommità riconoscibili, e confrontare i fogli Mazzoleni R0000084 e R0000083."
+      },
+      "sources": [
+        "https://archive.org/details/icampanilidivene00levi",
+        "https://www.treccani.it/enciclopedia/benedetto-buratti_(Dizionario-Biografico)/"
+      ]
+    }
   },
   {
     "id": "city-east-san-giorgio-harbour-wall",
@@ -104,8 +169,8 @@
     ],
     "status": "source",
     "text": {
-      "en": "Ughi draws the San Giorgio quay directly on open water, and the 1841 correction sheet is the first source to show a detached curved breakwater. The drawings bracket its first appearance, but the date of the works remains open.",
-      "it": "Ughi disegna la riva di San Giorgio direttamente sull’acqua aperta, e il foglio di rettifica del 1841 è la prima fonte a mostrare una diga curva distaccata. I disegni ne racchiudono la prima comparsa, ma la data dei lavori resta aperta."
+      "en": "On the BPL revision through 1846 the narrow detached curved feature fronts the harbour labelled Porto Franco. The word denotes the operation of the site and gives no construction year. Filipponi (2013), p. 38, identifies the customs use in the Combatti legend. The two records point toward port administration records for the work.",
+      "it": "La revisione BPL fino al 1846 raffigura il molo curvo staccato davanti al Porto Franco. La legenda Combatti citata da Filipponi (2013, p. 38) indica l’uso doganale. Questi riferimenti orientano verso i documenti portuali e non datano il cantiere."
     },
     "settle": {
       "en": "A dated works record of the breakwater.",
@@ -113,8 +178,24 @@
     },
     "notes": [
       "research/notes/districts/san-marco.md",
-      "research/notes/districts/ordinary-audit-findings.md"
-    ]
+      "research/notes/districts/ordinary-audit-findings.md",
+      "research/notes/registers/gaps-east-towers-and-san-giorgio.md"
+    ],
+    "work": {
+      "checked": "2026-12-11",
+      "result": {
+        "en": "On the BPL revision through 1846 the narrow detached curved feature fronts the harbour labelled Porto Franco. The word denotes the operation of the site and gives no construction year. Filipponi (2013), p. 38, identifies the customs use in the Combatti legend. The two records point toward port administration records for the work.",
+        "it": "La revisione BPL fino al 1846 raffigura il molo curvo staccato davanti al Porto Franco. La legenda Combatti citata da Filipponi (2013, p. 38) indica l’uso doganale. Questi riferimenti orientano verso i documenti portuali e non datano il cantiere."
+      },
+      "next": {
+        "en": "Identify the Porto Franco or Genio civile contract, payment or dated design for the detached breakwater.",
+        "it": "Individuare il contratto, pagamento o progetto datato del Porto Franco o del Genio civile per il frangiflutti staccato."
+      },
+      "sources": [
+        "https://ark.digitalcommonwealth.org/ark:/50959/ht2509636",
+        "https://edizionicafoscari.unive.it/media/pdf/article/mdccc-1800/2013/2/art-10.14277-2280-8841-MDCCC-2-13-3.pdf"
+      ]
+    }
   },
   {
     "id": "city-east-san-giorgio-east-recess",
@@ -127,16 +208,32 @@
     ],
     "status": "contested",
     "text": {
-      "en": "Only the c. 1886 guide draws a rectangular recess in San Giorgio’s east bank, and the 1913 guide appears to omit it. Its construction date and continuity are unresolved.",
-      "it": "Solo la guida del 1886 circa disegna un incavo rettangolare nella riva orientale di San Giorgio, e quella del 1913 sembra ometterlo. Data di costruzione e continuità restano irrisolte."
+      "en": "The Wagner & Debes plan shows an angular indentation on the east edge of San Giorgio where the later Baedeker plan uses a simpler shore. The comparison is scale-dependent, and a missing mark on Baedeker does not date the filling of a recess.",
+      "it": "La pianta Wagner & Debes mostra un rientro angolare sul bordo orientale di San Giorgio; la Baedeker semplifica la riva. La diversa resa grafica non data un eventuale interramento."
     },
     "settle": {
       "en": "A dated large-scale plan or photograph of the island’s east bank.",
       "it": "Una pianta datata a grande scala o una fotografia della riva orientale dell’isola."
     },
     "notes": [
-      "research/notes/districts/san-marco.md"
-    ]
+      "research/notes/districts/san-marco.md",
+      "research/notes/registers/gaps-east-towers-and-san-giorgio.md"
+    ],
+    "work": {
+      "checked": "2026-12-11",
+      "result": {
+        "en": "The Wagner & Debes plan shows an angular indentation on the east edge of San Giorgio where the later Baedeker plan uses a simpler shore. The comparison is scale-dependent, and a missing mark on Baedeker does not date the filling of a recess.",
+        "it": "La pianta Wagner & Debes mostra un rientro angolare sul bordo orientale di San Giorgio; la Baedeker semplifica la riva. La diversa resa grafica non data un eventuale interramento."
+      },
+      "next": {
+        "en": "Find a harbour or quay survey or an east-facing photograph with the indentation and adjoining wall corners legible, from both sides of the nominal 1913 date.",
+        "it": "Reperire un rilievo portuale o una foto della riva est, prima e dopo il 1913, con rientro e angoli della banchina leggibili."
+      },
+      "sources": [
+        "https://www.loc.gov/item/2001620482/",
+        "https://commons.wikimedia.org/wiki/File:Venice_center_1913_map.jpg"
+      ]
+    }
   },
   {
     "id": "city-east-san-giorgio-west-breakwater-1913",
@@ -148,14 +245,30 @@
     ],
     "status": "source",
     "text": {
-      "en": "The San Marco 1913 review records that the alignment of San Giorgio’s western breakwater in 1913 still needs separate evidence.",
-      "it": "La revisione di San Marco del 1913 registra che il tracciato occidentale della diga di San Giorgio nel 1913 richiede ancora riscontri distinti."
+      "en": "The curved off-island line on Baedeker’s inset confirms that the guide depicts the western harbour protection. Its narrow graphic stroke and the small separation from nearby shore leave the coordinates of both ends unresolved at cadastral scale.",
+      "it": "La linea isolata e curva nella Baedeker indica la protezione del porto occidentale. Lo spessore convenzionale e la vicinanza alla riva non consentono di fissarne le estremità a scala catastale."
     },
     "settle": {
       "en": "A dated survey or photograph that fixes the line of the breakwater in 1913.",
       "it": "Un rilievo o una fotografia datata che fissi il tracciato della diga nel 1913."
     },
-    "notes": []
+    "notes": [
+      "research/notes/registers/gaps-east-towers-and-san-giorgio.md"
+    ],
+    "work": {
+      "checked": "2026-12-11",
+      "result": {
+        "en": "The curved off-island line on Baedeker’s inset confirms that the guide depicts the western harbour protection. Its narrow graphic stroke and the small separation from nearby shore leave the coordinates of both ends unresolved at cadastral scale.",
+        "it": "La linea isolata e curva nella Baedeker indica la protezione del porto occidentale. Lo spessore convenzionale e la vicinanza alla riva non consentono di fissarne le estremità a scala catastale."
+      },
+      "next": {
+        "en": "Locate a dated hydrographic survey or sufficiently vertical near-1913 image showing both breakwater tips with surviving island controls.",
+        "it": "Reperire carta idrografica datata o immagine pressoché verticale vicina al 1913 con entrambe le estremità del frangiflutti e punti fissi sull’isola."
+      },
+      "sources": [
+        "https://commons.wikimedia.org/wiki/File:Venice_center_1913_map.jpg"
+      ]
+    }
   },
   {
     "id": "city-east-san-giorgio-monastery",
@@ -172,16 +285,34 @@
     ],
     "status": "source",
     "text": {
-      "en": "The San Giorgio church and monastery still need checks: Ughi abstracts the monastery as two hatched squares and gives no usable roof dimensions, the exact alignment of the two courts is open in c. 1863, the c. 1886 and 1913 ranges have not been checked against photographs or cadastral corrections, and the modern wings are not separated.",
-      "it": "Chiesa e monastero di San Giorgio richiedono ancora verifiche: Ughi astrae il monastero in due quadrati tratteggiati e non dà misure utili dei tetti, l’allineamento esatto delle due corti è aperto nel 1863 circa, i corpi del 1886 circa e del 1913 non sono stati confrontati con fotografie o rettifiche catastali, e le ali moderne non sono distinte."
+      "en": "Filipponi, p. 38, reads the customs use from the 1855 revision’s legend. The BPL plan distinguishes courts from ranges, and CISA isolates the refectory campaign. The 1911 Tardivo photoplan shows the inner courts and roofed ranges as a separate dated comparison. The general sources leave Ughi’s roof dimensions, the court alignment c. 1863, the c. 1886 and 1913 ranges and the individual modern wings open.",
+      "it": "Filipponi, p. 38, riconosce l’uso doganale nella legenda della revisione al 1855. La carta BPL distingue corti e fabbriche e il CISA individua il cantiere del refettorio. Tardivo 1911 offre un confronto indipendente per corti e tetti. Restano le misure dei tetti su Ughi, l’allineamento delle corti nel 1863 circa, le fabbriche nel 1886 circa e nel 1913 e le singole ali moderne."
     },
     "settle": {
       "en": "Dated photographs, cadastral corrections and drawings of the church and monastery.",
       "it": "Fotografie datate, rettifiche catastali e disegni della chiesa e del monastero."
     },
     "notes": [
-      "research/notes/districts/san-marco.md"
-    ]
+      "research/notes/districts/san-marco.md",
+      "research/notes/registers/gaps-east-towers-and-san-giorgio.md"
+    ],
+    "work": {
+      "checked": "2026-12-11",
+      "result": {
+        "en": "Filipponi, p. 38, reads the customs use from the 1855 revision’s legend. The BPL plan distinguishes courts from ranges, and CISA isolates the refectory campaign. The 1911 Tardivo photoplan shows the inner courts and roofed ranges as a separate dated comparison. The general sources leave Ughi’s roof dimensions, the court alignment c. 1863, the c. 1886 and 1913 ranges and the individual modern wings open.",
+        "it": "Filipponi, p. 38, riconosce l’uso doganale nella legenda della revisione al 1855. La carta BPL distingue corti e fabbriche e il CISA individua il cantiere del refettorio. Tardivo 1911 offre un confronto indipendente per corti e tetti. Restano le misure dei tetti su Ughi, l’allineamento delle corti nel 1863 circa, le fabbriche nel 1886 circa e nel 1913 e le singole ali moderne."
+      },
+      "next": {
+        "en": "Use dated photographs, cadastral corrections with their reuse limits and measured drawings to fit the two courts c. 1863, check the c. 1886 and 1913 ranges and roof forms, and separate the modern wings.",
+        "it": "Usare fotografie datate, rettifiche catastali nel rispetto dei limiti d’uso e rilievi quotati per l’allineamento delle due corti nel 1863 circa, la verifica di fabbriche e coperture nel 1886 circa e nel 1913 e la separazione delle ali moderne."
+      },
+      "sources": [
+        "https://ark.digitalcommonwealth.org/ark:/50959/ht2509636",
+        "https://edizionicafoscari.unive.it/media/pdf/article/mdccc-1800/2013/2/art-10.14277-2280-8841-MDCCC-2-13-3.pdf",
+        "https://mediateca.palladiomuseum.org/palladio/opera.php?id=36",
+        "https://www.conoscerevenezia.it/wp-content/uploads/2026/01/Fotopiano-1911.jpg"
+      ]
+    }
   },
   {
     "id": "city-east-campanile-before-1902",
@@ -197,8 +328,8 @@
     ],
     "status": "source",
     "text": {
-      "en": "The tower that collapsed in 1902 reuses the mesh of its 1912 successor, so its height, reliefs and cap dimensions are unverified, and the 1500 cap profile and belfry details are simplified.",
-      "it": "Il campanile crollato nel 1902 riutilizza il modello del suo successore del 1912, per cui altezza, rilievi e misure del coronamento non sono verificati, e il profilo della copertura del 1500 e i dettagli della cella sono semplificati."
+      "en": "Donghi’s report of 30 June 1913, pp. 322–324, fig. 3 and fig. 4, gives the elevation, sections and details of the tower that fell in 1902. Fig. 15 is the section of its 1912 replacement. The old dado’s north and south lions were erased in the Napoleonic period and reinstated on the new tower. The early depiction requires the appropriate relief phase by edition. The measured drawings close the nineteenth-century profile question. The temporary cap and medieval belfry shown in 1500 still need evidence for their dimensions and form.",
+      "it": "Il rapporto Donghi del 30 giugno 1913, pp. 322–324, figg. 3–4, dà prospetto, sezioni e dettagli della torre crollata nel 1902. La fig. 15 riguarda la ricostruzione del 1912. I leoni dei lati nord e sud furono abrasi in età napoleonica e ripristinati nella torre nuova. Le quote ottocentesche sono documentate. Restano forma e misure della copertura provvisoria e della cella medievale del 1500."
     },
     "settle": {
       "en": "A measured drawing of the tower before its collapse.",
@@ -206,8 +337,23 @@
     },
     "notes": [
       "research/notes/city/landmark-source-comparisons.md",
-      "research/notes/city/city-landmarks.md"
-    ]
+      "research/notes/city/city-landmarks.md",
+      "research/notes/registers/gaps-east-towers-and-san-giorgio.md"
+    ],
+    "work": {
+      "checked": "2026-12-11",
+      "result": {
+        "en": "Donghi’s report of 30 June 1913, pp. 322–324, fig. 3 and fig. 4, gives the elevation, sections and details of the tower that fell in 1902. Fig. 15 is the section of its 1912 replacement. The old dado’s north and south lions were erased in the Napoleonic period and reinstated on the new tower. The early depiction requires the appropriate relief phase by edition. The measured drawings close the nineteenth-century profile question. The temporary cap and medieval belfry shown in 1500 still need evidence for their dimensions and form.",
+        "it": "Il rapporto Donghi del 30 giugno 1913, pp. 322–324, figg. 3–4, dà prospetto, sezioni e dettagli della torre crollata nel 1902. La fig. 15 riguarda la ricostruzione del 1912. I leoni dei lati nord e sud furono abrasi in età napoleonica e ripristinati nella torre nuova. Le quote ottocentesche sono documentate. Restano forma e misure della copertura provvisoria e della cella medievale del 1500."
+      },
+      "next": {
+        "en": "Find a dated view, building account or measured reconstruction that distinguishes the 1500 temporary cap after the lightning strike of 1489 from the medieval belfry beneath it and the new spire completed in 1513.",
+        "it": "Reperire veduta, conto di fabbrica o ricostruzione quotata che distingua il tetto provvisorio del 1500 dopo il fulmine del 1489, la cella medievale sottostante e la nuova cuspide ultimata nel 1513."
+      },
+      "sources": [
+        "https://elparondecasa.net/wp-content/uploads/2021/06/daniele-donghi-campanile-di-san-marco-el-paron-de-casa-venezia1600-download-pdf.pdf"
+      ]
+    }
   },
   {
     "id": "city-east-procuratie-nuove",
@@ -220,8 +366,8 @@
     ],
     "status": "source",
     "text": {
-      "en": "Two independent accounts date the start of the Procuratie Nuove to 1582–83, but Longhena’s completion around 1660 rests on the encyclopaedia alone. Morolli’s 1994 study of the building has not been found online.",
-      "it": "Due resoconti indipendenti datano l’avvio delle Procuratie Nuove al 1582–83, ma il completamento di Longhena intorno al 1660 si basa solo sull’enciclopedia. Lo studio di Morolli del 1994 sull’edificio non è stato trovato in rete."
+      "en": "Hopkins’s DBI biography places Longhena’s completion in his tenure as proto, beginning 16 December 1640, in the paragraph on the Procuratie and the Libreria. The text gives no year for the last bays and its reference to 1660 concerns a petition about a guild office. It supports the attribution and a lower bound for Longhena’s official tenure.",
+      "it": "La voce di Hopkins nel DBI colloca il completamento da parte di Longhena nella sua attività di proto, iniziata il 16 dicembre 1640. Il 1660 citato nella voce riguarda una supplica per un incarico di corporazione e non data le ultime campate."
     },
     "settle": {
       "en": "Morolli (1994) or another independent source that dates the last bays.",
@@ -229,8 +375,24 @@
     },
     "notes": [
       "research/notes/city/event-sources-audit.md",
-      "research/notes/city/period-city-events.md"
-    ]
+      "research/notes/city/period-city-events.md",
+      "research/notes/registers/gaps-east-piazza-chronology.md"
+    ],
+    "work": {
+      "checked": "2026-12-11",
+      "result": {
+        "en": "Hopkins’s DBI biography places Longhena’s completion in his tenure as proto, beginning 16 December 1640, in the paragraph on the Procuratie and the Libreria. The text gives no year for the last bays and its reference to 1660 concerns a petition about a guild office. It supports the attribution and a lower bound for Longhena’s official tenure.",
+        "it": "La voce di Hopkins nel DBI colloca il completamento da parte di Longhena nella sua attività di proto, iniziata il 16 dicembre 1640. Il 1660 citato nella voce riguarda una supplica per un incarico di corporazione e non data le ultime campate."
+      },
+      "next": {
+        "en": "Read Morolli’s 1994 study or the Procuratori de supra works payments for the final bays and distinguish their construction from later fit-out.",
+        "it": "Leggere lo studio di Morolli del 1994 o i pagamenti dei Procuratori de supra per le ultime campate, distinguendo costruzione e finiture."
+      },
+      "sources": [
+        "https://www.treccani.it/enciclopedia/baldassare-longhena_(Dizionario-Biografico)/",
+        "https://asve.arianna4.cloud/patrimonio/82ff5d0d-57b7-4aaf-8e7e-81818cea4bea"
+      ]
+    }
   },
   {
     "id": "city-east-procuratie-vecchie",
@@ -243,16 +405,32 @@
     ],
     "status": "source",
     "text": {
-      "en": "Generali independently dates the completion of the rebuilt Procuratie Vecchie to 1538, but the start of works in 1514, after the fire, rests on one source.",
-      "it": "Generali data in modo indipendente al 1538 il completamento delle Procuratie Vecchie ricostruite, ma l’inizio dei lavori nel 1514, dopo l’incendio, si basa su una sola fonte."
+      "en": "MUVE’s Clock Tower history explicitly dates demolition of the damaged old range to February 1513 after the 1512 fire. Beltramini’s DBI entry dates the rebuilding from 1513 to 1538. The museum corroborates clearing the site in 1513. It leaves open the difference between demolition and the first contracts or masonry of the new range, the event previously assigned to 1514.",
+      "it": "La storia della Torre del MUVE data al febbraio 1513 la demolizione dopo l’incendio del 1512. Beltramini data la ricostruzione al 1513–1538. La demolizione è attestata, mentre resta da distinguere dal primo contratto o dalle prime murature tradizionalmente datate al 1514."
     },
     "settle": {
       "en": "A primary record or a second independent source for the start of works.",
       "it": "Un documento primario o una seconda fonte indipendente per l’inizio dei lavori."
     },
     "notes": [
-      "research/notes/city/event-sources-audit.md"
-    ]
+      "research/notes/city/event-sources-audit.md",
+      "research/notes/registers/gaps-east-piazza-chronology.md"
+    ],
+    "work": {
+      "checked": "2026-12-11",
+      "result": {
+        "en": "MUVE’s Clock Tower history explicitly dates demolition of the damaged old range to February 1513 after the 1512 fire. Beltramini’s DBI entry dates the rebuilding from 1513 to 1538. The museum corroborates clearing the site in 1513. It leaves open the difference between demolition and the first contracts or masonry of the new range, the event previously assigned to 1514.",
+        "it": "La storia della Torre del MUVE data al febbraio 1513 la demolizione dopo l’incendio del 1512. Beltramini data la ricostruzione al 1513–1538. La demolizione è attestata, mentre resta da distinguere dal primo contratto o dalle prime murature tradizionalmente datate al 1514."
+      },
+      "next": {
+        "en": "Check the procurators’ contracts or Sanudo’s diary for a dated order or payment for the new fabric in 1513–14.",
+        "it": "Cercare nei contratti dei procuratori o nei Diarii di Sanudo un ordine o un pagamento datato per la nuova fabbrica nel 1513–14."
+      },
+      "sources": [
+        "https://torreorologio.visitmuve.it/en/il-museo/building-and-history/",
+        "https://www.treccani.it/enciclopedia/jacopo-tatti_(Dizionario-Biografico)/"
+      ]
+    }
   },
   {
     "id": "city-east-zecca",
@@ -265,8 +443,8 @@
     ],
     "status": "source",
     "text": {
-      "en": "The rebuilding of the Zecca is dated 1536–1545 from two language editions of one encyclopaedia article, which count as one source, and the sources differ on whether the works began in 1536 or 1537.",
-      "it": "La ricostruzione della Zecca è datata 1536–1545 da due edizioni linguistiche della stessa voce enciclopedica, che valgono come una sola fonte, e le fonti divergono sull’inizio dei lavori nel 1536 o nel 1537."
+      "en": "Beltramini’s account distinguishes the Council of Ten decision (December 1535), Sansovino’s plan (March 1536), works at the Molo in 1539, closure of works in 1548, and addition of the third storey after 1558. The article’s bibliography points to Lazzari’s 1850 edition of Sansovino’s memorandum and the Council of Ten decisions. The 1545 vault collapse discussed by the Marciana is a separate event at the Libreria.",
+      "it": "Beltramini distingue la deliberazione del dicembre 1535, il progetto del marzo 1536, il cantiere al Molo nel 1539, la chiusura del 1548 e il terzo ordine dopo il 1558. La bibliografia indica l’edizione Lazzari del 1850. Il crollo del 1545 nella storia della Marciana riguarda la Libreria."
     },
     "settle": {
       "en": "A primary record or an independent source for both ends of the works.",
@@ -274,8 +452,24 @@
     },
     "notes": [
       "research/notes/city/event-sources-audit.md",
-      "research/notes/city/period-city-events.md"
-    ]
+      "research/notes/city/period-city-events.md",
+      "research/notes/registers/gaps-east-piazza-chronology.md"
+    ],
+    "work": {
+      "checked": "2026-12-11",
+      "result": {
+        "en": "Beltramini’s account distinguishes the Council of Ten decision (December 1535), Sansovino’s plan (March 1536), works at the Molo in 1539, closure of works in 1548, and addition of the third storey after 1558. The article’s bibliography points to Lazzari’s 1850 edition of Sansovino’s memorandum and the Council of Ten decisions. The 1545 vault collapse discussed by the Marciana is a separate event at the Libreria.",
+        "it": "Beltramini distingue la deliberazione del dicembre 1535, il progetto del marzo 1536, il cantiere al Molo nel 1539, la chiusura del 1548 e il terzo ordine dopo il 1558. La bibliografia indica l’edizione Lazzari del 1850. Il crollo del 1545 nella storia della Marciana riguarda la Libreria."
+      },
+      "next": {
+        "en": "Read the 1850 edition or its originals for the start of building and confirm the 1548 closure against final payments or a dated handover.",
+        "it": "Leggere l’edizione del 1850 o gli originali per l’inizio della fabbrica e verificare la chiusura del 1548 con pagamenti finali o consegna datata."
+      },
+      "sources": [
+        "https://www.treccani.it/enciclopedia/jacopo-tatti_(Dizionario-Biografico)/",
+        "https://bibliotecanazionalemarciana.cultura.gov.it/museo-e-sale-monumentali/informazioni-per-la-visita/il-palazzo-della-libreria-sansoviniana/"
+      ]
+    }
   },
   {
     "id": "city-east-libreria",
@@ -288,38 +482,32 @@
     ],
     "status": "source",
     "text": {
-      "en": "Both ends of the Libreria’s construction, 1537 and 1588, rest on the Biblioteca Marciana’s own history. Sansovino (1581) shows the library in use but gives neither year.",
-      "it": "Entrambi gli estremi della costruzione della Libreria, 1537 e 1588, si basano sulla storia scritta dalla stessa Biblioteca Marciana. Sansovino (1581) mostra la biblioteca in uso ma non indica nessuno dei due anni."
+      "en": "The Marciana’s paragraph on the arcades assigns the first sixteen to 1537–1553 and says Scamozzi continued the work in 1588, demolishing the Beccherie and erecting the five Molo bays. Beltramini independently dates the decision to March 1537 and the building at the north-east corner in 1539. The Marciana’s wording dates the restart and does not specify a separate delivery date for all the bays. Its 1591–1595 interval refers to converting the vestibule to a statuary.",
+      "it": "La Marciana attribuisce le prime sedici arcate al 1537–1553 e data al 1588 la ripresa con Scamozzi, la demolizione delle Beccherie e le cinque campate verso il Molo. Beltramini conferma la delibera del marzo 1537 e il cantiere all’angolo nord-est nel 1539. Il 1591–1595 riguarda lo Statuario."
     },
     "settle": {
       "en": "A primary record or an independent source for each end of the works.",
       "it": "Un documento primario o una fonte indipendente per ciascun estremo dei lavori."
     },
     "notes": [
-      "research/notes/city/event-sources-audit.md"
-    ]
-  },
-  {
-    "id": "city-east-san-geminiano-demolition",
-    "areaEditions": [
-      "san-marco/c1729",
-      "san-marco/1846"
+      "research/notes/city/event-sources-audit.md",
+      "research/notes/registers/gaps-east-piazza-chronology.md"
     ],
-    "places": [
-      "piazza-san-marco"
-    ],
-    "status": "source",
-    "text": {
-      "en": "San Geminiano’s demolition is dated 1807 from two Wikipedia articles that count as one source; the Correr page gives no date, and Moschini (1815) has the church gone without giving the year.",
-      "it": "La demolizione di San Geminiano è datata 1807 da due voci di Wikipedia che valgono come una sola fonte; la pagina del Correr non dà una data, e Moschini (1815) riporta la chiesa già scomparsa senza indicarne l’anno."
-    },
-    "settle": {
-      "en": "A primary record or a second independent source for the demolition.",
-      "it": "Un documento primario o una seconda fonte indipendente per la demolizione."
-    },
-    "notes": [
-      "research/notes/city/event-sources-audit.md"
-    ]
+    "work": {
+      "checked": "2026-12-11",
+      "result": {
+        "en": "The Marciana’s paragraph on the arcades assigns the first sixteen to 1537–1553 and says Scamozzi continued the work in 1588, demolishing the Beccherie and erecting the five Molo bays. Beltramini independently dates the decision to March 1537 and the building at the north-east corner in 1539. The Marciana’s wording dates the restart and does not specify a separate delivery date for all the bays. Its 1591–1595 interval refers to converting the vestibule to a statuary.",
+        "it": "La Marciana attribuisce le prime sedici arcate al 1537–1553 e data al 1588 la ripresa con Scamozzi, la demolizione delle Beccherie e le cinque campate verso il Molo. Beltramini conferma la delibera del marzo 1537 e il cantiere all’angolo nord-est nel 1539. Il 1591–1595 riguarda lo Statuario."
+      },
+      "next": {
+        "en": "Find dated completion or payment records for Scamozzi’s last five library bays, distinct from the 1588 clearance and the vestibule fitting-out.",
+        "it": "Reperire la data di ultimazione o i pagamenti delle cinque ultime campate di Scamozzi, distinti dallo sgombero del 1588 e dall’allestimento del vestibolo."
+      },
+      "sources": [
+        "https://bibliotecanazionalemarciana.cultura.gov.it/museo-e-sale-monumentali/informazioni-per-la-visita/il-palazzo-della-libreria-sansoviniana/",
+        "https://www.treccani.it/enciclopedia/jacopo-tatti_(Dizionario-Biografico)/"
+      ]
+    }
   },
   {
     "id": "city-east-ala-napoleonica-date",
@@ -332,8 +520,8 @@
     ],
     "status": "source",
     "text": {
-      "en": "The Correr dates the start of the Ala Napoleonica to 1806–1814 and its completion only to the Austrian period, and its sources are not shown to be independent. The wing’s state in 1846 and c. 1863 is a default that needs checking.",
-      "it": "Il Correr data l’avvio dell’Ala Napoleonica al 1806–1814 e il completamento solo al periodo austriaco, e le sue fonti non risultano indipendenti. Lo stato dell’ala nel 1846 e nel 1863 circa è un valore predefinito da verificare."
+      "en": "Vandelli’s DBI entry dates Soli’s assumption of the stalled works to 1810 and his return to Modena by September 1814. The later account in Venezia e le sue lagune (1847), which the event audit uses for the latest bound, describes the standing wing. Soli’s departure is a biographical milestone and the 1847 publication is a terminus for presence.",
+      "it": "Vandelli data al 1810 il subentro di Soli nei lavori fermi e al settembre 1814 il suo ritorno a Modena. Venezia e le sue lagune del 1847 descrive l’ala esistente. Nessuno dei due passaggi indica la consegna dell’opera."
     },
     "settle": {
       "en": "A dated record of the wing’s completion.",
@@ -341,8 +529,23 @@
     },
     "notes": [
       "research/notes/city/period-city-events.md",
-      "research/notes/city/event-sources-audit.md"
-    ]
+      "research/notes/city/event-sources-audit.md",
+      "research/notes/registers/gaps-east-piazza-chronology.md"
+    ],
+    "work": {
+      "checked": "2026-12-11",
+      "result": {
+        "en": "Vandelli’s DBI entry dates Soli’s assumption of the stalled works to 1810 and his return to Modena by September 1814. The later account in Venezia e le sue lagune (1847), which the event audit uses for the latest bound, describes the standing wing. Soli’s departure is a biographical milestone and the 1847 publication is a terminus for presence.",
+        "it": "Vandelli data al 1810 il subentro di Soli nei lavori fermi e al settembre 1814 il suo ritorno a Modena. Venezia e le sue lagune del 1847 descrive l’ala esistente. Nessuno dei due passaggi indica la consegna dell’opera."
+      },
+      "next": {
+        "en": "Check the Austrian royal-palace works accounts or Soli’s successors’ reports for a dated completion or staged opening.",
+        "it": "Verificare i conti dei lavori del Palazzo Reale sotto l’Austria o le relazioni dei successori di Soli per una conclusione o apertura datata."
+      },
+      "sources": [
+        "https://www.treccani.it/enciclopedia/giuseppe-maria-soli_(Dizionario-Biografico)/"
+      ]
+    }
   },
   {
     "id": "city-east-ala-napoleonica-1913",
@@ -354,16 +557,31 @@
     ],
     "status": "source",
     "text": {
-      "en": "Léon’s October 1912 autochrome supports the Piazza front of the Ala Napoleonica and its pale grey colour family, but its stone type, exact shade, heights and arcade depth remain unresolved.",
-      "it": "L’autocromia di Léon dell’ottobre 1912 sostiene il fronte sulla Piazza dell’Ala Napoleonica e la sua gamma di grigi chiari, ma tipo di pietra, tonalità esatta, altezze e profondità del porticato restano irrisolti."
+      "en": "Auguste Léon’s A 4 007, October 1912, shows the Piazza front with a consistent run of fifteen lower and upper openings, balustrade and attic sculpture. Its elevated view can check the arrangement, but provides no calibrated depth through the arcades. The visible pale surface gives a colour family without identifying the stone.",
+      "it": "L’autocromia A 4 007 di Auguste Léon, ottobre 1912, mostra quindici arcate e quindici aperture superiori, balaustra e sculture. La veduta alta conferma la composizione ma non misura la profondità delle arcate né identifica la pietra."
     },
     "settle": {
       "en": "A measured survey or dated close views of the front.",
       "it": "Un rilievo misurato o vedute ravvicinate datate del fronte."
     },
     "notes": [
-      "research/notes/city/period-appearance.md"
-    ]
+      "research/notes/city/period-appearance.md",
+      "research/notes/registers/gaps-east-theatres-and-commercial-sites.md"
+    ],
+    "work": {
+      "checked": "2026-12-11",
+      "result": {
+        "en": "Auguste Léon’s A 4 007, October 1912, shows the Piazza front with a consistent run of fifteen lower and upper openings, balustrade and attic sculpture. Its elevated view can check the arrangement, but provides no calibrated depth through the arcades. The visible pale surface gives a colour family without identifying the stone.",
+        "it": "L’autocromia A 4 007 di Auguste Léon, ottobre 1912, mostra quindici arcate e quindici aperture superiori, balaustra e sculture. La veduta alta conferma la composizione ma non misura la profondità delle arcate né identifica la pietra."
+      },
+      "next": {
+        "en": "Find a dated elevation and cross-section of the Piazza front, or a dated close view and restoration specification identifying the facing stone.",
+        "it": "Reperire prospetto e sezione quotati e datati del fronte sulla piazza, o foto ravvicinata e capitolato che identifichino la pietra di rivestimento."
+      },
+      "sources": [
+        "https://collections.albert-kahn.hauts-de-seine.fr/document/panorama-de-la-ville-et-vue-sur-la-cour-du-palais-ducal/617a7a43cf8b8968b337e655"
+      ]
+    }
   },
   {
     "id": "city-east-granai-di-terranova",
@@ -376,16 +594,31 @@
     ],
     "status": "source",
     "text": {
-      "en": "The demolition of the Granai di Terranova in 1808 is dated from Conoscere Venezia and Venezia Museo, neither of which cites a source.",
-      "it": "La demolizione dei Granai di Terranova nel 1808 è datata da Conoscere Venezia e da Venezia Museo, che non citano alcuna fonte."
+      "en": "Filipponi’s 2013 article, p. 30 n. 12, identifies the general decree of 7 December 1807 in ASVe, Bollettino delle leggi, b. 28, part III, pp. 1188–1203. This is a precise search lead for Napoleonic works. The article’s treatment of that decree on pp. 29–30 does not document the demolition of the individual Terranova grain sheds in 1808.",
+      "it": "Filipponi 2013, p. 30 nota 12, localizza il decreto generale del 7 dicembre 1807 nell’ASVe, Bollettino delle leggi, b. 28, parte III, pp. 1188–1203. La trattazione a pp. 29–30 non documenta l’abbattimento dei singoli granai di Terranova nel 1808."
     },
     "settle": {
       "en": "A primary record of the demolition.",
       "it": "Un documento primario della demolizione."
     },
     "notes": [
-      "research/notes/city/event-sources-audit.md"
-    ]
+      "research/notes/city/event-sources-audit.md",
+      "research/notes/registers/gaps-east-piazza-chronology.md"
+    ],
+    "work": {
+      "checked": "2026-12-11",
+      "result": {
+        "en": "Filipponi’s 2013 article, p. 30 n. 12, identifies the general decree of 7 December 1807 in ASVe, Bollettino delle leggi, b. 28, part III, pp. 1188–1203. This is a precise search lead for Napoleonic works. The article’s treatment of that decree on pp. 29–30 does not document the demolition of the individual Terranova grain sheds in 1808.",
+        "it": "Filipponi 2013, p. 30 nota 12, localizza il decreto generale del 7 dicembre 1807 nell’ASVe, Bollettino delle leggi, b. 28, parte III, pp. 1188–1203. La trattazione a pp. 29–30 non documenta l’abbattimento dei singoli granai di Terranova nel 1808."
+      },
+      "next": {
+        "en": "Find a Terranova-specific demolition order, tender or completion payment in the royal-palace or public-works records.",
+        "it": "Reperire ordine, appalto o pagamento finale per l’abbattimento dei granai di Terranova nelle carte del Palazzo Reale o dei lavori pubblici."
+      },
+      "sources": [
+        "https://edizionicafoscari.unive.it/media/pdf/article/mdccc-1800/2013/2/art-10.14277-2280-8841-MDCCC-2-13-3.pdf"
+      ]
+    }
   },
   {
     "id": "city-east-giardini-reali",
@@ -398,38 +631,31 @@
     ],
     "status": "source",
     "text": {
-      "en": "The laying out of the Giardini Reali in 1815–17 rests on a Generali press kit and Conoscere Venezia, which repeat the same wording about Santi’s work and are not independent.",
-      "it": "La sistemazione dei Giardini Reali nel 1815–17 si basa su una cartella stampa di Generali e su Conoscere Venezia, che ripetono le stesse parole sul lavoro di Santi e non sono indipendenti."
+      "en": "The plan revised through 1846 labels “Palazzo e Giardin Regio” on the shore west of the Zecca and draws the garden as a distinct regular enclosure. This gives a dated upper bound for the layout. The Generali restoration press kit localizes Lorenzo Santi’s campaign to 1815–17. The map cannot resolve either end of that campaign or date individual buildings.",
+      "it": "La pianta aggiornata al 1846 indica «Palazzo e Giardin Regio» a ovest della Zecca e rappresenta il giardino recintato. La cartella Generali colloca la campagna di Lorenzo Santi nel 1815–17. La pianta costituisce un termine ante quem e non data il cantiere."
     },
     "settle": {
       "en": "A primary record or an independent source for the works.",
       "it": "Un documento primario o una fonte indipendente per i lavori."
     },
     "notes": [
-      "research/notes/city/event-sources-audit.md"
-    ]
-  },
-  {
-    "id": "city-east-clock-tower-wings",
-    "areaEditions": [
-      "san-marco/1500",
-      "san-marco/c1729"
+      "research/notes/city/event-sources-audit.md",
+      "research/notes/registers/gaps-east-theatres-and-commercial-sites.md"
     ],
-    "places": [
-      "piazza-san-marco"
-    ],
-    "status": "source",
-    "text": {
-      "en": "The scene first shows the Clock Tower wings in c. 1729, but no dated source for their construction has been read.",
-      "it": "La scena mostra per la prima volta le ali della Torre dell’Orologio nel 1729 circa, ma non è stata letta alcuna fonte datata sulla loro costruzione."
-    },
-    "settle": {
-      "en": "A dated source for the wings’ construction.",
-      "it": "Una fonte datata sulla costruzione delle ali."
-    },
-    "notes": [
-      "research/notes/city/period-city-events.md"
-    ]
+    "work": {
+      "checked": "2026-12-11",
+      "result": {
+        "en": "The plan revised through 1846 labels “Palazzo e Giardin Regio” on the shore west of the Zecca and draws the garden as a distinct regular enclosure. This gives a dated upper bound for the layout. The Generali restoration press kit localizes Lorenzo Santi’s campaign to 1815–17. The map cannot resolve either end of that campaign or date individual buildings.",
+        "it": "La pianta aggiornata al 1846 indica «Palazzo e Giardin Regio» a ovest della Zecca e rappresenta il giardino recintato. La cartella Generali colloca la campagna di Lorenzo Santi nel 1815–17. La pianta costituisce un termine ante quem e non data il cantiere."
+      },
+      "next": {
+        "en": "Find Santi’s signed design, planting account or dated completion of the garden and Coffee House in the royal-palace works papers.",
+        "it": "Reperire il progetto firmato di Santi, conti delle piantagioni o fine lavori datata del giardino e del caffè nelle carte del Palazzo Reale."
+      },
+      "sources": [
+        "https://ark.digitalcommonwealth.org/ark:/50959/ht2509636"
+      ]
+    }
   },
   {
     "id": "city-east-fenice-early-dates",
@@ -442,39 +668,32 @@
     ],
     "status": "source",
     "text": {
-      "en": "The first Fenice of 1790–92 is dated from Wikipedia and from the theatre, which repeats it, and the 1847 account is independent but names neither year. For the rebuilding after the fire of 1836, no source dates the start of works.",
-      "it": "La prima Fenice del 1790–92 è datata da Wikipedia e dal teatro, che la ripete, e il resoconto del 1847 è indipendente ma non indica nessuno dei due anni. Per la ricostruzione dopo l’incendio del 1836, nessuna fonte data l’inizio dei lavori."
+      "en": "Balistreri’s DBI entry on Selva distinguishes the February 1789 site survey, the November contest and actual building beginning in 1790. Venezia e le sue lagune, pp. 395–398, says the first building took eighteen months and that the Meduna rebuilding after the fire was completed in a few months. The account lists construction interventions including raising the roof, but gives no start day or month for the rebuilding.",
+      "it": "Balistreri nel DBI distingue il rilievo del febbraio 1789, il concorso di novembre e l’avvio dei lavori nel 1790. Venezia e le sue lagune, pp. 395–398, dà diciotto mesi per la prima fabbrica e pochi mesi per la ricostruzione Meduna, di cui non data l’inizio."
     },
     "settle": {
       "en": "Primary records or independent sources for the start of works in 1790 and in 1837.",
       "it": "Documenti primari o fonti indipendenti per l’inizio dei lavori nel 1790 e nel 1837."
     },
     "notes": [
-      "research/notes/city/event-sources-audit.md"
-    ]
-  },
-  {
-    "id": "city-east-fenice-1996",
-    "areaEditions": [
-      "san-marco/1997",
-      "san-marco/today"
-    ],
-    "places": [
-      "teatro-la-fenice"
-    ],
-    "status": "source",
-    "text": {
-      "en": "The theatre’s chronology and the Italian Wikipedia share their wording for the fire of January 1996 and the reconstruction to 2004, so both dates count as one source. The 1997 state, a gutted shell, is not in doubt, but a dated press report is needed for a higher grade.",
-      "it": "La cronologia del teatro e la Wikipedia italiana condividono le stesse parole per l’incendio del gennaio 1996 e per la ricostruzione fino al 2004, per cui entrambe le date valgono come una sola fonte. Lo stato del 1997, un involucro svuotato, non è in dubbio, ma per un grado più alto serve un articolo di stampa datato."
-    },
-    "settle": {
-      "en": "A dated press report of the fire and a record of the reconstruction works.",
-      "it": "Un articolo di stampa datato sull’incendio e un documento dei lavori di ricostruzione."
-    },
-    "notes": [
       "research/notes/city/event-sources-audit.md",
-      "research/notes/city/period-city-events.md"
-    ]
+      "research/notes/registers/gaps-east-theatres-and-commercial-sites.md"
+    ],
+    "work": {
+      "checked": "2026-12-11",
+      "result": {
+        "en": "Balistreri’s DBI entry on Selva distinguishes the February 1789 site survey, the November contest and actual building beginning in 1790. Venezia e le sue lagune, pp. 395–398, says the first building took eighteen months and that the Meduna rebuilding after the fire was completed in a few months. The account lists construction interventions including raising the roof, but gives no start day or month for the rebuilding.",
+        "it": "Balistreri nel DBI distingue il rilievo del febbraio 1789, il concorso di novembre e l’avvio dei lavori nel 1790. Venezia e le sue lagune, pp. 395–398, dà diciotto mesi per la prima fabbrica e pochi mesi per la ricostruzione Meduna, di cui non data l’inizio."
+      },
+      "next": {
+        "en": "Find the 1837 Meduna contract, site-opening account, or contemporary newspaper notice expressly dating the start of rebuilding.",
+        "it": "Reperire l’appalto Meduna, il verbale di apertura del cantiere o un avviso coevo che dati espressamente l’inizio della ricostruzione del 1837."
+      },
+      "sources": [
+        "https://www.treccani.it/enciclopedia/giannantonio-selva_(Dizionario-Biografico)/",
+        "https://archive.org/details/veneziaelesuelag22corr/page/n420/mode/1up"
+      ]
+    }
   },
   {
     "id": "city-east-theatre-halls",
@@ -489,8 +708,8 @@
     ],
     "status": "source",
     "text": {
-      "en": "The construction dates of five theatre halls, Sant’Angelo, San Moisè, San Samuele and San Luca in San Marco and San Giovanni Grisostomo in Cannaregio, rest on the Italian and English encyclopaedia entries, which are not independent. Venezia e le sue lagune (1847) corroborates only some years or brackets.",
-      "it": "Le date di costruzione di cinque sale teatrali, Sant’Angelo, San Moisè, San Samuele e San Luca a San Marco e San Giovanni Grisostomo a Cannaregio, si basano sulle voci enciclopediche italiana e inglese, che non sono indipendenti. Venezia e le sue lagune (1847) conferma solo alcuni anni o intervalli."
+      "en": "In Venezia e le sue lagune, the chapter “Teatri” lists Sant’Angelo with an attestation and San Moisè with notice by 1640, and describes the 1661 use of the name San Salvatore for San Luca as well as its 1750 fire and rebuilding. The reports concern different milestones from the new construction for Sant’Angelo, San Moisè, San Samuele, San Luca and San Giovanni Grisostomo. A performance date supplies a latest bound for use.",
+      "it": "Il capitolo «Teatri» di Venezia e le sue lagune dà una menzione di Sant’Angelo, notizia del teatrino di San Moisè nel 1640 e il nome San Salvatore per San Luca nel 1661, oltre all’incendio e rifacimento del 1750. Le attestazioni d’uso non equivalgono all’inizio della fabbrica dei cinque teatri."
     },
     "settle": {
       "en": "A primary record or a second independent source for each theatre’s construction.",
@@ -499,8 +718,23 @@
     "notes": [
       "research/notes/city/period-city-events.md",
       "research/notes/city/event-sources-audit.md",
-      "research/notes/city/period-city.md"
-    ]
+      "research/notes/city/period-city.md",
+      "research/notes/registers/gaps-east-theatres-and-commercial-sites.md"
+    ],
+    "work": {
+      "checked": "2026-12-11",
+      "result": {
+        "en": "In Venezia e le sue lagune, the chapter “Teatri” lists Sant’Angelo with an attestation and San Moisè with notice by 1640, and describes the 1661 use of the name San Salvatore for San Luca as well as its 1750 fire and rebuilding. The reports concern different milestones from the new construction for Sant’Angelo, San Moisè, San Samuele, San Luca and San Giovanni Grisostomo. A performance date supplies a latest bound for use.",
+        "it": "Il capitolo «Teatri» di Venezia e le sue lagune dà una menzione di Sant’Angelo, notizia del teatrino di San Moisè nel 1640 e il nome San Salvatore per San Luca nel 1661, oltre all’incendio e rifacimento del 1750. Le attestazioni d’uso non equivalgono all’inizio della fabbrica dei cinque teatri."
+      },
+      "next": {
+        "en": "Find the earliest leases, works contracts or proprietor accounts for the five halls. Compare dated first libretti by venue and year and keep performance and building dates separate.",
+        "it": "Cercare locazioni, appalti o conti dei proprietari per le cinque sale. Confrontare i primi libretti datati distinguendo recita e costruzione."
+      },
+      "sources": [
+        "https://archive.org/details/veneziaelesuelag22corr/page/n420/mode/1up"
+      ]
+    }
   },
   {
     "id": "city-east-albergo-luna",
@@ -512,16 +746,32 @@
     ],
     "status": "source",
     "text": {
-      "en": "The Albergo Luna on the site of the Ascensione has no replacement footprint or date in the event list, so its modern outline is undated.",
-      "it": "L’Albergo Luna sul sito dell’Ascensione non ha un impianto sostitutivo né una data nell’elenco degli eventi, per cui la sua sagoma moderna non è datata."
+      "en": "Tassini (1872), entry “Ascension”, dates the former church’s closure to 1810 and its removal after use as a warehouse to 1824. That is a terminus for building on the cleared church site. Filipponi, pp. 37–38 and fig. 8, points to the identifiable hotel entries in the Combatti legend and distinguishes the updated 1855 copy from the original survey. A dated hotel permit or a parcel-scale footprint of the first extension is still lacking.",
+      "it": "Tassini, voce «Ascension», data al 1810 la chiusura e al 1824 la distruzione dopo l’uso come magazzino. Filipponi, pp. 37–38 e fig. 8, indica la rubrica alberghi della legenda Combatti aggiornata al 1855. Mancano permesso datato e sagoma della prima estensione dell’Albergo Luna."
     },
     "settle": {
       "en": "A dated record of the hotel’s construction and its outline.",
       "it": "Un documento datato della costruzione dell’albergo e della sua sagoma."
     },
     "notes": [
-      "research/notes/city/period-city-events.md"
-    ]
+      "research/notes/city/period-city-events.md",
+      "research/notes/registers/gaps-east-theatres-and-commercial-sites.md"
+    ],
+    "work": {
+      "checked": "2026-12-11",
+      "result": {
+        "en": "Tassini (1872), entry “Ascension”, dates the former church’s closure to 1810 and its removal after use as a warehouse to 1824. That is a terminus for building on the cleared church site. Filipponi, pp. 37–38 and fig. 8, points to the identifiable hotel entries in the Combatti legend and distinguishes the updated 1855 copy from the original survey. A dated hotel permit or a parcel-scale footprint of the first extension is still lacking.",
+        "it": "Tassini, voce «Ascension», data al 1810 la chiusura e al 1824 la distruzione dopo l’uso come magazzino. Filipponi, pp. 37–38 e fig. 8, indica la rubrica alberghi della legenda Combatti aggiornata al 1855. Mancano permesso datato e sagoma della prima estensione dell’Albergo Luna."
+      },
+      "next": {
+        "en": "Read the Combatti hotel label and footprint on the original sheet and compare the Ascensione parcel with hotel permits or deeds after 1824.",
+        "it": "Leggere nome e sagoma nel foglio originale Combatti e confrontare la particella dell’Ascensione con atti edilizi o contratti dell’albergo dopo il 1824."
+      },
+      "sources": [
+        "https://archive.org/details/bub_gb_O6jAykzH6-sC",
+        "https://edizionicafoscari.unive.it/media/pdf/article/mdccc-1800/2013/2/art-10.14277-2280-8841-MDCCC-2-13-3.pdf"
+      ]
+    }
   },
   {
     "id": "city-east-palazzo-grassi-built",
@@ -534,16 +784,32 @@
     ],
     "status": "source",
     "text": {
-      "en": "The start of Palazzo Grassi in 1748 has two independent sources, but its completion in 1772 rests on one.",
-      "it": "L’avvio di Palazzo Grassi nel 1748 ha due fonti indipendenti, ma il completamento nel 1772 si basa su una sola."
+      "en": "The DBI entry “Massari, Giorgio” dates the site start to 1748 and says construction outlasted Massari, who died in 1766. The Pinault palace history gives 1772 for completion and describes the patron and architect. DBI supports the post-1766 completion without independently giving the exact 1772 date.",
+      "it": "La voce DBI «Massari, Giorgio» data l’avvio al 1748 e dice che il cantiere proseguì dopo la morte di Massari nel 1766. La storia Pinault indica il 1772. Il limite post 1766 è indipendente, mentre l’anno esatto resta da confermare."
     },
     "settle": {
       "en": "A primary record or a second independent source for the completion.",
       "it": "Un documento primario o una seconda fonte indipendente per il completamento."
     },
     "notes": [
-      "research/notes/city/event-sources-audit.md"
-    ]
+      "research/notes/city/event-sources-audit.md",
+      "research/notes/registers/gaps-east-theatres-and-commercial-sites.md"
+    ],
+    "work": {
+      "checked": "2026-12-11",
+      "result": {
+        "en": "The DBI entry “Massari, Giorgio” dates the site start to 1748 and says construction outlasted Massari, who died in 1766. The Pinault palace history gives 1772 for completion and describes the patron and architect. DBI supports the post-1766 completion without independently giving the exact 1772 date.",
+        "it": "La voce DBI «Massari, Giorgio» data l’avvio al 1748 e dice che il cantiere proseguì dopo la morte di Massari nel 1766. La storia Pinault indica il 1772. Il limite post 1766 è indipendente, mentre l’anno esatto resta da confermare."
+      },
+      "next": {
+        "en": "Read the final Grassi family works accounts or a contemporary inventory marking a completed palace by 1772.",
+        "it": "Leggere i conti finali dei Grassi o un inventario coevo che attesti il palazzo finito entro il 1772."
+      },
+      "sources": [
+        "https://www.treccani.it/enciclopedia/giorgio-massari_(Dizionario-Biografico)/",
+        "https://www.pinaultcollection.com/palazzograssi/en/palazzo-grassi"
+      ]
+    }
   },
   {
     "id": "city-east-grassi-garden",
@@ -558,16 +824,32 @@
     ],
     "status": "source",
     "text": {
-      "en": "The source gives no year for laying out the Palazzo Grassi garden under De Sina, and in 1913 the garden’s perimeter, boundary walls, greenhouse and pergola footprints, fountains, canopy and dimensions remain open. The earlier editions keep schematic proxies that need review edition by edition.",
-      "it": "La fonte non indica in quale anno fu sistemato il giardino di Palazzo Grassi sotto i De Sina, e nel 1913 restano aperti perimetro, muri di cinta, impianti di serra e pergolato, fontane, tettoia e dimensioni del giardino. Le edizioni precedenti conservano sostituti schematici che richiedono una verifica edizione per edizione."
+      "en": "The space immediately inland of the palace reads as a small light and dark enclosure near (2737, 2490) on the 1911 Tardivo mosaic at 7,416 × 4,344. Fine lines there merge with roof shadows and a nearby photograph join. Pinault’s English collection history attributes the greenhouses, fountains and pergolas to the De Sina garden, without a dated arrangement. The overhead image bounds the locator and cannot securely assign those furnishings.",
+      "it": "Nel mosaico Tardivo del 1911 (7416 × 4344) si riconosce presso (2737, 2490) uno spazio con toni chiari e scuri alle spalle del palazzo. Ombre e giunta limitano la lettura. Pinault attribuisce serre, fontane e pergole al giardino De Sina senza datarne l’impianto."
     },
     "settle": {
       "en": "A dated plan or dated photographs of the garden.",
       "it": "Una pianta datata o fotografie datate del giardino."
     },
     "notes": [
-      "research/notes/districts/san-marco-1913-grassi-garden.md"
-    ]
+      "research/notes/districts/san-marco-1913-grassi-garden.md",
+      "research/notes/registers/gaps-east-theatres-and-commercial-sites.md"
+    ],
+    "work": {
+      "checked": "2026-12-11",
+      "result": {
+        "en": "The space immediately inland of the palace reads as a small light and dark enclosure near (2737, 2490) on the 1911 Tardivo mosaic at 7,416 × 4,344. Fine lines there merge with roof shadows and a nearby photograph join. Pinault’s English collection history attributes the greenhouses, fountains and pergolas to the De Sina garden, without a dated arrangement. The overhead image bounds the locator and cannot securely assign those furnishings.",
+        "it": "Nel mosaico Tardivo del 1911 (7416 × 4344) si riconosce presso (2737, 2490) uno spazio con toni chiari e scuri alle spalle del palazzo. Ombre e giunta limitano la lettura. Pinault attribuisce serre, fontane e pergole al giardino De Sina senza datarne l’impianto."
+      },
+      "next": {
+        "en": "Find a dated De Sina garden plan or a pair of pre-1914 ground photographs tying features to the perimeter and separating roofs from garden structures.",
+        "it": "Reperire una pianta datata del giardino De Sina o due foto a terra anteriori al 1914 con elementi riferibili al perimetro e distinti dai tetti."
+      },
+      "sources": [
+        "https://www.conoscerevenezia.it/wp-content/uploads/2026/01/Fotopiano-1911.jpg",
+        "https://www.pinaultcollection.com/palazzograssi/en/pinault-collection-venice"
+      ]
+    }
   },
   {
     "id": "city-east-teatrino-grassi",
@@ -579,16 +861,32 @@
     ],
     "status": "contested",
     "text": {
-      "en": "Pinault’s English overview dates the roof over the open-air theatre to the 1970s, while its Italian overview and its Teatrino history give the 1960s, though all three place it before 1997. The 1997 envelope, eaves and roof form are schematic and still need a dated survey.",
-      "it": "La panoramica inglese di Pinault data la copertura del teatro all’aperto agli anni Settanta, mentre quella italiana e la storia del Teatrino indicano gli anni Sessanta, anche se tutte e tre la collocano prima del 1997. Involucro, gronda e forma del tetto nel 1997 sono schematici e richiedono ancora un rilievo datato."
+      "en": "The dedicated Pinault Teatrino history dates roofing to the 1960s, closure of activity to the mid-1980s and the new Ando commission to 2011. The same institution’s English collection overview gives the 1970s for roofing. The project description’s preservation of perimeter and height in the 2013 conversion is a check on overall continuity, with no eaves or roof profiles for the 1997 state.",
+      "it": "La scheda Pinault del Teatrino data la copertura agli anni Sessanta, la cessazione dell’attività alla metà degli anni Ottanta e l’incarico ad Ando al 2011. La panoramica inglese indica gli anni Settanta. La conservazione di perimetro e altezza non documenta gronde o profilo del 1997."
     },
     "settle": {
       "en": "A dated survey or works record of the covered theatre.",
       "it": "Un rilievo datato o un documento dei lavori del teatro coperto."
     },
     "notes": [
-      "research/notes/districts/san-marco-1913-grassi-garden.md"
-    ]
+      "research/notes/districts/san-marco-1913-grassi-garden.md",
+      "research/notes/registers/gaps-east-theatres-and-commercial-sites.md"
+    ],
+    "work": {
+      "checked": "2026-12-11",
+      "result": {
+        "en": "The dedicated Pinault Teatrino history dates roofing to the 1960s, closure of activity to the mid-1980s and the new Ando commission to 2011. The same institution’s English collection overview gives the 1970s for roofing. The project description’s preservation of perimeter and height in the 2013 conversion is a check on overall continuity, with no eaves or roof profiles for the 1997 state.",
+        "it": "La scheda Pinault del Teatrino data la copertura agli anni Sessanta, la cessazione dell’attività alla metà degli anni Ottanta e l’incarico ad Ando al 2011. La panoramica inglese indica gli anni Settanta. La conservazione di perimetro e altezza non documenta gronde o profilo del 1997."
+      },
+      "next": {
+        "en": "Find the building permit for the original cover or a pre-renovation surveyed plan, section and roof survey with a capture date.",
+        "it": "Reperire il titolo edilizio della prima copertura o un rilievo pre-intervento datato con pianta, sezione e tetto."
+      },
+      "sources": [
+        "https://www.pinaultcollection.com/palazzograssi/en/teatrino-di-palazzo-grassi",
+        "https://www.pinaultcollection.com/palazzograssi/en/pinault-collection-venice"
+      ]
+    }
   },
   {
     "id": "city-east-teatro-verde",
@@ -601,16 +899,32 @@
     ],
     "status": "source",
     "text": {
-      "en": "Art Bonus and the architecture census independently date the inauguration of the Teatro Verde to 11 July 1954, but its start of works in September 1952 rests on the census alone.",
-      "it": "Art Bonus e il censimento delle architetture datano in modo indipendente l’inaugurazione del Teatro Verde all’11 luglio 1954, ma l’inizio dei lavori nel settembre 1952 si basa solo sul censimento."
+      "en": "The Ministry census, record 4627, gives the September 1952 start in its narrative but identifies 1953–54 as execution in its structured fields. Art Bonus independently dates opening to 11 July 1954 and attributes the project to Vietti and Scattolin. The small discrepancy within the census leaves foundation preparation versus main execution open.",
+      "it": "La scheda ministeriale 4627 indica nel testo l’avvio nel settembre 1952 e nell’apposito campo l’esecuzione 1953–54. Art Bonus conferma l’inaugurazione dell’11 luglio 1954 e l’attribuzione a Vietti e Scattolin. Resta da distinguere la preparazione delle fondazioni dal cantiere principale."
     },
     "settle": {
       "en": "A primary record or a second independent source for the date.",
       "it": "Un documento primario o una seconda fonte indipendente per la data."
     },
     "notes": [
-      "research/notes/city/event-sources-audit.md"
-    ]
+      "research/notes/city/event-sources-audit.md",
+      "research/notes/registers/gaps-east-theatres-and-commercial-sites.md"
+    ],
+    "work": {
+      "checked": "2026-12-11",
+      "result": {
+        "en": "The Ministry census, record 4627, gives the September 1952 start in its narrative but identifies 1953–54 as execution in its structured fields. Art Bonus independently dates opening to 11 July 1954 and attributes the project to Vietti and Scattolin. The small discrepancy within the census leaves foundation preparation versus main execution open.",
+        "it": "La scheda ministeriale 4627 indica nel testo l’avvio nel settembre 1952 e nell’apposito campo l’esecuzione 1953–54. Art Bonus conferma l’inaugurazione dell’11 luglio 1954 e l’attribuzione a Vietti e Scattolin. Resta da distinguere la preparazione delle fondazioni dal cantiere principale."
+      },
+      "next": {
+        "en": "Find the 1952 site handover, foundation account or early construction photographs with dates in the Cini or Vietti records.",
+        "it": "Reperire consegna del cantiere, conti delle fondazioni o fotografie datate del 1952 nelle carte Cini o Vietti."
+      },
+      "sources": [
+        "https://censimentoarchitetturecontemporanee.cultura.gov.it/scheda-opera?id=4627",
+        "https://artbonus.gov.it/176-teatro-verde.html"
+      ]
+    }
   },
   {
     "id": "city-east-fondaco-tedeschi-1500",
@@ -620,8 +934,8 @@
     ],
     "status": "source",
     "text": {
-      "en": "The 1500 Fondaco dei Tedeschi is an inferred low mass, because the outline, height and roof of the depot that burned in 1505 are uncertain. The rebuilt Fondaco has no dated event, because no dated source for its construction has been read.",
-      "it": "Il Fondaco dei Tedeschi del 1500 è un volume basso dedotto, perché sagoma, altezza e copertura del deposito bruciato nel 1505 sono incerte. Il Fondaco ricostruito non ha un evento datato, perché non è stata letta alcuna fonte datata sulla sua costruzione."
+      "en": "Simonsfeld I, doc. 628, p. 345, records 500 ducats authorized for the initial rebuilding on 29 January 1505 (1504 more veneto). Docs. 636 and 638 describe purchases of neighbouring property and a new calle beside Tron’s former shop and half-warehouse. Doc. 653, pp. 359–361, records the first room allocations, the 7 February 1508 instruction to enter the list in the room register and the 19 February handovers attested on 3 March. Simonsfeld II, p. 108, n. 2, quotes Sanuto on the dedication Mass and the start of merchants’ activity on 1 August 1508. These records support a separate rebuilding event. The 1500 footprint, height and roof of the predecessor still need a dated depiction, plan or sufficiently complete boundary survey.",
+      "it": "Simonsfeld I, doc. 628, p. 345, registra 500 ducati per l’avvio della ricostruzione il 29 gennaio 1505 (1504 more veneto). I docc. 636 e 638 riguardano gli acquisti di immobili contigui e una nuova calle presso la bottega e il mezzo magazzino Tron. Il doc. 653, pp. 359–361, documenta le prime assegnazioni, l’ordine del 7 febbraio 1508 di trascrivere l’elenco nel registro delle camere e le consegne del 19 febbraio attestate il 3 marzo. Simonsfeld II, p. 108, n. 2, cita Sanuto sulla messa inaugurale e sull’avvio dell’attività dei mercanti il 1º agosto 1508. Le fonti consentono un evento distinto per la ricostruzione. Per sagoma, altezza e tetto del deposito del 1500 serve ancora una raffigurazione, una pianta o un rilievo dei confini sufficientemente completo e datato."
     },
     "settle": {
       "en": "A dated depiction or plan of the depot before 1505, and a dated source for the rebuilding.",
@@ -629,8 +943,27 @@
     },
     "notes": [
       "research/notes/city/city-landmarks.md",
-      "research/notes/city/period-city-events.md"
-    ]
+      "research/notes/city/period-city-events.md",
+      "research/notes/registers/gaps-east-theatres-and-commercial-sites.md"
+    ],
+    "work": {
+      "checked": "2026-12-11",
+      "result": {
+        "en": "Simonsfeld I, doc. 628, p. 345, records 500 ducats authorized for the initial rebuilding on 29 January 1505 (1504 more veneto). Docs. 636 and 638 describe purchases of neighbouring property and a new calle beside Tron’s former shop and half-warehouse. In doc. 653, pp. 359–361, Marco Tiepolo’s room list gives 19 January for the first allocations, with 19 February as a variant on p. 360, n. 2. On 7 February 1508 the clerk received the list with instructions to enter it in the room register. On 3 March Tiepolo attested the handovers of 19 February. The February dates appear as 1507 more veneto. Simonsfeld II, p. 108, n. 2, quotes Marino Sanuto’s Diarii, VII, p. 597, for the dedication Mass in the courtyard on 1 August 1508. The officials took up their office and the German merchants began entering and binding their bales while finishing work continued. The 1500 footprint, height and roof of the building that burned still need a dated depiction, plan or sufficiently complete boundary survey.",
+        "it": "Simonsfeld I, doc. 628, p. 345, registra 500 ducati per l’avvio della ricostruzione il 29 gennaio 1505 (1504 more veneto). I docc. 636 e 638 riguardano gli acquisti di immobili contigui e una nuova calle presso la bottega e il mezzo magazzino Tron. Nel doc. 653, pp. 359–361, l’elenco di Marco Tiepolo reca la data del 19 gennaio per le prime assegnazioni, con la variante del 19 febbraio a p. 360, n. 2. Il 7 febbraio 1508 lo scrivano ricevette l’elenco con l’ordine di trascriverlo nel registro delle camere. Il 3 marzo Tiepolo attestò le consegne del 19 febbraio. Le date di febbraio sono espresse come 1507 more veneto. Simonsfeld II, p. 108, n. 2, cita i Diarii di Marino Sanuto, VII, p. 597, per la messa inaugurale celebrata nel cortile il 1º agosto 1508. I visdomini presero servizio e i mercanti tedeschi cominciarono a entrare e a legare le balle mentre proseguivano i lavori di finitura. Per sagoma, altezza e tetto dell’edificio del 1500 poi bruciato serve ancora una raffigurazione, una pianta o un rilievo dei confini sufficientemente completo e datato."
+      },
+      "next": {
+        "en": "Obtain a dated pre-1505 depiction, plan or boundary survey for the predecessor and record a dated rebuilding event that distinguishes the 1505 funding, the early 1508 room allocations and the 1 August 1508 inauguration.",
+        "it": "Reperire una raffigurazione, pianta o rilievo dei confini anteriore al 1505 e registrare un evento datato di ricostruzione che distingua il finanziamento del 1505, le assegnazioni delle camere all’inizio del 1508 e l’inaugurazione del 1º agosto 1508."
+      },
+      "sources": [
+        "https://archive.org/details/derfondacodeited01simouoft/page/n372/mode/1up",
+        "https://archive.org/details/derfondacodeited01simouoft/page/n376/mode/1up",
+        "https://archive.org/details/derfondacodeited01simouoft/page/n377/mode/1up",
+        "https://archive.org/details/derfondacodeited01simouoft/page/n386/mode/1up",
+        "https://archive.org/details/derfondacodeited02simouoft"
+      ]
+    }
   },
   {
     "id": "city-east-fondaco-tedeschi-court",
@@ -642,16 +975,31 @@
     ],
     "status": "source",
     "text": {
-      "en": "The historical editions keep the Fondaco dei Tedeschi’s court open as an assumption, because the date of its first glass cover is uncertain; the 1997 view shows the court covered.",
-      "it": "Le edizioni storiche mantengono aperto per ipotesi il cortile del Fondaco dei Tedeschi, perché la data della prima copertura in vetro è incerta; la veduta del 1997 mostra il cortile coperto."
+      "en": "The renovation dossier from OMA distinguishes its roof terrace intervention and retains evidence of the courtyard before the 2016 reopening. The published historical plan and Canaletto comparison establish the court layout but give no dated record of fitting its first glass cover. The existence of a cover in 1997 is the dated upper bound in the project’s evidence.",
+      "it": "Il dossier OMA documenta la terrazza dell’intervento recente e conserva confronti con il cortile. Pianta storica e veduta di Canaletto aiutano a definirne la disposizione ma non datano la prima copertura vetrata. Il 1997 rimane il termine certo per la copertura."
     },
     "settle": {
       "en": "A dated record or photograph of the first glass cover.",
       "it": "Un documento o una fotografia datata della prima copertura in vetro."
     },
     "notes": [
-      "research/notes/city/city-landmarks.md"
-    ]
+      "research/notes/city/city-landmarks.md",
+      "research/notes/registers/gaps-east-theatres-and-commercial-sites.md"
+    ],
+    "work": {
+      "checked": "2026-12-11",
+      "result": {
+        "en": "The renovation dossier from OMA distinguishes its roof terrace intervention and retains evidence of the courtyard before the 2016 reopening. The published historical plan and Canaletto comparison establish the court layout but give no dated record of fitting its first glass cover. The existence of a cover in 1997 is the dated upper bound in the project’s evidence.",
+        "it": "Il dossier OMA documenta la terrazza dell’intervento recente e conserva confronti con il cortile. Pianta storica e veduta di Canaletto aiutano a definirne la disposizione ma non datano la prima copertura vetrata. Il 1997 rimane il termine certo per la copertura."
+      },
+      "next": {
+        "en": "Check the post-office conversion plans and works photographs for the first dated appearance of a skylight, distinguishing it from later replacements.",
+        "it": "Verificare progetti e fotografie datate della conversione a ufficio postale per individuare il primo lucernario e distinguerlo dalle sostituzioni."
+      },
+      "sources": [
+        "https://www.oma.com/projects/il-fondaco-dei-tedeschi"
+      ]
+    }
   },
   {
     "id": "city-east-san-marco-santo-stefano-lantern",
@@ -664,15 +1012,30 @@
     ],
     "status": "source",
     "text": {
-      "en": "At Santo Stefano the mapped upper part reaches 50 m. Levi describes a lantern and estimates about 65 m overall. The historical drum and lantern are missing from the reconstruction.",
-      "it": "A Santo Stefano la parte superiore cartografata raggiunge 50 m. Levi descrive un ferale e stima circa 65 m complessivi. Il tamburo e il ferale storici mancano nella ricostruzione."
+      "en": "Levi, no. 171 and plate VIII G, describes the 1544–46 tower with a feral above the bell chamber and gives approximately 65 m overall. His line illustration separates the top ornament from the bell chamber visually. The dimensions and reference datum for the levels are absent, so 65 m cannot determine the missing height above the modeled 50 m.",
+      "it": "Levi, voce 171 e tav. VIII G, descrive il ferale sopra la cella e stima circa 65 m complessivi. Il disegno distingue le forme, ma non offre quote né un riferimento altimetrico per raccordare la stima ai 50 m del modello."
     },
     "settle": {
       "en": "A dated measured elevation distinguishing the shaft eaves, drum, lantern and summit on a common vertical datum.",
       "it": "Un prospetto quotato e datato che distingua gronda della canna, tamburo, ferale e sommità rispetto allo stesso riferimento altimetrico."
     },
     "notes": [
-      "research/notes/city/period-city.md"
-    ]
+      "research/notes/city/period-city.md",
+      "research/notes/registers/gaps-east-towers-and-san-giorgio.md"
+    ],
+    "work": {
+      "checked": "2026-12-11",
+      "result": {
+        "en": "Levi, no. 171 and plate VIII G, describes the 1544–46 tower with a feral above the bell chamber and gives approximately 65 m overall. His line illustration separates the top ornament from the bell chamber visually. The dimensions and reference datum for the levels are absent, so 65 m cannot determine the missing height above the modeled 50 m.",
+        "it": "Levi, voce 171 e tav. VIII G, descrive il ferale sopra la cella e stima circa 65 m complessivi. Il disegno distingue le forme, ma non offre quote né un riferimento altimetrico per raccordare la stima ai 50 m del modello."
+      },
+      "next": {
+        "en": "Find a dated survey marking eaves, drum, lantern and summit above one base, with the tower’s lean distinguished from elevation.",
+        "it": "Cercare un rilievo datato che quoti gronda, tamburo, ferale e sommità da un’unica base e distingua la pendenza della torre."
+      },
+      "sources": [
+        "https://archive.org/details/icampanilidivene00levi"
+      ]
+    }
   }
 ]

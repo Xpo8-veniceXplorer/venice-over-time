@@ -94,17 +94,11 @@ La guida Baedeker del 1913, pp. 414–415, fornisce un itinerario contemporaneo.
 
 ### `islands-murano-catalogo-records`
 
-**Open · Aperta**
+**Resolved · Risolta**
 
-The national heritage direct HTTP route showed an access challenge on nearby island records. The Murano CRV-A identifiers 0001471, 0001472, 0001540 and 0001610-2 remain leads rather than inspected records. CIRCE’s Napoleonic and Austrian catalogue records place cadastral scans for the island, without assigning their evidence to any heritage property’s storeys or roof.
+All four Regione Veneto entries were read in the regional and ArCo catalogues. The house in Calle Brussa, the house on Fondamenta San Mattia, the row house in Corte Bigaglia and the Palazzo Da Mula barchessa have separate records. For each, the comparison records storeys, roofing and the source and object of the stated date. The cadastral comparison is restricted. [Four building records](murano-catalogue-buildings.md)
 
-La via HTTP diretta del catalogo nazionale ha mostrato una verifica di accesso sulle schede insulari vicine. Gli identificativi CRV-A di Murano 0001471, 0001472, 0001540 e 0001610-2 restano piste e non schede lette. I cataloghi CIRCE napoleonico e austriaco localizzano scansioni catastali per l’isola senza collegarle ai piani o alla copertura dei beni schedati.
-
-**Next evidence** · Obtain the four public record exports from ICCD or the regional inventory and record cadastral reference, property identifier, storeys, roof and the original basis of each ante date. Test them against independently identified buildings.
-
-**Prossima prova** · Acquisire le quattro schede pubbliche da ICCD o inventario regionale e registrare riferimento catastale, identificativo del bene, piani, copertura e fonte originaria di ciascun termine ante. Confrontarle con edifici identificati indipendentemente.
-
-[Murano catalogue leads](islands-murano.md#not-verified) · [CIRCE historic cadastres](https://www.iuav.it/it/laboratorio-geomatica-circe-cataloghi-on-line/catasti-storici%20-di-Venezia)
+Le quattro schede della Regione Veneto sono state consultate nel catalogo regionale e nei dati ArCo. La casa in calle Brussa, la casa in fondamenta San Mattia, la casa in linea in corte Bigaglia e la barchessa di palazzo Da Mula hanno schede distinte. Per ciascuna il confronto riporta i piani, la copertura e la fonte e l’oggetto della datazione. Il confronto catastale è riservato.
 
 ### `islands-murano-san-mattia-islet`
 

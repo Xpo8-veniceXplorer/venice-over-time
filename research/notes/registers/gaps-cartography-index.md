@@ -6,13 +6,18 @@ Outcomes by ID for 87 questions checked against maps, photographs, archive recor
 
 Esiti per identificativo di 87 quesiti verificati su carte, fotografie, schede archivistiche ed edizioni l’11 dicembre 2026.
 
-Three of the 87 original questions meet their settlement criteria. Among the 84 still open, new evidence narrowed 49. The checks on the other 35 left them at the same stage.
+Eight of the 87 original questions meet their settlement criteria. Among the 79 still open, new evidence narrowed 49. The checks on the other 30 left them at the same stage.
 
-Tre degli 87 quesiti originari soddisfano il criterio di soluzione. Dei restanti 84, nuovi riscontri hanno circoscritto 49 quesiti. Per gli altri 35 le verifiche hanno lasciato invariato lo stato della ricerca.
+Otto degli 87 quesiti originari soddisfano il criterio di soluzione. Dei restanti 79, nuovi riscontri hanno circoscritto 49 quesiti. Per gli altri 30 le verifiche hanno lasciato invariato lo stato della ricerca.
 
 ## Closed in the directory · Chiusi nell’elenco
 
+- [`islands-burano-torcello-campanile-date`](gaps-cartography-burano.md#islands-burano-torcello-campanile-date)
+- [`islands-burano-torcello-catalogue-records`](gaps-cartography-burano.md#islands-burano-torcello-catalogue-records)
 - [`islands-burano-torcello-napoleonic-map`](gaps-cartography-burano.md#islands-burano-torcello-napoleonic-map)
+- [`islands-murano-catalogo-records`](gaps-cartography-murano.md#islands-murano-catalogo-records)
+- [`islands-lido-crv-photographs`](gaps-cartography-lido.md#islands-lido-crv-photographs)
+- [`northern-lagoon-reg-torcello-campanile-date`](gaps-cartography-northern-medieval.md#northern-lagoon-reg-torcello-campanile-date)
 - [`san-cristoforo-della-pace-site`](gaps-cartography-print-and-cemetery.md#san-cristoforo-della-pace-site)
 - [`vpc-cartography-rio-terra-san-polo`](gaps-cartography-print-and-cemetery.md#vpc-cartography-rio-terra-san-polo)
 
@@ -96,11 +101,7 @@ La ricerca sul catasto napoleonico ha individuato sette schede per Burano. Resta
 - [`city-east-typology-plates`](gaps-cartography-city-surveys.md#city-east-typology-plates)
 - [`islands-austrian-sheet-clearance`](gaps-cartography-lido.md#islands-austrian-sheet-clearance)
 - [`islands-burano-torcello-c1729-survey`](gaps-cartography-burano.md#islands-burano-torcello-c1729-survey)
-- [`islands-burano-torcello-campanile-date`](gaps-cartography-burano.md#islands-burano-torcello-campanile-date)
-- [`islands-burano-torcello-catalogue-records`](gaps-cartography-burano.md#islands-burano-torcello-catalogue-records)
-- [`islands-lido-crv-photographs`](gaps-cartography-lido.md#islands-lido-crv-photographs)
 - [`islands-lido-jetty-dates`](gaps-cartography-lido.md#islands-lido-jetty-dates)
-- [`islands-murano-catalogo-records`](gaps-cartography-murano.md#islands-murano-catalogo-records)
 - [`islands-murano-commons-plans-holders`](gaps-cartography-murano.md#islands-murano-commons-plans-holders)
 - [`islands-murano-iron-lighthouse-site`](gaps-cartography-murano.md#islands-murano-iron-lighthouse-site)
 - [`islands-murano-zanetti-guide-1866`](gaps-cartography-murano.md#islands-murano-zanetti-guide-1866)
@@ -108,4 +109,3 @@ La ricerca sul catasto napoleonico ha individuato sette schede per Burano. Resta
 - [`lido-mainland-edge-reg-portosecco-finds`](gaps-cartography-lido-medieval.md#lido-mainland-edge-reg-portosecco-finds)
 - [`lido-mainland-edge-reg-san-nicolo-1316`](gaps-cartography-lido-medieval.md#lido-mainland-edge-reg-san-nicolo-1316)
 - [`northern-lagoon-reg-1064-privilege`](gaps-cartography-northern-medieval.md#northern-lagoon-reg-1064-privilege)
-- [`northern-lagoon-reg-torcello-campanile-date`](gaps-cartography-northern-medieval.md#northern-lagoon-reg-torcello-campanile-date)

@@ -83,10 +83,12 @@ function classify(surface, water) {
 const redrawRecord = '/reviews/district-audits/early-terrain-redraw-recheck.json'
 const redrawDate = '2026-12-07'
 const readRecord = path => JSON.parse(readFileSync(new URL(`../public${path}`, import.meta.url), 'utf8'))
+// Editor checks of the sites added after a row's editor audit.
+const editorAddenda = { c540: ['/reviews/district-audits/northern-lagoon-c540-editor-water-works.json'] }
 
 test('the northern stage audits record every current grade from 421 to c. 840', () => {
   const report = auditEarlyPolygons()
-  for (const [eraId, sites, cells] of [['421', 12, 30], ['c540', 15, 35], ['c700', 6, 34], ['c840', 2, 34]]) {
+  for (const [eraId, sites, cells] of [['421', 12, 30], ['c540', 17, 35], ['c700', 6, 34], ['c840', 2, 34]]) {
     const suffix = eraId === '421' ? '-rerun' : ''
     const editor = JSON.parse(readFileSync(new URL(`../public/reviews/district-audits/northern-lagoon-${eraId}-editor${suffix}.json`, import.meta.url), 'utf8'))
     const edition = report.editions.find(edition => edition.eraId === eraId)
@@ -114,7 +116,10 @@ test('the northern stage audits record every current grade from 421 to c. 840', 
       assert.equal(north(edition.terrain).filter(record => record.sensitive).length, sensitiveRecords, eraId)
     }
     const records = new Map([...north(edition.sites), ...(redrawn ? [] : north(edition.terrain))].map(record => [record.id, record]))
-    const findings = editor.findings.filter(({ layer }) => !redrawn || layer !== 'terrain')
+    const addenda = (editorAddenda[eraId] ?? []).map(readRecord)
+    for (const addendum of addenda) assert.deepEqual([addendum.key, addendum.stage, addendum.addendumTo], [key, 'editor', editor.record])
+    const findings = [...editor.findings, ...addenda.flatMap(addendum => addendum.findings)]
+      .filter(({ layer }) => !redrawn || layer !== 'terrain')
     assert.deepEqual(findings.map(({ id }) => id).sort(), [...records.keys()].sort(), eraId)
     if (archaeology.record === redrawRecord) assert.equal(archaeology.status, 'corrections-required')
     for (const { id, attributes } of findings) {
