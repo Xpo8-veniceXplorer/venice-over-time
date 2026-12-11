@@ -24,6 +24,8 @@ import { santAndreaFortState } from '../src/sant-andrea-fort-evidence.js'
 import { santErasmoWorkStands, tezonGrandeId } from '../src/sant-erasmo-works-evidence.js'
 import { muranoCampanileId, muranoDonatoId, muranoDonatoStates } from '../src/murano-evidence.js'
 import { povegliaTowerEditions, povegliaTowerId, sanLazzaroStates } from '../src/minor-islands-evidence.js'
+import { lidoSanNicoloStates } from '../src/lido-san-nicolo.js'
+import { landmarkDefinitions as definitionsAt } from '../src/city-landmarks.js'
 import { Scene } from 'three'
 import maplibregl from 'maplibre-gl'
 import fixturesC1600 from '../research/data/period-city/campo-fixtures-c1600.json' with { type: 'json' }
@@ -186,9 +188,9 @@ test('the San Marco models stand in c. 1600 in their 1600 state, with no podium,
   for (const { cutouts: names } of Object.values(build.landmarkReverts)) for (const name of names) assert.ok(sites.has(name), name)
 })
 
-test('the island areas are built back from c. 1729, with Palazzo Giustinian and Burano’s bell tower in their 1500 state', () => {
+test('the island areas are built back from c. 1729, with the changes after 1600 in their 1500 state', () => {
   const record = overrides.c1600.islands
-  assert.deepEqual(Object.keys(record), ['burano-torcello', 'minor-islands', 'murano', 'sant-erasmo'])
+  assert.deepEqual(Object.keys(record), ['burano-torcello', 'lido', 'minor-islands', 'murano', 'sant-erasmo'])
   // Each area's landmark models take the states the bake derives.
   assert.deepEqual(siteStates('c1600'), record['burano-torcello'].landmarks)
   assert.equal(siteStates('c1600')['san-martino-bell-tower'], 'earlier-tower')
@@ -197,8 +199,11 @@ test('the island areas are built back from c. 1729, with Palazzo Giustinian and 
   assert.equal(muranoDonatoStates.c1600, record.murano.landmarks[muranoDonatoId])
   assert.equal(povegliaTowerEditions.includes('c1600'), record['minor-islands'].landmarks['poveglia-bell-tower'] === 'present')
   assert.equal(sanLazzaroStates.c1600, record['minor-islands'].landmarks['san-lazzaro-degli-armeni'])
-  // Outside the reverted block group, the island walls of c. 1600 are those of c. 1729.
-  const giustinian = id => id.startsWith('island-block-murano-palazzo-giustinian')
+  assert.equal(lidoSanNicoloStates.c1600, record.lido.landmarks['san-nicolo'])
+  // Outside the reverted block group and kept outlines, the island walls of c. 1600 are those of c. 1729: Palazzo
+  // Giustinian (1689), Santa Maria Elisabetta (parish of 1627) and Malamocco's bell tower (17th century) stand from c. 1729.
+  const later = build.islands.events.lido['santa-maria-elisabetta-church'].keep.concat(build.islands.unlisted.lido['malamocco-bell-tower'].keep)
+  const giustinian = id => id.startsWith('island-block-murano-palazzo-giustinian') || later.includes(id)
   const island = at => new Set(walls.filter(p => String(p.building_id).startsWith('island-') && p.first <= at && at <= p.last)
     .map(p => p.building_id))
   const late = island(editionSlot('c1729'))
@@ -209,14 +214,18 @@ test('the island areas are built back from c. 1729, with Palazzo Giustinian and 
   assert.deepEqual(surfaces(slot), surfaces(editionSlot('c1729')))
   const read = eraId => revisionIds(eraId).filter(id => surfaces(editionSlot('c1729')).includes(id)).sort()
   assert.deepEqual(read('c1600'), read('c1729'))
-  // The area cards say so and keep c. 1729's grades; the Lido, with no dated input, reads as in c. 1729.
+  // The area cards say so in a note of their own and keep c. 1729's grades.
   assert.match(islandCoverage('murano', 'c1600').note.en, /built back from c\. 1729.*Palazzo Giustinian/)
-  assert.deepEqual(islandCoverage('murano', 'c1600').grades, islandCoverage('murano', 'c1729').grades)
-  assert.deepEqual(islandCoverage('lido', 'c1600'), islandCoverage('lido', 'c1729'))
+  for (const area of ['murano', 'burano-torcello', 'sant-erasmo', 'lido', 'minor-islands']) {
+    assert.deepEqual(islandCoverage(area, 'c1600').grades, islandCoverage(area, 'c1729').grades, area)
+    assert.notEqual(islandCoverage(area, 'c1600').note.en, islandCoverage(area, 'c1729').note.en, area)
+  }
+  // The Lido's San Nicolò stands as the basilica with the monastery round the cloister of 1530.
+  assert.ok(definitionsAt('c1600').some(({ id }) => id === 'lido-san-nicolo-1600'))
   // The island models are graded A to C, or N: no D in a detailed site. Burano's earlier tower is carried from the
   // woodcut of 1500, so its date is C in c. 1600.
   const models = ['torcello-cathedral', 'santa-fosca', 'torcello-bell-tower', 'san-martino-burano', 'santa-caterina-bell-tower',
-    'san-martino-bell-tower', 'forte-sant-andrea', tezonGrandeId, muranoDonatoId, muranoCampanileId, povegliaTowerId]
+    'san-martino-bell-tower', 'forte-sant-andrea', tezonGrandeId, muranoDonatoId, muranoCampanileId, povegliaTowerId, 'lido-san-nicolo-1600']
   for (const id of models) {
     const evidence = featureEvidence('c1600', id)
     assert.ok(evidence, id)

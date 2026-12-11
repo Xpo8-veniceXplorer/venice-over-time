@@ -166,8 +166,8 @@
   },
   "islands": {
     "note": {
-      "en": "The island areas are built back from c. 1729 by the same rule, from their dated inputs (research/data/islands/<area>.json) and dated events (research/data/islands/<area>-events.json). Every event of an area with dated inputs whose dates reach past 1600 and begin by 1729 is decided here, except a depiction or a record of presence. `revert` gives c. 1600 the 1500 state of the block groups, kept outlines, surfaces and landmark models it names. `after` keeps the c. 1729 state, with the reason. `undrawn` records why neither input draws the change. The Lido has no dated input before Today, so c. 1600 draws it as 1500 and c. 1729 do.",
-      "it": "Le aree insulari sono ricostruite a ritroso dal 1729 circa con la stessa regola, dai loro dati datati (research/data/islands/<area>.json) e dagli eventi datati (research/data/islands/<area>-events.json). Ogni evento di un’area con dati datati le cui date vanno oltre il 1600 e iniziano entro il 1729 è deciso qui, salvo una raffigurazione o un’attestazione di presenza. `revert` dà al 1600 circa lo stato del 1500 dei gruppi di isolati, delle sagome mantenute, delle superfici e dei modelli dei monumenti che nomina. `after` mantiene lo stato del 1729 circa, con la ragione. `undrawn` registra perché nessuno dei due dati disegna il cambiamento. Il Lido non ha dati datati prima di Oggi, perciò il 1600 circa lo disegna come il 1500 e il 1729 circa."
+      "en": "The island areas are built back from c. 1729 by the same rule, from their dated inputs (research/data/islands/<area>.json) and dated events (research/data/islands/<area>-events.json). Every event of an area with dated inputs whose dates reach past 1600 and begin by 1729 is decided here, except a depiction or a record of presence. `revert` gives c. 1600 the 1500 state of the block groups, kept outlines, surfaces and landmark models it names. `partial` names a landmark state that neither neighbour draws. `after` keeps the c. 1729 state, with the reason. `undrawn` records why neither input draws the change. `unlisted` decides the changes between 1500 and c. 1729 that the input or a model’s evidence dates but no event row records.",
+      "it": "Le aree insulari sono ricostruite a ritroso dal 1729 circa con la stessa regola, dai loro dati datati (research/data/islands/<area>.json) e dagli eventi datati (research/data/islands/<area>-events.json). Ogni evento di un’area con dati datati le cui date vanno oltre il 1600 e iniziano entro il 1729 è deciso qui, salvo una raffigurazione o un’attestazione di presenza. `revert` dà al 1600 circa lo stato del 1500 dei gruppi di isolati, delle sagome mantenute, delle superfici e dei modelli dei monumenti che nomina. `partial` indica uno stato di un monumento che nessuna delle due edizioni vicine disegna. `after` mantiene lo stato del 1729 circa, con la ragione. `undrawn` registra perché nessuno dei due dati disegna il cambiamento. `unlisted` decide i cambiamenti fra il 1500 e il 1729 circa che il dato o le prove di un modello datano ma che nessuna riga di evento registra."
     },
     "events": {
       "murano": {
@@ -272,6 +272,49 @@
           "reason": {
             "en": "The register holds San Lazzaro’s buildings in 1500 and c. 1729, and the island’s water and fills are the same in both, so c. 1600 holds them too.",
             "it": "Il registro tiene in sospeso gli edifici di San Lazzaro nel 1500 e nel 1729 circa, e le acque e i riempimenti dell’isola sono gli stessi in entrambi, perciò anche il 1600 circa li tiene in sospeso."
+          }
+        }
+      },
+      "lido": {
+        "santa-maria-elisabetta-church": {
+          "treatment": "revert",
+          "keep": [
+            "island-ctrn-11126232-749b-45d3-9a40-57ccbe6c9b0d"
+          ],
+          "note": {
+            "en": "The outline c. 1729 draws is the church made a parish in 1627 and, Levi (1890) writes, probably rebuilt larger and consecrated in 1671. Wikipedia’s foundation in the sixteenth century gives no form and cites no source, so c. 1600 leaves the church out, as 1500 does.",
+            "it": "La sagoma che il 1729 circa disegna è la chiesa divenuta parrocchia nel 1627 e, scrive Levi (1890), probabilmente rifatta più ampia e consacrata nel 1671. La fondazione cinquecentesca indicata da Wikipedia non dà una forma e non cita fonti, perciò il 1600 circa lascia fuori la chiesa, come il 1500."
+          }
+        },
+        "san-nicolo-church-1627": {
+          "treatment": "partial",
+          "landmarks": {
+            "san-nicolo": "romanesque-cloister"
+          },
+          "note": {
+            "en": "The church of 1627–1628 replaced the Romanesque basilica, so c. 1600 draws the basilica, as 1500 does. Bernardello and Merlo date the cloister to 1530 and the raising of the dormitory to 1584, so the monastery stands with the four ranges round the cloister and the raised west range that c. 1729 draws, without the church of 1627 and its bell tower.",
+            "it": "La chiesa del 1627–1628 sostituì la basilica romanica, perciò il 1600 circa disegna la basilica, come il 1500. Bernardello e Merlo datano il chiostro al 1530 e il sopralzo del dormitorio al 1584, perciò il monastero sta con le quattro ali attorno al chiostro e l’ala ovest sopraelevata che il 1729 circa disegna, senza la chiesa del 1627 e il suo campanile."
+          }
+        },
+        "forte-alberoni": {
+          "treatment": "undrawn",
+          "reason": {
+            "en": "A commission of 1646 judged the fort feasible and it stood by 1726, but c. 1729 holds it, as its form is undrawn before Denaix, so c. 1600 draws nothing of it either.",
+            "it": "Una commissione del 1646 giudicò fattibile il forte, che esisteva nel 1726, ma il 1729 circa lo tiene in sospeso, perché la sua forma non è disegnata prima di Denaix, perciò nemmeno il 1600 circa ne disegna qualcosa."
+          }
+        }
+      }
+    },
+    "unlisted": {
+      "lido": {
+        "malamocco-bell-tower": {
+          "treatment": "revert",
+          "keep": [
+            "island-ctrn-945ceb48-5b36-4797-9227-8d904d93b01f"
+          ],
+          "note": {
+            "en": "Levi (1890, p. 72) dates Malamocco’s bell tower to the seventeenth century, built to replace an older one and thought to be by Tirali; the c. 1729 input draws it from c. 1729 and holds the older tower of 1500. So c. 1600 holds both, as 1500 does.",
+            "it": "Levi (1890, p. 72) data al Seicento il campanile di Malamocco, eretto in sostituzione di uno più antico e creduto di Tirali; il dato del 1729 circa lo disegna dal 1729 circa e tiene in sospeso la torre più antica del 1500. Perciò il 1600 circa tiene in sospeso entrambi, come il 1500."
           }
         }
       }

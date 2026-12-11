@@ -34,7 +34,7 @@ BUILD = DATA / 'c1600-build.json'
 C1600, EARLY, LATE = SLOT['c1600'], SLOT['1500'], SLOT['c1729']
 MIN_AREA = 18
 TREATMENTS = {'after', 'revert', 'site', 'partial'}
-ISLAND_TREATMENTS = {'after', 'revert', 'undrawn'}
+ISLAND_TREATMENTS = {'after', 'revert', 'partial', 'undrawn'}
 # Island events that record a depiction or a presence change nothing that an edition draws.
 UNCHANGING = {'depiction', 'presence'}
 
@@ -193,16 +193,22 @@ def year(value):
 
 def island_decisions(build, inputs, events_of=None):
     """The c. 1600 decision for each island event, by area. Every event of an area with a 1500 or c. 1729 input whose
-    dates reach past 1600 and begin by 1729 must be decided, other than a depiction or a record of presence."""
+    dates reach past 1600 and begin by 1729 must be decided, other than a depiction or a record of presence. The build's
+    `unlisted` rows decide the changes between 1500 and c. 1729 that the area's input dates but no event row records,
+    such as a bell tower dated in a height note; they join the decisions under their own ids."""
     events_of = events_of or (lambda area: json.loads((ISLANDS / f'{area}-events.json').read_text())['events'])
-    decided = build['islands']['events']
+    listed = build['islands']['events']
+    unlisted = build['islands'].get('unlisted', {})
+    decided = {area: {**listed.get(area, {}), **unlisted.get(area, {})} for area in sorted({*listed, *unlisted})}
     for area, rows in decided.items():
         for event_id, row in rows.items():
             if row['treatment'] not in ISLAND_TREATMENTS:
                 raise ValueError(f'{area} {event_id}: unknown c. 1600 treatment {row["treatment"]}')
-            needed = 'note' if row['treatment'] == 'revert' else 'reason'
+            needed = 'note' if row['treatment'] in ('revert', 'partial') else 'reason'
             if needed not in row:
                 raise ValueError(f'{area} {event_id}: a {row["treatment"]} decision needs a {needed}')
+            if event_id in unlisted.get(area, {}) and row['treatment'] not in ('revert', 'partial'):
+                raise ValueError(f'{area} {event_id}: an unlisted change is recorded only to revert it or draw it in part')
     for area, data in inputs.items():
         editions = data['editions']
         if '1500' not in editions and 'c1729' not in editions:
@@ -217,9 +223,12 @@ def island_decisions(build, inputs, events_of=None):
             end = latest if latest is not None else earliest
             if start is not None and start <= 1729 and end > 1600 and event['id'] not in decided.get(area, {}):
                 raise ValueError(f'{area} {event["id"]}: dated {earliest}–{latest} without a c. 1600 decision')
-        unknown = set(decided.get(area, {})) - known
+        unknown = set(listed.get(area, {})) - known
         if unknown:
             raise ValueError(f'{area}: c. 1600 decides events the area does not record: {sorted(unknown)}')
+        twice = set(unlisted.get(area, {})) & known
+        if twice:
+            raise ValueError(f'{area}: unlisted changes that an event row records: {sorted(twice)}')
         for event_id, row in decided.get(area, {}).items():
             late = editions.get('c1729', {})
             named = {'blockGroups': {item['id'] for item in late.get('blockGroups', [])}, 'keep': set(late.get('keep', [])),
@@ -234,7 +243,7 @@ def island_decisions(build, inputs, events_of=None):
 
 def island_landmarks(decided, inputs):
     """The landmark states of each island area in c. 1600: those of c. 1729, with the 1500 state, or none, where c. 1600
-    reverts a later change."""
+    reverts a later change, and the state a partial decision names."""
     states = {}
     for area, data in inputs.items():
         editions = data['editions']
@@ -245,6 +254,10 @@ def island_landmarks(decided, inputs):
         early = editions.get('1500', {}).get('landmarks', {})
         late = editions['c1729'].get('landmarks', {})
         chosen = {name: early.get(name) if name in reverted else state for name, state in late.items()}
+        # A partial decision names the state c. 1600 draws, which neither neighbour draws.
+        for row in decided.get(area, {}).values():
+            if row['treatment'] == 'partial':
+                chosen.update(row['landmarks'])
         states[area] = {name: state for name, state in sorted(chosen.items()) if state is not None}
     return states
 

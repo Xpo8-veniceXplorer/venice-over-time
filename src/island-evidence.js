@@ -8,6 +8,7 @@ import readerInputs from '../research/data/islands/reader-inputs.json' with { ty
 import { addReference, bilingual as bi } from './evidence-sources.js'
 import { editionSlot, evidenceAttributes } from './evidence-editions.js'
 import { minorIslandsFeatureIds } from './minor-islands-evidence.js'
+import { lidoFeatureIds } from './lido-evidence.js'
 
 export const islandAreas = {
   murano: { name: 'Murano', label: bi('Murano', 'Murano'),
@@ -108,6 +109,12 @@ const c1600Reverts = {
     ' Il campanile di San Martino è la torre precedente del 1500, poiché quella attuale data dal 1703–1714.'),
 }
 
+// The c. 1600 note of an island area whose c. 1729 note describes buildings c. 1600 does not draw.
+const c1600Notes = {
+  lido: bi('c. 1600 is built back from c. 1729 by the city’s rule. As in 1500 and c. 1729, Malamocco village is a block group on its old core’s land, with Santa Maria Assunta on its own outline. Santa Maria Elisabetta, which c. 1729 draws as the parish church of 1627 consecrated in 1671, and Malamocco’s bell tower, which Levi dates to the seventeenth century, are not drawn: their forms in 1600 are not recorded. San Nicolò is its detailed site: the Romanesque basilica and the monastery round the cloister of 1530, with the dormitory raised in 1584, before the church of 1627–1628. Held: the scattered farmhouses, the barracks of 1591–1596 and every building that only Denaix shows. The shore before the Murazzi is not dated, so today’s stands. Both jetties are water, and the north tip’s beach is today’s, a placeholder (D); the Batteria Rocchetta’s moat and the modern pools are ground.',
+    'Il 1600 circa è ricostruito a ritroso dal 1729 circa con la regola della città. Come nel 1500 e nel 1729 circa, il paese di Malamocco è un gruppo di isolati sul terreno del suo nucleo antico, con Santa Maria Assunta sulla propria sagoma. Santa Maria Elisabetta, che il 1729 circa disegna come la chiesa parrocchiale del 1627 consacrata nel 1671, e il campanile di Malamocco, che Levi data al Seicento, non sono disegnati: le loro forme nel 1600 non sono documentate. San Nicolò è il suo sito di dettaglio: la basilica romanica e il monastero attorno al chiostro del 1530, con il dormitorio sopraelevato nel 1584, prima della chiesa del 1627–1628. In sospeso: le case coloniche sparse, la caserma del 1591–1596 e ogni edificio che mostra solo Denaix. La riva prima dei Murazzi non è datata, perciò resta quella odierna. Entrambi i moli sono acqua, e la spiaggia della punta nord è quella odierna, un segnaposto (D); il fossato della Batteria Rocchetta e le piscine moderne sono terreno.'),
+}
+
 /**
  * An island area's c. 1600 entry, built back from its c. 1729 input as the city is (scripts/period_city/c1600.py), or
  * undefined where the area has no c. 1729 input.
@@ -116,6 +123,8 @@ const c1600Reverts = {
 function builtBack(areaId) {
   const entry = inputs[areaId].editions.c1729
   if (!entry) return undefined
+  const own = c1600Notes[/** @type {keyof typeof c1600Notes} */ (areaId)]
+  if (own) return { ...entry, note: own }
   const reverted = c1600Reverts[/** @type {keyof typeof c1600Reverts} */ (areaId)] ?? bi('', '')
   return {
     ...entry,
@@ -131,7 +140,7 @@ function builtBack(areaId) {
 export function islandCoverage(areaId, eraId) {
   const file = `research/data/islands/${areaId}.json`
   // The landmarks an area models in the edition.
-  const landmarkIds = areaId === 'minor-islands' ? minorIslandsFeatureIds(eraId) : []
+  const landmarkIds = areaId === 'minor-islands' ? minorIslandsFeatureIds(eraId) : areaId === 'lido' ? lidoFeatureIds(eraId) : []
   const entry = eraId === 'c1600' ? builtBack(areaId) : inputs[areaId].editions[eraId]
   if (entry) {
     // The edition's dated input: its note, grades and sources are those of every island wall it places.

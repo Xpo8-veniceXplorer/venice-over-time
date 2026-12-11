@@ -111,8 +111,21 @@ class Islands(unittest.TestCase):
         decided = c1600.island_decisions(BUILD, ISLAND_INPUTS)
         self.assertEqual(decided['murano']['palazzo-giustinian-bishops']['treatment'], 'revert')
         self.assertEqual(decided['burano-torcello']['bt-burano-campanile-1703']['treatment'], 'revert')
-        # The Lido has no dated input before Today, so its events need no decision.
-        self.assertNotIn('lido', decided)
+        self.assertEqual(decided['lido']['san-nicolo-church-1627']['treatment'], 'partial')
+        # A change that the input dates but no event row records joins the decisions under its own id.
+        self.assertEqual(decided['lido']['malamocco-bell-tower']['treatment'], 'revert')
+
+    def test_an_unlisted_change_that_an_event_row_records_is_refused(self):
+        build = copy.deepcopy(BUILD)
+        build['islands']['unlisted']['lido']['forte-alberoni'] = build['islands']['unlisted']['lido']['malamocco-bell-tower']
+        with self.assertRaisesRegex(ValueError, 'forte-alberoni'):
+            c1600.island_decisions(build, ISLAND_INPUTS)
+
+    def test_an_unlisted_change_only_reverts_or_draws_in_part(self):
+        build = copy.deepcopy(BUILD)
+        build['islands']['unlisted']['lido']['malamocco-bell-tower'] = {'treatment': 'after', 'reason': {'en': 'x', 'it': 'x'}}
+        with self.assertRaisesRegex(ValueError, 'malamocco-bell-tower'):
+            c1600.island_decisions(build, ISLAND_INPUTS)
 
     def test_an_undecided_island_event_is_refused(self):
         build = copy.deepcopy(BUILD)
@@ -135,8 +148,9 @@ class Islands(unittest.TestCase):
         self.assertEqual(states['burano-torcello']['san-martino-burano'], 'rebuilt')
         self.assertEqual(states['sant-erasmo'], {'forte-sant-andrea': 'visentini-view', 'tezon-grande': 'standing'})
         self.assertEqual(states['murano'], {'murano-donato': 'pre-restoration'})
+        # A partial decision names the state that neither neighbour draws.
+        self.assertEqual(states['lido'], {'san-nicolo': 'romanesque-cloister'})
         self.assertEqual(states['minor-islands'], {'poveglia-bell-tower': 'present', 'san-lazzaro-degli-armeni': 'held'})
-        self.assertNotIn('lido', states)
 
     def test_a_reverted_landmark_with_no_1500_state_is_not_drawn(self):
         decided = {'sant-erasmo': {'x': {'treatment': 'revert', 'landmarks': ['tezon-grande'], 'note': {}}}}

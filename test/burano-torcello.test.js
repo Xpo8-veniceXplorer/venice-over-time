@@ -6,7 +6,7 @@ import { Box3, Mesh } from 'three'
 import { featureEvidence } from '../src/city-evidence.js'
 import { landmarkDefinitions } from '../src/city-landmarks.js'
 import { sanMartinoLean, sanMartinoTower, sanMartinoTowerId, sanMartinoId, santaCaterinaTowerId } from '../src/burano-torcello-sites.js'
-import { santaCaterinaTower } from '../src/burano-torcello-evidence.js'
+import { santaCaterinaTower, siteStates } from '../src/burano-torcello-evidence.js'
 import { landmarkMaterialId } from '../src/engraving.js'
 import { islandSurfaceRevisions } from '../src/island-evidence.js'
 import { editionAtSlot } from '../src/evidence-editions.js'
@@ -54,11 +54,17 @@ test('before 1997 the area draws only its dated landmarks and holds every ordina
     }
   }
   assert.deepEqual(failures, [])
+  // No open dated source bounds Burano's or Mazzorbo's fabric at block scale either (review round 1 of #429).
+  for (const era of eras.slice(0, 7)) assert.equal(input.editions[era].blockGroups, undefined, era)
   // Santa Caterina of Mazzorbo, rebuilt in 1283–1291, stands from 1500; the Cappuccine church of 1533 from c. 1600, built
   // back from c. 1729.
   const standing = id => walls.filter(wall => wall.building_id === id).map(wall => editionAtSlot(wall.first))
   assert.ok(standing('island-ctrn-cde82aba-f223-4e7f-9ee2-2fdc1f3f5ff8').includes('1500'))
   assert.ok(standing('island-ctrn-1db151eb-2212-4ff3-9bb1-04bd96691831').includes('c1600'))
+})
+
+test('the scene’s site states are the dated input’s landmark states', () => {
+  for (const era of eras) assert.deepEqual(siteStates(era), input.editions[era === 'today' ? '1997' : era].landmarks, era)
 })
 
 test('1997 draws the islands checked on the 1994–1998 orthophoto, with De Carlo’s housing and without the cleared Mazzorbo site', () => {

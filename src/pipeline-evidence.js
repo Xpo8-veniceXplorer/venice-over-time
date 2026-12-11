@@ -53,6 +53,10 @@ const forms = {
   block: bi('Roof unit of a block carried back from the 1808 cadastre', 'Unità di tetto di un isolato desunto dal catasto del 1808'),
   'block-group': bi('Block traced from a period source', 'Isolato da un tracciato d’epoca'),
   typology: bi('Ordinary building, height from the storey rule', 'Edificio ordinario, altezza dalla regola dei piani'),
+  // An island wall whose dated input carries the Today height back, or gives the building a height of its own
+  // (research/notes/city/islands-bake.md).
+  'island-persisted': bi('Building carried back from its Today outline and height', 'Edificio riportato dalla sua sagoma e altezza odierne'),
+  'island-height': bi('Building with a height from a dated source', 'Edificio con un’altezza da una fonte datata'),
   // A storey-rule wall whose height a dated photograph replaces (research/data/period-city/height-overrides.json).
   photographed: bi('Ordinary building, height from a dated photograph', 'Edificio ordinario, altezza da una fotografia datata'),
   'kept-tall': bi('Church, tower or tall building kept from the modern outline', 'Chiesa, torre o edificio alto dalla sagoma moderna'),

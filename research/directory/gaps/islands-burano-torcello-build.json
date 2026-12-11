@@ -67,5 +67,83 @@
         "https://services1.arcgis.com/eXYpYpb2YAyfczgX/arcgis/rest/services/foto_aeree_vista/FeatureServer/1"
       ]
     }
+  },
+  {
+    "id": "islands-burano-torcello-build-burano-blocks",
+    "areaEditions": [
+      "burano-torcello/1846",
+      "burano-torcello/c1863",
+      "burano-torcello/c1886",
+      "burano-torcello/1913"
+    ],
+    "status": "source",
+    "text": {
+      "en": "Burano’s ordinary fabric is held from 1846 to 1913, as individual outlines and at block scale. Paoletti (1837, p. 128) and Venezia e le sue lagune (1847, p. 507) call the tongue of land on which it sits crammed with buildings, but give no boundary; when its built land reached today’s extent is not established; and the 1904 photographs of the Rio di Mezzo, the Piazzetta and the Rio dei Cappuccini show canal fronts whose stretches are not fitted to today’s canals, where no canal is now named Rio di Mezzo.",
+      "it": "Il tessuto ordinario di Burano è sospeso dal 1846 al 1913, come sagome singole e alla scala degli isolati. Paoletti (1837, p. 128) e Venezia e le sue lagune (1847, p. 507) dicono la lingua di terra su cui siede gremita di fabbriche, ma non danno un limite; non è accertato quando il costruito raggiunse l’estensione odierna; e le fotografie del 1904 del Rio di Mezzo, della Piazzetta e del Rio dei Cappuccini mostrano fronti sui canali i cui tratti non sono adattati ai canali odierni, nessuno dei quali si chiama oggi Rio di Mezzo."
+    },
+    "settle": {
+      "en": "The Austrian sheets of the Burano group once human-only action 30 clears them; an IGM 1:25,000 sheet of the islands of the 1880s, none of which was found online; or a fit of the 1904 photographs to today’s canals and bridges, which would bound the fronts they show in 1913.",
+      "it": "I fogli austriaci del gruppo di Burano quando l’azione umana 30 li avrà autorizzati; una tavoletta IGM 1:25.000 delle isole degli anni Ottanta dell’Ottocento, nessuna delle quali si è trovata in rete; o un adattamento delle fotografie del 1904 ai canali e ai ponti odierni, che delimiterebbe i fronti che mostrano nel 1913."
+    },
+    "notes": [
+      "research/notes/registers/islands-burano-torcello.md"
+    ]
+  },
+  {
+    "id": "islands-burano-torcello-build-burano-c1729",
+    "areaEditions": [
+      "burano-torcello/c1729"
+    ],
+    "status": "source",
+    "text": {
+      "en": "Burano’s ordinary fabric is held about 1729. Paoletti (1837) writes that Burano, though not large, always remained very populous, which supports settlement but gives no boundary, and no view or plan of Burano of that date was found. The convents of San Mauro, San Vito and the Cappuccine stood at positions not established.",
+      "it": "Il tessuto ordinario di Burano è sospeso verso il 1729. Paoletti (1837) scrive che Burano, benché non molto estesa, si conservò sempre popolatissima, il che sostiene l’abitato ma non dà un limite, e non si è trovata alcuna veduta o pianta di Burano di quella data. I monasteri di San Mauro, San Vito e delle Cappuccine sorgevano in posizioni non accertate."
+    },
+    "settle": {
+      "en": "A dated plan or view of Burano between 1700 and 1810, or the Napoleonic sheets of census district 2704219 read for their survey dates, built parcels and the convents’ positions.",
+      "it": "Una pianta o veduta datata di Burano fra il 1700 e il 1810, o i fogli napoleonici del comune censuario 2704219 letti per date di rilievo, particelle costruite e posizioni dei monasteri."
+    },
+    "notes": [
+      "research/notes/registers/islands-burano-torcello.md"
+    ]
+  },
+  {
+    "id": "islands-burano-torcello-build-mazzorbo-row",
+    "areaEditions": [
+      "burano-torcello/c1729"
+    ],
+    "status": "source",
+    "text": {
+      "en": "The Tironi–Sandi view of Mazzorbo, of about 1779, draws a row of low houses on the water of a canal beyond Santa Caterina’s domed bell tower. Its viewpoint makes a row on the south bank of the Canale di Mazzorbo east of the convent plausible, but the view is not fitted, so the row’s ends are not resolved, and the 1930s houses that might bound it to the east are a label-only location. The row is held, and its presence about 1729 is unresolved.",
+      "it": "La veduta Tironi–Sandi di Mazzorbo, del 1779 circa, disegna una fila di case basse sull’acqua di un canale oltre il campanile a cupola di Santa Caterina. Il punto di vista rende plausibile una fila sulla riva sud del canale di Mazzorbo a est del monastero, ma la veduta non è adattata, perciò gli estremi della fila non sono risolti, e le case degli anni Trenta che potrebbero delimitarla a est sono un luogo solo indicativo. La fila è sospesa e la sua presenza verso il 1729 resta irrisolta."
+    },
+    "settle": {
+      "en": "A fit of the view with held-out points on Santa Caterina’s tower and the canal’s banks, or the Napoleonic sheets of Mazzorbo read for the houses along the canal.",
+      "it": "Un adattamento della veduta con punti di controllo esclusi sul campanile di Santa Caterina e sulle rive del canale, o i fogli napoleonici di Mazzorbo letti per le case lungo il canale."
+    },
+    "notes": [
+      "research/notes/registers/islands-burano-torcello.md"
+    ]
+  },
+  {
+    "id": "islands-burano-torcello-build-unplaced-houses",
+    "areaEditions": [
+      "burano-torcello/1846",
+      "burano-torcello/c1863",
+      "burano-torcello/c1886",
+      "burano-torcello/1913"
+    ],
+    "status": "source",
+    "text": {
+      "en": "From 1846 to 1913 the accounts give Mazzorbo orchards with a few poor houses scattered on its banks (1847, 1904) and Torcello a few damaged buildings where its square was (1847), with no positions, so neither island draws them.",
+      "it": "Dal 1846 al 1913 le descrizioni danno a Mazzorbo orti con poche case povere sparse sulle rive (1847, 1904) e a Torcello pochi edifici guasti dove era la piazza (1847), senza posizioni, perciò nessuna delle due isole li disegna."
+    },
+    "settle": {
+      "en": "The Austrian sheets of the Burano group once human-only action 30 clears them, or dated photographs of the Canale di Mazzorbo and Torcello’s square fitted to today’s banks.",
+      "it": "I fogli austriaci del gruppo di Burano quando l’azione umana 30 li avrà autorizzati, o fotografie datate del canale di Mazzorbo e della piazza di Torcello adattate alle rive odierne."
+    },
+    "notes": [
+      "research/notes/registers/islands-burano-torcello.md"
+    ]
   }
 ]
