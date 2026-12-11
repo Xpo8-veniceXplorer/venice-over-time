@@ -446,13 +446,13 @@
     "url": "http://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_bn_94.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.340000%2C45.449500%2C12.366000%2C45.468000&width=1300&height=1300&format=image%2Fpng&styles=&request=GetMap&layers=OI.ORTOIMMAGINI.1994.32",
     "title": "Black-and-white orthophoto (OI.ORTOIMMAGINI.1994.32), WMS request over Murano",
     "creator": "AIMA",
-    "date": "1994–1996",
+    "date": "August 1996 at Murano, Serenella and San Mattia",
     "holder": "Ministero dell'Ambiente (Geoportale Nazionale)",
     "type": "image",
     "rights": "unverified",
     "note": {
-      "en": "An orthorectified image of the whole Murano group, extended north to take in all of Sacca San Mattia within its bank. Sacca Serenella is built over and Sacca San Mattia is open, crossed by tracks, with works and a basin on its north-east side and a sports ground on its south side. The layer is recorded as flown in August 1996 over the city; the flight-date query over Murano failed with a server error on 11 December 2026, and the redistribution terms are unresolved, so it grades presence at B, not footprints at A.",
-      "it": "Immagine ortorettificata di tutto il gruppo di Murano, estesa a nord per comprendere tutta la Sacca San Mattia entro il suo argine. Sacca Serenella è edificata e la Sacca San Mattia è aperta, attraversata da piste, con impianti e una darsena a nord-est e un campo sportivo a sud. Lo strato risulta volato nell’agosto 1996 sulla città; la richiesta della data di volo su Murano è fallita per un errore del server l’11 dicembre 2026 e i termini di ridistribuzione non sono chiariti, quindi dà la presenza di grado B, non impronte di grado A."
+      "en": "An orthorectified image of the whole Murano group. Serenella is built over and San Mattia is enclosed by a bank. On 11 December 2026 the AIMA date layer gave record 128090w and August 1996 at Murano, Serenella and San Mattia. Reuse terms and parcel comparisons remain open.",
+      "it": "Immagine ortorettificata dell’insieme di Murano. Serenella è edificata e San Mattia è entro un argine. L’11 dicembre 2026 lo strato delle date AIMA ha dato il record 128090w e agosto 1996 a Murano, Serenella e San Mattia. Restano aperti il riuso e i confronti particellari."
     }
   },
   {

@@ -173,3 +173,33 @@ test('Today keeps the islands’ modern paved campi; earlier editions pave an is
     assert.equal(pattern.value.evaluate({ zoom: 17 }, paved).name, cityGroundPattern(eraId), eraId)
   }
 })
+
+test('an island area’s dated land and reclamations stay bare in every edition; only its paved ground paves it', () => {
+  const island = kind => ({ type: 3, properties: { kind, area: 'sant-erasmo', first: 0, last: 9 } })
+  const city = kind => ({ type: 3, properties: { kind, first: 0, last: 9 } })
+  for (const eraId of editions) {
+    const style = cityStyle(eraId)
+    const ids = style.layers.map(layer => layer.id)
+    const bare = style.layers.find(layer => layer.id === 'city-island-ground')
+    const raised = style.layers.find(layer => layer.id === 'city-raised-ground')
+    // Bare ground in the plain colour, right under the dated ground, so an island's paved and garden surfaces draw over it.
+    assert.equal(ids.indexOf(bare.id) + 1, ids.indexOf(raised.id), eraId)
+    assert.equal(bare.paint['fill-pattern'], undefined, eraId)
+    assert.equal(bare.paint['fill-color'], '#c4baa9', eraId)
+    for (const kind of ['land', 'reclaimed']) {
+      assert.ok(featureFilter(bare.filter).filter({ zoom: 16 }, /** @type {any} */ (island(kind))), `${eraId} ${kind}`)
+      assert.ok(!featureFilter(raised.filter).filter({ zoom: 16 }, /** @type {any} */ (island(kind))), `${eraId} ${kind}`)
+      // The city's own land and reclamations keep their paving and earth.
+      assert.ok(!featureFilter(bare.filter).filter({ zoom: 16 }, /** @type {any} */ (city(kind))), `${eraId} ${kind}`)
+      assert.ok(featureFilter(raised.filter).filter({ zoom: 16 }, /** @type {any} */ (city(kind))), `${eraId} ${kind}`)
+    }
+    for (const kind of ['paved', 'garden']) {
+      assert.ok(featureFilter(raised.filter).filter({ zoom: 16 }, /** @type {any} */ (island(kind))), `${eraId} ${kind}`)
+    }
+    // The inspection modes grade island land with the rest of the dated ground.
+    const graded = cityStyle(eraId, { grade: 'appearance' })
+    assert.equal(graded.layers.some(layer => layer.id === 'city-island-ground'), false, eraId)
+    const gradedRaised = graded.layers.find(layer => layer.id === 'city-raised-ground')
+    assert.ok(featureFilter(gradedRaised.filter).filter({ zoom: 16 }, /** @type {any} */ (island('land'))), eraId)
+  }
+})

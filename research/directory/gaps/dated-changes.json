@@ -40,8 +40,8 @@
     ],
     "status": "source",
     "text": {
-      "en": "119 of the 230 dated changes in the event list have neither a primary record nor two independent sources that support both ends of their range, so their dates stay at grade C. Each one’s corroborationPending field in research/data/period-city/events.json says what is missing.",
-      "it": "119 delle 230 trasformazioni datate dell’elenco degli eventi non hanno né un documento primario né due fonti indipendenti che sostengano entrambi gli estremi dell’intervallo, perciò le loro date restano al grado C. Per ciascuna il campo corroborationPending di research/data/period-city/events.json indica che cosa manca."
+      "en": "The review confirms that 119 of the 230 dated changes still carry corroborationPending, including 91 construction, 12 demolition, six reclamation, four canal fills, and two each of quays, canal cuts and bridges. The Gazzetta dates the Accademia vote and opening separately; the prior joint Zucchetta references remain a single lineage for fills; and Tassini p. 57 distinguishes San Mattio’s tower demolition from the removal of its church. These checks leave the respective works-date, location or independence conditions open.",
+      "it": "La verifica conferma che 119 delle 230 trasformazioni datate hanno ancora corroborationPending, tra cui 91 costruzioni, 12 demolizioni, sei colmate, quattro interramenti, due rive, due scavi di canali e due ponti. La Gazzetta data separatamente la delibera e l’apertura dell’Accademia; i rinvii comuni a Zucchetta restano una sola tradizione per gli interramenti; Tassini p. 57 distingue la demolizione della torre di San Mattio da quella della chiesa. Restano aperte le rispettive condizioni di data, posizione o indipendenza."
     },
     "settle": {
       "en": "For each event, a primary record, such as a works record, decree, dated survey, dated photograph or contemporary report, or a second source independent of the first that dates both ends of its range.",
@@ -49,7 +49,8 @@
     },
     "notes": [
       "research/notes/city/event-sources-audit.md",
-      "research/notes/city/period-city-events.md"
+      "research/notes/city/period-city-events.md",
+      "research/notes/registers/gaps-cartography-city-history.md"
     ]
   }
 ]
