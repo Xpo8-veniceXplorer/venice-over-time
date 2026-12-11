@@ -17,6 +17,10 @@ import { editions } from '../src/catalog.js'
 import { editionAtSlot, editionBit, editionSlot, editionTable, evidenceEditionIds } from '../src/evidence-editions.js'
 import { cityStyle } from '../src/city-style.js'
 import { landmarkDefinitions } from '../src/city-landmarks.js'
+import { featureEvidence } from '../src/city-evidence.js'
+import { appearanceFor } from '../src/period-materials.js'
+import { basilicaId, dogesPalaceId, loggettaId, piazzettaColumnsId } from '../src/san-marco-models.js'
+import cutouts from '../research/data/period-city/landmark-cutouts.json' with { type: 'json' }
 import { editionIds } from '../scripts/research-directory.mjs'
 import { plannedReviewRecords } from '../scripts/review-cameras.mjs'
 
@@ -139,4 +143,30 @@ test('nothing stands in c. 1600 before its date', () => {
   assert.ok(landmarks.has('il-redentore'))
   assert.match(landmarks.get('ponte-di-rialto').build(false).name, /stone|pietra/i)
   assert.equal(appearance.editions.c1600, appearance.editions['1500'])
+})
+
+test('the San Marco models stand in c. 1600 in their 1600 state, with no podium, gate or Ponte dei Sospiri', () => {
+  // The palace's evidence and appearance follow c. 1729's except where the model changes: the bridge is not drawn.
+  const palace = featureEvidence('c1600', dogesPalaceId)
+  assert.match(palace.attributes.date.note.en, /not drawn/)
+  assert.match(palace.attributes.date.note.it, /non è disegnato/)
+  assert.doesNotMatch(featureEvidence('c1729', dogesPalaceId).attributes.date.note.en, /not drawn/)
+  // The Loggetta stands without the podium and portals of 1663 or Gai's gate of 1735–37.
+  const loggetta = featureEvidence('c1600', loggettaId)
+  assert.doesNotMatch(loggetta.attributes.position.note.en, /podium in front/)
+  assert.doesNotMatch(loggetta.attributes.appearance.note.en, /gate/)
+  assert.match(loggetta.attributes.date.note.en, /came later/)
+  assert.match(featureEvidence('c1729', loggettaId).attributes.position.note.en, /podium in front/)
+  // Every model graded A, B or C, and each takes its appearance in c. 1600.
+  for (const id of [dogesPalaceId, basilicaId, piazzettaColumnsId, loggettaId]) {
+    for (const [attribute, { grade }] of Object.entries(featureEvidence('c1600', id).attributes)) {
+      assert.match(grade, id === piazzettaColumnsId && attribute === 'roof' ? /^N$/ : /^[ABC]$/, `${id} ${attribute}`)
+    }
+  }
+  assert.equal(appearanceFor('c1600', 'loggetta-del-sansovino').wall.value, 'marble')
+  assert.equal(appearanceFor('c1600', 'ponte-di-rialto').facade.value, 'rialto-stone-bridge')
+  // The models draw themselves over the tiles rather than through a cut-out, so no landmark reverts for them.
+  const sites = new Set(Object.keys(cutouts.sites))
+  for (const id of [dogesPalaceId, basilicaId, piazzettaColumnsId, loggettaId]) assert.ok(!sites.has(id), id)
+  for (const { cutouts: names } of Object.values(build.landmarkReverts)) for (const name of names) assert.ok(sites.has(name), name)
 })

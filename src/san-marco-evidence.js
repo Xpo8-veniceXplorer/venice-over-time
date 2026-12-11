@@ -2,8 +2,10 @@
 import { addReference, bilingual as bi } from './evidence-sources.js'
 import './pipeline-evidence.js'
 import { basilicaId, dogesPalaceId, loggettaId, piazzettaColumnsId } from './san-marco-models.js'
+import { editionTable } from './evidence-editions.js'
 
-const cityEditions = ['1500', 'c1729', '1846', 'c1863', 'c1886', '1913', '1997', 'today']
+// The city editions with their years: the models take their state by year (src/landmark-doges-palace.js, src/landmark-piazzetta.js).
+const years = new Map(editionTable.map(({ id, year }) => [id, year]))
 const sighs = addReference('ponte-dei-sospiri-itwiki', 'Ponte dei Sospiri', 'Wikipedia (it)',
   'https://it.wikipedia.org/wiki/Ponte_dei_Sospiri', {
     rights: bi('Secondary account cited for the date and position of the bridge.', 'Fonte secondaria citata per la data e la posizione del ponte.'),
@@ -54,8 +56,9 @@ function palaceEvidence(eraId) {
     : attribute('C', ['muve-guide', 'canaletto-molo-1743'], bi(
       'The arcade, the loggia, the lozenge wall and the parapet are carried from Canaletto’s 1743 view, as MUVE records that the restorations kept the palace’s appearance. The bay counts, window positions and balconies are schematic.',
       'Il portico, la loggia, il paramento a losanghe e la merlatura sono ripresi dalla veduta di Canaletto del 1743, poiché MUVE ricorda che i restauri conservarono l’aspetto del palazzo. Il numero delle campate, la posizione delle finestre e i poggioli sono schematici.'))
-  const bridge = eraId !== '1500'
-  const sourceIds = [...new Set([...outline, 'arpav-ctrn-edifici', 'muve-history', ...appearance.sourceIds, ...(bridge ? [prisons, sighs] : [])])]
+  // The model draws the Ponte dei Sospiri from 1603, the later end of the encyclopaedia's 1600–1603.
+  const bridge = Number(years.get(eraId)) >= 1603
+  const sourceIds = [...new Set([...outline, 'arpav-ctrn-edifici', 'muve-history', ...appearance.sourceIds, ...(eraId !== '1500' ? [prisons, sighs] : [])])]
   const attributes = {
     position: attribute(modern ? 'B' : 'C', outline, placement),
     footprint: attribute(modern ? 'B' : 'C', outline, placement),
@@ -66,9 +69,11 @@ function palaceEvidence(eraId) {
       'The roofs are the wings’ hipped and gabled lead roofs from the city tiles. MUVE names the Piombi prisons after the lead roof.',
       'I tetti sono le coperture in piombo a padiglione e a capanna delle ali nei tasselli della città. MUVE ricorda che le prigioni dei Piombi prendono nome dal tetto di piombo.')),
     appearance,
-    date: attribute('B', ['muve-history', 'muve-guide', ...(bridge ? [prisons, sighs] : [])], eraId === '1500'
+    date: attribute('B', ['muve-history', 'muve-guide', ...(eraId !== '1500' ? [prisons, sighs] : [])], eraId === '1500'
       ? bi('MUVE dates the basin wing from 1340, the Piazzetta wing from 1424 and the Porta della Carta to its completion by the Bon. In 1500 the canal wing was being rebuilt after the 1483 fire, so its finished mass stands in, without its front.',
         'MUVE data l’ala sul bacino dal 1340, l’ala sulla Piazzetta dal 1424 e la Porta della Carta al suo completamento a opera dei Bon. Nel 1500 l’ala sul rio era in ricostruzione dopo l’incendio del 1483, perciò il suo volume compiuto la sostituisce, senza il fronte.')
+      : !bridge ? bi('MUVE dates the basin wing from 1340, the Piazzetta wing from 1424 and the canal wing to 1483–1565. In 1600 the New Prisons were still rising across the Rio di Palazzo, and the Ponte dei Sospiri, dated 1600–1603 by the Italian encyclopaedia and 1614 by MUVE, is not drawn.',
+        'MUVE data l’ala sul bacino dal 1340, l’ala sulla Piazzetta dal 1424 e l’ala sul rio al 1483–1565. Nel 1600 le Prigioni Nuove erano ancora in costruzione oltre il Rio di Palazzo, e il Ponte dei Sospiri, datato al 1600–1603 dalla voce enciclopedica italiana e al 1614 da MUVE, non è disegnato.')
       : bi('MUVE dates the basin wing from 1340, the Piazzetta wing from 1424 and the canal wing to 1483–1565. The Ponte dei Sospiri joined the palace to the New Prisons by 1614, the date MUVE gives; the Italian encyclopaedia entry dates it to 1600–1603. Its form is drawn schematically.',
         'MUVE data l’ala sul bacino dal 1340, l’ala sulla Piazzetta dal 1424 e l’ala sul rio al 1483–1565. Il Ponte dei Sospiri collegò il palazzo alle Prigioni Nuove entro il 1614, data indicata da MUVE; la voce enciclopedica italiana lo data al 1600–1603. La sua forma è resa in modo schematico.')),
   }
@@ -148,8 +153,13 @@ function columnsEvidence() {
 function loggettaEvidence(eraId) {
   const modern = eraId === '1997' || eraId === 'today'
   const rebuilt = eraId === '1913' || modern
-  const placement = bi('The Loggetta stands against the east face of the Campanile on the outline OpenStreetMap maps, with its podium in front.',
+  // The podium and portals date from 1663 and Gai's gate from 1735–37 (src/landmark-piazzetta.js).
+  const podium = Number(years.get(eraId)) >= 1663
+  const gate = Number(years.get(eraId)) >= 1737
+  const placement = podium ? bi('The Loggetta stands against the east face of the Campanile on the outline OpenStreetMap maps, with its podium in front.',
     'La Loggetta si addossa alla faccia est del Campanile sulla sagoma cartografata da OpenStreetMap, con il podio davanti.')
+    : bi('The Loggetta stands against the east face of the Campanile on the outline OpenStreetMap maps.',
+      'La Loggetta si addossa alla faccia est del Campanile sulla sagoma cartografata da OpenStreetMap.')
   return record(loggettaId, rebuilt ? bi('Loggetta, rebuilt in 1912', 'Loggetta, ricostruita nel 1912') : bi('Loggetta', 'Loggetta'),
     bi('Sansovino’s Loggetta: three arches between paired columns, an attic with reliefs and a balustraded podium.',
       'La Loggetta del Sansovino: tre arcate tra colonne binate, un attico con rilievi e un podio con balaustra.'), {
@@ -159,19 +169,22 @@ function loggettaEvidence(eraId) {
         'La sommità di 9,6 m segue l’altezza di 9 m di OpenStreetMap e la balaustra di coronamento. Le quote dell’ordine e dell’attico sono schematiche.')),
       roof: attribute('C', [loggettaPage], bi('A flat top behind the crowning balustrade, which the Procuratoria does not describe.',
         'Una copertura piana dietro la balaustra di coronamento, che la Procuratoria non descrive.')),
-      appearance: attribute('C', [loggettaPage], bi(
-        `The Procuratoria describes three great arches with composite columns, four niches with bronze statues, marble reliefs and the balustraded podium opened in 1663, when the side arches became portals.${eraId === 'c1729' ? '' : ' Antonio Gai’s bronze gate closes the podium from 1735–37.'}${rebuilt ? ' Since the 1912 rebuilding the side walls are faced with marble.' : ' The side walls are brick until the 1912 rebuilding.'}`,
-        `La Procuratoria descrive tre grandi arcate con colonne d’ordine composito, quattro nicchie con statue in bronzo, rilievi in marmo e il podio con balaustra aperto nel 1663, quando le arcate laterali divennero portali.${eraId === 'c1729' ? '' : ' Il cancello in bronzo di Antonio Gai chiude il podio dal 1735–37.'}${rebuilt ? ' Dalla ricostruzione del 1912 i fianchi sono rivestiti di marmo.' : ' I fianchi sono in laterizio fino alla ricostruzione del 1912.'}`)),
+      appearance: attribute('C', [loggettaPage], podium ? bi(
+        `The Procuratoria describes three great arches with composite columns, four niches with bronze statues, marble reliefs and the balustraded podium opened in 1663, when the side arches became portals.${gate ? ' Antonio Gai’s bronze gate closes the podium from 1735–37.' : ''}${rebuilt ? ' Since the 1912 rebuilding the side walls are faced with marble.' : ' The side walls are brick until the 1912 rebuilding.'}`,
+        `La Procuratoria descrive tre grandi arcate con colonne d’ordine composito, quattro nicchie con statue in bronzo, rilievi in marmo e il podio con balaustra aperto nel 1663, quando le arcate laterali divennero portali.${gate ? ' Il cancello in bronzo di Antonio Gai chiude il podio dal 1735–37.' : ''}${rebuilt ? ' Dalla ricostruzione del 1912 i fianchi sono rivestiti di marmo.' : ' I fianchi sono in laterizio fino alla ricostruzione del 1912.'}`)
+        : bi('The Procuratoria describes three great arches with composite columns, four niches with bronze statues and marble reliefs. Before 1663 the three arches stood open and there was no podium, so neither the podium nor the portals of 1663 are drawn. The side walls are brick until the 1912 rebuilding.',
+          'La Procuratoria descrive tre grandi arcate con colonne d’ordine composito, quattro nicchie con statue in bronzo e rilievi in marmo. Prima del 1663 le tre arcate erano aperte e il podio non esisteva, perciò né il podio né i portali del 1663 sono disegnati. I fianchi sono in laterizio fino alla ricostruzione del 1912.')),
       date: attribute('B', [loggettaPage], rebuilt
         ? bi('Built in 1537–1549, buried by the Campanile’s collapse on 14 July 1902 and rebuilt with its own material by 1912.',
           'Costruita nel 1537–1549, sepolta dal crollo del Campanile il 14 luglio 1902 e ricostruita con il suo materiale entro il 1912.')
-        : bi('Built in 1537–1549; the podium dates from 1663.', 'Costruita nel 1537–1549; il podio risale al 1663.')),
+        : podium ? bi('Built in 1537–1549; the podium dates from 1663.', 'Costruita nel 1537–1549; il podio risale al 1663.')
+          : bi('Built in 1537–1549; the podium of 1663 came later.', 'Costruita nel 1537–1549; il podio del 1663 venne dopo.')),
     })
 }
 
 /** The evidence of a San Marco model in a city edition, if `id` is one. @param {string} eraId @param {string} id */
 export function sanMarcoModelEvidence(eraId, id) {
-  if (!cityEditions.includes(eraId)) return undefined
+  if (!years.has(eraId)) return undefined
   if (id === dogesPalaceId) return palaceEvidence(eraId)
   if (id === basilicaId) return basilicaEvidence(eraId)
   if (id === piazzettaColumnsId) return columnsEvidence()
