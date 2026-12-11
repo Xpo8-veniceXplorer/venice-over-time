@@ -26,6 +26,8 @@ import { LandmarkGeometry } from './landmark-geometry.js'
 import { muranoDonatoLandmarks } from './murano-donato-editions.js'
 import { arsenaleGate } from './scene-location.js'
 import { buranoTorcelloLandmarks } from './burano-torcello-sites.js'
+import { santAndreaFort } from './sant-andrea-fort.js'
+import { santErasmoWorks } from './sant-erasmo-works.js'
 
 const years = new Map(editions('en').map(({ id, year }) => [id, year]))
 
@@ -328,6 +330,10 @@ export function landmarkDefinitions(eraId) {
   landmarks.push(...buranoTorcelloLandmarks(eraId))
   landmarks.push(...minorIslandsLandmarks(eraId))
   landmarks.push(...muranoDonatoLandmarks(eraId))
+  // The Sant'Andrea fort, the sant-erasmo area's detailed site, and its named structures, in the forms its dated input records.
+  const fort = santAndreaFort(eraId)
+  if (fort) landmarks.push(fort)
+  landmarks.push(...santErasmoWorks(eraId))
   return landmarks
 }
 
