@@ -116,11 +116,18 @@ function drawnShadow(polygon, top, base, level, groundAt) {
   return { points, share: area(kept) / area(whole) }
 }
 
-/** The cell holding a point, in Mercator units. */
-function cellAt(cells, [x, y]) {
-  return cells.find(({ box: [left, top, right, bottom], edges }) => x >= left && x <= right && y >= top && y <= bottom &&
-    edges.filter(([ax, ay, bx, by]) => (ay > y) !== (by > y) && x < ax + (y - ay) * (bx - ax) / (by - ay)).length % 2)
+/** The cell holding each point of a row at Mercator `y`, by x, with each cell's crossings of the row worked out once. */
+function cellsAlong(cells, y) {
+  const spans = cells.filter(({ box }) => y >= box[1] && y <= box[3]).map(cell => ({
+    cell,
+    crossings: cell.edges.filter(([, ay, , by]) => (ay > y) !== (by > y)).map(([ax, ay, bx, by]) => ax + (y - ay) * (bx - ax) / (by - ay)),
+  }))
+  return (/** @type {number} */ x) => spans.find(({ cell: { box }, crossings }) => x >= box[0] && x <= box[2] &&
+    crossings.filter(crossing => x < crossing).length % 2)?.cell
 }
+
+/** The cell holding a point, in Mercator units. */
+const cellAt = (cells, [x, y]) => cellsAlong(cells, y)(x)
 
 /** The lowest and highest of many numbers. */
 const extent = (/** @type {number[]} */ values) => values.reduce(([low, high], value) =>
@@ -272,9 +279,11 @@ test('the terraces raise the water only as quays and steepen no other bank beyon
               const [left, top] = [0, 1].map(axis => Math.max(0, Math.ceil((box[axis] - reach) / step) - [x, y][axis] * size))
               const [right, bottom] = [0, 1].map(axis => Math.min(size - 1, Math.floor((box[axis + 2] + reach) / step) - [x, y][axis] * size))
               for (let row = top + top % stride; row <= bottom; row += stride) {
+                // The cells' crossings of a row are found once, and every pixel of the row is compared against them.
+                const cellOnRow = cellsAlong(cells, at(0, row)[1])
                 for (let column = left + left % stride; column <= right; column += stride) {
                   if (quay.has(row * size + column)) continue
-                  const cell = cellAt(cells, at(column, row))
+                  const cell = cellOnRow(at(column, row)[0])
                   if (cell?.height !== 0) continue
                   assert.equal(tile[row * size + column], 0, `${eraId} ${water} ${options.reading} ${cell.id} at ${column}, ${row} of ${zoom}/${key}`)
                   checked++
