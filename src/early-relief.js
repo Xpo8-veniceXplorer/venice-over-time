@@ -3,7 +3,6 @@ import { Group } from 'three'
 import { lagoonModel as model } from './early-lagoon-model.js'
 import { reliefEditions, reliefExaggeration } from './early-editions.js'
 import { earlySiteFeatures } from './early-sites.js'
-import { earlyMeshSites } from './early-style.js'
 import { shadowStep } from './key-light.js'
 import { defaultChurchReading } from './state.js'
 
@@ -277,8 +276,8 @@ const terraceCache = new Map()
 
 /**
  * The level terraces of an edition at a water level, in a reading. Each volume the reading
- * extrudes stands on one under its footprint and its ground shadow, at the surface of the cell it
- * stands on. Volumes whose terraces could not both lie level share one, at the surface of the cell
+ * extrudes or draws as a scene model stands on one under its footprint and its ground shadow, at
+ * the surface of the cell it stands on. Volumes whose terraces could not both lie level share one, at the surface of the cell
  * the largest of them stands on.
  * @param {string} eraId @param {'low' | 'working' | 'high'} water @param {Readings} [readings]
  * @returns {Terrace[]}
@@ -287,9 +286,9 @@ export function terraces(eraId, water, readings = {}) {
   const key = `${eraId}/${water}/${readingKey(readings)}`
   if (terraceCache.has(key)) return terraceCache.get(key)
   const step = 1 / 2 ** maxzoom / tileSize
-  /** @type {{members: ReturnType<typeof extrudedVolumes>, pixels: Map<string, number[]>, rise: number, level: number}[]} */
+  /** @type {{members: ReturnType<typeof standingVolumes>, pixels: Map<string, number[]>, rise: number, level: number}[]} */
   const groups = []
-  for (const volume of extrudedVolumes(eraId, readings)) {
+  for (const volume of standingVolumes(eraId, readings)) {
     // Every pixel of the zoom 14 tiles the volume's terrace covers, by its global column and row.
     const near = pixelsNear([volume.footprint, ...volume.sweeps], volume.box, 0, 0, step, Infinity)
     const pixels = new Map(near.map(pixel => [pixel.join(), pixel]))
@@ -340,16 +339,16 @@ export function terraces(eraId, water, readings = {}) {
 }
 
 /**
- * Each polygon the map extrudes in an edition's reading: its outer ring, the ground its shadow
- * sweeps from each edge (prismShadow), the point MapLibre stands it at and the area of its outer
- * ring, in Mercator units.
+ * Each polygon that stands on the relief at one point in an edition's reading: those the map
+ * extrudes, and those a scene model such as a basilica mesh draws, which stands at its anchor
+ * (onRelief). Each has its outer ring, the ground its shadow sweeps from each edge (prismShadow),
+ * the point MapLibre stands an extrusion at and the area of its outer ring, in Mercator units.
  * @param {string} eraId @param {Readings} readings
  */
-function extrudedVolumes(eraId, { reading = defaultChurchReading, arcades = '' }) {
-  const meshes = earlyMeshSites(eraId)
+function standingVolumes(eraId, { reading = defaultChurchReading, arcades = '' }) {
   return earlySiteFeatures(eraId, reading, arcades).features.flatMap(({ geometry, properties }) => {
     const top = Number(properties.height)
-    if (meshes.includes(properties.id) || !(top > (Number(properties.base) || 0))) return []
+    if (!(top > (Number(properties.base) || 0))) return []
     const polygons = geometry.type === 'Polygon' ? [geometry.coordinates] : geometry.type === 'MultiPolygon' ? geometry.coordinates : []
     return polygons.map(polygon => {
       const rings = polygon.map(ring => ring.map(([lng, lat]) => [mercatorX(lng), mercatorY(lat)]))

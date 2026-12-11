@@ -4,7 +4,9 @@ import { featureFilter } from '@maplibre/maplibre-gl-style-spec'
 import {
   footprintGround, reliefCells, reliefEditions, reliefHeight, reliefTile, revetmentSlope, terraces,
 } from '../src/early-relief.js'
-import { earlyStyle } from '../src/early-style.js'
+import { earlySceneLandmarks } from '../src/early-reconstruction.js'
+import { earlySiteFeatures } from '../src/early-sites.js'
+import { earlyMeshSites, earlyStyle } from '../src/early-style.js'
 import * as groundRelief from '../src/ground-relief.js'
 import { churchReadings, torcelloHouseReading } from '../src/state.js'
 
@@ -171,13 +173,56 @@ test('every volume before 900 stands on level ground with the shadow drawn on th
   assert.deepEqual(failures, [])
 })
 
-// Tiles are drawn per reading, so a reading's terraces hold exactly the volumes it draws.
+// A scene model, such as a basilica drawn as a mesh, stands on the relief at its anchor (onRelief), so the
+// ground must lie level under its walls as under an extrusion: at every vertex and across its footprint.
+test('every scene model on the relief stands with its walls on the ground at every water level', () => {
+  const failures = []
+  let checked = 0
+  for (const eraId of reliefEditions) {
+    for (const water of scenarios) {
+      for (const reading of churchReadings) {
+        for (const arcades of ['', torcelloHouseReading]) {
+          const { features } = earlySiteFeatures(eraId, reading, arcades, { water })
+          const outlines = new Map(features.filter(({ geometry }) => ['Polygon', 'MultiPolygon'].includes(geometry.type))
+            .map(({ geometry, properties }) => [properties.id, geometry.type === 'Polygon' ? [geometry.coordinates] : geometry.coordinates]))
+          const groundAt = (/** @type {number[]} */ point) => reliefHeight(eraId, water, point, { reading, arcades })
+          for (const { id, coordinate } of earlySceneLandmarks(eraId, features, reading, arcades, water)) {
+            if (!outlines.has(id)) continue
+            const stand = groundAt(coordinate)
+            for (const polygon of outlines.get(id)) {
+              const [sunk, buried] = extent(footprintPoints(polygon).map(point => groundAt(point) - stand))
+              if (buried > 0.3 || sunk < -0.3) {
+                failures.push(`${eraId} ${water} ${reading}${arcades ? ` ${arcades}` : ''} ${id}: ground under the walls from ${sunk.toFixed(2)} to +${buried.toFixed(2)} m of ${stand.toFixed(2)} m`)
+              }
+              checked++
+            }
+          }
+        }
+      }
+    }
+  }
+  assert.ok(checked > 0)
+  assert.deepEqual([...new Set(failures)], [])
+})
+
+/** The polygons a reading draws as scene models in place of extrusions, such as a basilica mesh. */
+function sceneModels(eraId, water, { reading, arcades }) {
+  const { features } = earlySiteFeatures(eraId, reading, arcades)
+  const drawn = new Set(earlySceneLandmarks(eraId, features, reading, arcades, water).map(({ id }) => id))
+  return features.filter(({ properties }) => earlyMeshSites(eraId).includes(properties.id) &&
+    Number(properties.height) > (Number(properties.base) || 0)).flatMap(({ geometry, properties }) => {
+    assert.ok(drawn.has(properties.id), `${eraId} ${properties.id} is drawn as a scene model`)
+    return geometry.type === 'Polygon' ? [geometry.coordinates] : geometry.type === 'MultiPolygon' ? geometry.coordinates : []
+  })
+}
+
+// Tiles are drawn per reading, so a reading's terraces hold exactly the volumes it draws: its extrusions and its scene models.
 test('each reading levels the ground under its own volumes only', () => {
   for (const eraId of reliefEditions) {
     for (const water of scenarios) {
       for (const { options, volumes } of readings(eraId, water)) {
-        assert.equal(terraces(eraId, water, options).flatMap(({ footprints }) => footprints).length, volumes.length,
-          `${eraId} ${water} ${JSON.stringify(options)}`)
+        assert.equal(terraces(eraId, water, options).flatMap(({ footprints }) => footprints).length,
+          volumes.length + sceneModels(eraId, water, options).length, `${eraId} ${water} ${JSON.stringify(options)}`)
       }
     }
   }
