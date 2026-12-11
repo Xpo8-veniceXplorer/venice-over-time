@@ -102,7 +102,7 @@ export const torcelloHouses = 'torcello-north-timber-houses'
 // Only c. 840 offers the four San Marco plans. c. 1000 draws the one plan whose records list it, Dorigo's, whatever
 // reading the link carries, and its c. 1000 evidence clears the reading.
 function visible(properties, era, reading, arcades) {
-  return properties.eras.includes(era) && (!properties.reading || era !== 'c840' || properties.reading === reading) &&
+  return properties.eras.includes(era) && (!properties.reading || era === 'c1000' || properties.reading === reading) &&
     (era !== 'c1200' || properties.id !== loredan || arcades === undefined || arcades === arcadeReading) &&
     (!properties.alternative || arcades === undefined || arcades === properties.alternative)
 }

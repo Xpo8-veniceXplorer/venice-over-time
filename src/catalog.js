@@ -180,7 +180,8 @@ function buildPlaceLists(locale) {
     const lagoon = earlyPlaces.flatMap((place) => {
       // The medieval atlas uses its own cathedral record at this coordinate.
       if (medieval && place.id === 'early-olivolo') return []
-      const observation = place.observations.findLast(({ year }) => year <= era.year)
+      // An observation with an `until` year describes no later edition.
+      const observation = place.observations.findLast(({ year, until }) => year <= era.year && !(until < era.year))
       if (!observation) return []
 
       const entry = { ...place, district: locale === 'it' ? place.districtIt : place.district, observations: [observation] }

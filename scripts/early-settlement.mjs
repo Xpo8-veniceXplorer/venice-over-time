@@ -351,6 +351,8 @@ export function buildEditions() {
     }
     // Gardens and pens on a bank where no house stood, such as the Priuli Manfrin plot of c. 1000, where the packet places
     // them: wholly on the land of their terrain cell at the working water, in a zone that keeps the houses out.
+    // The house-free banks' gardens and pens, counted into the edition's totals.
+    const bankPlots = { gardens: 0, pens: 0 }
     for (const { setting, terrainZone, plots } of W.bankYards[edition] ?? []) {
       const zone = [...P.neverZones, ...(E.neverZones ?? [])].find(({ id }) => id === setting)
       const cell = cells.find(({ zone }) => zone === terrainZone)
@@ -372,6 +374,8 @@ export function buildEditions() {
           },
         })
       }
+      bankPlots.gardens += count.garden
+      bankPlots.pens += count.pen
       profiles[setting] = { label: zone.label, note: W.bankYards.note, sources: {} }
     }
     for (const boat of yards.boats) {
@@ -424,8 +428,8 @@ export function buildEditions() {
           },
           waterAndYards: {
             ...Object.fromEntries(['boats', 'ships', 'fences', 'gardens', 'vineyards', 'pens'].map(key => [key, {
-              placed: yards.report.reduce((sum, row) => sum + row[key].placed, 0),
-              target: yards.report.reduce((sum, row) => sum + row[key].target, 0),
+              placed: yards.report.reduce((sum, row) => sum + row[key].placed, 0) + (bankPlots[key] ?? 0),
+              target: yards.report.reduce((sum, row) => sum + row[key].target, 0) + (bankPlots[key] ?? 0),
             }])),
             shipsRange: W.ships[edition]?.range ?? [0, 0],
             underWay: { ...yards.underWay, range: [0, 1].map(end => underWay.reduce((sum, { range }) => sum + range[end], 0)) },

@@ -15,7 +15,7 @@ import { earlyStyle } from '../src/early-style.js'
 import { landmarkMaterialId } from '../src/engraving.js'
 import { escape as h } from '../src/markup.js'
 import { reviewStatus } from '../src/review-status.js'
-import { churchReadings, hiddenSettlement, lidoMainlandAreaEditions, readState, settlementEditions, stateURL } from '../src/state.js'
+import { churchReadings, hiddenSettlement, insideFootprint, lidoMainlandAreaEditions, readState, settlementEditions, stateURL } from '../src/state.js'
 import { timelinePositions } from '../src/timeline.js'
 
 const between = (list, name) => {
@@ -167,16 +167,12 @@ test('c. 1000 draws Dorigo’s plan of the first San Marco whatever reading the 
 
 test('the c. 1000 Rialto forum pin stands on the forum’s ground and opens its record', () => {
   const [ring] = earlySiteFeatures('c1000').features.find(({ properties }) => properties.id === 'rialto-forum').geometry.coordinates
-  const inside = ([x, y]) => ring.slice(1).reduce((hit, [x2, y2], i) => {
-    const [x1, y1] = ring[i]
-    return (y1 > y) !== (y2 > y) && x < x1 + (y - y1) * (x2 - x1) / (y2 - y1) ? !hit : hit
-  }, false)
   const eras = editions('en')
   const era = eras.find(({ id }) => id === 'c1000')
   const state = readState('?era=c1000&view=3d&place=ponte-di-rialto', eras, allPlaces)
   for (const locale of ['en', 'it']) {
     const place = placeForEra('c1000', 'ponte-di-rialto', locale)
-    assert.ok(inside(place.coordinate), `${locale} ${place.coordinate}`)
+    assert.ok(insideFootprint(place.coordinate, ring), `${locale} ${place.coordinate}`)
     assert.equal(place.recordId, 'rialto-forum')
     assert.ok(earlyStory(era, place, nearestObservation(place, 1000), state, locale, '/').includes('data-review-feature="rialto-forum"'), locale)
   }
@@ -221,5 +217,23 @@ test('the Fusina and Sant’Ilario pins open observations of their own at c. 100
     assert.match(observation.title.en, title)
     assert.ok(observation.text.en && observation.text.it && observation.url.startsWith('https://'), id)
     assert.ok(placeForEra('c840', id).observations[0].year < 1000, id)
+  }
+})
+
+test('the c. 1000 place notes describe c. 1000 alone: c. 1200 and c. 1346 keep the note they had before', () => {
+  const dated = placesForEra('c1000').filter(place => place.observations.some(({ year }) => year === 1000))
+  assert.ok(dated.length >= 6, String(dated.length))
+  for (const later of ['c1200', 'c1346']) {
+    const shown = new Map(placesForEra(later).map(place => [place.id, place.observations[0]]))
+    for (const place of dated) {
+      const observation = shown.get(place.id)
+      if (observation) assert.notEqual(observation.year, 1000, `${later} ${place.id}`)
+    }
+  }
+  for (const id of ['early-fusina', 'early-sant-ilario']) {
+    for (const later of ['c1200', 'c1346']) {
+      const place = placesForEra(later).find(place => place.id === id)
+      if (place) assert.ok(place.observations[0].year < 1000, `${later} ${id} ${place.observations[0].year}`)
+    }
   }
 })

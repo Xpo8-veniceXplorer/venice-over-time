@@ -378,3 +378,12 @@ test('the civitas card puts its back rows down to the plan, while a hamlet short
     assert.match(earlyBlockCard('c1000-settlement-olivolo', era, locale), terrain, locale)
   }
 })
+
+test('the c. 1000 summary counts every garden and pen it draws, the Priuli Manfrin bank included', () => {
+  const collection = JSON.parse(readFileSync(new URL('../' + outputPath('c1000'), import.meta.url), 'utf8'))
+  const drawn = use => collection.features.filter(({ properties }) => properties.kind === 'open-plot' && properties.use === use).length
+  const { gardens, pens } = collection.summary.waterAndYards
+  assert.equal(gardens.placed, drawn('garden'))
+  assert.equal(pens.placed, drawn('pen'))
+  assert.ok(collection.features.some(({ properties }) => properties.item === 'bank-garden'))
+})
