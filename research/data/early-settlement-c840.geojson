@@ -4,7 +4,7 @@
   "method": "research/notes/early/settlement-700-840.md",
   "generator": "scripts/early-settlement.mjs",
   "inputs": {
-    "research/data/early-settlement.json": "52c45a2470f28d4d368f59a4fd1b2c136cbebbf6d8dd9a25c2a450e6692b42e9",
+    "research/data/early-settlement.json": "9cc878eac065f93eae13b61c116c1c534e182269bc1c76d71d8d39c1ff24dcec",
     "research/data/early-lagoon/geometry.json": "98da46c8da9556ee13b289c0fcb888bea4387dc0a89d7fc0557ab0d0e179c933",
     "earlySites": "3e561f748e8701d14132154e40e8b548d2b8d59689ad65deafa3c22e698bd9b6"
   },
@@ -83,14 +83,14 @@
         "height": "D",
         "roof": "D",
         "appearance": "D",
-        "date": "A",
+        "date": "C",
         "material": "C",
         "colour": "D"
       },
       "reasoning": {
         "position": {
-          "en": "The nucleus is located by the palace, the first San Marco, the church of San Geminiano and the San Moisè parish core (C). Each building takes a slot on a water bank of the edition’s firm ground nearest those points, so its place within the nucleus is illustrative.",
-          "it": "Il nucleo è localizzato da il palazzo, il primo San Marco, la chiesa di San Geminiano e il nucleo parrocchiale di San Moisè (C). Ogni edificio occupa un posto lungo una riva sul terreno solido dell’edizione, il più vicino a quei punti, perciò la sua posizione nel nucleo è indicativa."
+          "en": "The nucleus is located by the palace, the first San Marco, the church of San Geminiano and the San Moisè parish core (C). Each building takes a slot nearest those points along a bank of the edition’s firm ground, facing water or marsh, or in a row further inland where the banks run out, so its place within the nucleus is illustrative.",
+          "it": "Il nucleo è localizzato da il palazzo, il primo San Marco, la chiesa di San Geminiano e il nucleo parrocchiale di San Moisè (C). Ogni edificio occupa il posto più vicino a quei punti lungo una riva del terreno solido dell’edizione, rivolta all’acqua o alla barena, o in una fila più interna dove le rive finiscono, perciò la sua posizione nel nucleo è indicativa."
         },
         "footprint": {
           "en": "Most complete or near-complete plans of the 7th–9th century are 4.5–6 m wide and 8–16 m long; the type is 5 × 9 m (C). Each drawn house takes a width of 4.5, 5 or 5.5 m and a length of 8, 9 or 10 m, so the mean stays at the type (D). Sheds and dependants’ huts as the open work shed T7 of the houses note (3 × 5 to 4 × 8 m), with plank walls. Grade D under the rule for conjectural massing before 1500.",
@@ -109,8 +109,8 @@
           "it": "Pali con incannucciato e intonaco d’argilla, dall’ocra al bruno grigiastro, come a Torcello; niente bianco di calce. Tettoie e approdi sono in legno nudo. Non esiste alcuna analisi dei pigmenti, perciò i colori sono di grado D."
         },
         "date": {
-          "en": "The Pactum Lotharii names the inhabitants of Rivoalto. It does not place their houses; the ducal seat anchors them. Conjectural timber houses of the Rivoalto community round the palace, the first San Marco, San Geminiano and San Moisè, outside their footprints.",
-          "it": "Il Pactum Lotharii nomina gli abitanti di Rivoalto. Non ne colloca le case; le ancora la sede ducale. Case lignee congetturali della comunità di Rivoalto attorno al palazzo, al primo San Marco, a San Geminiano e a San Moisè, fuori dalle loro sagome."
+          "en": "The Pactum Lotharii names the inhabitants of Rivoalto. It does not place their houses; the ducal seat anchors them. Conjectural timber houses of the Rivoalto community round the palace, the first San Marco, San Geminiano and San Moisè, outside their footprints. The settlement or its works are dated (A); the individual buildings drawn are inferred, so their date is C.",
+          "it": "Il Pactum Lotharii nomina gli abitanti di Rivoalto. Non ne colloca le case; le ancora la sede ducale. Case lignee congetturali della comunità di Rivoalto attorno al palazzo, al primo San Marco, a San Geminiano e a San Moisè, fuori dalle loro sagome. L’insediamento o le sue opere sono datati (A); i singoli edifici disegnati sono dedotti, perciò la loro data ha grado C."
         }
       },
       "landingGrades": {
@@ -119,12 +119,12 @@
         "height": "D",
         "roof": "N",
         "appearance": "C",
-        "date": "A"
+        "date": "C"
       },
       "landingReasoning": {
         "position": {
-          "en": "The nucleus is located by the palace, the first San Marco, the church of San Geminiano and the San Moisè parish core (C). Each building takes a slot on a water bank of the edition’s firm ground nearest those points, so its place within the nucleus is illustrative.",
-          "it": "Il nucleo è localizzato da il palazzo, il primo San Marco, la chiesa di San Geminiano e il nucleo parrocchiale di San Moisè (C). Ogni edificio occupa un posto lungo una riva sul terreno solido dell’edizione, il più vicino a quei punti, perciò la sua posizione nel nucleo è indicativa."
+          "en": "The nucleus is located by the palace, the first San Marco, the church of San Geminiano and the San Moisè parish core (C). Each building takes a slot nearest those points along a bank of the edition’s firm ground, facing water or marsh, or in a row further inland where the banks run out, so its place within the nucleus is illustrative.",
+          "it": "Il nucleo è localizzato da il palazzo, il primo San Marco, la chiesa di San Geminiano e il nucleo parrocchiale di San Moisè (C). Ogni edificio occupa il posto più vicino a quei punti lungo una riva del terreno solido dell’edizione, rivolta all’acqua o alla barena, o in una fila più interna dove le rive finiscono, perciò la sua posizione nel nucleo è indicativa."
         },
         "footprint": {
           "en": "A plank landing on posts in front of every house on the water: each Torcello house had a water door. Houses in the rows behind share the landings in front.",
@@ -143,8 +143,8 @@
           "it": "Pali con incannucciato e intonaco d’argilla, dall’ocra al bruno grigiastro, come a Torcello; niente bianco di calce. Tettoie e approdi sono in legno nudo. Non esiste alcuna analisi dei pigmenti, perciò i colori sono di grado D."
         },
         "date": {
-          "en": "The Pactum Lotharii names the inhabitants of Rivoalto. It does not place their houses; the ducal seat anchors them. Conjectural timber houses of the Rivoalto community round the palace, the first San Marco, San Geminiano and San Moisè, outside their footprints.",
-          "it": "Il Pactum Lotharii nomina gli abitanti di Rivoalto. Non ne colloca le case; le ancora la sede ducale. Case lignee congetturali della comunità di Rivoalto attorno al palazzo, al primo San Marco, a San Geminiano e a San Moisè, fuori dalle loro sagome."
+          "en": "The Pactum Lotharii names the inhabitants of Rivoalto. It does not place their houses; the ducal seat anchors them. Conjectural timber houses of the Rivoalto community round the palace, the first San Marco, San Geminiano and San Moisè, outside their footprints. The settlement or its works are dated (A); the individual buildings drawn are inferred, so their date is C.",
+          "it": "Il Pactum Lotharii nomina gli abitanti di Rivoalto. Non ne colloca le case; le ancora la sede ducale. Case lignee congetturali della comunità di Rivoalto attorno al palazzo, al primo San Marco, a San Geminiano e a San Moisè, fuori dalle loro sagome. L’insediamento o le sue opere sono datati (A); i singoli edifici disegnati sono dedotti, perciò la loro data ha grado C."
         }
       },
       "sources": {
@@ -215,8 +215,8 @@
       },
       "reasoning": {
         "position": {
-          "en": "The nucleus is located by the San Zaccaria parish core (C). Each building takes a slot on a water bank of the edition’s firm ground nearest those points, so its place within the nucleus is illustrative.",
-          "it": "Il nucleo è localizzato da il nucleo parrocchiale di San Zaccaria (C). Ogni edificio occupa un posto lungo una riva sul terreno solido dell’edizione, il più vicino a quei punti, perciò la sua posizione nel nucleo è indicativa."
+          "en": "The nucleus is located by the San Zaccaria parish core (C). Each building takes a slot nearest those points along a bank of the edition’s firm ground, facing water or marsh, or in a row further inland where the banks run out, so its place within the nucleus is illustrative.",
+          "it": "Il nucleo è localizzato da il nucleo parrocchiale di San Zaccaria (C). Ogni edificio occupa il posto più vicino a quei punti lungo una riva del terreno solido dell’edizione, rivolta all’acqua o alla barena, o in una fila più interna dove le rive finiscono, perciò la sua posizione nel nucleo è indicativa."
         },
         "footprint": {
           "en": "Most complete or near-complete plans of the 7th–9th century are 4.5–6 m wide and 8–16 m long; the type is 5 × 9 m (C). Each drawn house takes a width of 4.5, 5 or 5.5 m and a length of 8, 9 or 10 m, so the mean stays at the type (D). Sheds and dependants’ huts as the open work shed T7 of the houses note (3 × 5 to 4 × 8 m), with plank walls. Grade D under the rule for conjectural massing before 1500.",
@@ -249,8 +249,8 @@
       },
       "landingReasoning": {
         "position": {
-          "en": "The nucleus is located by the San Zaccaria parish core (C). Each building takes a slot on a water bank of the edition’s firm ground nearest those points, so its place within the nucleus is illustrative.",
-          "it": "Il nucleo è localizzato da il nucleo parrocchiale di San Zaccaria (C). Ogni edificio occupa un posto lungo una riva sul terreno solido dell’edizione, il più vicino a quei punti, perciò la sua posizione nel nucleo è indicativa."
+          "en": "The nucleus is located by the San Zaccaria parish core (C). Each building takes a slot nearest those points along a bank of the edition’s firm ground, facing water or marsh, or in a row further inland where the banks run out, so its place within the nucleus is illustrative.",
+          "it": "Il nucleo è localizzato da il nucleo parrocchiale di San Zaccaria (C). Ogni edificio occupa il posto più vicino a quei punti lungo una riva del terreno solido dell’edizione, rivolta all’acqua o alla barena, o in una fila più interna dove le rive finiscono, perciò la sua posizione nel nucleo è indicativa."
         },
         "footprint": {
           "en": "A plank landing on posts in front of every house on the water: each Torcello house had a water door. Houses in the rows behind share the landings in front.",
@@ -339,8 +339,8 @@
       },
       "reasoning": {
         "position": {
-          "en": "The nucleus is located by the church of San Lorenzo (C). Each building takes a slot on a water bank of the edition’s firm ground nearest those points, so its place within the nucleus is illustrative.",
-          "it": "Il nucleo è localizzato da la chiesa di San Lorenzo (C). Ogni edificio occupa un posto lungo una riva sul terreno solido dell’edizione, il più vicino a quei punti, perciò la sua posizione nel nucleo è indicativa."
+          "en": "The nucleus is located by the church of San Lorenzo (C). Each building takes a slot nearest those points along a bank of the edition’s firm ground, facing water or marsh, or in a row further inland where the banks run out, so its place within the nucleus is illustrative.",
+          "it": "Il nucleo è localizzato da la chiesa di San Lorenzo (C). Ogni edificio occupa il posto più vicino a quei punti lungo una riva del terreno solido dell’edizione, rivolta all’acqua o alla barena, o in una fila più interna dove le rive finiscono, perciò la sua posizione nel nucleo è indicativa."
         },
         "footprint": {
           "en": "Most complete or near-complete plans of the 7th–9th century are 4.5–6 m wide and 8–16 m long; the type is 5 × 9 m (C). Each drawn house takes a width of 4.5, 5 or 5.5 m and a length of 8, 9 or 10 m, so the mean stays at the type (D). Sheds and dependants’ huts as the open work shed T7 of the houses note (3 × 5 to 4 × 8 m), with plank walls. Grade D under the rule for conjectural massing before 1500.",
@@ -373,8 +373,8 @@
       },
       "landingReasoning": {
         "position": {
-          "en": "The nucleus is located by the church of San Lorenzo (C). Each building takes a slot on a water bank of the edition’s firm ground nearest those points, so its place within the nucleus is illustrative.",
-          "it": "Il nucleo è localizzato da la chiesa di San Lorenzo (C). Ogni edificio occupa un posto lungo una riva sul terreno solido dell’edizione, il più vicino a quei punti, perciò la sua posizione nel nucleo è indicativa."
+          "en": "The nucleus is located by the church of San Lorenzo (C). Each building takes a slot nearest those points along a bank of the edition’s firm ground, facing water or marsh, or in a row further inland where the banks run out, so its place within the nucleus is illustrative.",
+          "it": "Il nucleo è localizzato da la chiesa di San Lorenzo (C). Ogni edificio occupa il posto più vicino a quei punti lungo una riva del terreno solido dell’edizione, rivolta all’acqua o alla barena, o in una fila più interna dove le rive finiscono, perciò la sua posizione nel nucleo è indicativa."
         },
         "footprint": {
           "en": "A plank landing on posts in front of every house on the water: each Torcello house had a water door. Houses in the rows behind share the landings in front.",
@@ -459,14 +459,14 @@
         "height": "D",
         "roof": "D",
         "appearance": "D",
-        "date": "A",
+        "date": "C",
         "material": "C",
         "colour": "D"
       },
       "reasoning": {
         "position": {
-          "en": "The nucleus is located by the church of San Pietro di Castello (C). Each building takes a slot on a water bank of the edition’s firm ground nearest those points, so its place within the nucleus is illustrative.",
-          "it": "Il nucleo è localizzato da la chiesa di San Pietro di Castello (C). Ogni edificio occupa un posto lungo una riva sul terreno solido dell’edizione, il più vicino a quei punti, perciò la sua posizione nel nucleo è indicativa."
+          "en": "The nucleus is located by the church of San Pietro di Castello (C). Each building takes a slot nearest those points along a bank of the edition’s firm ground, facing water or marsh, or in a row further inland where the banks run out, so its place within the nucleus is illustrative.",
+          "it": "Il nucleo è localizzato da la chiesa di San Pietro di Castello (C). Ogni edificio occupa il posto più vicino a quei punti lungo una riva del terreno solido dell’edizione, rivolta all’acqua o alla barena, o in una fila più interna dove le rive finiscono, perciò la sua posizione nel nucleo è indicativa."
         },
         "footprint": {
           "en": "Most complete or near-complete plans of the 7th–9th century are 4.5–6 m wide and 8–16 m long; the type is 5 × 9 m (C). Each drawn house takes a width of 4.5, 5 or 5.5 m and a length of 8, 9 or 10 m, so the mean stays at the type (D). Sheds and dependants’ huts as the open work shed T7 of the houses note (3 × 5 to 4 × 8 m), with plank walls. Grade D under the rule for conjectural massing before 1500.",
@@ -485,8 +485,8 @@
           "it": "Pali con incannucciato e intonaco d’argilla, dall’ocra al bruno grigiastro, come a Torcello; niente bianco di calce. Tettoie e approdi sono in legno nudo. Non esiste alcuna analisi dei pigmenti, perciò i colori sono di grado D."
         },
         "date": {
-          "en": "Castle named in the Pactum Lotharii; excavated phases are earlier. Bishop’s seat with Orso’s cathedral and the castle named in the 840 pact.",
-          "it": "Castello nominato nel Pactum Lotharii; le fasi di scavo sono precedenti. Sede vescovile con la cattedrale di Orso e il castello nominato nel patto dell’840."
+          "en": "Castle named in the Pactum Lotharii; excavated phases are earlier. Bishop’s seat with Orso’s cathedral and the castle named in the 840 pact. The settlement or its works are dated (A); the individual buildings drawn are inferred, so their date is C.",
+          "it": "Castello nominato nel Pactum Lotharii; le fasi di scavo sono precedenti. Sede vescovile con la cattedrale di Orso e il castello nominato nel patto dell’840. L’insediamento o le sue opere sono datati (A); i singoli edifici disegnati sono dedotti, perciò la loro data ha grado C."
         }
       },
       "landingGrades": {
@@ -495,12 +495,12 @@
         "height": "D",
         "roof": "N",
         "appearance": "C",
-        "date": "A"
+        "date": "C"
       },
       "landingReasoning": {
         "position": {
-          "en": "The nucleus is located by the church of San Pietro di Castello (C). Each building takes a slot on a water bank of the edition’s firm ground nearest those points, so its place within the nucleus is illustrative.",
-          "it": "Il nucleo è localizzato da la chiesa di San Pietro di Castello (C). Ogni edificio occupa un posto lungo una riva sul terreno solido dell’edizione, il più vicino a quei punti, perciò la sua posizione nel nucleo è indicativa."
+          "en": "The nucleus is located by the church of San Pietro di Castello (C). Each building takes a slot nearest those points along a bank of the edition’s firm ground, facing water or marsh, or in a row further inland where the banks run out, so its place within the nucleus is illustrative.",
+          "it": "Il nucleo è localizzato da la chiesa di San Pietro di Castello (C). Ogni edificio occupa il posto più vicino a quei punti lungo una riva del terreno solido dell’edizione, rivolta all’acqua o alla barena, o in una fila più interna dove le rive finiscono, perciò la sua posizione nel nucleo è indicativa."
         },
         "footprint": {
           "en": "A plank landing on posts in front of every house on the water: each Torcello house had a water door. Houses in the rows behind share the landings in front.",
@@ -519,8 +519,8 @@
           "it": "Pali con incannucciato e intonaco d’argilla, dall’ocra al bruno grigiastro, come a Torcello; niente bianco di calce. Tettoie e approdi sono in legno nudo. Non esiste alcuna analisi dei pigmenti, perciò i colori sono di grado D."
         },
         "date": {
-          "en": "Castle named in the Pactum Lotharii; excavated phases are earlier. Bishop’s seat with Orso’s cathedral and the castle named in the 840 pact.",
-          "it": "Castello nominato nel Pactum Lotharii; le fasi di scavo sono precedenti. Sede vescovile con la cattedrale di Orso e il castello nominato nel patto dell’840."
+          "en": "Castle named in the Pactum Lotharii; excavated phases are earlier. Bishop’s seat with Orso’s cathedral and the castle named in the 840 pact. The settlement or its works are dated (A); the individual buildings drawn are inferred, so their date is C.",
+          "it": "Castello nominato nel Pactum Lotharii; le fasi di scavo sono precedenti. Sede vescovile con la cattedrale di Orso e il castello nominato nel patto dell’840. L’insediamento o le sue opere sono datati (A); i singoli edifici disegnati sono dedotti, perciò la loro data ha grado C."
         }
       },
       "sources": {
@@ -589,14 +589,14 @@
         "height": "D",
         "roof": "D",
         "appearance": "D",
-        "date": "A",
+        "date": "C",
         "material": "C",
         "colour": "D"
       },
       "reasoning": {
         "position": {
-          "en": "The nucleus is located by the Ca’ Foscari excavation (C). Each building takes a slot on a water bank of the edition’s firm ground nearest those points, so its place within the nucleus is illustrative.",
-          "it": "Il nucleo è localizzato da lo scavo di Ca’ Foscari (C). Ogni edificio occupa un posto lungo una riva sul terreno solido dell’edizione, il più vicino a quei punti, perciò la sua posizione nel nucleo è indicativa."
+          "en": "The nucleus is located by the Ca’ Foscari excavation (C). Each building takes a slot nearest those points along a bank of the edition’s firm ground, facing water or marsh, or in a row further inland where the banks run out, so its place within the nucleus is illustrative.",
+          "it": "Il nucleo è localizzato da lo scavo di Ca’ Foscari (C). Ogni edificio occupa il posto più vicino a quei punti lungo una riva del terreno solido dell’edizione, rivolta all’acqua o alla barena, o in una fila più interna dove le rive finiscono, perciò la sua posizione nel nucleo è indicativa."
         },
         "footprint": {
           "en": "Most complete or near-complete plans of the 7th–9th century are 4.5–6 m wide and 8–16 m long; the type is 5 × 9 m (C). Each drawn house takes a width of 4.5, 5 or 5.5 m and a length of 8, 9 or 10 m, so the mean stays at the type (D). Sheds and dependants’ huts as the open work shed T7 of the houses note (3 × 5 to 4 × 8 m), with plank walls. Grade D under the rule for conjectural massing before 1500.",
@@ -615,8 +615,8 @@
           "it": "Pali con incannucciato e intonaco d’argilla, dall’ocra al bruno grigiastro, come a Torcello; niente bianco di calce. Tettoie e approdi sono in legno nudo. Non esiste alcuna analisi dei pigmenti, perciò i colori sono di grado D."
         },
         "date": {
-          "en": "First structure cal AD 610–665 (Meadows et al. 2012). Reclaimed bank with a small cluster of timber houses behind it.",
-          "it": "Prima struttura cal AD 610–665 (Meadows et al. 2012). Riva bonificata con un piccolo gruppo di case lignee alle spalle."
+          "en": "First structure cal AD 610–665 (Meadows et al. 2012). Reclaimed bank with a small cluster of timber houses behind it. The settlement or its works are dated (A); the individual buildings drawn are inferred, so their date is C.",
+          "it": "Prima struttura cal AD 610–665 (Meadows et al. 2012). Riva bonificata con un piccolo gruppo di case lignee alle spalle. L’insediamento o le sue opere sono datati (A); i singoli edifici disegnati sono dedotti, perciò la loro data ha grado C."
         }
       },
       "landingGrades": {
@@ -625,12 +625,12 @@
         "height": "D",
         "roof": "N",
         "appearance": "C",
-        "date": "A"
+        "date": "C"
       },
       "landingReasoning": {
         "position": {
-          "en": "The nucleus is located by the Ca’ Foscari excavation (C). Each building takes a slot on a water bank of the edition’s firm ground nearest those points, so its place within the nucleus is illustrative.",
-          "it": "Il nucleo è localizzato da lo scavo di Ca’ Foscari (C). Ogni edificio occupa un posto lungo una riva sul terreno solido dell’edizione, il più vicino a quei punti, perciò la sua posizione nel nucleo è indicativa."
+          "en": "The nucleus is located by the Ca’ Foscari excavation (C). Each building takes a slot nearest those points along a bank of the edition’s firm ground, facing water or marsh, or in a row further inland where the banks run out, so its place within the nucleus is illustrative.",
+          "it": "Il nucleo è localizzato da lo scavo di Ca’ Foscari (C). Ogni edificio occupa il posto più vicino a quei punti lungo una riva del terreno solido dell’edizione, rivolta all’acqua o alla barena, o in una fila più interna dove le rive finiscono, perciò la sua posizione nel nucleo è indicativa."
         },
         "footprint": {
           "en": "A plank landing on posts in front of every house on the water: each Torcello house had a water door. Houses in the rows behind share the landings in front.",
@@ -649,8 +649,8 @@
           "it": "Pali con incannucciato e intonaco d’argilla, dall’ocra al bruno grigiastro, come a Torcello; niente bianco di calce. Tettoie e approdi sono in legno nudo. Non esiste alcuna analisi dei pigmenti, perciò i colori sono di grado D."
         },
         "date": {
-          "en": "First structure cal AD 610–665 (Meadows et al. 2012). Reclaimed bank with a small cluster of timber houses behind it.",
-          "it": "Prima struttura cal AD 610–665 (Meadows et al. 2012). Riva bonificata con un piccolo gruppo di case lignee alle spalle."
+          "en": "First structure cal AD 610–665 (Meadows et al. 2012). Reclaimed bank with a small cluster of timber houses behind it. The settlement or its works are dated (A); the individual buildings drawn are inferred, so their date is C.",
+          "it": "Prima struttura cal AD 610–665 (Meadows et al. 2012). Riva bonificata con un piccolo gruppo di case lignee alle spalle. L’insediamento o le sue opere sono datati (A); i singoli edifici disegnati sono dedotti, perciò la loro data ha grado C."
         }
       },
       "sources": {
@@ -712,14 +712,14 @@
         "height": "D",
         "roof": "D",
         "appearance": "D",
-        "date": "A",
+        "date": "C",
         "material": "C",
         "colour": "D"
       },
       "reasoning": {
         "position": {
-          "en": "The nucleus is located by the Teatro Malibran excavation (C). Each building takes a slot on a water bank of the edition’s firm ground nearest those points, so its place within the nucleus is illustrative.",
-          "it": "Il nucleo è localizzato da lo scavo del Teatro Malibran (C). Ogni edificio occupa un posto lungo una riva sul terreno solido dell’edizione, il più vicino a quei punti, perciò la sua posizione nel nucleo è indicativa."
+          "en": "The nucleus is located by the Teatro Malibran excavation (C). Each building takes a slot nearest those points along a bank of the edition’s firm ground, facing water or marsh, or in a row further inland where the banks run out, so its place within the nucleus is illustrative.",
+          "it": "Il nucleo è localizzato da lo scavo del Teatro Malibran (C). Ogni edificio occupa il posto più vicino a quei punti lungo una riva del terreno solido dell’edizione, rivolta all’acqua o alla barena, o in una fila più interna dove le rive finiscono, perciò la sua posizione nel nucleo è indicativa."
         },
         "footprint": {
           "en": "Most complete or near-complete plans of the 7th–9th century are 4.5–6 m wide and 8–16 m long; the type is 5 × 9 m (C). Each drawn house takes a width of 4.5, 5 or 5.5 m and a length of 8, 9 or 10 m, so the mean stays at the type (D). Sheds and dependants’ huts as the open work shed T7 of the houses note (3 × 5 to 4 × 8 m), with plank walls. Grade D under the rule for conjectural massing before 1500.",
@@ -738,8 +738,8 @@
           "it": "Pali con incannucciato e intonaco d’argilla, dall’ocra al bruno grigiastro, come a Torcello; niente bianco di calce. Tettoie e approdi sono in legno nudo. Non esiste alcuna analisi dei pigmenti, perciò i colori sono di grado D."
         },
         "date": {
-          "en": "Structure E, year 212 of the floating oak chronology. Reclaimed bank with a small cluster of timber houses behind it.",
-          "it": "Struttura E, anno 212 della cronologia flottante della quercia. Riva bonificata con un piccolo gruppo di case lignee alle spalle."
+          "en": "Structure E, year 212 of the floating oak chronology. Reclaimed bank with a small cluster of timber houses behind it. The settlement or its works are dated (A); the individual buildings drawn are inferred, so their date is C.",
+          "it": "Struttura E, anno 212 della cronologia flottante della quercia. Riva bonificata con un piccolo gruppo di case lignee alle spalle. L’insediamento o le sue opere sono datati (A); i singoli edifici disegnati sono dedotti, perciò la loro data ha grado C."
         }
       },
       "landingGrades": {
@@ -748,12 +748,12 @@
         "height": "D",
         "roof": "N",
         "appearance": "C",
-        "date": "A"
+        "date": "C"
       },
       "landingReasoning": {
         "position": {
-          "en": "The nucleus is located by the Teatro Malibran excavation (C). Each building takes a slot on a water bank of the edition’s firm ground nearest those points, so its place within the nucleus is illustrative.",
-          "it": "Il nucleo è localizzato da lo scavo del Teatro Malibran (C). Ogni edificio occupa un posto lungo una riva sul terreno solido dell’edizione, il più vicino a quei punti, perciò la sua posizione nel nucleo è indicativa."
+          "en": "The nucleus is located by the Teatro Malibran excavation (C). Each building takes a slot nearest those points along a bank of the edition’s firm ground, facing water or marsh, or in a row further inland where the banks run out, so its place within the nucleus is illustrative.",
+          "it": "Il nucleo è localizzato da lo scavo del Teatro Malibran (C). Ogni edificio occupa il posto più vicino a quei punti lungo una riva del terreno solido dell’edizione, rivolta all’acqua o alla barena, o in una fila più interna dove le rive finiscono, perciò la sua posizione nel nucleo è indicativa."
         },
         "footprint": {
           "en": "A plank landing on posts in front of every house on the water: each Torcello house had a water door. Houses in the rows behind share the landings in front.",
@@ -772,8 +772,8 @@
           "it": "Pali con incannucciato e intonaco d’argilla, dall’ocra al bruno grigiastro, come a Torcello; niente bianco di calce. Tettoie e approdi sono in legno nudo. Non esiste alcuna analisi dei pigmenti, perciò i colori sono di grado D."
         },
         "date": {
-          "en": "Structure E, year 212 of the floating oak chronology. Reclaimed bank with a small cluster of timber houses behind it.",
-          "it": "Struttura E, anno 212 della cronologia flottante della quercia. Riva bonificata con un piccolo gruppo di case lignee alle spalle."
+          "en": "Structure E, year 212 of the floating oak chronology. Reclaimed bank with a small cluster of timber houses behind it. The settlement or its works are dated (A); the individual buildings drawn are inferred, so their date is C.",
+          "it": "Struttura E, anno 212 della cronologia flottante della quercia. Riva bonificata con un piccolo gruppo di case lignee alle spalle. L’insediamento o le sue opere sono datati (A); i singoli edifici disegnati sono dedotti, perciò la loro data ha grado C."
         }
       },
       "sources": {
@@ -841,8 +841,8 @@
       },
       "reasoning": {
         "position": {
-          "en": "The nucleus is located by the Ca’ Vendramin Calergi excavation (C). Each building takes a slot on a water bank of the edition’s firm ground nearest those points, so its place within the nucleus is illustrative.",
-          "it": "Il nucleo è localizzato da lo scavo di Ca’ Vendramin Calergi (C). Ogni edificio occupa un posto lungo una riva sul terreno solido dell’edizione, il più vicino a quei punti, perciò la sua posizione nel nucleo è indicativa."
+          "en": "The nucleus is located by the Ca’ Vendramin Calergi excavation (C). Each building takes a slot nearest those points along a bank of the edition’s firm ground, facing water or marsh, or in a row further inland where the banks run out, so its place within the nucleus is illustrative.",
+          "it": "Il nucleo è localizzato da lo scavo di Ca’ Vendramin Calergi (C). Ogni edificio occupa il posto più vicino a quei punti lungo una riva del terreno solido dell’edizione, rivolta all’acqua o alla barena, o in una fila più interna dove le rive finiscono, perciò la sua posizione nel nucleo è indicativa."
         },
         "footprint": {
           "en": "Most complete or near-complete plans of the 7th–9th century are 4.5–6 m wide and 8–16 m long; the type is 5 × 9 m (C). Each drawn house takes a width of 4.5, 5 or 5.5 m and a length of 8, 9 or 10 m, so the mean stays at the type (D). Sheds and dependants’ huts as the open work shed T7 of the houses note (3 × 5 to 4 × 8 m), with plank walls. Grade D under the rule for conjectural massing before 1500.",
@@ -875,8 +875,8 @@
       },
       "landingReasoning": {
         "position": {
-          "en": "The nucleus is located by the Ca’ Vendramin Calergi excavation (C). Each building takes a slot on a water bank of the edition’s firm ground nearest those points, so its place within the nucleus is illustrative.",
-          "it": "Il nucleo è localizzato da lo scavo di Ca’ Vendramin Calergi (C). Ogni edificio occupa un posto lungo una riva sul terreno solido dell’edizione, il più vicino a quei punti, perciò la sua posizione nel nucleo è indicativa."
+          "en": "The nucleus is located by the Ca’ Vendramin Calergi excavation (C). Each building takes a slot nearest those points along a bank of the edition’s firm ground, facing water or marsh, or in a row further inland where the banks run out, so its place within the nucleus is illustrative.",
+          "it": "Il nucleo è localizzato da lo scavo di Ca’ Vendramin Calergi (C). Ogni edificio occupa il posto più vicino a quei punti lungo una riva del terreno solido dell’edizione, rivolta all’acqua o alla barena, o in una fila più interna dove le rive finiscono, perciò la sua posizione nel nucleo è indicativa."
         },
         "footprint": {
           "en": "A plank landing on posts in front of every house on the water: each Torcello house had a water door. Houses in the rows behind share the landings in front.",
@@ -965,8 +965,8 @@
       },
       "reasoning": {
         "position": {
-          "en": "The nucleus is located by the San Bartolomeo parish core, the San Salvador parish core and the San Giuliano parish core (C). Each building takes a slot on a water bank of the edition’s firm ground nearest those points, so its place within the nucleus is illustrative.",
-          "it": "Il nucleo è localizzato da il nucleo parrocchiale di San Bartolomeo, il nucleo parrocchiale di San Salvador e il nucleo parrocchiale di San Giuliano (C). Ogni edificio occupa un posto lungo una riva sul terreno solido dell’edizione, il più vicino a quei punti, perciò la sua posizione nel nucleo è indicativa."
+          "en": "The nucleus is located by the San Bartolomeo parish core, the San Salvador parish core and the San Giuliano parish core (C). Each building takes a slot nearest those points along a bank of the edition’s firm ground, facing water or marsh, or in a row further inland where the banks run out, so its place within the nucleus is illustrative.",
+          "it": "Il nucleo è localizzato da il nucleo parrocchiale di San Bartolomeo, il nucleo parrocchiale di San Salvador e il nucleo parrocchiale di San Giuliano (C). Ogni edificio occupa il posto più vicino a quei punti lungo una riva del terreno solido dell’edizione, rivolta all’acqua o alla barena, o in una fila più interna dove le rive finiscono, perciò la sua posizione nel nucleo è indicativa."
         },
         "footprint": {
           "en": "Most complete or near-complete plans of the 7th–9th century are 4.5–6 m wide and 8–16 m long; the type is 5 × 9 m (C). Each drawn house takes a width of 4.5, 5 or 5.5 m and a length of 8, 9 or 10 m, so the mean stays at the type (D). Sheds and dependants’ huts as the open work shed T7 of the houses note (3 × 5 to 4 × 8 m), with plank walls. Grade D under the rule for conjectural massing before 1500.",
@@ -999,8 +999,8 @@
       },
       "landingReasoning": {
         "position": {
-          "en": "The nucleus is located by the San Bartolomeo parish core, the San Salvador parish core and the San Giuliano parish core (C). Each building takes a slot on a water bank of the edition’s firm ground nearest those points, so its place within the nucleus is illustrative.",
-          "it": "Il nucleo è localizzato da il nucleo parrocchiale di San Bartolomeo, il nucleo parrocchiale di San Salvador e il nucleo parrocchiale di San Giuliano (C). Ogni edificio occupa un posto lungo una riva sul terreno solido dell’edizione, il più vicino a quei punti, perciò la sua posizione nel nucleo è indicativa."
+          "en": "The nucleus is located by the San Bartolomeo parish core, the San Salvador parish core and the San Giuliano parish core (C). Each building takes a slot nearest those points along a bank of the edition’s firm ground, facing water or marsh, or in a row further inland where the banks run out, so its place within the nucleus is illustrative.",
+          "it": "Il nucleo è localizzato da il nucleo parrocchiale di San Bartolomeo, il nucleo parrocchiale di San Salvador e il nucleo parrocchiale di San Giuliano (C). Ogni edificio occupa il posto più vicino a quei punti lungo una riva del terreno solido dell’edizione, rivolta all’acqua o alla barena, o in una fila più interna dove le rive finiscono, perciò la sua posizione nel nucleo è indicativa."
         },
         "footprint": {
           "en": "A plank landing on posts in front of every house on the water: each Torcello house had a water door. Houses in the rows behind share the landings in front.",
@@ -1092,8 +1092,8 @@
       },
       "reasoning": {
         "position": {
-          "en": "The nucleus is located by the San Polo parish core and the Sant’Agostin parish core (C). Each building takes a slot on a water bank of the edition’s firm ground nearest those points, so its place within the nucleus is illustrative.",
-          "it": "Il nucleo è localizzato da il nucleo parrocchiale di San Polo e il nucleo parrocchiale di Sant’Agostin (C). Ogni edificio occupa un posto lungo una riva sul terreno solido dell’edizione, il più vicino a quei punti, perciò la sua posizione nel nucleo è indicativa."
+          "en": "The nucleus is located by the San Polo parish core and the Sant’Agostin parish core (C). Each building takes a slot nearest those points along a bank of the edition’s firm ground, facing water or marsh, or in a row further inland where the banks run out, so its place within the nucleus is illustrative.",
+          "it": "Il nucleo è localizzato da il nucleo parrocchiale di San Polo e il nucleo parrocchiale di Sant’Agostin (C). Ogni edificio occupa il posto più vicino a quei punti lungo una riva del terreno solido dell’edizione, rivolta all’acqua o alla barena, o in una fila più interna dove le rive finiscono, perciò la sua posizione nel nucleo è indicativa."
         },
         "footprint": {
           "en": "Most complete or near-complete plans of the 7th–9th century are 4.5–6 m wide and 8–16 m long; the type is 5 × 9 m (C). Each drawn house takes a width of 4.5, 5 or 5.5 m and a length of 8, 9 or 10 m, so the mean stays at the type (D). Sheds and dependants’ huts as the open work shed T7 of the houses note (3 × 5 to 4 × 8 m), with plank walls. Grade D under the rule for conjectural massing before 1500.",
@@ -1126,8 +1126,8 @@
       },
       "landingReasoning": {
         "position": {
-          "en": "The nucleus is located by the San Polo parish core and the Sant’Agostin parish core (C). Each building takes a slot on a water bank of the edition’s firm ground nearest those points, so its place within the nucleus is illustrative.",
-          "it": "Il nucleo è localizzato da il nucleo parrocchiale di San Polo e il nucleo parrocchiale di Sant’Agostin (C). Ogni edificio occupa un posto lungo una riva sul terreno solido dell’edizione, il più vicino a quei punti, perciò la sua posizione nel nucleo è indicativa."
+          "en": "The nucleus is located by the San Polo parish core and the Sant’Agostin parish core (C). Each building takes a slot nearest those points along a bank of the edition’s firm ground, facing water or marsh, or in a row further inland where the banks run out, so its place within the nucleus is illustrative.",
+          "it": "Il nucleo è localizzato da il nucleo parrocchiale di San Polo e il nucleo parrocchiale di Sant’Agostin (C). Ogni edificio occupa il posto più vicino a quei punti lungo una riva del terreno solido dell’edizione, rivolta all’acqua o alla barena, o in una fila più interna dove le rive finiscono, perciò la sua posizione nel nucleo è indicativa."
         },
         "footprint": {
           "en": "A plank landing on posts in front of every house on the water: each Torcello house had a water door. Houses in the rows behind share the landings in front.",
@@ -1214,8 +1214,8 @@
       },
       "reasoning": {
         "position": {
-          "en": "The nucleus is located by the Santi Apostoli parish core (C). Each building takes a slot on a water bank of the edition’s firm ground nearest those points, so its place within the nucleus is illustrative.",
-          "it": "Il nucleo è localizzato da il nucleo parrocchiale dei Santi Apostoli (C). Ogni edificio occupa un posto lungo una riva sul terreno solido dell’edizione, il più vicino a quei punti, perciò la sua posizione nel nucleo è indicativa."
+          "en": "The nucleus is located by the Santi Apostoli parish core (C). Each building takes a slot nearest those points along a bank of the edition’s firm ground, facing water or marsh, or in a row further inland where the banks run out, so its place within the nucleus is illustrative.",
+          "it": "Il nucleo è localizzato da il nucleo parrocchiale dei Santi Apostoli (C). Ogni edificio occupa il posto più vicino a quei punti lungo una riva del terreno solido dell’edizione, rivolta all’acqua o alla barena, o in una fila più interna dove le rive finiscono, perciò la sua posizione nel nucleo è indicativa."
         },
         "footprint": {
           "en": "Most complete or near-complete plans of the 7th–9th century are 4.5–6 m wide and 8–16 m long; the type is 5 × 9 m (C). Each drawn house takes a width of 4.5, 5 or 5.5 m and a length of 8, 9 or 10 m, so the mean stays at the type (D). Sheds and dependants’ huts as the open work shed T7 of the houses note (3 × 5 to 4 × 8 m), with plank walls. Grade D under the rule for conjectural massing before 1500.",
@@ -1248,8 +1248,8 @@
       },
       "landingReasoning": {
         "position": {
-          "en": "The nucleus is located by the Santi Apostoli parish core (C). Each building takes a slot on a water bank of the edition’s firm ground nearest those points, so its place within the nucleus is illustrative.",
-          "it": "Il nucleo è localizzato da il nucleo parrocchiale dei Santi Apostoli (C). Ogni edificio occupa un posto lungo una riva sul terreno solido dell’edizione, il più vicino a quei punti, perciò la sua posizione nel nucleo è indicativa."
+          "en": "The nucleus is located by the Santi Apostoli parish core (C). Each building takes a slot nearest those points along a bank of the edition’s firm ground, facing water or marsh, or in a row further inland where the banks run out, so its place within the nucleus is illustrative.",
+          "it": "Il nucleo è localizzato da il nucleo parrocchiale dei Santi Apostoli (C). Ogni edificio occupa il posto più vicino a quei punti lungo una riva del terreno solido dell’edizione, rivolta all’acqua o alla barena, o in una fila più interna dove le rive finiscono, perciò la sua posizione nel nucleo è indicativa."
         },
         "footprint": {
           "en": "A plank landing on posts in front of every house on the water: each Torcello house had a water door. Houses in the rows behind share the landings in front.",
@@ -1332,8 +1332,8 @@
       },
       "reasoning": {
         "position": {
-          "en": "The nucleus is located by the Area 5000 housing evidence and the Area 6000 timber dwelling (C). Each building takes a slot on a water bank of the edition’s firm ground nearest those points, so its place within the nucleus is illustrative.",
-          "it": "Il nucleo è localizzato da le tracce di abitazioni dell’Area 5000 e l’abitazione lignea dell’Area 6000 (C). Ogni edificio occupa un posto lungo una riva sul terreno solido dell’edizione, il più vicino a quei punti, perciò la sua posizione nel nucleo è indicativa."
+          "en": "The nucleus is located by the Area 5000 housing evidence and the Area 6000 timber dwelling (C). Each building takes a slot nearest those points along a bank of the edition’s firm ground, facing water or marsh, or in a row further inland where the banks run out, so its place within the nucleus is illustrative.",
+          "it": "Il nucleo è localizzato da le tracce di abitazioni dell’Area 5000 e l’abitazione lignea dell’Area 6000 (C). Ogni edificio occupa il posto più vicino a quei punti lungo una riva del terreno solido dell’edizione, rivolta all’acqua o alla barena, o in una fila più interna dove le rive finiscono, perciò la sua posizione nel nucleo è indicativa."
         },
         "footprint": {
           "en": "Most complete or near-complete plans of the 7th–9th century are 4.5–6 m wide and 8–16 m long; the type is 5 × 9 m (C). Each drawn house takes a width of 4.5, 5 or 5.5 m and a length of 8, 9 or 10 m, so the mean stays at the type (D). Sheds and dependants’ huts as the open work shed T7 of the houses note (3 × 5 to 4 × 8 m), with plank walls. Grade D under the rule for conjectural massing before 1500.",
@@ -1366,8 +1366,8 @@
       },
       "landingReasoning": {
         "position": {
-          "en": "The nucleus is located by the Area 5000 housing evidence and the Area 6000 timber dwelling (C). Each building takes a slot on a water bank of the edition’s firm ground nearest those points, so its place within the nucleus is illustrative.",
-          "it": "Il nucleo è localizzato da le tracce di abitazioni dell’Area 5000 e l’abitazione lignea dell’Area 6000 (C). Ogni edificio occupa un posto lungo una riva sul terreno solido dell’edizione, il più vicino a quei punti, perciò la sua posizione nel nucleo è indicativa."
+          "en": "The nucleus is located by the Area 5000 housing evidence and the Area 6000 timber dwelling (C). Each building takes a slot nearest those points along a bank of the edition’s firm ground, facing water or marsh, or in a row further inland where the banks run out, so its place within the nucleus is illustrative.",
+          "it": "Il nucleo è localizzato da le tracce di abitazioni dell’Area 5000 e l’abitazione lignea dell’Area 6000 (C). Ogni edificio occupa il posto più vicino a quei punti lungo una riva del terreno solido dell’edizione, rivolta all’acqua o alla barena, o in una fila più interna dove le rive finiscono, perciò la sua posizione nel nucleo è indicativa."
         },
         "footprint": {
           "en": "A plank landing on posts in front of every house on the water: each Torcello house had a water door. Houses in the rows behind share the landings in front.",
@@ -1444,8 +1444,8 @@
         "it": "Murano"
       },
       "note": {
-        "en": "Third place of the 840 pact (Amoriani). Drawn as a church nucleus with a canal strip, from the dated reclamation at the ex Conterie and the church site. The northern-lagoon estimate of 20–60 houses, on by default instead of a label: the 840 pact names the community (A), the ex Conterie reclamation is dated 550–780, and the church locates the nucleus (C).",
-        "it": "Terzo luogo del patto dell’840 (Amoriani). Disegnata come nucleo ecclesiastico con una striscia lungo il canale, dalla bonifica datata dell’ex Conterie e dal sito della chiesa. La stima per la laguna nord di 20–60 case, attive per impostazione al posto di un’etichetta: il patto dell’840 nomina la comunità (A), la bonifica dell’ex Conterie è datata 550–780 e la chiesa localizza il nucleo (C)."
+        "en": "Third place of the 840 pact (Amoriani). Placed from the dated reclamation at the ex Conterie and the church site. The research expects a church nucleus with a strip along the canal, but the terrain model draws no bank near the church, so the houses stand in rows inland, without landings. The northern-lagoon estimate of 20–60 houses, on by default instead of a label: the 840 pact names the community (A), the ex Conterie reclamation is dated 550–780, and the church locates the nucleus (C).",
+        "it": "Terzo luogo del patto dell’840 (Amoriani). Collocata in base alla bonifica datata dell’ex Conterie e al sito della chiesa. La ricerca prevede un nucleo ecclesiastico con una striscia lungo il canale, ma il modello del terreno non disegna rive vicino alla chiesa, perciò le case sorgono in file all’interno, senza approdi. La stima per la laguna nord di 20–60 case, attive per impostazione al posto di un’etichetta: il patto dell’840 nomina la comunità (A), la bonifica dell’ex Conterie è datata 550–780 e la chiesa localizza il nucleo (C)."
       },
       "grades": {
         "position": "C",
@@ -1453,14 +1453,14 @@
         "height": "D",
         "roof": "D",
         "appearance": "D",
-        "date": "A",
+        "date": "C",
         "material": "C",
         "colour": "D"
       },
       "reasoning": {
         "position": {
-          "en": "The nucleus is located by the church of Santi Maria e Donato and the ex Conterie reclamation (C). Each building takes a slot on a water bank of the edition’s firm ground nearest those points, so its place within the nucleus is illustrative.",
-          "it": "Il nucleo è localizzato da la chiesa dei Santi Maria e Donato e la bonifica dell’ex Conterie (C). Ogni edificio occupa un posto lungo una riva sul terreno solido dell’edizione, il più vicino a quei punti, perciò la sua posizione nel nucleo è indicativa."
+          "en": "The nucleus is located by the church of Santi Maria e Donato and the ex Conterie reclamation (C). Each building takes a slot nearest those points along a bank of the edition’s firm ground, facing water or marsh, or in a row further inland where the banks run out, so its place within the nucleus is illustrative.",
+          "it": "Il nucleo è localizzato da la chiesa dei Santi Maria e Donato e la bonifica dell’ex Conterie (C). Ogni edificio occupa il posto più vicino a quei punti lungo una riva del terreno solido dell’edizione, rivolta all’acqua o alla barena, o in una fila più interna dove le rive finiscono, perciò la sua posizione nel nucleo è indicativa."
         },
         "footprint": {
           "en": "Most complete or near-complete plans of the 7th–9th century are 4.5–6 m wide and 8–16 m long; the type is 5 × 9 m (C). Each drawn house takes a width of 4.5, 5 or 5.5 m and a length of 8, 9 or 10 m, so the mean stays at the type (D). Sheds and dependants’ huts as the open work shed T7 of the houses note (3 × 5 to 4 × 8 m), with plank walls. Grade D under the rule for conjectural massing before 1500.",
@@ -1479,8 +1479,8 @@
           "it": "Pali con incannucciato e intonaco d’argilla, dall’ocra al bruno grigiastro, come a Torcello; niente bianco di calce. Tettoie e approdi sono in legno nudo. Non esiste alcuna analisi dei pigmenti, perciò i colori sono di grado D."
         },
         "date": {
-          "en": "Pactum Lotharii. Third place of the 840 pact (Amoriani). Drawn as a church nucleus with a canal strip, from the dated reclamation at the ex Conterie and the church site.",
-          "it": "Pactum Lotharii. Terzo luogo del patto dell’840 (Amoriani). Disegnata come nucleo ecclesiastico con una striscia lungo il canale, dalla bonifica datata dell’ex Conterie e dal sito della chiesa."
+          "en": "Pactum Lotharii. Third place of the 840 pact (Amoriani). Placed from the dated reclamation at the ex Conterie and the church site. The research expects a church nucleus with a strip along the canal, but the terrain model draws no bank near the church, so the houses stand in rows inland, without landings. The settlement or its works are dated (A); the individual buildings drawn are inferred, so their date is C.",
+          "it": "Pactum Lotharii. Terzo luogo del patto dell’840 (Amoriani). Collocata in base alla bonifica datata dell’ex Conterie e al sito della chiesa. La ricerca prevede un nucleo ecclesiastico con una striscia lungo il canale, ma il modello del terreno non disegna rive vicino alla chiesa, perciò le case sorgono in file all’interno, senza approdi. L’insediamento o le sue opere sono datati (A); i singoli edifici disegnati sono dedotti, perciò la loro data ha grado C."
         }
       },
       "landingGrades": {
@@ -1489,12 +1489,12 @@
         "height": "D",
         "roof": "N",
         "appearance": "C",
-        "date": "A"
+        "date": "C"
       },
       "landingReasoning": {
         "position": {
-          "en": "The nucleus is located by the church of Santi Maria e Donato and the ex Conterie reclamation (C). Each building takes a slot on a water bank of the edition’s firm ground nearest those points, so its place within the nucleus is illustrative.",
-          "it": "Il nucleo è localizzato da la chiesa dei Santi Maria e Donato e la bonifica dell’ex Conterie (C). Ogni edificio occupa un posto lungo una riva sul terreno solido dell’edizione, il più vicino a quei punti, perciò la sua posizione nel nucleo è indicativa."
+          "en": "The nucleus is located by the church of Santi Maria e Donato and the ex Conterie reclamation (C). Each building takes a slot nearest those points along a bank of the edition’s firm ground, facing water or marsh, or in a row further inland where the banks run out, so its place within the nucleus is illustrative.",
+          "it": "Il nucleo è localizzato da la chiesa dei Santi Maria e Donato e la bonifica dell’ex Conterie (C). Ogni edificio occupa il posto più vicino a quei punti lungo una riva del terreno solido dell’edizione, rivolta all’acqua o alla barena, o in una fila più interna dove le rive finiscono, perciò la sua posizione nel nucleo è indicativa."
         },
         "footprint": {
           "en": "A plank landing on posts in front of every house on the water: each Torcello house had a water door. Houses in the rows behind share the landings in front.",
@@ -1513,8 +1513,8 @@
           "it": "Pali con incannucciato e intonaco d’argilla, dall’ocra al bruno grigiastro, come a Torcello; niente bianco di calce. Tettoie e approdi sono in legno nudo. Non esiste alcuna analisi dei pigmenti, perciò i colori sono di grado D."
         },
         "date": {
-          "en": "Pactum Lotharii. Third place of the 840 pact (Amoriani). Drawn as a church nucleus with a canal strip, from the dated reclamation at the ex Conterie and the church site.",
-          "it": "Pactum Lotharii. Terzo luogo del patto dell’840 (Amoriani). Disegnata come nucleo ecclesiastico con una striscia lungo il canale, dalla bonifica datata dell’ex Conterie e dal sito della chiesa."
+          "en": "Pactum Lotharii. Third place of the 840 pact (Amoriani). Placed from the dated reclamation at the ex Conterie and the church site. The research expects a church nucleus with a strip along the canal, but the terrain model draws no bank near the church, so the houses stand in rows inland, without landings. The settlement or its works are dated (A); the individual buildings drawn are inferred, so their date is C.",
+          "it": "Pactum Lotharii. Terzo luogo del patto dell’840 (Amoriani). Collocata in base alla bonifica datata dell’ex Conterie e al sito della chiesa. La ricerca prevede un nucleo ecclesiastico con una striscia lungo il canale, ma il modello del terreno non disegna rive vicino alla chiesa, perciò le case sorgono in file all’interno, senza approdi. L’insediamento o le sue opere sono datati (A); i singoli edifici disegnati sono dedotti, perciò la loro data ha grado C."
         }
       },
       "sources": {
@@ -1573,8 +1573,8 @@
         "it": "San Lorenzo di Ammiana"
       },
       "note": {
-        "en": "Named in the 840 pact. The packet value of 10–25 houses, kept by the northern-lagoon note for c. 840.",
-        "it": "Nominata nel patto dell’840. Il valore del pacchetto di 10–25 case, confermato per l’840 circa dalla nota sulla laguna nord."
+        "en": "Named in the 840 pact. The packet value of 10–25 houses, kept by the northern-lagoon note for c. 840, estimates the wider community the pact names. The model draws only the San Lorenzo islet, so its 0.5 ha holds a subset of them.",
+        "it": "Nominata nel patto dell’840. Il valore del pacchetto di 10–25 case, confermato per l’840 circa dalla nota sulla laguna nord, stima la comunità più ampia nominata dal patto. Il modello disegna solo l’isolotto di San Lorenzo, i cui 0,5 ha ne accolgono una parte."
       },
       "grades": {
         "position": "C",
@@ -1582,14 +1582,14 @@
         "height": "D",
         "roof": "D",
         "appearance": "D",
-        "date": "A",
+        "date": "C",
         "material": "C",
         "colour": "D"
       },
       "reasoning": {
         "position": {
-          "en": "The nucleus is located by the San Lorenzo di Ammiana site (C). Each building takes a slot on a water bank of the edition’s firm ground nearest those points, so its place within the nucleus is illustrative.",
-          "it": "Il nucleo è localizzato da il sito di San Lorenzo di Ammiana (C). Ogni edificio occupa un posto lungo una riva sul terreno solido dell’edizione, il più vicino a quei punti, perciò la sua posizione nel nucleo è indicativa."
+          "en": "The nucleus is located by the San Lorenzo di Ammiana site (C). Each building takes a slot nearest those points along a bank of the edition’s firm ground, facing water or marsh, or in a row further inland where the banks run out, so its place within the nucleus is illustrative.",
+          "it": "Il nucleo è localizzato da il sito di San Lorenzo di Ammiana (C). Ogni edificio occupa il posto più vicino a quei punti lungo una riva del terreno solido dell’edizione, rivolta all’acqua o alla barena, o in una fila più interna dove le rive finiscono, perciò la sua posizione nel nucleo è indicativa."
         },
         "footprint": {
           "en": "Most complete or near-complete plans of the 7th–9th century are 4.5–6 m wide and 8–16 m long; the type is 5 × 9 m (C). Each drawn house takes a width of 4.5, 5 or 5.5 m and a length of 8, 9 or 10 m, so the mean stays at the type (D). Sheds and dependants’ huts as the open work shed T7 of the houses note (3 × 5 to 4 × 8 m), with plank walls. Grade D under the rule for conjectural massing before 1500.",
@@ -1608,8 +1608,8 @@
           "it": "Pali con incannucciato e intonaco d’argilla, dall’ocra al bruno grigiastro, come a Torcello; niente bianco di calce. Tettoie e approdi sono in legno nudo. Non esiste alcuna analisi dei pigmenti, perciò i colori sono di grado D."
         },
         "date": {
-          "en": "Pactum Lotharii; earlier phases from excavation. Named in the 840 pact.",
-          "it": "Pactum Lotharii; fasi precedenti dallo scavo. Nominata nel patto dell’840."
+          "en": "Pactum Lotharii; earlier phases from excavation. Named in the 840 pact. The settlement or its works are dated (A); the individual buildings drawn are inferred, so their date is C.",
+          "it": "Pactum Lotharii; fasi precedenti dallo scavo. Nominata nel patto dell’840. L’insediamento o le sue opere sono datati (A); i singoli edifici disegnati sono dedotti, perciò la loro data ha grado C."
         }
       },
       "landingGrades": {
@@ -1618,12 +1618,12 @@
         "height": "D",
         "roof": "N",
         "appearance": "C",
-        "date": "A"
+        "date": "C"
       },
       "landingReasoning": {
         "position": {
-          "en": "The nucleus is located by the San Lorenzo di Ammiana site (C). Each building takes a slot on a water bank of the edition’s firm ground nearest those points, so its place within the nucleus is illustrative.",
-          "it": "Il nucleo è localizzato da il sito di San Lorenzo di Ammiana (C). Ogni edificio occupa un posto lungo una riva sul terreno solido dell’edizione, il più vicino a quei punti, perciò la sua posizione nel nucleo è indicativa."
+          "en": "The nucleus is located by the San Lorenzo di Ammiana site (C). Each building takes a slot nearest those points along a bank of the edition’s firm ground, facing water or marsh, or in a row further inland where the banks run out, so its place within the nucleus is illustrative.",
+          "it": "Il nucleo è localizzato da il sito di San Lorenzo di Ammiana (C). Ogni edificio occupa il posto più vicino a quei punti lungo una riva del terreno solido dell’edizione, rivolta all’acqua o alla barena, o in una fila più interna dove le rive finiscono, perciò la sua posizione nel nucleo è indicativa."
         },
         "footprint": {
           "en": "A plank landing on posts in front of every house on the water: each Torcello house had a water door. Houses in the rows behind share the landings in front.",
@@ -1642,8 +1642,8 @@
           "it": "Pali con incannucciato e intonaco d’argilla, dall’ocra al bruno grigiastro, come a Torcello; niente bianco di calce. Tettoie e approdi sono in legno nudo. Non esiste alcuna analisi dei pigmenti, perciò i colori sono di grado D."
         },
         "date": {
-          "en": "Pactum Lotharii; earlier phases from excavation. Named in the 840 pact.",
-          "it": "Pactum Lotharii; fasi precedenti dallo scavo. Nominata nel patto dell’840."
+          "en": "Pactum Lotharii; earlier phases from excavation. Named in the 840 pact. The settlement or its works are dated (A); the individual buildings drawn are inferred, so their date is C.",
+          "it": "Pactum Lotharii; fasi precedenti dallo scavo. Nominata nel patto dell’840. L’insediamento o le sue opere sono datati (A); i singoli edifici disegnati sono dedotti, perciò la loro data ha grado C."
         }
       },
       "sources": {

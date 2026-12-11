@@ -187,6 +187,21 @@ function sheet(rows, height) {
 
 /** Triangles halved across their longest side until no side is longer than `step` metres.
  * @param {number[]} triangles Flat xyz triangles. @param {number} step */
+/** Line segments, as flat xyz pairs, cut into pieces no longer than `step` in plan. @param {number[]} lines @param {number} step */
+function splitLines(lines, step) {
+  /** @type {number[]} */
+  const out = []
+  for (let i = 0; i < lines.length; i += 6) {
+    const [ax, ay, az, bx, by, bz] = lines.slice(i, i + 6)
+    const pieces = Math.max(1, Math.ceil(Math.hypot(bx - ax, by - ay) / step))
+    for (let k = 0; k < pieces; k++) {
+      const [s, t] = [k / pieces, (k + 1) / pieces]
+      out.push(ax + (bx - ax) * s, ay + (by - ay) * s, az + (bz - az) * s, ax + (bx - ax) * t, ay + (by - ay) * t, az + (bz - az) * t)
+    }
+  }
+  return out
+}
+
 function split(triangles, step) {
   /** @type {number[]} */
   const out = []
@@ -218,6 +233,7 @@ const footing = 0.3
 // A house on the bank of the exaggerated relief keeps at least this much wall above the highest ground under its roof.
 const eaveClearance = 0.3
 const fenceStep = 1
+const hullStep = 0.5
 // The ground shadows follow the ground on this spacing.
 const shadowCell = 3
 // The draped shadows lie this far above the ground, which MapLibre draws a little coarser than it is sampled here.
@@ -314,8 +330,9 @@ export function earlyBlockRoofGroup(blocks, origin, scale, grade = '', { water =
     // A strip of no height, such as the skirt where the ground stands above a house's floor, draws nothing.
     const out = []
     for (let i = 0; i < strips.length; i += 9) {
-      const z = [strips[i + 2], strips[i + 5], strips[i + 8]]
-      if (Math.max(...z) - Math.min(...z) > 1e-6) out.push(...strips.slice(i, i + 9))
+      const [ax, ay, az, bx, by, bz, cx, cy, cz] = strips.slice(i, i + 9)
+      const [ux, uy, uz, vx, vy, vz] = [bx - ax, by - ay, bz - az, cx - ax, cy - ay, cz - az]
+      if (Math.hypot(uy * vz - uz * vy, uz * vx - ux * vz, ux * vy - uy * vx) > 1e-6) out.push(ax, ay, az, bx, by, bz, cx, cy, cz)
     }
     return out
   }
@@ -350,13 +367,12 @@ export function earlyBlockRoofGroup(blocks, origin, scale, grade = '', { water =
       const owner = ids.push(String(properties.id)) - 1
       const shape = hullTriangles(outline, Number(properties.height))
       // The hull lies on the water or the ground under each of its points, so a boat drawn up on a bank lies along it.
-      // Its triangles are cut to the ground's spacing first, so no ground rises between two points. The mast stands on
-      // the hull's floor amidships.
-      const hull = drape(split(shape.hull, fenceStep))
-      const { lines } = shape
+      // Its triangles and the ink of its rim are cut finer than the ground's spacing first, so no ground rises between two
+      // points and the rim line follows the draped rim. The mast stands on the hull's floor amidships.
+      const hull = drape(split(shape.hull, hullStep))
       if (properties.kind === 'ship') hull.push(...lift(rigTriangles(outline, Number(properties.height), Number(properties.mast)), groundAt(cx, cy)))
       add(craft, key, hull, owner)
-      if (!graded) ink.push(...drape(lines))
+      if (!graded) ink.push(...drape(splitLines(shape.lines, hullStep)))
       continue
     }
     if (properties.conjectural && properties.kind === 'landing' && whole) {

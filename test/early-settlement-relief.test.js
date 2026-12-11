@@ -75,10 +75,13 @@ test('on the relief at every water level, no ground rises through a conjectural 
             assert.ok(below <= 0.05, `${edition} ${water} ${id ?? mesh.name}: ground ${below.toFixed(2)} m above a point`)
           }
           if (craft) {
-            // Nor does the ground rise through a hull between its points.
-            const [x, y, z] = [0, 1, 2].map(axis => (positions[i + axis] + positions[i + 3 + axis] + positions[i + 6 + axis]) / 3)
-            const below = ground(x, y) - z
-            assert.ok(below <= 0.05, `${edition} ${water} ${id}: ground ${below.toFixed(2)} m through the hull`)
+            // Nor does the ground rise through a hull between its points: at the middle of each triangle and of each side.
+            const point = weights => [0, 1, 2].map(axis => weights.reduce((sum, w, k) => sum + w * positions[i + k * 3 + axis], 0))
+            for (const weights of [[1 / 3, 1 / 3, 1 / 3], [0.5, 0.5, 0], [0, 0.5, 0.5], [0.5, 0, 0.5]]) {
+              const [x, y, z] = point(weights)
+              const below = ground(x, y) - z
+              assert.ok(below <= 0.05, `${edition} ${water} ${id}: ground ${below.toFixed(2)} m through the hull`)
+            }
           }
         }
       }
@@ -109,6 +112,26 @@ test('on the relief at every water level, no ground rises through a conjectural 
           assert.equal(ground(...centre), 0, `${edition} ${water} ${id} under way on dry ground`)
         }
       }
+    }
+  }
+})
+
+test('a boat drawn up on a bank keeps the ink of its rim on the rim of its draped hull', () => {
+  const collection = outputs.c700
+  const boat = collection.features.find(({ properties }) => properties.id === 'c700-torcello-boat-026')
+  assert.ok(boat?.properties.drawn_up)
+  const blocks = prepareEarlyBlocks({ ...collection, features: [boat] })
+  const ground = (x, y) => reliefHeight('c700', 'low', lngLat(x, y))
+  const group = earlyBlockRoofGroup(blocks, origin, scale, '', { water: 'low', ground: point => reliefHeight('c700', 'low', point) })
+  const ink = group.children.find(({ name }) => name === 'early-block-conjectural-ink')
+  const positions = ink.geometry.getAttribute('position').array
+  const freeboard = Number(boat.properties.height)
+  // Along each segment of the line, not only at its ends.
+  for (let i = 0; i < positions.length; i += 6) {
+    for (const t of [0, 0.25, 0.5, 0.75, 1]) {
+      const [x, y, z] = [0, 1, 2].map(axis => positions[i + axis] + (positions[i + 3 + axis] - positions[i + axis]) * t)
+      const above = z - ground(x, y)
+      assert.ok(Math.abs(above - freeboard) <= 0.05, `the rim line stands ${above.toFixed(2)} m above the ground, the rim ${freeboard} m`)
     }
   }
 })

@@ -77,23 +77,28 @@ function profileFor(edition, { nucleus, entry, anchors }, data, sources) {
   const households = entry.households
   const elite = entry.elite ? E.elite : undefined
   const large = entry.large ? E.largeBuilding : undefined
+  // A date of A or B belongs to the settlement or its works, not to the conjectural buildings drawn there.
+  const dated = entry.dateGrade ?? nucleus.grades.date
+  const inferred = ['A', 'B'].includes(dated)
   const huts = entry.huts ? bi(
     `${entry.huts} work ${entry.huts === 1 ? 'hut' : 'huts'} beside the dated reclamation patch.`,
     `${entry.huts} ${entry.huts === 1 ? 'capanna' : 'capanne'} da lavoro accanto all’area di bonifica datata.`) : bi('', '')
   const reasoning = {
     position: bi(
-      `The nucleus is located by ${list('en', 'and')} (C). Each building takes a slot on a water bank of the edition’s firm ground nearest those points, so its place within the nucleus is illustrative.`,
-      `Il nucleo è localizzato da ${list('it', 'e')} (C). Ogni edificio occupa un posto lungo una riva sul terreno solido dell’edizione, il più vicino a quei punti, perciò la sua posizione nel nucleo è indicativa.`),
+      `The nucleus is located by ${list('en', 'and')} (C). Each building takes a slot nearest those points along a bank of the edition’s firm ground, facing water or marsh, or in a row further inland where the banks run out, so its place within the nucleus is illustrative.`,
+      `Il nucleo è localizzato da ${list('it', 'e')} (C). Ogni edificio occupa il posto più vicino a quei punti lungo una riva del terreno solido dell’edizione, rivolta all’acqua o alla barena, o in una fila più interna dove le rive finiscono, perciò la sua posizione nel nucleo è indicativa.`),
     footprint: join(P.houseFootprintM.reason, P.secondaryBuilding.reason, large?.reason ?? bi('', ''), bi(
       'Grade D under the rule for conjectural massing before 1500.', 'Grado D secondo la regola per i volumi congetturali anteriori al 1500.')),
     height: join(P.storeys.reason, elite?.reason ?? bi('', '')),
     roof: P.roof.reason,
     appearance: P.walls.reason,
-    date: join(nucleus.firstSecureDate.text, entry.text),
+    date: join(nucleus.firstSecureDate.text, entry.text, inferred ? bi(
+      `The settlement or its works are dated (${dated}); the individual buildings drawn are inferred, so their date is C.`,
+      `L’insediamento o le sue opere sono datati (${dated}); i singoli edifici disegnati sono dedotti, perciò la loro data ha grado C.`) : bi('', '')),
   }
   const grades = {
     position: nucleus.grades.position, footprint: 'D', height: 'D', roof: 'D', appearance: P.walls.grade.colour,
-    date: entry.dateGrade ?? nucleus.grades.date,
+    date: inferred ? 'C' : dated,
   }
   const nucleusSources = [...nucleus.sourceIds, ...anchors.map(({ sourceId }) => sourceId)]
   return {

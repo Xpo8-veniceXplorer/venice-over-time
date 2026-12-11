@@ -859,8 +859,8 @@
             ],
             "grade": "D",
             "basis": {
-              "en": "The synthesis gives the archipelago about 35 households (30–40), the largest groups at Olivolo and San Geminiano. Olivolo takes the balance after San Geminiano’s 10: the excavated large building and its huts, with the rest of the island unexcavated.",
-              "it": "La sintesi assegna all’arcipelago circa 35 nuclei familiari (30–40), con i gruppi maggiori a Olivolo e a San Geminiano. Olivolo prende il resto dopo i 10 di San Geminiano: il grande edificio scavato con le sue capanne, e il resto dell’isola non scavato."
+              "en": "The synthesis gives the archipelago about 35 households (30–40), the largest groups at Olivolo and San Geminiano. Locally the excavation shows a large building and two to five huts. Olivolo takes the balance after San Geminiano’s 10, so 18 to 21 of its 25 households are an extrapolation over the unexcavated rest of the island, not houses the excavation found.",
+              "it": "La sintesi assegna all’arcipelago circa 35 nuclei familiari (30–40), con i gruppi maggiori a Olivolo e a San Geminiano. Localmente lo scavo mostra un grande edificio e da due a cinque capanne. Olivolo prende il resto dopo i 10 di San Geminiano, perciò da 18 a 21 dei suoi 25 nuclei familiari sono un’estrapolazione sul resto dell’isola non scavato, non case trovate dallo scavo."
             },
             "sourceIds": [
               "synthesis-pre1000",
@@ -2224,8 +2224,8 @@
         "c840": {
           "state": "present",
           "text": {
-            "en": "Third place of the 840 pact (Amoriani). Drawn as a church nucleus with a canal strip, from the dated reclamation at the ex Conterie and the church site.",
-            "it": "Terzo luogo del patto dell’840 (Amoriani). Disegnata come nucleo ecclesiastico con una striscia lungo il canale, dalla bonifica datata dell’ex Conterie e dal sito della chiesa."
+            "en": "Third place of the 840 pact (Amoriani). Placed from the dated reclamation at the ex Conterie and the church site. The research expects a church nucleus with a strip along the canal, but the terrain model draws no bank near the church, so the houses stand in rows inland, without landings.",
+            "it": "Terzo luogo del patto dell’840 (Amoriani). Collocata in base alla bonifica datata dell’ex Conterie e al sito della chiesa. La ricerca prevede un nucleo ecclesiastico con una striscia lungo il canale, ma il modello del terreno non disegna rive vicino alla chiesa, perciò le case sorgono in file all’interno, senza approdi."
           },
           "massing": "default-on",
           "households": {
@@ -2439,8 +2439,8 @@
             ],
             "grade": "D",
             "basis": {
-              "en": "The packet value of 10–25 houses, kept by the northern-lagoon note for c. 840.",
-              "it": "Il valore del pacchetto di 10–25 case, confermato per l’840 circa dalla nota sulla laguna nord."
+              "en": "The packet value of 10–25 houses, kept by the northern-lagoon note for c. 840, estimates the wider community the pact names. The model draws only the San Lorenzo islet, so its 0.5 ha holds a subset of them.",
+              "it": "Il valore del pacchetto di 10–25 case, confermato per l’840 circa dalla nota sulla laguna nord, stima la comunità più ampia nominata dal patto. Il modello disegna solo l’isolotto di San Lorenzo, i cui 0,5 ha ne accolgono una parte."
             },
             "sourceIds": [
               "pre1000-northern-lagoon",
@@ -3918,8 +3918,8 @@
           "torcello": 4
         },
         "reason": {
-          "en": "At c. 700, 2–6 small and medium merchant ships of 10–16 m at the Torcello quay, and no galleys.",
-          "it": "Nel 700 circa, 2–6 navi mercantili piccole e medie di 10–16 m alla banchina di Torcello, e nessuna galea."
+          "en": "At c. 700, 2–6 small and medium merchant ships of 10–16 m, and no galleys. They are drawn as conjectural traffic in the deep channels off the port, 70–80 m from the quay, because no dated channel places them at the quay itself.",
+          "it": "Nel 700 circa, 2–6 navi mercantili piccole e medie di 10–16 m, e nessuna galea. Sono disegnate come traffico congetturale nei canali profondi al largo del porto, a 70–80 m dalla banchina, perché nessun canale datato le colloca alla banchina stessa."
         }
       },
       "c840": {

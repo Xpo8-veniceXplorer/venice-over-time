@@ -605,7 +605,7 @@ const settlementWords = {
     shed: 'Conjectural shed or dependant’s hut', hut: 'Conjectural work hut', landing: 'Conjectural landing', group: 'Conjectural settlement',
     describe: (width, length, storeys, eaves, roof, pitch, wall) => `${width} × ${length} m, ${storeys} ${storeys === 1 ? 'storey' : 'levels'}, ` +
       `eaves at ${eaves} m, ${roof} roof at ${pitch}°, walls of ${wall}.`,
-    landingNote: 'A plank landing on posts in front of its house, where boats moored.',
+    landingNote: 'A plank landing on posts in front of its house, for the household’s boats, afloat or drawn up beside it.',
     high: 'Hidden in the high-water scenario, where the terrain model shows marsh under it.',
     count: (g, n) => !g.households_target ? `${g.buildings} of ${g.buildings_target} work ${g.buildings_target === 1 ? 'hut' : 'huts'} drawn beside ` +
       `the dated reclamation patch, on ${n(g.extent_ha)} ha of firm ground (target ${n(g.extent_target_ha)} ha).` :
@@ -615,6 +615,8 @@ const settlementWords = {
       `They hold ${n(g.extent_ha)} ha of firm ground (target ${n(g.extent_target_ha)} ha), ${n(g.density_per_ha)} households per ha, ` +
       `with ${n(g.roofed_share_pct)}% of it roofed.`,
     shortfall: 'The firm ground of the terrain model near the nucleus holds no more, so fewer are drawn. None stands in water or marsh.',
+    narrow: (g, n) => `The houses cover less than the ${n(g.extent_range_ha[0])}–${n(g.extent_range_ha[1])} ha range, because the terrain model ` +
+      'holds no more firm ground near the nucleus; they stand closer together instead.',
     unplaced: count => `${count} ${count === 1 ? 'shed found' : 'sheds found'} no room near ${count === 1 ? 'its house' : 'their houses'} and ${count === 1 ? 'is' : 'are'} not drawn.`,
     inland: count => `${count} ${count === 1 ? 'building stands' : 'buildings stand'} in rows more than 30 m from a modelled bank, because the terrain draws too little bank near the nucleus.`,
     marsh: count => `${count} ${count === 1 ? 'building faces' : 'buildings face'} a marsh edge rather than open water.`,
@@ -672,7 +674,7 @@ const settlementWords = {
     shed: 'Tettoia o capanna congetturale', hut: 'Capanna da lavoro congetturale', landing: 'Approdo congetturale', group: 'Abitato congetturale',
     describe: (width, length, storeys, eaves, roof, pitch, wall) => `${width} × ${length} m, ${storeys} ${storeys === 1 ? 'piano' : 'livelli'}, ` +
       `gronda a ${eaves} m, tetto in ${roof} a ${pitch}°, pareti di ${wall}.`,
-    landingNote: 'Un approdo di tavole su pali davanti alla sua casa, dove si ormeggiavano le barche.',
+    landingNote: 'Un approdo di tavole su pali davanti alla sua casa, per le barche della famiglia, in acqua o tirate in secco accanto.',
     high: 'Nascosto nello scenario di acqua alta, in cui il modello del terreno vi mostra una barena.',
     count: (g, n) => !g.households_target ? `Disegnate ${g.buildings} capanne da lavoro su ${g.buildings_target} accanto all’area di ` +
       `bonifica datata, su ${n(g.extent_ha)} ha di terreno solido (obiettivo ${n(g.extent_target_ha)} ha).` :
@@ -682,6 +684,8 @@ const settlementWords = {
       `Occupano ${n(g.extent_ha)} ha di terreno solido (obiettivo ${n(g.extent_target_ha)} ha), con ${n(g.density_per_ha)} nuclei per ha ` +
       `e il ${n(g.roofed_share_pct)}% della superficie coperto.`,
     shortfall: 'Il terreno solido del modello vicino al nucleo non ne accoglie di più, perciò ne sono disegnati meno. Nessuno sorge in acqua o in barena.',
+    narrow: (g, n) => `Le case occupano meno dell’intervallo di ${n(g.extent_range_ha[0])}–${n(g.extent_range_ha[1])} ha, perché il modello del terreno ` +
+      'non ha altro terreno solido vicino al nucleo; sorgono quindi più fitte.',
     unplaced: count => count === 1 ? 'Una tettoia non ha trovato posto vicino alla sua casa e non è disegnata.'
       : `${count} tettoie non hanno trovato posto vicino alle loro case e non sono disegnate.`,
     inland: count => `${count} ${count === 1 ? 'edificio sorge' : 'edifici sorgono'} in file a più di 30 m da una riva del modello, perché il terreno vi disegna troppo poca riva.`,
@@ -782,6 +786,7 @@ function settlementCard(f, blocks, era, locale) {
     ${g && item ? itemCount(f, g, blocks, t) : g ? `<h4>${h(t.countHeading)}</h4><p>${h(t.count(g, n))}</p>
       ${g.households < g.households_target || (!g.households_target && g.buildings < g.buildings_target) ? `<p>${h(t.shortfall)}</p>`
         : g.buildings < g.buildings_target ? `<p>${h(t.unplaced(g.buildings_target - g.buildings))}</p>` : ''}
+      ${g.households_target && g.extent_range_ha && g.extent_ha < g.extent_range_ha[0] ? `<p>${h(t.narrow(g, n))}</p>` : ''}
       ${g.inland ? `<p>${h(t.inland(g.inland))}</p>` : ''}${g.facing_marsh ? `<p>${h(t.marsh(g.facing_marsh))}</p>` : ''}
       ${g.marsh_at_high ? `<p>${h(t.hidden(g.marsh_at_high))}</p>` : ''}${water ? `<p>${h(water)}</p>` : ''}` : ''}
     <p class="record-id">${h(era.id)} / ${h(f.id)}</p>
