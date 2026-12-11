@@ -2,7 +2,8 @@ import assert from 'node:assert/strict'
 import test from 'node:test'
 import { createPropertyExpression, latest } from '@maplibre/maplibre-gl-style-spec'
 import { cityStyle } from '../src/city-style.js'
-import { groundColour, groundPlan, groundTexels, herringbone, patternImage, trachyteCourses } from '../src/period-ground.js'
+import { earlyStyle } from '../src/early-style.js'
+import { earlyGroundPlan, groundColour, groundPlan, groundTexels, herringbone, patternImage, trachyteCourses } from '../src/period-ground.js'
 
 globalThis.location ??= /** @type {any} */ (new URL('https://atlas.test/'))
 const editions = ['1500', 'c1729', '1846', 'c1863', 'c1886', '1913', '1997', 'today']
@@ -62,7 +63,10 @@ test('the materials keep their colours: warm brick, grey trachyte, sandy earth',
   assert.ok(Math.abs(tr - tb) < 15 && tr > 130 && tr < 180, `trachyte ${[tr, tg, tb]}`)
   const [er, eg, eb] = mean('earth')
   assert.ok(er > eg && eg > eb && er - eb > 25, `earth ${[er, eg, eb]}`)
-  for (const material of ['brick', 'trachyte', 'earth', 'macro']) {
+  // The medieval ground is trodden earth near the pale settled ground it covers (#c4baa9).
+  const [mr, mg, mb] = mean('trodden')
+  assert.ok(mr > mg && mg > mb && Math.abs(mr - 0xc4) < 20 && Math.abs(mb - 0xa9) < 25, `trodden ${[mr, mg, mb]}`)
+  for (const material of ['brick', 'trachyte', 'earth', 'trodden', 'macro']) {
     const { data, size } = groundTexels(material)
     assert.equal(data.length, size * size * 4, material)
     // Power-of-two panels, so the GPU can mipmap them.
@@ -120,4 +124,37 @@ test('the true-size ground lies under the water and over every dated layer that 
   for (const options of [{ grade: 'appearance' }, { cadastre: true }, { tracings: true }]) {
     assert.deepEqual(groundPlan(cityStyle('1500', options).layers), { base: undefined, overlays: [] })
   }
+})
+
+/** The early style as the browser builds it, with its texture sprite available. */
+function withTextures(run) {
+  const saved = [globalThis.OffscreenCanvas, globalThis.createImageBitmap]
+  globalThis.OffscreenCanvas = /** @type {any} */ (class {})
+  globalThis.createImageBitmap = async () => /** @type {any} */ ({})
+  try {
+    return run()
+  } finally {
+    [globalThis.OffscreenCanvas, globalThis.createImageBitmap] = saved
+  }
+}
+
+test('the medieval city lays trodden earth over its open ground and open sites, near and far', () => {
+  for (const eraId of ['c1200', 'c1346']) {
+    const style = withTextures(() => earlyStyle(eraId))
+    const ids = style.layers.map(layer => layer.id)
+    const plan = earlyGroundPlan(style.layers)
+    assert.deepEqual(plan.map(({ layer }) => layer), ['early-texture-ground', 'early-site-texture-ground'], eraId)
+    for (const { layer, before, fill, casters } of plan) {
+      assert.equal(fill, 'earth')
+      assert.deepEqual(casters, [layer + '-far', layer])
+      assert.equal(ids.indexOf(before), ids.indexOf(layer) + 1)
+      // The waterways and footprints that return above the ground textures still draw over it.
+      assert.ok(ids.indexOf(before) <= ids.indexOf('early-site-water'), `${eraId} ${layer}`)
+    }
+    // A city edition's plan leaves the medieval style alone, and the inspection modes keep their palette.
+    assert.deepEqual(groundPlan(style.layers), { base: undefined, overlays: [] })
+    assert.deepEqual(earlyGroundPlan(withTextures(() => earlyStyle(eraId, { grade: 'appearance' })).layers), [])
+  }
+  // The earlier settlements keep their own settled ground.
+  for (const eraId of ['421', 'c540', 'c700', 'c840']) assert.deepEqual(earlyGroundPlan(withTextures(() => earlyStyle(eraId)).layers), [], eraId)
 })

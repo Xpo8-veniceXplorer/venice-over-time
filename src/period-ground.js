@@ -183,8 +183,16 @@ function trachyteTexels() {
   return new Uint8Array(data.buffer)
 }
 
-function earthTexels(size = 1024) {
+// Bare earth: the fresh fill of a reclamation, and the medieval city's ground, trodden hard and strewn
+// with brick dust, broken brick and pebbles, with grass where few feet pass.
+const earths = {
+  earth: { base: [182, 165, 136], stones: [[206, 199, 184], [152, 148, 140], [178, 144, 100], [112, 102, 90], [168, 98, 76]], grass: 0 },
+  trodden: { base: [184, 172, 150], stones: [[208, 200, 184], [150, 144, 134], [172, 104, 80], [158, 92, 70], [118, 108, 94]], grass: 0.62 },
+}
+
+function earthTexels(look = earths.earth, size = 1024) {
   const data = new Uint8ClampedArray(size * size * 4)
+  const [baseR, baseG, baseB] = look.base
   const coarse = wrappedNoise(6, 41)
   const middle = wrappedNoise(24, 43)
   const fine = wrappedNoise(96, 47)
@@ -196,11 +204,16 @@ function earthTexels(size = 1024) {
       const shift = (damp - 0.5) * 30 + (hash(px, py, 53) - 0.5) * 10
       const grit = hash(px, py, 59)
       const speck = grit > 0.99 ? 22 : grit < 0.008 ? -26 : 0
-      put(data, (py * size + px) * 4, 182 + shift + speck, 165 + shift * 0.95 + speck, 136 + shift * 0.85 + speck)
+      // Where the ground lies damp, a thin growth of grass; elsewhere brick dust reddens it.
+      const growth = look.grass && damp > look.grass ? Math.min(1, (damp - look.grass) * 6) * (0.2 + 0.3 * fine(v, u)) : 0
+      put(data, (py * size + px) * 4,
+        (baseR + shift + speck) * (1 - growth) + 118 * growth,
+        (baseG + shift * 0.95 + speck) * (1 - growth) + 128 * growth,
+        (baseB + shift * 0.85 + speck) * (1 - growth) + 84 * growth)
     }
   }
   // Pebbles and rubble, each lit on its south-west side.
-  const stones = [[206, 199, 184], [152, 148, 140], [178, 144, 100], [112, 102, 90], [168, 98, 76]]
+  const { stones } = look
   for (let i = 0; i < 6000; i++) {
     const [cx, cy] = [hash(i, 61) * size, hash(i, 67) * size]
     const radius = 0.8 + hash(i, 71) * 1.8
@@ -239,14 +252,14 @@ const generated = new Map()
 
 /**
  * The texels of a ground material's panel, and the panel's size in metres.
- * @param {'brick' | 'trachyte' | 'earth' | 'macro'} material
+ * @param {'brick' | 'trachyte' | 'earth' | 'trodden' | 'macro'} material
  */
 export function groundTexels(material) {
   if (!generated.has(material)) {
     if (material === 'brick') generated.set(material, { data: brickTexels(), size: texels, metres: brickPanel })
     else if (material === 'trachyte') generated.set(material, { data: trachyteTexels(), size: texels, metres: slabPanel })
-    else if (material === 'earth') {
-      const { data, size } = earthTexels()
+    else if (material === 'earth' || material === 'trodden') {
+      const { data, size } = earthTexels(earths[material])
       generated.set(material, { data, size, metres: earthPanel })
     } else generated.set(material, { data: macroTexels(), size: 256, metres: macroPanel })
   }
@@ -294,10 +307,16 @@ export function groundColour(image) {
 }
 
 /**
- * Where the true-size ground draws in a style's layers: the base under the water, and each dated
+ * @typedef {{layer: string, before?: string, fill?: 'paving' | 'earth', casters?: string[]}} GroundOverlay
+ * `fill` lays that ground over every feature; without it each takes its ground from the layer's pattern.
+ * `casters` names the layers whose features it draws, by default the layer itself.
+ */
+
+/**
+ * Where the true-size ground draws in a city edition's layers: the base under the water, and each dated
  * layer that paves part of its features, redrawn above that layer with its own features in paint order.
  * @param {import('maplibre-gl').LayerSpecification[]} layers
- * @returns {{base?: string, overlays: {layer: string, before?: string, paved?: boolean}[]}}
+ * @returns {{base?: string, overlays: GroundOverlay[]}}
  */
 export function groundPlan(layers) {
   const ids = layers.map(layer => layer.id)
@@ -313,9 +332,23 @@ export function groundPlan(layers) {
   // The Piazza's own paving record draws its pattern above its fill; the true-size paving goes over both.
   if (ids.includes('city-piazza-paving')) {
     const top = ids.includes('city-piazza-paving-pattern') ? 'city-piazza-paving-pattern' : 'city-piazza-paving'
-    overlays.push({ layer: 'city-piazza-paving', before: after(top), paved: true })
+    overlays.push({ layer: 'city-piazza-paving', before: after(top), fill: 'paving' })
   }
   return { base, overlays }
+}
+
+/**
+ * Where the true-size ground draws in a medieval edition's layers: over the open ground of the built
+ * city and of its open sites, which early-style.js gives the street-scale `ground` texture, near and far.
+ * The earlier editions' settled ground keeps its own texture.
+ * @param {import('maplibre-gl').LayerSpecification[]} layers
+ * @returns {GroundOverlay[]}
+ */
+export function earlyGroundPlan(layers) {
+  const ids = layers.map(layer => layer.id)
+  return ['early-texture-ground', 'early-site-texture-ground'].filter(id => ids.includes(id)).map(id => ({
+    layer: id, before: ids[ids.indexOf(id) + 1], fill: 'earth', casters: [id + '-far', id].filter(caster => ids.includes(caster)),
+  }))
 }
 
 const vertexShader = /* glsl */ `
@@ -342,10 +375,12 @@ const fragmentShader = /* glsl */ `
   void main() {
     // Sampled outside any branch, so each keeps its mipmap level.
     vec3 stone = texture2D(paving, vGround / pavingSize).rgb;
+    // Bare earth has no courses to keep aligned, so a second, turned and rescaled sample hides its repeat.
     vec3 dirt = texture2D(earth, vGround / earthSize).rgb;
+    vec3 turned = texture2D(earth, mat2(0.8, -0.6, 0.6, 0.8) * vGround / (earthSize * 1.37) + vec2(0.29, 0.53)).rgb;
     vec3 broad = texture2D(macro, vGround / macroSize).rgb;
     vec3 near = texture2D(macro, vGround / (macroSize * 0.29) + vec2(0.37, 0.71)).rgb;
-    vec3 ground = vColour.r < -1.5 ? dirt : stone;
+    vec3 ground = vColour.r < -1.5 ? mix(dirt, turned, smoothstep(0.3, 0.7, near.b)) : stone;
     if (stripSpacing > 0.0 && vColour.r > -1.5) {
       // The Istrian stone strips, filtered by the ground a pixel covers so they neither shimmer nor vanish.
       vec2 footprint = max(fwidth(vGround), vec2(1e-4));
@@ -384,8 +419,13 @@ function texture({ data, size }, anisotropy) {
  * @returns {() => void}
  */
 export function attachPeriodGround(map, eraId, origin, scale) {
-  const plan = groundPlan(map.getStyle()?.layers ?? [])
-  if (!plan.base) return () => {}
+  const layers = map.getStyle()?.layers ?? []
+  const city = groundPlan(layers)
+  // A medieval edition has no paving: its open ground is trodden earth, laid over its own texture layers.
+  const plan = city.base ? city : { base: undefined, overlays: earlyGroundPlan(layers) }
+  if (!plan.base && !plan.overlays.length) return () => {}
+  // The medieval overlays lay earth; their unused paving sampler shares its texture.
+  const paving = plan.base ? cityGroundMaterial(eraId) : 'trodden'
   const localToMercator = new Matrix4().makeScale(scale, -scale, scale).setPosition(origin.x, origin.y, 0)
   const camera = new Camera()
   /** @type {WebGLRenderer | undefined} */
@@ -398,7 +438,7 @@ export function attachPeriodGround(map, eraId, origin, scale) {
     paving: { value: null }, pavingSize: { value: 1 },
     earth: { value: null }, earthSize: { value: 1 },
     macro: { value: null }, macroSize: { value: 1 },
-    stripSpacing: { value: cityGroundMaterial(eraId) === 'brick' ? stripSpacing : 0 }, stripWidth: { value: stripWidth },
+    stripSpacing: { value: paving === 'brick' ? stripSpacing : 0 }, stripWidth: { value: stripWidth },
   }
   const material = () => {
     const created = new ShaderMaterial({ uniforms, vertexShader, fragmentShader, vertexColors: true, depthWrite: false })
@@ -410,7 +450,7 @@ export function attachPeriodGround(map, eraId, origin, scale) {
     renderer = new WebGLRenderer({ canvas: map.getCanvas(), context: gl })
     renderer.autoClear = false
     const anisotropy = Math.min(16, renderer.capabilities.getMaxAnisotropy())
-    for (const [name, which] of /** @type {const} */ ([['paving', cityGroundMaterial(eraId)], ['earth', 'earth'], ['macro', 'macro']])) {
+    for (const [name, which] of /** @type {const} */ ([['paving', paving], ['earth', plan.base ? 'earth' : paving], ['macro', 'macro']])) {
       const texels = groundTexels(which)
       const sampler = texture(texels, anisotropy)
       textures.push(sampler)
@@ -435,37 +475,43 @@ export function attachPeriodGround(map, eraId, origin, scale) {
     map.addLayer(custom, before)
   }
 
-  // The base: a grid over the city model, so no triangle spans the whole city.
-  const base = new Scene()
-  const toLocal = localFrame(origin, scale)
-  const [west, south, east, north] = cityModelBounds
-  const [x0, y0] = toLocal([west, south])
-  const [x1, y1] = toLocal([east, north])
-  const cell = 250
-  const positions = []
-  for (let x = x0; x < x1; x += cell) {
-    for (let y = y0; y < y1; y += cell) {
-      const [xa, ya, xb, yb] = [x, y, Math.min(x1, x + cell), Math.min(y1, y + cell)]
-      positions.push(xa, ya, 0, xb, ya, 0, xb, yb, 0, xa, ya, 0, xb, yb, 0, xa, yb, 0)
+  /** @type {string[]} */
+  const ids = []
+  /** @type {BufferGeometry | undefined} */
+  let grid
+  if (plan.base) {
+    // The base: a grid over the city model, so no triangle spans the whole city.
+    const base = new Scene()
+    const toLocal = localFrame(origin, scale)
+    const [west, south, east, north] = cityModelBounds
+    const [x0, y0] = toLocal([west, south])
+    const [x1, y1] = toLocal([east, north])
+    const cell = 250
+    const positions = []
+    for (let x = x0; x < x1; x += cell) {
+      for (let y = y0; y < y1; y += cell) {
+        const [xa, ya, xb, yb] = [x, y, Math.min(x1, x + cell), Math.min(y1, y + cell)]
+        positions.push(xa, ya, 0, xb, ya, 0, xb, yb, 0, xa, ya, 0, xb, yb, 0, xa, yb, 0)
+      }
     }
+    grid = new BufferGeometry()
+    grid.setAttribute('position', new Float32BufferAttribute(positions, 3))
+    grid.setAttribute('color', new Float32BufferAttribute(positions.map((_, i) => i % 3 ? 0 : pavingMark), 3))
+    const plane = new Mesh(grid, material())
+    plane.frustumCulled = false
+    base.add(plane)
+    ids.push('period-ground')
+    layer('period-ground', plan.base, base)
   }
-  const grid = new BufferGeometry()
-  grid.setAttribute('position', new Float32BufferAttribute(positions, 3))
-  grid.setAttribute('color', new Float32BufferAttribute(positions.map((_, i) => i % 3 ? 0 : pavingMark), 3))
-  const plane = new Mesh(grid, material())
-  plane.frustumCulled = false
-  base.add(plane)
-  const ids = ['period-ground']
-  layer('period-ground', plan.base, base)
 
   const removers = []
-  for (const [index, { layer: target, before, paved }] of plan.overlays.entries()) {
+  for (const [index, { layer: target, before, fill, casters = [target] }] of plan.overlays.entries()) {
     const scene = new Scene()
     const spec = map.getLayer(target)
     const pattern = map.getPaintProperty(target, 'fill-pattern')
     const sortKey = map.getLayoutProperty(target, 'fill-sort-key')
     removers.push(attachTiles(map, scene, origin, scale, {
-      casters: [{ layer: target, source: /** @type {string} */ (spec.source), ...(spec.sourceLayer ? { sourceLayer: spec.sourceLayer } : {}) }],
+      casters: casters.map(layer => ({ layer, source: /** @type {string} */ (spec.source), ...(spec.sourceLayer ? { sourceLayer: spec.sourceLayer } : {}) })),
       material: material(),
       colours: true,
       active: () => true,
@@ -475,7 +521,7 @@ export function attachPeriodGround(map, eraId, origin, scale) {
           .sort((a, b) => a.key - b.key || a.i - b.i)
         for (const { feature: { geometry, properties } } of ordered) {
           if (geometry.type !== 'Polygon' && geometry.type !== 'MultiPolygon') continue
-          const colour = paved ? [pavingMark, 0, 0] : groundColour(String(patternImage(pattern, properties)))
+          const colour = fill ? [fill === 'earth' ? earthMark : pavingMark, 0, 0] : groundColour(String(patternImage(pattern, properties)))
           for (const polygon of geometry.type === 'Polygon' ? [geometry.coordinates] : geometry.coordinates) {
             const rings = polygon.map(ring => ring.slice(0, ring.length > 1 &&
               ring[0][0] === ring.at(-1)[0] && ring[0][1] === ring.at(-1)[1] ? -1 : undefined).map(toLocal))
@@ -505,7 +551,7 @@ export function attachPeriodGround(map, eraId, origin, scale) {
         // The style that held the layer is already gone.
       }
     }
-    grid.dispose()
+    grid?.dispose()
     for (const item of materials) item.dispose()
     for (const item of textures) item.dispose()
     renderer?.dispose()
