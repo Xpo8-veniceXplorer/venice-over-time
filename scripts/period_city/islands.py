@@ -6,14 +6,15 @@ The input also carries the edition's dated land and water, which join the surfac
 landmark states, grades and sources.
 """
 
+from hashlib import sha256
 import gzip
 import json
 from math import atan2, degrees, hypot
 from pathlib import Path
 import re
 
-from shapely import STRtree, make_valid, prepare, transform, union_all
-from shapely.geometry import box, shape
+from shapely import STRtree, line_merge, make_valid, prepare, transform, union_all, voronoi_polygons
+from shapely.geometry import MultiPoint, box, shape
 
 from .slots import ERA, SLOT, SLOTS
 
@@ -41,7 +42,13 @@ ENTRY_KEYS = {'builtExtent', 'keep', 'remove', 'height', 'surfaces', 'blockGroup
 # A block group is massing where the evidence is at block scale: a polygon on the edition's land, drawn as one wall with
 # its storeys, a period façade type and a generated roof, as the city's block-group roof units are
 # (research/notes/city/islands-bake.md#block-groups).
-BLOCK_KEYS = {'id', 'geometry', 'storeys', 'type', 'grades', 'sources', 'note'}
+BLOCK_KEYS = {'id', 'geometry', 'storeys', 'type', 'grades', 'sources', 'note', 'frontage', 'depth', 'whole'}
+# A block group is drawn as a typological rendering of its built land: a band of row houses along the streets, canals
+# and quays it faces, as deep as the Venetian row house (Trincanato, Venezia minore), split into roof units 8–12 m wide
+# along the frontage, with the block's interior left open (research/notes/city/islands-bake.md#block-groups).
+ROW_DEPTH = 12
+ROW_WIDTHS = (8, 9, 10, 11, 12)
+ROW_SOURCE = 'trincanato-venezia-minore-1948'
 # The façade types of src/facade-types.js, and `none` for a church, tower or works that takes no house façade.
 FACADE_TYPES = {'casa', 'casa-a-schiera', 'palazzetto', 'palazzo', 'institutional', 'industrial', 'none'}
 BLOCK_SOURCE = 'period-city-blocks'
@@ -246,6 +253,22 @@ def validate(data, area, scope):
                 problems.append(f'{label} needs a whole number of storeys from 1 to 8')
             if group.get('type') not in FACADE_TYPES:
                 problems.append(f'{label} needs a façade type of {sorted(FACADE_TYPES)}')
+            depth = group.get('depth', ROW_DEPTH)
+            if isinstance(depth, bool) or not isinstance(depth, (int, float)) or not 4 <= depth <= 30:
+                problems.append(f'{label} needs a row depth from 4 to 30 m')
+            if not isinstance(group.get('whole', False), bool):
+                problems.append(f'{label}: whole must be true or false')
+            if 'frontage' in group:
+                frontage = group['frontage']
+                if not isinstance(frontage, dict) or frontage.get('type') not in ('LineString', 'MultiLineString'):
+                    problems.append(f'{label} needs its frontage as a LineString or MultiLineString')
+                else:
+                    try:
+                        lines = project(shape(frontage))
+                    except (KeyError, IndexError, TypeError, ValueError, AttributeError):
+                        lines = None
+                    if lines is None or lines.is_empty or not scope['own'].covers(lines):
+                        problems.append(f'{label}: frontage must be valid lines on the area and the water around it')
             cited(where, group, f'block group {group["id"]}')
         # Two groups of one edition would draw the same ground twice.
         if len(drawn) > 1 and sum(item.area for item in drawn) - union_all(drawn).area > 1:
@@ -442,19 +465,83 @@ def ridge_bearing(polygon):
 
 
 def block_record(evidence, group):
-    """The evidence key of a block group's walls: its note with its storeys, its sources for every attribute."""
+    """The evidence key of a block group's walls: its note with how it is drawn, its sources, and for a typological
+    rendering the row-house type that shapes its units."""
     for source in group['sources']:
         evidence.cite(source['id'], source['title'], source['url'])
     ids = [source['id'] for source in group['sources']]
     storeys = group['storeys']
-    note = {'en': f'{group["note"]["en"]} The group is drawn as one mass of {storeys} storeys at 3.1 m, with the façade of its type and a roof generated along its long axis.',
-            'it': f'{group["note"]["it"]} Il gruppo è disegnato come un’unica massa di {storeys} piani di 3,1 m, con la facciata del suo tipo e un tetto generato lungo l’asse maggiore.'}
-    return evidence.key('i', 'block-group', note, {attribute: ids for attribute in ATTRIBUTES})
+    if group.get('whole'):
+        note = {'en': f'{group["note"]["en"]} It is drawn as one mass of {storeys} storeys at 3.1 m, with the façade of its type and a roof generated along its long axis.',
+                'it': f'{group["note"]["it"]} È disegnato come un’unica massa di {storeys} piani di 3,1 m, con la facciata del suo tipo e un tetto generato lungo l’asse maggiore.'}
+        return evidence.key('i', 'block-group', note, {attribute: ids for attribute in ATTRIBUTES})
+    depth = group.get('depth', ROW_DEPTH)
+    note = {'en': f'{group["note"]["en"]} Its built land is rendered typologically: a row of roof units {depth:g} m deep and 8–12 m wide along the streets, canals and quays it faces, after the Venetian row house of Trincanato’s Venezia minore, each with its own pitched roof and of {storeys} storeys give or take one, with the block’s interior left open as courtyards and gardens. The units are not individual buildings, so their footprints are D.',
+            'it': f'{group["note"]["it"]} Il costruito è reso per tipologia: una fila di unità di copertura profonde {depth:g} m e larghe 8–12 m lungo le calli, i canali e le fondamenta su cui affaccia, secondo la casa a schiera veneziana di Venezia minore di Trincanato, ciascuna con il proprio tetto a falde e di {storeys} piani, uno in più o in meno, con l’interno dell’isolato lasciato aperto come corti e orti. Le unità non sono singoli edifici, perciò le loro impronte hanno grado D.'}
+    sources = {attribute: ids for attribute in ATTRIBUTES}
+    for attribute in ('footprint', 'height', 'roof', 'appearance'):
+        sources[attribute] = ids + [ROW_SOURCE]
+    return evidence.key('i', 'block-units', note, sources)
+
+
+def unit_grades(group):
+    """A typological unit keeps its group's position, height and date; its footprint is D, and its roof and its
+    façade, by type, are C."""
+    return {**group['grades'], 'footprint': 'D', 'roof': 'C', 'appearance': 'C'}
+
+
+def row_units(part, frontage, depth, name):
+    """Split a block group's part into roof units along the edges it fronts. Returns (unit name, polygon, ridge bearing)
+    for each unit, in the order of the frontage. A part narrower than two row depths is filled; a wider one keeps its
+    interior open, and a part of about two houses or less is one unit. Seeds 8–12 m apart along the frontage, the widths
+    drawn from the hash of the part's name, divide the band into cells, so the same input gives the same units."""
+    front = frontage.intersection(part.buffer(1)) if frontage is not None else part.boundary
+    if front.is_empty:
+        front = part.boundary
+    # A part of about two houses or less is one unit.
+    if part.area <= 2 * ROW_WIDTHS[-1] * depth:
+        return [(name, part, ridge_bearing(part))]
+    # The band ends square where the frontage stops, as a row does against a garden.
+    band = part if part.buffer(-depth).is_empty else part.intersection(front.buffer(depth, cap_style='flat'))
+    merged = line_merge(front) if front.geom_type == 'MultiLineString' else front
+    lines = [line for line in getattr(merged, 'geoms', [merged]) if line.geom_type == 'LineString' and line.length > 0]
+    seeds, bearings = [], []
+    for line in lines:
+        at, step = 0.0, 0
+        while at < line.length:
+            width = ROW_WIDTHS[int(sha256(f'{name}-{len(seeds)}'.encode()).hexdigest(), 16) % len(ROW_WIDTHS)]
+            middle = min(at + width / 2, line.length)
+            point = line.interpolate(middle)
+            ahead, behind = line.interpolate(min(middle + 1, line.length)), line.interpolate(max(middle - 1, 0))
+            seeds.append(point)
+            bearings.append(round(degrees(atan2(ahead.x - behind.x, ahead.y - behind.y)) % 180, 1))
+            at += width
+            step += 1
+    if len(seeds) < 2:
+        return [(name, band, ridge_bearing(band))] if not band.is_empty else []
+    cells = voronoi_polygons(MultiPoint(seeds), extend_to=band.envelope.buffer(depth * 4))
+    units = []
+    for cell in cells.geoms:
+        index = next(i for i, seed in enumerate(seeds) if cell.covers(seed))
+        piece = cell.intersection(band)
+        parts = sorted((p for p in getattr(piece, 'geoms', [piece]) if p.geom_type == 'Polygon' and p.area >= MIN_AREA),
+                       key=lambda p: -p.area)
+        for order, polygon in enumerate(parts):
+            units.append((index, order, polygon, bearings[index]))
+    return [(f'{name}-u{index + 1}' + (f'-{order + 1}' if order else ''), polygon, bearing)
+            for index, order, polygon, bearing in sorted(units, key=lambda unit: unit[:2])]
+
+
+def unit_storeys(name, storeys):
+    """A unit's storeys: the group's, one more or one fewer by the hash of the unit's name, from 1 to 8."""
+    return max(1, min(8, storeys + int(sha256(name.encode()).hexdigest(), 16) % 3 - 1))
 
 
 def block_groups(building, evidence, masks, inputs, record, rows, tree, cleared, walls):
     """Draw each edition's block groups as merged massing on the ground that the edition's island walls, dated water and
     detailed sites leave, each part one wall with the group's storeys, façade type and a ridge along its long axis."""
+    # A wall unchanged between consecutive editions is drawn once across them, as the city's walls are.
+    walls_by_form = {}
     for area in AREAS:
         record[area]['blockWalls'] = {}
         for era, entry in inputs[area]['editions'].items():
@@ -462,22 +549,39 @@ def block_groups(building, evidence, masks, inputs, record, rows, tree, cleared,
             taken = union_all([masks[edition], cleared[area], *walls.get((area, edition), [])])
             for group in entry.get('blockGroups', []):
                 key = block_record(evidence, group)
-                height = round(group['storeys'] * STOREY, 2)
                 geometry = make_valid(project(shape(group['geometry'])))
+                frontage = make_valid(project(shape(group['frontage']))) if 'frontage' in group else None
                 rest = geometry.difference(taken) if taken.intersects(geometry) else geometry
                 parts = sorted((part for part in getattr(rest, 'geoms', [rest]) if part.geom_type == 'Polygon' and part.area >= MIN_AREA),
                                key=lambda part: -part.area)
                 for index, part in enumerate(parts):
-                    drawn = part.simplify(0.4)
-                    if area_owner(drawn, rows, tree) != area:
-                        record[area]['detachedFragments'] += 1
-                        continue
                     identifier = f'island-block-{area}-{group["id"]}' + (f'-{index + 1}' if index else '')
-                    building(edition, edition, drawn, height, sum(map(ord, identifier)) % 6, identifier, drawn.representative_point(),
-                             evidence_id=key, facade_type=group['type'], island_area=area, height_source=BLOCK_SOURCE,
-                             height_method='island-block-group', ridge_deg=ridge_bearing(drawn),
-                             **{f'{attribute}_grade': group['grades'][attribute] for attribute in ATTRIBUTES})
-                    record[area]['blockWalls'][era] = record[area]['blockWalls'].get(era, 0) + 1
+                    if group.get('whole'):
+                        units, grades = [(identifier, part, ridge_bearing(part))], group['grades']
+                    else:
+                        units, grades = row_units(part, frontage, group.get('depth', ROW_DEPTH), identifier), unit_grades(group)
+                    for name, unit, bearing in units:
+                        drawn = unit.simplify(0.4)
+                        if drawn.is_empty or drawn.area < MIN_AREA:
+                            continue
+                        if area_owner(drawn, rows, tree) != area:
+                            record[area]['detachedFragments'] += 1
+                            continue
+                        storeys = group['storeys'] if group.get('whole') else unit_storeys(name, group['storeys'])
+                        form = (area, name, drawn.wkt, round(storeys * STOREY, 2), key, group['type'], bearing,
+                                tuple(grades[attribute] for attribute in ATTRIBUTES))
+                        walls_by_form.setdefault(form, (drawn, []))[1].append(edition)
+                        record[area]['blockWalls'][era] = record[area]['blockWalls'].get(era, 0) + 1
+    for (area, name, _, height, key, facade, bearing, grades), (drawn, editions) in walls_by_form.items():
+        editions = sorted(editions)
+        runs = [[editions[0]]]
+        for edition in editions[1:]:
+            runs[-1].append(edition) if edition == runs[-1][-1] + 1 else runs.append([edition])
+        for run in runs:
+            building(run[0], run[-1], drawn, height, sum(map(ord, name)) % 6, name, drawn.representative_point(),
+                     evidence_id=key, facade_type=facade, island_area=area, height_source=BLOCK_SOURCE,
+                     height_method='island-block-group', ridge_deg=bearing,
+                     **{f'{attribute}_grade': grade for attribute, grade in zip(ATTRIBUTES, grades)})
 
 
 def stock(building, evidence, masks, inputs, record):

@@ -6,7 +6,8 @@ check of each Today outline against the CTR raster (research/data/islands/murano
 
 - 1846 to 1913: one block group, the built land of the undated 1:5000 Pianta di Murano (c. 1870–1890, Wikimedia
   Commons, CC0), fitted to the canals and standing churches with an affine transform, within today's blocks between
-  streets and canals. The fit's error allows blocks, not single buildings.
+  streets and canals, with the edges it fronts. The fit's error allows blocks, not single buildings, and the bake
+  renders the group as row units along that frontage.
 - c. 1729: the same blocks within 30 m of a canal bank, which the de' Barbari woodcut of 1500 shows built and the plan
   still draws built.
 - 1500: no ordinary block; the woodcut has not been fitted.
@@ -32,7 +33,7 @@ import numpy as np
 from PIL import Image
 import rasterio.features
 from scipy import ndimage
-from shapely import affinity, make_valid, transform, union_all
+from shapely import affinity, line_merge, make_valid, transform, union_all
 from shapely.geometry import Polygon, mapping, shape
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -292,12 +293,27 @@ def geojson(geometry):
     return {'type': 'MultiPolygon', 'coordinates': rounded}
 
 
+def lines(geometry):
+    """A metric line geometry as a GeoJSON MultiLineString in longitude and latitude, rounded to six decimals."""
+    parts = [part for part in getattr(geometry, 'geoms', [geometry]) if part.geom_type == 'LineString' and part.length >= 3]
+    return {'type': 'MultiLineString', 'coordinates': [[[round(x, 6), round(y, 6)] for x, y in (geographic(*point) for point in part.coords)]
+                                                       for part in parts]}
+
+
+def frontage(group, blocks):
+    """The edges of a block group that lie on today's blocks' edges, so face a street, canal, campo or the lagoon, and
+    not those the plan's garden or a dated building cuts through a block."""
+    edges = group.boundary.intersection(blocks.boundary.buffer(1.0))
+    edges = line_merge(edges) if edges.geom_type == 'MultiLineString' else edges
+    return edges.simplify(0.5)
+
+
 def dump(data):
     """The input with one geometry per line, so the file stays readable and small."""
     compact = []
 
     def placeholder(value):
-        if isinstance(value, dict) and value.get('type') == 'MultiPolygon':
+        if isinstance(value, dict) and value.get('type') in ('MultiPolygon', 'MultiLineString'):
             compact.append(json.dumps(value, separators=(',', ':')))
             return f'@geometry{len(compact) - 1}@'
         if isinstance(value, dict):
@@ -359,12 +375,13 @@ def main():
         kind = {'1500': None, 'c1729': 'banks'}.get(era, 'plan')
         if kind:
             note, keys = BLOCK_TEXT[kind]
-            groups.append({'id': f'{kind}-blocks', 'geometry': geojson(banks if kind == 'banks' else plan), 'storeys': 3, 'type': 'casa',
-                           'grades': BLOCK_GRADES, 'sources': source_list(keys), 'note': note})
+            land = banks if kind == 'banks' else plan
+            groups.append({'id': f'{kind}-blocks', 'geometry': geojson(land), 'frontage': lines(frontage(land, blocks)), 'storeys': 3,
+                           'type': 'casa', 'grades': BLOCK_GRADES, 'sources': source_list(keys), 'note': note})
         for name, (identifier, facade, storeys, eras, keys, note) in DATED.items():
             if era in eras:
                 groups.append({'id': name, 'geometry': geojson(outlines[identifier].intersection(inside)), 'storeys': storeys,
-                               'type': facade, 'grades': DATED_GRADES, 'sources': source_list(keys), 'note': note})
+                               'type': facade, 'whole': True, 'grades': DATED_GRADES, 'sources': source_list(keys), 'note': note})
         entry['blockGroups'] = groups
         entry['surfaces'] = list(water_surfaces)
         if era == '1500':
