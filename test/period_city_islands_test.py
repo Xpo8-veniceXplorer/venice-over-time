@@ -134,22 +134,22 @@ class DatedInput(unittest.TestCase):
             ground = [islands.project(shape(item['geometry'])) for item in data['editions'][era]['surfaces'] if item['id'] == 'certosa-ground']
             self.assertTrue(len(ground) == 1 and ground[0].buffer(1).covers(certosa), era)
 
-    def test_sant_erasmo_buildings_stand_only_from_their_dates_and_the_fort_clears_its_stock(self):
+    def test_sant_erasmo_draws_no_ordinary_building_and_its_sites_clear_their_stock(self):
+        # The register ties no farm, house or work to a present outline before Today, so every outline is held. The named
+        # structures and the fort are their own models from the editions their sources support.
         data, outlines = self.sant_erasmo()
-        first = {
-            'island-ctrn-4fa337be-6b09-45ec-bd2a-4b8cf35e188e': 'c1729',  # Tezon Grande, inscriptions of 1593
-            'island-ctrn-89dff16c-d55e-4c9f-8619-0c1ec026daa6': '1846',  # Ridotto Nuovo casemate, 1832–33
-            'island-ctrn-5d9e6dae-1e62-4336-9172-52abe701fa56': '1846',  # Torre Massimiliana, 1843–44
-            'island-ctrn-4e774c80-d8fa-4ddb-9735-b9941c10346d': '1997',  # parish church, 1928–29
-        }
-        for identifier, era in first.items():
-            self.assertEqual(islands.standing_slots(data['editions'], identifier, outlines[identifier].representative_point()),
-                             [slot for slot in SLOTS if slot >= SLOT[era]], identifier)
-        self.assertEqual({identifier for entry in data['editions'].values() for identifier in entry.get('keep', [])}, set(first))
-        self.assertTrue(all('builtExtent' not in entry for entry in data['editions'].values()))
-        # The fort's model draws its keep and the two wings of its sea front, so the clearance holds their outlines whole.
+        for identifier, outline in outlines.items():
+            self.assertEqual(islands.standing_slots(data['editions'], identifier, outline.representative_point()), [SLOT['today']], identifier)
+        first = {'forte-sant-andrea': 'c1729', 'tezon-grande': 'c1729', 'torre-massimiliana': '1846', 'ridotto-nuovo-casemate': '1846',
+                 'sant-erasmo-church': '1997'}
+        for site, era in first.items():
+            self.assertEqual([edition for edition in islands.INPUT_EDITIONS if site in data['editions'][edition].get('landmarks', {})],
+                             [edition for edition in islands.INPUT_EDITIONS if SLOT[edition] >= SLOT[era]], site)
+        # Each site's clearance holds the stock outlines its model draws, so the stock does not draw them Today.
         clearance = islands.clearances(islands.load_inputs())['sant-erasmo']
-        for identifier in ('island-ctrn-94a8cbf2-32d2-43c5-a889-c42cafc18ab7', 'island-osm-way-959080482', 'island-osm-way-959080483'):
+        for identifier in ('island-ctrn-94a8cbf2-32d2-43c5-a889-c42cafc18ab7', 'island-osm-way-959080482', 'island-osm-way-959080483',
+                           'island-ctrn-4fa337be-6b09-45ec-bd2a-4b8cf35e188e', 'island-ctrn-5d9e6dae-1e62-4336-9172-52abe701fa56',
+                           'island-ctrn-89dff16c-d55e-4c9f-8619-0c1ec026daa6', 'island-ctrn-4e774c80-d8fa-4ddb-9735-b9941c10346d'):
             self.assertLess(outlines[identifier].difference(clearance).area, islands.MIN_AREA, identifier)
 
     def test_without_input_an_outline_stands_only_in_today(self):

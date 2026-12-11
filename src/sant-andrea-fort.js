@@ -19,22 +19,21 @@ const leftWing = [[16.69, 41.88], [11.72, 9.11], [11.81, 0.88], [12.99, 0.36], [
 const rightWing = [[-29.5, -19.3], [-19.65, -18.17], [0.48, -13.8], [-1.59, -12.13], [-2.42, -10.82], [-9.05, -10.45], [-24.08, -12.92],
   [-41.04, -14.13], [-49.89, -14.07], [-65.34, -12.57], [-107.83, -55.8], [-106.53, -57.15], [-107.54, -58.14], [-107.91, -60.08],
   [-109.32, -61.3], [-130.8, -50.65], [-132.15, -53.9], [-110.64, -64.79], [-63.47, -18.51], [-50.03, -19.73], [-41.37, -19.95]]
-// The seaward faces of the wings and the keep's face on the water.
+// The curved stretch of the left bastion's seaward face, north of the keep, and the keep's face on the water.
 /** @type {Point[]} */
-const leftFront = [[14.91, -0.1], [19.33, 14.99], [21.29, 25.01], [22.7, 35.72], [23.37, 45.21], [23.06, 63.77], [73.35, 112.05], [56.05, 172.07]]
-/** @type {Point[]} */
-const rightFront = [[0.48, -13.8], [-19.65, -18.17], [-29.5, -19.3], [-41.37, -19.95], [-50.03, -19.73], [-63.47, -18.51], [-110.64, -64.79]]
+const curvedFront = [[14.91, -0.1], [19.33, 14.99], [21.29, 25.01], [22.7, 35.72], [23.37, 45.21], [23.06, 63.77]]
 /** @type {[Point, Point]} */
 const gateFace = [[2.97, -18.06], [17.76, -3.83]]
-/** @type {[Point, Point][]} */
-const keepFaces = [gateFace, [[10.6, 1.42], [-1.42, 14.25]], [[-6.26, 16.41], [-15.99, 7.26]], [[-13.83, 1.97], [-4.84, -7.68]]]
+// The keep's face towards the curved front, the face the photograph published in 1910 shows.
+/** @type {[Point, Point]} */
+const photographedFace = [[10.6, 1.42], [-1.42, 14.25]]
 
 // Heights scaled from the photograph published in 1910 (src/sant-andrea-fort-evidence.js).
 const RAMPART = 4.5
 const KEEP = 13
 
 /** An outline extruded from z to z + height. @param {LandmarkGeometry} g @param {Point[]} ring */
-function prism(g, ring, z, height, tone, upperTone = tone) {
+export function prism(g, ring, z, height, tone, upperTone = tone) {
   const geometry = new ExtrudeGeometry(new Shape(ring.map(([x, y]) => new Vector2(x, y))), { depth: height, bevelEnabled: false })
   g.add(geometry.translate(0, 0, z), tone, upperTone)
 }
@@ -54,26 +53,27 @@ function opening(g, [ax, ay], [bx, by], t, base, width, height, arched) {
   g.add(geometry.translate(ax + (bx - ax) * t, ay + (by - ay) * t, 0), 'ink')
 }
 
-/** Openings every `spacing` metres along a polyline, clear of its corners. @param {LandmarkGeometry} g @param {Point[]} line */
-function openingsAlong(g, line, spacing, base, width, height, arched) {
-  for (let i = 1; i < line.length; i++) {
-    const length = Math.hypot(line[i][0] - line[i - 1][0], line[i][1] - line[i - 1][1])
-    const count = Math.floor((length - 2) / spacing)
-    for (let k = 0; k < count; k++) {
-      opening(g, line[i - 1], line[i], (1 + (k + 0.5) * spacing) / length, base, width, height, arched)
-    }
-  }
+/**
+ * `count` points spread evenly along a polyline, each as the segment it falls on and its fraction along that segment.
+ * @param {Point[]} line @returns {[Point, Point, number][]}
+ */
+function spread(line, count) {
+  const lengths = line.slice(1).map((point, i) => Math.hypot(point[0] - line[i][0], point[1] - line[i][1]))
+  const total = lengths.reduce((sum, length) => sum + length, 0)
+  return Array.from({ length: count }, (_, k) => {
+    let along = total * (k + 0.5) / count
+    let i = 0
+    while (along > lengths[i]) along -= lengths[i++]
+    return [line[i], line[i + 1], along / lengths[i]]
+  })
 }
+
+// The photograph published in 1910 shows seven gun ports at water level along the curved front.
+export const curvedFrontPorts = spread(curvedFront, 7)
 
 /** @param {string} state @param {boolean} overview */
 function buildFort(state, overview) {
   const g = new LandmarkGeometry(overview)
-  if (state === 'castle-tower') {
-    // The fifteenth-century tower at the centre of the later keep.
-    g.box(0, 0, 0, 10, 10, 15, 'brick')
-    g.box(0, 0, 15, 10.4, 10.4, 0.9, 'brick')
-    return g.finish('Sant’Andrea, fifteenth-century castle tower')
-  }
   prism(g, keep, 0, KEEP, 'brick')
   prism(g, rightWing, 0, RAMPART, 'stone', 'undetermined')
   if (state !== 'visentini-view') prism(g, leftWing, 0, RAMPART, 'stone', 'undetermined')
@@ -88,9 +88,10 @@ function buildFort(state, overview) {
     return g.finish('Sant’Andrea, keep, gate front and wall in Visentini’s view, 1735–38')
   }
   if (state === 'photographed') {
-    // Gun ports at water level along the sea front, and the keep's two storeys of small windows.
-    for (const line of [leftFront, rightFront]) openingsAlong(g, line, 9, 0.4, 1.5, 1.5, true)
-    for (const face of keepFaces) for (const base of [5.5, 9]) openingsAlong(g, face, 2.4, base, 0.9, 1.1, false)
+    // The seven gun ports at water level along the curved front, and the two storeys of small windows on the keep's face
+    // that the photograph shows. The other faces are not in the view.
+    for (const [a, b, t] of curvedFrontPorts) opening(g, a, b, t, 0.4, 1.5, 1.5, true)
+    for (const base of [5.5, 9]) for (let k = 0; k < 7; k++) opening(g, ...photographedFace, (k + 0.5) / 7, base, 0.9, 1.1, false)
     return g.finish('Sant’Andrea, keep and sea front as photographed')
   }
   return g.finish('Sant’Andrea, keep, gate front and the two wings of the sea front')
