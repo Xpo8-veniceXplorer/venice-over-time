@@ -6,20 +6,11 @@
       "it": "Ponti dal 1729 circa al 1997: Castello"
     },
     "summary": {
-      "en": "Placeholder for the ordinary bridges of Castello in the editions from c. 1729 to 1997, which the area's bridge agent fills. A temporary entry: the agent's own entry replaces it when the file is merged.",
-      "it": "Segnaposto per i ponti comuni di Castello nelle edizioni dal 1729 circa al 1997, che l’agente dei ponti dell’area compila. Voce provvisoria: la voce dell’agente la sostituisce quando il file viene unito."
+      "en": "The ordinary bridges of Castello in the editions from c. 1729 to 1997 (101 crossings, drawn 53 in c. 1729, 66 in 1846, 69 in c. 1863, 70 in c. 1886, 71 in 1913 and 101 in 1997), and 36 holds with their editions and reasons. Each crossing gives its basemap feature id, its first date from Ughi's plan, the 1808 vectors, a dated record or the 1996 orthophoto, its forms by date, what each plan shows and graded position, footprint, height, roof, material, colour and date with bilingual reasoning.",
+      "it": "I ponti comuni di Castello nelle edizioni dal 1729 circa al 1997 (101 attraversamenti, disegnati 53 nel 1729 circa, 66 nel 1846, 69 nel 1863 circa, 70 nel 1886 circa, 71 nel 1913 e 101 nel 1997), e 36 sospensioni con edizioni e motivi. Per ogni attraversamento indica l’identificativo dell’elemento nella mappa di base, la prima data dalla pianta di Ughi, dai vettori del 1808, da un documento datato o dall’ortofoto del 1996, le forme per data, ciò che mostra ciascuna pianta e i gradi di posizione, impronta, altezza, copertura, materiale, colore e data con le motivazioni nelle due lingue."
     },
-    "editions": [
-      "c1729",
-      "1846",
-      "c1863",
-      "c1886",
-      "1913",
-      "1997"
-    ],
-    "areas": [
-      "castello"
-    ],
+    "editions": ["c1729", "1846", "c1863", "c1886", "1913", "1997"],
+    "areas": ["castello"],
     "places": [],
     "licence": "ODbL-1.0"
   },
@@ -30,21 +21,44 @@
       "it": "Ponti dal 1729 circa al 1997: Giudecca"
     },
     "summary": {
-      "en": "Placeholder for the ordinary bridges of Giudecca in the editions from c. 1729 to 1997, which the area's bridge agent fills. A temporary entry: the agent's own entry replaces it when the file is merged.",
-      "it": "Segnaposto per i ponti comuni di Giudecca nelle edizioni dal 1729 circa al 1997, che l’agente dei ponti dell’area compila. Voce provvisoria: la voce dell’agente la sostituisce quando il file viene unito."
+      "en": "The ordinary bridges of the Giudecca and Sacca Fisola in the editions from c. 1729 to 1997 (18 crossings, drawn 8 in c. 1729, 1846, c. 1863 and c. 1886, 9 in 1913 and 18 in 1997), and 6 holds with their editions and reasons. Each crossing gives its basemap feature id, its first date from Ughi's plan, a dated record or the 1996 orthophoto, its forms by date, what each plan shows and graded attributes with bilingual reasoning. The 1808 vectors do not cover the island.",
+      "it": "I ponti comuni della Giudecca e di Sacca Fisola nelle edizioni dal 1729 circa al 1997 (18 attraversamenti, disegnati 8 nel 1729 circa, nel 1846, nel 1863 circa e nel 1886 circa, 9 nel 1913 e 18 nel 1997), e 6 sospensioni con edizioni e motivi. Per ogni attraversamento indica l’identificativo dell’elemento nella mappa di base, la prima data dalla pianta di Ughi, da un documento datato o dall’ortofoto del 1996, le forme per data, ciò che mostra ciascuna pianta e i gradi degli attributi con le motivazioni nelle due lingue. I vettori del 1808 non coprono l’isola."
     },
-    "editions": [
-      "c1729",
-      "1846",
-      "c1863",
-      "c1886",
-      "1913",
-      "1997"
-    ],
-    "areas": [
-      "giudecca"
-    ],
+    "editions": ["c1729", "1846", "c1863", "c1886", "1913", "1997"],
+    "areas": ["giudecca"],
     "places": [],
     "licence": "ODbL-1.0"
+  },
+  {
+    "path": "research/data/period-city/bridges-1729-1997-sheet-checks/castello.json",
+    "title": {
+      "en": "Bridges of c. 1729 to 1997: Castello sheet checks (restricted)",
+      "it": "Ponti dal 1729 circa al 1997: verifiche sui fogli di Castello (riservato)"
+    },
+    "summary": {
+      "en": "Ten Castello crossings checked against the Austrian cadastre's Castello sheet VI (1838–1846), because the original Napoleonic sheets can be seen only in the reading room. Seven agree with the 1808 vectors; at three the sheet draws a bridge the vectors miss. Restricted until the archive clears the sheets: nothing here enters a shipped file.",
+      "it": "Dieci attraversamenti di Castello verificati sul foglio VI di Castello del catasto austriaco (1838–1846), perché i fogli napoleonici originali sono consultabili solo in sala di studio. Sette concordano con i vettori del 1808; in tre il foglio disegna un ponte che i vettori non riportano. Riservato finché l’archivio non autorizza i fogli: nulla di quanto è qui entra in un file pubblicato."
+    },
+    "editions": ["c1729", "1846"],
+    "areas": ["castello"],
+    "places": [],
+    "licence": "restricted",
+    "public": false
+  },
+  {
+    "path": "research/data/period-city/bridges-1729-1997-sheet-checks/giudecca.json",
+    "title": {
+      "en": "Bridges of c. 1729 to 1997: Giudecca sheet checks (restricted)",
+      "it": "Ponti dal 1729 circa al 1997: verifiche sui fogli della Giudecca (riservato)"
+    },
+    "summary": {
+      "en": "The record of the Giudecca sheet checks: the 1808 vectors do not cover the island, so there are no 1808 bridge positions to check, and the Austrian Giudecca sheets were not read in this pass. Restricted with the other sheet checks.",
+      "it": "Il registro delle verifiche sui fogli della Giudecca: i vettori del 1808 non coprono l’isola, per cui non ci sono posizioni di ponti del 1808 da verificare, e le mappe austriache della Giudecca non sono state lette in questa fase. Riservato come le altre verifiche sui fogli."
+    },
+    "editions": ["c1729", "1846"],
+    "areas": ["giudecca"],
+    "places": [],
+    "licence": "restricted",
+    "public": false
   }
 ]
