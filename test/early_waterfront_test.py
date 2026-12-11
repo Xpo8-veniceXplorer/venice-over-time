@@ -93,8 +93,9 @@ class MedievalWaterfrontTest(unittest.TestCase):
                 zones = {feature["zone"] for feature, _ in terrain}
                 for zone in ("san-marco-basin", "medieval-grand-canal", "rialto-west-bank", "rialto-east-bank"):
                     self.assertEqual(zone in zones, era in FRONTAGES)
-                for zone in ("san-marco-tidal-basin", "san-marco-settlement-ground"):
-                    self.assertEqual(zone in zones, era == "c840")
+                self.assertEqual("san-marco-tidal-basin" in zones, era == "c840")
+                # San Geminiano's burials and the San Moisè works put ground at San Marco from c. 700.
+                self.assertEqual("san-marco-settlement-ground" in zones, era in ("c700", "c840"))
                 self.assertEqual("rivoalto-channel" in zones, era in ("421", "c540", "c700", "c840"))
                 self.assertEqual("grand-canal-1500" in zones, era == "1500")
 

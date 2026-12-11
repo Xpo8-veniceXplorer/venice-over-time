@@ -110,6 +110,36 @@
       "title": "OpenStreetMap · Basilica di San Marco",
       "url": "https://www.openstreetmap.org/way/138800932",
       "rights": "© OpenStreetMap contributors, ODbL 1.0. Modern church outline used to place the core locator approximately."
+    },
+    "john-the-deacon": {
+      "title": "John the Deacon · Istoria Veneticorum, ed. Giovanni Monticolo, Cronache veneziane antichissime I (1890), pp. 103, 106, 108 and 131",
+      "url": "https://archive.org/details/cronachevenezian00mont",
+      "rights": "Citation only."
+    },
+    "gelichi-ferri-moine-2017-churches": {
+      "title": "Sauro Gelichi, Margherita Ferri and Cecilia Moine · Venezia e la laguna tra IX e X secolo (2017), section 4, pp. 92–102",
+      "url": "https://iris.unive.it/bitstream/10278/3699379/1/Sauro%20Gelichi,%20Margherita%20Ferri,%20Cecilia%20Moine_SCISAM_8%20(2).pdf",
+      "rights": "Citation only. The publisher restricts redistribution of the PDF."
+    },
+    "dorigo-1995-equilo": {
+      "title": "Wladimiro Dorigo · L’arredo plastico altomedioevale delle chiese di Equilo (Jesolo) (1995), pp. 271–283",
+      "url": "https://hrcak.srce.hr/file/164313",
+      "rights": "Citation only."
+    },
+    "cadastre-1808": {
+      "title": "Isabella di Lenardo et al. (EPFL) · Venice 1808 land register geometries: the churches of San Moisè, San Severo (parcel 3786) and San Gregorio",
+      "url": "https://doi.org/10.5281/zenodo.16761169",
+      "rights": "CC BY 4.0. Parcel outlines locate and orient the later churches."
+    },
+    "saame-venezia-2": {
+      "title": "Privilege of Agnello and Giustiniano Particiaco for San Servolo and Sant’Ilario (819), 14th-century copy · SAAME, Venezia 2",
+      "url": "https://saame.it/fonte/documenti-veneziani-venezia-2/",
+      "rights": "Citation only."
+    },
+    "itwiki-san-servolo": {
+      "title": "Italian Wikipedia · San Servolo, island coordinates",
+      "url": "https://it.wikipedia.org/wiki/San_Servolo",
+      "rights": "Coordinates read through the Wikipedia API. No text is reused."
     }
   },
   "features": [
@@ -822,6 +852,183 @@
           "osm-san-zaccaria"
         ],
         "site": "san-zaccaria"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [12.3360727, 45.4330172],
+            [12.3362991, 45.4330481],
+            [12.3362673, 45.4331628],
+            [12.3360409, 45.4331319],
+            [12.3360727, 45.4330172]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "san-moise-early-church",
+        "eras": ["c840"],
+        "kind": "building",
+        "height": 7,
+        "label": {
+          "en": "San Moisè · early church",
+          "it": "San Moisè · prima chiesa"
+        },
+        "note": {
+          "en": "John the Deacon, writing about 1000, says that Christopher, plebanus of San Moisè, became bishop of Olivolo in the 810s or 820s, so the church stood by c. 840 (date C). Gelichi, Ferri and Moine count it among the few 9th-century churches round the San Marco basin. The volume stands at the San Moisè parish core, on the axis of the church the 1808 cadastre draws there (position C). No plan survives. The footprint is the generic early lagoon church, 13 × 18 m with its porch, from the measured three-aisled churches of Equilo (footprint C). The flat-topped volume rises to 7 m, the nave eaves of that type. The real height and the timber roof are unknown (D). Whether the walls were timber or masonry is unknown, so they carry a neutral schematic tone (D). No bell tower stood beside it. The ground under it joins the 7th-century bank works at the former Cinema San Marco; its outline is schematic.",
+          "it": "Giovanni Diacono, che scriveva intorno al 1000, racconta che Cristoforo, pievano di San Moisè, divenne vescovo di Olivolo negli anni Dieci o Venti del IX secolo: la chiesa esisteva dunque intorno all’840 (data C). Gelichi, Ferri e Moine la contano tra le poche chiese del IX secolo intorno al bacino di San Marco. Il volume sorge sul nucleo parrocchiale di San Moisè, sull’asse della chiesa che il catasto del 1808 vi disegna (posizione C). Non si conserva alcuna pianta. L’impronta è quella della chiesa lagunare altomedievale tipo, 13 × 18 m con il portico, ricavata dalle chiese a tre navate misurate a Equilo (impronta C). Il volume a sommità piana arriva a 7 m, la gronda della navata di quel tipo. L’altezza reale e il tetto di legno sono ignoti (D). Non si sa se i muri fossero di legno o in muratura, perciò hanno una tinta neutra schematica (D). Accanto non sorgeva alcun campanile. Il terreno sotto la chiesa si unisce alle opere di sponda del VII secolo dell’ex Cinema San Marco; il suo perimetro è schematico."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "D",
+          "roof": "D",
+          "appearance": "D",
+          "date": "C"
+        },
+        "sourceIds": [
+          "john-the-deacon",
+          "gelichi-ferri-moine-2017-churches",
+          "dorigo-1995-equilo",
+          "cadastre-1808",
+          "osm-san-moise"
+        ],
+        "site": "san-moise"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [12.3434801, 45.4361126],
+            [12.343703, 45.4361545],
+            [12.3436599, 45.4362674],
+            [12.343437, 45.4362255],
+            [12.3434801, 45.4361126]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "san-severo-early-church",
+        "eras": ["c840"],
+        "kind": "building",
+        "height": 7,
+        "label": {
+          "en": "San Severo · early church",
+          "it": "San Severo · prima chiesa"
+        },
+        "note": {
+          "en": "John the Deacon says that Justinian, back from Constantinople in the 820s, lodged with his wife in the church of San Severo rather than in the palace, so the church stood by c. 840 (date C). Bishop Orso’s will of 853 joins it to San Lorenzo, in a clause that may be a later addition. The volume stands on the church the 1808 cadastre draws as parcel 3786, demolished in 1829, and follows its axis (position C). No plan survives. The footprint is the generic early lagoon church, 13 × 18 m with its porch, from the measured three-aisled churches of Equilo (footprint C). The flat-topped volume rises to 7 m, the nave eaves of that type. The real height and the timber roof are unknown (D). Whether the walls were timber or masonry is unknown, so they carry a neutral schematic tone (D). No bell tower stood beside it. The small patch of ground under it is schematic.",
+          "it": "Giovanni Diacono racconta che Giustiniano, tornato da Costantinopoli negli anni Venti del IX secolo, alloggiò con la moglie nella chiesa di San Severo invece che nel palazzo: la chiesa esisteva dunque intorno all’840 (data C). Il testamento del vescovo Orso dell’853 la unisce a San Lorenzo, in una clausola forse aggiunta più tardi. Il volume sorge sulla chiesa che il catasto del 1808 disegna come particella 3786, demolita nel 1829, e ne segue l’asse (posizione C). Non si conserva alcuna pianta. L’impronta è quella della chiesa lagunare altomedievale tipo, 13 × 18 m con il portico, ricavata dalle chiese a tre navate misurate a Equilo (impronta C). Il volume a sommità piana arriva a 7 m, la gronda della navata di quel tipo. L’altezza reale e il tetto di legno sono ignoti (D). Non si sa se i muri fossero di legno o in muratura, perciò hanno una tinta neutra schematica (D). Accanto non sorgeva alcun campanile. La piccola area emersa sotto la chiesa è schematica."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "D",
+          "roof": "D",
+          "appearance": "D",
+          "date": "C"
+        },
+        "sourceIds": [
+          "john-the-deacon",
+          "orso-will",
+          "dorigo-1995-equilo",
+          "cadastre-1808"
+        ],
+        "site": "san-severo"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [12.3338591, 45.4305996],
+            [12.334087, 45.4306249],
+            [12.3340609, 45.4307404],
+            [12.333833, 45.4307151],
+            [12.3338591, 45.4305996]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "san-gregorio-early-church",
+        "eras": ["c840"],
+        "kind": "building",
+        "height": 7,
+        "label": {
+          "en": "San Gregorio · early church",
+          "it": "San Gregorio · prima chiesa"
+        },
+        "note": {
+          "en": "John the Deacon says that two conspirators were hanged near the church of San Gregorio in the 820s, so it stood by c. 840 (date C); in 897 the iron chain across the mouth of the Grand Canal ended there. Gelichi, Ferri and Moine place it at the mouth of the Grand Canal among the few 9th-century churches round the San Marco basin. The volume stands at the San Gregorio parish core, on the axis of the church the 1808 cadastre draws there (position C). No plan survives. The footprint is the generic early lagoon church, 13 × 18 m with its porch, from the measured three-aisled churches of Equilo (footprint C). The flat-topped volume rises to 7 m, the nave eaves of that type. The real height and the timber roof are unknown (D). Whether the walls were timber or masonry is unknown, so they carry a neutral schematic tone (D). No bell tower stood beside it. Dorsoduro was reclaimed only after 864, so the church stands on a small patch of ground in the tidal flats; its outline is schematic.",
+          "it": "Giovanni Diacono racconta che due congiurati furono impiccati presso la chiesa di San Gregorio negli anni Venti del IX secolo: la chiesa esisteva dunque intorno all’840 (data C); nell’897 vi terminava la catena di ferro tesa alla foce del Canal Grande. Gelichi, Ferri e Moine la collocano alla foce del Canal Grande tra le poche chiese del IX secolo intorno al bacino di San Marco. Il volume sorge sul nucleo parrocchiale di San Gregorio, sull’asse della chiesa che il catasto del 1808 vi disegna (posizione C). Non si conserva alcuna pianta. L’impronta è quella della chiesa lagunare altomedievale tipo, 13 × 18 m con il portico, ricavata dalle chiese a tre navate misurate a Equilo (impronta C). Il volume a sommità piana arriva a 7 m, la gronda della navata di quel tipo. L’altezza reale e il tetto di legno sono ignoti (D). Non si sa se i muri fossero di legno o in muratura, perciò hanno una tinta neutra schematica (D). Accanto non sorgeva alcun campanile. Dorsoduro fu bonificato solo dopo l’864, perciò la chiesa sorge su una piccola area emersa tra le velme; il suo perimetro è schematico."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "D",
+          "roof": "D",
+          "appearance": "D",
+          "date": "C"
+        },
+        "sourceIds": [
+          "john-the-deacon",
+          "gelichi-ferri-moine-2017-churches",
+          "dorigo-1995-equilo",
+          "cadastre-1808"
+        ],
+        "site": "san-gregorio"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [12.3573576, 45.4184575],
+            [12.3575884, 45.4184575],
+            [12.3575884, 45.4185745],
+            [12.3573576, 45.4185745],
+            [12.3573576, 45.4184575]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "san-servolo-early-church",
+        "eras": ["c840"],
+        "kind": "building",
+        "height": 7,
+        "label": {
+          "en": "San Servolo · monastery church",
+          "it": "San Servolo · chiesa del monastero"
+        },
+        "note": {
+          "en": "In 819 the dukes gave the chapel of Sant’Ilario to the abbot of San Servolo, whose monks lived “in loco angusto … infra paludes”, in a narrow place among the marshes, and required the church of San Servolo to stay staffed. The church therefore stood by c. 840 (date C); the privilege survives in a 14th-century copy of a copy of 908. The island keeps the name, but the place of the church on it is unknown: the volume stands at the island’s centre, within about 150 m (position C), laid east–west by conjecture. No plan survives. The footprint is the generic early lagoon church, 13 × 18 m with its porch, from the measured three-aisled churches of Equilo (footprint C). The flat-topped volume rises to 7 m, the nave eaves of that type. The real height and the timber roof are unknown (D). Whether the walls were timber or masonry is unknown, so they carry a neutral schematic tone (D). No bell tower stood beside it. The monastery buildings are not drawn. The small patch of ground under the church is schematic.",
+          "it": "Nell’819 i duchi donarono la cappella di Sant’Ilario all’abate di San Servolo, i cui monaci vivevano “in loco angusto … infra paludes”, in un luogo stretto tra le barene, e vollero che la chiesa di San Servolo restasse officiata. La chiesa esisteva dunque intorno all’840 (data C); il privilegio è conservato in una copia del XIV secolo di una copia del 908. L’isola conserva il nome, ma il punto in cui sorgeva la chiesa è ignoto: il volume sta al centro dell’isola, entro circa 150 m (posizione C), orientato da est a ovest per congettura. Non si conserva alcuna pianta. L’impronta è quella della chiesa lagunare altomedievale tipo, 13 × 18 m con il portico, ricavata dalle chiese a tre navate misurate a Equilo (impronta C). Il volume a sommità piana arriva a 7 m, la gronda della navata di quel tipo. L’altezza reale e il tetto di legno sono ignoti (D). Non si sa se i muri fossero di legno o in muratura, perciò hanno una tinta neutra schematica (D). Accanto non sorgeva alcun campanile. Gli edifici del monastero non sono disegnati. La piccola area emersa sotto la chiesa è schematica."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "D",
+          "roof": "D",
+          "appearance": "D",
+          "date": "C"
+        },
+        "sourceIds": [
+          "saame-venezia-2",
+          "gelichi-ferri-moine-2017-churches",
+          "dorigo-1995-equilo",
+          "itwiki-san-servolo"
+        ],
+        "site": "san-servolo"
       }
     }
   ]

@@ -178,6 +178,34 @@ const rivoaltoTerrainGrades = {
   'c840-rivoalto-marsh-islands-1': { date: 'D' },
   'c840-san-marco-settlement-ground-1': { date: 'D' },
   'c840-san-marco-tidal-basin-1': { date: 'D', position: 'D' },
+  'c700-san-marco-settlement-ground-1': { date: 'D' },
+  'c840-early-church-ground-1': { date: 'D' },
+}
+
+// Ground where dated finds or churches put people before 900 and the regional proxies had water
+// (research/data/early-lagoon/landforms.py).
+// Sources a ground cell adds in one edition only: the Torcello excavations of c. 700 and the San Moisè church of c. 840.
+const groundSources = {
+  'c700-torcello-shore-1': ['torcello-scavata-2', 'calaon-2021'],
+  'c840-san-marco-settlement-ground-1': ['gelichi-ferri-moine-churches'],
+}
+const groundNotes = {
+  'c700-torcello-shore-1': {
+    en: 'Timber houses on clay make-up of the early 8th century in Area 5000 and Area 6000, about 180 m apart, and a 7th-century quay traced for 200–300 m put people across the core of the low island at c. 700. The model therefore draws the island just above the land threshold at working water; at high water it reads as marsh. The houses stand on 2–4 ha of it. The place is inferred from the excavations (C). Outline, area and ground level are schematic (D).',
+    it: 'Case lignee su riporti d’argilla dell’inizio dell’VIII secolo nell’Area 5000 e nell’Area 6000, a circa 180 m l’una dall’altra, e una banchina del VII secolo riconoscibile per 200–300 m collocano intorno al 700 una presenza umana in tutto il nucleo dell’isola bassa. Il modello rappresenta perciò l’isola appena sopra la soglia della terra emersa con l’acqua di riferimento; con l’acqua alta appare come barena. Le case ne occupano da 2 a 4 ha. La posizione è dedotta dagli scavi (C). Perimetro, superficie e quota sono schematici (D).',
+  },
+  'c700-san-marco-settlement-ground-1': {
+    en: 'Two patches of ground where dated finds put people at c. 700, on what the cores show was water or mudflat. On the north side of the later Piazza, walls attributed to San Geminiano and about ten burials reported as 7th–8th century need a dry church and churchyard: the patch holds the 5–15 households of its burying community on about 1.4 ha. Near San Moisè, piles and bank works of the 7th century at the former Cinema San Marco make a patch of 0.15 ha. The places are inferred from the finds (C). Outlines, areas, ground level and date are schematic (D).',
+    it: 'Due aree emerse dove reperti datati collocano una presenza umana intorno al 700, su terreni che i carotaggi indicano come acqua o velma. Sul lato nord della futura Piazza, muri attribuiti a San Geminiano e una decina di sepolture riferite al VII–VIII secolo richiedono una chiesa e un cimitero all’asciutto: l’area accoglie su circa 1,4 ha i 5–15 nuclei familiari della comunità che vi seppelliva. Presso San Moisè, pali e opere di sponda del VII secolo all’ex Cinema San Marco formano un’area di 0,15 ha. Le posizioni sono dedotte dai reperti (C). Perimetri, superfici, quota e data sono schematici (D).',
+  },
+  'c840-san-marco-settlement-ground-1': {
+    en: 'Made ground round the ducal seat. The palace and the first San Marco stand on canals filled in 650–770, as the cores under the basilica show (about 2.2 ha). San Geminiano keeps its ground of c. 700 (about 1.4 ha), and at San Moisè the ground of the 7th-century bank works now holds the church (about 0.35 ha). Between them the rio Batario and the open Piazza stay water, since the sources date their fill to the late 12th century. The ground is therefore about 4 ha, at the low end of the 4–6 ha the research gives the ducal core. The places are inferred (C). Outlines, areas, ground level and date are schematic (D).',
+    it: 'Terreno di riporto intorno alla sede ducale. Il palazzo e il primo San Marco sorgono su canali interrati nel 650–770, come mostrano i carotaggi sotto la basilica (circa 2,2 ha). San Geminiano conserva il terreno del 700 circa (circa 1,4 ha) e a San Moisè il terreno delle opere di sponda del VII secolo accoglie ora la chiesa (circa 0,35 ha). Tra le due aree il rio Batario e la Piazza aperta restano acqua, perché le fonti ne datano l’interramento alla fine del XII secolo. Il terreno misura quindi circa 4 ha, al limite inferiore dei 4–6 ha che la ricerca assegna al nucleo ducale. Le posizioni sono dedotte (C). Perimetri, superfici, quota e data sono schematici (D).',
+  },
+  'c840-early-church-ground-1': {
+    en: 'Small patches of ground under three churches of c. 840 that the regional proxies leave in water: San Severo, where Justinian lodged in the 820s; San Gregorio at the mouth of the Grand Canal, near which conspirators were hanged in the same years; and San Servolo, whose monks lived in 819 “in a narrow place among the marshes”. A church stood on dry ground, so each patch holds a church of 13 × 18 m with its yard, about 0.1–0.25 ha. The places follow the churches (C). Outlines, areas, ground level and date are schematic (D).',
+    it: 'Piccole aree emerse sotto tre chiese dell’840 circa che il modello regionale lascia in acqua: San Severo, dove Giustiniano alloggiò negli anni Venti del IX secolo; San Gregorio alla foce del Canal Grande, presso cui negli stessi anni furono impiccati dei congiurati; e San Servolo, i cui monaci vivevano nell’819 “in un luogo stretto tra le barene”. Una chiesa sorgeva all’asciutto, perciò ogni area accoglie una chiesa di 13 × 18 m con il suo sagrato, circa 0,1–0,25 ha. Le posizioni seguono le chiese (C). Perimetri, superfici, quota e data sono schematici (D).',
+  },
 }
 
 const before900 = new Set(['421', 'c540', 'c700', 'c840'])
@@ -373,7 +401,8 @@ export function earlyLandscape(eraId, water = 'working') {
       const medievalNote = eraId === 'c1200' && cannaregio1200Terrain[properties.zone]
       const giudeccaNote = giudeccaTerrain[properties.zone]
       // Before 900 the 2002 survey and the archipelago explain their own cells; a row's general note follows.
-      const ownNote = before900.has(eraId) ? bathymetryNotes[properties.zone] ?? archipelagoNotes[properties.zone] : undefined
+      const ownNote = before900.has(eraId)
+        ? bathymetryNotes[properties.zone] ?? archipelagoNotes[properties.zone] ?? groundNotes[properties.id] : undefined
       /** @param {{en: string, it: string}} note */
       const withOwn = note => ownNote ? { en: `${ownNote.en} ${note.en}`, it: `${ownNote.it} ${note.it}` } : note
       const featureGrades = rivoalto ? { ...grades, position: channelLabel ? 'D' : 'C', roof: 'N', date: 'D' }
@@ -398,6 +427,7 @@ export function earlyLandscape(eraId, water = 'working') {
             ? [...properties.sourceIds, 'island-map', rivoalto540 ? 'fortiOlivolo540' : 'fortiOlivolo', 'gliozzoOlivolo']
             : before900.has(eraId) && properties.zone === 'olivolo' ? [...properties.sourceIds, 'island-map']
             : rivoalto540 ? properties.sourceIds.map(id => id === 'cassiodorus' ? 'cassiodorus540' : id)
+            : groundSources[properties.id] ? [...properties.sourceIds, ...groundSources[properties.id]]
             : properties.sourceIds,
           classification,
           kind: scenario === 1 && uncertain ? 'uncertain' : classification,

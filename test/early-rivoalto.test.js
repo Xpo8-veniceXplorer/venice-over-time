@@ -36,7 +36,8 @@ test('the 10 Rivoalto and Olivolo cells in each of 421 and c. 540 have the audit
 
 test('Rivoalto terrain, ground patches and water carry no roof grade in c. 700 and c. 840', () => {
   const { rows } = earlyInventory()
-  for (const [era, cells] of [['c700', 10], ['c840', 12]]) {
+  // c. 700 adds the San Geminiano and San Moisè ground, c. 840 the ground of the early churches.
+  for (const [era, cells] of [['c700', 11], ['c840', 13]]) {
     const row = rows.find(({ eraId, areaId }) => eraId === era && areaId === 'rivoalto')
     const terrain = earlyLandscape(era).features.filter(({ id }) => row.landscapeFeatureIds.includes(id))
     assert.equal(terrain.length, cells, era)

@@ -83,8 +83,8 @@
       "it": "Input delle forme del paesaggio lagunare"
     },
     "summary": {
-      "en": "The Python module of authoring inputs for the lagoon terrain: the map bounds, each edition’s water levels read from `sea-levels.json`, and the schematic polygon vertices, priorities and proxy heights of landforms and channels, with the medieval site surfaces read from the early medieval record.",
-      "it": "Il modulo Python con gli input del terreno lagunare: i limiti della mappa, i livelli dell’acqua di ogni edizione letti da `sea-levels.json`, e i vertici schematici dei poligoni, le priorità e le quote approssimate di forme del paesaggio e canali, con le superfici dei siti medievali lette dalla scheda medievale."
+      "en": "The Python module of authoring inputs for the lagoon terrain: the map bounds, each edition’s water levels read from `sea-levels.json`, and the schematic polygon vertices, priorities and proxy heights of landforms and channels, with the medieval site surfaces read from the early medieval record and, before 900, the ground patches that dated burials, works and churches put at San Marco, San Moisè, San Severo, San Gregorio and San Servolo, some with an outline for each edition.",
+      "it": "Il modulo Python con gli input del terreno lagunare: i limiti della mappa, i livelli dell’acqua di ogni edizione letti da `sea-levels.json`, e i vertici schematici dei poligoni, le priorità e le quote approssimate di forme del paesaggio e canali, con le superfici dei siti medievali lette dalla scheda medievale e, prima del 900, le aree emerse che sepolture, opere e chiese datate collocano a San Marco, San Moisè, San Severo, San Gregorio e San Servolo, alcune con un perimetro per ogni edizione."
     },
     "editions": [
       "421",
@@ -183,8 +183,8 @@
       "it": "Fonti della laguna nelle prime edizioni"
     },
     "summary": {
-      "en": "39 source records for the early lagoon landscape, from sea-level and core studies to river and lagoon histories and site studies at Altinum, Ammiana, San Marco and the Giudecca, each with a link and a bilingual note on what the atlas takes from it. Other parts of the reader also cite them.",
-      "it": "39 schede di fonti per il paesaggio lagunare delle prime edizioni, dagli studi sul livello del mare e sui carotaggi alle storie dei fiumi e della laguna e agli studi dei siti di Altino, Ammiana, San Marco e della Giudecca, ciascuna con collegamento e una nota bilingue su ciò che l’atlante ne ricava. Le citano anche altre parti del visualizzatore."
+      "en": "49 source records for the early lagoon landscape, from sea-level and core studies to river and lagoon histories and site studies at Altinum, Ammiana, Torcello, San Marco, San Moisè, the early churches and the Giudecca, each with a link and a bilingual note on what the atlas takes from it. Other parts of the reader also cite them.",
+      "it": "49 schede di fonti per il paesaggio lagunare delle prime edizioni, dagli studi sul livello del mare e sui carotaggi alle storie dei fiumi e della laguna e agli studi dei siti di Altino, Ammiana, Torcello, San Marco, San Moisè, delle prime chiese e della Giudecca, ciascuna con collegamento e una nota bilingue su ciò che l’atlante ne ricava. Le citano anche altre parti del visualizzatore."
     },
     "editions": [
       "421",

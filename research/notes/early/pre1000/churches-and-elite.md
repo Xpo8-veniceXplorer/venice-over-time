@@ -140,6 +140,8 @@ No private tower house is recorded. At the end of the 12th century the only pala
 | Private masonry houses (Rialto) | 0 | 0 | 0 to 2, near the palace | B for none before 1038 in deeds; D for any shown |
 | Private towers | 0 | 0 | 0 | B (Castagnetti) |
 
+*Since built: the c. 840 scene draws all eight, adding San Moisè, San Severo, San Gregorio and San Servolo as generic churches with date C, since the atlas grades no feature before 900 B ([Rivoalto](../rivoalto.md)).*
+
 **Evidence for more density.** Tradition and Dorigo point to about 40 churches by the 10th century, each the core of a hamlet. The pre-1000 record is thin: 36 documents for the whole duchy. The *Altinate* says the founders built "Ecclesias pulcras, et palatia multa". The northern lagoon was dense with small churches by 1100: Equilo had 42 churches in a bishop's inventory read by Marco Cornaro, and Lio Maggiore had seven ([Dorigo 1995](https://hrcak.srce.hr/file/164313)). San Samuele and San Lorenzo show church building in the 9th–11th centuries in excavation.
 
 **Evidence against.** No church is securely attested at c. 700. At c. 840 the secure churches cluster round the basin and Olivolo, and none is certain north and west of the Grand Canal before 1000. The *Altinate* and Magnus lists are later constructions. Early churches were small (about 12 × 15–20 m) and some were timber. Bell towers and private towers are absent. Private masonry houses start only in 1038. In the 11th–12th centuries the monasteries still stood in a discontinuous, largely agricultural landscape ([Agazzi 2013](https://doi.org/10.1484/j.ham.1.103575); [Castagnetti](https://www.treccani.it/enciclopedia/insediamenti-e-populi_(Storia-di-Venezia)/)).

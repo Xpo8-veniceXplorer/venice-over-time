@@ -215,8 +215,12 @@ def edition(era, index, levels):
         height = elevations[min(index, len(elevations) - 1)] if isinstance(elevations, tuple) else elevations
         if height is None:
             continue
-        if isinstance(points, dict):
+        if isinstance(points, dict) and "type" in points:
             geometry = shape(points)
+        elif isinstance(points, dict):
+            # An outline for each edition: the union of its rings, drawn as authored.
+            rings = points[era]
+            geometry = Polygon(rings[0]) if len(rings) == 1 else unary_union([Polygon(ring) for ring in rings])
         else:
             geometry = Polygon(spline(points) if smooth and zone not in EXACT_OUTLINES else points)
         zones.append((zone, en, it, refs, height, geometry))

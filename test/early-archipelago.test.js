@@ -12,8 +12,10 @@ const bands = {
   left: { from: 12.335, to: 12.345, soil: 23.0, marsh: 14.0 },
   east: { from: 12.345, to: 12.4, soil: 12.2, marsh: 24.7 },
 }
-// The Rialto group: the archipelago's firm ground (the drawn islands and Olivolo), its marsh, and the c. 840 ducal ground.
-const group = new Set(['rivoalto-north', 'rivoalto-south', 'olivolo', 'rivoalto-marsh-islands', 'san-marco-settlement-ground'])
+// The Rialto group: the archipelago's firm ground (the drawn islands and Olivolo), its marsh, the San Marco ground
+// (San Geminiano and San Moisè from c. 700, the ducal seat from c. 840) and the ground of the early churches.
+const group = new Set(['rivoalto-north', 'rivoalto-south', 'olivolo', 'rivoalto-marsh-islands', 'san-marco-settlement-ground',
+  'early-church-ground'])
 const metresPerDegree = Math.PI * 6371008.8 / 180
 const metresPerLongitude = metresPerDegree * Math.cos(45.445 * Math.PI / 180)
 

@@ -2089,7 +2089,7 @@
         12.41935,
         45.49858
       ],
-      "coordinateMethod": "Centroid of the Area 5000 housing evidence, feature torcello-canal-housing-evidence in early-north.json (position C there). The early-torcello marker of src/early-editions.js lies about 270 m to the south-west and is not used. The church precinct (the torcello-cathedral-ground terrain cell) stays open: no houses stood there after the late 7th century (northern-lagoon.md).",
+      "coordinateMethod": "Centroid of the Area 5000 housing evidence, feature torcello-canal-housing-evidence in early-north.json (position C there). The early-torcello marker of src/early-editions.js lies about 270 m to the south-west and is not used. The church precinct (the torcello-cathedral-ground terrain cell) stays open: no houses stood there after the late 7th century (northern-lagoon.md). A second anchor, the early-8th-century timber dwelling of Area 6000, lies about 180 m south-west of Area 5000 by the printed scale of the excavation’s location plan (early-700-840.md), so the houses spread over the settled ground that joins the two areas (research/data/early-lagoon/landforms.py).",
       "coordinateSourceId": "early-north",
       "radiusM": 50,
       "excludeFootprints": {
@@ -2138,6 +2138,17 @@
             45.49858
           ],
           "sourceId": "early-north"
+        },
+        {
+          "name": {
+            "en": "the Area 6000 timber dwelling",
+            "it": "l’abitazione lignea dell’Area 6000"
+          },
+          "coordinate": [
+            12.41772,
+            45.49744
+          ],
+          "sourceId": "torcello-scavata-2"
         }
       ]
     },
