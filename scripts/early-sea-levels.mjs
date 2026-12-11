@@ -8,7 +8,7 @@ import { URL, fileURLToPath } from 'node:url'
 const ledgerFile = new URL('../research/data/early-lagoon/sea-level-index-points.json', import.meta.url)
 const outputFile = new URL('../research/data/early-lagoon/sea-levels.json', import.meta.url)
 
-export const editionYears = { '421': 421, c540: 540, c700: 700, c840: 840, c1000: 1000, c1200: 1200, c1346: 1346 }
+export const editionYears = { '421': 421, c540: 540, c700: 700, c840: 840, c1000: 1000, c1100: 1100, c1200: 1200, c1346: 1346 }
 // Index points from the last 3,000 years bracket the editions by about
 // 1,500 years on the older side. The compilation has none after AD 1424.
 export const windowCalBP = 3000

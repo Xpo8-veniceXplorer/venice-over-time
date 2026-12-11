@@ -1,0 +1,42 @@
+[
+  {
+    "path": "research/data/early-lagoon/rivoalto-archipelago-c1100.json",
+    "title": {
+      "en": "Rivoalto archipelago at c. 1100",
+      "it": "Arcipelago di Rivoalto intorno al 1100"
+    },
+    "summary": {
+      "en": "What archipelago_c1000.py adds to the c. 1000 islands for c. 1100: a disc of 80 m round each church that research/data/early-1000-1100.json marks yes, yes-c or probable at c. 1100, centred on its parish core or the packet’s locator, filled with made ground where it meets the archipelago’s marsh, outside the firm ground, the lakes, the canal, the San Gregorio marsh and the five places without houses at either date. It lists the 26 discs and where each centre comes from, the fill they add and the made ground of c. 1100. The terrain builder reads it for c. 1100. It inherits ODbL because the parish cores derive from OpenStreetMap.",
+      "it": "Ciò che archipelago_c1000.py aggiunge alle isole del 1000 circa per il 1100 circa: un disco di 80 m attorno a ogni chiesa che research/data/early-1000-1100.json indica come yes, yes-c o probable per il 1100 circa, centrato sul nucleo parrocchiale o sul localizzatore del pacchetto, colmato con terreno di riporto dove incontra le barene dell’arcipelago, fuori dal suolo stabile, dai laghi, dal canale, dalla palude di San Gregorio e dai cinque luoghi senza case a entrambe le date. Elenca i 26 dischi e l’origine di ciascun centro, l’interramento che aggiungono e i terreni di riporto del 1100 circa. Il generatore del terreno lo legge per il 1100 circa. È sotto ODbL perché i nuclei parrocchiali derivano da OpenStreetMap."
+    },
+    "editions": [
+      "c1100"
+    ],
+    "areas": [
+      "rivoalto"
+    ],
+    "places": [],
+    "licence": "ODbL-1.0"
+  },
+  {
+    "path": "research/data/early-lagoon/geometry-c1100.json",
+    "title": {
+      "en": "Lagoon terrain at c. 1100",
+      "it": "Terreno lagunare intorno al 1100"
+    },
+    "summary": {
+      "en": "The c. 1100 terrain that build.py writes to a file of its own, so that geometry.json, which the settlement outputs of c. 700, c. 840 and c. 1000 hash, stays byte for byte. It is the c. 1000 terrain at the water of the year 1100 (low −0.91 m, working −0.66 m, high −0.41 m), with the made ground of c. 1100 and the San Nicolò shore of the monastery of 1053–1063. Each cell has its zone, label, sources, surface and class at the three water levels. Positions are C where a text, parish or church places the ground; outlines, areas and heights are D. It inherits ODbL from the OpenStreetMap-derived parish cores and edges.",
+      "it": "Il terreno del 1100 circa che build.py scrive in un file a sé, perché geometry.json, di cui gli esiti insediativi del 700, dell’840 e del 1000 circa registrano l’impronta, resti identico byte per byte. È il terreno del 1000 circa al livello dell’acqua dell’anno 1100 (basso −0,91 m, di riferimento −0,66 m, alto −0,41 m), con i terreni di riporto del 1100 circa e la riva di San Nicolò del monastero del 1053–1063. Ogni unità ha zona, etichetta, fonti, quota e classe ai tre livelli dell’acqua. Le posizioni sono C dove un testo, una parrocchia o una chiesa colloca il terreno; perimetri, superfici e quote sono D. È sotto ODbL per i nuclei parrocchiali e i margini derivati da OpenStreetMap."
+    },
+    "editions": [
+      "c1100"
+    ],
+    "areas": [
+      "rivoalto",
+      "northern-lagoon",
+      "lido-mainland-edge"
+    ],
+    "places": [],
+    "licence": "ODbL-1.0"
+  }
+]

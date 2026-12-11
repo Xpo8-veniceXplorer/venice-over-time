@@ -1,6 +1,6 @@
 import maplibregl from 'maplibre-gl'
 import { Group } from 'three'
-import model from '../research/data/early-lagoon/geometry.json' with { type: 'json' }
+import { lagoonModel as model } from './early-lagoon-model.js'
 import { reliefEditions, reliefExaggeration } from './early-editions.js'
 import { earlySiteFeatures } from './early-sites.js'
 import { earlyMeshSites } from './early-style.js'
