@@ -1,5 +1,43 @@
 # Citywide release handoff
 
+## Release candidate pass — 11 December 2026
+
+The release candidate is Git revision `f44e6ca0f9030c16b1d02f373e96e0291dfe48e1`, collection `f7cdf4fe3eabaaf50d042de87dcc9d83ba7a0e3e1dd0199e6caec91580e35a3e`, with 2,526 manifested files. It follows the I9, I10 and I11 bakes and the relief fixes, after all 86 area–editions passed their re-checks. Every check below ran on that revision. The commits after it change only `docs/`, which the build does not ship. Node.js 22.18.0, Chrome through `PLAYWRIGHT_CHROMIUM_CHANNEL=chrome`. Logs, staging copies and images stayed outside the repository.
+
+| Check | Result |
+| --- | --- |
+| `npm run lint`, `npm run typecheck`, `npm run build` | Pass |
+| `npm test` | `# tests 1032`, `# pass 1032`, `# fail 0` |
+| `uv run --python 3.13 --with 'pyproj==3.8.0' --with 'shapely==2.2.0' python -B -m unittest discover -s test -p '*_test.py'` | 84 tests, OK |
+| `PLAYWRIGHT_CHROMIUM_CHANNEL=chrome npm run test:e2e` | 169 passed in 7.7 min |
+| `node scripts/rights-check.mjs dist` | Every one of the 2,526 manifest entries matches one row of [Rights](rights.md) |
+| Staging publish, rollback and restore | Pass. See below |
+| `node scripts/review-cameras.mjs` against the staged candidate | 150 records and 394 images in 409 s, as the plan specifies |
+| `node scripts/measure-city.mjs` against `vite preview` | See below |
+
+**Staging.** The predecessor was `main` at `82dc893b`, collection `6fcdf5b0b09548b3a8aa896b90943ef27c35409f6d7be9cb2ed7c8f06f4e0430`, with 2,441 files. The rehearsal ran `scripts/release/stage.mjs` and `serve.mjs` in a temporary staging directory in this order:
+1. stage the predecessor;
+2. publish the candidate;
+3. roll back to the predecessor;
+4. restore the candidate.
+
+After each switch:
+- `/`, `/it/` and `/collection-manifest.json` answered `307` with `Cache-Control: no-store` and a `Location` in the active release;
+- the query string was kept (`/?era=1846&view=3d`).
+
+While the predecessor was active, the candidate's pinned root and a pinned city tile still answered `200` with `public, max-age=31536000, immutable`. Every body of both collections matched its manifest's SHA-256 over HTTP: 2,526 of 2,526 and 2,441 of 2,441, with the four entry pages read at their canonical directory URLs. The public host and its drill remain [row 20](human-actions.md#actions).
+
+**Phone emulation.** The harness emulated a 390 × 844 viewport, DPR 2, a 4× CPU slowdown and 10 Mbit/s down. Three runs of the candidate and two of the predecessor ran back to back on the same machine, while other work kept its load average near 5–7. The values are ranges over the runs.
+
+| Scene | Build | FPS | Frame p95 | Worst frame | Peak sampled JS heap | Cold load |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| Rialto, dense | Candidate | 56.2 | 18.9–19.0 ms | 118–125 ms | 162–189 MB | 7.64–7.70 s, 5.65 MB |
+| Rialto, dense | `main` | 55.9–56.2 | 19.3–19.5 ms | 123–127 ms | 190–193 MB | 7.68–7.70 s, 5.61 MB |
+| Accademia, boundary | Candidate | 47.3–48.4 | 20.9–29.5 ms | 175–229 ms | 217–227 MB | 8.70–8.81 s, 6.48 MB |
+| Accademia, boundary | `main` | 47.0–49.4 | 20.2–34.5 ms | 157–218 ms | 223–257 MB | 8.78–8.79 s, 6.45 MB |
+
+The candidate measures the same as its predecessor. Against the 29 November run at `451a0c1d` (Accademia 60.0 fps, 151.7 MB), the Accademia scene is slower and heavier in both builds. The cause lies in `main` between those dates or in the machine's load, not in this candidate. The physical-phone budgets remain [row 19](human-actions.md#actions).
+
 ## Fourteen-edition research preview
 
 The preview adds six schematic lagoon editions (421, c. 540, c. 700, c. 840, c. 1200 and c. 1346) to the eight city editions from 1500 through Today. The build publishes **86 area–edition records** at `reviews/coverage.json`, with **30 early records** at `reviews/early-coverage.json` and **56 city records** at `district-tracings/coverage.json`. Paths are relative to the versioned English entry. The early rows link source IDs, modeled features, landscape features, alternate readings and review gaps. The early polygon audit at `reviews/early-polygon-audit.json` records engineering checks for terrain in all six early editions and for sites before 900. The **48 bilingual early landmark records** cover eight sites across six editions and distinguish documented presence, supported absence and unresolved states. [Coverage generator](../scripts/early-coverage.mjs) · [Early polygon audit](../research/notes/early/polygon-audit.md) · [Early landmark register](../research/notes/early/early-landmark-history.md) · [Early lagoon evidence](../research/notes/early/early-lagoon.md)

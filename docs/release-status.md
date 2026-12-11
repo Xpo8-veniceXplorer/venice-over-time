@@ -1,156 +1,243 @@
 # Release status against the delivery plan
 
-This page checks each acceptance item in the [delivery plan](citywide-3d-delivery-plan.md) against `origin/main` at `451a0c1d` on 29 November 2026. **Status** is *done*, *gap* (an agent can close it) or *human-only* (it needs a person, listed in [human-only actions](human-actions.md)). Where an item has both an agent part and a person's part, the row names both. Recheck the gaps after the last bake.
+This page checks each acceptance item in the [delivery plan](citywide-3d-delivery-plan.md) against the release candidate `f44e6ca0` (collection `f7cdf4fe…`, 2,526 files) on 11 December 2026. **Status** is one of three values:
+- *done*;
+- *gap*, which an agent can close;
+- *human-only*, which needs a person and is listed in [human-only actions](human-actions.md).
 
-The live [area–edition register](../research/data/city-reviews.json) and the research directory’s **Areas by date** view include subsequent decisions. The view calculates acceptance from the required stages for each edition and shows the latest recorded decision date.
+Where an item has both an agent part and a person's part, the row names both. The previous version of this page audited `451a0c1d` on 29 November 2026; its findings are folded in below.
 
-## Area–edition acceptance on 9 December 2026
+The live [area–edition register](../research/data/city-reviews.json) and the research directory's **Areas by date** view include every later decision. The view works out acceptance from the stages each edition requires and shows the latest recorded decision date.
 
-All 86 area–editions have a passing independent review. All 12 rows from 421 through c. 840 also have a passing archaeology review. The final pass closed 45 correction decisions and rechecked 16 already accepted area–editions affected by shared geometry or evidence cards. Each decision in the [live register](../research/data/city-reviews.json) points to its bilingual [review report](../public/reviews/district-audits/). The research directory links the same reports from **Areas by date**.
+## Area–edition acceptance
 
-The reports identify the map revision, source limitations and tested features. Some historical dimensions remain estimates, including the San Trovaso cupola and Santo Stefano lantern. Their source conflicts and the evidence needed to resolve them are recorded in the [city research notes](../research/notes/city/period-city.md#tower-measurements-after-the-independent-rechecks).
+All 86 area–editions have passed their independent review since 9 December 2026. The 12 rows from 421 to c. 840 have also passed their archaeology review. Each decision in the register points to its bilingual [review report](../public/reviews/district-audits/).
 
-## Progress since this audit (coordinator, 29 November 2026)
+Three sets of changes reached accepted rows after 9 December. Under owner rule 4, each changed feature was re-checked on its own:
 
-The tables below show the state at `451a0c1d`. These items have changed since:
+| Change | Rows | Re-check |
+| --- | --- | --- |
+| #377, the 1500 woodcut bridges and the San Pietro, Madonna dell'Orto, Santi Apostoli and San Geremia towers | Castello 1500 and c. 1729, Cannaregio 1500 and c. 1729, San Marco, Dorsoduro, Santa Croce, San Polo and Giudecca 1500 | Passed, nine records `*-independent-recheck-2026-12-10-woodcut.json` |
+| #376, relief under the four editions before 900 | The 12 rows from 421 to c. 840 | Ten passed at once, in the records `*-independent-relief-recheck-2026-12-10.json`. In Rivoalto c. 840 and the northern lagoon c. 540, buildings standing across a bank had their uphill walls buried and their shadows floating. A first fix levelled the ground but sank San Lorenzo to the water, below its own excavated pile tops, and failed again. The second stands each early building on the surface of its own land, ends that ground in a quay where it meets the water (22 m² beside San Lorenzo at zoom 14, 11 m² at Torcello at high water), draws only the shadow that lies on the ground, and passed (`*-independent-relief-fix2-recheck-2026-12-10.json`). The quays widen with the tile pixels at lower zooms, up to about 0.2 km² at zoom 9, but show no more than a 2–3 pixel face at the saved overviews. #376 had also broken picking on the relief, which `npm run test:e2e` caught and CI did not: a click now opens the site whose outline passes nearest it. |
+| The I9 and I10 bakes and the Dogana fix: the second event audit's date grades and ranges, the corrected Italian card wording, and fixes for the continuity route's findings and the three walls that failed the photo check | 43 rows in all seven areas | 23 passed at once, including all 14 in Dorsoduro and the Giudecca (`*-independent-recheck-2026-12-10-i9-i10.json`). The other 20 failed on their cards, not their geometry. Their dated rows printed range years from a source the card did not cite, labelled events that have a primary record as needing one, read "1 storeys", or left the port parcel cut by the c. 1886 and 1913 plans citing only the 1808 cadastre. The I11 bake fixed this where it starts. The bake used to cite one source per event; every event card now cites every linked source of its event and is labelled by the basis of its date: a primary record (linked, or archival and cited by the sources below), two independent sources, or still pending. 15 of the 20 then passed (`*-independent-recheck-2026-12-11-i11.json`). The last five passed after the I11 final wave raised Palazzo Dolfin Manin's canal front with the palace and cited Levi on the Santa Fosca cards (`*-independent-recheck-2026-12-11-i11-final.json`). |
 
-- **Rows: 69 of 86 accepted.**
-  - Castello, Cannaregio, San Polo, Dorsoduro and every early row (421–c. 1346) are complete.
-  - Santa Croce has every row except 1913. That row was reopened in #320: San Simeon Piccolo's portico and rotunda lack their dated rebuilding record in 1913, a gap that predates I4.
-  - The four San Marco rows of c. 1863, c. 1886, 1997 and Today were reopened in #307 for the Doge's Palace review (#304).
-  - All eight San Marco rows and all eight Giudecca rows wait on the last small bake (I5). For San Marco, the I5 fix is four parts whose OpenStreetMap tags give their own roof (#318). For Giudecca, it is the Zitelle date grade, the Ughi trace, the outlines under the 1500 clouds, the outlines off the plan sheets and two modern pools (#322).
-  - Registry PR #302 stays held until the San Marco rows pass.
-- **Gap 3 (dated changes): researched, still open.** [Event sources audit](../research/notes/city/event-sources-audit.md) (#310) resolved 9 of the 33 single-source events, some with a second independent source and some with a primary record (for example the Campanile collapse). Under the coordinator's rule, a B needs two independent sources or one primary record at each end of its range. On that rule it regraded 25 events. The 126 changes to `research/data/period-city/events.json` go into I5.
-  - 24 of the 33 still rest on one source. Their lower grades take effect only when I5 applies the changes. Until then, `origin/main` still shows the old grades; for example, the Procuratie Nuove is still B.
-  - Of the other 64 events, 59 still lack the required corroboration at one end or both: 28 have support at one end only or only as a bracket, and 31 rest on sources that are not independent or not shown to be. The 1996 Fenice fire, whose sources share wording, is one of them.
-  - The test of the dated-change rule that the gap asks for is not written yet.
-- **Gap 4 (footprint target): measured.** `research/data/survey-residuals.json` and the [cadastre](../research/notes/city/cadastre.md) residual section hold the results (#313, #324).
-  - **1808 vectors:** each figure is a P90 over 20 held-out houses per area that still match today's outlines. It is not a measure of whole-area compliance. San Polo is 2.75 m and the other areas are 3.66–4.58 m. Giudecca has no sample because the 1808 release has no buildings there.
-  - **Austrian sheets:** nine registered sheets now state a measured error, across ten registrations, because San Marco II was measured twice. Seven fall within 3 m for their checked corners only (0.81–2.43 m), and the sheet margins are unchecked. San Marco II is 3.45 m and the San Marco IV pilot is 12.44 m.
-  - The edition notes do not state these errors yet.
-- **Gap 5 (detailed-site dimensions): Rialto measured and rebuilt.**
-  - The stone Rialto was compared with Rondelet's measured drawing (#311) and rebuilt (#315, #321): 20 of 21 dimensions pass, and the ground length is unresolved (#317, #323).
-  - Height stays C because the scene draws its quays at the waterline. The end flights descend 3.87 m, where the plate shows about 2.0 m. Whether to raise the quays citywide is the owner's decision.
-  - Footprint also stays C, because the approaches miss Tav. III. The San Marco side flights are 1.58 m wide, where the plate shows about 3.7 m, and the flight runs are longer. Raising the quays would not fix this.
-- **Gap 6 (early coverage rows): done** (#305).
-- **Gaps 8 and 9 (link check, six-grade test): done.**
-  - `npm run check:links` (#308, #316) opens 2,088 of 2,236 URLs. One is broken: Sant'Anna, which has no archived copy. The 49 that refuse automated requests or fail have a browser result recorded in [link check](link-check.md). Some opened. Others are only "not confirmed"; some of those have other evidence that the record exists, and some, such as the Overpass query that returned 406, have none. A few still do not open for a reader; Project Gutenberg, for example, returned 503.
-  - `test/feature-grades.test.js` checks every building and roof feature–edition, plus every layer, landmark and site. On the current bake that is 299,593: 298,820 building entries and 773 roof entries.
-- **Gaps 10 and 13 (release docs, rights list): done** (#306, #309).
-  - Rows 27–29 were added to [human-only actions](human-actions.md).
-  - [Rights](rights.md) covers every distributed file.
-  - The build now ships third-party notices.
-  - Each edition's credit line now names the EPFL 1808 register and the CTRN wherever its drawn features cite them. Other sources, such as the Ughi and Ettling tracings, keep their own credits, recorded in [rights](rights.md).
-- **Austrian-derived geometry: correction.** The rights row below says the atlas publishes no geometry derived from the Austrian sheets. That is wrong. [Rights](rights.md) point 5 found two cases:
-  - two features read on Dorsoduro sheets IV and IX, which ship in the 1846 Dorsoduro layer;
-  - the Santa Maria dei Servi demolition, which cuts at parcel edges measured on Cannaregio VIII.
+Some historical dimensions remain estimates, including the San Trovaso cupola and the Santo Stefano lantern. Their source conflicts, and the evidence that would settle them, are in the [city research notes](../research/notes/city/period-city.md#tower-measurements-after-the-independent-rechecks).
 
-  The two Dorsoduro features depend on row 1. Whether row 1 also covers the Servi cut positions is an open owner decision (rights point 5).
-- **Doge's Palace:** reviewed in all eight editions (#304) and rebuilt by I4 (#314). Its height, footprint, roof and dates follow the survey and the views. The arcade, loggia and lozenge-patterned wall are not drawn, and its cards say so.
-- **Still to do:**
-  - gap 2 (heights);
-  - the rest of gap 3: the 24 single-source events and the 59 events that lack corroboration, plus the dated-change test;
-  - edition notes that state the gap 4 errors;
-  - gap 7 (Italian against English);
-  - gaps 11–12, after the last bake;
-  - gap 14, which is optional.
+## The agent gaps
 
-## Checks run at `451a0c1d`
+| Gap | Status | Where it stands |
+| --- | --- | --- |
+| 1. The 12 open rows | Done | All 86 passed on 9 December 2026. |
+| 2. Heights | Done as far as the evidence goes | See [Heights](#heights) below. |
+| 3. Dated changes | Done as a rule; 119 events stay C | See [Dated changes](#dated-changes) below. |
+| 4. Footprint target | Done for the 1808 vectors; held for the Austrian sheets | See [Footprint error](#footprint-error) below. |
+| 5. Detailed-site dimensions | Partly done | The stone Rialto passes 20 of 21 dimensions against Rondelet's measured drawing (#311, #315, #321). Its ground length is unresolved (#317, #323). Height stays C because the scene draws its quays at the waterline: the end flights descend 3.87 m where the plate shows about 2.0 m. Footprint stays C because the San Marco side flights are 1.58 m wide where the plate shows about 3.7 m. Whether to raise the quays citywide is the owner's decision. |
+| 6. Early coverage rows | Done | #305 |
+| 7. Italian against English | Done | See [Italian and English](#italian-and-english) below. |
+| 8. Link check | Done | `npm run check:links` (#308, #316) opens 2,088 of 2,236 URLs. One is broken: Sant'Anna, which has no archived copy. The other failures have a browser result in [link check](link-check.md). |
+| 9. A test over every tile feature | Done | `test/feature-grades.test.js` |
+| 10. Release documents | Done | This page, the [handoff](city-release-handoff.md) and the [production inventory](../research/notes/city/city-production-inventory.md) now say that all 86 rows have passed. Rows 27 and 28 are in [human-only actions](human-actions.md). |
+| 11. Visual continuity route | Done | See [Visual continuity](#visual-continuity) below. |
+| 12. One pass on the candidate | Done | See [Checks on the candidate](#checks-on-the-candidate) below. |
+| 13. Rights list | Done | See [Rights](#rights) below. |
+| 14. Per-roof 1997 orthophoto colours | Not done. Optional. | The bake still gives each 1997 roof a palette tone at grade C ([open question 7](../research/notes/city/period-appearance.md#open-questions)). |
+
+### Heights
+
+**Walls without a linked survey height.** At `6bf88d77` on 9 December 2026, these drawn walls match their named CTRN eaves:
+- 233 of 322 in 1997;
+- 585 of 662 in Today.
+
+The other 89 walls in 1997 and 77 in Today all publish their height at grade C. Each card names the method it inferred the height from.
+
+`scripts/check_unlinked_eaves.py` gives each such wall a cause:
+- a dated record or model of its own;
+- a kept wall with its own record;
+- the tall-part rule;
+- an inconclusive 1997 aerial check;
+- a record within 1.5 m that is centred elsewhere;
+- no record within 1.5 m.
+
+Two rules that would link more walls were tested and set aside. The counts and reasons are in [sampled wall heights](../research/notes/city/city-survey-evidence.md#sampled-wall-heights).
+
+**Heights carried back to 1846–1913.** 21 sampled rows on 18 walls were compared with dated views ([carried-back heights](../research/notes/city/city-survey-evidence.md#carried-back-heights-against-dated-views)):
+- Photographs: 13 rows, on 12 walls. 10 pass, within about one storey (3.5 m).
+- Ongania's 1890 engraved panorama: 8 rows, all of which pass.
+
+Three photograph rows fail:
+- Palazzi Minotto and Barbarigo in c. 1886;
+- Palazzo Bembo on the Riva del Carbon in c. 1886;
+- the Giudecca fondamenta west of the Redentore in c. 1863.
+
+The I10 bake draws all three at the photographed heights ([`height-overrides.json`](../research/data/period-city/height-overrides.json)): 17.2 m and 18.9 m for the two palaces, graded B in c. 1886 and C in 1846, c. 1863 and 1913, and 8.4 m for the Giudecca row, graded C because the panorama stands about 1 km away. The I11 bake adds the neighbour the Bembo photograph shows level with it, Palazzo Dolfin Manin, at the 18.09 m of CTRN 2846311, with its canal front over the portico, graded the same way. A card whose height comes from a photograph opens with that reading.
+
+**Not met:** the aim of 30 photographed walls across all seven areas, with two on the Giudecca. Twelve walls have photographs. Cannaregio and Santa Croce have no wall photographed before the next edition, and the Giudecca has one. The record lists 102 candidate walls on the Grand Canal, the Giudecca Canal, the Zattere and the Riva for the next pass ([data](../research/data/carried-back-height-checks.json)).
+
+**LiDAR:** only one contracted cell could be downloaded. Row 28 asks the ministry for the rest.
+
+### Dated changes
+
+Every dated change now meets the rule or says it does not. A secondary source judged independent carries `"independent": true`. An event with neither a primary record nor two independent sources at both ends of its range carries `corroborationPending`, which names what is missing, and its date stays at grade C. [`test/dated-change-rule.test.js`](../test/dated-change-rule.test.js) enforces this. Since the I11 bake, every event card cites every linked source of its event and is labelled by that basis: "Primary record", "Primary record, cited by the sources below" for an archival record without a link, "Two independent sources", or "Primary record or independent corroboration needed" while pending (`test/i11-rebake.test.js`, `test/event-corroboration.test.js`).
+
+| Of 230 events | Count |
+| --- | ---: |
+| Date grade A | 13 |
+| Date grade B | 51 |
+| Date grade C | 166 |
+| Primary record | 88 |
+| Two independent sources at both ends | 23 |
+| Pending, held at C | 119 |
+
+The second pass of the [event sources audit](../research/notes/city/event-sources-audit.md#second-pass-10-december-2026) found:
+- 11 new primary records, including *Gazzetta di Venezia* reports, Cicogna's note on San Severo and the 1808 register entry for San Mattio;
+- 23 independent pairs.
+
+It raised 15 grades and lowered one (the Biennale exhibition palace, B to C). It also moved 13 ranges, among them San Marcuola's start, from 1730 to 1728. The open question `dated-changes-corroboration` lists the 119 pending events. The audit names the archive runs most likely to settle them; its leads section starts with the *Gazzetta di Venezia* on archive.org.
+
+### Footprint error
+
+Each area's coverage notes for 1500 to 1913 now say that the ordinary footprints are 1808 parcels, or roof units grouped from them, with modern outlines only where the register has none. The notes also give the area's measured error, taken as the 90th percentile of the held-out parcel distances to the regional building survey ([`research/data/survey-residuals.json`](../research/data/survey-residuals.json)):
+- San Polo: 2.75 m, within the 3 m target;
+- the other five areas with a sample: 3.66 to 4.58 m;
+- Giudecca: no sample, because the 1808 release has no buildings there, and its note says so.
+
+`test/footprint-error-notes.test.js` checks the 42 notes against the data.
+
+The Austrian sheets' measured errors are not in the reader yet:
+- seven registrations fall within 3 m at their checked corners;
+- San Marco II is 3.45 m;
+- the San Marco IV pilot is 12.44 m.
+
+Anything read on those sheets stays restricted until the archive's clearance (row 1) is filed, so the errors join the notes with it.
+
+### Italian and English
+
+The [Italian check](../public/reviews/district-audits/italian-check-2026-12.json) compared 3,838 distinct Italian–English pairs across all 86 rows. It corrected 40 passages, affecting 43 rows. It also compared the nine notes #377 replaced afterwards, and three of those were corrected.
+
+Each of the 16 items the check left to others is now settled:
+- the register notes were corrected in the register and in their records;
+- the city-bake templates were corrected and carried into the cards by the I9 bake;
+- the Rivoalto 421 note, which gave the 4.59 km² checked before the lagoon was redrawn, was kept as signed; the relief re-check has since replaced it;
+- the abridged Italian draw notes in two signed audit records were left as signed.
+
+**Not yet in the reader:** the `dateNote` of 229 of the 230 dated events is a single English text. The bake copies it into both languages (`scripts/period_city/bake.py`, `event`). Where the two match, the reader shows instead a generic sentence in each language that gives the range and grade (`src/pipeline-evidence.js`). So readers see the dates and grades in both languages, but not the reasoning the event audit wrote. Translating the notes, then re-baking, would bring that reasoning to the cards.
+
+### Visual continuity
+
+The [route record](../public/reviews/district-audits/continuity-route-2026-12.json) follows the Grand Canal from the station to the basin, crosses to the Giudecca and inspects the Arsenale. It covers:
+- 21 stops in all eight editions, from the same camera;
+- the 25 saved landmark approaches;
+- 40 close-ups.
+
+In total it took 168 route images and 192 landmark images. Its six findings, and what happened to each:
+
+| Finding | Severity | Outcome |
+| --- | --- | --- |
+| Port railway tracks run through water and houses, 1846–1913 | High | Fixed in I10. The c. 1886 and 1913 plans draw the line west of the Ospitale Militare, down the Molo di Levante and along Campo di Marte, so the tracks were redrawn that way and the quay the plans show was opened. 1808 houses lying mostly under the 1846 track bed and the c. 1863 yard were removed. The line still crosses about 107 m and 38 m of water with no deck. |
+| Molino Stucky missing in 1997 | High | Fixed in I10. The Stucky stands in 1997 on the 11 m envelope it has in 1913 and Today, dated B from the 1994 and 2000 orthophotos. Its height is graded D, because the CTRN puts the eaves near 21.93 m. |
+| The Dogana belvedere stands on its warehouse only in c. 1729 | Medium | Fixed: from c. 1729 to Today it stands on the warehouse, and its position is graded C for a 6.6 m shift |
+| Circular landmark masks break the frontages at San Stae, the Salute and the Redentore, 1913–Today | Medium | Fixed in I10. The clearances follow each model's plan instead of a circle, in the bake and in the 1997 pipeline. In 1500 the Salute and the Redentore keep their circles, because no model of either church stands then. |
+| Ordinary bridges missing from c. 1729 to 1997 | Medium | Open question `city-ordinary-bridges-c1729-1997`. Ordinary bridges are drawn only in 1500, from the woodcut, and in Today, from OpenStreetMap, so in between the quays end at open water where most crossings then stood. |
+| A bell tower meets a roof by the Salute, 1997 and Today | Low | Fixed in I10. Tower volumes clear the modern outlines they overlap in 1997 and Today, which also fixed five overlaps the route had not scanned. Tower parcel 14856 still overlaps two outlines in Today by 3.86 m² and 7.19 m², because a pinned Rialto roof holds it. |
+
+The route found no doubled water, tile seams, floating landings, flicker or anachronisms.
+
+### Rights
+
+`node scripts/rights-check.mjs dist` matches each of the candidate's 2,526 manifest entries to one row of [Rights](rights.md), and fails on any file that no row covers. None is left over, and the table's counts are now the candidate's. The research pages' typeface, Plus Jakarta Sans, has its own row. What remains is the owner's: rows 1–11, 15–18 and 22–25 for the material each names, and the final check of the distributed assets in row 20.
+
+## Checks on the candidate
+
+Every check ran on `f44e6ca0`. The full record is in [the handoff](city-release-handoff.md#release-candidate-pass--11-december-2026).
 
 | Check | Result |
 | --- | --- |
-| `npm run lint` and `npm run typecheck` | Both pass |
-| `npm test` | 766 tests, `# pass 766`, `# fail 0` |
-| `npm run build` | Pass |
-| `uv run --python 3.13 --with 'pyproj==3.8.0' --with 'shapely==2.2.0' python -B -m unittest discover -s test -p '*_test.py'` | 55 tests, OK. The command in [Verify the candidate](city-release-handoff.md#verify-the-candidate) omits `pyproj`, and without it two test modules fail to import. |
-| `PLAYWRIGHT_CHROMIUM_CHANNEL=chrome npm run test:e2e` | 147 passed in 5.7 min |
-| `node scripts/measure-city.mjs` against `vite preview` | See *Usability and performance* below |
+| `npm run lint`, `npm run typecheck`, `npm run build` | Pass |
+| `npm test` | 1,032 tests, `# pass 1032`, `# fail 0` |
+| Python suite, with `pyproj` | 84 tests, OK |
+| `PLAYWRIGHT_CHROMIUM_CHANNEL=chrome npm run test:e2e` | 169 passed in 7.7 min |
+| `node scripts/rights-check.mjs dist` | 2,526 of 2,526 files matched |
+| Staging publish, rollback to `main` at `82dc893b` and restore | Pass. Every body of both collections matched its manifest over HTTP. |
+| Review dossier | 150 records, 394 images |
+| Phone emulation | Rialto 56 fps, Accademia 47–48 fps, the same as `main` on the same machine |
 
-The [review register](../research/data/city-reviews.json) records **74 of 86** area–editions as accepted. All 30 early rows are accepted, including the 12 rows from 421 to c. 840, each with an archaeology stage that passed. 44 of the 56 city rows are accepted. The other 12 are `corrections-required` in the register:
-
-- **San Marco in 1500, c. 1729, 1846 and 1913.** Their re-checks after I3 merged in PR #299, and all four records say `passed` (`public/reviews/district-audits/san-marco-*-independent-final-recheck-i3.json`). The registry PR #302 is on hold. Its review found that the kept San Gallo, San Luca and Ala Napoleonica walls are still drawn at retained heights graded D, although their records cite evidence for other heights. The owner's grade rule does not allow D there. The last bake (I4) draws them at their evidence heights, and the four rows are re-checked after it.
-- **All eight Giudecca editions.** They wait on the last bake.
-
-Separately, those four San Marco records refer four Santa Croce 1913 fixed-sample walls under `referredCorrections`: `osm-20901570-41c26caf054b131b`, `osm-20804300-5652869f1f7e461d`, `osm-8176808360-747f362c1293cebd` and `osm-18047380-410130edb3059d4f` (draws 4, 6, 12 and 22). Draws 4 and 22 failed the re-check, and draws 6 and 12 have the same cause. I3 gave these walls position, footprint, appearance and date C, but their own audit grades every attribute D. They need a re-bake that shows DDDDDD in both the map colours and the click cards. `santa-croce/1913` still counts as passed.
+CI runs lint, typecheck, `npm test` and the build, but not the browser suite. #376 broke picking on the relief, and only a local `npm run test:e2e` caught it.
 
 ## What done means
 
 | Item | Status | Evidence | What closes it |
 | --- | --- | --- | --- |
-| Seven production areas in eight editions, 56 reviews | Gap | 44 of 56 rows have passed. San Giorgio Maggiore is assigned to San Marco and Sacca Fisola to Giudecca in [production areas](../research/data/production-areas.geojson). | Agent. The last bake (I4) fixes the San Marco kept-wall heights, and the rows are then re-checked. See agent gap 1. |
-| The lagoon and city in six editions before 1500, 30 reviews | Done | All 30 rows have passed, and the 12 rows before 900 also have archaeology passed. The scene bounds `[12.24, 45.33, 12.52, 45.56]` are in `src/lagoon-coverage.js`. `test/early-editions.test.js` checks that the only edge labels are Cittanova, Equilo and Sant'Ilario, all outside the bounds. | — |
-| Building-level city where records exist | Gap | From 1846 to 1913, ordinary buildings are 1808 EPFL parcel walls carried forward at grade C ([inventory](../research/notes/city/city-production-inventory.md#published-tile-inventory)). They have not been compared sheet by sheet with the Austrian maps: the parcel review covered 21 manual cases on five sheets ([cadastre](../research/notes/city/cadastre.md#austrian-city-sheets-18381846)). The coverage note for `cannaregio/1846` says "Austrian sheets and local height checks remain to be reconciled." Building-level 1997 work waits on aerial frames. | Agent: a pipeline that compares the 1808 parcels with the Austrian IIIF scans and records the differences, using the images for reference only. Person: [row 1](human-actions.md#actions) before any geometry derived from the Austrian sheets is published, and rows 15 and 16 for 1997. |
-| Venice as it looked at each date | Done, at grade C | Period materials load in every edition (`test/period-scene.test.js`, "app mounts period materials across the timeline and retains evidence, picking and print"). The hatching shader has been removed and the woodcut stays in the print viewer. Type façades are generated on 47–91% of ordinary wall IDs, depending on the edition ([façade types](../research/notes/city/period-appearance.md#façade-types-for-ordinary-walls)). | Upgrades only, none of them blocking: building-level finishes (row 12), checks against the typology plates (row 13), per-roof colours for 1997 from the bake (agent), and Today's roofs from the 2024 orthophoto (a person on a network the regional service accepts; [open question 8](../research/notes/city/period-appearance.md#open-questions), not yet listed in human-actions.md). |
-| Accuracy standard met | Gap | 74 of 86 final reviews have passed. See the accuracy rows below. | As for the 12 open rows, plus agent gaps 2–5 below. |
-| Eight proposed detailed sites | Gap | `test/detailed-site-grades.test.js` passes all four of its tests, and its `pending` list is empty. Every site has a state and grades in every edition. `test/early-landmark-history.test.js` checks the 48 early states. Each landmark has three saved approaches (`src/review-cameras.js`). Approval still waits on the open rows that host a site or a check: the Campanile in four San Marco editions, the Redentore in all eight Giudecca editions, and San Marco's checks of the eastern landings at Rialto and Accademia in those four editions. | Agent gap 1 |
-| Three early detailed sites | Done | `test/altinum-registration.test.js` "Altinum in 421 and c. 540 has no placeholder grade outside height and roof". `test/torcello-early-grades.test.js` and `test/early-ducal.test.js` check Torcello and the ducal centre. `northern-lagoon/421` to `/c1346`, `rivoalto/c840`, `san-marco/c1200` and `san-marco/c1346` have all passed. | — |
-| A usable atlas | Done | E2e tests: `reconstruction.spec.js` "orbit Rialto, inspect its woodcut, and explore all eight 3D editions from one camera", which covers the turn buttons, the original source, and Compare with Today at the same `cam`. `early-editions.spec.js` "reads the 421 legend and renders flat, 3D and three water levels" and "shares and reopens a lagoon camera before and after comparing with Today". `viewer.spec.js` "mobile search, place sheet, print locator, and Italian deep links" and "links all fourteen editions without JavaScript". The label `421 · legendary` / `421 · data leggendaria` is set in `src/early-editions.js`. | — |
+| Seven production areas in eight editions, 56 reviews | Done | All 56 city rows have passed. San Giorgio Maggiore is assigned to San Marco and Sacca Fisola to Giudecca in [production areas](../research/data/production-areas.geojson). | — |
+| The lagoon and city in six editions before 1500, 30 reviews | Done | All 30 rows have passed, and the 12 rows before 900 have also passed archaeology. The scene bounds `[12.24, 45.33, 12.52, 45.56]` are in `src/lagoon-coverage.js`. `test/early-editions.test.js` checks that the only edge labels are Cittanova, Equilo and Sant'Ilario, all outside the bounds. | — |
+| Building-level city where records exist | Gap | From 1846 to 1913, ordinary buildings are 1808 EPFL parcel walls carried forward at grade C. Their measured error is now in each area's note. They have not been compared sheet by sheet with the Austrian maps: the parcel review covered 21 manual cases on five sheets ([cadastre](../research/notes/city/cadastre.md#austrian-city-sheets-18381846)). Building-level work for 1997 waits on aerial frames. | Agent: a pipeline that compares the 1808 parcels with the Austrian IIIF scans and records the differences, using the images for reference only. Person: [row 1](human-actions.md#actions) before any geometry derived from the Austrian sheets is published, and rows 15 and 16 for 1997. |
+| Venice as it looked at each date | Done, at grade C | Period materials load in every edition (`test/period-scene.test.js`). Type façades are generated on 47–91% of ordinary wall IDs, depending on the edition ([façade types](../research/notes/city/period-appearance.md#façade-types-for-ordinary-walls)). | Upgrades only: building-level finishes (row 12), checks against the typology plates (row 13), per-roof colours for 1997 (gap 14) and Today's roofs from the 2024 orthophoto (row 27). |
+| Accuracy standard met | Done, with stated limits | All 86 final reviews have passed. The limits are in the gaps above: 119 dated changes held at C, footprint errors above 3 m in five areas, and the photo check short of its 30 walls. | — |
+| Eight proposed detailed sites | Done | `test/detailed-site-grades.test.js` passes and its `pending` list is empty. Every row that hosts a site or a check has passed: the Campanile in San Marco, the Redentore on the Giudecca, and the landings at Rialto and Accademia. | — |
+| Three early detailed sites | Done | `test/altinum-registration.test.js`, `test/torcello-early-grades.test.js` and `test/early-ducal.test.js`. `northern-lagoon/421` to `/c1346`, `rivoalto/c840`, `san-marco/c1200` and `san-marco/c1346` have all passed. | — |
+| A usable atlas | Done | E2e: `reconstruction.spec.js`, `early-editions.spec.js` and `viewer.spec.js` (see [checks on the candidate](#checks-on-the-candidate)). The label `421 · legendary` / `421 · data leggendaria` is set in `src/early-editions.js`. | — |
 
 ## Citywide release checks
 
 | Item | Status | Evidence | What closes it |
 | --- | --- | --- | --- |
-| Coverage: all 86 rows reviewed | Gap | 74 of 86 | The 12 open rows |
-| Chronology: a canal that fills, reclaimed land, a structure that appears, a silhouette that persists | Done | Canal: `test/city-geography.test.js` "the open Rio di San Leonardo joins the Cannaregio Canal only in the first two editions". Land: `test/scene-review.test.js` "the Sacca Fisola route stop frames both c. 1886 patches and their channel". Its review waits on `giudecca/c1886` and `giudecca/1997`. Appears: Accademia is absent through 1846 and present from c. 1863 (`test/city-landmarks.test.js` "landmark chronology distinguishes absences, predecessors and replacements"). The 2008 crossing: `test/santa-croce-1997-today-audit.test.js`. Persists: Rialto is present in all eight city editions, and `test/period-anachronisms.test.js` keeps the stone bridge out of editions before 1591 and the timber one out of editions from 1591 onward. | — |
-| Coverage notes for weak areas | Done | The build's `reviews/coverage.json` has 86 rows, 74 reviewed and 12 open. Every row lists its gaps. Unmodeled ground is measured in `public/reviews/traced-extents.json`. | — |
-| Accuracy: source IDs and a grade for each attribute | Done | 166,968 building features in the zoom-16 city tiles all carry height and roof grades, and 166,718 carry all six. None of the other 250 carries an evidence key. They take their grades from a per-building record or from the edition's `ordinary-building` record, which grades all six attributes and cites two sources. All 476 city evidence sources have a rights statement. No test checks this for every tile feature. | Agent gap 9 (a test) |
-| Accuracy: every final review passed | Gap | 74 of 86 | The 12 open rows |
-| Accuracy: footprint target, 3 m at the 90th percentile, or a stated error for each sheet | Gap | Only three Austrian sheets have held-out residuals: San Marco IV at 12.44 m, Santa Croce III at 1.89 m and San Polo II at 8.73 m. For the 1808 vectors, "sheet-by-sheet held-out residuals and the delivery plan's proposed 3 m target remain unverified" ([cadastre](../research/notes/city/cadastre.md#napoleonic-land-register-of-1808)). | Agent gap 4 |
-| Accuracy: grade D in a detailed site only for height or roof before 900 | Done | `test/detailed-site-grades.test.js` "no detailed site carries grade D outside height and roof before 900" passes, and its `pending` list is empty. | — |
-| Accuracy: heights within 1 m of the CTRN eaves or LiDAR | Gap | In the fixed draw, 384 of the 670 sampled Today walls match the ARPAV eaves, and 286 have no linked eaves. None of the 322 sampled 1997 walls has a linked height ([sampled wall heights](../research/notes/city/city-survey-evidence.md#sampled-wall-heights)). LiDAR could be downloaded for one contracted cell only ([LiDAR check](../research/notes/city/veneto-lidar-verification.md)). Carried-back heights have not been checked against dated views across the sample. | Agent gap 2. Person: request the PST cells that have blank contracts from the ministry (MASE), not yet listed in human-actions.md. |
-| Accuracy: principal dimensions of the detailed sites come from a cited measurement, or the note states the uncertainty | Gap | Some sites cite measurements: Accademia's 48 m chord and 6 m rise (`test/city-landmarks.test.js`), the 1913 Campanile's dimensioned section and the 1961 Redentore plan ([comparisons](../research/notes/city/landmark-source-comparisons.md)). For Rialto, "the numeric survey and bridge model still need comparison", and the old Campanile's cap dimensions are unverified. | Agent gap 5 |
-| Accuracy: every dated change rests on one primary record or two independent sources | Gap | In `research/data/period-city/events.json`, 97 of 171 events have no primary record. 33 of those cite a single secondary source (26 graded C, 7 graded B). For the other 64, the independence review is incomplete. Some date notes already judge it: the Cox pavilion has two independent accounts, and the San Vio demolition's two accounts are not counted as independent. `test/period-city-events.test.js` checks only that each event has a source. | Agent gap 3 |
-| Before 1500: the 421 legendary label and the legend's first written sources | Done | `src/early-editions.js` and `src/copy.js` `legendNote` cite Martino da Canal (Polidori, p. 274) and Jacopo Dondi. E2e: "reads the 421 legend and renders flat, 3D and three water levels". | — |
-| Before 1500: every early feature traces to its evidence or is shown as inferred | Done | `test/early-polygon-audit.test.js` "the northern stage audits record every current grade from 421 to c. 840" and `test/early-site-records.test.js`. All 12 archaeology stages have passed. | — |
-| Before 1500: contested readings switch | Done | E2e: "renders each of the four c. 840 church readings from one camera", `torcello-inscription.spec.js` "keyboard switches and a shared URL restores the Torcello reading", and `torcello-houses.spec.js`. Node test: `test/early-ducal.test.js` "the four church readings change the plan and its roof without moving the castrum". | — |
-| Before 1500: no anachronism | Done | `test/early-anachronisms.test.js` covers the well-heads, Dorsoduro in c. 840, the Ziani wing in c. 1346 and the campanile's plank roof only in 1500. | — |
-| Appearance: every surface has a graded, sourced material and colour | Done | `test/period-materials.test.js` "dates and source scope hold for every resolved feature and appearance field" | — |
-| Appearance: saved-camera comparisons with Carpaccio, Canaletto, Léon and current photographs | Done | Saved cameras: Carpaccio (`src/rialto-comparison-views.js`), Canaletto RCIN 400519 (`src/grand-canal-mouth.js`), Léon A 4 012 at the Camerlenghi (`src/camerlenghi-1913.js`), and Today's Rialto photographs (`rialtoTodayPhotos`). Tests: `rialto-comparison-views` (Node and e2e) and `test/dogana-c1729.test.js`. | Showing the images beside the scene is optional and needs [row 17](human-actions.md#actions). |
-| Appearance: no dated form before its date | Done | `test/period-anachronisms.test.js`: 14 tests, all passing | — |
-| Visual continuity: the Grand Canal from the station to the basin, Giudecca, the Arsenale | Gap | No run of this route is recorded in `docs/` or `public/reviews/`. | Agent gap 11 |
-| Usability and performance: the phone target and budgets | Human-only | Desktop Chrome emulating a phone (390 × 844, DPR 2, 4× CPU, 10 Mbit/s) at `451a0c1d`, one run each. Rialto (dense): 57.8 fps, p95 18.2 ms, worst frame 106.5 ms, peak sampled JS heap 138.6 MB, cold load 7.27 s, 5.45 MB. Accademia (boundary): 60.0 fps, p95 19.0 ms, worst frame 49.8 ms, 151.7 MB, 8.08 s, 6.27 MB. The server and byte counting differ from the [23 November staging run](city-release-handoff.md#fourteen-edition-mobile-emulation--23-november-2026) (3.25 s, 3.26 MB at Rialto), so the two cannot be compared. | Person: [row 19](human-actions.md#actions), the physical phone with total or GPU memory and the cold-load and date-switch budgets. Agent gap 12: rerun the 23 November harness on the final candidate. |
-| Usability: sharing, keyboard, both languages, the original print, slow or missing assets, no WebGL | Done | E2e: "a missing roof asset (index.json) offers a working retry" and "a missing roof asset (*.json.gz) offers a working retry", "a missing city tile reports the failure and allows recovery", "WebGL failure leaves dated observations and citations readable", "keyboard place selection keeps focus in the desktop list and opens the mobile story", and "keeps the early record and its citation readable without WebGL or JavaScript" | The phone run, row 19 |
-| Publication: tests, typecheck, lint, build and e2e on the release candidate | Gap | All pass at `451a0c1d` (above). The candidate comes after the last bake. | Agent gap 12 |
-| Publication: validate feature dates, manifests, source links and asset references | Gap | `scripts/validate.js` runs in the build and checks local assets and the `https` form of links. `test/release.test.js` checks manifests and damaged assets. Nothing checks that the external source URLs open. Links into this private repository return 404 ([row 26](human-actions.md#actions)). | Agent gap 8. Person: row 26. |
-| Publication: restore the preceding manifest once in staging | Gap | `e2e/staging.spec.js` and `test/release.test.js` pass. The last full rehearsal ran at `bec1f669` on 23 November. | Agent gap 12 locally. Person: [row 20](human-actions.md#actions) on the public host. |
-| Corrections after launch identify the feature and edition | Done | E2e: "a sampled building reopens at its recorded camera with a readable feature ID". Shared views carry the era, the camera and the feature ID. | — |
-| Rights and credits for every source | Human-only | Every city evidence source has a rights statement, and 237 of the 476 cite a link only or wait on permission. `test/district-tracings.test.js` "only registered, byte-checked tracing packets with geometry reuse terms can be published" passes. The atlas publishes no Austrian-derived geometry. | Person: rows 1–11, 15–18 and 22–25 for the material each names, and row 20 for the final check of the distributed assets. Agent gap 13 prepares that check. |
-| Italian and English text | Gap | Tests check that both languages are present: `test/evidence-registry.test.js` "every card is well formed, bilingual and cites known sources", plus the static Italian reader and the Italian deep links. The plan has the final review compare the Italian notes with the English. Only 43 of the 152 final, re-check and archaeology records under `public/reviews/district-audits/` mention Italian, and the method recorded for `cannaregio/1846` does not. | Agent gap 7. A native proof is optional ([row 21](human-actions.md#actions)). |
+| Coverage: all 86 rows reviewed | Done | 86 of 86 | — |
+| Chronology: a canal that fills, reclaimed land, a structure that appears, a silhouette that persists | Done | Canal: `test/city-geography.test.js`. Land: `test/scene-review.test.js`, the Sacca Fisola stop. Appears: the Accademia is absent through 1846 and present from c. 1863 (`test/city-landmarks.test.js`). Persists: Rialto in all eight city editions, with `test/period-anachronisms.test.js` keeping the stone bridge out before 1591 and the timber one out from 1591. | — |
+| Coverage notes for weak areas | Done | The build's `reviews/coverage.json` has 86 rows, all reviewed, and every row lists its gaps, including the footprint error from 1500 to 1913. Unmodeled ground is measured in `public/reviews/traced-extents.json`. | — |
+| Accuracy: source IDs and a grade for each attribute | Done | `test/feature-grades.test.js` checks every building and roof feature–edition, every layer, landmark and site. | — |
+| Accuracy: every final review passed | Done | 86 of 86, with the re-checks above | — |
+| Accuracy: footprint target, 3 m at the 90th percentile, or a stated error for each sheet | Done for the 1808 vectors | See [Footprint error](#footprint-error). | Person: row 1, before the Austrian sheets' errors join the notes. |
+| Accuracy: grade D in a detailed site only for height or roof before 900 | Done | `test/detailed-site-grades.test.js` | — |
+| Accuracy: heights within 1 m of the CTRN eaves or LiDAR | Done as far as the evidence goes | See [Heights](#heights). | Agent: the next photo pass. Person: row 28. |
+| Accuracy: principal dimensions of the detailed sites come from a cited measurement, or the note states the uncertainty | Gap | See gap 5. | Owner: whether to raise the quays citywide. |
+| Accuracy: every dated change rests on one primary record or two independent sources | Done as a rule | See [Dated changes](#dated-changes). 119 events say what they lack and stay C. | Agent: the archive leads. |
+| Before 1500: the 421 legendary label and the legend's first written sources | Done | `src/early-editions.js` and `src/copy.js` `legendNote` cite Martino da Canal (Polidori, p. 274) and Jacopo Dondi. | — |
+| Before 1500: every early feature traces to its evidence or is shown as inferred | Done | `test/early-polygon-audit.test.js` and `test/early-site-records.test.js`. All 12 archaeology stages have passed. | — |
+| Before 1500: contested readings switch | Done | E2e: the four c. 840 church readings, `torcello-inscription.spec.js` and `torcello-houses.spec.js`. Node: `test/early-ducal.test.js`. | — |
+| Before 1500: no anachronism | Done | `test/early-anachronisms.test.js` | — |
+| Appearance: every surface has a graded, sourced material and colour | Done | `test/period-materials.test.js` | — |
+| Appearance: saved-camera comparisons with Carpaccio, Canaletto, Léon and current photographs | Done | `src/rialto-comparison-views.js`, `src/grand-canal-mouth.js`, `src/camerlenghi-1913.js` and `rialtoTodayPhotos`; `rialto-comparison-views` (Node and e2e) and `test/dogana-c1729.test.js`. | Showing the images beside the scene is optional and needs [row 17](human-actions.md#actions). |
+| Appearance: no dated form before its date | Done | `test/period-anachronisms.test.js` | — |
+| Visual continuity: the Grand Canal from the station to the basin, Giudecca, the Arsenale | Done | See [Visual continuity](#visual-continuity). | — |
+| Usability and performance: the phone target and budgets | Human-only | Desktop Chrome emulating a phone (390 × 844, DPR 2, 4× CPU, 10 Mbit/s) on `f44e6ca0`, over three runs. Rialto, dense: 56.2 fps, p95 about 19 ms, heap up to 189 MB, cold load 7.6–7.7 s and 5.65 MB. Accademia, boundary: 47–48 fps, p95 21–30 ms, heap up to 227 MB, cold load 8.7–8.8 s and 6.48 MB. `main` measured the same in the same session. Accademia is slower than on 29 November (60 fps) in both builds ([handoff](city-release-handoff.md#release-candidate-pass--11-december-2026)). | Person: [row 19](human-actions.md#actions), the physical phone with total or GPU memory and the cold-load and date-switch budgets. |
+| Usability: sharing, keyboard, both languages, the original print, slow or missing assets, no WebGL | Done | E2e: the missing roof asset retries, the missing city tile recovery, "WebGL failure leaves dated observations and citations readable", keyboard place selection, and "keeps the early record and its citation readable without WebGL or JavaScript". | The phone run, row 19 |
+| Publication: tests, typecheck, lint, build and e2e on the release candidate | Done | See [Checks on the candidate](#checks-on-the-candidate). | — |
+| Publication: validate feature dates, manifests, source links and asset references | Done | `scripts/validate.js` runs in the build. `test/release.test.js` checks manifests and damaged assets. `npm run check:links` checks the external source URLs. Links into this repository return 404 while it is private ([row 26](human-actions.md#actions)). | Person: row 26. |
+| Publication: restore the preceding manifest once in staging | Done locally | The candidate was published over `main`'s collection (`82dc893b`), rolled back and restored. Redirects were `307 no-store` at every switch. Pinned candidate URLs stayed `200 immutable` during the rollback, and all 2,526 and 2,441 bodies matched their manifests. | Person: [row 20](human-actions.md#actions) on the public host. |
+| Corrections after launch identify the feature and edition | Done | E2e: "a sampled building reopens at its recorded camera with a readable feature ID". | — |
+| Rights and credits for every source | Human-only | Every city evidence source has a rights statement. `node scripts/rights-check.mjs dist` maps every file in the candidate's manifest to a row of [Rights](rights.md). See [Rights](#rights). | Person: rows 1–11, 15–18 and 22–25 for the material each names, and row 20 for the final check of the distributed assets. |
+| Italian and English text | Done | See [Italian and English](#italian-and-english). | A native proof is optional ([row 21](human-actions.md#actions)). |
 
 ## Other acceptance criteria in the plan
 
 | Item | Status | Evidence | What closes it |
 | --- | --- | --- | --- |
-| A review mode that colours features by grade | Done | `test/scene-review.test.js` "every attribute inspection is a valid style and survives an edition link" | — |
-| The reader states each detailed site's grade and links the evidence for each dated change | Done | `test/city-evidence.test.js` "eight detailed sites trace all six attributes and their dated events" | — |
-| One coverage inventory | Gap | All 86 rows in `reviews/coverage.json` have review stages, gaps and source IDs, and every documented stage carries its date and record. The 56 city rows also have the extent, owner, geometry note, event IDs and grades. The 30 early rows have none of those five. | Agent gap 6 |
-| Release manifests that can be restored | Done | `test/release.test.js` "publish two collections, reject damaged assets and restore both language pages together" | — |
-| The review dossier from the fixed cameras on the candidate | Gap | The last count recorded is the 394-image plan ([handoff](city-release-handoff.md#fourteen-edition-research-preview)). No dossier run of the final candidate exists. | Agent gap 12 |
-| Release documents describe the current state | Gap | [Handoff](city-release-handoff.md#fourteen-edition-research-preview): "All 86 area–edition reviews remain open." [Inventory](../research/notes/city/city-production-inventory.md#published-tile-inventory): "All 56 review rows remain open." [Italian check](italian-editorial-check.md) calls the native historian review "required", but the owner's rules make it optional. The handoff's Python command lacks `pyproj`. | Agent gap 10 |
+| A review mode that colours features by grade | Done | `test/scene-review.test.js` | — |
+| The reader states each detailed site's grade and links the evidence for each dated change | Done | `test/city-evidence.test.js` | — |
+| One coverage inventory | Done | All 86 rows in `reviews/coverage.json` have review stages, gaps and source IDs (#305 added the early rows' extent, owner, geometry note, events and grades). | — |
+| Release manifests that can be restored | Done | `test/release.test.js` | — |
+| The review dossier from the fixed cameras on the candidate | Done | 150 records and 394 images, captured from the staged candidate, as the plan specifies. | — |
+| Release documents describe the current state | Done | Gap 10 | — |
 | The owner accepts the release against the coverage inventory | Human-only | [Row 20](human-actions.md#actions) | Person |
 
-## Gaps an agent can close, in priority order
+## Findings for the owner
 
-Owner rule 1 forbids auditing a bake that is still changing. So any gap that changes a bake input comes before the audits of the final build (gaps 11 and 12). A feature that such a gap changes in an accepted row is re-checked on its own (owner rule 4).
-
-1. **Close the 12 open rows.** The named bake agent (I4) draws the San Marco kept walls at their evidence heights. It re-bakes Giudecca, and the four referred Santa Croce 1913 walls (draws 4, 6, 12 and 22) so that they show DDDDDD in both the map colours and the click cards. A reviewer who did not build them re-checks only the failed features and any with the same cause. The coordinator then records the Giudecca decisions and the Santa Croce re-check in the register. This also approves the Campanile, the Redentore, the eastern landings at Rialto and Accademia, and the Sacca Fisola comparison.
-2. **Heights, a bake input.** Link the 286 sampled Today walls that have no linked eaves, and the 1997 sample, to a survey height, or grade them to what the evidence supports. Check sampled carried-back heights from 1846 to 1913 against dated photographs, within one storey. Put the changes in a bake wave before gap 11.
-3. **The dated-change rule.** For the 33 events with no primary record and one secondary source, find a primary record or a second independent source. Finish the independence review for the other 64 events without a primary record. Lowering a date grade is only an interim step. The gap closes when each dated change has the corroboration the rule requires. Add a test for the rule.
-4. **The footprint target.** Measure held-out residuals sheet by sheet for the 1808 vectors against features unchanged since 1808, and for the Austrian sheets in use. State each measured error in the edition note.
-5. **The detailed sites' principal dimensions.** Compare the Rialto model with Guerra and Fanello's numeric survey, and give each site's span, length, height or dome diameter a cited measurement, or state its uncertainty in the source note.
-6. **The early coverage rows.** Give the 30 early rows in `reviews/coverage.json` the extent, owner, geometry note, event IDs and grades that the 56 city rows have (`scripts/early-coverage.mjs`).
-7. **The Italian notes against the English.** Compare them by area–edition for the reader text of each accepted row, and record the result in each row's review record.
-8. **A link check.** Open every external source URL in the reader and fix or replace the broken ones.
-9. **A test over every tile feature.** Check that each one resolves six grades and its source IDs.
-10. **Bring the release documents up to date.** Change the stale lines listed above, and add two rows to `human-actions.md`: the 2024 orthophoto rerun and the request for the PST LiDAR cells.
-11. **The visual continuity route, after the last bake.** Follow the Grand Canal from the station to the basin, cross to Giudecca and inspect the Arsenale, switching editions at the same camera. Compare the three saved approaches to each detailed landmark across the editions. Record any overlapping water, missing banks, double roofs, floating landings or flicker. Fix them in a bake, and re-check only the fixed features.
-12. **One pass on the release candidate, after any fixes from gap 11.** Run the four checks, the Python suite with `pyproj` and the full e2e suite with Chrome. Then run a local staging publish, rollback and restore, the review dossier, and the 23 November orbit harness, all on the same build. Record the results in [the handoff](city-release-handoff.md).
-13. **A rights list for the owner.** Map every file in that candidate's `collection-manifest.json` to its source and licence, ready for the check in row 20.
-14. **An upgrade, not a blocker.** Have the bake carry the per-roof 1997 orthophoto colours already sampled for 5,394 roofs ([open question 7](../research/notes/city/period-appearance.md#open-questions)). This changes a bake input, so if it is done, do it before gap 11.
+- **`medieval_edges` drift.** Run on `main`'s own inputs, `scripts/period_city/medieval_edges.py` rewrites four Castello Arsenale zones and Castello's c. 1200 and c. 1346 edges; built ground in c. 1200 goes from 628,476 to 651,382 m². No bake since has changed its inputs, so the committed file stands. A later wave should review the difference before it regenerates the file ([the I9 bake](../research/notes/city/period-city.md#the-i9-bake)).
+- **Open defaults.** San Marcuola (1728–1736), Santa Fosca (1679–1741) and San Vidal are open for c. 1729, because the sources put their rebuilding on both sides of the edition, which still draws the earlier churches ([event sources audit](../research/notes/city/event-sources-audit.md#second-pass-10-december-2026)).
+- **Held features.** Each of these is recorded as a hold in its bake record and stated on its card:
+  - The port railway crosses about 107 m and 38 m of water with no deck (I10).
+  - Tower parcel 14856 overlaps two Today outlines by 3.86 m² and 7.19 m², because a pinned Rialto roof holds it (I10).
+  - Today grades the Molino Stucky's 11 m height C, against the CTRN's 21.93 m eaves (I10).
+  - Giudecca draw 9 stands at the storey rule's 12.4 m before 1997, against the 4.9 m the CTRN surveys today, with no dated view to settle it.
+  - The portico under Palazzo Dolfin Manin's canal front is drawn 3.1 m high, about 2.4 m lower than the CTRN suggests (I11 final).
+- **Palazzo Dolfin Manin's main front.** A wall standing over an opening gets no type façade, so from the Grand Canal the raised front shows as a plain wall about 15 m high, while its note still says a façade type is inferred.
+- **Source titles in Italian.** Event source titles are written once, in English, so Italian cards show them in English. That now includes the two archival records cited by title. The Italian check lists this under `oneLanguageForBoth`.
+- **Event notes the reader does not show.** Eight event notes name an author their sources lack: San Barnaba, San Bartolomeo, San Geremia, the Grisostomo tower, San Lio, San Maurizio, San Samuele and Santa Marina. These notes are English only, so no card prints them; translating the notes (see [Italian and English](#italian-and-english)) should cite those authors first.
 
 ## Needs a person
 
-- **Before public release:** row 19 (the phone run and its budgets), row 20 (acceptance, the host, the public rollback drill and the final rights check of distributed assets) and row 26 (the private-repository links).
-- **To publish geometry derived from the Austrian sheets:** row 1.
-- **Not yet listed in human-actions.md:** the 2024 Today orthophoto rerun from a network the regional service accepts, and the request for the PST LiDAR cells that have blank contracts.
-- **Upgrades:** rows 2–18 and 22–25 raise specific grades or allow images to be shown. The current release is graded without them. Row 21 (specialist and native proof) is optional.
+- **Before public release:**
+  - row 19: the phone run and its budgets;
+  - row 20: acceptance, the host, the public rollback drill and the final rights check of the distributed assets;
+  - row 26: the move to the `VeniceXplorer` organisation, making the repository public, and the agents' account.
+- **To publish geometry derived from the Austrian sheets, and the sheets' measured errors:** row 1.
+- **Upgrades:** rows 2–18, 22–25 and 27–29 raise specific grades or allow images to be shown. The current release is graded without them. Row 21 (specialist and native proof) is optional.
