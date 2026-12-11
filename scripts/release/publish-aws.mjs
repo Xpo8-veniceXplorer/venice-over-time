@@ -5,7 +5,7 @@
 // signed in to the account that holds the stack from infra/aws/atlas.yml.
 import { execFileSync } from 'node:child_process'
 import { constants } from 'node:fs'
-import { copyFile, mkdir, mkdtemp, readFile, rm } from 'node:fs/promises'
+import { copyFile, cp, mkdir, mkdtemp, readFile, rm } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { dirname, extname, join } from 'node:path'
 import { argv, stdout } from 'node:process'
@@ -18,10 +18,10 @@ const region = 'us-east-1'
 const manifestName = 'collection-manifest.json'
 
 // The headers serve.mjs sends for each file to a browser that accepts gzip.
-// CloudFront cannot negotiate the lagoon context's sidecar, so its gzipped
-// bytes are stored in its place.
-export function objectHeaders(path) {
-  if ('/' + path === lagoon) return { type: types['.geojson'], encoding: 'gzip' }
+// CloudFront cannot negotiate the lagoon context's sidecar, so where the build
+// has one, its gzipped bytes are stored in the context's place.
+export function objectHeaders(path, paths) {
+  if ('/' + path === lagoon && paths.includes(path + '.gz')) return { type: types['.geojson'], encoding: 'gzip' }
   if (path.endsWith('.json.gz')) return { type: types['.json'], encoding: 'gzip' }
   return { type: types[extname(path)] || 'application/octet-stream' }
 }
@@ -34,19 +34,23 @@ function aws(...args) {
   })
 }
 
-// One upload per set of headers, from a scratch copy holding only those files.
-async function upload(build, paths, prefix) {
+// Upload from a verified copy of the build, as stage.mjs installs one: one
+// upload per set of headers, from a directory holding only those files.
+async function upload(build, version, paths, prefix) {
   const scratch = await mkdtemp(join(tmpdir(), 'atlas-publish-'))
   try {
+    const copy = join(scratch, 'build')
+    await cp(build, copy, { recursive: true, mode: constants.COPYFILE_FICLONE })
+    if (await verifyCollection(copy) !== version) throw new Error('Build changed during copy')
     const groups = new Map()
     for (const path of paths) {
-      const headers = objectHeaders(path)
+      const headers = objectHeaders(path, paths)
       const key = JSON.stringify(headers)
       if (!groups.has(key)) groups.set(key, { headers, directory: join(scratch, String(groups.size)) })
       const target = join(groups.get(key).directory, path)
       await mkdir(dirname(target), { recursive: true })
-      const source = '/' + path === lagoon ? path + '.gz' : path
-      await copyFile(join(build, source), target, constants.COPYFILE_FICLONE)
+      const source = '/' + path === lagoon && headers.encoding ? path + '.gz' : path
+      await copyFile(join(copy, source), target, constants.COPYFILE_FICLONE)
     }
     for (const { headers, directory } of groups.values())
       aws('s3', 'cp', directory, prefix, '--recursive', '--only-show-errors',
@@ -72,7 +76,7 @@ export async function publish(input) {
     : await readFile(join(input, manifestName), 'utf8'))
   if (manifest.version !== version) throw new Error('Manifest does not name release ' + version)
   const paths = [...manifest.files.map(([path]) => path), manifestName]
-  if (!restoring) await upload(input, paths, prefix)
+  if (!restoring) await upload(input, version, paths, prefix)
 
   const stored = new Set(JSON.parse(aws('s3api', 'list-objects-v2', '--bucket', bucket,
     '--prefix', `releases/${version}/`, '--query', 'Contents[].Key', '--output', 'json')) || [])

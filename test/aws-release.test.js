@@ -126,9 +126,11 @@ test('S3 objects carry the headers the staging server sends', async () => {
     for (const path of paths) {
       const response = await fetch(`${origin}/releases/${version}/${path}`, { method: 'HEAD', headers: { 'Accept-Encoding': 'gzip' } })
       assert.equal(response.status, 200, path)
-      const headers = objectHeaders(path)
+      const headers = objectHeaders(path, paths)
       assert.equal(headers.type, response.headers.get('content-type'), path)
       assert.equal(headers.encoding ?? null, response.headers.get('content-encoding'), path)
     }
   })
+  // A build from before the sidecar keeps the plain context, as serve.mjs sends it.
+  assert.deepEqual(objectHeaders('modern/lagoon-context.geojson', ['modern/lagoon-context.geojson']), { type: types['.geojson'] })
 })
