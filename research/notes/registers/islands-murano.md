@@ -173,9 +173,10 @@ Recorded in [the gap file](../../directory/gaps/islands-murano.json).
 - `islands-murano-iron-lighthouse-site`. The 1912 iron lighthouse stood inland of today's tower; its site needs a dated plan or photograph.
 - `islands-murano-1997-orthophoto-date`. AIMA verifies August 1996 for Murano, Serenella and San Mattia. Full parcel comparisons and reuse terms remain open.
 
+The four Regione Veneto building records have been read with their dating evidence, storeys and roofs. [Catalogue findings](gaps-cartography-murano.md#islands-murano-catalogo-records)
+
 ## Not verified
 
-- The Catalogo generale dei Beni Culturali holds Regione Veneto records for Murano buildings dated “ante 1809” and “ante 1841”, which suggests they were dated from the cadastres. A search listed four: CRV-A_0001471, 0001472, 0001540 and 0001610-2. The catalogue's anti-bot page and the national SPARQL endpoint refused automated access, so none was read and none is registered.
 - Arcanum's MAPIRE lists a map “Murano (1830–1841)” beside the Second Military Survey of Lombardy–Venetia (1818–1829). Both pages refused automated access (HTTP 403). It may be a georeferenced copy of the Austrian sheets.
 - A search summary dates Sacca San Mattia to 1930–1950 from an art project's text, and another dates the Sacca Serenella bridge works to June 1998 – May 1999 from a regional document. Neither was opened.
 - A search summary says the Compagnia Venezia Murano was founded in 1866 and Salviati's works stood on the Rio dei Vetrai. Not traced to a dated record here.

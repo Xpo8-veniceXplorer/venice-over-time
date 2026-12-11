@@ -38,17 +38,21 @@ Il servizio pubblico CIRCE per il catasto austro-italiano identifica Malamocco c
 
 ### `islands-lido-crv-photographs`
 
-**Open · Aperta**
+**Resolved · Risolta**
 
-The seven CRV-F numbers remain leads for Filippi’s photographs. The national heritage catalogue gave an access challenge on known Lido records and the alternative Europeana query also returned a challenge. The Baedeker account at pp. 341, 411–412 independently locates the Grand Hotel Lido, bathing beach and Excelsior as of 1913. It neither identifies the catalogue negatives nor measures their visible façades.
+The seven Regione Veneto records and their Filippi collection previews were read on 11 December 2026. The dates below are the catalogued exposure intervals. The 1997 inventory date belongs to cataloguing. The previews support the subjects and viewpoints described here. Reproduction rights for the photographs remain unverified.
 
-I sette numeri CRV-F restano piste per le fotografie di Filippi. Il catalogo nazionale ha restituito una verifica di accesso su schede note del Lido e anche l’alternativa Europeana ha risposto con una verifica. Baedeker alle pp. 341, 411–412 colloca indipendentemente il Grand Hotel Lido, la spiaggia dei bagni e l’Excelsior nel 1913. Non identifica i negativi di catalogo né misura i prospetti visibili.
+L’11 dicembre 2026 sono state consultate le sette schede della Regione Veneto con le anteprime del fondo Filippi. Le date riportate sono quelle assegnate alle riprese. Il 1997 è la data di inventariazione. Le anteprime documentano i soggetti e i punti di ripresa descritti. I diritti di riproduzione delle fotografie restano da verificare.
 
-**Next evidence** · Find the ICCD or IRE inventory crosswalk for CRV-F_0013024, 0013047, 0013048, 0013055, 0019848, 0020738 and 0015091, then compare date, negative number, legible subject and viewpoint with actual images.
-
-**Prossima prova** · Individuare la corrispondenza ICCD o IRE per CRV-F_0013024, 0013047, 0013048, 0013055, 0019848, 0020738 e 0015091, poi confrontare data, numero di negativo, soggetto leggibile e punto di ripresa con le immagini.
-
-[Baedeker, p. 341](https://archive.org/details/northernitalyi00karl/page/341/mode/1up) · [Prior catalogue leads](islands-lido.md#not-verified)
+| CRV-F · Inventario | English finding | Riscontro italiano |
+| --- | --- | --- |
+| [0013024 · TFN0315](https://w3id.org/arco/resource/Veneto/PhotographicHeritage/CRV-F_0013024) | after 1894, before 1897. Corner view of the Grand Hotel Lido at Santa Maria Elisabetta, with a long low veranda and open ground in front. | dopo il 1894, prima del 1897. Veduta d’angolo del Grand Hotel Lido a Santa Maria Elisabetta, con una lunga veranda bassa e lo spazio aperto antistante. |
+| [0013047 · TFN0338](https://w3id.org/arco/resource/Veneto/PhotographicHeritage/CRV-F_0013047) | c. 1902. The seafront road recedes along the shore towards the Des Bains, with the hotel to the right. | 1902 circa. Il lungomare costeggia la spiaggia verso il Des Bains, con l’albergo sulla destra. |
+| [0013048 · TFN0339](https://w3id.org/arco/resource/Veneto/PhotographicHeritage/CRV-F_0013048) | c. 1902. A closer roadside view shows the Des Bains frontage, its projecting corner and the railings beside the road. | 1902 circa. Una veduta più ravvicinata dalla strada mostra il prospetto del Des Bains, l’angolo sporgente e la recinzione lungo il percorso. |
+| [0013055 · TFN0346](https://w3id.org/arco/resource/Veneto/PhotographicHeritage/CRV-F_0013055) | after 1894, before 1897. Piazzale Santa Maria Elisabetta from the lagoon. Water fills the foreground, with the tower to the left and a larger block to the right. | dopo il 1894, prima del 1897. Piazzale Santa Maria Elisabetta dalla laguna. L’acqua occupa il primo piano, con la torre a sinistra e un fabbricato più grande a destra. |
+| [0019848 · TFP_02412_1/1 / TFP00627](https://w3id.org/arco/resource/Veneto/PhotographicHeritage/CRV-F_0019848) | c. 1902. The beach at the Stabilimento bagni, with people and a row of bathing huts along the sand. | 1902 circa. La spiaggia dello Stabilimento bagni, con persone e una fila di capanne lungo l’arenile. |
+| [0020738 · TFP_00701_1/2](https://w3id.org/arco/resource/Veneto/PhotographicHeritage/CRV-F_0020738) | after 1894, before 1915. The Excelsior’s long seafront elevation rises behind the beach and low structures. The date is the catalogue interval for the photograph. | dopo il 1894, prima del 1915. Il lungo prospetto a mare dell’Excelsior si eleva dietro l’arenile e alcune strutture basse. La data è l’intervallo assegnato dal catalogo alla fotografia. |
+| [0015091 · TFN2101](https://w3id.org/arco/resource/Veneto/PhotographicHeritage/CRV-F_0015091) | 1902. An open-book monument in the Errera family tomb. The catalogue places a question mark beside the identification of the Jewish cemetery. | 1902. Un monumento a libro aperto nella tomba della famiglia Errera. Il catalogo accompagna con un punto interrogativo l’identificazione del cimitero ebraico. |
 
 ### `islands-lido-c1863-bathing`
 

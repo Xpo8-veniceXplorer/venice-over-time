@@ -211,39 +211,6 @@
     }
   },
   {
-    "id": "islands-murano-catalogo-records",
-    "places": [
-      "early-murano"
-    ],
-    "status": "source",
-    "text": {
-      "en": "The Catalogo generale dei Beni Culturali holds Regione Veneto records for Murano buildings dated “ante 1809” and “ante 1841”, among them CRV-A_0001471, 0001472, 0001540 and 0001610-2, known here only from a search. The catalogue and its SPARQL endpoint refused automated access.",
-      "it": "Il Catalogo generale dei Beni Culturali conserva schede della Regione Veneto per edifici di Murano datati «ante 1809» e «ante 1841», tra cui CRV-A_0001471, 0001472, 0001540 e 0001610-2, note qui solo da una ricerca. Il catalogo e il suo punto SPARQL hanno negato l’accesso automatico."
-    },
-    "settle": {
-      "en": "A reading of the Murano records in a browser, recording each building’s dating, storeys and roof, and the cadastral basis of the dates.",
-      "it": "Una lettura delle schede di Murano in un browser, che registri per ciascun edificio la datazione, i piani e il tetto, e la base catastale delle date."
-    },
-    "notes": [
-      "research/notes/registers/islands-murano.md",
-      "research/notes/registers/gaps-cartography-murano.md"
-    ],
-    "work": {
-      "checked": "2026-12-11",
-      "result": {
-        "en": "The national heritage direct HTTP route showed an access challenge on nearby island records. The Murano CRV-A identifiers 0001471, 0001472, 0001540 and 0001610-2 remain leads rather than inspected records. CIRCE’s Napoleonic and Austrian catalogue records place cadastral scans for the island, without assigning their evidence to any heritage property’s storeys or roof.",
-        "it": "La via HTTP diretta del catalogo nazionale ha mostrato una verifica di accesso sulle schede insulari vicine. Gli identificativi CRV-A di Murano 0001471, 0001472, 0001540 e 0001610-2 restano piste e non schede lette. I cataloghi CIRCE napoleonico e austriaco localizzano scansioni catastali per l’isola senza collegarle ai piani o alla copertura dei beni schedati."
-      },
-      "next": {
-        "en": "Obtain the four public record exports from ICCD or the regional inventory and record cadastral reference, property identifier, storeys, roof and the original basis of each ante date. Test them against independently identified buildings.",
-        "it": "Acquisire le quattro schede pubbliche da ICCD o inventario regionale e registrare riferimento catastale, identificativo del bene, piani, copertura e fonte originaria di ciascun termine ante. Confrontarle con edifici identificati indipendentemente."
-      },
-      "sources": [
-        "https://www.iuav.it/it/laboratorio-geomatica-circe-cataloghi-on-line/catasti-storici%20-di-Venezia"
-      ]
-    }
-  },
-  {
     "id": "islands-murano-san-mattia-islet",
     "places": [
       "early-murano"

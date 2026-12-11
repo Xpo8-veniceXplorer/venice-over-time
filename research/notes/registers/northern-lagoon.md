@@ -140,6 +140,8 @@ Of the 16 existing questions below, 3 are settled, 1 is settled in part, 8 are a
 | `settlement-roof-covering` | Unchanged: a timber house on Costanziaco is recorded in April 1235 (ASVe, San Matteo di Mazzorbo, b. 1, n. 101), but the covering is not named and the date is outside the 9th–11th centuries asked for | No |
 | `early-lagoon-zendrini-plates` | Unchanged: only the second tome of Zendrini's *Memorie storiche* (1811) was found online, and it does not carry the 1350 and 1400 plates | No |
 
+The basis of the Torcello campanile attribution is now identified. Regional record CRV-A_0001706 cites Lorenzetti (1939), p. 60, for construction in the eleventh century. [Catalogue reading](gaps-cartography-northern-medieval.md#northern-lagoon-reg-torcello-campanile-date)
+
 ## New open questions
 
 Recorded in [the gap file](../../directory/gaps/register-northern-lagoon.json).
@@ -148,13 +150,11 @@ Recorded in [the gap file](../../directory/gaps/register-northern-lagoon.json).
 - `northern-lagoon-reg-lanfranchi-ammiana-edition`. Lanfranchi's *S. Lorenzo di Ammiana* is not read, including doc. 71 of 1185 and the leases that place the nunnery's chapels, mills and old bridge.
 - `northern-lagoon-reg-murano-early-ground-reports`. Three reports said to hold physical evidence for early Murano and Mazzorbo are known only from bibliographies: Zaccaria Ruggiu (1985), Calderoni and others (1998) and Bortoletto (1999).
 - `northern-lagoon-reg-sfd-1233-instrument`. The text of the 1233 donation of San Francesco del Deserto is unread. The friars' history and Corner (p. 602) say it concerns an island with a church already built, which supports the chapel locator. The 1865 history quotes only its vineyards and canals. This is a check on the source, not a likely correction.
-- `northern-lagoon-reg-torcello-campanile-date`. The map dates the campanile from the regional heritage record (CRV-A_0001706), which calls it an eleventh-century tower. The Dizionario Biografico has Orso Orseolo add a bell tower after 1008, but neither John the Deacon (p. 171) nor Dandolo (pp. 203–210) mentions one, and the DBI's other seven cited works were not checked. Venturi (2018), pp. 6–9, which the map's campanile record also cites, was not read: its repository refused access.
 
 ## Not verified
 
 - A search summary of the English abstract of the 2012 Ammiana report says the cemetery belongs to the church of San Lorenzo of the first half of the eleventh century. The abstract was not opened, so this is not used.
 - A search summary of Gelichi's 2010 *Reti Medievali* article, already in the directory, reports structures dated by radiocarbon to the ninth and tenth centuries in front of Santi Maria e Donato on Murano. Both the university repository and the journal host refused automated access, so the passage was not read. It is the lead behind `northern-lagoon-reg-murano-early-ground-reports`.
 - The Torcello and Murano entries of the Enciclopedia dell'Arte Medievale were not found under the expected Treccani addresses. HathiTrust's copies of Corner's three volumes refused automated access.
-- The regional heritage record CRV-A_0001706 reset the connection when it was reopened for this register, so its wording is taken from the map's own record of it.
 - No digitised copy of the Dresden *Origo* manuscript, F. 168, was found.
 - Moine's *Chiostri tra le acque* (2013), the main study of the northern nunneries, was not read.

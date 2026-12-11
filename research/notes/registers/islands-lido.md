@@ -244,9 +244,11 @@ Recorded in [the gap file](../../directory/gaps/islands-lido.json). The island c
 - `islands-lido-architecture-records`: the 194 building records of *L'architettura del Lido* not yet read.
 - `islands-lido-1500-depiction`: a dated depiction of the Lido around 1500 and c. 1729.
 
+The seven requested Filippi photographs have been read with their dates and inventory numbers in the regional catalogue. [Individual readings](gaps-cartography-lido.md#islands-lido-crv-photographs)
+
 ## Not verified
 
-- The Catalogo generale photograph records known from search summaries only: CRV-F_0013047 and CRV-F_0013048 (the Des Bains, c. 1902), CRV-F_0013055 (Piazzale Santa Maria Elisabetta from the lagoon, 1894–1897), CRV-F_0013024 (Grand Hotel Lido, 1894–1897), CRV-F_0020738 (the Excelsior, 1894–1915), CRV-F_0019848 (the beach with the Stabilimento, c. 1902), CRV-F_0019046 (the plan of the former Armenian land, before 1925) and CRV-F_0015091 (the Errera tomb in the Jewish cemetery, 1902).
+- CRV-F_0019046, described as a plan of the former Armenian land before 1925, is still known only from a catalogue summary.
 - A search summary gave the Ospizio's first timber building as 200 beds, with a floor added in 1873. The page was not opened.
 - Search summaries gave the Palazzo del Cinema's opening as 10 August 1937, and the demolition of parts of the San Nicolò fort for the runway as 1936. Neither was read in a source.
 - The Habsburg military surveys (von Zach, 1798–1805; the second survey of Lombardy–Venetia, 1818–1829) and the Atlante della Laguna's georeferenced lagoon maps (Denaix 1811, De Bernardi 1843, Genio Civile 1901, the 1932 hydrographic chart) refused automated access.

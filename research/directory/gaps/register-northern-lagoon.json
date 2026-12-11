@@ -157,47 +157,5 @@
         "https://www.sanfrancescodeldeserto.it/storia.html"
       ]
     }
-  },
-  {
-    "id": "northern-lagoon-reg-torcello-campanile-date",
-    "areaEditions": [
-      "northern-lagoon/c1200",
-      "northern-lagoon/c1346"
-    ],
-    "places": [
-      "early-torcello"
-    ],
-    "status": "source",
-    "text": {
-      "en": "The regional record CRV-A_0001706 is the source of the eleventh-century date used on the map. Direct retrieval returned HTTP 403. Venturi’s 2018 thesis PDF likewise returned HTTP 403, leaving pp. 6–9 unverified for the tower. The DBI attributes a tower to Orso Orseolo after 1008. The cited passages of Giovanni Diacono (Monticolo, p. 171) and Dandolo (Pastorello, pp. 203–210) discuss the bishop and cathedral works without dating a separate tower. Baedeker (1913, p. 415) records the standing square campanile beside the cathedral. That observation corroborates the building’s identity and supplies no eleventh-century date for its masonry.",
-      "it": "La scheda regionale CRV-A_0001706 è la fonte della datazione all’XI secolo adottata sulla mappa. L’accesso diretto ha dato HTTP 403. Anche il PDF della tesi di Venturi del 2018 ha dato HTTP 403, per cui le pp. 6–9 restano da verificare per la torre. Il DBI attribuisce un campanile a Orso Orseolo dopo il 1008. I passi citati di Giovanni Diacono (Monticolo, p. 171) e Dandolo (Pastorello, pp. 203–210) trattano del vescovo e dei lavori della cattedrale, senza datare una torre distinta. Baedeker (1913, p. 415) documenta il campanile quadrato esistente accanto alla cattedrale. L’osservazione ne conferma l’identità e non data all’XI secolo le sue murature."
-    },
-    "settle": {
-      "en": "The basis of the heritage record’s eleventh-century date, or a dated document or published building study of the campanile.",
-      "it": "Il fondamento della datazione all’XI secolo nella scheda regionale, oppure un documento datato o uno studio edilizio pubblicato sul campanile."
-    },
-    "notes": [
-      "research/notes/registers/northern-lagoon.md",
-      "research/notes/registers/gaps-cartography-northern-medieval.md"
-    ],
-    "work": {
-      "checked": "2026-12-11",
-      "result": {
-        "en": "The regional record CRV-A_0001706 is the source of the eleventh-century date used on the map. Direct retrieval returned HTTP 403. Venturi’s 2018 thesis PDF likewise returned HTTP 403, leaving pp. 6–9 unverified for the tower. The DBI attributes a tower to Orso Orseolo after 1008. The cited passages of Giovanni Diacono (Monticolo, p. 171) and Dandolo (Pastorello, pp. 203–210) discuss the bishop and cathedral works without dating a separate tower. Baedeker (1913, p. 415) records the standing square campanile beside the cathedral. That observation corroborates the building’s identity and supplies no eleventh-century date for its masonry.",
-        "it": "La scheda regionale CRV-A_0001706 è la fonte della datazione all’XI secolo adottata sulla mappa. L’accesso diretto ha dato HTTP 403. Anche il PDF della tesi di Venturi del 2018 ha dato HTTP 403, per cui le pp. 6–9 restano da verificare per la torre. Il DBI attribuisce un campanile a Orso Orseolo dopo il 1008. I passi citati di Giovanni Diacono (Monticolo, p. 171) e Dandolo (Pastorello, pp. 203–210) trattano del vescovo e dei lavori della cattedrale, senza datare una torre distinta. Baedeker (1913, p. 415) documenta il campanile quadrato esistente accanto alla cattedrale. L’osservazione ne conferma l’identità e non data all’XI secolo le sue murature."
-      },
-      "next": {
-        "en": "Obtain the chronology and bibliography fields of CRV-A_0001706 and read Venturi 2018, pp. 6–9, for the cited dating basis. Verify an eleventh-century assignment against a building study with dated fabric or a dated document that names the tower.",
-        "it": "Reperire i campi cronologia e bibliografia di CRV-A_0001706 e leggere Venturi 2018, pp. 6–9, per il fondamento della datazione citata. Verificare l’attribuzione all’XI secolo con uno studio edilizio che dati le murature o un documento datato che nomini la torre."
-      },
-      "sources": [
-        "https://catalogo.beniculturali.it/detail/Veneto/ArchitecturalOrLandscapeHeritage/CRV-A_0001706",
-        "https://unitesi.unive.it/retrieve/3703baf4-f8b2-461d-9277-d98cebe97af6/989193-1218175.pdf",
-        "https://www.treccani.it/enciclopedia/orso-orseolo_(Dizionario-Biografico)/",
-        "https://archive.org/details/cronachevenezian00mont/page/171/mode/1up",
-        "https://archive.org/details/rerumitalicarums121card/page/203/mode/1up",
-        "https://archive.org/details/northernitalyi00karl/page/415/mode/1up"
-      ]
-    }
   }
 ]
