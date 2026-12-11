@@ -10,8 +10,8 @@ const sources = {
   dondi: citation('Treccani · Jacopo Dondi’s account', 'Treccani · Il racconto di Jacopo Dondi', 'https://www.treccani.it/enciclopedia/iacopo-dondi-dall-orologio_(Dizionario-Biografico)/'),
   annals: {
     ...citation('Simonsfeld · Venetian annals', 'Simonsfeld · Annali veneziani', 'https://www.dmgh.de/mgh_ss_14/index.htm#page/1/mode/1up'),
-    note: bi('The Metz Annales Veneti and the Annales Venetici breves are reported as earlier witnesses to the tradition. Which account came first remains open. A fifth-century witness has yet to be established.',
-      'Gli Annales Veneti di Metz e gli Annales Venetici breves sono segnalati come attestazioni precedenti della tradizione. Resta da stabilire quale racconto sia il più antico. Manca un’attestazione accertata del V secolo.'),
+    note: bi('The Metz Annales Veneti (Médiathèque Verlaine, MS 1154, formerly Salis 8, fol. 76v) date the building of the city of Venice to 421 (“cccc xxi … edificatio civitatis venetiarum”), and the notice printed before the Vatican Annales Venetici breves also gives 421. Neither gives 25 March. Which account came first remains open, and a fifth-century witness has yet to be established.',
+      'Gli Annales Veneti di Metz (Médiathèque Verlaine, MS 1154, già Salis 8, c. 76v) datano al 421 l’edificazione della città di Venezia («cccc xxi … edificatio civitatis venetiarum»), e anche la notizia stampata prima degli Annales Venetici breves vaticani indica il 421. Nessuno dei due riporta il 25 marzo. Resta da stabilire quale racconto sia il più antico, e manca un’attestazione accertata del V secolo.'),
   },
   sanGiacomo: {
     ...citation('Veneziamuseo · Marin Sanudo and the reported 1152 testament', 'Veneziamuseo · Marin Sanudo e la menzione del testamento del 1152', 'https://www.veneziamuseo.it/terra/San_Polo/Zuane/zuane_cie_giacometo.htm'),
