@@ -109,6 +109,17 @@ export function islandCoverage(areaId, eraId) {
       featureIds: [...landmarkIds, ...(entry.surfaces ?? []).map((/** @type {{id: string}} */ { id }) => `${areaId}-${id}`)],
     }
   }
+  if (eraId === 'c1600') {
+    // c. 1600 is built back from c. 1729 in the city alone (scripts/period_city/c1600.py).
+    return {
+      note: bi(`c. 1600 is built back from c. 1729 in the city only, and the area’s dated input, ${file}, names no c. 1600 state, so no island building or model stands here. The ground and water are today’s. Building this area for c. 1600 is an open question (c1600-islands).`,
+        `Il 1600 circa è ricostruito a ritroso dal 1729 circa solo per la città, e i dati datati dell’area, ${file}, non indicano uno stato del 1600 circa, perciò qui non sorge alcun edificio o modello insulare. Suolo e acque sono quelli odierni. La costruzione di quest’area per il 1600 circa è una questione aperta (c1600-islands).`),
+      grades: Object.fromEntries(evidenceAttributes.map(attribute => [attribute, 'D'])),
+      sourceIds: ['today'],
+      candidateSourceIds: ['c1600', 'c1600-arzenti'],
+      featureIds: landmarkIds,
+    }
+  }
   if (eraId !== 'today') {
     return {
       note: bi(`No island building stands in this edition until the area’s dated input, ${file}, supplies it. The ground and water are today’s, so later reclamations and lost islands are not yet dated.${eraId === '1997' ? ' The aerial flights near September 1997 have not yet been checked for the islands.' : ''}`,
@@ -116,7 +127,7 @@ export function islandCoverage(areaId, eraId) {
       grades: Object.fromEntries(evidenceAttributes.map(attribute => [attribute, 'D'])),
       sourceIds: ['today'],
       candidateSourceIds: {
-        '1500': ['1500'], c1600: ['c1600', 'c1600-arzenti'], c1729: [], '1846': ['cadastre-austrian'], c1863: ['cadastre-austrian'],
+        '1500': ['1500'], c1729: [], '1846': ['cadastre-austrian'], c1863: ['cadastre-austrian'],
         c1886: ['cadastre-austrian'], '1913': ['cadastre-austrian', 'cadastre-italian'],
         '1997': ['mase-orthophoto-1994-1998', 'aerofototeca', 'veneto-edifici-2010'],
       }[eraId] ?? [],

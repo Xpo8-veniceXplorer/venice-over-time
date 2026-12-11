@@ -4,10 +4,10 @@
     "en": "Venice c. 1600",
     "it": "Venezia intorno al 1600"
   },
-  "status": "research",
+  "status": "built",
   "method": "research/notes/city/period-city-1600.md",
   "proposedEdition": "c1600",
-  "editionIdNote": "scripts/research-directory.mjs does not list c1600 yet; the id is a proposal.",
+  "editionIdNote": "scripts/research-directory.mjs and the atlas list c1600 at slot 0.5; research/data/period-city/c1600-build.json records how the bake builds it.",
   "buildRule": {
     "en": "Build back from c. 1729: revert every change dated after 1600, add back buildings standing in 1600 and gone by 1729, then check against a plan or view of 1597–1630.",
     "it": "Costruire a ritroso dal 1729 circa: annullare ogni cambiamento datato dopo il 1600, ripristinare gli edifici esistenti nel 1600 e scomparsi entro il 1729, quindi verificare su una pianta o veduta del 1597–1630."

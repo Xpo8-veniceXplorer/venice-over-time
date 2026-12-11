@@ -68,11 +68,12 @@
       "it": "Venezia intorno al 1600"
     },
     "summary": {
-      "en": "Machine-readable packet for the proposed c1600 edition: 36 dated changes between 1500 and 1600 with their state in 1600, sources and atlas coverage, the event ids to revert from c. 1729, the candidate source images with rights, resolution and the dates to which their grades apply, and the bilingual edition note.",
-      "it": "Pacchetto leggibile dalla macchina per l’edizione proposta c1600: 36 cambiamenti datati tra il 1500 e il 1600 con stato nel 1600, fonti e copertura nell’atlante, gli identificativi degli eventi da annullare rispetto al 1729 circa, le immagini di riferimento candidate con diritti, risoluzione e date a cui si applicano i loro gradi, e la nota bilingue dell’edizione."
+      "en": "Machine-readable packet for the c1600 edition: 36 dated changes between 1500 and 1600 with their state in 1600, sources and atlas coverage, the event ids to revert from c. 1729, the candidate source images with rights, resolution and the dates to which their grades apply, and the bilingual edition note. The bake reads it with research/data/period-city/c1600-build.json.",
+      "it": "Pacchetto leggibile dalla macchina per l’edizione c1600: 36 cambiamenti datati tra il 1500 e il 1600 con stato nel 1600, fonti e copertura nell’atlante, gli identificativi degli eventi da annullare rispetto al 1729 circa, le immagini di riferimento candidate con diritti, risoluzione e date a cui si applicano i loro gradi, e la nota bilingue dell’edizione. La cottura lo legge insieme a research/data/period-city/c1600-build.json."
     },
     "editions": [
       "1500",
+      "c1600",
       "c1729"
     ],
     "areas": [
