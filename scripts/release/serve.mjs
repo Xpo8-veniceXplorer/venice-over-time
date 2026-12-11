@@ -20,8 +20,8 @@ const documents = new Map([
   ['/it/research/index.html', '/it/research/'],
 ])
 const manifest = '/collection-manifest.json'
-const lagoon = '/modern/lagoon-context.geojson'
-const types = {
+export const lagoon = '/modern/lagoon-context.geojson'
+export const types = {
   '.css': 'text/css; charset=utf-8',
   '.csv': 'text/csv; charset=utf-8',
   '.geojson': 'application/geo+json',
@@ -35,7 +35,7 @@ const types = {
   '.webp': 'image/webp',
   '.woff2': 'font/woff2',
 }
-const immutable = 'public, max-age=31536000, immutable'
+export const immutable = 'public, max-age=31536000, immutable'
 
 function reply(response, status, headers = {}) {
   response.writeHead(status, { 'Cache-Control': 'no-store', ...headers }).end()
