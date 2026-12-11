@@ -767,7 +767,7 @@
           }
         ],
         "colours": {
-          "hull": "#1f1d1b",
+          "hull": "#5b4636",
           "rig": "#6e5b44"
         }
       },
@@ -795,10 +795,10 @@
           ]
         },
         "appearance": {
-          "grade": "B",
+          "grade": "C",
           "reason": {
-            "en": "A dark hull and buff furled sails, as Law paints the ship at the Zattere in the 1880s.",
-            "it": "Scafo scuro e vele raccolte color camoscio, come Law dipinge la nave alle Zattere negli anni Ottanta."
+            "en": "Law paints the ship at the Zattere with brown topsides over a pale grey-green stern and lower hull, and buff furled sails; the hull is drawn in the brown of its topsides, as a boat has one hull colour here.",
+            "it": "Law dipinge la nave alle Zattere con l’opera morta bruna sopra poppa e opera viva grigio-verde chiaro, e vele raccolte color camoscio; lo scafo è disegnato nel bruno dell’opera morta, perché qui una barca ha un solo colore di scafo."
           },
           "sourceIds": [
             "law-zattere"
@@ -1121,30 +1121,10 @@
             "colour": "#bdb6a6"
           }
         ],
-        "masts": [
-          {
-            "at": 0.5,
-            "heightM": 26,
-            "rig": "pole"
-          }
-        ],
-        "funnels": [
-          {
-            "at": 0.3,
-            "heightM": 9,
-            "diameterM": 3,
-            "colour": "#2b2b2b"
-          },
-          {
-            "at": 0.7,
-            "heightM": 9,
-            "diameterM": 3,
-            "colour": "#2b2b2b"
-          }
-        ],
+        "masts": [],
+        "funnels": [],
         "colours": {
-          "hull": "#2a2a2a",
-          "rig": "#2f2f2f"
+          "hull": "#2a2a2a"
         }
       },
       "grades": {
@@ -1161,8 +1141,8 @@
         "height": {
           "grade": "D",
           "reason": {
-            "en": "The two widely spaced funnels at the ends of the hurricane deck and the single military mast amidships follow the article; their heights and the freeboard are not given and are drawn from the type. In c. 1886 she was still fitting out, so funnels and mast may not yet have stood.",
-            "it": "I due fumaioli molto distanziati alle estremità del ponte di coperta superiore e l’unico albero militare a centro nave seguono la voce; le loro altezze e il bordo libero non sono indicati e sono disegnati secondo il tipo. Nel 1886 circa la nave era ancora in allestimento, perciò fumaioli e albero potevano non essere ancora montati."
+            "en": "She was fitting out until 21 August 1889 and no source read dates her funnels or military mast before then, so c. 1886 draws her hull and hurricane deck without them; the freeboard is not given and is drawn from the type.",
+            "it": "Fu in allestimento fino al 21 agosto 1889 e nessuna fonte letta ne data i fumaioli o l’albero militare prima di allora, perciò il 1886 circa ne disegna lo scafo e il ponte di coperta superiore senza di essi; il bordo libero non è indicato ed è disegnato secondo il tipo."
           },
           "sourceIds": [
             "morosini-wikipedia"

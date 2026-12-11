@@ -136,6 +136,14 @@
       },
       "url": "https://en.wikipedia.org/wiki/Brig",
       "date": "n.d."
+    },
+    "murray-1852": {
+      "title": {
+        "en": "Murray, Handbook for Travellers in Northern Italy, 1852, p. 349",
+        "it": "Murray, Handbook for Travellers in Northern Italy, 1852, p. 349"
+      },
+      "url": "https://archive.org/details/handbookfortrav18firgoog",
+      "date": "1852"
     }
   },
   "types": {
@@ -745,12 +753,11 @@
         "appearance": {
           "grade": "C",
           "reason": {
-            "en": "A dark hull and buff furled sails, as in the colour views of 1849 and of the 1880s.",
-            "it": "Scafo scuro e vele raccolte color camoscio, come nelle vedute a colori del 1849 e degli anni Ottanta."
+            "en": "A dark hull and buff furled sails, as the ship off the Dogana reads in Mecklenburg’s colour view of 1849, carried forward.",
+            "it": "Scafo scuro e vele raccolte color camoscio, come appare la nave davanti alla Dogana nella veduta a colori di Mecklenburg del 1849, riportata in avanti."
           },
           "sourceIds": [
-            "mecklenburg-1849",
-            "law-zattere"
+            "mecklenburg-1849"
           ]
         },
         "date": {
@@ -849,23 +856,24 @@
           ]
         },
         "appearance": {
-          "grade": "C",
+          "grade": "D",
           "reason": {
-            "en": "A dark hull and funnel, read as tones on Ponti’s photograph of 1860–1881; the colours are inferred.",
-            "it": "Scafo e fumaiolo scuri, letti come toni nella fotografia di Ponti del 1860–1881; i colori sono dedotti."
+            "en": "A black hull and funnel are assumed; no colour view of a Lloyd steamer of the 1860s was read, and Ponti’s photograph shows only the funnels of the Lido boats at their landing.",
+            "it": "Si assumono scafo e fumaiolo neri; non si è letta alcuna veduta a colori di un piroscafo del Lloyd degli anni Sessanta, e la fotografia di Ponti mostra solo i fumaioli dei battelli del Lido al loro approdo."
           },
           "sourceIds": [
             "ponti-pieta"
           ]
         },
         "date": {
-          "grade": "B",
+          "grade": "C",
           "reason": {
-            "en": "Murray’s guide of 1863 still describes the steamer leaving her moorings opposite the Riva degli Schiavoni.",
-            "it": "La guida Murray del 1863 descrive ancora il piroscafo che lascia l’ormeggio davanti alla Riva degli Schiavoni."
+            "en": "Murray’s guide of 1863 still lists Lloyd sailings to Trieste on Tuesday, Thursday and Saturday at midnight, but does not say the steamers were paddle-driven; the type is carried forward from the 1840s.",
+            "it": "La guida Murray del 1863 elenca ancora le partenze del Lloyd per Trieste il martedì, il giovedì e il sabato a mezzanotte, ma non dice che i piroscafi fossero a ruote; il tipo è riportato dagli anni Quaranta."
           },
           "sourceIds": [
-            "murray-1863"
+            "murray-1863",
+            "lloyd-venezia-forum"
           ]
         }
       }
@@ -1197,10 +1205,11 @@
       "position": {
         "grade": "C",
         "reason": {
-          "en": "Murray’s guide of 1863 has the Trieste steamer leaving “her moorings opposite to the Riva dei Schiavoni”. Placed 100 m off the Riva before the Pietà; the exact mooring is not given.",
-          "it": "La guida Murray del 1863 fa partire il piroscafo di Trieste dal suo ormeggio «di fronte alla Riva degli Schiavoni». È collocato a 100 m dalla Riva davanti alla Pietà; il punto esatto dell’ormeggio non è indicato."
+          "en": "Murray’s guide of 1852 has the Trieste steamboats leaving “her moorings opposite to the Riva dei Schiavoni”; the guide of 1863 gives their sailings but no mooring, so the 1852 mooring is carried forward. Placed 100 m off the Riva before the Pietà; the exact mooring is not given.",
+          "it": "La guida Murray del 1852 fa partire i piroscafi di Trieste dal loro ormeggio «di fronte alla Riva degli Schiavoni»; la guida del 1863 ne dà le partenze ma non l’ormeggio, perciò l’ormeggio del 1852 è riportato in avanti. È collocato a 100 m dalla Riva davanti alla Pietà; il punto esatto dell’ormeggio non è indicato."
         },
         "sourceIds": [
+          "murray-1852",
           "murray-1863"
         ]
       }
