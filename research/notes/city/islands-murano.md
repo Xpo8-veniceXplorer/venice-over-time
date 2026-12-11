@@ -84,7 +84,10 @@ The script caches the plan photograph and the four CTR tiles under `.cache/islan
 
 ## Open
 
+Recorded in [the build's gap file](../../directory/gaps/islands-murano-build.json).
+
 - Fit the woodcut with its own held-out points, which would let 1500 draw the districts lost between 1806 and 1861 and grade its blocks B.
 - Find the plan's holder's copy, which would raise 1846–1913 to B; read the Austrian sheets once the archive confirms the island clearance.
 - Check the 1997 outlines against the frames of 1994 and 1999 one by one.
 - Measure the bell tower's storeys on an uncut copy of Rahtgens' figs. 96–97.
+- Date the paving of Murano's campi and fondamente; until then the ground before Today is bare.

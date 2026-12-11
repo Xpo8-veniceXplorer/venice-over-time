@@ -1,0 +1,84 @@
+[
+  {
+    "id": "islands-murano-build-woodcut-fit",
+    "areaEditions": [
+      "murano/1500",
+      "murano/c1729"
+    ],
+    "status": "source",
+    "text": {
+      "en": "The de’ Barbari woodcut has not been fitted to Murano with held-out points, so 1500 and c. 1729 draw only the bank frontage that the woodcut and the plan of about 1880 bracket, at C. The districts the woodcut shows and the nineteenth century lost (San Bernardo, San Salvatore, San Cipriano, the monastery of Santa Maria degli Angeli) are held.",
+      "it": "La xilografia di de’ Barbari non è stata adattata a Murano con punti di controllo, perciò il 1500 e il 1729 circa disegnano solo il fronte lungo le rive delimitato dalla xilografia e dalla pianta del 1880 circa, con grado C. Le contrade che la xilografia mostra e che l’Ottocento perse (San Bernardo, San Salvatore, San Cipriano, il monastero di Santa Maria degli Angeli) restano in sospeso."
+    },
+    "settle": {
+      "en": "A projective fit of the Murano section on standing churches and canal junctions, with held-out points and their residuals recorded, then the woodcut’s built blocks traced through it.",
+      "it": "Un adattamento proiettivo della sezione di Murano su chiese esistenti e incroci di canali, con punti di controllo esclusi e i loro scarti registrati, e poi i blocchi costruiti della xilografia ricalcati attraverso di esso."
+    },
+    "notes": [
+      "research/notes/city/islands-murano.md"
+    ]
+  },
+  {
+    "id": "islands-murano-build-1997-frames",
+    "areaEditions": [
+      "murano/1997"
+    ],
+    "status": "source",
+    "text": {
+      "en": "Murano’s 1997 buildings are those the CTR raster of 1994 draws; the aerial frames of 29 April 1994 and 31 August 1999 bracket it but were not checked building by building, so presence is C and nothing built between 1994 and September 1997 is drawn.",
+      "it": "Gli edifici di Murano nel 1997 sono quelli disegnati dal raster CTR del 1994; i fotogrammi aerei del 29 aprile 1994 e del 31 agosto 1999 lo delimitano ma non sono stati verificati edificio per edificio, perciò la presenza è C e nulla di costruito tra il 1994 e il settembre 1997 è disegnato."
+    },
+    "settle": {
+      "en": "The full-resolution IUAV frames 1994venezia_07_246 and 1999venetocent_42_1210, orthorectified, compared outline by outline with the raster.",
+      "it": "I fotogrammi IUAV 1994venezia_07_246 e 1999venetocent_42_1210 a piena risoluzione, ortorettificati, confrontati sagoma per sagoma con il raster."
+    },
+    "notes": [
+      "research/notes/city/islands-murano.md"
+    ]
+  },
+  {
+    "id": "islands-murano-build-campanile-storeys",
+    "areaEditions": [
+      "murano/1846",
+      "murano/c1886",
+      "murano/1913",
+      "murano/today"
+    ],
+    "status": "source",
+    "text": {
+      "en": "The Internet Archive scan of Rahtgens (1903) omits the bell tower’s elevation and section (figs. 96–97), so only the tower’s 45 m total and its 8.07 m belfry plan are measured; its storey, belfry and cube levels are scaled from the type at C.",
+      "it": "La scansione dell’Internet Archive di Rahtgens (1903) omette il prospetto e la sezione del campanile (figg. 96–97), perciò sono misurati solo l’altezza totale di 45 m e la pianta della cella di 8,07 m; le quote dei piani, della cella e del dado sono scalate dal tipo con grado C."
+    },
+    "settle": {
+      "en": "An uncut copy of Rahtgens’ figs. 96–97 at 1:250, or a measured survey of the tower.",
+      "it": "Una copia integra delle figg. 96–97 di Rahtgens in scala 1:250, o un rilievo misurato della torre."
+    },
+    "notes": [
+      "research/notes/city/islands-murano.md"
+    ]
+  },
+  {
+    "id": "islands-murano-build-paved-ground",
+    "areaEditions": [
+      "murano/1500",
+      "murano/c1729",
+      "murano/1846",
+      "murano/c1863",
+      "murano/c1886",
+      "murano/1913",
+      "murano/1997"
+    ],
+    "status": "source",
+    "text": {
+      "en": "Murano’s input gives no dated paved ground, so its campi and fondamente before Today are drawn as bare ground: no source read here dates their paving, and the island input does not yet accept a paved surface.",
+      "it": "I dati di Murano non danno superfici pavimentate datate, perciò campi e fondamente prima di oggi sono disegnati come terreno nudo: nessuna fonte letta qui ne data la pavimentazione, e i dati insulari non accettano ancora una superficie pavimentata."
+    },
+    "settle": {
+      "en": "A dated record of the paving of Murano’s campi and fondamente, such as the town’s works accounts or a dated photograph, and a paved surface kind in the island input.",
+      "it": "Un documento datato della pavimentazione di campi e fondamente di Murano, come i conti dei lavori del comune o una fotografia datata, e un tipo di superficie pavimentata nei dati insulari."
+    },
+    "notes": [
+      "research/notes/city/islands-murano.md"
+    ]
+  }
+]
