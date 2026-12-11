@@ -621,6 +621,7 @@ const settlementWords = {
       'holds no more firm ground near the nucleus; they stand closer together instead.',
     unplaced: count => `${count} ${count === 1 ? 'shed found' : 'sheds found'} no room near ${count === 1 ? 'its house' : 'their houses'} and ${count === 1 ? 'is' : 'are'} not drawn.`,
     inland: count => `${count} ${count === 1 ? 'building stands' : 'buildings stand'} in rows more than 30 m from a modelled bank, because the terrain draws too little bank near the nucleus.`,
+    plannedInland: count => `${count} ${count === 1 ? 'building stands' : 'buildings stand'} in the planned back rows, more than 30 m from a modelled bank.`,
     marsh: count => `${count} ${count === 1 ? 'building faces' : 'buildings face'} a marsh edge rather than open water.`,
     hidden: count => `${count} ${count === 1 ? 'building is' : 'buildings are'} hidden at high water.`,
     groupLink: 'Settlement record', countHeading: 'Count and extent',
@@ -691,6 +692,7 @@ const settlementWords = {
     unplaced: count => count === 1 ? 'Una tettoia non ha trovato posto vicino alla sua casa e non è disegnata.'
       : `${count} tettoie non hanno trovato posto vicino alle loro case e non sono disegnate.`,
     inland: count => `${count} ${count === 1 ? 'edificio sorge' : 'edifici sorgono'} in file a più di 30 m da una riva del modello, perché il terreno vi disegna troppo poca riva.`,
+    plannedInland: count => `${count} ${count === 1 ? 'edificio sorge' : 'edifici sorgono'} nelle file interne pianificate, a più di 30 m da una riva del modello.`,
     marsh: count => `${count} ${count === 1 ? 'edificio è rivolto' : 'edifici sono rivolti'} verso un margine di barena anziché verso l’acqua aperta.`,
     hidden: count => `${count} ${count === 1 ? 'edificio è nascosto' : 'edifici sono nascosti'} con l’acqua alta.`,
     groupLink: 'Scheda dell’abitato', countHeading: 'Numero ed estensione',
@@ -789,7 +791,7 @@ function settlementCard(f, blocks, era, locale) {
       ${g.households < g.households_target || (!g.households_target && g.buildings < g.buildings_target) ? `<p>${h(t.shortfall)}</p>`
         : g.buildings < g.buildings_target ? `<p>${h(t.unplaced(g.buildings_target - g.buildings))}</p>` : ''}
       ${g.households_target && g.extent_range_ha && g.extent_ha < g.extent_range_ha[0] ? `<p>${h(t.narrow(g, n))}</p>` : ''}
-      ${g.inland ? `<p>${h(t.inland(g.inland))}</p>` : ''}${g.facing_marsh ? `<p>${h(t.marsh(g.facing_marsh))}</p>` : ''}
+      ${g.inland ? `<p>${h((g.planned_rows ? t.plannedInland : t.inland)(g.inland))}</p>` : ''}${g.facing_marsh ? `<p>${h(t.marsh(g.facing_marsh))}</p>` : ''}
       ${g.marsh_at_high ? `<p>${h(t.hidden(g.marsh_at_high))}</p>` : ''}${water ? `<p>${h(water)}</p>` : ''}` : ''}
     <p class="record-id">${h(era.id)} / ${h(f.id)}</p>
     ${!isGroup && g ? `<button type="button" class="notes" data-early-block="${h(g.id)}">${h(t.groupLink)}</button>` : ''}

@@ -26,6 +26,8 @@ export const editions = ['c700', 'c840', 'c1000']
 export const outputPath = (/** @type {string} */ edition) => `research/data/early-settlement-${edition}.geojson`
 const repoPage = 'https://github.com/AuvreyDurelle/vx-interactive-old-map/blob/main/'
 const water = ['channel', 'mudflat']
+// The c. 1000 made ground (research/data/early-lagoon/archipelago_c1000.py).
+const madeGround = new Set(['rivoalto-made-ground'])
 
 const bi = (en, it) => ({ en, it })
 const join = (...parts) => bi(parts.map(part => part.en).filter(Boolean).join(' '), parts.map(part => part.it).filter(Boolean).join(' '))
@@ -205,7 +207,9 @@ export function buildEditions() {
     }
     const polygonsOf = test => cells.filter(test).flatMap(({ geometry }) => localPolygons(geometry)).filter(near)
     const land = polygonsOf(({ classes }) => classes[1] === 'land')
-    const highLand = polygonsOf(({ classes }) => classes[2] === 'land')
+    // Made ground was raised and kept by its builders, so, like the built ground of c. 1200, its houses stand at every
+    // water level, though the model classes it as marsh at the high level.
+    const highLand = polygonsOf(({ classes, zone }) => classes[2] === 'land' || (classes[1] === 'land' && madeGround.has(zone)))
     const waterPolygons = polygonsOf(({ classes }) => water.includes(classes[1]))
     const excludedZones = new Set(nuclei.flatMap(({ nucleus }) => nucleus.excludeTerrainZones ?? []))
     const footprints = siteFootprints(edition, data)
@@ -299,7 +303,7 @@ export function buildEditions() {
           huts: entry.huts ?? 0, buildings: row.buildings.placed, buildings_target: row.buildings.target, landings: row.landings,
           extent_ha: row.extentHa, extent_target_ha: entry.extentHa.value, extent_range_ha: entry.extentHa.range,
           density_per_ha: row.densityPerHa, roofed_share_pct: row.roofedSharePct, reach_m: row.reachM,
-          facing_marsh: row.facingMarsh, inland: row.inland, marsh_at_high: row.marshAtHigh,
+          facing_marsh: row.facingMarsh, inland: row.inland, marsh_at_high: row.marshAtHigh, ...(entry.rows && { planned_rows: true }),
           ...waterCounts(yards.report.find(({ id }) => id === nucleus.id)),
         },
       })

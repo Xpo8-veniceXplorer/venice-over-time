@@ -292,3 +292,22 @@ test('planned rows take a frontage and a pattern of their own, and two-level hou
   const setbacks = new Set(houses.filter(({ rect }) => rect.u[1] === 1).map(({ rect }) => Math.round(rect.centre[1] - 4.5)))
   for (const setback of setbacks) assert.ok([2, 13, 26, 37, 50, 61].includes(setback), `${setback}`)
 })
+
+test('the civitas card puts its back rows down to the plan, while a hamlet short of bank keeps the terrain reason', async () => {
+  const { prepareEarlyBlocks } = await import('../src/early-block-groups.js')
+  const { earlyBlockCard } = await import('../src/early-reader.js')
+  const { editions } = await import('../src/catalog.js')
+  const collection = JSON.parse(readFileSync(new URL('../' + outputPath('c1000'), import.meta.url), 'utf8'))
+  prepareEarlyBlocks(collection)
+  const groups = Object.fromEntries(collection.features.filter(({ properties }) => properties.kind === 'block-group')
+    .map(({ properties }) => [properties.setting, properties]))
+  assert.equal(groups['civitas-strip'].planned_rows, true)
+  assert.equal(groups.olivolo.planned_rows, undefined)
+  for (const [locale, planned, terrain] of [['en', /in the planned back rows/, /too little bank/], ['it', /nelle file interne pianificate/, /troppo poca riva/]]) {
+    const era = editions(locale).find(({ id }) => id === 'c1000')
+    const civitas = earlyBlockCard('c1000-settlement-civitas-strip', era, locale)
+    assert.match(civitas, planned, locale)
+    assert.doesNotMatch(civitas, terrain, locale)
+    assert.match(earlyBlockCard('c1000-settlement-olivolo', era, locale), terrain, locale)
+  }
+})

@@ -20,7 +20,7 @@ const canalUrls = {
   c1346: new URL('../research/data/period-city/canals-c1346.geojson.gz', import.meta.url),
 }
 // c. 1000 draws its houses once the app shows the edition, which lists it among the settlement editions of state.js.
-export const earlyBlockEditions = Object.keys(urls).filter(eraId => eraId !== 'c1000' || settlementEditions.includes(eraId))
+export const earlyBlockEditions = Object.keys(urls)
 /** Whether an edition draws its block source: always from c. 1200, and for c. 700 and c. 840, whose source holds
  * the conjectural houses, unless the reader has switched them off.
  * @param {string} eraId @param {string} [settlement] */

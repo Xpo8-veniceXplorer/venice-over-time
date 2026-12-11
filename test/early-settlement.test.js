@@ -81,7 +81,7 @@ test('the checked-in conjectural houses are exactly what the generator writes, r
   }
 })
 
-test('no conjectural house stands in water or marsh at the working water, and high water hides those on marsh then', () => {
+test('no conjectural house stands in water or marsh at the working water, and high water hides those on natural marsh then', () => {
   for (const edition of editions) {
     const working = cellsOf(edition, 1)
     const high = cellsOf(edition, 2)
@@ -89,8 +89,10 @@ test('no conjectural house stands in water or marsh at the working water, and hi
       const points = samples(feature)
       const wet = points.filter(point => classAt(working, point)?.cls !== 'land')
       assert.deepEqual(wet, [], `${edition} ${feature.properties.id}`)
-      // The corners themselves too: marsh may clip a corner by a few centimetres, inside the sampled grid's edge.
-      const marsh = [...points, ...feature.geometry.coordinates[0].slice(0, 4).map(toLocal)].some(point => classAt(high, point)?.cls !== 'land')
+      // The corners themselves too: marsh may clip a corner by a few centimetres, inside the sampled grid's edge. Made
+      // ground, raised and kept by its builders, keeps its houses at high water, as the built ground of c. 1200 does.
+      const marsh = [...points, ...feature.geometry.coordinates[0].slice(0, 4).map(toLocal)]
+        .some(point => classAt(high, point)?.cls !== 'land' && classAt(working, point)?.zone !== 'rivoalto-made-ground')
       assert.equal(Boolean(feature.properties.marsh_at_high), marsh, `${edition} ${feature.properties.id} at high water`)
     }
     // A landing reaches out from the bank, off the firm ground.
