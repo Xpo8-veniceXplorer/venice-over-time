@@ -87,3 +87,16 @@ test('boats under way keep off the banks, and the placement repeats exactly', ()
   for (const boat of underWay) assert.ok(boat.x - 200 >= 15 - boat.beam, boat.id + ' hugs the bank')
   assert.deepEqual(placeBoats(record, context).boats.map(({ id, x, y }) => [id, x, y]), first.boats.map(({ id, x, y }) => [id, x, y]))
 })
+
+test('a keeled vessel under way keeps to deep water, while small boats cross the flats', () => {
+  // The basin's southern half is a mudflat: water, but too shallow for a galley.
+  const flats = { ...context, deep: (x, y) => context.water(x, y) && !(x > 200 && y < 0) }
+  const galleys = { ...record, berths: [], moored: undefined,
+    underWay: { open: { count: [10, 20, 30], mix: { galley: 0.5, gondola: 0.5 } }, ...grade } }
+  const { boats } = placeBoats(galleys, flats)
+  const underWay = boats.filter(boat => boat.rule === 'under-way')
+  assert.ok(underWay.some(boat => boat.type === 'gondola' && boat.y < 0), 'small boats cross the flats')
+  for (const boat of underWay.filter(({ type }) => type === 'galley')) {
+    for (const [x, y] of footprint([boat.x, boat.y], boat.bearing, boat.length, boat.beam)) assert.ok(flats.deep(x, y), boat.id + ' runs aground')
+  }
+})

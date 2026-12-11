@@ -1,6 +1,14 @@
 {
   "edition": "c1200",
   "sources": {
+    "medas-lezziero-2009": {
+      "title": {
+        "en": "Stefano Medas and Alessandra Lezziero, ‘Relitto altomedievale di barca a fondo piatto rinvenuto nel canale Passaora, Isola di Sant’Erasmo’ (2009)",
+        "it": "Stefano Medas e Alessandra Lezziero, «Relitto altomedievale di barca a fondo piatto rinvenuto nel canale Passaora, Isola di Sant’Erasmo» (2009)"
+      },
+      "url": "https://hdl.handle.net/11585/846843",
+      "date": "2009"
+    },
     "dorigo-edifici": {
       "title": {
         "en": "Wladimiro Dorigo, ‘Le espressioni d’arte: gli edifici’, Storia di Venezia (Treccani, 1995)",
@@ -35,8 +43,8 @@
     },
     "jal-1841": {
       "title": {
-        "en": "Auguste Jal (ed.), ‘Pacta naulorum’: the Venetian ship contract of 1268, in Documents historiques inédits I (1841), pp. 519–521",
-        "it": "Auguste Jal (a cura di), «Pacta naulorum»: il contratto per le navi veneziane del 1268, in Documents historiques inédits I (1841), pp. 519–521"
+        "en": "Auguste Jal (ed.), ‘Pacta naulorum’: the Genoese contract of 1268 for the ships of Louis IX, in Documents historiques inédits I (1841), pp. 519–521",
+        "it": "Auguste Jal (a cura di), «Pacta naulorum»: il contratto genovese del 1268 per le navi di Luigi IX, in Documents historiques inédits I (1841), pp. 519–521"
       },
       "url": "https://archive.org/details/bub_gb_DLQKAQAAIAAJ",
       "date": "1268; edition 1841"
@@ -116,10 +124,10 @@
         "date": {
           "grade": "C",
           "reason": {
-            "en": "Flat-bottomed boats of planks are found in the lagoon from the 6th–7th century, and timbers of a flat-bottomed boat were reused at San Marco in Boccalama in the early 14th century.",
-            "it": "Barche a fondo piatto in tavole si trovano in laguna dal VI–VII secolo, e a San Marco in Boccalama furono riutilizzati, all’inizio del Trecento, legni di una barca a fondo piatto."
+            "en": "A flat-bottomed plank boat of the 6th–7th century was found in the canale Passaora at Sant’Erasmo, and timbers of a flat-bottomed boat were reused at San Marco in Boccalama in the early 14th century.",
+            "it": "Una barca in tavole a fondo piatto del VI–VII secolo è stata trovata nel canale Passaora a Sant’Erasmo, e a San Marco in Boccalama furono riutilizzati, all’inizio del Trecento, legni di una barca a fondo piatto."
           },
-          "sourceIds": ["medas-2017", "boccalama-inaq-2003"]
+          "sourceIds": ["medas-lezziero-2009", "boccalama-inaq-2003"]
         }
       }
     },
@@ -274,8 +282,8 @@
         "footprint": {
           "grade": "C",
           "reason": {
-            "en": "The Venetian ships offered to Louis IX in 1268 were 31 cubits on the keel, 50 cubits from stem to stern and 40½ palms in beam, which Jal converts to 15.1, 24.4 and 9.85 m. The contract is carried back to c. 1200.",
-            "it": "Le navi veneziane offerte a Luigi IX nel 1268 misuravano 31 cubiti in chiglia, 50 cubiti da ruota a ruota e 40 palmi e mezzo di larghezza, che Jal converte in 15,1, 24,4 e 9,85 m. Il contratto è riportato al 1200 circa."
+            "en": "The two ships the commune of Genoa contracted to build for Louis IX in 1268 were 31 cubits on the keel, 50 cubits from stem to stern and 40½ palms in beam, which Jal converts to 15.1, 24.4 and 9.85 m; with no Venetian contract of the time in print, they stand in for the Venetian round ship. The contract is carried back to c. 1200.",
+            "it": "Le due navi che il comune di Genova si impegnò a costruire per Luigi IX nel 1268 misuravano 31 cubiti in chiglia, 50 cubiti da ruota a ruota e 40 palmi e mezzo di larghezza, che Jal converte in 15,1, 24,4 e 9,85 m; poiché nessun contratto veneziano dell’epoca è pubblicato, valgono come termine di confronto per la nave tonda veneziana. Il contratto è riportato al 1200 circa."
           },
           "sourceIds": ["jal-1841"]
         },
@@ -290,8 +298,8 @@
         "appearance": {
           "grade": "D",
           "reason": {
-            "en": "Villehardouin describes the castles of the ships in 1202 and the 1268 contract gives two side rudders and sails of 66 and 58 cubits, drawn as the yards’ length. The colour has no dated source.",
-            "it": "Villehardouin descrive i castelli delle navi nel 1202 e il contratto del 1268 indica due timoni laterali e vele di 66 e 58 cubiti, disegnate come lunghezza delle antenne. Il colore non ha fonti datate."
+            "en": "Villehardouin describes the castles of the ships in 1202 and the Genoese contract of 1268 gives two side rudders and sails of 66 and 58 cubits, drawn as the yards’ length. The colour has no dated source.",
+            "it": "Villehardouin descrive i castelli delle navi nel 1202 e il contratto genovese del 1268 indica due timoni laterali e vele di 66 e 58 cubiti, disegnate come lunghezza delle antenne. Il colore non ha fonti datate."
           },
           "sourceIds": ["villehardouin", "jal-1841"]
         },
@@ -337,12 +345,12 @@
     },
     "open": {
       "count": [6, 15, 25],
-      "mix": { "barca": 0.7, "cargo-boat": 0.2, "galley": 0.1 }
+      "mix": { "barca": 0.78, "cargo-boat": 0.22 }
     },
     "grade": "D",
     "reason": {
-      "en": "No count survives. About 55 boats, under 3% of the 2,000 or so drawn at their moorings, are drawn under way, most in the rii; one or two galleys row in open water from the Arsenale’s water gate.",
-      "it": "Non si conserva alcun conteggio. Circa 55 barche, meno del 3% delle circa 2.000 disegnate all’ormeggio, sono disegnate in navigazione, per lo più nei rii; una o due galee vogano in acque aperte dalla porta d’acqua dell’Arsenale."
+      "en": "No count survives. About 55 boats, under 3% of the 2,000 or so drawn at their moorings, are drawn under way, most in the rii; small boats and barges cross the open water and the flats. Galleys are drawn only at their berths: one under way would keep to the deep channels, and no source says where one rowed.",
+      "it": "Non si conserva alcun conteggio. Circa 55 barche, meno del 3% delle circa 2.000 disegnate all’ormeggio, sono disegnate in navigazione, per lo più nei rii; barche e burchi attraversano le acque aperte e le velme. Le galee sono disegnate solo agli ormeggi: in navigazione resterebbero nei canali profondi, e nessuna fonte dice dove vogassero."
     },
     "sourceIds": ["dorigo-edifici"]
   },
@@ -397,8 +405,8 @@
       "position": {
         "grade": "D",
         "reason": {
-          "en": "At anchor in the basin of San Marco off the bank of San Zaccaria. A ship nearly 10 m in beam keeps to deep water, and no source of c. 1200 says where ships lay.",
-          "it": "All’ancora nel bacino di San Marco davanti alla riva di San Zaccaria. Una nave larga quasi 10 m resta in acque profonde, e nessuna fonte del 1200 circa dice dove stavano le navi."
+          "en": "At anchor in the middle of the basin of San Marco. A ship nearly 10 m in beam keeps to deep water, and no source of c. 1200 says where ships lay.",
+          "it": "All’ancora in mezzo al bacino di San Marco. Una nave larga quasi 10 m resta in acque profonde, e nessuna fonte del 1200 circa dice dove stavano le navi."
         },
         "sourceIds": ["jal-1841"]
       }

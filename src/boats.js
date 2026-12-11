@@ -5,7 +5,7 @@ import maplibregl from 'maplibre-gl'
 import { Color, InstancedMesh, MathUtils, MeshStandardMaterial, Object3D } from 'three'
 import { boatGeometry } from './boat-forms.js'
 import { boatEvidence, boatGrade, boatPlacement } from './boat-evidence.js'
-import { boatRecords } from './boat-records.js'
+import { boatEditionIds, loadBoatRecord } from './boat-records.js'
 import { gradeColors } from './grade-colors.js'
 import { quayDepth } from './ground-relief.js'
 import { releasePath } from './release-path.js'
@@ -19,7 +19,7 @@ export const smallBoatsMinZoom = 15.5
 export const smallBoatsReach = 700
 
 /** Whether an edition has boats to draw. @param {string} eraId */
-export const hasBoats = eraId => Boolean(boatRecords[eraId])
+export const hasBoats = eraId => boatEditionIds.includes(eraId)
 
 /**
  * Float the edition's boats at the water's level, below the quays.
@@ -28,32 +28,26 @@ export const hasBoats = eraId => Boolean(boatRecords[eraId])
  * @param {string} eraId
  * @param {import('maplibre-gl').MercatorCoordinate} origin
  * @param {number} scale
- * @param {{grade?: string, rows?: any[][], waterZ?: number}} [options] The inspected attribute, which colours each boat
- *   by its grade; the placements when they are already loaded; and the water's height in the scene, by default the
- *   foot of the city's quay walls.
+ * @param {{grade?: string, waterZ?: number}} [options] The inspected attribute, which colours each boat by its grade,
+ *   and the water's height in the scene, by default the foot of the city's quay walls.
  * @returns {() => void}
  */
-export function attachBoats(map, scene, eraId, origin, scale, { grade, rows, waterZ = -quayDepth } = {}) {
-  const record = boatRecords[eraId]
-  if (!record) return () => {}
+export function attachBoats(map, scene, eraId, origin, scale, { grade, waterZ = -quayDepth } = {}) {
+  if (!hasBoats(eraId)) return () => {}
   let detached = false
   let remove = () => {}
-  const mount = (/** @type {any[][]} */ placements) => {
-    if (!detached) remove = mountBoats(map, scene, eraId, origin, scale, placements, grade, waterZ)
-  }
-  if (rows) mount(rows)
-  else {
-    fetch(releasePath(`/city/boats/${eraId}.json`)).then(response => response.ok ? response.json() : Promise.reject(new Error(response.statusText)))
-      .then(({ boats }) => mount(boats)).catch(error => console.error('Boats for ' + eraId + ' did not load', error))
-  }
+  const placements = fetch(releasePath(`/city/boats/${eraId}.json`))
+    .then(response => response.ok ? response.json() : Promise.reject(new Error(response.statusText)))
+  Promise.all([loadBoatRecord(eraId), placements]).then(([record, { boats }]) => {
+    if (!detached) remove = mountBoats(map, scene, record, origin, scale, boats, grade, waterZ)
+  }).catch(error => console.error('Boats for ' + eraId + ' did not load', error))
   return () => {
     detached = true
     remove()
   }
 }
 
-function mountBoats(map, scene, eraId, origin, scale, rows, grade, waterZ) {
-  const record = boatRecords[eraId]
+function mountBoats(map, scene, record, origin, scale, rows, grade, waterZ) {
   const transform = new Object3D()
   const batches = []
   const byType = new Map()
@@ -70,7 +64,7 @@ function mountBoats(map, scene, eraId, origin, scale, rows, grade, waterZ) {
       transform.rotation.z = MathUtils.degToRad(90 - placement.bearing)
       transform.scale.setScalar(ratio)
       transform.updateMatrix()
-      const evidence = boatEvidence(eraId, placement)
+      const evidence = boatEvidence(record, placement)
       return { x: anchor.x, y: anchor.y, matrix: transform.matrix.clone(), evidence,
         colour: grade ? new Color(gradeColors[boatGrade(evidence, grade)] ?? '#8a8a8a') : undefined }
     })

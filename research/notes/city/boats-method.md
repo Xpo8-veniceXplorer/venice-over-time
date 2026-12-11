@@ -33,7 +33,7 @@ Every bank of the seven city areas, including San Giorgio and Sacca Fisola, is c
 
 1. **Berths.** Each vessel goes at its recorded place. A vessel recorded partly on land moves to the nearest place within 80 m where it lies wholly on water, and the reader states the move.
 2. **Moored boats.** For each class, the script fills the slots in a fixed pseudo-random order until it reaches the working density. Each boat lies 0.8 m off its bank, along it, with its bow either way. A boat is placed only where the bank runs straight along its length.
-3. **Boats under way.** These follow the same order. A boat under way keeps to the middle of a rio or canal, or lies 15–135 m out on open water, heading along the bank.
+3. **Boats under way.** These follow the same order. A boat under way keeps to the middle of a rio or canal, or lies 15–135 m out on open water, heading along the bank. In c. 1200 and c. 1346 a keeled vessel under way (a galley, round ship or ship) keeps to the deep channels, and only flat-bottomed boats cross the mudflats.
 
 Every boat lies wholly on the edition's water. It keeps 4 m from a bridge or pier of the pinned map and 0.4 m from every other boat. Before 1500 it also keeps clear of the edition's dated buildings, such as the crossing on boats at Rialto in c. 1200. The script checks each boat against the water polygons themselves, not only against its 1 m raster. Its output, `public/city/boats/<edition>.json`, lists each boat's id, type, position, heading, rule, class of water, area and any move. [`test/boats.test.js`](../../../test/boats.test.js) checks every shipped boat against the edition's water and the record's ranges. Re-run the script whenever an edition's water changes.
 

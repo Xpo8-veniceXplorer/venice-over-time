@@ -1,6 +1,5 @@
 // What the reader says about one boat: its type, why it lies where it does, its size, a grade for each attribute
 // with the reason, and the sources, all from the edition's boat record (research/data/boats/<edition>.json).
-import { boatRecords } from './boat-records.js'
 import { escape as h } from './template.js'
 
 const bi = (en, it) => ({ en, it })
@@ -30,19 +29,22 @@ export function boatPlacement([id, type, lng, lat, bearing, rule, water, area, n
 }
 
 /**
- * The graded record of one placed boat.
- * @param {string} eraId @param {BoatPlacement} placement
+ * The graded record of one placed boat, with the sources its grades cite.
+ * @param {any} record The edition's boat record. @param {BoatPlacement} placement
  */
-export function boatEvidence(eraId, placement) {
-  const record = boatRecords[eraId]
+export function boatEvidence(record, placement) {
   const type = record.types[placement.type]
   const rule = placement.rule === 'berth' ? record.berths.find(({ id }) => id === placement.id).position
     : record[placement.rule === 'moored' ? 'moored' : 'underWay']
+  /** @type {Record<string, {grade: string, reason: {en: string, it: string}, sourceIds: string[]}>} */
   const attributes = {
     position: { grade: rule.grade, reason: rule.reason, sourceIds: rule.sourceIds },
     ...Object.fromEntries(['footprint', 'height', 'appearance', 'date'].map(key => [key, type.grades[key]])),
   }
-  return { ...placement, name: type.name, description: type.description, form: type.form, attributes }
+  const sourceIds = [...new Set(Object.values(attributes).flatMap(({ sourceIds }) => sourceIds))]
+  /** @type {{title: {en: string, it: string}, url: string}[]} */
+  const sources = sourceIds.map(id => record.sources[id])
+  return { ...placement, name: type.name, description: type.description, form: type.form, attributes, sources }
 }
 
 /** The boat's grade for an inspection attribute: its weakest graded attribute when none is named. */
@@ -57,7 +59,6 @@ export function boatGrade(evidence, attribute) {
 export function boatCard(eraId, properties, locale) {
   const boat = properties.boat
   if (!boat) return ''
-  const record = boatRecords[eraId]
   const { lengthM, beamM } = boat.form
   const size = locale === 'it'
     ? `Lunga circa ${lengthM.toLocaleString('it')} m e larga ${beamM.toLocaleString('it')} m.`
@@ -72,11 +73,8 @@ export function boatCard(eraId, properties, locale) {
   /** @type {[string, {grade: string, reason: {en: string, it: string}}][]} */
   const rows = [...Object.entries(boat.attributes).slice(0, 3), ['roof', { grade: 'N', reason: noRoof }],
     ...Object.entries(boat.attributes).slice(3)]
-  const sourceIds = [...new Set(Object.values(boat.attributes).flatMap(({ sourceIds }) => sourceIds))]
-  const links = sourceIds.map(id => {
-    const { title, url } = record.sources[id]
-    return `<li><a href="${h(url)}" target="_blank" rel="noopener">${h(title[locale])}</a></li>`
-  }).join('')
+  const links = boat.sources.map(({ title, url }) =>
+    `<li><a href="${h(url)}" target="_blank" rel="noopener">${h(title[locale])}</a></li>`).join('')
   return `<section data-boat-record>
     <h3>${h(boat.name[locale].charAt(0).toLocaleUpperCase(locale) + boat.name[locale].slice(1))}</h3>
     <p class="record-id">${h([eraId, boat.id].join(' / '))}</p>

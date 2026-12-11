@@ -11,6 +11,7 @@ import { fileURLToPath, pathToFileURL, URL } from 'node:url'
 import { join } from 'node:path'
 import { VectorTile } from '@mapbox/vector-tile'
 import Pbf from 'pbf'
+import { createHash } from 'node:crypto'
 import { gunzipSync } from 'node:zlib'
 import { datedGround } from './shore-tiles.mjs'
 import { earlyLandscape } from '../src/early-landscape.js'
@@ -42,6 +43,7 @@ export const classWidths = { rio: 25, canal: 90 }
 export const waterClass = width => width < classWidths.rio ? 'rio' : width < classWidths.canal ? 'canal' : 'open'
 // A moored boat lies this far off its bank, and every boat keeps this far from the next.
 const offBank = 0.8
+const keeled = ['galley', 'round', 'ship']
 const clearance = 0.4
 const pitch = 4
 
@@ -136,11 +138,12 @@ function pick(mix, unit) {
  * @param {any} record The edition's boat record.
  * @param {{water: (x: number, y: number) => boolean, blocked: (x: number, y: number) => boolean,
  *   areaAt: (x: number, y: number) => string | undefined, nearestArea: (x: number, y: number) => string | undefined,
- *   shores: number[][][], exact?: (x: number, y: number) => boolean}} context Local metres throughout.
+ *   shores: number[][][], exact?: (x: number, y: number) => boolean, deep?: (x: number, y: number) => boolean}} context
+ *   Local metres throughout. `deep` is the water a keeled vessel under way can cross, by default all of it.
  * @returns {{boats: {id: string, type: string, x: number, y: number, bearing: number, rule: string, water: string,
  *   area: string, nudgedM: number, length: number, beam: number}[], stats: Record<string, Record<string, number>>}}
  */
-export function placeBoats(record, { water, blocked, areaAt, nearestArea, shores, exact = () => true }) {
+export function placeBoats(record, { water, blocked, areaAt, nearestArea, shores, exact = () => true, deep = water }) {
   const fleet = new Fleet()
   const size = type => record.types[type].form
   const fits = boat => footprint([boat.x, boat.y], boat.bearing, boat.length, boat.beam)
@@ -229,6 +232,9 @@ export function placeBoats(record, { water, blocked, areaAt, nearestArea, shores
         while (ids.has(id)) id += 'x'
         const boat = make(id, type, x, y, bearing, rule === 'moored' ? 'moored' : 'under-way', slot.area, 0, kind)
         if (rule === 'moored' && !straightBank(slot, lengthM, water)) continue
+        // Ships keep to the deep channels; only small boats cross the flats.
+        if (rule === 'underWay' && keeled.includes(size(type).hull) &&
+          !footprint([boat.x, boat.y], boat.bearing, boat.length, boat.beam).every(([px, py]) => deep(px, py))) continue
         if (!fits(boat)) continue
         fleet.add(boat)
         ids.add(id)
@@ -392,14 +398,15 @@ function cityFrame() {
 
 const polygonsOf = geometry => geometry.type === 'Polygon' ? [geometry.coordinates] : geometry.type === 'MultiPolygon' ? geometry.coordinates : []
 
-/** The surfaces of a block-group edition in paint order, each water or not: the lagoon at its working level, the
- * canals of the city, then the ground and water of its dated sites. @param {string} id */
+/** The surfaces of a block-group edition in paint order, each water or not, and shallow where it is mudflat: the lagoon
+ * at its working level, the canals of the city, then the ground and water of its dated sites. @param {string} id */
 function earlySurfaces(id) {
   const canals = JSON.parse(gunzipSync(readFileSync(join(root, `research/data/period-city/canals-${id}.geojson.gz`))).toString('utf8'))
-  const surface = (geometry, water) => polygonsOf(geometry).map(polygon => ({ rings: polygon.map(ring => ring.map(toLocal)), water }))
+  const surface = (geometry, water, shallow = false) =>
+    polygonsOf(geometry).map(polygon => ({ rings: polygon.map(ring => ring.map(toLocal)), water, shallow }))
   return [
     ...earlyLandscape(id, 'working').features.flatMap(({ properties, geometry }) =>
-      surface(geometry, ['channel', 'mudflat'].includes(properties.classification))),
+      surface(geometry, ['channel', 'mudflat'].includes(properties.classification), properties.classification === 'mudflat')),
     ...canals.features.flatMap(({ geometry }) => surface(geometry, true)),
     ...earlySiteFeatures(id).features.filter(({ properties }) => ['water', 'land', 'marsh', 'block'].includes(properties.kind))
       .flatMap(({ properties, geometry }) => surface(geometry, properties.kind === 'water')),
@@ -428,13 +435,14 @@ export function waterTest(id) {
 export function earlyEditionContext(id) {
   const { water, blocked, areaAt, nearestArea } = cityFrame()
   const surfaces = earlySurfaces(id)
-  for (const { rings, water: wet } of surfaces) water.fill(rings, wet ? 1 : 0)
+  for (const { rings, water: wet, shallow } of surfaces) water.fill(rings, wet ? shallow ? 2 : 1 : 0)
   for (const { properties, geometry } of earlySiteFeatures(id).features) {
     if (properties.kind !== 'building') continue
     for (const polygon of polygonsOf(geometry)) blocked.fill(polygon.map(ring => ring.map(toLocal)), 1)
   }
   return {
-    water: (x, y) => water.at(x, y) === 1,
+    water: (x, y) => water.at(x, y) > 0,
+    deep: (x, y) => water.at(x, y) === 1,
     blocked: (x, y) => blocked.at(x, y) === 1,
     areaAt, nearestArea,
     shores: surfaces.flatMap(({ rings }) => rings),
@@ -526,10 +534,25 @@ export function shippedBoats(boats) {
   })
 }
 
+/**
+ * The moored boats and boats under way a review samples: the first `count` in the SHA-256 order of the edition, the
+ * review's run and each id, as the area–edition audits draw theirs (scripts/evidence-audit.mjs).
+ * @param {string} edition @param {string} run @param {string[]} ids @param {number} [count]
+ */
+export function reviewSample(edition, run, ids, count = 12) {
+  return ids.map(id => ({ id, hash: createHash('sha256').update(JSON.stringify(['boats', edition, run, id])).digest('hex') }))
+    .sort((a, b) => a.hash.localeCompare(b.hash, 'en') || a.id.localeCompare(b.id, 'en')).slice(0, count).map(({ id }) => id)
+}
+
 export const boatRecordPath = id => join(root, 'research/data/boats', id + '.json')
 export const boatOutputPath = id => join(root, 'public/city/boats', id + '.json')
 
-if (argv[1] && import.meta.url === pathToFileURL(argv[1]).href) {
+if (argv[1] && import.meta.url === pathToFileURL(argv[1]).href && argv[2] === '--sample') {
+  // node scripts/boats.mjs --sample <edition> <run>: the boats a review of the edition samples.
+  const [edition, run] = argv.slice(3)
+  const { boats } = JSON.parse(readFileSync(boatOutputPath(edition), 'utf8'))
+  log(reviewSample(edition, run, boats.filter(row => row[5] !== 'berth').map(([id]) => id)).join('\n'))
+} else if (argv[1] && import.meta.url === pathToFileURL(argv[1]).href) {
   const available = readdirSync(join(root, 'research/data/boats')).map(name => name.replace(/\.json$/, ''))
   const ids = argv.length > 2 ? argv.slice(2) : boatEditions.filter(id => available.includes(id))
   mkdirSync(join(root, 'public/city/boats'), { recursive: true })
