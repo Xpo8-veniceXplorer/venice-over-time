@@ -75,106 +75,91 @@
     "notes": ["research/notes/districts/giudecca.md", "research/notes/city/city-sources.md", "research/notes/city/event-sources-audit.md"]
   },
   {
-    "id": "city-west-giudecca-ex-fregnan-second-lot",
-    "areaEditions": ["giudecca/1997"],
-    "places": ["sacca-fisola"],
-    "status": "source",
-    "text": {
-      "en": "Insula’s works sheet dates the second ex-Fregnan lot from November 1995 to January 1998, so 17 September 1997 falls inside the works, and how far the building had risen then is unknown. Conoscere Venezia cites the same sheet, so the date has one source.",
-      "it": "La scheda dei lavori di Insula data il secondo lotto ex Fregnan dal novembre 1995 al gennaio 1998: il 17 settembre 1997 cade durante il cantiere, e non si sa a che punto fosse la costruzione. Conoscere Venezia cita la stessa scheda, per cui la data ha una sola fonte."
-    },
-    "settle": {
-      "en": "The August 1996 and 9 July 1998 aerial frames, read for the second lot.",
-      "it": "I fotogrammi aerei dell’agosto 1996 e del 9 luglio 1998, letti per il secondo lotto."
-    },
-    "notes": ["research/notes/districts/giudecca.md", "research/notes/districts/ordinary-audit-findings.md", "research/notes/city/event-sources-audit.md", "research/notes/city/period-city-events.md"]
-  },
-  {
     "id": "city-west-giudecca-ex-fregnan-first-lot-archive",
     "areaEditions": ["giudecca/1997"],
     "places": ["sacca-fisola"],
     "status": "archive",
     "text": {
-      "en": "Maranelli identifies the definitive façade drawing and two construction photographs of the first ex-Fregnan lot in the IUAV Cappai–Mainardis collection. They have not yet been consulted for a building-scale check of the lot.",
-      "it": "Maranelli individua nel fondo Cappai–Mainardis dello IUAV il disegno definitivo della facciata e due fotografie di cantiere del primo lotto ex Fregnan. Non sono ancora stati consultati per una verifica del lotto alla scala dell’edificio."
+      "en": "The published first-lot façade drawing and two construction photographs establish the panel system. Their original labels and capture dates still need checking before assigning the views to particular walls.",
+      "it": "Il disegno del prospetto e due fotografie di cantiere pubblicati per il primo lotto documentano il sistema a pannelli. Restano da verificare le indicazioni originali e le date di scatto prima di assegnare le viste ai singoli muri."
     },
     "settle": {
-      "en": "Consultation of Attività professionale/1/095 and Fotografie/39 in the Cappai–Mainardis collection.",
-      "it": "La consultazione di Attività professionale/1/095 e Fotografie/39 nel fondo Cappai–Mainardis."
+      "en": "Consult Scatola 64 (NP069743) and Scatola 283 (NP071805) in the Iuav Cappai–Mainardis fonds.",
+      "it": "Consultare la scatola 64 (NP069743) e la scatola 283 (NP071805) nel fondo Iuav Cappai–Mainardis."
     },
     "holder": "IUAV, Cappai–Mainardis collection",
-    "notes": ["research/notes/districts/giudecca.md", "research/notes/city/period-city-events.md"]
+    "notes": ["research/notes/districts/giudecca.md", "research/notes/city/period-city-events.md", "research/notes/registers/gaps-west-giudecca-industry-housing.md"]
   },
   {
     "id": "city-west-giudecca-molino-stucky-first-phase",
     "areaEditions": ["giudecca/c1886"],
     "status": "archive",
     "text": {
-      "en": "Two plates locate the first Stucky mill as a canal-side group, but its 1883 perimeter, building divisions, inherited fabric, elevations and roof are unresolved. A dated plan, elevation, section or photograph of 1883–89, records of 1890–94, or the existing-state plan in the 1895 application could fix them.",
-      "it": "Due tavole collocano il primo mulino Stucky come un gruppo sul canale, ma il perimetro del 1883, le divisioni interne, le preesistenze, i prospetti e la copertura restano incerti. Potrebbero chiarirli una pianta, un prospetto, una sezione o una fotografia datati 1883–89, documenti del 1890–94 o la pianta dello stato di fatto allegata alla domanda del 1895."
+      "en": "The press dates the 1883 work and the guidebook plates place the mill group. The guides disagree on the length of the return and cannot isolate the original range or its elevation.",
+      "it": "La stampa data i lavori del 1883 e le piante delle guide localizzano il complesso. Le guide divergono sulla lunghezza del risvolto e non permettono di isolare il primo corpo o il suo prospetto."
     },
     "settle": {
-      "en": "A dated drawing or photograph of the first mill tied to the canal frontage.",
-      "it": "Un disegno o una fotografia datati del primo mulino, riferiti al fronte sul canale."
+      "en": "A canal-identified first-mill drawing or photograph of 1883–89, or a dated existing-state plan from the later expansion.",
+      "it": "Un disegno o una foto del primo mulino del 1883–89 riconoscibile sul rio, o una pianta datata dello stato di fatto prima dell’ampliamento."
     },
     "holder": "Archivio storico del Comune di Venezia",
-    "notes": ["research/notes/districts/giudecca.md", "research/notes/city/period-city-events.md"]
+    "notes": ["research/notes/districts/giudecca.md", "research/notes/city/period-city-events.md", "research/notes/registers/gaps-west-giudecca-industry-housing.md"]
   },
   {
     "id": "city-west-giudecca-molino-stucky-later-phases",
     "areaEditions": ["giudecca/1913", "giudecca/1997"],
     "status": "source",
     "text": {
-      "en": "The later phases of the Molino Stucky, of 1890–96, 1907 and 1920–25, each rest on one secondary history. The Gazzetta di Venezia mentions a fire at the works in October 1896, but its OCR text is too poor to date the fire.",
-      "it": "Le fasi successive del Molino Stucky, del 1890–96, del 1907 e del 1920–25, poggiano ciascuna su una sola storia secondaria. La Gazzetta di Venezia ricorda un incendio nello stabilimento nell’ottobre 1896, ma il testo OCR è troppo scadente per datarlo."
+      "en": "The October 1896 Gazzetta names a Stucky fire in a notice followed by a correction. The 1905 silo drawing records a proposal. Construction dates and limits for the 1890–96, 1907 and 1920–25 phases remain open.",
+      "it": "La Gazzetta dell’ottobre 1896 nomina un incendio Stucky in una notizia seguita da rettifica. Il disegno del silo del 1905 è un progetto. Restano aperti tempi e limiti delle fasi del 1890–96, 1907 e 1920–25."
     },
     "settle": {
-      "en": "Building records for each phase, or a second independent account.",
-      "it": "I documenti edilizi di ciascuna fase, oppure una seconda testimonianza indipendente."
+      "en": "Dated building or acceptance records for the three phases, or independent accounts that distinguish the actual works from proposals.",
+      "it": "Atti di cantiere o di collaudo datati per le tre fasi, o resoconti indipendenti che distinguano opere eseguite e progetti."
     },
-    "notes": ["research/notes/city/event-sources-audit.md", "research/notes/city/period-city-events.md"]
+    "notes": ["research/notes/city/event-sources-audit.md", "research/notes/city/period-city-events.md", "research/notes/registers/gaps-west-giudecca-industry-housing.md"]
   },
   {
     "id": "city-west-giudecca-junghans-first-plant",
     "areaEditions": ["giudecca/c1886", "giudecca/1913"],
     "status": "source",
     "text": {
-      "en": "When the first Junghans plant on the Giudecca was built is not known, and its two sources, Wikipedia without references and Venipedia, are not shown to be independent. c. 1886 and 1913 keep the earlier state by default.",
-      "it": "Non si sa quando sia stato costruito il primo stabilimento Junghans alla Giudecca, e l’indipendenza delle due fonti, Wikipedia senza note e Venipedia, non è dimostrata. Le edizioni del 1886 circa e del 1913 mantengono per impostazione lo stato precedente."
+      "en": "The ministry identifies the former factory’s use and CZA draws its later industrial plan. Neither identifies the first built range or dates it for c. 1886 or 1913.",
+      "it": "Il ministero identifica l’uso dell’ex fabbrica e CZA rileva la pianta industriale più tarda. Nessuna fonte individua il primo corpo o lo data per il 1886 circa o il 1913."
     },
     "settle": {
-      "en": "A dated plan of the Giudecca works.",
-      "it": "Una pianta datata dello stabilimento alla Giudecca."
+      "en": "A dated factory plan tied to the first construction on the Giudecca.",
+      "it": "Una pianta di fabbrica datata e riferibile al primo cantiere alla Giudecca."
     },
-    "notes": ["research/notes/city/period-city-events.md", "research/notes/city/event-sources-audit.md"]
+    "notes": ["research/notes/city/period-city-events.md", "research/notes/city/event-sources-audit.md", "research/notes/registers/gaps-west-giudecca-industry-housing.md"]
   },
   {
     "id": "city-west-giudecca-junghans-1997-range",
     "areaEditions": ["giudecca/1997"],
     "status": "source",
     "text": {
-      "en": "Before a 1997 footprint of the former Junghans range at blocks A2–A3 can be published, its south wall and its junction with the adjoining building need a dated, dimensioned plan from before the conversion, with survey control and reuse terms.",
-      "it": "Prima di pubblicare l’impronta del 1997 del corpo dell’ex Junghans negli isolati A2–A3, il muro sud e il raccordo con l’edificio contiguo richiedono una pianta anteriore alla riconversione, datata e quotata, con punti di rilievo e condizioni di riuso."
+      "en": "The PU-002 existing-state image confirms continuity at A2–A3. Its date, south-wall dimensions and the exact junction with the adjoining range still lack survey control and reuse terms.",
+      "it": "La pianta dello stato di fatto PU-002 conferma la continuità ad A2–A3. Data, quote del muro sud e raccordo esatto al corpo vicino restano privi di controllo di rilievo e condizioni di riuso."
     },
     "settle": {
-      "en": "A dated, dimensioned plan of the factory before the 1998–2002 conversion.",
-      "it": "Una pianta datata e quotata dello stabilimento prima della riconversione del 1998–2002."
+      "en": "A dated, dimensioned, survey-controlled plan of A2–A3 before conversion, with written reuse terms.",
+      "it": "Una pianta datata, quotata e con controllo di rilievo di A2–A3 prima del recupero, con condizioni di riuso scritte."
     },
-    "notes": ["research/notes/districts/giudecca.md"]
+    "notes": ["research/notes/districts/giudecca.md", "research/notes/registers/gaps-west-giudecca-industry-housing.md"]
   },
   {
     "id": "city-west-giudecca-junghans-conversion-start",
     "areaEditions": ["giudecca/1997"],
     "status": "source",
     "text": {
-      "en": "Cino Zucchi Architetti and the ministry’s architecture atlas both end the Junghans conversion in 2003, but neither dates the start of works; the atlas gives 1995–2003 for the whole project.",
-      "it": "Cino Zucchi Architetti e l’atlante dell’architettura del ministero chiudono entrambi la riconversione della Junghans nel 2003, ma nessuno dei due data l’avvio dei lavori; l’atlante indica 1995–2003 per l’intero progetto."
+      "en": "The ministry dates the competition to 1995, while CZA dates the masterplan 1996–97 and the A2–A3 package 1998–2002. The first physical works still lack a dated record.",
+      "it": "Il ministero data il concorso al 1995, e CZA data il piano al 1996–97 e l’intervento A2–A3 al 1998–2002. Resta da datare l’avvio materiale del primo cantiere."
     },
     "settle": {
-      "en": "A dated permit or works record for the start of the conversion.",
-      "it": "Un titolo edilizio o un documento dei lavori che dati l’avvio della riconversione."
+      "en": "A dated permit or site delivery record for the first physical works, identifying the relevant contract.",
+      "it": "Una concessione datata o un verbale di consegna del primo cantiere materiale, con l’identificazione del lotto."
     },
-    "notes": ["research/notes/city/event-sources-audit.md"]
+    "notes": ["research/notes/city/event-sources-audit.md", "research/notes/registers/gaps-west-giudecca-industry-housing.md"]
   },
   {
     "id": "city-west-giudecca-zitelle-start",
