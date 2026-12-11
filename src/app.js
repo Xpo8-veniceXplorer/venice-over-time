@@ -4,7 +4,7 @@ import { contact, suggestEditMail, suggestEditURL } from './contribute.js'
 import { copy } from './copy.js'
 import { allPlaces, editions, places, placeForEra, placesForEra, nearestObservation, normalized } from './catalog.js'
 import { escape as h, icon, illustration, placeIcon } from './markup.js'
-import { alternativeReading, churchReadings, defaultChurchReading, earlyBounds, editionView, inscriptionReading, lidoMainlandAreaEditions, lidoMainlandOverview, northernLagoonOverview, readState, stateURL, torcelloHouseReading, waterLevels } from './state.js'
+import { alternativeReading, churchReadings, defaultChurchReading, earlyBounds, editionView, hiddenSettlement, inscriptionReading, lidoMainlandAreaEditions, lidoMainlandOverview, northernLagoonOverview, readState, stateURL, torcelloHouseReading, waterLevels } from './state.js'
 import { reconstructionNotes } from './reconstruction-notes.js'
 import { roofTerraceNotes } from './roof-terrace-notes.js'
 import { attributeName, cadastreCredit, gradeLegend, reviewWords } from './review-common.js'
@@ -105,12 +105,12 @@ try {
 } catch {
   // Without storage the list starts folded.
 }
-// A link that sets a reading, sea level or terrain reference other than the default opens Evidence and readings,
+// A link that sets a reading, sea level, terrain reference or hidden conjectural houses other than the default opens Evidence and readings,
 // on load and on Back or Forward. Early links always carry the sea level and reading, so their presence alone does not.
 // Opening or closing it holds across editions.
-const setsReading = ({ water, reading, inscription, arcades, houses, terrainReference }) =>
+const setsReading = ({ water, reading, inscription, arcades, houses, settlement, terrainReference }) =>
   water !== 'working' || reading !== defaultChurchReading || inscription !== inscriptionReading('') ||
-  Boolean(arcades || houses || terrainReference)
+  Boolean(arcades || houses || settlement || terrainReference)
 let readingsOpen = setsReading(state)
 const heading = () => Math.round(((state.camera.bearing % 360) + 360) % 360)
 function cameraReadout() {
@@ -415,7 +415,7 @@ async function renderMap() {
       const early = era.mode === 'early' || state.terrainReference
       const legacyCity = city && !early
       const todaySplit = city && state.todaySplit && era.id !== 'today'
-      const earlyDetails = city && !state.terrainReference && ['c540', 'c840', 'c1200', 'c1346'].includes(era.id)
+      const earlyDetails = city && !state.terrainReference && ['c540', 'c700', 'c840', 'c1200', 'c1346'].includes(era.id)
       if (!geography || (early && !earlyRenderer) || ((legacyCity || todaySplit) && !reconstruction) ||
           (earlyDetails && !earlyReconstruction)) {
         if (map) map.waitForScene()
@@ -754,6 +754,7 @@ document.addEventListener('change', (event) => {
   if (field.matches('[data-early-water]')) state.water = waterLevels.find(level => level === field.value) ?? state.water
   else if (field.matches('[data-arcade-reading]')) state.arcades = field.value === arcadeReading ? arcadeReading : ''
   else if (field.matches('[data-torcello-houses]')) state.houses = field.value === torcelloHouseReading ? torcelloHouseReading : ''
+  else if (field.matches('[data-early-settlement]')) state.settlement = field.value === hiddenSettlement ? hiddenSettlement : ''
   else if (field.matches('[data-early-reading]')) state.reading = churchReadings.find(reading => reading === field.value) ?? state.reading
   else if (field.matches('[data-early-inscription]')) state.inscription = inscriptionReading(field.value)
   else return

@@ -183,12 +183,14 @@ test('all early editions load only landscape, dated sites and block groups in bo
     const scene = withTextures(() => earlyStyle(id))
     const flat = withTextures(() => earlyStyle(id, { flat: true }))
     const medieval = ['c1200', 'c1346'].includes(id)
+    // c. 700 and c. 840 load their conjectural houses into the block source.
+    const blocks = medieval || ['c700', 'c840'].includes(id)
     for (const style of [scene, flat]) {
       assert.deepEqual(validateStyleMin(style), [], id)
       assert.deepEqual(Object.keys(style.sources), ['early-landscape',
-        ...(medieval ? ['early-waterway-banks'] : []), 'early-sites', ...(medieval ? ['early-blocks'] : [])])
+        ...(medieval ? ['early-waterway-banks'] : []), 'early-sites', ...(blocks ? ['early-blocks'] : [])])
       // The block groups load after the style. See attachEarlyBlocks.
-      if (medieval) assert.deepEqual(style.sources['early-blocks'].data, { type: 'FeatureCollection', features: [] })
+      if (blocks) assert.deepEqual(style.sources['early-blocks'].data, { type: 'FeatureCollection', features: [] })
       assert.equal(style.layers[0].id, 'early-water')
       // Only the locally generated texture sprite; no basemap sprite or glyphs load.
       assert.deepEqual(style.sprite, earlyTextureSprite)
@@ -204,11 +206,12 @@ test('all early editions load only landscape, dated sites and block groups in bo
         }
       }
     }
-    // From above, the flat view draws each house as its roof covering.
+    // From above, the flat view draws each house as its roof covering, a conjectural one with a dashed edge.
     assert.deepEqual(scene.layers.filter(layer => layer.type !== 'fill-extrusion'),
-      flat.layers.filter(layer => layer.id !== 'early-block-footprint'))
-    assert.equal(flat.layers.some(layer => layer.id === 'early-block-footprint'), medieval)
-    assert.equal(scene.layers.some(layer => layer.id === 'early-block-volume'), medieval)
+      flat.layers.filter(layer => !['early-block-footprint', 'early-block-conjectural-edge'].includes(layer.id)))
+    assert.equal(flat.layers.some(layer => layer.id === 'early-block-footprint'), blocks)
+    assert.equal(flat.layers.some(layer => layer.id === 'early-block-conjectural-edge'), blocks && !medieval)
+    assert.equal(scene.layers.some(layer => layer.id === 'early-block-volume'), blocks)
     assert.ok(scene.layers.some(layer => layer.type === 'fill-extrusion'))
   }
 })
@@ -337,7 +340,7 @@ test('medieval canal mouths share the basin color and use separate bank lines', 
 })
 
 test('site volumes use the supplied top and base and can show an attribute grade', () => {
-  const volume = style => style.layers.find(layer => layer.type === 'fill-extrusion')
+  const volume = style => style.layers.find(layer => layer.id === 'early-site-volume')
   const normal = volume(earlyStyle('c840'))
   const review = earlyStyle('c840', { grade: 'date' })
   assert.deepEqual(validateStyleMin(review), [])
