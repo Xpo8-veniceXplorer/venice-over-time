@@ -217,6 +217,11 @@ export const sites = {
   'santa-maria-della-salute': civil('dorsoduro', [
     form(0, 'inferred', 'Santissima Trinità precinct before the votive church', 'Complesso della Santissima Trinità prima della chiesa votiva', 'CCCCCC',
       ['1500', 'salute-trinita-history', 'salute-trinita-detail']),
+    // In 1600 the precinct still stood: it was cleared for the votive church in 1631 (trinita-cleared-for-salute).
+    { ...form(0.5, 'inferred', 'Santissima Trinità precinct before the votive church', 'Complesso della Santissima Trinità prima della chiesa votiva', 'CCCCCC',
+      ['1500', 'salute-trinita-history', 'salute-trinita-detail'], 0), note: bi(
+      'In 1600 the Santissima Trinità precinct still stood on the future site of the Salute: Corner’s eighteenth-century history dates the clearance of its church, monastery and scuola for the votive church to 1631 (event trinita-cleared-for-salute). Its church, convent ranges, cloister and corner tower are the woodcut’s reading of 1500, carried forward, so every attribute is C, the date included. Which range was the church, and the precinct’s wall lines and heights, are estimated.',
+      'Nel 1600 il complesso della Santissima Trinità sorgeva ancora sul futuro sito della Salute: la storia settecentesca di Corner data al 1631 la demolizione della chiesa, del monastero e della scuola per la chiesa votiva (evento trinita-cleared-for-salute). Chiesa, corpi del convento, chiostro e torre d’angolo sono la lettura della xilografia del 1500, riportata in avanti, perciò ogni attributo, data compresa, è C. Quale corpo fosse la chiesa, e i fili dei muri e le altezze del complesso, sono stimati.') },
     form(1, 'present', 'Votive church with principal and secondary domes', 'Chiesa votiva con cupola principale e cupola minore', 'CCBCCC',
       ['c1729', 'santa-maria-della-salute-osm', 'salute-canaletto-400519', ...saluteMeasured]),
     saluteWithPlates(2, '1846'), saluteWithPlates(3, 'c1863'), saluteWithPlates(4, 'c1886'), saluteWithPlates(5, '1913'),
@@ -694,7 +699,13 @@ export const arsenaleCrossings = {
 }
 
 // The c. 1600 record belongs to that edition's card alone, so the signed draws of the other editions keep their events.
-export const editionPlaceEvents = { arsenale: { c1600: [arsenaleCrossings.c1600] } }
+export const editionPlaceEvents = {
+  arsenale: { c1600: [arsenaleCrossings.c1600] },
+  // c. 1600 draws the Trinità precinct, which its clearance of 1631 ends (research/data/period-city/events.json).
+  'santa-maria-della-salute': { c1600: [datedEvent('trinita-cleared-for-salute', 1631, 1631, 'Santissima Trinità cleared for the Salute',
+    'Demolizione della Santissima Trinità per la Salute', bi('Corner’s eighteenth-century history, reproduced by Conoscere Venezia, dates the clearance of the church, monastery and scuola of the Santissima Trinità for the votive church to 1631.',
+      'La storia settecentesca di Corner, riprodotta da Conoscere Venezia, data al 1631 la demolizione della chiesa, del monastero e della scuola della Santissima Trinità per la chiesa votiva.'), ['salute-trinita-history'], 'primary-record')] },
+}
 placeEvents.arsenale.push(...Object.entries(arsenaleCrossings).filter(([eraId]) => eraId !== 'c1600').map(([, event]) => event),
   datedEvent('arsenale-later-monuments', 1571, 1688, 'Later portal decoration', 'Decorazione successiva del portale',
     bi('Tassini distinguishes the existing Saint Mark emblem from the memorial additions after Lepanto and records a forecourt enclosure in 1682 and trophies in 1688. The Enciclopedia Italiana records several arrivals of the stone lions, especially after Morosini’s 1687 campaign.', 'Tassini distingue l’insegna di San Marco già presente dalle aggiunte celebrative successive a Lepanto e registra la barriera del 1682 e i trofei del 1688. L’Enciclopedia Italiana attesta più arrivi dei leoni in pietra, soprattutto dopo la campagna di Morosini del 1687.'), ['arsenale-gates', 'arsenale-lions']))

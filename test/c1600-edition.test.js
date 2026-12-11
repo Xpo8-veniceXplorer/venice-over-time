@@ -466,3 +466,19 @@ test('c. 1600 draws chimneys and altane in the forms both 1500 and c. 1729 draw,
   assert.match(note, /date row opens with the reason/)
   assert.match(carryBackNote(slot, 1, { en: 'x', it: 'x' }).en, /no dated change after 1600 touches its site/)
 })
+
+test('job E: San Giorgio’s façade strip spans its west front, and the Trinità card at c. 1600 cites its clearance', () => {
+  const strip = JSON.parse(read('public/city/revisions.geojson')).features.find(({ properties }) => properties.id === 'san-giorgio-maggiore-facade-c1600')
+  const ring = strip.geometry.type === 'Polygon' ? strip.geometry.coordinates[0] : strip.geometry.coordinates.flat(1)
+  const metres = ([lng, lat]) => [lng * 111320 * Math.cos(45.43 * Math.PI / 180), lat * 110574]
+  const points = ring.map(metres)
+  const span = Math.max(...points.flatMap(a => points.map(b => Math.hypot(a[0] - b[0], a[1] - b[1]))))
+  // The west front of OSM way 138804537 runs 34.7 m in three edges with two 2 m steps.
+  assert.ok(span > 33 && span < 40, `${span} m`)
+  const trinita = featureEvidence('c1600', 'santa-maria-della-salute')
+  assert.equal(trinita.attributes.date.grade, 'C')
+  assert.doesNotMatch(trinita.note.en, /grades the date B/)
+  assert.match(trinita.note.en, /trinita-cleared-for-salute/)
+  assert.ok(trinita.events.some(({ id }) => id === 'trinita-cleared-for-salute'))
+  assert.ok(!featureEvidence('1500', 'santa-maria-della-salute').events.some(({ id }) => id === 'trinita-cleared-for-salute'))
+})
