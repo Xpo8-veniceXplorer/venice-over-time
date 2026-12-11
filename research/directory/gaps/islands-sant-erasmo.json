@@ -1,0 +1,197 @@
+[
+  {
+    "id": "sant-erasmo-reg-napoleonic-maps",
+    "areaEditions": [
+      "sant-erasmo/1500",
+      "sant-erasmo/c1729",
+      "sant-erasmo/1846"
+    ],
+    "status": "archive",
+    "text": {
+      "en": "The Napoleonic cadastral maps of Sant'Erasmo (1808, mappa 12, cited by the regional heritage records) and of the Giudecca with the islands (1809) are the last surveys before the Certosa monastery was demolished after 1810. Neither was consulted, so the monastery has no footprint source for 1500 or c. 1729.",
+      "it": "Le mappe del catasto napoleonico di Sant'Erasmo (1808, mappa 12, citata dalle schede regionali) e della Giudecca con le isole (1809) sono gli ultimi rilievi prima della demolizione del monastero della Certosa dopo il 1810. Nessuna è stata consultata, quindi il monastero non ha una fonte per il sedime nel 1500 e nel 1729 circa."
+    },
+    "settle": {
+      "en": "A reading of the Napoleonic maps at the Archivio di Stato di Venezia, with their reuse terms, giving the Certosa monastery's outline and Sant'Erasmo's farm buildings in 1808–1809.",
+      "it": "Una lettura delle mappe napoleoniche all'Archivio di Stato di Venezia, con le condizioni di riuso, che dia il contorno del monastero della Certosa e i fabbricati rurali di Sant'Erasmo nel 1808–1809."
+    },
+    "notes": [
+      "research/notes/registers/islands-sant-erasmo.md"
+    ]
+  },
+  {
+    "id": "sant-erasmo-reg-certosa-monastery-plan",
+    "areaEditions": [
+      "sant-erasmo/1500",
+      "sant-erasmo/c1729"
+    ],
+    "status": "source",
+    "text": {
+      "en": "No plan of the Certosa monastery was found. Where on the island the church and the great cloister stood is unknown; Visentini's plate of 1735–38 shows them from the water only. Busato and Sfameni's book on the Certosa (2009) was not read, and three ruined outlines that OpenStreetMap maps near 12.3737° E are unidentified.",
+      "it": "Non è stata trovata alcuna pianta del monastero della Certosa. Non si sa dove sull'isola sorgessero la chiesa e il chiostro grande; la lastra di Visentini del 1735–38 li mostra solo dall'acqua. Il libro di Busato e Sfameni sulla Certosa (2009) non è stato letto, e tre contorni di ruderi che OpenStreetMap mappa presso 12,3737° E non sono identificati."
+    },
+    "settle": {
+      "en": "A dated plan or survey of the monastery, or an archaeological report on the ruins, that places the church and cloister on the island.",
+      "it": "Una pianta o un rilievo datato del monastero, o una relazione archeologica sui ruderi, che collochi chiesa e chiostro sull'isola."
+    },
+    "notes": [
+      "research/notes/registers/islands-sant-erasmo.md"
+    ]
+  },
+  {
+    "id": "sant-erasmo-reg-igm-sheets",
+    "areaEditions": [
+      "sant-erasmo/c1886",
+      "sant-erasmo/1913"
+    ],
+    "status": "source",
+    "text": {
+      "en": "The IGM 1:25,000 sheet 51 II N.E. Venezia in its editions of 1887, 1908 and 1910, which the regional heritage records cite from the IUAV map library, was not found online. They are the dated surveys closest to c. 1886 and 1913.",
+      "it": "La tavoletta IGM 1:25.000 51 II N.E. Venezia nelle edizioni del 1887, 1908 e 1910, citata dalle schede regionali presso la cartoteca IUAV, non è stata trovata in rete. Sono i rilievi datati più vicini al 1886 circa e al 1913."
+    },
+    "settle": {
+      "en": "A scan of the 1887 and 1908 or 1910 editions with their reuse terms, from the IUAV, the IGM or another library.",
+      "it": "Una scansione delle edizioni del 1887 e del 1908 o 1910 con le condizioni di riuso, dallo IUAV, dall'IGM o da un'altra biblioteca."
+    },
+    "notes": [
+      "research/notes/registers/islands-sant-erasmo.md"
+    ]
+  },
+  {
+    "id": "sant-erasmo-reg-censo-attivato",
+    "areaEditions": [
+      "sant-erasmo/c1863",
+      "sant-erasmo/c1886",
+      "sant-erasmo/1913"
+    ],
+    "status": "archive",
+    "text": {
+      "en": "The Censo stabile attivato maps (1846–1929), including Sant'Erasmo's map 119, record building changes only until 1868, when buildings moved to a series not yet at the archive. They were not consulted.",
+      "it": "Le mappe del Censo stabile attivato (1846–1929), tra cui la mappa 119 di Sant'Erasmo, registrano i fabbricati solo fino al 1868, quando passarono a una serie non ancora pervenuta all'Archivio. Non sono state consultate."
+    },
+    "settle": {
+      "en": "A reading of the island maps of the Censo stabile attivato for 1846–1868, and the location of the post-1868 building series.",
+      "it": "Una lettura delle mappe insulari del Censo stabile attivato per il 1846–1868, e l'ubicazione della serie dei fabbricati posteriore al 1868."
+    },
+    "notes": [
+      "research/notes/registers/islands-sant-erasmo.md"
+    ]
+  },
+  {
+    "id": "sant-erasmo-reg-gallo-1552",
+    "areaEditions": [
+      "sant-erasmo/1500",
+      "sant-erasmo/c1729"
+    ],
+    "status": "source",
+    "text": {
+      "en": "Regional heritage records cite a map of 1552 by Domenico Gallo showing Punta Vela with its house and boathouse, a late-17th-century map dated 1691 showing the reclaimed shore strip, dunes, fields and two large buildings at the south-west end, and a drawing of 1777 showing the Bovaria; Bunkerarcheo and Wikipedia report 16th-century maps with towers on Sant'Erasmo. None of these was located, so every depiction of Sant'Erasmo before Visentini is unseen and graded C from the records' descriptions.",
+      "it": "Le schede regionali citano una mappa del 1552 di Domenico Gallo che mostra Punta Vela con la casa e la cavana, una mappa della fine del Seicento datata 1691 che mostra la fascia litoranea imbonita, le dune, i campi e due grandi edifici sulla testata sud-ovest, e un disegno del 1777 che mostra la Bovaria; Bunkerarcheo e Wikipedia riferiscono di mappe cinquecentesche con torri a Sant'Erasmo. Nessuno di questi documenti è stato trovato, quindi ogni raffigurazione di Sant'Erasmo anteriore a Visentini resta non vista e graduata C dalle descrizioni delle schede."
+    },
+    "settle": {
+      "en": "The holders and shelfmarks of Gallo's 1552 map, the 1691 map, the 1777 drawing and the 16th-century maps with towers, and a reading of what they show on Sant'Erasmo.",
+      "it": "Il luogo di conservazione e la segnatura della mappa di Gallo del 1552, della mappa del 1691, del disegno del 1777 e delle mappe cinquecentesche con torri, e una lettura di ciò che mostrano a Sant'Erasmo."
+    },
+    "notes": [
+      "research/notes/registers/islands-sant-erasmo.md"
+    ]
+  },
+  {
+    "id": "sant-erasmo-reg-austrian-surveys",
+    "areaEditions": [
+      "sant-erasmo/c1729",
+      "sant-erasmo/1846"
+    ],
+    "status": "source",
+    "text": {
+      "en": "Two Austrian military surveys at about 1:28,800 were not read: von Zach's Kriegskarte of 1798–1805 (published in 2005) and the second military survey of 1818–1829 on Mapire, whose viewer refused automated access. They fall between Visentini's plates and the cadastre and would show the Certosa monastery and the first Austrian works.",
+      "it": "Due rilievi militari austriaci a circa 1:28.800 non sono stati letti: la Kriegskarte di von Zach del 1798–1805 (pubblicata nel 2005) e il secondo rilievo militare del 1818–1829 su Mapire, il cui visualizzatore ha rifiutato l'accesso automatico. Si collocano tra le lastre di Visentini e il catasto e mostrerebbero il monastero della Certosa e le prime opere austriache."
+    },
+    "settle": {
+      "en": "A reading of the lagoon sheet of each survey, with its reuse terms.",
+      "it": "Una lettura del foglio lagunare di ciascun rilievo, con le condizioni di riuso."
+    },
+    "notes": [
+      "research/notes/registers/islands-sant-erasmo.md"
+    ]
+  },
+  {
+    "id": "sant-erasmo-reg-sant-andrea-later-buildings",
+    "areaEditions": [
+      "sant-erasmo/c1863",
+      "sant-erasmo/c1886",
+      "sant-erasmo/1913",
+      "sant-erasmo/1997"
+    ],
+    "status": "source",
+    "text": {
+      "en": "The Sant'Andrea fort holds 17 buildings today, but no source read dates them, and none gives the year the army left. Only the keep, the water front and one barracks block are depicted.",
+      "it": "Il forte di Sant'Andrea comprende oggi 17 edifici, ma nessuna fonte letta li data, e nessuna indica l'anno in cui l'esercito lo lasciò. Sono raffigurati solo il mastio, il fronte d'acqua e un corpo di caserma."
+    },
+    "settle": {
+      "en": "A dated survey or military record of the fort's buildings, or dated aerial photographs that bracket them.",
+      "it": "Un rilievo datato o un documento militare degli edifici del forte, o fotografie aeree datate che li delimitino."
+    },
+    "notes": [
+      "research/notes/registers/islands-sant-erasmo.md"
+    ]
+  },
+  {
+    "id": "sant-erasmo-reg-vignole-seaplane-station",
+    "areaEditions": [
+      "sant-erasmo/1913",
+      "sant-erasmo/1997"
+    ],
+    "status": "source",
+    "text": {
+      "en": "OpenStreetMap maps a former seaplane station (ex-idroscalo di Sant'Andrea) on the Vignole. No source read dates its construction. The preview of the IUAV frame of 3 May 1994 shows long buildings along the dock on the Vignole's east arm, which places some structure there by 1994; the 1913 state is held.",
+      "it": "OpenStreetMap mappa un ex idroscalo (ex-idroscalo di Sant'Andrea) alle Vignole. Nessuna fonte letta ne data la costruzione. L'anteprima del fotogramma IUAV del 3 maggio 1994 mostra lunghi edifici lungo la darsena del braccio est delle Vignole, il che vi colloca qualche struttura entro il 1994; lo stato del 1913 resta in sospeso."
+    },
+    "settle": {
+      "en": "A dated record of the station's construction and of its buildings.",
+      "it": "Un documento datato sulla costruzione dell'idroscalo e dei suoi edifici."
+    },
+    "notes": [
+      "research/notes/registers/islands-sant-erasmo.md"
+    ]
+  },
+  {
+    "id": "sant-erasmo-reg-seaward-shore",
+    "areaEditions": [
+      "sant-erasmo/1846",
+      "sant-erasmo/c1863",
+      "sant-erasmo/c1886",
+      "sant-erasmo/1913"
+    ],
+    "status": "source",
+    "text": {
+      "en": "Sant'Erasmo's seaward shore changed as the inlet jetties were built between the 1878 map and the 1897–1901 map, both read only as 1,200-pixel images on the MOSE site with today's outlines in red over them and no named holder. The 1878 map's two dated shorelines are only partly legible, and the c. 1886 state of the works is unknown.",
+      "it": "La riva verso mare di Sant'Erasmo cambiò con la costruzione delle dighe tra la mappa del 1878 e quella del 1897–1901, entrambe lette solo come immagini di 1.200 pixel sul sito del MOSE, con i contorni attuali in rosso sovrapposti e senza detentore indicato. Le due linee di riva datate della mappa del 1878 sono leggibili solo in parte, e lo stato dei lavori nel 1886 circa non è noto."
+    },
+    "settle": {
+      "en": "The originals of the 1878 and 1897–1901 maps, with their holders and reuse terms, read at full resolution without the modern overlay, or another dated survey of the inlet near 1886.",
+      "it": "Gli originali delle mappe del 1878 e del 1897–1901, con detentori e condizioni di riuso, letti a piena risoluzione senza la sovrapposizione moderna, o un altro rilievo datato della bocca vicino al 1886."
+    },
+    "notes": [
+      "research/notes/registers/islands-sant-erasmo.md"
+    ]
+  },
+  {
+    "id": "sant-erasmo-reg-1997-frames",
+    "areaEditions": [
+      "sant-erasmo/1997"
+    ],
+    "status": "archive",
+    "text": {
+      "en": "Four IUAV frames bracket 17 September 1997 over the area: 1994venezia_20_516 of 3 May 1994 and 1999venetocent_45_1287, 42_1212 and 42_1214 of 31 August 1999. Their online previews, about 640 pixels across, show shores and large structures but not single buildings, and the full frames were not obtained. Even full frames do not cover everything on both sides: the 1994 frame covers about 59% of Sant'Erasmo and misses its north-east, Punta Vela included.",
+      "it": "Quattro fotogrammi IUAV delimitano il 17 settembre 1997 sull'area: 1994venezia_20_516 del 3 maggio 1994 e 1999venetocent_45_1287, 42_1212 e 42_1214 del 31 agosto 1999. Le anteprime in rete, larghe circa 640 pixel, mostrano rive e grandi strutture ma non i singoli edifici, e i fotogrammi completi non sono stati ottenuti. Neppure i fotogrammi completi coprono tutto da entrambi i lati: quello del 1994 copre circa il 59% di Sant'Erasmo e ne manca il nord-est, Punta Vela compresa."
+    },
+    "settle": {
+      "en": "The four full frames from the IUAV CIRCE archive, with their reuse terms, compared building by building with the modern outlines, and for Sant'Erasmo's north-east the 1994 frames 1994venezia_06_242, 06_243 and 07_244 (29 April) or 19_514 (3 May). Until then each uncovered building is held, not removed.",
+      "it": "I quattro fotogrammi completi dall'archivio IUAV CIRCE, con le condizioni di riuso, confrontati edificio per edificio con i contorni moderni, e per il nord-est di Sant'Erasmo i fotogrammi del 1994 1994venezia_06_242, 06_243 e 07_244 (29 aprile) o 19_514 (3 maggio). Fino ad allora ogni edificio non coperto resta in sospeso, non viene rimosso."
+    },
+    "notes": [
+      "research/notes/registers/islands-sant-erasmo.md"
+    ]
+  }
+]
