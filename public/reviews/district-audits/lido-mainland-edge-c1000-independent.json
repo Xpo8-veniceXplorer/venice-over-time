@@ -1,0 +1,45 @@
+{
+  "area": "lido-mainland-edge",
+  "edition": "c1000",
+  "key": "lido-mainland-edge/c1000",
+  "stage": "independent",
+  "status": "passed",
+  "reviewer": "Independent review of the c. 1000 edition (GPT Sol)",
+  "date": "2026-12-11",
+  "note": {
+    "en": "The Fusina marker gives the approximate excavation locality. Whether its eighth-century timber structure was still in use around 1000 remains uncertain. An edge label points to Sant’Ilario, where documents name two abbey churches from 883.",
+    "it": "Il segnaposto di Fusina indica la zona approssimativa degli scavi. Resta incerto se la struttura lignea dell’VIII secolo fosse ancora in uso intorno al Mille. Un’etichetta al margine della mappa indica Sant’Ilario, dove i documenti attestano due chiese abbaziali a partire dall’883."
+  },
+  "record": "/reviews/district-audits/lido-mainland-edge-c1000-independent.json",
+  "method": {
+    "en": "Independent review by GPT Sol (gpt-6.2-sol, high reasoning effort), a different model family from the author, in the branch’s own checkout. It read the terrain, the generated settlement, the site records, the English and Italian reader text and the research notes, spot-checked the cited sources, ran the checks listed below, and after the fixes re-checked only the items that had failed.",
+    "it": "Revisione indipendente di GPT Sol (gpt-6.2-sol, ragionamento elevato), di una famiglia di modelli diversa da quella dell’autore, nella copia del ramo. Ha letto il terreno, l’insediamento generato, le schede dei siti, i testi in inglese e in italiano e le note di ricerca, ha controllato a campione le fonti citate, ha eseguito le verifiche elencate qui sotto e, dopo le correzioni, ha riverificato solo le voci non superate."
+  },
+  "scope": "First review of the c. 1000 edition: the terrain with made ground, salt pans and a narrower Grand Canal, the conjectural settlement, the churches, the ducal centre, the forum and the reader text.",
+  "reviewedHead": "bbf37c59a8e2c193ed5bf4abac53fdce3a2fb430",
+  "reviewRounds": 2,
+  "verdict": "passed",
+  "findings": [
+    {
+      "id": "nit",
+      "severity": "nit",
+      "record": "src/early-editions.js Fusina and Sant’Ilario",
+      "claim": "The pins opened earlier observations at c. 1000.",
+      "outcome": "resolved in bbf37c59 with c. 1000 observations of their own."
+    }
+  ],
+  "checksRun": [
+    "node --test test/early-c1000-edition.test.js passed the Fusina and Sant’Ilario observation check.",
+    "At 47a2b1fc the polygon audit and earlyInventory() confirmed 11 cells, three sensitive across 95.768 km², and no drawn sites."
+  ],
+  "registryEntry": {
+    "status": "passed",
+    "reviewer": "Independent review of the c. 1000 edition (GPT Sol)",
+    "date": "2026-12-11",
+    "note": {
+      "en": "The Fusina marker gives the approximate excavation locality. Whether its eighth-century timber structure was still in use around 1000 remains uncertain. An edge label points to Sant’Ilario, where documents name two abbey churches from 883.",
+      "it": "Il segnaposto di Fusina indica la zona approssimativa degli scavi. Resta incerto se la struttura lignea dell’VIII secolo fosse ancora in uso intorno al Mille. Un’etichetta al margine della mappa indica Sant’Ilario, dove i documenti attestano due chiese abbaziali a partire dall’883."
+    },
+    "record": "/reviews/district-audits/lido-mainland-edge-c1000-independent.json"
+  }
+}

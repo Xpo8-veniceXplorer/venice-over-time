@@ -59,7 +59,7 @@ export function landmarkMaterialId(part, eraId, id) {
   const appearance = appearanceFor(eraId, id)
   const exact = appearanceFieldsFor(eraId, id)
   const wall = appearance.wall.value
-  const early = ['421', 'c540', 'c700', 'c840'].includes(eraId)
+  const early = ['421', 'c540', 'c700', 'c840', 'c1000'].includes(eraId)
   const brick = early ? 'reused-roman-brick' : eraId === 'c1200' ? 'altinella-brick' : 'gothic-brick'
   const trim = appearance.trim.value
   // A generic timber trim never stands in for a monument's authored stone.

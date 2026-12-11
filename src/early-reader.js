@@ -44,6 +44,7 @@ const northernPlaceRecords = {
     c540: 'torcello-port-warehouse',
     c700: torcello.featureId,
     c840: torcello.featureId,
+    c1000: torcello.featureId,
     c1200: 'torcello-cathedral-orseolo',
     c1346: 'torcello-cathedral-orseolo',
   },
@@ -347,7 +348,8 @@ export function earlyStory(era, place, observation, state, locale, terrainHref, 
   const showScene = oldAnchor || (rivoalto421 && place.id === 'ponte-di-rialto')
   const id = place.recordId ?? northernPlaceRecords[place.id]?.[era.id]
   const record = id && earlySiteRecord(id, era.id, state.reading, undefined, state.inscription ?? '')
-  const inscription = id === torcello.featureId && record ? inscriptionControls(state, locale, record.sources) : ''
+  // The inscription readings date the first church, so they apply only to the editions they cover.
+  const inscription = id === torcello.featureId && record && torcello.eras.includes(era.id) ? inscriptionControls(state, locale, record.sources) : ''
   const donatoView = place.id === 'early-murano' && donatoEras.includes(era.id)
     ? `<button class="notes" data-approach="murano-donato">${locale === 'it' ? 'Vedi l’abside dal canale' : 'View the apse from the canal'}</button>` : ''
   const donatoCard = donatoView && era.id === 'c1200'
@@ -619,6 +621,7 @@ const settlementWords = {
       'holds no more firm ground near the nucleus; they stand closer together instead.',
     unplaced: count => `${count} ${count === 1 ? 'shed found' : 'sheds found'} no room near ${count === 1 ? 'its house' : 'their houses'} and ${count === 1 ? 'is' : 'are'} not drawn.`,
     inland: count => `${count} ${count === 1 ? 'building stands' : 'buildings stand'} in rows more than 30 m from a modelled bank, because the terrain draws too little bank near the nucleus.`,
+    plannedInland: count => `${count} ${count === 1 ? 'building stands' : 'buildings stand'} in the planned back rows, more than 30 m from a modelled bank.`,
     marsh: count => `${count} ${count === 1 ? 'building faces' : 'buildings face'} a marsh edge rather than open water.`,
     hidden: count => `${count} ${count === 1 ? 'building is' : 'buildings are'} hidden at high water.`,
     groupLink: 'Settlement record', countHeading: 'Count and extent',
@@ -626,6 +629,7 @@ const settlementWords = {
       boat: 'Conjectural moored boat', 'boat-drawn-up': 'Conjectural boat drawn up on the marsh', 'boat-under-way': 'Conjectural boat under way',
       ship: 'Conjectural ship',
       fence: 'Conjectural reed fish fence', garden: 'Conjectural garden', vineyard: 'Conjectural walled vineyard', pen: 'Conjectural animal pen',
+      'bank-garden': 'Conjectural garden', 'bank-pen': 'Conjectural animal pen',
     },
     craft: { logboat: 'Logboat', 'plank-boat': 'Flat-bottomed plank boat', coaster: 'Small coaster', 'merchant-ship': 'Merchant ship' },
     describeItem: (f, n, name) => ({
@@ -638,6 +642,8 @@ const settlementWords = {
       garden: `${n(f.width)} × ${n(f.length)} m behind its house, inside a wattle fence ${n(f.height)} m high.`,
       vineyard: `${n(f.width)} × ${n(f.length)} m, inside a wall ${n(f.height)} m high.`,
       pen: `${n(f.width)} × ${n(f.length)} m behind its house, inside a fence of stakes ${n(f.height)} m high.`,
+      'bank-garden': `${n(f.width)} × ${n(f.length)} m on a bank without houses, inside a wattle fence ${n(f.height)} m high.`,
+      'bank-pen': `${n(f.width)} × ${n(f.length)} m on a bank without houses, inside a fence of stakes ${n(f.height)} m high.`,
     })[f.item],
     highItem: 'Hidden in the high-water scenario with its house, whose ground the terrain model shows as marsh then.',
     itemCount: (item, g, w) => {
@@ -689,6 +695,7 @@ const settlementWords = {
     unplaced: count => count === 1 ? 'Una tettoia non ha trovato posto vicino alla sua casa e non è disegnata.'
       : `${count} tettoie non hanno trovato posto vicino alle loro case e non sono disegnate.`,
     inland: count => `${count} ${count === 1 ? 'edificio sorge' : 'edifici sorgono'} in file a più di 30 m da una riva del modello, perché il terreno vi disegna troppo poca riva.`,
+    plannedInland: count => `${count} ${count === 1 ? 'edificio sorge' : 'edifici sorgono'} nelle file interne pianificate, a più di 30 m da una riva del modello.`,
     marsh: count => `${count} ${count === 1 ? 'edificio è rivolto' : 'edifici sono rivolti'} verso un margine di barena anziché verso l’acqua aperta.`,
     hidden: count => `${count} ${count === 1 ? 'edificio è nascosto' : 'edifici sono nascosti'} con l’acqua alta.`,
     groupLink: 'Scheda dell’abitato', countHeading: 'Numero ed estensione',
@@ -696,7 +703,7 @@ const settlementWords = {
       boat: 'Barca ormeggiata congetturale', 'boat-drawn-up': 'Barca congetturale tirata in secco sulla barena',
       'boat-under-way': 'Barca in navigazione congetturale', ship: 'Nave congetturale',
       fence: 'Chiusura da pesca in canne congetturale', garden: 'Orto congetturale', vineyard: 'Vigna cinta da muro congetturale',
-      pen: 'Recinto per animali congetturale',
+      pen: 'Recinto per animali congetturale', 'bank-garden': 'Orto congetturale', 'bank-pen': 'Recinto per animali congetturale',
     },
     craft: { logboat: 'Piroga monossile', 'plank-boat': 'Barca a fondo piatto in tavole', coaster: 'Piccola nave da cabotaggio', 'merchant-ship': 'Nave mercantile' },
     describeItem: (f, n, name) => ({
@@ -709,6 +716,8 @@ const settlementWords = {
       garden: `${n(f.width)} × ${n(f.length)} m dietro la sua casa, entro un graticcio di vimini alto ${n(f.height)} m.`,
       vineyard: `${n(f.width)} × ${n(f.length)} m, entro un muro alto ${n(f.height)} m.`,
       pen: `${n(f.width)} × ${n(f.length)} m dietro la sua casa, entro un recinto di pali alto ${n(f.height)} m.`,
+      'bank-garden': `${n(f.width)} × ${n(f.length)} m su una riva senza case, entro un graticcio di vimini alto ${n(f.height)} m.`,
+      'bank-pen': `${n(f.width)} × ${n(f.length)} m su una riva senza case, entro un recinto di pali alto ${n(f.height)} m.`,
     })[f.item],
     highItem: 'Nascosto nello scenario di acqua alta insieme alla sua casa, il cui terreno il modello mostra allora come barena.',
     itemCount: (item, g, w) => {
@@ -787,7 +796,7 @@ function settlementCard(f, blocks, era, locale) {
       ${g.households < g.households_target || (!g.households_target && g.buildings < g.buildings_target) ? `<p>${h(t.shortfall)}</p>`
         : g.buildings < g.buildings_target ? `<p>${h(t.unplaced(g.buildings_target - g.buildings))}</p>` : ''}
       ${g.households_target && g.extent_range_ha && g.extent_ha < g.extent_range_ha[0] ? `<p>${h(t.narrow(g, n))}</p>` : ''}
-      ${g.inland ? `<p>${h(t.inland(g.inland))}</p>` : ''}${g.facing_marsh ? `<p>${h(t.marsh(g.facing_marsh))}</p>` : ''}
+      ${g.inland ? `<p>${h((g.planned_rows ? t.plannedInland : t.inland)(g.inland))}</p>` : ''}${g.facing_marsh ? `<p>${h(t.marsh(g.facing_marsh))}</p>` : ''}
       ${g.marsh_at_high ? `<p>${h(t.hidden(g.marsh_at_high))}</p>` : ''}${water ? `<p>${h(water)}</p>` : ''}` : ''}
     <p class="record-id">${h(era.id)} / ${h(f.id)}</p>
     ${!isGroup && g ? `<button type="button" class="notes" data-early-block="${h(g.id)}">${h(t.groupLink)}</button>` : ''}

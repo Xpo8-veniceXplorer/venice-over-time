@@ -117,10 +117,14 @@ test('the c. 840 enclosure exposes inferred masonry and unidentified rock in eit
       assert.doesNotMatch(review, /Euganean stone ·|Pietra euganea ·/)
     }
   }
-  for (const era of Object.keys(appearanceData.editions).filter(era => era !== 'c840')) {
+  for (const era of Object.keys(appearanceData.editions).filter(era => !['c840', 'c1000'].includes(era))) {
     assert.deepEqual(appearanceFieldsFor(era, id), [], era)
     assert.equal(earlySiteRecord(id, era), undefined, era)
   }
+  // At c. 1000 the castle is a footprint without height: the detailed-site rule allows no D after 900.
+  const { grades } = earlySiteRecord(id, 'c1000').properties
+  assert.equal(grades.height, 'N')
+  assert.ok(!Object.values(grades).includes('D'), JSON.stringify(grades))
 })
 
 test('the c. 840 church cards show inferred grades and cite the project and consecration separately', () => {
