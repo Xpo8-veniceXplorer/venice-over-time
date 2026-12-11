@@ -1,0 +1,50 @@
+{
+  "area": "rivoalto",
+  "edition": "421",
+  "key": "rivoalto/421",
+  "stage": "archaeology",
+  "status": "passed",
+  "reviewer": "Independent archaeology re-check of the natural archipelago and conjectural settlement (GPT Sol)",
+  "date": "2026-12-11",
+  "note": {
+    "en": "The model draws four schematic ponds based on later written records, including the lacus Badovariorum, named in 1038. Their position and their existence in 421 remain unresolved.",
+    "it": "Il modello raffigura quattro specchi d’acqua schematici sulla base di fonti scritte più tarde, tra cui il lacus Badovariorum, citato nel 1038. Restano incerti sia la loro posizione sia la loro esistenza nel 421."
+  },
+  "record": "/reviews/district-audits/rivoalto-421-archaeology-pre1000-fill.json",
+  "method": {
+    "en": "Independent re-check by GPT Sol (gpt-6.2-sol, high reasoning effort), a different model family from the author, in the branch’s own checkout. It read the scene data, the generated settlement files, the English and Italian reader text and the research notes, spot-checked the cited sources, ran the checks listed below, and after each fix re-checked only the items that had failed.",
+    "it": "Riverifica indipendente di GPT Sol (gpt-6.2-sol, ragionamento elevato), di una famiglia di modelli diversa da quella dell’autore, nella copia del ramo. Ha letto i dati della scena, i file generati degli insediamenti, i testi in inglese e in italiano e le note di ricerca, ha controllato a campione le fonti citate, ha eseguito le verifiche elencate qui sotto e, dopo ogni correzione, ha riverificato solo le voci non superate."
+  },
+  "scope": "Re-check after the pre-1000 fill: the natural archipelago terrain fitted to measured areas, the ground where dated evidence proves occupation, the conjectural houses with their landings, boats, fences and yards, and the four c. 840 churches.",
+  "reviewedHead": "5f905433794341e1ebca2fc0b7bf5b33cb6b398f",
+  "reviewRounds": 2,
+  "previousReview": {
+    "record": "/reviews/district-audits/rivoalto-421-archaeology-recheck-port.json",
+    "status": "passed"
+  },
+  "verdict": "passed",
+  "findings": [
+    {
+      "id": "F1",
+      "severity": "should",
+      "record": "421-rivoalto-creeks-1",
+      "claim": "The creek card called four named waters attested, though the Frari lake is documented in the thirteenth century and the Badoer lake in 1038.",
+      "outcome": "resolved in 5f905433: the ponds are schematic, placed from later records, with place and existence unresolved."
+    }
+  ],
+  "checksRun": [
+    "auditEarlyPolygons() reported zero geometry errors.",
+    "test/early_waterfront_test.py passed 10 tests with Shapely 2.1.2.",
+    "earlyLandscape('421') confirmed the four-pond note and grade D for position and date."
+  ],
+  "registryEntry": {
+    "status": "passed",
+    "reviewer": "Independent archaeology re-check of the natural archipelago and conjectural settlement (GPT Sol)",
+    "date": "2026-12-11",
+    "note": {
+      "en": "The model draws four schematic ponds based on later written records, including the lacus Badovariorum, named in 1038. Their position and their existence in 421 remain unresolved.",
+      "it": "Il modello raffigura quattro specchi d’acqua schematici sulla base di fonti scritte più tarde, tra cui il lacus Badovariorum, citato nel 1038. Restano incerti sia la loro posizione sia la loro esistenza nel 421."
+    },
+    "record": "/reviews/district-audits/rivoalto-421-archaeology-pre1000-fill.json"
+  }
+}

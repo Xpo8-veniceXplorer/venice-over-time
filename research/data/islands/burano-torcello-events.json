@@ -1,0 +1,1319 @@
+{
+  "area": "burano-torcello",
+  "checked": "2026-12-11",
+  "note": {
+    "en": "Dated events for Burano, Mazzorbo, Mazzorbetto, Torcello, San Francesco del Deserto and the small islands around them, from c. 1200 to Today. earliest and latest bound the event (ISO dates or years; null when not established). primary is the source that best supports it, and every source listed was read. grade is the grade of the event's date under the accuracy standard. placement is standing when location is a building that stands today, and label-only when it is an approximate or modern locator: place no geometry there before a historical fit. editions gives, for each edition, the sources for built extent and the best grade of each attribute. Nothing here is read from the restricted Austrian sheets. Locations of standing buildings come from OpenStreetMap: this file is under ODbL 1.0, © OpenStreetMap contributors. Register: research/notes/registers/islands-burano-torcello.md.",
+    "it": "Eventi datati per Burano, Mazzorbo, Mazzorbetto, Torcello, San Francesco del Deserto e le isolette vicine, dal 1200 circa a Today. earliest e latest delimitano l'evento (date ISO o anni; null se non accertato). primary è la fonte che meglio lo sostiene, e ogni fonte elencata è stata letta. grade è il grado della data dell'evento secondo lo standard di accuratezza. placement vale standing quando location è un edificio oggi esistente, e label-only quando è un riferimento approssimato o moderno: non va posta alcuna geometria prima di un adattamento storico. editions indica, per ogni edizione, le fonti dell'estensione edificata e il grado migliore di ogni attributo. Nulla qui è letto dai fogli austriaci riservati. Le posizioni degli edifici superstiti vengono da OpenStreetMap: questo file è sotto ODbL 1.0, © OpenStreetMap contributors. Registro: research/notes/registers/islands-burano-torcello.md."
+  },
+  "events": [
+    {
+      "id": "bt-burano-campanile-1500",
+      "label": {
+        "en": "Earlier bell tower of San Martino, Burano",
+        "it": "Campanile precedente di San Martino, Burano"
+      },
+      "kind": "presence",
+      "earliest": "1500",
+      "latest": "1500",
+      "location": [
+        12.41848,
+        45.48402
+      ],
+      "placement": "label-only",
+      "primary": "https://raw.githubusercontent.com/veniceprojectcenter/VPC_Cartography/319cba7b883454ee3f07c32db59cd1264f27d479/data/placements.csv",
+      "sources": [
+        "https://raw.githubusercontent.com/veniceprojectcenter/VPC_Cartography/319cba7b883454ee3f07c32db59cd1264f27d479/data/placements.csv"
+      ],
+      "grade": "B",
+      "note": {
+        "en": "The de' Barbari woodcut shows a bell tower at Burano on the horizon, labelled in the woodcut register (VPC 1231): presence and silhouette B. It is the predecessor of the present tower, and its site is not known, so the point is today's tower and is label-only until a historical fit. San Martino is a detailed site: give its height and roof C, inferred from the woodcut silhouette and the lagoon's other medieval towers, with that reasoning recorded.",
+        "it": "La xilografia di de' Barbari mostra un campanile a Burano all'orizzonte, etichettato nel registro della xilografia (VPC 1231): presenza e profilo B. È il predecessore della torre attuale e il suo sito non è noto, quindi il punto è la torre di oggi ed è solo un'etichetta finché non c'è un adattamento storico. San Martino è un sito dettagliato: altezza e tetto vanno dati con grado C, dedotti dal profilo della xilografia e dagli altri campanili medievali della laguna, registrando il ragionamento."
+      }
+    },
+    {
+      "id": "bt-torcello-woodcut-tower-1500",
+      "label": {
+        "en": "Tower beside the TORCELLO inscription on the woodcut",
+        "it": "Torre accanto alla scritta TORCELLO nella xilografia"
+      },
+      "kind": "presence",
+      "earliest": "1500",
+      "latest": "1500",
+      "location": [
+        12.41966,
+        45.4981
+      ],
+      "placement": "label-only",
+      "primary": "https://raw.githubusercontent.com/veniceprojectcenter/VPC_Cartography/319cba7b883454ee3f07c32db59cd1264f27d479/data/placements.csv",
+      "sources": [
+        "https://raw.githubusercontent.com/veniceprojectcenter/VPC_Cartography/319cba7b883454ee3f07c32db59cd1264f27d479/data/placements.csv",
+        "https://www.openstreetmap.org/way/176657543"
+      ],
+      "grade": "B",
+      "note": {
+        "en": "The woodcut draws a tower beside its TORCELLO inscription, VPC 1229 “Belltower 7”; the woodcut label register discards VPC 1225, which names the cathedral but traces another tower. Presence and silhouette B. Its identity as the cathedral campanile is inferred (C), so the point is today's campanile and label-only.",
+        "it": "La xilografia disegna una torre accanto alla scritta TORCELLO, VPC 1229 «Belltower 7»; il registro delle etichette scarta VPC 1225, che nomina la cattedrale ma traccia un'altra torre. Presenza e profilo B. La sua identificazione con il campanile della cattedrale è un'inferenza (C), quindi il punto è il campanile attuale ed è solo un'etichetta."
+      }
+    },
+    {
+      "id": "bt-burano-san-martino-church",
+      "label": {
+        "en": "San Martino, Burano, rebuilt",
+        "it": "San Martino di Burano, ricostruzione"
+      },
+      "kind": "construction",
+      "earliest": "1500",
+      "latest": "1645",
+      "location": [
+        12.41882,
+        45.48417
+      ],
+      "placement": "standing",
+      "osm": "https://www.openstreetmap.org/way/176657474",
+      "primary": "https://it.wikipedia.org/wiki/Chiesa_di_San_Martino_(Venezia,_Burano)",
+      "sources": [
+        "https://it.wikipedia.org/wiki/Chiesa_di_San_Martino_(Venezia,_Burano)",
+        "https://it.wikipedia.org/wiki/Burano",
+        "https://www.patriarcatovenezia.it/ufficio-amministrativo/wp-content/uploads/sites/8/2023/08/scheda-di-proposta-progettuale-249.pdf"
+      ],
+      "grade": "C",
+      "note": {
+        "en": "Rebuilt in the 16th century and reconsecrated in 1645 (Wikipedia); the 2023 Patriarchate report calls the standing church late 16th-century. Sanudo called it the cathedral in 1512 (Wikipedia, Burano). Latin cross, three naves, transept, unfinished gabled front with a higher centre. The standing footprint applies from the rebuilding; the church of 1500 is undescribed, so in 1500 mark its presence as a label and leave its footprint unresolved.",
+        "it": "Ricostruita nel Cinquecento e riconsacrata nel 1645 (Wikipedia); la relazione del Patriarcato del 2023 dice la chiesa attuale di fine Cinquecento. Nel 1512 Sanudo la chiama cattedrale (Wikipedia, Burano). Croce latina, tre navate, transetto, facciata a capanna incompiuta con parte centrale più alta. La sagoma attuale vale dalla ricostruzione; la chiesa del 1500 non è descritta, quindi nel 1500 se ne segna la presenza come etichetta e la sagoma resta non risolta."
+      }
+    },
+    {
+      "id": "bt-burano-campanile-1703",
+      "label": {
+        "en": "Bell tower of San Martino, Burano",
+        "it": "Campanile di San Martino, Burano"
+      },
+      "kind": "construction",
+      "earliest": "1703",
+      "latest": "1714",
+      "location": [
+        12.41848,
+        45.48402
+      ],
+      "placement": "standing",
+      "osm": "https://www.openstreetmap.org/way/176657615",
+      "primary": "https://it.wikipedia.org/wiki/Chiesa_di_San_Martino_(Venezia,_Burano)",
+      "sources": [
+        "https://it.wikipedia.org/wiki/Chiesa_di_San_Martino_(Venezia,_Burano)",
+        "https://www.patriarcatovenezia.it/ufficio-amministrativo/wp-content/uploads/sites/8/2023/08/scheda-di-proposta-progettuale-249.pdf",
+        "https://associazionegeotecnica.it/wp-content/uploads/2011/04/rig_1971_4_255.pdf"
+      ],
+      "grade": "C",
+      "note": {
+        "en": "Wikipedia dates the tower 1703–1714 and attributes it to Andrea Tirali; the 2023 Patriarchate report says it was built in the 18th century; Marra (1970) calls it 16th-century, about 53 m high on a footing of 7.50 × 7.50 m. Brick, square, 6.20 m at the base and 53 m high according to the report and Wikipedia: rusticated base about 3 m high, shaft with pilasters, belfry with two round-arched openings on each side under Istrian stone pediments, brick spire. Height C until checked against the LiDAR surface, which can make it A in Today.",
+        "it": "Wikipedia data la torre al 1703–1714 e la attribuisce ad Andrea Tirali; la relazione del Patriarcato del 2023 la dice edificata nel Settecento; Marra (1970) la chiama cinquecentesca, alta circa 53 m su una fondazione di 7,50 × 7,50 m. In mattoni, a pianta quadrata, 6,20 m di lato alla base e 53 m di altezza secondo la relazione e Wikipedia: basamento bugnato alto circa 3 m, canna a lesene, cella con due aperture ad arco a tutto sesto per lato sotto timpani in pietra d'Istria, cuspide in mattoni. Altezza C finché non è verificata sulla superficie LiDAR, che può renderla A in Today."
+      }
+    },
+    {
+      "id": "bt-burano-campanile-lean",
+      "label": {
+        "en": "Lean of the San Martino bell tower",
+        "it": "Pendenza del campanile di San Martino"
+      },
+      "kind": "alteration",
+      "earliest": "1703",
+      "latest": "1964",
+      "location": [
+        12.41848,
+        45.48402
+      ],
+      "placement": "standing",
+      "osm": "https://www.openstreetmap.org/way/176657615",
+      "primary": "https://www.patriarcatovenezia.it/ufficio-amministrativo/wp-content/uploads/sites/8/2023/08/scheda-di-proposta-progettuale-249.pdf",
+      "sources": [
+        "https://www.patriarcatovenezia.it/ufficio-amministrativo/wp-content/uploads/sites/8/2023/08/scheda-di-proposta-progettuale-249.pdf",
+        "https://associazionegeotecnica.it/wp-content/uploads/2011/04/rig_1971_4_255.pdf",
+        "https://it.wikipedia.org/wiki/Chiesa_di_San_Martino_(Venezia,_Burano)",
+        "https://commons.wikimedia.org/wiki/File:Le_isole_della_laguna_veneta_(1904)_(14595969277).jpg"
+      ],
+      "grade": "C",
+      "note": {
+        "en": "Marra (1970) says settlement began during construction, giving the tower a kinked axis from attempts to straighten it, stayed without damage until the early 20th century and then worsened, with a marked lean towards the south. The survey card reproduced in the 2023 report (Lionello 2011, undated measurement) gives an out-of-plumb of 1.699 m to the south over 26.44 m (tangent 0.0643) and 0.027 m to the west over 26.22 m; the report's text rounds it to about 170 cm over 27 m. The tower rests on church annexes on its east side, which is a contact, not the lean's direction. The card lists a survey of the shift of the tower's centres in 1954 and a monitoring survey in June 2004, neither read. A photograph published in 1904 shows the lean (B for 1904). The card's measurement is undated (published 2011) and Marra records no movement after the 1964–1965 works, so its components serve 1997 and Today at C; earlier magnitudes are C.",
+        "it": "Marra (1970) dice che il cedimento iniziò durante la costruzione, dando alla torre un asse spezzato per i tentativi di raddrizzarla, rimase senza danni fino all'inizio del Novecento e poi si aggravò, con un notevole strapiombo verso sud. La scheda di rilievo riprodotta nella relazione del 2023 (Lionello 2011, misura non datata) indica uno strapiombo di 1,699 m a sud su 26,44 m (tangente 0,0643) e di 0,027 m a ovest su 26,22 m; il testo della relazione lo arrotonda a circa 170 cm su 27 m. La torre si appoggia ad annessi della chiesa sul lato est, che è un contatto, non la direzione della pendenza. La scheda elenca un rilievo dello spostamento dei centri del 1954 e un rilievo di monitoraggio del giugno 2004, non letti. Una fotografia pubblicata nel 1904 mostra la pendenza (B per il 1904). La misura della scheda non è datata (pubblicata nel 2011) e Marra non registra movimenti dopo i lavori del 1964–1965, quindi le sue componenti valgono per il 1997 e Today con grado C; le entità precedenti sono C."
+      }
+    },
+    {
+      "id": "bt-burano-campanile-angel-1867",
+      "label": {
+        "en": "Angel on the San Martino spire destroyed",
+        "it": "Distruzione dell'angelo sulla cuspide di San Martino"
+      },
+      "kind": "alteration",
+      "earliest": "1867-09-25",
+      "latest": "1867-09-25",
+      "location": [
+        12.41848,
+        45.48402
+      ],
+      "placement": "standing",
+      "osm": "https://www.openstreetmap.org/way/176657615",
+      "primary": "https://www.patriarcatovenezia.it/ufficio-amministrativo/wp-content/uploads/sites/8/2023/08/scheda-di-proposta-progettuale-249.pdf",
+      "sources": [
+        "https://www.patriarcatovenezia.it/ufficio-amministrativo/wp-content/uploads/sites/8/2023/08/scheda-di-proposta-progettuale-249.pdf",
+        "https://it.wikipedia.org/wiki/Chiesa_di_San_Martino_(Venezia,_Burano)"
+      ],
+      "grade": "C",
+      "note": {
+        "en": "A bronze angel on the spire was destroyed by the hurricane of 25 September 1867 and replaced by an iron cross. Finial: angel in 1846 and c. 1863, cross from c. 1886.",
+        "it": "Un angelo di bronzo sulla cuspide fu distrutto dall'uragano del 25 settembre 1867 e sostituito da una croce di ferro. Coronamento: angelo nel 1846 e nel 1863 circa, croce dal 1886 circa."
+      }
+    },
+    {
+      "id": "bt-burano-campanile-consolidation",
+      "label": {
+        "en": "Consolidation of the San Martino bell tower",
+        "it": "Consolidamento del campanile di San Martino"
+      },
+      "kind": "restoration",
+      "earliest": "1964-10-26",
+      "latest": "1965",
+      "location": [
+        12.41848,
+        45.48402
+      ],
+      "placement": "standing",
+      "osm": "https://www.openstreetmap.org/way/176657615",
+      "primary": "https://associazionegeotecnica.it/wp-content/uploads/2011/04/rig_1971_4_255.pdf",
+      "sources": [
+        "https://associazionegeotecnica.it/wp-content/uploads/2011/04/rig_1971_4_255.pdf",
+        "https://www.patriarcatovenezia.it/ufficio-amministrativo/wp-content/uploads/sites/8/2023/08/scheda-di-proposta-progettuale-249.pdf",
+        "https://it.wikipedia.org/wiki/Chiesa_di_San_Martino_(Venezia,_Burano)",
+        "https://associazionegeotecnica.it/articoli_rig/il-rafforzamento-statico-del-campanile-di-burano/"
+      ],
+      "grade": "C",
+      "note": {
+        "en": "Marra (1970): the works began on 26 October 1964 with soundings and test piles and were finished in spring 1965; root piles 25 m deep under the 7.50 × 7.50 m footing, a reinforced floor at ground level and grouted steel bars in the walls, with the tower monitored by plumb lines from October 1964 to April 1966. The 2023 report gives 1964–1966 for the works and a 10 cm concrete lining inside from +2.80 to +10.40 m; it also notes that the archive does not show which design was carried out. No reinforcement is visible and the form did not change.",
+        "it": "Marra (1970): i lavori iniziarono il 26 ottobre 1964 con sondaggi e pali di prova e furono ultimati nella primavera del 1965; pali radice profondi 25 m sotto la fondazione di 7,50 × 7,50 m, un solaio armato al piano terreno e barre d'acciaio cementate nelle murature, con la torre controllata da piombi dall'ottobre 1964 all'aprile 1966. La relazione del 2023 indica il 1964–1966 per i lavori e una foderatura interna in c.a. di 10 cm da +2,80 a +10,40 m; nota anche che in archivio non risulta quale progetto fu eseguito. Nessun rinforzo è visibile e la forma non cambiò."
+      }
+    },
+    {
+      "id": "bt-burano-campanile-acceptance",
+      "label": {
+        "en": "Acceptance test of the San Martino consolidation",
+        "it": "Collaudo del consolidamento di San Martino"
+      },
+      "kind": "inspection",
+      "earliest": "1970-10",
+      "latest": "1970-10",
+      "location": [
+        12.41848,
+        45.48402
+      ],
+      "placement": "standing",
+      "osm": "https://www.openstreetmap.org/way/176657615",
+      "primary": "https://associazionegeotecnica.it/wp-content/uploads/2011/04/rig_1971_4_255.pdf",
+      "sources": [
+        "https://associazionegeotecnica.it/wp-content/uploads/2011/04/rig_1971_4_255.pdf",
+        "https://it.wikipedia.org/wiki/Chiesa_di_San_Martino_(Venezia,_Burano)"
+      ],
+      "grade": "C",
+      "note": {
+        "en": "Marra (1970): the works were tested and accepted in October 1970, with no movement or fatigue seen after their completion. Wikipedia's ending date of 1970 matches this test, not the works.",
+        "it": "Marra (1970): il collaudo dei lavori fu eseguito nell'ottobre 1970, senza movimenti né segni di fatica dopo la loro ultimazione. La data finale del 1970 in Wikipedia coincide con questo collaudo, non con i lavori."
+      }
+    },
+    {
+      "id": "bt-burano-cappuccine",
+      "label": {
+        "en": "Santa Maria delle Grazie (Cappuccine), Burano",
+        "it": "Santa Maria delle Grazie (Cappuccine), Burano"
+      },
+      "kind": "construction",
+      "earliest": "1533",
+      "latest": "1533",
+      "location": [
+        12.41722,
+        45.48382
+      ],
+      "placement": "standing",
+      "osm": "https://www.openstreetmap.org/way/176657496",
+      "primary": "https://it.wikipedia.org/wiki/Burano",
+      "sources": [
+        "https://it.wikipedia.org/wiki/Burano",
+        "https://www.openstreetmap.org/way/176657496"
+      ],
+      "grade": "C",
+      "note": {
+        "en": "Church built in 1533 with a convent beside it. Closed in 1806, then used as a boatyard and a workshop for carnival floats, and reopened after restoration in 2006. Absent in 1500, present from c. 1729. The convent's extent after 1806 is not established.",
+        "it": "Chiesa costruita nel 1533 con accanto un monastero. Chiusa nel 1806, poi usata come squero e laboratorio per carri di carnevale, riaperta dopo il restauro nel 2006. Assente nel 1500, presente dal 1729 circa. L'estensione del monastero dopo il 1806 non è accertata."
+      }
+    },
+    {
+      "id": "bt-burano-san-mauro",
+      "label": {
+        "en": "San Mauro and San Vito, Burano",
+        "it": "San Mauro e San Vito, Burano"
+      },
+      "kind": "demolition",
+      "earliest": "1806",
+      "latest": null,
+      "location": [
+        12.4175,
+        45.4858
+      ],
+      "placement": "label-only",
+      "primary": "https://it.wikipedia.org/wiki/Burano",
+      "sources": [
+        "https://it.wikipedia.org/wiki/Burano"
+      ],
+      "grade": "C",
+      "note": {
+        "en": "San Mauro, by tradition of the 9th century, had a convent where the nuns of San Vito were gathered in 1768; San Vito had a new church in the 16th century. San Mauro was suppressed in 1806. When either church was demolished is not established. The point marks the San Mauro quarter only; place no geometry until a historical fit.",
+        "it": "San Mauro, per tradizione del IX secolo, aveva un monastero dove nel 1768 furono riunite le monache di San Vito; San Vito ebbe una nuova chiesa nel Cinquecento. San Mauro fu soppresso nel 1806. Non è accertato quando le due chiese furono demolite. Il punto indica solo il sestiere di San Mauro; nessuna geometria prima di un adattamento storico."
+      }
+    },
+    {
+      "id": "bt-burano-santa-barbara",
+      "label": {
+        "en": "Santa Barbara's relics brought to an oratory, Burano",
+        "it": "Reliquie di santa Barbara portate in un oratorio, Burano"
+      },
+      "kind": "presence",
+      "earliest": null,
+      "latest": "1811-03",
+      "location": [
+        12.41831,
+        45.48423
+      ],
+      "placement": "label-only",
+      "primary": "https://it.wikipedia.org/wiki/Burano",
+      "sources": [
+        "https://it.wikipedia.org/wiki/Burano"
+      ],
+      "grade": "C",
+      "note": {
+        "en": "In March 1811 Santa Barbara's relics were brought from the suppressed San Giovanni Evangelista of Torcello to an oratory beside San Martino, so the oratory stood by then; when it was built is not given. Its form and footprint are not described; the point is the present chapel and is label-only.",
+        "it": "Nel marzo 1811 le reliquie di santa Barbara furono portate dal soppresso San Giovanni Evangelista di Torcello in un oratorio accanto a San Martino, che quindi esisteva a quella data; quando fu costruito non è detto. Forma e sagoma non sono descritte; il punto è la cappella attuale ed è solo un'etichetta."
+      }
+    },
+    {
+      "id": "bt-burano-santa-barbara-fire-1925",
+      "label": {
+        "en": "Santa Barbara's oratory destroyed by fire",
+        "it": "Incendio dell'oratorio di Santa Barbara"
+      },
+      "kind": "demolition",
+      "earliest": "1925",
+      "latest": "1925",
+      "location": [
+        12.41831,
+        45.48423
+      ],
+      "placement": "label-only",
+      "primary": "https://it.wikipedia.org/wiki/Burano",
+      "sources": [
+        "https://it.wikipedia.org/wiki/Burano"
+      ],
+      "grade": "C",
+      "note": {
+        "en": "The oratory of 1811 was destroyed by fire in 1925.",
+        "it": "L'oratorio del 1811 fu distrutto da un incendio nel 1925."
+      }
+    },
+    {
+      "id": "bt-burano-santa-barbara-chapel",
+      "label": {
+        "en": "Chapel of Santa Barbara rebuilt",
+        "it": "Ricostruzione della cappella di Santa Barbara"
+      },
+      "kind": "construction",
+      "earliest": "1925",
+      "latest": null,
+      "location": [
+        12.41831,
+        45.48423
+      ],
+      "placement": "standing",
+      "osm": "https://www.openstreetmap.org/way/176657686",
+      "primary": "https://it.wikipedia.org/wiki/Burano",
+      "sources": [
+        "https://it.wikipedia.org/wiki/Burano",
+        "https://www.openstreetmap.org/way/176657686"
+      ],
+      "grade": "C",
+      "note": {
+        "en": "After the fire a one-altar chapel was rebuilt for the relics, with a 17th-century altar front from San Giovanni Evangelista and oak panels from Santa Fosca. The completion date is not given. The present footprint applies to this chapel only.",
+        "it": "Dopo l'incendio fu ricostruita una cappella a un solo altare per le reliquie, con un paliotto seicentesco da San Giovanni Evangelista e dossali di quercia da Santa Fosca. La data di completamento non è indicata. La sagoma attuale vale solo per questa cappella."
+      }
+    },
+    {
+      "id": "bt-burano-lace-school-1872",
+      "label": {
+        "en": "Lace school in the Podestà's palace, Burano",
+        "it": "Scuola di merletti nel palazzo del podestà, Burano"
+      },
+      "kind": "change-of-use",
+      "earliest": "1872",
+      "latest": "1872",
+      "location": [
+        12.41872,
+        45.48473
+      ],
+      "placement": "standing",
+      "osm": "https://www.openstreetmap.org/node/2173397106",
+      "primary": "https://archive.org/details/larestaurationde00verh/page/n5/mode/2up",
+      "sources": [
+        "https://archive.org/details/larestaurationde00verh/page/n5/mode/2up",
+        "https://it.wikipedia.org/wiki/Museo_del_merletto_(Burano)",
+        "https://it.wikipedia.org/wiki/Burano",
+        "https://archive.org/details/leisoledellalagu08molmuoft/page/n113/mode/2up",
+        "https://www.openstreetmap.org/node/2173397106"
+      ],
+      "grade": "C",
+      "note": {
+        "en": "After the hard winter of 1872, Paolo Fambri and Countess Andriana Marcello founded the lace school and bought the first floor of an old palace for it (Verhaegen 1902). It occupied the small palace of the Podestà in Piazza Galuppi from 1872 to 1970; the Lace Museum opened there in 1981 and reopened after restoration in 2011. Wikipedia says the palace once had a crenellated turret, clock and civic bell; their loss is undated. A change of use, not a new footprint.",
+        "it": "Dopo il duro inverno del 1872 Paolo Fambri e la contessa Andriana Marcello fondarono la scuola di merletti e comprarono per essa il primo piano di un antico palazzo (Verhaegen 1902). Occupò il palazzetto del podestà in piazza Galuppi dal 1872 al 1970; il Museo del merletto vi aprì nel 1981 e riaprì dopo un restauro nel 2011. Wikipedia dice che il palazzo aveva un tempo una torretta merlata, un orologio e una campana civica; la loro perdita non è datata. È un cambio d'uso, non una nuova sagoma."
+      }
+    },
+    {
+      "id": "bt-ponte-mazzorbo-burano",
+      "label": {
+        "en": "Wooden bridge between Mazzorbo and Burano",
+        "it": "Ponte di legno tra Mazzorbo e Burano"
+      },
+      "kind": "construction",
+      "earliest": null,
+      "latest": "1837",
+      "location": [
+        12.41423,
+        45.48786
+      ],
+      "placement": "label-only",
+      "osm": "https://www.openstreetmap.org/way/586453951",
+      "primary": "https://archive.org/details/ilfioredivenezia01paol/page/n152/mode/2up",
+      "sources": [
+        "https://archive.org/details/ilfioredivenezia01paol/page/n152/mode/2up",
+        "https://archive.org/details/veneziaelesuelag22corr/page/n538/mode/2up",
+        "https://archive.org/details/leisoledellalagu08molmuoft/page/n113/mode/2up",
+        "https://www.openstreetmap.org/way/586453951"
+      ],
+      "grade": "C",
+      "note": {
+        "en": "In 1837 Paoletti calls it a wooden bridge recently built, as there had been in the past (p. 128). The 1847 guide says the islands are joined by a wooden bridge, and Molmenti and Mantovani (1904) describe a long, narrow wooden bridge. Its first date is not established, and today's Ponte Longo is not dated in the sources read. The point is today's bridge and is label-only; the 19th-century line is to be fitted.",
+        "it": "Nel 1837 Paoletti lo dice un ponte di legno costruito di recente, come era stato in antico (p. 128). La guida del 1847 dice le isole congiunte da un ponte di legno, e Molmenti e Mantovani (1904) descrivono un ponte di legno lungo e stretto. La prima data non è accertata e l'attuale Ponte Longo non è datato nelle fonti lette. Il punto è il ponte di oggi ed è solo un'etichetta; il tracciato ottocentesco va adattato."
+      }
+    },
+    {
+      "id": "bt-sc-mazzorbo-church",
+      "label": {
+        "en": "Santa Caterina, Mazzorbo, rebuilt",
+        "it": "Santa Caterina di Mazzorbo, ricostruzione"
+      },
+      "kind": "construction",
+      "earliest": "1283",
+      "latest": "1291",
+      "location": [
+        12.40579,
+        45.48397
+      ],
+      "placement": "standing",
+      "osm": "https://www.openstreetmap.org/way/176654997",
+      "primary": "https://it.wikipedia.org/wiki/Chiesa_dei_Santi_Pietro_e_Caterina_(Venezia)",
+      "sources": [
+        "https://it.wikipedia.org/wiki/Chiesa_dei_Santi_Pietro_e_Caterina_(Venezia)",
+        "https://it.wikipedia.org/wiki/Mazzorbo"
+      ],
+      "grade": "C",
+      "note": {
+        "en": "Wikipedia records a rebuilding of 1283–1291 with a ship's-keel ceiling. Single nave, square apse, entered through an atrium that belonged to the convent. Tradition places a first church in 783 or 785. Present in c. 1346 and every later edition.",
+        "it": "Wikipedia riporta una ricostruzione del 1283–1291 con soffitto a carena di nave. Navata unica, abside quadrata, ingresso da un atrio che apparteneva al monastero. La tradizione colloca una prima chiesa nel 783 o 785. Presente nel 1346 circa e in tutte le edizioni successive."
+      }
+    },
+    {
+      "id": "bt-sc-mazzorbo-bell-1318",
+      "label": {
+        "en": "Bell of 1318, Santa Caterina, Mazzorbo",
+        "it": "Campana del 1318, Santa Caterina di Mazzorbo"
+      },
+      "kind": "dated-fitting",
+      "earliest": "1318",
+      "latest": "1318",
+      "location": [
+        12.40601,
+        45.48388
+      ],
+      "placement": "standing",
+      "osm": "https://www.openstreetmap.org/way/176655086",
+      "primary": "https://it.wikipedia.org/wiki/Mazzorbo",
+      "sources": [
+        "https://it.wikipedia.org/wiki/Mazzorbo",
+        "https://it.wikipedia.org/wiki/Chiesa_dei_Santi_Pietro_e_Caterina_(Venezia)"
+      ],
+      "grade": "C",
+      "note": {
+        "en": "A bell signed by Magister Lucas and dated 1318 hangs in the tower. It dates the bell, not the tower.",
+        "it": "Nella torre pende una campana firmata da Magister Lucas e datata 1318. Data la campana, non la torre."
+      }
+    },
+    {
+      "id": "bt-sc-mazzorbo-campanile",
+      "label": {
+        "en": "Bell tower of Santa Caterina, Mazzorbo, restored",
+        "it": "Campanile di Santa Caterina, Mazzorbo, restauro"
+      },
+      "kind": "restoration",
+      "earliest": "1762",
+      "latest": "1762",
+      "location": [
+        12.40601,
+        45.48388
+      ],
+      "placement": "standing",
+      "osm": "https://www.openstreetmap.org/way/176655086",
+      "primary": "https://it.wikipedia.org/wiki/Chiesa_dei_Santi_Pietro_e_Caterina_(Venezia)",
+      "sources": [
+        "https://it.wikipedia.org/wiki/Chiesa_dei_Santi_Pietro_e_Caterina_(Venezia)",
+        "https://raw.githubusercontent.com/veniceprojectcenter/VPC_Cartography/319cba7b883454ee3f07c32db59cd1264f27d479/data/placements.csv"
+      ],
+      "grade": "C",
+      "note": {
+        "en": "Wikipedia says the tower, of unknown date, was part of the abbey and restored in 1762, when it had four bells. The woodcut shows a bell tower at Mazzorbo in 1500 (VPC 1228): presence B. Whether 1762 rebuilt the top is open, so the present dome is C from 1762 and the earlier top C from the woodcut silhouette.",
+        "it": "Wikipedia dice che la torre, di data ignota, faceva parte dell'abbazia e fu restaurata nel 1762, quando aveva quattro campane. La xilografia mostra un campanile a Mazzorbo nel 1500 (VPC 1228): presenza B. Se il 1762 abbia rifatto la cima resta aperto, quindi la cupola attuale è C dal 1762 e la cima precedente C dal profilo della xilografia."
+      }
+    },
+    {
+      "id": "bt-sc-mazzorbo-convent",
+      "label": {
+        "en": "Convent of Santa Caterina, Mazzorbo, demolished",
+        "it": "Monastero di Santa Caterina di Mazzorbo, demolizione"
+      },
+      "kind": "demolition",
+      "earliest": "1806",
+      "latest": "1837",
+      "location": [
+        12.4058,
+        45.4842
+      ],
+      "placement": "label-only",
+      "primary": "https://archive.org/details/ilfioredivenezia01paol/page/n152/mode/2up",
+      "sources": [
+        "https://archive.org/details/ilfioredivenezia01paol/page/n152/mode/2up",
+        "https://it.wikipedia.org/wiki/Chiesa_dei_Santi_Pietro_e_Caterina_(Venezia)",
+        "https://it.wikipedia.org/wiki/Complesso_residenziale_Giancarlo_De_Carlo_a_Mazzorbo"
+      ],
+      "grade": "C",
+      "note": {
+        "en": "Restored in 1712 and home to forty nuns in 1696. The decree of 28 July 1806 closed it with San Maffio (Wikipedia); the community moved to San Giovanni Evangelista of Torcello and only the church was kept (Paoletti 1837, p. 127). The convent's footprint is not established; the point is beside the church and label-only.",
+        "it": "Restaurato nel 1712, ospitava quaranta monache nel 1696. Il decreto del 28 luglio 1806 lo chiuse insieme a San Maffio (Wikipedia); la comunità passò in San Giovanni Evangelista di Torcello e si salvò solo la chiesa (Paoletti 1837, p. 127). La sagoma del monastero non è accertata; il punto è accanto alla chiesa ed è solo un'etichetta."
+      }
+    },
+    {
+      "id": "bt-sc-mazzorbo-restoration-1920s",
+      "label": {
+        "en": "Santa Caterina, Mazzorbo, restored",
+        "it": "Santa Caterina di Mazzorbo, restauro"
+      },
+      "kind": "restoration",
+      "earliest": "1920",
+      "latest": "1929",
+      "location": [
+        12.40579,
+        45.48397
+      ],
+      "placement": "standing",
+      "osm": "https://www.openstreetmap.org/way/176654997",
+      "primary": "https://it.wikipedia.org/wiki/Chiesa_dei_Santi_Pietro_e_Caterina_(Venezia)",
+      "sources": [
+        "https://it.wikipedia.org/wiki/Chiesa_dei_Santi_Pietro_e_Caterina_(Venezia)"
+      ],
+      "grade": "C",
+      "note": {
+        "en": "Major restoration in the 1920s. The form is taken as unchanged.",
+        "it": "Importante restauro negli anni Venti del Novecento. La forma si considera invariata."
+      }
+    },
+    {
+      "id": "bt-mazzorbo-san-michele",
+      "label": {
+        "en": "San Michele Arcangelo, Mazzorbo, demolished",
+        "it": "San Michele Arcangelo di Mazzorbo, demolizione"
+      },
+      "kind": "demolition",
+      "earliest": "1806",
+      "latest": "1837",
+      "location": [
+        12.41183,
+        45.48879
+      ],
+      "placement": "label-only",
+      "osm": "https://www.openstreetmap.org/way/176655155",
+      "primary": "https://archive.org/details/ilfioredivenezia01paol/page/n152/mode/2up",
+      "sources": [
+        "https://archive.org/details/ilfioredivenezia01paol/page/n152/mode/2up",
+        "https://it.wikipedia.org/wiki/Mazzorbo",
+        "https://archive.org/details/leisoledellalagu08molmuoft/page/n113/mode/2up"
+      ],
+      "grade": "C",
+      "note": {
+        "en": "The last parish church of the eastern island, kept up by a confraternity from 1747, was demolished shortly before 1837, after Santa Caterina became the parish (Paoletti). Its bell tower survives near the island's north-east corner; the point is that tower and is label-only for the church, whose footprint is not established. Molmenti and Mantovani (1904) mention an old bell tower struck by lightning, probably this one.",
+        "it": "L'ultima parrocchiale dell'isola orientale, sostenuta da una confraternita dal 1747, fu demolita poco prima del 1837, dopo che Santa Caterina divenne parrocchia (Paoletti). Il campanile sopravvive presso l'angolo nord-orientale dell'isola; il punto è quella torre ed è solo un'etichetta per la chiesa, la cui sagoma non è accertata. Molmenti e Mantovani (1904) ricordano un vecchio campanile colpito dal fulmine, probabilmente questo."
+      }
+    },
+    {
+      "id": "bt-mazzorbo-convents",
+      "label": {
+        "en": "Convents of Mazzorbo suppressed and pulled down",
+        "it": "Soppressione e demolizione dei monasteri di Mazzorbo"
+      },
+      "kind": "demolition",
+      "earliest": "1806",
+      "latest": "1837",
+      "location": [
+        12.40844,
+        45.4863
+      ],
+      "placement": "label-only",
+      "primary": "https://archive.org/details/ilfioredivenezia01paol/page/n152/mode/2up",
+      "sources": [
+        "https://archive.org/details/ilfioredivenezia01paol/page/n152/mode/2up",
+        "https://archive.org/details/veneziaelesuelag22corr/page/n538/mode/2up",
+        "https://it.wikipedia.org/wiki/Mazzorbo",
+        "https://it.wikipedia.org/wiki/Complesso_residenziale_Giancarlo_De_Carlo_a_Mazzorbo"
+      ],
+      "grade": "C",
+      "note": {
+        "en": "Paoletti (1837, pp. 127–128): San Matteo, founded by nuns from Costanziaco in 1298, was merged into the Celestia in 1806; Santa Maria della Valverde was suppressed in 1810 and only its bare walls stood; the Capuchin hermit nuns' Santa Maria di Mazzorbo (church 1630, convent 1689) was destroyed after 1810; 'everything in Mazzorbo has perished'. In 1847 the island had few traces and many orchards. All stood in c. 1729, at positions not established. Paoletti dates Valverde's foundation to c. 1380, Wikipedia to the 13th century.",
+        "it": "Paoletti (1837, pp. 127–128): San Matteo, fondato nel 1298 da monache venute da Costanziaco, fu concentrato nella Celestia nel 1806; Santa Maria della Valverde fu soppressa nel 1810 e ne restavano le nude muraglie; Santa Maria di Mazzorbo delle eremite cappuccine (chiesa 1630, monastero 1689) fu distrutta dopo il 1810; «tutto in Mazorbo è perito». Nel 1847 l'isola conservava poche tracce e molti orti. Tutti erano presenti nel 1729 circa, in posizioni non accertate. Paoletti data la fondazione di Valverde al 1380 circa, Wikipedia al Duecento."
+      }
+    },
+    {
+      "id": "bt-mazzorbetto-fort",
+      "label": {
+        "en": "Sant'Eufemia, Mazzorbetto, turned into a fort",
+        "it": "Sant'Eufemia di Mazzorbetto trasformata in forte"
+      },
+      "kind": "change-of-use",
+      "earliest": "1807",
+      "latest": "1837",
+      "location": [
+        12.41174,
+        45.49067
+      ],
+      "placement": "label-only",
+      "osm": "https://www.openstreetmap.org/way/176655262",
+      "primary": "https://archive.org/details/ilfioredivenezia01paol/page/n152/mode/2up",
+      "sources": [
+        "https://archive.org/details/ilfioredivenezia01paol/page/n152/mode/2up",
+        "https://it.wikipedia.org/wiki/Mazzorbetto",
+        "https://www.openstreetmap.org/way/176655262"
+      ],
+      "grade": "C",
+      "note": {
+        "en": "Sant'Eufemia, by tradition founded in 900, was closed in 1810 and turned to military use, with a fortification planned (Paoletti 1837). Wikipedia dates the fort, begun by the French, to 1807; it was abandoned until 1981 and is now a scout base. The point is today's fort building and is label-only: the fort's 19th-century form and the convent's site are not established.",
+        "it": "Sant'Eufemia, per tradizione fondata nel 900, fu chiusa nel 1810 e destinata a usi militari, con il progetto di una fortificazione (Paoletti 1837). Wikipedia data il forte, iniziato dai francesi, al 1807; rimase abbandonato fino al 1981 ed è oggi una base scout. Il punto è l'edificio attuale del forte ed è solo un'etichetta: la forma ottocentesca del forte e il sito del monastero non sono accertati."
+      }
+    },
+    {
+      "id": "bt-mazzorbo-canal-1927",
+      "label": {
+        "en": "Canal cut through Santa Caterina island, Mazzorbo",
+        "it": "Canale scavato nell'isola di Santa Caterina, Mazzorbo"
+      },
+      "kind": "water",
+      "earliest": "1927",
+      "latest": "1927",
+      "location": [
+        12.4035,
+        45.4842
+      ],
+      "placement": "label-only",
+      "primary": "https://it.wikipedia.org/wiki/Mazzorbo",
+      "sources": [
+        "https://it.wikipedia.org/wiki/Mazzorbo"
+      ],
+      "grade": "C",
+      "note": {
+        "en": "A continuation of the Mazzorbo canal dug in 1927 split the island of Santa Caterina and formed a third, uninhabited islet. The point is approximate; trace the line on the orthophoto of 1994–1998.",
+        "it": "Un prolungamento del canale di Mazzorbo scavato nel 1927 tagliò in due l'isola di Santa Caterina e formò un terzo isolotto disabitato. Il punto è approssimato; il tracciato va ricavato dall'ortofoto del 1994–1998."
+      }
+    },
+    {
+      "id": "bt-mazzorbo-1930s-houses",
+      "label": {
+        "en": "1930s houses and 'casermette', Mazzorbo",
+        "it": "Case degli anni Trenta e «casermette», Mazzorbo"
+      },
+      "kind": "construction",
+      "earliest": "1930",
+      "latest": "1939",
+      "location": [
+        12.4105,
+        45.4872
+      ],
+      "placement": "label-only",
+      "primary": "https://it.wikipedia.org/wiki/Complesso_residenziale_Giancarlo_De_Carlo_a_Mazzorbo",
+      "sources": [
+        "https://it.wikipedia.org/wiki/Complesso_residenziale_Giancarlo_De_Carlo_a_Mazzorbo"
+      ],
+      "grade": "C",
+      "note": {
+        "en": "On the Burano side of Mazzorbo five two-family houses were built in the 1930s and later demolished, and small illegal houses, the 'casermette', grew around them; their residents refused to move into De Carlo's housing and they were not demolished. Dates of demolition and the casermette's extent in 1997 are to be read from the dated flights.",
+        "it": "Sul lato di Mazzorbo verso Burano furono costruite negli anni Trenta cinque case bifamiliari, poi demolite, e intorno sorsero piccole abitazioni abusive, le «casermette»; i loro abitanti rifiutarono di trasferirsi nelle case di De Carlo e non furono demolite. Le date di demolizione e l'estensione delle casermette nel 1997 vanno lette sui voli datati."
+      }
+    },
+    {
+      "id": "bt-mazzorbo-iacp-housing",
+      "label": {
+        "en": "IACP housing by Giancarlo De Carlo, Mazzorbo",
+        "it": "Case IACP di Giancarlo De Carlo, Mazzorbo"
+      },
+      "kind": "construction",
+      "earliest": "1984",
+      "latest": "1995",
+      "location": [
+        12.4105,
+        45.4872
+      ],
+      "placement": "label-only",
+      "primary": "https://censimentoarchitetturecontemporanee.cultura.gov.it/scheda-opera?id=1259",
+      "sources": [
+        "https://censimentoarchitetturecontemporanee.cultura.gov.it/scheda-opera?id=1259",
+        "https://it.wikipedia.org/wiki/Complesso_residenziale_Giancarlo_De_Carlo_a_Mazzorbo",
+        "http://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_bn_94.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.4080%2C45.4820%2C12.4230%2C45.4900&width=1000&height=750&format=image%2Fpng&styles=&request=GetMap&layers=OI.ORTOIMMAGINI.1994.32"
+      ],
+      "grade": "C",
+      "note": {
+        "en": "Approved in 1984; the first houses were finished in summer 1985 (Wikipedia), and the census gives execution 1986–1995: a first lot of 36 dwellings along a central spine, then 15 more. Two and three storeys, never above 10 m, brick with coloured render and pitched roofs in coppi. The national orthophoto of 1994–1998 shows housing there, corroborating presence within that window (C). The point is approximate; take outlines from the orthophoto and OpenStreetMap.",
+        "it": "Approvato nel 1984; le prime case furono ultimate nell'estate 1985 (Wikipedia), e il censimento indica l'esecuzione nel 1986–1995: un primo lotto di 36 alloggi lungo una spina centrale, poi altri 15. Due e tre piani, mai oltre 10 m, muratura in mattoni con intonaco colorato e tetti a falde in coppi. L'ortofoto nazionale del 1994–1998 vi mostra le case, a conferma della presenza in quella finestra (C). Il punto è approssimato; le sagome vanno prese dall'ortofoto e da OpenStreetMap."
+      }
+    },
+    {
+      "id": "bt-torcello-san-giovanni",
+      "label": {
+        "en": "San Giovanni Evangelista, Torcello, demolished",
+        "it": "San Giovanni Evangelista di Torcello, demolizione"
+      },
+      "kind": "demolition",
+      "earliest": "1811",
+      "latest": "1871",
+      "location": [
+        12.41774,
+        45.49713
+      ],
+      "placement": "label-only",
+      "primary": "https://archive.org/details/torcelloanticaem00batt/page/n67/mode/2up",
+      "sources": [
+        "https://archive.org/details/torcelloanticaem00batt/page/n67/mode/2up",
+        "https://archive.org/details/ilfioredivenezia01paol/page/n152/mode/2up",
+        "https://it.wikipedia.org/wiki/Burano",
+        "https://commons.wikimedia.org/wiki/File:Torcello_mappa.jpg"
+      ],
+      "grade": "C",
+      "note": {
+        "en": "The nunnery took in the nuns of Santa Caterina di Mazzorbo in 1806 (Paoletti); Santa Barbara's relics left it for Burano in March 1811 (Wikipedia). By 1871 only a grassed site remained, destroyed 'in recent years' (Battaglini, p. 58). The 1688 plan draws the “Mon.ro di S. Zuane” east of the Rio di San Zuane, beside the Rio Cavato da Dietro il Domo. Label-only until that plan is fitted.",
+        "it": "Il monastero accolse nel 1806 le monache di Santa Caterina di Mazzorbo (Paoletti); le reliquie di santa Barbara ne partirono per Burano nel marzo 1811 (Wikipedia). Nel 1871 ne restava solo il sito coperto d'erba, distrutto «in questi ultimi anni» (Battaglini, p. 58). La pianta del 1688 disegna il «Mon.ro di S. Zuane» a est del rio di San Zuane, presso il rio Cavato da Dietro il Domo. Solo etichetta finché la pianta non è adattata."
+      }
+    },
+    {
+      "id": "bt-torcello-borgognoni",
+      "label": {
+        "en": "San Tommaso dei Borgognoni, Torcello, in ruins",
+        "it": "San Tommaso dei Borgognoni di Torcello in rovina"
+      },
+      "kind": "demolition",
+      "earliest": null,
+      "latest": "1825",
+      "location": [
+        12.41774,
+        45.49713
+      ],
+      "placement": "label-only",
+      "primary": "https://archive.org/details/torcelloanticaem00batt/page/n97/mode/1up",
+      "sources": [
+        "https://archive.org/details/torcelloanticaem00batt/page/n97/mode/1up",
+        "https://commons.wikimedia.org/wiki/File:Torcello_mappa.jpg"
+      ],
+      "grade": "C",
+      "note": {
+        "en": "In 1825 a carved slab was taken “from the ruins of the church of San Tommaso dei Borgognoni” to replace the cathedral's lost bishop's throne (Battaglini, p. 86), so the church was in ruins by 1825. A plan of Torcello dated 12 March 1688 (ASVe, Savi ed Esecutori alle Acque, on Commons) draws the Borgognoni complex with a garden at the corner of the Rio di Borgognoni and the Canal di Borgognoni. Label-only until the plan is fitted.",
+        "it": "Nel 1825 una formella scolpita fu tolta «dalle rovine della chiesa di S. Tommaso dei Borgognoni» per sostituire la cattedra vescovile perduta della cattedrale (Battaglini, p. 86), quindi la chiesa era in rovina entro il 1825. Una pianta di Torcello del 12 marzo 1688 (Archivio di Stato di Venezia, Savi ed Esecutori alle Acque, su Commons) disegna il complesso dei Borgognoni con un giardino all'angolo tra il rio di Borgognoni e il canal di Borgognoni. Solo etichetta finché la pianta non è adattata."
+      }
+    },
+    {
+      "id": "bt-torcello-borgognoni-foundations",
+      "label": {
+        "en": "Foundations of the Borgognoni, Torcello",
+        "it": "Fondamenta dei Borgognoni, Torcello"
+      },
+      "kind": "presence",
+      "earliest": "1871",
+      "latest": "1871",
+      "location": [
+        12.41774,
+        45.49713
+      ],
+      "placement": "label-only",
+      "primary": "https://archive.org/details/torcelloanticaem00batt/page/n67/mode/2up",
+      "sources": [
+        "https://archive.org/details/torcelloanticaem00batt/page/n67/mode/2up"
+      ],
+      "grade": "C",
+      "note": {
+        "en": "In 1871 only the strong foundations of the Borgognoni church and convent remained (Battaglini, p. 58). The ruin is attested in 1825 and the foundations in 1871; how much of it stood in between is open.",
+        "it": "Nel 1871 della chiesa e del convento dei Borgognoni restavano solo le robuste fondamenta (Battaglini, p. 58). La rovina è attestata nel 1825 e le fondamenta nel 1871; quanto ne restasse nel frattempo resta aperto."
+      }
+    },
+    {
+      "id": "bt-torcello-santantonio",
+      "label": {
+        "en": "Sant'Antonio abate, Torcello, gone",
+        "it": "Sant'Antonio abate di Torcello, scomparsa"
+      },
+      "kind": "demolition",
+      "earliest": "1806",
+      "latest": "1871",
+      "location": [
+        12.41774,
+        45.49713
+      ],
+      "placement": "label-only",
+      "primary": "https://archive.org/details/torcelloanticaem00batt/page/n67/mode/2up",
+      "sources": [
+        "https://archive.org/details/torcelloanticaem00batt/page/n67/mode/2up",
+        "https://asve.arianna4.cloud/patrimonio/bb40afaf-2e31-4afd-9ed8-aebea133a9bf"
+      ],
+      "grade": "C",
+      "note": {
+        "en": "The fonds of the nunnery runs to 1806. By 1871 'only the name' was left (Battaglini, p. 59). Position not established: label-only.",
+        "it": "Il fondo del monastero arriva al 1806. Nel 1871 ne restava «solo il nome» (Battaglini, p. 59). Posizione non accertata: solo etichetta."
+      }
+    },
+    {
+      "id": "bt-torcello-pretorio",
+      "label": {
+        "en": "Palazzo Pretorio, Torcello, gone",
+        "it": "Palazzo pretorio di Torcello, scomparsa"
+      },
+      "kind": "demolition",
+      "earliest": null,
+      "latest": "1871",
+      "location": [
+        12.4185,
+        45.49847
+      ],
+      "placement": "label-only",
+      "primary": "https://archive.org/details/torcelloanticaem00batt/page/n83/mode/2up",
+      "sources": [
+        "https://archive.org/details/torcelloanticaem00batt/page/n83/mode/2up",
+        "https://torcello.visitmuve.it/en/building-and-history/",
+        "https://archive.org/details/veneziaelesuelag22corr/page/n538/mode/2up"
+      ],
+      "grade": "C",
+      "note": {
+        "en": "The Podestà's palace stood between the Palazzo del Consiglio and the Palazzo dell'Archivio. Partly collapsed and partly pulled down, it had disappeared by 1871, leaving one arch (Battaglini, p. 74); the museum also says it had been destroyed before 1887. The 1847 guide mentions part of the public palace with a turret and a loggia reached by steps, which may be the Consiglio. The point lies between the two surviving palaces and is label-only.",
+        "it": "Il palazzo del podestà sorgeva tra il palazzo del Consiglio e quello dell'Archivio. In parte crollato e in parte atterrato, nel 1871 era scomparso lasciando un arco (Battaglini, p. 74); anche il museo lo dice distrutto prima del 1887. La guida del 1847 ricorda parte del pubblico palagio con una torricella e una loggia con gradinata, forse il Consiglio. Il punto è tra i due palazzi superstiti ed è solo un'etichetta."
+      }
+    },
+    {
+      "id": "bt-torcello-consiglio",
+      "label": {
+        "en": "Palazzo del Consiglio, Torcello, restored as a museum",
+        "it": "Palazzo del Consiglio di Torcello, restauro e museo"
+      },
+      "kind": "restoration",
+      "earliest": "1870",
+      "latest": "1872",
+      "location": [
+        12.41827,
+        45.49849
+      ],
+      "placement": "standing",
+      "osm": "https://www.openstreetmap.org/way/176657628",
+      "primary": "https://torcello.visitmuve.it/en/building-and-history/",
+      "sources": [
+        "https://torcello.visitmuve.it/en/building-and-history/",
+        "https://it.wikipedia.org/wiki/Museo_provinciale_di_Torcello",
+        "https://archive.org/details/torcelloanticaem00batt/page/n83/mode/2up",
+        "https://www.openstreetmap.org/way/176657628"
+      ],
+      "grade": "C",
+      "note": {
+        "en": "A 14th-century Gothic building of two storeys on a rectangular plan, with a small tower on the south side keeping the clock bell of 1414, an external stair and two Gothic trefoil two-light windows on the west front (Wikipedia). Battaglini (1871) describes the upper floor partitioned and the ground floor used as an ox stable. Prefect Luigi Torelli bought and restored it in 1870 and gave it to the Province in 1872; restored again in 1972–1974 and 2005–2006.",
+        "it": "Edificio gotico trecentesco a due piani su pianta rettangolare, con una piccola torre sul lato sud che conserva la campana dell'orologio del 1414, una scala esterna e due bifore gotiche trilobate sulla facciata ovest (Wikipedia). Battaglini (1871) descrive il piano superiore tramezzato e il pianterreno usato come stalla per buoi. Il prefetto Luigi Torelli lo acquistò e restaurò nel 1870 e lo donò alla Provincia nel 1872; nuovi restauri nel 1972–1974 e nel 2005–2006."
+      }
+    },
+    {
+      "id": "bt-torcello-archivio",
+      "label": {
+        "en": "Palazzo dell'Archivio, Torcello, restored",
+        "it": "Palazzo dell'Archivio di Torcello, restauro"
+      },
+      "kind": "restoration",
+      "earliest": "1887",
+      "latest": "1889",
+      "location": [
+        12.41872,
+        45.49845
+      ],
+      "placement": "standing",
+      "osm": "https://www.openstreetmap.org/way/132932927",
+      "primary": "https://torcello.visitmuve.it/en/building-and-history/",
+      "sources": [
+        "https://torcello.visitmuve.it/en/building-and-history/",
+        "https://archive.org/details/torcelloanticaem00batt/page/n83/mode/2up",
+        "https://it.wikipedia.org/wiki/Museo_provinciale_di_Torcello",
+        "https://www.openstreetmap.org/way/132932927"
+      ],
+      "grade": "C",
+      "note": {
+        "en": "A public building with a ground-floor loggia of the 11th–12th century. In 1871 its stair and turret were gone and large cracks threatened collapse (Battaglini). Cesare Augusto Levi bought and restored it in 1887; the provincial museum opened on 14 May 1889. Restored again and reopened in 1990. Stair and turret before 1871 rest on an old engraving that Battaglini cites: C.",
+        "it": "Edificio pubblico con loggia al pianterreno dell'XI–XII secolo. Nel 1871 la gradinata e la torricella erano scomparse e grandi crepe ne minacciavano il crollo (Battaglini). Cesare Augusto Levi lo acquistò e restaurò nel 1887; il museo provinciale fu inaugurato il 14 maggio 1889. Nuovo restauro e riapertura nel 1990. Gradinata e torricella prima del 1871 si basano su un'antica incisione citata da Battaglini: C."
+      }
+    },
+    {
+      "id": "bt-torcello-roofs-1851",
+      "label": {
+        "en": "Torcello cathedral group seen from the bell tower",
+        "it": "Il gruppo della cattedrale di Torcello visto dal campanile"
+      },
+      "kind": "appearance",
+      "earliest": "1851",
+      "latest": "1853",
+      "location": [
+        12.41932,
+        45.49833
+      ],
+      "placement": "standing",
+      "osm": "https://www.openstreetmap.org/way/132937433",
+      "primary": "https://www.lancaster.ac.uk/fass/ruskin/eSoV/texts/vol10/vol10p18.html",
+      "sources": [
+        "https://www.lancaster.ac.uk/fass/ruskin/eSoV/texts/vol10/vol10p18.html",
+        "https://archive.org/details/leisoledellalagu08molmuoft/page/n132/mode/2up",
+        "https://it.wikipedia.org/wiki/Museo_provinciale_di_Torcello",
+        "https://catalogo.beniculturali.it/detail/ArchitecturalOrLandscapeHeritage/0500267157",
+        "https://catalogo.beniculturali.it/detail/ArchitecturalOrLandscapeHeritage/0500267161",
+        "https://www.openstreetmap.org/way/132937433",
+        "https://www.openstreetmap.org/way/175718783",
+        "https://www.openstreetmap.org/way/176657543"
+      ],
+      "grade": "C",
+      "note": {
+        "en": "From the campanile Ruskin saw four buildings: two little larger than cottages, built of stone, one with a belfry; Santa Fosca with a flat red roof and rayed tiling; and the cathedral, a long central ridge with lateral slopes. Written in Venice in 1851–1852, published 1853. A written description, not a depiction: it supports the roof forms of the group in 1846 and c. 1863 at C, alongside the existing heritage records. Mosaic fragments were removed in 19th-century restorations (Museo di Torcello).",
+        "it": "Dal campanile Ruskin vide quattro edifici: due poco più grandi di casette, di pietra, uno con una piccola cella campanaria; Santa Fosca con un tetto piatto rosso a tegole raggiate; e la cattedrale, con un lungo colmo centrale e falde laterali. Scritto a Venezia nel 1851–1852, pubblicato nel 1853. È una descrizione scritta, non una raffigurazione: sostiene le forme dei tetti del gruppo nel 1846 e nel 1863 circa con grado C, insieme alle schede del catalogo già registrate. Frammenti di mosaico furono rimossi nei restauri ottocenteschi (Museo di Torcello)."
+      }
+    },
+    {
+      "id": "bt-sfd-observants-1453",
+      "label": {
+        "en": "San Francesco del Deserto restored by the Observants",
+        "it": "San Francesco del Deserto restaurato dagli Osservanti"
+      },
+      "kind": "restoration",
+      "earliest": "1453",
+      "latest": "1453",
+      "location": [
+        12.41719,
+        45.47358
+      ],
+      "placement": "standing",
+      "osm": "https://www.openstreetmap.org/way/75935317",
+      "primary": "https://archive.org/details/ilfioredivenezia01paol/page/n157/mode/2up",
+      "sources": [
+        "https://archive.org/details/ilfioredivenezia01paol/page/n157/mode/2up",
+        "https://archive.org/details/notiziestoriched00corn/page/n683/mode/1up"
+      ],
+      "grade": "C",
+      "note": {
+        "en": "After the conventual friars left, the Observants obtained the convent in 1453 and restored it (Paoletti 1837, p. 133); later it passed to the Reformed friars, sixteen of them in Paoletti's account. The church of 1228–1233 is in the northern-lagoon register (Corner, p. 602).",
+        "it": "Dopo l'abbandono dei conventuali, gli Osservanti ottennero il convento nel 1453 e lo restaurarono (Paoletti 1837, p. 133); passò poi ai Riformati, sedici religiosi secondo Paoletti. La chiesa del 1228–1233 è nel registro della laguna nord (Corner, p. 602)."
+      }
+    },
+    {
+      "id": "bt-sfd-powder-store",
+      "label": {
+        "en": "San Francesco del Deserto as a powder store",
+        "it": "San Francesco del Deserto polveriera"
+      },
+      "kind": "change-of-use",
+      "earliest": "1806",
+      "latest": "1858",
+      "location": [
+        12.41719,
+        45.47358
+      ],
+      "placement": "standing",
+      "osm": "https://www.openstreetmap.org/way/75935317",
+      "primary": "https://it.wikipedia.org/wiki/San_Francesco_del_Deserto",
+      "sources": [
+        "https://it.wikipedia.org/wiki/San_Francesco_del_Deserto",
+        "https://en.wikipedia.org/wiki/San_Francesco_del_Deserto"
+      ],
+      "grade": "C",
+      "note": {
+        "en": "Napoleonic soldiers occupied the island in 1806 and the friars left; the Austrians used it as a powder store until 1858. What was demolished or added then is not established.",
+        "it": "I soldati napoleonici occuparono l'isola nel 1806 e i frati partirono; gli austriaci la usarono come polveriera fino al 1858. Non è accertato che cosa vi fu demolito o aggiunto."
+      }
+    },
+    {
+      "id": "bt-sfd-refoundation-1858",
+      "label": {
+        "en": "Friars return to San Francesco del Deserto",
+        "it": "Ritorno dei frati a San Francesco del Deserto"
+      },
+      "kind": "change-of-use",
+      "earliest": "1858",
+      "latest": "1858",
+      "location": [
+        12.41719,
+        45.47358
+      ],
+      "placement": "standing",
+      "osm": "https://www.openstreetmap.org/way/75935317",
+      "primary": "https://it.wikipedia.org/wiki/San_Francesco_del_Deserto",
+      "sources": [
+        "https://it.wikipedia.org/wiki/San_Francesco_del_Deserto",
+        "https://en.wikipedia.org/wiki/San_Francesco_del_Deserto",
+        "https://archive.org/details/leisoledellalagu08molmuoft/page/n145/mode/2up"
+      ],
+      "grade": "C",
+      "note": {
+        "en": "The island was given to the Patriarchate in 1858 and the friars refounded the convent. In 1904 Molmenti and Mantovani describe a low, bare first cloister, a second cloister closed by a columned loggia, the church and the island's cypresses and pines, with a photograph by Naya.",
+        "it": "L'isola fu donata al Patriarcato nel 1858 e i frati rifondarono il convento. Nel 1904 Molmenti e Mantovani descrivono un primo chiostro basso e disadorno, un secondo chiostro chiuso da una loggia a colonne, la chiesa e i cipressi e pini dell'isola, con una fotografia di Naya."
+      }
+    },
+    {
+      "id": "bt-mdm-cavana-1303",
+      "label": {
+        "en": "San Nicolò della Cavana (Madonna del Monte)",
+        "it": "San Nicolò della Cavana (Madonna del Monte)"
+      },
+      "kind": "foundation",
+      "earliest": "1303",
+      "latest": "1432",
+      "location": [
+        12.3959,
+        45.47853
+      ],
+      "placement": "label-only",
+      "primary": "https://archive.org/details/ilfioredivenezia01paol/page/n157/mode/2up",
+      "sources": [
+        "https://archive.org/details/ilfioredivenezia01paol/page/n157/mode/2up",
+        "https://it.wikipedia.org/wiki/Madonna_del_Monte"
+      ],
+      "grade": "C",
+      "note": {
+        "en": "Four Benedictine nuns founded a small monastery and a boat shelter in 1303; after the last nuns died it was joined to Santa Caterina di Mazzorbo (1432) and the island returned to marsh. Present in c. 1346 as a label; absent in 1500. The island was once one piece, joined by a strip destroyed in a mid-20th-century storm, so today's outline does not fit the medieval one.",
+        "it": "Quattro monache benedettine fondarono nel 1303 un piccolo monastero e un riparo per le barche; morte le ultime monache fu unito a Santa Caterina di Mazzorbo (1432) e l'isola tornò palude. Presente nel 1346 circa come etichetta; assente nel 1500. L'isola era un tempo unita da una lingua di terra distrutta da una mareggiata a metà Novecento, quindi il contorno di oggi non corrisponde a quello medievale."
+      }
+    },
+    {
+      "id": "bt-mdm-rosario-1712",
+      "label": {
+        "en": "Madonna del Rosario (Madonna del Monte)",
+        "it": "Madonna del Rosario (Madonna del Monte)"
+      },
+      "kind": "construction",
+      "earliest": "1712",
+      "latest": "1712",
+      "location": [
+        12.3959,
+        45.47853
+      ],
+      "placement": "label-only",
+      "primary": "https://archive.org/details/ilfioredivenezia01paol/page/n157/mode/2up",
+      "sources": [
+        "https://archive.org/details/ilfioredivenezia01paol/page/n157/mode/2up",
+        "https://it.wikipedia.org/wiki/Madonna_del_Monte",
+        "https://commons.wikimedia.org/wiki/File:Antonio_Sandi,_Isola_di_Santa_Maria_del_Rosario_o_del_Monte,_incisione_tratta_da_disegno_di_Francesco_Tironi_01.jpg",
+        "https://www.openstreetmap.org/way/119029379"
+      ],
+      "grade": "C",
+      "note": {
+        "en": "In 1712 Pietro Tabacco rebuilt the church as Santa Maria del Rosario, with houses for a confraternity. The 1779 Tironi–Sandi view shows them (B for 1779). Closed after the Napoleonic suppressions; by 1837 'everything is destroyed' (Paoletti), while Wikipedia says it was razed around the middle of the 19th century. A powder magazine stood there from the early 20th century to the Second World War; its walls survive as ruins.",
+        "it": "Nel 1712 Pietro Tabacco ricostruì la chiesa come Santa Maria del Rosario, con case per una confraternita. La veduta Tironi–Sandi del 1779 le mostra (B per il 1779). Chiusa dopo le soppressioni napoleoniche; nel 1837 «tutto è distrutto» (Paoletti), mentre Wikipedia la dice rasa al suolo verso la metà dell'Ottocento. Dall'inizio del Novecento alla seconda guerra mondiale vi fu una polveriera, i cui muri restano in rovina."
+      }
+    },
+    {
+      "id": "bt-sgp-convent",
+      "label": {
+        "en": "San Giacomo in Paludo convent",
+        "it": "Convento di San Giacomo in Paludo"
+      },
+      "kind": "demolition",
+      "earliest": "1810",
+      "latest": "1837",
+      "location": [
+        12.37938,
+        45.4695
+      ],
+      "placement": "label-only",
+      "primary": "https://archive.org/details/ilfioredivenezia01paol/page/n157/mode/2up",
+      "sources": [
+        "https://archive.org/details/ilfioredivenezia01paol/page/n157/mode/2up",
+        "https://it.wikipedia.org/wiki/San_Giacomo_in_Paludo"
+      ],
+      "grade": "C",
+      "note": {
+        "en": "A hospice granted in 1046, Cistercian nuns from 1238 until about 1440, a pest house in 1456, then conventual friars of the Frari from 1469 (Paoletti) or the 16th century (Wikipedia). The 16th-century church was 23 by 10 Venetian paces. Suppressed and demolished soon after 1810. An Austrian battery followed, a powder store from 1860 and three 20th-century powder magazines; before restoration began in 2021 there were four 19th-century buildings and three restored in the 1990s. The island was larger in the Middle Ages (excavations 2002–2005): the point is the island, label-only.",
+        "it": "Ospizio concesso nel 1046, monache cistercensi dal 1238 al 1440 circa, lazzaretto nel 1456, poi frati conventuali dei Frari dal 1469 (Paoletti) o dal Cinquecento (Wikipedia). La chiesa cinquecentesca misurava 23 per 10 passi veneti. Soppresso e demolito poco dopo il 1810. Seguirono una batteria austriaca, la polveriera dal 1860 e tre polveriere del Novecento; prima dei lavori iniziati nel 2021 vi erano quattro edifici ottocenteschi e tre restaurati negli anni Novanta. Nel medioevo l'isola era più estesa (scavi 2002–2005): il punto è l'isola, solo etichetta."
+      }
+    },
+    {
+      "id": "bt-crevan-redoubt",
+      "label": {
+        "en": "Redoubt on Crevan",
+        "it": "Ridotto di Crevan"
+      },
+      "kind": "construction",
+      "earliest": "1806",
+      "latest": "1814",
+      "location": [
+        12.4336,
+        45.47764
+      ],
+      "placement": "label-only",
+      "primary": "https://it.wikipedia.org/wiki/Crevan",
+      "sources": [
+        "https://it.wikipedia.org/wiki/Crevan"
+      ],
+      "grade": "C",
+      "note": {
+        "en": "Crevan appears in no early map. A redoubt was built under Napoleonic rule and the Austrians enlarged it with a blockhouse; it is now a private residence. Built area today 421 m² of 9,686 m². Absent before the 19th century.",
+        "it": "Crevan non compare nelle mappe antiche. Sotto il dominio napoleonico vi fu costruito un ridotto, che gli austriaci ampliarono con un blockhaus; oggi è residenza privata. Superficie edificata attuale 421 m² su 9.686 m². Assente prima dell'Ottocento."
+      }
+    },
+    {
+      "id": "bt-sant-ariano-ossuary",
+      "label": {
+        "en": "Sant'Ariano as an ossuary",
+        "it": "Sant'Ariano ossario"
+      },
+      "kind": "change-of-use",
+      "earliest": "1565",
+      "latest": "1565",
+      "location": [
+        12.43673,
+        45.50298
+      ],
+      "placement": "label-only",
+      "primary": "https://it.wikipedia.org/wiki/Sant'Ariano",
+      "sources": [
+        "https://it.wikipedia.org/wiki/Sant'Ariano",
+        "https://archive.org/details/leisoledellalagu08molmuoft/page/n113/mode/2up"
+      ],
+      "grade": "C",
+      "note": {
+        "en": "The abandoned nunnery island became the ossuary for Venice's cleared cemeteries and was walled. A drawing of 1779 by Tommaso Scalfarotto, not seen here, shows a small chapel now gone. Remains were brought until 1933. Wikipedia gives 1565, Molmenti and Mantovani 1665.",
+        "it": "L'isola del monastero abbandonato divenne l'ossario dei cimiteri veneziani sgomberati e fu cinta da un muro. Un disegno del 1779 di Tommaso Scalfarotto, non visto qui, mostra una chiesetta oggi scomparsa. Le ossa vi furono portate fino al 1933. Wikipedia indica il 1565, Molmenti e Mantovani il 1665."
+      }
+    },
+    {
+      "id": "bt-santa-cristina",
+      "label": {
+        "en": "Santa Cristina (Ammiana)",
+        "it": "Santa Cristina (Ammiana)"
+      },
+      "kind": "abandonment",
+      "earliest": "1432",
+      "latest": "1432",
+      "location": [
+        12.45402,
+        45.50882
+      ],
+      "placement": "label-only",
+      "primary": "https://it.wikipedia.org/wiki/Santa_Cristina_(isola)",
+      "sources": [
+        "https://it.wikipedia.org/wiki/Santa_Cristina_(isola)"
+      ],
+      "grade": "C",
+      "note": {
+        "en": "The nunnery of San Marco, renamed after Santa Cristina's relics arrived in 1325, needed repairs in 1332; the last nun left in 1432. Farmed from the later 16th century; Wikipedia reports a late-18th-century map showing a Donà estate with a manor house, outbuildings, a beacon, a small brick house and an oratory. Abandoned 1930–1970, restored from 1972 and an organic farm since 1986.",
+        "it": "Il monastero di San Marco, intitolato a santa Cristina dopo l'arrivo delle reliquie nel 1325, aveva bisogno di riparazioni nel 1332; l'ultima monaca partì nel 1432. Coltivata dalla seconda metà del Cinquecento; Wikipedia riferisce una mappa di fine Settecento con una tenuta Donà, casa dominicale, annessi, un faro, una casetta in muratura e un oratorio. Abbandonata nel 1930–1970, recuperata dal 1972 e azienda biologica dal 1986."
+      }
+    }
+  ],
+  "editions": {
+    "c1200": {
+      "sources": [
+        "research/notes/registers/northern-lagoon.md",
+        "https://archive.org/details/ilfioredivenezia01paol/page/n157/mode/2up",
+        "https://it.wikipedia.org/wiki/San_Giacomo_in_Paludo"
+      ],
+      "grades": {
+        "builtExtent": "C",
+        "footprints": "C",
+        "heights": "C",
+        "roofs": "C"
+      },
+      "note": {
+        "en": "The northern-lagoon register holds this edition. New here: the San Giacomo in Paludo hospice of 1046 and Cistercian nuns from 1238. No survey of this date exists.",
+        "it": "Il registro della laguna nord copre questa edizione. Di nuovo qui: l'ospizio di San Giacomo in Paludo del 1046 e le monache cistercensi dal 1238. Non esiste un rilievo di questa data."
+      }
+    },
+    "c1346": {
+      "sources": [
+        "https://it.wikipedia.org/wiki/Chiesa_dei_Santi_Pietro_e_Caterina_(Venezia)",
+        "https://archive.org/details/ilfioredivenezia01paol/page/n152/mode/2up",
+        "https://archive.org/details/ilfioredivenezia01paol/page/n157/mode/2up",
+        "https://it.wikipedia.org/wiki/Santa_Cristina_(isola)"
+      ],
+      "grades": {
+        "builtExtent": "C",
+        "footprints": "C",
+        "heights": "C",
+        "roofs": "C"
+      },
+      "note": {
+        "en": "Add to the northern-lagoon sites: Santa Caterina di Mazzorbo, rebuilt 1283–1291; San Matteo at Mazzorbo from 1298; San Nicolò della Cavana from 1303; San Giacomo in Paludo's nunnery; the San Marco (Santa Cristina) nunnery on Ammiana. All but Santa Caterina are labels until a historical fit. No survey of this date exists.",
+        "it": "Da aggiungere ai siti della laguna nord: Santa Caterina di Mazzorbo, ricostruita nel 1283–1291; San Matteo a Mazzorbo dal 1298; San Nicolò della Cavana dal 1303; il monastero di San Giacomo in Paludo; il monastero di San Marco (Santa Cristina) ad Ammiana. Tranne Santa Caterina sono etichette finché non c'è un adattamento storico. Non esiste un rilievo di questa data."
+      }
+    },
+    "1500": {
+      "sources": [
+        "https://raw.githubusercontent.com/veniceprojectcenter/VPC_Cartography/319cba7b883454ee3f07c32db59cd1264f27d479/data/placements.csv",
+        "https://it.wikipedia.org/wiki/Chiesa_di_San_Martino_(Venezia,_Burano)",
+        "https://it.wikipedia.org/wiki/Chiesa_dei_Santi_Pietro_e_Caterina_(Venezia)",
+        "https://www.openstreetmap.org/way/176654997"
+      ],
+      "grades": {
+        "builtExtent": "C",
+        "footprints": "C",
+        "heights": "C",
+        "roofs": "C",
+        "towerPresence": "B"
+      },
+      "note": {
+        "en": "The woodcut draws the bell towers of Burano and Mazzorbo and a tower beside the TORCELLO inscription, at the horizon: presence and silhouette B, identity and position C. Landmarks with dated evidence: Santa Caterina's outline from 1291, the Torcello cathedral group; San Martino's church of 1500 is a label with no footprint. Settlement extent C. Ordinary buildings are held: none is drawn as an individual outline without open dated evidence.",
+        "it": "La xilografia disegna i campanili di Burano e Mazzorbo e una torre accanto alla scritta TORCELLO, all'orizzonte: presenza e profilo B, identità e posizione C. Monumenti con prova datata: la sagoma di Santa Caterina dal 1291, il gruppo della cattedrale di Torcello; la chiesa di San Martino del 1500 è un'etichetta senza sagoma. Estensione dell'abitato C. Gli edifici ordinari sono sospesi: nessuno è disegnato come sagoma singola senza una prova datata aperta."
+      }
+    },
+    "c1729": {
+      "sources": [
+        "https://commons.wikimedia.org/wiki/File:Antonio_Sandi,_Mazzorbo,_incisione_tratta_da_disegno_di_Francesco_Tironi.jpg",
+        "https://commons.wikimedia.org/wiki/File:Sandi_Tironi_Torcello.jpg",
+        "https://commons.wikimedia.org/wiki/File:Antonio_Sandi,_Isola_di_Santa_Maria_del_Rosario_o_del_Monte,_incisione_tratta_da_disegno_di_Francesco_Tironi_01.jpg",
+        "https://archive.org/details/ilfioredivenezia01paol/page/n152/mode/2up",
+        "https://commons.wikimedia.org/wiki/File:Torcello_mappa.jpg"
+      ],
+      "grades": {
+        "builtExtent": "C",
+        "footprints": "C",
+        "heights": "C",
+        "roofs": "C"
+      },
+      "note": {
+        "en": "No survey. The Tironi–Sandi views of 1779 show the silhouettes of Mazzorbo, Torcello and Madonna del Monte: B for 1779, C for c. 1729. The 1688 plan of Torcello positions the Borgognoni and San Giovanni once fitted. Landmarks with dated evidence are drawn; the churches and convents suppressed in 1806–1810 are labels where unplaced. Ordinary buildings are held: none is drawn as an individual outline without open dated evidence.",
+        "it": "Nessun rilievo. Le vedute Tironi–Sandi del 1779 mostrano i profili di Mazzorbo, Torcello e Madonna del Monte: B per il 1779, C per il 1729 circa. La pianta di Torcello del 1688 colloca i Borgognoni e San Giovanni una volta adattata. Si disegnano i monumenti con prova datata; le chiese e i conventi soppressi nel 1806–1810 sono etichette dove non collocati. Gli edifici ordinari sono sospesi: nessuno è disegnato come sagoma singola senza una prova datata aperta."
+      }
+    },
+    "1846": {
+      "sources": [
+        "https://asve.arianna4.cloud/patrimonio/3f0deb47-8037-44d3-bef9-e0e594785c43",
+        "https://archive.org/details/ilfioredivenezia01paol/page/n152/mode/2up",
+        "https://archive.org/details/veneziaelesuelag22corr/page/n538/mode/2up",
+        "https://www.lancaster.ac.uk/fass/ruskin/eSoV/texts/vol10/vol10p18.html"
+      ],
+      "grades": {
+        "builtExtent": "C",
+        "footprints": "C",
+        "heights": "C",
+        "roofs": "C"
+      },
+      "note": {
+        "en": "The open baseline while the Austrian sheets are restricted (human-only actions 1 and 30). Settlement extent C from the 1837 and 1847 accounts: Burano dense and crowded with buildings, Mazzorbo mostly orchards with scattered houses, Torcello a few damaged buildings, two churches and the palaces on the square. Individual outlines only for landmarks with dated evidence, with Ruskin for the Torcello roofs. Ordinary buildings are held: none is drawn as an individual outline without open dated evidence. Once cleared, the sheets give outlines measured at the dates they record; carrying them to 1846 is C unless a dated parcel record fixes the 1846 state.",
+        "it": "La base aperta finché i fogli austriaci restano riservati (azioni umane 1 e 30). Estensione dell'abitato C dalle descrizioni del 1837 e del 1847: Burano densa e gremita di fabbriche, Mazzorbo soprattutto orti con case sparse, Torcello pochi edifici guasti, due chiese e i palazzi sulla piazza. Sagome singole solo per i monumenti con prova datata, con Ruskin per i tetti di Torcello. Gli edifici ordinari sono sospesi: nessuno è disegnato come sagoma singola senza una prova datata aperta. Una volta autorizzati, i fogli danno sagome misurate alle date che registrano; riportarle al 1846 vale C salvo che un documento particellare datato fissi lo stato del 1846."
+      }
+    },
+    "c1863": {
+      "sources": [
+        "https://asve.arianna4.cloud/patrimonio/3f0deb47-8037-44d3-bef9-e0e594785c43",
+        "https://www.lancaster.ac.uk/fass/ruskin/eSoV/texts/vol10/vol10p18.html",
+        "https://it.wikipedia.org/wiki/San_Francesco_del_Deserto"
+      ],
+      "grades": {
+        "builtExtent": "C",
+        "footprints": "C",
+        "heights": "C",
+        "roofs": "C"
+      },
+      "note": {
+        "en": "The 1846 baseline carried forward at C with the dated changes, such as the friars' return to San Francesco del Deserto in 1858. No survey or dated photograph of the islands of this date was found. Ordinary buildings are held: none is drawn as an individual outline without open dated evidence.",
+        "it": "La base del 1846 riportata avanti con grado C con i cambiamenti datati, come il ritorno dei frati a San Francesco del Deserto nel 1858. Non si è trovato alcun rilievo né fotografia datata delle isole di questa data. Gli edifici ordinari sono sospesi: nessuno è disegnato come sagoma singola senza una prova datata aperta."
+      }
+    },
+    "c1886": {
+      "sources": [
+        "https://archive.org/details/torcelloanticaem00batt/page/n67/mode/2up",
+        "https://archive.org/details/torcelloanticaem00batt/page/n83/mode/2up",
+        "https://torcello.visitmuve.it/en/building-and-history/",
+        "https://archive.org/details/larestaurationde00verh/page/n5/mode/2up",
+        "https://www.patriarcatovenezia.it/ufficio-amministrativo/wp-content/uploads/sites/8/2023/08/scheda-di-proposta-progettuale-249.pdf"
+      ],
+      "grades": {
+        "builtExtent": "C",
+        "footprints": "C",
+        "heights": "C",
+        "roofs": "C"
+      },
+      "note": {
+        "en": "The 1846 baseline carried forward at C with the dated changes: the cross on the Burano spire (1867), the lace school (1872), the Palazzo del Consiglio restored (1870–1872). Battaglini (1871) records what was gone at Torcello. Ordinary buildings are held: none is drawn as an individual outline without open dated evidence.",
+        "it": "La base del 1846 riportata avanti con grado C con i cambiamenti datati: la croce sulla cuspide di Burano (1867), la scuola di merletti (1872), il palazzo del Consiglio restaurato (1870–1872). Battaglini (1871) registra ciò che a Torcello era scomparso. Gli edifici ordinari sono sospesi: nessuno è disegnato come sagoma singola senza una prova datata aperta."
+      }
+    },
+    "1913": {
+      "sources": [
+        "https://archive.org/details/leisoledellalagu08molmuoft/page/n113/mode/2up",
+        "https://archive.org/details/leisoledellalagu08molmuoft/page/n132/mode/2up",
+        "https://archive.org/details/leisoledellalagu08molmuoft/page/n145/mode/2up",
+        "https://commons.wikimedia.org/wiki/File:Le_isole_della_laguna_veneta_(1904)_(14595969277).jpg"
+      ],
+      "grades": {
+        "builtExtent": "C",
+        "footprints": "C",
+        "heights": "C",
+        "roofs": "C"
+      },
+      "note": {
+        "en": "The 1846 baseline carried forward at C. The photographs published in 1904 grade Burano's canal fronts, roofs and the tower's lean at B for their own date; carried to 1913 they are C, since no source of 1913 confirms them. Ordinary buildings are held: none is drawn as an individual outline without open dated evidence.",
+        "it": "La base del 1846 riportata avanti con grado C. Le fotografie pubblicate nel 1904 valgono B per i fronti sui rii di Burano, i tetti e la pendenza del campanile alla loro data; riportate al 1913 valgono C, perché nessuna fonte del 1913 le conferma. Gli edifici ordinari sono sospesi: nessuno è disegnato come sagoma singola senza una prova datata aperta."
+      }
+    },
+    "1997": {
+      "sources": [
+        "http://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_bn_94.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.4080%2C45.4820%2C12.4230%2C45.4900&width=1000&height=750&format=image%2Fpng&styles=&request=GetMap&layers=OI.ORTOIMMAGINI.1994.32",
+        "https://wms.pcn.minambiente.it/ogc?map=/ms_ogc/WMS_v1.3/raster/ortofoto_bn_94.map&service=WMS&request=GetCapabilities&version=1.3.0",
+        "https://wms.pcn.minambiente.it/ogc?map=/ms_ogc/WMS_v1.3/raster/ortofoto_colore_00.map&service=WMS&request=GetCapabilities&version=1.3.0",
+        "https://services1.arcgis.com/eXYpYpb2YAyfczgX/arcgis/rest/services/foto_aeree_vista/FeatureServer/1/72417?f=pjson",
+        "https://services1.arcgis.com/eXYpYpb2YAyfczgX/arcgis/rest/services/foto_aeree_vista/FeatureServer/1/72285?f=pjson",
+        "https://services1.arcgis.com/eXYpYpb2YAyfczgX/arcgis/rest/services/foto_aeree_vista/FeatureServer/1/86430?f=pjson",
+        "https://idt2-geoserver.regione.veneto.it/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=rv:c0101011_ctr5000&bbox=45.4690,12.3760,45.5150,12.4650,urn:ogc:def:crs:EPSG::4326&outputFormat=application/json&count=5000",
+        "https://registry.opendata.aws/usgs-landsat/",
+        "https://censimentoarchitetturecontemporanee.cultura.gov.it/scheda-opera?id=1259"
+      ],
+      "grades": {
+        "builtExtent": "C",
+        "footprints": "C",
+        "heights": "C",
+        "roofs": "C"
+      },
+      "note": {
+        "en": "The national orthophoto series was flown in 1994–1998 and its flight-date layer failed, so it cannot say which side of 17 September 1997 an image shows: it corroborates presence within that window (C), on Burano and part of Mazzorbo, and was not checked over Torcello or the small islands. The frames of 29 April 1994 and 31 August 1999 are catalogue records without images; the cited 1999 frame covers Burano and Torcello but not Sant'Ariano, La Cura or Santa Cristina, which other frames of the same flights list (1994venezia_05, 1999venetocent_36C). The 1994 CTR elements for Burano and Mazzorbo were not downloaded. Footprints without dated evidence are held. Heights carried back from LiDAR while the footprint is unchanged: C.",
+        "it": "La serie nazionale di ortofoto fu ripresa nel 1994–1998 e lo strato delle date di volo non ha risposto, quindi non dice da che parte del 17 settembre 1997 cada un'immagine: conferma la presenza entro quella finestra (C), su Burano e parte di Mazzorbo, e non è stata verificata su Torcello né sulle isolette. I fotogrammi del 29 aprile 1994 e del 31 agosto 1999 sono schede di catalogo senza immagini; il fotogramma del 1999 citato copre Burano e Torcello ma non Sant'Ariano, La Cura né Santa Cristina, che altri fotogrammi degli stessi voli includono (1994venezia_05, 1999venetocent_36C). Gli elementi CTR del 1994 per Burano e Mazzorbo non sono stati scaricati. Le sagome senza prova datata sono sospese. Altezze riportate indietro dal LiDAR finché la sagoma è invariata: C."
+      }
+    },
+    "today": {
+      "sources": [
+        "https://idt2-geoserver.regione.veneto.it/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=rv:edifici_veneto_feb2022&bbox=45.4690,12.3760,45.5150,12.4650,urn:ogc:def:crs:EPSG::4326&outputFormat=application/json&count=5000",
+        "https://www.openstreetmap.org/copyright",
+        "https://gaia.arpa.veneto.it/layers/geonode:v_edifici",
+        "https://wms.pcn.minambiente.it/ogc?map=/ms_ogc/WMS_v1.3/servizi-LiDAR/LIDAR_VENETO.map&service=wms&request=getCapabilities&version=1.3.0",
+        "https://idt2.regione.veneto.it/geoportal/catalog/search/resource/details.page?uuid=r_veneto:edifici_veneto"
+      ],
+      "grades": {
+        "builtExtent": "C",
+        "footprints": "C",
+        "heights": "C",
+        "roofs": "C"
+      },
+      "note": {
+        "en": "The regional building layer, an extract of February 2022 derived from the CTR and the topographic geodatabases, returns 1,195 outlines in the area's box with update years 2010 or 2006, not survey dates: C, and A only where an outline's survey date is confirmed. OpenStreetMap outlines are likewise C until checked. Heights are A only where a LiDAR first-return surface and terrain model both cover the feature; coverage of the northern islands is unverified (human-only action 28), so heights are held there. Roof colour A only from a dated colour orthophoto, at its date.",
+        "it": "Lo strato regionale degli edifici, un'estrazione del febbraio 2022 derivata dalla CTR e dai geodatabase topografici, restituisce 1.195 sagome nel riquadro dell'area con anni di aggiornamento 2010 o 2006, non date di rilievo: C, e A solo dove la data di rilievo di una sagoma è confermata. Anche le sagome OpenStreetMap valgono C finché non verificate. Le altezze sono A solo dove una superficie LiDAR al primo ritorno e un modello del terreno coprono entrambi l'elemento; la copertura delle isole settentrionali non è verificata (azione umana 28), quindi lì le altezze sono sospese. Colore dei tetti A solo da un'ortofoto a colori datata, alla sua data."
+      }
+    }
+  }
+}

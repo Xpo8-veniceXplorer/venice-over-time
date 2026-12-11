@@ -3,7 +3,7 @@ import 'maplibre-gl/dist/maplibre-gl.css'
 import { calleOrbiWallId, formentiSouthWallId, parcel2091WallId } from './domestic-facades.js'
 import { measureOrbit } from './orbit-benchmark.js'
 import { siteAtPoint } from './relief-pick.js'
-import { insideFootprint } from './state.js'
+import { insideFootprint, settlementEditions } from './state.js'
 import { modernStyle } from './modern.js'
 import { insideBounds, insideModel, lagoonBounds, lagoonMinZoom, lagoonReferenceStyle } from './lagoon-coverage.js'
 import { addDistrictTraces } from './district-tracings.js'
@@ -124,6 +124,7 @@ export function mountMap(
   let reading = state.reading
   let arcades = state.arcades
   let houses = state.houses
+  let settlement = state.settlement
   let terrainReference = state.terrainReference
   let selected = state.place
   let frame = state.frame
@@ -145,6 +146,7 @@ export function mountMap(
   const style = () => {
     if (renderers.earlyStyle) return renderers.earlyStyle(current.id, {
       water, reading, arcades: current.id === 'c540' ? houses : arcades, terrainReference, flat: view !== '3d', grade: earlyGrade(),
+      settlement,
     })
     if (!city) return view === 'historic' ? historicalStyle(current) : modernStyle({ lagoon: true })
     const reference = ['cadastre', 'tracings'].includes(inspection)
@@ -225,6 +227,7 @@ export function mountMap(
             reading,
             arcades: current.id === 'c540' ? houses : arcades,
             water,
+            settlement,
             onBusy(busy) {
               roofsBusy = busy
               if (busy) host.setAttribute('aria-busy', 'true')
@@ -258,8 +261,8 @@ export function mountMap(
     if (showsToday() && !overlay.hidden && event.point.x > base.clientWidth * split / 100) return
     if (current.mode === 'early') {
       const layers = ['early-site-locator', 'early-site-roof-cap', 'early-site-upper-wall', 'early-site-volume', 'early-site-outline',
-        'early-block-volume', 'early-block-footprint', 'early-block-plots', 'early-block-canals', 'early-site', 'early-landscape-uncertainty',
-        'early-landscape-ink', 'early-landscape'].filter(id => primary.getLayer(id))
+        'early-block-volume', 'early-block-footprint', 'early-block-plots', 'early-block-conjectural-edge', 'early-block-canals', 'early-site',
+        'early-landscape-uncertainty', 'early-landscape-ink', 'early-landscape'].filter(id => primary.getLayer(id))
       if (!layers.length) return
       const features = primary.queryRenderedFeatures(event.point, { layers })
       const locator = features.find(feature => feature.layer.id === 'early-site-locator')
@@ -726,7 +729,8 @@ export function mountMap(
       const inspectionChanged = inspection !== next.inspection || building !== next.building
       const earlyOptionsChanged = early && (
         water !== next.water || reading !== next.reading || terrainReference !== next.terrainReference ||
-        (nextEra.id === 'c1200' && arcades !== next.arcades) || (nextEra.id === 'c540' && houses !== next.houses)
+        (nextEra.id === 'c1200' && arcades !== next.arcades) || (nextEra.id === 'c540' && houses !== next.houses) ||
+        (settlementEditions.includes(nextEra.id) && settlement !== next.settlement)
       )
       const splitChanged = todaySplit !== next.todaySplit
       todaySplit = next.todaySplit
@@ -734,6 +738,7 @@ export function mountMap(
       reading = next.reading
       arcades = next.arcades
       houses = next.houses
+      settlement = next.settlement
       terrainReference = next.terrainReference
       building = next.building
       inspection = next.inspection

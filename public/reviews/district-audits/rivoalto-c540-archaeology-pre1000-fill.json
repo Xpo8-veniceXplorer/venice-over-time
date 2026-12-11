@@ -1,0 +1,50 @@
+{
+  "area": "rivoalto",
+  "edition": "c540",
+  "key": "rivoalto/c540",
+  "stage": "archaeology",
+  "status": "passed",
+  "reviewer": "Independent archaeology re-check of the natural archipelago and conjectural settlement (GPT Sol)",
+  "date": "2026-12-11",
+  "note": {
+    "en": "The marsh channels are drawn 14–24 m wide, and the four schematic ponds are placed from later records. Their location and existence around 540 remain uncertain.",
+    "it": "I canali di barena sono disegnati con larghezze di 14–24 m e i quattro specchi d’acqua schematici sono collocati sulla base di fonti più tarde. La posizione e l’esistenza degli specchi d’acqua intorno al 540 restano incerte."
+  },
+  "record": "/reviews/district-audits/rivoalto-c540-archaeology-pre1000-fill.json",
+  "method": {
+    "en": "Independent re-check by GPT Sol (gpt-6.2-sol, high reasoning effort), a different model family from the author, in the branch’s own checkout. It read the scene data, the generated settlement files, the English and Italian reader text and the research notes, spot-checked the cited sources, ran the checks listed below, and after each fix re-checked only the items that had failed.",
+    "it": "Riverifica indipendente di GPT Sol (gpt-6.2-sol, ragionamento elevato), di una famiglia di modelli diversa da quella dell’autore, nella copia del ramo. Ha letto i dati della scena, i file generati degli insediamenti, i testi in inglese e in italiano e le note di ricerca, ha controllato a campione le fonti citate, ha eseguito le verifiche elencate qui sotto e, dopo ogni correzione, ha riverificato solo le voci non superate."
+  },
+  "scope": "Re-check after the pre-1000 fill: the natural archipelago terrain fitted to measured areas, the ground where dated evidence proves occupation, the conjectural houses with their landings, boats, fences and yards, and the four c. 840 churches.",
+  "reviewedHead": "5f905433794341e1ebca2fc0b7bf5b33cb6b398f",
+  "reviewRounds": 2,
+  "previousReview": {
+    "record": "/reviews/district-audits/rivoalto-c540-archaeology-recheck-port.json",
+    "status": "passed"
+  },
+  "verdict": "passed",
+  "findings": [
+    {
+      "id": "F1",
+      "severity": "should",
+      "record": "c540-rivoalto-creeks-1",
+      "claim": "Later Badoer, Luprio, Frari and San Silvestro references cannot identify individual waters around 540.",
+      "outcome": "resolved in 5f905433 with the same chronological qualification as for 421."
+    }
+  ],
+  "checksRun": [
+    "auditEarlyPolygons() reported zero geometry errors.",
+    "test/early_waterfront_test.py passed 10 tests, including modern channel exclusions.",
+    "earlyLandscape('c540') confirmed the four-pond note and grade D for position and date."
+  ],
+  "registryEntry": {
+    "status": "passed",
+    "reviewer": "Independent archaeology re-check of the natural archipelago and conjectural settlement (GPT Sol)",
+    "date": "2026-12-11",
+    "note": {
+      "en": "The marsh channels are drawn 14–24 m wide, and the four schematic ponds are placed from later records. Their location and existence around 540 remain uncertain.",
+      "it": "I canali di barena sono disegnati con larghezze di 14–24 m e i quattro specchi d’acqua schematici sono collocati sulla base di fonti più tarde. La posizione e l’esistenza degli specchi d’acqua intorno al 540 restano incerte."
+    },
+    "record": "/reviews/district-audits/rivoalto-c540-archaeology-pre1000-fill.json"
+  }
+}

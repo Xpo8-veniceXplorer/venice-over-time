@@ -2,6 +2,7 @@ import assert from 'node:assert/strict'
 import test from 'node:test'
 import { setTimeout } from 'node:timers/promises'
 import { Color } from 'three'
+import { conjecturalTone } from '../src/early-block-groups.js'
 import { earlyPiazzaId, earlyPiazzaPattern } from '../src/early-piazza.js'
 import { gradeColors } from '../src/grade-colors.js'
 import { appearanceFor, periodMaterials } from '../src/period-materials.js'
@@ -53,7 +54,8 @@ test('app mounts period materials across the timeline and retains evidence, pick
     await waitFor(() => app.maps.at(-1)?.styleLoads > styleLoads)
     const map = app.maps.at(-1)
     const layer = map.getLayer('period-scene')
-    assert.equal(map.layers.size, ['421', 'c700'].includes(era) ? 0 : 1, era)
+    // From c. 700 the scene carries the roofs of the conjectural houses.
+    assert.equal(map.layers.size, era === '421' ? 0 : 1, era)
     if (previousDraw) {
       assert.equal(previousDraw.renderer.disposed, true, era)
       assert.equal(previousDraw.renderer.scene.children.length, 0, era)
@@ -77,6 +79,14 @@ test('app mounts period materials across the timeline and retains evidence, pick
         previousMaterial = material(scene, 'Inferred episcopal hall', 'foundation')
         assertFinish(previousMaterial, periodMaterials[foundation.value])
         assert.equal(layer.pickLandmark(app.click, map.getCanvas()), 'altinum-episcopal-church')
+        break
+      }
+      case 'c700': {
+        // The c. 700 scene holds only the roofs of its conjectural houses, in the paler tone of their thatch.
+        await waitFor(() => scene.getObjectByName('early-block-roofs'))
+        previousMaterial = scene.getObjectByName('early-block-roofs').children
+          .find(child => child.material.name === 'early-block-roof-conjectural-reed-thatch')
+        assert.equal('#' + previousMaterial.material.color.getHexString(), conjecturalTone(periodMaterials['reed-thatch'].baseColor))
         break
       }
       case 'c840':

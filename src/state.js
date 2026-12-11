@@ -17,6 +17,9 @@ export const inscriptionReading = (value) => Object.hasOwn(torcelloInscription.r
 export const torcelloHouseReading = 'timber-houses'
 // The site packets take one alternative reading per edition: the Ca' Loredan arcades in c. 1200 or these houses in c. 540.
 export const alternativeReading = (eraId, state) => (eraId === 'c540' ? state.houses : state.arcades) ?? ''
+// The conjectural houses of c. 700 and c. 840 are drawn unless a link switches them off.
+export const settlementEditions = ['c700', 'c840']
+export const hiddenSettlement = 'hidden'
 
 const earlyPlaceIds = new Set(earlyPlaces.map(({ id }) => id))
 const evidenceAttributes = ['position', 'footprint', 'height', 'roof', 'appearance', 'date']
@@ -144,6 +147,8 @@ export function readState(search, eras, places) {
       ? arcadeReading : '',
     houses: (era.id === 'c540' || (comparing && compareFrom === 'c540')) && params.get('houses') === torcelloHouseReading
       ? torcelloHouseReading : '',
+    settlement: settlementEditions.includes(comparing ? compareFrom : era.id) && params.get('settlement') === hiddenSettlement
+      ? hiddenSettlement : '',
     inspection,
     trace: inspection === 'tracings' && /^[a-z0-9-]{1,150}$/.test(trace) ? trace : '',
     building: inspection && !['cadastre', 'tracings'].includes(inspection) && /^[a-z0-9-]{1,90}$/.test(building) ? building : '',
@@ -192,6 +197,9 @@ export function stateURL(state, href) {
   if ((state.era === 'c540' || (comparing && state.compareFrom === 'c540')) && state.houses === torcelloHouseReading)
     url.searchParams.set('houses', torcelloHouseReading)
   else url.searchParams.delete('houses')
+  if (settlementEditions.includes(comparing ? state.compareFrom : state.era) && state.settlement === hiddenSettlement)
+    url.searchParams.set('settlement', hiddenSettlement)
+  else url.searchParams.delete('settlement')
   const northernFrame = hasNorthernLagoonFrame(state.era, state.place, state.frame)
   if (northernFrame) url.searchParams.set('frame', northernLagoonFrame)
   else url.searchParams.delete('frame')
