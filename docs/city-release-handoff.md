@@ -185,6 +185,31 @@ curl -fsSI http://127.0.0.1:4189/it/
 
 Use the `Location` headers to confirm the expected version at each step. Each versioned URL serves files from its own manifest directory. Open tabs, language switches and shared views stay on that version. Keep old version directories for as long as their open tabs and shared links need to work. [Staging commands](../scripts/release/) · [Publish and restore browser test](../e2e/staging.spec.js)
 
+## Publish and restore on AWS
+
+The atlas's host is `https://vx-old-map.venicexplorer.com/`, built by [`infra/aws/atlas.yml`](../infra/aws/atlas.yml). A private S3 bucket keeps one directory per release, `releases/<manifest-version>/`, and CloudFront serves it. A CloudFront function does what the staging server does: it redirects the entry points and the root manifest to the release named by the `current` key of the stack's key value store, with `Cache-Control: no-store`, and CloudFront caches every versioned file as immutable. While the store's `access` key holds the preview credentials instead of `public`, every request needs the preview password. Create or update the stack in us-east-1, where CloudFront needs its certificate:
+
+```sh
+aws cloudformation deploy --region us-east-1 --template-file infra/aws/atlas.yml \
+  --stack-name vx-old-map --parameter-overrides HostedZoneId=<venicexplorer.com zone ID>
+```
+
+Publish a verified build, or make an earlier release current again by its manifest version. The script uploads each file with the headers `serve.mjs` sends, checks that every manifested file is stored, and only then switches `current`. Earlier release directories stay, so open tabs and shared links keep working.
+
+```sh
+node scripts/release/publish-aws.mjs dist
+node scripts/release/publish-aws.mjs <previous-version>
+```
+
+The `access` key opens the atlas to everyone at release, or sets the preview password as the base64 of `user:password`:
+
+```sh
+store=$(aws cloudformation describe-stacks --region us-east-1 --stack-name vx-old-map \
+  --query "Stacks[0].Outputs[?OutputKey=='Store'].OutputValue" --output text)
+etag=$(aws cloudfront-keyvaluestore describe-key-value-store --kvs-arn "$store" --query ETag --output text)
+aws cloudfront-keyvaluestore put-key --kvs-arn "$store" --key access --value public --if-match "$etag"
+```
+
 ## Reproduce the review dossier
 
 With the verified candidate active in staging, run these commands from the repository root. The scripts default to local Google Chrome. Set `PLAYWRIGHT_CHROMIUM_CHANNEL=chromium` to use the Chromium installed by Playwright. Keep the staging server running while reviewing camera links. For a shared dossier, run against the reviewer-accessible staging address so the saved links open for recipients.
