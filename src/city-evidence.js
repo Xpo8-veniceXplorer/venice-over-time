@@ -12,6 +12,7 @@ import { cityGardenEvidence } from './city-gardens.js'
 import { cityCemeteryEvidence } from './city-cemetery.js'
 import { areaReview } from './area-review.js'
 import { islandAreas, islandCoverage } from './island-evidence.js'
+import { minorIslandsEvidence } from './minor-islands-evidence.js'
 export { reviewStages } from './area-review.js'
 import { addReference, bilingual as bi, evidenceSources } from './evidence-sources.js'
 import sanPoloMarket from '../research/data/san-polo-market-c1729.json' with { type: 'json' }
@@ -257,6 +258,8 @@ export function featureEvidence(eraId, id) {
     record.attributes.date.sourceIds = zeccaCourt.conversion
     return record
   }
+  const minorIslands = minorIslandsEvidence(eraId, id)
+  if (minorIslands) return minorIslands
   const garden = cityGardenEvidence(eraId, id)
   if (garden) return garden
   const cemetery = cityCemeteryEvidence(eraId, id)
@@ -783,7 +786,7 @@ export const coverageRows = Object.entries(productionAreas).flatMap(([areaId, { 
       const { review, status } = areaReview(areaId, eraId)
       return {
         area: name, label: islandAreas[/** @type {keyof typeof islandAreas} */ (areaId)].label, areaId, eraId, extent, owner: name,
-        review, status, geometry: island.note, featureIds: [], sourceIds: island.sourceIds, eventIds: [],
+        review, status, geometry: island.note, featureIds: island.featureIds, sourceIds: island.sourceIds, eventIds: [],
         candidateSourceIds: island.candidateSourceIds, grades: island.grades, gaps: [check],
         // A city row's optional audits and historical notes have no island counterpart yet.
         fixedPacketAudit: undefined, fixedAudit: undefined, historicalNote: undefined, additionalHistoricalNotes: undefined,

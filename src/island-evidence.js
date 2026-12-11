@@ -1,9 +1,16 @@
 // The five island production areas and the ordinary-building coverage of each area–edition
 // (research/notes/city/islands-bake.md). Today rests on the island stock of scripts/island-stock.py; every earlier
-// edition draws no island building until the area's dated input, research/data/islands/<area>.json, supplies it.
+// edition draws no island building until the area's dated input, research/data/islands/<area>.json, supplies it, and
+// then takes that entry's note, grades and sources.
 import summary from '../research/data/period-city/island-stock-summary.json' with { type: 'json' }
-import { bilingual as bi } from './evidence-sources.js'
+import murano from '../research/data/islands/murano.json' with { type: 'json' }
+import buranoTorcello from '../research/data/islands/burano-torcello.json' with { type: 'json' }
+import santErasmo from '../research/data/islands/sant-erasmo.json' with { type: 'json' }
+import lido from '../research/data/islands/lido.json' with { type: 'json' }
+import minorIslands from '../research/data/islands/minor-islands.json' with { type: 'json' }
+import { addReference, bilingual as bi } from './evidence-sources.js'
 import { evidenceAttributes, evidenceEditionIds } from './evidence-editions.js'
+import { minorIslandsFeatureIds } from './minor-islands-evidence.js'
 
 export const islandAreas = {
   murano: { name: 'Murano', label: bi('Murano', 'Murano'),
@@ -24,6 +31,38 @@ export const islandAreas = {
     check: bi('Check each island’s foundation, enlargement and loss against the minor islands’ register.', 'Verificare fondazione, ampliamenti e scomparsa di ciascuna isola sul registro delle isole minori.') },
 }
 
+/** @typedef {{ en: string, it: string }} Text */
+/** @typedef {{ id: string, kind: string, label?: Text, note?: Text, grades?: Record<string, string> }} DatedSurface */
+/** @typedef {{ grades: Record<string, string>, sources: { id: string, title: string, url: string }[], note: Text, surfaces?: DatedSurface[] }} DatedEntry */
+/** Each area's dated input, by edition (research/notes/city/islands-bake.md#the-dated-input). */
+const inputs = /** @type {Record<keyof typeof islandAreas, { editions: Record<string, DatedEntry> }>} */ (/** @type {unknown} */ ({
+  murano, 'burano-torcello': buranoTorcello, 'sant-erasmo': santErasmo, lido, 'minor-islands': minorIslands,
+}))
+/** The landmarks each area models in an edition. */
+const detailedParts = { 'minor-islands': minorIslandsFeatureIds }
+for (const { editions } of Object.values(inputs)) {
+  for (const entry of Object.values(editions)) {
+    for (const { id, title, url } of entry.sources) addReference(id, title, new URL(url).hostname.replace(/^www\./, ''), url)
+  }
+}
+const kinds = {
+  water: bi('Dated lagoon water', 'Acqua lagunare datata'), land: bi('Dated land', 'Terra datata'),
+  reclaimed: bi('Made ground', 'Terreno di riporto'), garden: bi('Dated garden', 'Orto datato'),
+}
+
+/**
+ * Each area's dated land and water as surface revisions (public/city/revisions.geojson), keyed as the bake keys them,
+ * `<area>-<surface id>`, with the entry's sources and the surface's own label, note and grades where it gives them.
+ */
+export const islandRevisions = Object.fromEntries(Object.entries(inputs).flatMap(([area, { editions }]) =>
+  Object.entries(editions).flatMap(([eraId, entry]) => (entry.surfaces ?? []).map(surface => {
+    const edition = evidenceEditionIds.indexOf(eraId)
+    return [`${area}-${surface.id}`, {
+      area, first: edition, last: edition, label: surface.label ?? kinds[/** @type {keyof typeof kinds} */ (surface.kind)],
+      sourceIds: entry.sources.map(({ id }) => id), events: [], note: surface.note ?? entry.note, grades: surface.grades ?? entry.grades,
+    }]
+  }))))
+
 // Grades run from A to D; a tie takes the weaker grade.
 const commonest = (/** @type {Record<string, number>} */ counts) =>
   Object.entries(counts).sort(([a, m], [b, n]) => n - m || b.localeCompare(a))[0]?.[0] ?? 'D'
@@ -37,14 +76,24 @@ const total = (counts, keys) => keys.reduce((sum, key) => sum + (counts[key] ?? 
  */
 export function islandCoverage(areaId, eraId) {
   const file = `research/data/islands/${areaId}.json`
+  const edition = evidenceEditionIds.indexOf(eraId)
+  const featureIds = [...detailedParts[/** @type {keyof typeof detailedParts} */ (areaId)]?.(eraId) ?? [],
+    ...Object.keys(islandRevisions).filter(id => islandRevisions[id].area === areaId && islandRevisions[id].first === edition)]
+  const candidateSourceIds = [['1500'], [], ['cadastre-austrian'], ['cadastre-austrian'], ['cadastre-austrian'],
+    ['cadastre-austrian', 'cadastre-italian'], ['mase-orthophoto-1994-1998', 'aerofototeca', 'veneto-edifici-2010'], []][evidenceEditionIds.indexOf(eraId)]
+  const entry = inputs[areaId].editions[eraId]
+  if (entry) {
+    // The area's dated input supplies the edition: its note, grades and sources describe the walls it places.
+    return { note: entry.note, grades: entry.grades, sourceIds: entry.sources.map(({ id }) => id), candidateSourceIds, featureIds }
+  }
   if (eraId !== 'today') {
     return {
       note: bi(`No island building stands in this edition until the area’s dated input, ${file}, supplies it. The ground and water are today’s, so later reclamations and lost islands are not yet dated.${eraId === '1997' ? ' The aerial flights near September 1997 have not yet been checked for the islands.' : ''}`,
         `In questa edizione nessun edificio insulare è disegnato finché i dati datati dell’area, ${file}, non la forniscono. Suolo e acque sono quelli odierni, perciò le bonifiche successive e le isole scomparse non sono ancora datate.${eraId === '1997' ? ' I voli aerei vicini al settembre 1997 non sono ancora stati verificati per le isole.' : ''}`),
       grades: Object.fromEntries(evidenceAttributes.map(attribute => [attribute, 'D'])),
       sourceIds: ['today'],
-      candidateSourceIds: [['1500'], [], ['cadastre-austrian'], ['cadastre-austrian'], ['cadastre-austrian'],
-        ['cadastre-austrian', 'cadastre-italian'], ['mase-orthophoto-1994-1998', 'aerofototeca', 'veneto-edifici-2010'], []][evidenceEditionIds.indexOf(eraId)],
+      candidateSourceIds,
+      featureIds,
     }
   }
   const area = summary.areas[areaId]
@@ -58,5 +107,6 @@ export function islandCoverage(areaId, eraId) {
     grades: Object.fromEntries(evidenceAttributes.map(attribute => [attribute, commonest(area.byGrade[attribute])])),
     sourceIds: ['veneto-edifici-2010', 'osm-islands-2026-12-11', ...(lidar ? ['mase-lidar-2008'] : [])],
     candidateSourceIds: lidar ? [] : ['lidar'],
+    featureIds,
   }
 }

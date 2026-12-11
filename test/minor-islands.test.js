@@ -1,0 +1,80 @@
+import assert from 'node:assert/strict'
+import { readFileSync, readdirSync } from 'node:fs'
+import test from 'node:test'
+import { Box3 } from 'three'
+import { coverageFor, evidenceAttributes, featureEvidence } from '../src/city-evidence.js'
+import { landmarkDefinitions } from '../src/city-landmarks.js'
+import { povegliaTop, povegliaTowerEditions, sanLazzaroStates, towerTop } from '../src/minor-islands-evidence.js'
+import { povegliaTowerId, sanLazzaroChurchId, sanLazzaroTowerId } from '../src/minor-islands-landmarks.js'
+import { tileFeatures } from './support/tile-walls.js'
+
+const read = (/** @type {string} */ path) => JSON.parse(readFileSync(new URL('../' + path, import.meta.url), 'utf8'))
+const input = read('research/data/islands/minor-islands.json').editions
+const eras = ['1500', 'c1729', '1846', 'c1863', 'c1886', '1913', '1997', 'today']
+const parts = [sanLazzaroTowerId, sanLazzaroChurchId, povegliaTowerId]
+const drawn = (/** @type {string} */ era) => landmarkDefinitions(era).map(({ id }) => id).filter(id => parts.includes(id))
+
+test('San Lazzaro’s tower stands from 1846, its church only in 1913, and Poveglia’s tower from c. 1729', () => {
+  assert.deepEqual(Object.fromEntries(eras.map(era => [era, drawn(era)])), {
+    '1500': [], c1729: [povegliaTowerId], '1846': [sanLazzaroTowerId, povegliaTowerId], c1863: [sanLazzaroTowerId, povegliaTowerId],
+    c1886: [sanLazzaroTowerId, povegliaTowerId], '1913': [sanLazzaroTowerId, sanLazzaroChurchId, povegliaTowerId],
+    '1997': [sanLazzaroTowerId, povegliaTowerId], today: [sanLazzaroTowerId, povegliaTowerId],
+  })
+  // The models follow the landmark states that the bake records from the area’s dated input.
+  for (const [era, entry] of Object.entries(input)) {
+    assert.equal(sanLazzaroStates[/** @type {keyof typeof sanLazzaroStates} */ (era)], entry.landmarks['san-lazzaro-degli-armeni'], era)
+    assert.equal(povegliaTowerEditions.includes(era), entry.landmarks['poveglia-bell-tower'] === 'present', era)
+  }
+  for (const era of eras) {
+    assert.deepEqual(coverageFor(era, 'minor-islands').featureIds, drawn(era), era)
+    for (const id of drawn(era)) {
+      // A detailed site after 900 takes no D, and every attribute cites its sources.
+      const { attributes } = featureEvidence(era, id)
+      assert.deepEqual(evidenceAttributes.map(attribute => attributes[attribute].grade), ['C', 'C', 'C', 'C', 'C', 'C'], `${era} ${id}`)
+      assert.ok(evidenceAttributes.every(attribute => attributes[attribute].sourceIds.length), `${era} ${id}`)
+    }
+  }
+})
+
+test('both bell towers rise to the top the 2008 surface model measures', () => {
+  for (const [id, top] of [[sanLazzaroTowerId, towerTop], [povegliaTowerId, povegliaTop]]) {
+    const site = landmarkDefinitions('1846').find(model => model.id === id)
+    const { min, max } = new Box3().setFromObject(/** @type {NonNullable<typeof site>} */ (site).build(false))
+    assert.ok(Math.abs(max.z - top) < 0.05 && Math.abs(min.z) < 0.01, id)
+    // The shafts stay on their mapped outlines, about 6.5 × 5 m and 6.1 × 5.7 m.
+    assert.ok(max.x - min.x < 7.2 && max.y - min.y < 7.2, id)
+  }
+})
+
+// Every wall of the z14 tiles, which hold each wall of the model at least once.
+const walls = readdirSync(new URL('../public/city/tiles/14/', import.meta.url)).flatMap(x =>
+  readdirSync(new URL(`../public/city/tiles/14/${x}/`, import.meta.url)).flatMap(file => tileFeatures(14, Number(x), Number(file.slice(0, -4)))))
+  .map(feature => feature.properties).filter(props => props.tier === 'wall' && props.island_area === 'minor-islands')
+
+test('before Today the minor islands draw only the outlines their dated input keeps', () => {
+  assert.ok(walls.length)
+  for (const [index, era] of eras.slice(0, 7).entries()) {
+    const active = walls.filter(({ first, last }) => first <= index && index <= last)
+    const standing = new Set(active.map(({ building_id }) => building_id))
+    assert.deepEqual([...standing].filter(id => !(input[era].keep ?? []).includes(id)), [], era)
+    // Each dated wall carries its entry’s grades, D for the height it takes from Today.
+    for (const wall of active) {
+      for (const attribute of evidenceAttributes) assert.equal(wall[`${attribute}_grade`], input[era].grades[attribute], `${era} ${wall.building_id}`)
+    }
+    // Sacca Sessola (12.316–12.325° E, 45.403–45.408° N) has no building before 1997.
+    if (index < 6) {
+      assert.ok(!walls.some(({ first, last, building_lon, building_lat }) => first <= index && index <= last &&
+        building_lon > 12.316 && building_lon < 12.325 && building_lat > 45.403 && building_lat < 45.408), era)
+    }
+  }
+  assert.equal(new Set(walls.filter(({ first, last }) => first <= 6 && 6 <= last).map(({ building_id }) => building_id)).size, 109)
+})
+
+test('Sacca Sessola and the Tresse fill are lagoon in the surface revisions until they were made', () => {
+  const revisions = read('public/city/revisions.geojson').features.map((/** @type {any} */ { properties }) => properties)
+    .filter((/** @type {any} */ { id }) => id.startsWith('minor-islands-'))
+  const at = (/** @type {string} */ prefix) => revisions.filter((/** @type {any} */ { id }) => id.startsWith(prefix))
+    .map((/** @type {any} */ { kind, first, last }) => `${kind} ${eras[first]}–${eras[last]}`)
+  assert.deepEqual(at('minor-islands-sacca-sessola'), ['water 1500–1500', 'water c1729–c1729', 'water 1846–1846', 'reclaimed c1863–c1863'])
+  assert.deepEqual(at('minor-islands-tresse-nuova'), ['water 1500–1500', 'water c1729–c1729', 'water 1846–1846', 'water c1863–c1863', 'water c1886–c1886'])
+})

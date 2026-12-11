@@ -12,7 +12,7 @@ import unittest
 from unittest.mock import patch
 
 from shapely import transform, union_all
-from shapely.geometry import Point, Polygon, box, mapping
+from shapely.geometry import Point, Polygon, box, mapping, shape
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
 from period_city import islands  # noqa: E402
@@ -28,11 +28,12 @@ def entry(**changes):
 
 
 class DatedInput(unittest.TestCase):
-    def test_the_checked_in_inputs_are_valid_and_supply_no_edition_yet(self):
+    def test_the_checked_in_inputs_are_valid_and_only_the_minor_islands_supply_editions_yet(self):
         inputs = islands.load_inputs()
         self.assertEqual(sorted(inputs), sorted(islands.AREAS))
         self.assertTrue(islands.restricted_sources())
-        self.assertTrue(all(not data['editions'] for data in inputs.values()))
+        self.assertEqual(sorted(inputs['minor-islands']['editions']), sorted(islands.INPUT_EDITIONS))
+        self.assertTrue(all(not data['editions'] for area, data in inputs.items() if area != 'minor-islands'))
 
     def test_without_input_an_outline_stands_only_in_today(self):
         self.assertEqual(islands.standing_slots({}, 'island-ctrn-a', Point(0, 0)), [SLOT['today']])
@@ -60,7 +61,8 @@ class DatedInput(unittest.TestCase):
     def test_validation_accepts_a_complete_entry_on_its_own_area(self):
         murano = mapping(box(12.350, 45.455, 12.355, 45.458))
         valid = dict(area='murano', editions={'1846': entry(builtExtent=murano, keep=['island-ctrn-a'], height={'rule': 'today'},
-                                                             surfaces=[dict(id='sacca', kind='water', geometry=murano)],
+                                                             surfaces=[dict(id='sacca', kind='water', geometry=murano,
+                                                                            label=NOTE, note=NOTE, grades=dict(GRADES, roof='N'))],
                                                              landmarks={'murano-donato': 'present'})})
         self.assertIs(islands.validate(valid, 'murano', self.scope()), valid)
 
@@ -78,6 +80,10 @@ class DatedInput(unittest.TestCase):
             (dict(area='murano', editions={'1846': entry(height={'rule': 'storey-rule', 'storeyCap': True})}), 'height needs a rule'),
             (dict(area='murano', editions={'1846': entry(surfaces=[dict(id='a', kind='lake', geometry=murano)])}), 'each surface'),
             (dict(area='murano', editions={'1846': entry(towers=[])}), 'unknown keys'),
+            (dict(area='murano', editions={'1846': entry(surfaces=[dict(id='a', kind='water', geometry=murano, label={'en': 'x'})])}),
+             'label needs an English and an Italian'),
+            (dict(area='murano', editions={'1846': entry(surfaces=[dict(id='a', kind='water', geometry=murano,
+                                                                        grades=dict(GRADES, roof='E'))])}), 'grades must give'),
             # The review's cases: a water polygon over Rialto, a restricted source, a point extent, a string keep list,
             # landmarks as a list and an ID outside the area's stock.
             (dict(area='murano', editions={'1846': entry(surfaces=[dict(id='rialto', kind='water', geometry=rialto)])}),
@@ -160,6 +166,72 @@ class DatedInput(unittest.TestCase):
             data = dict(area='murano', editions={'1846': entry(keep=['island-ctrn-a'], sources=[dict(id='sheet', title='Sheet', url=url)])})
             with self.assertRaisesRegex(ValueError, 'restricted', msg=url):
                 islands.validate(data, 'murano', scope)
+
+
+class MinorIslands(unittest.TestCase):
+    """The minor islands' dated input keeps to its register (research/notes/registers/islands-minor.md)."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.input = islands.load_inputs()['minor-islands']['editions']
+        areas = json.loads((islands.DATA / 'production-areas.geojson').read_text())['features']
+        cls.islands = {item['properties']['source'].rsplit('/', 1)[1]: islands.project(shape(item['geometry']))
+                       for item in areas if item['properties']['areaId'] == 'minor-islands'}
+        with gzip.open(islands.STOCK, 'rt') as source:
+            cls.stock = [item for item in json.load(source)['features'] if item['properties']['area'] == 'minor-islands']
+
+    def surface(self, era, kind):
+        return union_all([islands.polygonal(item['geometry']) for item in self.input[era].get('surfaces', []) if item['kind'] == kind])
+
+    def standing(self, way):
+        """The editions before Today in which any stock outline on an island stands."""
+        island = self.islands[way]
+        eras = set()
+        for item in self.stock:
+            footprint = islands.project(shape(item['geometry']))
+            if footprint.intersection(island).area > footprint.area / 2:
+                anchor = footprint.representative_point()
+                eras |= {islands.ERA[slot] for slot in islands.standing_slots(self.input, item['properties']['id'], anchor)}
+        return eras - {'today'}
+
+    def test_sacca_sessola_is_lagoon_without_stock_before_its_fill_of_1860_1870(self):
+        sacca = self.islands['23074620']
+        for era in ('1500', 'c1729', '1846'):
+            self.assertTrue(self.surface(era, 'water').covers(sacca), era)
+        self.assertTrue(self.surface('c1863', 'reclaimed').covers(sacca.buffer(-1)))
+        for era in ('c1886', '1913', '1997'):
+            self.assertTrue(self.surface(era, 'water').intersection(sacca).is_empty, era)
+        self.assertEqual(self.standing('23074620'), {'1997'})
+
+    def test_the_tresse_fill_is_lagoon_before_the_twentieth_century_and_never_stock(self):
+        tresse = self.islands['107637330']
+        for era in ('1500', 'c1729', '1846', 'c1863', 'c1886'):
+            self.assertTrue(self.surface(era, 'water').covers(tresse), era)
+        # The register holds its 1913 state and draws it as land without buildings in 1997.
+        for era in ('1913', '1997'):
+            self.assertTrue(self.surface(era, 'water').intersection(tresse).is_empty, era)
+        self.assertEqual(self.standing('107637330'), set())
+
+    def test_san_lazzaro_draws_only_its_detailed_site_until_1997(self):
+        # The 1866 rotunda, the 1869–1875 museum and observatory and the 1912 boathouse have no dated outline, so
+        # in c. 1863, as in every edition before 1997, no stock stands on the island; the detailed site draws the
+        # bell tower from 1846 and the church, with its 1899 apse, from 1913.
+        self.assertEqual(self.standing('23074594'), {'1997'})
+        states = {era: entry['landmarks']['san-lazzaro-degli-armeni'] for era, entry in self.input.items()}
+        self.assertEqual(states, {'1500': 'held', 'c1729': 'held', '1846': 'bell-tower', 'c1863': 'bell-tower',
+                                  'c1886': 'bell-tower', '1913': 'bell-tower-and-church', '1997': 'bell-tower'})
+        self.assertNotIn('island-ctrn-d5c5e3e2-60dc-47e6-b995-5ec251bbfd6e', self.input['1997']['keep'])
+
+    def test_before_1997_only_the_church_outlines_the_register_retains_stand(self):
+        # The register also retains the bell towers of San Lazzaro and Poveglia, which src/minor-islands-landmarks.js
+        # models, so their survey footprints never stand before Today.
+        churches = ['island-ctrn-017bdcfa-bc66-485a-ad52-08cebddd3549',  # San Clemente
+                    'island-ctrn-0442472b-94d4-48f6-9954-180e799b5d11']  # San Servolo
+        for era, entry in self.input.items():
+            self.assertNotIn('builtExtent', entry, era)
+            if era != '1997':
+                self.assertEqual(entry.get('keep', []), churches if era in ('1846', 'c1863', 'c1886', '1913') else [], era)
+            self.assertNotIn('island-ctrn-bc197f82-4460-45c7-9147-999d38756887', entry.get('keep', []), era)
 
 
 if __name__ == '__main__':

@@ -1,5 +1,1301 @@
 {
   "area": "minor-islands",
-  "note": "The dated input of this island area for the city bake. Each edition from 1500 to 1997 that it supplies draws island buildings, land and water; an edition it leaves out draws no island building. Schema: research/notes/city/islands-bake.md.",
-  "editions": {}
+  "note": "The dated input of this island area for the city bake, from the minor islands’ register (research/notes/registers/islands-minor.md and research/data/islands/minor-islands-events.json). Each edition from 1500 to 1997 that it supplies draws island buildings, land and water; an edition it leaves out draws no island building. Schema: research/notes/city/islands-bake.md.",
+  "editions": {
+    "1500": {
+      "surfaces": [
+        {
+          "id": "sacca-sessola-1500",
+          "kind": "water",
+          "geometry": {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [12.3231691, 45.4074791],
+                [12.3232577, 45.4074422],
+                [12.3236977, 45.4061428],
+                [12.3236447, 45.4061334],
+                [12.3241052, 45.404664],
+                [12.3240267, 45.4045274],
+                [12.3207639, 45.4038268],
+                [12.3199866, 45.4036782],
+                [12.3178082, 45.4042002],
+                [12.3171027, 45.4057572],
+                [12.3168919, 45.4060613],
+                [12.3168785, 45.4061398],
+                [12.3169321, 45.4062326],
+                [12.3210946, 45.4073085],
+                [12.3231691, 45.4074791]
+              ]
+            ]
+          },
+          "label": {
+            "en": "Lagoon where Sacca Sessola was made in 1860–1870",
+            "it": "Laguna dove nel 1860–1870 fu formata Sacca Sessola"
+          },
+          "note": {
+            "en": "Sacca Sessola was made between 1860 and 1870 from the spoil of the Santa Marta port (Ateneo Veneto, 2025; Italian Wikipedia), and Viero’s lagoon map of 1777 shows no island here. Lagoon is drawn over today’s outline of the island.",
+            "it": "Sacca Sessola fu formata tra il 1860 e il 1870 con i fanghi del porto di Santa Marta (Ateneo Veneto, 2025; Wikipedia in italiano), e la carta lagunare di Viero del 1777 non mostra alcuna isola qui. Sul contorno attuale dell’isola è disegnata laguna."
+          },
+          "grades": {
+            "position": "C",
+            "footprint": "C",
+            "height": "N",
+            "roof": "N",
+            "appearance": "C",
+            "date": "C"
+          }
+        },
+        {
+          "id": "tresse-nuova-1500",
+          "kind": "water",
+          "geometry": {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [12.2648114, 45.447354],
+                [12.2648491, 45.4473112],
+                [12.2661744, 45.4470074],
+                [12.2689344, 45.4463225],
+                [12.2690157, 45.4462958],
+                [12.2688981, 45.4460436],
+                [12.2692372, 45.4459538],
+                [12.2697874, 45.4461535],
+                [12.2713314, 45.445713],
+                [12.271367, 45.4455962],
+                [12.2712858, 45.4455324],
+                [12.2713306, 45.4454949],
+                [12.2715453, 45.4454292],
+                [12.2719637, 45.4451055],
+                [12.2720914, 45.4451416],
+                [12.2721242, 45.4452167],
+                [12.2720289, 45.445314],
+                [12.2716904, 45.445413],
+                [12.2714835, 45.4455029],
+                [12.2714404, 45.4456843],
+                [12.272051, 45.4455676],
+                [12.273196, 45.4451939],
+                [12.2734802, 45.4450507],
+                [12.2736319, 45.4448841],
+                [12.2736708, 45.4447014],
+                [12.2737153, 45.4446426],
+                [12.2735754, 45.4443814],
+                [12.2723162, 45.4428767],
+                [12.272266, 45.4427402],
+                [12.2721893, 45.4426696],
+                [12.2721217, 45.4426524],
+                [12.271907, 45.4424291],
+                [12.2719, 45.4423838],
+                [12.2718171, 45.44234],
+                [12.2715243, 45.4420345],
+                [12.2714904, 45.4419423],
+                [12.2715764, 45.4417672],
+                [12.2714358, 45.441702],
+                [12.2710429, 45.4407615],
+                [12.2704792, 45.439558],
+                [12.2694668, 45.4370022],
+                [12.2693455, 45.4364612],
+                [12.2690869, 45.4345916],
+                [12.2689257, 45.4337051],
+                [12.2687087, 45.4334751],
+                [12.2683601, 45.4333247],
+                [12.2678732, 45.4332877],
+                [12.2671068, 45.4333462],
+                [12.2635981, 45.4333182],
+                [12.2632903, 45.433286],
+                [12.263132, 45.4332413],
+                [12.262831, 45.4331065],
+                [12.2626851, 45.4329989],
+                [12.262671, 45.4329373],
+                [12.2625721, 45.4328882],
+                [12.2625023, 45.4329429],
+                [12.2624791, 45.4329986],
+                [12.2624792, 45.4331624],
+                [12.2623863, 45.4334747],
+                [12.2621361, 45.4336991],
+                [12.261992, 45.4339833],
+                [12.2603575, 45.4352998],
+                [12.2598479, 45.436541],
+                [12.2601159, 45.4394903],
+                [12.2600313, 45.4408221],
+                [12.2601437, 45.4445921],
+                [12.2599474, 45.4450346],
+                [12.26018, 45.4460125],
+                [12.260228, 45.4463291],
+                [12.2603348, 45.4471688],
+                [12.2602534, 45.4471996],
+                [12.2602935, 45.4475084],
+                [12.2603898, 45.4475293],
+                [12.2604104, 45.4476984],
+                [12.2609721, 45.4481381],
+                [12.2613393, 45.448075],
+                [12.261356, 45.4480129],
+                [12.2648114, 45.447354]
+              ]
+            ]
+          },
+          "label": {
+            "en": "Lagoon where Isola Nuova delle Tresse was tipped in the 20th century",
+            "it": "Laguna dove nel Novecento fu colmata l’Isola Nuova delle Tresse"
+          },
+          "note": {
+            "en": "Isola Nuova delle Tresse is a fill of rubble and refuse tipped at Bottenighi through the 20th century and later a basin for dredged sediment (Artificial Islands; Favaretti and others, 2007). The register excludes it from every edition before 1900, so lagoon is drawn over today’s outline.",
+            "it": "L’Isola Nuova delle Tresse è una colmata di macerie e rifiuti scaricati ai Bottenighi nel corso del Novecento, poi vasca per i sedimenti dragati (Artificial Islands; Favaretti e altri, 2007). Il registro la esclude da ogni edizione prima del 1900, perciò sul contorno attuale è disegnata laguna."
+          },
+          "grades": {
+            "position": "C",
+            "footprint": "C",
+            "height": "N",
+            "roof": "N",
+            "appearance": "C",
+            "date": "C"
+          }
+        }
+      ],
+      "landmarks": {
+        "poveglia-bell-tower": "held",
+        "san-lazzaro-degli-armeni": "held"
+      },
+      "grades": {
+        "position": "D",
+        "footprint": "D",
+        "height": "D",
+        "roof": "D",
+        "appearance": "D",
+        "date": "C"
+      },
+      "sources": [
+        {
+          "id": "minor-islands-ateneo-sacca-sessola-2025",
+          "title": "Ateneo Veneto · “Sacca Sessola e le isole della cura”, lecture of 19 March 2025",
+          "url": "https://ateneoveneto.org/it/corso-di-storia-della-sanita-2025-iii-lezione/"
+        },
+        {
+          "id": "minor-islands-wikipedia-sacca-sessola",
+          "title": "Italian Wikipedia · “Sacca Sessola”, read 11 December 2026",
+          "url": "https://it.wikipedia.org/wiki/Sacca_Sessola"
+        },
+        {
+          "id": "minor-islands-viero-lagoon-1777",
+          "title": "Isolario di Venezia, lagoon map of Viero’s edition (1777), ETH Library",
+          "url": "https://doi.org/10.16903/ethz-grs-2014.0373.2"
+        },
+        {
+          "id": "minor-islands-osm-sacca-sessola",
+          "title": "OpenStreetMap · Sacca Sessola, island outline (way 23074620)",
+          "url": "https://www.openstreetmap.org/way/23074620"
+        },
+        {
+          "id": "minor-islands-artificial-islands-tresse",
+          "title": "Artificial Islands · “Isola Nuova delle Tresse”",
+          "url": "https://artificialislands.org/island/isola-nuova-delle-tresse"
+        },
+        {
+          "id": "minor-islands-favaretti-tresse-2007",
+          "title": "Favaretti and others · a dredged-mud fill in the Venice lagoon (2007), abstract",
+          "url": "https://www.research.unipd.it/handle/11577/1779819"
+        },
+        {
+          "id": "minor-islands-osm-tresse-nuova",
+          "title": "OpenStreetMap · Isola Nuova delle Tresse, island outline (way 107637330)",
+          "url": "https://www.openstreetmap.org/way/107637330"
+        },
+        {
+          "id": "minor-islands-corner-1758-p497",
+          "title": "Flaminio Corner · Notizie storiche (1758), p. 497: San Lazzaro",
+          "url": "https://archive.org/details/notiziestoriched00corn/page/n570/mode/1up"
+        }
+      ],
+      "note": {
+        "en": "No ordinary building is drawn on the minor islands in 1500. The register holds every footprint: nothing depicts these islands within thirty years of 1500 except the woodcut’s view of San Secondo, which gives no footprint, and San Lazzaro’s hospital church waits for a historical fit. Sacca Sessola, made from port spoil in 1860–1870, and Isola Nuova delle Tresse, a twentieth-century fill, are drawn as lagoon. Every other island keeps today’s shoreline as a placeholder; those of San Lazzaro, San Servolo and San Clemente before their dated fills are unknown.",
+        "it": "Nel 1500 nelle isole minori non è disegnato alcun edificio ordinario. Il registro sospende ogni impronta: nessuna raffigurazione entro trent’anni dal 1500, salvo la veduta di San Secondo nella xilografia, che non dà impronte, e la chiesa dell’ospedale di San Lazzaro attende una collocazione storica. Sacca Sessola, formata con i fanghi del porto nel 1860–1870, e l’Isola Nuova delle Tresse, una colmata novecentesca, sono disegnate come laguna. Le altre isole conservano il contorno attuale come segnaposto; quelli di San Lazzaro, San Servolo e San Clemente prima delle colmate datate sono ignoti."
+      }
+    },
+    "c1729": {
+      "surfaces": [
+        {
+          "id": "sacca-sessola-c1729",
+          "kind": "water",
+          "geometry": {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [12.3231691, 45.4074791],
+                [12.3232577, 45.4074422],
+                [12.3236977, 45.4061428],
+                [12.3236447, 45.4061334],
+                [12.3241052, 45.404664],
+                [12.3240267, 45.4045274],
+                [12.3207639, 45.4038268],
+                [12.3199866, 45.4036782],
+                [12.3178082, 45.4042002],
+                [12.3171027, 45.4057572],
+                [12.3168919, 45.4060613],
+                [12.3168785, 45.4061398],
+                [12.3169321, 45.4062326],
+                [12.3210946, 45.4073085],
+                [12.3231691, 45.4074791]
+              ]
+            ]
+          },
+          "label": {
+            "en": "Lagoon where Sacca Sessola was made in 1860–1870",
+            "it": "Laguna dove nel 1860–1870 fu formata Sacca Sessola"
+          },
+          "note": {
+            "en": "Sacca Sessola was made between 1860 and 1870 from the spoil of the Santa Marta port (Ateneo Veneto, 2025; Italian Wikipedia), and Viero’s lagoon map of 1777 shows no island here. Lagoon is drawn over today’s outline of the island.",
+            "it": "Sacca Sessola fu formata tra il 1860 e il 1870 con i fanghi del porto di Santa Marta (Ateneo Veneto, 2025; Wikipedia in italiano), e la carta lagunare di Viero del 1777 non mostra alcuna isola qui. Sul contorno attuale dell’isola è disegnata laguna."
+          },
+          "grades": {
+            "position": "C",
+            "footprint": "C",
+            "height": "N",
+            "roof": "N",
+            "appearance": "C",
+            "date": "C"
+          }
+        },
+        {
+          "id": "tresse-nuova-c1729",
+          "kind": "water",
+          "geometry": {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [12.2648114, 45.447354],
+                [12.2648491, 45.4473112],
+                [12.2661744, 45.4470074],
+                [12.2689344, 45.4463225],
+                [12.2690157, 45.4462958],
+                [12.2688981, 45.4460436],
+                [12.2692372, 45.4459538],
+                [12.2697874, 45.4461535],
+                [12.2713314, 45.445713],
+                [12.271367, 45.4455962],
+                [12.2712858, 45.4455324],
+                [12.2713306, 45.4454949],
+                [12.2715453, 45.4454292],
+                [12.2719637, 45.4451055],
+                [12.2720914, 45.4451416],
+                [12.2721242, 45.4452167],
+                [12.2720289, 45.445314],
+                [12.2716904, 45.445413],
+                [12.2714835, 45.4455029],
+                [12.2714404, 45.4456843],
+                [12.272051, 45.4455676],
+                [12.273196, 45.4451939],
+                [12.2734802, 45.4450507],
+                [12.2736319, 45.4448841],
+                [12.2736708, 45.4447014],
+                [12.2737153, 45.4446426],
+                [12.2735754, 45.4443814],
+                [12.2723162, 45.4428767],
+                [12.272266, 45.4427402],
+                [12.2721893, 45.4426696],
+                [12.2721217, 45.4426524],
+                [12.271907, 45.4424291],
+                [12.2719, 45.4423838],
+                [12.2718171, 45.44234],
+                [12.2715243, 45.4420345],
+                [12.2714904, 45.4419423],
+                [12.2715764, 45.4417672],
+                [12.2714358, 45.441702],
+                [12.2710429, 45.4407615],
+                [12.2704792, 45.439558],
+                [12.2694668, 45.4370022],
+                [12.2693455, 45.4364612],
+                [12.2690869, 45.4345916],
+                [12.2689257, 45.4337051],
+                [12.2687087, 45.4334751],
+                [12.2683601, 45.4333247],
+                [12.2678732, 45.4332877],
+                [12.2671068, 45.4333462],
+                [12.2635981, 45.4333182],
+                [12.2632903, 45.433286],
+                [12.263132, 45.4332413],
+                [12.262831, 45.4331065],
+                [12.2626851, 45.4329989],
+                [12.262671, 45.4329373],
+                [12.2625721, 45.4328882],
+                [12.2625023, 45.4329429],
+                [12.2624791, 45.4329986],
+                [12.2624792, 45.4331624],
+                [12.2623863, 45.4334747],
+                [12.2621361, 45.4336991],
+                [12.261992, 45.4339833],
+                [12.2603575, 45.4352998],
+                [12.2598479, 45.436541],
+                [12.2601159, 45.4394903],
+                [12.2600313, 45.4408221],
+                [12.2601437, 45.4445921],
+                [12.2599474, 45.4450346],
+                [12.26018, 45.4460125],
+                [12.260228, 45.4463291],
+                [12.2603348, 45.4471688],
+                [12.2602534, 45.4471996],
+                [12.2602935, 45.4475084],
+                [12.2603898, 45.4475293],
+                [12.2604104, 45.4476984],
+                [12.2609721, 45.4481381],
+                [12.2613393, 45.448075],
+                [12.261356, 45.4480129],
+                [12.2648114, 45.447354]
+              ]
+            ]
+          },
+          "label": {
+            "en": "Lagoon where Isola Nuova delle Tresse was tipped in the 20th century",
+            "it": "Laguna dove nel Novecento fu colmata l’Isola Nuova delle Tresse"
+          },
+          "note": {
+            "en": "Isola Nuova delle Tresse is a fill of rubble and refuse tipped at Bottenighi through the 20th century and later a basin for dredged sediment (Artificial Islands; Favaretti and others, 2007). The register excludes it from every edition before 1900, so lagoon is drawn over today’s outline.",
+            "it": "L’Isola Nuova delle Tresse è una colmata di macerie e rifiuti scaricati ai Bottenighi nel corso del Novecento, poi vasca per i sedimenti dragati (Artificial Islands; Favaretti e altri, 2007). Il registro la esclude da ogni edizione prima del 1900, perciò sul contorno attuale è disegnata laguna."
+          },
+          "grades": {
+            "position": "C",
+            "footprint": "C",
+            "height": "N",
+            "roof": "N",
+            "appearance": "C",
+            "date": "C"
+          }
+        }
+      ],
+      "landmarks": {
+        "poveglia-bell-tower": "present",
+        "san-lazzaro-degli-armeni": "held"
+      },
+      "grades": {
+        "position": "D",
+        "footprint": "D",
+        "height": "D",
+        "roof": "D",
+        "appearance": "D",
+        "date": "C"
+      },
+      "sources": [
+        {
+          "id": "minor-islands-mic-poveglia",
+          "title": "Ministero della Cultura · “Isola di Poveglia e Ottagono”",
+          "url": "https://beniabbandonati.cultura.gov.it/beni/isola-di-poveglia-e-ottagono/"
+        },
+        {
+          "id": "minor-islands-visentini-poveglia",
+          "title": "Antonio Visentini · Isola di Poveglia, plate XVI of the Isolario Veneto (1735–1738), ETH Library",
+          "url": "https://doi.org/10.16903/ethz-grs-2014.0373.20"
+        },
+        {
+          "id": "minor-islands-visentini-san-lazzaro",
+          "title": "Antonio Visentini · Isola di San Lazzaro, plate XI of the Isolario Veneto (1735–1738), ETH Library",
+          "url": "https://doi.org/10.16903/ethz-grs-2014.0373.15"
+        },
+        {
+          "id": "minor-islands-ateneo-sacca-sessola-2025",
+          "title": "Ateneo Veneto · “Sacca Sessola e le isole della cura”, lecture of 19 March 2025",
+          "url": "https://ateneoveneto.org/it/corso-di-storia-della-sanita-2025-iii-lezione/"
+        },
+        {
+          "id": "minor-islands-viero-lagoon-1777",
+          "title": "Isolario di Venezia, lagoon map of Viero’s edition (1777), ETH Library",
+          "url": "https://doi.org/10.16903/ethz-grs-2014.0373.2"
+        },
+        {
+          "id": "minor-islands-osm-sacca-sessola",
+          "title": "OpenStreetMap · Sacca Sessola, island outline (way 23074620)",
+          "url": "https://www.openstreetmap.org/way/23074620"
+        },
+        {
+          "id": "minor-islands-artificial-islands-tresse",
+          "title": "Artificial Islands · “Isola Nuova delle Tresse”",
+          "url": "https://artificialislands.org/island/isola-nuova-delle-tresse"
+        },
+        {
+          "id": "minor-islands-favaretti-tresse-2007",
+          "title": "Favaretti and others · a dredged-mud fill in the Venice lagoon (2007), abstract",
+          "url": "https://www.research.unipd.it/handle/11577/1779819"
+        },
+        {
+          "id": "minor-islands-osm-tresse-nuova",
+          "title": "OpenStreetMap · Isola Nuova delle Tresse, island outline (way 107637330)",
+          "url": "https://www.openstreetmap.org/way/107637330"
+        }
+      ],
+      "note": {
+        "en": "No ordinary building is drawn. The bell tower of San Vitale on Poveglia is modelled: the Ministry’s record says it outlived its church because it served as a lighthouse, and Visentini’s plate of 1735–1738 shows it with a pyramid roof. The other religious islands stood, as Visentini’s plates show, but no open plan of the period has been read, so their footprints are held and nothing is drawn. San Lazzaro is in Mekhitar’s rebuilding of 1717–1740, before his bell tower. Sacca Sessola and the Tresse fill are lagoon; other shorelines are today’s as a placeholder.",
+        "it": "Non è disegnato alcun edificio ordinario. È modellato il campanile di San Vitale a Poveglia: la scheda del Ministero dice che sopravvisse alla chiesa perché usato come faro, e la tavola di Visentini del 1735–1738 lo mostra con cuspide piramidale. Le altre isole religiose esistevano, come mostrano le tavole di Visentini, ma non è stata letta alcuna pianta aperta del periodo, perciò le impronte restano sospese e non si disegna nulla. San Lazzaro è nella ricostruzione di Mechitar del 1717–1740, prima del suo campanile. Sacca Sessola e la colmata delle Tresse sono laguna; gli altri contorni sono quelli attuali come segnaposto."
+      }
+    },
+    "1846": {
+      "keep": [
+        "island-ctrn-017bdcfa-bc66-485a-ad52-08cebddd3549",
+        "island-ctrn-0442472b-94d4-48f6-9954-180e799b5d11"
+      ],
+      "height": {
+        "rule": "today"
+      },
+      "surfaces": [
+        {
+          "id": "sacca-sessola-1846",
+          "kind": "water",
+          "geometry": {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [12.3231691, 45.4074791],
+                [12.3232577, 45.4074422],
+                [12.3236977, 45.4061428],
+                [12.3236447, 45.4061334],
+                [12.3241052, 45.404664],
+                [12.3240267, 45.4045274],
+                [12.3207639, 45.4038268],
+                [12.3199866, 45.4036782],
+                [12.3178082, 45.4042002],
+                [12.3171027, 45.4057572],
+                [12.3168919, 45.4060613],
+                [12.3168785, 45.4061398],
+                [12.3169321, 45.4062326],
+                [12.3210946, 45.4073085],
+                [12.3231691, 45.4074791]
+              ]
+            ]
+          },
+          "label": {
+            "en": "Lagoon where Sacca Sessola was made in 1860–1870",
+            "it": "Laguna dove nel 1860–1870 fu formata Sacca Sessola"
+          },
+          "note": {
+            "en": "Sacca Sessola was made between 1860 and 1870 from the spoil of the Santa Marta port (Ateneo Veneto, 2025; Italian Wikipedia), and Viero’s lagoon map of 1777 shows no island here. Lagoon is drawn over today’s outline of the island.",
+            "it": "Sacca Sessola fu formata tra il 1860 e il 1870 con i fanghi del porto di Santa Marta (Ateneo Veneto, 2025; Wikipedia in italiano), e la carta lagunare di Viero del 1777 non mostra alcuna isola qui. Sul contorno attuale dell’isola è disegnata laguna."
+          },
+          "grades": {
+            "position": "C",
+            "footprint": "C",
+            "height": "N",
+            "roof": "N",
+            "appearance": "C",
+            "date": "C"
+          }
+        },
+        {
+          "id": "tresse-nuova-1846",
+          "kind": "water",
+          "geometry": {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [12.2648114, 45.447354],
+                [12.2648491, 45.4473112],
+                [12.2661744, 45.4470074],
+                [12.2689344, 45.4463225],
+                [12.2690157, 45.4462958],
+                [12.2688981, 45.4460436],
+                [12.2692372, 45.4459538],
+                [12.2697874, 45.4461535],
+                [12.2713314, 45.445713],
+                [12.271367, 45.4455962],
+                [12.2712858, 45.4455324],
+                [12.2713306, 45.4454949],
+                [12.2715453, 45.4454292],
+                [12.2719637, 45.4451055],
+                [12.2720914, 45.4451416],
+                [12.2721242, 45.4452167],
+                [12.2720289, 45.445314],
+                [12.2716904, 45.445413],
+                [12.2714835, 45.4455029],
+                [12.2714404, 45.4456843],
+                [12.272051, 45.4455676],
+                [12.273196, 45.4451939],
+                [12.2734802, 45.4450507],
+                [12.2736319, 45.4448841],
+                [12.2736708, 45.4447014],
+                [12.2737153, 45.4446426],
+                [12.2735754, 45.4443814],
+                [12.2723162, 45.4428767],
+                [12.272266, 45.4427402],
+                [12.2721893, 45.4426696],
+                [12.2721217, 45.4426524],
+                [12.271907, 45.4424291],
+                [12.2719, 45.4423838],
+                [12.2718171, 45.44234],
+                [12.2715243, 45.4420345],
+                [12.2714904, 45.4419423],
+                [12.2715764, 45.4417672],
+                [12.2714358, 45.441702],
+                [12.2710429, 45.4407615],
+                [12.2704792, 45.439558],
+                [12.2694668, 45.4370022],
+                [12.2693455, 45.4364612],
+                [12.2690869, 45.4345916],
+                [12.2689257, 45.4337051],
+                [12.2687087, 45.4334751],
+                [12.2683601, 45.4333247],
+                [12.2678732, 45.4332877],
+                [12.2671068, 45.4333462],
+                [12.2635981, 45.4333182],
+                [12.2632903, 45.433286],
+                [12.263132, 45.4332413],
+                [12.262831, 45.4331065],
+                [12.2626851, 45.4329989],
+                [12.262671, 45.4329373],
+                [12.2625721, 45.4328882],
+                [12.2625023, 45.4329429],
+                [12.2624791, 45.4329986],
+                [12.2624792, 45.4331624],
+                [12.2623863, 45.4334747],
+                [12.2621361, 45.4336991],
+                [12.261992, 45.4339833],
+                [12.2603575, 45.4352998],
+                [12.2598479, 45.436541],
+                [12.2601159, 45.4394903],
+                [12.2600313, 45.4408221],
+                [12.2601437, 45.4445921],
+                [12.2599474, 45.4450346],
+                [12.26018, 45.4460125],
+                [12.260228, 45.4463291],
+                [12.2603348, 45.4471688],
+                [12.2602534, 45.4471996],
+                [12.2602935, 45.4475084],
+                [12.2603898, 45.4475293],
+                [12.2604104, 45.4476984],
+                [12.2609721, 45.4481381],
+                [12.2613393, 45.448075],
+                [12.261356, 45.4480129],
+                [12.2648114, 45.447354]
+              ]
+            ]
+          },
+          "label": {
+            "en": "Lagoon where Isola Nuova delle Tresse was tipped in the 20th century",
+            "it": "Laguna dove nel Novecento fu colmata l’Isola Nuova delle Tresse"
+          },
+          "note": {
+            "en": "Isola Nuova delle Tresse is a fill of rubble and refuse tipped at Bottenighi through the 20th century and later a basin for dredged sediment (Artificial Islands; Favaretti and others, 2007). The register excludes it from every edition before 1900, so lagoon is drawn over today’s outline.",
+            "it": "L’Isola Nuova delle Tresse è una colmata di macerie e rifiuti scaricati ai Bottenighi nel corso del Novecento, poi vasca per i sedimenti dragati (Artificial Islands; Favaretti e altri, 2007). Il registro la esclude da ogni edizione prima del 1900, perciò sul contorno attuale è disegnata laguna."
+          },
+          "grades": {
+            "position": "C",
+            "footprint": "C",
+            "height": "N",
+            "roof": "N",
+            "appearance": "C",
+            "date": "C"
+          }
+        }
+      ],
+      "landmarks": {
+        "poveglia-bell-tower": "present",
+        "san-lazzaro-degli-armeni": "bell-tower"
+      },
+      "grades": {
+        "position": "C",
+        "footprint": "C",
+        "height": "D",
+        "roof": "D",
+        "appearance": "D",
+        "date": "C"
+      },
+      "sources": [
+        {
+          "id": "minor-islands-venezia-lagune-1847-p487",
+          "title": "Venezia e le sue lagune (1847), vol. II part II, p. 487: Poveglia",
+          "url": "https://archive.org/details/veneziaelesuelag22corr/page/487/mode/1up"
+        },
+        {
+          "id": "minor-islands-venezia-lagune-1847-p489",
+          "title": "Venezia e le sue lagune (1847), vol. II part II, p. 489: San Clemente",
+          "url": "https://archive.org/details/veneziaelesuelag22corr/page/489/mode/1up"
+        },
+        {
+          "id": "minor-islands-venezia-lagune-1847-p496",
+          "title": "Venezia e le sue lagune (1847), vol. II part II, p. 496: San Servolo",
+          "url": "https://archive.org/details/veneziaelesuelag22corr/page/496/mode/1up"
+        },
+        {
+          "id": "minor-islands-venezia-lagune-1847-p497",
+          "title": "Venezia e le sue lagune (1847), vol. II part II, p. 497: San Lazzaro",
+          "url": "https://archive.org/details/veneziaelesuelag22corr/page/497/mode/1up"
+        },
+        {
+          "id": "minor-islands-mic-poveglia",
+          "title": "Ministero della Cultura · “Isola di Poveglia e Ottagono”",
+          "url": "https://beniabbandonati.cultura.gov.it/beni/isola-di-poveglia-e-ottagono/"
+        },
+        {
+          "id": "minor-islands-ateneo-sacca-sessola-2025",
+          "title": "Ateneo Veneto · “Sacca Sessola e le isole della cura”, lecture of 19 March 2025",
+          "url": "https://ateneoveneto.org/it/corso-di-storia-della-sanita-2025-iii-lezione/"
+        },
+        {
+          "id": "minor-islands-viero-lagoon-1777",
+          "title": "Isolario di Venezia, lagoon map of Viero’s edition (1777), ETH Library",
+          "url": "https://doi.org/10.16903/ethz-grs-2014.0373.2"
+        },
+        {
+          "id": "minor-islands-osm-sacca-sessola",
+          "title": "OpenStreetMap · Sacca Sessola, island outline (way 23074620)",
+          "url": "https://www.openstreetmap.org/way/23074620"
+        },
+        {
+          "id": "minor-islands-artificial-islands-tresse",
+          "title": "Artificial Islands · “Isola Nuova delle Tresse”",
+          "url": "https://artificialislands.org/island/isola-nuova-delle-tresse"
+        },
+        {
+          "id": "minor-islands-favaretti-tresse-2007",
+          "title": "Favaretti and others · a dredged-mud fill in the Venice lagoon (2007), abstract",
+          "url": "https://www.research.unipd.it/handle/11577/1779819"
+        },
+        {
+          "id": "minor-islands-osm-tresse-nuova",
+          "title": "OpenStreetMap · Isola Nuova delle Tresse, island outline (way 107637330)",
+          "url": "https://www.openstreetmap.org/way/107637330"
+        }
+      ],
+      "note": {
+        "en": "Two outlines that the 1847 description shows standing are drawn from today’s survey: the church of San Clemente and the church of San Servolo, built for the Fatebenefratelli from 1734. Mekhitar’s bell tower on San Lazzaro, the detailed site, and the bell tower of San Vitale on Poveglia are modelled. Every other footprint waits for a dated plan, since the island sheets of the 1840s cadastre stay unpublished until the archive’s clearance covers them, so it is held. Sacca Sessola is not yet made and the Tresse fill not yet tipped: both are lagoon. The roofs are generated from the outlines and the façades are not typed.",
+        "it": "Sono disegnate dal rilievo attuale due sagome che la descrizione del 1847 mostra esistenti: la chiesa di San Clemente e la chiesa di San Servolo, costruita per i Fatebenefratelli dal 1734. Il campanile di Mechitar a San Lazzaro, sito di dettaglio, e il campanile di San Vitale a Poveglia sono modellati. Ogni altra impronta attende una pianta datata, poiché i fogli insulari del catasto degli anni 1840 restano inediti finché il nulla osta dell’archivio non li copre, perciò resta sospesa. Sacca Sessola non è ancora formata e la colmata delle Tresse non ancora iniziata: entrambe sono laguna. I tetti sono generati dalle sagome e le facciate non hanno tipo."
+      }
+    },
+    "c1863": {
+      "keep": [
+        "island-ctrn-017bdcfa-bc66-485a-ad52-08cebddd3549",
+        "island-ctrn-0442472b-94d4-48f6-9954-180e799b5d11"
+      ],
+      "height": {
+        "rule": "today"
+      },
+      "surfaces": [
+        {
+          "id": "sacca-sessola-c1863",
+          "kind": "reclaimed",
+          "geometry": {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [12.3231579, 45.4074419],
+                [12.3232129, 45.407419],
+                [12.3236362, 45.406169],
+                [12.323584, 45.4061597],
+                [12.3240529, 45.4046635],
+                [12.3239908, 45.4045563],
+                [12.3207498, 45.4038614],
+                [12.3199883, 45.4037158],
+                [12.3178492, 45.4042284],
+                [12.3171504, 45.4057706],
+                [12.3169417, 45.4060716],
+                [12.3169309, 45.4061349],
+                [12.316971, 45.4062043],
+                [12.3211066, 45.4072732],
+                [12.3231579, 45.4074419]
+              ]
+            ]
+          },
+          "label": {
+            "en": "Sacca Sessola forming from port spoil, 1860–1870",
+            "it": "Sacca Sessola in formazione con i fanghi del porto, 1860–1870"
+          },
+          "note": {
+            "en": "Sacca Sessola was being made from the spoil of the Santa Marta port between 1860 and 1870. No source gives its extent in c. 1863, so today’s outline stands as a placeholder for the made ground.",
+            "it": "Tra il 1860 e il 1870 Sacca Sessola si stava formando con i fanghi del porto di Santa Marta. Nessuna fonte ne indica l’estensione intorno al 1863, perciò il contorno attuale è un segnaposto per il terreno di riporto."
+          },
+          "grades": {
+            "position": "C",
+            "footprint": "D",
+            "height": "N",
+            "roof": "N",
+            "appearance": "D",
+            "date": "C"
+          }
+        },
+        {
+          "id": "tresse-nuova-c1863",
+          "kind": "water",
+          "geometry": {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [12.2648114, 45.447354],
+                [12.2648491, 45.4473112],
+                [12.2661744, 45.4470074],
+                [12.2689344, 45.4463225],
+                [12.2690157, 45.4462958],
+                [12.2688981, 45.4460436],
+                [12.2692372, 45.4459538],
+                [12.2697874, 45.4461535],
+                [12.2713314, 45.445713],
+                [12.271367, 45.4455962],
+                [12.2712858, 45.4455324],
+                [12.2713306, 45.4454949],
+                [12.2715453, 45.4454292],
+                [12.2719637, 45.4451055],
+                [12.2720914, 45.4451416],
+                [12.2721242, 45.4452167],
+                [12.2720289, 45.445314],
+                [12.2716904, 45.445413],
+                [12.2714835, 45.4455029],
+                [12.2714404, 45.4456843],
+                [12.272051, 45.4455676],
+                [12.273196, 45.4451939],
+                [12.2734802, 45.4450507],
+                [12.2736319, 45.4448841],
+                [12.2736708, 45.4447014],
+                [12.2737153, 45.4446426],
+                [12.2735754, 45.4443814],
+                [12.2723162, 45.4428767],
+                [12.272266, 45.4427402],
+                [12.2721893, 45.4426696],
+                [12.2721217, 45.4426524],
+                [12.271907, 45.4424291],
+                [12.2719, 45.4423838],
+                [12.2718171, 45.44234],
+                [12.2715243, 45.4420345],
+                [12.2714904, 45.4419423],
+                [12.2715764, 45.4417672],
+                [12.2714358, 45.441702],
+                [12.2710429, 45.4407615],
+                [12.2704792, 45.439558],
+                [12.2694668, 45.4370022],
+                [12.2693455, 45.4364612],
+                [12.2690869, 45.4345916],
+                [12.2689257, 45.4337051],
+                [12.2687087, 45.4334751],
+                [12.2683601, 45.4333247],
+                [12.2678732, 45.4332877],
+                [12.2671068, 45.4333462],
+                [12.2635981, 45.4333182],
+                [12.2632903, 45.433286],
+                [12.263132, 45.4332413],
+                [12.262831, 45.4331065],
+                [12.2626851, 45.4329989],
+                [12.262671, 45.4329373],
+                [12.2625721, 45.4328882],
+                [12.2625023, 45.4329429],
+                [12.2624791, 45.4329986],
+                [12.2624792, 45.4331624],
+                [12.2623863, 45.4334747],
+                [12.2621361, 45.4336991],
+                [12.261992, 45.4339833],
+                [12.2603575, 45.4352998],
+                [12.2598479, 45.436541],
+                [12.2601159, 45.4394903],
+                [12.2600313, 45.4408221],
+                [12.2601437, 45.4445921],
+                [12.2599474, 45.4450346],
+                [12.26018, 45.4460125],
+                [12.260228, 45.4463291],
+                [12.2603348, 45.4471688],
+                [12.2602534, 45.4471996],
+                [12.2602935, 45.4475084],
+                [12.2603898, 45.4475293],
+                [12.2604104, 45.4476984],
+                [12.2609721, 45.4481381],
+                [12.2613393, 45.448075],
+                [12.261356, 45.4480129],
+                [12.2648114, 45.447354]
+              ]
+            ]
+          },
+          "label": {
+            "en": "Lagoon where Isola Nuova delle Tresse was tipped in the 20th century",
+            "it": "Laguna dove nel Novecento fu colmata l’Isola Nuova delle Tresse"
+          },
+          "note": {
+            "en": "Isola Nuova delle Tresse is a fill of rubble and refuse tipped at Bottenighi through the 20th century and later a basin for dredged sediment (Artificial Islands; Favaretti and others, 2007). The register excludes it from every edition before 1900, so lagoon is drawn over today’s outline.",
+            "it": "L’Isola Nuova delle Tresse è una colmata di macerie e rifiuti scaricati ai Bottenighi nel corso del Novecento, poi vasca per i sedimenti dragati (Artificial Islands; Favaretti e altri, 2007). Il registro la esclude da ogni edizione prima del 1900, perciò sul contorno attuale è disegnata laguna."
+          },
+          "grades": {
+            "position": "C",
+            "footprint": "C",
+            "height": "N",
+            "roof": "N",
+            "appearance": "C",
+            "date": "C"
+          }
+        }
+      ],
+      "landmarks": {
+        "poveglia-bell-tower": "present",
+        "san-lazzaro-degli-armeni": "bell-tower"
+      },
+      "grades": {
+        "position": "C",
+        "footprint": "C",
+        "height": "D",
+        "roof": "D",
+        "appearance": "D",
+        "date": "C"
+      },
+      "sources": [
+        {
+          "id": "minor-islands-carte-da-legare-san-clemente",
+          "title": "Carte da legare · Ospedale psichiatrico provinciale San Clemente: la storia",
+          "url": "https://cartedalegare.cultura.gov.it/guida-agli-archivi/veneto/ospedale-psichiatrico-provinciale-san-clemente-di-venezia/la-storia"
+        },
+        {
+          "id": "minor-islands-fatuzzo-panarotto-2025",
+          "title": "S. Fatuzzo and F. Panarotto · the historical documentation of San Servolo (2025)",
+          "url": "https://www.research.unipd.it/retrieve/5ced9ac4-d0ec-4a4f-b541-5a7f9c59140c/1061_1080_Fatuzzo_Panarotto.pdf"
+        },
+        {
+          "id": "minor-islands-venezia-lagune-1847-p496",
+          "title": "Venezia e le sue lagune (1847), vol. II part II, p. 496: San Servolo",
+          "url": "https://archive.org/details/veneziaelesuelag22corr/page/496/mode/1up"
+        },
+        {
+          "id": "minor-islands-venezia-lagune-1847-p497",
+          "title": "Venezia e le sue lagune (1847), vol. II part II, p. 497: San Lazzaro",
+          "url": "https://archive.org/details/veneziaelesuelag22corr/page/497/mode/1up"
+        },
+        {
+          "id": "minor-islands-mic-poveglia",
+          "title": "Ministero della Cultura · “Isola di Poveglia e Ottagono”",
+          "url": "https://beniabbandonati.cultura.gov.it/beni/isola-di-poveglia-e-ottagono/"
+        },
+        {
+          "id": "minor-islands-ateneo-sacca-sessola-2025",
+          "title": "Ateneo Veneto · “Sacca Sessola e le isole della cura”, lecture of 19 March 2025",
+          "url": "https://ateneoveneto.org/it/corso-di-storia-della-sanita-2025-iii-lezione/"
+        },
+        {
+          "id": "minor-islands-wikipedia-sacca-sessola",
+          "title": "Italian Wikipedia · “Sacca Sessola”, read 11 December 2026",
+          "url": "https://it.wikipedia.org/wiki/Sacca_Sessola"
+        },
+        {
+          "id": "minor-islands-osm-sacca-sessola",
+          "title": "OpenStreetMap · Sacca Sessola, island outline (way 23074620)",
+          "url": "https://www.openstreetmap.org/way/23074620"
+        },
+        {
+          "id": "minor-islands-artificial-islands-tresse",
+          "title": "Artificial Islands · “Isola Nuova delle Tresse”",
+          "url": "https://artificialislands.org/island/isola-nuova-delle-tresse"
+        },
+        {
+          "id": "minor-islands-favaretti-tresse-2007",
+          "title": "Favaretti and others · a dredged-mud fill in the Venice lagoon (2007), abstract",
+          "url": "https://www.research.unipd.it/handle/11577/1779819"
+        },
+        {
+          "id": "minor-islands-osm-tresse-nuova",
+          "title": "OpenStreetMap · Isola Nuova delle Tresse, island outline (way 107637330)",
+          "url": "https://www.openstreetmap.org/way/107637330"
+        }
+      ],
+      "note": {
+        "en": "San Clemente is a building site: of the convent only the church was kept while the women’s asylum went up from 1858, and the church is drawn. San Servolo’s church is drawn; the island’s fills of 1849 and 1863–1867, its entrance of 1858 and its infirmary wing have no dated outline and are held. Poveglia’s bell tower and Mekhitar’s tower on San Lazzaro are modelled as in 1846. Sacca Sessola is forming from the spoil of the Santa Marta port in 1860–1870: it is drawn as made ground at today’s outline, a placeholder, with no building. The Tresse fill is lagoon.",
+        "it": "San Clemente è un cantiere: del convento fu conservata solo la chiesa mentre dal 1858 sorgeva il manicomio femminile, e la chiesa è disegnata. È disegnata la chiesa di San Servolo; le colmate del 1849 e del 1863–1867, l’ingresso del 1858 e l’ala dell’infermeria non hanno sagoma datata e restano sospese. Il campanile di Poveglia e quello di Mechitar a San Lazzaro sono modellati come nel 1846. Sacca Sessola si sta formando con i fanghi del porto di Santa Marta nel 1860–1870: è disegnata come terreno di riporto al contorno attuale, un segnaposto, senza edifici. La colmata delle Tresse è laguna."
+      }
+    },
+    "c1886": {
+      "keep": [
+        "island-ctrn-017bdcfa-bc66-485a-ad52-08cebddd3549",
+        "island-ctrn-0442472b-94d4-48f6-9954-180e799b5d11"
+      ],
+      "height": {
+        "rule": "today"
+      },
+      "surfaces": [
+        {
+          "id": "tresse-nuova-c1886",
+          "kind": "water",
+          "geometry": {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [12.2648114, 45.447354],
+                [12.2648491, 45.4473112],
+                [12.2661744, 45.4470074],
+                [12.2689344, 45.4463225],
+                [12.2690157, 45.4462958],
+                [12.2688981, 45.4460436],
+                [12.2692372, 45.4459538],
+                [12.2697874, 45.4461535],
+                [12.2713314, 45.445713],
+                [12.271367, 45.4455962],
+                [12.2712858, 45.4455324],
+                [12.2713306, 45.4454949],
+                [12.2715453, 45.4454292],
+                [12.2719637, 45.4451055],
+                [12.2720914, 45.4451416],
+                [12.2721242, 45.4452167],
+                [12.2720289, 45.445314],
+                [12.2716904, 45.445413],
+                [12.2714835, 45.4455029],
+                [12.2714404, 45.4456843],
+                [12.272051, 45.4455676],
+                [12.273196, 45.4451939],
+                [12.2734802, 45.4450507],
+                [12.2736319, 45.4448841],
+                [12.2736708, 45.4447014],
+                [12.2737153, 45.4446426],
+                [12.2735754, 45.4443814],
+                [12.2723162, 45.4428767],
+                [12.272266, 45.4427402],
+                [12.2721893, 45.4426696],
+                [12.2721217, 45.4426524],
+                [12.271907, 45.4424291],
+                [12.2719, 45.4423838],
+                [12.2718171, 45.44234],
+                [12.2715243, 45.4420345],
+                [12.2714904, 45.4419423],
+                [12.2715764, 45.4417672],
+                [12.2714358, 45.441702],
+                [12.2710429, 45.4407615],
+                [12.2704792, 45.439558],
+                [12.2694668, 45.4370022],
+                [12.2693455, 45.4364612],
+                [12.2690869, 45.4345916],
+                [12.2689257, 45.4337051],
+                [12.2687087, 45.4334751],
+                [12.2683601, 45.4333247],
+                [12.2678732, 45.4332877],
+                [12.2671068, 45.4333462],
+                [12.2635981, 45.4333182],
+                [12.2632903, 45.433286],
+                [12.263132, 45.4332413],
+                [12.262831, 45.4331065],
+                [12.2626851, 45.4329989],
+                [12.262671, 45.4329373],
+                [12.2625721, 45.4328882],
+                [12.2625023, 45.4329429],
+                [12.2624791, 45.4329986],
+                [12.2624792, 45.4331624],
+                [12.2623863, 45.4334747],
+                [12.2621361, 45.4336991],
+                [12.261992, 45.4339833],
+                [12.2603575, 45.4352998],
+                [12.2598479, 45.436541],
+                [12.2601159, 45.4394903],
+                [12.2600313, 45.4408221],
+                [12.2601437, 45.4445921],
+                [12.2599474, 45.4450346],
+                [12.26018, 45.4460125],
+                [12.260228, 45.4463291],
+                [12.2603348, 45.4471688],
+                [12.2602534, 45.4471996],
+                [12.2602935, 45.4475084],
+                [12.2603898, 45.4475293],
+                [12.2604104, 45.4476984],
+                [12.2609721, 45.4481381],
+                [12.2613393, 45.448075],
+                [12.261356, 45.4480129],
+                [12.2648114, 45.447354]
+              ]
+            ]
+          },
+          "label": {
+            "en": "Lagoon where Isola Nuova delle Tresse was tipped in the 20th century",
+            "it": "Laguna dove nel Novecento fu colmata l’Isola Nuova delle Tresse"
+          },
+          "note": {
+            "en": "Isola Nuova delle Tresse is a fill of rubble and refuse tipped at Bottenighi through the 20th century and later a basin for dredged sediment (Artificial Islands; Favaretti and others, 2007). The register excludes it from every edition before 1900, so lagoon is drawn over today’s outline.",
+            "it": "L’Isola Nuova delle Tresse è una colmata di macerie e rifiuti scaricati ai Bottenighi nel corso del Novecento, poi vasca per i sedimenti dragati (Artificial Islands; Favaretti e altri, 2007). Il registro la esclude da ogni edizione prima del 1900, perciò sul contorno attuale è disegnata laguna."
+          },
+          "grades": {
+            "position": "C",
+            "footprint": "C",
+            "height": "N",
+            "roof": "N",
+            "appearance": "C",
+            "date": "C"
+          }
+        }
+      ],
+      "landmarks": {
+        "poveglia-bell-tower": "present",
+        "san-lazzaro-degli-armeni": "bell-tower"
+      },
+      "grades": {
+        "position": "C",
+        "footprint": "C",
+        "height": "D",
+        "roof": "D",
+        "appearance": "D",
+        "date": "C"
+      },
+      "sources": [
+        {
+          "id": "minor-islands-carte-da-legare-san-clemente",
+          "title": "Carte da legare · Ospedale psichiatrico provinciale San Clemente: la storia",
+          "url": "https://cartedalegare.cultura.gov.it/guida-agli-archivi/veneto/ospedale-psichiatrico-provinciale-san-clemente-di-venezia/la-storia"
+        },
+        {
+          "id": "minor-islands-visit-san-clemente-1875",
+          "title": "“A visit to St. Clement’s Asylum, Venice” (1875)",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5112067/"
+        },
+        {
+          "id": "minor-islands-fatuzzo-panarotto-2025",
+          "title": "S. Fatuzzo and F. Panarotto · the historical documentation of San Servolo (2025)",
+          "url": "https://www.research.unipd.it/retrieve/5ced9ac4-d0ec-4a4f-b541-5a7f9c59140c/1061_1080_Fatuzzo_Panarotto.pdf"
+        },
+        {
+          "id": "minor-islands-harutyunyan-samuelyan-2022",
+          "title": "E. Harutyunyan and A. Samuelyan · the Mekhitarist monastery on San Lazzaro (2022)",
+          "url": "https://www.athena-publishing.com/series/atssh/ahti-22/articles/166/view"
+        },
+        {
+          "id": "minor-islands-mic-poveglia",
+          "title": "Ministero della Cultura · “Isola di Poveglia e Ottagono”",
+          "url": "https://beniabbandonati.cultura.gov.it/beni/isola-di-poveglia-e-ottagono/"
+        },
+        {
+          "id": "minor-islands-ateneo-sacca-sessola-2025",
+          "title": "Ateneo Veneto · “Sacca Sessola e le isole della cura”, lecture of 19 March 2025",
+          "url": "https://ateneoveneto.org/it/corso-di-storia-della-sanita-2025-iii-lezione/"
+        },
+        {
+          "id": "minor-islands-artificial-islands-tresse",
+          "title": "Artificial Islands · “Isola Nuova delle Tresse”",
+          "url": "https://artificialislands.org/island/isola-nuova-delle-tresse"
+        },
+        {
+          "id": "minor-islands-favaretti-tresse-2007",
+          "title": "Favaretti and others · a dredged-mud fill in the Venice lagoon (2007), abstract",
+          "url": "https://www.research.unipd.it/handle/11577/1779819"
+        },
+        {
+          "id": "minor-islands-osm-tresse-nuova",
+          "title": "OpenStreetMap · Isola Nuova delle Tresse, island outline (way 107637330)",
+          "url": "https://www.openstreetmap.org/way/107637330"
+        }
+      ],
+      "note": {
+        "en": "The churches of San Clemente and San Servolo are drawn, and Poveglia’s and San Lazzaro’s bell towers are modelled. San Clemente’s asylum, quadrilateral with eleven corridors in an 1875 report, has no dated outline and is held, as are San Servolo’s new wings and San Lazzaro’s library rotunda of 1866. Sacca Sessola, made by 1870 and the city’s petroleum depot from 1875, stands at today’s outline with its buildings held. Spignon’s lighthouse lies outside the area’s registered islands and is not drawn. The Tresse fill is lagoon.",
+        "it": "Sono disegnate le chiese di San Clemente e San Servolo, e sono modellati i campanili di Poveglia e di San Lazzaro. Il manicomio di San Clemente, quadrilatero con undici corridoi in un resoconto del 1875, non ha sagoma datata e resta sospeso, come le nuove ali di San Servolo e la rotonda della biblioteca di San Lazzaro del 1866. Sacca Sessola, formata entro il 1870 e deposito comunale del petrolio dal 1875, è al contorno attuale con gli edifici sospesi. Il faro dello Spignon è fuori dalle isole registrate dell’area e non è disegnato. La colmata delle Tresse è laguna."
+      }
+    },
+    "1913": {
+      "keep": [
+        "island-ctrn-017bdcfa-bc66-485a-ad52-08cebddd3549",
+        "island-ctrn-0442472b-94d4-48f6-9954-180e799b5d11"
+      ],
+      "height": {
+        "rule": "today"
+      },
+      "landmarks": {
+        "poveglia-bell-tower": "present",
+        "san-lazzaro-degli-armeni": "bell-tower-and-church"
+      },
+      "grades": {
+        "position": "C",
+        "footprint": "C",
+        "height": "D",
+        "roof": "D",
+        "appearance": "D",
+        "date": "C"
+      },
+      "sources": [
+        {
+          "id": "minor-islands-carte-da-legare-san-clemente",
+          "title": "Carte da legare · Ospedale psichiatrico provinciale San Clemente: la storia",
+          "url": "https://cartedalegare.cultura.gov.it/guida-agli-archivi/veneto/ospedale-psichiatrico-provinciale-san-clemente-di-venezia/la-storia"
+        },
+        {
+          "id": "minor-islands-fatuzzo-panarotto-2025",
+          "title": "S. Fatuzzo and F. Panarotto · the historical documentation of San Servolo (2025)",
+          "url": "https://www.research.unipd.it/retrieve/5ced9ac4-d0ec-4a4f-b541-5a7f9c59140c/1061_1080_Fatuzzo_Panarotto.pdf"
+        },
+        {
+          "id": "minor-islands-harutyunyan-samuelyan-2022",
+          "title": "E. Harutyunyan and A. Samuelyan · the Mekhitarist monastery on San Lazzaro (2022)",
+          "url": "https://www.athena-publishing.com/series/atssh/ahti-22/articles/166/view"
+        },
+        {
+          "id": "minor-islands-mic-poveglia",
+          "title": "Ministero della Cultura · “Isola di Poveglia e Ottagono”",
+          "url": "https://beniabbandonati.cultura.gov.it/beni/isola-di-poveglia-e-ottagono/"
+        },
+        {
+          "id": "minor-islands-ateneo-sacca-sessola-2025",
+          "title": "Ateneo Veneto · “Sacca Sessola e le isole della cura”, lecture of 19 March 2025",
+          "url": "https://ateneoveneto.org/it/corso-di-storia-della-sanita-2025-iii-lezione/"
+        },
+        {
+          "id": "minor-islands-wikipedia-sacca-sessola",
+          "title": "Italian Wikipedia · “Sacca Sessola”, read 11 December 2026",
+          "url": "https://it.wikipedia.org/wiki/Sacca_Sessola"
+        },
+        {
+          "id": "minor-islands-artificial-islands-tresse",
+          "title": "Artificial Islands · “Isola Nuova delle Tresse”",
+          "url": "https://artificialislands.org/island/isola-nuova-delle-tresse"
+        }
+      ],
+      "note": {
+        "en": "The churches of San Clemente and San Servolo are drawn and Poveglia’s bell tower is modelled as in c. 1886. On San Lazzaro the church, its apse extended in 1899, joins Mekhitar’s bell tower in the detailed site. San Servolo lost its infirmary and other wings in 1903–1905; what replaced them has no dated outline. Sacca Sessola’s hospital buildings are contested between works from 1892 and plans from 1904, so they are held. Isola Nuova delle Tresse is held too: today’s outline stands as a placeholder for a fill whose 1913 extent no source gives.",
+        "it": "Le chiese di San Clemente e San Servolo sono disegnate e il campanile di Poveglia è modellato come nel 1886 circa. A San Lazzaro la chiesa, con l’abside prolungata nel 1899, si aggiunge al campanile di Mechitar nel sito di dettaglio. San Servolo perse l’infermeria e altre ali nel 1903–1905; ciò che le sostituì non ha sagoma datata. Gli edifici ospedalieri di Sacca Sessola sono contesi tra lavori dal 1892 e progetti dal 1904, perciò restano sospesi. Anche l’Isola Nuova delle Tresse resta sospesa: il contorno attuale è un segnaposto per una colmata di cui nessuna fonte dà l’estensione nel 1913."
+      }
+    },
+    "1997": {
+      "keep": [
+        "island-ctrn-01445abb-3cc7-4997-b86f-a16651e101e6",
+        "island-ctrn-017bdcfa-bc66-485a-ad52-08cebddd3549",
+        "island-ctrn-0442472b-94d4-48f6-9954-180e799b5d11",
+        "island-ctrn-0585e507-4c31-492d-b643-f67d34a890f2",
+        "island-ctrn-09b19fa1-c394-452d-9465-44a5dd0ac42b",
+        "island-ctrn-0a48e59a-e1df-4b00-968a-7ea688e47f70",
+        "island-ctrn-10790ea1-cb61-4b0d-a8f9-6abbca963edf",
+        "island-ctrn-11a44185-1c4b-4a3b-9a0f-b994773ce2b4",
+        "island-ctrn-13d7bdde-bb13-4872-8c8a-e56c67a24378",
+        "island-ctrn-13d8bcbf-4415-4fe1-9e95-642f29a7032e",
+        "island-ctrn-152f4565-9c86-41c4-8769-1d020f398b96",
+        "island-ctrn-169a1816-8ac2-470b-9504-941ad7ba4a45",
+        "island-ctrn-195b20fb-61f0-4e6b-85e5-3afe944fbaaa",
+        "island-ctrn-1aaab110-329e-4a56-b2de-dbf6ec972272",
+        "island-ctrn-1b65ee20-f4a3-402a-872f-d3ad5943c655",
+        "island-ctrn-1c17996b-05fa-457b-acc3-d4de74fcf321",
+        "island-ctrn-1c443596-23eb-4716-8ffa-98a9bee03310",
+        "island-ctrn-236b475d-40cd-44fa-8f88-dc618de739df",
+        "island-ctrn-246c72ee-ad9e-4e93-a40c-1d77b5909d98",
+        "island-ctrn-247f5b1a-a719-4fc8-bcd1-0aa6cd8658f6",
+        "island-ctrn-2713fef5-2e6f-4b8c-81ec-f38f61854f9d",
+        "island-ctrn-2db80daf-ea36-458f-9cf9-5dd29a6084f8",
+        "island-ctrn-33f64d24-23e4-4957-b3f6-5d333a844288",
+        "island-ctrn-35fd471b-afce-4182-96ea-45dbb97b25e0",
+        "island-ctrn-408df3f1-9e16-42ec-bf39-31366cae3405",
+        "island-ctrn-413af412-aaf5-4ada-95ae-08d98335361c",
+        "island-ctrn-41fba822-49ce-4e5e-8f8f-04dd4d662652",
+        "island-ctrn-448e1c3b-5591-4127-94d3-6cbda472870b",
+        "island-ctrn-4cf1b191-f633-49a5-a769-a4a3a582b8f5",
+        "island-ctrn-4e6393b9-71c3-4134-a83e-89ed1e56203a",
+        "island-ctrn-50909d66-c880-44d1-8429-23b0508718e1",
+        "island-ctrn-564cefa0-92b0-4ed4-91db-c2a7c11062d9",
+        "island-ctrn-5700ebfa-90cb-4266-90b1-4723beb78fd8",
+        "island-ctrn-581cd428-ad9b-4c09-abf6-c980833a716e",
+        "island-ctrn-59e7cb71-0ea0-4966-b217-12b3789ba27b",
+        "island-ctrn-5e075fed-ed5c-4ae8-95b4-baf87d5c9895",
+        "island-ctrn-607248f2-c7fb-4238-92da-6192d1b454d3",
+        "island-ctrn-6559f0d5-fc5d-40fe-96f1-825ab415ada5",
+        "island-ctrn-67b86803-e00b-4ea2-a4f0-0b46c6e9d374",
+        "island-ctrn-68555750-8161-4729-b9c9-2e2948cc625e",
+        "island-ctrn-6cfb8066-eb5e-4e86-8ff8-e7d26990b8f1",
+        "island-ctrn-6fd861f0-ebce-4956-9834-74728ac0c8cb",
+        "island-ctrn-72d0ffaf-0625-4dd7-acf4-b212557db321",
+        "island-ctrn-7517adce-65c5-48d6-8aa9-4a973ef9de8c",
+        "island-ctrn-78b7938f-88f6-4960-859b-2368d0c97970",
+        "island-ctrn-7917a9d8-0fe6-4846-b7b5-6ed008db007b",
+        "island-ctrn-7cafa554-304e-4b6b-9915-aa42e6bae999",
+        "island-ctrn-814e5f25-bc49-44bf-9cd0-9443d91562fd",
+        "island-ctrn-8612284b-f377-4562-93ac-235c55c38c7f",
+        "island-ctrn-86970a3a-edfa-4c04-8f11-9b8cff2d28be",
+        "island-ctrn-89fb8858-6885-4d25-8b20-a8e28334496b",
+        "island-ctrn-8c347344-d09b-4e43-8509-9f223bd03a9b",
+        "island-ctrn-8d5500fa-5c6a-453d-b3f8-36b2cc1e7e7c",
+        "island-ctrn-96c3533b-a18b-4cbe-b37b-270360cf5eca",
+        "island-ctrn-9a64e1f7-65ed-4b5b-89f5-7c9fcce1f31e",
+        "island-ctrn-9ab59816-2833-4489-a0fd-90f5fe7377e6",
+        "island-ctrn-9d83fd46-eb57-497f-80e2-ca63b3517b0f",
+        "island-ctrn-9da9ba70-2af0-4e51-a146-552b947df7de",
+        "island-ctrn-9fb317c4-b674-44f5-9ac7-d61d18716a19",
+        "island-ctrn-a606e3b4-0604-4916-8a99-dc87b4ad9fe2",
+        "island-ctrn-a9b7db04-4dad-4663-b7da-630797d70eb9",
+        "island-ctrn-aab6ec20-e1fa-4e00-ae11-ab8485c09375",
+        "island-ctrn-ab6dd3f6-200b-4e7b-b70c-48c0fd4240b4",
+        "island-ctrn-ac3f106a-b40a-4036-a561-54c491b83aee",
+        "island-ctrn-ad83bc05-0b3f-4e26-ba0f-b368c8cf8de3",
+        "island-ctrn-b111b9f1-c742-48fc-99c3-c2571672050b",
+        "island-ctrn-b20b610d-14ad-4627-904a-ee1f747f7cd7",
+        "island-ctrn-b58cefc5-90a9-4b90-b2fe-3193fccbbfd2",
+        "island-ctrn-b8d364fe-5910-45b4-b2e5-1f34d7c00a7c",
+        "island-ctrn-b9d83fff-9e89-4a25-be09-229bcdc0aa00",
+        "island-ctrn-bbd742bb-fe99-440d-8e4e-2f9ef161dc7c",
+        "island-ctrn-c0bd0d24-82ff-4ade-8d3a-cfa1319b9f0b",
+        "island-ctrn-c1aa8436-53a1-4a1a-bb30-9f4c32f454fc",
+        "island-ctrn-c49e158f-3b8e-4efc-ac87-98b8d77d5ef1",
+        "island-ctrn-ca006bef-133a-4ce9-b695-3a56ea58b2fa",
+        "island-ctrn-ca3e77c6-5d03-41bc-a589-876967fad8d4",
+        "island-ctrn-ca77e9d8-0d4d-4c73-9407-3e0cc64ca720",
+        "island-ctrn-caa7a464-fd40-4912-a6f6-b242e101a8ad",
+        "island-ctrn-d2926a77-aba6-437f-b9b3-bf9a54484cfd",
+        "island-ctrn-d3b1b9bd-b01d-4c7a-83dc-70d939c49143",
+        "island-ctrn-d58f705b-7b2c-48f8-bb51-756b8fec5831",
+        "island-ctrn-d6938b59-479e-40ce-8992-e952162ebb92",
+        "island-ctrn-d8a3232c-132e-406c-b647-fec92d13eb0c",
+        "island-ctrn-da1cdb77-fca2-498a-9f37-ce48109649da",
+        "island-ctrn-dab493f2-bf4d-4a66-9cca-9face6bbd28b",
+        "island-ctrn-dc37a130-a857-4619-ac3b-cfbff5a1e745",
+        "island-ctrn-dcdcdbe4-3574-4ac4-ae0a-f5e01e57fe60",
+        "island-ctrn-de18aac1-35e2-45bd-9b27-cc3cee29afb2",
+        "island-ctrn-e04a7291-3f9f-4a3f-8b32-557387eee81f",
+        "island-ctrn-e1212def-aa7d-4991-8616-1614bac08a8c",
+        "island-ctrn-e128842f-5a01-40a4-b732-97a24243a205",
+        "island-ctrn-e1b6244a-e3b2-4f0f-8337-e888d80d11ea",
+        "island-ctrn-e2801013-47c5-4984-a8fa-0f1b7a9bf42d",
+        "island-ctrn-e64f31c4-4c31-4b99-a85e-735d5036e527",
+        "island-ctrn-e9fe84cf-1b16-4d8c-92a0-a185890da4d5",
+        "island-ctrn-ea68f075-3eb7-4d08-aa7c-f269e11c3b8b",
+        "island-ctrn-ed94e883-caa7-4810-8d7c-4afd6af0af54",
+        "island-ctrn-f104bd91-457d-45c4-81d8-994efffedea0",
+        "island-ctrn-f4357676-c27b-4577-84be-6a125d0fbc6c",
+        "island-ctrn-f75244a1-367c-4c1c-af90-06137097ad7c",
+        "island-ctrn-fdd74c59-ed96-4196-92c8-bb8cafbf2b12",
+        "island-osm-way-140873177",
+        "island-osm-way-141987416",
+        "island-osm-way-141989379",
+        "island-osm-way-146037535",
+        "island-osm-way-146037573",
+        "island-osm-way-1509521231",
+        "island-osm-way-186207905",
+        "island-osm-way-800430290"
+      ],
+      "height": {
+        "rule": "today"
+      },
+      "landmarks": {
+        "poveglia-bell-tower": "present",
+        "san-lazzaro-degli-armeni": "bell-tower"
+      },
+      "grades": {
+        "position": "C",
+        "footprint": "C",
+        "height": "D",
+        "roof": "C",
+        "appearance": "D",
+        "date": "C"
+      },
+      "sources": [
+        {
+          "id": "minor-islands-pcn-orthophoto-1994",
+          "title": "MASE · national orthophoto, layer OI.ORTOIMMAGINI.1994.32 (WMS)",
+          "url": "https://wms.pcn.minambiente.it/ogc?map=/ms_ogc/WMS_v1.3/raster/ortofoto_bn_94.map&service=WMS&request=GetCapabilities&version=1.3.0"
+        },
+        {
+          "id": "minor-islands-pcn-orthophoto-2000",
+          "title": "MASE · national orthophoto, layer OI.ORTOIMMAGINI.2000.32 (WMS)",
+          "url": "https://wms.pcn.minambiente.it/ogc?map=/ms_ogc/WMS_v1.3/raster/ortofoto_colore_00.map&service=WMS&request=GetCapabilities&version=1.3.0"
+        },
+        {
+          "id": "minor-islands-comune-isole-minori-2001",
+          "title": "Comune di Venezia · “Isole minori della laguna di Venezia” (c. 2001), archived index",
+          "url": "https://web.archive.org/web/20010724192704/http://www.comune.venezia.it:80/isole/isolehome.asp"
+        },
+        {
+          "id": "veneto-edifici-2010",
+          "title": "Regione del Veneto, Edifici del Veneto (CTRN building layer, 2010 update)",
+          "url": "https://idt2.regione.veneto.it/geoportal/catalog/search/resource/details.page?uuid=r_veneto%3Aedifici_veneto"
+        },
+        {
+          "id": "osm-islands-2026-12-11",
+          "title": "OpenStreetMap building outlines, 11 December 2026",
+          "url": "https://www.openstreetmap.org/copyright"
+        },
+        {
+          "id": "minor-islands-harutyunyan-samuelyan-2022",
+          "title": "E. Harutyunyan and A. Samuelyan · the Mekhitarist monastery on San Lazzaro (2022)",
+          "url": "https://www.athena-publishing.com/series/atssh/ahti-22/articles/166/view"
+        },
+        {
+          "id": "minor-islands-artificial-islands-tresse",
+          "title": "Artificial Islands · “Isola Nuova delle Tresse”",
+          "url": "https://artificialislands.org/island/isola-nuova-delle-tresse"
+        }
+      ],
+      "note": {
+        "en": "Each of today’s outlines was compared with the national orthophotos of the layers labelled 1994 and 2000, and stands only where both show the building. Ruins under trees, such as San Secondo, the Tezon Grande on the Lazzaretto Vecchio and three ranges on San Giacomo in Paludo, small sheds both images leave unclear and later buildings, such as the house in a field on Santa Cristina, are left out. The layers’ capture dates over these islands are unconfirmed: the flight index answered with a database error on 11 December 2026. Isola Nuova delle Tresse is land without buildings. The bell towers of San Lazzaro, the detailed site, and of Poveglia are modelled.",
+        "it": "Ogni sagoma attuale è stata confrontata con le ortofoto nazionali degli strati intitolati 1994 e 2000, ed è disegnata solo dove entrambi mostrano l’edificio. Sono esclusi i ruderi sotto gli alberi, come San Secondo, il Tezon Grande del Lazzaretto Vecchio e tre corpi di San Giacomo in Paludo, le piccole baracche che le due immagini non chiariscono e gli edifici successivi, come la casa in un campo a Santa Cristina. Le date di ripresa degli strati su queste isole non sono confermate: l’indice dei voli ha risposto con un errore di database l’11 dicembre 2026. L’Isola Nuova delle Tresse è terra senza edifici. Sono modellati i campanili di San Lazzaro, sito di dettaglio, e di Poveglia."
+      }
+    }
+  }
 }

@@ -170,6 +170,14 @@ def validate(data, area, scope):
                                 f'{sorted(SURFACE_KINDS)}')
             else:
                 owned(geometry, where, f'surface {surface["id"]}')
+                # A surface may carry its own label, note and grades for its evidence record (src/island-evidence.js).
+                for key in ('label', 'note'):
+                    if key in surface and not (isinstance(surface[key], dict) and text(surface[key].get('en')) and
+                                               text(surface[key].get('it'))):
+                        problems.append(f'{where}: surface {surface["id"]} {key} needs an English and an Italian text')
+                if 'grades' in surface and (not isinstance(surface['grades'], dict) or set(surface['grades']) != set(ATTRIBUTES)
+                                            or not set(surface['grades'].values()) <= GRADES | {'N'}):
+                    problems.append(f'{where}: surface {surface["id"]} grades must give A–D or N for each of {", ".join(ATTRIBUTES)}')
         landmarks = entry.get('landmarks', {})
         if not isinstance(landmarks, dict) or not all(text(key) and text(value) for key, value in landmarks.items()):
             problems.append(f'{where}: landmarks must map landmark ids to states')
