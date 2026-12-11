@@ -90,8 +90,8 @@ Checked 11 December 2026 against the [settlement packet](settlement-700-840.md),
 
 **Open with exact edition reference.** Castagnetti expressly cites Cessi, *Documenti relativi*, II, **no. 87, February 999** (n. 211), as the first lagoon pieve in the surviving documents apart from Grado (827). He separately describes the 1063 and 1109 *cartulae promissionis* between Santo Stefano and Santa Maria (n. 215) and the adjudication over San Salvatore in April 1068 (n. 216). Those documents support continued jurisdiction after 999. The 999 text itself and Lanfranchi and Zille p. 33 were not retrievable in the available digital records. [Castagnetti, nn. 211–216](https://www.treccani.it/enciclopedia/insediamenti-e-populi_(Storia-di-Venezia)/)
 
-- **EN.** The February 999 record cited in scholarship is Cessi II no. 87. Read the edition or original to verify the parties, wording and transmission of the promise.
-- **IT.** Il documento del febbraio 999 citato negli studi è Cessi II, n. 87. Leggere l’edizione o l’originale per verificare parti, testo e tradizione della promessa.
+- **EN.** The February 999 record cited in scholarship is Cessi II no. 87. Read the edition or original to verify the parties, wording and transmission of the 999 document. The promises cited separately date to 1063 and 1109.
+- **IT.** Il documento del febbraio 999 citato negli studi è Cessi II, n. 87. Leggere l’edizione o l’originale per verificare parti, testo e tradizione dell’atto del 999. Le promesse citate separatamente risalgono al 1063 e al 1109.
 
 ## settlement-murano-burano-nuclei
 
@@ -111,8 +111,8 @@ Checked 11 December 2026 against the [settlement packet](settlement-700-840.md),
 
 **Open.** CARG fig. 42 records a Roman horizon offshore in the Burano–Torcello basin. Calaon p. 75 discusses a later view of the archipelago and p. 76 labels the reproduced Benoni Iseppo map **1670**, ASVe Savi ed Esecutori alle Acque, b. 525, disegno 9. The prose at p. 75 separately says 1694. Those two statements must be reconciled from the holding, rather than assuming the label is the date of the prose’s chart. The image offers a later comparison of the channel network. It does not provide medieval island ground or a modern benchmark. Rando’s pieve evidence dates communities without defining those banks. [Calaon 2013, pp. 75–76](https://www.museoditorcello.cittametropolitana.ve.it/sites/default/files/pagina_base/LIBRO_Torcello_abitata_ITA-ING_LR%20CALAON.pdf) · [CARG 128, fig. 42](https://www.isprambiente.gov.it/Media/carg/note_illustrative/128_Venezia.pdf)
 
-- **EN.** The Benoni plate has a seventeenth-century date conflict, and the CARG core addresses older offshore stratigraphy. Obtain late-medieval margin sections on both islands, trace their ground outline and re-check the medieval block bake when that outline is available.
-- **IT.** La tavola Benoni presenta una discordanza di date nel XVII secolo e la carota CARG riguarda una stratigrafia più antica fuori riva. Reperire sezioni tardomedievali dei margini di entrambe le isole, tracciarne il suolo e ricontrollare gli isolati medievali quando sarà disponibile il contorno.
+- **EN.** Calaon’s 1670 caption and 1694 prose may describe different charts. Identify both from their archive records. The CARG core addresses older offshore stratigraphy. Obtain late-medieval margin sections on both islands to trace the c. 1200 and c. 1346 outlines, then re-check the blocks in each edition.
+- **IT.** La didascalia del 1670 e il testo sul 1694 di Calaon potrebbero riferirsi a due carte. Identificarle tramite le segnature. La carota CARG riguarda una stratigrafia più antica fuori riva. Reperire sezioni tardomedievali dei margini di entrambe le isole, tracciarne il suolo per il 1200 e il 1346 circa e ricontrollare gli isolati in ciascuna edizione.
 
 ## islands-medieval-torcello-monasteries
 

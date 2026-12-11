@@ -12,9 +12,9 @@ Checked on 11 December 2026 against [the lagoon synthesis](early-lagoon.md), [th
 
 ## early-lagoon-province-atlas
 
-**Settlement condition met.** Both volumes of Vitturi's digital *Atlante geologico della provincia di Venezia* opened. I read the first part's pp. 105–107 and inspected the map on p. 106, fig. 2.24. The caption credits Furlanetto (2004b), redrawn from Ernesto Canal; the legend distinguishes emerged terrain, emerged and occupied terrain, shorelines, paleo-Brenta and paleo-Piave channels, and a saltwater channel. The text treats the Torcello–Burano area as probably emerged at the end of the first century BCE, but distinguishes Roman material found in imported fill on Torcello and Mazzorbo from Canal's finds in the now-submerged areas nearby. The figure is an interpretative Roman-period synthesis covering a broad interval. The first part also shows the river-mouth synthesis in fig. 7.13 (p. 304). [Province atlas landing page](https://politicheambientali.cittametropolitana.ve.it/pubblicazioni/atlante-geologico-della-provincia-di-venezia) · [Part one, p. 106, fig. 2.24](https://politicheambientali.cittametropolitana.ve.it/sites/default/files/atlante_geologico_prima_parte.pdf)
+**Settlement condition met.** Both volumes of Vitturi's digital *Atlante geologico della provincia di Venezia* opened. I read the first part's pp. 105–107 and inspected the map on p. 106, fig. 2.24. The caption credits Furlanetto (2004b), redrawn from Ernesto Canal; the legend distinguishes emerged land, emerged and inhabited land, shorelines, paleo-Brenta and paleo-Piave channels, and a saltwater channel. The text treats the Torcello–Burano area as probably emerged at the end of the first century BCE, but distinguishes Roman material found in imported fill on Torcello and Mazzorbo from Canal's finds in the now-submerged areas nearby. The figure is an interpretative Roman-period synthesis covering a broad interval. The first part also shows the river-mouth synthesis in fig. 7.13 (p. 304). [Province atlas landing page](https://politicheambientali.cittametropolitana.ve.it/pubblicazioni/atlante-geologico-della-provincia-di-venezia) · [Part one, p. 106, fig. 2.24](https://politicheambientali.cittametropolitana.ve.it/sites/default/files/atlante_geologico_prima_parte.pdf)
 
-**Resolution (EN).** The provincial atlas is readable. Figure 2.24 on p. 106 is Furlanetto’s Roman-period interpretation after Canal, with separate symbols for emerged and occupied ground.
+**Resolution (EN).** The provincial atlas is readable. Figure 2.24 on p. 106 is Furlanetto’s Roman-period interpretation after Canal, with separate symbols for emerged land and for emerged and inhabited land.
 
 **Esito (IT).** L’atlante provinciale è consultabile. La fig. 2.24 a p. 106 è la ricostruzione d’età romana di Furlanetto da Canal, con simboli distinti per terre emerse e terre emerse e abitate.
 
@@ -86,9 +86,9 @@ Checked on 11 December 2026 against [the lagoon synthesis](early-lagoon.md), [th
 
 **Esito (IT).** La carta pubblicata permette un controllo indipendente delle tracce dei paleoalvei settentrionali. Nessuno dei due dataset GIS richiesti è risultato scaricabile.
 
-**Next (EN).** Obtain the CHIRP interpretation with survey-line, core-age and confidence attributes and the 1611 mesh with bathymetric datum, map provenance and reuse terms.
+**Next (EN).** Obtain the CHIRP interpretation with survey-line, core-age and confidence attributes and the 1611 mesh with bathymetric datum, map provenance and reuse terms. Check each proposed pre-900 course against a dated core and evidence of later dredging before using it.
 
-**Seguito (IT).** Reperire l’interpretazione CHIRP con linee di rilievo, datazioni dei carotaggi e affidabilità, e la griglia del 1611 con riferimento batimetrico, provenienza cartografica e condizioni di riuso.
+**Seguito (IT).** Reperire l’interpretazione CHIRP con linee di rilievo, datazioni dei carotaggi e affidabilità, e la griglia del 1611 con riferimento batimetrico, provenienza cartografica e condizioni di riuso. Verificare ogni tracciato proposto per il periodo anteriore al 900 con una carota datata e con le evidenze dei dragaggi successivi.
 
 ## early-lagoon-inlets
 
@@ -152,11 +152,11 @@ Checked on 11 December 2026 against [the lagoon synthesis](early-lagoon.md), [th
 
 ## early-lagoon-northern-islands-ground
 
-**Open.** CARG p. 77 fig. 42 is a core from the lagoon basin near Burano and Torcello, with a Roman walking horizon under post-Roman deposits and a unit thickness locally near 3 m (p. 78). Vitturi pp. 106 and 307–308 cautions that Roman material on Mazzorbo can come from fill and identifies a separate restricted-circulation lagoon facies by Murano. A core near islands constrains regional facies without locating their former perimeter. Murano's own reclamation is independently indicated at the ex Conterie, a separate dated excavation context described in the [Murano register](../registers/islands-murano.md). [CARG 128 notes, fig. 42](https://www.isprambiente.gov.it/Media/carg/note_illustrative/128_Venezia.pdf) · [Province atlas](https://politicheambientali.cittametropolitana.ve.it/sites/default/files/atlante_geologico_prima_parte.pdf)
+**Open.** CARG p. 77 fig. 42 is a core from the lagoon basin near Burano and Torcello, with a Roman walking horizon under post-Roman deposits and a unit thickness locally near 3 m (p. 78). Vitturi pp. 106 and 307–308 cautions that Roman material on Mazzorbo can come from fill and identifies a separate restricted-circulation lagoon facies by Murano. A core near islands constrains regional facies without locating their former perimeter. Murano's own reclamation is independently indicated at the ex Conterie, a separate dated excavation context described in the [ex Conterie excavation record](pre1000/northern-lagoon.md). [CARG 128 notes, fig. 42](https://www.isprambiente.gov.it/Media/carg/note_illustrative/128_Venezia.pdf) · [Province atlas](https://politicheambientali.cittametropolitana.ve.it/sites/default/files/atlante_geologico_prima_parte.pdf)
 
-**Finding (EN).** A basin core near Burano and Torcello and a facies reconstruction near Murano constrain local settings. Neither maps the early ground perimeter of Murano, Burano or Mazzorbo.
+**Finding (EN).** At Murano’s ex Conterie, dated timber and seeds attest a reclamation bank and fill on the island. The Murano perimeter and the early ground of Burano and Mazzorbo remain unlocated. The offshore basin core gives regional context.
 
-**Esito (IT).** Una carota di bacino presso Burano e Torcello e una ricostruzione delle facies presso Murano vincolano gli ambienti locali. Nessuna delle due cartografa il perimetro del suolo antico di Murano, Burano o Mazzorbo.
+**Esito (IT).** Alle ex Conterie di Murano legni e semi datati documentano un argine di bonifica e riporti sull’isola. Restano da localizzare il perimetro di Murano e i terreni antichi di Burano e Mazzorbo. La carota di bacino al largo documenta il contesto regionale.
 
 **Next (EN).** Obtain dated sections on and across each island margin with surveyed elevations, distinguishing occupation, imported fill and marsh.
 
@@ -188,11 +188,11 @@ Checked on 11 December 2026 against [the lagoon synthesis](early-lagoon.md), [th
 
 ## early-giudecca-canal-front
 
-**Contested.** Crouzet-Pavan 1995 reports leatherworking on the island by 1285, while her 1997 chapter identifies an obligatory public way 10 Venetian feet wide along the canal for the new reclamation and records a rebuilt stone landing at Sant’Eufemia in the communications section. Together they support organised access and activity at named points. The 10-foot rule measures a path. The later woodcut at the Redentore waterfront shows a strip of houses and plots but gives no medieval building depth. [Crouzet-Pavan 1995, “L’organizzazione dello spazio”](https://www.treccani.it/enciclopedia/la-conquista-e-l-organizzazione-dello-spazio-urbano_(Storia-di-Venezia)/) · [Crouzet-Pavan 1997](https://www.treccani.it/enciclopedia/sviluppo-e-articolazione-della-citta_(Storia-di-Venezia)/) · [De’ Barbari, 1500](https://www.clevelandart.org/art/1949.565)
+**Settlement condition met for the modelling decision.** Crouzet-Pavan 1995 reports leatherworking on the island by 1285, while her 1997 chapter identifies an obligatory public way 10 Venetian feet wide along the canal for the new reclamation and records a rebuilt stone landing at Sant’Eufemia in the communications section. Together they support organised access and activity at named points. The 10-foot rule measures a path. The later woodcut at the Redentore waterfront shows a strip of houses and plots but gives no medieval building depth. [Crouzet-Pavan 1995, “L’organizzazione dello spazio”](https://www.treccani.it/enciclopedia/la-conquista-e-l-organizzazione-dello-spazio-urbano_(Storia-di-Venezia)/) · [Crouzet-Pavan 1997](https://www.treccani.it/enciclopedia/sviluppo-e-articolazione-della-citta_(Storia-di-Venezia)/) · [De’ Barbari, 1500](https://www.clevelandart.org/art/1949.565)
 
-**Finding (EN).** The record supports canal access and individual developed sites by c. 1346, with no measured basis for a continuous 90 m building strip.
+**Finding (EN).** The independent review supports modelling the named sites and their documented canal access by c. 1346. A continuous 90 m building strip lacks supporting evidence. The historical extent of ordinary frontage remains open.
 
-**Esito (IT).** La documentazione attesta l’accesso al canale e singoli siti edificati entro il 1346 circa, senza una misura che giustifichi una fascia edificata continua di 90 m.
+**Esito (IT).** La verifica indipendente conferma che si possono rappresentare i singoli siti documentati e il loro accesso al canale entro il 1346 circa. Una fascia edificata continua di 90 m manca di riscontri. Resta aperta l’estensione storica del fronte edilizio ordinario.
 
 **Next (EN).** Compare dated building and garden leases on both sides of Sant’Eufemia and Santa Croce. Look for depths measured from the public way across complete sets of adjacent plots.
 
@@ -214,9 +214,9 @@ Checked on 11 December 2026 against [the lagoon synthesis](early-lagoon.md), [th
 
 **Open.** The provincial atlas, pp. 303–305 and fig. 7.13, labels the Punta dei Lovi (A), Fusina (B and C) and Volpego (D). It dates the Brenta diversion to Volpego completed in 1327, whereas Bondesan and Furlanetto §14 gives 1324 for turning the mouth south through Volpadego and Resta d’aio. Those could date distinct phases of the diversion. Neither milestone establishes completion of a particular Fusina–Marghera bank reach. The sixteenth-century inner edge drawn in fig. 7.13 gives a later comparison. [Province atlas](https://politicheambientali.cittametropolitana.ve.it/sites/default/files/atlante_geologico_prima_parte.pdf) · [Bondesan and Furlanetto §14 and fig. 5](https://doi.org/10.4000/geomorphologie.9815)
 
-**Finding (EN).** The two studies locate the Brenta diversion and give dates of 1324 and 1327 for the operation and its completion. No studied record dates the completion of individual embankment reaches by c. 1346.
+**Finding (EN).** Bondesan and Furlanetto give 1324 and the provincial atlas gives 1327. They may refer to different phases. The medieval settlement limits, precise river banks and completion of individual embankment reaches by c. 1346 remain open.
 
-**Esito (IT).** I due studi localizzano la deviazione del Brenta e danno il 1324 e il 1327 per l’intervento e il suo completamento. Nessun documento esaminato data il compimento di singoli tratti arginali entro il 1346 circa.
+**Esito (IT).** Bondesan e Furlanetto indicano il 1324 e l’atlante provinciale il 1327. Potrebbero riferirsi a fasi distinte. Restano da accertare i limiti degli abitati medievali, le sponde fluviali esatte e il completamento di singoli tratti arginali entro il 1346 circa.
 
 **Next (EN).** Locate the 1330 authorisation and progress orders or accounts for the mainland embankment, recording termini by watercourse, settlement or surviving bank section.
 

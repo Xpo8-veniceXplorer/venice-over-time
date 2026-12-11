@@ -32,10 +32,10 @@ Malgarotto's account, credited to *Il Gazzettino*, 29 September 1926, says conso
 
 ## early-santa-lucia-c1200
 
-The sanctuary, in the opening history of the relics, distinguishes the latter-half-of-the-twelfth-century church, the first deposition at San Giorgio and the new Santa Lucia consecrated in 1313. Crouzet-Pavan's discussion of late-thirteenth-century public works lists westward advance at Santa Lucia, without placing the older building. In the EPFL register the transcription identifies Santa Lucia in Calle dello Squero, geometry 15873, letter LC, but its vector is a 3,526 m² convent compound. The post-medieval locator establishes the later property and leaves the first church's site open. [Sanctuary history](https://www.santuariodilucia.it/project/il-santuario/) · [Crouzet-Pavan 1995](https://www.treccani.it/enciclopedia/la-conquista-e-l-organizzazione-dello-spazio-urbano_(Storia-di-Venezia)/) · [EPFL 1808 register](https://github.com/epfl-timemachine/venice-1808-landregister/tree/15dafe2f9d72bbcc4b6bec59f54ea1b95fa5c717)
+The sanctuary, in the opening history of the relics, distinguishes the latter-half-of-the-twelfth-century church, the first deposition at San Giorgio and the new Santa Lucia consecrated in 1313. Crouzet-Pavan's discussion of late-thirteenth-century public works lists westward advance at Santa Lucia, without placing the older building. The EPFL transcription names Santa Lucia on Calle dello Squero in row 23616 (LC). San Geremia on Campo di S. Geremia is row 23391 (LG). Both rows share geometry ID 15873. Its four vectors carry the letter LG. Only way/18307 and way/18308 fall in Santa Lucia parish. The 3,526 m² way/23100 is in San Geremia, as is way/30896. The post-medieval locator establishes the later property and leaves the first church's site open. [Sanctuary history](https://www.santuariodilucia.it/project/il-santuario/) · [Crouzet-Pavan 1995](https://www.treccani.it/enciclopedia/la-conquista-e-l-organizzazione-dello-spazio-urbano_(Storia-di-Venezia)/) · [EPFL 1808 register](https://github.com/epfl-timemachine/venice-1808-landregister/tree/15dafe2f9d72bbcc4b6bec59f54ea1b95fa5c717)
 
-- **EN.** Keep open. Locate a pre-1313 parish grant, burial or dedication with the neighbouring sites. Check whether it identifies the earlier church within the later compound or on another bank.
-- **IT.** Aperta. Localizzare una concessione parrocchiale, sepoltura o dedicazione anteriore al 1313 con i siti confinanti. Verificare se collochi la prima chiesa nel complesso successivo o su un’altra riva.
+- **EN.** The register identifies Santa Lucia in LC. Check the original sheet to isolate the church polygon. Locate a pre-1313 parish grant, burial or dedication with the neighbouring sites. Check whether it identifies the earlier church within the later compound or on another bank.
+- **IT.** Il registro identifica Santa Lucia nella particella LC. Verificare la sagoma della chiesa sulla tavola originale. Localizzare una concessione parrocchiale, sepoltura o dedicazione anteriore al 1313 con i siti confinanti. Verificare se collochi la prima chiesa nel complesso successivo o su un’altra riva.
 
 ## early-zattere-landing
 
@@ -57,17 +57,17 @@ I joined the transcription's geometry IDs to the GeoJSON property `geometry_id` 
 
 | Church | 1808 parcel and vector | Reading |
 | --- | --- | --- |
-| Santa Ternita | BV, 15777, way/11205 | Reg. 6bis p. 210, church and attached sacred rooms. |
-| Santa Marina | YY, 16017, way/12126 | Reg. 6bis p. 207, church and attached sacred rooms. |
-| San Stin | SD, way/15551 | Reg. 6bis p. 178, Santo Steffano Prete, subsidiary to San Tomà. SE names its sacristy and tower. |
+| Santa Ternita | BV, 15777, ways 11205 and 11206 | Reg. 6bis p. 210, church and attached sacred rooms. |
+| Santa Marina | YY, 16017, ways 12126 and 13011 | Reg. 6bis p. 207, church and attached sacred rooms. |
+| San Stin | SD, 15917, way/15551 | Reg. 6bis p. 178, Santo Steffano Prete, subsidiary to San Tomà. SE names its sacristy and tower. |
 | Sant’Agostin | SG, 15920, way/15728 | Reg. 6bis p. 179, Sant’Agostino, subsidiary to San Polo. The standardised owner incorrectly reads San Stin. SH is the cemetery and tower. |
-| Santa Lucia | LC, 15873, way/23100 | The transcription names the church in Calle dello Squero. The vector includes the convent. |
+| Santa Lucia | LC, 15873, ways 18307 and 18308 in Santa Lucia parish | Row 23616 names the church. San Geremia LG (row 23391) shares the identifier. Both Santa Lucia candidates also carry LG in the vector data. The sheet must identify the church. |
 | Santa Sofia | HA, 15825 | Reg. 3 p. 61, one church row and a separate San Marcuola residence share this geometry ID. Four vectors cluster at the church, with a fifth farther southeast. |
 | Santi Simone e Giuda | ST, 15932, way/18733 | Reg. 6bis p. 180 names the church. SV p. 181 is an entrance and part of a rented house. ST encloses the later church. |
 | Santa Croce della Giudecca | Church parcel unresolved | Reg. 6bis p. 97, nos. 14230–14231, names the suppressed monastery as previous owner of rented houses in Calle dei Colori, Dorsoduro. Those are off-island holdings. |
 
-- **EN.** Partly settled. Four demolished churches have named church parcels, and San Simeon Piccolo has a church parcel distinct from its entrance. Locate the church rooms within Santa Lucia LC and Santa Sofia HA and trace Santa Croce from a Giudecca sheet or a pre-suppression convent plan. Check rebuilding history before carrying any of these outlines back to the medieval editions.
-- **IT.** Parzialmente risolta. Quattro chiese demolite hanno una particella nominativa e San Simeon Piccolo ha una particella ecclesiastica distinta dall’andito. Localizzare i vani ecclesiastici in Santa Lucia LC e Santa Sofia HA e rintracciare Santa Croce da un foglio della Giudecca o una pianta conventuale anteriore alla soppressione. Verificare le ricostruzioni prima di riportare i perimetri alle edizioni medievali.
+- **EN.** Partly settled. Four demolished churches have named church parcels, and San Simeon Piccolo has a church parcel distinct from its entrance. Distinguish the church from its attached rooms on the two components of each of Santa Ternita BV and Santa Marina YY. Locate the church rooms within Santa Lucia LC and Santa Sofia HA and trace Santa Croce from a Giudecca sheet or a pre-suppression convent plan. Check rebuilding history before carrying any of these outlines back to the medieval editions.
+- **IT.** Parzialmente risolta. Quattro chiese demolite hanno una particella nominativa e San Simeon Piccolo ha una particella ecclesiastica distinta dall’andito. Distinguere la chiesa dai locali annessi nei due poligoni di ciascuna delle particelle Santa Ternita BV e Santa Marina YY. Localizzare i vani ecclesiastici in Santa Lucia LC e Santa Sofia HA e rintracciare Santa Croce da un foglio della Giudecca o una pianta conventuale anteriore alla soppressione. Verificare le ricostruzioni prima di riportare i perimetri alle edizioni medievali.
 
 ## medieval-institutional-lots
 

@@ -306,21 +306,21 @@
     ]
   },
   {
-    "id": "early-west-front-marble",
+    "id": "early-west-front-portal-stonework",
     "areaEditions": [
       "san-marco/c1200"
     ],
     "places": [
       "basilica-di-san-marco"
     ],
-    "status": "contested",
+    "status": "source",
     "text": {
-      "en": "Was the basilica’s west front clad in marble by c. 1200, or only after 1204?",
-      "it": "La facciata occidentale della basilica era già rivestita di marmo verso il 1200, o lo fu solo dopo il 1204?"
+      "en": "Which west-front bays retained isolated stone or cladding before the continuous marble campaign after 1204?",
+      "it": "In quali campate della facciata ovest erano presenti elementi lapidei o rivestimenti isolati prima della campagna continua successiva al 1204?"
     },
     "settle": {
-      "en": "A specialist judgment on the date of the façade cladding.",
-      "it": "Il parere di uno specialista sulla data del rivestimento della facciata."
+      "en": "A dated fabric survey or restoration record identifying older stone and its construction joints by bay.",
+      "it": "Un rilievo stratigrafico datato o una relazione di restauro che identifichino per campata gli elementi più antichi e i loro giunti."
     },
     "notes": [
       "research/notes/early/early-1200-1346.md",
@@ -759,19 +759,19 @@
     ]
   },
   {
-    "id": "early-sant-elena-islet",
+    "id": "early-sant-elena-medieval-outlines",
     "areaEditions": [
       "castello/c1200",
       "castello/c1346"
     ],
-    "status": "contested",
+    "status": "source",
     "text": {
-      "en": "Where was the Sant’Elena islet? The city bake’s historic islet lies about 300 m south-west of the church site used by the woodcut controls, and the medieval edges use the church site.",
-      "it": "Dove si trovava l’isolotto di Sant’Elena? L’isolotto storico del modello cittadino si trova circa 300 m a sud-ovest del sito della chiesa usato dai punti di controllo della xilografia, e i margini medievali usano il sito della chiesa."
+      "en": "What shoreline and building outline can be recovered for Sant’Elena near the documented church site in c. 1200 and c. 1346? The current 70 m disc is schematic.",
+      "it": "Quali erano la riva e il perimetro degli edifici presso la chiesa di Sant’Elena nel 1200 e nel 1346 circa? Il disco attuale di 70 m è schematico."
     },
     "settle": {
-      "en": "A check of which position is right.",
-      "it": "Una verifica di quale delle due posizioni sia corretta."
+      "en": "A dated plan, excavation survey or bank section tied to the church and applicable to each edition.",
+      "it": "Una pianta datata, un rilievo di scavo o una sezione della riva riferiti alla chiesa e pertinenti a ciascuna edizione."
     },
     "notes": [
       "research/notes/city/period-city-medieval.md",
@@ -1019,7 +1019,7 @@
     ]
   },
   {
-    "id": "early-population-before-plague",
+    "id": "early-population-c1200",
     "areaEditions": [
       "cannaregio/c1200",
       "castello/c1200",
@@ -1027,7 +1027,25 @@
       "giudecca/c1200",
       "san-marco/c1200",
       "san-polo/c1200",
-      "santa-croce/c1200",
+      "santa-croce/c1200"
+    ],
+    "status": "source",
+    "text": {
+      "en": "How many people lived in the city of Venice around 1200? The published fourteenth-century estimates concern later populations.",
+      "it": "Quante persone abitavano nella città di Venezia verso il 1200? Le stime pubblicate per il Trecento riguardano popolazioni successive."
+    },
+    "settle": {
+      "en": "A dated citywide estimate or contemporary count with a documented conversion and geographic scope.",
+      "it": "Una stima datata per la città o un conteggio coevo con conversione e ambito geografico documentati."
+    },
+    "notes": [
+      "research/notes/early/early-1200-1346.md",
+      "research/notes/early/gaps-lagoon-medieval-records.md"
+    ]
+  },
+  {
+    "id": "early-population-1338-extrapolation",
+    "areaEditions": [
       "cannaregio/c1346",
       "castello/c1346",
       "dorsoduro/c1346",
@@ -1036,14 +1054,14 @@
       "san-polo/c1346",
       "santa-croce/c1346"
     ],
-    "status": "contested",
+    "status": "source",
     "text": {
-      "en": "How many people lived in Venice before the plague? The standard estimate for 1338 is 110,000–120,000, a Genoese study is reported to give 90,000–100,000, and the Enciclopedia Italiana of 1937 gives 133,000. The attribution to Lane and Mueller is unverified, and no sourced estimate for c. 1200 was found.",
-      "it": "Quanti abitanti aveva Venezia prima della peste? La stima corrente per il 1338 è di 110.000–120.000, uno studio genovese indicherebbe 90.000–100.000, e l’Enciclopedia Italiana del 1937 riporta 133.000. L’attribuzione a Lane e Mueller non è verificata, e non è stata trovata una stima documentata per il 1200 circa."
+      "en": "How do Lane and Mueller use Caroldo’s 30,000 arms-bearing men of the Dogado to estimate the city population in 1338? Felloni reports the chain of attribution.",
+      "it": "Come usano Lane e Mueller i 30.000 uomini atti alle armi del Dogado riferiti dal Caroldo per stimare la popolazione cittadina nel 1338? Felloni ricostruisce le attribuzioni."
     },
     "settle": {
-      "en": "A reading of Todesco’s demographic study and of the Genoese study.",
-      "it": "La lettura dello studio demografico di Todesco e dello studio genovese."
+      "en": "Check the original passages in Caroldo, Lane and Mueller for the count, territorial scope, household multiplier and urban share.",
+      "it": "Verificare nei passi originali di Caroldo, Lane e Mueller il conteggio, l’ambito territoriale, il moltiplicatore familiare e la quota urbana."
     },
     "notes": [
       "research/notes/early/early-1200-1346.md",
@@ -1109,27 +1127,6 @@
     ]
   },
   {
-    "id": "early-fire-1105-1106",
-    "areaEditions": [
-      "cannaregio/c1200",
-      "san-polo/c1200",
-      "santa-croce/c1200"
-    ],
-    "status": "contested",
-    "text": {
-      "en": "Was the first great fire of the 12th century in January 1105, as Sanudo writes, or on 28 January 1106, as Dorigo gives? Reading Sanudo’s year as starting on 1 March would reconcile them, but that is an inference.",
-      "it": "Il primo grande incendio del XII secolo avvenne nel gennaio 1105, come scrive Sanudo, o il 28 gennaio 1106, come indica Dorigo? Leggere l’anno di Sanudo come iniziato il 1° marzo li concilierebbe, ma si tratta di un’inferenza."
-    },
-    "settle": {
-      "en": "A primary record that dates the fire.",
-      "it": "Un documento primario che dati l’incendio."
-    },
-    "notes": [
-      "research/notes/city/period-city-medieval.md",
-      "research/notes/early/gaps-lagoon-medieval-monuments.md"
-    ]
-  },
-  {
     "id": "early-parish-first-dates",
     "areaEditions": [
       "castello/c1200",
@@ -1169,8 +1166,8 @@
     ],
     "status": "source",
     "text": {
-      "en": "Eight medieval churches are not drawn because their 1808 parcels are unidentified. Santa Ternita, Santa Marina, San Stin, Sant’Agostin and Santa Croce della Giudecca fall off the parcels, and the parcels at Santa Lucia, Santa Sofia and Santi Simone e Giuda do not fit the church type.",
-      "it": "Otto chiese medievali non sono disegnate perché le loro particelle del 1808 non sono identificate. Santa Ternita, Santa Marina, San Stin, Sant’Agostin e Santa Croce della Giudecca cadono fuori dalle particelle, e quelle di Santa Lucia, Santa Sofia e Santi Simone e Giuda non accolgono il tipo di chiesa."
+      "en": "The 1808 register names four demolished churches and distinguishes Santi Simone e Giuda from its entrance. Santa Ternita and Santa Marina each have two polygon components. Which footprints belong to Santa Lucia, Santa Sofia and Santa Croce della Giudecca, and which documented outlines can be carried back to the medieval editions?",
+      "it": "Il registro del 1808 identifica quattro chiese demolite e distingue Santi Simone e Giuda dal suo andito. Santa Ternita e Santa Marina comprendono ciascuna due poligoni. Quali perimetri spettano a Santa Lucia, Santa Sofia e Santa Croce della Giudecca, e quali sagome documentate sono applicabili alle edizioni medievali?"
     },
     "settle": {
       "en": "The churches’ own parcels identified in the 1808 register.",
@@ -1279,8 +1276,8 @@
         "it": "Fra Paolino e la xilografia del 1500 concordano sulla posizione del recinto episcopale rispetto alla riva a Castello. Nella xilografia il breve canale presso la Carità sbocca nel Canal Grande. Il suo corso medievale e il secondo estremo restano incerti."
       },
       "next": {
-        "en": "Check both endpoints or the bank side against a depiction of the medieval edition or adjoining property deeds. Record the Carità connection seen in 1500 separately.",
-        "it": "Verificare entrambi gli estremi o il lato della riva su una veduta dell’epoca medievale o su atti relativi alle proprietà confinanti. Registrare a parte lo sbocco della Carità documentato nel 1500."
+        "en": "Check both endpoints or the bank side against a depiction of the medieval edition or adjoining property deeds. Record the Carità connection seen in 1500 separately. Check the remaining ordinary reaches against the same criteria.",
+        "it": "Verificare entrambi gli estremi o il lato della riva su una veduta dell’epoca medievale o su atti relativi alle proprietà confinanti. Registrare a parte lo sbocco della Carità documentato nel 1500. Verificare anche gli altri rii ordinari con gli stessi criteri."
       },
       "request": "3-marciana-fra-paolinos-plan-and-sabbadinos-brondolo-map"
     },

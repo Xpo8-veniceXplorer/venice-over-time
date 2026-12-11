@@ -48,8 +48,8 @@ Checked 11 December 2026 against [the medieval editions](early-1200-1346.md), [t
 
 **Rights.** The publisher and distributor describe the 2003 volumes and two folded sheets of 68 × 96 cm. These are paper dimensions. Agazzi’s archive PDF route returned 403. The accessible Dorigo synthesis provides individual house dimensions, source quotations and patterns of development; it does not publish the map grid, legend or scale of the 2003 plates. Neither an individual dimension nor the reported use of a modern photomap establishes how accurately a historical outline can be transferred. [Distributor’s description](https://www.libroco.it/english/dl/Dorigo-Wladimiro/Cierre-Edizioni/9788883142031/Venezia-romanica-La-formazione-della-citta-medioevale-fino-all-eta-gotica/cw1297855222329.html) · [Agazzi 2013, repository copy](https://iris.unive.it/retrieve/e4239ddc-223c-7180-e053-3705fe0a3322/agazzi%202013%20ATENEO%20VENETO%20CC.pdf) · [Dorigo’s synthesis](https://www.treccani.it/enciclopedia/le-espressioni-d-arte-gli-edifici_(Storia-di-Venezia)/)
 
-- **EN.** The 68 × 96 cm figures describe the foldouts, not their scale. Obtain sample legends and scale bars and written permission covering the intended redraw from the rights holders.
-- **IT.** Le misure di 68 × 96 cm descrivono i fogli piegati, non la loro scala. Reperire legende e scale grafiche di esempio e il permesso scritto per il ridisegno previsto dai titolari dei diritti.
+- **EN.** The 68 × 96 cm figures describe the foldouts, not their scale. Obtain sample legends and scale bars and written permission from the rights holders for the intended redraw, or legal advice on how closely it may follow the plates.
+- **IT.** Le misure di 68 × 96 cm descrivono le tavole ripiegabili. Reperire legende e scale grafiche di esempio e il permesso scritto dei titolari dei diritti per il ridisegno previsto, oppure un parere legale su quanto il ridisegno possa seguire le tavole.
 
 ## early-basilica-dome-section
 
@@ -81,10 +81,10 @@ Checked 11 December 2026 against [the medieval editions](early-1200-1346.md), [t
 
 ## early-west-front-marble
 
-**Contested, with concordant phase attribution.** The Procuratoria distinguishes the brick body and twelfth-century portals from marble applied on three façades after 1204, including reused Byzantine work and the thirteenth-century main portal. Dorigo’s discussion of the Romanesque and Gothic transitions independently associates the marble facing and the sculpted archivolts with thirteenth-century work. Both support a distinction between individual early stonework and continuous revetment. Neither passage describes a pre-1204 masonry-to-revetment joint at a named west bay. [Procuratoria, façade account](https://www.basilicasanmarco.it/basilica/scultura-2/la-decorazione-delle-facciate/) · [Dorigo](https://www.treccani.it/enciclopedia/le-espressioni-d-arte-gli-edifici_(Storia-di-Venezia)/)
+**Settlement condition met for the continuous revetment.** The Procuratoria distinguishes the brick body and twelfth-century portals from marble applied on three façades after 1204, including reused Byzantine work and the thirteenth-century main portal. Dorigo’s discussion of the Romanesque and Gothic transitions independently associates the marble facing and the sculpted archivolts with thirteenth-century work. Both support a distinction between individual early stonework and continuous revetment. Neither passage describes a pre-1204 masonry-to-revetment joint at a named west bay. [Procuratoria, façade account](https://www.basilicasanmarco.it/basilica/scultura-2/la-decorazione-delle-facciate/) · [Dorigo](https://www.treccani.it/enciclopedia/le-espressioni-d-arte-gli-edifici_(Storia-di-Venezia)/)
 
-- **EN.** Two specialists associate the main marble campaign with the thirteenth century. Check bay-by-bay fabric or restoration records for older local cladding around the four twelfth-century portals.
-- **IT.** Due studi specialistici collocano nel XIII secolo la campagna principale di rivestimento. Controllare murature o restauri campata per campata per individuare eventuali rivestimenti più antichi presso i quattro portali del XII secolo.
+- **EN.** The Procuratoria and Dorigo support continuous west-front revetment after 1204. Check bay-by-bay fabric or restoration records for older local cladding around the four twelfth-century portals.
+- **IT.** La Procuratoria e Dorigo collocano il rivestimento continuo della facciata ovest dopo il 1204. Controllare murature o restauri campata per campata per individuare eventuali rivestimenti più antichi presso i quattro portali del XII secolo.
 
 ## early-campanile-spire
 
@@ -137,10 +137,10 @@ Checked 11 December 2026 against [the medieval editions](early-1200-1346.md), [t
 
 ## early-fire-1105-1106
 
-**Settlement condition met.** The manuscript’s January notice is in Vat. lat. 5273 c. 10r, right column. It reads year 1105, indiction fourteen, and *exeunte mense Ianuarii die quarto*, the fourth day counting backward from the end of January (28 January, counting inclusively). The notice ends “after the sixty-eighth day” and c. 10v starts the larger, separate fire on 5 April 1106. The interval from 28 January to 5 April 1106 is 68 days counting both endpoints. The Venetian year beginning on 1 March makes January 1105 m.v. January 1106 on the modern year count; January 1106 also falls in indiction fourteen. Simonsfeld’s apparatus note 5 already points to the Venetian year from the indiction and following sequence. [DigiVatLib, c. 10r](https://digi.vatlib.it/view/MSS_Vat.lat.5273/0027) · [DigiVatLib, c. 10v](https://digi.vatlib.it/view/MSS_Vat.lat.5273/0028) · [MGH SS 14, p. 70, lines 27–39 and n. 5](https://archive.org/details/gri_33125006186684/page/70/mode/1up)
+**Settlement condition met.** The manuscript’s January notice is in Vat. lat. 5273 c. 10r, right column. It reads year 1105, indiction fourteen, and *exeunte mense Ianuarii die quarto*, the fourth day counting backward from the end of January (28 January, counting inclusively). The notice reads *post sexagesimo octavo die* and c. 10v starts the larger, separate fire on 5 April 1106. The interval from 28 January to 5 April 1106 is 68 days counting both endpoints. The Venetian year beginning on 1 March makes January 1105 m.v. January 1106 on the modern year count; January 1106 also falls in indiction fourteen. Simonsfeld’s apparatus note 5 already points to the Venetian year from the indiction and following sequence. [DigiVatLib, c. 10r](https://digi.vatlib.it/view/MSS_Vat.lat.5273/0027) · [DigiVatLib, c. 10v](https://digi.vatlib.it/view/MSS_Vat.lat.5273/0028) · [MGH SS 14, p. 70, lines 27–39 and n. 5](https://archive.org/details/gri_33125006186684/page/70/mode/1up)
 
-- **EN.** The surviving annals witness gives the first fire as 28 January 1106 on the modern year count, written as 1105 in Venetian usage, and a separate fire on 5 April 1106.
-- **IT.** Il testimone superstite degli annali data il primo incendio al 28 gennaio 1106 secondo il computo moderno, scritto 1105 secondo l’uso veneto, e un secondo incendio al 5 aprile 1106.
+- **EN.** The surviving annals witness gives the first fire as 28 January 1106 and the separate fire as 5 April 1106, using January-start years and Julian month and day. The manuscript gives January 1105 in Venetian usage. The interval is 68 days counting both endpoints.
+- **IT.** Il testimone superstite degli annali data il primo incendio al 28 gennaio 1106 e il secondo al 5 aprile 1106, con anno dal 1° gennaio e giorno e mese giuliani. Il manoscritto reca gennaio 1105 secondo l’uso veneto. L’intervallo è di 68 giorni contando entrambe le date.
 
 ## medieval-piazza-south-side
 
