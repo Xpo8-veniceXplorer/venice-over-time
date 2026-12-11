@@ -1,0 +1,43 @@
+[
+  {
+    "id": "pre1000-water-moorings-on-marsh",
+    "areaEditions": [
+      "rivoalto/c700",
+      "rivoalto/c840",
+      "northern-lagoon/c840"
+    ],
+    "status": "source",
+    "text": {
+      "en": "The terrain model draws marsh, not water, in front of most house landings at Olivolo, Torcello, Malibran, Santi Apostoli and San Lorenzo di Ammiana, and no bank near the houses at Murano, so the moored boats of those nuclei are not drawn.",
+      "it": "Il modello del terreno disegna barena, non acqua, davanti alla maggior parte degli approdi delle case a Olivolo, Torcello, Malibran, Santi Apostoli e San Lorenzo di Ammiana, e nessuna riva vicino alle case di Murano, perciò le barche ormeggiate di quei nuclei non sono disegnate."
+    },
+    "settle": {
+      "en": "The creeks through the marsh beside each nucleus, from the full Ammerman island map, dated cores or Dorigo's map supplements, drawn into the terrain of c. 700 and c. 840.",
+      "it": "I ghebi che attraversavano la barena accanto a ogni nucleo, ricavati dalla carta completa delle isole di Ammerman, da carotaggi datati o dalle tavole di Dorigo, disegnati nel terreno del 700 e dell'840 circa."
+    },
+    "notes": [
+      "research/notes/early/settlement-700-840.md",
+      "research/notes/early/pre1000/island-geography.md"
+    ]
+  },
+  {
+    "id": "pre1000-water-traffic-counts",
+    "areaEditions": [
+      "rivoalto/c700",
+      "northern-lagoon/c840"
+    ],
+    "status": "source",
+    "text": {
+      "en": "The land-and-water theme counts boats under way and moored ships for Torcello at c. 700 and for Rialto and the basin at c. 840 only, so the model draws none at Rialto at c. 700 or at Torcello at c. 840.",
+      "it": "Il tema su terre e acque conta le barche in navigazione e le navi ormeggiate solo per Torcello nel 700 circa e per Rialto e il bacino nell'840 circa, perciò il modello non ne disegna a Rialto nel 700 né a Torcello nell'840 circa."
+    },
+    "settle": {
+      "en": "A count for those places and dates, derived as the theme derives the others from the fleet sizes and the houses of each nucleus.",
+      "it": "Un numero per quei luoghi e quelle date, ricavato come il tema ricava gli altri dalle dimensioni delle flotte e dalle case di ogni nucleo."
+    },
+    "notes": [
+      "research/notes/early/settlement-700-840.md",
+      "research/notes/early/pre1000/land-and-water-use.md"
+    ]
+  }
+]

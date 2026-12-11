@@ -27,7 +27,7 @@ import { reviewWords } from '../src/review-common.js'
 import { bovoloCard, featureCard, santaCroce1913SampleCard, santaCroce1913SamplePath, traceCard } from '../src/review-reader.js'
 import { carpaccioChimneys, roofFittingEvidence } from '../src/roof-fitting-evidence.js'
 import { santaLucia1913LocatorLayer } from '../src/santa-lucia-frontage-evidence.js'
-import { churchReadings, defaultChurchReading, torcelloHouseReading, torcelloInscription, waterLevels } from '../src/state.js'
+import { churchReadings, defaultChurchReading, settlementEditions, torcelloHouseReading, torcelloInscription, waterLevels } from '../src/state.js'
 
 globalThis.location ??= new URL('https://example.org')
 
@@ -196,15 +196,20 @@ test('every early site, terrain cell and block record resolves six grades and re
     }
   }
   for (const eraId of earlyBlockEditions) {
-    const blocks = prepareEarlyBlocks(gunzipJson(`research/data/period-city/blocks-${eraId}.geojson.gz`),
-      gunzipJson(`research/data/period-city/canals-${eraId}.geojson.gz`))
+    // c. 700 and c. 840 hold the conjectural houses of scripts/early-settlement.mjs, with no canals.
+    const blocks = settlementEditions.includes(eraId) ? prepareEarlyBlocks(readJson(`research/data/early-settlement-${eraId}.geojson`))
+      : prepareEarlyBlocks(gunzipJson(`research/data/period-city/blocks-${eraId}.geojson.gz`),
+        gunzipJson(`research/data/period-city/canals-${eraId}.geojson.gz`))
     // The grades and sources each block card reads (src/early-reader.js). A block group's card combines those of its houses and plots.
     for (const { properties: f } of blocks.records.values()) {
       if (f.kind === 'block-group') continue
       const landmark = f.kind === 'landmark-part' ? blocks.landmarks[f.landmark] : undefined
+      // The conjectural boats, fences, gardens and pens share the grades and sources of their kind.
+      const item = f.item ? blocks.waterYards[f.item] : undefined
       const profile = f.kind === 'canal' ? blocks.canals.profiles[f.reach] : blocks.profiles[f.setting]
-      const grades = landmark?.grades ?? (f.kind === 'canal' ? f.grades : f.kind === 'open-plot' ? profile.plotGrades : profile.grades)
-      const sourceIds = landmark ? Object.values(landmark.sources).flat()
+      const grades = item?.grades ?? landmark?.grades ?? (f.kind === 'canal' ? f.grades : f.kind === 'open-plot' ? profile.plotGrades
+        : f.kind === 'landing' ? profile.landingGrades : profile.grades)
+      const sourceIds = item ? item.sources : landmark ? Object.values(landmark.sources).flat()
         : f.kind === 'canal' ? profile.sources : Object.values(profile.sources).flat()
       for (const gap of gaps(grades, sourceIds, key => Object.hasOwn(blocks.sources, key))) failures.push(`${eraId} ${f.id}: ${gap}`)
     }

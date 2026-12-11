@@ -1,6 +1,7 @@
 """Authoring inputs. Coordinates are schematic WGS84 polygon vertices."""
 
 import json
+import math
 from pathlib import Path
 
 BOUNDS = (12.24, 45.33, 12.52, 45.56)
@@ -15,7 +16,7 @@ LEVELS = {
 # The natural channels and salt marshes of the 2002 bathymetry (bathymetry.py), used before 900.
 BATHYMETRY = json.loads(Path(__file__).with_name("bathymetry-2002.json").read_text(encoding="utf-8"))
 
-# The Rivoalto islands and channels before 900, derived from the c. 1200 waterways (archipelago.py).
+# The Rivoalto islands and channels before 900, drawn on the pattern of Ammerman's island map (archipelago.py).
 ARCHIPELAGO = json.loads(Path(__file__).with_name("rivoalto-archipelago.json").read_text(encoding="utf-8"))
 
 MEDIEVAL_PACKET = json.loads(
@@ -30,6 +31,54 @@ MEDIEVAL_SURFACES = {
 TORCELLO_EXCAVATION_VICINITY = [
     (12.4189,45.49842),(12.41922,45.49834),(12.41961,45.49842),
     (12.41969,45.49862),(12.4193,45.49876),(12.41891,45.49865),
+]
+
+METRES_PER_DEGREE = math.pi * 6371008.8 / 180
+METRES_PER_LONGITUDE = METRES_PER_DEGREE * math.cos(math.radians(45.445))
+
+
+def patch(centre, hectares, aspect, bearing, count=48):
+    """A closed ring round an ellipse of this area, `aspect` times as long as it is wide, its long axis
+    `bearing` degrees east of north. The ground patches below are drawn this way: the evidence fixes where
+    they lie (C), and their outline and area are schematic (D)."""
+    radius = math.sqrt(hectares * 10_000 / math.pi)
+    along, across = radius * math.sqrt(aspect), radius / math.sqrt(aspect)
+    turn = math.radians(bearing)
+    ring = []
+    for k in range(count):
+        t = 2 * math.pi * k / count
+        a, b = along * math.cos(t), across * math.sin(t)
+        east, north = a * math.sin(turn) + b * math.cos(turn), a * math.cos(turn) - b * math.sin(turn)
+        ring.append((round(centre[0] + east / METRES_PER_LONGITUDE, 6), round(centre[1] + north / METRES_PER_DEGREE, 6)))
+    return ring + ring[:1]
+
+
+# Ground that dated burials, churches and excavations put where the regional proxies leave water before 900.
+# A landform whose outline is a dict gives each edition its own list of rings, unioned and not smoothed.
+# - The c. 840 palace and first San Marco on the basin, on canals filled in 650–770 (Ammerman et al. 2017).
+DUCAL_GROUND = [
+    (12.33914,45.43351),(12.34010,45.43328),(12.34113,45.43351),(12.34123,45.43401),
+    (12.34069,45.43489),(12.33995,45.43503),(12.33927,45.43481),(12.33917,45.43419),
+]
+# - San Geminiano: walls and about ten burials of the 7th–8th century on the north side of the later Piazza,
+#   round the nucleus locator of early-settlement.json, for its 5–15 households on 1–2 ha. Its long axis
+#   follows the edge of the c. 840 tidal basin, which it keeps about 25 m clear of; the gap of about 40 m to
+#   the ducal ground stands for the rio Batario, which crossed the Piazza until the late 12th century.
+SAN_GEMINIANO_GROUND = patch((12.3378, 45.4342), 1.4, 1.5, 28)
+# - San Moisè: the 7th-century banks and pile foundations at the former Cinema San Marco, the extent the
+#   settlement packet gives a reclamation patch (0.03–0.15 ha), on the long axis of its site marker.
+SAN_MOISE_WORKS = patch((12.3364, 45.4333), 0.15, 1.5, 72)
+# - By c. 840 the San Moisè church, whose plebanus became bishop in the 810s–820s, between the parish core and
+#   the works.
+SAN_MOISE_GROUND = patch((12.33628, 45.4332), 0.35, 1.5, 38)
+# - Ground under the churches of c. 840 the regional proxies leave in water: San Severo (Justinian lodged
+#   there before Leo V's death in December 820), at the church parcel of the 1808 cadastre; San Gregorio (two conspirators hanged near
+#   it in the 820s), at its parish core; and San Servolo, whose monks lived "in loco angusto … infra
+#   paludes" in 819, at the island's centre. Each holds a church of 13 × 18 m with its yard.
+EARLY_CHURCH_GROUND = [
+    patch((12.34357, 45.43619), 0.2, 1.5, 75),
+    patch((12.33396, 45.43067), 0.2, 1.5, 81),
+    patch((12.357473, 45.418516), 0.25, 1.5, 90),
 ]
 
 # Lower-priority zones are clipped where later entries overlap.
@@ -138,9 +187,9 @@ LAND_FORMS = [
         (12.305,45.444),(12.309,45.432),(12.322,45.427),(12.341,45.427),(12.353,45.432),
         (12.366,45.432),(12.37,45.442),(12.357,45.449),(12.338,45.451),(12.321,45.451),
     ]),
-    # Before 900 the islands of the archipelago outside the drawn northern and southern islands are
-    # marsh. build.py cuts the drawn islands to the archipelago too.
-    ("rivoalto-marsh-islands", "Rivoalto marsh islands", "Barene di Rivoalto", "central2017 medieval-edges canals1200",
+    # Before 900 the archipelago's ground outside its firm ground is marsh. build.py gives the firm ground to
+    # the drawn northern and southern islands and Olivolo.
+    ("rivoalto-marsh-islands", "Rivoalto marsh islands", "Barene di Rivoalto", "central2017 island-map medieval-edges",
      (.12,.12,.12,.12,None,None,None), ARCHIPELAGO["islands"]),
     ("rivoalto-north", "Northern Rivoalto islands", "Isole settentrionali di Rivoalto", "central2017 central1999", (.14,.27,.58,.81,1.05,1.2), [
         (12.314,45.441),(12.325,45.440),(12.3305,45.4384),(12.336,45.439),(12.342,45.441),
@@ -150,8 +199,8 @@ LAND_FORMS = [
         (12.329,45.435),(12.331,45.431),(12.341,45.431),(12.349,45.434),(12.345,45.438),
         (12.337,45.436),(12.334,45.437),
     ]),
-    ("rivoalto-creeks", "Illustrative tidal channels between the Rivoalto islands", "Canali di marea schematici tra le isole di Rivoalto",
-     "central2017 medieval-edges canals1200", (-1.35,-1.35,-1.35,-1.35,None,None,None), ARCHIPELAGO["channels"]),
+    ("rivoalto-creeks", "Illustrative tidal channels and ponds of the Rivoalto islands", "Canali di marea e chiari schematici delle isole di Rivoalto",
+     "central2017 island-map palaeochannels", (-1.35,-1.35,-1.35,-1.35,None,None,None), ARCHIPELAGO["channels"]),
     ("dorsoduro-flats", "Dorsoduro shore", "Riva di Dorsoduro", "central2017 central1999", (-.34,-.28,-.22,-.16,.39,.64), [
         (12.308,45.434),(12.315,45.425),(12.328,45.425),(12.34,45.428),(12.34,45.431),
         (12.322,45.434),
@@ -159,8 +208,12 @@ LAND_FORMS = [
     ("olivolo", "Olivolo low island", "Isola bassa di Olivolo", "central2017 central1999", (.19,.28,.75,.87,1.13,1.25), [
         (12.350,45.438),(12.353,45.433),(12.359,45.434),(12.364,45.437),(12.361,45.441),(12.355,45.442),
     ]),
+    # Timber houses on clay make-up of the early 8th century in Area 5000 and Area 6000, about 180 m apart,
+    # and a 7th-century quay of 200–300 m put people across the island's core at c. 700 (northern-lagoon.md),
+    # so from c. 700 the low island is dry at working water. Its c. 700 height, +0.27 m before, now sits just
+    # above the land threshold; src/early-landscape.js adds those excavations to its sources in that edition.
     ("torcello-shore", "Torcello low island", "Isola bassa di Torcello", "north1983 torcello-excavations",
-     (.03,.12,.27,.44,.52,.59), [
+     (.03,.12,.32,.44,.52,.59), [
         (12.4161,45.4958),(12.4177,45.4954),(12.4195,45.4966),(12.4202,45.4983),
         (12.4198,45.4991),(12.4187,45.499),(12.4172,45.4977),
     ]),
@@ -203,12 +256,17 @@ LAND_FORMS = [
     ]),
     # Local occupied ground and open water for the early ducal centre. The
     # cores and palace interpretation guide the setting, leaving the bank,
-    # inlet and heights schematic.
+    # inlet and heights schematic. San Geminiano and the San Moisè works have
+    # ground from c. 700; the palace and the San Moisè church join them in c. 840.
     ("san-marco-settlement-ground", "Early San Marco settlement ground", "Suolo dell’abitato di San Marco",
-     "central2017 san-marco-palace-origins", (None,None,None,.9,None,None,None), [
-        (12.33914,45.43351),(12.34010,45.43328),(12.34113,45.43351),(12.34123,45.43401),
-        (12.34069,45.43489),(12.33995,45.43503),(12.33927,45.43481),(12.33917,45.43419),
-    ]),
+     "central2017 san-marco-palace-origins san-geminiano-burials ex-cinema-works",
+     (None,None,.6,.9,None,None,None), {
+        "c700": [SAN_GEMINIANO_GROUND, SAN_MOISE_WORKS],
+        "c840": [DUCAL_GROUND, SAN_GEMINIANO_GROUND, SAN_MOISE_WORKS, SAN_MOISE_GROUND],
+    }),
+    ("early-church-ground", "Ground of the early churches", "Suolo delle prime chiese",
+     "gelichi-ferri-moine-churches john-the-deacon saame-venezia-2 cadastre-1808 medieval-edges",
+     (None,None,None,.6,None,None,None), {"c840": EARLY_CHURCH_GROUND}),
     ("san-marco-tidal-basin", "Early San Marco tidal basin", "Bacino di marea di San Marco",
      "central2017 san-marco-palace-origins san-marco-phases", (None,None,None,-1.35,None,None,None), [
         (12.3354,45.4325),(12.3373,45.4330),(12.3383,45.43336),(12.33882,45.43404),

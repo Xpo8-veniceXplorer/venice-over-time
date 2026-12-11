@@ -1,5 +1,5 @@
 import medievalWaterwayBanks from '../research/data/early-lagoon/waterway-banks.json' with { type: 'json' }
-import { earlyBlockEditions, earlyBlockLayers } from './early-block-groups.js'
+import { drawsEarlyBlocks, earlyBlockLayers } from './early-block-groups.js'
 import { earlyLandscape } from './early-landscape.js'
 import { earlyPiazzaId, earlyPiazzaPattern } from './early-piazza.js'
 import { sanNicoloId } from './early-san-nicolo.js'
@@ -13,7 +13,7 @@ import { arcadeModelsFor } from './grand-canal-arcades.js'
 import { palmieriHouse, palmieriTowers } from './early-palmieri-evidence.js'
 import { donatoBrickColour, donatoId } from './murano-donato.js'
 import { appearanceFieldsFor, appearanceFor, periodMaterials } from './period-materials.js'
-import { defaultChurchReading } from './state.js'
+import { defaultChurchReading, settlementEditions } from './state.js'
 
 export { attachEarlyBlocks } from './early-block-groups.js'
 export { northernLagoonSiteBounds } from './early-sites.js'
@@ -132,11 +132,13 @@ function gradeColor(property) {
 
 /**
  * @param {string} eraId
- * @param {{water?: 'low'|'working'|'high', reading?: 'cattaneo'|'forlati'|'dorigo'|'herzner', flat?: boolean, grade?: string, terrainReference?: boolean, arcades?: string}} [options]
+ * @param {{water?: 'low'|'working'|'high', reading?: 'cattaneo'|'forlati'|'dorigo'|'herzner', flat?: boolean, grade?: string,
+ *   terrainReference?: boolean, arcades?: string, settlement?: string}} [options] `settlement: 'hidden'` switches off the
+ *   conjectural houses of c. 700 and c. 840.
  * @returns {import('maplibre-gl').StyleSpecification}
  */
 export function earlyStyle(eraId, {
-  water = 'working', reading = defaultChurchReading, flat = false, grade = '', terrainReference = false, arcades = '',
+  water = 'working', reading = defaultChurchReading, flat = false, grade = '', terrainReference = false, arcades = '', settlement = '',
 } = {}) {
   const landscape = earlyLandscape(terrainReference ? '1500' : eraId, water)
   const siteMarker = siteMarkerFor(water)
@@ -534,15 +536,18 @@ export function earlyStyle(eraId, {
     id: 'early-site-waterway-banks', type: 'line', source: 'early-waterway-banks',
     filter: ['==', ['get', 'kind'], 'water'], paint: { 'line-color': bankColor, 'line-width': 1 },
   })
-  if (earlyBlockEditions.includes(eraId)) {
-    // The block groups arrive after the style loads. See attachEarlyBlocks.
+  if (drawsEarlyBlocks(eraId, settlement)) {
+    // The block groups and the conjectural houses arrive after the style loads. See attachEarlyBlocks.
     style.sources['early-blocks'] = { type: 'geojson', data: { type: 'FeatureCollection', features: [] } }
-    const blockLayers = earlyBlockLayers({ flat, grade, water: channelColor })
-    // The canals carry the same ripples as the lagoon.
-    blockLayers.splice(1, 0, ...textureLayer('water', ['==', ['get', 'kind'], 'canal'], 0.75, 'early-blocks'))
-    // Open plots, yards and gardens carry the garden texture over their tint.
-    blockLayers.splice(blockLayers.findIndex(layer => layer.id === 'early-block-plots') + 1, 0,
-      ...textureLayer('plot', ['==', ['get', 'kind'], 'open-plot'], 0.85, 'early-blocks'))
+    const conjectural = settlementEditions.includes(eraId)
+    const blockLayers = earlyBlockLayers({ flat, grade, water: channelColor, settlement: conjectural, highWater: water === 'high' })
+    if (!conjectural) {
+      // The canals carry the same ripples as the lagoon.
+      blockLayers.splice(1, 0, ...textureLayer('water', ['==', ['get', 'kind'], 'canal'], 0.75, 'early-blocks'))
+      // Open plots, yards and gardens carry the garden texture over their tint.
+      blockLayers.splice(blockLayers.findIndex(layer => layer.id === 'early-block-plots') + 1, 0,
+        ...textureLayer('plot', ['==', ['get', 'kind'], 'open-plot'], 0.85, 'early-blocks'))
+    }
     style.layers.push(...blockLayers)
   }
   if (!flat) style.layers.push({

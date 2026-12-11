@@ -93,8 +93,9 @@ class MedievalWaterfrontTest(unittest.TestCase):
                 zones = {feature["zone"] for feature, _ in terrain}
                 for zone in ("san-marco-basin", "medieval-grand-canal", "rialto-west-bank", "rialto-east-bank"):
                     self.assertEqual(zone in zones, era in FRONTAGES)
-                for zone in ("san-marco-tidal-basin", "san-marco-settlement-ground"):
-                    self.assertEqual(zone in zones, era == "c840")
+                self.assertEqual("san-marco-tidal-basin" in zones, era == "c840")
+                # San Geminiano's burials and the San Moisè works put ground at San Marco from c. 700.
+                self.assertEqual("san-marco-settlement-ground" in zones, era in ("c700", "c840"))
                 self.assertEqual("rivoalto-channel" in zones, era in ("421", "c540", "c700", "c840"))
                 self.assertEqual("grand-canal-1500" in zones, era == "1500")
 
@@ -123,8 +124,10 @@ class MedievalWaterfrontTest(unittest.TestCase):
 
     def test_early_ducal_island_is_separate_from_northern_rivoalto_and_olivolo(self):
         terrain = self.terrain["c840"]
+        # Olivolo is anchored at its episcopal precinct, on the island's firm ground; the marsh round it floods
+        # at high water.
         anchors = [project(Point(*point)) for point in (
-            (12.34, 45.434), (12.33, 45.443), (12.356, 45.438),
+            (12.34, 45.434), (12.33, 45.443), (12.35986, 45.43454),
         )]
         for scenario, water_level in enumerate(SCENARIOS):
             with self.subTest(water=water_level):

@@ -135,7 +135,7 @@ export const copy = {
       legendNote: 'Medieval tradition places Venice’s founding on 25 March 421. Martino da Canal’s thirteenth-century account gives the year 421 in its founding passage. Around 1334, Jacopo Dondi tells of Paduans establishing a settlement at Rialto and choosing three consuls. In 1514, Marin Sanudo repeats the tradition that San Giacomo di Rialto was the first church. A published account cites a testament from 1152 that names its parish priest. The scene depicts Altinum, working sites in the northern lagoon and schematic tidal ground around the future Rialto.',
       rivoalto421: {
         area: 'Around the future sites of Rialto, San Marco and Olivolo, the map shows a schematic tidal landscape. The channel routes are illustrative and the shoreline error is unknown. Local dating evidence for the 10 modeled cells is unavailable. The model shows no buildings or settlement structures here.',
-        sensitivity: 'Local model sensitivity in Rivoalto · 4.11 km²',
+        sensitivity: 'Local model sensitivity in Rivoalto · 2.79 km²',
         outlines: 'Under Inspect the reconstruction, dashed outlines mark whole cells whose terrain class changes between the low and high scenarios.',
         water: 'Provisional mean sea level scenarios',
         waterRange: 'Lagoon-wide model sensitivity',
@@ -156,6 +156,9 @@ export const copy = {
       openTodayMap: 'View this location on OpenStreetMap',
       outsidePlace: 'This place lies beyond the reconstructed area.',
       backToEdition: 'Back to the historical edition',
+      settlement: 'Conjectural houses',
+      settlementOptions: { '': 'Shown at the working values', hidden: 'Hidden' },
+      settlementNote: 'Houses in pale tones, outlined in ink, are conjecture. Their number, size, height and roof are grade D. Each cluster stands on the firm ground nearest the church or excavation that locates its settlement. The switch also covers the boats, ships, reed fish fences, gardens and animal pens drawn with them, grade D in number and place.',
     },
     intro:
       'Explore Venice through historical surveys, a Renaissance woodcut, and today’s map.',
@@ -298,7 +301,7 @@ export const copy = {
       legendNote: 'La tradizione medievale colloca la fondazione di Venezia al 25 marzo 421. Nel passo sulla fondazione della sua cronaca duecentesca, Martino da Canal indica l’anno 421. Intorno al 1334, Jacopo Dondi racconta che alcuni padovani fondarono un insediamento a Rialto e scelsero tre consoli. Nel 1514 Marin Sanudo riprende la tradizione secondo cui San Giacomo di Rialto fu la prima chiesa. Una fonte edita cita un testamento del 1152 che ne menziona il parroco. La scena mostra Altino, i siti di lavoro della laguna settentrionale e una ricostruzione schematica della zona di marea intorno alla futura Rialto.',
       rivoalto421: {
         area: 'Intorno ai futuri siti di Rialto, San Marco e Olivolo, la mappa presenta una ricostruzione schematica del paesaggio di marea. I tracciati dei canali sono indicativi e lo scarto della linea di riva è ignoto. Mancano riscontri locali per datare le 10 aree modellate. In quest’area il modello non rappresenta edifici o strutture insediative.',
-        sensitivity: 'Sensibilità locale del modello a Rivoalto · 4,11 km²',
+        sensitivity: 'Sensibilità locale del modello a Rivoalto · 2,79 km²',
         outlines: 'In «Esamina la ricostruzione» i contorni tratteggiati delimitano per intero le aree in cui la classe del terreno cambia tra lo scenario basso e quello alto.',
         water: 'Scenari provvisori del livello medio del mare',
         waterRange: 'Sensibilità del modello per l’intera laguna',
@@ -319,6 +322,9 @@ export const copy = {
       openTodayMap: 'Vedi questo luogo su OpenStreetMap',
       outsidePlace: 'Il luogo si trova oltre i limiti dell’area ricostruita.',
       backToEdition: 'Torna all’edizione storica',
+      settlement: 'Case congetturali',
+      settlementOptions: { '': 'Mostrate ai valori di lavoro', hidden: 'Nascoste' },
+      settlementNote: 'Le case in tinta chiara, contornate a inchiostro, sono ipotetiche. Numero, dimensioni, altezza e copertura sono di grado D. Ogni gruppo sorge sul terreno solido più vicino alla chiesa o allo scavo che localizza il suo abitato. L’interruttore comprende anche barche, navi, chiusure da pesca in canne, orti e recinti per animali disegnati con le case, di grado D per numero e posizione.',
     },
     intro:
       'Esplora Venezia attraverso le mappe storiche, una xilografia rinascimentale e la cartografia attuale.',

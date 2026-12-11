@@ -1,0 +1,49 @@
+{
+  "area": "rivoalto",
+  "edition": "c700",
+  "key": "rivoalto/c700",
+  "stage": "independent",
+  "status": "passed",
+  "reviewer": "Independent re-check of the natural archipelago and conjectural settlement (GPT Sol)",
+  "date": "2026-12-11",
+  "note": {
+    "en": "The model places 35 households across San Geminiano and Olivolo, with 25 conjectural landings. Buildings face open water or marsh where a bank is available, and the rest stand in inland rows.",
+    "it": "Il modello distribuisce 35 nuclei familiari tra San Geminiano e Olivolo, con 25 approdi congetturali. Dove c’è una riva, gli edifici si affacciano sull’acqua o sulla barena. Gli altri sorgono in file più interne."
+  },
+  "record": "/reviews/district-audits/rivoalto-c700-independent-pre1000-fill.json",
+  "method": {
+    "en": "Independent re-check by GPT Sol (gpt-6.2-sol, high reasoning effort), a different model family from the author, in the branch’s own checkout. It read the scene data, the generated settlement files, the English and Italian reader text and the research notes, spot-checked the cited sources, ran the checks listed below, and after each fix re-checked only the items that had failed.",
+    "it": "Riverifica indipendente di GPT Sol (gpt-6.2-sol, ragionamento elevato), di una famiglia di modelli diversa da quella dell’autore, nella copia del ramo. Ha letto i dati della scena, i file generati degli insediamenti, i testi in inglese e in italiano e le note di ricerca, ha controllato a campione le fonti citate, ha eseguito le verifiche elencate qui sotto e, dopo ogni correzione, ha riverificato solo le voci non superate."
+  },
+  "scope": "Re-check after the pre-1000 fill: the natural archipelago terrain fitted to measured areas, the ground where dated evidence proves occupation, the conjectural houses with their landings, boats, fences and yards, and the four c. 840 churches.",
+  "reviewedHead": "5f905433794341e1ebca2fc0b7bf5b33cb6b398f",
+  "reviewRounds": 2,
+  "previousReview": {
+    "record": "/reviews/district-audits/rivoalto-c700-independent-recheck.json",
+    "status": "passed"
+  },
+  "verdict": "passed",
+  "findings": [
+    {
+      "id": "F2",
+      "severity": "should",
+      "record": "src/early-reader.js landing note; c700-settlement-san-geminiano, c700-settlement-olivolo",
+      "claim": "The landing card said boats moored there although the boats of these clusters are drawn up on marsh, and the position reasoning put every building on a water bank.",
+      "outcome": "resolved in 5f905433."
+    }
+  ],
+  "checksRun": [
+    "Read-only buildEditions() reproduced the GeoJSON byte for byte.",
+    "GeoJSON counts and earlyBlockCard() confirmed the landing totals and wording in both languages."
+  ],
+  "registryEntry": {
+    "status": "passed",
+    "reviewer": "Independent re-check of the natural archipelago and conjectural settlement (GPT Sol)",
+    "date": "2026-12-11",
+    "note": {
+      "en": "The model places 35 households across San Geminiano and Olivolo, with 25 conjectural landings. Buildings face open water or marsh where a bank is available, and the rest stand in inland rows.",
+      "it": "Il modello distribuisce 35 nuclei familiari tra San Geminiano e Olivolo, con 25 approdi congetturali. Dove c’è una riva, gli edifici si affacciano sull’acqua o sulla barena. Gli altri sorgono in file più interne."
+    },
+    "record": "/reviews/district-audits/rivoalto-c700-independent-pre1000-fill.json"
+  }
+}

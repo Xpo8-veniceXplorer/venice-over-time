@@ -198,7 +198,8 @@ test('northern occupation anchors have local surfaces independently of the surro
     ['421', [12.41927, 45.49854], 'torcello-occupation', ['land', 'land', 'marsh']],
     ['c540', [12.41924, 45.49862], 'torcello-port', ['land', 'land', 'land']],
     ['c700', [12.4193, 45.4982], 'torcello-cathedral-ground', ['land', 'land', 'land']],
-    ['c700', [12.4173, 45.4966], 'torcello-shore', ['land', 'marsh', 'marsh']],
+    // The early-8th-century houses of Areas 5000 and 6000 put people across the low island, dry at working water.
+    ['c700', [12.4173, 45.4966], 'torcello-shore', ['land', 'land', 'marsh']],
     ['421', [12.417115, 45.47384], 'san-francesco-bank', ['land', 'land', 'marsh']],
     ['421', [12.4169, 45.4731], 'san-francesco-marsh', ['land', 'marsh', 'mudflat']],
     ['c1346', [12.41717, 45.47359], 'san-francesco-monastery-ground', ['land', 'land', 'land']],

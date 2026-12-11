@@ -9,10 +9,12 @@ import { featureCard, santaCroce1913SampleCard, santaCroce1913SamplePath } from 
 import { reconstructionNotes } from '../src/reconstruction-notes.js'
 import { auditPlan, auditResult, mandatoryAuditIds, sheetResiduals } from '../scripts/evidence-audit.mjs'
 import { escape as h } from '../src/template.js'
+import { islandAreas } from '../src/island-evidence.js'
 
-test('evidence inventory names 56 distinct area–editions and documents pending review', () => {
-  assert.equal(coverageRows.length, 56)
-  assert.equal(new Set(coverageRows.map((row) => `${row.areaId}/${row.eraId}`)).size, 56)
+test('evidence inventory names 96 distinct area–editions and documents pending review', () => {
+  // 56 city area–editions and 40 for the five island areas.
+  assert.equal(coverageRows.length, 96)
+  assert.equal(new Set(coverageRows.map((row) => `${row.areaId}/${row.eraId}`)).size, 96)
   assert.match(coverageFor('1846', 'San Marco').extent.en, /San Giorgio Maggiore/)
   assert.match(coverageFor('1997', 'giudecca').extent.it, /Sacca Fisola/)
   for (const row of coverageRows) {
@@ -502,8 +504,9 @@ test('the published building packets cover the current mandatory IDs', () => {
   const { inventoryComplete, packets } = JSON.parse(readFileSync(
     new URL('../public/reviews/building-draws.json', import.meta.url), 'utf8'))
   assert.equal(inventoryComplete, false)
+  // The island area–editions take their draws when their reviews are prepared (research/notes/city/islands-bake.md).
   assert.deepEqual(packets.map(({ eraId, area }) => [eraId, area]),
-    coverageRows.map(({ eraId, areaId }) => [eraId, areaId]))
+    coverageRows.filter(({ areaId }) => !Object.hasOwn(islandAreas, areaId)).map(({ eraId, areaId }) => [eraId, areaId]))
   for (const { eraId, area, mandatory, ordinary } of packets) {
     assert.deepEqual(mandatory, mandatoryAuditIds(eraId, area), eraId + '/' + area)
     assert.ok(ordinary.every(([id]) => !mandatory.includes(id)), eraId + '/' + area)

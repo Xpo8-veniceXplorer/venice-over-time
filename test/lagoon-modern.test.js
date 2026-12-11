@@ -8,7 +8,7 @@ import Pbf from 'pbf'
 import { cityStyle } from '../src/city-style.js'
 import { earlyPlaces } from '../src/early-editions.js'
 import { earlyLandscapeBounds } from '../src/early-landscape.js'
-import { cityModelBounds, lagoonBounds, lagoonReferenceStyle } from '../src/lagoon-coverage.js'
+import { cityModelBounds, insideModel, lagoonBounds, lagoonReferenceStyle } from '../src/lagoon-coverage.js'
 import { modernBounds, modernStyle } from '../src/modern.js'
 import { earlyBounds, insideFootprint } from '../src/state.js'
 
@@ -19,7 +19,8 @@ test('only the lagoon modern style expands the OpenFreeMap source', () => {
   const citySource = city.sources.venice
   const source = lagoon.sources.venice
   assert.deepEqual(validateStyleMin(lagoon), [])
-  assert.deepEqual(citySource.bounds, [12.275, 45.407, 12.395, 45.462])
+  // The base map reaches the whole dated model, the city and the island areas.
+  assert.deepEqual(citySource.bounds, cityModelBounds)
   assert.equal(citySource.bounds, modernBounds)
   assert.equal(citySource.minzoom, 11)
   assert.deepEqual(source.bounds, earlyBounds)
@@ -75,7 +76,7 @@ test('the survey context draws only muted land and water from the local lagoon e
   assert.equal(style.glyphs, undefined)
 })
 
-test('the late city context covers the exterior and leaves the dated city rectangle open', () => {
+test('the late city context covers the exterior and leaves the dated model open', () => {
   globalThis.location ??= new URL('https://example.com')
   const style = cityStyle('1500')
   const layers = style.layers.map(({ id }) => id)
@@ -87,13 +88,14 @@ test('the late city context covers the exterior and leaves the dated city rectan
   const { features } = JSON.parse(readFileSync(new URL('../public' + data, import.meta.url)))
   assert.deepEqual(features.map(feature => feature.properties.kind), ['land', 'water', 'city-water'])
   const [cover, water] = features.map(feature => feature.geometry)
-  const [west, south, east, north] = cityModelBounds
-  assert.deepEqual(new Set(cover.coordinates[1].map(String)), new Set([
-    [west, south], [west, north], [east, south], [east, north],
-  ].map(String)))
+  const covers = (geometry, point) => (geometry.type === 'Polygon' ? [geometry.coordinates] : geometry.coordinates)
+    .some(([shell, ...holes]) => insideFootprint(point, shell) && !holes.some(hole => insideFootprint(point, hole)))
+  // The model, the city rectangle and the island areas with their water, shows through; the rest is muted context.
+  for (const point of [[12.3359, 45.438], [12.3530, 45.4560], [12.4170, 45.4855], [12.3680, 45.4130], [12.3670, 45.4320]]) {
+    assert.ok(insideModel(point) && !covers(cover, point) && !covers(water, point), String(point))
+  }
+  assert.ok(covers(cover, [12.2960, 45.4740]), 'the mainland at Campalto')
+  assert.ok(covers(cover, [12.3150, 45.3100]), 'Pellestrina')
   assert.equal(water.type, 'MultiPolygon')
-  const inWater = point => water.coordinates.some(([shell, ...holes]) =>
-    insideFootprint(point, shell) && !holes.some(hole => insideFootprint(point, hole)))
-  assert.ok(!inWater([12.3359, 45.438]))
-  assert.ok(inWater([12.413, 45.492]))
+  assert.ok(covers(water, [12.2700, 45.3700]), 'the open lagoon west of Poveglia')
 })

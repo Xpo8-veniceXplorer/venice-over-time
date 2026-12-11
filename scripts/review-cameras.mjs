@@ -8,7 +8,7 @@ import { editions, legacyEditions, places, placesForEra } from '../src/catalog.j
 import { coverageRows, detailedSiteIds, featureEvidence } from '../src/city-evidence.js'
 import { earlyCoverageRows } from '../src/early-editions.js'
 import { arcadeReading, arcadeView } from '../src/grand-canal-arcades.js'
-import { districtCamera, nearestPlace, reviewCamera } from '../src/review-cameras.js'
+import { districtCamera, islandOrbit, nearestPlace, reviewCamera } from '../src/review-cameras.js'
 import { escape as h } from '../src/template.js'
 import { churchReadings, defaultChurchReading, lidoMainlandArea, lidoMainlandAreaEditions, northernLagoonFrame, northernLagoonOverview, stateURL } from '../src/state.js'
 
@@ -90,6 +90,13 @@ export function plannedReviewRecords() {
       const camera = districtCamera(row.areaId,approach)
       const file = [row.areaId,row.eraId,approach].join('-') + '.jpg'
       photos.push({file, place:nearestPlace(places, camera.center).id, eraId:row.eraId, camera, approach, district:true})
+    }
+    // An island area adds a close orbit of its landmark (src/review-cameras.js).
+    if (row.label) {
+      for (const [index, camera] of islandOrbit(row.areaId).entries()) {
+        photos.push({file:[row.areaId,row.eraId,'orbit',index + 1].join('-') + '.jpg', place:nearestPlace(places, camera.center).id,
+          eraId:row.eraId, camera, approach:'landmark orbit ' + (index + 1), district:true})
+      }
     }
     const source = row.areaId === 'santa-croce' && santaChiaraSources[row.eraId]
     if (source) {
