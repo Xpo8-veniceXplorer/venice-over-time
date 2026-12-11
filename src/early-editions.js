@@ -90,6 +90,15 @@ const editionData = [
     citations: [sources.lorenzoni, sources.dorigo, sources.castagnetti],
   },
   {
+    id: 'c1100', year: 1100, label: bi('c. 1100', '1100 circa'),
+    title: bi('The Contarini basilica', 'La basilica dei Contarini'), source: sources.lorenzoni,
+    depiction: bi('The new San Marco, consecrated in 1094, rises with low brick domes beside the old ducal castle. Parishes now divide the city into confinia, and since 1097 a row of public shops has stood in the Rialto market. Most houses are still timber, a few years before the fires of 1106. About 1,840 households are drawn as conjectural houses in the civitas and in hamlets round the parish churches, a few of them two storeys high or of brick, with rows of timber stalls in the market block at San Giovanni Elemosinario.',
+      'Il nuovo San Marco, consacrato nel 1094, si innalza con basse cupole in laterizio accanto al vecchio castello ducale. Le parrocchie dividono ormai la città in confinia, e dal 1097 una fila di botteghe pubbliche sorge nel mercato di Rialto. Quasi tutte le case sono ancora di legno, pochi anni prima degli incendi del 1106. Circa 1.840 nuclei familiari sono resi come case ipotetiche nella civitas e in piccoli abitati attorno alle chiese parrocchiali, poche a due piani o in laterizio, con file di bancarelle lignee nell’isolato del mercato a San Giovanni Elemosinario.'),
+    accuracy: bi('Reconstructed from documents, archaeology and the surviving fabric of San Marco and Torcello. No picture or survey survives.',
+      'Ricostruzione basata su documenti, archeologia e strutture superstiti di San Marco e Torcello. Non si conserva alcuna veduta né alcun rilievo.'),
+    citations: [sources.lorenzoni, sources.dorigo, sources.castagnetti],
+  },
+  {
     id: 'c1200', year: 1200, label: bi('c. 1200', '1200 circa'),
     title: bi('The Romanesque city', 'La città romanica'), source: sources.dorigo,
     depiction: bi('Deeds and surviving fabric help locate Ziani’s enlarged Piazza, the Rialto market and the settled waterfronts.',
@@ -106,9 +115,9 @@ const editionData = [
 ]
 
 export const earlyEditionIds = editionData.map(({ id }) => id)
-// In the 3D view the lagoon editions to c. 1000 stand on relief this many times taller than
+// In the 3D view the lagoon editions to c. 1100 stand on relief this many times taller than
 // the lagoon model's heights (early-relief.js).
-export const reliefEditions = ['421', 'c540', 'c700', 'c840', 'c1000']
+export const reliefEditions = ['421', 'c540', 'c700', 'c840', 'c1000', 'c1100']
 export const reliefExaggeration = 20
 
 /** @param {'en' | 'it'} locale */
@@ -141,6 +150,8 @@ const edge = 'lido-mainland-edge'
 const observation = (year, title, text, source) => ({ year, title, text, source: source.title.en, url: source.url })
 // An observation of c. 1000 describes that edition only; c. 1200 and later keep the observation they had before it.
 const atYear1000 = (/** @type {ReturnType<typeof observation>} */ entry) => ({ ...entry, until: 1000 })
+// The same for c. 1100: an observation of c. 1100 describes that edition only.
+const atYear1100 = (/** @type {ReturnType<typeof observation>} */ entry) => ({ ...entry, until: 1100 })
 
 // A first observation can carry its evidence date and further readings linked after its main source.
 const annotateFirst = (entry, extra) => ({ ...entry, observations: entry.observations.map((item, index) => index ? item : { ...item, ...extra }) })
@@ -199,6 +210,9 @@ export const earlyPlaces = [
     atYear1000(observation(1000, bi('The ninth-century cathedral before 1008', 'La cattedrale del IX secolo prima del 1008'),
       bi('Around 1000 Torcello is the bishop’s seat, and its cathedral is still the church of the ninth century. John the Deacon’s chronicle ends with the rebuilding of Santa Maria Assunta that Bishop Orso Orseolo began in 1008. The form of the earlier church and the extent of the settlement around 1000 remain uncertain.',
         'Intorno al Mille Torcello è sede vescovile e la sua cattedrale è ancora la chiesa del IX secolo. La cronaca di Giovanni Diacono si chiude con la ricostruzione di Santa Maria Assunta avviata nel 1008 dal vescovo Orso Orseolo. Restano incerti la forma della chiesa precedente e l’estensione dell’abitato intorno al Mille.'), torcelloCathedral)),
+    atYear1100(observation(1100, bi('The Orseolo cathedral', 'La cattedrale orseoliana'),
+      bi('Bishop Orso Orseolo began rebuilding Santa Maria Assunta in 1008, and Lorenzoni infers a second phase that raised it with two side apses and a finished crypt. Around 1100 the scene shows the cathedral alone: no source read dates the campanile or Santa Fosca before 1100. Its outline carries back the surviving church as an approximation.',
+        'Il vescovo Orso Orseolo avviò la ricostruzione di Santa Maria Assunta nel 1008, e Lorenzoni deduce una seconda fase che la sopraelevò con due absidi laterali e una cripta compiuta. Intorno al 1100 la scena mostra solo la cattedrale: nessuna fonte letta data il campanile o Santa Fosca prima del 1100. Il perimetro attuale è usato come approssimazione della chiesa medievale.'), sources.lorenzoni)),
     observation(1200, bi('The cathedral complex after 1008', 'Il complesso della cattedrale dopo il 1008'),
       bi('Orso Orseolo began rebuilding Santa Maria Assunta in 1008. The scene shows the cathedral complex with the baptistery, campanile and Santa Fosca. The outlines based on surviving buildings are approximate for the medieval period.',
         'Orso Orseolo avviò la ricostruzione di Santa Maria Assunta nel 1008. La scena mostra il complesso della cattedrale con il battistero, il campanile e Santa Fosca. Le sagome basate sugli edifici superstiti sono approssimative per il periodo medievale.'), torcelloCathedral)),
@@ -211,7 +225,10 @@ export const earlyPlaces = [
         'Il testamento del vescovo Orso dell’853 ricorda che fece costruire la cattedrale. La scena mostra un volume ipotetico sul sito della chiesa attuale. Il patto dell’840 nomina il castello di Olivolo. Il segno circolare indica l’isola nel suo insieme perché la posizione e la forma del castello restano ignote.'), sources.olivoloCathedral),
     atYear1000(observation(1000, bi('The cathedral of San Pietro', 'La cattedrale di San Pietro'),
       bi('Around 1000 Olivolo keeps the cathedral of San Pietro that Bishop Orso built in the ninth century. In 976 the conspirators against Doge Pietro IV Candiano met there. The church’s form remains unknown. The pin uses the present church as an approximate locator.',
-        'Intorno al Mille Olivolo conserva la cattedrale di San Pietro costruita dal vescovo Orso nel IX secolo. Nel 976 vi si riunirono i congiurati contro il doge Pietro IV Candiano. La forma della chiesa resta ignota. Il punto prende come riferimento approssimativo la chiesa attuale.'), sources.lorenzoni))), { citations: [sources.olivoloForti, sources.olivoloWest] }),
+        'Intorno al Mille Olivolo conserva la cattedrale di San Pietro costruita dal vescovo Orso nel IX secolo. Nel 976 vi si riunirono i congiurati contro il doge Pietro IV Candiano. La forma della chiesa resta ignota. Il punto prende come riferimento approssimativo la chiesa attuale.'), sources.lorenzoni)),
+    atYear1100(observation(1100, bi('The cathedral and the bishop’s palace', 'La cattedrale e il palazzo vescovile'),
+      bi('Around 1100 Olivolo keeps Bishop Orso’s cathedral of San Pietro, and beside it the bishop’s palace, which burned in 1120. The church’s form remains unknown. The pin uses the present church as an approximate locator.',
+        'Intorno al 1100 Olivolo conserva la cattedrale di San Pietro del vescovo Orso e accanto il palazzo vescovile, che bruciò nel 1120. La forma della chiesa resta ignota. Il punto prende come riferimento approssimativo la chiesa attuale.'), sources.lorenzoni))), { citations: [sources.olivoloForti, sources.olivoloWest] }),
   place('ammiana', 'San Lorenzo di Ammiana', ['Ammiana', 'Motta di San Lorenzo'], north, [12.46167, 45.50336], 'https://www.wikidata.org/wiki/Q3860494', 'site', 421,
     bi('Possible villa at Motta di San Lorenzo', 'Possibile villa alla Motta di San Lorenzo'),
     bi('Excavation points to a late antique building, possibly a villa. An earlier excavation recorded a beaten-lime surface in the area. Its relation to the building and what was visible in 421 remain uncertain. The ground marker locates the islet.',
@@ -228,6 +245,9 @@ export const earlyPlaces = [
     atYear1000(observation(1000, bi('Occupation resumes at Ammiana', 'Ammiana di nuovo abitata'),
       bi('Gelichi reports occupation levels again from the tenth century, after the gap that followed the burials. He places the excavated church after 1000. The point locates Motta di San Lorenzo. The extent of activity around 1000 remains unresolved.',
         'Gelichi segnala di nuovo livelli di frequentazione dal X secolo, dopo la lacuna seguita alle sepolture. Colloca dopo il Mille la chiesa scavata. Il punto localizza la Motta di San Lorenzo. L’entità della frequentazione intorno al Mille resta incerta.'), ammianaReassessment)),
+    atYear1100(observation(1100, bi('Ammiana after 1000', 'Ammiana dopo il Mille'),
+      bi('Gelichi places the excavated church after 1000, on occupation levels that resume from the tenth century. Its date and form around 1100 remain unresolved. The point locates Motta di San Lorenzo.',
+        'Gelichi colloca dopo il Mille la chiesa scavata, su livelli di frequentazione che riprendono dal X secolo. Restano incerte la sua data e la sua forma intorno al 1100. Il punto localizza la Motta di San Lorenzo.'), ammianaReassessment)),
     observation(1200, bi('Benedictine nunnery site', 'Sito del monastero benedettino femminile'),
       bi('In 1185 the bishop of Torcello granted the existing church and its appurtenances to two women to found a Benedictine nunnery. The ground marker indicates the site. The layout and appearance of the buildings remain uncertain.',
         'Nel 1185 il vescovo di Torcello concesse la chiesa preesistente e le sue pertinenze a due donne perché fondassero un monastero benedettino femminile. Il simbolo a terra indica il sito. La disposizione e l’aspetto degli edifici restano incerti.'), ammianaExcavations),
@@ -262,7 +282,10 @@ export const earlyPlaces = [
     bi('Local archaeological evidence helps situate early activity. The modern island outline is a locator.', 'I riscontri archeologici locali aiutano a situare le prime attività. Il profilo attuale dell’isola serve da riferimento.'), sources.citta, 'C',
     atYear1000(observation(1000, bi('Tithe payers and salt pans', 'Contribuenti della decima e saline'),
       bi('Tithe lists from the reigns of Tribuno Memmo and Pietro II Orseolo name payers from Murano. The terrain draws three salt-pan complexes against the edge of the islands. The buildings and the extent of the settlement around 1000 remain uncertain. The modern island outline is a locator.',
-        'Le liste delle decime dei dogati di Tribuno Memmo e Pietro II Orseolo nominano contribuenti di Murano. Il terreno mostra tre complessi di saline sul margine delle isole. Restano incerti gli edifici e l’estensione dell’abitato intorno al Mille. Il profilo attuale dell’isola serve da riferimento.'), sources.castagnetti))),
+        'Le liste delle decime dei dogati di Tribuno Memmo e Pietro II Orseolo nominano contribuenti di Murano. Il terreno mostra tre complessi di saline sul margine delle isole. Restano incerti gli edifici e l’estensione dell’abitato intorno al Mille. Il profilo attuale dell’isola serve da riferimento.'), sources.castagnetti)),
+    atYear1100(observation(1100, bi('Santa Maria and the salt pans', 'Santa Maria e le saline'),
+      bi('Around 1100 the church of Santa Maria, named in 999, still stands before its 12th-century rebuilding; the floor of 1141 is later. The terrain keeps the three salt-pan complexes of c. 1000. The buildings and the extent of the settlement remain uncertain. The modern island outline is a locator.',
+        'Intorno al 1100 la chiesa di Santa Maria, nominata nel 999, sorge ancora prima della ricostruzione del XII secolo; il pavimento del 1141 è più tardo. Il terreno mantiene i tre complessi di saline del 1000 circa. Restano incerti gli edifici e l’estensione dell’abitato. Il profilo attuale dell’isola serve da riferimento.'), sources.castagnetti))),
   place('malamocco', 'Malamocco attuale', ['Malamocco'], edge, [12.3383, 45.3717], 'https://en.wikipedia.org/wiki/Malamocco', 'locator', 840,
     bi('Present-day Malamocco', 'Malamocco attuale'),
     bi('The pin marks the present-day village on the Lido. Excavations there reached twelfth-century deposits. The older settlement, Metamauco, appears as Madamauci in the 840 pact. Its location remains unknown, and the pact register lists it as unlocated.',
@@ -272,7 +295,10 @@ export const earlyPlaces = [
     bi('Calaon reports that piles at the Fusina 1 site, excavated in 1997, belong to a timber structure radiocarbon-dated to the eighth century. A summary of Fozzati and Bressan’s 1996 conference paper reads the submerged remains as a production settlement intended, after the Brenta mouth was diverted there after 1400, to supply drinking water to Venice. The lagoon park list records a Roman pier base found at Fusina in 1994. Use of the structure in 840 is unproven. The marker gives a broad locality only. The exact position, the historical river mouth and the structure’s extent and dimensions remain uncertain.', 'Calaon riferisce che i pali del sito di Fusina 1, scavato nel 1997, appartengono a una struttura lignea datata al radiocarbonio all’VIII secolo. Il resoconto della relazione di Fozzati e Bressan al convegno del 1996 interpreta i resti sommersi come un insediamento produttivo destinato, dopo la deviazione della foce del Brenta in quell’area dopo il 1400, all’approvvigionamento di acqua potabile per Venezia. L’elenco del parco archeologico lagunare segnala la base di un molo di età romana individuata a Fusina nel 1994. L’uso della struttura nell’840 non è dimostrato. Il simbolo indica soltanto la località generale. Restano incerte la posizione esatta, la foce storica, l’estensione e le dimensioni della struttura.'), sources.metamauco, 'C',
     atYear1000(observation(1000, bi('Fusina around 1000: an uncertain locality', 'Fusina intorno al Mille: una località incerta'),
       bi('The marker gives only the broad locality of the Fusina 1 timber structure, whose piles Calaon dates to the eighth century. Whether it was still in use around 1000 is unproven. The exact position, the river mouths of the time and the structure’s extent remain uncertain.',
-        'Il simbolo indica soltanto la località generale della struttura lignea di Fusina 1, i cui pali Calaon data all’VIII secolo. Non è dimostrato che fosse ancora in uso intorno al Mille. Restano incerte la posizione esatta, le foci fluviali dell’epoca e l’estensione della struttura.'), sources.metamauco))),
+        'Il simbolo indica soltanto la località generale della struttura lignea di Fusina 1, i cui pali Calaon data all’VIII secolo. Non è dimostrato che fosse ancora in uso intorno al Mille. Restano incerte la posizione esatta, le foci fluviali dell’epoca e l’estensione della struttura.'), sources.metamauco)),
+    atYear1100(observation(1100, bi('Fusina around 1100: an uncertain locality', 'Fusina intorno al 1100: una località incerta'),
+      bi('The marker gives only the broad locality of the Fusina 1 timber structure, whose piles Calaon dates to the eighth century. Whether it was still in use around 1100 is unproven. The Brenta reaches the lagoon here only after the cut of 1143.',
+        'Il simbolo indica soltanto la località generale della struttura lignea di Fusina 1, i cui pali Calaon data all’VIII secolo. Non è dimostrato che fosse ancora in uso intorno al 1100. Il Brenta raggiunge qui la laguna solo dopo il taglio del 1143.'), sources.metamauco))),
     { dateLabel: bi('Eighth century', 'VIII secolo'), citations: [sources.fusinaAiasub, sources.fusinaPark] }),
   place('cittanova', 'Cittanova', ['Eraclea', 'Heracliana'], north, [12.6586, 45.6383], 'https://it.wikipedia.org/wiki/Cittanova_(Eraclea)', 'edge', 700,
     bi('Early settlement at the northeastern edge', 'Insediamento antico al margine nord-orientale'),
@@ -285,7 +311,10 @@ export const earlyPlaces = [
     bi('The May 819 donation names a chapel by the river Una. This edge label marks the approximate area of the later abbey. The label lies west of the modeled terrain. Presence in 840 is a continuity inference from 819; the chapel’s footprint, exact location and dimensions remain unresolved.', 'La donazione del maggio 819 nomina una cappella presso il fiume Una. Questa etichetta marginale indica la zona approssimativa dell’abbazia successiva. L’etichetta si trova a ovest del terreno modellato. La presenza nell’840 è un’inferenza di continuità dall’819; la sagoma, la posizione esatta e le dimensioni della cappella restano incerte.'), sources.ilario, 'C',
     atYear1000(observation(1000, bi('The documented abbey of Sant’Ilario', 'L’abbazia documentata di Sant’Ilario'),
       bi('From 883 the documents name two churches of the abbey, Sant’Ilario and San Benedetto, by the river Una, and both are still recorded in the 12th century. The edge label marks the approximate area of the abbey, west of the modeled terrain. Its buildings, plan and exact position around 1000 remain unresolved.',
-        'Dall’883 i documenti nominano due chiese dell’abbazia, Sant’Ilario e San Benedetto, presso il fiume Una, ed entrambe sono ancora attestate nel XII secolo. L’etichetta marginale indica la zona approssimativa dell’abbazia, a ovest del terreno modellato. Restano incerti gli edifici, la pianta e la posizione esatta intorno al Mille.'), sources.lorenzoni))),
+        'Dall’883 i documenti nominano due chiese dell’abbazia, Sant’Ilario e San Benedetto, presso il fiume Una, ed entrambe sono ancora attestate nel XII secolo. L’etichetta marginale indica la zona approssimativa dell’abbazia, a ovest del terreno modellato. Restano incerti gli edifici, la pianta e la posizione esatta intorno al Mille.'), sources.lorenzoni)),
+    atYear1100(observation(1100, bi('The abbey of Sant’Ilario around 1100', 'L’abbazia di Sant’Ilario intorno al 1100'),
+      bi('The abbey’s two churches, Sant’Ilario and San Benedetto, named from 883, are still recorded in the 12th century. The edge label marks the approximate area of the abbey, west of the modeled terrain. Its buildings, plan and exact position around 1100 remain unresolved.',
+        'Le due chiese dell’abbazia, Sant’Ilario e San Benedetto, nominate dall’883, sono ancora attestate nel XII secolo. L’etichetta marginale indica la zona approssimativa dell’abbazia, a ovest del terreno modellato. Restano incerti gli edifici, la pianta e la posizione esatta intorno al 1100.'), sources.lorenzoni))),
 ]
 
 const earlyAreaIds = ['rivoalto', north, edge]
@@ -313,6 +342,8 @@ const forti540 = earlyLandscapeSources.fortiOlivolo540
 const forti540Citation = { ...forti540, title: bi(forti540.title, forti540.title) }
 const rivoalto1000Limit = bi('Pietro Tribuno’s wall of 897 has never been located, and its east end is read either at the ducal castle, as here, or at Olivolo. Six of the 22 terrain cells, covering about 2.2 km², change class between the low and high modelled mean sea levels. The made ground, the extent of each hamlet and the number of houses are conjectural. The campanile’s height before 1148 is unknown.',
   'Il muro di Pietro Tribuno dell’897 non è mai stato individuato e il suo capo orientale si colloca presso il castello ducale, come qui, oppure a Olivolo. Sei delle 22 unità di terreno, per circa 2,2 km², cambiano classe tra lo scenario basso e quello alto del livello medio del mare nel modello. I terreni di riporto, l’estensione di ciascun abitato e il numero delle case sono ipotetici. L’altezza del campanile prima del 1148 è ignota.')
+const rivoalto1100Limit = bi('Pietro Tribuno’s wall of 897 has never been located, and its east end is read either at the ducal castle, as here, or at Olivolo. Seven of the 22 terrain cells, covering about 7.4 km², change class between the low and high modelled mean sea levels: at the low level of the fit the open flats read as marsh. The made ground round the churches, the extent of each hamlet, the number of houses and the market’s stalls are conjectural. The campanile’s height before 1148 is unknown.',
+  'Il muro di Pietro Tribuno dell’897 non è mai stato individuato e il suo capo orientale si colloca presso il castello ducale, come qui, oppure a Olivolo. Sette delle 22 unità di terreno, per circa 7,4 km², cambiano classe tra lo scenario basso e quello alto del livello medio del mare nel modello: al livello basso della curva le velme aperte appaiono come barena. I terreni di riporto attorno alle chiese, l’estensione di ciascun abitato, il numero delle case e le bancarelle del mercato sono ipotetici. L’altezza del campanile prima del 1148 è ignota.')
 
 const north421ReleaseNotes = [
   bi('The schematic preview contains 12 site markers and 23 terrain cells. At Altinum, eight records follow the registered aerial survey plan, the registered archaeological map and the excavation reports. At Torcello the occupation marker and its terrain cell represent sparse late Roman activity before the later port quarter. Ammiana marks the site of a possible villa. Timber tint marks the excavation evidence at Sparesera and the north-bank revetment site at San Francesco del Deserto.',
@@ -331,6 +362,8 @@ const northPhaseGaps = {
     'A Torcello sono rappresentati il pavimento della prima chiesa e il sito del battistero. Ammiana e Altino sono riferimenti geografici. Undici delle 24 unità di terreno, per circa 73,1 km², cambiano classe tra lo scenario basso e quello alto del livello medio del mare nel modello. Linee di riva e quote del terreno restano incerte.'),
   c1000: bi('Torcello is the bishop’s seat, before the cathedral rebuilding begun in 1008. Three salt-pan complexes lie against the Murano islands. Ammiana and Altinum are geographic references. Eleven of the 25 terrain cells, covering about 73.1 km², change class between the low and high modelled mean sea levels. Exact shorelines and ground levels remain unresolved.',
     'Torcello è sede vescovile, prima della ricostruzione della cattedrale avviata nel 1008. Tre complessi di saline sorgono sul margine delle isole di Murano. Ammiana e Altino sono riferimenti geografici. Undici delle 25 unità di terreno, per circa 73,1 km², cambiano classe tra lo scenario basso e quello alto del livello medio del mare nel modello. Linee di riva e quote del terreno restano incerte.'),
+  c1100: bi('Torcello shows the Orseolo cathedral begun in 1008. Three salt-pan complexes lie against the Murano islands. Ammiana and Altinum are geographic references. Twelve of the 25 terrain cells, covering about 137.8 km², change class between the low and high modelled mean sea levels: at the low level of the fit the open lagoon reads as marsh. Exact shorelines and ground levels remain unresolved.',
+    'A Torcello è rappresentata la cattedrale orseoliana avviata nel 1008. Tre complessi di saline sorgono sul margine delle isole di Murano. Ammiana e Altino sono riferimenti geografici. Dodici delle 25 unità di terreno, per circa 137,8 km², cambiano classe tra lo scenario basso e quello alto del livello medio del mare nel modello: al livello basso della curva la laguna aperta appare come barena. Linee di riva e quote del terreno restano incerte.'),
 }
 
 const north840ReleaseNote = bi(
@@ -359,6 +392,10 @@ const edgeLimits = {
   c1000: bi(
     'Eleven schematic terrain polygons represent the coast, marshes, tidal flats and lagoon inlets. Three of them, covering about 95.8 km², change class between the low and high modelled mean sea levels. Pins mark present-day Malamocco and the Fusina excavation locality, and an edge label points to Sant’Ilario, west of the modelled terrain. Older Metamauco was still inhabited around 1000 but remains unlocated. The San Nicolò monastery on the Lido was founded only in 1053. River mouths and inlet positions remain unresolved.',
     'Undici poligoni schematici rappresentano la costa, le aree paludose, le piane di marea e le bocche lagunari. Tre di essi, per circa 95,8 km², cambiano classe tra lo scenario basso e quello alto del livello medio del mare nel modello. Due segnaposto indicano Malamocco attuale e la località degli scavi di Fusina, e un’etichetta marginale indica Sant’Ilario, a ovest del terreno modellato. L’antica Metamauco era ancora abitata intorno al Mille, ma resta da localizzare. Il monastero di San Nicolò al Lido fu fondato solo nel 1053. Restano incerte le foci fluviali e la posizione delle bocche lagunari.',
+  ),
+  c1100: bi(
+    'Twelve schematic terrain polygons represent the coast, marshes, tidal flats, lagoon inlets and the Lido shore at San Nicolò. Four of them, covering about 160.4 km², change class between the low and high modelled mean sea levels: at the low level of the fit the open lagoon reads as marsh. The San Nicolò monastery, founded in 1053–1063, stands on the shore with its surveyed basilica. Pins mark present-day Malamocco and the Fusina excavation locality, and an edge label points to Sant’Ilario. Older Metamauco remains unlocated; it was lost in 1107–1116. River mouths and inlet positions remain unresolved.',
+    'Dodici poligoni schematici rappresentano la costa, le aree paludose, le piane di marea, le bocche lagunari e la riva del Lido a San Nicolò. Quattro di essi, per circa 160,4 km², cambiano classe tra lo scenario basso e quello alto del livello medio del mare nel modello: al livello basso della curva la laguna aperta appare come barena. Il monastero di San Nicolò, fondato nel 1053–1063, sorge sulla riva con la sua basilica rilevata. Due segnaposto indicano Malamocco attuale e la località degli scavi di Fusina, e un’etichetta marginale indica Sant’Ilario. L’antica Metamauco resta da localizzare; andò perduta nel 1107–1116. Restano incerte le foci fluviali e la posizione delle bocche lagunari.',
   ),
 }
 
@@ -427,6 +464,12 @@ const edgeMedieval = bi('The San Nicolò al Lido monastery ground and Romanesque
   'Il terreno del monastero di San Nicolò al Lido e la basilica romanica, il terreno e i gruppi abitativi di Malamocco nuova e il corso del Brenta sono disegnati in base alle rispettive schede. Nel 1346 circa il Brenta è deviato verso sud e si aggiunge il primo argine di Fusina.')
 const rivoalto1000Sites = bi('The houses, landings, boats, gardens and pens of the civitas strip and the church hamlets are conjectural massing at grade D on the firm and made ground. The churches of c. 1000, the ducal castle, San Marco and the campanile footprint follow their site records.',
   'Case, approdi, barche, orti e recinti della fascia della civitas e dei piccoli abitati attorno alle chiese sono volumi ipotetici di grado D sul suolo stabile e sui terreni di riporto. Le chiese del 1000 circa, il castello ducale, San Marco e l’impronta del campanile seguono le rispettive schede.')
+const rivoalto1100Sites = bi('The houses, landings, boats, gardens and pens of the civitas and the church hamlets, a few of them two-level or masonry, and the timber stalls of the Rialto market are conjectural massing at grade D on the firm and made ground. The churches of c. 1100, the Contarini church of San Marco, the old castle, the campanile base, the market block and the San Silvestro vineyard follow their site records.',
+  'Case, approdi, barche, orti e recinti della civitas e dei piccoli abitati attorno alle chiese, alcune su due livelli o in muratura, e le bancarelle lignee del mercato di Rialto sono volumi ipotetici di grado D sul suolo stabile e sui terreni di riporto. Le chiese del 1100 circa, la chiesa contariniana di San Marco, il vecchio castello, il basamento del campanile, l’isolato del mercato e la vigna di San Silvestro seguono le rispettive schede.')
+const north1100Sites = bi('The Orseolo cathedral at Torcello follows its site record. The conjectural houses round the northern churches are grade D. Place pins locate Torcello, Murano, Ammiana and Altinum at approximate positions.',
+  'La cattedrale orseoliana di Torcello segue la sua scheda. Le case ipotetiche attorno alle chiese settentrionali sono di grado D. I segnaposto localizzano Torcello, Murano, Ammiana e Altino in posizione approssimativa.')
+const edge1100Sites = bi('The San Nicolò al Lido basilica of 1053–1063 and the ground joining it to the Lido shore are drawn from their site records.',
+  'La basilica di San Nicolò al Lido del 1053–1063 e il terreno che la unisce alla riva del Lido sono disegnati in base alle rispettive schede.')
 const north1000Sites = bi('The conjectural houses round the northern churches are grade D. Place pins locate Torcello, Murano, Ammiana and Altinum at approximate positions.',
   'Le case ipotetiche attorno alle chiese settentrionali sono di grado D. I segnaposto localizzano Torcello, Murano, Ammiana e Altino in posizione approssimativa.')
 const giudeccaMedieval = bi('The medieval block groups do not cover Giudecca. The Sant’Eufemia ground and settlement blocks, the Giudecca channel and the marsh behind Spinale are drawn from their site records and terrain cells. In c. 1346 part of that marsh is raised as possible garden ground, and the western monastic ground and the Santi Biagio e Cataldo convent ranges are added.',
@@ -440,9 +483,10 @@ const siteGeometry = {
     c840: bi('The excavated sites show their reclaimed ground, and a marker locates the timber house at Ca’ Vendramin Calergi. The churches of San Lorenzo, San Zaccaria and Olivolo, the ducal castrum and the alternative plans of the first San Marco are inferred volumes. Locators mark the Olivolo island and the San Lorenzo vineyards.',
       'I siti scavati mostrano il terreno bonificato e un indicatore localizza la casa lignea di Ca’ Vendramin Calergi. Le chiese di San Lorenzo, San Zaccaria e Olivolo, il castrum ducale e le piante alternative del primo San Marco sono volumi ipotetici. Due indicatori segnano l’isola di Olivolo e le vigne di San Lorenzo.'),
     c1000: rivoalto1000Sites,
+    c1100: rivoalto1100Sites,
   },
-  [north]: { '421': northSites, c540: northSites, c700: northEvidence, c840: northEvidence, c1000: north1000Sites, c1200: northMedieval, c1346: northMedieval },
-  [edge]: { '421': noSite, c540: noSite, c700: noSite, c840: noSite, c1000: noSite, c1200: edgeMedieval, c1346: edgeMedieval },
+  [north]: { '421': northSites, c540: northSites, c700: northEvidence, c840: northEvidence, c1000: north1000Sites, c1100: north1100Sites, c1200: northMedieval, c1346: northMedieval },
+  [edge]: { '421': noSite, c540: noSite, c700: noSite, c840: noSite, c1000: noSite, c1100: edge1100Sites, c1200: edgeMedieval, c1346: edgeMedieval },
   giudecca: { c1200: giudeccaMedieval, c1346: giudeccaMedieval },
 }
 function geometryNote(areaId, eraId) {
@@ -460,6 +504,7 @@ export const earlyCoverageRows = editionData.flatMap(({ id: eraId, year, citatio
       : eraId === 'c1346' && areaId === 'santa-croce' ? [...santaCroce1346Gaps, accuracy]
       : [eraId === 'c540' && areaId === 'rivoalto' ? rivoalto540Limit
         : eraId === 'c1000' && areaId === 'rivoalto' ? rivoalto1000Limit
+        : eraId === 'c1100' && areaId === 'rivoalto' ? rivoalto1100Limit
         : (areaId === north && northPhaseGaps[eraId]) || areaGaps[areaId], accuracy],
     citations: [...new Set([...(areaEvidence[areaId] ?? [sources.dorigo]), ...citations,
       ...(eraId === 'c540' && areaId === 'rivoalto' ? [forti540Citation] : []),

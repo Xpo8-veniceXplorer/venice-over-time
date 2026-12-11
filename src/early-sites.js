@@ -144,7 +144,7 @@ export function earlySiteRecord(id, era, reading = defaultChurchReading, arcades
     }
     return {
       properties,
-      sources: arcadeRecord(id, era) ? arcadeReferences : carried1100(era, id) ? { ...packet.sources, ...sites1100.sources } : packet.sources,
+      sources: arcadeRecord(id, era) ? arcadeReferences : carried1100(era, id) ? { ...sites1100.sources, ...packet.sources } : packet.sources,
     }
   }
 }
