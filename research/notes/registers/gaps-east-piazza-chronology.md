@@ -66,6 +66,10 @@ Evidence checked 2026-12-11. The headings preserve the original research-directo
 
 **Esito.** Beltramini, «Tatti, Jacopo» (DBI 95), nel paragrafo sui lavori della facciata del 1557, data espressamente al 1807 la demolizione. È un riscontro indipendente per l’anno, coerente con la descrizione del sito mutato di Moschini (1815).
 
+**Map card.** The event card still cites the earlier evidence for the date. In the next city bake, add Beltramini to `san-geminiano-demolished`, update the date basis and regenerate the card with its event table. The year remains 1807.
+
+**Scheda della mappa.** La scheda dell’evento cita ancora le fonti precedenti per la datazione. Alla prossima generazione dei dati della città, aggiungere Beltramini a `san-geminiano-demolished`, aggiornare il fondamento della datazione e rigenerare la scheda insieme alla tabella dell’evento. L’anno resta il 1807.
+
 [DBI, Tatti](https://www.treccani.it/enciclopedia/jacopo-tatti_(Dizionario-Biografico)/)
 
 ## `city-east-ala-napoleonica-date`
