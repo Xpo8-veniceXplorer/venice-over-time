@@ -1,0 +1,19 @@
+{
+  "$comment": "Restricted (public: false): checks of crossings on the Giudecca against the ASVe cadastral sheets, for the bridge layer described in research/notes/city/bridges-1729-1997.md. Nothing read here enters a file the build ships.",
+  "area": "giudecca",
+  "status": "restricted",
+  "napoleonicOriginals": {
+    "record": "https://asve.arianna4.cloud/patrimonio/095a14f8-911d-4806-8d73-34601659f8cb",
+    "reachable": false,
+    "note": {
+      "en": "The original Napoleonic sheets can be seen only on the archive's reading-room terminals. The EPFL vectors of 1808 cover the six sestieri and not the Giudecca, so there are no 1808 bridge positions on the island to check.",
+      "it": "I fogli napoleonici originali sono consultabili solo dalle postazioni della sala di studio. I vettori EPFL del 1808 coprono i sei sestieri e non la Giudecca, per cui sull’isola non ci sono posizioni di ponti del 1808 da verificare."
+    }
+  },
+  "sheets": [],
+  "checks": [],
+  "unchecked": {
+    "en": "The Austrian sheets of the Giudecca (7. Giudecca e isole, sheets 1–10, and the 1841 correction sheets) are catalogued in research/notes/city/austrian-cadastre-sheets.csv but were not read in this pass. They could date the crossings the layer holds in 1846 (the Ponte Priuli, the Ponte Sant'Angelo and the Ponte de le Scuole) once the archive clears their use.",
+    "it": "Le mappe austriache della Giudecca (7. Giudecca e isole, fogli 1–10, e i fogli di rettifica del 1841) sono catalogate in research/notes/city/austrian-cadastre-sheets.csv ma non sono state lette in questa fase. Potrebbero datare gli attraversamenti che lo strato tiene sospesi nel 1846 (il ponte Priuli, il ponte Sant’Angelo e il ponte de le Scuole) una volta che l’archivio ne autorizzi l’uso."
+  }
+}
