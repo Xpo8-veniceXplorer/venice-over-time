@@ -55,8 +55,8 @@ const overview = readdirSync(new URL('../public/city/tiles/14/', import.meta.url
 
 test('a parcel wall appears in 1846–1913 with the grades, height, type and note of its 1808 record', () => {
   // San Marco II concordance: footprint A and position B (research/notes/city/period-city.md). Since the I11 bake the
-  // wall takes the height read from a dated photograph, and its note adds the reading to the 1808 record's
-  // (research/data/period-city/height-overrides.json).
+  // wall takes the height read from a dated photograph, and the reading takes the place of the 1808 record's height
+  // sentence (research/data/period-city/height-overrides.json).
   const record = parcel('epfl1808-6639')
   const photograph = heightOverrides.walls.find(row => row.id === 'epfl1808-6639')
   const walls = overview.filter(p => p.building_id === 'epfl1808-6639' && p.tier === 'wall')
@@ -69,7 +69,10 @@ test('a parcel wall appears in 1846–1913 with the grades, height, type and not
     const grades = { ...record.grades, height: photograph.editions[eras[wall.first]] }
     assert.deepEqual(attributes.map(attribute => wall[attribute + '_grade']), attributes.map(attribute => grades[attribute]))
     const { note } = tileEvidence.records[wall.evidence_id]
-    for (const locale of ['en', 'it']) assert.equal(note[locale], `${record.note[locale]} ${photograph.note[locale]}`)
+    for (const locale of ['en', 'it']) {
+      const rest = record.note[locale].slice(record.note[locale].indexOf('. ') + 2)
+      assert.equal(note[locale], `${photograph.note[locale]} ${rest}`)
+    }
   }
   assert.deepEqual([...new Set(walls.map(wall => wall.position_grade + wall.footprint_grade))], ['BA'])
   // Every parcel wall carries all six grades and a resolvable evidence key. Churches, towers and monuments
@@ -120,8 +123,9 @@ test('the inspector shows the parcel grades and its pipeline note in English and
     const card = featureCard(eras[wall.first], 'ordinary-building', locale, wall)
     assert.ok(card.includes(form), locale)
     assert.ok(card.includes(`${eras[wall.first]} / epfl1808-6639`), locale)
-    assert.ok(card.includes(record.note[locale].replaceAll('’', '&#39;').split('. ')[0]) ||
-      card.includes(record.note[locale].split('. ')[0]), locale)
+    // The height sentence gives way to the photograph's reading (I11 bake); the concordance sentence follows it.
+    const concordance = record.note[locale].split('. ')[1]
+    assert.ok(card.includes(concordance.replaceAll('’', '&#39;')) || card.includes(concordance), locale)
     const grades = [...card.matchAll(/<summary>([A-D]) · /g)].slice(0, 6).map(([, grade]) => grade)
     assert.deepEqual(grades, attributes.map(attribute => record.grades[attribute]), locale)
     assert.ok(card.includes(position), locale)

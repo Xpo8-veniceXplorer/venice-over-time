@@ -130,8 +130,71 @@ test('no card lists a link twice in one list', () => {
   }
 })
 
+// The I11 final follow-up (public/reviews/district-audits/*-independent-recheck-2026-12-11-i11.json).
+test('the canal front of Palazzo Dolfin Manin rises over its portico to the palace’s cornice', () => {
+  const row = overrides.walls.find(({ id }) => id === 'epfl1808-6640')
+  assert.deepEqual([row.heightM, row.editions], [18.09, { 1846: 'C', c1863: 'C', c1886: 'B', 1913: 'C' }])
+  for (const [era, grade] of Object.entries(row.editions)) {
+    const parts = drawn('epfl1808-6640', eras.indexOf(era))
+    assert.ok(parts.length, era)
+    for (const p of parts) assert.deepEqual([p.base, p.height, p.height_grade, p.height_method], [3.1, 18.09, grade, 'dated-photograph'], era)
+    const [palace] = drawn('epfl1808-6639', eras.indexOf(era))
+    assert.equal(palace.height, 18.09, era)
+  }
+  assert.match(row.note.en, /portico/)
+  assert.ok(heightChecks.checks.some(check => check.wallId === 'epfl1808-6640' && check.fix?.status === 'applied'))
+})
+
+test('a wall whose height a dated photograph gives opens with that reading, not the rule it replaces', () => {
+  const replaced = { en: /storeys? at 3\.1 m|Height inferred from|storey rule of the 1808 parcel pipeline/, it: /pian[oi] di 3,1 m|Altezza desunta|regola dei piani della pipeline/ }
+  for (const row of overrides.walls) {
+    for (const era of Object.keys(row.editions)) {
+      for (const p of drawn(row.id, eras.indexOf(era))) {
+        const { note } = evidence.records[p.evidence_id]
+        for (const locale of ['en', 'it']) {
+          assert.doesNotMatch(note[locale], replaced[locale], `${row.id} ${era} ${locale}`)
+          assert.ok(note[locale].includes(row.note[locale]), `${row.id} ${era} ${locale}`)
+        }
+      }
+    }
+  }
+})
+
+test('every wall card cites each author its notes name, and lists each link once in a list', () => {
+  const named = /([A-Z][\p{L}’'-]+)(?: and [A-Z][\p{L}’'-]+)? \((1[0-9]{3})\b/gu
+  const cards = new Map()
+  for (const p of walls) if (evidence.records[p.evidence_id]) cards.set(`${p.evidence_id}|${p.event_ids ?? ''}|${p.first}`, p)
+  for (const p of cards.values()) {
+    const record = evidence.records[p.evidence_id]
+    const names = [record.note.en, ...Object.values(record.notes ?? {}).map(note => note.en)]
+      .flatMap(text => [...text.matchAll(named)].map(match => match[1])).filter(name => name !== 'CTRN')
+    const html = featureCard(eras[p.first], 'ordinary-building', 'en', p)
+    const lists = html.split('<ul>').slice(1).map(part => part.split('</ul>')[0])
+    for (const name of names) assert.ok(lists.some(list => list.includes(name)), `${p.building_id} ${eras[p.first]} ${p.evidence_id}: ${name}`)
+    for (const list of lists) {
+      const urls = hrefs(list).filter(url => !url.startsWith('research/'))
+      assert.equal(new Set(urls).size, urls.length, `${p.building_id} ${eras[p.first]}`)
+    }
+  }
+  // The Cannaregio Today CTRN walls list the ARPAV buildings layer once, not again under the wall's height source.
+  for (const id of ['cannaregio-today-2829703', 'cannaregio-today-2829704', 'cannaregio-today-2829705']) {
+    const [p] = drawn(id, 7)
+    assert.ok(p, id)
+    const html = featureCard('today', 'ordinary-building', 'en', p)
+    for (const list of html.split('<ul>').slice(1).map(part => part.split('</ul>')[0])) {
+      const urls = hrefs(list).filter(url => !url.startsWith('research/'))
+      assert.equal(new Set(urls).size, urls.length, id)
+    }
+  }
+  // Santa Fosca's c. 1729 cards cite Levi’s §51, page 33 (levi-1890-n34).
+  for (const id of ['osm-19270230-c1337699f15b621a', 'osm-23733090-7343bc12bf7fc1d0', 'osm-3321261780-67d0a36116ca0a69', 'roof-epfl1808-15841-block-aaea983d124a5bf0']) {
+    const [p] = drawn(id, 1)
+    assert.ok(Object.values(evidence.records[p.evidence_id].sources).flat().includes('levi-1890-n34'), id)
+  }
+})
+
 test('no card gives a storey count of one in the plural', () => {
-  const plural = /(?<![\d.,])1 (storeys|piani)\b/
+  const plural = /(?<![\d.,])1 (storeys|piani)\b|(?<![\d.,])1 storey at 3\.1 m each/
   for (const [key, record] of Object.entries(evidence.records)) {
     for (const text of [record.note, ...Object.values(record.notes ?? {})]) {
       for (const locale of ['en', 'it']) assert.doesNotMatch(text[locale], plural, `${key} ${locale}`)
@@ -144,7 +207,7 @@ test('no card gives a storey count of one in the plural', () => {
   // The 17 Cannaregio walls of the re-check read the singular in both languages.
   const [wall] = drawn('epfl1808-13719', 2)
   const { note } = evidence.records[wall.evidence_id]
-  assert.match(note.en, /1 similar nearby surveyed footprint with 1 storey at 3\.1 m/)
+  assert.match(note.en, /1 similar nearby surveyed footprint with 1 storey at 3\.1 m\./)
   assert.match(note.it, /1 sagoma simile vicina rilevata: 1 piano di 3,1 m/)
 })
 

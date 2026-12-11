@@ -54,7 +54,15 @@ export { inspectedBuildingIds }
 export { giudecca1997ChurchIds } from './giudecca-evidence.js'
 
 function sourceLinks(ids, locale, eraId = '', area = undefined) {
-  return ids.map(id => sourceLink(ordinaryReviewSource(eraId, id, area) ?? evidenceSources[id], locale)).join('')
+  // Each link once in a list: a source already listed under another ID or title, such as a wall's survey layer, is not
+  // repeated. A record without a link is always listed.
+  const listed = new Set()
+  return ids.map(id => ordinaryReviewSource(eraId, id, area) ?? evidenceSources[id]).filter(source => {
+    if (!source.url) return true
+    if (listed.has(source.url)) return false
+    listed.add(source.url)
+    return true
+  }).map(source => sourceLink(source, locale)).join('')
 }
 
 function sourceLink(source, locale) {

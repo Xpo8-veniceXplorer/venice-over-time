@@ -1198,15 +1198,15 @@ DEMOLISHED_PARCELS = {'san-basilio-demolished': ('15982', '15983')}
 # (event ID -> the feature of its geometryRef; public/reviews/district-audits/continuity-route-2026-12.json,
 # port-railway-through-water-and-houses).
 RAIL_CLEARANCES = {'railway-bridge-1846': 'railway-1846', 'santa-lucia-rail-yard': 'cannaregio-santa-lucia-first-rail-yard'}
-# Ground that a dated event cleared, which cuts the parcels in its later editions like a street, with a sentence for
-# the card of each parcel it cuts and the plan that shows the cut in each edition, which the parcel's footprint cites.
-# scripts/city-geography.py adds them: event ID -> (geometry, {'en': ..., 'it': ...}, {edition: [source ID, ...]}).
+# Ground that a dated event cleared, which cuts the parcels in its later editions like a street. In each edition the
+# card of each parcel it cuts takes a sentence, and its footprint cites the plan that shows the cut and that the sentence
+# names. scripts/city-geography.py adds them: event ID -> (geometry, {edition: {'en': ..., 'it': ..., 'plans': [...]}}).
 EVENT_CUTS = {}
 
 
-def cut_plans(cited, edition):
-    """The plans that show, in an edition, the ground cleared by the event cuts a parcel cites (EVENT_CUTS)."""
-    return tuple(sorted({source for event_id in cited & EVENT_CUTS.keys() for source in EVENT_CUTS[event_id][2].get(edition, ())}))
+def cut_details(cited, edition):
+    """The sentences and plans, in an edition, of the event cuts a parcel cites (EVENT_CUTS)."""
+    return [EVENT_CUTS[event_id][1][edition] for event_id in sorted(cited & EVENT_CUTS.keys()) if edition in EVENT_CUTS[event_id][1]]
 
 
 STREET_CUTS = {'strada-nova-cut': ((163084742, 5), (744568914, 5), (639439410, 5)),
@@ -2371,7 +2371,7 @@ def integrate_parcels(buildings, periods, context, carryback, masks, omitted, be
                         area >= 0.8 * rows[index][1].area:
                     standing[identifier][edition] = rows[index][0]
             if runs and runs[-1][1] == preceding(edition) and runs[-1][3] == cited and \
-                    cut_plans(cited, edition) == cut_plans(cited, runs[-1][1]) and (
+                    cut_details(cited, edition) == cut_details(cited, runs[-1][1]) and (
                     (visible is None and runs[-1][2] is None) or
                     (visible is not None and runs[-1][2] is not None and visible.equals(runs[-1][2]))):
                 runs[-1] = (runs[-1][0], edition, runs[-1][2], cited)
@@ -2446,9 +2446,10 @@ def integrate_parcels(buildings, periods, context, carryback, masks, omitted, be
             } if remnant else note
             if remnant:
                 dropped['remnant'].add(identifier)
-            for event_id in sorted(cited & EVENT_CUTS.keys()):
-                text = {language: f'{text[language]} {EVENT_CUTS[event_id][1][language]}' for language in text}
-            plans = cut_plans(cited, first)
+            details = cut_details(cited, first)
+            for detail in details:
+                text = {language: f'{text[language]} {detail[language]}' for language in text}
+            plans = sorted({plan for detail in details for plan in detail['plans']})
             cut = dict(sources, footprint=[*sources['footprint'], *plans]) if plans else sources
             key = evidence.key('w', 'tower', text, cut) if gid in context.towers else evidence.key('p', 'parcel', text, cut)
             for part in parts:

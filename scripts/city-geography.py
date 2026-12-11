@@ -4,6 +4,7 @@ from collections import defaultdict
 from hashlib import sha256
 import gzip
 import json
+import re
 from math import atan2, cos, hypot, radians, sin
 from pathlib import Path
 from subprocess import check_call, check_output
@@ -1599,12 +1600,22 @@ def giudecca_grades(evidence, mask):
 
 
 HEIGHT_OVERRIDES = ROOT / 'research/data/period-city/height-overrides.json'
+# The height sentence of a parcel or storey-rule record that a reading from a photograph replaces
+# (scripts/period_city/parcels_1846.py, height_notes; scripts/period_city/bake.py, the storey rule for the remaining stock).
+REPLACED_HEIGHT = {
+    'en': re.compile(r'Height inferred from [^.]*? at 3\.1 m(?: each)?\. ?|Height carried back from CTRN .*?Storeys estimated from eaves\. ?'
+                     r'|The 1808 register names the \w+ floor of this parcel, .*?was lower\. ?'
+                     r'|Its height follows the storey rule of the 1808 parcel pipeline .*?four above\)\. ?'),
+    'it': re.compile(r'Altezza desunta da[^.]*?di 3,1 m\. ?|Altezza riportata dalla CTRN .*?Piani stimati dalla gronda\. ?'
+                     r'|Il catasto del 1808 nomina .*?era inferiore\. ?'
+                     r'|L’altezza segue la regola dei piani della pipeline particellare del 1808 .*?quattro oltre\)\. ?'),
+}
 
 
 def height_overrides(evidence):
     """The heights read from dated photographs for single walls whose building is unchanged
     (research/data/period-city/height-overrides.json), as a restyle plan. Each wall keeps its record: the height takes
-    the photograph and the survey as its sources and the reading as its note, which the shared note also carries."""
+    the photograph and the survey as its sources, and the reading takes the place of the height sentence it replaces."""
     data = json.loads(HEIGHT_OVERRIDES.read_text())
     for identifier, source in data['sources'].items():
         evidence.cite(identifier, source['title'], source['url'])
@@ -1620,7 +1631,13 @@ def height_overrides(evidence):
         for era, grade in row['editions'].items():
             key = standing[row['id'], SLOT[era]]['evidence_id']
             record = evidence.records[key]
-            note = {language: f'{text} {row["note"][language]}' for language, text in record['note'].items()}
+            note = {}
+            for language, text in record['note'].items():
+                reading = row['note'][language]
+                note[language], found = REPLACED_HEIGHT[language].subn(lambda _: reading + ' ', text, count=1)
+                if not found:
+                    raise ValueError(f'{row["id"]} {era}: no height sentence to replace in its {language} note')
+                note[language] = note[language].rstrip()
             sources = dict(record['sources'], height=sorted({evidence.source(source) for source in row['sources']}))
             notes = {**record.get('notes', {}), 'height': row['note']}
             # The storey rule no longer gives the height, so the card does not take its heading.
@@ -1775,16 +1792,20 @@ def transport():
     port_ground = unary_union([line(port_trunk[-4:]).buffer(4, cap_style='flat'),
                                polygon([(17.22, 41.2), *port_trunk[-4:], (14.8, 40.0), (14.8, 40.4), (15.6, 41.2)])])
     build_masks.append((4, 5, port_ground))
-    bake.EVENT_CUTS['stazione-marittima-first-basin'] = (port_ground, dict(
-        en='In c. 1886 and 1913 the parcel is cut back: the registered Wagner & Debes (c. 1886) and Baedeker (1913) '
-           'plans draw the port railway of the Stazione Marittima, in service from 1880, across its north-west wing, '
-           'with open quay between the line and the lagoon and the buildings they label Ospitale Militare east of it. '
-           'The wall draws the part east of the railway, at the height estimated for the whole parcel.',
-        it='Nel 1886 circa e nel 1913 la particella è ridotta: le piante registrate di Wagner & Debes (1886 circa) e '
-           'del Baedeker (1913) disegnano la ferrovia del porto della Stazione Marittima, in servizio dal 1880, '
-           'attraverso la sua ala nord-occidentale, con una banchina libera tra la linea e la laguna e a est della '
-           'linea gli edifici che indicano come Ospitale Militare. Il muro disegna la parte a est della ferrovia, con '
-           'l’altezza stimata per l’intera particella.'), {4: ['wagner-debes-c1886'], 5: ['1913']})
+    def port_cut(plan, plan_it, year, year_it):
+        return dict(
+            en=f'In {year} the parcel is cut back: the registered {plan} plan draws the port railway of the Stazione '
+               'Marittima, in service from 1880, across its north-west wing, with open quay between the line and the '
+               'lagoon and the buildings it labels Ospitale Militare east of it. The wall draws the part east of the '
+               'railway, at the height estimated for the whole parcel.',
+            it=f'Nel {year_it} la particella è ridotta: la pianta registrata {plan_it} disegna la ferrovia del porto '
+               'della Stazione Marittima, in servizio dal 1880, attraverso la sua ala nord-occidentale, con una '
+               'banchina libera tra la linea e la laguna e a est della linea gli edifici che indica come Ospitale '
+               'Militare. Il muro disegna la parte a est della ferrovia, con l’altezza stimata per l’intera particella.')
+    # Each edition's card names and cites the plan of that edition.
+    bake.EVENT_CUTS['stazione-marittima-first-basin'] = (port_ground, {
+        4: dict(port_cut('Wagner & Debes (c. 1886)', 'di Wagner & Debes (1886 circa)', 'c. 1886', '1886 circa'), plans=['wagner-debes-c1886']),
+        5: dict(port_cut('Baedeker (1913)', 'del Baedeker (1913)', '1913', '1913'), plans=['1913'])})
     surface('rio-terra-san-leonardo', 'street', 2, 7,
             line([(25.84, 43.67), (27.38, 43.74), (27.84, 43.81), (28.5, 43.98)]))
     surface('via-eugenia', 'street', 2, 3,

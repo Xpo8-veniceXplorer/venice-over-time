@@ -87,8 +87,10 @@ test('the railway clears the 1808 houses on its ground and the Stazione Marittim
   for (const edition of [4, 5]) {
     const parts = drawn('epfl1808-2706', edition)
     assert.ok(parts.length && parts.every(wall => wall.p.event_ids === 'stazione-marittima-first-basin'), eras[edition])
-    assert.match(record(parts[0].p).note.en, /draw the port railway of the Stazione Marittima, in service from 1880, across its north-west wing/)
-    assert.match(record(parts[0].p).note.it, /disegnano la ferrovia del porto della Stazione Marittima/)
+    // Since the I11 bake each edition's card names the plan of that edition, which its footprint cites.
+    assert.match(record(parts[0].p).note.en, /plan draws the port railway of the Stazione Marittima, in service from 1880, across its north-west wing/)
+    assert.match(record(parts[0].p).note.en, edition === 4 ? /Wagner & Debes \(c\. 1886\)/ : /Baedeker \(1913\)/)
+    assert.match(record(parts[0].p).note.it, /disegna la ferrovia del porto della Stazione Marittima/)
   }
   // Before the port line, the wing stands.
   assert.equal(drawn('epfl1808-2706', 3)[0].p.event_ids, undefined)
@@ -194,7 +196,8 @@ test('the heights read from dated photographs stand on their walls with the phot
         assert.ok(sources.height.includes(photograph) && sources.height.includes('arpav-ctrn-edifici'), `${row.id} ${era}`)
         for (const locale of ['en', 'it']) {
           assert.equal(notes.height[locale], row.note[locale])
-          assert.ok(note[locale].endsWith(row.note[locale]), `${row.id} ${era} ${locale}`)
+          // Since the I11 bake the reading takes the place of the height sentence it replaces.
+          assert.ok(note[locale].includes(row.note[locale]), `${row.id} ${era} ${locale}`)
           assert.ok(featureCard(era, 'ordinary-building', locale, p).includes(row.note[locale].slice(0, 60)), `${row.id} ${era} ${locale}`)
         }
         assert.equal(evidence.references[photograph].title.en, titles[photograph])

@@ -302,8 +302,10 @@ def facade_type(geometry, height, frontage_length):
 
 
 def storey_count(storeys):
-    """'1 storey' and '1 piano', or '3 storeys' and '3 piani'."""
-    return (f'{storeys} storey', f'{storeys} piano') if storeys == 1 else (f'{storeys} storeys', f'{storeys} piani')
+    """'1 storey at 3.1 m' and '1 piano di 3,1 m', or '3 storeys at 3.1 m each' and '3 piani di 3,1 m'."""
+    if storeys == 1:
+        return '1 storey at 3.1 m', '1 piano di 3,1 m'
+    return f'{storeys} storeys at 3.1 m each', f'{storeys} piani di 3,1 m'
 
 
 def height_notes(evidence, samples, storeys):
@@ -316,12 +318,12 @@ def height_notes(evidence, samples, storeys):
         )
     if samples:
         return dict(
-            en=f'Height inferred from {samples} similar nearby surveyed footprint{"" if samples == 1 else "s"} with {en} at 3.1 m each.',
-            it=f'Altezza desunta da {samples} {"sagoma simile vicina rilevata" if samples == 1 else "sagome simili vicine rilevate"}: {it} di 3,1 m.',
+            en=f'Height inferred from {samples} similar nearby surveyed footprint{"" if samples == 1 else "s"} with {en}.',
+            it=f'Altezza desunta da {samples} {"sagoma simile vicina rilevata" if samples == 1 else "sagome simili vicine rilevate"}: {it}.',
         )
     return dict(
-        en=f'Height inferred from the footprint area: {en} at 3.1 m each.',
-        it=f'Altezza desunta dalla superficie in pianta: {it} di 3,1 m.',
+        en=f'Height inferred from the footprint area: {en}.',
+        it=f'Altezza desunta dalla superficie in pianta: {it}.',
     )
 
 
