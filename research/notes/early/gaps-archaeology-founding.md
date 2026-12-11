@@ -10,46 +10,56 @@ Heinrich Volbert Sauerland, *Annales Veneti saec. XII*, pp. 5–8, identifies th
 
 Simonsfeld, *MGH SS* 14, pp. 69–72, prints the separate year-only notice before the *Breves* in the apparatus to p. 70: “Anno Domini quatuor centum viginti unum edificatio Venecie.” His p. 1 identifies the witness, Vat. lat. 5273. His notes give another reason to avoid treating the two traditions as independent. In the exchange printed at the end of Sauerland's volume, pp. 493–494, Simonsfeld calls the Metz text a copy of the *Breves*. Cipolla acknowledges the resemblance and points to differing readings and entries. The two printed notices confirm the circulation of the year. Their exact genealogical relationship exceeds what the shared entries establish. [Simonsfeld, p. 70](https://archive.org/details/gri_33125006186684/page/70/mode/1up) · [Simonsfeld and Cipolla, pp. 493–494](https://archive.org/details/NuovoArchivioVeneto7)
 
-**Handoff.** Remove the original gap. Sauerland names the holding and shelfmark at the time of consultation and prints the complete Metz text. Keep the manuscript-location question for the separate Vatican folio investigation.  
+**Handoff.** Remove the original gap. Sauerland names the holding and shelfmark at the time of consultation and prints the complete Metz text. Keep the manuscript-location question for the separate Vatican folio investigation.
+
 **Consegna.** Chiudere la lacuna originaria. Sauerland indica la sede e la segnatura al momento della consultazione e pubblica il testo integrale di Metz. L'individuazione della carta del codice vaticano resta una ricerca distinta.
 
 ### `early-421-origo-passage` · Open
 
 Rossi's *Cronaca Altinate*, book III, p. 95, describes flight to Metamauco and habitation at Rialto, with no date in the passage. A fresh search of the text layer for 421, the Roman numeral and the March formula yielded no matching foundation passage. The independently printed notice in the Vatican witness is in the apparatus to the *Breves*. That makes the distinction between a text and extra material in its manuscript particularly consequential. Europeana's record identifies the BEIC scan as the 1972 reprint of Cessi. The record metadata was retrieved, but its BEIC delivery link supplied no readable edition pages. Calvelli and Cresci Marrone distinguish the Metz annals from the *Origo* in their discussion of the 421 notice. [Rossi, p. 95](https://archive.org/details/archiviostorico11unkngoog/page/n134/mode/1up) · [Simonsfeld, p. 70](https://archive.org/details/gri_33125006186684/page/70/mode/1up) · [Europeana, Cessi reprint](https://www.europeana.eu/it/item/9200369/webclient_DeliveryManager_pid_4892888_custom_att_2_simple_viewer) · [Calvelli and Cresci Marrone, p. 83](https://ateneoveneto.org/wp-content/uploads/2025/09/7537_ATENEOrivista_2022.pdf)
 
-**Proposed text.** Rossi's Rialto migration passage is undated. The 421 notices read so far occur in annalistic material. The attribution to the Origo lacks a passage in Cessi's three redactions.  
-**Testo proposto.** Il passo di Rossi sul trasferimento a Rialto è privo di data. Le notizie del 421 finora lette appartengono a materiale annalistico. Manca un passo delle tre redazioni di Cessi che documenti l'attribuzione all'Origo.  
+**Proposed text.** Rossi's Rialto migration passage is undated. The 421 notices read so far occur in annalistic material. The attribution to the Origo lacks a passage in Cessi's three redactions.
+
+**Testo proposto.** Il passo di Rossi sul trasferimento a Rialto è privo di data. Le notizie del 421 finora lette appartengono a materiale annalistico. Manca un passo delle tre redazioni di Cessi che documenti l'attribuzione all'Origo.
+
 **Next / Prossima verifica.** Compare the preface, text and index of Cessi's three redactions for the consuls and the 421 formula, and record where he places the notices from Vat. lat. 5273. / Confrontare prefazione, testo e indice delle tre redazioni di Cessi per i consoli e la formula del 421, registrando dove colloca le notizie del Vat. lat. 5273.
 
 ### `early-421-canal-25-march` · Open
 
 Polidori's edition, part I, ch. IV, p. 274, gives the year alone. A search across both parts of its digitized text for the numeral and French and Italian date variants yielded no second foundation passage. Calvelli and Cresci Marrone, p. 84 n. 11, quote the same wording from Limentani p. 6, ending “.ccccxxj”. The RIALFrI manuscript description locates I.IV in the first copying hand's run (cc. 1–21va). It catalogs the unique witness and its lacunae. Its transcription sample and description cannot support a negative finding across the whole manuscript. [Polidori, p. 274](https://archive.org/details/archiviostorico04patrgoog/page/274/mode/1up) · [Calvelli and Cresci Marrone, p. 84](https://ateneoveneto.org/wp-content/uploads/2025/09/7537_ATENEOrivista_2022.pdf) · [RIALFrI manuscript record](https://www.rialfri.eu/manoscritti/firenze-biblioteca-riccardiana-1919)
 
-**Proposed text.** The founding chapter (I.IV, Limentani p. 6) gives only 421. Polidori's searchable text yielded no foundation notice giving 25 March.  
-**Testo proposto.** Il capitolo di fondazione (I.IV, Limentani p. 6) dà solo il 421. Il testo ricercabile di Polidori non ha restituito una notizia di fondazione al 25 marzo.  
+**Proposed text.** The founding chapter (I.IV, Limentani p. 6) gives only 421. Polidori's searchable text yielded no foundation notice giving 25 March.
+
+**Testo proposto.** Il capitolo di fondazione (I.IV, Limentani p. 6) dà solo il 421. Il testo ricercabile di Polidori non ha restituito una notizia di fondazione al 25 marzo.
+
 **Next / Prossima verifica.** Check the date expressions and apparatus throughout Limentani or Riccardiano 1919 for a connection between the Annunciation and the founding. / Controllare le espressioni di data e l'apparato dell'intero Limentani o del Riccardiano 1919 per un collegamento fra Annunciazione e fondazione.
 
 ### `early-421-dondi-chronicle` · Open
 
 Calvelli and Cresci Marrone, pp. 86–87, reproduce the Latin text from Cessi and Lazzarini, pp. 1278–1279. It distinguishes a Senate decree on 16 March from the laying of foundations “die 25 Martii … circa horam meridiei”. The three consuls said to govern Padua are Galianus de Fontana, Simon de Glanconibus and Antonius Calvus de Lovanis. The three sent to Rialto in 421 are Aldebertus Faletrus, Thomas Candianus and Zeno Daulus. A further three are assigned to 423. The story cites Alaric's sack under 413, three years after the sack and Alaric's death, as the authors point out. The public Istituto Veneto scan of volume 75 located on Internet Archive covers fascicles 4–6 and does not reach Lazzarini's pages. Franceschini's argument about the wording of the river mouth at p. 980 is quoted by Calvelli and Cresci Marrone, p. 92 n. 36. That quotation does not give his complete manuscript comparison. [Calvelli and Cresci Marrone, pp. 86–88, 92](https://ateneoveneto.org/wp-content/uploads/2025/09/7537_ATENEOrivista_2022.pdf) · [Lazzarini catalogue record](https://www.biblio.units.it/SebinaOpac/resource/il-preteso-documento-della-fondazione-di-venezia-e-la-cronaca-del-medico-jacopo-dondi/TSA3133430)
 
-**Proposed text.** The published transcription dates the alleged decree to 16 March and the laying of the foundations to 25 March at about noon. Its manuscript variants remain unchecked.  
-**Testo proposto.** La trascrizione edita data il presunto decreto al 16 marzo e la posa delle fondazioni al 25 marzo verso mezzogiorno. Le varianti dei manoscritti restano da controllare.  
+**Proposed text.** The published transcription dates the alleged decree to 16 March and the laying of the foundations to 25 March at about noon. Its manuscript variants remain unchecked.
+
+**Testo proposto.** La trascrizione edita data il presunto decreto al 16 marzo e la posa delle fondazioni al 25 marzo verso mezzogiorno. Le varianti dei manoscritti restano da controllare.
+
 **Next / Prossima verifica.** Collate Lazzarini pp. 1278–1279 and Franceschini pp. 969–984, or compare Marciana Lat. X 34 with Padova, Seminario ms. 11, for the two dates, the river-mouth wording and the names. / Collazionare Lazzarini pp. 1278–1279 e Franceschini pp. 969–984, oppure confrontare Marciano Lat. X 34 e Padova, Seminario ms. 11, per le due date, la formula sulla foce e i nomi.
 
 ### `early-421-sanudo-diarii-scan` · Settled
 
 The scan of Marin Sanudo, *Diarii*, vol. 17 (1886), col. 461, under January 1514, identifies the lead-roofed San Giacomo di Rialto as the church that survived the fire and records its traditional foundation “dil 421 a dì 25 Marzo, come in le nostre croniche si leze”. The quoted source of his date is the chronicles. The fifteenth- and sixteenth-century evidence concerns the survival of the story and the condition of the church in 1514. [Sanudo, cols. 461–462](https://archive.org/details/idiariidimarinos17sanu/page/n242/mode/1up) · [Rivoalto source register](../registers/rivoalto.md#421-and-c-540)
 
-**Handoff.** Remove the gap. The scanned column confirms the passage.  
+**Handoff.** Remove the gap. The scanned column confirms the passage.
+
 **Consegna.** Chiudere la lacuna. La scansione della colonna conferma il passo.
 
 ### `early-421-vat-lat-5273-rights` · Open
 
 The IIIF record attributes the images to the Biblioteca Apostolica Vaticana and gives no open licence. Its reproduction policy distinguishes private study from professional use. The latter uses an order form for publication rights, and the library names multimedia products among uses for which prior approval is needed. A public viewer link can identify the witness. The atlas image requires the holder's terms for that specific web publication. [DigiVatLib manuscript](https://digi.vatlib.it/view/MSS_Vat.lat.5273) · [Vatican Library reproduction policy](https://www.vaticanlibrary.va/en/services/photographic-reproductions.html)
 
-**Proposed text.** The Vatican Library's public policy requires publication rights for professional reuse of its digital reproductions. The atlas has no written approval for an image of Vat. lat. 5273.  
-**Testo proposto.** La politica pubblica della Biblioteca Vaticana richiede i diritti di pubblicazione per il riuso professionale delle riproduzioni digitali. L'atlante non dispone di un'autorizzazione scritta per un'immagine del Vat. lat. 5273.  
+**Proposed text.** The Vatican Library's public policy requires publication rights for professional reuse of its digital reproductions. The atlas has no written approval for an image of Vat. lat. 5273.
+
+**Testo proposto.** La politica pubblica della Biblioteca Vaticana richiede i diritti di pubblicazione per il riuso professionale delle riproduzioni digitali. L'atlante non dispone di un'autorizzazione scritta per un'immagine del Vat. lat. 5273.
+
 **Next / Prossima verifica.** Obtain written terms for the specific folio, web presentation, resolution and credit. / Acquisire condizioni scritte per la carta, la pubblicazione web, la risoluzione e il credito specifici.
 
 ## The fifth and sixth centuries
@@ -58,29 +68,36 @@ The IIIF record attributes the images to the Biblioteca Apostolica Vaticana and 
 
 Prosper, *Epitoma chronicon* §1367, Mommsen, MGH AA 9, p. 482, gives the Pannonian route, Aetius's predicament and Leo's delegation. The nearby “Aquileia fracta est” at §1365 is bracketed and marked as a reading of witness V. Hydatius, *Continuatio* §§153–154, MGH AA 11, pp. 26–27, has the Huns depart Gaul for Italy and says several towns were breached (“aliquantis etiam civitatibus inruptis”). *Chronica Gallica a. 452* §141, MGH AA 9, p. 662, says Attila went to Italy and that its frightened inhabitants left it undefended. “Regrediens Attila Aquileiam frangit”, printed across the facing page, is §617 of the distinct *Chronica Gallica a. 511*. The Italian campaign passages of the three requested works give no name Altinum. Paul the Deacon's much later place list cannot turn their silence into evidence of destruction or survival at Altinum. [MGH AA 9, Prosper](https://www.dmgh.de/mgh_auct_ant_9/index.htm#page/482/mode/1up) · [MGH AA 11, Hydatius](https://www.dmgh.de/mgh_auct_ant_11/index.htm#page/26/mode/1up) · [MGH AA 9, Gallic chronicles](https://www.dmgh.de/mgh_auct_ant_9/index.htm#page/662/mode/1up)
 
-**Handoff.** Remove the gap. The requested campaign passages were checked in Mommsen's editions.  
+**Handoff.** Remove the gap. The requested campaign passages were checked in Mommsen's editions.
+
 **Consegna.** Chiudere la lacuna. I passi richiesti sulla campagna sono stati verificati nelle edizioni di Mommsen.
 
 ### `early-c540-variae-setting` · Open
 
 At XII.24.1 the prefect orders transport of supplies from Istria to Ravenna, with vessels “in eius confinio”. At §2 the alternative to the open sea is a protected river route. At §3 Mommsen's reading, “Venetiae praedicabiles quondam plenae nobilibus ab austro Ravennam Padumque contingunt”, gives a regional description. §§3–6 address the tribunes in the second person and describe tidal flats, woven withies, fishing and salines. Dorigo's *Studi Veneziani* essay explicitly critiques the identification of their setting with the Venetian Lagoon, and analyzes how the CCSL punctuation of *quondam* changes the account of the Venetian districts. Ruggini reads a broader Venetian coastal context and relates the description to literary idealizations of marsh communities. The route and environmental details can serve as regional context without supplying an island locator. [Mommsen XII.24](https://www.dmgh.de/mgh_auct_ant_12/index.htm#page/379/mode/1up) · [Fontes Istrie, Latin and translation](https://fontesistrie.eu/537_CV3) · [Dorigo, passage beginning “Anche Cassiodoro”](https://www.cini.it/wp-content/uploads/2026/10/Studi_Veneziani_ns_33.pdf) · [Ruggini](https://www.treccani.it/enciclopedia/acque-e-lagune-da-periferia-del-mondo-a-fulcro-di-una-nuova-civilitas_(Storia-di-Venezia)/)
 
-**Proposed text.** Specialist readings and the edited wording support a regional coastal setting. The letter gives no location for the tribunes' dwellings within the modern lagoon.  
-**Testo proposto.** Le letture specialistiche e il testo edito sostengono un'ambientazione costiera regionale. La lettera non localizza le abitazioni dei tribuni nella laguna attuale.  
+**Proposed text.** Specialist readings and the edited wording support a regional coastal setting. The letter gives no location for the tribunes' dwellings within the modern lagoon.
+
+**Testo proposto.** Le letture specialistiche e il testo edito sostengono un'ambientazione costiera regionale. La lettera non localizza le abitazioni dei tribuni nella laguna attuale.
+
 **Next / Prossima verifica.** Compare the full Giardina commentary on XII.24 with Dorigo's and Ruggini's readings, especially the antecedent of “eius”, the plural “Venetiae” and any independent attestation of a tribune's jurisdiction. / Confrontare il commento integrale di Giardina a XII.24 con Dorigo e Ruggini, in particolare per l'antecedente di «eius», il plurale «Venetiae» e le eventuali attestazioni indipendenti della giurisdizione di un tribuno.
 
 ### `early-c540-variae-date` · Open
 
 Mommsen prints 537/538 beside XII.24, while XII.22 on p. 378 names the present first indiction. Fontes Istrie gives the same date range and identifies BnF lat. 2186 fols. 43r–v as a witness. The Giardina/Torrossa page and the UC Press page for Bjornlie make the editions identifiable. They did not supply both ad locum commentaries for comparison. The Latin letter gives no day or regnal year. The indiction is evidence for the order's administrative context and leaves the date of the literary collection a separate question. [Mommsen, pp. 378–380](https://www.dmgh.de/mgh_auct_ant_12/index.htm#page/379/mode/1up) · [Fontes Istrie](https://fontesistrie.eu/537_CV3) · [Giardina et al., vol. 5](https://www.torrossa.com/en/resources/an/4211183) · [Bjornlie, publisher record](https://www.ucpress.edu/books/the-variae/hardcover)
 
-**Proposed text.** The context of XII.22 and Mommsen's editorial dating support 537–538 for XII.24. The proposed date of a later revision or publication still needs its commentary citation.  
-**Testo proposto.** Il contesto di XII.22 e la datazione editoriale di Mommsen sostengono il 537–538 per XII.24. Manca ancora il riferimento nel commento per la proposta di una revisione o pubblicazione successiva.  
+**Proposed text.** The context of XII.22 and Mommsen's editorial dating support 537–538 for XII.24. The proposed date of a later revision or publication still needs its commentary citation.
+
+**Testo proposto.** Il contesto di XII.22 e la datazione editoriale di Mommsen sostengono il 537–538 per XII.24. Manca ancora il riferimento nel commento per la proposta di una revisione o pubblicazione successiva.
+
 **Next / Prossima verifica.** Read Giardina et al. vol. 5 ad XII.22–24 and Bjornlie's introduction and notes to XII.24, recording dates separately for dispatch, editorial revision and collection. / Leggere Giardina e colleghi, vol. 5, ad XII.22–24, e l'introduzione e le note di Bjornlie a XII.24, registrando distintamente le date di invio, revisione e raccolta.
 
 ### `early-c540-bnf-lat-2186-terms` · Open
 
 Fontes Istrie gives the shelfmark, early thirteenth-century date, fols. 43r–v and the Gallica surrogate. Attempts to fetch Gallica's terms endpoint returned its challenge page. The note's reported free non-commercial reuse with credit still needs verification against the intended use and any item-specific conditions. [Fontes Istrie witness list](https://fontesistrie.eu/537_CV3) · [Gallica conditions](https://gallica.bnf.fr/accueil/fr/html/conditions-dutilisation-de-gallica)
 
-**Proposed text.** BnF lat. 2186, fols. 43r–v, is an identified digitized witness. The licence for the intended atlas publication remains unconfirmed.  
-**Testo proposto.** Il BnF lat. 2186, cc. 43r–v, è un testimone digitalizzato identificato. La licenza per la pubblicazione prevista dall'atlante resta da confermare.  
+**Proposed text.** BnF lat. 2186, fols. 43r–v, is an identified digitized witness. The licence for the intended atlas publication remains unconfirmed.
+
+**Testo proposto.** Il BnF lat. 2186, cc. 43r–v, è un testimone digitalizzato identificato. La licenza per la pubblicazione prevista dall'atlante resta da confermare.
+
 **Next / Prossima verifica.** Verify the BnF's rights statement for the item and apply its credit and licence terms to the atlas's use. / Verificare la dichiarazione dei diritti della BnF per l'esemplare e applicare all'uso dell'atlante le condizioni di licenza e di attribuzione.
