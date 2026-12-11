@@ -16,6 +16,14 @@ export const basilicaId = 'basilica-di-san-marco'
 /** @type {[number, number]} */
 export const basilicaAnchor = [12.3397, 45.4345]
 export const basilicaBearing = -16
+// The columns of San Marco and San Todaro, from the midpoint between OpenStreetMap's two points, and the Loggetta in
+// the Campanile's frame.
+export const piazzettaColumnsId = 'piazzetta-columns'
+/** @type {[number, number]} */
+export const piazzettaColumnsAnchor = [12.339784, 45.433317]
+export const loggettaId = 'loggetta-del-sansovino'
+// In 1997 and Today the tiles draw the Loggetta (OpenStreetMap way 252637694) cut short by the Campanile's clearance.
+const loggettaTileIds = ['osm-2526376942-ca5dff331a69e243']
 
 // The Basilica's five outer domes and their drums (OpenStreetMap ways 397821852, 138804232 and 431003521), and the
 // upper storey of its west front (way 431003619). The model draws them.
@@ -69,12 +77,12 @@ export const basilicaOutline = [
 const marble = periodMaterials.marble.baseColor
 const lead = periodMaterials.lead.baseColor
 
-/** Walls the models draw: the palace wings and the Basilica's domes, drums and upper west front. */
-export const modelWallIds = [...dogesPalaceWingIds, ...basilicaDomeIds]
+/** Walls the models draw: the palace wings, the Basilica's domes, drums and upper west front, and the Loggetta. */
+export const modelWallIds = [...dogesPalaceWingIds, ...basilicaDomeIds, ...loggettaTileIds]
 /** Roof pieces the models draw. The palace wings keep their tile roofs, which already follow the wing outlines. */
-export const modelRoofIds = basilicaDomeIds
+export const modelRoofIds = [...basilicaDomeIds, ...loggettaTileIds]
 /** Pieces that take no ordinary window grid or chimney. */
-export const monumentIds = [...dogesPalaceWingIds, ...basilicaDomeIds, ...basilicaBodyIds]
+export const monumentIds = [...dogesPalaceWingIds, ...basilicaDomeIds, ...basilicaBodyIds, ...loggettaTileIds]
 
 /** @param {string[]} ids @returns {import('maplibre-gl').ExpressionSpecification} */
 export const withoutIds = ids => ['!', ['in', ['get', 'building_id'], ['literal', ids]]]

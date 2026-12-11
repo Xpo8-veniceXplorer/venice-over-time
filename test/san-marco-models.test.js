@@ -8,7 +8,7 @@ import { landmarkDefinitions } from '../src/city-landmarks.js'
 import { dogesPalaceWingIds } from '../src/doges-palace.js'
 import { roofscapeBuffers } from '../src/roofscape.js'
 import { appearanceFor } from '../src/period-materials.js'
-import { basilicaDomeIds, basilicaId, dogesPalaceId, modelWallIds, monumentIds } from '../src/san-marco-models.js'
+import { basilicaDomeIds, basilicaId, dogesPalaceId, loggettaId, modelWallIds, monumentIds, piazzettaColumnsId } from '../src/san-marco-models.js'
 
 globalThis.location ??= new URL('https://example.com')
 
@@ -144,4 +144,31 @@ test('the Basilica’s evidence and marble finish hold, and its body is marble b
   assert.equal(featureEvidence('1500', basilicaId).attributes.appearance.grade, 'B')
   assert.equal(appearanceFor('c1346', 'ducal-basilica').wall.value, 'marble')
   assert.equal(appearanceFor('c1200', 'ducal-basilica').wall.value, 'altinella-brick')
+})
+
+test('the Piazzetta columns stand in every city edition and the Loggetta from 1549, rebuilt with marble sides in 1912', () => {
+  const model = (era, id) => landmarkDefinitions(era).find(landmark => landmark.id === id)?.build(false)
+  for (const era of cityEditions) {
+    const columns = model(era, piazzettaColumnsId)
+    columns.updateMatrixWorld(true)
+    // The lion stands over the eastern column and the saint over the western one.
+    assert.equal(hit(columns, [9.85, 3.56, 30], [0, 0, -1]).object.material.name, 'landmark-bronze', era)
+    assert.equal(hit(columns, [-9.85, -3.56, 30], [0, 0, -1]).object.material.name, 'landmark-statue', era)
+    assert.ok(hit(columns, [-9.85, -3.56, 30], [0, 0, -1]).point.z > 16, era)
+    assert.equal(featureEvidence(era, piazzettaColumnsId).attributes.roof.grade, 'N')
+  }
+  assert.equal(model('1500', loggettaId), undefined)
+  assert.equal(featureEvidence('1500', loggettaId), undefined)
+  for (const era of cityEditions.slice(1)) {
+    const loggetta = model(era, loggettaId)
+    loggetta.updateMatrixWorld(true)
+    // The central arch opens to the east; the side walls are brick until the rebuilding.
+    assert.equal(hit(loggetta, [30, -0.3, 2.5], [-1, 0, 0]).object.material.name, 'landmark-ink', era)
+    const side = hit(loggetta, [8.6, -20, 3], [0, 1, 0]).object.material.name
+    assert.equal(side, ['1913', '1997', 'today'].includes(era) ? 'landmark-stone' : 'landmark-brick', era)
+    // Gai's bronze gate closes the podium from 1735–37.
+    assert.equal(hit(loggetta, [30, -0.3, 1.5], [-1, 0, 0]).object.material.name === 'landmark-bronze', era !== 'c1729', era)
+    assert.ok(featureEvidence(era, loggettaId), era)
+  }
+  assert.ok(modelWallIds.includes('osm-2526376942-ca5dff331a69e243'))
 })

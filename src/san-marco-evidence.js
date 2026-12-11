@@ -1,7 +1,7 @@
 // Evidence for the San Marco models drawn from 1500 (src/landmark-doges-palace.js and src/landmark-basilica.js).
 import { addReference, bilingual as bi } from './evidence-sources.js'
 import './pipeline-evidence.js'
-import { basilicaId, dogesPalaceId } from './san-marco-models.js'
+import { basilicaId, dogesPalaceId, loggettaId, piazzettaColumnsId } from './san-marco-models.js'
 
 const cityEditions = ['1500', 'c1729', '1846', 'c1863', 'c1886', '1913', '1997', 'today']
 const sighs = addReference('ponte-dei-sospiri-itwiki', 'Ponte dei Sospiri', 'Wikipedia (it)',
@@ -16,6 +16,19 @@ const chronology = addReference('san-marco-procuratoria-chronology', 'Essential 
 const facades = addReference('san-marco-procuratoria-facades', 'La decorazione delle facciate', 'Procuratoria di San Marco',
   'https://www.basilicasanmarco.it/basilica/scultura-2/la-decorazione-delle-facciate/', {
     rights: bi('Cited for the marble revetment and sculpture of the fronts.', 'Citata per il rivestimento marmoreo e le sculture dei fronti.'),
+  })
+
+const columnsHistory = addReference('piazzetta-columns-enwiki', 'Columns of San Marco and San Todaro', 'Wikipedia',
+  'https://en.wikipedia.org/wiki/Columns_of_San_Marco_and_San_Todaro', {
+    rights: bi('Secondary account cited for the two dates proposed for the columns.', 'Fonte secondaria citata per le due datazioni proposte per le colonne.'),
+  })
+const columnsMaterials = addReference('piazzetta-columns-itwiki', 'Colonne di San Marco e San Todaro', 'Wikipedia (it)',
+  'https://it.wikipedia.org/wiki/Colonne_di_San_Marco_e_San_Todaro', {
+    rights: bi('Secondary account cited for the stones, the figures and which column stands on which side.', 'Fonte secondaria citata per le pietre, le figure e il lato su cui sta ciascuna colonna.'),
+  })
+const loggettaPage = addReference('loggetta-procuratoria', 'La Loggetta', 'Procuratoria di San Marco',
+  'https://www.basilicasanmarco.it/basilica/campanile-2/la-loggetta/', {
+    rights: bi('Cited for the Loggetta’s dates, form and rebuilding.', 'Citata per le date, la forma e la ricostruzione della Loggetta.'),
   })
 
 /** @param {string} grade @param {string[]} sourceIds @param {{en: string, it: string}} note */
@@ -104,10 +117,60 @@ function basilicaEvidence(eraId) {
   }
 }
 
+/** @param {string} id @param {{en: string, it: string}} form @param {{en: string, it: string}} note @param {Record<string, ReturnType<typeof attribute>>} attributes */
+const record = (id, form, note, attributes) => ({
+  id, area: 'san-marco', state: 'present', form, note, attributes,
+  sourceIds: [...new Set(Object.values(attributes).flatMap(({ sourceIds }) => sourceIds))], events: [],
+})
+
+function columnsEvidence() {
+  const placement = bi('OpenStreetMap places both columns; the lion’s column stands on the palace side and San Todaro’s on the Library side, as the sources say.',
+    'OpenStreetMap colloca entrambe le colonne; quella del leone sta dal lato del palazzo e quella di San Todaro dal lato della Biblioteca, come dicono le fonti.')
+  return record(piazzettaColumnsId, bi('Columns of San Marco and San Todaro', 'Colonne di San Marco e San Todaro'),
+    bi('Two monolithic shafts on stepped bases carry the bronze lion of Saint Mark and the marble Saint Theodore.',
+      'Due fusti monolitici su basi a gradini reggono il leone bronzeo di San Marco e il San Teodoro in marmo.'), {
+      position: attribute('C', ['today', columnsMaterials], placement),
+      footprint: attribute('C', ['today', columnsMaterials], placement),
+      height: attribute('C', [columnsMaterials], bi('No cited source measures the columns, so the 10 m shafts, their bases and the figures are proportioned schematically.',
+        'Nessuna fonte citata misura le colonne, perciò i fusti di 10 m, le basi e le figure sono proporzionati in modo schematico.')),
+      roof: attribute('N', [columnsMaterials], bi('A column has no roof.', 'Una colonna non ha copertura.')),
+      appearance: attribute('C', [columnsMaterials], bi('The stones of the shafts, bases and capitals and the figures follow the Italian encyclopaedia entry. Their colours are illustrative.',
+        'Le pietre di fusti, basi e capitelli e le figure seguono la voce enciclopedica italiana. I colori sono indicativi.')),
+      date: attribute('C', [columnsHistory], bi('The columns were raised either in 1172–1177 or around 1268; both dates fall before 1500.',
+        'Le colonne furono innalzate nel 1172–1177 oppure intorno al 1268; entrambe le date precedono il 1500.')),
+    })
+}
+
+function loggettaEvidence(eraId) {
+  const modern = eraId === '1997' || eraId === 'today'
+  const rebuilt = eraId === '1913' || modern
+  const placement = bi('The Loggetta stands against the east face of the Campanile on the outline OpenStreetMap maps, with its podium in front.',
+    'La Loggetta si addossa alla faccia est del Campanile sulla sagoma cartografata da OpenStreetMap, con il podio davanti.')
+  return record(loggettaId, rebuilt ? bi('Loggetta, rebuilt in 1912', 'Loggetta, ricostruita nel 1912') : bi('Loggetta', 'Loggetta'),
+    bi('Sansovino’s Loggetta: three arches between paired columns, an attic with reliefs and a balustraded podium.',
+      'La Loggetta del Sansovino: tre arcate tra colonne binate, un attico con rilievi e un podio con balaustra.'), {
+      position: attribute(modern ? 'B' : 'C', ['today', loggettaPage], placement),
+      footprint: attribute(modern ? 'B' : 'C', ['today', loggettaPage], placement),
+      height: attribute('C', ['today'], bi('The 9.6 m top follows the 9 m OpenStreetMap height and the crowning balustrade. The levels of the order and attic are schematic.',
+        'La sommità di 9,6 m segue l’altezza di 9 m di OpenStreetMap e la balaustra di coronamento. Le quote dell’ordine e dell’attico sono schematiche.')),
+      roof: attribute('C', [loggettaPage], bi('A flat top behind the crowning balustrade, which the Procuratoria does not describe.',
+        'Una copertura piana dietro la balaustra di coronamento, che la Procuratoria non descrive.')),
+      appearance: attribute('C', [loggettaPage], bi(
+        `The Procuratoria describes three great arches with composite columns, four niches with bronze statues, marble reliefs and the balustraded podium opened in 1663, when the side arches became portals.${eraId === 'c1729' ? '' : ' Antonio Gai’s bronze gate closes the podium from 1735–37.'}${rebuilt ? ' Since the 1912 rebuilding the side walls are faced with marble.' : ' The side walls are brick until the 1912 rebuilding.'}`,
+        `La Procuratoria descrive tre grandi arcate con colonne d’ordine composito, quattro nicchie con statue in bronzo, rilievi in marmo e il podio con balaustra aperto nel 1663, quando le arcate laterali divennero portali.${eraId === 'c1729' ? '' : ' Il cancello in bronzo di Antonio Gai chiude il podio dal 1735–37.'}${rebuilt ? ' Dalla ricostruzione del 1912 i fianchi sono rivestiti di marmo.' : ' I fianchi sono in laterizio fino alla ricostruzione del 1912.'}`)),
+      date: attribute('B', [loggettaPage], rebuilt
+        ? bi('Built in 1537–1549, buried by the Campanile’s collapse on 14 July 1902 and rebuilt with its own material by 1912.',
+          'Costruita nel 1537–1549, sepolta dal crollo del Campanile il 14 luglio 1902 e ricostruita con il suo materiale entro il 1912.')
+        : bi('Built in 1537–1549; the podium dates from 1663.', 'Costruita nel 1537–1549; il podio risale al 1663.')),
+    })
+}
+
 /** The evidence of a San Marco model in a city edition, if `id` is one. @param {string} eraId @param {string} id */
 export function sanMarcoModelEvidence(eraId, id) {
   if (!cityEditions.includes(eraId)) return undefined
   if (id === dogesPalaceId) return palaceEvidence(eraId)
   if (id === basilicaId) return basilicaEvidence(eraId)
+  if (id === piazzettaColumnsId) return columnsEvidence()
+  if (id === loggettaId && eraId !== '1500') return loggettaEvidence(eraId)
   return undefined
 }

@@ -141,6 +141,18 @@
       "note": { "en": "The painting shows the basin front with its arcade, loggia and pink and white lozenge wall under a crenellated parapet.", "it": "Il dipinto mostra il fronte sul bacino con il portico, la loggia e il paramento a losanghe rosa e bianche sotto una merlatura." },
       "scope": { "buildingId": "palazzo-ducale", "eraIds": ["c1729"], "fields": ["colour"] }
     },
+    "piazzetta-columns-itwiki": {
+      "kind": "study",
+      "title": { "en": "Italian Wikipedia, ‘Colonne di San Marco e San Todaro’", "it": "Wikipedia in italiano, ‘Colonne di San Marco e San Todaro’" },
+      "url": "https://it.wikipedia.org/wiki/Colonne_di_San_Marco_e_San_Todaro",
+      "note": { "en": "Names red Egyptian stone for San Todaro’s shaft and Troad stone for San Marco’s, bases of Istrian stone and capitals of pink-streaked Verona stone, a bronze lion and a marble Saint Theodore. It gives no dimensions.", "it": "Indica marmo rosso egiziano per il fusto di San Todaro e marmo troadense per quello di San Marco, basi in pietra d’Istria e capitelli in pietra veronese con striature rosa, un leone in bronzo e un San Teodoro in marmo. Non riporta dimensioni." }
+    },
+    "loggetta-procuratoria": {
+      "kind": "study",
+      "title": { "en": "Procuratoria di San Marco, ‘La Loggetta’", "it": "Procuratoria di San Marco, ‘La Loggetta’" },
+      "url": "https://www.basilicasanmarco.it/basilica/campanile-2/la-loggetta/",
+      "note": { "en": "Dates the Loggetta to 1537–1549, the podium and the side portals to 1663, Antonio Gai’s bronze gate to 1735–37 and the rebuilding after the 1902 collapse to 1912, when the brick side walls were faced with marble. It names marble reliefs and bronze statues but no stones.", "it": "Data la Loggetta al 1537–1549, il podio e i portali laterali al 1663, il cancello in bronzo di Antonio Gai al 1735–37 e la ricostruzione dopo il crollo del 1902 al 1912, quando i fianchi in laterizio furono rivestiti di marmo. Cita rilievi in marmo e statue in bronzo ma nessuna pietra." }
+    },
     "fregnan-facade-drawing": {
       "kind": "study",
       "title": { "en": "Ex-Fregnan Lot 1, AP Iuav elevation NP069743 (Maranelli, fig. 2)", "it": "Ex Fregnan, lotto 1, prospetto AP Iuav NP069743 (Maranelli, fig. 2)" },
@@ -1025,6 +1037,24 @@
         "trim": { "value": "marble", "grade": "C", "sourceIds": ["san-marco-facade"], "note": { "en": "The archivolts, columns, crowning and pinnacles are drawn in the marble of the fronts.", "it": "Archivolti, colonne, coronamento e pinnacoli sono resi nel marmo dei fronti." } },
         "roof": { "value": "lead", "grade": "C", "sourceIds": ["san-marco-sant-alipio", "san-marco-facade"], "note": { "en": "The raised outer domes and the roofs are drawn in lead, as the Procuratoria dates the lead-covered timber shells to the 13th century.", "it": "Le cupole esterne rialzate e le coperture sono rese in piombo, poiché la Procuratoria data al XIII secolo le sovracupole lignee rivestite di piombo." } },
         "facade": { "value": "none", "grade": "C", "sourceIds": ["san-marco-facade"], "note": { "en": "The model draws the west front itself, so no ordinary façade type applies.", "it": "Il modello disegna direttamente la facciata occidentale, perciò non si applica alcun tipo di facciata ordinaria." } }
+      }
+    ],
+    "piazzetta-columns": [
+      {
+        "eraIds": ["1500", "c1729", "1846", "c1863", "c1886", "1913", "1997", "today"],
+        "wall": { "value": "istrian-stone", "grade": "C", "sourceIds": ["piazzetta-columns-itwiki"], "note": { "en": "The stepped bases are Istrian stone.", "it": "Le basi a gradini sono in pietra d’Istria." } },
+        "trim": { "value": "verona-red-stone", "grade": "C", "sourceIds": ["piazzetta-columns-itwiki"], "note": { "en": "The capitals are pink-streaked Verona stone. The shafts’ display colours are illustrative.", "it": "I capitelli sono in pietra veronese con striature rosa. Le tinte dei fusti sono indicative." } },
+        "roof": { "value": "unspecified", "grade": "C", "sourceIds": ["piazzetta-columns-itwiki"], "note": { "en": "A column has no roof: the lion and the saint stand on the capitals.", "it": "Una colonna non ha copertura: il leone e il santo poggiano sui capitelli." } },
+        "facade": { "value": "none", "grade": "C", "sourceIds": ["piazzetta-columns-itwiki"] }
+      }
+    ],
+    "loggetta-del-sansovino": [
+      {
+        "eraIds": ["c1729", "1846", "c1863", "c1886", "1913", "1997", "today"],
+        "wall": { "value": "marble", "grade": "C", "sourceIds": ["loggetta-procuratoria"], "note": { "en": "The front is drawn in one marble tone. The Procuratoria names marble reliefs but not the stones of the front, whose colours are not drawn. Before the 1912 rebuilding the side walls are brick.", "it": "Il prospetto è reso in un’unica tinta di marmo. La Procuratoria cita rilievi in marmo ma non le pietre del prospetto, i cui colori non sono disegnati. Prima della ricostruzione del 1912 i fianchi sono in laterizio." } },
+        "trim": { "value": "marble", "grade": "C", "sourceIds": ["loggetta-procuratoria"] },
+        "roof": { "value": "unspecified", "grade": "C", "sourceIds": ["loggetta-procuratoria"], "note": { "en": "The flat top behind the crowning balustrade is not described.", "it": "La copertura piana dietro la balaustra di coronamento non è descritta." } },
+        "facade": { "value": "none", "grade": "C", "sourceIds": ["loggetta-procuratoria"] }
       }
     ],
     "palazzo-ducale": [

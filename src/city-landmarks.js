@@ -13,7 +13,9 @@ import { alaNapoleonica1886Landmark, alaNapoleonicaLandmark } from './landmark-a
 import { clockTower1500 } from './landmark-clock-tower.js'
 import { dogesPalace } from './landmark-doges-palace.js'
 import { basilica } from './landmark-basilica.js'
-import { basilicaAnchor, basilicaBearing, basilicaId, dogesPalaceAnchor, dogesPalaceBearing, dogesPalaceId } from './san-marco-models.js'
+import { loggetta, piazzettaColumns } from './landmark-piazzetta.js'
+import { basilicaAnchor, basilicaBearing, basilicaId, dogesPalaceAnchor, dogesPalaceBearing, dogesPalaceId, loggettaId,
+  piazzettaColumnsAnchor, piazzettaColumnsId } from './san-marco-models.js'
 import { trinita1500 } from './trinita-1500.js'
 import { sanPoloMarketC1729 } from './san-polo-market-c1729.js'
 import { railwayApproach1846 } from './railway-1846-approach.js'
@@ -295,7 +297,10 @@ export function landmarkDefinitions(eraId) {
     { id: 'arsenale', coordinate: arsenaleGate, bearing: 6, build: overview => arsenale(year, overview) },
     { id: dogesPalaceId, coordinate: dogesPalaceAnchor, bearing: dogesPalaceBearing, build: overview => dogesPalace(year, overview) },
     { id: basilicaId, coordinate: basilicaAnchor, bearing: basilicaBearing, build: basilica },
+    { id: piazzettaColumnsId, coordinate: piazzettaColumnsAnchor, bearing: 0, build: piazzettaColumns },
   ]
+  // Sansovino's Loggetta, built in 1537–1549 against the Campanile, shares the tower's frame.
+  if (year >= 1549) landmarks.push({ id: loggettaId, coordinate: [12.33905, 45.43404], bearing: -20, build: overview => loggetta(year, overview) })
   if (eraId === '1500') landmarks.push(sanLorenzoBridge, eufemiaBellTower1500)
   if (eraId === '1500') landmarks.push({ id: procuratie1500Id, coordinate: procuratie1500Anchor,
     bearing: procuratie1500Bearing, build: medievalProcuratie })
