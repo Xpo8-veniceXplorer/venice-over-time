@@ -229,8 +229,8 @@
     "type": "book",
     "rights": "unverified",
     "note": {
-      "en": "A measured study of Santi Maria e Donato. Its figures are from the author’s own surveys unless marked: the site plan at 1:1000, the plan at 1:250 and the bell tower at 1:250 (figs. 96–99), about 45 m high, give the post-restoration state at A for his survey date, about 1900–1903. Figs. 3a–8a copy Forcellini’s survey of 1862 and give the pre-restoration form at A for 1862. Dates: tower repaired 1536, 1673, 1719 and 1837; baptistery pulled down 1719; restoration 1858–1873, works let on 17 February 1866, east front from 1868.",
-      "it": "Studio misurato dei Santi Maria e Donato. Le figure derivano da rilievi dell’autore salvo indicazione: la planimetria a 1:1000, la pianta a 1:250 e il campanile a 1:250 (figg. 96–99), alto circa 45 m, danno lo stato dopo il restauro con grado A alla data del rilievo, intorno al 1900–1903. Le figg. 3a–8a copiano il rilievo di Forcellini del 1862 e danno la forma prima del restauro con grado A per il 1862. Date: campanile restaurato nel 1536, 1673, 1719 e 1837; battistero demolito nel 1719; restauro 1858–1873, lavori appaltati il 17 febbraio 1866, fronte orientale dal 1868."
+      "en": "A measured study of Santi Maria e Donato. Its figures are from the author’s own surveys unless marked: the site plan at 1:1000, the plan at 1:250 and the bell tower at 1:250 (figs. 96–99), about 45 m high, give the post-restoration state at A for his survey date, about 1900–1903. Figs. 3a–8a copy Forcellini’s survey of 1862, made after the 1858 emergency works, and give the pre-restoration form at A for 1862. Each survey is A only at its own date and C by persistence in other editions. Dates: tower repaired 1536, 1673, 1719 and 1837; baptistery pulled down 1719; restoration 1858–1873, works let on 17 February 1866, east front from 1868.",
+      "it": "Studio misurato dei Santi Maria e Donato. Le figure derivano da rilievi dell’autore salvo indicazione: la planimetria a 1:1000, la pianta a 1:250 e il campanile a 1:250 (figg. 96–99), alto circa 45 m, danno lo stato dopo il restauro con grado A alla data del rilievo, intorno al 1900–1903. Le figg. 3a–8a copiano il rilievo di Forcellini del 1862, fatto dopo i lavori d’urgenza del 1858, e danno la forma prima del restauro con grado A per il 1862. Ciascun rilievo è A solo alla propria data e C per persistenza nelle altre edizioni. Date: campanile restaurato nel 1536, 1673, 1719 e 1837; battistero demolito nel 1719; restauro 1858–1873, lavori appaltati il 17 febbraio 1866, fronte orientale dal 1868."
     }
   },
   {
@@ -427,8 +427,8 @@
     "type": "dataset",
     "rights": "cleared",
     "note": {
-      "en": "Returns 1,520 building outlines in the Murano box, all with anno_agg 2010-01-01 and scril 5k, with type and use codes and no height field. Against OpenStreetMap buildings at 2026-12-11T02:46:34Z, 1,076 of the 1,520 outline centroids fall inside an OpenStreetMap building and 830 of 942 OpenStreetMap centroids inside a regional outline. A for Today only where the two agree; the rest wait on a check against the 2024 orthophoto.",
-      "it": "Restituisce 1.520 perimetri di edifici nel riquadro di Murano, tutti con anno_agg 2010-01-01 e scril 5k, con codici di tipo e uso e senza campo d’altezza. Rispetto agli edifici di OpenStreetMap al 2026-12-11T02:46:34Z, 1.076 dei 1.520 centroidi cadono in un edificio di OpenStreetMap e 830 dei 942 centroidi di OpenStreetMap in un perimetro regionale. Grado A per oggi solo dove i due concordano; il resto attende un controllo sull’ortofoto del 2024."
+      "en": "Returns 1,520 building outlines in the Murano box, all with anno_agg 2010-01-01 and scril 5k, with type and use codes and no height field. Against OpenStreetMap buildings at 2026-12-11T02:46:34Z, 1,076 of the 1,520 outline centroids fall inside an OpenStreetMap building and 830 of 942 OpenStreetMap centroids inside a regional outline. These counts only find candidates. A for Today only where the outlines themselves agree, with intersection over union at least 0.8 and areas within 10%; the rest are C until checked against the 2024 orthophoto.",
+      "it": "Restituisce 1.520 perimetri di edifici nel riquadro di Murano, tutti con anno_agg 2010-01-01 e scril 5k, con codici di tipo e uso e senza campo d’altezza. Rispetto agli edifici di OpenStreetMap al 2026-12-11T02:46:34Z, 1.076 dei 1.520 centroidi cadono in un edificio di OpenStreetMap e 830 dei 942 centroidi di OpenStreetMap in un perimetro regionale. Questi conteggi servono solo a trovare candidati. Grado A per oggi solo dove i perimetri stessi concordano, con intersezione sull’unione almeno 0,8 e aree entro il 10%; il resto è C finché non è controllato sull’ortofoto del 2024."
     }
   },
   {
@@ -463,8 +463,8 @@
     "rights": "unverified",
     "date": "1994",
     "note": {
-      "en": "The regional technical map as a raster over the whole Murano group, with hatched building footprints, canals and the banks of both Sacche. Murano lies on element 128093, updated in 1994. Footprints for 1997 at A where they agree with the 1999 frame. The index’s metadata gives IODL 2.0; the raster layer’s own record was not found.",
-      "it": "La carta tecnica regionale in formato raster su tutto il gruppo di Murano, con le impronte degli edifici tratteggiate, i canali e gli argini delle due sacche. Murano sta sull’elemento 128093, aggiornato nel 1994. Impronte per il 1997 di grado A dove concordano con il fotogramma del 1999. I metadati del quadro d’unione indicano IODL 2.0; non si è trovata la scheda dello strato raster."
+      "en": "The regional technical map as a raster over the whole Murano group, with hatched building footprints, canals and the banks of both Sacche. Murano lies on element 128093, updated in 1994. Footprints for 1997 at A where they agree with the 1999 frame; where they differ, the 1997 footprint is held or C until the change is dated. The index’s metadata gives IODL 2.0; the raster layer’s own record was not found.",
+      "it": "La carta tecnica regionale in formato raster su tutto il gruppo di Murano, con le impronte degli edifici tratteggiate, i canali e gli argini delle due sacche. Murano sta sull’elemento 128093, aggiornato nel 1994. Impronte per il 1997 di grado A dove concordano con il fotogramma del 1999; dove differiscono, l’impronta del 1997 resta in sospeso o C finché il cambiamento non è datato. I metadati del quadro d’unione indicano IODL 2.0; non si è trovata la scheda dello strato raster."
     }
   },
   {

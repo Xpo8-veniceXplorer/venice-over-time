@@ -50,8 +50,8 @@
       ],
       "grade": "C",
       "note": {
-        "en": "Open outlines carried back with the dated changes in this list, adding buildings demolished after 1806 where their sites are known, at C. The Napoleonic sheets of 1807–1816 would record the state of about 1810, after the suppressions of 1806 had begun; carried back to c. 1729 they still support only C. Their Murano survey date is not verified.",
-        "it": "Perimetri aperti riportati indietro con i cambiamenti datati di questo elenco, aggiungendo gli edifici demoliti dopo il 1806 dove il sito è noto, con grado C. I fogli napoleonici del 1807–1816 registrerebbero lo stato del 1810 circa, dopo l’inizio delle soppressioni del 1806; riportati al 1729 circa danno comunque solo C. La data del loro rilievo per Murano non è verificata."
+        "en": "A modern outline is carried back only where a dated source shows that building standing near the edition, at C with the reason; otherwise it is held. Buildings demolished after 1806 are label points from street names, not geometry. The Napoleonic sheets of 1807–1816 would record the state of about 1810, after the suppressions of 1806 had begun; carried back to c. 1729 they still support only C. Their Murano survey date is not verified.",
+        "it": "Un perimetro moderno si riporta indietro solo dove una fonte datata mostra quell’edificio esistente vicino all’edizione, con grado C e la ragione; altrimenti resta in sospeso. Gli edifici demoliti dopo il 1806 sono punti d’etichetta dai toponimi, non geometrie. I fogli napoleonici del 1807–1816 registrerebbero lo stato del 1810 circa, dopo l’inizio delle soppressioni del 1806; riportati al 1729 circa danno comunque solo C. La data del loro rilievo per Murano non è verificata."
       }
     },
     "1846": {
@@ -66,8 +66,8 @@
       ],
       "grade": "C",
       "note": {
-        "en": "Open fallback: today’s outlines carried back with the dated changes in this list, buildings standing in 1819–1861 by Moschini, Bussolin and Zanetti placed by street names, the Coronelli view for bell towers and the c. 1880 plan for open ground, all at C.",
-        "it": "Ripiego aperto: i perimetri odierni riportati indietro con i cambiamenti datati di questo elenco, gli edifici esistenti nel 1819–1861 secondo Moschini, Bussolin e Zanetti collocati dai toponimi, la veduta di Coronelli per i campanili e la pianta del 1880 circa per gli spazi aperti, tutto con grado C."
+        "en": "Open fallback: a modern outline is carried back only where a dated source shows that building standing in or near 1846, at C with the reason; otherwise it is held. Moschini shows what stood in 1819, Bussolin places no works, and Zanetti shows what was gone by 1861; buildings known only from them are label points from street names, not geometry. The Coronelli view and the c. 1880 plan support bell towers and open ground at C.",
+        "it": "Ripiego aperto: un perimetro moderno si riporta indietro solo dove una fonte datata mostra quell’edificio esistente nel 1846 o vicino, con grado C e la ragione; altrimenti resta in sospeso. Moschini mostra ciò che esisteva nel 1819, Bussolin non colloca le fabbriche e Zanetti mostra ciò che era scomparso nel 1861; gli edifici noti solo da loro sono punti d’etichetta dai toponimi, non geometrie. La veduta di Coronelli e la pianta del 1880 circa sostengono campanili e spazi aperti con grado C."
       },
       "restricted": {
         "sources": [
@@ -94,17 +94,17 @@
       ],
       "grade": "C",
       "note": {
-        "en": "The 1846 fallback minus what Zanetti lists as gone by 1861, plus the Ballarin bead works. Santi Maria e Donato keeps its pre-restoration form, from Forcellini’s 1862 survey (A for 1862). Santa Maria degli Angeli is reopened in July 1863.",
-        "it": "Il ripiego del 1846 meno quanto Zanetti dà per scomparso nel 1861, più la fabbrica di conterie Ballarin. I Santi Maria e Donato conservano la forma anteriore al restauro, dal rilievo di Forcellini del 1862 (A per il 1862). Santa Maria degli Angeli è riaperta nel luglio 1863."
+        "en": "The 1846 fallback minus what Zanetti lists as gone by 1861; the Ballarin bead works is a label point. Santi Maria e Donato keeps its pre-restoration form, A from Forcellini’s 1862 survey. Santa Maria degli Angeli is reopened in July 1863.",
+        "it": "Il ripiego del 1846 meno quanto Zanetti dà per scomparso nel 1861; la fabbrica di conterie Ballarin è un punto d’etichetta. I Santi Maria e Donato conservano la forma anteriore al restauro, A dal rilievo di Forcellini del 1862. Santa Maria degli Angeli è riaperta nel luglio 1863."
       },
       "restricted": {
         "sources": [
           "https://asve.arianna4.cloud/patrimonio/d16c015f-8f32-4439-975b-47de7aa27873"
         ],
-        "grade": "A",
+        "grade": "C",
         "note": {
-          "en": "The Austrian sheets of group 11 would give footprints at A after a local fit. The clearance received for the city sheets does not name the island groups, so until the archive confirms it (human-only action 30) nothing read on these sheets enters the bake or a published file, and they stay restricted with public false.",
-          "it": "I fogli austriaci del gruppo 11 darebbero impronte di grado A dopo un adattamento locale. L’autorizzazione ricevuta per i fogli della città non nomina i gruppi delle isole: finché l’archivio non la conferma (azione umana 30) nulla di quanto si legge su questi fogli entra nell’elaborazione o in un file pubblicato, e restano riservati con public false."
+          "en": "A local fit of the 1838–1846 sheets establishes the footprint surveyed then, A for 1846 only. In this edition a sheet footprint is A only where dated evidence of this edition shows it unchanged; otherwise C by persistence. The sheets stay restricted with public false until the archive confirms the island clearance (human-only action 30).",
+          "it": "Un adattamento locale dei fogli del 1838–1846 stabilisce l’impronta rilevata allora, A solo per il 1846. In questa edizione un’impronta dei fogli è A solo dove una prova datata di questa edizione la mostra immutata; altrimenti C per persistenza. I fogli restano riservati con public false finché l’archivio non conferma l’autorizzazione per le isole (azione umana 30)."
         }
       }
     },
@@ -124,10 +124,10 @@
         "sources": [
           "https://asve.arianna4.cloud/patrimonio/d16c015f-8f32-4439-975b-47de7aa27873"
         ],
-        "grade": "A",
+        "grade": "C",
         "note": {
-          "en": "The Austrian sheets of group 11 would give footprints at A after a local fit. The clearance received for the city sheets does not name the island groups, so until the archive confirms it (human-only action 30) nothing read on these sheets enters the bake or a published file, and they stay restricted with public false.",
-          "it": "I fogli austriaci del gruppo 11 darebbero impronte di grado A dopo un adattamento locale. L’autorizzazione ricevuta per i fogli della città non nomina i gruppi delle isole: finché l’archivio non la conferma (azione umana 30) nulla di quanto si legge su questi fogli entra nell’elaborazione o in un file pubblicato, e restano riservati con public false."
+          "en": "A local fit of the 1838–1846 sheets establishes the footprint surveyed then, A for 1846 only. In this edition a sheet footprint is A only where dated evidence of this edition shows it unchanged; otherwise C by persistence. The sheets stay restricted with public false until the archive confirms the island clearance (human-only action 30).",
+          "it": "Un adattamento locale dei fogli del 1838–1846 stabilisce l’impronta rilevata allora, A solo per il 1846. In questa edizione un’impronta dei fogli è A solo dove una prova datata di questa edizione la mostra immutata; altrimenti C per persistenza. I fogli restano riservati con public false finché l’archivio non conferma l’autorizzazione per le isole (azione umana 30)."
         }
       }
     },
@@ -141,17 +141,17 @@
       ],
       "grade": "C",
       "note": {
-        "en": "No dated plan or photograph for 1913 found; c. 1886 carried forward with the 1912 lighthouse, its site held. Santi Maria e Donato and its bell tower at A from Rahtgens’ survey of about 1900–1903. Murano lies on IGM sheet 51 II NE, whose edition near 1913 is not found.",
-        "it": "Nessuna pianta o fotografia datata al 1913; il 1886 circa portato avanti con il faro del 1912, il cui sito resta in sospeso. I Santi Maria e Donato e il campanile di grado A dal rilievo di Rahtgens del 1900–1903 circa. Murano sta sulla tavoletta IGM 51 II NE, di cui non si è trovata l’edizione vicina al 1913."
+        "en": "No dated plan or photograph for 1913 found; c. 1886 carried forward at C with the 1912 lighthouse, its site held. Santi Maria e Donato and its bell tower are A for about 1900–1903 from Rahtgens’ survey, so C by persistence in 1913. Murano lies on IGM sheet 51 II NE, whose edition near 1913 is not found.",
+        "it": "Nessuna pianta o fotografia datata al 1913; il 1886 circa portato avanti con grado C con il faro del 1912, il cui sito resta in sospeso. I Santi Maria e Donato e il campanile sono di grado A per il 1900–1903 circa dal rilievo di Rahtgens, quindi C per persistenza nel 1913. Murano sta sulla tavoletta IGM 51 II NE, di cui non si è trovata l’edizione vicina al 1913."
       },
       "restricted": {
         "sources": [
           "https://asve.arianna4.cloud/patrimonio/d16c015f-8f32-4439-975b-47de7aa27873"
         ],
-        "grade": "A",
+        "grade": "C",
         "note": {
-          "en": "The Austrian sheets of group 11 would give footprints at A after a local fit. The clearance received for the city sheets does not name the island groups, so until the archive confirms it (human-only action 30) nothing read on these sheets enters the bake or a published file, and they stay restricted with public false.",
-          "it": "I fogli austriaci del gruppo 11 darebbero impronte di grado A dopo un adattamento locale. L’autorizzazione ricevuta per i fogli della città non nomina i gruppi delle isole: finché l’archivio non la conferma (azione umana 30) nulla di quanto si legge su questi fogli entra nell’elaborazione o in un file pubblicato, e restano riservati con public false."
+          "en": "A local fit of the 1838–1846 sheets establishes the footprint surveyed then, A for 1846 only. In this edition a sheet footprint is A only where dated evidence of this edition shows it unchanged; otherwise C by persistence. The sheets stay restricted with public false until the archive confirms the island clearance (human-only action 30).",
+          "it": "Un adattamento locale dei fogli del 1838–1846 stabilisce l’impronta rilevata allora, A solo per il 1846. In questa edizione un’impronta dei fogli è A solo dove una prova datata di questa edizione la mostra immutata; altrimenti C per persistenza. I fogli restano riservati con public false finché l’archivio non conferma l’autorizzazione per le isole (azione umana 30)."
         }
       }
     },
@@ -166,8 +166,8 @@
       ],
       "grade": "B",
       "note": {
-        "en": "Footprints at A where the CTR raster (element 128093, 1994) agrees with the frame of 31 August 1999; elsewhere B from the frames and the national orthophoto, whose flight date over Murano is unconfirmed and whose terms are unresolved.",
-        "it": "Impronte di grado A dove il raster CTR (elemento 128093, 1994) concorda con il fotogramma del 31 agosto 1999; altrove B dai fotogrammi e dall’ortofoto nazionale, la cui data di volo su Murano non è confermata e i cui termini non sono chiariti."
+        "en": "Footprints at A where the CTR raster (element 128093, 1994) agrees with the frame of 31 August 1999. Where they differ, each is recorded for its own date and the 1997 footprint is held, or C with the reason, until the change is dated. The national orthophoto, whose flight date over Murano is unconfirmed and whose terms are unresolved, grades presence at B.",
+        "it": "Impronte di grado A dove il raster CTR (elemento 128093, 1994) concorda con il fotogramma del 31 agosto 1999. Dove differiscono, ciascuno si registra per la propria data e l’impronta del 1997 resta in sospeso, o C con la ragione, finché il cambiamento non è datato. L’ortofoto nazionale, la cui data di volo su Murano non è confermata e i cui termini non sono chiariti, dà la presenza di grado B."
       }
     },
     "today": {
@@ -179,8 +179,8 @@
       ],
       "grade": "B",
       "note": {
-        "en": "Footprints at A where the 2010 regional outlines and OpenStreetMap at 2026-12-11T02:46:34Z agree; the rest, about 140 buildings over 150 m² that match in only one of the two, wait on a check against the 2024 orthophoto. Heights wait on a surface model.",
-        "it": "Impronte di grado A dove i perimetri regionali del 2010 e OpenStreetMap al 2026-12-11T02:46:34Z concordano; il resto, circa 140 edifici sopra i 150 m² presenti in uno solo dei due, attende un controllo sull’ortofoto del 2024. Le altezze attendono un modello delle superfici."
+        "en": "Footprints at A where the 2010 regional outline and the OpenStreetMap outline at 2026-12-11T02:46:34Z agree: intersection over union at least 0.8 and areas within 10%. Centroid matches only find candidates; Santi Maria e Donato, for one, is about 904 m² against 1,088 m². The rest are C with the reason until checked against the 2024 orthophoto. Heights wait on a surface model.",
+        "it": "Impronte di grado A dove il perimetro regionale del 2010 e quello di OpenStreetMap al 2026-12-11T02:46:34Z concordano: intersezione sull’unione almeno 0,8 e aree entro il 10%. Le corrispondenze dei centroidi servono solo a trovare candidati; i Santi Maria e Donato, per esempio, misurano circa 904 m² contro 1.088 m². Il resto è C con la ragione finché non è controllato sull’ortofoto del 2024. Le altezze attendono un modello delle superfici."
       }
     }
   },
@@ -541,8 +541,8 @@
       ],
       "grade": "C",
       "note": {
-        "en": "About 45 m high in Rahtgens’ own drawings at 1:250 (figs. 96–99), A at his survey date of about 1900–1903; set askew a few metres from the church’s south-west corner. First recorded in a repair of 1536; clock 1673; stairs 1719; repaired with a new roof in 1837; untouched in 1858–1873 (Rahtgens). The height carries back to 1837 at C; label point until fitted to his site plan.",
-        "it": "Alto circa 45 m nei disegni dello stesso Rahtgens a 1:250 (figg. 96–99), grado A alla data del suo rilievo, intorno al 1900–1903; obliquo a pochi metri dall’angolo sud-ovest della chiesa. Prima notizia un restauro del 1536; orologio nel 1673; scale nel 1719; restaurato con un nuovo tetto nel 1837; non toccato nel 1858–1873 (Rahtgens). L’altezza si riporta al 1837 con grado C; punto d’etichetta finché non è adattato alla sua planimetria."
+        "en": "About 45 m high in Rahtgens’ own drawings at 1:250 (figs. 96–99), A at his survey date of about 1900–1903; set askew a few metres from the church’s south-west corner. First recorded in a repair of 1536; clock 1673; stairs 1719; repaired with a new roof in 1837; untouched in 1858–1873 (Rahtgens). The height carries back to 1837 and forward from about 1903 at C; label point until fitted to his site plan.",
+        "it": "Alto circa 45 m nei disegni dello stesso Rahtgens a 1:250 (figg. 96–99), grado A alla data del suo rilievo, intorno al 1900–1903; obliquo a pochi metri dall’angolo sud-ovest della chiesa. Prima notizia un restauro del 1536; orologio nel 1673; scale nel 1719; restaurato con un nuovo tetto nel 1837; non toccato nel 1858–1873 (Rahtgens). L’altezza si riporta indietro al 1837 e in avanti dal 1903 circa con grado C; punto d’etichetta finché non è adattato alla sua planimetria."
       },
       "position": "label"
     },
@@ -962,8 +962,8 @@
       ],
       "grade": "C",
       "note": {
-        "en": "Closed and shored from 1858, with the eighteenth-century stucco vault removed; surveyed by Forcellini in 1862; works let on 17 February 1866; the east front taken in hand in 1868; finished in 1873 (Rahtgens, from the restoration files). The nave was taken down to the transept and rebuilt; more than half of the roof timbers were renewed, but the old roof construction was kept with fewer trusses. Up to c. 1863 the church keeps its pre-restoration form, which Forcellini’s 1862 survey (Rahtgens figs. 3a–8a) gives at A for 1862; from c. 1886 the restored form, which Rahtgens’ own survey of about 1900–1903 gives at A.",
-        "it": "Chiusa e puntellata dal 1858, con la rimozione della volta a stucco settecentesca; rilevata da Forcellini nel 1862; lavori appaltati il 17 febbraio 1866; la fronte orientale affrontata nel 1868; conclusi nel 1873 (Rahtgens, dagli atti del restauro). La navata fu demolita fino al transetto e ricostruita; più della metà delle travi del tetto fu rinnovata, ma si conservò la vecchia struttura con meno capriate. Fino al 1863 circa la chiesa conserva la forma anteriore al restauro, che il rilievo di Forcellini del 1862 (Rahtgens, figg. 3a–8a) dà di grado A per il 1862; dal 1886 circa la forma restaurata, che il rilievo dello stesso Rahtgens del 1900–1903 circa dà di grado A."
+        "en": "Closed and shored from 1858, with the eighteenth-century stucco vault removed; surveyed by Forcellini in 1862; works let on 17 February 1866; the east front taken in hand in 1868; finished in 1873 (Rahtgens, from the restoration files). The nave was taken down to the transept and rebuilt; more than half of the roof timbers were renewed, but the old roof construction was kept with fewer trusses. Up to c. 1863 the church keeps its pre-restoration form, which Forcellini measured in 1862 after the 1858 emergency works (Rahtgens figs. 3a–8a): A for 1862, C by persistence for 1846. From c. 1886 the restored form, which Rahtgens measured about 1900–1903: A for that date, C by persistence in other editions.",
+        "it": "Chiusa e puntellata dal 1858, con la rimozione della volta a stucco settecentesca; rilevata da Forcellini nel 1862; lavori appaltati il 17 febbraio 1866; la fronte orientale affrontata nel 1868; conclusi nel 1873 (Rahtgens, dagli atti del restauro). La navata fu demolita fino al transetto e ricostruita; più della metà delle travi del tetto fu rinnovata, ma si conservò la vecchia struttura con meno capriate. Fino al 1863 circa la chiesa conserva la forma anteriore al restauro, rilevata da Forcellini nel 1862 dopo i lavori d’urgenza del 1858 (Rahtgens, figg. 3a–8a): A per il 1862, C per persistenza nel 1846. Dal 1886 circa la forma restaurata, rilevata da Rahtgens intorno al 1900–1903: A per quella data, C per persistenza nelle altre edizioni."
       },
       "position": "outline"
     },
