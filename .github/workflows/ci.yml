@@ -82,13 +82,19 @@ jobs:
           base: main
           filters: .github/filters.yml
 
+  # The tests in two halves side by side, each on its own runner. Lint,
+  # typecheck and build go with the second half, which has fewer tests, so
+  # both runners finish together and the billed minutes stay about the same.
   app:
     needs: changes
     if: needs.changes.outputs.app == 'true'
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 10
     permissions:
       contents: read
+    strategy:
+      matrix:
+        shard: [1, 2]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -98,10 +104,17 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      - run: npm run lint
-      - run: npm run typecheck
-      - run: npm test
-      - run: npm run build
+      - if: matrix.shard == 2
+        run: npm run lint
+      - if: matrix.shard == 2
+        run: npm run typecheck
+      # npm test, one half of the files. Node ignores --test-shard after the
+      # file list, so npm test -- cannot pass it.
+      - run: node --test --test-concurrency=4 --test-shard="$SHARD/2" test/*.test.js
+        env:
+          SHARD: ${{ matrix.shard }}
+      - if: matrix.shard == 2
+        run: npm run build
 
   workflows:
     needs: changes
