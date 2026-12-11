@@ -72,7 +72,9 @@ The finish-date method asks for the time each unit took ([citywide plan](../../.
 | Detailed site research: Rahtgens' and Forcellini's figures | 0.85 |
 | Generator script and dated input with notes | 1.05 |
 | Detailed site models, cards and clearances | 0.4 |
-| Bake, tests and screenshots | See the pull request |
+| Bakes, test fixes and screenshots | 1.0 |
+| Moving to the Burano–Torcello build's clearances and surface text, and the reader's copy of the inputs | 0.75 |
+| **All of Murano, 1500 to 1997 with its detailed site** | **5.15** |
 
 ## Rebuild
 
