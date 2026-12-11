@@ -1,0 +1,1428 @@
+{
+  "edition": "1913",
+  "sources": {
+    "baedeker-1913": {
+      "title": {
+        "en": "Karl Baedeker, Northern Italy, 14th edition (1913), full text",
+        "it": "Karl Baedeker, Northern Italy, 14ª edizione (1913), testo integrale"
+      },
+      "url": "https://archive.org/download/northernitalyi00karl/northernitalyi00karl_djvu.txt",
+      "date": "1913"
+    },
+    "baedeker-plan-1913": {
+      "title": {
+        "en": "Baedeker, plan of Venice (1913)",
+        "it": "Baedeker, pianta di Venezia (1913)"
+      },
+      "url": "https://commons.wikimedia.org/wiki/File:Venice_center_1913_map.jpg",
+      "date": "1913"
+    },
+    "kahn-a4012": {
+      "title": {
+        "en": "Auguste Léon, Grand Canal and Palazzo dei Camerlenghi, autochrome A 4 012 (October 1912)",
+        "it": "Auguste Léon, Canal Grande e Palazzo dei Camerlenghi, autocromia A 4 012 (ottobre 1912)"
+      },
+      "url": "https://opendata.hauts-de-seine.fr/api/explore/v2.1/catalog/datasets/archives-de-la-planete/files/d9c114c392d2d95f4d29b089d3b60fa5",
+      "date": "1912-10"
+    },
+    "kahn-a4013": {
+      "title": {
+        "en": "Auguste Léon, Rio del Remedio, autochrome A 4 013 (October 1912)",
+        "it": "Auguste Léon, Rio del Remedio, autocromia A 4 013 (ottobre 1912)"
+      },
+      "url": "https://opendata.hauts-de-seine.fr/api/explore/v2.1/catalog/datasets/archives-de-la-planete/files/9aafa7553daaacec4fc5f823adc66788",
+      "date": "1912-10"
+    },
+    "kahn-a4015": {
+      "title": {
+        "en": "Auguste Léon, Rio della Pietà and the campanile of Sant’Antonin, autochrome A 4 015 (October 1912)",
+        "it": "Auguste Léon, Rio della Pietà e campanile di Sant’Antonin, autocromia A 4 015 (ottobre 1912)"
+      },
+      "url": "https://opendata.hauts-de-seine.fr/api/explore/v2.1/catalog/datasets/archives-de-la-planete/files/72f0ba11088915db8489cb531e28d80d",
+      "date": "1912-10"
+    },
+    "kahn-a4016": {
+      "title": {
+        "en": "Auguste Léon, Rio della Canonica and the Bridge of Sighs, autochrome A 4 016 (October 1912)",
+        "it": "Auguste Léon, Rio della Canonica e Ponte dei Sospiri, autocromia A 4 016 (ottobre 1912)"
+      },
+      "url": "https://opendata.hauts-de-seine.fr/api/explore/v2.1/catalog/datasets/archives-de-la-planete/files/0efdde00fbc11f6f8ef377190594f51c",
+      "date": "1912-10"
+    },
+    "kahn-a4017": {
+      "title": {
+        "en": "Auguste Léon, Rio di San Martin, autochrome A 4 017 (October 1912)",
+        "it": "Auguste Léon, Rio di San Martin, autocromia A 4 017 (ottobre 1912)"
+      },
+      "url": "https://opendata.hauts-de-seine.fr/api/explore/v2.1/catalog/datasets/archives-de-la-planete/files/20ff8965f9474e0408eeee98a0720498",
+      "date": "1912-10"
+    },
+    "kahn-a4018": {
+      "title": {
+        "en": "Auguste Léon, Rio di San Stin and Palazzo Zen ai Frari, autochrome A 4 018 (October 1912)",
+        "it": "Auguste Léon, Rio di San Stin e Palazzo Zen ai Frari, autocromia A 4 018 (ottobre 1912)"
+      },
+      "url": "https://opendata.hauts-de-seine.fr/api/explore/v2.1/catalog/datasets/archives-de-la-planete/files/f6d12ea3526723eedc0f74fd55fd949f",
+      "date": "1912-10"
+    },
+    "kahn-a4021": {
+      "title": {
+        "en": "Auguste Léon, Rio dei Mendicanti and the Scuola Grande di San Marco, autochrome A 4 021 (October 1912)",
+        "it": "Auguste Léon, Rio dei Mendicanti e Scuola Grande di San Marco, autocromia A 4 021 (ottobre 1912)"
+      },
+      "url": "https://opendata.hauts-de-seine.fr/api/explore/v2.1/catalog/datasets/archives-de-la-planete/files/34b48c963f34ffdd541437f742b3dd41",
+      "date": "1912-10"
+    },
+    "arras-molo": {
+      "title": {
+        "en": "Edmund F. Arras, the Molo and the Salute from the Doge’s Palace (1913)",
+        "it": "Edmund F. Arras, il Molo e la Salute dal Palazzo Ducale (1913)"
+      },
+      "url": "https://commons.wikimedia.org/wiki/File:Grand_Canal_-_DPLA_-_9a8edbf3ad51486833155be25322f749.jpg",
+      "date": "1913"
+    },
+    "arras-piazzetta": {
+      "title": {
+        "en": "Edmund F. Arras, the Piazzetta columns and the basin (1913)",
+        "it": "Edmund F. Arras, le colonne della Piazzetta e il bacino (1913)"
+      },
+      "url": "https://commons.wikimedia.org/wiki/File:Venetian_Lagoon_-_DPLA_-_46686ed4e786e96523b591aec7487391.jpg",
+      "date": "1913"
+    },
+    "arras-lagoon-traffic": {
+      "title": {
+        "en": "Edmund F. Arras, a steamship in the lagoon (1913)",
+        "it": "Edmund F. Arras, un piroscafo in laguna (1913)"
+      },
+      "url": "https://commons.wikimedia.org/wiki/File:Lagoon_traffic_-_DPLA_-_49eb0d05d8023cb9c1bc92813e963b83.jpg",
+      "date": "1913"
+    },
+    "arras-market-boat": {
+      "title": {
+        "en": "Edmund F. Arras, a market boat on the Grand Canal (1913)",
+        "it": "Edmund F. Arras, una barca del mercato sul Canal Grande (1913)"
+      },
+      "url": "https://commons.wikimedia.org/wiki/File:Venetian_market_boat_-_DPLA_-_08d1b18d55108f0cc17f0234b107c6bc.jpg",
+      "date": "1913"
+    },
+    "cherini-gondole": {
+      "title": {
+        "en": "Aldo Cherini, Le gondole di Venezia (Associazione Marinara Aldebaran, Trieste)",
+        "it": "Aldo Cherini, Le gondole di Venezia (Associazione Marinara Aldebaran, Trieste)"
+      },
+      "url": "https://www.cherini.eu/pdf/Gondole.pdf"
+    },
+    "wiki-gondola": {
+      "title": {
+        "en": "Wikipedia, Gondola",
+        "it": "Wikipedia, Gondola"
+      },
+      "url": "https://en.wikipedia.org/wiki/Gondola"
+    },
+    "penzo-sandoli": {
+      "title": {
+        "en": "Gilberto Penzo, Venetian boats: sandoli",
+        "it": "Gilberto Penzo, Barche veneziane: sandoli"
+      },
+      "url": "https://www.veniceboats.com/it-flotta-barche-sandoli.htm"
+    },
+    "penzo-cargo-fishing": {
+      "title": {
+        "en": "Gilberto Penzo, Venetian boats: cargo and fishing boats",
+        "it": "Gilberto Penzo, Barche veneziane: barche da carico e da pesca"
+      },
+      "url": "https://www.veniceboats.com/it-flotta-barche-carico-pesca.htm"
+    },
+    "penzo-peata-model": {
+      "title": {
+        "en": "Gilberto Penzo, models of the Peata Tronchetto (1988)",
+        "it": "Gilberto Penzo, modelli della Peata Tronchetto (1988)"
+      },
+      "url": "https://www.veniceboats.com/it-modelli-barche-lavoro-peata.htm"
+    },
+    "penzo-vaporetto-1905": {
+      "title": {
+        "en": "Gilberto Penzo, the rescue and restoration of vaporetto no. 20 of 1905",
+        "it": "Gilberto Penzo, salvataggio e restauro del vaporetto n. 20 del 1905"
+      },
+      "url": "https://www.veniceboats.com/vaporetto-1905.htm"
+    },
+    "ino-vaporetto-20": {
+      "title": {
+        "en": "INO, the conversion of the historic vaporetto no. 20, built in 1905",
+        "it": "INO, la trasformazione dello storico vaporetto n. 20, costruito nel 1905"
+      },
+      "url": "https://www.ino-art.eu/blog/memos/der-umbau-des-historischen-vaporetto-nr-20-baujahr-1905/"
+    },
+    "actv-history": {
+      "title": {
+        "en": "ACTV, history of the company",
+        "it": "ACTV, la storia dell’azienda"
+      },
+      "url": "https://actv.avmspa.it/en/content/la-storia-0"
+    },
+    "naviecapitani-actv-80": {
+      "title": {
+        "en": "Navi e Capitani, data sheet of ACTV 80 (1974)",
+        "it": "Navi e Capitani, scheda di ACTV 80 (1974)"
+      },
+      "url": "https://www.naviecapitani.it/gallerie%20navi/Navi%20servizio%20pubblico%20interno/schede/A/ACTV/ACTV%2080.htm",
+      "date": "1974"
+    },
+    "quarto-wikipedia": {
+      "title": {
+        "en": "Wikipedia, Italian cruiser Quarto",
+        "it": "Wikipedia, esploratore Quarto"
+      },
+      "url": "https://en.wikipedia.org/wiki/Italian_cruiser_Quarto"
+    },
+    "classic-boats-taxi": {
+      "title": {
+        "en": "Classic Boats Venice, water taxis in Venice",
+        "it": "Classic Boats Venice, i taxi d’acqua a Venezia"
+      },
+      "url": "https://www.classicboatsvenice.com/it/tutte-le-cose-dei-taxi-dacqua-a-venezia/"
+    },
+    "agea-2024": {
+      "title": {
+        "en": "Regione del Veneto, AGEA 2024 colour orthophoto at 20 cm",
+        "it": "Regione del Veneto, ortofoto a colori AGEA 2024 a 20 cm"
+      },
+      "url": "https://idt2.regione.veneto.it/ortofoto-agea-2024/",
+      "date": "2024"
+    }
+  },
+  "types": {
+    "gondola": {
+      "name": {
+        "en": "gondola",
+        "it": "gondola"
+      },
+      "description": {
+        "en": "The black Venetian passenger boat, rowed standing by one gondolier at the stern. By 1913 its hull was long, narrow and slightly asymmetric.",
+        "it": "La barca nera da passeggeri veneziana, vogata in piedi da un solo gondoliere a poppa. Nel 1913 lo scafo era lungo, stretto e leggermente asimmetrico."
+      },
+      "years": [
+        1850,
+        2026
+      ],
+      "form": {
+        "hull": "gondola",
+        "lengthM": 10.75,
+        "beamM": 1.41,
+        "freeboardM": 0.3,
+        "bowRiseM": 0.9,
+        "sternRiseM": 0.7,
+        "colours": {
+          "hull": "#141414"
+        }
+      },
+      "grades": {
+        "footprint": {
+          "grade": "A",
+          "reason": {
+            "en": "Two measured gondolas bracket 1913 in the table of Pergolis and Pizzarello that Cherini reproduces: Fincati’s of the second half of the 19th century, 10.87 × 1.42 m, and Casal’s of the first half of the 20th, 10.75 × 1.41 m. It is drawn at Casal’s size.",
+            "it": "Due gondole misurate inquadrano il 1913 nella tavola di Pergolis e Pizzarello riprodotta da Cherini: quella di Fincati, della seconda metà dell’Ottocento, di 10,87 × 1,42 m, e quella di Casal, della prima metà del Novecento, di 10,75 × 1,41 m. È disegnata con le misure di Casal."
+          },
+          "sourceIds": [
+            "cherini-gondole"
+          ]
+        },
+        "height": {
+          "grade": "C",
+          "reason": {
+            "en": "The same table gives a hull depth of 0.48 m. The 0.3 m of freeboard and the raised bow and stern are read from the 1912 autochromes and Arras’s 1913 photographs of the Molo.",
+            "it": "La stessa tavola dà un’altezza di scafo di 0,48 m. Il bordo libero di 0,3 m e la prua e la poppa rialzate sono letti nelle autocromie del 1912 e nelle fotografie del Molo scattate da Arras nel 1913."
+          },
+          "sourceIds": [
+            "cherini-gondole",
+            "kahn-a4012",
+            "arras-molo"
+          ]
+        },
+        "appearance": {
+          "grade": "B",
+          "reason": {
+            "en": "Léon’s autochromes of October 1912 show the gondolas black, and Baedeker (1913) says they are entirely black.",
+            "it": "Le autocromie di Léon dell’ottobre 1912 mostrano le gondole nere, e il Baedeker (1913) dice che sono interamente nere."
+          },
+          "sourceIds": [
+            "kahn-a4012",
+            "kahn-a4016",
+            "baedeker-1913"
+          ]
+        },
+        "date": {
+          "grade": "B",
+          "reason": {
+            "en": "Dated photographs of 1912 and 1913 show the type, and Cherini’s table measures gondolas of this length from the second half of the 19th century to today.",
+            "it": "Fotografie datate del 1912 e del 1913 mostrano il tipo, e la tavola di Cherini misura gondole di questa lunghezza dalla seconda metà dell’Ottocento a oggi."
+          },
+          "sourceIds": [
+            "kahn-a4012",
+            "arras-molo",
+            "cherini-gondole"
+          ]
+        }
+      }
+    },
+    "gondola-felze": {
+      "name": {
+        "en": "gondola with felze",
+        "it": "gondola con felze"
+      },
+      "description": {
+        "en": "A gondola carrying its felze, the low black cabin that could be lifted off.",
+        "it": "Una gondola con il felze, la bassa cabina nera che si poteva togliere."
+      },
+      "years": [
+        1900,
+        1913
+      ],
+      "form": {
+        "hull": "gondola",
+        "lengthM": 10.75,
+        "beamM": 1.41,
+        "freeboardM": 0.3,
+        "bowRiseM": 0.9,
+        "sternRiseM": 0.7,
+        "colours": {
+          "hull": "#141414"
+        },
+        "deckhouses": [
+          {
+            "from": 0.4,
+            "to": 0.62,
+            "widthShare": 0.8,
+            "heightM": 1.05,
+            "colour": "#161616"
+          }
+        ]
+      },
+      "grades": {
+        "footprint": {
+          "grade": "A",
+          "reason": {
+            "en": "Two measured gondolas bracket 1913 in the table of Pergolis and Pizzarello that Cherini reproduces: Fincati’s of the second half of the 19th century, 10.87 × 1.42 m, and Casal’s of the first half of the 20th, 10.75 × 1.41 m. It is drawn at Casal’s size.",
+            "it": "Due gondole misurate inquadrano il 1913 nella tavola di Pergolis e Pizzarello riprodotta da Cherini: quella di Fincati, della seconda metà dell’Ottocento, di 10,87 × 1,42 m, e quella di Casal, della prima metà del Novecento, di 10,75 × 1,41 m. È disegnata con le misure di Casal."
+          },
+          "sourceIds": [
+            "cherini-gondole"
+          ]
+        },
+        "height": {
+          "grade": "C",
+          "reason": {
+            "en": "The felze was not measured. It is drawn 1.05 m above the floor, low over the hull as the 1913 photographs of the Molo show it.",
+            "it": "Il felze non è stato misurato. È disegnato alto 1,05 m sopra il pagliolo, basso sullo scafo come lo mostrano le fotografie del Molo del 1913."
+          },
+          "sourceIds": [
+            "arras-piazzetta",
+            "arras-molo"
+          ]
+        },
+        "appearance": {
+          "grade": "B",
+          "reason": {
+            "en": "Baedeker (1913) describes a low covering or cabin, the felze, which may be removed, on gondolas that are entirely black.",
+            "it": "Il Baedeker (1913) descrive una copertura o cabina bassa, il felze, che si può togliere, su gondole interamente nere."
+          },
+          "sourceIds": [
+            "baedeker-1913"
+          ]
+        },
+        "date": {
+          "grade": "B",
+          "reason": {
+            "en": "Baedeker (1913) describes the felze in use, and Wikipedia notes that photographs show gondolas often fitted with one into the early 1900s.",
+            "it": "Il Baedeker (1913) descrive il felze in uso, e Wikipedia osserva che le fotografie mostrano gondole spesso dotate di felze fino ai primi del Novecento."
+          },
+          "sourceIds": [
+            "baedeker-1913",
+            "wiki-gondola"
+          ]
+        }
+      }
+    },
+    "sandolo": {
+      "name": {
+        "en": "sandolo",
+        "it": "sandolo"
+      },
+      "description": {
+        "en": "The commonest small rowing boat of the lagoon, flat-bottomed, with a straight raked stem and a square stern, used for fishing, hunting and carrying people.",
+        "it": "La barca a remi più comune della laguna, a fondo piatto, con la ruota di prua dritta e inclinata e lo specchio di poppa dritto, usata per la pesca, la caccia e il trasporto di persone."
+      },
+      "years": [
+        1912,
+        2026
+      ],
+      "form": {
+        "hull": "flat",
+        "lengthM": 7.6,
+        "beamM": 1.47,
+        "freeboardM": 0.3,
+        "colours": {
+          "hull": "#2a2521"
+        }
+      },
+      "grades": {
+        "footprint": {
+          "grade": "C",
+          "reason": {
+            "en": "Drawn at 7.60 × 1.47 m, Penzo’s measured sandolo of 1961, inside his 5–9 m for the type. The small boats in the 1912 autochromes are of this size beside the gondolas.",
+            "it": "Disegnato di 7,60 × 1,47 m, il sandolo misurato da Penzo nel 1961, entro i 5–9 m che egli indica per il tipo. Le piccole barche delle autocromie del 1912 hanno questa misura accanto alle gondole."
+          },
+          "sourceIds": [
+            "penzo-sandoli",
+            "kahn-a4017"
+          ]
+        },
+        "height": {
+          "grade": "C",
+          "reason": {
+            "en": "Penzo gives a construction depth of 0.39 m; 0.3 m of freeboard is drawn.",
+            "it": "Penzo indica un’altezza di costruzione di 0,39 m; si disegnano 0,3 m di bordo libero."
+          },
+          "sourceIds": [
+            "penzo-sandoli"
+          ]
+        },
+        "appearance": {
+          "grade": "B",
+          "reason": {
+            "en": "The October 1912 autochromes show small dark boats, tarred or painted black, moored in the rii.",
+            "it": "Le autocromie dell’ottobre 1912 mostrano piccole barche scure, catramate o dipinte di nero, ormeggiate nei rii."
+          },
+          "sourceIds": [
+            "kahn-a4015",
+            "kahn-a4017",
+            "kahn-a4018"
+          ]
+        },
+        "date": {
+          "grade": "B",
+          "reason": {
+            "en": "The October 1912 autochromes show sandoli moored in rii of Castello and San Polo.",
+            "it": "Le autocromie dell’ottobre 1912 mostrano sandoli ormeggiati in rii di Castello e di San Polo."
+          },
+          "sourceIds": [
+            "kahn-a4017",
+            "kahn-a4018"
+          ]
+        }
+      }
+    },
+    "topo": {
+      "name": {
+        "en": "topo",
+        "it": "topo"
+      },
+      "description": {
+        "en": "A flat-bottomed working boat of the lagoon, rowed or sailed, that carried goods and went fishing; larger and beamier than the sandolo.",
+        "it": "Una barca da lavoro lagunare a fondo piatto, a remi o a vela, usata per il trasporto e la pesca; più grande e più larga del sandolo."
+      },
+      "years": [
+        1912,
+        2026
+      ],
+      "form": {
+        "hull": "flat",
+        "lengthM": 10,
+        "beamM": 2.6,
+        "freeboardM": 0.5,
+        "colours": {
+          "hull": "#3a3029"
+        }
+      },
+      "grades": {
+        "footprint": {
+          "grade": "C",
+          "reason": {
+            "en": "Drawn at 10 × 2.6 m, inside Penzo’s 6–14 m for the topo, with the proportions of his topa of 6.5–7.3 × 1.7–1.9 m.",
+            "it": "Disegnato di 10 × 2,6 m, entro i 6–14 m che Penzo indica per il topo, con le proporzioni della sua topa di 6,5–7,3 × 1,7–1,9 m."
+          },
+          "sourceIds": [
+            "penzo-cargo-fishing"
+          ]
+        },
+        "height": {
+          "grade": "C",
+          "reason": {
+            "en": "Drawn with 0.5 m of freeboard and no mast, as the working boats moored in the 1912 autochromes carry none; no height was read.",
+            "it": "Disegnato con 0,5 m di bordo libero e senza albero, come le barche da lavoro ormeggiate nelle autocromie del 1912; non è stata letta alcuna altezza."
+          },
+          "sourceIds": [
+            "kahn-a4015",
+            "kahn-a4021"
+          ]
+        },
+        "appearance": {
+          "grade": "B",
+          "reason": {
+            "en": "The working boats in the 1912 autochromes of the Rio della Pietà and the Mendicanti are of dark brown, tarred or bare timber.",
+            "it": "Le barche da lavoro nelle autocromie del 1912 del Rio della Pietà e dei Mendicanti sono di legno bruno scuro, catramato o nudo."
+          },
+          "sourceIds": [
+            "kahn-a4015",
+            "kahn-a4021"
+          ]
+        },
+        "date": {
+          "grade": "C",
+          "reason": {
+            "en": "The 1912 autochromes show flat working boats of this size; that they are topi is a reading of their size and build. Penzo describes the topo as rowed and sailed for transport and fishing.",
+            "it": "Le autocromie del 1912 mostrano barche da lavoro piatte di questa misura; che siano topi è una lettura della loro misura e costruzione. Penzo descrive il topo come barca a remi e a vela per il trasporto e la pesca."
+          },
+          "sourceIds": [
+            "kahn-a4015",
+            "kahn-a4021",
+            "penzo-cargo-fishing"
+          ]
+        }
+      }
+    },
+    "peata": {
+      "name": {
+        "en": "peata",
+        "it": "peata"
+      },
+      "description": {
+        "en": "The largest cargo barge of the inner canals, flat-bottomed and rowed by two men, that carried goods through the city.",
+        "it": "La più grande barca da carico dei canali interni, a fondo piatto e vogata da due uomini, che portava le merci attraverso la città."
+      },
+      "years": [
+        1912,
+        1988
+      ],
+      "form": {
+        "hull": "flat",
+        "lengthM": 15.5,
+        "beamM": 3.6,
+        "freeboardM": 0.5,
+        "colours": {
+          "hull": "#3b3026"
+        }
+      },
+      "grades": {
+        "footprint": {
+          "grade": "C",
+          "reason": {
+            "en": "Penzo’s models of a 370-quintal peata are 160 cm long at 1:10 and 100 cm at 1:15, so the boat was 15–16 m long. It is drawn at 15.5 m, with a beam of 3.6 m inferred.",
+            "it": "I modelli di Penzo di una peata da 370 quintali sono lunghi 160 cm in scala 1:10 e 100 cm in scala 1:15, quindi la barca era lunga 15–16 m. È disegnata di 15,5 m, con una larghezza dedotta di 3,6 m."
+          },
+          "sourceIds": [
+            "penzo-peata-model"
+          ]
+        },
+        "height": {
+          "grade": "C",
+          "reason": {
+            "en": "Drawn with 0.5 m of freeboard, as a loaded barge; no height was read.",
+            "it": "Disegnata con 0,5 m di bordo libero, come una barca carica; non è stata letta alcuna altezza."
+          },
+          "sourceIds": [
+            "penzo-cargo-fishing"
+          ]
+        },
+        "appearance": {
+          "grade": "B",
+          "reason": {
+            "en": "A large covered barge moored in the 1912 autochrome of the Rio dei Mendicanti is of dark tarred timber.",
+            "it": "Una grande barca coperta ormeggiata nell’autocromia del 1912 del Rio dei Mendicanti è di legno scuro catramato."
+          },
+          "sourceIds": [
+            "kahn-a4021"
+          ]
+        },
+        "date": {
+          "grade": "C",
+          "reason": {
+            "en": "The 1912 autochrome shows a barge of this size in a rio; Penzo calls the peata the largest transport boat of the inner canals and modelled the last one left in 1988.",
+            "it": "L’autocromia del 1912 mostra una barca di questa misura in un rio; Penzo chiama la peata la maggiore barca da trasporto dei canali interni e nel 1988 ne ha riprodotto l’ultima rimasta."
+          },
+          "sourceIds": [
+            "kahn-a4021",
+            "penzo-cargo-fishing",
+            "penzo-peata-model"
+          ]
+        }
+      }
+    },
+    "bragozzo": {
+      "name": {
+        "en": "bragozzo",
+        "it": "bragozzo"
+      },
+      "description": {
+        "en": "The two-masted fishing boat of the central and upper Adriatic, with lug sails and a long rudder. In Venice it moored along the open quays.",
+        "it": "La barca da pesca a due alberi del medio e alto Adriatico, con vele al terzo e un lungo timone. A Venezia ormeggiava lungo le rive aperte."
+      },
+      "years": [
+        1913,
+        1913
+      ],
+      "form": {
+        "hull": "round",
+        "lengthM": 13,
+        "beamM": 4,
+        "freeboardM": 0.9,
+        "masts": [
+          {
+            "at": 0.55,
+            "heightM": 11,
+            "rig": "lug",
+            "yardM": 7
+          },
+          {
+            "at": 0.88,
+            "heightM": 8,
+            "rig": "lug",
+            "yardM": 5
+          }
+        ],
+        "colours": {
+          "hull": "#2a2622",
+          "rig": "#a0602c"
+        }
+      },
+      "grades": {
+        "footprint": {
+          "grade": "C",
+          "reason": {
+            "en": "Drawn at 13 × 4 m, inside Penzo’s 9–16 m, with the beam about 0.3 of the length.",
+            "it": "Disegnato di 13 × 4 m, entro i 9–16 m di Penzo, con la larghezza pari a circa 0,3 della lunghezza."
+          },
+          "sourceIds": [
+            "penzo-cargo-fishing"
+          ]
+        },
+        "height": {
+          "grade": "C",
+          "reason": {
+            "en": "Masts of 11 and 8 m above the water are inferred from the length; no mast was measured.",
+            "it": "Alberi alti 11 e 8 m sopra l’acqua dedotti dalla lunghezza; nessun albero è stato misurato."
+          },
+          "sourceIds": [
+            "penzo-cargo-fishing"
+          ]
+        },
+        "appearance": {
+          "grade": "C",
+          "reason": {
+            "en": "The form follows Penzo: two masts with lug sails, drawn furled on their yards. No colour source of 1913 was found; the dark hull and ochre sails are inferred.",
+            "it": "La forma segue Penzo: due alberi con vele al terzo, disegnate serrate sui pennoni. Non si è trovata alcuna fonte a colori del 1913; lo scafo scuro e le vele ocra sono dedotti."
+          },
+          "sourceIds": [
+            "penzo-cargo-fishing"
+          ]
+        },
+        "date": {
+          "grade": "C",
+          "reason": {
+            "en": "Arras’s 1913 photograph from the Doge’s Palace shows the masts of a group of sailing boats moored beyond the Dogana; reading them as bragozzi and trabaccoli rests on their rig.",
+            "it": "La fotografia di Arras del 1913 dal Palazzo Ducale mostra gli alberi di un gruppo di velieri ormeggiati oltre la Dogana; leggerli come bragozzi e trabaccoli si basa sull’attrezzatura."
+          },
+          "sourceIds": [
+            "arras-molo"
+          ]
+        }
+      }
+    },
+    "trabaccolo": {
+      "name": {
+        "en": "trabaccolo",
+        "it": "trabaccolo"
+      },
+      "description": {
+        "en": "The two-masted coastal trader of the upper Adriatic, about twenty metres long, with lug sails and a bowsprit.",
+        "it": "Il veliero da carico a due alberi dell’alto Adriatico, lungo una ventina di metri, con vele al terzo e bompresso."
+      },
+      "years": [
+        1913,
+        1913
+      ],
+      "form": {
+        "hull": "round",
+        "lengthM": 20,
+        "beamM": 6.5,
+        "freeboardM": 1.3,
+        "masts": [
+          {
+            "at": 0.62,
+            "heightM": 16,
+            "rig": "lug",
+            "yardM": 10
+          },
+          {
+            "at": 0.3,
+            "heightM": 13,
+            "rig": "lug",
+            "yardM": 8
+          }
+        ],
+        "colours": {
+          "hull": "#2b2520",
+          "rig": "#9c5f2e"
+        }
+      },
+      "grades": {
+        "footprint": {
+          "grade": "C",
+          "reason": {
+            "en": "Drawn at 20 × 6.5 m: Penzo gives about twenty metres and a beam of a third of the length.",
+            "it": "Disegnato di 20 × 6,5 m: Penzo indica una ventina di metri e una larghezza pari a un terzo della lunghezza."
+          },
+          "sourceIds": [
+            "penzo-cargo-fishing"
+          ]
+        },
+        "height": {
+          "grade": "C",
+          "reason": {
+            "en": "Masts of 16 and 13 m above the water are inferred from the length; no mast was measured.",
+            "it": "Alberi alti 16 e 13 m sopra l’acqua dedotti dalla lunghezza; nessun albero è stato misurato."
+          },
+          "sourceIds": [
+            "penzo-cargo-fishing"
+          ]
+        },
+        "appearance": {
+          "grade": "C",
+          "reason": {
+            "en": "The form follows Penzo: two masts with lug sails and a bowsprit. No colour source of 1913 was found; the dark hull and ochre sails are inferred.",
+            "it": "La forma segue Penzo: due alberi con vele al terzo e bompresso. Non si è trovata alcuna fonte a colori del 1913; lo scafo scuro e le vele ocra sono dedotti."
+          },
+          "sourceIds": [
+            "penzo-cargo-fishing"
+          ]
+        },
+        "date": {
+          "grade": "C",
+          "reason": {
+            "en": "Arras’s 1913 photograph from the Doge’s Palace shows the masts of sailing boats moored beyond the Dogana; reading some as trabaccoli rests on their size and rig.",
+            "it": "La fotografia di Arras del 1913 dal Palazzo Ducale mostra gli alberi di velieri ormeggiati oltre la Dogana; leggerne alcuni come trabaccoli si basa sulla misura e sull’attrezzatura."
+          },
+          "sourceIds": [
+            "arras-molo"
+          ]
+        }
+      }
+    },
+    "vaporetto": {
+      "name": {
+        "en": "steam vaporetto",
+        "it": "vaporetto a vapore"
+      },
+      "description": {
+        "en": "The municipal steam water bus of the Azienda Comunale di Navigazione Interna, which in 1913 ran the Grand Canal line every 10–12 minutes.",
+        "it": "Il battello a vapore municipale dell’Azienda Comunale di Navigazione Interna, che nel 1913 percorreva la linea del Canal Grande ogni 10–12 minuti."
+      },
+      "years": [
+        1881,
+        1930
+      ],
+      "form": {
+        "hull": "ship",
+        "lengthM": 19,
+        "beamM": 3.8,
+        "freeboardM": 0.8,
+        "deckhouses": [
+          {
+            "from": 0.04,
+            "to": 0.5,
+            "widthShare": 0.9,
+            "heightM": 2.1,
+            "colour": "#6b5440"
+          },
+          {
+            "from": 0.5,
+            "to": 0.62,
+            "widthShare": 0.6,
+            "heightM": 1.6,
+            "colour": "#3a3a3a"
+          }
+        ],
+        "funnels": [
+          {
+            "at": 0.56,
+            "heightM": 3.2,
+            "diameterM": 0.5,
+            "colour": "#1c1c1c"
+          }
+        ],
+        "colours": {
+          "hull": "#1f1f1f"
+        }
+      },
+      "grades": {
+        "footprint": {
+          "grade": "C",
+          "reason": {
+            "en": "No dimension of the 1913 boats was read. INO, which converted the surviving no. 20, built in Venice in 1905 for the municipal company, calls the Serie 80 of 23.0 × 4.22 m a much later and larger model; it is drawn at 19 × 3.8 m.",
+            "it": "Non si è letta alcuna misura dei battelli del 1913. INO, che ha trasformato il superstite n. 20, costruito a Venezia nel 1905 per la compagnia municipale, definisce la Serie 80 di 23,0 × 4,22 m un modello molto più tardo e più grande; è disegnato a 19 × 3,8 m."
+          },
+          "sourceIds": [
+            "ino-vaporetto-20",
+            "naviecapitani-actv-80"
+          ]
+        },
+        "height": {
+          "grade": "C",
+          "reason": {
+            "en": "A cabin about 2 m high aft and a funnel amidships are drawn from INO’s description of the boat’s first state, with wooden superstructures, a canvas roof and a steam engine; no height was measured.",
+            "it": "Una cabina alta circa 2 m a poppa e un fumaiolo a centro nave sono disegnati dalla descrizione di INO del primo stato del battello, con sovrastrutture di legno, tetto di tela e macchina a vapore; nessuna altezza è stata misurata."
+          },
+          "sourceIds": [
+            "ino-vaporetto-20"
+          ]
+        },
+        "appearance": {
+          "grade": "C",
+          "reason": {
+            "en": "Penzo’s photographs of no. 20 show the fully open bow of the Regina Margherita series. No colour source of 1913 was found, so the dark hull and varnished cabin are inferred.",
+            "it": "Le fotografie di Penzo del n. 20 mostrano la prua completamente aperta dei vaporetti della serie Regina Margherita. Non si è trovata alcuna fonte a colori del 1913, perciò lo scafo scuro e la cabina verniciata sono dedotti."
+          },
+          "sourceIds": [
+            "penzo-vaporetto-1905"
+          ]
+        },
+        "date": {
+          "grade": "A",
+          "reason": {
+            "en": "Baedeker (1913) lists the municipal steamboats and their Grand Canal landings, and the ACTV history dates the municipal company to 1903.",
+            "it": "Il Baedeker (1913) elenca i battelli a vapore municipali e i loro pontili sul Canal Grande, e la storia dell’ACTV data l’azienda municipale al 1903."
+          },
+          "sourceIds": [
+            "baedeker-1913",
+            "actv-history"
+          ]
+        }
+      }
+    },
+    "steamer": {
+      "name": {
+        "en": "sea-going steamer",
+        "it": "piroscafo di linea"
+      },
+      "description": {
+        "en": "A coastal passenger and cargo steamer of the lines to Trieste, Fiume and the Levant, which anchored in the basin of San Marco.",
+        "it": "Un piroscafo costiero per passeggeri e merci delle linee per Trieste, Fiume e il Levante, che si ancorava nel bacino di San Marco."
+      },
+      "years": [
+        1913,
+        1913
+      ],
+      "form": {
+        "hull": "ship",
+        "lengthM": 75,
+        "beamM": 10,
+        "freeboardM": 4,
+        "deckhouses": [
+          {
+            "from": 0.35,
+            "to": 0.68,
+            "widthShare": 0.8,
+            "heightM": 3.2,
+            "colour": "#e6e1d6"
+          }
+        ],
+        "funnels": [
+          {
+            "at": 0.52,
+            "heightM": 7,
+            "diameterM": 2.2,
+            "colour": "#1c1c1c"
+          }
+        ],
+        "masts": [
+          {
+            "at": 0.82,
+            "heightM": 22,
+            "rig": "pole"
+          },
+          {
+            "at": 0.2,
+            "heightM": 20,
+            "rig": "pole"
+          }
+        ],
+        "colours": {
+          "hull": "#1e1e1e",
+          "rig": "#4a3a2c"
+        }
+      },
+      "grades": {
+        "footprint": {
+          "grade": "C",
+          "reason": {
+            "en": "No ship of 1913 was identified. It is drawn at 75 × 10 m, the single-funnelled, two-masted steamer of Arras’s 1913 photograph, sized as a coastal steamer without a measurement.",
+            "it": "Non è stata identificata alcuna nave del 1913. È disegnato di 75 × 10 m, il piroscafo a un fumaiolo e due alberi della fotografia di Arras del 1913, dimensionato come un piroscafo costiero senza una misura."
+          },
+          "sourceIds": [
+            "arras-lagoon-traffic"
+          ]
+        },
+        "height": {
+          "grade": "C",
+          "reason": {
+            "en": "Masts and funnel are drawn in the proportions of the steamer in Arras’s photograph.",
+            "it": "Alberi e fumaiolo sono disegnati nelle proporzioni del piroscafo della fotografia di Arras."
+          },
+          "sourceIds": [
+            "arras-lagoon-traffic"
+          ]
+        },
+        "appearance": {
+          "grade": "C",
+          "reason": {
+            "en": "Arras’s photographs are black and white: they give the form and a dark hull under a pale superstructure as tones, not colours.",
+            "it": "Le fotografie di Arras sono in bianco e nero: danno la forma e uno scafo scuro sotto sovrastrutture chiare come toni, non come colori."
+          },
+          "sourceIds": [
+            "arras-lagoon-traffic",
+            "arras-piazzetta"
+          ]
+        },
+        "date": {
+          "grade": "A",
+          "reason": {
+            "en": "Baedeker (1913) names the Austrian Lloyd, Hungarian-Croatian and Società Nazionale lines and says the sea-going steamers anchor in the Canale di San Marco.",
+            "it": "Il Baedeker (1913) nomina le linee del Lloyd austriaco, della compagnia ungaro-croata e della Società Nazionale e dice che i piroscafi di linea si ancorano nel Canale di San Marco."
+          },
+          "sourceIds": [
+            "baedeker-1913"
+          ]
+        }
+      }
+    },
+    "cruiser": {
+      "name": {
+        "en": "scout cruiser Quarto",
+        "it": "esploratore Quarto"
+      },
+      "description": {
+        "en": "The Regia Marina’s scout cruiser Quarto, built at the Venice Arsenal, launched in 1911 and commissioned on 31 March 1913.",
+        "it": "L’esploratore Quarto della Regia Marina, costruito all’Arsenale di Venezia, varato nel 1911 ed entrato in servizio il 31 marzo 1913."
+      },
+      "years": [
+        1911,
+        1914
+      ],
+      "form": {
+        "hull": "ship",
+        "lengthM": 131.6,
+        "beamM": 12.8,
+        "freeboardM": 4.5,
+        "deckhouses": [
+          {
+            "from": 0.68,
+            "to": 0.8,
+            "widthShare": 0.45,
+            "heightM": 4.5,
+            "colour": "#868c8c"
+          },
+          {
+            "from": 0.22,
+            "to": 0.3,
+            "widthShare": 0.4,
+            "heightM": 3.5,
+            "colour": "#868c8c"
+          }
+        ],
+        "funnels": [
+          {
+            "at": 0.44,
+            "heightM": 9,
+            "diameterM": 2.6,
+            "colour": "#7a8080"
+          },
+          {
+            "at": 0.5,
+            "heightM": 9,
+            "diameterM": 2.6,
+            "colour": "#7a8080"
+          },
+          {
+            "at": 0.56,
+            "heightM": 9,
+            "diameterM": 2.6,
+            "colour": "#7a8080"
+          }
+        ],
+        "masts": [
+          {
+            "at": 0.76,
+            "heightM": 28,
+            "rig": "pole"
+          },
+          {
+            "at": 0.26,
+            "heightM": 24,
+            "rig": "pole"
+          }
+        ],
+        "colours": {
+          "hull": "#7d8383",
+          "rig": "#3c3c3c"
+        }
+      },
+      "grades": {
+        "footprint": {
+          "grade": "B",
+          "reason": {
+            "en": "131.6 m overall and 12.8 m in beam, the ship’s published dimensions as Wikipedia gives them.",
+            "it": "131,6 m fuori tutto e 12,8 m di larghezza, le misure pubblicate della nave come le riporta Wikipedia."
+          },
+          "sourceIds": [
+            "quarto-wikipedia"
+          ]
+        },
+        "height": {
+          "grade": "C",
+          "reason": {
+            "en": "Wikipedia gives three closely spaced funnels amidships and two pole masts without heights; freeboard, funnels and masts are inferred.",
+            "it": "Wikipedia indica tre fumaioli ravvicinati a mezza nave e due alberi a palo senza altezze; bordo libero, fumaioli e alberi sono dedotti."
+          },
+          "sourceIds": [
+            "quarto-wikipedia"
+          ]
+        },
+        "appearance": {
+          "grade": "C",
+          "reason": {
+            "en": "No colour source was found; the ship is drawn in naval grey.",
+            "it": "Non si è trovata alcuna fonte a colori; la nave è disegnata in grigio navale."
+          },
+          "sourceIds": [
+            "quarto-wikipedia"
+          ]
+        },
+        "date": {
+          "grade": "C",
+          "reason": {
+            "en": "Wikipedia reports the keel laid in 1909 at the Venice Arsenal, the launch in 1911, fitting-out finished in early 1913 and commissioning on 31 March 1913.",
+            "it": "Wikipedia riporta l’impostazione nel 1909 all’Arsenale di Venezia, il varo nel 1911, l’allestimento concluso all’inizio del 1913 e l’entrata in servizio il 31 marzo 1913."
+          },
+          "sourceIds": [
+            "quarto-wikipedia"
+          ]
+        }
+      }
+    }
+  },
+  "moored": {
+    "rio": {
+      "per100m": [
+        1.5,
+        3.6,
+        6
+      ],
+      "mix": {
+        "gondola": 0.3,
+        "gondola-felze": 0.05,
+        "sandolo": 0.35,
+        "topo": 0.15,
+        "peata": 0.15
+      }
+    },
+    "canal": {
+      "per100m": [
+        2,
+        4,
+        7
+      ],
+      "mix": {
+        "gondola": 0.4,
+        "gondola-felze": 0.1,
+        "sandolo": 0.2,
+        "topo": 0.15,
+        "peata": 0.15
+      }
+    },
+    "open": {
+      "per100m": [
+        0.5,
+        2,
+        5
+      ],
+      "mix": {
+        "gondola": 0.25,
+        "gondola-felze": 0.05,
+        "sandolo": 0.15,
+        "topo": 0.1,
+        "bragozzo": 0.3,
+        "trabaccolo": 0.15
+      }
+    },
+    "grade": "C",
+    "reason": {
+      "en": "Six autochromes of October 1912 show 23 boats moored along about 640 m of rio bank, 3.6 per 100 m, from none in the Rio del Remedio to 7 in the Rio dei Mendicanti; the stretch lengths are estimated from the views. The Grand Canal and the open quays follow the 1912 autochrome at the Camerlenghi and Arras’s 1913 views of the Molo, which also show sailing boats beyond the Dogana.",
+      "it": "Sei autocromie dell’ottobre 1912 mostrano 23 barche ormeggiate lungo circa 640 m di riva di rio, 3,6 ogni 100 m, da nessuna nel Rio del Remedio a 7 nel Rio dei Mendicanti; le lunghezze dei tratti sono stimate dalle vedute. Il Canal Grande e le rive aperte seguono l’autocromia del 1912 ai Camerlenghi e le vedute del Molo di Arras del 1913, che mostrano anche velieri oltre la Dogana."
+    },
+    "sourceIds": [
+      "kahn-a4013",
+      "kahn-a4015",
+      "kahn-a4016",
+      "kahn-a4017",
+      "kahn-a4018",
+      "kahn-a4021",
+      "kahn-a4012",
+      "arras-molo",
+      "arras-piazzetta"
+    ]
+  },
+  "underWay": {
+    "rio": {
+      "count": [
+        60,
+        150,
+        250
+      ],
+      "mix": {
+        "gondola": 0.5,
+        "sandolo": 0.3,
+        "topo": 0.1,
+        "peata": 0.1
+      }
+    },
+    "canal": {
+      "count": [
+        40,
+        80,
+        140
+      ],
+      "mix": {
+        "gondola": 0.5,
+        "vaporetto": 0.06,
+        "sandolo": 0.2,
+        "topo": 0.14,
+        "peata": 0.1
+      }
+    },
+    "open": {
+      "count": [
+        30,
+        60,
+        120
+      ],
+      "mix": {
+        "gondola": 0.3,
+        "sandolo": 0.2,
+        "topo": 0.12,
+        "bragozzo": 0.2,
+        "trabaccolo": 0.05,
+        "vaporetto": 0.13
+      }
+    },
+    "grade": "C",
+    "reason": {
+      "en": "Two of the six rio autochromes of 1912 (A 4 016, A 4 021) show a boat under way, two in about 320 m of rio, about 6 per km; over about 40 km of rii that is up to about 250, and the working value is set at 150 for so thin a count. Four boats are under way on the Grand Canal at the Camerlenghi. Baedeker (1913) gives a Grand Canal boat every 10–12 minutes and 25 minutes to San Marco, about five at once, and frequent Lido, Giudecca and lagoon boats, which set the steamers’ share.",
+      "it": "Due delle sei autocromie dei rii del 1912 (A 4 016, A 4 021) mostrano una barca in navigazione, due in circa 320 m di rio, circa 6 per km; su circa 40 km di rii fanno fino a circa 250, e il valore di lavoro è fissato a 150 per un conteggio così esiguo. Quattro barche navigano sul Canal Grande ai Camerlenghi. Il Baedeker (1913) indica un battello sul Canal Grande ogni 10–12 minuti e 25 minuti fino a San Marco, circa cinque alla volta, e corse frequenti per il Lido, la Giudecca e la laguna, che fissano la quota dei vapori."
+    },
+    "sourceIds": [
+      "kahn-a4012",
+      "kahn-a4016",
+      "kahn-a4021",
+      "baedeker-1913",
+      "arras-lagoon-traffic"
+    ]
+  },
+  "berths": [
+    {
+      "id": "1913-arsenale-quarto",
+      "type": "cruiser",
+      "coordinate": [
+        12.3561665,
+        45.4368928
+      ],
+      "bearing": 103,
+      "position": {
+        "grade": "C",
+        "reason": {
+          "en": "Wikipedia reports that the Quarto was built and fitted out at the Venice Arsenal until early 1913. She lies off the north quay of the main basin shown on the 1913 plan, clear of the landing there, a documented use rather than a dated view.",
+          "it": "Wikipedia riporta che il Quarto fu costruito e allestito all’Arsenale di Venezia fino all’inizio del 1913. È ormeggiato davanti alla banchina nord del bacino principale della pianta del 1913, discosto dall’approdo, un uso documentato e non una veduta datata."
+        },
+        "sourceIds": [
+          "quarto-wikipedia",
+          "baedeker-plan-1913"
+        ]
+      }
+    },
+    {
+      "id": "1913-salute-anchorage",
+      "type": "steamer",
+      "coordinate": [
+        12.3395,
+        45.4308
+      ],
+      "bearing": 100,
+      "position": {
+        "grade": "C",
+        "reason": {
+          "en": "Baedeker (1913) says the sea-going steamers anchor in the Canale di San Marco opposite the Punta della Salute, and Arras’s 1913 view from the Piazzetta shows a large ship at anchor there. It is placed mid-channel east of the Punta.",
+          "it": "Il Baedeker (1913) dice che i piroscafi di linea si ancorano nel Canale di San Marco di fronte alla Punta della Salute, e la veduta di Arras del 1913 dalla Piazzetta vi mostra una grande nave all’ancora. È collocato a metà canale a est della Punta."
+        },
+        "sourceIds": [
+          "baedeker-1913",
+          "arras-piazzetta"
+        ]
+      }
+    },
+    {
+      "id": "1913-marittima-steamer",
+      "type": "steamer",
+      "coordinate": [
+        12.312474,
+        45.436877
+      ],
+      "bearing": 31,
+      "position": {
+        "grade": "C",
+        "reason": {
+          "en": "The 1913 plan shows the Stazione Marittima with its basin and quays served by rail. The steamer lies along the eastern quay as documented use, not from a dated view.",
+          "it": "La pianta del 1913 mostra la Stazione Marittima con il suo bacino e le banchine servite dalla ferrovia. Il piroscafo è ormeggiato lungo la banchina est come uso documentato, non da una veduta datata."
+        },
+        "sourceIds": [
+          "baedeker-plan-1913"
+        ]
+      }
+    },
+    {
+      "id": "1913-vallaresso-vaporetto",
+      "type": "vaporetto",
+      "coordinate": [
+        12.337465,
+        45.432097
+      ],
+      "bearing": 104,
+      "position": {
+        "grade": "C",
+        "reason": {
+          "en": "Baedeker (1913) lists the San Marco landing of the Grand Canal line at the Calle Vallaresso. The boat lies alongside the landing stage there, placed by today’s stage on the 2024 orthophoto.",
+          "it": "Il Baedeker (1913) indica il pontile di San Marco della linea del Canal Grande alla Calle Vallaresso. Il battello è accostato al pontile, collocato presso quello odierno sull’ortofoto del 2024."
+        },
+        "sourceIds": [
+          "baedeker-1913",
+          "agea-2024"
+        ]
+      }
+    },
+    {
+      "id": "1913-paglia-lido-boat",
+      "type": "vaporetto",
+      "coordinate": [
+        12.341683,
+        45.433211
+      ],
+      "bearing": 75,
+      "position": {
+        "grade": "C",
+        "reason": {
+          "en": "Baedeker (1913) says the Lido boats of line 2 leave from the Ponte della Paglia on the Riva degli Schiavoni. The boat is placed off the first landing east of the bridge, a documented use.",
+          "it": "Il Baedeker (1913) dice che i battelli per il Lido della linea 2 partono dal Ponte della Paglia sulla Riva degli Schiavoni. Il battello è collocato davanti al primo pontile a est del ponte, un uso documentato."
+        },
+        "sourceIds": [
+          "baedeker-1913",
+          "agea-2024"
+        ]
+      }
+    },
+    {
+      "id": "1913-molo-gondola-1",
+      "type": "gondola",
+      "coordinate": [
+        12.339825,
+        45.432921
+      ],
+      "bearing": 158,
+      "position": {
+        "grade": "B",
+        "reason": {
+          "en": "Arras’s 1913 photographs from the Doge’s Palace show some twenty gondolas moored bow-out along the Molo, and Baedeker (1913) names the Molo as the chief gondola stand. The atlas draws landing stages along the quay, so the row is drawn 2.4 m apart and 17 m out from the quay line measured on the 2024 orthophoto, about 10 m further out than in the photographs.",
+          "it": "Le fotografie di Arras del 1913 dal Palazzo Ducale mostrano una ventina di gondole ormeggiate di prua verso l’acqua lungo il Molo, e il Baedeker (1913) indica il Molo come il principale stazio delle gondole. L’atlante disegna pontili lungo la riva, perciò la fila è disegnata con le gondole a 2,4 m l’una dall’altra e a 17 m dalla linea della riva misurata sull’ortofoto del 2024, circa 10 m più al largo che nelle fotografie."
+        },
+        "sourceIds": [
+          "arras-molo",
+          "arras-piazzetta",
+          "baedeker-1913",
+          "agea-2024"
+        ]
+      }
+    },
+    {
+      "id": "1913-molo-gondola-2",
+      "type": "gondola",
+      "coordinate": [
+        12.339854,
+        45.432929
+      ],
+      "bearing": 158,
+      "position": {
+        "grade": "B",
+        "reason": {
+          "en": "Arras’s 1913 photographs from the Doge’s Palace show some twenty gondolas moored bow-out along the Molo, and Baedeker (1913) names the Molo as the chief gondola stand. The atlas draws landing stages along the quay, so the row is drawn 2.4 m apart and 17 m out from the quay line measured on the 2024 orthophoto, about 10 m further out than in the photographs.",
+          "it": "Le fotografie di Arras del 1913 dal Palazzo Ducale mostrano una ventina di gondole ormeggiate di prua verso l’acqua lungo il Molo, e il Baedeker (1913) indica il Molo come il principale stazio delle gondole. L’atlante disegna pontili lungo la riva, perciò la fila è disegnata con le gondole a 2,4 m l’una dall’altra e a 17 m dalla linea della riva misurata sull’ortofoto del 2024, circa 10 m più al largo che nelle fotografie."
+        },
+        "sourceIds": [
+          "arras-molo",
+          "arras-piazzetta",
+          "baedeker-1913",
+          "agea-2024"
+        ]
+      }
+    },
+    {
+      "id": "1913-molo-gondola-3",
+      "type": "gondola-felze",
+      "coordinate": [
+        12.339883,
+        45.432937
+      ],
+      "bearing": 158,
+      "position": {
+        "grade": "B",
+        "reason": {
+          "en": "Arras’s 1913 photographs from the Doge’s Palace show some twenty gondolas moored bow-out along the Molo, and Baedeker (1913) names the Molo as the chief gondola stand. The atlas draws landing stages along the quay, so the row is drawn 2.4 m apart and 17 m out from the quay line measured on the 2024 orthophoto, about 10 m further out than in the photographs.",
+          "it": "Le fotografie di Arras del 1913 dal Palazzo Ducale mostrano una ventina di gondole ormeggiate di prua verso l’acqua lungo il Molo, e il Baedeker (1913) indica il Molo come il principale stazio delle gondole. L’atlante disegna pontili lungo la riva, perciò la fila è disegnata con le gondole a 2,4 m l’una dall’altra e a 17 m dalla linea della riva misurata sull’ortofoto del 2024, circa 10 m più al largo che nelle fotografie."
+        },
+        "sourceIds": [
+          "arras-molo",
+          "arras-piazzetta",
+          "baedeker-1913",
+          "agea-2024"
+        ]
+      }
+    },
+    {
+      "id": "1913-molo-gondola-4",
+      "type": "gondola",
+      "coordinate": [
+        12.339911,
+        45.432945
+      ],
+      "bearing": 158,
+      "position": {
+        "grade": "B",
+        "reason": {
+          "en": "Arras’s 1913 photographs from the Doge’s Palace show some twenty gondolas moored bow-out along the Molo, and Baedeker (1913) names the Molo as the chief gondola stand. The atlas draws landing stages along the quay, so the row is drawn 2.4 m apart and 17 m out from the quay line measured on the 2024 orthophoto, about 10 m further out than in the photographs.",
+          "it": "Le fotografie di Arras del 1913 dal Palazzo Ducale mostrano una ventina di gondole ormeggiate di prua verso l’acqua lungo il Molo, e il Baedeker (1913) indica il Molo come il principale stazio delle gondole. L’atlante disegna pontili lungo la riva, perciò la fila è disegnata con le gondole a 2,4 m l’una dall’altra e a 17 m dalla linea della riva misurata sull’ortofoto del 2024, circa 10 m più al largo che nelle fotografie."
+        },
+        "sourceIds": [
+          "arras-molo",
+          "arras-piazzetta",
+          "baedeker-1913",
+          "agea-2024"
+        ]
+      }
+    },
+    {
+      "id": "1913-molo-gondola-5",
+      "type": "gondola",
+      "coordinate": [
+        12.33994,
+        45.432952
+      ],
+      "bearing": 158,
+      "position": {
+        "grade": "B",
+        "reason": {
+          "en": "Arras’s 1913 photographs from the Doge’s Palace show some twenty gondolas moored bow-out along the Molo, and Baedeker (1913) names the Molo as the chief gondola stand. The atlas draws landing stages along the quay, so the row is drawn 2.4 m apart and 17 m out from the quay line measured on the 2024 orthophoto, about 10 m further out than in the photographs.",
+          "it": "Le fotografie di Arras del 1913 dal Palazzo Ducale mostrano una ventina di gondole ormeggiate di prua verso l’acqua lungo il Molo, e il Baedeker (1913) indica il Molo come il principale stazio delle gondole. L’atlante disegna pontili lungo la riva, perciò la fila è disegnata con le gondole a 2,4 m l’una dall’altra e a 17 m dalla linea della riva misurata sull’ortofoto del 2024, circa 10 m più al largo che nelle fotografie."
+        },
+        "sourceIds": [
+          "arras-molo",
+          "arras-piazzetta",
+          "baedeker-1913",
+          "agea-2024"
+        ]
+      }
+    },
+    {
+      "id": "1913-molo-gondola-6",
+      "type": "gondola-felze",
+      "coordinate": [
+        12.339969,
+        45.43296
+      ],
+      "bearing": 158,
+      "position": {
+        "grade": "B",
+        "reason": {
+          "en": "Arras’s 1913 photographs from the Doge’s Palace show some twenty gondolas moored bow-out along the Molo, and Baedeker (1913) names the Molo as the chief gondola stand. The atlas draws landing stages along the quay, so the row is drawn 2.4 m apart and 17 m out from the quay line measured on the 2024 orthophoto, about 10 m further out than in the photographs.",
+          "it": "Le fotografie di Arras del 1913 dal Palazzo Ducale mostrano una ventina di gondole ormeggiate di prua verso l’acqua lungo il Molo, e il Baedeker (1913) indica il Molo come il principale stazio delle gondole. L’atlante disegna pontili lungo la riva, perciò la fila è disegnata con le gondole a 2,4 m l’una dall’altra e a 17 m dalla linea della riva misurata sull’ortofoto del 2024, circa 10 m più al largo che nelle fotografie."
+        },
+        "sourceIds": [
+          "arras-molo",
+          "arras-piazzetta",
+          "baedeker-1913",
+          "agea-2024"
+        ]
+      }
+    },
+    {
+      "id": "1913-molo-gondola-7",
+      "type": "gondola",
+      "coordinate": [
+        12.339997,
+        45.432968
+      ],
+      "bearing": 158,
+      "position": {
+        "grade": "B",
+        "reason": {
+          "en": "Arras’s 1913 photographs from the Doge’s Palace show some twenty gondolas moored bow-out along the Molo, and Baedeker (1913) names the Molo as the chief gondola stand. The atlas draws landing stages along the quay, so the row is drawn 2.4 m apart and 17 m out from the quay line measured on the 2024 orthophoto, about 10 m further out than in the photographs.",
+          "it": "Le fotografie di Arras del 1913 dal Palazzo Ducale mostrano una ventina di gondole ormeggiate di prua verso l’acqua lungo il Molo, e il Baedeker (1913) indica il Molo come il principale stazio delle gondole. L’atlante disegna pontili lungo la riva, perciò la fila è disegnata con le gondole a 2,4 m l’una dall’altra e a 17 m dalla linea della riva misurata sull’ortofoto del 2024, circa 10 m più al largo che nelle fotografie."
+        },
+        "sourceIds": [
+          "arras-molo",
+          "arras-piazzetta",
+          "baedeker-1913",
+          "agea-2024"
+        ]
+      }
+    },
+    {
+      "id": "1913-molo-gondola-8",
+      "type": "gondola",
+      "coordinate": [
+        12.340026,
+        45.432976
+      ],
+      "bearing": 158,
+      "position": {
+        "grade": "B",
+        "reason": {
+          "en": "Arras’s 1913 photographs from the Doge’s Palace show some twenty gondolas moored bow-out along the Molo, and Baedeker (1913) names the Molo as the chief gondola stand. The atlas draws landing stages along the quay, so the row is drawn 2.4 m apart and 17 m out from the quay line measured on the 2024 orthophoto, about 10 m further out than in the photographs.",
+          "it": "Le fotografie di Arras del 1913 dal Palazzo Ducale mostrano una ventina di gondole ormeggiate di prua verso l’acqua lungo il Molo, e il Baedeker (1913) indica il Molo come il principale stazio delle gondole. L’atlante disegna pontili lungo la riva, perciò la fila è disegnata con le gondole a 2,4 m l’una dall’altra e a 17 m dalla linea della riva misurata sull’ortofoto del 2024, circa 10 m più al largo che nelle fotografie."
+        },
+        "sourceIds": [
+          "arras-molo",
+          "arras-piazzetta",
+          "baedeker-1913",
+          "agea-2024"
+        ]
+      }
+    }
+  ],
+  "exclusions": [
+    {
+      "reason": {
+        "en": "No motor launches or water taxis are drawn. Baedeker (1913, p. 345) lists motor boats of the Società Veneziana Automobili Nautiche for hire at Veneta Marina, but no dated view or size of one was found; licensed taxi boats date from the 1920s.",
+        "it": "Non sono disegnati motoscafi né taxi acquei. Il Baedeker (1913, p. 345) elenca motoscafi della Società Veneziana Automobili Nautiche a noleggio a Veneta Marina, ma non si è trovata alcuna veduta datata né misura di uno di essi; i taxi autorizzati risalgono agli anni Venti."
+      }
+    },
+    {
+      "reason": {
+        "en": "No steamer is moored along the Riva degli Schiavoni itself: Baedeker (1913) has the sea-going steamers anchor in the channel and the lagoon steamers leave from landing stages.",
+        "it": "Nessun piroscafo è ormeggiato lungo la Riva degli Schiavoni stessa: secondo il Baedeker (1913) i piroscafi di linea si ancorano nel canale e i vapori lagunari partono dai pontili."
+      }
+    },
+    {
+      "reason": {
+        "en": "No other warship is drawn in the Arsenale: Baedeker (1913) says foreigners were not admitted, and no dated view of its basins in 1913 was found.",
+        "it": "Nessun’altra nave da guerra è disegnata all’Arsenale: il Baedeker (1913) dice che gli stranieri non vi erano ammessi, e non si è trovata alcuna veduta datata dei suoi bacini nel 1913."
+      }
+    }
+  ]
+}

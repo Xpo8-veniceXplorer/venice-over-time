@@ -1,0 +1,698 @@
+{
+  "$comment": "Wellheads and the flagstaff that the 1500 edition draws where de’ Barbari’s woodcut of 1500 shows them, and the VPC tracings held off the map with the reason. Method, fields and counts: research/notes/city/campo-fixtures-1500.md. Coordinates derived from OpenStreetMap are under the ODbL 1.0, © OpenStreetMap contributors.",
+  "edition": "1500",
+  "sources": {
+    "barbari": {
+      "title": {
+        "en": "Jacopo de’ Barbari, View of Venice, 1500, Cleveland Museum of Art 1949.565",
+        "it": "Jacopo de’ Barbari, Veduta di Venezia, 1500, Cleveland Museum of Art 1949.565"
+      },
+      "url": "https://www.clevelandart.org/art/1949.565"
+    },
+    "vpc-placements": {
+      "title": {
+        "en": "Venice Project Center, VPC_Cartography tracings of the de’ Barbari view, pinned",
+        "it": "Venice Project Center, tracciati VPC_Cartography della veduta di de’ Barbari, versione fissata"
+      },
+      "url": "https://raw.githubusercontent.com/veniceprojectcenter/VPC_Cartography/319cba7b883454ee3f07c32db59cd1264f27d479/data/placements.csv"
+    },
+    "osm": {
+      "title": {
+        "en": "OpenStreetMap: campo outlines and mapped wellheads, Overpass, 11 December 2026",
+        "it": "OpenStreetMap: perimetri dei campi e vere cartografate, Overpass, 11 dicembre 2026"
+      },
+      "url": "https://www.openstreetmap.org/copyright"
+    },
+    "pozzo-venezia": {
+      "title": {
+        "en": "Pozzo veneziano, Wikipedia in Italian, revision of 25 September 2026",
+        "it": "Pozzo veneziano, Wikipedia in italiano, revisione del 25 settembre 2026"
+      },
+      "url": "https://it.wikipedia.org/w/index.php?title=Pozzo_(Venezia)&oldid=152614282"
+    },
+    "tiepolo-conspiracy": {
+      "title": {
+        "en": "Tiepolo conspiracy, Wikipedia in English, citing Romano and Ravegnani",
+        "it": "Congiura del Tiepolo, Wikipedia in inglese, con rimandi a Romano e Ravegnani"
+      },
+      "url": "https://en.wikipedia.org/w/index.php?title=Tiepolo_conspiracy&oldid=1387411901"
+    },
+    "san-luca-emblems": {
+      "title": {
+        "en": "Images of Venice, Evidence of the 1310 conspiracy",
+        "it": "Images of Venice, Testimonianze della congiura del 1310"
+      },
+      "url": "https://imagesofvenice.com/evidence-of-the-1310-conspiracy/"
+    }
+  },
+  "forms": {
+    "wellhead": {
+      "label": {
+        "en": "Wellhead",
+        "it": "Vera da pozzo"
+      },
+      "step": [
+        2.4,
+        0.2
+      ],
+      "vera": [
+        1.2,
+        1.0
+      ],
+      "sourceIds": [
+        "barbari",
+        "pozzo-venezia"
+      ],
+      "grades": {
+        "footprint": {
+          "grade": "C",
+          "reason": {
+            "en": "The print draws the wellhead a few proof pixels across, too small to measure. The model uses a typical public wellhead 1.2 m square on one Istrian stone step 2.4 m square. Public cistern wells rose on one or two such steps.",
+            "it": "La stampa disegna la vera larga pochi pixel della prova, troppo poco per misurarla. Il modello usa una vera pubblica tipica di 1,2 m di lato su un gradino in pietra d’Istria di 2,4 m di lato. I pozzi pubblici delle cisterne si alzavano su uno o due gradini come questo."
+          }
+        },
+        "height": {
+          "grade": "C",
+          "reason": {
+            "en": "The print gives no measurement. The vera stands 1 m above a 0.2 m step, the height of a parapet over which a bucket was drawn. The heights are illustrative.",
+            "it": "La stampa non dà misure. La vera si alza di 1 m sopra un gradino di 0,2 m, l’altezza di un parapetto da cui si tirava su il secchio. Le altezze sono indicative."
+          }
+        },
+        "roof": {
+          "grade": "N",
+          "reason": {
+            "en": "A wellhead has no roof.",
+            "it": "Una vera da pozzo non ha copertura."
+          }
+        },
+        "appearance": {
+          "grade": "C",
+          "reason": {
+            "en": "The black-and-white print shows a small block, not its material or carving. The capital form in Istrian stone, the most common form of the public wells of the Gothic period, is inferred from the type.",
+            "it": "La stampa in bianco e nero mostra un piccolo blocco, non il materiale né l’intaglio. La forma a capitello in pietra d’Istria, la più diffusa nei pozzi pubblici del gotico, è dedotta dal tipo."
+          }
+        },
+        "date": {
+          "grade": "B",
+          "reason": {
+            "en": "The woodcut draws the wellhead standing in 1500. When it was built is not recorded here.",
+            "it": "La xilografia disegna la vera in piedi nel 1500. La data di costruzione non è registrata qui."
+          }
+        }
+      }
+    },
+    "flagstaff": {
+      "label": {
+        "en": "Flagstaff on its pedestal",
+        "it": "Antenna portastendardo sul suo pilo"
+      },
+      "pedestal": [
+        1.3,
+        1.8
+      ],
+      "mast": [
+        0.24,
+        18
+      ],
+      "sourceIds": [
+        "barbari",
+        "tiepolo-conspiracy",
+        "san-luca-emblems"
+      ],
+      "grades": {
+        "footprint": {
+          "grade": "C",
+          "reason": {
+            "en": "The print draws a pedestal at the foot of the mast, too small to measure. The model uses a stone pedestal 1.3 m square and a timber mast 0.24 m across.",
+            "it": "La stampa disegna un basamento al piede dell’antenna, troppo piccolo per misurarlo. Il modello usa un pilo in pietra di 1,3 m di lato e un’antenna di legno di 0,24 m di diametro."
+          }
+        },
+        "height": {
+          "grade": "C",
+          "reason": {
+            "en": "On the print the mast rises about one and a half times as high as the eaves of the house beside it, taken as 12 m, so the model’s mast reaches 18 m on a 1.8 m pedestal. Both heights are estimates.",
+            "it": "Sulla stampa l’antenna sale circa una volta e mezza l’altezza della gronda della casa accanto, stimata in 12 m, quindi nel modello arriva a 18 m su un pilo di 1,8 m. Entrambe le altezze sono stime."
+          }
+        },
+        "roof": {
+          "grade": "N",
+          "reason": {
+            "en": "A flagstaff has no roof.",
+            "it": "Un’antenna portastendardo non ha copertura."
+          }
+        },
+        "appearance": {
+          "grade": "C",
+          "reason": {
+            "en": "The print shows a tall pole flying a banner above a pedestal. The stone pedestal and plain timber mast are inferred, and the banner is left out. The pedestal in the campo today carries the emblems of the Carità and the painters and is a later replacement.",
+            "it": "La stampa mostra un’alta antenna con uno stendardo sopra un basamento. Il pilo in pietra e l’antenna di legno grezzo sono dedotti, e lo stendardo è omesso. Il pilo oggi nel campo porta le insegne della Carità e dei pittori ed è un rifacimento successivo."
+          }
+        },
+        "date": {
+          "grade": "B",
+          "reason": {
+            "en": "The woodcut draws the mast with its banner in 1500. After the conspiracy of 1310 the Republic let the Scuola Grande della Carità and the painters’ guild fly their emblems beside the banner of Saint Mark on this campo.",
+            "it": "La xilografia disegna l’antenna con lo stendardo nel 1500. Dopo la congiura del 1310 la Repubblica concesse alla Scuola Grande della Carità e all’arte dei pittori di issare le loro insegne accanto allo stendardo di San Marco in questo campo."
+          }
+        }
+      }
+    }
+  },
+  "placements": {
+    "osm-well": {
+      "grade": "C",
+      "reason": {
+        "en": "Drawn at the present-day wellhead that OpenStreetMap maps in this campo, in the part of the campo where the woodcut draws one, moved by less than a metre where the reading says so. The woodcut is not to scale, so the wellhead is assumed not to have moved since 1500.",
+        "it": "Disegnata sulla vera attuale che OpenStreetMap riporta in questo campo, nella parte del campo dove la xilografia ne disegna una, spostata di meno di un metro dove la lettura lo indica. La xilografia non è in scala, quindi si assume che la vera non si sia spostata dal 1500."
+      }
+    },
+    "print-offset": {
+      "grade": "C",
+      "reason": {
+        "en": "No present-day wellhead is mapped here. The wellhead stands in the open campo at its offset on the print from the landmark named in the reading, converted at about 1.07 proof pixels per metre across the view and 0.66 up it. The woodcut is not to scale, so the spot is approximate.",
+        "it": "Qui non è cartografata alcuna vera attuale. La vera è collocata nel campo libero allo scostamento dal riferimento indicato nella lettura che mostra la stampa, convertito a circa 1,07 pixel della prova per metro in larghezza e 0,66 in profondità. La xilografia non è in scala, quindi il punto è approssimato."
+      }
+    },
+    "campo-centre": {
+      "grade": "C",
+      "reason": {
+        "en": "No present-day wellhead is mapped here. The print draws the wellhead in the middle of the campo, so it stands at the centre of the present-day campo outline in OpenStreetMap. The woodcut is not to scale, so the spot is approximate.",
+        "it": "Qui non è cartografata alcuna vera attuale. La stampa disegna la vera al centro del campo, quindi è collocata al centro del perimetro attuale del campo in OpenStreetMap. La xilografia non è in scala, quindi il punto è approssimato."
+      }
+    },
+    "pedestal-centre": {
+      "grade": "C",
+      "reason": {
+        "en": "The print draws the mast in the open campo, and a pedestal stands in the campo today. The mast stands at the centre of the present-day campo outline in OpenStreetMap. The exact spot of 1500 is approximate.",
+        "it": "La stampa disegna l’antenna nel campo libero, e un pilo si trova ancora oggi nel campo. L’antenna è collocata al centro del perimetro attuale del campo in OpenStreetMap. Il punto esatto del 1500 è approssimato."
+      }
+    }
+  },
+  "fixtures": [
+    {
+      "id": "campo-san-gallo",
+      "kind": "wellhead",
+      "name": {
+        "en": "Wellhead, Campo San Gallo",
+        "it": "Vera da pozzo, campo San Gallo"
+      },
+      "vpc": "-OfnAdjRJ0tF_ILO6eMg",
+      "code": "SM006W",
+      "pixel": [
+        1211.3,
+        861.1
+      ],
+      "coordinate": [
+        12.336735,
+        45.434704
+      ],
+      "placement": "campo-centre",
+      "reading": {
+        "en": "A small block with a dark mouth in the middle of the open campo north of the Procuratie arcades, beside the Bacino Orseolo. VPC names it Campo Rusolo, the campo’s other name.",
+        "it": "Un piccolo blocco con la bocca scura al centro del campo libero a nord delle arcate delle Procuratie, accanto al bacino Orseolo. VPC lo chiama campo Rusolo, l’altro nome del campo."
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "campo-san-fantin-west",
+      "kind": "wellhead",
+      "name": {
+        "en": "Wellhead, Campo San Fantin, west",
+        "it": "Vera da pozzo, campo San Fantin, a ovest"
+      },
+      "vpc": "-OfnCldS847y6uaDNIAL",
+      "code": "SM014W",
+      "pixel": [
+        906.6,
+        851.2
+      ],
+      "coordinate": [
+        12.333933,
+        45.433849
+      ],
+      "placement": "print-offset",
+      "reading": {
+        "en": "A small block with a dark mouth in the open ground west of the church the woodcut labels S. Fantin. On the print it lies about 19 proof pixels west of the church. It stands in the present-day campo, in front of the church, 7 m west of the campo’s centre to clear the church’s side chapel.",
+        "it": "Un piccolo blocco con la bocca scura nello spazio libero a ovest della chiesa che la xilografia indica come S. Fantin. Sulla stampa si trova circa 19 pixel della prova a ovest della chiesa. È collocata nel campo attuale, davanti alla chiesa, 7 m a ovest del centro del campo per lasciare libera la cappella laterale."
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "campo-san-fantin-south",
+      "kind": "wellhead",
+      "name": {
+        "en": "Wellhead, Campo San Fantin, south",
+        "it": "Vera da pozzo, campo San Fantin, a sud"
+      },
+      "vpc": "-OfnCvGlhovDT2jlYZtU",
+      "code": "SM016W",
+      "pixel": [
+        917.7,
+        864.0
+      ],
+      "coordinate": [
+        12.33392,
+        45.43366
+      ],
+      "placement": "print-offset",
+      "reading": {
+        "en": "A second block with a dark mouth south-west of the church front of S. Fantin, about 13 proof pixels below the first. VPC names it after the Teatro La Fenice, which was built on this side of the campo only in 1792. The ground south of the church is built in the 1500 model, so the wellhead stands in the campo’s southern arm, about 20 m south of the other.",
+        "it": "Un secondo blocco con la bocca scura a sud-ovest della facciata di S. Fantin, circa 13 pixel della prova più in basso del primo. VPC lo intitola al Teatro La Fenice, costruito su questo lato del campo solo nel 1792. Nel modello del 1500 il terreno a sud della chiesa è edificato, quindi la vera è collocata nel braccio meridionale del campo, circa 20 m a sud dell’altra."
+      },
+      "confidence": "medium"
+    },
+    {
+      "id": "campo-san-geremia",
+      "kind": "wellhead",
+      "name": {
+        "en": "Wellhead, Campo San Geremia",
+        "it": "Vera da pozzo, campo San Geremia"
+      },
+      "vpc": "-OfnL9nHCNHcuQf0GdIx",
+      "code": "CN110W",
+      "pixel": [
+        694.0,
+        402.7
+      ],
+      "coordinate": [
+        12.32495,
+        45.443039
+      ],
+      "placement": "campo-centre",
+      "reading": {
+        "en": "A clear block with a dark mouth in the middle of the large open campo north of the church, the woodcut’s S. geremia, and west of its bell tower.",
+        "it": "Un blocco ben leggibile con la bocca scura al centro del grande campo libero a nord della chiesa, S. geremia nella xilografia, e a ovest del suo campanile."
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "campo-san-provolo",
+      "kind": "wellhead",
+      "name": {
+        "en": "Wellhead, Campo San Provolo",
+        "it": "Vera da pozzo, campo San Provolo"
+      },
+      "vpc": "513",
+      "code": "CS080W",
+      "pixel": [
+        1682.0,
+        914.2
+      ],
+      "coordinate": [
+        12.3425891,
+        45.4351597
+      ],
+      "placement": "osm-well",
+      "osm": 4437784743,
+      "reading": {
+        "en": "A block with a dark mouth in the small open campo below the inscription S PROVOLO. OpenStreetMap maps one wellhead in the present-day campo, node 4437784743. It stands 0.8 m west of that node, so that its step clears the 1500 wall beside it.",
+        "it": "Un blocco con la bocca scura nel piccolo campo libero sotto la scritta S PROVOLO. OpenStreetMap riporta una vera nel campo attuale, il nodo 4437784743. È collocata 0,8 m a ovest del nodo, perché il suo gradino non tocchi il muro del 1500 accanto."
+      },
+      "confidence": "medium"
+    },
+    {
+      "id": "campo-santa-giustina",
+      "kind": "wellhead",
+      "name": {
+        "en": "Wellhead, Campo Santa Giustina",
+        "it": "Vera da pozzo, campo Santa Giustina"
+      },
+      "vpc": "499",
+      "alsoVpc": "732",
+      "code": "CS064W",
+      "pixel": [
+        1961.1,
+        749.7
+      ],
+      "coordinate": [
+        12.34628,
+        45.438012
+      ],
+      "placement": "print-offset",
+      "reading": {
+        "en": "A block with a dark mouth on a low platform in the campo below the church the woodcut labels S. iustina, about 44 proof pixels east of the flat deck drawn as Ponte al campo Santa Giustina in the 1500 bridges. That offset puts it about 40 m east of the bridge, in the campo in front of the church.",
+        "it": "Un blocco con la bocca scura su una bassa piattaforma nel campo sotto la chiesa che la xilografia indica come S. iustina, circa 44 pixel della prova a est dell’impalcato piano registrato come ponte al campo Santa Giustina tra i ponti del 1500. Lo scostamento la colloca circa 40 m a est del ponte, nel campo davanti alla chiesa."
+      },
+      "confidence": "medium"
+    },
+    {
+      "id": "campo-santa-margherita-north",
+      "kind": "wellhead",
+      "name": {
+        "en": "Wellhead, Campo Santa Margherita, north",
+        "it": "Vera da pozzo, campo Santa Margherita, a nord"
+      },
+      "vpc": "-OfnX2vpgv_VO6-DxucZ",
+      "code": "DD222W",
+      "pixel": [
+        495.7,
+        685.9
+      ],
+      "coordinate": [
+        12.3239709,
+        45.4347295
+      ],
+      "placement": "osm-well",
+      "osm": 5368105263,
+      "reading": {
+        "en": "The northern of two blocks with dark mouths along the long campo beside the inscription S. Margarita. OpenStreetMap maps two wellheads in the present-day campo, and this is the northern one, node 5368105263.",
+        "it": "Il più settentrionale dei due blocchi con la bocca scura lungo il campo allungato accanto alla scritta S. Margarita. OpenStreetMap riporta due vere nel campo attuale, e questa è quella a nord, il nodo 5368105263."
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "campo-santa-margherita-south",
+      "kind": "wellhead",
+      "name": {
+        "en": "Wellhead, Campo Santa Margherita, south",
+        "it": "Vera da pozzo, campo Santa Margherita, a sud"
+      },
+      "vpc": "-OfnXCZCgQ8hSKbK7bPd",
+      "code": "DD222W",
+      "pixel": [
+        485.4,
+        701.2
+      ],
+      "coordinate": [
+        12.3237699,
+        45.4344054
+      ],
+      "placement": "osm-well",
+      "osm": 5368105262,
+      "reading": {
+        "en": "The southern of the two blocks, lower and further west on the print. It stands on the southern of the two present-day wellheads in OpenStreetMap, node 5368105262.",
+        "it": "Il più meridionale dei due blocchi, più in basso e più a ovest sulla stampa. È collocata sulla più meridionale delle due vere attuali in OpenStreetMap, il nodo 5368105262."
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "campo-santa-maria-formosa-east",
+      "kind": "wellhead",
+      "name": {
+        "en": "Wellhead, Campo Santa Maria Formosa, east",
+        "it": "Vera da pozzo, campo Santa Maria Formosa, a est"
+      },
+      "vpc": "491",
+      "code": null,
+      "pixel": [
+        1600.2,
+        776.7
+      ],
+      "coordinate": [
+        12.341356,
+        45.43702
+      ],
+      "placement": "print-offset",
+      "reading": {
+        "en": "The lowest of three wellheads the woodcut draws on raised paved platforms in the campo, with drain grates beside them. It lies about 28 proof pixels east of the church the print labels S.M. formosa, which puts it about 27 m east of the church’s centre, beside its east end.",
+        "it": "La più bassa delle tre vere che la xilografia disegna su piattaforme lastricate rialzate nel campo, con le grate di scolo accanto. Si trova circa 28 pixel della prova a est della chiesa che la stampa indica come S.M. formosa, quindi circa 27 m a est del centro della chiesa, accanto alla sua testata orientale."
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "campo-santa-maria-formosa-middle",
+      "kind": "wellhead",
+      "name": {
+        "en": "Wellhead, Campo Santa Maria Formosa, middle",
+        "it": "Vera da pozzo, campo Santa Maria Formosa, al centro"
+      },
+      "vpc": "493",
+      "code": null,
+      "pixel": [
+        1581.3,
+        751.5
+      ],
+      "coordinate": [
+        12.341025,
+        45.437317
+      ],
+      "placement": "print-offset",
+      "reading": {
+        "en": "The middle wellhead, on a large lozenge-shaped platform north of the church. It lies about 20 proof pixels above the church on the print, which puts it about 31 m north of the church’s centre, in the middle of the campo.",
+        "it": "La vera centrale, su una grande piattaforma a losanga a nord della chiesa. Sulla stampa si trova circa 20 pixel della prova sopra la chiesa, quindi circa 31 m a nord del centro della chiesa, al centro del campo."
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "campo-santa-maria-formosa-north",
+      "kind": "wellhead",
+      "name": {
+        "en": "Wellhead, Campo Santa Maria Formosa, north",
+        "it": "Vera da pozzo, campo Santa Maria Formosa, a nord"
+      },
+      "vpc": "494",
+      "code": null,
+      "pixel": [
+        1565.5,
+        734.9
+      ],
+      "coordinate": [
+        12.34077,
+        45.437511
+      ],
+      "placement": "print-offset",
+      "reading": {
+        "en": "The highest of the three, on its own platform toward the north-west end of the campo. Its offset on the print puts it about 53 m north and 18 m west of the church’s centre.",
+        "it": "La più alta delle tre, su una propria piattaforma verso l’estremità nord-ovest del campo. Lo scostamento sulla stampa la colloca circa 53 m a nord e 18 m a ovest del centro della chiesa."
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "campo-santi-apostoli",
+      "kind": "wellhead",
+      "name": {
+        "en": "Wellhead, Campo Santi Apostoli",
+        "it": "Vera da pozzo, campo Santi Apostoli"
+      },
+      "vpc": "519",
+      "code": null,
+      "pixel": [
+        1303.1,
+        550.8
+      ],
+      "coordinate": [
+        12.336554,
+        45.44031
+      ],
+      "placement": "print-offset",
+      "reading": {
+        "en": "A wellhead on a lozenge-shaped platform just above the inscription apostoli, in the campo south of the domed chapel. The print puts it about 23 m south of the chapel. It stands in the open campo south-west of the church, 22 m south of the church’s centre.",
+        "it": "Una vera su una piattaforma a losanga appena sopra la scritta apostoli, nel campo a sud della cappella con la cupola. La stampa la colloca circa 23 m a sud della cappella. È collocata nel campo libero a sud-ovest della chiesa, 22 m a sud del centro della chiesa."
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "campo-san-giacomo-dall-orio",
+      "kind": "wellhead",
+      "name": {
+        "en": "Wellhead, Campo San Giacomo dall’Orio",
+        "it": "Vera da pozzo, campo San Giacomo dall’Orio"
+      },
+      "vpc": "526",
+      "code": null,
+      "pixel": [
+        860.1,
+        503.1
+      ],
+      "coordinate": [
+        12.327741,
+        45.440017
+      ],
+      "placement": "print-offset",
+      "reading": {
+        "en": "A clear block with a dark mouth in the open campo east of the church the woodcut labels S. Iacomo. Its offset on the print puts it about 24 m east and 12 m south of the church’s centre.",
+        "it": "Un blocco ben leggibile con la bocca scura nel campo libero a est della chiesa che la xilografia indica come S. Iacomo. Lo scostamento sulla stampa la colloca circa 24 m a est e 12 m a sud del centro della chiesa."
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "campo-sant-aponal",
+      "kind": "wellhead",
+      "name": {
+        "en": "Wellhead, Campo Sant’Aponal",
+        "it": "Vera da pozzo, campo Sant’Aponal"
+      },
+      "vpc": "524",
+      "code": null,
+      "pixel": [
+        1047.6,
+        637.0
+      ],
+      "coordinate": [
+        12.332344,
+        45.437821
+      ],
+      "placement": "campo-centre",
+      "reading": {
+        "en": "A wellhead on a lozenge-shaped platform filling the small campo south-west of the church the woodcut labels S. apona.",
+        "it": "Una vera su una piattaforma a losanga che occupa il piccolo campo a sud-ovest della chiesa che la xilografia indica come S. apona."
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "campo-santa-maria-mater-domini",
+      "kind": "wellhead",
+      "name": {
+        "en": "Wellhead, Campo Santa Maria Mater Domini",
+        "it": "Vera da pozzo, campo Santa Maria Mater Domini"
+      },
+      "vpc": "525",
+      "code": null,
+      "pixel": [
+        1006.7,
+        553.4
+      ],
+      "coordinate": [
+        12.3304642,
+        45.4396911
+      ],
+      "placement": "osm-well",
+      "osm": 5619375679,
+      "reading": {
+        "en": "A small block with a dark mouth in a light open space beside the inscription for Santa Maria Mater Domini, among dense roofs. It could also be read as a chimney on a low roof. OpenStreetMap maps one wellhead in the present-day campo, node 5619375679.",
+        "it": "Un piccolo blocco con la bocca scura in uno spazio libero chiaro accanto alla scritta di Santa Maria Mater Domini, tra tetti fitti. Si potrebbe leggere anche come un comignolo su un tetto basso. OpenStreetMap riporta una vera nel campo attuale, il nodo 5619375679."
+      },
+      "confidence": "medium"
+    },
+    {
+      "id": "campo-san-luca-flagstaff",
+      "kind": "flagstaff",
+      "name": {
+        "en": "Flagstaff, Campo San Luca",
+        "it": "Antenna portastendardo, campo San Luca"
+      },
+      "vpc": "-OfizsGPb3ag4_xJAZ5U",
+      "code": null,
+      "pixel": [
+        1125.5,
+        755.9
+      ],
+      "coordinate": [
+        12.33524,
+        45.435831
+      ],
+      "placement": "pedestal-centre",
+      "reading": {
+        "en": "A tall mast flying a banner rises from a pedestal in the open campo, with a wellhead on its platform to the east. The pedestal’s foot is read here. VPC traces only the banner and names it the San Luca flagstaff pedestal.",
+        "it": "Un’alta antenna con uno stendardo si alza da un basamento nel campo libero, con una vera sulla sua piattaforma a est. Qui si legge il piede del basamento. VPC traccia solo lo stendardo e lo chiama pilo portastendardo di San Luca."
+      },
+      "confidence": "high"
+    }
+  ],
+  "holds": [
+    {
+      "id": "campo-dei-do-pozzi",
+      "name": {
+        "en": "Wellhead, Campo dei Do Pozzi",
+        "it": "Vera da pozzo, campo dei Do Pozzi"
+      },
+      "vpc": "-Ofi8Md5dPWdwAwLGRFy",
+      "code": "CS061W",
+      "pixel": [
+        2147.4,
+        891.0
+      ],
+      "pixelSource": "vpc",
+      "reason": "not-confirmed",
+      "note": {
+        "en": "The tracing falls on the edge of a roof beside a long open space. No block with a dark mouth is drawn there, and the open space cannot be matched to the campo on the print.",
+        "it": "Il tracciato cade sul bordo di un tetto accanto a un lungo spazio libero. Lì non è disegnato alcun blocco con la bocca scura, e sulla stampa lo spazio libero non si può far corrispondere al campo."
+      }
+    },
+    {
+      "id": "campo-san-fantin-north",
+      "name": {
+        "en": "Wellhead, Campo San Fantin, north",
+        "it": "Vera da pozzo, campo San Fantin, a nord"
+      },
+      "vpc": "-OfnCdEkc_KnrsslBT8j",
+      "code": "SM014W",
+      "pixel": [
+        942.6,
+        844.6
+      ],
+      "pixelSource": "vpc",
+      "reason": "not-confirmed",
+      "note": {
+        "en": "The tracing falls on the roof of the church of S. Fantin. A small block at the ridge may be a chimney or a wellhead behind the church. The two San Fantin wellheads that are drawn stand west and south-west of the church.",
+        "it": "Il tracciato cade sul tetto della chiesa di S. Fantin. Un piccolo blocco sul colmo può essere un comignolo o una vera dietro la chiesa. Le due vere di San Fantin disegnate stanno a ovest e a sud-ovest della chiesa."
+      }
+    },
+    {
+      "id": "ghetto",
+      "name": {
+        "en": "Wellhead, Ghetto",
+        "it": "Vera da pozzo, Ghetto"
+      },
+      "vpc": "-KFs9Yqfri2E_YnCK99F",
+      "code": null,
+      "pixel": [
+        821.0,
+        356.3
+      ],
+      "pixelSource": "vpc",
+      "reason": "not-confirmed",
+      "note": {
+        "en": "The tracing falls on the inner façade of the ring of houses on the island of the Ghetto Nuovo, below the inscription S. Hieronymus. No wellhead is drawn in the court the ring encloses. The island became the Ghetto only in 1516.",
+        "it": "Il tracciato cade sulla facciata interna dell’anello di case dell’isola del Ghetto Nuovo, sotto la scritta S. Hieronymus. Nella corte chiusa dall’anello non è disegnata alcuna vera. L’isola divenne il Ghetto solo nel 1516."
+      }
+    },
+    {
+      "id": "madonna-dell-orto",
+      "name": {
+        "en": "Wellhead, Madonna dell’Orto",
+        "it": "Vera da pozzo, Madonna dell’Orto"
+      },
+      "vpc": "520",
+      "code": null,
+      "pixel": [
+        1137.7,
+        397.8
+      ],
+      "pixelSource": "vpc",
+      "reason": "not-a-wellhead",
+      "note": {
+        "en": "The tracing falls on the arch the 1500 bridges record as Ponte Madonna dell’Orto, at proof pixel 1134, 396. No wellhead is drawn beside it.",
+        "it": "Il tracciato cade sull’arco che i ponti del 1500 registrano come ponte Madonna dell’Orto, al pixel della prova 1134, 396. Accanto non è disegnata alcuna vera."
+      }
+    },
+    {
+      "id": "santa-lucia",
+      "name": {
+        "en": "Wellhead, Santa Lucia",
+        "it": "Vera da pozzo, Santa Lucia"
+      },
+      "vpc": "521",
+      "code": null,
+      "pixel": [
+        453.8,
+        531.7
+      ],
+      "pixelSource": "vpc",
+      "reason": "no-present-position",
+      "note": {
+        "en": "The print draws a clear wellhead in front of the church labelled S. Lucia, on the Grand Canal. The church and its campo were demolished for the railway station from 1861, so no present-day campo or wellhead gives a position.",
+        "it": "La stampa disegna una vera ben leggibile davanti alla chiesa indicata come S. Lucia, sul Canal Grande. La chiesa e il suo campo furono demoliti per la stazione ferroviaria dal 1861, quindi nessun campo o vera attuale dà una posizione."
+      }
+    },
+    {
+      "id": "corte-de-le-gorne",
+      "name": {
+        "en": "Wellhead, Corte de le Gorne",
+        "it": "Vera da pozzo, corte de le Gorne"
+      },
+      "vpc": "498",
+      "code": "CS059W",
+      "pixel": [
+        2222.4,
+        903.6
+      ],
+      "pixelSource": "vpc",
+      "reason": "not-confirmed",
+      "note": {
+        "en": "A tall narrow shape with a rounded top stands in the strip along the Arsenale wall. It is twice as tall as the other wellheads on the print and could be a post, a shrine or a wellhead with an iron frame for its pulley.",
+        "it": "Una forma alta e stretta con la sommità arrotondata si trova nella striscia lungo il muro dell’Arsenale. È alta il doppio delle altre vere della stampa e potrebbe essere un palo, un capitello votivo o una vera con il telaio in ferro per la carrucola."
+      }
+    }
+  ]
+}
