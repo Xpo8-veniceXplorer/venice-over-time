@@ -20,6 +20,7 @@ import { LandmarkGeometry } from './landmark-geometry.js'
 import { attachGroundShadows } from './ground-relief.js'
 import { donatoId } from './murano-donato.js'
 import { appearanceFor } from './period-materials.js'
+import { attachPeriodGround } from './period-ground.js'
 
 const altinumHall = 'altinum-episcopal-church'
 const foundationWidth = 4
@@ -211,7 +212,10 @@ export function createPeriodSceneLayer({ eraId, grade, reading, arcades = '', wa
     })(map, scene, origin, scale) : undefined
     const removeShadows = grade ? undefined : attachGroundShadows(map, scene, origin, scale, earlyShadowCasters,
       extrusionGround, relief ? lngLat => reliefHeight(eraId, water, lngLat, sites) : undefined)
+    // The medieval city's trodden ground at its true size (src/period-ground.js).
+    const removeGround = grade ? undefined : attachPeriodGround(map, eraId, origin, scale)
     return () => {
+      removeGround?.()
       removeShadows?.()
       removeRoofs?.()
     }
