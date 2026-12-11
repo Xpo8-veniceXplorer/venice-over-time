@@ -699,6 +699,36 @@ test('a bridge across the edge of the city model is cut at the edge', async () =
   dispose()
 })
 
+test('an iron or stone bridge recorded flat lies as a smooth deck at the flat rise, in its own colours', async () => {
+  const at = ([x, y]) => [12.335 + x / 78117, 45.435 + y / 111132]
+  const tile = { z: 14, x: 1, y: 1 }
+  const deck = y => ({ type: 'Polygon', coordinates: [[[0, y], [12, y], [12, y + 3], [0, y + 3], [0, y]].map(at)] })
+  const map = new FakeMap({ zoom: 16, layers: { 'city-period-bridges': {}, 'city-period-bridge-outlines': {} }, features: [
+    { source: 'venice', id: 21, tile, properties: { class: 'bridge' }, geometry: deck(0) },
+    { source: 'venice', id: 22, tile, properties: { class: 'bridge' }, geometry: deck(40) },
+  ] })
+  // An iron passerella and a stone slab, both recorded flat and without parapets.
+  const forms = new Map([[21, { material: 'iron', profile: 'flat', parapets: 'none' }], [22, { material: 'stone', profile: 'flat', parapets: 'none' }]])
+  const scene = new Scene()
+  const dispose = attachBridgeDecks(/** @type {any} */ (map), scene, origin, scale, [], forms,
+    { layer: 'city-period-bridges', outlines: 'city-period-bridge-outlines' })
+  await settle()
+  const [mesh] = scene.children.filter(child => child instanceof Mesh)
+  const [positions, colours] = ['position', 'color'].map(name => [...(mesh?.geometry.getAttribute(name).array ?? [])])
+  const near = y => Array.from({ length: positions.length / 3 }, (_, i) => i)
+    .filter(i => Math.abs(positions[i * 3 + 1] - y - 1.5) < 3)
+  const top = vertices => Math.max(...vertices.map(i => positions[i * 3 + 2]))
+  const has = (vertices, hex) => vertices.some(i => coloured(colours.slice(i * 3, i * 3 + 3), hex).length === 1)
+  const [iron, stone] = [near(0), near(40)]
+  assert.ok(iron.length && stone.length, 'both bridges')
+  // Neither climbs the stepped flights of an arched bridge.
+  assert.ok(Math.abs(top(iron) - timberRise('flat', 12)) < 0.05, `iron crown ${top(iron)}`)
+  assert.ok(Math.abs(top(stone) - timberRise('flat', 12)) < 0.05, `stone crown ${top(stone)}`)
+  assert.ok(has(iron, '#655a4a'), 'iron sides')
+  assert.ok(has(stone, '#bab3a7') && !has(stone, '#9a7a58'), 'a stone deck, not timber planking')
+  dispose()
+})
+
 test('a period edition builds only its own bridges, iron ones stepped, and its period outlines from their source', async () => {
   const at = ([x, y]) => [12.335 + x / 78117, 45.435 + y / 111132]
   const tile = { z: 14, x: 1, y: 1 }

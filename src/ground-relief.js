@@ -331,13 +331,14 @@ function stoneSteps(length, rise) {
  * @param {number[]} positions
  * @param {number[]} colours
  * @param {'flat' | 'ramped' | 'arched'} [timber]
- * @param {{paths?: number[][][], shores?: number[][][], parapets?: string, iron?: boolean}} [options] `paths`: the map's footpaths
+ * @param {{paths?: number[][][], shores?: number[][][], parapets?: string, iron?: boolean, stone?: boolean}} [options] `paths`: the map's footpaths
  *   over bridges, and `shores`: the shore lines, with the water on their right, both as lines in metres.
  *   `parapets`: `walls` or `rails` along the sides of a rising deck, and none otherwise.
- *   `iron`: a stepped deck with its sides, arch and parapets in iron.
+ *   `iron`: a stepped deck with its sides, arch and parapets in iron. With a flat or ramped `timber` profile, an iron or `stone`
+ *   bridge lies as a smooth deck instead: an iron one with iron sides on posts, a stone one a slab without posts.
  * @returns {number} The length spanned.
  */
-export function bridgeDeck(parts, positions, colours, timber, { paths = [], shores = [], parapets, iron = false } = {}) {
+export function bridgeDeck(parts, positions, colours, timber, { paths = [], shores = [], parapets, iron = false, stone = false } = {}) {
   const rings = parts.map(ring => ring.length > 1 && ring[0][0] === ring.at(-1)[0] && ring[0][1] === ring.at(-1)[1]
     ? ring.slice(0, -1) : ring).filter(ring => ring.length >= 3)
   const points = rings.flat()
@@ -408,7 +409,7 @@ export function bridgeDeck(parts, positions, colours, timber, { paths = [], shor
   }
   const cuts = water.flatMap(([from, to]) => Array.from({ length: archSegments + 1 }, (_, k) => from + (to - from) * k / archSegments))
   const planks = Math.max(4, Math.round(length / bridgeTread))
-  const slices = (smooth ? Array.from({ length: planks }, (_, i) => ({ from: length * i / planks, to: length * (i + 1) / planks, z: 0, colour: timberDeckColour }))
+  const slices = (smooth ? Array.from({ length: planks }, (_, i) => ({ from: length * i / planks, to: length * (i + 1) / planks, z: 0, colour: stone ? deckColour : timberDeckColour }))
     : stepped ? stoneSteps(length, rise) : [{ from: 0, to: length, z: flatDeck, colour: deckColour }])
     .map(slice => ({ ...slice, from: start + slice.from, to: start + slice.to }))
     // Each slice ends at a shore, so its sides stand either on the street or over the water. Over the water
@@ -445,7 +446,7 @@ export function bridgeDeck(parts, positions, colours, timber, { paths = [], shor
   slices.forEach((slice, i) => {
     for (const ring of rings) treadPiece(ring, slice, slices[i + 1])
   })
-  for (const [from, to] of smooth ? water : []) {
+  for (const [from, to] of smooth && !stone ? water : []) {
     const bents = Math.max(1, Math.ceil((to - from) / bentSpacing))
     for (let bent = 0; bent < bents; bent++) posts(from + (to - from) * (bent + 0.5) / bents)
   }
@@ -463,7 +464,7 @@ export function bridgeDeck(parts, positions, colours, timber, { paths = [], shor
     for (const v of sides) {
       const corners = [at(s - half, v - half), at(s + half, v - half), at(s + half, v + half), at(s - half, v + half)]
       const top = Math.min(...corners.map(surface))
-      corners.forEach((corner, i) => wall(corner, corners[(i + 1) % 4], -quayDepth, top, -quayDepth, top, timberFasciaColour))
+      corners.forEach((corner, i) => wall(corner, corners[(i + 1) % 4], -quayDepth, top, -quayDepth, top, iron ? ironColour : timberFasciaColour))
     }
   }
 
@@ -518,7 +519,7 @@ export function bridgeDeck(parts, positions, colours, timber, { paths = [], shor
   function plankPiece(ring, piece, from, to) {
     for (const [a, b, c] of ShapeUtils.triangulateShape(piece.map(([x, y]) => new Vector2(x, y)), [])) {
       for (const index of [a, b, c]) positions.push(piece[index][0], piece[index][1], surface(piece[index]))
-      for (let vertex = 0; vertex < 3; vertex++) colours.push(...timberDeckColour)
+      for (let vertex = 0; vertex < 3; vertex++) colours.push(...(stone ? deckColour : timberDeckColour))
     }
     for (let i = 0; i < piece.length; i++) {
       const a = piece[i]
@@ -527,7 +528,7 @@ export function bridgeDeck(parts, positions, colours, timber, { paths = [], shor
       const [ta, tb] = [surface(a), surface(b)]
       const [ba, bb] = [Math.max(0, ta - timberFascia), Math.max(0, tb - timberFascia)]
       positions.push(a[0], a[1], ba, b[0], b[1], bb, b[0], b[1], tb, a[0], a[1], ba, b[0], b[1], tb, a[0], a[1], ta)
-      for (let vertex = 0; vertex < 6; vertex++) colours.push(...timberFasciaColour)
+      for (let vertex = 0; vertex < 6; vertex++) colours.push(...(iron ? ironColour : stone ? fasciaColour : timberFasciaColour))
       parapet(ring, a, b, ta, tb, from, to)
     }
   }
@@ -540,7 +541,7 @@ export function bridgeDeck(parts, positions, colours, timber, { paths = [], shor
     const span = Math.hypot(b[0] - a[0], b[1] - a[1])
     if (!stepped || !span || !['walls', 'rails'].includes(parapets) || Math.abs(along(b) - along(a)) < span * Math.SQRT1_2) return
     const [ta, tb] = [a, b].map(point => (smooth ? surface(point) : under(along(point))) + parapetHeight)
-    const colour = iron ? ironColour : smooth ? timberFasciaColour : fasciaColour
+    const colour = iron ? ironColour : smooth && !stone ? timberFasciaColour : fasciaColour
     if (parapets === 'rails') {
       wall(a, b, ta - railDepth, ta, tb - railDepth, tb, colour)
       // A post at every multiple of the spacing along the axis, so the parts of the deck share them.
@@ -672,8 +673,10 @@ export function attachBridgeDecks(map, scene, origin, scale, landmarks, forms,
           .map(({ local }) => local)
         // Today's bridges have stone parapets. A 1500 bridge has the parapets the woodcut shows, or none where they are
         // unclear, and a later one those its record gives.
-        bridgeDeck(local, positions, colours, form && form.material !== 'stone' && form.material !== 'iron' ? form.profile : undefined,
-          { paths: nearby(paths), shores: nearby(shores), parapets: form ? form.parapets : 'walls', iron: form?.material === 'iron' })
+        // A stone or iron bridge recorded flat or ramped lies as a smooth deck at that profile, like a timber one.
+        bridgeDeck(local, positions, colours, form && ((form.material !== 'stone' && form.material !== 'iron') || form.profile !== 'arched') ? form.profile : undefined,
+          { paths: nearby(paths), shores: nearby(shores), parapets: form ? form.parapets : 'walls', iron: form?.material === 'iron',
+            stone: form?.material === 'stone' })
       }
     },
   })
