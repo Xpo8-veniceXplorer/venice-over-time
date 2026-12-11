@@ -55,7 +55,7 @@ class MedievalWaterfrontTest(unittest.TestCase):
                 self.assertLess(abs(sum(p.area for p in polygons) - extent.area), .01)
                 self.assertLess(extent.symmetric_difference(self.extent).area, .01)
 
-    def test_modern_dredged_channels_are_excluded_before_900(self):
+    def test_modern_dredged_channels_are_excluded_on_the_natural_archipelago(self):
         # Independent Rivoalto review polygon. Allow one 10 m survey cell at the
         # simplified boundary. The previous terrain included 0.446 km² of this port.
         port = project(Polygon([(12.2985, 45.4335), (12.3030, 45.4440), (12.3110, 45.4445),
@@ -65,7 +65,7 @@ class MedievalWaterfrontTest(unittest.TestCase):
                    (12.3080, 45.4520), (12.2490, 45.4070)]
         kept = [(12.3270, 45.4280), (12.3020, 45.3530)]
         channels = {"2002": project(shape(load("early-lagoon/bathymetry-2002.json")["channels"]))}
-        for era in ("421", "c540", "c700", "c840"):
+        for era in ("421", "c540", "c700", "c840", "c1000"):
             channels[era] = next(geom for f, geom in self.terrain[era] if f["zone"] == "lagoon-channels")
         for era, geom in channels.items():
             with self.subTest(era=era):
@@ -93,14 +93,18 @@ class MedievalWaterfrontTest(unittest.TestCase):
                 zones = {feature["zone"] for feature, _ in terrain}
                 for zone in ("san-marco-basin", "medieval-grand-canal", "rialto-west-bank", "rialto-east-bank"):
                     self.assertEqual(zone in zones, era in FRONTAGES)
-                self.assertEqual("san-marco-tidal-basin" in zones, era == "c840")
+                self.assertEqual("san-marco-tidal-basin" in zones, era in ("c840", "c1000"))
                 # San Geminiano's burials and the San Moisè works put ground at San Marco from c. 700.
-                self.assertEqual("san-marco-settlement-ground" in zones, era in ("c700", "c840"))
-                self.assertEqual("rivoalto-channel" in zones, era in ("421", "c540", "c700", "c840"))
+                self.assertEqual("san-marco-settlement-ground" in zones, era in ("c700", "c840", "c1000"))
+                self.assertEqual("rivoalto-channel" in zones, era in ("421", "c540", "c700", "c840", "c1000"))
                 self.assertEqual("grand-canal-1500" in zones, era == "1500")
 
     def test_early_ducal_ground_faces_a_connected_tidal_basin(self):
-        terrain = self.terrain["c840"]
+        for era in ("c840", "c1000"):
+            with self.subTest(era=era):
+                self.check_ducal_ground_faces_a_connected_tidal_basin(self.terrain[era])
+
+    def check_ducal_ground_faces_a_connected_tidal_basin(self, terrain):
         ducal_footprints = union_all([
             project(geom) for site, geom in self.ducal.items()
             if site.startswith(("ducal-castrum", "ducal-first-"))

@@ -1,6 +1,6 @@
 # The lagoon before 1500
 
-This note covers the physical landscape and water for the six early editions (421, c. 540, c. 700, c. 840, c. 1200 and c. 1346), with 1500 as the tie-in. Settlements, buildings, quays, palisades and site-specific reclamation belong to the settlement notes. Grades follow the [accuracy standard](../../../docs/citywide-3d-delivery-plan.md#accuracy-standard). The model’s water and ground heights are in metres relative to the Punta della Salute tide-gauge zero of 1897 (ZMPS). Published observations retain their original vertical reference. A source label of “MSL” does not identify a levelling benchmark or reference period by itself.
+This note covers the physical landscape and water for the seven early editions (421, c. 540, c. 700, c. 840, c. 1000, c. 1200 and c. 1346), with 1500 as the tie-in. Settlements, buildings, quays, palisades and site-specific reclamation belong to the settlement notes. Grades follow the [accuracy standard](../../../docs/citywide-3d-delivery-plan.md#accuracy-standard). The model’s water and ground heights are in metres relative to the Punta della Salute tide-gauge zero of 1897 (ZMPS). Published observations retain their original vertical reference. A source label of “MSL” does not identify a levelling benchmark or reference period by itself.
 
 ## The water and land at each date
 
@@ -12,6 +12,7 @@ Water levels in this table are the working levels fitted to measured index point
 | c. 540 | About −0.90 m. A late-Roman transgression may have drowned the landward belt. A 6th-century Piave avulsion sends the Piave Vecchia into the northern lagoon. | C |
 | c. 700 | About −0.83 m. A contested reading has a brief 7th-century fall that exposed lagoon floors. | C |
 | c. 840 | About −0.77 m. Rivoalto is an archipelago of marsh islands. The ducal seat had moved from Metamauco to Rivoalto around 811. The old site of Metamauco remains unlocated. The Piave Vecchia probably still enters the northern lagoon. [Castagnetti](https://www.treccani.it/enciclopedia/insediamenti-e-populi_(Storia-di-Venezia)/) | C |
+| c. 1000 | About −0.70 m. The natural islands of c. 840 remain, and made ground of 864–1000 joins them, with Pietro Tribuno's civitas strip on the San Marco basin. Salt pans and mill lakes close water at the margins, none documented before 958. The Piave Vecchia probably still enters the northern lagoon; the Brenta does not yet. [Island geography](pre1000/island-geography.md#c-1000) · [Land and water](pre1000/land-and-water-use.md) | C |
 | c. 1200 | About −0.62 m. After 1143 the Brenta enters at the S. Ilario delta and, at times, at Fusina. The Sile builds deltas toward Torcello. Old Metamauco is abandoned. | C |
 | c. 1346 | About −0.56 m. The Brenta mouth was turned south in 1324, and the mainland-edge embankment was begun in 1330. Surges were frequent in 1250–1350. S. Nicolò faces east and S. Erasmo is open. | C |
 | 1500 | About −0.65 m. Fusina was closed in 1438–1439, and the Brenta was sent toward Malamocco in 1452. The Brenta Nova is under construction (1488–1507). The S. Nicolò channel bends south. The northern monasteries are being abandoned. | B where the woodcut shows it, C otherwise |
@@ -81,6 +82,7 @@ For 421 and c. 540 there is no dated central counterpart to the San Francesco ob
 | c. 540 | −1.09 to −0.71 | −1.09 to −0.71 | −0.91 to −0.80 | −1.07 to −0.80 |
 | c. 700 | −1.03 to −0.63 | −1.02 to −0.64 | −0.85 to −0.80 | −1.01 to −0.73 |
 | c. 840 | −0.99 to −0.56 | −0.96 to −0.58 | −0.79 to −0.76 | −0.96 to −0.67 |
+| c. 1000 | −0.94 to −0.47 | −0.89 to −0.52 | −0.79 to −0.69 | −0.90 to −0.60 |
 | c. 1200 | −0.89 to −0.35 | −0.81 to −0.43 | −0.78 to −0.59 | −0.83 to −0.49 |
 | c. 1346 | −0.85 to −0.27 | −0.74 to −0.37 | −0.78 to −0.52 | −0.78 to −0.42 |
 
@@ -96,6 +98,7 @@ The levels are grade C: measured index points of grade A for position and age, c
 | c. 540 | −0.90 | −1.09 to −0.71 | −1.27 to −0.53 | 1.2 m | Rows 585, 597, 616 |
 | c. 700 | −0.83 | −1.03 to −0.63 | −1.23 to −0.43 | 1.2 m | Rows 586, 599, 616 |
 | c. 840 | −0.77 | −0.99 to −0.56 | −1.20 to −0.34 | 1.1 m | Rows 586, 599, 600, 616, 618 |
+| c. 1000 | −0.70 | −0.94 to −0.47 | −1.17 to −0.23 | 1.0 m | Rows 586, 587, 595 |
 | c. 1200 | −0.62 | −0.89 to −0.35 | −1.15 to −0.09 | 1.0 m | Rows 596, 619 |
 | c. 1346 | −0.56 | −0.85 to −0.27 | −1.14 to +0.03 | 0.9 m | Row 613 |
 | 1500 | −0.65 | −0.8 to −0.45 | — | 1.0 m | Not derived. The reference keeps its back-calculation from later stair and algae-line evidence |
@@ -193,6 +196,8 @@ The contested Treporti ridge appears under Contested readings below. No physical
 
 **The islands before 900.** The [island-geography note](pre1000/island-geography.md#4-emerged-ground-by-edition) measured Ammerman's map of the early archipelago on Gelichi's reproduction: about 78 ha of firm ground and 89 ha of marsh, densest in the Grand Canal bend and on the left bank from Rialto to San Zaccaria, with marsh in the west and in Castello and a Grand Canal 60–100 m wide north of Rialto and 130–150 m to the south. The editions before 900 draw the islands to those areas and widths, round the parishes and excavations the note places on natural ground, without tracing the map or following the c. 1200 canals. In c. 700 and c. 840 the Rialto group has about 70 ha of firm ground and 83 ha of marsh in 19 islands, against 268 ha in 93 islands in the earlier proxy, which grew the islands from the c. 1200 town. The later Giudecca stays tidal flat under the Dorsoduro flats. Position C for the pattern; outlines, areas, heights and dates D. [Method](../../data/early-lagoon/README.md#before-900-rounded-outlines-the-2002-channels-and-the-rivoalto-archipelago)
 
+**The islands at c. 1000.** The natural islands of c. 840 stay as they were, and the note's 25–50 ha of made ground join them at +0.45 m, close to the floor of c. 1000 at Sant'Agostin: Pietro Tribuno's civitas strip from the ducal ground to Santa Maria Zobenigo, eastern Dorsoduro along the Giudecca canal, the reclamations towards Castello, the small Rialto island round San Giovanni Elemosinario, the upper bend, Luprio round San Giacomo dall'Orio and the strips the Grand Canal's banks gain. The Rialto group then has about 70 ha of firm ground, 33 ha of made ground and 72 ha of marsh, and the Grand Canal narrows to 58–84 m north of Rialto and 116–122 m to the south. About 11 ha of lakes and ponds, one salt-pan complex of about 12 ha on the Luprio margin, three at Murano and the mill lake of San Giorgio are closed water. No made ground lies where the research puts no houses before 1000. Position C where a text or parish places the ground; outlines, areas and heights D. [Method](../../data/early-lagoon/README.md#c-1000-the-archipelago-with-its-made-ground)
+
 **The Grand Canal.** No peer-reviewed source found here describes its natural origin. *Rivoalto* is read as "deep channel", often called a Brenta branch (secondary, unverified). [Italian Wikipedia](https://it.m.wikipedia.org/wiki/Rialto_(Venezia)). An older alluvial channel lies beneath the city. [Madricardo & Donnici 2014](https://doi.org/10.1016/j.ancene.2014.11.001). Donnici et al. found no change in lagoon-sediment thickness to mark a buried Pleistocene riverbed north-west of Venice (search excerpt). Main lagoon channels can inherit older river courses, and Venice sits on the Lido flood-tidal delta. [Bondesan 2017](https://link.springer.com/chapter/10.1007/978-3-319-26194-2_15). Model it as a natural tidal channel of the Lido basin, grade C before 1500. In 1500 use the woodcut, grade B, and the 1557 city plan as a later check, grade C.
 
 **Surface heights.** These are illustrative modelling thresholds in metres ZMPS. Marsh extends from the working scenario to 0.30 m above it, and the mudflat band extends 0.50 m below it. The raised-ground column gives an illustrative 1 m benchmark for higher ground. It does not give the elevation of excavated occupation surfaces.
@@ -203,6 +208,7 @@ The contested Treporti ridge appears under Contested readings below. No physical
 | c. 540 | −0.90 | −0.90 to −0.60 | −1.40 to −0.90 | +0.10 |
 | c. 700 | −0.83 | −0.83 to −0.53 | −1.33 to −0.83 | +0.17 |
 | c. 840 | −0.77 | −0.77 to −0.47 | −1.27 to −0.77 | +0.23 |
+| c. 1000 | −0.70 | −0.70 to −0.40 | −1.20 to −0.70 | +0.30 |
 | c. 1200 | −0.62 | −0.62 to −0.32 | −1.12 to −0.62 | +0.38 |
 | c. 1346 | −0.56 | −0.56 to −0.26 | −1.06 to −0.56 | +0.44 |
 | 1500 | −0.65 | −0.65 to −0.35 | −1.15 to −0.65 | +0.35 |
@@ -221,7 +227,7 @@ The contested Treporti ridge appears under Contested readings below. No physical
 | Regional LiDAR DTM | Regione del Veneto | Harmonised DTM | 5 m | Several flights | Not verified | [IDT2](https://idt2.regione.veneto.it/nuovo-dtm-derivato-da-dati-lidar/) |
 | CARG Foglio 128 Venezia | ISPRA; lagoon part by CNR-ISMAR | Geological map with subsurface, notes by Tosi et al. | 1:50,000 | 2007 | Not stated | [CNR record](http://eprints.bice.rm.cnr.it/10072/) · [ISMAR](https://www.ismar.cnr.it/cosa-facciamo/geologia-marina-e-paleoceanografia/cartografia/) |
 | CARG Foglio 148-149 Chioggia-Malamocco | ISPRA; CNR-ISMAR | Southern lagoon | 1:50,000 | 2007 | Not stated | [Notes](https://www.isprambiente.gov.it/Media/carg/note_illustrative/148-149_Chioggia.pdf) |
-| Province geology atlas | Provincia di Venezia (Vitturi, ed.) | Notes; geomorphological map; "the lagoon in Roman times" figure | 1:100,000 maps | 2011 | Not stated | [Page](https://politicheambientali.cittametropolitana.ve.it/pubblicazioni/atlante-geologico-della-provincia-di-venezia) · [PDF](https://politicheambientali.cittametropolitana.ve.it/sites/default/files/atlante_geologico_prima_parte.pdf) (not opened, over size limit) |
+| Province geology atlas | Provincia di Venezia (Vitturi, ed.) | Notes; geomorphological map; "the lagoon in Roman times" figure | 1:100,000 maps | 2011 | Not stated | [Page](https://politicheambientali.cittametropolitana.ve.it/pubblicazioni/atlante-geologico-della-provincia-di-venezia) · [PDF](https://politicheambientali.cittametropolitana.ve.it/sites/default/files/atlante_geologico_prima_parte.pdf) (read: p. 106, fig. 2.24 is Furlanetto's Roman-period interpretation after Canal; [landform gaps](gaps-lagoon-medieval-landforms.md#early-lagoon-province-atlas)) |
 | Borehole archive (L. 464/84) | ISPRA | Stratigraphy of boreholes over 30 m deep | Points | 1984– | Not stated | [MapServer](http://sgi2.isprambiente.it/arcgis/rest/services/servizi/indagini464/MapServer) |
 | Punta della Salute gauge | ISPRA | Annual mean sea level, ZMPS | Annual | 1872– | Not stated | [Indicator](https://climadat.isprambiente.it/wp-content/uploads/2024/01/Indicatore-Lmm-a-Venezia.pdf) |
 
@@ -321,7 +327,7 @@ The −1.4 ± 0.7 m Roman figure is from the 2022 comment. Fontana et al. 2017 g
 - **Donnici et al. 2011**, caranto depths under the city. Wiley.
 - **Primon & Mozzi 2014, "Torcello e la morfologia della laguna tra l'età romana e il medioevo"**, *Torcello scavata* 2, pp. 105–122. Regione del Veneto. [Record](https://www.research.unipd.it/handle/11577/3158182)
 - **Favero et al. 1988, *Morfologia storica della laguna di Venezia*** (cited by Schulz) and **Bondesan & Meneghel 2004, *Geomorfologia della provincia di Venezia*** (Esedra). Library copies.
-- **CARG Foglio 128 notes and map**, Tosi et al. 2007. CNR Solar and ISPRA.
+- **CARG Foglio 128 notes and map**, Tosi et al. 2007. Now read: the sheet's A–A′ section, borehole CARG 12 and the notes' figs. 42 and 47–59 locate the main evidence, but they do not fix a medieval shoreline ([landform gaps](gaps-lagoon-medieval-landforms.md#early-lagoon-carg-128)).
 - **Sabbadino maps.** Archivio di Stato di Venezia, S.E.A., disegni, Laguna nn. 9, 13, 14; Biblioteca Nazionale Marciana, mss. it. IV, 485 (=5350). Request scans and reuse terms.
 - **Zendrini 1811, *Memorie storiche***, plates of 1350 and 1400. Biblioteca Centrale di Ingegneria, Università di Padova.
 - **Tommasini et al. 1611 terrain model**, Università di Padova hydraulics group, and **Madricardo & Donnici palaeochannel layers**, CNR-ISMAR Venice. On request.

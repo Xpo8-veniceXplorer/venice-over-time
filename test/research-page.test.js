@@ -22,7 +22,7 @@ const fixture = {
 
 test('routes keep their filters and name their page', () => {
   assert.deepEqual(parseRoute('?tab=questions&era=1846&q=Fisola&status=archive'),
-    { page: 'browse', id: null, tab: 'questions', q: 'Fisola', era: '1846', district: '', type: '', status: 'archive', show: 0 })
+    { page: 'browse', id: null, tab: 'questions', q: 'Fisola', era: '1846', district: '', type: '', status: 'archive', show: 0, view: '', attr: '', exact: '' })
   assert.equal(parseRoute('?tab=nonsense').tab, 'sources')
   assert.deepEqual([parseRoute('?ae=giudecca%2F1846').page, parseRoute('?ae=giudecca%2F1846').id], ['ae', 'giudecca/1846'])
   assert.equal(routeHref({ note: 'research/notes/a.md', q: '', show: 0 }), '?note=research%2Fnotes%2Fa.md')
@@ -99,7 +99,7 @@ test('the built index links every source to the files that cite it and withholds
   for (const entry of [...index.notes, ...index.datasets].filter(item => item.rendered)) assert.ok(assets.has(noteFile(entry.path)), entry.path)
   assert.ok(index.datasets.some(entry => entry.rendered), 'a Markdown data file is rendered')
   assert.equal(index.places.find(place => place.id === 'ponte-di-rialto').forms.find(form => form.edition === '1500').grades, 'CCCBBB')
-  assert.equal(index.areaEditions.length, 126)
+  assert.equal(index.areaEditions.length, 129)
   for (const { key, stages } of index.areaEditions) {
     for (const stage of ['independent', 'archaeology']) {
       const decision = stages[stage]
@@ -172,4 +172,148 @@ test('priority questions appear first and point to the existing enquiry', () => 
     assert.ok(filterGaps(index, { ...parseRoute(''), q: gap.id }).includes(gap))
     if (gap.work.request) assert.ok(headings.has(gap.work.request), gap.id + ' archive request')
   }
+})
+
+test('a source date gives its first year, and a century alone gives none', async () => {
+  const { sourceYear } = await import('../src/research/model.js')
+  assert.equal(sourceYear('1841'), 1841)
+  assert.equal(sourceYear('c. 1000–1008; edition 1999'), 1000)
+  assert.equal(sourceYear('6 June 2019'), 2019)
+  assert.equal(sourceYear('8th century'), null)
+  assert.equal(sourceYear(undefined), null)
+})
+
+test('a year between two editions sits between their places on the timeline', async () => {
+  const { yearPosition } = await import('../src/research/model.js')
+  const years = [1500, 1600, 1800]
+  const positions = [0, 0.4, 1]
+  assert.equal(yearPosition(1400, years, positions), 0)
+  assert.equal(yearPosition(1600, years, positions), 0.4)
+  assert.equal(yearPosition(1700, years, positions), 0.7)
+  assert.equal(yearPosition(1900, years, positions), 1)
+})
+
+test('a place gathers the sources of its map records and of its dated observations', async () => {
+  const { placeSources } = await import('../src/research/model.js')
+  const source = (url, date, uses) => ({ url, title: url, date, uses })
+  const place = { id: 'bridge', observations: [{ url: 'https://b.org', citations: [{ url: 'https://c.org' }] }] }
+  const index = {
+    editions: [{ id: '1500' }, { id: '1846' }, { id: 'today' }],
+    places: [place],
+    sources: [
+      source('https://a.org', '1841', [{ place: 'bridge', editions: ['today', '1846'] }, { place: 'other', editions: ['1500'] }]),
+      source('https://b.org', '1500', []),
+      source('https://c.org', null, undefined),
+      source('https://d.org', '1900', [{ place: 'other', editions: ['1846'] }]),
+    ],
+  }
+  assert.deepEqual(placeSources(index, 'bridge').map(({ source, year, editions }) => [source.url, year, editions]), [
+    ['https://b.org', 1500, []],
+    ['https://a.org', 1841, ['1846', 'today']],
+    ['https://c.org', null, []],
+  ])
+})
+
+test('a submission pre-fills the source or correction issue form for its place', async () => {
+  const { submissionHref } = await import('../src/research/model.js')
+  const form = { place: { id: 'bridge', name: 'Bridge' }, editions: ['1500'], attributes: ['Height'], title: 'A view', year: '1496', reference: 'https://v.org', shows: 'The ramps', rights: 'CC0', view: 'https://map/?place=bridge' }
+  const source = new URL(submissionHref('https://github.com/o/r', { ...form, kind: 'source' }))
+  assert.equal(source.pathname, '/o/r/issues/new')
+  assert.equal(source.searchParams.get('template'), 'new-source.yml')
+  assert.equal(source.searchParams.get('source-title'), 'A view')
+  assert.equal(source.searchParams.get('date'), '1496')
+  assert.equal(source.searchParams.get('reference'), 'https://v.org')
+  assert.match(source.searchParams.get('shows') ?? '', /Bridge \(bridge\) · 1500 · Height[\s\S]*The ramps/)
+  assert.equal(source.searchParams.get('rights'), 'CC0')
+  const correction = new URL(submissionHref('https://github.com/o/r', { ...form, kind: 'correction' }))
+  assert.equal(correction.searchParams.get('template'), 'correction.yml')
+  assert.equal(correction.searchParams.get('title'), 'Correction: Bridge · 1500')
+  assert.equal(correction.searchParams.get('place'), 'Bridge (bridge)')
+  assert.equal(correction.searchParams.get('edition'), '1500')
+  assert.match(correction.searchParams.get('problem') ?? '', /Height[\s\S]*The ramps/)
+  assert.equal(correction.searchParams.get('source'), 'https://v.org (1496)')
+})
+
+test('an emailed submission carries the same fields as the issue form', async () => {
+  const { submissionMail } = await import('../src/research/model.js')
+  const href = submissionMail('team@example.org', { kind: 'correction', place: { id: 'bridge', name: 'Bridge' }, editions: ['1500'], attributes: ['Roof'], reference: 'https://v.org', year: '', shows: 'Flat roof', view: 'https://map/' })
+  assert.ok(href.startsWith('mailto:team@example.org?subject=' + encodeURIComponent('Correction: Bridge · 1500')))
+  const body = decodeURIComponent(href.split('&body=')[1])
+  for (const text of ['Bridge (bridge)', '1500', 'Roof', 'Flat roof', 'https://v.org', 'https://map/']) assert.ok(body.includes(text), text)
+})
+
+test('an evidence trail follows one attribute of a place at one date to its sources, files and questions', async () => {
+  const { placeTrail } = await import('../src/research/model.js')
+  const use = (place, editions, findings) => ({ place, editions, findings, feature: place, title: { en: 'Bridge', it: 'Ponte' } })
+  const finding = (attribute, grade) => ({ attribute, grade, note: { en: attribute, it: attribute } })
+  const index = {
+    notes: [{ path: 'research/notes/a.md' }, { path: 'research/notes/b.md' }],
+    datasets: [{ path: 'research/data/c.json' }],
+    sources: [
+      { url: 'https://drawing.org', title: 'Drawing', citedBy: ['n0', 'd0', 'csrc/x.js'], uses: [use('bridge', ['1846'], [finding('footprint', 'C'), finding('height', 'C')])] },
+      { url: 'https://copy.org', title: 'Copy', citedBy: ['n0'], uses: [use('bridge', ['1846'], [finding('footprint', 'C')])] },
+      { url: 'https://survey.org', title: 'Survey', citedBy: ['n1'], uses: [use('bridge', ['1846', '1913'], [finding('roof', 'C')])] },
+      { url: 'https://later.org', title: 'Later', citedBy: ['n1'], uses: [use('bridge', ['1913'], [finding('footprint', 'B')])] },
+      { url: 'https://other.org', title: 'Other', citedBy: ['n0'], uses: [use('tower', ['1846'], [finding('footprint', 'A')])] },
+    ],
+    gaps: [
+      { id: 'bridge-1846', places: ['bridge'], areaEditions: ['san-polo/1846'] },
+      { id: 'bridge-any', places: ['bridge'], areaEditions: [] },
+      { id: 'bridge-1500', places: ['bridge'], areaEditions: ['san-polo/1500'] },
+      { id: 'tower', places: ['tower'], areaEditions: [] },
+    ],
+  }
+  const trail = placeTrail(index, 'bridge', '1846', 'footprint')
+  assert.deepEqual(trail.records.map(({ sources, finding }) => [sources.map(source => source.title), finding?.grade ?? null]), [[['Drawing', 'Copy'], 'C'], [['Survey'], null]])
+  assert.deepEqual(trail.files.map(({ entry, picked }) => [entry.path, picked]), [['research/notes/a.md', true], ['research/data/c.json', true], ['research/notes/b.md', false]])
+  assert.deepEqual(trail.gaps.map(gap => gap.id), ['bridge-1846', 'bridge-any'])
+  assert.deepEqual(placeTrail(index, 'bridge', '1846', 'date').records.map(({ sources, finding }) => [sources.length, finding ?? null]), [[3, null]])
+})
+
+test('a typed edition year searches at that date unless the reader asks for the words alone', async () => {
+  const { searchRoute } = await import('../src/research/model.js')
+  const index = { editions: [{ id: '1500', year: 1500 }], places: [] }
+  const read = search => { const { q, era } = searchRoute(index, parseRoute(search)); return [q, era] }
+  assert.deepEqual(read('?q=rialto+1500'), ['rialto', '1500'])
+  assert.deepEqual(read('?q=rialto+1500&exact=1'), ['rialto 1500', ''])
+  assert.deepEqual(read('?q=rialto+1500&era=1846'), ['rialto 1500', '1846'])
+  assert.deepEqual(read('?q=rialto'), ['rialto', ''])
+})
+
+test('a place route names its view and the attribute its trail follows', () => {
+  const route = parseRoute('?place=ponte-di-rialto&view=trail&era=1846&attr=roof')
+  assert.deepEqual([route.page, route.id, route.view, route.era, route.attr], ['place', 'ponte-di-rialto', 'trail', '1846', 'roof'])
+  assert.deepEqual([parseRoute('?place=x&view=other&attr=colour').view, parseRoute('?place=x&view=other&attr=colour').attr], ['', ''])
+})
+
+test('a search reads a typed edition year as a date and pins the places it names', async () => {
+  const { readQuery } = await import('../src/research/model.js')
+  const index = {
+    editions: [{ id: '1500', year: 1500 }, { id: 'c1729', year: 1729 }, { id: 'today', year: 2026 }],
+    places: [
+      { id: 'ponte-di-rialto', name: 'Ponte di Rialto', aliases: ['Rialto Bridge'], district: 'San Polo', observations: [] },
+      { id: 'frari', name: 'Frari', aliases: [], district: 'San Polo', observations: [{ title: { en: 'Near Rialto', it: '' }, text: { en: '', it: '' } }] },
+    ],
+  }
+  const read = q => { const { era, words, places } = readQuery(index, q); return [era, words, places.map(place => place.id)] }
+  assert.deepEqual(read('rialto 1500'), ['1500', 'rialto', ['ponte-di-rialto']])
+  assert.deepEqual(read('c. 1729 Ughi'), ['c1729', 'Ughi', []])
+  assert.deepEqual(read('1600 rialto bridge'), ['', '1600 rialto bridge', ['ponte-di-rialto']])
+  assert.deepEqual(read('ASVE_MA_001500'), ['', 'ASVE_MA_001500', []])
+  assert.deepEqual(read('1500'), ['1500', '', []])
+})
+
+test('the build gives the map each detailed place’s forms and grades in a small file of their own', async () => {
+  const { placeFormsFile } = await import('../scripts/research-page.mjs')
+  const forms = JSON.parse(researchAssets().get(placeFormsFile))
+  assert.deepEqual(forms['ponte-di-rialto'].find(form => form.edition === '1500'),
+    { edition: '1500', state: 'present', form: { en: 'Timber ramps and lifting leaves', it: forms['ponte-di-rialto'][0].form.it }, grades: 'CCCBBB' })
+  assert.ok(Object.values(forms).every(list => list.length && list.every(form => form.grades.length === 6 || form.state === 'absent')))
+})
+
+test('every note and data file in the index lists its areas and dates, so area pages can read them', () => {
+  const index = buildIndex()
+  for (const entry of [...index.notes, ...index.datasets]) assert.ok(Array.isArray(entry.areas) && Array.isArray(entry.editions), entry.path)
+  const [key] = index.areaEditions.map(item => item.key)
+  assert.doesNotThrow(() => coveringFiles(index, key))
 })

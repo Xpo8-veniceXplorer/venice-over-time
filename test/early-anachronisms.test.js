@@ -94,3 +94,18 @@ test('the San Marco campanile has a plank roof only in 1500 and a spire in c. 12
     }
   }
 })
+
+test('c. 1000 draws the San Marco campanile only as its base, no bell tower anywhere and no Venetian well-head', () => {
+  const wellHead = /well[-_ ]?heads?|ver[ae][- ]d[ae][- ]pozz[oi]|(?:venetian|filter)[- ]cistern/i
+  for (const reading of churchReadings) {
+    const { features } = earlySiteFeatures('c1000', reading)
+    const ids = features.map(({ properties }) => properties.id)
+    assert.ok(!ids.includes('ducal-campanile'), reading)
+    assert.deepEqual(ids.filter(id => /campanile|belfry|bell/.test(id)), ['ducal-campanile-base'], reading)
+    const base = features.find(({ properties }) => properties.id === 'ducal-campanile-base').properties
+    assert.equal(base.height, 0)
+    assert.deepEqual(earlySceneLandmarks('c1000', features, reading).map(({ id }) => id), [], reading)
+    const labels = features.flatMap(({ properties }) => [properties.id, properties.kind, ...Object.values(properties.label)])
+    assert.deepEqual(labels.filter(label => wellHead.test(label)), [], reading)
+  }
+})
