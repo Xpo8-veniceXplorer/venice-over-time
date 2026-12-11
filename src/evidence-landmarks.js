@@ -1,6 +1,6 @@
 import places from '../research/data/places.json' with { type: 'json' }
 import { addReference, bilingual as bi, evidenceSources } from './evidence-sources.js'
-import { eventSourceIds, eventStatus, uniqueLinks } from './event-citations.js'
+import { eventSourceIds, eventStatus } from './event-citations.js'
 import './landmark-references.js'
 
 const civil = (area, forms, gap) => ({ area, forms, gap })
@@ -412,8 +412,8 @@ export const placeEvents = Object.fromEntries(places.filter(({ id }) => placesWi
     }
   }),
 ]))
-// Place observations that date a change in the dated event list cite every linked source of that event, its primary
-// record first, and carry the basis of its date (research/data/period-city/events.json; test/place-event-sources.test.js).
+// Place observations that date a change in the dated event list cite every linked source of that event and carry the
+// basis of its date (research/data/period-city/events.json; test/place-event-sources.test.js).
 const catalogueEvents = {
   "rialto-stone-bridge": { basis: "primary", sources: [
     ["Andrea Morosini, Historia Veneta, year 1591, in Degl’istorici delle cose veneziane, vol. VII (Venice: Lovisa, 1720), pp. 144–145 · Internet Archive",
@@ -481,6 +481,26 @@ const catalogueEvents = {
     ["Institut français, The French Pavilion at the Venice Biennale",
       "https://www.institutfrancais.com/en/french-pavilion-venice-biennale"],
   ] },
+  "campanile-collapse": { basis: "primary", sources: [
+    ["The Washington Times, 15 July 1902, p. 3, “Historic tower of St. Marks falls” (Library of Congress, Chronicling America)",
+      "https://www.loc.gov/resource/sn87062245/1902-07-15/ed-1/?sp=3"],
+    ["Procuratoria di San Marco, Il campanile",
+      "https://www.basilicasanmarco.it/basilica/campanile-2/"],
+  ] },
+  "campanile-rebuilt": { basis: "primary", sources: [
+    ["The Richmond Palladium and Sun-Telegram, 25 April 1912, p. 8, “A new campanile dedicated today” (Library of Congress, Chronicling America)",
+      "https://www.loc.gov/resource/sn86058226/1912-04-25/ed-1/?sp=8"],
+    ["Procuratoria di San Marco, Il campanile",
+      "https://www.basilicasanmarco.it/basilica/campanile-2/"],
+  ] },
+  "ponte-della-costituzione": { basis: "independent", sources: [
+    ["Venice Tourism, Constitution Bridge",
+      "https://www.venice-tourism.com/en/places/santa-croce-district/constitution-bridge-aka-calatrava-bridge"],
+    ["Il Post, Tutti i guai del ponte di Calatrava a Venezia, 27 October 2018",
+      "https://www.ilpost.it/2018/10/27/ponte-calatrava-venezia-difetti/"],
+    ["Margherita Toffolon, Il ponte di Calatrava a Venezia: una storia (in)finita?, Il Giornale dell’Architettura, 21 February 2022",
+      "https://ilgiornaledellarchitettura.com/2022/02/21/il-ponte-di-calatrava-a-venezia-una-storia-infinita/"],
+  ] },
 }
 const placeObservationEvents = {
   "ponte-di-rialto-1588": "rialto-stone-bridge",
@@ -492,15 +512,10 @@ const placeObservationEvents = {
   "ponte-degli-scalzi-1934": "scalzi-stone-bridge",
   "santa-maria-della-salute-1687": "salute-built",
   "giardini-della-biennale-1907": "biennale-first-pavilions",
-}
-for (const observations of Object.values(placeEvents)) {
-  for (const observation of observations) {
-    const id = placeObservationEvents[/** @type {keyof typeof placeObservationEvents} */ (observation.id)]
-    if (!id) continue
-    const { basis, sources } = catalogueEvents[id]
-    observation.sourceIds = uniqueLinks([...eventSourceIds(id, sources.map(([title, url]) => ({ title, url }))), ...observation.sourceIds])
-    observation.status = eventStatus(basis)
-  }
+  "ponte-di-rialto-1592": "rialto-stone-bridge",
+  "campanile-di-san-marco-1902": "campanile-collapse",
+  "campanile-di-san-marco-1912": "campanile-rebuilt",
+  "ponte-della-costituzione-2008": "ponte-della-costituzione",
 }
 
 addReference('rialto-size', 'Ponte di Rialto', 'Italia.it', 'https://www.italia.it/it/veneto/venezia/ponte-di-rialto')
@@ -767,3 +782,19 @@ placeEvents['ponte-dell-accademia'].push(
   datedEvent('accademia-2017-2018-restoration', 2017, 2018, 'Recent restoration', 'Restauro recente',
     bi('The recorded restoration began in October 2017 and ended in September 2018.', 'Il restauro documentato iniziò nell’ottobre 2017 e terminò nel settembre 2018.'), ['accademia-revellini']),
 )
+
+// Applied last, after the edits above give these observations their final IDs and sources.
+for (const observations of Object.values(placeEvents)) {
+  for (const observation of observations) {
+    const id = placeObservationEvents[/** @type {keyof typeof placeObservationEvents} */ (observation.id)]
+    if (!id) continue
+    const { basis, sources } = catalogueEvents[id]
+    // The card keeps its own references and adds each of the event's links it does not already cite.
+    // The event's reference IDs follow its own source order, so two observations of one event share them.
+    const cited = new Set(observation.sourceIds.map(sourceId => evidenceSources[sourceId]?.url))
+    const eventIds = eventSourceIds(id, sources.map(([title, url]) => ({ title, url })))
+    observation.sourceIds = [...observation.sourceIds, ...eventIds.filter(sourceId => !cited.has(evidenceSources[sourceId].url))]
+    // A contemporary written record that a reviewer read keeps its more specific label.
+    if (observation.status !== 'contemporary-record') observation.status = eventStatus(basis)
+  }
+}
