@@ -158,5 +158,47 @@
       "research/notes/city/period-city-1600.md",
       "research/notes/city/boats-method.md"
     ]
+  },
+  {
+    "id": "c1600-torcello-baptistery-water",
+    "areaEditions": [
+      "burano-torcello/1500",
+      "burano-torcello/c1600",
+      "burano-torcello/c1729"
+    ],
+    "status": "source",
+    "text": {
+      "en": "The modern base map classes the excavated baptistery site in front of the Torcello cathedral (OpenStreetMap way 1563057420) as a lake, so every edition before Today draws it as kerbed water. The independent review of c. 1600 found it; c. 1729 and 1500 show the same water, and no source gives open water there in any of them.",
+      "it": "La base moderna classifica come lago il sito scavato del battistero davanti alla cattedrale di Torcello (elemento OpenStreetMap 1563057420), perciò ogni edizione anteriore a Oggi lo disegna come acqua bordata. La revisione indipendente del 1600 circa lo ha rilevato; il 1729 circa e il 1500 mostrano la stessa acqua, e nessuna fonte vi indica acqua libera in alcuna di esse."
+    },
+    "settle": {
+      "en": "Leave way 1563057420 out of the base water of every edition before Today, as the modern ponds are (src/giudecca-water.js), and re-bake the shore; the change belongs to all those editions, not to c. 1600 alone.",
+      "it": "Escludere l’elemento 1563057420 dall’acqua di base di ogni edizione anteriore a Oggi, come gli stagni moderni (src/giudecca-water.js), e ricuocere le rive; la modifica riguarda tutte quelle edizioni, non il solo 1600 circa."
+    },
+    "notes": [
+      "research/notes/city/period-city-1600.md",
+      "research/notes/early/north.md"
+    ]
+  },
+  {
+    "id": "c1600-battery-islands",
+    "areaEditions": [
+      "minor-islands/1500",
+      "minor-islands/c1600",
+      "minor-islands/c1729"
+    ],
+    "status": "source",
+    "text": {
+      "en": "Ex Poveglia, Campalto, Tessera and the Trezze battery (OpenStreetMap ways 23077212, 23077271, 23033444 and 157271376) are works islands that the Genio civile inventory names in 1873–77, yet every edition before them draws their present outlines as land. The independent review of c. 1600 found it; c. 1729 and 1500 show the same land.",
+      "it": "Ex Poveglia, Campalto, Tessera e la batteria delle Trezze (elementi OpenStreetMap 23077212, 23077271, 23033444 e 157271376) sono isole militari che l’inventario del Genio civile nomina nel 1873–77, eppure ogni edizione anteriore ne disegna come terra le sagome attuali. La revisione indipendente del 1600 circa lo ha rilevato; il 1729 circa e il 1500 mostrano la stessa terra."
+    },
+    "settle": {
+      "en": "Date each work (open question minor-islands-reg-battery-dates) and add dated water over its present outline in research/data/islands/minor-islands.json for every edition before it; c. 1600 then takes c. 1729’s.",
+      "it": "Datare ciascuna opera (questione aperta minor-islands-reg-battery-dates) e aggiungere acqua datata sulla sua sagoma attuale in research/data/islands/minor-islands.json per ogni edizione anteriore; il 1600 circa prende allora quella del 1729 circa."
+    },
+    "notes": [
+      "research/notes/city/period-city-1600.md",
+      "research/notes/registers/islands-minor.md"
+    ]
   }
 ]

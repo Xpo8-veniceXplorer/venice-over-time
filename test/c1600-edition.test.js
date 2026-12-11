@@ -220,12 +220,25 @@ test('the island areas are built back from c. 1729, with the changes after 1600 
     assert.deepEqual(islandCoverage(area, 'c1600').grades, islandCoverage(area, 'c1729').grades, area)
     assert.notEqual(islandCoverage(area, 'c1600').note.en, islandCoverage(area, 'c1729').note.en, area)
   }
+  // The review of 7eb2636d8: San Lazzaro's card does not apply Mekhitar's rebuilding of 1717–1740 to 1600, and the
+  // Lazzaretto Nuovo locator has the Tezon Grande standing in c. 1600.
+  assert.doesNotMatch(islandCoverage('minor-islands', 'c1600').note.en, /1717–1740/)
+  assert.match(featureEvidence('c1600', 'sant-erasmo-lazzaretto-nuovo').note.en, /stands in c\. 1600 as its own model/)
+  assert.match(featureEvidence('c1729', 'sant-erasmo-lazzaretto-nuovo').note.en, /stands from c\. 1729/)
+  assert.match(build.islands.events['sant-erasmo']['se-old-church'].reason.en, /rebuilt in 1120 and pulled down/)
+  // Santi Maria e Donato holds its south annex, of the 16th or 17th century, and records the baptistery that stood until
+  // 1719; Poveglia's tower, first shown in 1735–1738, is held.
+  const donato = featureEvidence('c1600', muranoDonatoId)
+  assert.match(donato.note.en + ' ' + Object.values(donato.attributes).map(({ note }) => note.en).join(' '), /1535 and 1653/)
+  assert.equal(muranoDonatoStates.c1600, 'before-south-range')
+  assert.ok(!povegliaTowerEditions.includes('c1600'))
+  assert.ok(!definitionsAt('c1600').some(({ id }) => id === povegliaTowerId))
   // The Lido's San Nicolò stands as the basilica with the monastery round the cloister of 1530.
   assert.ok(definitionsAt('c1600').some(({ id }) => id === 'lido-san-nicolo-1600'))
   // The island models are graded A to C, or N: no D in a detailed site. Burano's earlier tower is carried from the
   // woodcut of 1500, so its date is C in c. 1600.
   const models = ['torcello-cathedral', 'santa-fosca', 'torcello-bell-tower', 'san-martino-burano', 'santa-caterina-bell-tower',
-    'san-martino-bell-tower', 'forte-sant-andrea', tezonGrandeId, muranoDonatoId, muranoCampanileId, povegliaTowerId, 'lido-san-nicolo-1600']
+    'san-martino-bell-tower', 'forte-sant-andrea', tezonGrandeId, muranoDonatoId, muranoCampanileId, 'lido-san-nicolo-1600']
   for (const id of models) {
     const evidence = featureEvidence('c1600', id)
     assert.ok(evidence, id)

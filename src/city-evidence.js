@@ -463,7 +463,8 @@ export function featureEvidence(eraId, id) {
     const dated = revision.editions?.[eraId]
     const own = dated?.grades ?? revision.grades
     const grades = own ? evidenceAttributes.map(attribute => own[attribute]) : volume ? 'CCDDDC' : 'CCCNCC'
-    const record = entry(id, area, state, label, grades, sourceIds, note, events)
+    // An island surface can carry its own note in an edition, as c. 1600 does where c. 1729's describes a later state.
+    const record = entry(id, area, state, label, grades, sourceIds, dated?.note ?? note, events)
     if (!volume && record.attributes.roof.grade === 'N') record.attributes.roof.note = openSurface
     Object.assign(record.attributes, dated?.attributes ?? revision.attributes)
     return record

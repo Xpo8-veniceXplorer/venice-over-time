@@ -240,8 +240,8 @@
         "se-old-church": {
           "treatment": "after",
           "reason": {
-            "en": "The old parish church’s site locator stands in 1500 and c. 1729 alike, as its loss is dated only to between 1120 and 1813, so c. 1600 keeps it.",
-            "it": "Il localizzatore della vecchia chiesa parrocchiale compare sia nel 1500 sia nel 1729 circa, poiché la sua scomparsa è datata solo fra il 1120 e il 1813, perciò il 1600 circa lo mantiene."
+            "en": "The old parish church was rebuilt in 1120 and pulled down in the early nineteenth century, in 1813 according to Crovato as Wikipedia reports him, so it stood in 1600. Its site locator stands in 1500 and c. 1729 alike, and c. 1600 keeps it.",
+            "it": "La vecchia chiesa parrocchiale fu ricostruita nel 1120 e demolita ai primi dell’Ottocento, nel 1813 secondo Crovato come lo riporta Wikipedia, perciò esisteva nel 1600. Il suo localizzatore compare sia nel 1500 sia nel 1729 circa, e il 1600 circa lo mantiene."
           }
         }
       },
@@ -315,6 +315,30 @@
           "note": {
             "en": "Levi (1890, p. 72) dates Malamocco’s bell tower to the seventeenth century, built to replace an older one and thought to be by Tirali; the c. 1729 input draws it from c. 1729 and holds the older tower of 1500. So c. 1600 holds both, as 1500 does.",
             "it": "Levi (1890, p. 72) data al Seicento il campanile di Malamocco, eretto in sostituzione di uno più antico e creduto di Tirali; il dato del 1729 circa lo disegna dal 1729 circa e tiene in sospeso la torre più antica del 1500. Perciò il 1600 circa tiene in sospeso entrambi, come il 1500."
+          }
+        }
+      },
+      "murano": {
+        "san-donato-south-range": {
+          "treatment": "partial",
+          "landmarks": {
+            "murano-donato": "before-south-range"
+          },
+          "note": {
+            "en": "Rahtgens (1903) writes that the south annex holding the sacristy seems to have been built in the sixteenth or seventeenth century, so it may postdate 1600 and c. 1600 holds it. The bell tower keeps the cube of c. 1729, probably of the repair of 1536.",
+            "it": "Rahtgens (1903) scrive che l’annesso sud con la sacrestia sembra costruito nel Cinque o nel Seicento, perciò può essere posteriore al 1600 e il 1600 circa lo tiene in sospeso. Il campanile mantiene il dado del 1729 circa, probabilmente della riparazione del 1536."
+          }
+        }
+      },
+      "minor-islands": {
+        "poveglia-bell-tower-undated": {
+          "treatment": "revert",
+          "landmarks": [
+            "poveglia-bell-tower"
+          ],
+          "note": {
+            "en": "Visentini’s plate of 1735–1738 is the first view of Poveglia’s bell tower, and neither it nor the Ministry’s record gives its building date. The register holds it in 1500, and nothing supports carrying it back over 130 years, so c. 1600 holds it too.",
+            "it": "La tavola di Visentini del 1735–1738 è la prima veduta del campanile di Poveglia, e né essa né la scheda del Ministero ne indicano la data di costruzione. Il registro lo tiene in sospeso nel 1500, e nulla giustifica il riporto di oltre 130 anni, perciò anche il 1600 circa lo tiene in sospeso."
           }
         }
       }

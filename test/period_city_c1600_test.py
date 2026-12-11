@@ -147,10 +147,11 @@ class Islands(unittest.TestCase):
         self.assertEqual(states['burano-torcello']['san-martino-bell-tower'], 'earlier-tower')
         self.assertEqual(states['burano-torcello']['san-martino-burano'], 'rebuilt')
         self.assertEqual(states['sant-erasmo'], {'forte-sant-andrea': 'visentini-view', 'tezon-grande': 'standing'})
-        self.assertEqual(states['murano'], {'murano-donato': 'pre-restoration'})
         # A partial decision names the state that neither neighbour draws.
+        self.assertEqual(states['murano'], {'murano-donato': 'before-south-range'})
         self.assertEqual(states['lido'], {'san-nicolo': 'romanesque-cloister'})
-        self.assertEqual(states['minor-islands'], {'poveglia-bell-tower': 'present', 'san-lazzaro-degli-armeni': 'held'})
+        # Poveglia's tower, first shown in 1735–1738, is held as in 1500.
+        self.assertEqual(states['minor-islands'], {'poveglia-bell-tower': 'held', 'san-lazzaro-degli-armeni': 'held'})
 
     def test_a_reverted_landmark_with_no_1500_state_is_not_drawn(self):
         decided = {'sant-erasmo': {'x': {'treatment': 'revert', 'landmarks': ['tezon-grande'], 'note': {}}}}
