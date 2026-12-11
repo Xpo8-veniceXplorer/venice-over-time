@@ -1,0 +1,444 @@
+{
+  "area": "dorsoduro",
+  "edition": "1997",
+  "key": "dorsoduro/1997",
+  "stage": "independent",
+  "status": "passed",
+  "reviewer": "Independent bridge recheck · Dorsoduro",
+  "date": "2026-12-11",
+  "note": {
+    "en": "Passed: none of the 84 sampled attributes failed. Each of the 12 sampled bridges drawn in 1997 rests on what its reading cites (Ughi’s plan, the 1808 register, a dated record or persistence to today), with its dates, type forms and grades supported and its Italian matching. Holds, the 78 bridges counted by the edition rule and the visual pass check out.",
+    "it": "Superata: nessuno dei 84 attributi del campione è errato. Ciascuno dei 12 ponti del campione disegnati nel 1997 si fonda su ciò che la sua lettura cita (la pianta di Ughi, il catasto del 1808, un documento datato o la persistenza fino a oggi), con date, forme tipiche e gradi sostenuti e l’italiano corrispondente. Passaggi tenuti fuori, i 78 ponti contati con la regola delle edizioni e il controllo visivo sono corretti."
+  },
+  "record": "/reviews/district-audits/dorsoduro-1997-independent-recheck-2026-12-11-bridges.json",
+  "reviewedHead": "36a7b10a072814fd6b44f1dd50e121fb615b6e37",
+  "scope": "The ordinary bridges that branch bridges-c1729-1997 adds to Dorsoduro in 1997 (research/data/period-city/bridges-1729-1997/dorsoduro.json), their holds and the forms the deck builder draws for them. The rest of the accepted area–edition stands.",
+  "method": {
+    "en": "A single-pass recheck of the ordinary bridges this branch adds, by a Claude agent (claude-opus-5-5) that built none of the bridge layer and signed none of its records, on branch review/bridges-san-polo-santa-croce-dorsoduro from 36a7b10a. For each area, 12 bridges were drawn in SHA-256 order of “<run id>:<bridge id>”, the run id naming the area, the layer and the commit. Each sampled bridge was traced in every edition it is drawn in: Ughi’s plan read on the Library of Congress full-resolution scan (21,534 px, about 0.2 m/px) through a local affine fit of the committed control points, with today’s canals and bridge outlines overlaid; the 1846, c. 1863 and c. 1886 scans read through their IIIF services and the 1913 sheet from its University of Texas file at full resolution; the EPFL 1808 vectors of public/cadastre read along each rio, sampling the register’s classes every 1.5 m for 15 m on either side of the crossing on three parallel lines, and drawn at 18–28 m windows; the cited Conoscere Venezia, Google Arts & Culture and Marascalchi pages read for each form and date; each grade and its English and Italian reasoning compared with the evidence. Every hold was checked against the event list’s fill dates and edition slots and the landmark anchors of src/city-landmarks.js. The same 1808 test was run on every crossing dated after 1808 in the three areas, and on every crossing carried back to c. 1729 from the register. Basemap bridges in the three areas that no file lists were listed from the z14 tiles and identified from their OpenStreetMap tags. Counts were taken from src/bridges-period.js. Ran npm run build and vite preview, and drove Chromium headless (Playwright, 1280 × 800, SwiftShader) to the district cameras of scripts/review-cameras.mjs and close cameras at zoom 18 on sampled bridges. Attributes are counted per edition as the seven graded attributes of each sampled bridge the edition draws or should draw: a bridge missing from an edition fails its position and date there, and a wrong value fails in every edition that draws it.",
+    "it": "Una riverifica in un solo passaggio dei ponti comuni aggiunti da questo ramo, svolta da un agente Claude (claude-opus-5-5) che non ha costruito lo strato dei ponti né firmato alcuna sua scheda, sul ramo review/bridges-san-polo-santa-croce-dorsoduro da 36a7b10a. Per ciascuna area sono stati estratti 12 ponti nell’ordine SHA-256 di «<id della corsa>:<id del ponte>», con un id della corsa che nomina l’area, lo strato e il commit. Ogni ponte del campione è stato verificato in ogni edizione che lo disegna: la pianta di Ughi letta sulla scansione a piena risoluzione della Library of Congress (21.534 px, circa 0,2 m/px) con un’affinità locale sui punti di controllo registrati, sovrapponendo i rii e le sagome dei ponti attuali; le scansioni del 1846, del 1863 circa e del 1886 circa lette tramite i loro servizi IIIF e il foglio del 1913 dal file della University of Texas a piena risoluzione; i vettori EPFL del 1808 di public/cadastre letti lungo ciascun rio, campionando le classi del catasto ogni 1,5 m per 15 m da ciascun lato del passaggio su tre linee parallele, e disegnati in finestre di 18–28 m; le pagine citate di Conoscere Venezia, Google Arts & Culture e Marascalchi lette per ogni forma e data; ogni grado e le sue motivazioni in inglese e in italiano confrontati con le fonti. Ogni passaggio tenuto fuori è stato verificato sulle date di interramento e sugli slot di edizione dell’elenco degli eventi e sugli ancoraggi dei monumenti di src/city-landmarks.js. La stessa prova sul catasto del 1808 è stata applicata a ogni passaggio datato dopo il 1808 nelle tre aree e a ogni passaggio riportato al 1729 circa dal catasto. I ponti della mappa di base nelle tre aree che nessun file elenca sono stati estratti dalle tessere z14 e identificati dai loro tag OpenStreetMap. I conteggi sono stati presi da src/bridges-period.js. Eseguiti npm run build e vite preview, e guidato Chromium headless (Playwright, 1280 × 800, SwiftShader) alle inquadrature di quartiere di scripts/review-cameras.mjs e a inquadrature ravvicinate a zoom 18 su ponti del campione. Gli attributi sono contati per edizione come i sette attributi graduati di ciascun ponte del campione che l’edizione disegna o dovrebbe disegnare: un ponte mancante in un’edizione fallisce lì posizione e data, e un valore errato fallisce in ogni edizione che lo disegna."
+  },
+  "checked": {
+    "sample": {
+      "runId": "dorsoduro-bridges-1729-1997@36a7b10a072814fd6b44f1dd50e121fb615b6e37",
+      "method": "Bridge ids of the area file sorted by SHA-256 of “<run id>:<bridge id>” (hex, ascending); the first 12 drawn.",
+      "sampled": [
+        {
+          "id": "dorsoduro-ponte-de-le-turchette",
+          "sha256": "012ad5529e737bf3",
+          "first": "1729 by c1729 (B)",
+          "drawnIn": [
+            "c1729",
+            "1846",
+            "c1863",
+            "c1886",
+            "1913",
+            "1997"
+          ],
+          "inThisEdition": "drawn",
+          "c1729": "A deck near the outline by Cale delle Turchette.",
+          "register1808": "Street across.",
+          "laterPlans": "Unresolved; persistence.",
+          "forms": "Period type, C.",
+          "italian": "Same as the English.",
+          "result": "pass"
+        },
+        {
+          "id": "dorsoduro-ponte-foscarini",
+          "sha256": "0400b05a2a8d0311",
+          "first": "1729 by c1729 (B)",
+          "drawnIn": [
+            "c1729",
+            "1846",
+            "c1863",
+            "c1886",
+            "1913",
+            "1997"
+          ],
+          "inThisEdition": "drawn",
+          "c1729": "A deck over the rio by the Carmini within registration error.",
+          "register1808": "Street across.",
+          "laterPlans": "Unresolved; persistence.",
+          "forms": "Period type, C.",
+          "italian": "Same as the English.",
+          "result": "pass"
+        },
+        {
+          "id": "dorsoduro-ponte-sul-rio-del-tintor-est",
+          "sha256": "049809642226374e",
+          "first": "1997 by today (C)",
+          "drawnIn": [
+            "1997"
+          ],
+          "inThisEdition": "drawn",
+          "c1729": "Unresolved (the fit puts the outline on a block by S. Rocco).",
+          "register1808": "Water along the rio; no street across.",
+          "laterPlans": "Unresolved.",
+          "forms": "1997 type form, C.",
+          "italian": "Same as the English.",
+          "result": "pass"
+        },
+        {
+          "id": "dorsoduro-ponte-briati",
+          "sha256": "0576e7fe14664fcb",
+          "first": "1729 by c1729 (B)",
+          "drawnIn": [
+            "c1729",
+            "1846",
+            "c1863",
+            "c1886",
+            "1913",
+            "1997"
+          ],
+          "inThisEdition": "drawn",
+          "c1729": "A deck at the junction of the Rio d'Arzere about 15 m away.",
+          "register1808": "Street across.",
+          "laterPlans": "Unresolved; persistence.",
+          "forms": "Period type, C.",
+          "italian": "Same as the English.",
+          "result": "pass"
+        },
+        {
+          "id": "dorsoduro-ponte-santa-margherita",
+          "sha256": "0847ac2b96665b6c",
+          "first": "1729 by c1729 (B)",
+          "drawnIn": [
+            "c1729",
+            "1846",
+            "c1863",
+            "c1886",
+            "1913",
+            "1997"
+          ],
+          "inThisEdition": "drawn",
+          "c1729": "A deck over the Rio di Ca' Foscari within registration error.",
+          "register1808": "Street across.",
+          "laterPlans": "Unresolved; persistence.",
+          "forms": "Walls from 1933: Marascalchi's study lists “i ponti Papadopoli, de la Cereria, de la Sbiaca, di Santa Margherita e di Ca' Foscari” as Miozzi's five Rio Novo bridges of the 1930s; rails 1850–1933 and none before, C.",
+          "italian": "Same as the English.",
+          "result": "pass"
+        },
+        {
+          "id": "dorsoduro-ponte-de-mezo",
+          "sha256": "09f5d677c601d148",
+          "first": "1729 by c1729 (B)",
+          "drawnIn": [
+            "c1729",
+            "1846",
+            "c1863",
+            "c1886",
+            "1913",
+            "1997"
+          ],
+          "inThisEdition": "drawn",
+          "c1729": "A deck over the rio by Cale dei Capuci within registration error.",
+          "register1808": "Street across.",
+          "laterPlans": "Unresolved; persistence.",
+          "forms": "Period type, C.",
+          "italian": "Same as the English.",
+          "result": "pass"
+        },
+        {
+          "id": "dorsoduro-ponte-san-pantalon",
+          "sha256": "1637f59225ac1657",
+          "first": "1729 by c1729 (B)",
+          "drawnIn": [
+            "c1729",
+            "1846",
+            "c1863",
+            "c1886",
+            "1913",
+            "1997"
+          ],
+          "inThisEdition": "drawn",
+          "c1729": "A deck over the Rio di S. Pantalon about 20 m away.",
+          "register1808": "Street across.",
+          "laterPlans": "Unresolved; persistence.",
+          "forms": "Period type, C.",
+          "italian": "Same as the English.",
+          "result": "pass"
+        },
+        {
+          "id": "dorsoduro-ponte-de-le-pazienze",
+          "sha256": "19709a4ae418afb4",
+          "first": "1729 by epfl-1808 (C)",
+          "drawnIn": [
+            "c1729",
+            "1846",
+            "c1863",
+            "c1886",
+            "1913",
+            "1997"
+          ],
+          "inThisEdition": "drawn",
+          "c1729": "A deck at the junction about 15 m away; the builder's 'unclear' is conservative.",
+          "register1808": "Street band across the rio at the outline.",
+          "laterPlans": "Unresolved; persistence.",
+          "forms": "Period type, C. Date C.",
+          "italian": "Same as the English.",
+          "result": "pass"
+        },
+        {
+          "id": "dorsoduro-ponte-dei-pugni",
+          "sha256": "19e0fc00417394fd",
+          "first": "1729 by c1729 (B)",
+          "drawnIn": [
+            "c1729",
+            "1846",
+            "c1863",
+            "c1886",
+            "1913",
+            "1997"
+          ],
+          "inThisEdition": "drawn",
+          "c1729": "A deck over the rio by S. Barnaba.",
+          "register1808": "Street across.",
+          "laterPlans": "Unresolved; persistence.",
+          "forms": "No parapets to 1850, then rails: the cited story says the Ponte dei Pugni “did not have the protective railings it does now”. C.",
+          "italian": "Same as the English.",
+          "result": "pass"
+        },
+        {
+          "id": "dorsoduro-ponte-de-la-toletta",
+          "sha256": "22686b8d20f196ad",
+          "first": "1729 by epfl-1808 (C)",
+          "drawnIn": [
+            "c1729",
+            "1846",
+            "c1863",
+            "c1886",
+            "1913",
+            "1997"
+          ],
+          "inThisEdition": "drawn",
+          "c1729": "A deck at the outline; the builder's 'unclear' is conservative.",
+          "register1808": "Street band across the rio at the outline.",
+          "laterPlans": "Unresolved; persistence.",
+          "forms": "Period type, C. Date C.",
+          "italian": "Same as the English.",
+          "result": "pass"
+        },
+        {
+          "id": "dorsoduro-ponte-del-gaffaro",
+          "sha256": "22efea9efacdab4d",
+          "first": "1729 by c1729 (B)",
+          "drawnIn": [
+            "c1729",
+            "1846",
+            "c1863",
+            "c1886",
+            "1913",
+            "1997"
+          ],
+          "inThisEdition": "drawn",
+          "c1729": "A deck across the Rio dei Tolentini at the outline.",
+          "register1808": "Street across.",
+          "laterPlans": "Unresolved; persistence.",
+          "forms": "Period type, C.",
+          "italian": "Same as the English.",
+          "result": "pass"
+        },
+        {
+          "id": "dorsoduro-ponte-de-la-calcina",
+          "sha256": "2343b96e73e9657e",
+          "first": "1729 by c1729 (B)",
+          "drawnIn": [
+            "c1729",
+            "1846",
+            "c1863",
+            "c1886",
+            "1913",
+            "1997"
+          ],
+          "inThisEdition": "drawn",
+          "c1729": "The Zattere cross the mouth of the Rio di S. Vio on a deck within registration error.",
+          "register1808": "Street across the mouth.",
+          "laterPlans": "Unresolved; persistence.",
+          "forms": "Period type, C.",
+          "italian": "Same as the English.",
+          "result": "pass"
+        }
+      ],
+      "attributesInEdition": 84,
+      "failedInEdition": 0,
+      "rate": "0%",
+      "threshold": "2%",
+      "result": "pass"
+    },
+    "holds": [
+      {
+        "id": "dorsoduro-ponte-dell-accademia",
+        "result": "pass",
+        "note": "c. 1863 to 1997: ponte-dell-accademia is anchored from 1854."
+      },
+      {
+        "id": "dorsoduro-ponte-sul-rio-de-la-carita",
+        "result": "pass",
+        "note": "c. 1729 only: rio-de-la-carita-fill 1817–1839, water in slots 0–1."
+      },
+      {
+        "id": "dorsoduro-ponte-de-le-zattere-sul-rio-de-sant-agnese",
+        "result": "pass",
+        "note": "c. 1729, 1846 and c. 1863: rio-de-sant-agnese-south-fill 1863–1865, water in slots 0–3."
+      },
+      {
+        "id": "dorsoduro-ponti-sul-rio-de-sant-agnese-nord",
+        "result": "pass",
+        "note": "c. 1729 only: rio-de-sant-agnese-north-fill 1838."
+      },
+      {
+        "id": "dorsoduro-ponti-sul-rio-dei-catecumeni",
+        "result": "pass",
+        "note": "c. 1729 only: rio-dei-catecumeni-fill 1840–1844."
+      },
+      {
+        "id": "dorsoduro-ponti-sul-rio-dei-saloni",
+        "result": "pass",
+        "note": "c. 1729 only: rio-dei-saloni-fill 1840–1844."
+      },
+      {
+        "id": "dorsoduro-ponte-sul-rio-de-ca-canal (the period outline)",
+        "result": "pass",
+        "note": "Drawn c. 1729 and 1846 on the 1808 street polygon, which the vectors draw across the rio; last 1863 “by” rio-de-ca-canal-fill (1862–63, C), water in slots 0–2; position B, footprint C and date C fit the register and the fill."
+      }
+    ],
+    "counts": {
+      "1846": 62,
+      "1913": 61,
+      "1997": 78,
+      "edition": 78,
+      "c1729": 62,
+      "c1863": 61,
+      "c1886": 61,
+      "entries": 79,
+      "periodOutlines": 1,
+      "held": 6,
+      "source": "periodBridgeEditions in src/bridges-period.js, matching the edition rule applied to the area file",
+      "methodNoteTable": "The table in research/notes/city/bridges-1729-1997.md is left for the coordinator to fill; these are the values for it."
+    },
+    "classes": {
+      "rioNovo": "Five crossings first drawn in 1997 from rio-novo-cut (1932–33, B; primary record the Giacomelli photograph of 25 April 1933): santa-croce-ponte-santa-chiara, santa-croce-ponte-papadopoli, santa-croce-ponte-dei-tre-ponti, dorsoduro-ponte-de-la-cereria, dorsoduro-ponte-de-la-sbiaca, each “in” 1933 and graded B, no higher than the event. The 1808 vectors draw courtyards or buildings on the Papadopoli, Cereria and Sbiaca routes. Santa Margherita and Foscari, standing since c. 1729, take Miozzi’s walled form from 1933; Marascalchi’s study names exactly these five (Papadopoli, Cereria, Sbiaca, Santa Margherita, Ca’ Foscari).",
+      "castIron": "Every iron year matches Conoscere Venezia’s list: Latte 1860, Do Spade 1886 (San Polo); Forner 1868, Bergama 1875, Tabacchi 1883 (Santa Croce); Ragusei 1854, Dona Onesta 1870, Renier 1870, Guardiani 1882 (Dorsoduro). The list’s Ponte Giovanelli is drawn stone (failure) and its 1881 Marittima link is held as ambiguous. Ughi’s only deck at Do Spade belongs to the Ponte de le Becarie, so its 1886 first date stands.",
+      "only1997": "Twenty crossings are drawn in 1997 only, as the gap entry says. The 1808 test finds a street across the rio at two of them (de la Scuola and Santa Maria Maggiore in Dorsoduro, outside the sample); the rest show water or only one approach.",
+      "carriedBack": "Twenty-five crossings take a first date of c. 1729 from the 1808 register alone (24 on present outlines and the Rio de Ca’ Canal). The test finds a street band across the rio for every one, at the outline for most and 6–9 m away for two. In the sample, Ughi draws a deck at or near four of the six the builder left unclear, so the carry-back is supported."
+    },
+    "italian": {
+      "result": "pass",
+      "what": "Every template reading (grades and forms) and every non-template reading of the sample compared in English and Italian; they say the same."
+    },
+    "restricted": {
+      "result": "pass",
+      "what": "src/bridges-period.js imports only the seven area files; no file in src/ or public/ references the sheet checks; the three area files contain no ASVe, Austrian-cadastre or archive identifiers; the sheet-check files are marked restricted with public false in the research directory, and none of their results is applied to an area file. This record cites none of their readings."
+    },
+    "tests": {
+      "command": "npm test",
+      "before": "1146 pass, 0 fail at 36a7b10a",
+      "after": "1146 pass, 0 fail with the 18 bridge records added"
+    }
+  },
+  "failures": [],
+  "observations": [
+    {
+      "feature": "san-polo-ponte-sul-rio-de-san-toma-a-campiello-scoazzera, dorsoduro-ponte-sul-rio-del-tintor-a-fondamenta-dei-cereri",
+      "blocking": false,
+      "en": "Of the 25 crossings carried back from the 1808 register, these two have the weakest support: the register’s street band crosses the rio 6–9 m along it from the outline centre, not at it. Within the register’s stated error at bridges; noted for the next reader.",
+      "it": "Dei 25 passaggi riportati dal catasto del 1808, questi due hanno il sostegno più debole: la fascia stradale del catasto attraversa il rio a 6–9 m lungo il rio dal centro della sagoma, non in esso. Rientra nell’errore dichiarato del catasto ai ponti; annotato per il prossimo lettore."
+    },
+    {
+      "feature": "position A and date B from mase-orthophoto-1994-1998 (7 crossings)",
+      "blocking": false,
+      "en": "The MASE WMS for the AIMA orthophoto (layer OI.ORTOIMMAGINI.1994.32) returned a server error on 11 December 2026 (“msShapefileOpen(): Unable to access file … tile_32_BN94.shp”), so the position A and the 1996 “by” dates of the seven crossings that rest on it, two of them sampled in Santa Croce, could not be re-read. They are counted as passed on the builder’s reading and on Ughi, 1808 and the later plans, which agree that no crossing stood there before; a later reviewer should re-read the frames when the service is back.",
+      "it": "Il WMS del MASE per l’ortofoto AIMA (strato OI.ORTOIMMAGINI.1994.32) ha restituito un errore del server l’11 dicembre 2026 («msShapefileOpen(): Unable to access file … tile_32_BN94.shp»), perciò la posizione A e le date «by» 1996 dei sette passaggi che vi si fondano, due dei quali nel campione di Santa Croce, non si sono potute rileggere. Sono contati come superati sulla lettura del costruttore e su Ughi, il 1808 e le piante successive, che concordano che prima non vi era alcun passaggio; un revisore successivo dovrebbe rileggere i fotogrammi quando il servizio tornerà disponibile."
+    },
+    {
+      "feature": "forms citing the Google Arts & Culture story (230 forms)",
+      "blocking": false,
+      "en": "The story supports “at first, the bridges were without guardrails, which were only added in the nineteenth century” and the stone majority, but not “the stone-bridge programme begun in 1486”, which comes from Malgarotto via Conoscere Venezia (?p=44140), cited in research/notes/city/bridges-1500.md. Citing both would let a reader find the 1486 date.",
+      "it": "La storia sostiene che «all’inizio i ponti erano senza parapetti, aggiunti solo nell’Ottocento» e la prevalenza della pietra, ma non «il programma dei ponti in pietra avviato nel 1486», che viene da Malgarotto tramite Conoscere Venezia (?p=44140), citato in research/notes/city/bridges-1500.md. Citare entrambe permetterebbe al lettore di trovare la data del 1486."
+    }
+  ],
+  "visual": {
+    "browser": "Chromium headless shell (Playwright 1.65.1), headless, SwiftShader",
+    "viewport": {
+      "width": 1280,
+      "height": 800
+    },
+    "cameraPaths": [
+      "/?era=1997&view=3d&cam=12.32440,45.43160,14.50,35.0,100.0",
+      "/?era=1997&view=3d&cam=12.32894,45.43169,16.40,52.0,305.0"
+    ],
+    "closeViews": [
+      {
+        "bridge": "dorsoduro-ponte-dei-pugni",
+        "url": "/?era=1997&view=3d&cam=12.32435,45.43316,18.00,30.0,0.0",
+        "result": "The same, with rails."
+      },
+      {
+        "bridge": "dorsoduro-ponte-santa-margherita",
+        "url": "/?era=1997&view=3d&cam=12.32418,45.43541,18.00,30.0,0.0",
+        "result": "The same, Santa Margherita in Miozzi’s walled form."
+      },
+      {
+        "bridge": "dorsoduro-ponte-de-la-calcina",
+        "url": "/?era=1997&view=3d&cam=12.32877,45.42889,18.00,30.0,0.0",
+        "result": "The same."
+      }
+    ],
+    "checks": {
+      "decksMeetQuays": "pass in every close view where the deck is visible",
+      "archesOverWater": "pass; the Ca’ Canal period outline stands over the canal in c. 1729 and 1846 and is gone in c. 1863",
+      "noFloatingOrDoubled": "pass; no deck over dry ground and none doubled in the district or close views",
+      "landmarks": "Rialto, Scalzi and Accademia appear only in their editions, with no ordinary deck under them",
+      "captureNote": "Frames captured before the city tiles finished loading were retaken with longer settle times (up to 20 s); four harness screenshot or idle timeouts, all retaken, are not application errors."
+    },
+    "consoleErrors": 0
+  },
+  "sources": [
+    "research/data/period-city/bridges-1729-1997/dorsoduro.json",
+    "research/notes/city/bridges-1729-1997.md",
+    "research/data/period-city/events.json",
+    "research/data/surveys.json",
+    "scripts/surveys/control-points.csv",
+    "public/cadastre/source.json",
+    "src/bridges-period.js",
+    "src/city-landmarks.js",
+    "test/bridges-period.test.js",
+    "https://www.loc.gov/item/2006629148/",
+    "https://ark.digitalcommonwealth.org/ark:/50959/ht2509636",
+    "https://ark.digitalcommonwealth.org/ark:/50959/k643h212m",
+    "https://www.loc.gov/item/2001620482/",
+    "https://maps.lib.utexas.edu/maps/historical/venezia_italy_1913.jpg",
+    "https://doi.org/10.5281/zenodo.16761169",
+    "https://www.conoscerevenezia.it/?p=118890",
+    "https://artsandculture.google.com/story/uniquely-venetian-place-names-comitato-giovani-della-commissione-nazionale-italiana-per-l-unesco/kwVBgmeUwN1qJw",
+    "https://www.marascalchiingegneria.it/ponti-rio-novo/"
+  ],
+  "reviewedObjects": {
+    "research/data/period-city/bridges-1729-1997/san-polo.json": "94628c462d9dc5b91443901581776a72423b13e4",
+    "research/data/period-city/bridges-1729-1997/santa-croce.json": "a4cf72a694a108fdbe5d1a5e9051335ea12b7129",
+    "research/data/period-city/bridges-1729-1997/dorsoduro.json": "4edca00f251d0be033bf02b6c8a18043f3cae1f6",
+    "research/notes/city/bridges-1729-1997.md": "ae8af87edecff63b431412dbe44ff6cf36553c43",
+    "src/bridges-period.js": "d60574cc04e82c00cc2b3d90307f475ae38947c7",
+    "test/bridges-period.test.js": "f757ca7271e28b7c1b4151b5fc8ddae2f84516b0",
+    "research/directory/datasets/bridges-1729-1997-san-polo-santa-croce-dorsoduro.json": "d3a4c6dfdbf1d712c5478ef998af7cec37eb2d38",
+    "research/directory/sources/bridges-1729-1997-san-polo-santa-croce-dorsoduro.json": "2268d3b402ff616bd4364df525fa3ab0a4930c24",
+    "research/directory/gaps/bridges-1729-1997-san-polo-santa-croce-dorsoduro.json": "ee2a04065e3b2628523150a5d7fbbea15c773880",
+    "research/data/period-city/events.json": "6cddf5b9796a9832d392b2bbd74cf83d7a0692f4",
+    "research/data/surveys.json": "268eef78cbb391df1ca201ea716ab392ec6e9158",
+    "scripts/surveys/control-points.csv": "813c2fa4445087a3f9caafd981beaae808c7d954",
+    "public/cadastre/source.json": "c1817ea5df217a5ec7702f76a5746a2767ff1ea5",
+    "src/city-landmarks.js": "e02ca4390477f105f5b05df7fb05d7d3e606009c",
+    "research/data/period-city/bridges-1729-1997-sheet-checks/san-polo.json": "efbff071ddf7f4a2d67b1c45731497a45b16af65",
+    "research/data/period-city/bridges-1729-1997-sheet-checks/santa-croce.json": "18d26b4b14d52bb59a5e171692dac20a8e1ff604",
+    "research/data/period-city/bridges-1729-1997-sheet-checks/dorsoduro.json": "d42d04e9754ae9b1b8bf5614ea21456b9b4bdd5b"
+  },
+  "registryEntry": {
+    "status": "passed",
+    "reviewer": "Independent bridge recheck · Dorsoduro",
+    "date": "2026-12-11",
+    "note": {
+      "en": "Passed: none of the 84 sampled attributes failed. Each of the 12 sampled bridges drawn in 1997 rests on what its reading cites (Ughi’s plan, the 1808 register, a dated record or persistence to today), with its dates, type forms and grades supported and its Italian matching. Holds, the 78 bridges counted by the edition rule and the visual pass check out.",
+      "it": "Superata: nessuno dei 84 attributi del campione è errato. Ciascuno dei 12 ponti del campione disegnati nel 1997 si fonda su ciò che la sua lettura cita (la pianta di Ughi, il catasto del 1808, un documento datato o la persistenza fino a oggi), con date, forme tipiche e gradi sostenuti e l’italiano corrispondente. Passaggi tenuti fuori, i 78 ponti contati con la regola delle edizioni e il controllo visivo sono corretti."
+    },
+    "record": "/reviews/district-audits/dorsoduro-1997-independent-recheck-2026-12-11-bridges.json"
+  }
+}
