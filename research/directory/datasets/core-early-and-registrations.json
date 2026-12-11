@@ -425,8 +425,8 @@
       "it": "Script dell’arcipelago di Rivoalto"
     },
     "summary": {
-      "en": "Derives the Rivoalto islands and channels before 900 from the c. 1200 edges of built ground, the c. 1200 canals and the Grand Canal. The islands reach a little beyond the built edges as marsh, and each channel is drawn wider than its c. 1200 reach. It writes rivoalto-archipelago.json.",
-      "it": "Ricava le isole e i canali di Rivoalto prima del 900 dai margini del costruito, dai canali del 1200 circa e dal Canal Grande. Le isole si estendono un poco oltre i margini costruiti come barena, e ogni canale è più largo del suo tratto del 1200 circa. Scrive rivoalto-archipelago.json."
+      "en": "Draws the Rivoalto islands and channels before 900 on the pattern of Ammerman’s island map, as measured in the island-geography research note, without tracing it: firm ground on rises round the parishes and excavations the research places on natural ground, marsh round them and in the west and Castello, four attested lakes, creeks between the islands and a Grand Canal at the widths measured on the map. The areas follow the map’s soil and marsh in each band of longitude. Nothing follows the c. 1200 canals or edges; the c. 1200 town only sets where the 2002 channels are kept out. It writes rivoalto-archipelago.json.",
+      "it": "Disegna le isole e i canali di Rivoalto prima del 900 secondo il disegno della carta delle isole di Ammerman, misurata nella nota di ricerca sulla geografia insulare, senza ricalcarla: suolo stabile sui dossi intorno alle parrocchie e agli scavi che la ricerca colloca su terreno naturale, barene intorno a essi e a ovest e a Castello, quattro laghi attestati, canali tra le isole e un Canal Grande alle larghezze misurate sulla carta. Le superfici seguono il suolo e la barena della carta in ogni fascia di longitudine. Nulla segue i canali o i margini del 1200 circa; la città del 1200 circa indica solo dove restano esclusi i canali del 2002. Scrive rivoalto-archipelago.json."
     },
     "editions": [
       "421",
@@ -487,8 +487,8 @@
       "it": "Arcipelago di Rivoalto prima del 900"
     },
     "summary": {
-      "en": "The marsh islands and channels of Rivoalto before 900, derived by archipelago.py from the c. 1200 edges of built ground, the c. 1200 canals and the Grand Canal. It inherits ODbL because the c. 1200 canals follow OpenStreetMap ways.",
-      "it": "Le isole di barena e i canali di Rivoalto prima del 900, ricavati da archipelago.py dai margini del costruito, dai canali del 1200 circa e dal Canal Grande. È sotto ODbL perché i canali del 1200 circa seguono vie di OpenStreetMap."
+      "en": "The islands of Rivoalto before 900 that archipelago.py draws: their ground, the firm ground within it, the creeks and lakes, the Grand Canal with its measuring points and widths, and the c. 1200 town that keeps the 2002 channels out. It inherits ODbL because the parish cores that place the rises and the c. 1200 edges derive from OpenStreetMap.",
+      "it": "Le isole di Rivoalto prima del 900 disegnate da archipelago.py: il loro suolo, il suolo stabile al suo interno, i canali e i laghi, il Canal Grande con i punti di misura e le larghezze, e la città del 1200 circa che esclude i canali del 2002. È sotto ODbL perché i centri parrocchiali che collocano i dossi e i margini del 1200 circa derivano da OpenStreetMap."
     },
     "editions": [
       "421",

@@ -202,19 +202,23 @@ const bathymetryNotes = {
     it: 'Il bacino aperto tra i canali è rappresentato come velma poco profonda. La laguna si è approfondita dal 1927, soprattutto a sud di Venezia, perciò le profondità del bacino nel 2002 non sono usate. Perimetro, profondità e data sono schematici (D).',
   },
 }
-// The Rivoalto islands before 900 follow the waterways of the c. 1200 town (research/data/early-lagoon/archipelago.py).
+// The Rivoalto islands before 900, drawn on the pattern of Ammerman's island map (research/data/early-lagoon/archipelago.py).
 const archipelagoNotes = {
   'rivoalto-marsh-islands': {
-    en: 'The ground of the c. 1200 town, reaching a little beyond its dated edges as marsh and split by its canals. The rii are read as the channels between the marsh islands of the early town, so the islands follow them (C). Outlines, ground level and date are schematic (D).',
-    it: 'Il suolo della città del 1200 circa, esteso come barena poco oltre i suoi limiti datati e diviso dai suoi canali. I rii sono letti come i canali tra le isole di barena della città più antica, perciò le isole li seguono (C). Perimetri, quota e data sono schematici (D).',
+    en: 'Marsh round the firm ground of the early islands, and marsh islands where the research places marsh: Canaleclo, the ground between Luprio and Dorsoduro, the Frari ponds and Castello. The islands follow the pattern of Ammerman’s map of the early archipelago, which is not traced, and its area of marsh in each band of longitude, about 83 ha in all, most of it in the west and in Castello. No outline follows the canals of the later town. Their place is inferred (C). Outlines, areas, ground level and date are schematic (D).',
+    it: 'Barene intorno al suolo stabile delle prime isole, e isole di barena dove la ricerca colloca la palude: Canaleclo, i terreni tra Luprio e Dorsoduro, gli stagni dei Frari e Castello. Le isole seguono il disegno della carta dell’arcipelago delle origini di Ammerman, senza ricalcarla, e la sua superficie di barena in ogni fascia di longitudine, circa 83 ha in tutto, per lo più a ovest e a Castello. Nessun perimetro segue i canali della città più tarda. La posizione è dedotta (C). Perimetri, superfici, quota e data sono schematici (D).',
   },
   'rivoalto-creeks': {
-    en: 'The model widens the waterways of the c. 1200 reconstruction to illustrate tidal channels between Rivoalto’s early islands. That later reconstruction uses the 1808 cadastre and records of canal fills. The courses before 900, widths, beds and dates are schematic (D).',
-    it: 'Il modello amplia i rii della ricostruzione del 1200 circa per rappresentare i canali di marea tra le antiche isole di Rivoalto. Quella ricostruzione si basa sul catasto del 1808 e sulle testimonianze degli interramenti. Per le edizioni anteriori al 900, tracciati, larghezze, fondali e date sono schematici (D).',
+    en: 'Tidal channels 14–24 m wide run through the marsh halfway between neighbouring parishes, with four ponds the written record attests: the lacus Badovariorum, the lake of Luprio, the lago dei Frari and the piscina of San Silvestro. None follows a canal of the later town. Courses, widths, beds and dates are schematic (D).',
+    it: 'Canali di marea larghi 14–24 m attraversano le barene a metà strada tra parrocchie vicine, con quattro chiari attestati dalle fonti scritte: il lacus Badovariorum, il lago di Luprio, il lago dei Frari e la piscina di San Silvestro. Nessuno segue un canale della città più tarda. Tracciati, larghezze, fondali e date sono schematici (D).',
   },
   'rivoalto-north': {
-    en: 'The drawn island ground, kept only where the c. 1200 town later stood and split by its canals, which are read as the channels between the early islands. Outlines, ground level and date are schematic (D).',
-    it: 'Il suolo insulare disegnato, mantenuto solo dove sorse poi la città del 1200 circa e diviso dai suoi canali, letti come i canali tra le isole più antiche. Perimetri, quota e data sono schematici (D).',
+    en: 'The firm ground of the early islands, on rises round the parishes and excavations the research places on natural ground: the Grand Canal bend at San Polo and Sant’Agostin, the left bank from Rialto to San Zaccaria, the Gemine and smaller rises in the west. It follows the pattern of Ammerman’s map of the early archipelago, which is not traced, and its area of firm ground in each band of longitude, about 70 ha in all; the map’s firm ground on the later Giudecca stays tidal flat here. The model draws it as dry land from c. 700; in 421 and c. 540 it lies at marsh level. The place of the rises is inferred (C). Outlines, areas, ground level and date are schematic (D).',
+    it: 'Il suolo stabile delle prime isole, sui dossi intorno alle parrocchie e agli scavi che la ricerca colloca su terreno naturale: l’ansa del Canal Grande a San Polo e Sant’Agostin, la riva sinistra da Rialto a San Zaccaria, le Gemine e dossi minori a ovest. Segue il disegno della carta dell’arcipelago delle origini di Ammerman, senza ricalcarla, e la sua superficie di suolo stabile in ogni fascia di longitudine, circa 70 ha in tutto; il suolo stabile che la carta pone sulla futura Giudecca resta qui velma. Il modello lo rappresenta come terra emersa dal 700 circa; nel 421 e intorno al 540 è al livello della barena. La posizione dei dossi è dedotta (C). Perimetri, superfici, quota e data sono schematici (D).',
+  },
+  olivolo: {
+    en: 'The firm ground of Olivolo, the island of San Pietro di Castello: about 7 ha round the episcopal precinct, with marsh between it and the Gemine. The model draws it as dry land from c. 700; in 421 and c. 540 it lies at marsh level. The place is inferred (C). Outline, area, ground level and date are schematic (D).',
+    it: 'Il suolo stabile di Olivolo, l’isola di San Pietro di Castello: circa 7 ha intorno al recinto episcopale, con barene tra l’isola e le Gemine. Il modello lo rappresenta come terra emersa dal 700 circa; nel 421 e intorno al 540 è al livello della barena. La posizione è dedotta (C). Perimetro, superficie, quota e data sono schematici (D).',
   },
 }
 archipelagoNotes['rivoalto-south'] = archipelagoNotes['rivoalto-north']
@@ -291,7 +295,7 @@ const cannaregio1200Terrain = {
 const rivoaltoEarlyChannelLabels = {
   'rivoalto-channel': { en: 'Illustrative Rivoalto tidal channel', it: 'Canale di marea schematico di Rivoalto' },
   'olivolo-channel': { en: 'Illustrative Olivolo tidal channel', it: 'Canale di marea schematico di Olivolo' },
-  'rivoalto-creeks': { en: 'Illustrative tidal channels between the Rivoalto islands', it: 'Canali di marea schematici tra le isole di Rivoalto' },
+  'rivoalto-creeks': { en: 'Illustrative tidal channels and ponds of the Rivoalto islands', it: 'Canali di marea e chiari schematici delle isole di Rivoalto' },
 }
 
 export const isRivoalto421Terrain = (eraId, zone) => eraId === '421' && rivoaltoEarlyZones.has(zone)
@@ -387,11 +391,12 @@ export function earlyLandscape(eraId, water = 'working') {
             ? { en: 'Schematic San Nicolò inlet', it: 'Bocca schematica di San Nicolò' }
             : channelLabel || properties.label,
           sourceIds: before900.has(eraId) && properties.zone === 'lagoon' ? [...properties.sourceIds, 'bathymetry2002']
-            // Before 900 the drawn islands keep only the ground of the c. 1200 archipelago.
+            // Before 900 the drawn islands and Olivolo keep only the archipelago's firm ground.
             : before900.has(eraId) && archipelagoIslands.has(properties.zone)
-            ? [...properties.sourceIds, 'medieval-edges', 'canals1200']
+            ? [...properties.sourceIds, 'island-map', 'medieval-edges']
             : rivoalto && properties.zone === 'olivolo'
-            ? [...properties.sourceIds, rivoalto540 ? 'fortiOlivolo540' : 'fortiOlivolo', 'gliozzoOlivolo']
+            ? [...properties.sourceIds, 'island-map', rivoalto540 ? 'fortiOlivolo540' : 'fortiOlivolo', 'gliozzoOlivolo']
+            : before900.has(eraId) && properties.zone === 'olivolo' ? [...properties.sourceIds, 'island-map']
             : rivoalto540 ? properties.sourceIds.map(id => id === 'cassiodorus' ? 'cassiodorus540' : id)
             : properties.sourceIds,
           classification,

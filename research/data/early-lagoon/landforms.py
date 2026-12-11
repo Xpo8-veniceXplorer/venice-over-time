@@ -15,7 +15,7 @@ LEVELS = {
 # The natural channels and salt marshes of the 2002 bathymetry (bathymetry.py), used before 900.
 BATHYMETRY = json.loads(Path(__file__).with_name("bathymetry-2002.json").read_text(encoding="utf-8"))
 
-# The Rivoalto islands and channels before 900, derived from the c. 1200 waterways (archipelago.py).
+# The Rivoalto islands and channels before 900, drawn on the pattern of Ammerman's island map (archipelago.py).
 ARCHIPELAGO = json.loads(Path(__file__).with_name("rivoalto-archipelago.json").read_text(encoding="utf-8"))
 
 MEDIEVAL_PACKET = json.loads(
@@ -138,9 +138,9 @@ LAND_FORMS = [
         (12.305,45.444),(12.309,45.432),(12.322,45.427),(12.341,45.427),(12.353,45.432),
         (12.366,45.432),(12.37,45.442),(12.357,45.449),(12.338,45.451),(12.321,45.451),
     ]),
-    # Before 900 the islands of the archipelago outside the drawn northern and southern islands are
-    # marsh. build.py cuts the drawn islands to the archipelago too.
-    ("rivoalto-marsh-islands", "Rivoalto marsh islands", "Barene di Rivoalto", "central2017 medieval-edges canals1200",
+    # Before 900 the archipelago's ground outside its firm ground is marsh. build.py gives the firm ground to
+    # the drawn northern and southern islands and Olivolo.
+    ("rivoalto-marsh-islands", "Rivoalto marsh islands", "Barene di Rivoalto", "central2017 island-map medieval-edges",
      (.12,.12,.12,.12,None,None,None), ARCHIPELAGO["islands"]),
     ("rivoalto-north", "Northern Rivoalto islands", "Isole settentrionali di Rivoalto", "central2017 central1999", (.14,.27,.58,.81,1.05,1.2), [
         (12.314,45.441),(12.325,45.440),(12.3305,45.4384),(12.336,45.439),(12.342,45.441),
@@ -150,8 +150,8 @@ LAND_FORMS = [
         (12.329,45.435),(12.331,45.431),(12.341,45.431),(12.349,45.434),(12.345,45.438),
         (12.337,45.436),(12.334,45.437),
     ]),
-    ("rivoalto-creeks", "Illustrative tidal channels between the Rivoalto islands", "Canali di marea schematici tra le isole di Rivoalto",
-     "central2017 medieval-edges canals1200", (-1.35,-1.35,-1.35,-1.35,None,None,None), ARCHIPELAGO["channels"]),
+    ("rivoalto-creeks", "Illustrative tidal channels and ponds of the Rivoalto islands", "Canali di marea e chiari schematici delle isole di Rivoalto",
+     "central2017 island-map palaeochannels", (-1.35,-1.35,-1.35,-1.35,None,None,None), ARCHIPELAGO["channels"]),
     ("dorsoduro-flats", "Dorsoduro shore", "Riva di Dorsoduro", "central2017 central1999", (-.34,-.28,-.22,-.16,.39,.64), [
         (12.308,45.434),(12.315,45.425),(12.328,45.425),(12.34,45.428),(12.34,45.431),
         (12.322,45.434),

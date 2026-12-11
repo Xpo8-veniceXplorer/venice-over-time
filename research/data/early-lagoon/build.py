@@ -28,9 +28,10 @@ EXTENT = set_precision(box(*BOUNDS), PRECISION)
 # Terrain zones drawn from the dated waterways of the site packet in both medieval editions (landforms.py).
 DATED_WATERWAYS = {"medieval-grand-canal", "giudecca-channel"}
 BEFORE_900 = {"421", "c540", "c700", "c840"}
-# Drawn islands that keep only the ground of the Rivoalto archipelago before 900.
-ARCHIPELAGO_ISLANDS = {"rivoalto-north", "rivoalto-south"}
-# About 30 m: the bathymetry's channels stop short of the archipelago, whose own channels take over.
+# Drawn islands that take the firm ground of the Rivoalto archipelago before 900.
+ARCHIPELAGO_ISLANDS = {"rivoalto-north", "rivoalto-south", "olivolo"}
+# About 30 m: the bathymetry's channels stop short of the archipelago and the later town, where the archipelago's
+# own channels take over.
 TOWN_MARGIN = 0.0003
 # About 50 m around each site before 900, and about 10 m inside the Rivoalto archipelago.
 SITE_MARGIN, TOWN_SITE_MARGIN = 0.0006, 0.0001
@@ -114,20 +115,26 @@ def classify(surface, water):
 
 
 def archipelago(zones):
-    """Keep the archipelago's ground within the drawn islands; the rest of the archipelago is marsh."""
-    islands = shape(ARCHIPELAGO["islands"])
-    drawn = unary_union([zone[-1] for zone in zones if zone[0] in ARCHIPELAGO_ISLANDS])
+    """Give each part of the archipelago's firm ground to the drawn island it overlaps most, or else the nearest.
+
+    The drawn islands keep only that ground; the rest of the archipelago is marsh.
+    """
+    firm = shape(ARCHIPELAGO["firm"])
+    drawn = {zone[0]: zone[-1] for zone in zones if zone[0] in ARCHIPELAGO_ISLANDS}
+    owned = {zone: [] for zone in drawn}
+    for part in polygons(firm):
+        owned[max(drawn, key=lambda zone: (part.intersection(drawn[zone]).area, -part.distance(drawn[zone])))].append(part)
     return [(zone, en, it, refs, height,
-             geometry.intersection(islands) if zone in ARCHIPELAGO_ISLANDS
-             else geometry.difference(drawn) if zone == "rivoalto-marsh-islands"
-             # No widened rio runs over a site.
+             unary_union(owned[zone]) if zone in ARCHIPELAGO_ISLANDS
+             else geometry.difference(firm) if zone == "rivoalto-marsh-islands"
+             # No creek runs over a site.
              else geometry.difference(SITES.buffer(TOWN_SITE_MARGIN, quad_segs=4)) if zone == "rivoalto-creeks" else geometry)
             for zone, en, it, refs, height, geometry in zones]
 
 
 def with_bathymetry(zones):
     """Lay the 2002 channels and salt marshes under the drawn landforms, cutting the wet regional proxies."""
-    city = unary_union([shape(ARCHIPELAGO["islands"]), shape(ARCHIPELAGO["channels"])]).buffer(TOWN_MARGIN, quad_segs=2)
+    city = unary_union([shape(ARCHIPELAGO[key]) for key in ("islands", "channels", "grandCanal", "laterTown")]).buffer(TOWN_MARGIN, quad_segs=2)
     sea = next(zone[-1] for zone in zones if zone[0] == "adriatic")
     layers = {
         "channels": shape(BATHYMETRY["channels"]).difference(city).difference(sea).difference(SITES.buffer(SITE_MARGIN, quad_segs=4)),
