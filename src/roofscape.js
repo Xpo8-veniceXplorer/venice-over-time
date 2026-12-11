@@ -4,7 +4,7 @@ import {
   BufferAttribute, BufferGeometry, Color, Float32BufferAttribute, Group, LineBasicMaterial, LineSegments, Mesh, MeshStandardMaterial, DoubleSide,
 } from 'three'
 import { appearanceFor, periodMaterials } from './period-materials.js'
-import { evidenceEditionIds } from './city-evidence.js'
+import { editionAtSlot, editionSlot } from './evidence-editions.js'
 import { giudeccaRoofColour } from './giudecca-roof-colour.js'
 import { releasePath } from './release-path.js'
 import { hasRialtoCoppi, rialtoCoppiChunk, rialtoCoppiCoordinates, rialtoCoppiMaterial } from './rialto-coppi.js'
@@ -95,7 +95,7 @@ export function roofscapeBuffers(batches, edition, quantization) {
   const keys = []
   /** @type {Color[]} */
   const faceColours = []
-  const eraId = evidenceEditionIds[edition]
+  const eraId = /** @type {string} */ (editionAtSlot(edition))
   const roof = appearanceFor(eraId).roof.value
   const fallback = new Color(periodMaterials[roof].baseColor)
   const tones = roofTones(eraId).map(tone => new Color(tone))
@@ -245,7 +245,7 @@ function chunkGroup(buffers, material, lineMaterial) {
  * @param {(surfaces: Mesh[]) => void} [onSurfaces]
  */
 export function attachRoofscape(map, scene, eraId, origin, scale, engrave, onBusy, onSurfaces) {
-  const edition = evidenceEditionIds.indexOf(eraId)
+  const edition = editionSlot(eraId)
   const material = new MeshStandardMaterial({ side: DoubleSide, vertexColors: true, roughness: 0.92 })
   if (engrave) engrave(material)
   else shadeRoofs(material, 'ordinary-roofs')

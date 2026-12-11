@@ -20,7 +20,7 @@ import { escape as h } from './template.js'
 import { areaReviewNotes, attributeName, cadastreCredit, gradeLegend, gradeRow, layerChips, words } from './review-common.js'
 import { botera1500Appearance, coverageRows, evidenceAttributes, evidenceSources, featureEvidence, giudeccaC1729TraceNotes, inspectedBuildingIds } from './city-evidence.js'
 import { evidenceCardsFor } from './evidence-cards/index.js'
-import { evidenceEditionIds } from './evidence-editions.js'
+import { editionSlot } from './evidence-editions.js'
 import { sites } from './evidence-landmarks.js'
 import { grandCanalMouthAppearance, grandCanalMouthSource, hasGrandCanalMouthView } from './grand-canal-mouth.js'
 import { giudeccaEarlyFrontage } from './giudecca-early-frontage-evidence.js'
@@ -211,7 +211,7 @@ function caseNuoveFrontageSection({ date, grade, note, sourceIds }, locale) {
     <p>${h(limit)}</p><ul>${sourceLinks(sourceIds, locale, '1997', 'dorsoduro')}</ul></details>`
 }
 
-const edition1997 = evidenceEditionIds.indexOf('1997')
+const edition1997 = editionSlot('1997')
 
 function condulmerFrontageSection(locale) {
   const { laterPhoto, research, edition } = condulmer1997

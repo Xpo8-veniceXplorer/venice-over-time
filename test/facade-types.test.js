@@ -24,13 +24,14 @@ import { appearanceFor, periodAppearanceSources } from '../src/period-materials.
 import { featureCard } from '../src/review-reader.js'
 import { bayLayout, typeFacadeMaterial, typeFacades } from '../src/type-facades.js'
 import { trimTone } from '../src/city-tones.js'
+import { evidenceEditionIds } from '../src/evidence-editions.js'
 
 globalThis.location ??= new URL('https://example.com')
 
 const { LngLatBounds, MercatorCoordinate } = maplibregl
 const origin = MercatorCoordinate.fromLngLat([12.335, 45.435])
 const scale = origin.meterInMercatorCoordinateUnits()
-const years = { '1500': 1500, c1729: 1729, '1846': 1846, c1863: 1863, c1886: 1886, '1913': 1913, '1997': 1997, today: 2026 }
+const years = { '1500': 1500, c1600: 1600, c1729: 1729, '1846': 1846, c1863: 1863, c1886: 1886, '1913': 1913, '1997': 1997, today: 2026 }
 
 function buildingTile(tile) {
   const { x, y, z } = tile
@@ -59,7 +60,7 @@ function mapWith(features, bounds) {
 }
 
 test('every city edition has a sourced grade-C rule for each façade type', () => {
-  assert.deepEqual(Object.keys(facadeTypeEditions).toSorted(), domesticFacadeEditions.toSorted())
+  assert.deepEqual(Object.keys(facadeTypeEditions).toSorted(), evidenceEditionIds.toSorted())
   assert.deepEqual(facadeTypeIds, Object.keys(data.types))
   for (const [eraId, year] of Object.entries(years)) {
     assert.equal(facadeTypeEditions[eraId], year)

@@ -9,12 +9,13 @@ import { BufferGeometry, Float32BufferAttribute, Mesh, Raycaster, Scene, Vector3
 import { attachBragoraFrontage, bragora1913 } from '../src/bragora-1913-frontage.js'
 import { evidenceEditionIds } from '../src/city-evidence.js'
 import { featureCard } from '../src/review-reader.js'
+import { editionSlot } from '../src/evidence-editions.js'
 
 const wallId = 'osm-19269730-85198f5bbbd31cdc'
 // The 1808 parcel that replaced the neighbouring stock palace osm-19269730-eafcd965bbf33646 from 1846.
 const palaceId = 'epfl1808-9491'
 const marker = /data-bragora-frontage-evidence/
-const edition = evidenceEditionIds.indexOf('1913')
+const edition = editionSlot('1913')
 const tile = new VectorTile(new Pbf(readFileSync(new URL('../public/city/tiles/16/35015/23462.pbf', import.meta.url))))
 const buildings = tile.layers.buildings
 const wallFeatures = Array.from({ length: buildings.length }, (_, i) => buildings.feature(i))

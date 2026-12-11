@@ -1,0 +1,140 @@
+// The c. 1600 edition: one edition table for the bake and the front end, the slot filter of the tiles, c. 1600 in every
+// edition list, the features that stand in c. 1600 and no change before its date
+// (research/notes/city/period-city-1600.md#how-the-bake-builds-it).
+import assert from 'node:assert/strict'
+import { existsSync, readdirSync, readFileSync } from 'node:fs'
+import test from 'node:test'
+import { VectorTile } from '@mapbox/vector-tile'
+import Pbf from 'pbf'
+import { featureFilter } from '@maplibre/maplibre-gl-style-spec'
+import eventList from '../research/data/period-city/events.json' with { type: 'json' }
+import packet from '../research/data/period-city/c1600.json' with { type: 'json' }
+import build from '../research/data/period-city/c1600-build.json' with { type: 'json' }
+import overrides from '../research/data/period-city/bake-overrides.json' with { type: 'json' }
+import appearance from '../research/data/period-appearance.json' with { type: 'json' }
+import palettes from '../research/data/period-palettes.json' with { type: 'json' }
+import { editions } from '../src/catalog.js'
+import { editionAtSlot, editionBit, editionSlot, editionTable, evidenceEditionIds } from '../src/evidence-editions.js'
+import { cityStyle } from '../src/city-style.js'
+import { landmarkDefinitions } from '../src/city-landmarks.js'
+import { editionIds } from '../scripts/research-directory.mjs'
+
+globalThis.location ??= /** @type {any} */ (new URL('https://example.org'))
+const read = path => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8')
+const slot = editionSlot('c1600')
+const events = Object.fromEntries(eventList.events.map(event => [event.id, event]))
+
+const root = new URL('../public/city/tiles/16/', import.meta.url)
+const walls = readdirSync(root).flatMap(x => readdirSync(new URL(x + '/', root)).flatMap(file => {
+  const layer = new VectorTile(new Pbf(Uint8Array.from(readFileSync(new URL(`${x}/${file}`, root))))).layers.buildings
+  return Array.from({ length: layer?.length ?? 0 }, (_, i) => layer.feature(i).properties).filter(p => p.tier === 'wall')
+}))
+const standing = (id, at = slot) => walls.filter(p => p.building_id === id && p.first <= at && at <= p.last)
+const revisions = JSON.parse(read('public/city/revisions.geojson')).features.map(({ properties }) => properties)
+const surfaceAt = (id, at = slot) => revisions.some(p => p.id === id && p.first <= at && at <= p.last)
+
+test('the bake and the front end share one edition table, with c. 1600 at slot 0.5 and bit 8', () => {
+  const python = [...read('scripts/period_city/slots.py').matchAll(/\('([a-z0-9]+)', (\d+), ([\d.]+), (\d+)\)/g)]
+    .map(([, id, year, at, bit]) => ({ id, year: Number(year), slot: Number(at), bit: Number(bit) }))
+  assert.deepEqual(editionTable, python)
+  assert.deepEqual([editionSlot('c1600'), editionBit('c1600'), editionAtSlot(0.5)], [0.5, 8, 'c1600'])
+  assert.deepEqual(evidenceEditionIds.slice(0, 3), ['1500', 'c1600', 'c1729'])
+  assert.equal(editionSlot('c1200'), -1)
+})
+
+test('c. 1600 appears in every edition list, between 1500 and c. 1729', () => {
+  const between = ids => ids.indexOf('c1600') === ids.indexOf('1500') + 1 && ids.indexOf('c1729') === ids.indexOf('c1600') + 1
+  for (const locale of ['en', 'it']) assert.ok(between(editions(locale).map(({ id }) => id)), locale)
+  assert.ok(between(editionIds), 'research directory')
+  // Integer-like keys sort first in a JavaScript object, so these two are checked by membership.
+  assert.ok(Object.hasOwn(appearance.editions, 'c1600') && Object.hasOwn(palettes, 'c1600'), 'appearance and palettes')
+  assert.ok(between([...read('scripts/review-cameras.mjs').matchAll(/'(1500|c1600|c1729)'/g)].map(([, id]) => id).filter((id, i, all) => all.indexOf(id) === i)), 'review cameras')
+  assert.ok(existsSync(new URL('../public/city/shore/c1600/', import.meta.url)), 'shore tiles')
+  const [en, it] = ['en', 'it'].map(locale => editions(locale).find(({ id }) => id === 'c1600'))
+  assert.equal(en.title, packet.editionNote.title.en.split(' · ')[1])
+  assert.equal(it.title, packet.editionNote.title.it.split(' · ')[1])
+  assert.equal(en.url, packet.sourceImages.find(({ recommended }) => recommended).url)
+})
+
+test('the city style draws a tile feature in c. 1600 when its run includes slot 0.5', () => {
+  const drawn = (era, first, last) => {
+    const layer = cityStyle(era).layers.find(({ id }) => id === 'city-buildings')
+    return featureFilter(/** @type {any} */ (layer).filter).filter({ zoom: 16 }, /** @type {any} */ ({
+      type: 3, properties: { tier: 'wall', first, last, building_id: 'osm-1-a', height: 10, base: 0 } }))
+  }
+  assert.deepEqual([[0, 0], [0, 0.5], [0.5, 1], [1, 1], [0, 7], [0.5, 0.5]].map(([first, last]) => drawn('c1600', first, last)),
+    [false, true, true, false, true, true])
+  assert.deepEqual([[0, 0.5], [0.5, 1], [1, 5]].map(([first, last]) => drawn('c1729', first, last)), [false, true, true])
+  assert.deepEqual([[0, 0.5], [0.5, 1], [0, 0]].map(([first, last]) => drawn('1500', first, last)), [true, false, true])
+})
+
+test('c. 1600 builds every c. 1729 run back to slot 0.5 outside the dated sites', () => {
+  const units = walls.filter(p => String(p.building_id).startsWith('roof-epfl1808-'))
+  const builtBack = units.filter(p => p.first === slot)
+  assert.ok(builtBack.length > 10000, `${builtBack.length} roof units built back`)
+  assert.ok(units.filter(p => p.first === 1 && p.last === 1).length < 500)
+  assert.ok(overrides.c1600.walls['outside-sites']['from-c1729'] > 14000)
+})
+
+test('inside the site of a change after 1600, c. 1600 shows the 1500 state', () => {
+  // San Moisè, rebuilt 1632–1668: the present outline stands in for the earlier church as in 1500, not as in c. 1729.
+  const moise = standing('osm-1388025550-c18bd917c55a731f')
+  assert.ok(moise.length && moise.every(p => p.first === 0 && p.last === slot && p.event_ids.includes('san-moise-rebuilt')))
+  // Ca' Pesaro, 1628–1710: its stock does not stand; the 1808 roof unit that 1500 draws on its site does.
+  assert.equal(standing('osm-19269990-9a1db32037494d5c').length, 0)
+  assert.ok(standing('roof-epfl1808-983-block-cedc34e845cf7e00').every(p => p.first === 0))
+  assert.ok(standing('roof-epfl1808-983-block-cedc34e845cf7e00').length)
+  // The Trinità and the earlier customs house stand on the Salute and Dogana sites; the c. 1729 units there do not.
+  assert.ok(standing('block-before-trinita-cleared-for-salute').length)
+  assert.ok(standing('block-before-dogana-da-mar-built').length)
+  assert.equal(standing('roof-epfl1808-5769-block-31abc285c7b83230').filter(p => p.first === 1).length, 0)
+  // The hall of the Teatro San Moisè (1620–40) is not drawn; its site is marked as in 1500.
+  assert.equal(standing('roof-epfl1808-14557-block-f07d4503ac5a4253').length, 0)
+  assert.ok(surfaceAt('teatro-san-moise-built-site'))
+  for (const id of packet.revertFromC1729EventIds.filter(id => id !== 'ghetto-novissimo'))
+    assert.equal(overrides.c1600.treatments[id], 'revert', id)
+})
+
+test('works under way in 1600 are marked as sites and the Procuratie Nuove keep ten arcades', () => {
+  // The Prigioni Nuove, 1589–1614: neither the c. 1729 block nor any earlier wall stands; a site locator does.
+  assert.equal(standing('roof-epfl1808-15796-block-645312517dbc7bb8').length, 0)
+  for (const id of ['prigioni-nuove-built', 'san-pietro-di-castello-rebuilt', 'san-lorenzo-rebuilt', 'san-nicola-da-tolentino-built',
+    'san-luca-rebuilt', 'teatro-san-luca-built', 'procuratie-nuove-built']) {
+    assert.ok(surfaceAt(`${id}-site-c1600`), id)
+    assert.ok(!surfaceAt(`${id}-site-c1600`, 0) && !surfaceAt(`${id}-site-c1600`, 1), id)
+  }
+  assert.equal(walls.filter(p => p.first <= slot && slot <= p.last && String(p.event_ids).includes('san-nicola-da-tolentino-built')).length, 0)
+  // The Procuratie Nuove range stands only in its ten eastern arcades, on cards of its own.
+  const procuratie = standing('osm-176512910-07658f2688430445')
+  assert.ok(procuratie.length && procuratie.every(p => p.first === slot && p.last === slot && p.event_ids === 'procuratie-nuove-built'))
+  assert.equal(standing('san-marco-c1729-procuratie-nuove-west-wing').length, 0)
+  assert.equal(build.treatments['procuratie-nuove-built'].arcades, 10)
+  // The sacche behind the Fondamente Nove are bare reclaimed ground.
+  assert.ok(revisions.some(p => p.id === 'fondamente-nove-sacche-filled-site-c1600' && p.kind === 'reclaimed' && p.first === slot))
+  assert.ok(surfaceAt('san-giorgio-maggiore-facade-c1600'))
+})
+
+test('nothing stands in c. 1600 before its date', () => {
+  // A change between 1500 and c. 1729 that began after 1600, other than a demolition, which a wall cites while it stands.
+  const later = id => events[id] && events[id].earliest > 1600 && events[id].kind !== 'demolition' &&
+    events[id].effect.before.includes(0) && events[id].effect.after.includes(1)
+  for (const p of walls.filter(p => p.first <= slot && slot <= p.last)) {
+    for (const id of String(p.event_ids ?? '').split(',').filter(later)) {
+      // A wall that cites a later change stands only as the earlier state that 1500 also draws.
+      assert.ok(p.first <= 0, `${p.building_id} cites ${id} (${events[id].earliest}) but first stands in slot ${p.first}`)
+    }
+  }
+  // A site locator named after a later construction marks the site before it, as at San Cassiano, so only the sites
+  // c. 1600 marks for works under way and the surfaces of a change are checked.
+  for (const p of revisions.filter(p => p.first <= slot && slot <= p.last && p.first > 0)) {
+    const event = Object.keys(events).find(id => p.id.startsWith(id))
+    if (!event || (p.kind === 'site-locator' && !p.id.endsWith('-site-c1600'))) continue
+    assert.ok(events[event].earliest <= 1600, `${p.id} first stands after 1500 for an event of ${events[event].earliest}`)
+  }
+  const landmarks = new Map(landmarkDefinitions('c1600').map(definition => [definition.id, definition]))
+  assert.ok(!landmarks.has('ponte-dell-accademia'))
+  assert.match(landmarks.get('santa-maria-della-salute')?.build(false).name ?? '', /Trinità/)
+  assert.ok(landmarks.has('il-redentore'))
+  assert.match(landmarks.get('ponte-di-rialto').build(false).name, /stone|pietra/i)
+  assert.equal(appearance.editions.c1600, appearance.editions['1500'])
+})

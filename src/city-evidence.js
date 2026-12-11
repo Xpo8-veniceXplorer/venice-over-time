@@ -17,7 +17,7 @@ import { minorIslandsEvidence } from './minor-islands-evidence.js'
 export { reviewStages } from './area-review.js'
 import { addReference, bilingual as bi, evidenceSources } from './evidence-sources.js'
 import sanPoloMarket from '../research/data/san-polo-market-c1729.json' with { type: 'json' }
-import { sites, siteEvidence, positionSources, placeEvents, detailedSiteIds, campanile1886Photo, campanile1886Note, sanStaeRebuilt } from './evidence-landmarks.js'
+import { sites, siteEvidence, positionSources, placeEvents, editionPlaceEvents, detailedSiteIds, campanile1886Photo, campanile1886Note, sanStaeRebuilt } from './evidence-landmarks.js'
 import { revisions as cityRevisions, modeledVolumes } from './evidence-revisions.js'
 import { campanile1913Dimensions, landmarkDepictions, landmarkResearch, salute1913DrumEvidence } from './landmark-references.js'
 import { giudecca1997FeatureIds, giudeccaEvidence } from './giudecca-evidence.js'
@@ -36,7 +36,7 @@ import { sanGiorgioCrossingEvidence, sanGiorgioCrossingId } from './san-giorgio-
 import { zeccaCourt } from './zecca-c1886.js'
 import { alaNapoleonica1886Evidence } from './ala-napoleonica-c1886.js'
 
-import { evidenceAttributes, evidenceEditionIds } from './evidence-editions.js'
+import { editionSlot, editionTable, evidenceAttributes, evidenceEditionIds } from './evidence-editions.js'
 import { uniqueLinks } from './event-citations.js'
 
 export { evidenceAttributes, evidenceEditionIds, evidenceSources, detailedSiteIds }
@@ -83,16 +83,18 @@ addReference('botera-gallery', 'Bussolin · Corte Botera · DSC_0061 / DSC_0070'
       'Solo identificazione della campata conservata; mancano una sequenza datata degli strati e limiti misurati del resto.'),
   })
 
-const ordinaryNotes = [
-  bi('Roof units grouped from the 1808 parcels give the block pattern, with modern outlines where the register has none. Views inform some relative silhouettes.', 'Le unità di copertura raggruppate dalle particelle del 1808 danno la trama degli isolati, con sagome moderne dove il catasto non ne ha. Le vedute documentano alcuni profili relativi.'),
-  bi('Roof units grouped from the 1808 parcels give the block pattern, with modern outlines where the register has none. Ughi provides district-scale context.', 'Le unità di copertura raggruppate dalle particelle del 1808 danno la trama degli isolati, con sagome moderne dove il catasto non ne ha. Ughi offre il contesto a scala di quartiere.'),
-  bi('Ordinary forms use the 1808 parcel outlines with selected dated changes, and modern outlines where the register has none. Austrian sheets and local height checks remain to be reconciled.', 'Le forme ordinarie usano le sagome delle particelle del 1808 con alcune modifiche datate, e sagome moderne dove il catasto non ne ha. Restano da verificare i fogli austriaci e le altezze locali.'),
-  bi('Ordinary forms use the 1808 parcel outlines, and modern outlines where the register has none. Confirm corrections to cadastral parcels and the heights of unchanged buildings.', 'Le forme ordinarie usano le sagome delle particelle del 1808, e sagome moderne dove il catasto non ne ha. Verificare le rettifiche catastali e le altezze degli edifici rimasti invariati.'),
-  bi('Ordinary forms use the 1808 parcel outlines, and modern outlines where the register has none. Confirm building changes on correction sheets and dated views.', 'Le forme ordinarie usano le sagome delle particelle del 1808, e sagome moderne dove il catasto non ne ha. Verificare le modifiche edilizie su fogli di rettifica e vedute datate.'),
-  bi('Ordinary forms use the 1808 parcel outlines, and modern outlines where the register has none. Verify changes through the last cadastral corrections and dated photography.', 'Le forme ordinarie usano le sagome delle particelle del 1808, e sagome moderne dove il catasto non ne ha. Verificare le modifiche con le ultime rettifiche catastali e la fotografia datata.'),
-  bi('Ordinary forms use modern outlines. Landsat supports broad land extent. Building outlines and heights need near-date aerial checks.', 'Le forme ordinarie usano sagome moderne. Landsat documenta l’estensione generale delle terre. Edifici e altezze richiedono verifiche su riprese prossime alla data.'),
-  bi('Ordinary forms combine OpenStreetMap with ARPAV building outlines and eaves. Regional survey dates vary. Inspect an individual building to distinguish a reused measurement from estimated massing.', 'Le forme ordinarie combinano OpenStreetMap con sagome e quote di gronda ARPAV. Le date di rilievo variano. Selezionando un edificio si distinguono le misure riutilizzate dalle stime dei volumi.'),
-]
+/** @type {Record<string, {en: string, it: string}>} */
+const ordinaryNotes = {
+  '1500': bi('Roof units grouped from the 1808 parcels give the block pattern, with modern outlines where the register has none. Views inform some relative silhouettes.', 'Le unità di copertura raggruppate dalle particelle del 1808 danno la trama degli isolati, con sagome moderne dove il catasto non ne ha. Le vedute documentano alcuni profili relativi.'),
+  c1600: bi('Built back from c. 1729: the roof units of the 1808 parcels and the modern outlines stand where they stand in c. 1729, except inside the sites of dated changes after 1600, which keep their 1500 state, and the works under way in 1600, which are marked as sites. Scolari’s plan of 1603–1655 is the comparison.', 'Ricostruzione a ritroso dal 1729 circa: le unità di copertura delle particelle del 1808 e le sagome moderne stanno dove stanno nel 1729 circa, tranne nei siti dei cambiamenti datati dopo il 1600, che mantengono lo stato del 1500, e nei cantieri aperti nel 1600, segnati come siti. La pianta di Scolari del 1603–1655 è il termine di confronto.'),
+  c1729: bi('Roof units grouped from the 1808 parcels give the block pattern, with modern outlines where the register has none. Ughi provides district-scale context.', 'Le unità di copertura raggruppate dalle particelle del 1808 danno la trama degli isolati, con sagome moderne dove il catasto non ne ha. Ughi offre il contesto a scala di quartiere.'),
+  '1846': bi('Ordinary forms use the 1808 parcel outlines with selected dated changes, and modern outlines where the register has none. Austrian sheets and local height checks remain to be reconciled.', 'Le forme ordinarie usano le sagome delle particelle del 1808 con alcune modifiche datate, e sagome moderne dove il catasto non ne ha. Restano da verificare i fogli austriaci e le altezze locali.'),
+  c1863: bi('Ordinary forms use the 1808 parcel outlines, and modern outlines where the register has none. Confirm corrections to cadastral parcels and the heights of unchanged buildings.', 'Le forme ordinarie usano le sagome delle particelle del 1808, e sagome moderne dove il catasto non ne ha. Verificare le rettifiche catastali e le altezze degli edifici rimasti invariati.'),
+  c1886: bi('Ordinary forms use the 1808 parcel outlines, and modern outlines where the register has none. Confirm building changes on correction sheets and dated views.', 'Le forme ordinarie usano le sagome delle particelle del 1808, e sagome moderne dove il catasto non ne ha. Verificare le modifiche edilizie su fogli di rettifica e vedute datate.'),
+  '1913': bi('Ordinary forms use the 1808 parcel outlines, and modern outlines where the register has none. Verify changes through the last cadastral corrections and dated photography.', 'Le forme ordinarie usano le sagome delle particelle del 1808, e sagome moderne dove il catasto non ne ha. Verificare le modifiche con le ultime rettifiche catastali e la fotografia datata.'),
+  '1997': bi('Ordinary forms use modern outlines. Landsat supports broad land extent. Building outlines and heights need near-date aerial checks.', 'Le forme ordinarie usano sagome moderne. Landsat documenta l’estensione generale delle terre. Edifici e altezze richiedono verifiche su riprese prossime alla data.'),
+  today: bi('Ordinary forms combine OpenStreetMap with ARPAV building outlines and eaves. Regional survey dates vary. Inspect an individual building to distinguish a reused measurement from estimated massing.', 'Le forme ordinarie combinano OpenStreetMap con sagome e quote di gronda ARPAV. Le date di rilievo variano. Selezionando un edificio si distinguono le misure riutilizzate dalle stime dei volumi.'),
+}
 
 // Held-out P90 of the 1808 parcel vectors against the regional building survey, by area, from
 // research/data/survey-residuals.json (parcels1808). That file is restricted, so the figures are copied here and
@@ -165,6 +167,11 @@ export function inspectedBuildingIds(eraId) {
 const dieciSaviArea = 'san-polo'
 
 const marketRange = sanPoloMarket.feature.properties
+// The Fabbriche Nuove of 1554–1556 stood in 1600, so c. 1600 carries the c. 1729 frontage back. Ughi and the views that
+// date it are later than 1600, so its date there is C (research/data/period-city/c1600.json, fabbriche-nuove).
+const marketRangeEditions = ['c1600', 'c1729']
+const marketRangeC1600Date = bi('The Fabbriche Nuove were built in 1554–1556 (event fabbriche-nuove-built), so c. 1600 carries the c. 1729 frontage back. Ughi’s plan and the views that date it are later than 1600, so the date is inferred (C).',
+  'Le Fabbriche Nuove furono costruite nel 1554–1556 (evento fabbriche-nuove-built), perciò il 1600 circa riporta indietro il fronte del 1729 circa. La pianta di Ughi e le vedute che lo datano sono posteriori al 1600, perciò la data è dedotta (C).')
 const alaNapoleonicaDepiction = bi(
   'The autochrome shows fifteen ground-floor arches, fifteen upper arched window bays with a balustrade, and a sculpted attic with a broad central relief. The visible face is pale grey against the dark openings. The relief panels and window recesses are schematic.',
   'L’autocromia mostra quindici archi al piano terra, quindici campate di finestre ad arco con balaustra al piano superiore e un attico scolpito con un ampio rilievo centrale. Il prospetto visibile è grigio chiaro a contrasto con le aperture scure. I pannelli a rilievo e gli arretramenti delle finestre sono schematici.',
@@ -245,7 +252,7 @@ const arsenaleDial = {
  *   { ordinaryReview?: boolean, arsenaleDial?: typeof arsenaleDial }) | undefined}
  */
 export function featureEvidence(eraId, id) {
-  const edition = evidenceEditionIds.indexOf(eraId)
+  const edition = editionSlot(eraId)
   if (edition < 0) return undefined
   if (eraId === frari1913Edition && id === frari1913Id) {
     return { id, area: 'san-polo', state: 'present', events: [], ...frari1913Evidence }
@@ -319,11 +326,12 @@ export function featureEvidence(eraId, id) {
     const sourceIds = [...new Set(Object.values(attributes).flatMap(attribute => attribute.sourceIds))]
     return { id, area: 'dorsoduro', state: 'present', form: label, note, attributes, sourceIds, events: [] }
   }
-  if (eraId === 'c1729' && id === marketRange.id) {
+  if (marketRangeEditions.includes(eraId) && id === marketRange.id) {
     const { label, grades, sourceIds, note, attributes } = marketRange
     const record = entry(id, 'san-polo', 'present', label,
       evidenceAttributes.map(attribute => grades[attribute]), sourceIds, note, [])
     Object.assign(record.attributes, attributes)
+    if (eraId === 'c1600') record.attributes.date = { ...record.attributes.date, grade: 'C', note: marketRangeC1600Date }
     return record
   }
   const giudecca = eraId === '1997' ? giudeccaEvidence(id) : eraId === 'today' ? giudeccaTodayEvidence(id) : undefined
@@ -365,7 +373,7 @@ export function featureEvidence(eraId, id) {
     (volume ? modeledVolumes[id] : Object.hasOwn(revisions, id) ? revisions[id] : undefined)
   if (site) {
     const current = site.forms.findLast(({ first }) => first <= edition)
-    const events = placeEvents[id]
+    const events = [...placeEvents[id], ...(editionPlaceEvents[id]?.[eraId] ?? [])]
     const dateIds = [...new Set(events.flatMap(({ sourceIds }) => sourceIds))]
     const visualIds = current.extra.length ? current.extra : [eraId, positionSources[id]]
     const sourceIds = [...new Set([positionSources[id], ...visualIds, ...dateIds])]
@@ -546,7 +554,7 @@ export function featureEvidence(eraId, id) {
   if (ordinary) return ordinary
   if (id === 'ordinary-building') {
     return entry(id, null, 'proxy', bi('Ordinary buildings', 'Edifici ordinari'), edition === 7 ? 'CCCCCC' : 'CCCCDD',
-      edition === 7 ? ['today', 'arpav-ctrn-edifici'] : ['today', eraId], ordinaryNotes[edition], [])
+      edition === 7 ? ['today', 'arpav-ctrn-edifici'] : ['today', eraId], ordinaryNotes[eraId], [])
   }
   if (id === 'modern-water') {
     return entry(id, null, 'proxy', bi('Base water and shoreline', 'Acque e linea di riva di base'), 'CCCCCC',
@@ -571,8 +579,11 @@ export function evidenceGrade(eraId, id, attribute) {
 }
 
 export function revisionIds(eraId) {
-  const edition = evidenceEditionIds.indexOf(eraId)
-  return Object.keys(revisions).filter((id) => edition >= revisions[id].first && edition <= revisions[id].last)
+  const edition = editionSlot(eraId)
+  // An island surface stands only in the editions its dated input names (src/island-evidence.js).
+  return Object.keys(revisions).filter((id) => 'inputEditions' in revisions[id]
+    ? /** @type {string[]} */ (revisions[id].inputEditions).includes(eraId)
+    : edition >= revisions[id].first && edition <= revisions[id].last)
 }
 
 export const productionAreas = {
@@ -781,14 +792,25 @@ const fixedPacketAudits = {
   },
 }
 
-const candidateIds = [
-  [], ['catastici-1740', 'cadastre-1808'], ['cadastre-1808', 'cadastre-austrian'],
-  ['cadastre-austrian'], ['cadastre-austrian'], ['cadastre-austrian', 'cadastre-italian'],
-  ['mase-orthophoto-1994-1998', 'veneto-1999-strip45', 'aerofototeca', 'arpav-ctrn-edifici'], ['arpav-ctrn-edifici', 'lidar', 'aerofototeca'],
-]
+/** @type {Record<string, string[]>} */
+const candidateIds = {
+  '1500': [], c1600: ['c1600-arzenti'], c1729: ['catastici-1740', 'cadastre-1808'], '1846': ['cadastre-1808', 'cadastre-austrian'],
+  c1863: ['cadastre-austrian'], c1886: ['cadastre-austrian'], '1913': ['cadastre-austrian', 'cadastre-italian'],
+  '1997': ['mase-orthophoto-1994-1998', 'veneto-1999-strip45', 'aerofototeca', 'arpav-ctrn-edifici'], today: ['arpav-ctrn-edifici', 'lidar', 'aerofototeca'],
+}
 
 export const coverageRows = Object.entries(productionAreas).flatMap(([areaId, { name, extent, check }]) =>
   evidenceEditionIds.map((eraId, index) => {
+    const slot = editionSlot(eraId)
+    // The changes just before and after an edition. The baked editions keep their baked neighbours; c. 1600, built back
+    // between them, takes 1500 and c. 1729 (scripts/period_city/c1600.py).
+    const baked = editionTable.filter(row => row.id !== 'c1600')
+    const at = baked.findIndex(row => row.id === eraId)
+    const neighbours = eraId === 'c1600' ? { previous: 0, next: 1 } : { previous: baked[at - 1]?.slot, next: baked[at + 1]?.slot }
+    // The baked editions compare a revision's baked run, without the slot c. 1600 built it back to.
+    // A surface of c. 1600 alone has no baked run.
+    const runFor = (/** @type {{first: number, last: number}} */ { first, last }) => eraId === 'c1600' ? { first, last }
+      : first === 0.5 && last === 0.5 ? { first: NaN, last: NaN } : { first: first === 0.5 ? 1 : first, last: last === 0.5 ? 0 : last }
     if (Object.hasOwn(islandAreas, areaId)) {
       // An island area has its own stock and dated input, not the city's pipelines (src/island-evidence.js).
       const island = islandCoverage(/** @type {keyof typeof islandAreas} */ (areaId), eraId)
@@ -806,7 +828,7 @@ export const coverageRows = Object.entries(productionAreas).flatMap(([areaId, { 
     const activeRevisions = revisionIds(eraId).filter((id) => revisions[id].area === areaId)
     const activeVolumes = Object.keys(modeledVolumes).filter((id) =>
       modeledVolumes[id].area === areaId && featureEvidence(eraId, id).state === 'present')
-    if (areaId === 'san-polo' && eraId === 'c1729') activeVolumes.push(marketRange.id)
+    if (areaId === 'san-polo' && marketRangeEditions.includes(eraId)) activeVolumes.push(marketRange.id)
     if (areaId === 'dorsoduro' && eraId === 'c1729') activeVolumes.push(balbiId)
     if (areaId === 'dorsoduro' && eraId === carminiEdition) activeVolumes.push(carminiTowerId)
     if (areaId === 'san-marco' && eraId === '1500') activeVolumes.push(procuratie1500Id)
@@ -815,7 +837,7 @@ export const coverageRows = Object.entries(productionAreas).flatMap(([areaId, { 
     const localWalls = areaId === dieciSaviArea && dieciSaviChimney.editions.includes(eraId)
       ? [dieciSaviChimney.featureId, ...reviewedWalls] : reviewedWalls
     const relatedRevisions = Object.keys(revisions).filter((id) => revisions[id].area === areaId
-      && (activeRevisions.includes(id) || revisions[id].first === index + 1 || revisions[id].last === index - 1))
+      && (activeRevisions.includes(id) || runFor(revisions[id]).first === neighbours.next || runFor(revisions[id]).last === neighbours.previous))
     const datedGap = datedCoverageGaps[areaId + '/' + eraId]
     const fixedPacketAudit = fixedPacketAudits[areaId + '/' + eraId]
     const localSurfaces = areaId === 'giudecca' ? eraId === '1997' ? giudecca1997FeatureIds : eraId === 'today' ? giudeccaTodayFeatureIds : [] : []
@@ -830,12 +852,12 @@ export const coverageRows = Object.entries(productionAreas).flatMap(([areaId, { 
       geometry: geometry.note, featureIds: [...detailed, ...activeRevisions, ...activeVolumes, ...localWalls, ...localSurfaces], sourceIds,
       eventIds: [...new Set([...detailed, ...relatedRevisions, ...reviewedWalls].flatMap((id) =>
         featureEvidence(eraId, id).events.map((event) => event.id)))],
-      candidateSourceIds: [...candidateIds[index],
-        ...(index <= 1 ? ['gianighian-pavanini-housing','morse-calle-rielo'] : []),
-        ...(index <= 1 && ['castello','dorsoduro'].includes(areaId) ? ['trincanato-housing'] : []),
-        ...(index === 7 && areaId === 'castello' ? ['lidar-coast'] : [])],
+      candidateSourceIds: [...candidateIds[eraId],
+        ...(slot <= 1 ? ['gianighian-pavanini-housing','morse-calle-rielo'] : []),
+        ...(slot <= 1 && ['castello','dorsoduro'].includes(areaId) ? ['trincanato-housing'] : []),
+        ...(eraId === 'today' && areaId === 'castello' ? ['lidar-coast'] : [])],
       grades: Object.fromEntries(evidenceAttributes.map((attribute) => [attribute, geometry.attributes[attribute].grade])),
-      gaps: [check, ...(datedGap ? [datedGap.note] : []), ordinaryNotes[index], ...(index <= 5 ? [footprintErrorNote(areaId, name)] : [])],
+      gaps: [check, ...(datedGap ? [datedGap.note] : []), ordinaryNotes[eraId], ...(slot <= 5 ? [footprintErrorNote(areaId, name)] : [])],
       ...(areaId === 'san-polo' && eraId === 'c1729' ? { historicalNote: vitalbaHousingNote } : {}),
       ...(areaId === 'giudecca' && eraId === '1500' ? { historicalNote: montorioHousingNote } : {}),
       ...(areaId === 'giudecca' && eraId === 'c1729' ? {

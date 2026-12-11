@@ -10,9 +10,10 @@ import { giustinianGateFor } from '../src/giustinian-recanati-gate.js'
 import { gradeColors } from '../src/grade-colors.js'
 import { featureCard } from '../src/review-reader.js'
 import { installSceneDoubles } from './support/scene-entry.js'
+import { editionSlot } from '../src/evidence-editions.js'
 
 const { id, edition } = gate
-const editionIndex = evidenceEditionIds.indexOf(edition)
+const editionIndex = editionSlot(edition)
 const tile = new URL('../public/city/tiles/16/35011/23463.pbf', import.meta.url)
 const layer = new VectorTile(new Pbf(readFileSync(tile))).layers.buildings
 const parts = Array.from({ length: layer.length }, (_, index) => layer.feature(index))

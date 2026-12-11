@@ -7,12 +7,13 @@ import { Box3, Raycaster, Vector3 } from 'three'
 import { evidenceEditionIds } from '../src/city-evidence.js'
 import { pieta1913Frontage, pietaFrontageFor } from '../src/pieta-1913-frontage.js'
 import { featureCard } from '../src/review-reader.js'
+import { editionSlot } from '../src/evidence-editions.js'
 
 const { edition, edge, id, wallId, sources } = pieta1913Frontage
 const [x, y, z] = [35015, 23462, 16]
 const tile = new VectorTile(new Pbf(readFileSync(new URL(`../public/city/tiles/${z}/${x}/${y}.pbf`, import.meta.url))))
 const layer = tile.layers.buildings
-const index = evidenceEditionIds.indexOf(edition)
+const index = editionSlot(edition)
 const active = Array.from({ length: layer.length }, (_, i) => layer.feature(i))
   .filter(({ properties: p }) => p.first <= index && p.last >= index)
 const wall = active.find(({ properties: p }) => p.tier === 'wall' && p.building_id === wallId)

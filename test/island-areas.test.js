@@ -43,7 +43,7 @@ function ringDistance([px, py], ring) {
   return best
 }
 
-test('the five island areas join the production areas with names, extents and 40 area–editions', () => {
+test('the five island areas join the production areas with names, extents and 45 area–editions', () => {
   assert.deepEqual(islandIds, ['murano', 'burano-torcello', 'sant-erasmo', 'lido', 'minor-islands'])
   for (const id of islandIds) {
     assert.ok(Object.hasOwn(productionAreas, id), id)
@@ -58,7 +58,7 @@ test('the five island areas join the production areas with names, extents and 40
   assert.equal(islandOf([12.3680, 45.4130]), 'lido')
   assert.equal(islandOf([12.3574, 45.4186]), 'minor-islands')
   const rows = coverageRows.filter(row => islandIds.includes(row.areaId))
-  assert.equal(rows.length, 40)
+  assert.equal(rows.length, 45)
   for (const row of rows) {
     // Island rows carry their own geometry notes, not the city's 1808 or Austrian pipelines.
     assert.doesNotMatch(row.geometry.en, /1808|Austrian|ARPAV/, `${row.areaId}/${row.eraId}`)

@@ -5,6 +5,9 @@ import { VectorTile } from '@mapbox/vector-tile'
 import maplibregl from 'maplibre-gl'
 import Pbf from 'pbf'
 import { cityStyle } from '../src/city-style.js'
+import { editionTable } from '../src/evidence-editions.js'
+
+const slots = editionTable.map(({ slot }) => slot)
 
 test('city building tiles cover the style bounds and retain dated extrusion data', () => {
   globalThis.location ??= new URL('https://example.com')
@@ -31,7 +34,7 @@ test('city building tiles cover the style bounds and retain dated extrusion data
           const feature = layer.feature(i)
           const { tier, first, last, height, base, tone } = feature.properties
           assert.equal(feature.type, 3)
-          assert.ok(Number.isInteger(first) && Number.isInteger(last) && 0 <= first && first <= last && last <= 7)
+          assert.ok(slots.includes(first) && slots.includes(last) && first <= last)
           assert.ok(Number.isFinite(base) && Number.isFinite(height) && height > base)
           assert.ok(Number.isInteger(tone) && 0 <= tone && tone <= 5)
           if (!tiers.has(tier)) {

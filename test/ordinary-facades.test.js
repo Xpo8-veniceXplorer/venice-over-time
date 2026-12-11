@@ -23,6 +23,7 @@ import { campo1501Frontage } from '../src/santa-croce-campo-frontage.js'
 import { typeFacadeFor } from '../src/facade-types.js'
 import facadeTypes from '../research/data/facade-types.json' with { type: 'json' }
 import { wallAt } from './support/tile-walls.js'
+import { editionSlot } from '../src/evidence-editions.js'
 
 globalThis.location ??= new URL('https://example.com')
 
@@ -552,7 +553,7 @@ test('Ramo Quinto Today links the photo in both languages only for a pick on wal
 
 test('Formenti–Riosa ties the later plan to one 1997 building and retains the east façade hold', () => {
   const wallId = 'osm-20804300-16cd6fba9e7834f1'
-  const edition = evidenceEditionIds.indexOf('1997')
+  const edition = editionSlot('1997')
   const walls = buildingTile({ x: 35009, y: 23463, z: 16 }).map(feature => feature.properties)
     .filter(p => p.tier === 'wall' && p.base === 0 && p.first === edition && p.last === edition)
   const wall = walls.find(p => p.building_id === wallId)
@@ -591,14 +592,14 @@ test('Formenti–Riosa ties the later plan to one 1997 building and retains the 
 test('Formenti South’s later photographs appear only on its signed 1997 wall card', () => {
   const tile = buildingTile({ x: 35009, y: 23463, z: 16 }).map(feature => feature.properties)
   const wallId = 'osm-20804300-22dc23d32e279751'
-  const edition = evidenceEditionIds.indexOf('1997')
+  const edition = editionSlot('1997')
   const signed = p => p.first === edition && p.last === edition
   const parts = tile.filter(p => p.building_id === wallId)
   const walls = parts.filter(p => signed(p) && p.tier === 'wall' && p.base === 0)
   assert.equal(walls.length, 1)
   const [wall] = walls
   assert.deepEqual(parts.filter(signed).map(p => p.tier).sort(), ['ridge', 'roof', 'wall'])
-  assert.ok(parts.some(p => p.tier === 'wall' && p.last === evidenceEditionIds.indexOf('today')))
+  assert.ok(parts.some(p => p.tier === 'wall' && p.last === editionSlot('today')))
   const nearbyIds = [
     'osm-20804300-79e53a76693123da', 'osm-20804300-54775d1d87447d9a', 'osm-20804300-4e946e77c3432c3c',
     'osm-20804300-53dc9ee65759e2ef', 'osm-20804300-c6dcfc52e02f8f33', 'osm-20804300-16cd6fba9e7834f1',
@@ -637,11 +638,11 @@ test('Formenti South’s later photographs appear only on its signed 1997 wall c
 test('Formenti South’s Today wall card describes only the photographed strips', () => {
   const tile = buildingTile({ x: 35009, y: 23463, z: 16 })
   const wallId = 'osm-20804300-22dc23d32e279751'
-  const today = evidenceEditionIds.indexOf('today')
+  const today = editionSlot('today')
   const parts = tile.filter(({ properties: p }) => p.building_id === wallId)
   const [wall1997, wallToday] = parts.filter(({ properties: p }) => p.tier === 'wall')
 
-  assert.equal(wall1997.properties.first, evidenceEditionIds.indexOf('1997'))
+  assert.equal(wall1997.properties.first, editionSlot('1997'))
   assert.equal(wall1997.properties.last, wall1997.properties.first)
   assert.equal(wall1997.properties.appearance_grade, 'C')
   assert.equal(wallToday.properties.first, today)
@@ -687,7 +688,7 @@ test('Formenti South’s Today wall card describes only the photographed strips'
 
 test('the two Case Nuove observations stay with their dated 1997 wall cards in both languages', () => {
   const tile = buildingTile({ x: 35009, y: 23463, z: 16 }).map(feature => feature.properties)
-  const edition = evidenceEditionIds.indexOf('1997')
+  const edition = editionSlot('1997')
   const signed = p => p.first === edition && p.last === edition
   const section = /<details data-case-nuove-frontage-evidence>[\s\S]*?<\/details>/
   const cases = [
@@ -701,7 +702,7 @@ test('the two Case Nuove observations stay with their dated 1997 wall cards in b
     assert.equal(walls.length, 1, id)
     const [wall] = walls
     assert.deepEqual(parts.filter(signed).map(p => p.tier).sort(), ['ridge', 'roof', 'wall'])
-    assert.ok(parts.some(p => p.tier === 'wall' && p.last === evidenceEditionIds.indexOf('today')))
+    assert.ok(parts.some(p => p.tier === 'wall' && p.last === editionSlot('today')))
     for (const locale of ['en', 'it']) {
       const card = featureCard('1997', 'ordinary-building', locale, wall)
       const evidence = card.match(section)?.[0]
@@ -727,7 +728,7 @@ test('the two Case Nuove observations stay with their dated 1997 wall cards in b
 })
 
 test('all 22 September 1997 wall dispositions match their shipped wall and district download', () => {
-  const edition = evidenceEditionIds.indexOf('1997')
+  const edition = editionSlot('1997')
   const tiles = [[35009, 23462], [35009, 23463], [35010, 23461], [35010, 23462],
     [35011, 23462], [35012, 23460], [35012, 23461]]
   const signedWalls = tiles.flatMap(([x, y]) => buildingTile({ x, y, z: 16 }))

@@ -10,7 +10,10 @@ from shapely import get_parts, make_valid, union_all
 from shapely.geometry import Point, box, shape
 from shapely.strtree import STRtree
 
-from period_city.slots import ERA, ERAS as EDITIONS, SLOT, between
+from period_city.slots import ERA, EVERY_SLOT, SLOT, between
+
+# Every edition, c. 1600 included: its runs come from the bake's derivation (scripts/period_city/c1600.py).
+EDITIONS = tuple(ERA[slot] for slot in EVERY_SLOT)
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -41,7 +44,7 @@ def identify_buildings(stream, boundaries, anchor_footprints=None):
             raise ValueError(f'Invalid edition range for {feature_id}')
         if anchor_footprints is not None and first <= SLOT['1846'] <= last:
             anchor_footprints[feature_id].append(footprint)
-        for edition in (ERA[slot] for slot in between(first, last)):
+        for edition in (ERA[slot] for slot in between(first, last, EVERY_SLOT)):
             overlap = weights[(feature_id, edition)]
             for area, amount in intersections:
                 if amount > 1e-14:

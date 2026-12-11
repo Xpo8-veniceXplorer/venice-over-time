@@ -8,7 +8,7 @@ import maplibregl from 'maplibre-gl'
 import { Box3, MathUtils } from 'three'
 import { featureEvidence, evidenceSources } from '../src/city-evidence.js'
 import { doganaFor, doganaSeats } from '../src/dogana-c1729.js'
-import { evidenceAttributes, evidenceEditionIds } from '../src/evidence-editions.js'
+import { editionSlot, evidenceAttributes, evidenceEditionIds } from '../src/evidence-editions.js'
 import { grandCanalMouthView } from '../src/grand-canal-mouth.js'
 import { featureCard } from '../src/review-reader.js'
 import { installSceneDoubles } from './support/scene-entry.js'
@@ -23,7 +23,7 @@ const walls = Array.from({ length: buildings.length }, (_, index) => buildings.f
 
 /** Walls drawn in an edition whose outer ring contains the point. */
 function wallsUnder(eraId, [lng, lat]) {
-  const edition = evidenceEditionIds.indexOf(eraId)
+  const edition = editionSlot(eraId)
   return walls.filter(({ properties: p }) => p.first <= edition && edition <= p.last).filter(feature => {
     const { geometry } = feature.toGeoJSON(x, y, z)
     const polygons = geometry.type === 'Polygon' ? [geometry.coordinates] : geometry.coordinates
@@ -39,8 +39,10 @@ function wallsUnder(eraId, [lng, lat]) {
   })
 }
 
-test('the belvedere stands in every edition from c. 1729 to Today and not in 1500', async t => {
-  for (const era of evidenceEditionIds) assert.equal(Boolean(doganaFor(era)), era !== '1500', era)
+test('the belvedere stands in every edition from c. 1729 to Today and not in 1500 or c. 1600', async t => {
+  // The Dogana da Mar was rebuilt in 1676–82, so c. 1600 keeps the earlier customs house (dogana-da-mar-built).
+  const before = ['1500', 'c1600']
+  for (const era of evidenceEditionIds) assert.equal(Boolean(doganaFor(era)), !before.includes(era), era)
   assert.equal(doganaFor('c1200'), undefined)
 
   const app = installSceneDoubles()
@@ -52,7 +54,7 @@ test('the belvedere stands in every edition from c. 1729 to Today and not in 150
     for (let i = 0; i < 100 && !predicate(); i++) await setTimeout(10)
     assert.ok(predicate())
   }
-  const [first, ...rest] = evidenceEditionIds
+  const [first, ...rest] = evidenceEditionIds.filter(era => era !== 'c1600')
   await app.open('/?era=' + first + view)
   await waitFor(() => app.maps.at(-1)?.getLayer('period-scene'))
   const map = app.maps.at(-1)

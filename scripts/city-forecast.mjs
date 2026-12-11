@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs'
 import process from 'node:process'
 import { pathToFileURL } from 'node:url'
 import { coverageRows, evidenceEditionIds, detailedSiteIds, featureEvidence } from '../src/city-evidence.js'
+import { editionSlot } from '../src/evidence-editions.js'
 import { sites } from '../src/evidence-landmarks.js'
 
 export function productionBaseline(inventory) {
@@ -15,7 +16,7 @@ export function productionBaseline(inventory) {
     eventRecords: eventIds.length, reviewed: status === 'reviewed',
   }))
   const forms = (id, editions) => new Set(editions.flatMap((eraId) => {
-    const edition = evidenceEditionIds.indexOf(eraId)
+    const edition = editionSlot(eraId)
     const form = sites[id].forms.findLast(({ first }) => first <= edition)
     return form.state === 'absent' ? [] : [form.modeledForm]
   })).size

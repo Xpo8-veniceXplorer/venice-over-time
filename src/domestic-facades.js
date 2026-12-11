@@ -9,6 +9,7 @@ import { giudeccaFacadeWall } from './giudecca-domestic-facades.js'
 import { appearanceFieldsFor } from './period-materials.js'
 import { isRialtoFacadeWall, isRialtoNonHouse, rialtoFacadeBounds, rialtoFacadeEditions } from './rialto-ordinary-finishes.js'
 import { modernStockSources, surveySource } from './stock-sources.js'
+import { editionAtSlot, editionBit, editionSlot, editionTable, isEditionSlot } from './evidence-editions.js'
 
 /** @typedef {import('./period-materials.js').Appearance} Appearance */
 /** @typedef {Appearance['facade']} Facade */
@@ -24,6 +25,8 @@ import { modernStockSources, surveySource } from './stock-sources.js'
 
 export const formentiSouthWallId = 'osm-20804300-22dc23d32e279751'
 export const calleOrbiWallId = 'osm-19269730-cd36371d1833614f'
+// The editions with domestic façade records, each at its slot. c. 1600 has none: no dated depiction or register of 1600
+// shows an ordinary house front, so its walls take type façades only (src/facade-types.js).
 export const domesticFacadeEditions = ['1500', 'c1729', '1846', 'c1863', 'c1886', '1913', '1997', 'today']
 export const domesticCohorts = /** @type {Record<string, Cohort[]>} */ (/** @type {unknown} */ (data))
 
@@ -165,9 +168,9 @@ function parcel2091Facade(edition) {
 
 /** @param {number} edition @param {string} id @param {boolean} [keepRetired] */
 export function domesticParcelFacade(edition, id, keepRetired = false) {
-  const eraId = domesticFacadeEditions[edition]
+  const eraId = /** @type {string} */ (editionAtSlot(edition))
   const edges = Object.hasOwn(domesticPeriodEdges, id)
-    ? domesticPeriodEdges[id].filter(([mask, , ...edge]) => mask & (1 << edition) &&
+    ? domesticPeriodEdges[id].filter(([mask, , ...edge]) => mask & (1 << editionBit(eraId)) &&
       (keepRetired || !retiredEdges.has([eraId, id, ...edge].join('/'))))
     : undefined
   if (!edges?.length) return
@@ -190,11 +193,11 @@ export function parcelFrontageRequiresHit(eraId, edges) {
  * @returns {DomesticFacade | undefined}
  */
 export function domesticFacadeFor(eraId, properties, keepRetired = false) {
-  const edition = domesticFacadeEditions.indexOf(eraId)
+  const edition = domesticFacadeEditions.includes(eraId) ? editionSlot(eraId) : -1
   const { building_id: id, tier, height, base, first, last, height_source: source } = properties
   if (edition < 0 || tier !== 'wall' || base !== 0 || typeof id !== 'string' || typeof height !== 'number' ||
-      !Number.isFinite(height) || height < 5 || height > 24 || typeof first !== 'number' || !Number.isInteger(first) ||
-      typeof last !== 'number' || !Number.isInteger(last) || edition < first || edition > last ||
+      !Number.isFinite(height) || height < 5 || height > 24 || !isEditionSlot(first) ||
+      !isEditionSlot(last) || edition < Number(first) || edition > Number(last) ||
       isHeldWall(eraId, id) || isRialtoNonHouse(id) || appearanceFieldsFor(eraId, id).length ||
       !((modernStockSources.includes(String(source)) && id.startsWith('osm-')) ||
         (source === surveySource && id.startsWith('ctrn-')))) return
@@ -217,7 +220,7 @@ export function domesticFacadeFor(eraId, properties, keepRetired = false) {
     if (earlyDomestic) return { ...earlyDomestic, facade: earlyDomestic.appearance.facade }
   }
   if (Object.hasOwn(domesticCohorts, id)) {
-    const cohort = domesticCohorts[id].find(([, mask]) => mask & (1 << edition))
+    const cohort = domesticCohorts[id].find(([, mask]) => mask & (1 << editionBit(eraId)))
     if (cohort) return { variant: cohort[2] ? 'historic' : 'block', facade: inferredFacade(edition, cohort, properties) }
   }
   if (Object.hasOwn(rialtoFacadeEditions, eraId) && isRialtoFacadeWall(properties, edition)) return { variant: 'rialto' }
@@ -227,10 +230,10 @@ export function domesticFacadeFor(eraId, properties, keepRetired = false) {
  * @param {string} eraId
  */
 export function domesticIdsFor(eraId) {
-  const edition = domesticFacadeEditions.indexOf(eraId)
+  const edition = domesticFacadeEditions.includes(eraId) ? editionSlot(eraId) : -1
   if (edition < 0) return []
   const active = Object.keys(domesticCohorts).filter(id =>
-    domesticCohorts[id].some(([, mask]) => mask & (1 << edition)))
+    domesticCohorts[id].some(([, mask]) => mask & (1 << editionBit(eraId))))
   return [...new Set([...active, ...earlyDomesticIds(eraId)])].filter(id =>
     !isHeldWall(eraId, id) && !isRialtoNonHouse(id) &&
     !(edition >= 2 && edition <= 5 && reservedFrontages.has(id)) &&
@@ -244,7 +247,7 @@ export function domesticIdsFor(eraId) {
  * @returns {import('maplibre-gl').DataDrivenPropertyValueSpecification<string>}
  */
 export function domesticWallPaint(eraId, fallback) {
-  const edition = domesticFacadeEditions.indexOf(eraId)
+  const edition = domesticFacadeEditions.includes(eraId) ? editionSlot(eraId) : -1
   const listed = earlyDomesticIds(eraId)
   if (!listed.length) return fallback
   const eligible = new Set(domesticIdsFor(eraId))
@@ -257,7 +260,7 @@ export function domesticWallPaint(eraId, fallback) {
     ['!', ['has', 'ordinary_review']], ['==', ['get', 'tier'], 'wall'], ['==', ['get', 'base'], 0],
     ['>=', ['get', 'height'], 5.5], ['<=', ['get', 'height'], 24],
     ['<=', ['get', 'first'], edition], ['>=', ['get', 'last'], edition],
-    ['==', ['%', ['get', 'first'], 1], 0], ['==', ['%', ['get', 'last'], 1], 0],
+    ['in', ['get', 'first'], ['literal', editionTable.map(({ slot }) => slot)]], ['in', ['get', 'last'], ['literal', editionTable.map(({ slot }) => slot)]],
     ['!', ['all', ['>=', ['number', ['get', 'building_lon'], 0], west], ['<=', ['number', ['get', 'building_lon'], 0], east],
       ['>=', ['number', ['get', 'building_lat'], 0], south], ['<=', ['number', ['get', 'building_lat'], 0], north]]],
     ['any',

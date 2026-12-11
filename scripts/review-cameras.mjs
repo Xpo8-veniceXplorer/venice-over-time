@@ -42,6 +42,7 @@ const lagoonAnchors = {
 const piazzaNorthCamera = {center:[12.33803,45.43428], zoom:17.4, pitch:52, bearing:328}
 const piazzaNorthCaptions = {
   '1500': 'Bellini and de’ Barbari show the medieval north arcade, upper loggia and crenellated parapet. The span uses the present Piazza edge as a guide. Heights and bay counts are schematic.',
+  c1600: 'The Renaissance Procuratie Vecchie, rebuilt in 1514–1538, had succeeded the medieval north arcade. The scene carries their c. 1729 frontage and modern building outlines back to 1600.',
   c1729: 'The Renaissance Procuratie Vecchie succeeded the medieval north arcade. Ughi’s plan establishes the later frontage; the scene uses modern building outlines for its massing.',
 }
 const comparisonCameras = {

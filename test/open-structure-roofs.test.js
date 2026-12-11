@@ -96,7 +96,7 @@ test('the stone Rialto cites its span readings and dated roof depictions', () =>
   for (const era of evidenceEditionIds.slice(1)) {
     const { roof } = featureEvidence(era, 'ponte-di-rialto').attributes
     assert.equal(roof.grade, 'C', era)
-    assert.ok(roof.sourceIds.some(id => /canaletto|photochrom|orthophoto|photo-2024/.test(id)), era)
+    assert.ok(roof.sourceIds.some(id => /canaletto|photochrom|orthophoto|photo-2024|arzenti/.test(id)), era)
     assert.ok(!roof.sourceIds.includes('rialto-size'), era)
     assert.match(roof.note.en, /roof/, era)
     assert.match(roof.note.it, /tett|copertur/, era)

@@ -10,12 +10,13 @@ import { attachBarbarigoFrontage } from '../src/barbarigo-frontage.js'
 import { evidenceEditionIds } from '../src/city-evidence.js'
 import { domesticFacadeFor } from '../src/domestic-facades.js'
 import { featureCard } from '../src/review-reader.js'
+import { editionSlot } from '../src/evidence-editions.js'
 
 const origin = maplibregl.MercatorCoordinate.fromLngLat([12.335, 45.435])
 const scale = origin.meterInMercatorCoordinateUnits()
 const tile = new URL('../public/city/tiles/16/35012/23462.pbf', import.meta.url)
 const buildings = new VectorTile(new Pbf(readFileSync(tile))).layers.buildings
-const edition = evidenceEditionIds.indexOf('1913')
+const edition = editionSlot('1913')
 const dated = Array.from({ length: buildings.length }, (_, i) => buildings.feature(i))
   .filter(({ properties: p }) => p.first <= edition && p.last >= edition)
 const owner = dated.find(({ properties: p }) => p.building_id === barbarigoFrontage.wallId && p.tier === 'wall')

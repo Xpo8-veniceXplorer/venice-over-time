@@ -8,10 +8,11 @@ import { Color, Raycaster, Scene, Vector3 } from 'three'
 import { benvenuti1913 } from '../src/benvenuti-1913.js'
 import { attachBenvenutiFrontage } from '../src/benvenuti-frontage.js'
 import { evidenceEditionIds } from '../src/city-evidence.js'
+import { editionSlot } from '../src/evidence-editions.js'
 
 const tile = new URL('../public/city/tiles/16/35013/23461.pbf', import.meta.url)
 const buildings = new VectorTile(new Pbf(readFileSync(tile))).layers.buildings
-const edition = evidenceEditionIds.indexOf(benvenuti1913.edition)
+const edition = editionSlot(benvenuti1913.edition)
 const { MercatorCoordinate } = maplibregl
 const [start, end] = benvenuti1913.edge
 const origin = MercatorCoordinate.fromLngLat(start)

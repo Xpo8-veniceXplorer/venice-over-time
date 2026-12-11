@@ -55,7 +55,7 @@ function hasNorthernLagoonFrame(era, place, frame) {
 
 export function editionView(era, requested) {
   if (earlyEditionIds.includes(era.id)) return requested === 'flat' ? 'flat' : '3d'
-  if (requested === '3d') return '3d'
+  if (requested === '3d' || era.mode === 'reconstruction') return '3d'
   if (era.mode !== 'survey') return era.mode
   return ['historic', 'today'].includes(requested) ? requested : 'split'
 }

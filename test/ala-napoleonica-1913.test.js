@@ -17,9 +17,10 @@ import { cityStyle } from '../src/city-style.js'
 import { gradeColors } from '../src/grade-colors.js'
 import { featureCard, reviewPanel } from '../src/review-reader.js'
 import { installSceneDoubles } from './support/scene-entry.js'
+import { editionSlot } from '../src/evidence-editions.js'
 
 const era = '1913'
-const editionIndex = evidenceEditionIds.indexOf(era)
+const editionIndex = editionSlot(era)
 const [x, y, z] = [35013, 23462, 16]
 const tilePath = new URL(`../public/city/tiles/${z}/${x}/${y}.pbf`, import.meta.url)
 const layer = new VectorTile(new Pbf(Uint8Array.from(readFileSync(tilePath)))).layers.buildings
@@ -145,7 +146,7 @@ test('both bilingual inspectors give the plate and limits only for the 1913 Piaz
 })
 
 test('c. 1886 registers the two fifteen-bay levels to the Piazza wall and scopes their evidence', () => {
-  const edition = evidenceEditionIds.indexOf('c1886')
+  const edition = editionSlot('c1886')
   const stock = features.find(({ properties: p }) =>
     p.building_id === alaNapoleonicaWallId && p.tier === 'wall' && p.first <= edition && edition <= p.last)
   const [ring] = stock.toGeoJSON(x, y, z).geometry.coordinates

@@ -4,11 +4,11 @@ import test from 'node:test'
 import { setTimeout } from 'node:timers/promises'
 import { VectorTile } from '@mapbox/vector-tile'
 import Pbf from 'pbf'
-import { evidenceEditionIds } from '../src/city-evidence.js'
 import { domesticFacadeFor } from '../src/domestic-facades.js'
 import { featureCard } from '../src/review-reader.js'
 import { installSceneDoubles } from './support/scene-entry.js'
 import { wallAt } from './support/tile-walls.js'
+import { editionSlot } from '../src/evidence-editions.js'
 
 const wallId = 'osm-19269730-13c6cad667f24749'
 // The 1808 parcel that replaced the opposite stock wall osm-19269730-6568b2727dc9f9fe from 1846.
@@ -26,7 +26,7 @@ for (let i = 0; i < buildings.length; i++) {
 }
 
 function surface(era, tier, id = wallId) {
-  const index = evidenceEditionIds.indexOf(era)
+  const index = editionSlot(era)
   const matches = parts.filter(({ properties: p }) =>
     p.building_id === id && p.tier === tier && p.first <= index && index <= p.last)
   assert.equal(matches.length, 1, `${id} / ${era} / ${tier}`)
@@ -63,7 +63,7 @@ test('Castello 6218 adds bilingual evidence to the ordinary 1846 ground-wall rec
     }
     for (const era of ['c1729', 'c1863', 'c1886']) {
       // After 1846 the 1808 parcel at the house anchor replaces the stock wall, and in c. 1729 the block roof unit.
-      const other = wallAt([wall.properties.building_lon, wall.properties.building_lat], evidenceEditionIds.indexOf(era))
+      const other = wallAt([wall.properties.building_lon, wall.properties.building_lat], editionSlot(era))
       assert.ok(other, era)
       assert.doesNotMatch(featureCard(era, 'ordinary-building', locale, other.properties), section, era)
     }

@@ -8,7 +8,7 @@ import santErasmo from '../research/data/islands/sant-erasmo.json' with { type: 
 import lido from '../research/data/islands/lido.json' with { type: 'json' }
 import minorIslands from '../research/data/islands/minor-islands.json' with { type: 'json' }
 import { addReference, bilingual as bi } from './evidence-sources.js'
-import { evidenceAttributes, evidenceEditionIds } from './evidence-editions.js'
+import { editionSlot, evidenceAttributes } from './evidence-editions.js'
 import { minorIslandsFeatureIds } from './minor-islands-evidence.js'
 
 export const islandAreas = {
@@ -54,7 +54,7 @@ const notApplicable = bi('This attribute does not apply to a flat surface or a s
  * (`<area>-<surface id>`), each spanning the editions that draw it, with the surface's own grades.
  * @type {Record<string, {area: string, first: number, last: number, label: {en: string, it: string}, sourceIds: string[],
  *   events: never[], note: {en: string, it: string}, grades: Record<string, string>, attributes: Record<string, any>,
- *   editions: Record<string, {grades: Record<string, string>, attributes: Record<string, any>}>}>}
+ *   editions: Record<string, {grades: Record<string, string>, attributes: Record<string, any>}>, inputEditions: string[]}>}
  */
 export const islandRevisions = islandSurfaceRevisions(inputs)
 
@@ -67,7 +67,7 @@ export function islandSurfaceRevisions(inputs) {
   const revisions = {}
   for (const [areaId, input] of Object.entries(inputs)) {
     for (const [eraId, entry] of Object.entries(input.editions)) {
-      const edition = evidenceEditionIds.indexOf(eraId)
+      const edition = editionSlot(eraId)
       for (const surface of entry.surfaces ?? []) {
         const id = `${areaId}-${surface.id}`
         const known = revisions[id]
@@ -79,8 +79,10 @@ export function islandSurfaceRevisions(inputs) {
           area: areaId, first: Math.min(known?.first ?? edition, edition), last: Math.max(known?.last ?? edition, edition),
           label: surface.label ?? bi(`Dated ${surface.kind}`, `Superficie datata (${surface.kind})`),
           sourceIds, events: [], note: surface.note ?? entry.note, grades, attributes,
-          // A surface the input repeats in several editions keeps each edition's own grades.
+          // A surface the input repeats in several editions keeps each edition's own grades. Its range can span an
+          // edition the input does not name, such as c. 1600 between 1500 and c. 1729, so the editions are listed.
           editions: { ...known?.editions, [eraId]: { grades, attributes } },
+          inputEditions: [...(known?.inputEditions ?? []), eraId],
         }
       }
     }
@@ -113,8 +115,11 @@ export function islandCoverage(areaId, eraId) {
         `In questa edizione nessun edificio insulare è disegnato finché i dati datati dell’area, ${file}, non la forniscono. Suolo e acque sono quelli odierni, perciò le bonifiche successive e le isole scomparse non sono ancora datate.${eraId === '1997' ? ' I voli aerei vicini al settembre 1997 non sono ancora stati verificati per le isole.' : ''}`),
       grades: Object.fromEntries(evidenceAttributes.map(attribute => [attribute, 'D'])),
       sourceIds: ['today'],
-      candidateSourceIds: [['1500'], [], ['cadastre-austrian'], ['cadastre-austrian'], ['cadastre-austrian'],
-        ['cadastre-austrian', 'cadastre-italian'], ['mase-orthophoto-1994-1998', 'aerofototeca', 'veneto-edifici-2010'], []][evidenceEditionIds.indexOf(eraId)],
+      candidateSourceIds: {
+        '1500': ['1500'], c1600: ['c1600', 'c1600-arzenti'], c1729: [], '1846': ['cadastre-austrian'], c1863: ['cadastre-austrian'],
+        c1886: ['cadastre-austrian'], '1913': ['cadastre-austrian', 'cadastre-italian'],
+        '1997': ['mase-orthophoto-1994-1998', 'aerofototeca', 'veneto-edifici-2010'],
+      }[eraId] ?? [],
       featureIds: landmarkIds,
     }
   }

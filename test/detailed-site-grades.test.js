@@ -121,9 +121,9 @@ test('the rule allows grade D only for height and roof before 900, and N only wh
   assert.deepEqual(violations([{ ...clean, grade: 'D' }]), [clean.key])
 })
 
-test('the eleven detailed sites have grades in all fourteen editions', () => {
+test('the eleven detailed sites have grades in all fifteen editions', () => {
   assert.equal(detailedSiteIds.length, 8)
-  assert.equal(new Set([...evidenceEditionIds, ...earlyEditionIds]).size, 14)
+  assert.equal(new Set([...evidenceEditionIds, ...earlyEditionIds]).size, 15)
   const rows = gradeRows()
   const covered = new Set(rows.flatMap(({ sites, era }) => sites.map(site => `${site}/${era}`)))
   for (const era of evidenceEditionIds) for (const site of detailedSiteIds) assert.ok(covered.has(`${site}/${era}`), `${site}/${era}`)

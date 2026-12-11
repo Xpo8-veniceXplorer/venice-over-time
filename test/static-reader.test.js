@@ -7,7 +7,7 @@ const excavationSource = 'https://iris.unive.it/handle/10278/43962'
 const cathedralSource = 'https://www.treccani.it/enciclopedia/espressioni-d-arte-i-principali-monumenti-architettonici_(Storia-di-Venezia)/'
 const editions = [
   '421', 'c540', 'c700', 'c840', 'c1200', 'c1346', '1500',
-  'c1729', '1846', 'c1863', 'c1886', '1913', '1997', 'today',
+  'c1600', 'c1729', '1846', 'c1863', 'c1886', '1913', '1997', 'today',
 ]
 
 for (const [locale, prePort, port, transition, episcopal, cathedral] of [

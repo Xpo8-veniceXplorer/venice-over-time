@@ -19,8 +19,8 @@ import { dorsoduro1846Plan } from './dorsoduro-1846-ordinary.js'
 import { santaLucia1913Locator, santaLucia1913LocatorLayer, santaLuciaFrontageEvidence } from './santa-lucia-frontage-evidence.js'
 import { hasPalette, roofToneExpression, wallToneExpression } from './city-tones.js'
 import { earlyTextureSprite, texture, texturesSupported } from './early-textures.js'
+import { editionSlot, evidenceEditionIds } from './evidence-editions.js'
 
-const editions = ['1500', 'c1729', '1846', 'c1863', 'c1886', '1913', '1997', 'today']
 // The normal render's palette, with the trachyte paving of the campi and calli.
 // The cadastre, grade and tracing views keep the original palette.
 const palettes = {
@@ -76,13 +76,13 @@ function metres(value, minimum) {
  */
 export function cityStyle(era, { cadastre = false, grade = '', tracings = false } = {}) {
   const id = typeof era === 'string' ? era : era.id
-  const edition = Math.max(0, editions.indexOf(id))
+  const edition = Math.max(0, editionSlot(id))
   const { sources } = modernStyle()
   const modern = /** @type {import('maplibre-gl').VectorSourceSpecification} */ (sources.venice)
   const giudecca = id === '1997' && !cadastre && !tracings
   // The San Giorgio campanile model of the 1970 survey stands from 1846 to Today, and the bell towers whose pyramidal cap
   // the citywide tower rule draws stand in every edition (scripts/city-geography.py, tower_spires).
-  const towers = ['1500', 'c1729', '1846', 'c1863', 'c1886', '1913', '1997', 'today'].includes(id) && !cadastre && !tracings
+  const towers = evidenceEditionIds.includes(id) && !cadastre && !tracings
   const detailed1846 = id === '1846' && !cadastre && !tracings
   const plain = !cadastre && !grade && !tracings
   const { water, land, paving } = palettes[plain ? 'plain' : 'inspection']

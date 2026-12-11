@@ -4,7 +4,7 @@ import {
 } from 'three'
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js'
 import { dieciSaviChimney } from './dieci-savi-chimney.js'
-import { evidenceEditionIds } from './city-evidence.js'
+import { editionSlot } from './evidence-editions.js'
 import { ordinaryRoofFitting, roofHeightSampler } from './roof-fitting-placement.js'
 import { roofFittingEvidence, carpaccioChimneys } from './roof-fitting-evidence.js'
 import { appearanceFor } from './period-materials.js'
@@ -182,7 +182,7 @@ export function attachRoofFittings(map, scene, eraId, origin, scale, placements)
  * @param {number} scale
  */
 export function attachCityRoofFittings(map, scene, eraId, origin, scale) {
-  const edition = evidenceEditionIds.indexOf(eraId)
+  const edition = editionSlot(eraId)
   const defaultFacade = appearanceFor(eraId).facade.value
   const painted = eraId === '1500' ? carpaccioChimneys : []
   const documented = rialtoRoofFittings.filter(({ editions }) => editions.includes(eraId))

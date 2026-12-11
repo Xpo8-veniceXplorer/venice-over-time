@@ -46,9 +46,9 @@ function checkRowFields(row) {
 
 function checkInventories(early, late, combined) {
   assert.equal(early.rows.length, 30)
-  assert.equal(late.rows.length, 96)
-  assert.equal(combined.rows.length, 126)
-  assert.equal(new Set(combined.rows.map(({ areaId, eraId }) => areaId + '/' + eraId)).size, 126)
+  assert.equal(late.rows.length, 108)
+  assert.equal(combined.rows.length, 138)
+  assert.equal(new Set(combined.rows.map(({ areaId, eraId }) => areaId + '/' + eraId)).size, 138)
   assert.deepEqual(combined.sources, late.sources)
   assert.deepEqual(combined.earlySources, early.sources)
   assert.deepEqual(combined.rows.slice(0, 30), early.rows)
@@ -671,9 +671,9 @@ function runAudit(args, input) {
 
 test('the CLI keeps the late contract and returns sources for the selected early reading and water', () => {
   const late = runAudit(['inventory'])
-  assert.equal(late.rows.length, 96)
+  assert.equal(late.rows.length, 108)
   assert.deepEqual(Object.keys(late), ['sources', 'rows'])
-  assert.equal(runAudit(['inventory', '--all']).rows.length, 126)
+  assert.equal(runAudit(['inventory', '--all']).rows.length, 138)
   const evidence = input => runAudit(['evidence', '-'], input)
   assert.equal(evidence({ eraId: '1846', id: 'ponte-dell-accademia' }).state, 'absent')
 

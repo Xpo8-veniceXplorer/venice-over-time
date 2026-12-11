@@ -6,15 +6,15 @@ import { readFileSync } from 'node:fs'
 import test from 'node:test'
 import { VectorTile } from '@mapbox/vector-tile'
 import Pbf from 'pbf'
-import { evidenceEditionIds } from '../src/city-evidence.js'
 import { featureCard } from '../src/review-reader.js'
+import { editionSlot } from '../src/evidence-editions.js'
 
 const corner = 'https://archive.org/details/notiziestoriched00corn/page/n139/mode/1up'
 const tile = new VectorTile(new Pbf(Uint8Array.from(readFileSync(new URL('../public/city/tiles/16/35014/23462.pbf', import.meta.url))))).layers.buildings
 const pieces = Array.from({ length: tile.length }, (_, i) => tile.feature(i).properties)
 /** @param {string} id @param {string} eraId */
 function wall(id, eraId) {
-  const edition = evidenceEditionIds.indexOf(eraId)
+  const edition = editionSlot(eraId)
   const found = pieces.find(p => p.building_id === id && p.tier === 'wall' && p.first <= edition && edition <= p.last)
   assert.ok(found, `${id} ${eraId}`)
   return found

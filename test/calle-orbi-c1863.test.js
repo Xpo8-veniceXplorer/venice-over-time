@@ -9,10 +9,11 @@ import { domesticFacadeFor } from '../src/domestic-facades.js'
 import { appearanceFieldsFor } from '../src/period-materials.js'
 import { featureCard } from '../src/review-reader.js'
 import { wallAt } from './support/tile-walls.js'
+import { editionSlot } from '../src/evidence-editions.js'
 
 const wallId = 'osm-19269730-cd36371d1833614f'
 const edition = 'c1863'
-const editionIndex = evidenceEditionIds.indexOf(edition)
+const editionIndex = editionSlot(edition)
 const active = (part, index) => part.first <= index && index <= part.last
 const section = /<details data-calle-orbi-c1863-evidence>[\s\S]*?<\/details>/
 const locales = ['en', 'it']
@@ -63,7 +64,7 @@ test('the c. 1863 note belongs to the selected ground wall in that edition alone
       assert.doesNotMatch(featureCard(edition, 'ordinary-building', locale, pick), section)
     }
     assert.doesNotMatch(featureCard(edition, 'modern-water', locale, wall), section)
-    for (const [index, era] of evidenceEditionIds.entries()) {
+    for (const [index, era] of evidenceEditionIds.map(id => /** @type {[number, string]} */ ([editionSlot(id), id]))) {
       if (era === edition) continue
       // In 1500 and c. 1729 the block roof unit at the house anchor replaces the stock wall.
       const eraWall = house.find(part => part.tier === 'wall' && active(part, index)) ??
@@ -75,7 +76,7 @@ test('the c. 1863 note belongs to the selected ground wall in that edition alone
 })
 
 test('the 1846 ground wall retains its grade-C domestic typology and unverified openings and finish', () => {
-  const edition1846 = evidenceEditionIds.indexOf('1846')
+  const edition1846 = editionSlot('1846')
   const wall1846 = house.find(part => part.tier === 'wall' && active(part, edition1846))
   assert.ok(wall1846)
   const { facade, parcelEdges } = domesticFacadeFor('1846', wall1846)

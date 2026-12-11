@@ -187,6 +187,12 @@ function revision(area, first, last, en, it, sourceIds, events = [], note = appr
   return { area, first, last, label: bi(en, it), sourceIds, events, note }
 }
 
+/** A c. 1729 surface that c. 1600 builds back to slot 0.5, with the grades that Ughi's later plan supports there. */
+function builtBack(record) {
+  const c1600 = { ...record.grades, appearance: 'C', date: 'C' }
+  return { ...record, first: 0.5, editions: { c1600: { grades: c1600, attributes: {} } } }
+}
+
 function preDockWater(edition, sources, footprint, date, note) {
   return {
     ...revision('castello', edition, edition, 'Lagoon off the Arsenale before the dry docks',
@@ -399,9 +405,11 @@ export const revisions = {
   'arsenale-before-dry-docks': preDockWater(0, ['1500', 'c1729', 'today'], 'D', 'C', bi(
     'De’ Barbari shows open lagoon beyond the Arsenale enclosure. The map uses Ughi’s later bank as a schematic guide at the site of the future dry docks. The 1500 shoreline and openings remain uncertain. The revision joins the surrounding lagoon above San Pietro.',
     'De’ Barbari mostra la laguna aperta oltre il recinto dell’Arsenale. La mappa usa la riva più tarda di Ughi come riferimento schematico nella zona dei futuri bacini di carenaggio. La riva e le aperture del 1500 restano incerte. La revisione si raccorda alla laguna a nord di San Pietro.')),
-  'arsenale-before-dry-docks-c1729': preDockWater(1, ['c1729', 'today'], 'C', 'B', bi(
+  // c. 1600 is built back from this water (scripts/period_city/c1600.py). Ughi is later than 1600, so there its
+  // appearance and date are C.
+  'arsenale-before-dry-docks-c1729': builtBack(preDockWater(1, ['c1729', 'today'], 'C', 'B', bi(
     'Ughi depicts open lagoon outside the walled Arsenale. The scene follows the approximate outer bank and lets the water continue through the sites of the later dry docks. The outer limit joins the base lagoon. The detailed shape of the opening toward San Pietro remains uncertain.',
-    'Ughi raffigura la laguna aperta oltre il recinto dell’Arsenale. La scena segue la riva esterna approssimativa e mantiene la continuità dell’acqua nei siti dei futuri bacini di carenaggio. Il limite esterno si raccorda alla laguna di base. La forma di dettaglio dello sbocco verso San Pietro resta incerta.')),
+    'Ughi raffigura la laguna aperta oltre il recinto dell’Arsenale. La scena segue la riva esterna approssimativa e mantiene la continuità dell’acqua nei siti dei futuri bacini di carenaggio. Il limite esterno si raccorda alla laguna di base. La forma di dettaglio dello sbocco verso San Pietro resta incerta.'))),
   'arsenale-before-dry-docks-1846': preDockWater(2, ['1846', 'cadastre-1808', 'today'], 'C', 'C', bi(
     'Combatti’s plan, revised through 1846, shows the outer enclosure and lagoon toward Porta Nuova and San Pietro. The scene follows the approximate bank from that plan. The 1808 cadastre corroborates the broad land–water arrangement. Survey date, quay position and exact mouth width remain uncertain.',
     'La pianta di Combatti, riveduta fino al 1846, mostra il recinto esterno e la laguna verso Porta Nuova e San Pietro. La scena segue la riva approssimativa di quella pianta. Il catasto del 1808 conferma l’assetto generale di terre e acque. Restano incerte la data del rilievo, la posizione della riva e la larghezza esatta dello sbocco.')),

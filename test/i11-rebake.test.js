@@ -13,6 +13,7 @@ import surfaces from '../research/data/period-city/event-surfaces.json' with { t
 import heightChecks from '../research/data/carried-back-height-checks.json' with { type: 'json' }
 import overrides from '../research/data/period-city/height-overrides.json' with { type: 'json' }
 import { featureCard } from '../src/review-reader.js'
+import { editionAtSlot } from '../src/evidence-editions.js'
 
 globalThis.location ??= new URL('https://example.org')
 const eras = ['1500', 'c1729', '1846', 'c1863', 'c1886', '1913', '1997', 'today']
@@ -72,7 +73,7 @@ test('every baked event card cites each linked source of its event and is labell
   for (const [id, p] of citing) {
     if (!Object.hasOwn(evidence.events, id)) continue
     const event = byId[id]
-    const era = eras[p.first]
+    const era = editionAtSlot(p.first)
     for (const locale of ['en', 'it']) {
       const html = featureCard(era, 'ordinary-building', locale, p)
       const row = changeRow(html, event.title[locale])
@@ -85,7 +86,7 @@ test('every baked event card cites each linked source of its event and is labell
   assert.ok(cards >= 100, `${cards} event cards`)
   for (const row of surfaces) {
     const event = byId[row.event]
-    const era = eras[row.first]
+    const era = editionAtSlot(row.first)
     for (const locale of ['en', 'it']) {
       const html = featureCard(era, row.id, locale)
       const change = changeRow(html, event.title[locale])
@@ -114,15 +115,15 @@ test('a card cites a primary record without a link by its title and note, as cit
   for (const id of unlinked) {
     for (const locale of ['en', 'it']) {
       const wall = citing.get(id)
-      if (wall) check(featureCard(eras[wall.first], 'ordinary-building', locale, wall), id, locale)
-      for (const row of surfaces.filter(row => row.event === id)) check(featureCard(eras[row.first], row.id, locale), id, locale)
+      if (wall) check(featureCard(editionAtSlot(wall.first), 'ordinary-building', locale, wall), id, locale)
+      for (const row of surfaces.filter(row => row.event === id)) check(featureCard(editionAtSlot(row.first), row.id, locale), id, locale)
     }
   }
 })
 
 test('no card lists a link twice in one list', () => {
   for (const row of surfaces) {
-    const html = featureCard(eras[row.first], row.id, 'en')
+    const html = featureCard(editionAtSlot(row.first), row.id, 'en')
     for (const list of html.split('<ul>').slice(1).map(part => part.split('</ul>')[0])) {
       const urls = hrefs(list).filter(url => !url.startsWith('research/'))
       assert.equal(new Set(urls).size, urls.length, row.id)
@@ -168,12 +169,12 @@ test('every wall card cites each author its notes name, and lists each link once
     const record = evidence.records[p.evidence_id]
     const names = [record.note.en, ...Object.values(record.notes ?? {}).map(note => note.en)]
       .flatMap(text => [...text.matchAll(named)].map(match => match[1])).filter(name => name !== 'CTRN')
-    const html = featureCard(eras[p.first], 'ordinary-building', 'en', p)
+    const html = featureCard(editionAtSlot(p.first), 'ordinary-building', 'en', p)
     const lists = html.split('<ul>').slice(1).map(part => part.split('</ul>')[0])
-    for (const name of names) assert.ok(lists.some(list => list.includes(name)), `${p.building_id} ${eras[p.first]} ${p.evidence_id}: ${name}`)
+    for (const name of names) assert.ok(lists.some(list => list.includes(name)), `${p.building_id} ${editionAtSlot(p.first)} ${p.evidence_id}: ${name}`)
     for (const list of lists) {
       const urls = hrefs(list).filter(url => !url.startsWith('research/'))
-      assert.equal(new Set(urls).size, urls.length, `${p.building_id} ${eras[p.first]}`)
+      assert.equal(new Set(urls).size, urls.length, `${p.building_id} ${editionAtSlot(p.first)}`)
     }
   }
   // The Cannaregio Today CTRN walls list the ARPAV buildings layer once, not again under the wall's height source.
