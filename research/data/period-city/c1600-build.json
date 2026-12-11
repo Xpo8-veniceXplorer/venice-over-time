@@ -155,6 +155,13 @@
         "en": "Patriarch Giovanni Trevisan laid the first stone of San Francesco di Paola in 1588 (Corner, 1758). Stringa’s Venetia of 1604 is the first to describe the church as entirely rebuilt, and it was consecrated on 19 April 1619. No source places its completion by 1600, so c. 1600 marks the works as a site and draws neither the church of 1500 nor the finished one.",
         "it": "Il patriarca Giovanni Trevisan pose la prima pietra di San Francesco di Paola nel 1588 (Corner, 1758). La Venetia di Stringa del 1604 è la prima a descrivere la chiesa del tutto rifatta, consacrata il 19 aprile 1619. Nessuna fonte ne colloca il completamento entro il 1600, perciò il 1600 circa segna il cantiere come sito e non disegna né la chiesa del 1500 né quella compiuta."
       }
+    },
+    "san-giovanni-grisostomo-campanile-built": {
+      "treatment": "site",
+      "note": {
+        "en": "Italian Wikipedia dates San Giovanni Grisostomo’s bell tower to 1590, but Stringa’s edition of Sansovino’s Venetia (1604) has it built “in questi giorni”, and Levi (1890) says it was finished only in Stringa’s time. The contemporary account puts completion about 1604, so c. 1600 marks the tower as works under way.",
+        "it": "Wikipedia in italiano data al 1590 il campanile di San Giovanni Grisostomo, ma l’edizione di Stringa della Venetia di Sansovino (1604) lo dice costruito «in questi giorni», e Levi (1890) afferma che fu compiuto solo al tempo di Stringa. Il resoconto coevo ne colloca il completamento verso il 1604, perciò il 1600 circa segna la torre come cantiere aperto."
+      }
     }
   },
   "landmarkReverts": {
@@ -348,6 +355,24 @@
             "it": "La tavola di Visentini del 1735–1738 è la prima veduta del campanile di Poveglia, e né essa né la scheda del Ministero ne indicano la data di costruzione. Il registro lo tiene in sospeso nel 1500, e nulla giustifica il riporto di oltre 130 anni, perciò anche il 1600 circa lo tiene in sospeso."
           }
         }
+      }
+    }
+  },
+  "cardEvents": {
+    "note": {
+      "en": "Dated changes that their event rows locate by a parcel of 1808 but that no wall cites, so the bake attaches them to no feature. c. 1600’s cards of the walls on that parcel show the change, or the card of the model that draws the range where the parcel draws no wall after 1500 (src/c1600-cards.js).",
+      "it": "Cambiamenti datati che le righe di evento localizzano con una particella del 1808 ma che nessun muro cita, perciò la cottura non li lega ad alcun elemento. Le schede del 1600 circa dei muri su quella particella mostrano il cambiamento, oppure la scheda del modello che disegna il corpo dove la particella non disegna alcun muro dopo il 1500 (src/c1600-cards.js)."
+    },
+    "events": {
+      "ca-vendramin-calergi-built": {
+        "geometryId": 11522
+      },
+      "fabbriche-vecchie-built": {
+        "geometryId": 14694
+      },
+      "fabbriche-nuove-built": {
+        "geometryId": 14727,
+        "landmark": "san-polo-c1729-fabbriche-bank-range"
       }
     }
   }

@@ -41,7 +41,8 @@ class Treatments(unittest.TestCase):
 
     def test_works_under_way_are_sites_and_the_procuratie_nuove_are_partial(self):
         for event_id in ('prigioni-nuove-built', 'san-pietro-di-castello-rebuilt', 'san-lorenzo-rebuilt',
-                         *PACKET['underWayEventIds'], 'fondamente-nove-sacche-filled', 'san-francesco-di-paola-rebuilt'):
+                         *PACKET['underWayEventIds'], 'fondamente-nove-sacche-filled', 'san-francesco-di-paola-rebuilt',
+                         'san-giovanni-grisostomo-campanile-built'):
             self.assertEqual(self.plan[event_id], 'site', event_id)
         self.assertEqual(self.plan['procuratie-nuove-built'], 'partial')
 
@@ -49,9 +50,9 @@ class Treatments(unittest.TestCase):
         for event_id in ('rialto-stone-bridge', 'redentore-built', 'libreria-sansoviniana-built', 'zecca-rebuilt',
                          'loggetta-built', 'fabbriche-vecchie-built', 'fabbriche-nuove-built', 'san-giorgio-maggiore-church',
                          *PACKET['otherCompleteEventIds']):
-            # The packet counts San Francesco di Paola complete, but Stringa first describes it rebuilt in 1604, so the
-            # build marks it as works under way (review of 7eb2636d8).
-            if event_id != 'san-francesco-di-paola-rebuilt':
+            # The packet counts San Francesco di Paola and San Giovanni Grisostomo's bell tower complete, but Stringa
+            # describes both as just finished in 1604, so the build marks them as works under way (review of 7eb2636d8).
+            if event_id not in ('san-francesco-di-paola-rebuilt', 'san-giovanni-grisostomo-campanile-built'):
                 self.assertEqual(self.plan[event_id], 'after', event_id)
 
     def test_a_change_under_way_without_a_treatment_is_refused(self):
@@ -187,7 +188,7 @@ class GiveWay(unittest.TestCase):
         def building(first, last, footprint, height, tone, building_id, anchor, **evidence):
             drawn.append((first, last, building_id, round(footprint.area)))
         result = c1600.give_way(buildings, lambda geometry: geometry, building, box(-5, -5, 15, 15), box(35, -5, 50, 15), 0.5)
-        self.assertEqual(result, {'water': ['wet'], 'cut': ['reaching']})
+        self.assertEqual(result, {'water': ['wet'], 'cut': ['reaching'], 'early': []})
         wet, roof, reaching, dry = (item['properties'] for item in buildings)
         # The wet wall and its roof keep 1500 and 1846–1913 but leave slot 0.5; the reaching wall keeps c. 1729 only.
         self.assertEqual([wet['ordinary_variants'], roof['ordinary_variants']], [[run(0, 0), run(1, 5)]] * 2)
@@ -195,6 +196,36 @@ class GiveWay(unittest.TestCase):
         self.assertEqual((dry['first'], dry['last']), (0.5, 1))
         # Its part outside the cut is drawn for c. 1600 alone.
         self.assertEqual(drawn, [(0.5, 0.5, 'reaching', 150)])
+
+
+    def test_a_wall_reaching_into_the_band_gives_way_to_its_1500_state_outside_it(self):
+        band = box(10, -5, 30, 15)
+        buildings = [self.wall('unit', 0.5, 1, box(0, 0, 20, 10)), self.wall('unit', 0, 0, box(0, 0, 8, 10)),
+                     self.wall('unit', 0, 0, box(1, 1, 7, 9), tier='roof')]
+        result = c1600.give_way(buildings, lambda geometry: geometry, lambda *args, **kwargs: None, Polygon(), band, 0.5, band)
+        self.assertEqual(result, {'water': [], 'cut': [], 'early': ['unit']})
+        late, early, roof = (item['properties'] for item in buildings)
+        self.assertEqual([(late['first'], late['last']), (early['first'], early['last']), (roof['first'], roof['last'])],
+                         [(1, 1), (0, 0.5), (0, 0.5)])
+
+    def test_a_1500_state_overlapping_another_wall_is_not_kept(self):
+        band = box(10, -5, 30, 15)
+        buildings = [self.wall('unit', 0.5, 1, box(0, 0, 20, 10)), self.wall('unit', 0, 0, box(0, 0, 8, 10)),
+                     self.wall('church', 0, 5, box(-5, 0, 5, 10))]
+        project = lambda geometry: geometry
+        index = c1600.standing_index(buildings, project)
+        drawn = []
+        result = c1600.give_way(buildings, project, lambda *args, **kwargs: drawn.append(args[:3]), Polygon(), band, 0.5, band, index)
+        self.assertEqual(result, {'water': [], 'cut': ['unit'], 'early': []})
+        self.assertEqual([(first, last, round(footprint.area)) for first, last, footprint in drawn], [(0.5, 0.5, 100)])
+
+    def test_a_c1729_piece_inside_its_1500_state_leaves_c1600(self):
+        buildings = [self.wall('unit', 0, 0.5, box(0, 0, 30, 20)), self.wall('unit', 0.5, 1, box(20, 0, 30, 10)),
+                     self.wall('other', 0.5, 1, box(25, 0, 40, 10))]
+        self.assertEqual(c1600.nested(buildings, lambda geometry: geometry, 0.5), ['unit'])
+        early, late, other = (item['properties'] for item in buildings)
+        self.assertEqual([(early['first'], early['last']), (late['first'], late['last']), (other['first'], other['last'])],
+                         [(0, 0.5), (1, 1), (0.5, 1)])
 
 
 class Arcades(unittest.TestCase):

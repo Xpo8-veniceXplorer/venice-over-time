@@ -91,6 +91,7 @@
     "c1200": { "year": 1200, "chimney": [], "altana": [], "appearanceGrade": "C", "sourceIds": ["dorigo", "cecchetti"] },
     "c1346": { "year": 1346, "chimney": [], "altana": [], "appearanceGrade": "C", "sourceIds": ["dorigo", "cecchetti", "lorenzi"] },
     "1500": { "year": 1500, "chimney": ["funnel", "funnel", "flared-square"], "altana": ["timber-deck"], "appearanceGrade": "C", "sourceIds": ["carpaccio", "barbari"] },
+    "c1600": { "year": 1600, "chimney": ["funnel", "flared-square"], "altana": ["timber-deck"], "appearanceGrade": "C", "sourceIds": ["carpaccio", "barbari", "canaletto", "carlevarijs"] },
     "c1729": { "year": 1729, "chimney": ["flared-square", "short-stack", "funnel"], "altana": ["timber-deck"], "appearanceGrade": "C", "sourceIds": ["canaletto", "carlevarijs"] },
     "1846": { "year": 1846, "chimney": ["short-stack", "short-stack", "flared-square"], "altana": ["timber-deck"], "appearanceGrade": "C", "sourceIds": ["bridge-photo"] },
     "c1863": { "year": 1863, "chimney": ["short-stack", "short-stack", "flared-square"], "altana": ["timber-deck"], "appearanceGrade": "C", "sourceIds": ["bridge-photo"] },

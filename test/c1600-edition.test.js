@@ -36,7 +36,10 @@ import boatsC1600 from '../research/data/boats/c1600.json' with { type: 'json' }
 import boatsC1729 from '../research/data/boats/c1729.json' with { type: 'json' }
 import { boatEditionIds } from '../src/boat-records.js'
 import { featureCard } from '../src/review-reader.js'
-import { c1600Surface, carryBackNote } from '../src/c1600-cards.js'
+import { c1600Surface, carryBackNote, landmarkEvents, parcelEvents } from '../src/c1600-cards.js'
+import { fittingForm } from '../src/roof-fitting-placement.js'
+import fittingRules from '../research/data/roof-fitting-rules.json' with { type: 'json' }
+import gaps from '../research/directory/gaps/c1600-edition.json' with { type: 'json' }
 import { editions as catalogEditions } from '../src/catalog.js'
 import sanMarcoC1729 from '../research/data/period-city/c1600.json' with { type: 'json' }
 import { appearanceFor } from '../src/period-materials.js'
@@ -406,4 +409,60 @@ test('c. 1600 leaves out what it cannot draw: walls in open water, the façade w
   assert.equal(build.treatments['san-francesco-di-paola-rebuilt'].treatment, 'site')
   assert.ok(surfaceAt('san-francesco-di-paola-rebuilt-site-c1600'))
   assert.ok(!walls.some(p => p.first <= slot && slot <= p.last && String(p.event_ids ?? '').includes('san-francesco-di-paola-rebuilt')))
+})
+
+test('the review of Cannaregio, Santa Croce and San Polo: old houses keep their 1500 state and nothing doubles up', () => {
+  const { gaveWay } = overrides.c1600
+  // The eight units whose c. 1729 state lies mostly in the Fondamente Nove band stand in their 1500 state, behind it.
+  for (const id of ["roof-epfl1808-11095-way-20596-block-530e4796b5828514", "roof-epfl1808-11114-block-530e4796b5828514", "roof-epfl1808-11124-block-530e4796b5828514", "roof-epfl1808-11184-block-82244e52a76e9780", "roof-epfl1808-11230-block-c21bde1bcd5dd5ef", "roof-epfl1808-8079-block-2857cb2bc150c697", "roof-epfl1808-8394-block-f69dfdd1096a50f1", "roof-epfl1808-8414-block-7c02a5a4e9a4323a"]) {
+    assert.ok(gaveWay.early.includes(id), id)
+    assert.ok(standing(id).some(p => p.first <= editionSlot('1500') && p.last === slot), id)
+    assert.ok(!standing(id).some(p => p.first === slot && p.last >= editionSlot('c1729')), id)
+  }
+  // Palazzo Mocenigo's c. 1729 piece, inside its 1500 state, leaves c. 1600, so one roof stands there.
+  assert.deepEqual(gaveWay.nested, ['roof-epfl1808-1008-block-ac53ae93c3338e89'])
+  const mocenigo = standing('roof-epfl1808-1008-block-ac53ae93c3338e89')
+  assert.ok(mocenigo.length && mocenigo.every(p => p.first <= editionSlot('1500') && p.last === slot))
+  // San Giovanni Grisostomo's bell tower, just finished in 1604 by Stringa's account, is works under way.
+  assert.deepEqual(standing('osm-1629510362-14bba8ce62308626'), [])
+  assert.ok(surfaceAt('san-giovanni-grisostomo-campanile-built-site-c1600'))
+})
+
+test('c. 1600 cards show the dated changes their parcels locate, and Ca’ Vendramin’s 1614 wing grades its footprint D', () => {
+  // Each link follows the event row's parcel of 1808.
+  for (const [event, parcel] of Object.entries(parcelEvents)) {
+    assert.deepEqual(events[event].geometryRef.flatMap(ref => (ref.features ?? []).map(({ geometryId }) => geometryId)).filter((id, i, all) => all.indexOf(id) === i), [parcel], event)
+    assert.ok(build.cardEvents.events[event], event)
+    const wall = walls.find(p => String(p.building_id).startsWith(`roof-epfl1808-${parcel}-`) && p.first <= slot && slot <= p.last)
+    assert.ok(wall, event)
+    assert.match(featureCard('c1600', 'ordinary-building', 'en', wall), new RegExp(events[event].title.en), event)
+  }
+  // The Fabbriche Nuove's parcel draws no wall after 1500, so the market frontage model's card shows the change.
+  for (const [landmark, linked] of Object.entries(landmarkEvents)) {
+    for (const event of linked) {
+      assert.equal(build.cardEvents.events[event].landmark, landmark)
+      assert.match(featureCard('c1600', landmark, 'en', {}), new RegExp(events[event].title.en), event)
+    }
+  }
+  const vendramin = walls.find(p => p.building_id === 'roof-epfl1808-11522-block-796d2eaef769114a' && p.first <= slot && slot <= p.last)
+  const html = featureCard('c1600', 'ordinary-building', 'en', vendramin)
+  assert.match(html, /data-grade-attr="footprint"><dt>Footprint<\/dt><dd><details><summary>D/)
+  assert.match(html, /Scamozzi enlarged over the garden in 1614/)
+  assert.deepEqual(gaps.find(({ id }) => id === 'c1600-ca-vendramin-wing').areaEditions, ['cannaregio/c1600'])
+})
+
+test('c. 1600 draws chimneys and altane in the forms both 1500 and c. 1729 draw, and the note says what the cards say', () => {
+  const rule = fittingRules.editions.c1600
+  for (const form of rule.chimney) {
+    assert.ok(fittingRules.editions['1500'].chimney.includes(form) && fittingRules.editions.c1729.chimney.includes(form), form)
+    assert.ok(fittingRules.forms[form].firstYear <= rule.year, form)
+  }
+  assert.deepEqual(rule.altana, ['timber-deck'])
+  for (const id of [...fittingRules.editions['1500'].sourceIds, ...fittingRules.editions.c1729.sourceIds]) assert.ok(rule.sourceIds.includes(id), id)
+  const drawn = Array.from({ length: 200 }, (_, i) => fittingForm('c1600', 'gothic-house', `wall-${i}`)).filter(Boolean)
+  assert.ok(drawn.length > 100 && drawn.every(form => [...rule.chimney, ...rule.altana].includes(form)))
+  // The research note describes the sentence the reader adds.
+  const note = read('research/notes/city/period-city-1600.md')
+  assert.match(note, /date row opens with the reason/)
+  assert.match(carryBackNote(slot, 1, { en: 'x', it: 'x' }).en, /no dated change after 1600 touches its site/)
 })

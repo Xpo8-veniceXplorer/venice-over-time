@@ -1510,6 +1510,44 @@
   }
  },
  {
+  "id": "san-giovanni-grisostomo-campanile-built-site-c1600",
+  "event": "san-giovanni-grisostomo-campanile-built",
+  "kind": "site-locator",
+  "first": 0.5,
+  "last": 0.5,
+  "area": "cannaregio",
+  "title": {
+   "en": "San Giovanni Grisostomo bell tower completed",
+   "it": "Completamento del campanile di San Giovanni Grisostomo"
+  },
+  "earliest": 1590,
+  "latest": 1604,
+  "dateGrade": "C",
+  "sources": [
+   {
+    "title": "Wikipedia (it), Chiesa di San Giovanni Grisostomo",
+    "url": "https://it.wikipedia.org/w/index.php?title=Chiesa_di_San_Giovanni_Grisostomo&oldid=153271867"
+   },
+   {
+    "title": "Francesco Sansovino and Giovanni Stringa, Venetia città nobilissima et singolare (Venezia, 1604), book III, c. 143",
+    "url": "https://archive.org/details/bub_gb_quW_I_UcAEQC/page/n380/mode/1up"
+   }
+  ],
+  "basis": "pending",
+  "note": {
+   "en": "Italian Wikipedia dates San Giovanni Grisostomo’s bell tower to 1590, but Stringa’s edition of Sansovino’s Venetia (1604) has it built “in questi giorni”, and Levi (1890) says it was finished only in Stringa’s time. The contemporary account puts completion about 1604, so c. 1600 marks the tower as works under way.",
+   "it": "Wikipedia in italiano data al 1590 il campanile di San Giovanni Grisostomo, ma l’edizione di Stringa della Venetia di Sansovino (1604) lo dice costruito «in questi giorni», e Levi (1890) afferma che fu compiuto solo al tempo di Stringa. Il resoconto coevo ne colloca il completamento verso il 1604, perciò il 1600 circa segna la torre come cantiere aperto."
+  },
+  "grades": {
+   "position": "C",
+   "footprint": "C",
+   "height": "N",
+   "roof": "N",
+   "appearance": "N",
+   "date": "C"
+  }
+ },
+ {
   "id": "san-lorenzo-rebuilt-site-c1600",
   "event": "san-lorenzo-rebuilt",
   "kind": "site-locator",

@@ -47,6 +47,40 @@ const corrected = {
   },
 }
 
+// Dated changes whose event rows locate them by a parcel of 1808 that no wall cites; c. 1600's cards of the walls on that
+// parcel show them (research/data/period-city/c1600-build.json, cardEvents).
+export const parcelEvents = { 'ca-vendramin-calergi-built': 11522, 'fabbriche-vecchie-built': 14694 }
+// The Fabbriche Nuove's parcel draws no wall after 1500: from c. 1600 the market frontage model draws the range, so its
+// card shows the change (src/san-polo-market-c1729.js).
+export const landmarkEvents = { 'san-polo-c1729-fabbriche-bank-range': ['fabbriche-nuove-built'] }
+
+/** A landmark card in c. 1600 with the dated changes its model draws. @template T @param {T} card @param {string} id @returns {T} */
+export function withLandmarkEvents(card, id) {
+  const linked = (landmarkEvents[/** @type {keyof typeof landmarkEvents} */ (id)] ?? []).map(pipelineEvent).filter(Boolean)
+  if (!linked.length) return card
+  const events = /** @type {any[]} */ (/** @type {any} */ (card).events ?? [])
+  return { ...card, events: [...events, ...linked.filter(event => !events.some(({ id: known }) => known === event.id))] }
+}
+// Ca' Vendramin's parcel of 1808 includes the wing Scamozzi enlarged over the garden in 1614, which no source locates.
+const vendramin = bi('The outline is Ca’ Vendramin Calergi’s parcel of 1808, which includes the right wing that Scamozzi enlarged over the garden in 1614 (Italian Wikipedia; event ca-vendramin-calergi-built). No source locates the wing, so it cannot be cut back, and the footprint drawn in 1600 is too large there: D (open question c1600-ca-vendramin-wing).',
+  'La sagoma è la particella del 1808 di Ca’ Vendramin Calergi, che comprende l’ala destra ampliata sul giardino da Scamozzi nel 1614 (Wikipedia in italiano; evento ca-vendramin-calergi-built). Nessuna fonte localizza l’ala, perciò non si può ritagliare, e l’impronta disegnata nel 1600 vi risulta troppo ampia: D (questione aperta c1600-ca-vendramin-wing).')
+
+/** A card with the dated changes of its parcel's events, and Ca' Vendramin's footprint graded as its 1614 wing allows.
+ * @template {{ attributes: Record<string, { grade: string, sourceIds: string[], note: { en: string, it: string } }> }} T
+ * @param {T} card @param {string} buildingId @returns {T} */
+function withParcelEvents(card, buildingId) {
+  const linked = Object.entries(parcelEvents).filter(([, parcel]) => buildingId.startsWith(`roof-epfl1808-${parcel}-`))
+    .map(([event]) => pipelineEvent(event)).filter(Boolean)
+  if (!linked.length) return card
+  const events = /** @type {any[]} */ (/** @type {any} */ (card).events ?? [])
+  const own = { ...card, events: [...events, ...linked.filter(event => !events.some(({ id }) => id === event.id))] }
+  if (!buildingId.startsWith('roof-epfl1808-11522-')) return own
+  const { footprint } = card.attributes
+  return { ...own, attributes: { ...card.attributes,
+    footprint: { ...footprint, grade: 'D', sourceIds: [...new Set([...footprint.sourceIds, ...linked.flatMap(event => event.sourceIds)])],
+      note: join(vendramin, footprint.note) } } }
+}
+
 /**
  * A wall card in c. 1600, with the reasoning for its presence leading its date row and the date at C at most.
  * @template {{ form: { en: string, it: string }, attributes: Record<string, { grade: string, sourceIds: string[], note: { en: string, it: string } }> }} T
@@ -69,10 +103,11 @@ export function carriedBack(card, properties) {
       date: { ...card.attributes.date, sourceIds: event.sourceIds, note: fix.date },
       appearance: { ...card.attributes.appearance, note: fix.appearance } },
   } : card
-  const lead = carryBackNote(Number(properties.first), Number(properties.last), own.form)
-  if (!lead) return own
-  const { date } = own.attributes
-  return { ...own, attributes: { ...own.attributes, date: { ...date, grade: atMost(date.grade, 'C'), note: join(lead, date.note) } } }
+  const dated = withParcelEvents(own, String(properties.building_id))
+  const lead = carryBackNote(Number(properties.first), Number(properties.last), dated.form)
+  if (!lead) return dated
+  const { date } = dated.attributes
+  return { ...dated, attributes: { ...dated.attributes, date: { ...date, grade: atMost(date.grade, 'C'), note: join(lead, date.note) } } }
 }
 
 const locatorNotes = {
