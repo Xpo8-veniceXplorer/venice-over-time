@@ -1027,6 +1027,54 @@
         "en": "Giorgione and Titian painted the replacement building in 1508, after the earlier fondaco burned in 1505.",
         "it": "Giorgione e Tiziano affrescarono il nuovo edificio nel 1508, dopo l’incendio del fondaco precedente nel 1505."
       }
+    },
+    "torcello-campanile-photo-2016": {
+      "kind": "colour-photo",
+      "title": {
+        "en": "José Luiz, Campanile – Santa Maria Assunta (Torcello), photograph of 14 September 2016, Wikimedia Commons",
+        "it": "José Luiz, Campanile – Santa Maria Assunta (Torcello), fotografia del 14 settembre 2016, Wikimedia Commons"
+      },
+      "url": "https://commons.wikimedia.org/wiki/File:Campanile_-_Santa_Maria_Assunta_(Torcello)_-_Venice_2016.jpg",
+      "note": {
+        "en": "Shows the brick fabric of the standing bell tower (CC BY-SA 4.0).",
+        "it": "Mostra la muratura in mattoni del campanile conservato (CC BY-SA 4.0)."
+      }
+    },
+    "santa-fosca-monti-1977": {
+      "kind": "monochrome",
+      "title": {
+        "en": "Paolo Monti, Servizio fotografico (Venezia, 1977), BEIC 6358102, Wikimedia Commons",
+        "it": "Paolo Monti, Servizio fotografico (Venezia, 1977), BEIC 6358102, Wikimedia Commons"
+      },
+      "url": "https://commons.wikimedia.org/wiki/File:Paolo_Monti_-_Servizio_fotografico_(Venezia,_1977)_-_BEIC_6358102.jpg",
+      "note": {
+        "en": "Shows the brick walls of Santa Fosca and its portico in 1977, in black and white (CC BY-SA 4.0).",
+        "it": "Mostra in bianco e nero i muri in mattoni di Santa Fosca e del portico nel 1977 (CC BY-SA 4.0)."
+      }
+    },
+    "burano-san-martino-report-2023": {
+      "kind": "document",
+      "title": {
+        "en": "Lionello and Romaro, San Martino bell tower, Burano, proposal card 249 (Patriarcato di Venezia, 2023)",
+        "it": "Lionello e Romaro, campanile di San Martino, Burano, scheda di proposta progettuale 249 (Patriarcato di Venezia, 2023)"
+      },
+      "url": "https://www.patriarcatovenezia.it/ufficio-amministrativo/wp-content/uploads/sites/8/2023/08/scheda-di-proposta-progettuale-249.pdf",
+      "note": {
+        "en": "Describes a brick tower with Istrian stone pediments over the bell chamber and a brick spire, beside the late 16th-century church.",
+        "it": "Descrive un campanile in mattoni con timpani in pietra d’Istria sopra la cella e cuspide in mattoni, accanto alla chiesa della fine del Cinquecento."
+      }
+    },
+    "mazzorbo-tironi-sandi-1779": {
+      "kind": "monochrome",
+      "title": {
+        "en": "Antonio Sandi after Francesco Tironi, Mazzorbo, engraving of about 1779, Wikimedia Commons",
+        "it": "Antonio Sandi da Francesco Tironi, Mazzorbo, incisione del 1779 circa, Wikimedia Commons"
+      },
+      "url": "https://commons.wikimedia.org/wiki/File:Antonio_Sandi,_Mazzorbo,_incisione_tratta_da_disegno_di_Francesco_Tironi.jpg",
+      "note": {
+        "en": "Shows Santa Caterina’s bell tower in line, with masonry coursing and stone trim at the belfry.",
+        "it": "Mostra a tratto il campanile di Santa Caterina, con la tessitura muraria e le finiture in pietra della cella."
+      }
     }
   },
   "overrides": {
@@ -2204,6 +2252,200 @@
         "trim": { "value": "istrian-stone", "grade": "C", "sourceIds": ["rialto-stone-history"] },
         "roof": { "value": "sheet-metal", "grade": "C", "sourceIds": ["rialto-stone-history", "rialto-arendt-2024"] },
         "facade": { "value": "rialto-stone-bridge", "grade": "C", "sourceIds": ["rialto-stone-history"] }
+      }
+    ],
+    "torcello-cathedral": [
+      {
+        "eraIds": [
+          "1500",
+          "c1729",
+          "1846",
+          "c1863",
+          "c1886",
+          "1913",
+          "1997",
+          "today"
+        ],
+        "wall": {
+          "value": "altinella-brick",
+          "grade": "C",
+          "sourceIds": [
+            "torcello-campanile-photo-2016",
+            "santa-fosca-monti-1977"
+          ],
+          "note": {
+            "en": "Romanesque brick: the 2016 and 1977 photographs show the brick fabric of the standing bell tower and Santa Fosca, and the cathedral’s is inferred from them. The atlas draws the medieval brick it uses from c. 1200; the fabric of individual walls is not observed.",
+            "it": "Mattoni romanici: le fotografie del 2016 e del 1977 mostrano la muratura in mattoni del campanile e di Santa Fosca conservati, e quella della cattedrale ne è dedotta. L’atlante disegna il mattone medievale che usa dal 1200 circa; la tessitura delle singole pareti non è osservata."
+          }
+        },
+        "roof": {
+          "value": "clay-roof-tile",
+          "grade": "C",
+          "sourceIds": [
+            "torcello-cathedral-iccd"
+          ],
+          "note": {
+            "en": "The heritage record gives a two-pitched roof of curved tiles.",
+            "it": "La scheda indica un tetto a due falde in coppi."
+          }
+        }
+      }
+    ],
+    "santa-fosca": [
+      {
+        "eraIds": [
+          "1500",
+          "c1729",
+          "1846",
+          "c1863",
+          "c1886",
+          "1913",
+          "1997",
+          "today"
+        ],
+        "wall": {
+          "value": "altinella-brick",
+          "grade": "C",
+          "sourceIds": [
+            "santa-fosca-monti-1977"
+          ],
+          "note": {
+            "en": "Romanesque brick: the 2016 and 1977 photographs show the brick fabric of the standing bell tower and Santa Fosca, and the cathedral’s is inferred from them. The atlas draws the medieval brick it uses from c. 1200; the fabric of individual walls is not observed.",
+            "it": "Mattoni romanici: le fotografie del 2016 e del 1977 mostrano la muratura in mattoni del campanile e di Santa Fosca conservati, e quella della cattedrale ne è dedotta. L’atlante disegna il mattone medievale che usa dal 1200 circa; la tessitura delle singole pareti non è osservata."
+          }
+        },
+        "roof": {
+          "value": "clay-roof-tile",
+          "grade": "C",
+          "sourceIds": [
+            "torcello-santa-fosca-iccd"
+          ],
+          "note": {
+            "en": "The heritage record gives a covering of curved tiles.",
+            "it": "La scheda indica una copertura in coppi."
+          }
+        }
+      }
+    ],
+    "torcello-bell-tower": [
+      {
+        "eraIds": [
+          "1500",
+          "c1729",
+          "1846",
+          "c1863",
+          "c1886",
+          "1913",
+          "1997",
+          "today"
+        ],
+        "wall": {
+          "value": "altinella-brick",
+          "grade": "C",
+          "sourceIds": [
+            "torcello-campanile-photo-2016"
+          ],
+          "note": {
+            "en": "Romanesque brick: the 2016 and 1977 photographs show the brick fabric of the standing bell tower and Santa Fosca, and the cathedral’s is inferred from them. The atlas draws the medieval brick it uses from c. 1200; the fabric of individual walls is not observed.",
+            "it": "Mattoni romanici: le fotografie del 2016 e del 1977 mostrano la muratura in mattoni del campanile e di Santa Fosca conservati, e quella della cattedrale ne è dedotta. L’atlante disegna il mattone medievale che usa dal 1200 circa; la tessitura delle singole pareti non è osservata."
+          }
+        },
+        "roof": {
+          "value": "clay-roof-tile",
+          "grade": "C",
+          "sourceIds": [
+            "torcello-campanile-iccd"
+          ],
+          "note": {
+            "en": "The regional record gives a pavilion roof of curved tiles.",
+            "it": "La scheda regionale indica una copertura a padiglione in coppi."
+          }
+        }
+      }
+    ],
+    "santa-caterina-bell-tower": [
+      {
+        "eraIds": [
+          "1500",
+          "c1729",
+          "1846",
+          "c1863",
+          "c1886",
+          "1913",
+          "1997",
+          "today"
+        ],
+        "wall": {
+          "value": "altinella-brick",
+          "grade": "C",
+          "sourceIds": [
+            "mazzorbo-tironi-sandi-1779"
+          ],
+          "note": {
+            "en": "Medieval brick, as the lagoon’s medieval towers; the 1779 view shows the tower’s coursing in line, not its material.",
+            "it": "Mattoni medievali, come le torri medievali della laguna; la veduta del 1779 mostra a tratto la tessitura della torre, non il materiale."
+          }
+        }
+      }
+    ],
+    "san-martino-burano": [
+      {
+        "eraIds": [
+          "c1729",
+          "1846",
+          "c1863",
+          "c1886",
+          "1913",
+          "1997",
+          "today"
+        ],
+        "wall": {
+          "value": "gothic-brick",
+          "grade": "C",
+          "sourceIds": [
+            "burano-san-martino-report-2023"
+          ],
+          "note": {
+            "en": "Brick, inferred: the church’s gabled front is recorded as unfinished, and the tower beside it is brick (2023 report). The atlas’s later brick stands for it; the fabric is not observed.",
+            "it": "Mattoni, per deduzione: la facciata a capanna della chiesa è registrata come incompiuta, e il campanile accanto è in mattoni (relazione del 2023). Il mattone tardo dell’atlante la rappresenta; la tessitura non è osservata."
+          }
+        },
+        "roof": {
+          "value": "clay-roof-tile",
+          "grade": "C",
+          "sourceIds": [
+            "burano-san-martino-report-2023"
+          ],
+          "note": {
+            "en": "Curved tiles, as on the lagoon’s churches; the report does not describe the roof.",
+            "it": "Coppi, come sulle chiese della laguna; la relazione non descrive il tetto."
+          }
+        }
+      }
+    ],
+    "san-martino-bell-tower": [
+      {
+        "eraIds": [
+          "1500",
+          "c1729",
+          "1846",
+          "c1863",
+          "c1886",
+          "1913",
+          "1997",
+          "today"
+        ],
+        "wall": {
+          "value": "gothic-brick",
+          "grade": "C",
+          "sourceIds": [
+            "burano-san-martino-report-2023"
+          ],
+          "note": {
+            "en": "The report describes a brick tower and a brick spire; in 1500 the earlier tower is drawn in the same brick.",
+            "it": "La relazione descrive un campanile e una cuspide in mattoni; nel 1500 la torre precedente è disegnata nello stesso mattone."
+          }
+        }
       }
     ]
   }

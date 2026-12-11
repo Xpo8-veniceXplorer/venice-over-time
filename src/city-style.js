@@ -122,6 +122,8 @@ export function cityStyle(era, { cadastre = false, grade = '', tracings = false 
   if (id === '1913' && !tracings) walls.push(['!', ['has', 'landmark_anchor']])
   /** @type {import('maplibre-gl').FilterSpecification} */
   const surfaces = ['all', dated, ['==', ['geometry-type'], 'Polygon']]
+  /** @type {import('maplibre-gl').ExpressionSpecification} */
+  const islandBare = ['all', ['has', 'area'], ['in', ['get', 'kind'], ['literal', ['land', 'reclaimed']]]]
   // Shore lines come from each edition's water and dated ground, with the seams
   // between adjacent water polygons removed (scripts/shore-tiles.mjs). Water lies
   // to their right.
@@ -321,11 +323,22 @@ export function cityStyle(era, { cadastre = false, grade = '', tracings = false 
         filter: ['all', surfaces, ['==', ['get', 'kind'], 'water']],
         paint: { 'fill-color': water, 'fill-antialias': false },
       },
+      // An island area's dated land and reclamations stay bare in every edition: island ground was mostly gardens,
+      // fields, marsh or yards. Only its `paved` surfaces pave it (research/data/islands/<area>.json).
+      ...(plain ? [/** @type {import('maplibre-gl').FillLayerSpecification} */ ({
+        id: 'city-island-ground',
+        type: 'fill',
+        source: 'revisions',
+        filter: ['all', surfaces, islandBare],
+        paint: { 'fill-color': land, 'fill-antialias': false },
+      })] : []),
       {
         id: 'city-raised-ground',
         type: 'fill',
         source: 'revisions',
-        filter: ['all', surfaces, ['in', ['get', 'kind'], ['literal', ['land', 'reclaimed', 'garden', 'rail', 'road', 'canopy-projection', 'deck', 'paved']]]],
+        filter: /** @type {import('maplibre-gl').FilterSpecification} */ (['all', surfaces,
+          ['in', ['get', 'kind'], ['literal', ['land', 'reclaimed', 'garden', 'rail', 'road', 'canopy-projection', 'deck', 'paved']]],
+          ...(plain ? [/** @type {import('maplibre-gl').ExpressionSpecification} */ (['!', islandBare])] : [])]),
         paint: {
           'fill-color': raisedColour,
           ...groundFill(raisedColour),
@@ -652,6 +665,13 @@ export function cityStyle(era, { cadastre = false, grade = '', tracings = false 
       id: 'city-ground-islands-texture', type: 'fill', source: 'city-ground-islands',
       paint: { 'fill-pattern': texture('settled-far'), 'fill-opacity': 0.9, 'fill-antialias': false },
     })
+    const islandGround = style.layers.find(layer => layer.id === 'city-island-ground')
+    if (islandGround?.type === 'fill') {
+      style.layers.splice(style.layers.indexOf(islandGround) + 1, 0, {
+        ...islandGround, id: 'city-island-ground-texture',
+        paint: { 'fill-pattern': texture('settled-far'), 'fill-opacity': 0.9, 'fill-antialias': false },
+      })
+    }
     /** @type {[string, import('maplibre-gl').FilterSpecification | undefined][]} */
     const waters = [['city-water', undefined], ['city-historic-ground', undefined], ['city-giudecca-water', undefined],
       ['city-giudecca-c1863-ground', ['all', surfaces, ['==', ['get', 'kind'], 'giudecca-c1863-water']]]]
