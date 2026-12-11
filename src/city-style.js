@@ -2,6 +2,7 @@ import { omittedWaterIds } from './giudecca-water.js'
 import { dogesPalacePaint } from './doges-palace.js'
 import { addCityPaving } from './city-paving.js'
 import { addCityGardens } from './city-gardens.js'
+import { addCityCemetery } from './city-cemetery.js'
 import { bridgeDeckZoom, cityGroundPattern } from './city-ground.js'
 import { bridge1500Filter, bridge1500Stone } from './bridges-1500.js'
 import { appearanceFor, ordinaryWallColour, periodMaterials } from './period-materials.js'
@@ -34,6 +35,8 @@ const waterShade = '#1d4341'
 const kerb = '#efe9dc'
 const road = '#b1a99c'
 const garden = '#829264'
+// Burial fields of lawn, gravel paths and grave slabs: the plain land tone 45% of the way to the garden tone.
+const cemetery = '#a6a88a'
 const reclamation = '#d8c89a'
 
 /** Blend two hex colours. */
@@ -247,6 +250,16 @@ export function cityStyle(era, { cadastre = false, grade = '', tracings = false 
           'line-opacity': 0.56,
           'line-width': ['interpolate', ['linear'], ['zoom'], 13, 0.4, 17, 1.7],
         },
+      },
+      // The modern map's cemetery land (San Michele), under its lawns and gardens.
+      {
+        id: 'city-present-cemetery',
+        type: 'fill',
+        source: 'venice',
+        'source-layer': 'landuse',
+        layout: { visibility: edition >= 6 ? 'visible' : 'none' },
+        filter: ['==', ['get', 'class'], 'cemetery'],
+        paint: { 'fill-color': cemetery },
       },
       {
         id: 'city-present-gardens',
@@ -467,6 +480,7 @@ export function cityStyle(era, { cadastre = false, grade = '', tracings = false 
   }
   if (!cadastre && !tracings) addCityPaving(style, id, grade)
   if (!cadastre && !tracings) addCityGardens(style, id, grade, garden)
+  if (!cadastre && !tracings) addCityCemetery(style, id, grade, cemetery)
   if (id === '1500' && !cadastre && !tracings) {
     style.layers.push({
       id: 'city-redentore-locator',
