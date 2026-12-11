@@ -27,24 +27,12 @@ const outlines = {
 const pitch = Math.tan(22 * Math.PI / 180)
 
 /**
- * A roof over a rectangle centred at (x, y) whose length runs at `angle` degrees from east: gabled, with vertical ends, or
- * hipped, with its ends sloping in.
- * @param {LandmarkGeometry} g
+ * Triangles as a mesh part, each turned to look away from `centre`.
+ * @param {LandmarkGeometry} g @param {Vector3[][]} faces @param {Vector3} centre
  */
-function roof(g, x, y, length, width, z, angle, hipped, tone) {
-  const [l, w] = [length / 2, width / 2]
-  const rise = w * pitch
-  const ridge = hipped ? Math.max(0, l - w) : l
-  /** @type {[number, number, number][]} */
-  const [a, b, c, d, e, f] = [[-l, -w, z], [l, -w, z], [l, w, z], [-l, w, z], [-ridge, 0, z + rise], [ridge, 0, z + rise]]
-  const faces = [[a, b, f], [a, f, e], [c, d, e], [c, e, f], [b, c, f], [d, a, e]]
-  const turn = angle * Math.PI / 180
-  const place = ([u, v, h]) => new Vector3(x + u * Math.cos(turn) - v * Math.sin(turn), y + u * Math.sin(turn) + v * Math.cos(turn), h)
-  const centre = new Vector3(x, y, z)
-  const positions = faces.flatMap(face => {
-    const [p, q, r] = face.map(place)
+function triangles(g, faces, centre, tone) {
+  const positions = faces.flatMap(([p, q, r]) => {
     const normal = q.clone().sub(p).cross(r.clone().sub(p))
-    // Each face looks away from the roof's centre.
     const outward = normal.dot(p.clone().add(q).add(r).divideScalar(3).sub(centre)) >= 0
     return (outward ? [p, q, r] : [p, r, q]).flatMap(point => point.toArray())
   })
@@ -54,6 +42,50 @@ function roof(g, x, y, length, width, z, angle, hipped, tone) {
   geometry.computeVertexNormals()
   g.add(geometry, tone)
 }
+
+/**
+ * A roof over a rectangle centred at (x, y) whose length runs at `angle` degrees from east: gabled, with vertical ends, or
+ * hipped, with its ends sloping in. `offset` moves the ridge across the roof, as a share of its half-width.
+ * @param {LandmarkGeometry} g
+ */
+function roof(g, x, y, length, width, z, angle, hipped, tone, offset = 0) {
+  const [l, w] = [length / 2, width / 2]
+  const rise = w * pitch
+  const ridge = hipped ? Math.max(0, l - w) : l
+  /** @type {[number, number, number][]} */
+  const [a, b, c, d, e, f] = [[-l, -w, z], [l, -w, z], [l, w, z], [-l, w, z], [-ridge, offset * w, z + rise], [ridge, offset * w, z + rise]]
+  const turn = angle * Math.PI / 180
+  const place = ([u, v, h]) => new Vector3(x + u * Math.cos(turn) - v * Math.sin(turn), y + u * Math.sin(turn) + v * Math.cos(turn), h)
+  triangles(g, [[a, b, f], [a, f, e], [c, d, e], [c, e, f], [b, c, f], [d, a, e]].map(face => face.map(place)), new Vector3(x, y, z), tone)
+}
+
+/** A roof of one pitch from every wall of an outline to an apex `rise` above it. @param {LandmarkGeometry} g @param {Point[]} ring @param {Point} apex */
+function tent(g, ring, z, apex, rise, tone) {
+  const [ax, ay] = apex
+  const top = new Vector3(ax, ay, z + rise)
+  triangles(g, ring.map(([x, y], i) => [new Vector3(x, y, z), new Vector3(...ring[(i + 1) % ring.length], z), top]), new Vector3(ax, ay, z), tone)
+}
+
+/** A band round an outline, from the ring scaled by `inner` to the ring scaled by `outer` about its centre. @param {LandmarkGeometry} g @param {Point[]} ring */
+function band(g, ring, inner, outer, z, height, tone) {
+  for (let i = 0; i < ring.length; i++) {
+    const [p, q] = [ring[i], ring[(i + 1) % ring.length]]
+    prism(g, [[p[0] * outer, p[1] * outer], [q[0] * outer, q[1] * outer], [q[0] * inner, q[1] * inner], [p[0] * inner, p[1] * inner]], z, height, tone)
+  }
+}
+
+// The tones of the Torre's model: the landmark palette and, for its cover of earth and grass, which has no period material, a
+// turf green.
+const torreTones = { brick: 0x9d846b, stone: 0xddd0b7, undetermined: 0x9a8b7c, turf: 0x7f8a5c }
+// The church's axis, from its surveyed outline: u along the nave, v across it.
+const churchAxis = -46.2
+/** @param {number} u @param {number} v @returns {Point} */
+const church = (u, v) => {
+  const turn = churchAxis * Math.PI / 180
+  return [u * Math.cos(turn) - v * Math.sin(turn), u * Math.sin(turn) + v * Math.cos(turn)]
+}
+/** A rectangle from u0 to u1 and v0 to v1 in the church's axis. @returns {Point[]} */
+const churchRectangle = (u0, u1, v0, v1) => [church(u0, v0), church(u1, v0), church(u1, v1), church(u0, v1)]
 
 /** @param {string} id @param {boolean} overview */
 function build(id, overview) {
@@ -66,29 +98,27 @@ function build(id, overview) {
     return g.finish('Lazzaretto Nuovo, Tezon Grande')
   }
   if (id === torreMassimilianaId) {
-    // A two-storey drum, its flat gun platform behind a parapet 0.8 m thick.
-    prism(g, ring, 0, 9, 'undetermined')
-    const inner = ring.map(([x, y]) => /** @type {Point} */ ([x * 0.943, y * 0.943]))
-    for (let i = 0; i < ring.length; i++) {
-      const j = (i + 1) % ring.length
-      prism(g, [ring[i], ring[j], inner[j], inner[i]], 9, 1.2, 'undetermined')
-    }
-    return g.finish('Sant’Erasmo, Torre Massimiliana')
+    // A two-storey drum of brick and Istrian stone, its rampant barrel vaults under a cover of earth and grass within a low
+    // earth bank, with a stone band at the platform and the stair turret, under its small dome, where the outline bulges west.
+    prism(g, ring, 0, 9, 'brick', 'turf')
+    band(g, ring, 1, 1.012, 8.4, 0.6, 'stone')
+    band(g, ring, 0.943, 1, 9, 0.8, 'turf')
+    g.round(-12.5, 3.9, 0, 1.5, 1.5, 11, 'brick')
+    g.dome(-12.5, 3.9, 11, 1.5, 1, 'undetermined')
+    return g.finish('Sant’Erasmo, Torre Massimiliana', torreTones)
   }
   if (id === casemateId) {
-    // One storey under a pavilion roof in coppi over the casemate's main bar, 17 by 7.5 m between its east and west lobes.
+    // One storey under a pavilion roof in coppi whose pitches run from every wall, lobes included, to one apex 2 m above.
     prism(g, ring, 0, 4, 'brick')
-    roof(g, 0, 1, 17, 7.5, 4, -20, true, 'roof')
+    tent(g, ring, 4, [0.2, 1.15], 2, 'roof')
     return g.finish('Punta Vela, casemate of the Ridotto Nuovo')
   }
-  // The church: the porticoes and apse at 5 m and the nave, 12 by 28 m along its axis, to 11 m under a two-pitch roof.
-  prism(g, ring, 0, 5, 'undetermined')
-  const turn = -46.2 * Math.PI / 180
-  const [x, y, l, w] = [-0.14, -0.61, 14, 6]
-  /** @type {Point[]} */
-  const nave = [[-l, -w], [l, -w], [l, w], [-l, w]].map(([u, v]) => [x + u * Math.cos(turn) - v * Math.sin(turn), y + u * Math.sin(turn) + v * Math.cos(turn)])
-  prism(g, nave, 5, 6, 'undetermined')
-  roof(g, x, y, 28, 12, 11, -46.2, false, 'roof')
+  // The church: the nave, 27.2 by 16.4 m on the outline's main body, to 9 m eaves under two joined pitches; the south-east
+  // side body, 18 by 5.1 m, under two staggered pitches whose ridge stands towards the nave; the apse at the side body's height.
+  prism(g, ring, 0, 4.5, 'wall')
+  prism(g, churchRectangle(-16.3, 10.9, -6.4, 10), 4.5, 4.5, 'wall')
+  roof(g, ...church(-2.7, 1.8), 27.2, 16.4, 9, churchAxis, false, 'roof')
+  roof(g, ...church(5.9, -8.95), 18, 5.1, 4.5, churchAxis, false, 'roof', 0.5)
   return g.finish('Sant’Erasmo, parish church of 1928–29')
 }
 

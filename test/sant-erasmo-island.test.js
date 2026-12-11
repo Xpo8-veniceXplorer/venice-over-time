@@ -4,6 +4,7 @@
 import assert from 'node:assert/strict'
 import { readFileSync, readdirSync } from 'node:fs'
 import test from 'node:test'
+import { gunzipSync } from 'node:zlib'
 import { Mesh, Raycaster, Vector3 } from 'three'
 import { evidenceSources, featureEvidence } from '../src/city-evidence.js'
 import { landmarkDefinitions } from '../src/city-landmarks.js'
@@ -179,4 +180,47 @@ test('every site carries six grades without D, and registered sources, in each e
   }
   assert.equal(featureEvidence('today', 'forte-sant-andrea').attributes.footprint.grade, 'B')
   assert.equal(featureEvidence('1846', 'torre-massimiliana').attributes.roof.grade, 'C')
+})
+
+test('the named structures take the forms their 1997 records describe', () => {
+  const stock = JSON.parse(gunzipSync(readFileSync(new URL('../research/data/period-city/island-stock.geojson.gz', import.meta.url)))).features
+  /** The structure's model, a downward ray at a local point, and its surveyed outline. @param {string} id @param {string} outline */
+  const structure = (id, outline) => {
+    const site = drawn('1997').find(entry => entry.id === id)
+    const model = site.build(false)
+    model.updateMatrixWorld(true)
+    const down = (/** @type {number} */ x, /** @type {number} */ y) => new Raycaster(new Vector3(x, y, 60), new Vector3(0, 0, -1)).intersectObject(model)[0]
+    const ring = stock.find((/** @type {any} */ item) => item.properties.id === outline).geometry.coordinates[0]
+    return { site, model, down, ring }
+  }
+  // The casemate's pavilion roof covers all three lobes, not only its main bar.
+  const casemate = structure('ridotto-nuovo-casemate', 'island-ctrn-89dff16c-d55e-4c9f-8619-0c1ec026daa6')
+  for (const [x, y] of [[-9.5, 4.5], [10, -3], [-2, -6.5], [0.2, 1.15]]) {
+    const hit = casemate.down(x, y)
+    assert.equal(hit.object.material.name, 'landmark-roof', `${x} ${y}`)
+    assert.ok(hit.point.z > 4 && hit.point.z <= 6.01, `${x} ${y}`)
+  }
+  // The church's nave stands on its outline above the side body, which keeps its own roof.
+  const church = structure('sant-erasmo-church', 'island-ctrn-4e774c80-d8fa-4ddb-9735-b9941c10346d')
+  const [lng, lat] = church.site.coordinate
+  const metre = 1 / (111319.49 * Math.cos(lat * Math.PI / 180))
+  church.model.traverse(part => {
+    if (!(part instanceof Mesh)) return
+    const position = part.geometry.getAttribute('position')
+    for (let i = 0; i < position.count; i++) {
+      if (position.getZ(i) <= 4.6) continue
+      const point = [lng + position.getX(i) * metre, lat + position.getY(i) / 111319.49]
+      assert.ok(insideRing(/** @type {[number, number]} */ (point), church.ring) || edge(point, church.ring) < 0.05, `upper nave ${point}`)
+    }
+  })
+  const turn = -46.2 * Math.PI / 180
+  const local = (/** @type {number} */ u, /** @type {number} */ v) => [u * Math.cos(turn) - v * Math.sin(turn), u * Math.sin(turn) + v * Math.cos(turn)]
+  const side = church.down(...local(5.9, -8.95))
+  assert.equal(side.object.material.name, 'landmark-roof')
+  assert.ok(side.point.z > 4.5 && side.point.z < 6)
+  assert.ok(church.down(...local(-2.7, 1.8)).point.z > 12)
+  // The Torre's gun platform is grassed earth, and the stair turret rises above it under its dome.
+  const torre = structure('torre-massimiliana', 'island-ctrn-5d9e6dae-1e62-4336-9172-52abe701fa56')
+  assert.equal(torre.down(0, 0).object.material.name, 'landmark-turf')
+  assert.ok(torre.down(-12.5, 3.9).point.z > 11.5)
 })
