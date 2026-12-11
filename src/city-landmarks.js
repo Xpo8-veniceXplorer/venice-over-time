@@ -19,6 +19,7 @@ import { sanGiorgio1913Crossing } from './san-giorgio-1913.js'
 import { minorIslandsLandmarks } from './minor-islands-landmarks.js'
 import { LandmarkGeometry } from './landmark-geometry.js'
 import { arsenaleGate } from './scene-location.js'
+import { buranoTorcelloLandmarks } from './burano-torcello-sites.js'
 
 const years = new Map(editions('en').map(({ id, year }) => [id, year]))
 
@@ -313,6 +314,7 @@ export function landmarkDefinitions(eraId) {
   const scalzi = scalziDefinition(year)
   if (scalzi) landmarks.push(scalzi)
   if (year >= 2008) landmarks.push({ id: 'ponte-della-costituzione', coordinate: [12.319437, 45.438842], bearing: -52, build: overview => costituzione(overview) })
+  landmarks.push(...buranoTorcelloLandmarks(eraId))
   landmarks.push(...minorIslandsLandmarks(eraId))
   return landmarks
 }

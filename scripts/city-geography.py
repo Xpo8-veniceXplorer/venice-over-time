@@ -77,8 +77,8 @@ build_masks = []
 masked_surfaces = {}
 
 
-def surface(name, kind, first, last, geometry, exclude_buildings=False):
-    periods.append(feature(geometry, id=name, kind=kind, first=first, last=last))
+def surface(name, kind, first, last, geometry, exclude_buildings=False, **properties):
+    periods.append(feature(geometry, id=name, kind=kind, first=first, last=last, **properties))
     if exclude_buildings:
         build_masks.append((first, last, geometry))
         masked_surfaces[name] = geometry
@@ -1878,8 +1878,8 @@ if __name__ == '__main__':
     island_inputs = islands.load_inputs()
     island_periods, island_masks_dated = [], []
 
-    def island_surface(name, kind, first, last, geometry, exclude_buildings=False):
-        island_periods.append(feature(geometry, id=name, kind=kind, first=first, last=last))
+    def island_surface(name, kind, first, last, geometry, exclude_buildings=False, **properties):
+        island_periods.append(feature(geometry, id=name, kind=kind, first=first, last=last, **properties))
         if exclude_buildings:
             island_masks_dated.append((first, last, geometry))
     island_record = islands.surfaces(island_surface, island_inputs)
