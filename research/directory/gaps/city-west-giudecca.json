@@ -167,14 +167,14 @@
     "places": ["le-zitelle"],
     "status": "source",
     "text": {
-      "en": "Corner and the Palladio Museum independently give the Zitelle church’s consecration in 1588, but the first stone of 1581 rests on the museum alone and the conservatory of 1561 on Corner alone.",
-      "it": "Corner e il Palladio Museum indicano in modo indipendente la consacrazione della chiesa delle Zitelle nel 1588, ma la prima pietra del 1581 poggia sul solo museo e il conservatorio del 1561 sul solo Corner."
+      "en": "Museum records distinguish material procurement in 1575–76 from the reported first stone in 1581. Stringa independently attests an altar in 1586. The works start still lacks primary or independent corroboration.",
+      "it": "La scheda del museo distingue gli acquisti del 1575–76 dalla prima pietra riferita al 1581. Stringa attesta indipendentemente l’altare nel 1586. Restano da corroborare con fonte primaria o indipendente gli inizi dei lavori."
     },
     "settle": {
       "en": "A primary record of the start of works, or a second independent account.",
       "it": "Un documento coevo dell’avvio dei lavori, oppure una seconda testimonianza indipendente."
     },
-    "notes": ["research/notes/city/event-sources-audit.md"]
+    "notes": ["research/notes/city/event-sources-audit.md", "research/notes/registers/gaps-west-giudecca-frontages.md"]
   },
   {
     "id": "city-west-giudecca-redentore-surveys",
@@ -182,15 +182,15 @@
     "places": ["il-redentore"],
     "status": "source",
     "text": {
-      "en": "The Redentore’s façade measurements, roof dimensions, neighbouring structures and waterfront line need evidence beyond Berardi’s 1742 print. The IUAV catalogue lists measured façade surveys and a 3D recording project that have not been reconciled with the model.",
-      "it": "Le misure della facciata del Redentore, le dimensioni della copertura, gli edifici vicini e la linea della riva richiedono prove che vadano oltre la stampa di Berardi del 1742. Il catalogo IUAV elenca rilievi della facciata e un progetto di rilievo tridimensionale non ancora confrontati con il modello."
+      "en": "The 1961 survey supplies a plan comparison, and Berardi supplies a dated façade view. The Iuav measured façade and 3D records were unavailable online for a height and quay comparison.",
+      "it": "Il rilievo del 1961 permette il confronto in pianta e Berardi offre una veduta datata della facciata. I rilievi Iuav della facciata e i modelli 3D non erano accessibili per il confronto di quote e fondamenta."
     },
     "settle": {
       "en": "The IUAV façade surveys and 3D models, compared with the atlas model.",
       "it": "I rilievi della facciata e i modelli 3D dello IUAV, confrontati con il modello dell’atlante."
     },
     "holder": "IUAV",
-    "notes": ["research/notes/districts/giudecca.md", "research/notes/city/landmark-source-comparisons.md"]
+    "notes": ["research/notes/districts/giudecca.md", "research/notes/city/landmark-source-comparisons.md", "research/notes/registers/gaps-west-giudecca-frontages.md"]
   },
   {
     "id": "city-west-giudecca-redentore-apse-rooms",
@@ -198,14 +198,14 @@
     "places": ["il-redentore"],
     "status": "contested",
     "text": {
-      "en": "CISA’s 1961 survey plan agrees with the model’s nave width and length, but it shows rectangular rooms beside the apse where the model has round tower bases. The survey matches no edition’s date, so the footprint stays C.",
-      "it": "La pianta del rilievo CISA del 1961 concorda con larghezza e lunghezza della navata del modello, ma accanto all’abside mostra ambienti rettangolari dove il modello ha basi di torri circolari. Il rilievo non corrisponde alla data di alcuna edizione, per cui l’impronta resta di grado C."
+      "en": "The CISA survey and its redrawing distinguish rectangular rooms from the small circular elements beside the transept. The full-size survey or independent measured plan and historical phasing remain open.",
+      "it": "Il rilievo CISA e il suo ridisegno distinguono i vani rettangolari dai piccoli elementi circolari presso il transetto. Restano da ottenere il rilievo integrale o una pianta quotata indipendente e da chiarire la sequenza storica."
     },
     "settle": {
       "en": "A full-resolution reading of the 1961 plan, or another measured plan of the apse.",
       "it": "La lettura della pianta del 1961 a piena risoluzione, oppure un’altra pianta rilevata dell’abside."
     },
-    "notes": ["research/notes/city/landmark-source-comparisons.md", "research/notes/city/city-landmarks.md"]
+    "notes": ["research/notes/city/landmark-source-comparisons.md", "research/notes/city/city-landmarks.md", "research/notes/registers/gaps-west-giudecca-frontages.md"]
   },
   {
     "id": "city-west-giudecca-redentore-site-1500",
@@ -213,43 +213,43 @@
     "places": ["il-redentore"],
     "status": "source",
     "text": {
-      "en": "In the 1500 woodcut, perspective and the few landmarks in the crop leave the frontage and parcels on the Redentore site before the church unresolved. The study strip takes Ughi’s later shore as a positional proxy.",
-      "it": "Nella xilografia del 1500 la prospettiva e i pochi punti di riferimento del ritaglio lasciano incerti il fronte e i lotti sul sito del Redentore prima della chiesa. La fascia di studio usa come riferimento di posizione la riva disegnata più tardi da Ughi."
+      "en": "De’ Barbari shows a built waterfront sequence without parcel-level location. Belli’s dated plan concerns the Croce’s southern garden, leaving the canal-facing site of the Redentore unresolved.",
+      "it": "De’ Barbari mostra una sequenza costruita sulla riva senza localizzare i singoli lotti. La pianta datata di Belli riguarda l’orto meridionale della Croce e lascia aperto il fronte del sito del Redentore sul canale."
     },
     "settle": {
       "en": "A dated plan or view of the Giudecca shore at that site from before 1577.",
       "it": "Una pianta o una veduta datata della riva della Giudecca in quel punto, anteriore al 1577."
     },
-    "notes": ["research/notes/districts/giudecca.md"]
+    "notes": ["research/notes/districts/giudecca.md", "research/notes/registers/gaps-west-giudecca-frontages.md"]
   },
   {
     "id": "city-west-giudecca-c1729-house-records",
     "areaEditions": ["giudecca/c1729"],
     "status": "archive",
     "text": {
-      "en": "No Giudecca house wall at Corte dei Cordami, Corte Grande or Calle del Mortorio has a verified c. 1729 position, date, height, roof or façade. The 1711 and 1740 Sant’Eufemia entries in the Catastici of the X Savi sopra le Decime, and Montorio’s condizion of 1514, remain unexamined.",
-      "it": "Nessun muro di casa della Giudecca in corte dei Cordami, corte Grande o calle del Mortorio ha posizione, data, altezza, copertura o facciata verificate per il 1729 circa. Le partite di Sant’Eufemia del 1711 e del 1740 nei Catastici dei X Savi sopra le Decime, e la condizion di Montorio del 1514, non sono ancora state esaminate."
+      "en": "The available 1740 transcription omits the Sant’Eufemia parish group. Piccoli names Corte Grande in 1729, while its connection and those of Cordami and Mortorio to later parcels still require the original tax books.",
+      "it": "La trascrizione disponibile del 1740 non comprende il gruppo parrocchiale di Sant’Eufemia. Piccoli nomina Corte Grande nel 1729, ma per collegarla ai lotti successivi, come per Cordami e Mortorio, servono i registri fiscali originali."
     },
     "settle": {
       "en": "The original parish entries, matched to the 1841 lots through the Censo stabile registers.",
       "it": "Le partite originali della parrocchia, collegate ai mappali del 1841 attraverso i registri del Censo stabile."
     },
     "holder": "Archivio di Stato di Venezia",
-    "notes": ["research/notes/districts/giudecca.md", "research/notes/city/period-appearance.md"]
+    "notes": ["research/notes/districts/giudecca.md", "research/notes/city/period-appearance.md", "research/notes/registers/gaps-west-giudecca-tax-parcels.md"]
   },
   {
     "id": "city-west-giudecca-1500-registration",
     "areaEditions": ["giudecca/1500"],
     "status": "source",
     "text": {
-      "en": "The 1500 Giudecca traces have no independent control: de’ Barbari’s view has no geographic fit for the island, and the frontage groups at San Biagio and Sant’Eufemia are placed by Ughi’s later canal mouths. Whether the stock wall beside the Sant’Eufemia bridge matches the wall in the woodcut is unverified.",
-      "it": "I tracciati della Giudecca del 1500 non hanno controlli indipendenti: la veduta di de’ Barbari non ha un adattamento geografico per l’isola, e i gruppi di fronti a San Biagio e a Sant’Eufemia sono collocati in base alle foci dei rii disegnate più tardi da Ughi. Non è verificato se il muro dell’edilizia corrente accanto al ponte di Sant’Eufemia corrisponda a quello della xilografia."
+      "en": "Two crop landmarks remain visible, but the matched ground points come from later plans or stock. A 1500 wall-to-wall match and independent Giudecca fit remain open.",
+      "it": "Due riferimenti sono leggibili nei ritagli, ma le corrispondenze a terra derivano da piante posteriori o sagome moderne. Resta aperta la verifica del singolo muro e della registrazione indipendente al 1500."
     },
     "settle": {
       "en": "Verified, independent anchors for the woodcut on the Giudecca.",
       "it": "Punti di ancoraggio verificati e indipendenti per la xilografia sulla Giudecca."
     },
-    "notes": ["research/notes/districts/giudecca.md", "research/notes/districts/ordinary-audit-findings.md", "research/notes/city/period-city-blocks.md", "research/notes/city/woodcut-1500-alignment.md", "research/notes/city/period-city.md"]
+    "notes": ["research/notes/districts/giudecca.md", "research/notes/districts/ordinary-audit-findings.md", "research/notes/city/period-city-blocks.md", "research/notes/city/woodcut-1500-alignment.md", "research/notes/city/period-city.md", "research/notes/registers/gaps-west-giudecca-frontages.md"]
   },
   {
     "id": "city-west-giudecca-plan-controls",
@@ -271,28 +271,28 @@
     "places": ["le-zitelle"],
     "status": "contested",
     "text": {
-      "en": "Ughi draws the Zitelle 153 m from the church, 131 m west and 79 m south of its site, so his frontage between Santa Croce and the island’s tip may be displaced along the shore. No mask decision depends on where his Zitelle stands.",
-      "it": "Ughi disegna le Zitelle a 153 m dalla chiesa, 131 m a ovest e 79 m a sud del sito, per cui il suo fronte tra Santa Croce e la punta dell’isola potrebbe essere spostato lungo la riva. Nessuna decisione della maschera dipende dalla posizione delle sue Zitelle."
+      "en": "The 1789 survey catalogue supports the sequence of eastern churches. The interval and schematic line leave Ughi’s displaced Zitelle and the c. 1729 bank positions unresolved.",
+      "it": "Il catalogo del rilievo del 1789 conferma la sequenza delle chiese orientali. L’intervallo e la linea schematica lasciano irrisolti lo scarto delle Zitelle di Ughi e la posizione delle rive nel 1729 circa."
     },
     "settle": {
       "en": "Another dated plan of the eastern frontage from around 1729.",
       "it": "Un’altra pianta datata del fronte orientale risalente al 1729 circa."
     },
-    "notes": ["research/notes/city/period-city.md"]
+    "notes": ["research/notes/city/period-city.md", "research/notes/registers/gaps-west-giudecca-frontages.md"]
   },
   {
     "id": "city-west-giudecca-ughi-ponte-longo",
     "areaEditions": ["giudecca/1500", "giudecca/c1729"],
     "status": "contested",
     "text": {
-      "en": "Ughi engraves the Rio del Ponte Longo near its mouth 15 to 20 m east of the modern rio, where the 1846 plan shows garden. Four modern outlines lie in his rio, and they keep position and footprint D with his reading.",
-      "it": "Ughi incide il rio del Ponte Longo, vicino alla foce, 15–20 m a est del rio attuale, dove la pianta del 1846 mostra un giardino. Quattro sagome moderne cadono nel suo rio e mantengono posizione e impronta di grado D con la sua lettura."
+      "en": "Piccoli’s 1733 drawing measures the timber bridge crossing. It lacks the canal mouth and does not resolve the 15–20 m discrepancy there.",
+      "it": "Il disegno di Piccoli del 1733 quota l’attraversamento ligneo. La bocca del rio è fuori dalla tavola e resta aperto lo scarto di 15–20 m in quel punto."
     },
     "settle": {
       "en": "A dated plan that fixes the course of the rio near its mouth around 1729.",
       "it": "Una pianta datata che fissi il corso del rio presso la foce attorno al 1729."
     },
-    "notes": ["research/notes/city/period-city.md"]
+    "notes": ["research/notes/city/period-city.md", "research/notes/registers/gaps-west-giudecca-frontages.md"]
   },
   {
     "id": "city-west-giudecca-off-sheet-outlines",
@@ -313,13 +313,13 @@
     "areaEditions": ["giudecca/1913"],
     "status": "source",
     "text": {
-      "en": "No autochrome of October 1912 has yet been matched to a Giudecca frontage.",
-      "it": "Nessuna autocromia dell’ottobre 1912 è stata finora collegata a un fronte della Giudecca."
+      "en": "All 35 accessible October plates were compared. The unnamed panoramic and water views checked could be assigned to San Marco, Dorsoduro or San Polo rather than to a Giudecca frontage.",
+      "it": "Sono state confrontate le 35 lastre accessibili di ottobre. Le vedute panoramiche e d’acqua senza luogo preciso verificate si riferiscono a San Marco, Dorsoduro o San Polo. Nessuna individua un fronte della Giudecca."
     },
     "settle": {
       "en": "A plate whose viewpoint and frontage can be identified on the Giudecca.",
       "it": "Una lastra di cui si possano riconoscere sulla Giudecca il punto di ripresa e il fronte."
     },
-    "notes": ["research/notes/city/period-appearance.md"]
+    "notes": ["research/notes/city/period-appearance.md", "research/notes/registers/gaps-west-giudecca-frontages.md"]
   }
 ]
