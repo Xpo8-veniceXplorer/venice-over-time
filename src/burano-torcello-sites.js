@@ -8,10 +8,10 @@ import north from '../research/data/early-north.json' with { type: 'json' }
 import { apexTriangles, roofPitch } from './early-block-roofs.js'
 import { addRoof, basilica, centralDrum, localParts, longAxis, walls } from './early-roof-meshes.js'
 import { LandmarkGeometry } from './landmark-geometry.js'
-import { sanMartinoId, sanMartinoLean, sanMartinoTower, sanMartinoTowerId, santaFoscaId, siteStates, torcelloBellTowerId,
-  torcelloCathedralId } from './burano-torcello-evidence.js'
+import { sanMartinoId, sanMartinoLean, sanMartinoTower, sanMartinoTowerId, santaCaterinaTower, santaCaterinaTowerId, santaFoscaId,
+  siteStates, torcelloBellTowerId, torcelloCathedralId } from './burano-torcello-evidence.js'
 
-export { sanMartinoId, sanMartinoLean, sanMartinoTower, sanMartinoTowerId }
+export { sanMartinoId, sanMartinoLean, sanMartinoTower, sanMartinoTowerId, santaCaterinaTowerId }
 // The c. 1346 models' covering: curved tiles at the atlas pitch of 22°.
 const pitch = roofPitch['clay-roof-tile']
 // The tower outline (OpenStreetMap way 176657615 joined with the regional survey footprint it overlaps): its centre and
@@ -199,6 +199,34 @@ export function sanMartinoTowerModel(state, overview = false) {
 }
 
 /**
+ * Santa Caterina's bell tower at Mazzorbo, on its own axes. `state` is `pavilion`, the tiled top of the lagoon's medieval
+ * towers before the restoration of 1762, or `dome`, the domed belfry the Tironi–Sandi view shows in about 1779.
+ * @param {string} state @param {boolean} overview
+ */
+export function santaCaterinaTowerModel(state, overview = false) {
+  const g = new LandmarkGeometry(overview)
+  const { side, eaves } = santaCaterinaTower
+  g.box(0, 0, -0.5, side, side, eaves + 0.5, 'brick')
+  openings(g, side / 2, eaves - 4.4, 3.4, 0.9, [-0.85, 0.85])
+  if (state === 'pavilion') {
+    pavilion(g, side, eaves)
+    return g.finish('Bell tower of Santa Caterina, Mazzorbo')
+  }
+  // The view: a cornice with small pediments, an eight-sided drum, a ribbed dome, a lantern and a cross.
+  g.box(0, 0, eaves, side + 0.4, side + 0.4, 0.4, 'trim')
+  for (const rotation of [0, Math.PI / 2]) {
+    g.profile([[-side / 2, eaves + 0.4], [side / 2, eaves + 0.4], [0, eaves + 1.2]], 0, side, 'trim', 'trim', rotation)
+  }
+  const drum = eaves + 0.4
+  g.round(0, 0, drum, 1.55, 1.55, 1.9, 'brick', 8, Math.PI / 8)
+  g.dome(0, 0, drum + 1.9, 1.65, 2.0, 'lead')
+  g.round(0, 0, drum + 3.9, 0.35, 0.3, 0.8, 'trim', 8)
+  g.box(0, 0, drum + 4.7, 0.12, 0.12, 1.2, 'iron')
+  g.box(0, 0, drum + 5.4, 0.7, 0.1, 0.1, 'iron')
+  return g.finish('Domed bell tower of Santa Caterina, Mazzorbo')
+}
+
+/**
  * The edition's Burano–Torcello detailed sites, as landmark definitions.
  * @param {string} eraId
  */
@@ -211,6 +239,11 @@ export function buranoTorcelloLandmarks(eraId) {
   if (tower) {
     sites.push({ id: sanMartinoTowerId, coordinate: towerCentre, bearing: towerBearing, pickable: true,
       build: (/** @type {boolean} */ overview) => sanMartinoTowerModel(tower, overview) })
+  }
+  const caterina = states[santaCaterinaTowerId]
+  if (caterina) {
+    sites.push({ id: santaCaterinaTowerId, coordinate: santaCaterinaTower.centre, bearing: santaCaterinaTower.bearing, pickable: true,
+      build: (/** @type {boolean} */ overview) => santaCaterinaTowerModel(caterina, overview) })
   }
   return sites
 }
