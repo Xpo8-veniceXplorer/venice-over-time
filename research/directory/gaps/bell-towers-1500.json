@@ -1,100 +1,105 @@
 [
- {
-  "id": "bell-towers-1500-crociferi-shore",
-  "areaEditions": [
-   "cannaregio/1500"
-  ],
-  "status": "source",
-  "text": {
-   "en": "The 1500 woodcut shows the church of the Crociferi (the Gesuiti) on the shore with a short tower, but the 1500 edition draws the 100 m band behind today’s Fondamente Nove as lagoon, and the present tower lies in it.",
-   "it": "La xilografia del 1500 mostra la chiesa dei Crociferi (i Gesuiti) sulla riva con un campanile basso, ma l’edizione del 1500 disegna come laguna la fascia di 100 m dietro le attuali Fondamente Nove, e il campanile attuale vi cade dentro."
+  {
+    "id": "bell-towers-1500-crociferi-shore",
+    "areaEditions": [
+      "cannaregio/1500"
+    ],
+    "status": "source",
+    "text": {
+      "en": "In the Minneapolis upper sheet the short tower stands beside the Crociferi complex, and the shore outline passes in front of the site with water beyond it. At (1523, 469) in the Cleveland proof the atlas reading similarly places the shaft on the built side. Laguna dis. 150 independently puts the irregular property limits behind a straighter future edge. The evidence favours dry ground for the depicted tower. The width of dry ground and whether the same location survives in the present tower base require a registered fit.",
+      "it": "Nel foglio superiore di Minneapolis la torre bassa sorge accanto al complesso dei Crociferi e la riva passa davanti. Anche a Cleveland (1523, 469) la lettura colloca la torre sul lato edificato. Laguna dis. 150 pone i confini irregolari dietro il rettifilo. Restano adattamento e confronto con la torre attuale."
+    },
+    "settle": {
+      "en": "A trace of the 1500 shore at the Crociferi from the woodcut or a dated plan, and a decision on whether the band leaves the church and its tower on land.",
+      "it": "Un tracciato della riva del 1500 ai Crociferi dalla xilografia o da una pianta datata, e una decisione se la fascia lasci a terra la chiesa e il campanile."
+    },
+    "notes": [
+      "research/notes/city/bell-towers-1500.md",
+      "research/notes/registers/gaps-east-1500-bell-towers.md"
+    ]
   },
-  "settle": {
-   "en": "A trace of the 1500 shore at the Crociferi from the woodcut or a dated plan, and a decision on whether the band leaves the church and its tower on land.",
-   "it": "Un tracciato della riva del 1500 ai Crociferi dalla xilografia o da una pianta datata, e una decisione se la fascia lasci a terra la chiesa e il campanile."
+  {
+    "id": "bell-towers-1500-lost-positions",
+    "areaEditions": [
+      "dorsoduro/1500",
+      "santa-croce/1500",
+      "castello/1500"
+    ],
+    "status": "source",
+    "text": {
+      "en": "Levi no. 103 places the Carità tower near the apse on the street side and records its collapse in 1744. His Santa Croce and San Domenico entries give the choir-side and northern church-side positions respectively. Ughi’s plan can constrain the precinct and circulation but its published overview does not provide independently measured tower walls. The original footprint question remains open at each of the three sites.",
+      "it": "Levi n. 103 colloca la torre della Carità presso l’abside verso la calle e ne ricorda il crollo nel 1744. Le voci Santa Croce e San Domenico danno rispettivamente retro del coro e lato nord. Ughi aiuta a localizzare i complessi senza misurare le basi delle torri."
+    },
+    "settle": {
+      "en": "A dated plan or survey that draws the tower footprints, such as a measured plan of the Carità before 1744.",
+      "it": "Una pianta o un rilievo datati che disegnino la sagoma dei campanili, come una pianta misurata della Carità anteriore al 1744."
+    },
+    "notes": [
+      "research/notes/city/bell-towers-1500.md",
+      "research/notes/registers/gaps-east-1500-bell-towers.md"
+    ]
   },
-  "notes": [
-   "research/notes/city/bell-towers-1500.md"
-  ]
- },
- {
-  "id": "bell-towers-1500-lost-positions",
-  "areaEditions": [
-   "dorsoduro/1500",
-   "santa-croce/1500",
-   "castello/1500"
-  ],
-  "status": "source",
-  "text": {
-   "en": "Levi (1890) places three lost towers that the woodcut shows only in words: the Carità’s where the street beside the church now runs near the apse, Santa Croce’s behind the choir toward the fondamenta, and San Domenico’s to the north of the church. No dated source gives their footprints.",
-   "it": "Levi (1890) colloca solo a parole tre campanili scomparsi che la xilografia mostra: quello della Carità dove ora corre la strada a fianco della chiesa presso l’abside, quello di Santa Croce dietro il coro verso la fondamenta e quello di San Domenico a nord della chiesa. Nessuna fonte datata ne dà la sagoma."
+  {
+    "id": "bell-towers-1500-no-outline",
+    "areaEditions": [
+      "cannaregio/1500",
+      "castello/1500",
+      "dorsoduro/1500",
+      "san-marco/1500",
+      "san-polo/1500",
+      "santa-croce/1500"
+    ],
+    "status": "source",
+    "text": {
+      "en": "The 24 cases are identified in the linked tower register by church, Cleveland proof pixel and “none” for a separate modern outline. The Minneapolis impression confirms readable tower forms at the Sant’Alvise and San Pantalon neighbourhoods. Levi’s nos. 3, 28 and 49 supply a separate nineteenth-century check for Sant’Alvise, San Cassiano and San Felice. Descriptions at either date cannot establish today’s standing fabric or distinguish the regional survey unit of each shaft. No new trace is licensed by these checks.",
+      "it": "Le 24 voci del registro riportano chiesa, pixel della prova di Cleveland e assenza di sagoma separata. L’esemplare Minneapolis conferma forme leggibili nei pressi di Sant’Alvise e San Pantalon. Levi nn. 3, 28 e 49 offre riscontri ottocenteschi per Sant’Alvise, San Cassiano e San Felice. Restano da verificare esistenza e sagome attuali per ciascuna torre."
+    },
+    "settle": {
+      "en": "A separate outline for each standing tower, from the regional survey or a mapped building part, and a check of which towers stand.",
+      "it": "Una sagoma separata per ogni campanile in piedi, dal rilievo regionale o da una parte di edificio cartografata, e una verifica di quali campanili siano in piedi."
+    },
+    "notes": [
+      "research/notes/city/bell-towers-1500.md",
+      "research/notes/registers/gaps-east-1500-bell-towers.md"
+    ]
   },
-  "settle": {
-   "en": "A dated plan or survey that draws the tower footprints, such as a measured plan of the Carità before 1744.",
-   "it": "Una pianta o un rilievo datati che disegnino la sagoma dei campanili, come una pianta misurata della Carità anteriore al 1744."
+  {
+    "id": "bell-towers-1500-carita-opposite",
+    "areaEditions": [
+      "san-marco/1500"
+    ],
+    "status": "contested",
+    "text": {
+      "en": "Levi’s “S. Vitale”, no. 176 on p. 108, distinguishes the tower that fell in the medieval earthquake from the standing painted tower, which he dates “at least” to the sixteenth century. The Cleveland spire opposite the Carità, proof (600, 775), is near the San Samuele inscription, and the Minneapolis impression repeats that arrangement. A sixteenth-century bound does not identify that engraved spire as San Vidal’s at 1500.",
+      "it": "Levi, «S. Vitale», n. 176 p. 108, distingue il crollo medievale dalla torre superstite, che ritiene risalire almeno al Cinquecento. La cuspide opposta alla Carità (600, 775) è vicina alla scritta San Samuele anche nell’altro esemplare. Il limite non identifica la cuspide del 1500."
+    },
+    "settle": {
+      "en": "A dated view or plan that labels the towers of San Vidal and San Samuele, or a dated record of San Vidal’s present tower.",
+      "it": "Una veduta o una pianta datate che nominino i campanili di San Vidal e di San Samuele, o un documento datato del campanile attuale di San Vidal."
+    },
+    "notes": [
+      "research/notes/city/bell-towers-1500.md",
+      "research/notes/registers/gaps-east-1500-bell-towers.md"
+    ]
   },
-  "notes": [
-   "research/notes/city/bell-towers-1500.md"
-  ]
- },
- {
-  "id": "bell-towers-1500-no-outline",
-  "areaEditions": [
-   "cannaregio/1500",
-   "castello/1500",
-   "dorsoduro/1500",
-   "san-marco/1500",
-   "san-polo/1500",
-   "santa-croce/1500"
-  ],
-  "status": "source",
-  "text": {
-   "en": "The woodcut shows towers at 24 churches where the modern extract has no separate outline for a bell tower, among them Sant’Alvise, San Pantalon, San Cassiano and San Zan Degolà, so the bake cannot carry them back. Whether each tower still stands is not checked.",
-   "it": "La xilografia mostra campanili in 24 chiese dove l’estrazione moderna non ha una sagoma separata per un campanile, tra cui Sant’Alvise, San Pantalon, San Cassiano e San Zan Degolà, perciò l’elaborazione non può riportarli indietro. Non si verifica se ciascun campanile sia ancora in piedi."
-  },
-  "settle": {
-   "en": "A separate outline for each standing tower, from the regional survey or a mapped building part, and a check of which towers stand.",
-   "it": "Una sagoma separata per ogni campanile in piedi, dal rilievo regionale o da una parte di edificio cartografata, e una verifica di quali campanili siano in piedi."
-  },
-  "notes": [
-   "research/notes/city/bell-towers-1500.md"
-  ]
- },
- {
-  "id": "bell-towers-1500-carita-opposite",
-  "areaEditions": [
-   "san-marco/1500"
-  ],
-  "status": "contested",
-  "text": {
-   "en": "The only spired tower on the Grand Canal’s east bank opposite the Carità has the inscription s. samuel just north of it, so the reading does not settle whether it is San Vidal’s or San Samuele’s, and San Vidal’s outline is not carried back to 1500.",
-   "it": "L’unico campanile con cuspide sulla riva orientale del Canal Grande di fronte alla Carità ha la scritta s. samuel subito a nord, perciò la lettura non stabilisce se sia di San Vidal o di San Samuele, e la sagoma di San Vidal non è riportata al 1500."
-  },
-  "settle": {
-   "en": "A dated view or plan that labels the towers of San Vidal and San Samuele, or a dated record of San Vidal’s present tower.",
-   "it": "Una veduta o una pianta datate che nominino i campanili di San Vidal e di San Samuele, o un documento datato del campanile attuale di San Vidal."
-  },
-  "notes": [
-   "research/notes/city/bell-towers-1500.md"
-  ]
- },
- {
-  "id": "bell-towers-1500-san-boldo-parcel",
-  "areaEditions": [
-   "san-polo/1500",
-   "san-polo/c1729"
-  ],
-  "status": "source",
-  "text": {
-   "en": "The 1808 register maps San Boldo’s tower on parcel 827, which the woodcut shows with a spire, but in 1500 and c. 1729 the carried-back modern outline osm-19269730-119dc34f8d71f249, 23 m high, covers most of that parcel, so no tower is drawn there.",
-   "it": "Il catasto del 1808 colloca il campanile di San Boldo sulla particella 827, che la xilografia mostra con la cuspide, ma nel 1500 e nel c. 1729 la sagoma moderna riportata indietro osm-19269730-119dc34f8d71f249, alta 23 m, ne copre la maggior parte, perciò lì non è disegnato alcun campanile."
-  },
-  "settle": {
-   "en": "A check of whether that outline is what survives of the tower, and if so a tower entry for it in bell-towers.json.",
-   "it": "Una verifica se quella sagoma sia ciò che resta del campanile e, in tal caso, una voce di campanile in bell-towers.json."
-  },
-  "notes": [
-   "research/notes/city/bell-towers-1500.md"
-  ]
- }
+  {
+    "id": "bell-towers-1500-san-boldo-parcel",
+    "areaEditions": [
+      "san-polo/1500",
+      "san-polo/c1729"
+    ],
+    "status": "source",
+    "text": {
+      "en": "Levi’s no. 175, p. 107, explicitly identifies a surviving lower half built against Palazzo Grimani and separated by a calle from the demolished church. The belfry’s upper part had been taken down to palace level and its inside converted to housing. This supports survival of the shaft on the tower site, but the modern 23 m wall polygon covers most of parcel 827 without isolating the boundary Levi describes. The research-only pass leaves the distinct tower entry for the coordinator after that boundary is checked.",
+      "it": "Levi n. 175, p. 107, identifica la metà inferiore superstite addossata a Palazzo Grimani e separata dalla chiesa da una calle. La torre fu ridotta all’altezza del palazzo e riutilizzata come abitazione. La sagoma moderna di 23 m copre quasi tutta la particella 827 senza isolare il confine descritto."
+    },
+    "settle": {
+      "en": "A check of whether that outline is what survives of the tower, and if so a tower entry for it in bell-towers.json.",
+      "it": "Una verifica se quella sagoma sia ciò che resta del campanile e, in tal caso, una voce di campanile in bell-towers.json."
+    },
+    "notes": [
+      "research/notes/city/bell-towers-1500.md",
+      "research/notes/registers/gaps-east-1500-bell-towers.md"
+    ]
+  }
 ]
