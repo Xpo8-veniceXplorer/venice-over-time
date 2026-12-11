@@ -6,6 +6,7 @@ import { Box3, Mesh } from 'three'
 import { featureEvidence } from '../src/city-evidence.js'
 import { landmarkDefinitions } from '../src/city-landmarks.js'
 import { sanMartinoLean, sanMartinoTower, sanMartinoTowerId, sanMartinoId, santaCaterinaTowerId } from '../src/burano-torcello-sites.js'
+import { santaCaterinaTower } from '../src/burano-torcello-evidence.js'
 import { landmarkMaterialId } from '../src/engraving.js'
 import { islandSurfaceRevisions } from '../src/island-evidence.js'
 import { insideRing, tileFeatures } from './support/tile-walls.js'
@@ -155,10 +156,17 @@ test('Santa Caterina’s bell tower stands on its own beside the church wall, wi
   const tower = era => landmarkDefinitions(era).find(({ id }) => id === santaCaterinaTowerId)
   for (const era of eras) assert.ok(tower(era), era)
   const top = era => new Box3().setFromObject(tower(era).build(false)).max.z
-  // The tiled top before the restoration of 1762, the domed belfry of the 1779 view after it.
-  assert.ok(top('1500') > 18 && top('1500') < 20)
+  // The woodcut's pyramid top over the cornice, then the domed belfry of the c. 1779 view, whose heights the card states:
+  // the church's eaves plus the print's ratios times the tower's side.
+  const { side, church: eaves, widths, cornice, cross } = santaCaterinaTower
+  assert.ok(Math.abs(cornice - (eaves + widths.cornice * side)) < 0.05 && Math.abs(cross - (eaves + widths.cross * side)) < 0.05)
+  assert.ok(top('1500') > cornice && top('1500') < cornice + 1.5)
   assert.equal(top('c1729'), top('1500'))
-  for (const era of ['1846', '1913', 'today']) assert.ok(top(era) > 23 && top(era) < 25, era)
+  for (const era of ['1846', '1913', 'today']) assert.ok(Math.abs(top(era) - cross) < 0.05, era)
+  const card = featureEvidence('1846', santaCaterinaTowerId).attributes
+  assert.ok(card.height.note.en.includes(`${eaves} + ${widths.cornice} × ${side} = ${cornice} m`) && card.height.note.en.includes(`${cross} m to the cross`))
+  assert.match(card.roof.note.en, /carried forward[^.]*\(C\)/)
+  assert.doesNotMatch(featureEvidence('c1729', santaCaterinaTowerId).attributes.roof.note.en, /before 1762/i)
   // The church's wall gives way to the tower, so the 1500 tile draws the church at its own height beside it.
   const church = walls.filter(wall => wall.building_id === 'island-ctrn-cde82aba-f223-4e7f-9ee2-2fdc1f3f5ff8' && wall.first === 0)
   assert.ok(church.length)

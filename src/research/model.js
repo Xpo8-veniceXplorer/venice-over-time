@@ -1,4 +1,6 @@
 // Pure helpers for the research page: routes, search and the relations between entries.
+import { evidenceAttributes as attributes } from '../evidence-editions.js'
+import { timelinePositions } from '../timeline.js'
 
 const pages = ['note', 'dataset', 'source', 'place', 'ae']
 export const tabs = ['sources', 'notes', 'places', 'questions', 'areas']
@@ -12,6 +14,8 @@ export function parseRoute(search) {
     page: page ?? 'browse', id: page ? params.get(page) : null, tab,
     q: params.get('q') ?? '', era: params.get('era') ?? '', district: params.get('district') ?? '',
     type: params.get('type') ?? '', status: params.get('status') ?? '', show: Number(params.get('show')) || 0,
+    view: params.get('view') === 'trail' ? 'trail' : '', attr: attributes.includes(params.get('attr')) ? params.get('attr') : '',
+    exact: params.get('exact') === '1' ? '1' : '',
   }
 }
 
@@ -143,4 +147,135 @@ export function areaMapQuery(index, key, early) {
   if (camera) params.set('cam', [...camera, early ? 0 : 45, 0].join(','))
   else if (area === 'lido-mainland-edge') params.set('area', area)
   return params.toString()
+}
+
+/** The first year a source's free-text date names, such as 1000 in "c. 1000–1008; edition 1999". A century alone names none. */
+export function sourceYear(date) {
+  const year = Number(String(date ?? '').match(/\b(\d{3,4})\b/)?.[1])
+  return year >= 400 && year <= 2100 ? year : null
+}
+
+/** Where a year falls on the timeline: at its edition's place, or in proportion between the two editions around it. */
+export function yearPosition(year, editionYears, positions = timelinePositions(editionYears)) {
+  if (year <= editionYears[0]) return positions[0]
+  const next = editionYears.findIndex(edition => edition >= year)
+  if (next < 0) return positions.at(-1)
+  const span = editionYears[next] - editionYears[next - 1]
+  return positions[next - 1] + (year - editionYears[next - 1]) / span * (positions[next] - positions[next - 1])
+}
+
+/**
+ * The sources behind one place: those whose map records describe it, with the dates they are evidence for,
+ * then those its dated observations cite. Dated sources come first, oldest first.
+ */
+export function placeSources(index, placeId) {
+  const found = new Map()
+  const add = (i, editions) => {
+    if (i < 0) return
+    const item = found.get(i) ?? { source: index.sources[i], i, year: sourceYear(index.sources[i].date), editions: new Set() }
+    for (const id of editions) item.editions.add(id)
+    found.set(i, item)
+  }
+  index.sources.forEach((source, i) => {
+    const uses = (source.uses ?? []).filter(use => use.place === placeId)
+    if (uses.length) add(i, uses.flatMap(use => use.editions))
+  })
+  const place = index.places.find(item => item.id === placeId)
+  for (const item of place?.observations ?? [])
+    for (const url of [item.url, ...(item.citations ?? []).map(cite => cite.url)]) add(index.sources.findIndex(source => source.url === url), [])
+  const order = index.editions.map(era => era.id)
+  return [...found.values()]
+    .map(item => ({ ...item, editions: [...item.editions].sort((a, b) => order.indexOf(a) - order.indexOf(b)) }))
+    .sort((a, b) => (a.year ?? Infinity) - (b.year ?? Infinity) || a.source.title.localeCompare(b.source.title))
+}
+
+/**
+ * The repository's issue form for a new source or a correction, pre-filled for one place
+ * (.github/ISSUE_TEMPLATE/new-source.yml and correction.yml name the fields).
+ */
+export function submissionHref(repository, form) {
+  const { kind, place, editions, attributes, title, year, reference, shows, rights, view } = form
+  const url = new URL(repository + '/issues/new')
+  const fields = kind === 'source'
+    ? { template: 'new-source.yml', title: 'Source: ' + (title || place.name), 'source-title': title, date: year, reference, rights,
+      shows: [[place.name + ' (' + place.id + ')', editions.join(', '), attributes.join(', ')].filter(Boolean).join(' · '), shows].filter(Boolean).join('\n\n') }
+    : { template: 'correction.yml', title: 'Correction: ' + place.name + (editions.length ? ' · ' + editions.join(', ') : ''),
+      place: place.name + ' (' + place.id + ')', edition: editions.join(', '), view,
+      problem: [attributes.join(', '), shows].filter(Boolean).join('\n\n'), source: [reference, year ? '(' + year + ')' : ''].filter(Boolean).join(' ') }
+  for (const [key, value] of Object.entries(fields)) if (value) url.searchParams.set(key, value)
+  return url.href
+}
+
+/** The same submission as an email, for people without a GitHub account. Mail clients read `+` literally, so parts are percent-encoded. */
+export function submissionMail(contact, form) {
+  const { kind, place, editions, attributes, title, year, reference, shows, rights, view } = form
+  const subject = (kind === 'source' ? 'Source: ' + (title || place.name) : 'Correction: ' + place.name) + (editions.length ? ' · ' + editions.join(', ') : '')
+  const lines = [
+    `Place · Luogo: ${place.name} (${place.id})`,
+    `Dates · Date: ${editions.join(', ')}`,
+    `Attributes · Attributi: ${attributes.join(', ')}`,
+    title && `Title · Titolo: ${title}`,
+    `Source · Fonte: ${[reference, year ? '(' + year + ')' : ''].filter(Boolean).join(' ')}`,
+    rights && `Rights · Diritti: ${rights}`,
+    `View · Vista: ${view}`,
+  ].filter(Boolean)
+  const body = [...lines, '', shows].join('\r\n')
+  return `mailto:${contact}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
+}
+
+/**
+ * The evidence behind one attribute of a place at one date: the map records for that date, those with a finding
+ * for the attribute first, each with the sources that cite it, the notes and data files citing those sources, and
+ * the place's open questions at that date or at no particular date. The first finding's sources form the picked path.
+ */
+export function placeTrail(index, placeId, era, attribute) {
+  const byRecord = new Map()
+  for (const source of index.sources)
+    for (const use of source.uses ?? []) {
+      if (use.place !== placeId || !use.editions.includes(era)) continue
+      // A finding cited by several sources appears under each of them, but it is one finding of one map record.
+      const finding = use.findings.find(item => item.attribute === attribute)
+      const key = use.feature + ' ' + JSON.stringify(finding ?? null)
+      const record = byRecord.get(key) ?? { use, finding, sources: [] }
+      record.sources.push(source)
+      byRecord.set(key, record)
+    }
+  const records = [...byRecord.values()].sort((a, b) => Number(!a.finding) - Number(!b.finding))
+  const picked = new Set(records[0]?.finding ? records[0].sources : [])
+  const files = new Map()
+  for (const source of records.flatMap(record => record.sources))
+    for (const ref of source.citedBy) {
+      if (ref[0] !== 'n' && ref[0] !== 'd') continue
+      const entry = (ref[0] === 'n' ? index.notes : index.datasets)[Number(ref.slice(1))]
+      const item = files.get(entry.path) ?? { kind: ref[0] === 'n' ? 'note' : 'dataset', entry, picked: false }
+      item.picked ||= picked.has(source)
+      files.set(entry.path, item)
+    }
+  const gaps = index.gaps.filter(gap => gap.places?.includes(placeId) && (!gap.areaEditions.length || gap.areaEditions.some(key => key.endsWith('/' + era))))
+  return { records, files: [...files.values()].sort((a, b) => Number(b.picked) - Number(a.picked)), gaps }
+}
+
+/**
+ * How the search reads what was typed: a year that names one of the map's dates, such as "1500" or "c. 1729",
+ * becomes that date, and the remaining words, other than numbers, name any places whose name or other names hold them all.
+ */
+export function readQuery(index, query) {
+  let era = ''
+  const words = String(query ?? '').replace(/(?:^|\s)(?:c\.?\s*)?(\d{3,4})(?=\s|$)/, (match, year) => {
+    const found = index.editions.find(item => item.year === Number(year))
+    if (!found) return match
+    era = found.id
+    return ' '
+  }).replace(/\s+/g, ' ').trim()
+  // A year that names no map date stays a search word, but it never names a place.
+  const name = words.split(' ').filter(word => !/^\d+$/.test(word)).join(' ')
+  const places = name ? index.places.filter(place => matchesQuery([place.name, ...place.aliases], name)) : []
+  return { era, words, places }
+}
+
+/** The filters a search runs with: a typed year that names a map date becomes that date, unless a date is already chosen or the reader asked for the words alone. */
+export function searchRoute(index, route) {
+  if (!route.q || route.era || route.exact) return route
+  const { era, words } = readQuery(index, route.q)
+  return era ? { ...route, q: words, era } : route
 }

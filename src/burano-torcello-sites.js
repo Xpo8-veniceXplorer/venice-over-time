@@ -205,24 +205,25 @@ export function sanMartinoTowerModel(state, overview = false) {
  */
 export function santaCaterinaTowerModel(state, overview = false) {
   const g = new LandmarkGeometry(overview)
-  const { side, eaves } = santaCaterinaTower
-  g.box(0, 0, -0.5, side, side, eaves + 0.5, 'brick')
-  openings(g, side / 2, eaves - 4.4, 3.4, 0.9, [-0.85, 0.85])
+  const { side, cornice, spring, dome, cross } = santaCaterinaTower
+  g.box(0, 0, -0.5, side, side, cornice + 0.5, 'brick')
+  openings(g, side / 2, cornice - 3.6, 3.3, 0.9, [-0.85, 0.85])
   if (state === 'pavilion') {
-    pavilion(g, side, eaves)
+    pavilion(g, side, cornice)
     return g.finish('Bell tower of Santa Caterina, Mazzorbo')
   }
-  // The view: a cornice with small pediments, an eight-sided drum, a ribbed dome, a lantern and a cross.
-  g.box(0, 0, eaves, side + 0.4, side + 0.4, 0.4, 'trim')
+  // The c. 1779 view: a cornice with small pediments, an eight-sided drum to the dome's spring, a ribbed dome, a lantern
+  // and a cross, at the heights measured on the print (santaCaterinaTower).
+  g.box(0, 0, cornice, side + 0.4, side + 0.4, 0.4, 'trim')
   for (const rotation of [0, Math.PI / 2]) {
-    g.profile([[-side / 2, eaves + 0.4], [side / 2, eaves + 0.4], [0, eaves + 1.2]], 0, side, 'trim', 'trim', rotation)
+    g.profile([[-side / 2, cornice + 0.4], [side / 2, cornice + 0.4], [0, cornice + 1.2]], 0, side, 'trim', 'trim', rotation)
   }
-  const drum = eaves + 0.4
-  g.round(0, 0, drum, 1.55, 1.55, 1.9, 'brick', 8, Math.PI / 8)
-  g.dome(0, 0, drum + 1.9, 1.65, 2.0, 'lead')
-  g.round(0, 0, drum + 3.9, 0.35, 0.3, 0.8, 'trim', 8)
-  g.box(0, 0, drum + 4.7, 0.12, 0.12, 1.2, 'iron')
-  g.box(0, 0, drum + 5.4, 0.7, 0.1, 0.1, 'iron')
+  g.round(0, 0, cornice + 0.4, 1.6, 1.6, spring - cornice - 0.4, 'brick', 8, Math.PI / 8)
+  g.dome(0, 0, spring, 1.75, dome - spring, 'lead')
+  const lantern = dome + 0.9
+  g.round(0, 0, dome, 0.35, 0.3, lantern - dome, 'trim', 8)
+  g.box(0, 0, lantern, 0.12, 0.12, cross - lantern, 'iron')
+  g.box(0, 0, cross - 0.7, 0.7, 0.1, 0.1, 'iron')
   return g.finish('Domed bell tower of Santa Caterina, Mazzorbo')
 }
 

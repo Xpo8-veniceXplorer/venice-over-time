@@ -67,3 +67,14 @@ test('a package without a licence file gives the licence section of its README, 
   writeFileSync(join(empty, 'README.md'), '# Example\n\nNo terms here.\n')
   assert.throws(() => licenceText(empty), /No licence text/)
 })
+
+test('the Amplify packages that ship no licence file give the amplify-js licence that aws-amplify ships', t => {
+  const amplify = licenceText(join(modules, 'aws-amplify'))
+  assert.match(amplify, /^Apache License\s+Version 2\.0/)
+  for (const name of ['@aws-amplify/auth', '@aws-amplify/core']) assert.equal(licenceText(join(modules, name)), amplify, name)
+  // Another package of the same scope is not covered.
+  const other = mkdtempSync(join(tmpdir(), 'notices-'))
+  t.after(() => rmSync(other, { recursive: true }))
+  writeFileSync(join(other, 'package.json'), JSON.stringify({ name: '@aws-amplify/data-schema' }))
+  assert.throws(() => licenceText(other), /No licence text/)
+})
