@@ -1,0 +1,122 @@
+"""Unit checks for building c. 1600 back from c. 1729 (scripts/period_city/c1600.py).
+
+uv run --python 3.13 --with 'pyproj==3.8.0' --with 'shapely==2.2.0' python -B -m unittest discover -s test -p 'period_city_c1600_test.py'
+"""
+
+import copy
+import json
+from pathlib import Path
+import sys
+import unittest
+
+from shapely.geometry import Polygon, box
+
+SCRIPTS = Path(__file__).resolve().parents[1] / 'scripts'
+sys.path.insert(0, str(SCRIPTS))
+from period_city import c1600  # noqa: E402
+
+EVENTS = {event['id']: event for event in json.loads(
+    (SCRIPTS.parent / 'research/data/period-city/events.json').read_text(encoding='utf-8'))['events']}
+PACKET, BUILD = c1600.load()
+
+
+def run(first, last):
+    return {'first': first, 'last': last}
+
+
+class Treatments(unittest.TestCase):
+    def setUp(self):
+        self.plan = c1600.treatments(EVENTS, PACKET, BUILD)
+
+    def test_every_change_between_1500_and_c1729_is_decided(self):
+        self.assertEqual(set(self.plan), set(c1600.changing(EVENTS)))
+
+    def test_the_packet_reverts_its_25_later_events_and_keeps_the_ghetto_enclosure(self):
+        reverted = {event_id for event_id, treatment in self.plan.items() if treatment == 'revert'}
+        self.assertEqual(reverted, set(PACKET['revertFromC1729EventIds']) - {'ghetto-novissimo'})
+        self.assertEqual(self.plan['ghetto-novissimo'], 'after')
+        for event_id in ('salute-built', 'trinita-cleared-for-salute', 'dogana-da-mar-built', 'san-moise-rebuilt',
+                         'ca-pesaro-built', 'teatro-san-moise-built', 'san-giacomo-di-rialto-replanned'):
+            self.assertEqual(self.plan[event_id], 'revert', event_id)
+
+    def test_works_under_way_are_sites_and_the_procuratie_nuove_are_partial(self):
+        for event_id in ('prigioni-nuove-built', 'san-pietro-di-castello-rebuilt', 'san-lorenzo-rebuilt',
+                         *PACKET['underWayEventIds'], 'fondamente-nove-sacche-filled'):
+            self.assertEqual(self.plan[event_id], 'site', event_id)
+        self.assertEqual(self.plan['procuratie-nuove-built'], 'partial')
+
+    def test_changes_complete_by_1600_keep_the_c1729_state(self):
+        for event_id in ('rialto-stone-bridge', 'redentore-built', 'libreria-sansoviniana-built', 'zecca-rebuilt',
+                         'loggetta-built', 'fabbriche-vecchie-built', 'fabbriche-nuove-built', 'san-giorgio-maggiore-church',
+                         *PACKET['otherCompleteEventIds']):
+            self.assertEqual(self.plan[event_id], 'after', event_id)
+
+    def test_a_change_under_way_without_a_treatment_is_refused(self):
+        build = copy.deepcopy(BUILD)
+        del build['treatments']['san-lorenzo-rebuilt']
+        with self.assertRaisesRegex(ValueError, 'san-lorenzo-rebuilt: under way in 1600'):
+            c1600.treatments(EVENTS, PACKET, build)
+
+    def test_keeping_a_reverted_change_needs_a_reason(self):
+        build = copy.deepcopy(BUILD)
+        build['treatments']['salute-built'] = {'treatment': 'after'}
+        with self.assertRaisesRegex(ValueError, 'salute-built: the packet reverts it'):
+            c1600.treatments(EVENTS, PACKET, build)
+
+    def test_a_treatment_for_an_unchanged_event_is_refused(self):
+        build = copy.deepcopy(BUILD)
+        build['treatments']['rio-novo-cut'] = {'treatment': 'site', 'note': {}}
+        with self.assertRaisesRegex(ValueError, 'rio-novo-cut'):
+            c1600.treatments(EVENTS, PACKET, build)
+
+
+class Runs(unittest.TestCase):
+    def test_a_c1729_run_is_built_back_to_slot_half_outside_every_site(self):
+        self.assertEqual(c1600.runs_for_c1600([run(1, 5)], None), [run(0.5, 5)])
+        self.assertEqual(c1600.runs_for_c1600([run(0, 0), run(1, 1)], None), [run(0, 0), run(0.5, 1)])
+
+    def test_a_run_standing_in_both_editions_already_covers_slot_half(self):
+        self.assertEqual(c1600.runs_for_c1600([run(0, 7)], None), [run(0, 7)])
+        self.assertEqual(c1600.runs_for_c1600([run(0, 7)], 'revert'), [run(0, 7)])
+
+    def test_a_reverted_site_shows_its_1500_state(self):
+        self.assertEqual(c1600.runs_for_c1600([run(0, 0), run(1, 5)], 'revert'), [run(0, 0.5), run(1, 5)])
+
+    def test_a_work_under_way_shows_neither_edition(self):
+        self.assertEqual(c1600.runs_for_c1600([run(0, 0), run(1, 5)], 'site'), [run(0, 0), run(1, 5)])
+        self.assertEqual(c1600.runs_for_c1600([run(0, 5)], 'site'), [run(0, 0), run(1, 5)])
+
+    def test_later_runs_are_untouched(self):
+        self.assertEqual(c1600.runs_for_c1600([run(2, 7)], None), [run(2, 7)])
+        self.assertEqual(c1600.runs_for_c1600([run(0, 0)], None), [run(0, 0)])
+
+    def test_a_feature_retired_from_every_edition_stays_retired(self):
+        retired = {'first': 1, 'last': 5, 'ordinary_variants': []}
+        self.assertEqual(c1600.runs(retired), [])
+        self.assertEqual(c1600.runs_for_c1600(c1600.runs(retired), None), [])
+
+    def test_the_outcome_names_the_edition_c1600_takes(self):
+        self.assertEqual(c1600.outcome([run(1, 5)], [run(0.5, 5)]), 'from-c1729')
+        self.assertEqual(c1600.outcome([run(0, 0)], [run(0, 0.5)]), 'from-1500')
+        self.assertEqual(c1600.outcome([run(0, 7)], [run(0, 7)]), 'spans')
+        self.assertEqual(c1600.outcome([run(0, 5)], [run(0, 0), run(1, 5)]), 'left-out')
+
+
+class Arcades(unittest.TestCase):
+    def test_ten_arcades_are_measured_from_the_east_end_along_the_range(self):
+        # A range 130 m long and 16 m deep running east–west; ten bays of 3.43 m from its east end.
+        main = box(0, 0, 130, 16)
+        band = c1600.arcade_band(main, 10, 3.43)
+        kept = main.intersection(band)
+        self.assertAlmostEqual(kept.area, 34.3 * 16, places=3)
+        self.assertAlmostEqual(kept.bounds[0], 130 - 34.3, places=3)
+
+    def test_a_rotated_range_keeps_its_east_end(self):
+        main = Polygon([(0, 0), (100, 40), (94, 55), (-6, 15)])
+        kept = main.intersection(c1600.arcade_band(main, 10, 3.43))
+        self.assertGreater(kept.centroid.x, 70)
+        self.assertAlmostEqual(kept.area / main.area, 34.3 / 107.703, places=3)
+
+
+if __name__ == '__main__':
+    unittest.main()

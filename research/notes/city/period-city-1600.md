@@ -1,12 +1,25 @@
 # c. 1600 · Palladio and the stone Rialto
 
-This note proposes an edition between the 1500 woodcut and the c. 1729 Ughi plan. It lists what changed between 1500 and c. 1600 that a rooftop camera would see, with dates and sources, and says whether the atlas already has geometry for each change. The [packet](../../data/period-city/c1600.json) holds the same list as data. Grades follow the [accuracy standard](../../../docs/citywide-3d-delivery-plan.md#accuracy-standard). Dated changes already in the [event register](../../data/period-city/events.json) are cited by id and not re-researched here.
+This note sets out the edition between the 1500 woodcut and the c. 1729 Ughi plan. It lists what changed between 1500 and c. 1600 that a rooftop camera would see, with dates and sources, and says whether the atlas already has geometry for each change. The [packet](../../data/period-city/c1600.json) holds the same list as data. Grades follow the [accuracy standard](../../../docs/citywide-3d-delivery-plan.md#accuracy-standard). Dated changes already in the [event register](../../data/period-city/events.json) are cited by id and not re-researched here.
 
-`scripts/research-directory.mjs` has no edition id for this date. This note uses `c1600` as the proposed id.
+The edition id is `c1600`.
 
 ## How to build it
 
 Build c. 1600 back from c. 1729, not forward from 1500. Most of the 16th-century city survives into the Ughi plan. Start from the c. 1729 geometry, remove or revert every change dated after 1600 (listed below), and add back the few buildings standing in 1600 that were gone by 1729. Then check the result against a plan or view of 1597–1630.
+
+## How the bake builds it
+
+The edition id is `c1600`, at slot 0.5 between 1500 and c. 1729, with mask bit 8 ([`slots.py`](../../../scripts/period_city/slots.py)). It has no plan or view of its own to bake from, so the bake draws the other editions first and then [`c1600.py`](../../../scripts/period_city/c1600.py) builds c. 1600 back from their runs, following the decisions in [`c1600-build.json`](../../data/period-city/c1600-build.json). The eight other editions keep their walls, roofs and surfaces.
+
+- **Built back.** A wall, roof or surface that stands in both 1500 and c. 1729 already covers slot 0.5. One that first stands in c. 1729 is extended to it. Its card keeps its c. 1729 evidence, and the reader adds that the feature is carried back from c. 1729 because no dated change between 1600 and 1729 removes it (C). Nothing that stands only in 1500 stands in c. 1600 outside the sites below.
+- **Changes after 1600.** Inside the site of each of the 25 reverted events, c. 1600 shows the 1500 state: the features there that stand only in 1500 are extended to slot 0.5, and those that first stand in c. 1729 are left out. A site is the union of the walls and surfaces that cite the event in either edition and the event’s own geometry. A feature belongs to the site where at least half of it lies. San Stae, rebuilt from 1678 with no event row, is reverted inside the plans of its two landmark models. The Ghetto Novissimo enclosure of 1633 dates no house, so its houses keep their c. 1729 state.
+- **Works under way.** The Prigioni Nuove (1589–1614), San Pietro di Castello (1596–1619), San Lorenzo (1592–1602), San Nicola da Tolentino (1591–1602), San Luca (1550–1617) and the Teatro San Luca (1595–1622) draw nothing of either edition in c. 1600. A site locator marks each, with position and footprint C, height, roof and appearance N because no building is drawn, and the event’s date grade.
+- **Procuratie Nuove.** The c. 1729 range is cut back to ten arcades from its east end, at 3.43 m an arcade, the module of Longhena’s seven bays in di Lenardo et al. (2025). All six attributes are C. The rest of the south side is a site locator.
+- **Fondamente Nove.** The 100 m band behind today’s quay, lagoon in 1500, is bare reclaimed ground without buildings in c. 1600: the sacche were filled from 1588, and on 11 June 1599 the last sacca by the Crociferi still lacked 50 passi of embankment.
+- **San Giorgio Maggiore.** The church stands complete and a point locator marks the façade, which was under way or not begun.
+- **Surfaces.** Seven c. 1729 or 1500 surfaces are built back: the c. 1729 Arsenale water and Rio de Castelo, the c. 1729 San Cassiano theatre site, and the four 1500 theatre sites of the reverted halls. The bake records every decision under `c1600` in [`bake-overrides.json`](../../data/period-city/bake-overrides.json).
+- **Islands and bridges.** The five island areas have no c. 1600 input, so c. 1600 draws no island buildings or models, and the reader says so. Ordinary bridges are not drawn. Both are open questions in the research directory.
 
 ## Source image
 
@@ -36,21 +49,21 @@ Other plans of the 17th century on Commons are listed in its [category](https://
 | San Geminiano rebuilt | 1505 | 1557 | Complete | `san-geminiano-rebuilt` | Covered |
 | Zecca rebuilt by Sansovino | 1536 | 1545 | Complete | `zecca-rebuilt` | Covered |
 | Libreria Sansoviniana | 1537 | 1588 | Complete. Works ran until the meat market was cleared in 1588 | `libreria-sansoviniana-built` | Covered |
-| Loggetta at the foot of the campanile | 1537 | 1549 | Complete | [Procuratoria, Loggetta](https://www.basilicasanmarco.it/basilica/campanile-2/la-loggetta/). The campanile page dates its placing to July 1542 | Not in the event register. The c. 1729 stock carries it. Add an event row |
+| Loggetta at the foot of the campanile | 1537 | 1549 | Complete | [Procuratoria, Loggetta](https://www.basilicasanmarco.it/basilica/campanile-2/la-loggetta/). The campanile page dates its placing to July 1542 | `loggetta-built`. The c. 1729 stock carries it |
 | Old south side demolished for the Procuratie Nuove | 1581 | 1591 | Complete | `procuratie-nuove-site-cleared` | Covered |
 | Procuratie Nuove | 1583 | 1660 | **Under construction.** The first ten arcades, at the Library end, stood when Scamozzi was dismissed in 1597. Twenty stood by 1611 | `procuratie-nuove-built` (Morolli 1994, through [it.wikipedia](https://it.wikipedia.org/wiki/Procuratie_Nuove)) | Cut the c. 1729 form back to the first ten arcades (C). Progress between 1597 and 1611 is open |
 | Torre dell’Orologio: tower 1496–1499, side wings 1506 | 1496 | 1506 | Complete, without the additions of 1757 | [it.wikipedia](https://it.wikipedia.org/wiki/Torre_dell'Orologio_(Venezia)) | 1500 has the tower. c. 1729 has the 1506 wings. Today’s top storey of 1757 must not appear |
 | Doge’s Palace canal wing | 1483 | 1565 | Complete. The fires of 1574 and 1577 changed rooms, not the outside | `doges-palace.json`; [MUVE](https://palazzoducale.visitmuve.it/en/building-and-history/) | Covered |
-| Prigioni Nuove on the Riva: designed 1563 by Rusconi, resumed 1589 by Antonio da Ponte, finished 1614 by Antonio and Tommaso Contin | 1589 | 1614 | **Under construction** | [Ministero della cultura](https://cultura.gov.it/luogo/palazzo-delle-prigioni) | Not in the event register. The c. 1729 stock carries the finished block. Add an event row |
+| Prigioni Nuove on the Riva: designed 1563 by Rusconi, resumed 1589 by Antonio da Ponte, finished 1614 by Antonio and Tommaso Contin | 1589 | 1614 | **Under construction** | [Ministero della cultura](https://cultura.gov.it/luogo/palazzo-delle-prigioni) | `prigioni-nuove-built`. The c. 1729 roof unit carries the finished block; c. 1600 marks the site |
 | Ponte dei Sospiri | 1600 | 1614 | **Absent or just begun** | 1600–1603 ([it.wikipedia](https://it.wikipedia.org/wiki/Ponte_dei_Sospiri)) against 1614 ([MUVE, Prigioni](https://palazzoducale.visitmuve.it/percorsi-e-collezioni/le-prigioni/)) | Not in the event register. Leave out of c. 1600 |
 
 ### Rialto
 
 | Change | Earliest | Latest | State | Sources | Atlas |
 | --- | --- | --- | --- | --- | --- |
-| Fire of 1514; Fabbriche Vecchie by Scarpagnino | 1520 | 1522 | Complete | [Canal Grande catalogue](https://www.canalgrandevenezia.it/palazzi-canal-grande/lato-sinistro/57-fabbriche-vecchie) | c. 1729 has the market (`san-polo-market-c1729.json`). Add an event row |
+| Fire of 1514; Fabbriche Vecchie by Scarpagnino | 1520 | 1522 | Complete | [Canal Grande catalogue](https://www.canalgrandevenezia.it/palazzi-canal-grande/lato-sinistro/57-fabbriche-vecchie) | `fabbriche-vecchie-built`. c. 1729 has the market (`san-polo-market-c1729.json`) |
 | Palazzo dei Camerlenghi rebuilt and enlarged | 1520s | 1520s | Complete | [Agazzi 2023](https://iris.unive.it/retrieve/feb91477-e2c6-42cc-9fa0-cd2145971ba6/AGAZZI_2023_RIALTO_978-88-6969-670-1-ch-02.pdf), citing Calabi and Morachiello 1987, pp. 82–90 | c. 1729 frontage exists (`src/camerlenghi-frontage.js`) |
-| Fabbriche Nuove by Sansovino | 1554 | c. 1556 | Complete | [Canal Grande catalogue](https://www.canalgrandevenezia.it/palazzi-canal-grande/lato-sinistro/59-fabbriche-nuove) | c. 1729 has it. Add an event row |
+| Fabbriche Nuove by Sansovino | 1554 | c. 1556 | Complete | [Canal Grande catalogue](https://www.canalgrandevenezia.it/palazzi-canal-grande/lato-sinistro/59-fabbriche-nuove) | `fabbriche-nuove-built`. c. 1729 has it |
 | Stone Rialto bridge | 1588 | 1591 | Complete | `rialto-stone-bridge` | Covered |
 | San Giacomo di Rialto replanned | 1601 | 1601 | **Not yet** | `san-giacomo-di-rialto-replanned` | Revert to the 1500 form |
 | Fondaco dei Tedeschi rebuilt after the fire of January 1505 | 1505 | Not checked | Complete (C) | [City landmarks](city-landmarks.md). The completion year was not checked here | Covered by the Fondaco model |
@@ -59,7 +72,7 @@ Other plans of the 17th century on Commons are listed in its [category](https://
 
 | Change | Earliest | Latest | State | Sources | Atlas |
 | --- | --- | --- | --- | --- | --- |
-| Ca’ Vendramin Calergi | 1481 | 1509 | Complete, without Scamozzi’s wing of 1614 | [it.wikipedia](https://it.wikipedia.org/wiki/Ca%27_Vendramin_Calergi), citing Priuli via Brusegan | c. 1729 stock. Add an event row |
+| Ca’ Vendramin Calergi | 1481 | 1509 | Complete, without Scamozzi’s wing of 1614 | [it.wikipedia](https://it.wikipedia.org/wiki/Ca%27_Vendramin_Calergi), citing Priuli via Brusegan | `ca-vendramin-calergi-built`. The c. 1729 roof units include the 1614 wing |
 | Ca’ Corner della Ca’ Granda by Sansovino | after 1532 | not read | Complete by 1600 (C) | [it.wikipedia](https://it.wikipedia.org/wiki/Palazzo_Corner_della_Ca%27_Granda), citing Morresi 2000: authorised after 1532, Sansovino engaged 1537, estimate filed 1543 | c. 1729 stock. Completion year open |
 | Palazzo Grimani di San Luca by Sanmicheli | 1556 or 1561 | 1575 | Complete | [Canal Grande catalogue](https://www.canalgrandevenezia.it/palazzi-canal-grande/lato-destro/152-palazzo-grimani-di-san-luca) (1556–1557 to 1575); [Web Gallery of Art](https://www.wga.hu/html/r/rusconi1/grimani.html) (1561–1575) | c. 1729 stock |
 | Palazzo Soranzo Cappello | 1550 | 1600 | Complete or nearly | `palazzo-soranzo-cappello-built` | Covered |
@@ -79,7 +92,7 @@ Other plans of the 17th century on Commons are listed in its [category](https://
 
 | Change | Earliest | Latest | State | Sources | Atlas |
 | --- | --- | --- | --- | --- | --- |
-| Arsenale Novissimo: covered slips of San Cristoforo 1527, Novissima Granda and Loreto 1544, Novissimetta from 1545 | 1527 | after 1545 | Complete | [veneziamuseo, Novissimo](http://www.veneziamuseo.it/ARSENAL/schede_arsenal/arsenal_novissimo.htm) · [Novissimetta](https://www.veneziamuseo.it/ARSENAL/schede_arsenal/novissimetta.htm) | Covered by the c. 1729 Arsenale. Add event rows |
+| Arsenale Novissimo: covered slips of San Cristoforo 1527, Novissima Granda and Loreto 1544, Novissimetta from 1545 | 1527 | after 1545 | Complete | [veneziamuseo, Novissimo](http://www.veneziamuseo.it/ARSENAL/schede_arsenal/arsenal_novissimo.htm) · [Novissimetta](https://www.veneziamuseo.it/ARSENAL/schede_arsenal/novissimetta.htm) | `arsenale-novissimo-slips-built`. Covered by the c. 1729 Arsenale |
 | Gaggiandre water slips attributed to Sansovino | 1568 | 1573 | Complete | [Venice the Future, caption](https://www.venicethefuture.com/schede/it/316-aliusid=316.htm) (*secondary only*) | c. 1729 Arsenale |
 | Corderie (Tana) rebuilt by Antonio da Ponte, 315 m long | 1579 | 1583 | Complete | [veneziamuseo, Tana](https://www.veneziamuseo.it/ARSENAL/schede_arsenal/tana_tanetta.htm), citing the façade inscription | c. 1729 Arsenale |
 | San Francesco della Vigna rebuilt, with its campanile | 1534 | 1582 | Complete | `san-francesco-della-vigna-rebuilt`, `san-francesco-della-vigna-campanile-built` | Covered. The façade’s own date was not checked |
@@ -117,5 +130,5 @@ Every event that starts after 1600 and is present by c. 1729 must be reverted. I
 - Whether San Giorgio’s façade was begun by 1600.
 - The date and model of the Scolari plate, and an open copy of Salvioni’s plan (1597), Franco’s plan (1597) or an early state of the copy after Franco.
 - The Bridge of Sighs: 1600–1603 or 1614.
-- Event rows for the Loggetta, the Prigioni, the Fabbriche Vecchie and Nuove, Ca’ Vendramin and the Arsenale slips. The coordinating thread adds them to the register.
+- Primary records for the event rows of the Loggetta (`loggetta-built`), the Prigioni (`prigioni-nuove-built`), the Fabbriche Vecchie and Nuove (`fabbriche-vecchie-built`, `fabbriche-nuove-built`), Ca’ Vendramin (`ca-vendramin-calergi-built`) and the Arsenale slips (`arsenale-novissimo-slips-built`). None was found online, so each row says what is missing and keeps date grade C.
 - The Venice Project Center traced and named 219 features on Merian’s view (`merian-1636`). They are a reading list for this edition, not evidence. [Names on the woodcut](woodcut-labels.md#their-other-maps)

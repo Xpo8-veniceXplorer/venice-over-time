@@ -1,0 +1,138 @@
+[
+  {
+    "id": "c1600-islands",
+    "areaEditions": [
+      "murano/1500",
+      "murano/c1729",
+      "burano-torcello/1500",
+      "burano-torcello/c1729",
+      "sant-erasmo/1500",
+      "sant-erasmo/c1729",
+      "lido/1500",
+      "lido/c1729",
+      "minor-islands/1500",
+      "minor-islands/c1729"
+    ],
+    "status": "source",
+    "text": {
+      "en": "The five island areas are not built for c. 1600. Their dated inputs name no c. 1600 state, so the c. 1600 scene draws no island buildings or island models there, and shows only the island ground and water that stand in both 1500 and c. 1729. The reader says so for each island area.",
+      "it": "Le cinque aree insulari non sono costruite per il 1600 circa. I loro dati datati non indicano uno stato del 1600 circa, perciò la scena del 1600 circa non vi disegna edifici né modelli insulari e mostra solo il terreno e l’acqua delle isole presenti sia nel 1500 sia nel 1729 circa. Il lettore lo dice per ciascuna area insulare."
+    },
+    "settle": {
+      "en": "Once the island pull requests merge, build each island area’s c. 1600 input back from its c. 1729 input, as the city does, with the dated island changes between 1600 and 1729 reverted.",
+      "it": "Una volta unite le richieste di modifica delle isole, ricostruire il dato del 1600 circa di ciascuna area insulare a ritroso da quello del 1729 circa, come per la città, annullando i cambiamenti insulari datati tra il 1600 e il 1729."
+    },
+    "notes": [
+      "research/notes/city/period-city-1600.md",
+      "research/notes/city/islands-bake.md"
+    ]
+  },
+  {
+    "id": "c1600-ordinary-bridges",
+    "areaEditions": [
+      "cannaregio/1500",
+      "cannaregio/c1729",
+      "castello/1500",
+      "castello/c1729",
+      "dorsoduro/1500",
+      "dorsoduro/c1729",
+      "giudecca/1500",
+      "giudecca/c1729",
+      "san-marco/1500",
+      "san-marco/c1729",
+      "san-polo/1500",
+      "san-polo/c1729",
+      "santa-croce/1500",
+      "santa-croce/c1729"
+    ],
+    "status": "source",
+    "text": {
+      "en": "The ordinary bridges are not drawn in c. 1600. A separate effort is adding them for c. 1729 to 1997. A crossing that both the 1500 bridge layer and the c. 1729 layer draw very likely stood in 1600, but its material in 1600 (timber or stone) is not dated.",
+      "it": "I ponti comuni non sono disegnati nel 1600 circa. Un lavoro distinto li sta aggiungendo per il 1729 circa–1997. Un passaggio che compare sia nello strato dei ponti del 1500 sia in quello del 1729 circa con ogni probabilità esisteva nel 1600, ma il suo materiale nel 1600 (legno o pietra) non è datato."
+    },
+    "settle": {
+      "en": "After the bridge layers for 1500 and c. 1729 merge, take the crossings both draw, and date each change from timber to stone between them from the Provveditori di comun records or a dated view of 1597–1630.",
+      "it": "Dopo l’unione degli strati dei ponti del 1500 e del 1729 circa, prendere i passaggi presenti in entrambi e datare ogni passaggio dal legno alla pietra tra le due date con gli atti dei Provveditori di comun o una veduta datata del 1597–1630."
+    },
+    "notes": [
+      "research/notes/city/period-city-1600.md",
+      "research/notes/city/bridges-1500.md"
+    ]
+  },
+  {
+    "id": "c1600-ca-vendramin-wing",
+    "areaEditions": [
+      "cannaregio/c1729"
+    ],
+    "status": "source",
+    "text": {
+      "en": "Ca’ Vendramin Calergi stood in 1600 without the wing that Vincenzo Scamozzi added over the garden in 1614. The c. 1729 roof units follow the 1808 parcel, which already includes that wing, so c. 1600 draws it too.",
+      "it": "Nel 1600 Ca’ Vendramin Calergi esisteva senza l’ala che Vincenzo Scamozzi aggiunse sul giardino nel 1614. Le unità di tetto del 1729 circa seguono la particella del 1808, che comprende già quell’ala, perciò anche il 1600 circa la disegna."
+    },
+    "settle": {
+      "en": "A dated plan or survey that separates the 1614 wing from the palace of 1481–1509, and an event row for the wing with its primary record.",
+      "it": "Una pianta o un rilievo datati che distinguano l’ala del 1614 dal palazzo del 1481–1509, e una riga di evento per l’ala con il suo documento primario."
+    },
+    "notes": [
+      "research/notes/city/period-city-1600.md"
+    ]
+  },
+  {
+    "id": "c1600-san-stae-event",
+    "places": [
+      "san-stae"
+    ],
+    "status": "source",
+    "text": {
+      "en": "San Stae was rebuilt from 1678, with Rossi’s façade of 1709, but the event register has no row for it. The c. 1600 bake reverts its site from the dating of the landmark model instead of an event.",
+      "it": "San Stae fu ricostruita dal 1678, con la facciata di Rossi del 1709, ma il registro degli eventi non ha una riga per essa. La cottura del 1600 circa ne annulla il sito in base alla datazione del modello e non a un evento."
+    },
+    "settle": {
+      "en": "An event row for the rebuilding of San Stae with a primary record for 1678 and 1709.",
+      "it": "Una riga di evento per la ricostruzione di San Stae con un documento primario per il 1678 e il 1709."
+    },
+    "notes": [
+      "research/notes/city/period-city-1600.md"
+    ]
+  },
+  {
+    "id": "c1600-colour",
+    "places": [
+      "piazza-san-marco",
+      "ponte-di-rialto"
+    ],
+    "status": "source",
+    "text": {
+      "en": "No colour source of about 1600 has been sampled. The ordinary walls and roofs of c. 1600 take the 1500 and c. 1729 palettes joined by year. Arzenti’s view of 1620–1630 is the only colour comparison near 1600 and has only been compared by eye at the fixed cameras.",
+      "it": "Nessuna fonte a colori del 1600 circa è stata campionata. I muri e i tetti comuni del 1600 circa prendono le tavolozze del 1500 e del 1729 circa unite per anno. La veduta di Arzenti del 1620–1630 è l’unico confronto a colori vicino al 1600 ed è stata confrontata solo a vista dalle inquadrature fisse."
+    },
+    "settle": {
+      "en": "Lit plaster and stone boxes measured on Arzenti’s view (Museo Correr), entered in research/data/period-palette-samples.json for a palette graded C for 1600, because the view is 20–30 years later.",
+      "it": "Riquadri di intonaco e pietra in luce misurati sulla veduta di Arzenti (Museo Correr) e inseriti in research/data/period-palette-samples.json per una tavolozza di grado C per il 1600, perché la veduta è più tarda di 20–30 anni."
+    },
+    "notes": [
+      "research/notes/city/period-city-1600.md",
+      "research/notes/city/period-appearance.md"
+    ]
+  },
+  {
+    "id": "c1600-site-edges",
+    "places": [
+      "santa-maria-della-salute",
+      "ca-pesaro",
+      "punta-della-dogana"
+    ],
+    "status": "source",
+    "text": {
+      "en": "Inside the site of a change dated after 1600, c. 1600 takes each wall from 1500 or c. 1729 by the larger share of its footprint, so walls at a site’s edge can meet with a gap or a small overlap where the two editions cut the 1808 parcels differently.",
+      "it": "Nel sito di un cambiamento datato dopo il 1600, il 1600 circa prende ciascun muro dal 1500 o dal 1729 circa secondo la quota maggiore della sua impronta, perciò ai margini di un sito i muri possono incontrarsi con un vuoto o una piccola sovrapposizione dove le due edizioni tagliano diversamente le particelle del 1808."
+    },
+    "settle": {
+      "en": "A c. 1600 block export that cuts the 1808 parcels once for the edition, or a dated plan of each site in about 1600.",
+      "it": "Un’esportazione degli isolati del 1600 circa che tagli una sola volta le particelle del 1808 per l’edizione, o una pianta datata di ciascun sito intorno al 1600."
+    },
+    "notes": [
+      "research/notes/city/period-city-1600.md"
+    ]
+  }
+]

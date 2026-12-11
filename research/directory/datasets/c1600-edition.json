@@ -1,0 +1,34 @@
+[
+  {
+    "path": "research/data/period-city/c1600-build.json",
+    "title": {
+      "en": "How the bake builds c. 1600",
+      "it": "Come la cottura costruisce il 1600 circa"
+    },
+    "summary": {
+      "en": "The build decisions for the c. 1600 edition that the research packet leaves to the bake: the rule that builds c. 1600 back from c. 1729, the treatment of each dated change between 1500 and c. 1729 that is not simply kept (the Ghetto Novissimo enclosure kept, the works under way in 1600 marked as sites, the Procuratie Nuove cut back to ten arcades, San Giorgio’s façade marked), the San Stae site reverted from its landmark model, and the bilingual notes and grades of the sites.",
+      "it": "Le decisioni di costruzione dell’edizione del 1600 circa che il pacchetto di ricerca lascia alla cottura: la regola che ricostruisce il 1600 circa a ritroso dal 1729 circa, il trattamento di ciascun cambiamento datato tra il 1500 e il 1729 circa che non viene semplicemente mantenuto (la recinzione del Ghetto Novissimo mantenuta, i cantieri aperti nel 1600 segnati come siti, le Procuratie Nuove ridotte a dieci arcate, la facciata di San Giorgio segnata), il sito di San Stae ripristinato in base al suo modello, e le note e i gradi bilingui dei siti."
+    },
+    "editions": [
+      "1500",
+      "c1600",
+      "c1729"
+    ],
+    "areas": [
+      "cannaregio",
+      "castello",
+      "dorsoduro",
+      "giudecca",
+      "san-marco",
+      "san-polo",
+      "santa-croce"
+    ],
+    "places": [
+      "piazza-san-marco",
+      "san-giorgio-maggiore",
+      "san-pietro-di-castello",
+      "san-stae"
+    ],
+    "licence": "CC-BY-4.0"
+  }
+]

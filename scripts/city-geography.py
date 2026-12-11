@@ -17,7 +17,7 @@ from shapely.ops import split, unary_union
 from ctrn_survey import survey_records
 from giudecca_1997 import bake_base_water, dated_surfaces, trim_stock
 from ordinary_review import apply_ordinary_reviews, mark_superseded, named_reviews
-from period_city import bake, islands
+from period_city import bake, c1600, islands
 from period_city.slots import SLOT, SLOTS, between, following, preceding
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -2103,13 +2103,19 @@ if __name__ == '__main__':
     island_masks = {index: unary_union([geometry for first, last, geometry in [*build_masks, *island_masks_dated]
                                         if first <= index <= last] + city_walls[index]) for index in SLOTS}
     islands.stock(building, evidence, island_masks, island_inputs, island_record)
+    # c. 1600 is built back from the c. 1729 and 1500 runs once every other edition is drawn (scripts/period_city/c1600.py).
+    surface_rows = json.loads(bake.SURFACES.read_text())
+    c1600_record = c1600.derive(buildings, periods, pipelines, evidence, building, feature, LANDMARK_CUTOUTS, surface_rows)
+    bake.SURFACES.write_text(json.dumps(surface_rows, ensure_ascii=False, indent=1) + '\n')
+    event_water['surfaces'] = [row['id'] for row in surface_rows]
+    persist(OUT / 'revisions.geojson', periods + island_periods)
     # The parts that tag their own roof (research/data/period-city/tagged-roofs.json) reach its top in the overview ridges too.
     bake.ridges_to_rise(buildings)
     evidence.write(catalogue)
     mark_superseded(ROOT, bake.restyled_runs(plan), modern['omitted'])
     bake.write_overrides(classes, blocks, parcels, bespoke, modern, carried_back, event_water,
                          {edition: len(footprints) for edition, footprints in omitted_footprints.items()},
-                         sorted(held_variants), frozen, trimmed_traces, carryback.small_omitted, island_record)
+                         sorted(held_variants), frozen, trimmed_traces, carryback.small_omitted, island_record, c1600_record)
     intermediate = ROOT / '.city-buildings.geojson'
     persist(intermediate, buildings, bbox=MODEL_BOUNDS)
     try:
