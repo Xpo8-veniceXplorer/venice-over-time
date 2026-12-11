@@ -3,12 +3,12 @@
   "edition": "c1100",
   "key": "northern-lagoon/c1100",
   "stage": "independent",
-  "status": "pending",
-  "reviewer": "Independent relief re-check of the c. 1100 edition (GPT Sol)",
+  "status": "passed",
+  "reviewer": "Independent relief and browser re-check of the c. 1100 edition (GPT Sol, Claude Opus)",
   "date": "2026-12-11",
   "note": {
-    "en": "The c. 540 relief and the San Nicolò relief match the baseline. At Torcello the c. 1100 change is confined to 138 above-water pixels at zoom 14. The cathedral and the affected settlement buildings pass the zoom 14 ground checks. The Chromium views and console check are pending.",
-    "it": "Il rilievo del 540 circa e quello di San Nicolò coincidono con il riferimento. A Torcello, per il 1100 circa, la modifica riguarda soltanto 138 pixel emersi al livello di zoom 14. La cattedrale e gli edifici interessati superano le verifiche di appoggio al suolo al livello di zoom 14. Restano da verificare le viste e la console in Chromium."
+    "en": "The c. 540 relief and the San Nicolò relief match the baseline. At Torcello the c. 1100 change is confined to 138 above-water pixels at zoom 14. The cathedral and the affected settlement buildings pass the zoom 14 ground checks. Headless Chromium views of Torcello, San Nicolò and the c. 540 Altinum church at working and high water show the cathedral’s walls on the ground, no raised channels or mudflats and no console or page errors.",
+    "it": "Il rilievo del 540 circa e quello di San Nicolò coincidono con il riferimento. A Torcello, per il 1100 circa, la modifica riguarda soltanto 138 pixel emersi al livello di zoom 14. La cattedrale e gli edifici interessati superano le verifiche di appoggio al suolo al livello di zoom 14. Le viste in Chromium senza interfaccia di Torcello, di San Nicolò e della chiesa di Altino del 540 circa, con acqua di riferimento e con acqua alta, mostrano i muri della cattedrale appoggiati al suolo, nessun rialzo nei canali o nelle velme e nessun errore nella console o nella pagina."
   },
   "record": "/reviews/district-audits/northern-lagoon-c1100-independent.json",
   "reviewedHead": "cf0bd1c80d809955bba8adc9d93f6b00e94323a1",
@@ -578,7 +578,7 @@
       "date": "2026-12-11",
       "reviewer": "Independent relief re-check of the c. 1100 edition (GPT Sol)",
       "reviewedHead": "cf0bd1c80d809955bba8adc9d93f6b00e94323a1",
-      "status": "pending",
+      "status": "passed",
       "method": {
         "en": "Compared every pixel in all DEM tiles in the lagoon frame at zooms 0–13 and the zoom 14 tiles within reach of any terrace in either version. The two versions have identical relief cells and extrusion terraces for these editions. Checked all four church readings, both c. 540 house readings and all three water levels. Read the mesh and decoded the Terrarium raster independently to measure ground contact.",
         "it": "Sono stati confrontati tutti i pixel delle tessere del rilievo che intersecano la cornice lagunare ai livelli di zoom 0–13 e delle tessere a zoom 14 raggiungibili da una terrazza di una delle due versioni. Le celle del rilievo e le terrazze delle estrusioni coincidono nelle due versioni per queste edizioni. Sono state controllate tutte le quattro letture delle chiese, entrambe le letture delle case del 540 circa e tutti e tre i livelli d’acqua. L’appoggio al suolo è stato misurato sulla mesh e sul raster Terrarium decodificato separatamente."
@@ -805,9 +805,87 @@
         }
       ],
       "visual": {
-        "status": "pending",
-        "build": "npm run build passed on the PR head",
-        "finding": "The Chromium views and console check require direct user authorization for browser automation."
+        "status": "passed",
+        "reviewer": "Independent browser re-check of the c. 1100 edition (Claude Opus)",
+        "date": "2026-12-11",
+        "browser": "Headless Chromium 159.0.8154.6 through the repository’s Playwright 1.65.1, with --enable-unsafe-swiftshader, on the local Vite release build of the reviewed head served by vite preview on 127.0.0.1",
+        "build": "npm ci and npm run build passed on cf0bd1c80",
+        "water": [
+          "working",
+          "high"
+        ],
+        "cameras": [
+          "c1100 · early-torcello · 12.38000,45.49821,11.65,0.0,0.0 · 1280×800",
+          "c1100 · early-torcello · 12.41951,45.49821,15.00,60.0,0.0 · 1280×800",
+          "c1100 · early-torcello · 12.41951,45.49821,15.00,60.0,225.0 · 1280×800",
+          "c1100 · early-torcello · 12.41951,45.49821,17.00,60.0,225.0 · 1280×800",
+          "c1100 · lido-mainland-edge · 12.38000,45.42798,11.65,0.0,0.0 · 1280×800",
+          "c1100 · lido-mainland-edge · 12.38152,45.42798,15.00,60.0,0.0 · 1280×800",
+          "c540 · early-altinum · 12.38000,45.51587,11.65,0.0,0.0 · 1280×800",
+          "c540 · early-altinum · 12.39963,45.54641,15.00,53.5,0.0 · 1280×800",
+          "c1100 · early-torcello · 12.38000,45.51000,11.70,0.0,0.0 · 1280×800",
+          "c1100 · early-ammiana · 12.46167,45.50336,13.20,22.0,0.0 · 1280×800",
+          "c1100 · early-torcello · 12.41924,45.49854,17.70,45.0,0.0 · 1280×800",
+          "c1100 · lido-mainland-edge · 12.38000,45.39400,11.66,1.0,0.0 · 1280×800",
+          "c1100 · lido-mainland-edge · 12.29300,45.41800,13.75,22.0,0.0 · 1280×800",
+          "c540 · early-altinum · 12.39430,45.54880,14.70,0.0,0.0 · 1280×800",
+          "c540 · early-torcello · 12.38000,45.51000,11.70,0.0,0.0 · 1280×800",
+          "c1100 · early-torcello · 12.38000,45.49821,10.56,0.0,0.0 · 600×375",
+          "c1100 · early-torcello · 12.41730,45.49660,17.70,55.0,22.0 · 600×375",
+          "c1100 · lido-mainland-edge · 12.38000,45.42798,10.56,0.0,0.0 · 600×375",
+          "c1100 · lido-mainland-edge · 12.38000,45.41000,12.35,0.0,0.0 · 600×375",
+          "c540 · early-altinum · 12.38000,45.52830,10.56,0.0,0.0 · 600×375",
+          "c540 · early-altinum · 12.39890,45.54640,17.70,55.0,22.0 · 600×375",
+          "c1100 · early-torcello · 12.41951,45.49821,12.50,34.0,0.0 · 1280×800",
+          "c1100 · early-torcello · 12.41951,45.49821,13.00,53.5,0.0 · 1280×800",
+          "c1100 · early-torcello · 12.41951,45.49821,13.50,60.0,0.0 · 1280×800",
+          "c1100 · early-torcello · 12.41951,45.49821,14.00,60.0,0.0 · 1280×800",
+          "c1100 · lido-mainland-edge · 12.38152,45.42798,12.50,52.5,0.0 · 1280×800",
+          "c1100 · lido-mainland-edge · 12.38152,45.42798,13.00,60.0,0.0 · 1280×800",
+          "c1100 · lido-mainland-edge · 12.38152,45.42798,13.50,60.0,0.0 · 1280×800",
+          "c1100 · lido-mainland-edge · 12.38152,45.42798,14.00,60.0,0.0 · 1280×800",
+          "c540 · early-altinum · 12.39963,45.53552,12.50,0.0,0.0 · 1280×800",
+          "c540 · early-altinum · 12.39963,45.54269,13.00,0.0,0.0 · 1280×800",
+          "c540 · early-altinum · 12.39963,45.54641,13.50,12.5,0.0 · 1280×800",
+          "c540 · early-altinum · 12.39963,45.54641,14.00,34.0,0.0 · 1280×800",
+          "c1100 · lido-mainland-edge · 12.38100,45.38500,12.50,52.5,0.0 · 1280×800",
+          "c1100 · lido-mainland-edge · 12.38100,45.47000,12.50,52.5,180.0 · 1280×800",
+          "c540 · early-altinum · 12.40000,45.50000,12.50,46.5,0.0 · 1280×800",
+          "c540 · early-altinum · 12.44231,45.50049,12.50,0.0,290.0 · 1280×800",
+          "c1100 · lido-mainland-edge · 12.38100,45.38500,13.00,60.0,0.0 · 1280×800",
+          "c1100 · lido-mainland-edge · 12.38100,45.47000,13.00,60.0,180.0 · 1280×800",
+          "c540 · early-altinum · 12.40000,45.50000,13.00,55.5,0.0 · 1280×800",
+          "c540 · early-altinum · 12.46507,45.51792,13.00,0.0,290.0 · 1280×800",
+          "c1100 · early-torcello · 12.41951,45.49821,18.00,60.0,0.0 · 1280×800",
+          "c1100 · early-torcello · 12.41951,45.49821,18.00,60.0,90.0 · 1280×800",
+          "c1100 · early-torcello · 12.41951,45.49821,18.00,60.0,180.0 · 1280×800",
+          "c1100 · early-torcello · 12.41951,45.49821,18.00,60.0,270.0 · 1280×800",
+          "c1100 · lido-mainland-edge · 12.38152,45.42798,18.00,60.0,0.0 · 1280×800",
+          "c1100 · lido-mainland-edge · 12.38152,45.42798,18.00,60.0,180.0 · 1280×800",
+          "c540 · early-altinum · 12.39963,45.54641,18.00,60.0,0.0 · 1280×800",
+          "c540 · early-altinum · 12.39963,45.54641,18.00,60.0,180.0 · 1280×800"
+        ],
+        "cameraLimits": "The atlas keeps a view inside the lagoon frame. A requested zoom of 10.5 opens level at 10.56 in a 600×375 window and at 11.65 in a 1280×800 window, so the overviews are level. Requested pitches the frame cannot hold were lowered; the cameras listed are the ones the atlas accepted.",
+        "captures": 110,
+        "consoleErrors": 0,
+        "consoleWarnings": "20, all the WebGL driver message “GPU stall due to ReadPixels” on the first load of each run",
+        "pageErrors": 0,
+        "httpErrors": 0,
+        "failedRequests": 0,
+        "externalRequests": 0,
+        "mapStatusMessages": 0,
+        "screenshots": "System temporary directory",
+        "findings": [
+          "Torcello cathedral: at zoom 18 and pitch 60 from bearings 0, 90, 180 and 270, at 17.7 from the fixed Torcello camera and at 15 and 17, the walls and apse of the basilica mesh meet the terrace at working and high water. No underside or gap shows at the northeast corner or anywhere else. At high water the terrace stays dry and the houses on reclassified marsh are hidden, as before.",
+          "Channels and mudflats: no raised patch appears near Torcello, San Nicolò or the c. 540 Altinum church in the level 10.56 and 11.65 overviews, the pitched 12.5–15 views, the far-field views or the fixed northern-lagoon, lido-mainland-edge and Altinum cameras, at either water level. The channel east of the cathedral island stays at the water surface.",
+          "San Nicolò al Lido: the church stands on the shore at 15 and 18 with the water and sand beside it level. A thin straight line crosses the sand southwest of the church. It is flat, and it is identical in the 12a465221 control, so it predates this fix.",
+          "Altinum at c. 540: the church stands on the settlement ground at 15 (pitch lowered to 53.5 by the frame) and at 18, with no raised ground round it."
+        ],
+        "control": {
+          "head": "12a465221797a2d2bfce91207b525448af0e155d",
+          "method": "Built the regressed commit the same way and captured the level 10.56 overviews and the pitched 12.5–14 and far-field views at the same cameras, then counted screen pixels whose colour differs by more than 24 in any channel.",
+          "finding": "At Torcello the control differs from the head by 10 to 98 pixels at zooms 12.5 to 13.5, all round the cathedral: a pale raised patch covers the houses northeast of the cathedral and reaches the channel there, where the head shows the houses and the channel. The same patch shows in the distance in the San Nicolò views at 12.5 and 13. The control’s single raised overview pixels at San Nicolò and Altinum made no visible difference at any camera tried, so for those two sites the browser check confirms clean views without errors, and the relief comparison above remains the evidence that their overview tiles match the baseline."
+        }
       },
       "tests": {
         "command": "npm test",
@@ -823,12 +901,12 @@
     }
   ],
   "registryEntry": {
-    "status": "pending",
-    "reviewer": "Independent relief re-check of the c. 1100 edition (GPT Sol)",
+    "status": "passed",
+    "reviewer": "Independent relief and browser re-check of the c. 1100 edition (GPT Sol, Claude Opus)",
     "date": "2026-12-11",
     "note": {
-      "en": "The c. 540 relief and the San Nicolò relief match the baseline. At Torcello the c. 1100 change is confined to 138 above-water pixels at zoom 14. The cathedral and the affected settlement buildings pass the zoom 14 ground checks. The Chromium views and console check are pending.",
-      "it": "Il rilievo del 540 circa e quello di San Nicolò coincidono con il riferimento. A Torcello, per il 1100 circa, la modifica riguarda soltanto 138 pixel emersi al livello di zoom 14. La cattedrale e gli edifici interessati superano le verifiche di appoggio al suolo al livello di zoom 14. Restano da verificare le viste e la console in Chromium."
+      "en": "The c. 540 relief and the San Nicolò relief match the baseline. At Torcello the c. 1100 change is confined to 138 above-water pixels at zoom 14. The cathedral and the affected settlement buildings pass the zoom 14 ground checks. Headless Chromium views of Torcello, San Nicolò and the c. 540 Altinum church at working and high water show the cathedral’s walls on the ground, no raised channels or mudflats and no console or page errors.",
+      "it": "Il rilievo del 540 circa e quello di San Nicolò coincidono con il riferimento. A Torcello, per il 1100 circa, la modifica riguarda soltanto 138 pixel emersi al livello di zoom 14. La cattedrale e gli edifici interessati superano le verifiche di appoggio al suolo al livello di zoom 14. Le viste in Chromium senza interfaccia di Torcello, di San Nicolò e della chiesa di Altino del 540 circa, con acqua di riferimento e con acqua alta, mostrano i muri della cattedrale appoggiati al suolo, nessun rialzo nei canali o nelle velme e nessun errore nella console o nella pagina."
     },
     "record": "/reviews/district-audits/northern-lagoon-c1100-independent.json"
   }
