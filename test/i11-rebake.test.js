@@ -38,10 +38,14 @@ const walls = readdirSync(root).flatMap(x => readdirSync(new URL(x + '/', root))
   return Array.from({ length: layer?.length ?? 0 }, (_, i) => layer.feature(i).properties).filter(p => p.tier === 'wall')
 }))
 const drawn = (id, edition) => walls.filter(p => p.building_id === id && p.first <= edition && edition <= p.last)
-// One wall for each event that a wall cites, in the first edition it draws.
+// One wall for each event that a wall cites, in the first edition it draws. A wall of a baked edition comes first where
+// there is one: c. 1600 corrects a card it shares with them, such as the Zecca's (src/c1600-cards.js).
 const citing = new Map()
 for (const p of walls) {
-  for (const id of String(p.event_ids ?? '').split(',').filter(Boolean)) if (!citing.has(id)) citing.set(id, p)
+  for (const id of String(p.event_ids ?? '').split(',').filter(Boolean)) {
+    const known = citing.get(id)
+    if (!known || (known.first === 0.5 && p.first !== 0.5)) citing.set(id, p)
+  }
 }
 /** The dated-change row of an event in a rendered card. */
 function changeRow(html, title) {

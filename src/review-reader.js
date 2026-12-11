@@ -37,6 +37,7 @@ import { dorsoduro1846Disposition, dorsoduro1846Palette } from './dorsoduro-1846
 import { marketGrades1997, marketPlan1901, marketReport1908, marketRoof1997, sanPoloMarket1997 } from './san-polo-market-1997.js'
 import { grassiGardenDisposition } from './grassi-garden-1913.js'
 import { researchLink } from './research-links.js'
+import { c1600Surface, carriedBack } from './c1600-cards.js'
 
 export { areaReviewNotes, attributeName, cadastreCredit, gradeLegend }
 export { reviewWords } from './review-common.js'
@@ -178,6 +179,20 @@ function evidenceSection(card, locale) {
 }
 
 /** A whole feature record. @param {import('./evidence-cards/index.js').EvidenceCard} card @param {string} eraId @param {'en' | 'it'} locale */
+/**
+ * A c. 1600 card says why the wall or surface it shares with 1500 or c. 1729 stands in 1600, from the run the clicked
+ * feature belongs to (src/c1600-cards.js).
+ * @template T @param {string} eraId @param {Record<string, any>} properties @param {T} card @returns {T}
+ */
+function c1600Card(eraId, properties, card) {
+  if (eraId !== 'c1600' || !card) return card
+  if (properties.tier === 'wall' && typeof properties.evidence_id === 'string') return /** @type {T} */ (carriedBack(/** @type {any} */ (card), properties))
+  if (typeof properties.kind === 'string' && Number.isFinite(Number(properties.first))) {
+    return /** @type {T} */ (c1600Surface(/** @type {any} */ (card), { kind: properties.kind, first: Number(properties.first), last: Number(properties.last) }))
+  }
+  return card
+}
+
 function evidenceRecord(card, eraId, locale) {
   const heading = h(words[locale].sources)
   const sources = `<ul>${cardSourceLinks(card.sources, locale)}</ul>`
@@ -427,7 +442,7 @@ export function featureCard(eraId, featureId, locale, properties = {}) {
     properties.facade_id === botera1500Appearance.facadeId
     ? botera1500Appearance : undefined
   const base = featureEvidence(eraId, properties.building_id) || featureEvidence(eraId, featureId)
-  const f = pipelineEvidence(properties, base)
+  const f = c1600Card(eraId, properties, pipelineEvidence(properties, base))
   // A CTRN survey volume. A pipeline wall names its survey record too, but its evidence comes from the pipeline.
   const measured = Boolean(properties.height_source_id) && properties.height_source === 'arpav-ctrn-edifici'
   const genericMeasured = measured && f?.id === 'ordinary-building' && pipelineKind(properties) !== 'tower'

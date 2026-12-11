@@ -25,8 +25,8 @@
         "dilenardo-2025"
       ],
       "note": {
-        "en": "The first ten arcades of the Procuratie Nuove, at the Library end, stood when Scamozzi was dismissed in 1597, and twenty by 1611 (Morolli 1994, through Italian Wikipedia). c. 1600 draws the c. 1729 range cut back to ten arcades from its east end, with each arcade 3.43 m wide: the 24 m of Longhena’s seven bays in the point-cloud reconstruction of di Lenardo et al. (2025). The bay width of the main range is not measured, so the cut is inferred (C). Whether more than ten arcades stood in 1600 is open. The rest of the south side is drawn as a building site.",
-        "it": "Le prime dieci arcate delle Procuratie Nuove, verso la Libreria, erano in piedi quando Scamozzi fu allontanato nel 1597, e venti entro il 1611 (Morolli 1994, tramite Wikipedia in italiano). Il 1600 circa disegna il corpo del 1729 circa ridotto a dieci arcate dalla sua estremità orientale, ciascuna larga 3,43 m: i 24 m delle sette arcate di Longhena nella ricostruzione sulla nuvola di punti di di Lenardo et al. (2025). La larghezza delle campate del corpo principale non è misurata, perciò il taglio è dedotto (C). Resta aperto se nel 1600 fossero in piedi più di dieci arcate. Il resto del lato sud è disegnato come cantiere."
+        "en": "The first ten arcades of the Procuratie Nuove, at the Library end, stood when Scamozzi was dismissed in 1597, and twenty by 1611 (Morolli 1994, through Italian Wikipedia). c. 1600 draws the c. 1729 range cut back to ten arcades from its east end, with each arcade 3.43 m wide: the 24 m of Longhena’s seven bays in the point-cloud reconstruction of di Lenardo et al. (2025). The bay width of the main range is not measured, so the cut is inferred (C). Whether more than ten arcades stood in 1600 is open. The ten bays are drawn as a volume with a generic front: the ground-floor arcades are not modelled, so the appearance is C for the volume only. The rest of the south side is drawn as a building site.",
+        "it": "Le prime dieci arcate delle Procuratie Nuove, verso la Libreria, erano in piedi quando Scamozzi fu allontanato nel 1597, e venti entro il 1611 (Morolli 1994, tramite Wikipedia in italiano). Il 1600 circa disegna il corpo del 1729 circa ridotto a dieci arcate dalla sua estremità orientale, ciascuna larga 3,43 m: i 24 m delle sette arcate di Longhena nella ricostruzione sulla nuvola di punti di di Lenardo et al. (2025). La larghezza delle campate del corpo principale non è misurata, perciò il taglio è dedotto (C). Resta aperto se nel 1600 fossero in piedi più di dieci arcate. Le dieci campate sono disegnate come un volume con un fronte generico: le arcate del piano terra non sono modellate, perciò l’aspetto vale C solo per il volume. Il resto del lato sud è disegnato come cantiere."
       },
       "siteNote": {
         "en": "The south side of the Piazza west of the first ten arcades of the Procuratie Nuove: the old procurators’ houses were cleared in 1581–1591 and the new range was still rising, with twenty arcades by 1611. The site is marked and no building is drawn, because no plan or view of 1597–1600 shows the state of the works.",
@@ -138,8 +138,8 @@
     "arsenale-novissimo-slips-built": {
       "treatment": "after",
       "reason": {
-        "en": "The packet counts the slips of the Arsenale Novissimo complete in 1600: every group was begun by 1545, and the event’s latest date is only the c. 1729 plan because no completion year is known. c. 1600 keeps the c. 1729 Arsenale.",
-        "it": "Il pacchetto considera completi nel 1600 i tezoni dell’Arsenale Novissimo: ogni gruppo fu iniziato entro il 1545, e la data più tarda dell’evento è solo la pianta del 1729 circa perché non si conosce l’anno di completamento. Il 1600 circa mantiene l’Arsenale del 1729 circa."
+        "en": "The slips of the Arsenale Novissimo were begun in groups: San Cristoforo in 1527, the Novissima Granda and Loreto in 1544, the Novissimetta from 1545 (veneziamuseo.it). No completion year is known, and the event’s latest date is only the c. 1729 plan. Fifty-five years after the last start, c. 1600 keeps the c. 1729 slips, at C for their presence. The four Novissimetta slips had their roofs raised from 1680 to 1745, so the c. 1729 roofs drawn there stand higher than in 1600, by an amount no source gives. No wall of the slips cites this event yet, so their cards do not carry this reasoning; that is an open question (c1600-arsenale-slips).",
+        "it": "I tezoni dell’Arsenale Novissimo furono iniziati per gruppi: San Cristoforo nel 1527, la Novissima Granda e Loreto nel 1544, la Novissimetta dal 1545 (veneziamuseo.it). Non si conosce l’anno di completamento, e la data più tarda dell’evento è solo la pianta del 1729 circa. Cinquantacinque anni dopo l’ultimo avvio, il 1600 circa mantiene i tezoni del 1729 circa, con grado C per la loro presenza. I quattro tezoni della Novissimetta ebbero i tetti sopraelevati dal 1680 al 1745, perciò i tetti del 1729 circa disegnati lì stanno più in alto che nel 1600, di una misura che nessuna fonte indica. Nessun muro dei tezoni cita ancora questo evento, perciò le loro schede non riportano questo ragionamento; è una questione aperta (c1600-arsenale-slips)."
       }
     },
     "zattere-quay": {
@@ -147,6 +147,13 @@
       "reason": {
         "en": "The stone quay was decreed in 1520 and has no completion date. The bake draws the same shore in 1500 and c. 1729 and no quay line in any edition, so c. 1600 keeps that shore; the quay’s unknown extent in 1600 is recorded as an open question (c1600-quays-extent).",
         "it": "La fondamenta in pietra fu decretata nel 1520 e non ha una data di completamento. La cottura disegna la stessa riva nel 1500 e nel 1729 circa e in nessuna edizione la linea di una fondamenta, perciò il 1600 circa mantiene quella riva; l’estensione ignota della fondamenta nel 1600 è registrata come questione aperta (c1600-quays-extent)."
+      }
+    },
+    "san-francesco-di-paola-rebuilt": {
+      "treatment": "site",
+      "note": {
+        "en": "Patriarch Giovanni Trevisan laid the first stone of San Francesco di Paola in 1588 (Corner, 1758). Stringa’s Venetia of 1604 is the first to describe the church as entirely rebuilt, and it was consecrated on 19 April 1619. No source places its completion by 1600, so c. 1600 marks the works as a site and draws neither the church of 1500 nor the finished one.",
+        "it": "Il patriarca Giovanni Trevisan pose la prima pietra di San Francesco di Paola nel 1588 (Corner, 1758). La Venetia di Stringa del 1604 è la prima a descrivere la chiesa del tutto rifatta, consacrata il 19 aprile 1619. Nessuna fonte ne colloca il completamento entro il 1600, perciò il 1600 circa segna il cantiere come sito e non disegna né la chiesa del 1500 né quella compiuta."
       }
     }
   },

@@ -317,6 +317,54 @@ def outcome(before, after):
     return 'left-out'
 
 
+def without_c1600(run):
+    """The parts of a run outside slot 0.5."""
+    if not run['first'] <= C1600 <= run['last']:
+        return [run]
+    return [dict(run, last=EARLY)] * (run['first'] <= EARLY) + [dict(run, first=LATE)] * (run['last'] >= LATE)
+
+
+def give_way(buildings, project, building, water, cuts, threshold):
+    """Take slot 0.5 from each city wall that stands then and also in another edition, with its roof and ridge pieces,
+    where it lies at least `threshold` in `water`, and draw in c. 1600 alone the part of it outside `cuts` where it
+    reaches into them. Returns the building IDs left out and cut back."""
+    pieces = defaultdict(list)
+    for item in buildings:
+        pieces[item['properties']['building_id']].append(item)
+    result = {'water': [], 'cut': []}
+    keep = ('height_source', 'facade_type', 'ridge_deg', 'parcel_id', 'height_method', 'roof_form', 'roof_rise', 'event_ids')
+    for item in list(buildings):
+        props = item['properties']
+        if props['tier'] != 'wall' or 'island_area' in props:
+            continue
+        here = [run for run in runs(props) if run['first'] <= C1600 <= run['last']]
+        if not here or (here[0]['first'] == C1600 and here[0]['last'] == C1600):
+            continue
+        geometry = make_valid(project(shape(item['geometry'])))
+        if geometry.is_empty or geometry.area == 0:
+            continue
+        wet = geometry.intersects(water) and geometry.intersection(water).area / geometry.area >= threshold
+        reached = not wet and geometry.intersects(cuts) and geometry.intersection(cuts).area > 1
+        if not (wet or reached):
+            continue
+        for piece in pieces[props['building_id']]:
+            if any(run['first'] <= C1600 <= run['last'] for run in runs(piece['properties'])):
+                apply_runs(piece['properties'], [part for run in runs(piece['properties']) for part in without_c1600(run)])
+        result['water' if wet else 'cut'].append(props['building_id'])
+        if wet:
+            continue
+        variant = {**props, **{name: value for name, value in here[0].items() if name not in ('first', 'last')}}
+        rest = geometry.difference(cuts)
+        for polygon in getattr(rest, 'geoms', [rest]):
+            if polygon.geom_type == 'Polygon' and polygon.area >= MIN_AREA:
+                building(C1600, C1600, polygon, variant['height'], variant['tone'], variant['building_id'],
+                         polygon.representative_point(), base=variant.get('base', 0), wall_decimals=7,
+                         **({'evidence_id': variant['evidence_id']} if 'evidence_id' in variant else {}),
+                         **{f'{attribute}_grade': variant.get(f'{attribute}_grade', 'C') for attribute in ATTRIBUTES},
+                         **{name: variant[name] for name in keep if variant.get(name) is not None})
+    return {key: sorted(set(value)) for key, value in result.items()}
+
+
 def derive(buildings, periods, context, evidence, building, feature, cutouts, surface_rows, island_periods=(), island_inputs=None):
     """Give slot 0.5 to the runs that stand in c. 1600, draw the partial states and mark the sites. `building` and
     `feature` are the bake's wall and GeoJSON writers. `island_periods` are the island areas' dated surfaces and
@@ -432,18 +480,27 @@ def derive(buildings, periods, context, evidence, building, feature, cutouts, su
             mark(f'{event_id}-site-c1600', event_id, 'site-locator', works, treatment['siteNote'], grades)
         else:
             mark(f'{event_id}-site-c1600', event_id, treatment.get('kind', 'site-locator'), footprint, treatment['note'], grades)
+    strips = []
     for event_id, treatment in sorted(build['treatments'].items()):
         locator = treatment.get('locator')
         if not locator:
             continue
-        # A strip of the event's outline along its side towards the named place, such as San Giorgio's front towards the
-        # basin, as deep as the build gives.
+        # A strip across the whole front of the event's outline, on the side of its rectangle facing the named place, such
+        # as San Giorgio's front towards the basin, as deep as the build gives.
         outline = union_all([context.course(way) for ref in events[event_id]['geometryRef'] for way in ref.get('ways', [])])
-        ring = list((outline.exterior if outline.geom_type == 'Polygon' else outline).coords)
+        corners = list(outline.minimum_rotated_rectangle.exterior.coords)[:4]
         towards = project(Point(*locator['towards']))
-        side = min((LineString(pair) for pair in zip(ring, ring[1:])), key=towards.distance)
-        strip = outline.intersection(side.buffer(locator['depthMetres'], cap_style='flat'))
+        side = min((LineString([corners[i], corners[(i + 1) % 4]]) for i in range(4)), key=towards.distance)
+        strip = polygonal(outline.intersection(side.buffer(locator['depthMetres'], cap_style='flat')))
+        strips.append(strip)
         mark(locator['id'], event_id, 'site-locator', strip, locator['note'], locator['grades'])
+
+    # c. 1600 alone: a wall that also stands in 1500 or c. 1729 is left out where it stands at least half in open water
+    # that c. 1600 draws, and cut back where it reaches into the bare reclaimed band or a façade's works strip.
+    water = union_all([polygonal(project(shape(item['geometry']))) for item in [*periods, *island_periods]
+                       if item['properties']['kind'] == 'water' and item['properties']['first'] <= C1600 <= item['properties']['last']])
+    reclaimed = [footprint for event_id, footprint in marked.items() if build['treatments'][event_id].get('kind') == 'reclaimed']
+    trimmed = give_way(buildings, project, building, water, union_all([*reclaimed, *strips]), threshold)
 
     return dict(
         rule=build['rule'],
@@ -452,6 +509,7 @@ def derive(buildings, periods, context, evidence, building, feature, cutouts, su
         landmarkReverts=sorted(build['landmarkReverts']),
         walls={key: dict(sorted(value.items())) for key, value in sorted(counts.items())},
         surfacesBuiltBack=sorted({key[0] for key in surfaces_extended}),
+        gaveWay=trimmed,
         islands={area: dict(
             events={event_id: row['treatment'] for event_id, row in sorted(decided.get(area, {}).items())},
             landmarks=landmarks,

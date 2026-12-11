@@ -41,7 +41,7 @@ class Treatments(unittest.TestCase):
 
     def test_works_under_way_are_sites_and_the_procuratie_nuove_are_partial(self):
         for event_id in ('prigioni-nuove-built', 'san-pietro-di-castello-rebuilt', 'san-lorenzo-rebuilt',
-                         *PACKET['underWayEventIds'], 'fondamente-nove-sacche-filled'):
+                         *PACKET['underWayEventIds'], 'fondamente-nove-sacche-filled', 'san-francesco-di-paola-rebuilt'):
             self.assertEqual(self.plan[event_id], 'site', event_id)
         self.assertEqual(self.plan['procuratie-nuove-built'], 'partial')
 
@@ -49,7 +49,10 @@ class Treatments(unittest.TestCase):
         for event_id in ('rialto-stone-bridge', 'redentore-built', 'libreria-sansoviniana-built', 'zecca-rebuilt',
                          'loggetta-built', 'fabbriche-vecchie-built', 'fabbriche-nuove-built', 'san-giorgio-maggiore-church',
                          *PACKET['otherCompleteEventIds']):
-            self.assertEqual(self.plan[event_id], 'after', event_id)
+            # The packet counts San Francesco di Paola complete, but Stringa first describes it rebuilt in 1604, so the
+            # build marks it as works under way (review of 7eb2636d8).
+            if event_id != 'san-francesco-di-paola-rebuilt':
+                self.assertEqual(self.plan[event_id], 'after', event_id)
 
     def test_a_change_under_way_without_a_treatment_is_refused(self):
         build = copy.deepcopy(BUILD)
@@ -162,6 +165,36 @@ class Islands(unittest.TestCase):
         sites = c1600.island_sites(decided, ISLAND_INPUTS, [], lambda geometry: geometry)
         self.assertEqual(set(sites), {'murano/palazzo-giustinian-bishops'})
         self.assertGreater(sites['murano/palazzo-giustinian-bishops'].area, 0)
+
+
+class GiveWay(unittest.TestCase):
+    def test_slot_half_leaves_a_run_and_its_other_editions_stay(self):
+        self.assertEqual(c1600.without_c1600(run(0, 5)), [run(0, 0), run(1, 5)])
+        self.assertEqual(c1600.without_c1600(run(0.5, 1)), [run(1, 1)])
+        self.assertEqual(c1600.without_c1600(run(0, 0.5)), [run(0, 0)])
+        self.assertEqual(c1600.without_c1600(run(2, 5)), [run(2, 5)])
+
+    def wall(self, building_id, first, last, polygon, tier='wall'):
+        return {'properties': {'tier': tier, 'building_id': building_id, 'first': first, 'last': last, 'height': 9,
+                               'tone': 1, 'evidence_id': 'e1', **{f'{a}_grade': 'C' for a in c1600.ATTRIBUTES}},
+                'geometry': polygon.__geo_interface__}
+
+    def test_a_wall_in_open_water_leaves_c1600_and_one_reaching_a_cut_is_cut_back(self):
+        drawn = []
+        buildings = [self.wall('wet', 0, 5, box(0, 0, 10, 10)), self.wall('wet', 0, 5, box(1, 1, 9, 9), tier='roof'),
+                     self.wall('reaching', 0.5, 1, box(20, 0, 40, 10)), self.wall('dry', 0.5, 1, box(60, 0, 70, 10))]
+
+        def building(first, last, footprint, height, tone, building_id, anchor, **evidence):
+            drawn.append((first, last, building_id, round(footprint.area)))
+        result = c1600.give_way(buildings, lambda geometry: geometry, building, box(-5, -5, 15, 15), box(35, -5, 50, 15), 0.5)
+        self.assertEqual(result, {'water': ['wet'], 'cut': ['reaching']})
+        wet, roof, reaching, dry = (item['properties'] for item in buildings)
+        # The wet wall and its roof keep 1500 and 1846–1913 but leave slot 0.5; the reaching wall keeps c. 1729 only.
+        self.assertEqual([wet['ordinary_variants'], roof['ordinary_variants']], [[run(0, 0), run(1, 5)]] * 2)
+        self.assertEqual((reaching['first'], reaching['last']), (1, 1))
+        self.assertEqual((dry['first'], dry['last']), (0.5, 1))
+        # Its part outside the cut is drawn for c. 1600 alone.
+        self.assertEqual(drawn, [(0.5, 0.5, 'reaching', 150)])
 
 
 class Arcades(unittest.TestCase):

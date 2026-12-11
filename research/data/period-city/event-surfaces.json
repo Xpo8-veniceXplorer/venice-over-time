@@ -1468,6 +1468,48 @@
   }
  },
  {
+  "id": "san-francesco-di-paola-rebuilt-site-c1600",
+  "event": "san-francesco-di-paola-rebuilt",
+  "kind": "site-locator",
+  "first": 0.5,
+  "last": 0.5,
+  "area": "castello",
+  "title": {
+   "en": "San Francesco di Paola rebuilt",
+   "it": "Ricostruzione di San Francesco di Paola"
+  },
+  "earliest": 1588,
+  "latest": 1604,
+  "dateGrade": "C",
+  "sources": [
+   {
+    "title": "Wikipedia (it), Chiesa di San Francesco di Paola (Venezia)",
+    "url": "https://it.wikipedia.org/w/index.php?title=Chiesa_di_San_Francesco_di_Paola_(Venezia)&oldid=143221156"
+   },
+   {
+    "title": "Flaminio Corner, Notizie storiche delle chiese e monasteri di Venezia, e di Torcello (Padua, 1758), p. 77",
+    "url": "https://archive.org/details/notiziestoriched00corn/page/n124/mode/1up"
+   },
+   {
+    "title": "Francesco Sansovino, Venetia città nobilissima et singolare, enlarged by Giovanni Stringa (Venezia, 1604), Lib. II, c. 114r",
+    "url": "https://archive.org/details/bub_gb_quW_I_UcAEQC/page/n322/mode/1up"
+   }
+  ],
+  "basis": "pending",
+  "note": {
+   "en": "Patriarch Giovanni Trevisan laid the first stone of San Francesco di Paola in 1588 (Corner, 1758). Stringa’s Venetia of 1604 is the first to describe the church as entirely rebuilt, and it was consecrated on 19 April 1619. No source places its completion by 1600, so c. 1600 marks the works as a site and draws neither the church of 1500 nor the finished one.",
+   "it": "Il patriarca Giovanni Trevisan pose la prima pietra di San Francesco di Paola nel 1588 (Corner, 1758). La Venetia di Stringa del 1604 è la prima a descrivere la chiesa del tutto rifatta, consacrata il 19 aprile 1619. Nessuna fonte ne colloca il completamento entro il 1600, perciò il 1600 circa segna il cantiere come sito e non disegna né la chiesa del 1500 né quella compiuta."
+  },
+  "grades": {
+   "position": "C",
+   "footprint": "C",
+   "height": "N",
+   "roof": "N",
+   "appearance": "N",
+   "date": "C"
+  }
+ },
+ {
   "id": "san-lorenzo-rebuilt-site-c1600",
   "event": "san-lorenzo-rebuilt",
   "kind": "site-locator",

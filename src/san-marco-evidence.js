@@ -161,8 +161,10 @@ function loggettaEvidence(eraId) {
     : bi('The Loggetta stands against the east face of the Campanile on the outline OpenStreetMap maps.',
       'La Loggetta si addossa alla faccia est del Campanile sulla sagoma cartografata da OpenStreetMap.')
   return record(loggettaId, rebuilt ? bi('Loggetta, rebuilt in 1912', 'Loggetta, ricostruita nel 1912') : bi('Loggetta', 'Loggetta'),
-    bi('Sansovino’s Loggetta: three arches between paired columns, an attic with reliefs and a balustraded podium.',
-      'La Loggetta del Sansovino: tre arcate tra colonne binate, un attico con rilievi e un podio con balaustra.'), {
+    podium ? bi('Sansovino’s Loggetta: three arches between paired columns, an attic with reliefs and a balustraded podium.',
+      'La Loggetta del Sansovino: tre arcate tra colonne binate, un attico con rilievi e un podio con balaustra.')
+      : bi('Sansovino’s Loggetta: three open arches between paired columns and an attic with reliefs, before the podium of 1663.',
+        'La Loggetta del Sansovino: tre arcate aperte tra colonne binate e un attico con rilievi, prima del podio del 1663.'), {
       position: attribute(modern ? 'B' : 'C', ['today', loggettaPage], placement),
       footprint: attribute(modern ? 'B' : 'C', ['today', loggettaPage], placement),
       height: attribute('C', ['today'], bi('The 9.6 m top follows the 9 m OpenStreetMap height and the crowning balustrade. The levels of the order and attic are schematic.',
@@ -174,11 +176,14 @@ function loggettaEvidence(eraId) {
         `La Procuratoria descrive tre grandi arcate con colonne d’ordine composito, quattro nicchie con statue in bronzo, rilievi in marmo e il podio con balaustra aperto nel 1663, quando le arcate laterali divennero portali.${gate ? ' Il cancello in bronzo di Antonio Gai chiude il podio dal 1735–37.' : ''}${rebuilt ? ' Dalla ricostruzione del 1912 i fianchi sono rivestiti di marmo.' : ' I fianchi sono in laterizio fino alla ricostruzione del 1912.'}`)
         : bi('The Procuratoria describes three great arches with composite columns, four niches with bronze statues and marble reliefs. Before 1663 the three arches stood open and there was no podium, so neither the podium nor the portals of 1663 are drawn. The side walls are brick until the 1912 rebuilding.',
           'La Procuratoria descrive tre grandi arcate con colonne d’ordine composito, quattro nicchie con statue in bronzo e rilievi in marmo. Prima del 1663 le tre arcate erano aperte e il podio non esisteva, perciò né il podio né i portali del 1663 sono disegnati. I fianchi sono in laterizio fino alla ricostruzione del 1912.')),
-      date: attribute('B', [loggettaPage], rebuilt
+      // Before the podium, in c. 1600, the date follows the event register, which grades the Procuratoria's account C
+      // because no primary record is linked (research/data/period-city/events.json, loggetta-built).
+      date: attribute(podium ? 'B' : 'C', [loggettaPage], rebuilt
         ? bi('Built in 1537–1549, buried by the Campanile’s collapse on 14 July 1902 and rebuilt with its own material by 1912.',
           'Costruita nel 1537–1549, sepolta dal crollo del Campanile il 14 luglio 1902 e ricostruita con il suo materiale entro il 1912.')
         : podium ? bi('Built in 1537–1549; the podium dates from 1663.', 'Costruita nel 1537–1549; il podio risale al 1663.')
-          : bi('Built in 1537–1549; the podium of 1663 came later.', 'Costruita nel 1537–1549; il podio del 1663 venne dopo.')),
+          : bi('Built in 1537–1549, by the Procuratoria’s account; the event register grades the date C, as no primary record of the building is linked (loggetta-built). The podium of 1663 came later.',
+            'Costruita nel 1537–1549, secondo la Procuratoria; il registro degli eventi dà alla data il grado C, perché non è collegato alcun documento primario della costruzione (loggetta-built). Il podio del 1663 venne dopo.')),
     })
 }
 

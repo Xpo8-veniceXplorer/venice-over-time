@@ -200,5 +200,63 @@
       "research/notes/city/period-city-1600.md",
       "research/notes/registers/islands-minor.md"
     ]
+  },
+  {
+    "id": "c1600-arsenale-slips",
+    "areaEditions": [
+      "castello/c1600",
+      "castello/c1729"
+    ],
+    "status": "source",
+    "text": {
+      "en": "No wall of the Arsenale Novissimo’s slips cites their event (arsenale-novissimo-slips-built), so their cards give neither its start dates of 1527–1545 nor the raising of the four Novissimetta roofs in 1680–1745. c. 1600 draws the c. 1729 slips, whose Novissimetta roofs stand higher than in 1600 by an amount no source gives.",
+      "it": "Nessun muro dei tezoni dell’Arsenale Novissimo cita il loro evento (arsenale-novissimo-slips-built), perciò le loro schede non riportano né gli avvii del 1527–1545 né il sopralzo dei quattro tetti della Novissimetta nel 1680–1745. Il 1600 circa disegna i tezoni del 1729 circa, i cui tetti della Novissimetta stanno più in alto che nel 1600 di una misura che nessuna fonte indica."
+    },
+    "settle": {
+      "en": "Trace the slips of San Cristoforo, the Novissima Granda, Loreto and the Novissimetta on Maffioletti’s plan of 1798 or a dated survey, give the event their outlines, and find a dated record of the Novissimetta roofs before 1680.",
+      "it": "Tracciare i tezoni di San Cristoforo, della Novissima Granda, di Loreto e della Novissimetta sulla pianta di Maffioletti del 1798 o su un rilievo datato, dare all’evento le loro sagome e trovare un documento datato dei tetti della Novissimetta prima del 1680."
+    },
+    "notes": [
+      "research/notes/city/period-city-1600.md"
+    ]
+  },
+  {
+    "id": "c1600-zecca-event",
+    "areaEditions": [
+      "san-marco/c1600",
+      "san-marco/c1729",
+      "san-marco/1846"
+    ],
+    "status": "source",
+    "text": {
+      "en": "The tile of the Zecca (osm-4310036220-7d6cd0d7228a44fc) cites the Library’s construction (libreria-sansoviniana-built) from c. 1729 to 1913, because the Zecca’s own event (zecca-rebuilt) has no outline. c. 1600’s card gives the Zecca its own event; the later editions’ cards still date it by the Library.",
+      "it": "Il tassello della Zecca (osm-4310036220-7d6cd0d7228a44fc) cita la costruzione della Libreria (libreria-sansoviniana-built) dal 1729 circa al 1913, perché l’evento proprio della Zecca (zecca-rebuilt) non ha una sagoma. La scheda del 1600 circa dà alla Zecca il suo evento; le schede delle edizioni successive la datano ancora con la Libreria."
+    },
+    "settle": {
+      "en": "Give zecca-rebuilt the Zecca’s outline and re-bake, so every edition’s card dates it by its own event; this changes the accepted editions’ cards.",
+      "it": "Dare a zecca-rebuilt la sagoma della Zecca e ricuocere, perché la scheda di ogni edizione la dati con il suo evento; ciò modifica le schede delle edizioni accettate."
+    },
+    "notes": [
+      "research/notes/city/period-city-1600.md"
+    ]
+  },
+  {
+    "id": "c1600-gaggiandre-slips",
+    "areaEditions": [
+      "castello/c1600",
+      "castello/c1729"
+    ],
+    "status": "source",
+    "text": {
+      "en": "The Gaggiandre’s two covered slips of 1568–1573 open onto the water, but the walls drawn there in c. 1729, and so in c. 1600, are closed volumes with house fronts and windows, and their cards give a housing type’s appearance.",
+      "it": "Le due tettoie acquatiche delle Gaggiandre del 1568–1573 si aprono sull’acqua, ma i muri disegnati lì nel 1729 circa, e quindi nel 1600 circa, sono volumi chiusi con fronti e finestre da abitazione, e le loro schede danno l’aspetto di un tipo abitativo."
+    },
+    "settle": {
+      "en": "Draw the slips as open-fronted sheds on their piers, or grade their appearance D with the reason, in every edition from c. 1600; this changes the accepted c. 1729 Castello.",
+      "it": "Disegnare le tettoie come capannoni aperti sui loro pilastri, o dare all’aspetto il grado D con la ragione, in ogni edizione dal 1600 circa; ciò modifica il Castello del 1729 circa già accettato."
+    },
+    "notes": [
+      "research/notes/city/period-city-1600.md"
+    ]
   }
 ]

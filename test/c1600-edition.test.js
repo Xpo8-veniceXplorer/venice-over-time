@@ -35,6 +35,10 @@ import boats1500 from '../research/data/boats/1500.json' with { type: 'json' }
 import boatsC1600 from '../research/data/boats/c1600.json' with { type: 'json' }
 import boatsC1729 from '../research/data/boats/c1729.json' with { type: 'json' }
 import { boatEditionIds } from '../src/boat-records.js'
+import { featureCard } from '../src/review-reader.js'
+import { c1600Surface, carryBackNote } from '../src/c1600-cards.js'
+import { editions as catalogEditions } from '../src/catalog.js'
+import sanMarcoC1729 from '../research/data/period-city/c1600.json' with { type: 'json' }
 import { appearanceFor } from '../src/period-materials.js'
 import { basilicaId, dogesPalaceId, loggettaId, piazzettaColumnsId } from '../src/san-marco-models.js'
 import cutouts from '../research/data/period-city/landmark-cutouts.json' with { type: 'json' }
@@ -336,4 +340,70 @@ test('c. 1600 has boats of the types in use in 1600, between the densities of 15
   const shipped = JSON.parse(read('public/city/boats/c1600.json'))
   assert.equal(shipped.edition, 'c1600')
   assert.ok(shipped.boats.length > 2000)
+})
+
+// The 24 walls the independent review of 7eb2636d8 sampled in San Marco and Castello.
+const reviewSample = ["roof-epfl1808-9956-block-f6026a77bfd4f6d6", "roof-epfl1808-10100-block-b2a0a2d239f6ea28", "roof-epfl1808-935-block-c84b6ae1bad274c8", "roof-epfl1808-11723-block-db1a4d1aa57a78e6", "roof-epfl1808-14813-block-10369d4c21b5780d", "roof-epfl1808-8605-block-e039fe0d8463911c", "osm-8136903510-a105f13634df534a", "roof-epfl1808-7657-block-329944897cc8ead9", "roof-epfl1808-14946-block-f07d4503ac5a4253", "roof-epfl1808-6552-block-960fccf455f8a511", "roof-epfl1808-12169-block-8aae6960764c7046", "osm-19269850-bb8ff4f4f053c5a4", "roof-epfl1808-6179-block-a84ee9e2feda41ff", "roof-epfl1808-8981-block-1f81639b88ac5f38", "roof-epfl1808-6298-block-a84ee9e2feda41ff", "roof-epfl1808-6051-block-a2993a45a774d5bb", "roof-epfl1808-10149-block-5fb2f78bc29fcb87", "roof-epfl1808-8810-way-4121-block-636d618103a6d789", "roof-epfl1808-6279-block-a84ee9e2feda41ff", "roof-epfl1808-7567-block-b3dea41e6974cf9b", "roof-epfl1808-8688-block-4d97c0688aff7f63", "roof-epfl1808-9871-block-fc0b20c45e6aa2ad", "roof-epfl1808-7457-block-eacd7be8f8c80e87", "roof-epfl1808-7546-block-fef56665703d8332"]
+
+test('a c. 1600 wall card says why the wall stands in 1600, with its date at C at most', () => {
+  for (const id of reviewSample) {
+    const p = standing(id)[0]
+    assert.ok(p, id)
+    for (const [locale, reason] of [['en', /no dated change (between them|after 1600) touches its site/], ['it', /nessun cambiamento datato/]]) {
+      const html = featureCard('c1600', 'ordinary-building', locale, p)
+      assert.match(html, reason, `${id} ${locale}`)
+    }
+  }
+  // The three runs a wall of c. 1600 can belong to, and a piece drawn for c. 1600 alone.
+  const form = { en: 'Building from the 1808 cadastre', it: 'Edificio dal catasto del 1808' }
+  assert.match(carryBackNote(0.5, 5, form).en, /first stands in c\. 1729 \(“Building from the 1808 cadastre”/)
+  assert.match(carryBackNote(0, 1, form).en, /stands in both 1500 and c\. 1729/)
+  assert.match(carryBackNote(0, 0.5, form).en, /keeps the 1500 state here/)
+  assert.equal(carryBackNote(0.5, 0.5, form), undefined)
+})
+
+test('the c. 1600 cards of the San Marco and Castello review read as the evidence allows', () => {
+  // The edition note says what was compared, not a check against plans of 1597–1630.
+  assert.doesNotMatch(sanMarcoC1729.editionNote.note.en, /checked against plans/)
+  assert.match(sanMarcoC1729.editionNote.note.en, /Arzenti.*Scolari.*after 1631/)
+  assert.match(catalogEditions('it').find(({ id }) => id === 'c1600').depiction ?? sanMarcoC1729.editionNote.note.it, /Arzenti/)
+  // A site locator grades its outline C and the building it does not draw N; open water has no height; a surface
+  // carried back from c. 1729 shows its appearance at C at most.
+  const card = id => featureEvidence('c1600', id)
+  const theatre = c1600Surface(card('teatro-san-moise-built-site'), { kind: 'site-locator', first: 0, last: 0.5 })
+  assert.deepEqual(['footprint', 'height', 'roof', 'appearance'].map(a => theatre.attributes[a].grade), ['C', 'N', 'N', 'N'])
+  const dock = c1600Surface(card('arsenale-before-dry-docks-c1729'), { kind: 'water', first: 0.5, last: 1 })
+  assert.equal(dock.attributes.height.grade, 'N')
+  const rio = c1600Surface(card('rio-de-castelo'), { kind: 'water', first: 0.5, last: 1 })
+  assert.deepEqual([rio.attributes.height.grade, rio.attributes.appearance.grade], ['N', 'C'])
+  assert.match(featureCard('c1600', 'teatro-san-moise-built-site', 'en', { kind: 'site-locator', first: 0, last: 0.5 }), /does not apply/)
+  // The Zecca's card dates it by its own event, not the Library's on the next site.
+  const zecca = standing('osm-4310036220-7d6cd0d7228a44fc')[0]
+  const html = featureCard('c1600', 'ordinary-building', 'en', zecca)
+  assert.match(html, /Zecca rebuilt by Sansovino/)
+  assert.doesNotMatch(html, /Libreria Sansoviniana built on the Piazzetta/)
+  // The Loggetta has no podium in its introduction and its date is C, as the event register grades it.
+  const loggetta = featureEvidence('c1600', loggettaId)
+  assert.doesNotMatch(loggetta.note.en, /balustraded podium\./)
+  assert.equal(loggetta.attributes.date.grade, 'C')
+  assert.equal(featureEvidence('c1729', loggettaId).attributes.date.grade, 'B')
+  // The Procuratie Nuove's card says the ten arcades are drawn as a volume.
+  assert.match(build.treatments['procuratie-nuove-built'].note.en, /arcades are not modelled/)
+})
+
+test('c. 1600 leaves out what it cannot draw: walls in open water, the façade works and the bare Fondamente Nove band', () => {
+  const { gaveWay } = overrides.c1600
+  // The two volumes in the water before San Giorgio's harbour wall stand in 1500 and c. 1729, not in c. 1600.
+  for (const id of ['osm-21069800-7490a7aec69609a9', 'osm-21069800-cf5915124a271ac6']) {
+    assert.ok(gaveWay.water.includes(id), id)
+    assert.deepEqual(standing(id), [], id)
+    assert.ok(standing(id, editionSlot('c1729')).length && standing(id, editionSlot('1500')).length, id)
+  }
+  // San Giorgio's church gives way to the façade strip, which spans its front.
+  assert.ok(gaveWay.cut.includes('osm-8136074632-5e5380cbdfa68671'))
+  assert.ok(standing('osm-8136074632-5e5380cbdfa68671').every(p => p.first === slot && p.last === slot))
+  // San Francesco di Paola, begun in 1588 and described as rebuilt only in 1604, is a works site.
+  assert.equal(build.treatments['san-francesco-di-paola-rebuilt'].treatment, 'site')
+  assert.ok(surfaceAt('san-francesco-di-paola-rebuilt-site-c1600'))
+  assert.ok(!walls.some(p => p.first <= slot && slot <= p.last && String(p.event_ids ?? '').includes('san-francesco-di-paola-rebuilt')))
 })
