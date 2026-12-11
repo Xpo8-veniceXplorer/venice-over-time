@@ -86,5 +86,93 @@
       "en": "Publisher record for M. Shane Bjornlie’s edition and translation. Consulted for identification.",
       "it": "Scheda editoriale dell’edizione con traduzione di M. Shane Bjornlie, consultata per l’identificazione."
     }
+  },
+  {
+    "url": "https://archive.org/details/cataloguegnr48fran/page/394/mode/1up",
+    "title": "Catalogue général, supplément de Metz (1933), p. 394",
+    "holder": "Internet Archive",
+    "type": "book",
+    "rights": "unverified",
+    "note": {
+      "en": "Entry 1154 identifies the former Salis no. 8 and describes its Rule and Venetian annals.",
+      "it": "La scheda 1154 identifica il già n. 8 Salis e descrive la Regola e gli annali veneziani."
+    }
+  },
+  {
+    "url": "https://ccfr.bnf.fr/portailccfr/ark:/16871/004D48050562",
+    "title": "Metz, manuscrit 1154",
+    "holder": "Bibliothèque nationale de France / CCFr",
+    "type": "archive",
+    "rights": "holder",
+    "note": {
+      "en": "Municipal manuscript catalogue with the Salis provenance and the catalogue foliation and dating.",
+      "it": "Catalogo dei manoscritti civici con la provenienza Salis, la cartulazione e la datazione del catalogo."
+    }
+  },
+  {
+    "url": "https://arca.irht.cnrs.fr/ark:/63955/md81wd376c8s",
+    "title": "Metz, Médiathèque Verlaine, 1154",
+    "holder": "Médiathèque Verlaine de Metz / IRHT",
+    "type": "archive",
+    "rights": "holder",
+    "note": {
+      "en": "Codex record naming the former shelfmark and the direct, complete colour photography in 2017.",
+      "it": "Scheda del codice con l’antica segnatura e la ripresa diretta integrale a colori del 2017."
+    }
+  },
+  {
+    "url": "https://arca.irht.cnrs.fr/iiif/65926/canvas/canvas-2205483/view",
+    "title": "Metz MS 1154, fol. 1r",
+    "holder": "Médiathèque Verlaine de Metz / IRHT",
+    "type": "image",
+    "rights": "holder",
+    "note": {
+      "en": "The Rule records the date May 1157. The manifest gives CC BY-NC 3.0.",
+      "it": "La Regola reca la data del maggio 1157. Il manifesto indica la licenza CC BY-NC 3.0."
+    }
+  },
+  {
+    "url": "https://arca.irht.cnrs.fr/iiif/65926/canvas/canvas-2205631/view",
+    "title": "Metz MS 1154, fol. 75r",
+    "holder": "Médiathèque Verlaine de Metz / IRHT",
+    "type": "image",
+    "rights": "holder",
+    "note": {
+      "en": "The closing verses of the Rule correspond to fol. 72 in the printed catalogue. The manifest gives CC BY-NC 3.0.",
+      "it": "I versi finali della Regola corrispondono alla c. 72 del catalogo a stampa. Il manifesto indica la licenza CC BY-NC 3.0."
+    }
+  },
+  {
+    "url": "https://arca.irht.cnrs.fr/iiif/65926/canvas/canvas-2205634/view",
+    "title": "Metz MS 1154, fol. 76v",
+    "holder": "Médiathèque Verlaine de Metz / IRHT",
+    "type": "image",
+    "rights": "holder",
+    "note": {
+      "en": "The opening lines date the founding to 421. The later entry for 1177 names the Annunciation. The manifest gives CC BY-NC 3.0.",
+      "it": "Le prime righe datano la fondazione al 421. La voce successiva per il 1177 nomina l’Annunciazione. Il manifesto indica la licenza CC BY-NC 3.0."
+    }
+  },
+  {
+    "url": "https://api.irht.cnrs.fr/ark:/63955/fpuoi9rqhenq/manifest.json",
+    "title": "Metz MS 1154, complete IIIF facsimile",
+    "holder": "Médiathèque Verlaine de Metz / IRHT",
+    "type": "dataset",
+    "rights": "holder",
+    "note": {
+      "en": "The manifest identifies the leaves and gives CC BY-NC 3.0 with credit to the Médiathèque Verlaine de Metz.",
+      "it": "Il manifesto identifica le carte e indica CC BY-NC 3.0 con attribuzione alla Médiathèque Verlaine de Metz."
+    }
+  },
+  {
+    "url": "https://digi.vatlib.it/view/MSS_Vat.lat.5273/0023",
+    "title": "Vat. lat. 5273, fol. 8r",
+    "holder": "Biblioteca Apostolica Vaticana",
+    "type": "image",
+    "rights": "holder",
+    "note": {
+      "en": "The right column gives the year 421 before the doge list, corresponding to the apparatus of MGH SS 14, p. 70.",
+      "it": "La colonna destra dà il 421 prima dell’elenco dei dogi, come nell’apparato di MGH SS 14, p. 70."
+    }
   }
 ]
