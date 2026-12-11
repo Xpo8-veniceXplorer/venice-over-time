@@ -102,8 +102,9 @@ test('reed fish fences stand wholly on the tidal flats, never on land or in or a
     for (const feature of fences) {
       const line = feature.geometry.coordinates.map(toLocal)
       for (const point of along(line)) assert.equal(cellAt(working[edition], point)?.cls, 'mudflat', `${edition} ${feature.properties.id}`)
+      // Each end is rounded to 1e-7 degrees, about a centimetre.
       const length = Math.hypot(line[1][0] - line[0][0], line[1][1] - line[0][1])
-      assert.ok(W.fishFences.lengthsM.some(value => Math.abs(value - length) < 0.01) && feature.properties.length === Math.round(length), feature.properties.id)
+      assert.ok(W.fishFences.lengthsM.some(value => Math.abs(value - length) < 0.02) && feature.properties.length === Math.round(length), feature.properties.id)
     }
     // Apart, so they read as separate enclosures.
     const centres = fences.map(({ geometry }) => geometry.coordinates.map(toLocal)).map(([a, b]) => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2])
@@ -116,7 +117,9 @@ test('reed fish fences stand wholly on the tidal flats, never on land or in or a
 
 test('gardens, the vineyard and pens stand on firm ground inside their nucleus, clear of the sites, the buildings and each other', () => {
   for (const edition of editions) {
-    const anchors = new Map(data.nuclei.map(({ id, anchors: points }) => [id, (points ?? []).map(({ coordinate }) => toLocal(coordinate))]))
+    // An edition may place a nucleus from anchors of its own.
+    const anchors = new Map(data.nuclei.map(({ id, anchors: points, editions: states }) =>
+      [id, (states[edition]?.anchors ?? points ?? []).map(({ coordinate }) => toLocal(coordinate))]))
     const drawn = groups(edition).map(({ properties }) => properties.setting)
     const distance = (point, id) => Math.min(...anchors.get(id).map(([x, y]) => Math.hypot(point[0] - x, point[1] - y)))
     const reach = new Map(groups(edition).map(({ properties }) => [properties.setting, properties.reach_m]))
@@ -126,7 +129,11 @@ test('gardens, the vineyard and pens stand on firm ground inside their nucleus, 
         if (geometry.type === 'Polygon' || geometry.type === 'MultiPolygon') for (const [outer] of local(geometry)) sites.push([properties.id, outer])
       }
     }
-    for (const { id, polygon } of data.parameters.neverZones) sites.push([id, polygon.map(toLocal)])
+    for (const { id, polygon } of [...data.parameters.neverZones, ...(data.parameters[edition].neverZones ?? [])]) sites.push([id, polygon.map(toLocal)])
+    // At c. 1000 the discs of the lagoon model where no house stood before 1000.
+    const E = data.parameters[edition]
+    const discs = (E.neverBefore1000 ? JSON.parse(read(E.neverBefore1000.file))[E.neverBefore1000.key] : [])
+      .map(([id, centre, radius]) => ({ id, centre: toLocal(centre), radius }))
     const plots = of(edition, ({ kind }) => kind === 'open-plot')
     const others = of(edition, ({ kind }) => ['roof-unit', 'landing', 'open-plot'].includes(kind)).map(feature => ({ id: feature.properties.id, ring: ringOf(feature) }))
     for (const feature of plots) {
@@ -143,6 +150,9 @@ test('gardens, the vineyard and pens stand on firm ground inside their nucleus, 
         const [ow, os, oe, on] = box(outer)
         if (ow > e + 2 || oe < w - 2 || os > n + 2 || on < s - 2) continue
         assert.ok(!meet(ring, outer) && gap(ring, outer) >= 1.9, `${edition} ${p.id} keeps clear of ${id}`)
+      }
+      for (const { id, centre: [x, y], radius } of discs) {
+        assert.ok(along(ring).every(([px, py]) => Math.hypot(px - x, py - y) > radius + 1.9), `${edition} ${p.id} keeps clear of ${id}`)
       }
       for (const other of others) {
         if (other.id === p.id) continue
@@ -182,7 +192,8 @@ test('each nucleus draws its boats, fences, gardens and pens from the households
     }
     const { waterAndYards: summary } = outputs[edition].summary
     assert.equal(summary.underWay.placed, of(edition, ({ item }) => item === 'boat-under-way').length)
-    assert.equal(summary.underWay.target, W.underWay[edition]?.value ?? 0)
+    // c. 1000 has two groups under way, round Rialto and at Torcello.
+    assert.equal(summary.underWay.target, [W.underWay[edition] ?? []].flat().reduce((sum, { value }) => sum + value, 0))
     assert.ok(summary.underWay.placed <= summary.underWay.target)
     assert.deepEqual(summary.shipsRange, W.ships[edition]?.range ?? [0, 0])
     assert.equal(summary.boats.placed, of(edition, ({ item }) => item === 'boat').length)
@@ -193,13 +204,17 @@ test('each nucleus draws its boats, fences, gardens and pens from the households
   assert.ok(of('c840', ({ item }) => item === 'ship').every(({ properties }) => ['olivolo', 'ducal-centre-houses'].includes(properties.setting)))
 })
 
-test('no salt pan is drawn before 958', () => {
+test('no salt pan is drawn before 958, and at c. 1000 the settlement counts the terrain’s complexes and draws none of its own', () => {
   assert.equal(W.saltPans.firstRecordYear, 958)
   assert.equal(W.saltPans.drawn, false)
   const years = Object.fromEntries(timeline('en').map(era => [era.id, era.year]))
   for (const edition of editions) {
-    assert.ok(years[edition] < W.saltPans.firstRecordYear, edition)
-    assert.equal(outputs[edition].summary.waterAndYards.saltPans, 0)
+    // The c. 1000 terrain draws one complex at the edge of the Rialto group and three at Murano.
+    if (edition === 'c1000') assert.equal(outputs[edition].summary.waterAndYards.saltPans, 4)
+    else {
+      assert.ok(years[edition] < W.saltPans.firstRecordYear, edition)
+      assert.equal(outputs[edition].summary.waterAndYards.saltPans, 0)
+    }
     assert.deepEqual(of(edition, properties => Object.values(properties).some(value => typeof value === 'string' && /salt/i.test(value))), [], edition)
   }
 })
@@ -232,7 +247,7 @@ test('the placement moors boats at the landings, keeps fences on the flats and p
         types: [{ id: 'logboat', lengthM: 6.4, beamM: 0.7, freeboardM: 0.3, share: 1 }] },
       ships: { count: { island: 1 }, types: [{ id: 'coaster', lengthM: 11, beamM: 3.6, freeboardM: 1, mastM: 8 }], offBankM: [2.5, 6], gapM: 1.5,
         sampleM: 6, reachM: 400 },
-      underWay: { count: 2, nuclei: ['island'], offshoreM: [8, 12], clearM: 2, spacingM: 40, sampleM: 15, reachM: 400 },
+      underWay: [{ count: 2, nuclei: ['island'], offshoreM: [8, 12], clearM: 2, spacingM: 40, sampleM: 15, reachM: 400 }],
       fences: { householdsPerFence: 4, lengthsM: [20, 30], offshoreM: [5], spacingM: 25, keepClearM: 6, beyondReachM: 150, sampleM: 10 },
       gardens: { perHousehold: 1, widthsM: [6], lengthsM: [6] },
       pens: { householdsPerPen: 4, footprintM: [4, 5] },
