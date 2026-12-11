@@ -115,6 +115,8 @@ export function lidoSanNicolo(eraId) {
     id: romanesque ? lidoSanNicoloIds.romanesque : lidoSanNicoloIds.church,
     coordinate: sanNicoloFront,
     bearing: sanNicoloBearing,
+    // A click on the model opens its card (src/lido-evidence.js) through the landmark picker.
+    pickable: true,
     build: (/** @type {boolean} */ overview) => {
       const g = new LandmarkGeometry(overview)
       if (romanesque) monastery1500(g)

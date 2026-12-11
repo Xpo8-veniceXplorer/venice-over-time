@@ -1,9 +1,12 @@
 import assert from 'node:assert/strict'
-import { readFileSync, readdirSync } from 'node:fs'
+import { existsSync, readFileSync, readdirSync } from 'node:fs'
 import test from 'node:test'
 import { landmarkDefinitions } from '../src/city-landmarks.js'
 import { featureEvidence } from '../src/city-evidence.js'
+import { featureCard } from '../src/review-reader.js'
 import { lidoSanNicoloStates } from '../src/lido-san-nicolo.js'
+import { VectorTile } from '@mapbox/vector-tile'
+import Pbf from 'pbf'
 import { insideRing, tileFeatures } from './support/tile-walls.js'
 
 const read = (/** @type {string} */ path) => JSON.parse(readFileSync(new URL('../' + path, import.meta.url), 'utf8'))
@@ -28,6 +31,28 @@ const inEdition = (/** @type {string} */ era) => walls.filter(wall => wall.first
 const standing = (/** @type {string} */ era) => inEdition(era).filter(wall => wall.height_source !== 'period-city-blocks')
 const units = (/** @type {string} */ era, /** @type {string} */ group) => inEdition(era).filter(wall => wall.building_id.startsWith(`island-block-lido-${group}`))
 const ids = (/** @type {string} */ era) => new Set(standing(era).map(wall => wall.building_id))
+/** The outer rings of the snapshot's beaches, airfield, sports grounds and parks over the Lido (public/modern/14). */
+function openLand() {
+  const rings = []
+  for (let x = 8751; x <= 8757; x++) for (let y = 5864; y <= 5871; y++) {
+    const url = new URL(`../public/modern/14/${x}/${y}.pbf`, import.meta.url)
+    if (!existsSync(url)) continue
+    const tile = new VectorTile(new Pbf(new Uint8Array(readFileSync(url))))
+    for (const name of ['landcover', 'landuse', 'aeroway']) {
+      const layer = tile.layers[name]
+      for (let i = 0; layer && i < layer.length; i++) {
+        const feature = layer.feature(i)
+        const { class: kind, subclass } = feature.properties
+        if (!(kind === 'sand' || kind === 'pitch' || kind === 'stadium' || kind === 'aerodrome' || kind === 'apron' ||
+          subclass === 'beach' || subclass === 'park' || subclass === 'golf_course')) continue
+        const { geometry } = feature.toGeoJSON(x, y, 14)
+        if (geometry.type === 'Polygon') rings.push(geometry.coordinates[0])
+        else if (geometry.type === 'MultiPolygon') for (const polygon of geometry.coordinates) rings.push(polygon[0])
+      }
+    }
+  }
+  return rings
+}
 const insideAny = (/** @type {any} */ wall, /** @type {[number, number][]} */ ring) => wall.rings.flat().some((/** @type {[number, number]} */ point) => insideRing(point, ring))
 
 test('the Grand Hotel des Bains, built in 1899–1900, is absent in c. 1886 and stands in 1913 at its dated height', () => {
@@ -49,12 +74,15 @@ test('from 1846 to c. 1886 the Lido draws only Malamocco’s old core and Santa 
   }
 })
 
-test('Malamocco is a block group on its old core in 1500 and c. 1729, with only its dated buildings as outlines', () => {
+test('Malamocco is a block group on its old core in 1500, c. 1729 and 1913, with only its dated buildings as outlines', () => {
   const core = lido.editions['1846'].builtExtent.coordinates[0]
-  for (const era of ['1500', 'c1729']) {
+  for (const era of ['1500', 'c1729', '1913']) {
     const village = units(era, 'malamocco-village')
     assert.ok(village.length > 100, era)
-    assert.ok(village.every(wall => insideAny(wall, core) && wall.footprint_grade === 'D'), era)
+    // The village's place is inferred (C); its perimeter on today's canals and streets is a placeholder (D).
+    assert.ok(village.every(wall => insideAny(wall, core) && wall.position_grade === 'C' && wall.footprint_grade === 'D'), era)
+  }
+  for (const era of ['1500', 'c1729']) {
     assert.deepEqual([...ids(era)].sort(), [...lido.editions[era].keep].sort(), era)
   }
 })
@@ -66,17 +94,25 @@ test('churches and the bell tower take their own heights, never the house storey
     assert.ok(standing(era).filter(wall => wall.building_id === malamoccoChurch).every(wall => wall.height_grade === 'C'), era)
   }
   assert.deepEqual(heightOf('c1729', smeChurch), [7.25])
+  // Their cards say the height comes from a dated source, not from the storey rule (review round 2, S5).
+  const [church] = standing('1500').filter(wall => wall.building_id === malamoccoChurch)
+  const card = featureCard('1500', 'ordinary-building', 'en', church)
+  assert.match(card, /Building with a height from a dated source/)
+  assert.doesNotMatch(card, /height from the storey rule/)
+  // A wall whose Today height is carried back says so.
+  const [house] = standing('1846').filter(wall => wall.building_id !== smeChurch && wall.building_id !== malamoccoTower)
+  assert.match(featureCard('1846', 'ordinary-building', 'en', house), /carried back from its Today outline and height/)
   // The older tower of 1500 is held; Levi's seventeenth-century tower stands at 19 m from c. 1729.
   assert.ok(!ids('1500').has(malamoccoTower))
   for (const era of ['c1729', '1846', 'c1886', '1913', '1997']) assert.deepEqual(heightOf(era, malamoccoTower), [19], era)
 })
 
 test('1913 keeps a modern outline only where a dated source identifies the building, and traces the rest from the plan', () => {
-  const core = lido.editions['1913'].builtExtent.coordinates[0]
-  const named = new Set(lido.editions['1913'].keep)
-  assert.equal(named.size, 11)
-  const others = standing('1913').filter(wall => !named.has(wall.building_id) && !insideAny(wall, core))
-  assert.deepEqual(others.map(wall => wall.building_id), [])
+  // Every single outline is identified: no built extent admits unidentified outlines, Malamocco's included.
+  assert.ok(!('builtExtent' in lido.editions['1913']))
+  assert.deepEqual([...ids('1913')].sort(), [...lido.editions['1913'].keep].sort())
+  assert.ok(ids('1913').has(malamoccoChurch) && ids('1913').has(malamoccoTower))
+  assert.ok(units('1913', 'malamocco-village').length > 100)
   // The plan's lost buildings are whole traced groups, the Stabilimento and the Colonia among them, dated B by the plan.
   for (const group of ['plan-buildings', 'bathing-cabins', 'stabilimento-dei-bagni', 'colonia-bagni-marini']) {
     const drawn = units('1913', group)
@@ -93,6 +129,11 @@ test('1997 draws its dated buildings singly and the Landsat scene’s built-up l
   assert.ok(built.every(wall => wall.position_grade === 'C' && wall.footprint_grade === 'D'))
   // None stands on the MOSE widening or the San Nicolò jetty, and none before or after 1997.
   assert.ok(built.every(wall => wall.first === 6 && wall.last === 6))
+  // None stands on the open land the snapshot maps: beaches, the airfield, sports grounds and parks.
+  const open = openLand()
+  assert.ok(open.length > 20)
+  const onOpen = built.filter(wall => open.some(ring => insideRing([wall.building_lon, wall.building_lat], ring)))
+  assert.deepEqual(onOpen.map(wall => wall.building_id), [])
   // Today draws the whole stock, less the survey outlines that San Nicolò's model replaces.
   assert.ok(ids('today').size > 4000)
 })
@@ -128,4 +169,9 @@ test('San Nicolò al Lido is drawn in every edition from 1500 in the state the d
   // The c. 1346 ground patch is not carried forward, and 1500 draws the Romanesque basilica, not the church of 1627.
   assert.equal(landmarkDefinitions('1500').find(({ id }) => id.startsWith('lido-san-nicolo'))?.id, 'lido-san-nicolo-1500')
   assert.equal(landmarkDefinitions('c1729').find(({ id }) => id.startsWith('lido-san-nicolo'))?.id, 'lido-san-nicolo')
+  for (const era of ['1500', 'today']) {
+    const site = landmarkDefinitions(era).find(({ id }) => id.startsWith('lido-san-nicolo'))
+    assert.equal(site?.pickable, true, era)
+    assert.match(featureEvidence(era, site.id).form.en, /San Nicolò al Lido/, era)
+  }
 })

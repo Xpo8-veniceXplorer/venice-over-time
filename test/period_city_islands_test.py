@@ -238,6 +238,11 @@ class DatedInput(unittest.TestCase):
             (dict(area='murano', editions={'1846': entry(heights={'island-ctrn-a': dict(HEIGHT, sources=['elsewhere'])})}), 'heights must map'),
             (dict(area='murano', editions={'1846': entry(heights={'island-ctrn-a': dict(HEIGHT, note={'en': 'x'})})}), 'heights must map'),
             (dict(area='murano', editions={'1846': entry(heights={'island-ctrn-elsewhere': HEIGHT})}), 'heights names IDs outside'),
+            # Malformed source lists are reported, not raised as a TypeError (review round 2, S10).
+            (dict(area='murano', editions={'1846': entry(sources=None, heights={'island-ctrn-a': HEIGHT})}), 'cite its sources'),
+            (dict(area='murano', editions={'1846': entry(sources=None, heights={'island-ctrn-a': HEIGHT})}), 'heights must map'),
+            (dict(area='murano', editions={'1846': entry(heights={'island-ctrn-a': dict(HEIGHT, sources=[{'id': 'dated-plan'}])})}),
+             'heights must map'),
             (dict(area='murano', editions={'1846': entry(landmarks=['murano-donato'])}), 'landmarks must map'),
             (dict(area='murano', editions={'1846': entry(remove=['island-ctrn-elsewhere'])}), 'outside the murano stock'),
             (dict(area='murano', editions={'1846': entry(builtExtent=mapping(box(12.40, 45.48, 12.42, 45.49)))}),

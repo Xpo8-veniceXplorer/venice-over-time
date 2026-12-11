@@ -5,12 +5,13 @@ research/data/islands/lido.json, keeping each edition's note, grades, sources, h
 and group's label, note, grades, sources, storeys and type as they are written there by hand.
 
 - Malamocco's old core: the three blocks of houses round the church that Denaix's sheet 33 draws in 1809–1811 (a
-  presence check; nothing is traced from it), bounded by today's canals and streets. In 1500 and c. 1729 its blocks are
-  a block group; from 1846 to 1913 its modern outlines stand.
+  presence check; nothing is traced from it), bounded by today's canals and streets. In 1500, c. 1729 and 1913 its
+  blocks are a block group; from 1846 to c. 1886 its modern outlines stand, as the register's open baseline.
 - 1913: the buildings Baedeker's plan of the Lido prints (public domain), fitted on four points, are block groups:
   the Stabilimento dei Bagni and the Colonia Bagni Marini where the plan names them, the bathing cabins on the beach
   and the other buildings. Modern outlines stand only where a dated source identifies the building.
-- 1997: the built-up land of the Landsat 5 scene of 17 September 1997, 30 m pixels, within today's blocks.
+- 1997: the built-up land of the Landsat 5 scene of 17 September 1997, 30 m pixels, within today's blocks, less the
+  open land the snapshot maps.
 - Dated land and water: the San Nicolò jetty before 1878, its MOSE widening, the Alberoni jetty before 1839, the
   Batteria Rocchetta's moat before 1849 and the modern swimming pools.
 
@@ -64,6 +65,9 @@ JETTY_LINE = [(12.40075, 45.42953), (12.40325, 45.42935), (12.40625, 45.42882), 
               (12.41400, 45.42635), (12.41625, 45.42528), (12.41875, 45.42385)]
 ROCCHETTA_MOAT = 146174757
 STREET = 3
+# Open land in the snapshot's landcover, landuse and aeroway layers, which the 1997 block group leaves open.
+OPEN_CLASSES = {'sand', 'wood', 'farmland', 'wetland', 'pitch', 'stadium', 'recreation_ground', 'cemetery', 'playground', 'aerodrome'}
+OPEN_SUBCLASSES = {'beach', 'park', 'golf_course', 'recreation_ground', 'grassland', 'meadow', 'forest', 'heath'}
 D_HEIGHT = {'storey-rule', 'lagoon-type-median'}
 # The buildings a dated source identifies, by stock ID.
 CHURCH_SME = 'island-ctrn-11126232-749b-45d3-9a40-57ccbe6c9b0d'
@@ -291,9 +295,18 @@ def main():
     plan_groups = {'plan-buildings': union_all(buildings), 'bathing-cabins': union_all(cabins),
                    **{key: union_all(parts).buffer(3).buffer(-3) for key, parts in named.items()}}
 
-    # 1997: Landsat's built-up land in today's blocks, smoothed at the pixel's scale.
+    # 1997: Landsat's built-up land in today's blocks, smoothed at the pixel's scale, less the open land the snapshot maps:
+    # beaches and sand, the airfield, sports grounds, parks, cemeteries, woods and fields. At 30 m the scene reads a
+    # paved apron or a bright beach as built, so these are taken out where the map corroborates them.
+    open_land = union_all([g for p, g in [*modern_layer('landcover'), *modern_layer('landuse'), *modern_layer('aeroway')]
+                           if g.geom_type in ('Polygon', 'MultiPolygon') and (
+                               p.get('class') in OPEN_CLASSES or p.get('subclass') in OPEN_SUBCLASSES or
+                               p.get('class') in ('apron', 'helipad'))])
     built = landsat_built().buffer(10).buffer(-10)
-    built_1997 = polygonal(ground.intersection(built).simplify(3), 600)
+    scene = ground.intersection(built)
+    # A 4 m margin keeps the 3 m simplification from pushing an edge back onto the open land.
+    built_1997 = polygonal(scene.difference(open_land.buffer(4)).simplify(3), 600)
+    print('1997: scene built-up', round(scene.area), 'm2; on mapped open land', round(scene.intersection(open_land).area), 'm2')
 
     def group(entry, key, geometry, front=None, tolerance=0.5):
         # Each geometry is simplified at about its source's resolution: the plan's 0.8 m pixel, the scene's 30 m.
@@ -310,7 +323,7 @@ def main():
         entry = data['editions'][era]
         for item in entry.get('surfaces', []):
             surface(entry, item['id'], surfaces[item['id']])
-        if era in ('1500', 'c1729'):
+        if era in ('1500', 'c1729', '1913'):
             # The village is a block group; its church, and from c. 1729 its bell tower and Santa Maria Elisabetta,
             # are the buildings a dated source identifies, and the group gives way to them.
             group(entry, 'malamocco-village', village, frontage(village, cut))
@@ -323,9 +336,11 @@ def main():
         if era == '1913':
             for key, geometry in plan_groups.items():
                 group(entry, key, geometry, tolerance=0.8)
-            entry['keep'] = sorted({CHURCH_SME, DES_BAINS, HUNGARIA, EXCELSIOR, *VILLAS.values()})
+            entry['keep'] = sorted({CHURCH_SME, CHURCH_MALAMOCCO, TOWER_MALAMOCCO, DES_BAINS, HUNGARIA, EXCELSIOR, *VILLAS.values()})
         if era == '1997':
-            group(entry, 'built-up-1997', built_1997, frontage(built_1997, roads), tolerance=3)
+            # The resort's houses face its roads; Malamocco's face its calli and canals, as in the village's group.
+            front_1997 = union_all([frontage(built_1997.difference(core), roads), frontage(built_1997.intersection(core), cut)])
+            group(entry, 'built-up-1997', built_1997, front_1997, tolerance=3)
             entry['keep'] = sorted([CHURCH_SME, CHURCH_MALAMOCCO, TOWER_MALAMOCCO, DES_BAINS, HUNGARIA, EXCELSIOR, CASINO, CINEMA, TERMINAL])
     data['sites'] = {'san-nicolo-al-lido': {'clearance': gj(san_nicolo_clearance())}}
     OUTPUT.write_text(dumps(data) + '\n')

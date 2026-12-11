@@ -211,13 +211,15 @@ def validate(data, area, scope):
             problems.append(f'{where}: height needs a rule of {sorted(HEIGHT_RULES)} and an optional whole storeyCap')
         # A building's own height: finite metres, its grade, its reasoning and the entry's sources that give it.
         heights = entry.get('heights', {})
-        entry_sources = {source.get('id') for source in entry.get('sources', []) if isinstance(source, dict)}
+        listed = entry.get('sources')
+        entry_sources = {source.get('id') for source in listed if isinstance(source, dict)} if isinstance(listed, list) else set()
         if not isinstance(heights, dict) or not all(
                 isinstance(value, dict) and set(value) == {'metres', 'grade', 'note', 'sources'} and
                 isinstance(value['metres'], (int, float)) and not isinstance(value['metres'], bool) and
                 math.isfinite(value['metres']) and value['metres'] > 0 and value['grade'] in GRADES and
                 isinstance(value['note'], dict) and text(value['note'].get('en')) and text(value['note'].get('it')) and
-                isinstance(value['sources'], list) and value['sources'] and set(value['sources']) <= entry_sources
+                isinstance(value['sources'], list) and value['sources'] and
+                all(isinstance(item, str) for item in value['sources']) and set(value['sources']) <= entry_sources
                 for value in heights.values()):
             problems.append(f'{where}: heights must map building IDs to finite metres, a grade, a bilingual note and the '
                             f'entry sources that give them')
@@ -445,8 +447,9 @@ def dated_record(evidence, entry, rule, own=None):
         evidence.cite(source['id'], source['title'], source['url'])
     ids = [source['id'] for source in entry['sources']]
     if own is not None:
+        # The card is headed by the record's kind, so a wall with its own dated height is not called a storey-rule house.
         sources = {attribute: ids for attribute in ATTRIBUTES} | {'height': own['sources']}
-        return evidence.key('i', 'typology', entry['note'], sources, {'height': own['note']})
+        return evidence.key('i', 'island-height', entry['note'], sources, {'height': own['note']})
     if rule.get('rule', 'storey-rule') == 'storey-rule':
         cap = f' capped at {rule["storeyCap"]} storeys' if 'storeyCap' in rule else ''
         cap_it = f' con un massimo di {rule["storeyCap"]} piani' if 'storeyCap' in rule else ''
@@ -456,7 +459,8 @@ def dated_record(evidence, entry, rule, own=None):
         height = (' The height is the Today height, assuming the building persisted.',
                   ' L’altezza è quella odierna, nell’ipotesi che l’edificio sia rimasto.')
     note = {'en': entry['note']['en'] + height[0], 'it': entry['note']['it'] + height[1]}
-    return evidence.key('i', 'typology', note, {attribute: ids for attribute in ATTRIBUTES})
+    kind = 'typology' if rule.get('rule', 'storey-rule') == 'storey-rule' else 'island-persisted'
+    return evidence.key('i', kind, note, {attribute: ids for attribute in ATTRIBUTES})
 
 
 def surfaces(surface, inputs):
