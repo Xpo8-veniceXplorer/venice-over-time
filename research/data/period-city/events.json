@@ -15329,6 +15329,349 @@
         ]
       },
       "corroborationPending": "The 1680 start is double-sourced; the completion about 1683 rests on Corner alone. A dated record of the completion would settle it."
+    },
+    {
+      "id": "loggetta-built",
+      "title": {
+        "en": "Sansovino’s Loggetta built at the foot of the campanile",
+        "it": "Costruzione della Loggetta di Sansovino ai piedi del campanile"
+      },
+      "kind": "construction",
+      "area": [
+        "san-marco"
+      ],
+      "earliest": 1537,
+      "latest": 1549,
+      "primaryRecord": null,
+      "primaryRecordMissing": "Primary record not found. Neither page of the Procuratoria cites a building record, payment or decree for the Loggetta.",
+      "secondarySources": [
+        {
+          "title": "Procuratoria di San Marco, La Loggetta",
+          "url": "https://www.basilicasanmarco.it/basilica/campanile-2/la-loggetta/",
+          "note": "Built between 1537 and 1549 to Jacopo Sansovino’s design; the podium in front was opened in 1663 and closed by Antonio Gai’s bronze gate of 1735–37. Buried by the campanile’s collapse on 14 July 1902 and rebuilt by 1912, reusing as much of the original material as possible."
+        },
+        {
+          "title": "Procuratoria di San Marco, Campanile",
+          "url": "https://www.basilicasanmarco.it/basilica/campanile-2/",
+          "note": "In July 1542 the Loggetta designed by Jacopo Sansovino was set against the campanile. The same institution publishes both pages, so they are not independent."
+        }
+      ],
+      "geometryRef": [
+        {
+          "type": "epfl-1808",
+          "role": "site",
+          "features": [
+            {
+              "id": "way/4862",
+              "geometryId": 15808
+            }
+          ],
+          "note": "The 1808 parcel that the register lists as a loggia of the Comune, at the campanile’s east face. The bake draws the Loggetta from the modern stock; this reference only locates the event."
+        }
+      ],
+      "dateGrade": "C",
+      "dateNote": "The Procuratoria gives 1537–1549 for the building and July 1542 for setting it against the campanile, and cites no building record.",
+      "effect": {
+        "before": [
+          0
+        ],
+        "after": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      },
+      "corroborationPending": "Two pages of the Procuratoria di San Marco, which are not independent. The Procuratori de supra’s accounts for the Loggetta, or a dated account independent of the Procuratoria, would settle it."
+    },
+    {
+      "id": "prigioni-nuove-built",
+      "title": {
+        "en": "Prigioni Nuove built on the Riva",
+        "it": "Costruzione delle Prigioni Nuove sulla riva"
+      },
+      "kind": "construction",
+      "area": [
+        "castello"
+      ],
+      "earliest": 1589,
+      "latest": 1614,
+      "primaryRecord": null,
+      "primaryRecordMissing": "Primary record not found. The ministry’s record cites no building record or decree for the resumption of 1589 or the completion of 1614.",
+      "secondarySources": [
+        {
+          "title": "Ministero della cultura, Palazzo delle prigioni",
+          "url": "https://cultura.gov.it/luogo/palazzo-delle-prigioni",
+          "note": "Designed from 1563 by Giovanni Antonio Rusconi to relieve the prisons of the Doge’s Palace. Construction resumed in 1589 under Antonio da Ponte and was finished by Antonio and Tommaso Contin in 1614."
+        },
+        {
+          "title": "MUVE, Palazzo Ducale, Le Prigioni",
+          "url": "https://palazzoducale.visitmuve.it/percorsi-e-collezioni/le-prigioni/",
+          "note": "Dates the Bridge of Sighs, which joins the palace to the new prisons over the Rio di Palazzo, to 1614. It does not date the prison building itself."
+        }
+      ],
+      "geometryRef": [
+        {
+          "type": "epfl-1808",
+          "role": "site",
+          "features": [
+            {
+              "id": "relation/113",
+              "geometryId": 15796
+            },
+            {
+              "id": "way/4491",
+              "geometryId": 15796
+            },
+            {
+              "id": "way/30613",
+              "geometryId": 15796
+            },
+            {
+              "id": "way/30614",
+              "geometryId": 15796
+            }
+          ],
+          "note": "The 1808 parcel that the register lists as prisons of the Demanio, east of the Rio di Palazzo. Its roof unit stands for the finished block in c. 1729 (roof-epfl1808-15796-block-645312517dbc7bb8)."
+        }
+      ],
+      "dateGrade": "C",
+      "dateNote": "One secondary record gives the resumption under da Ponte in 1589 and the completion in 1614; Rusconi’s design dates from 1563. Under construction in 1600.",
+      "effect": {
+        "before": [
+          0
+        ],
+        "after": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      },
+      "corroborationPending": "Only the ministry’s record dates the works; MUVE dates the bridge, not the building. A dated record of the Provveditori sopra la fabbrica delle prigioni, or an independent account of 1589 and 1614, would settle it."
+    },
+    {
+      "id": "fabbriche-vecchie-built",
+      "title": {
+        "en": "Fabbriche Vecchie di Rialto built by Scarpagnino",
+        "it": "Costruzione delle Fabbriche Vecchie di Rialto dello Scarpagnino"
+      },
+      "kind": "construction",
+      "area": [
+        "san-polo"
+      ],
+      "earliest": 1520,
+      "latest": 1522,
+      "primaryRecord": null,
+      "primaryRecordMissing": "Primary record not found. The catalogue names the fire of 1514 and the competition won by Scarpagnino but cites no decree or building record.",
+      "secondarySources": [
+        {
+          "title": "Canal Grande di Venezia, catalogue, Fabbriche Vecchie di Rialto",
+          "url": "https://www.canalgrandevenezia.it/palazzi-canal-grande/lato-sinistro/57-fabbriche-vecchie",
+          "note": "The fire of 1514 destroyed the Rialto buildings. Of seven designs the Republic chose Antonio Abbondi, called Scarpagnino’s, and the building was put up between 1520 and 1522."
+        }
+      ],
+      "geometryRef": [
+        {
+          "type": "epfl-1808",
+          "role": "site",
+          "features": [
+            {
+              "id": "way/14234",
+              "geometryId": 14694
+            }
+          ],
+          "note": "A shop parcel of 1808 inside the range on Campo San Giacomo, which only locates the event. The range is drawn in c. 1729 by the San Polo market model and the roof units around it; its own outline is not traced."
+        }
+      ],
+      "dateGrade": "C",
+      "dateNote": "One secondary catalogue gives 1520–1522 and cites no record.",
+      "effect": {
+        "before": [
+          0
+        ],
+        "after": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      },
+      "corroborationPending": "One catalogue entry. A decree of the Senate or the Provveditori al sal for the rebuilding, or a second account independent of the catalogue, would settle it."
+    },
+    {
+      "id": "fabbriche-nuove-built",
+      "title": {
+        "en": "Fabbriche Nuove di Rialto built by Sansovino",
+        "it": "Costruzione delle Fabbriche Nuove di Rialto di Sansovino"
+      },
+      "kind": "construction",
+      "area": [
+        "san-polo"
+      ],
+      "earliest": 1554,
+      "latest": 1556,
+      "primaryRecord": null,
+      "primaryRecordMissing": "Primary record not found. The catalogue cites no decree or building record.",
+      "secondarySources": [
+        {
+          "title": "Canal Grande di Venezia, catalogue, Fabbriche Nuove di Rialto",
+          "url": "https://www.canalgrandevenezia.it/palazzi-canal-grande/lato-sinistro/59-fabbriche-nuove",
+          "note": "Designed by Jacopo Sansovino; construction began in 1554 and ended in about two years."
+        }
+      ],
+      "geometryRef": [
+        {
+          "type": "epfl-1808",
+          "role": "site",
+          "features": [
+            {
+              "id": "way/14734",
+              "geometryId": 14727
+            }
+          ],
+          "note": "A shop parcel of 1808 inside the range along the Grand Canal, which only locates the event. The range stands in c. 1729 as the roof units of its 1808 shops; its own outline is not traced."
+        }
+      ],
+      "dateGrade": "C",
+      "dateNote": "One secondary catalogue gives a start in 1554 and about two years of work, so about 1556.",
+      "effect": {
+        "before": [
+          0
+        ],
+        "after": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      },
+      "corroborationPending": "One catalogue entry, which gives the end only as about two years after 1554. A dated building record or a second independent account would settle it."
+    },
+    {
+      "id": "ca-vendramin-calergi-built",
+      "title": {
+        "en": "Ca’ Vendramin Calergi built",
+        "it": "Costruzione di Ca’ Vendramin Calergi"
+      },
+      "kind": "construction",
+      "area": [
+        "cannaregio"
+      ],
+      "earliest": 1481,
+      "latest": 1509,
+      "primaryRecord": null,
+      "primaryRecordMissing": "Primary record not found. The encyclopaedia reports Girolamo Priuli for the dates through Brusegan; Priuli’s text was not read.",
+      "secondarySources": [
+        {
+          "title": "Wikipedia (it), Ca’ Vendramin Calergi",
+          "url": "https://it.wikipedia.org/wiki/Ca%27_Vendramin_Calergi",
+          "note": "Construction began in 1481 and was finished in 1509, as Girolamo Priuli reports (citing M. Brusegan, p. 355), most probably to Mauro Codussi’s design. In 1614 the owners enlarged the right-hand wing over part of the garden to Vincenzo Scamozzi’s design (no citation)."
+        }
+      ],
+      "geometryRef": [
+        {
+          "type": "epfl-1808",
+          "role": "site",
+          "features": [
+            {
+              "id": "way/21660",
+              "geometryId": 11522
+            },
+            {
+              "id": "relation/542",
+              "geometryId": 11522
+            }
+          ],
+          "note": "The 1808 parcel of Nicolò and Gasparo Vendramin Calergi east of San Marcuola, which only locates the event. The 1808 parcel already includes Scamozzi’s wing of 1614, which is not separated from it."
+        }
+      ],
+      "dateGrade": "C",
+      "dateNote": "One encyclopaedia, reporting Priuli through Brusegan, gives 1481–1509. Scamozzi’s wing of 1614 is a later change that this event does not cover.",
+      "effect": {
+        "before": [
+          0
+        ],
+        "after": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      },
+      "effectNote": "1500 falls inside the works. The default shows the earlier state in 1500, because the reported completion is 1509; the woodcut has not been checked at this site.",
+      "corroborationPending": "One encyclopaedia, reporting Priuli at second hand. Priuli’s own text or a second account independent of Brusegan would settle it."
+    },
+    {
+      "id": "arsenale-novissimo-slips-built",
+      "title": {
+        "en": "Covered slips of the Arsenale Novissimo built",
+        "it": "Costruzione dei tezoni dell’Arsenale Novissimo"
+      },
+      "kind": "construction",
+      "area": [
+        "castello"
+      ],
+      "earliest": 1527,
+      "latest": 1729,
+      "primaryRecord": null,
+      "primaryRecordMissing": "Primary record not found. The veneziamuseo pages date each group of slips by its start and cite no decree; the only archival source they name is Maffioletti’s plan of 1798.",
+      "secondarySources": [
+        {
+          "title": "veneziamuseo.it, Arsenal novissimo",
+          "url": "https://www.veneziamuseo.it/ARSENAL/schede_arsenal/arsenal_novissimo.htm",
+          "note": "Dates the water slips of San Cristoforo to 1527 and the slips of the Novissima Granda and the low slips of Loreto to 1544."
+        },
+        {
+          "title": "veneziamuseo.it, Tesoni de novissimetta",
+          "url": "https://www.veneziamuseo.it/ARSENAL/schede_arsenal/novissimetta.htm",
+          "note": "The four Novissimetta slips were begun in 1545. Their roofs were raised from 1680 to 1745; no completion year is given for the first campaign."
+        }
+      ],
+      "geometryRef": [
+        {
+          "type": "repo",
+          "role": "site",
+          "file": "research/data/district-work/castello.json",
+          "ids": [
+            "castello-darsena-novissima-c1729"
+          ],
+          "note": "The slips line the Darsena Novissima traced on Ughi’s plan, which only locates the event. The slips themselves are not traced."
+        }
+      ],
+      "dateGrade": "C",
+      "dateNote": "One site dates the starts: San Cristoforo 1527, the Novissima Granda and Loreto 1544, the Novissimetta from 1545. No completion year is given, so the latest date is Ughi’s plan, which draws the basin.",
+      "effect": {
+        "before": [
+          0
+        ],
+        "after": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      },
+      "effectNote": "c. 1729 falls inside the range only because no completion year is known; every group of slips was begun by 1545.",
+      "corroborationPending": "One site, which dates the starts and not the completion. A dated record of the Patroni all’Arsenal for each group, or an independent account, would settle it."
     }
   ]
 }
