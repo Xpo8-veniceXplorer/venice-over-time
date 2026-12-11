@@ -18,7 +18,23 @@
     "notes": [
       "research/notes/city/period-city.md",
       "research/notes/registers/gaps-cartography-print-and-cemetery.md"
-    ]
+    ],
+    "work": {
+      "checked": "2026-12-11",
+      "result": {
+        "en": "The 1809–1811 Denaix sheet 27 predates the joining and maps San Cristoforo with its cemetery label. The selected BPL city plan revised through 1846 and the Ettling plan both end at the Fondamente Nove, leaving the combined island off map. The Denaix witness and the later 1913 outline bracket a real change without fixing the perimeter after the merger and before 1886.",
+        "it": "Il foglio 27 di Denaix del 1809–1811 precede l’unione e raffigura San Cristoforo con l’indicazione di cimitero. La pianta urbana BPL riveduta fino al 1846 e quella di Ettling terminano alle Fondamente Nove e non includono l’isola unificata. Denaix e il perimetro del 1913 delimitano una trasformazione reale senza fissarne l’estensione dopo l’unione e prima del 1886."
+      },
+      "next": {
+        "en": "Find a measured post-union plan dated 1839–1886. Distinguish Forcellini’s 1858 competition project from the 1870–71 works or an as-built cemetery survey, and date the visible fills individually.",
+        "it": "Individuare una planimetria misurata successiva all’unione e datata tra 1839 e 1886. Distinguere il progetto di concorso di Forcellini del 1858 dai lavori del 1870–71 o da un rilievo dello stato realizzato e datare le singole colmate visibili."
+      },
+      "sources": [
+        "https://phaidra.unipd.it/detail/o:329329",
+        "https://ark.digitalcommonwealth.org/ark:/50959/ht2509636",
+        "https://iiif.digitalcommonwealth.org/iiif/2/commonwealth:0g359h94w/full/3200,/0/default.jpg"
+      ]
+    }
   },
   {
     "id": "san-michele-first-cloister-ranges",
@@ -37,7 +53,21 @@
     "notes": [
       "research/notes/city/period-city.md",
       "research/notes/registers/gaps-cartography-print-and-cemetery.md"
-    ]
+    ],
+    "work": {
+      "checked": "2026-12-11",
+      "result": {
+        "en": "The municipal visitor material as recorded in the city note distinguishes the fifteenth-century first cloister, the second begun in 1501 and the southern buildings attributed to 1501–1575. Denaix’s sheet 27 draws three adjoining dark blocks near the north end of San Michele, in contrast to the hatching of the gardens and open plots. The survey is from the period of suppression and its block symbols do not assign construction dates or identify the fifteenth-century fabric surviving in today's courtyard ranges.",
+        "it": "Il materiale comunale per i visitatori, come registrato nella nota urbana, distingue il primo chiostro quattrocentesco, il secondo avviato nel 1501 e i corpi a sud attribuiti al 1501–1575. Il foglio 27 di Denaix disegna tre blocchi scuri contigui verso l’estremità nord di San Michele, distinti dal tratteggio di giardini e spazi aperti. Il rilievo è dell’epoca della soppressione e i simboli non datano l’edificazione o identificano le parti quattrocentesche superstiti intorno alla corte attuale."
+      },
+      "next": {
+        "en": "Find the monastery’s phased building survey or a dimensioned pre-1810 parish or estate plan. Match the north, west and south first-cloister ranges separately and distinguish documented rebuilding from early foundations.",
+        "it": "Individuare un rilievo per fasi o una planimetria parrocchiale o patrimoniale quotata anteriore al 1810. Abbinare separatamente le ali nord, ovest e sud del primo chiostro e distinguere i rifacimenti documentati dalle fondazioni antiche."
+      },
+      "sources": [
+        "https://phaidra.unipd.it/detail/o:329329"
+      ]
+    }
   },
   {
     "id": "san-cristoforo-pre-cemetery-outlines",
