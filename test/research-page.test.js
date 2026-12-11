@@ -291,3 +291,11 @@ test('a search reads a typed edition year as a date and pins the places it names
   assert.deepEqual(read('ASVE_MA_001500'), ['', 'ASVE_MA_001500', []])
   assert.deepEqual(read('1500'), ['1500', '', []])
 })
+
+test('the build gives the map each detailed place’s forms and grades in a small file of their own', async () => {
+  const { placeFormsFile } = await import('../scripts/research-page.mjs')
+  const forms = JSON.parse(researchAssets().get(placeFormsFile))
+  assert.deepEqual(forms['ponte-di-rialto'].find(form => form.edition === '1500'),
+    { edition: '1500', state: 'present', form: { en: 'Timber ramps and lifting leaves', it: forms['ponte-di-rialto'][0].form.it }, grades: 'CCCBBB' })
+  assert.ok(Object.values(forms).every(list => list.length && list.every(form => form.grades.length === 6 || form.state === 'absent')))
+})

@@ -55,6 +55,15 @@ function loadEarlyReader() {
     () => (earlyReader = null),
   )
 }
+// The forms and grades of the detailed places, built with the research directory, load when a place first opens.
+let placeForms, placeFormsLoad
+function loadPlaceForms() {
+  placeFormsLoad ??= fetch(releasePath('/research/place-forms.json'))
+    .then(response => { if (!response.ok) throw new Error(String(response.status)); return response.json() })
+    .then(data => (placeForms = data), () => (placeForms = {}))
+    .then(() => renderStory())
+  return placeFormsLoad
+}
 // The city inspector, its evidence cards and their dependencies load on first use.
 let inspector, inspectorLoad
 function loadInspector() {
@@ -268,6 +277,12 @@ function renderStory() {
     p.id === 'ponte-di-rialto' && closest.year >= 1591
       ? '<div class="engraving">' + illustration('ill-rialto') + '</div>'
       : ''
+  // The form the map draws at this date and its six grades, for a detailed place.
+  if (!placeForms) loadPlaceForms()
+  const form = placeForms?.[p.id]?.find(item => item.edition === era.id && item.state !== 'absent')
+  const formCard = form ? `<section class="form-card"><p class="evidence"><span>${h(era.label)}</span>${h(t.formAtDate)}</p><h3>${h(form.form[locale])}</h3>
+    <ol class="grade-cards">${evidenceAttributes.map((name, i) => `<li class="grade-${h((form.grades[i] ?? 'n').toLowerCase())}"><b>${h(form.grades[i] ?? '')}</b><small>${h(attributeName(name, locale))}</small></li>`).join('')}</ol>
+    <p class="grade-legend">${gradeLegend(locale)}</p></section>` : ''
   // The dated observation and its first source lead, then the actions. Its further sources, and the reconstruction's
   // notes and alternative views, wait in Evidence and readings.
   const [source, ...moreSources] = citations(closest)
@@ -276,11 +291,11 @@ function renderStory() {
       <div class="how-sure"><h4>${h(t.howSure)}</h4><p>${h(t.howSureNote)}</p><p class="grade-legend">${gradeLegend(locale)}</p></div></section>${camerlenghi}` : '')
   $('story').innerHTML =
     header + `<section class="story-card">${hero}<div class="story-copy"><p class="evidence"><span>${h(closest.dateLabel?.[locale] ?? closest.year)}</span>${exact ? t.evidence : t.nearest}</p>
-    <h3>${h(closest.title[locale])}</h3><p>${h(closest.text[locale])}</p>${source}</div></section>
+    <h3>${h(closest.title[locale])}</h3><p>${h(closest.text[locale])}</p>${source}</div></section>${formCard}
     ${model ? `<div class="model-actions story-actions">${mouthView}${rialtoView ? `<button class="notes" data-approach="${h(rialtoView.approach)}">${h(rialtoView.label[locale])}</button>` : ''}<button class="notes" data-review>${h(rt.title)}</button><button class="notes" data-source>${icon('book')}${t.openSource}</button>${era.id === 'today' ? '' : `<button class="notes" data-compare-today>${icon('swap')}${t.compareToday}</button>`}</div>` : ''}
     ${readings ? `<details class="readings"><summary>${h(t.readings)}</summary>${readings}</details>` : ''}
     <section class="across"><h3>${t.across}</h3>${p.observations.map((o) => `<details><summary><b>${h(o.dateLabel?.[locale] ?? o.year)}</b><span>${h(o.title[locale])}</span></summary><p>${h(o.text[locale])}</p>${citations(o).join('')}</details>`).join('')}</section>
-    <p class="research-place">${researchLink('place', { place: p.id }, locale)}</p>
+    <p class="research-place">${researchLink('place', { place: p.id }, locale)}${form ? researchLink('trail', { place: p.id, view: 'trail', era: era.id }, locale) : ''}</p>
     <button class="notes" data-info>${icon('info')}${t.notes}</button>${fixSection()}`
   keepReadings()
   positionReviewButton()
