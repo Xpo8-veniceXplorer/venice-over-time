@@ -56,7 +56,25 @@
     },
     "notes": [
       "research/notes/city/period-city.md",
-      "research/notes/registers/gaps-cartography-print-and-cemetery.md"
-    ]
+      "research/notes/registers/gaps-cartography-print-and-cemetery.md",
+      "research/notes/registers/gaps-sant-erasmo-archive-checks.md"
+    ],
+    "work": {
+      "checked": "2026-12-11",
+      "result": {
+        "en": "The ASVe drawing catalogued 12 December 1736, b. 56, dis. 5, gives cross-sections for the dredging of the San Cristoforo and San Michele channels. It labels the water level, bed and banks; it has no plan of the island or buildings. Guardi’s later view locates the church at the landing and Denaix sheet 27 already labels the cemetery. Neither supplies plan control for 1500 or c. 1729.",
+        "it": "Il disegno ASVe schedato al 12 dicembre 1736, b. 56, dis. 5, dà profili per l’escavo dei canali di San Cristoforo e San Michele. Indica il livello dell’acqua, il fondo e le sponde; manca una planimetria dell’isola o degli edifici. La veduta più tarda di Guardi colloca la chiesa presso l’approdo e il foglio 27 di Denaix indica già il cimitero. Nessuno dei due fornisce punti di controllo in pianta per il 1500 o il 1729 circa."
+      },
+      "next": {
+        "en": "Search ASVe fonds 3210, S. Cristoforo della Pace (1332–1806), for estate plans or building agreements with a plan, and compare them with pre-clearance bank surveys. Identify surviving control points and separate the building phases represented in 1500 and c. 1729.",
+        "it": "Cercare nel fondo ASVe 3210, S. Cristoforo della Pace (1332–1806), piante dei beni o contratti edilizi corredati di disegno e confrontarli con rilievi delle rive anteriori allo sgombero. Individuare punti di controllo superstiti e distinguere le fasi documentabili nel 1500 e nel 1729 circa."
+      },
+      "sources": [
+        "https://asve.arianna4.cloud/patrimonio/c801ca01-518d-437a-a9ef-068c358f8e22",
+        "https://asve.arianna4.cloud/patrimonio/ecd5ac23-08f0-4fef-8606-112ceb9b3b18",
+        "https://www.mfab.hu/artworks/the-island-s-cristoforo-di-murano/",
+        "https://phaidra.unipd.it/detail/o:329329"
+      ]
+    }
   }
 ]
