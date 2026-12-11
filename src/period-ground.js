@@ -307,9 +307,10 @@ export function groundColour(image) {
 }
 
 /**
- * @typedef {{layer: string, before?: string, fill?: 'paving' | 'earth', casters?: string[]}} GroundOverlay
+ * @typedef {{layer: string, before?: string, fill?: 'paving' | 'earth', casters?: string[], groundOnly?: boolean}} GroundOverlay
  * `fill` lays that ground over every feature; without it each takes its ground from the layer's pattern.
- * `casters` names the layers whose features it draws, by default the layer itself.
+ * `casters` names the layers whose features it draws, by default the layer itself. With `groundOnly` the
+ * features in a solid colour are left to the map, as where a layer fades its bridges out by zoom.
  */
 
 /**
@@ -327,7 +328,9 @@ export function groundPlan(layers) {
   const overlays = []
   for (const layer of layers) {
     if (layer.type !== 'fill' || layer.id === 'city-ground' || layer.id === 'city-ground-far') continue
-    if (JSON.stringify(layer.paint?.['fill-pattern'] ?? '').includes('city-ground-')) overlays.push({ layer: layer.id, before: after(layer.id) })
+    if (!JSON.stringify(layer.paint?.['fill-pattern'] ?? '').includes('city-ground-')) continue
+    const opacity = layer.paint?.['fill-opacity']
+    overlays.push({ layer: layer.id, before: after(layer.id), ...(opacity !== undefined && opacity !== 1 ? { groundOnly: true } : {}) })
   }
   // The Piazza's own paving record draws its pattern above its fill; the true-size paving goes over both.
   if (ids.includes('city-piazza-paving')) {
@@ -505,7 +508,7 @@ export function attachPeriodGround(map, eraId, origin, scale) {
   }
 
   const removers = []
-  for (const [index, { layer: target, before, fill, casters = [target] }] of plan.overlays.entries()) {
+  for (const [index, { layer: target, before, fill, casters = [target], groundOnly }] of plan.overlays.entries()) {
     const scene = new Scene()
     const spec = map.getLayer(target)
     const pattern = map.getPaintProperty(target, 'fill-pattern')
@@ -522,6 +525,7 @@ export function attachPeriodGround(map, eraId, origin, scale) {
         for (const { feature: { geometry, properties } } of ordered) {
           if (geometry.type !== 'Polygon' && geometry.type !== 'MultiPolygon') continue
           const colour = fill ? [fill === 'earth' ? earthMark : pavingMark, 0, 0] : groundColour(String(patternImage(pattern, properties)))
+          if (groundOnly && colour[0] >= 0) continue
           for (const polygon of geometry.type === 'Polygon' ? [geometry.coordinates] : geometry.coordinates) {
             const rings = polygon.map(ring => ring.slice(0, ring.length > 1 &&
               ring[0][0] === ring.at(-1)[0] && ring[0][1] === ring.at(-1)[1] ? -1 : undefined).map(toLocal))

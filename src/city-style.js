@@ -653,6 +653,8 @@ export function cityStyle(era, { cadastre = false, grade = '', tracings = false 
       filter: ['all', ['==', ['geometry-type'], 'Polygon'], ['in', ['get', 'class'], ['literal', ['bridge', 'pier']]]],
       paint: {
         'fill-color': ['match', ['get', 'class'], 'pier', paving, bridgeStone],
+        // The stone moles and quays mapped as piers are paved like the ground they leave from.
+        ...groundFill(['match', ['get', 'class'], 'pier', paving, bridgeStone]),
         'fill-outline-color': '#9d9384',
         // Closer in, the period scene steps each bridge up over the water.
         'fill-opacity': ['step', ['zoom'], 1, bridgeDeckZoom, ['match', ['get', 'class'], 'bridge', 0, 1]],

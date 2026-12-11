@@ -71,7 +71,8 @@ test('the normal render paves all open ground under the water, and the inspectio
 // One feature for each kind a fill's colour names, and one for its fallback.
 function sampleFeatures(colour) {
   const kinds = Array.isArray(colour) && colour[0] === 'match' ? colour.filter((_, i) => i >= 2 && i % 2 === 0 && i < colour.length - 1).flat() : []
-  return [...kinds, 'unnamed-kind'].map(kind => ({ type: 3, properties: { kind, first: 0, last: 9 } }))
+  // A match may read the feature's kind or, as for the map's own bridges and piers, its class.
+  return [...kinds, 'unnamed-kind'].map(kind => ({ type: 3, properties: { kind, class: kind, first: 0, last: 9 } }))
 }
 
 test('no fill in any edition paints open ground in a flat colour', () => {

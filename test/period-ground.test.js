@@ -114,12 +114,14 @@ test('the true-size ground lies under the water and over every dated layer that 
     }
     for (const layer of style.layers) {
       if (layer.type !== 'fill' || !layer.paint?.['fill-color'] || ids.indexOf(layer.id) > ids.indexOf('city-buildings')) continue
-      // The context lies outside the city; Today's piers are landing stages over the water.
-      if (layer.id.startsWith('lagoon-context') || layer.id === 'city-present-bridges') continue
+      // The context lies outside the city.
+      if (layer.id.startsWith('lagoon-context')) continue
       const paints = JSON.stringify(layer.paint['fill-color'])
       if (groundColours.some(colour => paints.includes(colour))) assert.ok(overlaid.includes(layer.id), `${eraId} ${layer.id}`)
     }
     assert.equal(overlaid.includes('city-piazza-paving'), eraId !== 'c1729', eraId)
+    // Today's bridges fade out for their 3D decks, so its overlay lays only the piers' paving.
+    for (const { layer, groundOnly } of plan.overlays) assert.equal(groundOnly === true, layer === 'city-present-bridges', `${eraId} ${layer}`)
   }
   for (const options of [{ grade: 'appearance' }, { cadastre: true }, { tracings: true }]) {
     assert.deepEqual(groundPlan(cityStyle('1500', options).layers), { base: undefined, overlays: [] })
