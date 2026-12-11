@@ -1,0 +1,58 @@
+[
+  {
+    "id": "boats-c1729-merchant-ship-size",
+    "areaEditions": ["san-marco/c1729", "castello/c1729", "giudecca/c1729", "dorsoduro/c1729"],
+    "status": "source",
+    "text": {
+      "en": "No measured Venetian merchant hull of about 1729 was found. The three-masted ships at anchor are drawn at an inferred 28 × 8 m, smaller than the navy’s frigates, and the tartana takes undated figures.",
+      "it": "Non si è trovato alcuno scafo mercantile veneziano misurato intorno al 1729. Le navi a tre alberi alla fonda sono disegnate con misure dedotte di 28 × 8 m, più piccole delle fregate della marina, e la tartana usa misure non datate."
+    },
+    "settle": {
+      "en": "A shipwright’s plan or register of a Venetian nave, polacca, marciliana or tartana of 1715–40, or a study of Venetian merchant tonnage of the period such as Tucci’s or Lane’s.",
+      "it": "Un piano o un registro di costruzione di una nave, polacca, marciliana o tartana veneziana del 1715–40, o uno studio sulla stazza mercantile veneziana del periodo, come quelli di Tucci o di Lane."
+    },
+    "notes": ["research/notes/city/boats-c1729.md"]
+  },
+  {
+    "id": "boats-c1729-bucintoro-shed",
+    "areaEditions": ["castello/c1729"],
+    "status": "source",
+    "text": {
+      "en": "The Bucintoro was kept dry in its shed at the Arsenale, the Casa del Bucintoro, but the sources read do not locate the shed on Ughi’s plan, so it is not marked and the barge is not placed.",
+      "it": "Il Bucintoro era custodito all’asciutto nel suo capannone all’Arsenale, la Casa del Bucintoro, ma le fonti lette non localizzano il capannone sulla pianta di Ughi: perciò non è indicato e la nave non è collocata."
+    },
+    "settle": {
+      "en": "A dated plan of the Arsenale of the 18th century that names the Bucintoro’s shed, or a building history of the Casa del Bucintoro that ties it to a surviving shed.",
+      "it": "Una pianta datata dell’Arsenale del Settecento che indichi il capannone del Bucintoro, o una storia edilizia della Casa del Bucintoro che la colleghi a un capannone esistente."
+    },
+    "notes": ["research/notes/city/boats-c1729.md"]
+  },
+  {
+    "id": "boats-c1729-gondola-count",
+    "areaEditions": ["san-marco/c1729", "castello/c1729", "dorsoduro/c1729", "giudecca/c1729", "san-polo/c1729", "santa-croce/c1729", "cannaregio/c1729"],
+    "status": "contested",
+    "text": {
+      "en": "Counts of gondolas disagree: about 1,500 in the mid-18th century from the gondoliers’ guild records (Italian Wikipedia) against 8,000–10,000 in the 17th and 18th centuries (English Wikipedia). The mooring densities rest on counts in Canaletto’s views, not on either figure.",
+      "it": "I numeri delle gondole non concordano: circa millecinquecento alla metà del Settecento dagli atti della corporazione dei gondolieri (Wikipedia in italiano) contro otto-diecimila nel Seicento e nel Settecento (Wikipedia in inglese). Le densità degli ormeggi si basano sui conteggi nelle vedute di Canaletto, non su questi dati."
+    },
+    "settle": {
+      "en": "The guild or census record behind the figure of about 1,500, read in the archive, with a count of the private gondolas of noble households.",
+      "it": "Il documento della corporazione o il censimento da cui viene il dato di circa millecinquecento, letto in archivio, con un conteggio delle gondole private delle case nobili."
+    },
+    "notes": ["research/notes/city/boats-c1729.md"]
+  },
+  {
+    "id": "boats-c1729-arsenale-ship",
+    "areaEditions": ["castello/c1729"],
+    "status": "archive",
+    "text": {
+      "en": "Canaletto paints the masts of a three-masted ship afloat beyond the Arsenale water gate about 1730–33. Which navy ship it was, and in which basin it lay, are not known; the atlas places a frigate in the Arsenale Nuovo basin.",
+      "it": "Canaletto dipinge gli alberi di una nave a tre alberi a galla oltre la porta d’acqua dell’Arsenale intorno al 1730–33. Non si sa quale nave della marina fosse né in quale darsena stesse; l’atlante colloca una fregata nella darsena dell’Arsenale Nuovo."
+    },
+    "settle": {
+      "en": "The Arsenale’s records of ships fitting out or laid up in 1728–33, in the papers of the Patroni e Provveditori all’Arsenal at the Archivio di Stato di Venezia.",
+      "it": "I registri dell’Arsenale sulle navi in allestimento o in disarmo nel 1728–33, nelle carte dei Patroni e Provveditori all’Arsenal all’Archivio di Stato di Venezia."
+    },
+    "notes": ["research/notes/city/boats-c1729.md"]
+  }
+]

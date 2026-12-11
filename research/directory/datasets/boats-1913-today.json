@@ -1,0 +1,74 @@
+[
+ {
+  "path": "research/data/boats/1913.json",
+  "title": {
+   "en": "Boats of 1913",
+   "it": "Barche del 1913"
+  },
+  "summary": {
+   "en": "The vessel types of 1913, from black gondolas with and without the felze, sandoli, topi and peate to the municipal steam vaporetti, the sea-going steamers and the scout cruiser Quarto, each with its form and graded footprint, height, appearance and date; the moored densities counted on Léon’s autochromes of 1912 and the boats under way; thirteen berths, among them a row of gondolas at the Molo, a steamer at anchor off the Salute and the Quarto in the Arsenale; and what is left out.",
+   "it": "I tipi di imbarcazione del 1913, dalle gondole nere con e senza felze, dai sandoli, dai topi e dalle peate ai vaporetti a vapore municipali, ai piroscafi di linea e all’esploratore Quarto, ciascuno con la sua forma e i gradi di sagoma, altezza, aspetto e data; le densità di ormeggio contate sulle autocromie di Léon del 1912 e le barche in navigazione; tredici ormeggi singoli, fra cui una fila di gondole al Molo, un piroscafo all’ancora davanti alla Salute e il Quarto all’Arsenale; e ciò che è escluso."
+  },
+  "editions": [
+   "1913"
+  ],
+  "areas": [
+   "san-marco",
+   "castello",
+   "dorsoduro",
+   "giudecca",
+   "san-polo",
+   "santa-croce",
+   "cannaregio"
+  ],
+  "licence": "CC-BY-4.0"
+ },
+ {
+  "path": "research/data/boats/1997.json",
+  "title": {
+   "en": "Boats of 1997",
+   "it": "Barche del 1997"
+  },
+  "summary": {
+   "en": "The vessel types of 1997, from gondolas, sandoli, motor topi, motorboats and water taxis to the Serie 80 vaporetti, the ACTV motoscafi and motonavi, a ro-ro ferry and a naval vessel, each with its form and graded footprint, height, appearance and date; the moored densities and boats under way counted on the colour orthophoto of 9 July 1998; thirteen berths measured on that frame and checked on the August 1996 one; and what is left out, among them the Serie 90 and cruise ships.",
+   "it": "I tipi di imbarcazione del 1997, dalle gondole, dai sandoli, dai mototopi, dalle barche a motore e dai taxi acquei ai vaporetti della Serie 80, ai motoscafi e alle motonavi dell’ACTV, a un traghetto ro-ro e a una nave militare, ciascuno con la sua forma e i gradi di sagoma, altezza, aspetto e data; le densità di ormeggio e le barche in navigazione contate sull’ortofoto a colori del 9 luglio 1998; tredici ormeggi singoli misurati su quel fotogramma e verificati su quello dell’agosto 1996; e ciò che è escluso, fra cui la Serie 90 e le navi da crociera."
+  },
+  "editions": [
+   "1997"
+  ],
+  "areas": [
+   "san-marco",
+   "castello",
+   "dorsoduro",
+   "giudecca",
+   "san-polo",
+   "santa-croce",
+   "cannaregio"
+  ],
+  "licence": "CC-BY-4.0"
+ },
+ {
+  "path": "research/data/boats/today.json",
+  "title": {
+   "en": "Boats of today",
+   "it": "Barche di oggi"
+  },
+  "summary": {
+   "en": "Today’s vessel types, from gondolas, sandoli, motor topi, motorboats and water taxis to the ACTV vaporetti and motoscafi, each with its form and graded footprint, height, appearance and date; the moored densities and boats under way counted on the AGEA 2024 orthophoto at 20 cm along eight rii, three canal stretches and three quays; ten berths measured on it; and the exclusion of cruise ships from the basin of San Marco and the Giudecca canal since August 2021.",
+   "it": "I tipi di imbarcazione di oggi, dalle gondole, dai sandoli, dai mototopi, dalle barche a motore e dai taxi acquei ai vaporetti e ai motoscafi dell’ACTV, ciascuno con la sua forma e i gradi di sagoma, altezza, aspetto e data; le densità di ormeggio e le barche in navigazione contate sull’ortofoto AGEA del 2024 a 20 cm lungo otto rii, tre tratti di canale e tre rive; dieci ormeggi singoli misurati su di essa; e l’esclusione delle navi da crociera dal bacino di San Marco e dal canale della Giudecca dall’agosto 2021."
+  },
+  "editions": [
+   "today"
+  ],
+  "areas": [
+   "san-marco",
+   "castello",
+   "dorsoduro",
+   "giudecca",
+   "san-polo",
+   "santa-croce",
+   "cannaregio"
+  ],
+  "licence": "CC-BY-4.0"
+ }
+]
