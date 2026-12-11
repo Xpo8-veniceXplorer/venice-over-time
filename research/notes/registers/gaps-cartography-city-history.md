@@ -12,15 +12,15 @@ Verifiche urbane sulle trasformazioni datate, sugli edifici più antichi e sui p
 
 **Advanced · Approfondita**
 
-ASVe Censo stabile, series 001, describes oversized 1:2,000 maps available in digital form in the reading room. An item-by-item child query on that public record returned zero entries. The public EPFL geometry contains 24,430 features, including separate water and street classes, with no sheet number in the feature fields. It gives a channel at Cristo but an ambiguous street/building split at Drio la Chiesa. A second vector comparison cannot substitute for the original strokes around the banks.
+ASVe Censo stabile, series 001, describes oversized 1:2,000 maps available in digital form in the reading room. An item-by-item child query on that public record returned zero entries. The public EPFL geometry contains 24,430 features, including separate water and street classes, with no sheet number in the feature fields. It gives a channel at Cristo but an ambiguous street/building split at Drio la Chiesa. CIRCE’s Venezia index identifies five candidate scans at 1:1,000. Sheet 27042183006 covers the search areas for San Leonardo and both Do Ponti reaches, 27042183005 and 27042183010 cover Ballini, 27042183010 covers Gesù e Maria, and 27042183026 and 27042183027 cover Sant’Isepo. Read the sheets to identify the banks, bridges, corrections and survey dates.
 
-Il Censo stabile ASVe, serie 001, descrive mappe di grande formato a 1:2.000 consultabili in forma digitale in sala. L’interrogazione pubblica dei record subordinati ne ha restituiti zero. Il file geometrico EPFL contiene 24.430 elementi, con acqua e strade distinte e senza numero di foglio nei campi geometrici. Mostra acqua al Cristo ma un’ambigua divisione fra strada ed edificio dietro la chiesa. Un ulteriore confronto vettoriale non sostituisce i segni originali delle sponde.
+Il Censo stabile ASVe, serie 001, descrive mappe di grande formato a 1:2.000 consultabili in forma digitale in sala. L’interrogazione pubblica dei record subordinati ne ha restituiti zero. Il file geometrico EPFL contiene 24.430 elementi, con acqua e strade distinte e senza numero di foglio nei campi geometrici. Mostra acqua al Cristo ma un’ambigua divisione fra strada ed edificio dietro la chiesa. L’indice CIRCE per Venezia individua cinque scansioni candidate in scala 1:1.000. Il foglio 27042183006 copre le aree ricercate per San Leonardo ed entrambi i tratti dei Do Ponti, i fogli 27042183005 e 27042183010 i Ballini, il 27042183010 Gesù e Maria, e i fogli 27042183026 e 27042183027 Sant’Isepo. Leggere i fogli per identificare sponde, ponti, rettifiche e date dei rilievi.
 
 **Next evidence** · Read the original map portions for San Leonardo, Ballini, Sant’Isepo, Do Ponti and Gesù e Maria in series 001. Record district, sheet and survey date, and distinguish painted banks, bridge decks, and corrections.
 
 **Prossima prova** · Leggere in serie 001 le porzioni originali per San Leonardo, Ballini, Sant’Isepo, Do Ponti e Gesù e Maria. Registrare comune censuario, foglio e data di rilievo e distinguere sponde disegnate, ponti e rettifiche.
 
-[ASVe series 001](https://asve.arianna4.cloud/patrimonio/095a14f8-911d-4806-8d73-34601659f8cb) · [EPFL release](https://doi.org/10.5281/zenodo.16761169) · [Event geometries](../../data/period-city/events.json)
+[CIRCE Napoleonic index](https://services1.arcgis.com/eXYpYpb2YAyfczgX/arcgis/rest/services/catasto_napoleonico_vista/FeatureServer/0) · [ASVe series 001](https://asve.arianna4.cloud/patrimonio/095a14f8-911d-4806-8d73-34601659f8cb) · [EPFL release](https://doi.org/10.5281/zenodo.16761169) · [Event geometries](../../data/period-city/events.json)
 
 ### `city-east-canal-fill-dates`
 
@@ -166,9 +166,9 @@ L’articolo non ufficiale della Gazzetta del 16 novembre 1854 loda la snellezza
 
 **Open · Aperta**
 
-Revellini’s pp. 284–289 quote Miozzi’s report dated 24 March 1932 for the timber arch’s 48 m chord and 6 m rise, and describe 23 steps per landing on the earlier iron bridge. The Archivio Progetti catalogue identifies the Miozzi fonds as CA 251396, with Accademia work in its scope and consultation by appointment. It supplies neither the report nor drawing measurements.
+Revellini’s pp. 284–289 quote Miozzi’s report dated 24 March 1932 for the timber arch’s 48 m chord and 6 m rise, and describe 23 steps on each approach on the earlier iron bridge. The Archivio Progetti catalogue identifies the Miozzi fonds as CA 251396, with Accademia work in its scope and consultation by appointment. It supplies neither the report nor drawing measurements.
 
-Le pp. 284–289 di Revellini citano la relazione di Miozzi del 24 marzo 1932 per corda di 48 m e freccia di 6 m dell’arco ligneo e descrivono 23 gradini per approdo nel precedente ponte di ferro. L’Archivio Progetti identifica il fondo Miozzi CA 251396, comprendente lavori all’Accademia e consultabile su appuntamento. Non fornisce relazione o misure delle tavole.
+Le pp. 284–289 di Revellini citano la relazione di Miozzi del 24 marzo 1932 per corda di 48 m e freccia di 6 m dell’arco ligneo e descrivono 23 gradini per ciascuna rampa d’accesso nel precedente ponte di ferro. L’Archivio Progetti identifica il fondo Miozzi CA 251396, comprendente lavori all’Accademia e consultabile su appuntamento. Non fornisce relazione o misure delle tavole.
 
 **Next evidence** · Locate the 24 March report and its dimensioned plans and longitudinal and cross sections in CA 251396 or the municipal project file. Find Neville’s original plan/elevation separately and record dimensions by bridge phase and reference datum.
 
