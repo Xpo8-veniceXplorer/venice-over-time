@@ -8,6 +8,10 @@ const sighs = addReference('ponte-dei-sospiri-itwiki', 'Ponte dei Sospiri', 'Wik
   'https://it.wikipedia.org/wiki/Ponte_dei_Sospiri', {
     rights: bi('Secondary account cited for the date and position of the bridge.', 'Fonte secondaria citata per la data e la posizione del ponte.'),
   })
+const prisons = addReference('palazzo-ducale-muve-prigioni', 'Le Prigioni', 'Fondazione Musei Civici di Venezia',
+  'https://palazzoducale.visitmuve.it/percorsi-e-collezioni/le-prigioni/', {
+    rights: bi('Cited for the date of the Ponte dei Sospiri.', 'Citata per la data del Ponte dei Sospiri.'),
+  })
 
 const chronology = addReference('san-marco-procuratoria-chronology', 'Essential Chronology', 'Procuratoria di San Marco',
   'https://www.basilicasanmarco.it/en/essential-chronology/', {
@@ -51,7 +55,7 @@ function palaceEvidence(eraId) {
       'The arcade, the loggia, the lozenge wall and the parapet are carried from Canaletto’s 1743 view, as MUVE records that the restorations kept the palace’s appearance. The bay counts, window positions and balconies are schematic.',
       'Il portico, la loggia, il paramento a losanghe e la merlatura sono ripresi dalla veduta di Canaletto del 1743, poiché MUVE ricorda che i restauri conservarono l’aspetto del palazzo. Il numero delle campate, la posizione delle finestre e i poggioli sono schematici.'))
   const bridge = eraId !== '1500'
-  const sourceIds = [...new Set([...outline, 'arpav-ctrn-edifici', 'muve-history', ...appearance.sourceIds, ...(bridge ? [sighs] : [])])]
+  const sourceIds = [...new Set([...outline, 'arpav-ctrn-edifici', 'muve-history', ...appearance.sourceIds, ...(bridge ? [prisons, sighs] : [])])]
   const attributes = {
     position: attribute(modern ? 'B' : 'C', outline, placement),
     footprint: attribute(modern ? 'B' : 'C', outline, placement),
@@ -62,11 +66,11 @@ function palaceEvidence(eraId) {
       'The roofs are the wings’ hipped and gabled lead roofs from the city tiles. MUVE names the Piombi prisons after the lead roof.',
       'I tetti sono le coperture in piombo a padiglione e a capanna delle ali nei tasselli della città. MUVE ricorda che le prigioni dei Piombi prendono nome dal tetto di piombo.')),
     appearance,
-    date: attribute('B', ['muve-history', 'muve-guide', ...(bridge ? [sighs] : [])], eraId === '1500'
+    date: attribute('B', ['muve-history', 'muve-guide', ...(bridge ? [prisons, sighs] : [])], eraId === '1500'
       ? bi('MUVE dates the basin wing from 1340, the Piazzetta wing from 1424 and the Porta della Carta to its completion by the Bon. In 1500 the canal wing was being rebuilt after the 1483 fire, so its finished mass stands in, without its front.',
         'MUVE data l’ala sul bacino dal 1340, l’ala sulla Piazzetta dal 1424 e la Porta della Carta al suo completamento a opera dei Bon. Nel 1500 l’ala sul rio era in ricostruzione dopo l’incendio del 1483, perciò il suo volume compiuto la sostituisce, senza il fronte.')
-      : bi('MUVE dates the basin wing from 1340, the Piazzetta wing from 1424 and the canal wing to 1483–1565. The Ponte dei Sospiri joined the palace to the New Prisons in the early 17th century.',
-        'MUVE data l’ala sul bacino dal 1340, l’ala sulla Piazzetta dal 1424 e l’ala sul rio al 1483–1565. Il Ponte dei Sospiri collegò il palazzo alle Prigioni Nuove all’inizio del Seicento.')),
+      : bi('MUVE dates the basin wing from 1340, the Piazzetta wing from 1424 and the canal wing to 1483–1565. The Ponte dei Sospiri joined the palace to the New Prisons by 1614, the date MUVE gives; the Italian encyclopaedia entry dates it to 1600–1603. Its form is drawn schematically.',
+        'MUVE data l’ala sul bacino dal 1340, l’ala sulla Piazzetta dal 1424 e l’ala sul rio al 1483–1565. Il Ponte dei Sospiri collegò il palazzo alle Prigioni Nuove entro il 1614, data indicata da MUVE; la voce enciclopedica italiana lo data al 1600–1603. La sua forma è resa in modo schematico.')),
   }
   return {
     id: dogesPalaceId, area: 'san-marco', state: 'present',
