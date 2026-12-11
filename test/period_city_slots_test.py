@@ -61,6 +61,35 @@ class Table(unittest.TestCase):
             self.assertEqual(slots.preceding(1), 0.5)
 
 
+class C1600(unittest.TestCase):
+    def test_c1600_takes_slot_half_and_bit_8_between_1500_and_c1729(self):
+        self.assertEqual(slots.EDITIONS[1], ('c1600', 1600, 0.5, 8))
+        self.assertEqual(slots.SLOT['c1600'], 0.5)
+        self.assertEqual(slots.ERA[0.5], 'c1600')
+        self.assertEqual(slots.BIT['c1600'], 8)
+        self.assertEqual(slots.EVERY_SLOT, (0, 0.5, 1, 2, 3, 4, 5, 6, 7))
+
+    def test_every_edition_mask_holds_bit_8(self):
+        # The edition masks are JavaScript numbers read with 1 << bit (src/domestic-facades.js), which hold 31 bits.
+        for era, _, _, bit in slots.EDITIONS:
+            self.assertLess(bit, 31, era)
+            self.assertEqual((1 << bit) & 0xFFFFFFFF, 1 << bit, era)
+        self.assertEqual(sum(1 << bit for bit in slots.BIT.values()), 0b111111111)
+
+    def test_the_bake_walks_the_baked_editions_and_c1600_is_derived(self):
+        self.assertEqual(slots.DERIVED, frozenset({'c1600'}))
+        self.assertNotIn(0.5, slots.SLOTS)
+        self.assertNotIn('c1600', slots.ERAS)
+        self.assertEqual(slots.between(0, 1), [0, 1])
+        self.assertEqual(slots.following(0), 1)
+
+    def test_the_full_walk_includes_slot_half(self):
+        self.assertEqual(slots.between(0, 1, slots.EVERY_SLOT), [0, 0.5, 1])
+        self.assertEqual(slots.following(0, slots.EVERY_SLOT), 0.5)
+        self.assertEqual(slots.preceding(1, slots.EVERY_SLOT), 0.5)
+        self.assertEqual(slots.following(0.5, slots.EVERY_SLOT), 1)
+
+
 class FractionalSlot(unittest.TestCase):
     def test_retiring_slot_half_keeps_1500_and_c1729(self):
         buildings = [item('wall', 0, 7)]
@@ -90,8 +119,9 @@ class FractionalSlot(unittest.TestCase):
 
 
 class BlockRoofs(unittest.TestCase):
-    def test_unchanged_1500_and_c1729_units_share_one_roof(self):
-        self.assertEqual(runs(roofscape.merge_unchanged_blocks([block(1), block(0)])), [(0, 1)])
+    def test_a_unit_that_skips_c1600_keeps_a_roof_in_each_edition(self):
+        # A unit inside a site of c. 1600 has no run at slot 0.5, so one roof would wrongly stand there.
+        self.assertEqual(runs(roofscape.merge_unchanged_blocks([block(0), block(1)])), [(0, 0), (1, 1)])
 
     def test_units_join_only_across_consecutive_editions(self):
         with with_slot_half():
@@ -99,6 +129,15 @@ class BlockRoofs(unittest.TestCase):
             joined = roofscape.merge_unchanged_blocks([block(0), block(0.5), block(1)])
         self.assertEqual(runs(apart), [(0, 0), (1, 1)])
         self.assertEqual(runs(joined), [(0, 1)])
+
+    def test_a_c1729_unit_built_back_to_c1600_joins_its_1500_run(self):
+        # c. 1600 extends an unchanged c. 1729 unit to slot 0.5, so its run (0.5, 1) follows the 1500 run (0, 0).
+        late = block(1)
+        late['properties']['first'] = 0.5
+        self.assertEqual(runs(roofscape.merge_unchanged_blocks([block(0), late])), [(0, 1)])
+        early = block(0)
+        early['properties']['last'] = 0.5
+        self.assertEqual(runs(roofscape.merge_unchanged_blocks([early, block(1)])), [(0, 1)])
 
 
 if __name__ == '__main__':

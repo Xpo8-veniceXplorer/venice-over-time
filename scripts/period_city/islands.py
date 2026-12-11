@@ -14,7 +14,7 @@ import re
 from shapely import STRtree, make_valid, transform, union_all
 from shapely.geometry import box, shape
 
-from .slots import ERA, SLOT, SLOTS
+from .slots import ERA, ERAS, SLOT, SLOTS
 
 ROOT = Path(__file__).resolve().parents[2]
 DATA = ROOT / 'research' / 'data'
@@ -27,8 +27,9 @@ MARGIN = 330
 STOREY = 3.1
 ATTRIBUTES = ('position', 'footprint', 'height', 'roof', 'appearance', 'date')
 GRADES = {'A', 'B', 'C', 'D'}
-# The editions an area's dated input can supply. Today always draws the island stock.
-INPUT_EDITIONS = tuple(era for era in SLOT if era != 'today')
+# The editions an area's dated input can supply. Today always draws the island stock. c. 1600 is derived from its
+# neighbours in the city only (scripts/period_city/c1600.py); the island areas are an open gap there.
+INPUT_EDITIONS = tuple(era for era in ERAS if era != 'today')
 # Kinds of the surface revisions (public/city/revisions.geojson) that the style draws as dated ground or water.
 # A site locator marks a documented building whose footprint is not established, without drawing one. Paved ground is
 # the edition's paving, which the citywide paving draws on the islands only from these surfaces.
