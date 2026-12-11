@@ -1,5 +1,6 @@
 import '@fontsource-variable/roboto'
 import './style.css'
+import { hasStoredSession } from './account-common.js'
 import { contact, suggestEditMail, suggestEditURL } from './contribute.js'
 import { copy } from './copy.js'
 import { allPlaces, editions, places, placeForEra, placesForEra, nearestObservation, normalized } from './catalog.js'
@@ -1221,6 +1222,29 @@ $('share').onclick = async () => {
     field.select()
   }
 }
+// The VeniceXplorer account. Its chunk, with the AWS code, loads when the person opens it or holds a session.
+let accountLoad
+function loadAccount() {
+  accountLoad ??= import('./account.js').catch(error => {
+    accountLoad = undefined
+    throw error
+  })
+  return accountLoad
+}
+function showUser(user, notice = '') {
+  $('account').querySelector('span').textContent = user ? user.firstName : t.account.signIn
+  $('account').title = user ? t.account.yours : t.account.signIn
+  if (!notice) return
+  $('notice').textContent = notice
+  setTimeout(() => {
+    if ($('notice').textContent === notice) $('notice').textContent = ''
+  }, 2200)
+}
+$('account').onclick = () => loadAccount().then(
+  module => module.openAccount(infoControl, $('dialog-content'), locale, showUser),
+  () => showUser(null, t.account.unavailable),
+)
+if (hasStoredSession()) loadAccount().then(module => module.currentUser()).then(user => showUser(user), () => {})
 infoControl.addEventListener('close', () => {
   if (!infoControl.open) traceDialog = false
 })

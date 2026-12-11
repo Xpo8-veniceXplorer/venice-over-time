@@ -1,0 +1,24 @@
+[
+  {
+    "url": "https://venicexplorer.com/auth/forgot-password",
+    "title": "VeniceXplorer: reset your password",
+    "holder": "VeniceXplorer",
+    "type": "web",
+    "rights": "unverified",
+    "note": {
+      "en": "The password reset page that the atlas’s English sign-in form links to. The atlas and venicexplorer.com share one account.",
+      "it": "La pagina per reimpostare la password a cui rimanda il modulo di accesso inglese dell’atlante. L’atlante e venicexplorer.com condividono lo stesso account."
+    }
+  },
+  {
+    "url": "https://venicexplorer.com/it/auth/forgot-password",
+    "title": "VeniceXplorer: reimposta la password",
+    "holder": "VeniceXplorer",
+    "type": "web",
+    "rights": "unverified",
+    "note": {
+      "en": "The password reset page that the atlas’s Italian sign-in form links to. The atlas and venicexplorer.com share one account.",
+      "it": "La pagina per reimpostare la password a cui rimanda il modulo di accesso italiano dell’atlante. L’atlante e venicexplorer.com condividono lo stesso account."
+    }
+  }
+]
