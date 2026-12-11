@@ -31,7 +31,7 @@ test('the Certosa has dated ground in every edition from 1500 to 1997 and no bui
     assert.equal(Boolean(ground), slot <= 6, era)
     assert.equal(featureEvidence(era, id).state, slot <= 6 ? 'present' : 'outside-edition', era)
     if (!ground) continue
-    assert.deepEqual(ground.properties, { id, kind: 'land', first: slot, last: slot }, era)
+    assert.deepEqual(ground.properties, { id, kind: 'land', first: slot, last: slot, area: 'sant-erasmo' }, era)
     assert.ok(insideRing(centre, ground.geometry.coordinates[0]), era)
     assert.deepEqual(Object.values(featureEvidence(era, id).attributes).map(({ grade }) => grade).join(''), 'CDNNCC')
   }
