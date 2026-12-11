@@ -1,0 +1,43 @@
+[
+  {
+    "id": "islands-medieval-burano-mazzorbo-ground",
+    "areaEditions": [
+      "northern-lagoon/c1200",
+      "northern-lagoon/c1346"
+    ],
+    "status": "source",
+    "text": {
+      "en": "The pievi lists of 1064, 1106 and 1187 place parish communities on Burano and Mazzorbo in both medieval editions, but the c. 1200 and c. 1346 terrain draws both islands as marsh or tidal flat, depending on the water level. Their settlement groups cannot stand on that ground, so the islands take label locators only. The terrain of these editions is fixed because the medieval block groups are baked against it.",
+      "it": "Gli elenchi delle pievi del 1064, del 1106 e del 1187 collocano comunità parrocchiali a Burano e a Mazzorbo in entrambe le edizioni medievali, ma il terreno del 1200 circa e del 1346 circa rappresenta le due isole come barena o velma, secondo il livello dell’acqua. I loro gruppi di case non possono sorgere su quel terreno, perciò le isole hanno soltanto indicatori. Il terreno di queste edizioni è fisso perché i gruppi di isolati medievali sono calcolati su di esso."
+    },
+    "settle": {
+      "en": "A dated outline of the medieval ground of Burano and Mazzorbo, from an excavation, a core series or a fitted plan, drawn as island ground in the c. 1200 and c. 1346 terrain with a re-check of the medieval block bake.",
+      "it": "Un contorno datato del suolo medievale di Burano e Mazzorbo, ricavato da uno scavo, da una serie di carotaggi o da una pianta adattata, disegnato come terreno insulare nel 1200 circa e nel 1346 circa con una nuova verifica del calcolo degli isolati medievali."
+    },
+    "notes": [
+      "research/notes/early/medieval.md",
+      "research/notes/early/early-1200-1346.md"
+    ]
+  },
+  {
+    "id": "islands-medieval-torcello-monasteries",
+    "areaEditions": [
+      "northern-lagoon/c1200",
+      "northern-lagoon/c1346"
+    ],
+    "status": "source",
+    "text": {
+      "en": "An archive charter of 994–1024 attests the nunnery of San Giovanni Evangelista on Torcello, and Corner places the Benedictine nuns of Sant’Antonio, there from 1246, on a small island joined to Torcello by a long wooden bridge. The plan of Torcello of 12 March 1688 draws the monastery of San Zuane (San Giovanni Evangelista) east of the Rio di San Zuane, but the plan is not fitted, and its 1688 position need not be the medieval one. Neither house has a locator, so the Torcello settlement groups follow only the canal to the cathedral square.",
+      "it": "Una pergamena del 994–1024 attesta a Torcello il monastero femminile di San Giovanni Evangelista, e Corner colloca le monache benedettine di Sant’Antonio, presenti dal 1246, su una piccola isola unita a Torcello da un lungo ponte di legno. La pianta di Torcello del 12 marzo 1688 disegna il monastero di San Zuane (San Giovanni Evangelista) a est del rio di San Zuane, ma non è stata adattata, e la posizione del 1688 non è necessariamente quella medievale. Nessuno dei due monasteri ha un indicatore, perciò i gruppi di case di Torcello seguono soltanto il canale che porta al campo della cattedrale."
+    },
+    "settle": {
+      "en": "Fit the 1688 plan to Torcello’s canals with held-out points, then establish San Giovanni Evangelista’s medieval position from a dated deed or excavation that agrees with it. For Sant’Antonio, a dated record that places its islet.",
+      "it": "Adattare la pianta del 1688 ai canali di Torcello con punti di controllo, poi stabilire la posizione medievale di San Giovanni Evangelista con un atto datato o uno scavo concorde. Per Sant’Antonio, un documento datato che ne collochi l’isoletta."
+    },
+    "notes": [
+      "research/notes/early/medieval.md",
+      "research/notes/registers/islands-burano-torcello.md",
+      "research/notes/registers/northern-lagoon.md"
+    ]
+  }
+]
