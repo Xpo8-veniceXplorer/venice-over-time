@@ -18,8 +18,8 @@
         "source": "mase-orthophoto-1994-1998",
         "grade": "B",
         "reading": {
-          "en": "The AIMA orthophoto of August 1996 shows the crossing. Ughi’s plan, the 1808 register and Ettling’s plan of c. 1863 draw open water or other ground here, and no plan to 1913 resolves a bridge, so it is drawn from 1997 only.",
-          "it": "L’ortofoto AIMA dell’agosto 1996 mostra il passaggio. La pianta di Ughi, il catasto del 1808 e la pianta di Ettling del 1863 circa disegnano qui acqua aperta o altro terreno, e nessuna pianta fino al 1913 risolve un ponte, perciò è disegnato solo dal 1997."
+          "en": "The AIMA orthophoto of August 1996 shows this deck. The plans of c. 1886 and 1913 draw the railway to the Stazione Marittima crossing the Canale de la Scomenzera here, and the iron link bridge of 1881 is one of the two parallel decks at this crossing; neither plan tells which, so the 1881 bridge is held as ambiguous (santa-croce-ponte-raccordo-alla-marittima) and this deck is drawn from 1997 only.",
+          "it": "L’ortofoto AIMA dell’agosto 1996 mostra questo impalcato. Le piante del 1886 circa e del 1913 disegnano qui la ferrovia per la Stazione Marittima che attraversa il canale de la Scomenzera, e il ponte di raccordo in ferro del 1881 è uno dei due impalcati paralleli di questo passaggio; nessuna pianta dice quale, perciò il ponte del 1881 è tenuto fuori come ambiguo (santa-croce-ponte-raccordo-alla-marittima) e questo impalcato è disegnato solo dal 1997."
         }
       },
       "last": null,
@@ -130,8 +130,8 @@
           "source": "https://artsandculture.google.com/story/uniquely-venetian-place-names-comitato-giovani-della-commissione-nazionale-italiana-per-l-unesco/kwVBgmeUwN1qJw",
           "grade": "C",
           "reading": {
-            "en": "The type of the date: by the eighteenth century the public bridges over the rii were arched in brick and Istrian stone, with steps, as the stone-bridge programme begun in 1486 made them, and they stood without parapets, which were added in the nineteenth century. No dated view of this crossing was read.",
-            "it": "Il tipo dell’epoca: nel Settecento i ponti pubblici sui rii erano ad arco in mattoni e pietra d’Istria, con gradini, come li aveva resi il programma dei ponti in pietra avviato nel 1486, ed erano privi di parapetti, aggiunti nell’Ottocento. Non è stata letta alcuna veduta datata di questo passaggio."
+            "en": "The type of the date: by the eighteenth century the public bridges over the rii were arched in brick and Istrian stone, with steps, and they stood without parapets, which were added in the nineteenth century. No dated view of this crossing was read.",
+            "it": "Il tipo dell’epoca: nel Settecento i ponti pubblici sui rii erano ad arco in mattoni e pietra d’Istria, con gradini, ed erano privi di parapetti, aggiunti nell’Ottocento. Non è stata letta alcuna veduta datata di questo passaggio."
           }
         },
         {
@@ -240,8 +240,8 @@
           "source": "https://artsandculture.google.com/story/uniquely-venetian-place-names-comitato-giovani-della-commissione-nazionale-italiana-per-l-unesco/kwVBgmeUwN1qJw",
           "grade": "C",
           "reading": {
-            "en": "The type of the date: by the eighteenth century the public bridges over the rii were arched in brick and Istrian stone, with steps, as the stone-bridge programme begun in 1486 made them, and they stood without parapets, which were added in the nineteenth century. No dated view of this crossing was read.",
-            "it": "Il tipo dell’epoca: nel Settecento i ponti pubblici sui rii erano ad arco in mattoni e pietra d’Istria, con gradini, come li aveva resi il programma dei ponti in pietra avviato nel 1486, ed erano privi di parapetti, aggiunti nell’Ottocento. Non è stata letta alcuna veduta datata di questo passaggio."
+            "en": "The type of the date: by the eighteenth century the public bridges over the rii were arched in brick and Istrian stone, with steps, and they stood without parapets, which were added in the nineteenth century. No dated view of this crossing was read.",
+            "it": "Il tipo dell’epoca: nel Settecento i ponti pubblici sui rii erano ad arco in mattoni e pietra d’Istria, con gradini, ed erano privi di parapetti, aggiunti nell’Ottocento. Non è stata letta alcuna veduta datata di questo passaggio."
           }
         },
         {
@@ -427,28 +427,41 @@
         45.436265
       ],
       "first": {
-        "year": 1997,
+        "year": 1808,
         "bound": "by",
-        "source": "today",
-        "grade": "C",
+        "source": "epfl-1808",
+        "grade": "B",
         "reading": {
-          "en": "Neither Ughi’s plan nor the 1808 register draws a crossing here, and no later plan resolves one. The present-day bridge has no record of being built after 17 September 1997, so it is drawn in 1997 only, by persistence from today.",
-          "it": "Né la pianta di Ughi né il catasto del 1808 disegnano qui un passaggio, e nessuna pianta successiva ne risolve uno. Il ponte attuale non ha notizia di costruzione dopo il 17 settembre 1997, perciò è disegnato solo nel 1997, per persistenza dall’oggi."
+          "en": "The 1808 register draws a street across the Rio della Frescada within about 4 m of this outline, dividing the water, apart from the one at the Ponte San Rocco 27 m east. Ughi’s plan of c. 1729 draws a single deck on this reach, read as the Ponte San Rocco, so this crossing is dated from the register.",
+          "it": "Il catasto del 1808 disegna una strada attraverso il rio de la Frescada entro circa 4 m da questa sagoma, che divide l’acqua, distinta da quella del ponte San Rocco 27 m a est. La pianta di Ughi del 1729 circa disegna un solo impalcato su questo tratto, letto come il ponte San Rocco, perciò questo passaggio è datato dal catasto."
         }
       },
       "last": null,
       "forms": [
         {
-          "from": 1997,
+          "from": 1808,
+          "to": 1850,
+          "material": "stone",
+          "profile": "arched",
+          "parapets": "none",
+          "source": "https://artsandculture.google.com/story/uniquely-venetian-place-names-comitato-giovani-della-commissione-nazionale-italiana-per-l-unesco/kwVBgmeUwN1qJw",
+          "grade": "C",
+          "reading": {
+            "en": "The type of the date: by the eighteenth century the public bridges over the rii were arched in brick and Istrian stone, with steps, and they stood without parapets, which were added in the nineteenth century. No dated view of this crossing was read.",
+            "it": "Il tipo dell’epoca: nel Settecento i ponti pubblici sui rii erano ad arco in mattoni e pietra d’Istria, con gradini, ed erano privi di parapetti, aggiunti nell’Ottocento. Non è stata letta alcuna veduta datata di questo passaggio."
+          }
+        },
+        {
+          "from": 1850,
           "to": null,
           "material": "stone",
           "profile": "arched",
           "parapets": "rails",
-          "source": "today",
+          "source": "https://artsandculture.google.com/story/uniquely-venetian-place-names-comitato-giovani-della-commissione-nazionale-italiana-per-l-unesco/kwVBgmeUwN1qJw",
           "grade": "C",
           "reading": {
-            "en": "No dated view of this crossing was found. It is drawn as the type of the twentieth century: an arched brick and stone bridge with steps and iron railings.",
-            "it": "Non è stata trovata alcuna veduta datata di questo passaggio. È disegnato nel tipo del Novecento: un ponte ad arco in mattoni e pietra con gradini e ringhiere in ferro."
+            "en": "The parapets were added in the nineteenth century, so from the middle of the century the stone arch is drawn with railings. The year at this crossing is not recorded; 1850, between the editions of 1846 and c. 1863, is a placeholder for that change.",
+            "it": "I parapetti furono aggiunti nell’Ottocento, perciò dalla metà del secolo l’arco in pietra è disegnato con le ringhiere. L’anno in questo passaggio non è documentato; il 1850, tra le edizioni del 1846 e del 1863 circa, segna convenzionalmente il cambiamento."
           }
         }
       ],
@@ -463,10 +476,10 @@
       "confidence": "medium",
       "grades": {
         "position": {
-          "grade": "C",
+          "grade": "B",
           "reason": {
-            "en": "Carried back from the present-day outline. No dated plan or photograph read here resolves this crossing.",
-            "it": "Riportato indietro dalla sagoma attuale. Nessuna pianta o fotografia datata qui letta risolve questo passaggio."
+            "en": "The 1808 register draws a street across this canal here, which identifies the crossing. It is drawn on the present-day outline, since the register’s authors report bridges as less accurate than the parcels.",
+            "it": "Il catasto del 1808 disegna qui una strada attraverso questo rio, che identifica il passaggio. È disegnato sulla sagoma attuale, perché gli autori del catasto indicano i ponti come meno precisi delle particelle."
           }
         },
         "footprint": {
@@ -505,10 +518,10 @@
           }
         },
         "date": {
-          "grade": "C",
+          "grade": "B",
           "reason": {
-            "en": "The first date is inferred, as its reading states; the bridge still stands.",
-            "it": "La data iniziale è dedotta, come spiega la sua lettura; il ponte è ancora in piedi."
+            "en": "The first date rests on a dated plan, register or aerial that shows the crossing, or on a dated event; the bridge still stands.",
+            "it": "La data iniziale si fonda su una pianta, un catasto o una ripresa aerea datati che mostrano il passaggio, o su un evento datato; il ponte è ancora in piedi."
           }
         }
       }
@@ -641,8 +654,8 @@
           "source": "https://artsandculture.google.com/story/uniquely-venetian-place-names-comitato-giovani-della-commissione-nazionale-italiana-per-l-unesco/kwVBgmeUwN1qJw",
           "grade": "C",
           "reading": {
-            "en": "The type of the date: by the eighteenth century the public bridges over the rii were arched in brick and Istrian stone, with steps, as the stone-bridge programme begun in 1486 made them, and they stood without parapets, which were added in the nineteenth century. No dated view of this crossing was read.",
-            "it": "Il tipo dell’epoca: nel Settecento i ponti pubblici sui rii erano ad arco in mattoni e pietra d’Istria, con gradini, come li aveva resi il programma dei ponti in pietra avviato nel 1486, ed erano privi di parapetti, aggiunti nell’Ottocento. Non è stata letta alcuna veduta datata di questo passaggio."
+            "en": "The type of the date: by the eighteenth century the public bridges over the rii were arched in brick and Istrian stone, with steps, and they stood without parapets, which were added in the nineteenth century. No dated view of this crossing was read.",
+            "it": "Il tipo dell’epoca: nel Settecento i ponti pubblici sui rii erano ad arco in mattoni e pietra d’Istria, con gradini, ed erano privi di parapetti, aggiunti nell’Ottocento. Non è stata letta alcuna veduta datata di questo passaggio."
           }
         },
         {
@@ -1042,8 +1055,8 @@
           "source": "https://artsandculture.google.com/story/uniquely-venetian-place-names-comitato-giovani-della-commissione-nazionale-italiana-per-l-unesco/kwVBgmeUwN1qJw",
           "grade": "C",
           "reading": {
-            "en": "The type of the date: by the eighteenth century the public bridges over the rii were arched in brick and Istrian stone, with steps, as the stone-bridge programme begun in 1486 made them, and they stood without parapets, which were added in the nineteenth century. No dated view of this crossing was read.",
-            "it": "Il tipo dell’epoca: nel Settecento i ponti pubblici sui rii erano ad arco in mattoni e pietra d’Istria, con gradini, come li aveva resi il programma dei ponti in pietra avviato nel 1486, ed erano privi di parapetti, aggiunti nell’Ottocento. Non è stata letta alcuna veduta datata di questo passaggio."
+            "en": "The type of the date: by the eighteenth century the public bridges over the rii were arched in brick and Istrian stone, with steps, and they stood without parapets, which were added in the nineteenth century. No dated view of this crossing was read.",
+            "it": "Il tipo dell’epoca: nel Settecento i ponti pubblici sui rii erano ad arco in mattoni e pietra d’Istria, con gradini, ed erano privi di parapetti, aggiunti nell’Ottocento. Non è stata letta alcuna veduta datata di questo passaggio."
           }
         },
         {
@@ -1068,7 +1081,7 @@
           "source": "https://www.conoscerevenezia.it/?p=118890",
           "grade": "C",
           "reading": {
-            "en": "Conoscere Venezia’s list of the cast-iron bridges of the second half of the nineteenth century gives Ponte de Dona Onesta as cast in iron in 1870. A compiled secondary list, so the material and its year are inferred, not seen.",
+            "en": "Conoscere Venezia’s list of the cast-iron bridges of the second half of the nineteenth century gives the Ponte de Dona Onesta as cast in iron in 1870. A compiled secondary list, so the material and its year are inferred, not seen.",
             "it": "L’elenco dei ponti in ghisa della seconda metà dell’Ottocento di Conoscere Venezia indica il Ponte de Dona Onesta come realizzato in ferro nel 1870. È un elenco secondario compilato, perciò il materiale e l’anno sono dedotti, non visti."
           }
         }
@@ -1262,8 +1275,8 @@
           "source": "https://artsandculture.google.com/story/uniquely-venetian-place-names-comitato-giovani-della-commissione-nazionale-italiana-per-l-unesco/kwVBgmeUwN1qJw",
           "grade": "C",
           "reading": {
-            "en": "The type of the date: by the eighteenth century the public bridges over the rii were arched in brick and Istrian stone, with steps, as the stone-bridge programme begun in 1486 made them, and they stood without parapets, which were added in the nineteenth century. No dated view of this crossing was read.",
-            "it": "Il tipo dell’epoca: nel Settecento i ponti pubblici sui rii erano ad arco in mattoni e pietra d’Istria, con gradini, come li aveva resi il programma dei ponti in pietra avviato nel 1486, ed erano privi di parapetti, aggiunti nell’Ottocento. Non è stata letta alcuna veduta datata di questo passaggio."
+            "en": "The type of the date: by the eighteenth century the public bridges over the rii were arched in brick and Istrian stone, with steps, and they stood without parapets, which were added in the nineteenth century. No dated view of this crossing was read.",
+            "it": "Il tipo dell’epoca: nel Settecento i ponti pubblici sui rii erano ad arco in mattoni e pietra d’Istria, con gradini, ed erano privi di parapetti, aggiunti nell’Ottocento. Non è stata letta alcuna veduta datata di questo passaggio."
           }
         },
         {
@@ -1372,8 +1385,8 @@
           "source": "https://artsandculture.google.com/story/uniquely-venetian-place-names-comitato-giovani-della-commissione-nazionale-italiana-per-l-unesco/kwVBgmeUwN1qJw",
           "grade": "C",
           "reading": {
-            "en": "The type of the date: by the eighteenth century the public bridges over the rii were arched in brick and Istrian stone, with steps, as the stone-bridge programme begun in 1486 made them, and they stood without parapets, which were added in the nineteenth century. No dated view of this crossing was read.",
-            "it": "Il tipo dell’epoca: nel Settecento i ponti pubblici sui rii erano ad arco in mattoni e pietra d’Istria, con gradini, come li aveva resi il programma dei ponti in pietra avviato nel 1486, ed erano privi di parapetti, aggiunti nell’Ottocento. Non è stata letta alcuna veduta datata di questo passaggio."
+            "en": "The type of the date: by the eighteenth century the public bridges over the rii were arched in brick and Istrian stone, with steps, and they stood without parapets, which were added in the nineteenth century. No dated view of this crossing was read.",
+            "it": "Il tipo dell’epoca: nel Settecento i ponti pubblici sui rii erano ad arco in mattoni e pietra d’Istria, con gradini, ed erano privi di parapetti, aggiunti nell’Ottocento. Non è stata letta alcuna veduta datata di questo passaggio."
           }
         },
         {
@@ -1482,8 +1495,8 @@
           "source": "https://artsandculture.google.com/story/uniquely-venetian-place-names-comitato-giovani-della-commissione-nazionale-italiana-per-l-unesco/kwVBgmeUwN1qJw",
           "grade": "C",
           "reading": {
-            "en": "The type of the date: by the eighteenth century the public bridges over the rii were arched in brick and Istrian stone, with steps, as the stone-bridge programme begun in 1486 made them, and they stood without parapets, which were added in the nineteenth century. No dated view of this crossing was read.",
-            "it": "Il tipo dell’epoca: nel Settecento i ponti pubblici sui rii erano ad arco in mattoni e pietra d’Istria, con gradini, come li aveva resi il programma dei ponti in pietra avviato nel 1486, ed erano privi di parapetti, aggiunti nell’Ottocento. Non è stata letta alcuna veduta datata di questo passaggio."
+            "en": "The type of the date: by the eighteenth century the public bridges over the rii were arched in brick and Istrian stone, with steps, and they stood without parapets, which were added in the nineteenth century. No dated view of this crossing was read.",
+            "it": "Il tipo dell’epoca: nel Settecento i ponti pubblici sui rii erano ad arco in mattoni e pietra d’Istria, con gradini, ed erano privi di parapetti, aggiunti nell’Ottocento. Non è stata letta alcuna veduta datata di questo passaggio."
           }
         },
         {
@@ -1592,8 +1605,8 @@
           "source": "https://artsandculture.google.com/story/uniquely-venetian-place-names-comitato-giovani-della-commissione-nazionale-italiana-per-l-unesco/kwVBgmeUwN1qJw",
           "grade": "C",
           "reading": {
-            "en": "The type of the date: by the eighteenth century the public bridges over the rii were arched in brick and Istrian stone, with steps, as the stone-bridge programme begun in 1486 made them, and they stood without parapets, which were added in the nineteenth century. No dated view of this crossing was read.",
-            "it": "Il tipo dell’epoca: nel Settecento i ponti pubblici sui rii erano ad arco in mattoni e pietra d’Istria, con gradini, come li aveva resi il programma dei ponti in pietra avviato nel 1486, ed erano privi di parapetti, aggiunti nell’Ottocento. Non è stata letta alcuna veduta datata di questo passaggio."
+            "en": "The type of the date: by the eighteenth century the public bridges over the rii were arched in brick and Istrian stone, with steps, and they stood without parapets, which were added in the nineteenth century. No dated view of this crossing was read.",
+            "it": "Il tipo dell’epoca: nel Settecento i ponti pubblici sui rii erano ad arco in mattoni e pietra d’Istria, con gradini, ed erano privi di parapetti, aggiunti nell’Ottocento. Non è stata letta alcuna veduta datata di questo passaggio."
           }
         },
         {
@@ -1702,8 +1715,8 @@
           "source": "https://artsandculture.google.com/story/uniquely-venetian-place-names-comitato-giovani-della-commissione-nazionale-italiana-per-l-unesco/kwVBgmeUwN1qJw",
           "grade": "C",
           "reading": {
-            "en": "The type of the date: by the eighteenth century the public bridges over the rii were arched in brick and Istrian stone, with steps, as the stone-bridge programme begun in 1486 made them, and they stood without parapets, which were added in the nineteenth century. No dated view of this crossing was read.",
-            "it": "Il tipo dell’epoca: nel Settecento i ponti pubblici sui rii erano ad arco in mattoni e pietra d’Istria, con gradini, come li aveva resi il programma dei ponti in pietra avviato nel 1486, ed erano privi di parapetti, aggiunti nell’Ottocento. Non è stata letta alcuna veduta datata di questo passaggio."
+            "en": "The type of the date: by the eighteenth century the public bridges over the rii were arched in brick and Istrian stone, with steps, and they stood without parapets, which were added in the nineteenth century. No dated view of this crossing was read.",
+            "it": "Il tipo dell’epoca: nel Settecento i ponti pubblici sui rii erano ad arco in mattoni e pietra d’Istria, con gradini, ed erano privi di parapetti, aggiunti nell’Ottocento. Non è stata letta alcuna veduta datata di questo passaggio."
           }
         },
         {
@@ -1825,8 +1838,8 @@
           "source": "https://artsandculture.google.com/story/uniquely-venetian-place-names-comitato-giovani-della-commissione-nazionale-italiana-per-l-unesco/kwVBgmeUwN1qJw",
           "grade": "C",
           "reading": {
-            "en": "The type of the date: by the eighteenth century the public bridges over the rii were arched in brick and Istrian stone, with steps, as the stone-bridge programme begun in 1486 made them, and they stood without parapets, which were added in the nineteenth century. No dated view of this crossing was read.",
-            "it": "Il tipo dell’epoca: nel Settecento i ponti pubblici sui rii erano ad arco in mattoni e pietra d’Istria, con gradini, come li aveva resi il programma dei ponti in pietra avviato nel 1486, ed erano privi di parapetti, aggiunti nell’Ottocento. Non è stata letta alcuna veduta datata di questo passaggio."
+            "en": "The type of the date: by the eighteenth century the public bridges over the rii were arched in brick and Istrian stone, with steps, and they stood without parapets, which were added in the nineteenth century. No dated view of this crossing was read.",
+            "it": "Il tipo dell’epoca: nel Settecento i ponti pubblici sui rii erano ad arco in mattoni e pietra d’Istria, con gradini, ed erano privi di parapetti, aggiunti nell’Ottocento. Non è stata letta alcuna veduta datata di questo passaggio."
           }
         },
         {
@@ -1851,7 +1864,7 @@
           "source": "https://www.conoscerevenezia.it/?p=118890",
           "grade": "C",
           "reading": {
-            "en": "Conoscere Venezia’s list of the cast-iron bridges of the second half of the nineteenth century gives Ponte Renier as cast in iron in 1870. A compiled secondary list, so the material and its year are inferred, not seen.",
+            "en": "Conoscere Venezia’s list of the cast-iron bridges of the second half of the nineteenth century gives the Ponte Renier as cast in iron in 1870. A compiled secondary list, so the material and its year are inferred, not seen.",
             "it": "L’elenco dei ponti in ghisa della seconda metà dell’Ottocento di Conoscere Venezia indica il Ponte Renier come realizzato in ferro nel 1870. È un elenco secondario compilato, perciò il materiale e l’anno sono dedotti, non visti."
           }
         }
@@ -1948,8 +1961,8 @@
           "source": "https://artsandculture.google.com/story/uniquely-venetian-place-names-comitato-giovani-della-commissione-nazionale-italiana-per-l-unesco/kwVBgmeUwN1qJw",
           "grade": "C",
           "reading": {
-            "en": "The type of the date: by the eighteenth century the public bridges over the rii were arched in brick and Istrian stone, with steps, as the stone-bridge programme begun in 1486 made them, and they stood without parapets, which were added in the nineteenth century. No dated view of this crossing was read.",
-            "it": "Il tipo dell’epoca: nel Settecento i ponti pubblici sui rii erano ad arco in mattoni e pietra d’Istria, con gradini, come li aveva resi il programma dei ponti in pietra avviato nel 1486, ed erano privi di parapetti, aggiunti nell’Ottocento. Non è stata letta alcuna veduta datata di questo passaggio."
+            "en": "The type of the date: by the eighteenth century the public bridges over the rii were arched in brick and Istrian stone, with steps, and they stood without parapets, which were added in the nineteenth century. No dated view of this crossing was read.",
+            "it": "Il tipo dell’epoca: nel Settecento i ponti pubblici sui rii erano ad arco in mattoni e pietra d’Istria, con gradini, ed erano privi di parapetti, aggiunti nell’Ottocento. Non è stata letta alcuna veduta datata di questo passaggio."
           }
         },
         {
@@ -1974,7 +1987,7 @@
           "source": "https://www.conoscerevenezia.it/?p=118890",
           "grade": "C",
           "reading": {
-            "en": "Conoscere Venezia’s list of the cast-iron bridges of the second half of the nineteenth century gives Ponte dei Ragusei as cast in iron in 1854. A compiled secondary list, so the material and its year are inferred, not seen.",
+            "en": "Conoscere Venezia’s list of the cast-iron bridges of the second half of the nineteenth century gives the Ponte dei Ragusei as cast in iron in 1854. A compiled secondary list, so the material and its year are inferred, not seen.",
             "it": "L’elenco dei ponti in ghisa della seconda metà dell’Ottocento di Conoscere Venezia indica il Ponte dei Ragusei come realizzato in ferro nel 1854. È un elenco secondario compilato, perciò il materiale e l’anno sono dedotti, non visti."
           }
         }
@@ -2051,28 +2064,41 @@
         45.434889
       ],
       "first": {
-        "year": 1997,
+        "year": 1808,
         "bound": "by",
-        "source": "today",
-        "grade": "C",
+        "source": "epfl-1808",
+        "grade": "B",
         "reading": {
-          "en": "Neither Ughi’s plan nor the 1808 register draws a crossing here, and no later plan resolves one. The present-day bridge has no record of being built after 17 September 1997, so it is drawn in 1997 only, by persistence from today.",
-          "it": "Né la pianta di Ughi né il catasto del 1808 disegnano qui un passaggio, e nessuna pianta successiva ne risolve uno. Il ponte attuale non ha notizia di costruzione dopo il 17 settembre 1997, perciò è disegnato solo nel 1997, per persistenza dall’oggi."
+          "en": "The 1808 register draws a street across the Rio di Santa Maria Maggiore on this outline, dividing the water; Ughi’s plan of c. 1729 draws the convent gardens of S. Maria Maggiore here and no bridge, so the crossing is dated from the register.",
+          "it": "Il catasto del 1808 disegna su questa sagoma una strada attraverso il rio di Santa Maria Maggiore, che divide l’acqua; la pianta di Ughi del 1729 circa vi disegna i giardini del convento di S. Maria Maggiore e nessun ponte, perciò il passaggio è datato dal catasto."
         }
       },
       "last": null,
       "forms": [
         {
-          "from": 1997,
+          "from": 1808,
+          "to": 1850,
+          "material": "stone",
+          "profile": "arched",
+          "parapets": "none",
+          "source": "https://artsandculture.google.com/story/uniquely-venetian-place-names-comitato-giovani-della-commissione-nazionale-italiana-per-l-unesco/kwVBgmeUwN1qJw",
+          "grade": "C",
+          "reading": {
+            "en": "The type of the date: by the eighteenth century the public bridges over the rii were arched in brick and Istrian stone, with steps, and they stood without parapets, which were added in the nineteenth century. No dated view of this crossing was read.",
+            "it": "Il tipo dell’epoca: nel Settecento i ponti pubblici sui rii erano ad arco in mattoni e pietra d’Istria, con gradini, ed erano privi di parapetti, aggiunti nell’Ottocento. Non è stata letta alcuna veduta datata di questo passaggio."
+          }
+        },
+        {
+          "from": 1850,
           "to": null,
           "material": "stone",
           "profile": "arched",
           "parapets": "rails",
-          "source": "today",
+          "source": "https://artsandculture.google.com/story/uniquely-venetian-place-names-comitato-giovani-della-commissione-nazionale-italiana-per-l-unesco/kwVBgmeUwN1qJw",
           "grade": "C",
           "reading": {
-            "en": "No dated view of this crossing was found. It is drawn as the type of the twentieth century: an arched brick and stone bridge with steps and iron railings.",
-            "it": "Non è stata trovata alcuna veduta datata di questo passaggio. È disegnato nel tipo del Novecento: un ponte ad arco in mattoni e pietra con gradini e ringhiere in ferro."
+            "en": "The parapets were added in the nineteenth century, so from the middle of the century the stone arch is drawn with railings. The year at this crossing is not recorded; 1850, between the editions of 1846 and c. 1863, is a placeholder for that change.",
+            "it": "I parapetti furono aggiunti nell’Ottocento, perciò dalla metà del secolo l’arco in pietra è disegnato con le ringhiere. L’anno in questo passaggio non è documentato; il 1850, tra le edizioni del 1846 e del 1863 circa, segna convenzionalmente il cambiamento."
           }
         }
       ],
@@ -2087,10 +2113,10 @@
       "confidence": "medium",
       "grades": {
         "position": {
-          "grade": "C",
+          "grade": "B",
           "reason": {
-            "en": "Carried back from the present-day outline. No dated plan or photograph read here resolves this crossing.",
-            "it": "Riportato indietro dalla sagoma attuale. Nessuna pianta o fotografia datata qui letta risolve questo passaggio."
+            "en": "The 1808 register draws a street across this canal here, which identifies the crossing. It is drawn on the present-day outline, since the register’s authors report bridges as less accurate than the parcels.",
+            "it": "Il catasto del 1808 disegna qui una strada attraverso questo rio, che identifica il passaggio. È disegnato sulla sagoma attuale, perché gli autori del catasto indicano i ponti come meno precisi delle particelle."
           }
         },
         "footprint": {
@@ -2129,10 +2155,10 @@
           }
         },
         "date": {
-          "grade": "C",
+          "grade": "B",
           "reason": {
-            "en": "The first date is inferred, as its reading states; the bridge still stands.",
-            "it": "La data iniziale è dedotta, come spiega la sua lettura; il ponte è ancora in piedi."
+            "en": "The first date rests on a dated plan, register or aerial that shows the crossing, or on a dated event; the bridge still stands.",
+            "it": "La data iniziale si fonda su una pianta, un catasto o una ripresa aerea datati che mostrano il passaggio, o su un evento datato; il ponte è ancora in piedi."
           }
         }
       }
@@ -2168,8 +2194,8 @@
           "source": "https://artsandculture.google.com/story/uniquely-venetian-place-names-comitato-giovani-della-commissione-nazionale-italiana-per-l-unesco/kwVBgmeUwN1qJw",
           "grade": "C",
           "reading": {
-            "en": "The type of the date: by the eighteenth century the public bridges over the rii were arched in brick and Istrian stone, with steps, as the stone-bridge programme begun in 1486 made them, and they stood without parapets, which were added in the nineteenth century. No dated view of this crossing was read.",
-            "it": "Il tipo dell’epoca: nel Settecento i ponti pubblici sui rii erano ad arco in mattoni e pietra d’Istria, con gradini, come li aveva resi il programma dei ponti in pietra avviato nel 1486, ed erano privi di parapetti, aggiunti nell’Ottocento. Non è stata letta alcuna veduta datata di questo passaggio."
+            "en": "The type of the date: by the eighteenth century the public bridges over the rii were arched in brick and Istrian stone, with steps, and they stood without parapets, which were added in the nineteenth century. No dated view of this crossing was read.",
+            "it": "Il tipo dell’epoca: nel Settecento i ponti pubblici sui rii erano ad arco in mattoni e pietra d’Istria, con gradini, ed erano privi di parapetti, aggiunti nell’Ottocento. Non è stata letta alcuna veduta datata di questo passaggio."
           }
         },
         {
@@ -2278,8 +2304,8 @@
           "source": "https://artsandculture.google.com/story/uniquely-venetian-place-names-comitato-giovani-della-commissione-nazionale-italiana-per-l-unesco/kwVBgmeUwN1qJw",
           "grade": "C",
           "reading": {
-            "en": "The type of the date: by the eighteenth century the public bridges over the rii were arched in brick and Istrian stone, with steps, as the stone-bridge programme begun in 1486 made them, and they stood without parapets, which were added in the nineteenth century. No dated view of this crossing was read.",
-            "it": "Il tipo dell’epoca: nel Settecento i ponti pubblici sui rii erano ad arco in mattoni e pietra d’Istria, con gradini, come li aveva resi il programma dei ponti in pietra avviato nel 1486, ed erano privi di parapetti, aggiunti nell’Ottocento. Non è stata letta alcuna veduta datata di questo passaggio."
+            "en": "The type of the date: by the eighteenth century the public bridges over the rii were arched in brick and Istrian stone, with steps, and they stood without parapets, which were added in the nineteenth century. No dated view of this crossing was read.",
+            "it": "Il tipo dell’epoca: nel Settecento i ponti pubblici sui rii erano ad arco in mattoni e pietra d’Istria, con gradini, ed erano privi di parapetti, aggiunti nell’Ottocento. Non è stata letta alcuna veduta datata di questo passaggio."
           }
         },
         {
@@ -2401,8 +2427,8 @@
           "source": "https://artsandculture.google.com/story/uniquely-venetian-place-names-comitato-giovani-della-commissione-nazionale-italiana-per-l-unesco/kwVBgmeUwN1qJw",
           "grade": "C",
           "reading": {
-            "en": "The type of the date: by the eighteenth century the public bridges over the rii were arched in brick and Istrian stone, with steps, as the stone-bridge programme begun in 1486 made them, and they stood without parapets, which were added in the nineteenth century. No dated view of this crossing was read.",
-            "it": "Il tipo dell’epoca: nel Settecento i ponti pubblici sui rii erano ad arco in mattoni e pietra d’Istria, con gradini, come li aveva resi il programma dei ponti in pietra avviato nel 1486, ed erano privi di parapetti, aggiunti nell’Ottocento. Non è stata letta alcuna veduta datata di questo passaggio."
+            "en": "The type of the date: by the eighteenth century the public bridges over the rii were arched in brick and Istrian stone, with steps, and they stood without parapets, which were added in the nineteenth century. No dated view of this crossing was read.",
+            "it": "Il tipo dell’epoca: nel Settecento i ponti pubblici sui rii erano ad arco in mattoni e pietra d’Istria, con gradini, ed erano privi di parapetti, aggiunti nell’Ottocento. Non è stata letta alcuna veduta datata di questo passaggio."
           }
         },
         {
@@ -2511,8 +2537,8 @@
           "source": "https://artsandculture.google.com/story/uniquely-venetian-place-names-comitato-giovani-della-commissione-nazionale-italiana-per-l-unesco/kwVBgmeUwN1qJw",
           "grade": "C",
           "reading": {
-            "en": "The type of the date: by the eighteenth century the public bridges over the rii were arched in brick and Istrian stone, with steps, as the stone-bridge programme begun in 1486 made them, and they stood without parapets, which were added in the nineteenth century. No dated view of this crossing was read.",
-            "it": "Il tipo dell’epoca: nel Settecento i ponti pubblici sui rii erano ad arco in mattoni e pietra d’Istria, con gradini, come li aveva resi il programma dei ponti in pietra avviato nel 1486, ed erano privi di parapetti, aggiunti nell’Ottocento. Non è stata letta alcuna veduta datata di questo passaggio."
+            "en": "The type of the date: by the eighteenth century the public bridges over the rii were arched in brick and Istrian stone, with steps, and they stood without parapets, which were added in the nineteenth century. No dated view of this crossing was read.",
+            "it": "Il tipo dell’epoca: nel Settecento i ponti pubblici sui rii erano ad arco in mattoni e pietra d’Istria, con gradini, ed erano privi di parapetti, aggiunti nell’Ottocento. Non è stata letta alcuna veduta datata di questo passaggio."
           }
         },
         {
@@ -2718,8 +2744,8 @@
           "source": "https://artsandculture.google.com/story/uniquely-venetian-place-names-comitato-giovani-della-commissione-nazionale-italiana-per-l-unesco/kwVBgmeUwN1qJw",
           "grade": "C",
           "reading": {
-            "en": "The type of the date: by the eighteenth century the public bridges over the rii were arched in brick and Istrian stone, with steps, as the stone-bridge programme begun in 1486 made them, and they stood without parapets, which were added in the nineteenth century. No dated view of this crossing was read.",
-            "it": "Il tipo dell’epoca: nel Settecento i ponti pubblici sui rii erano ad arco in mattoni e pietra d’Istria, con gradini, come li aveva resi il programma dei ponti in pietra avviato nel 1486, ed erano privi di parapetti, aggiunti nell’Ottocento. Non è stata letta alcuna veduta datata di questo passaggio."
+            "en": "The type of the date: by the eighteenth century the public bridges over the rii were arched in brick and Istrian stone, with steps, and they stood without parapets, which were added in the nineteenth century. No dated view of this crossing was read.",
+            "it": "Il tipo dell’epoca: nel Settecento i ponti pubblici sui rii erano ad arco in mattoni e pietra d’Istria, con gradini, ed erano privi di parapetti, aggiunti nell’Ottocento. Non è stata letta alcuna veduta datata di questo passaggio."
           }
         },
         {
@@ -2744,7 +2770,7 @@
           "source": "https://www.conoscerevenezia.it/?p=118890",
           "grade": "C",
           "reading": {
-            "en": "Conoscere Venezia’s list of the cast-iron bridges of the second half of the nineteenth century gives Ponte dei Guardiani as cast in iron in 1882. A compiled secondary list, so the material and its year are inferred, not seen.",
+            "en": "Conoscere Venezia’s list of the cast-iron bridges of the second half of the nineteenth century gives the Ponte dei Guardiani as cast in iron in 1882. A compiled secondary list, so the material and its year are inferred, not seen.",
             "it": "L’elenco dei ponti in ghisa della seconda metà dell’Ottocento di Conoscere Venezia indica il Ponte dei Guardiani come realizzato in ferro nel 1882. È un elenco secondario compilato, perciò il materiale e l’anno sono dedotti, non visti."
           }
         }
@@ -2938,8 +2964,8 @@
           "source": "https://artsandculture.google.com/story/uniquely-venetian-place-names-comitato-giovani-della-commissione-nazionale-italiana-per-l-unesco/kwVBgmeUwN1qJw",
           "grade": "C",
           "reading": {
-            "en": "The type of the date: by the eighteenth century the public bridges over the rii were arched in brick and Istrian stone, with steps, as the stone-bridge programme begun in 1486 made them, and they stood without parapets, which were added in the nineteenth century. No dated view of this crossing was read.",
-            "it": "Il tipo dell’epoca: nel Settecento i ponti pubblici sui rii erano ad arco in mattoni e pietra d’Istria, con gradini, come li aveva resi il programma dei ponti in pietra avviato nel 1486, ed erano privi di parapetti, aggiunti nell’Ottocento. Non è stata letta alcuna veduta datata di questo passaggio."
+            "en": "The type of the date: by the eighteenth century the public bridges over the rii were arched in brick and Istrian stone, with steps, and they stood without parapets, which were added in the nineteenth century. No dated view of this crossing was read.",
+            "it": "Il tipo dell’epoca: nel Settecento i ponti pubblici sui rii erano ad arco in mattoni e pietra d’Istria, con gradini, ed erano privi di parapetti, aggiunti nell’Ottocento. Non è stata letta alcuna veduta datata di questo passaggio."
           }
         },
         {
@@ -3048,8 +3074,8 @@
           "source": "https://artsandculture.google.com/story/uniquely-venetian-place-names-comitato-giovani-della-commissione-nazionale-italiana-per-l-unesco/kwVBgmeUwN1qJw",
           "grade": "C",
           "reading": {
-            "en": "The type of the date: by the eighteenth century the public bridges over the rii were arched in brick and Istrian stone, with steps, as the stone-bridge programme begun in 1486 made them, and they stood without parapets, which were added in the nineteenth century. No dated view of this crossing was read.",
-            "it": "Il tipo dell’epoca: nel Settecento i ponti pubblici sui rii erano ad arco in mattoni e pietra d’Istria, con gradini, come li aveva resi il programma dei ponti in pietra avviato nel 1486, ed erano privi di parapetti, aggiunti nell’Ottocento. Non è stata letta alcuna veduta datata di questo passaggio."
+            "en": "The type of the date: by the eighteenth century the public bridges over the rii were arched in brick and Istrian stone, with steps, and they stood without parapets, which were added in the nineteenth century. No dated view of this crossing was read.",
+            "it": "Il tipo dell’epoca: nel Settecento i ponti pubblici sui rii erano ad arco in mattoni e pietra d’Istria, con gradini, ed erano privi di parapetti, aggiunti nell’Ottocento. Non è stata letta alcuna veduta datata di questo passaggio."
           }
         },
         {
@@ -3255,8 +3281,8 @@
           "source": "https://artsandculture.google.com/story/uniquely-venetian-place-names-comitato-giovani-della-commissione-nazionale-italiana-per-l-unesco/kwVBgmeUwN1qJw",
           "grade": "C",
           "reading": {
-            "en": "The type of the date: by the eighteenth century the public bridges over the rii were arched in brick and Istrian stone, with steps, as the stone-bridge programme begun in 1486 made them, and they stood without parapets, which were added in the nineteenth century. No dated view of this crossing was read.",
-            "it": "Il tipo dell’epoca: nel Settecento i ponti pubblici sui rii erano ad arco in mattoni e pietra d’Istria, con gradini, come li aveva resi il programma dei ponti in pietra avviato nel 1486, ed erano privi di parapetti, aggiunti nell’Ottocento. Non è stata letta alcuna veduta datata di questo passaggio."
+            "en": "The type of the date: by the eighteenth century the public bridges over the rii were arched in brick and Istrian stone, with steps, and they stood without parapets, which were added in the nineteenth century. No dated view of this crossing was read.",
+            "it": "Il tipo dell’epoca: nel Settecento i ponti pubblici sui rii erano ad arco in mattoni e pietra d’Istria, con gradini, ed erano privi di parapetti, aggiunti nell’Ottocento. Non è stata letta alcuna veduta datata di questo passaggio."
           }
         },
         {
@@ -3365,8 +3391,8 @@
           "source": "https://artsandculture.google.com/story/uniquely-venetian-place-names-comitato-giovani-della-commissione-nazionale-italiana-per-l-unesco/kwVBgmeUwN1qJw",
           "grade": "C",
           "reading": {
-            "en": "The type of the date: by the eighteenth century the public bridges over the rii were arched in brick and Istrian stone, with steps, as the stone-bridge programme begun in 1486 made them, and they stood without parapets, which were added in the nineteenth century. No dated view of this crossing was read.",
-            "it": "Il tipo dell’epoca: nel Settecento i ponti pubblici sui rii erano ad arco in mattoni e pietra d’Istria, con gradini, come li aveva resi il programma dei ponti in pietra avviato nel 1486, ed erano privi di parapetti, aggiunti nell’Ottocento. Non è stata letta alcuna veduta datata di questo passaggio."
+            "en": "The type of the date: by the eighteenth century the public bridges over the rii were arched in brick and Istrian stone, with steps, and they stood without parapets, which were added in the nineteenth century. No dated view of this crossing was read.",
+            "it": "Il tipo dell’epoca: nel Settecento i ponti pubblici sui rii erano ad arco in mattoni e pietra d’Istria, con gradini, ed erano privi di parapetti, aggiunti nell’Ottocento. Non è stata letta alcuna veduta datata di questo passaggio."
           }
         },
         {
@@ -3475,8 +3501,8 @@
           "source": "https://artsandculture.google.com/story/uniquely-venetian-place-names-comitato-giovani-della-commissione-nazionale-italiana-per-l-unesco/kwVBgmeUwN1qJw",
           "grade": "C",
           "reading": {
-            "en": "The type of the date: by the eighteenth century the public bridges over the rii were arched in brick and Istrian stone, with steps, as the stone-bridge programme begun in 1486 made them, and they stood without parapets, which were added in the nineteenth century. No dated view of this crossing was read.",
-            "it": "Il tipo dell’epoca: nel Settecento i ponti pubblici sui rii erano ad arco in mattoni e pietra d’Istria, con gradini, come li aveva resi il programma dei ponti in pietra avviato nel 1486, ed erano privi di parapetti, aggiunti nell’Ottocento. Non è stata letta alcuna veduta datata di questo passaggio."
+            "en": "The type of the date: by the eighteenth century the public bridges over the rii were arched in brick and Istrian stone, with steps, and they stood without parapets, which were added in the nineteenth century. No dated view of this crossing was read.",
+            "it": "Il tipo dell’epoca: nel Settecento i ponti pubblici sui rii erano ad arco in mattoni e pietra d’Istria, con gradini, ed erano privi di parapetti, aggiunti nell’Ottocento. Non è stata letta alcuna veduta datata di questo passaggio."
           }
         },
         {
@@ -3585,8 +3611,8 @@
           "source": "https://artsandculture.google.com/story/uniquely-venetian-place-names-comitato-giovani-della-commissione-nazionale-italiana-per-l-unesco/kwVBgmeUwN1qJw",
           "grade": "C",
           "reading": {
-            "en": "The type of the date: by the eighteenth century the public bridges over the rii were arched in brick and Istrian stone, with steps, as the stone-bridge programme begun in 1486 made them, and they stood without parapets, which were added in the nineteenth century. No dated view of this crossing was read.",
-            "it": "Il tipo dell’epoca: nel Settecento i ponti pubblici sui rii erano ad arco in mattoni e pietra d’Istria, con gradini, come li aveva resi il programma dei ponti in pietra avviato nel 1486, ed erano privi di parapetti, aggiunti nell’Ottocento. Non è stata letta alcuna veduta datata di questo passaggio."
+            "en": "The type of the date: by the eighteenth century the public bridges over the rii were arched in brick and Istrian stone, with steps, and they stood without parapets, which were added in the nineteenth century. No dated view of this crossing was read.",
+            "it": "Il tipo dell’epoca: nel Settecento i ponti pubblici sui rii erano ad arco in mattoni e pietra d’Istria, con gradini, ed erano privi di parapetti, aggiunti nell’Ottocento. Non è stata letta alcuna veduta datata di questo passaggio."
           }
         },
         {
@@ -3695,8 +3721,8 @@
           "source": "https://artsandculture.google.com/story/uniquely-venetian-place-names-comitato-giovani-della-commissione-nazionale-italiana-per-l-unesco/kwVBgmeUwN1qJw",
           "grade": "C",
           "reading": {
-            "en": "The type of the date: by the eighteenth century the public bridges over the rii were arched in brick and Istrian stone, with steps, as the stone-bridge programme begun in 1486 made them, and they stood without parapets, which were added in the nineteenth century. No dated view of this crossing was read.",
-            "it": "Il tipo dell’epoca: nel Settecento i ponti pubblici sui rii erano ad arco in mattoni e pietra d’Istria, con gradini, come li aveva resi il programma dei ponti in pietra avviato nel 1486, ed erano privi di parapetti, aggiunti nell’Ottocento. Non è stata letta alcuna veduta datata di questo passaggio."
+            "en": "The type of the date: by the eighteenth century the public bridges over the rii were arched in brick and Istrian stone, with steps, and they stood without parapets, which were added in the nineteenth century. No dated view of this crossing was read.",
+            "it": "Il tipo dell’epoca: nel Settecento i ponti pubblici sui rii erano ad arco in mattoni e pietra d’Istria, con gradini, ed erano privi di parapetti, aggiunti nell’Ottocento. Non è stata letta alcuna veduta datata di questo passaggio."
           }
         },
         {
@@ -3805,8 +3831,8 @@
           "source": "https://artsandculture.google.com/story/uniquely-venetian-place-names-comitato-giovani-della-commissione-nazionale-italiana-per-l-unesco/kwVBgmeUwN1qJw",
           "grade": "C",
           "reading": {
-            "en": "The type of the date: by the eighteenth century the public bridges over the rii were arched in brick and Istrian stone, with steps, as the stone-bridge programme begun in 1486 made them, and they stood without parapets, which were added in the nineteenth century. No dated view of this crossing was read.",
-            "it": "Il tipo dell’epoca: nel Settecento i ponti pubblici sui rii erano ad arco in mattoni e pietra d’Istria, con gradini, come li aveva resi il programma dei ponti in pietra avviato nel 1486, ed erano privi di parapetti, aggiunti nell’Ottocento. Non è stata letta alcuna veduta datata di questo passaggio."
+            "en": "The type of the date: by the eighteenth century the public bridges over the rii were arched in brick and Istrian stone, with steps, and they stood without parapets, which were added in the nineteenth century. No dated view of this crossing was read.",
+            "it": "Il tipo dell’epoca: nel Settecento i ponti pubblici sui rii erano ad arco in mattoni e pietra d’Istria, con gradini, ed erano privi di parapetti, aggiunti nell’Ottocento. Non è stata letta alcuna veduta datata di questo passaggio."
           }
         },
         {
@@ -3915,8 +3941,8 @@
           "source": "https://artsandculture.google.com/story/uniquely-venetian-place-names-comitato-giovani-della-commissione-nazionale-italiana-per-l-unesco/kwVBgmeUwN1qJw",
           "grade": "C",
           "reading": {
-            "en": "The type of the date: by the eighteenth century the public bridges over the rii were arched in brick and Istrian stone, with steps, as the stone-bridge programme begun in 1486 made them, and they stood without parapets, which were added in the nineteenth century. No dated view of this crossing was read.",
-            "it": "Il tipo dell’epoca: nel Settecento i ponti pubblici sui rii erano ad arco in mattoni e pietra d’Istria, con gradini, come li aveva resi il programma dei ponti in pietra avviato nel 1486, ed erano privi di parapetti, aggiunti nell’Ottocento. Non è stata letta alcuna veduta datata di questo passaggio."
+            "en": "The type of the date: by the eighteenth century the public bridges over the rii were arched in brick and Istrian stone, with steps, and they stood without parapets, which were added in the nineteenth century. No dated view of this crossing was read.",
+            "it": "Il tipo dell’epoca: nel Settecento i ponti pubblici sui rii erano ad arco in mattoni e pietra d’Istria, con gradini, ed erano privi di parapetti, aggiunti nell’Ottocento. Non è stata letta alcuna veduta datata di questo passaggio."
           }
         },
         {
@@ -4025,8 +4051,8 @@
           "source": "https://artsandculture.google.com/story/uniquely-venetian-place-names-comitato-giovani-della-commissione-nazionale-italiana-per-l-unesco/kwVBgmeUwN1qJw",
           "grade": "C",
           "reading": {
-            "en": "The type of the date: by the eighteenth century the public bridges over the rii were arched in brick and Istrian stone, with steps, as the stone-bridge programme begun in 1486 made them, and they stood without parapets, which were added in the nineteenth century. No dated view of this crossing was read.",
-            "it": "Il tipo dell’epoca: nel Settecento i ponti pubblici sui rii erano ad arco in mattoni e pietra d’Istria, con gradini, come li aveva resi il programma dei ponti in pietra avviato nel 1486, ed erano privi di parapetti, aggiunti nell’Ottocento. Non è stata letta alcuna veduta datata di questo passaggio."
+            "en": "The type of the date: by the eighteenth century the public bridges over the rii were arched in brick and Istrian stone, with steps, and they stood without parapets, which were added in the nineteenth century. No dated view of this crossing was read.",
+            "it": "Il tipo dell’epoca: nel Settecento i ponti pubblici sui rii erano ad arco in mattoni e pietra d’Istria, con gradini, ed erano privi di parapetti, aggiunti nell’Ottocento. Non è stata letta alcuna veduta datata di questo passaggio."
           }
         },
         {
@@ -4135,8 +4161,8 @@
           "source": "https://artsandculture.google.com/story/uniquely-venetian-place-names-comitato-giovani-della-commissione-nazionale-italiana-per-l-unesco/kwVBgmeUwN1qJw",
           "grade": "C",
           "reading": {
-            "en": "The type of the date: by the eighteenth century the public bridges over the rii were arched in brick and Istrian stone, with steps, as the stone-bridge programme begun in 1486 made them, and they stood without parapets, which were added in the nineteenth century. No dated view of this crossing was read.",
-            "it": "Il tipo dell’epoca: nel Settecento i ponti pubblici sui rii erano ad arco in mattoni e pietra d’Istria, con gradini, come li aveva resi il programma dei ponti in pietra avviato nel 1486, ed erano privi di parapetti, aggiunti nell’Ottocento. Non è stata letta alcuna veduta datata di questo passaggio."
+            "en": "The type of the date: by the eighteenth century the public bridges over the rii were arched in brick and Istrian stone, with steps, and they stood without parapets, which were added in the nineteenth century. No dated view of this crossing was read.",
+            "it": "Il tipo dell’epoca: nel Settecento i ponti pubblici sui rii erano ad arco in mattoni e pietra d’Istria, con gradini, ed erano privi di parapetti, aggiunti nell’Ottocento. Non è stata letta alcuna veduta datata di questo passaggio."
           }
         },
         {
@@ -4245,8 +4271,8 @@
           "source": "https://artsandculture.google.com/story/uniquely-venetian-place-names-comitato-giovani-della-commissione-nazionale-italiana-per-l-unesco/kwVBgmeUwN1qJw",
           "grade": "C",
           "reading": {
-            "en": "The type of the date: by the eighteenth century the public bridges over the rii were arched in brick and Istrian stone, with steps, as the stone-bridge programme begun in 1486 made them, and they stood without parapets, which were added in the nineteenth century. No dated view of this crossing was read.",
-            "it": "Il tipo dell’epoca: nel Settecento i ponti pubblici sui rii erano ad arco in mattoni e pietra d’Istria, con gradini, come li aveva resi il programma dei ponti in pietra avviato nel 1486, ed erano privi di parapetti, aggiunti nell’Ottocento. Non è stata letta alcuna veduta datata di questo passaggio."
+            "en": "The type of the date: by the eighteenth century the public bridges over the rii were arched in brick and Istrian stone, with steps, and they stood without parapets, which were added in the nineteenth century. No dated view of this crossing was read.",
+            "it": "Il tipo dell’epoca: nel Settecento i ponti pubblici sui rii erano ad arco in mattoni e pietra d’Istria, con gradini, ed erano privi di parapetti, aggiunti nell’Ottocento. Non è stata letta alcuna veduta datata di questo passaggio."
           }
         },
         {
@@ -4355,8 +4381,8 @@
           "source": "https://artsandculture.google.com/story/uniquely-venetian-place-names-comitato-giovani-della-commissione-nazionale-italiana-per-l-unesco/kwVBgmeUwN1qJw",
           "grade": "C",
           "reading": {
-            "en": "The type of the date: by the eighteenth century the public bridges over the rii were arched in brick and Istrian stone, with steps, as the stone-bridge programme begun in 1486 made them, and they stood without parapets, which were added in the nineteenth century. No dated view of this crossing was read.",
-            "it": "Il tipo dell’epoca: nel Settecento i ponti pubblici sui rii erano ad arco in mattoni e pietra d’Istria, con gradini, come li aveva resi il programma dei ponti in pietra avviato nel 1486, ed erano privi di parapetti, aggiunti nell’Ottocento. Non è stata letta alcuna veduta datata di questo passaggio."
+            "en": "The type of the date: by the eighteenth century the public bridges over the rii were arched in brick and Istrian stone, with steps, and they stood without parapets, which were added in the nineteenth century. No dated view of this crossing was read.",
+            "it": "Il tipo dell’epoca: nel Settecento i ponti pubblici sui rii erano ad arco in mattoni e pietra d’Istria, con gradini, ed erano privi di parapetti, aggiunti nell’Ottocento. Non è stata letta alcuna veduta datata di questo passaggio."
           }
         },
         {
@@ -4465,8 +4491,8 @@
           "source": "https://artsandculture.google.com/story/uniquely-venetian-place-names-comitato-giovani-della-commissione-nazionale-italiana-per-l-unesco/kwVBgmeUwN1qJw",
           "grade": "C",
           "reading": {
-            "en": "The type of the date: by the eighteenth century the public bridges over the rii were arched in brick and Istrian stone, with steps, as the stone-bridge programme begun in 1486 made them, and they stood without parapets, which were added in the nineteenth century. No dated view of this crossing was read.",
-            "it": "Il tipo dell’epoca: nel Settecento i ponti pubblici sui rii erano ad arco in mattoni e pietra d’Istria, con gradini, come li aveva resi il programma dei ponti in pietra avviato nel 1486, ed erano privi di parapetti, aggiunti nell’Ottocento. Non è stata letta alcuna veduta datata di questo passaggio."
+            "en": "The type of the date: by the eighteenth century the public bridges over the rii were arched in brick and Istrian stone, with steps, and they stood without parapets, which were added in the nineteenth century. No dated view of this crossing was read.",
+            "it": "Il tipo dell’epoca: nel Settecento i ponti pubblici sui rii erano ad arco in mattoni e pietra d’Istria, con gradini, ed erano privi di parapetti, aggiunti nell’Ottocento. Non è stata letta alcuna veduta datata di questo passaggio."
           }
         },
         {
@@ -4672,8 +4698,8 @@
           "source": "https://artsandculture.google.com/story/uniquely-venetian-place-names-comitato-giovani-della-commissione-nazionale-italiana-per-l-unesco/kwVBgmeUwN1qJw",
           "grade": "C",
           "reading": {
-            "en": "The type of the date: by the eighteenth century the public bridges over the rii were arched in brick and Istrian stone, with steps, as the stone-bridge programme begun in 1486 made them, and they stood without parapets, which were added in the nineteenth century. No dated view of this crossing was read.",
-            "it": "Il tipo dell’epoca: nel Settecento i ponti pubblici sui rii erano ad arco in mattoni e pietra d’Istria, con gradini, come li aveva resi il programma dei ponti in pietra avviato nel 1486, ed erano privi di parapetti, aggiunti nell’Ottocento. Non è stata letta alcuna veduta datata di questo passaggio."
+            "en": "The type of the date: by the eighteenth century the public bridges over the rii were arched in brick and Istrian stone, with steps, and they stood without parapets, which were added in the nineteenth century. No dated view of this crossing was read.",
+            "it": "Il tipo dell’epoca: nel Settecento i ponti pubblici sui rii erano ad arco in mattoni e pietra d’Istria, con gradini, ed erano privi di parapetti, aggiunti nell’Ottocento. Non è stata letta alcuna veduta datata di questo passaggio."
           }
         },
         {
@@ -4782,8 +4808,8 @@
           "source": "https://artsandculture.google.com/story/uniquely-venetian-place-names-comitato-giovani-della-commissione-nazionale-italiana-per-l-unesco/kwVBgmeUwN1qJw",
           "grade": "C",
           "reading": {
-            "en": "The type of the date: by the eighteenth century the public bridges over the rii were arched in brick and Istrian stone, with steps, as the stone-bridge programme begun in 1486 made them, and they stood without parapets, which were added in the nineteenth century. No dated view of this crossing was read.",
-            "it": "Il tipo dell’epoca: nel Settecento i ponti pubblici sui rii erano ad arco in mattoni e pietra d’Istria, con gradini, come li aveva resi il programma dei ponti in pietra avviato nel 1486, ed erano privi di parapetti, aggiunti nell’Ottocento. Non è stata letta alcuna veduta datata di questo passaggio."
+            "en": "The type of the date: by the eighteenth century the public bridges over the rii were arched in brick and Istrian stone, with steps, and they stood without parapets, which were added in the nineteenth century. No dated view of this crossing was read.",
+            "it": "Il tipo dell’epoca: nel Settecento i ponti pubblici sui rii erano ad arco in mattoni e pietra d’Istria, con gradini, ed erano privi di parapetti, aggiunti nell’Ottocento. Non è stata letta alcuna veduta datata di questo passaggio."
           }
         },
         {
@@ -4892,8 +4918,8 @@
           "source": "https://artsandculture.google.com/story/uniquely-venetian-place-names-comitato-giovani-della-commissione-nazionale-italiana-per-l-unesco/kwVBgmeUwN1qJw",
           "grade": "C",
           "reading": {
-            "en": "The type of the date: by the eighteenth century the public bridges over the rii were arched in brick and Istrian stone, with steps, as the stone-bridge programme begun in 1486 made them, and they stood without parapets, which were added in the nineteenth century. No dated view of this crossing was read.",
-            "it": "Il tipo dell’epoca: nel Settecento i ponti pubblici sui rii erano ad arco in mattoni e pietra d’Istria, con gradini, come li aveva resi il programma dei ponti in pietra avviato nel 1486, ed erano privi di parapetti, aggiunti nell’Ottocento. Non è stata letta alcuna veduta datata di questo passaggio."
+            "en": "The type of the date: by the eighteenth century the public bridges over the rii were arched in brick and Istrian stone, with steps, and they stood without parapets, which were added in the nineteenth century. No dated view of this crossing was read.",
+            "it": "Il tipo dell’epoca: nel Settecento i ponti pubblici sui rii erano ad arco in mattoni e pietra d’Istria, con gradini, ed erano privi di parapetti, aggiunti nell’Ottocento. Non è stata letta alcuna veduta datata di questo passaggio."
           }
         },
         {
@@ -5002,8 +5028,8 @@
           "source": "https://artsandculture.google.com/story/uniquely-venetian-place-names-comitato-giovani-della-commissione-nazionale-italiana-per-l-unesco/kwVBgmeUwN1qJw",
           "grade": "C",
           "reading": {
-            "en": "The type of the date: by the eighteenth century the public bridges over the rii were arched in brick and Istrian stone, with steps, as the stone-bridge programme begun in 1486 made them, and they stood without parapets, which were added in the nineteenth century. No dated view of this crossing was read.",
-            "it": "Il tipo dell’epoca: nel Settecento i ponti pubblici sui rii erano ad arco in mattoni e pietra d’Istria, con gradini, come li aveva resi il programma dei ponti in pietra avviato nel 1486, ed erano privi di parapetti, aggiunti nell’Ottocento. Non è stata letta alcuna veduta datata di questo passaggio."
+            "en": "The type of the date: by the eighteenth century the public bridges over the rii were arched in brick and Istrian stone, with steps, and they stood without parapets, which were added in the nineteenth century. No dated view of this crossing was read.",
+            "it": "Il tipo dell’epoca: nel Settecento i ponti pubblici sui rii erano ad arco in mattoni e pietra d’Istria, con gradini, ed erano privi di parapetti, aggiunti nell’Ottocento. Non è stata letta alcuna veduta datata di questo passaggio."
           }
         },
         {
@@ -5112,8 +5138,8 @@
           "source": "https://artsandculture.google.com/story/uniquely-venetian-place-names-comitato-giovani-della-commissione-nazionale-italiana-per-l-unesco/kwVBgmeUwN1qJw",
           "grade": "C",
           "reading": {
-            "en": "The type of the date: by the eighteenth century the public bridges over the rii were arched in brick and Istrian stone, with steps, as the stone-bridge programme begun in 1486 made them, and they stood without parapets, which were added in the nineteenth century. No dated view of this crossing was read.",
-            "it": "Il tipo dell’epoca: nel Settecento i ponti pubblici sui rii erano ad arco in mattoni e pietra d’Istria, con gradini, come li aveva resi il programma dei ponti in pietra avviato nel 1486, ed erano privi di parapetti, aggiunti nell’Ottocento. Non è stata letta alcuna veduta datata di questo passaggio."
+            "en": "The type of the date: by the eighteenth century the public bridges over the rii were arched in brick and Istrian stone, with steps, and they stood without parapets, which were added in the nineteenth century. No dated view of this crossing was read.",
+            "it": "Il tipo dell’epoca: nel Settecento i ponti pubblici sui rii erano ad arco in mattoni e pietra d’Istria, con gradini, ed erano privi di parapetti, aggiunti nell’Ottocento. Non è stata letta alcuna veduta datata di questo passaggio."
           }
         },
         {
@@ -5222,8 +5248,8 @@
           "source": "https://artsandculture.google.com/story/uniquely-venetian-place-names-comitato-giovani-della-commissione-nazionale-italiana-per-l-unesco/kwVBgmeUwN1qJw",
           "grade": "C",
           "reading": {
-            "en": "The type of the date: by the eighteenth century the public bridges over the rii were arched in brick and Istrian stone, with steps, as the stone-bridge programme begun in 1486 made them, and they stood without parapets, which were added in the nineteenth century. No dated view of this crossing was read.",
-            "it": "Il tipo dell’epoca: nel Settecento i ponti pubblici sui rii erano ad arco in mattoni e pietra d’Istria, con gradini, come li aveva resi il programma dei ponti in pietra avviato nel 1486, ed erano privi di parapetti, aggiunti nell’Ottocento. Non è stata letta alcuna veduta datata di questo passaggio."
+            "en": "The type of the date: by the eighteenth century the public bridges over the rii were arched in brick and Istrian stone, with steps, and they stood without parapets, which were added in the nineteenth century. No dated view of this crossing was read.",
+            "it": "Il tipo dell’epoca: nel Settecento i ponti pubblici sui rii erano ad arco in mattoni e pietra d’Istria, con gradini, ed erano privi di parapetti, aggiunti nell’Ottocento. Non è stata letta alcuna veduta datata di questo passaggio."
           }
         },
         {
@@ -5332,8 +5358,8 @@
           "source": "https://artsandculture.google.com/story/uniquely-venetian-place-names-comitato-giovani-della-commissione-nazionale-italiana-per-l-unesco/kwVBgmeUwN1qJw",
           "grade": "C",
           "reading": {
-            "en": "The type of the date: by the eighteenth century the public bridges over the rii were arched in brick and Istrian stone, with steps, as the stone-bridge programme begun in 1486 made them, and they stood without parapets, which were added in the nineteenth century. No dated view of this crossing was read.",
-            "it": "Il tipo dell’epoca: nel Settecento i ponti pubblici sui rii erano ad arco in mattoni e pietra d’Istria, con gradini, come li aveva resi il programma dei ponti in pietra avviato nel 1486, ed erano privi di parapetti, aggiunti nell’Ottocento. Non è stata letta alcuna veduta datata di questo passaggio."
+            "en": "The type of the date: by the eighteenth century the public bridges over the rii were arched in brick and Istrian stone, with steps, and they stood without parapets, which were added in the nineteenth century. No dated view of this crossing was read.",
+            "it": "Il tipo dell’epoca: nel Settecento i ponti pubblici sui rii erano ad arco in mattoni e pietra d’Istria, con gradini, ed erano privi di parapetti, aggiunti nell’Ottocento. Non è stata letta alcuna veduta datata di questo passaggio."
           }
         },
         {
@@ -5442,8 +5468,8 @@
           "source": "https://artsandculture.google.com/story/uniquely-venetian-place-names-comitato-giovani-della-commissione-nazionale-italiana-per-l-unesco/kwVBgmeUwN1qJw",
           "grade": "C",
           "reading": {
-            "en": "The type of the date: by the eighteenth century the public bridges over the rii were arched in brick and Istrian stone, with steps, as the stone-bridge programme begun in 1486 made them, and they stood without parapets, which were added in the nineteenth century. No dated view of this crossing was read.",
-            "it": "Il tipo dell’epoca: nel Settecento i ponti pubblici sui rii erano ad arco in mattoni e pietra d’Istria, con gradini, come li aveva resi il programma dei ponti in pietra avviato nel 1486, ed erano privi di parapetti, aggiunti nell’Ottocento. Non è stata letta alcuna veduta datata di questo passaggio."
+            "en": "The type of the date: by the eighteenth century the public bridges over the rii were arched in brick and Istrian stone, with steps, and they stood without parapets, which were added in the nineteenth century. No dated view of this crossing was read.",
+            "it": "Il tipo dell’epoca: nel Settecento i ponti pubblici sui rii erano ad arco in mattoni e pietra d’Istria, con gradini, ed erano privi di parapetti, aggiunti nell’Ottocento. Non è stata letta alcuna veduta datata di questo passaggio."
           }
         },
         {
@@ -5552,8 +5578,8 @@
           "source": "https://artsandculture.google.com/story/uniquely-venetian-place-names-comitato-giovani-della-commissione-nazionale-italiana-per-l-unesco/kwVBgmeUwN1qJw",
           "grade": "C",
           "reading": {
-            "en": "The type of the date: by the eighteenth century the public bridges over the rii were arched in brick and Istrian stone, with steps, as the stone-bridge programme begun in 1486 made them, and they stood without parapets, which were added in the nineteenth century. No dated view of this crossing was read.",
-            "it": "Il tipo dell’epoca: nel Settecento i ponti pubblici sui rii erano ad arco in mattoni e pietra d’Istria, con gradini, come li aveva resi il programma dei ponti in pietra avviato nel 1486, ed erano privi di parapetti, aggiunti nell’Ottocento. Non è stata letta alcuna veduta datata di questo passaggio."
+            "en": "The type of the date: by the eighteenth century the public bridges over the rii were arched in brick and Istrian stone, with steps, and they stood without parapets, which were added in the nineteenth century. No dated view of this crossing was read.",
+            "it": "Il tipo dell’epoca: nel Settecento i ponti pubblici sui rii erano ad arco in mattoni e pietra d’Istria, con gradini, ed erano privi di parapetti, aggiunti nell’Ottocento. Non è stata letta alcuna veduta datata di questo passaggio."
           }
         },
         {
@@ -5759,8 +5785,8 @@
           "source": "https://artsandculture.google.com/story/uniquely-venetian-place-names-comitato-giovani-della-commissione-nazionale-italiana-per-l-unesco/kwVBgmeUwN1qJw",
           "grade": "C",
           "reading": {
-            "en": "The type of the date: by the eighteenth century the public bridges over the rii were arched in brick and Istrian stone, with steps, as the stone-bridge programme begun in 1486 made them, and they stood without parapets, which were added in the nineteenth century. No dated view of this crossing was read.",
-            "it": "Il tipo dell’epoca: nel Settecento i ponti pubblici sui rii erano ad arco in mattoni e pietra d’Istria, con gradini, come li aveva resi il programma dei ponti in pietra avviato nel 1486, ed erano privi di parapetti, aggiunti nell’Ottocento. Non è stata letta alcuna veduta datata di questo passaggio."
+            "en": "The type of the date: by the eighteenth century the public bridges over the rii were arched in brick and Istrian stone, with steps, and they stood without parapets, which were added in the nineteenth century. No dated view of this crossing was read.",
+            "it": "Il tipo dell’epoca: nel Settecento i ponti pubblici sui rii erano ad arco in mattoni e pietra d’Istria, con gradini, ed erano privi di parapetti, aggiunti nell’Ottocento. Non è stata letta alcuna veduta datata di questo passaggio."
           }
         },
         {
@@ -5869,8 +5895,8 @@
           "source": "https://artsandculture.google.com/story/uniquely-venetian-place-names-comitato-giovani-della-commissione-nazionale-italiana-per-l-unesco/kwVBgmeUwN1qJw",
           "grade": "C",
           "reading": {
-            "en": "The type of the date: by the eighteenth century the public bridges over the rii were arched in brick and Istrian stone, with steps, as the stone-bridge programme begun in 1486 made them, and they stood without parapets, which were added in the nineteenth century. No dated view of this crossing was read.",
-            "it": "Il tipo dell’epoca: nel Settecento i ponti pubblici sui rii erano ad arco in mattoni e pietra d’Istria, con gradini, come li aveva resi il programma dei ponti in pietra avviato nel 1486, ed erano privi di parapetti, aggiunti nell’Ottocento. Non è stata letta alcuna veduta datata di questo passaggio."
+            "en": "The type of the date: by the eighteenth century the public bridges over the rii were arched in brick and Istrian stone, with steps, and they stood without parapets, which were added in the nineteenth century. No dated view of this crossing was read.",
+            "it": "Il tipo dell’epoca: nel Settecento i ponti pubblici sui rii erano ad arco in mattoni e pietra d’Istria, con gradini, ed erano privi di parapetti, aggiunti nell’Ottocento. Non è stata letta alcuna veduta datata di questo passaggio."
           }
         },
         {
@@ -5979,8 +6005,8 @@
           "source": "https://artsandculture.google.com/story/uniquely-venetian-place-names-comitato-giovani-della-commissione-nazionale-italiana-per-l-unesco/kwVBgmeUwN1qJw",
           "grade": "C",
           "reading": {
-            "en": "The type of the date: by the eighteenth century the public bridges over the rii were arched in brick and Istrian stone, with steps, as the stone-bridge programme begun in 1486 made them, and they stood without parapets, which were added in the nineteenth century. No dated view of this crossing was read.",
-            "it": "Il tipo dell’epoca: nel Settecento i ponti pubblici sui rii erano ad arco in mattoni e pietra d’Istria, con gradini, come li aveva resi il programma dei ponti in pietra avviato nel 1486, ed erano privi di parapetti, aggiunti nell’Ottocento. Non è stata letta alcuna veduta datata di questo passaggio."
+            "en": "The type of the date: by the eighteenth century the public bridges over the rii were arched in brick and Istrian stone, with steps, and they stood without parapets, which were added in the nineteenth century. No dated view of this crossing was read.",
+            "it": "Il tipo dell’epoca: nel Settecento i ponti pubblici sui rii erano ad arco in mattoni e pietra d’Istria, con gradini, ed erano privi di parapetti, aggiunti nell’Ottocento. Non è stata letta alcuna veduta datata di questo passaggio."
           }
         },
         {
@@ -6089,8 +6115,8 @@
           "source": "https://artsandculture.google.com/story/uniquely-venetian-place-names-comitato-giovani-della-commissione-nazionale-italiana-per-l-unesco/kwVBgmeUwN1qJw",
           "grade": "C",
           "reading": {
-            "en": "The type of the date: by the eighteenth century the public bridges over the rii were arched in brick and Istrian stone, with steps, as the stone-bridge programme begun in 1486 made them, and they stood without parapets, which were added in the nineteenth century. No dated view of this crossing was read.",
-            "it": "Il tipo dell’epoca: nel Settecento i ponti pubblici sui rii erano ad arco in mattoni e pietra d’Istria, con gradini, come li aveva resi il programma dei ponti in pietra avviato nel 1486, ed erano privi di parapetti, aggiunti nell’Ottocento. Non è stata letta alcuna veduta datata di questo passaggio."
+            "en": "The type of the date: by the eighteenth century the public bridges over the rii were arched in brick and Istrian stone, with steps, and they stood without parapets, which were added in the nineteenth century. No dated view of this crossing was read.",
+            "it": "Il tipo dell’epoca: nel Settecento i ponti pubblici sui rii erano ad arco in mattoni e pietra d’Istria, con gradini, ed erano privi di parapetti, aggiunti nell’Ottocento. Non è stata letta alcuna veduta datata di questo passaggio."
           }
         },
         {
@@ -6199,8 +6225,8 @@
           "source": "https://artsandculture.google.com/story/uniquely-venetian-place-names-comitato-giovani-della-commissione-nazionale-italiana-per-l-unesco/kwVBgmeUwN1qJw",
           "grade": "C",
           "reading": {
-            "en": "The type of the date: by the eighteenth century the public bridges over the rii were arched in brick and Istrian stone, with steps, as the stone-bridge programme begun in 1486 made them, and they stood without parapets, which were added in the nineteenth century. No dated view of this crossing was read.",
-            "it": "Il tipo dell’epoca: nel Settecento i ponti pubblici sui rii erano ad arco in mattoni e pietra d’Istria, con gradini, come li aveva resi il programma dei ponti in pietra avviato nel 1486, ed erano privi di parapetti, aggiunti nell’Ottocento. Non è stata letta alcuna veduta datata di questo passaggio."
+            "en": "The type of the date: by the eighteenth century the public bridges over the rii were arched in brick and Istrian stone, with steps, and they stood without parapets, which were added in the nineteenth century. No dated view of this crossing was read.",
+            "it": "Il tipo dell’epoca: nel Settecento i ponti pubblici sui rii erano ad arco in mattoni e pietra d’Istria, con gradini, ed erano privi di parapetti, aggiunti nell’Ottocento. Non è stata letta alcuna veduta datata di questo passaggio."
           }
         },
         {
@@ -6309,8 +6335,8 @@
           "source": "https://artsandculture.google.com/story/uniquely-venetian-place-names-comitato-giovani-della-commissione-nazionale-italiana-per-l-unesco/kwVBgmeUwN1qJw",
           "grade": "C",
           "reading": {
-            "en": "The type of the date: by the eighteenth century the public bridges over the rii were arched in brick and Istrian stone, with steps, as the stone-bridge programme begun in 1486 made them, and they stood without parapets, which were added in the nineteenth century. No dated view of this crossing was read.",
-            "it": "Il tipo dell’epoca: nel Settecento i ponti pubblici sui rii erano ad arco in mattoni e pietra d’Istria, con gradini, come li aveva resi il programma dei ponti in pietra avviato nel 1486, ed erano privi di parapetti, aggiunti nell’Ottocento. Non è stata letta alcuna veduta datata di questo passaggio."
+            "en": "The type of the date: by the eighteenth century the public bridges over the rii were arched in brick and Istrian stone, with steps, and they stood without parapets, which were added in the nineteenth century. No dated view of this crossing was read.",
+            "it": "Il tipo dell’epoca: nel Settecento i ponti pubblici sui rii erano ad arco in mattoni e pietra d’Istria, con gradini, ed erano privi di parapetti, aggiunti nell’Ottocento. Non è stata letta alcuna veduta datata di questo passaggio."
           }
         },
         {
@@ -6419,8 +6445,8 @@
           "source": "https://artsandculture.google.com/story/uniquely-venetian-place-names-comitato-giovani-della-commissione-nazionale-italiana-per-l-unesco/kwVBgmeUwN1qJw",
           "grade": "C",
           "reading": {
-            "en": "The type of the date: by the eighteenth century the public bridges over the rii were arched in brick and Istrian stone, with steps, as the stone-bridge programme begun in 1486 made them, and they stood without parapets, which were added in the nineteenth century. No dated view of this crossing was read.",
-            "it": "Il tipo dell’epoca: nel Settecento i ponti pubblici sui rii erano ad arco in mattoni e pietra d’Istria, con gradini, come li aveva resi il programma dei ponti in pietra avviato nel 1486, ed erano privi di parapetti, aggiunti nell’Ottocento. Non è stata letta alcuna veduta datata di questo passaggio."
+            "en": "The type of the date: by the eighteenth century the public bridges over the rii were arched in brick and Istrian stone, with steps, and they stood without parapets, which were added in the nineteenth century. No dated view of this crossing was read.",
+            "it": "Il tipo dell’epoca: nel Settecento i ponti pubblici sui rii erano ad arco in mattoni e pietra d’Istria, con gradini, ed erano privi di parapetti, aggiunti nell’Ottocento. Non è stata letta alcuna veduta datata di questo passaggio."
           }
         },
         {
@@ -6626,8 +6652,8 @@
           "source": "https://artsandculture.google.com/story/uniquely-venetian-place-names-comitato-giovani-della-commissione-nazionale-italiana-per-l-unesco/kwVBgmeUwN1qJw",
           "grade": "C",
           "reading": {
-            "en": "The type of the date: by the eighteenth century the public bridges over the rii were arched in brick and Istrian stone, with steps, as the stone-bridge programme begun in 1486 made them, and they stood without parapets, which were added in the nineteenth century. No dated view of this crossing was read.",
-            "it": "Il tipo dell’epoca: nel Settecento i ponti pubblici sui rii erano ad arco in mattoni e pietra d’Istria, con gradini, come li aveva resi il programma dei ponti in pietra avviato nel 1486, ed erano privi di parapetti, aggiunti nell’Ottocento. Non è stata letta alcuna veduta datata di questo passaggio."
+            "en": "The type of the date: by the eighteenth century the public bridges over the rii were arched in brick and Istrian stone, with steps, and they stood without parapets, which were added in the nineteenth century. No dated view of this crossing was read.",
+            "it": "Il tipo dell’epoca: nel Settecento i ponti pubblici sui rii erano ad arco in mattoni e pietra d’Istria, con gradini, ed erano privi di parapetti, aggiunti nell’Ottocento. Non è stata letta alcuna veduta datata di questo passaggio."
           }
         },
         {
@@ -6833,8 +6859,8 @@
           "source": "https://artsandculture.google.com/story/uniquely-venetian-place-names-comitato-giovani-della-commissione-nazionale-italiana-per-l-unesco/kwVBgmeUwN1qJw",
           "grade": "C",
           "reading": {
-            "en": "The type of the date: by the eighteenth century the public bridges over the rii were arched in brick and Istrian stone, with steps, as the stone-bridge programme begun in 1486 made them, and they stood without parapets, which were added in the nineteenth century. No dated view of this crossing was read.",
-            "it": "Il tipo dell’epoca: nel Settecento i ponti pubblici sui rii erano ad arco in mattoni e pietra d’Istria, con gradini, come li aveva resi il programma dei ponti in pietra avviato nel 1486, ed erano privi di parapetti, aggiunti nell’Ottocento. Non è stata letta alcuna veduta datata di questo passaggio."
+            "en": "The type of the date: by the eighteenth century the public bridges over the rii were arched in brick and Istrian stone, with steps, and they stood without parapets, which were added in the nineteenth century. No dated view of this crossing was read.",
+            "it": "Il tipo dell’epoca: nel Settecento i ponti pubblici sui rii erano ad arco in mattoni e pietra d’Istria, con gradini, ed erano privi di parapetti, aggiunti nell’Ottocento. Non è stata letta alcuna veduta datata di questo passaggio."
           }
         },
         {
@@ -6943,8 +6969,8 @@
           "source": "https://artsandculture.google.com/story/uniquely-venetian-place-names-comitato-giovani-della-commissione-nazionale-italiana-per-l-unesco/kwVBgmeUwN1qJw",
           "grade": "C",
           "reading": {
-            "en": "The type of the date: by the eighteenth century the public bridges over the rii were arched in brick and Istrian stone, with steps, as the stone-bridge programme begun in 1486 made them, and they stood without parapets, which were added in the nineteenth century. No dated view of this crossing was read.",
-            "it": "Il tipo dell’epoca: nel Settecento i ponti pubblici sui rii erano ad arco in mattoni e pietra d’Istria, con gradini, come li aveva resi il programma dei ponti in pietra avviato nel 1486, ed erano privi di parapetti, aggiunti nell’Ottocento. Non è stata letta alcuna veduta datata di questo passaggio."
+            "en": "The type of the date: by the eighteenth century the public bridges over the rii were arched in brick and Istrian stone, with steps, and they stood without parapets, which were added in the nineteenth century. No dated view of this crossing was read.",
+            "it": "Il tipo dell’epoca: nel Settecento i ponti pubblici sui rii erano ad arco in mattoni e pietra d’Istria, con gradini, ed erano privi di parapetti, aggiunti nell’Ottocento. Non è stata letta alcuna veduta datata di questo passaggio."
           }
         },
         {
@@ -7053,8 +7079,8 @@
           "source": "https://artsandculture.google.com/story/uniquely-venetian-place-names-comitato-giovani-della-commissione-nazionale-italiana-per-l-unesco/kwVBgmeUwN1qJw",
           "grade": "C",
           "reading": {
-            "en": "The type of the date: by the eighteenth century the public bridges over the rii were arched in brick and Istrian stone, with steps, as the stone-bridge programme begun in 1486 made them, and they stood without parapets, which were added in the nineteenth century. No dated view of this crossing was read.",
-            "it": "Il tipo dell’epoca: nel Settecento i ponti pubblici sui rii erano ad arco in mattoni e pietra d’Istria, con gradini, come li aveva resi il programma dei ponti in pietra avviato nel 1486, ed erano privi di parapetti, aggiunti nell’Ottocento. Non è stata letta alcuna veduta datata di questo passaggio."
+            "en": "The type of the date: by the eighteenth century the public bridges over the rii were arched in brick and Istrian stone, with steps, and they stood without parapets, which were added in the nineteenth century. No dated view of this crossing was read.",
+            "it": "Il tipo dell’epoca: nel Settecento i ponti pubblici sui rii erano ad arco in mattoni e pietra d’Istria, con gradini, ed erano privi di parapetti, aggiunti nell’Ottocento. Non è stata letta alcuna veduta datata di questo passaggio."
           }
         },
         {
@@ -7260,8 +7286,8 @@
           "source": "https://artsandculture.google.com/story/uniquely-venetian-place-names-comitato-giovani-della-commissione-nazionale-italiana-per-l-unesco/kwVBgmeUwN1qJw",
           "grade": "C",
           "reading": {
-            "en": "The type of the date: by the eighteenth century the public bridges over the rii were arched in brick and Istrian stone, with steps, as the stone-bridge programme begun in 1486 made them, and they stood without parapets, which were added in the nineteenth century. No dated view of this crossing was read.",
-            "it": "Il tipo dell’epoca: nel Settecento i ponti pubblici sui rii erano ad arco in mattoni e pietra d’Istria, con gradini, come li aveva resi il programma dei ponti in pietra avviato nel 1486, ed erano privi di parapetti, aggiunti nell’Ottocento. Non è stata letta alcuna veduta datata di questo passaggio."
+            "en": "The type of the date: by the eighteenth century the public bridges over the rii were arched in brick and Istrian stone, with steps, and they stood without parapets, which were added in the nineteenth century. No dated view of this crossing was read.",
+            "it": "Il tipo dell’epoca: nel Settecento i ponti pubblici sui rii erano ad arco in mattoni e pietra d’Istria, con gradini, ed erano privi di parapetti, aggiunti nell’Ottocento. Non è stata letta alcuna veduta datata di questo passaggio."
           }
         },
         {
@@ -7370,8 +7396,8 @@
           "source": "https://artsandculture.google.com/story/uniquely-venetian-place-names-comitato-giovani-della-commissione-nazionale-italiana-per-l-unesco/kwVBgmeUwN1qJw",
           "grade": "C",
           "reading": {
-            "en": "The type of the date: by the eighteenth century the public bridges over the rii were arched in brick and Istrian stone, with steps, as the stone-bridge programme begun in 1486 made them, and they stood without parapets, which were added in the nineteenth century. No dated view of this crossing was read.",
-            "it": "Il tipo dell’epoca: nel Settecento i ponti pubblici sui rii erano ad arco in mattoni e pietra d’Istria, con gradini, come li aveva resi il programma dei ponti in pietra avviato nel 1486, ed erano privi di parapetti, aggiunti nell’Ottocento. Non è stata letta alcuna veduta datata di questo passaggio."
+            "en": "The type of the date: by the eighteenth century the public bridges over the rii were arched in brick and Istrian stone, with steps, and they stood without parapets, which were added in the nineteenth century. No dated view of this crossing was read.",
+            "it": "Il tipo dell’epoca: nel Settecento i ponti pubblici sui rii erano ad arco in mattoni e pietra d’Istria, con gradini, ed erano privi di parapetti, aggiunti nell’Ottocento. Non è stata letta alcuna veduta datata di questo passaggio."
           }
         },
         {
@@ -7480,8 +7506,8 @@
           "source": "https://artsandculture.google.com/story/uniquely-venetian-place-names-comitato-giovani-della-commissione-nazionale-italiana-per-l-unesco/kwVBgmeUwN1qJw",
           "grade": "C",
           "reading": {
-            "en": "The type of the date: by the eighteenth century the public bridges over the rii were arched in brick and Istrian stone, with steps, as the stone-bridge programme begun in 1486 made them, and they stood without parapets, which were added in the nineteenth century. No dated view of this crossing was read.",
-            "it": "Il tipo dell’epoca: nel Settecento i ponti pubblici sui rii erano ad arco in mattoni e pietra d’Istria, con gradini, come li aveva resi il programma dei ponti in pietra avviato nel 1486, ed erano privi di parapetti, aggiunti nell’Ottocento. Non è stata letta alcuna veduta datata di questo passaggio."
+            "en": "The type of the date: by the eighteenth century the public bridges over the rii were arched in brick and Istrian stone, with steps, and they stood without parapets, which were added in the nineteenth century. No dated view of this crossing was read.",
+            "it": "Il tipo dell’epoca: nel Settecento i ponti pubblici sui rii erano ad arco in mattoni e pietra d’Istria, con gradini, ed erano privi di parapetti, aggiunti nell’Ottocento. Non è stata letta alcuna veduta datata di questo passaggio."
           }
         },
         {
@@ -7590,8 +7616,8 @@
           "source": "https://artsandculture.google.com/story/uniquely-venetian-place-names-comitato-giovani-della-commissione-nazionale-italiana-per-l-unesco/kwVBgmeUwN1qJw",
           "grade": "C",
           "reading": {
-            "en": "The type of the date: by the eighteenth century the public bridges over the rii were arched in brick and Istrian stone, with steps, as the stone-bridge programme begun in 1486 made them, and they stood without parapets, which were added in the nineteenth century. No dated view of this crossing was read.",
-            "it": "Il tipo dell’epoca: nel Settecento i ponti pubblici sui rii erano ad arco in mattoni e pietra d’Istria, con gradini, come li aveva resi il programma dei ponti in pietra avviato nel 1486, ed erano privi di parapetti, aggiunti nell’Ottocento. Non è stata letta alcuna veduta datata di questo passaggio."
+            "en": "The type of the date: by the eighteenth century the public bridges over the rii were arched in brick and Istrian stone, with steps, and they stood without parapets, which were added in the nineteenth century. No dated view of this crossing was read.",
+            "it": "Il tipo dell’epoca: nel Settecento i ponti pubblici sui rii erano ad arco in mattoni e pietra d’Istria, con gradini, ed erano privi di parapetti, aggiunti nell’Ottocento. Non è stata letta alcuna veduta datata di questo passaggio."
           }
         },
         {
@@ -7700,8 +7726,8 @@
           "source": "https://artsandculture.google.com/story/uniquely-venetian-place-names-comitato-giovani-della-commissione-nazionale-italiana-per-l-unesco/kwVBgmeUwN1qJw",
           "grade": "C",
           "reading": {
-            "en": "The type of the date: by the eighteenth century the public bridges over the rii were arched in brick and Istrian stone, with steps, as the stone-bridge programme begun in 1486 made them, and they stood without parapets, which were added in the nineteenth century. No dated view of this crossing was read.",
-            "it": "Il tipo dell’epoca: nel Settecento i ponti pubblici sui rii erano ad arco in mattoni e pietra d’Istria, con gradini, come li aveva resi il programma dei ponti in pietra avviato nel 1486, ed erano privi di parapetti, aggiunti nell’Ottocento. Non è stata letta alcuna veduta datata di questo passaggio."
+            "en": "The type of the date: by the eighteenth century the public bridges over the rii were arched in brick and Istrian stone, with steps, and they stood without parapets, which were added in the nineteenth century. No dated view of this crossing was read.",
+            "it": "Il tipo dell’epoca: nel Settecento i ponti pubblici sui rii erano ad arco in mattoni e pietra d’Istria, con gradini, ed erano privi di parapetti, aggiunti nell’Ottocento. Non è stata letta alcuna veduta datata di questo passaggio."
           }
         },
         {
@@ -7810,8 +7836,8 @@
           "source": "https://artsandculture.google.com/story/uniquely-venetian-place-names-comitato-giovani-della-commissione-nazionale-italiana-per-l-unesco/kwVBgmeUwN1qJw",
           "grade": "C",
           "reading": {
-            "en": "The type of the date: by the eighteenth century the public bridges over the rii were arched in brick and Istrian stone, with steps, as the stone-bridge programme begun in 1486 made them, and they stood without parapets, which were added in the nineteenth century. No dated view of this crossing was read.",
-            "it": "Il tipo dell’epoca: nel Settecento i ponti pubblici sui rii erano ad arco in mattoni e pietra d’Istria, con gradini, come li aveva resi il programma dei ponti in pietra avviato nel 1486, ed erano privi di parapetti, aggiunti nell’Ottocento. Non è stata letta alcuna veduta datata di questo passaggio."
+            "en": "The type of the date: by the eighteenth century the public bridges over the rii were arched in brick and Istrian stone, with steps, and they stood without parapets, which were added in the nineteenth century. No dated view of this crossing was read.",
+            "it": "Il tipo dell’epoca: nel Settecento i ponti pubblici sui rii erano ad arco in mattoni e pietra d’Istria, con gradini, ed erano privi di parapetti, aggiunti nell’Ottocento. Non è stata letta alcuna veduta datata di questo passaggio."
           }
         },
         {
@@ -7920,8 +7946,8 @@
           "source": "https://artsandculture.google.com/story/uniquely-venetian-place-names-comitato-giovani-della-commissione-nazionale-italiana-per-l-unesco/kwVBgmeUwN1qJw",
           "grade": "C",
           "reading": {
-            "en": "The type of the date: by the eighteenth century the public bridges over the rii were arched in brick and Istrian stone, with steps, as the stone-bridge programme begun in 1486 made them, and they stood without parapets, which were added in the nineteenth century. No dated view of this crossing was read.",
-            "it": "Il tipo dell’epoca: nel Settecento i ponti pubblici sui rii erano ad arco in mattoni e pietra d’Istria, con gradini, come li aveva resi il programma dei ponti in pietra avviato nel 1486, ed erano privi di parapetti, aggiunti nell’Ottocento. Non è stata letta alcuna veduta datata di questo passaggio."
+            "en": "The type of the date: by the eighteenth century the public bridges over the rii were arched in brick and Istrian stone, with steps, and they stood without parapets, which were added in the nineteenth century. No dated view of this crossing was read.",
+            "it": "Il tipo dell’epoca: nel Settecento i ponti pubblici sui rii erano ad arco in mattoni e pietra d’Istria, con gradini, ed erano privi di parapetti, aggiunti nell’Ottocento. Non è stata letta alcuna veduta datata di questo passaggio."
           }
         },
         {
@@ -8030,8 +8056,8 @@
           "source": "https://artsandculture.google.com/story/uniquely-venetian-place-names-comitato-giovani-della-commissione-nazionale-italiana-per-l-unesco/kwVBgmeUwN1qJw",
           "grade": "C",
           "reading": {
-            "en": "The type of the date: by the eighteenth century the public bridges over the rii were arched in brick and Istrian stone, with steps, as the stone-bridge programme begun in 1486 made them, and they stood without parapets, which were added in the nineteenth century. No dated view of this crossing was read.",
-            "it": "Il tipo dell’epoca: nel Settecento i ponti pubblici sui rii erano ad arco in mattoni e pietra d’Istria, con gradini, come li aveva resi il programma dei ponti in pietra avviato nel 1486, ed erano privi di parapetti, aggiunti nell’Ottocento. Non è stata letta alcuna veduta datata di questo passaggio."
+            "en": "The type of the date: by the eighteenth century the public bridges over the rii were arched in brick and Istrian stone, with steps, and they stood without parapets, which were added in the nineteenth century. No dated view of this crossing was read.",
+            "it": "Il tipo dell’epoca: nel Settecento i ponti pubblici sui rii erano ad arco in mattoni e pietra d’Istria, con gradini, ed erano privi di parapetti, aggiunti nell’Ottocento. Non è stata letta alcuna veduta datata di questo passaggio."
           }
         },
         {
@@ -8140,8 +8166,8 @@
           "source": "https://artsandculture.google.com/story/uniquely-venetian-place-names-comitato-giovani-della-commissione-nazionale-italiana-per-l-unesco/kwVBgmeUwN1qJw",
           "grade": "C",
           "reading": {
-            "en": "The type of the date: by the eighteenth century the public bridges over the rii were arched in brick and Istrian stone, with steps, as the stone-bridge programme begun in 1486 made them, and they stood without parapets, which were added in the nineteenth century. No dated view of this crossing was read.",
-            "it": "Il tipo dell’epoca: nel Settecento i ponti pubblici sui rii erano ad arco in mattoni e pietra d’Istria, con gradini, come li aveva resi il programma dei ponti in pietra avviato nel 1486, ed erano privi di parapetti, aggiunti nell’Ottocento. Non è stata letta alcuna veduta datata di questo passaggio."
+            "en": "The type of the date: by the eighteenth century the public bridges over the rii were arched in brick and Istrian stone, with steps, and they stood without parapets, which were added in the nineteenth century. No dated view of this crossing was read.",
+            "it": "Il tipo dell’epoca: nel Settecento i ponti pubblici sui rii erano ad arco in mattoni e pietra d’Istria, con gradini, ed erano privi di parapetti, aggiunti nell’Ottocento. Non è stata letta alcuna veduta datata di questo passaggio."
           }
         },
         {
@@ -8250,8 +8276,8 @@
           "source": "https://artsandculture.google.com/story/uniquely-venetian-place-names-comitato-giovani-della-commissione-nazionale-italiana-per-l-unesco/kwVBgmeUwN1qJw",
           "grade": "C",
           "reading": {
-            "en": "The type of the date: by the eighteenth century the public bridges over the rii were arched in brick and Istrian stone, with steps, as the stone-bridge programme begun in 1486 made them, and they stood without parapets, which were added in the nineteenth century. No dated view of this crossing was read.",
-            "it": "Il tipo dell’epoca: nel Settecento i ponti pubblici sui rii erano ad arco in mattoni e pietra d’Istria, con gradini, come li aveva resi il programma dei ponti in pietra avviato nel 1486, ed erano privi di parapetti, aggiunti nell’Ottocento. Non è stata letta alcuna veduta datata di questo passaggio."
+            "en": "The type of the date: by the eighteenth century the public bridges over the rii were arched in brick and Istrian stone, with steps, and they stood without parapets, which were added in the nineteenth century. No dated view of this crossing was read.",
+            "it": "Il tipo dell’epoca: nel Settecento i ponti pubblici sui rii erano ad arco in mattoni e pietra d’Istria, con gradini, ed erano privi di parapetti, aggiunti nell’Ottocento. Non è stata letta alcuna veduta datata di questo passaggio."
           }
         },
         {
@@ -8360,8 +8386,8 @@
           "source": "https://artsandculture.google.com/story/uniquely-venetian-place-names-comitato-giovani-della-commissione-nazionale-italiana-per-l-unesco/kwVBgmeUwN1qJw",
           "grade": "C",
           "reading": {
-            "en": "The type of the date: by the eighteenth century the public bridges over the rii were arched in brick and Istrian stone, with steps, as the stone-bridge programme begun in 1486 made them, and they stood without parapets, which were added in the nineteenth century. No dated view of this crossing was read.",
-            "it": "Il tipo dell’epoca: nel Settecento i ponti pubblici sui rii erano ad arco in mattoni e pietra d’Istria, con gradini, come li aveva resi il programma dei ponti in pietra avviato nel 1486, ed erano privi di parapetti, aggiunti nell’Ottocento. Non è stata letta alcuna veduta datata di questo passaggio."
+            "en": "The type of the date: by the eighteenth century the public bridges over the rii were arched in brick and Istrian stone, with steps, and they stood without parapets, which were added in the nineteenth century. No dated view of this crossing was read.",
+            "it": "Il tipo dell’epoca: nel Settecento i ponti pubblici sui rii erano ad arco in mattoni e pietra d’Istria, con gradini, ed erano privi di parapetti, aggiunti nell’Ottocento. Non è stata letta alcuna veduta datata di questo passaggio."
           }
         },
         {
@@ -8516,8 +8542,8 @@
           "source": "https://artsandculture.google.com/story/uniquely-venetian-place-names-comitato-giovani-della-commissione-nazionale-italiana-per-l-unesco/kwVBgmeUwN1qJw",
           "grade": "C",
           "reading": {
-            "en": "The type of the date: by the eighteenth century the public bridges over the rii were arched in brick and Istrian stone, with steps, as the stone-bridge programme begun in 1486 made them, and they stood without parapets, which were added in the nineteenth century. No dated view of this crossing was read.",
-            "it": "Il tipo dell’epoca: nel Settecento i ponti pubblici sui rii erano ad arco in mattoni e pietra d’Istria, con gradini, come li aveva resi il programma dei ponti in pietra avviato nel 1486, ed erano privi di parapetti, aggiunti nell’Ottocento. Non è stata letta alcuna veduta datata di questo passaggio."
+            "en": "The type of the date: by the eighteenth century the public bridges over the rii were arched in brick and Istrian stone, with steps, and they stood without parapets, which were added in the nineteenth century. No dated view of this crossing was read.",
+            "it": "Il tipo dell’epoca: nel Settecento i ponti pubblici sui rii erano ad arco in mattoni e pietra d’Istria, con gradini, ed erano privi di parapetti, aggiunti nell’Ottocento. Non è stata letta alcuna veduta datata di questo passaggio."
           }
         },
         {
