@@ -52,6 +52,8 @@ class DatedInput(unittest.TestCase):
         self.assertEqual(sorted(entries), sorted(islands.INPUT_EDITIONS))
         for era in ('1500', 'c1729', '1846', 'c1863', 'c1886', '1913'):
             self.assertNotIn('builtExtent', entries[era], era)
+            # No open dated source bounds Burano's or Mazzorbo's fabric at block scale either (review round 1 of #429).
+            self.assertNotIn('blockGroups', entries[era], era)
             self.assertTrue(1 <= len(entries[era]['keep']) <= 4, era)
             # The canal dug through Santa Caterina's island in 1927 is land until then; in 1500 a locator marks San
             # Martino's undescribed church.
@@ -67,45 +69,6 @@ class DatedInput(unittest.TestCase):
         self.assertTrue(len(houses) > 10)
         for identifier, anchor in houses:
             self.assertEqual(islands.standing_slots(entries, identifier, anchor)[0], SLOT['1997'], identifier)
-
-    def test_burano_draws_its_documented_built_land_as_block_groups_from_c1729_to_1913(self):
-        inputs = islands.load_inputs()
-        entries = inputs['burano-torcello']['editions']
-        polygons = islands.area_polygons()['burano-torcello']
-        burano, mazzorbo = (next(item for item in polygons if item.covers(islands.project(Point(*point))))
-                            for point in ((12.4170, 45.4855), (12.4085, 45.4855)))
-        groups = {era: {group['id']: group for group in entry.get('blockGroups', [])} for era, entry in entries.items()}
-        # The woodcut draws the islands only at the horizon, and 1997 keeps the outlines the orthophoto shows.
-        self.assertEqual((groups['1500'], groups['1997']), ({}, {}))
-        self.assertEqual(set(groups['c1729']), {'burano-blocks', 'mazzorbo-canal-row'})
-        # The accounts of 1837 and 1847 give Burano crammed with buildings: most of the island's ground, and none off it.
-        blocks = islands.project(shape(groups['1846']['burano-blocks']['geometry']))
-        self.assertGreater(blocks.area, 0.6 * burano.area)
-        self.assertLess(blocks.difference(burano).area, 1)
-        for era in ('c1729', 'c1863', 'c1886', '1913'):
-            self.assertEqual(groups[era]['burano-blocks']['geometry'], groups['1846']['burano-blocks']['geometry'], era)
-        # No source places Mazzorbo's scattered houses or Torcello's few damaged buildings from 1846.
-        for era in ('1846', 'c1863', 'c1886', '1913'):
-            self.assertEqual(set(groups[era]), {'burano-blocks'}, era)
-            self.assertEqual(groups[era]['burano-blocks']['grades']['height'], 'C', era)
-        # No view or plan gives Burano's houses about 1729, so their storeys are a placeholder there.
-        self.assertEqual(groups['c1729']['burano-blocks']['grades']['height'], 'D')
-        # Mazzorbo's row of houses on the canal, from the view of about 1779, is one row deep on Mazzorbo's own ground.
-        row = islands.project(shape(groups['c1729']['mazzorbo-canal-row']['geometry']))
-        self.assertLess(row.difference(mazzorbo).area, 1)
-        self.assertTrue(row.buffer(-islands.ROW_DEPTH / 2 - 0.5).is_empty)
-        # No group stands on a detailed site's model, such as San Martino's or Santa Caterina's tower, or on a dated
-        # building the input keeps.
-        cleared = islands.clearances(inputs)['burano-torcello']
-        with gzip.open(islands.STOCK, 'rt') as source:
-            outlines = {item['properties']['id']: islands.project(shape(item['geometry'])) for item in json.load(source)['features']
-                        if item['properties']['area'] == 'burano-torcello'}
-        for era, rows in groups.items():
-            kept = union_all([outlines[identifier] for identifier in entries[era].get('keep', [])])
-            for identifier, group in rows.items():
-                geometry = islands.project(shape(group['geometry']))
-                self.assertLess(geometry.intersection(cleared).area, 0.1, f'{era} {identifier}')
-                self.assertLess(geometry.intersection(kept).area, 0.1, f'{era} {identifier}')
 
     def test_paved_ground_and_site_locators_validate_and_every_island_surface_names_its_area(self):
         burano = mapping(box(12.4160, 45.4845, 12.4165, 45.4850))
