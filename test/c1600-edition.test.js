@@ -18,6 +18,7 @@ import { editionAtSlot, editionBit, editionSlot, editionTable, evidenceEditionId
 import { cityStyle } from '../src/city-style.js'
 import { landmarkDefinitions } from '../src/city-landmarks.js'
 import { editionIds } from '../scripts/research-directory.mjs'
+import { plannedReviewRecords } from '../scripts/review-cameras.mjs'
 
 globalThis.location ??= /** @type {any} */ (new URL('https://example.org'))
 const read = path => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8')
@@ -48,7 +49,8 @@ test('c. 1600 appears in every edition list, between 1500 and c. 1729', () => {
   assert.ok(between(editionIds), 'research directory')
   // Integer-like keys sort first in a JavaScript object, so these two are checked by membership.
   assert.ok(Object.hasOwn(appearance.editions, 'c1600') && Object.hasOwn(palettes, 'c1600'), 'appearance and palettes')
-  assert.ok(between([...read('scripts/review-cameras.mjs').matchAll(/'(1500|c1600|c1729)'/g)].map(([, id]) => id).filter((id, i, all) => all.indexOf(id) === i)), 'review cameras')
+  const cameras = plannedReviewRecords().flatMap(({ photos }) => photos).filter(({ eraId }) => eraId === 'c1600')
+  assert.ok(cameras.some(({ place }) => place === 'ponte-di-rialto') && cameras.some(({ district }) => district), 'review cameras')
   assert.ok(existsSync(new URL('../public/city/shore/c1600/', import.meta.url)), 'shore tiles')
   const [en, it] = ['en', 'it'].map(locale => editions(locale).find(({ id }) => id === 'c1600'))
   assert.equal(en.title, packet.editionNote.title.en.split(' · ')[1])

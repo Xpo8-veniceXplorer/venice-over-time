@@ -800,7 +800,7 @@ const candidateIds = {
 }
 
 export const coverageRows = Object.entries(productionAreas).flatMap(([areaId, { name, extent, check }]) =>
-  evidenceEditionIds.map((eraId, index) => {
+  evidenceEditionIds.map((eraId) => {
     const slot = editionSlot(eraId)
     // The changes just before and after an edition. The baked editions keep their baked neighbours; c. 1600, built back
     // between them, takes 1500 and c. 1729 (scripts/period_city/c1600.py).
