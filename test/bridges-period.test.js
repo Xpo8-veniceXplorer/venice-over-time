@@ -494,18 +494,28 @@ test('no bridge stands on a canal cut after the edition, or on one filled by the
 /** The dated ground each edition paints, as the shore bake reads it, by edition. */
 const ground = new Map()
 /** Whether an edition draws water at a point: today's water tiles under the edition's dated ground, as the shore bake has it. */
+/** Today's water polygons of a z14 tile that an edition keeps, decoded once. */
+const waterPolygons = new Map()
+function tileWater(base, x, y, edition) {
+  const key = `${base}/${x}/${y}/${edition}`
+  if (!waterPolygons.has(key)) {
+    const layer = tileAt(`${base}/14/${x}/${y}.pbf`)?.layers.water
+    const omitted = new Set(omittedWaterIds(edition))
+    const polygons = []
+    for (let i = 0; i < (layer?.length ?? 0); i++) {
+      const feature = layer.feature(i)
+      if (omitted.has(Number(feature.properties.id))) continue
+      const { type, coordinates } = feature.toGeoJSON(x, y, 14).geometry
+      polygons.push(...(type === 'Polygon' ? [coordinates] : type === 'MultiPolygon' ? coordinates : []))
+    }
+    waterPolygons.set(key, polygons)
+  }
+  return waterPolygons.get(key)
+}
 function wet(point, edition) {
   const [x, y] = tileOf(point)
   const base = edition === '1997' && giudeccaWaterTile(14, x, y) ? 'public/city/giudecca-1997-water' : 'public/modern'
-  const layer = tileAt(`${base}/14/${x}/${y}.pbf`)?.layers.water
-  const omitted = new Set(omittedWaterIds(edition))
-  let water = false
-  for (let i = 0; i < (layer?.length ?? 0); i++) {
-    const feature = layer.feature(i)
-    if (omitted.has(Number(feature.properties.id))) continue
-    const { type, coordinates } = feature.toGeoJSON(x, y, 14).geometry
-    if ((type === 'Polygon' ? [coordinates] : type === 'MultiPolygon' ? coordinates : []).some(polygon => insidePolygon(point, polygon))) water = true
-  }
+  let water = tileWater(base, x, y, edition).some(polygon => insidePolygon(point, polygon))
   if (!ground.has(edition)) ground.set(edition, datedGround(edition))
   for (const { polygons, water: paints } of ground.get(edition)) if (polygons.some(polygon => insidePolygon(point, polygon))) water = paints
   return water
@@ -520,6 +530,37 @@ test('every period outline stands over the water of each edition that draws it',
   const outline = fixture()[3]
   assert.deepEqual(dryOutlines([outline]), [])
   assert.deepEqual(dryOutlines([{ ...outline, last: null }]), editions.slice(3).map(edition => `ponte-fixture-outline in ${edition}`))
+})
+
+/** Points on a 10 × 10 grid over an outline's bounds that fall inside it. */
+function insidePoints(rings) {
+  const points = rings.flat()
+  const [xs, ys] = [points.map(([x]) => x), points.map(([, y]) => y)]
+  const [west, east, south, north] = [Math.min(...xs), Math.max(...xs), Math.min(...ys), Math.max(...ys)]
+  const found = []
+  for (let i = 0; i <= 9; i++) {
+    for (let j = 0; j <= 9; j++) {
+      const point = [west + (east - west) * i / 9, south + (north - south) * j / 9]
+      if (rings.some(ring => insideRing(point, ring))) found.push(point)
+    }
+  }
+  return found
+}
+
+/** The editions in which no part of a drawn bridge's outline lies over the water the edition draws. */
+const dryDecks = bridges => bridges.flatMap(bridge => {
+  const rings = bridge.features.length
+    ? bridge.features.flatMap(id => basemapParts(id, bridge.lonLat)).flatMap(({ geometry }) => shapes(geometry).flatMap(({ ring }) => ring ? [ring] : []))
+    : [bridge.outline]
+  const points = insidePoints(rings)
+  return drawnIn(bridge).filter(edition => !points.some(point => wet(point, edition))).map(edition => `${bridge.id} in ${edition}`)
+})
+
+test('every drawn deck has some of the edition\'s water under it', () => {
+  assert.deepEqual(dryDecks(periodBridges), [])
+  // The map draws no water for the Rio de Ca’ Michiel, so a deck there would stand on the paving in every edition.
+  const caMichiel = fixtureBridge('ponte-fixture-ca-michiel', { features: [5578157252], lonLat: [12.33173, 45.435256] })
+  assert.deepEqual(dryDecks([caMichiel]), editions.map(edition => `ponte-fixture-ca-michiel in ${edition}`))
 })
 
 // The two crossings of the Arsenale water gate, which the Arsenale model draws where its research supports
