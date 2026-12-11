@@ -10,6 +10,10 @@ Evidence checked 2026-12-11. The headings preserve the original research-directo
 
 **Esito.** La Gazzetta del 20 marzo 1937 (immagine 120) distingue il 1932 iniziale dalla fase di opere lagunari e marittime del 1933–36 e annuncia l’inaugurazione del 23 marzo. Il numero del 24 marzo (immagine 153) riferisce la cerimonia e mostra la Cigno alla banchina. Donadon, p. 71, indica circa 370 m di riva rettilinea. Rimane aperta la visione del filmato Luce B1068.
 
+**Event register.** Apply the 1933–36 works dates and the 23 March 1937 inauguration to `riva-dell-impero` with the next city bake. Both medieval canal datasets record the checksum of the complete event register.
+
+**Registro degli eventi.** Aggiornare `riva-dell-impero` con le date dei lavori (1933–36) e dell’inaugurazione (23 marzo 1937) alla prossima generazione dei dati della città. I due insiemi di dati sui canali medievali registrano l’impronta dell’intero registro degli eventi.
+
 [Gazzetta, 20 March](https://archive.org/details/GV1937-03/page/n120/mode/1up) · [Gazzetta, 24 March](https://archive.org/details/GV1937-03/page/n153/mode/1up) · [Donadon, p. 71](https://edizionicafoscari.unive.it/media/pdf/books/978-88-6969-349-6/978-88-6969-349-6-ch-02.pdf)
 
 ## `city-east-sant-elena-reclamation`
