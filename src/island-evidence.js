@@ -2,7 +2,12 @@
 // (research/notes/city/islands-bake.md). Today rests on the island stock of scripts/island-stock.py; every earlier
 // edition draws no island building until the area's dated input, research/data/islands/<area>.json, supplies it.
 import summary from '../research/data/period-city/island-stock-summary.json' with { type: 'json' }
-import { bilingual as bi } from './evidence-sources.js'
+import murano from '../research/data/islands/murano.json' with { type: 'json' }
+import buranoTorcello from '../research/data/islands/burano-torcello.json' with { type: 'json' }
+import santErasmo from '../research/data/islands/sant-erasmo.json' with { type: 'json' }
+import lido from '../research/data/islands/lido.json' with { type: 'json' }
+import minorIslands from '../research/data/islands/minor-islands.json' with { type: 'json' }
+import { addReference, bilingual as bi } from './evidence-sources.js'
 import { evidenceAttributes, evidenceEditionIds } from './evidence-editions.js'
 
 export const islandAreas = {
@@ -31,12 +36,53 @@ const commonest = (/** @type {Record<string, number>} */ counts) =>
 /** @param {Record<string, number>} counts @param {string[]} keys */
 const total = (counts, keys) => keys.reduce((sum, key) => sum + (counts[key] ?? 0), 0)
 
+/** @type {Record<keyof typeof islandAreas, {editions: Record<string, any>}>} */
+const inputs = { murano, 'burano-torcello': buranoTorcello, 'sant-erasmo': santErasmo, lido, 'minor-islands': minorIslands }
+
+/** An input entry's sources, registered under the area's prefix. @param {string} areaId @param {any} entry */
+const inputSources = (areaId, entry) => entry.sources.map((/** @type {{id: string, title: string, url: string}} */ { id, title, url }) =>
+  addReference(`${areaId}-${id}`, title, new URL(url).hostname, url, { title: bi(title, title) }))
+
+/**
+ * The dated land and water of the island inputs, as surface revisions under the IDs the bake gives them
+ * (`<area>-<surface id>`), each spanning the editions that draw it. They are flat, so they have no roof.
+ * @type {Record<string, {area: string, first: number, last: number, label: {en: string, it: string}, sourceIds: string[],
+ *   events: never[], note: {en: string, it: string}}>}
+ */
+export const islandRevisions = {}
+for (const [areaId, input] of Object.entries(inputs)) {
+  for (const [eraId, entry] of Object.entries(input.editions)) {
+    const edition = evidenceEditionIds.indexOf(eraId)
+    for (const surface of entry.surfaces ?? []) {
+      const id = `${areaId}-${surface.id}`
+      const known = islandRevisions[id]
+      islandRevisions[id] = {
+        area: areaId, first: Math.min(known?.first ?? edition, edition), last: Math.max(known?.last ?? edition, edition),
+        label: surface.label ?? bi(`Dated ${surface.kind}`, `Superficie datata (${surface.kind})`),
+        sourceIds: [...new Set([...(known?.sourceIds ?? []), ...inputSources(areaId, entry)])], events: [],
+        note: surface.note ?? entry.note,
+      }
+    }
+  }
+}
+
 /**
  * The geometry note, grades and sources of an island area's ordinary buildings in an edition.
  * @param {keyof typeof islandAreas} areaId @param {string} eraId
  */
 export function islandCoverage(areaId, eraId) {
   const file = `research/data/islands/${areaId}.json`
+  const entry = inputs[areaId].editions[eraId]
+  if (entry) {
+    // The edition's dated input: its note, grades and sources are those of every island wall it places.
+    return {
+      note: bi(entry.note.en, entry.note.it),
+      grades: Object.fromEntries(evidenceAttributes.map(attribute => [attribute, entry.grades[attribute]])),
+      sourceIds: inputSources(areaId, entry),
+      candidateSourceIds: [],
+      featureIds: (entry.surfaces ?? []).map((/** @type {{id: string}} */ { id }) => `${areaId}-${id}`),
+    }
+  }
   if (eraId !== 'today') {
     return {
       note: bi(`No island building stands in this edition until the area’s dated input, ${file}, supplies it. The ground and water are today’s, so later reclamations and lost islands are not yet dated.${eraId === '1997' ? ' The aerial flights near September 1997 have not yet been checked for the islands.' : ''}`,

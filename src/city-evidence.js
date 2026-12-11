@@ -10,6 +10,7 @@ import { balbiEvidenceFor, balbiId } from './balbi-evidence.js'
 import { cityPavingAttributes, cityPavingFor, cityPavingId, cityPavingLabel } from './city-paving.js'
 import { cityGardenEvidence } from './city-gardens.js'
 import { cityCemeteryEvidence } from './city-cemetery.js'
+import { buranoTorcelloEvidence } from './burano-torcello-evidence.js'
 import { areaReview } from './area-review.js'
 import { islandAreas, islandCoverage } from './island-evidence.js'
 export { reviewStages } from './area-review.js'
@@ -264,6 +265,8 @@ export function featureEvidence(eraId, id) {
   if (garden) return garden
   const cemetery = cityCemeteryEvidence(eraId, id)
   if (cemetery) return cemetery
+  const island = buranoTorcelloEvidence(eraId, id)
+  if (island) return island
   if (id === cityPavingId) {
     const paving = cityPavingFor(eraId)
     if (!paving) return undefined
@@ -786,7 +789,7 @@ export const coverageRows = Object.entries(productionAreas).flatMap(([areaId, { 
       const { review, status } = areaReview(areaId, eraId)
       return {
         area: name, label: islandAreas[/** @type {keyof typeof islandAreas} */ (areaId)].label, areaId, eraId, extent, owner: name,
-        review, status, geometry: island.note, featureIds: [], sourceIds: island.sourceIds, eventIds: [],
+        review, status, geometry: island.note, featureIds: island.featureIds ?? [], sourceIds: island.sourceIds, eventIds: [],
         candidateSourceIds: island.candidateSourceIds, grades: island.grades, gaps: [check],
         // A city row's optional audits and historical notes have no island counterpart yet.
         fixedPacketAudit: undefined, fixedAudit: undefined, historicalNote: undefined, additionalHistoricalNotes: undefined,
