@@ -276,7 +276,7 @@ export function timberRise(/** @type {'flat' | 'ramped' | 'arched'} */ profile, 
  * Keep the part of a polygon where `distance` is at least zero.
  * @param {number[][]} polygon @param {(point: number[]) => number} distance
  */
-function clipPolygon(polygon, distance) {
+export function clipPolygon(polygon, distance) {
   const out = []
   for (let i = 0; i < polygon.length; i++) {
     const a = polygon[i]
@@ -725,7 +725,7 @@ export function attachGroundShadows(map, scene, origin, scale, casters, ground, 
  *   active: (zoom: number) => boolean,
  *   build: (features: import('maplibre-gl').GeoJSONFeature[], toLocal: (point: number[]) => number[], positions: number[], colours: number[]) => void}} options
  */
-function attachTiles(map, scene, origin, scale, { casters, material, renderOrder = 0, colours = false, shadow, whole = false, active, build }) {
+export function attachTiles(map, scene, origin, scale, { casters, material, renderOrder = 0, colours = false, shadow, whole = false, active, build }) {
   /** @type {Map<string, Mesh[]>} */
   const tiles = new Map()
   const toLocal = localFrame(origin, scale)
