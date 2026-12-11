@@ -2,7 +2,7 @@
 
 Checked 11 December 2026.
 
-## North wing, cigar-drying building and adjoining-rio survey
+## North wing, cigar-drying building and the 1860 dredging proposal
 
 `city-west-santa-croce-tobacco-works-c1863` · Open
 
@@ -10,6 +10,6 @@ Ettling puts the tobacco works in the western court and the wax works in a separ
 
 **Next evidence.** Read b. 769 nos. 3D and 3E together to identify the drying building’s relationship to the north wing, compare the earlier elevations in b. 782 and the pre-fire section with no. 3F for any walls kept in the later repairs.
 
-**Riscontro.** L’inventario 602 p. 483 distingue i disegni dell’essiccatoio 1858–63 (b. 769, 5/6/1 n. 3D), il progetto di escavo del 1860 (3E) e la demolizione presso palazzo Gritti (3C). Il rilievo dell’ala nord e la corrispondenza con l’essiccatoio restano aperti.
+**Riscontro.** L’inventario 602 p. 483 distingue i disegni dell’essiccatoio 1858–63 (b. 769, 5/6/1 n. 3D), il progetto di escavo del 1860 (3E) e la demolizione presso palazzo Gritti (3C). Restano da verificare sui disegni la corrispondenza tra l’essiccatoio e l’ala nord e l’identità del tratto di rio compreso nel progetto di escavo 3E.
 
 **Prossima verifica.** Confrontare i fascicoli 3D e 3E con i prospetti anteriori della b. 782 e con la riparazione dopo l’incendio del 1870 (3F), individuando l’ala sul rio.

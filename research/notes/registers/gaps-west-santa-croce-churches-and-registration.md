@@ -46,7 +46,7 @@ The black-and-white 1994-series crop is August 1996 (frame 127160w, DATEVOLO obj
 
 **Next evidence.** Retrieve the full geometry for ARPAV 2839967 or the measured bell-tower survey; compare it with a dated oblique view clear of the nave and a roof section showing the dormer and the height measured from the same foot datum.
 
-**Riscontro.** Le tre ortofoto nazionali sono dell’agosto 1996 (5453), 9 luglio 1998 (1549) e 30 maggio 2012 (967). I fotogrammi CIRCE 08_282 e 08_283 risalgono invece al 29 aprile 1994. Le riprese mostrano la zona posteriore, con spostamento prospettico del tetto. L’unità CTRN 2839967 ha geometria triangolare semplificata, piede a 1,19 m e gronda a 31,44 m.
+**Riscontro.** Le tre ortofoto nazionali sono dell’agosto 1996 (5453), 9 luglio 1998 (1549) e 30 maggio 2012 (967). I fotogrammi CIRCE 08_282 e 08_283 risalgono invece al 29 aprile 1994. Le anteprime CIRCE non consentono di distinguere i muri del campanile. La ripresa del 2012 mostra sul retro un tetto apparentemente spostato per effetto del rilievo rispetto alle coperture basse adiacenti. L’unità CTRN 2839967 ha geometria triangolare semplificata, piede a 1,19 m e gronda a 31,44 m. Restano da verificare la sagoma a terra del fusto, la linea di gronda, l’abbaino e la copertura.
 
 **Prossima verifica.** Leggere la sagoma completa dell’unità o un rilievo del fusto. Confrontare una veduta obliqua datata e una sezione della copertura con riferimento alla stessa quota di piede.
 

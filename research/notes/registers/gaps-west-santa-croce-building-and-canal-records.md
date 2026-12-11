@@ -8,9 +8,9 @@ Checked 11 December 2026.
 
 The 1860 published comparison separates Berchet’s plate I view from life from the plate IV project. His text pp. 55–58 counts ten central arches and discusses blocked flanks and different closures of the lower loggia. Querena’s signed 1860 view gives an independent visual check of the mixture of masonry and pale trim. The checked Genio civile inventory gives b. 823, 6/4/1 no. 43, p. 544, “Restauro al fabbricato detto Fondaco dei Turchi”, 1862–84. Its inventory entry lists no drawings. B. 444, 3/3/1 no. 5, p. 246 lists 1849–57 dredging sections of the Grand Canal beach in front of the royal tobacco depot. The first file is a lead for an existing-state survey and the second for the canal profile. The measured building record remains unread. [Berchet pp. 55–58](https://books.google.com/books?id=DFxHAAAAYAAJ&pg=PA56) · [Plate I](https://books.google.com/books?id=DFxHAAAAYAAJ&pg=PT2) · [Plate IV](https://books.google.com/books?id=DFxHAAAAYAAJ&pg=PT8) · [Querena, 1860](https://commons.wikimedia.org/wiki/File:Luigi_Querena_Fondaco_dei_Turchi.jpg) · [ASVe, Genio civile, inventory 602](https://asve.arianna4.cloud/cdn-images/201428.pdf)
 
-**Next evidence.** Read b. 823 no. 43 for the dated existing-state sheets, including the eastern lean-to, and tie the front and thresholds to b. 444 no. 5 bank sections.
+**Next evidence.** Check b. 823 no. 43 for a dated pre-restoration survey that includes the eastern lean-to. Read the dredging sections in b. 444 no. 5 to establish whether they can locate the frontage and thresholds.
 
-**Riscontro.** Berchet, tav. I e pp. 55–58, e Querena documentano il prospetto anteriore al restauro. La tav. IV illustra il progetto. L’inventario 602 non elenca disegni nella b. 823, 6/4/1 n. 43 (1862–84). La b. 444, 3/3/1 n. 5, contiene sezioni per l’escavo davanti al deposito dei tabacchi negli anni 1849–57.
+**Riscontro.** Berchet, tav. I e pp. 55–58, e Querena documentano il prospetto anteriore al restauro. La tav. IV illustra il progetto. L’inventario 602 non elenca disegni nella b. 823, 6/4/1 n. 43 (1862–84). Per la b. 444, 3/3/1 n. 5, l’inventario elenca sezioni per l’escavo del Canal Grande davanti al regio deposito dei tabacchi nel 1849–57. Queste sezioni potrebbero documentare il profilo del canale.
 
 **Prossima verifica.** Controllare nella b. 823 eventuali rilievi dello stato di fatto, inclusa l’appendice a est, e collegare le quote della riva alle sezioni di escavo.
 
@@ -34,7 +34,7 @@ Cigogna I, with a title page dated 1824, pp. 237–238, distinguishes suppressio
 
 **Next evidence.** Use inventory 19 RIS for the former Santa Croce property and the purchase and clearance accounts after 1810. Check whether the contract distinguishes demolition of the church from levelling of the convent and subsequent garden works.
 
-**Riscontro.** Cigogna, I, pp. 237–238, distingue la soppressione del 1810, l’uso a magazzino e lo spianamento già compiuto prima del giardino del 1834. La pratica del 1854 riguarda una casa demolita ai nn. 180–181.
+**Riscontro.** Nel volume I, pubblicato nel 1824, Cigogna (pp. 237–238) distingue la soppressione del 1810 dal successivo uso a magazzino e descrive il terreno della chiesa e del convento già spianato e ridotto a «ampio orto». La demolizione era dunque compiuta entro il 1824. La pratica del 1854 riguarda una casa demolita ai nn. 180–181.
 
 **Prossima verifica.** Consultare l’inventario riservato 19 RIS e le carte Papadopoli 4576 per individuare l’acquisto e la demolizione della chiesa e del convento.
 

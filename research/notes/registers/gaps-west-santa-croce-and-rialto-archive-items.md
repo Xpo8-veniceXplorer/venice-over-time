@@ -22,9 +22,9 @@ The linked ASVe items have image codes 1029, 1028 and 1027 for 1013/1, /2 and /3
 
 **Next evidence.** Match all three sheets to the 1625 Businello map and the original 1808 Santa Croce parcels, checking which quay or rio is named in the plan and boundary descriptions.
 
-**Riscontro.** Le piante seicentesche 1013/1–3 hanno i codici digitali 1029/1028/1027, foto 1251–53, micro 86/11–13. Il disegno Businello del 1º settembre 1625 è la distinta MM 546. L’inventario Negri 104/ME individua gli atti del monastero.
+**Riscontro.** Le piante seicentesche 1013/1–3 hanno i codici digitali 1029/1028/1027, foto 1251–53, micro 86/11–13. Le tre schede di catalogo non hanno immagini allegate. Il disegno di Businello del 1º settembre 1625 è conservato separatamente come MM 546. L’inventario Negri 104/ME individua gli atti del monastero.
 
-**Prossima verifica.** Leggere le piante, distinguere il rio nominato e riportare le rive sul foglio originale e sulle particelle del 1808.
+**Prossima verifica.** Confrontare tutte e tre le piante con la MM 546 di Businello del 1625 e con le particelle originali di Santa Croce del 1808. Verificare quale rio o riva è indicato nei disegni e nelle descrizioni dei confini.
 
 ## Rialto drawing and the Mazzoni name on its endorsement
 
@@ -44,11 +44,11 @@ Miscellanea mappe 174 lists digital code 1677, photo 208, micro 110 p.p. and an 
 
 ASVe fonds 0815 groups 19 drawings under cartella 18 and identifies the contracts in bb. 3–4 and payment orders in bb. 5–10. The fonds metadata reports complete reproductions because the originals in cartella 18 are unavailable for consultation. The checked public child response exposed no cartella 18 images. The Academy’s survey in the Fabbriche I p. 141 measures the arch span as 83 Venetian feet, thickness as 4 feet, rise above the springing as 18 feet 5 inches, and back width excluding the balustrades as 66 feet. In Rondelet tav. IV the 27.6 m waterline opening is measured at a different elevation from the approximately 28.8 m chord. That distinction is necessary for comparing construction ordinates, rather than treating the two recorded widths as conflicting. [ASVe 0815](https://asve.arianna4.cloud/patrimonio/f367cb1e-6bea-4064-b12b-4782706d3799) · [Fabbriche, I p. 141](https://archive.org/details/gri_33125014243980/page/n330/mode/1up) · [Rondelet, tav. IV](https://archive.org/details/bub_gb_BxgZGCNA6pcC/page/n39/mode/1up)
 
-**Next evidence.** Read cartella 18 and the contract schedules in bb. 3–4 for ground lengths, arch ordinates and rise datum. Compare the dimensions with the atlas model, the Academy’s survey of the built bridge and Rondelet’s waterline section.
+**Next evidence.** Consult the complete reproductions of the cartella 18 drawings and the contract schedules in bb. 3–4 for ground lengths, arch ordinates and rise datum. Compare the dimensions with the atlas model, the Academy’s survey of the built bridge and Rondelet’s waterline section.
 
-**Riscontro.** Il fondo 0815 segnala riproduzioni complete dei disegni di cartella 18, i cui originali non sono consultabili. Il rilievo dell’Accademia misura 83 piedi di luce, 18 piedi e 5 pollici di monta e 66 piedi di larghezza esclusi i parapetti.
+**Riscontro.** Il fondo 0815 segnala riproduzioni complete dei disegni di cartella 18, i cui originali non sono consultabili. In piedi veneziani, il rilievo dell’Accademia dà 83 piedi di luce, 4 piedi di spessore dell’arco, 18 piedi e 5 pollici di monta sopra il piano d’imposta e 66 piedi di larghezza al dorso esclusi i parapetti. Nella tav. IV di Rondelet la luce al pelo dell’acqua è di 27,6 m e la corda, misurata a una quota diversa, è di circa 28,8 m.
 
-**Prossima verifica.** Leggere la cartella 18 e i contratti delle bb. 3–4 per confrontare misure, quote e ordinata dell’arco con il modello e il rilievo dell’Accademia.
+**Prossima verifica.** Consultare le riproduzioni integrali della cartella 18 e i contratti delle bb. 3–4 per confrontare lunghezze, ordinate dell’arco e quota d’imposta con il modello, il rilievo dell’Accademia e la sezione al pelo dell’acqua di Rondelet.
 
 ## The Pesaro processi and the first construction payment
 
@@ -82,6 +82,6 @@ Barbieri p. 27 fig. F.04 reproduces GN000154, captioned 1930, with Sant’Andrea
 
 **Next evidence.** Read GN000154’s original negative register and envelope for the exposure date, then identify the earliest dated frame showing identifiable demolition, excavation or fill for the arrival square. Check the Comune’s terms for reproducing or tracing it.
 
-**Riscontro.** GN000154 è riprodotto a p. 27 con didascalia 1930 e mostra Sant’Andrea e gli edifici preesistenti. GN000217, p. 33, mostra la folla ai Tre Ponti all’apertura del rio Novo il 25 aprile 1933.
+**Riscontro.** La didascalia di GN000154 (p. 27) indica il 1930. La fotografia mostra Sant’Andrea, gli edifici preesistenti e il terreno smosso in primo piano. Barbieri (p. 26) la descrive come immagine dei primi lavori e colloca l’inizio del cantiere al 27 luglio 1931. La discordanza lascia aperte la data dello scatto e quella del primo imbonimento del piazzale. GN000217, p. 33, mostra la folla ai Tre Ponti all’apertura del rio Novo il 25 aprile 1933.
 
 **Prossima verifica.** Controllare data di ripresa e busta del negativo GN000154, individuare la prima immagine datata di demolizione, scavo o imbonimento del piazzale e verificare le condizioni comunali di riuso.
