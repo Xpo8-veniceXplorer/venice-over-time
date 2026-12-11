@@ -1,10 +1,14 @@
 // Pitched roofs for the c. 1200 and c. 1346 block groups, merged into one mesh per material.
 // MapLibre extrudes the walls to the eaves. Each roof runs along the unit's ridge bearing,
 // and gable walls close the ends of the roof above the eaves. Churches, campanili and palaces
-// add lean-to aisle roofs, half-cone apses and pyramidal caps in meshes of their own.
+// add lean-to aisle roofs, half-cone apses and pyramidal caps in meshes of their own. The conjectural houses
+// of c. 700 and c. 840 take a gable at their own pitch with overhanging eaves, in the paler tone of their
+// materials and edged in ink, and stand on the relief of those editions.
 import maplibregl from 'maplibre-gl'
-import { BufferGeometry, DoubleSide, Float32BufferAttribute, Group, Mesh, MeshStandardMaterial, ShapeUtils, Vector2 } from 'three'
-import { loadEarlyBlocks } from './early-block-groups.js'
+import {
+  BufferGeometry, DoubleSide, Float32BufferAttribute, Group, LineBasicMaterial, LineSegments, Mesh, MeshStandardMaterial, ShapeUtils, Vector2,
+} from 'three'
+import { conjecturalTone, loadEarlyBlocks } from './early-block-groups.js'
 import { gradeColors } from './grade-colors.js'
 import { periodMaterials } from './period-materials.js'
 
@@ -110,6 +114,36 @@ export function apexTriangles(rings, eaves, apex, rise) {
   return { roof, gables: [] }
 }
 
+/**
+ * A gabled roof over a rectangle, its ridge on the long axis, with the eaves carried out beyond the walls,
+ * and the outline of the roof as ink lines.
+ * @param {[number, number][][]} rings The rectangle's ring in east/north metres, closed or open.
+ * @param {number} eaves Wall height in metres.
+ * @param {number} pitch Roof pitch in degrees.
+ * @param {number} [overhang] How far the roof reaches past the walls, in metres.
+ * @returns {{roof: number[], gables: number[], lines: number[]}} Flat xyz triangle and segment lists.
+ */
+export function gableTriangles(rings, eaves, pitch, overhang = 0) {
+  const [a, b, c, d] = rings[0]
+  const length = (p, q) => Math.hypot(q[0] - p[0], q[1] - p[1])
+  // Walk the corners so the first side is a long one.
+  const [p0, p1, p2, p3] = length(a, b) >= length(b, c) ? [a, b, c, d] : [b, c, d, a]
+  const long = length(p0, p1), span = length(p1, p2)
+  const u = [(p1[0] - p0[0]) / long, (p1[1] - p0[1]) / long]
+  const v = [(p3[0] - p0[0]) / span, (p3[1] - p0[1]) / span]
+  const centre = [(p0[0] + p2[0]) / 2, (p0[1] + p2[1]) / 2]
+  const slope = Math.tan(pitch * Math.PI / 180)
+  const rise = span / 2 * slope
+  const at = (s, t, z) => [centre[0] + u[0] * s + v[0] * t, centre[1] + u[1] * s + v[1] * t, z]
+  const s = long / 2 + overhang, t = span / 2 + overhang, low = eaves - overhang * slope, high = eaves + rise
+  const ridge = [at(-s, 0, high), at(s, 0, high)]
+  const left = [at(-s, -t, low), at(s, -t, low)], right = [at(-s, t, low), at(s, t, low)]
+  const roof = [left[0], left[1], ridge[1], left[0], ridge[1], ridge[0], right[1], right[0], ridge[0], right[1], ridge[0], ridge[1]].flat()
+  const gables = [-1, 1].flatMap(end => [at(end * long / 2, -span / 2, eaves), at(end * long / 2, span / 2, eaves), at(end * long / 2, 0, high)]).flat()
+  const lines = [ridge[0], ridge[1], left[0], left[1], right[0], right[1], left[0], ridge[0], ridge[0], right[0], left[1], ridge[1], ridge[1], right[1]].flat()
+  return { roof, gables, lines }
+}
+
 function mesh({ positions, owners }, ids, colour, roughness, name) {
   const geometry = new BufferGeometry()
   geometry.setAttribute('position', new Float32BufferAttribute(positions, 3))
@@ -122,13 +156,16 @@ function mesh({ positions, owners }, ids, colour, roughness, name) {
 }
 
 /**
- * Build the edition's roofs. Every house is drawn at every water level.
+ * Build the edition's roofs. From c. 1200 every house is drawn at every water level. A conjectural house whose
+ * ground the model shows as marsh at high water is left out at high water.
  * @param {import('./early-block-groups.js').EarlyBlocks} blocks
  * @param {maplibregl.MercatorCoordinate} origin Scene origin.
  * @param {number} scale Mercator units per metre at the origin.
  * @param {string} [grade] Evidence attribute shown, if any.
+ * @param {{water?: string, ground?: (ring: number[][]) => number}} [options] `ground` lifts each roof onto the relief
+ *   under its footprint, where MapLibre stands the walls.
  */
-export function earlyBlockRoofGroup(blocks, origin, scale, grade = '') {
+export function earlyBlockRoofGroup(blocks, origin, scale, grade = '', { water = 'working', ground } = {}) {
   // One mesh per material, or per grade when an evidence attribute is shown.
   /** @typedef {{positions: number[], owners: number[]}} Batch */
   /** @type {Map<string, Batch>} */
@@ -139,6 +176,8 @@ export function earlyBlockRoofGroup(blocks, origin, scale, grade = '') {
   const landmarkRoofs = new Map()
   /** @type {Map<string, Batch>} */
   const landmarkWalls = new Map()
+  /** @type {number[]} */
+  const ink = []
   /** @type {string[]} */
   const ids = []
   const add = (map, key, positions, owner) => {
@@ -151,25 +190,38 @@ export function earlyBlockRoofGroup(blocks, origin, scale, grade = '') {
     const point = maplibregl.MercatorCoordinate.fromLngLat([lng, lat])
     return /** @type {[number, number]} */ ([(point.x - origin.x) / scale, (origin.y - point.y) / scale])
   }
+  const lift = (positions, height) => {
+    for (let z = 2; height && z < positions.length; z += 3) positions[z] += height
+    return positions
+  }
   for (const { geometry, properties } of blocks.parts) {
     const landmark = properties.kind === 'landmark-part'
     if (properties.kind !== 'roof-unit' && !landmark) continue
+    if (properties.conjectural && water === 'high' && properties.marsh_at_high) continue
     const owner = ids.push(String(properties.id)) - 1
     const rings = /** @type {GeoJSON.Polygon} */ (geometry).coordinates.map(ring => ring.map(local))
     const eaves = Number(properties.height)
-    const { roof, gables } = properties.roof_form === 'cone'
-      ? apexTriangles(rings, eaves, local(/** @type {[number, number]} */ (properties.apex)), Number(properties.rise))
-      : roofTriangles(rings, eaves, Number(properties.ridge), landmark ? Number(properties.pitch) : roofPitch[properties.roof],
-        properties.roof_form === 'shed' ? Number(properties.shed) : 0)
+    /** @type {{roof: number[], gables: number[], lines?: number[]}} */
+    const { roof, gables, lines = [] } = properties.conjectural
+      ? gableTriangles(rings, eaves, Number(properties.pitch), Number(properties.overhang ?? 0))
+      : properties.roof_form === 'cone'
+        ? apexTriangles(rings, eaves, local(/** @type {[number, number]} */ (properties.apex)), Number(properties.rise))
+        : roofTriangles(rings, eaves, Number(properties.ridge), landmark ? Number(properties.pitch) : roofPitch[properties.roof],
+          properties.roof_form === 'shed' ? Number(properties.shed) : 0)
+    const height = ground && properties.conjectural ? ground(/** @type {GeoJSON.Polygon} */ (geometry).coordinates[0]) : 0
     const graded = grade && String(properties[grade + '_grade'] ?? 'D')
-    add(landmark ? landmarkRoofs : roofs, graded ? 'grade-' + graded : properties.roof, roof, owner)
-    add(landmark ? landmarkWalls : walls, graded ? 'grade-' + graded : properties.wall, gables, owner)
+    const tone = properties.conjectural ? 'conjectural-' : ''
+    add(landmark ? landmarkRoofs : roofs, graded ? 'grade-' + graded : tone + properties.roof, lift(roof, height), owner)
+    add(landmark ? landmarkWalls : walls, graded ? 'grade-' + graded : tone + properties.wall, lift(gables, height), owner)
+    if (!graded) ink.push(...lift(lines, height))
   }
   const group = new Group()
   group.name = 'early-block-roofs'
   const finish = key => key.startsWith('grade-')
     ? { colour: gradeColors[key.slice(6)] ?? gradeColors.D, roughness: 0.9 }
-    : { colour: periodMaterials[key].baseColor, roughness: periodMaterials[key].roughness }
+    : key.startsWith('conjectural-')
+      ? { colour: conjecturalTone(periodMaterials[key.slice(12)].baseColor), roughness: periodMaterials[key.slice(12)].roughness }
+      : { colour: periodMaterials[key].baseColor, roughness: periodMaterials[key].roughness }
   for (const [part, meshes] of /** @type {[string, Map<string, Batch>][]} */ ([['block-roof', roofs], ['block-gable', walls],
     ['landmark-roof', landmarkRoofs], ['landmark-gable', landmarkWalls]])) {
     for (const [key, batch] of [...meshes].sort(([a], [b]) => a.localeCompare(b))) {
@@ -178,22 +230,30 @@ export function earlyBlockRoofGroup(blocks, origin, scale, grade = '') {
       group.add(mesh(batch, ids, colour, roughness, `early-${part}-${key}`))
     }
   }
+  if (ink.length) {
+    // The ridge, eaves and verges of the conjectural roofs, drawn as a sketch model is.
+    const geometry = new BufferGeometry()
+    geometry.setAttribute('position', new Float32BufferAttribute(ink, 3))
+    const lines = new LineSegments(geometry, new LineBasicMaterial({ color: '#4d3d2b', transparent: true, opacity: 0.5 }))
+    lines.name = 'early-block-conjectural-ink'
+    group.add(lines)
+  }
   return group
 }
 
 /**
  * Attach the roofs to a period scene once the block groups load.
- * @param {{eraId: string, grade?: string, onBusy?: (busy: boolean) => void}} options
+ * @param {{eraId: string, grade?: string, water?: string, ground?: (ring: number[][]) => number, onBusy?: (busy: boolean) => void}} options
  * @returns {(map: import('maplibre-gl').Map, scene: import('three').Scene, origin: maplibregl.MercatorCoordinate, scale: number) => () => void}
  */
-export function earlyBlockRoofs({ eraId, grade = '', onBusy }) {
+export function earlyBlockRoofs({ eraId, grade = '', water = 'working', ground, onBusy }) {
   return (map, scene, origin, scale) => {
     let disposed = false
     let group
     onBusy?.(true)
     loadEarlyBlocks(eraId).then(blocks => {
       if (disposed || !blocks) return
-      group = earlyBlockRoofGroup(blocks, origin, scale, grade)
+      group = earlyBlockRoofGroup(blocks, origin, scale, grade, { water, ground })
       scene.add(group)
       map.triggerRepaint()
     }).catch(error => console.error(error)).finally(() => { if (!disposed) onBusy?.(false) })
@@ -202,7 +262,7 @@ export function earlyBlockRoofs({ eraId, grade = '', onBusy }) {
       if (!group) return
       scene.remove(group)
       group.traverse(part => {
-        if (part instanceof Mesh) {
+        if (part instanceof Mesh || part instanceof LineSegments) {
           part.geometry.dispose()
           part.material.dispose()
         }

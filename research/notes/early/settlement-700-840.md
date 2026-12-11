@@ -1,16 +1,16 @@
 # Settlement at Rivoalto and in the lagoon, c. 700 and c. 840
 
-This note supplies conjectural settlement massing for the c. 700 and c. 840 editions. It extends [c. 700 and c. 840](early-700-840.md), which covers the detailed sites, the excavations and the written record. It does not repeat them. The [settlement packet](../../data/early-settlement.json) holds the nuclei, the house evidence and the modelling parameters below.
+This note supplies conjectural settlement massing for the c. 700 and c. 840 editions. It extends [c. 700 and c. 840](early-700-840.md), which covers the detailed sites, the excavations and the written record. It does not repeat them. The [settlement packet](../../data/early-settlement.json) holds the nuclei, the house evidence and the modelling parameters below. Its counts, extents, densities and house types are the working values of the [pre-1000 synthesis](pre1000/synthesis.md#recommended-working-values), which replaced the first placeholders on 10 December 2026.
 
 The owner has approved a rule for editions before 1500. Conjectural massing may show a documented settlement with its footprint, height and roof at grade D. It is drawn in a distinct conjectural style and can be switched off. Its position stays at grade C or better wherever a document or an excavation locates the nucleus. A place that no source locates is a label, never massing. Detailed sites keep the [accuracy standard](../../../docs/citywide-3d-delivery-plan.md#accuracy-standard).
 
 ## What this changes in the scene
 
-Today the c. 700 scene shows dated patches and grade-D land between them. The c. 840 scene adds the ducal centre, the churches and one timber house locator. With this packet a builder can place small clusters of timber houses at each located nucleus. The clusters stand along creek banks with gardens behind them. They read as hamlets on separate islands, not as a town.
+[scripts/early-settlement.mjs](../../../scripts/early-settlement.mjs) draws the houses from this packet, one map for each edition at the working values, with no density selector. They are on by default and the reader can switch them off under Evidence and readings. They stand in rows along the banks of the firm ground near the church or excavation that locates each nucleus, with sheds and dependants’ houses behind and gardens and open ground beyond. They read as clusters on separate islands, not as a town. Footprint, height and roof are grade D; the walls and roofs keep their material hues in a paler tone, and the roofs are outlined in ink, so the conjecture shows.
 
-- **c. 700.** Massing is on by default only where an excavation found buildings: Torcello and Olivolo. Clusters at the dated reclamation sites in the future centre are optional and off by default, because no house has been excavated there.
-- **c. 840.** Massing is on by default around the ducal centre and at San Zaccaria, San Lorenzo, Olivolo, Sant’Ilario, Torcello and San Lorenzo di Ammiana. The Ca’ Vendramin cluster is optional and off by default, because its house is dated only to the 9th century. Murano and Burano are labels: the 840 pact names their inhabitants but places no settlement within either island group. Unlocated places stay labels.
-- **Detailed sites are not massing.** The ducal castrum and palace, the first San Marco and the Torcello church and baptistery keep their own geometry and grades. Conjectural houses stay outside their footprints and those of the other detailed sites, such as the churches of San Zaccaria, San Lorenzo and Olivolo.
+- **c. 700.** About 35 households in the Rialto archipelago (30–40), the largest groups at Olivolo and San Geminiano, with 0–3 work huts at each dated reclamation patch. Torcello has 45 houses (30–60).
+- **c. 840.** About 400 households in the Rialto archipelago (300–600): the ducal core 90, Olivolo 60, San Zaccaria, San Lorenzo, the Rialto rise and the bend at San Polo and Sant’Agostin 45 each, and Ca’ Vendramin, Santi Apostoli, Ca’ Foscari and Malibran 17 each. Torcello has 140 houses (80–200), Murano 40 (20–60, now drawn instead of a label) and San Lorenzo di Ammiana 17. Burano and the other optional clusters are not drawn, and Sant’Ilario, west of the terrain, is an edge label.
+- **Detailed sites are not massing.** The ducal castrum and palace, the first San Marco and the Torcello church and baptistery keep their own geometry and grades. Conjectural houses stay at least 2 m outside every site the edition draws, in all four readings of the first San Marco, and outside the Torcello church precinct.
 
 ## Nuclei
 
@@ -19,36 +19,40 @@ Coordinates are WGS84 `[lng, lat]`. The radius is the uncertainty of the nucleus
 | Nucleus | c. 700 | c. 840 | Coordinate and derivation | Radius | First secure date | Grades |
 | --- | --- | --- | --- | --- | --- | --- |
 | Ducal castrum and palace (detailed site) | Absent | Present, no massing | 12.34034, 45.43421: present Doge’s Palace, OpenStreetMap way 138803915, via `research/data/places.json`. Geometry: `ducal-castrum`, `ducal-castrum-towers` and `ducal-castrum-hall` in `early-ducal.json` | 60 m | Seat moved to Rivoalto c. 811 ([Castagnetti](https://www.treccani.it/enciclopedia/insediamenti-e-populi_(Storia-di-Venezia)/)). No primary record read | Position C, date C. Other grades as in `early-ducal.json` |
-| Houses around the ducal centre | Absent | Present | Same anchor. Houses stay outside the castrum and first San Marco footprints | 60 m | The [840 pact](https://fontesistrie.eu/840_PL) names the inhabitants of Rivoalto | Position C, date A |
+| Houses of the ducal core | Absent | Present, 90 households | Same label anchor. Houses are placed from the palace, the first San Marco, San Geminiano and the San Moisè parish core, outside the castrum and every reading of the first San Marco | 60 m | The [840 pact](https://fontesistrie.eu/840_PL) names the inhabitants of Rivoalto | Position C, date A |
 | First San Marco (detailed site) | Absent | Present, no massing | 12.33984, 45.43456: present basilica, way 138800932. Geometry: the readings `ducal-first-*` in `early-ducal.json` | 40 m | Will of [829], consecration 832 by tradition ([SAAME Venezia 4](https://saame.it/fonte/documenti-veneziani-venezia-4/)) | Position C, date C |
+| San Geminiano | Present, 10 households | Counted in the ducal core | 12.3378, 45.4342: Procuratie Vecchie, OpenStreetMap way 410344923, moved about 20 m into the Piazza ([Rialto archaeology](pre1000/rialto-archaeology.md)) | 50 m | Burials reported as 7th–8th century, radiocarbon pending ([Percivaldi 2024](https://storiearcheostorie.com/2024/02/21/archeologia-venezia-in-piazza-san-marco-scheletri-altomedievali-sepolti-nella-perduta-chiesa-di-san-geminiano/)) | Position C, date C |
 | San Teodoro | Absent | Contested | 12.340367, 45.43495: the present church beside the basilica ([it.wikipedia](https://it.wikipedia.org/wiki/Chiesa_di_San_Teodoro_(Venezia))). The early site is disputed | 80 m | Burned in 976 ([Lorenzoni](https://www.treccani.it/enciclopedia/espressioni-d-arte-i-principali-monumenti-architettonici_(Storia-di-Venezia)/)) | Position C, date C |
-| San Zaccaria | Absent | Present | 12.34357, 45.43471: parish core of `medieval-edges.json` | 60 m | In the will of [829], whose dating SAAME calls very uncertain | Position C, date C |
-| San Lorenzo | Reclamation | Present | 12.345497, 45.437292: present church ([it.wikipedia](https://it.wikipedia.org/wiki/Chiesa_di_San_Lorenzo_(Venezia))) | 50 m | Settlement from the 7th century. Church with house and walled vineyards in Orso’s will, 853 ([SAAME Venezia 5](https://saame.it/fonte/documenti-veneziani-venezia-5/)), which postdates c. 840 | Position C, date C |
-| Olivolo (San Pietro di Castello) | Present | Present | 12.35986, 45.43454: present church, way 138800730 | 200 m | Excavated phases from the 4th century. Castle named in the [840 pact](https://fontesistrie.eu/840_PL) | Position C, date C (c. 700), A (c. 840) |
-| Ca’ Foscari reclamation | Present (works) | Present (land) | 45.4345 N, 12.3266 E: palace (early-700-840.md) | 40 m | cal AD 610–665 for the first structure | Position C, date A |
-| Teatro Malibran, San Giovanni Grisostomo | Present (works) | Present (land) | 45.4390 N, 12.3378 E | 50 m | Mid-7th century, tree rings | Position C, date A |
-| San Moisè and ex-Cinema San Marco | Present (works) | Present (land) | 12.33617, 45.43309: San Moisè parish core. The trench position is unverified | 100 m | Activity peaks near AD 670 (plot reading) | Position C, date C |
+| San Zaccaria | Absent | Present, 45 households | 12.34357, 45.43471: parish core of `medieval-edges.json` | 60 m | In the will of [829], whose dating SAAME calls very uncertain | Position C, date C |
+| San Lorenzo | Reclamation, 1 work hut | Present, 45 households | 12.345497, 45.437292: present church ([it.wikipedia](https://it.wikipedia.org/wiki/Chiesa_di_San_Lorenzo_(Venezia))) | 50 m | Settlement from the 7th century. Church with house and walled vineyards in Orso’s will, 853 ([SAAME Venezia 5](https://saame.it/fonte/documenti-veneziani-venezia-5/)), which postdates c. 840 | Position C, date C |
+| Olivolo (San Pietro di Castello) | Present, 25 households | Present, 60 households | 12.35986, 45.43454: present church, way 138800730 | 200 m | Excavated phases from the 4th century. Castle named in the [840 pact](https://fontesistrie.eu/840_PL) | Position C, date C (c. 700), A (c. 840) |
+| Ca’ Foscari reclamation | Present (works), 2 work huts | Present, 17 households | 45.4345 N, 12.3266 E: palace (early-700-840.md) | 40 m | cal AD 610–665 for the first structure | Position C, date A |
+| Teatro Malibran, San Giovanni Grisostomo | Present (works), 1 work hut | Present, 17 households | 45.4390 N, 12.3378 E | 50 m | Mid-7th century, tree rings | Position C, date A |
+| San Moisè and ex-Cinema San Marco | Present (works), 2 work huts | Present (land); its houses are counted in the ducal core | 12.33617, 45.43309: San Moisè parish core. The trench position is unverified | 100 m | Activity peaks near AD 670 (plot reading) | Position C, date C |
 | Canal fill under San Marco (reference only) | Present (works) | Covered by the church | Drawn as `san-marco-canal-fill` in `early-rivoalto.json`, at core BS4 (45.43468 N, 12.33995 E) | 15 m | AD 650–770 | Not a settlement record. Grades as in `early-rivoalto.json` |
-| Ca’ Vendramin Calergi house | Absent | Present (locator), optional cluster | 12.32948, 45.44254: west garden locator | 30 m | Timber house dated only to the 9th century (Gelichi 2015). Occupation around 840 is uncertain | Position C, date C. Cluster off by default |
+| Ca’ Vendramin Calergi house | Absent | Present (locator), 17 households | 12.32948, 45.44254: west garden locator | 30 m | Timber house dated only to the 9th century (Gelichi 2015). Occupation around 840 is uncertain | Position C, date C |
 | San Giorgio Maggiore | Absent | Contested | 12.34331, 45.42937: present church, way 138804537 | 80 m | A *monasterium beati Georgii* in 819, identification contested (Lorenzoni) | Position C, date C |
+| The Rialto rise | Absent | Present, 45 households | 12.33646, 45.43755: San Bartolomeo parish core, with San Salvador and San Giuliano (`medieval-edges.json`), the left-bank rise of [island geography](pre1000/island-geography.md) | 100 m | Acts dated at Rivoalto in 819 ([SAAME Venezia 2](https://saame.it/fonte/documenti-veneziani-venezia-2/)); no record places a house on the rise | Position C, date C |
+| The bend at San Polo and Sant’Agostin | Absent | Present, 45 households | 12.32913, 45.4379: between the San Polo and Sant’Agostin parish cores, the largest firm patches of Ammerman’s map | 150 m | Inferred from the 9th-century island pattern | Position C, date C |
+| Santi Apostoli | Absent | Present, 17 households | 12.33675, 45.44049: parish core | 100 m | Inferred from the 9th-century island pattern | Position C, date C |
 | Gemine | Absent | Label | Not located. Dorigo places Gemino in Castello. Castagnetti says Rialto absorbed it with Olivolo | — | Tithe payers of Gemine c. 1000 (Castagnetti, n. 168) | Label only |
 | Luprio | Absent | Label | Not located. Across the Grand Canal from Rialto in its bend, later Santa Croce | — | Named in the Rialto group (Castagnetti) | Label only |
 | Dorsoduro | Absent | Absent | Not reclaimed until c. 850–875 | — | John the Deacon, via Gelichi, Ferri and Moine | — |
 | Canaleclo (Cannaregio) | Absent | Label | Not located | — | Dorigo names it among the colonised areas | Label only |
 | Spinalunga (Giudecca) | Absent | Absent | No source read places settlement there before the 12th century | — | Santi Biagio e Cataldo, 1188 | — |
-| Sant’Ilario | Absent | Present | 12.198, 45.417: `early-sant-ilario` | 300 m | Chapel by 819, in Agnello’s donation as read through Castagnetti | Position C, date C |
+| Sant’Ilario | Absent | Edge label | 12.198, 45.417: `early-sant-ilario` | 300 m | Chapel by 819, in Agnello’s donation as read through Castagnetti. West of the terrain of the scene, so an edge label ([southern lagoon](pre1000/southern-lagoon.md)) | Position C, date C |
 | San Servolo | Absent | Label | 12.357473, 45.418516: island ([it.wikipedia](https://it.wikipedia.org/wiki/San_Servolo)) | 150 m | Monks of San Servolo in Agnello’s donation of 819 (Castagnetti) | Label until the 9th-century house is located on the island. Date C |
-| Torcello houses | Present | Present | 12.41935, 45.49858: centroid of the Area 5000 housing evidence, `torcello-canal-housing-evidence` in `early-north.json`. The `early-torcello` marker, about 270 m to the south-west, is not used | 50 m | Excavated housing from the early 8th century | Position C, as the referenced feature; date C |
+| Torcello houses | Present, 45 houses | Present, 140 houses | 12.41935, 45.49858: centroid of the Area 5000 housing evidence, `torcello-canal-housing-evidence` in `early-north.json`. The `early-torcello` marker, about 270 m to the south-west, is not used | 50 m | Excavated housing from the early 8th century | Position C, as the referenced feature; date C |
 | Torcello church and baptistery (detailed site) | Present (tentative) | Present, no massing | 12.41927, 45.49834: centroid of `torcello-cathedral-first`. Geometry: `torcello-cathedral-first` and `torcello-baptistery-first` in `early-north.json` | 25 m | Late 7th or early 8th century (Calaon) | Position C, date C. Other grades as in `early-north.json` |
-| Murano | Unknown | Label | 12.3536, 45.4575: island-group label of `early-pact.json`. Santi Maria e Donato ([it.wikipedia](https://it.wikipedia.org/wiki/Duomo_di_Murano)) is first recorded in 999 and does not locate a c. 840 settlement | 300 m | [840 pact](https://fontesistrie.eu/840_PL) (Amoriani). It places no settlement within the islands | Label only. Position C for the island group, date A |
+| Murano | Unknown | Present, 40 houses | 12.3536, 45.4575: island-group label of `early-pact.json`. Houses are placed from Santi Maria e Donato ([it.wikipedia](https://it.wikipedia.org/wiki/Duomo_di_Murano)), first recorded in 999, and the ex Conterie reclamation, dated 550–780 ([Calvelli 2016](https://iris.unive.it/retrieve/e4239ddc-1ef0-7180-e053-3705fe0a3322/Calvelli_2016_AV.pdf)) | 300 m | [840 pact](https://fontesistrie.eu/840_PL) (Amoriani) | Position C, date A. Drawn instead of a label, as [northern lagoon](pre1000/northern-lagoon.md) recommends |
 | Burano | Unknown | Label | 12.4175, 45.4856: island-group label of `early-pact.json` | 300 m | [840 pact](https://fontesistrie.eu/840_PL). It places no settlement within the islands | Label only. Position C for the island group, date A |
 | Mazzorbo | Unknown | Unknown | 12.40889, 45.48694: island ([it.wikipedia](https://it.wikipedia.org/wiki/Mazzorbo)) | 300 m | Not in the 840 pact. Castagnetti lists it among the main Torcello islands without a date | Not shown in either edition |
-| San Lorenzo di Ammiana | Present | Present | 12.46167, 45.50336: `early-ammiana` | 100 m | Burials after late antique occupation. [840 pact](https://fontesistrie.eu/840_PL) | Position C, date C (c. 700), A (c. 840) |
+| San Lorenzo di Ammiana | Present, optional cluster not drawn | Present, 17 houses | 12.46167, 45.50336: `early-ammiana` | 100 m | Burials after late antique occupation. [840 pact](https://fontesistrie.eu/840_PL) | Position C, date C (c. 700), A (c. 840) |
 | Malamocco (Metamauco) | Label | Label | Not located | — | Seat 742–811 by tradition | Label only |
 | Poveglia | Absent | Label | 12.33167, 45.38167: island ([it.wikipedia](https://it.wikipedia.org/wiki/Poveglia)) | 200 m | Named by John the Deacon c. 1000. Dorigo cites 9th-century land grants there | Label in c. 840 |
 | Equilo, Cittanova (reference only) | Present | Present | The places `early-equilo` and `early-cittanova` in `src/early-editions.js` | 500 m | Excavated (Cadamuro et al. 2015) | Not settlement records. As in early-700-840.md |
 
-The packet holds 27 records for the rows above. The two reference rows (three sites) are listed under `references` and carry no record or massing here.
+The packet holds 31 records for the rows above. The two reference rows (three sites) are listed under `references` and carry no record or massing here.
 
 **Why these positions.** The modern church stands on or beside its predecessor in each case listed above, so the modern site locates the nucleus at grade C. Excavated cores and trenches are grade A only where a plan fixes them. Those keep the positions and grades already published in [c. 700 and c. 840](early-700-840.md#excavations-and-cores-in-the-historic-centre) and its geometry files.
 
@@ -82,21 +86,54 @@ The packet holds 27 records for the rows above. The two reference rows (three si
 
 ## Modelling parameters
 
-All values below are grade D unless marked. The reasoning column says why each value was chosen. Colours use the materials already defined in `research/data/period-appearance.json`.
+All values below are grade D unless marked; the packet records each with its grade, reasoning and sources. They are the working values of the [synthesis](pre1000/synthesis.md#what-the-buildings-and-the-water-look-like), drawn from the [houses and building](pre1000/houses-and-building.md) theme. Colours use the materials already defined in `research/data/period-appearance.json`.
 
 | Parameter | c. 700 | c. 840 | Grade and reasoning |
 | --- | --- | --- | --- |
-| House footprint | 3 × 5 m to 5 × 8 m. Type house 4 × 6 m | 3 × 5 m to 5 × 9 m. Type house 4.5 × 7 m | D. The Area 5000 short side under 3 m sets the lower end. The Area 1000 house of 9 × 5 m sets the upper end and belongs mostly to later centuries |
-| Elite house | None | One per nucleus at Olivolo and Torcello: 6 × 12 m, two storeys | D. Theophylact of Torcello had a house with stone in 829. The ducal palace, with the upper room of the *Translatio*, is the detailed site, not an elite house |
-| Storeys and eaves | One storey. Eaves 2.5–3.0 m | One storey, eaves 2.5–3.0 m. Elite houses two storeys, eaves 5.0–6.0 m | D. No wall height survives. The Torcello posts suggest upper floors from the 9th century on |
-| Roof form | Gabled, ridge parallel to the long side | Same | C. Calaon’s reconstruction drawings |
-| Roof material | Reed or straw thatch. A minority of shingle roofs | Same | C. Dorigo’s deeds name straw and shingle. No excavated roof |
-| Roof pitch | Thatch 50° (45–60°). Shingle 40° | Same | C for thatch, from the vernacular range above. D for shingle |
-| Orientation | Gable end to the water, 1–3 m back from the bank, with a timber landing | Same | C. Torcello and Cittanova houses face a canal |
-| Houses per nucleus | Torcello 8–15. Olivolo 4–8. Optional reclamation clusters 3–6 each | Around the ducal centre 20–40. Olivolo 10–20. San Zaccaria, San Lorenzo 8–15. Torcello 15–30. Ammiana 10–25. Sant’Ilario 3–8. Optional Ca’ Vendramin cluster 3–6. None at Murano or Burano, which are labels | D. Scaled from the five or six houses around one Torcello cistern. The 840 pact puts Rialto, Olivolo and Murano first |
-| Density inside a nucleus | 5–10 houses per ha | 8–15 houses per ha | D. Plots with gardens, courts and vineyards. Compare the c. 1000 core of 20–35 per ha |
-| Nucleus extent | 40–80 m radius around the anchor | 60–120 m radius | D. Smaller than the 100 m parish-core rule used for c. 1200 |
-| Plot | 8–15 m frontage, 20–60 m deep, garden or vineyard behind | Same | D. Dorigo’s plot type and the Torcello ditches |
+| Ordinary house | 5 × 9 m (4.5 × 8 to 6 × 12 m); each drawn house 4.5–5.5 m by 8–10 m | Same | C for the type, from the plans of the 7th–9th century; D for each drawn house |
+| Storeys and eaves | One storey, eaves 2.0–2.8 m (drawn at 2.2, 2.4 or 2.6 m) | Same; one elite house of two levels, 9 × 5 m, eaves 5.0 m (4.5–5.5), in each nucleus of 45 households or more | D. Hedeby’s wall of about 2 m; the Torcello Area 1000 house for the elite type |
+| Large building | Olivolo: 7 × 10 m, eaves 2.8 m, the excavated building | None | D. Drawn at the slot nearest the church, not at the trench |
+| Sheds and dependants’ huts | 3.5 × 6 m, eaves 2.2 m, plank walls | Same | D. The open work shed T7 |
+| Buildings per household | 1.25 (1–1.5): a shed for every fourth household | 2 (1.5–2.5): a shed or dependant’s house for each | D. Synthesis |
+| Roof | Gabled reed thatch at 50° (45–60°) on about 90%; shingle at 40° on the rest, the elite houses among them; eaves overhang 0.4 m; no clay tile | Same | C for thatch, D for the shares and the shingle pitch |
+| Walls | Posts with reed matting and clay plaster, ochre to grey-brown; sheds and landings bare timber | Same | C for material, D for colour |
+| Orientation | Gable end to the water, the front 2 m (1–3 m) behind the bank | Same | C. Torcello and Cittanova houses face their canals |
+| Landings | A plank landing on posts in front of each house on the water, 2.2 m wide (1.5–3 m), 4 m out | Same | C for presence, D for size |
+| Frontage | 11 m a house (8–15 m) | 9 m a house (8–10 m) | D; C for c. 840 |
+| Rows | Up to three rows behind a bank, 11 m apart, within about 30 m of the water | Same | D. The estate cluster (Module B) |
+| Density across a nucleus | 7.5 households per ha (5–10); Torcello 10–20 | 15 per ha (10–20); up to 30 at the ducal core; Torcello 15–25 | D |
+| Nucleus extent | Reclamation patches 0.03–0.15 ha; natural ground at the working density | Main nuclei 3–6 ha; small ones at the working density | D |
+| Roofed share of a nucleus | 2–7% | 7–23% | D, derived from the densities |
+
+### Working values by nucleus
+
+| Nucleus | c. 700 households | c. 840 households | Extent (working, range) | Basis |
+| --- | ---: | ---: | --- | --- |
+| Ducal core | — | 90 (60–120) | 5 ha (4–6) | Synthesis estimate |
+| San Geminiano | 10 (5–15) | In the ducal core | 1.3 ha (1–2) | Synthesis; the church and its burials |
+| Olivolo | 25 (15–35) | 60 (40–80) | 3.3 ha (2.5–5); 4 ha (3–6) | The balance of the c. 700 archipelago value after San Geminiano; synthesis estimate at c. 840 |
+| San Zaccaria, San Lorenzo, the Rialto rise, the bend | — | 45 each (30–60) | 3 ha (3–4.5) | Synthesis estimate |
+| Ca’ Vendramin, Santi Apostoli, Ca’ Foscari, Malibran | — | 17 each (10–25) | 1.1 ha (0.85–1.7) | Synthesis estimate |
+| Ca’ Foscari, Malibran, San Moisè, San Lorenzo patches | 2, 1, 2 and 1 work huts (0–3) | — | 0.09 ha (0.03–0.15) | Synthesis: the middle of the range on average |
+| Torcello | 45 (30–60) | 140 (80–200) | 3 ha (2–4); 7.5 ha (5–10) | [Northern lagoon](pre1000/northern-lagoon.md) |
+| Murano | — | 40 (20–60) | 2.7 ha (2–4) | Northern lagoon |
+| San Lorenzo di Ammiana | — | 17 (10–25) | 1.1 ha (0.85–1.7) | Packet value kept by the northern-lagoon note |
+
+The Rialto archipelago totals 35 households at c. 700 and 398 at c. 840.
+
+### How the houses are placed
+
+Houses stand only on ground that the edition’s terrain ([geometry.json](../../data/early-lagoon/geometry.json)) classes as land at the working water: never on water, mudflat or marsh. A house whose ground is marsh at high water is hidden in the high-water scenario. Each nucleus fills the slots on the banks nearest its anchors, a row further back counting as 15 m further away. The first rows on water banks come first, then those on marsh edges. Deeper rows, still facing the bank, serve a nucleus only when those are full, as at Murano, where the terrain draws no creek within 400 m of the church. A nucleus reaches no further than the uncertainty of its position plus the radius of its largest extent, and never beyond 300 m. It holds no more households than its firm ground carries at the highest density of its range. Where the ground runs out, it places fewer houses, and the generator prints the shortfall. Buildings keep 1 m apart and 2 m from every detailed site and never-before-1000 zone. A slot nearer another nucleus’s anchors belongs to that nucleus.
+
+The never-before-1000 zones of [island geography](pre1000/island-geography.md#where-house-clusters-may-be-drawn) are drawn as polygons in the packet: north Cannaregio beyond the Misericordia, the Giudecca, west Dorsoduro, the San Gregorio marsh interior, the Luprio–Dorsoduro marsh, the Frari–San Tomà ponds and east Castello beyond Olivolo. Their presence is C and their outlines D.
+
+Regenerate the houses after any change to the packet, the terrain or the site footprints, and commit the two outputs with the change:
+
+```sh
+node scripts/early-settlement.mjs
+```
+
+It writes [early-settlement-c700.geojson](../../data/early-settlement-c700.geojson) and [early-settlement-c840.geojson](../../data/early-settlement-c840.geojson), one feature a line, and prints the placed count against the target for each nucleus. Each output records the hashes of its inputs and a summary of the counts. `npm test` checks that the outputs are what the generator writes, that no house stands in water or marsh or inside a detailed site or never-before-1000 zone, and that each nucleus draws its working value or reports its shortfall.
 
 | Material | Atlas material id | Colour | Grade and reasoning |
 | --- | --- | --- | --- |
@@ -112,14 +149,15 @@ All values below are grade D unless marked. The reasoning column says why each v
 
 - No tiled roofscape and no masonry houses in either edition, except reused brick footings and the elite houses named above.
 - No continuous street front. No Venetian well-heads in Rialto in c. 840 ([c. 700 and c. 840](early-700-840.md#building-and-structure-types)).
-- No massing at Dorsoduro, Spinalunga or north Cannaregio.
+- No houses in the never-before-1000 zones above, among them Dorsoduro’s west, the Giudecca (Spinalunga) and north Cannaregio.
 - No massing at Gemine, Luprio, Canaleclo or Metamauco. They are labels.
-- No massing at Murano or Burano in c. 840. They are labels until a dated excavation or document locates a settlement within them.
+- No massing at Burano in c. 840, an optional cluster that is not drawn.
 
 ## Gaps
 
-- The Ca’ Vendramin plan’s dimensions are in Fozzati (ed.), 2005, p. 44. Its scale bar has not been read, nor the phase date of the house in the same chapter. A date around 840 would switch its cluster on by default.
-- Where within Murano and Burano the communities of the 840 pact lived.
+- The Ca’ Vendramin plan’s dimensions are in Fozzati (ed.), 2005, p. 44. Its scale bar has not been read, nor the phase date of the house in the same chapter. Its cluster is now drawn at the working value; a date away from 840 would remove it.
+- Where within Burano the community of the 840 pact lived, and where exactly on Murano.
 - The *Torcello scavata* volumes give no roof evidence. Thatch against shingle stays open.
 - Gemine and Luprio are not located closely enough for massing.
-- The house counts per nucleus are placeholders. No source gives a population for c. 700 or c. 840.
+- The house counts per nucleus are the synthesis working values, grade D. No source gives a population for c. 700 or c. 840.
+- The terrain model draws little firm ground at some nuclei: at Torcello in c. 700 only the small port cell is land outside the church precinct, and Ca’ Foscari stands on marsh islands. The generator places fewer houses there, and prints the shortfall, until the terrain is redrawn.

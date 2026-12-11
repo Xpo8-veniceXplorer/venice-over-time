@@ -1,0 +1,1067 @@
+{
+  "type": "FeatureCollection",
+  "edition": "c700",
+  "method": "research/notes/early/settlement-700-840.md",
+  "generator": "scripts/early-settlement.mjs",
+  "inputs": {
+    "research/data/early-settlement.json": "c24d81497dada135472583d802757ebcef21bebdf0d7a8796d42ac435c9b0241",
+    "research/data/early-lagoon/geometry.json": "85372663af52596470a890a2472b37b593c5ee0497dd5ff8171b7b95973aa236",
+    "earlySites": "80b5989427ea1e5cff9e1bacf145b056c53e734d1b68543490a33f7470286c8e"
+  },
+  "summary": {
+    "households": {
+      "placed": 35,
+      "target": 80
+    },
+    "buildings": {
+      "placed": 48,
+      "target": 106
+    },
+    "landings": 22,
+    "rivoaltoHouseholds": {
+      "placed": 35,
+      "target": 35,
+      "workingValue": 35,
+      "range": [
+        30,
+        40
+      ]
+    }
+  },
+  "profiles": {
+    "san-geminiano": {
+      "label": {
+        "en": "San Geminiano",
+        "it": "San Geminiano"
+      },
+      "note": {
+        "en": "A church with burials of the 7th–8th century on the north side of the later Piazza, with a burying community round it. The synthesis value of 5–15 households round San Geminiano, from the church and its cemetery of about ten burials.",
+        "it": "Una chiesa con sepolture del VII–VIII secolo sul lato nord della futura Piazza, con la comunità che vi seppelliva attorno. Il valore della sintesi di 5–15 nuclei familiari attorno a San Geminiano, dalla chiesa e dal suo cimitero di una decina di sepolture."
+      },
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "D",
+        "appearance": "D",
+        "date": "C",
+        "material": "C",
+        "colour": "D"
+      },
+      "reasoning": {
+        "position": {
+          "en": "The nucleus is located by the church of San Geminiano (C). Each building takes a slot on a water bank of the edition’s firm ground nearest those points, so its place within the nucleus is illustrative.",
+          "it": "Il nucleo è localizzato da la chiesa di San Geminiano (C). Ogni edificio occupa un posto lungo una riva sul terreno solido dell’edizione, il più vicino a quei punti, perciò la sua posizione nel nucleo è indicativa."
+        },
+        "footprint": {
+          "en": "Most complete or near-complete plans of the 7th–9th century are 4.5–6 m wide and 8–16 m long; the type is 5 × 9 m (C). Each drawn house takes a width of 4.5, 5 or 5.5 m and a length of 8, 9 or 10 m, so the mean stays at the type (D). Sheds and dependants’ huts as the open work shed T7 of the houses note (3 × 5 to 4 × 8 m), with plank walls. Grade D under the rule for conjectural massing before 1500.",
+          "it": "Quasi tutte le piante complete o quasi complete del VII–IX secolo sono larghe 4,5–6 m e lunghe 8–16 m; il tipo è di 5 × 9 m (C). Ogni casa disegnata ha larghezza di 4,5, 5 o 5,5 m e lunghezza di 8, 9 o 10 m, così la media resta quella del tipo (D). Tettoie e capanne dei dipendenti come la tettoia da lavoro T7 della nota sulle case (da 3 × 5 a 4 × 8 m), con pareti di tavole. Grado D secondo la regola per i volumi congetturali anteriori al 1500."
+        },
+        "height": {
+          "en": "No wall height survives in the lagoon. Hedeby’s house of 874 had a wall of about 2 m; the houses note gives 2.0–2.8 m.",
+          "it": "In laguna non si conserva alcuna altezza di parete. La casa di Haithabu dell’874 aveva una parete di circa 2 m; la nota sulle case indica 2,0–2,8 m."
+        },
+        "roof": {
+          "en": "Gabled reed thatch at 50° on about 90% of buildings and shingle at 40° on the rest, the elite houses among them; no clay tile on any house before 1100. The deeds name straw and shingle, Comacchio has thatch, and lagoon thatch is marsh reed. The eaves overhang 0.4 m.",
+          "it": "Tetti a due falde in canna palustre a 50° su circa il 90% degli edifici e scandole a 40° sugli altri, tra cui le case eminenti; nessun coppo su alcuna casa prima del 1100. Gli atti nominano paglia e scandole, a Comacchio si trova la copertura vegetale e in laguna la paglia è canna di palude. La gronda sporge di 0,4 m."
+        },
+        "appearance": {
+          "en": "Posts with reed matting and clay plaster, ochre to grey-brown, as found at Torcello; no lime-white. Sheds and landings are bare timber. No pigment analysis exists, so the colours are D.",
+          "it": "Pali con incannucciato e intonaco d’argilla, dall’ocra al bruno grigiastro, come a Torcello; niente bianco di calce. Tettoie e approdi sono in legno nudo. Non esiste alcuna analisi dei pigmenti, perciò i colori sono di grado D."
+        },
+        "date": {
+          "en": "Burials reported as 7th–8th century; their radiocarbon dates were pending in April 2024. A church with burials of the 7th–8th century on the north side of the later Piazza, with a burying community round it.",
+          "it": "Sepolture riferite al VII–VIII secolo; le datazioni al radiocarbonio erano attese nell’aprile 2024. Una chiesa con sepolture del VII–VIII secolo sul lato nord della futura Piazza, con la comunità che vi seppelliva attorno."
+        }
+      },
+      "landingGrades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "N",
+        "appearance": "C",
+        "date": "C"
+      },
+      "landingReasoning": {
+        "position": {
+          "en": "The nucleus is located by the church of San Geminiano (C). Each building takes a slot on a water bank of the edition’s firm ground nearest those points, so its place within the nucleus is illustrative.",
+          "it": "Il nucleo è localizzato da la chiesa di San Geminiano (C). Ogni edificio occupa un posto lungo una riva sul terreno solido dell’edizione, il più vicino a quei punti, perciò la sua posizione nel nucleo è indicativa."
+        },
+        "footprint": {
+          "en": "A plank landing on posts in front of every house on the water: each Torcello house had a water door. Houses in the rows behind share the landings in front.",
+          "it": "Un approdo di tavole su pali davanti a ogni casa sull’acqua: ogni casa di Torcello aveva una porta d’acqua. Le case delle file retrostanti usano gli approdi davanti."
+        },
+        "height": {
+          "en": "A plank landing on posts in front of every house on the water: each Torcello house had a water door. Houses in the rows behind share the landings in front.",
+          "it": "Un approdo di tavole su pali davanti a ogni casa sull’acqua: ogni casa di Torcello aveva una porta d’acqua. Le case delle file retrostanti usano gli approdi davanti."
+        },
+        "roof": {
+          "en": "Gabled reed thatch at 50° on about 90% of buildings and shingle at 40° on the rest, the elite houses among them; no clay tile on any house before 1100. The deeds name straw and shingle, Comacchio has thatch, and lagoon thatch is marsh reed. The eaves overhang 0.4 m.",
+          "it": "Tetti a due falde in canna palustre a 50° su circa il 90% degli edifici e scandole a 40° sugli altri, tra cui le case eminenti; nessun coppo su alcuna casa prima del 1100. Gli atti nominano paglia e scandole, a Comacchio si trova la copertura vegetale e in laguna la paglia è canna di palude. La gronda sporge di 0,4 m."
+        },
+        "appearance": {
+          "en": "Posts with reed matting and clay plaster, ochre to grey-brown, as found at Torcello; no lime-white. Sheds and landings are bare timber. No pigment analysis exists, so the colours are D.",
+          "it": "Pali con incannucciato e intonaco d’argilla, dall’ocra al bruno grigiastro, come a Torcello; niente bianco di calce. Tettoie e approdi sono in legno nudo. Non esiste alcuna analisi dei pigmenti, perciò i colori sono di grado D."
+        },
+        "date": {
+          "en": "Burials reported as 7th–8th century; their radiocarbon dates were pending in April 2024. A church with burials of the 7th–8th century on the north side of the later Piazza, with a burying community round it.",
+          "it": "Sepolture riferite al VII–VIII secolo; le datazioni al radiocarbonio erano attese nell’aprile 2024. Una chiesa con sepolture del VII–VIII secolo sul lato nord della futura Piazza, con la comunità che vi seppelliva attorno."
+        }
+      },
+      "sources": {
+        "position": [
+          "percivaldi-2024",
+          "pre1000-rialto-archaeology",
+          "synthesis-pre1000",
+          "pre1000-houses",
+          "pre1000-island-geography",
+          "lagoon-geometry"
+        ],
+        "footprint": [
+          "pre1000-houses"
+        ],
+        "height": [
+          "pre1000-houses",
+          "haithabu-house-1"
+        ],
+        "roof": [
+          "pre1000-houses",
+          "svbrg-roof-coverings",
+          "dorigo-1995"
+        ],
+        "appearance": [
+          "pre1000-houses",
+          "torcello-scavata-2"
+        ],
+        "date": [
+          "percivaldi-2024",
+          "pre1000-rialto-archaeology",
+          "synthesis-pre1000"
+        ],
+        "count": [
+          "synthesis-pre1000",
+          "pre1000-rialto-archaeology",
+          "percivaldi-2024",
+          "pre1000-houses",
+          "settlement-note"
+        ],
+        "landing": [
+          "pre1000-houses",
+          "calaon-2006"
+        ]
+      }
+    },
+    "san-lorenzo": {
+      "label": {
+        "en": "San Lorenzo",
+        "it": "San Lorenzo"
+      },
+      "note": {
+        "en": "Settlement and reclamation from the 7th century; the church is disputed. 0–3 work huts at each dated reclamation patch; the four patches carry 2, 1, 2 and 1, the middle of the range on average. 1 work hut beside the dated reclamation patch.",
+        "it": "Insediamento e bonifiche dal VII secolo; la chiesa è discussa. 0–3 capanne da lavoro presso ogni area di bonifica datata; le quattro aree ne hanno 2, 1, 2 e 1, in media il valore centrale. 1 capanna da lavoro accanto all’area di bonifica datata."
+      },
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "D",
+        "appearance": "D",
+        "date": "C",
+        "material": "C",
+        "colour": "D"
+      },
+      "reasoning": {
+        "position": {
+          "en": "The nucleus is located by the church of San Lorenzo (C). Each building takes a slot on a water bank of the edition’s firm ground nearest those points, so its place within the nucleus is illustrative.",
+          "it": "Il nucleo è localizzato da la chiesa di San Lorenzo (C). Ogni edificio occupa un posto lungo una riva sul terreno solido dell’edizione, il più vicino a quei punti, perciò la sua posizione nel nucleo è indicativa."
+        },
+        "footprint": {
+          "en": "Most complete or near-complete plans of the 7th–9th century are 4.5–6 m wide and 8–16 m long; the type is 5 × 9 m (C). Each drawn house takes a width of 4.5, 5 or 5.5 m and a length of 8, 9 or 10 m, so the mean stays at the type (D). Sheds and dependants’ huts as the open work shed T7 of the houses note (3 × 5 to 4 × 8 m), with plank walls. Grade D under the rule for conjectural massing before 1500.",
+          "it": "Quasi tutte le piante complete o quasi complete del VII–IX secolo sono larghe 4,5–6 m e lunghe 8–16 m; il tipo è di 5 × 9 m (C). Ogni casa disegnata ha larghezza di 4,5, 5 o 5,5 m e lunghezza di 8, 9 o 10 m, così la media resta quella del tipo (D). Tettoie e capanne dei dipendenti come la tettoia da lavoro T7 della nota sulle case (da 3 × 5 a 4 × 8 m), con pareti di tavole. Grado D secondo la regola per i volumi congetturali anteriori al 1500."
+        },
+        "height": {
+          "en": "No wall height survives in the lagoon. Hedeby’s house of 874 had a wall of about 2 m; the houses note gives 2.0–2.8 m.",
+          "it": "In laguna non si conserva alcuna altezza di parete. La casa di Haithabu dell’874 aveva una parete di circa 2 m; la nota sulle case indica 2,0–2,8 m."
+        },
+        "roof": {
+          "en": "Gabled reed thatch at 50° on about 90% of buildings and shingle at 40° on the rest, the elite houses among them; no clay tile on any house before 1100. The deeds name straw and shingle, Comacchio has thatch, and lagoon thatch is marsh reed. The eaves overhang 0.4 m.",
+          "it": "Tetti a due falde in canna palustre a 50° su circa il 90% degli edifici e scandole a 40° sugli altri, tra cui le case eminenti; nessun coppo su alcuna casa prima del 1100. Gli atti nominano paglia e scandole, a Comacchio si trova la copertura vegetale e in laguna la paglia è canna di palude. La gronda sporge di 0,4 m."
+        },
+        "appearance": {
+          "en": "Posts with reed matting and clay plaster, ochre to grey-brown, as found at Torcello; no lime-white. Sheds and landings are bare timber. No pigment analysis exists, so the colours are D.",
+          "it": "Pali con incannucciato e intonaco d’argilla, dall’ocra al bruno grigiastro, come a Torcello; niente bianco di calce. Tettoie e approdi sono in legno nudo. Non esiste alcuna analisi dei pigmenti, perciò i colori sono di grado D."
+        },
+        "date": {
+          "en": "Radiocarbon-dated settlement from the 7th century; church in the will of 853. Settlement and reclamation from the 7th century; the church is disputed.",
+          "it": "Insediamento datato al radiocarbonio dal VII secolo; chiesa nel testamento dell’853. Insediamento e bonifiche dal VII secolo; la chiesa è discussa."
+        }
+      },
+      "landingGrades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "N",
+        "appearance": "C",
+        "date": "C"
+      },
+      "landingReasoning": {
+        "position": {
+          "en": "The nucleus is located by the church of San Lorenzo (C). Each building takes a slot on a water bank of the edition’s firm ground nearest those points, so its place within the nucleus is illustrative.",
+          "it": "Il nucleo è localizzato da la chiesa di San Lorenzo (C). Ogni edificio occupa un posto lungo una riva sul terreno solido dell’edizione, il più vicino a quei punti, perciò la sua posizione nel nucleo è indicativa."
+        },
+        "footprint": {
+          "en": "A plank landing on posts in front of every house on the water: each Torcello house had a water door. Houses in the rows behind share the landings in front.",
+          "it": "Un approdo di tavole su pali davanti a ogni casa sull’acqua: ogni casa di Torcello aveva una porta d’acqua. Le case delle file retrostanti usano gli approdi davanti."
+        },
+        "height": {
+          "en": "A plank landing on posts in front of every house on the water: each Torcello house had a water door. Houses in the rows behind share the landings in front.",
+          "it": "Un approdo di tavole su pali davanti a ogni casa sull’acqua: ogni casa di Torcello aveva una porta d’acqua. Le case delle file retrostanti usano gli approdi davanti."
+        },
+        "roof": {
+          "en": "Gabled reed thatch at 50° on about 90% of buildings and shingle at 40° on the rest, the elite houses among them; no clay tile on any house before 1100. The deeds name straw and shingle, Comacchio has thatch, and lagoon thatch is marsh reed. The eaves overhang 0.4 m.",
+          "it": "Tetti a due falde in canna palustre a 50° su circa il 90% degli edifici e scandole a 40° sugli altri, tra cui le case eminenti; nessun coppo su alcuna casa prima del 1100. Gli atti nominano paglia e scandole, a Comacchio si trova la copertura vegetale e in laguna la paglia è canna di palude. La gronda sporge di 0,4 m."
+        },
+        "appearance": {
+          "en": "Posts with reed matting and clay plaster, ochre to grey-brown, as found at Torcello; no lime-white. Sheds and landings are bare timber. No pigment analysis exists, so the colours are D.",
+          "it": "Pali con incannucciato e intonaco d’argilla, dall’ocra al bruno grigiastro, come a Torcello; niente bianco di calce. Tettoie e approdi sono in legno nudo. Non esiste alcuna analisi dei pigmenti, perciò i colori sono di grado D."
+        },
+        "date": {
+          "en": "Radiocarbon-dated settlement from the 7th century; church in the will of 853. Settlement and reclamation from the 7th century; the church is disputed.",
+          "it": "Insediamento datato al radiocarbonio dal VII secolo; chiesa nel testamento dell’853. Insediamento e bonifiche dal VII secolo; la chiesa è discussa."
+        }
+      },
+      "sources": {
+        "position": [
+          "saame-venezia-5",
+          "early-700-840",
+          "synthesis-pre1000",
+          "pre1000-island-geography",
+          "itwiki-san-lorenzo",
+          "pre1000-houses",
+          "lagoon-geometry"
+        ],
+        "footprint": [
+          "pre1000-houses"
+        ],
+        "height": [
+          "pre1000-houses",
+          "haithabu-house-1"
+        ],
+        "roof": [
+          "pre1000-houses",
+          "svbrg-roof-coverings",
+          "dorigo-1995"
+        ],
+        "appearance": [
+          "pre1000-houses",
+          "torcello-scavata-2"
+        ],
+        "date": [
+          "saame-venezia-5",
+          "early-700-840",
+          "synthesis-pre1000",
+          "pre1000-island-geography",
+          "itwiki-san-lorenzo"
+        ],
+        "count": [
+          "synthesis-pre1000",
+          "pre1000-houses",
+          "pre1000-rialto-archaeology",
+          "settlement-note"
+        ],
+        "landing": [
+          "pre1000-houses",
+          "calaon-2006"
+        ]
+      }
+    },
+    "olivolo": {
+      "label": {
+        "en": "Olivolo (San Pietro di Castello)",
+        "it": "Olivolo (San Pietro di Castello)"
+      },
+      "note": {
+        "en": "Excavated building linked to the lagoon by roads, replaced in the early 8th century. The synthesis gives the archipelago about 35 households (30–40), the largest groups at Olivolo and San Geminiano. Olivolo takes the balance after San Geminiano’s 10: the excavated large building and its huts, with the rest of the island unexcavated.",
+        "it": "Edificio scavato collegato alla laguna da strade, sostituito all’inizio dell’VIII secolo. La sintesi assegna all’arcipelago circa 35 nuclei familiari (30–40), con i gruppi maggiori a Olivolo e a San Geminiano. Olivolo prende il resto dopo i 10 di San Geminiano: il grande edificio scavato con le sue capanne, e il resto dell’isola non scavato."
+      },
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "D",
+        "appearance": "D",
+        "date": "C",
+        "material": "C",
+        "colour": "D"
+      },
+      "reasoning": {
+        "position": {
+          "en": "The nucleus is located by the church of San Pietro di Castello (C). Each building takes a slot on a water bank of the edition’s firm ground nearest those points, so its place within the nucleus is illustrative.",
+          "it": "Il nucleo è localizzato da la chiesa di San Pietro di Castello (C). Ogni edificio occupa un posto lungo una riva sul terreno solido dell’edizione, il più vicino a quei punti, perciò la sua posizione nel nucleo è indicativa."
+        },
+        "footprint": {
+          "en": "Most complete or near-complete plans of the 7th–9th century are 4.5–6 m wide and 8–16 m long; the type is 5 × 9 m (C). Each drawn house takes a width of 4.5, 5 or 5.5 m and a length of 8, 9 or 10 m, so the mean stays at the type (D). Sheds and dependants’ huts as the open work shed T7 of the houses note (3 × 5 to 4 × 8 m), with plank walls. The Olivolo building on footings of reused brick, about 7 m square and later about 7 × 10 m as excavated. It is drawn at the slot nearest the church, not at the trench. Grade D under the rule for conjectural massing before 1500.",
+          "it": "Quasi tutte le piante complete o quasi complete del VII–IX secolo sono larghe 4,5–6 m e lunghe 8–16 m; il tipo è di 5 × 9 m (C). Ogni casa disegnata ha larghezza di 4,5, 5 o 5,5 m e lunghezza di 8, 9 o 10 m, così la media resta quella del tipo (D). Tettoie e capanne dei dipendenti come la tettoia da lavoro T7 della nota sulle case (da 3 × 5 a 4 × 8 m), con pareti di tavole. L’edificio di Olivolo su fondazioni di laterizi di reimpiego, di circa 7 m di lato e poi di circa 7 × 10 m come scavato. È disegnato nel posto più vicino alla chiesa, non nella trincea. Grado D secondo la regola per i volumi congetturali anteriori al 1500."
+        },
+        "height": {
+          "en": "No wall height survives in the lagoon. Hedeby’s house of 874 had a wall of about 2 m; the houses note gives 2.0–2.8 m.",
+          "it": "In laguna non si conserva alcuna altezza di parete. La casa di Haithabu dell’874 aveva una parete di circa 2 m; la nota sulle case indica 2,0–2,8 m."
+        },
+        "roof": {
+          "en": "Gabled reed thatch at 50° on about 90% of buildings and shingle at 40° on the rest, the elite houses among them; no clay tile on any house before 1100. The deeds name straw and shingle, Comacchio has thatch, and lagoon thatch is marsh reed. The eaves overhang 0.4 m.",
+          "it": "Tetti a due falde in canna palustre a 50° su circa il 90% degli edifici e scandole a 40° sugli altri, tra cui le case eminenti; nessun coppo su alcuna casa prima del 1100. Gli atti nominano paglia e scandole, a Comacchio si trova la copertura vegetale e in laguna la paglia è canna di palude. La gronda sporge di 0,4 m."
+        },
+        "appearance": {
+          "en": "Posts with reed matting and clay plaster, ochre to grey-brown, as found at Torcello; no lime-white. Sheds and landings are bare timber. No pigment analysis exists, so the colours are D.",
+          "it": "Pali con incannucciato e intonaco d’argilla, dall’ocra al bruno grigiastro, come a Torcello; niente bianco di calce. Tettoie e approdi sono in legno nudo. Non esiste alcuna analisi dei pigmenti, perciò i colori sono di grado D."
+        },
+        "date": {
+          "en": "Castle named in the Pactum Lotharii; excavated phases are earlier. Excavated building linked to the lagoon by roads, replaced in the early 8th century.",
+          "it": "Castello nominato nel Pactum Lotharii; le fasi di scavo sono precedenti. Edificio scavato collegato alla laguna da strade, sostituito all’inizio dell’VIII secolo."
+        }
+      },
+      "landingGrades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "N",
+        "appearance": "C",
+        "date": "C"
+      },
+      "landingReasoning": {
+        "position": {
+          "en": "The nucleus is located by the church of San Pietro di Castello (C). Each building takes a slot on a water bank of the edition’s firm ground nearest those points, so its place within the nucleus is illustrative.",
+          "it": "Il nucleo è localizzato da la chiesa di San Pietro di Castello (C). Ogni edificio occupa un posto lungo una riva sul terreno solido dell’edizione, il più vicino a quei punti, perciò la sua posizione nel nucleo è indicativa."
+        },
+        "footprint": {
+          "en": "A plank landing on posts in front of every house on the water: each Torcello house had a water door. Houses in the rows behind share the landings in front.",
+          "it": "Un approdo di tavole su pali davanti a ogni casa sull’acqua: ogni casa di Torcello aveva una porta d’acqua. Le case delle file retrostanti usano gli approdi davanti."
+        },
+        "height": {
+          "en": "A plank landing on posts in front of every house on the water: each Torcello house had a water door. Houses in the rows behind share the landings in front.",
+          "it": "Un approdo di tavole su pali davanti a ogni casa sull’acqua: ogni casa di Torcello aveva una porta d’acqua. Le case delle file retrostanti usano gli approdi davanti."
+        },
+        "roof": {
+          "en": "Gabled reed thatch at 50° on about 90% of buildings and shingle at 40° on the rest, the elite houses among them; no clay tile on any house before 1100. The deeds name straw and shingle, Comacchio has thatch, and lagoon thatch is marsh reed. The eaves overhang 0.4 m.",
+          "it": "Tetti a due falde in canna palustre a 50° su circa il 90% degli edifici e scandole a 40° sugli altri, tra cui le case eminenti; nessun coppo su alcuna casa prima del 1100. Gli atti nominano paglia e scandole, a Comacchio si trova la copertura vegetale e in laguna la paglia è canna di palude. La gronda sporge di 0,4 m."
+        },
+        "appearance": {
+          "en": "Posts with reed matting and clay plaster, ochre to grey-brown, as found at Torcello; no lime-white. Sheds and landings are bare timber. No pigment analysis exists, so the colours are D.",
+          "it": "Pali con incannucciato e intonaco d’argilla, dall’ocra al bruno grigiastro, come a Torcello; niente bianco di calce. Tettoie e approdi sono in legno nudo. Non esiste alcuna analisi dei pigmenti, perciò i colori sono di grado D."
+        },
+        "date": {
+          "en": "Castle named in the Pactum Lotharii; excavated phases are earlier. Excavated building linked to the lagoon by roads, replaced in the early 8th century.",
+          "it": "Castello nominato nel Pactum Lotharii; le fasi di scavo sono precedenti. Edificio scavato collegato alla laguna da strade, sostituito all’inizio dell’VIII secolo."
+        }
+      },
+      "sources": {
+        "position": [
+          "pactum-lotharii-840",
+          "gliozzo-2025",
+          "early-700-840",
+          "castagnetti-1992",
+          "synthesis-pre1000",
+          "pre1000-rialto-archaeology",
+          "pre1000-houses",
+          "pre1000-island-geography",
+          "lagoon-geometry"
+        ],
+        "footprint": [
+          "pre1000-houses",
+          "pre1000-rialto-archaeology",
+          "gliozzo-2025"
+        ],
+        "height": [
+          "pre1000-houses",
+          "haithabu-house-1"
+        ],
+        "roof": [
+          "pre1000-houses",
+          "svbrg-roof-coverings",
+          "dorigo-1995"
+        ],
+        "appearance": [
+          "pre1000-houses",
+          "torcello-scavata-2"
+        ],
+        "date": [
+          "pactum-lotharii-840",
+          "gliozzo-2025",
+          "early-700-840",
+          "castagnetti-1992",
+          "synthesis-pre1000",
+          "pre1000-rialto-archaeology"
+        ],
+        "count": [
+          "synthesis-pre1000",
+          "pre1000-rialto-archaeology",
+          "gliozzo-2025",
+          "pre1000-houses",
+          "settlement-note"
+        ],
+        "landing": [
+          "pre1000-houses",
+          "calaon-2006"
+        ]
+      }
+    },
+    "ca-foscari": {
+      "label": {
+        "en": "Ca’ Foscari reclamation",
+        "it": "Bonifica di Ca’ Foscari"
+      },
+      "note": {
+        "en": "Wattle reclamation boxes advance the bank into the Grand Canal. 0–3 work huts at each dated reclamation patch; the four patches carry 2, 1, 2 and 1, the middle of the range on average. 2 work huts beside the dated reclamation patch.",
+        "it": "Casse di colmata in graticcio avanzano la riva nel Canal Grande. 0–3 capanne da lavoro presso ogni area di bonifica datata; le quattro aree ne hanno 2, 1, 2 e 1, in media il valore centrale. 2 capanne da lavoro accanto all’area di bonifica datata."
+      },
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "D",
+        "appearance": "D",
+        "date": "A",
+        "material": "C",
+        "colour": "D"
+      },
+      "reasoning": {
+        "position": {
+          "en": "The nucleus is located by the Ca’ Foscari excavation (C). Each building takes a slot on a water bank of the edition’s firm ground nearest those points, so its place within the nucleus is illustrative.",
+          "it": "Il nucleo è localizzato da lo scavo di Ca’ Foscari (C). Ogni edificio occupa un posto lungo una riva sul terreno solido dell’edizione, il più vicino a quei punti, perciò la sua posizione nel nucleo è indicativa."
+        },
+        "footprint": {
+          "en": "Most complete or near-complete plans of the 7th–9th century are 4.5–6 m wide and 8–16 m long; the type is 5 × 9 m (C). Each drawn house takes a width of 4.5, 5 or 5.5 m and a length of 8, 9 or 10 m, so the mean stays at the type (D). Sheds and dependants’ huts as the open work shed T7 of the houses note (3 × 5 to 4 × 8 m), with plank walls. Grade D under the rule for conjectural massing before 1500.",
+          "it": "Quasi tutte le piante complete o quasi complete del VII–IX secolo sono larghe 4,5–6 m e lunghe 8–16 m; il tipo è di 5 × 9 m (C). Ogni casa disegnata ha larghezza di 4,5, 5 o 5,5 m e lunghezza di 8, 9 o 10 m, così la media resta quella del tipo (D). Tettoie e capanne dei dipendenti come la tettoia da lavoro T7 della nota sulle case (da 3 × 5 a 4 × 8 m), con pareti di tavole. Grado D secondo la regola per i volumi congetturali anteriori al 1500."
+        },
+        "height": {
+          "en": "No wall height survives in the lagoon. Hedeby’s house of 874 had a wall of about 2 m; the houses note gives 2.0–2.8 m.",
+          "it": "In laguna non si conserva alcuna altezza di parete. La casa di Haithabu dell’874 aveva una parete di circa 2 m; la nota sulle case indica 2,0–2,8 m."
+        },
+        "roof": {
+          "en": "Gabled reed thatch at 50° on about 90% of buildings and shingle at 40° on the rest, the elite houses among them; no clay tile on any house before 1100. The deeds name straw and shingle, Comacchio has thatch, and lagoon thatch is marsh reed. The eaves overhang 0.4 m.",
+          "it": "Tetti a due falde in canna palustre a 50° su circa il 90% degli edifici e scandole a 40° sugli altri, tra cui le case eminenti; nessun coppo su alcuna casa prima del 1100. Gli atti nominano paglia e scandole, a Comacchio si trova la copertura vegetale e in laguna la paglia è canna di palude. La gronda sporge di 0,4 m."
+        },
+        "appearance": {
+          "en": "Posts with reed matting and clay plaster, ochre to grey-brown, as found at Torcello; no lime-white. Sheds and landings are bare timber. No pigment analysis exists, so the colours are D.",
+          "it": "Pali con incannucciato e intonaco d’argilla, dall’ocra al bruno grigiastro, come a Torcello; niente bianco di calce. Tettoie e approdi sono in legno nudo. Non esiste alcuna analisi dei pigmenti, perciò i colori sono di grado D."
+        },
+        "date": {
+          "en": "First structure cal AD 610–665 (Meadows et al. 2012). Wattle reclamation boxes advance the bank into the Grand Canal.",
+          "it": "Prima struttura cal AD 610–665 (Meadows et al. 2012). Casse di colmata in graticcio avanzano la riva nel Canal Grande."
+        }
+      },
+      "landingGrades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "N",
+        "appearance": "C",
+        "date": "A"
+      },
+      "landingReasoning": {
+        "position": {
+          "en": "The nucleus is located by the Ca’ Foscari excavation (C). Each building takes a slot on a water bank of the edition’s firm ground nearest those points, so its place within the nucleus is illustrative.",
+          "it": "Il nucleo è localizzato da lo scavo di Ca’ Foscari (C). Ogni edificio occupa un posto lungo una riva sul terreno solido dell’edizione, il più vicino a quei punti, perciò la sua posizione nel nucleo è indicativa."
+        },
+        "footprint": {
+          "en": "A plank landing on posts in front of every house on the water: each Torcello house had a water door. Houses in the rows behind share the landings in front.",
+          "it": "Un approdo di tavole su pali davanti a ogni casa sull’acqua: ogni casa di Torcello aveva una porta d’acqua. Le case delle file retrostanti usano gli approdi davanti."
+        },
+        "height": {
+          "en": "A plank landing on posts in front of every house on the water: each Torcello house had a water door. Houses in the rows behind share the landings in front.",
+          "it": "Un approdo di tavole su pali davanti a ogni casa sull’acqua: ogni casa di Torcello aveva una porta d’acqua. Le case delle file retrostanti usano gli approdi davanti."
+        },
+        "roof": {
+          "en": "Gabled reed thatch at 50° on about 90% of buildings and shingle at 40° on the rest, the elite houses among them; no clay tile on any house before 1100. The deeds name straw and shingle, Comacchio has thatch, and lagoon thatch is marsh reed. The eaves overhang 0.4 m.",
+          "it": "Tetti a due falde in canna palustre a 50° su circa il 90% degli edifici e scandole a 40° sugli altri, tra cui le case eminenti; nessun coppo su alcuna casa prima del 1100. Gli atti nominano paglia e scandole, a Comacchio si trova la copertura vegetale e in laguna la paglia è canna di palude. La gronda sporge di 0,4 m."
+        },
+        "appearance": {
+          "en": "Posts with reed matting and clay plaster, ochre to grey-brown, as found at Torcello; no lime-white. Sheds and landings are bare timber. No pigment analysis exists, so the colours are D.",
+          "it": "Pali con incannucciato e intonaco d’argilla, dall’ocra al bruno grigiastro, come a Torcello; niente bianco di calce. Tettoie e approdi sono in legno nudo. Non esiste alcuna analisi dei pigmenti, perciò i colori sono di grado D."
+        },
+        "date": {
+          "en": "First structure cal AD 610–665 (Meadows et al. 2012). Wattle reclamation boxes advance the bank into the Grand Canal.",
+          "it": "Prima struttura cal AD 610–665 (Meadows et al. 2012). Casse di colmata in graticcio avanzano la riva nel Canal Grande."
+        }
+      },
+      "sources": {
+        "position": [
+          "early-700-840",
+          "synthesis-pre1000",
+          "pre1000-rialto-archaeology",
+          "meadows-2012",
+          "pre1000-houses",
+          "pre1000-island-geography",
+          "lagoon-geometry"
+        ],
+        "footprint": [
+          "pre1000-houses"
+        ],
+        "height": [
+          "pre1000-houses",
+          "haithabu-house-1"
+        ],
+        "roof": [
+          "pre1000-houses",
+          "svbrg-roof-coverings",
+          "dorigo-1995"
+        ],
+        "appearance": [
+          "pre1000-houses",
+          "torcello-scavata-2"
+        ],
+        "date": [
+          "early-700-840",
+          "synthesis-pre1000",
+          "pre1000-rialto-archaeology",
+          "meadows-2012"
+        ],
+        "count": [
+          "synthesis-pre1000",
+          "pre1000-houses",
+          "pre1000-rialto-archaeology",
+          "settlement-note"
+        ],
+        "landing": [
+          "pre1000-houses",
+          "calaon-2006"
+        ]
+      }
+    },
+    "malibran": {
+      "label": {
+        "en": "Teatro Malibran, San Giovanni Grisostomo",
+        "it": "Teatro Malibran, San Giovanni Grisostomo"
+      },
+      "note": {
+        "en": "Cross-matched timber structure, mid-7th century. 0–3 work huts at each dated reclamation patch; the four patches carry 2, 1, 2 and 1, the middle of the range on average. 1 work hut beside the dated reclamation patch.",
+        "it": "Struttura lignea datata per sincronizzazione, metà del VII secolo. 0–3 capanne da lavoro presso ogni area di bonifica datata; le quattro aree ne hanno 2, 1, 2 e 1, in media il valore centrale. 1 capanna da lavoro accanto all’area di bonifica datata."
+      },
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "D",
+        "appearance": "D",
+        "date": "A",
+        "material": "C",
+        "colour": "D"
+      },
+      "reasoning": {
+        "position": {
+          "en": "The nucleus is located by the Teatro Malibran excavation (C). Each building takes a slot on a water bank of the edition’s firm ground nearest those points, so its place within the nucleus is illustrative.",
+          "it": "Il nucleo è localizzato da lo scavo del Teatro Malibran (C). Ogni edificio occupa un posto lungo una riva sul terreno solido dell’edizione, il più vicino a quei punti, perciò la sua posizione nel nucleo è indicativa."
+        },
+        "footprint": {
+          "en": "Most complete or near-complete plans of the 7th–9th century are 4.5–6 m wide and 8–16 m long; the type is 5 × 9 m (C). Each drawn house takes a width of 4.5, 5 or 5.5 m and a length of 8, 9 or 10 m, so the mean stays at the type (D). Sheds and dependants’ huts as the open work shed T7 of the houses note (3 × 5 to 4 × 8 m), with plank walls. Grade D under the rule for conjectural massing before 1500.",
+          "it": "Quasi tutte le piante complete o quasi complete del VII–IX secolo sono larghe 4,5–6 m e lunghe 8–16 m; il tipo è di 5 × 9 m (C). Ogni casa disegnata ha larghezza di 4,5, 5 o 5,5 m e lunghezza di 8, 9 o 10 m, così la media resta quella del tipo (D). Tettoie e capanne dei dipendenti come la tettoia da lavoro T7 della nota sulle case (da 3 × 5 a 4 × 8 m), con pareti di tavole. Grado D secondo la regola per i volumi congetturali anteriori al 1500."
+        },
+        "height": {
+          "en": "No wall height survives in the lagoon. Hedeby’s house of 874 had a wall of about 2 m; the houses note gives 2.0–2.8 m.",
+          "it": "In laguna non si conserva alcuna altezza di parete. La casa di Haithabu dell’874 aveva una parete di circa 2 m; la nota sulle case indica 2,0–2,8 m."
+        },
+        "roof": {
+          "en": "Gabled reed thatch at 50° on about 90% of buildings and shingle at 40° on the rest, the elite houses among them; no clay tile on any house before 1100. The deeds name straw and shingle, Comacchio has thatch, and lagoon thatch is marsh reed. The eaves overhang 0.4 m.",
+          "it": "Tetti a due falde in canna palustre a 50° su circa il 90% degli edifici e scandole a 40° sugli altri, tra cui le case eminenti; nessun coppo su alcuna casa prima del 1100. Gli atti nominano paglia e scandole, a Comacchio si trova la copertura vegetale e in laguna la paglia è canna di palude. La gronda sporge di 0,4 m."
+        },
+        "appearance": {
+          "en": "Posts with reed matting and clay plaster, ochre to grey-brown, as found at Torcello; no lime-white. Sheds and landings are bare timber. No pigment analysis exists, so the colours are D.",
+          "it": "Pali con incannucciato e intonaco d’argilla, dall’ocra al bruno grigiastro, come a Torcello; niente bianco di calce. Tettoie e approdi sono in legno nudo. Non esiste alcuna analisi dei pigmenti, perciò i colori sono di grado D."
+        },
+        "date": {
+          "en": "Structure E, year 212 of the floating oak chronology. Cross-matched timber structure, mid-7th century.",
+          "it": "Struttura E, anno 212 della cronologia flottante della quercia. Struttura lignea datata per sincronizzazione, metà del VII secolo."
+        }
+      },
+      "landingGrades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "N",
+        "appearance": "C",
+        "date": "A"
+      },
+      "landingReasoning": {
+        "position": {
+          "en": "The nucleus is located by the Teatro Malibran excavation (C). Each building takes a slot on a water bank of the edition’s firm ground nearest those points, so its place within the nucleus is illustrative.",
+          "it": "Il nucleo è localizzato da lo scavo del Teatro Malibran (C). Ogni edificio occupa un posto lungo una riva sul terreno solido dell’edizione, il più vicino a quei punti, perciò la sua posizione nel nucleo è indicativa."
+        },
+        "footprint": {
+          "en": "A plank landing on posts in front of every house on the water: each Torcello house had a water door. Houses in the rows behind share the landings in front.",
+          "it": "Un approdo di tavole su pali davanti a ogni casa sull’acqua: ogni casa di Torcello aveva una porta d’acqua. Le case delle file retrostanti usano gli approdi davanti."
+        },
+        "height": {
+          "en": "A plank landing on posts in front of every house on the water: each Torcello house had a water door. Houses in the rows behind share the landings in front.",
+          "it": "Un approdo di tavole su pali davanti a ogni casa sull’acqua: ogni casa di Torcello aveva una porta d’acqua. Le case delle file retrostanti usano gli approdi davanti."
+        },
+        "roof": {
+          "en": "Gabled reed thatch at 50° on about 90% of buildings and shingle at 40° on the rest, the elite houses among them; no clay tile on any house before 1100. The deeds name straw and shingle, Comacchio has thatch, and lagoon thatch is marsh reed. The eaves overhang 0.4 m.",
+          "it": "Tetti a due falde in canna palustre a 50° su circa il 90% degli edifici e scandole a 40° sugli altri, tra cui le case eminenti; nessun coppo su alcuna casa prima del 1100. Gli atti nominano paglia e scandole, a Comacchio si trova la copertura vegetale e in laguna la paglia è canna di palude. La gronda sporge di 0,4 m."
+        },
+        "appearance": {
+          "en": "Posts with reed matting and clay plaster, ochre to grey-brown, as found at Torcello; no lime-white. Sheds and landings are bare timber. No pigment analysis exists, so the colours are D.",
+          "it": "Pali con incannucciato e intonaco d’argilla, dall’ocra al bruno grigiastro, come a Torcello; niente bianco di calce. Tettoie e approdi sono in legno nudo. Non esiste alcuna analisi dei pigmenti, perciò i colori sono di grado D."
+        },
+        "date": {
+          "en": "Structure E, year 212 of the floating oak chronology. Cross-matched timber structure, mid-7th century.",
+          "it": "Struttura E, anno 212 della cronologia flottante della quercia. Struttura lignea datata per sincronizzazione, metà del VII secolo."
+        }
+      },
+      "sources": {
+        "position": [
+          "early-700-840",
+          "synthesis-pre1000",
+          "pre1000-rialto-archaeology",
+          "tavan-2001",
+          "pre1000-houses",
+          "pre1000-island-geography",
+          "lagoon-geometry"
+        ],
+        "footprint": [
+          "pre1000-houses"
+        ],
+        "height": [
+          "pre1000-houses",
+          "haithabu-house-1"
+        ],
+        "roof": [
+          "pre1000-houses",
+          "svbrg-roof-coverings",
+          "dorigo-1995"
+        ],
+        "appearance": [
+          "pre1000-houses",
+          "torcello-scavata-2"
+        ],
+        "date": [
+          "early-700-840",
+          "synthesis-pre1000",
+          "pre1000-rialto-archaeology",
+          "tavan-2001"
+        ],
+        "count": [
+          "synthesis-pre1000",
+          "pre1000-houses",
+          "pre1000-rialto-archaeology",
+          "settlement-note"
+        ],
+        "landing": [
+          "pre1000-houses",
+          "calaon-2006"
+        ]
+      }
+    },
+    "san-moise-ex-cinema": {
+      "label": {
+        "en": "San Moisè and ex-Cinema San Marco",
+        "it": "San Moisè ed ex Cinema San Marco"
+      },
+      "note": {
+        "en": "Embankments and pile foundations near the later San Moisè. 0–3 work huts at each dated reclamation patch; the four patches carry 2, 1, 2 and 1, the middle of the range on average. 2 work huts beside the dated reclamation patch.",
+        "it": "Argini e fondazioni su pali presso il futuro San Moisè. 0–3 capanne da lavoro presso ogni area di bonifica datata; le quattro aree ne hanno 2, 1, 2 e 1, in media il valore centrale. 2 capanne da lavoro accanto all’area di bonifica datata."
+      },
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "D",
+        "appearance": "D",
+        "date": "C",
+        "material": "C",
+        "colour": "D"
+      },
+      "reasoning": {
+        "position": {
+          "en": "The nucleus is located by the San Moisè parish core (C). Each building takes a slot on a water bank of the edition’s firm ground nearest those points, so its place within the nucleus is illustrative.",
+          "it": "Il nucleo è localizzato da il nucleo parrocchiale di San Moisè (C). Ogni edificio occupa un posto lungo una riva sul terreno solido dell’edizione, il più vicino a quei punti, perciò la sua posizione nel nucleo è indicativa."
+        },
+        "footprint": {
+          "en": "Most complete or near-complete plans of the 7th–9th century are 4.5–6 m wide and 8–16 m long; the type is 5 × 9 m (C). Each drawn house takes a width of 4.5, 5 or 5.5 m and a length of 8, 9 or 10 m, so the mean stays at the type (D). Sheds and dependants’ huts as the open work shed T7 of the houses note (3 × 5 to 4 × 8 m), with plank walls. Grade D under the rule for conjectural massing before 1500.",
+          "it": "Quasi tutte le piante complete o quasi complete del VII–IX secolo sono larghe 4,5–6 m e lunghe 8–16 m; il tipo è di 5 × 9 m (C). Ogni casa disegnata ha larghezza di 4,5, 5 o 5,5 m e lunghezza di 8, 9 o 10 m, così la media resta quella del tipo (D). Tettoie e capanne dei dipendenti come la tettoia da lavoro T7 della nota sulle case (da 3 × 5 a 4 × 8 m), con pareti di tavole. Grado D secondo la regola per i volumi congetturali anteriori al 1500."
+        },
+        "height": {
+          "en": "No wall height survives in the lagoon. Hedeby’s house of 874 had a wall of about 2 m; the houses note gives 2.0–2.8 m.",
+          "it": "In laguna non si conserva alcuna altezza di parete. La casa di Haithabu dell’874 aveva una parete di circa 2 m; la nota sulle case indica 2,0–2,8 m."
+        },
+        "roof": {
+          "en": "Gabled reed thatch at 50° on about 90% of buildings and shingle at 40° on the rest, the elite houses among them; no clay tile on any house before 1100. The deeds name straw and shingle, Comacchio has thatch, and lagoon thatch is marsh reed. The eaves overhang 0.4 m.",
+          "it": "Tetti a due falde in canna palustre a 50° su circa il 90% degli edifici e scandole a 40° sugli altri, tra cui le case eminenti; nessun coppo su alcuna casa prima del 1100. Gli atti nominano paglia e scandole, a Comacchio si trova la copertura vegetale e in laguna la paglia è canna di palude. La gronda sporge di 0,4 m."
+        },
+        "appearance": {
+          "en": "Posts with reed matting and clay plaster, ochre to grey-brown, as found at Torcello; no lime-white. Sheds and landings are bare timber. No pigment analysis exists, so the colours are D.",
+          "it": "Pali con incannucciato e intonaco d’argilla, dall’ocra al bruno grigiastro, come a Torcello; niente bianco di calce. Tettoie e approdi sono in legno nudo. Non esiste alcuna analisi dei pigmenti, perciò i colori sono di grado D."
+        },
+        "date": {
+          "en": "Modelled start near AD 670 (plot reading). Embankments and pile foundations near the later San Moisè.",
+          "it": "Inizio modellato intorno al 670 (lettura del grafico). Argini e fondazioni su pali presso il futuro San Moisè."
+        }
+      },
+      "landingGrades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "N",
+        "appearance": "C",
+        "date": "C"
+      },
+      "landingReasoning": {
+        "position": {
+          "en": "The nucleus is located by the San Moisè parish core (C). Each building takes a slot on a water bank of the edition’s firm ground nearest those points, so its place within the nucleus is illustrative.",
+          "it": "Il nucleo è localizzato da il nucleo parrocchiale di San Moisè (C). Ogni edificio occupa un posto lungo una riva sul terreno solido dell’edizione, il più vicino a quei punti, perciò la sua posizione nel nucleo è indicativa."
+        },
+        "footprint": {
+          "en": "A plank landing on posts in front of every house on the water: each Torcello house had a water door. Houses in the rows behind share the landings in front.",
+          "it": "Un approdo di tavole su pali davanti a ogni casa sull’acqua: ogni casa di Torcello aveva una porta d’acqua. Le case delle file retrostanti usano gli approdi davanti."
+        },
+        "height": {
+          "en": "A plank landing on posts in front of every house on the water: each Torcello house had a water door. Houses in the rows behind share the landings in front.",
+          "it": "Un approdo di tavole su pali davanti a ogni casa sull’acqua: ogni casa di Torcello aveva una porta d’acqua. Le case delle file retrostanti usano gli approdi davanti."
+        },
+        "roof": {
+          "en": "Gabled reed thatch at 50° on about 90% of buildings and shingle at 40° on the rest, the elite houses among them; no clay tile on any house before 1100. The deeds name straw and shingle, Comacchio has thatch, and lagoon thatch is marsh reed. The eaves overhang 0.4 m.",
+          "it": "Tetti a due falde in canna palustre a 50° su circa il 90% degli edifici e scandole a 40° sugli altri, tra cui le case eminenti; nessun coppo su alcuna casa prima del 1100. Gli atti nominano paglia e scandole, a Comacchio si trova la copertura vegetale e in laguna la paglia è canna di palude. La gronda sporge di 0,4 m."
+        },
+        "appearance": {
+          "en": "Posts with reed matting and clay plaster, ochre to grey-brown, as found at Torcello; no lime-white. Sheds and landings are bare timber. No pigment analysis exists, so the colours are D.",
+          "it": "Pali con incannucciato e intonaco d’argilla, dall’ocra al bruno grigiastro, come a Torcello; niente bianco di calce. Tettoie e approdi sono in legno nudo. Non esiste alcuna analisi dei pigmenti, perciò i colori sono di grado D."
+        },
+        "date": {
+          "en": "Modelled start near AD 670 (plot reading). Embankments and pile foundations near the later San Moisè.",
+          "it": "Inizio modellato intorno al 670 (lettura del grafico). Argini e fondazioni su pali presso il futuro San Moisè."
+        }
+      },
+      "sources": {
+        "position": [
+          "early-700-840",
+          "synthesis-pre1000",
+          "pre1000-rialto-archaeology",
+          "pre1000-houses",
+          "pre1000-island-geography",
+          "lagoon-geometry"
+        ],
+        "footprint": [
+          "pre1000-houses"
+        ],
+        "height": [
+          "pre1000-houses",
+          "haithabu-house-1"
+        ],
+        "roof": [
+          "pre1000-houses",
+          "svbrg-roof-coverings",
+          "dorigo-1995"
+        ],
+        "appearance": [
+          "pre1000-houses",
+          "torcello-scavata-2"
+        ],
+        "date": [
+          "early-700-840",
+          "synthesis-pre1000",
+          "pre1000-rialto-archaeology"
+        ],
+        "count": [
+          "synthesis-pre1000",
+          "pre1000-houses",
+          "pre1000-rialto-archaeology",
+          "settlement-note"
+        ],
+        "landing": [
+          "pre1000-houses",
+          "calaon-2006"
+        ]
+      }
+    },
+    "torcello": {
+      "label": {
+        "en": "Torcello houses",
+        "it": "Case di Torcello"
+      },
+      "note": {
+        "en": "Early timber housing in Area 5000 beside the quay. The northern-lagoon estimate of 30–60 houses on 2–4 ha: early-8th-century timber houses or crafts in all three 2012–13 trenches, and a 7th-century quay of 200–300 m.",
+        "it": "Prime case lignee nell’Area 5000 accanto al molo. La stima per la laguna nord di 30–60 case su 2–4 ha: case lignee o attività artigianali del primo VIII secolo in tutte e tre le trincee del 2012–13 e un molo del VII secolo di 200–300 m."
+      },
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "D",
+        "appearance": "D",
+        "date": "C",
+        "material": "C",
+        "colour": "D"
+      },
+      "reasoning": {
+        "position": {
+          "en": "The nucleus is located by the Area 5000 housing evidence (C). Each building takes a slot on a water bank of the edition’s firm ground nearest those points, so its place within the nucleus is illustrative.",
+          "it": "Il nucleo è localizzato da le tracce di abitazioni dell’Area 5000 (C). Ogni edificio occupa un posto lungo una riva sul terreno solido dell’edizione, il più vicino a quei punti, perciò la sua posizione nel nucleo è indicativa."
+        },
+        "footprint": {
+          "en": "Most complete or near-complete plans of the 7th–9th century are 4.5–6 m wide and 8–16 m long; the type is 5 × 9 m (C). Each drawn house takes a width of 4.5, 5 or 5.5 m and a length of 8, 9 or 10 m, so the mean stays at the type (D). Sheds and dependants’ huts as the open work shed T7 of the houses note (3 × 5 to 4 × 8 m), with plank walls. Grade D under the rule for conjectural massing before 1500.",
+          "it": "Quasi tutte le piante complete o quasi complete del VII–IX secolo sono larghe 4,5–6 m e lunghe 8–16 m; il tipo è di 5 × 9 m (C). Ogni casa disegnata ha larghezza di 4,5, 5 o 5,5 m e lunghezza di 8, 9 o 10 m, così la media resta quella del tipo (D). Tettoie e capanne dei dipendenti come la tettoia da lavoro T7 della nota sulle case (da 3 × 5 a 4 × 8 m), con pareti di tavole. Grado D secondo la regola per i volumi congetturali anteriori al 1500."
+        },
+        "height": {
+          "en": "No wall height survives in the lagoon. Hedeby’s house of 874 had a wall of about 2 m; the houses note gives 2.0–2.8 m.",
+          "it": "In laguna non si conserva alcuna altezza di parete. La casa di Haithabu dell’874 aveva una parete di circa 2 m; la nota sulle case indica 2,0–2,8 m."
+        },
+        "roof": {
+          "en": "Gabled reed thatch at 50° on about 90% of buildings and shingle at 40° on the rest, the elite houses among them; no clay tile on any house before 1100. The deeds name straw and shingle, Comacchio has thatch, and lagoon thatch is marsh reed. The eaves overhang 0.4 m.",
+          "it": "Tetti a due falde in canna palustre a 50° su circa il 90% degli edifici e scandole a 40° sugli altri, tra cui le case eminenti; nessun coppo su alcuna casa prima del 1100. Gli atti nominano paglia e scandole, a Comacchio si trova la copertura vegetale e in laguna la paglia è canna di palude. La gronda sporge di 0,4 m."
+        },
+        "appearance": {
+          "en": "Posts with reed matting and clay plaster, ochre to grey-brown, as found at Torcello; no lime-white. Sheds and landings are bare timber. No pigment analysis exists, so the colours are D.",
+          "it": "Pali con incannucciato e intonaco d’argilla, dall’ocra al bruno grigiastro, come a Torcello; niente bianco di calce. Tettoie e approdi sono in legno nudo. Non esiste alcuna analisi dei pigmenti, perciò i colori sono di grado D."
+        },
+        "date": {
+          "en": "First timber house at the beginning of the 8th century (excavation matrix). Early timber housing in Area 5000 beside the quay.",
+          "it": "Prima casa lignea all’inizio dell’VIII secolo (matrice di scavo). Prime case lignee nell’Area 5000 accanto al molo."
+        }
+      },
+      "landingGrades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "N",
+        "appearance": "C",
+        "date": "C"
+      },
+      "landingReasoning": {
+        "position": {
+          "en": "The nucleus is located by the Area 5000 housing evidence (C). Each building takes a slot on a water bank of the edition’s firm ground nearest those points, so its place within the nucleus is illustrative.",
+          "it": "Il nucleo è localizzato da le tracce di abitazioni dell’Area 5000 (C). Ogni edificio occupa un posto lungo una riva sul terreno solido dell’edizione, il più vicino a quei punti, perciò la sua posizione nel nucleo è indicativa."
+        },
+        "footprint": {
+          "en": "A plank landing on posts in front of every house on the water: each Torcello house had a water door. Houses in the rows behind share the landings in front.",
+          "it": "Un approdo di tavole su pali davanti a ogni casa sull’acqua: ogni casa di Torcello aveva una porta d’acqua. Le case delle file retrostanti usano gli approdi davanti."
+        },
+        "height": {
+          "en": "A plank landing on posts in front of every house on the water: each Torcello house had a water door. Houses in the rows behind share the landings in front.",
+          "it": "Un approdo di tavole su pali davanti a ogni casa sull’acqua: ogni casa di Torcello aveva una porta d’acqua. Le case delle file retrostanti usano gli approdi davanti."
+        },
+        "roof": {
+          "en": "Gabled reed thatch at 50° on about 90% of buildings and shingle at 40° on the rest, the elite houses among them; no clay tile on any house before 1100. The deeds name straw and shingle, Comacchio has thatch, and lagoon thatch is marsh reed. The eaves overhang 0.4 m.",
+          "it": "Tetti a due falde in canna palustre a 50° su circa il 90% degli edifici e scandole a 40° sugli altri, tra cui le case eminenti; nessun coppo su alcuna casa prima del 1100. Gli atti nominano paglia e scandole, a Comacchio si trova la copertura vegetale e in laguna la paglia è canna di palude. La gronda sporge di 0,4 m."
+        },
+        "appearance": {
+          "en": "Posts with reed matting and clay plaster, ochre to grey-brown, as found at Torcello; no lime-white. Sheds and landings are bare timber. No pigment analysis exists, so the colours are D.",
+          "it": "Pali con incannucciato e intonaco d’argilla, dall’ocra al bruno grigiastro, come a Torcello; niente bianco di calce. Tettoie e approdi sono in legno nudo. Non esiste alcuna analisi dei pigmenti, perciò i colori sono di grado D."
+        },
+        "date": {
+          "en": "First timber house at the beginning of the 8th century (excavation matrix). Early timber housing in Area 5000 beside the quay.",
+          "it": "Prima casa lignea all’inizio dell’VIII secolo (matrice di scavo). Prime case lignee nell’Area 5000 accanto al molo."
+        }
+      },
+      "sources": {
+        "position": [
+          "torcello-scavata-2",
+          "early-700-840",
+          "pre1000-northern-lagoon",
+          "synthesis-pre1000",
+          "pre1000-houses",
+          "pre1000-island-geography",
+          "lagoon-geometry"
+        ],
+        "footprint": [
+          "pre1000-houses"
+        ],
+        "height": [
+          "pre1000-houses",
+          "haithabu-house-1"
+        ],
+        "roof": [
+          "pre1000-houses",
+          "svbrg-roof-coverings",
+          "dorigo-1995"
+        ],
+        "appearance": [
+          "pre1000-houses",
+          "torcello-scavata-2"
+        ],
+        "date": [
+          "torcello-scavata-2",
+          "early-700-840",
+          "pre1000-northern-lagoon",
+          "synthesis-pre1000"
+        ],
+        "count": [
+          "pre1000-northern-lagoon",
+          "synthesis-pre1000",
+          "torcello-scavata-2",
+          "pre1000-houses",
+          "pre1000-rialto-archaeology",
+          "settlement-note"
+        ],
+        "landing": [
+          "pre1000-houses",
+          "calaon-2006"
+        ]
+      }
+    }
+  },
+  "sources": {
+    "calaon-2006": {
+      "title": "Diego Calaon, Prima di Venezia, doctoral thesis (2006)",
+      "url": "https://iris.unive.it/retrieve/e4239ddd-28df-7180-e053-3705fe0a3322/2006_PrimaDiVenezia_DC_PHD_lowdef.pdf"
+    },
+    "castagnetti-1992": {
+      "title": "Andrea Castagnetti, ‘Insediamenti e “populi”’, in Storia di Venezia I (Treccani, 1992)",
+      "url": "https://www.treccani.it/enciclopedia/insediamenti-e-populi_(Storia-di-Venezia)/"
+    },
+    "dorigo-1995": {
+      "title": "Wladimiro Dorigo, ‘Le espressioni d’arte: gli edifici’, in Storia di Venezia II (Treccani, 1995)",
+      "url": "https://www.treccani.it/enciclopedia/le-espressioni-d-arte-gli-edifici_(Storia-di-Venezia)/"
+    },
+    "early-700-840": {
+      "title": "c. 700 and c. 840 · From scattered islands to Rivoalto",
+      "url": "https://github.com/AuvreyDurelle/vx-interactive-old-map/blob/main/research/notes/early/early-700-840.md"
+    },
+    "gliozzo-2025": {
+      "title": "Elisabetta Gliozzo, Margherita Ferri and Elisa Braschi, Archaeological and Anthropological Sciences (2025)",
+      "url": "https://doi.org/10.1007/s12520-025-02317-0"
+    },
+    "haithabu-house-1": {
+      "title": "Wikinger Museum Haithabu, ‘Haus 1’",
+      "url": "https://haithabu.de/de/haus-1-herberge_copy"
+    },
+    "itwiki-san-lorenzo": {
+      "title": "Italian Wikipedia, ‘Chiesa di San Lorenzo (Venezia)’",
+      "url": "https://it.wikipedia.org/wiki/Chiesa_di_San_Lorenzo_(Venezia)"
+    },
+    "lagoon-geometry": {
+      "title": "Early lagoon landforms (generated terrain)",
+      "url": "https://github.com/AuvreyDurelle/vx-interactive-old-map/blob/main/research/data/early-lagoon/geometry.json"
+    },
+    "meadows-2012": {
+      "title": "Meadows et al., ‘Keeping the sea out: early medieval structures at Ca’ Foscari University, Venice’, Radiocarbon (2012)",
+      "url": "https://www.cambridge.org/core/journals/radiocarbon/article/keeping-the-sea-out-early-medieval-structures-at-ca-foscari-university-venice-italy/59429AB2E224C33B266885BADE535B6D"
+    },
+    "pactum-lotharii-840": {
+      "title": "Josip Banić (ed.), Pactum Lotharii (840), Fontes Istrie medievalis 2, 840_PL",
+      "url": "https://fontesistrie.eu/840_PL"
+    },
+    "percivaldi-2024": {
+      "title": "Percivaldi, ‘Archeologia: Venezia, in piazza San Marco scheletri altomedievali sepolti nella perduta chiesa di San Geminiano’, Storie & Archeostorie (2024)",
+      "url": "https://storiearcheostorie.com/2024/02/21/archeologia-venezia-in-piazza-san-marco-scheletri-altomedievali-sepolti-nella-perduta-chiesa-di-san-geminiano/"
+    },
+    "pre1000-houses": {
+      "title": "Ordinary buildings and how they were built, 6th to 11th century",
+      "url": "https://github.com/AuvreyDurelle/vx-interactive-old-map/blob/main/research/notes/early/pre1000/houses-and-building.md"
+    },
+    "pre1000-island-geography": {
+      "title": "The islands of the Rialto archipelago: where dry ground lay, c. 700 to c. 1000",
+      "url": "https://github.com/AuvreyDurelle/vx-interactive-old-map/blob/main/research/notes/early/pre1000/island-geography.md"
+    },
+    "pre1000-northern-lagoon": {
+      "title": "Settlement in the northern lagoon and on the north-east coast, 5th century to c. 1100",
+      "url": "https://github.com/AuvreyDurelle/vx-interactive-old-map/blob/main/research/notes/early/pre1000/northern-lagoon.md"
+    },
+    "pre1000-rialto-archaeology": {
+      "title": "Archaeology of the Rialto archipelago, 5th century to c. 1100",
+      "url": "https://github.com/AuvreyDurelle/vx-interactive-old-map/blob/main/research/notes/early/pre1000/rialto-archaeology.md"
+    },
+    "saame-venezia-5": {
+      "title": "SAAME, Documenti veneziani, Venezia 5 (will of Bishop Orso, 853)",
+      "url": "https://saame.it/fonte/documenti-veneziani-venezia-5/"
+    },
+    "settlement-note": {
+      "title": "Settlement at Rivoalto and in the lagoon, c. 700 and c. 840",
+      "url": "https://github.com/AuvreyDurelle/vx-interactive-old-map/blob/main/research/notes/early/settlement-700-840.md"
+    },
+    "svbrg-roof-coverings": {
+      "title": "Somerset Vernacular Building Research Group, ‘Roof coverings for vernacular buildings’",
+      "url": "https://svbrg.org.uk/roofcoverings.php"
+    },
+    "synthesis-pre1000": {
+      "title": "Venice before 1000: synthesis of eleven research themes",
+      "url": "https://github.com/AuvreyDurelle/vx-interactive-old-map/blob/main/research/notes/early/pre1000/synthesis.md"
+    },
+    "tavan-2001": {
+      "title": "Tavan, ‘Venezia: lo scavo del Teatro Malibran’, Archeosub (2001)",
+      "url": "https://www.archeosub.it/articoli/venezia/malibran.htm"
+    },
+    "torcello-scavata-2": {
+      "title": "Diego Calaon, Camilla Sainati and Anita Granzo, ‘La sequenza e le fasi archeologiche dello scavo’, in Calaon, Zendri and Biscontin (eds), Torcello scavata 2 (2014)",
+      "url": "https://iris.unive.it/retrieve/handle/10278/3715411/167068/Torcello%20scavata%202_Cap_2_3_Calaon_Sainati_Granzo.pdf"
+    }
+  },
+  "documented": {},
+  "features": [
+    {"type":"Feature","geometry":{"type":"Point","coordinates":[12.3378,45.4342]},"properties":{"id":"c700-settlement-san-geminiano","kind":"block-group","setting":"san-geminiano","area":"rivoalto","conjectural":true,"households":10,"households_target":10,"households_range":[5,15],"huts":0,"buildings":13,"buildings_target":13,"landings":7,"extent_ha":1.3,"extent_target_ha":1.3,"extent_range_ha":[1,2],"density_per_ha":7.7,"roofed_share_pct":3.9,"reach_m":86,"facing_marsh":0,"inland":0,"marsh_at_high":0}},
+    {"type":"Feature","geometry":{"type":"Point","coordinates":[12.345497,45.437292]},"properties":{"id":"c700-settlement-san-lorenzo","kind":"block-group","setting":"san-lorenzo","area":"rivoalto","conjectural":true,"households":0,"households_target":0,"households_range":[0,0],"huts":1,"buildings":1,"buildings_target":1,"landings":0,"extent_ha":0.11,"extent_target_ha":0.09,"extent_range_ha":[0.03,0.15],"density_per_ha":0,"roofed_share_pct":2,"reach_m":24,"facing_marsh":0,"inland":0,"marsh_at_high":0}},
+    {"type":"Feature","geometry":{"type":"Point","coordinates":[12.35986,45.43454]},"properties":{"id":"c700-settlement-olivolo","kind":"block-group","setting":"olivolo","area":"rivoalto","conjectural":true,"households":25,"households_target":25,"households_range":[15,35],"huts":0,"buildings":31,"buildings_target":31,"landings":15,"extent_ha":4.79,"extent_target_ha":3.3,"extent_range_ha":[2.5,5],"density_per_ha":5.2,"roofed_share_pct":2.7,"reach_m":167,"facing_marsh":24,"inland":1,"marsh_at_high":0}},
+    {"type":"Feature","geometry":{"type":"Point","coordinates":[12.3266,45.4345]},"properties":{"id":"c700-settlement-ca-foscari","kind":"block-group","setting":"ca-foscari","area":"rivoalto","conjectural":true,"households":0,"households_target":0,"households_range":[0,0],"huts":2,"buildings":0,"buildings_target":2,"landings":0,"extent_ha":0,"extent_target_ha":0.09,"extent_range_ha":[0.03,0.15],"density_per_ha":0,"roofed_share_pct":0,"reach_m":62,"facing_marsh":0,"inland":0,"marsh_at_high":0}},
+    {"type":"Feature","geometry":{"type":"Point","coordinates":[12.3378,45.439]},"properties":{"id":"c700-settlement-malibran","kind":"block-group","setting":"malibran","area":"rivoalto","conjectural":true,"households":0,"households_target":0,"households_range":[0,0],"huts":1,"buildings":1,"buildings_target":1,"landings":0,"extent_ha":0.09,"extent_target_ha":0.09,"extent_range_ha":[0.03,0.15],"density_per_ha":0,"roofed_share_pct":2.3,"reach_m":72,"facing_marsh":0,"inland":0,"marsh_at_high":0}},
+    {"type":"Feature","geometry":{"type":"Point","coordinates":[12.33617,45.43309]},"properties":{"id":"c700-settlement-san-moise-ex-cinema","kind":"block-group","setting":"san-moise-ex-cinema","area":"rivoalto","conjectural":true,"households":0,"households_target":0,"households_range":[0,0],"huts":2,"buildings":2,"buildings_target":2,"landings":0,"extent_ha":0.17,"extent_target_ha":0.09,"extent_range_ha":[0.03,0.15],"density_per_ha":0,"roofed_share_pct":2.5,"reach_m":22,"facing_marsh":0,"inland":0,"marsh_at_high":0}},
+    {"type":"Feature","geometry":{"type":"Point","coordinates":[12.41935,45.49858]},"properties":{"id":"c700-settlement-torcello","kind":"block-group","setting":"torcello","area":"northern-lagoon","conjectural":true,"households":0,"households_target":45,"households_range":[30,60],"huts":0,"buildings":0,"buildings_target":56,"landings":0,"extent_ha":0,"extent_target_ha":3,"extent_range_ha":[2,4],"density_per_ha":0,"roofed_share_pct":0,"reach_m":163,"facing_marsh":0,"inland":0,"marsh_at_high":0}},
+    {"type":"Feature","geometry":{"type":"Polygon","coordinates":[[[12.3375696,45.4343058],[12.3376278,45.4342466],[12.3376858,45.4342746],[12.3376277,45.4343339],[12.3375696,45.4343058]]]},"properties":{"id":"c700-san-geminiano-house-001","kind":"roof-unit","block_id":"c700-settlement-san-geminiano","setting":"san-geminiano","building":"house","household":1,"wall":"wattle-and-daub","roof":"reed-thatch","pitch":50,"overhang":0.4,"storeys":1,"height":2.4,"ridge":145.4,"width":5.5,"length":8,"row":1,"conjectural":true}},
+    {"type":"Feature","geometry":{"type":"Polygon","coordinates":[[[12.3376883,45.4343632],[12.337761,45.4342891],[12.3378138,45.4343146],[12.3377411,45.4343887],[12.3376883,45.4343632]]]},"properties":{"id":"c700-san-geminiano-house-002","kind":"roof-unit","block_id":"c700-settlement-san-geminiano","setting":"san-geminiano","building":"house","household":2,"wall":"wattle-and-daub","roof":"reed-thatch","pitch":50,"overhang":0.4,"storeys":1,"height":2.4,"ridge":145.4,"width":5,"length":10,"row":1,"conjectural":true}},
+    {"type":"Feature","geometry":{"type":"Polygon","coordinates":[[[12.3378562,45.4342041],[12.3378998,45.4341596],[12.3379368,45.4341775],[12.3378931,45.4342219],[12.3378562,45.4342041]]]},"properties":{"id":"c700-san-geminiano-shed-001","kind":"roof-unit","block_id":"c700-settlement-san-geminiano","setting":"san-geminiano","building":"shed","household":2,"wall":"timber","roof":"reed-thatch","pitch":50,"overhang":0.4,"storeys":1,"height":2.2,"ridge":145.4,"width":3.5,"length":6,"row":3,"conjectural":true}},
+    {"type":"Feature","geometry":{"type":"Polygon","coordinates":[[[12.3376522,45.4342256],[12.3377249,45.4341515],[12.3377777,45.4341771],[12.337705,45.4342511],[12.3376522,45.4342256]]]},"properties":{"id":"c700-san-geminiano-house-003","kind":"roof-unit","block_id":"c700-settlement-san-geminiano","setting":"san-geminiano","building":"house","household":3,"wall":"wattle-and-daub","roof":"reed-thatch","pitch":50,"overhang":0.4,"storeys":1,"height":2.2,"ridge":145.4,"width":5,"length":10,"row":2,"conjectural":true}},
+    {"type":"Feature","geometry":{"type":"Polygon","coordinates":[[[12.3374588,45.4342522],[12.3375242,45.4341856],[12.3375717,45.4342085],[12.3375063,45.4342752],[12.3374588,45.4342522]]]},"properties":{"id":"c700-san-geminiano-house-004","kind":"roof-unit","block_id":"c700-settlement-san-geminiano","setting":"san-geminiano","building":"house","household":4,"wall":"wattle-and-daub","roof":"reed-thatch","pitch":50,"overhang":0.4,"storeys":1,"height":2.4,"ridge":145.4,"width":4.5,"length":9,"row":1,"conjectural":true}},
+    {"type":"Feature","geometry":{"type":"Polygon","coordinates":[[[12.3378018,45.434418],[12.33786,45.4343588],[12.337918,45.4343868],[12.3378599,45.4344461],[12.3378018,45.434418]]]},"properties":{"id":"c700-san-geminiano-house-005","kind":"roof-unit","block_id":"c700-settlement-san-geminiano","setting":"san-geminiano","building":"house","household":5,"wall":"wattle-and-daub","roof":"reed-thatch","pitch":50,"overhang":0.4,"storeys":1,"height":2.2,"ridge":145.4,"width":5.5,"length":8,"row":1,"conjectural":true}},
+    {"type":"Feature","geometry":{"type":"Polygon","coordinates":[[[12.3373427,45.4341961],[12.3374081,45.4341295],[12.3374556,45.4341524],[12.3373902,45.4342191],[12.3373427,45.4341961]]]},"properties":{"id":"c700-san-geminiano-house-006","kind":"roof-unit","block_id":"c700-settlement-san-geminiano","setting":"san-geminiano","building":"house","household":6,"wall":"wattle-and-daub","roof":"reed-thatch","pitch":50,"overhang":0.4,"storeys":1,"height":2.2,"ridge":145.4,"width":4.5,"length":9,"row":1,"conjectural":true}},
+    {"type":"Feature","geometry":{"type":"Polygon","coordinates":[[[12.3374279,45.4341172],[12.3374715,45.4340728],[12.3375085,45.4340906],[12.3374649,45.4341351],[12.3374279,45.4341172]]]},"properties":{"id":"c700-san-geminiano-shed-002","kind":"roof-unit","block_id":"c700-settlement-san-geminiano","setting":"san-geminiano","building":"shed","household":6,"wall":"timber","roof":"reed-thatch","pitch":50,"overhang":0.4,"storeys":1,"height":2.2,"ridge":145.4,"width":3.5,"length":6,"row":2,"conjectural":true}},
+    {"type":"Feature","geometry":{"type":"Polygon","coordinates":[[[12.3379179,45.4344742],[12.3379761,45.4344149],[12.3380341,45.434443],[12.337976,45.4345022],[12.3379179,45.4344742]]]},"properties":{"id":"c700-san-geminiano-house-007","kind":"roof-unit","block_id":"c700-settlement-san-geminiano","setting":"san-geminiano","building":"house","household":7,"wall":"wattle-and-daub","roof":"reed-thatch","pitch":50,"overhang":0.4,"storeys":1,"height":2.4,"ridge":145.4,"width":5.5,"length":8,"row":1,"conjectural":true}},
+    {"type":"Feature","geometry":{"type":"Polygon","coordinates":[[[12.3375388,45.4341708],[12.3375969,45.4341115],[12.3376444,45.4341345],[12.3375862,45.4341937],[12.3375388,45.4341708]]]},"properties":{"id":"c700-san-geminiano-house-008","kind":"roof-unit","block_id":"c700-settlement-san-geminiano","setting":"san-geminiano","building":"house","household":8,"wall":"wattle-and-daub","roof":"reed-thatch","pitch":50,"overhang":0.4,"storeys":1,"height":2.4,"ridge":145.4,"width":4.5,"length":8,"row":2,"conjectural":true}},
+    {"type":"Feature","geometry":{"type":"Polygon","coordinates":[[[12.3378844,45.4343378],[12.3379426,45.4342786],[12.3379954,45.4343041],[12.3379372,45.4343633],[12.3378844,45.4343378]]]},"properties":{"id":"c700-san-geminiano-house-009","kind":"roof-unit","block_id":"c700-settlement-san-geminiano","setting":"san-geminiano","building":"house","household":9,"wall":"wattle-and-daub","roof":"reed-thatch","pitch":50,"overhang":0.4,"storeys":1,"height":2.6,"ridge":145.4,"width":5,"length":8,"row":2,"conjectural":true}},
+    {"type":"Feature","geometry":{"type":"Polygon","coordinates":[[[12.3372213,45.4341375],[12.3372867,45.4340708],[12.3373448,45.4340989],[12.3372793,45.4341655],[12.3372213,45.4341375]]]},"properties":{"id":"c700-san-geminiano-house-010","kind":"roof-unit","block_id":"c700-settlement-san-geminiano","setting":"san-geminiano","building":"house","household":10,"wall":"wattle-and-daub","roof":"reed-thatch","pitch":50,"overhang":0.4,"storeys":1,"height":2.6,"ridge":145.4,"width":5.5,"length":9,"row":1,"conjectural":true}},
+    {"type":"Feature","geometry":{"type":"Polygon","coordinates":[[[12.3373118,45.4340611],[12.3373554,45.4340166],[12.3373924,45.4340345],[12.3373488,45.4340789],[12.3373118,45.4340611]]]},"properties":{"id":"c700-san-geminiano-shed-003","kind":"roof-unit","block_id":"c700-settlement-san-geminiano","setting":"san-geminiano","building":"shed","household":10,"wall":"timber","roof":"reed-thatch","pitch":50,"overhang":0.4,"storeys":1,"height":2.2,"ridge":145.4,"width":3.5,"length":6,"row":2,"conjectural":true}},
+    {"type":"Feature","geometry":{"type":"Polygon","coordinates":[[[12.3457145,45.4371738],[12.3456376,45.4371744],[12.345637,45.4371429],[12.3457139,45.4371423],[12.3457145,45.4371738]]]},"properties":{"id":"c700-san-lorenzo-hut-001","kind":"roof-unit","block_id":"c700-settlement-san-lorenzo","setting":"san-lorenzo","building":"hut","wall":"timber","roof":"reed-thatch","pitch":50,"overhang":0.4,"storeys":1,"height":2.2,"ridge":90.7,"width":3.5,"length":6,"row":1,"conjectural":true}},
+    {"type":"Feature","geometry":{"type":"Polygon","coordinates":[[[12.3616746,45.4351389],[12.3615972,45.4352105],[12.3615257,45.4351725],[12.3616031,45.4351008],[12.3616746,45.4351389]]]},"properties":{"id":"c700-olivolo-large-001","kind":"roof-unit","block_id":"c700-settlement-olivolo","setting":"olivolo","building":"large","household":1,"wall":"wattle-and-daub","roof":"reed-thatch","pitch":50,"overhang":0.4,"storeys":1,"height":2.8,"ridge":142.8,"width":7,"length":10,"row":1,"conjectural":true}},
+    {"type":"Feature","geometry":{"type":"Polygon","coordinates":[[[12.3617793,45.4351946],[12.3617173,45.4352519],[12.3616612,45.435222],[12.3617231,45.4351647],[12.3617793,45.4351946]]]},"properties":{"id":"c700-olivolo-house-001","kind":"roof-unit","block_id":"c700-settlement-olivolo","setting":"olivolo","building":"house","household":2,"wall":"wattle-and-daub","roof":"reed-thatch","pitch":50,"overhang":0.4,"storeys":1,"height":2.4,"ridge":142.8,"width":5.5,"length":8,"row":1,"conjectural":true}},
+    {"type":"Feature","geometry":{"type":"Polygon","coordinates":[[[12.3616839,45.435268],[12.3616374,45.435311],[12.3616017,45.435292],[12.3616482,45.435249],[12.3616839,45.435268]]]},"properties":{"id":"c700-olivolo-shed-001","kind":"roof-unit","block_id":"c700-settlement-olivolo","setting":"olivolo","building":"shed","household":2,"wall":"timber","roof":"reed-thatch","pitch":50,"overhang":0.4,"storeys":1,"height":2.2,"ridge":142.8,"width":3.5,"length":6,"row":2,"conjectural":true}},
+    {"type":"Feature","geometry":{"type":"Polygon","coordinates":[[[12.3615818,45.4352136],[12.3615121,45.4352781],[12.3614559,45.4352482],[12.3615256,45.4351837],[12.3615818,45.4352136]]]},"properties":{"id":"c700-olivolo-house-002","kind":"roof-unit","block_id":"c700-settlement-olivolo","setting":"olivolo","building":"house","household":3,"wall":"wattle-and-daub","roof":"shingle","pitch":40,"overhang":0.4,"storeys":1,"height":2.6,"ridge":142.8,"width":5.5,"length":9,"row":2,"conjectural":true}},
+    {"type":"Feature","geometry":{"type":"Polygon","coordinates":[[[12.361494,45.4352911],[12.3614243,45.4353556],[12.3613733,45.4353284],[12.361443,45.4352639],[12.361494,45.4352911]]]},"properties":{"id":"c700-olivolo-house-003","kind":"roof-unit","block_id":"c700-settlement-olivolo","setting":"olivolo","building":"house","household":4,"wall":"wattle-and-daub","roof":"reed-thatch","pitch":50,"overhang":0.4,"storeys":1,"height":2.4,"ridge":142.8,"width":5,"length":9,"row":3,"conjectural":true}},
+    {"type":"Feature","geometry":{"type":"Polygon","coordinates":[[[12.3616089,45.4353522],[12.3615315,45.4354239],[12.3614753,45.435394],[12.3615528,45.4353223],[12.3616089,45.4353522]]]},"properties":{"id":"c700-olivolo-house-004","kind":"roof-unit","block_id":"c700-settlement-olivolo","setting":"olivolo","building":"house","household":5,"wall":"wattle-and-daub","roof":"reed-thatch","pitch":50,"overhang":0.4,"storeys":1,"height":2.6,"ridge":142.8,"width":5.5,"length":10,"row":3,"conjectural":true}},
+    {"type":"Feature","geometry":{"type":"Polygon","coordinates":[[[12.3600152,45.4344064],[12.3599542,45.4344855],[12.3598978,45.4344641],[12.3599589,45.434385],[12.3600152,45.4344064]]]},"properties":{"id":"c700-olivolo-house-005","kind":"roof-unit","block_id":"c700-settlement-olivolo","setting":"olivolo","building":"house","household":6,"wall":"wattle-and-daub","roof":"reed-thatch","pitch":50,"overhang":0.4,"storeys":1,"height":2.2,"ridge":151.6,"width":5,"length":10,"row":1,"conjectural":true}},
+    {"type":"Feature","geometry":{"type":"Polygon","coordinates":[[[12.3598725,45.4345772],[12.3598358,45.4346246],[12.3597964,45.4346096],[12.359833,45.4345622],[12.3598725,45.4345772]]]},"properties":{"id":"c700-olivolo-shed-002","kind":"roof-unit","block_id":"c700-settlement-olivolo","setting":"olivolo","building":"shed","household":6,"wall":"timber","roof":"reed-thatch","pitch":50,"overhang":0.4,"storeys":1,"height":2.2,"ridge":151.6,"width":3.5,"length":6,"row":3,"conjectural":true}},
+    {"type":"Feature","geometry":{"type":"Polygon","coordinates":[[[12.3598941,45.4343604],[12.3598452,45.4344236],[12.3597833,45.4344001],[12.3598321,45.4343368],[12.3598941,45.4343604]]]},"properties":{"id":"c700-olivolo-house-006","kind":"roof-unit","block_id":"c700-settlement-olivolo","setting":"olivolo","building":"house","household":7,"wall":"wattle-and-daub","roof":"reed-thatch","pitch":50,"overhang":0.4,"storeys":1,"height":2.4,"ridge":151.6,"width":5.5,"length":8,"row":1,"conjectural":true}},
+    {"type":"Feature","geometry":{"type":"Polygon","coordinates":[[[12.360142,45.4344546],[12.3600809,45.4345337],[12.360019,45.4345101],[12.36008,45.434431],[12.360142,45.4344546]]]},"properties":{"id":"c700-olivolo-house-007","kind":"roof-unit","block_id":"c700-settlement-olivolo","setting":"olivolo","building":"house","household":8,"wall":"wattle-and-daub","roof":"reed-thatch","pitch":50,"overhang":0.4,"storeys":1,"height":2.2,"ridge":151.6,"width":5.5,"length":10,"row":1,"conjectural":true}},
+    {"type":"Feature","geometry":{"type":"Polygon","coordinates":[[[12.3597645,45.4343111],[12.3597034,45.4343902],[12.3596527,45.4343709],[12.3597138,45.4342918],[12.3597645,45.4343111]]]},"properties":{"id":"c700-olivolo-house-008","kind":"roof-unit","block_id":"c700-settlement-olivolo","setting":"olivolo","building":"house","household":9,"wall":"wattle-and-daub","roof":"reed-thatch","pitch":50,"overhang":0.4,"storeys":1,"height":2.6,"ridge":151.6,"width":4.5,"length":10,"row":1,"conjectural":true}},
+    {"type":"Feature","geometry":{"type":"Polygon","coordinates":[[[12.3598213,45.4344452],[12.3597663,45.4345164],[12.3597156,45.4344971],[12.3597706,45.4344259],[12.3598213,45.4344452]]]},"properties":{"id":"c700-olivolo-house-009","kind":"roof-unit","block_id":"c700-settlement-olivolo","setting":"olivolo","building":"house","household":10,"wall":"wattle-and-daub","roof":"reed-thatch","pitch":50,"overhang":0.4,"storeys":1,"height":2.4,"ridge":151.6,"width":4.5,"length":9,"row":2,"conjectural":true}},
+    {"type":"Feature","geometry":{"type":"Polygon","coordinates":[[[12.3597485,45.43453],[12.3597119,45.4345775],[12.3596724,45.4345625],[12.3597091,45.434515],[12.3597485,45.43453]]]},"properties":{"id":"c700-olivolo-shed-003","kind":"roof-unit","block_id":"c700-settlement-olivolo","setting":"olivolo","building":"shed","household":10,"wall":"timber","roof":"reed-thatch","pitch":50,"overhang":0.4,"storeys":1,"height":2.2,"ridge":151.6,"width":3.5,"length":6,"row":3,"conjectural":true}},
+    {"type":"Feature","geometry":{"type":"Polygon","coordinates":[[[12.360263,45.4345037],[12.3602033,45.4345729],[12.360143,45.4345473],[12.3602027,45.4344781],[12.360263,45.4345037]]]},"properties":{"id":"c700-olivolo-house-010","kind":"roof-unit","block_id":"c700-settlement-olivolo","setting":"olivolo","building":"house","household":11,"wall":"wattle-and-daub","roof":"reed-thatch","pitch":50,"overhang":0.4,"storeys":1,"height":2.4,"ridge":148.8,"width":5.5,"length":9,"row":1,"conjectural":true}},
+    {"type":"Feature","geometry":{"type":"Polygon","coordinates":[[[12.3596434,45.434265],[12.3595945,45.4343283],[12.3595382,45.4343069],[12.359587,45.4342436],[12.3596434,45.434265]]]},"properties":{"id":"c700-olivolo-house-011","kind":"roof-unit","block_id":"c700-settlement-olivolo","setting":"olivolo","building":"house","household":12,"wall":"wattle-and-daub","roof":"reed-thatch","pitch":50,"overhang":0.4,"storeys":1,"height":2.2,"ridge":151.6,"width":5,"length":8,"row":1,"conjectural":true}},
+    {"type":"Feature","geometry":{"type":"Polygon","coordinates":[[[12.3603831,45.4345553],[12.3603297,45.4346167],[12.3602695,45.4345909],[12.360323,45.4345295],[12.3603831,45.4345553]]]},"properties":{"id":"c700-olivolo-house-012","kind":"roof-unit","block_id":"c700-settlement-olivolo","setting":"olivolo","building":"house","household":13,"wall":"wattle-and-daub","roof":"shingle","pitch":40,"overhang":0.4,"storeys":1,"height":2.6,"ridge":148.6,"width":5.5,"length":8,"row":1,"conjectural":true}},
+    {"type":"Feature","geometry":{"type":"Polygon","coordinates":[[[12.3601873,45.4345871],[12.3601276,45.4346564],[12.3600728,45.4346331],[12.3601325,45.4345639],[12.3601873,45.4345871]]]},"properties":{"id":"c700-olivolo-house-013","kind":"roof-unit","block_id":"c700-settlement-olivolo","setting":"olivolo","building":"house","household":14,"wall":"wattle-and-daub","roof":"reed-thatch","pitch":50,"overhang":0.4,"storeys":1,"height":2.2,"ridge":148.8,"width":5,"length":9,"row":2,"conjectural":true}},
+    {"type":"Feature","geometry":{"type":"Polygon","coordinates":[[[12.3601061,45.4346683],[12.3600664,45.4347145],[12.360028,45.4346982],[12.3600678,45.434652],[12.3601061,45.4346683]]]},"properties":{"id":"c700-olivolo-shed-004","kind":"roof-unit","block_id":"c700-settlement-olivolo","setting":"olivolo","building":"shed","household":14,"wall":"timber","roof":"reed-thatch","pitch":50,"overhang":0.4,"storeys":1,"height":2.2,"ridge":148.8,"width":3.5,"length":6,"row":3,"conjectural":true}},
+    {"type":"Feature","geometry":{"type":"Polygon","coordinates":[[[12.3600021,45.4346264],[12.3599471,45.4346976],[12.3598964,45.4346783],[12.3599513,45.4346071],[12.3600021,45.4346264]]]},"properties":{"id":"c700-olivolo-house-014","kind":"roof-unit","block_id":"c700-settlement-olivolo","setting":"olivolo","building":"house","household":15,"wall":"wattle-and-daub","roof":"reed-thatch","pitch":50,"overhang":0.4,"storeys":1,"height":2.4,"ridge":151.6,"width":4.5,"length":9,"row":3,"conjectural":true}},
+    {"type":"Feature","geometry":{"type":"Polygon","coordinates":[[[12.3595222,45.434219],[12.3594612,45.4342981],[12.3593992,45.4342745],[12.3594602,45.4341954],[12.3595222,45.434219]]]},"properties":{"id":"c700-olivolo-house-015","kind":"roof-unit","block_id":"c700-settlement-olivolo","setting":"olivolo","building":"house","household":16,"wall":"wattle-and-daub","roof":"reed-thatch","pitch":50,"overhang":0.4,"storeys":1,"height":2.4,"ridge":151.6,"width":5.5,"length":10,"row":1,"conjectural":true}},
+    {"type":"Feature","geometry":{"type":"Polygon","coordinates":[[[12.3605007,45.4346057],[12.3604339,45.4346824],[12.3603792,45.434659],[12.360446,45.4345822],[12.3605007,45.4346057]]]},"properties":{"id":"c700-olivolo-house-016","kind":"roof-unit","block_id":"c700-settlement-olivolo","setting":"olivolo","building":"house","household":17,"wall":"wattle-and-daub","roof":"shingle","pitch":40,"overhang":0.4,"storeys":1,"height":2.4,"ridge":148.6,"width":5,"length":10,"row":1,"conjectural":true}},
+    {"type":"Feature","geometry":{"type":"Polygon","coordinates":[[[12.3595734,45.4343509],[12.3595123,45.43443],[12.3594616,45.4344107],[12.3595227,45.4343317],[12.3595734,45.4343509]]]},"properties":{"id":"c700-olivolo-house-017","kind":"roof-unit","block_id":"c700-settlement-olivolo","setting":"olivolo","building":"house","household":18,"wall":"wattle-and-daub","roof":"reed-thatch","pitch":50,"overhang":0.4,"storeys":1,"height":2.6,"ridge":151.6,"width":4.5,"length":10,"row":2,"conjectural":true}},
+    {"type":"Feature","geometry":{"type":"Polygon","coordinates":[[[12.3594334,45.4345228],[12.3593968,45.4345702],[12.3593574,45.4345552],[12.359394,45.4345078],[12.3594334,45.4345228]]]},"properties":{"id":"c700-olivolo-shed-005","kind":"roof-unit","block_id":"c700-settlement-olivolo","setting":"olivolo","building":"shed","household":18,"wall":"timber","roof":"reed-thatch","pitch":50,"overhang":0.4,"storeys":1,"height":2.2,"ridge":151.6,"width":3.5,"length":6,"row":4,"conjectural":true}},
+    {"type":"Feature","geometry":{"type":"Polygon","coordinates":[[[12.3603069,45.4346385],[12.3602401,45.4347153],[12.3601854,45.4346918],[12.3602522,45.4346151],[12.3603069,45.4346385]]]},"properties":{"id":"c700-olivolo-house-018","kind":"roof-unit","block_id":"c700-settlement-olivolo","setting":"olivolo","building":"house","household":19,"wall":"wattle-and-daub","roof":"reed-thatch","pitch":50,"overhang":0.4,"storeys":1,"height":2.2,"ridge":148.6,"width":5,"length":10,"row":2,"conjectural":true}},
+    {"type":"Feature","geometry":{"type":"Polygon","coordinates":[[[12.3596302,45.4344851],[12.3595691,45.4345641],[12.3595184,45.4345448],[12.3595795,45.4344658],[12.3596302,45.4344851]]]},"properties":{"id":"c700-olivolo-house-019","kind":"roof-unit","block_id":"c700-settlement-olivolo","setting":"olivolo","building":"house","household":20,"wall":"wattle-and-daub","roof":"reed-thatch","pitch":50,"overhang":0.4,"storeys":1,"height":2.2,"ridge":151.6,"width":4.5,"length":10,"row":3,"conjectural":true}},
+    {"type":"Feature","geometry":{"type":"Polygon","coordinates":[[[12.3593926,45.4341697],[12.3593316,45.4342488],[12.3592809,45.4342295],[12.3593419,45.4341504],[12.3593926,45.4341697]]]},"properties":{"id":"c700-olivolo-house-020","kind":"roof-unit","block_id":"c700-settlement-olivolo","setting":"olivolo","building":"house","household":21,"wall":"wattle-and-daub","roof":"reed-thatch","pitch":50,"overhang":0.4,"storeys":1,"height":2.2,"ridge":151.6,"width":4.5,"length":10,"row":1,"conjectural":true}},
+    {"type":"Feature","geometry":{"type":"Polygon","coordinates":[[[12.3606183,45.4346561],[12.3605515,45.4347328],[12.3605023,45.4347117],[12.3605691,45.434635],[12.3606183,45.4346561]]]},"properties":{"id":"c700-olivolo-house-021","kind":"roof-unit","block_id":"c700-settlement-olivolo","setting":"olivolo","building":"house","household":22,"wall":"wattle-and-daub","roof":"shingle","pitch":40,"overhang":0.4,"storeys":1,"height":2.2,"ridge":148.6,"width":4.5,"length":10,"row":1,"conjectural":true}},
+    {"type":"Feature","geometry":{"type":"Polygon","coordinates":[[[12.3604658,45.4348226],[12.3604258,45.4348686],[12.3603875,45.4348522],[12.3604276,45.4348062],[12.3604658,45.4348226]]]},"properties":{"id":"c700-olivolo-shed-006","kind":"roof-unit","block_id":"c700-settlement-olivolo","setting":"olivolo","building":"shed","household":22,"wall":"timber","roof":"reed-thatch","pitch":50,"overhang":0.4,"storeys":1,"height":2.2,"ridge":148.6,"width":3.5,"length":6,"row":3,"conjectural":true}},
+    {"type":"Feature","geometry":{"type":"Polygon","coordinates":[[[12.3592715,45.4341237],[12.3592104,45.4342027],[12.3591541,45.4341813],[12.3592151,45.4341022],[12.3592715,45.4341237]]]},"properties":{"id":"c700-olivolo-house-022","kind":"roof-unit","block_id":"c700-settlement-olivolo","setting":"olivolo","building":"house","household":23,"wall":"wattle-and-daub","roof":"reed-thatch","pitch":50,"overhang":0.4,"storeys":1,"height":2.6,"ridge":151.6,"width":5,"length":10,"row":1,"conjectural":true}},
+    {"type":"Feature","geometry":{"type":"Polygon","coordinates":[[[12.3607386,45.4347076],[12.3606852,45.434769],[12.3606359,45.4347479],[12.3606894,45.4346865],[12.3607386,45.4347076]]]},"properties":{"id":"c700-olivolo-house-023","kind":"roof-unit","block_id":"c700-settlement-olivolo","setting":"olivolo","building":"house","household":24,"wall":"wattle-and-daub","roof":"reed-thatch","pitch":50,"overhang":0.4,"storeys":1,"height":2.2,"ridge":148.6,"width":4.5,"length":8,"row":1,"conjectural":true}},
+    {"type":"Feature","geometry":{"type":"Polygon","coordinates":[[[12.3593823,45.4343908],[12.3593273,45.434462],[12.3592766,45.4344427],[12.3593316,45.4343715],[12.3593823,45.4343908]]]},"properties":{"id":"c700-olivolo-house-024","kind":"roof-unit","block_id":"c700-settlement-olivolo","setting":"olivolo","building":"house","household":25,"wall":"wattle-and-daub","roof":"reed-thatch","pitch":50,"overhang":0.4,"storeys":1,"height":2.4,"ridge":151.6,"width":4.5,"length":9,"row":3,"conjectural":true}},
+    {"type":"Feature","geometry":{"type":"Polygon","coordinates":[[[12.3372272,45.4393855],[12.3371894,45.4393385],[12.3372285,45.439323],[12.3372663,45.43937],[12.3372272,45.4393855]]]},"properties":{"id":"c700-malibran-hut-001","kind":"roof-unit","block_id":"c700-settlement-malibran","setting":"malibran","building":"hut","wall":"timber","roof":"reed-thatch","pitch":50,"overhang":0.4,"storeys":1,"height":2.2,"ridge":29.4,"width":3.5,"length":6,"row":1,"conjectural":true}},
+    {"type":"Feature","geometry":{"type":"Polygon","coordinates":[[[12.335859,45.4330002],[12.3359345,45.4330106],[12.3359258,45.4330415],[12.3358503,45.433031],[12.335859,45.4330002]]]},"properties":{"id":"c700-san-moise-ex-cinema-hut-001","kind":"roof-unit","block_id":"c700-settlement-san-moise-ex-cinema","setting":"san-moise-ex-cinema","building":"hut","wall":"timber","roof":"reed-thatch","pitch":50,"overhang":0.4,"storeys":1,"height":2.2,"ridge":78.8,"width":3.5,"length":6,"row":2,"conjectural":true}},
+    {"type":"Feature","geometry":{"type":"Polygon","coordinates":[[[12.3359973,45.4330194],[12.3360728,45.4330298],[12.3360641,45.4330607],[12.3359886,45.4330502],[12.3359973,45.4330194]]]},"properties":{"id":"c700-san-moise-ex-cinema-hut-002","kind":"roof-unit","block_id":"c700-settlement-san-moise-ex-cinema","setting":"san-moise-ex-cinema","building":"hut","wall":"timber","roof":"reed-thatch","pitch":50,"overhang":0.4,"storeys":1,"height":2.2,"ridge":78.8,"width":3.5,"length":6,"row":3,"conjectural":true}},
+    {"type":"Feature","geometry":{"type":"Polygon","coordinates":[[[12.3375434,45.4343587],[12.3375725,45.434329],[12.3375957,45.4343403],[12.3375666,45.4343699],[12.3375434,45.4343587]]]},"properties":{"id":"c700-san-geminiano-landing-001","kind":"landing","block_id":"c700-settlement-san-geminiano","setting":"san-geminiano","house":"c700-san-geminiano-house-001","wall":"timber","height":0.4,"ridge":145.4,"conjectural":true}},
+    {"type":"Feature","geometry":{"type":"Polygon","coordinates":[[[12.3376595,45.4344148],[12.3376886,45.4343851],[12.3377118,45.4343964],[12.3376827,45.434426],[12.3376595,45.4344148]]]},"properties":{"id":"c700-san-geminiano-landing-002","kind":"landing","block_id":"c700-settlement-san-geminiano","setting":"san-geminiano","house":"c700-san-geminiano-house-002","wall":"timber","height":0.4,"ridge":145.4,"conjectural":true}},
+    {"type":"Feature","geometry":{"type":"Polygon","coordinates":[[[12.3374273,45.4343025],[12.3374564,45.4342729],[12.3374796,45.4342841],[12.3374505,45.4343138],[12.3374273,45.4343025]]]},"properties":{"id":"c700-san-geminiano-landing-003","kind":"landing","block_id":"c700-settlement-san-geminiano","setting":"san-geminiano","house":"c700-san-geminiano-house-004","wall":"timber","height":0.4,"ridge":145.4,"conjectural":true}},
+    {"type":"Feature","geometry":{"type":"Polygon","coordinates":[[[12.3377756,45.4344709],[12.3378047,45.4344413],[12.3378279,45.4344525],[12.3377988,45.4344821],[12.3377756,45.4344709]]]},"properties":{"id":"c700-san-geminiano-landing-004","kind":"landing","block_id":"c700-settlement-san-geminiano","setting":"san-geminiano","house":"c700-san-geminiano-house-005","wall":"timber","height":0.4,"ridge":145.4,"conjectural":true}},
+    {"type":"Feature","geometry":{"type":"Polygon","coordinates":[[[12.3373112,45.4342464],[12.3373403,45.4342168],[12.3373635,45.434228],[12.3373344,45.4342576],[12.3373112,45.4342464]]]},"properties":{"id":"c700-san-geminiano-landing-005","kind":"landing","block_id":"c700-settlement-san-geminiano","setting":"san-geminiano","house":"c700-san-geminiano-house-006","wall":"timber","height":0.4,"ridge":145.4,"conjectural":true}},
+    {"type":"Feature","geometry":{"type":"Polygon","coordinates":[[[12.3378917,45.434527],[12.3379208,45.4344974],[12.337944,45.4345086],[12.3379149,45.4345382],[12.3378917,45.434527]]]},"properties":{"id":"c700-san-geminiano-landing-006","kind":"landing","block_id":"c700-settlement-san-geminiano","setting":"san-geminiano","house":"c700-san-geminiano-house-007","wall":"timber","height":0.4,"ridge":145.4,"conjectural":true}},
+    {"type":"Feature","geometry":{"type":"Polygon","coordinates":[[[12.3371951,45.4341903],[12.3372242,45.4341607],[12.3372474,45.4341719],[12.3372183,45.4342015],[12.3371951,45.4341903]]]},"properties":{"id":"c700-san-geminiano-landing-007","kind":"landing","block_id":"c700-settlement-san-geminiano","setting":"san-geminiano","house":"c700-san-geminiano-house-010","wall":"timber","height":0.4,"ridge":145.4,"conjectural":true}},
+    {"type":"Feature","geometry":{"type":"Polygon","coordinates":[[[12.3616966,45.4350829],[12.3616656,45.4351115],[12.3616431,45.4350996],[12.3616741,45.4350709],[12.3616966,45.4350829]]]},"properties":{"id":"c700-olivolo-landing-001","kind":"landing","block_id":"c700-settlement-olivolo","setting":"olivolo","house":"c700-olivolo-large-001","wall":"timber","height":0.4,"ridge":142.8,"conjectural":true}},
+    {"type":"Feature","geometry":{"type":"Polygon","coordinates":[[[12.3618089,45.4351426],[12.3617779,45.4351713],[12.3617555,45.4351593],[12.3617864,45.4351307],[12.3618089,45.4351426]]]},"properties":{"id":"c700-olivolo-landing-002","kind":"landing","block_id":"c700-settlement-olivolo","setting":"olivolo","house":"c700-olivolo-house-001","wall":"timber","height":0.4,"ridge":142.8,"conjectural":true}},
+    {"type":"Feature","geometry":{"type":"Polygon","coordinates":[[[12.3600361,45.434353],[12.3600117,45.4343846],[12.3599869,45.4343752],[12.3600113,45.4343435],[12.3600361,45.434353]]]},"properties":{"id":"c700-olivolo-landing-003","kind":"landing","block_id":"c700-settlement-olivolo","setting":"olivolo","house":"c700-olivolo-house-005","wall":"timber","height":0.4,"ridge":151.6,"conjectural":true}},
+    {"type":"Feature","geometry":{"type":"Polygon","coordinates":[[[12.3599121,45.4343058],[12.3598877,45.4343375],[12.3598629,45.434328],[12.3598873,45.4342964],[12.3599121,45.4343058]]]},"properties":{"id":"c700-olivolo-landing-004","kind":"landing","block_id":"c700-settlement-olivolo","setting":"olivolo","house":"c700-olivolo-house-006","wall":"timber","height":0.4,"ridge":151.6,"conjectural":true}},
+    {"type":"Feature","geometry":{"type":"Polygon","coordinates":[[[12.36016,45.4344001],[12.3601356,45.4344317],[12.3601108,45.4344223],[12.3601352,45.4343907],[12.36016,45.4344001]]]},"properties":{"id":"c700-olivolo-landing-005","kind":"landing","block_id":"c700-settlement-olivolo","setting":"olivolo","house":"c700-olivolo-house-007","wall":"timber","height":0.4,"ridge":151.6,"conjectural":true}},
+    {"type":"Feature","geometry":{"type":"Polygon","coordinates":[[[12.3597882,45.4342587],[12.3597637,45.4342903],[12.359739,45.4342809],[12.3597634,45.4342493],[12.3597882,45.4342587]]]},"properties":{"id":"c700-olivolo-landing-006","kind":"landing","block_id":"c700-settlement-olivolo","setting":"olivolo","house":"c700-olivolo-house-008","wall":"timber","height":0.4,"ridge":151.6,"conjectural":true}},
+    {"type":"Feature","geometry":{"type":"Polygon","coordinates":[[[12.3602847,45.4344498],[12.3602582,45.4344806],[12.360234,45.4344703],[12.3602605,45.4344396],[12.3602847,45.4344498]]]},"properties":{"id":"c700-olivolo-landing-007","kind":"landing","block_id":"c700-settlement-olivolo","setting":"olivolo","house":"c700-olivolo-house-010","wall":"timber","height":0.4,"ridge":148.8,"conjectural":true}},
+    {"type":"Feature","geometry":{"type":"Polygon","coordinates":[[[12.3596642,45.4342116],[12.3596398,45.4342432],[12.359615,45.4342338],[12.3596394,45.4342022],[12.3596642,45.4342116]]]},"properties":{"id":"c700-olivolo-landing-008","kind":"landing","block_id":"c700-settlement-olivolo","setting":"olivolo","house":"c700-olivolo-house-011","wall":"timber","height":0.4,"ridge":151.6,"conjectural":true}},
+    {"type":"Feature","geometry":{"type":"Polygon","coordinates":[[[12.3604052,45.4345015],[12.3603784,45.4345322],[12.3603544,45.4345219],[12.3603811,45.4344912],[12.3604052,45.4345015]]]},"properties":{"id":"c700-olivolo-landing-009","kind":"landing","block_id":"c700-settlement-olivolo","setting":"olivolo","house":"c700-olivolo-house-012","wall":"timber","height":0.4,"ridge":148.6,"conjectural":true}},
+    {"type":"Feature","geometry":{"type":"Polygon","coordinates":[[[12.3595403,45.4341645],[12.3595158,45.4341961],[12.359491,45.4341867],[12.3595155,45.434155],[12.3595403,45.4341645]]]},"properties":{"id":"c700-olivolo-landing-010","kind":"landing","block_id":"c700-settlement-olivolo","setting":"olivolo","house":"c700-olivolo-house-015","wall":"timber","height":0.4,"ridge":151.6,"conjectural":true}},
+    {"type":"Feature","geometry":{"type":"Polygon","coordinates":[[[12.3605255,45.434553],[12.3604987,45.4345837],[12.3604747,45.4345734],[12.3605014,45.4345427],[12.3605255,45.434553]]]},"properties":{"id":"c700-olivolo-landing-011","kind":"landing","block_id":"c700-settlement-olivolo","setting":"olivolo","house":"c700-olivolo-house-016","wall":"timber","height":0.4,"ridge":148.6,"conjectural":true}},
+    {"type":"Feature","geometry":{"type":"Polygon","coordinates":[[[12.3594163,45.4341173],[12.3593919,45.434149],[12.3593671,45.4341396],[12.3593915,45.4341079],[12.3594163,45.4341173]]]},"properties":{"id":"c700-olivolo-landing-012","kind":"landing","block_id":"c700-settlement-olivolo","setting":"olivolo","house":"c700-olivolo-house-020","wall":"timber","height":0.4,"ridge":151.6,"conjectural":true}},
+    {"type":"Feature","geometry":{"type":"Polygon","coordinates":[[[12.3606458,45.4346046],[12.3606191,45.4346353],[12.360595,45.434625],[12.3606217,45.4345943],[12.3606458,45.4346046]]]},"properties":{"id":"c700-olivolo-landing-013","kind":"landing","block_id":"c700-settlement-olivolo","setting":"olivolo","house":"c700-olivolo-house-021","wall":"timber","height":0.4,"ridge":148.6,"conjectural":true}},
+    {"type":"Feature","geometry":{"type":"Polygon","coordinates":[[[12.3592923,45.4340702],[12.3592679,45.4341019],[12.3592431,45.4340924],[12.3592675,45.4340608],[12.3592923,45.4340702]]]},"properties":{"id":"c700-olivolo-landing-014","kind":"landing","block_id":"c700-settlement-olivolo","setting":"olivolo","house":"c700-olivolo-house-022","wall":"timber","height":0.4,"ridge":151.6,"conjectural":true}},
+    {"type":"Feature","geometry":{"type":"Polygon","coordinates":[[[12.3607661,45.4346562],[12.3607394,45.4346869],[12.3607153,45.4346766],[12.360742,45.4346459],[12.3607661,45.4346562]]]},"properties":{"id":"c700-olivolo-landing-015","kind":"landing","block_id":"c700-settlement-olivolo","setting":"olivolo","house":"c700-olivolo-house-023","wall":"timber","height":0.4,"ridge":148.6,"conjectural":true}}
+  ]
+}

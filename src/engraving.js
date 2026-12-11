@@ -360,7 +360,8 @@ export function createPeriodSceneLayer(landmarks, gradeFor, eraId, attachRoofs) 
     type: 'custom',
     renderingMode: '3d',
     onAdd(map, gl) {
-      if (!landmarks.length) return
+      // A scene with no landmarks still carries roofs, as the conjectural houses of c. 700.
+      if (!landmarks.length && !attachRoofs) return
 
       const origin = maplibregl.MercatorCoordinate.fromLngLat([12.335, 45.435])
       const scale = origin.meterInMercatorCoordinateUnits()

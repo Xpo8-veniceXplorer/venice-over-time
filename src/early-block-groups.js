@@ -1,11 +1,15 @@
 // The c. 1200 and c. 1346 block groups built by scripts/period_city/medieval_blocks.py, with the
 // parish churches, campanili and palaces of scripts/period_city/medieval_landmarks.py, and the canals
 // built by scripts/period_city/medieval_canals.py. MapLibre draws the canals, walls and open plots.
-// early-block-roofs.js adds the pitched roofs in 3D.
+// early-block-roofs.js adds the pitched roofs in 3D. The c. 700 and c. 840 editions load the conjectural
+// houses and landings of scripts/early-settlement.mjs the same way, in a paler tone of their materials.
 import { gradeColors } from './grade-colors.js'
 import { periodMaterials } from './period-materials.js'
+import { hiddenSettlement, settlementEditions } from './state.js'
 
 const urls = {
+  c700: new URL('../research/data/early-settlement-c700.geojson', import.meta.url),
+  c840: new URL('../research/data/early-settlement-c840.geojson', import.meta.url),
   c1200: new URL('../research/data/period-city/blocks-c1200.geojson.gz', import.meta.url),
   c1346: new URL('../research/data/period-city/blocks-c1346.geojson.gz', import.meta.url),
 }
@@ -14,14 +18,29 @@ const canalUrls = {
   c1346: new URL('../research/data/period-city/canals-c1346.geojson.gz', import.meta.url),
 }
 export const earlyBlockEditions = Object.keys(urls)
+/** Whether an edition draws its block source: always from c. 1200, and for c. 700 and c. 840, whose source holds
+ * the conjectural houses, unless the reader has switched them off.
+ * @param {string} eraId @param {string} [settlement] */
+export const drawsEarlyBlocks = (eraId, settlement = '') =>
+  earlyBlockEditions.includes(eraId) && !(settlementEditions.includes(eraId) && settlement === hiddenSettlement)
 const attributes = ['position', 'footprint', 'height', 'roof', 'appearance', 'date']
 export const plotColour = '#97976a'
+// The conjectural houses keep their material hues, washed toward the pale ground of a sketch model.
+const wash = '#f2ead9'
+const washShare = 0.32
+/** The paler tone of a material colour that marks conjectural massing. @param {string} hex */
+export function conjecturalTone(hex) {
+  const channel = (colour, i) => Number.parseInt(colour.slice(1 + i * 2, 3 + i * 2), 16)
+  return '#' + [0, 1, 2].map(i => Math.round(channel(hex, i) + (channel(wash, i) - channel(hex, i)) * washShare)
+    .toString(16).padStart(2, '0')).join('')
+}
+const tone = (material, conjectural) => conjectural ? conjecturalTone(periodMaterials[material].baseColor) : periodMaterials[material].baseColor
 
-/** @typedef {{id: string, kind: 'roof-unit' | 'open-plot' | 'landmark-part' | 'canal', block_id?: string, area?: string, setting?: string,
+/** @typedef {{id: string, kind: 'roof-unit' | 'open-plot' | 'landmark-part' | 'canal' | 'landing', block_id?: string, area?: string, setting?: string,
  *   wall?: string, roof?: string, storeys?: number, height?: number, base?: number, ridge?: number,
  *   source_storeys?: number, documented?: string, events?: string[], landmark?: string, part?: string,
  *   roof_form?: 'gable' | 'shed' | 'cone', shed?: number, apex?: [number, number], rise?: number, pitch?: number,
- *   reach?: string, event?: string}} BlockProperties */
+ *   reach?: string, event?: string, conjectural?: boolean, marsh_at_high?: boolean, overhang?: number}} BlockProperties */
 /** @typedef {{id: string, kind: 'church' | 'palace', name: {en: string, it: string}, description: {en: string, it: string},
  *   grades: Record<string, string>, reasoning: Record<string, {en: string, it: string}>, sources: Record<string, string[]>,
  *   wall: string}} LandmarkRecord */
@@ -71,17 +90,18 @@ export function prepareEarlyBlocks(collection, canals = { features: [], sources:
     }
     const profile = profiles[properties.setting]
     const plot = properties.kind === 'open-plot'
-    const grades = plot ? profile.plotGrades : profile.grades
+    const grades = plot ? profile.plotGrades : properties.kind === 'landing' ? profile.landingGrades : profile.grades
     parts.push({
       type: 'Feature', geometry: feature.geometry,
       properties: {
         ...properties,
         ...Object.fromEntries(attributes.map(attribute => [attribute + '_grade', grades[attribute]])),
-        material_grade: plot ? 'N' : grades.appearance,
-        colour_grade: plot ? 'N' : grades.appearance,
+        material_grade: plot ? 'N' : grades.material ?? grades.appearance,
+        colour_grade: plot ? 'N' : grades.colour ?? grades.appearance,
         ...(!plot && {
-          wall_colour: periodMaterials[properties.wall].baseColor,
-          roof_colour: periodMaterials[properties.roof].baseColor,
+          wall_colour: tone(properties.wall, properties.conjectural),
+          // A landing is a bare deck: seen from above it shows its timber.
+          roof_colour: tone(properties.roof ?? properties.wall, properties.conjectural),
         }),
       },
     })
@@ -133,7 +153,7 @@ export function loadEarlyBlocks(eraId) {
   if (!Object.hasOwn(urls, eraId)) return Promise.resolve(undefined)
   let request = requests.get(eraId)
   if (!request) {
-    request = Promise.all([fetchCollection(urls[eraId]), fetchCollection(canalUrls[eraId])])
+    request = Promise.all([fetchCollection(urls[eraId]), Object.hasOwn(canalUrls, eraId) ? fetchCollection(canalUrls[eraId]) : undefined])
       .then(([collection, canals]) => prepareEarlyBlocks(collection, canals))
     request.catch(() => { if (requests.get(eraId) === request) requests.delete(eraId) })
     requests.set(eraId, request)
@@ -168,10 +188,13 @@ function gradeColour(grade) {
 
 /**
  * Layers for the canals and block groups, drawn below the dated site volumes.
- * @param {{flat: boolean, grade: string, water: string}} options `water` is the channel colour of the scenario.
+ * @param {{flat: boolean, grade: string, water: string, settlement?: boolean, highWater?: boolean}} options `water` is the
+ *   channel colour of the scenario. `settlement` draws the conjectural houses and landings of c. 700 and c. 840 instead,
+ *   leaving out at high water those whose ground the model shows as marsh.
  * @returns {import('maplibre-gl').LayerSpecification[]}
  */
-export function earlyBlockLayers({ flat, grade, water }) {
+export function earlyBlockLayers({ flat, grade, water, settlement = false, highWater = false }) {
+  if (settlement) return settlementLayers({ flat, grade, highWater })
   /** @type {import('maplibre-gl').ExpressionSpecification} */
   const unit = ['in', ['get', 'kind'], ['literal', ['roof-unit', 'landmark-part']]]
   /** @type {import('maplibre-gl').ExpressionSpecification} */
@@ -203,4 +226,33 @@ export function earlyBlockLayers({ flat, grade, water }) {
   ]
 }
 
-export const earlyBlockLayerIds = ['early-block-volume', 'early-block-footprint', 'early-block-plots', 'early-block-canals']
+/** The conjectural houses and landings: volumes in 3D; on the flat map their roofs with a dashed outline, the mark of conjecture.
+ * @param {{flat: boolean, grade: string, highWater: boolean}} options @returns {import('maplibre-gl').LayerSpecification[]} */
+function settlementLayers({ flat, grade, highWater }) {
+  /** @type {import('maplibre-gl').ExpressionSpecification} */
+  const shown = ['all', ['in', ['get', 'kind'], ['literal', ['roof-unit', 'landing']]],
+    ...(highWater ? /** @type {import('maplibre-gl').ExpressionSpecification[]} */ ([['!=', ['get', 'marsh_at_high'], true]]) : [])]
+  return flat ? [
+    {
+      id: 'early-block-footprint', type: 'fill', source: 'early-blocks', filter: shown,
+      paint: { 'fill-color': grade ? gradeColour(grade) : ['get', 'roof_colour'] },
+    },
+    {
+      id: 'early-block-conjectural-edge', type: 'line', source: 'early-blocks', filter: shown,
+      paint: {
+        'line-color': '#5b4a36', 'line-width': ['interpolate', ['linear'], ['zoom'], 14, 0.4, 18, 1.2],
+        'line-dasharray': [2, 1.5], 'line-opacity': ['interpolate', ['linear'], ['zoom'], 14, 0.3, 16, 0.8],
+      },
+    },
+  ] : [{
+    id: 'early-block-volume', type: 'fill-extrusion', source: 'early-blocks', filter: shown,
+    paint: {
+      'fill-extrusion-color': grade ? gradeColour(grade) : ['get', 'wall_colour'],
+      'fill-extrusion-height': ['get', 'height'],
+      'fill-extrusion-base': 0,
+      'fill-extrusion-vertical-gradient': !grade,
+    },
+  }]
+}
+
+export const earlyBlockLayerIds = ['early-block-volume', 'early-block-footprint', 'early-block-plots', 'early-block-canals', 'early-block-conjectural-edge']

@@ -156,6 +156,9 @@ export const copy = {
       openTodayMap: 'View this location on OpenStreetMap',
       outsidePlace: 'This place lies beyond the reconstructed area.',
       backToEdition: 'Back to the historical edition',
+      settlement: 'Conjectural houses',
+      settlementOptions: { '': 'Shown at the working values', hidden: 'Hidden' },
+      settlementNote: 'Houses in pale tones, outlined in ink, are conjecture. Their number, size, height and roof are grade D. Each cluster stands on the firm ground nearest the church or excavation that locates its settlement.',
     },
     intro:
       'Explore Venice through historical surveys, a Renaissance woodcut, and today’s map.',
@@ -319,6 +322,9 @@ export const copy = {
       openTodayMap: 'Vedi questo luogo su OpenStreetMap',
       outsidePlace: 'Il luogo si trova oltre i limiti dell’area ricostruita.',
       backToEdition: 'Torna all’edizione storica',
+      settlement: 'Case congetturali',
+      settlementOptions: { '': 'Mostrate ai valori di lavoro', hidden: 'Nascoste' },
+      settlementNote: 'Le case in tinta chiara, contornate a inchiostro, sono ipotetiche. Numero, dimensioni, altezza e copertura sono di grado D. Ogni gruppo sorge sul terreno solido più vicino alla chiesa o allo scavo che localizza il suo abitato.',
     },
     intro:
       'Esplora Venezia attraverso le mappe storiche, una xilografia rinascimentale e la cartografia attuale.',

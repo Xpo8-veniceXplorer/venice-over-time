@@ -2,7 +2,7 @@ import maplibregl from 'maplibre-gl'
 import { BufferGeometry, ConeGeometry, ExtrudeGeometry, Float32BufferAttribute, Shape, ShapeUtils, Vector2 } from 'three'
 import { caDaMosto } from './ca-da-mosto.js'
 import { ordinaryEarlyRoof } from './early-appearance.js'
-import { earlyBlockEditions } from './early-block-groups.js'
+import { drawsEarlyBlocks } from './early-block-groups.js'
 import { earlyBlockRoofs } from './early-block-roofs.js'
 import { earlyArcadeLandmarks } from './early-arcades.js'
 import { arsenaleMeshIds, earlyArsenaleLandmarks } from './early-arsenale.js'
@@ -183,8 +183,8 @@ export function earlySceneLandmarks(eraId, features, reading, arcades = '', wate
 }
 
 /** @param {{eraId: string, grade?: string, reading?: string, arcades?: string, water?: 'low' | 'working' | 'high',
- *   onBusy?: (busy: boolean) => void}} options */
-export function createPeriodSceneLayer({ eraId, grade, reading, arcades = '', water = 'working', onBusy = undefined }) {
+ *   settlement?: string, onBusy?: (busy: boolean) => void}} options */
+export function createPeriodSceneLayer({ eraId, grade, reading, arcades = '', water = 'working', settlement = '', onBusy = undefined }) {
   const { features } = earlySiteFeatures(eraId, reading, arcades)
   const grades = grade ? new Map(features.map(({ properties }) =>
     [properties.id, properties[grade + '_grade']])) : undefined
@@ -218,7 +218,9 @@ export function createPeriodSceneLayer({ eraId, grade, reading, arcades = '', wa
     }
     return grades.get(id) ?? 'D'
   } : undefined, eraId, (map, scene, origin, scale) => {
-    const removeRoofs = earlyBlockEditions.includes(eraId) ? earlyBlockRoofs({ eraId, grade, onBusy })(map, scene, origin, scale) : undefined
+    const removeRoofs = drawsEarlyBlocks(eraId, settlement) ? earlyBlockRoofs({
+      eraId, grade, water, ground: relief ? footprintGround(eraId, water) : undefined, onBusy,
+    })(map, scene, origin, scale) : undefined
     const removeShadows = grade ? undefined : attachGroundShadows(map, scene, origin, scale, earlyShadowCasters,
       relief ? footprintGround(eraId, water) : undefined)
     return () => {
