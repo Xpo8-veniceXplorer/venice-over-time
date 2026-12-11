@@ -1,0 +1,439 @@
+{
+  "edition": "c1200",
+  "sources": {
+    "dorigo-edifici": {
+      "title": {
+        "en": "Wladimiro Dorigo, ‘Le espressioni d’arte: gli edifici’, Storia di Venezia (Treccani, 1995)",
+        "it": "Wladimiro Dorigo, «Le espressioni d’arte: gli edifici», Storia di Venezia (Treccani, 1995)"
+      },
+      "url": "https://www.treccani.it/enciclopedia/le-espressioni-d-arte-gli-edifici_(Storia-di-Venezia)/",
+      "date": "1995"
+    },
+    "medas-2017": {
+      "title": {
+        "en": "Stefano Medas, ‘La navigazione lungo le idrovie padane’, in On the road. Via Emilia 187 a.C.–2017 (2017)",
+        "it": "Stefano Medas, «La navigazione lungo le idrovie padane», in On the road. Via Emilia 187 a.C.–2017 (2017)"
+      },
+      "url": "https://www.archeomedia.net/wp-content/uploads/2021/02/Medas_La_navigazione_lungo_le_idrovie_pa.pdf",
+      "date": "2017"
+    },
+    "boccalama-inaq-2003": {
+      "title": {
+        "en": "Marco D’Agostino and Stefano Medas, ‘Excavation and recording of the medieval hulls at San Marco in Boccalama (Venice)’, INA Quarterly 30.1 (2003)",
+        "it": "Marco D’Agostino e Stefano Medas, «Excavation and recording of the medieval hulls at San Marco in Boccalama (Venice)», INA Quarterly 30.1 (2003)"
+      },
+      "url": "https://nauticalarch.org/wp-content/uploads/2016/02/INAQ2003-30-1.pdf",
+      "date": "2003"
+    },
+    "tucci-2001": {
+      "title": {
+        "en": "Ugo Tucci, ‘Navi e navigazioni all’epoca delle crociate’, in Genova, Venezia, il Levante nei secoli XII–XIV (2001)",
+        "it": "Ugo Tucci, «Navi e navigazioni all’epoca delle crociate», in Genova, Venezia, il Levante nei secoli XII–XIV (2001)"
+      },
+      "url": "https://www.rmoa.unina.it/5949/1/cdcff976929befc6fff45d6d752d0989.pdf",
+      "date": "2001"
+    },
+    "jal-1841": {
+      "title": {
+        "en": "Auguste Jal (ed.), ‘Pacta naulorum’: the Venetian ship contract of 1268, in Documents historiques inédits I (1841), pp. 519–521",
+        "it": "Auguste Jal (a cura di), «Pacta naulorum»: il contratto per le navi veneziane del 1268, in Documents historiques inédits I (1841), pp. 519–521"
+      },
+      "url": "https://archive.org/details/bub_gb_DLQKAQAAIAAJ",
+      "date": "1268; edition 1841"
+    },
+    "villehardouin": {
+      "title": {
+        "en": "Geoffrey of Villehardouin, Chronicle of the Fourth Crusade, trans. Frank T. Marzials (1908)",
+        "it": "Goffredo di Villehardouin, Cronaca della quarta crociata, trad. inglese di Frank T. Marzials (1908)"
+      },
+      "url": "https://www.gutenberg.org/cache/epub/6032/pg6032.txt",
+      "date": "early 13th century; translation 1908"
+    },
+    "mott-1990": {
+      "title": {
+        "en": "Lawrence V. Mott, ‘Ships of the 13th-century Catalan navy’, International Journal of Nautical Archaeology 19.2 (1990)",
+        "it": "Lawrence V. Mott, «Ships of the 13th-century Catalan navy», International Journal of Nautical Archaeology 19.2 (1990)"
+      },
+      "url": "https://www.worldencompassed.net/articles/13thcentCatalanNavy.pdf",
+      "date": "1990"
+    },
+    "dotson-2001": {
+      "title": {
+        "en": "John E. Dotson, ‘Foundations of Venetian naval strategy from Pietro II Orseolo to the battle of Zonchio, 1000–1500’, Viator 32 (2001)",
+        "it": "John E. Dotson, «Foundations of Venetian naval strategy from Pietro II Orseolo to the battle of Zonchio, 1000–1500», Viator 32 (2001)"
+      },
+      "url": "https://deremilitari.org/2014/03/foundations-of-venetian-naval-strategy-from-pietro-ii-orseoto-to-the-battle-of-zoncho-1000-1500/",
+      "date": "2001"
+    }
+  },
+  "types": {
+    "barca": {
+      "name": {
+        "en": "small lagoon boat",
+        "it": "barca lagunare"
+      },
+      "description": {
+        "en": "A small flat-bottomed plank boat, the everyday craft of households, fishermen and ferrymen in the lagoon.",
+        "it": "Piccola barca a fondo piatto in tavole, l’imbarcazione di tutti i giorni di famiglie, pescatori e traghettatori in laguna."
+      },
+      "years": [550, 1500],
+      "form": {
+        "hull": "flat",
+        "lengthM": 7,
+        "beamM": 1.4,
+        "freeboardM": 0.4,
+        "bowRiseM": 0.2,
+        "sternRiseM": 0.2,
+        "colours": {
+          "hull": "#6b5843"
+        }
+      },
+      "grades": {
+        "footprint": {
+          "grade": "D",
+          "reason": {
+            "en": "Drawn at 7 × 1.4 m, as the flat plank boat of c. 840. No lagoon boat of the 12th–14th century has been measured; Medas traces the flat-bottomed tradition of the Po and the lagoon from late antiquity to the Middle Ages.",
+            "it": "Disegnata di 7 × 1,4 m, come la barca piatta in tavole dell’840 circa. Nessuna barca lagunare dei secoli XII–XIV è stata misurata; Medas segue la tradizione degli scafi a fondo piatto del Po e della laguna dalla tarda antichità al medioevo."
+          },
+          "sourceIds": ["medas-2017"]
+        },
+        "height": {
+          "grade": "D",
+          "reason": {
+            "en": "0.4 m of freeboard, as for the c. 840 plank boat; no side of a medieval lagoon boat survives to its full height.",
+            "it": "Bordo libero di 0,4 m, come per la barca in tavole dell’840 circa; di nessuna barca lagunare medievale si conserva la fiancata per intero."
+          },
+          "sourceIds": ["medas-2017"]
+        },
+        "appearance": {
+          "grade": "D",
+          "reason": {
+            "en": "Bare timber is the material. No dated source gives the colour of a Venetian boat before the late 15th century, so the tone is a placeholder.",
+            "it": "Il materiale è il legno nudo. Nessuna fonte datata dà il colore di una barca veneziana prima della fine del Quattrocento, perciò la tinta è provvisoria."
+          },
+          "sourceIds": ["medas-2017"]
+        },
+        "date": {
+          "grade": "C",
+          "reason": {
+            "en": "Flat-bottomed boats of planks are found in the lagoon from the 6th–7th century, and timbers of a flat-bottomed boat were reused at San Marco in Boccalama in the early 14th century.",
+            "it": "Barche a fondo piatto in tavole si trovano in laguna dal VI–VII secolo, e a San Marco in Boccalama furono riutilizzati, all’inizio del Trecento, legni di una barca a fondo piatto."
+          },
+          "sourceIds": ["medas-2017", "boccalama-inaq-2003"]
+        }
+      }
+    },
+    "cargo-boat": {
+      "name": {
+        "en": "flat-bottomed cargo boat",
+        "it": "barca da carico a fondo piatto"
+      },
+      "description": {
+        "en": "A larger flat-bottomed boat, rowed or poled, that carried goods to the landings and stores of the houses.",
+        "it": "Barca a fondo piatto più grande, a remi o a pertica, che portava le merci agli approdi e ai magazzini delle case."
+      },
+      "years": [400, 1500],
+      "form": {
+        "hull": "flat",
+        "lengthM": 12,
+        "beamM": 3,
+        "freeboardM": 0.6,
+        "bowRiseM": 0.4,
+        "sternRiseM": 0.4,
+        "colours": {
+          "hull": "#5f4c39"
+        }
+      },
+      "grades": {
+        "footprint": {
+          "grade": "D",
+          "reason": {
+            "en": "Drawn at 12 × 3 m, between the 7 m plank boat and the 23.6 m barge excavated at Boccalama. No medieval lagoon cargo boat of this size has been measured.",
+            "it": "Disegnata di 12 × 3 m, fra la barca in tavole di 7 m e la barca da carico di 23,6 m scavata a Boccalama. Nessuna barca da carico lagunare medievale di queste dimensioni è stata misurata."
+          },
+          "sourceIds": ["medas-2017", "boccalama-inaq-2003"]
+        },
+        "height": {
+          "grade": "D",
+          "reason": {
+            "en": "0.6 m of freeboard, a little under the 0.8 m of side that survives on the Boccalama barge.",
+            "it": "Bordo libero di 0,6 m, poco meno degli 0,8 m di fiancata conservati sulla barca da carico di Boccalama."
+          },
+          "sourceIds": ["boccalama-inaq-2003"]
+        },
+        "appearance": {
+          "grade": "D",
+          "reason": {
+            "en": "Timber is the material; no dated colour source exists, so the tone is a placeholder.",
+            "it": "Il materiale è il legno; non esiste una fonte datata per il colore, perciò la tinta è provvisoria."
+          },
+          "sourceIds": ["medas-2017"]
+        },
+        "date": {
+          "grade": "C",
+          "reason": {
+            "en": "Flat-bottomed river and lagoon cargo boats run from the 20 m barge of the 5th century at Santa Maria in Padovetere to the medieval rascone. Dorigo describes stepped banks for loading and unloading ‘ships’ under the houses on the Canal.",
+            "it": "Le barche da carico fluviali e lagunari a fondo piatto vanno dalla barca di 20 m del V secolo di Santa Maria in Padovetere alle rascone medievali. Dorigo descrive rive a gradini per caricare e scaricare le «navi» sotto le case sul Canale."
+          },
+          "sourceIds": ["medas-2017", "dorigo-edifici"]
+        }
+      }
+    },
+    "galley": {
+      "name": {
+        "en": "galley",
+        "it": "galea"
+      },
+      "description": {
+        "en": "The long, low oared warship of the commune, rowed with two men to a bench and carrying a single mast.",
+        "it": "La nave da guerra a remi del comune, lunga e bassa, con due rematori per banco e un solo albero."
+      },
+      "years": [1171, 1300],
+      "form": {
+        "hull": "galley",
+        "lengthM": 39.5,
+        "beamM": 3.7,
+        "freeboardM": 0.6,
+        "bowRiseM": 0.6,
+        "sternRiseM": 1,
+        "deckhouses": [
+          { "from": 0, "to": 0.08, "widthShare": 0.8, "heightM": 1, "colour": "#54412f" }
+        ],
+        "masts": [
+          { "at": 0.6, "heightM": 13, "rig": "lateen", "yardM": 22 }
+        ],
+        "colours": {
+          "hull": "#3f3328",
+          "rig": "#4a3c2e"
+        }
+      },
+      "grades": {
+        "footprint": {
+          "grade": "C",
+          "reason": {
+            "en": "39.5 × 3.7 m, the galleys of a Provençal building contract of 1275. Venetian galleys of the 14th century, such as the one excavated at Boccalama, were of about the same length.",
+            "it": "39,5 × 3,7 m, le galee di un contratto di costruzione provenzale del 1275. Le galee veneziane del Trecento, come quella scavata a Boccalama, avevano all’incirca la stessa lunghezza."
+          },
+          "sourceIds": ["mott-1990", "boccalama-inaq-2003"]
+        },
+        "height": {
+          "grade": "D",
+          "reason": {
+            "en": "0.6 m of freeboard, near the 0.55 m that Pryor estimates for galleys before the larger triremes of about 1300. The mast’s height and its yard are not recorded.",
+            "it": "Bordo libero di 0,6 m, vicino agli 0,55 m che Pryor stima per le galee anteriori alle triremi più grandi del 1300 circa. L’altezza dell’albero e la sua antenna non sono documentate."
+          },
+          "sourceIds": ["dotson-2001"]
+        },
+        "appearance": {
+          "grade": "D",
+          "reason": {
+            "en": "Timber is the material; no dated colour source exists, and the stern platform is inferred.",
+            "it": "Il materiale è il legno; non esiste una fonte datata per il colore, e la piattaforma di poppa è dedotta."
+          },
+          "sourceIds": ["mott-1990"]
+        },
+        "date": {
+          "grade": "A",
+          "reason": {
+            "en": "Villehardouin, an eyewitness, records the fifty armed galleys the Venetians added to the crusade fleet in 1201 and their fleet of galleys and transports in 1202. Martin da Canal has a hundred new galleys built at Venice in 1171.",
+            "it": "Villehardouin, testimone oculare, registra le cinquanta galee armate che i Veneziani aggiunsero alla flotta crociata nel 1201 e la loro flotta di galee e navi da trasporto del 1202. Secondo Martino da Canal, nel 1171 a Venezia si costruirono cento galee nuove."
+          },
+          "sourceIds": ["villehardouin", "tucci-2001"]
+        }
+      }
+    },
+    "nave": {
+      "name": {
+        "en": "round ship",
+        "it": "nave tonda"
+      },
+      "description": {
+        "en": "The beamy seagoing merchant ship, with castles fore and aft, two masts with lateen yards and two side rudders.",
+        "it": "La nave mercantile d’alto mare, larga di scafo, con castelli a prua e a poppa, due alberi con antenne latine e due timoni laterali."
+      },
+      "years": [1183, 1350],
+      "form": {
+        "hull": "round",
+        "lengthM": 24.4,
+        "beamM": 9.85,
+        "freeboardM": 5.5,
+        "deckhouses": [
+          { "from": 0, "to": 0.18, "widthShare": 0.85, "heightM": 2.5, "colour": "#5b4734" },
+          { "from": 0.86, "to": 1, "widthShare": 0.7, "heightM": 2, "colour": "#5b4734" }
+        ],
+        "masts": [
+          { "at": 0.78, "heightM": 20.8, "rig": "lateen", "yardM": 32.1 },
+          { "at": 0.5, "heightM": 18.9, "rig": "lateen", "yardM": 28.3 }
+        ],
+        "colours": {
+          "hull": "#4a3a2b",
+          "rig": "#3d3126"
+        }
+      },
+      "grades": {
+        "footprint": {
+          "grade": "C",
+          "reason": {
+            "en": "The Venetian ships offered to Louis IX in 1268 were 31 cubits on the keel, 50 cubits from stem to stern and 40½ palms in beam, which Jal converts to 15.1, 24.4 and 9.85 m. The contract is carried back to c. 1200.",
+            "it": "Le navi veneziane offerte a Luigi IX nel 1268 misuravano 31 cubiti in chiglia, 50 cubiti da ruota a ruota e 40 palmi e mezzo di larghezza, che Jal converte in 15,1, 24,4 e 9,85 m. Il contratto è riportato al 1200 circa."
+          },
+          "sourceIds": ["jal-1841"]
+        },
+        "height": {
+          "grade": "D",
+          "reason": {
+            "en": "The contract gives two decks, 8.4 m from keel to the foot of the bulwark, a 1.2 m bulwark and masts of 51 and 47 cubits (24.8 and 22.9 m). No draught is recorded, so the ship is drawn 4 m deep in the water.",
+            "it": "Il contratto indica due ponti, 8,4 m dalla chiglia al piede della pavesata, una pavesata di 1,2 m e alberi di 51 e 47 cubiti (24,8 e 22,9 m). Il pescaggio non è indicato, perciò la nave è disegnata immersa di 4 m."
+          },
+          "sourceIds": ["jal-1841"]
+        },
+        "appearance": {
+          "grade": "D",
+          "reason": {
+            "en": "Villehardouin describes the castles of the ships in 1202 and the 1268 contract gives two side rudders and sails of 66 and 58 cubits, drawn as the yards’ length. The colour has no dated source.",
+            "it": "Villehardouin descrive i castelli delle navi nel 1202 e il contratto del 1268 indica due timoni laterali e vele di 66 e 58 cubiti, disegnate come lunghezza delle antenne. Il colore non ha fonti datate."
+          },
+          "sourceIds": ["villehardouin", "jal-1841"]
+        },
+        "date": {
+          "grade": "A",
+          "reason": {
+            "en": "Villehardouin records the ships the Venetians built for 4,500 knights in 1201–1202. Dorigo cites a ship being worked on the ground of a Venetian fontico in 1183.",
+            "it": "Villehardouin registra le navi costruite dai Veneziani per 4.500 cavalieri nel 1201–1202. Dorigo cita una nave in lavorazione sul fondo di un fontico veneziano nel 1183."
+          },
+          "sourceIds": ["villehardouin", "dorigo-edifici"]
+        }
+      }
+    }
+  },
+  "moored": {
+    "rio": {
+      "per100m": [0.8, 1.7, 3],
+      "mix": { "barca": 0.85, "cargo-boat": 0.15 }
+    },
+    "canal": {
+      "per100m": [1.2, 2.5, 4.5],
+      "mix": { "barca": 0.65, "cargo-boat": 0.35 }
+    },
+    "open": {
+      "per100m": [0.2, 0.5, 1.2],
+      "mix": { "barca": 0.8, "cargo-boat": 0.2 }
+    },
+    "grade": "D",
+    "reason": {
+      "en": "No count survives. Dorigo’s merchant house fronts the water with 17.8 m and a landing for tying boats, about 5.6 landings per 100 m of built bank; c. 1200 still has many empty plots, so about 0.4 of each bank is built, with three boats at every four landings, more on the Grand Canal and fewer on exposed open water.",
+      "it": "Non si conserva alcun conteggio. La casa-fondaco di Dorigo affaccia sull’acqua con 17,8 m e un approdo per legare le barche, circa 5,6 approdi ogni 100 m di riva costruita; nel 1200 circa molti lotti sono ancora vuoti, perciò è costruito circa 0,4 di ogni riva, con tre barche ogni quattro approdi, di più sul Canal Grande e meno sulle acque aperte ed esposte."
+    },
+    "sourceIds": ["dorigo-edifici"]
+  },
+  "underWay": {
+    "rio": {
+      "count": [10, 22, 35],
+      "mix": { "barca": 0.9, "cargo-boat": 0.1 }
+    },
+    "canal": {
+      "count": [8, 18, 28],
+      "mix": { "barca": 0.75, "cargo-boat": 0.25 }
+    },
+    "open": {
+      "count": [6, 15, 25],
+      "mix": { "barca": 0.7, "cargo-boat": 0.2, "galley": 0.1 }
+    },
+    "grade": "D",
+    "reason": {
+      "en": "No count survives. About 55 boats, under 3% of the 2,000 or so drawn at their moorings, are drawn under way, most in the rii; one or two galleys row in open water from the Arsenale’s water gate.",
+      "it": "Non si conserva alcun conteggio. Circa 55 barche, meno del 3% delle circa 2.000 disegnate all’ormeggio, sono disegnate in navigazione, per lo più nei rii; una o due galee vogano in acque aperte dalla porta d’acqua dell’Arsenale."
+    },
+    "sourceIds": ["dorigo-edifici"]
+  },
+  "berths": [
+    {
+      "id": "c1200-arsenale-galley-1",
+      "type": "galley",
+      "coordinate": [12.350464, 45.435343],
+      "bearing": 20,
+      "position": {
+        "grade": "C",
+        "reason": {
+          "en": "In the basin of the state yard, between the two rows of covered slips where Dorigo has ships built and fitted out. The spot within the basin is inferred.",
+          "it": "Nel bacino del cantiere di Stato, fra le due file di scali coperti dove secondo Dorigo si costruivano e armavano le navi. Il punto entro il bacino è dedotto."
+        },
+        "sourceIds": ["dorigo-edifici"]
+      }
+    },
+    {
+      "id": "c1200-arsenale-galley-2",
+      "type": "galley",
+      "coordinate": [12.350704, 45.435808],
+      "bearing": 200,
+      "position": {
+        "grade": "C",
+        "reason": {
+          "en": "In the basin of the state yard, between the two rows of covered slips where Dorigo has ships built and fitted out. The spot within the basin is inferred.",
+          "it": "Nel bacino del cantiere di Stato, fra le due file di scali coperti dove secondo Dorigo si costruivano e armavano le navi. Il punto entro il bacino è dedotto."
+        },
+        "sourceIds": ["dorigo-edifici"]
+      }
+    },
+    {
+      "id": "c1200-basin-nave-1",
+      "type": "nave",
+      "coordinate": [12.341, 45.4318],
+      "bearing": 100,
+      "position": {
+        "grade": "D",
+        "reason": {
+          "en": "At anchor in the basin of San Marco, about 180 m off Ziani’s palace. A ship nearly 10 m in beam keeps to deep water, and no source of c. 1200 says where ships lay.",
+          "it": "All’ancora nel bacino di San Marco, a circa 180 m dal palazzo di Ziani. Una nave larga quasi 10 m resta in acque profonde, e nessuna fonte del 1200 circa dice dove stavano le navi."
+        },
+        "sourceIds": ["jal-1841"]
+      }
+    },
+    {
+      "id": "c1200-basin-nave-2",
+      "type": "nave",
+      "coordinate": [12.344, 45.4315],
+      "bearing": 95,
+      "position": {
+        "grade": "D",
+        "reason": {
+          "en": "At anchor in the basin of San Marco off the bank of San Zaccaria. A ship nearly 10 m in beam keeps to deep water, and no source of c. 1200 says where ships lay.",
+          "it": "All’ancora nel bacino di San Marco davanti alla riva di San Zaccaria. Una nave larga quasi 10 m resta in acque profonde, e nessuna fonte del 1200 circa dice dove stavano le navi."
+        },
+        "sourceIds": ["jal-1841"]
+      }
+    }
+  ],
+  "exclusions": [
+    {
+      "reason": {
+        "en": "The gondola is named from 1094, but no picture shows its form before the late 15th century, so small boats are drawn as plain flat-bottomed boats, not as gondolas.",
+        "it": "La gondola è nominata dal 1094, ma nessuna immagine ne mostra la forma prima della fine del Quattrocento, perciò le piccole barche sono disegnate come semplici barche a fondo piatto e non come gondole."
+      }
+    },
+    {
+      "reason": {
+        "en": "The horse transports the Venetians promised in 1201 belong to the crusade fleet of 1202 rather than to an ordinary year, and no Venetian one was measured, so none is drawn.",
+        "it": "Le navi da trasporto per cavalli promesse dai Veneziani nel 1201 appartengono alla flotta crociata del 1202 e non a un anno qualsiasi, e di nessuna veneziana si conoscono le misure, perciò non ne è disegnata alcuna."
+      }
+    },
+    {
+      "reason": {
+        "en": "Ships in the port of San Nicolò, where Villehardouin lodges the crusaders of 1202, lie beyond the city waters that boats are drawn on, so none is placed there.",
+        "it": "Le navi nel porto di San Nicolò, dove Villehardouin alloggia i crociati del 1202, stanno oltre le acque cittadine in cui sono disegnate le barche, perciò non ve n’è collocata alcuna."
+      }
+    },
+    {
+      "reason": {
+        "en": "The large river barge (rascona) excavated at Boccalama is of the early 14th century; none is dated by 1200, so the type appears only from c. 1346.",
+        "it": "La grande barca fluviale (rascona) scavata a Boccalama è dell’inizio del Trecento; nessuna è datata entro il 1200, perciò il tipo compare solo dal 1346 circa."
+      }
+    },
+    {
+      "reason": {
+        "en": "The crossing on boats at Rialto is a detailed site of its own and is not placed here; moored and passing boats keep clear of it.",
+        "it": "Il passaggio su barche di Rialto è un sito dettagliato a sé e non è collocato qui; le barche ormeggiate e in navigazione se ne tengono lontane."
+      }
+    }
+  ]
+}

@@ -146,9 +146,12 @@ export function placeBoats(record, { water, blocked, areaAt, nearestArea, shores
   const fits = boat => footprint([boat.x, boat.y], boat.bearing, boat.length, boat.beam)
     .every(([x, y]) => water(x, y) && !blocked(x, y)) && fleet.clear(boat) &&
     footprint([boat.x, boat.y], boat.bearing, boat.length, boat.beam).every(([x, y]) => exact(x, y))
-  const make = (id, type, x, y, bearing, rule, area, nudgedM = 0, water = '') => ({
-    id, type, x, y, bearing: (bearing % 360 + 360) % 360, rule, water, area, nudgedM, length: size(type).lengthM, beam: size(type).beamM,
-  })
+  // A boat is checked where it ships: at its rounded coordinate and whole-degree heading.
+  const make = (id, type, x, y, bearing, rule, area, nudgedM = 0, water = '') => {
+    const [shippedX, shippedY] = toLocal(toLngLat([x, y]).map(value => +value.toFixed(7)))
+    return { id, type, x: shippedX, y: shippedY, bearing: (Math.round(bearing) % 360 + 360) % 360, rule, water, area, nudgedM,
+      length: size(type).lengthM, beam: size(type).beamM }
+  }
 
   // Berths first: each vessel at its recorded place, or the nearest place within 80 m where it lies wholly on water.
   for (const berth of record.berths ?? []) {
@@ -519,7 +522,7 @@ function mark(grid, [ax, ay], [bx, by], radius) {
 export function shippedBoats(boats) {
   return boats.map(({ id, type, x, y, bearing, rule, water, area, nudgedM }) => {
     const [lng, lat] = toLngLat([x, y])
-    return [id, type, +lng.toFixed(7), +lat.toFixed(7), Math.round(bearing), rule, water, area, nudgedM]
+    return [id, type, +lng.toFixed(7), +lat.toFixed(7), bearing, rule, water, area, nudgedM]
   })
 }
 

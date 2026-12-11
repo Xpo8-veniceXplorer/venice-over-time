@@ -1,0 +1,1100 @@
+{
+  "edition": "c1729",
+  "sources": {
+    "ughi-1729": {
+      "title": {
+        "en": "Lodovico Ughi, Iconografica rappresentatione della inclita città di Venezia (Library of Congress)",
+        "it": "Lodovico Ughi, Iconografica rappresentatione della inclita città di Venezia (Library of Congress)"
+      },
+      "url": "https://www.loc.gov/item/2006629148/",
+      "date": "c. 1729"
+    },
+    "ughi-bacino-detail": {
+      "title": {
+        "en": "Ughi plan, IIIF detail of the basin of San Marco with its ships",
+        "it": "Pianta di Ughi, dettaglio IIIF del bacino di San Marco con le sue navi"
+      },
+      "url": "https://tile.loc.gov/image-services/iiif/service:gmd:gmd6:g6714:g6714v:ct001653/12000,7900,7000,3300/2400,/0/default.jpg",
+      "date": "c. 1729"
+    },
+    "ughi-giudecca-detail": {
+      "title": {
+        "en": "Ughi plan, IIIF detail of the Giudecca canal with its vessels",
+        "it": "Pianta di Ughi, dettaglio IIIF del canale della Giudecca con le sue imbarcazioni"
+      },
+      "url": "https://tile.loc.gov/image-services/iiif/service:gmd:gmd6:g6714:g6714v:ct001653/3200,10000,7600,3600/2400,/0/default.jpg",
+      "date": "c. 1729"
+    },
+    "ughi-arsenale-detail": {
+      "title": {
+        "en": "Ughi plan, IIIF detail of the Arsenale",
+        "it": "Pianta di Ughi, dettaglio IIIF dell’Arsenale"
+      },
+      "url": "https://tile.loc.gov/image-services/iiif/service:gmd:gmd6:g6714:g6714v:ct001653/14000,4400,4600,3400/2300,/0/default.jpg",
+      "date": "c. 1729"
+    },
+    "canaletto-riva-khm": {
+      "title": {
+        "en": "Canaletto, The Riva degli Schiavoni (Kunsthistorisches Museum, GG 6332)",
+        "it": "Canaletto, La Riva degli Schiavoni (Kunsthistorisches Museum, GG 6332)"
+      },
+      "url": "https://www.khm.at/en/artworks/die-riva-degli-schiavoni-in-venedig-420",
+      "date": "c. 1724–30"
+    },
+    "canaletto-bucintoro-rc": {
+      "title": {
+        "en": "Canaletto, The Bacino di San Marco on Ascension Day (Royal Collection, RCIN 404417), Commons reproduction",
+        "it": "Canaletto, Il bacino di San Marco il giorno dell’Ascensione (Royal Collection, RCIN 404417), riproduzione su Commons"
+      },
+      "url": "https://commons.wikimedia.org/wiki/File:Giovanni_Antonio_Canal_-_The_Return_of_the_Bucintoro_at_the_Mole_on_Ascension_Day_-_Royal_Collection_Buckingham_Palace_-_c._1733-4.jpg",
+      "date": "c. 1733–34"
+    },
+    "canaletto-mendicanti": {
+      "title": {
+        "en": "Canaletto, The Rio dei Mendicanti (Ca’ Rezzonico), Commons reproduction",
+        "it": "Canaletto, Il rio dei Mendicanti (Ca’ Rezzonico), riproduzione su Commons"
+      },
+      "url": "https://commons.wikimedia.org/wiki/File:Ca%27_Rezzonico_-_Il_rio_dei_Mendicanti_-_Canaletto.jpg",
+      "date": "1721–24"
+    },
+    "canaletto-balbi": {
+      "title": {
+        "en": "Canaletto, The Grand Canal from Palazzo Balbi towards the Rialto (Ca’ Rezzonico), Commons reproduction",
+        "it": "Canaletto, Il Canal Grande da palazzo Balbi verso Rialto (Ca’ Rezzonico), riproduzione su Commons"
+      },
+      "url": "https://commons.wikimedia.org/wiki/File:Ca%27_Rezzonico_-_Canal_Grande_da_Palazzo_Balbi_a_Rialto_C.1722_-_Canaletto.jpg",
+      "date": "1721–24"
+    },
+    "canaletto-stonemason": {
+      "title": {
+        "en": "Canaletto, The Stonemason’s Yard (National Gallery, NG127)",
+        "it": "Canaletto, Il cantiere dei tagliapietra (National Gallery, NG127)"
+      },
+      "url": "https://www.nationalgallery.org.uk/paintings/canaletto-the-stonemason-s-yard",
+      "date": "late 1720s"
+    },
+    "canaletto-arsenale": {
+      "title": {
+        "en": "Canaletto, The entrance to the Arsenale, Commons reproduction",
+        "it": "Canaletto, L’ingresso dell’Arsenale, riproduzione su Commons"
+      },
+      "url": "https://commons.wikimedia.org/wiki/File:View_of_the_entrance_to_the_Arsenal_by_Canaletto,_1732.jpg",
+      "date": "c. 1730–33"
+    },
+    "canaletto-bacino-cardiff": {
+      "title": {
+        "en": "Canaletto, The Bacino di San Marco looking north (National Museum Cardiff, NMW A 76), Commons reproduction",
+        "it": "Canaletto, Il bacino di San Marco verso nord (National Museum Cardiff, NMW A 76), riproduzione su Commons"
+      },
+      "url": "https://commons.wikimedia.org/wiki/File:Canaletto_(1697-1768)_-_The_Bacino_di_San_Marco,_Looking_North_-_NMW_A_76_-_National_Museum_Cardiff.jpg",
+      "date": "1730"
+    },
+    "carlevarijs-dogana": {
+      "title": {
+        "en": "Carlevarijs, Le fabriche e vedute di Venetia, plate 61: the Dogana (Met DP832217)",
+        "it": "Carlevarijs, Le fabriche e vedute di Venetia, tavola 61: la Dogana (Met DP832217)"
+      },
+      "url": "https://commons.wikimedia.org/wiki/File:Plate_61-_View_of_the_customs_house_(Dogana_da_Mar)_at_the_confluence_of_the_Grand_Canal_and_Giudecca_Canal,_Venice,_1703,_from_the_series_%27The_buildings_and_views_of_Venice%27_(Le_fabriche_e_vedute_di_Venezia)_MET_DP832217.jpg",
+      "date": "1703"
+    },
+    "carlevarijs-arsenale": {
+      "title": {
+        "en": "Carlevarijs, Le fabriche e vedute di Venetia, plate 63: the gates of the Arsenale (Met DP832218)",
+        "it": "Carlevarijs, Le fabriche e vedute di Venetia, tavola 63: le porte dell’Arsenale (Met DP832218)"
+      },
+      "url": "https://commons.wikimedia.org/wiki/File:Plate_63-_View_of_the_gate_of_the_shipyard_and_armory_complex_(Arsenale),_Venice,_1703,_from_the_series_%27The_buildings_and_views_of_Venice%27_(Le_fabriche_e_vedute_di_Venezia)_MET_DP832218.jpg",
+      "date": "1703"
+    },
+    "carlevarijs-regatta": {
+      "title": {
+        "en": "Carlevarijs, Regatta on the Grand Canal in honour of Frederick IV (Getty, 86.PA.599)",
+        "it": "Carlevarijs, Regata sul Canal Grande in onore di Federico IV (Getty, 86.PA.599)"
+      },
+      "url": "https://www.getty.edu/art/collection/object/103RJ3",
+      "date": "1711"
+    },
+    "camuffo-2023": {
+      "title": {
+        "en": "Camuffo, The Gondola: a boat to respond to the history, and the morpho-dynamics of the Venice Lagoon (Méditerranée, 2023)",
+        "it": "Camuffo, The Gondola: a boat to respond to the history, and the morpho-dynamics of the Venice Lagoon (Méditerranée, 2023)"
+      },
+      "url": "https://doi.org/10.4000/mediterranee.14364",
+      "date": "2023"
+    },
+    "penzo-parade": {
+      "title": {
+        "en": "Penzo, Barche e navi da parata: bissone, peote, bucintori",
+        "it": "Penzo, Barche e navi da parata: bissone, peote, bucintori"
+      },
+      "url": "https://www.veniceboats.com/it-flotta-barche-e-navi-da-parata.htm"
+    },
+    "penzo-sandoli": {
+      "title": {
+        "en": "Penzo, the sandolo family",
+        "it": "Penzo, la famiglia del sandolo"
+      },
+      "url": "https://www.veniceboats.com/it-flotta-barche-sandoli.htm"
+    },
+    "penzo-fluviali": {
+      "title": {
+        "en": "Penzo, river boats: burcio, burchiello, barca da Padova",
+        "it": "Penzo, barche fluviali: burcio, burchiello, barca da Padova"
+      },
+      "url": "https://www.veniceboats.com/it-flotta-barche-fluviali.htm"
+    },
+    "penzo-carico": {
+      "title": {
+        "en": "Penzo, cargo and fishing boats, with the tartana",
+        "it": "Penzo, barche da carico e da pesca, con la tartana"
+      },
+      "url": "https://www.veniceboats.com/it-flotta-barche-carico-pesca.htm"
+    },
+    "penzo-sottili": {
+      "title": {
+        "en": "Penzo, oared ships: galleys, galleasses, fuste",
+        "it": "Penzo, navi sottili: galee, galeazze, fuste"
+      },
+      "url": "https://www.veniceboats.com/it-flotta-navi-navi-sottili.htm"
+    },
+    "penzo-casa-bucintoro": {
+      "title": {
+        "en": "Penzo, the Bucintoro reconstruction and the Casa del Bucintoro",
+        "it": "Penzo, la ricostruzione del Bucintoro e la Casa del Bucintoro"
+      },
+      "url": "https://www.veniceboats.com/bucintoro-quelli-che-erano-a-favore.htm"
+    },
+    "veneziamuseo-fregate": {
+      "title": {
+        "en": "Veneziamuseo, Venetian frigates",
+        "it": "Veneziamuseo, fregate veneziane"
+      },
+      "url": "https://www.veneziamuseo.it/arsenal/schede_arsenal/fregate.htm"
+    },
+    "arzana-bucintoro": {
+      "title": {
+        "en": "Arzanà, Il Bucintoro",
+        "it": "Arzanà, Il Bucintoro"
+      },
+      "url": "https://arzana.org/lo-statuto/il-bucintoro/"
+    },
+    "itwiki-bucintoro": {
+      "title": {
+        "en": "Bucintoro (Italian Wikipedia)",
+        "it": "Bucintoro (Wikipedia in italiano)"
+      },
+      "url": "https://it.wikipedia.org/wiki/Bucintoro"
+    },
+    "enwiki-san-lorenzo-class": {
+      "title": {
+        "en": "San Lorenzo Zustinian-class ship of the line (English Wikipedia)",
+        "it": "Classe di vascelli San Lorenzo Zustinian (Wikipedia in inglese)"
+      },
+      "url": "https://en.wikipedia.org/wiki/San_Lorenzo_Zustinian-class_ship_of_the_line"
+    }
+  },
+  "types": {
+    "gondola-felze": {
+      "name": {
+        "en": "gondola with felze",
+        "it": "gondola con felze"
+      },
+      "description": {
+        "en": "The black baroque gondola of the early 18th century, about 8.5 m long and still symmetrical in plan, with an iron at the bow and a removable black cabin, the felze.",
+        "it": "La gondola nera barocca del primo Settecento, lunga circa 8,5 m e ancora simmetrica in pianta, con il ferro a prua e la cabina nera smontabile, il felze."
+      },
+      "years": [1709, 1765],
+      "form": {
+        "hull": "gondola",
+        "lengthM": 8.5,
+        "beamM": 1.6,
+        "freeboardM": 0.25,
+        "bowRiseM": 0.75,
+        "sternRiseM": 0.6,
+        "deckhouses": [
+          { "from": 0.36, "to": 0.6, "widthShare": 0.8, "heightM": 1.05, "colour": "#161413" }
+        ],
+        "colours": { "hull": "#1c1a18" }
+      },
+      "grades": {
+        "footprint": {
+          "grade": "B",
+          "reason": {
+            "en": "Carli Rubbi (1709) gives 24 by 5 Venetian feet, 8.5 × 1.75 m, and Camuffo measures Canaletto’s gondolas at 8 ± 1 m by 1.5 ± 0.15 m. The hull is drawn at 8.5 × 1.6 m.",
+            "it": "Carli Rubbi (1709) indica 24 piedi veneti per 5, cioè 8,5 × 1,75 m, e Camuffo misura le gondole di Canaletto in 8 ± 1 m per 1,5 ± 0,15 m. Lo scafo è disegnato di 8,5 × 1,6 m."
+          },
+          "sourceIds": ["camuffo-2023", "canaletto-stonemason"]
+        },
+        "height": {
+          "grade": "C",
+          "reason": {
+            "en": "Camuffo measures a hull depth of 60 ± 6 cm in Canaletto and takes the draught as three fifths of the depth, which leaves about 0.25 m above the water. The raised ends and the felze, about 1 m high, are scaled from Canaletto’s views.",
+            "it": "Camuffo misura in Canaletto un’altezza di scafo di 60 ± 6 cm e calcola il pescaggio in tre quinti dell’altezza: restano circa 0,25 m sopra l’acqua. Le estremità rialzate e il felze, alto circa 1 m, sono proporzionati sulle vedute di Canaletto."
+          },
+          "sourceIds": ["camuffo-2023", "canaletto-stonemason"]
+        },
+        "appearance": {
+          "grade": "B",
+          "reason": {
+            "en": "Canaletto paints the hull and the felze black in The Stonemason’s Yard and on the Rio dei Mendicanti. Camuffo describes the 18th-century felze as a wooden frame covered in black wool, with side windows and curtains.",
+            "it": "Canaletto dipinge nero lo scafo e il felze nel Cantiere dei tagliapietra e nel Rio dei Mendicanti. Camuffo descrive il felze settecentesco come un telaio di legno rivestito di lana nera, con finestrini laterali e tendine."
+          },
+          "sourceIds": ["canaletto-stonemason", "canaletto-mendicanti", "camuffo-2023"]
+        },
+        "date": {
+          "grade": "B",
+          "reason": {
+            "en": "Camuffo dates this baroque type from Carli Rubbi’s measurements of 1709 to Tiepolo’s gondolas of 1765. Canaletto’s views of the 1720s show it.",
+            "it": "Camuffo data questo tipo barocco dalle misure di Carli Rubbi del 1709 alle gondole di Tiepolo del 1765. Le vedute di Canaletto degli anni Venti lo mostrano."
+          },
+          "sourceIds": ["camuffo-2023", "canaletto-balbi"]
+        }
+      }
+    },
+    "gondola": {
+      "name": {
+        "en": "gondola without felze",
+        "it": "gondola senza felze"
+      },
+      "description": {
+        "en": "The same black gondola with its cabin taken off. Canaletto paints about half the gondolas on the Grand Canal this way.",
+        "it": "La stessa gondola nera senza la cabina. Canaletto dipinge così circa metà delle gondole sul Canal Grande."
+      },
+      "years": [1709, 1765],
+      "form": {
+        "hull": "gondola",
+        "lengthM": 8.5,
+        "beamM": 1.6,
+        "freeboardM": 0.25,
+        "bowRiseM": 0.75,
+        "sternRiseM": 0.6,
+        "colours": { "hull": "#1c1a18" }
+      },
+      "grades": {
+        "footprint": {
+          "grade": "B",
+          "reason": {
+            "en": "Carli Rubbi (1709) gives 24 by 5 Venetian feet, 8.5 × 1.75 m, and Camuffo measures Canaletto’s gondolas at 8 ± 1 m by 1.5 ± 0.15 m. The hull is drawn at 8.5 × 1.6 m.",
+            "it": "Carli Rubbi (1709) indica 24 piedi veneti per 5, cioè 8,5 × 1,75 m, e Camuffo misura le gondole di Canaletto in 8 ± 1 m per 1,5 ± 0,15 m. Lo scafo è disegnato di 8,5 × 1,6 m."
+          },
+          "sourceIds": ["camuffo-2023", "canaletto-balbi"]
+        },
+        "height": {
+          "grade": "C",
+          "reason": {
+            "en": "Camuffo measures a hull depth of 60 ± 6 cm in Canaletto and takes the draught as three fifths of the depth, which leaves about 0.25 m above the water. The raised ends are scaled from Canaletto’s views.",
+            "it": "Camuffo misura in Canaletto un’altezza di scafo di 60 ± 6 cm e calcola il pescaggio in tre quinti dell’altezza: restano circa 0,25 m sopra l’acqua. Le estremità rialzate sono proporzionate sulle vedute di Canaletto."
+          },
+          "sourceIds": ["camuffo-2023", "canaletto-balbi"]
+        },
+        "appearance": {
+          "grade": "B",
+          "reason": {
+            "en": "Canaletto paints black gondolas without a felze beside those with one, on the Grand Canal and the Rio dei Mendicanti (1721–24).",
+            "it": "Canaletto dipinge gondole nere senza felze accanto a quelle che lo hanno, sul Canal Grande e sul rio dei Mendicanti (1721–24)."
+          },
+          "sourceIds": ["canaletto-balbi", "canaletto-mendicanti"]
+        },
+        "date": {
+          "grade": "B",
+          "reason": {
+            "en": "Camuffo dates this baroque type from Carli Rubbi’s measurements of 1709 to Tiepolo’s gondolas of 1765. Canaletto’s views of the 1720s show it.",
+            "it": "Camuffo data questo tipo barocco dalle misure di Carli Rubbi del 1709 alle gondole di Tiepolo del 1765. Le vedute di Canaletto degli anni Venti lo mostrano."
+          },
+          "sourceIds": ["camuffo-2023", "canaletto-balbi"]
+        }
+      }
+    },
+    "sandolo": {
+      "name": {
+        "en": "small rowing boat (sandolo or batela)",
+        "it": "barchetta a remi (sandolo o batela)"
+      },
+      "description": {
+        "en": "A small open boat with a flat bottom and a raked bow, rowed standing, that carried goods and people about the canals.",
+        "it": "Una piccola barca aperta a fondo piatto con la prua slanciata, vogata in piedi, che portava merci e persone per i canali."
+      },
+      "years": [1703, 1734],
+      "form": {
+        "hull": "flat",
+        "lengthM": 7.5,
+        "beamM": 1.4,
+        "freeboardM": 0.25,
+        "colours": { "hull": "#2e2925" }
+      },
+      "grades": {
+        "footprint": {
+          "grade": "C",
+          "reason": {
+            "en": "Penzo gives 5–9 m for the sandolo family, and his surveyed examples are 1.15–1.84 m wide. The boat is drawn at 7.5 × 1.4 m, about the size of Canaletto’s small boats beside his gondolas.",
+            "it": "Penzo indica 5–9 m per la famiglia del sandolo, e gli esemplari che ha rilevato sono larghi 1,15–1,84 m. La barca è disegnata di 7,5 × 1,4 m, circa la misura delle barchette di Canaletto accanto alle sue gondole."
+          },
+          "sourceIds": ["penzo-sandoli", "canaletto-mendicanti"]
+        },
+        "height": {
+          "grade": "C",
+          "reason": {
+            "en": "Penzo’s surveyed sandoli are 0.30–0.44 m deep. With a light load about 0.25 m stands above the water.",
+            "it": "I sandoli rilevati da Penzo sono alti 0,30–0,44 m. Con poco carico ne restano circa 0,25 m sopra l’acqua."
+          },
+          "sourceIds": ["penzo-sandoli"]
+        },
+        "appearance": {
+          "grade": "B",
+          "reason": {
+            "en": "Canaletto paints the small open boats on the Rio dei Mendicanti and at the Riva degli Schiavoni in dark pitched brown.",
+            "it": "Canaletto dipinge di un bruno scuro, di pece, le barchette aperte del rio dei Mendicanti e della Riva degli Schiavoni."
+          },
+          "sourceIds": ["canaletto-mendicanti", "canaletto-riva-khm"]
+        },
+        "date": {
+          "grade": "B",
+          "reason": {
+            "en": "Carlevarijs’s etching of the Dogana (1703) and Canaletto’s views of the 1720s and 1730s show small open rowing boats of this kind.",
+            "it": "L’acquaforte della Dogana di Carlevarijs (1703) e le vedute di Canaletto degli anni Venti e Trenta mostrano barchette a remi aperte di questo tipo."
+          },
+          "sourceIds": ["carlevarijs-dogana", "canaletto-mendicanti", "canaletto-bucintoro-rc"]
+        }
+      }
+    },
+    "burchio": {
+      "name": {
+        "en": "burchio (cargo barge)",
+        "it": "burchio (barca da carico)"
+      },
+      "description": {
+        "en": "The large flat-bottomed cargo barge of the rivers and the lagoon, rowed or sailed with one mast forward. Canaletto paints them laden with hay below the Rialto.",
+        "it": "La grande barca da carico a fondo piatto dei fiumi e della laguna, a remi o a vela con un albero a prua. Canaletto la dipinge carica di fieno sotto Rialto."
+      },
+      "years": [1721, 1902],
+      "form": {
+        "hull": "flat",
+        "lengthM": 20,
+        "beamM": 4.5,
+        "freeboardM": 0.6,
+        "deckhouses": [
+          { "from": 0.3, "to": 0.72, "widthShare": 0.85, "heightM": 0.9, "colour": "#8c7550" }
+        ],
+        "masts": [
+          { "at": 0.78, "heightM": 12, "rig": "lug", "yardM": 8 }
+        ],
+        "colours": { "hull": "#2a241e", "rig": "#4a3a2a" }
+      },
+      "grades": {
+        "footprint": {
+          "grade": "C",
+          "reason": {
+            "en": "Penzo gives burchi up to 30 m long. River boats of the same build measure 16.4 × 3.68 m and 19.25 × 4.19 m (the burchiello and the barca da Padova, after Sanfermo, 1821), so the barge is drawn at 20 × 4.5 m in the same proportion.",
+            "it": "Penzo indica burchi lunghi fino a 30 m. Barche fluviali della stessa costruzione misurano 16,4 × 3,68 m e 19,25 × 4,19 m (il burchiello e la barca da Padova, da Sanfermo, 1821): il burchio è quindi disegnato di 20 × 4,5 m nelle stesse proporzioni."
+          },
+          "sourceIds": ["penzo-fluviali"]
+        },
+        "height": {
+          "grade": "C",
+          "reason": {
+            "en": "The burchiello’s side is 1.12 m high and it draws 0.29–0.8 m, so a laden barge shows about 0.6 m. The mast, its yard and the stacked cargo are scaled from Canaletto’s view.",
+            "it": "La fiancata del burchiello è alta 1,12 m e pesca 0,29–0,8 m: un burchio carico mostra quindi circa 0,6 m. L’albero, il pennone e il carico ammucchiato sono proporzionati sulla veduta di Canaletto."
+          },
+          "sourceIds": ["penzo-fluviali", "canaletto-balbi"]
+        },
+        "appearance": {
+          "grade": "B",
+          "reason": {
+            "en": "Canaletto paints the barges below the Rialto with dark hulls, one mast with its sail furled, and cargoes of hay under matting.",
+            "it": "Canaletto dipinge i burchi sotto Rialto con lo scafo scuro, un albero con la vela serrata e carichi di fieno coperti di stuoie."
+          },
+          "sourceIds": ["canaletto-balbi"]
+        },
+        "date": {
+          "grade": "B",
+          "reason": {
+            "en": "Canaletto’s Grand Canal view of 1721–24 shows them, and Penzo shows a burchio under sail in the basin of San Marco in 1902.",
+            "it": "La veduta del Canal Grande di Canaletto del 1721–24 li mostra, e Penzo pubblica un burchio a vela nel bacino di San Marco nel 1902."
+          },
+          "sourceIds": ["canaletto-balbi", "penzo-fluviali"]
+        }
+      }
+    },
+    "peota": {
+      "name": {
+        "en": "peota",
+        "it": "peota"
+      },
+      "description": {
+        "en": "A long boat rowed by eight oarsmen, with a cabin amidships, used by the rich for outings on the lagoon, regattas and state occasions.",
+        "it": "Una lunga barca a otto vogatori, con la cabina al centro, usata dai ricchi per le gite in laguna, le regate e le cerimonie di Stato."
+      },
+      "years": [1711, 1734],
+      "form": {
+        "hull": "gondola",
+        "lengthM": 15.6,
+        "beamM": 2.8,
+        "freeboardM": 0.5,
+        "bowRiseM": 0.6,
+        "sternRiseM": 0.8,
+        "deckhouses": [
+          { "from": 0.35, "to": 0.68, "widthShare": 0.8, "heightM": 1.4, "colour": "#d06a2c" }
+        ],
+        "colours": { "hull": "#2a1d18" }
+      },
+      "grades": {
+        "footprint": {
+          "grade": "A",
+          "reason": {
+            "en": "The peota built on Burano in 1730 for Charles Emmanuel III of Savoy survives in Turin and measures 15.57 × 2.8 m (Penzo). The boat is drawn at that size.",
+            "it": "La peota costruita a Burano nel 1730 per Carlo Emanuele III di Savoia si conserva a Torino e misura 15,57 × 2,8 m (Penzo). La barca è disegnata in questa misura."
+          },
+          "sourceIds": ["penzo-parade"]
+        },
+        "height": {
+          "grade": "C",
+          "reason": {
+            "en": "The Savoy peota is 0.96 m deep, so about 0.5 m stands above the water with its crew aboard. The cabin, about 1.4 m high, is scaled from Canaletto’s view.",
+            "it": "La peota Savoia è alta 0,96 m: con l’equipaggio a bordo ne restano circa 0,5 m sopra l’acqua. La cabina, alta circa 1,4 m, è proporzionata sulla veduta di Canaletto."
+          },
+          "sourceIds": ["penzo-parade", "canaletto-bucintoro-rc"]
+        },
+        "appearance": {
+          "grade": "B",
+          "reason": {
+            "en": "Canaletto paints a peota beside the Bucintoro with a dark hull and an orange-red cloth over its cabin (c. 1733–34).",
+            "it": "Canaletto dipinge una peota accanto al Bucintoro con lo scafo scuro e un panno rosso aranciato sulla cabina (1733–34 circa)."
+          },
+          "sourceIds": ["canaletto-bucintoro-rc"]
+        },
+        "date": {
+          "grade": "B",
+          "reason": {
+            "en": "Carlevarijs’s regatta of 1711 is crowded with peote, and the Savoy peota was built in 1730.",
+            "it": "La regata di Carlevarijs del 1711 è affollata di peote, e la peota Savoia fu costruita nel 1730."
+          },
+          "sourceIds": ["carlevarijs-regatta", "penzo-parade"]
+        }
+      }
+    },
+    "burchiello": {
+      "name": {
+        "en": "burchiello (Brenta passenger boat)",
+        "it": "burchiello"
+      },
+      "description": {
+        "en": "The passenger boat between Venice and Padua by the Brenta: a smaller, finer burchio with a decorated box cabin, rowed across the lagoon by two oarsmen.",
+        "it": "La barca passeggeri tra Venezia e Padova lungo il Brenta: un burchio più piccolo e raffinato con una cabina a cassone decorata, vogato da due barcaroli attraverso la laguna."
+      },
+      "years": [1711, 1821],
+      "form": {
+        "hull": "flat",
+        "lengthM": 16.4,
+        "beamM": 3.68,
+        "freeboardM": 0.6,
+        "deckhouses": [
+          { "from": 0.2, "to": 0.8, "widthShare": 0.85, "heightM": 1.8, "colour": "#5a3a2a" }
+        ],
+        "colours": { "hull": "#2a2420" }
+      },
+      "grades": {
+        "footprint": {
+          "grade": "C",
+          "reason": {
+            "en": "Sanfermo (1821, after Penzo) measures the four-balcony burchiello at 16.4 × 3.68 m. Nothing shows that the boats of 1729 differed, but the figures are a century later.",
+            "it": "Sanfermo (1821, da Penzo) misura il burchiello a quattro poggioli in 16,4 × 3,68 m. Nulla indica che le barche del 1729 fossero diverse, ma le misure sono di un secolo dopo."
+          },
+          "sourceIds": ["penzo-fluviali"]
+        },
+        "height": {
+          "grade": "C",
+          "reason": {
+            "en": "Sanfermo gives a side 1.12 m high, a draught of 0.29–0.8 m and a cabin 2.5 m high. The hull shows about 0.6 m and the cabin rises about 1.8 m above it.",
+            "it": "Sanfermo indica una fiancata alta 1,12 m, un pescaggio di 0,29–0,8 m e una cabina alta 2,5 m. Lo scafo emerge di circa 0,6 m e la cabina si alza di circa 1,8 m sopra di esso."
+          },
+          "sourceIds": ["penzo-fluviali"]
+        },
+        "appearance": {
+          "grade": "D",
+          "reason": {
+            "en": "No colour source of a burchiello was read. Goldoni (1760) calls it adorned with mirrors, carvings and paintings; the dark hull and brown cabin are placeholders.",
+            "it": "Non è stata letta alcuna fonte a colori del burchiello. Goldoni (1760) lo dice ornato di specchi, intagli e pitture; lo scafo scuro e la cabina bruna sono provvisori."
+          },
+          "sourceIds": ["penzo-fluviali"]
+        },
+        "date": {
+          "grade": "B",
+          "reason": {
+            "en": "Coronelli engraved it in 1711 and Lovisa drew it in 1717; Goldoni wrote of it in 1760 and Sanfermo described it in 1821 (all after Penzo).",
+            "it": "Coronelli lo incise nel 1711 e Lovisa lo disegnò nel 1717; Goldoni ne scrisse nel 1760 e Sanfermo lo descrisse nel 1821 (tutti da Penzo)."
+          },
+          "sourceIds": ["penzo-fluviali"]
+        }
+      }
+    },
+    "tartana": {
+      "name": {
+        "en": "tartana (lateen coaster)",
+        "it": "tartana"
+      },
+      "description": {
+        "en": "A small seagoing trader with lateen sails. After about 1719 Venetian merchants turned to tartane, polacche and other small, fast, well-armed ships.",
+        "it": "Un piccolo bastimento mercantile a vele latine. Dopo il 1719 circa i mercanti veneziani passarono a tartane, polacche e altri bastimenti piccoli, veloci e ben armati."
+      },
+      "years": [1719, 1730],
+      "form": {
+        "hull": "round",
+        "lengthM": 19.25,
+        "beamM": 4.52,
+        "freeboardM": 1.2,
+        "masts": [
+          { "at": 0.55, "heightM": 16, "rig": "lateen", "yardM": 19 },
+          { "at": 0.12, "heightM": 9, "rig": "lateen", "yardM": 9 }
+        ],
+        "colours": { "hull": "#24211d", "rig": "#5b4630" }
+      },
+      "grades": {
+        "footprint": {
+          "grade": "C",
+          "reason": {
+            "en": "Marella gives the Adriatic tartana as 55 by 13 Venetian feet, 19.25 × 4.52 m (after Penzo), without a date. It is drawn at that size.",
+            "it": "Marella indica per la tartana adriatica 55 piedi veneti per 13, cioè 19,25 × 4,52 m (da Penzo), senza data. È disegnata in questa misura."
+          },
+          "sourceIds": ["penzo-carico"]
+        },
+        "height": {
+          "grade": "C",
+          "reason": {
+            "en": "The freeboard of 1.2 m and masts of 16 and 9 m are scaled from the lateen coasters Canaletto paints at the Riva degli Schiavoni (1724–30).",
+            "it": "Il bordo libero di 1,2 m e gli alberi di 16 e 9 m sono proporzionati sui bastimenti a vela latina che Canaletto dipinge alla Riva degli Schiavoni (1724–30)."
+          },
+          "sourceIds": ["canaletto-riva-khm"]
+        },
+        "appearance": {
+          "grade": "B",
+          "reason": {
+            "en": "Canaletto paints the lateen-rigged coasters at the Riva with black pitched hulls, brown spars and pale sails furled on their yards. That they are tartane is inferred.",
+            "it": "Canaletto dipinge i bastimenti a vela latina alla Riva con lo scafo nero di pece, l’alberatura bruna e le vele chiare serrate sui pennoni. Che siano tartane è dedotto."
+          },
+          "sourceIds": ["canaletto-riva-khm"]
+        },
+        "date": {
+          "grade": "B",
+          "reason": {
+            "en": "Veneziamuseo dates the merchants’ turn to tartane to the end of the war in about 1719. Canaletto (1724–30) and Ughi (1729) show lateen and single-masted coasters in the basin and the Giudecca canal.",
+            "it": "Veneziamuseo data il passaggio dei mercanti alle tartane alla fine della guerra, intorno al 1719. Canaletto (1724–30) e Ughi (1729) mostrano bastimenti a vela latina e a un albero nel bacino e nel canale della Giudecca."
+          },
+          "sourceIds": ["veneziamuseo-fregate", "canaletto-riva-khm", "ughi-giudecca-detail"]
+        }
+      }
+    },
+    "nave": {
+      "name": {
+        "en": "ship (three-masted merchantman)",
+        "it": "nave (mercantile a tre alberi)"
+      },
+      "description": {
+        "en": "A three-masted square-rigged trading ship, Venetian or foreign, riding at anchor in the basin of San Marco or the Giudecca canal.",
+        "it": "Una nave mercantile a tre alberi con vele quadre, veneziana o straniera, alla fonda nel bacino di San Marco o nel canale della Giudecca."
+      },
+      "years": [1703, 1734],
+      "form": {
+        "hull": "round",
+        "lengthM": 28,
+        "beamM": 8,
+        "freeboardM": 2.5,
+        "deckhouses": [
+          { "from": 0, "to": 0.22, "widthShare": 0.9, "heightM": 2.2, "colour": "#9b7645" },
+          { "from": 0.86, "to": 0.98, "widthShare": 0.6, "heightM": 1.4, "colour": "#9b7645" }
+        ],
+        "masts": [
+          { "at": 0.78, "heightM": 24, "rig": "square", "yardM": 14 },
+          { "at": 0.52, "heightM": 28, "rig": "square", "yardM": 16 },
+          { "at": 0.2, "heightM": 18, "rig": "lateen", "yardM": 12 }
+        ],
+        "colours": { "hull": "#3e3326", "rig": "#4a3a2b" }
+      },
+      "grades": {
+        "footprint": {
+          "grade": "C",
+          "reason": {
+            "en": "No measured Venetian merchant hull of this date was found. Veneziamuseo records that merchant ships grew smaller after about 1719, while the navy’s frigates of 1724 measured 38.25 m on the keel, so the ship is drawn at 28 × 8 m.",
+            "it": "Non si è trovato alcuno scafo mercantile veneziano misurato di questa data. Veneziamuseo registra che le navi mercantili rimpicciolirono dopo il 1719 circa, mentre le fregate della marina del 1724 misuravano 38,25 m in colomba: la nave è quindi disegnata di 28 × 8 m."
+          },
+          "sourceIds": ["veneziamuseo-fregate"]
+        },
+        "height": {
+          "grade": "C",
+          "reason": {
+            "en": "The freeboard of 2.5 m and masts of 18–28 m are scaled from the three-masted ships Canaletto paints at anchor in the basin (1724–30).",
+            "it": "Il bordo libero di 2,5 m e gli alberi di 18–28 m sono proporzionati sulle navi a tre alberi che Canaletto dipinge alla fonda nel bacino (1724–30)."
+          },
+          "sourceIds": ["canaletto-riva-khm"]
+        },
+        "appearance": {
+          "grade": "B",
+          "reason": {
+            "en": "Canaletto paints the ships at anchor with dark hulls, ochre upper works and brown rigging (1724–30).",
+            "it": "Canaletto dipinge le navi alla fonda con lo scafo scuro, le opere morte color ocra e l’attrezzatura bruna (1724–30)."
+          },
+          "sourceIds": ["canaletto-riva-khm"]
+        },
+        "date": {
+          "grade": "B",
+          "reason": {
+            "en": "Carlevarijs (1703), Canaletto (1724–30) and Ughi (1729) all show three-masted ships in the basin of San Marco.",
+            "it": "Carlevarijs (1703), Canaletto (1724–30) e Ughi (1729) mostrano tutti navi a tre alberi nel bacino di San Marco."
+          },
+          "sourceIds": ["carlevarijs-dogana", "canaletto-riva-khm", "ughi-bacino-detail"]
+        }
+      }
+    },
+    "fregata-grossa": {
+      "name": {
+        "en": "navy frigate (fregata grossa)",
+        "it": "fregata grossa"
+      },
+      "description": {
+        "en": "A large three-masted frigate of the Venetian navy, built at the Arsenale. Ships of the Sant’Andrea class were launched in 1724 and 1730 to carry spare masts to the fleet’s bases at Cattaro and Corfu.",
+        "it": "Una grande fregata a tre alberi della marina veneziana, costruita all’Arsenale. Le navi della classe Sant’Andrea furono varate nel 1724 e nel 1730 per portare alberi di rispetto alle basi della flotta a Cattaro e Corfù."
+      },
+      "years": [1724, 1743],
+      "form": {
+        "hull": "round",
+        "lengthM": 42,
+        "beamM": 11.5,
+        "freeboardM": 4.5,
+        "deckhouses": [
+          { "from": 0, "to": 0.26, "widthShare": 0.9, "heightM": 2.4, "colour": "#8f6a3c" }
+        ],
+        "masts": [
+          { "at": 0.8, "heightM": 36, "rig": "square", "yardM": 20 },
+          { "at": 0.52, "heightM": 42, "rig": "square", "yardM": 24 },
+          { "at": 0.2, "heightM": 28, "rig": "lateen", "yardM": 16 }
+        ],
+        "colours": { "hull": "#3e3326", "rig": "#4a3a2b" }
+      },
+      "grades": {
+        "footprint": {
+          "grade": "C",
+          "reason": {
+            "en": "The Sant’Andrea class (launched 1724, 1730 and 1743) measured 110 Venetian feet on the keel and 33 in beam, 38.25 × 11.48 m (Veneziamuseo). The hull is drawn 42 m long over its ends; which ship lay in the Arsenale is not known.",
+            "it": "La classe Sant’Andrea (varata nel 1724, 1730 e 1743) misurava 110 piedi veneti in colomba e 33 al madiere, cioè 38,25 × 11,48 m (Veneziamuseo). Lo scafo è disegnato lungo 42 m fuori tutto; non si sa quale nave stesse all’Arsenale."
+          },
+          "sourceIds": ["veneziamuseo-fregate"]
+        },
+        "height": {
+          "grade": "C",
+          "reason": {
+            "en": "The class drew 5.73 m (Veneziamuseo). The freeboard of 4.5 m and masts up to 42 m are scaled; Veneziamuseo notes that Venetian masts were taller than French and English ones of the time.",
+            "it": "La classe pescava 5,73 m (Veneziamuseo). Il bordo libero di 4,5 m e gli alberi fino a 42 m sono stimati in proporzione; Veneziamuseo osserva che gli alberi veneziani erano più alti di quelli francesi e inglesi del tempo."
+          },
+          "sourceIds": ["veneziamuseo-fregate", "canaletto-arsenale"]
+        },
+        "appearance": {
+          "grade": "C",
+          "reason": {
+            "en": "Canaletto shows only this ship’s masts over the Arsenale gate. The dark hull and ochre upper works follow the ships he paints in the basin.",
+            "it": "Canaletto mostra di questa nave solo gli alberi oltre la porta dell’Arsenale. Lo scafo scuro e le opere morte color ocra seguono le navi che dipinge nel bacino."
+          },
+          "sourceIds": ["canaletto-arsenale", "canaletto-riva-khm"]
+        },
+        "date": {
+          "grade": "C",
+          "reason": {
+            "en": "Veneziamuseo, a secondary source, gives the class’s launches as 1724, 1730 and 1743, and the order of 1720 for frigates to carry spare masts to Corfu.",
+            "it": "Veneziamuseo, fonte secondaria, data i vari della classe al 1724, 1730 e 1743, e l’ordine del 1720 di fregate per portare alberi di rispetto a Corfù."
+          },
+          "sourceIds": ["veneziamuseo-fregate"]
+        }
+      }
+    },
+    "galea": {
+      "name": {
+        "en": "galley",
+        "it": "galea"
+      },
+      "description": {
+        "en": "A long, narrow war galley rowed by many oarsmen, with two lateen masts. Canaletto and Ughi both show one in the basin in the late 1720s.",
+        "it": "Una galea da guerra lunga e stretta, mossa da molti rematori, con due alberi a vela latina. Canaletto e Ughi ne mostrano entrambi una nel bacino alla fine degli anni Venti."
+      },
+      "years": [1550, 1730],
+      "form": {
+        "hull": "galley",
+        "lengthM": 42.4,
+        "beamM": 5,
+        "freeboardM": 0.9,
+        "deckhouses": [
+          { "from": 0, "to": 0.12, "widthShare": 0.85, "heightM": 1.8, "colour": "#9c3a2c" }
+        ],
+        "masts": [
+          { "at": 0.6, "heightM": 20, "rig": "lateen", "yardM": 30 },
+          { "at": 0.85, "heightM": 13, "rig": "lateen", "yardM": 18 }
+        ],
+        "colours": { "hull": "#6b3424", "rig": "#5b4630" }
+      },
+      "grades": {
+        "footprint": {
+          "grade": "C",
+          "reason": {
+            "en": "A light galley of the mid-16th century measured 122 by 14½ Venetian feet, 42.42 × 5.04 m (Theodoro de Nicolò, after Penzo). No 18th-century measurement was found, so the galley is drawn at that size.",
+            "it": "Una galea sottile della metà del Cinquecento misurava 122 piedi veneti per 14½, cioè 42,42 × 5,04 m (Theodoro de Nicolò, da Penzo). Non si è trovata alcuna misura settecentesca, perciò la galea è disegnata in questa misura."
+          },
+          "sourceIds": ["penzo-sottili"]
+        },
+        "height": {
+          "grade": "C",
+          "reason": {
+            "en": "The same galley was 1.73 m deep, so about 0.9 m stands above the water. The masts and yards are scaled from Canaletto’s galley at the Riva (1724–30).",
+            "it": "La stessa galea era alta 1,73 m al puntale: ne restano circa 0,9 m sopra l’acqua. Alberi e antenne sono proporzionati sulla galea di Canaletto alla Riva (1724–30)."
+          },
+          "sourceIds": ["penzo-sottili", "canaletto-riva-khm"]
+        },
+        "appearance": {
+          "grade": "B",
+          "reason": {
+            "en": "Canaletto paints the galley at the Riva with a red-brown hull, a carved stern under a red awning and two lateen yards (1724–30).",
+            "it": "Canaletto dipinge la galea alla Riva con lo scafo bruno rossiccio, la poppa intagliata sotto una tenda rossa e due antenne latine (1724–30)."
+          },
+          "sourceIds": ["canaletto-riva-khm"]
+        },
+        "date": {
+          "grade": "B",
+          "reason": {
+            "en": "Canaletto (1724–30) and Ughi (1729) each show a galley in the basin of San Marco.",
+            "it": "Canaletto (1724–30) e Ughi (1729) mostrano ciascuno una galea nel bacino di San Marco."
+          },
+          "sourceIds": ["canaletto-riva-khm", "ughi-bacino-detail"]
+        }
+      }
+    },
+    "bucintoro": {
+      "name": {
+        "en": "Bucintoro",
+        "it": "Bucintoro"
+      },
+      "description": {
+        "en": "The doge’s state barge, the last of its line, ordered in 1719, built at the Arsenale and first used on Ascension Day 1729. The French broke it up in 1798.",
+        "it": "La nave di Stato del doge, l’ultima della sua serie, ordinata nel 1719, costruita all’Arsenale e usata per la prima volta alla Sensa del 1729. I francesi la distrussero nel 1798."
+      },
+      "years": [1728, 1798],
+      "form": {
+        "hull": "galley",
+        "lengthM": 34.8,
+        "beamM": 7.3,
+        "freeboardM": 2.6,
+        "sternRiseM": 1.5,
+        "deckhouses": [
+          { "from": 0.08, "to": 0.9, "widthShare": 0.9, "heightM": 3.2, "colour": "#a0201c" }
+        ],
+        "colours": { "hull": "#9a6e28" }
+      },
+      "grades": {
+        "footprint": {
+          "grade": "B",
+          "reason": {
+            "en": "Penzo and Arzanà give 100 by 21 Venetian feet, 34.8 × 7.3 m, with an upper hall 22.6 m long. Canaletto’s view of c. 1733–34 shows the long two-decked hull.",
+            "it": "Penzo e Arzanà indicano 100 piedi veneti per 21, cioè 34,8 × 7,3 m, con una sala superiore lunga 22,6 m. La veduta di Canaletto del 1733–34 circa mostra il lungo scafo a due ponti."
+          },
+          "sourceIds": ["penzo-parade", "arzana-bucintoro", "canaletto-bucintoro-rc"]
+        },
+        "height": {
+          "grade": "C",
+          "reason": {
+            "en": "Arzanà gives a height of 8.35 m. It is drawn with 2.6 m of freeboard and a canopy 3.2 m high, scaled from Canaletto’s view.",
+            "it": "Arzanà indica un’altezza di 8,35 m. È disegnato con 2,6 m di bordo libero e un tiemo alto 3,2 m, proporzionati sulla veduta di Canaletto."
+          },
+          "sourceIds": ["arzana-bucintoro", "canaletto-bucintoro-rc"]
+        },
+        "appearance": {
+          "grade": "B",
+          "reason": {
+            "en": "Canaletto paints the hull gilded and the canopy of the upper deck red (c. 1733–34). Arzanà records 90 seats in red velvet.",
+            "it": "Canaletto dipinge lo scafo dorato e rosso il tiemo del ponte superiore (1733–34 circa). Arzanà ricorda 90 seggi di velluto rosso."
+          },
+          "sourceIds": ["canaletto-bucintoro-rc", "arzana-bucintoro"]
+        },
+        "date": {
+          "grade": "C",
+          "reason": {
+            "en": "Penzo dates its launch to 12 January 1728; Arzanà has Doge Alvise Mocenigo inaugurate it at Ascension 1729, and both Arzanà and Italian Wikipedia date its destruction to 9 January 1798. All are secondary.",
+            "it": "Penzo ne data il varo al 12 gennaio 1728; secondo Arzanà il doge Alvise Mocenigo lo inaugurò alla Sensa del 1729, e Arzanà e Wikipedia in italiano ne datano la distruzione al 9 gennaio 1798. Sono tutte fonti secondarie."
+          },
+          "sourceIds": ["penzo-parade", "arzana-bucintoro", "itwiki-bucintoro"]
+        }
+      }
+    }
+  },
+  "moored": {
+    "rio": {
+      "per100m": [1, 2, 4],
+      "mix": { "gondola-felze": 0.2, "gondola": 0.3, "sandolo": 0.5 }
+    },
+    "canal": {
+      "per100m": [0.8, 1.5, 3],
+      "mix": { "gondola-felze": 0.3, "gondola": 0.25, "sandolo": 0.1, "burchio": 0.35 }
+    },
+    "open": {
+      "per100m": [0.5, 2, 4],
+      "mix": { "gondola-felze": 0.15, "gondola": 0.15, "sandolo": 0.15, "burchio": 0.25, "tartana": 0.25, "burchiello": 0.05 }
+    },
+    "grade": "C",
+    "reason": {
+      "en": "Counted on dated views: about 7 boats on some 350 m of bank on the Rio dei Mendicanti (2 per 100 m), about 25 on 1.8 km of Grand Canal bank below the Rialto (1.4), and about 20 on 500 m of the Riva degli Schiavoni (4). Fewer lie at other open banks, so the working value there is 2.",
+      "it": "Contate sulle vedute datate: circa 7 barche su circa 350 m di riva nel rio dei Mendicanti (2 ogni 100 m), circa 25 su 1,8 km di riva del Canal Grande sotto Rialto (1,4) e circa 20 su 500 m di Riva degli Schiavoni (4). Lungo le altre rive sull’acqua aperta ce ne sono meno, perciò il valore di lavoro è 2."
+    },
+    "sourceIds": ["canaletto-mendicanti", "canaletto-balbi", "canaletto-stonemason", "canaletto-riva-khm", "canaletto-bacino-cardiff"]
+  },
+  "underWay": {
+    "rio": {
+      "count": [80, 160, 400],
+      "mix": { "gondola-felze": 0.25, "gondola": 0.35, "sandolo": 0.4 }
+    },
+    "canal": {
+      "count": [20, 40, 60],
+      "mix": { "gondola-felze": 0.3, "gondola": 0.35, "sandolo": 0.15, "burchio": 0.15, "peota": 0.05 }
+    },
+    "open": {
+      "count": [30, 60, 170],
+      "mix": { "gondola-felze": 0.2, "gondola": 0.3, "sandolo": 0.2, "burchio": 0.15, "burchiello": 0.05, "peota": 0.05, "tartana": 0.05 }
+    },
+    "grade": "C",
+    "reason": {
+      "en": "Canaletto paints about 4 boats under way on 175 m of the Rio dei Mendicanti, 7 on a kilometre of the Grand Canal and 5–8 in each view of the basin. His views pick busy places, so the counts are scaled down: one in ten of the boats moored in the rios, 40 on the 6 km of canal and 60 on open water.",
+      "it": "Canaletto dipinge circa 4 barche in movimento su 175 m del rio dei Mendicanti, 7 su un chilometro di Canal Grande e 5–8 in ogni veduta del bacino. Le sue vedute scelgono luoghi animati, perciò i numeri sono ridotti: una barca su dieci di quelle ormeggiate nei rii, 40 sui 6 km di canale e 60 sull’acqua aperta."
+    },
+    "sourceIds": ["canaletto-mendicanti", "canaletto-balbi", "canaletto-riva-khm", "canaletto-bacino-cardiff"]
+  },
+  "berths": [
+    {
+      "id": "c1729-nave-riva-schiavoni",
+      "type": "nave",
+      "coordinate": [12.344211, 45.43254],
+      "bearing": 300,
+      "position": {
+        "grade": "C",
+        "reason": {
+          "en": "Ughi draws a large three-masted ship at anchor off the Riva degli Schiavoni, and Canaletto paints ships at anchor in this part of the basin (1724–30). The plan’s ships are decorative and its registration has a 68 m P90, so the place is approximate.",
+          "it": "Ughi disegna una grande nave a tre alberi alla fonda davanti alla Riva degli Schiavoni, e Canaletto dipinge navi alla fonda in questa parte del bacino (1724–30). Le navi della pianta sono decorative e la sua georeferenziazione ha un P90 di 68 m, perciò il luogo è approssimato."
+        },
+        "sourceIds": ["ughi-bacino-detail", "canaletto-riva-khm"]
+      }
+    },
+    {
+      "id": "c1729-nave-bacino",
+      "type": "nave",
+      "coordinate": [12.345931, 45.431032],
+      "bearing": 300,
+      "position": {
+        "grade": "C",
+        "reason": {
+          "en": "Ughi draws a three-masted ship at anchor in the middle of the basin. The plan’s ships are decorative and its registration has a 68 m P90, so the place is approximate.",
+          "it": "Ughi disegna una nave a tre alberi alla fonda in mezzo al bacino. Le navi della pianta sono decorative e la sua georeferenziazione ha un P90 di 68 m, perciò il luogo è approssimato."
+        },
+        "sourceIds": ["ughi-bacino-detail"]
+      }
+    },
+    {
+      "id": "c1729-nave-san-giorgio",
+      "type": "nave",
+      "coordinate": [12.342237, 45.430676],
+      "bearing": 300,
+      "position": {
+        "grade": "C",
+        "reason": {
+          "en": "Ughi draws a three-masted ship at anchor north-west of San Giorgio Maggiore. The plan’s ships are decorative and its registration has a 68 m P90, so the place is approximate.",
+          "it": "Ughi disegna una nave a tre alberi alla fonda a nord-ovest di San Giorgio Maggiore. Le navi della pianta sono decorative e la sua georeferenziazione ha un P90 di 68 m, perciò il luogo è approssimato."
+        },
+        "sourceIds": ["ughi-bacino-detail"]
+      }
+    },
+    {
+      "id": "c1729-tartana-bacino",
+      "type": "tartana",
+      "coordinate": [12.348053, 45.430213],
+      "bearing": 300,
+      "position": {
+        "grade": "C",
+        "reason": {
+          "en": "Ughi draws a two-masted lateen vessel at anchor in the eastern basin. The plan’s ships are decorative and its registration has a 68 m P90, so the place is approximate.",
+          "it": "Ughi disegna un bastimento a due alberi con vele latine alla fonda nella parte orientale del bacino. Le navi della pianta sono decorative e la sua georeferenziazione ha un P90 di 68 m, perciò il luogo è approssimato."
+        },
+        "sourceIds": ["ughi-bacino-detail"]
+      }
+    },
+    {
+      "id": "c1729-nave-castello",
+      "type": "nave",
+      "coordinate": [12.351819, 45.428846],
+      "bearing": 300,
+      "position": {
+        "grade": "C",
+        "reason": {
+          "en": "Ughi draws a three-masted ship at anchor off the Castello shore, south of the shipwrights’ yards he labels Squeri da Nave. The plan’s ships are decorative, so the place is approximate.",
+          "it": "Ughi disegna una nave a tre alberi alla fonda davanti alla riva di Castello, a sud dei cantieri che indica come Squeri da Nave. Le navi della pianta sono decorative, perciò il luogo è approssimato."
+        },
+        "sourceIds": ["ughi-bacino-detail"]
+      }
+    },
+    {
+      "id": "c1729-galea-ca-di-dio",
+      "type": "galea",
+      "coordinate": [12.3478, 45.433],
+      "bearing": 290,
+      "position": {
+        "grade": "C",
+        "reason": {
+          "en": "Canaletto paints a galley moored a little off the eastern Riva degli Schiavoni, looking west along the Riva from its eastern end (1724–30), and Ughi draws one further out off the Arsenale canal. It is placed about 35 m off the Riva at the Ca’ di Dio, heading west as Canaletto shows it.",
+          "it": "Canaletto dipinge una galea ormeggiata poco al largo della Riva degli Schiavoni orientale, guardando verso ovest lungo la Riva dalla sua estremità orientale (1724–30), e Ughi ne disegna una più al largo, davanti al rio dell’Arsenale. È posta a circa 35 m dalla Riva alla Ca’ di Dio, con la prua a ovest come la mostra Canaletto."
+        },
+        "sourceIds": ["canaletto-riva-khm", "ughi-bacino-detail"]
+      }
+    },
+    {
+      "id": "c1729-tartana-giudecca-1",
+      "type": "tartana",
+      "coordinate": [12.324835, 45.4289],
+      "bearing": 280,
+      "position": {
+        "grade": "C",
+        "reason": {
+          "en": "Ughi draws a single-masted vessel at anchor in the Giudecca canal off the Zattere. Its rig is too summary to name the type, and the plan’s ships are decorative, so the vessel and its place are approximate.",
+          "it": "Ughi disegna un bastimento a un albero alla fonda nel canale della Giudecca davanti alle Zattere. L’attrezzatura è troppo sommaria per riconoscerne il tipo e le navi della pianta sono decorative, perciò il bastimento e il luogo sono approssimati."
+        },
+        "sourceIds": ["ughi-giudecca-detail"]
+      }
+    },
+    {
+      "id": "c1729-tartana-giudecca-2",
+      "type": "tartana",
+      "coordinate": [12.328244, 45.428141],
+      "bearing": 280,
+      "position": {
+        "grade": "C",
+        "reason": {
+          "en": "Ughi draws a single-masted vessel at anchor in mid-channel of the Giudecca canal. Its rig is too summary to name the type, and the plan’s ships are decorative, so the vessel and its place are approximate.",
+          "it": "Ughi disegna un bastimento a un albero alla fonda a metà del canale della Giudecca. L’attrezzatura è troppo sommaria per riconoscerne il tipo e le navi della pianta sono decorative, perciò il bastimento e il luogo sono approssimati."
+        },
+        "sourceIds": ["ughi-giudecca-detail"]
+      }
+    },
+    {
+      "id": "c1729-tartana-giudecca-3",
+      "type": "tartana",
+      "coordinate": [12.332105, 45.42748],
+      "bearing": 280,
+      "position": {
+        "grade": "C",
+        "reason": {
+          "en": "Ughi draws a single-masted vessel at anchor in the eastern Giudecca canal. Its rig is too summary to name the type, and the plan’s ships are decorative, so the vessel and its place are approximate.",
+          "it": "Ughi disegna un bastimento a un albero alla fonda nella parte orientale del canale della Giudecca. L’attrezzatura è troppo sommaria per riconoscerne il tipo e le navi della pianta sono decorative, perciò il bastimento e il luogo sono approssimati."
+        },
+        "sourceIds": ["ughi-giudecca-detail"]
+      }
+    },
+    {
+      "id": "c1729-tartana-giudecca-4",
+      "type": "tartana",
+      "coordinate": [12.325751, 45.427365],
+      "bearing": 280,
+      "position": {
+        "grade": "C",
+        "reason": {
+          "en": "Ughi draws a single-masted vessel at anchor in the Giudecca canal, nearer the Giudecca than the Zattere. Its rig is too summary to name the type, and the plan’s ships are decorative, so the vessel and its place are approximate.",
+          "it": "Ughi disegna un bastimento a un albero alla fonda nel canale della Giudecca, più vicino alla Giudecca che alle Zattere. L’attrezzatura è troppo sommaria per riconoscerne il tipo e le navi della pianta sono decorative, perciò il bastimento e il luogo sono approssimati."
+        },
+        "sourceIds": ["ughi-giudecca-detail"]
+      }
+    },
+    {
+      "id": "c1729-tartana-giudecca-5",
+      "type": "tartana",
+      "coordinate": [12.329824, 45.426518],
+      "bearing": 280,
+      "position": {
+        "grade": "C",
+        "reason": {
+          "en": "Ughi draws a single-masted vessel at anchor in the Giudecca canal off the Giudecca. Its rig is too summary to name the type, and the plan’s ships are decorative, so the vessel and its place are approximate.",
+          "it": "Ughi disegna un bastimento a un albero alla fonda nel canale della Giudecca davanti alla Giudecca. L’attrezzatura è troppo sommaria per riconoscerne il tipo e le navi della pianta sono decorative, perciò il bastimento e il luogo sono approssimati."
+        },
+        "sourceIds": ["ughi-giudecca-detail"]
+      }
+    },
+    {
+      "id": "c1729-tartana-giudecca-6",
+      "type": "tartana",
+      "coordinate": [12.333642, 45.4262],
+      "bearing": 280,
+      "position": {
+        "grade": "C",
+        "reason": {
+          "en": "Ughi draws a single-masted vessel at anchor in the Giudecca canal, east of the Redentore. Its rig is too summary to name the type, and the plan’s ships are decorative, so the vessel and its place are approximate.",
+          "it": "Ughi disegna un bastimento a un albero alla fonda nel canale della Giudecca, a est del Redentore. L’attrezzatura è troppo sommaria per riconoscerne il tipo e le navi della pianta sono decorative, perciò il bastimento e il luogo sono approssimati."
+        },
+        "sourceIds": ["ughi-giudecca-detail"]
+      }
+    },
+    {
+      "id": "c1729-nave-giudecca-west",
+      "type": "nave",
+      "coordinate": [12.318333, 45.429373],
+      "bearing": 280,
+      "position": {
+        "grade": "C",
+        "reason": {
+          "en": "Ughi draws a three-masted ship at anchor at the western mouth of the Giudecca canal, beside his label Punta di S. Biasio. The plan’s ships are decorative, so the place is approximate.",
+          "it": "Ughi disegna una nave a tre alberi alla fonda all’imbocco occidentale del canale della Giudecca, accanto alla scritta Punta di S. Biasio. Le navi della pianta sono decorative, perciò il luogo è approssimato."
+        },
+        "sourceIds": ["ughi-giudecca-detail"]
+      }
+    },
+    {
+      "id": "c1729-tartana-dogana",
+      "type": "tartana",
+      "coordinate": [12.336, 45.4303],
+      "bearing": 62,
+      "position": {
+        "grade": "C",
+        "reason": {
+          "en": "Carlevarijs etches a laden coaster moored alongside the customs house on its Giudecca canal side (1703). The Dogana’s use as the sea customs quay is documented; the vessel of 1729 is not.",
+          "it": "Carlevarijs incide un bastimento carico ormeggiato lungo la Dogana sul lato del canale della Giudecca (1703). L’uso della Dogana come approdo doganale per le merci di mare è documentato; il bastimento del 1729 no."
+        },
+        "sourceIds": ["carlevarijs-dogana"]
+      }
+    },
+    {
+      "id": "c1729-fregata-arsenale",
+      "type": "fregata-grossa",
+      "coordinate": [12.3535, 45.4352],
+      "bearing": 90,
+      "position": {
+        "grade": "C",
+        "reason": {
+          "en": "Canaletto paints the masts of a three-masted ship afloat beyond the Arsenale water gate (c. 1730–33). It is placed in the Arsenale Nuovo basin, the nearest the atlas draws wide enough for a ship of this size.",
+          "it": "Canaletto dipinge gli alberi di una nave a tre alberi a galla oltre la porta d’acqua dell’Arsenale (1730–33 circa). È posta nella darsena dell’Arsenale Nuovo, la più vicina che l’atlante disegni abbastanza ampia per una nave di questa misura."
+        },
+        "sourceIds": ["canaletto-arsenale", "ughi-arsenale-detail"]
+      }
+    }
+  ],
+  "exclusions": [
+    {
+      "reason": {
+        "en": "The Bucintoro is not placed. Except on Ascension Day and a few state occasions it lay dry, stripped of its fittings, inside its covered shed at the Arsenale, the Casa del Bucintoro, so an ordinary day shows none of it. Canaletto paints it at the Molo only for the festival. Its type is kept for a festival view.",
+        "it": "Il Bucintoro non è collocato. Salvo la Sensa e poche altre cerimonie di Stato stava all’asciutto, privo degli addobbi, nel suo capannone coperto all’Arsenale, la Casa del Bucintoro: in un giorno qualsiasi non se ne vede nulla. Canaletto lo dipinge al Molo solo per la festa. Il tipo resta nel registro per una veduta della festa."
+      }
+    },
+    {
+      "reason": {
+        "en": "No ship of the line is drawn. The last four of the San Lorenzo Zustinian class stood about 70% built under the Arsenale’s roofed slips through the 1720s and were launched only in 1739–46, and none of the views read for this record shows a ship of the line in the basin.",
+        "it": "Non è disegnato alcun vascello. Gli ultimi quattro della classe San Lorenzo Zustinian restarono costruiti per circa il 70% sotto gli scali coperti dell’Arsenale per tutti gli anni Venti e furono varati solo nel 1739–46, e nessuna delle vedute lette per questo registro mostra un vascello nel bacino."
+      }
+    },
+    {
+      "reason": {
+        "en": "Ughi draws the Arsenale’s basins and covered slips without vessels, and no view read shows galleys or galleasses afloat inside, so none is drawn there. The only vessel inside the Arsenale is the frigate whose masts Canaletto paints.",
+        "it": "Ughi disegna le darsene e gli scali coperti dell’Arsenale senza imbarcazioni, e nessuna veduta letta mostra galee o galeazze a galla all’interno, perciò non ve ne è disegnata alcuna. L’unica nave dentro l’Arsenale è la fregata di cui Canaletto dipinge gli alberi."
+      }
+    },
+    {
+      "reason": {
+        "en": "The peata, the trabaccolo and the bragozzo are left out. The sources read give no dimensions for the peata and no date before 1729 for the other two.",
+        "it": "Sono esclusi la peata, il trabaccolo e il bragozzo. Le fonti lette non danno misure per la peata né una data anteriore al 1729 per gli altri due."
+      }
+    }
+  ]
+}

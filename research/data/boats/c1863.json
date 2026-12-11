@@ -1,0 +1,1275 @@
+{
+  "edition": "c1863",
+  "sources": {
+    "penzo-gondola": {
+      "title": {
+        "en": "Gilberto Penzo, “Gondola”, veniceboats.com",
+        "it": "Gilberto Penzo, «Gondola», veniceboats.com"
+      },
+      "url": "https://www.veniceboats.com/it-flotta-barche-gondola.htm",
+      "date": "n.d."
+    },
+    "penzo-sandoli": {
+      "title": {
+        "en": "Gilberto Penzo, “Sandoli”, veniceboats.com",
+        "it": "Gilberto Penzo, «Sàndoli», veniceboats.com"
+      },
+      "url": "https://www.veniceboats.com/it-flotta-barche-sandoli.htm",
+      "date": "n.d."
+    },
+    "penzo-cargo-fishing": {
+      "title": {
+        "en": "Gilberto Penzo, “Cargo and fishing boats”, veniceboats.com",
+        "it": "Gilberto Penzo, «Barche da carico e da pesca», veniceboats.com"
+      },
+      "url": "https://www.veniceboats.com/it-flotta-barche-carico-pesca.htm",
+      "date": "n.d."
+    },
+    "itwiki-sandolo": {
+      "title": {
+        "en": "“Sandolo”, Italian Wikipedia",
+        "it": "«Sandolo», Wikipedia in italiano"
+      },
+      "url": "https://it.wikipedia.org/wiki/Sandolo",
+      "date": "n.d."
+    },
+    "itwiki-bragozzo": {
+      "title": {
+        "en": "“Bragozzo”, Italian Wikipedia",
+        "it": "«Bragozzo», Wikipedia in italiano"
+      },
+      "url": "https://it.wikipedia.org/wiki/Bragozzo",
+      "date": "n.d."
+    },
+    "caffi-eclipse-1842": {
+      "title": {
+        "en": "Ippolito Caffi, The eclipse of the sun at the Fondamenta Nove, July 1842",
+        "it": "Ippolito Caffi, Eclisse di sole alle Fondamenta Nove, luglio 1842"
+      },
+      "url": "https://commons.wikimedia.org/wiki/File:Ippolito_Caffi,_Eclisse_di_sole_alle_Fondamenta_Nove_(1842).jpg",
+      "date": "1842"
+    },
+    "mecklenburg-1849": {
+      "title": {
+        "en": "Ludwig Mecklenburg, the basin of San Marco from the Riva degli Schiavoni, 1849",
+        "it": "Ludwig Mecklenburg, il bacino di San Marco dalla Riva degli Schiavoni, 1849"
+      },
+      "url": "https://commons.wikimedia.org/wiki/File:Ludwig_Mecklenburg_Venedig_Blick_auf_den_Bacio_di_San_Marco.jpg",
+      "date": "1849"
+    },
+    "murray-1863": {
+      "title": {
+        "en": "Murray, Handbook for Travellers in Northern Italy, 1863, pp. 397–398",
+        "it": "Murray, Handbook for Travellers in Northern Italy, 1863, pp. 397–398"
+      },
+      "url": "https://archive.org/details/handbookfortrav24firgoog/page/397/mode/1up",
+      "date": "1863"
+    },
+    "ponti-pieta": {
+      "title": {
+        "en": "Carlo Ponti, Venezia – Molo dalla Pietà, photograph, 1860–1881, Rijksmuseum RP-F-F01002-J",
+        "it": "Carlo Ponti, Venezia – Molo dalla Pietà, fotografia, 1860–1881, Rijksmuseum RP-F-F01002-J"
+      },
+      "url": "https://hdl.handle.net/10934/RM0001.COLLECT.276821",
+      "date": "1860–1881"
+    },
+    "naya-riva-1875": {
+      "title": {
+        "en": "Carlo Naya, Riva degli Schiavoni, photograph, 1875, Städel Museum",
+        "it": "Carlo Naya, Riva degli Schiavoni, fotografia, 1875, Städel Museum"
+      },
+      "url": "https://commons.wikimedia.org/wiki/File:Venice-_The_Riva_dei_Schiavoni_(SM_stf147).png",
+      "date": "1875"
+    },
+    "naya-canonica": {
+      "title": {
+        "en": "Carlo Naya, no. 498, Rio di Canonica, photograph, before 1882",
+        "it": "Carlo Naya, n. 498, Rio di Canonica, fotografia, prima del 1882"
+      },
+      "url": "https://commons.wikimedia.org/wiki/File:Naya,_Carlo_(1816-1882)_-_n._498_-_Venezia_-_Rio_di_Canonica.jpg",
+      "date": "before 1882"
+    },
+    "naya-ognissanti": {
+      "title": {
+        "en": "Carlo Naya, no. 197, Canale d’Ognissanti, photograph, before 1882",
+        "it": "Carlo Naya, n. 197, Canale d’Ognissanti, fotografia, prima del 1882"
+      },
+      "url": "https://commons.wikimedia.org/wiki/File:Naya,_Carlo_(1816-1882)_-_n._197_-_Venezia_-_Canale_d%27Ognissanti.jpg",
+      "date": "before 1882"
+    },
+    "naya-grand-canal-252": {
+      "title": {
+        "en": "Carlo Naya, no. 252, the Foscari, Giustinian and Rezzonico palaces on the Grand Canal, photograph, before 1882",
+        "it": "Carlo Naya, n. 252, i palazzi Foscari, Giustinian e Rezzonico sul Canal Grande, fotografia, prima del 1882"
+      },
+      "url": "https://commons.wikimedia.org/wiki/File:Naya,_Carlo_(1816-1882)_-_n._252_-_Venezia_-_(I_Palazzi_Foscari,_Giustinian_e_Rezzonico,_sul_Canal_Grande).jpg",
+      "date": "before 1882"
+    },
+    "sattler-riva": {
+      "title": {
+        "en": "Hubert Sattler, the Riva degli Schiavoni, 1880–1890, Salzburg Museum",
+        "it": "Hubert Sattler, la Riva degli Schiavoni, 1880–1890, Salzburg Museum"
+      },
+      "url": "https://commons.wikimedia.org/wiki/File:Hubert_Sattler_Riva_degli_Schiavoni_Venedig.jpg",
+      "date": "1880–1890"
+    },
+    "law-zattere": {
+      "title": {
+        "en": "David Law, The Giudecca Canal with shipping near the Chiesa dei Gesuati, 1880s, National Gallery of Art",
+        "it": "David Law, Il canale della Giudecca con navi presso la chiesa dei Gesuati, anni Ottanta dell’Ottocento, National Gallery of Art"
+      },
+      "url": "https://commons.wikimedia.org/wiki/File:David_Law,_The_Giudecca_Canal_with_Shipping_near_the_Chiesa_dei_Gesuati,_1880s,_NGA_154655.jpg",
+      "date": "1880s"
+    },
+    "lloyd-venezia-forum": {
+      "title": {
+        "en": "atrieste.eu forum, “il piroscafo Venezia”, quoting the San Marco yard’s Lloyd build list 1846–1859",
+        "it": "Forum atrieste.eu, «il piroscafo Venezia», con l’elenco delle costruzioni del Lloyd allo squero San Marco 1846–1859"
+      },
+      "url": "https://www.atrieste.eu/Forum3/viewtopic.php?t=6989",
+      "date": "2015"
+    },
+    "wikipedia-brig": {
+      "title": {
+        "en": "“Brig”, English Wikipedia",
+        "it": "«Brig», Wikipedia in inglese"
+      },
+      "url": "https://en.wikipedia.org/wiki/Brig",
+      "date": "n.d."
+    }
+  },
+  "types": {
+    "gondola": {
+      "name": {
+        "en": "gondola",
+        "it": "gondola"
+      },
+      "description": {
+        "en": "The long, narrow black passenger boat of Venice, rowed standing by one or two gondoliers, with the iron ferro on its bow.",
+        "it": "La lunga e stretta barca nera da passeggeri di Venezia, vogata in piedi da uno o due gondolieri, con il ferro di prua."
+      },
+      "years": [
+        1840,
+        1890
+      ],
+      "form": {
+        "hull": "gondola",
+        "lengthM": 10.8,
+        "beamM": 1.4,
+        "freeboardM": 0.45,
+        "bowRiseM": 1.0,
+        "sternRiseM": 0.8,
+        "colours": {
+          "hull": "#141414"
+        }
+      },
+      "grades": {
+        "footprint": {
+          "grade": "C",
+          "reason": {
+            "en": "Drawn at 10.8 × 1.4 m from Penzo’s measured gondola: 10.725 m between the posts, 11.03 m overall and 1.44 m across. The 19th-century hull is taken to be the same size, as the dated pictures show the same proportions. The hull is drawn symmetric.",
+            "it": "Disegnata di 10,8 × 1,4 m dalla gondola misurata da Penzo: 10,725 m fra le aste, 11,03 m fuori tutto e 1,44 m di larghezza. Si assume la stessa misura per lo scafo ottocentesco, poiché le immagini datate mostrano le stesse proporzioni. Lo scafo è disegnato simmetrico."
+          },
+          "sourceIds": [
+            "penzo-gondola",
+            "naya-grand-canal-252"
+          ]
+        },
+        "height": {
+          "grade": "C",
+          "reason": {
+            "en": "0.45 m of freeboard, a little under Penzo’s side height of 50–52 cm for the empty hull. Bow and stern rise about 1 m and 0.8 m above the gunwale, as the pictures show them beside the gondolier.",
+            "it": "Bordo libero di 0,45 m, poco meno dei 50–52 cm di altezza di costruzione indicati da Penzo per lo scafo vuoto. Prua e poppa si alzano di circa 1 m e 0,8 m sopra il bordo, come le mostrano le immagini accanto al gondoliere."
+          },
+          "sourceIds": [
+            "penzo-gondola",
+            "naya-grand-canal-252"
+          ]
+        },
+        "appearance": {
+          "grade": "C",
+          "reason": {
+            "en": "Black, as the colour views of 1849 and of the 1880s paint it. No colour view of the 1860s was read; the photographs of the decade give only a dark tone.",
+            "it": "Nera, come la dipingono le vedute a colori del 1849 e degli anni Ottanta. Non si è letta alcuna veduta a colori degli anni Sessanta; le fotografie del decennio danno solo un tono scuro."
+          },
+          "sourceIds": [
+            "mecklenburg-1849",
+            "sattler-riva",
+            "ponti-pieta"
+          ]
+        },
+        "date": {
+          "grade": "B",
+          "reason": {
+            "en": "Gondolas lie at the Riva in Ponti’s photograph of 1860–1881 and along the Grand Canal in Naya’s photographs taken before 1882.",
+            "it": "Le gondole sono alla Riva nella fotografia di Ponti del 1860–1881 e lungo il Canal Grande nelle fotografie di Naya anteriori al 1882."
+          },
+          "sourceIds": [
+            "ponti-pieta",
+            "naya-grand-canal-252"
+          ]
+        }
+      }
+    },
+    "gondola-felze": {
+      "name": {
+        "en": "gondola with felze",
+        "it": "gondola con felze"
+      },
+      "description": {
+        "en": "A gondola carrying the felze, the black cloth-covered cabin that sheltered its passengers, set over the middle of the hull.",
+        "it": "Gondola con il felze, la cabina coperta di panno nero che riparava i passeggeri, montata a metà dello scafo."
+      },
+      "years": [
+        1846,
+        1890
+      ],
+      "form": {
+        "hull": "gondola",
+        "lengthM": 10.8,
+        "beamM": 1.4,
+        "freeboardM": 0.45,
+        "bowRiseM": 1.0,
+        "sternRiseM": 0.8,
+        "colours": {
+          "hull": "#141414"
+        },
+        "deckhouses": [
+          {
+            "from": 0.4,
+            "to": 0.64,
+            "widthShare": 0.8,
+            "heightM": 1.05,
+            "colour": "#1b1b1b"
+          }
+        ]
+      },
+      "grades": {
+        "footprint": {
+          "grade": "C",
+          "reason": {
+            "en": "Drawn at 10.8 × 1.4 m from Penzo’s measured gondola: 10.725 m between the posts, 11.03 m overall and 1.44 m across. The 19th-century hull is taken to be the same size, as the dated pictures show the same proportions. The hull is drawn symmetric. The felze covers about a quarter of the hull amidships, as in Naya’s photographs.",
+            "it": "Disegnata di 10,8 × 1,4 m dalla gondola misurata da Penzo: 10,725 m fra le aste, 11,03 m fuori tutto e 1,44 m di larghezza. Si assume la stessa misura per lo scafo ottocentesco, poiché le immagini datate mostrano le stesse proporzioni. Lo scafo è disegnato simmetrico. Il felze copre circa un quarto dello scafo a centro barca, come nelle fotografie di Naya."
+          },
+          "sourceIds": [
+            "penzo-gondola",
+            "naya-grand-canal-252",
+            "naya-canonica"
+          ]
+        },
+        "height": {
+          "grade": "C",
+          "reason": {
+            "en": "Hull as the open gondola. The felze stands about 1.05 m above the gunwale, the height of a seated passenger, as the photographs show it beside the gondolier.",
+            "it": "Scafo come la gondola scoperta. Il felze si alza di circa 1,05 m sopra il bordo, l’altezza di un passeggero seduto, come lo mostrano le fotografie accanto al gondoliere."
+          },
+          "sourceIds": [
+            "penzo-gondola",
+            "naya-canonica"
+          ]
+        },
+        "appearance": {
+          "grade": "C",
+          "reason": {
+            "en": "Black hull and felze, as in Mecklenburg’s colour view of 1849. No colour view of the 1860s was read; the photographs give only a dark tone.",
+            "it": "Scafo e felze neri, come nella veduta a colori di Mecklenburg del 1849. Non si è letta alcuna veduta a colori degli anni Sessanta; le fotografie danno solo un tono scuro."
+          },
+          "sourceIds": [
+            "mecklenburg-1849",
+            "naya-canonica"
+          ]
+        },
+        "date": {
+          "grade": "B",
+          "reason": {
+            "en": "Gondolas with the felze lie in the Rio di Canonica and on the Grand Canal in Naya’s photographs taken before 1882.",
+            "it": "Gondole con il felze sono ormeggiate nel rio di Canonica e sul Canal Grande nelle fotografie di Naya anteriori al 1882."
+          },
+          "sourceIds": [
+            "naya-canonica",
+            "naya-grand-canal-252"
+          ]
+        }
+      }
+    },
+    "sandolo": {
+      "name": {
+        "en": "sandolo",
+        "it": "sandolo"
+      },
+      "description": {
+        "en": "A light flat-bottomed boat with low ends, the commonest small boat of the lagoon, rowed standing.",
+        "it": "Barca leggera a fondo piatto con le estremità basse, la più comune piccola barca della laguna, vogata in piedi."
+      },
+      "years": [
+        1292,
+        2026
+      ],
+      "form": {
+        "hull": "flat",
+        "lengthM": 7.2,
+        "beamM": 1.4,
+        "freeboardM": 0.35,
+        "bowRiseM": 0.25,
+        "sternRiseM": 0.15,
+        "colours": {
+          "hull": "#4f3526"
+        }
+      },
+      "grades": {
+        "footprint": {
+          "grade": "C",
+          "reason": {
+            "en": "Drawn at 7.2 × 1.4 m, inside Penzo’s 5–9 m for the type and close to his measured sandolo da barcariol of 7.60 × 1.47 m, built in 1961.",
+            "it": "Disegnato di 7,2 × 1,4 m, entro i 5–9 m indicati da Penzo per il tipo e vicino al suo sandolo da barcariol misurato di 7,60 × 1,47 m, costruito nel 1961."
+          },
+          "sourceIds": [
+            "penzo-sandoli",
+            "itwiki-sandolo"
+          ]
+        },
+        "height": {
+          "grade": "C",
+          "reason": {
+            "en": "0.35 m of freeboard, under Penzo’s side height of 39 cm; the ends rise little, as in Naya’s photographs of the rii.",
+            "it": "Bordo libero di 0,35 m, sotto i 39 cm di altezza di costruzione di Penzo; le estremità si alzano poco, come nelle fotografie dei rii di Naya."
+          },
+          "sourceIds": [
+            "penzo-sandoli",
+            "naya-ognissanti"
+          ]
+        },
+        "appearance": {
+          "grade": "C",
+          "reason": {
+            "en": "Dark brown, between Mecklenburg’s colours of 1849 and Law’s of the 1880s; the photographs of the 1860s give only a dark tone.",
+            "it": "Bruno scuro, fra i colori di Mecklenburg del 1849 e quelli di Law degli anni Ottanta; le fotografie degli anni Sessanta danno solo un tono scuro."
+          },
+          "sourceIds": [
+            "mecklenburg-1849",
+            "law-zattere",
+            "naya-ognissanti"
+          ]
+        },
+        "date": {
+          "grade": "B",
+          "reason": {
+            "en": "Small flat boats lie in the rii in Naya’s photographs of the Canonica and Ognissanti canals, taken before 1882.",
+            "it": "Piccole barche piatte sono ormeggiate nei rii nelle fotografie di Naya dei canali di Canonica e di Ognissanti, anteriori al 1882."
+          },
+          "sourceIds": [
+            "naya-canonica",
+            "naya-ognissanti"
+          ]
+        }
+      }
+    },
+    "topo": {
+      "name": {
+        "en": "topo",
+        "it": "topo"
+      },
+      "description": {
+        "en": "A beamy cargo and fishing boat of the lagoon with a pointed bow, rowed in town and sailed with a lug sail outside it.",
+        "it": "Barca lagunare da carico e da pesca, larga e con la prua appuntita, vogata in città e armata con la vela al terzo fuori."
+      },
+      "years": [
+        1840,
+        1890
+      ],
+      "form": {
+        "hull": "flat",
+        "lengthM": 10,
+        "beamM": 2.6,
+        "freeboardM": 0.6,
+        "bowRiseM": 0.4,
+        "sternRiseM": 0.2,
+        "colours": {
+          "hull": "#44322a"
+        }
+      },
+      "grades": {
+        "footprint": {
+          "grade": "C",
+          "reason": {
+            "en": "Drawn at 10 × 2.6 m, in the middle of Penzo’s 6–14 m for the topo; the beam keeps the proportions of his topa of 6.5–7.3 × 1.7–1.9 m.",
+            "it": "Disegnato di 10 × 2,6 m, a metà dei 6–14 m indicati da Penzo per il topo; la larghezza mantiene le proporzioni della sua topa di 6,5–7,3 × 1,7–1,9 m."
+          },
+          "sourceIds": [
+            "penzo-cargo-fishing"
+          ]
+        },
+        "height": {
+          "grade": "C",
+          "reason": {
+            "en": "0.6 m of freeboard for a loaded working boat. Drawn with its mast unstepped, as the rowed boats in the rii carry none.",
+            "it": "Bordo libero di 0,6 m per una barca da lavoro carica. Disegnato senza albero, poiché le barche a remi nei rii non ne portano."
+          },
+          "sourceIds": [
+            "penzo-cargo-fishing",
+            "naya-ognissanti"
+          ]
+        },
+        "appearance": {
+          "grade": "C",
+          "reason": {
+            "en": "Dark brown, between the colour views of 1849 and of the 1880s; the photographs of the 1860s give only a dark tone.",
+            "it": "Bruno scuro, fra le vedute a colori del 1849 e degli anni Ottanta; le fotografie degli anni Sessanta danno solo un tono scuro."
+          },
+          "sourceIds": [
+            "mecklenburg-1849",
+            "law-zattere"
+          ]
+        },
+        "date": {
+          "grade": "C",
+          "reason": {
+            "en": "Beamy cargo boats lie in the rii in Naya’s photographs taken before 1882; the type is read from the hull, not from a caption.",
+            "it": "Larghe barche da carico sono ormeggiate nei rii nelle fotografie di Naya anteriori al 1882; il tipo si legge dallo scafo, non da una didascalia."
+          },
+          "sourceIds": [
+            "naya-ognissanti",
+            "penzo-cargo-fishing"
+          ]
+        }
+      }
+    },
+    "peata": {
+      "name": {
+        "en": "peata (barge)",
+        "it": "peata"
+      },
+      "description": {
+        "en": "A large flat-bottomed cargo barge, rowed by two oarsmen, that carried goods, wine and building materials through the city.",
+        "it": "Grande barca da carico a fondo piatto, vogata da due rematori, che portava merci, vino e materiali da costruzione per la città."
+      },
+      "years": [
+        1840,
+        1890
+      ],
+      "form": {
+        "hull": "flat",
+        "lengthM": 14,
+        "beamM": 3.4,
+        "freeboardM": 0.7,
+        "bowRiseM": 0.5,
+        "sternRiseM": 0.3,
+        "colours": {
+          "hull": "#3a2d24"
+        }
+      },
+      "grades": {
+        "footprint": {
+          "grade": "C",
+          "reason": {
+            "en": "No 19th-century peata has been measured. Penzo gives a load of 100 to 800 quintals and more; a flat barge carrying about 40 tonnes needs about 14 × 3.4 m, which is how it is drawn.",
+            "it": "Nessuna peata ottocentesca è stata misurata. Penzo indica una portata da 100 a oltre 800 quintali; una barca piatta che porti circa 40 tonnellate richiede circa 14 × 3,4 m, ed è così disegnata."
+          },
+          "sourceIds": [
+            "penzo-cargo-fishing"
+          ]
+        },
+        "height": {
+          "grade": "D",
+          "reason": {
+            "en": "0.7 m of freeboard is assumed for a loaded barge; no source read gives the side height.",
+            "it": "Si assume un bordo libero di 0,7 m per una barca carica; nessuna fonte letta ne indica l’altezza dei fianchi."
+          },
+          "sourceIds": [
+            "penzo-cargo-fishing"
+          ]
+        },
+        "appearance": {
+          "grade": "C",
+          "reason": {
+            "en": "Dark tarred timber, like the working boats in Mecklenburg’s view of 1849 and Law’s of the 1880s; no colour view read shows a peata on its own.",
+            "it": "Legno scuro catramato, come le barche da lavoro nella veduta di Mecklenburg del 1849 e in quella di Law degli anni Ottanta; nessuna veduta a colori letta mostra una peata da sola."
+          },
+          "sourceIds": [
+            "mecklenburg-1849",
+            "law-zattere"
+          ]
+        },
+        "date": {
+          "grade": "C",
+          "reason": {
+            "en": "Penzo describes the peata as the lagoon’s large rowed barge; no dated view read identifies one, so its presence is inferred.",
+            "it": "Penzo descrive la peata come la grande barca a remi della laguna; nessuna veduta datata fra quelle lette ne identifica una, perciò la sua presenza è dedotta."
+          },
+          "sourceIds": [
+            "penzo-cargo-fishing"
+          ]
+        }
+      }
+    },
+    "bragozzo": {
+      "name": {
+        "en": "bragozzo",
+        "it": "bragozzo"
+      },
+      "description": {
+        "en": "The two-masted fishing boat of Chioggia, with a round bow, a deep rudder and painted lug sails.",
+        "it": "La barca da pesca a due alberi di Chioggia, con la prua tonda, il timone profondo e le vele al terzo dipinte."
+      },
+      "years": [
+        1840,
+        1890
+      ],
+      "form": {
+        "hull": "round",
+        "lengthM": 13,
+        "beamM": 4.0,
+        "freeboardM": 0.9,
+        "bowRiseM": 0.3,
+        "sternRiseM": 0.2,
+        "masts": [
+          {
+            "at": 0.45,
+            "heightM": 11,
+            "rig": "lug",
+            "yardM": 8
+          },
+          {
+            "at": 0.85,
+            "heightM": 8.5,
+            "rig": "lug",
+            "yardM": 5.5
+          }
+        ],
+        "colours": {
+          "hull": "#2b2520",
+          "rig": "#9a6a3a"
+        }
+      },
+      "grades": {
+        "footprint": {
+          "grade": "C",
+          "reason": {
+            "en": "Drawn at 13 × 4 m, inside Penzo’s 9–16 m; the beam is inferred at about 0.3 of the length for a beamy fishing boat with a flat floor.",
+            "it": "Disegnato di 13 × 4 m, entro i 9–16 m indicati da Penzo; la larghezza è dedotta in circa 0,3 della lunghezza per una barca da pesca larga e a fondo piatto."
+          },
+          "sourceIds": [
+            "penzo-cargo-fishing",
+            "itwiki-bragozzo"
+          ]
+        },
+        "height": {
+          "grade": "C",
+          "reason": {
+            "en": "Two masts with lug sails, as Penzo and the encyclopedia describe; the mainmast is drawn 11 m above the water and the foremast 8.5 m, against the Riva houses in the dated pictures.",
+            "it": "Due alberi con vele al terzo, come li descrivono Penzo e l’enciclopedia; l’albero maestro è disegnato a 11 m sull’acqua e il trinchetto a 8,5 m, rispetto alle case della Riva nelle immagini datate."
+          },
+          "sourceIds": [
+            "penzo-cargo-fishing",
+            "itwiki-bragozzo",
+            "ponti-pieta"
+          ]
+        },
+        "appearance": {
+          "grade": "C",
+          "reason": {
+            "en": "Dark hull and ochre sails, as in the colour views of 1849 and of the 1880s; the photographs of the 1860s give only tone. The sails are drawn furled.",
+            "it": "Scafo scuro e vele color ocra, come nelle vedute a colori del 1849 e degli anni Ottanta; le fotografie degli anni Sessanta danno solo il tono. Le vele sono disegnate raccolte."
+          },
+          "sourceIds": [
+            "mecklenburg-1849",
+            "sattler-riva",
+            "ponti-pieta"
+          ]
+        },
+        "date": {
+          "grade": "B",
+          "reason": {
+            "en": "Ponti’s photograph of 1860–1881 shows a row of two-masted coasters moored at the Riva.",
+            "it": "La fotografia di Ponti del 1860–1881 mostra una fila di velieri a due alberi ormeggiati alla Riva."
+          },
+          "sourceIds": [
+            "ponti-pieta"
+          ]
+        }
+      }
+    },
+    "trabaccolo": {
+      "name": {
+        "en": "trabaccolo",
+        "it": "trabaccolo"
+      },
+      "description": {
+        "en": "The Adriatic coaster: a beamy two-masted cargo vessel with lug sails, a bowsprit and painted eyes at the bow.",
+        "it": "Il veliero da cabotaggio dell’Adriatico: una larga barca da carico a due alberi con vele al terzo, bompresso e occhi dipinti a prua."
+      },
+      "years": [
+        1840,
+        1890
+      ],
+      "form": {
+        "hull": "round",
+        "lengthM": 20,
+        "beamM": 6.5,
+        "freeboardM": 1.3,
+        "bowRiseM": 0.6,
+        "sternRiseM": 0.4,
+        "masts": [
+          {
+            "at": 0.42,
+            "heightM": 15,
+            "rig": "lug",
+            "yardM": 11
+          },
+          {
+            "at": 0.82,
+            "heightM": 12.5,
+            "rig": "lug",
+            "yardM": 8.5
+          }
+        ],
+        "colours": {
+          "hull": "#2a2420",
+          "rig": "#9a6a3a"
+        }
+      },
+      "grades": {
+        "footprint": {
+          "grade": "C",
+          "reason": {
+            "en": "Drawn at 20 × 6.5 m: Penzo gives about 20 m and a beam of a third of the length.",
+            "it": "Disegnato di 20 × 6,5 m: Penzo indica circa 20 m e una larghezza pari a un terzo della lunghezza."
+          },
+          "sourceIds": [
+            "penzo-cargo-fishing"
+          ]
+        },
+        "height": {
+          "grade": "C",
+          "reason": {
+            "en": "Two masts with lug sails, as Penzo describes; the mainmast is drawn 15 m above the water and the foremast 12.5 m, against the three-storey Riva houses in the dated pictures. The bowsprit is not drawn.",
+            "it": "Due alberi con vele al terzo, come li descrive Penzo; l’albero maestro è disegnato a 15 m sull’acqua e il trinchetto a 12,5 m, rispetto alle case di tre piani della Riva nelle immagini datate. Il bompresso non è disegnato."
+          },
+          "sourceIds": [
+            "penzo-cargo-fishing",
+            "ponti-pieta"
+          ]
+        },
+        "appearance": {
+          "grade": "C",
+          "reason": {
+            "en": "Dark hull and ochre sails, as in the colour views of 1849 and of the 1880s; the photographs of the 1860s give only tone. The sails are drawn furled.",
+            "it": "Scafo scuro e vele color ocra, come nelle vedute a colori del 1849 e degli anni Ottanta; le fotografie degli anni Sessanta danno solo il tono. Le vele sono disegnate raccolte."
+          },
+          "sourceIds": [
+            "mecklenburg-1849",
+            "sattler-riva",
+            "ponti-pieta"
+          ]
+        },
+        "date": {
+          "grade": "B",
+          "reason": {
+            "en": "Ponti’s photograph of 1860–1881 shows a row of two-masted coasters moored at the Riva.",
+            "it": "La fotografia di Ponti del 1860–1881 mostra una fila di velieri a due alberi ormeggiati alla Riva."
+          },
+          "sourceIds": [
+            "ponti-pieta"
+          ]
+        }
+      }
+    },
+    "square-rigger": {
+      "name": {
+        "en": "square-rigged merchant ship",
+        "it": "veliero a vele quadre"
+      },
+      "description": {
+        "en": "A three-masted sea-going sailing ship with square sails, at anchor or alongside in the deep water of the basin and the Giudecca canal.",
+        "it": "Veliero d’alto mare a tre alberi con vele quadre, all’ancora o all’ormeggio nelle acque profonde del bacino e del canale della Giudecca."
+      },
+      "years": [
+        1840,
+        1890
+      ],
+      "form": {
+        "hull": "round",
+        "lengthM": 38,
+        "beamM": 9,
+        "freeboardM": 2.4,
+        "bowRiseM": 1.0,
+        "sternRiseM": 0.8,
+        "masts": [
+          {
+            "at": 0.22,
+            "heightM": 24,
+            "rig": "square",
+            "yardM": 13
+          },
+          {
+            "at": 0.5,
+            "heightM": 28,
+            "rig": "square",
+            "yardM": 15
+          },
+          {
+            "at": 0.76,
+            "heightM": 25,
+            "rig": "square",
+            "yardM": 13
+          }
+        ],
+        "colours": {
+          "hull": "#1f1d1b",
+          "rig": "#6e5b44"
+        }
+      },
+      "grades": {
+        "footprint": {
+          "grade": "C",
+          "reason": {
+            "en": "Drawn at 38 × 9 m. Square-rigged brigs and ships of the period ran from 23 to 50 m; set against the house fronts beside it, the ship in Law’s view of the 1880s falls in the middle of that range.",
+            "it": "Disegnato di 38 × 9 m. Brigantini e navi a vele quadre dell’epoca andavano da 23 a 50 m; rispetto alle facciate accanto, la nave nella veduta di Law degli anni Ottanta sta a metà di quell’intervallo."
+          },
+          "sourceIds": [
+            "wikipedia-brig",
+            "law-zattere"
+          ]
+        },
+        "height": {
+          "grade": "C",
+          "reason": {
+            "en": "Masts of 24–28 m above the water, in proportion to the hull as Law and Mecklenburg paint them; sails furled on their yards.",
+            "it": "Alberi di 24–28 m sull’acqua, in proporzione allo scafo come li dipingono Law e Mecklenburg; vele raccolte sui pennoni."
+          },
+          "sourceIds": [
+            "law-zattere",
+            "mecklenburg-1849"
+          ]
+        },
+        "appearance": {
+          "grade": "C",
+          "reason": {
+            "en": "A dark hull and buff furled sails, as in the colour views of 1849 and of the 1880s.",
+            "it": "Scafo scuro e vele raccolte color camoscio, come nelle vedute a colori del 1849 e degli anni Ottanta."
+          },
+          "sourceIds": [
+            "mecklenburg-1849",
+            "law-zattere"
+          ]
+        },
+        "date": {
+          "grade": "C",
+          "reason": {
+            "en": "No view of the 1860s that was read shows one; their presence is carried between Mecklenburg’s view of 1849 and Law’s of the 1880s.",
+            "it": "Nessuna veduta degli anni Sessanta fra quelle lette ne mostra una; la loro presenza è riportata fra la veduta di Mecklenburg del 1849 e quella di Law degli anni Ottanta."
+          },
+          "sourceIds": [
+            "mecklenburg-1849",
+            "law-zattere"
+          ]
+        }
+      }
+    },
+    "paddle-steamer": {
+      "name": {
+        "en": "paddle steamer (Austrian Lloyd)",
+        "it": "piroscafo a ruote (Lloyd austriaco)"
+      },
+      "description": {
+        "en": "A wooden paddle steamer of the Austrian Lloyd, running the passages between Venice and Trieste and lying at moorings off the Riva degli Schiavoni.",
+        "it": "Piroscafo a ruote in legno del Lloyd austriaco, in servizio fra Venezia e Trieste e ormeggiato davanti alla Riva degli Schiavoni."
+      },
+      "years": [
+        1837,
+        1873
+      ],
+      "form": {
+        "hull": "ship",
+        "lengthM": 59,
+        "beamM": 8,
+        "freeboardM": 2.0,
+        "bowRiseM": 0.5,
+        "sternRiseM": 0.3,
+        "deckhouses": [
+          {
+            "from": 0.44,
+            "to": 0.56,
+            "widthShare": 1,
+            "heightM": 3.2,
+            "colour": "#262626"
+          },
+          {
+            "from": 0.1,
+            "to": 0.32,
+            "widthShare": 0.7,
+            "heightM": 2.0,
+            "colour": "#3a3430"
+          }
+        ],
+        "masts": [
+          {
+            "at": 0.2,
+            "heightM": 16,
+            "rig": "pole"
+          },
+          {
+            "at": 0.78,
+            "heightM": 18,
+            "rig": "pole"
+          }
+        ],
+        "funnels": [
+          {
+            "at": 0.5,
+            "heightM": 8,
+            "diameterM": 1.4,
+            "colour": "#1a1a1a"
+          }
+        ],
+        "colours": {
+          "hull": "#1c1c1c",
+          "rig": "#4a3f35"
+        }
+      },
+      "grades": {
+        "footprint": {
+          "grade": "C",
+          "reason": {
+            "en": "Drawn at 59 × 8 m. The Lloyd’s Venezia, laid down at its San Marco yard in 1846 and in service from 1848 to 1873, was 59.00 m long, of 448 tons and 160 hp, with wheels, from the yard’s build list as quoted on the atrieste.eu forum; the beam is inferred.",
+            "it": "Disegnato di 59 × 8 m. Il Venezia del Lloyd, impostato nel suo squero San Marco nel 1846 e in servizio dal 1848 al 1873, era lungo 59,00 m, di 448 tonnellate e 160 cavalli, a ruote, secondo l’elenco delle costruzioni dello squero citato nel forum atrieste.eu; la larghezza è dedotta."
+          },
+          "sourceIds": [
+            "lloyd-venezia-forum"
+          ]
+        },
+        "height": {
+          "grade": "D",
+          "reason": {
+            "en": "Freeboard, paddle boxes, funnel and masts are drawn from the type; no view read shows a Lloyd steamer of these years close enough to measure.",
+            "it": "Bordo libero, tamburi delle ruote, fumaiolo e alberi sono disegnati secondo il tipo; nessuna veduta letta mostra un piroscafo del Lloyd di questi anni abbastanza da vicino da misurarlo."
+          },
+          "sourceIds": [
+            "lloyd-venezia-forum"
+          ]
+        },
+        "appearance": {
+          "grade": "C",
+          "reason": {
+            "en": "A dark hull and funnel, read as tones on Ponti’s photograph of 1860–1881; the colours are inferred.",
+            "it": "Scafo e fumaiolo scuri, letti come toni nella fotografia di Ponti del 1860–1881; i colori sono dedotti."
+          },
+          "sourceIds": [
+            "ponti-pieta"
+          ]
+        },
+        "date": {
+          "grade": "B",
+          "reason": {
+            "en": "Murray’s guide of 1863 still describes the steamer leaving her moorings opposite the Riva degli Schiavoni.",
+            "it": "La guida Murray del 1863 descrive ancora il piroscafo che lascia l’ormeggio davanti alla Riva degli Schiavoni."
+          },
+          "sourceIds": [
+            "murray-1863"
+          ]
+        }
+      }
+    },
+    "lido-steamboat": {
+      "name": {
+        "en": "Lido steamboat",
+        "it": "battello a vapore del Lido"
+      },
+      "description": {
+        "en": "A small passenger steamboat running from the landing by San Marco to the Lido and its bathing establishments.",
+        "it": "Piccolo battello a vapore per passeggeri in servizio dall’approdo di San Marco al Lido e ai suoi stabilimenti balneari."
+      },
+      "years": [
+        1863,
+        1890
+      ],
+      "form": {
+        "hull": "ship",
+        "lengthM": 24,
+        "beamM": 4.5,
+        "freeboardM": 1.0,
+        "bowRiseM": 0.3,
+        "sternRiseM": 0.2,
+        "deckhouses": [
+          {
+            "from": 0.15,
+            "to": 0.85,
+            "widthShare": 0.85,
+            "heightM": 2.2,
+            "colour": "#d9d3c4"
+          }
+        ],
+        "funnels": [
+          {
+            "at": 0.5,
+            "heightM": 4,
+            "diameterM": 0.6,
+            "colour": "#1e1e1e"
+          }
+        ],
+        "colours": {
+          "hull": "#cfc8b8"
+        }
+      },
+      "grades": {
+        "footprint": {
+          "grade": "D",
+          "reason": {
+            "en": "No source read gives the size of the Lido boats. It is drawn at 24 × 4.5 m, a small steamboat that the floating landing in Naya’s photograph of 1875 could take.",
+            "it": "Nessuna fonte letta indica la misura dei battelli del Lido. È disegnato di 24 × 4,5 m, un piccolo battello che il pontile galleggiante della fotografia di Naya del 1875 poteva accogliere."
+          },
+          "sourceIds": [
+            "naya-riva-1875"
+          ]
+        },
+        "height": {
+          "grade": "D",
+          "reason": {
+            "en": "A long deckhouse and a short funnel, as the boat at the landing in Naya’s photograph of 1875; the heights are not measured.",
+            "it": "Una lunga tuga e un fumaiolo basso, come il battello all’approdo nella fotografia di Naya del 1875; le altezze non sono misurate."
+          },
+          "sourceIds": [
+            "naya-riva-1875"
+          ]
+        },
+        "appearance": {
+          "grade": "C",
+          "reason": {
+            "en": "Light hull and upperworks and a dark funnel, read as tones on Naya’s photograph of 1875; the colours are inferred.",
+            "it": "Scafo e sovrastrutture chiari e fumaiolo scuro, letti come toni nella fotografia di Naya del 1875; i colori sono dedotti."
+          },
+          "sourceIds": [
+            "naya-riva-1875"
+          ]
+        },
+        "date": {
+          "grade": "B",
+          "reason": {
+            "en": "Murray’s guide of 1863 has a steamer running to the Lido several times a day from the Piazzetta in the bathing season.",
+            "it": "La guida Murray del 1863 indica un piroscafo che va al Lido più volte al giorno dalla Piazzetta nella stagione dei bagni."
+          },
+          "sourceIds": [
+            "murray-1863"
+          ]
+        }
+      }
+    }
+  },
+  "moored": {
+    "rio": {
+      "per100m": [
+        0.5,
+        2,
+        4
+      ],
+      "mix": {
+        "gondola": 0.3,
+        "gondola-felze": 0.15,
+        "sandolo": 0.4,
+        "topo": 0.1,
+        "peata": 0.05
+      }
+    },
+    "canal": {
+      "per100m": [
+        1,
+        3,
+        6
+      ],
+      "mix": {
+        "gondola": 0.4,
+        "gondola-felze": 0.2,
+        "sandolo": 0.15,
+        "topo": 0.15,
+        "peata": 0.1
+      }
+    },
+    "open": {
+      "per100m": [
+        0.5,
+        2,
+        8
+      ],
+      "mix": {
+        "gondola": 0.15,
+        "sandolo": 0.15,
+        "topo": 0.2,
+        "peata": 0.1,
+        "bragozzo": 0.2,
+        "trabaccolo": 0.2
+      }
+    },
+    "grade": "C",
+    "reason": {
+      "en": "Counted on dated photographs. In Naya’s views of the Canonica and Ognissanti rii, 3–5 boats lie along 100–120 m of two banks, about 2 per 100 m of one bank. On the Grand Canal at Ca’ Foscari about 7 boats lie along 250 m of the far bank, about 3 per 100 m. Open banks vary most: coasters crowd the Riva degli Schiavoni, given as berths, while Caffi’s Fondamenta Nove of 1842 shows almost none. Gondolas and sandoli are most of the boats in the rii and on the Grand Canal, cargo boats about a quarter, and masted coasters moor only on open water. The photographs date from 1860–1882.",
+      "it": "Contati su fotografie datate. Nelle vedute di Naya dei rii di Canonica e di Ognissanti si vedono 3–5 barche lungo 100–120 m di due rive, circa 2 ogni 100 m di una riva. Sul Canal Grande a Ca’ Foscari circa 7 barche sono ormeggiate lungo 250 m della riva opposta, circa 3 ogni 100 m. Le rive sull’acqua aperta variano di più: i velieri affollano la Riva degli Schiavoni, data come ormeggi singoli, mentre la Fondamenta Nove di Caffi del 1842 non ne mostra quasi nessuno. Gondole e sandoli sono la maggior parte delle barche nei rii e sul Canal Grande, le barche da carico circa un quarto, e i velieri con alberi si ormeggiano solo sull’acqua aperta. Le fotografie risalgono al 1860–1882."
+    },
+    "sourceIds": [
+      "naya-canonica",
+      "naya-ognissanti",
+      "naya-grand-canal-252",
+      "caffi-eclipse-1842",
+      "ponti-pieta"
+    ]
+  },
+  "underWay": {
+    "rio": {
+      "count": [
+        40,
+        100,
+        160
+      ],
+      "mix": {
+        "gondola": 0.45,
+        "gondola-felze": 0.1,
+        "sandolo": 0.35,
+        "topo": 0.1
+      }
+    },
+    "canal": {
+      "count": [
+        20,
+        40,
+        70
+      ],
+      "mix": {
+        "gondola": 0.55,
+        "gondola-felze": 0.15,
+        "sandolo": 0.15,
+        "topo": 0.1,
+        "peata": 0.05
+      }
+    },
+    "open": {
+      "count": [
+        15,
+        30,
+        50
+      ],
+      "mix": {
+        "gondola": 0.3,
+        "sandolo": 0.2,
+        "topo": 0.2,
+        "bragozzo": 0.2,
+        "trabaccolo": 0.1
+      }
+    },
+    "grade": "D",
+    "reason": {
+      "en": "No count survives, and the photographs need exposures long enough that boats in motion barely register. The paintings show 3–6 boats under way in a view of the basin or the Grand Canal; scaled to about 4 km of canal and the open water before the city, that gives about 40 on the canals and 30 on open water. In the rii, about one boat for every 400 m.",
+      "it": "Non si conserva alcun conteggio, e le fotografie richiedono pose così lunghe che le barche in movimento quasi non si vedono. I dipinti mostrano 3–6 barche in navigazione in una veduta del bacino o del Canal Grande; riportato a circa 4 km di canale e all’acqua aperta davanti alla città, ciò dà circa 40 barche sui canali e 30 sull’acqua aperta. Nei rii, circa una barca ogni 400 m."
+    },
+    "sourceIds": [
+      "mecklenburg-1849",
+      "naya-grand-canal-252",
+      "ponti-pieta"
+    ]
+  },
+  "berths": [
+    {
+      "id": "c1863-riva-coaster-1",
+      "type": "trabaccolo",
+      "coordinate": [
+        12.342632,
+        45.433536
+      ],
+      "bearing": 172,
+      "position": {
+        "grade": "B",
+        "reason": {
+          "en": "Ponti’s photograph of 1860–1881, taken from the Pietà, shows an unbroken row of two-masted coasters moored stern-on to the Riva toward the Ponte del Vin. They are placed in that stretch a few metres off the quay, so the hull keeps its beam clear of the bank.",
+          "it": "La fotografia di Ponti del 1860–1881, ripresa dalla Pietà, mostra una fila continua di velieri a due alberi ormeggiati di poppa alla Riva verso il Ponte del Vin. Sono collocati in quel tratto a pochi metri dalla riva, perché lo scafo resti lontano dalla sponda quanto la sua larghezza."
+        },
+        "sourceIds": [
+          "ponti-pieta",
+          "naya-riva-1875"
+        ]
+      }
+    },
+    {
+      "id": "c1863-riva-coaster-2",
+      "type": "bragozzo",
+      "coordinate": [
+        12.342707,
+        45.433602
+      ],
+      "bearing": 172,
+      "position": {
+        "grade": "B",
+        "reason": {
+          "en": "Ponti’s photograph of 1860–1881, taken from the Pietà, shows an unbroken row of two-masted coasters moored stern-on to the Riva toward the Ponte del Vin. They are placed in that stretch a few metres off the quay, so the hull keeps its beam clear of the bank.",
+          "it": "La fotografia di Ponti del 1860–1881, ripresa dalla Pietà, mostra una fila continua di velieri a due alberi ormeggiati di poppa alla Riva verso il Ponte del Vin. Sono collocati in quel tratto a pochi metri dalla riva, perché lo scafo resti lontano dalla sponda quanto la sua larghezza."
+        },
+        "sourceIds": [
+          "ponti-pieta",
+          "naya-riva-1875"
+        ]
+      }
+    },
+    {
+      "id": "c1863-riva-coaster-3",
+      "type": "trabaccolo",
+      "coordinate": [
+        12.342804,
+        45.433562
+      ],
+      "bearing": 172,
+      "position": {
+        "grade": "B",
+        "reason": {
+          "en": "Ponti’s photograph of 1860–1881, taken from the Pietà, shows an unbroken row of two-masted coasters moored stern-on to the Riva toward the Ponte del Vin. They are placed in that stretch a few metres off the quay, so the hull keeps its beam clear of the bank.",
+          "it": "La fotografia di Ponti del 1860–1881, ripresa dalla Pietà, mostra una fila continua di velieri a due alberi ormeggiati di poppa alla Riva verso il Ponte del Vin. Sono collocati in quel tratto a pochi metri dalla riva, perché lo scafo resti lontano dalla sponda quanto la sua larghezza."
+        },
+        "sourceIds": [
+          "ponti-pieta",
+          "naya-riva-1875"
+        ]
+      }
+    },
+    {
+      "id": "c1863-riva-coaster-4",
+      "type": "bragozzo",
+      "coordinate": [
+        12.34288,
+        45.433621
+      ],
+      "bearing": 172,
+      "position": {
+        "grade": "B",
+        "reason": {
+          "en": "Ponti’s photograph of 1860–1881, taken from the Pietà, shows an unbroken row of two-masted coasters moored stern-on to the Riva toward the Ponte del Vin. They are placed in that stretch a few metres off the quay, so the hull keeps its beam clear of the bank.",
+          "it": "La fotografia di Ponti del 1860–1881, ripresa dalla Pietà, mostra una fila continua di velieri a due alberi ormeggiati di poppa alla Riva verso il Ponte del Vin. Sono collocati in quel tratto a pochi metri dalla riva, perché lo scafo resti lontano dalla sponda quanto la sua larghezza."
+        },
+        "sourceIds": [
+          "ponti-pieta",
+          "naya-riva-1875"
+        ]
+      }
+    },
+    {
+      "id": "c1863-riva-coaster-5",
+      "type": "trabaccolo",
+      "coordinate": [
+        12.342977,
+        45.433571
+      ],
+      "bearing": 172,
+      "position": {
+        "grade": "B",
+        "reason": {
+          "en": "Ponti’s photograph of 1860–1881, taken from the Pietà, shows an unbroken row of two-masted coasters moored stern-on to the Riva toward the Ponte del Vin. They are placed in that stretch a few metres off the quay, so the hull keeps its beam clear of the bank.",
+          "it": "La fotografia di Ponti del 1860–1881, ripresa dalla Pietà, mostra una fila continua di velieri a due alberi ormeggiati di poppa alla Riva verso il Ponte del Vin. Sono collocati in quel tratto a pochi metri dalla riva, perché lo scafo resti lontano dalla sponda quanto la sua larghezza."
+        },
+        "sourceIds": [
+          "ponti-pieta",
+          "naya-riva-1875"
+        ]
+      }
+    },
+    {
+      "id": "c1863-riva-coaster-6",
+      "type": "trabaccolo",
+      "coordinate": [
+        12.34308,
+        45.433575
+      ],
+      "bearing": 172,
+      "position": {
+        "grade": "B",
+        "reason": {
+          "en": "Ponti’s photograph of 1860–1881, taken from the Pietà, shows an unbroken row of two-masted coasters moored stern-on to the Riva toward the Ponte del Vin. They are placed in that stretch a few metres off the quay, so the hull keeps its beam clear of the bank.",
+          "it": "La fotografia di Ponti del 1860–1881, ripresa dalla Pietà, mostra una fila continua di velieri a due alberi ormeggiati di poppa alla Riva verso il Ponte del Vin. Sono collocati in quel tratto a pochi metri dalla riva, perché lo scafo resti lontano dalla sponda quanto la sua larghezza."
+        },
+        "sourceIds": [
+          "ponti-pieta",
+          "naya-riva-1875"
+        ]
+      }
+    },
+    {
+      "id": "c1863-lloyd-steamer",
+      "type": "paddle-steamer",
+      "coordinate": [
+        12.3436,
+        45.4328
+      ],
+      "bearing": 262,
+      "position": {
+        "grade": "C",
+        "reason": {
+          "en": "Murray’s guide of 1863 has the Trieste steamer leaving “her moorings opposite to the Riva dei Schiavoni”. Placed 100 m off the Riva before the Pietà; the exact mooring is not given.",
+          "it": "La guida Murray del 1863 fa partire il piroscafo di Trieste dal suo ormeggio «di fronte alla Riva degli Schiavoni». È collocato a 100 m dalla Riva davanti alla Pietà; il punto esatto dell’ormeggio non è indicato."
+        },
+        "sourceIds": [
+          "murray-1863"
+        ]
+      }
+    },
+    {
+      "id": "c1863-square-rigger-bacino",
+      "type": "square-rigger",
+      "coordinate": [
+        12.3385,
+        45.4306
+      ],
+      "bearing": 250,
+      "position": {
+        "grade": "C",
+        "reason": {
+          "en": "No view of the 1860s that was read shows a ship at anchor in the basin; the anchorage off the Dogana is carried between Mecklenburg’s view of 1849 and the ships of the 1880s.",
+          "it": "Nessuna veduta degli anni Sessanta fra quelle lette mostra una nave all’ancora nel bacino; l’ancoraggio davanti alla Dogana è riportato fra la veduta di Mecklenburg del 1849 e le navi degli anni Ottanta."
+        },
+        "sourceIds": [
+          "mecklenburg-1849",
+          "law-zattere"
+        ]
+      }
+    },
+    {
+      "id": "c1863-lido-steamboat",
+      "type": "lido-steamboat",
+      "coordinate": [
+        12.340242,
+        45.433172
+      ],
+      "bearing": 247,
+      "position": {
+        "grade": "C",
+        "reason": {
+          "en": "Murray’s guide of 1863 has the Lido steamer leaving from the Piazzetta, and Ponti’s photograph of 1860–1881 shows funnels at a floating landing by the Ponte della Paglia. Placed alongside the Molo in front of the Doge’s Palace, between the two.",
+          "it": "La guida Murray del 1863 fa partire il piroscafo del Lido dalla Piazzetta, e la fotografia di Ponti del 1860–1881 mostra fumaioli a un pontile galleggiante presso il Ponte della Paglia. È collocato lungo il Molo davanti a Palazzo Ducale, fra i due punti."
+        },
+        "sourceIds": [
+          "murray-1863",
+          "ponti-pieta"
+        ]
+      }
+    }
+  ],
+  "exclusions": [
+    {
+      "reason": {
+        "en": "No warship is placed: no source read puts an Austrian vessel in the Arsenale’s basins in the early 1860s.",
+        "it": "Non è collocata alcuna nave da guerra: nessuna fonte letta pone una nave austriaca nelle darsene dell’Arsenale nei primi anni Sessanta."
+      }
+    },
+    {
+      "reason": {
+        "en": "No traghetto stand is placed: no dated plan read locates the gondola stands.",
+        "it": "Non è collocato alcuno stazio di traghetto: nessuna pianta datata fra quelle lette individua gli stazi delle gondole."
+      }
+    },
+    {
+      "reason": {
+        "en": "The burchio is not drawn: no dated view read shows one in the city.",
+        "it": "Il burchio non è disegnato: nessuna veduta datata fra quelle lette ne mostra uno in città."
+      }
+    },
+    {
+      "reason": {
+        "en": "The gondola is drawn with a symmetric hull; when the asymmetric hull came in is unresolved.",
+        "it": "La gondola è disegnata con lo scafo simmetrico; non è chiarito quando sia comparso lo scafo asimmetrico."
+      }
+    }
+  ]
+}
