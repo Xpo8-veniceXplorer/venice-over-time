@@ -106,13 +106,16 @@ test('conjectural houses and landings keep 2 m clear of every detailed site and 
     const sites = new Map()
     for (const reading of churchReadings) {
       for (const { geometry, properties } of earlySiteFeatures(edition, reading).features) {
-        if (geometry.type === 'Polygon' || geometry.type === 'MultiPolygon') sites.set(properties.id, local(geometry))
+        // A court inside a site, such as the castrum's, belongs to the site.
+        if (geometry.type === 'Polygon' || geometry.type === 'MultiPolygon') sites.set(properties.id, local(geometry).map(([outer]) => [outer]))
       }
     }
     for (const nucleus of data.nuclei) {
       for (const reference of [nucleus.detailedSite, nucleus.excludeFootprints].filter(Boolean)) {
         const packet = JSON.parse(read(reference.file))
-        for (const id of reference.featureIds) sites.set(id, local(packet.features.find(({ properties }) => properties.id === id).geometry))
+        for (const id of reference.featureIds) {
+          sites.set(id, local(packet.features.find(({ properties }) => properties.id === id).geometry).map(([outer]) => [outer]))
+        }
       }
     }
     if (edition === 'c840') assert.ok(sites.has('ducal-first-forlati'), 'every reading of the first San Marco')
@@ -247,7 +250,8 @@ test('a conjectural roof is a gable at its own pitch with overhanging eaves, lif
   const scale = origin.meterInMercatorCoordinateUnits()
   const flat = earlyBlockRoofGroup(blocks, origin, scale)
   const lifted = earlyBlockRoofGroup(blocks, origin, scale, '', { ground: () => 3 })
-  const top = group => Math.max(...group.children.filter(child => child.type === 'Mesh')
+  // The roofs, not the ships' masts, which stand on the water.
+  const top = group => Math.max(...group.children.filter(child => child.type === 'Mesh' && child.material.name.startsWith('early-block-roof-'))
     .flatMap(mesh => [...mesh.geometry.getAttribute('position').array].filter((_, i) => i % 3 === 2)))
   assert.ok(Math.abs(top(lifted) - top(flat) - 3) < 1e-4)
   assert.ok(flat.getObjectByName('early-block-conjectural-ink'))

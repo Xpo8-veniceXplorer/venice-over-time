@@ -53,7 +53,7 @@ export function polygonContains(p, polygon) {
 }
 
 /** @param {number[][]} points @returns {number[]} [west, south, east, north] */
-function bounds(points) {
+export function bounds(points) {
   const box = [Infinity, Infinity, -Infinity, -Infinity]
   for (const [x, y] of points) {
     box[0] = Math.min(box[0], x)
@@ -109,7 +109,7 @@ export function polygonMeetsQuad(polygon, quad) {
 }
 
 /** Whether two rectangles overlap: separating axes. @param {Rect} a @param {Rect} b */
-function rectsMeet(a, b, gap) {
+export function rectsMeet(a, b, gap) {
   const qa = corners(a, gap / 2), qb = corners(b, gap / 2)
   for (const { u: [ux, uy] } of [a, b]) {
     for (const axis of [[ux, uy], [-uy, ux]]) {
@@ -122,7 +122,7 @@ function rectsMeet(a, b, gap) {
 }
 
 /** A grid of 25 m cells for quick lookups of nearby items by their bounds. */
-function spatialIndex(size = 25) {
+export function spatialIndex(size = 25) {
   const cells = new Map()
   const keys = box => {
     const result = []
