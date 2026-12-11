@@ -1,0 +1,50 @@
+[
+  {
+    "path": "research/data/period-city/bridges-1729-1997/san-marco.json",
+    "title": {
+      "en": "Bridges of c. 1729 to 1997: San Marco",
+      "it": "Ponti dal 1729 circa al 1997: San Marco"
+    },
+    "summary": {
+      "en": "Placeholder for the ordinary bridges of San Marco in the editions from c. 1729 to 1997, which the area's bridge agent fills. A temporary entry: the agent's own entry replaces it when the file is merged.",
+      "it": "Segnaposto per i ponti comuni di San Marco nelle edizioni dal 1729 circa al 1997, che l’agente dei ponti dell’area compila. Voce provvisoria: la voce dell’agente la sostituisce quando il file viene unito."
+    },
+    "editions": [
+      "c1729",
+      "1846",
+      "c1863",
+      "c1886",
+      "1913",
+      "1997"
+    ],
+    "areas": [
+      "san-marco"
+    ],
+    "places": [],
+    "licence": "ODbL-1.0"
+  },
+  {
+    "path": "research/data/period-city/bridges-1729-1997/cannaregio.json",
+    "title": {
+      "en": "Bridges of c. 1729 to 1997: Cannaregio",
+      "it": "Ponti dal 1729 circa al 1997: Cannaregio"
+    },
+    "summary": {
+      "en": "Placeholder for the ordinary bridges of Cannaregio in the editions from c. 1729 to 1997, which the area's bridge agent fills. A temporary entry: the agent's own entry replaces it when the file is merged.",
+      "it": "Segnaposto per i ponti comuni di Cannaregio nelle edizioni dal 1729 circa al 1997, che l’agente dei ponti dell’area compila. Voce provvisoria: la voce dell’agente la sostituisce quando il file viene unito."
+    },
+    "editions": [
+      "c1729",
+      "1846",
+      "c1863",
+      "c1886",
+      "1913",
+      "1997"
+    ],
+    "areas": [
+      "cannaregio"
+    ],
+    "places": [],
+    "licence": "ODbL-1.0"
+  }
+]
