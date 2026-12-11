@@ -7,7 +7,8 @@ import { featureEvidence } from '../src/city-evidence.js'
 import { landmarkDefinitions } from '../src/city-landmarks.js'
 import { dogesPalaceWingIds } from '../src/doges-palace.js'
 import { roofscapeBuffers } from '../src/roofscape.js'
-import { dogesPalaceId, modelWallIds, monumentIds } from '../src/san-marco-models.js'
+import { appearanceFor } from '../src/period-materials.js'
+import { basilicaDomeIds, basilicaId, dogesPalaceId, modelWallIds, monumentIds } from '../src/san-marco-models.js'
 
 globalThis.location ??= new URL('https://example.com')
 
@@ -99,4 +100,48 @@ test('the palace’s evidence grades every attribute from a cited source in ever
   }
   assert.equal(featureEvidence('1500', dogesPalaceId).attributes.appearance.grade, 'B')
   assert.equal(featureEvidence('today', dogesPalaceId).attributes.footprint.grade, 'B')
+})
+
+test('the Basilica’s five raised lead domes, portals, horses and crowning stand from 1500 to Today', () => {
+  for (const era of cityEditions) {
+    const model = landmarkDefinitions(era).find(({ id }) => id === basilicaId)?.build(false)
+    assert.ok(model, era)
+    model.updateMatrixWorld(true)
+    const down = (x, y) => hit(model, [x, y, 60], [0, 0, -1])
+    // Each outer dome's lantern and cross stand over its centre, the central one highest.
+    for (const [x, y, top] of [[-1.4, 2.15, 41], [17.5, 2.85, 45], [17.35, 22.4, 41], [18.0, -17.7, 41], [35.5, 1.9, 41]]) {
+      const lantern = down(x, y)
+      assert.ok(lantern.point.z > top && lantern.point.z < top + 2, `${era} dome at ${x}, ${y}`)
+    }
+    // The shell is lead and wider than the drum below it.
+    const shell = down(17.5 + 5, 2.85)
+    assert.equal(shell.object.material.name, 'landmark-lead')
+    assert.ok(shell.point.z > 31, era)
+    // The portals open as dark doors in their recesses, 3 m behind the buttresses.
+    for (const y of [-15.95, -8.1, 2.8, 13.45, 21.1]) {
+      const door = hit(model, [-40, y, 1.5], [1, 0, 0])
+      assert.equal(door.object.material.name, 'landmark-ink', `${era} portal at ${y}`)
+      assert.ok(door.point.x > -25.6, `${era} portal at ${y}`)
+    }
+    // The gilded horses stand on the terrace before the central upper arch.
+    const horses = hit(model, [-40, 2.8 - 0.8, 15.2], [1, 0, 0])
+    assert.equal(horses.object.material.name, 'landmark-gilt', era)
+  }
+  // The dome pieces of the city tiles give way to the model.
+  for (const id of basilicaDomeIds) assert.ok(modelWallIds.includes(id))
+})
+
+test('the Basilica’s evidence and marble finish hold, and its body is marble by c. 1346', () => {
+  for (const era of cityEditions) {
+    const record = featureEvidence(era, basilicaId)
+    for (const [attribute, { grade, sourceIds, note }] of Object.entries(record.attributes)) {
+      assert.match(grade, /^[ABC]$/, `${era} ${attribute}`)
+      assert.ok(sourceIds.length && note.en && note.it, `${era} ${attribute}`)
+    }
+    assert.equal(appearanceFor(era, basilicaId).wall.value, 'marble')
+    assert.equal(appearanceFor(era, basilicaId).roof.value, 'lead')
+  }
+  assert.equal(featureEvidence('1500', basilicaId).attributes.appearance.grade, 'B')
+  assert.equal(appearanceFor('c1346', 'ducal-basilica').wall.value, 'marble')
+  assert.equal(appearanceFor('c1200', 'ducal-basilica').wall.value, 'altinella-brick')
 })

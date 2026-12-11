@@ -1,12 +1,21 @@
 // Evidence for the San Marco models drawn from 1500 (src/landmark-doges-palace.js and src/landmark-basilica.js).
 import { addReference, bilingual as bi } from './evidence-sources.js'
 import './pipeline-evidence.js'
-import { dogesPalaceId } from './san-marco-models.js'
+import { basilicaId, dogesPalaceId } from './san-marco-models.js'
 
 const cityEditions = ['1500', 'c1729', '1846', 'c1863', 'c1886', '1913', '1997', 'today']
 const sighs = addReference('ponte-dei-sospiri-itwiki', 'Ponte dei Sospiri', 'Wikipedia (it)',
   'https://it.wikipedia.org/wiki/Ponte_dei_Sospiri', {
     rights: bi('Secondary account cited for the date and position of the bridge.', 'Fonte secondaria citata per la data e la posizione del ponte.'),
+  })
+
+const chronology = addReference('san-marco-procuratoria-chronology', 'Essential Chronology', 'Procuratoria di San Marco',
+  'https://www.basilicasanmarco.it/en/essential-chronology/', {
+    rights: bi('Cited for the dates of the basilica’s phases.', 'Citata per le date delle fasi della basilica.'),
+  })
+const facades = addReference('san-marco-procuratoria-facades', 'La decorazione delle facciate', 'Procuratoria di San Marco',
+  'https://www.basilicasanmarco.it/basilica/scultura-2/la-decorazione-delle-facciate/', {
+    rights: bi('Cited for the marble revetment and sculpture of the fronts.', 'Citata per il rivestimento marmoreo e le sculture dei fronti.'),
   })
 
 /** @param {string} grade @param {string[]} sourceIds @param {{en: string, it: string}} note */
@@ -55,9 +64,50 @@ function palaceEvidence(eraId) {
   }
 }
 
+function basilicaEvidence(eraId) {
+  const modern = eraId === '1997' || eraId === 'today'
+  const placement = modern
+    ? bi('The body keeps the mapped OpenStreetMap parts of the church, and the domes and the west front stand on their outlines.',
+      'Il corpo conserva le parti della chiesa cartografate in OpenStreetMap, e le cupole e la facciata occidentale ne seguono le sagome.')
+    : bi('The present outline is carried back. No cited source dates a change to it after 1500.',
+      'La sagoma attuale è riportata indietro. Nessuna fonte citata data una sua modifica dopo il 1500.')
+  const views = eraId === '1500' ? ['san-marco-bellini-1496', '1500'] : eraId === 'c1729' ? ['campanile-canaletto'] : []
+  const appearance = views.length
+    ? attribute('B', [...views, facades], bi(
+      `${eraId === '1500' ? 'Bellini’s Procession of 1496 shows' : 'Canaletto’s view of the Piazza towards the basilica shows'} the west front: five portals with mosaic lunettes, the four horses on the terrace, five upper arches under ogee crowns with statues and pinnacles, and the raised domes. The column clusters, mosaics and sculpture are drawn schematically.`,
+      `${eraId === '1500' ? 'La Processione di Bellini del 1496 mostra' : 'La veduta di Canaletto della Piazza verso la basilica mostra'} la facciata occidentale: cinque portali con lunette a mosaico, i quattro cavalli sulla terrazza, cinque arconi superiori sotto coronamenti inflessi con statue e pinnacoli, e le cupole rialzate. I gruppi di colonne, i mosaici e le sculture sono resi in modo schematico.`))
+    : attribute('C', ['campanile-canaletto', facades], bi(
+      'The west front is carried from Canaletto’s view of the Piazza: no cited source dates a change to its form since. The column clusters, mosaics and sculpture are schematic.',
+      'La facciata occidentale è ripresa dalla veduta di Canaletto della Piazza: nessuna fonte citata data un mutamento della sua forma da allora. I gruppi di colonne, i mosaici e le sculture sono schematici.'))
+  const attributes = {
+    position: attribute(modern ? 'B' : 'C', ['today'], placement),
+    footprint: attribute(modern ? 'B' : 'C', ['today'], placement),
+    height: attribute('C', ['today'], bi(
+      'The heights follow the OpenStreetMap parts: 30 m to the drums, 41 m to the outer domes and 45 m to the central one, and 13 m to the terrace over the narthex. The lanterns and crosses are schematic.',
+      'Le altezze seguono le parti di OpenStreetMap: 30 m ai tamburi, 41 m alle cupole esterne e 45 m a quella centrale, e 13 m alla terrazza sopra il nartece. Le lanterne e le croci sono schematiche.')),
+    roof: attribute('C', [chronology, 'today'], bi(
+      'The five raised outer domes are drawn in lead on their drums, as the Procuratoria dates the lead-covered timber shells to the 13th century. Their profile follows the atlas’s c. 1346 model.',
+      'Le cinque cupole esterne rialzate sono rese in piombo sui loro tamburi, poiché la Procuratoria data al XIII secolo le sovracupole lignee rivestite di piombo. Il profilo segue il modello dell’atlante del 1346 circa.')),
+    appearance,
+    date: attribute('B', [chronology], bi(
+      'The church was consecrated in 1094. The Procuratoria dates the raised outer domes to the 13th century and the Gothic crowning of the fronts to the turn of the 15th century. The horses were taken to Paris in 1797 and returned in 1815, between these editions.',
+      'La chiesa fu consacrata nel 1094. La Procuratoria data le cupole esterne rialzate al XIII secolo e il coronamento gotico dei fronti al passaggio al XV secolo. I cavalli furono portati a Parigi nel 1797 e tornarono nel 1815, tra queste edizioni.')),
+  }
+  return {
+    id: basilicaId, area: 'san-marco', state: 'present',
+    form: bi('Basilica di San Marco', 'Basilica di San Marco'),
+    note: bi('The mapped body stands in marble under lead. The model adds the five outer domes and the west front’s portals, terrace, horses and Gothic crowning.',
+      'Il corpo cartografato è reso in marmo sotto il piombo. Il modello aggiunge le cinque cupole esterne e, sulla facciata occidentale, i portali, la terrazza, i cavalli e il coronamento gotico.'),
+    attributes,
+    sourceIds: [...new Set(Object.values(attributes).flatMap(({ sourceIds }) => sourceIds))],
+    events: [],
+  }
+}
+
 /** The evidence of a San Marco model in a city edition, if `id` is one. @param {string} eraId @param {string} id */
 export function sanMarcoModelEvidence(eraId, id) {
   if (!cityEditions.includes(eraId)) return undefined
   if (id === dogesPalaceId) return palaceEvidence(eraId)
+  if (id === basilicaId) return basilicaEvidence(eraId)
   return undefined
 }

@@ -11,6 +11,11 @@ export const dogesPalaceId = 'palazzo-ducale'
 /** @type {[number, number]} */
 export const dogesPalaceAnchor = [12.3400175, 45.4335]
 export const dogesPalaceBearing = -16
+// The Basilica shares the early ducal centre's frame: x runs east along its axis from the anchor, y north.
+export const basilicaId = 'basilica-di-san-marco'
+/** @type {[number, number]} */
+export const basilicaAnchor = [12.3397, 45.4345]
+export const basilicaBearing = -16
 
 // The Basilica's five outer domes and their drums (OpenStreetMap ways 397821852, 138804232 and 431003521), and the
 // upper storey of its west front (way 431003619). The model draws them.

@@ -1018,6 +1018,15 @@
     }
   },
   "overrides": {
+    "basilica-di-san-marco": [
+      {
+        "eraIds": ["1500", "c1729", "1846", "c1863", "c1886", "1913", "1997", "today"],
+        "wall": { "value": "marble", "grade": "C", "sourceIds": ["san-marco-facade"], "note": { "en": "The Procuratoria documents the marble revetment of the fronts. The model and the mapped body take one marble tone; the colours of individual slabs and columns are not drawn.", "it": "La Procuratoria documenta il rivestimento marmoreo dei fronti. Il modello e il corpo cartografato usano un’unica tinta di marmo; i colori delle singole lastre e colonne non sono disegnati." } },
+        "trim": { "value": "marble", "grade": "C", "sourceIds": ["san-marco-facade"], "note": { "en": "The archivolts, columns, crowning and pinnacles are drawn in the marble of the fronts.", "it": "Archivolti, colonne, coronamento e pinnacoli sono resi nel marmo dei fronti." } },
+        "roof": { "value": "lead", "grade": "C", "sourceIds": ["san-marco-sant-alipio", "san-marco-facade"], "note": { "en": "The raised outer domes and the roofs are drawn in lead, as the Procuratoria dates the lead-covered timber shells to the 13th century.", "it": "Le cupole esterne rialzate e le coperture sono rese in piombo, poiché la Procuratoria data al XIII secolo le sovracupole lignee rivestite di piombo." } },
+        "facade": { "value": "none", "grade": "C", "sourceIds": ["san-marco-facade"], "note": { "en": "The model draws the west front itself, so no ordinary façade type applies.", "it": "Il modello disegna direttamente la facciata occidentale, perciò non si applica alcun tipo di facciata ordinaria." } }
+      }
+    ],
     "palazzo-ducale": [
       {
         "eraIds": ["1500"],
@@ -2004,7 +2013,7 @@
       },
       {
         "eraIds": ["c1346"],
-        "wall": { "value": "altinella-brick", "grade": "C", "sourceIds": ["period-appearance-plan"] },
+        "wall": { "value": "marble", "grade": "C", "sourceIds": ["san-marco-facade", "period-appearance-plan"], "note": { "en": "The Procuratoria documents the stone and marble revetment of the medieval fronts, and the plan gives the basilica its marble skin by c. 1346. The side walls are drawn in the marble of the west front; their revetment in c. 1346 is inferred.", "it": "La Procuratoria documenta il rivestimento in pietra e marmo dei fronti medievali, e il piano attribuisce alla basilica il suo rivestimento marmoreo entro il 1346 circa. I muri laterali sono resi nel marmo della facciata occidentale; il loro rivestimento intorno al 1346 è dedotto." } },
         "trim": { "value": "marble", "grade": "C", "sourceIds": ["period-appearance-plan"] },
         "roof": { "value": "lead", "grade": "C", "sourceIds": ["period-appearance-plan"] },
         "facade": { "value": "none", "grade": "C", "sourceIds": ["period-appearance-plan"] }
