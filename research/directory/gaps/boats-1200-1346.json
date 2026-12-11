@@ -1,0 +1,61 @@
+[
+  {
+    "id": "boats-medieval-counts",
+    "areaEditions": [
+      "cannaregio/c1200", "castello/c1200", "dorsoduro/c1200", "giudecca/c1200", "san-marco/c1200", "san-polo/c1200", "santa-croce/c1200",
+      "cannaregio/c1346", "castello/c1346", "dorsoduro/c1346", "giudecca/c1346", "san-marco/c1346", "san-polo/c1346", "santa-croce/c1346"
+    ],
+    "status": "source",
+    "text": {
+      "en": "No count of boats survives for c. 1200 or c. 1346. The moored densities and boats under way are derived from the width of Dorigo’s merchant house and the built share of each bank, and are graded D.",
+      "it": "Per il 1200 e il 1346 circa non si conserva alcun conteggio di barche. Le densità di ormeggio e le barche in navigazione sono ricavate dalla larghezza della casa-fondaco di Dorigo e dalla quota costruita di ogni riva, e hanno grado D."
+    },
+    "settle": {
+      "en": "A dated 13th- or 14th-century count of boats or boatmen, such as a ferry station’s or boatmen’s register, or a dated view that shows moored boats along a measurable bank, such as Niccolò da Poggibonsi’s drawing of about 1350 (Florence, BNCF, II.IV.101, fol. 1v).",
+      "it": "Un conteggio datato di barche o di barcaioli del Duecento o del Trecento, come il registro di un traghetto o di un’arte di barcaioli, oppure una veduta datata con barche ormeggiate lungo una riva misurabile, come il disegno di Niccolò da Poggibonsi del 1350 circa (Firenze, BNCF, II.IV.101, c. 1v)."
+    },
+    "notes": ["research/notes/early/boats-1200-1346.md"]
+  },
+  {
+    "id": "boats-medieval-ship-sizes",
+    "areaEditions": ["castello/c1200", "san-marco/c1200", "castello/c1346", "san-marco/c1346", "san-polo/c1346", "dorsoduro/c1346"],
+    "status": "source",
+    "text": {
+      "en": "The round ship rests on Jal’s 1841 conversion of the 1268 contract, with an assumed draught; the c. 1200 galley on a Provençal contract of 1275; the great galley on a length of about 1400, with no recorded beam; the cog on the Bremen hull. No galley mast height is recorded. Lane (1934) and Pryor’s reconstructions were not read.",
+      "it": "La nave tonda si basa sulla conversione di Jal (1841) del contratto del 1268, con un pescaggio ipotizzato; la galea del 1200 circa su un contratto provenzale del 1275; la galea grossa su una lunghezza del 1400 circa, senza larghezza documentata; la cocca sullo scafo di Brema. Nessuna altezza d’albero di galea è documentata. Lane (1934) e le ricostruzioni di Pryor non sono state lette."
+    },
+    "settle": {
+      "en": "Lane, Venetian Ships and Shipbuilders of the Renaissance (1934), chapters on the galleys and the round ships, and Pryor’s reconstructions of the 1268 ships, for the units, draught and masts; a measured 14th-century great galley beam.",
+      "it": "Lane, Venetian Ships and Shipbuilders of the Renaissance (1934), capitoli sulle galee e sulle navi tonde, e le ricostruzioni di Pryor delle navi del 1268, per le unità di misura, il pescaggio e gli alberi; una larghezza misurata di galea grossa del Trecento."
+    },
+    "notes": ["research/notes/early/boats-1200-1346.md"]
+  },
+  {
+    "id": "boats-c540-san-francesco",
+    "areaEditions": ["northern-lagoon/c540"],
+    "status": "source",
+    "text": {
+      "en": "The repository’s notes report a boat dated AD 425–550 by AMS in the 1993 trench beside the north-bank revetments of San Francesco del Deserto, with a possible wharf. This research could not open Housley et al. (2004) to see whether the boat lay at the wharf or was reused in the bank, so no boat is placed in c. 540.",
+      "it": "Le note del repository riportano una barca datata con l’AMS al 425–550 d.C. nella trincea del 1993 accanto alle palificate della riva nord di San Francesco del Deserto, con un possibile approdo. Questa ricerca non ha potuto aprire Housley et al. (2004) per vedere se la barca stava all’approdo o era riutilizzata nella riva, perciò nel 540 circa non è collocata alcuna barca."
+    },
+    "settle": {
+      "en": "Housley et al. (2004), pp. 147–148, and De Min’s report on the San Francesco del Deserto revetments. If the boat lay afloat at the wharf, place one flat plank boat at the north-bank site in c. 540 (position C, date A).",
+      "it": "Housley et al. (2004), pp. 147–148, e la relazione di De Min sulle palificate di San Francesco del Deserto. Se la barca galleggiava all’approdo, collocare una barca piatta in tavole presso il sito della riva nord nel 540 circa (posizione C, data A)."
+    },
+    "notes": ["research/notes/early/boats-1200-1346.md", "research/notes/early/early-421-540.md"]
+  },
+  {
+    "id": "boats-421",
+    "areaEditions": ["northern-lagoon/421", "rivoalto/421", "lido-mainland-edge/421"],
+    "status": "source",
+    "text": {
+      "en": "No boat or working landing in the model is dated to 421: the earliest dated lagoon boat, at San Francesco del Deserto, begins at AD 425, the Altinum harbour gate’s last phase is of the 4th century, and the hull fragments off the Lido and Alberoni are Roman. The 421 edition carries no boats.",
+      "it": "Nel modello nessuna barca e nessun approdo in uso è datato al 421: la più antica barca lagunare datata, a San Francesco del Deserto, comincia al 425 d.C., l’ultima fase della porta del porto di Altino è del IV secolo e i frammenti di scafo al largo del Lido e degli Alberoni sono romani. L’edizione del 421 non ha barche."
+    },
+    "settle": {
+      "en": "A boat or landing stage dated by radiocarbon or tree rings to the early 5th century at Altinum, Sparesera, Torcello or San Francesco del Deserto.",
+      "it": "Una barca o un pontile datati al radiocarbonio o con la dendrocronologia all’inizio del V secolo ad Altino, a Sparesera, a Torcello o a San Francesco del Deserto."
+    },
+    "notes": ["research/notes/early/boats-1200-1346.md", "research/notes/early/early-421-540.md"]
+  }
+]

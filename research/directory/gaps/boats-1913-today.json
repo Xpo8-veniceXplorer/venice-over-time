@@ -1,0 +1,64 @@
+[
+ {
+  "id": "boats-1913-steamer-sizes",
+  "areaEditions": [
+   "san-marco/1913",
+   "castello/1913",
+   "dorsoduro/1913"
+  ],
+  "status": "source",
+  "text": {
+   "en": "No dimension of the municipal steam vaporetti of 1913 or of the sea-going steamers that called at Venice was read. The vaporetto is drawn at 19 × 3.8 m and the steamer at 75 × 10 m, both inferred.",
+   "it": "Non è stata letta alcuna misura dei vaporetti a vapore municipali del 1913 né dei piroscafi di linea che facevano scalo a Venezia. Il vaporetto è disegnato di 19 × 3,8 m e il piroscafo di 75 × 10 m, entrambi dedotti."
+  },
+  "settle": {
+   "en": "Penzo and Bocchini’s Vaporetti (2004) or the municipal company’s fleet register for the vaporetti, and the Austrian Lloyd and Società Veneziana fleet lists of about 1913 for the steamers.",
+   "it": "Vaporetti di Penzo e Bocchini (2004) o il registro della flotta dell’azienda municipale per i vaporetti, e gli elenchi della flotta del Lloyd austriaco e della Società Veneziana del 1913 circa per i piroscafi."
+  },
+  "notes": [
+   "research/notes/city/boats-1913-today.md"
+  ]
+ },
+ {
+  "id": "boats-1997-rio-density",
+  "areaEditions": [
+   "cannaregio/1997",
+   "castello/1997",
+   "dorsoduro/1997",
+   "giudecca/1997",
+   "san-marco/1997",
+   "san-polo/1997",
+   "santa-croce/1997"
+  ],
+  "status": "source",
+  "text": {
+   "en": "The orthophotos nearest 1997 resolve about 1 m and cannot show boats in the shaded rii, so the 1997 rio density is the 2024 sample carried back.",
+   "it": "Le ortofoto più vicine al 1997 risolvono circa 1 m e non mostrano le barche nei rii in ombra, perciò la densità dei rii del 1997 è il campione del 2024 riportato indietro."
+  },
+  "settle": {
+   "en": "The 1:16,000 originals of the regional flight of 31 August 1999 or another large-scale flight of 1996–1999 at full resolution, counted on the same eight rii, or the municipality’s count of mooring permits for the late 1990s.",
+   "it": "Gli originali in scala 1:16.000 del volo regionale del 31 agosto 1999 o un altro volo a grande scala del 1996–1999 a piena risoluzione, contati sugli stessi otto rii, oppure il conteggio comunale delle concessioni d’ormeggio della fine degli anni Novanta."
+  },
+  "notes": [
+   "research/notes/city/boats-1913-today.md"
+  ]
+ },
+ {
+  "id": "boats-1913-arsenale-ships",
+  "areaEditions": [
+   "castello/1913"
+  ],
+  "status": "source",
+  "text": {
+   "en": "No dated view of the Arsenale’s basins in 1913 was found. The cruiser Quarto, fitted out there until early 1913, is placed by documented use, and no other warship is drawn.",
+   "it": "Non si è trovata alcuna veduta datata dei bacini dell’Arsenale nel 1913. L’esploratore Quarto, allestito lì fino all’inizio del 1913, è collocato per uso documentato, e nessun’altra nave da guerra è disegnata."
+  },
+  "settle": {
+   "en": "A dated photograph or record of the ships in the Arsenale’s basins in 1913, such as the yard’s records or the Regia Marina’s station list for Venice.",
+   "it": "Una fotografia datata o un documento sulle navi nei bacini dell’Arsenale nel 1913, come i registri del cantiere o l’elenco delle unità della Regia Marina di stanza a Venezia."
+  },
+  "notes": [
+   "research/notes/city/boats-1913-today.md"
+  ]
+ }
+]
