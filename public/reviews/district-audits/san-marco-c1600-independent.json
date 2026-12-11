@@ -1,0 +1,2727 @@
+{
+  "area": "san-marco",
+  "edition": "c1600",
+  "key": "san-marco/c1600",
+  "stage": "independent",
+  "status": "failed",
+  "reviewer": "Independent final evidence review · San Marco",
+  "date": "2026-12-11",
+  "note": {
+    "en": "Independent review failed. The date reasoning is missing on all twelve sampled cards. San Giorgio has grade-D detailed geometry and two wall volumes in open water. The Zecca card cites the Library’s building event, and several detailed sites need evidence or representation corrections.",
+    "it": "Verifica indipendente non superata. Nelle dodici schede del campione manca il ragionamento sulla data. A San Giorgio la geometria di dettaglio ha attributi di grado D e due volumi risultano in acque aperte. La scheda della Zecca cita la costruzione della Libreria e diversi siti di dettaglio richiedono correzioni alle fonti o alla rappresentazione."
+  },
+  "record": "/reviews/district-audits/san-marco-c1600-independent.json",
+  "reviewedHead": "7eb2636d8b32868adbc471d2c1f1999437d4ce30",
+  "method": {
+    "en": "Independent single pass on the reviewed commit after its last tile re-bake. I decoded z16 vector walls, assigned each stable ID to the district with greatest footprint overlap using scripts/city-audit-inventory.py, then removed mandatory IDs, event-linked walls and specialist wall kinds before taking the first twelve in auditPlan’s SHA-256 order. I compared the selected walls at slots 0, 0.5 and 1 and generated the actual featureCard in both languages. I followed the named changes from the packet and register to bake dispositions, source IDs, rendered landmarks and local geometry. I measured polygon intersections using unbuffered tile cores and checked the source register entries against repository descriptions. External source images and archives were outside the authorized browser scope, so the visual pass used the atlas only.",
+    "it": "Verifica indipendente in un solo passaggio sulla revisione indicata dopo la sua ultima elaborazione delle tessere. Ho decodificato i muri vettoriali a z16, assegnato ciascun identificativo stabile al distretto con la maggiore sovrapposizione dell’impronta tramite scripts/city-audit-inventory.py, poi escluso gli identificativi obbligatori, i muri collegati a eventi e le tipologie specialistiche prima di scegliere i primi dodici nell’ordine SHA-256 di auditPlan. Ho confrontato i muri selezionati agli indici 0, 0,5 e 1 e generato le schede featureCard in entrambe le lingue. Ho seguito gli eventi del dossier e del registro fino agli esiti dell’elaborazione, agli identificativi delle fonti, ai modelli in scena e alle geometrie locali. Ho misurato le intersezioni con le parti delle tessere prive di margine e controllato il repertorio sulle descrizioni nel repository. Le immagini e gli archivi esterni erano fuori dall’ambito autorizzato, perciò il riscontro visivo ha usato solo l’atlante."
+  },
+  "sample": {
+    "run": "san-marco/c1600/7eb2636d8b32868adbc471d2c1f1999437d4ce30",
+    "population": 2240,
+    "drawSize": 12,
+    "seed": "SHA-256 of JSON.stringify([areaId, eraId, run, id]) in auditPlan, first 12",
+    "attributeOrder": [
+      "position",
+      "footprint",
+      "height",
+      "roof",
+      "appearance",
+      "date"
+    ],
+    "tupleOrder": [
+      "firstSlot",
+      "lastSlot",
+      "evidenceId",
+      "wallHeightMetres"
+    ],
+    "score": {
+      "checked": 72,
+      "failed": 12,
+      "failureRate": 0.16666666666666666,
+      "recheckThreshold": 0.02
+    },
+    "scope": {
+      "en": "The score counts six attributes per ordinary wall. It counts the date reasoning gap once per wall. Detailed site, visual and editorial failures are additional to this score.",
+      "it": "Il conteggio comprende sei attributi per muro ordinario. La motivazione mancante sulla data conta una volta per muro. I difetti di dettaglio, visivi e di testo si aggiungono al conteggio."
+    },
+    "buildings": [
+      {
+        "id": "roof-epfl1808-9956-block-f6026a77bfd4f6d6",
+        "anchor": [
+          12.330395,
+          45.434838
+        ],
+        "wallAt1500": [
+          [
+            0,
+            0,
+            "b12",
+            6.2
+          ]
+        ],
+        "wallAt1600": [
+          [
+            0.5,
+            1,
+            "b57",
+            9.3
+          ]
+        ],
+        "wallAt1729": [
+          [
+            0.5,
+            1,
+            "b57",
+            9.3
+          ]
+        ],
+        "gradeString": "CCCCCC",
+        "gradeStringEn": "CCCCCC",
+        "gradeStringIt": "CCCCCC",
+        "failedAttributes": [
+          "date"
+        ],
+        "sourceIdsByAttribute": {
+          "position": [
+            "cadastre-1808"
+          ],
+          "footprint": [
+            "cadastre-1808"
+          ],
+          "height": [
+            "gianighian-pavanini-housing",
+            "trincanato-housing"
+          ],
+          "roof": [
+            "cadastre-1808",
+            "gianighian-pavanini-housing",
+            "trincanato-housing"
+          ],
+          "appearance": [
+            "cadastre-1808",
+            "gianighian-pavanini-housing",
+            "trincanato-housing"
+          ],
+          "date": [
+            "c1729",
+            "cadastre-1808"
+          ]
+        }
+      },
+      {
+        "id": "roof-epfl1808-10100-block-b2a0a2d239f6ea28",
+        "anchor": [
+          12.329603,
+          45.435114
+        ],
+        "wallAt1500": [
+          [
+            0,
+            0,
+            "b12",
+            6.2
+          ]
+        ],
+        "wallAt1600": [
+          [
+            0.5,
+            1,
+            "b57",
+            9.3
+          ]
+        ],
+        "wallAt1729": [
+          [
+            0.5,
+            1,
+            "b57",
+            9.3
+          ]
+        ],
+        "gradeString": "CCCCCC",
+        "gradeStringEn": "CCCCCC",
+        "gradeStringIt": "CCCCCC",
+        "failedAttributes": [
+          "date"
+        ],
+        "sourceIdsByAttribute": {
+          "position": [
+            "cadastre-1808"
+          ],
+          "footprint": [
+            "cadastre-1808"
+          ],
+          "height": [
+            "gianighian-pavanini-housing",
+            "trincanato-housing"
+          ],
+          "roof": [
+            "cadastre-1808",
+            "gianighian-pavanini-housing",
+            "trincanato-housing"
+          ],
+          "appearance": [
+            "cadastre-1808",
+            "gianighian-pavanini-housing",
+            "trincanato-housing"
+          ],
+          "date": [
+            "c1729",
+            "cadastre-1808"
+          ]
+        }
+      },
+      {
+        "id": "roof-epfl1808-935-block-c84b6ae1bad274c8",
+        "anchor": [
+          12.335975,
+          45.433573
+        ],
+        "wallAt1500": [
+          [
+            0,
+            0,
+            "b11",
+            6.2
+          ]
+        ],
+        "wallAt1600": [
+          [
+            0.5,
+            1,
+            "b56",
+            9.3
+          ]
+        ],
+        "wallAt1729": [
+          [
+            0.5,
+            1,
+            "b56",
+            9.3
+          ]
+        ],
+        "gradeString": "CCCCCC",
+        "gradeStringEn": "CCCCCC",
+        "gradeStringIt": "CCCCCC",
+        "failedAttributes": [
+          "date"
+        ],
+        "sourceIdsByAttribute": {
+          "position": [
+            "cadastre-1808"
+          ],
+          "footprint": [
+            "cadastre-1808"
+          ],
+          "height": [
+            "arpav-ctrn-edifici",
+            "gianighian-pavanini-housing",
+            "trincanato-housing"
+          ],
+          "roof": [
+            "cadastre-1808",
+            "gianighian-pavanini-housing",
+            "trincanato-housing"
+          ],
+          "appearance": [
+            "cadastre-1808",
+            "gianighian-pavanini-housing",
+            "trincanato-housing"
+          ],
+          "date": [
+            "c1729",
+            "cadastre-1808"
+          ]
+        }
+      },
+      {
+        "id": "roof-epfl1808-11723-block-db1a4d1aa57a78e6",
+        "anchor": [
+          12.329071,
+          45.433182
+        ],
+        "wallAt1500": [
+          [
+            0,
+            0,
+            "b11",
+            6.2
+          ]
+        ],
+        "wallAt1600": [
+          [
+            0.5,
+            1,
+            "b56",
+            9.3
+          ]
+        ],
+        "wallAt1729": [
+          [
+            0.5,
+            1,
+            "b56",
+            9.3
+          ]
+        ],
+        "gradeString": "CCCCCC",
+        "gradeStringEn": "CCCCCC",
+        "gradeStringIt": "CCCCCC",
+        "failedAttributes": [
+          "date"
+        ],
+        "sourceIdsByAttribute": {
+          "position": [
+            "cadastre-1808"
+          ],
+          "footprint": [
+            "cadastre-1808"
+          ],
+          "height": [
+            "arpav-ctrn-edifici",
+            "gianighian-pavanini-housing",
+            "trincanato-housing"
+          ],
+          "roof": [
+            "cadastre-1808",
+            "gianighian-pavanini-housing",
+            "trincanato-housing"
+          ],
+          "appearance": [
+            "cadastre-1808",
+            "gianighian-pavanini-housing",
+            "trincanato-housing"
+          ],
+          "date": [
+            "c1729",
+            "cadastre-1808"
+          ]
+        }
+      },
+      {
+        "id": "roof-epfl1808-14813-block-10369d4c21b5780d",
+        "anchor": [
+          12.334181,
+          45.432559
+        ],
+        "wallAt1500": [
+          [
+            0,
+            0,
+            "b12",
+            6.2
+          ]
+        ],
+        "wallAt1600": [
+          [
+            0.5,
+            1,
+            "b57",
+            9.3
+          ]
+        ],
+        "wallAt1729": [
+          [
+            0.5,
+            1,
+            "b57",
+            9.3
+          ]
+        ],
+        "gradeString": "CCCCCC",
+        "gradeStringEn": "CCCCCC",
+        "gradeStringIt": "CCCCCC",
+        "failedAttributes": [
+          "date"
+        ],
+        "sourceIdsByAttribute": {
+          "position": [
+            "cadastre-1808"
+          ],
+          "footprint": [
+            "cadastre-1808"
+          ],
+          "height": [
+            "gianighian-pavanini-housing",
+            "trincanato-housing"
+          ],
+          "roof": [
+            "cadastre-1808",
+            "gianighian-pavanini-housing",
+            "trincanato-housing"
+          ],
+          "appearance": [
+            "cadastre-1808",
+            "gianighian-pavanini-housing",
+            "trincanato-housing"
+          ],
+          "date": [
+            "c1729",
+            "cadastre-1808"
+          ]
+        }
+      },
+      {
+        "id": "roof-epfl1808-8605-block-e039fe0d8463911c",
+        "anchor": [
+          12.33236,
+          45.434809
+        ],
+        "wallAt1500": [
+          [
+            0,
+            0,
+            "b12",
+            6.2
+          ]
+        ],
+        "wallAt1600": [
+          [
+            0.5,
+            1,
+            "b57",
+            9.3
+          ]
+        ],
+        "wallAt1729": [
+          [
+            0.5,
+            1,
+            "b57",
+            9.3
+          ]
+        ],
+        "gradeString": "CCCCCC",
+        "gradeStringEn": "CCCCCC",
+        "gradeStringIt": "CCCCCC",
+        "failedAttributes": [
+          "date"
+        ],
+        "sourceIdsByAttribute": {
+          "position": [
+            "cadastre-1808"
+          ],
+          "footprint": [
+            "cadastre-1808"
+          ],
+          "height": [
+            "gianighian-pavanini-housing",
+            "trincanato-housing"
+          ],
+          "roof": [
+            "cadastre-1808",
+            "gianighian-pavanini-housing",
+            "trincanato-housing"
+          ],
+          "appearance": [
+            "cadastre-1808",
+            "gianighian-pavanini-housing",
+            "trincanato-housing"
+          ],
+          "date": [
+            "c1729",
+            "cadastre-1808"
+          ]
+        }
+      },
+      {
+        "id": "osm-8136903510-a105f13634df534a",
+        "anchor": [
+          12.343011,
+          45.429683
+        ],
+        "wallAt1500": [
+          [
+            0,
+            0,
+            "s10",
+            6.2
+          ]
+        ],
+        "wallAt1600": [
+          [
+            0.5,
+            5,
+            "s8",
+            9.3
+          ]
+        ],
+        "wallAt1729": [
+          [
+            0.5,
+            5,
+            "s8",
+            9.3
+          ]
+        ],
+        "gradeString": "CCCCDD",
+        "gradeStringEn": "CCCCDD",
+        "gradeStringIt": "CCCCDD",
+        "failedAttributes": [
+          "date"
+        ],
+        "sourceIdsByAttribute": {
+          "position": [
+            "today"
+          ],
+          "footprint": [
+            "today"
+          ],
+          "height": [
+            "gianighian-pavanini-housing",
+            "trincanato-housing"
+          ],
+          "roof": [
+            "today"
+          ],
+          "appearance": [
+            "today"
+          ],
+          "date": [
+            "today"
+          ]
+        }
+      },
+      {
+        "id": "roof-epfl1808-7657-block-329944897cc8ead9",
+        "anchor": [
+          12.331311,
+          45.43238
+        ],
+        "wallAt1500": [
+          [
+            0,
+            0,
+            "b11",
+            6.2
+          ]
+        ],
+        "wallAt1600": [
+          [
+            0.5,
+            1,
+            "b56",
+            6.2
+          ]
+        ],
+        "wallAt1729": [
+          [
+            0.5,
+            1,
+            "b56",
+            6.2
+          ]
+        ],
+        "gradeString": "CCCCCC",
+        "gradeStringEn": "CCCCCC",
+        "gradeStringIt": "CCCCCC",
+        "failedAttributes": [
+          "date"
+        ],
+        "sourceIdsByAttribute": {
+          "position": [
+            "cadastre-1808"
+          ],
+          "footprint": [
+            "cadastre-1808"
+          ],
+          "height": [
+            "arpav-ctrn-edifici",
+            "gianighian-pavanini-housing",
+            "trincanato-housing"
+          ],
+          "roof": [
+            "cadastre-1808",
+            "gianighian-pavanini-housing",
+            "trincanato-housing"
+          ],
+          "appearance": [
+            "cadastre-1808",
+            "gianighian-pavanini-housing",
+            "trincanato-housing"
+          ],
+          "date": [
+            "c1729",
+            "cadastre-1808"
+          ]
+        }
+      },
+      {
+        "id": "roof-epfl1808-14946-block-f07d4503ac5a4253",
+        "anchor": [
+          12.333694,
+          45.432227
+        ],
+        "wallAt1500": [
+          [
+            0,
+            0,
+            "b12",
+            6.2
+          ]
+        ],
+        "wallAt1600": [
+          [
+            0.5,
+            1,
+            "b57",
+            9.3
+          ]
+        ],
+        "wallAt1729": [
+          [
+            0.5,
+            1,
+            "b57",
+            9.3
+          ]
+        ],
+        "gradeString": "CCCCCC",
+        "gradeStringEn": "CCCCCC",
+        "gradeStringIt": "CCCCCC",
+        "failedAttributes": [
+          "date"
+        ],
+        "sourceIdsByAttribute": {
+          "position": [
+            "cadastre-1808"
+          ],
+          "footprint": [
+            "cadastre-1808"
+          ],
+          "height": [
+            "gianighian-pavanini-housing",
+            "trincanato-housing"
+          ],
+          "roof": [
+            "cadastre-1808",
+            "gianighian-pavanini-housing",
+            "trincanato-housing"
+          ],
+          "appearance": [
+            "cadastre-1808",
+            "gianighian-pavanini-housing",
+            "trincanato-housing"
+          ],
+          "date": [
+            "c1729",
+            "cadastre-1808"
+          ]
+        }
+      },
+      {
+        "id": "roof-epfl1808-6552-block-960fccf455f8a511",
+        "anchor": [
+          12.336527,
+          45.435258
+        ],
+        "wallAt1500": [
+          [
+            0,
+            0,
+            "b11",
+            9.3
+          ]
+        ],
+        "wallAt1600": [
+          [
+            0.5,
+            1,
+            "b56",
+            12.4
+          ]
+        ],
+        "wallAt1729": [
+          [
+            0.5,
+            1,
+            "b56",
+            12.4
+          ]
+        ],
+        "gradeString": "CCCCCC",
+        "gradeStringEn": "CCCCCC",
+        "gradeStringIt": "CCCCCC",
+        "failedAttributes": [
+          "date"
+        ],
+        "sourceIdsByAttribute": {
+          "position": [
+            "cadastre-1808"
+          ],
+          "footprint": [
+            "cadastre-1808"
+          ],
+          "height": [
+            "arpav-ctrn-edifici",
+            "gianighian-pavanini-housing",
+            "trincanato-housing"
+          ],
+          "roof": [
+            "cadastre-1808",
+            "gianighian-pavanini-housing",
+            "trincanato-housing"
+          ],
+          "appearance": [
+            "cadastre-1808",
+            "gianighian-pavanini-housing",
+            "trincanato-housing"
+          ],
+          "date": [
+            "c1729",
+            "cadastre-1808"
+          ]
+        }
+      },
+      {
+        "id": "roof-epfl1808-12169-block-8aae6960764c7046",
+        "anchor": [
+          12.328965,
+          45.433637
+        ],
+        "wallAt1500": [
+          [
+            0,
+            0,
+            "b12",
+            6.2
+          ]
+        ],
+        "wallAt1600": [
+          [
+            0.5,
+            1,
+            "b57",
+            6.2
+          ]
+        ],
+        "wallAt1729": [
+          [
+            0.5,
+            1,
+            "b57",
+            6.2
+          ]
+        ],
+        "gradeString": "CCCCCC",
+        "gradeStringEn": "CCCCCC",
+        "gradeStringIt": "CCCCCC",
+        "failedAttributes": [
+          "date"
+        ],
+        "sourceIdsByAttribute": {
+          "position": [
+            "cadastre-1808"
+          ],
+          "footprint": [
+            "cadastre-1808"
+          ],
+          "height": [
+            "gianighian-pavanini-housing",
+            "trincanato-housing"
+          ],
+          "roof": [
+            "cadastre-1808",
+            "gianighian-pavanini-housing",
+            "trincanato-housing"
+          ],
+          "appearance": [
+            "cadastre-1808",
+            "gianighian-pavanini-housing",
+            "trincanato-housing"
+          ],
+          "date": [
+            "c1729",
+            "cadastre-1808"
+          ]
+        }
+      },
+      {
+        "id": "osm-19269850-bb8ff4f4f053c5a4",
+        "anchor": [
+          12.342743,
+          45.428017
+        ],
+        "wallAt1500": [
+          [
+            0,
+            0,
+            "s10",
+            6.2
+          ]
+        ],
+        "wallAt1600": [
+          [
+            0.5,
+            5,
+            "s8",
+            9.3
+          ]
+        ],
+        "wallAt1729": [
+          [
+            0.5,
+            5,
+            "s8",
+            9.3
+          ]
+        ],
+        "gradeString": "CCCCDD",
+        "gradeStringEn": "CCCCDD",
+        "gradeStringIt": "CCCCDD",
+        "failedAttributes": [
+          "date"
+        ],
+        "sourceIdsByAttribute": {
+          "position": [
+            "today"
+          ],
+          "footprint": [
+            "today"
+          ],
+          "height": [
+            "gianighian-pavanini-housing",
+            "trincanato-housing"
+          ],
+          "roof": [
+            "today"
+          ],
+          "appearance": [
+            "today"
+          ],
+          "date": [
+            "today"
+          ]
+        }
+      }
+    ]
+  },
+  "checked": {
+    "detailedSites": [
+      {
+        "id": "campanile-di-san-marco",
+        "result": "pass",
+        "note": "The spire stands in both model and view. Procuratoria and Sanudo date Pietro Bon’s rebuilt belfry and 1513 crowning. Current dimensions remain an inferred proxy using Donghi and the mapped footprint.",
+        "renderedLandmark": true,
+        "gradesAndSources": {
+          "position": {
+            "grade": "C",
+            "sourceIds": [
+              "campanile-di-san-marco-osm",
+              "c1600"
+            ]
+          },
+          "footprint": {
+            "grade": "C",
+            "sourceIds": [
+              "campanile-di-san-marco-osm",
+              "campanile-cap"
+            ]
+          },
+          "height": {
+            "grade": "C",
+            "sourceIds": [
+              "campanile-cap"
+            ]
+          },
+          "roof": {
+            "grade": "C",
+            "sourceIds": [
+              "campanile-cap"
+            ]
+          },
+          "appearance": {
+            "grade": "C",
+            "sourceIds": [
+              "campanile-cap"
+            ]
+          },
+          "date": {
+            "grade": "C",
+            "sourceIds": [
+              "1500",
+              "campanile-cap",
+              "campanile-sanudo-1513",
+              "campanile-di-san-marco-1902",
+              "campanile-donghi-1913-statistics",
+              "period-city-event-campanile-collapse",
+              "campanile-di-san-marco-1912",
+              "period-city-event-campanile-rebuilt"
+            ]
+          }
+        }
+      },
+      {
+        "id": "libreria-sansoviniana-built",
+        "result": "pass-presence",
+        "note": "Seven c. 1729 components cite the Library event at 0.5. The event locates the 1537–1588 Library and its replacement of Piazzetta stock. The persisted tile dimensions and finishes are C. The Mint misassignment has its own failure.",
+        "gradesAndSources": {}
+      },
+      {
+        "id": "palazzo-ducale",
+        "result": "pass",
+        "note": "The c. 1600 model uses the #412 Gothic and canal wings. MUVE records survival of the exterior through the 1574 and 1577 fires. CTRN fixes the proxy heights, the Piombi reference supports lead roofing, and Canaletto 1743 supports the schematic frontage at C given MUVE’s continuity account. The Ponte dei Sospiri mesh is absent.",
+        "renderedLandmark": true,
+        "gradesAndSources": {
+          "position": {
+            "grade": "C",
+            "sourceIds": [
+              "osm-138803915",
+              "cadastre-1808",
+              "muve-guide"
+            ]
+          },
+          "footprint": {
+            "grade": "C",
+            "sourceIds": [
+              "osm-138803915",
+              "cadastre-1808",
+              "muve-guide"
+            ]
+          },
+          "height": {
+            "grade": "C",
+            "sourceIds": [
+              "arpav-ctrn-edifici",
+              "muve-guide"
+            ]
+          },
+          "roof": {
+            "grade": "C",
+            "sourceIds": [
+              "muve-guide",
+              "osm-138803915"
+            ]
+          },
+          "appearance": {
+            "grade": "C",
+            "sourceIds": [
+              "muve-guide",
+              "canaletto-molo-1743"
+            ]
+          },
+          "date": {
+            "grade": "B",
+            "sourceIds": [
+              "muve-history",
+              "muve-guide",
+              "palazzo-ducale-muve-prigioni",
+              "ponte-dei-sospiri-itwiki"
+            ]
+          }
+        }
+      },
+      {
+        "id": "basilica-di-san-marco",
+        "result": "pass",
+        "note": "The #412 mapped body uses present OSM dimensions at C. The Procuratoria’s chronology supports raised lead domes and Gothic crowns before 1600. Bellini’s 1496 form and Canaletto’s later front support persistence of its principal elements. The mosaics and sculptural details remain schematic.",
+        "renderedLandmark": true,
+        "gradesAndSources": {
+          "position": {
+            "grade": "C",
+            "sourceIds": [
+              "today"
+            ]
+          },
+          "footprint": {
+            "grade": "C",
+            "sourceIds": [
+              "today"
+            ]
+          },
+          "height": {
+            "grade": "C",
+            "sourceIds": [
+              "today"
+            ]
+          },
+          "roof": {
+            "grade": "C",
+            "sourceIds": [
+              "san-marco-procuratoria-chronology",
+              "today"
+            ]
+          },
+          "appearance": {
+            "grade": "C",
+            "sourceIds": [
+              "campanile-canaletto",
+              "san-marco-procuratoria-facades"
+            ]
+          },
+          "date": {
+            "grade": "B",
+            "sourceIds": [
+              "san-marco-procuratoria-chronology"
+            ]
+          }
+        }
+      },
+      {
+        "id": "piazzetta-columns",
+        "result": "pass",
+        "note": "The #412 columns stand in the right palace/library order. OSM placement, monument histories, material descriptions and schematic height are explicit at C. Roof is N.",
+        "renderedLandmark": true,
+        "gradesAndSources": {
+          "position": {
+            "grade": "C",
+            "sourceIds": [
+              "today",
+              "piazzetta-columns-itwiki"
+            ]
+          },
+          "footprint": {
+            "grade": "C",
+            "sourceIds": [
+              "today",
+              "piazzetta-columns-itwiki"
+            ]
+          },
+          "height": {
+            "grade": "C",
+            "sourceIds": [
+              "piazzetta-columns-itwiki"
+            ]
+          },
+          "roof": {
+            "grade": "N",
+            "sourceIds": [
+              "piazzetta-columns-itwiki"
+            ]
+          },
+          "appearance": {
+            "grade": "C",
+            "sourceIds": [
+              "piazzetta-columns-itwiki"
+            ]
+          },
+          "date": {
+            "grade": "C",
+            "sourceIds": [
+              "piazzetta-columns-enwiki"
+            ]
+          }
+        }
+      },
+      {
+        "id": "ponte-di-rialto",
+        "result": "pass",
+        "note": "The stone arch and two roofed shop rows stand and visually meet both quays. Morosini, Stringa and the 1591 inscription fix chronology. CTRN, Rondelet and mapped steps inform the schematic geometry at C. The event records A for its dates.",
+        "renderedLandmark": true,
+        "gradesAndSources": {
+          "position": {
+            "grade": "C",
+            "sourceIds": [
+              "ponte-di-rialto-osm",
+              "c1600"
+            ]
+          },
+          "footprint": {
+            "grade": "C",
+            "sourceIds": [
+              "ponte-di-rialto-osm",
+              "rialto-rondelet-1841",
+              "arpav-ctrn-edifici",
+              "rialto-osm-steps",
+              "rialto-size",
+              "rialto-span-enwiki",
+              "rialto-span-itwiki"
+            ]
+          },
+          "height": {
+            "grade": "C",
+            "sourceIds": [
+              "rialto-rondelet-1841",
+              "arpav-ctrn-edifici",
+              "rialto-osm-steps",
+              "rialto-size",
+              "rialto-span-enwiki",
+              "rialto-span-itwiki"
+            ]
+          },
+          "roof": {
+            "grade": "C",
+            "sourceIds": [
+              "c1600-arzenti"
+            ]
+          },
+          "appearance": {
+            "grade": "C",
+            "sourceIds": [
+              "rialto-rondelet-1841",
+              "arpav-ctrn-edifici",
+              "rialto-osm-steps",
+              "rialto-size",
+              "rialto-span-enwiki",
+              "rialto-span-itwiki"
+            ]
+          },
+          "date": {
+            "grade": "C",
+            "sourceIds": [
+              "1500",
+              "ponte-di-rialto-1588",
+              "period-city-event-rialto-stone-bridge",
+              "period-city-event-rialto-stone-bridge-source-3",
+              "period-city-event-rialto-stone-bridge-source-4",
+              "period-city-event-rialto-stone-bridge-source-5",
+              "ponte-di-rialto-1590",
+              "rialto-dbi-da-ponte",
+              "ponte-di-rialto-1591",
+              "rialto-stringa-1604",
+              "rialto-inscription-1591",
+              "rialto-malgarotto-1592",
+              "period-city-event-rialto-stone-bridge-source-2",
+              "ponte-di-rialto-1729",
+              "ponte-di-rialto-2016"
+            ]
+          }
+        }
+      },
+      {
+        "id": "fabbriche-nuove-built",
+        "result": "pass",
+        "note": "The San Polo market model shows the separate river-facing range. The 1554–1556 catalogue dates presence at C. The range is carried back as an inference from Ughi and the later views, as its card explains. This is a cross-bank check.",
+        "gradesAndSources": {}
+      },
+      {
+        "id": "prigioni-nuove-built-site-c1600",
+        "result": "pass",
+        "note": "The footprint locates the works on EPFL parcel 15796. The completed prison and Bridge of Sighs are absent in the close basin approach. Chronology follows the Ministero and MUVE, with the Bridge of Sighs date conflict retained.",
+        "gradesAndSources": {
+          "position": {
+            "grade": "C",
+            "sourceIds": [
+              "cadastre-1808",
+              "period-city-event-prigioni-nuove-built",
+              "period-city-event-prigioni-nuove-built-source-2"
+            ]
+          },
+          "footprint": {
+            "grade": "C",
+            "sourceIds": [
+              "cadastre-1808",
+              "period-city-event-prigioni-nuove-built",
+              "period-city-event-prigioni-nuove-built-source-2"
+            ]
+          },
+          "height": {
+            "grade": "N",
+            "sourceIds": [
+              "cadastre-1808",
+              "period-city-event-prigioni-nuove-built",
+              "period-city-event-prigioni-nuove-built-source-2"
+            ]
+          },
+          "roof": {
+            "grade": "N",
+            "sourceIds": [
+              "cadastre-1808",
+              "period-city-event-prigioni-nuove-built",
+              "period-city-event-prigioni-nuove-built-source-2"
+            ]
+          },
+          "appearance": {
+            "grade": "N",
+            "sourceIds": [
+              "cadastre-1808",
+              "period-city-event-prigioni-nuove-built",
+              "period-city-event-prigioni-nuove-built-source-2"
+            ]
+          },
+          "date": {
+            "grade": "C",
+            "sourceIds": [
+              "cadastre-1808",
+              "period-city-event-prigioni-nuove-built",
+              "period-city-event-prigioni-nuove-built-source-2"
+            ]
+          }
+        }
+      },
+      {
+        "id": "san-luca-rebuilt-site-c1600",
+        "result": "pass-locator",
+        "note": "The finished church mass is withheld and the 1550–1617 site uses the reconstructed modern location with C and N grades. One neighbouring 1808 wall fragment intrudes at the edge, approximately 4% of the modern church outline in the tile comparison.",
+        "gradesAndSources": {
+          "position": {
+            "grade": "C",
+            "sourceIds": [
+              "cadastre-1808",
+              "period-city-event-san-luca-rebuilt"
+            ]
+          },
+          "footprint": {
+            "grade": "C",
+            "sourceIds": [
+              "cadastre-1808",
+              "period-city-event-san-luca-rebuilt"
+            ]
+          },
+          "height": {
+            "grade": "N",
+            "sourceIds": [
+              "cadastre-1808",
+              "period-city-event-san-luca-rebuilt"
+            ]
+          },
+          "roof": {
+            "grade": "N",
+            "sourceIds": [
+              "cadastre-1808",
+              "period-city-event-san-luca-rebuilt"
+            ]
+          },
+          "appearance": {
+            "grade": "N",
+            "sourceIds": [
+              "cadastre-1808",
+              "period-city-event-san-luca-rebuilt"
+            ]
+          },
+          "date": {
+            "grade": "C",
+            "sourceIds": [
+              "cadastre-1808",
+              "period-city-event-san-luca-rebuilt"
+            ]
+          }
+        }
+      },
+      {
+        "id": "teatro-san-luca-built-site-c1600",
+        "result": "pass",
+        "note": "The 1595–1622 site locator stands without the finished theatre. EPFL parcel 4173 is the location only.",
+        "gradesAndSources": {
+          "position": {
+            "grade": "C",
+            "sourceIds": [
+              "cadastre-1808",
+              "period-city-event-teatro-san-luca-built",
+              "period-city-event-teatro-san-luca-built-source-2",
+              "period-city-event-teatro-san-luca-built-source-3"
+            ]
+          },
+          "footprint": {
+            "grade": "C",
+            "sourceIds": [
+              "cadastre-1808",
+              "period-city-event-teatro-san-luca-built",
+              "period-city-event-teatro-san-luca-built-source-2",
+              "period-city-event-teatro-san-luca-built-source-3"
+            ]
+          },
+          "height": {
+            "grade": "N",
+            "sourceIds": [
+              "cadastre-1808",
+              "period-city-event-teatro-san-luca-built",
+              "period-city-event-teatro-san-luca-built-source-2",
+              "period-city-event-teatro-san-luca-built-source-3"
+            ]
+          },
+          "roof": {
+            "grade": "N",
+            "sourceIds": [
+              "cadastre-1808",
+              "period-city-event-teatro-san-luca-built",
+              "period-city-event-teatro-san-luca-built-source-2",
+              "period-city-event-teatro-san-luca-built-source-3"
+            ]
+          },
+          "appearance": {
+            "grade": "N",
+            "sourceIds": [
+              "cadastre-1808",
+              "period-city-event-teatro-san-luca-built",
+              "period-city-event-teatro-san-luca-built-source-2",
+              "period-city-event-teatro-san-luca-built-source-3"
+            ]
+          },
+          "date": {
+            "grade": "C",
+            "sourceIds": [
+              "cadastre-1808",
+              "period-city-event-teatro-san-luca-built",
+              "period-city-event-teatro-san-luca-built-source-2",
+              "period-city-event-teatro-san-luca-built-source-3"
+            ]
+          }
+        }
+      },
+      {
+        "id": "san-bartolomeo-rebuilt",
+        "result": "pass-build-rule",
+        "note": "The event applies the 1723–1755 building after slot 1. The c. 1729 state carried back is the earlier proxy under the event’s edition rule.",
+        "gradesAndSources": {}
+      }
+    ],
+    "coverageFeatures": [
+      "campanile-di-san-marco",
+      "fondaco-dei-tedeschi",
+      "san-giorgio-maggiore",
+      "rio-de-le-colonne-fill-before",
+      "teatro-san-benedetto-built-site",
+      "teatro-san-moise-built-site",
+      "teatro-san-samuele-built-site",
+      "teatro-sant-angelo-built-site",
+      "procuratie-nuove-built-site-c1600",
+      "san-luca-rebuilt-site-c1600",
+      "teatro-san-luca-built-site-c1600",
+      "san-giorgio-maggiore-facade-c1600",
+      "fenice-pre-theatre",
+      "san-giorgio-before-harbor-wall"
+    ],
+    "packetChanges": [
+      {
+        "id": "campanile-spire-1513",
+        "earliest": 1511,
+        "latest": 1513,
+        "stateAt1600": "complete",
+        "dateGrade": "C",
+        "sourceIds": [
+          "procuratoria-campanile",
+          "city-landmarks"
+        ]
+      },
+      {
+        "id": "procuratie-vecchie",
+        "earliest": 1514,
+        "latest": 1538,
+        "stateAt1600": "complete",
+        "dateGrade": "C",
+        "sourceIds": [
+          "events"
+        ]
+      },
+      {
+        "id": "san-geminiano",
+        "earliest": 1505,
+        "latest": 1557,
+        "stateAt1600": "complete",
+        "dateGrade": "B",
+        "sourceIds": [
+          "events"
+        ]
+      },
+      {
+        "id": "zecca",
+        "earliest": 1536,
+        "latest": 1545,
+        "stateAt1600": "complete",
+        "dateGrade": "C",
+        "sourceIds": [
+          "events"
+        ]
+      },
+      {
+        "id": "libreria",
+        "earliest": 1537,
+        "latest": 1588,
+        "stateAt1600": "complete",
+        "dateGrade": "C",
+        "sourceIds": [
+          "events"
+        ]
+      },
+      {
+        "id": "loggetta",
+        "earliest": 1537,
+        "latest": 1549,
+        "stateAt1600": "complete",
+        "dateGrade": "C",
+        "sourceIds": [
+          "procuratoria-loggetta",
+          "procuratoria-campanile"
+        ]
+      },
+      {
+        "id": "procuratie-nuove-site",
+        "earliest": 1581,
+        "latest": 1591,
+        "stateAt1600": "complete",
+        "dateGrade": "B",
+        "sourceIds": [
+          "events"
+        ]
+      },
+      {
+        "id": "procuratie-nuove",
+        "earliest": 1583,
+        "latest": 1660,
+        "stateAt1600": "under-construction",
+        "dateGrade": "C",
+        "sourceIds": [
+          "events",
+          "itwiki-procuratie-nuove"
+        ]
+      },
+      {
+        "id": "torre-orologio",
+        "earliest": 1496,
+        "latest": 1506,
+        "stateAt1600": "complete",
+        "dateGrade": "C",
+        "sourceIds": [
+          "itwiki-orologio"
+        ]
+      },
+      {
+        "id": "doges-palace-canal-wing",
+        "earliest": 1483,
+        "latest": 1565,
+        "stateAt1600": "complete",
+        "dateGrade": "C",
+        "sourceIds": [
+          "muve-palace"
+        ]
+      },
+      {
+        "id": "prigioni-nuove",
+        "earliest": 1589,
+        "latest": 1614,
+        "stateAt1600": "under-construction",
+        "dateGrade": "C",
+        "sourceIds": [
+          "mic-prigioni"
+        ]
+      },
+      {
+        "id": "ponte-dei-sospiri",
+        "earliest": 1600,
+        "latest": 1614,
+        "stateAt1600": "absent",
+        "dateGrade": "C",
+        "sourceIds": [
+          "itwiki-sospiri",
+          "muve-prigioni"
+        ]
+      },
+      {
+        "id": "fabbriche-vecchie",
+        "earliest": 1520,
+        "latest": 1522,
+        "stateAt1600": "complete",
+        "dateGrade": "C",
+        "sourceIds": [
+          "cgv-fabbriche-vecchie"
+        ]
+      },
+      {
+        "id": "fabbriche-nuove",
+        "earliest": 1554,
+        "latest": 1556,
+        "stateAt1600": "complete",
+        "dateGrade": "C",
+        "sourceIds": [
+          "cgv-fabbriche-nuove"
+        ]
+      },
+      {
+        "id": "rialto-stone-bridge",
+        "earliest": 1588,
+        "latest": 1591,
+        "stateAt1600": "complete",
+        "dateGrade": "A",
+        "sourceIds": [
+          "events"
+        ]
+      },
+      {
+        "id": "san-giacomo-di-rialto",
+        "earliest": 1601,
+        "latest": 1601,
+        "stateAt1600": "absent",
+        "dateGrade": "C",
+        "sourceIds": [
+          "events"
+        ]
+      },
+      {
+        "id": "fondaco-dei-tedeschi",
+        "earliest": 1505,
+        "latest": null,
+        "stateAt1600": "complete",
+        "dateGrade": "C",
+        "sourceIds": [
+          "city-landmarks"
+        ]
+      },
+      {
+        "id": "ca-corner",
+        "earliest": 1532,
+        "latest": null,
+        "stateAt1600": "complete",
+        "dateGrade": "C",
+        "sourceIds": [
+          "itwiki-corner"
+        ]
+      },
+      {
+        "id": "palazzo-grimani",
+        "earliest": 1556,
+        "latest": 1575,
+        "stateAt1600": "complete",
+        "dateGrade": "C",
+        "sourceIds": [
+          "cgv-grimani",
+          "wga-grimani"
+        ]
+      },
+      {
+        "id": "redentore",
+        "earliest": 1577,
+        "latest": 1592,
+        "stateAt1600": "complete",
+        "dateGrade": "B",
+        "sourceIds": [
+          "events"
+        ]
+      },
+      {
+        "id": "san-giorgio-maggiore",
+        "earliest": 1565,
+        "latest": 1611,
+        "stateAt1600": "under-construction",
+        "dateGrade": "C",
+        "sourceIds": [
+          "events"
+        ]
+      },
+      {
+        "id": "trinita",
+        "earliest": null,
+        "latest": 1631,
+        "stateAt1600": "standing",
+        "dateGrade": "B",
+        "sourceIds": [
+          "events"
+        ]
+      },
+      {
+        "id": "dogana-earlier",
+        "earliest": null,
+        "latest": 1676,
+        "stateAt1600": "standing",
+        "dateGrade": "C",
+        "sourceIds": [
+          "events"
+        ]
+      }
+    ],
+    "datedEvents": [
+      {
+        "id": "libreria-sansoviniana-built",
+        "years": [
+          1537,
+          1588
+        ],
+        "grade": "C",
+        "treatment": "after",
+        "sources": [
+          "Biblioteca Nazionale Marciana, Il palazzo della Libreria Sansoviniana",
+          "Venice Tourism, Marciana National Library",
+          "Francesco Sansovino, Venetia città nobilissima et singolare (Venezia, 1581), section “Libreria di San Marco”, archive.org scan"
+        ],
+        "linkedWallCounts1500_c1600_c1729": [
+          3,
+          7,
+          7
+        ],
+        "surfaceIds": []
+      },
+      {
+        "id": "loggetta-built",
+        "years": [
+          1537,
+          1549
+        ],
+        "grade": "C",
+        "treatment": "after",
+        "sources": [
+          "Procuratoria di San Marco, La Loggetta",
+          "Procuratoria di San Marco, Campanile"
+        ],
+        "linkedWallCounts1500_c1600_c1729": [
+          0,
+          0,
+          0
+        ],
+        "surfaceIds": []
+      },
+      {
+        "id": "procuratie-nuove-built",
+        "years": [
+          1583,
+          1660
+        ],
+        "grade": "C",
+        "treatment": "partial",
+        "sources": [
+          "Wikipedia (it), Procuratie Nuove",
+          "Gianmario Guidarelli, Scamozzi, Vincenzo, Dizionario Biografico degli Italiani, vol. 91 (2018)"
+        ],
+        "linkedWallCounts1500_c1600_c1729": [
+          0,
+          6,
+          16
+        ],
+        "surfaceIds": [
+          "procuratie-nuove-built-site-c1600"
+        ],
+        "wallCoverPerCent1500_c1600_c1729": [
+          26.4,
+          0,
+          95.8
+        ],
+        "representativeActiveWallIds": []
+      },
+      {
+        "id": "procuratie-nuove-site-cleared",
+        "years": [
+          1581,
+          1591
+        ],
+        "grade": "B",
+        "treatment": "after",
+        "sources": [
+          "Senate decision of 10 December 1580 to demolish the old procurators’ houses and the Ospizio Orseolo",
+          "Wikipedia (it), Procuratie Nuove"
+        ],
+        "linkedWallCounts1500_c1600_c1729": [
+          3,
+          0,
+          0
+        ],
+        "surfaceIds": []
+      },
+      {
+        "id": "procuratie-vecchie-rebuilt",
+        "years": [
+          1514,
+          1538
+        ],
+        "grade": "C",
+        "treatment": "after",
+        "sources": [
+          "Wikipedia (it), Procuratie Vecchie",
+          "Generali, Procuratie: history and restoration"
+        ],
+        "linkedWallCounts1500_c1600_c1729": [
+          1,
+          1,
+          1
+        ],
+        "surfaceIds": []
+      },
+      {
+        "id": "rialto-stone-bridge",
+        "years": [
+          1588,
+          1591
+        ],
+        "grade": "A",
+        "treatment": "after",
+        "sources": [
+          "Andrea Morosini, Historia Veneta, year 1591, in Degl’istorici delle cose veneziane, vol. VII (Venice: Lovisa, 1720), pp. 144–145 · Internet Archive",
+          "Italia.it, Ponte di Rialto",
+          "Conoscere Venezia, Ponte di Rialto (Malgarotto)",
+          "Giovanni Stringa (ed.), Francesco Sansovino, Venetia città nobilissima et singolare (Venice: Salicato, 1604), book VIII, f. 254r–v · Internet Archive",
+          "Inscription dated 1591 on the Rialto bridge · Wikimedia Commons"
+        ],
+        "linkedWallCounts1500_c1600_c1729": [
+          0,
+          0,
+          0
+        ],
+        "surfaceIds": []
+      },
+      {
+        "id": "san-beneto-rebuilt",
+        "years": [
+          1619,
+          1695
+        ],
+        "grade": "B",
+        "treatment": "revert",
+        "sources": [
+          "Wikipedia (it), Chiesa di San Beneto",
+          "Flaminio Corner, Notizie storiche delle chiese e monasteri di Venezia, e di Torcello (Padova, 1758), p. 214"
+        ],
+        "linkedWallCounts1500_c1600_c1729": [
+          2,
+          2,
+          0
+        ],
+        "surfaceIds": [],
+        "wallCoverPerCent1500_c1600_c1729": [
+          80.7,
+          80.7,
+          80.7
+        ],
+        "representativeActiveWallIds": [
+          "osm-23733090-f7581f902bafbea2",
+          "osm-19270040-0a2480f3a408ed53"
+        ]
+      },
+      {
+        "id": "san-fantin-rebuilt",
+        "years": [
+          1507,
+          1564
+        ],
+        "grade": "C",
+        "treatment": "after",
+        "sources": [
+          "Wikipedia (it), Chiesa di San Fantin"
+        ],
+        "linkedWallCounts1500_c1600_c1729": [
+          6,
+          0,
+          0
+        ],
+        "surfaceIds": [],
+        "wallCoverPerCent1500_c1600_c1729": [
+          87.1,
+          87.1,
+          87.1
+        ],
+        "representativeActiveWallIds": [
+          "osm-20658830-86ea6a13a786cba9",
+          "osm-21069800-8400ab0c3f7a4b62",
+          "osm-20658830-6233f76d6269df18",
+          "osm-1388006700-1e515ed130c061b1",
+          "osm-8134186892-3a828ee0f0113413"
+        ]
+      },
+      {
+        "id": "san-gallo-church-built",
+        "years": [
+          1581,
+          1581
+        ],
+        "grade": "C",
+        "treatment": "after",
+        "sources": [
+          "Wikipedia (it), Chiesa di San Gallo (Venezia)"
+        ],
+        "linkedWallCounts1500_c1600_c1729": [
+          0,
+          0,
+          0
+        ],
+        "surfaceIds": [],
+        "wallCoverPerCent1500_c1600_c1729": [
+          0,
+          98.9,
+          98.9
+        ],
+        "representativeActiveWallIds": [
+          "osm-19269730-d674a23deaa554a0"
+        ]
+      },
+      {
+        "id": "san-geminiano-rebuilt",
+        "years": [
+          1505,
+          1557
+        ],
+        "grade": "B",
+        "treatment": "after",
+        "sources": [
+          "Wikipedia (it), Chiesa di San Geminiano (Venezia)",
+          "Balletti, Dabrowski, Guerra and Vernier, Digital Reconstruction of a Lost Heritage: the San Geminiano’s Church (IMEKO TC-4 MetroArchaeo 2020)",
+          "Wikipedia (en), San Geminiano, Venice"
+        ],
+        "linkedWallCounts1500_c1600_c1729": [
+          2,
+          1,
+          1
+        ],
+        "surfaceIds": []
+      },
+      {
+        "id": "san-giorgio-maggiore-church",
+        "years": [
+          1565,
+          1611
+        ],
+        "grade": "C",
+        "treatment": "after",
+        "sources": [
+          "Palladio Museum, San Giorgio Maggiore",
+          "Francesco Sansovino, Venetia città nobilissima et singolare (Venezia, 1581), book V, cc. 81v–82r",
+          "Guido Beltramini, Palladio, Andrea, Dizionario Biografico degli Italiani, vol. 80 (2014)",
+          "Flaminio Corner, Notizie storiche delle chiese e monasteri di Venezia, e di Torcello (Padova, 1758), p. 484"
+        ],
+        "linkedWallCounts1500_c1600_c1729": [
+          0,
+          23,
+          23
+        ],
+        "surfaceIds": [],
+        "wallCoverPerCent1500_c1600_c1729": [
+          96.8,
+          96.8,
+          96.8
+        ],
+        "representativeActiveWallIds": [
+          "osm-8136074620-274cb794dee9ebe2",
+          "osm-3978244572-8ab09659980134bc",
+          "osm-8136074620-5c1b3bcba04f4b69",
+          "osm-8136074602-942f7fd35913417e",
+          "osm-1388006700-8b09422820375b29"
+        ]
+      },
+      {
+        "id": "san-luca-rebuilt",
+        "years": [
+          1550,
+          1617
+        ],
+        "grade": "C",
+        "treatment": "site",
+        "sources": [
+          "Wikipedia (it), Chiesa di San Luca (Venezia)"
+        ],
+        "linkedWallCounts1500_c1600_c1729": [
+          2,
+          0,
+          0
+        ],
+        "surfaceIds": [
+          "san-luca-rebuilt-site-c1600"
+        ],
+        "wallCoverPerCent1500_c1600_c1729": [
+          96.3,
+          3.9,
+          96.3
+        ],
+        "representativeActiveWallIds": [
+          "roof-epfl1808-3104-block-d1137bbc57d38015"
+        ]
+      },
+      {
+        "id": "san-moise-rebuilt",
+        "years": [
+          1632,
+          1668
+        ],
+        "grade": "C",
+        "treatment": "revert",
+        "sources": [
+          "Wikipedia (it), Chiesa di San Moisè",
+          "Flaminio Corner, Notizie storiche delle chiese e monasteri di Venezia, e di Torcello (Padova, 1758), p. 205",
+          "Giannantonio Moschini, Guida per la città di Venezia all’amico delle belle arti, vol. 1 (Venezia, 1815), p. 518"
+        ],
+        "linkedWallCounts1500_c1600_c1729": [
+          5,
+          5,
+          0
+        ],
+        "surfaceIds": [],
+        "wallCoverPerCent1500_c1600_c1729": [
+          91.1,
+          91.1,
+          91.1
+        ],
+        "representativeActiveWallIds": [
+          "osm-1388025550-c18bd917c55a731f",
+          "osm-20658830-e4c9f9549f2dee86",
+          "roof-epfl1808-102-block-1424cec24b39d104",
+          "osm-23733090-908df9b0b49c7bc1",
+          "roof-epfl1808-15806-block-1424cec24b39d104"
+        ]
+      },
+      {
+        "id": "san-salvador-rebuilt",
+        "years": [
+          1507,
+          1534
+        ],
+        "grade": "C",
+        "treatment": "after",
+        "sources": [
+          "Wikipedia (it), Chiesa di San Salvador"
+        ],
+        "linkedWallCounts1500_c1600_c1729": [
+          1,
+          0,
+          0
+        ],
+        "surfaceIds": [],
+        "wallCoverPerCent1500_c1600_c1729": [
+          97.3,
+          97.3,
+          97.3
+        ],
+        "representativeActiveWallIds": [
+          "osm-1388003532-eb887f1b7c9bbaba"
+        ]
+      },
+      {
+        "id": "san-samuele-restructured",
+        "years": [
+          1683,
+          1685
+        ],
+        "grade": "C",
+        "treatment": "revert",
+        "sources": [
+          "Wikipedia (it), Chiesa di San Samuele",
+          "Flaminio Corner, Notizie storiche delle chiese e monasteri di Venezia, e di Torcello (Padova, 1758), p. 209"
+        ],
+        "linkedWallCounts1500_c1600_c1729": [
+          3,
+          3,
+          0
+        ],
+        "surfaceIds": [],
+        "wallCoverPerCent1500_c1600_c1729": [
+          93.4,
+          93.4,
+          93.4
+        ],
+        "representativeActiveWallIds": [
+          "osm-19269990-dfcfdded584827dd",
+          "osm-3321261780-d48f751e50147856"
+        ]
+      },
+      {
+        "id": "san-vidal-rebuilt",
+        "years": [
+          1680,
+          1700
+        ],
+        "grade": "C",
+        "treatment": "revert",
+        "sources": [
+          "Wikipedia (it), Chiesa di San Vidal",
+          "Flaminio Corner, Notizie storiche delle chiese e monasteri di Venezia, e di Torcello (Padova, 1758), p. 208",
+          "Giannantonio Moschini, Guida per la città di Venezia all’amico delle belle arti, vol. 1 (Venezia, 1815), p. 596"
+        ],
+        "linkedWallCounts1500_c1600_c1729": [
+          4,
+          4,
+          0
+        ],
+        "surfaceIds": [],
+        "wallCoverPerCent1500_c1600_c1729": [
+          70,
+          70,
+          70
+        ],
+        "representativeActiveWallIds": [
+          "roof-epfl1808-15759-block-9c4a85f4d5dcfa1d",
+          "osm-20223010-c62d79bec2b3e616",
+          "osm-1388003650-321476654c4eef72",
+          "roof-epfl1808-15759-way-6790-block-9c4a85f4d5dcfa1d",
+          "roof-epfl1808-13059-block-9c4a85f4d5dcfa1d"
+        ]
+      },
+      {
+        "id": "san-zulian-rebuilt",
+        "years": [
+          1553,
+          1580
+        ],
+        "grade": "B",
+        "treatment": "after",
+        "sources": [
+          "Wikipedia (it), Chiesa di San Zulian",
+          "Flaminio Corner, Notizie storiche delle chiese e monasteri di Venezia, e di Torcello (Padova, 1758), p. 235–236"
+        ],
+        "linkedWallCounts1500_c1600_c1729": [
+          2,
+          0,
+          0
+        ],
+        "surfaceIds": [],
+        "wallCoverPerCent1500_c1600_c1729": [
+          95.1,
+          95.1,
+          95.1
+        ],
+        "representativeActiveWallIds": [
+          "osm-4492680980-b207d97879233992"
+        ]
+      },
+      {
+        "id": "santa-maria-del-giglio-restored",
+        "years": [
+          1680,
+          1683
+        ],
+        "grade": "C",
+        "treatment": "revert",
+        "sources": [
+          "Wikipedia (it), Chiesa di Santa Maria del Giglio (Venezia)",
+          "Flaminio Corner, Notizie storiche delle chiese e monasteri di Venezia, e di Torcello (Padova, 1758), p. 206–207"
+        ],
+        "linkedWallCounts1500_c1600_c1729": [
+          4,
+          4,
+          0
+        ],
+        "surfaceIds": [],
+        "wallCoverPerCent1500_c1600_c1729": [
+          85.8,
+          85.8,
+          85.8
+        ],
+        "representativeActiveWallIds": [
+          "osm-8134722520-fe1a8295910a27f5",
+          "osm-8134722542-5d1379c5818c5cd9",
+          "osm-8125565770-e6994b32fd865c61",
+          "roof-epfl1808-15818-block-97ae241c3669338f"
+        ]
+      },
+      {
+        "id": "santo-stefano-campanile-restored",
+        "years": [
+          1585,
+          1585
+        ],
+        "grade": "C",
+        "treatment": "after",
+        "sources": [
+          "Wikipedia (it), Chiesa di Santo Stefano (Venezia, San Marco)"
+        ],
+        "linkedWallCounts1500_c1600_c1729": [
+          2,
+          0,
+          0
+        ],
+        "surfaceIds": [],
+        "wallCoverPerCent1500_c1600_c1729": [
+          87.2,
+          87.2,
+          87.2
+        ],
+        "representativeActiveWallIds": [
+          "osm-8128696272-66a6348f946c8a96",
+          "osm-8132287572-820383332f505224"
+        ]
+      },
+      {
+        "id": "teatro-san-luca-built",
+        "years": [
+          1595,
+          1622
+        ],
+        "grade": "C",
+        "treatment": "site",
+        "sources": [
+          "Wikipedia (it), Teatro Goldoni (Venezia)",
+          "Wikipedia (en), Teatro Goldoni (Venice)",
+          "Venezia e le sue lagune, vol. 2, part 2 (Venezia, 1847), p. 398"
+        ],
+        "linkedWallCounts1500_c1600_c1729": [
+          0,
+          0,
+          1
+        ],
+        "surfaceIds": [
+          "teatro-san-luca-built-site-c1600"
+        ],
+        "wallCoverPerCent1500_c1600_c1729": [
+          0.1,
+          0.1,
+          100
+        ],
+        "representativeActiveWallIds": []
+      },
+      {
+        "id": "teatro-san-moise-built",
+        "years": [
+          1620,
+          1640
+        ],
+        "grade": "C",
+        "treatment": "revert",
+        "sources": [
+          "Wikipedia (it), Teatro San Moisè",
+          "Wikipedia (en), Teatro San Moisè",
+          "Venezia e le sue lagune, vol. 2, part 2 (Venezia, 1847), p. 395"
+        ],
+        "linkedWallCounts1500_c1600_c1729": [
+          0,
+          0,
+          1
+        ],
+        "surfaceIds": [
+          "teatro-san-moise-built-site"
+        ]
+      },
+      {
+        "id": "teatro-san-samuele-built",
+        "years": [
+          1655,
+          1656
+        ],
+        "grade": "C",
+        "treatment": "revert",
+        "sources": [
+          "Wikipedia (it), Teatro San Samuele",
+          "Wikipedia (en), Teatro San Samuele",
+          "Venezia e le sue lagune, vol. 2, part 2 (Venezia, 1847), p. 399"
+        ],
+        "linkedWallCounts1500_c1600_c1729": [
+          0,
+          0,
+          1
+        ],
+        "surfaceIds": [
+          "teatro-san-samuele-built-site"
+        ]
+      },
+      {
+        "id": "teatro-sant-angelo-built",
+        "years": [
+          1676,
+          1677
+        ],
+        "grade": "C",
+        "treatment": "revert",
+        "sources": [
+          "Wikipedia (it), Teatro Sant’Angelo",
+          "Wikipedia (en), Teatro Sant’Angelo",
+          "Venezia e le sue lagune, vol. 2, part 2 (Venezia, 1847), p. 395"
+        ],
+        "linkedWallCounts1500_c1600_c1729": [
+          0,
+          0,
+          3
+        ],
+        "surfaceIds": [
+          "teatro-sant-angelo-built-site"
+        ]
+      },
+      {
+        "id": "zecca-rebuilt",
+        "years": [
+          1536,
+          1545
+        ],
+        "grade": "C",
+        "treatment": "after",
+        "sources": [
+          "Wikipedia (it), Zecca di Venezia",
+          "Wikipedia (it), Procuratie Vecchie"
+        ],
+        "linkedWallCounts1500_c1600_c1729": [
+          1,
+          0,
+          0
+        ],
+        "surfaceIds": []
+      },
+      {
+        "id": "rio-de-san-paternian-fill",
+        "years": [
+          1710,
+          1776
+        ],
+        "grade": "C",
+        "treatment": "edition bounds in events.json",
+        "sources": [
+          "Napoleonic cadastre of 1808, vector edition by EPFL (di Lenardo et al.), pinned commit 15dafe2",
+          "Conoscere Venezia, Elenco dei rio terà (canali interrati) esistenti a Venezia",
+          "Wikipedia (it), Rio terà, chronological list of fills"
+        ]
+      },
+      {
+        "id": "san-giorgio-harbour-wall",
+        "years": [
+          1729,
+          1841
+        ],
+        "grade": "B",
+        "treatment": "edition bounds in events.json",
+        "sources": [
+          "Austrian cadastral correction of 1841 (Rettifica 1841), ASVe",
+          "Lodovico Ughi, Iconografica rappresentatione della inclita città di Venezia, c. 1729, Library of Congress",
+          "Plan of Venice revised through 1846, Boston Public Library"
+        ]
+      },
+      {
+        "id": "san-bartolomeo-rebuilt",
+        "years": [
+          1723,
+          1755
+        ],
+        "grade": "C",
+        "treatment": "edition bounds in events.json",
+        "sources": [
+          "Wikipedia (it), Chiesa di San Bartolomeo (Venezia)",
+          "Cesare Augusto Levi, I campanili di Venezia (Venezia, 1890), § 17, p. 20"
+        ]
+      },
+      {
+        "id": "fabbriche-vecchie-built",
+        "years": [
+          1520,
+          1522
+        ],
+        "grade": "C",
+        "treatment": "after",
+        "sources": [
+          "Canal Grande di Venezia, catalogue, Fabbriche Vecchie di Rialto"
+        ],
+        "linkedWallCounts1500_c1600_c1729": [
+          0,
+          0,
+          0
+        ],
+        "surfaceIds": []
+      },
+      {
+        "id": "fabbriche-nuove-built",
+        "years": [
+          1554,
+          1556
+        ],
+        "grade": "C",
+        "treatment": "after",
+        "sources": [
+          "Canal Grande di Venezia, catalogue, Fabbriche Nuove di Rialto"
+        ],
+        "linkedWallCounts1500_c1600_c1729": [
+          0,
+          0,
+          0
+        ],
+        "surfaceIds": []
+      },
+      {
+        "id": "san-giacomo-di-rialto-replanned",
+        "years": [
+          1600,
+          1601
+        ],
+        "grade": "C",
+        "treatment": "revert",
+        "sources": [
+          "Wikipedia (it), Chiesa di San Giacomo di Rialto",
+          "Flaminio Corner, Notizie storiche delle chiese e monasteri di Venezia, e di Torcello (Padova, 1758), p. 370"
+        ],
+        "linkedWallCounts1500_c1600_c1729": [
+          4,
+          4,
+          0
+        ],
+        "surfaceIds": []
+      },
+      {
+        "id": "prigioni-nuove-built",
+        "years": [
+          1589,
+          1614
+        ],
+        "grade": "C",
+        "treatment": "site",
+        "sources": [
+          "Ministero della cultura, Palazzo delle prigioni",
+          "MUVE, Palazzo Ducale, Le Prigioni"
+        ],
+        "linkedWallCounts1500_c1600_c1729": [
+          0,
+          0,
+          0
+        ],
+        "surfaceIds": [
+          "prigioni-nuove-built-site-c1600"
+        ],
+        "wallCoverPerCent1500_c1600_c1729": [
+          87.7,
+          0,
+          87.7
+        ],
+        "representativeActiveWallIds": []
+      }
+    ],
+    "sourceRegister": {
+      "packetChanges": 36,
+      "sourceImages": [
+        {
+          "id": "scolari-venetia",
+          "date": "1603–1655 (museum)",
+          "recommended": true
+        },
+        {
+          "id": "arzenti-view",
+          "date": "1620–1630",
+          "recommended": false
+        },
+        {
+          "id": "franco-venetia",
+          "date": "Impression 1640–1660 (fifth of seven states); prototype 1597",
+          "recommended": false
+        },
+        {
+          "id": "salvioni-1597",
+          "date": "1597",
+          "recommended": false
+        },
+        {
+          "id": "merian-1636",
+          "date": "1636",
+          "recommended": false
+        }
+      ],
+      "datedComparison": {
+        "en": "Scolari RP-P-1952-235 is a comparison of a state after 1631 based on the atlas’s documented reading of the Salute dome, San Giorgio façade and continuous Procuratie Nuove. Arzenti is a schematic colour comparison of 1620–1630. A later depiction needs independent dating of the depicted state to earn B for this edition.",
+        "it": "Scolari RP-P-1952-235 è un confronto con uno stato posteriore al 1631 secondo la lettura documentata della cupola della Salute, della facciata di San Giorgio e delle Procuratie Nuove continue. Arzenti è un confronto cromatico schematico del 1620–1630. Una veduta più tarda richiede una datazione indipendente dello stato raffigurato per ottenere B in questa edizione."
+      },
+      "newEvents": [
+        {
+          "id": "loggetta-built",
+          "years": [
+            1537,
+            1549
+          ],
+          "dateGrade": "C",
+          "primaryRecord": null,
+          "primaryRecordMissing": "Primary record not found. Neither page of the Procuratoria cites a building record, payment or decree for the Loggetta.",
+          "secondarySources": [
+            "Procuratoria di San Marco, La Loggetta",
+            "Procuratoria di San Marco, Campanile"
+          ]
+        },
+        {
+          "id": "prigioni-nuove-built",
+          "years": [
+            1589,
+            1614
+          ],
+          "dateGrade": "C",
+          "primaryRecord": null,
+          "primaryRecordMissing": "Primary record not found. The ministry’s record cites no building record or decree for the resumption of 1589 or the completion of 1614.",
+          "secondarySources": [
+            "Ministero della cultura, Palazzo delle prigioni",
+            "MUVE, Palazzo Ducale, Le Prigioni"
+          ]
+        },
+        {
+          "id": "fabbriche-vecchie-built",
+          "years": [
+            1520,
+            1522
+          ],
+          "dateGrade": "C",
+          "primaryRecord": null,
+          "primaryRecordMissing": "Primary record not found. The catalogue names the fire of 1514 and the competition won by Scarpagnino but cites no decree or building record.",
+          "secondarySources": [
+            "Canal Grande di Venezia, catalogue, Fabbriche Vecchie di Rialto"
+          ]
+        },
+        {
+          "id": "fabbriche-nuove-built",
+          "years": [
+            1554,
+            1556
+          ],
+          "dateGrade": "C",
+          "primaryRecord": null,
+          "primaryRecordMissing": "Primary record not found. The catalogue cites no decree or building record.",
+          "secondarySources": [
+            "Canal Grande di Venezia, catalogue, Fabbriche Nuove di Rialto"
+          ]
+        },
+        {
+          "id": "ca-vendramin-calergi-built",
+          "years": [
+            1481,
+            1509
+          ],
+          "dateGrade": "C",
+          "primaryRecord": null,
+          "primaryRecordMissing": "Primary record not found. The encyclopaedia reports Girolamo Priuli for the dates through Brusegan; Priuli’s text was not read.",
+          "secondarySources": [
+            "Wikipedia (it), Ca’ Vendramin Calergi"
+          ]
+        },
+        {
+          "id": "arsenale-novissimo-slips-built",
+          "years": [
+            1527,
+            1729
+          ],
+          "dateGrade": "C",
+          "primaryRecord": null,
+          "primaryRecordMissing": "Primary record not found. The veneziamuseo pages date each group of slips by its start and cite no decree; the only archival source they name is Maffioletti’s plan of 1798.",
+          "secondarySources": [
+            "veneziamuseo.it, Arsenal novissimo",
+            "veneziamuseo.it, Tesoni de novissimetta"
+          ]
+        }
+      ],
+      "directory": {
+        "sources": [
+          "Arsenal novissimo"
+        ],
+        "datasets": [
+          "research/data/period-city/c1600-build.json",
+          "research/data/boats/c1600.json",
+          "research/data/period-city/campo-fixtures-c1600.json"
+        ],
+        "gaps": [
+          "c1600-ordinary-bridges",
+          "c1600-ca-vendramin-wing",
+          "c1600-san-stae-event",
+          "c1600-colour",
+          "c1600-site-edges",
+          "c1600-scolari-impression-state",
+          "c1600-boats-ships"
+        ]
+      }
+    },
+    "italian": {
+      "en": "All twelve sample grade strips and the field meanings agree with the English. The date rationale is missing in both languages. The edition wording has the same source discrepancy in both languages.",
+      "it": "Tutte le barre dei gradi del campione e il significato dei campi corrispondono all’inglese. La ragione per la data manca in entrambe le lingue. La descrizione dell’edizione presenta la stessa discrepanza sulle fonti in entrambe le lingue."
+    },
+    "boats": {
+      "placementsChecked": 258,
+      "placementsFailing": 0,
+      "method": "Tested each published hull footprint at intervals up to 0.5 m against scripts/boats.mjs waterTest for c1600."
+    },
+    "fixtures": {
+      "ids": [
+        "campo-san-gallo",
+        "campo-san-fantin-west",
+        "campo-san-fantin-south",
+        "campo-san-luca-flagstaff"
+      ],
+      "dateGrade": "C",
+      "editionStandingCount": 16,
+      "onDryGround": true,
+      "method": "Checked c1600 fixture selection, dates and open ground. Existing c1600 edition tests check each fixture footprint against both editions’ active walls."
+    }
+  },
+  "failures": [
+    {
+      "feature": "ordinary-building / c1600",
+      "attributes": [
+        "date"
+      ],
+      "detail": {
+        "en": "Every sampled c. 1600 wall uses its c. 1729 active variant, as required. The rendered date rows repeat the 1808 roof-unit explanation, or the modern outline and storey-rule explanation. Neither locale records why that c. 1729 state can be carried back to 1600, although the build note promises the feature card will explain the inference. This is a failure of the recorded argument for presence. The grades for the underlying massing were assessed separately.",
+        "it": "Tutti i muri campionati usano la variante attiva nel 1729 circa, come previsto. Le righe della data ripetono la spiegazione delle coperture catastali del 1808 o quella della sagoma moderna e della regola dei piani. Non spiegano, in nessuna lingua, perché lo stato del 1729 circa possa essere riportato al 1600, sebbene la nota di costruzione preveda tale motivazione nella scheda. Il difetto riguarda il ragionamento pubblicato per la presenza. I gradi dei volumi sono stati valutati a parte."
+      },
+      "evidence": [
+        "src/pipeline-evidence.js",
+        "src/review-reader.js",
+        "research/data/period-city/tile-evidence.json",
+        "research/notes/city/period-city-1600.md#how-the-bake-builds-it"
+      ],
+      "recheck": "Read the date row in both locales for the same twelve IDs.",
+      "affected": [
+        "roof-epfl1808-9956-block-f6026a77bfd4f6d6",
+        "roof-epfl1808-10100-block-b2a0a2d239f6ea28",
+        "roof-epfl1808-935-block-c84b6ae1bad274c8",
+        "roof-epfl1808-11723-block-db1a4d1aa57a78e6",
+        "roof-epfl1808-14813-block-10369d4c21b5780d",
+        "roof-epfl1808-8605-block-e039fe0d8463911c",
+        "osm-8136903510-a105f13634df534a",
+        "roof-epfl1808-7657-block-329944897cc8ead9",
+        "roof-epfl1808-14946-block-f07d4503ac5a4253",
+        "roof-epfl1808-6552-block-960fccf455f8a511",
+        "roof-epfl1808-12169-block-8aae6960764c7046",
+        "osm-19269850-bb8ff4f4f053c5a4"
+      ]
+    },
+    {
+      "feature": "c1600.editionNote.note",
+      "attributes": [
+        "source description"
+      ],
+      "detail": {
+        "en": "Both languages claim verification against plans from 1597–1630. The note records a visual comparison with Arzenti’s painting of 1620–1630 and a Scolari impression whose depicted state is after 1631. The plans of 1597 are unresolved leads. The Italian matches the English, including its source claim.",
+        "it": "Entrambe le lingue dichiarano una verifica su piante del 1597–1630. La nota registra un confronto a vista con il dipinto di Arzenti del 1620–1630 e con un esemplare di Scolari che raffigura uno stato posteriore al 1631. Le piante del 1597 sono piste ancora aperte. L’italiano corrisponde all’inglese, anche nell’affermazione sulle fonti."
+      },
+      "evidence": [
+        "research/data/period-city/c1600.json",
+        "research/notes/city/period-city-1600.md#comparisons",
+        "research/directory/gaps/c1600-edition.json"
+      ],
+      "recheck": "Read the edition description and linked source credit in both locales."
+    },
+    {
+      "feature": "san-giorgio-before-harbor-wall",
+      "attributes": [
+        "position",
+        "footprint",
+        "date"
+      ],
+      "detail": {
+        "en": "Two 6.2 m typology volumes stand wholly inside the stage’s open-water polygon around the later detached harbour wall. The northern volume was also identified by a map click. The two features already span both input dates.",
+        "it": "Due volumi tipologici di 6,2 m ricadono interamente nel poligono delle acque aperte presso la successiva diga foranea. Il volume settentrionale è stato identificato anche con un clic sulla mappa. Entrambi erano già presenti nelle due edizioni di partenza."
+      },
+      "evidence": [
+        "public/city/revisions.geojson",
+        "public/city/tiles/16",
+        "research/data/period-city/events.json#san-giorgio-harbour-wall"
+      ],
+      "recheck": "Inspect the two wall masks and confirm open water in the basin and San Giorgio orbit.",
+      "affected": [
+        "osm-21069800-7490a7aec69609a9",
+        "osm-21069800-cf5915124a271ac6"
+      ]
+    },
+    {
+      "feature": "san-giorgio-maggiore",
+      "attributes": [
+        "height",
+        "roof",
+        "appearance"
+      ],
+      "detail": {
+        "en": "The landmark card gives D for height, roof and appearance. All 23 tiles associated with the church’s building event grade appearance D. The scene shows a modern massing proxy whose crossing is a drum with a generic roof. The packet’s Palladio Museum, Sansovino 1581 and Beltramini establish a pre-1600 body and a later or unfinished façade, with different evidentiary limits for each.",
+        "it": "La scheda del sito ha grado D per altezza, copertura e aspetto. Le 23 unità associate all’evento della chiesa assegnano tutte D all’aspetto. La scena usa volumi moderni come approssimazione, con un tamburo dalla copertura generica alla crociera. Il Palladio Museum, Sansovino 1581 e Beltramini distinguono il corpo anteriore al 1600 dalla facciata successiva o in corso, con limiti documentari diversi."
+      },
+      "evidence": [
+        "src/evidence-landmarks.js",
+        "research/data/period-city/tile-evidence.json",
+        "research/data/period-city/events.json#san-giorgio-maggiore-church",
+        "public/city/tiles/16"
+      ],
+      "recheck": "Check the visible body and its per-attribute record."
+    },
+    {
+      "feature": "san-giorgio-maggiore-facade-c1600",
+      "attributes": [
+        "position",
+        "footprint"
+      ],
+      "detail": {
+        "en": "The six-metre works strip is selected by nearest edge to the Campanile di San Marco. It follows a short northwest segment of the church outline and overlaps standing wall at about 72% of its area. It covers the end of the waterfront front that the build note assigns to the locator.",
+        "it": "La fascia di cantiere di sei metri è scelta cercando il lato più vicino al campanile di San Marco. Segue un breve tratto a nord-ovest della chiesa e per circa il 72% si sovrappone a un volume in piedi. Copre solo l’estremità del fronte sul bacino, che la nota assegna al localizzatore."
+      },
+      "evidence": [
+        "research/data/period-city/c1600-build.json",
+        "scripts/period_city/c1600.py",
+        "public/city/revisions.geojson",
+        "public/city/tiles/16"
+      ],
+      "recheck": "Overlay the site strip against the church’s entry front and confirm it marks the intended works line.",
+      "affected": [
+        "osm-8136074632-5e5380cbdfa68671"
+      ]
+    },
+    {
+      "feature": "san-giorgio-campanile-rebuilt",
+      "attributes": [
+        "footprint",
+        "height",
+        "roof",
+        "appearance"
+      ],
+      "detail": {
+        "en": "The standing tower is the modern-outline placeholder with D for these attributes. Levi describes the predecessor as a tall pointed tower of four bays and identifies it in de’ Barbari. The baked c. 1600 silhouette has a flat block and small polygonal cap. Scolari depicts the predecessor before its 1774 collapse, although the print’s state is after 1631.",
+        "it": "Il campanile in scena è il volume segnaposto della sagoma moderna, con D per questi attributi. Levi descrive il predecessore come una torre alta a punta e a quattro campate e lo identifica in de’ Barbari. Il 1600 circa mostra invece un blocco piatto con un piccolo coronamento poligonale. Scolari raffigura il predecessore anteriore al crollo del 1774, benché la stampa mostri uno stato posteriore al 1631."
+      },
+      "evidence": [
+        "scripts/period_city/bake.py",
+        "research/data/period-city/events.json#san-giorgio-campanile-rebuilt",
+        "research/notes/city/period-city-1600.md#comparisons"
+      ],
+      "recheck": "Check the earlier tower silhouette and the basis of the replacement grades.",
+      "affected": [
+        "osm-3978244592-6130e9187370a4aa",
+        "osm-7772233822-b93d68e722cba9d2"
+      ]
+    },
+    {
+      "feature": "osm-4310036220-7d6cd0d7228a44fc",
+      "attributes": [
+        "date",
+        "appearance"
+      ],
+      "detail": {
+        "en": "The tile covers 99.7% of the Zecca outline used to locate the 1500 mint and is entirely inside it. Its card is dated and labelled by libreria-sansoviniana-built. The mint has its own 1536/37–1545 event and occupied this site beside the Library. The card also uses the Library’s chronology to explain its appearance, and the basin view gives the mint generic massing.",
+        "it": "La tessera copre il 99,7% del contorno che localizza la Zecca del 1500 e ricade interamente al suo interno. La scheda la data e la descrive con libreria-sansoviniana-built. La Zecca ha un evento proprio del 1536/37–1545 e occupava il sito accanto alla Libreria. La scheda usa la cronologia della Libreria anche per l’aspetto, mentre dal bacino la Zecca appare come un volume generico."
+      },
+      "evidence": [
+        "research/data/period-city/events.json",
+        "research/data/period-city/san-marco-lost-buildings.json",
+        "research/data/period-city/tile-evidence.json",
+        "public/city/tiles/16"
+      ],
+      "recheck": "Check the Mint and Library component assignment, and read the Zecca record."
+    },
+    {
+      "feature": "osm-176512910-07658f2688430445",
+      "attributes": [
+        "appearance"
+      ],
+      "detail": {
+        "en": "The wall’s measured cut is 34.34 m, consistent with ten 3.43 m bays, and the west works strip is open. The visible frontage nevertheless uses a generic façade with small openings. It does not show the ten ground-level arcades named by the decision and the card. The later measured module is a C estimate of the extent, while Morolli establishes the bay count in 1597.",
+        "it": "Il muro è tagliato a 34,34 m, in accordo con dieci campate da 3,43 m, e il cantiere verso ovest è aperto. Il prospetto visibile usa però una facciata generica a piccole aperture. Non rende le dieci arcate a terra indicate nella decisione e nella scheda. Il modulo misurato più tardo è una stima C dell’estensione, mentre Morolli documenta il numero di arcate nel 1597."
+      },
+      "evidence": [
+        "research/data/period-city/c1600-build.json",
+        "scripts/period_city/c1600.py",
+        "public/city/tiles/16"
+      ],
+      "recheck": "Check the south Piazza approach for the agreed extent and ten visible arches, or a card explicit about volume-only representation."
+    },
+    {
+      "feature": "loggetta-del-sansovino",
+      "attributes": [
+        "date",
+        "appearance"
+      ],
+      "detail": {
+        "en": "The overview says the Loggetta has a balustraded podium. The geometry and the grade-row note correctly omit the podium, which opened in 1663. The card date is B from the Procuratoria alone, whereas the new event records the same institution’s two accounts as C with no primary source or independent corroboration.",
+        "it": "Il riepilogo attribuisce alla Loggetta un podio con balaustra. Il modello e la nota dell’attributo lo escludono correttamente, dato che il podio fu aperto nel 1663. La scheda assegna B alla data sulla sola base della Procuratoria, mentre il nuovo evento dà C alle due pagine della stessa istituzione, senza fonte primaria o riscontro indipendente."
+      },
+      "evidence": [
+        "src/san-marco-evidence.js",
+        "src/landmark-piazzetta.js",
+        "research/data/period-city/events.json#loggetta-built"
+      ],
+      "recheck": "Compare the introductory text and date grade against the model and event in both languages."
+    },
+    {
+      "feature": "theatre-site-locators",
+      "attributes": [
+        "footprint",
+        "height",
+        "roof",
+        "appearance"
+      ],
+      "detail": {
+        "en": "The before-state site locators are flat reference outlines based on later recorded sites. They display D for footprint, height, roof and appearance. A site outline can use C for the inferred placement or plan of the locator. Height, roof and appearance of an undrawn building should be N, as for the c. 1600 construction locators.",
+        "it": "I localizzatori precedenti ai teatri sono contorni piani ricavati da siti documentati più tardi. Mostrano D per sagoma, altezza, copertura e aspetto. Il contorno del localizzatore può avere C come inferenza. Altezza, copertura e aspetto dell’edificio non disegnato dovrebbero avere N, come nei localizzatori dei cantieri del 1600 circa."
+      },
+      "evidence": [
+        "src/evidence-revisions.js",
+        "public/city/revisions.geojson",
+        "research/data/period-city/event-surfaces.json"
+      ],
+      "recheck": "Read the four grade rows on each named site. Confirm the theatre halls remain absent.",
+      "affected": [
+        "teatro-san-benedetto-built-site",
+        "teatro-san-moise-built-site",
+        "teatro-san-samuele-built-site",
+        "teatro-sant-angelo-built-site",
+        "fenice-pre-theatre"
+      ]
+    }
+  ],
+  "observations": [
+    {
+      "feature": "research/directory/gaps/c1600-edition.json",
+      "blocking": false,
+      "en": "The ordinary-bridges and boats/ships gap entries explain the limitations of c. 1600, but their explicit areaEditions point to 1500 and c. 1729. The wider research directory carries the dated source links. The roof palette’s 1998 imagery is openly named at C in the cards. Both parent editions already use that roof palette.",
+      "it": "Le lacune relative ai ponti ordinari e alle navi spiegano i limiti del 1600 circa, ma i loro riferimenti espliciti per area ed edizione puntano al 1500 e al 1729 circa. Il repertorio più ampio contiene i riferimenti alle fonti datate. Nelle schede la tavolozza dei tetti ricavata dalle immagini del 1998 è dichiarata di grado C. Entrambe le edizioni di partenza usano già quella tavolozza."
+    },
+    {
+      "feature": "rio-de-san-paternian-fill",
+      "blocking": false,
+      "en": "The 1710–1776 fill is later. No named dated surface is drawn for this branch in the published revisions. The existing research gap records that neither local mouth nor fill limits could be read precisely enough.",
+      "it": "L’interramento del 1710–1776 è successivo. Le revisioni pubblicate non disegnano una superficie datata nominata per questo ramo. La lacuna di ricerca già registra che lo sbocco e i limiti della colmata non furono leggibili con precisione sufficiente."
+    },
+    {
+      "feature": "torre-orologio",
+      "blocking": false,
+      "en": "The c. 1729 wings are carried into slot 0.5 with height C. The 1500-specific central Clock Tower model is restricted to 1500. The generic tile volume makes the documented 1506 wings and exclusion of the 1757 upper storey difficult to verify by eye.",
+      "it": "Le ali del 1729 circa sono riportate all’indice 0,5 con altezza C. Il modello del corpo centrale specifico del 1500 è limitato a quella data. Il volume generico rende difficile verificare a vista le ali documentate del 1506 e l’esclusione del piano aggiunto nel 1757."
+    },
+    {
+      "feature": "san-luca-rebuilt-site-c1600",
+      "blocking": false,
+      "en": "The method uses whole footprints at the site edge. A neighbouring wall, roof-epfl1808-3104-block-d1137bbc57d38015, overlaps the modern church envelope on the margin. The finished church body is absent.",
+      "it": "Il metodo usa intere sagome lungo il margine del sito. Il muro vicino roof-epfl1808-3104-block-d1137bbc57d38015 si sovrappone al margine del perimetro moderno della chiesa. Il corpo compiuto della chiesa è assente."
+    }
+  ],
+  "visual": {
+    "browser": "Google Chrome 158.0.8127.108 headless via Playwright",
+    "viewport": {
+      "width": 1280,
+      "height": 800
+    },
+    "cameraPaths": [
+      "/?era=c1600&place=teatro-la-fenice&view=3d&cam=12.33450%2C45.43450%2C14.60%2C35.0%2C78.0",
+      "/?era=c1600&place=ponte-dell-accademia&view=3d&cam=12.32894%2C45.43169%2C17.05%2C52.0%2C238.0",
+      "/?era=c1600&place=piazza-san-marco&view=3d&cam=12.33803%2C45.43428%2C17.40%2C52.0%2C328.0",
+      "/?era=c1600&place=ponte-di-rialto&view=3d&cam=12.33593%2C45.43804%2C17.50%2C55.0%2C22.0",
+      "/?era=c1600&place=campanile-di-san-marco&view=3d&cam=12.33963%2C45.43362%2C17.90%2C48.0%2C345.0",
+      "/?era=c1600&place=san-giorgio-maggiore&view=3d&cam=12.34331%2C45.42937%2C15.70%2C55.0%2C160.0",
+      "/?era=c1600&place=san-giorgio-maggiore&view=3d&cam=12.34331%2C45.42937%2C17.50%2C55.0%2C160.0",
+      "/?era=c1600&place=piazza-san-marco&view=3d&cam=12.33522%2C45.43335%2C18.00%2C40.0%2C355.0",
+      "/?era=c1600&place=palazzo-ducale&view=3d&cam=12.34116%2C45.43402%2C18.00%2C42.0%2C12.0",
+      "/?era=c1600&place=piazza-san-marco&view=3d&cam=12.33279%2C45.43261%2C18.00%2C42.0%2C10.0",
+      "/?era=c1600&place=piazza-san-marco&view=3d&cam=12.33334%2C45.43498%2C18.00%2C42.0%2C12.0",
+      "/?era=c1600&place=piazza-san-marco&view=3d&cam=12.33882%2C45.43461%2C18.00%2C42.0%2C350.0",
+      "/?era=c1600&place=san-giorgio-maggiore&view=3d&cam=12.34325%2C45.42958%2C18.00%2C42.0%2C178.0",
+      "/?era=c1600&place=piazza-san-marco&view=3d&cam=12.33857%2C45.43384%2C18.00%2C42.0%2C146.0"
+    ],
+    "viewIds": [
+      "san-marco-c1600-overview.jpg",
+      "san-marco-c1600-boundary.jpg",
+      "san-marco-c1600-piazza-north.jpg",
+      "rialto",
+      "piazzetta",
+      "basin",
+      "san-giorgio",
+      "san-moise",
+      "prigioni",
+      "giglio",
+      "san-beneto",
+      "clock",
+      "giorgio-front",
+      "south-piazza"
+    ],
+    "errors": [],
+    "externalRequests": 0,
+    "notes": {
+      "en": "Fixed district views and named approaches loaded at slot 0.5. I checked restored joins at targeted views and compared their tile footprints. No screen captures are in the repository.",
+      "it": "Le inquadrature fisse dei distretti e gli approcci nominati si sono aperti all’indice 0,5. Ho verificato i raccordi ripristinati con inquadrature mirate e confrontato le sagome nelle tessere. Nel repository non sono presenti le catture dello schermo."
+    }
+  },
+  "sources": [
+    "docs/citywide-3d-delivery-plan.md#accuracy-standard",
+    "research/notes/city/period-city-1600.md",
+    "research/data/period-city/c1600.json",
+    "research/data/period-city/c1600-build.json",
+    "research/data/period-city/bake-overrides.json",
+    "research/data/period-city/events.json",
+    "research/data/period-city/tile-evidence.json",
+    "research/data/period-city/event-surfaces.json",
+    "research/data/period-city/campo-fixtures-c1600.json",
+    "research/directory/sources/c1600-edition.json",
+    "research/directory/datasets/c1600-edition.json",
+    "research/directory/gaps/c1600-edition.json",
+    "research/data/boats/c1600.json",
+    "public/city/tiles/16",
+    "public/city/revisions.geojson",
+    "public/city/boats/c1600.json",
+    "scripts/evidence-audit.mjs",
+    "scripts/city-audit-inventory.py",
+    "scripts/review-cameras.mjs",
+    "src/review-reader.js",
+    "src/pipeline-evidence.js",
+    "src/san-marco-evidence.js",
+    "src/landmark-piazzetta.js",
+    "src/evidence-landmarks.js",
+    "research/data/period-city/san-marco-lost-buildings.json"
+  ],
+  "reviewedObjects": {
+    "public/city/tiles": "ce4ec2313d3059a510b87f0ba38dd579d9b6ace8",
+    "public/city/revisions.geojson": "944164adf6184de7fe11f07a0a8d5e377ac64af4",
+    "research/data/period-city/tile-evidence.json": "4f3a919b588031217a79895fd216a188989ef2c1"
+  },
+  "registryEntry": {
+    "status": "failed",
+    "reviewer": "Independent final evidence review · San Marco",
+    "date": "2026-12-11",
+    "note": {
+      "en": "Independent review failed. The date reasoning is missing on all twelve sampled cards. San Giorgio has grade-D detailed geometry and two wall volumes in open water. The Zecca card cites the Library’s building event, and several detailed sites need evidence or representation corrections.",
+      "it": "Verifica indipendente non superata. Nelle dodici schede del campione manca il ragionamento sulla data. A San Giorgio la geometria di dettaglio ha attributi di grado D e due volumi risultano in acque aperte. La scheda della Zecca cita la costruzione della Libreria e diversi siti di dettaglio richiedono correzioni alle fonti o alla rappresentazione."
+    },
+    "record": "/reviews/district-audits/san-marco-c1600-independent.json"
+  }
+}
