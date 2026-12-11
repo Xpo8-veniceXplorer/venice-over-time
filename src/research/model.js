@@ -15,6 +15,7 @@ export function parseRoute(search) {
     q: params.get('q') ?? '', era: params.get('era') ?? '', district: params.get('district') ?? '',
     type: params.get('type') ?? '', status: params.get('status') ?? '', show: Number(params.get('show')) || 0,
     view: params.get('view') === 'trail' ? 'trail' : '', attr: attributes.includes(params.get('attr')) ? params.get('attr') : '',
+    exact: params.get('exact') === '1' ? '1' : '',
   }
 }
 
@@ -224,22 +225,29 @@ export function submissionMail(contact, form) {
 
 /**
  * The evidence behind one attribute of a place at one date: the map records for that date, those with a finding
- * for the attribute first, the notes and data files citing their sources, and the place's open questions at that
- * date or at no particular date. The files citing the first record's source form the picked path.
+ * for the attribute first, each with the sources that cite it, the notes and data files citing those sources, and
+ * the place's open questions at that date or at no particular date. The first finding's sources form the picked path.
  */
 export function placeTrail(index, placeId, era, attribute) {
-  const records = index.sources.flatMap((source, i) => (source.uses ?? [])
-    .filter(use => use.place === placeId && use.editions.includes(era))
-    .map(use => ({ source, i, use, finding: use.findings.find(item => item.attribute === attribute) })))
-    .sort((a, b) => Number(!a.finding) - Number(!b.finding))
-  const picked = records[0]?.finding ? records[0].source : null
+  const byRecord = new Map()
+  for (const source of index.sources)
+    for (const use of source.uses ?? []) {
+      if (use.place !== placeId || !use.editions.includes(era)) continue
+      // A map record cited by several sources appears under each of them, but it is one record.
+      const key = use.feature + ' ' + JSON.stringify(use.findings)
+      const record = byRecord.get(key) ?? { use, finding: use.findings.find(item => item.attribute === attribute), sources: [] }
+      record.sources.push(source)
+      byRecord.set(key, record)
+    }
+  const records = [...byRecord.values()].sort((a, b) => Number(!a.finding) - Number(!b.finding))
+  const picked = new Set(records[0]?.finding ? records[0].sources : [])
   const files = new Map()
-  for (const { source } of records)
+  for (const source of records.flatMap(record => record.sources))
     for (const ref of source.citedBy) {
       if (ref[0] !== 'n' && ref[0] !== 'd') continue
       const entry = (ref[0] === 'n' ? index.notes : index.datasets)[Number(ref.slice(1))]
       const item = files.get(entry.path) ?? { kind: ref[0] === 'n' ? 'note' : 'dataset', entry, picked: false }
-      item.picked ||= source === picked
+      item.picked ||= picked.has(source)
       files.set(entry.path, item)
     }
   const gaps = index.gaps.filter(gap => gap.places?.includes(placeId) && (!gap.areaEditions.length || gap.areaEditions.some(key => key.endsWith('/' + era))))
@@ -262,4 +270,11 @@ export function readQuery(index, query) {
   const name = words.split(' ').filter(word => !/^\d+$/.test(word)).join(' ')
   const places = name ? index.places.filter(place => matchesQuery([place.name, ...place.aliases], name)) : []
   return { era, words, places }
+}
+
+/** The filters a search runs with: a typed year that names a map date becomes that date, unless a date is already chosen or the reader asked for the words alone. */
+export function searchRoute(index, route) {
+  if (!route.q || route.era || route.exact) return route
+  const { era, words } = readQuery(index, route.q)
+  return era ? { ...route, q: words, era } : route
 }

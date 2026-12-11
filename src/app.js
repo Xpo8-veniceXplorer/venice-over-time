@@ -23,7 +23,7 @@ import { arcadeReading } from './grand-canal-arcades.js'
 import { grandCanalMouthView, hasGrandCanalMouthView } from './grand-canal-mouth.js'
 import { rialtoComparisonView } from './rialto-comparison-views.js'
 import { sanPoloMarket1997 } from './san-polo-market-1997.js'
-import { researchLink } from './research-links.js'
+import { researchHref, researchLink } from './research-links.js'
 import { nearestStop, timelinePositions } from './timeline.js'
 import { ordinaryBuildingLayers, uniformGrade } from './grade-uniformity.js'
 
@@ -281,7 +281,7 @@ function renderStory() {
   if (!placeForms) loadPlaceForms()
   const form = placeForms?.[p.id]?.find(item => item.edition === era.id && item.state !== 'absent')
   const formCard = form ? `<section class="form-card"><p class="evidence"><span>${h(era.label)}</span>${h(t.formAtDate)}</p><h3>${h(form.form[locale])}</h3>
-    <ol class="grade-cards">${evidenceAttributes.map((name, i) => `<li class="grade-${h((form.grades[i] ?? 'n').toLowerCase())}"><b>${h(form.grades[i] ?? '')}</b><small>${h(attributeName(name, locale))}</small></li>`).join('')}</ol>
+    <ol class="grade-cards">${evidenceAttributes.map((name, i) => `<li class="grade-${h((form.grades[i] ?? 'n').toLowerCase())}"><a href="${h(researchHref({ place: p.id, view: 'trail', era: era.id, attr: name }))}"><b>${h(form.grades[i] ?? '')}</b><small>${h(attributeName(name, locale))}</small></a></li>`).join('')}</ol>
     <p class="grade-legend">${gradeLegend(locale)}</p></section>` : ''
   // The dated observation and its first source lead, then the actions. Its further sources, and the reconstruction's
   // notes and alternative views, wait in Evidence and readings.

@@ -22,7 +22,7 @@ const fixture = {
 
 test('routes keep their filters and name their page', () => {
   assert.deepEqual(parseRoute('?tab=questions&era=1846&q=Fisola&status=archive'),
-    { page: 'browse', id: null, tab: 'questions', q: 'Fisola', era: '1846', district: '', type: '', status: 'archive', show: 0, view: '', attr: '' })
+    { page: 'browse', id: null, tab: 'questions', q: 'Fisola', era: '1846', district: '', type: '', status: 'archive', show: 0, view: '', attr: '', exact: '' })
   assert.equal(parseRoute('?tab=nonsense').tab, 'sources')
   assert.deepEqual([parseRoute('?ae=giudecca%2F1846').page, parseRoute('?ae=giudecca%2F1846').id], ['ae', 'giudecca/1846'])
   assert.equal(routeHref({ note: 'research/notes/a.md', q: '', show: 0 }), '?note=research%2Fnotes%2Fa.md')
@@ -251,6 +251,7 @@ test('an evidence trail follows one attribute of a place at one date to its sour
     datasets: [{ path: 'research/data/c.json' }],
     sources: [
       { url: 'https://drawing.org', title: 'Drawing', citedBy: ['n0', 'd0', 'csrc/x.js'], uses: [use('bridge', ['1846'], [finding('footprint', 'C'), finding('height', 'C')])] },
+      { url: 'https://copy.org', title: 'Copy', citedBy: ['n0'], uses: [use('bridge', ['1846'], [finding('footprint', 'C'), finding('height', 'C')])] },
       { url: 'https://survey.org', title: 'Survey', citedBy: ['n1'], uses: [use('bridge', ['1846', '1913'], [finding('roof', 'C')])] },
       { url: 'https://later.org', title: 'Later', citedBy: ['n1'], uses: [use('bridge', ['1913'], [finding('footprint', 'B')])] },
       { url: 'https://other.org', title: 'Other', citedBy: ['n0'], uses: [use('tower', ['1846'], [finding('footprint', 'A')])] },
@@ -263,10 +264,20 @@ test('an evidence trail follows one attribute of a place at one date to its sour
     ],
   }
   const trail = placeTrail(index, 'bridge', '1846', 'footprint')
-  assert.deepEqual(trail.records.map(({ source, finding }) => [source.title, finding?.grade ?? null]), [['Drawing', 'C'], ['Survey', null]])
+  assert.deepEqual(trail.records.map(({ sources, finding }) => [sources.map(source => source.title), finding?.grade ?? null]), [[['Drawing', 'Copy'], 'C'], [['Survey'], null]])
   assert.deepEqual(trail.files.map(({ entry, picked }) => [entry.path, picked]), [['research/notes/a.md', true], ['research/data/c.json', true], ['research/notes/b.md', false]])
   assert.deepEqual(trail.gaps.map(gap => gap.id), ['bridge-1846', 'bridge-any'])
   assert.deepEqual(placeTrail(index, 'bridge', '1846', 'date').records.map(({ finding }) => finding ?? null), [null, null])
+})
+
+test('a typed edition year searches at that date unless the reader asks for the words alone', async () => {
+  const { searchRoute } = await import('../src/research/model.js')
+  const index = { editions: [{ id: '1500', year: 1500 }], places: [] }
+  const read = search => { const { q, era } = searchRoute(index, parseRoute(search)); return [q, era] }
+  assert.deepEqual(read('?q=rialto+1500'), ['rialto', '1500'])
+  assert.deepEqual(read('?q=rialto+1500&exact=1'), ['rialto 1500', ''])
+  assert.deepEqual(read('?q=rialto+1500&era=1846'), ['rialto 1500', '1846'])
+  assert.deepEqual(read('?q=rialto'), ['rialto', ''])
 })
 
 test('a place route names its view and the attribute its trail follows', () => {
