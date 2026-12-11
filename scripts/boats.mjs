@@ -445,13 +445,13 @@ const arsenaleYard = [[12.35035, 45.43488], [12.351282, 45.434604], [12.354449, 
   [12.351064, 45.438532], [12.35045, 45.43668], [12.3497, 45.435], [12.34985, 45.43487]]
 
 // The Arsenale's dry docks north-east of the Porta Nuova, which the 1913 plan marks "Bacini di Raddobbo": two finger
-// docks and the long dock, each closed at its mouth. From c. 1886 they hold no ordinary boat; in 1997 and Today the
-// long dock lies dry on the orthophotos.
+// docks and the long dock (not yet drawn in c. 1886), each closed at its mouth. From c. 1886 they hold no ordinary boat;
+// in 1997 and Today the long dock lies dry on the orthophotos.
 export const dryDockEditions = ['c1886', '1913', '1997', 'today']
 const dryDocks = [
   [[12.361255, 45.440277], [12.361793, 45.440304], [12.362485, 45.438074], [12.361985, 45.438002]],
-  [[12.359256, 45.438397], [12.359576, 45.438496], [12.360768, 45.437345], [12.360473, 45.43721]],
-  [[12.358743, 45.437345], [12.358948, 45.437426], [12.359884, 45.436895], [12.359627, 45.436779]],
+  [[12.359194, 45.438365], [12.359576, 45.438496], [12.360768, 45.437345], [12.360411, 45.437178]],
+  [[12.358691, 45.437305], [12.358948, 45.437426], [12.359884, 45.436895], [12.359575, 45.436739]],
 ]
 
 /** The closed Arsenale and dry docks of an edition, as a lookup in local metres. @param {string} id @param {number[]} bounds */
