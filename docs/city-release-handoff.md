@@ -194,7 +194,7 @@ aws cloudformation deploy --region us-east-1 --template-file infra/aws/atlas.yml
   --stack-name vx-old-map --parameter-overrides HostedZoneId=<venicexplorer.com zone ID>
 ```
 
-Publish a verified build, or make an earlier release current again by its manifest version. The script uploads each file with the headers `serve.mjs` sends, checks that every manifested file is stored, and only then switches `current`. Earlier release directories stay, so open tabs and shared links keep working.
+Publish a verified build, or make an earlier release current again by its manifest version. The script uploads each file with the headers `serve.mjs` sends, checks that every manifested file is stored, and only then switches `current`. Earlier release directories stay, so open tabs and shared links keep working. A switch reaches CloudFront's edge in about a minute and settles within about two. Until then, a new visitor can land on either release, and each is complete. A 200 MB build took 7–20 minutes to upload from the owner's connection.
 
 ```sh
 node scripts/release/publish-aws.mjs dist
