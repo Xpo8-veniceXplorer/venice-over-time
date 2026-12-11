@@ -63,56 +63,56 @@
     "areaEditions": ["santa-croce/1846"],
     "status": "source",
     "text": {
-      "en": "The western join of the Austrian sheets and the insertion of the railway need checking against separately dated records. The plan revised through 1846 predates the railway detail despite its revision inscription.",
-      "it": "Il raccordo occidentale dei fogli austriaci e l’inserimento della ferrovia vanno verificati su documenti datati a parte. La pianta aggiornata al 1846 è anteriore al dettaglio della ferrovia, nonostante l’iscrizione di aggiornamento."
+      "en": "Combatti and the January 1846 opening report document the railway approach. The revision date of the western cadastral join still needs a dated record.",
+      "it": "Il Combatti e il resoconto del gennaio 1846 documentano l’accesso ferroviario. La data di revisione del raccordo catastale occidentale richiede ancora un documento datato."
     },
     "settle": {
       "en": "Dated records of the railway approach and of the sheet join.",
       "it": "Documenti datati del tracciato ferroviario e del raccordo tra i fogli."
     },
-    "notes": ["research/notes/districts/santa-croce.md"]
+    "notes": ["research/notes/districts/santa-croce.md", "research/notes/registers/gaps-west-santa-croce-railway-sheet-join.md"]
   },
   {
     "id": "city-west-santa-croce-santa-chiara-c1863",
     "areaEditions": ["santa-croce/c1863"],
     "status": "source",
     "text": {
-      "en": "Ettling labels Santa Chiara as an island next to the expanded railway approach, but his plan’s publication date is approximate and its survey date unknown. A dated plan of the western works would fix the crossing width and the exact edge.",
-      "it": "Ettling indica Santa Chiara come un’isola accanto al nuovo accesso ferroviario, ma la data di pubblicazione della sua pianta è approssimativa e quella del rilievo ignota. Una pianta datata dei lavori a ovest fisserebbe la larghezza del passaggio e il margine esatto."
+      "en": "Ettling labels the hospice island beside the railway yard. The 1870 press establishes a subsequent port works phase, while the crossing width and exact shore remain open.",
+      "it": "Ettling indica l’isola dell’ospizio accanto allo scalo ferroviario. La stampa del 1870 documenta una fase portuale successiva, mentre restano aperti la larghezza del passaggio e il margine esatto."
     },
     "settle": {
       "en": "A dated plan of the western railway and port works.",
       "it": "Una pianta datata dei lavori ferroviari e portuali a ovest."
     },
-    "notes": ["research/notes/districts/santa-croce.md"]
+    "notes": ["research/notes/districts/santa-croce.md", "research/notes/registers/gaps-west-santa-croce-port-and-terminal.md"]
   },
   {
     "id": "city-west-santa-croce-port-c1886-1913",
     "areaEditions": ["santa-croce/c1886", "santa-croce/1913"],
     "status": "source",
     "text": {
-      "en": "The guidebook plans of c. 1886 and 1913 truncate some mole tips at their southwest margins. Their survey dates, the complete quay outlines, the individual sheds and the sequence of the local canal fills require port or cadastral records.",
-      "it": "Le piante delle guide del 1886 circa e del 1913 tagliano al margine sud-ovest le punte di alcuni moli. Le date dei rilievi, i contorni completi delle banchine, i singoli capannoni e la successione degli interramenti dei canali vicini richiedono documenti del porto o del catasto."
+      "en": "The service notice and guide maps fix the earlier basin and show later rail and shed symbols. The exact quays, canal closures and dates need as-built records.",
+      "it": "L’avviso di apertura e le guide individuano il bacino e mostrano i simboli successivi di binari e capannoni. Rive, interramenti e date esatte richiedono elaborati a consuntivo."
     },
     "settle": {
       "en": "Dated port works plans or cadastral records of the Marittima.",
       "it": "Piante datate dei lavori portuali o documenti catastali della Marittima."
     },
-    "notes": ["research/notes/districts/santa-croce.md"]
+    "notes": ["research/notes/districts/santa-croce.md", "research/notes/registers/gaps-west-santa-croce-port-and-terminal.md"]
   },
   {
     "id": "city-west-santa-croce-port-1997",
     "areaEditions": ["santa-croce/1997"],
     "status": "source",
     "text": {
-      "en": "On 17 September 1997 Landsat resolves only a broad strip of the western mole, and the August 1996 frame informs observations only. The dock edges, the exact road terminal outline, the narrow canals and the bridge landings need a licensed image or survey close to 1997.",
-      "it": "Al 17 settembre 1997 Landsat restituisce solo una larga fascia del molo occidentale, e il fotogramma dell’agosto 1996 serve solo per osservazioni. Margini delle banchine, contorno esatto del terminal stradale, canali stretti e approdi dei ponti richiedono un’immagine o un rilievo vicini al 1997, con licenza d’uso."
+      "en": "The 1996 and 1998 views bracket the port and terminal plan, but the terms for derived outlines and any changes between exposures remain unresolved.",
+      "it": "Le vedute del 1996 e del 1998 delimitano la pianta del porto e del terminal, ma restano da chiarire le condizioni per le sagome e le eventuali modifiche fra le riprese."
     },
     "settle": {
       "en": "An aerial image or survey close to 1997 whose terms allow tracing.",
       "it": "Un’immagine aerea o un rilievo vicini al 1997, con condizioni che ne consentano il ricalco."
     },
-    "notes": ["research/notes/districts/santa-croce.md"]
+    "notes": ["research/notes/districts/santa-croce.md", "research/notes/registers/gaps-west-santa-croce-port-and-terminal.md"]
   },
   {
     "id": "city-west-santa-croce-boundary-alignment",
@@ -306,42 +306,42 @@
     "areaEditions": ["santa-croce/1913"],
     "status": "source",
     "text": {
-      "en": "Baiocco shows that a law of 14 July 1907 funded the enlargement of the Marittima’s western mole and that it was still in progress in 1914, which supports the 1913 default. The quays and the 1915 completion still rest on one source.",
-      "it": "Baiocco mostra che una legge del 14 luglio 1907 finanziò l’ampliamento del molo di ponente della Marittima e che i lavori erano ancora in corso nel 1914, il che conferma l’impostazione del 1913. Le banchine e il completamento del 1915 poggiano ancora su una sola fonte."
+      "en": "The 1901 recommendation, 1907 funding and work in 1914 distinguish the phases. The completion in 1915 and earlier quay dates still need their works records.",
+      "it": "La proposta del 1901, il finanziamento del 1907 e il cantiere nel 1914 distinguono le fasi. Restano da verificare sui documenti di cantiere il completamento nel 1915 e le date delle banchine precedenti."
     },
     "settle": {
       "en": "Port works records for the quays and the completion.",
       "it": "Documenti dei lavori portuali per le banchine e per il completamento."
     },
-    "notes": ["research/notes/city/event-sources-audit.md", "research/notes/city/period-city-events.md"]
+    "notes": ["research/notes/city/event-sources-audit.md", "research/notes/city/period-city-events.md", "research/notes/registers/gaps-west-santa-croce-port-and-terminal.md"]
   },
   {
     "id": "city-west-santa-croce-piazzale-roma-start",
     "areaEditions": ["santa-croce/1997"],
     "status": "source",
     "text": {
-      "en": "Wikipedia and the Iuav archive both support the inauguration of Piazzale Roma on 25 April 1933, and Iuav’s photographs show works in 1932–33, but neither dates a start in 1931.",
-      "it": "Wikipedia e l’archivio Iuav confermano entrambi l’inaugurazione di piazzale Roma il 25 aprile 1933, e le fotografie dello Iuav mostrano i lavori nel 1932–33, ma nessuno dei due data un avvio nel 1931."
+      "en": "The May 1931 authorisation and April 1933 opening bound the project. The first delivery of fill at the arrival square is still undated.",
+      "it": "L’autorizzazione del maggio 1931 e l’apertura dell’aprile 1933 delimitano il progetto. Resta senza data il primo conferimento di materiale d’imbonimento nel piazzale d’arrivo."
     },
     "settle": {
       "en": "A dated record of the start of the reclamation works.",
       "it": "Un documento datato dell’avvio dei lavori d’imbonimento."
     },
-    "notes": ["research/notes/city/event-sources-audit.md"]
+    "notes": ["research/notes/city/event-sources-audit.md", "research/notes/registers/gaps-west-santa-croce-port-and-terminal.md"]
   },
   {
     "id": "city-west-santa-croce-tronchetto-reclaimed",
     "areaEditions": ["santa-croce/1997"],
     "status": "source",
     "text": {
-      "en": "The reclamation of the Tronchetto rests on one chain: the contractor’s list of works, which gives building from 1960, is the Wikipedia article’s own source.",
-      "it": "L’imbonimento del Tronchetto poggia su un’unica tradizione: l’elenco dei lavori dell’impresa, che indica la costruzione dal 1960, è la fonte stessa della voce di Wikipedia."
+      "en": "Miozzi’s design studies precede the contractor’s 1960–62 campaign. The dated bank and hydraulic fill records have yet to be read.",
+      "it": "Gli studi di Miozzi precedono il cantiere 1960–62 dell’impresa. Restano da leggere i documenti datati dell’argine e dell’imbonimento."
     },
     "settle": {
       "en": "A dated works record or plan of the reclamation.",
       "it": "Un documento o una pianta datati dell’imbonimento."
     },
-    "notes": ["research/notes/city/event-sources-audit.md"]
+    "notes": ["research/notes/city/event-sources-audit.md", "research/notes/registers/gaps-west-santa-croce-port-and-terminal.md"]
   },
   {
     "id": "city-west-santa-croce-rio-de-gesu-e-maria",
