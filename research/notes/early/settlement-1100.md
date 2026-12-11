@@ -82,13 +82,13 @@ The scene draws every church the packet marks yes, yes-c or probable at c. 1100,
 | Church | How drawn | Date |
 | --- | --- | --- |
 | San Marco | The Contarini church, a detailed site (below) | C |
-| Churches of c. 1000 | The plan of their c. 1000 footprint, with a c. 1100 note | B where a record of 1100 or earlier names them, else C |
-| San Stin, San Giovanni Elemosinario, San Benetto, Sant’Agostin | Plan at the parish core, on the 1808 church parcel’s axis | B (1038, 1051, 1069, 1088) |
-| San Giacomo di Rialto, San Cassiano, Santa Maria Mater Domini, Sant’Agata (San Boldo) | Plan, as above; San Boldo on its 1808 parcel | C (probable: the Selvo tradition, the fires of 1106) |
-| Santa Maria di Murano | The plan of its c. 1000 footprint, before its 12th-century rebuilding | B |
+| Churches of c. 1000 | As at c. 1000, with a c. 1100 note | B where a record of 1100 or earlier names them, else C |
+| San Stin, San Giovanni Elemosinario, San Benetto, Sant’Agostin | Generic church at the parish core, on the 1808 church parcel’s axis | B (1038, 1051, 1069, 1088) |
+| San Giacomo di Rialto, San Cassiano, Santa Maria Mater Domini, Sant’Agata (San Boldo) | Generic church, as above; San Boldo on its 1808 parcel | C (probable: the Selvo tradition, the fires of 1106) |
+| Santa Maria di Murano | As at c. 1000, before its 12th-century rebuilding | B |
 | San Nicolò al Lido | The surveyed basilica of the c. 1200 edition, on the Lido shore without the support patch of c. 1200, its roof in reused Roman flanged tiles (C) | C |
 
-Every church but San Marco and San Nicolò is drawn as its plan on the ground, as the old castle is: the 13 × 18 m footprint of the generic early church from the measured churches of Equilo, or the footprint of c. 1000 for the churches carried over (position and footprint C). No source gives the height, roof or fabric of a parish church of c. 1100, so none is drawn: height, roof and appearance do not apply to a plan (N). c. 1000 keeps its church volumes.
+The generic church is the 13 × 18 m volume of c. 1000, 7 m high: position and footprint C, height, roof and appearance D, as these churches are not detailed sites.
 
 **The ducal centre is a detailed site** and carries no D:
 

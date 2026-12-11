@@ -7,7 +7,7 @@ import { drawsEarlyRoof, earlyRoofForm, roofMeshVolumes } from '../src/early-roo
 import { earlySceneLandmarks } from '../src/early-reconstruction.js'
 import { toLocal } from '../src/early-settlement-placement.js'
 import { earlySiteFeatures, earlySiteRecord } from '../src/early-sites.js'
-import { appearanceFieldsFor, appearanceFor } from '../src/period-materials.js'
+import { appearanceFor } from '../src/period-materials.js'
 
 const read = path => readFileSync(new URL('../' + path, import.meta.url), 'utf8')
 const packet = JSON.parse(read('research/data/early-1000-1100.json'))
@@ -243,13 +243,9 @@ test('c. 1100 draws every church the packet marks yes, yes-c or probable, with i
     const feature = sites.get(id)
     assert.ok(feature, `${parish.id}: ${id}`)
     const { grades, kind, label, note, sourceIds } = feature.properties
-    // The Contarini church and San Nicolò stand as buildings; every other church is drawn as its plan on the ground.
-    const standing = ['ducal-basilica', 'medieval-lido-san-nicolo-church'].includes(id)
-    assert.equal(kind, standing ? 'building' : 'surface', id)
-    if (!standing) {
-      assert.deepEqual([feature.properties.height, grades.height, grades.roof, grades.appearance], [0, 'N', 'N', 'N'], id)
-      assert.deepEqual(appearanceFieldsFor('c1100', id), [], id)
-    }
+    assert.equal(kind, 'building', id)
+    // A church carried from c. 1000 keeps its volume and its appearance there.
+    if (earlySiteRecord(id, 'c1000')) assert.deepEqual(appearanceFor('c1100', id), appearanceFor('c1000', id), id)
     assert.equal(grades.position === 'A' || grades.position === 'C', true, id)
     // Murano's yes-c rests on Wikipedia in the packet, but #418 read the charter of 999 that Monticolo quotes: B.
     const expected = parish.id === 'murano-santa-maria' ? 'B' : ['probable', 'yes-c'].includes(parish.c1100) || probable.has(parish.id) ? 'C' : 'B'
@@ -262,18 +258,21 @@ test('c. 1100 draws every church the packet marks yes, yes-c or probable, with i
   // The new churches of c. 1100 are the generic early church of the editions before, at their parish cores.
   for (const id of Object.values(churchFeatures).filter(id => !earlySiteRecord(id, 'c1000') && id.endsWith('-early-church'))) {
     const { properties } = sites.get(id)
-    assert.deepEqual([properties.height, properties.grades.footprint, properties.grades.height, properties.grades.roof], [0, 'C', 'N', 'N'], id)
+    assert.deepEqual([properties.height, properties.grades.footprint, properties.grades.height, properties.grades.roof], [7, 'C', 'D', 'D'], id)
     const [width, length] = sides(ringOf(sites.get(id))).slice(0, 2).toSorted((a, b) => a - b)
     assert.ok(width >= 12 && width <= 14 && length >= 15 && length <= 20, `${id} ${width.toFixed(1)} × ${length.toFixed(1)} m`)
   }
   // The churches of c. 1000 that the packet leaves out still stand: San Servolo, San Samuele and San Paternian's locator.
   for (const id of ['san-servolo-early-church', 'san-samuele-early-church', 'san-paternian-early-church']) assert.ok(sites.has(id), id)
-  // No site of c. 1100 keeps a grade D: churches, market, vineyard, forum, castle, campanile, Torcello and San Nicolò.
+  // Only a parish church outside the detailed sites keeps a D, as at c. 1000, for its unknown height, roof and fabric.
+  // The market, vineyard, forum, castle, campanile, Torcello and San Nicolò carry none.
   for (const { properties } of sites.values()) {
-    for (const [attribute, grade] of Object.entries(properties.grades)) assert.notEqual(grade, 'D', `${properties.id} ${attribute}`)
+    for (const [attribute, grade] of Object.entries(properties.grades)) {
+      if (grade !== 'D') continue
+      const parishChurch = /-early-(church|cathedral)$/.test(properties.id) && !['ducal-centre', 'torcello'].includes(properties.site)
+      assert.ok(parishChurch && ['height', 'roof', 'appearance'].includes(attribute), `${properties.id} ${attribute}`)
+    }
   }
-  // c. 1000 keeps its church volumes as #418 drew them.
-  assert.equal(earlySiteRecord('san-zulian-early-church', 'c1000').properties.kind, 'building')
 })
 
 test('the Contarini church of 1094 stands with low brick domes beside the old castle, whose plans keep clear of it, with no grade D', () => {
