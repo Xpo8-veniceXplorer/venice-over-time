@@ -191,71 +191,71 @@
     "places": ["fondaco-dei-turchi"],
     "status": "source",
     "text": {
-      "en": "Before its restoration the Fondaco dei Turchi is shown with Berchet’s ten central arches and blocked end arches in shallow relief. Its exact dimensions, the position and extent of the central closures, the upper loggia, the roof and the eastern lean-to are outside the reconstruction.",
-      "it": "Prima del restauro il Fondaco dei Turchi è reso in leggero rilievo con le dieci arcate centrali e le arcate laterali murate descritte da Berchet. Le dimensioni esatte, la posizione e l’estensione delle chiusure centrali, la loggia superiore, la copertura e l’annesso a est restano fuori dalla ricostruzione."
+      "en": "Berchet and Querena distinguish the pre-restoration frontage from the proposal. The inventory locates the restoration and bank files, whose measured drawings still need reading.",
+      "it": "Berchet e Querena distinguono il prospetto anteriore al restauro dal progetto. L’inventario individua le pratiche del restauro e della riva, i cui rilievi restano da leggere."
     },
     "settle": {
       "en": "Measured drawings of the building from before the restoration.",
       "it": "Rilievi dell’edificio anteriori al restauro."
     },
-    "notes": ["research/notes/districts/santa-croce.md"]
+    "notes": ["research/notes/districts/santa-croce.md", "research/notes/registers/gaps-west-santa-croce-building-and-canal-records.md"]
   },
   {
     "id": "city-west-santa-croce-tobacco-works-c1863",
     "areaEditions": ["santa-croce/c1863"],
     "status": "source",
     "text": {
-      "en": "The plans show the north wing of the tobacco works on the western Rio di Sant’Andrea only in outline. Its exact c. 1863 wall assignment, dimensions, bank offset, setback and end returns remain open, and its height, storeys, openings, materials, eaves and roof are unverified.",
-      "it": "Le piante mostrano l’ala nord della fabbrica dei tabacchi sul tratto occidentale del rio di Sant’Andrea solo in contorno. Restano aperti l’attribuzione esatta del muro nel 1863 circa, le dimensioni, la distanza dalla riva, l’arretramento e i risvolti alle estremità, e non sono verificati altezza, piani, aperture, materiali, gronda e copertura."
+      "en": "The Genio civile inventory locates plans and sections from 1858–63 and a dated survey of the adjoining rio. The measured sheets and the identification of the north wing remain to be checked.",
+      "it": "L’inventario del Genio civile individua piante e sezioni del 1858–63 e un rilievo datato del rio adiacente. I fogli quotati e l’identificazione dell’ala nord restano da verificare."
     },
     "settle": {
       "en": "A dated elevation or measured plan of the works.",
       "it": "Un prospetto datato o una pianta rilevata della fabbrica."
     },
-    "notes": ["research/notes/districts/santa-croce.md"]
+    "notes": ["research/notes/districts/santa-croce.md", "research/notes/registers/gaps-west-santa-croce-tabacchi-survey.md"]
   },
   {
     "id": "city-west-santa-croce-insula-pre-works-surveys",
     "areaEditions": ["santa-croce/1997"],
     "status": "archive",
     "text": {
-      "en": "Three Santa Croce housing walls keep grade D for 17 September 1997. The pre-works surveys of Insula’s San Giacomo and Mater Domini works are leads for Ramo de la Vida, Ramo del Correggio and the Due Torri bank.",
-      "it": "Tre muri di case di Santa Croce restano di grado D al 17 settembre 1997. I rilievi precedenti agli interventi di Insula a San Giacomo e a Mater Domini sono piste per ramo de la Vida, ramo del Correggio e la riva delle Due Torri."
+      "en": "Insula confirms the survey campaigns and the changes to masonry and levels. The three address-specific sheets and their dates remain missing.",
+      "it": "Insula conferma le campagne di rilievo e le modifiche a murature e quote. Mancano ancora i tre elaborati per civico e le relative date."
     },
     "settle": {
       "en": "Insula’s pre-works surveys for the San Giacomo and Mater Domini works.",
       "it": "I rilievi di Insula precedenti agli interventi di San Giacomo e di Mater Domini."
     },
     "holder": "Insula",
-    "notes": ["research/notes/districts/santa-croce.md"]
+    "notes": ["research/notes/districts/santa-croce.md", "research/notes/registers/gaps-west-santa-croce-building-and-canal-records.md"]
   },
   {
     "id": "city-west-santa-croce-church-demolished",
     "areaEditions": ["santa-croce/1846"],
     "status": "source",
     "text": {
-      "en": "The demolition of the Santa Croce church, replaced by the Papadopoli garden, is bracketed only by the 1810 closure and the 1834 garden, and its two sources, Conoscere Venezia and the English Wikipedia, are not shown to be independent.",
-      "it": "La demolizione della chiesa di Santa Croce, sostituita dal giardino Papadopoli, è compresa solo tra la chiusura del 1810 e il giardino del 1834, e l’indipendenza delle due fonti, Conoscere Venezia e la Wikipedia inglese, non è dimostrata."
+      "en": "Cigogna describes the cleared church and convent before the 1834 garden. The exact demolition date remains unverified.",
+      "it": "Cigogna descrive la chiesa e il convento già spianati prima del giardino del 1834. La data esatta della demolizione resta da verificare."
     },
     "settle": {
       "en": "A dated record of the demolition.",
       "it": "Un documento datato della demolizione."
     },
-    "notes": ["research/notes/city/event-sources-audit.md"]
+    "notes": ["research/notes/city/event-sources-audit.md", "research/notes/registers/gaps-west-santa-croce-building-and-canal-records.md"]
   },
   {
     "id": "city-west-santa-croce-teatro-san-cassiano-site",
     "areaEditions": ["santa-croce/1846", "santa-croce/c1863", "santa-croce/c1886", "santa-croce/1913"],
     "status": "source",
     "text": {
-      "en": "The demolition of the Teatro San Cassiano in 1812 rests on two encyclopaedia entries, the English one translated from the Italian. The houses built on its site have no traced footprint, so the site is open from 1846 to 1913.",
-      "it": "La demolizione del teatro San Cassiano nel 1812 poggia su due voci enciclopediche, quella inglese tradotta dall’italiana. Le case costruite sul sito non hanno un’impronta tracciata, per cui il sito resta vuoto dal 1846 al 1913."
+      "en": "The 1808 register and Moschini show the theatre standing in 1808 and gone by 1815. The 1812 demolition and replacement house plan still need direct records.",
+      "it": "Il catasto del 1808 e Moschini documentano il teatro in piedi nel 1808 e scomparso entro il 1815. La demolizione del 1812 e la pianta delle case successive richiedono ancora documenti diretti."
     },
     "settle": {
       "en": "A dated record of the demolition and a plan of the houses that replaced the theatre.",
       "it": "Un documento datato della demolizione e una pianta delle case che sostituirono il teatro."
     },
-    "notes": ["research/notes/city/event-sources-audit.md", "research/notes/city/period-city.md", "research/notes/city/period-city-events.md"]
+    "notes": ["research/notes/city/event-sources-audit.md", "research/notes/city/period-city.md", "research/notes/city/period-city-events.md", "research/notes/registers/gaps-west-santa-croce-building-and-canal-records.md"]
   },
   {
     "id": "city-west-santa-croce-palazzo-mocenigo-enlarged",
@@ -263,14 +263,14 @@
     "places": ["palazzo-mocenigo"],
     "status": "source",
     "text": {
-      "en": "Palazzo Mocenigo at San Stae was enlarged to its present form, which the Musei Civici date only probably to the beginning of the seventeenth century; when the works were done is not known. Its two sources, the museum and a Wikipedia article citing a page about the museum, are not independent.",
-      "it": "Palazzo Mocenigo a San Stae fu ampliato fino alla forma attuale, che i Musei Civici datano solo con probabilità all’inizio del Seicento; non si sa quando siano stati eseguiti i lavori. Le due fonti, il museo e una voce di Wikipedia che cita una pagina sul museo, non sono indipendenti."
+      "en": "The bequest and the 1703 view bound different stages. The probable early seventeenth-century enlargement lacks a dated building record.",
+      "it": "Il lascito e la veduta del 1703 delimitano fasi diverse. Per il probabile ampliamento del primo Seicento manca un documento di cantiere datato."
     },
     "settle": {
       "en": "A dated record of the enlargement.",
       "it": "Un documento datato dell’ampliamento."
     },
-    "notes": ["research/notes/city/period-city.md", "research/notes/city/event-sources-audit.md"]
+    "notes": ["research/notes/city/period-city.md", "research/notes/city/event-sources-audit.md", "research/notes/registers/gaps-west-santa-croce-building-and-canal-records.md"]
   },
   {
     "id": "city-west-santa-croce-ca-pesaro-start",
@@ -278,28 +278,28 @@
     "places": ["ca-pesaro"],
     "status": "contested",
     "text": {
-      "en": "Ca’ Pesaro’s completion by Gaspari in 1710 has independent support, but the sources disagree on the start of works: 1628, 1652 or 1659.",
-      "it": "Il completamento di Ca’ Pesaro da parte di Gaspari nel 1710 ha conferme indipendenti, ma le fonti non concordano sull’avvio dei lavori: 1628, 1652 o 1659."
+      "en": "The 1637 repair, 1649 commission and MUVE’s 1659 construction date refer to distinct events. No dated record yet identifies physical commencement of the new palace.",
+      "it": "Il restauro del 1637, la commissione del 1649 e l’avvio al 1659 indicato dal museo riguardano eventi distinti. Manca ancora il documento datato dell’effettivo avvio del palazzo."
     },
     "settle": {
       "en": "A primary record of the start of works.",
       "it": "Un documento coevo dell’avvio dei lavori."
     },
-    "notes": ["research/notes/city/event-sources-audit.md"]
+    "notes": ["research/notes/city/event-sources-audit.md", "research/notes/registers/gaps-west-santa-croce-building-and-canal-records.md"]
   },
   {
     "id": "city-west-santa-croce-palazzo-soranzo-cappello",
     "areaEditions": ["santa-croce/c1729"],
     "status": "source",
     "text": {
-      "en": "Palazzo Soranzo Cappello is dated to the second half of the sixteenth century on one source. The Art Bonus page found in the audit gives no date, and the Soprintendenza’s page on the palace could not be opened.",
-      "it": "Palazzo Soranzo Cappello è datato alla seconda metà del Cinquecento sulla base di una sola fonte. La pagina di Art Bonus trovata nella verifica non indica date, e la pagina della Soprintendenza sul palazzo non si è potuta aprire."
+      "en": "The Soprintendenza identifies the palace and notes a Sanmicheli affinity. The proposed second-half sixteenth-century date still lacks independent construction evidence.",
+      "it": "La Soprintendenza identifica il palazzo e rileva un’affinità sanmicheliana. La data proposta alla seconda metà del Cinquecento resta senza un riscontro edilizio indipendente."
     },
     "settle": {
       "en": "A primary record or a second independent account of the construction.",
       "it": "Un documento coevo o una seconda testimonianza indipendente della costruzione."
     },
-    "notes": ["research/notes/city/event-sources-audit.md", "research/notes/city/period-city.md"]
+    "notes": ["research/notes/city/event-sources-audit.md", "research/notes/city/period-city.md", "research/notes/registers/gaps-west-santa-croce-building-and-canal-records.md"]
   },
   {
     "id": "city-west-santa-croce-marittima-west-mole",
@@ -348,15 +348,15 @@
     "areaEditions": ["santa-croce/1500", "santa-croce/c1729", "santa-croce/1846"],
     "status": "archive",
     "text": {
-      "en": "The fill of the Rio de Gesù e Maria rests in effect on one source, since only one of the two canal lists has an entry for it, and the 1808 vector edition gives an ambiguous result along that bank. The original Napoleonic cadastre sheet there has not been read.",
-      "it": "L’interramento del rio de Gesù e Maria poggia di fatto su una sola fonte, perché solo uno dei due elenchi dei canali lo riporta, e l’edizione vettoriale del 1808 dà un risultato ambiguo lungo quella riva. Il foglio originale del catasto napoleonico in quel punto non è stato letto."
+      "en": "The local account gives 1856 and the inventory identifies pre-fill monastery papers. The original 1808 bank and dated reclamation file remain unread.",
+      "it": "La storia locale indica il 1856 e l’inventario individua carte del monastero precedenti all’interramento. La riva nel foglio originale del 1808 e l’atto datato restano da leggere."
     },
     "settle": {
       "en": "The original 1808 sheet in the Censo stabile at the Archivio di Stato, and a dated record of the fill.",
       "it": "Il foglio originale del 1808 nel Censo stabile all’Archivio di Stato e un documento datato dell’interramento."
     },
     "holder": "Archivio di Stato di Venezia",
-    "notes": ["research/notes/city/event-sources-audit.md", "research/notes/city/period-city-events.md"]
+    "notes": ["research/notes/city/event-sources-audit.md", "research/notes/city/period-city-events.md", "research/notes/registers/gaps-west-santa-croce-building-and-canal-records.md"]
   },
   {
     "id": "city-west-santa-croce-san-simeon-profeta-tower",
