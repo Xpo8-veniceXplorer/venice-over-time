@@ -4,6 +4,7 @@ import ducal from '../research/data/early-ducal.json' with { type: 'json' }
 import medieval from '../research/data/early-medieval.json' with { type: 'json' }
 import santaCroce from '../research/data/early-santa-croce.json' with { type: 'json' }
 import castello from '../research/data/early-castello-c1346.json' with { type: 'json' }
+import waterWorks from '../research/data/early-water-works.json' with { type: 'json' }
 import { absorbedBlock } from './early-block-ids.js'
 import { earlyPiazzaPacket } from './early-piazza.js'
 import { palmieriNotes } from './early-palmieri-evidence.js'
@@ -30,7 +31,7 @@ const medievalPacket = {
   sources: { ...medieval.sources, ...santaCroce.sources },
 }
 const castelloPacket = { sources: { ...medieval.sources, ...castello.sources }, features: castello.features }
-const packets = [north, rivoalto, ducal, medievalPacket, castelloPacket, earlyPiazzaPacket, donatoPacket, sanNicoloPacket, {
+const packets = [north, waterWorks, rivoalto, ducal, medievalPacket, castelloPacket, earlyPiazzaPacket, donatoPacket, sanNicoloPacket, {
   sources: arcadeReferences,
   features: [{
     geometry: {

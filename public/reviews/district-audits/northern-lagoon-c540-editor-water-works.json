@@ -1,0 +1,74 @@
+{
+  "area": "northern-lagoon",
+  "edition": "c540",
+  "key": "northern-lagoon/c540",
+  "stage": "editor",
+  "status": "passed",
+  "reviewer": "Atlas historical editor · Northern lagoon water works (Claude)",
+  "date": "2026-12-11",
+  "record": "/reviews/district-audits/northern-lagoon-c540-editor-water-works.json",
+  "addendumTo": "/reviews/district-audits/northern-lagoon-c540-editor.json",
+  "note": {
+    "en": "Editor check of the one site added after the editor audit of 28 November: each attribute traced to its source. Nothing else in the area–edition changed.",
+    "it": "Verifica editoriale di un sito aggiunti dopo la verifica editoriale del 28 novembre: ogni attributo è ricondotto alla sua fonte. Nient’altro è cambiato nell’area–edizione."
+  },
+  "provenance": {
+    "en": "Run by the implementation agent that added the sites. Independence comes from the separate independent stage.",
+    "it": "Eseguita dall’agente che ha aggiunto i siti. L’indipendenza è garantita dalla fase indipendente distinta."
+  },
+  "reviewedFiles": {
+    "research/data/early-water-works.json": "e3724807037322e1cb77a1f6f605d7048abe1d15488077abdc4e56b87e5e8e19"
+  },
+  "scope": "Editor check of every attribute of the added water-works sites, tracing each to its source.",
+  "findings": [
+    {
+      "id": "lio-piccolo-salt-works",
+      "layer": "site",
+      "label": {
+        "en": "Lio Piccolo · Conjectural salt works",
+        "it": "Lio Piccolo · Saline ipotetiche"
+      },
+      "owners": [
+        "northern-lagoon"
+      ],
+      "sourceIds": [
+        "site/lio-piccolo/cassiodorus-variae-12-24",
+        "site/lio-piccolo/sparesera-2024-season",
+        "site/lio-piccolo/sparesera-cottica-2026",
+        "site/lio-piccolo/hocquet-saline"
+      ],
+      "attributes": {
+        "position": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "The excavators report many amphora-lined banks around the Sparesera villa that probably enclosed salt pans (2024 season; Cottica et al. 2026). The complex stands on the tidal flat between the villa and the channel, about 140 m from the authored anchor. Its exact place is not surveyed."
+        },
+        "footprint": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "Schematic. The parts and the pan width of about 10.5 m follow deeds from 958 onwards (Hocquet). No late antique salt pan has been excavated in the lagoon."
+        },
+        "height": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "Non-detailed site, drawn flat. No bank crest of this date is measured."
+        },
+        "roof": {
+          "grade": "N",
+          "outcome": "not-applicable",
+          "basis": "Salt pans and their banks have no roof."
+        },
+        "appearance": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "A pale water tint for the basins. Bank material and surface are unknown."
+        },
+        "date": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Cassiodorus records salt working in maritime Venetia in 537–538. The villa was stripped between the late sixth and the seventh century. The banks themselves are undated, as the note says."
+        }
+      }
+    }
+  ]
+}
