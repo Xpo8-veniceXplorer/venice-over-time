@@ -17,7 +17,7 @@
     "it": "Eseguita dall’agente che ha aggiunto i siti. L’indipendenza è garantita dalla fase indipendente distinta."
   },
   "reviewedFiles": {
-    "research/data/early-water-works.json": "aa49ba7c76d22b2105fcf0804299987d915647e98f31001c43d39f776d2a4681"
+    "research/data/early-water-works.json": "44b90defbf9c72711d2b1eaf3a7510ce23ae0f01204a6a7fe7a4d49f4498896d"
   },
   "scope": "Editor check of every attribute of the added water-works sites, tracing each to its source.",
   "findings": [
@@ -41,7 +41,7 @@
         "position": {
           "grade": "C",
           "outcome": "supported",
-          "basis": "The excavators report many amphora-lined banks around the Sparesera villa that probably enclosed salt pans (2024 season; Cottica et al. 2026). The complex stands on the tidal flat between the villa and the channel, about 140 m from the authored anchor. Its exact place is not surveyed."
+          "basis": "The excavators report many amphora-lined banks around the Sparesera villa that probably enclosed salt pans (2024 season; Cottica et al. 2026). The complex stands on the tidal flat beside the channel, south-west of the villa, its nearest edge about 130 m from the authored anchor. Its exact place is not surveyed."
         },
         "footprint": {
           "grade": "D",
@@ -64,9 +64,10 @@
           "basis": "A pale water tint for the basins. Bank material and surface are unknown."
         },
         "date": {
-          "grade": "C",
+          "grade": "D",
           "outcome": "supported",
-          "basis": "Cassiodorus records salt working in maritime Venetia in 537–538. The villa was stripped between the late sixth and the seventh century. The banks themselves are undated, as the note says."
+          "basis": "Cassiodorus records salt working in maritime Venetia in 537–538 without naming a place, but the Sparesera banks are undated and the possible salt warehouse was dismantled around the middle of the fifth century, so activity here around 540 is conjectural.",
+          "correctedFrom": "C"
         }
       }
     },
