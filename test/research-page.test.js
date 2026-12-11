@@ -173,3 +173,71 @@ test('priority questions appear first and point to the existing enquiry', () => 
     if (gap.work.request) assert.ok(headings.has(gap.work.request), gap.id + ' archive request')
   }
 })
+
+test('a source date gives its first year, and a century alone gives none', async () => {
+  const { sourceYear } = await import('../src/research/model.js')
+  assert.equal(sourceYear('1841'), 1841)
+  assert.equal(sourceYear('c. 1000–1008; edition 1999'), 1000)
+  assert.equal(sourceYear('6 June 2019'), 2019)
+  assert.equal(sourceYear('8th century'), null)
+  assert.equal(sourceYear(undefined), null)
+})
+
+test('a year between two editions sits between their places on the timeline', async () => {
+  const { yearPosition } = await import('../src/research/model.js')
+  const years = [1500, 1600, 1800]
+  const positions = [0, 0.4, 1]
+  assert.equal(yearPosition(1400, years, positions), 0)
+  assert.equal(yearPosition(1600, years, positions), 0.4)
+  assert.equal(yearPosition(1700, years, positions), 0.7)
+  assert.equal(yearPosition(1900, years, positions), 1)
+})
+
+test('a place gathers the sources of its map records and of its dated observations', async () => {
+  const { placeSources } = await import('../src/research/model.js')
+  const source = (url, date, uses) => ({ url, title: url, date, uses })
+  const place = { id: 'bridge', observations: [{ url: 'https://b.org', citations: [{ url: 'https://c.org' }] }] }
+  const index = {
+    editions: [{ id: '1500' }, { id: '1846' }, { id: 'today' }],
+    places: [place],
+    sources: [
+      source('https://a.org', '1841', [{ place: 'bridge', editions: ['today', '1846'] }, { place: 'other', editions: ['1500'] }]),
+      source('https://b.org', '1500', []),
+      source('https://c.org', null, undefined),
+      source('https://d.org', '1900', [{ place: 'other', editions: ['1846'] }]),
+    ],
+  }
+  assert.deepEqual(placeSources(index, 'bridge').map(({ source, year, editions }) => [source.url, year, editions]), [
+    ['https://b.org', 1500, []],
+    ['https://a.org', 1841, ['1846', 'today']],
+    ['https://c.org', null, []],
+  ])
+})
+
+test('a submission pre-fills the source or correction issue form for its place', async () => {
+  const { submissionHref } = await import('../src/research/model.js')
+  const form = { place: { id: 'bridge', name: 'Bridge' }, editions: ['1500'], attributes: ['Height'], title: 'A view', year: '1496', reference: 'https://v.org', shows: 'The ramps', rights: 'CC0', view: 'https://map/?place=bridge' }
+  const source = new URL(submissionHref('https://github.com/o/r', { ...form, kind: 'source' }))
+  assert.equal(source.pathname, '/o/r/issues/new')
+  assert.equal(source.searchParams.get('template'), 'new-source.yml')
+  assert.equal(source.searchParams.get('source-title'), 'A view')
+  assert.equal(source.searchParams.get('date'), '1496')
+  assert.equal(source.searchParams.get('reference'), 'https://v.org')
+  assert.match(source.searchParams.get('shows') ?? '', /Bridge \(bridge\) · 1500 · Height[\s\S]*The ramps/)
+  assert.equal(source.searchParams.get('rights'), 'CC0')
+  const correction = new URL(submissionHref('https://github.com/o/r', { ...form, kind: 'correction' }))
+  assert.equal(correction.searchParams.get('template'), 'correction.yml')
+  assert.equal(correction.searchParams.get('title'), 'Correction: Bridge · 1500')
+  assert.equal(correction.searchParams.get('place'), 'Bridge (bridge)')
+  assert.equal(correction.searchParams.get('edition'), '1500')
+  assert.match(correction.searchParams.get('problem') ?? '', /Height[\s\S]*The ramps/)
+  assert.equal(correction.searchParams.get('source'), 'https://v.org (1496)')
+})
+
+test('an emailed submission carries the same fields as the issue form', async () => {
+  const { submissionMail } = await import('../src/research/model.js')
+  const href = submissionMail('team@example.org', { kind: 'correction', place: { id: 'bridge', name: 'Bridge' }, editions: ['1500'], attributes: ['Roof'], reference: 'https://v.org', year: '', shows: 'Flat roof', view: 'https://map/' })
+  assert.ok(href.startsWith('mailto:team@example.org?subject=' + encodeURIComponent('Correction: Bridge · 1500')))
+  const body = decodeURIComponent(href.split('&body=')[1])
+  for (const text of ['Bridge (bridge)', '1500', 'Roof', 'Flat roof', 'https://v.org', 'https://map/']) assert.ok(body.includes(text), text)
+})

@@ -1,4 +1,5 @@
 // Pure helpers for the research page: routes, search and the relations between entries.
+import { timelinePositions } from '../timeline.js'
 
 const pages = ['note', 'dataset', 'source', 'place', 'ae']
 export const tabs = ['sources', 'notes', 'places', 'questions', 'areas']
@@ -143,4 +144,78 @@ export function areaMapQuery(index, key, early) {
   if (camera) params.set('cam', [...camera, early ? 0 : 45, 0].join(','))
   else if (area === 'lido-mainland-edge') params.set('area', area)
   return params.toString()
+}
+
+/** The first year a source's free-text date names, such as 1000 in "c. 1000–1008; edition 1999". A century alone names none. */
+export function sourceYear(date) {
+  const year = Number(String(date ?? '').match(/\b(\d{3,4})\b/)?.[1])
+  return year >= 400 && year <= 2100 ? year : null
+}
+
+/** Where a year falls on the timeline: at its edition's place, or in proportion between the two editions around it. */
+export function yearPosition(year, editionYears, positions = timelinePositions(editionYears)) {
+  if (year <= editionYears[0]) return positions[0]
+  const next = editionYears.findIndex(edition => edition >= year)
+  if (next < 0) return positions.at(-1)
+  const span = editionYears[next] - editionYears[next - 1]
+  return positions[next - 1] + (year - editionYears[next - 1]) / span * (positions[next] - positions[next - 1])
+}
+
+/**
+ * The sources behind one place: those whose map records describe it, with the dates they are evidence for,
+ * then those its dated observations cite. Dated sources come first, oldest first.
+ */
+export function placeSources(index, placeId) {
+  const found = new Map()
+  const add = (i, editions) => {
+    if (i < 0) return
+    const item = found.get(i) ?? { source: index.sources[i], i, year: sourceYear(index.sources[i].date), editions: new Set() }
+    for (const id of editions) item.editions.add(id)
+    found.set(i, item)
+  }
+  index.sources.forEach((source, i) => {
+    const uses = (source.uses ?? []).filter(use => use.place === placeId)
+    if (uses.length) add(i, uses.flatMap(use => use.editions))
+  })
+  const place = index.places.find(item => item.id === placeId)
+  for (const item of place?.observations ?? [])
+    for (const url of [item.url, ...(item.citations ?? []).map(cite => cite.url)]) add(index.sources.findIndex(source => source.url === url), [])
+  const order = index.editions.map(era => era.id)
+  return [...found.values()]
+    .map(item => ({ ...item, editions: [...item.editions].sort((a, b) => order.indexOf(a) - order.indexOf(b)) }))
+    .sort((a, b) => (a.year ?? Infinity) - (b.year ?? Infinity) || a.source.title.localeCompare(b.source.title))
+}
+
+/**
+ * The repository's issue form for a new source or a correction, pre-filled for one place
+ * (.github/ISSUE_TEMPLATE/new-source.yml and correction.yml name the fields).
+ */
+export function submissionHref(repository, form) {
+  const { kind, place, editions, attributes, title, year, reference, shows, rights, view } = form
+  const url = new URL(repository + '/issues/new')
+  const fields = kind === 'source'
+    ? { template: 'new-source.yml', title: 'Source: ' + (title || place.name), 'source-title': title, date: year, reference, rights,
+      shows: [[place.name + ' (' + place.id + ')', editions.join(', '), attributes.join(', ')].filter(Boolean).join(' · '), shows].filter(Boolean).join('\n\n') }
+    : { template: 'correction.yml', title: 'Correction: ' + place.name + (editions.length ? ' · ' + editions.join(', ') : ''),
+      place: place.name + ' (' + place.id + ')', edition: editions.join(', '), view,
+      problem: [attributes.join(', '), shows].filter(Boolean).join('\n\n'), source: [reference, year ? '(' + year + ')' : ''].filter(Boolean).join(' ') }
+  for (const [key, value] of Object.entries(fields)) if (value) url.searchParams.set(key, value)
+  return url.href
+}
+
+/** The same submission as an email, for people without a GitHub account. Mail clients read `+` literally, so parts are percent-encoded. */
+export function submissionMail(contact, form) {
+  const { kind, place, editions, attributes, title, year, reference, shows, rights, view } = form
+  const subject = (kind === 'source' ? 'Source: ' + (title || place.name) : 'Correction: ' + place.name) + (editions.length ? ' · ' + editions.join(', ') : '')
+  const lines = [
+    `Place · Luogo: ${place.name} (${place.id})`,
+    `Dates · Date: ${editions.join(', ')}`,
+    `Attributes · Attributi: ${attributes.join(', ')}`,
+    title && `Title · Titolo: ${title}`,
+    `Source · Fonte: ${[reference, year ? '(' + year + ')' : ''].filter(Boolean).join(' ')}`,
+    rights && `Rights · Diritti: ${rights}`,
+    `View · Vista: ${view}`,
+  ].filter(Boolean)
+  const body = [...lines, '', shows].join('\r\n')
+  return `mailto:${contact}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
 }

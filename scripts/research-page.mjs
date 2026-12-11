@@ -157,7 +157,7 @@ export function buildIndex(root = repoRoot) {
   for (const gap of directory.gaps) gap.areaEditions ??= []
   return {
     github: githubBase,
-    editions: english.map((era, i) => ({ id: era.id, label: { en: era.label, it: italian[i].label }, title: { en: era.title, it: italian[i].title } })),
+    editions: english.map((era, i) => ({ id: era.id, year: era.year, thumbnail: era.thumbnail, label: { en: era.label, it: italian[i].label }, title: { en: era.title, it: italian[i].title } })),
     areas: (cameras => [...new Set(Object.keys(reviews).map(key => key.split('/')[0]))].map(id => ({ id, name: areaNames.get(id) ?? { en: id, it: id }, camera: cameras[id] })))(areaCameras(root, areaNames)),
     areaEditions: Object.entries(reviews).map(([key, stages]) => ({ key, stages, status: reviewStatus(stages, key.split('/')[1]) })),
     notes, datasets, sources,
