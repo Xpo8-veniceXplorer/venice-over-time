@@ -9,6 +9,7 @@ import { giudeccaRoofColour } from './giudecca-roof-colour.js'
 import { releasePath } from './release-path.js'
 import { hasRialtoCoppi, rialtoCoppiChunk, rialtoCoppiCoordinates, rialtoCoppiMaterial } from './rialto-coppi.js'
 import { roofTones } from './city-tones.js'
+import { basilicaRoofMask, insideRing } from './san-marco-models.js'
 
 export const roofscapeMinZoom = 15
 const { MercatorCoordinate } = maplibregl
@@ -86,8 +87,10 @@ function roofComponents(keys, heights) {
  * @param {RoofBatch[]} batches
  * @param {number} edition
  * @param {number} quantization
+ * @param {{ring: number[][], dropAbove: number, colour: string}} [mask] A ring in the chunk's metres whose roofs a
+ *   model replaces: triangles above `dropAbove` are left out and the rest take `colour`.
  */
-export function roofscapeBuffers(batches, edition, quantization) {
+export function roofscapeBuffers(batches, edition, quantization, mask) {
   const positions = []
   const colors = []
   const ridges = []
@@ -100,6 +103,20 @@ export function roofscapeBuffers(batches, edition, quantization) {
   const fallback = new Color(periodMaterials[roof].baseColor)
   const tones = roofTones(eraId).map(tone => new Color(tone))
   const ridgeColors = []
+  const maskColour = mask && new Color(mask.colour)
+  /** @param {number[]} values @param {number} start @param {number} count */
+  const masked = (values, start, count) => {
+    if (!mask) return undefined
+    let x = 0, y = 0, z = 0
+    for (let j = start; j < start + 3 * count; j += 3) {
+      x += values[j]
+      y += values[j + 1]
+      z += values[j + 2]
+    }
+    const scale = count * quantization
+    if (!insideRing(x / scale, y / scale, mask.ring)) return undefined
+    return z / scale > mask.dropAbove ? 'drop' : 'recolour'
+  }
   for (const [first, last, bin, vertices, lines, key, extraReferences] of batches) {
     if (edition < first || edition > last) continue
     // The extrusion tiles carry the same tone bin, so a roof keeps its tone as the mesh appears.
@@ -137,6 +154,9 @@ export function roofscapeBuffers(batches, edition, quantization) {
           else ordinaryReviews.push({ start: end, end: end + 1, id, profile, wallHeight, ...(surface && { surface }), ...(tags && { tags }) })
         }
       }
+      const cover = masked(vertices, i, 3)
+      if (cover === 'drop') continue
+      if (cover) faceColor = maskColour
       for (let j = i; j < i + 9; j++) positions.push(vertices[j] / quantization)
       for (let j = i; j < i + 9; j += 3) {
         keys.push(((vertices[j] + 65536) * 131072 + vertices[j + 1] + 65536) * 8192 + vertices[j + 2])
@@ -144,10 +164,15 @@ export function roofscapeBuffers(batches, edition, quantization) {
       // Family and surface colours are evidence; only the period fallback varies.
       faceColours.push(faceColor === fallback ? tone : faceColor)
     }
-    for (const coordinate of lines) ridges.push(coordinate / quantization)
     // Ridges take the same evidence colour or tone bin as their roof faces.
     const ridge = colour ? color : tone
-    for (let i = 0; i < lines.length; i += 3) ridgeColors.push(ridge.r, ridge.g, ridge.b)
+    for (let i = 0; i < lines.length; i += 6) {
+      const cover = masked(lines, i, 2)
+      if (cover === 'drop') continue
+      for (let j = i; j < i + 6; j++) ridges.push(lines[j] / quantization)
+      const segment = cover ? maskColour : ridge
+      ridgeColors.push(segment.r, segment.g, segment.b, segment.r, segment.g, segment.b)
+    }
   }
   const heights = positions.filter((_, i) => i % 3 === 2)
   const { roofs, find } = roofComponents(keys, heights)
@@ -307,6 +332,16 @@ export function attachRoofscape(map, scene, eraId, origin, scale, engrave, onBus
     const ratio = indexScale / scale
     const dx = (indexOrigin.x - origin.x) / scale
     const dy = (origin.y - indexOrigin.y) / scale
+    // The Basilica's outline in a chunk's metres, for the chunks it reaches.
+    const basilica = basilicaRoofMask.ring.map(point => {
+      const coordinate = MercatorCoordinate.fromLngLat(/** @type {[number, number]} */ (point))
+      return [(coordinate.x - indexOrigin.x) / indexScale, (indexOrigin.y - coordinate.y) / indexScale]
+    })
+    const chunkMask = (/** @type {number} */ x, /** @type {number} */ y) => {
+      const ring = basilica.map(([px, py]) => [px - x, py - y])
+      const near = ring.some(([px, py]) => px >= -60 && px <= 600 && py >= -60 && py <= 600)
+      return near ? { ...basilicaRoofMask, ring } : undefined
+    }
     const candidates = index.chunks.filter(([, , , left, bottom, right, top]) =>
       right * ratio + dx >= minX && left * ratio + dx <= maxX &&
       top * ratio + dy >= minY && bottom * ratio + dy <= maxY,
@@ -323,7 +358,7 @@ export function attachRoofscape(map, scene, eraId, origin, scale, engrave, onBus
         return
       }
       if (current !== sequence) return
-      const buffers = roofscapeBuffers(data, edition, index.quantization)
+      const buffers = roofscapeBuffers(data, edition, index.quantization, chunkMask(x, y))
       const group = chunkGroup(buffers, material, ridgeMaterial)
       group.scale.setScalar(ratio)
       group.position.set(x * ratio + dx, y * ratio + dy, 0)

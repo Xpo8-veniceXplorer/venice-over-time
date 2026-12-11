@@ -1,5 +1,6 @@
 import { omittedWaterIds } from './giudecca-water.js'
 import { dogesPalacePaint } from './doges-palace.js'
+import { basilicaPaint, modelRoofIds, modelWallIds, withoutIds } from './san-marco-models.js'
 import { addCityPaving } from './city-paving.js'
 import { addCityGardens, cityGardenLayerId } from './city-gardens.js'
 import { addCityCemetery } from './city-cemetery.js'
@@ -449,9 +450,9 @@ export function cityStyle(era, { cadastre = false, grade = '', tracings = false 
         type: 'fill-extrusion',
         source: 'buildings',
         'source-layer': 'buildings',
-        filter: walls,
+        filter: ['all', walls, withoutIds(modelWallIds)],
         paint: {
-          'fill-extrusion-color': plain ? dogesPalacePaint(id, 'wall', domesticWallPaint(id, ordinaryWallColour(id, wallColour)))
+          'fill-extrusion-color': plain ? basilicaPaint('wall', dogesPalacePaint(id, 'wall', domesticWallPaint(id, ordinaryWallColour(id, wallColour))))
             : domesticWallPaint(id, ordinaryWallColour(id, wallColour)),
           'fill-extrusion-height': ['get', 'height'],
           'fill-extrusion-base': ['coalesce', ['get', 'base'], 0],
@@ -463,9 +464,9 @@ export function cityStyle(era, { cadastre = false, grade = '', tracings = false 
         type: 'fill-extrusion',
         source: 'buildings',
         'source-layer': 'buildings',
-        filter: ['all', dated, ['==', ['get', 'tier'], 'roof']],
+        filter: ['all', dated, ['==', ['get', 'tier'], 'roof'], withoutIds(modelRoofIds)],
         paint: {
-          'fill-extrusion-color': plain ? dogesPalacePaint(id, 'roof', roofColour) : roofColour,
+          'fill-extrusion-color': plain ? basilicaPaint('roof', dogesPalacePaint(id, 'roof', roofColour)) : roofColour,
           'fill-extrusion-height': ['step', ['zoom'], ['get', 'height'], 15, ['+', ['get', 'base'], 0.04]],
           'fill-extrusion-base': ['get', 'base'],
           'fill-extrusion-vertical-gradient': false,
@@ -503,11 +504,11 @@ export function cityStyle(era, { cadastre = false, grade = '', tracings = false 
         type: 'fill-extrusion',
         source: 'buildings',
         'source-layer': 'buildings',
-        filter: ['all', dated, ['==', ['get', 'tier'], 'ridge']],
+        filter: ['all', dated, ['==', ['get', 'tier'], 'ridge'], withoutIds(modelRoofIds)],
         minzoom: 14.5,
         maxzoom: 15,
         paint: {
-          'fill-extrusion-color': plain ? dogesPalacePaint(id, 'roof', roofColour) : roofColour,
+          'fill-extrusion-color': plain ? basilicaPaint('roof', dogesPalacePaint(id, 'roof', roofColour)) : roofColour,
           'fill-extrusion-height': ['get', 'height'],
           'fill-extrusion-base': ['get', 'base'],
         },

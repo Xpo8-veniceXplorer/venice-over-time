@@ -11,6 +11,8 @@ import { scalziDefinition } from './landmark-scalzi.js'
 import { medievalProcuratie, procuratie1500Anchor, procuratie1500Bearing, procuratie1500Id } from './landmark-procuratie.js'
 import { alaNapoleonica1886Landmark, alaNapoleonicaLandmark } from './landmark-ala-napoleonica.js'
 import { clockTower1500 } from './landmark-clock-tower.js'
+import { dogesPalace } from './landmark-doges-palace.js'
+import { dogesPalaceAnchor, dogesPalaceBearing, dogesPalaceId } from './san-marco-models.js'
 import { trinita1500 } from './trinita-1500.js'
 import { sanPoloMarketC1729 } from './san-polo-market-c1729.js'
 import { railwayApproach1846 } from './railway-1846-approach.js'
@@ -290,6 +292,7 @@ export function landmarkDefinitions(eraId) {
     { id: 'ponte-delle-guglie', coordinate: [12.325543, 45.443652], bearing: -22, build: overview => guglie(year, overview) },
     { id: 'san-stae', coordinate: [12.33064, 45.44132], bearing: 34, build: overview => sanStae(year < 1709, overview, eraId === 'c1729') },
     { id: 'arsenale', coordinate: arsenaleGate, bearing: 6, build: overview => arsenale(year, overview) },
+    { id: dogesPalaceId, coordinate: dogesPalaceAnchor, bearing: dogesPalaceBearing, build: overview => dogesPalace(year, overview) },
   ]
   if (eraId === '1500') landmarks.push(sanLorenzoBridge, eufemiaBellTower1500)
   if (eraId === '1500') landmarks.push({ id: procuratie1500Id, coordinate: procuratie1500Anchor,
