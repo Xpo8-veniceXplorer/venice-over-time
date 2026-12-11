@@ -1787,7 +1787,40 @@
       "record": "/reviews/district-audits/lido-mainland-edge-c1000-independent.json"
     }
   },
-  "rivoalto/c1100": {},
-  "northern-lagoon/c1100": {},
-  "lido-mainland-edge/c1100": {}
+  "rivoalto/c1100": {
+    "independent": {
+      "status": "passed",
+      "reviewer": "Independent re-check of the c. 1100 edition (GPT Sol)",
+      "date": "2026-12-11",
+      "note": {
+        "en": "Rialto’s market block and 124 stalls now have cited grade C readings for the corrected attributes. The forum and San Silvestro vineyard are locators, and the re-checked houses fit the packet. The 26 generic church volumes follow the c. 1000 treatment outside the detailed sites.",
+        "it": "L’isolato del mercato di Rialto e le sue 124 bancarelle hanno ora riscontri citati di grado C per gli attributi corretti. Il foro e la vigna di San Silvestro sono indicatori di posizione e le case ricontrollate rientrano negli intervalli del pacchetto. I 26 volumi ecclesiastici schematici seguono il criterio del 1000 circa al di fuori dei siti di dettaglio."
+      },
+      "record": "/reviews/district-audits/rivoalto-c1100-independent.json"
+    }
+  },
+  "northern-lagoon/c1100": {
+    "independent": {
+      "status": "passed",
+      "reviewer": "Independent relief and browser re-check of the c. 1100 edition (GPT Sol, Claude Opus)",
+      "date": "2026-12-11",
+      "note": {
+        "en": "The c. 540 relief and the San Nicolò relief match the baseline. At Torcello the c. 1100 change is confined to 138 above-water pixels at zoom 14. The cathedral and the affected settlement buildings pass the zoom 14 ground checks. Headless Chromium views of Torcello, San Nicolò and the c. 540 Altinum church at working and high water show the cathedral’s walls on the ground, no raised channels or mudflats and no console or page errors.",
+        "it": "Il rilievo del 540 circa e quello di San Nicolò coincidono con il riferimento. A Torcello, per il 1100 circa, la modifica riguarda soltanto 138 pixel emersi al livello di zoom 14. La cattedrale e gli edifici interessati superano le verifiche di appoggio al suolo al livello di zoom 14. Le viste in Chromium senza interfaccia di Torcello, di San Nicolò e della chiesa di Altino del 540 circa, con acqua di riferimento e con acqua alta, mostrano i muri della cattedrale appoggiati al suolo, nessun rialzo nei canali o nelle velme e nessun errore nella console o nella pagina."
+      },
+      "record": "/reviews/district-audits/northern-lagoon-c1100-independent.json"
+    }
+  },
+  "lido-mainland-edge/c1100": {
+    "independent": {
+      "status": "passed",
+      "reviewer": "Independent re-check of the c. 1100 edition (GPT Sol)",
+      "date": "2026-12-11",
+      "note": {
+        "en": "San Nicolò’s roof covering is now inferred at grade C, using the survey and dated analogies. The c. 1100 footprint and mesh anchor sit at the same dry shore elevation at low, working and high water. The support patch is absent in this edition.",
+        "it": "Il manto di San Nicolò è ora dedotto con grado C, sulla base del rilievo e di confronti datati. Intorno al 1100 il perimetro e l’ancoraggio del modello si trovano alla stessa quota sulla riva emersa a livello basso, di riferimento e alto. In questa edizione l’area di appoggio è assente."
+      },
+      "record": "/reviews/district-audits/lido-mainland-edge-c1100-independent.json"
+    }
+  }
 }
