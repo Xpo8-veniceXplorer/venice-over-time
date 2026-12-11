@@ -1,8 +1,8 @@
 // The Sant'Andrea fort, the detailed site of the sant-erasmo island area (docs/islands-3d-plan.md). Its form in each
 // edition is the state that research/data/islands/sant-erasmo.json records; Today draws the form as photographed.
 // The evidence is research/notes/registers/islands-sant-erasmo.md.
+import input from '../research/data/islands/sant-erasmo.json' with { type: 'json' }
 import { addReference, bilingual as bi } from './evidence-sources.js'
-import { islandInputs } from './island-evidence.js'
 
 export const santAndreaFortId = 'forte-sant-andrea'
 /** The keep's centre, from its surveyed outline. @type {[number, number]} */
@@ -11,16 +11,24 @@ export const santAndreaFortAnchor = [12.381692, 45.434325]
 /** The fort's state in an edition: castle-tower, visentini-view, sea-front or photographed, or undefined. @param {string} eraId */
 export function santAndreaFortState(eraId) {
   if (eraId === 'today') return 'photographed'
-  return islandInputs['sant-erasmo'].editions[eraId]?.landmarks?.[santAndreaFortId]
+  return /** @type {Record<string, { landmarks?: Record<string, string> }>} */ (input.editions)[eraId]?.landmarks?.[santAndreaFortId]
 }
 
 const fortWay = addReference('se-osm-fort', 'OpenStreetMap, Forte di Sant’Andrea, way 1206353099 v2', 'OpenStreetMap',
   'https://www.openstreetmap.org/way/1206353099/history/2', { rights: bi('ODbL 1.0', 'ODbL 1.0') })
 const demanio = addReference('se-demanio-2024', 'Agenzia del Demanio, Forte Sant’Andrea (February 2024)', 'Agenzia del Demanio',
   'https://www.agenziademanio.it/export/sites/demanio/download/schedeapprofondimento/SCHEDA-VENEZIA_SANTANDREA_REVD.pdf')
-// Registered by the area's dated input (src/island-evidence.js) and by the island stock (scripts/period_city/islands.py).
+// The sources the area's input cites, registered here under the ids it gives them (research/directory/sources).
+/** @param {string} id */
+const cited = id => {
+  const source = Object.values(/** @type {Record<string, { sources: { id: string, title: string, url: string }[] }>} */ (input.editions))
+    .flatMap(({ sources }) => sources).find(source => source.id === id)
+  if (!source) throw new Error('The Sant’Erasmo input cites no source ' + id)
+  return addReference(id, source.title, '', source.url, { title: bi(source.title, source.title) })
+}
 const [wiki, visentini, photo, denaix, molmenti, woodcut] = ['se-wiki-forte', 'se-visentini-andrea', 'se-molmenti-47', 'se-denaix-29',
-  'se-molmenti-49', 'se-barbari-1500']
+  'se-molmenti-49', 'se-barbari-1500'].map(cited)
+// The island stock's outline sources (src/evidence-sources.js).
 const outlines = ['veneto-edifici-2010', 'osm-islands-2026-12-11']
 
 const located = bi(

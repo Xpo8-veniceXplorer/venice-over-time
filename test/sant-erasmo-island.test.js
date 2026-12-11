@@ -6,6 +6,7 @@ import test from 'node:test'
 import { Mesh, Raycaster, Vector3 } from 'three'
 import { evidenceSources, featureEvidence } from '../src/city-evidence.js'
 import { landmarkDefinitions } from '../src/city-landmarks.js'
+import { santAndreaFortAnchor } from '../src/sant-andrea-fort-evidence.js'
 import { insideRing, tileFeatures } from './support/tile-walls.js'
 
 const eras = ['1500', 'c1729', '1846', 'c1863', 'c1886', '1913', '1997', 'today']
@@ -23,14 +24,16 @@ const slots = id => [...new Set(walls.filter(wall => wall.building_id === id)
 test('the Certosa has dated ground in every edition from 1500 to 1997 and no building before Today', () => {
   const centre = /** @type {[number, number]} */ ([12.3720, 45.4335])
   assert.ok(insideRing(centre, certosa))
-  const { features } = read('public/city/revisions.geojson')
-  for (const [slot, era] of eras.slice(0, 7).entries()) {
-    const ground = features.find((/** @type {any} */ { properties }) => properties.id === `sant-erasmo-certosa-ground-${era}`)
-    assert.deepEqual(ground?.properties, { id: `sant-erasmo-certosa-ground-${era}`, kind: 'land', first: slot, last: slot }, era)
+  const id = 'sant-erasmo-certosa-ground'
+  const grounds = read('public/city/revisions.geojson').features.filter((/** @type {any} */ { properties }) => properties.id === id)
+  for (const [slot, era] of eras.entries()) {
+    const ground = grounds.find((/** @type {any} */ { properties }) => properties.first === slot)
+    assert.equal(Boolean(ground), slot <= 6, era)
+    assert.equal(featureEvidence(era, id).state, slot <= 6 ? 'present' : 'outside-edition', era)
+    if (!ground) continue
+    assert.deepEqual(ground.properties, { id, kind: 'land', first: slot, last: slot }, era)
     assert.ok(insideRing(centre, ground.geometry.coordinates[0]), era)
-    const record = featureEvidence(era, ground.properties.id)
-    assert.equal(record.state, 'present')
-    assert.deepEqual(Object.values(record.attributes).map(({ grade }) => grade).join(''), 'CDNNCC')
+    assert.deepEqual(Object.values(featureEvidence(era, id).attributes).map(({ grade }) => grade).join(''), 'CDNNCC')
   }
   // Before PR #392 six modern outlines stood on the west of the Certosa from 1500 to 1913.
   const early = walls.filter(wall => Number(wall.first) <= 6 && insideRing([wall.building_lon, wall.building_lat], certosa))
@@ -50,10 +53,38 @@ test('the dated buildings stand only from the edition their sources support', ()
     'island-ctrn-89dff16c-d55e-4c9f-8619-0c1ec026daa6'])
 })
 
+const [clearance] = read('research/data/islands/sant-erasmo.json').sites['forte-sant-andrea'].clearance.coordinates
+/** Metres from a point to the clearance's edge. @param {number[]} point */
+const edge = ([x, y]) => Math.min(...clearance.slice(1).map(([bx, by], k) => {
+  const [ax, ay] = clearance[k]
+  const [px, py, qx, qy] = [(x - ax) * 78100, (y - ay) * 111100, (bx - ax) * 78100, (by - ay) * 111100]
+  const t = Math.max(0, Math.min(1, (px * qx + py * qy) / (qx * qx + qy * qy || 1)))
+  return Math.hypot(px - t * qx, py - t * qy)
+}))
+
 test('the fort’s model draws its keep and sea front in place of their stock outlines, Today included', () => {
-  for (const id of read('research/data/islands/sant-erasmo.json').detailedSites['forte-sant-andrea'].stock) assert.deepEqual(slots(id), [], id)
+  // The keep and the two wings of the sea front, which the island stock would otherwise draw as houses.
+  for (const id of ['island-ctrn-94a8cbf2-32d2-43c5-a889-c42cafc18ab7', 'island-osm-way-959080482', 'island-osm-way-959080483']) {
+    assert.deepEqual(slots(id), [], id)
+  }
   // The other buildings inside the fort are the island stock's in Today.
   assert.ok(walls.some(wall => wall.building_id === 'island-osm-way-857863061' && Number(wall.first) === 7))
+  // The model stands within its clearance in every edition, so no island wall enters it.
+  const [lng, lat] = santAndreaFortAnchor
+  const metre = 1 / (111319.49 * Math.cos(lat * Math.PI / 180))
+  for (const era of eras) {
+    const model = fort(era).model
+    const out = []
+    model.traverse(part => {
+      if (!(part instanceof Mesh)) return
+      const position = part.geometry.getAttribute('position')
+      for (let i = 0; i < position.count; i++) {
+        const point = [lng + position.getX(i) * metre, lat + position.getY(i) / 111319.49]
+        if (!insideRing(/** @type {[number, number]} */ (point), clearance) && edge(point) > 0.1) out.push(point)
+      }
+    })
+    assert.deepEqual(out.slice(0, 3), [], era)
+  }
 })
 
 /** The fort's model in an edition, with a downward ray at a local point. @param {string} era */
@@ -74,7 +105,7 @@ function fort(era) {
     tones.push(part.material.name)
     if (part.material.name === 'landmark-ink') openings = part.geometry.getAttribute('position').count
   })
-  return { top, tones, openings }
+  return { model, top, tones, openings }
 }
 
 test('the fort draws only the parts each dated source shows', () => {
