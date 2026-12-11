@@ -24,7 +24,7 @@ export function earlyRoofPitch(eraId, id) {
 }
 
 /** Outer rings of a feature's parts in metres east and north of the centre, open and anticlockwise. */
-function localParts(geometry, centre, scale) {
+export function localParts(geometry, centre, scale) {
   const polygons = geometry.type === 'Polygon' ? [geometry.coordinates] : geometry.coordinates
   return polygons.map(([outer]) => {
     const points = outer.map(([lng, lat]) => {
@@ -73,7 +73,7 @@ function clip(ring, normal, limit) {
   return out
 }
 
-function centroid(ring) {
+export function centroid(ring) {
   let area = 0
   const sum = new Vector2()
   for (let index = 0; index < ring.length; index++) {
@@ -105,18 +105,18 @@ function surface(positions, faces) {
   return geometry
 }
 
-function addRoof(geometry, { roof, gables }) {
+export function addRoof(geometry, { roof, gables }) {
   if (roof.length) geometry.add(surface(roof, 'roof'), 'roof')
   if (gables.length) geometry.add(surface(gables, 'gable'), 'wall')
 }
 
-function walls(geometry, ring, height, base = 0) {
+export function walls(geometry, ring, height, base = 0) {
   const shape = new Shape(ring)
   geometry.add(new ExtrudeGeometry(shape, { depth: height, bevelEnabled: false }).translate(0, 0, base), 'wall')
 }
 
 /** Nave and aisles: the middle half of the width rises to the eaves and the outer quarters lean against it. */
-function basilica(geometry, ring, eaves, pitch) {
+export function basilica(geometry, ring, eaves, pitch) {
   const { angle } = longAxis(ring)
   const across = new Vector2(-Math.sin(angle), Math.cos(angle))
   const offsets = ring.map(point => point.dot(across))
@@ -137,7 +137,7 @@ function basilica(geometry, ring, eaves, pitch) {
 }
 
 /** A gable over the whole plan, a drum rising through its ridge and the drum's conical roof. */
-function centralDrum(geometry, ring, eaves, pitch) {
+export function centralDrum(geometry, ring, eaves, pitch) {
   const centre = centroid(ring)
   const { angle, width } = longAxis(ring)
   const radius = width * drum.radiusShare
