@@ -225,6 +225,16 @@ test('a bridge steps up from both quays to a crown over the middle of the span',
   for (let i = 2; i < positions.length; i += 3) assert.ok(positions[i] >= 0)
 })
 
+test('a bridge steps along the footpath over it, not along the long side of its outline', () => {
+  // Wide landings along both quays make the outline longest along the canal, which runs east to west.
+  const ring = [[-8, 0], [8, 0], [8, 2], [2, 2], [2, 8], [8, 8], [8, 10], [-8, 10], [-8, 8], [-2, 8], [-2, 2], [-8, 2]]
+  const positions = []
+  assert.ok(Math.abs(bridgeDeck([ring], positions, [], undefined, { paths: [[[0, -1], [0, 11]]] }) - 10) < 1e-9)
+  const heightAt = point => Math.max(...treads(positions).filter(triangle => covered(triangle, point)).map(triangle => triangle[2]))
+  assert.ok(heightAt([0, 5]) > heightAt([0, 0.5]) + 1, 'the crown over the canal')
+  for (const x of [-7, 7]) assert.ok(Math.abs(heightAt([x, 1]) - heightAt([0, 1])) < 1e-6, `level along the landing at ${x}`)
+})
+
 test('a deck takes the shape of an irregular outline, closed or open', () => {
   const ring = [[0, 0], [9, -0.5], [10, 1], [9, 3], [0, 2.5], [0, 0]]
   const positions = []
@@ -399,6 +409,28 @@ test('Today builds the bridges in view as one mesh and skips those outside the c
   assert.ok(Math.max(...xs) - Math.min(...xs) < 15)
   dispose()
   assert.equal(scene.children.length, 0)
+})
+
+test('Today steps each bridge along the footpath the map draws over it', async () => {
+  // The T-shaped outline above, in degrees about the scene's origin, with its footpath.
+  const at = ([x, y]) => [12.335 + x / 78117, 45.435 + y / 111132]
+  const ring = [[-8, 0], [8, 0], [8, 2], [2, 2], [2, 8], [8, 8], [8, 10], [-8, 10], [-8, 8], [-2, 8], [-2, 2], [-8, 2], [-8, 0]]
+  const tile = { z: 14, x: 1, y: 1 }
+  const map = new FakeMap({ zoom: 16, layers: { 'city-present-bridges': {} }, features: [
+    { source: 'venice', id: 3, tile, properties: { class: 'bridge' }, geometry: { type: 'Polygon', coordinates: [ring.map(at)] } },
+    { source: 'venice', id: 4, tile, properties: { class: 'path', brunnel: 'bridge' }, geometry: { type: 'LineString', coordinates: [at([0, -1]), at([0, 11])] } },
+  ] })
+  const scene = new Scene()
+  const dispose = attachBridgeDecks(/** @type {any} */ (map), scene, origin, scale, [])
+  await settle()
+  const [deck] = scene.children.filter(child => child instanceof Mesh)
+  const positions = [...deck.geometry.getAttribute('position').array]
+  const top = Math.max(...positions.filter((_, i) => i % 3 === 2))
+  // The crown lies over the canal, not out along the landings.
+  for (let i = 0; i < positions.length; i += 3) {
+    if (positions[i + 2] === top) assert.ok(positions[i + 1] > 1.9 && positions[i + 1] < 8.1, `crown at ${positions[i + 1].toFixed(2)} m`)
+  }
+  dispose()
 })
 
 test('a bridge across the edge of the city model is cut at the edge', async () => {

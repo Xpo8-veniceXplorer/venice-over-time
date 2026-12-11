@@ -281,14 +281,16 @@ function clipPolygon(polygon, distance) {
  * @param {number[]} positions
  * @param {number[]} colours
  * @param {'flat' | 'ramped' | 'arched'} [timber]
+ * @param {{paths?: number[][][]}} [options] `paths`: the map's footpaths over bridges, as lines in metres.
  * @returns {number} The length spanned.
  */
-export function bridgeDeck(parts, positions, colours, timber) {
+export function bridgeDeck(parts, positions, colours, timber, { paths = [] } = {}) {
   const rings = parts.map(ring => ring.length > 1 && ring[0][0] === ring.at(-1)[0] && ring[0][1] === ring.at(-1)[1]
     ? ring.slice(0, -1) : ring).filter(ring => ring.length >= 3)
   const points = rings.flat()
   if (!points.length) return 0
-  // The long axis of the outline, from its second moments.
+  // The deck steps along the footpath over it. Without one, it steps along the outline's long axis, from its
+  // second moments. Landings that run along the quays can make an outline longest along the canal.
   const cx = points.reduce((sum, [x]) => sum + x, 0) / points.length
   const cy = points.reduce((sum, [, y]) => sum + y, 0) / points.length
   let xx = 0
@@ -299,7 +301,19 @@ export function bridgeDeck(parts, positions, colours, timber) {
     xy += (x - cx) * (y - cy)
     yy += (y - cy) ** 2
   }
-  const angle = Math.atan2(2 * xy, xx - yy) / 2
+  // The footpath's direction is the length-weighted mean of its segments inside the outline, with each
+  // angle doubled so that opposite directions agree.
+  let [pc, ps] = [0, 0]
+  for (const path of paths) {
+    for (let i = 1; i < path.length; i++) {
+      const [[ax, ay], [bx, by]] = [path[i - 1], path[i]]
+      if (!rings.some(ring => inside([(ax + bx) / 2, (ay + by) / 2], ring))) continue
+      const [length, doubled] = [Math.hypot(bx - ax, by - ay), 2 * Math.atan2(by - ay, bx - ax)]
+      pc += length * Math.cos(doubled)
+      ps += length * Math.sin(doubled)
+    }
+  }
+  const angle = (pc || ps ? Math.atan2(ps, pc) : Math.atan2(2 * xy, xx - yy)) / 2
   const axis = [Math.cos(angle), Math.sin(angle)]
   const along = (/** @type {number[]} */ [x, y]) => (x - cx) * axis[0] + (y - cy) * axis[1]
   const spans = points.map(along)
@@ -423,6 +437,15 @@ export function attachBridgeDecks(map, scene, origin, scale, landmarks, forms) {
           bridges.get(key).push(polygon[0])
         }
       }
+      // The footpaths over the bridges, from the same tiles, each with its bounds.
+      const paths = map.querySourceFeatures('venice', { sourceLayer: 'transportation', filter: ['==', ['get', 'brunnel'], 'bridge'] })
+        .flatMap(({ geometry, properties }) => properties.brunnel !== 'bridge' ? []
+          : geometry.type === 'LineString' ? [geometry.coordinates] : geometry.type === 'MultiLineString' ? geometry.coordinates : [])
+        .map(line => {
+          const local = line.map(toLocal)
+          const [xs, ys] = [local.map(([x]) => x), local.map(([, y]) => y)]
+          return { local, bounds: [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)] }
+        })
       const near = 12
       const anchors = landmarks.map(toLocal)
       for (const [key, parts] of bridges) {
@@ -441,7 +464,10 @@ export function attachBridgeDecks(map, scene, origin, scale, landmarks, forms) {
         const ys = local.flat().map(([, y]) => y)
         if (anchors.some(([x, y]) => x > Math.min(...xs) - near && x < Math.max(...xs) + near &&
           y > Math.min(...ys) - near && y < Math.max(...ys) + near)) continue
-        bridgeDeck(local, positions, colours, form && form.material !== 'stone' ? form.profile : undefined)
+        const [minX, minY, maxX, maxY] = [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)]
+        bridgeDeck(local, positions, colours, form && form.material !== 'stone' ? form.profile : undefined, {
+          paths: paths.filter(({ bounds: [w, s, e, n] }) => w <= maxX && e >= minX && s <= maxY && n >= minY).map(({ local }) => local),
+        })
       }
     },
   })
