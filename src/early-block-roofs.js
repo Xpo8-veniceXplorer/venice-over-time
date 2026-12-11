@@ -310,7 +310,14 @@ export function earlyBlockRoofGroup(blocks, origin, scale, grade = '', { water =
   /** Upright strips along a line from `bottom` to `top`, each a function of the ground under a point. */
   const upright = (points, bottom, top) => {
     const feet = points.map(([x, y]) => bottom(groundAt(x, y)))
-    return fenceTriangles(points, feet, points.map(([x, y], i) => top(groundAt(x, y)) - feet[i]))
+    const strips = fenceTriangles(points, feet, points.map(([x, y], i) => top(groundAt(x, y)) - feet[i]))
+    // A strip of no height, such as the skirt where the ground stands above a house's floor, draws nothing.
+    const out = []
+    for (let i = 0; i < strips.length; i += 9) {
+      const z = [strips[i + 2], strips[i + 5], strips[i + 8]]
+      if (Math.max(...z) - Math.min(...z) > 1e-6) out.push(...strips.slice(i, i + 9))
+    }
+    return out
   }
   /** The ground shadow of a prism `top` metres tall over a closed ring, laid on the ground. Only the sides turned from the
    * sun cast beyond the footprint, which the walls hide. @param {number[][]} ring @param {number} top */
@@ -340,13 +347,13 @@ export function earlyBlockRoofGroup(blocks, origin, scale, grade = '', { water =
       }
       const outline = /** @type {GeoJSON.Polygon} */ (geometry).coordinates[0].slice(0, -1).map(local)
       const [cx, cy] = centroid(outline)
-      // A boat under way keeps to the water: where the level leaves its place dry, it is not drawn.
-      if (properties.item === 'boat-under-way' && groundAt(cx, cy) > 0) continue
       const owner = ids.push(String(properties.id)) - 1
-      const { hull, lines } = hullTriangles(outline, Number(properties.height))
+      const shape = hullTriangles(outline, Number(properties.height))
       // The hull lies on the water or the ground under each of its points, so a boat drawn up on a bank lies along it.
-      // The mast stands on the hull's floor amidships.
-      drape(hull)
+      // Its triangles are cut to the ground's spacing first, so no ground rises between two points. The mast stands on
+      // the hull's floor amidships.
+      const hull = drape(split(shape.hull, fenceStep))
+      const { lines } = shape
       if (properties.kind === 'ship') hull.push(...lift(rigTriangles(outline, Number(properties.height), Number(properties.mast)), groundAt(cx, cy)))
       add(craft, key, hull, owner)
       if (!graded) ink.push(...drape(lines))

@@ -39,17 +39,19 @@ const share = (count, per) => Math.round(count / per)
 /**
  * Place the boats, fish fences, gardens, vineyards and pens of one edition.
  * @param {{edition: string, land: Polygon[], highLand: Polygon[], water: Polygon[], shipWater: Polygon[], mudflat: Polygon[],
- *   marsh: Polygon[], shore: Polygon[], exclusions: {id: string, polygon: Polygon}[], nuclei: WaterNucleus[], buildings: PlacedBuilding[],
+ *   lowWater: Polygon[], marsh: Polygon[], shore: Polygon[], exclusions: {id: string, polygon: Polygon}[], nuclei: WaterNucleus[], buildings: PlacedBuilding[],
  *   landings: PlacedLanding[], rules: WaterRules}} input
  */
 export function placeWaterAndYards({ edition, land: landPolygons, highLand: highPolygons, water: waterPolygons,
-  shipWater: shipPolygons, mudflat: mudflatPolygons, marsh: marshPolygons, shore: shorePolygons, exclusions, nuclei, buildings, landings, rules }) {
+  shipWater: shipPolygons, mudflat: mudflatPolygons, lowWater: lowWaterPolygons, marsh: marshPolygons, shore: shorePolygons, exclusions, nuclei, buildings, landings, rules }) {
   const land = region(landPolygons)
   const highLand = region(highPolygons)
   const water = region(waterPolygons)
   const shipWater = region(shipPolygons)
   const mudflat = region(mudflatPolygons)
   const marsh = region(marshPolygons)
+  // Boats under way keep to water that the low level leaves wet.
+  const lowWater = region(lowWaterPolygons)
   const shore = region(shorePolygons)
   const blocked = exclusions.map(({ polygon }) => ({ polygon, box: bounds(polygon[0]) }))
   const clear = rect => {
@@ -286,7 +288,7 @@ export function placeWaterAndYards({ edition, land: landPolygons, highLand: high
       const heading = draw(key + '|heading') < 0.5 ? 1 : -1
       /** @type {Rect} */
       const rect = { centre, u: [-uy * heading, ux * heading], halfLength: type.lengthM / 2, halfWidth: type.beamM / 2 }
-      if (!water.containsQuad(corners(rect, rules.underWay.clearM)) || !clear(rect) || !free(rect, 3)) continue
+      if (!lowWater.containsQuad(corners(rect, rules.underWay.clearM)) || !clear(rect) || !free(rect, 3)) continue
       occupy(rect, 'boat')
       moving.push(centre)
       boats.push({ id: nextId(nucleus.id, 'under-way'), nucleus: nucleus.id, kind: 'boat', mooring: 'under-way', type, rect, marshAtHigh: false })

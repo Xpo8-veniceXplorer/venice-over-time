@@ -653,7 +653,7 @@ const settlementWords = {
       }[item]
     },
     itemShortfall: {
-      boat: 'The rest would lie at landings with neither free water nor marsh beside them in the terrain model.',
+      boat: 'The rest find no landing with room for them: each takes at most two boats, on free water or marsh beside it in the terrain model.',
       ship: 'The deep channels near the settlement hold no more clear of the banks, landings and boats.',
       fence: 'The tidal flats near the settlement hold no more clear of the channels, landings and boats.',
       garden: 'The firm ground of the settlement holds no more behind its houses.',
@@ -724,7 +724,7 @@ const settlementWords = {
       }[item]
     },
     itemShortfall: {
-      boat: 'Le altre starebbero ad approdi senza acqua libera né barena accanto, nel modello del terreno.',
+      boat: 'Le altre non trovano posto agli approdi: ognuno ne accoglie al massimo due, su acqua libera o barena accanto, nel modello del terreno.',
       ship: 'I canali profondi vicino all’abitato non ne accolgono altre lontano da rive, approdi e barche.',
       fence: 'Le velme vicino all’abitato non ne accolgono altre lontano da canali, approdi e barche.',
       garden: 'Il terreno solido dell’abitato non ne accoglie altri dietro le case.',

@@ -61,6 +61,7 @@ test('on the relief at every water level, no ground rises through a conjectural 
         // The walls of the houses and the sides of the landings reach under the ground; every other point stands on or above it.
         const wall = mesh.material.name.startsWith('early-block-wall-')
         const fence = mesh.material.name.startsWith('early-block-fence-')
+        const craft = mesh.material.name.startsWith('early-block-craft-')
         for (let i = 0; i < positions.length; i += 9) {
           const id = records?.ids[records.faces[i / 9]]
           if (id) drawn.add(id)
@@ -73,13 +74,19 @@ test('on the relief at every water level, no ground rises through a conjectural 
             const below = ground(positions[k], positions[k + 1]) - positions[k + 2]
             assert.ok(below <= 0.05, `${edition} ${water} ${id ?? mesh.name}: ground ${below.toFixed(2)} m above a point`)
           }
+          if (craft) {
+            // Nor does the ground rise through a hull between its points.
+            const [x, y, z] = [0, 1, 2].map(axis => (positions[i + axis] + positions[i + 3 + axis] + positions[i + 6 + axis]) / 3)
+            const below = ground(x, y) - z
+            assert.ok(below <= 0.05, `${edition} ${water} ${id}: ground ${below.toFixed(2)} m through the hull`)
+          }
         }
       }
       for (const { geometry, properties } of blocks.parts) {
         const { id, kind, item } = properties
         if (!drawn.has(id)) {
-          // Only the houses on marsh at high water, with their landings, boats and plots, and the boats under way on dry ground are left out.
-          assert.ok((water === 'high' && properties.marsh_at_high) || item === 'boat-under-way', `${edition} ${water} ${id} is drawn`)
+          // Only the houses on marsh at high water, with their landings, boats and plots, are left out.
+          assert.ok(water === 'high' && properties.marsh_at_high, `${edition} ${water} ${id} is drawn`)
           continue
         }
         if (kind === 'roof-unit' || kind === 'landing') {

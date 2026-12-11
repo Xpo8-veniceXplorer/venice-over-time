@@ -227,6 +227,7 @@ export function buildEditions() {
       shipWater: polygonsOf(({ classes, zone }) => classes[1] === 'channel' && !excludeShips.has(zone)),
       mudflat: polygonsOf(({ classes }) => classes[1] === 'mudflat'),
       marsh: polygonsOf(({ classes }) => classes[1] === 'marsh'),
+      lowWater: polygonsOf(({ classes }) => water.includes(classes[0])),
       shore: polygonsOf(({ classes }) => ['land', 'marsh'].includes(classes[1])),
       exclusions,
       nuclei: nuclei.map(({ nucleus, anchors }) => {

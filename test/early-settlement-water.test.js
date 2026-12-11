@@ -223,7 +223,7 @@ test('the placement moors boats at the landings, keeps fences on the flats and p
   })
   const households = settlement.report[0].households.placed
   const input = {
-    edition: 'test', land: [island], highLand: [island], water: [channel, flat], shipWater: [channel], mudflat: [flat], marsh: [], shore: [island],
+    edition: 'test', land: [island], highLand: [island], water: [channel, flat], shipWater: [channel], mudflat: [flat], lowWater: [channel, flat], marsh: [], shore: [island],
     exclusions: [], nuclei: [{ id: 'island', anchors: [[40, 35]], households, reachM: 80 }],
     buildings: settlement.buildings, landings: settlement.landings,
     rules: {
@@ -358,12 +358,12 @@ test('a boat drawn up on the marsh is described as drawn up, not moored, and a s
     }
     assert.match(card, count, locale)
   }
-  // The Grand Canal bend draws 22 of its 30 boats: the rest would lie at landings with neither free water nor marsh beside them.
+  // The Grand Canal bend draws 22 of its 30 boats: its 11 landings each hold the most they take, two.
   const c840 = timeline('en').find(({ id }) => id === 'c840')
   prepareEarlyBlocks(outputs.c840)
   const short = of('c840', properties => properties.kind === 'boat' && properties.block_id === 'c840-settlement-grand-canal-bend')[0].properties.id
-  assert.match(earlyBlockCard(short, c840, 'en'), /landings with neither free water nor marsh beside them/)
-  assert.match(earlyBlockCard(short, c840, 'it'), /approdi senza acqua libera né barena accanto/)
+  assert.match(earlyBlockCard(short, c840, 'en'), /each takes at most two boats, on free water or marsh beside it/)
+  assert.match(earlyBlockCard(short, c840, 'it'), /ognuno ne accoglie al massimo due, su acqua libera o barena accanto/)
 })
 
 test('in the 3D roof view a boat, ship or fence, which has no roof, takes the neutral colour of the flat map', () => {
