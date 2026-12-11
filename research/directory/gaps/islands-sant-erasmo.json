@@ -80,16 +80,17 @@
   {
     "id": "sant-erasmo-reg-gallo-1552",
     "areaEditions": [
-      "sant-erasmo/1500"
+      "sant-erasmo/1500",
+      "sant-erasmo/c1729"
     ],
     "status": "source",
     "text": {
-      "en": "The regional heritage record of Ca' Bianca La Vela cites a map of 1552 by Domenico Gallo showing Punta Vela with its house and boathouse, and Bunkerarcheo and Wikipedia report 16th-century maps with towers in the middle of Sant'Erasmo and at its tip facing the Lido. None of these maps was located, so every 16th-century depiction reported for Sant'Erasmo is unseen.",
-      "it": "La scheda regionale di Ca' Bianca La Vela cita una mappa del 1552 di Domenico Gallo che mostra Punta Vela con la casa e la cavana, e Bunkerarcheo e Wikipedia riferiscono di mappe cinquecentesche con torri al centro di Sant'Erasmo e sulla punta verso il Lido. Nessuna di queste mappe è stata trovata, quindi ogni raffigurazione cinquecentesca segnalata per Sant'Erasmo resta non vista."
+      "en": "Regional heritage records cite a map of 1552 by Domenico Gallo showing Punta Vela with its house and boathouse, a late-17th-century map dated 1691 showing the reclaimed shore strip, dunes, fields and two large buildings at the south-west end, and a drawing of 1777 showing the Bovaria; Bunkerarcheo and Wikipedia report 16th-century maps with towers on Sant'Erasmo. None of these was located, so every depiction of Sant'Erasmo before Visentini is unseen and graded C from the records' descriptions.",
+      "it": "Le schede regionali citano una mappa del 1552 di Domenico Gallo che mostra Punta Vela con la casa e la cavana, una mappa della fine del Seicento datata 1691 che mostra la fascia litoranea imbonita, le dune, i campi e due grandi edifici sulla testata sud-ovest, e un disegno del 1777 che mostra la Bovaria; Bunkerarcheo e Wikipedia riferiscono di mappe cinquecentesche con torri a Sant'Erasmo. Nessuno di questi documenti è stato trovato, quindi ogni raffigurazione di Sant'Erasmo anteriore a Visentini resta non vista e graduata C dalle descrizioni delle schede."
     },
     "settle": {
-      "en": "The holders and shelfmarks of Gallo's 1552 map and of the 16th-century maps with towers, and a reading of what they show on Sant'Erasmo.",
-      "it": "Il luogo di conservazione e la segnatura della mappa di Gallo del 1552 e delle mappe cinquecentesche con torri, e una lettura di ciò che mostrano a Sant'Erasmo."
+      "en": "The holders and shelfmarks of Gallo's 1552 map, the 1691 map, the 1777 drawing and the 16th-century maps with towers, and a reading of what they show on Sant'Erasmo.",
+      "it": "Il luogo di conservazione e la segnatura della mappa di Gallo del 1552, della mappa del 1691, del disegno del 1777 e delle mappe cinquecentesche con torri, e una lettura di ciò che mostrano a Sant'Erasmo."
     },
     "notes": [
       "research/notes/registers/islands-sant-erasmo.md"
@@ -143,8 +144,8 @@
     ],
     "status": "source",
     "text": {
-      "en": "OpenStreetMap maps a former seaplane station (ex-idroscalo di Sant'Andrea) on the Vignole. No source read dates it, so it is held from every edition before Today.",
-      "it": "OpenStreetMap mappa un ex idroscalo (ex-idroscalo di Sant'Andrea) alle Vignole. Nessuna fonte letta lo data, quindi è escluso da ogni edizione anteriore a oggi."
+      "en": "OpenStreetMap maps a former seaplane station (ex-idroscalo di Sant'Andrea) on the Vignole. No source read dates its construction. The preview of the IUAV frame of 3 May 1994 shows long buildings along the dock on the Vignole's east arm, which places some structure there by 1994; the 1913 state is held.",
+      "it": "OpenStreetMap mappa un ex idroscalo (ex-idroscalo di Sant'Andrea) alle Vignole. Nessuna fonte letta ne data la costruzione. L'anteprima del fotogramma IUAV del 3 maggio 1994 mostra lunghi edifici lungo la darsena del braccio est delle Vignole, il che vi colloca qualche struttura entro il 1994; lo stato del 1913 resta in sospeso."
     },
     "settle": {
       "en": "A dated record of the station's construction and of its buildings.",
@@ -164,12 +165,30 @@
     ],
     "status": "source",
     "text": {
-      "en": "Sant'Erasmo's south-west tip faced the open sea until the Punta Sabbioni and Lido jetties of 1882–1910. No dated survey of its seaward shore between 1846 and 1913 that can be published was read, so the shoreline change is unmeasured.",
-      "it": "La punta sud-ovest di Sant'Erasmo dava sul mare aperto fino alle dighe di Punta Sabbioni e del Lido del 1882–1910. Non è stato letto alcun rilievo datato e pubblicabile della sua riva verso mare tra il 1846 e il 1913, quindi il cambiamento della linea di riva non è misurato."
+      "en": "Sant'Erasmo's seaward shore changed as the inlet jetties were built between the 1878 map and the 1897–1901 map, both read only as 1,200-pixel images on the MOSE site with today's outlines in red over them and no named holder. The 1878 map's two dated shorelines are only partly legible, and the c. 1886 state of the works is unknown.",
+      "it": "La riva verso mare di Sant'Erasmo cambiò con la costruzione delle dighe tra la mappa del 1878 e quella del 1897–1901, entrambe lette solo come immagini di 1.200 pixel sul sito del MOSE, con i contorni attuali in rosso sovrapposti e senza detentore indicato. Le due linee di riva datate della mappa del 1878 sono leggibili solo in parte, e lo stato dei lavori nel 1886 circa non è noto."
     },
     "settle": {
-      "en": "A dated hydrographic or topographic survey of the Lido inlet between 1846 and 1913 with reusable terms.",
-      "it": "Un rilievo idrografico o topografico datato della bocca di Lido tra il 1846 e il 1913 con condizioni di riuso."
+      "en": "The originals of the 1878 and 1897–1901 maps, with their holders and reuse terms, read at full resolution without the modern overlay, or another dated survey of the inlet near 1886.",
+      "it": "Gli originali delle mappe del 1878 e del 1897–1901, con detentori e condizioni di riuso, letti a piena risoluzione senza la sovrapposizione moderna, o un altro rilievo datato della bocca vicino al 1886."
+    },
+    "notes": [
+      "research/notes/registers/islands-sant-erasmo.md"
+    ]
+  },
+  {
+    "id": "sant-erasmo-reg-1997-frames",
+    "areaEditions": [
+      "sant-erasmo/1997"
+    ],
+    "status": "archive",
+    "text": {
+      "en": "Four IUAV frames bracket 17 September 1997 over the area: 1994venezia_20_516 of 3 May 1994 and 1999venetocent_45_1287, 42_1212 and 42_1214 of 31 August 1999. Their online previews, about 640 pixels across, show shores and large structures but not single buildings, and the full frames were not obtained.",
+      "it": "Quattro fotogrammi IUAV delimitano il 17 settembre 1997 sull'area: 1994venezia_20_516 del 3 maggio 1994 e 1999venetocent_45_1287, 42_1212 e 42_1214 del 31 agosto 1999. Le anteprime in rete, larghe circa 640 pixel, mostrano rive e grandi strutture ma non i singoli edifici, e i fotogrammi completi non sono stati ottenuti."
+    },
+    "settle": {
+      "en": "The four full frames from the IUAV CIRCE archive, with their reuse terms, compared building by building with the modern outlines.",
+      "it": "I quattro fotogrammi completi dall'archivio IUAV CIRCE, con le condizioni di riuso, confrontati edificio per edificio con i contorni moderni."
     },
     "notes": [
       "research/notes/registers/islands-sant-erasmo.md"
