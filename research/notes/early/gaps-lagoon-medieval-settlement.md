@@ -20,8 +20,10 @@ Checked 11 December 2026 against the [settlement packet](settlement-700-840.md),
 
 **Open.** The online CNR-ISMAR scan is vol. I. The 1991 reprint has an Open Library work record, without a readable volume attached. Castagnetti’s footnotes trace several target documents to vol. II, including nos. 57–59 and 70 (tithe lists, nn. 163–166) and no. 87 (February 999, Murano pieve, n. 211). Castagnetti gives 73 taxpayers in a late tenth-century return and a separate list of over a hundred under Pietro II Orseolo. Their agreement or differences with the event list cannot be judged at the level of individual readings without the volume. [Cessi I online](http://asa.archiviostudiadriatici.it/islandora/object/libria:316532) · [Open Library, 1991 reprint record](https://openlibrary.org/works/OL46012036W) · [Castagnetti, nn. 163–166 and 211](https://www.treccani.it/enciclopedia/insediamenti-e-populi_(Storia-di-Venezia)/)
 
-- **EN.** Volume II remains unread. Obtain the original or facsimile and collate nos. 57–59, 70 and 87 with the c. 840 and c. 1000 lists before treating the tithe summaries as counts or dating individual sites.
-- **IT.** Il volume II resta da leggere. Reperire originale o facsimile e collazionare i nn. 57–59, 70 e 87 con gli elenchi dell’840 circa e del Mille prima di usare i riepiloghi delle decime come conteggi o per datare singoli siti.
+SAAME publishes Cessi II, nos. 57–59, as Venezia 22–24, and no. 87 as Venezia 34. The three tithe texts and the February 999 promise can be read separately. A reading of the full volume and a by-place count from no. 70 are still outstanding.
+
+SAAME pubblica i nn. 57–59 del secondo volume di Cessi nelle schede Venezia 22–24 e il n. 87 nella scheda Venezia 34. I tre testi sulle decime e la promessa del febbraio 999 sono consultabili singolarmente. Restano da verificare il volume nel suo insieme e il conteggio per località del n. 70. [Venezia 22](https://saame.it/fonte/documenti-veneziani-venezia-22/) · [Venezia 23](https://saame.it/fonte/documenti-veneziani-venezia-23/) · [Venezia 24](https://saame.it/fonte/documenti-veneziani-venezia-24/) · [Venezia 34](https://saame.it/fonte/documenti-veneziani-venezia-34/)
+
 
 ## rivoalto-reg-tribuno-wall-remains
 
@@ -88,10 +90,11 @@ Checked 11 December 2026 against the [settlement packet](settlement-700-840.md),
 
 ## c1000-murano-999
 
-**Open with exact edition reference.** Castagnetti expressly cites Cessi, *Documenti relativi*, II, **no. 87, February 999** (n. 211), as the first lagoon pieve in the surviving documents apart from Grado (827). He separately describes the 1063 and 1109 *cartulae promissionis* between Santo Stefano and Santa Maria (n. 215) and the adjudication over San Salvatore in April 1068 (n. 216). Those documents support continued jurisdiction after 999. The 999 text itself and Lanfranchi and Zille p. 33 were not retrievable in the available digital records. [Castagnetti, nn. 211–216](https://www.treccani.it/enciclopedia/insediamenti-e-populi_(Storia-di-Venezia)/)
+**Settled · Risolta**
 
-- **EN.** The February 999 record cited in scholarship is Cessi II no. 87. Read the edition or original to verify the parties, wording and transmission of the 999 document. The promises cited separately date to 1063 and 1109.
-- **IT.** Il documento del febbraio 999 citato negli studi è Cessi II, n. 87. Leggere l’edizione o l’originale per verificare parti, testo e tradizione dell’atto del 999. Le promesse citate separatamente risalgono al 1063 e al 1109.
+SAAME, Venezia 34, publishes the Latin of Cessi II, no. 87, February 999, Torcello. Michael, son of the late Michael Monetarius, calls himself a cleric and future parish priest of Santa Maria di Murano. He promises Bishop Valerius and his successors to safeguard the church’s property and perform the customary services. SAAME identifies the Murano parish archive of SS. Maria e Donato as owner and the Archivio Patriarcale in Venice as custodian (Fabbriceria, pergamene, busta 1). The text attests the pieve at this date. The building’s plan and elevation are separate questions. [SAAME, full text and archival reference](https://saame.it/fonte/documenti-veneziani-venezia-34/)
+
+SAAME, Venezia 34, pubblica il testo latino dell’atto edito da Cessi, II, n. 87, febbraio 999, Torcello. Michele, figlio del defunto Michele Monetario, si qualifica come chierico e futuro pievano di Santa Maria di Murano. Promette al vescovo Valerio e ai suoi successori di custodire i beni della pieve e di prestare i servizi consueti. La pergamena appartiene all’archivio parrocchiale dei SS. Maria e Donato di Murano ed è custodita nell’Archivio Patriarcale di Venezia (Fabbriceria, pergamene, busta 1). L’atto attesta la pieve a questa data. Pianta e alzato dell’edificio restano da accertare.
 
 ## settlement-murano-burano-nuclei
 

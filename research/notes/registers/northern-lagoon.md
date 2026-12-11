@@ -119,7 +119,7 @@ Bears on `early-lagoon-carg-128` (settles it), `early-lagoon-sile-dese-zero`, `e
 
 ## Questions this register settles or advances
 
-Of the 16 existing questions below, 3 are settled, 1 is settled in part, 8 are advanced by new evidence or leads, and 4 are unchanged.
+Of the 16 existing questions below, 4 are settled, 1 is settled in part, 7 are advanced by new evidence or leads, and 4 are unchanged.
 
 | Question | Finding | Settles |
 | --- | --- | --- |
@@ -130,7 +130,7 @@ Of the 16 existing questions below, 3 are settled, 1 is settled in part, 8 are a
 | `early-murano-glass-decree` | Advanced, not settled: neither the decree's text nor a located workshop was found. Monticolo II, p. 78: a rule of October 1278 – November 1279 ties work to the feast-eve bell of Santa Maria di Murano, and Monticolo infers most furnaces were already there. The register to search for 1291 is ASVe, Maggior Consiglio, reg. 5 (1283–1300). The Podestà di Murano records begin in 1279 | No |
 | `early-ammiana-plans` | Advanced on the documentary side: San Lorenzo's papers are in ASVe, Santa Maria degli Angeli di Murano, b. 11 A, in the Procuratori di San Marco de ultra and in the Biblioteca Capitolare of Treviso; the union came in 1438–1439; Lanfranchi's edition (1947, 2nd ed. 1969, doc. 71) gives four chapels in 1185; the 2012 report's open pages describe leases with vineyards, gardens, mills and an old bridge to Santa Cristina. No plan or level | No |
 | `early-torcello-639-inscription` | Advanced: Dandolo (p. 106) has the cathedral built “de novo” under Deusdedit and sets it under 697. Pastorello names Dandolo's source, Calò's *Legendae*, Marciana Lat. IX, 18, c. 340v, a lead not yet in the question | No |
-| `c1000-murano-999` | Advanced: Monticolo's note to John the Deacon (p. 171, n. 3) quotes the charter of February 999, “futurus plebanus basilice sancte Marie plebis Amurianensis”, through Cecchetti. Still not Lanfranchi–Zille or the document | No |
+| `c1000-murano-999` | The February 999 promise identifies Michael as the future priest of Santa Maria di Murano and Valerius as bishop. [Text of Cessi II, no. 87](https://saame.it/fonte/documenti-veneziani-venezia-34/) | Settled |
 | `early-lagoon-piave-vecchia` | Advanced: the CARG notes doubt that any important Piave branch entered the lagoon after the Roman period (p. 102), which disagrees with the lagoon note, but report medieval Piave overflow into marshes along the eastern northern lagoon (p. 103), which partly supports it | No |
 | `early-lagoon-northern-islands-ground` | Advanced: in a core near Burano–Torcello the post-Roman unit, about 3 m thick, rests on the Roman walking surface (CARG, p. 78 and fig. 42). It is not on the islands and not tied to the datum. Vineyards on Costanziaco (1241) and San Francesco del Deserto (1233) and a timber house (1235) are documented, but none is a dated ground level. For Murano, the pre-1000 northern-lagoon note reports radiocarbon-dated reclamation banks of the 6th–7th century at the ex Conterie site (Calvelli 2016), which bears more directly on this question; not re-read here | No |
 | `early-lagoon-inlets` | Advanced: until 1500 the north-eastern basin had its own inlet, the Porto di Lio Mazor (CARG, p. 103). The notes give no date for its opening, and say it disappeared from the sixteenth century on, so the 1556 configuration the inlets start from may not show it | No |
