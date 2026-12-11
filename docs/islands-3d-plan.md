@@ -4,7 +4,7 @@
 
 A visitor can leave the city at the Fondamente Nove, cross to San Michele and Murano, follow the northern lagoon to Burano, Mazzorbo and Torcello, and come back by Sant'Erasmo and the Lido, changing the year at any point and keeping the same view. Each island looks as it did at that date, built to the [accuracy standard](citywide-3d-delivery-plan.md#accuracy-standard) the city uses: every feature has a source and a grade for each attribute, and every area–edition passes one final review.
 
-This plan adds to the [citywide plan](citywide-3d-delivery-plan.md) and changes none of it. It covers every island inside the lagoon footprint, 12.24°–12.52° E and 45.33°–45.56° N, that no city production area holds. Pellestrina, Chioggia, the Cavallino–Treporti shore and the mainland stay outside.
+This plan adds to the [citywide plan](citywide-3d-delivery-plan.md) and changes none of it. It covers every island inside the lagoon footprint, 12.24°–12.52° E and 45.33°–45.56° N, that no city production area holds. Pellestrina stays outside, including Santa Maria del Mare at its northern tip, which touches the footprint's southern edge. Chioggia, the Cavallino–Treporti shore and the mainland stay outside too.
 
 | Commitment | How to tell it is complete |
 | --- | --- |
@@ -20,27 +20,27 @@ The 3D city is cut to one box, `cityModelBounds` in [`src/lagoon-coverage.js`](.
 
 | Source in the repo | Northern edge |
 | --- | --- |
-| The five registered plans, Ughi to Baedeker ([`surveys.json`](../research/data/surveys.json)) | 45.4495°–45.4504° N |
-| The 15 woodcut control points ([`woodcut-controls.json`](../research/data/woodcut-controls.json)) | 45.4427° N |
+| The five registered plans, Ughi to Baedeker ([`surveys.json`](../research/data/surveys.json)) | 45.4494°–45.4504° N |
+| The 14 woodcut control points ([`woodcut-controls.json`](../research/data/woodcut-controls.json)) | 45.4427° N |
 | The CTRN building extract (`ctrn-venice.json.gz`) | 45.4512° N |
-| The dated aerials ([`venice-aerial-dates.json`](../research/data/venice-aerial-dates.json)) | 45.4452° N |
+| The dated aerial sample points ([`venice-aerial-dates.json`](../research/data/venice-aerial-dates.json)) | 45.4452° N |
 | The 1997 Landsat crop | 45.466° N and 12.382° E |
 
 Before 1500 the islands belong to two accepted areas, the northern lagoon and the Lido and mainland edge. Between them they hold the dated sites from 421 to c. 840. In c. 1200 and c. 1346 they hold Torcello's cathedral, bell tower and Santa Fosca, the apse of Santi Maria e Donato at Murano, the San Nicolò precinct on the Lido, and in c. 1346 a locator for Murano's glassmaking. From 1500 onward nothing outside the seven city areas is modeled.
 
-**A defect to fix first.** San Michele and the west of Certosa lie inside the city box but outside every production area. The bake gives them modern outlines with the storey rule in every edition. Decoding the z14 tiles on `main` at `3ac95752` shows 152 modern outlines on San Michele in each edition from 1500 to 1913. These are the merged cemetery island's buildings, while the woodcut register still labels San Cristoforo's convent on its own. The west of Certosa shows 6. No review sampled them, because review samples production areas only. The San Michele work on branch `san-michele-cemetery` fixes San Michele and San Cristoforo: their dated ground, the removal of the modern cemetery from 1500 and c. 1729, and the two separate islands. Certosa joins the `sant-erasmo` area here, which fixes it.
+**A defect to fix first.** San Michele and the west of Certosa lie inside the city box but outside every production area. The bake gives them modern outlines with the storey rule in every edition. Decoding the z14 tiles on `main` at `3ac95752` shows 152 modern buildings on San Michele in each edition from 1500 to 1913, counting distinct `building_id`s whose recorded `building_lon` and `building_lat` fall inside 12.3425°–12.3515° E, 45.4462°–45.4508° N. Counting wall features by their vertices gives a higher figure. These are the merged cemetery island's buildings, while the woodcut register still labels San Cristoforo's convent on its own. The west of Certosa, 12.362°–12.374° E and 45.428°–45.436° N by the same rule, shows 6. No review sampled them, because review samples production areas only. The San Michele work on branch `san-michele-cemetery` fixes San Michele and San Cristoforo: their dated ground, the removal of the modern cemetery from 1500 and c. 1729, and the two separate islands. Certosa joins the `sant-erasmo` area here, which fixes it.
 
 ## Production areas
 
-From 1500 onward the islands split into five areas. Each follows an Austrian cadastre group where one exists, so each area's 1846 sheets sit in one place. Step 1 of [How an island area is produced](#how-an-island-area-is-produced) confirms each island's group and draws the final boundaries.
+From 1500 onward the islands split into five areas. Each follows an Austrian cadastre group where one exists, so each area's 1846 sheets sit in one place. Step 1 of [How an island area is produced](#how-an-island-area-is-produced) confirms each island's group and draws the final boundaries. The research for the minor islands reconciles the five areas against an inventory of every island in the footprint, so each one has an owner or a recorded exception.
 
 | Area key | Islands | Austrian cadastre group at ASVe |
 | --- | --- | --- |
-| `murano` | Murano. San Michele and San Cristoforo stay with the San Michele work until it merges, then join this area. | 11 Murano |
+| `murano` | Murano, including Sacca San Mattia and Sacca Serenella. San Michele and San Cristoforo stay with the San Michele work until it merges, then join this area. | 11 Murano |
 | `burano-torcello` | Burano, Mazzorbo, Torcello, San Francesco del Deserto and the small islands around them | 8 Burano |
 | `sant-erasmo` | Sant'Erasmo, Vignole, Lazzaretto Nuovo, Certosa and Sant'Andrea | 12 S. Erasmo con Vignole. Certosa to confirm. |
 | `lido` | The Lido from San Nicolò to the Alberoni, with Malamocco | 10 Malamocco |
-| `minor-islands` | San Servolo, San Lazzaro degli Armeni, San Clemente, Sacca Sessola, La Grazia, Santo Spirito, Poveglia, Lazzaretto Vecchio, San Secondo, San Giorgio in Alga and Sant'Angelo della Polvere | 7 Giudecca e isole or 10 Malamocco; to confirm island by island. |
+| `minor-islands` | San Servolo, San Lazzaro degli Armeni, San Clemente, Sacca Sessola, La Grazia, Santo Spirito, Poveglia, Lazzaretto Vecchio, San Secondo, San Giorgio in Alga, Sant'Angelo della Polvere, Isola Nuova delle Tresse and every other in-bounds island no other area holds | 7 Giudecca e isole or 10 Malamocco; to confirm island by island. |
 
 Before 1500 the two lagoon areas keep their keys. The Lido stays in `lido-mainland-edge` and Murano in `northern-lagoon` up to c. 1346.
 
@@ -58,14 +58,14 @@ The cadastre is the strongest source and the one most at risk. The ASVe series o
 | 12 S. Erasmo con Vignole | 17 | A *Rettifica 1841* folder of 2 |
 | 55 Pellestrina | 46 | Outside this plan |
 
-The key sheets and numbered sheets sampled in the Murano, Burano and Malamocco groups have IIIF images. They fall under the same terms as the city sheets: [human-only action 1](human-actions.md#actions) has not been filed, so anything read on them is marked `restricted` with `"public": false` until it is. [ASVe series](https://asve.arianna4.cloud/patrimonio/9e70bbc0-d1cb-4c9f-9dc1-dc1fc32bc9ac/006-serie-mappe-austriache)
+The key sheets and numbered sheets sampled in the Murano, Burano and Malamocco groups have IIIF images. The clearance under [human-only action 1](human-actions.md#actions) arrived on 10 December 2026 for the city sheets. It does not name the island groups. Until the archive confirms that it covers them, anything read on the island sheets is marked `restricted` with `"public": false`, and none of it enters the bake, the tiles or any published file: no sheet crops, control points, residuals or traced geometry. [ASVe series](https://asve.arianna4.cloud/patrimonio/9e70bbc0-d1cb-4c9f-9dc1-dc1fc32bc9ac/006-serie-mappe-austriache)
 
 | Edition | Sources to register | What they can establish | Status |
 | --- | --- | --- | --- |
-| Today | OpenStreetMap, the CTRN building layer and the Veneto LiDAR, extended past the city box | Footprints and measured heights, grade A | Region-wide. The extracts need widening. Check LiDAR coverage of the northern islands against [human-only action 28](human-actions.md#actions). |
+| Today | OpenStreetMap, the CTRN building layer and the Veneto LiDAR, extended past the city box | Footprints, and heights where a survey measures them. Grade each attribute after checking the evidence; the city's Today pipeline publishes its heights at C. | The CTRN layer is region-wide; the ARPAV service the city used did not answer from the build machine on 11 December 2026. Island LiDAR coverage is unknown: [human-only action 28](human-actions.md#actions) covers cells around central Venice. Investigate both. |
 | 1997 | Regione Veneto aerial flights from 1978 onward, the CTRN layer and the 17 September 1997 Landsat scene | Which buildings stood, at A or B. Shorelines at 30 m. | The Landsat scene covers the lagoon; recrop it. Find the flights that cover each island. |
 | c. 1863, c. 1886, 1913 | Later corrections in each island group, Italian topographic sheets, dated photographs and construction records | Dated changes, such as the growth of the Lido's resort and Murano's glassworks | To locate. None of the five registered city plans reaches Murano. |
-| 1846 | The Austrian sheets above, with their 1841 corrections | Footprints at A after a local fit with held-out checks | Catalogued and digitised. Publication waits on action 1. |
+| 1846 | The Austrian sheets above, with their 1841 corrections | Footprints at A after a local fit with held-out checks | Catalogued and digitised. Use in the bake waits on the archive confirming the clearance for the island groups. Until then 1846 rests on open sources at lower grades. |
 | c. 1729 | The 1808 Napoleonic maps of the island communes at ASVe, carried back as the city does, and dated views of the islands from around 1700 | Block groups at C, and B where a dated view shows them | To locate. Ughi's plan stops at 45.4497° N. The EPFL 1808 parcels cover only the sestieri. |
 | c. 1600 | Scolari's plan of 1603–1655 and Sabbadino's lagoon surveys | Presence and outline | Check whether Scolari's plate shows the islands. [c. 1600 note](../research/notes/city/period-city-1600.md#source-image) |
 | 1500 | The de' Barbari woodcut, and Sabbadino's surveys of 1546–1557 for outlines | Murano block groups. Bell towers and churches farther out. | The [label register](../research/data/woodcut-labels.json) already places 15 island labels: six at Murano, three at San Michele, one at San Cristoforo, three at San Secondo, and the bell towers of Burano and Mazzorbo. It has no control point north of 45.4427° N. Sabbadino is [action 2](human-actions.md#actions). |
@@ -75,10 +75,10 @@ The key sheets and numbered sheets sampled in the Murano, Burano and Malamocco g
 
 | Edition | What is built | Best grades |
 | --- | --- | --- |
-| Today | Every building, from OpenStreetMap outlines with CTRN eaves and LiDAR heights, through the city's modern pipeline | A |
+| Today | Every building, from OpenStreetMap outlines with CTRN eaves and LiDAR heights where they exist, through the city's modern pipeline | Footprint A; height A where measured, otherwise C |
 | 1997 | Today's buildings, minus those the aerials date after 1997, plus those since demolished | A or B |
 | 1913, c. 1886, c. 1863 | 1846 carried forward with each dated change | A where a correction sheet records the change, otherwise B or C |
-| 1846 | Each modern outline checked against the Austrian sheet after a local fit: kept, reshaped or removed. Buildings since demolished are traced. Heights carry back while the footprint is unchanged. | Footprint A, height C until a dated view confirms it |
+| 1846 | Each modern outline checked against the Austrian sheet after a local fit: kept, reshaped or removed. Buildings since demolished are traced. Heights carry back while the footprint is unchanged. Until the island clearance is confirmed, open dated maps and views stand in for the sheet at lower grades. | Footprint A from the sheet, otherwise B or C; height C until a dated view confirms it |
 | c. 1729, c. 1600 | Block groups carried back from 1846, minus every change dated after the edition | C, or B where a dated view shows the block |
 | 1500 | Block groups on Murano fitted to the woodcut. Churches, bell towers and settlement groups on Burano, Mazzorbo and Torcello, which the woodcut shows only at the horizon. Monastery islands from documented foundations and Sabbadino's outlines. | B for what the woodcut shows, otherwise C |
 | c. 1346, c. 1200 | Settlement groups on Murano, Burano, Mazzorbo, Torcello and Malamocco, carried back from 1500 and limited by dated documents. The existing landmarks stay. | C |
@@ -99,11 +99,11 @@ Propose five, and confirm them once the inventory is counted. Each needs a recog
 
 | Change | Where |
 | --- | --- |
-| Widen the model to the island areas. The box sets the vector source bounds, the "outside Today" status, ground relief and the shore tiles. One wider box is simplest. Check that tile requests over open water return empty tiles, not errors. | [`src/lagoon-coverage.js`](../src/lagoon-coverage.js), [`src/city-style.js`](../src/city-style.js), [`src/geography.js`](../src/geography.js), [`src/ground-relief.js`](../src/ground-relief.js), [`scripts/shore-tiles.mjs`](../scripts/shore-tiles.mjs) |
+| Widen the model to the island areas. Four boxes limit it: `cityModelBounds` sets the vector source bounds, the "outside Today" status, ground relief and the shore tiles; `BOUNDS` in the bake script clips the buildings; `modernBounds` sets the base-water tiles; and the lagoon-context script cuts the context and fade assets around the old city box. Change all four, check that tile requests over open water return empty tiles, not errors, and verify ground, water and buildings together at Burano and the Alberoni. | [`src/lagoon-coverage.js`](../src/lagoon-coverage.js), [`scripts/city-geography.py`](../scripts/city-geography.py), [`src/modern.js`](../src/modern.js), [`scripts/lagoon-context.py`](../scripts/lagoon-context.py), [`src/city-style.js`](../src/city-style.js), [`src/geography.js`](../src/geography.js), [`src/ground-relief.js`](../src/ground-relief.js), [`scripts/shore-tiles.mjs`](../scripts/shore-tiles.mjs) |
 | Widen the extracts: CTRN buildings, modern water, LiDAR, aerial dates and the Landsat crop. The OpenStreetMap snapshot in `public/modern/14` already covers the lagoon, but the city extract reads only z14 columns 8750–8755 and rows 5864–5866. | [`scripts/ctrn_survey.py`](../scripts/ctrn_survey.py), [`scripts/city-extract.mjs`](../scripts/city-extract.mjs), [`scripts/modern-water.mjs`](../scripts/modern-water.mjs), [`scripts/fetch-veneto-lidar.py`](../scripts/fetch-veneto-lidar.py), [`scripts/venice-aerial-dates.py`](../scripts/venice-aerial-dates.py), [`scripts/surveys/satellite.py`](../scripts/surveys/satellite.py) |
-| Add the five areas. Each area draws its own stock in each edition, so Certosa loses its modern outlines before 1997. San Michele stays with the San Michele work. | [`research/data/production-areas.geojson`](../research/data/production-areas.geojson), [`scripts/period_city/bake.py`](../scripts/period_city/bake.py), [`scripts/period_city/modern.py`](../scripts/period_city/modern.py) |
-| Feed each island area's blocks and checked outlines to the bake, as the sestieri's are | [`scripts/period_city/bake.py`](../scripts/period_city/bake.py) |
-| Index every island group of the Austrian series | [`scripts/index-austrian-cadastre.py`](../scripts/index-austrian-cadastre.py) |
+| Add the five areas. The bake builds historical stock from a fixed list of sestieri and carries other stock back with the storey rule, so widening the extract alone would spread the Certosa defect across the lagoon. In the same change, island-area stock draws nothing before 1997 until the area's dated input supplies it. Certosa then loses its modern outlines. San Michele stays with the San Michele work. | [`research/data/production-areas.geojson`](../research/data/production-areas.geojson), [`scripts/period_city/bake.py`](../scripts/period_city/bake.py), [`scripts/period_city/modern.py`](../scripts/period_city/modern.py) |
+| Feed each island area's dated input to the bake from its own file, `research/data/islands/<area>.json`: built extent, kept and removed outlines, dated land and water, and landmark states for each edition. The bake reads the shared event register and one block export per edition, so island agents never edit those; the coordinator integrates any shared change. | [`scripts/period_city/bake.py`](../scripts/period_city/bake.py) |
+| Index every island group of the Austrian series. The child query stops at 100 entries and asserts completeness, and Burano has 132, so paginate it. | [`scripts/index-austrian-cadastre.py`](../scripts/index-austrian-cadastre.py) |
 | Fixed review cameras for each island area: an overview, a crossing from the city and a close landmark orbit | [`src/review-cameras.js`](../src/review-cameras.js) |
 | Measure the payload. The city tiles are 55 MB and the roofscape 13 MB. The Lido's modern building stock is the largest addition. Hold the agreed phone's frame time. | [Human-only action 19](human-actions.md#actions) |
 
@@ -113,20 +113,21 @@ The roofscape grid is laid out around a fixed origin in [`scripts/roofscape-buil
 
 The steps are the city's, from the [citywide plan](citywide-3d-delivery-plan.md#how-a-district-is-produced). These notes apply them to the islands.
 
-1. **Define the extent and research it.** Draw the area's boundary over today's islands and every island since lost. Write the area's source register in `research/notes/registers/`, in the form of the northern-lagoon register, covering every edition from 1500. Build its dated event list. Georeference its Austrian sheets with held-out check points, and publish the residuals.
-2. **Build from Today backward.** Today and 1997 rest on measured sources and run through the city's pipeline. Then 1846 checks those outlines against the sheet, and c. 1863 to 1913 fill the dated changes in between. Last, c. 1729, c. 1600 and 1500 are carried back as block groups.
-3. **Review each area–edition once, after its last re-bake**, by an agent that did not build it, under the [accuracy standard](citywide-3d-delivery-plan.md#accuracy-standard).
+1. **Define the extent and research it.** Draw the area's boundary over today's islands and every island since lost. Write the area's source register in `research/notes/registers/`, in the form of the northern-lagoon register, covering every edition from 1500. Build its dated event list. Georeference its Austrian sheets with held-out check points, and keep the controls and residuals restricted until the island clearance is confirmed.
+2. **Date the land and water.** The bake starts from modern water, so for each edition draw the shorelines, reclamations, filled and dug channels and lost islands that differ from today, in the existing surface revisions. Without this pass, later land such as Sacca Sessola would stand in 1500.
+3. **Build from Today backward.** Today and 1997 rest on measured sources and run through the city's pipeline. Then 1846 checks those outlines against the sheet, and c. 1863 to 1913 fill the dated changes in between. Last, c. 1729, c. 1600 and 1500 are carried back as block groups.
+4. **Review each area–edition once, after its last re-bake**, by an agent that did not build it, under the [accuracy standard](citywide-3d-delivery-plan.md#accuracy-standard).
 
 ## Order of work
 
-The [parallel-agent rules](../AGENTS.md#parallel-agents) apply. Each item below is one agent with its own files. Only the coordinator edits `research/data/city-reviews.json` and `research/data/tracing-publication.json`. One named agent re-bakes `public/city/tiles` and `public/roofscape` in each wave. No agent command contains `rm -rf` or `rm -f`.
+The [parallel-agent rules](../AGENTS.md#parallel-agents) apply. Each item below is one agent with its own files. Area agents deliver their own inputs and never edit a shared file; only the coordinator edits `research/data/city-reviews.json`, `research/data/tracing-publication.json` and other shared registries, and integrates shared changes. Each bake input merges together with the named agent's regenerated surfaces, tiles and roofs. One named agent re-bakes `public/city/tiles` and `public/roofscape` in each wave. No agent command contains `rm -rf` or `rm -f`.
 
 **Wave 0. Unblock.** Four items in parallel.
 
-- **0a. Fix Certosa.** Certosa's modern outlines leave the editions before 1997 when it joins `sant-erasmo`. Add a test that fails on the current tiles: no building in an island area may appear before its dated evidence allows. Check by decoding the z14 tiles again. San Michele is fixed by the San Michele work.
-- **0b. Index the island cadastre groups.** Extend the index script to groups 7, 8, 10, 11 and 12, regenerate the sheet register, and add the research-directory entries.
+- **0a. Fix Certosa, in the same change as 0c.** Certosa's modern outlines leave the editions before 1997 when it joins `sant-erasmo`, and no island stock appears before 1997 until its area's dated input arrives. Add a test that fails on the current tiles: no building in an island area may appear before its dated evidence allows. Check by decoding the z14 tiles again. San Michele is fixed by the San Michele work.
+- **0b. Index the island cadastre groups.** Extend the index script to groups 8, 10, 11 and 12 beside the city's 0–7, paginate its child query, regenerate the sheet register, and add the research-directory entries.
 - **0c. Add the areas and widen the model.** Add the five areas to `production-areas.geojson` and to the coverage rows, widen the bounds and the extracts, and add the review cameras. The coordinator adds the 40 area–edition keys ([PR #388](https://github.com/AuvreyDurelle/vx-interactive-old-map/pull/388)).
-- **0d. Human action.** Widen the [action 1](human-actions.md#1-asve-austrian-cadastre-sheets) enquiry to the island groups before it is sent.
+- **0d. Human action.** Ask the archive to confirm that the clearance received under [action 1](human-actions.md#1-asve-austrian-cadastre-sheets) covers the island groups 8, 10, 11 and 12.
 
 **Wave 1. Research.** Five agents, one register for each island area. Modeling of an area starts once its register is adequate. No review gates it.
 
@@ -138,7 +139,7 @@ The [parallel-agent rules](../AGENTS.md#parallel-agents) apply. Each item below 
 
 **Wave 5. Review.** Run one final review for each area–edition after its last re-bake, split by area among agents that did not build it. Fix the features that fail and re-check only those.
 
-Progress counts merged PRs that change the map and accepted area–editions, out of 126: the 86 already accepted and the 40 new keys. If c. 1600 ships, the total is 131.
+Each progress update gives the four figures `AGENTS.md` asks for: merged PRs that change the map, accepted area–editions, open PRs and running agents. Against the 86 area–editions of 11 December 2026, the islands project 126, or 131 if c. 1600 ships. The live register also counts rows that other edition work adds.
 
 ## Effort
 
@@ -158,7 +159,7 @@ These allowances are rough. They are scaled from the [citywide table](citywide-3
 
 ## Risks and open decisions
 
-- **The cadastre's terms.** Until action 1 is filed, nothing traced from the island sheets can be published. Building and review go ahead with the material marked `restricted`, as in Dorsoduro.
+- **The cadastre's terms.** The clearance received under action 1 names the city sheets. Until the archive confirms it for the island groups, nothing read on the island sheets enters the bake or a published file, and 1846–1913 rest on open sources at lower grades.
 - **No survey from c. 1600 or c. 1729.** Both editions rest on block groups carried back at grade C. They will be the weakest island editions until a dated plan or view turns up.
 - **The woodcut at the horizon.** The woodcut's error at Murano is unmeasured, and Burano and Torcello are barely drawn. Fit Murano with its own held-out points. Farther out, build only the skyline the woodcut shows.
 - **Payload.** The growth in tiles and roofs is unmeasured. Measure it after wave 0c, before any modeling.
