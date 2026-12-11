@@ -8,6 +8,7 @@ import { attachFregnanCourtyard, attachOrdinaryFacades } from './ordinary-facade
 import { typeFacades } from './type-facades.js'
 import { attachGradenigoFrontage } from './gradenigo-1997-frontage.js'
 import { attachCityRoofFittings } from './roof-fittings.js'
+import { attachCampoFixtures } from './campo-fixtures-1500.js'
 import { attachCamerlenghiFrontage } from './camerlenghi-frontage.js'
 import { attachBarbarigoFrontage } from './barbarigo-frontage.js'
 import { attachBragoraFrontage } from './bragora-1913-frontage.js'
@@ -54,6 +55,7 @@ export function createPeriodSceneLayer({ eraId, grade, onBusy }) {
     grade ? hasBoats(eraId) ? (map, scene, origin, scale) => attachBoats(map, scene, eraId, origin, scale, { grade }) : undefined
       : (map, scene, origin, scale) => {
       const fittings = attachCityRoofFittings(map, scene, eraId, origin, scale)
+      const removeCampoFixtures = attachCampoFixtures(scene, eraId, origin, scale)
       const removeRoofs = attachRoofscape(map, scene, eraId, origin, scale, undefined, onBusy, fittings.setRoofs)
       const removeFacades = attachOrdinaryFacades(map, scene, eraId, origin, scale, appearanceFor, typeFacades)
       const removeFregnan = eraId === 'today' ? attachFregnanCourtyard(map, scene, origin, scale) : undefined
@@ -97,6 +99,7 @@ export function createPeriodSceneLayer({ eraId, grade, onBusy }) {
         removeBarbarigo?.()
         removeCamerlenghi?.()
         fittings.remove()
+        removeCampoFixtures()
         removeFregnan?.()
         removeFacades()
         removeRoofs()

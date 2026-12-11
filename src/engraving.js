@@ -210,7 +210,7 @@ export function landmarkNearView({ coordinate: [lng, lat], bounds = [lng, lat, l
  *   pickLandmark(point: { x: number, y: number }, canvas: HTMLCanvasElement, foreground?: import('maplibre-gl').MapGeoJSONFeature[]): string | undefined,
  *   pickBoat(point: { x: number, y: number }, canvas: HTMLCanvasElement, foreground?: import('maplibre-gl').MapGeoJSONFeature[]): {id: 'boat', boat: object} | undefined,
  *   pickCityLandmark(point: { x: number, y: number }, map: import('maplibre-gl').Map): {
- *     layer: 'city-landmark' | 'city-buildings' | 'city-roof-fitting' | 'city-boat', properties: object
+ *     layer: 'city-landmark' | 'city-buildings' | 'city-roof-fitting' | 'city-campo-fixture' | 'city-boat', properties: object
  *   } | undefined,
  *   pickOrdinarySurface(point: { x: number, y: number }, canvas: HTMLCanvasElement, features: import('maplibre-gl').MapGeoJSONFeature[], map: import('maplibre-gl').Map): object | undefined
  * }}
@@ -506,10 +506,12 @@ export function createPeriodSceneLayer(landmarks, gradeFor, eraId, attachRoofs, 
     pickCityLandmark(point, map) {
       const canvas = map.getCanvas()
       const hit = pickLandmarkHit(point, canvas)
-      const fitting = pick(point, canvas, part => part.userData.roofFittings?.length)
+      const fitting = pick(point, canvas, part => part.userData.roofFittings?.length || part.userData.campoFixtures?.length)
       if (fitting && (!hit || fitting.distance < hit.distance) && extrusionsForVisibleMesh(point, map, fitting)) {
-        const record = fitting.object.userData.roofFittings[fitting.instanceId]
+        const record = fitting.object.userData.roofFittings?.[fitting.instanceId]
         if (record) return { layer: 'city-roof-fitting', properties: { id: 'roof-fitting', roofFitting: record } }
+        const fixture = fitting.object.userData.campoFixtures?.[fitting.instanceId]
+        if (fixture) return { layer: 'city-campo-fixture', properties: { id: 'campo-fixture', campoFixture: fixture } }
       }
       const boat = pick(point, canvas, part => part.userData.boats?.length)
       if (boat && (!hit || boat.distance < hit.distance) && extrusionsForVisibleMesh(point, map, boat)) {
