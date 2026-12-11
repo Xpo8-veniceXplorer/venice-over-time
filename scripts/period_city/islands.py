@@ -1,0 +1,271 @@
+"""The five island production areas in the city bake (research/notes/city/islands-bake.md).
+
+Today draws the island stock of scripts/island-stock.py. Every earlier edition draws an island outline only where the
+area's dated input, research/data/islands/<area>.json, places it, so an area without input stands empty before Today.
+The input also carries the edition's dated land and water, which join the surface revisions, a storey rule or cap,
+landmark states, grades and sources.
+"""
+
+import gzip
+import json
+from pathlib import Path
+
+from shapely import make_valid, transform
+from shapely.geometry import shape
+
+from .slots import ERA, SLOT, SLOTS
+
+ROOT = Path(__file__).resolve().parents[2]
+DATA = ROOT / 'research' / 'data'
+INPUTS = DATA / 'islands'
+STOCK = DATA / 'period-city' / 'island-stock.geojson.gz'
+AREAS = ('murano', 'burano-torcello', 'sant-erasmo', 'lido', 'minor-islands')
+MIN_AREA = 18
+# A building belongs to the island whose outline, widened by this many metres, holds its representative point, so a
+# house on the quay edge of the mapped coastline still counts.
+MEMBERSHIP = 20
+STOREY = 3.1
+ATTRIBUTES = ('position', 'footprint', 'height', 'roof', 'appearance', 'date')
+GRADES = {'A', 'B', 'C', 'D'}
+# The editions an area's dated input can supply. Today always draws the island stock.
+INPUT_EDITIONS = tuple(era for era in SLOT if era != 'today')
+# Kinds of the surface revisions (public/city/revisions.geojson) that the style draws as dated ground or water.
+SURFACE_KINDS = {'water', 'land', 'reclaimed', 'garden'}
+HEIGHT_RULES = {'storey-rule', 'today'}
+# The city's calibrated storey height for OpenStreetMap storey counts (research/data/period-city/modern-summary.json).
+LEVEL_HEIGHT = json.loads((DATA / 'period-city' / 'modern-summary.json').read_text())['calibration']['storeyHeightM']
+ENTRY_KEYS = {'builtExtent', 'keep', 'remove', 'height', 'surfaces', 'landmarks', 'grades', 'sources', 'note'}
+# The pipeline sources of the Today island stock (scripts/island-stock.py).
+SOURCES = {
+    'veneto-edifici-2010': ('Regione del Veneto, Edifici del Veneto (CTRN building layer, 2010 update)',
+                            'https://idt2.regione.veneto.it/geoportal/catalog/search/resource/details.page?uuid=r_veneto%3Aedifici_veneto'),
+    'osm-islands-2026-12-11': ('OpenStreetMap building outlines, 11 December 2026', 'https://www.openstreetmap.org/copyright'),
+    'mase-lidar-2008': ('MASE PST LiDAR, Veneto coast, 2 m DSM and DTM, February 2008',
+                        'https://gn.mase.gov.it/portale/distribuzione-dati-pst'),
+}
+
+
+def project(geometry):
+    """The city bake's metric frame (scripts/city-geography.py, metric)."""
+    return transform(geometry, lambda x, y: ((x - 12.33) * 78100, (y - 45.43) * 111100), interleaved=False)
+
+
+def geographic(x, y):
+    return x / 78100 + 12.33, y / 111100 + 45.43
+
+
+def area_polygons():
+    """Each island area's polygons from research/data/production-areas.geojson, in the metric frame."""
+    areas = {area: [] for area in AREAS}
+    for item in json.loads((DATA / 'production-areas.geojson').read_text())['features']:
+        if item['properties']['areaId'] in areas:
+            areas[item['properties']['areaId']].append(make_valid(project(shape(item['geometry']))))
+    return areas
+
+
+def validate(data, area):
+    """Check an area's dated input against the schema of research/notes/city/islands-bake.md."""
+    problems = []
+    if data.get('area') != area:
+        problems.append(f'area must be {area}')
+    editions = data.get('editions')
+    if not isinstance(editions, dict):
+        problems.append('editions must be an object')
+        editions = {}
+    for era, entry in editions.items():
+        where = f'{area}/{era}'
+        if era not in INPUT_EDITIONS:
+            problems.append(f'{where}: not an edition the input can supply')
+            continue
+        if unknown := set(entry) - ENTRY_KEYS:
+            problems.append(f'{where}: unknown keys {sorted(unknown)}')
+        draws = entry.get('builtExtent') is not None or entry.get('keep')
+        grades = entry.get('grades', {})
+        if draws and (set(grades) != set(ATTRIBUTES) or not set(grades.values()) <= GRADES):
+            problems.append(f'{where}: grades must give A–D for each of {", ".join(ATTRIBUTES)}')
+        if (draws or entry.get('surfaces')) and not entry.get('sources'):
+            problems.append(f'{where}: an entry that draws must cite its sources')
+        for source in entry.get('sources', []):
+            if not {'id', 'title', 'url'} <= set(source):
+                problems.append(f'{where}: each source needs id, title and url')
+        for key in ('keep', 'remove'):
+            if not all(isinstance(item, str) for item in entry.get(key, [])):
+                problems.append(f'{where}: {key} must list building IDs')
+        rule = entry.get('height', {})
+        if rule and (rule.get('rule') not in HEIGHT_RULES or
+                     ('storeyCap' in rule and not (isinstance(rule['storeyCap'], int) and rule['storeyCap'] >= 1))):
+            problems.append(f'{where}: height needs a rule of {sorted(HEIGHT_RULES)} and an optional whole storeyCap')
+        for surface in entry.get('surfaces', []):
+            if surface.get('kind') not in SURFACE_KINDS or not surface.get('id') or not surface.get('geometry'):
+                problems.append(f'{where}: each surface needs an id, a geometry and a kind of {sorted(SURFACE_KINDS)}')
+        note = entry.get('note', {})
+        if draws and not (note.get('en') and note.get('it')):
+            problems.append(f'{where}: an entry that draws needs an English and Italian note')
+    if problems:
+        raise ValueError(f'research/data/islands/{area}.json: ' + '; '.join(problems))
+    return data
+
+
+def load_inputs():
+    return {area: validate(json.loads((INPUTS / f'{area}.json').read_text()), area) for area in AREAS}
+
+
+def stands(entry, identifier, anchor):
+    """Whether an island outline stands in an edition entry: kept by ID, or inside the built extent, unless removed."""
+    if entry is None or identifier in entry.get('remove', []):
+        return False
+    if identifier in entry.get('keep', []):
+        return True
+    extent = entry.get('builtExtent')
+    return extent is not None and make_valid(project(shape(extent))).covers(anchor)
+
+
+def standing_slots(entries, identifier, anchor):
+    """The slots in which an island outline stands: Today always, and each edition whose dated input places it."""
+    return [slot for slot in SLOTS if ERA[slot] == 'today' or stands(entries.get(ERA[slot]), identifier, anchor)]
+
+
+def storey_height(footprint, rule):
+    """The storey rule of the parcel pipeline (two storeys below 50 m², three below 180 m², four above) under a cap."""
+    storeys = 2 if footprint.area < 50 else 3 if footprint.area < 180 else 4
+    return round(min(storeys, rule.get('storeyCap', storeys)) * STOREY, 2)
+
+
+HEIGHT_NOTES = {
+    'lidar-2008': (
+        'The height is the 20th percentile of the 2008 LiDAR surface above the terrain, in a band just inside the walls ({cells} paired 2 m cells), the eaves proxy of the atlas’s LiDAR check. No building survey covers the islands; on the Lido the proxy was compared with OpenStreetMap storey counts (research/data/period-city/island-stock-summary.json). The survey dates from February 2008, so the height carried forward to Today is graded C.',
+        'L’altezza è il 20° percentile della superficie LiDAR del 2008 sopra il terreno, in una fascia appena dentro i muri ({cells} celle di 2 m), l’indicatore di gronda della verifica LiDAR dell’atlante. Nessun rilievo degli edifici copre le isole; al Lido l’indicatore è stato confrontato con il numero di piani di OpenStreetMap (research/data/period-city/island-stock-summary.json). Il rilievo risale al febbraio 2008: l’altezza riportata a oggi ha grado C.'),
+    'osm-height': (
+        'An explicit OpenStreetMap height on the matching outline supplies the height. OpenStreetMap usually measures from the ground and can include the roof, so the value is graded C.',
+        'Un’altezza esplicita di OpenStreetMap sulla sagoma corrispondente fornisce l’altezza. OpenStreetMap misura di solito dal suolo e può includere il tetto: il valore ha grado C.'),
+    'osm-levels': (
+        'The OpenStreetMap storey count of the matching outline is converted at the city’s calibrated storey height of {storey} m, graded C.',
+        'Il numero di piani OpenStreetMap della sagoma corrispondente è convertito con l’altezza di piano tarata per la città, {storey} m, con grado C.'),
+    'storey-rule': (
+        'No survey, LiDAR cell or OpenStreetMap tag gives this house a height, so it follows the storey rule of the atlas’s housing typology: {storeys} storeys at 3.1 m (two below 50 m², three below 180 m², four above). The rule describes Venetian housing and was not checked on the islands, so the height is graded D.',
+        'Nessun rilievo, cella LiDAR o attributo OpenStreetMap dà un’altezza a questa casa, perciò segue la regola dei piani della tipologia abitativa dell’atlante: {storeys} piani di 3,1 m (due sotto i 50 m², tre sotto i 180 m², quattro oltre). La regola descrive l’edilizia veneziana e non è stata verificata nelle isole: l’altezza ha grado D.'),
+    'island-type-median': (
+        'No measurement or tag gives this building a height, so it takes the median LiDAR eaves of its building type in this island area, graded C.',
+        'Nessuna misura o attributo dà un’altezza a questo edificio, perciò riceve la mediana delle gronde LiDAR del suo tipo edilizio in quest’area insulare, con grado C.'),
+    'lagoon-type-median': (
+        'No measurement or tag gives this building a height, and its island area has too few LiDAR measurements of its type, so it takes the median LiDAR eaves of its type across the islands, graded D.',
+        'Nessuna misura o attributo dà un’altezza a questo edificio e la sua area ha troppo poche misure LiDAR del suo tipo, perciò riceve la mediana delle gronde LiDAR del tipo in tutte le isole, con grado D.'),
+}
+OUTLINE_NOTES = {
+    'ctrn': (
+        'The outline is a footprint of the Regione Veneto building survey (CTRN, updated {updated}).',
+        'La sagoma è un’impronta del rilievo degli edifici della Regione Veneto (CTRN, aggiornato al {updated}).'),
+    'agreed': (
+        ' OpenStreetMap maps the same building in December 2026 within the agreement the grades require, so position and footprint are graded A and the building is taken to stand.',
+        ' OpenStreetMap cartografa lo stesso edificio nel dicembre 2026 entro la concordanza richiesta dai gradi, perciò posizione e pianta hanno grado A e l’edificio si considera esistente.'),
+    'partial': (
+        ' OpenStreetMap maps an outline that only partly agrees with it in December 2026, so position and footprint are graded B.',
+        ' Nel dicembre 2026 OpenStreetMap cartografa una sagoma che concorda solo in parte, perciò posizione e pianta hanno grado B.'),
+    'alone': (
+        ' No OpenStreetMap outline of December 2026 confirms it, so it may have changed since the survey and its date is graded C.',
+        ' Nessuna sagoma OpenStreetMap del dicembre 2026 la conferma, perciò può essere cambiata dopo il rilievo e la data ha grado C.'),
+    'osm': (
+        'The outline is an OpenStreetMap building of December 2026 that the 2010 survey does not record. It is mapped, not surveyed, so position and footprint are graded B.',
+        'La sagoma è un edificio OpenStreetMap del dicembre 2026 che il rilievo del 2010 non registra. È cartografata, non rilevata, perciò posizione e pianta hanno grado B.'),
+}
+ROOF_NOTE = ('The roof is generated from the outline and the façade from the building type that OpenStreetMap gives the outline, or from its size.',
+             'Il tetto è generato dalla sagoma e la facciata dal tipo edilizio che OpenStreetMap attribuisce alla sagoma, o dalla sua dimensione.')
+
+
+def today_record(evidence, props):
+    """The evidence key of a Today island wall: the height reasoning, with the outline reasoning per attribute."""
+    method = props['method']
+    en, it = HEIGHT_NOTES[method]
+    values = dict(cells=props.get('lidarCells', 0), storey=f'{LEVEL_HEIGHT:g}', storeys=round(props['height'] / STOREY))
+    note = {'en': en.format(**values), 'it': it.format(**{**values, 'storey': values['storey'].replace('.', ',')})}
+    if props['source'] == 'ctrn':
+        state = 'agreed' if props['grades']['footprint'] == 'A' else 'partial' if props['grades']['date'] == 'B' else 'alone'
+        outline = {language: OUTLINE_NOTES['ctrn'][i].format(updated=props.get('updated') or '2010') + OUTLINE_NOTES[state][i]
+                   for i, language in enumerate(('en', 'it'))}
+        footprint_sources = ['veneto-edifici-2010', *(['osm-islands-2026-12-11'] if 'osm' in props else [])]
+    else:
+        outline = {'en': OUTLINE_NOTES['osm'][0], 'it': OUTLINE_NOTES['osm'][1]}
+        footprint_sources = ['osm-islands-2026-12-11']
+    height_sources = {'lidar-2008': ['mase-lidar-2008'], 'island-type-median': ['mase-lidar-2008'],
+                      'lagoon-type-median': ['mase-lidar-2008'], 'storey-rule': ['trincanato-venezia-minore-1948'],
+                      'osm-height': ['osm-islands-2026-12-11'], 'osm-levels': ['osm-islands-2026-12-11']}[method]
+    for identifier, (title, url) in SOURCES.items():
+        evidence.cite(identifier, title, url)
+    roof = {'en': ROOF_NOTE[0], 'it': ROOF_NOTE[1]}
+    sources = {attribute: footprint_sources for attribute in ('position', 'footprint', 'date')}
+    sources.update(height=height_sources, roof=['osm-islands-2026-12-11'], appearance=['osm-islands-2026-12-11'])
+    return evidence.key('i', 'city-today', note, sources,
+                        {attribute: outline for attribute in ('position', 'footprint', 'date')} |
+                        {'roof': roof, 'appearance': roof})
+
+
+def dated_record(evidence, entry, rule):
+    """The evidence key of an island wall that an area's dated input places in an earlier edition."""
+    for source in entry['sources']:
+        evidence.cite(source['id'], source['title'], source['url'])
+    ids = [source['id'] for source in entry['sources']]
+    if rule.get('rule', 'storey-rule') == 'storey-rule':
+        cap = f' capped at {rule["storeyCap"]} storeys' if 'storeyCap' in rule else ''
+        cap_it = f' con un massimo di {rule["storeyCap"]} piani' if 'storeyCap' in rule else ''
+        height = (f' The height follows the storey rule of the parcel pipeline{cap}.',
+                  f' L’altezza segue la regola dei piani della pipeline particellare{cap_it}.')
+    else:
+        height = (' The height is the Today height, assuming the building persisted.',
+                  ' L’altezza è quella odierna, nell’ipotesi che l’edificio sia rimasto.')
+    note = {'en': entry['note']['en'] + height[0], 'it': entry['note']['it'] + height[1]}
+    return evidence.key('i', 'typology', note, {attribute: ids for attribute in ATTRIBUTES})
+
+
+def surfaces(surface, inputs):
+    """Add each area's dated land and water to the surface revisions. Water also masks the island walls."""
+    record = {area: {'surfaces': {}, 'landmarks': {}} for area in AREAS}
+    for area in AREAS:
+        for era, entry in inputs[area]['editions'].items():
+            for item in entry.get('surfaces', []):
+                surface(f'{area}-{item["id"]}', item['kind'], SLOT[era], SLOT[era], make_valid(project(shape(item['geometry']))),
+                        exclude_buildings=item['kind'] == 'water')
+            if entry.get('surfaces'):
+                record[area]['surfaces'][era] = len(entry['surfaces'])
+            # The landmark states wait for the island detailed sites, which read them from this record.
+            if entry.get('landmarks'):
+                record[area]['landmarks'][era] = dict(sorted(entry['landmarks'].items()))
+    return record
+
+
+def stock(building, evidence, masks, inputs, record):
+    """Draw the island stock in Today and in each edition whose dated input places it. Returns the bake record."""
+    with gzip.open(STOCK, 'rt') as source:
+        features = json.load(source)['features']
+    for area in AREAS:
+        record[area].update(todayWalls=0, datedWalls={})
+    for item in features:
+        props = item['properties']
+        area = props['area']
+        entries = inputs[area]['editions']
+        footprint = make_valid(project(shape(item['geometry'])))
+        anchor = footprint.representative_point()
+        for edition in standing_slots(entries, props['id'], anchor):
+            part = footprint.difference(masks[edition]) if masks[edition].intersects(footprint) else footprint
+            if part.area < MIN_AREA:
+                continue
+            era = ERA[edition]
+            if era == 'today':
+                grades = props['grades']
+                key = today_record(evidence, props)
+                height = props['height']
+                changes = dict(height_source='period-city-today', height_method=props['method'])
+                record[area]['todayWalls'] += 1
+            else:
+                entry = entries[era]
+                rule = entry.get('height', {'rule': 'storey-rule'})
+                height = props['height'] if rule.get('rule') == 'today' else storey_height(footprint, rule)
+                grades = entry['grades']
+                key = dated_record(evidence, entry, rule)
+                changes = dict(height_source='period-city-typology', height_method='island-dated-input')
+                record[area]['datedWalls'][era] = record[area]['datedWalls'].get(era, 0) + 1
+            for polygon in getattr(part, 'geoms', [part]):
+                if polygon.geom_type == 'Polygon' and polygon.area >= MIN_AREA:
+                    building(edition, edition, polygon.simplify(0.4), height, sum(map(ord, props['id'])) % 6,
+                             props['id'], anchor, evidence_id=key, facade_type=props['facade'], island_area=area,
+                             **changes, **{f'{attribute}_grade': grades[attribute] for attribute in ATTRIBUTES})
+    return record

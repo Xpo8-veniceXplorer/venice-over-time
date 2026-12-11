@@ -26,6 +26,7 @@ sys.path.insert(0, str(ROOT / 'scripts'))
 # The bake computes IDs from the unsimplified component in its metric frame.
 bake = import_module('city-geography')
 from period_city.bake import ROOF_SHAPES, roof_note, way_source  # noqa: E402
+from period_city.islands import AREAS as ISLAND_AREAS  # noqa: E402
 
 OSM = 'osm-openfreemap-2026-11-15'
 OSM_TAGS = 'osm-2026-11-15-tags'
@@ -107,8 +108,17 @@ def stock(extract):
     return dict(sorted(buildings.items()))
 
 
+def island_parts(buildings):
+    """The stock outlines that the island areas draw themselves (scripts/island-stock.py), as in the bake, except a
+    dated ferry platform."""
+    return {key for key, footprint in buildings.items() if bake.ISLAND_GROUND.contains(footprint.representative_point())
+            and key not in bake.ferry_platform_first_editions}
+
+
 def assign_areas(buildings):
-    parts = read_json(DATA / 'production-areas.geojson')['features']
+    # The island areas have their own stock (scripts/island-stock.py), so the city's statistics keep their pools.
+    parts = [item for item in read_json(DATA / 'production-areas.geojson')['features']
+             if item['properties']['areaId'] not in ISLAND_AREAS]
     geometry = [bake.project(shape(item['geometry'])) for item in parts]
     spatial = STRtree(geometry)
     areas = {}
@@ -688,8 +698,13 @@ def build(extract, output=OUTPUT, overpass=None):
     for key, entry in heights.items():
         # A carried-back measurement is B only where its attachment is unambiguous.
         entry['grade'] = 'B' if carry.get(key, {}).get('grade') == 'A' else 'C'
+    # Their outlines inside the city rectangle stay in the calibration and the type medians above, so the city's
+    # heights do not move.
+    island = island_parts(buildings)
+    today = {key: row for key, row in today.items() if key not in island}
+    heights = {key: row for key, row in heights.items() if key not in island}
     features = [historical_feature(key, footprint, heights[key], aerial.get(key), unresolved.get(key))
-                for key, footprint in historical.items()]
+                for key, footprint in historical.items() if key not in island]
     source_urls = {**SOURCE_URLS, **{row['id']: row['sourceUrl'] for row in unresolved.values()},
                    **{way_source(row['roof']): f'https://www.openstreetmap.org/way/{row["roof"]["way"]}/history/'
                       f'{row["roof"]["version"]}' for row in tagged_1997.values()}}

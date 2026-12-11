@@ -2657,7 +2657,7 @@ def kept_stock(classes):
 
 
 def write_overrides(classes, blocks, parcels, bespoke, modern, carried_back, event_water, omitted, held, frozen, trimmed,
-                    small):
+                    small, islands):
     """Record how the bake treated each override (research/data/period-city/bake-overrides.json)."""
     OVERRIDES.write_text(json.dumps(dict(
         note='Written by scripts/city-geography.py. See research/notes/city/period-city.md.',
@@ -2683,6 +2683,7 @@ def write_overrides(classes, blocks, parcels, bespoke, modern, carried_back, eve
         parcelAdjustments=parcels['parcelAdjustments'],
         smallStructuresOmitted={ERA[edition]: len(identifiers) for edition, identifiers in sorted(small.items())},
         frozenDraws=frozen,
+        islands=islands,
     ), ensure_ascii=False, separators=(',', ':'), sort_keys=True) + '\n')
 
 

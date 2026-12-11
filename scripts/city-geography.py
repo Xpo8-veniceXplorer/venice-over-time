@@ -9,19 +9,26 @@ from pathlib import Path
 from subprocess import check_call, check_output
 from sys import argv
 
-from shapely import STRtree, affinity, make_valid, transform
+from shapely import STRtree, affinity, make_valid, prepare, transform
 from shapely.geometry import LineString, MultiPolygon, Point, Polygon, box, mapping, shape
 from shapely.ops import split, unary_union
 
 from ctrn_survey import survey_records
 from giudecca_1997 import bake_base_water, dated_surfaces, trim_stock
 from ordinary_review import apply_ordinary_reviews, mark_superseded, named_reviews
-from period_city import bake
+from period_city import bake, islands
 from period_city.slots import SLOT, SLOTS, between, following, preceding
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / 'public' / 'city'
+# The city rectangle that clips the OpenFreeMap stock. The island areas draw their own stock (scripts/island-stock.py).
 BOUNDS = (12.306, 45.421, 12.374, 45.4512)
+# The tiles cover the whole model, the city and the island areas (cityModelBounds in src/lagoon-coverage.js).
+MODEL_BOUNDS = tuple(json.loads((ROOT / 'src' / 'model-region.json').read_text())['bounds'])
+# The OpenFreeMap parts that fall in an island area, as scripts/island-stock.py widens it, give way to the island stock.
+ISLAND_GROUND = unary_union([polygon.buffer(islands.MEMBERSHIP) for polygons in islands.area_polygons().values()
+                             for polygon in polygons])
+prepare(ISLAND_GROUND)
 # Venice is small enough for this local metre approximation. It is used for offsets,
 # not to re-register the surveys or to calculate archival measurement accuracy.
 def metric(x, y):
@@ -1136,6 +1143,9 @@ def extract_buildings(extract):
             digest = footprint_digest(footprint)
             identifier = record.get('id')
             building_id = f'osm-{identifier}-{digest}' if identifier is not None else f'atlas-{digest}'
+            # Island stock replaces the OpenFreeMap parts in the island areas, except a ferry platform that its table dates.
+            if ISLAND_GROUND.contains(footprint.representative_point()) and building_id not in ferry_platform_first_editions:
+                continue
             # The Dogana-tip outline is a probable transient vessel, not a fixed structure.
             if building_id == waterfront['doganaProxy']:
                 continue
@@ -1685,6 +1695,9 @@ if __name__ == '__main__':
     # The dated event water masks the stock as well as the parcels, so it is added before extraction.
     pipelines = bake.Context(project, geographic)
     event_water = bake.event_surfaces(pipelines, surface)
+    # The island areas' dated land and water, before the extraction so that their water masks the stock too.
+    island_inputs = islands.load_inputs()
+    island_record = islands.surfaces(surface, island_inputs)
     # The registered c. 1729 and 1846 plans draw built ground and gardens where these two schematic lagoon
     # traces overlap land that the 1808 register maps (research/notes/city/period-city.md), so the register wins there.
     trimmed_traces = {name: trim_to_register(name, pipelines.register_land)
@@ -1881,15 +1894,23 @@ if __name__ == '__main__':
             props['height'] = round(props['base'] - 0.95 + rises[props['building_id']], 2)
     # The Giudecca grade records come last, so nothing overwrites them, and their keys are written with the rest.
     bake.restyle(buildings, giudecca_grades(evidence, giudecca_mask))
+    # The island stock comes last, so no city pipeline reads or restyles it (research/notes/city/islands-bake.md).
+    # The island walls also give way to the dated ferry platforms that keep their city records there.
+    platforms = [project(shape(item['geometry'])) for item in buildings if item['properties']['tier'] == 'wall' and
+                 item['properties']['building_id'] in ferry_platform_first_editions and
+                 ISLAND_GROUND.contains(project(shape(item['geometry'])).representative_point())]
+    island_masks = {index: unary_union([geometry for first, last, geometry in build_masks if first <= index <= last] +
+                                       platforms) for index in SLOTS}
+    islands.stock(building, evidence, island_masks, island_inputs, island_record)
     # The parts that tag their own roof (research/data/period-city/tagged-roofs.json) reach its top in the overview ridges too.
     bake.ridges_to_rise(buildings)
     evidence.write(catalogue)
     mark_superseded(ROOT, bake.restyled_runs(plan), modern['omitted'])
     bake.write_overrides(classes, blocks, parcels, bespoke, modern, carried_back, event_water,
                          {edition: len(footprints) for edition, footprints in omitted_footprints.items()},
-                         sorted(held_variants), frozen, trimmed_traces, carryback.small_omitted)
+                         sorted(held_variants), frozen, trimmed_traces, carryback.small_omitted, island_record)
     intermediate = ROOT / '.city-buildings.geojson'
-    persist(intermediate, buildings, bbox=BOUNDS)
+    persist(intermediate, buildings, bbox=MODEL_BOUNDS)
     try:
         check_call(['node', str(ROOT / 'scripts' / 'tile-city.mjs'), str(intermediate)])
     finally:

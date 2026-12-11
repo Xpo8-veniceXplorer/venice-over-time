@@ -167,7 +167,9 @@ class ModernPeriodCityTest(unittest.TestCase):
         extract = json.loads(check_output(['node', 'scripts/city-extract.mjs'], cwd=modern.ROOT))
         stock = modern.stock(extract)
         today = modern.read_gzip(modern.OUTPUT / 'today-heights.json.gz')
-        self.assertEqual(today.keys(), stock.keys())
+        # The island areas draw their own stock (scripts/island-stock.py).
+        self.assertEqual(today.keys(), stock.keys() - modern.island_parts(stock))
+        self.assertTrue(modern.island_parts(stock))
         scene = modern.read_json(modern.ROOT / 'public/city/giudecca-1997.geojson')['features']
         geometry = [shape(feature['geometry']) for feature in scene
                     if feature['properties']['kind'] != 'giudecca-land']
