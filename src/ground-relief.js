@@ -504,7 +504,7 @@ export function attachGroundShadows(map, scene, origin, scale, casters, ground, 
  *   active: (zoom: number) => boolean,
  *   build: (features: import('maplibre-gl').GeoJSONFeature[], toLocal: (point: number[]) => number[], positions: number[], colours: number[]) => void}} options
  */
-function attachTiles(map, scene, origin, scale, { casters, material, renderOrder = 0, colours = false, shadow, whole = false, active, build }) {
+export function attachTiles(map, scene, origin, scale, { casters, material, renderOrder = 0, colours = false, shadow, whole = false, active, build }) {
   /** @type {Map<string, Mesh[]>} */
   const tiles = new Map()
   const toLocal = localFrame(origin, scale)

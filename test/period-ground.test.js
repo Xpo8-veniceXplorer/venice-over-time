@@ -1,0 +1,123 @@
+import assert from 'node:assert/strict'
+import test from 'node:test'
+import { createPropertyExpression, latest } from '@maplibre/maplibre-gl-style-spec'
+import { cityStyle } from '../src/city-style.js'
+import { groundColour, groundPlan, groundTexels, herringbone, patternImage, trachyteCourses } from '../src/period-ground.js'
+
+globalThis.location ??= /** @type {any} */ (new URL('https://atlas.test/'))
+const editions = ['1500', 'c1729', '1846', 'c1863', 'c1886', '1913', '1997', 'today']
+
+/** The mean colour of a material's panel. */
+function mean(material) {
+  const { data } = groundTexels(material)
+  const sum = [0, 0, 0]
+  for (let i = 0; i < data.length; i += 4) for (let c = 0; c < 3; c++) sum[c] += data[i + c]
+  return sum.map(value => value / (data.length / 4))
+}
+
+test('the herringbone repeats exactly across its panel, so the texture has no seam', () => {
+  const panel = groundTexels('brick').metres
+  for (let i = 0; i < 500; i++) {
+    // Off the lattice's own corners, where a point lies exactly on a joint.
+    const [x, y] = [(0.0123 + i * 0.6180339) % panel, (0.0071 + i * 0.4142135) % panel]
+    const brick = herringbone(x, y)
+    assert.deepEqual(herringbone(x + panel, y).key, brick.key, `${x} ${y}`)
+    assert.deepEqual(herringbone(x, y + panel).key, brick.key, `${x} ${y}`)
+    assert.ok(brick.along >= 0 && brick.along < 4 && brick.across >= 0 && brick.across < 1, `${x} ${y}`)
+  }
+})
+
+test('each brick of the herringbone is four widths long and one wide', () => {
+  // Walk along the length of one flat brick: the key holds for four widths, then changes.
+  const width = 0.065
+  const start = herringbone(0.3, 0.3)
+  const step = Math.SQRT1_2 * width / 50
+  const keys = new Set()
+  for (let i = -300; i <= 300; i++) {
+    const t = i * step
+    const point = herringbone(0.3 + t, 0.3 + t)
+    if (String(point.key) === String(start.key)) keys.add(i)
+  }
+  const span = (Math.max(...keys) - Math.min(...keys) + 1) * step * Math.SQRT2 / width
+  assert.ok(Math.abs(span - (start.upright ? 1 : 4)) < 0.1, String(span))
+})
+
+test('the trachyte courses close their panel with slabs of a believable length', () => {
+  const panel = groundTexels('trachyte').metres
+  for (const slabs of trachyteCourses()) {
+    for (let i = 1; i < slabs.length; i++) assert.equal(slabs[i][0], slabs[i - 1][1])
+    assert.ok(Math.abs(slabs.at(-1)[1] - slabs[0][0] - panel) < 1e-9)
+    // The last slab of a course takes up the remainder, up to 0.4 m more than the longest cut.
+    for (const [start, end] of slabs) assert.ok(end - start >= 0.4 && end - start <= 1.5, String(end - start))
+  }
+  // Running courses: no two neighbouring courses start their slabs at the same place.
+  const starts = trachyteCourses().map(slabs => slabs[0][0])
+  for (let i = 1; i < starts.length; i++) assert.notEqual(starts[i], starts[i - 1])
+})
+
+test('the materials keep their colours: warm brick, grey trachyte, sandy earth', () => {
+  const [br, bg, bb] = mean('brick')
+  assert.ok(br > bg + 25 && bg > bb, `brick ${[br, bg, bb]}`)
+  const [tr, tg, tb] = mean('trachyte')
+  assert.ok(Math.abs(tr - tb) < 15 && tr > 130 && tr < 180, `trachyte ${[tr, tg, tb]}`)
+  const [er, eg, eb] = mean('earth')
+  assert.ok(er > eg && eg > eb && er - eb > 25, `earth ${[er, eg, eb]}`)
+  for (const material of ['brick', 'trachyte', 'earth', 'macro']) {
+    const { data, size } = groundTexels(material)
+    assert.equal(data.length, size * size * 4, material)
+    // Power-of-two panels, so the GPU can mipmap them.
+    assert.equal(Math.log2(size) % 1, 0, material)
+    for (let i = 3; i < data.length; i += 4) assert.equal(data[i], 255, material)
+  }
+})
+
+test('the pattern of a dated layer names each feature’s ground as the map evaluates it', () => {
+  for (const eraId of editions) {
+    for (const layer of cityStyle(eraId).layers) {
+      const pattern = layer.type === 'fill' && layer.paint?.['fill-pattern']
+      if (!pattern || typeof pattern === 'string') continue
+      const expression = createPropertyExpression(pattern, latest.paint_fill['fill-pattern'])
+      for (const kind of ['land', 'reclaimed', 'garden', 'rail', 'giudecca-c1863-group', 'giudecca-c1863-water', 'other']) {
+        for (const zoom of [13, 18]) {
+          const properties = { kind, first: 0, last: 9 }
+          assert.equal(patternImage(pattern, properties, zoom),
+            /** @type {any} */ (expression).value.evaluate({ zoom }, { type: 3, properties }).name, `${eraId} ${layer.id} ${kind}`)
+        }
+      }
+    }
+  }
+})
+
+test('features keep their ground: paving and earth as textures, anything else its own colour', () => {
+  assert.deepEqual(groundColour('city-ground-brick'), [-1, 0, 0])
+  assert.deepEqual(groundColour('city-ground-trachyte-far'), [-1, 0, 0])
+  assert.deepEqual(groundColour('city-ground-earth'), [-2, 0, 0])
+  assert.deepEqual(groundColour('city-solid-#ff8000'), [1, 128 / 255, 0])
+})
+
+test('the true-size ground lies under the water and over every dated layer that paves its features', () => {
+  // The open-ground colours of the normal render (test/city-ground.test.js).
+  const groundColours = ['#c4baa9', '#d3ccbf', '#d1c7b7', '#d8c89a']
+  for (const eraId of editions) {
+    const style = cityStyle(eraId)
+    const ids = style.layers.map(layer => layer.id)
+    const plan = groundPlan(style.layers)
+    assert.equal(plan.base, 'city-water', eraId)
+    const overlaid = plan.overlays.map(({ layer }) => layer)
+    for (const { layer, before } of plan.overlays) {
+      // Each draws right above its layer, under anything drawn after it.
+      assert.equal(ids.indexOf(before), ids.indexOf(layer === 'city-piazza-paving' && ids.includes(layer + '-pattern') ? layer + '-pattern' : layer) + 1, `${eraId} ${layer}`)
+    }
+    for (const layer of style.layers) {
+      if (layer.type !== 'fill' || !layer.paint?.['fill-color'] || ids.indexOf(layer.id) > ids.indexOf('city-buildings')) continue
+      // The context lies outside the city; Today's piers are landing stages over the water.
+      if (layer.id.startsWith('lagoon-context') || layer.id === 'city-present-bridges') continue
+      const paints = JSON.stringify(layer.paint['fill-color'])
+      if (groundColours.some(colour => paints.includes(colour))) assert.ok(overlaid.includes(layer.id), `${eraId} ${layer.id}`)
+    }
+    assert.equal(overlaid.includes('city-piazza-paving'), eraId !== 'c1729', eraId)
+  }
+  for (const options of [{ grade: 'appearance' }, { cadastre: true }, { tracings: true }]) {
+    assert.deepEqual(groundPlan(cityStyle('1500', options).layers), { base: undefined, overlays: [] })
+  }
+})
