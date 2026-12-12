@@ -87,6 +87,9 @@ test('a phone can follow a source into a long note and jump to its citations', a
   await expect(page.locator('.toc a').first()).toBeVisible()
   await page.locator('a[href="#cited"]').click()
   await expect(page.locator('#cited a').first()).toBeInViewport()
+  await page.locator('.lang [lang="en"]').click()
+  await expect(page).toHaveURL(/#cited$/)
+  await expect(page.locator('#cited a').first()).toBeInViewport()
   expect(await page.evaluate(() => document.body.scrollWidth)).toBe(320)
 })
 
@@ -99,4 +102,21 @@ test('the place source list includes every dot as well as the undated sources', 
   expect(dots.length).toBeGreaterThan(0)
   expect(links).toEqual(expect.arrayContaining(dots))
   await expect(page.locator('.section-nav a[href="#sources"] .tab__count')).toHaveText(String(links.length))
+})
+
+test('clearing a typed date, changing collection and loading more preserve the reading context', async ({ page }) => {
+  await page.goto('/research/?q=1500&district=castello')
+  await page.locator('[data-filter="date"]').selectOption('')
+  await expect(page.locator('input[name="q"]')).toHaveValue('')
+  await expect(page.locator('[data-filter="district"]')).toHaveValue('castello')
+  const results = page.locator('.records .result')
+  const firstNew = await results.count()
+  await page.locator('.more').press('Enter')
+  await expect(results.nth(firstNew)).toBeFocused()
+
+  await page.goto('/research/?q=rialto+1500&era=c1729')
+  const places = page.locator('.tab[href*="places"]')
+  const count = Number(await places.locator('.tab__count').innerText())
+  await places.click()
+  await expect(page.locator('.cards a')).toHaveCount(count)
 })

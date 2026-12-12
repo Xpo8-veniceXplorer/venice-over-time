@@ -53,7 +53,7 @@ const crumbs = items => `<nav class="crumbs" aria-label="${h(t.breadcrumb)}">${i
   (i ? '<span aria-hidden="true">›</span>' : '') + (href ? `<a href="${h(href)}">${h(label)}</a>` : `<span>${h(label)}</span>`)).join('')}</nav>`
 
 function header(route) {
-  const query = location.search
+  const query = location.search + location.hash
   return `<header class="site-header"><div class="site-header__inner">
     <a class="brand" href="?"><img class="brand__logo" src="${h(root)}/vx-logo.png" alt="VeniceXplorer" width="94" height="40"><span class="brand__divider" aria-hidden="true"></span>
       <span class="brand__text"><b>${h(t.directory)}</b></span></a>
@@ -213,7 +213,7 @@ function browse(typed) {
   const route = searchRoute(index, typed)
   const { tab } = route
   const home = isLanding(location.search)
-  const lists = catalogue(index, route)
+  const lists = catalogue(index, typed)
   const results = lists[tab]
   const shown = results.slice(0, (route.show || 1) * pageSize)
   const paged = name => ['sources', 'notes', 'questions'].includes(name)
@@ -224,14 +224,12 @@ function browse(typed) {
   }).join('')}</nav>`
   const reading = typed.q ? readQuery(index, typed.q) : null
   const eraName = id => { const era = index.editions.find(item => item.id === id); return [local(era?.label), local(era?.title)].filter(Boolean).join(' · ') }
-  // Changing bars preserves the search that produced their counts. Clearing a year read from
-  // the search box restores the literal words, with an option to interpret the year again.
-  const dateHref = id => routeHref(route.era === id
-    ? { ...filters(typed), era: '', exact: reading?.era ? '1' : '' }
-    : { ...filters(typed), era: id, q: route.q, exact: '' })
+  // Keep the words used to count the bars. Removing a date and treating the year as text are separate actions.
+  const dateHref = id => routeHref({ ...filters(typed), q: route.q, era: route.era === id ? '' : id, exact: reading?.era && typed === route ? '1' : '' })
   const readAs = reading && (reading.era || reading.places.length || route.era) ? `<div class="read-as"><span class="read-as__label">${h(t.readAs)}</span>
     ${route.q ? `<span class="read-as__chip">${h(t.words)} <b>${h(route.q)}</b></span>` : ''}
     ${route.era ? `<a class="read-as__chip read-as__chip--on" href="${h(dateHref(route.era))}" aria-label="${h(t.removeDate)}">${h(eraName(route.era))} <span aria-hidden="true">×</span></a>` : ''}
+    ${typed !== route ? `<a class="read-as__chip" href="${h(routeHref({ ...filters(typed), exact: '1' }))}">${h(t.asText)}</a>` : ''}
     ${!route.era && typed.exact && reading.era ? `<a class="read-as__chip read-as__chip--add" href="${h(routeHref({ ...filters(typed), exact: '' }))}">+ ${h(eraName(reading.era))} <small>${h(t.asDate)}</small></a>` : ''}
     ${reading.places.slice(0, 3).map(place => `<a class="read-as__chip" href="${h(routeHref({ place: place.id }))}">${h(place.name)} <small>${h(t.placeTag)}</small></a>`).join('')}</div>` : ''
   const controls = paged(tab) ? `<section class="explorer"><div class="explorer__head"><div><h2>${h(t.byDate[tab])}</h2><p>${h(t.dateGuide)}</p></div>
@@ -261,7 +259,7 @@ function browse(typed) {
   const clear = typed.q || route.era || typed.district || typed.type || typed.status
   const catalogueBody = `<div id="results" tabindex="-1"><div class="list-meta"><h2 aria-live="polite">${h(t.tabs[tab])} · ${h(t.results(results.length))}${route.era && paged(tab) ? ' · ' + h(edition(route.era)) : ''}</h2>
     ${clear ? `<a href="${h(routeHref({ tab }))}">${h(t.clear)} ×</a>` : ''}</div>${results.length ? '' : `<p class="empty">${h(t.none)}</p>`}${body}</div>`
-  document.title = (home ? t.research : t.tabs[tab]) + ' · ' + t.brand
+  document.title = t.tabs[tab] + ' · ' + t.brand
   return `<main class="landing"><h1 class="sr-only">${h(t.tabs[tab])}</h1><div class="landing__wrap">${nav}${tab === 'areas' ? '' : readAs}${controls}${catalogueBody}</div></main>`
 }
 
@@ -701,10 +699,19 @@ mount.addEventListener('click', async event => {
   const href = link.getAttribute('href') ?? ''
   if (!href.startsWith('?')) return
   event.preventDefault()
-  const focus = link.classList.contains('bar') ? `.bar[data-era="${link.dataset.era}"]` : link.classList.contains('tab') ? '.tab[aria-current]' : ''
-  navigate(href, { scroll: !link.classList.contains('more') })
-  const current = focus && mount.querySelector(focus)
-  if (current instanceof HTMLElement) current.focus({ preventScroll: true })
+  const more = link.classList.contains('more')
+  navigate(href, { scroll: !more })
+  if (more) {
+    const start = (parseRoute(href).show - 1) * pageSize
+    const first = mount.querySelectorAll('#results .result, #results .gap')[start]
+    if (first instanceof HTMLElement) {
+      if (first.matches('.gap')) first.tabIndex = -1
+      first.focus()
+    }
+  } else if (link.matches('.bar, .tab')) {
+    const current = mount.querySelector(link.matches('.bar') ? `.bar[data-era="${link.dataset.era}"]` : '.tab[aria-current]')
+    if (current instanceof HTMLElement) current.focus({ preventScroll: true })
+  }
 })
 window.addEventListener('popstate', () => { clearTimeout(typing); render() })
 

@@ -109,7 +109,8 @@ export function filterPlaces(index, route) {
 
 /** The timeline compares all dates under the current search. Each record counts once per date,
  * and records without dates remain available in the unfiltered list. */
-export function catalogue(index, route) {
+export function catalogue(index, typed) {
+  const route = searchRoute(index, typed)
   const { tab, q, era, district } = route
   const scope = { q, district }
   const sources = filterSources(index, { ...scope, type: tab === 'sources' && route.type })
@@ -128,7 +129,8 @@ export function catalogue(index, route) {
     notes: select('notes', files, item => new Set(item.entry.editions)),
     questions: select('questions', gaps, gap => new Set(gap.areaEditions
       .filter(key => !district || key.startsWith(district + '/')).map(key => key.split('/')[1]))),
-    places: filterPlaces(index, route),
+    // Places has no manual date or district selector. Interpret the same text as the Places link.
+    places: filterPlaces(index, searchRoute(index, { q: typed.q, exact: typed.exact })),
     areas: index.areaEditions,
     counts,
   }
