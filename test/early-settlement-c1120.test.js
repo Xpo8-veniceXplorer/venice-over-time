@@ -45,6 +45,14 @@ const polygonsOf = geometry => geometry.type === 'Polygon' ? [geometry.coordinat
 const inGeometry = (point, geometry) => polygonsOf(geometry).some(([outer, ...holes]) =>
   inRing(point, outer.map(toLocal)) && !holes.some(hole => inRing(point, hole.map(toLocal))))
 const distance = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1])
+const crosses = ([a, b], [c, d]) => {
+  const side = (p, q, r) => Math.sign((q[0] - p[0]) * (r[1] - p[1]) - (q[1] - p[1]) * (r[0] - p[0]))
+  return side(a, b, c) !== side(a, b, d) && side(c, d, a) !== side(c, d, b)
+}
+const edgesOf = ring => ring.slice(1).map((point, i) => [ring[i], point])
+/** Whether two rings in local metres share any ground: a corner of one inside the other, or two sides crossing. */
+const ringsMeet = (a, b) => a.some(point => inRing(point, b)) || b.some(point => inRing(point, a)) ||
+  edgesOf(a).some(edge => edgesOf(b).some(other => crosses(edge, other)))
 const rialtoHouseholds = collection => of(collection, 'block-group').filter(({ properties }) => properties.area === 'rivoalto')
   .reduce((sum, { properties }) => sum + properties.households, 0)
 
@@ -63,12 +71,16 @@ test('the Rialto archipelago draws every household of its nuclei at c. 1120, fro
 
 test('each nucleus of c. 1100 keeps its households at c. 1120, all of them drawn where c. 1100 drew them all', () => {
   const was = new Map(groupsOf(before).map(properties => [properties.setting, properties]))
+  // The Gradenigo front takes the bank north of the market block with its frontage, so Rialto Nova, at c. 1100's 20
+  // households per ha at most, holds one household fewer.
+  const fewer = { 'rialto-nova': 1 }
   for (const [id, old] of was) {
     const now = group(id)
     assert.ok(now, id)
-    assert.equal(now.households_target, old.households_target, id)
-    assert.equal(now.households, old.households, id)
+    assert.equal(now.households_target, old.households_target - (fewer[id] ?? 0), id)
+    assert.equal(now.households, old.households - (fewer[id] ?? 0), id)
   }
+  assert.ok(group('rialto-nova').density_per_ha <= 20)
   // The civitas and the church hamlets keep their densities: 25–40 and 8–20 households per ha.
   assert.ok(group('civitas-strip').density_per_ha >= 25 && group('civitas-strip').density_per_ha <= 40)
   for (const properties of groups.filter(({ area, setting, stalls: market }) => area === 'rivoalto' && setting !== 'civitas-strip' && market === undefined)) {
@@ -78,6 +90,12 @@ test('each nucleus of c. 1100 keeps its households at c. 1120, all of them drawn
 })
 
 test('a church hamlet new at c. 1120 stands at 14 households per ha on the land of its disc that no older hamlet holds', () => {
+  // The nuclei placed before the new hamlets, and how far from its anchors each has a building.
+  const older = data.nuclei.filter(({ editions }) => editions.c1120?.massing === 'default-on' && !editions.c1120.yields && !editions.c1120.market)
+    .map(nucleus => ({ id: nucleus.id, anchors: (nucleus.editions.c1120.anchors ?? nucleus.anchors).map(({ coordinate }) => toLocal(coordinate)) }))
+  const reachOf = (point, { anchors }) => Math.min(...anchors.map(anchor => distance(point, anchor)))
+  const holderReach = new Map(older.map(nucleus => [nucleus.id,
+    Math.max(0, ...buildings.filter(({ properties }) => properties.setting === nucleus.id).map(building => reachOf(centroid(ringOf(building)), nucleus)))]))
   const fresh = groups.filter(({ setting }) => !groupsOf(before).some(old => old.setting === setting) && group(setting).stalls === undefined)
   assert.ok(fresh.length >= 10, `${fresh.length} new hamlets`)
   for (const hamlet of fresh) {
@@ -86,10 +104,14 @@ test('a church hamlet new at c. 1120 stands at 14 households per ha on the land 
     assert.equal(hamlet.households_target, Math.round(hamlet.disc_ground_ha * 14), hamlet.setting)
     assert.equal(hamlet.households, hamlet.households_target, hamlet.setting)
     assert.deepEqual(hamlet.households_range, [Math.round(hamlet.disc_ground_ha * 8), Math.round(hamlet.disc_ground_ha * 20)], hamlet.setting)
-    // Every building of the hamlet takes a slot within the church's 80 m disc: its middle stands within a house's length of it.
+    // Every building of the hamlet has its middle within the church's 80 m disc, and off the ground the older nuclei hold:
+    // farther from the nearest older nucleus's anchors than that nucleus's farthest building, at least to which it holds.
     const church = toLocal(rows.get(hamlet.setting).locator.coordinate)
     for (const building of buildings.filter(({ properties }) => properties.setting === hamlet.setting)) {
-      assert.ok(distance(centroid(ringOf(building)), church) <= 90, `${building.properties.id} in the disc`)
+      const middle = centroid(ringOf(building))
+      assert.ok(distance(middle, church) <= 80, `${building.properties.id} in the disc`)
+      const holder = older.reduce((best, nucleus) => reachOf(middle, nucleus) < reachOf(middle, best) ? nucleus : best)
+      assert.ok(reachOf(middle, holder) > holderReach.get(holder.id), `${building.properties.id} on ground ${holder.id} holds`)
     }
   }
   // Where an older hamlet holds the whole disc, no hamlet is added: San Provolo, San Basso, San Marcuola and San Lio, and
@@ -106,7 +128,7 @@ test('a church hamlet new at c. 1120 stands at 14 households per ha on the land 
   assert.equal(E.archipelagoHouseholds.value, rialtoHouseholds(output))
 })
 
-test('10% of the houses have an upper floor and 5% at most are masonry, each in the first row on the bank, roofed in thatch or shingle', () => {
+test('10% of the houses have an upper floor and 5% at most are masonry, in the first row on the bank where there is one, roofed in thatch or shingle', () => {
   const twoLevel = houses.filter(({ properties }) => properties.building === 'elite')
   const upper = twoLevel.length / houses.length
   assert.ok(upper >= 0.05 && upper <= 0.15, `upper floors ${upper}`)
@@ -116,11 +138,18 @@ test('10% of the houses have an upper floor and 5% at most are masonry, each in 
   assert.deepEqual(E.masonry.sharePct.range, H.masonrySharePct.value)
   assert.deepEqual(E.elite.sharePct.range, H.upperFloorSharePct.value)
   assert.equal(E.masonry.atBank, true)
+  // Murano's houses stand in inland rows, with none in the first: its masonry houses stand as at c. 1100, as many as then.
+  const firstRow = new Set(buildings.filter(({ properties }) => properties.row === 1).map(({ properties }) => properties.setting))
+  const masonryAt = (collection, setting) => of(collection, 'roof-unit').filter(({ properties: p }) =>
+    p.setting === setting && ['house', 'elite'].includes(p.building) && p.wall !== 'wattle-and-daub').length
+  assert.ok(!firstRow.has('murano'))
+  assert.ok(masonryAt(before, 'murano') > 0)
+  assert.equal(masonryAt(output, 'murano'), masonryAt(before, 'murano'))
   for (const { properties: p } of masonry) {
     assert.ok(['reused-roman-brick', 'altinella-brick'].includes(p.wall), p.id)
     assert.ok(p.building === 'elite' && p.storeys === 2 && p.roof === 'shingle', p.id)
     // The deed of 1115: a stone upper building on the bank, with timber buildings behind it on the plot.
-    assert.equal(p.row, 1, `${p.id} at the bank front`)
+    if (firstRow.has(p.setting)) assert.equal(p.row, 1, `${p.id} at the bank front`)
     assert.ok(p.width >= H.domusMaiorFootprintM.min[0] && p.length >= H.domusMaiorFootprintM.min[1], p.id)
   }
   // No curved clay tile on any building: reed thatch and shingle only.
@@ -132,56 +161,80 @@ test('10% of the houses have an upper floor and 5% at most are masonry, each in 
   }
 })
 
-test('the market block keeps its one-storey stalls, and the Gradenigo front of 1051 stands on the canal, its overlapped stalls dropped', () => {
-  const block = sites.get('rialto-market-block')
-  const ring = ringOf(block)
+test('the market block keeps its one-storey stalls, and the Gradenigo front of 1051 stands on the Grand Canal bank, clear to the water', () => {
   const front = stalls.filter(({ properties }) => properties.setting === 'gradenigo-canal-front')
   const rows1100 = stalls.filter(({ properties }) => properties.setting === 'rialto-market')
   const spec = H.marketCanalFront
   assert.equal(front.length, spec.stalls)
-  assert.equal(group('rialto-market').stalls_displaced, spec.stalls)
-  // The rows of c. 1100 lose the stalls the front stands over: together they hold as many stalls as at c. 1100.
-  const stalls1100 = of(before, 'roof-unit').filter(({ properties }) => properties.building === 'stall').length
-  assert.equal(rows1100.length + group('rialto-market').stalls_displaced, stalls1100)
-  assert.equal(rows1100.length + front.length, stalls1100)
+  // The rows of c. 1100 stand as they stood.
+  const stalls1100 = of(before, 'roof-unit').filter(({ properties }) => properties.building === 'stall')
+  assert.deepEqual(rows1100.map(({ geometry }) => geometry.coordinates), stalls1100.map(({ geometry }) => geometry.coordinates))
+  for (const stall of rows1100) assert.equal(stall.properties.storeys, 1, stall.properties.id)
   for (const stall of front) {
     const p = stall.properties
     // The output rounds lengths to a decimetre.
     assert.ok(Math.abs(p.width - spec.stallM.width) < 0.06 && Math.abs(p.length - spec.stallM.depth) < 0.06, p.id)
     assert.deepEqual([p.storeys, p.height, p.wall, p.roof, p.pitch], [2, spec.eavesM.withUpperFloor, spec.wall, spec.roof, spec.pitchDeg], p.id)
-    assert.ok(probes(stall).every(point => inRing(point, ring)), `${p.id} in the block`)
   }
-  for (const stall of rows1100) assert.equal(stall.properties.storeys, 1, stall.properties.id)
-  // No stall of the old rows overlaps the front: its middle and its corners drawn a tenth of the way in lie outside every
-  // stall of the front, which they may only touch.
-  const inner = feature => {
-    const ring = ringOf(feature)
-    const middle = centroid(ring)
-    return [middle, ...ring.slice(0, -1).map(point => point.map((value, axis) => value + (middle[axis] - value) * 0.1))]
-  }
-  for (const stall of rows1100) for (const other of front) assert.ok(!inner(stall).some(point => inRing(point, ringOf(other))), stall.properties.id)
-  // The front runs along the block's side nearer the Grand Canal, filled from one end: ten stalls of 2.6 m make 26 m of
-  // the deed's 78 feet, 27.1 m.
+  // Ten stalls of 2.6 m side by side make 26 m of the deed's 78 feet, 27.1 m.
   const centres = front.map(stall => centroid(ringOf(stall)))
   const length = Math.max(...centres.flatMap(a => centres.map(b => distance(a, b)))) + spec.stallM.width
-  assert.ok(Math.abs(length - spec.stalls * spec.stallM.width) < 0.1 && length <= spec.frontageM, `${length.toFixed(1)} m`)
-  const water = terrain.editions.c1120.features.filter(({ zone }) => zone === 'rivoalto-channel')
-  const nearCanal = point => {
-    for (let r = 0; r <= 80; r += 2) {
-      for (let k = 0; k < 16; k++) {
-        const at = [point[0] + r * Math.cos(k * Math.PI / 8), point[1] + r * Math.sin(k * Math.PI / 8)]
-        if (water.some(({ geometry }) => inGeometry(at, geometry))) return r
+  assert.ok(length <= spec.frontageM && length >= spec.stalls * spec.stallM.width - 0.5, `${length.toFixed(1)} m`)
+  // Each stall stands on land with its front to the Grand Canal: its middle half its depth and half a metre from the water.
+  const land = terrain.editions.c1120.features.filter(({ classes }) => classes[1] === 'land')
+  const canal = terrain.editions.c1120.features.filter(({ zone }) => zone === 'rivoalto-channel')
+  const wet = point => canal.some(({ geometry }) => inGeometry(point, geometry))
+  for (const stall of front) {
+    const middle = centroid(ringOf(stall))
+    assert.ok(probes(stall).every(point => land.some(({ geometry }) => inGeometry(point, geometry))), `${stall.properties.id} on land`)
+    let toWater = Infinity, outward
+    for (let k = 0; k < 72; k++) {
+      const u = [Math.cos(k * Math.PI / 36), Math.sin(k * Math.PI / 36)]
+      for (let r = 0; r < Math.min(toWater, 10); r += 0.05) {
+        if (wet([middle[0] + u[0] * r, middle[1] + u[1] * r])) {
+          [toWater, outward] = [r, u]
+          break
+        }
       }
     }
-    return Infinity
+    assert.ok(Math.abs(toWater - (spec.stallM.depth / 2 + 0.5)) < 0.15, `${stall.properties.id} ${toWater.toFixed(2)} m from the canal`)
+    // Nothing else stands between the stall and the water, nor on the water for 6 m before it: no house, landing, plot,
+    // boat or ship.
+    const across = [-outward[1], outward[0]]
+    const frontage = [-1, 1, 1, -1, -1].map((s, i) => {
+      const reach = [0, 0, 1, 1, 0][i] ? toWater + 6 : spec.stallM.depth / 2
+      return [middle[0] + outward[0] * reach + across[0] * s * spec.stallM.width / 2, middle[1] + outward[1] * reach + across[1] * s * spec.stallM.width / 2]
+    })
+    for (const other of output.features) {
+      if (other.geometry.type !== 'Polygon' || other.properties.setting === 'gradenigo-canal-front') continue
+      assert.ok(!ringsMeet(ringOf(other), frontage), `${other.properties.id} before ${stall.properties.id}`)
+    }
   }
-  const blockCentre = centroid(ring)
-  assert.ok(centres.every(point => nearCanal(point) < nearCanal(blockCentre)), 'the front lies on the canal side of the block')
-  // The front keeps the grades of the c. 1050 packet: C, with date B from the deed of 1051.
+  // The front keeps the grades of the c. 1050 packet: C, with date B from the deed of 1051, and its colour is inferred
+  // from timber and shingle (C).
   const grades = output.profiles['gradenigo-canal-front'].grades
-  for (const attribute of ['position', 'footprint', 'height', 'roof', 'appearance']) assert.equal(grades[attribute], 'C', attribute)
+  for (const attribute of ['position', 'footprint', 'height', 'roof', 'appearance', 'colour']) assert.equal(grades[attribute], 'C', attribute)
   assert.equal(grades.date, 'B')
   assert.match(output.profiles['gradenigo-canal-front'].reasoning.date.en, /July 1051/)
+  // The market's stalls take their colour from their timber and shingle too, C; their rows and count are conjectural.
+  assert.equal(output.profiles['rialto-market'].grades.colour, 'C')
+})
+
+test('nothing of c. 1120 stands on the later land of the medieval edges, water or marsh at c. 1200 and c. 1346', () => {
+  const zones = JSON.parse(read(E.laterLand.file)).zones.filter(({ kind }) => kind === 'later-land')
+  assert.ok(zones.some(({ id }) => id === 'bake-arsenale-before-dry-docks'))
+  const rings = zones.flatMap(({ id, geometry }) => polygonsOf(geometry).map(([outer]) => ({ id, ring: outer.map(toLocal) })))
+  const box = ring => [0, 1].flatMap(axis => [Math.min(...ring.map(point => point[axis])), Math.max(...ring.map(point => point[axis]))])
+  const boxes = rings.map(({ ring }) => box(ring))
+  for (const feature of output.features.filter(({ geometry }) => geometry.type === 'Polygon')) {
+    const ring = ringOf(feature)
+    const [x0, x1, y0, y1] = box(ring)
+    for (const [i, { id, ring: zone }] of rings.entries()) {
+      const [zx0, zx1, zy0, zy1] = boxes[i]
+      if (x1 < zx0 || x0 > zx1 || y1 < zy0 || y0 > zy1) continue
+      assert.ok(!ringsMeet(ring, zone), `${feature.properties.id} on ${id}`)
+    }
+  }
 })
 
 test('the vineyard and the forum stay open, the mint is a locator, and no continuous strip joins Rialto to San Marco', () => {

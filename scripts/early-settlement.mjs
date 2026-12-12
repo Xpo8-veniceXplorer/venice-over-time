@@ -17,7 +17,7 @@ import { readFileSync, writeFileSync } from 'node:fs'
 import { argv, stdout } from 'node:process'
 import { URL, fileURLToPath, pathToFileURL } from 'node:url'
 import { earlySiteFeatures } from '../src/early-sites.js'
-import { corners, heldGround, localPolygons, placeSettlement, placeStalls, region, solid, toLngLat, toLocal } from '../src/early-settlement-placement.js'
+import { corners, heldGround, localPolygons, placeBankStalls, placeSettlement, placeStalls, region, solid, toLngLat, toLocal } from '../src/early-settlement-placement.js'
 import { hullOutline, placeWaterAndYards } from '../src/early-settlement-water.js'
 import { churchReadings } from '../src/state.js'
 
@@ -131,7 +131,7 @@ function profileFor(edition, { nucleus, entry, anchors }, data, sources) {
     return {
       label: nucleus.name,
       note: join(entry.text, market.note),
-      grades: { ...stallGrades, material: market.stall.grades.appearance, colour: 'D' },
+      grades: { ...stallGrades, material: market.stall.grades.appearance, colour: market.stall.grades.colour ?? 'D' },
       reasoning: { ...reasoning, ...market.stall.reason, date: market.stall.reason.date ?? reasoning.date },
       sources: {
         position: known(nucleusSources), footprint: known(market.stall.sourceIds), height: known(market.stall.sourceIds),
@@ -275,11 +275,9 @@ export function buildEditions() {
     // An edition with a method note of its own cites it as the settlement note.
     const method = E.method ?? data.method
     const editionSources = E.method ? { ...sources, 'settlement-note': { title: E.title.en, url: repoPage + E.method } } : sources
-    // The market's stalls stand in rows inside its block, so the houses' placement leaves it out. A market that stands
-    // over another's rows, such as the Gradenigo canal front of 1051 at c. 1120, is placed first.
+    // The market's stalls stand in rows inside its block, so the houses' placement leaves it out.
     const nuclei = drawnNuclei(edition, data).filter(({ entry }) => !entry.market)
     const markets = drawnNuclei(edition, data).filter(({ entry }) => entry.market)
-      .sort((a, b) => Number(Boolean(b.entry.market.over)) - Number(Boolean(a.entry.market.over)))
     const cells = terrain.editions[edition].features
     const anchorsLocal = nuclei.flatMap(({ anchors }) => anchors.map(({ coordinate }) => toLocal(coordinate)))
     const margin = P.placement.maxReachM + 100
@@ -307,7 +305,30 @@ export function buildEditions() {
       ...(E.neverZones ?? []).map(({ id, polygon }) => ({ id, polygon: [polygon.map(toLocal)] })),
       ...discs.map(([id, centre, radius]) => ({ id, polygon: [disc(centre, radius).map(toLocal)] })),
       ...cells.filter(({ zone }) => excludedZones.has(zone)).flatMap(({ id, geometry }) => localPolygons(geometry).map(polygon => ({ id, polygon }))),
+      // The later land of the c. 1200 and c. 1346 edges, water or marsh at both dates, where the edition keeps houses off.
+      ...(E.laterLand ? JSON.parse(read(E.laterLand.file)).zones.filter(({ kind }) => kind === E.laterLand.kind)
+        .flatMap(({ id, geometry }) => localPolygons(geometry).map(([outer]) => ({ id, polygon: [outer] }))) : []),
     ]
+    // A market row on a bank, such as the Gradenigo stalls of 1051 on the Grand Canal at c. 1120, claims its stalls and
+    // their frontage to the water before the houses are placed, so nothing stands between the row and the water.
+    const bankRows = new Map(markets.filter(({ entry }) => entry.market.bank).map(({ nucleus, entry: { market } }) => {
+      const block = rectOf(footprints.get(market.blockId))
+      const [ux, uy] = block.u
+      const across = [uy, -ux]
+      const offset = market.rowsM[0]
+      const along = -block.halfLength + market.edgeM + market.stall.widthM / 2
+      const start = [block.centre[0] + ux * along + across[0] * offset, block.centre[1] + uy * along + across[1] * offset]
+      const row = placeBankStalls({
+        edition, nucleus: nucleus.id, start, along: block.u, land: region(land), highLand: region(highLand),
+        water: region(polygonsOf(({ zone, classes }) => zone === market.bank.zone && water.includes(classes[1]))),
+        exclusions: exclusions.filter(({ id }) => id !== market.blockId), siteMarginM: P.placement.siteMarginM,
+        count: market.bank.stalls, setbackM: market.bank.setbackM, clearM: market.bank.clearM, groundCheckM: E.groundCheck?.spacingM,
+        stall: { widthM: market.stall.widthM, depthM: market.stall.depthM, eavesM: market.stall.eavesM, wall: market.stall.wall,
+          roof: market.stall.roof, pitch: market.stall.pitchDeg, ...(market.stall.storeys && { storeys: market.stall.storeys }) },
+      })
+      exclusions.push(...row.claims.map(quad => ({ id: nucleus.id, polygon: [[...quad, quad[0]]] })))
+      return [nucleus.id, row]
+    }))
     const types = {
       house: { type: 'house', width: P.houseFootprintM.type[0], length: P.houseFootprintM.type[1], eaves: P.storeys.drawnEavesM[1], storeys: 1, wall: P.walls.house },
       shed: { type: 'shed', width: P.secondaryBuilding.footprintM[0], length: P.secondaryBuilding.footprintM[1], eaves: P.secondaryBuilding.eavesM, storeys: 1, wall: P.walls.secondary },
@@ -355,22 +376,21 @@ export function buildEditions() {
       placement.landings.push(...after.landings)
       placement.report.push(...after.report)
     }
-    // The stalls of a market, in rows inside its block, clear of the churches and every other site. A market's stalls
-    // give way to those of a market that stands over its rows.
+    // The stalls of a market, in rows inside its block, clear of the churches and every other site.
     for (const { nucleus, entry } of markets) {
       const block = rectOf(footprints.get(entry.market.blockId))
       const { market } = entry
-      const over = markets.filter(({ entry: other }) => other.market.over?.includes(nucleus.id)).map(({ nucleus: { id } }) => id)
+      if (bankRows.has(nucleus.id)) {
+        placement.buildings.push(...bankRows.get(nucleus.id).stalls)
+        placement.report.push(bankRows.get(nucleus.id).report)
+        continue
+      }
       const { stalls, report } = placeStalls({
         edition, nucleus: nucleus.id, block, rows: market.rowsM, land: region(land), highLand: region(highLand),
         exclusions: exclusions.filter(({ id }) => id !== market.blockId), siteMarginM: P.placement.siteMarginM,
         stall: { widthM: market.stall.widthM, depthM: market.stall.depthM, eavesM: market.stall.eavesM,
-          wall: market.stall.wall, roof: market.stall.roof, pitch: market.stall.pitchDeg, edgeM: market.edgeM,
-          ...(market.stall.storeys && { storeys: market.stall.storeys }) },
+          wall: market.stall.wall, roof: market.stall.roof, pitch: market.stall.pitchDeg, edgeM: market.edgeM },
         groundCheckM: E.groundCheck?.spacingM,
-        ...(market.maxStalls && { maxStalls: market.maxStalls }), ...(market.startAt && { startAt: market.startAt }),
-        ...(market.facing && { facing: market.facing }),
-        ...(over.length && { occupied: placement.buildings.filter(({ nucleus: id }) => over.includes(id)).map(({ quad }) => quad) }),
       })
       placement.buildings.push(...stalls)
       placement.report.push(report)
@@ -426,7 +446,7 @@ export function buildEditions() {
           density_per_ha: row.densityPerHa, roofed_share_pct: row.roofedSharePct, reach_m: row.reachM,
           facing_marsh: row.facingMarsh, inland: row.inland, marsh_at_high: row.marshAtHigh, ...(entry.rows && { planned_rows: true }),
           ...(entry.market && { stalls: row.buildings.placed, stalls_target: row.buildings.target }),
-          ...(row.displaced !== undefined && { stalls_displaced: row.displaced }),
+          ...(entry.market?.bank && { on_bank: true }),
           ...(row.discGroundHa !== undefined && { disc_ground_ha: row.discGroundHa }),
           ...waterCounts(yards.report.find(({ id }) => id === nucleus.id)),
         },
@@ -600,7 +620,6 @@ export function reportText(edition, { collection, report }) {
       `extent ${row.extentHa.toFixed(2).padStart(5)} ha density ${row.densityPerHa.toFixed(1).padStart(5)}/ha roofed ${row.roofedSharePct.toFixed(1).padStart(4)}%` +
       (row.facingMarsh ? ` facing marsh ${row.facingMarsh}` : '') + (row.inland ? ` inland rows ${row.inland}` : '') +
       (row.marshAtHigh ? ` hidden at high water ${row.marshAtHigh}` : '') +
-      (row.displaced ? ` stalls given way to another market ${row.displaced}` : '') +
       (row.discGroundHa !== undefined ? ` free disc ground ${row.discGroundHa.toFixed(2)} ha` : '') +
       (short > 0 || missing > 0 ? `  SHORTFALL ${short} households, ${missing} buildings` : ''))
     // Boats, fences, gardens and pens on a line of their own, counted from the households drawn.

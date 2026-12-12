@@ -127,15 +127,15 @@
       },
       "terrain": "research/data/early-lagoon/geometry-c1120.json",
       "archipelagoHouseholds": {
-        "value": 2050,
+        "value": 2049,
         "range": [
           1125,
           3002
         ],
         "grade": "D",
         "reason": {
-          "en": "No population is known for c. 1120. The working value is the sum of the Rialto nuclei, 2,050 in all: every nucleus of c. 1100 with its households, and 14 church hamlets new at c. 1120 at 14 households per ha on the disc ground no older hamlet holds nearer; the range is the sum of their ranges. It follows from the ground, not from a record.",
-          "it": "Non si conosce alcuna popolazione per il 1120 circa. Il valore di lavoro è la somma dei nuclei di Rialto, 2050 in tutto: ogni nucleo del 1100 circa con i suoi nuclei familiari, e 14 nuovi abitati attorno alle chiese del 1120 circa a 14 nuclei per ha sul terreno del disco che nessun abitato più antico tiene più vicino; l’intervallo è la somma dei loro intervalli. Deriva dal terreno, non da una fonte."
+          "en": "No population is known for c. 1120. The working value is the sum of the Rialto nuclei, 2,049 in all: every nucleus of c. 1100 with its households, Rialto Nova one fewer where the Gradenigo canal front takes its bank, and 14 church hamlets new at c. 1120 at 14 households per ha on the disc ground no older hamlet holds nearer; the range is the sum of their ranges. It follows from the ground, not from a record.",
+          "it": "Non si conosce alcuna popolazione per il 1120 circa. Il valore di lavoro è la somma dei nuclei di Rialto, 2049 in tutto: ogni nucleo del 1100 circa con i suoi nuclei familiari, Rialto Nova con uno in meno dove il fronte sul canale dei Gradenigo ne occupa la riva, e 14 nuovi abitati attorno alle chiese del 1120 circa a 14 nuclei per ha sul terreno del disco che nessun abitato più antico tiene più vicino; l’intervallo è la somma dei loro intervalli. Deriva dal terreno, non da una fonte."
         },
         "sourceIds": [
           "early-1120",
@@ -265,6 +265,18 @@
           "lagoon-c1120"
         ]
       },
+      "laterLand": {
+        "file": "research/data/period-city/medieval-edges.json",
+        "kind": "later-land",
+        "reason": {
+          "en": "The packet leaves out every later-land zone of medieval-edges.json, ground that is water or marsh at c. 1200 and c. 1346, such as the water before the Arsenale dry docks, so no house, landing or plot stands in one.",
+          "it": "Il pacchetto esclude ogni zona di terra successiva di medieval-edges.json, terreni che sono acqua o barena intorno al 1200 e al 1346, come le acque prima dei bacini di carenaggio dell’Arsenale, perciò nessuna casa, approdo o lotto vi sorge."
+        },
+        "sourceIds": [
+          "early-1120",
+          "medieval-edges"
+        ]
+      },
       "neverBefore1000": {
         "file": "research/data/early-lagoon/rivoalto-archipelago-c1120.json",
         "key": "neverAt1120",
@@ -283,7 +295,116 @@
       }
     }
   },
-  "nuclei": {},
+  "nuclei": {
+    "rialto-market": {
+      "c1120": {
+        "state": "present",
+        "massing": "default-on",
+        "text": {
+          "en": "Rows of one-storey timber stalls in the market block at San Giovanni Elemosinario, on Gradenigo and Aurio land.",
+          "it": "File di bancarelle lignee a un piano nell’isolato del mercato a San Giovanni Elemosinario, su terre Gradenigo e Aurio."
+        },
+        "extentHa": {
+          "value": 0.63,
+          "range": [
+            0.63,
+            0.63
+          ],
+          "grade": "C"
+        },
+        "market": {
+          "blockId": "rialto-market-block",
+          "rowsM": [
+            33.5,
+            1.95,
+            -1.95,
+            -33.5
+          ],
+          "edgeM": 3,
+          "stall": {
+            "widthM": 2.6,
+            "depthM": 3.85,
+            "eavesM": 2.6,
+            "wall": "timber",
+            "roof": "shingle",
+            "pitchDeg": 40,
+            "grades": {
+              "footprint": "C",
+              "height": "C",
+              "roof": "C",
+              "appearance": "C",
+              "colour": "C"
+            },
+            "reason": {
+              "position": {
+                "en": "The stalls stand inside the market block that Dorigo’s first market of 300 × 240 Roman feet gives at San Giovanni Elemosinario (C), in four rows along it: one along each long side and two back to back down the middle, with open market ground between. The rows are conjectural.",
+                "it": "Le bancarelle sorgono entro l’isolato del mercato che il primo mercato di Dorigo, di 300 × 240 piedi romani, colloca a San Giovanni Elemosinario (C), in quattro file lungo di esso: una lungo ciascun lato lungo e due schiena contro schiena al centro, con terreno aperto da mercato tra loro. Le file sono congetturali."
+              },
+              "footprint": {
+                "en": "A statio measured 7–8 by 10–12 feet, about 2.4–2.8 by 3.5–4.2 m (Dorigo, from the deeds); each stall is drawn 2.6 × 3.85 m, side by side in its row (C).",
+                "it": "Una statio misurava 7–8 per 10–12 piedi, circa 2,4–2,8 per 3,5–4,2 m (Dorigo, dagli atti); ogni bancarella è disegnata di 2,6 × 3,85 m, affiancata alle altre nella sua fila (C)."
+              },
+              "height": {
+                "en": "One storey, as Dorigo reads the deeds’ stationes (C); some had a timber upper floor, which is not drawn. The eaves are drawn at 2.6 m, within the packet’s 2.5–3.2 m for one storey.",
+                "it": "Un piano, come Dorigo legge le stationes degli atti (C); alcune avevano un piano superiore di legno, che non è disegnato. La gronda è disegnata a 2,6 m, entro i 2,5–3,2 m del pacchetto per un piano."
+              },
+              "roof": {
+                "en": "A gable of shingle: the deeds of the period name straw, reed and shingle on timber buildings and no clay tile, which the tile kiln of 1197 first records (C, Dorigo). The pitch of 40° is the packet’s for shingle and is illustrative.",
+                "it": "Un tetto a due falde di scandole: gli atti del periodo nominano paglia, canna e scandole sugli edifici di legno e nessun coppo, che la fornace del 1197 attesta per la prima volta (C, Dorigo). La pendenza di 40° è quella del pacchetto per le scandole ed è indicativa."
+              },
+              "appearance": {
+                "en": "Timber, as Dorigo’s deeds describe the stalls (C); their tones are those of weathered timber and shingle, inferred from those materials (C).",
+                "it": "Legno, come gli atti di Dorigo descrivono le bancarelle (C); le loro tinte sono quelle del legno e delle scandole invecchiati, dedotte da quei materiali (C)."
+              }
+            },
+            "sourceIds": [
+              "dorigo-1995",
+              "agazzi-2023",
+              "early-1000-1100"
+            ]
+          },
+          "note": {
+            "en": "The deeds of 1051 and 1097 count shops, upper rooms and houses on the market ground, not their number or layout, so the layout of the rows and the count of stalls are conjectural (D). Each stall keeps the grades of its readings: the deeds’ size of a statio, one storey, timber walls and a shingle roof (C).",
+            "it": "Gli atti del 1051 e del 1097 elencano botteghe, solai e case sull’area del mercato, non il loro numero né la disposizione, perciò la disposizione delle file e il numero delle bancarelle sono congetturali (D). Ogni bancarella mantiene i gradi delle sue letture: la misura di una statio data dagli atti, un piano, pareti di legno e tetto di scandole (C)."
+          }
+        }
+      }
+    },
+    "rialto-nova": {
+      "c1120": {
+        "state": "present",
+        "text": {
+          "en": "Houses on the small Rialto island round San Giovanni Elemosinario and at San Silvestro, across the Grand Canal from the forum.",
+          "it": "Case sulla piccola isola di Rialto attorno a San Giovanni Elemosinario e a San Silvestro, di fronte al foro oltre il Canal Grande."
+        },
+        "massing": "default-on",
+        "households": {
+          "value": 55,
+          "range": [
+            40,
+            120
+          ],
+          "grade": "D",
+          "basis": {
+            "en": "The households of c. 1100 that the ground of the hamlet holds at no more than 20 per ha, the rule of c. 1100: 55 of 56. The Gradenigo canal front of 1051 takes the bank north of the market block with its frontage, so the hamlet holds a little less ground than at c. 1100. No record dates a loss of households.",
+            "it": "I nuclei familiari del 1100 circa che il terreno dell’abitato accoglie a non più di 20 per ha, la regola del 1100 circa: 55 su 56. Il fronte sul canale dei Gradenigo del 1051 occupa con il suo affaccio la riva a nord dell’isolato del mercato, perciò l’abitato ha un po’ meno terreno che intorno al 1100. Nessuna fonte data una perdita di nuclei familiari."
+          },
+          "sourceIds": [
+            "early-1120",
+            "early-1050"
+          ]
+        },
+        "extentHa": {
+          "value": 5.7,
+          "range": [
+            2,
+            8
+          ],
+          "grade": "D"
+        }
+      }
+    }
+  },
   "newNuclei": [
     {
       "id": "sant-angelo",
@@ -1501,14 +1622,14 @@
           "state": "present",
           "massing": "default-on",
           "text": {
-            "en": "The Gradenigo canal front of July 1051: ten stalls with a timber upper floor on the Grand Canal at the north end of the market block, carried unchanged from c. 1050, since no record dates their removal.",
-            "it": "Il fronte sul canale dei Gradenigo del luglio 1051: dieci botteghe con un piano superiore ligneo sul Canal Grande all’estremità settentrionale dell’isolato del mercato, riportate invariate dal 1050 circa, poiché nessuna fonte ne data la scomparsa."
+            "en": "The Gradenigo canal front of July 1051: ten stalls with a timber upper floor on the bank of the Grand Canal north of the market block, carried from c. 1050, since no record dates their removal.",
+            "it": "Il fronte sul canale dei Gradenigo del luglio 1051: dieci botteghe con un piano superiore ligneo sulla riva del Canal Grande a nord dell’isolato del mercato, riportate dal 1050 circa, poiché nessuna fonte ne data la scomparsa."
           },
           "extentHa": {
-            "value": 0.63,
+            "value": 0.01,
             "range": [
-              0.63,
-              0.63
+              0.01,
+              0.01
             ],
             "grade": "C"
           },
@@ -1518,15 +1639,15 @@
               -33.5
             ],
             "edgeM": 3,
-            "maxStalls": 10,
-            "startAt": "start",
-            "facing": "out",
-            "over": [
-              "rialto-market"
-            ],
+            "bank": {
+              "stalls": 10,
+              "zone": "rivoalto-channel",
+              "setbackM": 0.5,
+              "clearM": 6
+            },
             "note": {
-              "en": "One row along the block’s long side on the Grand Canal, filled from its north-west end and facing the canal, as research/data/early-1050.json defines it (houses.parameters.c1050.marketCanalFront). It stands where the outer row of one-storey stalls of c. 1100 runs, and those stalls give way to it.",
-              "it": "Una fila lungo il lato lungo dell’isolato sul Canal Grande, riempita dall’estremità nord-occidentale e rivolta al canale, come la definisce research/data/early-1050.json (houses.parameters.c1050.marketCanalFront). Sorge dove corre la fila esterna di bancarelle a un piano del 1100 circa, che le cedono il posto."
+              "en": "One row on the bank of the Grand Canal, “supra canale de rivoalto” as the deed of 1051 has it, half a metre behind the modelled bank, from the point of the bank nearest the north-west end of the market block’s side on the canal, as research/data/early-1050.json defines the row (houses.parameters.c1050.marketCanalFront). Its stalls face the canal, and no house, landing or boat stands between them and the water. Its place along the bank is conjectural (D); the stalls keep the deed’s C.",
+              "it": "Una fila sulla riva del Canal Grande, “supra canale de rivoalto” come dice l’atto del 1051, mezzo metro dietro la riva del modello, dal punto della riva più vicino all’estremità nord-occidentale del lato dell’isolato del mercato sul canale, come research/data/early-1050.json definisce la fila (houses.parameters.c1050.marketCanalFront). Le sue botteghe guardano il canale, e nessuna casa, approdo o barca sta tra esse e l’acqua. La sua posizione lungo la riva è congetturale (D); le botteghe mantengono il grado C dell’atto."
             },
             "stall": {
               "widthM": 2.6,
@@ -1541,7 +1662,8 @@
                 "height": "C",
                 "roof": "C",
                 "appearance": "C",
-                "date": "B"
+                "date": "B",
+                "colour": "C"
               },
               "reason": {
                 "position": {
@@ -1561,8 +1683,8 @@
                   "it": "Scandole, dalle coperture degli edifici lignei negli atti, a 40° come sulle bancarelle del 1100 circa."
                 },
                 "appearance": {
-                  "en": "Timber stalls and a timber upper floor, the deed’s stationes and solarii (C); the colour is a schematic tone (D).",
-                  "it": "Botteghe e piano superiore di legno, le stationes e i solarii dell’atto (C); il colore è una tinta schematica (D)."
+                  "en": "Timber stalls and a timber upper floor, the deed’s stationes and solarii, under shingle (C); their tones are those of weathered timber and shingle, inferred from those materials (C).",
+                  "it": "Botteghe e piano superiore di legno, le stationes e i solarii dell’atto, sotto le scandole (C); le loro tinte sono quelle del legno e delle scandole invecchiati, dedotte da quei materiali (C)."
                 },
                 "date": {
                   "en": "The Gradenigo division of July 1051 (Codice diplomatico veneziano, nr. 114, read in Baracchi’s transcription) records these stalls with upper floors on the canal (date B). No record dates their removal, and Dorigo reads the Aurio gift of 1097 as placing the Aurio row among the Gradenigo stalls, so the front is carried to c. 1120.",

@@ -249,7 +249,8 @@ function buildPlaceLists(locale) {
           type: era.year === 421 ? 'locator' : 'site',
         }]
       }
-      if (place.id === 'early-malamocco') return [{ ...entry, name: observation.title[locale] }]
+      // The pin keeps the present-day village's name; a later observation tells the old town's history.
+      if (place.id === 'early-malamocco') return [{ ...entry, name: place.observations[0].title[locale] }]
       if (place.id === 'early-san-francesco-del-deserto') {
         if (era.year <= 540) return [{ ...entry, name: tidalBank[locale] }]
         if (era.id === 'c1346') return [{ ...entry, name: franciscanChapel[locale] }]

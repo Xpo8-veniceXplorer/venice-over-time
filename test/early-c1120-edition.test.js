@@ -27,11 +27,11 @@ const packet = JSON.parse(readFileSync(new URL('../research/data/early-1120.json
 const settlement = edition => JSON.parse(readFileSync(new URL('../' + outputPath(edition), import.meta.url), 'utf8'))
 const sites = new Map(earlySiteFeatures('c1120').features.map(feature => [feature.properties.id, feature]))
 
+// c. 1120 comes after c. 1100 and before c. 1200, which editions added later may stand between.
 const between = (list, name) => {
   const at = list.indexOf('c1120')
-  assert.ok(at > 0, name)
-  assert.equal(list[at - 1], 'c1100', name)
-  if (list.includes('c1200')) assert.equal(list[at + 1], 'c1200', name)
+  assert.ok(list.indexOf('c1100') >= 0 && list.indexOf('c1100') < at, name)
+  if (list.includes('c1200')) assert.ok(at < list.indexOf('c1200'), name)
 }
 
 test('c. 1120 sits between c. 1100 and c. 1200 wherever the editions are listed', () => {
@@ -122,8 +122,24 @@ test('the reader and the catalogue open every c. 1120 place, terrain cell and re
     for (const areaId of ['rivoalto', 'northern-lagoon', 'lido-mainland-edge']) assert.ok(review.includes(`data-area-id="${areaId}"`))
     const card = earlyLandscapeCard('c1120-rivoalto-made-ground-1', era, { water: 'working' }, locale)
     assert.match(card, locale === 'en' ? /Made ground of c\. 1120/ : /Terreni di riporto del 1120 circa/)
-    // Old Metamauco is a label only, the see moved to Chioggia.
-    assert.equal(placeForEra(era, 'early-malamocco', locale).name, locale === 'en' ? 'Old Metamauco lost to the sea' : 'L’antica Metamauco perduta in mare')
+    // The pin keeps the present-day village's name, and its card tells how old Metamauco was lost and the see moved to
+    // Chioggia, crediting its source in the reader's language.
+    const malamocco = placeForEra(era, 'early-malamocco', locale)
+    assert.equal(malamocco.name, locale === 'en' ? 'Present-day Malamocco' : 'Malamocco attuale')
+    const story = earlyStory(era, malamocco, malamocco.observations[0], readState('?era=c1120&place=early-malamocco', eras, allPlaces), locale, '/')
+    assert.ok(story.includes(h(locale === 'en' ? 'Old Metamauco lost to the sea' : 'L’antica Metamauco perduta in mare')))
+    assert.ok(story.includes(h(locale === 'en' ? 'Vianelli · The decree of 1110' : 'Vianelli · Il decreto del 1110')))
+    // The Fusina card cites Dandolo for the battle of 1110 and Bondesan and Furlanetto for the Brenta's cut of 1143, and
+    // the Sant’Ilario card keeps Lorenzoni beside Corner.
+    const cited = id => {
+      const [entry] = placeForEra(era, id, locale).observations
+      return [entry.url, ...(entry.citations ?? []).map(({ url }) => url)]
+    }
+    for (const url of ['https://archive.org/details/rerumitalicarums121card', 'https://doi.org/10.4000/geomorphologie.9815']) assert.ok(cited('early-fusina').includes(url), url)
+    assert.deepEqual(cited('early-sant-ilario'), [
+      'https://www.treccani.it/enciclopedia/espressioni-d-arte-i-principali-monumenti-architettonici_(Storia-di-Venezia)/',
+      'https://archive.org/details/notiziestoriched00corn',
+    ])
   }
 })
 

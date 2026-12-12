@@ -200,7 +200,7 @@ function placeList() {
       .join('') || '<p>' + t.empty + '</p>'
 }
 function citations(observation) {
-  const sources = [{ url: observation.url, title: observation.source },
+  const sources = [{ url: observation.url, title: locale === 'it' ? observation.sourceIt ?? observation.source : observation.source },
     ...(observation.citations ?? []).map(source => ({ url: source.url, title: source.title[locale] }))]
   return sources.map(({ url, title }) =>
     `<a class="citation" href="${h(url)}" target="_blank" rel="noopener">${icon('book')}<span>${h(title)}</span><span aria-hidden="true">↗</span></a>`)

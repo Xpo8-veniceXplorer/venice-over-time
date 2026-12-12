@@ -9,8 +9,8 @@
 // its largest extent. Where the firm ground runs out it places fewer houses and reports the shortfall.
 // The civitas of c. 1000 stands in planned rows: a tighter frontage, two rows back to back, then a lane.
 // At c. 1100 a share of the two-level houses is masonry, and the Rialto market's stalls stand in rows in its block. At c. 1120
-// the masonry houses stand in the first row on the bank, and the Gradenigo canal front of 1051, a row of two-storey stalls
-// facing the canal, stands over the end of one row of the market.
+// the masonry houses stand in the first row on the bank, and the Gradenigo canal front of 1051, a row of two-storey stalls,
+// stands on the Grand Canal bank facing the water.
 
 const earthRadius = 6371008.8
 const latitude0 = 45.437
@@ -470,7 +470,9 @@ export function placeSettlement({ edition, land: landPolygons, highLand: highPol
         const misfit = key + '/' + shape.width + '/' + shape.length
         if (misfits.has(misfit)) continue
         const rect = rectAt(slot, shape)
-        if (!fits(rect)) {
+        // A nucleus measured on a disc keeps each building's middle within the disc and off the ground older nuclei hold.
+        const offDisc = nucleus.discM && (distance(rect.centre, nucleus.anchors) > nucleus.discM || held?.(rect.centre))
+        if (offDisc || !fits(rect)) {
           misfits.add(misfit)
           continue
         }
@@ -522,10 +524,12 @@ export function placeSettlement({ edition, land: landPolygons, highLand: highPol
       // A share of the two-level houses, spread among them, is masonry: a domus maior, its walls of each brick in turn.
       const due = type === 'elite' && nucleus.masonry > 0 && Math.floor(twoLevel * nucleus.masonry / nucleus.elite) !==
         Math.floor((twoLevel - 1) * nucleus.masonry / nucleus.elite)
-      // Where the edition puts masonry at the bank front of its plot, a masonry house takes a slot of the first row only. If
-      // none holds it, the household has a timber two-level house, and the next two-level house is masonry instead.
+      // Where the edition puts masonry at the bank front of its plot, a masonry house takes a slot of the first row. Where
+      // the nucleus has no first-row slot to hold it, as at Murano, whose houses stand in inland rows, it takes its slot as
+      // at c. 1100. If none holds it, the household has a timber two-level house, and the next two-level house is masonry.
       const isMasonry = due || (rules.masonryAtBank && type === 'elite' && owed > 0)
-      let house = build(type, household, isMasonry && rules.masonryAtBank ? own.filter(slot => slot.row === 0) : own, isMasonry ? 'masonry' : type)
+      const bankRow = own.filter(slot => slot.row === 0)
+      let house = build(type, household, isMasonry && rules.masonryAtBank && bankRow.length ? bankRow : own, isMasonry ? 'masonry' : type)
       const stone = isMasonry && Boolean(house)
       if (isMasonry && rules.masonryAtBank) {
         if (!house) {
@@ -598,18 +602,73 @@ export function heldGround({ land: landPolygons, nuclei, report }) {
 }
 
 /**
+ * A market's row of stalls on the bank of a water: up to `count` stalls side by side along the bank nearest `start`,
+ * running from there the way `along` points, each `setbackM` behind the bank with its front to the water, as the
+ * Gradenigo stalls of 1051 stood on the Grand Canal. A stall stands only wholly on land and clear of the sites. The
+ * result also gives the ground each stall claims, the stall and its frontage from the bank `clearM` out over the water,
+ * which the houses, landings and boats keep off.
+ * @param {{edition: string, nucleus: string, start: number[], along: number[], land: ReturnType<typeof region>,
+ *   highLand: ReturnType<typeof region>, water: ReturnType<typeof region>, exclusions: {id: string, polygon: Polygon}[],
+ *   siteMarginM: number, count: number, setbackM: number, clearM: number, groundCheckM?: number,
+ *   stall: {widthM: number, depthM: number, eavesM: number, wall: string, roof: string, pitch: number, storeys?: number}}} input
+ */
+export function placeBankStalls({ edition, nucleus, start, along, land, highLand, water, exclusions, siteMarginM, count, setbackM, clearM, groundCheckM, stall }) {
+  const samples = bankSamples(land, water, stall.widthM).filter(({ faces }) => faces === 'water')
+  const blocked = exclusions.map(({ polygon }) => ({ polygon, box: bounds(polygon[0]) }))
+  const clear = quad => !blocked.some(item => boxesMeet(item.box, bounds(quad)) && polygonMeetsQuad(item.polygon, quad))
+  const near = sample => Math.hypot(sample.point[0] - start[0], sample.point[1] - start[1])
+  const first = samples.reduce((best, sample, i) => (near(sample) < near(samples[best]) ? i : best), 0)
+  // The neighbouring sample on the same bank the way the row runs.
+  const next = samples[first + 1], previous = samples[first - 1]
+  const onward = next && (next.point[0] - samples[first].point[0]) * along[0] + (next.point[1] - samples[first].point[1]) * along[1] > 0
+  const step = onward || !previous ? 1 : -1
+  const run = [samples[first]]
+  for (let i = first + step; run.length < count && samples[i]; i += step) {
+    const [a, b] = [run.at(-1).point, samples[i].point]
+    if (Math.hypot(b[0] - a[0], b[1] - a[1]) > stall.widthM + 0.5) break
+    run.push(samples[i])
+  }
+  const stalls = []
+  const claims = []
+  for (const { point, inward } of run) {
+    /** @type {Rect} */
+    const rect = { centre: [point[0] + inward[0] * (setbackM + stall.depthM / 2), point[1] + inward[1] * (setbackM + stall.depthM / 2)],
+      u: inward, halfLength: stall.depthM / 2, halfWidth: stall.widthM / 2 }
+    const quad = corners(rect)
+    if (!land.containsQuad(quad) || !solid(land, rect, groundCheckM) || !clear(corners(rect, siteMarginM))) continue
+    stalls.push({
+      id: `${edition}-${nucleus}-stall-${String(stalls.length + 1).padStart(3, '0')}`, nucleus, type: 'stall', household: null, quad, rect,
+      eaves: stall.eavesM, storeys: stall.storeys ?? 1, wall: stall.wall, roof: stall.roof, pitch: stall.pitch,
+      marshAtHigh: !highLand.containsQuad(quad) || !solid(highLand, rect, groundCheckM), row: 0,
+      slot: { point: rect.centre, inward, setback: setbackM, tier: 0 },
+    })
+    const reach = (setbackM + stall.depthM + clearM) / 2
+    claims.push(corners({ centre: [point[0] + inward[0] * (setbackM + stall.depthM - reach), point[1] + inward[1] * (setbackM + stall.depthM - reach)],
+      u: inward, halfLength: reach, halfWidth: stall.widthM / 2 }))
+  }
+  const roofedM2 = stalls.reduce((sum, { rect }) => sum + 4 * rect.halfLength * rect.halfWidth, 0)
+  return {
+    stalls,
+    claims,
+    report: {
+      id: nucleus, households: { placed: 0, target: 0 }, buildings: { placed: stalls.length, target: count }, landings: 0,
+      reachM: Math.round(Math.max(0, ...stalls.map(({ rect }) => Math.hypot(rect.centre[0] - start[0], rect.centre[1] - start[1])))),
+      radiusM: 0, extentHa: Math.round(roofedM2 / 1e4 * 100) / 100, roofedM2: Math.round(roofedM2), roofedSharePct: 100, densityPerHa: 0,
+      marshAtHigh: stalls.filter(({ marshAtHigh }) => marshAtHigh).length, facingMarsh: 0, inland: 0,
+    },
+  }
+}
+
+/**
  * The stalls of a market in rows inside its block: each row runs along the block at an offset across it, its stalls
- * side by side and facing the lane on the side the offset's sign points away from, or the other way with `facing`
- * 'out'. A stall stands only wholly on land, clear of every site but the block, and its row stops `edgeM` short of the
- * block's ends. With `maxStalls` a row holds that many stalls at most, from the end `startAt` names. A stall that meets
- * one of the `occupied` quads, the stalls of a market standing over the row, gives way to it and is counted as displaced.
+ * side by side and facing the lane on the side the offset's sign points away from. A stall stands only wholly on land,
+ * clear of every site but the block, and its row stops `edgeM` short of the block's ends.
  * @param {{edition: string, nucleus: string, block: Rect, rows: number[], land: ReturnType<typeof region>,
  *   highLand: ReturnType<typeof region>, exclusions: {id: string, polygon: Polygon}[], siteMarginM: number,
- *   stall: {widthM: number, depthM: number, eavesM: number, wall: string, roof: string, pitch: number, edgeM: number, storeys?: number},
- *   groundCheckM?: number, maxStalls?: number, startAt?: 'start' | 'end', facing?: 'in' | 'out', occupied?: number[][][]}} input
+ *   stall: {widthM: number, depthM: number, eavesM: number, wall: string, roof: string, pitch: number, edgeM: number},
+ *   groundCheckM?: number}} input
  */
-export function placeStalls({ edition, nucleus, block, rows, land, highLand, exclusions, siteMarginM, stall, groundCheckM, maxStalls, startAt = 'start',
-  facing: side = 'in', occupied }) {
+export function placeStalls({ edition, nucleus, block, rows, land, highLand, exclusions, siteMarginM, stall, groundCheckM }) {
   const [ux, uy] = block.u
   const across = [uy, -ux]
   const blocked = exclusions.map(({ polygon }) => ({ polygon, box: bounds(polygon[0]) }))
@@ -617,17 +676,14 @@ export function placeStalls({ edition, nucleus, block, rows, land, highLand, exc
     const box = bounds(quad)
     return !blocked.some(item => boxesMeet(item.box, box) && polygonMeetsQuad(item.polygon, quad))
   }
-  const taken = (occupied ?? []).map(quad => ({ polygon: [[...quad, quad[0]]], box: bounds(quad) }))
   const stalls = []
   let target = 0
-  let displaced = 0
   for (const [row, offset] of rows.entries()) {
-    const facing = (offset >= 0 ? -1 : 1) * (side === 'out' ? -1 : 1)
+    const facing = offset >= 0 ? -1 : 1
     const length = 2 * (block.halfLength - stall.edgeM)
-    const count = Math.min(Math.floor(length / stall.widthM), maxStalls ?? Infinity)
-    for (let n = 0; n < count; n++) {
+    const count = Math.floor(length / stall.widthM)
+    for (let k = 0; k < count; k++) {
       target++
-      const k = startAt === 'end' ? Math.floor(length / stall.widthM) - 1 - n : n
       const along = -length / 2 + (k + 0.5) * stall.widthM
       /** @type {Rect} */
       const rect = {
@@ -636,16 +692,9 @@ export function placeStalls({ edition, nucleus, block, rows, land, highLand, exc
       }
       const quad = corners(rect)
       if (!land.containsQuad(quad) || !solid(land, rect, groundCheckM) || !clear(corners(rect, siteMarginM))) continue
-      // Stalls that only touch side by side do not displace each other.
-      const inner = corners(rect, -0.1)
-      if (taken.some(item => boxesMeet(item.box, bounds(inner)) && polygonMeetsQuad(item.polygon, inner))) {
-        displaced++
-        target--
-        continue
-      }
       stalls.push({
         id: `${edition}-${nucleus}-stall-${String(stalls.length + 1).padStart(3, '0')}`, nucleus, type: 'stall', household: null, quad, rect,
-        eaves: stall.eavesM, storeys: stall.storeys ?? 1, wall: stall.wall, roof: stall.roof, pitch: stall.pitch,
+        eaves: stall.eavesM, storeys: 1, wall: stall.wall, roof: stall.roof, pitch: stall.pitch,
         marshAtHigh: !highLand.containsQuad(quad) || !solid(highLand, rect, groundCheckM), row,
         slot: { point: rect.centre, inward: rect.u, setback: 0, tier: 0 },
       })
@@ -661,7 +710,6 @@ export function placeStalls({ edition, nucleus, block, rows, land, highLand, exc
       extentHa: Math.round(extentHa * 100) / 100, roofedM2: Math.round(roofedM2),
       roofedSharePct: Math.round(roofedM2 / (extentHa * 1e4) * 1000) / 10, densityPerHa: 0,
       marshAtHigh: stalls.filter(({ marshAtHigh }) => marshAtHigh).length, facingMarsh: 0, inland: 0,
-      ...(occupied && { displaced }),
     },
   }
 }

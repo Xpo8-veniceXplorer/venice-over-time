@@ -358,7 +358,7 @@ export function earlyStory(era, place, observation, state, locale, terrainHref, 
     ? `<button class="notes" data-review-feature="${donatoId}">${locale === 'it' ? 'Scheda dell’abside e del pavimento' : 'Apse and pavement record'}</button>` : ''
   // The observation's first source stays on the card. Its further sources wait in Evidence and readings.
   const note = `<h3>${h(observation.title[locale])}</h3>${brief([observation.text[locale]], locale)}
-    ${storyCitation(observation.url, observation.source)}
+    ${storyCitation(observation.url, locale === 'it' ? observation.sourceIt ?? observation.source : observation.source)}
     ${record ? `<button class="notes" data-review-feature="${h(record.properties.id)}">${h(rt.record)}</button>` : ''}
     ${donatoCard}${donatoView}`
   const sources = `${(observation.citations ?? []).map(source => storyCitation(source.url, source.title[locale])).join('')}
@@ -613,7 +613,8 @@ const settlementWords = {
       `eaves at ${eaves} m, ${roof} roof at ${pitch}°, walls of ${wall}.`,
     landingNote: 'A plank landing on posts in front of its house, for the household’s boats, afloat or drawn up beside it.',
     high: 'Hidden in the high-water scenario, where the terrain model shows marsh under it.',
-    count: (g, n) => g.stalls_target ? `${g.stalls} of ${g.stalls_target} timber stalls drawn in rows in the market block of ${n(g.extent_ha)} ha, ` +
+    count: (g, n) => g.on_bank ? `${g.stalls} of ${g.stalls_target} timber stalls drawn side by side in one row on the canal bank, facing the water.` :
+      g.stalls_target ? `${g.stalls} of ${g.stalls_target} timber stalls drawn in rows in the market block of ${n(g.extent_ha)} ha, ` +
       `${n(g.roofed_share_pct)}% of it roofed; the rest is open market ground.` :
       !g.households_target ? `${g.buildings} of ${g.buildings_target} work ${g.buildings_target === 1 ? 'hut' : 'huts'} drawn beside ` +
       `the dated reclamation patch, on ${n(g.extent_ha)} ha of firm ground (target ${n(g.extent_target_ha)} ha).` :
@@ -689,7 +690,8 @@ const settlementWords = {
       `gronda a ${eaves} m, tetto in ${roof} a ${pitch}°, pareti di ${wall}.`,
     landingNote: 'Un approdo di tavole su pali davanti alla sua casa, per le barche della famiglia, in acqua o tirate in secco accanto.',
     high: 'Nascosto nello scenario di acqua alta, in cui il modello del terreno vi mostra una barena.',
-    count: (g, n) => g.stalls_target ? `Disegnate ${g.stalls} bancarelle lignee su ${g.stalls_target}, in file nell’isolato del mercato di ${n(g.extent_ha)} ha, ` +
+    count: (g, n) => g.on_bank ? `Disegnate ${g.stalls} bancarelle lignee su ${g.stalls_target}, affiancate in una sola fila sulla riva del canale, rivolte verso l’acqua.` :
+      g.stalls_target ? `Disegnate ${g.stalls} bancarelle lignee su ${g.stalls_target}, in file nell’isolato del mercato di ${n(g.extent_ha)} ha, ` +
       `coperto per il ${n(g.roofed_share_pct)}%; il resto è terreno aperto da mercato.` :
       !g.households_target ? `Disegnate ${g.buildings} capanne da lavoro su ${g.buildings_target} accanto all’area di ` +
       `bonifica datata, su ${n(g.extent_ha)} ha di terreno solido (obiettivo ${n(g.extent_target_ha)} ha).` :

@@ -524,9 +524,10 @@ export function earlyStyle(eraId, {
         'line-opacity': 0.55, 'line-dasharray': [3, 2],
       },
     })] : []),
-    // A soft contact shadow seats each structure on its ground.
+    // A soft contact shadow seats each structure on its ground. San Nicolò's three apses are arcs of short segments, along
+    // which the offset line folds into dark streaks, so it has none; in 3D its mesh casts a ground shadow.
     {
-      id: 'early-site-shadow', type: 'line', source: 'early-sites', filter: hasVolume,
+      id: 'early-site-shadow', type: 'line', source: 'early-sites', filter: ['all', hasVolume, ['!=', ['get', 'id'], sanNicoloId]],
       layout: { 'line-join': 'round' },
       paint: {
         'line-color': '#2b2519', 'line-width': metres(8, 2), 'line-offset': metres(4, 1),
