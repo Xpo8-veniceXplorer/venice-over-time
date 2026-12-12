@@ -25,19 +25,23 @@ export const animateMinZoom = 16
 export const boatsAnimate = ({ grade, reducedMotion, hidden, zoom }) => !grade && !reducedMotion && !hidden && zoom >= animateMinZoom
 
 // A device that draws the city fewer times a second than this while the boats move, as one drawing in software does,
-// would be left too slow to use by redrawing it for them, so its boats keep still. The rate is taken over two seconds,
-// so that one long task on a capable device does not count against it.
+// would be left too slow to use by redrawing it for them, so its boats keep still. The rate must fall short in two
+// windows of two seconds running, so that a long task or two on a capable device does not count against it.
 export const minAnimatedRate = 12
 export const slowWindowMs = 2000
 
 /**
- * Whether the boats are moving faster than this device can draw: after two seconds of moving with the map settled,
- * fewer than `minAnimatedRate` frames a second over the last two.
+ * Whether the boats are moving faster than this device can draw: fewer than `minAnimatedRate` frames a second in each
+ * of the last two windows since they began moving on a settled map.
  * @param {number[]} frames The times of the frames drawn while settled, in milliseconds. @param {number} now
  * @param {number} settledAt When the boats last began moving on a settled map.
  */
-export const tooSlowToAnimate = (frames, now, settledAt) => now - settledAt >= slowWindowMs &&
-  frames.filter(time => time > now - slowWindowMs).length < minAnimatedRate * slowWindowMs / 1000
+export function tooSlowToAnimate(frames, now, settledAt) {
+  if (now - settledAt < 2 * slowWindowMs) return false
+  const fewest = minAnimatedRate * slowWindowMs / 1000
+  const drawn = (/** @type {number} */ from) => frames.filter(time => time > from && time <= from + slowWindowMs).length
+  return drawn(now - 2 * slowWindowMs) < fewest && drawn(now - slowWindowMs) < fewest
+}
 
 /** A stable share in [0, 1) from a boat's id, a different one for each salt. @param {string} id @param {number} [salt] */
 export function idShare(id, salt = 0) {

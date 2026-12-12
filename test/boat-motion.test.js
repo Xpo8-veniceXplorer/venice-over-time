@@ -157,12 +157,16 @@ test('boats keep still on a device that cannot draw them often enough once the m
   const every = (/** @type {number} */ ms, /** @type {number} */ from, /** @type {number} */ until) =>
     Array.from({ length: Math.floor((until - from) / ms) }, (_, i) => from + (i + 1) * ms)
   // A display drawing 60 times a second keeps them moving; software drawing 5 times a second stops them.
-  assert.equal(tooSlowToAnimate(every(1000 / 60, 0, 3000), 3000, 0), false)
-  assert.equal(tooSlowToAnimate(every(200, 0, 3000), 3000, 0), true)
-  // The first two seconds after the boats begin moving are not judged, nor a rate just at the limit.
-  assert.equal(tooSlowToAnimate(every(200, 0, 1900), 1900, 0), false)
-  assert.equal(tooSlowToAnimate(every(1000 / minAnimatedRate, 0, 3000).map(time => time - 1), 3000, 0), false)
-  // One long task on a capable device does not stop them.
-  const stalled = [...every(1000 / 60, 0, 1000), ...every(1000 / 60, 1900, 3000)]
-  assert.equal(tooSlowToAnimate(stalled, 3000, 0), false)
+  assert.equal(tooSlowToAnimate(every(1000 / 60, 0, 5000), 5000, 0), false)
+  assert.equal(tooSlowToAnimate(every(200, 0, 5000), 5000, 0), true)
+  // The first four seconds after the boats begin moving are not judged, nor a rate just at the limit.
+  assert.equal(tooSlowToAnimate(every(200, 0, 3900), 3900, 0), false)
+  assert.equal(tooSlowToAnimate(every(1000 / minAnimatedRate, 0, 5000).map(time => time - 1), 5000, 0), false)
+  // A single long stall on a capable device, even straddling two windows, does not stop them.
+  for (const [from, until] of [[2000, 3700], [2500, 4200], [3000, 4700]]) {
+    const stalled = [...every(1000 / 60, 0, from), ...every(1000 / 60, until, 6000)]
+    for (let now = 4000; now <= 6000; now += 100) {
+      assert.equal(tooSlowToAnimate(stalled.filter(time => time <= now), now, 0), false, `${from}–${until} at ${now}`)
+    }
+  }
 })
