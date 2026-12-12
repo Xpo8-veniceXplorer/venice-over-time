@@ -67,14 +67,9 @@ export function mountPeople(map, scene, { record, people }, origin, scale, { gra
     const form = record.activities[activity].form
     const records = placements.map(placement => {
       const anchor = MercatorCoordinate.fromLngLat(placement.coordinate)
-      transform.position.set((anchor.x - origin.x) / scale, (origin.y - anchor.y) / scale, ground?.(placement.coordinate) ?? 0)
-      // The figure faces along its model y axis; a bearing turns it clockwise from north.
-      transform.rotation.z = MathUtils.degToRad(-placement.bearing)
-      transform.scale.setScalar(anchor.meterInMercatorCoordinateUnits() / scale)
-      transform.updateMatrix()
       const evidence = personEvidence(record, placement)
-      return { x: anchor.x, y: anchor.y, matrix: transform.matrix.clone(), evidence,
-        colour: grade ? new Color(gradeColors[personGrade(evidence, grade)] ?? '#8a8a8a') : undefined }
+      return { x: anchor.x, y: anchor.y, anchor, placement, matrix: /** @type {import('three').Matrix4 | undefined} */ (undefined),
+        evidence, colour: grade ? new Color(gradeColors[personGrade(evidence, grade)] ?? '#8a8a8a') : undefined }
     })
     const material = new MeshStandardMaterial({ vertexColors: !grade, roughness: 1, flatShading: true })
     const mesh = new InstancedMesh(figureGeometry(form), material, records.length)
@@ -84,6 +79,21 @@ export function mountPeople(map, scene, { record, people }, origin, scale, { gra
     mesh.userData.people = []
     scene.add(mesh)
     batches.push({ mesh, records, visible: /** @type {typeof records} */ ([]) })
+  }
+
+  /** A person's matrix, made the first time they show: the relief's ground is costly to read, and most people of a
+   * lagoon edition never come near the centre. @param {(typeof batches)[number]['records'][number]} item */
+  function matrixOf(item) {
+    if (!item.matrix) {
+      const { anchor, placement } = item
+      transform.position.set((anchor.x - origin.x) / scale, (origin.y - anchor.y) / scale, ground?.(placement.coordinate) ?? 0)
+      // The figure faces along its model y axis; a bearing turns it clockwise from north.
+      transform.rotation.z = MathUtils.degToRad(-placement.bearing)
+      transform.scale.setScalar(anchor.meterInMercatorCoordinateUnits() / scale)
+      transform.updateMatrix()
+      item.matrix = transform.matrix.clone()
+    }
+    return item.matrix
   }
 
   let last = ''
@@ -101,9 +111,9 @@ export function mountPeople(map, scene, { record, people }, origin, scale, { gra
       const { mesh, records, visible } = batch
       const shown = near ? records.filter(({ x, y }) => (anchor.x - x) ** 2 + (anchor.y - y) ** 2 <= reach * reach) : []
       if (shown.length === visible.length && shown.every((item, i) => item === visible[i])) continue
-      shown.forEach(({ matrix, colour }, i) => {
-        mesh.setMatrixAt(i, matrix)
-        if (colour) mesh.setColorAt(i, colour)
+      shown.forEach((item, i) => {
+        mesh.setMatrixAt(i, matrixOf(item))
+        if (item.colour) mesh.setColorAt(i, item.colour)
       })
       batch.visible = shown
       mesh.count = shown.length
