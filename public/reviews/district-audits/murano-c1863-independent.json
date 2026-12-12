@@ -734,6 +734,128 @@
         }
       },
       "decision": "passed"
+    },
+    {
+      "run": "murano-c1863-recheck-c060a12c",
+      "round": 3,
+      "date": "2026-12-12",
+      "reviewer": "Independent final re-check, round 3 (Claude Opus 5.5)",
+      "reviewedHead": "c060a12cc85490eccb88783c9d0b73238468dc3b",
+      "previousHead": "134d5e6c42ee08fab85c3b0b5b8856efd9b8bd00",
+      "bakedHead": "c060a12cc85490eccb88783c9d0b73238468dc3b",
+      "commitsReviewed": [
+        "3221fca72",
+        "c060a12cc"
+      ],
+      "status": "passed",
+      "method": {
+        "en": "Round 3 re-check of the fixes listed for this area–edition only, under the plan’s rule to fix what failed, not the batch: no fresh sample, and the rest of the sample stands. I read the diffs of 134d5e6c4..c060a12cc (36c3e0007, 4642a5314, c1f26a98a, 3221fca72, 363251fd9, the merge of origin/main at 21f45c296, which touches only CI, the rights register and its check, and the re-bake c060a12cc) and compared the two bakes: every feature of every layer in the 332 city tiles that changed, with each evidence ID resolved to its record in tile-evidence.json at its own head, the z12–z14 shore tiles of every edition, public/city/revisions.geojson, the roof chunks and the island stock. I rendered the bell tower’s card through the reader’s featureCard in English and Italian in c. 1863. For the clock clause I read p. 93 of Rahtgens (1903) in the Internet Archive item sdonatozumurano00rahtgoog twice: as the page image the item’s viewer serves (leaf n109) and in the item’s original PDF (page 110 of the file), rendered at 300 dpi, and measured fig. 96 against its scale bar. The edition’s scene, models and tiles are unchanged, so I took no new view of it.",
+        "it": "Riverifica del terzo turno limitata alle correzioni indicate per questa area–edizione, secondo la regola del piano di correggere ciò che non ha superato la verifica e non l’intero lotto: nessuna nuova estrazione, e il resto del campione resta valido. Ho letto le differenze di 134d5e6c4..c060a12cc (36c3e0007, 4642a5314, c1f26a98a, 3221fca72, 363251fd9, l’unione di origin/main in 21f45c296, che tocca solo la CI, il registro dei diritti e il suo controllo, e la rigenerazione c060a12cc) e confrontato le due rigenerazioni: ogni elemento di ogni livello nelle 332 tessere della città cambiate, con ogni ID di evidenza ricondotto al suo record in tile-evidence.json al proprio commit, le tessere di riva z12–z14 di ogni edizione, public/city/revisions.geojson, i blocchi dei tetti e lo stock insulare. Ho generato la scheda del campanile con featureCard del lettore in inglese e in italiano nel 1863 circa. Per l’inciso sull’orologio ho letto la p. 93 di Rahtgens (1903) nell’elemento dell’Internet Archive sdonatozumurano00rahtgoog due volte: come immagine di pagina servita dal visore dell’elemento (foglio n109) e nel PDF originale dell’elemento (pagina 110 del file), reso a 300 dpi, e ho misurato la fig. 96 sulla sua scala grafica. La scena, i modelli e le tessere dell’edizione sono invariati, perciò non ne ho ripreso una nuova vista."
+      },
+      "results": [
+        {
+          "feature": "murano-donato-campanile",
+          "attribute": "appearance",
+          "decision": "pass",
+          "finding": {
+            "en": "Round 2’s nit is fixed in substance: the clock clause no longer says the scan omits the elevation. The item’s original PDF carries figs. 96–99 whole on p. 93, at 1:250 with a scale bar from 0 to 40 m, and fig. 96, the east elevation, shows the stepped plinth, three storeys of blind arcades, a small bracket over the door, the belfry’s three arches, the cube with its arched frieze and the pyramid roof, and no clock. It is the only face drawn, as the clause says, and the model uses none of its levels: the model’s belfry cornice tops out at 35.85 m and its eaves at 39.6 m, and its roof rises 5.4 m to 45 m (src/murano-donato-editions.js). Leaving out the clock of 1673, which Rahtgens records on p. 92 (“1673 wurde die Uhr im Turm untergebracht”), stays right. The source’s limits in src/murano-evidence.js say the same; the cards do not show them.",
+            "it": "Il rilievo minore del secondo turno è corretto nella sostanza: l’inciso sull’orologio non dice più che la scansione omette il prospetto. Il PDF originale dell’elemento porta a p. 93 le figg. 96–99 complete, in scala 1:250 con una scala grafica da 0 a 40 m, e la fig. 96, il prospetto est, mostra lo zoccolo a gradini, tre piani di arcate cieche, una piccola mensola sopra la porta, le tre arcate della cella, il dado con il suo fregio ad archetti e il tetto a piramide, e nessun orologio. È l’unico lato rappresentato, come dice l’inciso, e il modello non ne usa alcuna quota: la cornice della cella del modello arriva a 35,85 m e la sua gronda a 39,6 m, e il suo tetto sale di 5,4 m fino a 45 m (src/murano-donato-editions.js). Non disegnare l’orologio del 1673, che Rahtgens registra a p. 92 («1673 wurde die Uhr im Turm untergebracht»), resta corretto. I limiti della fonte in src/murano-evidence.js dicono lo stesso; le schede non li mostrano."
+          },
+          "evidence": [
+            "src/murano-evidence.js, campanileRecord(), appearance, and the Rahtgens reference’s limits",
+            "featureCard(<edition>, \"murano-donato-campanile\") in English and Italian",
+            "https://archive.org/download/sdonatozumurano00rahtgoog/sdonatozumurano00rahtgoog.pdf, page 110 of the file (printed p. 93), rendered at 300 dpi",
+            "https://archive.org/details/sdonatozumurano00rahtgoog, p. 92",
+            "src/murano-donato-editions.js, campanile(): levels, eaves and campanileHeight"
+          ]
+        },
+        {
+          "feature": "bake comparison",
+          "attribute": "all",
+          "decision": "pass",
+          "finding": {
+            "en": "Between the two heads the only island features that differ in the city tiles are the Today walls of island-ctrn-e55fecc1-d72b-4b70-b856-4efb5776c127 (Torcello) and island-ctrn-d993b7d3-b36b-4544-a02e-33a29f6fb9ec (Murano), at slot 7 only: appearance C to D, with the new remnant record and the same geometry. No city feature differs. Every other changed tile differs only by evidence IDs renumbered by the two new records, whose content is otherwise identical. The roof chunks are unchanged. The shore tiles change only at z12 2187/1467, z13 4375/2934 and z14 8751/5869 in 1500, c. 1600 and c. 1729, the revisions only in minor-islands-battery-islands-1500 and -c1729, and the island stock only in those two walls’ appearance grade and modelRemnant flag. No Murano feature differs in c. 1863, and the Donato models are built from code that did not change, so the scene is unchanged.",
+            "it": "Fra i due commit gli unici elementi insulari diversi nelle tessere della città sono i muri di Oggi di island-ctrn-e55fecc1-d72b-4b70-b856-4efb5776c127 (Torcello) e di island-ctrn-d993b7d3-b36b-4544-a02e-33a29f6fb9ec (Murano), solo alla posizione 7: aspetto da C a D, con il nuovo record del residuo e la stessa geometria. Nessun elemento della città è diverso. Ogni altra tessera cambiata differisce solo per gli ID di evidenza rinumerati dai due nuovi record, il cui contenuto è per il resto identico. I blocchi dei tetti sono invariati. Le tessere di riva cambiano solo a z12 2187/1467, z13 4375/2934 e z14 8751/5869 nel 1500, nel 1600 circa e nel 1729 circa, le revisioni solo in minor-islands-battery-islands-1500 e -c1729, e lo stock insulare solo nel grado d’aspetto e nel contrassegno modelRemnant di quei due muri. Nessun elemento di Murano è diverso nel 1863 circa, e i modelli di San Donato sono costruiti da codice non cambiato, perciò la scena è invariata."
+          },
+          "evidence": [
+            "public/city/tiles at 134d5e6c4 and c060a12cc, the 332 changed tiles decoded with evidence IDs resolved",
+            "research/data/period-city/tile-evidence.json at both heads",
+            "public/city/shore/<edition>/{12,13,14} at both heads",
+            "public/city/revisions.geojson at both heads",
+            "research/data/period-city/island-stock.geojson.gz at both heads"
+          ]
+        }
+      ],
+      "remainingFailures": [],
+      "nits": [
+        {
+          "id": "Mc1863-R3-N1",
+          "record": "src/murano-evidence.js, the clock clause and the Rahtgens limits; research/notes/city/islands-murano.md; research/directory/gaps/islands-murano-build.json, islands-murano-build-campanile-storeys",
+          "finding": {
+            "en": "The clause, the source’s limits, the build note and the gap say p. 93 of the Internet Archive scan keeps the measured drawing. That holds for the item’s original PDF only. The page images that the cited archive.org link shows (the JP2 derivative, leaf n109) drop the grey figure layers: at p. 93 figs. 96 and 98 are blank and fig. 97 keeps only its belfry storey and roof apex, beside fig. 99 and the scale’s figures. That is why the scan was earlier said to omit the elevation, and a reader who follows the link still finds none.",
+            "it": "L’inciso, i limiti della fonte, la nota di costruzione e la lacuna dicono che la p. 93 della scansione dell’Internet Archive conserva il disegno misurato. Vale solo per il PDF originale dell’elemento. Le immagini di pagina che mostra il collegamento archive.org citato (il derivato JP2, foglio n109) perdono i livelli grigi delle figure: a p. 93 le figg. 96 e 98 sono bianche e la fig. 97 conserva solo il piano della cella e la punta del tetto, accanto alla fig. 99 e ai numeri della scala. Per questo la scansione era stata detta priva del prospetto, e chi segue il collegamento ancora non lo trova."
+          },
+          "fix": {
+            "en": "Name the PDF (https://archive.org/download/sdonatozumurano00rahtgoog/sdonatozumurano00rahtgoog.pdf, page 110 of the file) wherever p. 93’s drawing is cited, and say that the page images drop it.",
+            "it": "Nominare il PDF (https://archive.org/download/sdonatozumurano00rahtgoog/sdonatozumurano00rahtgoog.pdf, pagina 110 del file) ovunque si citi il disegno di p. 93, e dire che le immagini di pagina lo perdono."
+          }
+        },
+        {
+          "id": "Mc1863-R3-N2",
+          "record": "research/notes/city/islands-murano.md; research/directory/gaps/islands-murano-build.json, islands-murano-build-campanile-storeys",
+          "finding": {
+            "en": "The build note and the gap put the belfry cornice at about 37.4 m on the drawing, against the model’s 35.85 m. That reads the height from the scale bar’s zero, which fig. 96 draws about 1.9 m above its ground line (the zero tick 91 px above the ground line at 47.2 px a metre, on a 300 dpi render of the PDF). From the ground line, the datum of the model’s levels, the top of the belfry cornice is about 39.3 m, the eaves about 44.2 m and the apex about 46.0 m. The roof’s rise of about 1.8 m does not depend on the datum and stands. The gap is real, and larger than stated.",
+            "it": "La nota di costruzione e la lacuna pongono la cornice della cella a circa 37,4 m nel disegno, contro i 35,85 m del modello. Così l’altezza è letta dallo zero della scala grafica, che la fig. 96 disegna circa 1,9 m sopra la sua linea di terra (la tacca dello zero sta 91 px sopra la linea di terra, a 47,2 px per metro, in una resa del PDF a 300 dpi). Dalla linea di terra, il riferimento delle quote del modello, la sommità della cornice della cella sta a circa 39,3 m, la gronda a circa 44,2 m e la punta a circa 46,0 m. L’altezza del tetto, circa 1,8 m, non dipende dal riferimento ed è corretta. Lo scarto è reale, e maggiore di quanto detto."
+          },
+          "fix": {
+            "en": "Give the levels from fig. 96’s ground line (about 39.3 m for the belfry cornice, 44.2 m for the eaves and 46.0 m for the apex, against Rahtgens’ “rd. 45 m”), or name the datum used, in islands-murano.md and the gap, in both languages.",
+            "it": "Dare le quote dalla linea di terra della fig. 96 (circa 39,3 m per la cornice della cella, 44,2 m per la gronda e 46,0 m per la punta, contro i «rd. 45 m» di Rahtgens), o nominare il riferimento usato, in islands-murano.md e nella lacuna, in entrambe le lingue."
+          }
+        },
+        {
+          "id": "Mc1863-R3-N3",
+          "record": "research/notes/registers/islands-murano.md, Rahtgens; research/directory/gaps/islands-murano-build.json, settle; research/notes/city/islands-murano.md, the open questions",
+          "finding": {
+            "en": "Not changed by these commits: the register still says “The scan leaves the east elevation (fig. 96) blank, so no figure read places the clock of 1673”, which round 2 asked to correct, and the gap’s settle text and the build note’s list of open questions ask for an “uncut copy” of figs. 96–97, though the PDF’s figures are whole.",
+            "it": "Non cambiato da questi commit: il registro dice ancora «The scan leaves the east elevation (fig. 96) blank, so no figure read places the clock of 1673», che il secondo turno chiedeva di correggere, e il testo di risoluzione della lacuna e l’elenco delle questioni aperte della nota di costruzione chiedono una «copia integra» delle figg. 96–97, benché le figure del PDF siano complete."
+          },
+          "fix": {
+            "en": "Correct the register as the clause was corrected, and point the gap and the build note at the PDF in place of an uncut copy.",
+            "it": "Correggere il registro come è stato corretto l’inciso, e indirizzare la lacuna e la nota di costruzione al PDF al posto di una copia integra."
+          }
+        },
+        {
+          "id": "Mc1863-R3-N4",
+          "record": "research/data/islands/murano.json, editions 1846, c1863, c1886 and 1913, blockGroups plan-blocks",
+          "finding": {
+            "en": "Carried from round 2 (Mc1863-N1), not changed by these commits: in English the sentence still opens in lower case: “… single buildings. c. 1886 falls within the plan’s span; …”.",
+            "it": "Ripreso dal secondo turno (Mc1863-N1), non cambiato da questi commit: in inglese la frase comincia ancora con la minuscola: «… single buildings. c. 1886 falls within the plan’s span; …»."
+          },
+          "fix": {
+            "en": "Reword it to open with a capital, for example “The plan’s span covers c. 1886; …”.",
+            "it": "Riformularla in modo che cominci con la maiuscola, per esempio «The plan’s span covers c. 1886; …»."
+          }
+        }
+      ],
+      "visual": {
+        "browser": "Chromium 159.0.8154.6 headless via Playwright 1.65.1",
+        "viewport": {
+          "width": 1280,
+          "height": 800
+        },
+        "server": "npx vite preview on 127.0.0.1:4326 over npm run build at c060a12cc",
+        "pageLoads": 10,
+        "consoleErrors": 0,
+        "pageErrors": 0,
+        "failedRequests": 0,
+        "externalRequests": 0,
+        "cameraPaths": [],
+        "note": {
+          "en": "No view of this edition: the change is card text, read in both languages, and the edition’s tiles, roofs and models are unchanged. No console error, page error, failed request or request outside the local server in any of the 10 page loads of this round. Screenshots stayed in the system temp folder.",
+          "it": "Nessuna vista di questa edizione: la modifica è il testo della scheda, letto in entrambe le lingue, e le tessere, i tetti e i modelli dell’edizione sono invariati. Nessun errore di console o di pagina, nessuna richiesta fallita o esterna al server locale in alcuno dei 10 caricamenti di questo turno. Le schermate sono rimaste nella cartella temporanea di sistema."
+        }
+      },
+      "decision": "passed"
     }
   ]
 }
