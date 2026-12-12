@@ -25,7 +25,7 @@
   },
   "statusCounts": {
     "yes": 40,
-    "yes-c": 8,
+    "yes-c": 9,
     "probable": 2,
     "unknown": 15,
     "no": 4
@@ -210,6 +210,11 @@
       "title": "Michela Agazzi, ‘The Medieval Rialto’, in Layers of Venice (Edizioni Ca’ Foscari, 2023)",
       "url": "https://iris.unive.it/retrieve/feb91477-e2c6-42cc-9fa0-cd2145971ba6/AGAZZI_2023_RIALTO_978-88-6969-670-1-ch-02.pdf",
       "access": "Read by the c. 1050 and c. 1100 research; not reopened here."
+    },
+    "castagnetti-1992": {
+      "title": "Andrea Castagnetti, ‘Insediamenti e “populi”’, in Storia di Venezia I (Treccani, 1992)",
+      "url": "https://www.treccani.it/enciclopedia/insediamenti-e-populi_(Storia-di-Venezia)/",
+      "access": "Read by the c. 1050 research (n. 216: San Salvatore di Murano, built by the judge Domenico Mauro, in the sentence of April 1068, Ughelli V, coll. 1374–1375); not reopened here."
     },
     "lagoon-archipelago-c1000": {
       "title": "Rivoalto archipelago generator, c. 1000 and c. 1100",
@@ -1303,6 +1308,36 @@
       "placeId": "early-murano"
     },
     {
+      "id": "murano-san-salvatore",
+      "name": {
+        "en": "San Salvatore, Murano",
+        "it": "San Salvatore, Murano"
+      },
+      "c1100": {
+        "en": "Not drawn, although the church stood before 1068; a later continuity PR corrects c. 1100.",
+        "it": "Non disegnata, benché la chiesa esistesse prima del 1068; una successiva PR di continuità corregge il 1100."
+      },
+      "c1120": {
+        "en": "The church the judge Domenico Mauro built before April 1068 (Castagnetti, n. 216). Generic church with an 80 m disc at the locator medieval-murano-san-salvatore; the disc fills no open water.",
+        "it": "La chiesa fatta costruire dal giudice Domenico Mauro prima dell’aprile 1068 (Castagnetti, n. 216). Chiesa generica con un disco di 80 m al localizzatore medieval-murano-san-salvatore; il disco non colma acque aperte."
+      },
+      "c1160Note": {
+        "en": "Same; standing by October 1143 (Corner).",
+        "it": "Uguale; in piedi entro l’ottobre 1143 (Corner)."
+      },
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "date": "C"
+      },
+      "sourceIds": [
+        "castagnetti-1992",
+        "early-1050",
+        "early-medieval"
+      ],
+      "placeId": "early-murano"
+    },
+    {
       "id": "san-servolo",
       "name": {
         "en": "San Servolo",
@@ -2290,7 +2325,7 @@
       "name": "San Geminiano",
       "c1100": null,
       "c1120": "yes",
-      "evidence": "Burned 5 April 1106 with its houses (Annales Venetici breves, p. 70). The old church across the rio Batario from San Marco, on its west side, before Ziani’s move of 1172.",
+      "evidence": "Burned 5 April 1106 with its houses (Annales Venetici breves, p. 70). The church east of the rio Batario, before Ziani’s move of 1172.",
       "sourceIds": [
         "annales-venetici-breves",
         "early-settlement"
@@ -2545,6 +2580,27 @@
       }
     },
     {
+      "id": "murano-san-salvatore",
+      "name": "San Salvatore, Murano",
+      "c1100": null,
+      "c1120": "yes-c",
+      "evidence": "Built by the judge Domenico Mauro before the sentence of April 1068 (Ughelli V, coll. 1374–1375), known through Castagnetti’s summary (n. 216). c. 1100 lacks it although it stood before 1068.",
+      "sourceIds": [
+        "castagnetti-1992",
+        "early-1050",
+        "early-medieval"
+      ],
+      "locator": {
+        "coordinate": [
+          12.35511,
+          45.45816
+        ],
+        "method": "Feature medieval-murano-san-salvatore in early-medieval.json: a point on today’s Rio Terà San Salvador, which keeps the church’s name; position C. The same locator as the c. 1160 packet.",
+        "sourceId": "early-medieval",
+        "featureId": "medieval-murano-san-salvatore"
+      }
+    },
+    {
       "id": "santo-stefano-di-murano",
       "name": "Santo Stefano di Murano",
       "c1100": null,
@@ -2656,7 +2712,8 @@
             "san-lio",
             "santa-croce-di-luprio",
             "san-cipriano-di-murano",
-            "san-servolo"
+            "san-servolo",
+            "murano-san-salvatore"
           ],
           "notSelected": [
             "santa-scolastica",
@@ -2693,11 +2750,12 @@
             "santa-croce-di-luprio",
             "san-toma",
             "san-cipriano-di-murano",
-            "san-servolo"
+            "san-servolo",
+            "murano-san-salvatore"
           ],
           "note": {
-            "en": "21 rows join the 26 discs of c. 1100, for 47. San Geminiano and San Servolo were already drawn as churches from c. 1000. The Mendicoli, Raffaele and San Basilio discs lie outside the west-Dorsoduro zone without houses (centre 386 m or more from its centre, radius 300 m), and San Tomà’s overlaps only the Frari–San Tomà ponds zone, which holds for c. 1000 only.",
-            "it": "21 righe si aggiungono ai 26 dischi del 1100 circa, per 47. San Geminiano e San Servolo erano già disegnate come chiese dal 1000 circa. I dischi dei Mendicoli, del Raffaele e di San Basilio restano fuori dalla zona senza case di Dorsoduro occidentale (centro a 386 m o più dal suo centro, raggio 300 m), e quello di San Tomà tocca solo la zona degli stagni dei Frari e di San Tomà, valida solo per il 1000 circa."
+            "en": "22 rows join the 26 discs of c. 1100, for 48. San Geminiano and San Servolo were already drawn as churches from c. 1000. The Murano discs of San Cipriano and San Salvatore fill no open water. The Mendicoli, Raffaele and San Basilio discs lie outside the west-Dorsoduro zone without houses (centre 386 m or more from its centre, radius 300 m), and San Tomà’s overlaps only the Frari–San Tomà ponds zone, which holds for c. 1000 only.",
+            "it": "22 righe si aggiungono ai 26 dischi del 1100 circa, per 48. San Geminiano e San Servolo erano già disegnate come chiese dal 1000 circa. I dischi di Murano, San Cipriano e San Salvatore, non colmano acque aperte. I dischi dei Mendicoli, del Raffaele e di San Basilio restano fuori dalla zona senza case di Dorsoduro occidentale (centro a 386 m o più dal suo centro, raggio 300 m), e quello di San Tomà tocca solo la zona degli stagni dei Frari e di San Tomà, valida solo per il 1000 circa."
           }
         },
         {
@@ -2714,8 +2772,8 @@
         {
           "id": "gradenigo-canal-front",
           "text": {
-            "en": "The Gradenigo canal front of July 1051 at the north end of the market block on the Grand Canal, as the c. 1050 packet defines it (houses.parameters.c1050.marketCanalFront). Where it overlaps the c. 1100 stall rows, the overlapped stalls are dropped and the count reported.",
-            "it": "Il fronte sul canale dei Gradenigo del luglio 1051 all’estremità settentrionale dell’isolato del mercato sul Canal Grande, come lo definisce il pacchetto del 1050 circa (houses.parameters.c1050.marketCanalFront). Dove si sovrappone alle file di bancarelle del 1100, le bancarelle sovrapposte sono tolte e il numero riportato."
+            "en": "The Gradenigo canal front of July 1051 at the north end of the market block on the Grand Canal, as the c. 1050 packet defines it (houses.parameters.c1120.marketCanalFront). Where it overlaps the c. 1100 stall rows, the overlapped stalls are dropped and the count reported.",
+            "it": "Il fronte sul canale dei Gradenigo del luglio 1051 all’estremità settentrionale dell’isolato del mercato sul Canal Grande, come lo definisce il pacchetto del 1050 circa (houses.parameters.c1120.marketCanalFront). Dove si sovrappone alle file di bancarelle del 1100, le bancarelle sovrapposte sono tolte e il numero riportato."
           },
           "grades": {
             "position": "C",
@@ -3052,8 +3110,8 @@
       {
         "id": "new-discs",
         "text": {
-          "en": "The 21 new discs fill the archipelago’s marsh with made ground at +0.45 m, as at c. 1100, and fill no open water.",
-          "it": "I 21 nuovi dischi colmano le barene dell’arcipelago con terreno di riporto a +0,45 m, come nel 1100, e non colmano acque aperte."
+          "en": "The 22 new discs fill the archipelago’s marsh with made ground at +0.45 m, as at c. 1100, and fill no open water.",
+          "it": "I 22 nuovi dischi colmano le barene dell’arcipelago con terreno di riporto a +0,45 m, come nel 1100, e non colmano acque aperte."
         },
         "grades": {
           "position": "C",
@@ -3072,8 +3130,8 @@
   },
   "fires": {
     "show": {
-      "en": "Each church named in the notices of 1106 and 1117 carries its date of fire in its record. How it appears is governed by its own parish or landmark row: San Marco keeps its detailed model, a held row such as Santa Scolastica stays held, and the other parish churches stand as generic churches, whose volume marks the parish church’s presence, not an intact building. The fires appear in the edition note.",
-      "it": "Ogni chiesa nominata nelle notizie del 1106 e del 1117 porta la data dell’incendio nella sua scheda. Il suo aspetto dipende dalla propria riga di parrocchia o di monumento: San Marco conserva il modello di dettaglio, una riga sospesa come Santa Scolastica resta sospesa e le altre chiese parrocchiali sono chiese generiche, il cui volume indica la presenza della chiesa parrocchiale, non un edificio intatto. Gli incendi compaiono nella nota dell’edizione."
+      "en": "Each church named in the notices of 1106 and 1117 stands as a generic church with its date of fire in its record; the volume marks the parish church’s presence, not an intact building. The fires appear in the edition note.",
+      "it": "Ogni chiesa nominata nelle notizie del 1106 e del 1117 è una chiesa generica con la data dell’incendio nella sua scheda; il volume indica la presenza della chiesa parrocchiale, non un edificio intatto. Gli incendi compaiono nella nota dell’edizione."
     },
     "doNotShow": {
       "en": "No burned-area outline, ruin, scorch or rebuilt form: the notices name churches and their neighbourhoods but give no boundary, and no rebuilding date was found except the palace’s use in 1116.",

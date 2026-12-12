@@ -77,6 +77,11 @@
       "url": "https://www.treccani.it/enciclopedia/espressioni-d-arte-i-principali-monumenti-architettonici_(Storia-di-Venezia)/",
       "access": "Full text read online, 12 December 2026."
     },
+    "castagnetti-1992": {
+      "title": "Andrea Castagnetti, ‘Insediamenti e “populi”’, in Storia di Venezia I (Treccani, 1992)",
+      "url": "https://www.treccani.it/enciclopedia/insediamenti-e-populi_(Storia-di-Venezia)/",
+      "access": "Read through the c. 1050 packet (research/data/early-1050.json, anchor murano-san-salvatore), n. 216: San Salvatore of Murano built by the judge Domenico Mauro before the sentence of April 1068."
+    },
     "agazzi-2023": {
       "title": "Michela Agazzi, ‘The Medieval Rialto’, in Layers of Venice (Edizioni Ca’ Foscari, 2023)",
       "url": "https://iris.unive.it/retrieve/feb91477-e2c6-42cc-9fa0-cd2145971ba6/AGAZZI_2023_RIALTO_978-88-6969-670-1-ch-02.pdf",
@@ -225,7 +230,7 @@
     "early-1120": {
       "title": "Venice c. 1120 (packet)",
       "url": "research/data/early-1120.json",
-      "access": "Repository file, read 12 December 2026 during its review round. The baseline: parish rows and locators, the 47 church discs, the Gradenigo canal front, the salt pans."
+      "access": "Repository file, read 12 December 2026 during its review round. The baseline: parish rows and locators, the 48 church discs, the Gradenigo canal front, the salt pans."
     },
     "early-1050": {
       "title": "Venice c. 1050 (packet)",
@@ -334,6 +339,23 @@
     }
   },
   "anchors": [
+    {
+      "id": "murano-san-salvatore-1068",
+      "label": {
+        "en": "San Salvatore di Murano, built by the judge Domenico Mauro",
+        "it": "San Salvatore di Murano, fatto costruire dal giudice Domenico Mauro"
+      },
+      "earliest": 1068,
+      "latest": 1068,
+      "primaryRecord": "Sentence of April 1068 (Ughelli V, coll. 1374–1375)",
+      "sourceIds": [
+        "castagnetti-1992",
+        "early-1050"
+      ],
+      "grade": "C",
+      "secondaryOnly": false,
+      "note": "Built before 1068 (Castagnetti, n. 216), as the c. 1050 packet records (anchor murano-san-salvatore). The church carries forward from c. 1120."
+    },
     {
       "id": "atrium-1102",
       "label": {
@@ -661,8 +683,8 @@
     {
       "id": "murano-san-salvatore-1143",
       "label": {
-        "en": "San Salvatore of Murano already standing",
-        "it": "San Salvatore di Murano già esistente"
+        "en": "San Salvatore of Murano still standing, a later confirmation",
+        "it": "San Salvatore di Murano ancora esistente, conferma successiva"
       },
       "earliest": 1143,
       "latest": 1143,
@@ -671,7 +693,8 @@
         "corner-murano"
       ],
       "grade": "C",
-      "secondaryOnly": true
+      "secondaryOnly": true,
+      "note": "Corner: built by Domenico Moro before his great-grandson’s gift of October 1143. A later confirmation of the church recorded before April 1068."
     },
     {
       "id": "templars-1144",
@@ -1672,12 +1695,12 @@
         "it": "Le parrocchie di Murano e San Cipriano"
       },
       "c1120": {
-        "en": "Santa Maria, and San Cipriano as a generic church without houses; Santo Stefano unknown.",
-        "it": "Santa Maria, e San Cipriano come chiesa generica senza case; Santo Stefano incerto."
+        "en": "Santa Maria; San Salvatore, built before 1068; San Cipriano, a generic church without houses; Santo Stefano unknown.",
+        "it": "Santa Maria; San Salvatore, costruito prima del 1068; San Cipriano, chiesa generica senza case; Santo Stefano incerto."
       },
       "c1160": {
-        "en": "Discs at San Martino (by April 1137) and San Salvatore (by October 1143), with San Cipriano as at c. 1120 (no houses). Santo Stefano stays unknown, as at c. 1120. Santa Maria degli Angeli (1187) absent.",
-        "it": "Dischi a San Martino (entro l’aprile 1137) e San Salvatore (entro l’ottobre 1143), con San Cipriano come nel 1120 circa (senza case). Santo Stefano resta incerto, come nel 1120 circa. Santa Maria degli Angeli (1187) assente."
+        "en": "A disc at San Martino (by April 1137). San Salvatore (before 1068, still standing in 1143) and San Cipriano (no houses) as at c. 1120. Santo Stefano stays unknown, as at c. 1120. Santa Maria degli Angeli (1187) absent.",
+        "it": "Un disco a San Martino (entro l’aprile 1137). San Salvatore (prima del 1068, ancora esistente nel 1143) e San Cipriano (senza case) come nel 1120 circa. Santo Stefano resta incerto, come nel 1120 circa. Santa Maria degli Angeli (1187) assente."
       },
       "c1200": {
         "en": "The same, with Santa Maria degli Angeli.",
@@ -1689,9 +1712,11 @@
         "date": "C"
       },
       "sourceIds": [
+        "castagnetti-1992",
         "corner-murano",
-        "early-medieval",
-        "early-1120"
+        "early-1050",
+        "early-1120",
+        "early-medieval"
       ],
       "placeId": "early-murano"
     },
@@ -3094,19 +3119,22 @@
     {
       "id": "murano-san-salvatore",
       "name": "San Salvatore, Murano",
-      "c1120": null,
+      "c1120": "yes-c",
       "c1160": "yes-c",
-      "evidence": "Standing by October 1143 (Corner).",
+      "evidence": "Built by the judge Domenico Mauro before the sentence of April 1068 (Castagnetti, n. 216, as in the c. 1050 packet); standing by October 1143 (Corner). Carried from c. 1120. Yes (C): both records are known through secondary summaries.",
       "sourceIds": [
-        "corner-murano"
+        "castagnetti-1992",
+        "corner-murano",
+        "early-1050",
+        "early-1120"
       ],
       "locator": {
         "coordinate": [
           12.35511,
           45.45816
         ],
-        "method": "Feature medieval-murano-san-salvatore in early-medieval.json.",
-        "sourceId": "early-medieval",
+        "method": "As in early-1120.json: feature medieval-murano-san-salvatore in early-medieval.json, a point on today’s Rio Terà San Salvador, which keeps the church’s name; position C.",
+        "sourceId": "early-1120",
         "featureId": "medieval-murano-san-salvatore"
       }
     },
@@ -3220,15 +3248,15 @@
         {
           "id": "c1120-ground",
           "text": {
-            "en": "All c. 1120 ground: the c. 1100 ground less the Luprio salt pans, the 47 discs of c. 1120, the market block with its stall rows and the Gradenigo canal front, the San Silvestro vineyard, the forum and mint locators, and the Castello salt pans.",
-            "it": "Tutto il terreno del 1120 circa: il terreno del 1100 circa meno le saline di Luprio, i 47 dischi del 1120 circa, l’isolato del mercato con le sue file di bancarelle e il fronte sul canale dei Gradenigo, la vigna di San Silvestro, i localizzatori del foro e della zecca e le saline di Castello."
+            "en": "All c. 1120 ground: the c. 1100 ground less the Luprio salt pans, the 48 discs of c. 1120, the market block with its stall rows and the Gradenigo canal front, the San Silvestro vineyard, the forum and mint locators, and the Castello salt pans.",
+            "it": "Tutto il terreno del 1120 circa: il terreno del 1100 circa meno le saline di Luprio, i 48 dischi del 1120 circa, l’isolato del mercato con le sue file di bancarelle e il fronte sul canale dei Gradenigo, la vigna di San Silvestro, i localizzatori del foro e della zecca e le saline di Castello."
           }
         },
         {
           "id": "church-discs",
           "text": {
-            "en": "Disc of 80 m around each selected church: the 47 of c. 1120 and 11 more that the records place between 1120 and 1160, 58 in all, 52 of them in the Rialto group.",
-            "it": "Disco di 80 m attorno a ogni chiesa selezionata: le 47 del 1120 circa e altre 11 che i documenti collocano fra il 1120 e il 1160, 58 in tutto, di cui 52 nel gruppo di Rialto."
+            "en": "Disc of 80 m around each selected church: the 48 of c. 1120 and 10 more that the records place between 1120 and 1160, 58 in all, 52 of them in the Rialto group.",
+            "it": "Disco di 80 m attorno a ogni chiesa selezionata: le 48 del 1120 circa e altre 10 che i documenti collocano fra il 1120 e il 1160, 58 in tutto, di cui 52 nel gruppo di Rialto."
           },
           "eligibleStatuses": [
             "yes",
@@ -3316,8 +3344,7 @@
             "santi-filippo-e-giacomo",
             "san-matteo-di-rialto",
             "san-luca",
-            "murano-san-martino",
-            "murano-san-salvatore"
+            "murano-san-martino"
           ],
           "radiusM": 80,
           "grades": {
@@ -3328,14 +3355,13 @@
         {
           "id": "new-hamlets",
           "text": {
-            "en": "A new church whose disc meets no c. 1120 disc on its own bank (centres 160 m or more apart) founds a hamlet at the working density of 14 per ha: Santa Ternita (254 m from San Lorenzo), San Daniele (201 m from San Pietro di Castello) and Santa Maria della Carità (171 m from Sant’Agnese; San Vidal’s disc, 159 m away, is across the Grand Canal). San Salvatore of Murano (177 m from Santa Maria) founds one only where the Murano nucleus of c. 1100 does not hold its ground nearer. The other seven extend the hamlet of the nearest c. 1120 church: San Stae (145 m, Mater Domini), San Giovanni Grisostomo (153 m, Santi Apostoli), San Matteo (102 m, San Giovanni Elemosinario), San Luca (61 m, San Paternian), Santa Maria in Broglio (69 m, San Moisè), Santi Filippo e Giacomo (41 m, San Teodoro) and San Martino of Murano (88 m, Santa Maria). Distances between the locators of this packet.",
-            "it": "Una chiesa nuova il cui disco non incontra alcun disco del 1120 circa sulla stessa riva (centri a 160 m o più) fonda un abitato alla densità di lavoro di 14 per ha: Santa Ternita (254 m da San Lorenzo), San Daniele (201 m da San Pietro di Castello) e Santa Maria della Carità (171 m da Sant’Agnese; il disco di San Vidal, a 159 m, è oltre il Canal Grande). San Salvatore di Murano (177 m da Santa Maria) ne fonda uno solo dove il nucleo di Murano del 1100 circa non tiene il terreno più vicino. Le altre sette estendono l’abitato della chiesa del 1120 circa più vicina: San Stae (145 m, Mater Domini), San Giovanni Grisostomo (153 m, Santi Apostoli), San Matteo (102 m, San Giovanni Elemosinario), San Luca (61 m, San Paternian), Santa Maria in Broglio (69 m, San Moisè), Santi Filippo e Giacomo (41 m, San Teodoro) e San Martino di Murano (88 m, Santa Maria). Distanze fra i localizzatori di questo pacchetto."
+            "en": "A new church whose disc meets no c. 1120 disc on its own bank (centres 160 m or more apart) founds a hamlet at the working density of 14 per ha: Santa Ternita (254 m from San Lorenzo), San Daniele (201 m from San Pietro di Castello) and Santa Maria della Carità (171 m from Sant’Agnese; San Vidal’s disc, 159 m away, is across the Grand Canal). The other seven extend the hamlet of the nearest c. 1120 church: San Stae (145 m, Mater Domini), San Giovanni Grisostomo (153 m, Santi Apostoli), San Matteo (102 m, San Giovanni Elemosinario), San Luca (61 m, San Paternian), Santa Maria in Broglio (69 m, San Moisè), Santi Filippo e Giacomo (41 m, San Teodoro) and San Martino of Murano (88 m, Santa Maria). Distances between the locators of this packet.",
+            "it": "Una chiesa nuova il cui disco non incontra alcun disco del 1120 circa sulla stessa riva (centri a 160 m o più) fonda un abitato alla densità di lavoro di 14 per ha: Santa Ternita (254 m da San Lorenzo), San Daniele (201 m da San Pietro di Castello) e Santa Maria della Carità (171 m da Sant’Agnese; il disco di San Vidal, a 159 m, è oltre il Canal Grande). Le altre sette estendono l’abitato della chiesa del 1120 circa più vicina: San Stae (145 m, Mater Domini), San Giovanni Grisostomo (153 m, Santi Apostoli), San Matteo (102 m, San Giovanni Elemosinario), San Luca (61 m, San Paternian), Santa Maria in Broglio (69 m, San Moisè), Santi Filippo e Giacomo (41 m, San Teodoro) e San Martino di Murano (88 m, Santa Maria). Distanze fra i localizzatori di questo pacchetto."
           },
           "ids": [
             "santa-ternita",
             "san-daniele",
-            "santa-maria-della-carita",
-            "murano-san-salvatore"
+            "santa-maria-della-carita"
           ],
           "grades": {
             "position": "C",
@@ -3407,8 +3433,8 @@
         {
           "id": "lagoon",
           "text": {
-            "en": "As at c. 1120: Torcello, Murano, Ammiana and San Servolo, with no houses at San Cipriano or San Servolo; New Malamocco a label only. Murano gains the discs of San Martino and San Salvatore. The c. 1200 groups by Murano’s churches are not carried as such, since Santo Stefano stays unknown as at c. 1120.",
-            "it": "Come nel 1120 circa: Torcello, Murano, Ammiana e San Servolo, senza case a San Cipriano né a San Servolo; Malamocco nuova solo un’etichetta. Murano acquista i dischi di San Martino e San Salvatore. I gruppi del 1200 circa presso le chiese di Murano non sono riportati come tali, perché Santo Stefano resta incerto come nel 1120 circa."
+            "en": "As at c. 1120: Torcello, Murano, Ammiana and San Servolo, with no houses at San Cipriano or San Servolo; New Malamocco a label only. Murano gains the disc of San Martino; San Salvatore’s disc stands from c. 1120. The c. 1200 groups by Murano’s churches are not carried as such, since Santo Stefano stays unknown as at c. 1120.",
+            "it": "Come nel 1120 circa: Torcello, Murano, Ammiana e San Servolo, senza case a San Cipriano né a San Servolo; Malamocco nuova solo un’etichetta. Murano acquista il disco di San Martino; quello di San Salvatore esiste dal 1120 circa. I gruppi del 1200 circa presso le chiese di Murano non sono riportati come tali, perché Santo Stefano resta incerto come nel 1120 circa."
           },
           "grades": {
             "position": "C",
@@ -3670,8 +3696,8 @@
       {
         "id": "church-disc-fill",
         "text": {
-          "en": "The 11 new discs fill marsh with made ground at +0.45 m where they meet it, outside the absent zones, and fill no open water.",
-          "it": "Gli 11 nuovi dischi colmano la barena con terreno di riporto a +0,45 m dove la incontrano, fuori dalle zone escluse, e non colmano acque aperte."
+          "en": "The 10 new discs fill marsh with made ground at +0.45 m where they meet it, outside the absent zones, and fill no open water.",
+          "it": "I 10 nuovi dischi colmano la barena con terreno di riporto a +0,45 m dove la incontrano, fuori dalle zone escluse, e non colmano acque aperte."
         },
         "grade": "C position, D outline"
       },
@@ -3865,8 +3891,8 @@
     },
     "c1160Indicative": {
       "text": {
-        "en": "Indicative only (D), for the builder to replace with the computed counts: c. 1160 adds to the c. 1120 total three new hamlets of 1–2 ha each at 14 per ha (about 40–85 households), a fourth on Murano only if its ground is free, and less than that again on the seven extension discs. On the c. 1100 base of 1,837 households and c. 1120’s 21 new discs, the archipelago would draw roughly 2,000–2,500 households, between c. 1100 and the c. 1200 block groups.",
-        "it": "Solo indicativo (D), da sostituire con i conteggi calcolati: il 1160 circa aggiunge al totale del 1120 circa tre nuovi abitati di 1–2 ha ciascuno a 14 per ha (circa 40–85 nuclei familiari), un quarto a Murano solo se il terreno è libero, e meno di altrettanto sui sette dischi di estensione. Sulla base dei 1.837 nuclei del 1100 circa e dei 21 nuovi dischi del 1120 circa, l’arcipelago conterebbe circa 2.000–2.500 nuclei familiari, fra il 1100 circa e i gruppi di isolati del 1200 circa."
+        "en": "Indicative only (D), for the builder to replace with the computed counts: c. 1160 adds to the c. 1120 total three new hamlets of 1–2 ha each at 14 per ha (about 40–85 households), and less than that again on the seven extension discs. On the c. 1100 base of 1,837 households and c. 1120’s 22 new discs, the archipelago would draw roughly 2,000–2,500 households, between c. 1100 and the c. 1200 block groups.",
+        "it": "Solo indicativo (D), da sostituire con i conteggi calcolati: il 1160 circa aggiunge al totale del 1120 circa tre nuovi abitati di 1–2 ha ciascuno a 14 per ha (circa 40–85 nuclei familiari), e meno di altrettanto sui sette dischi di estensione. Sulla base dei 1.837 nuclei del 1100 circa e dei 22 nuovi dischi del 1120 circa, l’arcipelago conterebbe circa 2.000–2.500 nuclei familiari, fra il 1100 circa e i gruppi di isolati del 1200 circa."
       },
       "grade": "D"
     },
@@ -3877,7 +3903,7 @@
       "early-1120"
     ],
     "c1120": {
-      "note": "Draws the 26 nuclei of c. 1100 plus the hamlets on its 21 new discs; its counts come from the c. 1120 build."
+      "note": "Draws the 26 nuclei of c. 1100 plus the hamlets on its 22 new discs; its counts come from the c. 1120 build."
     }
   },
   "editionNotes": {
