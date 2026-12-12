@@ -338,11 +338,38 @@ const rii = { edition: '1846', types: kinds, underWay: { rio: { count: [1, 3, 5]
 test('a boat under way is placed only where it has a route, and the next place is tried instead', () => {
   const world = network
   const { boats, stats, routes } = placeBoats(rii, world)
-  assert.deepEqual(stats.underWay, { rio: 3, rioPlaced: 3 })
+  assert.deepEqual(stats.underWay, { rio: 3, rioPlaced: 3, rioTypes: { gondola: [3, 3] } })
   assert.deepEqual(stats.routes, { rio: 3, rioStill: 0 })
   // One boat in each rio that runs through, none in the blind one, and each with its route.
   assert.deepEqual(boats.map(boat => Math.round((boat.y - 4) / 40)).sort(), [-1, 0, 1])
   for (const boat of boats) checkRoute(routes[boat.id], boat, world.water, [])
+})
+
+test('the longer type takes the wide rii first, and each type keeps to its quota of the mix, short where room runs out', () => {
+  // Five rii run 120 m between two basins: two 8 m wide, room for a barge or a sandolo, and three 3 m wide, room for a
+  // sandolo alone.
+  const wide = [-40, 40]
+  const narrow = [-80, 0, 80]
+  const rio = (x, y) => x >= 0 && x <= 120 && (wide.some(y0 => y >= y0 && y <= y0 + 8) || narrow.some(y0 => y >= y0 && y <= y0 + 3))
+  const world = {
+    water: (x, y) => rio(x, y) || ((x >= -100 && x < 0 || x > 120 && x <= 220) && y >= -120 && y <= 120), blocked: () => false,
+    areaAt: () => 'castello', nearestArea: () => 'castello',
+    shores: [...wide.map(y0 => [y0, y0 + 8]), ...narrow.map(y0 => [y0, y0 + 3])].flatMap(banks => banks.map(y => [[0, y], [120, y]])),
+  }
+  const types = {
+    barge: { form: { hull: 'flat', lengthM: 16, beamM: 3, speedKmh: 3 } },
+    sandolo: { form: { hull: 'flat', lengthM: 7, beamM: 1.4, speedKmh: 4.5 } },
+  }
+  // Of five boats, three barges and two sandoli: the two wide rii hold two barges, and the third goes short rather
+  // than handing its place to a third sandolo.
+  const mixed = { edition: '1846', types, underWay: { rio: { count: [1, 5, 9], mix: { sandolo: 0.4, barge: 0.6 } }, ...grade } }
+  const { boats, stats, routes } = placeBoats(mixed, world)
+  assert.deepEqual(stats.underWay, { rio: 5, rioPlaced: 4, rioTypes: { sandolo: [2, 2], barge: [2, 3] } })
+  const inRio = (boat, starts, width) => starts.some(y0 => boat.y > y0 && boat.y < y0 + width)
+  for (const boat of boats) {
+    assert.ok(routes[boat.id], boat.id + ' has no route')
+    assert.ok(boat.type === 'barge' ? inRio(boat, wide, 8) : inRio(boat, narrow, 3), `${boat.id} (${boat.type}) lies at y ${boat.y}`)
+  }
 })
 
 test('only an edition whose every type under way has a speed places its boats under way by their routes', () => {
