@@ -3,7 +3,7 @@ import test from 'node:test'
 import { readFileSync } from 'node:fs'
 import { checkSampledEaves } from '../scripts/check-sampled-eaves.mjs'
 import { buildIndex, githubBase, headingSlug, noteFile, noteLink, renderNote, researchAssets } from '../scripts/research-page.mjs'
-import { coveringFiles, fileCovers, filterGaps, filterSources, matchesQuery, parseRoute, reviewStatus, routeHref } from '../src/research/model.js'
+import { coveringFiles, fileCovers, filterGaps, filterSources, isLanding, matchesQuery, parseRoute, reviewStatus, routeHref } from '../src/research/model.js'
 
 const fixture = {
   editions: ['1500', 'c1729', '1846'].map(id => ({ id, label: { en: id, it: id } })),
@@ -27,6 +27,13 @@ test('routes keep their filters and name their page', () => {
   assert.deepEqual([parseRoute('?ae=giudecca%2F1846').page, parseRoute('?ae=giudecca%2F1846').id], ['ae', 'giudecca/1846'])
   assert.equal(routeHref({ note: 'research/notes/a.md', q: '', show: 0 }), '?note=research%2Fnotes%2Fa.md')
   assert.equal(routeHref({}), '?')
+})
+
+test('only the bare directory address is the front page', () => {
+  for (const search of ['', '?', '?show=2', '?q=&era='])
+    assert.ok(isLanding(search), search)
+  for (const search of ['?tab=sources', '?q=rialto', '?era=1500', '?district=castello', '?type=map', '?status=archive', '?place=arsenale', '?source=https%3A%2F%2Fa.org', '?ae=giudecca%2F1846', '?note=research%2Fnotes%2Fa.md'])
+    assert.ok(!isLanding(search), search)
 })
 
 test('search ignores accents and case and needs every word', () => {

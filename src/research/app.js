@@ -3,12 +3,13 @@
 import '@fontsource-variable/roboto'
 import './research.css'
 import { copy } from './copy.js'
+import { dateArt, placeArt } from './art.js'
 import { evidenceAttributes } from '../evidence-editions.js'
 import { contact, repository } from '../contribute.js'
 import { illustration } from '../markup.js'
 import { eraBands, timelinePositions } from '../timeline.js'
 import {
-  areaMapQuery, byHolder, coveringFiles, fileCovers, filterFiles, filterGaps, filterPlaces, filterSources, httpUrl, parseRoute, placeSources, routeHref,
+  areaMapQuery, byHolder, coveringFiles, fileCovers, filterFiles, filterGaps, filterPlaces, filterSources, httpUrl, isLanding, parseRoute, placeSources, routeHref,
   placeTrail, readQuery, searchRoute, sourceUse, submissionHref, submissionMail, tabs, yearPosition,
 } from './model.js'
 
@@ -19,6 +20,10 @@ const t = copy[locale]
 const mapPath = root + (locale === 'it' ? '/it/' : '/')
 const pageSize = 50
 const early = ['421', 'c540', 'c700', 'c840', 'c1000', 'c1100', 'c1200', 'c1346']
+const featuredSource = 'https://www.clevelandart.org/art/1949.565'
+const featuredPlaces = ['ponte-di-rialto', 'campanile-di-san-marco', 'ghetto-novo', 'early-torcello', 'santa-maria-della-salute', 'arsenale']
+const searchIcon = '<svg class="search__icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>'
+const arrow = '<svg class="link__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>'
 const copyTexts = new Map()
 /** @type {any} */
 let index
@@ -67,7 +72,8 @@ function dateFilter(route, dateHref) {
   return `<div class="dates" role="group" aria-label="${h(t.dates)}">${group(t.lagoon, index.editions.filter(era => early.includes(era.id)))}${group(t.city, index.editions.filter(era => !early.includes(era.id)))}</div>`
 }
 
-const filters = route => ({ tab: route.tab === 'sources' ? '' : route.tab, q: route.q, era: route.era, district: route.district, type: route.type, status: route.status, exact: route.exact })
+// Links name their tab, so clearing every filter keeps the catalogue rather than returning to the front page.
+const filters = route => ({ tab: route.tab, q: route.q, era: route.era, district: route.district, type: route.type, status: route.status, exact: route.exact })
 
 function pills(label, current, options, key, route) {
   return `<div class="pills" role="group" aria-label="${h(label)}"><span class="pills__label">${h(label)}</span>${[['', t.all], ...options].map(([value, text]) =>
@@ -239,12 +245,78 @@ function browse(typed) {
     ${(form => form ? `<p class="card__form"><span>${h(edition(form.edition))} · ${h(local(form.form))}</span>${gradeRow(form.grades)}</p>` : '')(place.forms.find(form => form.edition === (route.era || reading.era)) ?? place.forms.at(-1))}</a>`).join('')}</div></section>` : ''
   return `<main class="page"><p class="eyebrow">${h(t.directory)}</p><h1 class="title">${h(t.title)}</h1><p class="lede">${h(t.lede)}</p>
     <div class="stat-row">${counts()}</div>
-    <form class="search" role="search" data-search><svg class="search__icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    <form class="search" role="search" data-search>${searchIcon}
       <input class="search__input" type="search" name="q" value="${h(typed.q)}" placeholder="${h(t.search)}" aria-label="${h(t.search)}" autocomplete="off"></form>
     <p class="search__hint">${h(t.searchHint)}</p>${readAs}
     ${tab === 'places' ? '' : dateFilter(route, dateHref)}${tab === 'places' ? '' : districts}
-    <nav class="tabs" aria-label="${h(t.sections)}">${tabs.map(name => `<a class="tab" href="${h(routeHref({ ...filters(typed), tab: name === 'sources' ? '' : name, type: '', status: '' }))}" aria-current="${name === tab ? 'page' : 'false'}">${h(t.tabs[name])}<span class="tab__count">${h(tabCount(name))}</span></a>`).join('')}</nav>
+    <nav class="tabs" aria-label="${h(t.sections)}">${tabs.map(name => `<a class="tab" href="${h(routeHref({ ...filters(typed), tab: name, type: '', status: '' }))}" aria-current="${name === tab ? 'page' : 'false'}">${h(t.tabs[name])}<span class="tab__count">${h(tabCount(name))}</span></a>`).join('')}</nav>
     ${pinned}${body}</main>`
+}
+
+/** The front page at /research/, after mockups/research-v2/2-directory.html: ways in by date, place, area and open question. */
+function landing() {
+  const l = t.landing
+  const num = n => n.toLocaleString(locale === 'it' ? 'it-IT' : 'en-GB')
+  const more = (href, label) => `<a class="link" href="${h(href)}">${h(label)}${arrow}</a>`
+  const lagoon = index.editions.filter(era => early.includes(era.id)), city = index.editions.filter(era => !early.includes(era.id))
+  const span = list => l.range(shortLabel(list[0].id), shortLabel(list.at(-1).id))
+
+  const source = index.sources.find(item => item.url === featuredSource)
+  const stats = [[index.notes.length, t.stats.notes, routeHref({ tab: 'notes', type: 'note' })], [index.datasets.length, t.stats.datasets, routeHref({ tab: 'notes', type: 'dataset' })],
+    [index.sources.length, t.stats.sources, routeHref({ tab: 'sources' })], [index.places.length, t.stats.places, '#places'], [index.gaps.length, t.stats.questions, '#questions']]
+  const hero = `<section class="hero"><div>
+      <p class="eyebrow">${h(t.directory)}</p><h1 class="hero__title">${h(t.title)}</h1><p class="hero__intro">${h(l.intro)}</p>
+      <ul class="statsline">${stats.map(([n, label, href]) => `<li><a href="${h(href)}"><b>${num(n)}</b> ${h(label)}</a></li>`).join('')}</ul>
+      <form class="search search--big" role="search" data-search>${searchIcon}<input class="search__input" type="search" name="q" placeholder="${h(l.search)}" aria-label="${h(l.search)}" autocomplete="off"></form>
+      <p class="tries"><span>${h(l.try)}</span>${['rialto 1500', 'de barbari', 'campanile', 'ASVE_MA_001971'].map(q => `<a href="${h(routeHref({ tab: 'sources', q }))}">${h(q)}</a>`).join('<span class="tries__sep" aria-hidden="true">·</span>')}<small>${h(l.tryHint)}</small></p>
+    </div>${source ? `<a class="fsrc" href="${h(routeHref({ source: source.url }))}"><span class="fsrc__art">${editionThumb('1500')}</span>
+      <span class="fsrc__cap"><small class="fsrc__label">${h(l.featuredSource)}</small><b>${h(source.title)}</b>
+      <small>${h([[source.creator, source.date].filter(Boolean).join(', '), source.holder, l.featuredUse + ', ' + t.citedCount(source.citedBy.length)].join(' · '))}</small></span></a>` : ''}</section>`
+
+  const frame = era => `<a class="frm" href="${h(routeHref({ tab: 'sources', era: era.id }))}"><span class="frm__th">${era.thumbnail || era.id === 'today' ? editionThumb(era.id) : dateArt[era.year < 1000 ? 'lagoon' : era.year < 1500 ? 'medieval' : 'print']}</span>
+    <b>${h(shortLabel(era.id))}</b><small>${h(local(era.title))}</small></a>`
+  const group = (label, list) => `<div class="film__group" style="--n:${list.length}"><p class="film__era"><b>${h(label)}</b>${h(span(list))}</p><div class="film__frames">${list.map(frame).join('')}</div></div>`
+  const dates = `<section class="block"><div class="block-head"><h2>${h(l.datesTitle)}</h2>${more(routeHref({ tab: 'areas' }), t.tabs.areas)}<p>${h(l.datesNote(index.editions.length))}</p></div>
+    <div class="film"><div class="film__inner">${group(t.lagoon, lagoon)}${group(t.city, city)}</div></div></section>`
+
+  const [lead, ...others] = featuredPlaces.map(id => index.places.find(place => place.id === id)).filter(Boolean)
+  const dateList = place => { const list = place.observations.map(item => local(item.dateLabel) || String(item.year)); return list.length > 3 ? l.range(list[0], list.at(-1)) : list.join(', ') }
+  const ticks = place => {
+    const years = place.observations.map(item => item.year), first = years[0], last = years.at(-1)
+    const at = year => ((year - first) / (last - first || 1) * 100).toFixed(1) + '%'
+    return `<span class="ticks" aria-hidden="true">${years.map((year, k) => `<i${k ? '' : ' class="on"'} style="left:${at(year)}"></i>`).join('')}<em class="ticks__first">${first}</em>${last !== first ? `<em class="ticks__last">${last}</em>` : ''}</span>`
+  }
+  const places = `<section id="places"><div class="block-head"><h2>${h(l.placesTitle)}</h2>${more(routeHref({ tab: 'places' }), l.allPlaces(index.places.length))}</div>
+    ${lead ? `<a class="feature" href="${h(routeHref({ place: lead.id }))}"><span class="feature__art">${placeArt[lead.id] ?? ''}</span><div>
+      <small class="feature__where">${h(lead.district)}</small><h3>${h(lead.name)}</h3>${lead.aliases.length ? `<small class="feature__aka">${h(lead.aliases.join(' · '))}</small>` : ''}
+      <p class="feature__facts">${h(l.featureFacts(lead.observations.length, lead.forms.filter(form => form.state !== 'absent').length, index.gaps.filter(gap => gap.places?.includes(lead.id)).length))}</p>
+      ${lead.observations.length ? ticks(lead) : ''}<span class="link">${h(l.openPlace)}${arrow}</span></div></a>` : ''}
+    <div class="places">${others.map(place => `<a class="pl" href="${h(routeHref({ place: place.id }))}"><span class="pl__th">${placeArt[place.id] ?? ''}</span>
+      <span><b>${h(place.name)}</b><small>${h([place.district, dateList(place)].filter(Boolean).join(' · '))}</small></span></a>`).join('')}</div></section>`
+
+  const keys = new Set(index.areaEditions.map(item => item.key))
+  const rows = index.areas.map(item => ({ item, eras: index.editions.filter(era => keys.has(item.id + '/' + era.id)).map(era => era.id) })).filter(row => row.eras.length)
+  const dots = (item, list) => list.map(era => `<i${keys.has(item.id + '/' + era.id) ? ' class="on"' : ''}></i>`).join('')
+  const accepted = index.areaEditions.filter(item => item.status === 'passed').length
+  const areas = `<section><div class="block-head"><h2>${h(l.areasTitle)}</h2><span class="muted">${h(l.areasCount(rows.length))}</span></div>
+    <ul class="areas">${rows.map(({ item, eras }) => `<li><a href="${h(routeHref({ ae: item.id + '/' + eras.at(-1) }))}"><span>${h(local(item.name))}</span>
+      <span class="dots" style="--lagoon:${lagoon.length};--city:${city.length}" aria-hidden="true">${dots(item, lagoon)}<i class="dots__gap"></i>${dots(item, city)}</span><span class="areas__n">${h(l.datesCount(eras.length))}</span></a></li>`).join('')}</ul>
+    <p class="area-key">${h(l.areaKey(index.editions.length))} ${h(t.accepted(accepted, index.areaEditions.length))}.</p></section>`
+
+  const statuses = ['source', 'archive', 'contested', 'rights']
+  const count = status => index.gaps.filter(gap => gap.status === status).length
+  const card = gap => {
+    const href = gap.places?.length ? routeHref({ place: gap.places[0] }) + '#questions' : gap.areaEditions.length ? routeHref({ ae: gap.areaEditions[0] }) : routeHref({ tab: 'questions', status: gap.status })
+    return `<article class="qcard"><div class="qcard__head">${tag(t.priority(gap.work.priority))}${gapStatus(gap.status)}${gap.areaEditions.slice(0, 2).map(key => `<a class="tag tag--date" href="${h(routeHref({ ae: key }))}">${h(aeLabel(key))}</a>`).join('')}${gap.areaEditions.length > 2 ? tag('+' + (gap.areaEditions.length - 2)) : ''}</div>
+      <p class="qcard__text">${h(local(gap.text))}</p><p class="qcard__settle"><b>${h(t.settle)}:</b> ${h(local(gap.settle))}</p>
+      <p class="qcard__foot">${gap.holder ? `<span>${h(t.holder)}: ${h(gap.holder)}</span>` : ''}<span>${h(t.checked)} · <time>${h(gap.work.checked)}</time></span>${more(href, l.readQuestion)}</p></article>`
+  }
+  const questions = `<section class="band" id="questions"><div class="landing__wrap"><div class="block-head"><h2>${h(t.tabs.questions)}<span class="block-head__n">${num(index.gaps.length)}</span></h2>${more(routeHref({ tab: 'questions' }), t.allQuestions)}<p>${h(l.questionsNote)}</p></div>
+    <div class="qbar" role="img" aria-label="${h(statuses.map(status => count(status) + ' · ' + t.gapStatus[status]).join(', '))}">${statuses.map(status => `<i class="q--${status}" style="flex:${count(status)}"></i>`).join('')}</div>
+    <div class="qtypes">${statuses.map(status => `<a class="qtype" href="${h(routeHref({ tab: 'questions', status }))}"><span class="qtype__top"><span class="qtype__dot q--${status}"></span><b>${h(t.gapStatus[status])}</b><span class="qtype__num">${num(count(status))}</span></span><p>${h(l.questionTypes[status])}</p></a>`).join('')}</div>
+    <div class="qfeat">${index.gaps.filter(gap => gap.work?.priority).sort((a, b) => a.work.priority - b.work.priority).slice(0, 2).map(card).join('')}</div></div></section>`
+
+  return `<main class="landing"><div class="landing__wrap">${hero}${dates}<div class="block duo">${places}${areas}</div></div>${questions}</main>`
 }
 
 const tabCount = name => ({ sources: index.sources.length, notes: index.notes.length + index.datasets.length, places: index.places.length, questions: index.gaps.length, areas: index.areaEditions.length })[name].toLocaleString(locale === 'it' ? 'it-IT' : 'en-GB')
@@ -538,7 +610,8 @@ function render() {
   copyTexts.clear()
   document.title = t.research + ' · ' + t.brand
   const page = route.page === 'note' ? filePage('note', route.id) : route.page === 'dataset' ? filePage('dataset', route.id)
-    : route.page === 'place' ? (route.view === 'trail' ? trailPage(route.id, route) : placePage(route.id)) : route.page === 'ae' ? areaPage(route.id) : browse(route)
+    : route.page === 'place' ? (route.view === 'trail' ? trailPage(route.id, route) : placePage(route.id)) : route.page === 'ae' ? areaPage(route.id)
+      : isLanding(location.search) ? landing() : browse(route)
   const search = document.activeElement instanceof HTMLInputElement && document.activeElement.name === 'q' ? document.activeElement.selectionStart : null
   mount.innerHTML = header() + page + footer()
   if (search !== null) {
@@ -565,7 +638,7 @@ mount.addEventListener('input', event => {
   const input = event.target
   if (!(input instanceof HTMLInputElement) || input.name !== 'q') return
   clearTimeout(typing)
-  typing = setTimeout(() => navigate(routeHref({ ...filters(parseRoute(location.search)), q: input.value, exact: '' }), { replace: true, scroll: false }), 180)
+  typing = setTimeout(() => navigate(routeHref({ ...filters(parseRoute(location.search)), q: input.value, exact: '' }), { replace: !isLanding(location.search), scroll: false }), 180)
 })
 mount.addEventListener('submit', event => {
   event.preventDefault()
