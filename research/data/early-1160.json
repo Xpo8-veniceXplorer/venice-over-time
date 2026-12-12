@@ -1213,7 +1213,7 @@
         12.3378,
         45.4342
       ],
-      "coordinateMethod": "The San Geminiano locator of early-settlement.json, as at c. 1120 (Percivaldi 2024; walls and burials on the north side of the Piazza), ±50 m. The c. 1120 note calls it the church east of the rio Batario; landforms.py, Italian Wikipedia and di Lenardo et al. put it beyond (west of) the rio, which this packet follows. The locator is the same either way.",
+      "coordinateMethod": "The San Geminiano locator of early-settlement.json, as at c. 1120 (Percivaldi 2024; walls and burials on the north side of the Piazza), ±50 m. The c. 1120 packet and this packet read it as west of the rio Batario, with landforms.py, Italian Wikipedia and di Lenardo et al. The locator is the same either way.",
       "sourceIds": [
         "annales-venetici-breves-70",
         "di-lenardo-2025",
@@ -3968,13 +3968,6 @@
       "text": {
         "en": "How far the market had spread beyond the c. 1100 block towards the rivus Magadessus by 1156, and how many stalls stood then.",
         "it": "Fin dove il mercato si fosse esteso oltre l’isolato del 1100 circa verso il rivus Magadessus entro il 1156, e quante botteghe vi fossero allora."
-      }
-    },
-    {
-      "id": "san-geminiano-side",
-      "text": {
-        "en": "Whether the old San Geminiano stood east of the rio Batario, as the c. 1120 note says, or beyond it to the west, as this packet reads its sources.",
-        "it": "Se l’antico San Geminiano sorgesse a est del rio Batario, come dice la nota del 1120 circa, o oltre il rio a ovest, come questo pacchetto legge le sue fonti."
       }
     }
   ],

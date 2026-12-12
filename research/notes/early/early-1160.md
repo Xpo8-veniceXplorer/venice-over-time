@@ -216,7 +216,7 @@ The title follows the house style of naming the edition’s new landmark after t
 - **The Crociferi.** “A century before” the sale of 1254 gives about 1154, which cannot be placed on either side of 1160. Not drawn by default.
 - **Fra Paolino’s plan.** Temanza titled it a plan of about the middle of the 12th century, and Schulz reads it as a copy of a plan of the 1140s ([c. 1200 note](early-1200-1346.md#fra-paolinos-plan)). It is not used for c. 1160: each church is dated by its own record.
 - **First Rialto bridge.** 1173 or c. 1180; neither falls in this edition.
-- **Which side of the rio Batario the old San Geminiano stood on.** The [c. 1120 note](early-1120.md) calls it the church east of the rio. `landforms.py` leaves the rio’s gap between San Geminiano’s ground and the ducal ground to its east, Italian Wikipedia puts the church beyond the rio from the square, and di Lenardo et al. place it in the middle of the later Piazza. This note reads it as west of the rio. The locator, and so the scene, is the same either way.
+- **Which side of the rio Batario the old San Geminiano stood on.** The [c. 1120 note](early-1120.md) and this note both read it as west of the rio. `landforms.py` leaves the rio’s gap between San Geminiano’s ground and the ducal ground to its east, Italian Wikipedia puts the church beyond the rio from the square, and di Lenardo et al. place it in the middle of the later Piazza. No source read puts it east of the rio. The locator, and so the scene, is the same either way.
 
 ## Gaps
 
