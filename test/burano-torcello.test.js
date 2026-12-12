@@ -1,7 +1,9 @@
 import assert from 'node:assert/strict'
 import { readFileSync, readdirSync } from 'node:fs'
 import test from 'node:test'
+import { VectorTile } from '@mapbox/vector-tile'
 import maplibregl from 'maplibre-gl'
+import Pbf from 'pbf'
 import { Box3, Mesh } from 'three'
 import { featureEvidence } from '../src/city-evidence.js'
 import { landmarkDefinitions } from '../src/city-landmarks.js'
@@ -211,6 +213,32 @@ test('San Martino’s church of 1500 is a locator with its own record and no foo
   const { features } = JSON.parse(readFileSync(new URL('../public/city/revisions.geojson', import.meta.url), 'utf8'))
   const locator = features.find(({ properties }) => properties.id === id)
   assert.deepEqual(locator.properties, { id, kind: 'site-locator', first: 0, last: 0, area: 'burano-torcello' })
+})
+
+test('ground covers the base map’s pond on the Torcello baptistery site in every edition before 1997', () => {
+  // OpenStreetMap way 1563057420, mapped as water on 28 September 2026, which the base water carries back
+  // (public/reviews/district-audits/burano-torcello-1500-independent.json, failures). c. 1600 draws c. 1729's surfaces.
+  const layer = new VectorTile(new Pbf(Uint8Array.from(readFileSync(new URL('../public/modern/14/8757/5861.pbf', import.meta.url))))).layers.water
+  const pond = Array.from({ length: layer.length }, (_, index) => layer.feature(index)).find(feature => feature.properties.id === 1563057420)
+  assert.ok(pond, 'the base water still holds the pond')
+  const [ring] = pond.toGeoJSON(8757, 5861, 14).geometry.coordinates
+  for (const era of ['1500', 'c1729', '1846', 'c1863', 'c1886', '1913']) {
+    const cover = (input.editions[era].surfaces ?? []).filter(({ kind, geometry }) => kind === 'land' && geometry.type === 'Polygon' &&
+      ring.every(point => insideRing(point, geometry.coordinates[0]) &&
+        Math.min(...geometry.coordinates[0].slice(1).map((corner, k) => segment(point, geometry.coordinates[0][k], corner))) > 1))
+    assert.equal(cover.length, 1, era)
+    const [{ grades, note }] = cover
+    assert.deepEqual(grades, { position: 'C', footprint: 'C', height: 'N', roof: 'N', appearance: 'C', date: 'C' }, era)
+    assert.match(note.en, /1563057420/, era)
+    assert.match(note.it, /elemento OpenStreetMap 1563057420/, era)
+    assert.ok(input.editions[era].sources.some(({ url }) => url === 'https://www.openstreetmap.org/way/1563057420'), era)
+  }
+  // c. 1600 takes c. 1729's ground, since no c. 1600 decision reverts it (scripts/period_city/c1600.py, island_sites).
+  const { islands } = JSON.parse(readFileSync(new URL('../research/data/period-city/c1600-build.json', import.meta.url), 'utf8'))
+  const decisions = [...Object.values(islands.events['burano-torcello'] ?? {}), ...Object.values(islands.unlisted?.['burano-torcello'] ?? {})]
+  assert.ok(!decisions.some(row => row.surfaces?.includes('torcello-baptistery-site')))
+  // 1997 keeps the water: the August 1996 orthophoto shows the site dark, as water would be.
+  assert.ok(!(input.editions['1997'].surfaces ?? []).some(({ kind }) => kind === 'land'))
 })
 
 test('an island surface keeps its own grades in each edition, and flat ground has no height or roof', () => {

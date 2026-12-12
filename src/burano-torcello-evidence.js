@@ -103,6 +103,10 @@ const sources = {
     bi('CC BY-SA 4.0', 'CC BY-SA 4.0')),
   towerOutline: source('bt-osm-san-martino-tower', 'OpenStreetMap · San Martino bell tower, Burano (way 176657615)', 'OpenStreetMap',
     'https://www.openstreetmap.org/way/176657615', bi('Standing outline', 'Sagoma attuale'), osm),
+  towerCatalogue: source('bt-san-martino-tower-iccd', 'Catalogo generale dei beni culturali · campanile di San Martino, Burano (0500242651)',
+    'Ministero della cultura', 'https://w3id.org/arco/resource/ArchitecturalOrLandscapeHeritage/0500242651',
+    bi('Construction about the first half of the 17th century, restoration 1703–1714 (after De Biasi 1994, p. 119)',
+      'Costruzione nella prima metà circa del Seicento, restauro 1703–1714 (da De Biasi 1994, p. 119)')),
   report: source('bt-patriarcato-2023', 'Lionello and Romaro · San Martino bell tower, Burano, proposal card 249 (2023)', 'Patriarcato di Venezia',
     'https://www.patriarcatovenezia.it/ufficio-amministrativo/wp-content/uploads/sites/8/2023/08/scheda-di-proposta-progettuale-249.pdf',
     bi('Technical report with the survey card from Lionello’s study of the Venetian campanili (2011); the lean’s measurement is undated', 'Relazione tecnica con la scheda di rilievo dallo studio di Lionello sui campanili veneziani (2011); la misura dello strapiombo non è datata')),
@@ -178,7 +182,7 @@ export function buranoTorcelloEvidence(eraId, id) {
   if (id === sanMartinoId) {
     const footprint = today ? 'B' : 'C'
     const notes = {
-      position: bi('The church’s surveyed footprint (Edifici del Veneto), which OpenStreetMap way 176657474 matches.', 'L’impronta rilevata della chiesa (Edifici del Veneto), cui corrisponde la via OpenStreetMap 176657474.'),
+      position: bi('The church’s surveyed footprint (Edifici del Veneto), which OpenStreetMap way 176657474 matches.', 'L’impronta rilevata della chiesa (Edifici del Veneto), cui corrisponde l’elemento OpenStreetMap 176657474.'),
       footprint: today ? bi('The surveyed footprint, updated 2010.', 'L’impronta rilevata, aggiornata al 2010.')
         : bi('The standing church is the one rebuilt in the late 16th century and reconsecrated in 1645, so its surveyed footprint is carried back to this edition.', 'La chiesa attuale è quella ricostruita alla fine del XVI secolo e riconsacrata nel 1645, perciò la sua impronta rilevata è riportata a questa edizione.'),
       height: bi('Latin cross with three naves and a transept under an unfinished gabled front with a higher centre. The model takes the middle half of the plan as the nave, with walls to 14 m eaves and a 22° gable, and lean-to aisles from 10.5 m, as on the Torcello cathedral model of a plan of similar size. No measured height is registered: inferred (C).',
@@ -199,8 +203,8 @@ export function buranoTorcelloEvidence(eraId, id) {
   const earlier = state === 'earlier-tower'
   const leaning = state.startsWith('leaning')
   const finial = state.endsWith('-angel') ? 'angel' : state.endsWith('-cross') ? 'cross' : ''
-  const conflict = bi('Wikipedia dates the standing tower to 1703–1714 and attributes it to Andrea Tirali, and the 2023 report calls it 18th-century; Marra (1970) calls it 16th-century. Either date puts it before c. 1729, so the dispute does not change what this edition draws (open question islands-burano-torcello-campanile-date).',
-    'Wikipedia data il campanile attuale al 1703–1714 e lo attribuisce ad Andrea Tirali, e la relazione del 2023 lo dice settecentesco; Marra (1970) lo dice cinquecentesco. Entrambe le date lo pongono prima del 1729 circa, perciò la controversia non cambia ciò che questa edizione disegna (questione aperta islands-burano-torcello-campanile-date).')
+  const readings = bi('The heritage catalogue (ICCD 0500242651) dates the standing tower’s construction to about the first half of the 17th century and its restoration to 1703–1714, the years Wikipedia gives with an attribution to Andrea Tirali; the 2023 report calls the tower 18th-century and Marra (1970) 16th-century.',
+    'Il catalogo dei beni culturali (ICCD 0500242651) data la costruzione del campanile attuale alla prima metà circa del Seicento e il restauro al 1703–1714, gli anni che Wikipedia indica attribuendolo ad Andrea Tirali; la relazione del 2023 lo dice settecentesco e Marra (1970) cinquecentesco.')
   const lean = leaning
     ? bi(`The tower leans as the survey card measures it: 1.699 m to the south over 26.44 m (tangent 0.0643) and 0.027 m to the west over 26.22 m, carried over its full height, so its top stands about ${(sanMartinoTower.height * sanMartinoLean.south).toFixed(1)} m south of its foot. The measurement is undated and Marra records no movement after the works of 1964–1965, so it serves 1997 and Today at C.${eraId === '1913' ? ' The photograph published in 1904 shows the lean (B for 1904); the lean worsened from the early 20th century, so carrying the later measurement to 1913 may overstate it (C).' : ''}`,
       `Il campanile pende come misura la scheda di rilievo: 1,699 m verso sud su 26,44 m (tangente 0,0643) e 0,027 m verso ovest su 26,22 m, applicati a tutta l’altezza, perciò la cima sta circa ${(sanMartinoTower.height * sanMartinoLean.south).toFixed(1).replace('.', ',')} m a sud del piede. La misura non è datata e Marra non registra movimenti dopo i lavori del 1964–1965, perciò vale per il 1997 e per oggi con grado C.${eraId === '1913' ? ' La fotografia pubblicata nel 1904 mostra la pendenza (B per il 1904); la pendenza peggiorò dall’inizio del Novecento, perciò riportare la misura successiva al 1913 può esagerarla (C).' : ''}`)
@@ -219,28 +223,28 @@ export function buranoTorcelloEvidence(eraId, id) {
     roof: bi('A tiled pavilion roof at 22°, the form the regional record gives the Torcello campanile, the lagoon’s surviving medieval tower (C).', 'Un tetto a padiglione in coppi di 22°, la forma che la scheda regionale dà al campanile di Torcello, la torre medievale superstite della laguna (C).'),
     appearance: bi('Brick, as the lagoon’s medieval towers (C).', 'Mattoni, come le torri medievali della laguna (C).'),
     date: eraId === 'c1600'
-      ? bi('The woodcut shows a bell tower at Burano on the horizon in 1500 (VPC 1231), carried forward to c. 1600 (C): Wikipedia dates the standing tower to 1703–1714 and the 2023 report calls it 18th-century. Marra (1970) calls the standing tower 16th-century; if he is right it stood in 1600 (open question islands-burano-torcello-campanile-date).',
-        'La xilografia mostra un campanile a Burano all’orizzonte nel 1500 (VPC 1231), riportato al 1600 circa (C): Wikipedia data il campanile attuale al 1703–1714 e la relazione del 2023 lo dice settecentesco. Marra (1970) dice cinquecentesco il campanile attuale; se ha ragione, esisteva nel 1600 (questione aperta islands-burano-torcello-campanile-date).')
-      : bi(`The woodcut shows a bell tower at Burano on the horizon (VPC 1231): its presence in 1500 is depicted (B). It is the predecessor of the present tower. ${conflict.en}`,
-        `La xilografia mostra un campanile a Burano all’orizzonte (VPC 1231): la presenza nel 1500 è raffigurata (B). È il predecessore della torre attuale. ${conflict.it}`),
+      ? bi(`The woodcut shows a bell tower at Burano on the horizon in 1500 (VPC 1231), carried forward to c. 1600 (C). ${readings.en} On the catalogue’s dates the standing tower may postdate 1600; if Marra is right, it stood by then.`,
+        `La xilografia mostra un campanile a Burano all’orizzonte nel 1500 (VPC 1231), riportato al 1600 circa (C). ${readings.it} Secondo le date del catalogo il campanile attuale può essere posteriore al 1600; se Marra ha ragione, esisteva già.`)
+      : bi(`The woodcut shows a bell tower at Burano on the horizon (VPC 1231): its presence in 1500 is depicted (B). It is the predecessor of the present tower. ${readings.en}`,
+        `La xilografia mostra un campanile a Burano all’orizzonte (VPC 1231): la presenza nel 1500 è raffigurata (B). È il predecessore della torre attuale. ${readings.it}`),
   } : {
-    position: bi('The centre of OpenStreetMap way 176657615 joined with the regional survey footprint it overlaps; the 2023 report finds its coordinates match the OpenStreetMap tower.', 'Il centro della via OpenStreetMap 176657615 unita all’impronta del rilievo regionale che sovrappone; la relazione del 2023 trova che le sue coordinate coincidono con la torre di OpenStreetMap.'),
+    position: bi('The centre of OpenStreetMap way 176657615 joined with the regional survey footprint it overlaps; the 2023 report finds its coordinates match the OpenStreetMap tower.', 'Il centro dell’elemento OpenStreetMap 176657615 unito all’impronta del rilievo regionale che sovrappone; la relazione del 2023 trova che le sue coordinate coincidono con la torre di OpenStreetMap.'),
     footprint: bi('A square of the report’s 6.20 m base on the faces of the mapped outline, with the rusticated base 0.2 m proud.', 'Un quadrato della base di 6,20 m della relazione sui lati della sagoma cartografata, con il basamento bugnato sporgente di 0,2 m.'),
     height: bi(`53 m in all, from the 2023 report and Marra (1970); not checked against a surface model, which does not cover Burano (C). ${lean.en}`,
       `53 m in tutto, dalla relazione del 2023 e da Marra (1970); non verificati su un modello delle superfici, che non copre Burano (C). ${lean.it}`),
     roof: bi(`A rusticated base about 3 m high, a shaft with pilasters, a bell chamber with two round-arched openings on each side under Istrian stone pediments and a brick spire (2023 report). The spire’s eight sides and the proportions of each stage are inferred (C).${finialNote.en}`,
       `Un basamento bugnato alto circa 3 m, una canna con lesene, una cella campanaria con due aperture a tutto sesto per lato sotto timpani in pietra d’Istria e una cuspide in mattoni (relazione del 2023). Gli otto lati della cuspide e le proporzioni di ogni ordine sono dedotti (C).${finialNote.it}`),
     appearance: bi('Brick with Istrian stone trim, as the 2023 report describes the tower.', 'Mattoni con finiture in pietra d’Istria, come la relazione del 2023 descrive la torre.'),
-    date: conflict,
+    date: bi(`${readings.en} On the catalogue’s dates it stood by c. 1729 (C).`, `${readings.it} Secondo le date del catalogo esisteva entro il 1729 circa (C).`),
   }
   const dated = eraId === '1913' ? [sources.photo1904] : []
   return record(id, bi('Burano · San Martino bell tower', 'Burano · Campanile di San Martino'), `CCCCC${earlier && eraId === '1500' ? 'B' : 'C'}`, notes, earlier ? {
     position: [sources.towerOutline], footprint: [sources.report], height: [sources.woodcut], roof: [sources.towerRecord], appearance: [sources.woodcut],
-    date: [sources.woodcut, sources.churchHistory, sources.marra],
+    date: [sources.woodcut, sources.towerCatalogue, sources.churchHistory, sources.report, sources.marra],
   } : {
     position: [sources.towerOutline, 'veneto-edifici-2010', sources.report], footprint: [sources.report, sources.towerOutline],
     height: [sources.report, sources.marra, ...dated], roof: [sources.report], appearance: [sources.report],
-    date: [sources.churchHistory, sources.report, sources.marra],
+    date: [sources.towerCatalogue, sources.churchHistory, sources.report, sources.marra],
   })
 }
 
