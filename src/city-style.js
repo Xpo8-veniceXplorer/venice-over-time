@@ -467,7 +467,7 @@ export function cityStyle(era, { cadastre = false, grade = '', tracings = false 
         type: 'fill-extrusion',
         source: 'buildings',
         'source-layer': 'buildings',
-        filter: scene ? ['all', walls, withoutIds(modelWallIds)] : walls,
+        filter: scene ? ['all', walls, withoutIds(modelWallIds, id)] : walls,
         paint: {
           'fill-extrusion-color': plain ? basilicaPaint('wall', dogesPalacePaint(id, 'wall', domesticWallPaint(id, ordinaryWallColour(id, wallColour))))
             : domesticWallPaint(id, ordinaryWallColour(id, wallColour)),
@@ -481,7 +481,7 @@ export function cityStyle(era, { cadastre = false, grade = '', tracings = false 
         type: 'fill-extrusion',
         source: 'buildings',
         'source-layer': 'buildings',
-        filter: ['all', dated, ['==', ['get', 'tier'], 'roof'], ...(scene ? [withoutIds(modelRoofIds)] : [])],
+        filter: ['all', dated, ['==', ['get', 'tier'], 'roof'], ...(scene ? [withoutIds(modelRoofIds, id)] : [])],
         paint: {
           'fill-extrusion-color': plain ? basilicaPaint('roof', dogesPalacePaint(id, 'roof', roofColour)) : roofColour,
           'fill-extrusion-height': ['step', ['zoom'], ['get', 'height'], 15, ['+', ['get', 'base'], 0.04]],
@@ -521,7 +521,7 @@ export function cityStyle(era, { cadastre = false, grade = '', tracings = false 
         type: 'fill-extrusion',
         source: 'buildings',
         'source-layer': 'buildings',
-        filter: ['all', dated, ['==', ['get', 'tier'], 'ridge'], ...(scene ? [withoutIds(modelRoofIds)] : [])],
+        filter: ['all', dated, ['==', ['get', 'tier'], 'ridge'], ...(scene ? [withoutIds(modelRoofIds, id)] : [])],
         minzoom: 14.5,
         maxzoom: 15,
         paint: {

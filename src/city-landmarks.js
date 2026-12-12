@@ -8,9 +8,9 @@ import { redentore, salute, sanStae } from './landmark-churches.js'
 import { fondaco } from './landmark-fondaco.js'
 import { fondacoTurchiEdition, fondacoTurchiLandmark } from './fondaco-turchi-c1863.js'
 import { scalziDefinition } from './landmark-scalzi.js'
-import { medievalProcuratie, procuratie1500Anchor, procuratie1500Bearing, procuratie1500Id } from './landmark-procuratie.js'
+import { medievalProcuratie, procuratie1500Anchor, procuratie1500Bearing, procuratie1500Id, procuratieToday } from './landmark-procuratie.js'
 import { alaNapoleonica1886Landmark, alaNapoleonicaLandmark } from './landmark-ala-napoleonica.js'
-import { clockTower1500 } from './landmark-clock-tower.js'
+import { clockTower1500, clockTowerToday } from './landmark-clock-tower.js'
 import { dogesPalace } from './landmark-doges-palace.js'
 import { basilica } from './landmark-basilica.js'
 import { loggetta, piazzettaColumns } from './landmark-piazzetta.js'
@@ -311,6 +311,7 @@ export function landmarkDefinitions(eraId) {
   if (eraId === '1500') landmarks.push({ id: procuratie1500Id, coordinate: procuratie1500Anchor,
     bearing: procuratie1500Bearing, build: medievalProcuratie })
   if (eraId === '1500') landmarks.push(clockTower1500)
+  if (eraId === 'today') landmarks.push(clockTowerToday, procuratieToday)
   // The Santissima Trinità stood until 1631 and the Fabbriche Nuove from 1554–1556, so c. 1600 draws both
   // (research/data/period-city/c1600-build.json).
   if (['1500', 'c1600'].includes(eraId)) landmarks.push(trinita1500)
@@ -324,7 +325,7 @@ export function landmarkDefinitions(eraId) {
   if (year >= 1592) landmarks.push({ id: 'il-redentore', coordinate: [12.33238, 45.42495], bearing: 9,
     build: overview => redentore(overview, Boolean(giudeccaEarlyFrontage(eraId, 'il-redentore'))) })
   if (year >= 1687) landmarks.push({ id: 'santa-maria-della-salute', coordinate: [12.33472, 45.43057], bearing: 1,
-    build: overview => salute(overview, eraId === 'c1729', eraId === '1913') })
+    build: overview => salute(overview, eraId === 'c1729', eraId === '1913' || eraId === 'today') })
   if (year >= 1854) landmarks.push({ id: 'ponte-dell-accademia', coordinate: [12.328944, 45.431685], bearing: -62, build: overview => accademia(year < 1933, overview) })
   if (year >= 1887) landmarks.push({ id: 'vittorio-emanuele-ii-monument', coordinate: [12.3433444, 45.433896], bearing: -4.4,
     pickable: true, build: vittorioEmanueleMonument })

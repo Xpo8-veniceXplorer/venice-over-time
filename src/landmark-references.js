@@ -61,6 +61,14 @@ export const salute1913DrumEvidence = {
     'Baedeker (1913, p. 408) conta sedici finestre a tutto sesto nel tamburo principale. Il fotocromo del 1890–1900 circa mostra le aperture visibili a coppie tra i contrafforti. Il modello estende la disposizione a coppie ai lati che non compaiono nella foto, con dimensioni delle aperture e profondità degli imbotti schematiche. Restano da verificare le vetrate, le modanature, il tipo e la finitura della pietra e i dettagli dei lati non fotografati.'),
 }
 
+export const saluteTodayDrumEvidence = {
+  grade: 'C',
+  sourceIds: [saluteDrumGuide, saluteDrumPhoto, 'santa-maria-della-salute-osm'],
+  note: bi(
+    'The model carries forward the sixteen round-headed windows counted in the 1913 guide, paired between buttresses as in the c. 1890–1900 photograph. The present openings, recess depths and finishes have not been surveyed here.',
+    'Il modello riprende le sedici finestre a tutto sesto contate nella guida del 1913, a coppie tra i contrafforti come nella foto del 1890–1900 circa. Manca un rilievo attuale delle aperture, della profondità degli imbotti e delle finiture.'),
+}
+
 art('rialto-canaletto', 'The Grand Canal from the Palazzo Dolfin-Manin to the Rialto Bridge', 'Wallace Collection', 'P511',
   'https://commons.wikimedia.org/wiki/File:Canaletto_(1697-1768)_-_Venice,_the_Grand_Canal_from_the_Palazzo_Dolfin-Manin_to_the_Rialto_Bridge_-_P511_-_The_Wallace_Collection.jpg',
   bi('Canaletto, 1740s', 'Canaletto, anni 1740'), publicDomain,
