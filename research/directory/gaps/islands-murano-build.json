@@ -39,6 +39,7 @@
   {
     "id": "islands-murano-build-campanile-storeys",
     "areaEditions": [
+      "murano/c1729",
       "murano/1846",
       "murano/c1886",
       "murano/1913",
@@ -46,12 +47,12 @@
     ],
     "status": "source",
     "text": {
-      "en": "The Internet Archive scan of Rahtgens (1903) omits the bell tower’s elevation and section (figs. 96–97), so only the tower’s 45 m total and its 8.07 m belfry plan are measured; its storey, belfry and cube levels are scaled from the type at C.",
-      "it": "La scansione dell’Internet Archive di Rahtgens (1903) omette il prospetto e la sezione del campanile (figg. 96–97), perciò sono misurati solo l’altezza totale di 45 m e la pianta della cella di 8,07 m; le quote dei piani, della cella e del dado sono scalate dal tipo con grado C."
+      "en": "The model takes only the tower’s 45 m total and its 8.07 m belfry plan from Rahtgens (1903) and scales its storey, belfry and cube levels from the type at C. The item's PDF on the Internet Archive keeps Rahtgens' measured drawings of the tower whole on p. 93 (figs. 96–99 at 1:250, page 110 of the file), though the viewer's page images drop them, and the model has not used them. Read from fig. 96's ground line, the top of the belfry cornice stands at about 39.3 m, where the model has 35.85 m, the eaves at about 44.2 m and the apex at about 46.0 m, and the pyramid roof rises about 1.8 m, where the model draws 5.4 m (Wave 5 re-checks of Murano, 12 December 2026). Fig. 96, the only face drawn, shows no clock, so the clock fitted in 1673 is not drawn.",
+      "it": "Il modello prende da Rahtgens (1903) solo l’altezza totale di 45 m e la pianta della cella di 8,07 m, e scala dal tipo con grado C le quote dei piani, della cella e del dado. Il PDF dell’opera sull’Internet Archive conserva integri a p. 93 i disegni misurati della torre di Rahtgens (figg. 96–99 in scala 1:250, pagina 110 del file), benché le immagini di pagina del visualizzatore li perdano, e il modello non li ha usati. Letti dalla linea di terra della fig. 96, la sommità della cornice della cella sta a circa 39,3 m, dove il modello ha 35,85 m, la gronda a circa 44,2 m e il vertice a circa 46,0 m, e il tetto a piramide sale di circa 1,8 m, dove il modello ne disegna 5,4 (riverifiche della Fase 5 di Murano, 12 dicembre 2026). La fig. 96, l’unico lato disegnato, non mostra alcun orologio, perciò l’orologio installato nel 1673 non è disegnato."
     },
     "settle": {
-      "en": "An uncut copy of Rahtgens’ figs. 96–97 at 1:250, or a measured survey of the tower.",
-      "it": "Una copia integra delle figg. 96–97 di Rahtgens in scala 1:250, o un rilievo misurato della torre."
+      "en": "Re-level the tower in every edition from figs. 96–97 in the item's PDF, and review the new levels.",
+      "it": "Ricalcolare le quote della torre in ogni edizione dalle figg. 96–97 nel PDF dell’opera, e rivedere le nuove quote."
     },
     "notes": [
       "research/notes/city/islands-murano.md"

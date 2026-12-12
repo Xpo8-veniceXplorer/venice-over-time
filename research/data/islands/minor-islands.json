@@ -263,12 +263,12 @@
             "it": "Laguna sulle colmate successive di San Lazzaro"
           },
           "note": {
-            "en": "San Lazzaro measured 7,900 m² before the fill to the north of 1815, against about three hectares after the fills of 1947–1949 (Harutyunyan and Samuelyan). No dated plan of its shore has been read, so the island is drawn at that area as a placeholder around the monastery, with the 1815 fill to the north and the growth to 1912 toward the western corner, where the account places that year’s works, and the rest of today’s island is lagoon. The shoreline is unresolved.",
-            "it": "San Lazzaro misurava 7,900 m² prima della colmata a nord del 1815, contro circa tre ettari dopo le colmate del 1947–1949 (Harutyunyan e Samuelyan). Non è stata letta alcuna pianta datata della riva, perciò l’isola è disegnata con quell’area come segnaposto attorno al monastero, con la colmata del 1815 a nord e la crescita fino al 1912 verso l’angolo occidentale, dove il resoconto colloca i lavori di quell’anno, e il resto dell’isola attuale è laguna. Il contorno resta da accertare."
+            "en": "San Lazzaro measured 7,900 m² before the fill to the north of 1815, against about three hectares after the fills of 1947–1949 (Harutyunyan and Samuelyan). No dated plan of its shore has been read, so the island is drawn at that area around the monastery, with the 1815 fill to the north and the growth to 1912 toward the western corner, where the account places that year’s works, and the rest of today’s island is lagoon. The drawn land measures 7,951 m², within 1% of the dated area, so its position and outline are C, inferred from the dated area and from where the account places the fills; the exact line of the shore is unresolved.",
+            "it": "San Lazzaro misurava 7.900 m² prima della colmata a nord del 1815, contro circa tre ettari dopo le colmate del 1947–1949 (Harutyunyan e Samuelyan). Non è stata letta alcuna pianta datata della riva, perciò l’isola è disegnata con quell’area attorno al monastero, con la colmata del 1815 a nord e la crescita fino al 1912 verso l’angolo occidentale, dove il resoconto colloca i lavori di quell’anno, e il resto dell’isola attuale è laguna. Il suolo disegnato misura 7.951 m², entro l’1% dell’area datata, perciò posizione e contorno hanno grado C, dedotti dall’area datata e da dove il resoconto colloca le colmate; l’andamento esatto della riva resta da accertare."
           },
           "grades": {
-            "position": "D",
-            "footprint": "D",
+            "position": "C",
+            "footprint": "C",
             "height": "N",
             "roof": "N",
             "appearance": "C",
@@ -391,6 +391,234 @@
             "appearance": "C",
             "date": "C"
           }
+        },
+        {
+          "id": "battery-islands-1500",
+          "kind": "water",
+          "label": {
+            "en": "Lagoon where the nineteenth-century battery islands were built",
+            "it": "Laguna dove nell’Ottocento sorsero le isole-batteria"
+          },
+          "note": {
+            "en": "Ex Poveglia, Campalto, Tessera, the Trezze battery, Fisolo and Carbonera (OpenStreetMap ways 23077212, 23077271, 23033444, 157271376, 23077219 and 4720054) are battery islands. The Comune’s island pages of about 2001 say that Ex Poveglia, “like all the batteries”, Campalto and the Trezze were built and fortified in the nineteenth century, that Tessera was fortified then, and call Fisolo one of the four smallest batteries; Carbonera’s page gives no former use. The Genio civile inventory names the batteries of Poveglia and Fisolo in 1877 and those of Campalto, Tessera, Carbonera and the Tresse in the fortifications lease of 1873–77. Venezia e le sue lagune (1847) records many batteries raised in the lagoon during the first Austrian rule of 1798–1805, and Viero’s lagoon map of 1777 draws a single bastion, south of Poveglia, which fits only the Ottagono di Poveglia. No source shows an island at any of the six sites in 1500, so lagoon is drawn over each present outline, widened by 4 m to cover the base map’s shore. At Ex Poveglia the base map’s island reaches beyond the OpenStreetMap outline, so the lagoon there covers that island, widened by 4 m.",
+            "it": "Ex Poveglia, Campalto, Tessera, la batteria delle Trezze, Fisolo e Carbonera (elementi OpenStreetMap 23077212, 23077271, 23033444, 157271376, 23077219 e 4720054) sono isole-batteria. Le pagine comunali sulle isole del 2001 circa dicono che Ex Poveglia, «come tutte le batterie», Campalto e le Trezze furono edificate e fortificate nel XIX secolo, che Tessera fu fortificata allora, e chiamano Fisolo una delle quattro batterie più piccole; la pagina di Carbonera non ne indica l’uso precedente. L’inventario del Genio civile nomina le batterie di Poveglia e di Fisolo nel 1877 e quelle di Campalto, Tessera, Carbonera e Tresse nell’affittanza dei punti fortificatori del 1873–77. Venezia e le sue lagune (1847) ricorda molte batterie erette in laguna durante il primo dominio austriaco del 1798–1805, e la carta lagunare di Viero del 1777 disegna un solo bastione, a sud di Poveglia, che corrisponde solo all’Ottagono di Poveglia. Nessuna fonte mostra un’isola in alcuno dei sei siti nel 1500, perciò sulla sagoma attuale di ciascuna è disegnata laguna, allargata di 4 m per coprire la riva della base. A Ex Poveglia l’isola della base va oltre la sagoma OpenStreetMap, perciò lì la laguna copre quell’isola, allargata di 4 m."
+          },
+          "grades": {
+            "position": "C",
+            "footprint": "C",
+            "height": "N",
+            "roof": "N",
+            "appearance": "C",
+            "date": "C"
+          },
+          "geometry": {
+            "type": "MultiPolygon",
+            "coordinates": [
+              [
+                [
+                  [12.2925692, 45.3753931],
+                  [12.2924635, 45.3753619],
+                  [12.2924225, 45.3753495],
+                  [12.2922908, 45.3752932],
+                  [12.2921824, 45.3752171],
+                  [12.2920972, 45.3751412],
+                  [12.2920341, 45.3750566],
+                  [12.291961, 45.3749066],
+                  [12.2919548, 45.3748542],
+                  [12.2919663, 45.374737],
+                  [12.2920299, 45.3746153],
+                  [12.2921395, 45.3744978],
+                  [12.2921998, 45.3744639],
+                  [12.2922512, 45.3744358],
+                  [12.2923698, 45.3743882],
+                  [12.2925327, 45.3743408],
+                  [12.292717, 45.3743134],
+                  [12.2927821, 45.3743088],
+                  [12.2931555, 45.3743724],
+                  [12.2932858, 45.3744456],
+                  [12.2933022, 45.3744975],
+                  [12.2932956, 45.3745438],
+                  [12.2932451, 45.374678],
+                  [12.2931962, 45.3747504],
+                  [12.2931175, 45.3749236],
+                  [12.2930873, 45.3750192],
+                  [12.2930925, 45.3751074],
+                  [12.2930808, 45.3751896],
+                  [12.2930389, 45.3752737],
+                  [12.2929563, 45.3753566],
+                  [12.2928969, 45.3753937],
+                  [12.2928259, 45.3754137],
+                  [12.2926864, 45.3754137],
+                  [12.2925692, 45.3753931]
+                ]
+              ],
+              [
+                [
+                  [12.3203032, 45.4617558],
+                  [12.3203628, 45.4619375],
+                  [12.3203717, 45.4620327],
+                  [12.320341, 45.4621453],
+                  [12.3201473, 45.4624309],
+                  [12.3202297, 45.462476],
+                  [12.3200515, 45.4626412],
+                  [12.3199098, 45.4625625],
+                  [12.3193607, 45.4626727],
+                  [12.3189334, 45.4626844],
+                  [12.3186851, 45.4627151],
+                  [12.3184676, 45.4627074],
+                  [12.3183242, 45.4626856],
+                  [12.318187, 45.4626452],
+                  [12.3177362, 45.4624711],
+                  [12.3175733, 45.4623527],
+                  [12.3171808, 45.4618231],
+                  [12.3170072, 45.4615141],
+                  [12.3169674, 45.4613552],
+                  [12.31697, 45.4610861],
+                  [12.3170134, 45.4609363],
+                  [12.317122, 45.4607749],
+                  [12.3172247, 45.4606877],
+                  [12.3176757, 45.460524],
+                  [12.3178066, 45.4605066],
+                  [12.3180826, 45.4605133],
+                  [12.3183118, 45.4605434],
+                  [12.318468, 45.4605834],
+                  [12.3188344, 45.4606907],
+                  [12.3189795, 45.4607835],
+                  [12.3190714, 45.4610183],
+                  [12.3191357, 45.4610873],
+                  [12.3193731, 45.4612659],
+                  [12.3194652, 45.4613198],
+                  [12.3195691, 45.46136],
+                  [12.3198649, 45.4614031],
+                  [12.3199397, 45.4614368],
+                  [12.3201077, 45.461552],
+                  [12.3202563, 45.4616827],
+                  [12.3203032, 45.4617558]
+                ]
+              ],
+              [
+                [
+                  [12.3433907, 45.4708338],
+                  [12.3438987, 45.4706615],
+                  [12.3440568, 45.4707506],
+                  [12.3442016, 45.4709905],
+                  [12.3442928, 45.4710531],
+                  [12.3444358, 45.4713148],
+                  [12.3445331, 45.4714645],
+                  [12.3445525, 45.4715662],
+                  [12.3444996, 45.4716654],
+                  [12.3440924, 45.4718244],
+                  [12.3438736, 45.4718189],
+                  [12.3435081, 45.4715828],
+                  [12.3432984, 45.4714055],
+                  [12.3432092, 45.4711967],
+                  [12.3432166, 45.4711732],
+                  [12.3431974, 45.4710977],
+                  [12.3433907, 45.4708338]
+                ]
+              ],
+              [
+                [
+                  [12.2975472, 45.4376532],
+                  [12.2979873, 45.4375078],
+                  [12.2985581, 45.4383268],
+                  [12.2981914, 45.4384773],
+                  [12.2978393, 45.4384742],
+                  [12.2976642, 45.4383874],
+                  [12.2975499, 45.4383586],
+                  [12.2974436, 45.4382155],
+                  [12.2973377, 45.4379714],
+                  [12.297348, 45.4378892],
+                  [12.29738, 45.4378264],
+                  [12.2974441, 45.4377466],
+                  [12.2975472, 45.4376532]
+                ]
+              ],
+              [
+                [
+                  [12.2913441, 45.3631215],
+                  [12.2913348, 45.3633577],
+                  [12.2912885, 45.3634405],
+                  [12.2912041, 45.3635001],
+                  [12.2911028, 45.3635309],
+                  [12.2909977, 45.3635422],
+                  [12.2907679, 45.3635215],
+                  [12.2906669, 45.3634947],
+                  [12.2905516, 45.3634272],
+                  [12.2904707, 45.3633493],
+                  [12.2904032, 45.3632534],
+                  [12.2903562, 45.3631491],
+                  [12.2903875, 45.3629585],
+                  [12.2903782, 45.362874],
+                  [12.2904248, 45.3627285],
+                  [12.2904961, 45.3626454],
+                  [12.2906505, 45.3625359],
+                  [12.2907679, 45.3624797],
+                  [12.2909181, 45.3624471],
+                  [12.2910447, 45.3624407],
+                  [12.2912187, 45.3624581],
+                  [12.2913131, 45.362497],
+                  [12.2913766, 45.362576],
+                  [12.2914048, 45.3626676],
+                  [12.2913441, 45.3631215]
+                ]
+              ],
+              [
+                [
+                  [12.3518773, 45.4809134],
+                  [12.3521483, 45.4805928],
+                  [12.3522179, 45.4806344],
+                  [12.3522839, 45.4806362],
+                  [12.3523723, 45.4806587],
+                  [12.3524647, 45.4806996],
+                  [12.3531912, 45.4812465],
+                  [12.353205, 45.4813343],
+                  [12.3531645, 45.4814328],
+                  [12.3529001, 45.4815825],
+                  [12.352799, 45.4816191],
+                  [12.3526517, 45.48164],
+                  [12.3525133, 45.4816408],
+                  [12.3523389, 45.4816216],
+                  [12.3519221, 45.4814587],
+                  [12.3517112, 45.4813241],
+                  [12.351755, 45.4811721],
+                  [12.3518773, 45.4809134]
+                ]
+              ]
+            ]
+          }
+        },
+        {
+          "id": "modern-pools-1500",
+          "kind": "land",
+          "label": {
+            "en": "Ground under Santa Cristina’s swimming pool",
+            "it": "Terreno sotto la piscina di Santa Cristina"
+          },
+          "note": {
+            "en": "The model’s water is today’s, which on Santa Cristina includes the swimming pool beside the villa that OpenStreetMap maps (way 616959748). No source shows a pool there at this date: the earliest image of it read here is the orthophoto of the layer labelled 1994. So it is ground: the pool’s outline, widened by 1 m to cover the base map’s edge.",
+            "it": "L’acqua del modello è quella attuale, che a Santa Cristina comprende la piscina accanto alla villa cartografata da OpenStreetMap (elemento 616959748). Nessuna fonte mostra una piscina in quel punto a questa data: la prima immagine letta qui è l’ortofoto dello strato intitolato 1994. Perciò è terreno: la sagoma della piscina, allargata di 1 m per coprire il bordo della base."
+          },
+          "grades": {
+            "position": "C",
+            "footprint": "C",
+            "height": "N",
+            "roof": "N",
+            "appearance": "C",
+            "date": "C"
+          },
+          "geometry": {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [12.4580081, 45.5089039],
+                [12.4579474, 45.5088283],
+                [12.4581098, 45.5087671],
+                [12.4581702, 45.5088471],
+                [12.4580081, 45.5089039]
+              ]
+            ]
+          }
         }
       ],
       "landmarks": {
@@ -465,11 +693,36 @@
           "id": "minor-islands-visit-san-clemente-1875",
           "title": "“A visit to St. Clement’s Asylum, Venice” (1875)",
           "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5112067/"
+        },
+        {
+          "id": "minor-islands-comune-isole-minori-2001",
+          "title": "Comune di Venezia · “Isole minori della laguna di Venezia” (c. 2001), archived index",
+          "url": "https://web.archive.org/web/20010724192704/http://www.comune.venezia.it:80/isole/isolehome.asp"
+        },
+        {
+          "id": "minor-islands-genio-civile-602",
+          "title": "ASVe, Ufficio del Genio civile, inventory 602, pp. 625–626: the lagoon batteries",
+          "url": "https://asve.arianna4.cloud/cdn-images/201428.pdf"
+        },
+        {
+          "id": "minor-islands-venezia-lagune-1847-ii1-p46",
+          "title": "Venezia e le sue lagune (1847), vol. II part I, p. 46: the lagoon’s defences",
+          "url": "https://archive.org/details/veneziaelesuelag21corr/page/46/mode/1up"
+        },
+        {
+          "id": "osm-islands-2026-12-11",
+          "title": "OpenStreetMap building outlines, 11 December 2026",
+          "url": "https://www.openstreetmap.org/copyright"
+        },
+        {
+          "id": "minor-islands-pcn-orthophoto-1994",
+          "title": "MASE · national orthophoto, layer OI.ORTOIMMAGINI.1994.32 (WMS)",
+          "url": "https://wms.pcn.minambiente.it/ogc?map=/ms_ogc/WMS_v1.3/raster/ortofoto_bn_94.map&service=WMS&request=GetCapabilities&version=1.3.0"
         }
       ],
       "note": {
-        "en": "No ordinary building is drawn on the minor islands in 1500. The register holds every footprint: nothing depicts these islands within thirty years of 1500 except the woodcut’s view of San Secondo, which gives no footprint, and San Lazzaro’s hospital church waits for a historical fit. Sacca Sessola, made from port spoil in 1860–1870, and Isola Nuova delle Tresse, a twentieth-century fill, are lagoon. San Lazzaro stands at its area before the fill of 1815, 7,900 m², as a placeholder around the monastery, and San Servolo and San Clemente only on the ground of their convents, since no source dates the shores of their later fills. Every other island keeps today’s shoreline as a placeholder.",
-        "it": "Nel 1500 nelle isole minori non è disegnato alcun edificio ordinario. Il registro sospende ogni impronta: nessuna raffigurazione entro trent’anni dal 1500, salvo la veduta di San Secondo nella xilografia, che non dà impronte, e la chiesa dell’ospedale di San Lazzaro attende una collocazione storica. Sacca Sessola, formata con i fanghi del porto nel 1860–1870, e l’Isola Nuova delle Tresse, una colmata novecentesca, sono laguna. San Lazzaro è disegnata con l’area anteriore alla colmata del 1815, 7.900 m², come segnaposto attorno al monastero, e San Servolo e San Clemente solo sul suolo dei loro conventi, poiché nessuna fonte data le rive delle colmate successive. Le altre isole conservano il contorno attuale come segnaposto."
+        "en": "No ordinary building is drawn on the minor islands in 1500. The register holds every footprint: nothing depicts these islands within thirty years of 1500 except the woodcut’s view of San Secondo, which gives no footprint, and San Lazzaro’s hospital church waits for a historical fit. Sacca Sessola, made from port spoil in 1860–1870, Isola Nuova delle Tresse, a twentieth-century fill, and the nineteenth-century battery islands of Ex Poveglia, Campalto, Tessera, the Trezze, Fisolo and Carbonera are lagoon. San Lazzaro stands at its area before the fill of 1815, 7,900 m², around the monastery, its position and outline inferred from that area (C), and San Servolo and San Clemente only on the ground of their convents, since no source dates the shores of their later fills. Every other island keeps today’s shoreline as a placeholder, and Santa Cristina’s modern swimming pool is ground.",
+        "it": "Nel 1500 nelle isole minori non è disegnato alcun edificio ordinario. Il registro sospende ogni impronta: nessuna raffigurazione entro trent’anni dal 1500, salvo la veduta di San Secondo nella xilografia, che non dà impronte, e la chiesa dell’ospedale di San Lazzaro attende una collocazione storica. Sacca Sessola, formata con i fanghi del porto nel 1860–1870, l’Isola Nuova delle Tresse, una colmata novecentesca, e le isole-batteria ottocentesche di Ex Poveglia, Campalto, Tessera, Trezze, Fisolo e Carbonera sono laguna. San Lazzaro è disegnata con l’area anteriore alla colmata del 1815, 7.900 m², attorno al monastero, con posizione e contorno dedotti da quell’area (C), e San Servolo e San Clemente solo sul suolo dei loro conventi, poiché nessuna fonte data le rive delle colmate successive. Le altre isole conservano il contorno attuale come segnaposto, e la piscina moderna di Santa Cristina è terreno."
       }
     },
     "c1729": {
@@ -676,12 +929,12 @@
             "it": "Laguna sulle colmate successive di San Lazzaro"
           },
           "note": {
-            "en": "San Lazzaro measured 7,900 m² before the fill to the north of 1815, against about three hectares after the fills of 1947–1949 (Harutyunyan and Samuelyan). No dated plan of its shore has been read, so the island is drawn at that area as a placeholder around the monastery, with the 1815 fill to the north and the growth to 1912 toward the western corner, where the account places that year’s works, and the rest of today’s island is lagoon. The shoreline is unresolved.",
-            "it": "San Lazzaro misurava 7,900 m² prima della colmata a nord del 1815, contro circa tre ettari dopo le colmate del 1947–1949 (Harutyunyan e Samuelyan). Non è stata letta alcuna pianta datata della riva, perciò l’isola è disegnata con quell’area come segnaposto attorno al monastero, con la colmata del 1815 a nord e la crescita fino al 1912 verso l’angolo occidentale, dove il resoconto colloca i lavori di quell’anno, e il resto dell’isola attuale è laguna. Il contorno resta da accertare."
+            "en": "San Lazzaro measured 7,900 m² before the fill to the north of 1815, against about three hectares after the fills of 1947–1949 (Harutyunyan and Samuelyan). No dated plan of its shore has been read, so the island is drawn at that area around the monastery, with the 1815 fill to the north and the growth to 1912 toward the western corner, where the account places that year’s works, and the rest of today’s island is lagoon. The drawn land measures 7,951 m², within 1% of the dated area, so its position and outline are C, inferred from the dated area and from where the account places the fills; the exact line of the shore is unresolved.",
+            "it": "San Lazzaro misurava 7.900 m² prima della colmata a nord del 1815, contro circa tre ettari dopo le colmate del 1947–1949 (Harutyunyan e Samuelyan). Non è stata letta alcuna pianta datata della riva, perciò l’isola è disegnata con quell’area attorno al monastero, con la colmata del 1815 a nord e la crescita fino al 1912 verso l’angolo occidentale, dove il resoconto colloca i lavori di quell’anno, e il resto dell’isola attuale è laguna. Il suolo disegnato misura 7.951 m², entro l’1% dell’area datata, perciò posizione e contorno hanno grado C, dedotti dall’area datata e da dove il resoconto colloca le colmate; l’andamento esatto della riva resta da accertare."
           },
           "grades": {
-            "position": "D",
-            "footprint": "D",
+            "position": "C",
+            "footprint": "C",
             "height": "N",
             "roof": "N",
             "appearance": "C",
@@ -804,6 +1057,234 @@
             "appearance": "C",
             "date": "C"
           }
+        },
+        {
+          "id": "battery-islands-c1729",
+          "kind": "water",
+          "label": {
+            "en": "Lagoon where the nineteenth-century battery islands were built",
+            "it": "Laguna dove nell’Ottocento sorsero le isole-batteria"
+          },
+          "note": {
+            "en": "Ex Poveglia, Campalto, Tessera, the Trezze battery, Fisolo and Carbonera (OpenStreetMap ways 23077212, 23077271, 23033444, 157271376, 23077219 and 4720054) are battery islands. The Comune’s island pages of about 2001 say that Ex Poveglia, “like all the batteries”, Campalto and the Trezze were built and fortified in the nineteenth century, that Tessera was fortified then, and call Fisolo one of the four smallest batteries; Carbonera’s page gives no former use. The Genio civile inventory names the batteries of Poveglia and Fisolo in 1877 and those of Campalto, Tessera, Carbonera and the Tresse in the fortifications lease of 1873–77. Venezia e le sue lagune (1847) records many batteries raised in the lagoon during the first Austrian rule of 1798–1805, and Viero’s lagoon map of 1777 draws a single bastion, south of Poveglia, which fits only the Ottagono di Poveglia. No source shows an island at any of the six sites in c. 1729, so lagoon is drawn over each present outline, widened by 4 m to cover the base map’s shore. At Ex Poveglia the base map’s island reaches beyond the OpenStreetMap outline, so the lagoon there covers that island, widened by 4 m.",
+            "it": "Ex Poveglia, Campalto, Tessera, la batteria delle Trezze, Fisolo e Carbonera (elementi OpenStreetMap 23077212, 23077271, 23033444, 157271376, 23077219 e 4720054) sono isole-batteria. Le pagine comunali sulle isole del 2001 circa dicono che Ex Poveglia, «come tutte le batterie», Campalto e le Trezze furono edificate e fortificate nel XIX secolo, che Tessera fu fortificata allora, e chiamano Fisolo una delle quattro batterie più piccole; la pagina di Carbonera non ne indica l’uso precedente. L’inventario del Genio civile nomina le batterie di Poveglia e di Fisolo nel 1877 e quelle di Campalto, Tessera, Carbonera e Tresse nell’affittanza dei punti fortificatori del 1873–77. Venezia e le sue lagune (1847) ricorda molte batterie erette in laguna durante il primo dominio austriaco del 1798–1805, e la carta lagunare di Viero del 1777 disegna un solo bastione, a sud di Poveglia, che corrisponde solo all’Ottagono di Poveglia. Nessuna fonte mostra un’isola in alcuno dei sei siti nel 1729 circa, perciò sulla sagoma attuale di ciascuna è disegnata laguna, allargata di 4 m per coprire la riva della base. A Ex Poveglia l’isola della base va oltre la sagoma OpenStreetMap, perciò lì la laguna copre quell’isola, allargata di 4 m."
+          },
+          "grades": {
+            "position": "C",
+            "footprint": "C",
+            "height": "N",
+            "roof": "N",
+            "appearance": "C",
+            "date": "C"
+          },
+          "geometry": {
+            "type": "MultiPolygon",
+            "coordinates": [
+              [
+                [
+                  [12.2925692, 45.3753931],
+                  [12.2924635, 45.3753619],
+                  [12.2924225, 45.3753495],
+                  [12.2922908, 45.3752932],
+                  [12.2921824, 45.3752171],
+                  [12.2920972, 45.3751412],
+                  [12.2920341, 45.3750566],
+                  [12.291961, 45.3749066],
+                  [12.2919548, 45.3748542],
+                  [12.2919663, 45.374737],
+                  [12.2920299, 45.3746153],
+                  [12.2921395, 45.3744978],
+                  [12.2921998, 45.3744639],
+                  [12.2922512, 45.3744358],
+                  [12.2923698, 45.3743882],
+                  [12.2925327, 45.3743408],
+                  [12.292717, 45.3743134],
+                  [12.2927821, 45.3743088],
+                  [12.2931555, 45.3743724],
+                  [12.2932858, 45.3744456],
+                  [12.2933022, 45.3744975],
+                  [12.2932956, 45.3745438],
+                  [12.2932451, 45.374678],
+                  [12.2931962, 45.3747504],
+                  [12.2931175, 45.3749236],
+                  [12.2930873, 45.3750192],
+                  [12.2930925, 45.3751074],
+                  [12.2930808, 45.3751896],
+                  [12.2930389, 45.3752737],
+                  [12.2929563, 45.3753566],
+                  [12.2928969, 45.3753937],
+                  [12.2928259, 45.3754137],
+                  [12.2926864, 45.3754137],
+                  [12.2925692, 45.3753931]
+                ]
+              ],
+              [
+                [
+                  [12.3203032, 45.4617558],
+                  [12.3203628, 45.4619375],
+                  [12.3203717, 45.4620327],
+                  [12.320341, 45.4621453],
+                  [12.3201473, 45.4624309],
+                  [12.3202297, 45.462476],
+                  [12.3200515, 45.4626412],
+                  [12.3199098, 45.4625625],
+                  [12.3193607, 45.4626727],
+                  [12.3189334, 45.4626844],
+                  [12.3186851, 45.4627151],
+                  [12.3184676, 45.4627074],
+                  [12.3183242, 45.4626856],
+                  [12.318187, 45.4626452],
+                  [12.3177362, 45.4624711],
+                  [12.3175733, 45.4623527],
+                  [12.3171808, 45.4618231],
+                  [12.3170072, 45.4615141],
+                  [12.3169674, 45.4613552],
+                  [12.31697, 45.4610861],
+                  [12.3170134, 45.4609363],
+                  [12.317122, 45.4607749],
+                  [12.3172247, 45.4606877],
+                  [12.3176757, 45.460524],
+                  [12.3178066, 45.4605066],
+                  [12.3180826, 45.4605133],
+                  [12.3183118, 45.4605434],
+                  [12.318468, 45.4605834],
+                  [12.3188344, 45.4606907],
+                  [12.3189795, 45.4607835],
+                  [12.3190714, 45.4610183],
+                  [12.3191357, 45.4610873],
+                  [12.3193731, 45.4612659],
+                  [12.3194652, 45.4613198],
+                  [12.3195691, 45.46136],
+                  [12.3198649, 45.4614031],
+                  [12.3199397, 45.4614368],
+                  [12.3201077, 45.461552],
+                  [12.3202563, 45.4616827],
+                  [12.3203032, 45.4617558]
+                ]
+              ],
+              [
+                [
+                  [12.3433907, 45.4708338],
+                  [12.3438987, 45.4706615],
+                  [12.3440568, 45.4707506],
+                  [12.3442016, 45.4709905],
+                  [12.3442928, 45.4710531],
+                  [12.3444358, 45.4713148],
+                  [12.3445331, 45.4714645],
+                  [12.3445525, 45.4715662],
+                  [12.3444996, 45.4716654],
+                  [12.3440924, 45.4718244],
+                  [12.3438736, 45.4718189],
+                  [12.3435081, 45.4715828],
+                  [12.3432984, 45.4714055],
+                  [12.3432092, 45.4711967],
+                  [12.3432166, 45.4711732],
+                  [12.3431974, 45.4710977],
+                  [12.3433907, 45.4708338]
+                ]
+              ],
+              [
+                [
+                  [12.2975472, 45.4376532],
+                  [12.2979873, 45.4375078],
+                  [12.2985581, 45.4383268],
+                  [12.2981914, 45.4384773],
+                  [12.2978393, 45.4384742],
+                  [12.2976642, 45.4383874],
+                  [12.2975499, 45.4383586],
+                  [12.2974436, 45.4382155],
+                  [12.2973377, 45.4379714],
+                  [12.297348, 45.4378892],
+                  [12.29738, 45.4378264],
+                  [12.2974441, 45.4377466],
+                  [12.2975472, 45.4376532]
+                ]
+              ],
+              [
+                [
+                  [12.2913441, 45.3631215],
+                  [12.2913348, 45.3633577],
+                  [12.2912885, 45.3634405],
+                  [12.2912041, 45.3635001],
+                  [12.2911028, 45.3635309],
+                  [12.2909977, 45.3635422],
+                  [12.2907679, 45.3635215],
+                  [12.2906669, 45.3634947],
+                  [12.2905516, 45.3634272],
+                  [12.2904707, 45.3633493],
+                  [12.2904032, 45.3632534],
+                  [12.2903562, 45.3631491],
+                  [12.2903875, 45.3629585],
+                  [12.2903782, 45.362874],
+                  [12.2904248, 45.3627285],
+                  [12.2904961, 45.3626454],
+                  [12.2906505, 45.3625359],
+                  [12.2907679, 45.3624797],
+                  [12.2909181, 45.3624471],
+                  [12.2910447, 45.3624407],
+                  [12.2912187, 45.3624581],
+                  [12.2913131, 45.362497],
+                  [12.2913766, 45.362576],
+                  [12.2914048, 45.3626676],
+                  [12.2913441, 45.3631215]
+                ]
+              ],
+              [
+                [
+                  [12.3518773, 45.4809134],
+                  [12.3521483, 45.4805928],
+                  [12.3522179, 45.4806344],
+                  [12.3522839, 45.4806362],
+                  [12.3523723, 45.4806587],
+                  [12.3524647, 45.4806996],
+                  [12.3531912, 45.4812465],
+                  [12.353205, 45.4813343],
+                  [12.3531645, 45.4814328],
+                  [12.3529001, 45.4815825],
+                  [12.352799, 45.4816191],
+                  [12.3526517, 45.48164],
+                  [12.3525133, 45.4816408],
+                  [12.3523389, 45.4816216],
+                  [12.3519221, 45.4814587],
+                  [12.3517112, 45.4813241],
+                  [12.351755, 45.4811721],
+                  [12.3518773, 45.4809134]
+                ]
+              ]
+            ]
+          }
+        },
+        {
+          "id": "modern-pools-c1729",
+          "kind": "land",
+          "label": {
+            "en": "Ground under Santa Cristina’s swimming pool",
+            "it": "Terreno sotto la piscina di Santa Cristina"
+          },
+          "note": {
+            "en": "The model’s water is today’s, which on Santa Cristina includes the swimming pool beside the villa that OpenStreetMap maps (way 616959748). No source shows a pool there at this date: the earliest image of it read here is the orthophoto of the layer labelled 1994. So it is ground: the pool’s outline, widened by 1 m to cover the base map’s edge.",
+            "it": "L’acqua del modello è quella attuale, che a Santa Cristina comprende la piscina accanto alla villa cartografata da OpenStreetMap (elemento 616959748). Nessuna fonte mostra una piscina in quel punto a questa data: la prima immagine letta qui è l’ortofoto dello strato intitolato 1994. Perciò è terreno: la sagoma della piscina, allargata di 1 m per coprire il bordo della base."
+          },
+          "grades": {
+            "position": "C",
+            "footprint": "C",
+            "height": "N",
+            "roof": "N",
+            "appearance": "C",
+            "date": "C"
+          },
+          "geometry": {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [12.4580081, 45.5089039],
+                [12.4579474, 45.5088283],
+                [12.4581098, 45.5087671],
+                [12.4581702, 45.5088471],
+                [12.4580081, 45.5089039]
+              ]
+            ]
+          }
         }
       ],
       "landmarks": {
@@ -883,11 +1364,36 @@
           "id": "minor-islands-visit-san-clemente-1875",
           "title": "“A visit to St. Clement’s Asylum, Venice” (1875)",
           "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5112067/"
+        },
+        {
+          "id": "minor-islands-comune-isole-minori-2001",
+          "title": "Comune di Venezia · “Isole minori della laguna di Venezia” (c. 2001), archived index",
+          "url": "https://web.archive.org/web/20010724192704/http://www.comune.venezia.it:80/isole/isolehome.asp"
+        },
+        {
+          "id": "minor-islands-genio-civile-602",
+          "title": "ASVe, Ufficio del Genio civile, inventory 602, pp. 625–626: the lagoon batteries",
+          "url": "https://asve.arianna4.cloud/cdn-images/201428.pdf"
+        },
+        {
+          "id": "minor-islands-venezia-lagune-1847-ii1-p46",
+          "title": "Venezia e le sue lagune (1847), vol. II part I, p. 46: the lagoon’s defences",
+          "url": "https://archive.org/details/veneziaelesuelag21corr/page/46/mode/1up"
+        },
+        {
+          "id": "osm-islands-2026-12-11",
+          "title": "OpenStreetMap building outlines, 11 December 2026",
+          "url": "https://www.openstreetmap.org/copyright"
+        },
+        {
+          "id": "minor-islands-pcn-orthophoto-1994",
+          "title": "MASE · national orthophoto, layer OI.ORTOIMMAGINI.1994.32 (WMS)",
+          "url": "https://wms.pcn.minambiente.it/ogc?map=/ms_ogc/WMS_v1.3/raster/ortofoto_bn_94.map&service=WMS&request=GetCapabilities&version=1.3.0"
         }
       ],
       "note": {
-        "en": "No ordinary building is drawn. The bell tower of San Vitale on Poveglia is modelled: the Ministry’s record says it outlived its church because it served as a lighthouse, and Visentini’s plate of 1735–1738 shows it. The other religious islands stood, as Visentini’s plates show, but no open plan of the period has been read, so their footprints are held and nothing is drawn. San Lazzaro, in Mekhitar’s rebuilding of 1717–1740 and before his bell tower, stands at its pre-1815 area as a placeholder, and San Servolo and San Clemente only on the ground of their convents. Sacca Sessola and the Tresse fill are lagoon; other shorelines are today’s as a placeholder.",
-        "it": "Non è disegnato alcun edificio ordinario. È modellato il campanile di San Vitale a Poveglia: la scheda del Ministero dice che sopravvisse alla chiesa perché usato come faro, e la tavola di Visentini del 1735–1738 lo mostra. Le altre isole religiose esistevano, come mostrano le tavole di Visentini, ma non è stata letta alcuna pianta aperta del periodo, perciò le impronte restano sospese e non si disegna nulla. San Lazzaro, nella ricostruzione di Mechitar del 1717–1740 e prima del suo campanile, ha l’area anteriore al 1815 come segnaposto, e San Servolo e San Clemente sono disegnate solo sul suolo dei loro conventi. Sacca Sessola e la colmata delle Tresse sono laguna; gli altri contorni sono quelli attuali come segnaposto."
+        "en": "No ordinary building is drawn. The bell tower of San Vitale on Poveglia is modelled: the Ministry’s record says it outlived its church because it served as a lighthouse, and Visentini’s plate of 1735–1738 shows it. The other religious islands stood, as Visentini’s plates show, but no open plan of the period has been read, so their footprints are held and nothing is drawn. San Lazzaro, in Mekhitar’s rebuilding of 1717–1740 and before his bell tower, stands at its pre-1815 area, its position and outline inferred from that area (C), and San Servolo and San Clemente only on the ground of their convents. Sacca Sessola, the Tresse fill and the nineteenth-century battery islands of Ex Poveglia, Campalto, Tessera, the Trezze, Fisolo and Carbonera are lagoon; other shorelines are today’s as a placeholder, and Santa Cristina’s modern swimming pool is ground.",
+        "it": "Non è disegnato alcun edificio ordinario. È modellato il campanile di San Vitale a Poveglia: la scheda del Ministero dice che sopravvisse alla chiesa perché usato come faro, e la tavola di Visentini del 1735–1738 lo mostra. Le altre isole religiose esistevano, come mostrano le tavole di Visentini, ma non è stata letta alcuna pianta aperta del periodo, perciò le impronte restano sospese e non si disegna nulla. San Lazzaro, nella ricostruzione di Mechitar del 1717–1740 e prima del suo campanile, ha l’area anteriore al 1815, con posizione e contorno dedotti da quell’area (C), e San Servolo e San Clemente sono disegnate solo sul suolo dei loro conventi. Sacca Sessola, la colmata delle Tresse e le isole-batteria ottocentesche di Ex Poveglia, Campalto, Tessera, Trezze, Fisolo e Carbonera sono laguna; gli altri contorni sono quelli attuali come segnaposto, e la piscina moderna di Santa Cristina è terreno."
       }
     },
     "1846": {
@@ -1099,12 +1605,12 @@
             "it": "Laguna sulle colmate successive di San Lazzaro"
           },
           "note": {
-            "en": "San Lazzaro measured 13,700 m² after the fill to the north of 1815, against about three hectares after the fills of 1947–1949 (Harutyunyan and Samuelyan). No dated plan of its shore has been read, so the island is drawn at that area as a placeholder around the monastery, with the 1815 fill to the north and the growth to 1912 toward the western corner, where the account places that year’s works, and the rest of today’s island is lagoon. The shoreline is unresolved.",
-            "it": "San Lazzaro misurava 13,700 m² dopo la colmata a nord del 1815, contro circa tre ettari dopo le colmate del 1947–1949 (Harutyunyan e Samuelyan). Non è stata letta alcuna pianta datata della riva, perciò l’isola è disegnata con quell’area come segnaposto attorno al monastero, con la colmata del 1815 a nord e la crescita fino al 1912 verso l’angolo occidentale, dove il resoconto colloca i lavori di quell’anno, e il resto dell’isola attuale è laguna. Il contorno resta da accertare."
+            "en": "San Lazzaro measured 13,700 m² after the fill to the north of 1815, against about three hectares after the fills of 1947–1949 (Harutyunyan and Samuelyan). No dated plan of its shore has been read, so the island is drawn at that area around the monastery, with the 1815 fill to the north and the growth to 1912 toward the western corner, where the account places that year’s works, and the rest of today’s island is lagoon. The drawn land measures 13,738 m², within 1% of the dated area, so its position and outline are C, inferred from the dated area and from where the account places the fills; the exact line of the shore is unresolved.",
+            "it": "San Lazzaro misurava 13.700 m² dopo la colmata a nord del 1815, contro circa tre ettari dopo le colmate del 1947–1949 (Harutyunyan e Samuelyan). Non è stata letta alcuna pianta datata della riva, perciò l’isola è disegnata con quell’area attorno al monastero, con la colmata del 1815 a nord e la crescita fino al 1912 verso l’angolo occidentale, dove il resoconto colloca i lavori di quell’anno, e il resto dell’isola attuale è laguna. Il suolo disegnato misura 13.738 m², entro l’1% dell’area datata, perciò posizione e contorno hanno grado C, dedotti dall’area datata e da dove il resoconto colloca le colmate; l’andamento esatto della riva resta da accertare."
           },
           "grades": {
-            "position": "D",
-            "footprint": "D",
+            "position": "C",
+            "footprint": "C",
             "height": "N",
             "roof": "N",
             "appearance": "C",
@@ -1232,6 +1738,38 @@
             "appearance": "C",
             "date": "C"
           }
+        },
+        {
+          "id": "modern-pools-1846",
+          "kind": "land",
+          "label": {
+            "en": "Ground under Santa Cristina’s swimming pool",
+            "it": "Terreno sotto la piscina di Santa Cristina"
+          },
+          "note": {
+            "en": "The model’s water is today’s, which on Santa Cristina includes the swimming pool beside the villa that OpenStreetMap maps (way 616959748). No source shows a pool there at this date: the earliest image of it read here is the orthophoto of the layer labelled 1994. So it is ground: the pool’s outline, widened by 1 m to cover the base map’s edge.",
+            "it": "L’acqua del modello è quella attuale, che a Santa Cristina comprende la piscina accanto alla villa cartografata da OpenStreetMap (elemento 616959748). Nessuna fonte mostra una piscina in quel punto a questa data: la prima immagine letta qui è l’ortofoto dello strato intitolato 1994. Perciò è terreno: la sagoma della piscina, allargata di 1 m per coprire il bordo della base."
+          },
+          "grades": {
+            "position": "C",
+            "footprint": "C",
+            "height": "N",
+            "roof": "N",
+            "appearance": "C",
+            "date": "C"
+          },
+          "geometry": {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [12.4580081, 45.5089039],
+                [12.4579474, 45.5088283],
+                [12.4581098, 45.5087671],
+                [12.4581702, 45.5088471],
+                [12.4580081, 45.5089039]
+              ]
+            ]
+          }
         }
       ],
       "landmarks": {
@@ -1321,11 +1859,41 @@
           "id": "minor-islands-visit-san-clemente-1875",
           "title": "“A visit to St. Clement’s Asylum, Venice” (1875)",
           "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5112067/"
+        },
+        {
+          "id": "minor-islands-comune-isole-minori-2001",
+          "title": "Comune di Venezia · “Isole minori della laguna di Venezia” (c. 2001), archived index",
+          "url": "https://web.archive.org/web/20010724192704/http://www.comune.venezia.it:80/isole/isolehome.asp"
+        },
+        {
+          "id": "minor-islands-genio-civile-602",
+          "title": "ASVe, Ufficio del Genio civile, inventory 602, pp. 625–626: the lagoon batteries",
+          "url": "https://asve.arianna4.cloud/cdn-images/201428.pdf"
+        },
+        {
+          "id": "minor-islands-venezia-lagune-1847-ii1-p46",
+          "title": "Venezia e le sue lagune (1847), vol. II part I, p. 46: the lagoon’s defences",
+          "url": "https://archive.org/details/veneziaelesuelag21corr/page/46/mode/1up"
+        },
+        {
+          "id": "minor-islands-venezia-lagune-1847-ii1-p304",
+          "title": "Venezia e le sue lagune (1847), vol. II part I, p. 304: the free-port boundary of 1829",
+          "url": "https://archive.org/details/veneziaelesuelag21corr/page/304/mode/1up"
+        },
+        {
+          "id": "osm-islands-2026-12-11",
+          "title": "OpenStreetMap building outlines, 11 December 2026",
+          "url": "https://www.openstreetmap.org/copyright"
+        },
+        {
+          "id": "minor-islands-pcn-orthophoto-1994",
+          "title": "MASE · national orthophoto, layer OI.ORTOIMMAGINI.1994.32 (WMS)",
+          "url": "https://wms.pcn.minambiente.it/ogc?map=/ms_ogc/WMS_v1.3/raster/ortofoto_bn_94.map&service=WMS&request=GetCapabilities&version=1.3.0"
         }
       ],
       "note": {
-        "en": "No ordinary building is drawn. The 1847 description shows the churches of San Clemente and San Servolo standing, but no dated source gives their height, roof or front, so they are held rather than drawn with placeholders. Mekhitar’s bell tower on San Lazzaro, the detailed site, and the bell tower of San Vitale on Poveglia are modelled. San Lazzaro stands at its area after the fill of 1815, 13,700 m², as a placeholder; San Servolo, doubled to the south in 1822–1824, at twice the ground of its convent; San Clemente on the ground of its church and convent. Every other footprint waits for a dated plan, since the island sheets of the 1840s cadastre stay unpublished until the archive’s clearance covers them. Sacca Sessola and the Tresse fill are lagoon.",
-        "it": "Non è disegnato alcun edificio ordinario. La descrizione del 1847 mostra esistenti le chiese di San Clemente e San Servolo, ma nessuna fonte datata ne indica altezza, tetto o facciata, perciò restano sospese invece di essere disegnate con valori segnaposto. Sono modellati il campanile di Mechitar a San Lazzaro, sito di dettaglio, e il campanile di San Vitale a Poveglia. San Lazzaro ha l’area successiva alla colmata del 1815, 13.700 m², come segnaposto; San Servolo, raddoppiata verso sud nel 1822–1824, il doppio del suolo del convento; San Clemente il suolo della chiesa e del convento. Ogni altra impronta attende una pianta datata, poiché i fogli insulari del catasto degli anni 1840 restano inediti finché il nulla osta dell’archivio non li copre. Sacca Sessola e la colmata delle Tresse sono laguna."
+        "en": "No ordinary building is drawn. The 1847 description shows the churches of San Clemente and San Servolo standing, but no dated source gives their height, roof or front, so they are held rather than drawn with placeholders. Mekhitar’s bell tower on San Lazzaro, the detailed site, and the bell tower of San Vitale on Poveglia are modelled. San Lazzaro stands at its area after the fill of 1815, 13,700 m², its position and outline inferred from that area (C); San Servolo, doubled to the south in 1822–1824, at twice the ground of its convent; San Clemente on the ground of its church and convent. Every other footprint waits for a dated plan, since the island sheets of the 1840s cadastre stay unpublished until the archive’s clearance covers them. Sacca Sessola and the Tresse fill are lagoon, and Santa Cristina’s modern swimming pool is ground. The battery islands of Ex Poveglia, Campalto, Tessera, the Trezze, Fisolo and Carbonera keep today’s ground as a placeholder, held: the free-port boundary of 1829, quoted in Venezia e le sue lagune (1847), already passes the destroyed batteries of Campalto and at the meeting of the Tresse canals, but no source dates the other four, or any of the six outlines, before the Genio civile names them in 1873–77.",
+        "it": "Non è disegnato alcun edificio ordinario. La descrizione del 1847 mostra esistenti le chiese di San Clemente e San Servolo, ma nessuna fonte datata ne indica altezza, tetto o facciata, perciò restano sospese invece di essere disegnate con valori segnaposto. Sono modellati il campanile di Mechitar a San Lazzaro, sito di dettaglio, e il campanile di San Vitale a Poveglia. San Lazzaro ha l’area successiva alla colmata del 1815, 13.700 m², con posizione e contorno dedotti da quell’area (C); San Servolo, raddoppiata verso sud nel 1822–1824, il doppio del suolo del convento; San Clemente il suolo della chiesa e del convento. Ogni altra impronta attende una pianta datata, poiché i fogli insulari del catasto degli anni 1840 restano inediti finché il nulla osta dell’archivio non li copre. Sacca Sessola e la colmata delle Tresse sono laguna, e la piscina moderna di Santa Cristina è terreno. Le isole-batteria di Ex Poveglia, Campalto, Tessera, Trezze, Fisolo e Carbonera conservano il suolo attuale come segnaposto, in sospeso: il confine del porto franco del 1829, riportato in Venezia e le sue lagune (1847), passa già per le batterie distrutte di Campalto e dell’incontro dei canali delle Tresse, ma nessuna fonte data le altre quattro, né alcuna delle sei sagome, prima che il Genio civile le nomini nel 1873–77."
       }
     },
     "c1863": {
@@ -1537,12 +2105,12 @@
             "it": "Laguna sulle colmate successive di San Lazzaro"
           },
           "note": {
-            "en": "San Lazzaro measured 13,700 m² after the fill to the north of 1815, against about three hectares after the fills of 1947–1949 (Harutyunyan and Samuelyan). No dated plan of its shore has been read, so the island is drawn at that area as a placeholder around the monastery, with the 1815 fill to the north and the growth to 1912 toward the western corner, where the account places that year’s works, and the rest of today’s island is lagoon. The shoreline is unresolved.",
-            "it": "San Lazzaro misurava 13,700 m² dopo la colmata a nord del 1815, contro circa tre ettari dopo le colmate del 1947–1949 (Harutyunyan e Samuelyan). Non è stata letta alcuna pianta datata della riva, perciò l’isola è disegnata con quell’area come segnaposto attorno al monastero, con la colmata del 1815 a nord e la crescita fino al 1912 verso l’angolo occidentale, dove il resoconto colloca i lavori di quell’anno, e il resto dell’isola attuale è laguna. Il contorno resta da accertare."
+            "en": "San Lazzaro measured 13,700 m² after the fill to the north of 1815, against about three hectares after the fills of 1947–1949 (Harutyunyan and Samuelyan). No dated plan of its shore has been read, so the island is drawn at that area around the monastery, with the 1815 fill to the north and the growth to 1912 toward the western corner, where the account places that year’s works, and the rest of today’s island is lagoon. The drawn land measures 13,738 m², within 1% of the dated area, so its position and outline are C, inferred from the dated area and from where the account places the fills; the exact line of the shore is unresolved.",
+            "it": "San Lazzaro misurava 13.700 m² dopo la colmata a nord del 1815, contro circa tre ettari dopo le colmate del 1947–1949 (Harutyunyan e Samuelyan). Non è stata letta alcuna pianta datata della riva, perciò l’isola è disegnata con quell’area attorno al monastero, con la colmata del 1815 a nord e la crescita fino al 1912 verso l’angolo occidentale, dove il resoconto colloca i lavori di quell’anno, e il resto dell’isola attuale è laguna. Il suolo disegnato misura 13.738 m², entro l’1% dell’area datata, perciò posizione e contorno hanno grado C, dedotti dall’area datata e da dove il resoconto colloca le colmate; l’andamento esatto della riva resta da accertare."
           },
           "grades": {
-            "position": "D",
-            "footprint": "D",
+            "position": "C",
+            "footprint": "C",
             "height": "N",
             "roof": "N",
             "appearance": "C",
@@ -1670,6 +2238,38 @@
             "appearance": "C",
             "date": "C"
           }
+        },
+        {
+          "id": "modern-pools-c1863",
+          "kind": "land",
+          "label": {
+            "en": "Ground under Santa Cristina’s swimming pool",
+            "it": "Terreno sotto la piscina di Santa Cristina"
+          },
+          "note": {
+            "en": "The model’s water is today’s, which on Santa Cristina includes the swimming pool beside the villa that OpenStreetMap maps (way 616959748). No source shows a pool there at this date: the earliest image of it read here is the orthophoto of the layer labelled 1994. So it is ground: the pool’s outline, widened by 1 m to cover the base map’s edge.",
+            "it": "L’acqua del modello è quella attuale, che a Santa Cristina comprende la piscina accanto alla villa cartografata da OpenStreetMap (elemento 616959748). Nessuna fonte mostra una piscina in quel punto a questa data: la prima immagine letta qui è l’ortofoto dello strato intitolato 1994. Perciò è terreno: la sagoma della piscina, allargata di 1 m per coprire il bordo della base."
+          },
+          "grades": {
+            "position": "C",
+            "footprint": "C",
+            "height": "N",
+            "roof": "N",
+            "appearance": "C",
+            "date": "C"
+          },
+          "geometry": {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [12.4580081, 45.5089039],
+                [12.4579474, 45.5088283],
+                [12.4581098, 45.5087671],
+                [12.4581702, 45.5088471],
+                [12.4580081, 45.5089039]
+              ]
+            ]
+          }
         }
       ],
       "landmarks": {
@@ -1754,11 +2354,41 @@
           "id": "minor-islands-visit-san-clemente-1875",
           "title": "“A visit to St. Clement’s Asylum, Venice” (1875)",
           "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5112067/"
+        },
+        {
+          "id": "minor-islands-comune-isole-minori-2001",
+          "title": "Comune di Venezia · “Isole minori della laguna di Venezia” (c. 2001), archived index",
+          "url": "https://web.archive.org/web/20010724192704/http://www.comune.venezia.it:80/isole/isolehome.asp"
+        },
+        {
+          "id": "minor-islands-genio-civile-602",
+          "title": "ASVe, Ufficio del Genio civile, inventory 602, pp. 625–626: the lagoon batteries",
+          "url": "https://asve.arianna4.cloud/cdn-images/201428.pdf"
+        },
+        {
+          "id": "minor-islands-venezia-lagune-1847-ii1-p46",
+          "title": "Venezia e le sue lagune (1847), vol. II part I, p. 46: the lagoon’s defences",
+          "url": "https://archive.org/details/veneziaelesuelag21corr/page/46/mode/1up"
+        },
+        {
+          "id": "minor-islands-venezia-lagune-1847-ii1-p304",
+          "title": "Venezia e le sue lagune (1847), vol. II part I, p. 304: the free-port boundary of 1829",
+          "url": "https://archive.org/details/veneziaelesuelag21corr/page/304/mode/1up"
+        },
+        {
+          "id": "osm-islands-2026-12-11",
+          "title": "OpenStreetMap building outlines, 11 December 2026",
+          "url": "https://www.openstreetmap.org/copyright"
+        },
+        {
+          "id": "minor-islands-pcn-orthophoto-1994",
+          "title": "MASE · national orthophoto, layer OI.ORTOIMMAGINI.1994.32 (WMS)",
+          "url": "https://wms.pcn.minambiente.it/ogc?map=/ms_ogc/WMS_v1.3/raster/ortofoto_bn_94.map&service=WMS&request=GetCapabilities&version=1.3.0"
         }
       ],
       "note": {
-        "en": "No ordinary building is drawn. San Clemente is a building site: of the convent only the church was kept while the women’s asylum went up from 1858, and the church is held, as in 1846. San Servolo’s fills of 1849 and 1863–1867, its entrance of 1858 and its infirmary wing have no dated outline and are held, so the island keeps its 1846 ground, and San Clemente keeps the ground of its church and convent until the enlargement reported in 1875. Poveglia’s bell tower and Mekhitar’s tower on San Lazzaro are modelled as in 1846, and San Lazzaro keeps its post-1815 area. Sacca Sessola is forming from the spoil of the Santa Marta port in 1860–1870: it is drawn as made ground at today’s outline, a placeholder, with no building. The Tresse fill is lagoon.",
-        "it": "Non è disegnato alcun edificio ordinario. San Clemente è un cantiere: del convento fu conservata solo la chiesa mentre dal 1858 sorgeva il manicomio femminile, e la chiesa resta sospesa, come nel 1846. Le colmate di San Servolo del 1849 e del 1863–1867, l’ingresso del 1858 e l’ala dell’infermeria non hanno sagoma datata e restano sospese, perciò l’isola conserva il suolo del 1846, e San Clemente conserva il suolo della chiesa e del convento fino all’ampliamento riferito nel 1875. Il campanile di Poveglia e quello di Mechitar a San Lazzaro sono modellati come nel 1846, e San Lazzaro conserva l’area successiva al 1815. Sacca Sessola si sta formando con i fanghi del porto di Santa Marta nel 1860–1870: è disegnata come terreno di riporto al contorno attuale, un segnaposto, senza edifici. La colmata delle Tresse è laguna."
+        "en": "No ordinary building is drawn. San Clemente is a building site: of the convent only the church was kept while the women’s asylum went up from 1858, and the church is held, as in 1846. San Servolo’s fills of 1849 and 1863–1867, its entrance of 1858 and its infirmary wing have no dated outline and are held, so the island keeps its 1846 ground, and San Clemente keeps the ground of its church and convent until the enlargement reported in 1875. Poveglia’s bell tower and Mekhitar’s tower on San Lazzaro are modelled as in 1846, and San Lazzaro keeps its post-1815 area (C). Sacca Sessola is forming from the spoil of the Santa Marta port in 1860–1870: it is drawn as made ground at today’s outline, a placeholder, with no building. The Tresse fill is lagoon, and Santa Cristina’s modern swimming pool is ground. The battery islands keep today’s ground as a placeholder, held, as in 1846.",
+        "it": "Non è disegnato alcun edificio ordinario. San Clemente è un cantiere: del convento fu conservata solo la chiesa mentre dal 1858 sorgeva il manicomio femminile, e la chiesa resta sospesa, come nel 1846. Le colmate di San Servolo del 1849 e del 1863–1867, l’ingresso del 1858 e l’ala dell’infermeria non hanno sagoma datata e restano sospese, perciò l’isola conserva il suolo del 1846, e San Clemente conserva il suolo della chiesa e del convento fino all’ampliamento riferito nel 1875. Il campanile di Poveglia e quello di Mechitar a San Lazzaro sono modellati come nel 1846, e San Lazzaro conserva l’area successiva al 1815 (C). Sacca Sessola si sta formando con i fanghi del porto di Santa Marta nel 1860–1870: è disegnata come terreno di riporto al contorno attuale, un segnaposto, senza edifici. La colmata delle Tresse è laguna, e la piscina moderna di Santa Cristina è terreno. Le isole-batteria conservano il suolo attuale come segnaposto, in sospeso, come nel 1846."
       }
     },
     "c1886": {
@@ -1928,16 +2558,91 @@
             "it": "Laguna sulle colmate successive di San Lazzaro"
           },
           "note": {
-            "en": "San Lazzaro measured 13,700 m² after the fill to the north of 1815, against about three hectares after the fills of 1947–1949 (Harutyunyan and Samuelyan). No dated plan of its shore has been read, so the island is drawn at that area as a placeholder around the monastery, with the 1815 fill to the north and the growth to 1912 toward the western corner, where the account places that year’s works, and the rest of today’s island is lagoon. The shoreline is unresolved.",
-            "it": "San Lazzaro misurava 13,700 m² dopo la colmata a nord del 1815, contro circa tre ettari dopo le colmate del 1947–1949 (Harutyunyan e Samuelyan). Non è stata letta alcuna pianta datata della riva, perciò l’isola è disegnata con quell’area come segnaposto attorno al monastero, con la colmata del 1815 a nord e la crescita fino al 1912 verso l’angolo occidentale, dove il resoconto colloca i lavori di quell’anno, e il resto dell’isola attuale è laguna. Il contorno resta da accertare."
+            "en": "San Lazzaro measured 13,700 m² after the fill to the north of 1815, against about three hectares after the fills of 1947–1949 (Harutyunyan and Samuelyan). No dated plan of its shore has been read, so the island is drawn at that area around the monastery, with the 1815 fill to the north and the growth to 1912 toward the western corner, where the account places that year’s works, and the rest of today’s island is lagoon. The drawn land measures 13,738 m², within 1% of the dated area, so its position and outline are C, inferred from the dated area and from where the account places the fills; the exact line of the shore is unresolved.",
+            "it": "San Lazzaro misurava 13.700 m² dopo la colmata a nord del 1815, contro circa tre ettari dopo le colmate del 1947–1949 (Harutyunyan e Samuelyan). Non è stata letta alcuna pianta datata della riva, perciò l’isola è disegnata con quell’area attorno al monastero, con la colmata del 1815 a nord e la crescita fino al 1912 verso l’angolo occidentale, dove il resoconto colloca i lavori di quell’anno, e il resto dell’isola attuale è laguna. Il suolo disegnato misura 13.738 m², entro l’1% dell’area datata, perciò posizione e contorno hanno grado C, dedotti dall’area datata e da dove il resoconto colloca le colmate; l’andamento esatto della riva resta da accertare."
           },
           "grades": {
-            "position": "D",
-            "footprint": "D",
+            "position": "C",
+            "footprint": "C",
             "height": "N",
             "roof": "N",
             "appearance": "C",
             "date": "C"
+          }
+        },
+        {
+          "id": "modern-pools-c1886",
+          "kind": "land",
+          "label": {
+            "en": "Ground under the modern pools and Sacca Sessola’s channel",
+            "it": "Terreno sotto le piscine moderne e il canale di Sacca Sessola"
+          },
+          "note": {
+            "en": "The model’s water is today’s, which includes three swimming pools and a channel that OpenStreetMap maps: Santa Cristina’s pool beside the villa (way 616959748), San Clemente’s hotel pool (way 396951764), and on Sacca Sessola a pool (way 1293099354) and the channel along the west side with its side basin, about 3,900 m² (way 1292917322). No source shows any of them at this date. Santa Cristina’s pool first appears in the orthophoto of the layer labelled 1994, and the orthophotos of the layers labelled 1994 and 2000 show lawn where San Clemente’s pool is and land and trees where Sacca Sessola’s pool and channel are. So they are ground: each outline widened by 1 m to cover the base map’s edge, within its island.",
+            "it": "L’acqua del modello è quella attuale, che comprende tre piscine e un canale cartografati da OpenStreetMap: la piscina di Santa Cristina accanto alla villa (elemento 616959748), la piscina dell’albergo di San Clemente (elemento 396951764) e, a Sacca Sessola, una piscina (elemento 1293099354) e il canale lungo il lato ovest con il suo bacino laterale, circa 3.900 m² (elemento 1292917322). Nessuna fonte ne mostra alcuno a questa data. La piscina di Santa Cristina compare per la prima volta nell’ortofoto dello strato intitolato 1994, e le ortofoto degli strati intitolati 1994 e 2000 mostrano prato dove sta la piscina di San Clemente e terra e alberi dove stanno la piscina e il canale di Sacca Sessola. Perciò sono terreno: ogni sagoma allargata di 1 m per coprire il bordo della base, entro la sua isola."
+          },
+          "grades": {
+            "position": "C",
+            "footprint": "C",
+            "height": "N",
+            "roof": "N",
+            "appearance": "C",
+            "date": "C"
+          },
+          "geometry": {
+            "type": "MultiPolygon",
+            "coordinates": [
+              [
+                [
+                  [12.4580081, 45.5089039],
+                  [12.4579474, 45.5088283],
+                  [12.4581098, 45.5087671],
+                  [12.4581702, 45.5088471],
+                  [12.4580081, 45.5089039]
+                ]
+              ],
+              [
+                [
+                  [12.3349066, 45.4101968],
+                  [12.3349315, 45.4102027],
+                  [12.334967, 45.410192],
+                  [12.3349932, 45.410192],
+                  [12.3350309, 45.4102008],
+                  [12.3350523, 45.4102197],
+                  [12.3350755, 45.4102251],
+                  [12.3350277, 45.4103973],
+                  [12.3350032, 45.4103916],
+                  [12.3349667, 45.4104062],
+                  [12.3349281, 45.4104017],
+                  [12.3348904, 45.4103885],
+                  [12.3348804, 45.4103744],
+                  [12.3348526, 45.4103696],
+                  [12.3349066, 45.4101968]
+                ]
+              ],
+              [
+                [
+                  [12.3208941, 45.4046337],
+                  [12.3210073, 45.4043037],
+                  [12.3211021, 45.4043191],
+                  [12.3209831, 45.4046493],
+                  [12.3208941, 45.4046337]
+                ]
+              ],
+              [
+                [
+                  [12.3194285, 45.4054329],
+                  [12.319041, 45.4053649],
+                  [12.3185635, 45.4066078],
+                  [12.3184378, 45.4065834],
+                  [12.3193002, 45.4039192],
+                  [12.3194566, 45.4038917],
+                  [12.3190631, 45.405133],
+                  [12.319481, 45.4052157],
+                  [12.3194285, 45.4054329]
+                ]
+              ]
+            ]
           }
         }
       ],
@@ -1998,11 +2703,26 @@
           "id": "minor-islands-osm-tresse-nuova",
           "title": "OpenStreetMap · Isola Nuova delle Tresse, island outline (way 107637330)",
           "url": "https://www.openstreetmap.org/way/107637330"
+        },
+        {
+          "id": "osm-islands-2026-12-11",
+          "title": "OpenStreetMap building outlines, 11 December 2026",
+          "url": "https://www.openstreetmap.org/copyright"
+        },
+        {
+          "id": "minor-islands-pcn-orthophoto-1994",
+          "title": "MASE · national orthophoto, layer OI.ORTOIMMAGINI.1994.32 (WMS)",
+          "url": "https://wms.pcn.minambiente.it/ogc?map=/ms_ogc/WMS_v1.3/raster/ortofoto_bn_94.map&service=WMS&request=GetCapabilities&version=1.3.0"
+        },
+        {
+          "id": "minor-islands-pcn-orthophoto-2000",
+          "title": "MASE · national orthophoto, layer OI.ORTOIMMAGINI.2000.32 (WMS)",
+          "url": "https://wms.pcn.minambiente.it/ogc?map=/ms_ogc/WMS_v1.3/raster/ortofoto_colore_00.map&service=WMS&request=GetCapabilities&version=1.3.0"
         }
       ],
       "note": {
-        "en": "No ordinary building is drawn. San Clemente’s asylum, quadrilateral with eleven corridors in an 1875 report, has no dated outline and is held, as are its church, San Servolo’s church and new wings and San Lazzaro’s library rotunda of 1866. Poveglia’s and San Lazzaro’s bell towers are modelled, and San Lazzaro keeps its post-1815 area. Sacca Sessola, made by 1870 and the city’s petroleum depot from 1875, stands at today’s outline with its buildings held. San Servolo, at its final size after 1867, and the enlarged San Clemente stand at today’s outlines as placeholders. Spignon’s lighthouse lies outside the area’s registered islands and is not drawn. The Tresse fill is lagoon.",
-        "it": "Non è disegnato alcun edificio ordinario. Il manicomio di San Clemente, quadrilatero con undici corridoi in un resoconto del 1875, non ha sagoma datata e resta sospeso, come la sua chiesa, la chiesa e le nuove ali di San Servolo e la rotonda della biblioteca di San Lazzaro del 1866. Sono modellati i campanili di Poveglia e di San Lazzaro, e San Lazzaro conserva l’area successiva al 1815. Sacca Sessola, formata entro il 1870 e deposito comunale del petrolio dal 1875, è al contorno attuale con gli edifici sospesi. San Servolo, alla misura finale dopo il 1867, e San Clemente ampliata hanno il contorno attuale come segnaposto. Il faro dello Spignon è fuori dalle isole registrate dell’area e non è disegnato. La colmata delle Tresse è laguna."
+        "en": "No ordinary building is drawn. San Clemente’s asylum, quadrilateral with eleven corridors in an 1875 report, has no dated outline and is held, as are its church, San Servolo’s church and new wings and San Lazzaro’s library rotunda of 1866. Poveglia’s and San Lazzaro’s bell towers are modelled, and San Lazzaro keeps its post-1815 area (C). Sacca Sessola, made by 1870 and the city’s petroleum depot from 1875, stands at today’s outline with its buildings held. San Servolo, at its final size after 1867, and the enlarged San Clemente stand at today’s outlines as placeholders. Spignon’s lighthouse lies outside the area’s registered islands and is not drawn. The Tresse fill is lagoon, and the modern swimming pools of Santa Cristina, San Clemente and Sacca Sessola and Sacca Sessola’s channel are ground.",
+        "it": "Non è disegnato alcun edificio ordinario. Il manicomio di San Clemente, quadrilatero con undici corridoi in un resoconto del 1875, non ha sagoma datata e resta sospeso, come la sua chiesa, la chiesa e le nuove ali di San Servolo e la rotonda della biblioteca di San Lazzaro del 1866. Sono modellati i campanili di Poveglia e di San Lazzaro, e San Lazzaro conserva l’area successiva al 1815 (C). Sacca Sessola, formata entro il 1870 e deposito comunale del petrolio dal 1875, è al contorno attuale con gli edifici sospesi. San Servolo, alla misura finale dopo il 1867, e San Clemente ampliata hanno il contorno attuale come segnaposto. Il faro dello Spignon è fuori dalle isole registrate dell’area e non è disegnato. La colmata delle Tresse è laguna, e le piscine moderne di Santa Cristina, San Clemente e Sacca Sessola e il canale di Sacca Sessola sono terreno."
       }
     },
     "1913": {
@@ -2187,16 +2907,91 @@
             "it": "Laguna sulle colmate successive di San Lazzaro"
           },
           "note": {
-            "en": "San Lazzaro measured 16,970 m² in 1912, against about three hectares after the fills of 1947–1949 (Harutyunyan and Samuelyan). No dated plan of its shore has been read, so the island is drawn at that area as a placeholder around the monastery, with the 1815 fill to the north and the growth to 1912 toward the western corner, where the account places that year’s works, and the rest of today’s island is lagoon. The shoreline is unresolved.",
-            "it": "San Lazzaro misurava 16,970 m² nel 1912, contro circa tre ettari dopo le colmate del 1947–1949 (Harutyunyan e Samuelyan). Non è stata letta alcuna pianta datata della riva, perciò l’isola è disegnata con quell’area come segnaposto attorno al monastero, con la colmata del 1815 a nord e la crescita fino al 1912 verso l’angolo occidentale, dove il resoconto colloca i lavori di quell’anno, e il resto dell’isola attuale è laguna. Il contorno resta da accertare."
+            "en": "San Lazzaro measured 16,970 m² in 1912, against about three hectares after the fills of 1947–1949 (Harutyunyan and Samuelyan). No dated plan of its shore has been read, so the island is drawn at that area around the monastery, with the 1815 fill to the north and the growth to 1912 toward the western corner, where the account places that year’s works, and the rest of today’s island is lagoon. The drawn land measures 17,014 m², within 1% of the dated area, so its position and outline are C, inferred from the dated area and from where the account places the fills; the exact line of the shore is unresolved.",
+            "it": "San Lazzaro misurava 16.970 m² nel 1912, contro circa tre ettari dopo le colmate del 1947–1949 (Harutyunyan e Samuelyan). Non è stata letta alcuna pianta datata della riva, perciò l’isola è disegnata con quell’area attorno al monastero, con la colmata del 1815 a nord e la crescita fino al 1912 verso l’angolo occidentale, dove il resoconto colloca i lavori di quell’anno, e il resto dell’isola attuale è laguna. Il suolo disegnato misura 17.014 m², entro l’1% dell’area datata, perciò posizione e contorno hanno grado C, dedotti dall’area datata e da dove il resoconto colloca le colmate; l’andamento esatto della riva resta da accertare."
           },
           "grades": {
-            "position": "D",
-            "footprint": "D",
+            "position": "C",
+            "footprint": "C",
             "height": "N",
             "roof": "N",
             "appearance": "C",
             "date": "C"
+          }
+        },
+        {
+          "id": "modern-pools-1913",
+          "kind": "land",
+          "label": {
+            "en": "Ground under the modern pools and Sacca Sessola’s channel",
+            "it": "Terreno sotto le piscine moderne e il canale di Sacca Sessola"
+          },
+          "note": {
+            "en": "The model’s water is today’s, which includes three swimming pools and a channel that OpenStreetMap maps: Santa Cristina’s pool beside the villa (way 616959748), San Clemente’s hotel pool (way 396951764), and on Sacca Sessola a pool (way 1293099354) and the channel along the west side with its side basin, about 3,900 m² (way 1292917322). No source shows any of them at this date. Santa Cristina’s pool first appears in the orthophoto of the layer labelled 1994, and the orthophotos of the layers labelled 1994 and 2000 show lawn where San Clemente’s pool is and land and trees where Sacca Sessola’s pool and channel are. So they are ground: each outline widened by 1 m to cover the base map’s edge, within its island.",
+            "it": "L’acqua del modello è quella attuale, che comprende tre piscine e un canale cartografati da OpenStreetMap: la piscina di Santa Cristina accanto alla villa (elemento 616959748), la piscina dell’albergo di San Clemente (elemento 396951764) e, a Sacca Sessola, una piscina (elemento 1293099354) e il canale lungo il lato ovest con il suo bacino laterale, circa 3.900 m² (elemento 1292917322). Nessuna fonte ne mostra alcuno a questa data. La piscina di Santa Cristina compare per la prima volta nell’ortofoto dello strato intitolato 1994, e le ortofoto degli strati intitolati 1994 e 2000 mostrano prato dove sta la piscina di San Clemente e terra e alberi dove stanno la piscina e il canale di Sacca Sessola. Perciò sono terreno: ogni sagoma allargata di 1 m per coprire il bordo della base, entro la sua isola."
+          },
+          "grades": {
+            "position": "C",
+            "footprint": "C",
+            "height": "N",
+            "roof": "N",
+            "appearance": "C",
+            "date": "C"
+          },
+          "geometry": {
+            "type": "MultiPolygon",
+            "coordinates": [
+              [
+                [
+                  [12.4580081, 45.5089039],
+                  [12.4579474, 45.5088283],
+                  [12.4581098, 45.5087671],
+                  [12.4581702, 45.5088471],
+                  [12.4580081, 45.5089039]
+                ]
+              ],
+              [
+                [
+                  [12.3349066, 45.4101968],
+                  [12.3349315, 45.4102027],
+                  [12.334967, 45.410192],
+                  [12.3349932, 45.410192],
+                  [12.3350309, 45.4102008],
+                  [12.3350523, 45.4102197],
+                  [12.3350755, 45.4102251],
+                  [12.3350277, 45.4103973],
+                  [12.3350032, 45.4103916],
+                  [12.3349667, 45.4104062],
+                  [12.3349281, 45.4104017],
+                  [12.3348904, 45.4103885],
+                  [12.3348804, 45.4103744],
+                  [12.3348526, 45.4103696],
+                  [12.3349066, 45.4101968]
+                ]
+              ],
+              [
+                [
+                  [12.3208941, 45.4046337],
+                  [12.3210073, 45.4043037],
+                  [12.3211021, 45.4043191],
+                  [12.3209831, 45.4046493],
+                  [12.3208941, 45.4046337]
+                ]
+              ],
+              [
+                [
+                  [12.3194285, 45.4054329],
+                  [12.319041, 45.4053649],
+                  [12.3185635, 45.4066078],
+                  [12.3184378, 45.4065834],
+                  [12.3193002, 45.4039192],
+                  [12.3194566, 45.4038917],
+                  [12.3190631, 45.405133],
+                  [12.319481, 45.4052157],
+                  [12.3194285, 45.4054329]
+                ]
+              ]
+            ]
           }
         }
       ],
@@ -2257,11 +3052,26 @@
           "id": "minor-islands-osm-tresse-nuova",
           "title": "OpenStreetMap · Isola Nuova delle Tresse, island outline (way 107637330)",
           "url": "https://www.openstreetmap.org/way/107637330"
+        },
+        {
+          "id": "osm-islands-2026-12-11",
+          "title": "OpenStreetMap building outlines, 11 December 2026",
+          "url": "https://www.openstreetmap.org/copyright"
+        },
+        {
+          "id": "minor-islands-pcn-orthophoto-1994",
+          "title": "MASE · national orthophoto, layer OI.ORTOIMMAGINI.1994.32 (WMS)",
+          "url": "https://wms.pcn.minambiente.it/ogc?map=/ms_ogc/WMS_v1.3/raster/ortofoto_bn_94.map&service=WMS&request=GetCapabilities&version=1.3.0"
+        },
+        {
+          "id": "minor-islands-pcn-orthophoto-2000",
+          "title": "MASE · national orthophoto, layer OI.ORTOIMMAGINI.2000.32 (WMS)",
+          "url": "https://wms.pcn.minambiente.it/ogc?map=/ms_ogc/WMS_v1.3/raster/ortofoto_colore_00.map&service=WMS&request=GetCapabilities&version=1.3.0"
         }
       ],
       "note": {
-        "en": "No ordinary building is drawn. On San Lazzaro the church, its apse extended in 1899, joins Mekhitar’s bell tower in the detailed site, and the island stands at its 1912 area, 16,970 m², as a placeholder. Poveglia’s bell tower is modelled. The churches of San Clemente and San Servolo stay held; San Servolo lost its infirmary and other wings in 1903–1905, and what replaced them has no dated outline. Sacca Sessola’s hospital buildings are contested between works from 1892 and plans from 1904, so they are held. No source gives how far the Tresse fill had been tipped by 1913, so it is lagoon.",
-        "it": "Non è disegnato alcun edificio ordinario. A San Lazzaro la chiesa, con l’abside prolungata nel 1899, si aggiunge al campanile di Mechitar nel sito di dettaglio, e l’isola ha l’area del 1912, 16.970 m², come segnaposto. È modellato il campanile di Poveglia. Le chiese di San Clemente e San Servolo restano sospese; San Servolo perse l’infermeria e altre ali nel 1903–1905, e ciò che le sostituì non ha sagoma datata. Gli edifici ospedalieri di Sacca Sessola sono contesi tra lavori dal 1892 e progetti dal 1904, perciò restano sospesi. Nessuna fonte dice fin dove fosse colmata nel 1913 l’Isola Nuova delle Tresse, perciò è laguna."
+        "en": "No ordinary building is drawn. On San Lazzaro the church, its apse extended in 1899, joins Mekhitar’s bell tower in the detailed site, and the island stands at its 1912 area, 16,970 m², its position and outline inferred from that area (C). Poveglia’s bell tower is modelled. The churches of San Clemente and San Servolo stay held; San Servolo lost its infirmary and other wings in 1903–1905, and what replaced them has no dated outline. Sacca Sessola’s hospital buildings are contested between works from 1892 and plans from 1904, so they are held. No source gives how far the Tresse fill had been tipped by 1913, so it is lagoon. The modern swimming pools of Santa Cristina, San Clemente and Sacca Sessola and Sacca Sessola’s channel are ground.",
+        "it": "Non è disegnato alcun edificio ordinario. A San Lazzaro la chiesa, con l’abside prolungata nel 1899, si aggiunge al campanile di Mechitar nel sito di dettaglio, e l’isola ha l’area del 1912, 16.970 m², con posizione e contorno dedotti da quell’area (C). È modellato il campanile di Poveglia. Le chiese di San Clemente e San Servolo restano sospese; San Servolo perse l’infermeria e altre ali nel 1903–1905, e ciò che le sostituì non ha sagoma datata. Gli edifici ospedalieri di Sacca Sessola sono contesi tra lavori dal 1892 e progetti dal 1904, perciò restano sospesi. Nessuna fonte dice fin dove fosse colmata nel 1913 l’Isola Nuova delle Tresse, perciò è laguna. Le piscine moderne di Santa Cristina, San Clemente e Sacca Sessola e il canale di Sacca Sessola sono terreno."
       }
     },
     "1997": {
@@ -2334,7 +3144,6 @@
         "island-ctrn-b111b9f1-c742-48fc-99c3-c2571672050b",
         "island-ctrn-b20b610d-14ad-4627-904a-ee1f747f7cd7",
         "island-ctrn-b58cefc5-90a9-4b90-b2fe-3193fccbbfd2",
-        "island-ctrn-b8d364fe-5910-45b4-b2e5-1f34d7c00a7c",
         "island-ctrn-b9d83fff-9e89-4a25-be09-229bcdc0aa00",
         "island-ctrn-bbd742bb-fe99-440d-8e4e-2f9ef161dc7c",
         "island-ctrn-c0bd0d24-82ff-4ade-8d3a-cfa1319b9f0b",
@@ -2355,7 +3164,6 @@
         "island-ctrn-dcdcdbe4-3574-4ac4-ae0a-f5e01e57fe60",
         "island-ctrn-de18aac1-35e2-45bd-9b27-cc3cee29afb2",
         "island-ctrn-e04a7291-3f9f-4a3f-8b32-557387eee81f",
-        "island-ctrn-e1212def-aa7d-4991-8616-1614bac08a8c",
         "island-ctrn-e128842f-5a01-40a4-b732-97a24243a205",
         "island-ctrn-e1b6244a-e3b2-4f0f-8337-e888d80d11ea",
         "island-ctrn-e2801013-47c5-4984-a8fa-0f1b7a9bf42d",
@@ -2379,6 +3187,97 @@
       "height": {
         "rule": "today"
       },
+      "heights": {
+        "island-ctrn-c0bd0d24-82ff-4ade-8d3a-cfa1319b9f0b": {
+          "metres": 7.83,
+          "grade": "C",
+          "note": {
+            "en": "The Mekhitarist monastery around its cloister, in San Lazzaro’s detailed site. Its height is the 2008 LiDAR eaves proxy over its walls, 7.83 m from 567 paired 2 m cells, which Today grades C, carried back eleven years: the orthophotos of the layers labelled 1994 and 2000 show the same roofs, and the regional catalogue record CRV-A_0001379 gives a main block of two levels and a south corner of three under hipped roofs of clay pantiles. The proxy is the 20th percentile of the band inside the walls, so the three-level corner rises above it.",
+            "it": "Il monastero mechitarista attorno al chiostro, nel sito di dettaglio di San Lazzaro. L’altezza è l’indicatore di gronda del LiDAR del 2008 sui suoi muri, 7,83 m da 567 celle appaiate di 2 m, che Oggi ha grado C, riportato indietro di undici anni: le ortofoto degli strati intitolati 1994 e 2000 mostrano gli stessi tetti, e la scheda del catalogo regionale CRV-A_0001379 dà un corpo principale di due piani e un angolo sud di tre sotto tetti a padiglione in coppi. L’indicatore è il 20° percentile della fascia interna ai muri, perciò l’angolo di tre piani sale oltre."
+          },
+          "sources": [
+            "mase-lidar-2008",
+            "minor-islands-pcn-orthophoto-1994",
+            "minor-islands-pcn-orthophoto-2000",
+            "minor-islands-crv-a-0001379"
+          ],
+          "appearance": {
+            "grade": "C",
+            "note": {
+              "en": "Its appearance is graded C from the regional catalogue record CRV-A_0001379, which gives a main block of two levels and a south corner of three under hipped roofs of clay pantiles, and from the orthophotos of the layers labelled 1994 and 2000, which show the same roofs. It is drawn with plain walls and no house façade, as in Today.",
+              "it": "Il suo aspetto ha grado C dalla scheda del catalogo regionale CRV-A_0001379, che dà un corpo principale di due piani e un angolo sud di tre sotto tetti a padiglione in coppi, e dalle ortofoto degli strati intitolati 1994 e 2000, che mostrano gli stessi tetti. È disegnato con muri semplici e senza facciata di casa, come in Oggi."
+            }
+          }
+        }
+      },
+      "surfaces": [
+        {
+          "id": "modern-pools-1997",
+          "kind": "land",
+          "label": {
+            "en": "Ground under the later pools and Sacca Sessola’s channel",
+            "it": "Terreno sotto le piscine successive e il canale di Sacca Sessola"
+          },
+          "note": {
+            "en": "The model’s water is today’s. The orthophotos of the layers labelled 1994 and 2000 show lawn where San Clemente’s hotel pool now is (OpenStreetMap way 396951764), and land and trees where Sacca Sessola’s pool (way 1293099354) and its channel along the west side with the side basin, about 3,900 m² (way 1292917322), now are. So they are ground: each outline widened by 1 m to cover the base map’s edge, within its island. Santa Cristina’s pool shows in both layers and stays water.",
+            "it": "L’acqua del modello è quella attuale. Le ortofoto degli strati intitolati 1994 e 2000 mostrano prato dove ora sta la piscina dell’albergo di San Clemente (elemento OpenStreetMap 396951764), e terra e alberi dove ora stanno la piscina di Sacca Sessola (elemento 1293099354) e il suo canale lungo il lato ovest con il bacino laterale, circa 3.900 m² (elemento 1292917322). Perciò sono terreno: ogni sagoma allargata di 1 m per coprire il bordo della base, entro la sua isola. La piscina di Santa Cristina compare in entrambi gli strati e resta acqua."
+          },
+          "grades": {
+            "position": "C",
+            "footprint": "C",
+            "height": "N",
+            "roof": "N",
+            "appearance": "C",
+            "date": "C"
+          },
+          "geometry": {
+            "type": "MultiPolygon",
+            "coordinates": [
+              [
+                [
+                  [12.3349066, 45.4101968],
+                  [12.3349315, 45.4102027],
+                  [12.334967, 45.410192],
+                  [12.3349932, 45.410192],
+                  [12.3350309, 45.4102008],
+                  [12.3350523, 45.4102197],
+                  [12.3350755, 45.4102251],
+                  [12.3350277, 45.4103973],
+                  [12.3350032, 45.4103916],
+                  [12.3349667, 45.4104062],
+                  [12.3349281, 45.4104017],
+                  [12.3348904, 45.4103885],
+                  [12.3348804, 45.4103744],
+                  [12.3348526, 45.4103696],
+                  [12.3349066, 45.4101968]
+                ]
+              ],
+              [
+                [
+                  [12.3208941, 45.4046337],
+                  [12.3210073, 45.4043037],
+                  [12.3211021, 45.4043191],
+                  [12.3209831, 45.4046493],
+                  [12.3208941, 45.4046337]
+                ]
+              ],
+              [
+                [
+                  [12.3194285, 45.4054329],
+                  [12.319041, 45.4053649],
+                  [12.3185635, 45.4066078],
+                  [12.3184378, 45.4065834],
+                  [12.3193002, 45.4039192],
+                  [12.3194566, 45.4038917],
+                  [12.3190631, 45.405133],
+                  [12.319481, 45.4052157],
+                  [12.3194285, 45.4054329]
+                ]
+              ]
+            ]
+          }
+        }
+      ],
       "landmarks": {
         "poveglia-bell-tower": "present",
         "san-lazzaro-degli-armeni": "bell-tower-and-church"
@@ -2426,11 +3325,21 @@
           "id": "minor-islands-artificial-islands-tresse",
           "title": "Artificial Islands · “Isola Nuova delle Tresse”",
           "url": "https://artificialislands.org/island/isola-nuova-delle-tresse"
+        },
+        {
+          "id": "mase-lidar-2008",
+          "title": "MASE PST LiDAR, Veneto coast, 2 m DSM and DTM, February 2008",
+          "url": "https://gn.mase.gov.it/portale/distribuzione-dati-pst"
+        },
+        {
+          "id": "minor-islands-crv-a-0001379",
+          "title": "Regione del Veneto, regional heritage catalogue · Convent of the Mekhitarist Fathers of San Lazzaro (CRV-A_0001379)",
+          "url": "https://beniculturali.regione.veneto.it/xway-front/application/crv/engine/crv.jsp?query=%28%5Bser_gen%5D%3D%22CRV-A_0001379%22%29&verbo=queryplain&view=%40completa"
         }
       ],
       "note": {
-        "en": "Each of today’s outlines was compared with the national orthophotos of the layers labelled 1994 and 2000, and stands only where both show the building. Ruins under trees, such as San Secondo, the Tezon Grande on the Lazzaretto Vecchio and three ranges on San Giacomo in Paludo, small sheds both images leave unclear and later buildings, such as the house in a field on Santa Cristina, are left out. The layers’ capture dates over these islands are unconfirmed: the flight index answered with a database error on 11 December 2026. Isola Nuova delle Tresse is land without buildings. San Lazzaro’s church and bell tower, the detailed site, and Poveglia’s bell tower are modelled.",
-        "it": "Ogni sagoma attuale è stata confrontata con le ortofoto nazionali degli strati intitolati 1994 e 2000, ed è disegnata solo dove entrambi mostrano l’edificio. Sono esclusi i ruderi sotto gli alberi, come San Secondo, il Tezon Grande del Lazzaretto Vecchio e tre corpi di San Giacomo in Paludo, le piccole baracche che le due immagini non chiariscono e gli edifici successivi, come la casa in un campo a Santa Cristina. Le date di ripresa degli strati su queste isole non sono confermate: l’indice dei voli ha risposto con un errore di database l’11 dicembre 2026. L’Isola Nuova delle Tresse è terra senza edifici. Sono modellati la chiesa e il campanile di San Lazzaro, sito di dettaglio, e il campanile di Poveglia."
+        "en": "Each of today’s outlines was compared with the national orthophotos of the layers labelled 1994 and 2000, and stands only where both show the building. Ruins under trees, such as San Secondo, the Tezon Grande on the Lazzaretto Vecchio, three ranges on San Giacomo in Paludo and an outline along the Ottagono Alberoni’s north-west rampart, small sheds both images leave unclear and later buildings, such as the house in a field on Santa Cristina and the small building at Sacca Sessola’s north quay, are left out. The layers’ capture dates over these islands are unconfirmed: the flight index answered with a database error on 11 December 2026. Isola Nuova delle Tresse is land without buildings. San Lazzaro’s church and bell tower, the detailed site, and Poveglia’s bell tower are modelled, and San Lazzaro’s monastery takes the 2008 LiDAR eaves of 7.83 m at C, as Today does. The pools of San Clemente and Sacca Sessola and Sacca Sessola’s channel, which both layers show as lawn or land, are ground; Santa Cristina’s pool shows in both and stays water.",
+        "it": "Ogni sagoma attuale è stata confrontata con le ortofoto nazionali degli strati intitolati 1994 e 2000, ed è disegnata solo dove entrambi mostrano l’edificio. Sono esclusi i ruderi sotto gli alberi, come San Secondo, il Tezon Grande del Lazzaretto Vecchio, tre corpi di San Giacomo in Paludo e una sagoma lungo il bastione nord-ovest dell’Ottagono Alberoni, le piccole baracche che le due immagini non chiariscono e gli edifici successivi, come la casa in un campo a Santa Cristina e il piccolo edificio alla banchina nord di Sacca Sessola. Le date di ripresa degli strati su queste isole non sono confermate: l’indice dei voli ha risposto con un errore di database l’11 dicembre 2026. L’Isola Nuova delle Tresse è terra senza edifici. Sono modellati la chiesa e il campanile di San Lazzaro, sito di dettaglio, e il campanile di Poveglia, e il monastero di San Lazzaro ha la gronda LiDAR del 2008, 7,83 m, con grado C, come Oggi. Le piscine di San Clemente e di Sacca Sessola e il canale di Sacca Sessola, che entrambi gli strati mostrano come prato o terra, sono terreno; la piscina di Santa Cristina compare in entrambi e resta acqua."
       }
     }
   }

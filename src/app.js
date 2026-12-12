@@ -5,7 +5,8 @@ import { contact, suggestEditMail, suggestEditURL } from './contribute.js'
 import { copy } from './copy.js'
 import { allPlaces, editions, places, placeForEra, placesForEra, nearestObservation, normalized } from './catalog.js'
 import { escape as h, icon, illustration, placeIcon } from './markup.js'
-import { alternativeReading, churchReadings, defaultChurchReading, earlyBounds, editionView, hiddenSettlement, inscriptionReading, lidoMainlandAreaEditions, lidoMainlandOverview, northernLagoonOverview, readState, stateURL, torcelloHouseReading, waterLevels } from './state.js'
+import { alternativeReading, churchReadings, defaultChurchReading, defaultSurveySplit, earlyBounds, editionView, hiddenSettlement, inscriptionReading, lidoMainlandAreaEditions, lidoMainlandOverview, northernLagoonOverview, readState, stateURL, torcelloHouseReading, waterLevels } from './state.js'
+import { hasPeople, showPeople } from './people-switch.js'
 import { reconstructionNotes } from './reconstruction-notes.js'
 import { roofTerraceNotes } from './roof-terrace-notes.js'
 import { attributeName, cadastreCredit, gradeLegend, reviewWords } from './review-common.js'
@@ -102,6 +103,7 @@ let listOpen = false,
   expanded = false,
   scrubbing = false,
   detailOpen = true
+let detailBeforeSplit
 const small = matchMedia('(max-width: 760px)')
 // The slider places each edition by its year (src/timeline.js), on a 0–1000 track.
 const stops = timelinePositions(eras.map(era => era.year)).map(stop => Math.round(stop * 1000))
@@ -305,10 +307,19 @@ function keepReadings() {
   const readings = /** @type {HTMLDetailsElement | null} */ ($('story').querySelector('details.readings'))
   if (readings) readings.open = readingsOpen
 }
+// Only the visible divider travels in the URL. Keep each view's last position while switching views.
+let surveySplit = defaultSurveySplit
+let citySplit = 50
 function divider(value) {
   state.split = Math.max(5, Math.min(95, value))
+  if (state.view === 'split') surveySplit = state.split
   $('divider').style.left = state.split + '%'
-  $('divider').setAttribute('aria-valuenow', String(Math.round(state.split)))
+  const percent = Math.round(state.split)
+  $('divider').setAttribute('aria-valuenow', String(percent))
+  if (state.view === '3d' && state.todaySplit) {
+    citySplit = state.split
+    $('divider').setAttribute('aria-valuetext', `${findEra().label} ${percent}%, ${t.today} ${100 - percent}%`)
+  } else $('divider').removeAttribute('aria-valuetext')
   map?.applySplit(state.split)
 }
 function mapStatus(code) {
@@ -431,7 +442,7 @@ async function renderMap() {
       const early = era.mode === 'early' || state.terrainReference
       const legacyCity = city && !early
       const todaySplit = city && state.todaySplit && era.id !== 'today'
-      const earlyDetails = city && !state.terrainReference && ['c540', 'c700', 'c840', 'c1000', 'c1100', 'c1200', 'c1346'].includes(era.id)
+      const earlyDetails = city && !state.terrainReference && ['421', 'c540', 'c700', 'c840', 'c1000', 'c1100', 'c1200', 'c1346'].includes(era.id)
       if (!geography || (early && !earlyRenderer) || ((legacyCity || todaySplit) && !reconstruction) ||
           (earlyDetails && !earlyReconstruction)) {
         if (map) map.waitForScene()
@@ -617,8 +628,22 @@ function refresh() {
       String(chip.getAttribute('data-era') === era.id),
     )
   const todaySplit = state.view === '3d' && state.todaySplit && era.id !== 'today'
+  // Fold the story once on entry so the handle can travel across Today's side.
+  if (todaySplit && detailBeforeSplit === undefined) {
+    detailBeforeSplit = detailOpen
+    setDetail(false)
+    setSheet(false)
+  } else if (!todaySplit && detailBeforeSplit !== undefined) {
+    setDetail(detailBeforeSplit)
+    detailBeforeSplit = undefined
+  }
+  $('app').classList.toggle('comparing', todaySplit)
   $('split-today').hidden = state.view !== '3d' || era.id === 'today'
   $('split-today').setAttribute('aria-pressed', String(todaySplit))
+  // The people at work stand in the 3D scenes, and the switch hides or shows them in place.
+  $('people-toggle').hidden = state.view !== '3d' || !hasPeople(era.id) || state.terrainReference
+  $('people-toggle').setAttribute('aria-pressed', String(state.people))
+  showPeople(state.people)
   const strip = $('chips'),
     chip = /** @type {HTMLButtonElement} */ (strip.children[i])
   strip.scrollLeft =
@@ -660,6 +685,11 @@ function clearFrame() {
   state.frame = ''
   delete state.camera.fit
 }
+function setView(view) {
+  state.view = view
+  if (view !== '3d') state.todaySplit = false
+  if (view === 'split') state.split = surveySplit
+}
 function chooseEra(id, preview = false, compareFrom = '') {
   const era = eras.find(item => item.id === id)
   if (!era) return
@@ -681,7 +711,7 @@ function chooseEra(id, preview = false, compareFrom = '') {
   if (!state.area && !compareFrom && !list.some(place => place.id === state.place)) {
     state.place = nearestPlace(list, state.camera.center).id
   }
-  state.view = editionView(era, compareFrom ? 'today' : returningView || nextView)
+  setView(editionView(era, compareFrom ? 'today' : returningView || nextView))
   if (!preview) record(true)
   refresh()
 }
@@ -819,20 +849,23 @@ document.addEventListener('click', (event) => {
     }
     return
   }
-  if (button.hasAttribute('data-compare-today')) {
-    // Within Today's 3D city the button opens the split. Beyond it, and from the early flat view, it moves to Today's map.
-    const [lng, lat] = state.camera.center
-    if (state.view === '3d' && insideModel([lng, lat])) {
-      state.todaySplit = true
-      record(true)
-      return refresh()
-    }
+  const comparePlace = button.hasAttribute('data-compare-today')
+  // The place card still opens Today's map beyond the model and from the early flat view.
+  if (comparePlace && (state.view !== '3d' || !insideModel(state.camera.center))) {
     if (findEra().mode === 'early') return chooseEra('today', false, state.era)
     if (['cadastre','tracings'].includes(state.inspection)) state.inspection = ''
     return chooseEra('today')
   }
-  if (button.id === 'split-today') {
-    state.todaySplit = !state.todaySplit
+  if (button.id === 'split-today' || comparePlace) {
+    if (!state.todaySplit) state.split = citySplit
+    state.todaySplit = comparePlace || !state.todaySplit
+    record(true)
+    refresh()
+    if (state.todaySplit) drag.focus({ preventScroll: true })
+    return
+  }
+  if (button.id === 'people-toggle') {
+    state.people = !state.people
     record(true)
     return refresh()
   }
@@ -840,8 +873,7 @@ document.addEventListener('click', (event) => {
   if (button.dataset.mode || button.hasAttribute('data-source')) {
     if (state.compareFrom && button.dataset.mode === '3d') return
     const era = findEra()
-    state.view = button.dataset.mode || (era.mode === 'survey' ? 'historic' : era.mode === 'reconstruction' ? '3d' : era.mode)
-    if (state.view !== '3d') state.todaySplit = false
+    setView(button.dataset.mode || (era.mode === 'survey' ? 'historic' : era.mode === 'reconstruction' ? '3d' : era.mode))
     if (state.view === 'flat') state.camera = { ...state.camera, pitch: 0, bearing: 0 }
     record(true)
     refresh()

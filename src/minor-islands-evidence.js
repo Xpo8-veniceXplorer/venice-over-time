@@ -123,9 +123,11 @@ const povegliaOutline = addReference('poveglia-osm-tower', 'OpenStreetMap · Pov
 
 const towerLabel = bi('San Lazzaro degli Armeni · bell tower', 'San Lazzaro degli Armeni · campanile')
 const churchLabel = bi('San Lazzaro degli Armeni · church', 'San Lazzaro degli Armeni · chiesa')
-/** How a present-day observation reaches an edition: at Today it is carried a few years forward, earlier it is carried back. */
+/** How a present-day observation reaches an edition: at Today it is carried a few years forward, earlier it is carried back.
+ * Italian writes an approximate edition as “1729 circa”. */
 const carried = (/** @type {string} */ eraId) => eraId === 'today'
-  ? bi('carried forward to Today', 'riportato a oggi') : bi(`carried back to ${eraId.replace(/^c/, 'c. ')}`, `riportato al ${eraId.replace(/^c/, 'c. ')}`)
+  ? bi('carried forward to Today', 'riportato a oggi')
+  : bi(`carried back to ${eraId.replace(/^c/, 'c. ')}`, `riportato al ${eraId.startsWith('c') ? `${eraId.slice(1)} circa` : eraId}`)
 
 /** The tower's evidence in an edition that draws it. @param {string} eraId */
 function towerEvidence(eraId) {

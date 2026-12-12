@@ -69,6 +69,44 @@
     }
   },
   {
+    "id": "islands-burano-torcello-build-1500",
+    "areaEditions": [
+      "burano-torcello/1500"
+    ],
+    "status": "source",
+    "text": {
+      "en": "Burano’s, Mazzorbo’s and Torcello’s ordinary buildings are held in 1500, as individual outlines and at block scale: the de’ Barbari woodcut draws the northern islands only at the horizon, with their bell towers, and no plan of them of about 1500 was found.",
+      "it": "Gli edifici ordinari di Burano, Mazzorbo e Torcello sono sospesi nel 1500, come sagome singole e alla scala degli isolati: la xilografia di de’ Barbari disegna le isole settentrionali solo all’orizzonte, con i loro campanili, e non si è trovata alcuna loro pianta del 1500 circa."
+    },
+    "settle": {
+      "en": "Sabbadino’s lagoon surveys of 1546–1557 (human-only action 2), or another dated plan or view of the northern islands of the 16th century, fitted to today’s banks.",
+      "it": "I rilievi lagunari di Sabbadino del 1546–1557 (azione umana 2), o un’altra pianta o veduta datata delle isole settentrionali del Cinquecento, adattata alle rive odierne."
+    },
+    "notes": [
+      "research/notes/registers/islands-burano-torcello.md"
+    ]
+  },
+  {
+    "id": "islands-burano-torcello-build-torcello-palaces",
+    "areaEditions": [
+      "burano-torcello/1500",
+      "burano-torcello/c1600",
+      "burano-torcello/c1729"
+    ],
+    "status": "source",
+    "text": {
+      "en": "The Palazzo del Consiglio, of the 14th century (ICCD 0500267154), and the Palazzo dell’Archivio, whose loggia is of the 11th–12th century, stood on Torcello’s square in 1500 and about 1729, but neither edition draws them, and c. 1600 follows c. 1729: no source of those dates describes or depicts the square, where the Palazzo Pretorio, gone by 1871, also stood between them. Both are drawn from 1846, when the 1847 guide and Ruskin describe them.",
+      "it": "Il palazzo del Consiglio, del Trecento (ICCD 0500267154), e il palazzo dell’Archivio, la cui loggia è dell’XI–XII secolo, sorgevano sulla piazza di Torcello nel 1500 e verso il 1729, ma nessuna delle due edizioni li disegna, e il 1600 circa segue il 1729 circa: nessuna fonte di quelle date descrive o raffigura la piazza, dove fra i due sorgeva anche il palazzo Pretorio, scomparso entro il 1871. Entrambi sono disegnati dal 1846, quando li descrivono la guida del 1847 e Ruskin."
+    },
+    "settle": {
+      "en": "A dated plan or view of Torcello’s square before 1800 fitted to today’s ground, such as the old engraving Battaglini (1871) cites for the Archivio’s stair and turret, or the Tironi–Sandi view of about 1779 once fitted.",
+      "it": "Una pianta o veduta datata della piazza di Torcello anteriore al 1800 adattata al terreno odierno, come l’antica incisione che Battaglini (1871) cita per la gradinata e la torricella dell’Archivio, o la veduta Tironi–Sandi del 1779 circa una volta adattata."
+    },
+    "notes": [
+      "research/notes/registers/islands-burano-torcello.md"
+    ]
+  },
+  {
     "id": "islands-burano-torcello-build-burano-blocks",
     "areaEditions": [
       "burano-torcello/1846",

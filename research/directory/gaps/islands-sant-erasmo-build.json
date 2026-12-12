@@ -37,12 +37,30 @@
   ],
   "status": "source",
   "text": {
-   "en": "North-west of the Certosa, inside the Vento di Venezia marina, OpenStreetMap maps a curved breakwater (way 793222645), a tidal flat (way 172687490) and a mud flat (way 694043791). No open source dates them, so every edition keeps today's ground there as a placeholder graded D. The breakwater may belong to the restoration and marina works of 1997–2004, but no source read says so.",
-   "it": "A nord-ovest della Certosa, dentro la darsena Vento di Venezia, OpenStreetMap cartografa un frangiflutti curvo (elemento 793222645), una barena (elemento 172687490) e una velma (elemento 694043791). Nessuna fonte aperta li data, perciò ogni edizione vi mantiene il suolo odierno come segnaposto di grado D. Il frangiflutti potrebbe appartenere ai lavori di restauro e della darsena del 1997–2004, ma nessuna fonte letta lo dice."
+   "en": "North-west of the Certosa, inside the Vento di Venezia marina, OpenStreetMap maps a curved breakwater (way 793222645), a tidal flat (way 172687490) and a mud flat (way 694043791). No open source dates them. The only works dated there are the restoration from 1997 and the marina from November 2004, so the editions before 1997, c. 1600 included, draw the breakwater's outline as water and keep the flats as today's ground, a placeholder graded D. 1997 keeps today's ground with the breakwater, since whether the breakwater stood on 17 September 1997 is open.",
+   "it": "A nord-ovest della Certosa, dentro la darsena Vento di Venezia, OpenStreetMap cartografa un frangiflutti curvo (elemento 793222645), una barena (elemento 172687490) e una velma (elemento 694043791). Nessuna fonte aperta li data. Le sole opere datate in quel luogo sono il restauro dal 1997 e la darsena dal novembre 2004, perciò le edizioni anteriori al 1997, compreso il 1600 circa, disegnano il contorno del frangiflutti come acqua e mantengono barena e velma come suolo odierno, segnaposto di grado D. Il 1997 mantiene il suolo odierno con il frangiflutti, perché se il frangiflutti esistesse il 17 settembre 1997 è una questione aperta."
   },
   "settle": {
-   "en": "A dated plan, chart or aerial frame of the Certosa's north-west shore, such as the full IUAV frames of 1994 and 1999 or the Magistrato alle Acque's records of the restoration from 1997, showing when the breakwater was built and whether the flats stood before it.",
-   "it": "Una pianta, una carta o un fotogramma aereo datato della riva nord-ovest della Certosa, come i fotogrammi IUAV completi del 1994 e del 1999 o gli atti del Magistrato alle Acque sul restauro dal 1997, che mostri quando fu costruito il frangiflutti e se le barene esistessero prima."
+   "en": "A dated plan, chart or aerial frame of the Certosa's north-west shore, such as the full IUAV frames of 1994 and 1999 or the Magistrato alle Acque's records of the restoration from 1997, showing when the breakwater was built and whether the flats stood before it. The full frame 1994venezia_20_516 of 3 May 1994, which covers the Certosa, would show whether the breakwater stood before the restoration.",
+   "it": "Una pianta, una carta o un fotogramma aereo datato della riva nord-ovest della Certosa, come i fotogrammi IUAV completi del 1994 e del 1999 o gli atti del Magistrato alle Acque sul restauro dal 1997, che mostri quando fu costruito il frangiflutti e se le barene esistessero prima. Il fotogramma completo 1994venezia_20_516 del 3 maggio 1994, che copre la Certosa, mostrerebbe se il frangiflutti esistesse prima del restauro."
+  },
+  "notes": [
+   "research/notes/registers/islands-sant-erasmo.md"
+  ]
+ },
+ {
+  "id": "sant-erasmo-build-sant-andrea-1500-shore",
+  "areaEditions": [
+   "sant-erasmo/1500"
+  ],
+  "status": "source",
+  "text": {
+   "en": "Today's Sant'Andrea islet (OpenStreetMap way 959080484) follows the walls of Sanmicheli's fort, contracted in 1543 and finished in 1570–71, so its outline is not drawn in 1500. The fifteenth-century castle tower stood at the keep, but no view or plan of 1500 shows the islet, so its shore then is not known. 1500 draws land only on the keep's outline in the regional building survey of 2010 and water over the rest of the islet, a placeholder graded D (research/data/islands/sant-erasmo.json, sant-andrea-keep-ground and sant-andrea-islet-water).",
+   "it": "L'isolotto odierno di Sant'Andrea (elemento OpenStreetMap 959080484) segue le mura del forte di Sanmicheli, appaltato nel 1543 e compiuto nel 1570–71, perciò il suo contorno non è disegnato nel 1500. Il torrione del Quattrocento sorgeva al mastio, ma nessuna veduta o pianta del 1500 mostra l'isolotto, perciò la sua riva di allora non è nota. Il 1500 disegna terra solo sulla sagoma del mastio nel rilievo regionale degli edifici del 2010 e acqua sul resto dell'isolotto, un segnaposto di grado D (research/data/islands/sant-erasmo.json, sant-andrea-keep-ground e sant-andrea-islet-water)."
+  },
+  "settle": {
+   "en": "A dated plan or drawing of the islet before Sanmicheli's works of 1543, or a study of the fort that gives the extent of the ground it was built on, such as Davies and Hemsoll's Michele Sanmicheli (2004).",
+   "it": "Una pianta o un disegno datato dell'isolotto prima dei lavori di Sanmicheli del 1543, o uno studio del forte che dia l'estensione del suolo su cui fu costruito, come il Michele Sanmicheli di Davies e Hemsoll (2004)."
   },
   "notes": [
    "research/notes/registers/islands-sant-erasmo.md"

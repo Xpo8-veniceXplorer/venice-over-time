@@ -3,12 +3,13 @@
 import '@fontsource-variable/roboto'
 import './research.css'
 import { copy } from './copy.js'
+import { dateArt, placeArt } from './art.js'
 import { evidenceAttributes } from '../evidence-editions.js'
 import { contact, repository } from '../contribute.js'
 import { illustration } from '../markup.js'
 import { eraBands, timelinePositions } from '../timeline.js'
 import {
-  areaMapQuery, byHolder, coveringFiles, fileCovers, filterFiles, filterGaps, filterPlaces, filterSources, httpUrl, parseRoute, placeSources, routeHref,
+  areaMapQuery, byHolder, catalogue, coveringFiles, fileCovers, filterSources, httpUrl, isLanding, parseRoute, placeSources, routeHref,
   placeTrail, readQuery, searchRoute, sourceUse, submissionHref, submissionMail, tabs, yearPosition,
 } from './model.js'
 
@@ -19,6 +20,10 @@ const t = copy[locale]
 const mapPath = root + (locale === 'it' ? '/it/' : '/')
 const pageSize = 50
 const early = ['421', 'c540', 'c700', 'c840', 'c1000', 'c1100', 'c1200', 'c1346']
+const featuredSource = 'https://www.clevelandart.org/art/1949.565'
+const featuredPlaces = ['ponte-di-rialto', 'campanile-di-san-marco', 'ghetto-novo', 'early-torcello', 'santa-maria-della-salute', 'arsenale']
+const searchIcon = '<svg class="search__icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>'
+const arrow = '<svg class="link__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>'
 const copyTexts = new Map()
 /** @type {any} */
 let index
@@ -41,17 +46,20 @@ const licence = value => `<span class="rights rights--${value === 'restricted' ?
 const review = key => { const status = statusFor(key); return `<span class="status status--${status}">${h(t.review[status])}</span>` }
 const gapStatus = value => `<span class="status status--gap-${h(value)}">${h(t.gapStatus[value])}</span>`
 const editionTags = ids => ids.map(id => tag(edition(id), 'date')).join('')
+const editionLinks = (ids, tab) => ids.map(era => `<a class="tag tag--date" href="${h(routeHref({ tab, era }))}">${h(edition(era))}</a>`).join('')
 const copyButton = (label, text) => { const id = String(copyTexts.size); copyTexts.set(id, text); return `<button type="button" class="btn btn--ghost" data-copy="${id}">${h(label)}</button>` }
 const citation = title => `${t.brand}, ${t.directory}, “${title}”, ${location.href}, ${t.accessed} ${new Date().toLocaleDateString(locale === 'it' ? 'it-IT' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}`
 const crumbs = items => `<nav class="crumbs" aria-label="${h(t.breadcrumb)}">${items.map(([label, href], i) =>
   (i ? '<span aria-hidden="true">›</span>' : '') + (href ? `<a href="${h(href)}">${h(label)}</a>` : `<span>${h(label)}</span>`)).join('')}</nav>`
 
-function header() {
-  const query = location.search
+function header(route) {
+  const query = location.search + location.hash
   return `<header class="site-header"><div class="site-header__inner">
     <a class="brand" href="?"><img class="brand__logo" src="${h(root)}/vx-logo.png" alt="VeniceXplorer" width="94" height="40"><span class="brand__divider" aria-hidden="true"></span>
-      <span class="brand__text"><b>${h(t.directory)}</b><small>${h(t.title)}</small></span></a>
-    <nav class="site-actions" aria-label="${h(t.mainNav)}"><a class="btn-map" href="${h(mapPath)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2Zm0 0v14m6-12v14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><span>${h(t.backToMap)}</span></a>
+      <span class="brand__text"><b>${h(t.directory)}</b></span></a>
+    ${route.page === 'browse' && route.tab !== 'areas' ? `<form class="search" role="search">${searchIcon}
+      <input class="search__input" type="search" name="q" value="${h(route.q)}" placeholder="${h(t.search)}" aria-label="${h(t.search)}" autocomplete="off"></form>` : ''}
+    <nav class="site-actions" aria-label="${h(t.mainNav)}"><a class="btn-map" aria-label="${h(t.backToMap)}" href="${h(mapPath)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2Zm0 0v14m6-12v14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><span>${h(t.backToMap)}</span></a>
       <div class="lang"><a href="${h(root + '/research/' + query)}" lang="en"${locale === 'en' ? ' aria-current="true"' : ''}>EN</a><a href="${h(root + '/it/research/' + query)}" lang="it"${locale === 'it' ? ' aria-current="true"' : ''}>IT</a></div></nav>
   </div></header>`
 }
@@ -61,23 +69,27 @@ function footer() {
     <p>${h(t.licenceLine)} · <a href="${h(github('LICENSE-RESEARCH.md'))}">${h(t.licenceTerms)}</a></p></footer>`
 }
 
-function dateFilter(route, dateHref) {
-  const chip = era => `<a class="date-chip" href="${h(dateHref(era.id))}" aria-pressed="${route.era === era.id}">${h(local(era.label))}</a>`
-  const group = (label, list) => `<div class="dates__group"><span class="dates__label">${h(label)}</span><div class="dates__row">${list.map(chip).join('')}</div></div>`
-  return `<div class="dates" role="group" aria-label="${h(t.dates)}">${group(t.lagoon, index.editions.filter(era => early.includes(era.id)))}${group(t.city, index.editions.filter(era => !early.includes(era.id)))}</div>`
+const filters = route => ({ tab: route.tab, q: route.q, era: route.era, district: route.district, type: route.type, status: route.status, exact: route.exact })
+const num = n => n.toLocaleString(locale === 'it' ? 'it-IT' : 'en-GB')
+
+function selectFilter(key, label, current, options) {
+  return `<select data-filter="${key}" aria-label="${h(label)}">${options.map(([value, text]) =>
+    `<option value="${h(value)}"${current === value ? ' selected' : ''}>${h(text)}</option>`).join('')}</select>`
 }
 
-const filters = route => ({ tab: route.tab === 'sources' ? '' : route.tab, q: route.q, era: route.era, district: route.district, type: route.type, status: route.status, exact: route.exact })
-
-function pills(label, current, options, key, route) {
-  return `<div class="pills" role="group" aria-label="${h(label)}"><span class="pills__label">${h(label)}</span>${[['', t.all], ...options].map(([value, text]) =>
-    `<a class="pill" href="${h(routeHref({ ...filters(route), [key]: value }))}" aria-pressed="${current === value}">${h(text)}</a>`).join('')}</div>`
-}
-
-function counts() {
-  return [[index.notes.length, t.stats.notes], [index.datasets.length, t.stats.datasets], [index.sources.length, t.stats.sources],
-    [index.places.length, t.stats.places], [index.gaps.length, t.stats.questions]]
-    .map(([n, label]) => `<div class="stat"><b>${n.toLocaleString(locale === 'it' ? 'it-IT' : 'en-GB')}</b><span>${h(label)}</span></div>`).join('')
+function dateChart(route, counts, dateHref) {
+  const max = Math.max(1, ...counts.values())
+  const bar = era => {
+    const n = counts.get(era.id)
+    const label = `${edition(era.id)} · ${local(era.title)} · ${t.results(n)}`
+    return `<a class="bar" data-era="${h(era.id)}" href="${h(dateHref(era.id))}" aria-label="${h(label)}" title="${h(label)}"${route.era === era.id ? ' aria-current="true"' : ''}>
+      <span class="bar__plot"><b>${num(n)}</b><i style="height:${100 * n / max}%"></i></span>
+      <span class="bar__date">${h(shortLabel(era.id))}</span>
+      <span class="bar__art">${editionThumb(era.id)}</span></a>`
+  }
+  const group = list => `<div class="chart__group" style="--n:${list.length}">${list.map(bar).join('')}
+    ${eraBands(list).map(band => `<span class="chart__period" style="grid-column:span ${band.last - band.first + 1}">${h(t.bands[band.id])}</span>`).join('')}</div>`
+  return `<div class="chart" role="group" aria-label="${h(t.byDate[route.tab])}">${group(index.editions.filter(era => early.includes(era.id)))}${group(index.editions.filter(era => !early.includes(era.id)))}</div>`
 }
 
 function more(route, shown, total) {
@@ -85,9 +97,9 @@ function more(route, shown, total) {
   return `<a class="btn more" href="${h(routeHref({ ...filters(route), show: (route.show || 1) + 1 }))}">${h(t.showMore)} (${total - shown})</a>`
 }
 
-function sourceRow(source, route, active) {
+function sourceRow({ source, i }, route) {
   const href = routeHref({ ...filters(route), source: source.url, show: route.show })
-  return `<a class="result${active ? ' result--active' : ''}" href="${h(href)}">
+  return `<a class="result" id="source-${i}" href="${h(href)}">
     <span class="result__kind">${h(t.typeOne[source.type])}<span class="result__count">${h(t.citedCount(source.citedBy.length))}</span></span>
     <span class="result__title">${h(source.title)}</span>
     <span class="result__meta">${h([source.creator, source.date, source.holder].filter(Boolean).join(' · '))}</span>
@@ -112,9 +124,19 @@ function sourceEvidence(source) {
     <ul class="links">${records.join('')}</ul></section>`
 }
 
-function sourcePanel(i) {
+function recordCrumbs(tab, id) {
+  const route = parseRoute(location.search)
+  const fromList = new URLSearchParams(location.search).get('tab') === tab
+  const href = fromList ? routeHref({ ...filters(route), show: route.show }) + '#' + id : routeHref({ tab })
+  return crumbs([[t.research, '?'], [fromList ? t.backResults : t.tabs[tab], href]])
+}
+
+function sourcePage(route) {
+  const i = sourceIndex(route.id)
   const source = index.sources[i]
-  if (!source) return `<div class="panel"><div class="panel__section"><p>${h(t.notFound)}</p></div></div>`
+  const back = recordCrumbs('sources', 'source-' + i)
+  if (!source) return `<main class="page">${back}<div class="panel panel--hint"><p>${h(t.uncatalogued)}</p><p class="url">${httpUrl(route.id) ? `<a class="link-out" href="${h(httpUrl(route.id))}">${h(route.id)}</a>` : h(route.id)}</p></div></main>`
+  document.title = source.title + ' · ' + t.research + ' · ' + t.brand
   const use = sourceUse(index, source)
   const cited = source.citedBy.map(ref => {
     if (ref[0] === 'c') return `<li><a href="${h(github(ref.slice(1)))}">${h(t.code)}</a><small>${h(ref.slice(1))}</small></li>`
@@ -122,28 +144,29 @@ function sourcePanel(i) {
     const entry = (kind === 'note' ? index.notes : index.datasets)[Number(ref.slice(1))]
     return `<li><a href="${h(fileHref(kind, entry.path))}">${h(local(entry.title))}</a><small>${h(entry.path)}</small></li>`
   })
-  return `<article class="panel" aria-label="${h(source.title)}">
-    <div class="panel__head"><p class="eyebrow">${h(t.typeOne[source.type])} · ${h(t.source)}</p><h2 class="title">${h(source.title)}</h2>
+  return `<main class="page">${back}<article class="panel source-page two-col" aria-label="${h(source.title)}"><div>
+    <div class="panel__head">${source.url === featuredSource ? `<img class="source-print" src="${h(root)}/prints/1500-v1/10/0_0.webp" alt="">` : ''}<p class="eyebrow">${h(t.typeOne[source.type])} · ${h(t.source)}</p><h1 class="title">${h(source.title)}</h1>
       <p class="muted">${h([source.creator, source.date].filter(Boolean).join(' · '))}</p>${rights(source.rights)}
-      <div class="panel__actions"><a class="btn btn--primary link-out" href="${h(source.url)}">${h(t.openOriginal)}</a>${copyButton(t.copyCitation, `${source.creator ? source.creator + ', ' : ''}${source.title}${source.date ? ', ' + source.date : ''}, ${source.holder}, ${source.url}`)}${copyButton(t.copyLink, location.href)}</div></div>
+      <div class="panel__actions"><a class="btn btn--primary link-out" href="${h(source.url)}">${h(t.openOriginal)}</a>${copyButton(t.copyCitation, `${source.creator ? source.creator + ', ' : ''}${source.title}${source.date ? ', ' + source.date : ''}, ${source.holder}, ${source.url}`)}${copyButton(t.copyLink, location.href)}
+      ${cited.length ? `<a class="btn" href="#cited">${h(t.sourceFiles)} (${cited.length})</a>` : ''}</div></div>
     <section class="panel__section"><h3 class="h4">${h(t.whatItShows)}</h3><p>${h(local(source.note))}</p></section>
     <section class="panel__section"><h3 class="h4">${h(t.record)}</h3><dl class="meta">
       ${source.creator ? `<dt>${h(t.creator)}</dt><dd>${h(source.creator)}</dd>` : ''}${source.date ? `<dt>${h(t.date)}</dt><dd>${h(source.date)}</dd>` : ''}
       <dt>${h(t.holder)}</dt><dd>${h(source.holder)}</dd><dt>${h(t.type)}</dt><dd>${h(t.typeOne[source.type])}</dd>
       <dt>${h(t.reuse)}</dt><dd>${source.reuse ? h(local(source.reuse)) : rights(source.rights)}</dd><dt>${h(t.link)}</dt><dd><a class="url" href="${h(source.url)}">${h(source.url)}</a></dd></dl></section>
-    ${use.editions.length || use.areas.length ? `<section class="panel__section"><h3 class="h4">${h(t.usedFor)}</h3><div class="result__tags">${editionTags(use.editions)}${use.areas.map(id => tag(area(id), 'district')).join('')}</div></section>` : ''}
+    ${use.editions.length || use.areas.length ? `<section class="panel__section"><h3 class="h4">${h(t.usedFor)}</h3><div class="result__tags">${editionLinks(use.editions, 'sources')}${use.areas.map(id => tag(area(id), 'district')).join('')}</div></section>` : ''}
     ${sourceEvidence(source)}
-    <section class="panel__section"><h3 class="h4">${h(t.citedIn(source.citedBy.length))}</h3><ul class="links">${cited.join('')}</ul></section>
-  </article>`
+  </div><aside class="rail" id="cited"><section class="panel__section"><h2 class="h4">${h(t.citedIn(cited.length))}</h2><ul class="links">${cited.join('')}</ul></section></aside></article></main>`
 }
 
-function fileRow({ kind, entry }) {
-  return `<a class="result" href="${h(fileHref(kind, entry.path))}">
+function fileRow({ kind, entry, i }, route = null) {
+  const href = route ? routeHref({ ...filters(route), show: route.show, [kind]: entry.path }) : fileHref(kind, entry.path)
+  return `<a class="result" id="${kind}-${i}" href="${h(href)}">
     <span class="result__kind">${h(kind === 'note' ? t.note : t.dataset)}<span class="result__count">${h(t.citedCount(entry.sources.length, true))}</span></span>
     <span class="result__title">${h(local(entry.title))}</span>
     <span class="result__meta mono">${h(entry.path)}</span>
     <span class="result__snippet">${h(local(entry.summary))}</span>
-    <span class="result__tags">${editionTags(entry.editions)}${entry.areas.map(id => tag(area(id), 'district')).join('')}${licence(entry.licence)}</span></a>`
+    <span class="result__tags">${editionTags(entry.editions.slice(0, 3))}${entry.editions.length > 3 ? tag('+' + (entry.editions.length - 3)) : ''}${licence(entry.licence)}</span></a>`
 }
 
 function gapCard(gap) {
@@ -188,66 +211,116 @@ function matrix(eras, caption) {
 
 function browse(typed) {
   const route = searchRoute(index, typed)
-  const tab = route.tab
+  const { tab } = route
+  const home = isLanding(location.search)
+  const lists = catalogue(index, typed)
+  const results = lists[tab]
+  const shown = results.slice(0, (route.show || 1) * pageSize)
+  const paged = name => ['sources', 'notes', 'questions'].includes(name)
+  const nav = `<nav class="tabs" aria-label="${h(t.sections)}">${tabs.map(name => {
+    const href = routeHref(name === tab ? filters(typed) : { tab: name, q: name === 'areas' ? '' : typed.q, exact: typed.exact,
+      era: paged(name) ? typed.era : '', district: paged(name) ? typed.district : '' })
+    return `<a class="tab" href="${h(href)}"${name === tab ? ' aria-current="page"' : ''}>${h(t.tabs[name])}<span class="tab__count">${num(lists[name].length)}</span></a>`
+  }).join('')}</nav>`
+  const reading = typed.q ? readQuery(index, typed.q) : null
+  const eraName = id => { const era = index.editions.find(item => item.id === id); return [local(era?.label), local(era?.title)].filter(Boolean).join(' · ') }
+  // Keep the words used to count the bars. Removing a date and treating the year as text are separate actions.
+  const literalYear = route.q && readQuery(index, route.q).era
+  const dateHref = id => routeHref({ ...filters(typed), q: route.q, era: route.era === id ? '' : id, exact: literalYear ? '1' : '' })
+  const readAs = reading && (reading.era || reading.places.length || route.era) ? `<div class="read-as"><span class="read-as__label">${h(t.readAs)}</span>
+    ${route.q ? `<span class="read-as__chip">${h(t.words)} <b>${h(route.q)}</b></span>` : ''}
+    ${route.era ? `<a class="read-as__chip read-as__chip--on" href="${h(dateHref(route.era))}" aria-label="${h(t.removeDate)}">${h(eraName(route.era))} <span aria-hidden="true">×</span></a>` : ''}
+    ${typed !== route ? `<a class="read-as__chip" href="${h(routeHref({ ...filters(typed), exact: '1' }))}">${h(t.asText)}</a>` : ''}
+    ${!route.era && typed.exact && reading.era ? `<a class="read-as__chip read-as__chip--add" href="${h(routeHref({ ...filters(typed), exact: '' }))}">+ ${h(eraName(reading.era))} <small>${h(t.asDate)}</small></a>` : ''}
+    ${reading.places.slice(0, 3).map(place => `<a class="read-as__chip" href="${h(routeHref({ place: place.id }))}">${h(place.name)} <small>${h(t.placeTag)}</small></a>`).join('')}</div>` : ''
+  const controls = paged(tab) ? `<section class="explorer"><div class="explorer__head"><div><h2>${h(t.byDate[tab])}</h2><p>${h(t.dateGuide)}</p></div>
+    <div class="filters">
+      ${selectFilter('district', t.area, typed.district, [['', t.allAreas], ...index.areas.map(item => [item.id, local(item.name)])])}
+      ${tab === 'questions' ? selectFilter('status', t.statusLabel, typed.status, [['', t.allStatuses], ...Object.entries(t.gapStatus)])
+        : selectFilter('type', t.typeLabel, typed.type, [['', t.allTypes], ...(tab === 'notes' ? [['note', t.notesOnly], ['dataset', t.datasetsOnly]] : Object.entries(t.types))])}
+      ${selectFilter('date', t.dates, route.era, [['', t.allDates], ...index.editions.map(item => [item.id, shortLabel(item.id)])])}
+    </div></div>
+    <a class="skip-chart" href="#results">${h(t.skipChart)}</a>${dateChart(route, lists.counts, dateHref)}</section>` : ''
+  if (home) return landing(lists, nav + controls)
   let body = ''
-  if (tab === 'sources') {
-    const results = filterSources(index, route)
-    const shown = results.slice(0, (route.show || 1) * pageSize)
-    const selected = route.page === 'source' ? sourceIndex(route.id) : -1
-    body = `${pills(t.typeLabel, route.type, Object.keys(t.types).filter(type => index.sources.some(source => source.type === type)).map(type => [type, t.types[type]]), 'type', typed)}
-      <div class="split${route.page === 'source' ? ' split--open' : ''}"><div class="split__list"><p class="list-meta">${h(t.results(results.length))}</p>
-      ${shown.map(({ source, i }) => sourceRow(source, typed, i === selected)).join('') || `<p class="empty">${h(t.none)}</p>`}${more(typed, shown.length, results.length)}</div>
-      <div class="split__panel">${selected >= 0 ? sourcePanel(selected) : route.page === 'source' ? `<div class="panel panel--hint"><p>${h(t.uncatalogued)}</p><p class="url">${httpUrl(route.id) ? `<a class="link-out" href="${h(httpUrl(route.id))}">${h(route.id)}</a>` : h(route.id)}</p></div>`
-        : `<div class="panel panel--hint"><p>${h(t.pickSource)}</p></div>`}</div></div>`
-  } else if (tab === 'notes') {
-    const results = filterFiles(index, route)
-    const shown = results.slice(0, (route.show || 1) * pageSize)
-    body = `${pills(t.typeLabel, route.type, [['note', t.notesOnly], ['dataset', t.datasetsOnly]], 'type', typed)}<p class="list-meta">${h(t.results(results.length))}</p>
-      <div class="list">${shown.map(fileRow).join('') || `<p class="empty">${h(t.none)}</p>`}</div>${more(typed, shown.length, results.length)}`
-  } else if (tab === 'places') {
-    const results = filterPlaces(index, route)
-    body = `<p class="list-meta">${h(t.results(results.length))}</p><div class="cards">${results.map(place => `<a class="card" href="${h(routeHref({ place: place.id }))}">
-      <small>${h(place.district)}</small><h3>${h(place.name)}</h3><p>${h(t.observations(place.observations.length))}${place.forms.length ? ' · ' + h(t.modeled) : ''}</p></a>`).join('')}</div>`
-  } else if (tab === 'questions') {
-    const results = filterGaps(index, route)
-    const shown = results.slice(0, (route.show || 1) * pageSize)
-    body = `${pills(t.statusLabel, route.status, Object.entries(t.gapStatus), 'status', typed)}<p class="list-meta">${h(t.results(results.length))}</p>
-      <div class="gaps">${shown.map(gapCard).join('') || `<p class="empty">${h(t.none)}</p>`}</div>${more(typed, shown.length, results.length)}
-      <aside class="callout"><h2>${h(t.helpTitle)}</h2><p>${h(t.helpText)}</p></aside>`
-  } else {
+  if (tab === 'areas') {
     const accepted = index.areaEditions.filter(item => item.status === 'passed').length
     const latest = index.areaEditions.flatMap(item => Object.values(item.stages).map(stage => stage.date)).filter(Boolean).sort().at(-1)
     body = `<p class="lede"><strong>${h(t.accepted(accepted, index.areaEditions.length))}</strong> · <a href="${h(datasetHref('research/data/city-reviews.json'))}">${h(t.reviewAsOf(latest))}</a></p><p>${h(t.matrixNote)}</p>${matrix(early, t.lagoonRows)}${matrix(index.editions.map(era => era.id).filter(id => !early.includes(id)), t.cityRows)}
       <p class="legend">${['passed', 'corrections', 'pending'].map(status => `<span><i class="cell--${status}"></i>${h(t.review[status])}</span>`).join('')}</p>`
+  } else if (tab === 'places') {
+    body = `<div class="cards">${results.map(place => `<a class="card" href="${h(routeHref({ place: place.id }))}">
+      <small>${h(place.district)}</small><h3>${h(place.name)}</h3><p>${h(t.observations(place.observations.length))}${place.forms.length ? ' · ' + h(t.modeled) : ''}</p></a>`).join('')}</div>`
+  } else {
+    body = (tab === 'questions' ? `<div class="gaps">${shown.map(gapCard).join('')}</div>`
+      : `<div class="records">${shown.map(item => tab === 'sources' ? sourceRow(item, typed) : fileRow(item, typed)).join('')}</div>`)
+      + more(typed, shown.length, results.length)
+      + (tab === 'questions' ? `<aside class="callout"><h2>${h(t.helpTitle)}</h2><p>${h(t.helpText)}</p></aside>` : '')
   }
-  const districts = pills(t.areaLabel, route.district, index.areas.map(item => [item.id, local(item.name)]), 'district', typed)
-  const reading = typed.q ? readQuery(index, typed.q) : null
-  const eraName = id => { const era = index.editions.find(item => item.id === id); return [local(era?.label), local(era?.title)].filter(Boolean).join(' · ') }
-  // Links keep the words as typed. Clearing the date in use, whether read from those words or chosen, searches the
-  // words alone. Choosing the typed year's date reads it from the words again; choosing another drops a typed year
-  // that was read as the date.
-  const dateHref = id => routeHref(route.era === id
-    ? { ...filters(typed), era: '', exact: route !== typed || reading?.era ? '1' : '' }
-    : id === reading?.era ? { ...filters(typed), era: '', exact: '' } : { ...filters(typed), era: id, q: route.q, exact: '' })
-  const readAs = reading && (reading.era || reading.places.length || route.era) ? `<div class="read-as"><span class="read-as__label">${h(t.readAs)}</span>
-    ${reading.words ? `<span class="read-as__chip">${h(t.words)} <b>${h(reading.words)}</b></span>` : ''}
-    ${route.era ? `<a class="read-as__chip read-as__chip--on" href="${h(dateHref(route.era))}" aria-label="${h(t.removeDate)}">${h(eraName(route.era))} <span aria-hidden="true">×</span></a>` : ''}
-    ${typed.exact && reading.era ? `<a class="read-as__chip read-as__chip--add" href="${h(routeHref({ ...filters(typed), exact: '' }))}">+ ${h(eraName(reading.era))} <small>${h(t.asDate)}</small></a>` : ''}
-    ${reading.places.slice(0, 3).map(place => `<a class="read-as__chip" href="${h(routeHref({ place: place.id }))}">${h(place.name)} <small>${h(t.placeTag)}</small></a>`).join('')}</div>` : ''
-  const pinned = reading?.places.length && tab !== 'places' ? `<section class="pinned"><h2 class="h4">${h(t.pinned)}</h2><div class="cards">${reading.places.slice(0, 3).map(place => `<a class="card card--place" href="${h(routeHref({ place: place.id }))}">
-    <small>${h(place.district)}</small><h3>${h(place.name)}</h3><p>${h(t.observations(place.observations.length))}${place.forms.length ? ' · ' + h(t.modeled) : ''}</p>
-    ${(form => form ? `<p class="card__form"><span>${h(edition(form.edition))} · ${h(local(form.form))}</span>${gradeRow(form.grades)}</p>` : '')(place.forms.find(form => form.edition === (route.era || reading.era)) ?? place.forms.at(-1))}</a>`).join('')}</div></section>` : ''
-  return `<main class="page"><p class="eyebrow">${h(t.directory)}</p><h1 class="title">${h(t.title)}</h1><p class="lede">${h(t.lede)}</p>
-    <div class="stat-row">${counts()}</div>
-    <form class="search" role="search" data-search><svg class="search__icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-      <input class="search__input" type="search" name="q" value="${h(typed.q)}" placeholder="${h(t.search)}" aria-label="${h(t.search)}" autocomplete="off"></form>
-    <p class="search__hint">${h(t.searchHint)}</p>${readAs}
-    ${tab === 'places' ? '' : dateFilter(route, dateHref)}${tab === 'places' ? '' : districts}
-    <nav class="tabs" aria-label="${h(t.sections)}">${tabs.map(name => `<a class="tab" href="${h(routeHref({ ...filters(typed), tab: name === 'sources' ? '' : name, type: '', status: '' }))}" aria-current="${name === tab ? 'page' : 'false'}">${h(t.tabs[name])}<span class="tab__count">${h(tabCount(name))}</span></a>`).join('')}</nav>
-    ${pinned}${body}</main>`
+  const clear = typed.q || route.era || typed.district || typed.type || typed.status
+  const catalogueBody = `<div id="results" tabindex="-1"><div class="list-meta"><h2 aria-live="polite">${h(t.tabs[tab])} · ${h(t.results(results.length))}${route.era && paged(tab) ? ' · ' + h(edition(route.era)) : ''}</h2>
+    ${clear ? `<a href="${h(routeHref({ tab }))}">${h(t.clear)} ×</a>` : ''}</div>${results.length ? '' : `<p class="empty">${h(t.none)}</p>`}${body}</div>`
+  document.title = t.tabs[tab] + ' · ' + t.brand
+  return `<main class="landing"><h1 class="sr-only">${h(t.tabs[tab])}</h1><div class="landing__wrap">${nav}${tab === 'areas' ? '' : readAs}${controls}${catalogueBody}</div></main>`
 }
 
-const tabCount = name => ({ sources: index.sources.length, notes: index.notes.length + index.datasets.length, places: index.places.length, questions: index.gaps.length, areas: index.areaEditions.length })[name].toLocaleString(locale === 'it' ? 'it-IT' : 'en-GB')
+function masthead() {
+  const source = index.sources.find(item => item.url === featuredSource)
+  return `<section class="hero"><div class="landing__wrap">
+    <h1>${h(t.title)}</h1><p>${h(t.intro)}</p>
+    <div class="tries">${h(t.try)} ${['rialto 1500', 'de barbari', 'campanile', 'ASVE_MA_001971'].map(q => `<a href="${h(routeHref({ tab: 'sources', q }))}">${h(q)}</a>`).join('')}</div>
+    ${source ? `<a class="hero__print" aria-label="${h(source.title + ' · ' + source.creator + ' · ' + source.date)}" href="${h(routeHref({ source: source.url }))}"><span>${h(source.creator)} · ${h(source.date)} ${arrow}</span></a>` : ''}
+  </div></section>`
+}
+
+function landing(lists, explorer) {
+  const l = t.landing
+  const more = (href, label) => `<a class="link" href="${h(href)}">${h(label)}${arrow}</a>`
+  const lagoon = index.editions.filter(era => early.includes(era.id)), city = index.editions.filter(era => !early.includes(era.id))
+  const top = (tab, title, label, list) => `<section><div class="block-head"><h2>${h(title)}</h2>${more(routeHref({ tab }), label)}</div>
+    ${list.slice(0, 3).map(({ source, entry, kind }) => `<a class="highlight" href="${h(source ? routeHref({ source: source.url }) : fileHref(kind, entry.path))}">
+      <span><b>${h(source ? source.title : local(entry.title))}</b><small>${h(source ? [t.typeOne[source.type], source.creator || source.holder, source.date].filter(Boolean).join(' · ') : t.citedCount(entry.sources.length, true))}</small></span>${arrow}</a>`).join('')}</section>`
+  const highlights = `<div id="results" tabindex="-1" class="highlights">${top('sources', t.mostCited, t.allSources, lists.sources)}${top('notes', t.notesLabel, t.allFiles, lists.notes.filter(item => item.kind === 'note').sort((a, b) => b.entry.sources.length - a.entry.sources.length))}</div>`
+
+  const [lead, ...others] = featuredPlaces.map(id => index.places.find(place => place.id === id)).filter(Boolean)
+  const dateList = place => { const list = place.observations.map(item => local(item.dateLabel) || String(item.year)); return list.length > 3 ? l.range(list[0], list.at(-1)) : list.join(', ') }
+  const ticks = place => {
+    const years = place.observations.map(item => item.year), first = years[0], last = years.at(-1)
+    const at = year => ((year - first) / (last - first || 1) * 100).toFixed(1) + '%'
+    return `<span class="ticks" aria-hidden="true">${years.map((year, k) => `<i${k ? '' : ' class="on"'} style="left:${at(year)}"></i>`).join('')}<em class="ticks__first">${first}</em>${last !== first ? `<em class="ticks__last">${last}</em>` : ''}</span>`
+  }
+  const places = `<section id="places"><div class="block-head"><h2>${h(l.placesTitle)}</h2>${more(routeHref({ tab: 'places' }), l.allPlaces(index.places.length))}</div>
+    ${lead ? `<a class="feature" href="${h(routeHref({ place: lead.id }))}"><span class="feature__art">${placeArt[lead.id] ?? ''}</span><div>
+      <small class="feature__where">${h(lead.district)}</small><h3>${h(lead.name)}</h3>${lead.aliases.length ? `<small class="feature__aka">${h(lead.aliases.join(' · '))}</small>` : ''}
+      <p class="feature__facts">${h(l.featureFacts(lead.observations.length, lead.forms.filter(form => form.state !== 'absent').length, index.gaps.filter(gap => gap.places?.includes(lead.id)).length))}</p>
+      ${lead.observations.length ? ticks(lead) : ''}<span class="link">${h(l.openPlace)}${arrow}</span></div></a>` : ''}
+    <div class="places">${others.map(place => `<a class="pl" href="${h(routeHref({ place: place.id }))}"><span class="pl__th">${placeArt[place.id] ?? ''}</span>
+      <span><b>${h(place.name)}</b><small>${h([place.district, dateList(place)].filter(Boolean).join(' · '))}</small></span></a>`).join('')}</div></section>`
+
+  const keys = new Set(index.areaEditions.map(item => item.key))
+  const rows = index.areas.map(item => ({ item, eras: index.editions.filter(era => keys.has(item.id + '/' + era.id)).map(era => era.id) })).filter(row => row.eras.length)
+  const dots = (item, list) => list.map(era => `<i${keys.has(item.id + '/' + era.id) ? ' class="on"' : ''}></i>`).join('')
+  const accepted = index.areaEditions.filter(item => item.status === 'passed').length
+  const areas = `<section><div class="block-head"><h2>${h(l.areasTitle)}</h2><span class="muted">${h(l.areasCount(rows.length))}</span></div>
+    <ul class="areas">${rows.map(({ item, eras }) => `<li><a href="${h(routeHref({ ae: item.id + '/' + eras.at(-1) }))}"><span>${h(local(item.name))}</span>
+      <span class="dots" style="--lagoon:${lagoon.length};--city:${city.length}" role="img" aria-label="${h(l.range(shortLabel(eras[0]), shortLabel(eras.at(-1))))}">${dots(item, lagoon)}<i class="dots__gap"></i>${dots(item, city)}</span><span class="areas__n">${h(l.datesCount(eras.length))}</span></a></li>`).join('')}</ul>
+    <p class="area-key">${h(l.areaKey(index.editions.length))} ${h(t.accepted(accepted, index.areaEditions.length))}.</p></section>`
+
+  const statuses = ['source', 'archive', 'contested', 'rights']
+  const count = status => index.gaps.filter(gap => gap.status === status).length
+  const card = gap => {
+    const href = routeHref({ tab: 'questions', q: gap.id })
+    return `<article class="qcard"><div class="qcard__head">${tag(t.priority(gap.work.priority))}${gapStatus(gap.status)}${gap.areaEditions.slice(0, 2).map(key => `<a class="tag tag--date" href="${h(routeHref({ ae: key }))}">${h(aeLabel(key))}</a>`).join('')}${gap.areaEditions.length > 2 ? tag('+' + (gap.areaEditions.length - 2)) : ''}</div>
+      <p class="qcard__text">${h(local(gap.text))}</p><p class="qcard__settle"><b>${h(t.settle)}:</b> ${h(local(gap.settle))}</p>
+      <p class="qcard__foot">${gap.holder ? `<span>${h(t.holder)}: ${h(gap.holder)}</span>` : ''}<span>${h(t.checked)} · <time>${h(gap.work.checked)}</time></span>${more(href, l.readQuestion)}</p></article>`
+  }
+  const questions = `<section class="band" id="questions"><div class="landing__wrap"><div class="block-head"><h2>${h(t.tabs.questions)}<span class="block-head__n">${num(index.gaps.length)}</span></h2>${more(routeHref({ tab: 'questions' }), t.allQuestions)}<p>${h(l.questionsNote)}</p></div>
+    <div class="qbar" role="img" aria-label="${h(statuses.map(status => count(status) + ' · ' + t.gapStatus[status]).join(', '))}">${statuses.map(status => `<i class="q--${status}" style="flex:${count(status)}"></i>`).join('')}</div>
+    <div class="qtypes">${statuses.map(status => `<a class="qtype" href="${h(routeHref({ tab: 'questions', status }))}"><span class="qtype__top"><span class="qtype__dot q--${status}"></span><b>${h(t.gapStatus[status])}</b><span class="qtype__num">${num(count(status))}</span></span><p>${h(l.questionTypes[status])}</p></a>`).join('')}</div>
+    <div class="qfeat">${index.gaps.filter(gap => gap.work?.priority).sort((a, b) => a.work.priority - b.work.priority).slice(0, 2).map(card).join('')}</div></div></section>`
+
+  return `<main class="landing">${masthead()}<div class="landing__wrap">${explorer}${highlights}<div class="block duo">${places}${areas}</div></div>${questions}</main>`
+}
 
 function filePage(kind, path) {
   const list = kind === 'note' ? index.notes : index.datasets
@@ -258,22 +331,24 @@ function filePage(kind, path) {
   const covers = fileCovers(index, entry)
   const gaps = index.gaps.filter(gap => (gap.notes ?? []).includes(entry.path))
   const places = (entry.places ?? []).map(id => index.places.find(place => place.id === id)).filter(Boolean)
-  const list10 = items => items.slice(0, 12).map(({ source }) => `<li><a href="${h(routeHref({ source: source.url }))}">${h(source.title)}</a>${rights(source.rights)}</li>`).join('')
+  const sourceLinks = items => items.map(({ source }) => `<li><a href="${h(routeHref({ source: source.url }))}">${h(source.title)}</a>${rights(source.rights)}</li>`).join('')
+  const headings = entry.headings?.filter(item => item.depth === 2) ?? []
   const article = entry.public === false ? `<p class="notice">${h(t.withheld)}</p>`
     : entry.rendered ? `<div class="prose" lang="en" data-note="${h(entry.path)}"><p class="muted">${h(t.loadingNote)}</p></div>`
-      : `<div class="prose"><p>${h(local(entry.summary))}</p><p><a class="link-out" href="${h(github(entry.path))}">${h(t.openFile)}</a></p></div>`
-  return `<main class="page">${crumbs([[t.research, '?'], [t.tabs.notes, routeHref({ tab: 'notes' })], [local(entry.title)]])}
+      : ''
+  return `<main class="page">${recordCrumbs('notes', kind + '-' + list.indexOf(entry))}
     <p class="eyebrow">${h(kind === 'note' ? t.note : t.dataset)}</p><h1 class="title">${h(local(entry.title))}</h1>
     <p class="lede">${h(local(entry.summary))}</p>
-    <div class="result__tags">${editionTags(entry.editions)}${entry.areas.map(id => tag(area(id), 'district')).join('')}${licence(entry.licence)}</div>
+    <div class="result__tags">${editionLinks(entry.editions, 'notes')}${entry.areas.map(id => tag(area(id), 'district')).join('')}${licence(entry.licence)}</div>
     <p class="file-meta"><code>${h(entry.path)}</code> · ${h(t.citedCount(entry.sources.length, true))}</p>
-    <div class="panel__actions">${entry.public !== false ? `<a class="btn link-out" href="${h(github(entry.path))}">${h(t.github)}</a>` : ''}${copyButton(t.copyLink, location.href)}${copyButton(t.copyCitation, citation(local(entry.title)))}</div>
+    <div class="panel__actions">${entry.public !== false ? `<a class="btn link-out" href="${h(github(entry.path))}">${h(entry.rendered ? t.github : t.openFile)}</a>` : ''}${copyButton(t.copyLink, location.href)}${copyButton(t.copyCitation, citation(local(entry.title)))}
+      ${sources.length ? `<a class="btn" href="#cited">${h(t.sourcesInFile)} (${sources.length})</a>` : ''}</div>
     <div class="reader">
-      ${entry.headings?.length ? `<nav class="rail rail--toc" aria-label="${h(t.contents)}"><h2 class="h4">${h(t.contents)}</h2><ul class="toc">${entry.headings.filter(item => item.depth === 2).map(item => `<li><a href="#${h(item.id)}">${h(item.text)}</a></li>`).join('')}</ul></nav>` : '<div class="rail rail--toc"></div>'}
-      <article class="reader__body">${t.noteLanguage && entry.rendered ? `<p class="notice notice--language" lang="it">${h(t.noteLanguage)}</p>` : ''}${article}</article>
-      <aside class="rail">
-        ${sources.length ? `<section class="panel"><div class="panel__section"><h2 class="h4">${h(t.sourcesInFile)} (${sources.length})</h2><ul class="links">${list10(sources)}</ul>
-          ${sources.length > 12 ? `<details><summary>${h(t.showAll(sources.length))}</summary><ul class="links">${sources.slice(12).map(({ source }) => `<li><a href="${h(routeHref({ source: source.url }))}">${h(source.title)}</a>${rights(source.rights)}</li>`).join('')}</ul></details>` : ''}</div></section>` : ''}
+      ${headings.length ? `<nav class="rail rail--toc" aria-label="${h(t.contents)}"><details open><summary class="h4">${h(t.contents)}</summary><ul class="toc">${headings.map(item => `<li><a href="#${h(item.id)}">${h(item.text)}</a></li>`).join('')}</ul></details></nav>` : ''}
+      ${article ? `<article class="reader__body">${t.noteLanguage && entry.rendered ? `<p class="notice notice--language" lang="it">${h(t.noteLanguage)}</p>` : ''}${article}</article>` : ''}
+      <aside class="rail" id="cited">
+        ${sources.length ? `<section class="panel"><div class="panel__section"><h2 class="h4">${h(t.sourcesInFile)} (${sources.length})</h2><ul class="links">${sourceLinks(sources.slice(0, 12))}</ul>
+          ${sources.length > 12 ? `<details><summary>${h(t.showAll(sources.length))}</summary><ul class="links">${sourceLinks(sources.slice(12))}</ul></details>` : ''}</div></section>` : ''}
         ${covers.length ? `<section class="panel"><div class="panel__section"><h2 class="h4">${h(t.covers)}</h2><ul class="links">${covers.map(key => `<li><a href="${h(routeHref({ ae: key }))}">${h(aeLabel(key))}</a>${review(key)}</li>`).join('')}</ul></div></section>` : ''}
         ${places.length ? `<section class="panel"><div class="panel__section"><h2 class="h4">${h(t.placesLabel)}</h2><ul class="links">${places.map(place => `<li><a href="${h(routeHref({ place: place.id }))}">${h(place.name)}</a><small>${h(place.district)}</small></li>`).join('')}</ul></div></section>` : ''}
         ${gaps.length ? `<section class="panel"><div class="panel__section"><h2 class="h4">${h(t.questionsHere)} (${gaps.length})</h2>${gaps.slice(0, 6).map(gap => `<p class="mini-gap gap--${h(gap.status)}">${gapStatus(gap.status)} ${h(local(gap.text))}</p>`).join('')}
@@ -285,39 +360,45 @@ const gradeRow = grades => `<span class="grades">${[...grades].map((grade, i) =>
   `<span class="grade grade--${h(grade.toLowerCase())}" title="${h(t.attributes[i] + ' · ' + grade)}">${h(grade)}</span>`).join('')}</span>`
 const editionThumb = id => {
   const era = index.editions.find(item => item.id === id)
-  return era?.thumbnail ? `<img src="${h(root + era.thumbnail)}" alt="" loading="lazy">` : id === 'today' ? illustration('th-today', root) : ''
+  return era?.thumbnail ? `<img src="${h(root + era.thumbnail)}" alt="" loading="lazy">` : id === 'today' ? illustration('th-today', root) : dateArt[era?.year < 1000 ? 'lagoon' : era?.year < 1500 ? 'medieval' : 'print']
 }
-/** A row for each label along a line, so that labels nearer than `gap` to the last one on a row move to the next row. */
-const labelRows = (positions, gap, count) => {
-  const ends = []
+/** Put overlapping labels on separate rows, including the ones aligned to the right edge. */
+const labelRows = (positions, gap) => {
+  const rows = []
   return positions.map(position => {
-    let row = ends.findIndex(end => position - end >= gap)
-    if (row < 0) row = ends.length < count ? ends.length : ends.indexOf(Math.min(...ends))
-    ends[row] = position
+    let row = rows.findIndex(list => list.every(other => Math.abs(other - position) >= gap))
+    if (row < 0) row = rows.push([]) - 1
+    rows[row].push(position)
     return row
   })
 }
-const shortLabel = id => edition(id).split(' · ')[0]
+const shortLabel = id => id.startsWith('c') ? 'c. ' + id.slice(1) : edition(id).split(' · ')[0]
 const section = (id, title, note, body) => `<section class="section place-section" id="${id}"><p class="eyebrow">${h(t.nav[id])}</p><h2 class="section-title">${h(title)}</h2>${note ? `<p class="section-note">${h(note)}</p>` : ''}${body}</section>`
 
-/** The map's own timeline: each edition at its place, the era bands, and dated events between them. */
-function axis() {
-  const years = index.editions.map(era => era.year)
+/** Frame the relevant years with the map editions on either side, using the map's own spacing. */
+function axis(dates) {
+  const start = Math.min(...dates), end = Math.max(...dates)
+  const first = index.editions.findLastIndex(era => era.year < start)
+  const last = index.editions.findIndex(era => era.year > end)
+  const eras = index.editions.slice(Math.max(0, Math.min(first, index.editions.length - 2)), last < 0 ? undefined : Math.max(2, last + 1))
+  const years = eras.map(era => era.year)
   const positions = timelinePositions(years)
-  const bands = eraBands(index.editions)
+  const bands = eraBands(eras)
   const edge = k => k === 0 ? 0 : k === bands.length ? 1 : (positions[bands[k - 1].last] + positions[bands[k].first]) / 2
-  return { years, positions, bands, edge, at: year => yearPosition(year, years, positions) }
+  return { eras, positions, bands, edge, at: year => yearPosition(year, years, positions) }
 }
 
 function placeStory(place, sourceLink) {
   if (!place.observations.length) return ''
-  const { positions, bands, edge, at } = axis()
   const modelled = new Set(place.forms.filter(form => form.state !== 'absent').map(form => form.edition))
+  const { eras, positions, bands, edge, at } = axis([...place.observations.map(item => item.year),
+    ...index.editions.filter(era => modelled.has(era.id)).map(era => era.year)])
   const date = item => local(item.dateLabel) || item.year
-  const rows = labelRows(place.observations.map(item => at(item.year)), .17, 4)
+  const spots = place.observations.map(item => at(item.year))
+  const rows = labelRows(spots.map(x => x > .8 ? x - .2 : x), .2)
   return section('story', t.storyTitle, t.storyNote, `<div class="axis-wrap"><div class="axis">
-    <div class="axis__flags">${(spots => place.observations.map((item, k) => `<a class="flag${spots[k] > .82 ? ' flag--end' : ''}" style="--at:${spots[k].toFixed(4)};--row:${rows[k]}" href="#event-${k}"><b>${h(date(item))}</b><span>${h(local(item.title))}</span></a>`).join(''))(place.observations.map(item => at(item.year)))}</div>
-    <div class="axis__ticks">${index.editions.map((era, i) => `<span class="tick${modelled.has(era.id) ? ' tick--on' : ''}" style="--at:${positions[i].toFixed(4)}">${h(shortLabel(era.id))}</span>`).join('')}</div>
+    <div class="axis__flags" style="--rows:${Math.max(...rows) + 1}">${place.observations.map((item, k) => `<a class="flag${spots[k] > .8 ? ' flag--end' : ''}" style="--at:${spots[k].toFixed(4)};--row:${rows[k]}" href="#event-${k}"><b>${h(date(item))}</b><span>${h(local(item.title))}</span></a>`).join('')}</div>
+    <div class="axis__ticks">${eras.map((era, i) => `<span class="tick${modelled.has(era.id) ? ' tick--on' : ''}" style="--at:${positions[i].toFixed(4)}">${h(shortLabel(era.id))}</span>`).join('')}</div>
     <div class="axis__bands">${bands.map((band, k) => `<span style="--from:${edge(k).toFixed(4)};--to:${edge(k + 1).toFixed(4)}">${h(t.bands[band.id])}</span>`).join('')}</div>
   </div></div>
   <ol class="events">${place.observations.map((item, k) => `<li class="event" id="event-${k}"><span class="event__date">${h(date(item))}</span><h3>${h(local(item.title))}</h3><p>${h(local(item.text))}</p>
@@ -337,29 +418,33 @@ function placeForms(place, id) {
 /** Each source as a dot in the year it was made, with a line down to every map date it is evidence for. */
 function placeSourceGraph(items) {
   if (!items.length) return ''
-  const { positions, at } = axis()
   const width = 1000, base = 196, x = fraction => 28 + fraction * (width - 56)
-  const stacks = new Map()
-  const dots = items.filter(item => item.year).map(item => {
-    const px = x(at(item.year)), slot = Math.round(px / 12), n = stacks.get(slot) ?? 0
-    stacks.set(slot, n + 1)
-    return { ...item, px, py: base - 40 - n * 13 }
-  })
+  const dated = items.filter(item => item.year)
+  const used = new Set(dated.flatMap(item => item.editions))
+  const { eras, positions, at } = axis([...dated.map(item => item.year), ...index.editions.filter(era => used.has(era.id)).map(era => era.year)])
+  const positionsX = dated.map(item => x(at(item.year)))
+  const rows = labelRows(positionsX, 13)
+  const dots = dated.map((item, k) => ({ ...item, px: positionsX[k], py: base - 40 - rows[k] * 13 }))
   const undated = items.filter(item => !item.year)
-  const editionX = new Map(index.editions.map((era, i) => [era.id, x(positions[i])]))
-  const named = new Set([...dots].sort((a, b) => b.editions.length - a.editions.length || b.source.citedBy.length - a.source.citedBy.length).slice(0, 5).map(dot => dot.i))
+  const editionX = new Map(eras.map((era, i) => [era.id, x(positions[i])]))
+  const named = new Set([...dots].sort((a, b) => b.editions.length - a.editions.length || b.source.citedBy.length - a.source.citedBy.length).slice(0, 4).map(dot => dot.i))
   const name = source => { const text = source.creator || source.title; return text.length > 30 ? text.slice(0, 29) + '…' : text }
+  const labels = dots.filter(dot => named.has(dot.i)).map(dot => ({ ...dot, tx: Math.min(width - 130, Math.max(130, dot.px)) }))
+  const levels = labelRows(labels.map(dot => dot.tx), 260)
   const types = Object.entries(items.reduce((counts, { source }) => ({ ...counts, [source.type]: (counts[source.type] ?? 0) + 1 }), {})).sort((a, b) => b[1] - a[1])
-  const svg = `<svg class="graph" viewBox="0 0 ${width} 236" role="img" aria-label="${h(t.graphLabel)}">
+  const svg = `<svg class="graph" viewBox="0 0 ${width} 236" role="group" aria-label="${h(t.graphLabel)}">
     ${dots.flatMap(dot => dot.editions.map(id => `<line class="graph__link" x1="${dot.px.toFixed(1)}" y1="${dot.py}" x2="${editionX.get(id)?.toFixed(1)}" y2="${base}"/>`)).join('')}
     <line class="graph__axis" x1="28" y1="${base}" x2="${width - 28}" y2="${base}"/>
-    ${index.editions.map((era, i) => `<line class="graph__tick" x1="${x(positions[i]).toFixed(1)}" y1="${base}" x2="${x(positions[i]).toFixed(1)}" y2="${base + 6}"/><text class="graph__year" x="${x(positions[i]).toFixed(1)}" y="${base + 22 + (i % 2) * 13}">${h(shortLabel(era.id))}</text>`).join('')}
-    ${dots.map(dot => `<a href="${h(routeHref({ source: dot.source.url }))}"><circle class="graph__dot${dot.editions.length ? '' : ' graph__dot--story'}" cx="${dot.px.toFixed(1)}" cy="${dot.py}" r="5"/><title>${h(dot.source.title)} · ${h(dot.source.date)}</title></a>`).join('')}
-    ${(labels => { const rows = labelRows(labels.map(dot => dot.px), 190, 4); return labels.map((dot, k) => `<line class="graph__leader" x1="${dot.px.toFixed(1)}" y1="${22 + rows[k] * 17}" x2="${dot.px.toFixed(1)}" y2="${dot.py - 7}"/><text class="graph__label" x="${dot.px.toFixed(1)}" y="${18 + rows[k] * 17}">${h(name(dot.source))} · ${dot.year}</text>`).join('') })(dots.filter(dot => named.has(dot.i)).sort((a, b) => a.px - b.px))}
+    ${eras.map((era, i) => `<line class="graph__tick" x1="${x(positions[i]).toFixed(1)}" y1="${base}" x2="${x(positions[i]).toFixed(1)}" y2="${base + 6}"/><text class="graph__year" x="${x(positions[i]).toFixed(1)}" y="${base + 22 + (i % 2) * 13}">${h(shortLabel(era.id))}</text>`).join('')}
+    ${dots.map(dot => `<a href="${h(routeHref({ source: dot.source.url }))}" aria-label="${h(dot.source.title)}"><circle class="graph__dot${dot.editions.length ? '' : ' graph__dot--story'}" cx="${dot.px.toFixed(1)}" cy="${dot.py}" r="5"/><title>${h(dot.source.title)} · ${h(dot.source.date)}</title></a>`).join('')}
+    ${labels.map((dot, k) => `<line class="graph__leader" x1="${dot.tx.toFixed(1)}" y1="${22 + levels[k] * 17}" x2="${dot.px.toFixed(1)}" y2="${dot.py - 7}"/>
+      <a href="${h(routeHref({ source: dot.source.url }))}"><text class="graph__label" x="${dot.tx.toFixed(1)}" y="${18 + levels[k] * 17}">${h(name(dot.source))} · ${dot.year}</text></a>`).join('')}
   </svg>`
-  return section('sources', t.sourcesTitle, t.sourcesNote(dots.length, items.length), `<div class="type-counts">${types.map(([type, n]) => `<span class="pill">${h(t.types[type] ?? type)} <b>${n}</b></span>`).join('')}</div>
-    <div class="graph-wrap">${svg}</div>
-    ${undated.length ? `<h3 class="h4 undated">${h(t.undated(undated.length))}</h3><ul class="chips">${undated.map(({ source }) => `<li><a href="${h(routeHref({ source: source.url }))}">${h(source.title)}</a> <small>${h(source.holder)}</small></li>`).join('')}</ul>` : ''}`)
+  const list = (title, records) => records.length ? `<h3 class="h4">${h(title)}</h3><ul class="source-list">${records.map(({ source }) =>
+    `<li><a class="highlight" href="${h(routeHref({ source: source.url }))}"><span><b>${h(source.title)}</b><small>${h([source.date, t.typeOne[source.type], source.holder].filter(Boolean).join(' · '))}</small></span>${arrow}</a></li>`).join('')}</ul>` : ''
+  return section('sources', t.sourcesTitle, t.sourcesNote(dated.length, items.length), `<div class="type-counts">${types.map(([type, n]) => `<span class="pill">${h(t.types[type] ?? type)} <b>${n}</b></span>`).join('')}</div>
+    ${dots.length ? `<div class="graph-wrap">${svg}</div>` : ''}
+    ${list(t.datedSources, dated)}${list(t.undated(undated.length), undated)}`)
 }
 
 function placeFiles(notes, datasets) {
@@ -507,8 +592,8 @@ function areaPage(key) {
     <div class="two-col"><div>
       <section class="section"><h2>${h(t.reviewLabel)}</h2><div class="table-wrap"><table class="stages"><tbody>${stageRows}</tbody></table></div></section>
       <section class="section"><h2>${h(t.questionsHere)} (${gaps.length})</h2>${gaps.length ? `<div class="gaps">${gaps.map(gapCard).join('')}</div>` : `<p class="muted">${h(t.noQuestions)}</p>`}</section>
-      <section class="section"><h2>${h(t.aboutArea)} (${files.length})</h2><div class="list">${files.map(fileRow).join('') || `<p class="muted">${h(t.none)}</p>`}</div></section>
-      ${citywide.length ? `<details class="section"><summary><h2>${h(t.citywide)} (${citywide.length})</h2></summary><div class="list">${citywide.map(fileRow).join('')}</div></details>` : ''}
+      <section class="section"><h2>${h(t.aboutArea)} (${files.length})</h2><div class="list">${files.map(item => fileRow(item)).join('') || `<p class="muted">${h(t.none)}</p>`}</div></section>
+      ${citywide.length ? `<details class="section"><summary><h2>${h(t.citywide)} (${citywide.length})</h2></summary><div class="list">${citywide.map(item => fileRow(item)).join('')}</div></details>` : ''}
     </div><aside class="rail"><section class="panel"><div class="panel__section"><h2 class="h4">${h(localSources.length ? t.districtSources : t.sharedSources)} (${sidebarSources.length})</h2>
       ${groups.slice(0, 12).map(([holder, list]) => `<h3 class="holder">${h(holder)} <span class="tab__count">${list.length}</span></h3><ul class="links">${list.slice(0, 3).map(({ source }) => `<li><a href="${h(routeHref({ source: source.url }))}">${h(source.title)}</a>${rights(source.rights)}</li>`).join('')}</ul>`).join('')}
       <a href="${h(routeHref({ tab: 'sources', district: areaId, era }))}">${h(t.showAll(scoped.length))}</a>
@@ -538,34 +623,54 @@ function render() {
   copyTexts.clear()
   document.title = t.research + ' · ' + t.brand
   const page = route.page === 'note' ? filePage('note', route.id) : route.page === 'dataset' ? filePage('dataset', route.id)
-    : route.page === 'place' ? (route.view === 'trail' ? trailPage(route.id, route) : placePage(route.id)) : route.page === 'ae' ? areaPage(route.id) : browse(route)
+    : route.page === 'place' ? (route.view === 'trail' ? trailPage(route.id, route) : placePage(route.id)) : route.page === 'ae' ? areaPage(route.id)
+      : route.page === 'source' ? sourcePage(route) : browse(route)
   const search = document.activeElement instanceof HTMLInputElement && document.activeElement.name === 'q' ? document.activeElement.selectionStart : null
-  mount.innerHTML = header() + page + footer()
+  mount.innerHTML = header(route) + page + footer()
   if (search !== null) {
     const input = mount.querySelector('input[name="q"]')
     if (input instanceof HTMLInputElement) { input.focus(); input.setSelectionRange(search, search) }
   }
+  const contents = mount.querySelector('.rail--toc details')
+  if (contents instanceof HTMLDetailsElement && matchMedia('(max-width: 1080px)').matches) contents.open = false
   // A narrow screen scrolls the place's timeline to its first event rather than to 421.
   const axisWrap = mount.querySelector('.axis-wrap'), firstFlag = mount.querySelector('.flag')
   if (axisWrap instanceof HTMLElement && firstFlag instanceof HTMLElement) axisWrap.scrollLeft = Math.max(0, firstFlag.offsetLeft - 24)
-  const tabRow = mount.querySelector('.tabs'), current = mount.querySelector('.tab[aria-current="page"]')
-  if (tabRow instanceof HTMLElement && current instanceof HTMLElement) tabRow.scrollLeft = current.offsetLeft - tabRow.offsetLeft - 16
-  if (location.hash && route.page !== 'note' && route.page !== 'dataset') document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView()
+  const graph = mount.querySelector('.graph-wrap')
+  const dot = graph?.querySelector('circle')
+  if (graph instanceof HTMLElement && dot) graph.scrollLeft = dot.getBoundingClientRect().left - graph.getBoundingClientRect().left - 50
+  if (location.hash && !mount.querySelector('[data-note]')) {
+    const target = document.getElementById(decodeURIComponent(location.hash.slice(1)))
+    target?.scrollIntoView()
+    if (target?.classList.contains('result')) target.focus({ preventScroll: true })
+  }
   loadNote()
 }
 
 function navigate(href, { replace = false, scroll = true } = {}) {
+  clearTimeout(typing)
   history[replace ? 'replaceState' : 'pushState'](null, '', href)
   render()
   if (scroll && !location.hash) window.scrollTo(0, 0)
 }
 
 let typing
+mount.addEventListener('change', event => {
+  const select = event.target
+  if (!(select instanceof HTMLSelectElement) || !select.dataset.filter) return
+  const key = select.dataset.filter
+  if (key === 'date') {
+    const bar = mount.querySelector(select.value ? `.bar[data-era="${select.value}"]` : '.bar[aria-current]')
+    if (bar instanceof HTMLAnchorElement) navigate(bar.href)
+  } else navigate(routeHref({ ...filters(parseRoute(location.search)), [key]: select.value }))
+  const current = mount.querySelector(`select[data-filter="${key}"]`)
+  if (current instanceof HTMLElement) current.focus()
+})
 mount.addEventListener('input', event => {
   const input = event.target
   if (!(input instanceof HTMLInputElement) || input.name !== 'q') return
   clearTimeout(typing)
-  typing = setTimeout(() => navigate(routeHref({ ...filters(parseRoute(location.search)), q: input.value, exact: '' }), { replace: true, scroll: false }), 180)
+  typing = setTimeout(() => navigate(routeHref({ ...filters(parseRoute(location.search)), q: input.value, exact: '' }), { replace: !isLanding(location.search) }), 180)
 })
 mount.addEventListener('submit', event => {
   event.preventDefault()
@@ -595,11 +700,21 @@ mount.addEventListener('click', async event => {
   const href = link.getAttribute('href') ?? ''
   if (!href.startsWith('?')) return
   event.preventDefault()
-  const next = parseRoute(href)
-  const keepPlace = next.page === 'source' && matchMedia('(min-width: 861px)').matches
-  navigate(href, { scroll: !keepPlace })
+  const more = link.classList.contains('more')
+  navigate(href, { scroll: !more })
+  if (more) {
+    const start = (parseRoute(href).show - 1) * pageSize
+    const first = mount.querySelectorAll('#results .result, #results .gap')[start]
+    if (first instanceof HTMLElement) {
+      if (first.matches('.gap')) first.tabIndex = -1
+      first.focus()
+    }
+  } else if (link.matches('.bar, .tab')) {
+    const current = mount.querySelector(link.matches('.bar') ? `.bar[data-era="${link.dataset.era}"]` : '.tab[aria-current]')
+    if (current instanceof HTMLElement) current.focus({ preventScroll: true })
+  }
 })
-window.addEventListener('popstate', render)
+window.addEventListener('popstate', () => { clearTimeout(typing); render() })
 
 fetch(root + '/research/directory.json')
   .then(response => { if (!response.ok) throw new Error(String(response.status)); return response.json() })

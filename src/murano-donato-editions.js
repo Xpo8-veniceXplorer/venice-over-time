@@ -162,17 +162,39 @@ function campanile(state, overview) {
     towerFace(g, length, edge, face, levels)
   }
   g.box(0, 0, levels.belfryTop, width + 0.3, depth + 0.3, 0.45, marble)
-  // A four-sided pyramid on the larger side's square.
-  const square = Math.PI / 4
-  const radius = width / Math.SQRT2
+  const terrace = levels.belfryTop + 0.45
   if (state === 'medieval') {
-    // The woodcut of about 1500 shows a tall spire straight on the belfry, before the cube (Rahtgens, p. 94).
-    g.round(0, 0, levels.belfryTop + 0.45, radius, 0.15, 13, roof, 4, square)
+    // The woodcut of about 1500 draws a balustrade over the belfry, a narrower drum set back behind it and a tall spire,
+    // before the cube (Rahtgens, p. 94, who sketches it and reads the top as octagonal or conical). Scaled from his
+    // sketch at the belfry's 8.1 m width: a 1.9 m balustrade flush with the shaft, its rails on sixteen balusters to a
+    // face; the drum 6.2 m across its flats and 1.8 m above the rail; the spire 9.2 m.
+    const rail = terrace + 1.9
+    const [ex, ey] = [width / 2 - 0.12, depth / 2 - 0.12]
+    const stone = []
+    for (const [z, height] of [[terrace, 0.2], [rail - 0.25, 0.25]]) {
+      stone.push([0, ey, z, width, 0.24, height], [0, -ey, z, width, 0.24, height],
+        [ex, 0, z, 0.24, depth - 0.48, height], [-ex, 0, z, 0.24, depth - 0.48, height])
+    }
+    const [base, tall] = [terrace + 0.2, 1.45]
+    for (const x of [-1, 1]) for (const y of [-1, 1]) stone.push([x * (width / 2 - 0.15), y * (depth / 2 - 0.15), base, 0.3, 0.3, tall])
+    for (let i = 0; i < 16; i++) {
+      const t = (i + 0.5) / 16 - 0.5
+      stone.push([t * (width - 0.6), ey, base, 0.18, 0.18, tall], [t * (width - 0.6), -ey, base, 0.18, 0.18, tall],
+        [ex, t * (depth - 0.6), base, 0.18, 0.18, tall], [-ex, t * (depth - 0.6), base, 0.18, 0.18, tall])
+    }
+    g.boxes(stone, marble)
+    const octagon = Math.PI / 8
+    const reach = 3.1 / Math.cos(octagon)
+    const drumTop = rail + 1.8
+    g.round(0, 0, terrace, reach, reach, drumTop - terrace, brick, 8, octagon)
+    g.round(0, 0, drumTop, reach, 0.1, 9.2, roof, 8, octagon)
   } else {
-    // The cube over the belfry, probably of the 1536 repair, and the plain pyramid roof renewed in 1837 (pp. 92–95).
-    const cube = levels.belfryTop + 0.45
+    // The cube over the belfry, probably of the 1536 repair, and the plain pyramid roof renewed in 1837 (pp. 92–95): a
+    // four-sided pyramid on the larger side's square.
+    const square = Math.PI / 4
+    const radius = width / Math.SQRT2
     const eaves = 39.6
-    g.box(0, 0, cube, width - 0.5, depth - 0.5, eaves - cube, brick)
+    g.box(0, 0, terrace, width - 0.5, depth - 0.5, eaves - terrace, brick)
     g.box(0, 0, eaves - 0.35, width - 0.1, depth - 0.1, 0.35, marble)
     g.round(0, 0, eaves, radius + 0.2, 0.12, campanileHeight - eaves, roof, 4, square)
   }
