@@ -130,11 +130,15 @@ test('a hull clears land that lies between the points of its outline', () => {
 
 // ---- Routes for the boats under way ----
 
+// The bake reads a boat under way as the runtime draws it, so each form carries what its drawing needs.
+const drawn = { freeboardM: 0.5, colours: { hull: '#000000' } }
 const kinds = {
-  gondola: { form: { hull: 'gondola', lengthM: 11, beamM: 1.4, speedKmh: 4.5 } },
-  topo: { form: { hull: 'flat', lengthM: 10, beamM: 2.6, speedKmh: 3.5 } },
-  trabaccolo: { form: { hull: 'round', lengthM: 10, beamM: 3, masts: [{ at: 0.5, heightM: 9, rig: 'lug' }], speedKmh: 6 } },
-  galley: { form: { hull: 'galley', lengthM: 40, beamM: 5, speedKmh: 5 } },
+  gondola: { form: { ...drawn, hull: 'gondola', lengthM: 11, beamM: 1.4, speedKmh: 4.5 } },
+  topo: { form: { ...drawn, hull: 'flat', lengthM: 10, beamM: 2.6, speedKmh: 3.5 } },
+  trabaccolo: {
+    form: { ...drawn, hull: 'round', lengthM: 10, beamM: 3, masts: [{ at: 0.5, heightM: 9, rig: 'lug' }], speedKmh: 6 },
+  },
+  galley: { form: { ...drawn, hull: 'galley', lengthM: 40, beamM: 5, freeboardM: 1.5, speedKmh: 5 } },
 }
 const fleetRecord = { edition: '1846', types: kinds }
 /** A boat as placeBoats returns it. */
@@ -216,9 +220,10 @@ test('a boat in a rio runs down its midline, and its route ends just inside the 
 })
 
 test('a route keeps clear of the moored boats, easing past one that juts out, and its clearM narrows beside them', () => {
+  // All moored 0.8 m off the south bank, the topo jutting out the furthest.
   const gondola = vessel('g', 'gondola', 150, 4, 90)
   const moored = [
-    ...[40, 70, 100].map(x => vessel('m' + x, 'gondola', x, 6.5, 90, 'moored')),
+    ...[40, 70, 100].map(x => vessel('m' + x, 'gondola', x, 1.5, 90, 'moored')),
     vessel('topo', 'topo', 230, 2.1, 270, 'moored'),
   ]
   const { routes } = routeBoats(fleetRecord, rioWorld, [gondola, ...moored])
@@ -357,19 +362,29 @@ test('the longer type takes the wide rii first, and each type keeps to its quota
     shores: [...wide.map(y0 => [y0, y0 + 8]), ...narrow.map(y0 => [y0, y0 + 3])].flatMap(banks => banks.map(y => [[0, y], [120, y]])),
   }
   const types = {
-    barge: { form: { hull: 'flat', lengthM: 16, beamM: 3, speedKmh: 3 } },
-    sandolo: { form: { hull: 'flat', lengthM: 7, beamM: 1.4, speedKmh: 4.5 } },
+    barge: { form: { ...drawn, hull: 'flat', lengthM: 16, beamM: 3, speedKmh: 3 } },
+    sandolo: { form: { ...drawn, hull: 'flat', lengthM: 7, beamM: 1.4, speedKmh: 4.5 } },
   }
   // Of five boats, three barges and two sandoli: the two wide rii hold two barges, and the third goes short rather
   // than handing its place to a third sandolo.
   const mixed = { edition: '1846', types, underWay: { rio: { count: [1, 5, 9], mix: { sandolo: 0.4, barge: 0.6 } }, ...grade } }
   const { boats, stats, routes } = placeBoats(mixed, world)
-  assert.deepEqual(stats.underWay, { rio: 5, rioPlaced: 4, rioTypes: { sandolo: [2, 2], barge: [2, 3] } })
+  assert.deepEqual(stats.underWay, { rio: 5, rioPlaced: 4, rioTypes: { sandolo: [2, 2], barge: [2, 3] }, rioExhausted: true })
   const inRio = (boat, starts, width) => starts.some(y0 => boat.y > y0 && boat.y < y0 + width)
   for (const boat of boats) {
     assert.ok(routes[boat.id], boat.id + ' has no route')
     assert.ok(boat.type === 'barge' ? inRio(boat, wide, 8) : inRio(boat, narrow, 3), `${boat.id} (${boat.type}) lies at y ${boat.y}`)
   }
+})
+
+test('a class of water that cannot hold its target is marked exhausted, and one that can is not', () => {
+  // The three rii that run through hold a boat each, and no more.
+  const open = { ...network, water: (x, y) => through(x, y) || basins(x, y), shores: network.shores.slice(2) }
+  assert.equal(placeBoats(rii, open).stats.underWay.rioExhausted, undefined)
+  const crowded = { ...rii, underWay: { ...rii.underWay, rio: { count: [1, 5, 9], mix: { gondola: 1 } } } }
+  const { stats } = placeBoats(crowded, open)
+  assert.deepEqual(stats.underWay, { rio: 5, rioPlaced: 3, rioTypes: { gondola: [3, 5] }, rioExhausted: true })
+  assert.deepEqual(stats.routes, { rio: 3, rioStill: 0 })
 })
 
 test('only an edition whose every type under way has a speed places its boats under way by their routes', () => {

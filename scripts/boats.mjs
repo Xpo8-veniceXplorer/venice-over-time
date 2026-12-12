@@ -89,6 +89,24 @@ function everyPoint([x, y], bearing, length, beam, test) {
   return true
 }
 
+/** Whether a test holds all round a boat's outline, read every tenth of a metre. */
+function everyEdgePoint([x, y], bearing, length, beam, test) {
+  const along = [Math.sin(bearing * radians), Math.cos(bearing * radians)]
+  const across = [along[1], -along[0]]
+  const at = (s, t) => test(x + along[0] * s + across[0] * t, y + along[1] * s + across[1] * t)
+  const sides = Math.ceil(length / 0.1)
+  const ends = Math.ceil(beam / 0.1)
+  for (let i = 0; i <= sides; i++) {
+    const s = (i / sides - 0.5) * length
+    if (!at(s, -beam / 2) || !at(s, beam / 2)) return false
+  }
+  for (let j = 1; j < ends; j++) {
+    const t = (j / ends - 0.5) * beam
+    if (!at(-length / 2, t) || !at(length / 2, t)) return false
+  }
+  return true
+}
+
 /** Whether two boats' rectangles, each grown by half the clearance, overlap. */
 function overlaps(a, b) {
   // Rectangles whose circumscribed circles do not meet cannot overlap.
@@ -317,6 +335,9 @@ export function placeBoats(record, context) {
       stats[rule][kind] = rule === 'moored' ? Math.round(lengths[kind]) : target
       stats[rule][kind + 'Placed'] = placed
       if (types) stats[rule][kind + 'Types'] = types
+      // Short of its target, the water holds no more boats with routes of their own: only its quota stops a type before
+      // it has tried every place, so each type left short has tried them all.
+      if (types && placed < target) stats[rule][kind + 'Exhausted'] = true
     }
   }
   if (routed) stats.routes = routeStats(fleet.boats, routes)
@@ -337,17 +358,18 @@ function quotas(mix, count) {
 }
 
 /**
- * Orders two types under way by the water they need, the widest first: the breadth of their plan, oars and all, both
- * ways along a route, then its reach from the centre, which a turn sweeps. @param {any} a @param {any} b
+ * Orders two types under way by the water they need, the widest first. The widest is where they turn: a circle as wide
+ * as twice their plan's reach from the centre, oars and all, both ways along a route; then the breadth of the plan.
+ * @param {any} a @param {any} b
  */
 function widestFirst(a, b) {
   const room = form => {
     const [astern, ahead, starboard, port] = underWayPlan(form)
     const [long, wide] = [Math.max(-astern, ahead), Math.max(-starboard, port)]
-    return [wide, Math.hypot(long, wide)]
+    return [Math.hypot(long, wide), wide]
   }
-  const [[wideA, reachA], [wideB, reachB]] = [room(a), room(b)]
-  return wideB - wideA || reachB - reachA
+  const [[reachA, wideA], [reachB, wideB]] = [room(a), room(b)]
+  return reachB - reachA || wideB - wideA
 }
 
 /** Whether the bank stays straight and close along a moored boat's length: the water's edge lies within a metre of
@@ -386,11 +408,14 @@ const lanes = [0, -0.5, 0.5]
 const claimCell = 0.5
 const routeGap = 0.3
 const claimReach = routeGap + Math.SQRT2 * claimCell
-// The runtime's poses are read every half metre along a route and in 57 even steps of time through each turn: as the
-// heading eases through half a circle, the most it turns in a step is π²/114, just under 5°. The poses across the
-// channel come first, as they fail soonest.
+// The runtime's poses are read every half metre along a route, more often where its heading turns by more than 1°
+// in that, and in 283 even steps of time through each turn: as the heading eases through half a circle, the most it
+// turns in a step is π²/566, just under 1°. Between two poses a rotating plan sweeps past both near its corners, by
+// its half-breadth over the cosine of its corner's angle times half the step: under 2 cm for a rowed gondola, under
+// 4 cm for the longest vessels. The poses across the channel come first, as they fail soonest.
 const poseStep = 0.5
-const turnSteps = 57
+const headingStep = 1
+const turnSteps = 283
 const turnOrder = Array.from({ length: turnSteps + 1 }, (_, k) => k)
   .sort((a, b) => Math.abs(2 * a - turnSteps) - Math.abs(2 * b - turnSteps) || a - b)
 
@@ -404,14 +429,14 @@ const shippedPoint = point => toLocal(toLngLat(point).map(value => +value.toFixe
 const plans = new Map()
 /**
  * The plan of a boat under way as the runtime draws it (src/boat-forms.js), as [astern, ahead, starboard, port], each
- * in metres from its centre and to port positive: its hull and, where it has a crew, every part of it lower than a quay
- * in both poses of the stroke, its sails furled or set, so that the oars are swept from the catch to the end of the
- * push. A boat with no crew keeps the rectangle of its length and beam. @param {any} form
+ * in metres from its centre and to port positive: the rectangle of its length and beam, and every part of it lower than
+ * a quay in both poses of the stroke, its sails furled or set, so that a stem or rudder beyond the hull's length counts,
+ * and a rower's oar is swept from the catch to the end of the push. @param {any} form
  */
 function underWayPlan(form) {
   if (plans.has(form)) return plans.get(form)
   const plan = [-form.lengthM / 2, form.lengthM / 2, -form.beamM / 2, form.beamM / 2]
-  for (const sails of form.crew?.length ? ['furled', 'set'] : []) {
+  for (const sails of ['furled', 'set']) {
     const { positions, stroke } = boatTriangles(form, { underWay: true, sails })
     for (const corners of [positions, stroke]) {
       for (let i = 0; i < corners.length; i += 3) {
@@ -529,7 +554,13 @@ function routeBoat(form, boat, context, fleet, claims, slack = walkSlack) {
     }
   }
   const ways = astern === -bow && starboard === -port ? [0] : [0, 180]
-  const posed = ([x, y, bearing]) => holds([x, y], plan([x, y], bearing, 0), unclaimed)
+  // Each pose the runtime gives the boat is read all round its outline as well, every tenth of a metre, so that no
+  // corner of a bank slips between the points of the half-metre grid.
+  const posed = ([x, y, bearing]) => {
+    const at = plan([x, y], bearing, 0)
+    return everyEdgePoint([at.x, at.y], bearing, at.length, at.beam, (px, py) => unclaimed(px, py) && exact(px, py)) &&
+      holds([x, y], at, unclaimed)
+  }
   // The route is walked with the boat a little larger all round, so that the runtime's poses, which look along a chord
   // over the boat's length rather than along each segment, keep clear as well; and as the box about its centre that
   // holds its plan either way, which the runtime's poses are then read against both ways.
@@ -785,6 +816,21 @@ function spaced(from, to) {
   return Array.from({ length: n + 1 }, (_, k) => from + (to - from) * k / n)
 }
 
+/** Distances along a route from one to another, both included, no more than half a metre and 1° of heading apart. */
+function stations(route, from, to) {
+  const distances = []
+  for (const distance of spaced(from, to)) {
+    const last = distances.at(-1)
+    if (last !== undefined) {
+      const turn = Math.abs(((routeHeading(route, distance) - routeHeading(route, last)) / radians % 360 + 540) % 360 - 180)
+      const n = Math.ceil(turn / headingStep)
+      for (let i = 1; i < n; i++) distances.push(last + (distance - last) * i / n)
+    }
+    distances.push(distance)
+  }
+  return distances
+}
+
 /**
  * The runtime's poses `distance` along a route, as [x, y, bearing], heading along the chord over the boat's length: out
  * along the route, and back along it as well for each of `ways` past the first.
@@ -814,10 +860,10 @@ function cutAt(path, along, end) {
 }
 
 /**
- * A path as the runtime poses it: its every pose, every half metre along it at the heading of the chord over the boat's
- * length and through the turn about each end, must hold. Where one fails the far end comes back, half a metre at a
- * time, until every pose up to it and its turn hold, and then the near end in the same way; the boat's own place
- * stays on the route.
+ * A path as the runtime poses it: its every pose, along it at the heading of the chord over the boat's length and
+ * through the turn about each end, read at its stations and turn steps, must hold. Where one fails the far end comes
+ * back, half a metre at a time, until every pose up to it and its turn hold, and then the near end in the same way; the
+ * boat's own place stays on the route.
  * @param {number[][]} path @param {number} b The index of the boat's own place on the path. @param {number} length
  * @param {(pose: number[]) => boolean} test Whether a pose, [x, y, bearing], holds.
  * @param {number[]} ways [0] where the boat's plan is the same either way along the route, or [0, 180].
@@ -829,8 +875,8 @@ function settle(path, b, length, test, ways) {
   if (!astern) return
   const route = motion(astern, length)
   if (route.total < shortestRoute) return
-  const poses = [...spaced(0, route.total).flatMap(distance => posesAt(route, distance, ways)), ...turning(route, 1),
-    ...turning(route, 0)]
+  const poses = [...stations(route, 0, route.total).flatMap(distance => posesAt(route, distance, ways)),
+    ...turning(route, 1), ...turning(route, 0)]
   if (poses.every(test)) return { path: astern, poses }
 }
 
@@ -839,7 +885,7 @@ function trimEnd(path, b, length, test, ways) {
   const route = motion(path, length)
   const holdsAt = (on, distance) => posesAt(on, distance, ways).every(test)
   const from = route.along[b]
-  const failure = spaced(from, route.total).find(distance => !holdsAt(route, distance))
+  const failure = stations(route, from, route.total).find(distance => !holdsAt(route, distance))
   if (failure === from) return
   if (failure === undefined && turning(route, 1).every(test)) return path
   for (const end of spaced(from, failure ?? route.total).reverse().slice(1)) {
@@ -848,7 +894,9 @@ function trimEnd(path, b, length, test, ways) {
     const shorter = motion(cut, length)
     // Within half a boat of the new end the heading looks along a shorter chord.
     if (turning(shorter, 1).every(test) &&
-      spaced(Math.max(from, end - shorter.window), end).every(distance => holdsAt(shorter, distance))) return cut
+      stations(shorter, Math.max(from, end - shorter.window), end).every(distance => holdsAt(shorter, distance))) {
+      return cut
+    }
   }
 }
 

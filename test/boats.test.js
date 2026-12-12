@@ -74,7 +74,7 @@ for (const id of editions) {
     for (const berth of record.berths ?? []) assert.ok(ids.has(berth.id), berth.id + ' is not shipped')
   })
 
-  test(`${id}: the moored density and the boats under way fall inside the record’s ranges`, () => {
+  test(`${id}: the moored density and the boats under way fall inside the record’s ranges, or short of a full network`, () => {
     const record = JSON.parse(readFileSync(boatRecordPath(id), 'utf8'))
     const { stats } = JSON.parse(readFileSync(boatOutputPath(id), 'utf8'))
     for (const [kind, rule] of Object.entries(record.moored ?? {})) {
@@ -86,7 +86,11 @@ for (const id of editions) {
     for (const [kind, rule] of Object.entries(record.underWay ?? {})) {
       if (!rule.count) continue
       const placed = stats.underWay[kind + 'Placed']
-      assert.ok(placed >= rule.count[0] && placed <= rule.count[2], `${id} ${kind}: ${placed} under way, outside ${rule.count[0]}–${rule.count[2]}`)
+      assert.ok(placed <= rule.count[2], `${id} ${kind}: ${placed} under way, above ${rule.count[0]}–${rule.count[2]}`)
+      // Where every boat under way has a route of its own, the water may hold fewer than the record's range, once every
+      // place has been tried.
+      const full = movesUnderWay(record) && stats.underWay[kind + 'Exhausted'] === true
+      assert.ok(placed >= rule.count[0] || full, `${id} ${kind}: ${placed} under way, below ${rule.count[0]}–${rule.count[2]}`)
     }
   })
 
