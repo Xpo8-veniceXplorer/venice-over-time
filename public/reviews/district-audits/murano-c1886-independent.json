@@ -607,5 +607,126 @@
       "it": "Approvato. La chiesa è nella forma restaurata con il lato sud liberato, e la nuova sacrestia e la cappella battesimale sul lato nord sono unità d’isolato. La fotografia di Naya sostiene l’aspetto dell’abside a B. Il gruppo di isolati, le cinque sagome datate ed entrambe le sacche corrispondono alle fonti."
     },
     "record": "/reviews/district-audits/murano-c1886-independent.json"
-  }
+  },
+  "rechecks": [
+    {
+      "run": "murano-c1886-recheck-134d5e6c",
+      "round": 2,
+      "date": "2026-12-12",
+      "reviewer": "Independent final re-check · Murano (Claude Opus 5.5)",
+      "reviewedHead": "134d5e6c42ee08fab85c3b0b5b8856efd9b8bd00",
+      "previousHead": "adf427dcb53ecbbfe84df50d80750e6cc2eb82f6",
+      "bakedHead": "068840ddd9d5971b452f5dfef6ce586cb6f37fc5",
+      "commitsReviewed": [
+        "fd03029ee",
+        "068840ddd"
+      ],
+      "status": "passed",
+      "method": {
+        "en": "Re-check of the changes since the review of adf427dcb only, under the plan’s rule to fix what failed, not the batch: no fresh sample, and the rest of the earlier sample stands. I decoded every Murano wall, roof and ridge feature (island_area murano, 3,244 building IDs) from the z16 tiles of adf427dcb and of 134d5e6c4, whose last re-bake is 068840ddd, and compared them tile by tile, geometry and properties. The only differences are the Today appearance regrade, Santa Chiara’s run split at 1500, and evidence IDs renumbered by the re-bake, whose records are identical except those the fixes rewrote. I built the models of Santi Maria e Donato, its bell tower and the lighthouse for every edition from 1500 to Today at both heads in Node, in the full and the overview builds: only the 1500 bell tower differs. I read each changed card through featureEvidence and the reader’s featureCard in English and Italian and checked it against its sources: Rahtgens (1903, pp. 92–95 and figs. 96–99 of the Internet Archive scan), Corner (1758, p. 649), the Museo del Vetro dossier and OpenStreetMap. I opened a local production build in headless Chromium for the tower.",
+        "it": "Riverifica delle sole modifiche successive alla verifica di adf427dcb, secondo la regola del piano di correggere ciò che non ha superato la verifica e non l’intero lotto: nessun nuovo campione, e il resto del campione precedente resta valido. Ho decodificato tutti gli elementi di muro, tetto e colmo di Murano (island_area murano, 3.244 identificativi di edificio) dai tasselli z16 di adf427dcb e di 134d5e6c4, la cui ultima rigenerazione è 068840ddd, e li ho confrontati tassello per tassello, geometria e proprietà. Le sole differenze sono la rivalutazione dell’aspetto di Oggi, la divisione del tratto di Santa Chiara al 1500 e gli identificativi di evidenza rinumerati dalla rigenerazione, i cui record sono identici salvo quelli riscritti dalle correzioni. Ho costruito in Node i modelli dei Santi Maria e Donato, del campanile e del faro per ogni edizione dal 1500 a Oggi a entrambi i commit, nella build completa e in quella di panoramica: differisce solo il campanile del 1500. Ho letto ogni scheda modificata con featureEvidence e con featureCard del lettore in inglese e in italiano e l’ho confrontata con le sue fonti: Rahtgens (1903, pp. 92–95 e figg. 96–99 della scansione dell’Internet Archive), Corner (1758, p. 649), il dossier del Museo del Vetro e OpenStreetMap. Ho aperto una build di produzione locale in Chromium headless per il campanile."
+      },
+      "results": [
+        {
+          "feature": "murano-donato",
+          "attribute": "appearance",
+          "decision": "pass",
+          "finding": {
+            "en": "Fixed. The c. 1886 appearance is now C, graded part by part in the note: Naya’s photograph shows only the restored apse, so the apse’s form and its brick and marble are B, the other fronts rest on Ruskin’s and Rahtgens’ descriptions at C, and the colours and tile covering are inferred at C. Rahtgens joins Naya and Ruskin among its sources. The church model is identical at both heads. English and Italian agree.",
+            "it": "Corretto. L’aspetto del 1886 circa è ora C, valutato parte per parte nella nota: la fotografia di Naya mostra solo l’abside restaurata, perciò la forma dell’abside e il suo laterizio e marmo sono B, gli altri prospetti si basano sulle descrizioni di Ruskin e di Rahtgens con grado C, e colori e manto in coppi sono dedotti con grado C. Rahtgens si aggiunge a Naya e Ruskin fra le fonti. Il modello della chiesa è identico ai due commit. Inglese e italiano concordano."
+          },
+          "evidence": [
+            "src/murano-evidence.js, churchRecord(), appearance in c. 1886",
+            "naya-donato-apse",
+            "featureCard(c1886, murano-donato) in en and it"
+          ]
+        },
+        {
+          "feature": "island-block-murano-plan-blocks units (record i388; i358 at adf427dcb)",
+          "attribute": "date",
+          "decision": "pass",
+          "finding": {
+            "en": "Fixed. The block-unit card now says that c. 1886 falls within the plan’s span and that its built land is carried back to 1846 and c. 1863 and forward to 1913 at C, for the reasons each edition’s note gives. The 1,307 units’ geometry, heights and grades are identical at both heads. The Italian matches; the English sentence opens in lower case (nit).",
+            "it": "Corretto. La scheda delle unità d’isolato dice ora che il 1886 circa cade nell’arco della pianta e che il suo costruito è riportato indietro al 1846 e al 1863 circa e in avanti al 1913 con grado C, per le ragioni che dà la nota di ciascuna edizione. Geometria, altezze e gradi delle 1.307 unità sono identici ai due commit. L’italiano corrisponde; la frase inglese comincia con la minuscola (rilievo minore)."
+          },
+          "evidence": [
+            "research/data/islands/murano.json, blockGroups plan-blocks",
+            "featureCard(1846, island-block-murano-plan-blocks-57-u1) in en and it"
+          ]
+        },
+        {
+          "feature": "murano-donato-campanile",
+          "attribute": "appearance",
+          "decision": "pass",
+          "finding": {
+            "en": "The appearance row now says the clock fitted in 1673 is not drawn because no source read gives its position or size, in both languages, from c. 1729 to Today, and not in 1500 or c. 1600, which predate it. The tower model is identical to adf427dcb. Leaving the clock out stands; the sentence’s second reason, that the scan omits fig. 96, is false (nit).",
+            "it": "La riga dell’aspetto dice ora che l’orologio installato nel 1673 non è disegnato perché nessuna fonte letta ne dà posizione o dimensioni, in entrambe le lingue, dal 1729 circa a Oggi, e non nel 1500 o nel 1600 circa, che lo precedono. Il modello del campanile è identico a quello di adf427dcb. L’omissione dell’orologio resta valida; il secondo motivo della frase, che la scansione ometta la fig. 96, è falso (rilievo minore)."
+          },
+          "evidence": [
+            "src/murano-evidence.js, campanileRecord(), clock",
+            "rahtgens-san-donato-1903, p. 92 and fig. 96 (p. 93 of the Internet Archive scan)",
+            "featureCard(c1729 and today, murano-donato-campanile) in en and it"
+          ]
+        }
+      ],
+      "remainingFailures": [],
+      "nits": [
+        {
+          "id": "Mc1886-N1",
+          "record": "research/data/islands/murano.json, editions 1846, c1863, c1886 and 1913, blockGroups plan-blocks",
+          "finding": {
+            "en": "In English the added sentence opens in lower case: “… single buildings. c. 1886 falls within the plan’s span; …”.",
+            "it": "In inglese la frase aggiunta comincia con la minuscola: «… single buildings. c. 1886 falls within the plan’s span; …»."
+          },
+          "fix": {
+            "en": "Reword it to open with a capital, for example “The plan’s span covers c. 1886; …”.",
+            "it": "Riformularla con l’iniziale maiuscola, per esempio «The plan’s span covers c. 1886; …»."
+          }
+        },
+        {
+          "id": "Mc1886-N2",
+          "record": "src/murano-evidence.js, campanileRecord(), appearance from c. 1729; research/notes/registers/islands-murano.md; research/directory/gaps/islands-murano-build.json",
+          "finding": {
+            "en": "The new clock sentence says the scan of Rahtgens omits the tower’s elevation (fig. 96). It does not: p. 93 of the Internet Archive scan carries fig. 96, the east elevation, and that face shows no clock. Leaving the clock out is still right, since no source read places it, but the clause is false, and so are the register’s “The scan leaves the east elevation (fig. 96) blank” and the gap’s claim that the scan omits figs. 96–97.",
+            "it": "La nuova frase sull’orologio dice che la scansione di Rahtgens omette il prospetto della torre (fig. 96). Non è così: la p. 93 della scansione dell’Internet Archive contiene la fig. 96, il prospetto est, e su quel lato non c’è alcun orologio. Non disegnare l’orologio resta corretto, perché nessuna fonte letta lo colloca, ma l’inciso è falso, come lo sono la frase del registro «The scan leaves the east elevation (fig. 96) blank» e l’affermazione della lacuna che la scansione ometta le figg. 96–97."
+          },
+          "fix": {
+            "en": "Replace the clause with “and Rahtgens’ east elevation (fig. 96) draws none” in both languages, and correct the register and the gap the same way.",
+            "it": "Sostituire l’inciso con «e il prospetto est di Rahtgens (fig. 96) non ne disegna alcuno» in entrambe le lingue, e correggere allo stesso modo registro e lacuna."
+          }
+        }
+      ],
+      "observations": [
+        {
+          "en": "Outside this re-check, and not counted against it because those attributes did not change since the review: the Internet Archive scan of Rahtgens does carry the bell tower’s measured drawings on p. 93 (fig. 96, the east elevation, with a metre scale; fig. 97, the section; figs. 98–99, the plans). On that scale the belfry sill is at about 32.4 m, the cornice over the belfry at about 37.4 m, the cube’s eaves at about 42.3 m and the apex at about 44.1 m above the scale’s zero, with the ground line about 1.4 m below it. The model, built on the premise that the scan omits figs. 96–97, puts the belfry at 31.2–35.4 m, its cornice at 35.85 m, the cube’s eaves at 39.6 m and the apex at 45 m: its belfry stands at least 1.6 m low and its pyramid rises 5.4 m where fig. 96 draws about 1.8 m. The premise is written in the gap islands-murano-build, in the limits of the Rahtgens reference in src/murano-evidence.js, in the comment in campanile() and in the register. Re-levelling the tower from fig. 96 would change every edition from 1500 to Today, so it needs its own fix and review.",
+          "it": "Al di fuori di questa riverifica, e non conteggiato in essa perché quegli attributi non sono cambiati dopo la verifica: la scansione dell’Internet Archive di Rahtgens contiene i disegni misurati del campanile a p. 93 (fig. 96, il prospetto est, con una scala metrica; fig. 97, la sezione; figg. 98–99, le piante). Su quella scala il davanzale della cella è a circa 32,4 m, la cornice sopra la cella a circa 37,4 m, la gronda del dado a circa 42,3 m e la cima a circa 44,1 m sopra lo zero della scala, con la linea di terra circa 1,4 m più in basso. Il modello, costruito sulla premessa che la scansione ometta le figg. 96–97, pone la cella a 31,2–35,4 m, la sua cornice a 35,85 m, la gronda del dado a 39,6 m e la cima a 45 m: la cella sta almeno 1,6 m più in basso e la piramide sale di 5,4 m dove la fig. 96 disegna circa 1,8 m. La premessa è scritta nella lacuna islands-murano-build, nei limiti del riferimento a Rahtgens in src/murano-evidence.js, nel commento di campanile() e nel registro. Riportare le quote del campanile alla fig. 96 cambierebbe ogni edizione dal 1500 a Oggi, perciò richiede una correzione e una verifica proprie."
+        }
+      ],
+      "visual": {
+        "browser": "Chromium 159.0.8154.6 headless via Playwright",
+        "viewport": {
+          "width": 1280,
+          "height": 800
+        },
+        "pageLoads": 7,
+        "consoleErrors": 0,
+        "pageErrors": 0,
+        "failedRequests": 0,
+        "externalRequests": 0,
+        "cameraPaths": [
+          "/?era=1500&place=arsenale&view=3d&cam=12.35717%2C45.45749%2C17.3%2C58%2C300",
+          "/?era=1500&place=arsenale&view=3d&cam=12.35694%2C45.45724%2C18%2C60%2C300",
+          "/?era=1500&place=arsenale&view=3d&cam=12.35694%2C45.45724%2C18%2C60%2C60",
+          "/?era=1500&place=arsenale&view=3d&cam=12.35694%2C45.45724%2C18%2C55%2C160",
+          "/?era=c1600&place=arsenale&view=3d&cam=12.35694%2C45.45724%2C18%2C60%2C300",
+          "/?era=c1729&place=arsenale&view=3d&cam=12.35694%2C45.45724%2C18%2C60%2C300"
+        ],
+        "note": {
+          "en": "No geometry changed in this edition: the Murano walls keep their geometry and heights, and the church, bell tower and lighthouse models are identical vertex for vertex at both heads. The close view at c. 1729 shows the tower’s cube and plain pyramid as before. No console error, page error, failed request or request beyond the local server in any view; screenshots stayed outside the checkout.",
+          "it": "In questa edizione nessuna geometria è cambiata: i muri di Murano mantengono geometria e altezze, e i modelli della chiesa, del campanile e del faro sono identici vertice per vertice ai due commit. La vista ravvicinata del 1729 circa mostra il dado e la semplice piramide del campanile come prima. Nessun errore di console o di pagina, nessuna richiesta fallita o esterna al server locale in alcuna inquadratura; le schermate sono rimaste fuori dalla copia di lavoro."
+        }
+      },
+      "decision": "passed"
+    }
+  ]
 }

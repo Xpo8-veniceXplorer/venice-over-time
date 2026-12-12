@@ -553,185 +553,267 @@
     },
     "record": "/reviews/district-audits/murano-c1600-independent.json"
   },
-  "rechecks": {
-    "round": 2,
-    "reviewer": "Independent island re-check (Claude Opus 5.5)",
-    "date": "2026-12-12",
-    "reviewedHead": "9948fb00f480c2f83c6d0e21bd46310bfb43b5af",
-    "bakedHead": "78c52afb44ff9ce3db64b4ec4cb864aeb2a20427",
-    "earlierHead": "7eb2636d8b32868adbc471d2c1f1999437d4ce30",
-    "earlierRecordCommit": "2bb30c52e18c15d1ddda6f30b961cd6011a96ed7",
-    "method": {
-      "en": "Second and final round, under the plan’s rule “fix what failed, not the batch”: only the features that failed at 7eb2636d8 and the features the builder changed since were re-checked; the rest of the earlier sample stands. Each card was read at the reviewed head through featureEvidence and the reader’s featureCard in both languages; walls were decoded from the z16 tiles at slot 0.5; inherited findings were tested against the coordinator’s three conditions by comparing the 1500, c. 1600 and c. 1729 inputs, shore tiles and views. The 2% threshold is measured against the attributes sampled at 7eb2636d8.",
-      "it": "Secondo e ultimo giro, secondo la regola del piano «correggere ciò che è fallito, non il lotto»: sono stati riverificati solo gli elementi falliti a 7eb2636d8 e quelli modificati in seguito; il resto del campione precedente resta valido. Ogni scheda è stata letta alla revisione esaminata con featureEvidence e con featureCard del lettore in entrambe le lingue; i muri sono stati decodificati dai tasselli z16 alla posizione 0,5; i rilievi ereditati sono stati confrontati con le tre condizioni del coordinatore, paragonando dati, tasselli di riva e viste del 1500, del 1600 circa e del 1729 circa. La soglia del 2% è misurata sugli attributi campionati a 7eb2636d8."
-    },
-    "ruling": {
-      "en": "Coordinator ruling on inherited problems: an observation, not a c. 1600 failure, when it appears identically in the 1500 and c. 1729 island editions, comes from shared base or island data whose fix would change those editions, and is recorded as an open question and noted on the c. 1600 card.",
-      "it": "Decisione del coordinatore sui problemi ereditati: un’osservazione, non un errore del 1600 circa, quando compare identico nelle edizioni insulari del 1500 e del 1729 circa, deriva da dati di base o insulari condivisi la cui correzione cambierebbe quelle edizioni, ed è registrato come questione aperta e indicato nella scheda del 1600 circa."
-    },
-    "items": [
-      {
-        "id": "murano-donato",
-        "attribute": "date",
-        "earlier": "failed",
-        "outcome": "passed",
-        "finding": {
-          "en": "Fixed. The c. 1600 state is now before-south-range (src/murano-evidence.js), and src/murano-donato-editions.js draws the south annex only in the pre-restoration state, so c. 1600 draws the church without it. The view from the south shows no annex at c. 1600 and the annex with Palazzo Giustinian at c. 1729. The card says the annex may postdate 1600 and is held, and its date row is C on the woodcut and Rahtgens. English and Italian agree.",
-          "it": "Corretto. Lo stato del 1600 circa è ora before-south-range (src/murano-evidence.js), e src/murano-donato-editions.js disegna l’annesso sud solo nello stato pre-restauro, perciò il 1600 circa disegna la chiesa senza di esso. La vista da sud non mostra l’annesso nel 1600 circa e mostra annesso e Palazzo Giustinian nel 1729 circa. La scheda dice che l’annesso può essere posteriore al 1600 ed è sospeso, e la riga della data è C sulla xilografia e su Rahtgens. Inglese e italiano concordano."
-        },
-        "evidence": [
-          "src/murano-evidence.js, muranoDonatoStates and churchRecord",
-          "src/murano-donato-editions.js, church()",
-          "murano-c1600-donato-from-south.jpg",
-          "murano-c1729-donato-from-south.jpg"
-        ]
+  "rechecks": [
+    {
+      "round": 2,
+      "reviewer": "Independent island re-check (Claude Opus 5.5)",
+      "date": "2026-12-12",
+      "reviewedHead": "9948fb00f480c2f83c6d0e21bd46310bfb43b5af",
+      "bakedHead": "78c52afb44ff9ce3db64b4ec4cb864aeb2a20427",
+      "earlierHead": "7eb2636d8b32868adbc471d2c1f1999437d4ce30",
+      "earlierRecordCommit": "2bb30c52e18c15d1ddda6f30b961cd6011a96ed7",
+      "method": {
+        "en": "Second and final round, under the plan’s rule “fix what failed, not the batch”: only the features that failed at 7eb2636d8 and the features the builder changed since were re-checked; the rest of the earlier sample stands. Each card was read at the reviewed head through featureEvidence and the reader’s featureCard in both languages; walls were decoded from the z16 tiles at slot 0.5; inherited findings were tested against the coordinator’s three conditions by comparing the 1500, c. 1600 and c. 1729 inputs, shore tiles and views. The 2% threshold is measured against the attributes sampled at 7eb2636d8.",
+        "it": "Secondo e ultimo giro, secondo la regola del piano «correggere ciò che è fallito, non il lotto»: sono stati riverificati solo gli elementi falliti a 7eb2636d8 e quelli modificati in seguito; il resto del campione precedente resta valido. Ogni scheda è stata letta alla revisione esaminata con featureEvidence e con featureCard del lettore in entrambe le lingue; i muri sono stati decodificati dai tasselli z16 alla posizione 0,5; i rilievi ereditati sono stati confrontati con le tre condizioni del coordinatore, paragonando dati, tasselli di riva e viste del 1500, del 1600 circa e del 1729 circa. La soglia del 2% è misurata sugli attributi campionati a 7eb2636d8."
       },
-      {
-        "id": "san-donato-baptistery-demolished",
-        "attribute": "date",
-        "earlier": "failed",
-        "outcome": "passed",
-        "finding": {
-          "en": "Fixed. The c. 1600 church card says the old baptistery in front of the west side, repaired in 1535 and 1653 and pulled down in 1719, still stood but is not drawn because its form is not recorded, and the area card repeats it. This matches Rahtgens as the earlier review read him. The undrawn decision in c1600-build.json is unchanged and stands. English and Italian agree.",
-          "it": "Corretto. La scheda della chiesa del 1600 circa dice che l’antico battistero davanti al lato ovest, riparato nel 1535 e nel 1653 e demolito nel 1719, era ancora in piedi ma non è disegnato perché la sua forma non è documentata, e la scheda dell’area lo ripete. Ciò corrisponde a Rahtgens come lo lesse la revisione precedente. La decisione undrawn in c1600-build.json è invariata e resta valida. Inglese e italiano concordano."
-        },
-        "evidence": [
-          "src/murano-evidence.js, churchRecord",
-          "src/island-evidence.js, c1600Notes.murano",
-          "research/data/period-city/c1600-build.json, islands.events.murano and islands.unlisted.murano"
-        ]
+      "ruling": {
+        "en": "Coordinator ruling on inherited problems: an observation, not a c. 1600 failure, when it appears identically in the 1500 and c. 1729 island editions, comes from shared base or island data whose fix would change those editions, and is recorded as an open question and noted on the c. 1600 card.",
+        "it": "Decisione del coordinatore sui problemi ereditati: un’osservazione, non un errore del 1600 circa, quando compare identico nelle edizioni insulari del 1500 e del 1729 circa, deriva da dati di base o insulari condivisi la cui correzione cambierebbe quelle edizioni, ed è registrato come questione aperta e indicato nella scheda del 1600 circa."
       },
-      {
-        "id": "murano/c1600 area note",
-        "attribute": "date",
-        "earlier": "changed",
-        "outcome": "passed",
-        "finding": {
-          "en": "The area now has a c. 1600 note of its own: the canal-bank block group at C, San Pietro Martire and Santa Maria degli Angeli on their outlines, Palazzo Giustinian of 1689 not drawn, the sacche as water, the annex held and the baptistery recorded. Nothing in it describes a state later than 1600. English and Italian agree.",
-          "it": "L’area ha ora una nota propria del 1600 circa: il gruppo di isolati lungo le rive a C, San Pietro Martire e Santa Maria degli Angeli sulle loro sagome, Palazzo Giustinian del 1689 non disegnato, le sacche come acqua, l’annesso sospeso e il battistero registrato. Nulla vi descrive uno stato posteriore al 1600. Inglese e italiano concordano."
-        },
-        "evidence": [
-          "src/island-evidence.js, c1600Notes.murano"
-        ]
-      },
-      {
-        "id": "murano wall cards",
-        "attribute": "date",
-        "earlier": "changed",
-        "outcome": "passed",
-        "finding": {
-          "en": "The 690 ordinary canal-bank units (evidence i354, first standing in c. 1729) and Santa Maria degli Angeli and San Pietro Martire (i356, i355) lead their date rows with the carry-back from c. 1729; Palazzo Da Mula and Santa Chiara (i352, i353) with the reason that both 1500 and c. 1729 draw them. The date is C in each, the rest of the card is unchanged, and all 12 units of the earlier sample are still in the tiles.",
-          "it": "Le 690 unità ordinarie lungo le rive (evidenza i354, presenti dal 1729 circa) e Santa Maria degli Angeli e San Pietro Martire (i356, i355) aprono la riga della data con il riporto dal 1729 circa; Palazzo Da Mula e Santa Chiara (i352, i353) con la ragione che li disegnano sia il 1500 sia il 1729 circa. La data è C in ciascuna, il resto della scheda è invariato, e tutte le 12 unità del campione precedente sono ancora nei tasselli."
-        },
-        "evidence": [
-          "src/c1600-cards.js, carriedBack",
-          "public/city/tiles/16, slot 0.5"
-        ]
-      }
-    ],
-    "audit": {
-      "attributesChecked": 122,
-      "remainingFailures": 0,
-      "failureRate": 0.0,
-      "threshold": 0.02,
-      "measuredAgainst": "the attributes sampled at 7eb2636d8"
-    },
-    "observations": [
-      {
-        "en": "Edition-wide change: every c. 1600 wall card in the area now leads its date row with its carry-back reason (kept from 1500 and c. 1729, or carried back from c. 1729) and caps the date at C, in both languages.",
-        "it": "Modifica all’intera edizione: ogni scheda di muro del 1600 circa nell’area apre ora la riga della data con la ragione del riporto (mantenuto dal 1500 e dal 1729 circa, o riportato dal 1729 circa) e limita la data a C, in entrambe le lingue."
-      },
-      {
-        "en": "The edition note’s comparison with Scolari’s plan and Arzenti’s view covers the city cameras only. Whether Scolari’s plate shows Murano, as docs/islands-3d-plan.md asks, is not stated.",
-        "it": "Il confronto della nota d’edizione con la pianta di Scolari e la veduta di Arzenti riguarda solo le inquadrature della città. Non è detto se la lastra di Scolari mostri Murano, come chiede docs/islands-3d-plan.md."
-      }
-    ],
-    "visual": {
-      "browser": "Headless Chromium 159.0.8154.6",
-      "viewport": {
-        "width": 1280,
-        "height": 800
-      },
-      "editionSlot": 0.5,
-      "fixedCameras": [
+      "items": [
         {
-          "approach": "overview",
-          "camera": {
-            "center": [
-              12.353,
-              45.4575
-            ],
-            "zoom": 14.7,
-            "pitch": 35,
-            "bearing": 0
+          "id": "murano-donato",
+          "attribute": "date",
+          "earlier": "failed",
+          "outcome": "passed",
+          "finding": {
+            "en": "Fixed. The c. 1600 state is now before-south-range (src/murano-evidence.js), and src/murano-donato-editions.js draws the south annex only in the pre-restoration state, so c. 1600 draws the church without it. The view from the south shows no annex at c. 1600 and the annex with Palazzo Giustinian at c. 1729. The card says the annex may postdate 1600 and is held, and its date row is C on the woodcut and Rahtgens. English and Italian agree.",
+            "it": "Corretto. Lo stato del 1600 circa è ora before-south-range (src/murano-evidence.js), e src/murano-donato-editions.js disegna l’annesso sud solo nello stato pre-restauro, perciò il 1600 circa disegna la chiesa senza di esso. La vista da sud non mostra l’annesso nel 1600 circa e mostra annesso e Palazzo Giustinian nel 1729 circa. La scheda dice che l’annesso può essere posteriore al 1600 ed è sospeso, e la riga della data è C sulla xilografia e su Rahtgens. Inglese e italiano concordano."
           },
-          "file": "murano-c1600-overview.jpg"
+          "evidence": [
+            "src/murano-evidence.js, muranoDonatoStates and churchRecord",
+            "src/murano-donato-editions.js, church()",
+            "murano-c1600-donato-from-south.jpg",
+            "murano-c1729-donato-from-south.jpg"
+          ]
         },
         {
-          "approach": "boundary",
-          "camera": {
-            "center": [
-              12.3455,
-              45.449
-            ],
-            "zoom": 15.4,
-            "pitch": 60,
-            "bearing": 20
+          "id": "san-donato-baptistery-demolished",
+          "attribute": "date",
+          "earlier": "failed",
+          "outcome": "passed",
+          "finding": {
+            "en": "Fixed. The c. 1600 church card says the old baptistery in front of the west side, repaired in 1535 and 1653 and pulled down in 1719, still stood but is not drawn because its form is not recorded, and the area card repeats it. This matches Rahtgens as the earlier review read him. The undrawn decision in c1600-build.json is unchanged and stands. English and Italian agree.",
+            "it": "Corretto. La scheda della chiesa del 1600 circa dice che l’antico battistero davanti al lato ovest, riparato nel 1535 e nel 1653 e demolito nel 1719, era ancora in piedi ma non è disegnato perché la sua forma non è documentata, e la scheda dell’area lo ripete. Ciò corrisponde a Rahtgens come lo lesse la revisione precedente. La decisione undrawn in c1600-build.json è invariata e resta valida. Inglese e italiano concordano."
           },
-          "file": "murano-c1600-boundary.jpg"
+          "evidence": [
+            "src/murano-evidence.js, churchRecord",
+            "src/island-evidence.js, c1600Notes.murano",
+            "research/data/period-city/c1600-build.json, islands.events.murano and islands.unlisted.murano"
+          ]
         },
         {
-          "approach": "landmark orbit 1",
-          "camera": {
-            "center": [
-              12.35717,
-              45.45749
-            ],
-            "zoom": 17.3,
-            "pitch": 58,
-            "bearing": 300
+          "id": "murano/c1600 area note",
+          "attribute": "date",
+          "earlier": "changed",
+          "outcome": "passed",
+          "finding": {
+            "en": "The area now has a c. 1600 note of its own: the canal-bank block group at C, San Pietro Martire and Santa Maria degli Angeli on their outlines, Palazzo Giustinian of 1689 not drawn, the sacche as water, the annex held and the baptistery recorded. Nothing in it describes a state later than 1600. English and Italian agree.",
+            "it": "L’area ha ora una nota propria del 1600 circa: il gruppo di isolati lungo le rive a C, San Pietro Martire e Santa Maria degli Angeli sulle loro sagome, Palazzo Giustinian del 1689 non disegnato, le sacche come acqua, l’annesso sospeso e il battistero registrato. Nulla vi descrive uno stato posteriore al 1600. Inglese e italiano concordano."
           },
-          "file": "murano-c1600-orbit-1.jpg"
+          "evidence": [
+            "src/island-evidence.js, c1600Notes.murano"
+          ]
         },
         {
-          "approach": "landmark orbit 2",
-          "camera": {
-            "center": [
-              12.35717,
-              45.45749
-            ],
-            "zoom": 17.3,
-            "pitch": 58,
-            "bearing": 60
+          "id": "murano wall cards",
+          "attribute": "date",
+          "earlier": "changed",
+          "outcome": "passed",
+          "finding": {
+            "en": "The 690 ordinary canal-bank units (evidence i354, first standing in c. 1729) and Santa Maria degli Angeli and San Pietro Martire (i356, i355) lead their date rows with the carry-back from c. 1729; Palazzo Da Mula and Santa Chiara (i352, i353) with the reason that both 1500 and c. 1729 draw them. The date is C in each, the rest of the card is unchanged, and all 12 units of the earlier sample are still in the tiles.",
+            "it": "Le 690 unità ordinarie lungo le rive (evidenza i354, presenti dal 1729 circa) e Santa Maria degli Angeli e San Pietro Martire (i356, i355) aprono la riga della data con il riporto dal 1729 circa; Palazzo Da Mula e Santa Chiara (i352, i353) con la ragione che li disegnano sia il 1500 sia il 1729 circa. La data è C in ciascuna, il resto della scheda è invariato, e tutte le 12 unità del campione precedente sono ancora nei tasselli."
           },
-          "file": "murano-c1600-orbit-2.jpg"
-        },
-        {
-          "approach": "landmark orbit 3",
-          "camera": {
-            "center": [
-              12.35717,
-              45.45749
-            ],
-            "zoom": 17.3,
-            "pitch": 58,
-            "bearing": 180
-          },
-          "file": "murano-c1600-orbit-3.jpg"
+          "evidence": [
+            "src/c1600-cards.js, carriedBack",
+            "public/city/tiles/16, slot 0.5"
+          ]
         }
       ],
-      "additionalViews": [
-        "murano-c1600-donato-south.jpg",
-        "murano-c1600-donato-from-south.jpg",
-        "murano-c1729-donato-from-south.jpg"
+      "audit": {
+        "attributesChecked": 122,
+        "remainingFailures": 0,
+        "failureRate": 0.0,
+        "threshold": 0.02,
+        "measuredAgainst": "the attributes sampled at 7eb2636d8"
+      },
+      "observations": [
+        {
+          "en": "Edition-wide change: every c. 1600 wall card in the area now leads its date row with its carry-back reason (kept from 1500 and c. 1729, or carried back from c. 1729) and caps the date at C, in both languages.",
+          "it": "Modifica all’intera edizione: ogni scheda di muro del 1600 circa nell’area apre ora la riga della data con la ragione del riporto (mantenuto dal 1500 e dal 1729 circa, o riportato dal 1729 circa) e limita la data a C, in entrambe le lingue."
+        },
+        {
+          "en": "The edition note’s comparison with Scolari’s plan and Arzenti’s view covers the city cameras only. Whether Scolari’s plate shows Murano, as docs/islands-3d-plan.md asks, is not stated.",
+          "it": "Il confronto della nota d’edizione con la pianta di Scolari e la veduta di Arzenti riguarda solo le inquadrature della città. Non è detto se la lastra di Scolari mostri Murano, come chiede docs/islands-3d-plan.md."
+        }
       ],
-      "consoleErrors": [],
-      "pageErrors": [],
-      "httpErrors": [],
-      "note": {
-        "en": "Santi Maria e Donato and its bell tower meet the ground and the church has no south annex; the same view at c. 1729 shows the annex and Palazzo Giustinian. The canal rows sit at grade with their chimneys.",
-        "it": "I Santi Maria e Donato e il campanile poggiano a terra e la chiesa non ha l’annesso sud; la stessa vista nel 1729 circa mostra l’annesso e Palazzo Giustinian. Le schiere lungo i canali sono a quota suolo con i loro camini."
+      "visual": {
+        "browser": "Headless Chromium 159.0.8154.6",
+        "viewport": {
+          "width": 1280,
+          "height": 800
+        },
+        "editionSlot": 0.5,
+        "fixedCameras": [
+          {
+            "approach": "overview",
+            "camera": {
+              "center": [
+                12.353,
+                45.4575
+              ],
+              "zoom": 14.7,
+              "pitch": 35,
+              "bearing": 0
+            },
+            "file": "murano-c1600-overview.jpg"
+          },
+          {
+            "approach": "boundary",
+            "camera": {
+              "center": [
+                12.3455,
+                45.449
+              ],
+              "zoom": 15.4,
+              "pitch": 60,
+              "bearing": 20
+            },
+            "file": "murano-c1600-boundary.jpg"
+          },
+          {
+            "approach": "landmark orbit 1",
+            "camera": {
+              "center": [
+                12.35717,
+                45.45749
+              ],
+              "zoom": 17.3,
+              "pitch": 58,
+              "bearing": 300
+            },
+            "file": "murano-c1600-orbit-1.jpg"
+          },
+          {
+            "approach": "landmark orbit 2",
+            "camera": {
+              "center": [
+                12.35717,
+                45.45749
+              ],
+              "zoom": 17.3,
+              "pitch": 58,
+              "bearing": 60
+            },
+            "file": "murano-c1600-orbit-2.jpg"
+          },
+          {
+            "approach": "landmark orbit 3",
+            "camera": {
+              "center": [
+                12.35717,
+                45.45749
+              ],
+              "zoom": 17.3,
+              "pitch": 58,
+              "bearing": 180
+            },
+            "file": "murano-c1600-orbit-3.jpg"
+          }
+        ],
+        "additionalViews": [
+          "murano-c1600-donato-south.jpg",
+          "murano-c1600-donato-from-south.jpg",
+          "murano-c1729-donato-from-south.jpg"
+        ],
+        "consoleErrors": [],
+        "pageErrors": [],
+        "httpErrors": [],
+        "note": {
+          "en": "Santi Maria e Donato and its bell tower meet the ground and the church has no south annex; the same view at c. 1729 shows the annex and Palazzo Giustinian. The canal rows sit at grade with their chimneys.",
+          "it": "I Santi Maria e Donato e il campanile poggiano a terra e la chiesa non ha l’annesso sud; la stessa vista nel 1729 circa mostra l’annesso e Palazzo Giustinian. Le schiere lungo i canali sono a quota suolo con i loro camini."
+        }
       }
+    },
+    {
+      "run": "murano-c1600-recheck-134d5e6c",
+      "round": 3,
+      "date": "2026-12-12",
+      "reviewer": "Independent final re-check · Murano (Claude Opus 5.5)",
+      "reviewedHead": "134d5e6c42ee08fab85c3b0b5b8856efd9b8bd00",
+      "previousHead": "adf427dcb53ecbbfe84df50d80750e6cc2eb82f6",
+      "bakedHead": "068840ddd9d5971b452f5dfef6ce586cb6f37fc5",
+      "earlierRecheckHead": "9948fb00f480c2f83c6d0e21bd46310bfb43b5af",
+      "commitsReviewed": [
+        "fd03029ee",
+        "068840ddd"
+      ],
+      "status": "passed",
+      "method": {
+        "en": "Re-check of the changes since the review of adf427dcb only, under the plan’s rule to fix what failed, not the batch: no fresh sample, and the rest of the earlier sample stands. I decoded every Murano wall, roof and ridge feature (island_area murano, 3,244 building IDs) from the z16 tiles of adf427dcb and of 134d5e6c4, whose last re-bake is 068840ddd, and compared them tile by tile, geometry and properties. The only differences are the Today appearance regrade, Santa Chiara’s run split at 1500, and evidence IDs renumbered by the re-bake, whose records are identical except those the fixes rewrote. I built the models of Santi Maria e Donato, its bell tower and the lighthouse for every edition from 1500 to Today at both heads in Node, in the full and the overview builds: only the 1500 bell tower differs. I read each changed card through featureEvidence and the reader’s featureCard in English and Italian and checked it against its sources: Rahtgens (1903, pp. 92–95 and figs. 96–99 of the Internet Archive scan), Corner (1758, p. 649), the Museo del Vetro dossier and OpenStreetMap. I opened a local production build in headless Chromium for the tower. This record’s last re-check was at 9948fb00f; this one covers the changes between adf427dcb and 134d5e6c4, which reach c. 1600 only through Santa Chiara. I rendered all seven Murano c. 1600 cards, five walls and the two models, at both heads in both languages and compared them line by line.",
+        "it": "Riverifica delle sole modifiche successive alla verifica di adf427dcb, secondo la regola del piano di correggere ciò che non ha superato la verifica e non l’intero lotto: nessun nuovo campione, e il resto del campione precedente resta valido. Ho decodificato tutti gli elementi di muro, tetto e colmo di Murano (island_area murano, 3.244 identificativi di edificio) dai tasselli z16 di adf427dcb e di 134d5e6c4, la cui ultima rigenerazione è 068840ddd, e li ho confrontati tassello per tassello, geometria e proprietà. Le sole differenze sono la rivalutazione dell’aspetto di Oggi, la divisione del tratto di Santa Chiara al 1500 e gli identificativi di evidenza rinumerati dalla rigenerazione, i cui record sono identici salvo quelli riscritti dalle correzioni. Ho costruito in Node i modelli dei Santi Maria e Donato, del campanile e del faro per ogni edizione dal 1500 a Oggi a entrambi i commit, nella build completa e in quella di panoramica: differisce solo il campanile del 1500. Ho letto ogni scheda modificata con featureEvidence e con featureCard del lettore in inglese e in italiano e l’ho confrontata con le sue fonti: Rahtgens (1903, pp. 92–95 e figg. 96–99 della scansione dell’Internet Archive), Corner (1758, p. 649), il dossier del Museo del Vetro e OpenStreetMap. Ho aperto una build di produzione locale in Chromium headless per il campanile. L’ultima riverifica di questo record era a 9948fb00f; questa copre le modifiche fra adf427dcb e 134d5e6c4, che toccano il 1600 circa solo tramite Santa Chiara. Ho generato a entrambi i commit e in entrambe le lingue tutte le sette schede di Murano del 1600 circa, cinque muri e i due modelli, e le ho confrontate riga per riga."
+      },
+      "results": [
+        {
+          "feature": "island-block-murano-santa-chiara",
+          "attribute": "date",
+          "decision": "pass",
+          "finding": {
+            "en": "The one c. 1600 change. Santa Chiara’s 1500 run now has its own record, so c. 1600 no longer keeps the wall from 1500 “in the same form”: its date row now says c. 1600 draws the wall’s c. 1729 state, which stands on the same outline in 1500 and in c. 1729, and that no dated change between 1600 and c. 1729 touches the site. That agrees with Corner’s renewal of 1519, before 1600. The date stays C, and the geometry and other grades are unchanged. English and Italian agree.",
+            "it": "L’unica modifica del 1600 circa. Il tratto del 1500 di Santa Chiara ha ora un record proprio, perciò il 1600 circa non mantiene più il muro dal 1500 «nella stessa forma»: la riga della data dice ora che il 1600 circa disegna lo stato del 1729 circa del muro, che compare sulla stessa sagoma nel 1500 e nel 1729 circa, e che nessun cambiamento datato fra il 1600 e il 1729 circa ne tocca il sito. Ciò concorda con il rinnovo del 1519 registrato da Corner, anteriore al 1600. La data resta C, e geometria e altri gradi sono invariati. Inglese e italiano concordano."
+          },
+          "evidence": [
+            "featureCard(c1600, island-block-murano-santa-chiara) at adf427dcb and 134d5e6c4, en and it",
+            "corner-1758-murano, p. 649"
+          ]
+        },
+        {
+          "feature": "the other Murano c. 1600 walls and models",
+          "attribute": "all",
+          "decision": "unchanged",
+          "finding": {
+            "en": "The other six c. 1600 cards (a canal-bank unit, Santa Maria degli Angeli, Palazzo Da Mula, San Pietro Martire, the church and the bell tower) are identical at both heads in both languages. The c. 1600 tiles differ only in evidence IDs, whose records are identical, and the church and bell tower models are identical vertex for vertex.",
+            "it": "Le altre sei schede del 1600 circa (un’unità lungo le rive, Santa Maria degli Angeli, Palazzo Da Mula, San Pietro Martire, la chiesa e il campanile) sono identiche ai due commit in entrambe le lingue. I tasselli del 1600 circa differiscono solo negli identificativi di evidenza, i cui record sono identici, e i modelli della chiesa e del campanile sono identici vertice per vertice."
+          },
+          "evidence": [
+            "public/city/tiles/16 at slot 0.5",
+            "muranoDonatoLandmarks(c1600) at both heads"
+          ]
+        }
+      ],
+      "remainingFailures": [],
+      "nits": [],
+      "observations": [
+        {
+          "en": "Outside this re-check, and not counted against it because those attributes did not change since the review: the Internet Archive scan of Rahtgens does carry the bell tower’s measured drawings on p. 93 (fig. 96, the east elevation, with a metre scale; fig. 97, the section; figs. 98–99, the plans). On that scale the belfry sill is at about 32.4 m, the cornice over the belfry at about 37.4 m, the cube’s eaves at about 42.3 m and the apex at about 44.1 m above the scale’s zero, with the ground line about 1.4 m below it. The model, built on the premise that the scan omits figs. 96–97, puts the belfry at 31.2–35.4 m, its cornice at 35.85 m, the cube’s eaves at 39.6 m and the apex at 45 m: its belfry stands at least 1.6 m low and its pyramid rises 5.4 m where fig. 96 draws about 1.8 m. The premise is written in the gap islands-murano-build, in the limits of the Rahtgens reference in src/murano-evidence.js, in the comment in campanile() and in the register. Re-levelling the tower from fig. 96 would change every edition from 1500 to Today, so it needs its own fix and review.",
+          "it": "Al di fuori di questa riverifica, e non conteggiato in essa perché quegli attributi non sono cambiati dopo la verifica: la scansione dell’Internet Archive di Rahtgens contiene i disegni misurati del campanile a p. 93 (fig. 96, il prospetto est, con una scala metrica; fig. 97, la sezione; figg. 98–99, le piante). Su quella scala il davanzale della cella è a circa 32,4 m, la cornice sopra la cella a circa 37,4 m, la gronda del dado a circa 42,3 m e la cima a circa 44,1 m sopra lo zero della scala, con la linea di terra circa 1,4 m più in basso. Il modello, costruito sulla premessa che la scansione ometta le figg. 96–97, pone la cella a 31,2–35,4 m, la sua cornice a 35,85 m, la gronda del dado a 39,6 m e la cima a 45 m: la cella sta almeno 1,6 m più in basso e la piramide sale di 5,4 m dove la fig. 96 disegna circa 1,8 m. La premessa è scritta nella lacuna islands-murano-build, nei limiti del riferimento a Rahtgens in src/murano-evidence.js, nel commento di campanile() e nel registro. Riportare le quote del campanile alla fig. 96 cambierebbe ogni edizione dal 1500 a Oggi, perciò richiede una correzione e una verifica proprie."
+        }
+      ],
+      "visual": {
+        "browser": "Chromium 159.0.8154.6 headless via Playwright",
+        "viewport": {
+          "width": 1280,
+          "height": 800
+        },
+        "pageLoads": 7,
+        "consoleErrors": 0,
+        "pageErrors": 0,
+        "failedRequests": 0,
+        "externalRequests": 0,
+        "cameraPaths": [
+          "/?era=1500&place=arsenale&view=3d&cam=12.35717%2C45.45749%2C17.3%2C58%2C300",
+          "/?era=1500&place=arsenale&view=3d&cam=12.35694%2C45.45724%2C18%2C60%2C300",
+          "/?era=1500&place=arsenale&view=3d&cam=12.35694%2C45.45724%2C18%2C60%2C60",
+          "/?era=1500&place=arsenale&view=3d&cam=12.35694%2C45.45724%2C18%2C55%2C160",
+          "/?era=c1600&place=arsenale&view=3d&cam=12.35694%2C45.45724%2C18%2C60%2C300",
+          "/?era=c1729&place=arsenale&view=3d&cam=12.35694%2C45.45724%2C18%2C60%2C300"
+        ],
+        "note": {
+          "en": "No c. 1600 geometry changed. At the 1500 close camera c. 1600 shows the tower’s cube and plain pyramid and the church without its south annex, as before. No console error, page error, failed request or request beyond the local server; screenshots stayed outside the checkout.",
+          "it": "Nessuna geometria del 1600 circa è cambiata. Dall’inquadratura ravvicinata del 1500 il 1600 circa mostra il dado e la semplice piramide del campanile e la chiesa senza l’annesso sud, come prima. Nessun errore di console o di pagina, nessuna richiesta fallita o esterna al server locale; le schermate sono rimaste fuori dalla copia di lavoro."
+        }
+      },
+      "decision": "passed"
     }
-  }
+  ]
 }
