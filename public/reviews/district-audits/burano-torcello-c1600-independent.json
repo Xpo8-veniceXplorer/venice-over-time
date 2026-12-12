@@ -3,16 +3,16 @@
   "edition": "c1600",
   "key": "burano-torcello/c1600",
   "stage": "independent",
-  "status": "failed",
+  "status": "passed",
   "reviewer": "Independent island review (GPT Sol)",
   "date": "2026-12-11",
   "note": {
-    "en": "San Martino uses the earlier tower at grade C, and the 1927 Mazzorbo cut is filled. At Torcello the modern base map renders the baptistery remains as a lake in front of the cathedral.",
-    "it": "San Martino mostra il campanile precedente al grado C e il taglio di Mazzorbo del 1927 è colmato. A Torcello la base moderna disegna come lago i resti del battistero davanti alla cattedrale."
+    "en": "Passed on re-check. San Martino’s bell tower is the earlier one and the 1927 Mazzorbo cut is land. The lake on the Torcello baptistery site is the base map’s, the same in 1500 and c. 1729, and is recorded as an open question on the c. 1600 card, so under the coordinator’s ruling it is an observation.",
+    "it": "Approvato alla riverifica. Il campanile di San Martino è quello precedente e il taglio di Mazzorbo del 1927 è terra. Il lago sul sito del battistero di Torcello viene dalla base, è identico nel 1500 e nel 1729 circa ed è registrato come questione aperta nella scheda del 1600 circa, perciò secondo la decisione del coordinatore è un’osservazione."
   },
   "record": "/reviews/district-audits/burano-torcello-c1600-independent.json",
-  "reviewedHead": "7eb2636d8b32868adbc471d2c1f1999437d4ce30",
-  "bakedHead": "e02b04165fa30c1283176275340e2aabe771d9a4",
+  "reviewedHead": "9948fb00f480c2f83c6d0e21bd46310bfb43b5af",
+  "bakedHead": "78c52afb44ff9ce3db64b4ec4cb864aeb2a20427",
   "method": {
     "en": "One independent pass on the pinned, re-baked head. Decoded z16 walls at slot 0.5, deduplicated by building_id, and took the first 12 ordinary IDs in the SHA-256 order of auditPlan, or the entire population if smaller. Checked dated surfaces, event decisions and each landmark’s placement, plan, height, roof, appearance and date against its citations and geometry. Compared English and Italian in the area, feature and event evidence. Inspected the fixed overview, boundary and three landmark orbits and the listed close checks in a local production build in headless Chromium.",
     "it": "Un solo passaggio indipendente sulla revisione fissata, dopo la rigenerazione. Sono stati decodificati i muri z16 alla posizione 0,5, eliminati i duplicati per building_id e selezionati i primi 12 ID ordinari nell’ordine SHA-256 di auditPlan, o l’intera popolazione se inferiore. Superfici datate, decisioni sugli eventi e posizione, pianta, altezza, tetto, aspetto e data di ogni monumento sono stati verificati rispetto alle fonti e alla geometria. Sono stati confrontati inglese e italiano nelle schede di area, degli elementi e degli eventi. Le viste fisse d’insieme, di confine e le tre orbite, con le viste ravvicinate indicate, sono state verificate nella build di produzione locale con Chromium headless."
@@ -531,13 +531,194 @@
     }
   },
   "registryEntry": {
-    "status": "corrections-required",
-    "reviewer": "Independent island review (GPT Sol)",
-    "date": "2026-12-11",
+    "status": "passed",
+    "reviewer": "Independent island re-check (Claude Opus 5.5)",
+    "date": "2026-12-12",
     "note": {
-      "en": "San Martino uses the earlier tower at grade C, and the 1927 Mazzorbo cut is filled. At Torcello the modern base map renders the baptistery remains as a lake in front of the cathedral.",
-      "it": "San Martino mostra il campanile precedente al grado C e il taglio di Mazzorbo del 1927 è colmato. A Torcello la base moderna disegna come lago i resti del battistero davanti alla cattedrale."
+      "en": "Passed on re-check. San Martino’s bell tower is the earlier one and the 1927 Mazzorbo cut is land. The base-map lake on the Torcello baptistery site is the same in 1500 and c. 1729 and is an open question noted on the card.",
+      "it": "Approvato alla riverifica. Il campanile di San Martino è quello precedente e il taglio di Mazzorbo del 1927 è terra. Il lago della base sul sito del battistero di Torcello è identico nel 1500 e nel 1729 circa ed è una questione aperta indicata nella scheda."
     },
     "record": "/reviews/district-audits/burano-torcello-c1600-independent.json"
+  },
+  "rechecks": {
+    "round": 2,
+    "reviewer": "Independent island re-check (Claude Opus 5.5)",
+    "date": "2026-12-12",
+    "reviewedHead": "9948fb00f480c2f83c6d0e21bd46310bfb43b5af",
+    "bakedHead": "78c52afb44ff9ce3db64b4ec4cb864aeb2a20427",
+    "earlierHead": "7eb2636d8b32868adbc471d2c1f1999437d4ce30",
+    "earlierRecordCommit": "2bb30c52e18c15d1ddda6f30b961cd6011a96ed7",
+    "method": {
+      "en": "Second and final round, under the plan’s rule “fix what failed, not the batch”: only the features that failed at 7eb2636d8 and the features the builder changed since were re-checked; the rest of the earlier sample stands. Each card was read at the reviewed head through featureEvidence and the reader’s featureCard in both languages; walls were decoded from the z16 tiles at slot 0.5; inherited findings were tested against the coordinator’s three conditions by comparing the 1500, c. 1600 and c. 1729 inputs, shore tiles and views. The 2% threshold is measured against the attributes sampled at 7eb2636d8.",
+      "it": "Secondo e ultimo giro, secondo la regola del piano «correggere ciò che è fallito, non il lotto»: sono stati riverificati solo gli elementi falliti a 7eb2636d8 e quelli modificati in seguito; il resto del campione precedente resta valido. Ogni scheda è stata letta alla revisione esaminata con featureEvidence e con featureCard del lettore in entrambe le lingue; i muri sono stati decodificati dai tasselli z16 alla posizione 0,5; i rilievi ereditati sono stati confrontati con le tre condizioni del coordinatore, paragonando dati, tasselli di riva e viste del 1500, del 1600 circa e del 1729 circa. La soglia del 2% è misurata sugli attributi campionati a 7eb2636d8."
+    },
+    "ruling": {
+      "en": "Coordinator ruling on inherited problems: an observation, not a c. 1600 failure, when it appears identically in the 1500 and c. 1729 island editions, comes from shared base or island data whose fix would change those editions, and is recorded as an open question and noted on the c. 1600 card.",
+      "it": "Decisione del coordinatore sui problemi ereditati: un’osservazione, non un errore del 1600 circa, quando compare identico nelle edizioni insulari del 1500 e del 1729 circa, deriva da dati di base o insulari condivisi la cui correzione cambierebbe quelle edizioni, ed è registrato come questione aperta e indicato nella scheda del 1600 circa."
+    },
+    "items": [
+      {
+        "id": "torcello-baptistery",
+        "attribute": "appearance",
+        "earlier": "failed",
+        "outcome": "inherited",
+        "finding": {
+          "en": "Not changed in the scene, and it now meets all three conditions of the ruling. The z14 shore tile 8757/5861 is byte-identical in 1500, c. 1600, c. 1729, 1846 and Today, and the 1500 and c. 1729 views show the same kerbed pond. The water is the base map’s way 1563057420, so removing it changes every edition before Today. The gap c1600-torcello-baptistery-water lists 1500, c. 1600 and c. 1729, and the c. 1600 area card says the water is today’s, not the period’s, in both languages.",
+          "it": "Invariato nella scena, ora soddisfa le tre condizioni della decisione. Il tassello di riva z14 8757/5861 è identico byte per byte nel 1500, 1600 circa, 1729 circa, 1846 e Oggi, e le viste del 1500 e del 1729 circa mostrano lo stesso stagno bordato. L’acqua è l’elemento 1563057420 della base, perciò toglierla cambia ogni edizione anteriore a Oggi. La lacuna c1600-torcello-baptistery-water elenca 1500, 1600 circa e 1729 circa, e la scheda d’area del 1600 circa dice in entrambe le lingue che l’acqua è odierna, non del periodo."
+        },
+        "evidence": [
+          "public/city/shore/{1500,c1600,c1729}/14/8757/5861.pbf",
+          "research/directory/gaps/c1600-edition.json, c1600-torcello-baptistery-water",
+          "src/island-evidence.js, c1600Notes.burano-torcello",
+          "burano-torcello-c1600-torcello-baptistery.jpg",
+          "burano-torcello-1500-torcello-baptistery.jpg",
+          "burano-torcello-c1729-torcello-baptistery.jpg"
+        ]
+      },
+      {
+        "id": "torcello-baptistery",
+        "attribute": "date",
+        "earlier": "failed",
+        "outcome": "inherited",
+        "finding": {
+          "en": "The same water as the appearance finding, with the same evidence. It counts once as an inherited observation.",
+          "it": "La stessa acqua del rilievo sull’aspetto, con le stesse prove. Conta una volta come osservazione ereditata."
+        },
+        "evidence": [
+          "research/directory/gaps/c1600-edition.json, c1600-torcello-baptistery-water"
+        ]
+      },
+      {
+        "id": "burano-torcello/c1600 area note",
+        "attribute": "date",
+        "earlier": "changed",
+        "outcome": "passed",
+        "finding": {
+          "en": "The area has a c. 1600 note of its own: Santa Caterina and Santa Maria delle Grazie on their outlines, ordinary buildings held, San Martino’s earlier tower with the 1703–1714 date of the standing one, the 1927 cut as land and the baptistery water. English and Italian agree.",
+          "it": "L’area ha una nota propria del 1600 circa: Santa Caterina e Santa Maria delle Grazie sulle loro sagome, edifici ordinari sospesi, il campanile precedente di San Martino con la data 1703–1714 di quello attuale, il taglio del 1927 come terra e l’acqua del battistero. Inglese e italiano concordano."
+        },
+        "evidence": [
+          "src/island-evidence.js, c1600Notes.burano-torcello"
+        ]
+      },
+      {
+        "id": "island-ctrn-cde82aba-f223-4e7f-9ee2-2fdc1f3f5ff8 and island-ctrn-1db151eb-2212-4ff3-9bb1-04bd96691831",
+        "attribute": "date",
+        "earlier": "changed",
+        "outcome": "passed",
+        "finding": {
+          "en": "The two church walls (i13), still the only Burano–Torcello walls at slot 0.5, lead their date rows with the carry-back from c. 1729, date C. The c. 1729 text that follows holds for 1600. The merge of #429 changed only the wording of the c. 1729 and later notes in research/data/islands/burano-torcello.json: the block groups stay held and c. 1600 draws no ordinary building.",
+          "it": "I muri delle due chiese (i13), ancora gli unici muri di Burano–Torcello alla posizione 0,5, aprono la riga della data con il riporto dal 1729 circa, data C. Il testo del 1729 circa che segue vale anche per il 1600. L’unione di #429 ha cambiato solo il testo delle note dal 1729 circa in poi in research/data/islands/burano-torcello.json: i gruppi di isolati restano sospesi e il 1600 circa non disegna edifici ordinari."
+        },
+        "evidence": [
+          "public/city/tiles/16, slot 0.5",
+          "git diff 7eb2636d8..9948fb00f -- research/data/islands/burano-torcello.json"
+        ]
+      }
+    ],
+    "audit": {
+      "attributesChecked": 60,
+      "remainingFailures": 0,
+      "failureRate": 0.0,
+      "threshold": 0.02,
+      "measuredAgainst": "the attributes sampled at 7eb2636d8"
+    },
+    "observations": [
+      {
+        "en": "Edition-wide change: every c. 1600 wall card in the area now leads its date row with its carry-back reason (kept from 1500 and c. 1729, or carried back from c. 1729) and caps the date at C, in both languages.",
+        "it": "Modifica all’intera edizione: ogni scheda di muro del 1600 circa nell’area apre ora la riga della data con la ragione del riporto (mantenuto dal 1500 e dal 1729 circa, o riportato dal 1729 circa) e limita la data a C, in entrambe le lingue."
+      },
+      {
+        "en": "The lake on the Torcello baptistery site remains in every edition before Today. It belongs to the owner of the base water, as the gap’s settle text says.",
+        "it": "Il lago sul sito del battistero di Torcello resta in ogni edizione anteriore a Oggi. Spetta al responsabile dell’acqua di base, come dice il testo di risoluzione della lacuna."
+      }
+    ],
+    "visual": {
+      "browser": "Headless Chromium 159.0.8154.6",
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "editionSlot": 0.5,
+      "fixedCameras": [
+        {
+          "approach": "overview",
+          "camera": {
+            "center": [
+              12.414,
+              45.492
+            ],
+            "zoom": 14.1,
+            "pitch": 35,
+            "bearing": 0
+          },
+          "file": "burano-torcello-c1600-overview.jpg"
+        },
+        {
+          "approach": "boundary",
+          "camera": {
+            "center": [
+              12.4135,
+              45.482
+            ],
+            "zoom": 15.2,
+            "pitch": 60,
+            "bearing": 20
+          },
+          "file": "burano-torcello-c1600-boundary.jpg"
+        },
+        {
+          "approach": "landmark orbit 1",
+          "camera": {
+            "center": [
+              12.41881,
+              45.48417
+            ],
+            "zoom": 17.4,
+            "pitch": 58,
+            "bearing": 20
+          },
+          "file": "burano-torcello-c1600-orbit-1.jpg"
+        },
+        {
+          "approach": "landmark orbit 2",
+          "camera": {
+            "center": [
+              12.41881,
+              45.48417
+            ],
+            "zoom": 17.4,
+            "pitch": 58,
+            "bearing": 140
+          },
+          "file": "burano-torcello-c1600-orbit-2.jpg"
+        },
+        {
+          "approach": "landmark orbit 3",
+          "camera": {
+            "center": [
+              12.41881,
+              45.48417
+            ],
+            "zoom": 17.4,
+            "pitch": 58,
+            "bearing": 260
+          },
+          "file": "burano-torcello-c1600-orbit-3.jpg"
+        }
+      ],
+      "additionalViews": [
+        "burano-torcello-c1600-torcello-baptistery.jpg",
+        "burano-torcello-1500-torcello-baptistery.jpg",
+        "burano-torcello-c1729-torcello-baptistery.jpg"
+      ],
+      "consoleErrors": [],
+      "pageErrors": [],
+      "httpErrors": [],
+      "note": {
+        "en": "The Torcello cathedral, its bell tower and Santa Fosca meet the ground. The kerbed pond on the baptistery site is the same at 1500, c. 1600 and c. 1729.",
+        "it": "La cattedrale di Torcello, il campanile e Santa Fosca poggiano a terra. Lo stagno bordato sul sito del battistero è identico nel 1500, nel 1600 circa e nel 1729 circa."
+      }
+    }
   }
 }

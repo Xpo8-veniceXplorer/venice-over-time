@@ -3,16 +3,16 @@
   "edition": "c1600",
   "key": "minor-islands/c1600",
   "stage": "independent",
-  "status": "failed",
+  "status": "passed",
   "reviewer": "Independent island review (GPT Sol)",
   "date": "2026-12-11",
   "note": {
-    "en": "The known later fills at Sacca Sessola and Isola Nuova delle Tresse are water. Poveglia’s tower is carried into c. 1600 without adequate dating, San Lazzaro’s text imports Mekhitar’s later rebuilding, and four present military island outlines are still drawn.",
-    "it": "Le colmate più tarde di Sacca Sessola e Isola Nuova delle Tresse sono acqua. Il campanile di Poveglia è riportato al 1600 circa senza una datazione sufficiente, il testo di San Lazzaro riprende la ricostruzione più tarda di Mechitar e quattro contorni odierni di isole militari sono ancora disegnati."
+    "en": "Passed on re-check. Poveglia’s bell tower is held as in 1500, and San Lazzaro’s card describes the island before Mekhitar, who received it in 1717. The four battery islands keep today’s land in 1500 and c. 1729 too and are an open question named on the c. 1600 card, so under the coordinator’s ruling they are observations.",
+    "it": "Approvato alla riverifica. Il campanile di Poveglia è sospeso come nel 1500, e la scheda di San Lazzaro descrive l’isola prima di Mechitar, che la ricevette nel 1717. Le quattro isole delle batterie mantengono il terreno odierno anche nel 1500 e nel 1729 circa e sono una questione aperta citata nella scheda del 1600 circa, perciò secondo la decisione del coordinatore sono osservazioni."
   },
   "record": "/reviews/district-audits/minor-islands-c1600-independent.json",
-  "reviewedHead": "7eb2636d8b32868adbc471d2c1f1999437d4ce30",
-  "bakedHead": "e02b04165fa30c1283176275340e2aabe771d9a4",
+  "reviewedHead": "9948fb00f480c2f83c6d0e21bd46310bfb43b5af",
+  "bakedHead": "78c52afb44ff9ce3db64b4ec4cb864aeb2a20427",
   "method": {
     "en": "One independent pass on the pinned, re-baked head. Decoded z16 walls at slot 0.5, deduplicated by building_id, and took the first 12 ordinary IDs in the SHA-256 order of auditPlan, or the entire population if smaller. Checked dated surfaces, event decisions and each landmark’s placement, plan, height, roof, appearance and date against its citations and geometry. Compared English and Italian in the area, feature and event evidence. Inspected the fixed overview, boundary and three landmark orbits and the listed close checks in a local production build in headless Chromium.",
     "it": "Un solo passaggio indipendente sulla revisione fissata, dopo la rigenerazione. Sono stati decodificati i muri z16 alla posizione 0,5, eliminati i duplicati per building_id e selezionati i primi 12 ID ordinari nell’ordine SHA-256 di auditPlan, o l’intera popolazione se inferiore. Superfici datate, decisioni sugli eventi e posizione, pianta, altezza, tetto, aspetto e data di ogni monumento sono stati verificati rispetto alle fonti e alla geometria. Sono stati confrontati inglese e italiano nelle schede di area, degli elementi e degli eventi. Le viste fisse d’insieme, di confine e le tre orbite, con le viste ravvicinate indicate, sono state verificate nella build di produzione locale con Chromium headless."
@@ -396,13 +396,265 @@
     }
   },
   "registryEntry": {
-    "status": "corrections-required",
-    "reviewer": "Independent island review (GPT Sol)",
-    "date": "2026-12-11",
+    "status": "passed",
+    "reviewer": "Independent island re-check (Claude Opus 5.5)",
+    "date": "2026-12-12",
     "note": {
-      "en": "The known later fills at Sacca Sessola and Isola Nuova delle Tresse are water. Poveglia’s tower is carried into c. 1600 without adequate dating, San Lazzaro’s text imports Mekhitar’s later rebuilding, and four present military island outlines are still drawn.",
-      "it": "Le colmate più tarde di Sacca Sessola e Isola Nuova delle Tresse sono acqua. Il campanile di Poveglia è riportato al 1600 circa senza una datazione sufficiente, il testo di San Lazzaro riprende la ricostruzione più tarda di Mechitar e quattro contorni odierni di isole militari sono ancora disegnati."
+      "en": "Passed on re-check. Poveglia’s bell tower is held as in 1500 and San Lazzaro’s card describes the island before Mekhitar. The battery islands keep today’s land in 1500 and c. 1729 too and are an open question named on the card.",
+      "it": "Approvato alla riverifica. Il campanile di Poveglia è sospeso come nel 1500 e la scheda di San Lazzaro descrive l’isola prima di Mechitar. Le isole delle batterie mantengono il terreno odierno anche nel 1500 e nel 1729 circa e sono una questione aperta citata nella scheda."
     },
     "record": "/reviews/district-audits/minor-islands-c1600-independent.json"
+  },
+  "rechecks": {
+    "round": 2,
+    "reviewer": "Independent island re-check (Claude Opus 5.5)",
+    "date": "2026-12-12",
+    "reviewedHead": "9948fb00f480c2f83c6d0e21bd46310bfb43b5af",
+    "bakedHead": "78c52afb44ff9ce3db64b4ec4cb864aeb2a20427",
+    "earlierHead": "7eb2636d8b32868adbc471d2c1f1999437d4ce30",
+    "earlierRecordCommit": "2bb30c52e18c15d1ddda6f30b961cd6011a96ed7",
+    "method": {
+      "en": "Second and final round, under the plan’s rule “fix what failed, not the batch”: only the features that failed at 7eb2636d8 and the features the builder changed since were re-checked; the rest of the earlier sample stands. Each card was read at the reviewed head through featureEvidence and the reader’s featureCard in both languages; walls were decoded from the z16 tiles at slot 0.5; inherited findings were tested against the coordinator’s three conditions by comparing the 1500, c. 1600 and c. 1729 inputs, shore tiles and views. The 2% threshold is measured against the attributes sampled at 7eb2636d8.",
+      "it": "Secondo e ultimo giro, secondo la regola del piano «correggere ciò che è fallito, non il lotto»: sono stati riverificati solo gli elementi falliti a 7eb2636d8 e quelli modificati in seguito; il resto del campione precedente resta valido. Ogni scheda è stata letta alla revisione esaminata con featureEvidence e con featureCard del lettore in entrambe le lingue; i muri sono stati decodificati dai tasselli z16 alla posizione 0,5; i rilievi ereditati sono stati confrontati con le tre condizioni del coordinatore, paragonando dati, tasselli di riva e viste del 1500, del 1600 circa e del 1729 circa. La soglia del 2% è misurata sugli attributi campionati a 7eb2636d8."
+    },
+    "ruling": {
+      "en": "Coordinator ruling on inherited problems: an observation, not a c. 1600 failure, when it appears identically in the 1500 and c. 1729 island editions, comes from shared base or island data whose fix would change those editions, and is recorded as an open question and noted on the c. 1600 card.",
+      "it": "Decisione del coordinatore sui problemi ereditati: un’osservazione, non un errore del 1600 circa, quando compare identico nelle edizioni insulari del 1500 e del 1729 circa, deriva da dati di base o insulari condivisi la cui correzione cambierebbe quelle edizioni, ed è registrato come questione aperta e indicato nella scheda del 1600 circa."
+    },
+    "items": [
+      {
+        "id": "poveglia-campanile",
+        "attribute": "date",
+        "earlier": "failed",
+        "outcome": "passed",
+        "finding": {
+          "en": "Fixed. povegliaTowerEditions no longer includes c1600, the unlisted row poveglia-bell-tower-undated reverts it, and the edition has no model and no card for it. The close view shows Poveglia bare. The area card says it is held, as in 1500, because Visentini’s plate of 1735–1738 is its first view. English and Italian agree.",
+          "it": "Corretto. povegliaTowerEditions non comprende più c1600, la riga unlisted poveglia-bell-tower-undated lo riporta al 1500, e l’edizione non ha né modello né scheda. La vista ravvicinata mostra Poveglia spoglia. La scheda d’area dice che è sospeso, come nel 1500, perché la tavola di Visentini del 1735–1738 ne è la prima veduta. Inglese e italiano concordano."
+        },
+        "evidence": [
+          "src/minor-islands-evidence.js, povegliaTowerEditions",
+          "research/data/period-city/c1600-build.json, islands.unlisted.minor-islands",
+          "minor-islands-c1600-poveglia.jpg"
+        ]
+      },
+      {
+        "id": "san-lazzaro-1717-mekhitar",
+        "attribute": "date",
+        "earlier": "failed",
+        "outcome": "passed",
+        "finding": {
+          "en": "Fixed. The c. 1600 area card no longer applies the rebuilding of 1717–1740 to 1600: it describes the earlier hospital island as a placeholder with nothing drawn and says that Mekhitar received it only in 1717. Its 1182 wording is a nit listed under observations.",
+          "it": "Corretto. La scheda d’area del 1600 circa non attribuisce più al 1600 la ricostruzione del 1717–1740: descrive l’isola dell’ospedale precedente come segnaposto senza nulla disegnato e dice che Mechitar la ricevette solo nel 1717. La formulazione sul 1182 è un dettaglio elencato fra le osservazioni."
+        },
+        "evidence": [
+          "src/island-evidence.js, c1600Notes.minor-islands"
+        ]
+      },
+      {
+        "id": "osm-way-23077212",
+        "attribute": "date",
+        "earlier": "failed",
+        "outcome": "inherited",
+        "finding": {
+          "en": "Unchanged in the scene, and it now meets all three conditions of the ruling. The land is the base map’s, shared by every edition before Today: the z14 shore tiles at Ex Poveglia (8751/5869) and Campalto (8752/5863) are byte-identical from 1500 to 1846 and Today, and at Tessera (8753/5863) from 1500 to 1846. The 1500 and c. 1729 views show the same land at Campalto and Ex Poveglia. Adding dated water changes all those editions. The gap c1600-battery-islands records the four ways, and the c. 1600 area card names them in both languages. The Trezze battery was not imaged again; it is the same base-map land and is listed in the gap.",
+          "it": "Invariato nella scena, ora soddisfa le tre condizioni della decisione. Il terreno è quello della base, comune a ogni edizione anteriore a Oggi: i tasselli di riva z14 di Ex Poveglia (8751/5869) e di Campalto (8752/5863) sono identici byte per byte dal 1500 al 1846 e Oggi, e quello di Tessera (8753/5863) dal 1500 al 1846. Le viste del 1500 e del 1729 circa mostrano lo stesso terreno a Campalto e a Ex Poveglia. Aggiungere acqua datata cambia tutte quelle edizioni. La lacuna c1600-battery-islands registra i quattro elementi, e la scheda d’area del 1600 circa li cita in entrambe le lingue. La batteria delle Trezze non è stata riosservata; è lo stesso terreno di base ed è elencata nella lacuna."
+        },
+        "evidence": [
+          "public/city/shore/{1500,c1600,c1729,1846,today}/14",
+          "research/directory/gaps/c1600-edition.json, c1600-battery-islands",
+          "src/island-evidence.js, c1600Notes.minor-islands",
+          "minor-islands-c1600-battery-campalto.jpg",
+          "minor-islands-1500-battery-campalto.jpg",
+          "minor-islands-c1729-battery-campalto.jpg",
+          "minor-islands-c1600-battery-ex-poveglia.jpg",
+          "minor-islands-1500-battery-ex-poveglia.jpg",
+          "minor-islands-c1729-battery-ex-poveglia.jpg"
+        ]
+      },
+      {
+        "id": "osm-way-23077271",
+        "attribute": "date",
+        "earlier": "failed",
+        "outcome": "inherited",
+        "finding": {
+          "en": "Unchanged in the scene, and it now meets all three conditions of the ruling. The land is the base map’s, shared by every edition before Today: the z14 shore tiles at Ex Poveglia (8751/5869) and Campalto (8752/5863) are byte-identical from 1500 to 1846 and Today, and at Tessera (8753/5863) from 1500 to 1846. The 1500 and c. 1729 views show the same land at Campalto and Ex Poveglia. Adding dated water changes all those editions. The gap c1600-battery-islands records the four ways, and the c. 1600 area card names them in both languages. The Trezze battery was not imaged again; it is the same base-map land and is listed in the gap.",
+          "it": "Invariato nella scena, ora soddisfa le tre condizioni della decisione. Il terreno è quello della base, comune a ogni edizione anteriore a Oggi: i tasselli di riva z14 di Ex Poveglia (8751/5869) e di Campalto (8752/5863) sono identici byte per byte dal 1500 al 1846 e Oggi, e quello di Tessera (8753/5863) dal 1500 al 1846. Le viste del 1500 e del 1729 circa mostrano lo stesso terreno a Campalto e a Ex Poveglia. Aggiungere acqua datata cambia tutte quelle edizioni. La lacuna c1600-battery-islands registra i quattro elementi, e la scheda d’area del 1600 circa li cita in entrambe le lingue. La batteria delle Trezze non è stata riosservata; è lo stesso terreno di base ed è elencata nella lacuna."
+        },
+        "evidence": [
+          "public/city/shore/{1500,c1600,c1729,1846,today}/14",
+          "research/directory/gaps/c1600-edition.json, c1600-battery-islands",
+          "src/island-evidence.js, c1600Notes.minor-islands",
+          "minor-islands-c1600-battery-campalto.jpg",
+          "minor-islands-1500-battery-campalto.jpg",
+          "minor-islands-c1729-battery-campalto.jpg",
+          "minor-islands-c1600-battery-ex-poveglia.jpg",
+          "minor-islands-1500-battery-ex-poveglia.jpg",
+          "minor-islands-c1729-battery-ex-poveglia.jpg"
+        ]
+      },
+      {
+        "id": "osm-way-23033444",
+        "attribute": "date",
+        "earlier": "failed",
+        "outcome": "inherited",
+        "finding": {
+          "en": "Unchanged in the scene, and it now meets all three conditions of the ruling. The land is the base map’s, shared by every edition before Today: the z14 shore tiles at Ex Poveglia (8751/5869) and Campalto (8752/5863) are byte-identical from 1500 to 1846 and Today, and at Tessera (8753/5863) from 1500 to 1846. The 1500 and c. 1729 views show the same land at Campalto and Ex Poveglia. Adding dated water changes all those editions. The gap c1600-battery-islands records the four ways, and the c. 1600 area card names them in both languages. The Trezze battery was not imaged again; it is the same base-map land and is listed in the gap.",
+          "it": "Invariato nella scena, ora soddisfa le tre condizioni della decisione. Il terreno è quello della base, comune a ogni edizione anteriore a Oggi: i tasselli di riva z14 di Ex Poveglia (8751/5869) e di Campalto (8752/5863) sono identici byte per byte dal 1500 al 1846 e Oggi, e quello di Tessera (8753/5863) dal 1500 al 1846. Le viste del 1500 e del 1729 circa mostrano lo stesso terreno a Campalto e a Ex Poveglia. Aggiungere acqua datata cambia tutte quelle edizioni. La lacuna c1600-battery-islands registra i quattro elementi, e la scheda d’area del 1600 circa li cita in entrambe le lingue. La batteria delle Trezze non è stata riosservata; è lo stesso terreno di base ed è elencata nella lacuna."
+        },
+        "evidence": [
+          "public/city/shore/{1500,c1600,c1729,1846,today}/14",
+          "research/directory/gaps/c1600-edition.json, c1600-battery-islands",
+          "src/island-evidence.js, c1600Notes.minor-islands",
+          "minor-islands-c1600-battery-campalto.jpg",
+          "minor-islands-1500-battery-campalto.jpg",
+          "minor-islands-c1729-battery-campalto.jpg",
+          "minor-islands-c1600-battery-ex-poveglia.jpg",
+          "minor-islands-1500-battery-ex-poveglia.jpg",
+          "minor-islands-c1729-battery-ex-poveglia.jpg"
+        ]
+      },
+      {
+        "id": "osm-way-157271376",
+        "attribute": "date",
+        "earlier": "failed",
+        "outcome": "inherited",
+        "finding": {
+          "en": "Unchanged in the scene, and it now meets all three conditions of the ruling. The land is the base map’s, shared by every edition before Today: the z14 shore tiles at Ex Poveglia (8751/5869) and Campalto (8752/5863) are byte-identical from 1500 to 1846 and Today, and at Tessera (8753/5863) from 1500 to 1846. The 1500 and c. 1729 views show the same land at Campalto and Ex Poveglia. Adding dated water changes all those editions. The gap c1600-battery-islands records the four ways, and the c. 1600 area card names them in both languages. The Trezze battery was not imaged again; it is the same base-map land and is listed in the gap.",
+          "it": "Invariato nella scena, ora soddisfa le tre condizioni della decisione. Il terreno è quello della base, comune a ogni edizione anteriore a Oggi: i tasselli di riva z14 di Ex Poveglia (8751/5869) e di Campalto (8752/5863) sono identici byte per byte dal 1500 al 1846 e Oggi, e quello di Tessera (8753/5863) dal 1500 al 1846. Le viste del 1500 e del 1729 circa mostrano lo stesso terreno a Campalto e a Ex Poveglia. Aggiungere acqua datata cambia tutte quelle edizioni. La lacuna c1600-battery-islands registra i quattro elementi, e la scheda d’area del 1600 circa li cita in entrambe le lingue. La batteria delle Trezze non è stata riosservata; è lo stesso terreno di base ed è elencata nella lacuna."
+        },
+        "evidence": [
+          "public/city/shore/{1500,c1600,c1729,1846,today}/14",
+          "research/directory/gaps/c1600-edition.json, c1600-battery-islands",
+          "src/island-evidence.js, c1600Notes.minor-islands",
+          "minor-islands-c1600-battery-campalto.jpg",
+          "minor-islands-1500-battery-campalto.jpg",
+          "minor-islands-c1729-battery-campalto.jpg",
+          "minor-islands-c1600-battery-ex-poveglia.jpg",
+          "minor-islands-1500-battery-ex-poveglia.jpg",
+          "minor-islands-c1729-battery-ex-poveglia.jpg"
+        ]
+      },
+      {
+        "id": "minor-islands/c1600 area note",
+        "attribute": "date",
+        "earlier": "changed",
+        "outcome": "passed",
+        "finding": {
+          "en": "The area has a c. 1600 note of its own: no ordinary building, the religious islands held, Poveglia’s tower held, San Lazzaro before Mekhitar, the convent grounds of San Servolo and San Clemente, the two fills as lagoon and the battery islands as an open question. English and Italian agree.",
+          "it": "L’area ha una nota propria del 1600 circa: nessun edificio ordinario, le isole religiose sospese, il campanile di Poveglia sospeso, San Lazzaro prima di Mechitar, il terreno dei conventi di San Servolo e San Clemente, le due colmate come laguna e le isole delle batterie come questione aperta. Inglese e italiano concordano."
+        },
+        "evidence": [
+          "src/island-evidence.js, c1600Notes.minor-islands"
+        ]
+      }
+    ],
+    "audit": {
+      "attributesChecked": 44,
+      "remainingFailures": 0,
+      "failureRate": 0.0,
+      "threshold": 0.02,
+      "measuredAgainst": "the attributes sampled at 7eb2636d8"
+    },
+    "observations": [
+      {
+        "en": "Nit for the author: the area card calls San Lazzaro “the island given in 1182 for a hospital and a church of San Leone”. Corner (1758, p. 497) has Leone Paolini found the hospital and the church of San Leone on an island given him by Abbot Uberto of Sant’Ilario, and offer them to the cathedral of Castello in 1182, as research/notes/registers/islands-minor.md reads him. Reword both languages to match.",
+        "it": "Dettaglio per l’autore: la scheda d’area chiama San Lazzaro «l’isola concessa nel 1182 per un ospedale e una chiesa di San Leone». Corner (1758, p. 497) dice che Leone Paolini fondò l’ospedale e la chiesa di San Leone su un’isola donatagli dall’abate Uberto di Sant’Ilario e li offrì nel 1182 alla cattedrale di Castello, come lo legge research/notes/registers/islands-minor.md. Riformulare entrambe le lingue di conseguenza."
+      },
+      {
+        "en": "No wall stands in the area at slot 0.5, so the edition-wide wall-card change does not apply here.",
+        "it": "Nell’area nessun muro sta alla posizione 0,5, perciò la modifica delle schede dei muri non vi si applica."
+      }
+    ],
+    "visual": {
+      "browser": "Headless Chromium 159.0.8154.6",
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "editionSlot": 0.5,
+      "fixedCameras": [
+        {
+          "approach": "overview",
+          "camera": {
+            "center": [
+              12.3375,
+              45.415
+            ],
+            "zoom": 13.4,
+            "pitch": 35,
+            "bearing": 0
+          },
+          "file": "minor-islands-c1600-overview.jpg"
+        },
+        {
+          "approach": "boundary",
+          "camera": {
+            "center": [
+              12.352,
+              45.4235
+            ],
+            "zoom": 15.3,
+            "pitch": 60,
+            "bearing": 165
+          },
+          "file": "minor-islands-c1600-boundary.jpg"
+        },
+        {
+          "approach": "landmark orbit 1",
+          "camera": {
+            "center": [
+              12.36185,
+              45.41253
+            ],
+            "zoom": 17.4,
+            "pitch": 58,
+            "bearing": 150
+          },
+          "file": "minor-islands-c1600-orbit-1.jpg"
+        },
+        {
+          "approach": "landmark orbit 2",
+          "camera": {
+            "center": [
+              12.36185,
+              45.41253
+            ],
+            "zoom": 17.4,
+            "pitch": 58,
+            "bearing": 270
+          },
+          "file": "minor-islands-c1600-orbit-2.jpg"
+        },
+        {
+          "approach": "landmark orbit 3",
+          "camera": {
+            "center": [
+              12.36185,
+              45.41253
+            ],
+            "zoom": 17.4,
+            "pitch": 58,
+            "bearing": 30
+          },
+          "file": "minor-islands-c1600-orbit-3.jpg"
+        }
+      ],
+      "additionalViews": [
+        "minor-islands-c1600-poveglia.jpg",
+        "minor-islands-c1600-battery-campalto.jpg",
+        "minor-islands-1500-battery-campalto.jpg",
+        "minor-islands-c1729-battery-campalto.jpg",
+        "minor-islands-c1600-battery-ex-poveglia.jpg",
+        "minor-islands-1500-battery-ex-poveglia.jpg",
+        "minor-islands-c1729-battery-ex-poveglia.jpg"
+      ],
+      "consoleErrors": [],
+      "pageErrors": [],
+      "httpErrors": [],
+      "note": {
+        "en": "Poveglia shows no bell tower at c. 1600. San Lazzaro is bare at the three fixed orbits. Campalto and Ex Poveglia are the same present-day land at 1500, c. 1600 and c. 1729.",
+        "it": "Poveglia non mostra il campanile nel 1600 circa. San Lazzaro è spoglia nelle tre orbite fisse. Campalto ed Ex Poveglia sono lo stesso terreno odierno nel 1500, nel 1600 circa e nel 1729 circa."
+      }
+    }
   }
 }

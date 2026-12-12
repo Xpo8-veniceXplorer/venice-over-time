@@ -1,0 +1,611 @@
+{
+  "area": "lido",
+  "edition": "c1600",
+  "key": "lido/c1600",
+  "stage": "independent",
+  "status": "failed",
+  "reviewer": "Independent island review (Claude Opus 5.5)",
+  "date": "2026-12-12",
+  "note": {
+    "en": "San Nicolò’s c. 1600 model draws the monastery’s north and east ranges through the Romanesque basilica’s south aisle, in the form the north sector took near 1620, and its card gives the bell tower first shown in 1559 to the church of 1627. Santa Maria Assunta’s c. 1600 card carries the c. 1729 note, which has the 1627 churches and the seventeenth-century tower standing. The 12 ordinary units and the other decisions pass.",
+    "it": "Il modello del 1600 circa di San Nicolò fa passare le ali nord ed est del monastero attraverso la navata sud della basilica romanica, nella forma che il settore nord assunse verso il 1620, e la sua scheda attribuisce alla chiesa del 1627 il campanile mostrato già nel 1559. La scheda del 1600 circa di Santa Maria Assunta porta la nota del 1729 circa, che dà in piedi le chiese del 1627 e il campanile del Seicento. Le 12 unità ordinarie e le altre decisioni sono corrette."
+  },
+  "record": "/reviews/district-audits/lido-c1600-independent.json",
+  "reviewedHead": "9948fb00f480c2f83c6d0e21bd46310bfb43b5af",
+  "bakedHead": "78c52afb44ff9ce3db64b4ec4cb864aeb2a20427",
+  "method": {
+    "en": "One independent pass on the pinned head after the re-bake that followed #416. Decoded the z16 walls at slot 0.5 with island_area lido, deduplicated by building_id: 725 walls, 724 of them units of the Malamocco village block group and one Santa Maria Assunta, which was checked as a named wall. Took the first 12 ordinary IDs in the SHA-256 order of auditPlan for run lido/c1600/9948fb00f; the named wall is not among them, so leaving it out does not change the draw. Checked San Nicolò, the four dated surfaces, Santa Maria Assunta and the four c. 1600 decisions against Levi (1890) and Bernardello and Merlo (2021), read in their open copies, and against the register and event list. Compared the c. 1600 wall set with 1500’s and c. 1729’s. Read every card through featureEvidence and the reader’s featureCard in English and Italian. Inspected the fixed overview, boundary and landmark orbit and seven close views in a local production build in headless Chromium, with a 1500 view of San Nicolò for comparison.",
+    "it": "Un solo passaggio indipendente sulla revisione fissata, dopo la rigenerazione seguita a #416. Decodificati i muri z16 alla posizione 0,5 con island_area lido, eliminati i duplicati per building_id: 725 muri, 724 unità del gruppo di isolati del paese di Malamocco e uno di Santa Maria Assunta, verificato come muro nominato. Presi i primi 12 ID ordinari nell’ordine SHA-256 di auditPlan per l’esecuzione lido/c1600/9948fb00f; il muro nominato non è fra essi, perciò escluderlo non cambia l’estrazione. San Nicolò, le quattro superfici datate, Santa Maria Assunta e le quattro decisioni del 1600 circa sono stati verificati su Levi (1890) e su Bernardello e Merlo (2021), letti nelle copie aperte, e sul registro e l’elenco degli eventi. L’insieme dei muri del 1600 circa è stato confrontato con quelli del 1500 e del 1729 circa. Ogni scheda è stata letta con featureEvidence e con featureCard del lettore in inglese e in italiano. Le viste fisse d’insieme, di confine e d’orbita e sette viste ravvicinate sono state esaminate nella build di produzione locale con Chromium headless, con una vista di San Nicolò nel 1500 per confronto."
+  },
+  "sample": {
+    "run": "lido/c1600/9948fb00f480c2f83c6d0e21bd46310bfb43b5af",
+    "population": 724,
+    "ordinary": [
+      "island-block-lido-malamocco-village-7-u26",
+      "island-block-lido-malamocco-village-6-u15",
+      "island-block-lido-malamocco-village-2-u32",
+      "island-block-lido-malamocco-village-3-u45",
+      "island-block-lido-malamocco-village-6-u9",
+      "island-block-lido-malamocco-village-15-u15",
+      "island-block-lido-malamocco-village-16-u11",
+      "island-block-lido-malamocco-village-16-u8",
+      "island-block-lido-malamocco-village-9-u15",
+      "island-block-lido-malamocco-village-18-u6",
+      "island-block-lido-malamocco-village-26-u5",
+      "island-block-lido-malamocco-village-21-u13"
+    ],
+    "inventoryComplete": true,
+    "mandatory": [
+      "lido-san-nicolo-1600",
+      "lido-san-nicolo-jetty-before-1878",
+      "lido-alberoni-jetty-before-1839",
+      "lido-rocchetta-moat-before-1849",
+      "lido-modern-swimming-pools",
+      "island-ctrn-0282c918-7c56-4bfd-b72f-992d5e6a8adc",
+      "santa-maria-elisabetta-church",
+      "san-nicolo-church-1627",
+      "forte-alberoni",
+      "malamocco-bell-tower"
+    ]
+  },
+  "audit": {
+    "attributesChecked": 112,
+    "failed": 3,
+    "failureRate": 0.0268,
+    "threshold": 0.02,
+    "countMethod": {
+      "en": "Six attributes for each of the 12 ordinary units, San Nicolò, the four surfaces and Santa Maria Assunta, N included, and the date of each of the four decisions.",
+      "it": "Sei attributi per ciascuna delle 12 unità ordinarie, per San Nicolò, per le quattro superfici e per Santa Maria Assunta, N compresi, e la data di ciascuna delle quattro decisioni."
+    },
+    "ordinaryAttributesChecked": 72,
+    "ordinaryAttributeFailures": 0,
+    "ordinaryEvidenceId": "i359",
+    "ordinaryGrades": {
+      "position": "C",
+      "footprint": "D",
+      "height": "D",
+      "roof": "C",
+      "appearance": "C",
+      "date": "C"
+    },
+    "ordinarySourceIds": {
+      "position": [
+        "denaix-33",
+        "osm-islands-2026-12-11",
+        "treccani-malamocco",
+        "wikipedia-lido"
+      ],
+      "footprint": [
+        "denaix-33",
+        "osm-islands-2026-12-11",
+        "treccani-malamocco",
+        "trincanato-housing",
+        "wikipedia-lido"
+      ],
+      "height": [
+        "denaix-33",
+        "osm-islands-2026-12-11",
+        "treccani-malamocco",
+        "trincanato-housing",
+        "wikipedia-lido"
+      ],
+      "roof": [
+        "denaix-33",
+        "osm-islands-2026-12-11",
+        "treccani-malamocco",
+        "trincanato-housing",
+        "wikipedia-lido"
+      ],
+      "appearance": [
+        "denaix-33",
+        "osm-islands-2026-12-11",
+        "treccani-malamocco",
+        "trincanato-housing",
+        "wikipedia-lido"
+      ],
+      "date": [
+        "denaix-33",
+        "osm-islands-2026-12-11",
+        "treccani-malamocco",
+        "wikipedia-lido"
+      ]
+    },
+    "ordinaryEvidence": [
+      {
+        "id": "island-block-lido-malamocco-village-7-u26",
+        "heightMeters": 9.3,
+        "baseMeters": 0,
+        "centre": [
+          12.338213,
+          45.371711
+        ],
+        "first": 0,
+        "last": 1
+      },
+      {
+        "id": "island-block-lido-malamocco-village-6-u15",
+        "heightMeters": 3.1,
+        "baseMeters": 0,
+        "centre": [
+          12.33797,
+          45.373008
+        ],
+        "first": 0,
+        "last": 1
+      },
+      {
+        "id": "island-block-lido-malamocco-village-2-u32",
+        "heightMeters": 3.1,
+        "baseMeters": 0,
+        "centre": [
+          12.337422,
+          45.373439
+        ],
+        "first": 0,
+        "last": 1
+      },
+      {
+        "id": "island-block-lido-malamocco-village-3-u45",
+        "heightMeters": 3.1,
+        "baseMeters": 0,
+        "centre": [
+          12.341257,
+          45.373054
+        ],
+        "first": 0,
+        "last": 1
+      },
+      {
+        "id": "island-block-lido-malamocco-village-6-u9",
+        "heightMeters": 6.2,
+        "baseMeters": 0,
+        "centre": [
+          12.33756,
+          45.372849
+        ],
+        "first": 0,
+        "last": 1
+      },
+      {
+        "id": "island-block-lido-malamocco-village-15-u15",
+        "heightMeters": 3.1,
+        "baseMeters": 0,
+        "centre": [
+          12.338689,
+          45.372303
+        ],
+        "first": 0,
+        "last": 1
+      },
+      {
+        "id": "island-block-lido-malamocco-village-16-u11",
+        "heightMeters": 9.3,
+        "baseMeters": 0,
+        "centre": [
+          12.338697,
+          45.371338
+        ],
+        "first": 0,
+        "last": 1
+      },
+      {
+        "id": "island-block-lido-malamocco-village-16-u8",
+        "heightMeters": 6.2,
+        "baseMeters": 0,
+        "centre": [
+          12.338633,
+          45.371608
+        ],
+        "first": 0,
+        "last": 1
+      },
+      {
+        "id": "island-block-lido-malamocco-village-9-u15",
+        "heightMeters": 6.2,
+        "baseMeters": 0,
+        "centre": [
+          12.341066,
+          45.374134
+        ],
+        "first": 0,
+        "last": 1
+      },
+      {
+        "id": "island-block-lido-malamocco-village-18-u6",
+        "heightMeters": 3.1,
+        "baseMeters": 0,
+        "centre": [
+          12.340666,
+          45.372586
+        ],
+        "first": 0,
+        "last": 1
+      },
+      {
+        "id": "island-block-lido-malamocco-village-26-u5",
+        "heightMeters": 6.2,
+        "baseMeters": 0,
+        "centre": [
+          12.339653,
+          45.372186
+        ],
+        "first": 0,
+        "last": 1
+      },
+      {
+        "id": "island-block-lido-malamocco-village-21-u13",
+        "heightMeters": 6.2,
+        "baseMeters": 0,
+        "centre": [
+          12.337223,
+          45.372275
+        ],
+        "first": 0,
+        "last": 1
+      }
+    ],
+    "landmarkModels": [
+      {
+        "id": "lido-san-nicolo-1600",
+        "note": {
+          "en": "The basilica’s plan and heights carry the c. 1346 model at C. The cloister contract of 1530, the dormitory contract of 1584 and the quartier Grande of 1591–1596 are confirmed in Bernardello and Merlo, pp. 74–75. Their p. 75 also has the north sector take its present form only near 1620, while the model draws all four ranges in today’s form and lets the north and east ranges run through the basilica’s south aisle. The card attributes the bell tower to 1627, though the same page has a campanile beside the medieval church in 1559. Two attributes fail; the other four, all C, are supported.",
+          "it": "Pianta e altezze della basilica riprendono il modello del 1346 circa a C. Il contratto del chiostro del 1530, quello del dormitorio del 1584 e il quartier Grande del 1591–1596 sono confermati da Bernardello e Merlo, pp. 74–75. La loro p. 75 dice però che il settore nord prese la forma attuale solo verso il 1620, mentre il modello disegna le quattro ali nella forma odierna e fa passare le ali nord ed est attraverso la navata sud della basilica. La scheda attribuisce il campanile al 1627, benché la stessa pagina mostri un campanile accanto alla chiesa medievale nel 1559. Due attributi falliscono; gli altri quattro, tutti C, sono sostenuti."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "C",
+          "roof": "C",
+          "appearance": "C",
+          "date": "C"
+        },
+        "sourceIds": {
+          "position": [
+            "lido-san-nicolo-survey-2025",
+            "lido-san-nicolo-monastery-osm"
+          ],
+          "footprint": [
+            "lido-san-nicolo-survey-2025",
+            "lido-san-nicolo-bernardello-merlo",
+            "lido-san-nicolo-monastery-osm"
+          ],
+          "height": [
+            "lido-san-nicolo-survey-2025",
+            "lido-san-nicolo-bernardello-merlo",
+            "mase-lidar-2008"
+          ],
+          "roof": [
+            "lido-san-nicolo-survey-2025",
+            "1500"
+          ],
+          "appearance": [
+            "lido-san-nicolo-survey-2025"
+          ],
+          "date": [
+            "lido-san-nicolo-bernardello-merlo"
+          ]
+        }
+      }
+    ],
+    "namedStockWalls": [
+      {
+        "id": "island-ctrn-0282c918-7c56-4bfd-b72f-992d5e6a8adc",
+        "note": {
+          "en": "Santa Maria Assunta of Malamocco, drawn in 1500 (i48) and c. 1729 (i49) on the same outline at 12.5 m; c. 1600 takes the c. 1729 run. Levi (1890, p. 72) has the church rebuilt on an older one, which supports presence and the height row at C. Its date row fails: see the failures.",
+          "it": "Santa Maria Assunta di Malamocco, disegnata nel 1500 (i48) e nel 1729 circa (i49) sulla stessa sagoma a 12,5 m; il 1600 circa prende il tratto del 1729 circa. Levi (1890, p. 72) dice la chiesa rifabbricata su una più antica, il che sostiene la presenza e la riga dell’altezza a C. La riga della data fallisce: vedere gli errori."
+        },
+        "evidenceId": "i49",
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "C",
+          "roof": "C",
+          "appearance": "D",
+          "date": "C"
+        }
+      }
+    ],
+    "datedSurfaces": [
+      {
+        "id": "lido-san-nicolo-jetty-before-1878",
+        "kind": "water",
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "N",
+          "roof": "N",
+          "appearance": "C",
+          "date": "C"
+        },
+        "note": {
+          "en": "Water over the San Nicolò jetty’s outline: the 1878 map shows no jetties and D’Alpaos gives them finished in 1892. Supported.",
+          "it": "Acqua sulla sagoma del molo di San Nicolò: la carta del 1878 non mostra moli e D’Alpaos li dà finiti nel 1892. Sostenuto."
+        }
+      },
+      {
+        "id": "lido-alberoni-jetty-before-1839",
+        "kind": "water",
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "N",
+          "roof": "N",
+          "appearance": "C",
+          "date": "C"
+        },
+        "note": {
+          "en": "Water over the Alberoni jetty, which D’Alpaos dates to 1839–1845. Supported.",
+          "it": "Acqua sul molo degli Alberoni, che D’Alpaos data al 1839–1845. Sostenuto."
+        }
+      },
+      {
+        "id": "lido-rocchetta-moat-before-1849",
+        "kind": "land",
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "N",
+          "roof": "N",
+          "appearance": "C",
+          "date": "C"
+        },
+        "note": {
+          "en": "Ground over the moat of the Batteria Rocchetta, built in 1849–1850. Supported.",
+          "it": "Terreno sul fossato della Batteria Rocchetta, costruita nel 1849–1850. Sostenuto."
+        }
+      },
+      {
+        "id": "lido-modern-swimming-pools",
+        "kind": "land",
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "N",
+          "roof": "N",
+          "appearance": "C",
+          "date": "C"
+        },
+        "note": {
+          "en": "Ground under the modern pools, which no source dates before 1913. Supported.",
+          "it": "Terreno sotto le piscine moderne, che nessuna fonte data prima del 1913. Sostenuto."
+        }
+      }
+    ],
+    "eventDecisions": [
+      {
+        "id": "santa-maria-elisabetta-church",
+        "treatment": "revert",
+        "note": {
+          "en": "Supported. Levi (1890, pp. 72–73) has an old oratory made the parish by the Pregadi’s decree of 10 September 1627 and probably rebuilt larger before its consecration in 1671. The c. 1729 outline (i116) is that later church and is absent at slot 0.5; the area card says its form in 1600 is not recorded.",
+          "it": "Sostenuto. Levi (1890, pp. 72–73) dice un antico oratorio eretto in parrocchia con decreto del Pregadi del 10 settembre 1627 e probabilmente rifabbricato più ampio prima della consacrazione del 1671. La sagoma del 1729 circa (i116) è quella chiesa più tarda ed è assente alla posizione 0,5; la scheda d’area dice che la sua forma nel 1600 non è documentata."
+        },
+        "sources": [
+          "https://archive.org/details/icampanilidivene00levi"
+        ]
+      },
+      {
+        "id": "san-nicolo-church-1627",
+        "treatment": "partial",
+        "note": {
+          "en": "The basilica rather than the church of 1627–1628 is supported. The partial state it names is the San Nicolò model, whose footprint and date fail.",
+          "it": "La basilica invece della chiesa del 1627–1628 è sostenuta. Lo stato parziale che nomina è il modello di San Nicolò, di cui falliscono pianta e data."
+        },
+        "sources": [
+          "https://ateneoveneto.org/wp-content/uploads/2023/06/Ateneo_Veneto_3_CCVIII_20_2_Bernardello-Merlo.pdf"
+        ]
+      },
+      {
+        "id": "forte-alberoni",
+        "treatment": "undrawn",
+        "note": {
+          "en": "Supported. The commission of 1646 and Schulenburg’s proposal of 1726 bracket the fort after 1600, and nothing of it is drawn.",
+          "it": "Sostenuto. La commissione del 1646 e la proposta di Schulenburg del 1726 collocano il forte dopo il 1600, e nulla ne è disegnato."
+        },
+        "sources": [
+          "research/data/islands/lido-events.json, forte-alberoni"
+        ]
+      },
+      {
+        "id": "malamocco-bell-tower",
+        "treatment": "revert",
+        "note": {
+          "en": "Supported. Levi (1890, p. 72) gives the tower 19 m, “certo del secolo XVII”, built to replace an older one and thought to be by Tirali. The c. 1729 tower (i260) is absent at slot 0.5 and the older tower is held as in 1500.",
+          "it": "Sostenuto. Levi (1890, p. 72) dà al campanile 19 m, «certo del secolo XVII», eretto in sostituzione di uno più antico e creduto del Tirali. Il campanile del 1729 circa (i260) è assente alla posizione 0,5 e quello più antico è sospeso come nel 1500."
+        },
+        "sources": [
+          "https://archive.org/details/icampanilidivene00levi"
+        ]
+      }
+    ]
+  },
+  "failures": [
+    {
+      "id": "lido-san-nicolo-1600",
+      "attribute": "footprint",
+      "finding": {
+        "en": "In the model’s frame the basilica’s south aisle runs from x 3.5 to 7 m and y 0 to 17.5 m. The c. 1600 north range (x 4–13.3, y −16.4 to 12.6) and east range (x 4–82.1, y 12.6–25.5) start at x 4 m, so both run through the aisle; the 1500 blocks start at 7.2 m and clear it. In the close views the 12.1 m ranges enclose the basilica, leaving only a low stub of its apses. The ranges are today’s survey outline. Bernardello and Merlo (p. 75) date the north sector’s present form near 1620, when the medieval church’s side aisle was walled in. In 1600 the north side had the portico with the loggia of the 1584 contract. Stop the ranges at the basilica as 1500 does, and draw or hold the north side as the evidence allows.",
+        "it": "Nel sistema del modello la navata sud della basilica va da x 3,5 a 7 m e da y 0 a 17,5 m. L’ala nord del 1600 circa (x 4–13,3, y da −16,4 a 12,6) e l’ala est (x 4–82,1, y 12,6–25,5) partono da x 4 m e attraversano entrambe la navata; i corpi del 1500 partono da 7,2 m e la lasciano libera. Nelle viste ravvicinate le ali di 12,1 m racchiudono la basilica, di cui resta visibile solo un basso tratto delle absidi. Le ali sono la sagoma del rilievo odierno. Bernardello e Merlo (p. 75) datano la forma attuale del settore nord verso il 1620, quando fu tamponata la navata laterale della chiesa medievale. Nel 1600 il lato nord aveva il portico con la loggia del contratto del 1584. Fermare le ali alla basilica come nel 1500, e disegnare o tenere in sospeso il lato nord secondo le prove."
+      },
+      "evidence": [
+        "src/lido-san-nicolo.js, cloister() and monastery1500()",
+        "src/early-san-nicolo.js, sanNicoloAisles",
+        "Bernardello and Merlo (2021), p. 75",
+        "lido-c1600-san-nicolo-close.jpg",
+        "lido-c1600-san-nicolo-close-3.jpg",
+        "lido-1500-san-nicolo-close-3.jpg"
+      ]
+    },
+    {
+      "id": "lido-san-nicolo-1600",
+      "attribute": "date",
+      "finding": {
+        "en": "The card says “the church of 1627 and its bell tower are not drawn”, and the build note “without the church of 1627 and its bell tower”. Bernardello and Merlo (p. 75) read Gallo’s drawing of 1559 as showing the medieval church “con il campanile accanto”. The register and the c. 1729 card also have the tower first shown in 1559. Levi (1890, p. 88) sees fifteenth-century work up to the belfry and seventeenth-century work above it. A bell tower therefore stood in 1600. Record it on the c. 1600 card, with its form and place held if they cannot be fixed, or draw its shaft at C, and stop tying it to 1627 in both languages.",
+        "it": "La scheda dice «la chiesa del 1627 e il suo campanile non sono disegnati», e la nota della build «senza la chiesa del 1627 e il suo campanile». Bernardello e Merlo (p. 75) leggono nel disegno di Gallo del 1559 la chiesa medievale «con il campanile accanto». Anche il registro e la scheda del 1729 circa danno il campanile mostrato per la prima volta nel 1559. Levi (1890, p. 88) vede lo stile del Quattrocento fino alla cella e del Seicento sopra. Nel 1600 dunque un campanile esisteva. Registrarlo nella scheda del 1600 circa, con forma e posizione in sospeso se non si possono fissare, o disegnarne la canna a C, e non legarlo più al 1627 in entrambe le lingue."
+      },
+      "evidence": [
+        "src/lido-evidence.js, lido-san-nicolo-1600",
+        "research/data/period-city/c1600-build.json, islands.events.lido.san-nicolo-church-1627",
+        "research/notes/registers/islands-lido.md, 1500",
+        "Bernardello and Merlo (2021), p. 75",
+        "Levi (1890), §141, p. 88"
+      ]
+    },
+    {
+      "id": "island-ctrn-0282c918-7c56-4bfd-b72f-992d5e6a8adc",
+      "attribute": "date",
+      "finding": {
+        "en": "Santa Maria Assunta’s c. 1600 card, in both languages, opens with the c. 1729 Lido note and repeats it under the carry-back lead in its date row. That note has Santa Maria Elisabetta’s church of 1627 and 1671 and Levi’s seventeenth-century bell tower standing, San Nicolò drawn with the church of 1627–1628, and the Forte Alberoni among the held works. The c. 1600 edition draws none of these, and the Alberoni fort postdates 1600. The lead also says the church “first stands in c. 1729”, though 1500 draws it on the same outline. Give the c. 1600 run its own text, as c1600SurfaceNotes does for surfaces.",
+        "it": "La scheda del 1600 circa di Santa Maria Assunta, in entrambe le lingue, si apre con la nota del Lido del 1729 circa e la ripete nella riga della data dopo la premessa sul riporto. Quella nota dà in piedi la chiesa di Santa Maria Elisabetta del 1627 e 1671 e il campanile seicentesco di Levi, San Nicolò disegnato con la chiesa del 1627–1628, e il forte degli Alberoni fra le opere sospese. Il 1600 circa non disegna nulla di tutto ciò, e il forte degli Alberoni è posteriore al 1600. La premessa dice inoltre che la chiesa «compare per la prima volta nel 1729 circa», benché il 1500 la disegni sulla stessa sagoma. Dare al tratto del 1600 circa un testo proprio, come fa c1600SurfaceNotes per le superfici."
+      },
+      "evidence": [
+        "public/city/tiles/16, island-ctrn-0282c918-7c56-4bfd-b72f-992d5e6a8adc at slots 0 (i48) and 0.5–1 (i49)",
+        "src/review-reader.js, featureCard",
+        "src/c1600-cards.js, carryBackNote",
+        "research/data/islands/lido.json, editions.c1729.note"
+      ]
+    }
+  ],
+  "observations": [
+    {
+      "en": "The 12 sampled units belong to the Malamocco village block group, which stands unchanged from 1500 to c. 1729. Position is C from Denaix’s presence check and the dated village, footprint and height are D, 3.1–9.3 m, within “two storeys give or take one”, the pitched roof is C after Trincanato, and the colour is C from the edition palette. Each date row leads with the kept-from-both reason at C. All 72 attributes are supported, and English and Italian agree.",
+      "it": "Le 12 unità estratte appartengono al gruppo di isolati del paese di Malamocco, invariato dal 1500 al 1729 circa. La posizione è C dalla verifica di presenza di Denaix e dal paese datato, pianta e altezza sono D, 3,1–9,3 m, entro «due piani, uno in più o in meno», il tetto a falde è C secondo Trincanato e il colore è C dalla tavolozza dell’edizione. Ogni riga della data si apre con la ragione del mantenimento da entrambe le edizioni a C. Tutti i 72 attributi sono sostenuti, e inglese e italiano concordano."
+    },
+    {
+      "en": "The c. 1600 wall set is the 1500 one, 725 IDs, and the c. 1729 outlines of Santa Maria Elisabetta (i116) and Malamocco’s bell tower (i260) are its only omissions from c. 1729. Levi’s “antico oratorio” shows a building at Santa Maria Elisabetta before 1627; the area card’s “form not recorded” covers it, but the decision could name the oratory.",
+      "it": "L’insieme dei muri del 1600 circa è quello del 1500, 725 ID, e le sagome del 1729 circa di Santa Maria Elisabetta (i116) e del campanile di Malamocco (i260) sono le sole omissioni rispetto al 1729 circa. L’«antico oratorio» di Levi attesta un edificio a Santa Maria Elisabetta prima del 1627; la «forma non documentata» della scheda d’area lo copre, ma la decisione potrebbe nominare l’oratorio."
+    },
+    {
+      "en": "The 1584 contract also builds an annular loggia over the existing portico round the cloister (Bernardello and Merlo, p. 75), which supports two-storey ranges in 1600. Giving every range the 12.12 m eaves of today’s survey, not only the dormitory, remains an inference at C.",
+      "it": "Il contratto del 1584 costruisce anche una loggia anulare sopra il portico esistente attorno al chiostro (Bernardello e Merlo, p. 75), il che sostiene ali di due piani nel 1600. Dare a tutte le ali, non solo al dormitorio, la gronda di 12,12 m del rilievo odierno resta un’inferenza a C."
+    },
+    {
+      "en": "Inherited under the coordinator’s ruling: the north tip’s beach is today’s, a D placeholder, the same in 1500 and c. 1729. It is recorded as the open question lido-build-1878-shore-reuse and noted on the c. 1600 card.",
+      "it": "Ereditato secondo la decisione del coordinatore: la spiaggia della punta nord è quella odierna, un segnaposto D, identica nel 1500 e nel 1729 circa. È registrata come questione aperta lido-build-1878-shore-reuse e indicata nella scheda del 1600 circa."
+    },
+    {
+      "en": "Shared with 1500 and c. 1729: Santa Maria Assunta renders as a flat-topped volume while its roof row is C, and the four surface cards cite the whole Lido source list on every attribute.",
+      "it": "Comune al 1500 e al 1729 circa: Santa Maria Assunta appare come un volume a sommità piana mentre la riga del tetto è C, e le quattro schede delle superfici citano l’intero elenco di fonti del Lido per ogni attributo."
+    },
+    {
+      "en": "The c. 1600 area card’s list of held works leaves out the Castel Vecchio, which the 1500 card holds. Add it when the bell tower is recorded. docs/islands-3d-plan.md still says that only Palazzo Giustinian and Burano’s bell tower take their 1500 state.",
+      "it": "L’elenco delle opere sospese nella scheda d’area del 1600 circa omette il Castel Vecchio, che la scheda del 1500 tiene in sospeso. Aggiungerlo quando si registra il campanile. docs/islands-3d-plan.md dice ancora che solo Palazzo Giustinian e il campanile di Burano prendono lo stato del 1500."
+    },
+    {
+      "en": "The new unlisted table and partial treatment are validated in scripts/period_city/c1600.py: an unlisted row may only revert or draw in part, and may not repeat an event row. Tests cover both, and test/c1600-edition.test.js and test/lido-dated-input.test.js pass at the reviewed head.",
+      "it": "La nuova tabella unlisted e il trattamento partial sono convalidati in scripts/period_city/c1600.py: una riga unlisted può solo riportare al 1500 o disegnare in parte, e non può ripetere una riga di evento. I test coprono entrambi i casi, e test/c1600-edition.test.js e test/lido-dated-input.test.js passano alla revisione esaminata."
+    }
+  ],
+  "visual": {
+    "browser": "Headless Chromium 159.0.8154.6",
+    "viewport": {
+      "width": 1280,
+      "height": 800
+    },
+    "editionSlot": 0.5,
+    "fixedCameras": [
+      {
+        "approach": "overview",
+        "camera": {
+          "center": [
+            12.362,
+            45.392
+          ],
+          "zoom": 12.9,
+          "pitch": 35,
+          "bearing": 25
+        },
+        "file": "lido-c1600-overview.jpg"
+      },
+      {
+        "approach": "boundary",
+        "camera": {
+          "center": [
+            12.36,
+            45.419
+          ],
+          "zoom": 15.3,
+          "pitch": 60,
+          "bearing": 150
+        },
+        "file": "lido-c1600-boundary.jpg"
+      },
+      {
+        "approach": "landmark orbit 1",
+        "camera": {
+          "center": [
+            12.38082,
+            45.42793
+          ],
+          "zoom": 17.2,
+          "pitch": 58,
+          "bearing": 200
+        },
+        "file": "lido-c1600-orbit-1.jpg"
+      },
+      {
+        "approach": "landmark orbit 2",
+        "camera": {
+          "center": [
+            12.38082,
+            45.42793
+          ],
+          "zoom": 17.2,
+          "pitch": 58,
+          "bearing": 320
+        },
+        "file": "lido-c1600-orbit-2.jpg"
+      },
+      {
+        "approach": "landmark orbit 3",
+        "camera": {
+          "center": [
+            12.38082,
+            45.42793
+          ],
+          "zoom": 17.2,
+          "pitch": 58,
+          "bearing": 80
+        },
+        "file": "lido-c1600-orbit-3.jpg"
+      }
+    ],
+    "additionalViews": [
+      "lido-c1600-san-nicolo-close.jpg",
+      "lido-c1600-san-nicolo-close-2.jpg",
+      "lido-c1600-san-nicolo-close-3.jpg",
+      "lido-c1600-malamocco.jpg",
+      "lido-c1600-santa-maria-elisabetta.jpg",
+      "lido-c1600-north-tip.jpg",
+      "lido-1500-san-nicolo-close-3.jpg"
+    ],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "httpErrors": [],
+    "note": {
+      "en": "San Nicolò and the Malamocco rows meet the ground, and nothing floats. The basilica shows only as a low stub at the north-east corner of the monastery, inside the 12 m north and east ranges; at 1500 it stands clear of the blocks. Santa Maria Elisabetta’s site is empty and Malamocco has no bell tower. The jetties are water and the north tip is today’s beach.",
+      "it": "San Nicolò e le schiere di Malamocco poggiano a terra, e nulla galleggia. La basilica appare solo come un basso tratto all’angolo nord-est del monastero, dentro le ali nord ed est di 12 m; nel 1500 sta libera accanto ai corpi. Il sito di Santa Maria Elisabetta è vuoto e Malamocco non ha campanile. I moli sono acqua e la punta nord è la spiaggia odierna."
+    }
+  },
+  "sources": {
+    "registers": [
+      "research/directory/sources/islands-lido-build.json",
+      "research/notes/registers/islands-lido.md",
+      "research/notes/city/lido-dated-input.md",
+      "research/data/islands/lido-events.json"
+    ],
+    "check": {
+      "en": "Read Levi (1890), pp. 72–73 and §141, p. 88, in the Internet Archive text, and Bernardello and Merlo (2021), pp. 74–76, in the Ateneo Veneto PDF. Checked the D’Alpaos, 1878 and Rocchetta dates against the event list. The ordinary units are graded by type and claim no dated footprint.",
+      "it": "Letti Levi (1890), pp. 72–73 e §141, p. 88, nel testo dell’Internet Archive, e Bernardello e Merlo (2021), pp. 74–76, nel PDF dell’Ateneo Veneto. Le date di D’Alpaos, del 1878 e della Rocchetta sono state verificate sull’elenco degli eventi. Le unità ordinarie sono valutate per tipo e non dichiarano impronte datate."
+    }
+  },
+  "registryEntry": {
+    "status": "corrections-required",
+    "reviewer": "Independent island review (Claude Opus 5.5)",
+    "date": "2026-12-12",
+    "note": {
+      "en": "San Nicolò’s c. 1600 ranges run through the standing basilica’s south aisle in their form of about 1620, and its card ties the bell tower shown in 1559 to the church of 1627. Santa Maria Assunta’s card carries the c. 1729 note. The ordinary sample and the other decisions pass.",
+      "it": "Le ali del 1600 circa di San Nicolò attraversano la navata sud della basilica ancora in piedi nella forma del 1620 circa, e la scheda lega al 1627 il campanile mostrato nel 1559. La scheda di Santa Maria Assunta porta la nota del 1729 circa. Il campione ordinario e le altre decisioni sono corretti."
+    },
+    "record": "/reviews/district-audits/lido-c1600-independent.json"
+  }
+}
