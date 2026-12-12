@@ -33,6 +33,7 @@ export const defaultCamera = {
   bearing: -60,
 }
 export const homePlace = 'ponte-di-rialto'
+export const defaultSurveySplit = 52
 // Opening views look north-east up the Grand Canal to the Rialto. Before the first
 // crossing a wider frame follows the tidal channel past Rivoalto. From c. 1200 the
 // crossing sits on the lower third with the bend towards the Fondaco beyond it.
@@ -129,7 +130,7 @@ export function readState(search, eras, places) {
     ? ponteScuole.buildingId : requestedBuilding
   const trace = params.get('trace') || ''
   const requestedSplit = Number(params.get('split') || NaN)
-  const split = Number.isFinite(requestedSplit) ? requestedSplit : 52
+  const split = Number.isFinite(requestedSplit) ? requestedSplit : defaultSurveySplit
   const water = earlyOptions ? waterLevels.find((level) => level === params.get('water')) : undefined
   const reading = earlyOptions ? churchReadings.find((reading) => reading === params.get('reading')) : undefined
   return {

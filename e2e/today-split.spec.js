@@ -225,3 +225,16 @@ test('a failed Today renderer closes the split and keeps the early city', async 
   await expect(page.locator('#geography canvas')).toHaveCount(2)
   await expect(page.locator('#divider')).toBeVisible()
 })
+
+test('the survey and 3D comparisons remember their own divider positions', async ({ page }) => {
+  await page.goto('/?era=1846&view=split&split=32')
+  await page.locator('[data-mode="3d"]').click()
+  await page.locator('#split-today').click()
+  await page.keyboard.press('ArrowRight')
+  expect(params(page).get('split')).toBe('55')
+  await page.locator('[data-mode="split"]').click()
+  expect(params(page).get('split')).toBe('32')
+  await page.locator('[data-mode="3d"]').click()
+  await page.locator('#split-today').click()
+  expect(params(page).get('split')).toBe('55')
+})

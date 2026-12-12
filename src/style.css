@@ -409,8 +409,7 @@ body:has(#reader:target) #app {
 .selected.pin {
   z-index: 2;
 }
-.appearance-comparison .pin.selected:not(:focus-visible),
-.comparing .pin.selected:not(:focus-visible) {
+.appearance-comparison .pin.selected:not(:focus-visible) {
   opacity: 0;
   pointer-events: none;
 }
@@ -440,6 +439,9 @@ body:has(#reader:target) #app {
 .selected:not(.pin-with-camera) .pin-name,
 .pin:focus-visible .pin-name {
   display: block;
+}
+.comparing .pin.selected:not(:hover, :focus-visible) .pin-name {
+  display: none;
 }
 #divider {
   position: absolute;

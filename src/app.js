@@ -5,7 +5,7 @@ import { contact, suggestEditMail, suggestEditURL } from './contribute.js'
 import { copy } from './copy.js'
 import { allPlaces, editions, places, placeForEra, placesForEra, nearestObservation, normalized } from './catalog.js'
 import { escape as h, icon, illustration, placeIcon } from './markup.js'
-import { alternativeReading, churchReadings, defaultChurchReading, earlyBounds, editionView, hiddenSettlement, inscriptionReading, lidoMainlandAreaEditions, lidoMainlandOverview, northernLagoonOverview, readState, stateURL, torcelloHouseReading, waterLevels } from './state.js'
+import { alternativeReading, churchReadings, defaultChurchReading, defaultSurveySplit, earlyBounds, editionView, hiddenSettlement, inscriptionReading, lidoMainlandAreaEditions, lidoMainlandOverview, northernLagoonOverview, readState, stateURL, torcelloHouseReading, waterLevels } from './state.js'
 import { hasPeople, showPeople } from './people-switch.js'
 import { reconstructionNotes } from './reconstruction-notes.js'
 import { roofTerraceNotes } from './roof-terrace-notes.js'
@@ -307,12 +307,17 @@ function keepReadings() {
   const readings = /** @type {HTMLDetailsElement | null} */ ($('story').querySelector('details.readings'))
   if (readings) readings.open = readingsOpen
 }
+// Only the visible divider travels in the URL. Keep each view's last position while switching views.
+let surveySplit = defaultSurveySplit
+let citySplit = 50
 function divider(value) {
   state.split = Math.max(5, Math.min(95, value))
+  if (state.view === 'split') surveySplit = state.split
   $('divider').style.left = state.split + '%'
   const percent = Math.round(state.split)
   $('divider').setAttribute('aria-valuenow', String(percent))
   if (state.view === '3d' && state.todaySplit) {
+    citySplit = state.split
     $('divider').setAttribute('aria-valuetext', `${findEra().label} ${percent}%, ${t.today} ${100 - percent}%`)
   } else $('divider').removeAttribute('aria-valuetext')
   map?.applySplit(state.split)
@@ -680,6 +685,11 @@ function clearFrame() {
   state.frame = ''
   delete state.camera.fit
 }
+function setView(view) {
+  state.view = view
+  if (view !== '3d') state.todaySplit = false
+  if (view === 'split') state.split = surveySplit
+}
 function chooseEra(id, preview = false, compareFrom = '') {
   const era = eras.find(item => item.id === id)
   if (!era) return
@@ -701,7 +711,7 @@ function chooseEra(id, preview = false, compareFrom = '') {
   if (!state.area && !compareFrom && !list.some(place => place.id === state.place)) {
     state.place = nearestPlace(list, state.camera.center).id
   }
-  state.view = editionView(era, compareFrom ? 'today' : returningView || nextView)
+  setView(editionView(era, compareFrom ? 'today' : returningView || nextView))
   if (!preview) record(true)
   refresh()
 }
@@ -847,7 +857,7 @@ document.addEventListener('click', (event) => {
     return chooseEra('today')
   }
   if (button.id === 'split-today' || comparePlace) {
-    if (!state.todaySplit) state.split = 50
+    if (!state.todaySplit) state.split = citySplit
     state.todaySplit = comparePlace || !state.todaySplit
     record(true)
     refresh()
@@ -863,8 +873,7 @@ document.addEventListener('click', (event) => {
   if (button.dataset.mode || button.hasAttribute('data-source')) {
     if (state.compareFrom && button.dataset.mode === '3d') return
     const era = findEra()
-    state.view = button.dataset.mode || (era.mode === 'survey' ? 'historic' : era.mode === 'reconstruction' ? '3d' : era.mode)
-    if (state.view !== '3d') state.todaySplit = false
+    setView(button.dataset.mode || (era.mode === 'survey' ? 'historic' : era.mode === 'reconstruction' ? '3d' : era.mode))
     if (state.view === 'flat') state.camera = { ...state.camera, pitch: 0, bearing: 0 }
     record(true)
     refresh()
