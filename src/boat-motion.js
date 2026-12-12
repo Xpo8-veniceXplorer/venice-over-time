@@ -25,22 +25,23 @@ export const animateMinZoom = 16
 export const boatsAnimate = ({ grade, reducedMotion, hidden, zoom }) => !grade && !reducedMotion && !hidden && zoom >= animateMinZoom
 
 // A device that draws the city fewer times a second than this while the boats move, as one drawing in software does,
-// would be left too slow to use by redrawing it for them, so its boats keep still. The rate must fall short in two
-// windows of two seconds running, so that a long task or two on a capable device does not count against it.
+// would be left too slow to use by redrawing it for them, so its boats keep still. It is judged on the typical gap
+// between its frames over the last four seconds, so that a long task or two on a capable device does not count.
 export const minAnimatedRate = 12
-export const slowWindowMs = 2000
+export const slowWindowMs = 4000
 
 /**
- * Whether the boats are moving faster than this device can draw: fewer than `minAnimatedRate` frames a second in each
- * of the last two windows since they began moving on a settled map.
+ * Whether the boats are moving faster than this device can draw: after four seconds of moving on a settled map, the
+ * median gap between the frames drawn in the last four is longer than `minAnimatedRate` allows.
  * @param {number[]} frames The times of the frames drawn while settled, in milliseconds. @param {number} now
  * @param {number} settledAt When the boats last began moving on a settled map.
  */
 export function tooSlowToAnimate(frames, now, settledAt) {
-  if (now - settledAt < 2 * slowWindowMs) return false
-  const fewest = minAnimatedRate * slowWindowMs / 1000
-  const drawn = (/** @type {number} */ from) => frames.filter(time => time > from && time <= from + slowWindowMs).length
-  return drawn(now - 2 * slowWindowMs) < fewest && drawn(now - slowWindowMs) < fewest
+  if (now - settledAt < slowWindowMs) return false
+  const recent = frames.filter(time => time > now - slowWindowMs)
+  if (recent.length < 3) return true
+  const gaps = recent.slice(1).map((time, i) => time - recent[i]).sort((a, b) => a - b)
+  return gaps[Math.floor(gaps.length / 2)] > 1000 / minAnimatedRate
 }
 
 /** A stable share in [0, 1) from a boat's id, a different one for each salt. @param {string} id @param {number} [salt] */

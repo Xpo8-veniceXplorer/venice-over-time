@@ -161,12 +161,14 @@ test('boats keep still on a device that cannot draw them often enough once the m
   assert.equal(tooSlowToAnimate(every(200, 0, 5000), 5000, 0), true)
   // The first four seconds after the boats begin moving are not judged, nor a rate just at the limit.
   assert.equal(tooSlowToAnimate(every(200, 0, 3900), 3900, 0), false)
-  assert.equal(tooSlowToAnimate(every(1000 / minAnimatedRate, 0, 5000).map(time => time - 1), 5000, 0), false)
-  // A single long stall on a capable device, even straddling two windows, does not stop them.
-  for (const [from, until] of [[2000, 3700], [2500, 4200], [3000, 4700]]) {
-    const stalled = [...every(1000 / 60, 0, from), ...every(1000 / 60, until, 6000)]
-    for (let now = 4000; now <= 6000; now += 100) {
-      assert.equal(tooSlowToAnimate(stalled.filter(time => time <= now), now, 0), false, `${from}–${until} at ${now}`)
+  assert.equal(tooSlowToAnimate(every(1000 / minAnimatedRate - 1, 0, 5000), 5000, 0), false)
+  // A single long stall on a capable device, at 60 or at 15 frames a second, wherever it falls, does not stop them.
+  for (const rate of [60, 15]) {
+    for (const from of [1000, 2000, 2500, 3000, 4000]) {
+      const stalled = [...every(1000 / rate, 0, from), ...every(1000 / rate, from + 1700, 9000)]
+      for (let now = 4000; now <= 9000; now += 100) {
+        assert.equal(tooSlowToAnimate(stalled.filter(time => time <= now), now, 0), false, `${rate} fps, stall at ${from}, ${now}`)
+      }
     }
   }
 })

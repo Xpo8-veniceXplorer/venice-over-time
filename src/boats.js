@@ -382,7 +382,7 @@ ${rockChunks[2]}`)
     frame = requestAnimationFrame(tick)
     if (settled) {
       frames.push(now)
-      while (frames[0] <= now - 2 * slowWindowMs) frames.shift()
+      while (frames[0] <= now - slowWindowMs) frames.shift()
       if (tooSlowToAnimate(frames, now, settledAt)) {
         slowDevice = true
         gate()
