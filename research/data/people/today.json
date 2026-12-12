@@ -76,8 +76,8 @@
         "footprint": {
           "grade": "C",
           "reason": {
-            "en": "Standing at a basket or tub about 0.5 m across. The baskets are not measured. The sources show the work, not the size of its loads and tools, so the size is illustrative. C.",
-            "it": "In piedi davanti a una cesta o a un mastello largo circa 0,5 m. Le ceste non sono misurate. Le fonti mostrano il lavoro, non la misura dei carichi e degli attrezzi, perciò la misura è indicativa. C."
+            "en": "Standing at a basket or tub about 0.5 m across. The baskets are not measured. The sources show the work, not its loads and tools or how they were carried, so the load, the pose and their size are illustrative choices. C.",
+            "it": "In piedi davanti a una cesta o a un mastello largo circa 0,5 m. Le ceste non sono misurate. Le fonti mostrano il lavoro, non i carichi e gli attrezzi né come si portavano, perciò il carico, la posa e la loro misura sono scelte indicative. C."
           },
           "sourceIds": [
             "rialto-market"
@@ -95,14 +95,14 @@
           ]
         },
         "appearance": {
-          "grade": "C",
-          "reason": {
-            "en": "Present-day workwear. No dated colour photograph of these workers has been read, so the colours are illustrative. The sources show the work at this date, not its dress. C.",
-            "it": "Abiti da lavoro odierni. Nessuna fotografia a colori datata di questi lavoratori è stata letta, perciò i colori sono indicativi. Le fonti mostrano il lavoro a questa data, non i suoi abiti. C."
-          },
+          "grade": "D",
           "sourceIds": [
             "rialto-market"
-          ]
+          ],
+          "reason": {
+            "en": "Present-day workwear. No dated colour photograph of these workers has been read, so the colours are illustrative. The sources show only that the work was done at this date, so the dress is a placeholder. D.",
+            "it": "Abiti da lavoro odierni. Nessuna fotografia a colori datata di questi lavoratori è stata letta, perciò i colori sono indicativi. Le fonti mostrano solo che il lavoro si svolgeva a questa data, perciò l’abito è provvisorio. D."
+          }
         },
         "date": {
           "grade": "C",
@@ -147,8 +147,8 @@
         "footprint": {
           "grade": "C",
           "reason": {
-            "en": "Standing at a basket or tub about 0.5 m across. The baskets are not measured. The sources show the work, not the size of its loads and tools, so the size is illustrative. C.",
-            "it": "In piedi davanti a una cesta o a un mastello largo circa 0,5 m. Le ceste non sono misurate. Le fonti mostrano il lavoro, non la misura dei carichi e degli attrezzi, perciò la misura è indicativa. C."
+            "en": "Standing at a basket or tub about 0.5 m across. The baskets are not measured. The sources show the work, not its loads and tools or how they were carried, so the load, the pose and their size are illustrative choices. C.",
+            "it": "In piedi davanti a una cesta o a un mastello largo circa 0,5 m. Le ceste non sono misurate. Le fonti mostrano il lavoro, non i carichi e gli attrezzi né come si portavano, perciò il carico, la posa e la loro misura sono scelte indicative. C."
           },
           "sourceIds": [
             "pescaria",
@@ -167,15 +167,15 @@
           ]
         },
         "appearance": {
-          "grade": "C",
-          "reason": {
-            "en": "Present-day workwear. No dated colour photograph of these workers has been read, so the colours are illustrative. The sources show the work at this date, not its dress. C.",
-            "it": "Abiti da lavoro odierni. Nessuna fotografia a colori datata di questi lavoratori è stata letta, perciò i colori sono indicativi. Le fonti mostrano il lavoro a questa data, non i suoi abiti. C."
-          },
+          "grade": "D",
           "sourceIds": [
             "pescaria",
             "rialto-market"
-          ]
+          ],
+          "reason": {
+            "en": "Present-day workwear. No dated colour photograph of these workers has been read, so the colours are illustrative. The sources show only that the work was done at this date, so the dress is a placeholder. D.",
+            "it": "Abiti da lavoro odierni. Nessuna fotografia a colori datata di questi lavoratori è stata letta, perciò i colori sono indicativi. Le fonti mostrano solo che il lavoro si svolgeva a questa data, perciò l’abito è provvisorio. D."
+          }
         },
         "date": {
           "grade": "C",
@@ -221,8 +221,8 @@
         "footprint": {
           "grade": "C",
           "reason": {
-            "en": "Pushing a two-wheeled hand cart about 1.1 m long. The carts are not measured. The sources show the work, not the size of its loads and tools, so the size is illustrative. C.",
-            "it": "Spinge un carrello a due ruote lungo circa 1,1 m. I carrelli non sono misurati. Le fonti mostrano il lavoro, non la misura dei carichi e degli attrezzi, perciò la misura è indicativa. C."
+            "en": "Pushing a two-wheeled hand cart about 1.1 m long. The carts are not measured. The sources show the work, not its loads and tools or how they were carried, so the load, the pose and their size are illustrative choices. C.",
+            "it": "Spinge un carrello a due ruote lungo circa 1,1 m. I carrelli non sono misurati. Le fonti mostrano il lavoro, non i carichi e gli attrezzi né come si portavano, perciò il carico, la posa e la loro misura sono scelte indicative. C."
           },
           "sourceIds": [
             "porters-carts"
@@ -240,14 +240,14 @@
           ]
         },
         "appearance": {
-          "grade": "C",
-          "reason": {
-            "en": "Present-day workwear. No dated colour photograph of these workers has been read, so the colours are illustrative. The sources show the work at this date, not its dress. C.",
-            "it": "Abiti da lavoro odierni. Nessuna fotografia a colori datata di questi lavoratori è stata letta, perciò i colori sono indicativi. Le fonti mostrano il lavoro a questa data, non i suoi abiti. C."
-          },
+          "grade": "D",
           "sourceIds": [
             "porters-carts"
-          ]
+          ],
+          "reason": {
+            "en": "Present-day workwear. No dated colour photograph of these workers has been read, so the colours are illustrative. The sources show only that the work was done at this date, so the dress is a placeholder. D.",
+            "it": "Abiti da lavoro odierni. Nessuna fotografia a colori datata di questi lavoratori è stata letta, perciò i colori sono indicativi. Le fonti mostrano solo che il lavoro si svolgeva a questa data, perciò l’abito è provvisorio. D."
+          }
         },
         "date": {
           "grade": "C",
@@ -292,8 +292,8 @@
         "footprint": {
           "grade": "C",
           "reason": {
-            "en": "Pushing a two-wheeled hand cart about 1.1 m long. The carts are not measured. The sources show the work, not the size of its loads and tools, so the size is illustrative. C.",
-            "it": "Spinge un carrello a due ruote lungo circa 1,1 m. I carrelli non sono misurati. Le fonti mostrano il lavoro, non la misura dei carichi e degli attrezzi, perciò la misura è indicativa. C."
+            "en": "Pushing a two-wheeled hand cart about 1.1 m long. The carts are not measured. The sources show the work, not its loads and tools or how they were carried, so the load, the pose and their size are illustrative choices. C.",
+            "it": "Spinge un carrello a due ruote lungo circa 1,1 m. I carrelli non sono misurati. Le fonti mostrano il lavoro, non i carichi e gli attrezzi né come si portavano, perciò il carico, la posa e la loro misura sono scelte indicative. C."
           },
           "sourceIds": [
             "veritas-2016"
@@ -311,14 +311,14 @@
           ]
         },
         "appearance": {
-          "grade": "C",
-          "reason": {
-            "en": "Present-day workwear. No dated colour photograph of these workers has been read, so the colours are illustrative. The sources show the work at this date, not its dress. C.",
-            "it": "Abiti da lavoro odierni. Nessuna fotografia a colori datata di questi lavoratori è stata letta, perciò i colori sono indicativi. Le fonti mostrano il lavoro a questa data, non i suoi abiti. C."
-          },
+          "grade": "D",
           "sourceIds": [
             "veritas-2016"
-          ]
+          ],
+          "reason": {
+            "en": "Present-day workwear. No dated colour photograph of these workers has been read, so the colours are illustrative. The sources show only that the work was done at this date, so the dress is a placeholder. D.",
+            "it": "Abiti da lavoro odierni. Nessuna fotografia a colori datata di questi lavoratori è stata letta, perciò i colori sono indicativi. Le fonti mostrano solo che il lavoro si svolgeva a questa data, perciò l’abito è provvisorio. D."
+          }
         },
         "date": {
           "grade": "C",

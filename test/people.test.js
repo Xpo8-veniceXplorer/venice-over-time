@@ -47,8 +47,10 @@ for (const id of editions) {
       assert.ok(activity.form.heightM > 1.3 && activity.form.heightM < 2, key)
       for (const attribute of ['footprint', 'height', 'appearance', 'date']) {
         const { grade, reason, sourceIds } = activity.grades[attribute]
-        // People are no detailed site: every attribute is measured, depicted or inferred, with its reasoning.
-        assert.ok(['A', 'B', 'C'].includes(grade), `${id} ${key} ${attribute}: grade ${grade}`)
+        // Every attribute is measured, depicted or inferred, with its reasoning, except dress no source of the date shows,
+        // which is a placeholder.
+        assert.ok(['A', 'B', 'C', ...attribute === 'appearance' ? ['D'] : []].includes(grade), `${id} ${key} ${attribute}: grade ${grade}`)
+        if (grade === 'D') assert.match(reason.en, /placeholder/, `${id} ${key} ${attribute}`)
         assert.ok(bilingual(reason), `${id} ${key} ${attribute}`)
         for (const source of sourceIds) cited.add(source)
       }
