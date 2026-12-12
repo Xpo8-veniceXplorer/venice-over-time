@@ -3,16 +3,208 @@
   "edition": "1997",
   "key": "minor-islands/1997",
   "stage": "independent",
-  "status": "corrections-required",
-  "reviewer": "Independent final review · Minor islands (Claude Opus 5.5)",
+  "status": "passed",
+  "reviewer": "Independent final re-check · Minor islands (Claude Opus 5.5)",
   "date": "2026-12-12",
   "note": {
-    "en": "Corrections required: 7 of 100 checked attributes fail (7.0%). Two sampled outlines, on the Ottagono Alberoni and Sacca Sessola, do not appear in the 1994 and 2000 orthophotos. The San Lazzaro monastery, part of the detailed site, is graded D for height and appearance. The swimming pools of San Clemente and Sacca Sessola and Sacca Sessola’s channel postdate 1997.",
-    "it": "Correzioni richieste: 7 attributi verificati su 100 non superano la verifica (7,0%). Due sagome campionate, all’Ottagono Alberoni e a Sacca Sessola, non compaiono nelle ortofoto del 1994 e del 2000. Il monastero di San Lazzaro, parte del sito di dettaglio, ha grado D per altezza e aspetto. Le piscine di San Clemente e di Sacca Sessola e il canale di Sacca Sessola sono posteriori al 1997."
+    "en": "Passed on re-check of 134d5e6c4. The Ottagono Alberoni rampart outline and the Sacca Sessola quay building are out of the edition. San Lazzaro’s monastery, in the detailed site, grades height C at its 2008 LiDAR eaves of 7.83 m and appearance C from the regional catalogue record CRV-A_0001379. The pools of San Clemente and Sacca Sessola and Sacca Sessola’s channel are ground. Nits remain in the church card’s Italian and the build note.",
+    "it": "Superata alla riverifica di 134d5e6c4. La sagoma lungo il bastione dell’Ottagono Alberoni e l’edificio sulla banchina di Sacca Sessola sono fuori dall’edizione. Il monastero di San Lazzaro, nel sito di dettaglio, ha grado C per l’altezza, alla gronda LiDAR del 2008 di 7,83 m, e per l’aspetto, dalla scheda del catalogo regionale CRV-A_0001379. Le piscine di San Clemente e di Sacca Sessola e il canale di Sacca Sessola sono terreno. Restano dettagli nell’italiano della scheda della chiesa e nella nota della build."
   },
   "record": "/reviews/district-audits/minor-islands-1997-independent.json",
-  "reviewedHead": "adf427dcb53ecbbfe84df50d80750e6cc2eb82f6",
+  "reviewedHead": "134d5e6c42ee08fab85c3b0b5b8856efd9b8bd00",
   "bakedHead": "8ec876fa0886535b861bd61f6c371e60a778aaaa",
+  "rechecks": [
+    {
+      "run": "minor-islands-1997-recheck-134d5e6c",
+      "round": 2,
+      "date": "2026-12-12",
+      "reviewer": "Independent final re-check · Minor islands (Claude Opus 5.5)",
+      "reviewedHead": "134d5e6c42ee08fab85c3b0b5b8856efd9b8bd00",
+      "previousHead": "adf427dcb53ecbbfe84df50d80750e6cc2eb82f6",
+      "bakedHead": "068840ddd9d5971b452f5dfef6ce586cb6f37fc5",
+      "commitsReviewed": [
+        "a9dc988fe",
+        "85b458ef9",
+        "4f2f261bd",
+        "7c6224fbe",
+        "cf21a0856",
+        "068840ddd"
+      ],
+      "status": "passed",
+      "method": {
+        "en": "Re-check of the review of adf427dcb, under the plan’s rule to fix what failed, not the batch: only the features that failed in 1997, the observations with the same cause and the features the fix commits changed are re-checked; the rest of the sample stands, with no fresh draw. I read the fix commits a9dc988fe, 85b458ef9 and 4f2f261bd, the Today stock regrades 7c6224fbe and cf21a0856 and the re-bake 068840ddd. At both heads I decoded every changed z12–z16 building tile (walls, roofs and ridges), the changed roof chunks, public/city/revisions.geojson and the changed shore tiles, resolved each evidence key to its record and kept the minor islands’ features. I measured each dated surface against the base map’s z14 water on a 0.5–1 m grid, rendered each changed card with the reader’s featureCard in English and Italian, and opened a local production build of 134d5e6c4 in headless Chromium at close views of each changed site.",
+        "it": "Riverifica della verifica di adf427dcb, secondo la regola del piano di correggere ciò che non ha superato la verifica e non l’intero lotto: sono riverificati solo gli elementi che non hanno superato la verifica nel 1997, le osservazioni con la stessa causa e gli elementi modificati dai commit di correzione; il resto del campione resta valido, senza nuova estrazione. Ho letto i commit di correzione a9dc988fe, 85b458ef9 e 4f2f261bd, le riclassificazioni dello stock di Oggi 7c6224fbe e cf21a0856 e la rigenerazione 068840ddd. A entrambe le revisioni ho decodificato ogni tassello degli edifici modificato da z12 a z16 (muri, tetti e colmi), i blocchi dei tetti modificati, public/city/revisions.geojson e i tasselli di riva modificati, risolto ogni chiave di evidenza nella sua scheda e tenuto gli elementi delle isole minori. Ho misurato ogni superficie datata sull’acqua z14 della base con una griglia di 0,5–1 m, generato ogni scheda modificata con featureCard del lettore in inglese e in italiano, e aperto una build di produzione locale di 134d5e6c4 in Chromium headless con vedute ravvicinate di ogni sito modificato."
+      },
+      "results": [
+        {
+          "feature": "minor-islands bake",
+          "attribute": "all",
+          "decision": "pass",
+          "evidence": {
+            "en": "Between adf427dcb and 134d5e6c4 the minor islands’ 1997 walls change only as the fixes intend: the walls, roofs and ridges of island-ctrn-b8d364fe (the Ottagono Alberoni rampart) and island-ctrn-e1212def (the Sacca Sessola quay building) are gone from every tile and from roof chunks -2700_-9720 and -1080_-3240; island-ctrn-c0bd0d24 (the monastery) keeps its 7.83 m and outline and goes from height D and appearance D to C under a new island-height record; and the 105 other walls keep every property but point to the edition record, whose note now names the two outlines left out, the monastery and the pools. The revisions gain minor-islands-modern-pools-1997 (land, three polygons: the pools of San Clemente and Sacca Sessola and Sacca Sessola’s channel), and the shore tiles lose 62 m of kerb at San Clemente and 778 m at the channel and gain 28 m at its north mouth. Every other changed tile or chunk belongs to another area, and no city feature changed.",
+            "it": "Fra adf427dcb e 134d5e6c4 i muri del 1997 delle isole minori cambiano solo come vogliono le correzioni: muri, tetti e colmi di island-ctrn-b8d364fe (il bastione dell’Ottagono Alberoni) e di island-ctrn-e1212def (l’edificio sulla banchina di Sacca Sessola) scompaiono da ogni tassello e dai blocchi dei tetti -2700_-9720 e -1080_-3240; island-ctrn-c0bd0d24 (il monastero) mantiene i suoi 7,83 m e la sagoma e passa da altezza D e aspetto D a C con una nuova scheda island-height; e gli altri 105 muri mantengono ogni proprietà ma rinviano alla scheda dell’edizione, la cui nota nomina ora le due sagome escluse, il monastero e le piscine. Le revisioni acquistano minor-islands-modern-pools-1997 (terreno, tre poligoni: le piscine di San Clemente e di Sacca Sessola e il canale di Sacca Sessola), e i tasselli di riva perdono 62 m di riva a San Clemente e 778 m al canale e ne acquistano 28 m alla sua bocca nord. Ogni altro tassello o blocco modificato appartiene a un’altra area, e nessun elemento della città è cambiato."
+          }
+        },
+        {
+          "feature": "island-ctrn-b8d364fe-5910-45b4-b2e5-1f34d7c00a7c",
+          "attribute": "date",
+          "decision": "pass",
+          "evidence": {
+            "en": "Passes. The outline is out of editions.1997.keep (109 IDs to 107, with the quay building), and no 1997 tile or roof chunk draws it. The 1997 view of the Ottagono Alberoni shows its ground with only the separate outline island-ctrn-13d7bdde, unchanged since the review. The edition record names the rampart outline among the ruins left out, in both languages.",
+            "it": "Supera la verifica. La sagoma è fuori da editions.1997.keep (da 109 a 107 ID, con l’edificio della banchina), e nessun tassello o blocco dei tetti del 1997 la disegna. La veduta del 1997 dell’Ottagono Alberoni mostra il suo terreno con la sola sagoma distinta island-ctrn-13d7bdde, invariata dalla verifica. La scheda dell’edizione nomina la sagoma del bastione fra i ruderi esclusi, in entrambe le lingue."
+          }
+        },
+        {
+          "feature": "island-ctrn-e1212def-aa7d-4991-8616-1614bac08a8c",
+          "attribute": "date",
+          "decision": "pass",
+          "evidence": {
+            "en": "Passes. The quay building is out of the keep list, and its wall, roof, ridge and 1997 roof batch are gone. It stands Today, where the 2012 orthophoto shows it. The edition record names it among the later buildings left out, in both languages.",
+            "it": "Supera la verifica. L’edificio della banchina è fuori dall’elenco, e muro, tetto, colmo e blocco dei tetti del 1997 sono scomparsi. Sta Oggi, dove lo mostra l’ortofoto del 2012. La scheda dell’edizione lo nomina fra gli edifici successivi esclusi, in entrambe le lingue."
+          }
+        },
+        {
+          "feature": "island-ctrn-c0bd0d24-82ff-4ade-8d3a-cfa1319b9f0b",
+          "attribute": "height",
+          "decision": "pass",
+          "evidence": {
+            "en": "Passes. The wall keeps 7.83 m and now grades it C from its own heights entry: the 2008 LiDAR eaves proxy over 567 paired 2 m cells, which matches the Today stock (lidarCells 567, height C), carried back eleven years with the orthophotos of 1994 and 2000. I reopened CRV-A_0001379 (national catalogue 0500242312): it gives a main block of two levels, ground and first floor, a south corner of three, hipped roofs (a padiglione) of clay pantiles (coppi in laterizio), the vestibule dated 1496 and the cession to Mekhitar of 8 September 1717, as the card says. The card heads the wall “Building with a height from a dated source”; English and Italian agree.",
+            "it": "Supera la verifica. Il muro mantiene 7,83 m e ha ora grado C dalla sua voce di altezza: l’indicatore di gronda LiDAR del 2008 su 567 celle appaiate di 2 m, che corrisponde allo stock di Oggi (lidarCells 567, altezza C), riportato indietro di undici anni con le ortofoto del 1994 e del 2000. Ho riaperto CRV-A_0001379 (catalogo generale 0500242312): dà un corpo principale di due livelli, piano terra e primo piano, un angolo sud di tre, tetti a padiglione in coppi di laterizio, il vestibolo datato 1496 e la cessione a Mechitar dell’8 settembre 1717, come dice la scheda. La scheda intitola il muro «Edificio con un’altezza da una fonte datata»; inglese e italiano concordano."
+          },
+          "measurements": {
+            "heightM": 7.83,
+            "lidarCells": 567,
+            "record": "CRV-A_0001379"
+          }
+        },
+        {
+          "feature": "island-ctrn-c0bd0d24-82ff-4ade-8d3a-cfa1319b9f0b",
+          "attribute": "appearance",
+          "decision": "pass",
+          "evidence": {
+            "en": "Passes. The heights entry’s new appearance grade (scripts/period_city/islands.py, 4f2f261bd) gives C from CRV-A_0001379 and the orthophotos of 1994 and 2000, which show the same roofs, and the card’s appearance row says so and that the walls are plain with no house façade, as Today. The detailed site carries no D.",
+            "it": "Supera la verifica. Il nuovo grado d’aspetto della voce di altezza (scripts/period_city/islands.py, 4f2f261bd) dà C da CRV-A_0001379 e dalle ortofoto del 1994 e del 2000, che mostrano gli stessi tetti, e la riga dell’aspetto della scheda lo dice, insieme al fatto che i muri sono semplici e senza facciata di casa, come Oggi. Il sito di dettaglio non porta alcun D."
+          }
+        },
+        {
+          "feature": "osm-way-396951764",
+          "attribute": "date",
+          "decision": "pass",
+          "evidence": {
+            "en": "Passes. minor-islands-modern-pools-1997 draws ground over all 231 m² of San Clemente’s pool (way 396951764); its 62 m of kerb leaves the shore tiles, and the close view shows lawn where Today shows the pool. Before c. 1886 the pool lies inside San Clemente’s fills, lagoon at those dates.",
+            "it": "Supera la verifica. minor-islands-modern-pools-1997 disegna terreno su tutti i 231 m² della piscina di San Clemente (elemento 396951764); i suoi 62 m di riva escono dai tasselli di riva, e la veduta ravvicinata mostra prato dove Oggi mostra la piscina. Prima del 1886 circa la piscina sta dentro le colmate di San Clemente, laguna a quelle date."
+          },
+          "measurements": {
+            "poolM2": 231,
+            "coveredM2": 231,
+            "shoreKerbRemovedM": 62
+          }
+        },
+        {
+          "feature": "osm-way-1293099354",
+          "attribute": "date",
+          "decision": "pass",
+          "evidence": {
+            "en": "Passes. minor-islands-modern-pools-1997 draws ground over all 193 m² of Sacca Sessola’s pool (way 1293099354). In c. 1863 the island’s made ground already covers it.",
+            "it": "Supera la verifica. minor-islands-modern-pools-1997 disegna terreno su tutti i 193 m² della piscina di Sacca Sessola (elemento 1293099354). Nel 1863 circa la copre già il terreno di riporto dell’isola."
+          },
+          "measurements": {
+            "poolM2": 193,
+            "coveredM2": 193
+          }
+        },
+        {
+          "feature": "osm-way-1292917322",
+          "attribute": "date",
+          "decision": "pass",
+          "evidence": {
+            "en": "Passes. minor-islands-modern-pools-1997 draws ground over all 3,938 m² of the channel and its side basin (way 1292917322). The shore tiles lose 778 m of the channel’s kerb and gain 28 m where the ground closes its north mouth on the shore, and the close view shows unbroken ground where Today shows the channel.",
+            "it": "Supera la verifica. minor-islands-modern-pools-1997 disegna terreno su tutti i 3.938 m² del canale e del suo bacino laterale (elemento 1292917322). I tasselli di riva perdono 778 m di riva del canale e ne acquistano 28 dove il terreno chiude la sua bocca nord sulla riva, e la veduta ravvicinata mostra terreno continuo dove Oggi mostra il canale."
+          },
+          "measurements": {
+            "channelM2": 3938,
+            "coveredM2": 3938,
+            "shoreKerbRemovedM": 778,
+            "shoreKerbAddedM": 28
+          }
+        },
+        {
+          "feature": "osm-way-616959748",
+          "attribute": "date",
+          "decision": "pass",
+          "evidence": {
+            "en": "Santa Cristina’s pool stays water in 1997, as the edition record now says. The 1994 and 2000 orthophotos, which I reopened, both show it in its paved surround, and the close view shows it as water.",
+            "it": "La piscina di Santa Cristina resta acqua nel 1997, come dice ora la scheda dell’edizione. Le ortofoto del 1994 e del 2000, che ho riaperto, la mostrano entrambe nel suo bordo pavimentato, e la veduta ravvicinata la mostra come acqua."
+          }
+        }
+      ],
+      "remainingFailures": [],
+      "nits": [
+        {
+          "id": "MI-1997-N1",
+          "record": "src/minor-islands-evidence.js, churchEvidence and carried(); San Lazzaro’s church card in 1913, 1997 and Today",
+          "finding": {
+            "en": "The church card’s Italian footprint row reads “La sagoma cartografata della chiesa attuale, riportato al 1913” (1997, “a oggi” Today): carried() gives a masculine participle after a feminine noun. It predates this round; the “1729 circa” fix changed the same function.",
+            "it": "La riga della sagoma nella scheda italiana della chiesa legge «La sagoma cartografata della chiesa attuale, riportato al 1913» (1997, «a oggi» per Oggi): carried() dà un participio maschile dopo un nome femminile. Precede questo giro; la correzione «1729 circa» ha modificato la stessa funzione."
+          },
+          "fix": {
+            "en": "Make carried() return both genders, or reword the row, for example “riportata al 1913”, in each edition that draws the church.",
+            "it": "Far restituire a carried() entrambi i generi, o riformulare la riga, per esempio «riportata al 1913», in ogni edizione che disegna la chiesa."
+          }
+        },
+        {
+          "id": "MI-1997-N2",
+          "record": "research/notes/city/minor-islands-build.md, the paragraph on San Lazzaro’s monastery (line 52)",
+          "finding": {
+            "en": "The build note still says the input cannot give a building its own appearance grade, so the monastery keeps the edition’s D until the schema allows one. Since 4f2f261bd the input does, and the monastery is C.",
+            "it": "La nota della build dice ancora che i dati non possono dare a un edificio un proprio grado d’aspetto, perciò il monastero conserva il D dell’edizione finché lo schema non lo consenta. Da 4f2f261bd i dati lo consentono, e il monastero ha grado C."
+          },
+          "fix": {
+            "en": "Say that the monastery’s own entry gives appearance C from CRV-A_0001379 and the orthophotos of 1994 and 2000.",
+            "it": "Dire che la voce propria del monastero dà l’aspetto C da CRV-A_0001379 e dalle ortofoto del 1994 e del 2000."
+          }
+        },
+        {
+          "id": "MI-1997-N3",
+          "record": "minor-islands-1997-independent.json, observations",
+          "finding": {
+            "en": "The review’s nit on storey-rule and type-median heights at D where the 2008 LiDAR covers the island was outside the fixes and was not re-checked; it stands as recorded.",
+            "it": "Il dettaglio della verifica sulle altezze a D dalla regola dei piani o dalla mediana del tipo dove il LiDAR del 2008 copre l’isola era fuori dalle correzioni e non è stato riverificato; resta come registrato."
+          },
+          "fix": {
+            "en": "As recorded in the review.",
+            "it": "Come registrato nella verifica."
+          }
+        }
+      ],
+      "visual": {
+        "browser": "Chromium 159.0.8154.6 headless via Playwright",
+        "viewport": {
+          "width": 1280,
+          "height": 800
+        },
+        "pageLoads": 7,
+        "consoleErrors": 0,
+        "pageErrors": 0,
+        "failedRequests": 0,
+        "externalRequests": 0,
+        "cameraPaths": [
+          "/?era=1997&place=arsenale&view=3d&cam=12.45805%2C45.50885%2C18%2C20%2C0",
+          "/?era=1997&place=arsenale&view=3d&cam=12.45805%2C45.50885%2C18%2C0%2C0",
+          "/?era=1997&place=arsenale&view=3d&cam=12.33496%2C45.41029%2C18%2C30%2C0",
+          "/?era=1997&place=arsenale&view=3d&cam=12.32%2C45.4049%2C16.8%2C0%2C0",
+          "/?era=1997&place=arsenale&view=3d&cam=12.3215%2C45.4072%2C18%2C45%2C180",
+          "/?era=1997&place=arsenale&view=3d&cam=12.307%2C45.348%2C17.6%2C45%2C135",
+          "/?era=1997&place=arsenale&view=3d&cam=12.36185%2C45.41253%2C17.4%2C58%2C270"
+        ],
+        "note": {
+          "en": "San Clemente’s pool is lawn and Sacca Sessola is unbroken ground with no pool or channel, while Santa Cristina’s pool is water. The Ottagono Alberoni carries only its one remaining outline, Sacca Sessola’s north quay is clear, and the monastery stands round its cloister on San Lazzaro. No console error, page error, failed request or request outside the local server in any view. Screenshots stayed in the system temp folder.",
+          "it": "La piscina di San Clemente è prato e Sacca Sessola è terreno continuo senza piscina né canale, mentre la piscina di Santa Cristina è acqua. L’Ottagono Alberoni porta solo la sagoma che vi resta, la banchina nord di Sacca Sessola è libera, e il monastero sta attorno al suo chiostro a San Lazzaro. Nessun errore di console o di pagina, nessuna richiesta fallita o esterna al server locale in alcuna inquadratura. Le schermate sono rimaste nella cartella temporanea di sistema."
+        }
+      },
+      "decision": "passed"
+    }
+  ],
   "method": {
     "en": "One independent pass on the pinned head adf427dcb, after the last re-bake of the tiles and roofscape at 8ec876fa0. Decoded the published z16 wall tiles at slot 6, kept the features with island_area minor-islands and deduplicated them by building_id. Drew the first 12 of the 108 ordinary walls in the SHA-256 order of auditPlan in scripts/evidence-audit.mjs, run minor-islands/1997/adf427dcb. Checked every landmark model, dated surface and island ground the edition draws in the area against the register, the event list and the cited sources, and read each card through featureEvidence and the reader’s featureCard in English and Italian. Compared wall outlines and base-map water with the national orthophotos of 1994, 2000, 2006 and 2012 and the regional AGEA orthophoto of 2024. Viewed the fixed overview, crossing and three landmark orbits, with close views, in a local production build in headless Chromium.",
     "it": "Un solo passaggio indipendente sulla revisione fissata adf427dcb, dopo l’ultima rigenerazione dei tasselli e dei tetti a 8ec876fa0. Sono stati decodificati i tasselli murari z16 pubblicati alla posizione 6, tenuti gli elementi con island_area minor-islands ed eliminati i duplicati per building_id. Sono stati estratti i primi 12 dei 108 muri ordinari nell’ordine SHA-256 di auditPlan in scripts/evidence-audit.mjs, esecuzione minor-islands/1997/adf427dcb. Ogni modello di monumento, superficie datata e terreno insulare che l’edizione disegna nell’area è stato verificato su registro, elenco degli eventi e fonti citate, e ogni scheda è stata letta con featureEvidence e con featureCard del lettore in inglese e in italiano. Sagome dei muri e acque della base sono state confrontate con le ortofoto nazionali del 1994, 2000, 2006 e 2012 e con l’ortofoto regionale AGEA del 2024. Le viste fisse d’insieme, di attraversamento e le tre orbite del monumento, con viste ravvicinate, sono state esaminate nella build di produzione locale con Chromium headless."
@@ -771,12 +963,12 @@
     }
   },
   "registryEntry": {
-    "status": "corrections-required",
-    "reviewer": "Independent final review · Minor islands (Claude Opus 5.5)",
+    "status": "passed",
+    "reviewer": "Independent final re-check · Minor islands (Claude Opus 5.5)",
     "date": "2026-12-12",
     "note": {
-      "en": "Corrections required: 7 of 100 checked attributes fail (7.0%). Two sampled outlines, on the Ottagono Alberoni and Sacca Sessola, do not appear in the 1994 and 2000 orthophotos. The San Lazzaro monastery, part of the detailed site, is graded D for height and appearance. The swimming pools of San Clemente and Sacca Sessola and Sacca Sessola’s channel postdate 1997.",
-      "it": "Correzioni richieste: 7 attributi verificati su 100 non superano la verifica (7,0%). Due sagome campionate, all’Ottagono Alberoni e a Sacca Sessola, non compaiono nelle ortofoto del 1994 e del 2000. Il monastero di San Lazzaro, parte del sito di dettaglio, ha grado D per altezza e aspetto. Le piscine di San Clemente e di Sacca Sessola e il canale di Sacca Sessola sono posteriori al 1997."
+      "en": "Passed on re-check of 134d5e6c4. The Ottagono Alberoni rampart outline and the Sacca Sessola quay building are out of the edition. San Lazzaro’s monastery, in the detailed site, grades height C at its 2008 LiDAR eaves of 7.83 m and appearance C from the regional catalogue record CRV-A_0001379. The pools of San Clemente and Sacca Sessola and Sacca Sessola’s channel are ground. Nits remain in the church card’s Italian and the build note.",
+      "it": "Superata alla riverifica di 134d5e6c4. La sagoma lungo il bastione dell’Ottagono Alberoni e l’edificio sulla banchina di Sacca Sessola sono fuori dall’edizione. Il monastero di San Lazzaro, nel sito di dettaglio, ha grado C per l’altezza, alla gronda LiDAR del 2008 di 7,83 m, e per l’aspetto, dalla scheda del catalogo regionale CRV-A_0001379. Le piscine di San Clemente e di Sacca Sessola e il canale di Sacca Sessola sono terreno. Restano dettagli nell’italiano della scheda della chiesa e nella nota della build."
     },
     "record": "/reviews/district-audits/minor-islands-1997-independent.json"
   }

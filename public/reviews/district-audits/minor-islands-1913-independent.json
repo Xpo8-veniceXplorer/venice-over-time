@@ -3,16 +3,177 @@
   "edition": "1913",
   "key": "minor-islands/1913",
   "stage": "independent",
-  "status": "corrections-required",
-  "reviewer": "Independent final review · Minor islands (Claude Opus 5.5)",
+  "status": "passed",
+  "reviewer": "Independent final re-check · Minor islands (Claude Opus 5.5)",
   "date": "2026-12-12",
   "note": {
-    "en": "Corrections required: 6 of 34 checked attributes fail (17.6%). San Lazzaro’s ground in the detailed site is graded D for position and outline, and the four modern water features of c. 1886 are still drawn. Both bell towers and San Lazzaro’s church pass.",
-    "it": "Correzioni richieste: 6 attributi verificati su 34 non superano la verifica (17,6%). Il suolo di San Lazzaro nel sito di dettaglio ha grado D per posizione e contorno, e le quattro acque moderne del 1886 circa sono ancora disegnate. Entrambi i campanili e la chiesa di San Lazzaro superano la verifica."
+    "en": "Passed on re-check of 134d5e6c4. San Lazzaro’s ground in the detailed site now grades position and outline C, its drawn 17,014 m² within 1% of the 16,970 m² of 1912. The four modern water features, the pools of San Clemente, Sacca Sessola and Santa Cristina and Sacca Sessola’s channel, are ground. One nit remains in the Italian of San Lazzaro’s church card.",
+    "it": "Superata alla riverifica di 134d5e6c4. Il suolo di San Lazzaro nel sito di dettaglio ha ora grado C per posizione e contorno, con i 17.014 m² disegnati entro l’1% dei 16.970 m² del 1912. Le quattro acque moderne, le piscine di San Clemente, Sacca Sessola e Santa Cristina e il canale di Sacca Sessola, sono terreno. Resta un dettaglio nell’italiano della scheda della chiesa di San Lazzaro."
   },
   "record": "/reviews/district-audits/minor-islands-1913-independent.json",
-  "reviewedHead": "adf427dcb53ecbbfe84df50d80750e6cc2eb82f6",
+  "reviewedHead": "134d5e6c42ee08fab85c3b0b5b8856efd9b8bd00",
   "bakedHead": "8ec876fa0886535b861bd61f6c371e60a778aaaa",
+  "rechecks": [
+    {
+      "run": "minor-islands-1913-recheck-134d5e6c",
+      "round": 2,
+      "date": "2026-12-12",
+      "reviewer": "Independent final re-check · Minor islands (Claude Opus 5.5)",
+      "reviewedHead": "134d5e6c42ee08fab85c3b0b5b8856efd9b8bd00",
+      "previousHead": "adf427dcb53ecbbfe84df50d80750e6cc2eb82f6",
+      "bakedHead": "068840ddd9d5971b452f5dfef6ce586cb6f37fc5",
+      "commitsReviewed": [
+        "a9dc988fe",
+        "85b458ef9",
+        "4f2f261bd",
+        "7c6224fbe",
+        "cf21a0856",
+        "068840ddd"
+      ],
+      "status": "passed",
+      "method": {
+        "en": "Re-check of the review of adf427dcb, under the plan’s rule to fix what failed, not the batch: only the features that failed in 1913, the observations with the same cause and the features the fix commits changed are re-checked; the rest of the sample stands, with no fresh draw. I read the fix commits a9dc988fe, 85b458ef9 and 4f2f261bd, the Today stock regrades 7c6224fbe and cf21a0856 and the re-bake 068840ddd. At both heads I decoded every changed z12–z16 building tile (walls, roofs and ridges), the changed roof chunks, public/city/revisions.geojson and the changed shore tiles, resolved each evidence key to its record and kept the minor islands’ features. I measured each dated surface against the base map’s z14 water on a 0.5–1 m grid, rendered each changed card with the reader’s featureCard in English and Italian, and opened a local production build of 134d5e6c4 in headless Chromium at close views of each changed site.",
+        "it": "Riverifica della verifica di adf427dcb, secondo la regola del piano di correggere ciò che non ha superato la verifica e non l’intero lotto: sono riverificati solo gli elementi che non hanno superato la verifica nel 1913, le osservazioni con la stessa causa e gli elementi modificati dai commit di correzione; il resto del campione resta valido, senza nuova estrazione. Ho letto i commit di correzione a9dc988fe, 85b458ef9 e 4f2f261bd, le riclassificazioni dello stock di Oggi 7c6224fbe e cf21a0856 e la rigenerazione 068840ddd. A entrambe le revisioni ho decodificato ogni tassello degli edifici modificato da z12 a z16 (muri, tetti e colmi), i blocchi dei tetti modificati, public/city/revisions.geojson e i tasselli di riva modificati, risolto ogni chiave di evidenza nella sua scheda e tenuto gli elementi delle isole minori. Ho misurato ogni superficie datata sull’acqua z14 della base con una griglia di 0,5–1 m, generato ogni scheda modificata con featureCard del lettore in inglese e in italiano, e aperto una build di produzione locale di 134d5e6c4 in Chromium headless con vedute ravvicinate di ogni sito modificato."
+      },
+      "results": [
+        {
+          "feature": "minor-islands bake",
+          "attribute": "all",
+          "decision": "pass",
+          "evidence": {
+            "en": "Between adf427dcb and 134d5e6c4 the minor islands draw no wall or roof in 1913, and no building tile, roof chunk or ridge of theirs changes. The revisions gain minor-islands-modern-pools-1913 (land, four polygons: the pools of Santa Cristina, San Clemente and Sacca Sessola and Sacca Sessola’s channel), and the shore tiles lose the kerbs of the pools of Santa Cristina (40 m) and San Clemente (62 m) and 778 m of the channel’s, and gain 28 m at the channel’s north mouth; the San Lazzaro surface keeps its geometry, and only its grades and note change. Every other changed shore segment lies at the Certosa and Sant’Andrea or at Torcello, the Sant’Erasmo and Burano–Torcello fixes, and no city feature changed. Nothing else changed.",
+            "it": "Fra adf427dcb e 134d5e6c4 le isole minori non disegnano alcun muro o tetto nel 1913, e nessun loro tassello degli edifici, blocco dei tetti o colmo cambia. Le revisioni acquistano minor-islands-modern-pools-1913 (terreno, quattro poligoni: le piscine di Santa Cristina, San Clemente e Sacca Sessola e il canale di Sacca Sessola), e i tasselli di riva perdono le rive delle piscine di Santa Cristina (40 m) e di San Clemente (62 m) e 778 m di quelle del canale, e ne acquistano 28 m alla bocca nord del canale; la superficie di San Lazzaro mantiene la sua geometria, e cambiano solo i gradi e la nota. Ogni altro tratto di riva modificato sta alla Certosa e a Sant’Andrea o a Torcello, correzioni di Sant’Erasmo e di Burano–Torcello, e nessun elemento della città è cambiato. Nient’altro è cambiato."
+          }
+        },
+        {
+          "feature": "minor-islands-san-lazzaro-fills-1913",
+          "attribute": "position",
+          "decision": "pass",
+          "evidence": {
+            "en": "Passes. The surface now grades position and outline C, with its reasoning in both languages: both are inferred from the 16,970 m² Harutyunyan and Samuelyan give for 1912 and from where their account places the fills, the drawn land measures 17,014 m², and the shore’s exact line is left unresolved. I measured 16,998 m² of land on a 0.5 m grid (today’s base land less the dated water), 0.2% over the dated area. The grade-D rule for detailed sites is met.",
+            "it": "Supera la verifica. La superficie ha ora grado C per posizione e contorno, con la motivazione in entrambe le lingue: entrambi sono dedotti dai 16.970 m² che Harutyunyan e Samuelyan danno per il 1912 e da dove il loro resoconto colloca le colmate, il terreno disegnato misura 17.014 m², e l’andamento esatto della riva resta da accertare. Ho misurato 16.998 m² di terra su una griglia di 0,5 m (la terra odierna della base meno l’acqua datata), lo 0,2% oltre l’area datata. La regola del grado D per i siti di dettaglio è rispettata."
+          },
+          "measurements": {
+            "cardDrawnM2": 17014,
+            "measuredM2": 16998,
+            "datedM2": 16970
+          }
+        },
+        {
+          "feature": "minor-islands-san-lazzaro-fills-1913",
+          "attribute": "footprint",
+          "decision": "pass",
+          "evidence": {
+            "en": "Passes for the same reason: the outline is C, its area within 1% of the dated 16,970 m².",
+            "it": "Supera la verifica per lo stesso motivo: il contorno ha grado C, con l’area entro l’1% dei 16.970 m² datati."
+          }
+        },
+        {
+          "feature": "minor-islands-san-lazzaro-fills-1913",
+          "attribute": "note (Italian)",
+          "decision": "fixed",
+          "evidence": {
+            "en": "The Italian note now writes thousands with a point (16.970 and 17.014 m²), as the review’s nit asked.",
+            "it": "La nota italiana scrive ora le migliaia con il punto (16.970 e 17.014 m²), come chiedeva il dettaglio della verifica."
+          }
+        },
+        {
+          "feature": "osm-way-616959748",
+          "attribute": "date",
+          "decision": "pass",
+          "evidence": {
+            "en": "Passes. minor-islands-modern-pools-1913 draws ground over all 96 m² of Santa Cristina’s pool (OpenStreetMap way 616959748) on a 1 m grid, the pool’s 40 m of kerb leaves the shore tiles, and the close view shows bare ground where the pool is. The card says the layer labelled 1994 is the earliest image of the pool read; I reopened the 1994 and 2000 orthophotos, which both show it in its paved surround, so 1997 rightly keeps it as water. English and Italian agree.",
+            "it": "Supera la verifica. minor-islands-modern-pools-1913 disegna terreno su tutti i 96 m² della piscina di Santa Cristina (elemento OpenStreetMap 616959748) su una griglia di 1 m, i 40 m di riva della piscina escono dai tasselli di riva, e la veduta ravvicinata mostra terreno nudo dove sta la piscina. La scheda dice che lo strato intitolato 1994 è la prima immagine letta della piscina; ho riaperto le ortofoto del 1994 e del 2000, che la mostrano entrambe nel suo bordo pavimentato, perciò il 1997 la tiene giustamente come acqua. Inglese e italiano concordano."
+          },
+          "measurements": {
+            "poolM2": 96,
+            "coveredM2": 96,
+            "shoreKerbRemovedM": 40
+          }
+        },
+        {
+          "feature": "osm-way-396951764",
+          "attribute": "date",
+          "decision": "pass",
+          "evidence": {
+            "en": "Passes. minor-islands-modern-pools-1913 draws ground over all 231 m² of San Clemente’s pool (way 396951764); its 62 m of kerb leaves the shore tiles, and the close view shows ground where Today shows the pool. Before c. 1886 the pool lies inside San Clemente’s fills, lagoon at those dates.",
+            "it": "Supera la verifica. minor-islands-modern-pools-1913 disegna terreno su tutti i 231 m² della piscina di San Clemente (elemento 396951764); i suoi 62 m di riva escono dai tasselli di riva, e la veduta ravvicinata mostra terreno dove Oggi mostra la piscina. Prima del 1886 circa la piscina sta dentro le colmate di San Clemente, laguna a quelle date."
+          },
+          "measurements": {
+            "poolM2": 231,
+            "coveredM2": 231,
+            "shoreKerbRemovedM": 62
+          }
+        },
+        {
+          "feature": "osm-way-1293099354",
+          "attribute": "date",
+          "decision": "pass",
+          "evidence": {
+            "en": "Passes. minor-islands-modern-pools-1913 draws ground over all 193 m² of Sacca Sessola’s pool (way 1293099354). In c. 1863 the island’s made ground already covers it.",
+            "it": "Supera la verifica. minor-islands-modern-pools-1913 disegna terreno su tutti i 193 m² della piscina di Sacca Sessola (elemento 1293099354). Nel 1863 circa la copre già il terreno di riporto dell’isola."
+          },
+          "measurements": {
+            "poolM2": 193,
+            "coveredM2": 193
+          }
+        },
+        {
+          "feature": "osm-way-1292917322",
+          "attribute": "date",
+          "decision": "pass",
+          "evidence": {
+            "en": "Passes. minor-islands-modern-pools-1913 draws ground over all 3,938 m² of the channel and its side basin (way 1292917322). The shore tiles lose 778 m of the channel’s kerb and gain 28 m where the ground closes its north mouth on the shore, and the close view shows unbroken ground where Today shows the channel.",
+            "it": "Supera la verifica. minor-islands-modern-pools-1913 disegna terreno su tutti i 3.938 m² del canale e del suo bacino laterale (elemento 1292917322). I tasselli di riva perdono 778 m di riva del canale e ne acquistano 28 dove il terreno chiude la sua bocca nord sulla riva, e la veduta ravvicinata mostra terreno continuo dove Oggi mostra il canale."
+          },
+          "measurements": {
+            "channelM2": 3938,
+            "coveredM2": 3938,
+            "shoreKerbRemovedM": 778,
+            "shoreKerbAddedM": 28
+          }
+        }
+      ],
+      "remainingFailures": [],
+      "nits": [
+        {
+          "id": "MI-1913-N1",
+          "record": "src/minor-islands-evidence.js, churchEvidence and carried(); San Lazzaro’s church card in 1913, 1997 and Today",
+          "finding": {
+            "en": "The church card’s Italian footprint row reads “La sagoma cartografata della chiesa attuale, riportato al 1913” (1997, “a oggi” Today): carried() gives a masculine participle after a feminine noun. It predates this round; the “1729 circa” fix changed the same function.",
+            "it": "La riga della sagoma nella scheda italiana della chiesa legge «La sagoma cartografata della chiesa attuale, riportato al 1913» (1997, «a oggi» per Oggi): carried() dà un participio maschile dopo un nome femminile. Precede questo giro; la correzione «1729 circa» ha modificato la stessa funzione."
+          },
+          "fix": {
+            "en": "Make carried() return both genders, or reword the row, for example “riportata al 1913”, in each edition that draws the church.",
+            "it": "Far restituire a carried() entrambi i generi, o riformulare la riga, per esempio «riportata al 1913», in ogni edizione che disegna la chiesa."
+          }
+        }
+      ],
+      "visual": {
+        "browser": "Chromium 159.0.8154.6 headless via Playwright",
+        "viewport": {
+          "width": 1280,
+          "height": 800
+        },
+        "pageLoads": 4,
+        "consoleErrors": 0,
+        "pageErrors": 0,
+        "failedRequests": 0,
+        "externalRequests": 0,
+        "cameraPaths": [
+          "/?era=1913&place=arsenale&view=3d&cam=12.45805%2C45.50885%2C18%2C20%2C0",
+          "/?era=1913&place=arsenale&view=3d&cam=12.45805%2C45.50885%2C18%2C0%2C0",
+          "/?era=1913&place=arsenale&view=3d&cam=12.32%2C45.4049%2C16.8%2C0%2C0",
+          "/?era=1913&place=arsenale&view=3d&cam=12.36185%2C45.41253%2C17.4%2C58%2C150"
+        ],
+        "note": {
+          "en": "Santa Cristina’s pool is bare ground, Sacca Sessola is unbroken ground without its pool or channel, and San Lazzaro stands on its ground of 1912 with the church and Mekhitar’s bell tower. No console error, page error, failed request or request outside the local server in any view. Screenshots stayed in the system temp folder.",
+          "it": "La piscina di Santa Cristina è terreno nudo, Sacca Sessola è terreno continuo senza piscina né canale, e San Lazzaro sta sul suo terreno del 1912 con la chiesa e il campanile di Mechitar. Nessun errore di console o di pagina, nessuna richiesta fallita o esterna al server locale in alcuna inquadratura. Le schermate sono rimaste nella cartella temporanea di sistema."
+        }
+      },
+      "decision": "passed"
+    }
+  ],
   "method": {
     "en": "One independent pass on the pinned head adf427dcb, after the last re-bake of the tiles and roofscape at 8ec876fa0. Decoded the published z16 wall tiles at slot 5, kept the features with island_area minor-islands and deduplicated them by building_id. The edition draws no island wall, so the ordinary sample is empty. Checked every landmark model, dated surface and island ground the edition draws in the area against the register, the event list and the cited sources, and read each card through featureEvidence and the reader’s featureCard in English and Italian. Compared wall outlines and base-map water with the national orthophotos of 1994, 2000, 2006 and 2012 and the regional AGEA orthophoto of 2024. Viewed the fixed overview, crossing and three landmark orbits, with close views, in a local production build in headless Chromium.",
     "it": "Un solo passaggio indipendente sulla revisione fissata adf427dcb, dopo l’ultima rigenerazione dei tasselli e dei tetti a 8ec876fa0. Sono stati decodificati i tasselli murari z16 pubblicati alla posizione 5, tenuti gli elementi con island_area minor-islands ed eliminati i duplicati per building_id. L’edizione non disegna alcun muro insulare, perciò il campione ordinario è vuoto. Ogni modello di monumento, superficie datata e terreno insulare che l’edizione disegna nell’area è stato verificato su registro, elenco degli eventi e fonti citate, e ogni scheda è stata letta con featureEvidence e con featureCard del lettore in inglese e in italiano. Sagome dei muri e acque della base sono state confrontate con le ortofoto nazionali del 1994, 2000, 2006 e 2012 e con l’ortofoto regionale AGEA del 2024. Le viste fisse d’insieme, di attraversamento e le tre orbite del monumento, con viste ravvicinate, sono state esaminate nella build di produzione locale con Chromium headless."
@@ -611,12 +772,12 @@
     }
   },
   "registryEntry": {
-    "status": "corrections-required",
-    "reviewer": "Independent final review · Minor islands (Claude Opus 5.5)",
+    "status": "passed",
+    "reviewer": "Independent final re-check · Minor islands (Claude Opus 5.5)",
     "date": "2026-12-12",
     "note": {
-      "en": "Corrections required: 6 of 34 checked attributes fail (17.6%). San Lazzaro’s ground in the detailed site is graded D for position and outline, and the four modern water features of c. 1886 are still drawn. Both bell towers and San Lazzaro’s church pass.",
-      "it": "Correzioni richieste: 6 attributi verificati su 34 non superano la verifica (17,6%). Il suolo di San Lazzaro nel sito di dettaglio ha grado D per posizione e contorno, e le quattro acque moderne del 1886 circa sono ancora disegnate. Entrambi i campanili e la chiesa di San Lazzaro superano la verifica."
+      "en": "Passed on re-check of 134d5e6c4. San Lazzaro’s ground in the detailed site now grades position and outline C, its drawn 17,014 m² within 1% of the 16,970 m² of 1912. The four modern water features, the pools of San Clemente, Sacca Sessola and Santa Cristina and Sacca Sessola’s channel, are ground. One nit remains in the Italian of San Lazzaro’s church card.",
+      "it": "Superata alla riverifica di 134d5e6c4. Il suolo di San Lazzaro nel sito di dettaglio ha ora grado C per posizione e contorno, con i 17.014 m² disegnati entro l’1% dei 16.970 m² del 1912. Le quattro acque moderne, le piscine di San Clemente, Sacca Sessola e Santa Cristina e il canale di Sacca Sessola, sono terreno. Resta un dettaglio nell’italiano della scheda della chiesa di San Lazzaro."
     },
     "record": "/reviews/district-audits/minor-islands-1913-independent.json"
   }
