@@ -1,0 +1,33 @@
+[
+  {
+    "path": "research/data/early-1120.json",
+    "title": {
+      "en": "Venice c. 1120",
+      "it": "Venezia intorno al 1120"
+    },
+    "summary": {
+      "en": "Machine-readable packet for the proposed c1120 edition, in the shape of the c. 1000 and c. 1100 packet: the window it shows (about 1116–1120), dated written anchors with primary records and grades, landmark states at c. 1100 and c. 1120 with notes for c. 1160, a c. 1100 and c. 1120 status for 70 churches with a coordinate and its derivation for each of the 48 churches the built-ground rules select by id (parish cores of medieval-edges.json, which derive from OpenStreetMap, 1808 register parcels from the EPFL edition, or coordinates already in the atlas), the built-ground rules, the Gradenigo canal front of 1051 carried from the c. 1050 packet, the household rule, house parameters, the terrain changes, what the scene shows of the fires of 1106, 1117 and 1120, what must not appear, the bilingual edition title and note, the contested readings and the open items. It is under ODbL because it copies parish-core coordinates derived from OpenStreetMap.",
+      "it": "Pacchetto leggibile dalla macchina per l’edizione proposta c1120, nella forma del pacchetto sul 1000 e il 1100: la finestra che mostra (intorno al 1116–1120), riferimenti scritti datati con documenti primari e gradi, stato dei monumenti nel 1100 e nel 1120 circa con note per il 1160, uno stato al 1100 e al 1120 circa per 70 chiese con una coordinata e la sua derivazione per ciascuna delle 48 chiese selezionate per identificativo dalle regole sull’area edificata (nuclei parrocchiali di medieval-edges.json, derivati da OpenStreetMap, particelle del catasto del 1808 nell’edizione EPFL o coordinate già presenti nell’atlante), le regole sull’area edificata, il fronte sul canale dei Gradenigo del 1051 ripreso dal pacchetto del 1050 circa, la regola dei nuclei familiari, i parametri delle case, i cambiamenti del terreno, ciò che la scena mostra degli incendi del 1106, del 1117 e del 1120, ciò che non deve comparire, titolo e nota bilingui dell’edizione, le letture discusse e le questioni aperte. È sotto ODbL perché riprende coordinate di nuclei parrocchiali derivate da OpenStreetMap."
+    },
+    "editions": [
+      "c1100",
+      "c1200"
+    ],
+    "areas": [
+      "rivoalto",
+      "northern-lagoon",
+      "lido-mainland-edge"
+    ],
+    "places": [
+      "basilica-di-san-marco",
+      "campanile-di-san-marco",
+      "palazzo-ducale",
+      "ponte-di-rialto",
+      "arsenale",
+      "san-pietro-di-castello",
+      "early-murano",
+      "early-malamocco"
+    ],
+    "licence": "ODbL-1.0"
+  }
+]
