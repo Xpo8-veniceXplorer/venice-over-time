@@ -11,7 +11,23 @@
       "en": "Read chapters 1–2 and 7 of Dadà and Negrelli (eds) 2025 and take the phase plans, levels and core logs.",
       "it": "Leggere i capitoli 1-2 e 7 di Dadà e Negrelli (a cura di) 2025 e ricavarne le piante di fase, le quote e le stratigrafie dei carotaggi."
     },
-    "notes": ["research/notes/early/pre1000/rialto-archaeology.md", "research/notes/early/gaps-archaeology-rialto.md"]
+    "notes": ["research/notes/early/pre1000/rialto-archaeology.md", "research/notes/early/gaps-archaeology-rialto.md"],
+    "work": {
+      "checked": "2026-12-11",
+      "result": {
+        "en": "The preview and the glass study identify campaigns, trenches and phases. The ground-penetrating radar, sections and continuous cores still need checking.",
+        "it": "Anteprima e studio dei vetri identificano campagne, saggi e fasi. Restano da leggere georadar, sezioni e carotaggi continui."
+      },
+      "next": {
+        "en": "Acquire chapters 1–2 and 7 and correlate the plan, elevation datum, GPR anomalies and natural-to-made-ground contacts.",
+        "it": "Acquisire i capp. 1–2 e 7 e correlare pianta, datum altimetrico, anomalie georadar e contatti fra terreno naturale e riporti."
+      },
+      "sources": [
+        "https://www.insegnadelgiglio.it/wp-content/uploads/2026/05/anteprima-MONOARC-162-LIBRO.pdf",
+        "https://www.insegnadelgiglio.it/prodotto/olivolo-archeologia-alle-origini-di-venezia/",
+        "https://doi.org/10.1007/s12520-025-02317-0"
+      ]
+    }
   },
   {
     "id": "pre1000-rialto-archaeology-piazza-campaign",
@@ -25,7 +41,22 @@
       "en": "The Soprintendenza's publication of the campaign, with radiocarbon dates of the burials, mortar dates of the walls and trench plans.",
       "it": "La pubblicazione della campagna da parte della Soprintendenza, con le datazioni al radiocarbonio delle sepolture, quelle delle malte dei muri e le piante dei saggi."
     },
-    "notes": ["research/notes/early/pre1000/rialto-archaeology.md", "research/notes/early/gaps-archaeology-rialto.md"]
+    "notes": ["research/notes/early/pre1000/rialto-archaeology.md", "research/notes/early/gaps-archaeology-rialto.md"],
+    "work": {
+      "checked": "2026-12-11",
+      "result": {
+        "en": "The San Geminiano burials, cemetery in front of the basilica, walls and tower are distinct contexts. Their announced dates apply only to their own contexts.",
+        "it": "Sepolture di San Geminiano, cimitero davanti alla basilica, muri e torre sono contesti distinti. Le cronologie annunciate non sono trasferibili da un contesto all'altro."
+      },
+      "next": {
+        "en": "Obtain the campaign's trench plans, burial IDs with dates, and mortar and timber samples keyed to the walls and tower.",
+        "it": "Acquisire piante dei saggi, identificativi e date delle tombe e campioni di malta e legno associati a muri e torre."
+      },
+      "sources": [
+        "http://www.soprintendenza.venezia.beniculturali.it/it/events/novita-dagli-scavi-archeologici-in-piazza-san-marco-a-venezia",
+        "https://www.archeomedia.net/venezia-archeologia-in-piazza-san-marco/"
+      ]
+    }
   },
   {
     "id": "pre1000-rialto-archaeology-unpublished-reports",
@@ -39,7 +70,22 @@
       "en": "The Soprintendenza's reports and the published chapters by Valle (ex-Cinema San Marco, 2022), Bortoletto and Asta (San Polo 1777, NAVe 3) and Bortoletto (Archeologia Veneta 32 and 34), with plans and levels.",
       "it": "Le relazioni depositate in Soprintendenza e i contributi editi di Valle (ex cinema San Marco, 2022), Bortoletto e Asta (San Polo 1777, NAVe 3) e Bortoletto (Archeologia Veneta 32 e 34), con piante e quote."
     },
-    "notes": ["research/notes/early/pre1000/rialto-archaeology.md", "research/notes/early/gaps-archaeology-rialto.md"]
+    "notes": ["research/notes/early/pre1000/rialto-archaeology.md", "research/notes/early/gaps-archaeology-rialto.md"],
+    "work": {
+      "checked": "2026-12-11",
+      "result": {
+        "en": "The synthesis identifies trenches and individual stretches of fill. Consistently surveyed plans and heights are still needed to reconstruct the surfaces in use.",
+        "it": "La sintesi identifica i saggi e descrive singoli tratti di riporto. Mancano piante e quote omogenee per ricostruire le superfici utilizzate."
+      },
+      "next": {
+        "en": "Retrieve Valle 2022, NAVe 3 San Polo 1777, Archeologia Veneta 32/34 and the seven original site reports. Compare the excavated occupation lengths and date ranges by unit.",
+        "it": "Recuperare Valle 2022, NAVe 3 San Polo 1777, Archeologia Veneta 32/34 e le sette relazioni originali. Confrontare estensione e date delle superfici d'uso per US."
+      },
+      "sources": [
+        "https://ateneoveneto.org/wp-content/uploads/2023/06/Fozzati-Bortoletto.pdf",
+        "https://static.cambridge.org/content/id/urn:cambridge.org:id:article:S0003598X1800159X/resource/name/S0003598X1800159Xsup001.pdf"
+      ]
+    }
   },
   {
     "id": "pre1000-rialto-archaeology-ninth-century-land",
@@ -53,7 +99,21 @@
       "en": "Georeference and trace both maps, with the method behind Gelichi's 2020 figure, and compare them with the dated sites.",
       "it": "Georeferenziare e ridisegnare le due carte, insieme al metodo su cui si basa la figura di Gelichi del 2020, e confrontarle con i siti datati."
     },
-    "notes": ["research/notes/early/pre1000/rialto-archaeology.md", "research/notes/early/gaps-archaeology-ground-and-buildings.md"]
+    "notes": ["research/notes/early/pre1000/rialto-archaeology.md", "research/notes/early/gaps-archaeology-ground-and-buildings.md"],
+    "work": {
+      "checked": "2026-12-11",
+      "result": {
+        "en": "The Ammerman reproduction has been measured by land class. Gelichi's map still needs its own registration and comparison with natural surfaces.",
+        "it": "La riproduzione di Ammerman è stata stimata per classi. La carta di Gelichi richiede una registrazione distinta e un controllo sui suoli naturali."
+      },
+      "next": {
+        "en": "Register full versions of both figures on comparable controls, reconstruct Gelichi's surface inputs and compare the overlap to dated natural ground and dated reclamation separately.",
+        "it": "Registrare le due figure integrali sugli stessi controlli, ricostruire gli input della superficie di Gelichi e confrontare separatamente terreno naturale e bonifiche datati."
+      },
+      "sources": [
+        "https://doi.org/10.1484/J.JUA.5.121531"
+      ]
+    }
   },
   {
     "id": "pre1000-rialto-archaeology-density",
@@ -67,6 +127,23 @@
       "en": "An excavated or published house cluster of the 9th–11th century in the city, with plot widths and the share of open ground, or the publication of the Malibran house phase.",
       "it": "Un gruppo di case dei secoli IX-XI scavato o pubblicato in città, con larghezza dei lotti e quota di spazi aperti, oppure la pubblicazione della fase abitativa del Malibran."
     },
-    "notes": ["research/notes/early/pre1000/rialto-archaeology.md", "research/notes/early/gaps-archaeology-rialto.md"]
+    "notes": ["research/notes/early/pre1000/rialto-archaeology.md", "research/notes/early/gaps-archaeology-rialto.md"],
+    "work": {
+      "checked": "2026-12-11",
+      "result": {
+        "en": "A house and courtyard at Ca’ Vendramin and open-air uses at Priuli Manfrin document individual plots. The proportions of built and open ground in the Rialto archipelago at c. 840 and c. 1000 require continuous ninth- to eleventh-century occupation plans.",
+        "it": "Una casa con corte a Ca’ Vendramin e gli usi all’aperto a Priuli Manfrin documentano singoli lotti. Per misurare le quote di terreno edificato e scoperto nell’arcipelago realtino attorno all’840 e al 1000 servono piante continue dell’occupazione fra IX e XI secolo."
+      },
+      "next": {
+        "en": "Obtain the Malibran domestic phase or another continuous ninth- to eleventh-century group of plots. Measure both built and open areas within the observed boundaries for the relevant phases.",
+        "it": "Acquisire la fase abitativa del Malibran o altri lotti contigui fra IX e XI secolo. Misurare sia la superficie edificata sia quella scoperta entro i limiti osservati per le fasi pertinenti."
+      },
+      "sources": [
+        "https://hdl.handle.net/11577/3499594",
+        "https://doi.org/10.5281/zenodo.10643179",
+        "https://iris.unive.it/bitstream/10278/5112087/1/2022%20Per-aquam-ad-astra_Calaon%202022.pdf",
+        "https://doi.org/10.1484/J.JUA.5.121531"
+      ]
+    }
   }
 ]

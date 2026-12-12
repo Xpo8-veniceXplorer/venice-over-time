@@ -55,6 +55,63 @@ const earlyCityAnchors = {
     'palazzo-ducale': anchor('Ducal enclosure', 'Recinto ducale', 'structure'),
     'basilica-di-san-marco': anchor('First church of San Marco', 'Prima chiesa di San Marco', 'structure'),
   },
+  c1000: {
+    'ponte-di-rialto': {
+      ...anchor('Rialto forum', 'Foro di Rialto', 'locator', {
+        text: {
+          en: 'John the Deacon names the Rialto forum by 942–959. From a deed of 1112, Dorigo places it between San Bartolomeo and Santi Apostoli, on the left bank near the later bridge. In 976 a slaughter market lay on the far bank. No bridge crossed the Grand Canal: the first dates from 1173 or about 1180. The forum’s extent and form remain unknown.',
+          it: 'Giovanni Diacono nomina il foro di Rialto entro il 942–959. Sulla base di un atto del 1112, Dorigo lo colloca tra San Bartolomeo e Santi Apostoli, sulla riva sinistra presso il futuro ponte. Nel 976 un mercato della carne si trovava sulla riva opposta. Nessun ponte attraversava il Canal Grande: il primo risale al 1173 o al 1180 circa. Estensione e forma del foro restano ignote.',
+        },
+        source: 'Wladimiro Dorigo · Medieval buildings',
+        url: 'https://www.treccani.it/enciclopedia/le-espressioni-d-arte-gli-edifici_(Storia-di-Venezia)/',
+      }),
+      // The pin stands on the forum's open ground (rialto-forum in research/data/early-rivoalto.json), which Dorigo places,
+      // not at the later bridge in the Grand Canal, and opens the forum's record.
+      coordinate: [12.33718, 45.43902],
+      coordinateSource: 'https://www.treccani.it/enciclopedia/le-espressioni-d-arte-gli-edifici_(Storia-di-Venezia)/',
+      recordId: 'rialto-forum',
+    },
+    'palazzo-ducale': anchor('Ducal castle', 'Castello ducale', 'structure', {
+      text: {
+        en: 'The ducal castle on the basin burned in the revolt of 976. Pietro I Orseolo had it repaired at his own cost, with San Marco. Its walls and towers faced the brolo, the later Piazzetta. Its plan and height remain uncertain.',
+        it: 'Il castello ducale sul bacino bruciò nella rivolta del 976. Pietro I Orseolo lo fece restaurare a proprie spese, insieme a San Marco. Mura e torri guardavano verso il brolo, la futura Piazzetta. Pianta e altezza restano incerte.',
+      },
+    }),
+    'basilica-di-san-marco': anchor('First church of San Marco', 'Prima chiesa di San Marco', 'structure', {
+      text: {
+        en: 'The first church of San Marco burned in 976 with the palace, San Teodoro, Santa Maria Zobenigo and about 300 houses. Pietro I Orseolo had it repaired at his own cost. Its plan, height and roof around 1000 remain uncertain.',
+        it: 'La prima chiesa di San Marco bruciò nel 976 con il palazzo, San Teodoro, Santa Maria Zobenigo e circa 300 case. Pietro I Orseolo la fece restaurare a proprie spese. Pianta, altezza e copertura intorno al Mille restano incerte.',
+      },
+    }),
+  },
+  c1100: {
+    'ponte-di-rialto': {
+      ...anchor('Rialto market', 'Mercato di Rialto', 'locator', {
+        text: {
+          en: 'By 1100 a market of shops stood on the Rialto bank, on Gradenigo and Aurio land, round San Giovanni Elemosinario. The Gradenigo division of 1051 lists its shops, and in 1097 the Aurio brothers gave a row of them to the doge and people. Dorigo gives the first market block as about 89 × 71 m. No bridge crossed the Grand Canal: the first dates from 1173 or about 1180. The number and layout of the stalls remain unknown.',
+          it: 'Entro il 1100 sulla riva di Rialto sorgeva un mercato di botteghe, su terre Gradenigo e Aurio, attorno a San Giovanni Elemosinario. La divisione Gradenigo del 1051 ne elenca le botteghe, e nel 1097 i fratelli Aurio ne donarono una fila al doge e al popolo. Dorigo indica per il primo isolato del mercato circa 89 × 71 m. Nessun ponte attraversava il Canal Grande: il primo risale al 1173 o al 1180 circa. Numero e disposizione delle bancarelle restano ignoti.',
+        },
+        source: 'Wladimiro Dorigo · Medieval buildings',
+        url: 'https://www.treccani.it/enciclopedia/le-espressioni-d-arte-gli-edifici_(Storia-di-Venezia)/',
+      }),
+      // The pin stands in the market block (rialto-market-block in research/data/early-c1100-sites.json) and opens its record.
+      coordinate: [12.334988, 45.438595],
+      coordinateSource: 'https://www.treccani.it/enciclopedia/le-espressioni-d-arte-gli-edifici_(Storia-di-Venezia)/',
+      recordId: 'rialto-market-block',
+    },
+    'palazzo-ducale': anchor('Ducal castle', 'Castello ducale', 'structure', {
+      text: {
+        en: 'The old castle of the doges still stands on the basin beside the new San Marco. MUVE calls it the 10th-century Old Castle, and Dorigo reads the inner wall of the Piazzetta portico as its west wall. Its plan and height remain uncertain.',
+        it: 'Il vecchio castello dei dogi sorge ancora sul bacino accanto al nuovo San Marco. Il MUVE lo chiama Castello Vecchio del X secolo, e Dorigo legge il muro interno del portico della Piazzetta come il suo muro occidentale. Pianta e altezza restano incerte.',
+      },
+    }),
+    'basilica-di-san-marco': anchor('Contarini basilica of San Marco', 'Basilica contariniana di San Marco', 'structure', {
+      text: {
+        en: 'Doge Domenico Contarini began the new church by tradition in 1063, and it was consecrated in 1094. It survives as the core of today’s basilica. Around 1100 its brick was bare and its domes low; the marble skin, the raised domes and the horses came later.',
+        it: 'Il doge Domenico Contarini iniziò la nuova chiesa secondo la tradizione nel 1063, ed essa fu consacrata nel 1094. Sopravvive come nucleo della basilica attuale. Intorno al 1100 i mattoni erano a vista e le cupole basse; il rivestimento marmoreo, le cupole rialzate e i cavalli vennero più tardi.',
+      },
+    }),
+  },
   c1200: {
     'ponte-di-rialto': anchor('Rialto crossing on boats', 'Passaggio di Rialto su barche', 'structure', {
       ...medievalBridge,
@@ -137,9 +194,9 @@ function buildPlaceLists(locale) {
       if (!entry) return medieval && (medievalCityPlaces.includes(place.id) ||
         (era.id === 'c1346' && gothicCityPlaces.includes(place.id))) ? [place] : []
 
-      const { name, type, observation } = entry
+      const { name, type, observation, ...placement } = entry
       return [{
-        ...place, name: name[locale], type, aliases: [],
+        ...place, ...placement, name: name[locale], type, aliases: [],
         district: medieval ? place.district : 'Rivoalto',
         observations: [{
           year: era.year, title: name, text: { en: era.depiction, it: era.depictionIt },
@@ -151,7 +208,8 @@ function buildPlaceLists(locale) {
     const lagoon = earlyPlaces.flatMap((place) => {
       // The medieval atlas uses its own cathedral record at this coordinate.
       if (medieval && place.id === 'early-olivolo') return []
-      const observation = place.observations.findLast(({ year }) => year <= era.year)
+      // An observation with an `until` year describes no later edition.
+      const observation = place.observations.findLast(({ year, until }) => year <= era.year && !(until < era.year))
       if (!observation) return []
 
       const entry = { ...place, district: locale === 'it' ? place.districtIt : place.district, observations: [observation] }

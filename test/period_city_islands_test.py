@@ -12,7 +12,7 @@ import unittest
 from unittest.mock import patch
 
 from shapely import transform, union_all
-from shapely.geometry import Point, Polygon, box, mapping, shape
+from shapely.geometry import MultiLineString, MultiPolygon, Point, Polygon, box, mapping, shape
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
 from period_city import islands  # noqa: E402
@@ -21,6 +21,8 @@ from period_city.slots import SLOT, SLOTS  # noqa: E402
 GRADES = dict(position='C', footprint='C', height='C', roof='C', appearance='D', date='C')
 SOURCE = [dict(id='dated-plan', title='A dated plan', url='https://example.org/plan')]
 NOTE = dict(en='A dated plan shows the block.', it='Una pianta datata mostra l’isolato.')
+# A building's own height, given by a source of its entry.
+HEIGHT = dict(metres=20.0, grade='C', note=NOTE, sources=['dated-plan'])
 
 
 def entry(**changes):
@@ -33,6 +35,18 @@ class DatedInput(unittest.TestCase):
         self.assertEqual(sorted(inputs), sorted(islands.AREAS))
         self.assertTrue(islands.restricted_sources())
         self.assertTrue(all(set(data['editions']) <= set(islands.INPUT_EDITIONS) for data in inputs.values()))
+        self.assertEqual(sorted(inputs['murano']['editions']), sorted(islands.INPUT_EDITIONS))
+        # The reader's copy without geometry is the bake's own (src/island-evidence.js), and expanding it gives back each
+        # edition's note, grades, sources and surfaces, each surface with its own label, note and grades.
+        self.assertEqual((islands.INPUTS / 'reader-inputs.json').read_text(), islands.reader_inputs(inputs, path=None))
+        reader = json.loads((islands.INPUTS / 'reader-inputs.json').read_text())
+        for area, data in inputs.items():
+            for era, entry in data['editions'].items():
+                slim = reader[area]['editions'][era]
+                self.assertEqual([reader[area]['sources'][i] for i in slim['sources']], entry['sources'], f'{area}/{era}')
+                self.assertEqual([reader[area]['surfaces'][i] for i in slim.get('surfaces', [])],
+                                 [{key: value for key, value in item.items() if key != 'geometry'} for item in entry.get('surfaces', [])],
+                                 f'{area}/{era}')
 
     def test_burano_torcello_holds_ordinary_buildings_before_1997_and_dates_its_land(self):
         # The register holds every ordinary building from 1500 to 1913: those editions keep named landmarks only.
@@ -40,6 +54,8 @@ class DatedInput(unittest.TestCase):
         self.assertEqual(sorted(entries), sorted(islands.INPUT_EDITIONS))
         for era in ('1500', 'c1729', '1846', 'c1863', 'c1886', '1913'):
             self.assertNotIn('builtExtent', entries[era], era)
+            # No open dated source bounds Burano's or Mazzorbo's fabric at block scale either (review round 1 of #429).
+            self.assertNotIn('blockGroups', entries[era], era)
             self.assertTrue(1 <= len(entries[era]['keep']) <= 4, era)
             # The canal dug through Santa Caterina's island in 1927 is land until then; in 1500 a locator marks San
             # Martino's undescribed church.
@@ -113,6 +129,45 @@ class DatedInput(unittest.TestCase):
             islands.validate(dict(bad, sites={'tower': {'clearance': site['tower']['clearance'], 'height': 53}}), 'burano-torcello',
                              islands.context('burano-torcello', islands.area_polygons(), set(), set()))
 
+    def sant_erasmo(self):
+        """The sant-erasmo input's editions and its stock outlines in the metric frame."""
+        with gzip.open(islands.STOCK, 'rt') as source:
+            stock = [item for item in json.load(source)['features'] if item['properties']['area'] == 'sant-erasmo']
+        return islands.load_inputs()['sant-erasmo'], {item['properties']['id']: islands.project(shape(item['geometry'])) for item in stock}
+
+    def test_the_certosa_has_dated_ground_and_no_modern_outline_before_today(self):
+        # Before PR #392 the bake drew six modern outlines on the west of the Certosa from 1500 to 1913. The monastery's
+        # footprint is held and no present outline on the island has a dated match (research/notes/registers/islands-sant-erasmo.md).
+        data, outlines = self.sant_erasmo()
+        certosa = islands.project(shape(next(item['geometry'] for item in json.loads((islands.DATA / 'production-areas.geojson').read_text())['features']
+                                             if item['properties']['name'] == 'La Certosa')))
+        on_certosa = [identifier for identifier, outline in outlines.items() if certosa.covers(outline.representative_point())]
+        self.assertGreater(len(on_certosa), 40)
+        for identifier in on_certosa:
+            self.assertEqual(islands.standing_slots(data['editions'], identifier, outlines[identifier].representative_point()),
+                             [SLOT['today']], identifier)
+        for era in islands.INPUT_EDITIONS:
+            ground = [islands.project(shape(item['geometry'])) for item in data['editions'][era]['surfaces'] if item['id'] == 'certosa-ground']
+            self.assertTrue(len(ground) == 1 and ground[0].buffer(1).covers(certosa), era)
+
+    def test_sant_erasmo_draws_no_ordinary_building_and_its_sites_clear_their_stock(self):
+        # The register ties no farm, house or work to a present outline before Today, so every outline is held. The named
+        # structures and the fort are their own models from the editions their sources support.
+        data, outlines = self.sant_erasmo()
+        for identifier, outline in outlines.items():
+            self.assertEqual(islands.standing_slots(data['editions'], identifier, outline.representative_point()), [SLOT['today']], identifier)
+        first = {'forte-sant-andrea': 'c1729', 'tezon-grande': 'c1729', 'torre-massimiliana': '1846', 'ridotto-nuovo-casemate': '1846',
+                 'sant-erasmo-church': '1997'}
+        for site, era in first.items():
+            self.assertEqual([edition for edition in islands.INPUT_EDITIONS if site in data['editions'][edition].get('landmarks', {})],
+                             [edition for edition in islands.INPUT_EDITIONS if SLOT[edition] >= SLOT[era]], site)
+        # Each site's clearance holds the stock outlines its model draws, so the stock does not draw them Today.
+        clearance = islands.clearances(islands.load_inputs())['sant-erasmo']
+        for identifier in ('island-ctrn-94a8cbf2-32d2-43c5-a889-c42cafc18ab7', 'island-osm-way-959080482', 'island-osm-way-959080483',
+                           'island-ctrn-4fa337be-6b09-45ec-bd2a-4b8cf35e188e', 'island-ctrn-5d9e6dae-1e62-4336-9172-52abe701fa56',
+                           'island-ctrn-89dff16c-d55e-4c9f-8619-0c1ec026daa6', 'island-ctrn-4e774c80-d8fa-4ddb-9735-b9941c10346d'):
+            self.assertLess(outlines[identifier].difference(clearance).area, islands.MIN_AREA, identifier)
+
     def test_without_input_an_outline_stands_only_in_today(self):
         self.assertEqual(islands.standing_slots({}, 'island-ctrn-a', Point(0, 0)), [SLOT['today']])
 
@@ -139,6 +194,7 @@ class DatedInput(unittest.TestCase):
     def test_validation_accepts_a_complete_entry_on_its_own_area(self):
         murano = mapping(box(12.350, 45.455, 12.355, 45.458))
         valid = dict(area='murano', editions={'1846': entry(builtExtent=murano, keep=['island-ctrn-a'], height={'rule': 'today'},
+                                                             heights={'island-ctrn-a': HEIGHT},
                                                              surfaces=[dict(id='sacca', kind='water', geometry=murano,
                                                                             label=NOTE, note=NOTE, grades=dict(GRADES, roof='N'))],
                                                              landmarks={'murano-donato': 'present'})})
@@ -174,6 +230,21 @@ class DatedInput(unittest.TestCase):
             (dict(area='murano', editions={'1846': entry(builtExtent=dict(type='Point', coordinates=[12.35, 45.45]))}),
              'builtExtent must be'),
             (dict(area='murano', editions={'1846': entry(keep='island-ctrn-a')}), 'keep must be a list'),
+            (dict(area='murano', editions={'1846': entry(heights={'island-ctrn-a': 20})}), 'heights must map'),
+            (dict(area='murano', editions={'1846': entry(heights={'island-ctrn-a': dict(HEIGHT, metres='20 m')})}), 'heights must map'),
+            # An overflowing literal such as 1e309 parses as infinity, which is no height.
+            (dict(area='murano', editions={'1846': entry(heights={'island-ctrn-a': dict(HEIGHT, metres=json.loads('1e309'))})}),
+             'heights must map'),
+            (dict(area='murano', editions={'1846': entry(heights={'island-ctrn-a': dict(HEIGHT, metres=float('nan'))})}), 'heights must map'),
+            (dict(area='murano', editions={'1846': entry(heights={'island-ctrn-a': dict(HEIGHT, grade='E')})}), 'heights must map'),
+            (dict(area='murano', editions={'1846': entry(heights={'island-ctrn-a': dict(HEIGHT, sources=['elsewhere'])})}), 'heights must map'),
+            (dict(area='murano', editions={'1846': entry(heights={'island-ctrn-a': dict(HEIGHT, note={'en': 'x'})})}), 'heights must map'),
+            (dict(area='murano', editions={'1846': entry(heights={'island-ctrn-elsewhere': HEIGHT})}), 'heights names IDs outside'),
+            # Malformed source lists are reported, not raised as a TypeError (review round 2, S10).
+            (dict(area='murano', editions={'1846': entry(sources=None, heights={'island-ctrn-a': HEIGHT})}), 'cite its sources'),
+            (dict(area='murano', editions={'1846': entry(sources=None, heights={'island-ctrn-a': HEIGHT})}), 'heights must map'),
+            (dict(area='murano', editions={'1846': entry(heights={'island-ctrn-a': dict(HEIGHT, sources=[{'id': 'dated-plan'}])})}),
+             'heights must map'),
             (dict(area='murano', editions={'1846': entry(landmarks=['murano-donato'])}), 'landmarks must map'),
             (dict(area='murano', editions={'1846': entry(remove=['island-ctrn-elsewhere'])}), 'outside the murano stock'),
             (dict(area='murano', editions={'1846': entry(builtExtent=mapping(box(12.40, 45.48, 12.42, 45.49)))}),
@@ -215,6 +286,37 @@ class DatedInput(unittest.TestCase):
         self.assertTrue(house.difference(water).area >= islands.MIN_AREA)
         self.assertEqual([part.wkt for part in drawn if not part.intersects(burano)], [])
 
+    def test_a_building_s_own_height_replaces_the_rule_with_its_grade_and_reasoning(self):
+        lido = max(islands.area_polygons()['lido'], key=lambda polygon: polygon.area)
+        centre = lido.representative_point()
+        house = box(centre.x - 10, centre.y - 10, centre.x + 10, centre.y + 10)
+        props = dict(id='island-osm-way-1', area='lido', source='osm', height=6.9, method='lidar-2008', kind='house',
+                     facade='casa', grades=dict(GRADES, appearance='C'))
+        feature = dict(type='Feature', properties=props, geometry=mapping(transform(house, islands.geographic, interleaved=False)))
+        own = dict(HEIGHT, grade='D')
+        inputs = {area: {'editions': {}} for area in islands.AREAS}
+        inputs['lido'] = {'editions': {'1913': entry(keep=['island-osm-way-1'], height={'rule': 'today'}, heights={'island-osm-way-1': own})}}
+        drawn, keys = [], []
+
+        class Evidence:
+            def cite(self, *args):
+                pass
+
+            def key(self, prefix, kind, note, sources, notes=None):
+                keys.append((sources['height'], notes))
+                return 'i0'
+
+        with TemporaryDirectory() as folder:
+            path = Path(folder) / 'stock.geojson.gz'
+            with gzip.open(path, 'wt') as target:
+                json.dump(dict(type='FeatureCollection', features=[feature]), target)
+            with patch.object(islands, 'STOCK', path):
+                islands.stock(lambda first, last, footprint, height, *args, **kwargs: drawn.append((first, height, kwargs['height_grade'])),
+                              Evidence(), {slot: Polygon() for slot in SLOTS}, inputs, {area: {} for area in islands.AREAS})
+        self.assertIn((SLOT['1913'], 20.0, 'D'), drawn)
+        self.assertIn((SLOT['today'], 6.9, 'C'), drawn)
+        self.assertIn((['dated-plan'], {'height': NOTE}), keys)
+
     def test_an_extent_and_a_surface_on_west_certosa_or_the_vignole_tip_are_accepted(self):
         # Certosa and the west tip of the Vignole lie partly inside the city rectangle, which the island input may not
         # reach. Their own registered ground stays open to the Sant'Erasmo builder (review round 2, S3).
@@ -233,6 +335,144 @@ class DatedInput(unittest.TestCase):
             islands.validate(dict(area='sant-erasmo', editions={'1846': entry(surfaces=[dict(id='rialto', kind='water', geometry=rialto)])}),
                              'sant-erasmo', islands.context('sant-erasmo', areas, set(), set()))
 
+    def block_group(self, **changes):
+        geometry = mapping(box(12.3520, 45.4560, 12.3524, 45.4562))
+        return dict(dict(id='rows', geometry=geometry, storeys=3, type='casa', grades=GRADES, sources=SOURCE, note=NOTE), **changes)
+
+    def test_validation_accepts_block_groups_and_rejects_bad_ones(self):
+        valid = dict(area='murano', editions={'1846': entry(blockGroups=[self.block_group(),
+                                                                          self.block_group(id='works', geometry=mapping(box(12.3526, 45.4560, 12.3530, 45.4562)))])})
+        self.assertIs(islands.validate(valid, 'murano', self.scope()), valid)
+        sheet = dict(id='sheet', title='Austrian sheet', url='https://asve.arianna4.cloud/patrimonio/007ec096-6b9d-43bc-a4a5-301a3a30fa2a')
+        for group, message in [
+            (self.block_group(storeys=0), 'storeys'), (self.block_group(storeys=2.5), 'storeys'),
+            (self.block_group(type='cottage'), 'façade type'), (self.block_group(id='Rows'), 'slug id'),
+            (self.block_group(height=9), 'slug id and only the keys'), (self.block_group(sources=[sheet]), 'restricted'),
+            (self.block_group(note={'en': 'x'}), 'Italian note'), (self.block_group(grades=dict(GRADES, roof='N')), 'grades'),
+            (self.block_group(geometry=mapping(box(12.334, 45.437, 12.337, 45.439))), 'reaches the city'),
+            (self.block_group(depth=2), 'row depth'), (self.block_group(whole='yes'), 'whole must be true or false'),
+            (self.block_group(frontage=mapping(box(12.3520, 45.4560, 12.3524, 45.4562))), 'frontage as a LineString'),
+            (self.block_group(frontage={'type': 'LineString', 'coordinates': [[12.334, 45.437], [12.337, 45.439]]}),
+             'frontage must be valid lines on the area'),
+        ]:
+            with self.assertRaisesRegex(ValueError, message):
+                islands.validate(dict(area='murano', editions={'1846': entry(blockGroups=[group])}), 'murano', self.scope())
+        with self.assertRaisesRegex(ValueError, 'block groups overlap'):
+            islands.validate(dict(area='murano', editions={'1846': entry(blockGroups=[self.block_group(), self.block_group(id='again')])}),
+                             'murano', self.scope())
+
+    def draw_groups(self, groups, keep=(), water=None, sites=None, feature_box=None, eras=('1846',)):
+        """Bake one Murano edition of block groups beside an optional kept house, water and site."""
+        geo = lambda geometry: mapping(transform(geometry, islands.geographic, interleaved=False))  # noqa: E731
+        props = dict(id='island-osm-way-1', area='murano', source='osm', height=6.2, method='storey-rule', kind='house',
+                     facade='casa', grades=dict(GRADES, appearance='C'))
+        features = [dict(type='Feature', properties=props, geometry=geo(feature_box))] if feature_box is not None else []
+        inputs = {area: {'editions': {}} for area in islands.AREAS}
+        inputs['murano'] = {'sites': {name: {'clearance': geo(site)} for name, site in (sites or {}).items()},
+                            'editions': {era: entry(keep=list(keep), blockGroups=groups) for era in eras}}
+        drawn = []
+
+        class Evidence:
+            def cite(self, *args):
+                pass
+
+            def key(self, *args, **kwargs):
+                return 'i0'
+
+        with TemporaryDirectory() as folder:
+            path = Path(folder) / 'stock.geojson.gz'
+            with gzip.open(path, 'wt') as target:
+                json.dump(dict(type='FeatureCollection', features=features), target)
+            masks = {slot: Polygon() for slot in SLOTS}
+            if water is not None:
+                masks[SLOT['1846']] = water
+            record = {area: {} for area in islands.AREAS}
+            with patch.object(islands, 'STOCK', path):
+                islands.stock(lambda first, last, footprint, height, tone, identifier, anchor, **kwargs:
+                              drawn.append((first, footprint, height, identifier, dict(kwargs, last=last))), Evidence(), masks,
+                              inputs, record)
+        return [item for item in drawn if item[3].startswith('island-block-')], record
+
+    def test_a_part_the_supplied_frontage_does_not_reach_stays_open_unless_it_is_narrow(self):
+        murano = max(islands.area_polygons()['murano'], key=lambda polygon: polygon.area)
+        centre = murano.representative_point()
+        geo = lambda geometry: mapping(transform(geometry, islands.geographic, interleaved=False))  # noqa: E731
+        # Three parts: a wide one the frontage reaches, a wide one and a narrow one it does not (review round 2, S8).
+        reached = box(centre.x - 50, centre.y - 25, centre.x + 50, centre.y + 25)
+        missed = box(centre.x - 50, centre.y + 40, centre.x + 50, centre.y + 90)
+        narrow = box(centre.x - 50, centre.y - 60, centre.x + 50, centre.y - 44)
+        frontage = MultiLineString([[(centre.x - 50, centre.y - 25), (centre.x + 50, centre.y - 25)]])
+        groups, _ = self.draw_groups([self.block_group(geometry=geo(MultiPolygon([reached, missed, narrow])), frontage=geo(frontage))])
+        drawn = union_all([footprint for _, footprint, _, _, _ in groups])
+        self.assertGreater(drawn.intersection(reached).area, 500)
+        self.assertLess(drawn.intersection(missed).area, 1)
+        self.assertAlmostEqual(drawn.intersection(narrow).area, narrow.area, delta=narrow.area * 0.02)
+        # Without a frontage the same group fronts every part's whole boundary.
+        groups, _ = self.draw_groups([self.block_group(geometry=geo(MultiPolygon([reached, missed, narrow])))])
+        self.assertGreater(union_all([footprint for _, footprint, _, _, _ in groups]).intersection(missed).area, 500)
+
+    def test_a_unit_unchanged_across_consecutive_editions_is_drawn_once(self):
+        murano = max(islands.area_polygons()['murano'], key=lambda polygon: polygon.area)
+        centre = murano.representative_point()
+        geo = lambda geometry: mapping(transform(geometry, islands.geographic, interleaved=False))  # noqa: E731
+        block = box(centre.x - 50, centre.y - 25, centre.x + 50, centre.y + 25)
+        groups, record = self.draw_groups([self.block_group(geometry=geo(block))], eras=('1846', 'c1863', 'c1886', '1997'))
+        self.assertEqual({(first, kwargs['last']) for first, _, _, _, kwargs in groups}, {(SLOT['1846'], SLOT['c1886']), (SLOT['1997'], SLOT['1997'])})
+        self.assertEqual(len({identifier for _, _, _, identifier, _ in groups}) * 2, len(groups))
+        self.assertEqual(record['murano']['blockWalls']['1846'], record['murano']['blockWalls']['c1886'])
+
+    def test_a_whole_group_is_one_mass_around_the_kept_walls_water_and_sites(self):
+        murano = max(islands.area_polygons()['murano'], key=lambda polygon: polygon.area)
+        centre = murano.representative_point()
+        geo = lambda geometry: mapping(transform(geometry, islands.geographic, interleaved=False))  # noqa: E731
+        block = box(centre.x - 30, centre.y - 8, centre.x + 30, centre.y + 8)
+        kept = box(centre.x - 30, centre.y - 8, centre.x - 20, centre.y + 8)
+        water = box(centre.x + 25, centre.y - 8, centre.x + 30, centre.y + 8)
+        site = box(centre.x - 2, centre.y - 2, centre.x + 2, centre.y + 2)
+        groups, record = self.draw_groups([self.block_group(geometry=geo(block), whole=True)], keep=['island-osm-way-1'],
+                                          water=water, sites={'tower': site}, feature_box=kept)
+        self.assertEqual([(first, identifier) for first, _, _, identifier, _ in groups], [(SLOT['1846'], 'island-block-murano-rows')])
+        first, footprint, height, _, kwargs = groups[0]
+        self.assertEqual(height, 9.3)
+        self.assertEqual((kwargs['height_source'], kwargs['facade_type'], kwargs['island_area']), ('period-city-blocks', 'casa', 'murano'))
+        # The ridge runs along the block's 60 m axis, east to west.
+        self.assertAlmostEqual(kwargs['ridge_deg'] % 180, 90, delta=1)
+        for other in (kept, water, site):
+            self.assertAlmostEqual(footprint.intersection(other).area, 0, delta=1)
+        self.assertAlmostEqual(footprint.area, block.area - kept.area - water.area - site.area, delta=5)
+        self.assertEqual(record['murano']['blockWalls'], {'1846': 1})
+
+    def test_a_group_is_rendered_as_row_units_along_its_frontage_with_its_interior_open(self):
+        murano = max(islands.area_polygons()['murano'], key=lambda polygon: polygon.area)
+        centre = murano.representative_point()
+        geo = lambda geometry: mapping(transform(geometry, islands.geographic, interleaved=False))  # noqa: E731
+        # A wide block fronting streets on its north and south sides, and a narrow one, 16 m deep, fronting one side.
+        wide = box(centre.x - 50, centre.y - 25, centre.x + 50, centre.y + 25)
+        narrow = box(centre.x - 50, centre.y + 40, centre.x + 50, centre.y + 56)
+        frontage = MultiLineString([[(centre.x - 50, centre.y - 25), (centre.x + 50, centre.y - 25)],
+                                    [(centre.x - 50, centre.y + 25), (centre.x + 50, centre.y + 25)],
+                                    [(centre.x - 50, centre.y + 40), (centre.x + 50, centre.y + 40)]])
+        group = self.block_group(geometry=geo(MultiPolygon([wide, narrow])), frontage=geo(frontage))
+        first, _ = self.draw_groups([group])
+        again, _ = self.draw_groups([group])
+        self.assertEqual([(identifier, footprint.wkt, height) for _, footprint, height, identifier, _ in first],
+                         [(identifier, footprint.wkt, height) for _, footprint, height, identifier, _ in again])
+        units = [footprint for _, footprint, _, _, _ in first]
+        self.assertGreater(len(units), 15)
+        drawn = union_all(units)
+        # Every unit stays inside its group, and the units do not overlap.
+        self.assertLess(drawn.difference(wide.union(narrow)).area, 1)
+        self.assertAlmostEqual(sum(unit.area for unit in units), drawn.area, delta=1)
+        # The wide block keeps an open interior beyond two 12 m rows; the narrow one is filled.
+        self.assertTrue(box(centre.x - 40, centre.y - 12, centre.x + 40, centre.y + 12).difference(drawn).area > 1500)
+        self.assertAlmostEqual(drawn.intersection(narrow).area, narrow.area, delta=narrow.area * 0.02)
+        for _, footprint, height, identifier, kwargs in first:
+            self.assertIn(round(height / islands.STOREY), (2, 3, 4), identifier)
+            self.assertEqual((kwargs['footprint_grade'], kwargs['roof_grade'], kwargs['appearance_grade']), ('D', 'C', 'C'))
+            # Each unit is about one 8–12 m row-house wide along its street, its ridge along that street.
+            self.assertLess(footprint.minimum_rotated_rectangle.area, 14 * 30)
+            self.assertAlmostEqual(kwargs['ridge_deg'] % 180, 90, delta=5)
+
     def test_a_restricted_source_with_a_fragment_or_a_trailing_slash_is_still_rejected(self):
         # The research directory's own registry marks the island sheets of the Austrian cadastre restricted
         # (review round 2, S8).
@@ -244,6 +484,76 @@ class DatedInput(unittest.TestCase):
             data = dict(area='murano', editions={'1846': entry(keep=['island-ctrn-a'], sources=[dict(id='sheet', title='Sheet', url=url)])})
             with self.assertRaisesRegex(ValueError, 'restricted', msg=url):
                 islands.validate(data, 'murano', scope)
+
+
+class Murano(unittest.TestCase):
+    """The Murano input (research/notes/city/islands-murano.md) against its register and event list."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.entries = islands.load_inputs()['murano']['editions']
+        with gzip.open(islands.STOCK, 'rt') as source:
+            stock = [item for item in json.load(source)['features'] if item['properties']['area'] == 'murano']
+        cls.outlines = {item['properties']['id']: islands.project(shape(item['geometry'])) for item in stock}
+        cls.anchors = {identifier: outline.representative_point() for identifier, outline in cls.outlines.items()}
+
+    def standing(self, era):
+        return {identifier for identifier, anchor in self.anchors.items()
+                if SLOT[era] in islands.standing_slots(self.entries, identifier, anchor)}
+
+    def groups(self, era):
+        return {group['id']: group for group in self.entries[era].get('blockGroups', [])}
+
+    def test_before_1997_no_modern_outline_stands_alone_and_the_plan_gives_block_groups(self):
+        # The plan's fit allows blocks, not single buildings (review round 1, S1), and the woodcut is not fitted (S2).
+        for era in ('1500', 'c1729', '1846', 'c1863', 'c1886', '1913'):
+            self.assertEqual(self.standing(era), set(), era)
+        plan = islands.project(shape(self.groups('1846')['plan-blocks']['geometry']))
+        banks = islands.project(shape(self.groups('c1729')['banks-blocks']['geometry']))
+        self.assertGreater(plan.area, 100000)
+        # The bank frontage is part of the plan's blocks, but for the six-decimal rounding of both.
+        self.assertTrue(banks.difference(plan).area < 0.001 * banks.area and banks.area < plan.area)
+        self.assertNotIn('plan-blocks', self.groups('1500'))
+        self.assertNotIn('banks-blocks', self.groups('1500'))
+        for era in ('1846', 'c1863', 'c1886', '1913'):
+            self.assertEqual(self.groups(era)['plan-blocks']['geometry'], self.groups('1846')['plan-blocks']['geometry'], era)
+
+    def test_dated_buildings_stand_only_where_a_source_shows_them_and_san_pietro_is_rebuilding_in_1500(self):
+        dated = {'san-pietro-martire', 'santa-maria-degli-angeli', 'palazzo-da-mula', 'palazzo-giustinian', 'santa-chiara'}
+        self.assertEqual(set(self.groups('1500')), {'palazzo-da-mula', 'santa-chiara'})
+        for era in ('c1729', '1846', 'c1863', 'c1886', '1913'):
+            self.assertEqual(set(self.groups(era)) - {'plan-blocks', 'banks-blocks'}, dated, era)
+        locators = {item['id'] for item in self.entries['1500']['surfaces'] if item['kind'] == 'site-locator'}
+        self.assertEqual(locators, {'san-pietro-martire-rebuilding', 'santa-maria-degli-angeli-rebuilding'})
+        church = self.outlines['island-ctrn-e4f4cd78-2754-4104-a7d1-8097cf2a850c']
+        for group in self.groups('1500').values():
+            self.assertLess(islands.project(shape(group['geometry'])).intersection(church).area, 1)
+
+    def test_the_sacche_are_water_before_their_fills_and_no_group_stands_on_them(self):
+        san_mattia = islands.project(Point(12.3510, 45.4630))
+        serenella = islands.project(Point(12.3457, 45.4561))
+        for era in ('1500', 'c1729', '1846', 'c1863', 'c1886', '1913'):
+            water = union_all([islands.project(shape(item['geometry'])) for item in self.entries[era]['surfaces'] if item['kind'] == 'water'])
+            self.assertTrue(water.covers(san_mattia) and water.covers(serenella), era)
+            for group in self.groups(era).values():
+                self.assertLess(islands.project(shape(group['geometry'])).intersection(water).area, 1, f'{era} {group["id"]}')
+        self.assertFalse(self.entries['1997'].get('surfaces'))
+
+    def test_1997_holds_every_outline_the_raster_does_not_hatch(self):
+        check = json.loads((islands.INPUTS / 'murano-1997.json').read_text())['outlines']
+        self.assertEqual(set(check), set(self.outlines))
+        standing = self.standing('1997')
+        for identifier, row in check.items():
+            if identifier in self.entries['1997']['keep']:
+                continue
+            carried = row['inside'] >= 0.15
+            self.assertEqual(row['decision'] == 'carried', carried, identifier)
+            self.assertEqual(identifier in standing, carried and identifier not in {
+                'island-ctrn-ef6d8d25-56d5-484d-a67e-e9b436a64686', 'island-ctrn-3567e97f-0279-465a-bab6-c0f4db536e13',
+                'island-ctrn-3419252e-66e1-4c17-8485-ef7af05410d8'}, identifier)
+        # A single raster line crosses this outline, which the old 6% test passed (review round 1, S3).
+        self.assertEqual(check['island-ctrn-6a77a51b-af2c-4e52-a349-d3390798cdf4']['decision'], 'disputed')
+        self.assertNotIn('island-ctrn-6a77a51b-af2c-4e52-a349-d3390798cdf4', standing)
 
 
 class MinorIslands(unittest.TestCase):

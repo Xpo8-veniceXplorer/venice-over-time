@@ -332,13 +332,13 @@
   "northern-lagoon/c540": {
     "independent": {
       "status": "passed",
-      "reviewer": "Independent second relief fix re-check · early rows (Claude Opus 5.5)",
-      "date": "2026-12-10",
+      "reviewer": "Independent water-works re-check · Northern lagoon c. 540 (GPT-6.2 Sol)",
+      "date": "2026-12-11",
       "note": {
-        "en": "The warehouse and, in the alternative reading, both timber houses stand level on the surface of the Torcello port cell at 14.4, 10.6 and 6.8 m at low, working and high water (×20), −0.37 m ZMPS at every level, with no wall buried and their whole shadows on the ground. The relief changes only in a 76 × 47 m patch at the port and lowers no pixel; the water rises only at high water in the houses reading, as an 11 m² quay on the shore cell, and the default reading levels no house. The Altinum hall stays level at 52.8, 49.0 and 45.2 m.",
-        "it": "Il magazzino e, nella lettura alternativa, le due case lignee poggiano in piano sulla superficie dell’unità portuale di Torcello a 14,4, 10,6 e 6,8 m con acqua bassa, di riferimento e alta (×20), a −0,37 m ZMPS a ogni livello, senza muri sepolti e con le ombre interamente sul terreno. Il rilievo cambia solo in un’area di 76 × 47 m presso il porto e non abbassa alcun pixel; l’acqua si alza solo con acqua alta nella lettura delle case, come una banchina di 11 m² sull’unità della riva, e la lettura predefinita non livella alcuna casa. L’aula di Altino resta in piano a 52,8, 49,0 e 45,2 m."
+        "en": "The Sparesera salt works’ date is consistently graded D because the banks are undated and the possible salt warehouse was dismantled around the middle of the fifth century. Both languages make clear that Cassiodorus names no salt-working site, and both wording corrections are resolved.",
+        "it": "La datazione delle saline di Sparesera è classificata coerentemente con il grado D perché gli argini non sono datati e il possibile magazzino del sale fu smantellato verso la metà del V secolo. Entrambe le versioni linguistiche chiariscono che Cassiodoro non nomina alcun sito di produzione del sale, ed entrambe le correzioni di formulazione sono state recepite."
       },
-      "record": "/reviews/district-audits/northern-lagoon-c540-independent-relief-fix2-recheck-2026-12-10.json"
+      "record": "/reviews/district-audits/northern-lagoon-c540-independent-water-works-recheck-2026-12-11.json"
     },
     "research": {
       "status": "passed",
@@ -1750,5 +1750,77 @@
   "minor-islands/c1886": {},
   "minor-islands/1913": {},
   "minor-islands/1997": {},
-  "minor-islands/today": {}
+  "minor-islands/today": {},
+  "rivoalto/c1000": {
+    "independent": {
+      "status": "passed",
+      "reviewer": "Independent review of the c. 1000 edition (GPT Sol)",
+      "date": "2026-12-11",
+      "note": {
+        "en": "The 12 m campanile base stands on dry ground at all three modelled water levels. The tidal basin still covers most of the site of the early square in the model. Six of Rivoalto’s 22 terrain cells change class between low and high water, covering about 2.2 km².",
+        "it": "Il basamento del campanile, di 12 m di lato, poggia su terreno emerso in tutti e tre gli scenari del modello. Il bacino di marea occupa ancora gran parte dell’area dell’antica piazza nel modello. Sei delle 22 unità di terreno di Rivoalto cambiano classe tra lo scenario di acqua bassa e quello di acqua alta, per circa 2,2 km²."
+      },
+      "record": "/reviews/district-audits/rivoalto-c1000-independent.json"
+    }
+  },
+  "northern-lagoon/c1000": {
+    "independent": {
+      "status": "passed",
+      "reviewer": "Independent review of the c. 1000 edition (GPT Sol)",
+      "date": "2026-12-11",
+      "note": {
+        "en": "Dikes mark the approximate outlines of three salt-pan complexes at Murano, each about 10 hectares. At Torcello, a tint represents the mosaic floor laid in 864–867, before the cathedral rebuilding begun in 1008. The pattern and colours of the mosaic remain unknown.",
+        "it": "Gli argini indicano il perimetro approssimativo di tre complessi di saline a Murano, di circa 10 ettari ciascuno. A Torcello, una tinta rappresenta il pavimento a mosaico posato tra l’864 e l’867, prima della ricostruzione della cattedrale avviata nel 1008. Il disegno e i colori del mosaico restano ignoti."
+      },
+      "record": "/reviews/district-audits/northern-lagoon-c1000-independent.json"
+    }
+  },
+  "lido-mainland-edge/c1000": {
+    "independent": {
+      "status": "passed",
+      "reviewer": "Independent review of the c. 1000 edition (GPT Sol)",
+      "date": "2026-12-11",
+      "note": {
+        "en": "The Fusina marker gives the approximate excavation locality. Whether its eighth-century timber structure was still in use around 1000 remains uncertain. An edge label points to Sant’Ilario, where documents name two abbey churches from 883.",
+        "it": "Il segnaposto di Fusina indica la zona approssimativa degli scavi. Resta incerto se la struttura lignea dell’VIII secolo fosse ancora in uso intorno al Mille. Un’etichetta al margine della mappa indica Sant’Ilario, dove i documenti attestano due chiese abbaziali a partire dall’883."
+      },
+      "record": "/reviews/district-audits/lido-mainland-edge-c1000-independent.json"
+    }
+  },
+  "rivoalto/c1100": {
+    "independent": {
+      "status": "passed",
+      "reviewer": "Independent re-check of the c. 1100 edition (GPT Sol)",
+      "date": "2026-12-11",
+      "note": {
+        "en": "Rialto’s market block and 124 stalls now have cited grade C readings for the corrected attributes. The forum and San Silvestro vineyard are locators, and the re-checked houses fit the packet. The 26 generic church volumes follow the c. 1000 treatment outside the detailed sites.",
+        "it": "L’isolato del mercato di Rialto e le sue 124 bancarelle hanno ora riscontri citati di grado C per gli attributi corretti. Il foro e la vigna di San Silvestro sono indicatori di posizione e le case ricontrollate rientrano negli intervalli del pacchetto. I 26 volumi ecclesiastici schematici seguono il criterio del 1000 circa al di fuori dei siti di dettaglio."
+      },
+      "record": "/reviews/district-audits/rivoalto-c1100-independent.json"
+    }
+  },
+  "northern-lagoon/c1100": {
+    "independent": {
+      "status": "passed",
+      "reviewer": "Independent relief and browser re-check of the c. 1100 edition (GPT Sol, Claude Opus)",
+      "date": "2026-12-11",
+      "note": {
+        "en": "The c. 540 relief and the San Nicolò relief match the baseline. At Torcello the c. 1100 change is confined to 138 above-water pixels at zoom 14. The cathedral and the affected settlement buildings pass the zoom 14 ground checks. Headless Chromium views of Torcello, San Nicolò and the c. 540 Altinum church at working and high water show the cathedral’s walls on the ground, no raised channels or mudflats and no console or page errors.",
+        "it": "Il rilievo del 540 circa e quello di San Nicolò coincidono con il riferimento. A Torcello, per il 1100 circa, la modifica riguarda soltanto 138 pixel emersi al livello di zoom 14. La cattedrale e gli edifici interessati superano le verifiche di appoggio al suolo al livello di zoom 14. Le viste in Chromium senza interfaccia di Torcello, di San Nicolò e della chiesa di Altino del 540 circa, con acqua di riferimento e con acqua alta, mostrano i muri della cattedrale appoggiati al suolo, nessun rialzo nei canali o nelle velme e nessun errore nella console o nella pagina."
+      },
+      "record": "/reviews/district-audits/northern-lagoon-c1100-independent.json"
+    }
+  },
+  "lido-mainland-edge/c1100": {
+    "independent": {
+      "status": "passed",
+      "reviewer": "Independent re-check of the c. 1100 edition (GPT Sol)",
+      "date": "2026-12-11",
+      "note": {
+        "en": "San Nicolò’s roof covering is now inferred at grade C, using the survey and dated analogies. The c. 1100 footprint and mesh anchor sit at the same dry shore elevation at low, working and high water. The support patch is absent in this edition.",
+        "it": "Il manto di San Nicolò è ora dedotto con grado C, sulla base del rilievo e di confronti datati. Intorno al 1100 il perimetro e l’ancoraggio del modello si trovano alla stessa quota sulla riva emersa a livello basso, di riferimento e alto. In questa edizione l’area di appoggio è assente."
+      },
+      "record": "/reviews/district-audits/lido-mainland-edge-c1100-independent.json"
+    }
+  }
 }

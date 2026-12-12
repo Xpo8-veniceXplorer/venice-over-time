@@ -1,4 +1,4 @@
-import model from '../research/data/early-lagoon/geometry.json' with { type: 'json' }
+import { lagoonModel as model } from './early-lagoon-model.js'
 import { rivoalto540Limit } from './early-landscape-sources.js'
 
 export { earlyLandscapeSources, rivoalto540Limit } from './early-landscape-sources.js'
@@ -10,6 +10,8 @@ const waterSources = {
   c540: ['datum', 'index2016', 'central1999', 'north2017', 'north2025', 'north1983'],
   c700: ['datum', 'index2016', 'central2017', 'north2017', 'north1983'],
   c840: ['datum', 'index2016', 'central2017', 'north2017', 'north1983'],
+  c1000: ['datum', 'index2016', 'central2017', 'north2017', 'north1983'],
+  c1100: ['datum', 'index2016', 'central2017', 'north2017', 'north1983'],
   c1200: ['datum', 'index2016', 'central1999', 'north1983'],
   c1346: ['datum', 'index2016', 'central1999', 'north1983', 'stairs'],
   '1500': ['datum', 'stairs'],
@@ -209,6 +211,12 @@ const groundNotes = {
 }
 
 const before900 = new Set(['421', 'c540', 'c700', 'c840'])
+// The editions on the natural Rivoalto archipelago: those before 900, c. 1000 and c. 1100 (research/data/early-lagoon/build.py).
+const natural = new Set([...before900, 'c1000', 'c1100'])
+// c. 1000 and c. 1100 stand on the c. 840 terrain: their cells take the reviewed grades, notes and sources of the c. 840
+// cell of the same zone, unless terrain1000Notes, terrain1100Notes and terrain1000Grades below give their own.
+const reviewedId = (/** @type {string} */ eraId, /** @type {string} */ id) =>
+  eraId === 'c1000' || eraId === 'c1100' ? id.replace(/^c1[01]00-/, 'c840-') : id
 
 // Before 900 the channels and salt marshes of the 2002 survey (research/data/early-lagoon/bathymetry.py).
 const bathymetryGrades = {
@@ -251,6 +259,89 @@ const archipelagoNotes = {
 }
 archipelagoNotes['rivoalto-south'] = archipelagoNotes['rivoalto-north']
 const archipelagoIslands = new Set(['rivoalto-north', 'rivoalto-south'])
+
+// What c. 1000 adds to the archipelago of c. 840 (research/data/early-lagoon/archipelago_c1000.py), and the cells it
+// changes. Terrain has no roof.
+const terrain1000Notes = {
+  'rivoalto-made-ground': {
+    en: 'Made ground of c. 1000, about 29 ha: Pietro Tribuno’s civitas strip from the ducal castle to Santa Maria Zobenigo, eastern Dorsoduro along the Giudecca canal, the reclamations towards Castello licensed in 864–887, the small Rialto island round San Giovanni Elemosinario, and fills round the parishes of the upper bend and Luprio that join San Marco to the Rialto rise. The Grand Canal’s banks advance onto it. The natural firm ground of c. 840 is unchanged, so the Rialto group holds about 103 ha of firm and made ground. It stands 0.45 m above the water, close to the construction surface of about 1000 found at Sant’Agostin, probably laid when its church was built: dry at low and working water, wet at high water. The places follow the texts and the parishes (C). Outlines, areas and height are schematic (D).',
+    it: 'Terreni di riporto del 1000 circa, circa 29 ha: la fascia della civitas di Pietro Tribuno dal castello ducale a Santa Maria Zobenigo, Dorsoduro orientale lungo il canale della Giudecca, le bonifiche verso Castello concesse tra l’864 e l’887, la piccola isola di Rialto intorno a San Giovanni Elemosinario e gli interramenti attorno alle parrocchie dell’ansa superiore e di Luprio, che uniscono San Marco al dosso di Rialto. Le rive del Canal Grande vi avanzano sopra. Il suolo stabile naturale dell’840 circa non cambia, perciò il gruppo di Rialto conta circa 103 ha di suolo stabile e di riporto. Il terreno sta 0,45 m sopra l’acqua, vicino al piano di cantiere del 1000 circa rinvenuto a Sant’Agostin, probabilmente legato alla costruzione della chiesa: asciutto con acqua bassa e di riferimento, bagnato con acqua alta. Le posizioni seguono i testi e le parrocchie (C). Perimetri, superfici e quota sono schematici (D).',
+  },
+  'rivoalto-lakes': {
+    en: 'About 11 ha of lakes and ponds. The lakes of the written record grow to their size at c. 1000: the lacus Badovariorum, a mill lake by 1038, the lake of Luprio, and the lago dei Frari with the ponds at San Tomà, San Stin and San Pantalon. The piscina Poncianica lies north-west of San Giovanni Elemosinario, and the piscina di San Silvestro shrinks round its church. About twenty smaller ponds lie in the marsh; the later city had about sixty. The attested lakes’ places are inferred, the ponds’ are not, and every outline, area, depth and date is schematic (D).',
+    it: 'Circa 11 ha di laghi e stagni. I laghi delle fonti scritte raggiungono l’estensione del 1000 circa: il lacus Badovariorum, lago da mulino nel 1038, il lago di Luprio e il lago dei Frari con gli stagni di San Tomà, San Stin e San Pantalon. La piscina Poncianica si trova a nord-ovest di San Giovanni Elemosinario, e la piscina di San Silvestro si restringe attorno alla sua chiesa. Una ventina di stagni minori si apre nelle barene; la città più tarda ne contava una sessantina. Le posizioni dei laghi attestati sono dedotte, quelle degli stagni no, e ogni perimetro, superficie, profondità e data è schematico (D).',
+  },
+  'san-gregorio-marsh': {
+    en: 'The palude di San Gregorio, south of the church towards the later rio terà dei Catecumeni, still named in 1263–1292. Fill reached it only from 1200, so at c. 1000 it stays marsh, without houses. The place follows the church (C). Outline, area, height and date are schematic (D).',
+    it: 'La palude di San Gregorio, a sud della chiesa verso il futuro rio terà dei Catecumeni, ancora nominata nel 1263–1292. Gli interramenti la raggiunsero solo dal 1200, perciò intorno al 1000 resta palude, senza case. La posizione segue la chiesa (C). Perimetro, superficie, quota e data sono schematici (D).',
+  },
+  'rivoalto-salt-pans': {
+    en: 'One salt-pan complex of about 12 ha: closed water behind dikes. Hocquet documents one complex in Venice in 1000–1050, and salt pans on the margins of the Luprio marsh until about 1107, in west Dorsoduro until 1081 and in Castello from before 1046. None is documented before 958. The Luprio margin is chosen, on the flats west of the marsh between Luprio and Dorsoduro. The outline is an approximate extent of the basins, drawn with a dike round it; the pans and channels inside are not drawn. The zones are documented (B); the choice, place, outline and area are schematic (D).',
+    it: 'Un complesso di saline di circa 12 ha: acqua chiusa da argini. Hocquet documenta un complesso a Venezia nel 1000–1050, e saline ai margini della palude di Luprio fino al 1107 circa, a Dorsoduro occidentale fino al 1081 e a Castello da prima del 1046. Nessuna salina è documentata prima del 958. È scelto il margine di Luprio, sulle velme a ovest della palude tra Luprio e Dorsoduro. Il perimetro indica un’estensione approssimativa dei bacini, disegnata con un argine tutto intorno; le vasche e i canali interni non sono rappresentati. Le zone sono documentate (B); la scelta, la posizione, il perimetro e la superficie sono schematici (D).',
+  },
+  'murano-salt-pans': {
+    en: 'Three salt-pan complexes of about 10 ha each against the edge of the Murano islands: closed water behind dikes. Hocquet counts five complexes at Murano in 1000–1050. One is De Arcones, rebuilt before 958 between the Murano marsh and the public channel to Torcello. Each outline is an approximate extent of the basins, drawn with a dike round it; the pans and channels inside are not drawn. The places are chosen, so position, outline and area are schematic (D).',
+    it: 'Tre complessi di saline di circa 10 ha ciascuno sul margine delle isole di Murano: acqua chiusa da argini. Hocquet conta cinque complessi a Murano nel 1000–1050. Uno è De Arcones, ricostruito prima del 958 tra la palude di Murano e il canale pubblico verso Torcello. Ogni perimetro indica un’estensione approssimativa dei bacini, disegnata con un argine tutto intorno; le vasche e i canali interni non sono rappresentati. Le posizioni sono scelte, perciò posizione, perimetro e superficie sono schematici (D).',
+  },
+  'san-giorgio-ground': {
+    en: 'The dry ground of San Giorgio Maggiore in 982: the church with its building and the vineyard beside it, about 1 ha at +0.6 m like the early churches. The place follows the church (C). Outline, area and height are schematic (D).',
+    it: 'Il suolo asciutto di San Giorgio Maggiore nel 982: la chiesa con il suo edificio e la vigna accanto, circa 1 ha a +0,6 m come le prime chiese. La posizione segue la chiesa (C). Perimetro, superficie e quota sono schematici (D).',
+  },
+  'san-giorgio-marsh': {
+    en: 'The marshes of San Giorgio in the 982 grant, round the church ground and the mill lake. The grant names no place on the island, so position, outline, area and height are schematic (D).',
+    it: 'Le paludi di San Giorgio nella concessione del 982, intorno al suolo della chiesa e al lago del mulino. La concessione non indica luoghi sull’isola, perciò posizione, perimetro, superficie e quota sono schematici (D).',
+  },
+  'san-giorgio-mill-lake': {
+    en: 'The lake where a ducal mill had stood, to be rebuilt in 982: about 1.5 ha of closed water. A tide-mill lake was 1–5 ha. Its place on the island, outline and depth are schematic (D).',
+    it: 'Il lago dove era sorto un mulino ducale, da ricostruire nel 982: circa 1,5 ha di acqua chiusa. Un lago da mulino a marea misurava 1–5 ha. Posizione sull’isola, perimetro e profondità sono schematici (D).',
+  },
+  'rivoalto-marsh-islands': {
+    en: 'Marsh round the firm ground of the islands, and marsh islands where the research places marsh: Canaleclo, the ground between Luprio and Dorsoduro, the Frari ponds and Castello. By c. 1000 fill, lakes and ponds have taken part of the marsh of c. 840, leaving about 70 ha, without houses. The pattern follows Ammerman’s map of the early archipelago, which is not traced. The place is inferred (C). Outlines, areas, ground level and date are schematic (D).',
+    it: 'Barene intorno al suolo stabile delle isole, e isole di barena dove la ricerca colloca la palude: Canaleclo, i terreni tra Luprio e Dorsoduro, gli stagni dei Frari e Castello. Intorno al 1000 interramenti, laghi e stagni hanno occupato parte delle barene dell’840 circa, che restano circa 70 ha, senza case. Il disegno segue la carta dell’arcipelago delle origini di Ammerman, senza ricalcarla. La posizione è dedotta (C). Perimetri, superfici, quota e data sono schematici (D).',
+  },
+  'rivoalto-creeks': {
+    en: 'Tidal channels 14–24 m wide through the marsh, as at c. 840, less those the made ground of c. 1000 has filled. The lakes and ponds are a cell of their own. Courses, widths, beds and dates are schematic (D).',
+    it: 'Canali di marea larghi 14–24 m attraverso le barene, come intorno all’840, meno quelli colmati dai terreni di riporto del 1000 circa. Laghi e stagni formano una cella a parte. Tracciati, larghezze, fondali e date sono schematici (D).',
+  },
+  'rivoalto-channel': {
+    en: 'The Grand Canal at c. 1000 follows the course of c. 840 between banks advanced by fill: about 58–84 m wide north of Rialto and 116–122 m to the south, within the 50–90 m and 90–130 m the research gives, against 60–100 m and 130–150 m at c. 840. Its course, widths, banks and bed are schematic (D).',
+    it: 'Intorno al 1000 il Canal Grande segue il corso dell’840 circa tra rive avanzate con interramenti: largo circa 58–84 m a nord di Rialto e 116–122 m più a sud, entro i 50–90 m e i 90–130 m indicati dalla ricerca, contro i 60–100 m e i 130–150 m dell’840 circa. Corso, larghezze, rive e fondale sono schematici (D).',
+  },
+  'san-marco-settlement-ground': {
+    en: 'Made ground round the ducal seat, as at c. 840: the palace and the first San Marco on canals filled in 650–770, San Geminiano and San Moisè, about 4 ha. By c. 1000 Pietro Tribuno’s civitas strip of made ground reaches it from Santa Maria Zobenigo as far as the rio Batario, which crossed the site of the later Piazza until, by historical accounts, it was filled when Ziani more than doubled the square in 1172–1178. In front of San Marco a smaller square already ended just west of the campanile; the model draws only the ground under the campanile’s base there and keeps the tidal basin of c. 840 over the rest. The places are inferred (C). Outlines, areas, ground level and date are schematic (D).',
+    it: 'Terreno di riporto intorno alla sede ducale, come intorno all’840: il palazzo e il primo San Marco su canali interrati nel 650–770, San Geminiano e San Moisè, circa 4 ha. Intorno al 1000 la fascia di riporto della civitas di Pietro Tribuno lo raggiunge da Santa Maria Zobenigo fino al rio Batario, che attraversava l’area della futura Piazza finché, secondo le fonti storiche, fu interrato quando Ziani più che raddoppiò la piazza nel 1172–1178. Davanti a San Marco una piazza più piccola finiva già appena a ovest del campanile; il modello vi disegna solo il terreno sotto il basamento del campanile e lascia sul resto il bacino di marea dell’840 circa. Le posizioni sono dedotte (C). Perimetri, superfici, quota e data sono schematici (D).',
+  },
+  'san-marco-campanile-ground': {
+    en: 'The ground under the San Marco campanile. The Procuratoria dates its foundations to 888–912: piles 1.5 m long driven into the ground, two layers of oak planks and a stone base 12 m square. The tidal basin of c. 840 still covers the site in this model, so a disc of about 450 m² round the base holds it at +0.6 m, dry at every water level. The place follows the tower rebuilt in 1912 (C). Outline, area and height are schematic (D).',
+    it: 'Il terreno sotto il campanile di San Marco. La Procuratoria data le sue fondazioni all’888–912: pali lunghi 1,5 m battuti nel terreno, due strati di tavole di rovere e un basamento di pietra di 12 m di lato. In questo modello il bacino di marea dell’840 circa copre ancora il sito, perciò un disco di circa 450 m² attorno al basamento lo regge a +0,6 m, asciutto a ogni livello dell’acqua. La posizione segue la torre ricostruita nel 1912 (C). Perimetro, superficie e quota sono schematici (D).',
+  },
+  'priuli-manfrin-bank': {
+    en: 'A low bank of about 0.25 ha round the courtyard of Palazzo Priuli Manfrin on the Cannaregio canal. There Rossi et al. dated a reed surface to 893–1155 and a stake pen to 892–1152, and read the plot of c. 1000 as emerged ground used for gardens or stock, with no house. The bank stands 0.35 m above the water: dry at low and working water, marsh at high water. The gardens and the pen drawn on it are conjectural. The place follows the excavation (C). Outline, area and height are schematic (D).',
+    it: 'Una riva bassa di circa 0,25 ha attorno al cortile di Palazzo Priuli Manfrin sul canale di Cannaregio. Qui Rossi et al. hanno datato un piano di canne all’893–1155 e un recinto di pali all’892–1152, e leggono il lotto del 1000 circa come terreno emerso usato per orti o per il bestiame, senza case. La riva sta 0,35 m sopra l’acqua: asciutta con acqua bassa e di riferimento, barena con acqua alta. Gli orti e il recinto disegnati sopra sono ipotetici. La posizione segue lo scavo (C). Perimetro, superficie e quota sono schematici (D).',
+  },
+}
+// What c. 1100 changes in the c. 1000 ground (archipelago_c1000.py). Its other cells keep their c. 1000 notes.
+const terrain1100Notes = {
+  'rivoalto-made-ground': {
+    en: 'Made ground of c. 1100, about 31 ha: the made ground of c. 1000, from Pietro Tribuno’s civitas strip to the reclamations towards Castello, and the marsh within 80 m of each church that a record dates by 1100 or that burned in 1106, filled round the parish core. The fill keeps off the firm ground, the lakes, the canal, the San Gregorio marsh and the places where no house stood at either date, and it reaches no open water, so it adds about 2 ha. With the firm ground the Rialto group holds about 106 ha of firm and made ground. It stands 0.45 m above the water, as at c. 1000: dry at low and working water, wet at high water. The places follow the texts and the parishes (C). Outlines, areas and height are schematic (D).',
+    it: 'Terreni di riporto del 1100 circa, circa 31 ha: i terreni di riporto del 1000 circa, dalla fascia della civitas di Pietro Tribuno alle bonifiche verso Castello, e la barena entro 80 m da ogni chiesa che una fonte data entro il 1100 o che bruciò nel 1106, interrata attorno al nucleo parrocchiale. L’interramento evita il suolo stabile, i laghi, il canale, la palude di San Gregorio e i luoghi dove a nessuna delle due date sorgevano case, e non raggiunge l’acqua aperta, perciò aggiunge circa 2 ha. Con il suolo stabile il gruppo di Rialto conta circa 106 ha di suolo stabile e di riporto. Il terreno sta 0,45 m sopra l’acqua, come intorno al 1000: asciutto con acqua bassa e di riferimento, bagnato con acqua alta. Le posizioni seguono i testi e le parrocchie (C). Perimetri, superfici e quota sono schematici (D).',
+  },
+  'rivoalto-marsh-islands': {
+    en: 'Marsh round the firm ground of the islands, and marsh islands where the research places marsh: Canaleclo, the ground between Luprio and Dorsoduro, the Frari ponds and Castello. By c. 1100 the fill round the churches has taken a little more of it, leaving about 68 ha, without houses. The pattern follows Ammerman’s map of the early archipelago, which is not traced. The place is inferred (C). Outlines, areas, ground level and date are schematic (D).',
+    it: 'Barene intorno al suolo stabile delle isole, e isole di barena dove la ricerca colloca la palude: Canaleclo, i terreni tra Luprio e Dorsoduro, gli stagni dei Frari e Castello. Intorno al 1100 gli interramenti attorno alle chiese ne hanno occupato ancora una piccola parte, e restano circa 68 ha, senza case. Il disegno segue la carta dell’arcipelago delle origini di Ammerman, senza ricalcarla. La posizione è dedotta (C). Perimetri, superfici, quota e data sono schematici (D).',
+  },
+  'rivoalto-channel': {
+    en: 'The Grand Canal at c. 1100 is drawn as at c. 1000: the course of c. 840 between banks advanced by fill, about 58–84 m wide north of Rialto and 116–122 m to the south. No source dates a change to its banks between 1000 and 1100. Its course, widths, banks and bed are schematic (D).',
+    it: 'Intorno al 1100 il Canal Grande è disegnato come intorno al 1000: il corso dell’840 circa tra rive avanzate con interramenti, largo circa 58–84 m a nord di Rialto e 116–122 m più a sud. Nessuna fonte data un cambiamento delle sue rive tra il 1000 e il 1100. Corso, larghezze, rive e fondale sono schematici (D).',
+  },
+}
+const terrain1000Grades = {
+  'rivoalto-lakes': { position: 'D', date: 'D' },
+  'rivoalto-salt-pans': { position: 'D' },
+  'murano-salt-pans': { position: 'D' },
+  'san-giorgio-marsh': { position: 'D' },
+  'san-giorgio-mill-lake': { position: 'D' },
+}
 
 // These early northern cells have broad context but no dated shorelines.
 const northScenarioZones = new Set([
@@ -397,12 +488,15 @@ export function earlyLandscape(eraId, water = 'working') {
       const channelLabel = rivoalto && rivoaltoEarlyChannelLabels[properties.zone]
       const medievalGround = eraId === 'c1346' && ['rivoalto-flats', 'rivoalto-north'].includes(properties.zone)
       const medievalCanal = eraId === 'c1346' && properties.zone === 'medieval-grand-canal'
-      const northScenario = (eraId === 'c700' || eraId === 'c840') && northScenarioZones.has(properties.zone)
+      const northScenario = ['c700', 'c840', 'c1000', 'c1100'].includes(eraId) && northScenarioZones.has(properties.zone)
+      const reviewed = reviewedId(eraId, properties.id)
+      const own1000 = eraId === 'c1000' ? terrain1000Notes[properties.zone]
+        : eraId === 'c1100' ? terrain1100Notes[properties.zone] ?? terrain1000Notes[properties.zone] : undefined
       const medievalNote = eraId === 'c1200' && cannaregio1200Terrain[properties.zone]
       const giudeccaNote = giudeccaTerrain[properties.zone]
-      // Before 900 the 2002 survey and the archipelago explain their own cells; a row's general note follows.
-      const ownNote = before900.has(eraId)
-        ? bathymetryNotes[properties.zone] ?? archipelagoNotes[properties.zone] ?? groundNotes[properties.id] : undefined
+      // On the natural archipelago the 2002 survey and the archipelago explain their own cells; a row's general note follows.
+      const ownNote = natural.has(eraId)
+        ? own1000 ?? bathymetryNotes[properties.zone] ?? archipelagoNotes[properties.zone] ?? groundNotes[reviewed] : undefined
       /** @param {{en: string, it: string}} note */
       const withOwn = note => ownNote ? { en: `${ownNote.en} ${note.en}`, it: `${ownNote.it} ${note.it}` } : note
       const featureGrades = rivoalto ? { ...grades, position: channelLabel ? 'D' : 'C', roof: 'N', date: 'D' }
@@ -416,29 +510,29 @@ export function earlyLandscape(eraId, water = 'working') {
           : { type: 'Polygon', coordinates: geometry.coordinates },
         properties: {
           ...properties,
-          label: properties.zone === 'san-nicolo-inlet' && (eraId === '421' || lidoTerrainGrades[properties.id])
+          label: properties.zone === 'san-nicolo-inlet' && (eraId === '421' || lidoTerrainGrades[reviewed])
             ? { en: 'Schematic San Nicolò inlet', it: 'Bocca schematica di San Nicolò' }
             : channelLabel || properties.label,
-          sourceIds: before900.has(eraId) && properties.zone === 'lagoon' ? [...properties.sourceIds, 'bathymetry2002']
-            // Before 900 the drawn islands and Olivolo keep only the archipelago's firm ground.
-            : before900.has(eraId) && archipelagoIslands.has(properties.zone)
+          sourceIds: natural.has(eraId) && properties.zone === 'lagoon' ? [...properties.sourceIds, 'bathymetry2002']
+            // On the natural archipelago the drawn islands and Olivolo keep only the archipelago's firm ground.
+            : natural.has(eraId) && archipelagoIslands.has(properties.zone)
             ? [...properties.sourceIds, 'island-map', 'medieval-edges']
             : rivoalto && properties.zone === 'olivolo'
             ? [...properties.sourceIds, 'island-map', rivoalto540 ? 'fortiOlivolo540' : 'fortiOlivolo', 'gliozzoOlivolo']
-            : before900.has(eraId) && properties.zone === 'olivolo' ? [...properties.sourceIds, 'island-map']
+            : natural.has(eraId) && properties.zone === 'olivolo' ? [...properties.sourceIds, 'island-map']
             : rivoalto540 ? properties.sourceIds.map(id => id === 'cassiodorus' ? 'cassiodorus540' : id)
-            : groundSources[properties.id] ? [...properties.sourceIds, ...groundSources[properties.id]]
+            : groundSources[reviewed] ? [...properties.sourceIds, ...groundSources[reviewed]]
             : properties.sourceIds,
           classification,
           kind: scenario === 1 && uncertain ? 'uncertain' : classification,
           uncertain,
           grades: {
-            ...featureGrades, ...lidoTerrainGrades[properties.id],
-            // Terrain has no roof. Every Rivoalto, northern and Lido cell before 900 carries N.
-            ...(before900.has(eraId) ||
+            ...featureGrades, ...lidoTerrainGrades[reviewed],
+            // Terrain has no roof. Every Rivoalto, northern and Lido cell on the natural archipelago carries N.
+            ...(natural.has(eraId) ||
               ((eraId === 'c1200' || eraId === 'c1346') && medievalLagoonZones.has(properties.zone)) ? { roof: 'N' } : {}),
             // Terrain has no roof, as in the 421 and c540 Rivoalto cells.
-            ...(rivoaltoTerrainGrades[properties.id] ? { roof: 'N', ...rivoaltoTerrainGrades[properties.id] } : {}),
+            ...(rivoaltoTerrainGrades[reviewed] ? { roof: 'N', ...rivoaltoTerrainGrades[reviewed] } : {}),
             ...(medievalGround ? { date: 'D' } : {}),
             ...(medievalNote ? { roof: 'N' } : {}),
             ...(giudeccaNote ? { roof: 'N',
@@ -449,7 +543,8 @@ export function earlyLandscape(eraId, water = 'working') {
             } : {}),
             ...(builtGround ? { roof: 'N' } : {}),
             ...(northScenario ? { date: 'D', ...(northScenarioChannels.has(properties.zone) ? { position: 'D' } : {}) } : {}),
-            ...(before900.has(eraId) ? bathymetryGrades[properties.zone] : {}),
+            ...(natural.has(eraId) ? bathymetryGrades[properties.zone] : {}),
+            ...(eraId === 'c1000' || eraId === 'c1100' ? terrain1000Grades[properties.zone] : {}),
           },
           basis: 'schematic',
           ...(castelloNote ? { note: castelloNote } : {}),
@@ -460,7 +555,7 @@ export function earlyLandscape(eraId, water = 'working') {
           ...(ownNote ? { note: ownNote } : {}),
           ...(rivoalto540 ? { note: withOwn(rivoalto540Limit) } : northScenario ? { note: withOwn(northScenarioNote) } : {}),
           ...(medievalGround ? { note: medievalRivoaltoGround } : medievalCanal ? { note: medievalGrandCanal } : {}),
-          ...(lidoTerrainGrades[properties.id] ? { note: withOwn({
+          ...(lidoTerrainGrades[reviewed] ? { note: withOwn({
             en: 'Schematic research preview: the exact phase boundary, date and elevation are unresolved. Position C means broad regional orientation only; named inlet alignments remain D. Water scenarios describe model sensitivity, not dated flooding or abandonment.',
             it: 'Anteprima di ricerca schematica: il limite di fase, la data e la quota esatti restano incerti. La posizione C indica soltanto un orientamento regionale generale; i tracciati delle bocche nominate restano D. Gli scenari idrici descrivono la sensibilità del modello, non date accertate di allagamento o abbandono.',
           }) } : {}),

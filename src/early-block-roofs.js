@@ -2,7 +2,7 @@
 // MapLibre extrudes the walls to the eaves. Each roof runs along the unit's ridge bearing,
 // and gable walls close the ends of the roof above the eaves. Churches, campanili and palaces
 // add lean-to aisle roofs, half-cone apses and pyramidal caps in meshes of their own. The conjectural houses
-// of c. 700 and c. 840 take a gable at their own pitch with overhanging eaves, in the paler tone of their
+// of c. 700, c. 840 and c. 1000 take a gable at their own pitch with overhanging eaves, in the paler tone of their
 // materials and edged in ink. In the plain 3D view, which stands on the relief, they are drawn here whole, with their
 // ground shadows: each wall rises from the ground under it to one level eave plane, set by the ground under the house's
 // middle and raised where needed to clear the highest ground under the roof, and each landing is a deck laid on the ground. Their boats and ships lie on the water or the ground under them,
@@ -202,13 +202,17 @@ function splitLines(lines, step) {
   return out
 }
 
-function split(triangles, step) {
+/** @param {number[]} triangles @param {number} step
+ * @param {(points: number[][]) => boolean} [settled] Whether a triangle, read at its corners, the middles of its sides and
+ *   its middle, needs no more cutting. */
+function split(triangles, step, settled = () => false) {
   /** @type {number[]} */
   const out = []
   const cut = (ax, ay, az, bx, by, bz, cx, cy, cz) => {
     const [ab, bc, ca] = [Math.hypot(bx - ax, by - ay), Math.hypot(cx - bx, cy - by), Math.hypot(ax - cx, ay - cy)]
     const longest = Math.max(ab, bc, ca)
-    if (longest <= step) out.push(ax, ay, az, bx, by, bz, cx, cy, cz)
+    if (longest <= step || settled([[ax, ay], [bx, by], [cx, cy], [(ax + bx) / 2, (ay + by) / 2], [(bx + cx) / 2, (by + cy) / 2],
+      [(cx + ax) / 2, (cy + ay) / 2], [(ax + bx + cx) / 3, (ay + by + cy) / 3]])) out.push(ax, ay, az, bx, by, bz, cx, cy, cz)
     // Turn the triangle, keeping its winding, so that its longest side runs from a to b.
     else if (longest === bc) cut(bx, by, bz, cx, cy, cz, ax, ay, az)
     else if (longest === ca) cut(cx, cy, cz, ax, ay, az, bx, by, bz)
@@ -325,6 +329,20 @@ export function earlyBlockRoofGroup(blocks, origin, scale, grade = '', { water =
     return positions
   }
   /** Upright strips along a line from `bottom` to `top`, each a function of the ground under a point. */
+  /** Feet along a run, with feet added between two wherever the ground between them leaves the line joining them by more
+   * than `tolerance`, so a sharp fold of the ×20 relief shows no sky under a wall and buries no fence. A wall's foot reaches
+   * under the ground, so only a dip counts for it; a fence stands on the ground, so a rise counts too. On level ground and
+   * even slopes the feet stay those of `along`. @param {number[][]} points @param {number} tolerance @param {boolean} [rises] */
+  const follow = (points, tolerance, rises = false) => points.flatMap((point, i) => {
+    if (!i || !ground) return [point]
+    const between = (a, b) => {
+      const middle = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2]
+      const dip = (groundAt(a[0], a[1]) + groundAt(b[0], b[1])) / 2 - groundAt(middle[0], middle[1])
+      if (Math.hypot(b[0] - a[0], b[1] - a[1]) < 0.2 || (rises ? Math.abs(dip) : dip) <= tolerance) return [b]
+      return [...between(a, middle), ...between(middle, b)]
+    }
+    return between(points[i - 1], point)
+  })
   const upright = (points, bottom, top) => {
     const feet = points.map(([x, y]) => bottom(groundAt(x, y)))
     const strips = fenceTriangles(points, feet, points.map(([x, y], i) => top(groundAt(x, y)) - feet[i]))
@@ -360,7 +378,7 @@ export function earlyBlockRoofGroup(blocks, origin, scale, grade = '', { water =
         const line = properties.kind === 'fence' ? /** @type {GeoJSON.LineString} */ (geometry).coordinates
           : /** @type {GeoJSON.Polygon} */ (geometry).coordinates[0]
         const height = Number(properties.height)
-        add(fences, key, upright(along(line.map(local), fenceStep), base => base, base => base + height), ids.push(String(properties.id)) - 1)
+        add(fences, key, upright(follow(along(line.map(local), fenceStep), 0.1, true), base => base, base => base + height), ids.push(String(properties.id)) - 1)
         continue
       }
       const outline = /** @type {GeoJSON.Polygon} */ (geometry).coordinates[0].slice(0, -1).map(local)
@@ -370,7 +388,9 @@ export function earlyBlockRoofGroup(blocks, origin, scale, grade = '', { water =
       // The hull lies on the water or the ground under each of its points, so a boat drawn up on a bank lies along it.
       // Its triangles and the ink of its rim are cut finer than the ground's spacing first, so no ground rises between two
       // points and the rim line follows the draped rim. The mast stands on the hull's floor amidships.
-      const hull = drape(split(shape.hull, hullStep))
+      // A triangle of a hull afloat clear of the banks, with the water's level floor at its corners, the middles of its
+      // sides and its middle, needs no cutting: the bank's relief, blended between pixels, reaches none of those points.
+      const hull = drape(split(shape.hull, hullStep, points => points.every(([x, y]) => groundAt(x, y) === 0)))
       if (properties.kind === 'ship') hull.push(...lift(rigTriangles(outline, Number(properties.height), Number(properties.mast)), groundAt(cx, cy)))
       add(craft, key, hull, owner)
       if (!graded) ink.push(...drape(splitLines(shape.lines, hullStep)))
@@ -401,7 +421,7 @@ export function earlyBlockRoofGroup(blocks, origin, scale, grade = '', { water =
     // A conjectural house stands level at the ground under its middle, as MapLibre stands a volume, raised only as far
     // as keeps its eaves and overhang clear of the highest ground along its walls and under its roof. A house that
     // stood on the highest ground would show a wall several times its height on the downhill side of a ×20 bank.
-    const feet = properties.conjectural ? along(rings[0], groundStep) : []
+    const feet = properties.conjectural ? follow(along(rings[0], groundStep), footing / 2) : []
     let floor = 0
     if (feet.length) {
       const [cx, cy] = centroid(rings[0].slice(0, -1))

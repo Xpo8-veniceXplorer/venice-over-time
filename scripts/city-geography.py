@@ -1876,6 +1876,7 @@ if __name__ == '__main__':
     # pipeline reads them: island water far from a city wall would still change its overlay with the city's masks. City
     # stock on island ground gives way to the island stock in any case (extract_buildings).
     island_inputs = islands.load_inputs()
+    islands.reader_inputs(island_inputs)
     island_periods, island_masks_dated = [], []
 
     def island_surface(name, kind, first, last, geometry, exclude_buildings=False, **properties):

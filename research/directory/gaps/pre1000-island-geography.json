@@ -11,7 +11,21 @@
       "en": "Read Ammerman 2003 and trace the full-size map against the c. 1200 edges, keeping the soil, marsh and lake classes.",
       "it": "Leggere Ammerman 2003 e ricalcare la carta a piena scala sui margini del 1200 circa, mantenendo le classi suolo, barena e lago."
     },
-    "notes": ["research/notes/early/pre1000/island-geography.md", "research/notes/early/gaps-archaeology-ground-and-buildings.md"]
+    "notes": ["research/notes/early/pre1000/island-geography.md", "research/notes/early/gaps-archaeology-ground-and-buildings.md"],
+    "work": {
+      "checked": "2026-12-11",
+      "result": {
+        "en": "The original edition is identified. The available area measurements come from a reduced reproduction.",
+        "it": "L'edizione originale è identificata, ma le superfici sono state misurate da una riproduzione ridotta."
+      },
+      "next": {
+        "en": "Read the complete text and full-size figure, document class and control methods, and trace firm ground, marsh and lakes against dated terrain.",
+        "it": "Leggere testo e figura in scala originale, documentare metodo e controlli e tracciare terreno, barena e laghi sul paesaggio datato."
+      },
+      "sources": [
+        "https://www.jstor.org/stable/4238806"
+      ]
+    }
   },
   {
     "id": "pre1000-island-geography-dorigo-maps",
@@ -25,7 +39,22 @@
       "en": "Consult the cartographic supplement of Venezia romanica in a library, trace the lakes, marshes and built ground of the late 12th century, and clear the reuse terms with the publisher.",
       "it": "Consultare in biblioteca il supplemento cartografico di Venezia romanica, ricalcare laghi, paludi e aree edificate della fine del XII secolo e definire con l'editore le condizioni di riuso."
     },
-    "notes": ["research/notes/early/pre1000/island-geography.md", "research/notes/early/gaps-archaeology-ground-and-buildings.md"]
+    "notes": ["research/notes/early/pre1000/island-geography.md", "research/notes/early/gaps-archaeology-ground-and-buildings.md"],
+    "work": {
+      "checked": "2026-12-11",
+      "result": {
+        "en": "Dorigo's text and the two market plates reproduced by Agazzi explain the method and give local coverage. The whole-civitas map and its reuse terms remain outstanding.",
+        "it": "Il testo di Dorigo e due tavole del mercato riprodotte da Agazzi chiariscono metodo e copertura locale. Manca la carta di tutta la civitas e il relativo permesso."
+      },
+      "next": {
+        "en": "Consult the full cartographic supplement and the Luprio and Badoer dossiers to trace documented edges, then clear reuse of the specific plans.",
+        "it": "Consultare il supplemento completo e i dossier Luprio e Badoer per tracciare limiti documentati e chiarire il riuso delle tavole specifiche."
+      },
+      "sources": [
+        "https://www.insula.it/images/pdf/resource/quadernipdf/Q05-02.pdf",
+        "https://doi.org/10.30687/978-88-6969-729-6/002"
+      ]
+    }
   },
   {
     "id": "pre1000-island-geography-sea-level-low-stand",
@@ -39,7 +68,22 @@
       "en": "Obtain Zezza's borehole surfaces (Venezia città d'acqua, 2014) and re-run the emerged-area model with the repo's sea levels and their low and high bounds; test it against dated early medieval surfaces such as Sant'Agostin.",
       "it": "Acquisire le superfici ricavate dai sondaggi di Zezza (Venezia città d'acqua, 2014) e ricalcolare le aree emerse con i livelli marini del progetto e i rispettivi limiti inferiore e superiore; verificarle sulle superfici altomedievali datate, come quella di Sant'Agostin."
     },
-    "notes": ["research/notes/early/pre1000/island-geography.md", "research/notes/early/early-lagoon.md", "research/notes/early/gaps-archaeology-ground-and-buildings.md"]
+    "notes": ["research/notes/early/pre1000/island-geography.md", "research/notes/early/early-lagoon.md", "research/notes/early/gaps-archaeology-ground-and-buildings.md"],
+    "work": {
+      "checked": "2026-12-11",
+      "result": {
+        "en": "Zezza's model proposes a ninth-century low sea stand. The Sant'Agostin elevation measures a human-made surface attributed to around 1000. A datum-tied indicator is needed to distinguish the curves.",
+        "it": "Il modello di Zezza ipotizza una fase di mare basso nel IX secolo. La quota di Sant'Agostin riguarda un piano antropico attribuito circa al Mille e non discrimina le due curve."
+      },
+      "next": {
+        "en": "Obtain Zezza's core control points and datum, run the open model at fixed alternative high and low waters, and validate against multiple dated natural intertidal surfaces and dated made ground separately.",
+        "it": "Acquisire controlli e datum di Zezza, ricalcolare scenari di acque alte e basse e validarli su superfici intertidali naturali e riporti datati distintamente."
+      },
+      "sources": [
+        "http://www.senecio.it/sag/Zezza%20F_Venezia.pdf",
+        "https://www.insula.it/images/pdf/resource/quadernipdf/Q05-03.pdf"
+      ]
+    }
   },
   {
     "id": "pre1000-island-geography-city-cores",
@@ -53,7 +97,21 @@
       "en": "Obtain the full study or its core database from the University of Padua, with core positions and the base of the made ground, and map the natural surface against the c. 840 water.",
       "it": "Ottenere lo studio completo o la banca dati dei carotaggi dall'Università di Padova, con la posizione dei sondaggi e la base dei riporti, e cartografare la superficie naturale rispetto al livello dell'acqua dell'840 circa."
     },
-    "notes": ["research/notes/early/pre1000/island-geography.md", "research/notes/early/gaps-archaeology-ground-and-buildings.md"]
+    "notes": ["research/notes/early/pre1000/island-geography.md", "research/notes/early/gaps-archaeology-ground-and-buildings.md"],
+    "work": {
+      "checked": "2026-12-11",
+      "result": {
+        "en": "Published profiles show that facies vary by sector. The database of about 500 cores is still needed for their locations and natural-surface elevations.",
+        "it": "I profili pubblicati mostrano facies diverse fra settori. Il database di circa 500 carotaggi, con posizioni e livelli naturali, resta necessario."
+      },
+      "next": {
+        "en": "Get the coordinates, collar heights and natural/made-ground contacts for Ponte Moro, Molo, Stucky and Corte Vicenza and the comparable survey coverage.",
+        "it": "Acquisire coordinate, quote di testa e contatti naturale/riporto per Ponte Moro, Molo, Stucky e Corte Vicenza e una copertura confrontabile."
+      },
+      "sources": [
+        "https://amq.aiqua.it/index.php/amq/article/view/657"
+      ]
+    }
   },
   {
     "id": "pre1000-island-geography-toponyms",
@@ -67,6 +125,21 @@
       "en": "Search the Codice diplomatico veneziano (Lanfranchi) and Lanfranchi and Zille 1958 for the earliest dated mention of each name and its parish.",
       "it": "Cercare nel Codice diplomatico veneziano (Lanfranchi) e in Lanfranchi e Zille 1958 la più antica menzione datata di ciascun nome e la relativa parrocchia."
     },
-    "notes": ["research/notes/early/pre1000/island-geography.md", "research/notes/early/gaps-archaeology-ground-and-buildings.md"]
+    "notes": ["research/notes/early/pre1000/island-geography.md", "research/notes/early/gaps-archaeology-ground-and-buildings.md"],
+    "work": {
+      "checked": "2026-12-11",
+      "result": {
+        "en": "The chronicle places Gemine and Luprio in its account of the origins. The earliest dated attestations and corresponding parishes still need to be tabulated.",
+        "it": "La cronaca colloca Gemine e Luprio nel quadro delle origini. Manca una tabella con le prime attestazioni datate e le loro parrocchie."
+      },
+      "next": {
+        "en": "Collate names and spelling variants in the CDV and Lanfranchi–Zille, preserving the distinction between a narrator's place name and a deed boundary.",
+        "it": "Collazionare nomi e varianti nel CDV e in Lanfranchi–Zille, distinguendo toponimi del narratore e confini documentari."
+      },
+      "sources": [
+        "https://archive.org/details/rerumitalicarums121card/page/87/mode/1up",
+        "https://doi.org/10.30687/978-88-6969-729-6/002"
+      ]
+    }
   }
 ]

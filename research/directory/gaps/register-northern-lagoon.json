@@ -11,16 +11,36 @@
     ],
     "status": "source",
     "text": {
-      "en": "The papal privilege of 1064 that lists the seven pievi of the Torcello diocese (Lido Bovense, Ammiana, Costanziaco, two at Burano, Mazzorbo and Murano) is known here only through Rando. Kehr’s Italia pontificia VII is lending-only on the Internet Archive, and the privilege’s holder is unknown. Murano’s pieve is older: a charter of 999 names it, and Rando has four chapels depending on it until 1054.",
-      "it": "Il privilegio papale del 1064 che elenca le sette pievi della diocesi di Torcello (lido Bovense, Ammiana, Costanziaco, due a Burano, Mazzorbo e Murano) è noto qui solo tramite Rando. L’Italia pontificia di Kehr, vol. VII, è consultabile sull’Internet Archive solo in prestito, e non si sa dove sia conservato il privilegio. La pieve di Murano è più antica: una carta del 999 la nomina, e secondo Rando fino al 1054 ne dipendevano quattro cappelle."
+      "en": "Rando’s discussion and notes give seven pievi by name in a privilege of 1064, with the list repeated in 1106 and 1187. Her 1064 references are Kehr, Italia pontificia VII/2, p. 90 no. 9 and Papsturkunden in Italien V, pp. 524–526 no. 1. Both 1961 reprint copies of Italia pontificia VII examined in the Internet Archive metadata are marked access restricted. Neither yielded p. 90 in public access. The MGH interface did not yield an open edition under that title. The 999 charter excerpt quoted by Monticolo, p. 171 n. 3, independently attests Murano’s pieve decades earlier. It gives no equivalent early date for both Burano pievi or for Mazzorbo, and does not identify the holder of the 1064 witness.",
+      "it": "Il testo e le note di Rando danno i nomi di sette pievi in un privilegio del 1064 e riferiscono che l’elenco si ripete nel 1106 e nel 1187. Per il 1064 rinviano a Kehr, Italia pontificia VII/2, p. 90 n. 9, e Papsturkunden in Italien V, pp. 524–526 n. 1. Nelle schede dell’Internet Archive entrambe le copie della ristampa del 1961 di Italia pontificia VII risultano ad accesso limitato. Nessuna ha restituito la p. 90 in consultazione pubblica. L’interfaccia MGH non ha restituito un’edizione aperta con quel titolo. Il passo della carta del 999 citato da Monticolo, p. 171 nota 3, attesta indipendentemente la pieve di Murano alcuni decenni prima. Non dà una data altrettanto antica per le due pievi di Burano o per Mazzorbo e non identifica il detentore del testimone del 1064."
     },
     "settle": {
       "en": "A reading of Kehr, Italia pontificia VII/2, p. 90 no. 9, and Papsturkunden in Italien V, pp. 524–526 no. 1, giving the privilege’s text, its holder and the churches it names.",
       "it": "Una lettura di Kehr, Italia pontificia VII/2, p. 90 n. 9, e di Papsturkunden in Italien V, pp. 524–526 n. 1, che dia il testo del privilegio, dove è conservato e le chiese che nomina."
     },
     "notes": [
-      "research/notes/registers/northern-lagoon.md"
-    ]
+      "research/notes/registers/northern-lagoon.md",
+      "research/notes/registers/gaps-cartography-northern-medieval.md"
+    ],
+    "work": {
+      "checked": "2026-12-11",
+      "result": {
+        "en": "Rando identifies seven pievi and the later confirmations. The contents of the reprint locate Kehr’s Nachträge IX at p. 523, corresponding to the start of the original article on p. 156 in 1924. Reprint pp. 524–526 therefore correspond to Göttinger Nachrichten, philologisch-historische Klasse, 1924, pp. 157–159. The German National Library also catalogues the 2022 facsimile of Italia pontificia VII/2. The text of the privilege and the holder of the witness still need verification.",
+        "it": "Rando identifica sette pievi e le conferme successive. L’indice della ristampa colloca l’inizio dei Nachträge IX di Kehr a p. 523, corrispondente alla p. 156 dell’articolo originale del 1924. Le pp. 524–526 della ristampa corrispondono dunque alle pp. 157–159 delle Göttinger Nachrichten, philologisch-historische Klasse, 1924. La Biblioteca nazionale tedesca cataloga anche il facsimile del 2022 di Italia pontificia VII/2. Restano da verificare il testo del privilegio e l’istituto che conserva il testimone."
+      },
+      "next": {
+        "en": "Read both cited Kehr entries, transcribe the list and witness reference, and verify the shelfmark with the holder before assigning the churches more precisely.",
+        "it": "Leggere entrambe le voci di Kehr citate, trascrivere l’elenco e il riferimento al testimone, e verificarne la segnatura presso il detentore prima di identificare con maggior precisione le chiese."
+      },
+      "sources": [
+        "https://www.treccani.it/enciclopedia/le-strutture-della-chiesa-locale_(Storia-di-Venezia)/",
+        "https://archive.org/details/italiapontificia0007cath",
+        "https://archive.org/details/trent_0116403083797_7",
+        "https://archive.org/details/cronachevenezian00mont/page/171/mode/1up",
+        "https://d-nb.info/810096250/04",
+        "https://d-nb.info/1255225955"
+      ]
+    }
   },
   {
     "id": "northern-lagoon-reg-lanfranchi-ammiana-edition",
@@ -33,8 +53,8 @@
     ],
     "status": "source",
     "text": {
-      "en": "Lanfranchi’s edition of the San Lorenzo di Ammiana documents (1947; second edition 1969) has not been read. Rando cites its doc. 71 for four chapels in 1185, and the 2012 excavation report draws on its leases for mills, vineyards, gardens and an old bridge to Santa Cristina. The surviving parchments are in the ASVe, fonds Santa Maria degli Angeli di Murano, b. 11 A. The ASVe record adds that other documents of San Lorenzo’s archive are in the fonds of the Procuratori di San Marco de ultra and in the Biblioteca Capitolare of Treviso.",
-      "it": "L’edizione di Lanfranchi dei documenti di San Lorenzo di Ammiana (1947; seconda edizione 1969) non è stata letta. Rando ne cita il doc. 71 per quattro cappelle nel 1185, e la relazione di scavo del 2012 ne trae le locazioni con mulini, vigne, orti e un vecchio ponte verso Santa Cristina. Le pergamene superstiti sono all’Archivio di Stato di Venezia, nel fondo Santa Maria degli Angeli di Murano, b. 11 A. La scheda dell’Archivio aggiunge che altri documenti dell’archivio di San Lorenzo si trovano nel fondo dei Procuratori di San Marco de ultra e presso la Biblioteca capitolare di Treviso."
+      "en": "Gelichi and Moine’s public 2012 preview, pp. 9–11, includes the location map (fig. 1, CTR 1987 sheet 128062) and §3 of the excavation study. On p. 11 the authors explicitly derive the “ponte vetere” between San Lorenzo and the “orti” of Ammiana, identified as Santa Cristina, from Lanfranchi 1969. Mills and tumbe function as boundary markers in the leases. The preview gives no alignment or structure of the bridge and does not reproduce the leases. Rando cites 1969 doc. 71 for four chapels in 1185. ASVe lists the 1947 edition at CONS. VEN. 945.31 c FON II 1 and the parchment group in Santa Maria degli Angeli di Murano b. 11 A, with other papers in Procuratori di San Marco de ultra and the Biblioteca Capitolare in Treviso. The title search yielded no public copy of the edition.",
+      "it": "L’anteprima pubblica di Gelichi e Moine del 2012, pp. 9–11, comprende la carta di ubicazione (fig. 1, CTR 1987, foglio 128062) e il §3 dello studio di scavo. A p. 11 gli autori ricavano esplicitamente da Lanfranchi 1969 il «ponte vetere» tra San Lorenzo e gli «orti» di Ammiana, identificati con Santa Cristina. Nelle locazioni mulini e tumbe fungono da capisaldi territoriali. L’anteprima non dà tracciato o struttura del ponte né riproduce le locazioni. Rando cita il doc. 71 del 1969 per quattro cappelle nel 1185. L’ASVe indica per l’edizione del 1947 la collocazione CONS. VEN. 945.31 c FON II 1 e per le pergamene Santa Maria degli Angeli di Murano b. 11 A, con altre carte nei Procuratori di San Marco de ultra e alla Biblioteca Capitolare di Treviso. La ricerca per titolo non ha restituito una copia pubblica dell’edizione."
     },
     "settle": {
       "en": "A reading of the edition, above all doc. 71 and the leases, recording any position, building or date that bears on the nunnery and its chapels in c. 1200 and c. 1346.",
@@ -42,8 +62,26 @@
     },
     "holder": "Archivio di Stato di Venezia; Biblioteca Capitolare di Treviso",
     "notes": [
-      "research/notes/registers/northern-lagoon.md"
-    ]
+      "research/notes/registers/northern-lagoon.md",
+      "research/notes/registers/gaps-cartography-northern-medieval.md"
+    ],
+    "work": {
+      "checked": "2026-12-11",
+      "result": {
+        "en": "Gelichi and Moine’s public 2012 preview, pp. 9–11, includes the location map (fig. 1, CTR 1987 sheet 128062) and §3 of the excavation study. On p. 11 the authors explicitly derive the “ponte vetere” between San Lorenzo and the “orti” of Ammiana, identified as Santa Cristina, from Lanfranchi 1969. Mills and tumbe function as boundary markers in the leases. The preview gives no alignment or structure of the bridge and does not reproduce the leases. Rando cites 1969 doc. 71 for four chapels in 1185. ASVe lists the 1947 edition at CONS. VEN. 945.31 c FON II 1 and the parchment group in Santa Maria degli Angeli di Murano b. 11 A, with other papers in Procuratori di San Marco de ultra and the Biblioteca Capitolare in Treviso. The title search yielded no public copy of the edition.",
+        "it": "L’anteprima pubblica di Gelichi e Moine del 2012, pp. 9–11, comprende la carta di ubicazione (fig. 1, CTR 1987, foglio 128062) e il §3 dello studio di scavo. A p. 11 gli autori ricavano esplicitamente da Lanfranchi 1969 il «ponte vetere» tra San Lorenzo e gli «orti» di Ammiana, identificati con Santa Cristina. Nelle locazioni mulini e tumbe fungono da capisaldi territoriali. L’anteprima non dà tracciato o struttura del ponte né riproduce le locazioni. Rando cita il doc. 71 del 1969 per quattro cappelle nel 1185. L’ASVe indica per l’edizione del 1947 la collocazione CONS. VEN. 945.31 c FON II 1 e per le pergamene Santa Maria degli Angeli di Murano b. 11 A, con altre carte nei Procuratori di San Marco de ultra e alla Biblioteca Capitolare di Treviso. La ricerca per titolo non ha restituito una copia pubblica dell’edizione."
+      },
+      "next": {
+        "en": "Read Lanfranchi 1969 doc. 71 and use the edition index to locate the leases for ponte vetere, the Santa Cristina gardens and the mills. Record document dates, sides and chapels against the dated topographic evidence at c. 1200 and c. 1346.",
+        "it": "Leggere il doc. 71 di Lanfranchi 1969 e usare l’indice dell’edizione per individuare le locazioni relative a ponte vetere, agli orti di Santa Cristina e ai mulini. Registrare date, lati e cappelle in rapporto ai riscontri topografici datati per il 1200 e il 1346 circa."
+      },
+      "sources": [
+        "https://www.insegnadelgiglio.it/wp-content/uploads/2012/12/archeologia-medievale-XXXIX-anteprima.pdf",
+        "https://www.treccani.it/enciclopedia/le-strutture-della-chiesa-locale_(Storia-di-Venezia)/",
+        "https://asve.arianna4.cloud/patrimonio/ba40fa1f-a5e3-49d9-8298-aa72ab4b17ed",
+        "https://asve.arianna4.cloud/patrimonio/1ac14d6f-aacf-4d1c-b922-695c4b4cfb93"
+      ]
+    }
   },
   {
     "id": "northern-lagoon-reg-murano-early-ground-reports",
@@ -57,16 +95,32 @@
     ],
     "status": "source",
     "text": {
-      "en": "Three reports said to hold physical evidence for the early ground of Murano and Mazzorbo are known only from bibliographies: Zaccaria Ruggiu on the 1980–1984 campaigns on Murano and Torcello (Quaderni di archeologia del Veneto 1, 1985), Calderoni and others on radiocarbon dates from Campo Santi Maria e Donato (CNR–PAN report, 1998), and Bortoletto, “Murano, Mazzorbo e Torcello: tre siti a confronto” (Archeologia delle acque 1, 1999).",
-      "it": "Tre relazioni che conterrebbero prove fisiche sul suolo antico di Murano e Mazzorbo sono note solo dalle bibliografie: Zaccaria Ruggiu sulle campagne 1980–1984 a Murano e Torcello (Quaderni di archeologia del Veneto 1, 1985), Calderoni e altri sulle datazioni al radiocarbonio dal campo dei Santi Maria e Donato (rapporto CNR–PAN, 1998) e Bortoletto, «Murano, Mazzorbo e Torcello: tre siti a confronto» (Archeologia delle acque 1, 1999)."
+      "en": "The Internet Archive item stele-mazzorbo supplies one JPEG credited to Bortoletto’s 1999 article, pp. 55–74. It shows a broken inscribed stone beside a scale, with no trench section, stratigraphic context, dated layer or vertical datum. Its description gives Mazzorbo and reuse. The article’s context and all three complete reports still need to be read. The separately cited Calvelli study addresses ex Conterie in Murano, with reported radiocarbon samples from a canal-side reclamation. Its repository download returned HTTP 403 on this check, and the ex Conterie locality is distinct from the Campo Santi Maria e Donato sample site.",
+      "it": "La scheda stele-mazzorbo dell’Internet Archive offre un solo JPEG attribuito all’articolo di Bortoletto del 1999, pp. 55–74. Mostra un frammento lapideo iscritto accanto a una scala, senza sezione di scavo, contesto stratigrafico, strato datato o riferimento altimetrico. La descrizione indica Mazzorbo e il reimpiego. Restano da leggere il contesto nell’articolo e tutte e tre le relazioni complete. Lo studio di Calvelli citato a parte riguarda le ex Conterie di Murano, con campioni al radiocarbonio riferiti a una bonifica presso un canale. Alla verifica il download dall’archivio istituzionale ha dato HTTP 403 e le ex Conterie sono un luogo distinto dal sito dei campioni in campo Santi Maria e Donato."
     },
     "settle": {
       "en": "Library copies of the three reports, with the dated levels and their survey ties.",
       "it": "Copie di biblioteca delle tre relazioni, con le quote datate e i loro riferimenti altimetrici."
     },
     "notes": [
-      "research/notes/registers/northern-lagoon.md"
-    ]
+      "research/notes/registers/northern-lagoon.md",
+      "research/notes/registers/gaps-cartography-northern-medieval.md"
+    ],
+    "work": {
+      "checked": "2026-12-11",
+      "result": {
+        "en": "The Internet Archive item stele-mazzorbo supplies one JPEG credited to Bortoletto’s 1999 article, pp. 55–74. It shows a broken inscribed stone beside a scale, with no trench section, stratigraphic context, dated layer or vertical datum. Its description gives Mazzorbo and reuse. The article’s context and all three complete reports still need to be read. The separately cited Calvelli study addresses ex Conterie in Murano, with reported radiocarbon samples from a canal-side reclamation. Its repository download returned HTTP 403 on this check, and the ex Conterie locality is distinct from the Campo Santi Maria e Donato sample site.",
+        "it": "La scheda stele-mazzorbo dell’Internet Archive offre un solo JPEG attribuito all’articolo di Bortoletto del 1999, pp. 55–74. Mostra un frammento lapideo iscritto accanto a una scala, senza sezione di scavo, contesto stratigrafico, strato datato o riferimento altimetrico. La descrizione indica Mazzorbo e il reimpiego. Restano da leggere il contesto nell’articolo e tutte e tre le relazioni complete. Lo studio di Calvelli citato a parte riguarda le ex Conterie di Murano, con campioni al radiocarbonio riferiti a una bonifica presso un canale. Alla verifica il download dall’archivio istituzionale ha dato HTTP 403 e le ex Conterie sono un luogo distinto dal sito dei campioni in campo Santi Maria e Donato."
+      },
+      "next": {
+        "en": "Read Zaccaria Ruggiu, Quaderni di archeologia del Veneto 1 (1985), on the 1980–1984 campaigns; Calderoni et al., CNR–PAN report (1998), for Campo Santi Maria e Donato sample identifiers and levels; and Bortoletto, Archeologia delle acque 1 (1999), pp. 55–74, for the Mazzorbo context. Record trench, layer, sample date and survey benchmark for each place.",
+        "it": "Leggere Zaccaria Ruggiu, Quaderni di archeologia del Veneto 1 (1985), sulle campagne 1980–1984; Calderoni e altri, rapporto CNR–PAN (1998), per identificativi e quote dei campioni dal campo Santi Maria e Donato; e Bortoletto, Archeologia delle acque 1 (1999), pp. 55–74, per il contesto di Mazzorbo. Registrare saggio, strato, data del campione e caposaldo altimetrico per ciascun luogo."
+      },
+      "sources": [
+        "https://archive.org/details/stele-mazzorbo",
+        "https://iris.unive.it/retrieve/e4239ddc-1ef0-7180-e053-3705fe0a3322/Calvelli_2016_AV.pdf"
+      ]
+    }
   },
   {
     "id": "northern-lagoon-reg-sfd-1233-instrument",
@@ -78,37 +132,32 @@
     ],
     "status": "source",
     "text": {
-      "en": "The text of the 1233 donation of San Francesco del Deserto has not been read. The c. 1346 chapel locator rests on the friars’ history, which says the deed names a small church already built, and Corner (1758, p. 602) says Giacomo Michiel founded a church before giving the island. The 1865 history quotes only the deed’s two vineyards and canals. This is a check on the source, not a likely correction.",
-      "it": "Il testo della donazione del 1233 di San Francesco del Deserto non è stato letto. Il segnaposto della cappella nel 1346 circa si basa sulla storia dei frati, secondo cui l’atto nomina una chiesetta già costruita, e Corner (1758, p. 602) afferma che Giacomo Michiel fondò una chiesa prima di donare l’isola. La storia del 1865 cita dell’atto solo le due vigne e i canali. È una verifica della fonte, non una probabile correzione."
+      "en": "The page images of Antonio Maria da Vicenza (1865), pp. 34–36, preserve the full printed instrument, from its dating clause to the notarial subscription. It is dated 4 March 1233, sixth indiction, Rialto, and gives the island between Burano da mare and the littoral to the Friars Minor. Page 35 reads “super quam Ecclesia Beati Francisci est aedificata,” in the diocese of Torcello. The donor reserves an option to build a house in front of the church. The text corroborates the chapel locator and supplies no plan or evidence the reserved house was built. Page 9 identifies Beato da Valdagno’s manuscript Annali under 1233. Page 34 attributes prior printings or transcriptions to “Cronica ecc., lib. III, p. 123” and Cornaro, Ecclesiae Torcellanae II, p. 37. The 1865 reprint is a derivative witness. The underlying Valdagno manuscript and original remain unchecked.",
+      "it": "Le immagini delle pp. 34–36 di Antonio Maria da Vicenza (1865) conservano l’intero atto a stampa, dalla datazione alla sottoscrizione notarile. L’atto è del 4 marzo 1233, indizione sesta, a Rialto, e dona ai Frati Minori l’isola tra Burano da mare e il lido. A p. 35 si legge «super quam Ecclesia Beati Francisci est aedificata», nella diocesi di Torcello. Il donatore si riserva la facoltà di costruire una casa davanti alla chiesa. Il testo conferma il segnaposto della cappella e non offre una pianta o la prova che la casa sia stata costruita. A p. 9 l’autore indica gli Annali manoscritti di Beato da Valdagno all’anno 1233. A p. 34 attribuisce edizioni o trascrizioni precedenti a «Cronica ecc., lib. III, p. 123» e a Cornaro, Ecclesiae Torcellanae II, p. 37. La stampa del 1865 è un testimone derivato. Il manoscritto di Valdagno e l’originale restano da verificare."
     },
     "settle": {
       "en": "The full text of the 1233 instrument, from Beato da Valdagno’s Annali under 1233 or the original, checked for the church it names.",
       "it": "Il testo completo dell’atto del 1233, dagli Annali di Beato da Valdagno all’anno 1233 o dall’originale, verificando la chiesa che vi è nominata."
     },
     "notes": [
-      "research/notes/registers/northern-lagoon.md"
-    ]
-  },
-  {
-    "id": "northern-lagoon-reg-torcello-campanile-date",
-    "areaEditions": [
-      "northern-lagoon/c1200",
-      "northern-lagoon/c1346"
+      "research/notes/registers/northern-lagoon.md",
+      "research/notes/registers/gaps-cartography-northern-medieval.md"
     ],
-    "places": [
-      "early-torcello"
-    ],
-    "status": "source",
-    "text": {
-      "en": "The map dates the Torcello campanile from the regional heritage record CRV-A_0001706, which calls it an eleventh-century tower. The Dizionario Biografico has Orso Orseolo add a bell tower after 1008. Neither John the Deacon (Monticolo, p. 171) nor Dandolo (pp. 203–210) mentions a tower, and the DBI’s other seven cited works were not checked. Venturi (2018), pp. 6–9, which the map’s campanile record also cites, was not read because its repository refused access.",
-      "it": "La mappa data il campanile di Torcello in base alla scheda regionale CRV-A_0001706, che lo descrive come torre dell’XI secolo. Il Dizionario Biografico attribuisce a Orso Orseolo l’aggiunta di un campanile dopo il 1008. Né Giovanni Diacono (Monticolo, p. 171) né Dandolo (pp. 203–210) parlano di una torre, e le altre sette opere citate dal Dizionario non sono state verificate. Non si è potuto leggere Venturi (2018), pp. 6–9, citato anche dalla scheda del campanile nella mappa, perché l’archivio istituzionale ha negato l’accesso."
-    },
-    "settle": {
-      "en": "The basis of the heritage record’s eleventh-century date, or a dated document or published building study of the campanile.",
-      "it": "Il fondamento della datazione all’XI secolo nella scheda regionale, oppure un documento datato o uno studio edilizio pubblicato sul campanile."
-    },
-    "notes": [
-      "research/notes/registers/northern-lagoon.md"
-    ]
+    "work": {
+      "checked": "2026-12-11",
+      "result": {
+        "en": "The page images of Antonio Maria da Vicenza (1865), pp. 34–36, preserve the full printed instrument, from its dating clause to the notarial subscription. It is dated 4 March 1233, sixth indiction, Rialto, and gives the island between Burano da mare and the littoral to the Friars Minor. Page 35 reads “super quam Ecclesia Beati Francisci est aedificata,” in the diocese of Torcello. The donor reserves an option to build a house in front of the church. The text corroborates the chapel locator and supplies no plan or evidence the reserved house was built. Page 9 identifies Beato da Valdagno’s manuscript Annali under 1233. Page 34 attributes prior printings or transcriptions to “Cronica ecc., lib. III, p. 123” and Cornaro, Ecclesiae Torcellanae II, p. 37. The 1865 reprint is a derivative witness. The underlying Valdagno manuscript and original remain unchecked.",
+        "it": "Le immagini delle pp. 34–36 di Antonio Maria da Vicenza (1865) conservano l’intero atto a stampa, dalla datazione alla sottoscrizione notarile. L’atto è del 4 marzo 1233, indizione sesta, a Rialto, e dona ai Frati Minori l’isola tra Burano da mare e il lido. A p. 35 si legge «super quam Ecclesia Beati Francisci est aedificata», nella diocesi di Torcello. Il donatore si riserva la facoltà di costruire una casa davanti alla chiesa. Il testo conferma il segnaposto della cappella e non offre una pianta o la prova che la casa sia stata costruita. A p. 9 l’autore indica gli Annali manoscritti di Beato da Valdagno all’anno 1233. A p. 34 attribuisce edizioni o trascrizioni precedenti a «Cronica ecc., lib. III, p. 123» e a Cornaro, Ecclesiae Torcellanae II, p. 37. La stampa del 1865 è un testimone derivato. Il manoscritto di Valdagno e l’originale restano da verificare."
+      },
+      "next": {
+        "en": "Collate the 1865 transcription with Beato da Valdagno’s manuscript Annali of the Province of S. Antonio di Venezia under 1233, or with the original instrument. Check the church clause, the dating clause and the notarial subscription. Compare Cornaro II, p. 37 as a further transmission check.",
+        "it": "Collazionare la trascrizione del 1865 con gli Annali manoscritti di Beato da Valdagno della Provincia di S. Antonio di Venezia all’anno 1233, oppure con l’originale. Verificare la clausola sulla chiesa, la datazione e la sottoscrizione notarile. Confrontare Cornaro II, p. 37 come ulteriore riscontro della trasmissione."
+      },
+      "sources": [
+        "https://archive.org/details/bub_gb_fimOwwTtzCkC",
+        "https://archive.org/details/notiziestoriched00corn/page/n683/mode/1up",
+        "https://www.sanfrancescodeldeserto.it/storia.html"
+      ]
+    }
   }
 ]

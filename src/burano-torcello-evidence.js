@@ -1,7 +1,6 @@
-// The evidence of the Burano–Torcello detailed sites from 1500 to Today: their states by edition, from the area's dated
-// input (research/data/islands/burano-torcello.json, landmarks), and each site's six graded attributes and sources. The
-// models are in src/burano-torcello-sites.js. Evidence: research/notes/registers/islands-burano-torcello.md.
-import input from '../research/data/islands/burano-torcello.json' with { type: 'json' }
+// The evidence of the Burano–Torcello detailed sites from 1500 to Today: their states by edition, as the area's dated
+// input records them (research/data/islands/burano-torcello.json, landmarks), and each site's six graded attributes and
+// sources. The models are in src/burano-torcello-sites.js. Evidence: research/notes/registers/islands-burano-torcello.md.
 import { addReference, bilingual as bi } from './evidence-sources.js'
 
 export const torcelloCathedralId = 'torcello-cathedral'
@@ -30,9 +29,22 @@ export const santaCaterinaTower = {
   cross: above(caterina.widths.cross),
 }
 
+// The `landmarks` of each edition of the dated input, kept here so the scene and the reader do not load the input's block
+// geometry, as src/murano-evidence.js keeps Murano's. test/burano-torcello.test.js checks them against the input.
+const torcello = { 'santa-fosca': 'present', 'torcello-bell-tower': 'present', 'torcello-cathedral': 'present' }
+const states = /** @type {Record<string, Record<string, string>>} */ ({
+  1500: { 'san-martino-bell-tower': 'earlier-tower', 'san-martino-burano': 'label', 'santa-caterina-bell-tower': 'pavilion', ...torcello },
+  c1729: { 'san-martino-bell-tower': 'upright', 'san-martino-burano': 'rebuilt', 'santa-caterina-bell-tower': 'pavilion', ...torcello },
+  1846: { 'san-martino-bell-tower': 'upright-angel', 'san-martino-burano': 'rebuilt', 'santa-caterina-bell-tower': 'dome', ...torcello },
+  c1863: { 'san-martino-bell-tower': 'upright-angel', 'san-martino-burano': 'rebuilt', 'santa-caterina-bell-tower': 'dome', ...torcello },
+  c1886: { 'san-martino-bell-tower': 'upright-cross', 'san-martino-burano': 'rebuilt', 'santa-caterina-bell-tower': 'dome', ...torcello },
+  1913: { 'san-martino-bell-tower': 'leaning-cross', 'san-martino-burano': 'rebuilt', 'santa-caterina-bell-tower': 'dome', ...torcello },
+  1997: { 'san-martino-bell-tower': 'leaning-cross', 'san-martino-burano': 'rebuilt', 'santa-caterina-bell-tower': 'dome', ...torcello },
+})
+
 /** The states of the sites in an edition, from the area's dated input. Today keeps the 1997 states. */
 export function siteStates(eraId) {
-  return /** @type {Record<string, string>} */ (input.editions[eraId === 'today' ? '1997' : eraId]?.landmarks ?? {})
+  return states[eraId === 'today' ? '1997' : eraId] ?? {}
 }
 
 // Sources, all registered in research/directory/sources/islands-burano-torcello.json or by the northern-lagoon work.

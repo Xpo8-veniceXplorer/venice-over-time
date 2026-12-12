@@ -11,9 +11,12 @@ import { cityPavingAttributes, cityPavingFor, cityPavingId, cityPavingLabel } fr
 import { cityGardenEvidence } from './city-gardens.js'
 import { cityCemeteryEvidence } from './city-cemetery.js'
 import { buranoTorcelloEvidence } from './burano-torcello-evidence.js'
+import { santAndreaFortEvidence } from './sant-andrea-fort-evidence.js'
+import { santErasmoWorkEvidence } from './sant-erasmo-works-evidence.js'
 import { areaReview } from './area-review.js'
 import { islandAreas, islandCoverage, islandRevisions } from './island-evidence.js'
 import { minorIslandsEvidence } from './minor-islands-evidence.js'
+import { lidoEvidence } from './lido-evidence.js'
 export { reviewStages } from './area-review.js'
 import { addReference, bilingual as bi, evidenceSources } from './evidence-sources.js'
 import sanPoloMarket from '../research/data/san-polo-market-c1729.json' with { type: 'json' }
@@ -28,10 +31,12 @@ import { fondacoTurchiEdition, fondacoTurchiEvidence, fondacoTurchiId } from './
 import { fondaco1913Evidence } from './fondaco-1913-evidence.js'
 import { ordinaryReviewRecord, ordinaryReviewSource } from './ordinary-review.js'
 import { clockTower1500Id, procuratie1500Id } from './san-marco-1500-landmarks.js'
+import { sanMarcoModelEvidence } from './san-marco-evidence.js'
 import { santaLuciaFrontageEvidence } from './santa-lucia-frontage-evidence.js'
 import { alaNapoleonicaId, alaNapoleonicaSourceId, alaNapoleonicaSourceUrl } from './ala-napoleonica-1913.js'
 import { railwayOpeningEvidence } from './railway-1846-evidence.js'
 import { frari1913Edition, frari1913Evidence, frari1913Id } from './frari-1913-evidence.js'
+import { muranoDonatoEvidence } from './murano-evidence.js'
 import { sanGiorgioCrossingEvidence, sanGiorgioCrossingId } from './san-giorgio-1913-evidence.js'
 import { zeccaCourt } from './zecca-c1886.js'
 import { alaNapoleonica1886Evidence } from './ala-napoleonica-c1886.js'
@@ -247,9 +252,13 @@ const arsenaleDial = {
 export function featureEvidence(eraId, id) {
   const edition = evidenceEditionIds.indexOf(eraId)
   if (edition < 0) return undefined
+  const sanMarco = sanMarcoModelEvidence(eraId, id)
+  if (sanMarco) return sanMarco
   if (eraId === frari1913Edition && id === frari1913Id) {
     return { id, area: 'san-polo', state: 'present', events: [], ...frari1913Evidence }
   }
+  const donato = muranoDonatoEvidence(eraId, id)
+  if (donato) return donato
   if (eraId === '1913' && id === sanGiorgioCrossingId) {
     return { id, area: 'san-marco', state: 'present', events: [], ...sanGiorgioCrossingEvidence }
   }
@@ -264,12 +273,18 @@ export function featureEvidence(eraId, id) {
   }
   const minorIslands = minorIslandsEvidence(eraId, id)
   if (minorIslands) return minorIslands
+  const lido = lidoEvidence(eraId, id)
+  if (lido) return lido
   const garden = cityGardenEvidence(eraId, id)
   if (garden) return garden
   const cemetery = cityCemeteryEvidence(eraId, id)
   if (cemetery) return cemetery
   const island = buranoTorcelloEvidence(eraId, id)
   if (island) return island
+  const fort = santAndreaFortEvidence(eraId, id)
+  if (fort) return fort
+  const work = santErasmoWorkEvidence(eraId, id)
+  if (work) return work
   if (id === cityPavingId) {
     const paving = cityPavingFor(eraId)
     if (!paving) return undefined

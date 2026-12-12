@@ -15,7 +15,9 @@ const isolotto = reference('Claudio Menichelli · The surviving fourteenth-centu
 const redentore = reference('Palladio Museum · Church of the Redentore, record 9', 'Palladio Museum · Chiesa del Redentore, scheda 9', 'https://mediateca.palladiomuseum.org/palladio/opera.php?id=9')
 const terrain = reference('Ammerman et al. 2017 · Northern Rivoalto islands in the atlas terrain', 'Ammerman et al. 2017 · Isole settentrionali di Rivoalto nel terreno dell’atlante', 'https://doi.org/10.15184/aqy.2017.164')
 
-const before1200 = ['421', 'c540', 'c700', 'c840']
+const before900 = ['421', 'c540', 'c700', 'c840']
+const before1100 = [...before900, 'c1000']
+const before1200 = [...before1100, 'c1100']
 // The atlas terrain classifies the San Stae point in the Northern Rivoalto islands.
 const earlyMarsh = ['421', 'c540']
 const earlyDryGround = ['c700', 'c840']
@@ -44,9 +46,15 @@ const histories = {
         'Revellini data al 1854 il primo ponte in questo punto, il ponte in ferro della Carità di Neville. Il punto indica il sito dell’attraversamento successivo. Restano incerte le rive precedenti e le eventuali strutture di approdo.'), accademia),
   ],
   'campanile-di-san-marco': [
-    phase(before1200, 'absent', bi('Before the documented watchtower', 'Prima della torre di guardia documentata'),
+    phase(before900, 'absent', bi('Before the documented watchtower', 'Prima della torre di guardia documentata'),
       bi('The Procuratoria dates the order for a watchtower to 888 and the start of work above the foundations to 939–942. The earlier editions predate that tower. The c. 840 ducal complex has its own evidence and disputed layout.',
         'La Procuratoria data all’888 l’ordine di costruire una torre di guardia e al 939–942 l’avvio dei lavori in elevazione. Le edizioni precedono quella torre. Per il complesso ducale dell’840 circa valgono altre testimonianze e la sua pianta è discussa.'), campanile),
+    phase(['c1000'], 'present', bi('Shaft without a bell chamber', 'Canna senza cella campanaria'),
+      bi('The Procuratoria dates the order for a watchtower to 888, work above the foundations to 939–942 and further work on the shaft to 979–991. Around 1000 the shaft stands without a bell chamber, which dates from 1156–1172. No source gives its height before it was raised in 1148–1156; it stood below 60 m. No height is modelled.',
+        'La Procuratoria data all’888 l’ordine di costruire una torre di guardia, al 939–942 l’avvio dei lavori in elevazione e al 979–991 altri lavori alla canna. Intorno al Mille la canna è priva della cella campanaria, che risale al 1156–1172. Nessuna fonte ne indica l’altezza prima del rialzo del 1148–1156; era inferiore a 60 m. L’altezza non è modellata.'), campanile),
+    phase(['c1100'], 'present', bi('The same shaft beside the new church', 'La stessa canna accanto alla nuova chiesa'),
+      bi('Around 1100 the campanile is still the shaft of 939–991 beside the Contarini church: the Procuratoria records it raised to 60 m only in 1148–1156, and the bell chamber dates from 1156–1172. No source gives its height before 1148; it stood below 60 m. No height is modelled.',
+        'Intorno al 1100 il campanile è ancora la canna del 939–991 accanto alla chiesa contariniana: la Procuratoria ne registra il rialzo a 60 m solo nel 1148–1156, e la cella campanaria risale al 1156–1172. Nessuna fonte ne indica l’altezza prima del 1148; era inferiore a 60 m. L’altezza non è modellata.'), campanile),
     phase(medieval, 'present', bi('Medieval campanile with a spire', 'Campanile medievale con cuspide'),
       bi('The Procuratoria dates the raising of the shaft to 1148–1156 and the belfry and spire to 1156–1172. These dates support the spired tower in both medieval editions. Its total medieval height and the precise profile of the spire remain uncertain.',
         'La Procuratoria data il rialzo della canna al 1148–1156 e la cella campanaria e la cuspide al 1156–1172. Queste date attestano il campanile con cuspide in entrambe le edizioni medievali. Restano incerti l’altezza complessiva e il profilo preciso della cuspide medievale.'), campanile),
@@ -66,6 +74,12 @@ const histories = {
     phase(earlyDryGround, 'absent', bi('Low ground before the church', 'Terreno basso prima della chiesa'),
       bi('No building is recorded here. The first certain mention of the church dates from 1127. The atlas terrain places the site in the Northern Rivoalto islands, as low dry ground at the low and working water levels. At high water it becomes mudflat in c. 700 and marsh in c. 840.',
         'Qui non è documentato alcun edificio. La prima attestazione certa della chiesa risale al 1127. Il terreno dell’atlante colloca il sito nelle isole settentrionali di Rivoalto, come terreno basso e asciutto ai livelli d’acqua basso e di riferimento. Con acqua alta diventa velma nel 700 circa e barena nell’840 circa.'), sanStae, terrain),
+    phase(['c1000'], 'absent', bi('Tidal flat before the church', 'Velma prima della chiesa'),
+      bi('No building is recorded here. The first certain mention of the church dates from 1127. The atlas terrain places the site on the Rivoalto tidal flats, as mudflat at every water level.',
+        'Qui non è documentato alcun edificio. La prima attestazione certa della chiesa risale al 1127. Il terreno dell’atlante colloca il sito sulle piane di marea di Rivoalto, come velma a ogni livello d’acqua.'), sanStae),
+    phase(['c1100'], 'absent', bi('Tidal flat before the church', 'Velma prima della chiesa'),
+      bi('No building is recorded here. The first certain mention of the church dates from 1127. The atlas terrain places the site on the Rivoalto tidal flats, as mudflat at low and working water and open water at high water.',
+        'Qui non è documentato alcun edificio. La prima attestazione certa della chiesa risale al 1127. Il terreno dell’atlante colloca il sito sulle piane di marea di Rivoalto, come velma con acqua bassa e di riferimento e acqua aperta con acqua alta.'), sanStae),
     phase(['c1200'], 'present', bi('Earlier church of San Stae', 'Chiesa precedente di San Stae'),
       bi('San Stae is attested in 1127 as a church dependent on San Pietro. A marker locates the church site. Its plan, elevations and tower position in c. 1200 are not drawn, because no source of that date describes them.',
         'Nel 1127 San Stae è attestata come chiesa dipendente da San Pietro. Un indicatore localizza il sito della chiesa. Pianta, alzati e posizione del campanile intorno al 1200 non sono disegnati, perché nessuna fonte di quel periodo li descrive.'), sanStae),
@@ -86,7 +100,10 @@ const histories = {
         'La fonte pubblicata data l’attraversamento ligneo al 1285. La scena medievale mostra un impalcato stretto e schematico. Restano incerte la luce, l’altezza libera e la forma degli accessi.'), guglie),
   ],
   arsenale: [
-    phase(before1200, 'absent', bi('Before the documented state shipyard', 'Prima del cantiere di Stato documentato'),
+    phase(['c1100'], 'absent', bi('No state shipyard yet', 'Nessun cantiere di Stato'),
+      bi('The founding of the Arsenale in 1104 rests only on tradition, recorded on a plaque of 1825. Dorigo places the early state shipyard in the twelfth century, after this edition. The local shore and any earlier uses remain uncertain.',
+        'La fondazione dell’Arsenale nel 1104 si basa solo sulla tradizione, registrata su una lapide del 1825. Dorigo colloca il primo cantiere di Stato nel XII secolo, dopo questa edizione. Restano incerti la riva e gli eventuali usi precedenti.'), dorigo, arsenalRecords),
+    phase(before1100, 'absent', bi('Before the documented state shipyard', 'Prima del cantiere di Stato documentato'),
       bi('Dorigo places the early state shipyard in the twelfth century. The earlier editions predate that yard and the later monumental gateways. The local shore and any earlier uses remain uncertain.',
         'Dorigo colloca il primo cantiere di Stato nel XII secolo. Le edizioni precedono quel cantiere e gli ingressi monumentali successivi. Restano incerti la riva e gli eventuali usi precedenti.'), dorigo, arsenalRecords),
     phase(['c1200'], 'present', bi('Walled state yard with a towered water gate', 'Cantiere di Stato murato con porta d’acqua turrita'),

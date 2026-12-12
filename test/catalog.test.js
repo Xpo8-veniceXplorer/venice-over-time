@@ -40,8 +40,8 @@ test('published catalog covers the landmark inventory and both languages', () =>
     for (const p of places) assert.ok(page.includes('id="read-' + p.id + '"'))
   }
 })
-test('the public timeline includes six early editions and tile indices keep their original order', () => {
-  const early = ['421', 'c540', 'c700', 'c840', 'c1200', 'c1346']
+test('the public timeline includes eight early editions and tile indices keep their original order', () => {
+  const early = ['421', 'c540', 'c700', 'c840', 'c1000', 'c1100', 'c1200', 'c1346']
   const legacy = ['1500', 'c1729', '1846', 'c1863', 'c1886', '1913', '1997', 'today']
   assert.deepEqual([...earlyEditionIds], early)
   for (const locale of ['en', 'it']) {
@@ -85,7 +85,7 @@ test('the northern catalog puts visitors at the dated sites and keeps the geogra
   const torcelloSurvey = [12.41924, 45.49854]
   const motta = [12.46167, 45.50336]
   for (const locale of ['en', 'it']) {
-    const early = editions(locale).slice(0, 6)
+    const early = editions(locale).slice(0, 7)
     for (const [index, era] of early.entries()) {
       const torcello = placeForEra(era, 'early-torcello', locale)
       assert.deepEqual(torcello.coordinate, index < 2 ? torcelloSurvey : [12.4173, 45.4966])
@@ -105,7 +105,7 @@ test('the northern catalog puts visitors at the dated sites and keeps the geogra
       assert.deepEqual(lio.coordinate, [12.4825, 45.4935])
       assert.deepEqual(desert.coordinate, [12.4169, 45.4731])
       assert.equal(lio.type, index < 2 ? 'site' : 'locator')
-      assert.equal(desert.type, index < 2 || index === 5 ? 'site' : 'locator')
+      assert.equal(desert.type, index < 2 || era.id === 'c1346' ? 'site' : 'locator')
     }
     const chapel = placeForEra('c1346', 'early-san-francesco-del-deserto', locale)
     assert.match(chapel.name, locale === 'en' ? /Franciscan chapel/ : /Cappella francescana/)
@@ -126,6 +126,8 @@ test('the northern place notes follow the evidence available in each edition', (
         /distinto saggio dell’Area 6000.*assito.*epigrafe del 639 resta discussa/],
       [/stripping and abandonment.*early ninth century.*864–867/,
         /spoliazione e l’abbandono.*inizio del IX secolo.*864–867/],
+      [/still the church of the ninth century.*Orso Orseolo began in 1008/, /ancora la chiesa del IX secolo.*avviata nel 1008/],
+      [/Orso Orseolo began rebuilding.*second phase.*cathedral alone/, /Orso Orseolo avviò.*seconda fase.*solo la cattedrale/],
       [/rebuilding Santa Maria Assunta in 1008/, /ricostruzione di Santa Maria Assunta nel 1008/],
       [/rebuilding Santa Maria Assunta in 1008/, /ricostruzione di Santa Maria Assunta nel 1008/],
     ],
@@ -135,6 +137,8 @@ test('the northern place notes follow the evidence available in each edition', (
       [/reclamation followed flooding.*what lay above water around 540 remain uncertain/,
         /inondazioni furono seguite da colmate.*terreni emersi intorno al 540/],
       [/Burials/, /sepolture/], [/840 pact.*gap in known occupation/, /patto dell’840.*lacuna nei livelli di frequentazione/],
+      [/occupation levels again from the tenth century.*church after 1000/, /frequentazione dal X secolo.*chiesa scavata/],
+      [/church after 1000.*around 1100 remain unresolved/, /dopo il Mille.*intorno al 1100/],
       [/1185.*Benedictine nunnery/, /1185.*monastero benedettino femminile/],
       [/Benedictine nuns.*around 1346.*1438/, /Intorno al 1346.*monache benedettine.*1438/],
     ],
@@ -146,6 +150,8 @@ test('the northern place notes follow the evidence available in each edition', (
     ],
     'san-francesco-del-deserto': [
       [/excavation vicinity/, /area degli scavi/], [/survived around 540 remains uncertain/, /Resta incerto.*intorno al 540/],
+      [/no dated structures/, /non mostra strutture per questo periodo/],
+      [/no dated structures/, /non mostra strutture per questo periodo/],
       [/no dated structures/, /non mostra strutture per questo periodo/],
       [/no dated structures/, /non mostra strutture per questo periodo/],
       [/no dated structures/, /non mostra strutture per questo periodo/],
@@ -181,20 +187,20 @@ test('Malamocco is a modern reference and Metamauco appears as an unlocated pact
 })
 test('the stable Rialto link resolves to a landscape or the correct bridge in both languages', () => {
   const expected = {
-    en: ['Rialto tidal area', 'Rialto tidal flats', 'Rivoalto banks', 'Rivoalto banks',
+    en: ['Rialto tidal area', 'Rialto tidal flats', 'Rivoalto banks', 'Rivoalto banks', 'Rialto forum', 'Rialto market',
       'Rialto crossing on boats', 'Rialto bridge on piles'],
-    it: ['Zona di marea di Rialto', 'Piane di marea di Rialto', 'Rive di Rivoalto', 'Rive di Rivoalto',
+    it: ['Zona di marea di Rialto', 'Piane di marea di Rialto', 'Rive di Rivoalto', 'Rive di Rivoalto', 'Foro di Rialto', 'Mercato di Rialto',
       'Passaggio di Rialto su barche', 'Ponte di Rialto su pali'],
   }
   for (const [locale, names] of Object.entries(expected)) {
-    for (const [index, era] of editions(locale).slice(0, 6).entries()) {
+    for (const [index, era] of editions(locale).slice(0, 8).entries()) {
       const list = placesForEra(era, locale)
       const rialto = placeForEra(era, 'ponte-di-rialto', locale)
       assert.ok(list.includes(rialto))
       assert.equal(rialto.name, names[index])
-      assert.equal(rialto.type, index < 4 ? 'locator' : 'structure')
+      assert.equal(rialto.type, index < 6 ? 'locator' : 'structure')
       assert.equal(nearestObservation(rialto, era.year).title[locale], names[index])
-      if (index < 4) {
+      if (index < 6) {
         assert.ok(!list.some(({ name }) => /Ponte di Rialto|Palazzo Ducale|Basilica di San Marco|Teatro Malibran|San Pietro di Castello/.test(name)))
       }
     }
@@ -207,6 +213,11 @@ test('the stable Rialto link resolves to a landscape or the correct bridge in bo
       locale === 'en' ? 'First church of San Marco' : 'Prima chiesa di San Marco')
     assert.equal(placeForEra('c840', 'palazzo-ducale', locale).name,
       locale === 'en' ? 'Ducal enclosure' : 'Recinto ducale')
+    assert.equal(placeForEra('c1000', 'palazzo-ducale', locale).name, locale === 'en' ? 'Ducal castle' : 'Castello ducale')
+    assert.match(nearestObservation(placeForEra('c1000', 'basilica-di-san-marco', locale), 1000).text[locale],
+      locale === 'en' ? /burned in 976.*Pietro I Orseolo/ : /bruciò nel 976.*Pietro I Orseolo/)
+    assert.match(nearestObservation(placeForEra('c1000', 'ponte-di-rialto', locale), 1000).text[locale],
+      locale === 'en' ? /942–959.*No bridge crossed the Grand Canal/ : /942–959.*Nessun ponte attraversava il Canal Grande/)
     assert.equal(placeForEra('today', 'ponte-di-rialto', locale).name, 'Ponte di Rialto')
     assert.equal(placeForEra('today', 'early-torcello', locale), undefined)
     assert.equal(placeForEra('today', 'early-torcello', locale, '421'), placeForEra('421', 'early-torcello', locale))

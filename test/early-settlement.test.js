@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs'
 import test from 'node:test'
 import { setTimeout } from 'node:timers/promises'
 import maplibregl from 'maplibre-gl'
-import { buildEditions, editions, outputPath, reportText, serialise } from '../scripts/early-settlement.mjs'
+import { buildEditions, editionInputs, editions, outputPath, reportText, serialise } from '../scripts/early-settlement.mjs'
 import { earlyBlockLayers, prepareEarlyBlocks } from '../src/early-block-groups.js'
 import { earlyBlockRoofGroup, gableTriangles } from '../src/early-block-roofs.js'
 import { earlyBlockCard, earlyStory } from '../src/early-reader.js'
@@ -16,7 +16,8 @@ import { installSceneDoubles } from './support/scene-entry.js'
 
 const read = path => readFileSync(new URL('../' + path, import.meta.url), 'utf8')
 const data = JSON.parse(read('research/data/early-settlement.json'))
-const terrain = JSON.parse(read('research/data/early-lagoon/geometry.json'))
+// Each edition's packet and terrain as the generator reads them: c. 1100 keeps both in files of its own.
+const inputs = Object.fromEntries(editions.map(edition => [edition, editionInputs(edition)]))
 const outputs = Object.fromEntries(editions.map(edition => [edition, JSON.parse(read(outputPath(edition)))]))
 const groups = edition => outputs[edition].features.filter(({ properties }) => properties.kind === 'block-group')
 const buildings = edition => outputs[edition].features.filter(({ properties }) => properties.kind === 'roof-unit')
@@ -63,7 +64,7 @@ const samples = feature => {
   return points
 }
 const box = ring => [Math.min(...ring.map(([x]) => x)), Math.min(...ring.map(([, y]) => y)), Math.max(...ring.map(([x]) => x)), Math.max(...ring.map(([, y]) => y))]
-const cellsOf = (edition, level) => terrain.editions[edition].features.map(({ classes, geometry, zone }) =>
+const cellsOf = (edition, level) => inputs[edition].terrain.editions[edition].features.map(({ classes, geometry, zone }) =>
   ({ cls: classes[level], zone, polygons: local(geometry).map(polygon => ({ polygon, box: box(polygon[0]) })) }))
 const classAt = (cells, [x, y]) => cells.find(({ polygons }) => polygons.some(({ polygon, box: [w, s, e, n] }) =>
   x >= w && x <= e && y >= s && y <= n && inPolygon([x, y], polygon)))
@@ -81,7 +82,7 @@ test('the checked-in conjectural houses are exactly what the generator writes, r
   }
 })
 
-test('no conjectural house stands in water or marsh at the working water, and high water hides those on marsh then', () => {
+test('no conjectural house stands in water or marsh at the working water, and high water hides those on natural marsh then', () => {
   for (const edition of editions) {
     const working = cellsOf(edition, 1)
     const high = cellsOf(edition, 2)
@@ -89,7 +90,10 @@ test('no conjectural house stands in water or marsh at the working water, and hi
       const points = samples(feature)
       const wet = points.filter(point => classAt(working, point)?.cls !== 'land')
       assert.deepEqual(wet, [], `${edition} ${feature.properties.id}`)
-      const marsh = points.some(point => classAt(high, point)?.cls !== 'land')
+      // The corners themselves too: marsh may clip a corner by a few centimetres, inside the sampled grid's edge. Made
+      // ground, raised and kept by its builders, keeps its houses at high water, as the built ground of c. 1200 does.
+      const marsh = [...points, ...feature.geometry.coordinates[0].slice(0, 4).map(toLocal)]
+        .some(point => classAt(high, point)?.cls !== 'land' && classAt(working, point)?.zone !== 'rivoalto-made-ground')
       assert.equal(Boolean(feature.properties.marsh_at_high), marsh, `${edition} ${feature.properties.id} at high water`)
     }
     // A landing reaches out from the bank, off the firm ground.
@@ -110,7 +114,7 @@ test('conjectural houses and landings keep 2 m clear of every detailed site and 
         if (geometry.type === 'Polygon' || geometry.type === 'MultiPolygon') sites.set(properties.id, local(geometry).map(([outer]) => [outer]))
       }
     }
-    for (const nucleus of data.nuclei) {
+    for (const nucleus of inputs[edition].data.nuclei) {
       for (const reference of [nucleus.detailedSite, nucleus.excludeFootprints].filter(Boolean)) {
         const packet = JSON.parse(read(reference.file))
         for (const id of reference.featureIds) {
@@ -119,13 +123,27 @@ test('conjectural houses and landings keep 2 m clear of every detailed site and 
       }
     }
     if (edition === 'c840') assert.ok(sites.has('ducal-first-forlati'), 'every reading of the first San Marco')
-    const zones = data.parameters.neverZones.map(({ id, polygon }) => [id, [[polygon.map(toLocal)]]])
-    const precinct = terrain.editions[edition].features.filter(({ zone }) => zone === 'torcello-cathedral-ground')
+    // At c. 1000 also the edition's own zones and the discs of the lagoon model where no house stood before 1000.
+    const E = inputs[edition].data.parameters[edition]
+    const discs = E.neverBefore1000 ? JSON.parse(read(E.neverBefore1000.file))[E.neverBefore1000.key] : []
+    const zones = [...data.parameters.neverZones, ...(E.neverZones ?? [])].map(({ id, polygon }) => [id, [[polygon.map(toLocal)]]])
+    const precinct = inputs[edition].terrain.editions[edition].features.filter(({ zone }) => zone === 'torcello-cathedral-ground')
       .map(({ id, geometry }) => [id, local(geometry)])
     for (const feature of [...buildings(edition), ...landings(edition)]) {
       const clear = widened(feature, 1.9)
+      // A market's stalls stand inside its own block.
+      const block = inputs[edition].data.nuclei.find(({ id }) => id === feature.properties.setting)?.editions[edition]?.market?.blockId
       for (const [id, polygons] of [...sites, ...zones, ...precinct]) {
+        if (id === block) continue
         assert.ok(!polygons.some(polygon => meet(clear, polygon)), `${edition} ${feature.properties.id} meets ${id}`)
+      }
+      // Each disc: every point along the widened outline stands outside it.
+      for (const [id, centre, radius] of discs) {
+        const [x, y] = toLocal(centre)
+        const ring = clear[0]
+        const near = ring.slice(1).flatMap((b, i) => Array.from({ length: 41 }, (_, k) =>
+          [ring[i][0] + (b[0] - ring[i][0]) * k / 40, ring[i][1] + (b[1] - ring[i][1]) * k / 40]))
+        assert.ok(near.every(([px, py]) => Math.hypot(px - x, py - y) > radius), `${edition} ${feature.properties.id} meets ${id}`)
       }
     }
   }
@@ -136,7 +154,7 @@ test('each nucleus draws its working value of households, or fewer with the shor
     const report = reportText(edition, build()[edition])
     for (const group of groups(edition)) {
       const p = group.properties
-      const entry = data.nuclei.find(({ id }) => id === p.setting).editions[edition]
+      const entry = inputs[edition].data.nuclei.find(({ id }) => id === p.setting).editions[edition]
       assert.equal(entry.massing, 'default-on', p.id)
       assert.equal(p.households_target, entry.households?.value ?? 0, p.id)
       const mine = buildings(edition).filter(({ properties }) => properties.block_id === p.id)
@@ -144,13 +162,18 @@ test('each nucleus draws its working value of households, or fewer with the shor
       assert.equal(households.size, p.households, p.id)
       assert.equal(mine.filter(({ properties }) => ['house', 'elite', 'large'].includes(properties.building)).length, p.households, p.id)
       assert.equal(mine.length, p.buildings, p.id)
-      assert.equal(mine.filter(({ properties }) => properties.building === 'elite').length, p.households ? Math.min(entry.elite ?? 0, 1) : 0, p.id)
+      // The elite or two-level houses are those households the edition's count or share spreads through the nucleus.
+      const elite = entry.elite ?? Math.round(p.households_target * (inputs[edition].data.parameters[edition].elite?.sharePct?.value ?? 0) / 100)
+      const spread = household => elite > 0 && Math.floor(household * elite / p.households_target) !== Math.floor((household - 1) * elite / p.households_target)
+      for (const { properties } of mine.filter(({ properties }) => ['house', 'elite', 'large'].includes(properties.building))) {
+        assert.equal(properties.building === 'elite', spread(properties.household - 1), properties.id)
+      }
       assert.ok(p.households <= p.households_target && p.buildings <= p.buildings_target, p.id)
       const line = report.split('\n').find(text => text.trim().startsWith(p.setting + ' '))
       assert.equal(/SHORTFALL/.test(line), p.households < p.households_target || p.buildings < p.buildings_target, line)
     }
     // Every drawn nucleus of the packet has its group, and the summary adds them up.
-    const drawn = data.nuclei.filter(({ editions: states }) => states[edition]?.massing === 'default-on').map(({ id }) => id)
+    const drawn = inputs[edition].data.nuclei.filter(({ editions: states }) => states[edition]?.massing === 'default-on').map(({ id }) => id)
     assert.deepEqual(groups(edition).map(({ properties }) => properties.setting), drawn)
     const { summary } = outputs[edition]
     assert.equal(summary.households.placed, groups(edition).reduce((sum, { properties }) => sum + properties.households, 0))
@@ -173,8 +196,9 @@ test('the Rialto archipelago holds about 400 households at c. 840 and about 35 a
 })
 
 test('houses follow the type: thatch at 50° or shingle at 40°, one storey but the elite houses, no tile', () => {
-  const { parameters: P } = data
   for (const edition of editions) {
+    // An edition's own packet may give its own house sizes and storeys, as c. 1100's does.
+    const { parameters: P } = inputs[edition].data
     const units = buildings(edition)
     const shingle = units.filter(({ properties }) => properties.roof === 'shingle').length / units.length
     assert.ok(shingle > 0.05 && shingle < 0.15, `${edition} shingle share ${shingle}`)
@@ -186,8 +210,9 @@ test('houses follow the type: thatch at 50° or shingle at 40°, one storey but 
         assert.ok(p.height >= P.storeys.eavesM[0] && p.height <= P.storeys.eavesM[1] && p.storeys === 1, p.id)
       }
       if (p.building === 'elite') {
-        assert.equal(edition, 'c840')
-        assert.ok(p.storeys === 2 && p.height >= P.c840.elite.eavesM[0] && p.height <= P.c840.elite.eavesM[1] && p.roof === 'shingle', p.id)
+        const { elite } = inputs[edition].data.parameters[edition]
+        assert.ok(elite, `${edition} draws no two-level house`)
+        assert.ok(p.storeys === 2 && p.height >= elite.eavesM[0] && p.height <= elite.eavesM[1] && p.roof === 'shingle', p.id)
       }
     }
   }

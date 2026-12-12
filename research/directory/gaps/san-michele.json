@@ -8,35 +8,33 @@
     ],
     "status": "source",
     "text": {
-      "en": "No registered plan of 1846, c. 1863 or c. 1886 reaches San Michele, so these editions carry back the cemetery outline traced on the 1913 plan. The island was reclaimed in stages into the twentieth century and Forcellini’s layout was carried out only from 1870–71, so the earlier cemetery was probably smaller.",
-      "it": "Nessuna pianta registrata del 1846, del 1863 circa o del 1886 circa raggiunge San Michele, perciò queste edizioni riportano indietro il perimetro del cimitero ricalcato sulla pianta del 1913. L’isola fu bonificata a più riprese fino al Novecento e il progetto di Forcellini fu realizzato solo dal 1870-71, perciò il cimitero precedente era probabilmente più piccolo."
+      "en": "The 1809–1811 Denaix sheet 27 predates the joining and maps San Cristoforo with its cemetery label. The selected BPL city plan revised through 1846 and the Ettling plan both end at the Fondamente Nove, leaving the combined island off map. The Denaix witness and the later 1913 outline bracket a real change without fixing the perimeter after the merger and before 1886.",
+      "it": "Il foglio 27 di Denaix del 1809–1811 precede l’unione e raffigura San Cristoforo con l’indicazione di cimitero. La pianta urbana BPL riveduta fino al 1846 e quella di Ettling terminano alle Fondamente Nove e non includono l’isola unificata. Denaix e il perimetro del 1913 delimitano una trasformazione reale senza fissarne l’estensione dopo l’unione e prima del 1886."
     },
     "settle": {
       "en": "A dated plan of the island between 1839 and 1886, such as the Austrian cadastre’s sheet for San Michele, Forcellini’s competition drawings of 1858 or a guidebook plan that includes the cemetery.",
       "it": "Una pianta datata dell’isola fra il 1839 e il 1886, come il foglio del catasto austriaco per San Michele, i disegni di concorso di Forcellini del 1858 o una pianta di guida che comprenda il cimitero."
     },
     "notes": [
-      "research/notes/city/period-city.md"
-    ]
-  },
-  {
-    "id": "san-cristoforo-della-pace-site",
-    "areaEditions": [
-      "cannaregio/1500",
-      "cannaregio/c1729"
+      "research/notes/city/period-city.md",
+      "research/notes/registers/gaps-cartography-print-and-cemetery.md"
     ],
-    "status": "source",
-    "text": {
-      "en": "The woodcut and the island’s history put the smaller island of San Cristoforo della Pace in front of San Michele, to the south, but no dated plan locates it, gives its shoreline or shows the church and convent cleared from 1807. The atlas draws a schematic 60 m disc south-south-west of the monastery and leaves the buildings out. A city account describes the island as beside Murano, and the Orthodox enclosure (Recinto XIV) took its first burial in 1816, when only San Cristoforo was a cemetery; neither has been matched to a place on the present island.",
-      "it": "La xilografia e la storia dell’isola collocano la più piccola isola di San Cristoforo della Pace davanti a San Michele, verso sud, ma nessuna pianta datata la localizza, ne dà la riva o mostra la chiesa e il convento sgomberati dal 1807. L’atlante disegna un disco schematico di 60 m a sud-sud-ovest del monastero e omette gli edifici. Una fonte comunale descrive l’isola come accanto a Murano, e il recinto ortodosso (Recinto XIV) accolse la prima sepoltura nel 1816, quando solo San Cristoforo era cimitero; nessuno dei due indizi è stato ricondotto a un punto dell’isola attuale."
-    },
-    "settle": {
-      "en": "A dated plan of the two islands before the canal was filled in 1835–1839, such as Selva’s project drawings of 1807–1813, the Austrian cadastre’s sheet or a lagoon chart, or the location of the first burial grounds on the present island.",
-      "it": "Una pianta datata delle due isole prima dell’interramento del canale del 1835-1839, come i disegni di progetto di Selva del 1807-1813, il foglio del catasto austriaco o una carta della laguna, oppure la collocazione dei primi campi di sepoltura sull’isola attuale."
-    },
-    "notes": [
-      "research/notes/city/period-city.md"
-    ]
+    "work": {
+      "checked": "2026-12-11",
+      "result": {
+        "en": "The 1809–1811 Denaix sheet 27 predates the joining and maps San Cristoforo with its cemetery label. The selected BPL city plan revised through 1846 and the Ettling plan both end at the Fondamente Nove, leaving the combined island off map. The Denaix witness and the later 1913 outline bracket a real change without fixing the perimeter after the merger and before 1886.",
+        "it": "Il foglio 27 di Denaix del 1809–1811 precede l’unione e raffigura San Cristoforo con l’indicazione di cimitero. La pianta urbana BPL riveduta fino al 1846 e quella di Ettling terminano alle Fondamente Nove e non includono l’isola unificata. Denaix e il perimetro del 1913 delimitano una trasformazione reale senza fissarne l’estensione dopo l’unione e prima del 1886."
+      },
+      "next": {
+        "en": "Find a measured post-union plan dated 1839–1886. Distinguish Forcellini’s 1858 competition project from the 1870–71 works or an as-built cemetery survey, and date the visible fills individually.",
+        "it": "Individuare una planimetria misurata successiva all’unione e datata tra 1839 e 1886. Distinguere il progetto di concorso di Forcellini del 1858 dai lavori del 1870–71 o da un rilievo dello stato realizzato e datare le singole colmate visibili."
+      },
+      "sources": [
+        "https://phaidra.unipd.it/detail/o:329329",
+        "https://ark.digitalcommonwealth.org/ark:/50959/ht2509636",
+        "https://iiif.digitalcommonwealth.org/iiif/2/commonwealth:0g359h94w/full/3200,/0/default.jpg"
+      ]
+    }
   },
   {
     "id": "san-michele-first-cloister-ranges",
@@ -45,15 +43,68 @@
     ],
     "status": "source",
     "text": {
-      "en": "In 1500 the atlas keeps the walls of San Michele’s church, campanile and fifteenth-century first cloister and leaves out the ranges south of it, which the city’s leaflet dates to 1501–1575. Whether the present ranges round the first cloister predate 1501, and what stood south of it before the second cloister, is unresolved.",
-      "it": "Nel 1500 l’atlante conserva le murature della chiesa di San Michele, del campanile e del primo chiostro quattrocentesco e omette i corpi a sud, che il pieghevole del Comune data al 1501-1575. Resta da accertare se i corpi attuali attorno al primo chiostro siano anteriori al 1501 e che cosa sorgesse a sud prima del secondo chiostro."
+      "en": "The municipal visitor material as recorded in the city note distinguishes the fifteenth-century first cloister, the second begun in 1501 and the southern buildings attributed to 1501–1575. Denaix’s sheet 27 draws three adjoining dark blocks near the north end of San Michele, in contrast to the hatching of the gardens and open plots. The survey is from the period of suppression and its block symbols do not assign construction dates or identify the fifteenth-century fabric surviving in today's courtyard ranges.",
+      "it": "Il materiale comunale per i visitatori, come registrato nella nota urbana, distingue il primo chiostro quattrocentesco, il secondo avviato nel 1501 e i corpi a sud attribuiti al 1501–1575. Il foglio 27 di Denaix disegna tre blocchi scuri contigui verso l’estremità nord di San Michele, distinti dal tratteggio di giardini e spazi aperti. Il rilievo è dell’epoca della soppressione e i simboli non datano l’edificazione o identificano le parti quattrocentesche superstiti intorno alla corte attuale."
     },
     "settle": {
       "en": "A building history of the Camaldolese monastery with dated phases, or a measured plan of the complex before the 1810 suppression.",
       "it": "Una storia edilizia del monastero camaldolese con le fasi datate, o un rilievo del complesso anteriore alla soppressione del 1810."
     },
     "notes": [
-      "research/notes/city/period-city.md"
-    ]
+      "research/notes/city/period-city.md",
+      "research/notes/registers/gaps-cartography-print-and-cemetery.md"
+    ],
+    "work": {
+      "checked": "2026-12-11",
+      "result": {
+        "en": "The municipal visitor material as recorded in the city note distinguishes the fifteenth-century first cloister, the second begun in 1501 and the southern buildings attributed to 1501–1575. Denaix’s sheet 27 draws three adjoining dark blocks near the north end of San Michele, in contrast to the hatching of the gardens and open plots. The survey is from the period of suppression and its block symbols do not assign construction dates or identify the fifteenth-century fabric surviving in today's courtyard ranges.",
+        "it": "Il materiale comunale per i visitatori, come registrato nella nota urbana, distingue il primo chiostro quattrocentesco, il secondo avviato nel 1501 e i corpi a sud attribuiti al 1501–1575. Il foglio 27 di Denaix disegna tre blocchi scuri contigui verso l’estremità nord di San Michele, distinti dal tratteggio di giardini e spazi aperti. Il rilievo è dell’epoca della soppressione e i simboli non datano l’edificazione o identificano le parti quattrocentesche superstiti intorno alla corte attuale."
+      },
+      "next": {
+        "en": "Find the monastery’s phased building survey or a dimensioned pre-1810 parish or estate plan. Match the north, west and south first-cloister ranges separately and distinguish documented rebuilding from early foundations.",
+        "it": "Individuare un rilievo per fasi o una planimetria parrocchiale o patrimoniale quotata anteriore al 1810. Abbinare separatamente le ali nord, ovest e sud del primo chiostro e distinguere i rifacimenti documentati dalle fondazioni antiche."
+      },
+      "sources": [
+        "https://phaidra.unipd.it/detail/o:329329"
+      ]
+    }
+  },
+  {
+    "id": "san-cristoforo-pre-cemetery-outlines",
+    "areaEditions": [
+      "cannaregio/1500",
+      "cannaregio/c1729"
+    ],
+    "status": "source",
+    "text": {
+      "en": "Where were the banks and the church and convent walls of San Cristoforo della Pace in 1500 and c. 1729? Guardi’s c. 1780 view shows the church by the landing. Denaix surveyed the island after clearance began in 1807.",
+      "it": "Dove passavano le rive e i muri della chiesa e del convento di San Cristoforo della Pace nel 1500 e nel 1729 circa? La veduta di Guardi del 1780 circa mostra la chiesa presso l’approdo. Denaix rilevò l’isola dopo l’inizio dello sgombero nel 1807."
+    },
+    "settle": {
+      "en": "A dated plan or survey locating the pre-clearance buildings and banks, with control points and evidence for the phases represented in each edition.",
+      "it": "Una pianta o un rilievo datati che localizzino edifici e rive prima dello sgombero, con punti di controllo e riscontri per le fasi rappresentate in ciascuna edizione."
+    },
+    "notes": [
+      "research/notes/city/period-city.md",
+      "research/notes/registers/gaps-cartography-print-and-cemetery.md",
+      "research/notes/registers/gaps-sant-erasmo-archive-checks.md"
+    ],
+    "work": {
+      "checked": "2026-12-11",
+      "result": {
+        "en": "The ASVe drawing catalogued 12 December 1736, b. 56, dis. 5, gives cross-sections for the dredging of the San Cristoforo and San Michele channels. It labels the water level, bed and banks; it has no plan of the island or buildings. Guardi’s later view locates the church at the landing and Denaix sheet 27 already labels the cemetery. Neither supplies plan control for 1500 or c. 1729.",
+        "it": "Il disegno ASVe schedato al 12 dicembre 1736, b. 56, dis. 5, dà profili per l’escavo dei canali di San Cristoforo e San Michele. Indica il livello dell’acqua, il fondo e le sponde; manca una planimetria dell’isola o degli edifici. La veduta più tarda di Guardi colloca la chiesa presso l’approdo e il foglio 27 di Denaix indica già il cimitero. Nessuno dei due fornisce punti di controllo in pianta per il 1500 o il 1729 circa."
+      },
+      "next": {
+        "en": "Search ASVe fonds 3210, S. Cristoforo della Pace (1332–1806), for estate plans or building agreements with a plan, and compare them with pre-clearance bank surveys. Identify surviving control points and separate the building phases represented in 1500 and c. 1729.",
+        "it": "Cercare nel fondo ASVe 3210, S. Cristoforo della Pace (1332–1806), piante dei beni o contratti edilizi corredati di disegno e confrontarli con rilievi delle rive anteriori allo sgombero. Individuare punti di controllo superstiti e distinguere le fasi documentabili nel 1500 e nel 1729 circa."
+      },
+      "sources": [
+        "https://asve.arianna4.cloud/patrimonio/c801ca01-518d-437a-a9ef-068c358f8e22",
+        "https://asve.arianna4.cloud/patrimonio/ecd5ac23-08f0-4fef-8606-112ceb9b3b18",
+        "https://www.mfab.hu/artworks/the-island-s-cristoforo-di-murano/",
+        "https://phaidra.unipd.it/detail/o:329329"
+      ]
+    }
   }
 ]

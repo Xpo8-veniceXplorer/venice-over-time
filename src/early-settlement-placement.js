@@ -1,4 +1,4 @@
-// Placement of the conjectural houses of c. 700 and c. 840 on the firm ground of the lagoon model.
+// Placement of the conjectural houses of c. 700, c. 840, c. 1000 and c. 1100 on the firm ground of the lagoon model.
 // scripts/early-settlement.mjs feeds it the terrain, the detailed sites and the working values of
 // research/data/early-settlement.json and writes research/data/early-settlement-<edition>.geojson.
 // The app reads only that output, never this module.
@@ -7,6 +7,8 @@
 // with its gable end to the water and a timber landing, sheds and dependants' houses behind.
 // A nucleus takes the free slots nearest its anchors (churches or excavations) up to the edge of
 // its largest extent. Where the firm ground runs out it places fewer houses and reports the shortfall.
+// The civitas of c. 1000 stands in planned rows: a tighter frontage, two rows back to back, then a lane.
+// At c. 1100 a share of the two-level houses is masonry, and the Rialto market's stalls stand in rows in its block.
 
 const earthRadius = 6371008.8
 const latitude0 = 45.437
@@ -37,11 +39,35 @@ export function draw(text) {
 /** @typedef {{centre: number[], u: number[], halfLength: number, halfWidth: number}} Rect
  *  `u` is the unit vector along the length; the width runs across it. */
 
+// The edges of a long ring, filed under each band of rows 8 m deep that they span, so a point tests only the edges of
+// its own band. An edge a ray from the point crosses spans the point's row, so the answer is the same.
+const bandDepth = 8
+/** @type {WeakMap<Ring, Map<number, number[]>>} */
+const ringBands = new WeakMap()
+/** @param {Ring} ring */
+function bandsOf(ring) {
+  let bands = ringBands.get(ring)
+  if (!bands) {
+    bands = new Map()
+    for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+      const [low, high] = [Math.min(ring[i][1], ring[j][1]), Math.max(ring[i][1], ring[j][1])]
+      for (let band = Math.floor(low / bandDepth); band <= Math.floor(high / bandDepth); band++) {
+        if (!bands.has(band)) bands.set(band, [])
+        bands.get(band).push(i)
+      }
+    }
+    ringBands.set(ring, bands)
+  }
+  return bands
+}
+
 /** @param {number[]} p @param {Ring} ring */
 function ringContains([x, y], ring) {
   let inside = false
-  for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
-    const [x1, y1] = ring[i], [x2, y2] = ring[j]
+  const edges = ring.length < 64 ? undefined : bandsOf(ring).get(Math.floor(y / bandDepth)) ?? []
+  for (let k = 0, count = edges ? edges.length : ring.length; k < count; k++) {
+    const i = edges ? edges[k] : k
+    const [x1, y1] = ring[i], [x2, y2] = ring[i ? i - 1 : ring.length - 1]
     if ((y1 > y) !== (y2 > y) && x < (x2 - x1) * (y - y1) / (y2 - y1) + x1) inside = !inside
   }
   return inside
@@ -186,6 +212,26 @@ export function region(polygons) {
   }
 }
 
+/**
+ * Whether points across a rectangle, `spacing` metres apart and just inside its edges, all lie in a region. Where the
+ * terrain leaves a sliver of water or marsh between two land cells thinner than the probe that finds a region's
+ * boundary, an edition can ask for this check as well as `containsQuad`. Without a spacing it passes.
+ * @param {ReturnType<typeof region>} area @param {Rect} rect @param {number} [spacing]
+ */
+export function solid(area, rect, spacing) {
+  if (!spacing) return true
+  const [a, b, , d] = corners(rect)
+  const u = [b[0] - a[0], b[1] - a[1]], v = [d[0] - a[0], d[1] - a[1]]
+  const [m, n] = [u, v].map(side => Math.ceil(Math.hypot(side[0], side[1]) / spacing))
+  for (let i = 0; i <= m; i++) {
+    for (let j = 0; j <= n; j++) {
+      const [s, t] = [Math.min(Math.max(i / m, 0.005), 0.995), Math.min(Math.max(j / n, 0.005), 0.995)]
+      if (!area.contains([a[0] + u[0] * s + v[0] * t, a[1] + u[1] * s + v[1] * t])) return false
+    }
+  }
+  return true
+}
+
 /** Polygons of a GeoJSON geometry in local metres. @param {GeoJSON.Polygon | GeoJSON.MultiPolygon} geometry */
 export function localPolygons(geometry) {
   const polygons = geometry.type === 'Polygon' ? [geometry.coordinates] : geometry.coordinates
@@ -253,12 +299,14 @@ export function bankSamples(land, water, spacing) {
 /**
  * @typedef {{type: 'house' | 'elite' | 'large' | 'shed' | 'hut', width: number, length: number, eaves: number,
  *   storeys: number, wall: string}} BuildingType
+ * @typedef {{frontageM: number, setbacksM: number[], periodM?: number}} RowScheme The bank spacing of a nucleus's rows and
+ *   their setbacks. Without a period, rows beyond the list go on at the step between its first two; with one, the list repeats.
  * @typedef {{id: string, anchors: number[][], households: number, huts: number, elite: number, large: number,
- *   extentHa: number, extentMaxHa: number, radiusM: number, densityMaxPerHa: number}} NucleusTarget
- * @typedef {{frontageM: number, setbacksM: number[], rowPenaltyM: number, gapM: number, siteMarginM: number,
+ *   extentHa: number, extentMaxHa: number, radiusM: number, densityMaxPerHa: number, rows?: RowScheme, masonry?: number}} NucleusTarget
+ * @typedef {{frontageM: number, setbacksM: number[], rowPenaltyM: number, gapM: number, siteMarginM: number, groundCheckM?: number,
  *   buildingsPerHousehold: number, maxReachM: number, maxDepthM: number, sampleM: number, landing: {widthM: number, reachM: number},
  *   types: Record<string, BuildingType>, houseWidthsM: number[], houseLengthsM: number[], eavesM: number[],
- *   shingleShare: number, pitch: {thatch: number, shingle: number}}} PlacementRules
+ *   shingleShare: number, pitch: {thatch: number, shingle: number}, masonryWalls?: string[]}} PlacementRules
  */
 
 /**
@@ -278,7 +326,11 @@ export function placeSettlement({ edition, land: landPolygons, highLand: highPol
     const grown = [box[0] - margin, box[1] - margin, box[2] + margin, box[3] + margin]
     return !blocked.some(item => boxesMeet(item.box, grown) && polygonMeetsQuad(item.polygon, quad))
   }
-  const distance = (point, anchors) => Math.min(...anchors.map(([x, y]) => Math.hypot(point[0] - x, point[1] - y)))
+  const distance = (point, anchors) => {
+    let nearest = Infinity
+    for (const [x, y] of anchors) nearest = Math.min(nearest, Math.hypot(point[0] - x, point[1] - y))
+    return nearest
+  }
   const owner = point => {
     let best, nearest = Infinity
     for (const nucleus of nuclei) {
@@ -304,7 +356,7 @@ export function placeSettlement({ edition, land: landPolygons, highLand: highPol
         const point = [x, y]
         const nearest = owner(point)
         if (nearest.distance > rules.maxReachM || !land.contains(point)) continue
-        if (blocked.some(item => polygonContains(point, item.polygon))) continue
+        if (blocked.some(({ box: [w, s, e, n], polygon }) => x >= w && x <= e && y >= s && y <= n && polygonContains(point, polygon))) continue
         ground.get(nearest.nucleus.id).push(nearest.distance)
       }
     }
@@ -329,23 +381,34 @@ export function placeSettlement({ edition, land: landPolygons, highLand: highPol
 
   // Rows run inland from each bank sample. The first rows, within about 30 m of the bank, come first: those on
   // water banks, then those on marsh edges. Deeper rows, still facing the bank, serve a nucleus only when the
-  // banks near it are full, as where the terrain model draws no creek near a church.
-  const samples = bankSamples(land, water, rules.frontageM)
-  const rowStep = rules.setbacksM[1] - rules.setbacksM[0]
-  const setbackOf = row => row < rules.setbacksM.length ? rules.setbacksM[row] : rules.setbacksM.at(-1) + (row - rules.setbacksM.length + 1) * rowStep
+  // banks near it are full, as where the terrain model draws no creek near a church. A nucleus with planned rows,
+  // such as the civitas of c. 1000, samples its banks at its own frontage and repeats its own row pattern inland:
+  // two rows back to back, a lane, and two more, every `periodM` metres.
+  /** @type {RowScheme} */
+  const ordinary = { frontageM: rules.frontageM, setbacksM: rules.setbacksM }
+  const schemeOf = nucleus => nucleus.rows ?? ordinary
   /** @type {Map<string, Slot[]>} */
   const slots = new Map(nuclei.map(({ id }) => [id, []]))
   const reach = new Map(nuclei.map(nucleus => [nucleus.id, reachFor(nucleus)]))
-  for (const [index, { point, inward, faces }] of samples.entries()) {
-    for (let row = 0; setbackOf(row) <= rules.maxDepthM; row++) {
-      const setback = setbackOf(row)
-      const centre = [point[0] + inward[0] * (setback + 4.5), point[1] + inward[1] * (setback + 4.5)]
-      if (row >= rules.setbacksM.length && !land.contains(centre)) break
-      const nearest = owner(centre)
-      if (!nearest.nucleus || nearest.distance > reach.get(nearest.nucleus.id)) continue
-      const tier = row >= rules.setbacksM.length ? 2 : faces === 'water' ? 0 : 1
-      slots.get(nearest.nucleus.id).push({ sample: index, row, setback, tier, point, inward, distance: nearest.distance })
+  let offset = 0
+  for (const scheme of new Set(nuclei.map(schemeOf))) {
+    const { frontageM, setbacksM, periodM } = scheme
+    const samples = bankSamples(land, water, frontageM)
+    const rowStep = setbacksM[1] - setbacksM[0]
+    const setbackOf = row => periodM ? setbacksM[row % setbacksM.length] + Math.floor(row / setbacksM.length) * periodM
+      : row < setbacksM.length ? setbacksM[row] : setbacksM.at(-1) + (row - setbacksM.length + 1) * rowStep
+    for (const [index, { point, inward, faces }] of samples.entries()) {
+      for (let row = 0; setbackOf(row) <= rules.maxDepthM; row++) {
+        const setback = setbackOf(row)
+        const centre = [point[0] + inward[0] * (setback + 4.5), point[1] + inward[1] * (setback + 4.5)]
+        if (row >= setbacksM.length && !land.contains(centre)) break
+        const nearest = owner(centre)
+        if (!nearest.nucleus || nearest.distance > reach.get(nearest.nucleus.id) || schemeOf(nearest.nucleus) !== scheme) continue
+        const tier = row >= setbacksM.length ? 2 : faces === 'water' ? 0 : 1
+        slots.get(nearest.nucleus.id).push({ sample: offset + index, row, setback, tier, point, inward, distance: nearest.distance })
+      }
     }
+    offset += samples.length
   }
 
   const placed = spatialIndex()
@@ -358,7 +421,7 @@ export function placeSettlement({ edition, land: landPolygons, highLand: highPol
   const fits = (rect, needsLand = true) => {
     const quad = corners(rect)
     return (!needsLand || land.containsQuad(quad)) && clearOf(corners(rect, rules.siteMarginM), rules.siteMarginM) &&
-      free(rect)
+      free(rect) && (!needsLand || solid(land, rect, rules.groundCheckM))
   }
   const occupy = rect => placed.add(rect, bounds(corners(rect)))
 
@@ -368,10 +431,13 @@ export function placeSettlement({ edition, land: landPolygons, highLand: highPol
       .map((slot, order) => ({ ...slot, order, score: slot.distance + rules.rowPenaltyM * slot.row }))
       .sort((a, b) => a.tier - b.tier || a.score - b.score || a.order - b.order)
     const used = new Set()
+    // A slot that cannot hold a shape never will: the ground and the sites stay, and buildings only accumulate.
+    const misfits = new Set()
     const prefix = `${edition}-${nucleus.id}`
     const counters = { house: 0, elite: 0, large: 0, shed: 0, hut: 0, landing: 0 }
     const shapeFor = (type, id) => {
       const base = rules.types[type]
+      if (!base) throw new Error(`${nucleus.id}: no building type ${type}`)
       if (type !== 'house') return base
       const pick = (values, purpose) => values[Math.floor(draw(id + '|' + purpose) * values.length)]
       return { ...base, width: pick(rules.houseWidthsM, 'width'), length: pick(rules.houseLengthsM, 'length'),
@@ -384,14 +450,22 @@ export function placeSettlement({ edition, land: landPolygons, highLand: highPol
         u: slot.inward, halfLength: shape.length / 2, halfWidth: shape.width / 2,
       }
     }
-    const build = (type, household, candidates) => {
+    /** @param {'house' | 'elite' | 'large' | 'shed' | 'hut'} type @param {number | null} household @param {Slot[]} candidates
+     *  @param {string} [shapeType] The type whose
+     *  shape the building takes, if not its own: a masonry house is a two-level house at the domus maior's footprint. */
+    const build = (type, household, candidates, shapeType = type) => {
       const id = `${prefix}-${type}-${String(++counters[type]).padStart(3, '0')}`
-      const shape = shapeFor(type, id)
+      const shape = shapeFor(shapeType, id)
       for (const slot of candidates) {
         const key = slot.sample + '/' + slot.row
         if (used.has(key)) continue
+        const misfit = key + '/' + shape.width + '/' + shape.length
+        if (misfits.has(misfit)) continue
         const rect = rectAt(slot, shape)
-        if (!fits(rect)) continue
+        if (!fits(rect)) {
+          misfits.add(misfit)
+          continue
+        }
         used.add(key)
         occupy(rect)
         const quad = corners(rect)
@@ -399,7 +473,7 @@ export function placeSettlement({ edition, land: landPolygons, highLand: highPol
         const building = {
           id, nucleus: nucleus.id, type, household, quad, rect, eaves: shape.eaves, storeys: shape.storeys, wall: shape.wall,
           roof: shingle ? 'shingle' : 'reed-thatch', pitch: shingle ? rules.pitch.shingle : rules.pitch.thatch,
-          marshAtHigh: !highLand.containsQuad(quad), row: slot.row, slot,
+          marshAtHigh: !highLand.containsQuad(quad) || !solid(highLand, rect, rules.groundCheckM), row: slot.row, slot,
         }
         buildings.push(building)
         return building
@@ -413,7 +487,9 @@ export function placeSettlement({ edition, land: landPolygons, highLand: highPol
       const rect = { centre: [point[0] - inward[0] * reachM / 2, point[1] - inward[1] * reachM / 2], u: inward,
         halfLength: reachM / 2, halfWidth: widthM / 2 }
       const end = [point[0] - inward[0] * reachM, point[1] - inward[1] * reachM]
-      if (land.contains(end) || !fits(rect, false)) return
+      // Where an edition checks the ground closely, the landing also crosses no thin strip of land on its way out.
+      const across = rules.groundCheckM ? [rect.centre, ...corners(rect).map(([x, y]) => [(x + rect.centre[0]) / 2, (y + rect.centre[1]) / 2])] : []
+      if (land.contains(end) || across.some(here => land.contains(here)) || !fits(rect, false)) return
       occupy(rect)
       landings.push({ id: `${prefix}-landing-${String(++counters.landing).padStart(3, '0')}`, nucleus: nucleus.id,
         house: house.id, quad: corners(rect), rect })
@@ -423,14 +499,23 @@ export function placeSettlement({ edition, land: landPolygons, highLand: highPol
       ...own.filter(slot => slot.sample === house.slot.sample && slot.row > house.row),
       ...own.filter(slot => slot.row > 0 && Math.hypot(slot.point[0] - house.slot.point[0], slot.point[1] - house.slot.point[1]) <= 25),
     ]
-    let households = 0, extra = 0, wanted = 0
+    let households = 0, extra = 0, wanted = 0, twoLevel = 0, masonry = 0
     const extraPerHousehold = rules.buildingsPerHousehold - 1
     // A nucleus holds no more households than its firm ground carries at its highest density.
     const room = Math.floor(extentWithin(nucleus, reach.get(nucleus.id)) * nucleus.densityMaxPerHa + 1e-9)
     for (let household = 0; household < Math.min(nucleus.households, room); household++) {
-      const type = household < nucleus.elite ? 'elite' : household < nucleus.elite + nucleus.large ? 'large' : 'house'
-      const house = build(type, household, own)
+      // The elite or two-level houses are spread through the nucleus's households, the first among them; a large
+      // building takes the next household.
+      const elite = nucleus.elite > 0 && Math.floor(household * nucleus.elite / nucleus.households) !==
+        Math.floor((household - 1) * nucleus.elite / nucleus.households)
+      const type = elite ? 'elite' : household < Math.min(nucleus.elite, 1) + nucleus.large ? 'large' : 'house'
+      // A share of the two-level houses, spread among them, is masonry: a domus maior, its walls of each brick in turn.
+      const isMasonry = type === 'elite' && nucleus.masonry > 0 && Math.floor(twoLevel * nucleus.masonry / nucleus.elite) !==
+        Math.floor((twoLevel - 1) * nucleus.masonry / nucleus.elite)
+      const house = build(type, household, own, isMasonry ? 'masonry' : type)
       if (!house) continue
+      if (isMasonry) house.wall = rules.masonryWalls[masonry++ % rules.masonryWalls.length]
+      if (type === 'elite') twoLevel++
       households++
       if (house.row === 0) addLanding(house)
       const sheds = Math.round((household + 1) * extraPerHousehold) - Math.round(household * extraPerHousehold)
@@ -465,4 +550,59 @@ export function placeSettlement({ edition, land: landPolygons, highLand: highPol
     })
   }
   return { buildings, landings, report }
+}
+
+/**
+ * The stalls of a market in rows inside its block: each row runs along the block at an offset across it, its stalls
+ * side by side and facing the lane on the side the offset's sign points away from. A stall stands only wholly on land,
+ * clear of every site but the block, and its row stops `edgeM` short of the block's ends.
+ * @param {{edition: string, nucleus: string, block: Rect, rows: number[], land: ReturnType<typeof region>,
+ *   highLand: ReturnType<typeof region>, exclusions: {id: string, polygon: Polygon}[], siteMarginM: number,
+ *   stall: {widthM: number, depthM: number, eavesM: number, wall: string, roof: string, pitch: number, edgeM: number},
+ *   groundCheckM?: number}} input
+ */
+export function placeStalls({ edition, nucleus, block, rows, land, highLand, exclusions, siteMarginM, stall, groundCheckM }) {
+  const [ux, uy] = block.u
+  const across = [uy, -ux]
+  const blocked = exclusions.map(({ polygon }) => ({ polygon, box: bounds(polygon[0]) }))
+  const clear = quad => {
+    const box = bounds(quad)
+    return !blocked.some(item => boxesMeet(item.box, box) && polygonMeetsQuad(item.polygon, quad))
+  }
+  const stalls = []
+  let target = 0
+  for (const [row, offset] of rows.entries()) {
+    const facing = offset >= 0 ? -1 : 1
+    const length = 2 * (block.halfLength - stall.edgeM)
+    const count = Math.floor(length / stall.widthM)
+    for (let k = 0; k < count; k++) {
+      target++
+      const along = -length / 2 + (k + 0.5) * stall.widthM
+      /** @type {Rect} */
+      const rect = {
+        centre: [block.centre[0] + ux * along + across[0] * offset, block.centre[1] + uy * along + across[1] * offset],
+        u: [across[0] * facing, across[1] * facing], halfLength: stall.depthM / 2, halfWidth: stall.widthM / 2,
+      }
+      const quad = corners(rect)
+      if (!land.containsQuad(quad) || !solid(land, rect, groundCheckM) || !clear(corners(rect, siteMarginM))) continue
+      stalls.push({
+        id: `${edition}-${nucleus}-stall-${String(stalls.length + 1).padStart(3, '0')}`, nucleus, type: 'stall', household: null, quad, rect,
+        eaves: stall.eavesM, storeys: 1, wall: stall.wall, roof: stall.roof, pitch: stall.pitch,
+        marshAtHigh: !highLand.containsQuad(quad) || !solid(highLand, rect, groundCheckM), row,
+        slot: { point: rect.centre, inward: rect.u, setback: 0, tier: 0 },
+      })
+    }
+  }
+  const roofedM2 = stalls.reduce((sum, { rect }) => sum + 4 * rect.halfLength * rect.halfWidth, 0)
+  const extentHa = 4 * block.halfLength * block.halfWidth / 1e4
+  return {
+    stalls,
+    report: {
+      id: nucleus, households: { placed: 0, target: 0 }, buildings: { placed: stalls.length, target }, landings: 0,
+      reachM: Math.round(block.halfLength), radiusM: Math.round(Math.hypot(block.halfLength, block.halfWidth)),
+      extentHa: Math.round(extentHa * 100) / 100, roofedM2: Math.round(roofedM2),
+      roofedSharePct: Math.round(roofedM2 / (extentHa * 1e4) * 1000) / 10, densityPerHa: 0,
+      marshAtHigh: stalls.filter(({ marshAtHigh }) => marshAtHigh).length, facingMarsh: 0, inland: 0,
+    },
+  }
 }

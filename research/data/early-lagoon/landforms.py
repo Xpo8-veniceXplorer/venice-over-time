@@ -5,7 +5,7 @@ import math
 from pathlib import Path
 
 BOUNDS = (12.24, 45.33, 12.52, 45.56)
-# scripts/early-sea-levels.mjs derives the six early editions from the
+# scripts/early-sea-levels.mjs derives the seven early editions from the
 # index-point ledger. The 1500 reference keeps its back-calculated range.
 DERIVED_LEVELS = json.loads(Path(__file__).with_name("sea-levels.json").read_text(encoding="utf-8"))["editions"]
 LEVELS = {
@@ -18,6 +18,10 @@ BATHYMETRY = json.loads(Path(__file__).with_name("bathymetry-2002.json").read_te
 
 # The Rivoalto islands and channels before 900, drawn on the pattern of Ammerman's island map (archipelago.py).
 ARCHIPELAGO = json.loads(Path(__file__).with_name("rivoalto-archipelago.json").read_text(encoding="utf-8"))
+# What c. 1000 adds to them: made ground, lakes, closed water and a narrower Grand Canal (archipelago_c1000.py).
+ARCHIPELAGO_C1000 = json.loads(Path(__file__).with_name("rivoalto-archipelago-c1000.json").read_text(encoding="utf-8"))
+# What c. 1100 adds to c. 1000: made ground round the churches of c. 1100 (archipelago_c1000.py).
+ARCHIPELAGO_C1100 = json.loads(Path(__file__).with_name("rivoalto-archipelago-c1100.json").read_text(encoding="utf-8"))
 
 MEDIEVAL_PACKET = json.loads(
     (Path(__file__).resolve().parents[1] / "early-medieval.json").read_text(encoding="utf-8")
@@ -80,10 +84,43 @@ EARLY_CHURCH_GROUND = [
     patch((12.33396, 45.43067), 0.2, 1.5, 81),
     patch((12.357473, 45.418516), 0.25, 1.5, 90),
 ]
+# Ground drawn at c. 1000 only.
+# - The San Marco campanile: the Procuratoria dates its foundations to 888–912, piles driven into the ground under two
+#   layers of oak planks and a stone base 12 m square. The tidal basin of c. 840 still covers the site, so a disc of
+#   0.045 ha round the centre of the base (ducal-campanile-base, early-rivoalto.json) holds it, about 3.5 m clear of
+#   each corner.
+CAMPANILE_GROUND = patch((12.33905, 45.43404), 0.045, 1, 0)
+# - Palazzo Priuli Manfrin on the Cannaregio canal: by c. 1000 the excavated plot was emerged ground used for gardens
+#   or for penning stock, with a reed surface of 893–1155 and a stake pen of 892–1152 (Rossi et al. 2023). A bank of
+#   0.25 ha round the courtyard about 20 m west of the palace, its long axis along the later canal. It holds no house.
+PRIULI_MANFRIN_BANK = patch((12.32445, 45.4439), 0.25, 1.5, 135)
+
+# The editions an elevation tuple gives values for, in its order. c. 1000 and c. 1100 have no place in the tuples:
+# they stand on the pre-900 terrain and take c. 840's value. A landform drawn only from c. 1000 gives a dict instead.
+TUPLE_EDITIONS = ("421", "c540", "c700", "c840", "c1200", "c1346", "1500")
+# c. 1100 stands on the c. 1000 ground: a landform drawn at c. 1000 keeps its height and outline at c. 1100 unless its
+# dict gives c. 1100 its own.
+INHERITS = {"c1100": "c1000"}
+
+
+def edition_entry(entries, era):
+    """A dict's entry for an edition, or for the edition it inherits from."""
+    return entries[era] if era in entries else entries.get(INHERITS.get(era))
+
+
+def elevation_in(elevations, era):
+    """A landform's elevation in an edition: a tuple has one per edition of TUPLE_EDITIONS, the last also for any
+    edition after it; a dict names its editions; a number holds in every edition. None omits the landform."""
+    if isinstance(elevations, dict):
+        return edition_entry(elevations, era)
+    if not isinstance(elevations, tuple):
+        return elevations
+    index = TUPLE_EDITIONS.index("c840" if era in ("c1000", "c1100") else era)
+    return elevations[min(index, len(elevations) - 1)]
+
 
 # Lower-priority zones are clipped where later entries overlap.
-# Elevations are proxies above each edition's working water level.
-# A tuple gives one elevation per edition, in chronological order.
+# Elevations are proxies above each edition's working water level (see elevation_in above).
 # None omits the local landform in that edition.
 LAND_FORMS = [
     # Before 900 the open basin between the channels is shallow tidal flat. The lagoon has deepened
@@ -156,7 +193,7 @@ LAND_FORMS = [
     # 450 m north-east of its bend. The barrier below wins where they overlap, and the cell takes
     # the barrier's height.
     ("san-nicolo-shore", "Lido shore at San Nicolò", "Riva del Lido a San Nicolò",
-     "basins san-nicolo-lazzaretto san-nicolo-merlo villehardouin", (None,None,None,None,1.45,1.45,None), [
+     "basins san-nicolo-lazzaretto san-nicolo-merlo villehardouin", {"c1100": 1.45, "c1200": 1.45, "c1346": 1.45}, [
         (12.37779,45.42379),(12.37967,45.42813),(12.37977,45.42821),(12.38131,45.42867),
         (12.38414,45.42882),(12.3815,45.4255),
     ]),
@@ -208,6 +245,26 @@ LAND_FORMS = [
     ("olivolo", "Olivolo low island", "Isola bassa di Olivolo", "central2017 central1999", (.19,.28,.75,.87,1.13,1.25), [
         (12.350,45.438),(12.353,45.433),(12.359,45.434),(12.364,45.437),(12.361,45.441),(12.355,45.442),
     ]),
+    # At c. 1000 the made ground of 864–1000 joins the natural islands (archipelago_c1000.py), at +0.45 m: at
+    # Sant'Agostin the construction surface of about 1000, probably laid for the first church, stood at −0.30 m ZMPS,
+    # 0.40 m above the c. 1000 water, and the note gives +0.3 to +0.6 m.
+    # It keeps off the firm ground, which stays as at c. 840. At c. 1100 the discs round the churches of c. 1100 join it.
+    ("rivoalto-made-ground", "Made ground of the Rivoalto islands", "Terreni di riporto delle isole di Rivoalto",
+     "island-map gelichi-2015 bortoletto-2000 bortoletto-2001 crouzet-pavan-1995", {"c1000": .45},
+     {"c1000": ARCHIPELAGO_C1000["made"], "c1100": ARCHIPELAGO_C1100["made"]}),
+    ("rivoalto-lakes", "Lakes and ponds of the Rivoalto islands", "Laghi e stagni delle isole di Rivoalto",
+     "island-map bortoletto-2001 crouzet-pavan-1995 bazzani", {"c1000": -1.35}, ARCHIPELAGO_C1000["lakes"]),
+    ("san-gregorio-marsh", "San Gregorio marsh", "Palude di San Gregorio",
+     "crouzet-pavan-1995 island-map", {"c1000": .12}, ARCHIPELAGO_C1000["sanGregorioMarsh"]),
+    # Salt-pan complexes are closed water: diked basins held below the land at every water level.
+    ("rivoalto-salt-pans", "Salt pans on the Luprio marsh", "Saline ai margini della palude di Luprio",
+     "hocquet-saline", {"c1000": -.8}, ARCHIPELAGO_C1000["saltPans"]["rivoalto"]),
+    ("murano-salt-pans", "Salt pans of Murano", "Saline di Murano",
+     "hocquet-saline saame-venezia-17", {"c1000": -.8}, ARCHIPELAGO_C1000["saltPans"]["murano"]),
+    # A low bank just above the land threshold at working water, marsh at high water, as the plot stood just above the
+    # tides; the settlement draws gardens and a pen on it and no house.
+    ("priuli-manfrin-bank", "Bank at Palazzo Priuli Manfrin", "Riva di Palazzo Priuli Manfrin",
+     "rossi-2023", {"c1000": .35}, {"c1000": [PRIULI_MANFRIN_BANK]}),
     # Timber houses on clay make-up of the early 8th century in Area 5000 and Area 6000, about 180 m apart,
     # and a 7th-century quay of 200–300 m put people across the island's core at c. 700 (northern-lagoon.md),
     # so from c. 700 the low island is dry at working water. Its c. 700 height, +0.27 m before, now sits just
@@ -263,10 +320,11 @@ LAND_FORMS = [
      (None,None,.6,.9,None,None,None), {
         "c700": [SAN_GEMINIANO_GROUND, SAN_MOISE_WORKS],
         "c840": [DUCAL_GROUND, SAN_GEMINIANO_GROUND, SAN_MOISE_WORKS, SAN_MOISE_GROUND],
+        "c1000": [DUCAL_GROUND, SAN_GEMINIANO_GROUND, SAN_MOISE_WORKS, SAN_MOISE_GROUND],
     }),
     ("early-church-ground", "Ground of the early churches", "Suolo delle prime chiese",
      "gelichi-ferri-moine-churches john-the-deacon saame-venezia-2 cadastre-1808 medieval-edges",
-     (None,None,None,.6,None,None,None), {"c840": EARLY_CHURCH_GROUND}),
+     (None,None,None,.6,None,None,None), {"c840": EARLY_CHURCH_GROUND, "c1000": EARLY_CHURCH_GROUND}),
     ("san-marco-tidal-basin", "Early San Marco tidal basin", "Bacino di marea di San Marco",
      "central2017 san-marco-palace-origins san-marco-phases", (None,None,None,-1.35,None,None,None), [
         (12.3354,45.4325),(12.3373,45.4330),(12.3383,45.43336),(12.33882,45.43404),
@@ -275,6 +333,18 @@ LAND_FORMS = [
         (12.3511,45.43202),(12.3524,45.4295),(12.3485,45.4276),(12.3449,45.4260),
         (12.3417,45.4263),(12.3403,45.4290),(12.3395,45.4307),(12.3367,45.4317),
     ]),
+    # At c. 1000 the campanile base stands on ground over the tidal basin at every water level, at +0.6 m like the
+    # early churches.
+    ("san-marco-campanile-ground", "Ground of the San Marco campanile", "Suolo del campanile di San Marco",
+     "procuratoria-campanile", {"c1000": .6}, {"c1000": [CAMPANILE_GROUND]}),
+    # San Giorgio in the 982 grant: the church with its building and vineyard, marsh, and the lake of a ruined ducal
+    # mill (archipelago_c1000.py). The church ground stands at +0.6 m like the early churches.
+    ("san-giorgio-marsh", "Marsh of San Giorgio", "Barene di San Giorgio",
+     "saame-venezia-25", {"c1000": .12}, ARCHIPELAGO_C1000["sanGiorgioMarsh"]),
+    ("san-giorgio-ground", "Ground of San Giorgio Maggiore", "Suolo di San Giorgio Maggiore",
+     "saame-venezia-25", {"c1000": .6}, ARCHIPELAGO_C1000["sanGiorgioGround"]),
+    ("san-giorgio-mill-lake", "Mill lake of San Giorgio", "Lago del mulino di San Giorgio",
+     "saame-venezia-25 bazzani", {"c1000": -.8}, ARCHIPELAGO_C1000["millLakes"]),
     # Reuse the principal banks and canal in the dated Rialto packet.
     ("rialto-west-bank", "Rialto market bank", "Riva del mercato di Rialto", "med-dorigo med-paolino",
      (None,None,None,None,.8,.8,None), MEDIEVAL_SURFACES["medieval-rialto-west-bank"][0]),
@@ -403,23 +473,26 @@ CASTELLO_EAST_SECTOR = [
 
 # Before 900 these channels follow a dated outline rather than a centre line and width.
 CHANNEL_OUTLINES = {"rivoalto-channel": ARCHIPELAGO["grandCanal"]}
+# At c. 1000 the banks have advanced by fill (archipelago_c1000.py).
+CHANNEL_OUTLINES_C1000 = {"rivoalto-channel": ARCHIPELAGO_C1000["grandCanal"]}  # and at c. 1100
 
 # Widths are full widths in metres. River paths reflect approximate entry
-# directions rather than surveyed historical courses.
+# directions rather than surveyed historical courses. At c. 1000 the Piave Vecchia still enters the lagoon:
+# nothing dates its exit before the right-bank walls of 1215. The Brenta reaches it only after the cut of 1143.
 CHANNELS = [
-    ("rivoalto-channel", "Rivoalto tidal channel", "Canale di marea di Rivoalto", "central2017 palaeochannels med-dorigo med-paolino", "421 c540 c700 c840",
+    ("rivoalto-channel", "Rivoalto tidal channel", "Canale di marea di Rivoalto", "central2017 palaeochannels med-dorigo med-paolino", "421 c540 c700 c840 c1000 c1100",
      115, [(12.307,45.443),(12.318,45.439),(12.328,45.44),(12.33594,45.43805),
            (12.331,45.435),(12.334,45.433),(12.344,45.43),(12.359,45.429)]),
-    ("olivolo-channel", "Olivolo tidal channel", "Canale di marea di Olivolo", "central2017 palaeochannels", "421 c540 c700 c840 c1200 c1346",
+    ("olivolo-channel", "Olivolo tidal channel", "Canale di marea di Olivolo", "central2017 palaeochannels", "421 c540 c700 c840 c1000 c1100 c1200 c1346",
      215, [(12.347,45.450),(12.346,45.443),(12.350,45.436),(12.359,45.43),(12.376,45.44)]),
-    ("piave-vecchia", "Piave Vecchia inflow", "Immissione della Piave Vecchia", "rivers north2017", "c540 c700 c840",
+    ("piave-vecchia", "Piave Vecchia inflow", "Immissione della Piave Vecchia", "rivers north2017", "c540 c700 c840 c1000 c1100",
      370, [(12.508,45.56),(12.504,45.545),(12.494,45.534),(12.489,45.515),(12.474,45.509),(12.463,45.507),(12.454,45.502)]),
-    ("sile-inflow", "Sile inflow", "Immissione del Sile", "rivers north2017", "421 c540 c700 c840 c1200 c1346 1500",
+    ("sile-inflow", "Sile inflow", "Immissione del Sile", "rivers north2017", "421 c540 c700 c840 c1000 c1100 c1200 c1346 1500",
      290, [(12.424,45.545),(12.418,45.531),(12.417,45.520),(12.423,45.512),(12.429,45.503),(12.436,45.491)]),
     ("brenta-sant-ilario", "Brenta at Sant’Ilario and Fusina", "Brenta presso Sant’Ilario e Fusina", "works rivers", "c1200",
      420, [(12.24,45.435),(12.248,45.426),(12.254,45.417),(12.266,45.413),(12.28,45.418),(12.297,45.419)]),
     ("brenta-southern", "Redirected Brenta inflow", "Immissione del Brenta deviato", "works rivers", "c1346",
      400, [(12.24,45.434),(12.249,45.422),(12.25,45.409),(12.247,45.394),(12.253,45.38),(12.265,45.37)]),
-    ("torcello-channel", "Torcello tidal channel", "Canale di marea di Torcello", "north2017 north1983", "421 c540 c700 c840 c1200 c1346 1500",
+    ("torcello-channel", "Torcello tidal channel", "Canale di marea di Torcello", "north2017 north1983", "421 c540 c700 c840 c1000 c1100 c1200 c1346 1500",
      190, [(12.445,45.492),(12.44,45.487),(12.435,45.484),(12.424,45.482),(12.414,45.474)]),
 ]

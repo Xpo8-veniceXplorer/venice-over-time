@@ -59,6 +59,14 @@ test('a complete entry set passes its field checks', () => {
   assert.deepEqual(checkEntries({ notes: [note], datasets: [], sources: [source], gaps: [gap] }, context), [])
 })
 
+test('unranked research can cite a registered source', () => {
+  const work = { checked: '2026-12-11', result: gap.text, next: gap.settle, sources: [source.url] }
+  const directory = { notes: [note], datasets: [], sources: [source], gaps: [{ ...gap, work }] }
+  assert.deepEqual(checkEntries(directory, context), [])
+  work.sources = ['https://example.org/unregistered']
+  assert.ok(checkEntries(directory, context).some(problem => problem.includes('work sources')))
+})
+
 test('field checks name each bad entry', () => {
   const problems = checkEntries({
     notes: [{ ...note, title: { en: 'Only English' }, editions: ['1800'], licence: 'restricted' }, note],

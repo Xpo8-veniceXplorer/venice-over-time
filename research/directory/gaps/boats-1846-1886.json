@@ -1,0 +1,85 @@
+[
+ {
+  "id": "boats-1846-1886-lloyd-steamers",
+  "areaEditions": [
+   "castello/1846",
+   "castello/c1863"
+  ],
+  "status": "source",
+  "text": {
+   "en": "The Austrian Lloyd steamers on the Trieste line in 1846 and the 1860s are not identified, and their moorings off the Riva are known only as “opposite to the Riva dei Schiavoni”. Their size comes from a forum quotation of the San Marco yard’s build list for the Venezia of 1846–48.",
+   "it": "I piroscafi del Lloyd austriaco sulla linea di Trieste nel 1846 e negli anni Sessanta non sono identificati, e del loro ormeggio davanti alla Riva si sa solo che era «di fronte alla Riva degli Schiavoni». La loro misura viene da una citazione in un forum dell’elenco delle costruzioni dello squero San Marco per il Venezia del 1846–48."
+  },
+  "settle": {
+   "en": "The Lloyd’s fleet lists (Gerolami; Pawlik and Winkler) or the San Marco yard’s book itself, and a harbour regulation or plan of the 1840s–60s marking the steamer moorings.",
+   "it": "Gli elenchi della flotta del Lloyd (Gerolami; Pawlik e Winkler) o il registro stesso dello squero San Marco, e un regolamento o una pianta del porto degli anni Quaranta–Sessanta che segni l’ormeggio dei piroscafi."
+  },
+  "notes": [
+   "research/notes/city/boats-1846-1886.md"
+  ]
+ },
+ {
+  "id": "boats-1846-1886-arsenale-warships",
+  "areaEditions": [
+   "castello/1846",
+   "castello/c1863",
+   "castello/c1886"
+  ],
+  "status": "archive",
+  "text": {
+   "en": "Which warships lay in the Arsenale’s basins in 1846, the early 1860s and 1886 is not known. Only the Morosini, launched there in 1885, is placed, and her berth in the Darsena Grande is inferred.",
+   "it": "Non si sa quali navi da guerra fossero nelle darsene dell’Arsenale nel 1846, nei primi anni Sessanta e nel 1886. È collocata solo la Morosini, varata lì nel 1885, e il suo posto nella Darsena Grande è dedotto."
+  },
+  "settle": {
+   "en": "The Austrian navy’s station lists for Venice before 1848 and in 1849–66, and the Regia Marina’s yearly lists for the Venice department, with berths in the Arsenale.",
+   "it": "Gli elenchi di stazione della marina austriaca per Venezia prima del 1848 e nel 1849–66, e gli elenchi annuali della Regia Marina per il dipartimento di Venezia, con i posti all’Arsenale."
+  },
+  "notes": [
+   "research/notes/city/boats-1846-1886.md"
+  ]
+ },
+ {
+  "id": "boats-1846-1886-gondola-asymmetry",
+  "areaEditions": [
+   "san-marco/c1886",
+   "castello/c1886",
+   "dorsoduro/c1886",
+   "giudecca/c1886",
+   "san-polo/c1886",
+   "santa-croce/c1886",
+   "cannaregio/c1886"
+  ],
+  "status": "source",
+  "text": {
+   "en": "No source read dates the gondola’s asymmetric hull. Popular accounts credit Domenico Tramontin, whose yard opened in 1884, but the register of historic firms says only that he changed the hull. The gondola is drawn symmetric in all three editions.",
+   "it": "Nessuna fonte letta data lo scafo asimmetrico della gondola. I racconti divulgativi lo attribuiscono a Domenico Tramontin, il cui squero aprì nel 1884, ma il registro delle imprese storiche dice solo che modificò lo scafo. La gondola è disegnata simmetrica in tutte e tre le edizioni."
+  },
+  "settle": {
+   "en": "A dated measured drawing or a surviving dated gondola from before and after the 1880s, or a scholarly history of the hull such as Penzo’s.",
+   "it": "Un rilievo misurato datato o una gondola datata conservata, di prima e dopo gli anni Ottanta, oppure una storia scientifica dello scafo come quella di Penzo."
+  },
+  "notes": [
+   "research/notes/city/boats-1846-1886.md"
+  ]
+ },
+ {
+  "id": "boats-1846-1886-steamers-1880s",
+  "areaEditions": [
+   "santa-croce/c1886",
+   "castello/c1863",
+   "castello/c1886"
+  ],
+  "status": "source",
+  "text": {
+   "en": "No source read names a steamer at the Stazione Marittima in the mid-1880s, or gives the size of the Lido steamboats of the 1860s–80s or the berth of the Trieste steamer in the 1880s. The Marittima steamer and the Lido boats are drawn at placeholder sizes.",
+   "it": "Nessuna fonte letta nomina un piroscafo alla Stazione Marittima verso la metà degli anni Ottanta, né indica la misura dei battelli del Lido degli anni Sessanta–Ottanta o l’ormeggio del piroscafo di Trieste negli anni Ottanta. Il piroscafo della Marittima e i battelli del Lido sono disegnati con misure provvisorie."
+  },
+  "settle": {
+   "en": "The Gazzetta di Venezia’s shipping column for 1885–87, and a notice or company record of the Lido steamboat service.",
+   "it": "La rubrica marittima della Gazzetta di Venezia per il 1885–87, e un avviso o un documento della società del servizio di battelli per il Lido."
+  },
+  "notes": [
+   "research/notes/city/boats-1846-1886.md"
+  ]
+ }
+]

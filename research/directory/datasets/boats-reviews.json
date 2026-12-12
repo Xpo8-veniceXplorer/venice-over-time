@@ -1,0 +1,16 @@
+[
+  {
+    "path": "research/data/boat-reviews.json",
+    "title": {
+      "en": "Independent reviews of the boats, edition by edition",
+      "it": "Revisioni indipendenti delle barche, edizione per edizione"
+    },
+    "summary": {
+      "en": "One review for each edition that shows boats, by an agent that neither researched nor placed them: the commit and run reviewed, the method, the seeded sample of twelve moored boats and boats under way, the berths checked, each failure with its finding, its fix and the commit that fixed it, and the re-check of the fixed features. Kept apart from the area–edition reviews, which the boats do not reopen.",
+      "it": "Una revisione per ogni edizione che mostra barche, da parte di un agente che non le ha né ricercate né collocate: il commit e l’esecuzione esaminati, il metodo, il campione estratto di dodici barche ormeggiate o in navigazione, gli ormeggi singoli verificati, ogni errore con il riscontro, la correzione e il commit che l’ha corretto, e la nuova verifica degli elementi corretti. È tenuta separata dalle revisioni per area ed edizione, che le barche non riaprono."
+    },
+    "editions": ["c1200", "c1346", "1500", "c1729", "1846", "c1863", "c1886", "1913", "1997", "today"],
+    "areas": ["cannaregio", "castello", "dorsoduro", "san-marco", "san-polo", "santa-croce", "giudecca"],
+    "licence": "CC-BY-4.0"
+  }
+]
