@@ -2,6 +2,7 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import test from 'node:test'
 import { rows, rowsFor } from '../scripts/rights-check.mjs'
+import { boatEditionIds } from '../src/boat-records.js'
 
 const table = readFileSync(new URL('../docs/rights.md', import.meta.url), 'utf8').split('\n')
   .filter(line => line.startsWith('| ')).map(line => line.slice(2, line.indexOf(' | ')))
@@ -16,6 +17,16 @@ test('the rights checker gives each conjectural settlement export one row of the
   assert.deepEqual(rowsFor('assets/early-settlement-c1200-BFD4iS2P.geojson'), [])
   // The medieval block exports keep their own row.
   assert.equal(rowsFor('assets/blocks-c1200.geojson-Ab12Cd34.gz').length, 1)
+})
+
+test('the rights checker gives the boat record of every edition with boats one shared row', () => {
+  // Vite names each record after its file, research/data/boats/<edition>.json, and a content hash.
+  const hitRows = boatEditionIds.map(edition => {
+    const hits = rowsFor(`assets/${edition}-BFJB_cdV.json`)
+    assert.equal(hits.length, 1, edition)
+    return hits[0]
+  })
+  assert.equal(new Set(hitRows).size, 1)
 })
 
 test('every row of the rights checker is a row of the table in docs/rights.md', () => {
