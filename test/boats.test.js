@@ -51,6 +51,49 @@ for (const id of editions) {
     }
   })
 
+  test(`${id}: each route runs on the edition’s water through its boat, from turning room to turning room`, t => {
+    const { boats, routes } = JSON.parse(readFileSync(boatOutputPath(id), 'utf8'))
+    if (!routes) return t.skip('no routes baked yet')
+    const record = JSON.parse(readFileSync(boatRecordPath(id), 'utf8'))
+    const water = waterTest(id)
+    const placed = new Map(boats.map(row => [row[0], boatPlacement(row)]))
+    const heading = ([ax, ay], [bx, by]) => Math.atan2(bx - ax, by - ay) * 180 / Math.PI
+    for (const [boatId, shipped] of Object.entries(routes)) {
+      const boat = placed.get(boatId)
+      assert.equal(boat?.rule, 'under-way', boatId + ' is not a boat under way')
+      const { lengthM, beamM } = record.types[boat.type].form
+      const route = shipped.map(([lng, lat]) => toLocal([lng, lat]))
+      const onWater = (point, bearing, what) => {
+        for (const [x, y] of footprint(point, bearing, lengthM, beamM)) {
+          assert.ok(water(x, y), `${boatId} ${what} leaves the water: re-run node scripts/boats.mjs ${id}`)
+        }
+      }
+      assert.ok(route.length >= 2, boatId + ': a route of two vertices or more')
+      assert.ok(shipped.every(([, , clear]) => clear >= 0 && clear <= 4), boatId + ': clearM from 0 to 4 m')
+      const [bx, by] = toLocal(boat.coordinate)
+      const off = Math.min(...route.slice(1).map(([x, y], i) => {
+        const [ax, ay] = route[i]
+        const along = Math.max(0, Math.min(1, ((bx - ax) * (x - ax) + (by - ay) * (y - ay)) / ((x - ax) ** 2 + (y - ay) ** 2)))
+        return Math.hypot(bx - ax - along * (x - ax), by - ay - along * (y - ay))
+      }))
+      assert.ok(off <= 0.5, `${boatId} lies ${off.toFixed(2)} m off its route`)
+      // The hull along each segment at its heading, at points no more than 5 m apart.
+      for (let i = 1; i < route.length; i++) {
+        const [a, b] = [route[i - 1], route[i]]
+        const n = Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]) / 5)
+        for (let k = 0; k < n; k++) {
+          const along = k / n
+          onWater([a[0] + (b[0] - a[0]) * along, a[1] + (b[1] - a[1]) * along], heading(a, b), 'under way')
+        }
+        onWater(b, heading(a, b), 'under way')
+      }
+      const ends = [[route[0], heading(route[0], route[1])], [route.at(-1), heading(route.at(-2), route.at(-1))]]
+      for (const [end, bearing] of ends) {
+        for (let k = 0; k <= 12; k++) onWater(end, bearing + 15 * k, 'turning')
+      }
+    }
+  })
+
   test(`${id}: a boat’s reader card names its type, its grades and its sources`, () => {
     const { boats } = JSON.parse(readFileSync(boatOutputPath(id), 'utf8'))
     const record = JSON.parse(readFileSync(boatRecordPath(id), 'utf8'))
@@ -64,7 +107,9 @@ for (const id of editions) {
         for (const { sourceIds } of Object.values(evidence.attributes)) {
           for (const sourceId of sourceIds) assert.ok(card.includes(escape(record.sources[sourceId].url)), row[0] + ': source ' + sourceId)
         }
-        assert.equal((card.match(/<dt>/g) ?? []).length, 6, row[0] + ': six graded attributes')
+        // A boat under way adds its motion where its type grades it.
+        const motion = rule === 'under-way' && record.types[evidence.type].grades.motion ? 1 : 0
+        assert.equal((card.match(/<dt>/g) ?? []).length, 6 + motion, row[0] + ': six graded attributes, and its motion under way')
       }
     }
   })
