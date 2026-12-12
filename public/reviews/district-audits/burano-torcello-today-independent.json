@@ -3,15 +3,15 @@
   "edition": "today",
   "key": "burano-torcello/today",
   "stage": "independent",
-  "status": "corrections-required",
-  "reviewer": "Independent final re-check · Burano–Torcello (Claude Opus 5.5)",
+  "status": "passed",
+  "reviewer": "Independent final re-check, round 3 (Claude Opus 5.5)",
   "date": "2026-12-12",
   "note": {
-    "en": "Corrections required on re-check of 134d5e6c4. The four failures are fixed: the waterbus-stop roof at Burano and 12 other open roofs are appearance D, and so are the Palazzo del Consiglio, the Palazzo dell’Archivio and the Mazzorbetto battery, whose outlines OpenStreetMap does not type. The regrade raised one wall it should not have: the part of the Torcello cathedral’s survey footprint outside the cathedral and Santa Fosca models, the portico on six columns in front and the annexes, is now appearance C for a closed block that the cathedral’s catalogue record contradicts.",
-    "it": "Correzioni richieste alla riverifica di 134d5e6c4. I quattro errori sono corretti: la pensilina dell’imbarcadero di Burano e altre 12 coperture aperte hanno aspetto D, come il palazzo del Consiglio, il palazzo dell’Archivio e la batteria di Mazzorbetto, le cui sagome OpenStreetMap non tipizza. La riclassificazione ha alzato un muro che non doveva: la parte dell’impronta rilevata della cattedrale di Torcello fuori dai modelli della cattedrale e di Santa Fosca, il portico su sei colonne sul davanti e gli annessi, ha ora aspetto C per un blocco chiuso che la scheda del catalogo della cattedrale contraddice."
+    "en": "Passed on re-check of c060a12cc. What the cathedral and Santa Fosca models leave of the Torcello cathedral’s survey footprint, its portico and annexes, is appearance D again, with a card note that the closed walls take no type from the church’s outline. The remnant beside Santi Maria e Donato at Murano takes the same grade, and no other church or tower footprint that a site’s model cuts is typed by the building that model draws. Two nits on the materials panel are carried.",
+    "it": "Superata alla riverifica di c060a12cc. Ciò che i modelli della cattedrale e di Santa Fosca lasciano dell’impronta rilevata della cattedrale di Torcello, il portico e gli annessi, ha di nuovo aspetto D, con una nota nella scheda che i muri chiusi non prendono il tipo dalla sagoma della chiesa. Il residuo accanto ai Santi Maria e Donato a Murano riceve lo stesso grado, e nessun’altra impronta di chiesa o di torre tagliata dal modello di un sito è tipizzata dall’edificio che quel modello disegna. Restano due rilievi minori ripresi sul pannello dei materiali."
   },
   "record": "/reviews/district-audits/burano-torcello-today-independent.json",
-  "reviewedHead": "134d5e6c42ee08fab85c3b0b5b8856efd9b8bd00",
+  "reviewedHead": "c060a12cc85490eccb88783c9d0b73238468dc3b",
   "bakedHead": "8ec876fa0886535b861bd61f6c371e60a778aaaa",
   "rechecks": [
     {
@@ -200,6 +200,125 @@
         }
       },
       "decision": "corrections-required"
+    },
+    {
+      "run": "burano-torcello-today-recheck-c060a12c",
+      "round": 3,
+      "date": "2026-12-12",
+      "reviewer": "Independent final re-check, round 3 (Claude Opus 5.5)",
+      "reviewedHead": "c060a12cc85490eccb88783c9d0b73238468dc3b",
+      "previousHead": "134d5e6c42ee08fab85c3b0b5b8856efd9b8bd00",
+      "bakedHead": "c060a12cc85490eccb88783c9d0b73238468dc3b",
+      "commitsReviewed": [
+        "4642a5314",
+        "c1f26a98a",
+        "c060a12cc"
+      ],
+      "status": "passed",
+      "method": {
+        "en": "Round 3 re-check of the fixes listed for this area–edition only, under the plan’s rule to fix what failed, not the batch: no fresh sample, and the rest of the sample stands. I read the diffs of 134d5e6c4..c060a12cc (36c3e0007, 4642a5314, c1f26a98a, 3221fca72, 363251fd9, the merge of origin/main at 21f45c296, which touches only CI, the rights register and its check, and the re-bake c060a12cc) and compared the two bakes: every feature of every layer in the 332 city tiles that changed, with each evidence ID resolved to its record in tile-evidence.json at its own head, the z12–z14 shore tiles of every edition, public/city/revisions.geojson, the roof chunks and the island stock. I read the island stock rows and the z16 wall features of island-ctrn-e55fecc1-d72b-4b70-b856-4efb5776c127 at both heads, rendered its Today card through the reader’s featureCard in English and Italian, and fetched the tags of OpenStreetMap way 132937433 through the API. For the same cause I intersected every stock footprint with the detailed-site clearances of its area (scripts/period_city/islands.py, clearances), listed each church- or tower-typed footprint they cut with what is left of it, fetched the tags of the outlines that type the three that keep a drawn part, and read their walls in the Today tiles. I viewed a local production build in headless Chromium.",
+        "it": "Riverifica del terzo turno limitata alle correzioni indicate per questa area–edizione, secondo la regola del piano di correggere ciò che non ha superato la verifica e non l’intero lotto: nessuna nuova estrazione, e il resto del campione resta valido. Ho letto le differenze di 134d5e6c4..c060a12cc (36c3e0007, 4642a5314, c1f26a98a, 3221fca72, 363251fd9, l’unione di origin/main in 21f45c296, che tocca solo la CI, il registro dei diritti e il suo controllo, e la rigenerazione c060a12cc) e confrontato le due rigenerazioni: ogni elemento di ogni livello nelle 332 tessere della città cambiate, con ogni ID di evidenza ricondotto al suo record in tile-evidence.json al proprio commit, le tessere di riva z12–z14 di ogni edizione, public/city/revisions.geojson, i blocchi dei tetti e lo stock insulare. Ho letto le righe dello stock insulare e gli elementi di muro z16 di island-ctrn-e55fecc1-d72b-4b70-b856-4efb5776c127 a entrambi i commit, generato la sua scheda di Oggi con featureCard del lettore in inglese e in italiano e letto tramite l’API gli attributi dell’elemento OpenStreetMap 132937433. Per la stessa causa ho intersecato ogni impronta dello stock con gli sgomberi dei siti di dettaglio della sua area (scripts/period_city/islands.py, clearances), elencato ogni impronta tipizzata come chiesa o torre che essi tagliano con ciò che ne resta, letto gli attributi delle sagome che tipizzano le tre che conservano una parte disegnata e letto i loro muri nelle tessere di Oggi. Ho esaminato una build di produzione locale con Chromium headless."
+      },
+      "results": [
+        {
+          "feature": "island-ctrn-e55fecc1-d72b-4b70-b856-4efb5776c127",
+          "attribute": "appearance",
+          "decision": "pass",
+          "finding": {
+            "en": "Fixed. The stock row is appearance D with modelRemnant, from MODEL_REMNANTS in scripts/island-stock.py, and the Today walls in z16 tile 35028/23446 carry appearance_grade D, façade type none and 7.54 m walls on the same geometry as at 134d5e6c4; the 1997 walls (slot 6) stay D. The card reads Appearance D · Placeholder, with the note that the outline is the church a detailed site’s model draws, so the part left beside the model’s plan, such as a portico or an annex, takes no type from it and its closed walls are a placeholder; the Italian matches. OpenStreetMap way 132937433, which types the footprint, is the Cattedrale di Santa Maria Assunta (building=church). The torcello-cathedral clearance cuts 1,113 m² and the santa-fosca clearance 533 m² of the 2,351 m² survey footprint, leaving the 704 m² that the walls draw. The area’s appearance counts move from 119 C and 660 D to 118 C and 661 D.",
+            "it": "Corretto. La riga dello stock ha aspetto D con modelRemnant, da MODEL_REMNANTS in scripts/island-stock.py, e i muri di Oggi nella tessera z16 35028/23446 portano appearance_grade D, tipo di facciata none e muri di 7,54 m sulla stessa geometria di 134d5e6c4; i muri del 1997 (posizione 6) restano D. La scheda dice Aspetto D · Segnaposto, con la nota che la sagoma è la chiesa che il modello di un sito di dettaglio disegna, perciò la parte rimasta accanto alla pianta del modello, come un portico o un annesso, non ne prende il tipo e i suoi muri chiusi sono un segnaposto; l’inglese corrisponde. L’elemento OpenStreetMap 132937433, che tipizza l’impronta, è la Cattedrale di Santa Maria Assunta (building=church). Lo sgombero di torcello-cathedral taglia 1.113 m² e quello di santa-fosca 533 m² dei 2.351 m² dell’impronta rilevata, lasciando i 704 m² che i muri disegnano. I conteggi dell’aspetto dell’area passano da 119 C e 660 D a 118 C e 661 D."
+          },
+          "evidence": [
+            "research/data/period-city/island-stock.geojson.gz, island-ctrn-e55fecc1-d72b-4b70-b856-4efb5776c127: appearance D and modelRemnant at c060a12cc",
+            "public/city/tiles/16/35028/23446.pbf, slot 7: appearance_grade D, facade_type none, height 7.54",
+            "research/data/period-city/tile-evidence.json, the record of the slot 7 walls",
+            "scripts/island-stock.py, MODEL_REMNANTS; scripts/period_city/islands.py, MODEL_REMNANT_NOTE",
+            "https://www.openstreetmap.org/way/132937433",
+            "research/data/period-city/island-stock-summary.json, burano-torcello, appearance"
+          ]
+        },
+        {
+          "feature": "church- and tower-typed island walls that a site clearance cuts",
+          "attribute": "appearance",
+          "decision": "pass",
+          "finding": {
+            "en": "Same cause, every area: the detailed sites’ clearances cut 28 stock footprints, 15 of them typed church or tower. Ten keep less than the 18 m² a wall needs, or nothing, and draw no wall in the Today tiles, among them the churches and towers that the models draw. The Torcello and Murano remnants are now D. The other three keep a drawn part at C, each typed by its own outline of a building that no model draws: Santa Caterina at Mazzorbo (island-ctrn-cde82aba-f223-4e7f-9ee2-2fdc1f3f5ff8, OpenStreetMap way 176654997, building=church), from which its bell tower’s model cuts 19 m² of 532 m²; the Poveglia church (island-ctrn-89fb8858-6885-4d25-8b20-a8e28334496b, way 146037550, building=church), from which the bell tower’s model cuts 6 m² of 349 m²; and San Lazzaro’s monastery (island-ctrn-c0bd0d24-82ff-4ade-8d3a-cfa1319b9f0b, relation 15097939, building=monastery, “Monastero di San Lazzaro”), from which the church model cuts 98 m² of 3,567 m². None of them should have been included.",
+            "it": "Stessa causa, ogni area: gli sgomberi dei siti di dettaglio tagliano 28 impronte dello stock, 15 delle quali tipizzate come chiesa o torre. Dieci conservano meno dei 18 m² che servono a un muro, o nulla, e non disegnano alcun muro nelle tessere di Oggi, fra cui le chiese e le torri che i modelli disegnano. I residui di Torcello e di Murano sono ora D. Le altre tre conservano una parte disegnata in C, ciascuna tipizzata dalla propria sagoma di un edificio che nessun modello disegna: Santa Caterina a Mazzorbo (island-ctrn-cde82aba-f223-4e7f-9ee2-2fdc1f3f5ff8, elemento OpenStreetMap 176654997, building=church), da cui il modello del campanile taglia 19 m² su 532; la chiesa di Poveglia (island-ctrn-89fb8858-6885-4d25-8b20-a8e28334496b, elemento 146037550, building=church), da cui il modello del campanile taglia 6 m² su 349; e il monastero di San Lazzaro (island-ctrn-c0bd0d24-82ff-4ade-8d3a-cfa1319b9f0b, relazione 15097939, building=monastery, «Monastero di San Lazzaro»), da cui il modello della chiesa taglia 98 m² su 3.567. Nessuna andava inclusa."
+          },
+          "evidence": [
+            "scripts/period_city/islands.py, clearances() and stock(): part.difference(cleared[area]) and MIN_AREA 18",
+            "research/data/islands/<area>.json, sites",
+            "https://www.openstreetmap.org/way/176654997",
+            "https://www.openstreetmap.org/way/146037550",
+            "https://www.openstreetmap.org/relation/15097939",
+            "public/city/tiles/16, slot 7: the three walls at appearance C"
+          ]
+        },
+        {
+          "feature": "bake comparison",
+          "attribute": "all",
+          "decision": "pass",
+          "finding": {
+            "en": "Between the two heads the only island features that differ in the city tiles are the Today walls of island-ctrn-e55fecc1-d72b-4b70-b856-4efb5776c127 (Torcello) and island-ctrn-d993b7d3-b36b-4544-a02e-33a29f6fb9ec (Murano), at slot 7 only: appearance C to D, with the new remnant record and the same geometry. No city feature differs. Every other changed tile differs only by evidence IDs renumbered by the two new records, whose content is otherwise identical. The roof chunks are unchanged. The shore tiles change only at z12 2187/1467, z13 4375/2934 and z14 8751/5869 in 1500, c. 1600 and c. 1729, the revisions only in minor-islands-battery-islands-1500 and -c1729, and the island stock only in those two walls’ appearance grade and modelRemnant flag. For Burano–Torcello only the cathedral remnant’s Today walls differ, so its 1500 to 1997 bakes are unchanged.",
+            "it": "Fra i due commit gli unici elementi insulari diversi nelle tessere della città sono i muri di Oggi di island-ctrn-e55fecc1-d72b-4b70-b856-4efb5776c127 (Torcello) e di island-ctrn-d993b7d3-b36b-4544-a02e-33a29f6fb9ec (Murano), solo alla posizione 7: aspetto da C a D, con il nuovo record del residuo e la stessa geometria. Nessun elemento della città è diverso. Ogni altra tessera cambiata differisce solo per gli ID di evidenza rinumerati dai due nuovi record, il cui contenuto è per il resto identico. I blocchi dei tetti sono invariati. Le tessere di riva cambiano solo a z12 2187/1467, z13 4375/2934 e z14 8751/5869 nel 1500, nel 1600 circa e nel 1729 circa, le revisioni solo in minor-islands-battery-islands-1500 e -c1729, e lo stock insulare solo nel grado d’aspetto e nel contrassegno modelRemnant di quei due muri. Per Burano–Torcello differiscono solo i muri di Oggi del residuo della cattedrale, perciò le rigenerazioni dal 1500 al 1997 sono invariate."
+          },
+          "evidence": [
+            "public/city/tiles at 134d5e6c4 and c060a12cc, the 332 changed tiles decoded with evidence IDs resolved",
+            "research/data/period-city/tile-evidence.json at both heads",
+            "public/city/shore/<edition>/{12,13,14} at both heads",
+            "public/city/revisions.geojson at both heads",
+            "research/data/period-city/island-stock.geojson.gz at both heads"
+          ]
+        }
+      ],
+      "remainingFailures": [],
+      "nits": [
+        {
+          "id": "BT-R3-N1",
+          "record": "src/facade-types.js typeFacadeFor and src/review-reader.js, the façade line of the materials panel",
+          "finding": {
+            "en": "Carried from round 2 (BT-RC-N1), not changed by these commits: on regraded walls that keep a type façade, the materials panel’s façade line still reads C where the appearance row reads D. The two remnants have façade type none and show no façade line.",
+            "it": "Ripreso dal secondo turno (BT-RC-N1), non cambiato da questi commit: sui muri riclassificati che conservano una facciata di tipo, la riga della facciata del pannello dei materiali dice ancora C dove la riga dell’aspetto dice D. I due residui hanno tipo di facciata none e non mostrano alcuna riga della facciata."
+          },
+          "fix": {
+            "en": "In typeFacadeFor, grade the generated façade no higher than the wall’s appearance_grade.",
+            "it": "In typeFacadeFor, non dare alla facciata generata un grado superiore all’appearance_grade del muro."
+          }
+        },
+        {
+          "id": "BT-R3-N2",
+          "record": "src/review-reader.js and src/period-materials.js, the materials panel of ordinary walls",
+          "finding": {
+            "en": "Carried from round 2 (BT-RC-N2), not changed by these commits: the materials panel shows “Lime plaster · C · Inferred” on the church walls, the cathedral remnant included, where the register describes brick. The panel says the palette is illustrative, and no graded row claims plaster.",
+            "it": "Ripreso dal secondo turno (BT-RC-N2), non cambiato da questi commit: il pannello dei materiali mostra «Intonaco a calce · C · Inferito» sui muri delle chiese, compreso il residuo della cattedrale, dove il registro descrive il laterizio. Il pannello dice che la tavolozza è indicativa, e nessuna riga graduata afferma l’intonaco."
+          },
+          "fix": {
+            "en": "Show no wall material, or grade it D, on a wall whose evidence record names a church.",
+            "it": "Non mostrare alcun materiale dei muri, o dargli grado D, su un muro il cui record di evidenza nomina una chiesa."
+          }
+        }
+      ],
+      "visual": {
+        "browser": "Chromium 159.0.8154.6 headless via Playwright 1.65.1",
+        "viewport": {
+          "width": 1280,
+          "height": 800
+        },
+        "server": "npx vite preview on 127.0.0.1:4326 over npm run build at c060a12cc",
+        "pageLoads": 10,
+        "consoleErrors": 0,
+        "pageErrors": 0,
+        "failedRequests": 0,
+        "externalRequests": 0,
+        "cameraPaths": [
+          "/?era=today&place=arsenale&view=3d&cam=12.41935%2C45.498%2C18%2C50%2C330"
+        ],
+        "note": {
+          "en": "Today’s Torcello view shows the cathedral, Santa Fosca and the bell tower as models, and the remnant as plain closed blocks in front of the cathedral and between the two churches, with no type façade. No console error, page error, failed request or request outside the local server in any of the 10 page loads of this round. Screenshots stayed in the system temp folder.",
+          "it": "La vista di Torcello di Oggi mostra la cattedrale, Santa Fosca e il campanile come modelli, e il residuo come semplici blocchi chiusi davanti alla cattedrale e fra le due chiese, senza facciata di tipo. Nessun errore di console o di pagina, nessuna richiesta fallita o esterna al server locale in alcuno dei 10 caricamenti di questo turno. Le schermate sono rimaste nella cartella temporanea di sistema."
+        }
+      },
+      "decision": "passed"
     }
   ],
   "method": {
@@ -1269,12 +1388,12 @@
     }
   },
   "registryEntry": {
-    "status": "corrections-required",
-    "reviewer": "Independent final re-check · Burano–Torcello (Claude Opus 5.5)",
+    "status": "passed",
+    "reviewer": "Independent final re-check, round 3 (Claude Opus 5.5)",
     "date": "2026-12-12",
     "note": {
-      "en": "Corrections required on re-check of 134d5e6c4. The four failures are fixed: the waterbus-stop roof at Burano and 12 other open roofs are appearance D, and so are the Palazzo del Consiglio, the Palazzo dell’Archivio and the Mazzorbetto battery, whose outlines OpenStreetMap does not type. The regrade raised one wall it should not have: the part of the Torcello cathedral’s survey footprint outside the cathedral and Santa Fosca models, the portico on six columns in front and the annexes, is now appearance C for a closed block that the cathedral’s catalogue record contradicts.",
-      "it": "Correzioni richieste alla riverifica di 134d5e6c4. I quattro errori sono corretti: la pensilina dell’imbarcadero di Burano e altre 12 coperture aperte hanno aspetto D, come il palazzo del Consiglio, il palazzo dell’Archivio e la batteria di Mazzorbetto, le cui sagome OpenStreetMap non tipizza. La riclassificazione ha alzato un muro che non doveva: la parte dell’impronta rilevata della cattedrale di Torcello fuori dai modelli della cattedrale e di Santa Fosca, il portico su sei colonne sul davanti e gli annessi, ha ora aspetto C per un blocco chiuso che la scheda del catalogo della cattedrale contraddice."
+      "en": "Passed on re-check of c060a12cc. What the cathedral and Santa Fosca models leave of the Torcello cathedral’s survey footprint, its portico and annexes, is appearance D again, with a card note that the closed walls take no type from the church’s outline. The remnant beside Santi Maria e Donato at Murano takes the same grade, and no other church or tower footprint that a site’s model cuts is typed by the building that model draws. Two nits on the materials panel are carried.",
+      "it": "Superata alla riverifica di c060a12cc. Ciò che i modelli della cattedrale e di Santa Fosca lasciano dell’impronta rilevata della cattedrale di Torcello, il portico e gli annessi, ha di nuovo aspetto D, con una nota nella scheda che i muri chiusi non prendono il tipo dalla sagoma della chiesa. Il residuo accanto ai Santi Maria e Donato a Murano riceve lo stesso grado, e nessun’altra impronta di chiesa o di torre tagliata dal modello di un sito è tipizzata dall’edificio che quel modello disegna. Restano due rilievi minori ripresi sul pannello dei materiali."
     },
     "record": "/reviews/district-audits/burano-torcello-today-independent.json"
   }
