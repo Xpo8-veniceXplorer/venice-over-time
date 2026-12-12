@@ -35,10 +35,12 @@ gl_Position.z = min(gl_Position.z, 0.99999 * gl_Position.w);`)
 }
 
 // Vessels this long read from the whole city; smaller boats only within `smallBoatsReach` of the centre, from
-// `smallBoatsMinZoom`, as a gondola is under a pixel wide below it.
+// `smallBoatsMinZoom`, as a gondola is under a pixel wide below it. Either is drawn only within this many metres of
+// the view, enough for the longest vessel lying across its edge.
 export const largeBoatM = 20
 export const smallBoatsMinZoom = 15.5
 export const smallBoatsReach = 700
+const viewMarginM = 60
 
 /** Whether an edition has boats to draw. @param {string} eraId */
 export const hasBoats = eraId => boatEditionIds.includes(eraId)
@@ -66,7 +68,7 @@ const strokeStart = Object.assign(new Mesh(), { morphTargetInfluences: [0] })
 
 /**
  * Float the edition's boats at the water's level, below the quays.
- * @param {Pick<import('maplibre-gl').Map, 'getCenter' | 'getZoom' | 'on' | 'off' | 'triggerRepaint'>} map
+ * @param {Pick<import('maplibre-gl').Map, 'getBounds' | 'getCenter' | 'getZoom' | 'on' | 'off' | 'triggerRepaint'>} map
  * @param {import('three').Scene} scene
  * @param {string} eraId
  * @param {import('maplibre-gl').MercatorCoordinate} origin
@@ -275,9 +277,13 @@ ${rockChunks[2]}`)
     if (mesh.morphTexture) mesh.morphTexture.needsUpdate = true
   }
 
-  let view = { zoom: 0, near: false, x: 0, y: 0, metre: 1 }
-  /** The detail a boat at a scene point shows at, or none beyond the small boats' reach. @param {boolean} large @param {number} x @param {number} y */
+  let view = { zoom: 0, near: false, x: 0, y: 0, metre: 1, west: 0, south: 0, east: 0, north: 0 }
+  /**
+   * The detail a boat at a scene point shows at, or none outside the view or beyond the small boats' reach.
+   * @param {boolean} large @param {number} x @param {number} y
+   */
   function detailAt(large, x, y) {
+    if (x < view.west || x > view.east || y < view.south || y > view.north) return
     const distance = Math.hypot(x - view.x, y - view.y) / view.metre
     if (!large && !(view.near && distance <= smallBoatsReach)) return
     return boatDetail(view.zoom, distance)
@@ -338,12 +344,17 @@ ${rockChunks[2]}`)
     const zoom = map.getZoom()
     const center = map.getCenter()
     const near = zoom >= smallBoatsMinZoom
-    const key = near ? `${center.lng.toFixed(6)},${center.lat.toFixed(6)},${zoom >= highDetailMinZoom}` : 'far'
+    const bounds = map.getBounds()
+    const key = [center.lng, center.lat, ...bounds.toArray().flat()].map(value => value.toFixed(6)).join() +
+      (zoom >= highDetailMinZoom) + near
     if (key !== last) {
       last = key
       const anchor = MercatorCoordinate.fromLngLat(center)
       const [x, y] = scenePoint(center.lng, center.lat)
-      view = { zoom, near, x, y, metre: anchor.meterInMercatorCoordinateUnits() / scale }
+      const metre = anchor.meterInMercatorCoordinateUnits() / scale
+      const [west, south] = scenePoint(bounds.getWest(), bounds.getSouth()).map(value => value - viewMarginM * metre)
+      const [east, north] = scenePoint(bounds.getEast(), bounds.getNorth()).map(value => value + viewMarginM * metre)
+      view = { zoom, near, x, y, metre, west, south, east, north }
       for (const group of groups) placeStill(group)
       placeMovers()
       map.triggerRepaint()
