@@ -1,0 +1,439 @@
+{
+  "area": "murano",
+  "edition": "1500",
+  "key": "murano/1500",
+  "stage": "independent",
+  "status": "corrections-required",
+  "reviewer": "Independent final review · Murano (Claude Opus 5.5)",
+  "date": "2026-12-12",
+  "note": {
+    "en": "Corrections required: 1 of 52 attributes failed (1.92%). The bell tower’s roof is graded B from Rahtgens’ reading of the woodcut, but the model draws a square pyramid straight on the belfry where Rahtgens shows a balustrade, a set-back drum and a tall spire. Palazzo Da Mula and Santa Chiara stand on their outlines, San Pietro Martire and Santa Maria degli Angeli are locators and both Sacche are water.",
+    "it": "Correzioni richieste: 1 attributo su 52 non supera la verifica (1,92%). Il tetto del campanile ha grado B dalla lettura della xilografia di Rahtgens, ma il modello disegna una piramide quadrata posata sulla cella, dove Rahtgens mostra una balaustra, un tamburo arretrato e un’alta cuspide. Palazzo Da Mula e Santa Chiara stanno sulle loro sagome, San Pietro Martire e Santa Maria degli Angeli sono localizzatori ed entrambe le sacche sono acqua."
+  },
+  "record": "/reviews/district-audits/murano-1500-independent.json",
+  "reviewedHead": "adf427dcb53ecbbfe84df50d80750e6cc2eb82f6",
+  "bakedHead": "8ec876fa0886535b861bd61f6c371e60a778aaaa",
+  "method": {
+    "en": "One independent pass on the pinned head after its last re-bake. Decoded the z16 wall tiles at slot 0, kept the features with island_area murano, deduplicated them by building_id and separated the ordinary walls from the five named and dated outlines. No ordinary wall stands in this edition, so the ordinary sample is empty and every drawn feature was checked. Read each card through featureEvidence and the reader’s feature card in English and Italian. Checked each attribute of the sample, the detailed site, the named walls, the dated surfaces and the event decisions against the dated input, the event list, the register and the cited sources, among them Corner (1758), Rahtgens (1903), the MUVE dossier, Wikipedia and the woodcut photograph. Viewed the fixed overview, the crossing and the three landmark orbits, with close views, in a local production build in headless Chromium.",
+    "it": "Un solo passaggio indipendente sulla revisione fissata, dopo l’ultima rigenerazione. Sono stati decodificati i muri z16 alla posizione 0, tenuti gli elementi con island_area murano, eliminati i duplicati per building_id e separati i muri ordinari dalle cinque sagome nominate e datate. In questa edizione non è disegnato alcun muro ordinario, perciò il campione ordinario è vuoto e si è verificato ogni elemento disegnato. Ogni scheda è stata letta con featureEvidence e nella scheda del lettore in inglese e in italiano. Ogni attributo del campione, del sito di dettaglio, dei muri nominati, delle superfici datate e delle decisioni sugli eventi è stato verificato sui dati datati, sull’elenco degli eventi, sul registro e sulle fonti citate, fra cui Corner (1758), Rahtgens (1903), il dossier MUVE, Wikipedia e la fotografia della xilografia. Le viste fisse d’insieme, di attraversamento e le tre orbite del monumento, con viste ravvicinate, sono state verificate in una build di produzione locale con Chromium headless."
+  },
+  "sample": {
+    "run": "murano/1500/adf427dcb",
+    "population": 0,
+    "walls": 2,
+    "ordinary": [],
+    "inventoryComplete": true,
+    "mandatory": [
+      "murano-sacca-san-mattia",
+      "murano-sacca-serenella",
+      "murano-san-pietro-martire-rebuilding",
+      "murano-santa-maria-degli-angeli-rebuilding",
+      "island-block-murano-palazzo-da-mula",
+      "island-block-murano-santa-chiara",
+      "murano-donato",
+      "murano-donato-campanile",
+      "san-donato-baptistery-demolished",
+      "palazzo-giustinian-bishops",
+      "glass-workshops-1528",
+      "san-mattia-founded"
+    ],
+    "shortfall": {
+      "en": "No ordinary wall stands in this edition, so the ordinary sample is empty. The two named walls, the detailed site, the four dated surfaces and the event decisions were all checked.",
+      "it": "In questa edizione non è disegnato alcun muro ordinario, perciò il campione ordinario è vuoto. Si sono verificati i due muri nominati, il sito di dettaglio, le quattro superfici datate e le decisioni sugli eventi."
+    }
+  },
+  "audit": {
+    "attributesChecked": 52,
+    "failed": 1,
+    "failureRate": 0.0192,
+    "threshold": 0.02,
+    "countMethod": {
+      "en": "Six attributes for each sampled ordinary wall, named wall, detailed-site model and dated surface, N included, and one date attribute for each event decision.",
+      "it": "Sei attributi per ogni muro ordinario estratto, muro nominato, modello del sito di dettaglio e superficie datata, N compreso, e un attributo di data per ogni decisione su un evento."
+    },
+    "ordinaryAttributesChecked": 0,
+    "ordinaryAttributeFailures": 0,
+    "ordinaryEvidence": [],
+    "landmarkModels": [
+      {
+        "id": "murano-donato",
+        "note": {
+          "en": "Forcellini’s plan and elevations of 1862 (in Rahtgens) and the 2010 survey outline support the body, eaves and gabled roofs, carried back at C. The woodcut shows the church with its arcaded apse, so the date is B. The old baptistery west of the church stood but has no recorded form (Rahtgens) and is held; the south annexes are later.",
+          "it": "La pianta e i prospetti di Forcellini del 1862 (in Rahtgens) e la sagoma rilevata nel 2010 sostengono corpo, gronde e tetti a capanna, riportati indietro a C. La xilografia mostra la chiesa con l’abside ad arcate, perciò la data è B. L’antico battistero a ovest della chiesa esisteva ma non ha forma documentata (Rahtgens) ed è tenuto in sospeso; gli annessi a sud sono posteriori."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "C",
+          "roof": "C",
+          "appearance": "C",
+          "date": "B"
+        },
+        "sourceIds": {
+          "position": [
+            "edifici-veneto-murano",
+            "osm-donato-outline"
+          ],
+          "footprint": [
+            "edifici-veneto-murano",
+            "rahtgens-san-donato-1903",
+            "ruskin-donato-apse"
+          ],
+          "height": [
+            "rahtgens-san-donato-1903"
+          ],
+          "roof": [
+            "rahtgens-san-donato-1903"
+          ],
+          "appearance": [
+            "ruskin-donato-apse",
+            "rahtgens-san-donato-1903"
+          ],
+          "date": [
+            "de-barbari-murano"
+          ]
+        }
+      },
+      {
+        "id": "murano-donato-campanile",
+        "note": {
+          "en": "Position, footprint, height and appearance are supported at C, and the woodcut shows the tower in 1500 (date B). The roof fails: the model draws a square pyramid on a plain cornice, where Rahtgens’ sketch of the woodcut shows a balustrade, a set-back drum and a tall spire.",
+          "it": "Posizione, sagoma, altezza e aspetto sono sostenuti a C, e la xilografia mostra la torre nel 1500 (data B). Il tetto non supera la verifica: il modello disegna una piramide quadrata su una cornice liscia, mentre lo schizzo di Rahtgens dalla xilografia mostra una balaustra, un tamburo arretrato e un’alta cuspide."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "C",
+          "roof": "B",
+          "appearance": "C",
+          "date": "B"
+        },
+        "sourceIds": {
+          "position": [
+            "edifici-veneto-murano",
+            "rahtgens-san-donato-1903"
+          ],
+          "footprint": [
+            "edifici-veneto-murano",
+            "rahtgens-san-donato-1903"
+          ],
+          "height": [
+            "rahtgens-san-donato-1903"
+          ],
+          "roof": [
+            "de-barbari-murano",
+            "rahtgens-san-donato-1903"
+          ],
+          "appearance": [
+            "rahtgens-san-donato-1903"
+          ],
+          "date": [
+            "de-barbari-murano"
+          ]
+        }
+      }
+    ],
+    "namedStockWalls": [
+      {
+        "id": "island-block-murano-palazzo-da-mula",
+        "note": {
+          "en": "Wikipedia dates the house to the twelfth century and its Gothic loggia to the fourteenth; Zanetti (1881) and the plan of about 1880 show it standing. The 2010 outline is carried back at C. Height and roof stay D placeholders.",
+          "it": "Wikipedia data la casa al XII secolo e la loggia gotica al XIV; Zanetti (1881) e la pianta del 1880 circa la mostrano in piedi. La sagoma del 2010 è riportata indietro a C. Altezza e tetto restano segnaposto D."
+        },
+        "evidenceId": "i352",
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "D",
+          "roof": "D",
+          "appearance": "C",
+          "date": "C"
+        }
+      },
+      {
+        "id": "island-block-murano-santa-chiara",
+        "note": {
+          "en": "The woodcut inscribes “S. Ciara” on Murano’s south shore over a church and convent. Corner records the church renewed and consecrated on 19 May 1519, a glassworks from 1826 (Wikipedia) and “ora ad uso di vetraria” in 1881 (Zanetti). The outline is carried at C. Height and roof stay D placeholders.",
+          "it": "La xilografia scrive «S. Ciara» sulla riva sud di Murano sopra una chiesa e un convento. Corner registra la chiesa rinnovata e consacrata il 19 maggio 1519, vetreria dal 1826 (Wikipedia) e «ora ad uso di vetraria» nel 1881 (Zanetti). La sagoma è riportata a C. Altezza e tetto restano segnaposto D."
+        },
+        "evidenceId": "i353",
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "D",
+          "roof": "D",
+          "appearance": "C",
+          "date": "C"
+        }
+      }
+    ],
+    "datedSurfaces": [
+      {
+        "id": "murano-sacca-san-mattia",
+        "kind": "water",
+        "note": {
+          "en": "Water north of the San Mattia canal. The plan of about 1880 draws lagoon there and the frame of October 1955 first shows an embanked enclosure, so the water is C. The walled islet of San Mattia that the woodcut draws lay in this water and is a documented hold.",
+          "it": "Acqua a nord del canale di San Mattia. La pianta del 1880 circa vi disegna laguna e il fotogramma dell’ottobre 1955 mostra per la prima volta un recinto arginato, perciò l’acqua è C. L’isoletta murata di San Mattia, che la xilografia disegna, stava in quest’acqua ed è tenuta in sospeso con le sue ragioni."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "N",
+          "roof": "N",
+          "appearance": "C",
+          "date": "C"
+        }
+      },
+      {
+        "id": "murano-sacca-serenella",
+        "kind": "water",
+        "note": {
+          "en": "Water west of the Canale di Serenella. Insula (2004) dates the made ground to between the World Wars and the plan of about 1880 draws lagoon there, so the water is C.",
+          "it": "Acqua a ovest del canale di Serenella. Insula (2004) data la colmata fra le due guerre e la pianta del 1880 circa vi disegna laguna, perciò l’acqua è C."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "N",
+          "roof": "N",
+          "appearance": "C",
+          "date": "C"
+        }
+      },
+      {
+        "id": "murano-san-pietro-martire-rebuilding",
+        "kind": "site-locator",
+        "note": {
+          "en": "The church burnt in 1474 and was rebuilt by 1509–1511 (Corner; Wikipedia), so a locator without a building is right for 1500. Footprint, height, roof and appearance are N with the reason.",
+          "it": "La chiesa bruciò nel 1474 e fu ricostruita entro il 1509–1511 (Corner; Wikipedia), perciò un localizzatore senza edificio è corretto per il 1500. Sagoma, altezza, tetto e aspetto sono N con la ragione."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "N",
+          "height": "N",
+          "roof": "N",
+          "appearance": "N",
+          "date": "C"
+        }
+      },
+      {
+        "id": "murano-santa-maria-degli-angeli-rebuilding",
+        "kind": "site-locator",
+        "note": {
+          "en": "The foundation plate is dated 1495 and the church was reconsecrated in 1529 (Wikipedia), so a locator without a building is right for 1500. Footprint, height, roof and appearance are N with the reason.",
+          "it": "La lamina di fondazione è datata 1495 e la chiesa fu riconsacrata nel 1529 (Wikipedia), perciò un localizzatore senza edificio è corretto per il 1500. Sagoma, altezza, tetto e aspetto sono N con la ragione."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "N",
+          "height": "N",
+          "roof": "N",
+          "appearance": "N",
+          "date": "C"
+        }
+      }
+    ],
+    "eventDecisions": [
+      {
+        "id": "san-donato-baptistery-demolished",
+        "note": {
+          "en": "The old baptistery stood in 1500. Rahtgens places it before the west front but says its exact position and form cannot be established, so the hold is justified. The 1500 church card records it.",
+          "it": "L’antico battistero esisteva nel 1500. Rahtgens lo colloca davanti alla facciata ovest ma dice che posizione e forma esatte non si possono accertare, perciò il rinvio è giustificato. La scheda della chiesa del 1500 lo registra."
+        },
+        "treatment": "undrawn",
+        "sources": [
+          "https://archive.org/details/sdonatozumurano00rahtgoog"
+        ]
+      },
+      {
+        "id": "palazzo-giustinian-bishops",
+        "note": {
+          "en": "The rebuilt palace is absent in 1500. The MUVE dossier says the earlier house was a Gothic patrician residence; its form is not recorded and it is held. The 1500 edition note does not mention the hold.",
+          "it": "Il palazzo ricostruito è assente nel 1500. Il dossier MUVE dice che la casa precedente era una residenza patrizia gotica; la sua forma non è documentata ed è tenuta in sospeso. La nota dell’edizione 1500 non menziona il rinvio."
+        },
+        "treatment": "revert",
+        "sources": [
+          "https://www.visitmuve.it/wp-content/uploads/2025/10/DOWNLOADS-Dossier-Museo-del-Vetro-ITA-luglio-2021.pdf"
+        ]
+      },
+      {
+        "id": "glass-workshops-1528",
+        "note": {
+          "en": "Bordone counts 23 glass workshops in 1528 without placing them. The 1500 note says they are not placed.",
+          "it": "Bordone conta 23 botteghe del vetro nel 1528 senza collocarle. La nota del 1500 dice che non sono collocate."
+        },
+        "treatment": "undrawn",
+        "sources": [
+          "https://archive.org/details/ARes28207/page/n82/mode/1up"
+        ]
+      },
+      {
+        "id": "san-mattia-founded",
+        "note": {
+          "en": "The woodcut draws San Mattia as a walled islet north of Murano. No historical fit places it, so it is held under the Sacca water, as the surface card says.",
+          "it": "La xilografia disegna San Mattia come isoletta murata a nord di Murano. Nessun adattamento storico la colloca, perciò è tenuta in sospeso sotto l’acqua della sacca, come dice la scheda della superficie."
+        },
+        "treatment": "undrawn",
+        "sources": [
+          "https://archive.org/details/notiziestoriched00corn/page/n693/mode/1up"
+        ]
+      }
+    ]
+  },
+  "failures": [
+    {
+      "id": "murano-donato-campanile",
+      "attribute": "roof",
+      "finding": {
+        "en": "The roof is graded B and cites Rahtgens p. 94, but the model draws a full-width square pyramid straight on a plain cornice. Rahtgens’ sketch of the woodcut’s tower top shows a balustrade over the belfry, a narrower set-back drum and a tall spire, which he reads as octagonal or conical. The woodcut photograph shows the same parapet band and slender spire. Draw the balustrade, drum and octagonal spire and rescale the spire from the sketch, or lower the roof to C and state the simplification on the card.",
+        "it": "Il tetto ha grado B e cita Rahtgens p. 94, ma il modello disegna una piramide quadrata larga quanto la torre, posata direttamente su una cornice liscia. Lo schizzo di Rahtgens della cima della torre nella xilografia mostra una balaustra sopra la cella, un tamburo più stretto e arretrato e un’alta cuspide, che egli legge come ottagonale o conica. La fotografia della xilografia mostra la stessa fascia di parapetto e la cuspide sottile. Disegnare balaustra, tamburo e cuspide ottagonale e riscalare la cuspide sullo schizzo, oppure abbassare il tetto a C e dichiarare la semplificazione nella scheda."
+      },
+      "evidence": [
+        "rahtgens-san-donato-1903, p. 94 and its marginal sketch of the woodcut",
+        "de-barbari-murano (Correr impression, Murano section)",
+        "src/murano-donato-editions.js, campanile(), medieval branch",
+        "src/murano-evidence.js, campanileRecord(), roof"
+      ]
+    }
+  ],
+  "observations": [
+    {
+      "en": "No ordinary wall stands in 1500: the woodcut is not fitted, so the area draws only Palazzo Da Mula, Santa Chiara and the detailed site. The sample of ordinary walls is empty, and every drawn feature is checked instead.",
+      "it": "Nel 1500 non è disegnato alcun muro ordinario: la xilografia non è adattata, perciò l’area disegna solo Palazzo Da Mula, Santa Chiara e il sito di dettaglio. Il campione di muri ordinari è vuoto, e si verificano invece tutti gli elementi disegnati."
+    },
+    {
+      "en": "The woodcut inscribes “S. Ciara” on Murano’s south shore, so the card’s woodcut claim holds. The woodcut label register has no Murano entry for it: its Santa Chiara labels sit at the view’s western edge and belong to the Venetian convent.",
+      "it": "La xilografia scrive «S. Ciara» sulla riva sud di Murano, perciò l’affermazione della scheda è corretta. Il registro delle etichette della xilografia non ha una voce di Murano per essa: le sue etichette di Santa Chiara stanno al margine ovest della veduta e appartengono al convento veneziano."
+    },
+    {
+      "en": "Corner (p. 649) records Santa Chiara’s church renewed and consecrated on 19 May 1519, and Wikipedia’s Murano page dates the start of the restoration to the early sixteenth century. The card carries the 2010 outline back across that renewal without saying so. The footprint stays C because the woodcut shows a church on the site, but the card should name the renewal.",
+      "it": "Corner (p. 649) registra la chiesa di Santa Chiara rinnovata e consacrata il 19 maggio 1519, e la pagina di Wikipedia su Murano data l’inizio del restauro ai primi del Cinquecento. La scheda riporta la sagoma del 2010 oltre quel rinnovo senza dirlo. La sagoma resta C perché la xilografia mostra una chiesa sul sito, ma la scheda dovrebbe nominare il rinnovo."
+    }
+  ],
+  "nits": [
+    {
+      "en": "The locator cards of San Pietro Martire and Santa Maria degli Angeli name Corner and Wikipedia, but the 1500 source list does not include them, so neither card links them.",
+      "it": "Le schede dei localizzatori di San Pietro Martire e Santa Maria degli Angeli nominano Corner e Wikipedia, ma l’elenco delle fonti del 1500 non li comprende, perciò nessuna delle due schede li collega."
+    },
+    {
+      "en": "The Sacca cards list the sources of every edition, such as Baedeker (1886) on the 1500 card, because the island surfaces pool their sources across editions.",
+      "it": "Le schede delle sacche elencano le fonti di tutte le edizioni, come Baedeker (1886) nella scheda del 1500, perché le superfici insulari riuniscono le fonti di tutte le edizioni."
+    },
+    {
+      "en": "The 1500 edition note does not mention the Gothic house of Palazzo Giustinian, held until its rebuilding after 1689. The hold appears only on the later wall card.",
+      "it": "La nota dell’edizione 1500 non menziona la casa gotica di Palazzo Giustinian, tenuta in sospeso fino alla ricostruzione dopo il 1689. Il rinvio compare solo nella scheda del muro delle edizioni successive."
+    }
+  ],
+  "visual": {
+    "browser": "Headless Chromium 159.0.8154.6",
+    "viewport": {
+      "width": 1280,
+      "height": 800
+    },
+    "editionSlot": 0,
+    "fixedCameras": [
+      {
+        "approach": "overview",
+        "camera": {
+          "center": [
+            12.353,
+            45.4575
+          ],
+          "zoom": 14.7,
+          "bearing": 0,
+          "pitch": 35
+        },
+        "file": "murano-1500-overview.jpg"
+      },
+      {
+        "approach": "crossing",
+        "camera": {
+          "center": [
+            12.3455,
+            45.449
+          ],
+          "zoom": 15.4,
+          "bearing": 20,
+          "pitch": 60
+        },
+        "file": "murano-1500-boundary.jpg"
+      },
+      {
+        "approach": "landmark orbit 1",
+        "camera": {
+          "center": [
+            12.35717,
+            45.45749
+          ],
+          "zoom": 17.3,
+          "pitch": 58,
+          "bearing": 300
+        },
+        "file": "murano-1500-orbit-1.jpg"
+      },
+      {
+        "approach": "landmark orbit 2",
+        "camera": {
+          "center": [
+            12.35717,
+            45.45749
+          ],
+          "zoom": 17.3,
+          "pitch": 58,
+          "bearing": 60
+        },
+        "file": "murano-1500-orbit-2.jpg"
+      },
+      {
+        "approach": "landmark orbit 3",
+        "camera": {
+          "center": [
+            12.35717,
+            45.45749
+          ],
+          "zoom": 17.3,
+          "pitch": 58,
+          "bearing": 180
+        },
+        "file": "murano-1500-orbit-3.jpg"
+      }
+    ],
+    "additionalViews": [
+      "murano-1500-close-donato-north.jpg",
+      "murano-1500-close-santa-chiara.jpg",
+      "murano-1500-close-sacche.jpg",
+      "murano-1500-close-spm.jpg"
+    ],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "httpErrors": [],
+    "note": {
+      "en": "Only Palazzo Da Mula, Santa Chiara and the detailed site stand, and San Pietro Martire shows as a flat locator. The bell tower carries a square pyramid on a plain cornice, which the failure concerns. Both Sacche are lagoon. The crossing also shows the separate San Michele work.",
+      "it": "Sono presenti solo Palazzo Da Mula, Santa Chiara e il sito di dettaglio, e San Pietro Martire appare come localizzatore piatto. Il campanile porta una piramide quadrata su una cornice liscia, oggetto del rilievo. Entrambe le sacche sono laguna. L’attraversamento mostra anche il lavoro distinto su San Michele."
+    }
+  },
+  "sources": {
+    "registers": [
+      "research/directory/sources/islands-murano.json",
+      "research/notes/registers/islands-murano.md",
+      "research/notes/registers/murano-catalogue-buildings.md",
+      "research/notes/registers/gaps-cartography-murano.md",
+      "research/data/islands/murano-events.json",
+      "research/notes/city/islands-murano.md"
+    ],
+    "check": {
+      "en": "Read Corner pp. 648–649 on Santa Chiara, Rahtgens on the annexes, the restoration and the bell tower, with the sketch of the woodcut on p. 94, the MUVE dossier on Palazzo Giustinian, the Wikipedia pages cited and the woodcut photograph of Murano. Compared the CTR readings of 1994 and the island stock records for the 1997 and Today samples. Nothing read on the Austrian island sheets was used.",
+      "it": "Letti Corner pp. 648–649 su Santa Chiara, Rahtgens sugli annessi, sul restauro e sul campanile, con lo schizzo della xilografia a p. 94, il dossier MUVE su Palazzo Giustinian, le pagine di Wikipedia citate e la fotografia della xilografia di Murano. Confrontate le letture CTR del 1994 e i dati dello stock insulare per i campioni del 1997 e di Oggi. Non si è usato nulla di quanto letto sui fogli austriaci delle isole."
+    }
+  },
+  "registryEntry": {
+    "status": "corrections-required",
+    "reviewer": "Independent final review · Murano (Claude Opus 5.5)",
+    "date": "2026-12-12",
+    "note": {
+      "en": "Corrections required: 1 of 52 attributes failed (1.92%). The bell tower’s roof is graded B from Rahtgens’ reading of the woodcut, but the model draws a square pyramid straight on the belfry where Rahtgens shows a balustrade, a set-back drum and a tall spire. Palazzo Da Mula and Santa Chiara stand on their outlines, San Pietro Martire and Santa Maria degli Angeli are locators and both Sacche are water.",
+      "it": "Correzioni richieste: 1 attributo su 52 non supera la verifica (1,92%). Il tetto del campanile ha grado B dalla lettura della xilografia di Rahtgens, ma il modello disegna una piramide quadrata posata sulla cella, dove Rahtgens mostra una balaustra, un tamburo arretrato e un’alta cuspide. Palazzo Da Mula e Santa Chiara stanno sulle loro sagome, San Pietro Martire e Santa Maria degli Angeli sono localizzatori ed entrambe le sacche sono acqua."
+    },
+    "record": "/reviews/district-audits/murano-1500-independent.json"
+  }
+}

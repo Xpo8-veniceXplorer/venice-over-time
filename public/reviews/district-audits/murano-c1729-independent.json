@@ -1,0 +1,639 @@
+{
+  "area": "murano",
+  "edition": "c1729",
+  "key": "murano/c1729",
+  "stage": "independent",
+  "status": "passed",
+  "reviewer": "Independent final review · Murano (Claude Opus 5.5)",
+  "date": "2026-12-12",
+  "note": {
+    "en": "Passed. The bank-row units, the five dated outlines and Santi Maria e Donato with its south range match their sources at the grades given. Palazzo Giustinian stands as the palace rebuilt after 1689 to Gaspari’s design, the baptistery pulled down in 1719 is absent and both Sacche are water.",
+    "it": "Approvato. Le unità delle schiere lungo le rive, le cinque sagome datate e i Santi Maria e Donato con il corpo sud corrispondono alle fonti ai gradi indicati. Palazzo Giustinian è il palazzo ricostruito dopo il 1689 su progetto di Gaspari, il battistero demolito nel 1719 è assente ed entrambe le sacche sono acqua."
+  },
+  "record": "/reviews/district-audits/murano-c1729-independent.json",
+  "reviewedHead": "adf427dcb53ecbbfe84df50d80750e6cc2eb82f6",
+  "bakedHead": "8ec876fa0886535b861bd61f6c371e60a778aaaa",
+  "method": {
+    "en": "One independent pass on the pinned head after its last re-bake. Decoded the z16 wall tiles at slot 1, kept the features with island_area murano, deduplicated them by building_id and separated the ordinary walls from the five named and dated outlines. Took the first 12 ordinary IDs in the SHA-256 order of auditPlan with run ID murano/c1729/adf427dcb. Read each card through featureEvidence and the reader’s feature card in English and Italian. Checked each attribute of the sample, the detailed site, the named walls, the dated surfaces and the event decisions against the dated input, the event list, the register and the cited sources, among them Corner (1758), Rahtgens (1903), the MUVE dossier, Wikipedia and the woodcut photograph. Viewed the fixed overview, the crossing and the three landmark orbits, with close views, in a local production build in headless Chromium.",
+    "it": "Un solo passaggio indipendente sulla revisione fissata, dopo l’ultima rigenerazione. Sono stati decodificati i muri z16 alla posizione 1, tenuti gli elementi con island_area murano, eliminati i duplicati per building_id e separati i muri ordinari dalle cinque sagome nominate e datate. Sono stati presi i primi 12 ID ordinari nell’ordine SHA-256 di auditPlan con l’identificativo murano/c1729/adf427dcb. Ogni scheda è stata letta con featureEvidence e nella scheda del lettore in inglese e in italiano. Ogni attributo del campione, del sito di dettaglio, dei muri nominati, delle superfici datate e delle decisioni sugli eventi è stato verificato sui dati datati, sull’elenco degli eventi, sul registro e sulle fonti citate, fra cui Corner (1758), Rahtgens (1903), il dossier MUVE, Wikipedia e la fotografia della xilografia. Le viste fisse d’insieme, di attraversamento e le tre orbite del monumento, con viste ravvicinate, sono state verificate in una build di produzione locale con Chromium headless."
+  },
+  "sample": {
+    "run": "murano/c1729/adf427dcb",
+    "population": 690,
+    "walls": 695,
+    "ordinary": [
+      "island-block-murano-banks-blocks-24-u7",
+      "island-block-murano-banks-blocks-15-u10",
+      "island-block-murano-banks-blocks-24-u4",
+      "island-block-murano-banks-blocks-25-u10",
+      "island-block-murano-banks-blocks-52-u4",
+      "island-block-murano-banks-blocks-38-u6",
+      "island-block-murano-banks-blocks-32-u1",
+      "island-block-murano-banks-blocks-2-u18",
+      "island-block-murano-banks-blocks-31-u4",
+      "island-block-murano-banks-blocks-54-u4",
+      "island-block-murano-banks-blocks-47-u1",
+      "island-block-murano-banks-blocks-9-u21"
+    ],
+    "inventoryComplete": true,
+    "mandatory": [
+      "murano-sacca-san-mattia",
+      "murano-sacca-serenella",
+      "island-block-murano-palazzo-da-mula",
+      "island-block-murano-palazzo-giustinian",
+      "island-block-murano-san-pietro-martire",
+      "island-block-murano-santa-chiara",
+      "island-block-murano-santa-maria-degli-angeli",
+      "murano-donato",
+      "murano-donato-campanile",
+      "san-donato-baptistery-demolished",
+      "palazzo-giustinian-bishops",
+      "san-donato-bell-tower-roof",
+      "santa-maria-degli-angeli-monastery-demolished"
+    ]
+  },
+  "audit": {
+    "attributesChecked": 130,
+    "failed": 0,
+    "failureRate": 0,
+    "threshold": 0.02,
+    "countMethod": {
+      "en": "Six attributes for each sampled ordinary wall, named wall, detailed-site model and dated surface, N included, and one date attribute for each event decision.",
+      "it": "Sei attributi per ogni muro ordinario estratto, muro nominato, modello del sito di dettaglio e superficie datata, N compreso, e un attributo di data per ogni decisione su un evento."
+    },
+    "ordinaryAttributesChecked": 72,
+    "ordinaryAttributeFailures": 0,
+    "ordinaryEvidenceId": "i354",
+    "ordinaryGrades": {
+      "position": "C",
+      "footprint": "D",
+      "height": "D",
+      "roof": "C",
+      "appearance": "C",
+      "date": "C"
+    },
+    "ordinaryGradeCounts": {
+      "position": {
+        "C": 12
+      },
+      "footprint": {
+        "D": 12
+      },
+      "height": {
+        "D": 12
+      },
+      "roof": {
+        "C": 12
+      },
+      "appearance": {
+        "C": 12
+      },
+      "date": {
+        "C": 12
+      }
+    },
+    "ordinarySourceIds": {
+      "position": [
+        "de-barbari-murano",
+        "osm-copyright",
+        "pianta-di-murano-c1880"
+      ],
+      "footprint": [
+        "de-barbari-murano",
+        "osm-copyright",
+        "pianta-di-murano-c1880",
+        "trincanato-housing"
+      ],
+      "height": [
+        "de-barbari-murano",
+        "osm-copyright",
+        "pianta-di-murano-c1880",
+        "trincanato-housing"
+      ],
+      "roof": [
+        "de-barbari-murano",
+        "osm-copyright",
+        "pianta-di-murano-c1880",
+        "trincanato-housing"
+      ],
+      "appearance": [
+        "de-barbari-murano",
+        "osm-copyright",
+        "pianta-di-murano-c1880",
+        "trincanato-housing"
+      ],
+      "date": [
+        "de-barbari-murano",
+        "osm-copyright",
+        "pianta-di-murano-c1880"
+      ]
+    },
+    "ordinaryEvidence": [
+      {
+        "id": "island-block-murano-banks-blocks-24-u7",
+        "heightMeters": 6.2,
+        "baseMeters": 0,
+        "centre": [
+          12.354195,
+          45.456232
+        ],
+        "grades": "CDDCCC",
+        "evidenceId": "i354"
+      },
+      {
+        "id": "island-block-murano-banks-blocks-15-u10",
+        "heightMeters": 6.2,
+        "baseMeters": 0,
+        "centre": [
+          12.34975,
+          45.458293
+        ],
+        "grades": "CDDCCC",
+        "evidenceId": "i354"
+      },
+      {
+        "id": "island-block-murano-banks-blocks-24-u4",
+        "heightMeters": 9.3,
+        "baseMeters": 0,
+        "centre": [
+          12.353662,
+          45.45627
+        ],
+        "grades": "CDDCCC",
+        "evidenceId": "i354"
+      },
+      {
+        "id": "island-block-murano-banks-blocks-25-u10",
+        "heightMeters": 9.3,
+        "baseMeters": 0,
+        "centre": [
+          12.357015,
+          45.454574
+        ],
+        "grades": "CDDCCC",
+        "evidenceId": "i354"
+      },
+      {
+        "id": "island-block-murano-banks-blocks-52-u4",
+        "heightMeters": 12.4,
+        "baseMeters": 0,
+        "centre": [
+          12.359214,
+          45.458564
+        ],
+        "grades": "CDDCCC",
+        "evidenceId": "i354"
+      },
+      {
+        "id": "island-block-murano-banks-blocks-38-u6",
+        "heightMeters": 12.4,
+        "baseMeters": 0,
+        "centre": [
+          12.35349,
+          45.456142
+        ],
+        "grades": "CDDCCC",
+        "evidenceId": "i354"
+      },
+      {
+        "id": "island-block-murano-banks-blocks-32-u1",
+        "heightMeters": 12.4,
+        "baseMeters": 0,
+        "centre": [
+          12.354601,
+          45.456356
+        ],
+        "grades": "CDDCCC",
+        "evidenceId": "i354"
+      },
+      {
+        "id": "island-block-murano-banks-blocks-2-u18",
+        "heightMeters": 9.3,
+        "baseMeters": 0,
+        "centre": [
+          12.35008,
+          45.452047
+        ],
+        "grades": "CDDCCC",
+        "evidenceId": "i354"
+      },
+      {
+        "id": "island-block-murano-banks-blocks-31-u4",
+        "heightMeters": 12.4,
+        "baseMeters": 0,
+        "centre": [
+          12.357981,
+          45.457878
+        ],
+        "grades": "CDDCCC",
+        "evidenceId": "i354"
+      },
+      {
+        "id": "island-block-murano-banks-blocks-54-u4",
+        "heightMeters": 6.2,
+        "baseMeters": 0,
+        "centre": [
+          12.355176,
+          45.456352
+        ],
+        "grades": "CDDCCC",
+        "evidenceId": "i354"
+      },
+      {
+        "id": "island-block-murano-banks-blocks-47-u1",
+        "heightMeters": 6.2,
+        "baseMeters": 0,
+        "centre": [
+          12.351484,
+          45.457571
+        ],
+        "grades": "CDDCCC",
+        "evidenceId": "i354"
+      },
+      {
+        "id": "island-block-murano-banks-blocks-9-u21",
+        "heightMeters": 9.3,
+        "baseMeters": 0,
+        "centre": [
+          12.35803,
+          45.45759
+        ],
+        "grades": "CDDCCC",
+        "evidenceId": "i354"
+      }
+    ],
+    "landmarkModels": [
+      {
+        "id": "murano-donato",
+        "note": {
+          "en": "The body is carried back from Forcellini’s survey of 1862 at C. Rahtgens dates the south range to the sixteenth or seventeenth century and puts the baptistery in one of its rooms after the old baptistery was pulled down in 1719, so the range stands and the old baptistery is absent. The Cappella Filomena of 1838 is rightly absent.",
+          "it": "Il corpo è riportato indietro dal rilievo di Forcellini del 1862 a C. Rahtgens data il corpo sud al Cinque o Seicento e vi colloca il battistero dopo la demolizione dell’antico battistero nel 1719, perciò il corpo sud è presente e il battistero antico è assente. La cappella Filomena del 1838 è giustamente assente."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "C",
+          "roof": "C",
+          "appearance": "C",
+          "date": "C"
+        },
+        "sourceIds": {
+          "position": [
+            "edifici-veneto-murano",
+            "osm-donato-outline"
+          ],
+          "footprint": [
+            "edifici-veneto-murano",
+            "rahtgens-san-donato-1903",
+            "ruskin-donato-apse"
+          ],
+          "height": [
+            "rahtgens-san-donato-1903"
+          ],
+          "roof": [
+            "rahtgens-san-donato-1903"
+          ],
+          "appearance": [
+            "ruskin-donato-apse",
+            "rahtgens-san-donato-1903"
+          ],
+          "date": [
+            "rahtgens-san-donato-1903"
+          ]
+        }
+      },
+      {
+        "id": "murano-donato-campanile",
+        "note": {
+          "en": "The survey outline and Rahtgens support the position 8.5 m off the church’s south-west corner and the 45 m total, carried at C. Rahtgens assigns the cube to the sixteenth century, probably the repair of 1536, and records the new roof of 1837; the earlier pyramid is inferred. The clock of 1673 is not drawn.",
+          "it": "La sagoma rilevata e Rahtgens sostengono la posizione a 8,5 m dall’angolo sud-ovest della chiesa e l’altezza totale di 45 m, riportata a C. Rahtgens attribuisce il dado al Cinquecento, probabilmente al restauro del 1536, e registra il nuovo tetto del 1837; la piramide precedente è dedotta. L’orologio del 1673 non è disegnato."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "C",
+          "roof": "C",
+          "appearance": "C",
+          "date": "C"
+        },
+        "sourceIds": {
+          "position": [
+            "edifici-veneto-murano",
+            "rahtgens-san-donato-1903"
+          ],
+          "footprint": [
+            "edifici-veneto-murano",
+            "rahtgens-san-donato-1903"
+          ],
+          "height": [
+            "rahtgens-san-donato-1903"
+          ],
+          "roof": [
+            "rahtgens-san-donato-1903"
+          ],
+          "appearance": [
+            "rahtgens-san-donato-1903"
+          ],
+          "date": [
+            "rahtgens-san-donato-1903"
+          ]
+        }
+      }
+    ],
+    "namedStockWalls": [
+      {
+        "id": "island-block-murano-palazzo-da-mula",
+        "note": {
+          "en": "Wikipedia dates the house to the twelfth century and its Gothic loggia to the fourteenth; Zanetti (1881) and the plan of about 1880 show it standing. The 2010 outline is carried back at C. Height and roof stay D placeholders.",
+          "it": "Wikipedia data la casa al XII secolo e la loggia gotica al XIV; Zanetti (1881) e la pianta del 1880 circa la mostrano in piedi. La sagoma del 2010 è riportata indietro a C. Altezza e tetto restano segnaposto D."
+        },
+        "evidenceId": "i352",
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "D",
+          "roof": "D",
+          "appearance": "C",
+          "date": "C"
+        }
+      },
+      {
+        "id": "island-block-murano-palazzo-giustinian",
+        "note": {
+          "en": "The MUVE dossier records the see moved here in 1689 and the house “radicalmente ristrutturato” to Antonio Gaspari’s design, the town hall from 1840 and the museum from 1861. The end of the works is undated, so c. 1729 carries the palace at C. Height and roof stay D placeholders.",
+          "it": "Il dossier MUVE registra il trasferimento della sede nel 1689 e la casa «radicalmente ristrutturata» su progetto di Antonio Gaspari, municipio dal 1840 e museo dal 1861. La fine dei lavori non è datata, perciò il 1729 circa riporta il palazzo a C. Altezza e tetto restano segnaposto D."
+        },
+        "evidenceId": "i357",
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "D",
+          "roof": "D",
+          "appearance": "C",
+          "date": "C"
+        }
+      },
+      {
+        "id": "island-block-murano-san-pietro-martire",
+        "note": {
+          "en": "Wikipedia gives the church burnt in 1474 and rebuilt by 1511 “così come appare attualmente”; Moschini (1819) and Baedeker (1886) show it standing. The outline is C. Height and roof stay D placeholders.",
+          "it": "Wikipedia dice la chiesa incendiata nel 1474 e ricostruita entro il 1511 «così come appare attualmente»; Moschini (1819) e Baedeker (1886) la mostrano in piedi. La sagoma è C. Altezza e tetto restano segnaposto D."
+        },
+        "evidenceId": "i355",
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "D",
+          "roof": "D",
+          "appearance": "C",
+          "date": "C"
+        }
+      },
+      {
+        "id": "island-block-murano-santa-chiara",
+        "note": {
+          "en": "The woodcut inscribes “S. Ciara” on Murano’s south shore over a church and convent. Corner records the church renewed and consecrated on 19 May 1519, a glassworks from 1826 (Wikipedia) and “ora ad uso di vetraria” in 1881 (Zanetti). The outline is carried at C. Height and roof stay D placeholders.",
+          "it": "La xilografia scrive «S. Ciara» sulla riva sud di Murano sopra una chiesa e un convento. Corner registra la chiesa rinnovata e consacrata il 19 maggio 1519, vetreria dal 1826 (Wikipedia) e «ora ad uso di vetraria» nel 1881 (Zanetti). La sagoma è riportata a C. Altezza e tetto restano segnaposto D."
+        },
+        "evidenceId": "i353",
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "D",
+          "roof": "D",
+          "appearance": "C",
+          "date": "C"
+        }
+      },
+      {
+        "id": "island-block-murano-santa-maria-degli-angeli",
+        "note": {
+          "en": "Wikipedia gives the foundation plate of 1495, the reconsecration of 1529 and the monastery pulled down in 1832; Zanetti (1863) records the reopening of July 1863. The church outline is C and the monastery is not drawn. Height and roof stay D placeholders.",
+          "it": "Wikipedia indica la lamina di fondazione del 1495, la riconsacrazione del 1529 e il monastero demolito nel 1832; Zanetti (1863) registra la riapertura del luglio 1863. La sagoma della chiesa è C e il monastero non è disegnato. Altezza e tetto restano segnaposto D."
+        },
+        "evidenceId": "i356",
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "D",
+          "roof": "D",
+          "appearance": "C",
+          "date": "C"
+        }
+      }
+    ],
+    "datedSurfaces": [
+      {
+        "id": "murano-sacca-san-mattia",
+        "kind": "water",
+        "note": {
+          "en": "Water north of the San Mattia canal. The plan of about 1880 draws lagoon there and the frame of October 1955 first shows an embanked enclosure, so the water is C. The walled islet of San Mattia that the woodcut draws lay in this water and is a documented hold.",
+          "it": "Acqua a nord del canale di San Mattia. La pianta del 1880 circa vi disegna laguna e il fotogramma dell’ottobre 1955 mostra per la prima volta un recinto arginato, perciò l’acqua è C. L’isoletta murata di San Mattia, che la xilografia disegna, stava in quest’acqua ed è tenuta in sospeso con le sue ragioni."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "N",
+          "roof": "N",
+          "appearance": "C",
+          "date": "C"
+        }
+      },
+      {
+        "id": "murano-sacca-serenella",
+        "kind": "water",
+        "note": {
+          "en": "Water west of the Canale di Serenella. Insula (2004) dates the made ground to between the World Wars and the plan of about 1880 draws lagoon there, so the water is C.",
+          "it": "Acqua a ovest del canale di Serenella. Insula (2004) data la colmata fra le due guerre e la pianta del 1880 circa vi disegna laguna, perciò l’acqua è C."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "N",
+          "roof": "N",
+          "appearance": "C",
+          "date": "C"
+        }
+      }
+    ],
+    "eventDecisions": [
+      {
+        "id": "san-donato-baptistery-demolished",
+        "note": {
+          "en": "Pulled down in 1719 (Rahtgens, from the parish archive). It is absent in c. 1729, and the south range that took the baptistery stands.",
+          "it": "Demolito nel 1719 (Rahtgens, dall’archivio parrocchiale). È assente nel 1729 circa, e il corpo sud che accolse il battistero è presente."
+        },
+        "treatment": "absent",
+        "sources": [
+          "https://archive.org/details/sdonatozumurano00rahtgoog"
+        ]
+      },
+      {
+        "id": "palazzo-giustinian-bishops",
+        "note": {
+          "en": "The MUVE dossier dates the move of the see to 1689 and the rebuilding to Gaspari’s design. The palace is drawn at C because the end of the works is undated.",
+          "it": "Il dossier MUVE data al 1689 il trasferimento della sede e la ricostruzione su progetto di Gaspari. Il palazzo è disegnato a C perché la fine dei lavori non è datata."
+        },
+        "treatment": "drawn",
+        "sources": [
+          "https://www.visitmuve.it/wp-content/uploads/2025/10/DOWNLOADS-Dossier-Museo-del-Vetro-ITA-luglio-2021.pdf"
+        ]
+      },
+      {
+        "id": "san-donato-bell-tower-roof",
+        "note": {
+          "en": "Rahtgens records the new roof of 1837. Before 1837 the pyramid is inferred from type and graded C, as the card says.",
+          "it": "Rahtgens registra il nuovo tetto del 1837. Prima del 1837 la piramide è dedotta dal tipo e graduata C, come dice la scheda."
+        },
+        "treatment": "inferred",
+        "sources": [
+          "https://archive.org/details/sdonatozumurano00rahtgoog"
+        ]
+      },
+      {
+        "id": "santa-maria-degli-angeli-monastery-demolished",
+        "note": {
+          "en": "The monastery stood until 1832–1834 (Zanetti 1863). Its form is not recorded and it is held; only the church is drawn.",
+          "it": "Il monastero esisteva fino al 1832–1834 (Zanetti 1863). La sua forma non è documentata ed è tenuto in sospeso; è disegnata solo la chiesa."
+        },
+        "treatment": "undrawn",
+        "sources": [
+          "https://archive.org/details/delmonasteroedel00zane"
+        ]
+      }
+    ]
+  },
+  "failures": [],
+  "observations": [
+    {
+      "en": "The 12 sampled units are bank-row units within 30 m of a canal where the plan of about 1880 draws built land; the woodcut shows building along those banks in 1500. Their 6.2–12.4 m walls are D placeholders and their footprints D; position and date are C. Trincanato supports the row-house type at C.",
+      "it": "Le 12 unità estratte sono unità a schiera entro 30 m da un canale dove la pianta del 1880 circa disegna costruito; la xilografia mostra edifici lungo quelle rive nel 1500. I muri di 6,2–12,4 m sono segnaposto D e le impronte D; posizione e data sono C. Trincanato sostiene a C il tipo a schiera."
+    },
+    {
+      "en": "The churches and convents lost between 1806 and 1861 are label points from street names and are held. Block units stand near some of those points; the points are approximate, so no unit is shown to stand on a lost church.",
+      "it": "Le chiese e i conventi scomparsi fra il 1806 e il 1861 sono punti d’etichetta dai toponimi e sono tenuti in sospeso. Alcune unità d’isolato stanno vicino a quei punti; i punti sono approssimativi, perciò non risulta che un’unità stia su una chiesa scomparsa."
+    },
+    {
+      "en": "The walled islet of San Mattia, which the woodcut draws north of Murano, lies under the Sacca water until a historical fit places it. The surface card records the hold.",
+      "it": "L’isoletta murata di San Mattia, che la xilografia disegna a nord di Murano, resta sotto l’acqua della sacca finché un adattamento storico non la colloca. La scheda della superficie registra il rinvio."
+    }
+  ],
+  "nits": [
+    {
+      "en": "The bell tower model omits the clock of 1673 that Rahtgens records.",
+      "it": "Il modello del campanile omette l’orologio del 1673 registrato da Rahtgens."
+    }
+  ],
+  "visual": {
+    "browser": "Headless Chromium 159.0.8154.6",
+    "viewport": {
+      "width": 1280,
+      "height": 800
+    },
+    "editionSlot": 1,
+    "fixedCameras": [
+      {
+        "approach": "overview",
+        "camera": {
+          "center": [
+            12.353,
+            45.4575
+          ],
+          "zoom": 14.7,
+          "bearing": 0,
+          "pitch": 35
+        },
+        "file": "murano-c1729-overview.jpg"
+      },
+      {
+        "approach": "crossing",
+        "camera": {
+          "center": [
+            12.3455,
+            45.449
+          ],
+          "zoom": 15.4,
+          "bearing": 20,
+          "pitch": 60
+        },
+        "file": "murano-c1729-boundary.jpg"
+      },
+      {
+        "approach": "landmark orbit 1",
+        "camera": {
+          "center": [
+            12.35717,
+            45.45749
+          ],
+          "zoom": 17.3,
+          "pitch": 58,
+          "bearing": 300
+        },
+        "file": "murano-c1729-orbit-1.jpg"
+      },
+      {
+        "approach": "landmark orbit 2",
+        "camera": {
+          "center": [
+            12.35717,
+            45.45749
+          ],
+          "zoom": 17.3,
+          "pitch": 58,
+          "bearing": 60
+        },
+        "file": "murano-c1729-orbit-2.jpg"
+      },
+      {
+        "approach": "landmark orbit 3",
+        "camera": {
+          "center": [
+            12.35717,
+            45.45749
+          ],
+          "zoom": 17.3,
+          "pitch": 58,
+          "bearing": 180
+        },
+        "file": "murano-c1729-orbit-3.jpg"
+      }
+    ],
+    "additionalViews": [
+      "murano-c1729-close-donato-north.jpg",
+      "murano-c1729-close-santa-chiara.jpg",
+      "murano-c1729-close-sacche.jpg",
+      "murano-c1729-close-spm.jpg"
+    ],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "httpErrors": [],
+    "note": {
+      "en": "The bank rows line the canals, and the five dated outlines and the church with its south range stand at grade. Both Sacche are lagoon. The crossing also shows the separate San Michele work.",
+      "it": "Le schiere fiancheggiano i canali, e le cinque sagome datate e la chiesa con il corpo sud poggiano a terra. Entrambe le sacche sono laguna. L’attraversamento mostra anche il lavoro distinto su San Michele."
+    }
+  },
+  "sources": {
+    "registers": [
+      "research/directory/sources/islands-murano.json",
+      "research/notes/registers/islands-murano.md",
+      "research/notes/registers/murano-catalogue-buildings.md",
+      "research/notes/registers/gaps-cartography-murano.md",
+      "research/data/islands/murano-events.json",
+      "research/notes/city/islands-murano.md"
+    ],
+    "check": {
+      "en": "Read Corner pp. 648–649 on Santa Chiara, Rahtgens on the annexes, the restoration and the bell tower, with the sketch of the woodcut on p. 94, the MUVE dossier on Palazzo Giustinian, the Wikipedia pages cited and the woodcut photograph of Murano. Compared the CTR readings of 1994 and the island stock records for the 1997 and Today samples. Nothing read on the Austrian island sheets was used.",
+      "it": "Letti Corner pp. 648–649 su Santa Chiara, Rahtgens sugli annessi, sul restauro e sul campanile, con lo schizzo della xilografia a p. 94, il dossier MUVE su Palazzo Giustinian, le pagine di Wikipedia citate e la fotografia della xilografia di Murano. Confrontate le letture CTR del 1994 e i dati dello stock insulare per i campioni del 1997 e di Oggi. Non si è usato nulla di quanto letto sui fogli austriaci delle isole."
+    }
+  },
+  "registryEntry": {
+    "status": "passed",
+    "reviewer": "Independent final review · Murano (Claude Opus 5.5)",
+    "date": "2026-12-12",
+    "note": {
+      "en": "Passed. The bank-row units, the five dated outlines and Santi Maria e Donato with its south range match their sources at the grades given. Palazzo Giustinian stands as the palace rebuilt after 1689 to Gaspari’s design, the baptistery pulled down in 1719 is absent and both Sacche are water.",
+      "it": "Approvato. Le unità delle schiere lungo le rive, le cinque sagome datate e i Santi Maria e Donato con il corpo sud corrispondono alle fonti ai gradi indicati. Palazzo Giustinian è il palazzo ricostruito dopo il 1689 su progetto di Gaspari, il battistero demolito nel 1719 è assente ed entrambe le sacche sono acqua."
+    },
+    "record": "/reviews/district-audits/murano-c1729-independent.json"
+  }
+}
