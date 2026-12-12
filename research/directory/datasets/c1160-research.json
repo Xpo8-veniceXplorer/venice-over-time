@@ -1,0 +1,41 @@
+[
+  {
+    "path": "research/data/early-1160.json",
+    "title": {
+      "en": "Venice c. 1160",
+      "it": "Venezia intorno al 1160"
+    },
+    "summary": {
+      "en": "Machine-readable packet for the proposed c1160 edition, built on the c. 1120 packet: the window of 1156–1164; dated written anchors with primary records and grades, among them the fire lists of the Annales Venetici breves and the campanile charter of 1151; landmark states at c. 1120, c. 1160 and c. 1200 with switchable readings; a c. 1160 status for 86 churches, with the c. 1120 status beside it and a coordinate with its derivation for every selected church; built-ground rules with the 58 church discs listed by id, the three new hamlets, the inherited market block with the Gradenigo canal front and San Matteo outside it, the Castello salt pans and the absent zones; house parameters with builder values; terrain changes; what must not appear; the continuity lists against c. 1200 and the c. 1200 endpoint figures; bilingual edition title and note; and open items. Some locators are OpenStreetMap ways read through the Overpass API, so it is under ODbL.",
+      "it": "Pacchetto leggibile dalla macchina per l’edizione proposta c1160, costruito sul pacchetto del 1120 circa: la finestra del 1156–1164; riferimenti scritti datati con documenti primari e gradi, fra cui gli elenchi degli incendi degli Annales Venetici breves e la carta del campanile del 1151; lo stato dei monumenti al 1120, al 1160 e al 1200 circa con letture alternative; uno stato al 1160 circa per 86 chiese, con accanto lo stato al 1120 circa e una coordinata con la sua derivazione per ogni chiesa selezionata; regole sull’area edificata con i 58 dischi delle chiese elencati per identificativo, i tre nuovi abitati, l’isolato del mercato ereditato con il fronte sul canale dei Gradenigo e San Matteo fuori da esso, le saline di Castello e le zone escluse; parametri delle case con i valori di costruzione; cambiamenti del terreno; ciò che non deve comparire; gli elenchi di continuità rispetto al 1200 circa e i dati del termine del 1200 circa; titolo e nota bilingui dell’edizione; e questioni aperte. Alcuni localizzatori sono vie di OpenStreetMap lette con l’API Overpass, perciò è sotto ODbL."
+    },
+    "editions": [
+      "c1100",
+      "c1200"
+    ],
+    "areas": [
+      "rivoalto",
+      "san-marco",
+      "san-polo",
+      "castello",
+      "cannaregio",
+      "santa-croce",
+      "dorsoduro",
+      "giudecca",
+      "northern-lagoon",
+      "lido-mainland-edge"
+    ],
+    "places": [
+      "basilica-di-san-marco",
+      "campanile-di-san-marco",
+      "palazzo-ducale",
+      "piazza-san-marco",
+      "ponte-di-rialto",
+      "arsenale",
+      "early-torcello",
+      "early-murano",
+      "early-malamocco"
+    ],
+    "licence": "ODbL-1.0"
+  }
+]
