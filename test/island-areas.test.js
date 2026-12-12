@@ -4,7 +4,7 @@ import test from 'node:test'
 import { gunzipSync } from 'node:zlib'
 import maplibregl from 'maplibre-gl'
 import { coverageRows, productionAreas } from '../src/city-evidence.js'
-import { islandAreas } from '../src/island-evidence.js'
+import { islandAreas, islandCoverage } from '../src/island-evidence.js'
 import { cityBounds, cityModelBounds, insideBounds, insideModel } from '../src/lagoon-coverage.js'
 import { districtCamera, islandOrbit } from '../src/review-cameras.js'
 import { insideRing, tileFeatures } from './support/tile-walls.js'
@@ -167,6 +167,18 @@ test('named Lido buildings take their dated heights Today, and roof-only outline
     const tally = {}
     for (const item of stock.filter((/** @type {any} */ item) => item.properties.area === id)) tally[item.properties.method] = (tally[item.properties.method] ?? 0) + 1
     assert.deepEqual(tally, summary.areas[id].byHeightMethod, id)
+  }
+})
+
+test('each island area’s Today note counts the height of every drawn wall', () => {
+  const summary = read('research/data/period-city/island-stock-summary.json')
+  for (const id of islandIds) {
+    for (const locale of /** @type {const} */ (['en', 'it'])) {
+      const note = islandCoverage(id, 'today').note[locale]
+      const counts = [...note.slice(note.indexOf(locale === 'en' ? 'Heights:' : 'Altezze:')).split('.')[0].matchAll(/\d+/g)]
+        .map(match => Number(match[0])).filter(count => count !== 2008)
+      assert.equal(counts.reduce((sum, count) => sum + count, 0), summary.areas[id].drawnWalls, `${id} ${locale}`)
+    }
   }
 })
 
