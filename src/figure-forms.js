@@ -21,10 +21,10 @@ export const poses = {
   stand: { lean: 4 },
   yoke: { lean: 3 },
   sack: { lean: 28 },
-  kneel: { lean: 18 },
-  hoe: { lean: 40 },
-  staff: { lean: 2 },
-  basket: { lean: 6 },
+  kneel: { lean: 18, bend: 10 },
+  hoe: { lean: 40, bend: -18 },
+  staff: { lean: 2, bend: 10 },
+  basket: { lean: 6, bend: 23 },
   cart: { lean: 16 },
   broom: { lean: 22 },
 }
@@ -34,9 +34,10 @@ const radians = Math.PI / 180
 /**
  * A figure's triangles in metres, with a colour for each vertex.
  * @param {FigureForm} form
+ * @param {number} [motion] One stride to either side of rest, or a work stroke from rest to 1.
  * @returns {{positions: number[], colours: number[]}}
  */
-export function figureTriangles(form) {
+export function figureTriangles(form, motion = 0) {
   const H = form.heightM
   const positions = []
   const colours = []
@@ -44,7 +45,8 @@ export function figureTriangles(form) {
   const { skin, hair, top, bottom } = form.colours
   const prop = form.colours.prop ?? '#6b5233'
   const load = form.colours.load ?? '#b9a27c'
-  const lean = poses[form.pose].lean * radians
+  const pose = poses[form.pose]
+  const lean = (pose.lean + ('bend' in pose ? pose.bend * motion : 0)) * radians
   const kneeling = form.pose === 'kneel'
   // Joint heights as shares of the standing height. A kneeling figure's hips drop to its knees.
   const hipZ = kneeling ? 0.3 * H : 0.52 * H
@@ -74,7 +76,7 @@ export function figureTriangles(form) {
     push([t[0], t[1], t[2], t[0], t[2], t[3], b[0], b[2], b[1], b[0], b[3], b[2]], c)
   }
   /** A square limb of side `size` between two points. */
-  function limb(/** @type {number[]} */ from, /** @type {number[]} */ to, size, colour) {
+  function limb(/** @type {number[]} */ from, /** @type {number[]} */ to, size, colour, stride = 0) {
     const axis = to.map((value, i) => value - from[i])
     const length = Math.hypot(...axis) || 1
     const a = axis.map(value => value / length)
@@ -85,6 +87,8 @@ export function figureTriangles(form) {
     const q = cross(a, p)
     const corner = ([s, t]) => p.map((value, i) => (value * s + q[i] * t) * size / 2)
     const ring = [[1, 1], [-1, 1], [-1, -1], [1, -1]].map(corner)
+    // Slide the ankle ring straight ahead so both extremes of the stride keep the sole level.
+    if (stride) to = [to[0], to[1] + stride, to[2]]
     const c = rgb(colour)
     const at = (/** @type {number[]} */ point, /** @type {number[]} */ offset) => point.map((value, i) => value + offset[i])
     for (let k = 0; k < 4; k++) {
@@ -104,9 +108,12 @@ export function figureTriangles(form) {
       limb(knee, [side * legGap, ahead ? ahead : -0.24 * H, 0.03 * H], legSize * 0.9, bottom)
     }
   } else if (form.dress === 'skirt') {
-    frustum(0, 0, 0, hipZ + 0.04 * H, 0.3 * H, 0.22 * H, 0.2 * H, 0.13 * H, bottom)
+    const hem = form.pose === 'yoke' ? motion * 0.08 : 0
+    frustum(0, 0, 0, hipZ + 0.04 * H, 0.3 * H, 0.22 * H, 0.2 * H, 0.13 * H, bottom,
+      ([x, y, z]) => [z ? x : x + hem, y, z])
   } else {
-    for (const side of [-1, 1]) limb([side * legGap, 0, hipZ], [side * legGap * 1.15, 0, 0], legSize, bottom)
+    const stride = form.pose === 'sack' || form.pose === 'cart' ? motion * 0.24 : 0
+    for (const side of [-1, 1]) limb([side * legGap, 0, hipZ], [side * legGap * 1.15, 0, 0], legSize, bottom, side * stride)
   }
   // The tunic or coat over the legs, and the torso, tipped forward with the head and arms.
   const coat = form.dress === 'hose' ? (form.coatShare ?? 0.25) * hipZ : 0
@@ -149,22 +156,23 @@ export function figureTriangles(form) {
     case 'kneel': {
       // A block of stone on the ground ahead, worked with a mallet and chisel.
       box(0, 0.62, 0, 0.42, 0.7, 0.5, load)
-      arms([-0.06 * H, 0.33 * H, hipZ + 0.1 * H], [0.06 * H, 0.3 * H, hipZ + 0.18 * H])
-      limb(tip([0.06 * H, 0.3 * H, hipZ + 0.18 * H]), tip([0.06 * H, 0.3 * H, hipZ + 0.3 * H]), 0.06, prop)
+      const hand = hipZ + (0.18 - 0.09 * motion) * H
+      arms([-0.06 * H, 0.33 * H, hipZ + 0.1 * H], [0.06 * H, 0.3 * H, hand])
+      limb(tip([0.06 * H, 0.3 * H, hand]), tip([0.06 * H, 0.3 * H, hand + 0.12 * H]), 0.06, prop)
       break
     }
     case 'hoe': {
       // A long-handled hoe or rake reaching the ground ahead.
       const hands = [tip([-0.05 * H, 0.22 * H, hipZ + 0.06 * H]), tip([0.05 * H, 0.18 * H, hipZ + 0.18 * H])]
       arms(hands[0], hands[1], false)
-      const blade = [0, 0.95 * H * 0.75, 0.03]
+      const blade = [0, 0.95 * H * 0.75, 0.03 + motion * 0.2]
       limb(hands[1], blade, 0.035, prop)
-      box(blade[0], blade[1], 0, 0.06, 0.32, 0.08, prop)
+      box(blade[0], blade[1], blade[2] - 0.03, blade[2] + 0.03, 0.32, 0.08, prop)
       break
     }
     case 'staff': {
       // A herder's staff, planted beside the figure.
-      arms([-0.15 * H, 0.03 * H, hipZ - 0.04 * H], [0.2 * H, 0.08 * H, hipZ + 0.12 * H])
+      arms([-0.15 * H, 0.03 * H, hipZ - 0.04 * H], [0.2 * H, (0.08 - 0.02 * motion) * H, hipZ + 0.12 * H])
       limb([0.21 * H, 0.1 * H, 0], [0.21 * H, 0.1 * H, H * 1.02], 0.035, prop)
       break
     }
@@ -172,7 +180,9 @@ export function figureTriangles(form) {
       // A broad basket or tub of goods on the ground in front, the seller's hands at it.
       frustum(0, 0.45, 0, 0.32, 0.42, 0.42, 0.56, 0.56, prop)
       box(0, 0.45, 0.32, 0.38, 0.5, 0.5, load)
-      arms([-0.12 * H, 0.16 * H, hipZ], [0.12 * H, 0.16 * H, hipZ])
+      const hand = hipZ - motion * 0.25
+      const ahead = (0.16 + motion * 0.13) * H
+      arms([-0.12 * H, ahead, hand], [0.12 * H, ahead, hand])
       break
     }
     case 'cart': {
@@ -212,11 +222,14 @@ export function figureReach(form) {
 }
 
 /** The figure as geometry, with vertex colours and normals for flat shading. @param {FigureForm} form */
-export function figureGeometry(form) {
+export function figureGeometry(form, animate = false) {
   const { positions, colours } = figureTriangles(form)
   const geometry = new BufferGeometry()
   geometry.setAttribute('position', new Float32BufferAttribute(positions, 3))
   geometry.setAttribute('color', new Float32BufferAttribute(colours, 3))
+  if (animate) {
+    geometry.morphAttributes.position = [new Float32BufferAttribute(figureTriangles(form, 1).positions, 3)]
+  }
   geometry.computeVertexNormals()
   return geometry
 }

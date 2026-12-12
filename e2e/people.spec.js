@@ -4,6 +4,8 @@ test('a person at work opens their record, and the switch hides the people and k
   const card = page.locator('#info[open] [data-person-record]')
   const toggle = page.locator('#people-toggle')
   // The camera centres on a water carrier at the San Geremia wellhead in 1500 (public/city/people/1500.json).
+  // Keep the carrier at the recorded coordinate for the fixed centre click.
+  await page.emulateMedia({ reducedMotion: 'reduce' })
   await page.goto('/?view=3d&era=1500&cam=12.3249065,45.4430498,18,55,20')
   await expect(page.locator('#geography')).toHaveAttribute('aria-busy', 'false')
   await expect(toggle).toBeVisible()

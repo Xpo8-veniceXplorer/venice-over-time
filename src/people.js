@@ -3,7 +3,7 @@
 // read from afar, so they show only near the map's centre once the city is close. The switch in the map's tools hides
 // or shows them (src/people-switch.js). Each instance carries its graded record for the reader.
 import maplibregl from 'maplibre-gl'
-import { Color, InstancedMesh, MathUtils, MeshStandardMaterial, Object3D } from 'three'
+import { Color, InstancedMesh, MathUtils, Matrix4, Mesh, MeshStandardMaterial, Object3D } from 'three'
 import { figureGeometry } from './figure-forms.js'
 import { gradeColors } from './grade-colors.js'
 import { personEvidence, personGrade, personPlacement } from './people-evidence.js'
@@ -17,9 +17,24 @@ export { hasPeople, peopleEditionIds } from './people-switch.js'
 export const peopleMinZoom = 16.5
 export const peopleReach = 600
 
+/** @typedef {Pick<import('maplibre-gl').Map, 'getCenter' | 'getZoom' | 'on' | 'off' | 'triggerRepaint' | 'project' | 'getCanvas'>} PeopleMap */
+
+/** Walk the checked line both ways, turning on the spot at each end. A full stride covers one metre.
+ * @param {number} walkM Signed distance along the figure's bearing. @param {number} time @param {boolean} cart */
+export function walkingPose(walkM, time, cart) {
+  const length = Math.abs(walkM)
+  const leg = length + (cart ? 2.2 : 1.3)
+  const back = time % (2 * leg) >= leg
+  const t = time % leg
+  const travel = Math.min(t, length)
+  const distance = Math.sign(walkM) * (back ? length - travel : travel)
+  const turn = Math.PI * (Number(back !== (walkM < 0)) + MathUtils.smoothstep(t, length, leg))
+  return { distance, turn, stride: Math.sin(2 * Math.PI * travel) }
+}
+
 /**
  * Stand the edition's people on its ground.
- * @param {Pick<import('maplibre-gl').Map, 'getCenter' | 'getZoom' | 'on' | 'off' | 'triggerRepaint'>} map
+ * @param {PeopleMap} map
  * @param {import('three').Scene} scene
  * @param {string} eraId
  * @param {import('maplibre-gl').MercatorCoordinate} origin
@@ -46,7 +61,7 @@ export function attachPeople(map, scene, eraId, origin, scale, { grade, ground, 
 }
 
 /**
- * @param {Pick<import('maplibre-gl').Map, 'getCenter' | 'getZoom' | 'on' | 'off' | 'triggerRepaint'>} map
+ * @param {PeopleMap} map
  * @param {import('three').Scene} scene
  * @param {{record: any, people: any[][]}} baked
  * @param {import('maplibre-gl').MercatorCoordinate} origin
@@ -55,6 +70,9 @@ export function attachPeople(map, scene, eraId, origin, scale, { grade, ground, 
  */
 export function mountPeople(map, scene, { record, people }, origin, scale, { grade, ground, settlement }) {
   const transform = new Object3D()
+  const motionPreference = !grade && typeof matchMedia === 'function' ? matchMedia('(prefers-reduced-motion: reduce)') : undefined
+  const stroke = Object.assign(new Mesh(), { morphTargetInfluences: [0] })
+  const step = new Matrix4()
   const byActivity = new Map()
   for (const placement of people.map(personPlacement)) {
     // The people of the conjectural settlement's plots and landings go with it.
@@ -69,16 +87,20 @@ export function mountPeople(map, scene, { record, people }, origin, scale, { gra
       const anchor = MercatorCoordinate.fromLngLat(placement.coordinate)
       const evidence = personEvidence(record, placement)
       return { x: anchor.x, y: anchor.y, anchor, placement, matrix: /** @type {import('three').Matrix4 | undefined} */ (undefined),
-        evidence, colour: grade ? new Color(gradeColors[personGrade(evidence, grade)] ?? '#8a8a8a') : undefined }
+        heights: /** @type {number[]} */ ([]), phase: placement.bearing / 360, evidence,
+        colour: grade ? new Color(gradeColors[personGrade(evidence, grade)] ?? '#8a8a8a') : undefined }
     })
     const material = new MeshStandardMaterial({ vertexColors: !grade, roughness: 1, flatShading: true })
-    const mesh = new InstancedMesh(figureGeometry(form), material, records.length)
+    const mesh = new InstancedMesh(figureGeometry(form, Boolean(motionPreference)), material, records.length)
+    // Three sizes the texture for per-person poses from the mesh's count on the first write.
+    if (motionPreference) mesh.setMorphAt(0, stroke)
     mesh.name = `people/${activity}`
     mesh.count = 0
     mesh.visible = false
     mesh.userData.people = []
     scene.add(mesh)
-    batches.push({ mesh, records, visible: /** @type {typeof records} */ ([]) })
+    const carrier = ['sack', 'cart', 'yoke'].includes(form.pose)
+    batches.push({ mesh, records, carrier, active: /** @type {number[]} */ ([]), visible: /** @type {typeof records} */ ([]) })
   }
 
   /** A person's matrix, made the first time they show: the relief's ground is costly to read, and most people of a
@@ -92,17 +114,117 @@ export function mountPeople(map, scene, { record, people }, origin, scale, { gra
       transform.scale.setScalar(anchor.meterInMercatorCoordinateUnits() / scale)
       transform.updateMatrix()
       item.matrix = transform.matrix.clone()
+      // Sample the early relief just once per metre, never in the animation loop.
+      if (ground && placement.walkM && motionPreference) {
+        item.heights.push(transform.position.z)
+        for (let i = 1; i <= Math.abs(placement.walkM); i++) {
+          const d = Math.sign(placement.walkM) * i * anchor.meterInMercatorCoordinateUnits()
+          const point = new MercatorCoordinate(anchor.x - d * Math.sin(transform.rotation.z), anchor.y - d * Math.cos(transform.rotation.z))
+          item.heights.push(ground(point.toLngLat().toArray()))
+        }
+      }
     }
     return item.matrix
   }
 
+  let clock = 0
+  /** @param {(typeof batches)[number]} batch @param {number} i */
+  function pose({ mesh, visible, carrier }, i) {
+    const item = visible[i]
+    const { placement: { walkM }, phase, heights, evidence } = item
+    const time = clock * (0.8 + 0.3 * phase) + phase * 8
+    const kind = evidence.form.pose
+    if (motionPreference.matches) {
+      if (carrier) mesh.setMatrixAt(i, matrixOf(item))
+      stroke.morphTargetInfluences[0] = 0
+    } else if (walkM) {
+      const { distance, turn, stride } = walkingPose(walkM, time, kind === 'cart')
+      step.makeRotationZ(turn + (kind === 'yoke' ? 0.12 * stride : 0)).setPosition(0, distance, 0).premultiply(matrixOf(item))
+      if (heights.length) {
+        const d = Math.abs(distance), j = Math.floor(d)
+        step.elements[14] = MathUtils.lerp(heights[j], heights[Math.ceil(d)], d - j)
+      }
+      mesh.setMatrixAt(i, step)
+      stroke.morphTargetInfluences[0] = stride
+    } else {
+      // Work in place. Carriers without a clear walk shift their weight under the load.
+      const beat = Math.sin(time * (kind === 'kneel' ? 4 : kind === 'hoe' ? 2.5 : 1.5))
+      if (carrier) {
+        mesh.setMatrixAt(i, step.makeRotationZ(beat * 0.16).premultiply(matrixOf(item)))
+        stroke.morphTargetInfluences[0] = 0
+      } else {
+        stroke.morphTargetInfluences[0] = (1 + beat) / 2
+      }
+    }
+    mesh.setMorphAt(i, stroke)
+  }
+
+  // Use frames the map already draws. Only a settled, otherwise still map needs a new frame for people.
+  const before = scene.onBeforeRender
+  let timer, requested = 0, slow = 0, lastFrame = 0
+  let dirty = true, running = false
+  function pause() {
+    clearTimeout(timer)
+    requested = 0
+    running = false
+    scene.onBeforeRender = before
+  }
+  function tick() {
+    const now = performance.now()
+    if (now - lastFrame < 80) return
+    clock += Math.min(0.2, (now - lastFrame) / 1000)
+    lastFrame = now
+    for (const batch of batches) {
+      const { mesh, active } = batch
+      if (!active.length) continue
+      for (const i of active) pose(batch, i)
+      mesh.morphTexture.needsUpdate = true
+      if (batch.carrier) {
+        mesh.instanceMatrix.needsUpdate = true
+        mesh.computeBoundingSphere()
+      }
+    }
+  }
+  function idle() {
+    if (requested) {
+      slow = performance.now() - requested > 100 ? slow + 1 : 0
+      requested = 0
+    }
+    if (slow >= 8) return pause()
+    if (dirty) {
+      dirty = false
+      if (motionPreference.matches || document.hidden) return
+      const { clientWidth, clientHeight } = map.getCanvas()
+      for (const batch of batches) {
+        batch.active.length = 0
+        batch.visible.forEach(({ placement }, i) => {
+          const { x, y } = map.project(placement.coordinate)
+          // Include a walk just inside the edge of the canvas.
+          if (x >= -40 && x <= clientWidth + 40 && y >= -40 && y <= clientHeight + 40) batch.active.push(i)
+        })
+      }
+      running = batches.some(batch => batch.active.length)
+      if (!running) return
+      lastFrame = performance.now()
+      scene.onBeforeRender = tick
+    }
+    if (!running) return
+    clearTimeout(timer)
+    timer = setTimeout(() => {
+      requested = performance.now()
+      map.triggerRepaint()
+    }, 100)
+  }
+
   let last = ''
-  function update() {
+  function refresh(reset = false) {
+    pause()
+    dirty = true
     const zoom = map.getZoom()
     const center = map.getCenter()
     const near = peopleShown() && zoom >= peopleMinZoom
     const key = near ? `${center.lng.toFixed(6)},${center.lat.toFixed(6)}` : 'hidden'
-    if (key === last) return
+    if (!reset && key === last) return
     last = key
     const anchor = MercatorCoordinate.fromLngLat(center)
     const reach = peopleReach * anchor.meterInMercatorCoordinateUnits()
@@ -110,12 +232,14 @@ export function mountPeople(map, scene, { record, people }, origin, scale, { gra
     for (const batch of batches) {
       const { mesh, records, visible } = batch
       const shown = near ? records.filter(({ x, y }) => (anchor.x - x) ** 2 + (anchor.y - y) ** 2 <= reach * reach) : []
-      if (shown.length === visible.length && shown.every((item, i) => item === visible[i])) continue
-      shown.forEach((item, i) => {
-        mesh.setMatrixAt(i, matrixOf(item))
-        if (item.colour) mesh.setColorAt(i, item.colour)
-      })
+      if (!reset && shown.length === visible.length && shown.every((item, i) => item === visible[i])) continue
       batch.visible = shown
+      shown.forEach((item, i) => {
+        if (!motionPreference || !batch.carrier) mesh.setMatrixAt(i, matrixOf(item))
+        if (item.colour) mesh.setColorAt(i, item.colour)
+        if (motionPreference) pose(batch, i)
+      })
+      if (mesh.morphTexture) mesh.morphTexture.needsUpdate = true
       mesh.count = shown.length
       mesh.visible = shown.length > 0
       mesh.userData.people = shown.map(({ evidence }) => evidence)
@@ -127,11 +251,24 @@ export function mountPeople(map, scene, { record, people }, origin, scale, { gra
     }
     if (changed) map.triggerRepaint()
   }
+  const update = () => refresh()
+  const preference = () => document.hidden ? pause() : refresh(true)
+  if (motionPreference) {
+    map.on('idle', idle)
+    motionPreference.addEventListener('change', preference)
+    document.addEventListener('visibilitychange', preference)
+  }
   map.on('move', update)
   const unsubscribe = onPeopleShown(update)
   update()
 
   return () => {
+    pause()
+    if (motionPreference) {
+      map.off('idle', idle)
+      motionPreference.removeEventListener?.('change', preference)
+      document.removeEventListener('visibilitychange', preference)
+    }
     map.off('move', update)
     unsubscribe()
     for (const { mesh } of batches) {

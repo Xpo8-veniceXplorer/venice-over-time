@@ -4,14 +4,14 @@ import assert from 'node:assert/strict'
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import test from 'node:test'
 import maplibregl from 'maplibre-gl'
-import { Scene } from 'three'
+import { Matrix4, Raycaster, Scene, Vector3 } from 'three'
 import {
   clearanceM, editionYear, groundContext, peopleEditions, peopleOutputPath, peopleRecordPath, placePeople, shippedPeople,
 } from '../scripts/people.mjs'
 import { toLocal } from '../scripts/boats.mjs'
 import { figureGeometry, figureReach, poses } from '../src/figure-forms.js'
 import { personCard, personEvidence, personGrade, personPlacement } from '../src/people-evidence.js'
-import { mountPeople, peopleMinZoom } from '../src/people.js'
+import { mountPeople, peopleMinZoom, walkingPose } from '../src/people.js'
 import { hasPeople, peopleEditionIds, peopleShown, showPeople } from '../src/people-switch.js'
 import { readState, stateURL } from '../src/state.js'
 
@@ -166,6 +166,101 @@ test('a figure stands its recorded height, a kneeling one lower, and no part rea
       assert.ok(Math.hypot(positions[i], positions[i + 1]) <= figureReach(/** @type {any} */ (form)) + 1e-6, pose)
     }
   }
+})
+
+test('each work stroke and both sides of a stride fit inside the ground cleared for the figure', () => {
+  for (const id of editions) for (const { form } of Object.values(record(id).activities)) {
+    const geometry = figureGeometry(form, true)
+    const rest = geometry.attributes.position.array
+    const motion = geometry.morphAttributes.position[0].array
+    const reach = figureReach(form)
+    assert.equal(motion.length, rest.length)
+    assert.notDeepEqual(motion, rest, form.pose)
+    for (const sign of ['sack', 'yoke', 'cart'].includes(form.pose) ? [1, -1] : [1]) {
+      const at = i => rest[i] + sign * (motion[i] - rest[i])
+      for (let i = 0; i < rest.length; i += 3) {
+        assert.ok(Math.hypot(at(i), at(i + 1)) <= reach, form.pose)
+        assert.ok(at(i + 2) >= -0.01, form.pose)
+      }
+    }
+  }
+})
+
+test('walkers face along the route, turn at its ends and stay inside the checked distance', () => {
+  for (const cart of [true, false]) for (const walk of [-2, 6]) {
+    let min = Infinity, max = -Infinity
+    for (let t = 0; t < 20; t += 0.05) {
+      const { distance, turn, stride } = walkingPose(walk, t, cart)
+      min = Math.min(min, distance)
+      max = Math.max(max, distance)
+      const next = walkingPose(walk, t + 0.01, cart).distance
+      if (next !== distance) assert.ok((next - distance) * Math.cos(turn) > 0)
+      else assert.ok(Math.abs(stride) < 1e-6)
+    }
+    assert.ok(min === Math.min(0, walk) && max === Math.max(0, walk))
+  }
+})
+
+test('a walking porter stays pickable, reuses ground readings and only asks for frames in view', t => {
+  const media = Object.assign(new EventTarget(), { matches: false })
+  globalThis.matchMedia = () => media
+  globalThis.document = Object.assign(new EventTarget(), { hidden: false })
+  t.after(() => {
+    delete globalThis.matchMedia
+    delete globalThis.document
+  })
+  t.mock.timers.enable({ apis: ['setTimeout'] })
+  let now = 0, frames = 0, readings = 0, x = 100
+  t.mock.method(performance, 'now', () => now)
+  const baked = shipped('421')
+  const [row] = baked.people
+  const [lng, lat] = row.slice(2, 4)
+  const origin = maplibregl.MercatorCoordinate.fromLngLat([lng, lat])
+  const scene = new Scene()
+  const events = new Map()
+  const map = {
+    getCenter: () => ({ lng, lat }), getZoom: () => 18, project: () => ({ x, y: 100 }),
+    getCanvas: () => ({ clientWidth: 300, clientHeight: 200 }),
+    on: (event, handler) => events.set(event, handler), off: event => events.delete(event),
+    triggerRepaint: () => frames++,
+  }
+  const remove = mountPeople(map, scene, baked, origin, origin.meterInMercatorCoordinateUnits(), {
+    settlement: true, ground: () => { readings++; return 2 },
+  })
+  const mesh = scene.children[0]
+  const position = () => new Vector3().setFromMatrixPosition(mesh.getMatrixAt(0, new Matrix4()))
+  const start = position()
+  const samples = readings
+  frames = 0
+  t.mock.timers.tick(200)
+  assert.equal(frames, 0, 'wait for the map to settle')
+  events.get('idle')()
+  t.mock.timers.tick(100)
+  assert.equal(frames, 1)
+  now += 100
+  scene.onBeforeRender()
+  const moved = position()
+  assert.ok(moved.distanceTo(start) > 0.05)
+  assert.equal(moved.z, 2)
+  assert.equal(readings, samples)
+  const ray = new Raycaster(moved.clone().setZ(5), new Vector3(0, 0, -1))
+  const [hit] = ray.intersectObject(mesh)
+  assert.equal(mesh.userData.people[hit.instanceId].id, row[0])
+  events.get('idle')()
+  x = -500
+  events.get('move')()
+  events.get('idle')()
+  t.mock.timers.tick(300)
+  assert.equal(frames, 1, 'no repaint offscreen')
+  media.matches = true
+  media.dispatchEvent(new Event('change'))
+  assert.deepEqual(position().toArray(), [0, 0, 2])
+  events.get('idle')()
+  frames = 0
+  t.mock.timers.tick(300)
+  assert.equal(frames, 0)
+  remove()
+  assert.equal(events.size, 0)
 })
 
 test('every graded attribute but the roof names the sources its reasoning rests on', () => {
