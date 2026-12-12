@@ -1,6 +1,6 @@
 # Wellheads and the flagstaff in 1500
 
-The 1500 edition stands a wellhead or a flagstaff in a campo only where Jacopo de’ Barbari’s woodcut of 1500 shows one. The Venice Project Center traced 22 wellheads and one flagstaff on the print. Each was read on the museum’s full-resolution scan, and 15 wellheads and the flagstaff are drawn. Each one stands on open ground in its present-day campo, as an Istrian stone wellhead on a step or a timber mast on a stone pedestal. The other six tracings are held with the reason. c. 1600 keeps all sixteen with their date at C ([c. 1600](period-city-1600.md#wellheads-and-the-flagstaff)). Later dates need their own sources and draw none. [Cleveland impression](https://www.clevelandart.org/art/1949.565) · [Data](../../data/period-city/campo-fixtures-1500.json) · [Meshes](../../../src/campo-fixtures-1500.js) · [Card](../../../src/campo-fixture-evidence.js)
+The 1500 edition stands a wellhead or a flagstaff in a campo only where Jacopo de’ Barbari’s woodcut of 1500 shows one. The Venice Project Center traced 22 wellheads and one flagstaff on the print. Each was read on the museum’s full-resolution scan, and 15 wellheads and the flagstaff are drawn. Each one stands on open ground in its present-day campo, as an Istrian stone wellhead on a step or a timber mast on a stone pedestal. The other six tracings are held with the reason. c. 1600 keeps all sixteen with their date at C ([c. 1600](period-city-1600.md#wellheads-and-the-flagstaff)), and c. 1729 to c. 1886 keep the wellheads that still stand on their open ground ([later editions](#later-editions)). 1913 and later draw none. [Cleveland impression](https://www.clevelandart.org/art/1949.565) · [Data](../../data/period-city/campo-fixtures-1500.json) · [Meshes](../../../src/campo-fixtures-1500.js) · [Card](../../../src/campo-fixture-evidence.js)
 
 ## Method
 
@@ -67,9 +67,17 @@ Held:
 
 The two VPC tracings at Santa Giustina, items 732 and 499, mark the same wellhead, so one fixture records both.
 
+## Later editions
+
+c. 1729, 1846, c. 1863 and c. 1886 keep the wellheads of c. 1600, so that the [people at work](people-at-work.md) can draw water at them ([decision](../../data/period-city/campo-fixtures-later.json)). A wellhead is kept in an edition where its whole step stays clear of that edition’s walls in the baked tiles. c. 1729 keeps all fifteen. From 1846 the buildings cover the southern wellhead of Campo San Fantin, on the side where the Teatro La Fenice was built in 1792, so 1846, c. 1863 and c. 1886 keep fourteen and hold that one. The flagstaff is not carried past c. 1600.
+
+Position, footprint, height and appearance keep their 1500 grades, all C. The date is C in each edition, because no dated view or survey of that edition has been read for any of them. The public cistern wells stayed in use throughout: the city counted about 180 public wells in 1858, and from February 1884 the new aqueduct’s water was let into the wells and fountains before the aqueduct opened on 23 June 1884. [VeneziaToday, 2024](https://www.veneziatoday.it/attualita/acquedotto-venezia-140-anni.html)
+
+1913 and later draw no wellheads. Many still stand in the campi, but no source read says which public wells were still in use once the aqueduct supplied the city, so none is carried.
+
 ## Limits
 
 - Positions inside a campo are approximate. Where no present-day wellhead is mapped, the campo centre or the converted offset can be several metres off.
 - The wellhead form, size and stone are one type for all. The print shows neither carving nor material, and several wellheads of 1500 have since been replaced or moved.
 - The print shows more wellheads than VPC traced. One stands on a platform east of the San Luca mast. They are not drawn until they are read and placed.
-- Courtyard wellheads, the Piazza’s standards and every later edition are out of scope. Later dates need their own dated views or surveys.
+- Courtyard wellheads and the Piazza’s standards are out of scope. The later editions carry the woodcut’s wellheads forward and add none, so a wellhead dug after 1500 is missing until a dated view or survey places it.

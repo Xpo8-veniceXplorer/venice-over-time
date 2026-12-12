@@ -1,0 +1,165 @@
+{
+  "$comment": "The wellheads of 1500 (campo-fixtures-1500.json) that c. 1729, 1846, c. 1863 and c. 1886 keep, and why. research/notes/city/campo-fixtures-1500.md#later-editions describes the decision. The San Luca flagstaff is not carried past c. 1600.",
+  "from": "1500",
+  "rule": {
+    "en": "A wellhead of 1500 stands in a later edition where c. 1600 keeps it and its footprint stays on open ground in that edition’s buildings. Its position, footprint, height and appearance keep their 1500 grades, all C. Its date is C, because no dated view or survey of the edition has been read for it.",
+    "it": "Una vera del 1500 sta in un’edizione successiva dove il 1600 circa la mantiene e la sua impronta resta su suolo libero negli edifici di quell’edizione. Posizione, impronta, altezza e aspetto mantengono i gradi del 1500, tutti C. La data è C, perché nessuna veduta o rilievo datato dell’edizione è stato letto per essa."
+  },
+  "sources": {
+    "aqueduct-1884": {
+      "title": {
+        "en": "VeneziaToday, the Venice aqueduct turns 140, 2024",
+        "it": "VeneziaToday, l’acquedotto di Venezia compie 140 anni, 2024"
+      },
+      "url": "https://www.veneziatoday.it/attualita/acquedotto-venezia-140-anni.html"
+    }
+  },
+  "editions": {
+    "c1729": {
+      "standing": [
+        "campo-san-gallo",
+        "campo-san-fantin-west",
+        "campo-san-fantin-south",
+        "campo-san-geremia",
+        "campo-san-provolo",
+        "campo-santa-giustina",
+        "campo-santa-margherita-north",
+        "campo-santa-margherita-south",
+        "campo-santa-maria-formosa-east",
+        "campo-santa-maria-formosa-middle",
+        "campo-santa-maria-formosa-north",
+        "campo-santi-apostoli",
+        "campo-san-giacomo-dall-orio",
+        "campo-sant-aponal",
+        "campo-santa-maria-mater-domini"
+      ],
+      "held": [],
+      "date": {
+        "grade": "C",
+        "reason": {
+          "en": "The woodcut draws the wellhead standing in 1500, c. 1600 keeps it, and its campo is still open ground in c. 1729. Public cistern wells stayed in use: the city counted about 180 public wells in 1858. No view of about 1729 has been read for this wellhead, so C.",
+          "it": "La xilografia disegna la vera in piedi nel 1500, il 1600 circa la mantiene e il suo campo è ancora suolo libero nel 1729 circa. I pozzi pubblici a cisterna restarono in uso: la città contava circa 180 pozzi pubblici nel 1858. Nessuna veduta del 1729 circa è stata letta per questa vera, perciò C."
+        },
+        "sourceIds": [
+          "barbari",
+          "pozzo-venezia"
+        ]
+      }
+    },
+    "1846": {
+      "standing": [
+        "campo-san-gallo",
+        "campo-san-fantin-west",
+        "campo-san-geremia",
+        "campo-san-provolo",
+        "campo-santa-giustina",
+        "campo-santa-margherita-north",
+        "campo-santa-margherita-south",
+        "campo-santa-maria-formosa-east",
+        "campo-santa-maria-formosa-middle",
+        "campo-santa-maria-formosa-north",
+        "campo-santi-apostoli",
+        "campo-san-giacomo-dall-orio",
+        "campo-sant-aponal",
+        "campo-santa-maria-mater-domini"
+      ],
+      "held": [
+        {
+          "id": "campo-san-fantin-south",
+          "reason": {
+            "en": "From 1846 the edition’s buildings cover its place in the campo’s southern arm, the side on which the Teatro La Fenice was built in 1792, so the wellhead is held there and in later editions.",
+            "it": "Dal 1846 gli edifici dell’edizione coprono il suo posto nel braccio meridionale del campo, il lato su cui fu costruito il Teatro La Fenice nel 1792, perciò la vera è sospesa lì e nelle edizioni successive."
+          }
+        }
+      ],
+      "date": {
+        "grade": "C",
+        "reason": {
+          "en": "The woodcut draws the wellhead standing in 1500 and its campo is still open ground in 1846. Twelve years later the city still counted about 180 public wells. No dated view or survey of 1846 has been read for this wellhead, so C.",
+          "it": "La xilografia disegna la vera in piedi nel 1500 e il suo campo è ancora suolo libero nel 1846. Dodici anni dopo la città contava ancora circa 180 pozzi pubblici. Nessuna veduta o rilievo datato del 1846 è stato letto per questa vera, perciò C."
+        },
+        "sourceIds": [
+          "barbari",
+          "pozzo-venezia"
+        ]
+      }
+    },
+    "c1863": {
+      "standing": [
+        "campo-san-gallo",
+        "campo-san-fantin-west",
+        "campo-san-geremia",
+        "campo-san-provolo",
+        "campo-santa-giustina",
+        "campo-santa-margherita-north",
+        "campo-santa-margherita-south",
+        "campo-santa-maria-formosa-east",
+        "campo-santa-maria-formosa-middle",
+        "campo-santa-maria-formosa-north",
+        "campo-santi-apostoli",
+        "campo-san-giacomo-dall-orio",
+        "campo-sant-aponal",
+        "campo-santa-maria-mater-domini"
+      ],
+      "held": [
+        {
+          "id": "campo-san-fantin-south",
+          "reason": {
+            "en": "From 1846 the edition’s buildings cover its place in the campo’s southern arm, the side on which the Teatro La Fenice was built in 1792, so the wellhead is held there and in later editions.",
+            "it": "Dal 1846 gli edifici dell’edizione coprono il suo posto nel braccio meridionale del campo, il lato su cui fu costruito il Teatro La Fenice nel 1792, perciò la vera è sospesa lì e nelle edizioni successive."
+          }
+        }
+      ],
+      "date": {
+        "grade": "C",
+        "reason": {
+          "en": "The woodcut draws the wellhead standing in 1500 and its campo is still open ground in c. 1863. Five years earlier the city counted about 180 public wells. No dated view or survey of about 1863 has been read for this wellhead, so C.",
+          "it": "La xilografia disegna la vera in piedi nel 1500 e il suo campo è ancora suolo libero nel 1863 circa. Cinque anni prima la città contava circa 180 pozzi pubblici. Nessuna veduta o rilievo datato del 1863 circa è stato letto per questa vera, perciò C."
+        },
+        "sourceIds": [
+          "barbari",
+          "pozzo-venezia"
+        ]
+      }
+    },
+    "c1886": {
+      "standing": [
+        "campo-san-gallo",
+        "campo-san-fantin-west",
+        "campo-san-geremia",
+        "campo-san-provolo",
+        "campo-santa-giustina",
+        "campo-santa-margherita-north",
+        "campo-santa-margherita-south",
+        "campo-santa-maria-formosa-east",
+        "campo-santa-maria-formosa-middle",
+        "campo-santa-maria-formosa-north",
+        "campo-santi-apostoli",
+        "campo-san-giacomo-dall-orio",
+        "campo-sant-aponal",
+        "campo-santa-maria-mater-domini"
+      ],
+      "held": [
+        {
+          "id": "campo-san-fantin-south",
+          "reason": {
+            "en": "From 1846 the edition’s buildings cover its place in the campo’s southern arm, the side on which the Teatro La Fenice was built in 1792, so the wellhead is held there and in later editions.",
+            "it": "Dal 1846 gli edifici dell’edizione coprono il suo posto nel braccio meridionale del campo, il lato su cui fu costruito il Teatro La Fenice nel 1792, perciò la vera è sospesa lì e nelle edizioni successive."
+          }
+        }
+      ],
+      "date": {
+        "grade": "C",
+        "reason": {
+          "en": "The woodcut draws the wellhead standing in 1500 and its campo is still open ground in c. 1886. From February 1884 the new aqueduct’s water was let into the city’s wells and fountains, and the aqueduct opened on 23 June 1884, so the public wells were still in use. No dated view or survey of about 1886 has been read for this wellhead, so C.",
+          "it": "La xilografia disegna la vera in piedi nel 1500 e il suo campo è ancora suolo libero nel 1886 circa. Dal febbraio 1884 l’acqua del nuovo acquedotto fu immessa nei pozzi e nelle fontane della città, e l’acquedotto fu inaugurato il 23 giugno 1884, perciò i pozzi pubblici restavano in uso. Nessuna veduta o rilievo datato del 1886 circa è stato letto per questa vera, perciò C."
+        },
+        "sourceIds": [
+          "barbari",
+          "pozzo-venezia",
+          "aqueduct-1884"
+        ]
+      }
+    }
+  }
+}

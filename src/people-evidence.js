@@ -1,0 +1,105 @@
+// What the reader says about one person at work: the work, why they stand where they do, a grade for each attribute
+// with the reason, and the sources, all from the edition's record as scripts/people.mjs ships it with the placements
+// (public/city/people/<edition>.json, from research/data/people/<edition>.json).
+import { evidenceAttributes } from './evidence-editions.js'
+import { escape as h } from './markup.js'
+import { gradeRow, words } from './review-common.js'
+
+const noRoof = {
+  en: 'A person has no roof.',
+  it: 'Una persona non ha copertura.',
+}
+
+/**
+ * @typedef {object} PersonPlacement
+ * @property {string} id
+ * @property {string} activity
+ * @property {[number, number]} coordinate
+ * @property {number} bearing
+ * @property {string} rule The rule that placed the figure, or `figure` for one placed by itself.
+ * @property {string} anchor The wellhead, site, plot or landing the figure works at.
+ * @property {number} nudgedM
+ */
+
+/** The shipped row [id, activity, lng, lat, bearing, rule, anchor, nudge] as a placement. @returns {PersonPlacement} */
+export function personPlacement([id, activity, lng, lat, bearing, rule, anchor, nudgedM]) {
+  return { id, activity, coordinate: [lng, lat], bearing, rule, anchor, nudgedM }
+}
+
+/**
+ * The graded record of one person, with the sources its grades cite.
+ * @param {any} record The edition's people record. @param {PersonPlacement} placement
+ */
+export function personEvidence(record, placement) {
+  const activity = record.activities[placement.activity]
+  const rule = placement.rule === 'figure' ? undefined : record.rules[placement.rule]
+  const position = rule ? rule.position : record.figures.find((/** @type {{id: string}} */ { id }) => id === placement.id).position
+  /** @type {Record<string, {grade: string, reason: {en: string, it: string}, sourceIds: string[]}>} */
+  const attributes = {
+    position,
+    footprint: activity.grades.footprint,
+    height: activity.grades.height,
+    roof: { grade: 'N', reason: noRoof, sourceIds: [] },
+    appearance: activity.grades.appearance,
+    date: activity.grades.date,
+  }
+  const sourceIds = [...new Set(Object.values(attributes).flatMap(({ sourceIds }) => sourceIds))]
+  /** @type {{title: {en: string, it: string}, url: string}[]} */
+  const sources = sourceIds.map(id => record.sources[id])
+  const site = rule?.sites?.find((/** @type {{id: string}} */ { id }) => id === placement.anchor)
+  return {
+    ...placement, name: activity.name, description: activity.description, form: activity.form, attributes, sources,
+    where: site?.name ?? rule?.where ?? record.figures?.find((/** @type {{id: string}} */ { id }) => id === placement.id)?.where,
+    conjectural: Boolean(record.conjectural || rule?.conjectural),
+  }
+}
+
+/** The person's grade for an inspection attribute: its weakest graded attribute when none is named. */
+export function personGrade(/** @type {ReturnType<typeof personEvidence>} */ evidence, /** @type {string} */ attribute) {
+  if (attribute === 'roof') return 'N'
+  const key = ['material', 'colour'].includes(attribute) ? 'appearance' : attribute
+  if (evidence.attributes[key]) return evidence.attributes[key].grade
+  return Object.values(evidence.attributes).filter(({ grade }) => grade !== 'N')
+    .reduce((weakest, { grade }) => grade > weakest ? grade : weakest, 'A')
+}
+
+/**
+ * @param {string} eraId
+ * @param {{person?: ReturnType<typeof personEvidence>}} properties
+ * @param {'en' | 'it'} locale
+ */
+export function personCard(eraId, properties, locale) {
+  const person = properties.person
+  if (!person) return ''
+  const t = words[locale]
+  const title = person.name[locale].charAt(0).toLocaleUpperCase(locale) + person.name[locale].slice(1)
+  const height = locale === 'it'
+    ? `Alta circa ${person.form.heightM.toLocaleString('it')} m.`
+    : `About ${person.form.heightM} m tall.`
+  const where = person.where?.[locale] ?? ''
+  const nudge = person.nudgedM ? (locale === 'it'
+    ? ` Spostata di ${person.nudgedM.toLocaleString('it')} m dal punto registrato, per stare su suolo libero.`
+    : ` Moved ${person.nudgedM} m from its recorded place to stand on open ground.`) : ''
+  const conjectural = person.conjectural ? (locale === 'it'
+    ? 'Congetturale: questo lavoro sta in un luogo che l’atlante disegna per congettura, e ne condivide l’incertezza.'
+    : 'Conjectural: this work stands in a place the atlas draws by conjecture, and shares its uncertainty.') : ''
+  const sample = locale === 'it'
+    ? 'Lo strato mostra un campione delle persone al lavoro, non la folla né la popolazione della città.'
+    : 'The layer shows a sample of the people at work, not the crowd or the population of the city.'
+  const rows = evidenceAttributes.map((attribute, index) => {
+    const { grade, reason } = person.attributes[attribute]
+    const word = grade === 'N' ? t.notApplicable : t.grades['ABCD'.indexOf(grade)]
+    return `<div${gradeRow(grade)}><dt>${h(t.attrs[index])}</dt><dd><details><summary>${h(grade)} · ${h(word)}</summary><p>${h(reason[locale])}</p></details></dd></div>`
+  }).join('')
+  const links = person.sources.map(({ title: name, url }) =>
+    `<li><a href="${h(url)}" target="_blank" rel="noopener">${h(name[locale])}</a></li>`).join('')
+  return `<section data-person-record>
+    <h3>${h(title)}</h3>
+    <p class="record-id">${h([eraId, person.id].join(' / '))}</p>
+    <p>${h(person.description[locale])} ${h(height)}</p>
+    ${where || nudge ? `<p>${h(where)}${h(nudge)}</p>` : ''}
+    ${conjectural ? `<p>${h(conjectural)}</p>` : ''}
+    <p>${h(sample)}</p>
+    <dl class="attribute-grades">${rows}</dl>
+    <h3>${h(t.sources)}</h3><ul>${links}</ul></section>`
+}

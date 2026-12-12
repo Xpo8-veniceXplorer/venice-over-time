@@ -1,0 +1,274 @@
+[
+  {
+    "id": "c1120-fire-extent",
+    "areaEditions": [
+      "rivoalto/c1100"
+    ],
+    "places": [
+      "basilica-di-san-marco",
+      "santi-apostoli"
+    ],
+    "status": "archive",
+    "text": {
+      "en": "The fire notices of 28 January and 5 April 1106 and of 3 January 1117 name the churches that burned “with all their neighbourhoods” or “with the houses beside them”, but give no boundary. No deed of 1106–1120 read describes a burned or rebuilt plot, so the scene marks the churches and draws no burned area.",
+      "it": "Le notizie degli incendi del 28 gennaio e del 5 aprile 1106 e del 3 gennaio 1117 nominano le chiese bruciate «con tutti i loro vicinati» o «con le case adiacenti», ma non danno confini. Nessun atto del 1106–1120 letto descrive un lotto bruciato o ricostruito, perciò la scena segna le chiese e non disegna alcuna area bruciata."
+    },
+    "settle": {
+      "en": "Deeds of 1106–1120 in the Codice diplomatico veneziano (ASVe) that describe plots as burned, empty after the fire or rebuilt, located by confinio.",
+      "it": "Atti del 1106–1120 nel Codice diplomatico veneziano (ASVe) che descrivano lotti bruciati, vuoti dopo l’incendio o ricostruiti, localizzati per confinio."
+    },
+    "notes": [
+      "research/notes/early/early-1120.md"
+    ]
+  },
+  {
+    "id": "c1120-church-rebuilding",
+    "areaEditions": [
+      "rivoalto/c1100"
+    ],
+    "status": "source",
+    "text": {
+      "en": "When the churches burned in 1106 and 1117 were rebuilt is unknown. Corner says many rose again from their ashes but gives no dates, and Dorigo dates San Zaccaria’s rebuilding only as “perhaps after 1106”. The scene draws each as a generic church marking presence.",
+      "it": "Non si sa quando furono ricostruite le chiese bruciate nel 1106 e nel 1117. Corner dice che molte risorsero dalle ceneri ma non dà date, e Dorigo data la ricostruzione di San Zaccaria solo «forse dopo il 1106». La scena le disegna come chiese generiche che ne segnano la presenza."
+    },
+    "settle": {
+      "en": "Consecration records, inscriptions or deeds that date the rebuilding of individual churches between 1106 and 1160.",
+      "it": "Atti di consacrazione, iscrizioni o documenti che datino la ricostruzione delle singole chiese tra il 1106 e il 1160."
+    },
+    "notes": [
+      "research/notes/early/early-1120.md"
+    ]
+  },
+  {
+    "id": "c1120-carita-date",
+    "places": [
+      "ponte-dell-accademia"
+    ],
+    "status": "contested",
+    "text": {
+      "en": "Dorigo dates Santa Maria della Carità to 1109, citing Dandolo IX, XI, 8, and medieval-edges.json follows him. The only entry of about 1109 in that chapter naming a Santa Maria de Caritate is the gift of Santa Croce in Luprio to the abbot of the Cluniac Sancta Maria de Caritate, La Charité-sur-Loire. Corner dates the Venetian Carità to about 1120, under Calixtus II, and its consecration to 1177.",
+      "it": "Dorigo data Santa Maria della Carità al 1109 citando Dandolo IX, XI, 8, e medieval-edges.json lo segue. L’unica notizia del 1109 circa in quel capitolo che nomini una Santa Maria de Caritate è la donazione di Santa Croce in Luprio all’abate della cluniacense Sancta Maria de Caritate, La Charité-sur-Loire. Corner data la Carità veneziana al 1120 circa, sotto Callisto II, e la consacrazione al 1177."
+    },
+    "settle": {
+      "en": "Check the paragraph numbering of Dandolo’s chapter in Pastorello’s edition, and read the papal letters to Marco Giuliani and to the canons of Santa Maria in Porto in Italia Pontificia VII.",
+      "it": "Verificare la numerazione dei paragrafi del capitolo di Dandolo nell’edizione Pastorello e leggere le lettere papali a Marco Giuliani e ai canonici di Santa Maria in Porto in Italia Pontificia VII."
+    },
+    "notes": [
+      "research/notes/early/early-1120.md"
+    ]
+  },
+  {
+    "id": "c1120-san-marco-narthex",
+    "places": [
+      "basilica-di-san-marco"
+    ],
+    "status": "contested",
+    "text": {
+      "en": "c. 1120 draws the west narthex of the c. 1200 edition in bare brick at date C, on Dandolo’s burial of Doge Vitale Michiel “in atrio ducalis capele” in 1102, Lorenzoni’s view that the Contarini building probably had its atrium, and the Procuratoria’s façade remains of the 11th or early 12th century. c. 1100 stays without it because the record dates from 1102. No source dates the narthex’s fabric, so the reading without it stays switchable.",
+      "it": "Il 1120 circa disegna il nartece occidentale dell’edizione del 1200 in laterizio a vista con data C, sulla base della sepoltura del doge Vitale Michiel «in atrio ducalis capele» nel 1102 riferita da Dandolo, dell’opinione di Lorenzoni che l’edificio contariniano avesse probabilmente l’atrio e dei resti della facciata dell’XI o del primo XII secolo conservati dalla Procuratoria. Il 1100 circa ne resta privo perché la fonte è del 1102. Nessuna fonte data le murature del nartece, perciò la lettura senza nartece resta selezionabile."
+    },
+    "settle": {
+      "en": "A fabric study or the Procuratoria’s dating of the west narthex, or the original position of the doges’ tombs of 1096–1102.",
+      "it": "Uno studio delle murature o la datazione del nartece occidentale da parte della Procuratoria, oppure la collocazione originaria delle tombe dogali del 1096–1102."
+    },
+    "notes": [
+      "research/notes/early/early-1120.md"
+    ]
+  },
+  {
+    "id": "c1120-torcello-dating",
+    "areaEditions": [
+      "northern-lagoon/c1100"
+    ],
+    "places": [
+      "early-torcello"
+    ],
+    "status": "contested",
+    "text": {
+      "en": "c. 1120 draws the Torcello campanile and Santa Fosca in their c. 1200 forms at date C. The campanile’s 11th-century date rests on the regional record after Lorenzetti (1939), which dates no stage separately; Santa Fosca’s rests on Lorenzoni’s proposal of the first half of the 11th century, against a traditional 12th-century date that no source read in the atlas supports. The same datings put both before 1100; c. 1100 leaves them out, and a later continuity PR adds both to c. 1100 so that the default is the same from c. 1100 on. The later date stays the switchable alternative.",
+      "it": "Il 1120 circa disegna il campanile di Torcello e Santa Fosca nelle forme del 1200 con data C. La datazione all’XI secolo del campanile si fonda sulla scheda regionale dopo Lorenzetti (1939), che non data le singole fasi; quella di Santa Fosca sulla proposta di Lorenzoni per la prima metà dell’XI secolo, contro una datazione tradizionale al XII secolo che nessuna fonte letta nell’atlante sostiene. Le stesse datazioni li collocano entrambi prima del 1100; il 1100 circa li esclude, e una successiva PR di continuità li aggiunge al 1100 perché il predefinito sia lo stesso dal 1100 in poi. La datazione più tarda resta l’alternativa selezionabile."
+    },
+    "settle": {
+      "en": "A fabric study or dated record of the campanile and of Santa Fosca.",
+      "it": "Uno studio delle murature o una fonte datata del campanile e di Santa Fosca."
+    },
+    "notes": [
+      "research/notes/early/early-1120.md",
+      "research/notes/early/settlement-1100.md"
+    ]
+  },
+  {
+    "id": "c1120-new-malamocco",
+    "areaEditions": [
+      "lido-mainland-edge/c1100"
+    ],
+    "places": [
+      "early-malamocco"
+    ],
+    "status": "source",
+    "text": {
+      "en": "No dated record read places New Malamocco before 1120. The date of 1107 for it, and the bishop’s stay there before Chioggia, rest on Italian Wikipedia and on secondary accounts. The c. 1120 scene draws no houses there.",
+      "it": "Nessun documento datato letto colloca Malamocco nuova prima del 1120. La data del 1107 e la permanenza del vescovo prima di Chioggia si fondano su Wikipedia in italiano e su resoconti secondari. La scena del 1120 circa non vi disegna case."
+    },
+    "settle": {
+      "en": "A deed or decree before 1125 that names Methamaucum novum or places people of Metamauco on the present site.",
+      "it": "Un atto o decreto anteriore al 1125 che nomini Methamaucum novum o collochi abitanti di Metamauco nel sito attuale."
+    },
+    "notes": [
+      "research/notes/early/early-1120.md",
+      "research/notes/registers/lido-mainland-edge.md"
+    ]
+  },
+  {
+    "id": "c1120-castello-salt-pan",
+    "places": [
+      "arsenale",
+      "san-pietro-di-castello"
+    ],
+    "status": "source",
+    "text": {
+      "en": "Hocquet dates a salt pan between the rio dell’Arsenal and the rio di Castello to 1106–1181 and the end of the Luprio salt pans to soon after 1107. The c. 1120 terrain adds the 1106 complex in Castello, keeps the separate pans Hocquet records in Castello before August 1046 present with their geometry held, and removes the Luprio complex, but the Castello complex’s size is the atlas’s usual 10–15 ha and its rio di Castello is taken as the canal of San Pietro.",
+      "it": "Hocquet data una salina tra il rio dell’Arsenal e il rio di Castello al 1106–1181 e la fine delle saline di Luprio a poco dopo il 1107. Il terreno del 1120 circa aggiunge il complesso del 1106 a Castello, mantiene presenti con geometria sospesa le saline distinte che Hocquet registra a Castello prima dell’agosto 1046 e toglie il complesso di Luprio, ma l’estensione del complesso di Castello è quella consueta dell’atlante di 10–15 ha e il rio di Castello è inteso come il canale di San Pietro."
+    },
+    "settle": {
+      "en": "The deeds behind Hocquet’s note 9, which may give the salt pan’s bounds and name the rio.",
+      "it": "Gli atti citati nella nota 9 di Hocquet, che potrebbero dare i confini della salina e nominare il rio."
+    },
+    "notes": [
+      "research/notes/early/early-1120.md"
+    ]
+  },
+  {
+    "id": "c1120-mint-deed",
+    "places": [
+      "ponte-di-rialto",
+      "santi-apostoli"
+    ],
+    "status": "archive",
+    "text": {
+      "en": "The deed of September 1112 (Codice diplomatico veneziano 480) that attests the moneta beside the old forum was read only through Dorigo, so the mint is a locator without size or form.",
+      "it": "L’atto del settembre 1112 (Codice diplomatico veneziano 480) che attesta la moneta presso l’antico foro è stato letto solo tramite Dorigo, perciò la zecca è un localizzatore senza dimensioni né forma."
+    },
+    "settle": {
+      "en": "Read CDV 480 at the ASVe for the mint’s bounds and neighbours.",
+      "it": "Leggere il CDV 480 all’ASVe per i confini e i vicini della zecca."
+    },
+    "notes": [
+      "research/notes/early/early-1120.md"
+    ]
+  },
+  {
+    "id": "c1120-house-shares",
+    "areaEditions": [
+      "rivoalto/c1100"
+    ],
+    "status": "archive",
+    "text": {
+      "en": "No count of upper floors or masonry exists for the deeds of 1100–1125. Dorigo cites three deeds near 1120 as examples and says the fires of 1106–1167 pushed building toward brick, so c. 1120 keeps the c. 1100 shares of 10% upper floors and 5% masonry.",
+      "it": "Non esiste un conteggio di piani superiori o murature per gli atti del 1100–1125. Dorigo cita tre atti vicini al 1120 come esempi e dice che gli incendi del 1106–1167 spinsero l’edilizia verso il laterizio, perciò il 1120 circa mantiene le quote del 1100: 10% di piani superiori e 5% di murature."
+    },
+    "settle": {
+      "en": "A count, like Dorigo’s 57 deeds before 1100, of the deeds of 1100–1125 that describe buildings.",
+      "it": "Un conteggio, come quello di Dorigo sui 57 atti anteriori al 1100, degli atti del 1100–1125 che descrivono edifici."
+    },
+    "notes": [
+      "research/notes/early/early-1120.md"
+    ]
+  },
+  {
+    "id": "c1120-population",
+    "places": [
+      "ponte-di-rialto"
+    ],
+    "status": "source",
+    "text": {
+      "en": "No population is known for c. 1120. The households follow the c. 1100 densities on the ground each nucleus holds, with new hamlets at 14 per ha round the churches first recorded in the fire notices.",
+      "it": "Non si conosce alcuna popolazione per il 1120 circa. I nuclei familiari seguono le densità del 1100 sul terreno di ciascun nucleo, con nuovi abitati a 14 per ha attorno alle chiese attestate per la prima volta nelle notizie degli incendi."
+    },
+    "settle": {
+      "en": "A count of households, hearths or tithe payers for Rivoalto around 1120.",
+      "it": "Un conteggio di nuclei familiari, fuochi o contribuenti delle decime per Rivoalto intorno al 1120."
+    },
+    "notes": [
+      "research/notes/early/early-1120.md"
+    ]
+  },
+  {
+    "id": "c1120-santa-scolastica-site",
+    "areaEditions": [
+      "rivoalto/c1100"
+    ],
+    "places": [
+      "basilica-di-san-marco"
+    ],
+    "status": "contested",
+    "text": {
+      "en": "Santa Scolastica burned on 5 April 1106. Tradition puts it at the oratory of the Corte di Santa Scolastica, the 1808 parcel way/4942; Corner thinks it became the sacristy of Santi Filippo e Giacomo. Both sites lie inside other church discs, so the scene draws no volume.",
+      "it": "Santa Scolastica bruciò il 5 aprile 1106. La tradizione la colloca all’oratorio della corte di Santa Scolastica, la particella del 1808 way/4942; Corner ritiene che divenne la sacrestia dei Santi Filippo e Giacomo. Entrambi i siti cadono entro altri dischi, perciò la scena non disegna alcun volume."
+    },
+    "settle": {
+      "en": "A deed before 1208 that names Santa Scolastica with its neighbours.",
+      "it": "Un atto anteriore al 1208 che nomini Santa Scolastica con i suoi confinanti."
+    },
+    "notes": [
+      "research/notes/early/early-1120.md"
+    ]
+  },
+  {
+    "id": "c1120-san-lio-1109",
+    "areaEditions": [
+      "rivoalto/c1100"
+    ],
+    "status": "contested",
+    "text": {
+      "en": "The Badoer who gave Santa Croce in Luprio to the Cluniacs in 1109 was “ecclesie sancti Leonis vicarius”. Corner reads this as the parish of San Leone (San Lio), which the packet marks yes from a later account at c. 1120. It could also be the nunnery of Santi Basso e Leone at Metamauco.",
+      "it": "Il Badoer che nel 1109 donò Santa Croce in Luprio ai cluniacensi era «ecclesie sancti Leonis vicarius». Corner lo intende come la parrocchia di San Leone (San Lio), che il pacchetto segna come certa da fonte tarda per il 1120 circa. Potrebbe anche trattarsi del monastero dei Santi Basso e Leone a Metamauco."
+    },
+    "settle": {
+      "en": "The text of the 1109 gift, or another record of San Lio before 1125.",
+      "it": "Il testo della donazione del 1109, o un’altra attestazione di San Lio anteriore al 1125."
+    },
+    "notes": [
+      "research/notes/early/early-1120.md"
+    ]
+  },
+  {
+    "id": "c1120-corner-documents",
+    "areaEditions": [
+      "northern-lagoon/c1100"
+    ],
+    "places": [
+      "early-murano"
+    ],
+    "status": "source",
+    "text": {
+      "en": "The dates for San Cipriano’s move to Murano (1108–1111), the nuns’ grant of San Servolo (February 1109) and the Carità’s founding (about 1120) were read only in Corner’s Notizie storiche and Dandolo. Corner printed the documents in his Ecclesiae Torcellanae and Ecclesiae Venetae, which were not read.",
+      "it": "Le date del trasferimento di San Cipriano a Murano (1108–1111), della concessione di San Servolo alle monache (febbraio 1109) e della fondazione della Carità (1120 circa) sono state lette solo nelle Notizie storiche di Corner e in Dandolo. Corner stampò i documenti nelle Ecclesiae Torcellanae ed Ecclesiae Venetae, che non sono state lette."
+    },
+    "settle": {
+      "en": "Read Ecclesiae Torcellanae III, pp. 192–194, and Ecclesiae Venetae V, p. 107, and the Carità volume, and compare the dates.",
+      "it": "Leggere Ecclesiae Torcellanae III, pp. 192–194, Ecclesiae Venetae V, p. 107, e il volume sulla Carità, e confrontare le date."
+    },
+    "notes": [
+      "research/notes/early/early-1120.md"
+    ]
+  },
+  {
+    "id": "c1120-san-zaccaria-nuns",
+    "areaEditions": [
+      "rivoalto/c1100"
+    ],
+    "status": "source",
+    "text": {
+      "en": "Only a tourism page says over a hundred nuns of San Zaccaria died in the fire of 1105 or 1106. The annals, Dandolo and Corner’s San Zaccaria chapter say the church and convent burned and name no deaths.",
+      "it": "Solo una pagina turistica dice che oltre cento monache di San Zaccaria morirono nell’incendio del 1105 o 1106. Gli annali, Dandolo e il capitolo di Corner su San Zaccaria dicono che bruciarono chiesa e monastero e non nominano morti."
+    },
+    "settle": {
+      "en": "The chronicle or necrology the tourism page follows.",
+      "it": "La cronaca o il necrologio su cui si basa la pagina turistica."
+    },
+    "notes": [
+      "research/notes/early/early-1120.md"
+    ]
+  }
+]
