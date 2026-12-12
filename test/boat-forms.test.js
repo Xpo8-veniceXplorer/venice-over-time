@@ -149,9 +149,13 @@ test('the ferro is drawn in metal only from a recorded bow iron', () => {
   assert.equal(metal({ ...gondola, bowIron: undefined }), 0)
   const ironed = { ...gondola, bowIron: { heightM: 0.8 } }
   assert.ok(metal(ironed) > 0)
-  // It rises from the stem head at the bow.
-  const { high } = bounds(boatTriangles(ironed).positions)
-  assert.ok(high[2] > gunwaleHeight(gondola, 1) + 0.5)
+  // It rises from the stem head at the bow, its foot set into the stem below the head.
+  const { positions } = boatTriangles(ironed)
+  const bow = []
+  for (let i = 0; i < positions.length; i += 3) if (positions[i] > gondola.lengthM / 2 - 0.5) bow.push(positions[i], positions[i + 1], positions[i + 2])
+  const { high } = bounds(bow)
+  const above = high[2] - gunwaleHeight(gondola, 1)
+  assert.ok(above > 0.5 * 0.8 && above <= 0.8 + 1e-6, 'the ferro’s top stands up to its height above the stem head')
   assert.ok(high[0] > gondola.lengthM / 2 && high[0] < gondola.lengthM / 2 + 0.3)
 })
 
