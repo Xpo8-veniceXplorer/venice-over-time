@@ -6,6 +6,7 @@ import { addCityGardens, cityGardenLayerId } from './city-gardens.js'
 import { addCityCemetery } from './city-cemetery.js'
 import { bridgeDeckZoom, cityGroundFill, cityGroundNearZoom, cityGroundPattern } from './city-ground.js'
 import { bridge1500Filter, bridge1500Stone } from './bridges-1500.js'
+import { todayBridgeFilter } from './today-bridges.js'
 import { periodBridgeEditions } from './bridges-period.js'
 import { appearanceFor, ordinaryWallColour, periodMaterials } from './period-materials.js'
 import { domesticWallPaint } from './domestic-facades.js'
@@ -721,7 +722,7 @@ export function cityStyle(era, { cadastre = false, grade = '', tracings = false 
       source: 'venice',
       'source-layer': 'transportation',
       minzoom: 14,
-      filter: ['all', ['==', ['geometry-type'], 'Polygon'], ['in', ['get', 'class'], ['literal', ['bridge', 'pier']]]],
+      filter: ['all', ['==', ['geometry-type'], 'Polygon'], ['in', ['get', 'class'], ['literal', ['bridge', 'pier']]], todayBridgeFilter],
       paint: {
         'fill-color': ['match', ['get', 'class'], 'pier', paving, bridgeStone],
         // The stone moles and quays mapped as piers are paved like the ground they leave from.
