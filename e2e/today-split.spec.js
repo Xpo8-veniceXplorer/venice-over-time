@@ -18,6 +18,25 @@ for (const era of ['421', 'c1346', '1500', '1846', '1997']) {
   })
 }
 
+test('a slow Today scene announces loading until the city draws', async ({ page }) => {
+  let release
+  const held = new Promise(resolve => { release = resolve })
+  await page.route('**/city/tiles/**', async route => {
+    await held
+    await route.continue()
+  })
+  await page.goto('/?era=today&view=3d', { waitUntil: 'domcontentloaded' })
+  const loading = page.locator('#scene-loading')
+  try {
+    await expect(loading).toBeVisible()
+    await expect(loading).toHaveText('Loading the 3D map…')
+  } finally {
+    release()
+  }
+  await settled(page)
+  await expect(loading).toBeHidden()
+})
+
 test('Today has no split with itself', async ({ page }) => {
   await page.goto('/?era=today&view=3d&split=40')
   await settled(page)

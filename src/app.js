@@ -416,6 +416,7 @@ async function renderMap() {
   $('tools').hidden = pictorial
   $('app').classList.toggle('pictorial', pictorial)
   $('app').classList.toggle('reconstruction', city)
+  $('scene-loading').hidden = !city || (era.id !== 'today' && !state.todaySplit)
   mapStatus('')
   try {
     if (pictorial) {

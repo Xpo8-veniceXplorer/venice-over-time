@@ -1107,6 +1107,27 @@ body:has(#reader:target) #app {
   font-weight: 650;
   font-variant-numeric: tabular-nums;
 }
+#scene-loading {
+  position: absolute;
+  left: 50%;
+  bottom: 48px;
+  transform: translateX(-50%);
+  z-index: 3;
+  margin: 0;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: #fff;
+  color: var(--dark);
+  box-shadow: var(--shadow);
+  font-size: 0.8rem;
+  pointer-events: none;
+  visibility: hidden;
+}
+/* Skip brief tile refreshes and leave failures to the retry message. */
+#geography[aria-busy="true"] ~ #map-status[hidden] + #scene-loading {
+  visibility: visible;
+  transition: visibility 0s 350ms;
+}
 #map-status {
   position: absolute;
   bottom: 27px;
