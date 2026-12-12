@@ -209,3 +209,23 @@ test('the landmark cards write an approximate edition the Italian way', () => {
   assert.ok(height.note.it.includes('riportato al 1729 circa'), height.note.it)
   assert.ok(!height.note.it.includes('c. 1729'), height.note.it)
 })
+
+test('in 1500 and c. 1729 the lagoon covers the whole of the base map’s Ex Poveglia island, not only its OpenStreetMap outline', () => {
+  // The base map's island (a hole in lagoon feature 3049430) is larger than way 23077212, so drawing only the outline
+  // left a ring of today's land round a pool (minor-islands-1500-independent.json, re-check of 134d5e6c4).
+  const tile = new VectorTile(new Pbf(Uint8Array.from(readFileSync(new URL('../public/modern/14/8751/5869.pbf', import.meta.url)))))
+  const lagoon = Array.from({ length: tile.layers.water.length }, (_, index) => tile.layers.water.feature(index))
+    .find(feature => feature.properties.id === 3049430)
+  assert.ok(lagoon)
+  const rings = /** @type {any} */ (lagoon.toGeoJSON(8751, 5869, 14).geometry).coordinates
+  for (const era of ['1500', 'c1729']) {
+    const water = input[era].surfaces.find((/** @type {any} */ item) => item.id === `battery-islands-${era}`)
+    const outlines = water.geometry.coordinates.map((/** @type {number[][][]} */ polygon) => polygon[0])
+    // Ex Poveglia's outline is the first part of the battery water; its mean vertex lies on the island.
+    const centre = /** @type {[number, number]} */ ([0, 1].map(axis => outlines[0].reduce((/** @type {number} */ sum, /** @type {number[]} */ point) => sum + point[axis], 0) / outlines[0].length))
+    const island = rings.slice(1).find((/** @type {number[][]} */ ring) => insideRing(centre, ring))
+    assert.ok(island, era)
+    const outside = island.filter((/** @type {[number, number]} */ point) => !outlines.some((/** @type {number[][]} */ ring) => insideRing(point, ring)))
+    assert.deepEqual(outside, [], era)
+  }
+})

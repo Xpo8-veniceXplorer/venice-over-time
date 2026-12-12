@@ -49,7 +49,7 @@ Each of today’s 176 outlines was compared with the national orthophotos of the
 | Buel del Lovo | 3 | 1 | Two sheds |
 | Isola Tessera | 6 | 5 | One shed |
 
-San Lazzaro’s monastery around its cloister (`island-ctrn-c0bd0d24-82ff-4ade-8d3a-cfa1319b9f0b`) is part of the detailed site, so it takes its own height entry: the 2008 LiDAR eaves proxy of 7.83 m over 567 paired cells, which Today grades C, with the regional catalogue record CRV-A_0001379 for its two and three levels under hipped pantile roofs. The edition already draws Today’s heights, so only its grade and reasoning change. The input can give a building its own height grade but not its own appearance grade, so the monastery’s appearance keeps the edition’s D until the schema allows one; a whole block group would carry an appearance grade, but its storeys of 3.1 m cannot meet the 7.83 m within the 1 m the plan allows for 1997.
+San Lazzaro’s monastery around its cloister (`island-ctrn-c0bd0d24-82ff-4ade-8d3a-cfa1319b9f0b`) is part of the detailed site, so it takes its own height entry: the 2008 LiDAR eaves proxy of 7.83 m over 567 paired cells, which Today grades C, with the regional catalogue record CRV-A_0001379 for its two and three levels under hipped pantile roofs. The edition already draws Today’s heights, so only its grade and reasoning change. Its height entry also carries its own appearance grade, C from the same catalogue record and the orthophotos of 1994 and 2000, and the wall keeps Today’s plain walls with no house façade ([island bake note](islands-bake.md)). A whole block group would also carry an appearance grade, but its storeys of 3.1 m cannot meet the 7.83 m within the 1 m the plan allows for 1997.
 
 ## The modelled bell towers and church
 
