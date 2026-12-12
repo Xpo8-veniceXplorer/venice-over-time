@@ -3,8 +3,9 @@
 // the stroke as the builder's stroke corners, so they swing as the boat moves. Model space as there.
 //
 // A standing rower rows the Venetian way (voga alla veneta): facing the bow, pushing one long oar that rests in a
-// forcola on the gunwale, the blade trailing aft and outboard into the water; the push leans the rower into the oar and
-// sweeps the blade further aft. A seated rower faces aft and pulls one oar or a pair over tholepins.
+// forcola on the gunwale a little ahead, the blade forward and outboard in the water beside the hull; the push leans
+// the rower into the oar and sweeps the blade aft and out. A seated rower faces aft and pulls one oar or a pair over
+// tholepins.
 import { Color } from 'three'
 import { rgb, rod } from './boat-mesh.js'
 
@@ -87,51 +88,98 @@ const sole = (frame, x, at) => clamp(ground(frame, x), frame.deck(at) - 0.12, fr
 const seat = (frame, t) => frame.deck(t) + clamp(0.6 * (frame.gunwale(t) - frame.deck(t)), 0.15, 0.42)
 
 /**
- * The Venetian rower, standing and facing the bow: the forcola on the gunwale at the oar's side, about level with the
- * rower, the oar trailing from the hands over it aft and outboard into the water. At the end of the push the oar has
- * turned about the forcola, the hands forward and out towards it, the body leaning and turned into the oar, and the
- * blade swept aft.
+ * The Venetian rower, standing and facing the bow just aft of the forcola on the gunwale at the oar's side. The oar
+ * runs from the hands, in front of the body, over the forcola and on forward and outboard into the water beside the
+ * hull. At the catch the rower stands upright with the arms bent and the oar at a shallow angle to the keel; the push
+ * carries the hands forward and in, turning the oar about the forcola so that the blade sweeps aft and outboard, and
+ * leans the rower onto the leading foot with the arms out.
  * @param {Builder} builder @param {BoatForm} form @param {HullFrame} frame @param {Person} person @param {Tones} tones
  */
 function standingRower(builder, form, frame, person, tones) {
   const oarSide = person.oarSide ?? -1
   const [x, placed] = place(frame, person)
-  // A rower placed out of reach of the oar's gunwale stands within reach of it.
+  // A rower stands within 0.3 m of the oar's gunwale, near enough to hold the oar close along the hull.
   const edge = oarSide * frame.half(person.at, oarSide)
-  const y = Math.abs(edge - placed) > 0.85 ? edge - oarSide * 0.85 : placed
-  // A gondola's oar is about 4.2 m; others scale with the boat.
-  const length = clamp(2.2 + 0.19 * form.lengthM, 3.4, 6.5)
+  const y = Math.abs(edge - placed) > 0.3 ? edge - oarSide * 0.3 : placed
+  // A gondola's oar is about 4.2 m; others scale with the boat, up to a length one rower can swing close along a hull.
+  const length = clamp(2.2 + 0.19 * form.lengthM, 3.4, 4.5)
   const blade = { half: clamp(0.019 * length, 0.065, 0.1), length: 0.24 * length }
-  // At rest the hands hold the oar in front of the waist, a little towards its side, and the oar leaves them for the
-  // forcola at 55° to the keel; the push turns it about the forcola through up to 30°, sweeping the blade aft, as far
-  // as carries the hands 0.35 m forward.
-  const angle = 55 * Math.PI / 180
-  const grip = [x + 0.42, y + oarSide * 0.12]
-  let t = person.at
-  let [notch, reach] = [[x, y, 0], 0]
-  for (let k = 0; k < 3; k++) {
-    const across = oarSide * (frame.half(t, oarSide) + 0.04)
-    reach = Math.abs(grip[1] - across) / Math.sin(angle)
-    notch = [grip[0] - reach * Math.cos(angle), across, 0]
-    t = clamp(notch[0] / frame.length + 0.5, 0, 1)
-  }
-  const sweep = Math.min(30 * Math.PI / 180, angle - Math.acos(Math.min(1, Math.cos(angle) + 0.35 / reach)))
-  const pushed = [notch[0] + reach * Math.cos(angle - sweep), notch[1] - oarSide * reach * Math.sin(angle - sweep)]
-  // The forcola stands as high as brings the hands to the rower's waist.
-  const feet = ground(frame, x)
-  const tipZ = 0.95 * blade.half
   const handle = 0.3
-  const share = 1.08 * reach / (length - handle - 1.08 * reach)
-  const wanted = (feet + 1.06 + tipZ * share) / (1 + share)
+  const tipZ = 0.95 * blade.half
+  const feet = ground(frame, x)
+  const waist = feet + 1.06
+  // The oar's length in plan, from the hands at the waist to the blade's tip at the water.
+  const plan = Math.sqrt(Math.max(0.25, 1 - ((waist - tipZ) / (length - handle)) ** 2)) * (length - handle)
+  const station = (/** @type {number} */ along) => clamp(along / frame.length + 0.5, 0, 1)
+  /**
+   * The forcola `ahead` of the rower, and the oar at the catch: held just in front of the body, towards the oar's side
+   * but inboard of the forcola, and running from the hands over it. Distances across are towards the oar's side.
+   * @param {number} ahead
+   */
+  const catchAt = ahead => {
+    const t = station(x + ahead)
+    const across = frame.half(t, oarSide) + 0.04
+    const hands = Math.min(oarSide * y + 0.35, across - 0.1)
+    return {
+      t, grip: [x + 0.15, oarSide * hands], notch: [x + ahead, oarSide * across, 0],
+      turn: Math.atan2(across - hands, ahead - 0.15), inboard: Math.hypot(across - hands, ahead - 0.15),
+    }
+  }
+  /**
+   * The oar turned to `turn` about its forcola: how far it reaches anywhere below 2 m beyond the gunwale it lies beside
+   * or, where that is further in, the one at the forcola, as ahead of a narrowing bow; how far its blade's tip does;
+   * and whether it keeps outside the hull's side wherever it is lower than the gunwale.
+   * @param {ReturnType<typeof catchAt>} oar @param {number} turn
+   */
+  const outboard = ({ notch, inboard, t: at }, turn) => {
+    let [most, tip, clear] = [-Infinity, 0, true]
+    for (let k = 0; k <= 12; k++) {
+      const s = (plan - inboard) * k / 12
+      const t = station(notch[0] + s * Math.cos(turn))
+      const z = waist - (waist - tipZ) * (inboard + s) / plan
+      const out = Math.abs(notch[1]) + s * Math.sin(turn)
+      tip = out - Math.max(frame.half(t, oarSide), frame.half(at, oarSide))
+      if (z < 2) most = Math.max(most, tip)
+      if (z < frame.gunwale(t) + 0.1 && out < frame.half(t, oarSide) + 0.05) clear = false
+    }
+    return { most, tip, clear }
+  }
+  // The forcola stands as close ahead of the rower, from 0.4 m to a metre, as lets the oar at the catch lie along the
+  // hull clear of its side with the blade's tip within about 0.7 m of it; failing that, where the tip lies closest.
+  const furthest = Math.max(0.4, Math.min(1, frame.x(0.97) - x))
+  let [oar, best] = [catchAt(0.4), Infinity]
+  for (let ahead = 0.4; ahead <= furthest + 1e-9; ahead += 0.05) {
+    const candidate = catchAt(ahead)
+    const { tip, clear } = outboard(candidate, candidate.turn)
+    const score = clear ? tip : tip + 10
+    if (score < best) [oar, best] = [candidate, score]
+    if (clear && tip <= 0.7) break
+  }
+  const { t, grip, notch, turn: angle, inboard } = oar
+  // The push turns the oar through up to 30°, carrying the hands forward and in and the blade aft and out, as far as
+  // keeps it within 1.4 m of the gunwale and clear of the hull and carries the hands no more than 0.5 m forward.
+  const degree = Math.PI / 180
+  const hands = (/** @type {number} */ turn) => [notch[0] - inboard * Math.cos(turn), notch[1] - oarSide * inboard * Math.sin(turn)]
+  let turned = angle
+  while (turned < angle + 30 * degree) {
+    const next = turned + degree
+    const { most, clear } = outboard(oar, next)
+    if (most > 1.4 || !clear || hands(next)[0] - grip[0] > 0.5) break
+    turned = next
+  }
+  const pushed = hands(turned)
+  // The forcola stands as high as brings the hands to the rower's waist.
+  const share = 1.08 * inboard / (length - handle - 1.08 * inboard)
+  const wanted = (waist + tipZ * share) / (1 + share)
   notch[2] = clamp(wanted, frame.gunwale(t) + 0.25, frame.gunwale(t) + 0.9)
   forcola(builder, frame, t, notch, oarSide, tones.post)
 
   const rest = oarLine(notch, grip, length - handle, tipZ)
   const stroke = oarLine(notch, pushed, length - handle, tipZ)
-  const oar = (/** @type {ReturnType<typeof oarLine>} */ line) => oarPose(line, handle, blade)
-  drawOar(builder, oar(rest), oar(stroke), tones.oar, 0.032)
+  const pose = (/** @type {ReturnType<typeof oarLine>} */ line) => oarPose(line, handle, blade)
+  drawOar(builder, pose(rest), pose(stroke), tones.oar, 0.032)
 
-  // The foot away from the oar leads; the hand nearer the forcola holds the oar lower down.
+  // The foot away from the oar leads; the hand nearer the forcola holds the oar further along it.
   const lead = -oarSide
   const foot = (/** @type {number} */ forward, /** @type {number} */ across) => {
     const point = [x + forward, y + across]
@@ -144,9 +192,9 @@ function standingRower(builder, form, frame, person, tones) {
   }
   const pelvis = (/** @type {number} */ forward, /** @type {number} */ across, /** @type {number} */ drop) =>
     [x + forward, y + across, feet + pelvisHeight - drop]
-  const restBody = body({ pelvis: pelvis(0.02, 0, 0.02), heading: 0, lean: 0.1, turn: oarSide * 0.2, feet: feetAt, hands: handsOn(rest), reach: true })
+  const restBody = body({ pelvis: pelvis(0, 0, 0.02), heading: 0, lean: 0.05, turn: oarSide * 0.2, feet: feetAt, hands: handsOn(rest), reach: true })
   // The push carries the rower's weight forward onto the leading foot and across after the hands.
-  const strokeBody = body({ pelvis: pelvis(0.2, (pushed[1] - grip[1]) / 2, 0.06), heading: 0, lean: 0.28, turn: oarSide * 0.3, feet: feetAt,
+  const strokeBody = body({ pelvis: pelvis(0.12, (pushed[1] - grip[1]) / 2, 0.06), heading: 0, lean: 0.3, turn: oarSide * 0.15, feet: feetAt,
     hands: handsOn(stroke), reach: true })
   drawBody(builder, restBody, strokeBody, tones)
 }

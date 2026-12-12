@@ -41,18 +41,51 @@ const moves = (/** @type {{rest: number[][], stroke: number[][]}} */ { rest, str
   rest.some((corner, k) => corner.some((value, axis) => Math.abs(value - stroke[k][axis]) > 1e-9))
 /** The lowest corner. @param {number[][]} corners */
 const lowest = corners => corners.reduce((low, corner) => corner[2] < low[2] ? corner : low)
+/**
+ * The corners of the triangles painted a colour, at rest or at the end of the stroke.
+ * @param {ReturnType<typeof createBuilder>} built @param {string} hex @param {'rest' | 'stroke'} [pose]
+ */
+const painted = (built, hex, pose = 'rest') => triangles(built).filter((_, i) =>
+  rgb(hex).every((value, k) => Math.abs(built.colours[i * 9 + k] - value) < 1e-6)).flatMap(item => item[pose])
+// The oar's and the forcola's colours.
+const [oarColour, postColour] = ['#a3825a', '#5a3c27']
 
-test('a standing rower’s blade reaches the water aft and outboard, and sweeps further aft at the end of the stroke', () => {
-  const frame = hullFrame(gondola)
-  for (const oarSide of [-1, 1]) {
-    const person = { at: 0.12, side: -0.35 * oarSide, pose: 'oar', oarSide }
-    const all = triangles(crewOf(gondola, [person]))
-    const rest = lowest(all.flatMap(({ rest }) => rest))
-    const stroke = lowest(all.flatMap(({ stroke }) => stroke))
-    assert.ok(Math.abs(rest[2]) < 0.03 && Math.abs(stroke[2]) < 0.03, 'the blade’s tip is at the water')
-    assert.ok(rest[0] < frame.x(person.at), 'the blade trails aft')
-    assert.ok(Math.sign(rest[1]) === oarSide && Math.abs(rest[1]) > frame.half(0.12, oarSide) + 0.5, 'outboard on the oar side')
-    assert.ok(stroke[0] < rest[0] - 0.3, 'swept aft by the stroke')
+// Every standing rower of the 1846 boats rowed the Venetian way, with the oar and forcola drawn for each alone.
+const venetian = ['gondola', 'gondola-felze', 'sandolo', 'topo', 'peata'].flatMap(id => {
+  const form = find('1846.json ' + id)
+  const frame = hullFrame(form)
+  const station = (/** @type {number} */ x) => Math.min(1, Math.max(0, x / frame.length + 0.5))
+  return form.crew.filter((/** @type {{pose: string}} */ person) => person.pose === 'oar').map((/** @type {any} */ person) => {
+    const built = crewOf(form, [person])
+    const post = painted(built, postColour)
+    const forcola = post.reduce((sum, corner) => sum + corner[0], 0) / post.length
+    return {
+      where: id + ' at ' + person.at, frame, station, side: person.oarSide ?? -1, forcola,
+      rest: painted(built, oarColour, 'rest'), stroke: painted(built, oarColour, 'stroke'),
+    }
+  })
+})
+
+test('a standing rower’s blade lies in the water ahead of the forcola, and the push sweeps it aft', () => {
+  assert.equal(venetian.length, 8)
+  for (const { where, forcola, rest, stroke } of venetian) {
+    const [tip, swept] = [lowest(rest), lowest(stroke)]
+    const halfway = lowest(rest.map((corner, k) => corner.map((value, axis) => (value + stroke[k][axis]) / 2)))
+    assert.ok(Math.abs(tip[2]) < 0.03 && Math.abs(halfway[2]) < 0.03, where + ': the blade’s tip at the water, and halfway through the push')
+    assert.ok(tip[0] > forcola + 1 && swept[0] > forcola + 1, where + ': the blade ahead of the forcola')
+    assert.ok(swept[0] < tip[0] - 0.2, where + ': swept aft ' + (tip[0] - swept[0]).toFixed(2) + ' m by the push')
+  }
+})
+
+test('a standing rower’s oar reaches at most 1.5 m beyond the gunwale below 2 m, and never into the hull', () => {
+  for (const { where, frame, station, side, forcola, rest, stroke } of venetian) {
+    for (const [x, y, z] of [...rest, ...stroke]) {
+      const t = station(x)
+      // Beyond the gunwale it lies beside or, ahead of a narrowing bow, the one it crosses at the forcola.
+      const gunwale = Math.max(frame.half(t, side), frame.half(station(forcola), side))
+      if (z < 2) assert.ok(side * y - gunwale <= 1.5, where + ': ' + (side * y - gunwale).toFixed(2) + ' m beyond the gunwale')
+      if (t > 0 && t < 1 && z < frame.gunwale(t)) assert.ok(side * y >= frame.half(t, side), where + ': inside the hull')
+    }
   }
 })
 
@@ -116,9 +149,6 @@ test('a standing figure stands on the deck where its record places it, about 1.7
 test('a figure wears a cap and a sash only where its record gives their colours, and no hat', () => {
   const frame = hullFrame(gondola)
   const [cap, sash, hair] = ['#a3332b', '#2f5d8a', '#2a221c']
-  /** The corners of the triangles painted a colour. @param {ReturnType<typeof createBuilder>} built @param {string} hex */
-  const painted = (built, hex) => triangles(built).filter((_, i) =>
-    rgb(hex).every((value, k) => Math.abs(built.colours[i * 9 + k] - value) < 1e-6)).flatMap(({ rest }) => rest)
   const [at, side] = [0.45, 0.2]
   const [y, feet] = [side * frame.half(at, 1), frame.deck(at)]
   const highest = (/** @type {number[][]} */ corners) => Math.max(...corners.map(corner => corner[2]))
