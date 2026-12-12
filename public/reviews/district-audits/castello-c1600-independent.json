@@ -3,15 +3,15 @@
   "edition": "c1600",
   "key": "castello/c1600",
   "stage": "independent",
-  "status": "failed",
-  "reviewer": "Independent final evidence review · Castello",
-  "date": "2026-12-11",
+  "status": "passed",
+  "reviewer": "Independent c. 1600 final re-check · Castello (Claude Opus 5.5)",
+  "date": "2026-12-12",
   "note": {
-    "en": "Re-check of 9948fb00f failed on one feature. The twelve sampled cards now give the carry-back reasoning, San Francesco di Paola is a works site, open water has no height and Rio de Castelo’s appearance is C. c. 1600 walls overlap the Fondamente Nove band by 1 m² instead of 352 m². But the band itself, the 1500 water polygon redrawn as reclaimed ground, runs about 120 m past the quay that c. 1729 and Today draw. Some 39,500 m² of ground lies in the open lagoon off Castello, and 112,300 m² along the whole band. That is 1 of 72 sampled attributes, but not a nit, so the coordinator decides.",
-    "it": "La riverifica di 9948fb00f non è superata per un elemento. Le dodici schede del campione danno ora il ragionamento sul riporto, San Francesco di Paola è un cantiere, l’acqua libera non ha altezza e l’aspetto del rio de Castelo è C. I muri del 1600 circa si sovrappongono alla fascia delle Fondamente Nove per 1 m² anziché 352 m². Ma la fascia stessa, il poligono d’acqua del 1500 ridisegnato come terreno di bonifica, si spinge circa 120 m oltre la fondamenta che il 1729 circa e Oggi disegnano. Circa 39.500 m² di terreno stanno in laguna aperta davanti a Castello, e 112.300 m² lungo l’intera fascia. È 1 attributo su 72 del campione, ma non un rilievo minore, perciò decide il coordinamento."
+    "en": "Passed on the final re-check of 357227f09. The one remaining failure, the Fondamente Nove band, is fixed: it is now the 1500 lagoon polygon less the water that c. 1729 or Today draws, 96,901 m², of which 41,238 m² lie in Castello, and at four longitudes from 12.338 to 12.3465 it ends on the c. 1729 quay, where it ran 117–125 m beyond it. Only 67 m² lies outside every production area, against 112,303 m²; the rii that reach the quay stay open; and c. 1600 walls touch the band by 2.4 m² of slivers. The rest of the sample stands: 0 of 72 sampled attributes fail.",
+    "it": "Superata alla riverifica finale di 357227f09. L’unico difetto residuo, la fascia delle Fondamente Nove, è corretto: la fascia è ora il poligono lagunare del 1500 meno l’acqua che il 1729 circa o Oggi disegnano, 96.901 m², di cui 41.238 m² in Castello, e a quattro longitudini fra 12,338 e 12,3465 termina sulla fondamenta del 1729 circa, mentre prima la superava di 117–125 m. Solo 67 m² stanno fuori da ogni area di produzione, contro 112.303 m²; i rii che raggiungono la fondamenta restano aperti; e i muri del 1600 circa toccano la fascia per 2,4 m² di margini. Il resto del campione resta valido: 0 attributi su 72 del campione non superano la verifica."
   },
   "record": "/reviews/district-audits/castello-c1600-independent.json",
-  "reviewedHead": "9948fb00f480c2f83c6d0e21bd46310bfb43b5af",
+  "reviewedHead": "357227f098145bfb2aff38f44bb5a44f743a579b",
   "rechecks": [
     {
       "round": 2,
@@ -608,6 +608,148 @@
         }
       },
       "decision": "failed"
+    },
+    {
+      "round": 3,
+      "date": "2026-12-12",
+      "reviewer": "Independent c. 1600 final re-check · Castello (Claude Opus 5.5)",
+      "reviewedHead": "357227f098145bfb2aff38f44bb5a44f743a579b",
+      "previousHead": "9948fb00f480c2f83c6d0e21bd46310bfb43b5af",
+      "bakedHead": "8ec876fa0886535b861bd61f6c371e60a778aaaa",
+      "commitsReviewed": [
+        "8ec876fa0",
+        "bc54866ab",
+        "357227f09"
+      ],
+      "method": {
+        "en": "Final re-check after the coordinator’s ruling on round 2, under the plan’s rule to fix what failed, not the batch. I re-checked only R2-F1, the Fondamente Nove band, and the changes in 8ec876fa0 that touch it. The rest of the earlier sample stands and no new sample was drawn. I read the code at 357227f09 in a separate checkout. 8ec876fa0 holds every fix; the merge of origin/main in bc54866ab adds the c. 1729–1997 bridge layer, which draws nothing at c. 1600, and 357227f09 changes only a gap and the research note. I measured public/city/revisions.geojson, the z14 modern water (scripts/modern-water.mjs), the c. 1600 and c. 1729 shore tiles and the unbuffered z16 city tiles with shapely in UTM 33N, ran test/period_city_c1600_test.py, re-ran scripts/boats.mjs c1600, built the atlas, served it on 127.0.0.1 and opened it in headless Chromium at the fixed review cameras and at the earlier round’s targeted views, with every request outside the local server blocked.",
+        "it": "Riverifica finale dopo la decisione del coordinamento sul secondo giro, secondo la regola del piano di correggere ciò che non ha superato la verifica e non l’intero lotto. Ho ricontrollato solo R2-F1, la fascia delle Fondamente Nove, e le modifiche di 8ec876fa0 che la riguardano. Il resto del campione precedente resta valido e non è stato estratto un nuovo campione. Ho letto il codice di 357227f09 in una copia separata. 8ec876fa0 contiene tutte le correzioni; l’unione di origin/main in bc54866ab aggiunge lo strato dei ponti del 1729–1997, che nel 1600 circa non disegna nulla, e 357227f09 cambia solo una lacuna e la nota di ricerca. Ho misurato con shapely in UTM 33N public/city/revisions.geojson, l’acqua moderna a z14 (scripts/modern-water.mjs), le tessere di riva del 1600 circa e del 1729 circa e le parti prive di margine delle tessere della città a z16, eseguito test/period_city_c1600_test.py, rieseguito scripts/boats.mjs c1600, compilato l’atlante, l’ho servito su 127.0.0.1 e l’ho aperto in Chromium headless dalle inquadrature fisse di verifica e da quelle mirate del giro precedente, bloccando ogni richiesta esterna al server locale."
+      },
+      "results": [
+        {
+          "id": "R2-F1",
+          "feature": "fondamente-nove-sacche-filled-site-c1600",
+          "attributes": [
+            "footprint"
+          ],
+          "result": "pass",
+          "measurements": {
+            "bandAreaM2": 96901,
+            "bandAreaM2At9948fb00f": 215961,
+            "bandInCastelloM2": 41238,
+            "bandInCannaregioM2": 55595,
+            "bandOutsideEveryProductionAreaM2": 67.1,
+            "bandOnTodayWaterM2": 15.5,
+            "bandOnC1729PeriodWaterM2": 0,
+            "symmetricDifferenceFrom1500PolygonLessWaterM2": 33,
+            "northEdgeLatitude": {
+              "12.3380": {
+                "band": 45.44448,
+                "c1729AndTodayLand": 45.44448,
+                "1500Polygon": 45.44558
+              },
+              "12.3420": {
+                "band": 45.44224,
+                "c1729AndTodayLand": 45.44224,
+                "1500Polygon": 45.44337
+              },
+              "12.3450": {
+                "band": 45.44056,
+                "c1729AndTodayLand": 45.44056,
+                "1500Polygon": 45.44165
+              },
+              "12.3465": {
+                "band": 45.43974,
+                "c1729AndTodayLand": 45.43974,
+                "1500Polygon": 45.44079
+              }
+            },
+            "beyondQuayM": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "beyondQuayMAt9948fb00f": [
+              122,
+              125,
+              122,
+              117
+            ],
+            "c1600ShoreOffC1729ShoreM": 0,
+            "shoreLengthComparedM": 15044,
+            "riiInsideCityM2": 6825,
+            "c1600WallsOnThoseRiiM2": 0,
+            "c1600WallsInBandM2": 2.36,
+            "largestWallInBandM2": 0.79,
+            "restoredUnits": 33,
+            "restoredUnitsMaxOverlapWithAnotherWallM2": 0.04
+          },
+          "detail": {
+            "en": "The band is now fondamente-nove-sacche-filled-before less the water that c. 1729 or Today draws, as sites() in scripts/period_city/c1600.py takes it, and its geometry matches that difference to 33 m². It covers 96,901 m² in UTM 33N (the commit’s 96,666 m² is the bake’s own projection): 41,238 m² in Castello, 55,595 m² in Cannaregio and 67 m² outside every production area, against 112,303 m². At 12.338, 12.342, 12.345 and 12.3465 its northern edge lies on the northern edge of the c. 1729 and Today land, 0 m beyond, where it ran 117–125 m beyond, and the c. 1600 shore tiles match c. 1729’s within 2 m along the whole quay. It overlaps today’s water by 15.5 m² along 3 km of edge, at the precision of the z14 water tiles. The 6,825 m² of rii inside the city that cross the 1500 polygon are open: no c. 1600 ground or wall covers them, and they read as water to the quay in plan and from the oblique views. c. 1600 walls touch the band by 2.36 m² in all, slivers of 0.79 m² or less. The 33 units of gaveWay.early still draw only their 1500 run at c. 1600, overlapping another c. 1600 wall by 0.04 m² at most, and the cut, early, nested and water lists of gaveWay are unchanged from 9948fb00f. The Baked test and the other 34 tests of test/period_city_c1600_test.py pass.",
+            "it": "La fascia è ora fondamente-nove-sacche-filled-before meno l’acqua che il 1729 circa o Oggi disegnano, come la calcola sites() in scripts/period_city/c1600.py, e la sua geometria coincide con quella differenza entro 33 m². Misura 96.901 m² in UTM 33N (i 96.666 m² del commit sono nella proiezione della cottura): 41.238 m² in Castello, 55.595 m² in Cannaregio e 67 m² fuori da ogni area di produzione, contro 112.303 m². A 12,338, 12,342, 12,345 e 12,3465 il suo margine nord coincide con quello del terreno del 1729 circa e di Oggi, 0 m oltre, mentre prima lo superava di 117–125 m, e le tessere di riva del 1600 circa coincidono con quelle del 1729 circa entro 2 m lungo tutta la fondamenta. Si sovrappone all’acqua odierna per 15,5 m² su 3 km di margine, alla precisione delle tessere d’acqua a z14. I 6.825 m² di rii dentro la città che attraversano il poligono del 1500 sono aperti: nessun terreno o muro del 1600 circa li copre, e in pianta e dalle vedute oblique si leggono come acqua fino alla fondamenta. I muri del 1600 circa toccano la fascia per 2,36 m² in tutto, margini di 0,79 m² o meno. Le 33 unità di gaveWay.early disegnano ancora nel 1600 circa solo il loro tratto del 1500, sovrapponendosi a un altro muro del 1600 circa per 0,04 m² al massimo, e gli elenchi cut, early, nested e water di gaveWay sono invariati rispetto a 9948fb00f. Il test Baked e gli altri 34 test di test/period_city_c1600_test.py sono superati."
+          }
+        },
+        {
+          "feature": "c1600 boats",
+          "attributes": [
+            "position"
+          ],
+          "result": "pass",
+          "detail": {
+            "en": "At this head public/city/boats/c1600.json reproduces byte for byte from scripts/boats.mjs, and research/data/boats/c1600.json is unchanged since 7eb2636d8. Its 2,597 boats are gondolas, barche and burchi, with no ship or galley, and the counts keep the record’s densities: 2.3, 1.8 and 1.7 moored per 100 m of rio, canal and open bank (1,842 of 80,084 m, 201 of 11,176 m, 325 of 19,140 m) and 115, 48 and 66 under way. Every boat lies wholly on the water c. 1600 paints (datedGround of scripts/shore-tiles.mjs over the z14 modern water) once seams of 2–4 cm between the tiles and the painted rii are closed; before closing, the largest part off the water is 0.34 m², a strip 4 cm wide. No boat lies on the band, no two overlap, and none of the 79 boats new or moved since 9948fb00f touches a c. 1600 wall.",
+            "it": "A questo commit public/city/boats/c1600.json si riproduce identico byte per byte con scripts/boats.mjs, e research/data/boats/c1600.json è invariato da 7eb2636d8. Le sue 2.597 barche sono gondole, barche e burchi, senza navi né galee, e i conteggi seguono le densità della scheda: 2,3, 1,8 e 1,7 ormeggiate ogni 100 m di riva di rio, di canale e di acqua aperta (1.842 su 80.084 m, 201 su 11.176 m, 325 su 19.140 m) e 115, 48 e 66 in navigazione. Ogni barca sta interamente sull’acqua che il 1600 circa dipinge (datedGround di scripts/shore-tiles.mjs sull’acqua moderna a z14), una volta chiuse le giunture di 2–4 cm fra le tessere e i rii dipinti; prima della chiusura la parte maggiore fuori dall’acqua è di 0,34 m², una striscia larga 4 cm. Nessuna barca sta sulla fascia, nessuna si sovrappone a un’altra, e nessuna delle 79 barche nuove o spostate dopo 9948fb00f tocca un muro del 1600 circa."
+          }
+        }
+      ],
+      "remainingFailures": [],
+      "nits": [],
+      "observations": [
+        {
+          "en": "cannaregio/c1600 holds the larger part of the band, 55,595 m², and its own record carries this re-check.",
+          "it": "cannaregio/c1600 contiene la parte maggiore della fascia, 55.595 m², e il suo record riporta questa riverifica."
+        }
+      ],
+      "score": {
+        "originalSampledAttributes": 72,
+        "failedNow": 0,
+        "remainingFailuresOutsideSample": 0,
+        "failureRateAgainstSample": 0,
+        "threshold": 0.02,
+        "note": {
+          "en": "R2-F1 is fixed and no fixed feature fails, so the area–edition passes.",
+          "it": "R2-F1 è corretto e nessun elemento corretto dà esito negativo, perciò l’area–edizione è superata."
+        }
+      },
+      "visual": {
+        "browser": "Chromium 159.0.8154.6 headless via Playwright",
+        "viewport": {
+          "width": 1280,
+          "height": 800
+        },
+        "pageLoads": 12,
+        "consoleErrors": 0,
+        "pageErrors": 0,
+        "failedRequests": 0,
+        "externalRequests": 0,
+        "cameraPaths": [
+          "/?era=c1600&place=arsenale&view=3d&cam=12.3528%2C45.4355%2C14.3%2C35%2C88",
+          "/?era=c1600&place=arsenale&view=3d&cam=12.3414%2C45.43433%2C16.6%2C52%2C5",
+          "/?era=c1600&place=arsenale&view=3d&cam=12.3415%2C45.442%2C16.2%2C0%2C0",
+          "/?era=c1729&place=arsenale&view=3d&cam=12.3415%2C45.442%2C16.2%2C0%2C0",
+          "/?era=1500&place=arsenale&view=3d&cam=12.3415%2C45.442%2C16.2%2C0%2C0",
+          "/?era=c1600&place=arsenale&view=3d&cam=12.3455%2C45.4425%2C16.6%2C55%2C200",
+          "/?era=c1729&place=arsenale&view=3d&cam=12.3455%2C45.4425%2C16.6%2C55%2C200",
+          "/?era=c1600&place=arsenale&view=3d&cam=12.345%2C45.4416%2C17.4%2C55%2C200",
+          "/?era=c1600&place=madonna-dell-orto&view=3d&cam=12.338%2C45.4452%2C16.6%2C55%2C190",
+          "/?era=c1729&place=madonna-dell-orto&view=3d&cam=12.338%2C45.4452%2C16.6%2C55%2C190"
+        ],
+        "note": {
+          "en": "In plan the bare band ends on the same quay line as c. 1729, with the rii crossing it open to the lagoon; from the oblique views its lagoon edge is the c. 1729 quay, with boats moored along it and none on the ground. No console error, page error, failed request or request outside the local server in any view. Screenshots stayed outside the checkout.",
+          "it": "In pianta la fascia nuda termina sulla stessa linea di fondamenta del 1729 circa, con i rii che la attraversano aperti verso la laguna; dalle vedute oblique il suo margine lagunare è la fondamenta del 1729 circa, con barche ormeggiate lungo di essa e nessuna sul terreno. Nessun errore di console o di pagina, nessuna richiesta fallita o esterna al server locale in alcuna inquadratura. Le schermate sono rimaste fuori dalla copia di lavoro."
+        }
+      },
+      "decision": "passed"
     }
   ],
   "method": {
@@ -2821,12 +2963,12 @@
     "research/data/period-city/tile-evidence.json": "4f3a919b588031217a79895fd216a188989ef2c1"
   },
   "registryEntry": {
-    "status": "failed",
-    "reviewer": "Independent c. 1600 re-check · Castello",
+    "status": "passed",
+    "reviewer": "Independent c. 1600 final re-check · Castello (Claude Opus 5.5)",
     "date": "2026-12-12",
     "note": {
-      "en": "Re-check of 9948fb00f failed on one feature. The twelve sampled cards now give the carry-back reasoning, San Francesco di Paola is a works site, open water has no height and Rio de Castelo’s appearance is C. c. 1600 walls overlap the Fondamente Nove band by 1 m² instead of 352 m². But the band itself, the 1500 water polygon redrawn as reclaimed ground, runs about 120 m past the quay that c. 1729 and Today draw. Some 39,500 m² of ground lies in the open lagoon off Castello, and 112,300 m² along the whole band. That is 1 of 72 sampled attributes, but not a nit, so the coordinator decides.",
-      "it": "La riverifica di 9948fb00f non è superata per un elemento. Le dodici schede del campione danno ora il ragionamento sul riporto, San Francesco di Paola è un cantiere, l’acqua libera non ha altezza e l’aspetto del rio de Castelo è C. I muri del 1600 circa si sovrappongono alla fascia delle Fondamente Nove per 1 m² anziché 352 m². Ma la fascia stessa, il poligono d’acqua del 1500 ridisegnato come terreno di bonifica, si spinge circa 120 m oltre la fondamenta che il 1729 circa e Oggi disegnano. Circa 39.500 m² di terreno stanno in laguna aperta davanti a Castello, e 112.300 m² lungo l’intera fascia. È 1 attributo su 72 del campione, ma non un rilievo minore, perciò decide il coordinamento."
+      "en": "Passed on the final re-check of 357227f09. The one remaining failure, the Fondamente Nove band, is fixed: it is now the 1500 lagoon polygon less the water that c. 1729 or Today draws, 96,901 m², of which 41,238 m² lie in Castello, and at four longitudes from 12.338 to 12.3465 it ends on the c. 1729 quay, where it ran 117–125 m beyond it. Only 67 m² lies outside every production area, against 112,303 m²; the rii that reach the quay stay open; and c. 1600 walls touch the band by 2.4 m² of slivers. The rest of the sample stands: 0 of 72 sampled attributes fail.",
+      "it": "Superata alla riverifica finale di 357227f09. L’unico difetto residuo, la fascia delle Fondamente Nove, è corretto: la fascia è ora il poligono lagunare del 1500 meno l’acqua che il 1729 circa o Oggi disegnano, 96.901 m², di cui 41.238 m² in Castello, e a quattro longitudini fra 12,338 e 12,3465 termina sulla fondamenta del 1729 circa, mentre prima la superava di 117–125 m. Solo 67 m² stanno fuori da ogni area di produzione, contro 112.303 m²; i rii che raggiungono la fondamenta restano aperti; e i muri del 1600 circa toccano la fascia per 2,4 m² di margini. Il resto del campione resta valido: 0 attributi su 72 del campione non superano la verifica."
     },
     "record": "/reviews/district-audits/castello-c1600-independent.json"
   }
