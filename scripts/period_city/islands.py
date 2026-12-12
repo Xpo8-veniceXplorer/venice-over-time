@@ -425,6 +425,8 @@ ROOF_NOTE = ('The roof is generated from the outline and the façade from the bu
 OPEN_ROOF_NOTE = (' That outline is tagged as a roof on open sides (building=roof), such as a waterbus-stop shelter, but the island stock draws every outline with closed walls, so the façade is a placeholder, graded D.',
                   ' Quella sagoma è indicata come copertura su lati aperti (building=roof), per esempio la pensilina di un imbarcadero, ma lo stock delle isole disegna ogni sagoma con muri chiusi, perciò la facciata è un segnaposto, con grado D.')
 
+MODEL_REMNANT_NOTE = (' That outline is the church that a detailed site’s model draws, so the part left beside the model’s plan, such as a portico or an annex, takes no type from it: its closed walls are a placeholder, graded D.',
+                      ' Quella sagoma è la chiesa che il modello di un sito di dettaglio disegna, perciò la parte rimasta accanto alla pianta del modello, come un portico o un annesso, non ne prende il tipo: i suoi muri chiusi sono un segnaposto, con grado D.')
 
 def today_record(evidence, props):
     """The evidence key of a Today island wall: the height reasoning, with the outline reasoning per attribute."""
@@ -455,6 +457,8 @@ def today_record(evidence, props):
                           'osm-height': ['osm-islands-2026-12-11'], 'osm-levels': ['osm-islands-2026-12-11']}[method]
     roof = {'en': ROOF_NOTE[0], 'it': ROOF_NOTE[1]}
     appearance = {'en': ROOF_NOTE[0] + OPEN_ROOF_NOTE[0], 'it': ROOF_NOTE[1] + OPEN_ROOF_NOTE[1]} if props.get('openRoof') else roof
+    if props.get('modelRemnant'):
+        appearance = {'en': ROOF_NOTE[0] + MODEL_REMNANT_NOTE[0], 'it': ROOF_NOTE[1] + MODEL_REMNANT_NOTE[1]}
     sources = {attribute: footprint_sources for attribute in ('position', 'footprint', 'date')}
     sources.update(height=height_sources, roof=['osm-islands-2026-12-11'], appearance=['osm-islands-2026-12-11'])
     # The card is headed by the record's kind, so a named building with its own dated height is not called ordinary.

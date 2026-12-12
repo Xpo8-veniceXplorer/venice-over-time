@@ -31,7 +31,8 @@ def mapped(tags):
 
 
 def surveyed(match=None, iou=0.0, container=None):
-    return dict(geometry=box(0, 0, 10, 10), source='ctrn', iou=iou, match=match, container=container, method='storey-rule')
+    return dict(geometry=box(0, 0, 10, 10), source='ctrn', ctrn='survey-1', iou=iou, match=match, container=container,
+                method='storey-rule')
 
 
 class AppearanceGrade(unittest.TestCase):
@@ -88,6 +89,8 @@ class OpenRoof(unittest.TestCase):
 LON, LAT = 12.37, 45.41
 # The Ottagono Alberoni rampart's survey outline, under trees or open in every orthophoto since 1994.
 OTTAGONO = 'b8d364fe-5910-45b4-b2e5-1f34d7c00a7c'
+# The Torcello cathedral's survey footprint, whose church outline the cathedral model draws; what is left is its portico.
+CATHEDRAL_REMNANT = 'e55fecc1-d72b-4b70-b856-4efb5776c127'
 
 
 def square(east, north, side):
@@ -125,6 +128,7 @@ class DatedHeights(unittest.TestCase):
             ('house-with-lidar', square(400, 0, 20), dict(building='yes')),
             ('canopy', square(500, 0, 20), dict(building='roof', name='Burano')),
             (OTTAGONO, square(600, 0, 20), None),
+            (CATHEDRAL_REMNANT, square(700, 0, 30), dict(building='church')),
         )
         # The 2008 proxy over each building: a low part of the two hotels, as on the Lido.
         readings = {EXCELSIOR: 6.54, DES_BAINS: 6.91, 'house-with-lidar': 8.2}
@@ -170,6 +174,13 @@ class DatedHeights(unittest.TestCase):
         self.assertNotIn(OTTAGONO, self.walls)
         self.assertEqual(self.summary['lido']['drawnWalls'], len(self.walls))
         self.assertIn('orthophoto', stock.ABSENT['island-ctrn-' + OTTAGONO])
+
+
+    def test_what_a_site_model_leaves_of_its_church_s_footprint_takes_no_type_from_it(self):
+        wall = self.walls[CATHEDRAL_REMNANT]
+        self.assertEqual((wall['kind'], wall['grades']['appearance']), ('church', 'D'))
+        self.assertIs(wall['modelRemnant'], True)
+        self.assertNotIn('modelRemnant', self.walls[EXCELSIOR])
 
 
 if __name__ == '__main__':

@@ -162,6 +162,10 @@ test('named Lido buildings take their dated heights Today, and roof-only outline
   assert.deepEqual(byArea, { murano: 15, 'burano-torcello': 13, 'sant-erasmo': 2, lido: 4, 'minor-islands': 2 })
   // The Ottagono Alberoni rampart's survey outline carries no roof on any orthophoto since 1994 (minor-islands-1997-independent.json).
   assert.equal(wall('island-ctrn-b8d364fe-5910-45b4-b2e5-1f34d7c00a7c'), undefined)
+  // What the Torcello cathedral and Santi Maria e Donato models leave of the footprints their church outlines typed.
+  for (const id of ['island-ctrn-e55fecc1-d72b-4b70-b856-4efb5776c127', 'island-ctrn-d993b7d3-b36b-4544-a02e-33a29f6fb9ec']) {
+    assert.deepEqual([wall(id).kind, wall(id).grades.appearance, wall(id).modelRemnant], ['church', 'D', true], id)
+  }
   // The summary counts the stock's own height methods.
   const summary = read('research/data/period-city/island-stock-summary.json')
   for (const id of islandIds) {

@@ -69,6 +69,15 @@ ABSENT = {
     '1994, a roofless pale band running past the outline on those of 2000 and 2006, no clear roof on that of 2012 and bare '
     'ground on that of 2024 (minor-islands-1997-independent.json).',
 }
+# Survey footprints that took their type from the outline of a church a detailed site's model draws, by stock ID, with
+# what is left of them. The model draws the church, so the part beside its plan is another building, such as a portico or
+# an annex, and takes no type from that outline: appearance D (research/notes/city/islands-bake.md).
+MODEL_REMNANTS = {
+    'island-ctrn-e55fecc1-d72b-4b70-b856-4efb5776c127': 'Torcello cathedral: its portico and annexes, beside the cathedral '
+    'and Santa Fosca models (burano-torcello-today-independent.json).',
+    'island-ctrn-d993b7d3-b36b-4544-a02e-33a29f6fb9ec': 'Santi Maria e Donato, Murano: the part of a footprint typed by the '
+    'church outline that is left beside the church model.',
+}
 # Buildings whose height a dated or printed source gives, or lets be reasoned by type, by stock ID: the height the Lido's
 # dated input gives each from 1913 or c. 1729 to 1997, in place of a LiDAR proxy that reads a low part, a storey count
 # that conflicts with a dated description, or the storey rule (research/notes/city/islands-bake.md). It comes before
@@ -371,13 +380,14 @@ def grades(row):
     city's own Today outlines: a mapped or surveyed outline is footprint B, its position and its presence Today C. Neither
     the 2010 survey nor the extract date of an OpenStreetMap outline says when the building was last seen. Appearance is C
     where OpenStreetMap types the building and D where the type comes from the footprint's size, as an outline tagged only
-    building=yes does, or where the type is a roof on open sides, which the closed walls contradict. A dated height
+    building=yes does, where the type is a roof on open sides, which the closed walls contradict, or where a site model
+    draws the church whose outline gave the type. A dated height
     takes its own grade."""
     if row['method'] == 'dated-height':
         height = row['dated']['grade']
     else:
         height = 'C' if row['method'] in ('lidar-2008', 'osm-height', 'osm-levels', 'island-type-median') else 'D'
-    appearance = 'C' if mapped_kind(row) and not open_roof(row) else 'D'
+    appearance = 'C' if mapped_kind(row) and not open_roof(row) and base_id(row) not in MODEL_REMNANTS else 'D'
     return dict(position='C', footprint='B', height=height, roof='C', appearance=appearance, date='C')
 
 
@@ -398,6 +408,8 @@ def feature(row, part, identifier):
             dict(id=source, title=HEIGHT_SOURCES[source][0], url=HEIGHT_SOURCES[source][1]) for source in row['dated']['sources']])
     if open_roof(row):
         properties['openRoof'] = True
+    if base_id(row) in MODEL_REMNANTS:
+        properties['modelRemnant'] = True
     return dict(type='Feature', properties=properties, geometry=mapping(geometry))
 
 
