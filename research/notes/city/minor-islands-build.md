@@ -6,17 +6,21 @@ The `minor-islands` area's dated input, [`minor-islands.json`](../../data/island
 
 | Edition | Ordinary buildings | Modelled landmarks | Land and water |
 | --- | --- | --- | --- |
-| 1500 | None | None | Sacca Sessola and Isola Nuova delle Tresse are lagoon; San Lazzaro at 7,900 m²; San Servolo and San Clemente on their convents’ ground |
+| 1500 | None | None | Sacca Sessola, Isola Nuova delle Tresse and the six battery islands are lagoon; San Lazzaro at 7,900 m²; San Servolo and San Clemente on their convents’ ground; Santa Cristina’s pool is ground |
 | c. 1729 | None | Poveglia’s bell tower | As in 1500 |
-| 1846 | None | San Lazzaro’s bell tower, Poveglia’s bell tower | As in 1500; San Lazzaro at 13,700 m²; San Servolo doubled to the south |
-| c. 1863 | None | As in 1846 | Sacca Sessola is made ground at today’s outline; the Tresse fill is lagoon; San Lazzaro, San Servolo and San Clemente as in 1846 |
-| c. 1886 | None | As in 1846 | Sacca Sessola stands without buildings; the Tresse fill is lagoon; San Lazzaro at 13,700 m²; San Servolo and San Clemente at today’s outlines |
-| 1913 | None | San Lazzaro’s bell tower and church, Poveglia’s bell tower | The Tresse fill is lagoon; San Lazzaro at 16,970 m² |
-| 1997 | 109 of today’s 176 outlines | San Lazzaro’s bell tower and church, Poveglia’s bell tower | Today’s outlines; the Tresse fill is land without buildings |
+| 1846 | None | San Lazzaro’s bell tower, Poveglia’s bell tower | Sacca Sessola and the Tresse fill are lagoon; San Lazzaro at 13,700 m²; San Servolo doubled to the south; San Clemente on its convent’s ground; Santa Cristina’s pool is ground; the battery islands keep today’s ground, held |
+| c. 1863 | None | As in 1846 | Sacca Sessola is made ground at today’s outline; the Tresse fill is lagoon; San Lazzaro, San Servolo, San Clemente, Santa Cristina’s pool and the battery islands as in 1846 |
+| c. 1886 | None | As in 1846 | Sacca Sessola stands without buildings; the Tresse fill is lagoon; San Lazzaro at 13,700 m²; San Servolo and San Clemente at today’s outlines; the pools of Santa Cristina, San Clemente and Sacca Sessola and Sacca Sessola’s channel are ground |
+| 1913 | None | San Lazzaro’s bell tower and church, Poveglia’s bell tower | The Tresse fill is lagoon; San Lazzaro at 16,970 m²; the pools and channel as in c. 1886 |
+| 1997 | 107 of today’s 176 outlines | San Lazzaro’s bell tower and church, Poveglia’s bell tower | Today’s outlines; the Tresse fill is land without buildings; the pools of San Clemente and Sacca Sessola and Sacca Sessola’s channel are ground |
 
 The register admits the outlines of San Clemente’s and San Servolo’s churches from 1846, but it holds their height, roof and front, and a named church drawn by itself may not carry a D after 900. Both are held until a dated source gives those attributes.
 
-**Dated land.** Where the register dates an island’s making, the edition draws only that: Sacca Sessola, made in 1860–1870, and the Tresse fill, tipped through the twentieth century with no extent known in 1913, are lagoon before then. San Lazzaro measured 7,900 m² before the fill to the north of 1815, 13,700 m² after it and 16,970 m² in 1912, against about three hectares after the fills of 1947–1949 (Harutyunyan and Samuelyan). No dated plan of its shore has been read, so each edition draws it at its dated area as a placeholder, graded D for position and outline, and the rest of today’s island is lagoon. Before 1815 that is the convex hull of the monastery, whose area, 7,929 m², matches the dated one; the 1815 fill is added to its north, and the growth to 1912 only on the half of the island facing its western corner, where the account places that year’s works. San Servolo was doubled to the south in 1822–1824, enlarged to the north-east in 1849 and brought to its present 4.82 ha in 1863–1867 (Fatuzzo and Panarotto); before 1822 it is drawn on the ground of its convent and church of 1734–1759, from 1822 at twice that area to the south, and the 1849 enlargement, with no dated shape, is not drawn. San Clemente was “recently enlarged” in 1875; before then it is drawn on the ground of its church and convent, whose site the asylum of 1858–1873 took. Each of these grounds is graded D for position and outline and marked unresolved, and the rest of today’s island is lagoon. From c. 1886 San Servolo and San Clemente stand at today’s outlines, and every other shoreline is today’s as a placeholder.
+**Dated land.** Where the register dates an island’s making, the edition draws only that: Sacca Sessola, made in 1860–1870, and the Tresse fill, tipped through the twentieth century with no extent known in 1913, are lagoon before then. San Lazzaro measured 7,900 m² before the fill to the north of 1815, 13,700 m² after it and 16,970 m² in 1912, against about three hectares after the fills of 1947–1949 (Harutyunyan and Samuelyan). No dated plan of its shore has been read, so each edition draws it at its dated area, and the rest of today’s island is lagoon. Before 1815 that is the convex hull of the monastery, whose area, 7,929 m², matches the dated one; the 1815 fill is added to its north, and the growth to 1912 only on the half of the island facing its western corner, where the account places that year’s works. The drawn land measures 7,951, 13,738 and 17,014 m², within 1% of the dated areas. San Lazzaro is a detailed site, where D is not allowed after 900, so its position and outline are C, inferred from the dated areas and from where the account places the fills; the exact line of its shore is unresolved. San Servolo was doubled to the south in 1822–1824, enlarged to the north-east in 1849 and brought to its present 4.82 ha in 1863–1867 (Fatuzzo and Panarotto); before 1822 it is drawn on the ground of its convent and church of 1734–1759, from 1822 at twice that area to the south, and the 1849 enlargement, with no dated shape, is not drawn. San Clemente was “recently enlarged” in 1875; before then it is drawn on the ground of its church and convent, whose site the asylum of 1858–1873 took. Each of these grounds is graded D for position and outline and marked unresolved, and the rest of today’s island is lagoon. From c. 1886 San Servolo and San Clemente stand at today’s outlines, and every other shoreline is today’s as a placeholder.
+
+**Battery islands.** Ex Poveglia, Campalto, Tessera, the Trezze battery, Fisolo and Carbonera are lagoon in 1500 and c. 1729, which c. 1600 takes. The Comune’s island pages of about 2001 date the batteries to the nineteenth century, the Genio civile inventory names them in 1873–77, and Viero’s lagoon map of 1777 draws only the bastion south of Poveglia. In 1846 and c. 1863 they keep today’s ground, held: the free-port boundary of 1829 already passes the destroyed batteries of Campalto and the Tresse ([1847, vol. II part I, p. 304](https://archive.org/details/veneziaelesuelag21corr/page/304/mode/1up)), and nothing dates the other four (open question `c1600-battery-islands`). Campana, an octagon of Sanmicheli’s time in 1847 and a nineteenth-century battery in the Comune’s pages, stays held on today’s ground with the octagons.
+
+**Modern pools.** The model’s water is today’s, so the base map’s swimming pools and Sacca Sessola’s channel are drawn as ground until the national orthophotos show them, each outline widened by 1 m within its island. Santa Cristina’s pool (way 616959748) is ground to 1913 and water in 1997, since the layers labelled 1994 and 2000 both show it. San Clemente’s hotel pool (way 396951764), lawn in both layers, and Sacca Sessola’s pool (way 1293099354) and its channel with the side basin (way 1292917322, about 3,900 m²), land and trees in both, are ground from c. 1886, when their islands reach today’s outline, to 1997. Santa Cristina’s fish-farm basins stay water, held with the island.
 
 ## 1997
 
@@ -28,7 +32,7 @@ Each of today’s 176 outlines was compared with the national orthophotos of the
 | San Servolo | 14 | 9 | Five outlines neither image clearly shows, the largest 214 m² |
 | San Clemente | 17 | 10 | The curved range and two buildings on the west side under trees, and four small buildings |
 | La Grazia | 16 | 13 | Three sheds under 32 m² |
-| Sacca Sessola | 30 | 18 | A range and eleven sheds and kiosks under 100 m² that neither image shows |
+| Sacca Sessola | 30 | 17 | A range, eleven sheds and kiosks under 100 m² and the small apsed building at the north quay, which neither image shows |
 | Poveglia | 18 | 13 | Four small buildings, and the tower, which is modelled |
 | Lazzaretto Vecchio | 7 | 5 | The Tezon Grande and a west range, roofless under trees |
 | Santo Spirito | 6 | 5 | One shed |
@@ -37,13 +41,15 @@ Each of today’s 176 outlines was compared with the national orthophotos of the
 | Sant’Angelo della Polvere | 6 | 4 | Two sheds |
 | Isola Nuova delle Tresse | 3 | 0 | The register draws the fill as land without buildings |
 | Isola delle Tresse | 2 | 2 | |
-| Ottagono Alberoni | 2 | 2 | |
+| Ottagono Alberoni | 2 | 1 | The outline along the north-west rampart, under trees in 1994 and a bare band without a roof in 2000 |
 | Campalto | 3 | 1 | Two outlines neither image clearly shows |
 | San Giacomo in Paludo | 8 | 3 | Three roofless ranges under trees, and two small buildings |
 | Santa Cristina | 14 | 5 | The house in a field to the south, absent from both images, and eight small buildings |
 | Carbonera | 8 | 5 | Three sheds |
 | Buel del Lovo | 3 | 1 | Two sheds |
 | Isola Tessera | 6 | 5 | One shed |
+
+San Lazzaro’s monastery around its cloister (`island-ctrn-c0bd0d24-82ff-4ade-8d3a-cfa1319b9f0b`) is part of the detailed site, so it takes its own height entry: the 2008 LiDAR eaves proxy of 7.83 m over 567 paired cells, which Today grades C, with the regional catalogue record CRV-A_0001379 for its two and three levels under hipped pantile roofs. The edition already draws Today’s heights, so only its grade and reasoning change. Its height entry also carries its own appearance grade, C from the same catalogue record and the orthophotos of 1994 and 2000, and the wall keeps Today’s plain walls with no house façade ([island bake note](islands-bake.md)). A whole block group would also carry an appearance grade, but its storeys of 3.1 m cannot meet the 7.83 m within the 1 m the plan allows for 1997.
 
 ## The modelled bell towers and church
 
@@ -66,5 +72,5 @@ The island surfaces join the published revisions and mask only the island walls.
 ## Not drawn
 
 - Spignon’s lighthouse, which the register admits from c. 1886, lies outside the area’s registered islands, so no building can stand there.
-- The octagons, Campana and the nineteenth-century batteries keep today’s ground and draw no building before 1997, as the register holds them.
+- The octagons and Campana keep today’s ground and draw no building before 1997, as the register holds them. The nineteenth-century battery islands are lagoon in 1500 and c. 1729 and keep today’s ground, with no building, from 1846 to 1913.
 - San Marco in Boccalama is under water in every edition from 1500.

@@ -106,12 +106,42 @@ test('Santi Maria e Donato and its bell tower stand in every edition from 1500 i
       }
     })
     assert.equal(chapel, era === '1846' || era === 'c1863', era)
-    // The tower is 45 m to its roof; in 1500 the woodcut’s spire stands straight on the belfry.
+    // The tower is 45 m to its roof; in 1500 the woodcut’s spire rises from a drum over the belfry to 48.75 m.
     const top = bounds(tower.build(false)).max.z
     if (era === '1500') assert.ok(top > 48 && top < 49, `${era} ${top}`)
     else assert.ok(Math.abs(top - 45) < 0.01, `${era} ${top}`)
   }
   for (const era of ['c840', 'c1200', 'c1346']) assert.ok(!landmarkDefinitions(era).some(({ id }) => id.startsWith('murano-donato')), era)
+})
+
+test('in 1500 the bell tower carries the balustrade, set-back drum and octagonal spire of Rahtgens’ sketch of the woodcut', () => {
+  const tower = landmarkDefinitions('1500').find(({ id }) => id === muranoCampanileId)?.build(false)
+  assert.ok(tower)
+  /** The vertices of one finish, in the tower's own frame. @param {string} tone */
+  const points = tone => {
+    const mesh = tower.children.find(({ material }) => /** @type {any} */ (material).name === `landmark-${tone}`)
+    const position = /** @type {any} */ (mesh)?.geometry.getAttribute('position')
+    return Array.from({ length: position?.count ?? 0 }, (_, i) => new Vector3().fromBufferAttribute(position, i))
+  }
+  const cornice = 35.85
+  const roof = points('donato-roof')
+  const foot = Math.min(...roof.map(({ z }) => z))
+  // The spire's foot is a regular octagon set back from the 8.1 m belfry, under a spire about 9 m tall.
+  const corners = [...new Set(roof.filter(({ x, y, z }) => Math.abs(z - foot) < 0.01 && Math.hypot(x, y) > 0.5)
+    .map(({ x, y }) => `${x.toFixed(2)} ${y.toFixed(2)}`))].map(key => key.split(' ').map(Number))
+  assert.equal(corners.length, 8)
+  const reach = Math.hypot(...corners[0])
+  assert.ok(corners.every(([x, y]) => Math.abs(Math.hypot(x, y) - reach) < 0.02) && reach < 3.6, `${reach}`)
+  assert.ok(Math.max(...roof.map(({ z }) => z)) - foot > 8.5, `${foot}`)
+  // A stone balustrade at the tower's edge between the belfry cornice and the spire's foot.
+  assert.ok(points('donato-marble').some(({ x, y, z }) => z > cornice + 0.05 && z < foot && (Math.abs(x) > 4 || Math.abs(y) > 3.8)))
+  // The drum rises from the cornice to carry the spire, so nothing floats.
+  const drum = points('donato-brick').filter(({ x, y }) => Math.abs(Math.hypot(x, y) - reach) < 0.02)
+  for (const level of [cornice, foot]) assert.ok(drum.some(({ z }) => Math.abs(z - level) < 0.01), `${level}`)
+  const roofCard = featureEvidence('1500', muranoCampanileId)?.attributes.roof
+  assert.equal(roofCard?.grade, 'B')
+  assert.match(roofCard?.note.en ?? '', /balustrade.*drum.*octagonal/)
+  assert.match(roofCard?.note.en ?? '', /Rahtgens’ reading/)
 })
 
 test('each site clearance in the Murano input holds every vertex of its model in every edition', () => {

@@ -17,8 +17,8 @@ const rights = bi('Public domain', 'Pubblico dominio')
 const rahtgens = addReference('rahtgens-san-donato-1903', 'Rahtgens · S. Donato zu Murano (1903)', 'Internet Archive',
   'https://archive.org/details/sdonatozumurano00rahtgoog', {
     record: '1903 · pp. 12–22, 92–95; figs. 3, 3a, 4, 4a, 8, 8a, 99', publication: bi('1903', '1903'), acquisition: 'inspected', rights,
-    limits: bi('Figures 3a to 8a copy Forcellini’s survey of 1862; the others are Rahtgens’ own of about 1900–1903, at 1:250. The scan omits the tower’s elevation and section (figs. 96–97).',
-      'Le figure da 3a a 8a copiano il rilievo di Forcellini del 1862; le altre sono di Rahtgens, del 1900–1903 circa, in scala 1:250. La scansione omette il prospetto e la sezione del campanile (figg. 96–97).'),
+    limits: bi('Figures 3a to 8a copy Forcellini’s survey of 1862; the others are Rahtgens’ own of about 1900–1903, at 1:250. The scan keeps a measured drawing of the tower on p. 93 that the model has not yet used (open question islands-murano-build-campanile-storeys).',
+      'Le figure da 3a a 8a copiano il rilievo di Forcellini del 1862; le altre sono di Rahtgens, del 1900–1903 circa, in scala 1:250. La scansione conserva a p. 93 un disegno misurato della torre che il modello non ha ancora usato (questione aperta islands-murano-build-campanile-storeys).'),
   })
 const outline = addReference('edifici-veneto-murano', 'Regione del Veneto · Edifici del Veneto over Murano (2010 update)', 'Regione del Veneto',
   'https://idt2-geoserver.regione.veneto.it/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=rv:edifici_veneto_feb2022&bbox=45.4505,12.3430,45.4635,12.3650,urn:ogc:def:crs:EPSG::4326&outputFormat=application/json&count=2000', {
@@ -29,8 +29,8 @@ const outline = addReference('edifici-veneto-murano', 'Regione del Veneto · Edi
 const woodcut = addReference('de-barbari-murano', 'de’ Barbari · View of Venice (1497–1500), Murano section', 'Wikimedia Commons',
   'https://commons.wikimedia.org/wiki/File:Jacopo_de%27_barbari,_veduta_di_venezia_a_volo_d%27uccello,_1497-1500,_xilografia_(museo_correr)_05_murano.jpg', {
     record: 'Correr impression, photograph by Sailko', publication: bi('1500', '1500'), acquisition: 'inspected', rights: bi('CC BY-SA 4.0 (photograph)', 'CC BY-SA 4.0 (fotografia)'),
-    limits: bi('Shows the church and its bell tower with a tall spire, at the horizon of the view. Not fitted with held-out points.',
-      'Mostra la chiesa e il campanile con un’alta cuspide, all’orizzonte della veduta. Non adattata con punti di controllo.'),
+    limits: bi('Shows the church and its bell tower with a balustrade and a tall spire, at the horizon of the view. Not fitted with held-out points.',
+      'Mostra la chiesa e il campanile con una balaustra e un’alta cuspide, all’orizzonte della veduta. Non adattata con punti di controllo.'),
   })
 const naya = addReference('naya-donato-apse', 'Carlo Naya · Murano, Abside S. Donato (n. 216, 1880s)', 'Wikimedia Commons',
   'https://commons.wikimedia.org/wiki/File:Naya,_Carlo_(1816-1882)_-_n._216_-_Murano_-_Abside_S._Donato_-_1880s.jpg', {
@@ -88,7 +88,7 @@ function churchRecord(eraId) {
     height: { grade: survey1862 ? 'A' : 'C', sourceIds: [rahtgens], note: join(sentences.height, persist) },
     roof: { grade: survey1862 ? 'A' : 'C', sourceIds: [rahtgens], note: join(bi('The roof form: gabled nave, choir and transept and lean-to aisles, as the west elevations and sections show. Its covering is graded with the appearance.', 'La forma del tetto: navata, coro e transetto a capanna e navate laterali a spiovente, come mostrano prospetti e sezioni. Il manto è valutato con l’aspetto.'), persist) },
     appearance: restored && eraId === 'c1886'
-      ? { grade: 'B', sourceIds: [naya, ruskin], note: bi('Naya’s photograph of the 1880s shows the restored apse in brick and marble; colours and the tile covering of the roof, which no source read names, are inferred (C).', 'La fotografia di Naya degli anni 1880 mostra l’abside restaurata in laterizio e marmo; i colori e il manto in coppi del tetto, che nessuna fonte letta nomina, sono dedotti (C).') }
+      ? { grade: 'C', sourceIds: [naya, ruskin, rahtgens], note: bi('Naya’s photograph of the 1880s shows the restored apse only, so the apse’s form and its brick and marble are B. The other fronts, which it does not show, rest on Ruskin’s and Rahtgens’ descriptions (C), and the colours and the tile covering of the roof, which no source read names, are inferred (C); the appearance as a whole is therefore C.', 'La fotografia di Naya degli anni 1880 mostra solo l’abside restaurata, perciò la forma dell’abside e il suo laterizio e marmo sono B. Gli altri prospetti, che non mostra, si basano sulle descrizioni di Ruskin e di Rahtgens (C), e i colori e il manto in coppi del tetto, che nessuna fonte letta nomina, sono dedotti (C); l’aspetto nel suo insieme è quindi C.') }
       : { grade: 'C', sourceIds: [ruskin, rahtgens], note: bi(`Brick walls with marble trim, as Ruskin and Rahtgens describe; colours and window detail are inferred.${restored ? '' : ' The side walls are drawn without openings, because no measured drawing places those of this date.'} The roof covering is not named in any source read and is drawn as tile, from type.`, `Muri in laterizio con finiture in marmo, come li descrivono Ruskin e Rahtgens; colori e dettagli delle finestre sono dedotti.${restored ? '' : ' I fianchi sono disegnati senza aperture, perché nessun disegno misurato colloca quelle di questa data.'} Il manto del tetto non è nominato da alcuna fonte letta ed è reso in coppi, per tipo.`) },
     date: state === 'medieval'
       ? { grade: 'B', sourceIds: [woodcut], note: bi('The woodcut of about 1500 shows the church.', 'La xilografia del 1500 circa mostra la chiesa.') }
@@ -104,22 +104,26 @@ function campanileRecord(eraId) {
   const state = muranoDonatoStates[/** @type {keyof typeof muranoDonatoStates} */ (eraId)]
   const medieval = state === 'medieval'
   const form = bi('Campanile of Santi Maria e Donato', 'Campanile dei Santi Maria e Donato')
+  // The clock fitted in 1673 belongs to the editions from c. 1729.
+  const clock = !medieval && eraId !== 'c1600'
   const note = bi(medieval
-    ? 'The bell tower with the tall spire the woodcut shows on its belfry, before the cube of the sixteenth century.'
+    ? 'The bell tower as the woodcut shows it about 1500: a balustrade over the belfry, a drum set back behind it and a tall spire, before the cube of the sixteenth century.'
     : 'The bell tower as Rahtgens measured it about 1903, about 45 m high: three storeys of blind arches, the belfry, the cube above it and a plain pyramid roof, renewed in 1837 and untouched by the restoration of 1858–1873.',
   medieval
-    ? 'Il campanile con l’alta cuspide che la xilografia mostra sulla cella, prima del dado cinquecentesco.'
+    ? 'Il campanile come lo mostra la xilografia verso il 1500: una balaustra sopra la cella, un tamburo arretrato dietro di essa e un’alta cuspide, prima del dado cinquecentesco.'
     : 'Il campanile come lo misurò Rahtgens verso il 1903, alto circa 45 m: tre ordini di archi ciechi, la cella, il dado sopra di essa e un semplice tetto a piramide, rifatto nel 1837 e lasciato intatto dal restauro del 1858–1873.')
   const attributes = {
     position: { grade: 'C', sourceIds: [outline, rahtgens], note: bi('On the surveyed outline, 8.5 m from the church’s south-west corner and turned against its axis, as Rahtgens describes.', 'Sulla sagoma rilevata, a 8,5 m dall’angolo sud-ovest della chiesa e ruotato rispetto al suo asse, come descrive Rahtgens.') },
     footprint: { grade: 'C', sourceIds: [outline, rahtgens], note: bi('The 2010 survey outline, 8.5 × 8.1 m, which matches the 8.07 m belfry plan of fig. 99.', 'La sagoma rilevata nel 2010, 8,5 × 8,1 m, che corrisponde alla pianta della cella di 8,07 m della fig. 99.') },
     height: { grade: 'C', sourceIds: [rahtgens], note: medieval
-      ? bi('The shaft and belfry are carried back from the 1903 survey; the spire’s height is inferred from the woodcut’s proportions.', 'Fusto e cella sono riportati indietro dal rilievo del 1903; l’altezza della cuspide è dedotta dalle proporzioni della xilografia.')
+      ? bi('The shaft and belfry are carried back from the 1903 survey; the balustrade, drum and spire are scaled from Rahtgens’ sketch of the woodcut (p. 94), bringing the top to 48.75 m.', 'Fusto e cella sono riportati indietro dal rilievo del 1903; balaustra, tamburo e cuspide sono scalati sullo schizzo della xilografia di Rahtgens (p. 94), che porta la cima a 48,75 m.')
       : bi('The 45 m total is Rahtgens’ measurement of about 1903, carried to this edition by persistence; the storey, belfry and cube levels are scaled from the type.', 'L’altezza totale di 45 m è la misura di Rahtgens del 1903 circa, riportata a questa edizione per persistenza; le quote di piani, cella e dado sono scalate dal tipo.') },
     roof: medieval
-      ? { grade: 'B', sourceIds: [woodcut, rahtgens], note: bi('The woodcut shows a tall spire on the belfry (Rahtgens, p. 94).', 'La xilografia mostra un’alta cuspide sulla cella (Rahtgens, p. 94).') }
+      ? { grade: 'B', sourceIds: [woodcut, rahtgens], note: bi('Rahtgens sketches the woodcut’s tower top on p. 94: a balustrade over the belfry, a narrower drum set back behind it and a tall spire, which the woodcut photograph also shows. The model is scaled from the sketch at the belfry’s 8.1 m width: the balustrade 1.9 m high with sixteen balusters to a face, as he draws them; the drum 6.2 m across and 1.8 m above the rail; the spire 9.2 m. The octagonal drum and spire are Rahtgens’ reading: he calls the top octagonal or conical (“achteckiger oder kegelförmiger Aufsatz”), and the woodcut is too small to count its faces.',
+        'Rahtgens schizza la cima della torre nella xilografia a p. 94: una balaustra sopra la cella, un tamburo più stretto e arretrato e un’alta cuspide, che mostra anche la fotografia della xilografia. Il modello è scalato sullo schizzo alla larghezza di 8,1 m della cella: la balaustra alta 1,9 m con sedici colonnine per lato, come le disegna; il tamburo largo 6,2 m e alto 1,8 m sopra il corrimano; la cuspide 9,2 m. Tamburo e cuspide ottagonali sono la lettura di Rahtgens: egli dice la cima ottagonale o conica («achteckiger oder kegelförmiger Aufsatz»), e la xilografia è troppo piccola per contarne i lati.') }
       : { grade: 'C', sourceIds: [rahtgens], note: bi('A plain pyramid roof over the cube, of the 1837 repair; before 1837 the same form is inferred from the type.', 'Un semplice tetto a piramide sul dado, della riparazione del 1837; prima del 1837 la stessa forma è dedotta dal tipo.') },
-    appearance: { grade: 'C', sourceIds: [rahtgens], note: bi('Brick with marble steps, cornices and belfry columns, as Rahtgens describes; colours are inferred.', 'Laterizio con gradini, cornici e colonnine della cella in marmo, come descrive Rahtgens; i colori sono dedotti.') },
+    appearance: { grade: 'C', sourceIds: [rahtgens], note: bi(`Brick with marble steps, cornices and belfry columns, as Rahtgens describes; colours are inferred.${medieval ? ' The balustrade is drawn in stone and the drum in brick, by type.' : ''}${clock ? ' The clock fitted in 1673 is not drawn: no source read gives its position or size, and the measured drawing of the tower on p. 93 of the Rahtgens scan shows none on the face it draws.' : ''}`,
+      `Laterizio con gradini, cornici e colonnine della cella in marmo, come descrive Rahtgens; i colori sono dedotti.${medieval ? ' La balaustra è resa in pietra e il tamburo in laterizio, per tipo.' : ''}${clock ? ' L’orologio installato nel 1673 non è disegnato: nessuna fonte letta ne dà posizione o dimensioni, e il disegno misurato della torre a p. 93 della scansione di Rahtgens non ne mostra alcuno sul lato che rappresenta.' : ''}`) },
     date: medieval
       ? { grade: 'B', sourceIds: [woodcut], note: bi('The woodcut of about 1500 shows the tower; its first record is a repair of 1536.', 'La xilografia del 1500 circa mostra la torre; il primo documento è una riparazione del 1536.') }
       : { grade: 'C', sourceIds: [rahtgens], note: bi('Repairs of 1536, the clock of 1673, the stairs of 1719 and the roof of 1837, from the parish archive as Rahtgens reports it.', 'Riparazioni del 1536, l’orologio del 1673, le scale del 1719 e il tetto del 1837, dall’archivio parrocchiale come riferisce Rahtgens.') },

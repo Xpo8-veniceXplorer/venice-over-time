@@ -1711,46 +1711,486 @@
       "record": "/reviews/district-audits/giudecca-1913-independent-recheck-2026-12-11-bridges.json"
     }
   },
-  "murano/1500": {},
-  "murano/c1729": {},
-  "murano/1846": {},
-  "murano/c1863": {},
-  "murano/c1886": {},
-  "murano/1913": {},
-  "murano/1997": {},
-  "murano/today": {},
-  "burano-torcello/1500": {},
-  "burano-torcello/c1729": {},
-  "burano-torcello/1846": {},
-  "burano-torcello/c1863": {},
-  "burano-torcello/c1886": {},
-  "burano-torcello/1913": {},
-  "burano-torcello/1997": {},
-  "burano-torcello/today": {},
-  "sant-erasmo/1500": {},
-  "sant-erasmo/c1729": {},
-  "sant-erasmo/1846": {},
-  "sant-erasmo/c1863": {},
-  "sant-erasmo/c1886": {},
-  "sant-erasmo/1913": {},
-  "sant-erasmo/1997": {},
-  "sant-erasmo/today": {},
-  "lido/1500": {},
-  "lido/c1729": {},
-  "lido/1846": {},
-  "lido/c1863": {},
-  "lido/c1886": {},
-  "lido/1913": {},
-  "lido/1997": {},
-  "lido/today": {},
-  "minor-islands/1500": {},
-  "minor-islands/c1729": {},
-  "minor-islands/1846": {},
-  "minor-islands/c1863": {},
-  "minor-islands/c1886": {},
-  "minor-islands/1913": {},
-  "minor-islands/1997": {},
-  "minor-islands/today": {},
+  "murano/1500": {
+    "independent": {
+      "status": "passed",
+      "reviewer": "Independent final re-check · Murano (Claude Opus 5.5)",
+      "date": "2026-12-12",
+      "note": {
+        "en": "Passed on re-check of 134d5e6c4. The bell tower now carries the balustrade, set-back octagonal drum and 9.2 m spire of Rahtgens’ sketch of the woodcut (p. 94), each within 0.2 m of the sketch scaled at the belfry’s 8.1 m, and nothing floats; its roof stays B with the octagon recorded as his reading. The locator cards link Corner and Wikipedia, the edition note holds Palazzo Giustinian’s Gothic house and Santa Chiara’s card names the renewal of 1519. Nits remain: the height card says the belfry is carried back from the 1903 survey, though its levels are scaled from the type and fig. 96 puts the belfry about 1.6 m higher, and the surface cards still pool their sources.",
+        "it": "Superata alla riverifica di 134d5e6c4. Il campanile porta ora la balaustra, il tamburo ottagonale arretrato e la cuspide di 9,2 m dello schizzo della xilografia di Rahtgens (p. 94), ciascuno entro 0,2 m dallo schizzo scalato alla larghezza di 8,1 m della cella, e nulla galleggia; il tetto resta B con l’ottagono registrato come sua lettura. Le schede dei localizzatori collegano Corner e Wikipedia, la nota dell’edizione tiene in sospeso la casa gotica di Palazzo Giustinian e la scheda di Santa Chiara nomina il rinnovo del 1519. Restano rilievi minori: la scheda dell’altezza dice la cella riportata dal rilievo del 1903, benché le sue quote siano scalate dal tipo e la fig. 96 ponga la cella circa 1,6 m più in alto, e le schede delle superfici riuniscono ancora le fonti."
+      },
+      "record": "/reviews/district-audits/murano-1500-independent.json"
+    }
+  },
+  "murano/c1729": {
+    "independent": {
+      "status": "passed",
+      "reviewer": "Independent final review · Murano (Claude Opus 5.5)",
+      "date": "2026-12-12",
+      "note": {
+        "en": "Passed. The bank-row units, the five dated outlines and Santi Maria e Donato with its south range match their sources at the grades given. Palazzo Giustinian stands as the palace rebuilt after 1689 to Gaspari’s design, the baptistery pulled down in 1719 is absent and both Sacche are water.",
+        "it": "Approvato. Le unità delle schiere lungo le rive, le cinque sagome datate e i Santi Maria e Donato con il corpo sud corrispondono alle fonti ai gradi indicati. Palazzo Giustinian è il palazzo ricostruito dopo il 1689 su progetto di Gaspari, il battistero demolito nel 1719 è assente ed entrambe le sacche sono acqua."
+      },
+      "record": "/reviews/district-audits/murano-c1729-independent.json"
+    }
+  },
+  "murano/1846": {
+    "independent": {
+      "status": "passed",
+      "reviewer": "Independent final review · Murano (Claude Opus 5.5)",
+      "date": "2026-12-12",
+      "note": {
+        "en": "Passed. The units of the plan’s built land, the five dated outlines and the church with its south range and the Cappella Filomena of 1838 match their sources at the grades given. Palazzo Giustinian is the town hall from 1840 and both Sacche are water.",
+        "it": "Approvato. Le unità del costruito della pianta, le cinque sagome datate e la chiesa con il corpo sud e la cappella Filomena del 1838 corrispondono alle fonti ai gradi indicati. Palazzo Giustinian è municipio dal 1840 ed entrambe le sacche sono acqua."
+      },
+      "record": "/reviews/district-audits/murano-1846-independent.json"
+    }
+  },
+  "murano/c1863": {
+    "independent": {
+      "status": "passed",
+      "reviewer": "Independent final review · Murano (Claude Opus 5.5)",
+      "date": "2026-12-12",
+      "note": {
+        "en": "Passed. Santi Maria e Donato takes Forcellini’s measured survey of 1862 at A for height, roof and date. The block group, the five dated outlines, the reopened Santa Maria degli Angeli and both Sacche match their sources.",
+        "it": "Approvato. I Santi Maria e Donato seguono il rilievo misurato di Forcellini del 1862 ad A per altezza, tetto e data. Il gruppo di isolati, le cinque sagome datate, Santa Maria degli Angeli riaperta ed entrambe le sacche corrispondono alle fonti."
+      },
+      "record": "/reviews/district-audits/murano-c1863-independent.json"
+    }
+  },
+  "murano/c1886": {
+    "independent": {
+      "status": "passed",
+      "reviewer": "Independent final review · Murano (Claude Opus 5.5)",
+      "date": "2026-12-12",
+      "note": {
+        "en": "Passed. The church stands in its restored form with the south side cleared, and the new sacristy and baptistery chapel on the north side stand as block units. Naya’s photograph supports the apse’s appearance at B. The block group, the five dated outlines and both Sacche match their sources.",
+        "it": "Approvato. La chiesa è nella forma restaurata con il lato sud liberato, e la nuova sacrestia e la cappella battesimale sul lato nord sono unità d’isolato. La fotografia di Naya sostiene l’aspetto dell’abside a B. Il gruppo di isolati, le cinque sagome datate ed entrambe le sacche corrispondono alle fonti."
+      },
+      "record": "/reviews/district-audits/murano-c1886-independent.json"
+    }
+  },
+  "murano/1913": {
+    "independent": {
+      "status": "passed",
+      "reviewer": "Independent final review · Murano (Claude Opus 5.5)",
+      "date": "2026-12-12",
+      "note": {
+        "en": "Passed. The restored church, the bell tower, the block group carried forward and the five dated outlines match their sources at the grades given. The iron lighthouse of 1912 is held and both Sacche are water.",
+        "it": "Approvato. La chiesa restaurata, il campanile, il gruppo di isolati portato avanti e le cinque sagome datate corrispondono alle fonti ai gradi indicati. Il faro in ferro del 1912 è tenuto in sospeso ed entrambe le sacche sono acqua."
+      },
+      "record": "/reviews/district-audits/murano-1913-independent.json"
+    }
+  },
+  "murano/1997": {
+    "independent": {
+      "status": "passed",
+      "reviewer": "Independent final review · Murano (Claude Opus 5.5)",
+      "date": "2026-12-12",
+      "note": {
+        "en": "Passed. All 12 sampled outlines read as hatched on the CTR raster of 1994, and their Today heights stay at D. The stone lighthouse of 1934–1936, the restored church and the bell tower stand, Sacca Serenella is built over and Sacca San Mattia is open fill.",
+        "it": "Approvato. Tutte le 12 sagome estratte risultano tratteggiate sul raster CTR del 1994, e le loro altezze odierne restano D. Il faro in pietra del 1934–1936, la chiesa restaurata e il campanile sono presenti, la Sacca Serenella è edificata e la Sacca San Mattia è una colmata aperta."
+      },
+      "record": "/reviews/district-audits/murano-1997-independent.json"
+    }
+  },
+  "murano/today": {
+    "independent": {
+      "status": "passed",
+      "reviewer": "Independent final review · Murano (Claude Opus 5.5)",
+      "date": "2026-12-12",
+      "note": {
+        "en": "Passed. The 12 sampled outlines match the 2010 survey layer and carry the island stock’s grades with their reasons. Santi Maria e Donato, its bell tower and the stone lighthouse stand as models, and the stock outlines they replace are not drawn.",
+        "it": "Approvato. Le 12 sagome estratte corrispondono allo strato del rilievo del 2010 e portano i gradi dello stock insulare con le loro ragioni. I Santi Maria e Donato, il campanile e il faro in pietra sono modelli, e le sagome dello stock che sostituiscono non sono disegnate."
+      },
+      "record": "/reviews/district-audits/murano-today-independent.json"
+    }
+  },
+  "burano-torcello/1500": {
+    "independent": {
+      "status": "passed",
+      "reviewer": "Independent final re-check · Burano–Torcello (Claude Opus 5.5)",
+      "date": "2026-12-12",
+      "note": {
+        "en": "Passed on re-check of 134d5e6c4. Ground now covers the base map’s pond on the Torcello baptistery site, OpenStreetMap way 1563057420, which no source gives as water in 1500, and nothing else near the cathedral changed. The note gives the reasons for the undrawn Torcello palaces and the held ordinary buildings, and the San Martino tower’s date row follows the heritage catalogue. One nit remains: the church walls’ materials panel shows lime plaster.",
+        "it": "Superata alla riverifica di 134d5e6c4. Il terreno copre ora lo stagno della base sul sito del battistero di Torcello, l’elemento OpenStreetMap 1563057420, che nessuna fonte dà come acqua nel 1500, e nient’altro è cambiato vicino alla cattedrale. La nota dà le ragioni dei palazzi di Torcello non disegnati e degli edifici ordinari sospesi, e la riga della data del campanile di San Martino segue il catalogo dei beni culturali. Resta un rilievo minore: il pannello dei materiali dei muri delle chiese mostra l’intonaco a calce."
+      },
+      "record": "/reviews/district-audits/burano-torcello-1500-independent.json"
+    }
+  },
+  "burano-torcello/c1729": {
+    "independent": {
+      "status": "passed",
+      "reviewer": "Independent final re-check · Burano–Torcello (Claude Opus 5.5)",
+      "date": "2026-12-12",
+      "note": {
+        "en": "Passed on re-check of 134d5e6c4. Ground now covers the base map’s pond on the Torcello baptistery site, which no source gives as water in c. 1729, and nothing else near the cathedral changed. The note gives the reason for the undrawn Torcello palaces, and the San Martino tower is dated by the heritage catalogue: built about the first half of the 17th century, restored in 1703–1714. One nit remains: the church walls’ materials panel shows lime plaster.",
+        "it": "Superata alla riverifica di 134d5e6c4. Il terreno copre ora lo stagno della base sul sito del battistero di Torcello, che nessuna fonte dà come acqua nel 1729 circa, e nient’altro è cambiato vicino alla cattedrale. La nota dà la ragione dei palazzi di Torcello non disegnati, e il campanile di San Martino è datato dal catalogo dei beni culturali: costruito verso la prima metà del Seicento, restaurato nel 1703–1714. Resta un rilievo minore: il pannello dei materiali dei muri delle chiese mostra l’intonaco a calce."
+      },
+      "record": "/reviews/district-audits/burano-torcello-c1729-independent.json"
+    }
+  },
+  "burano-torcello/1846": {
+    "independent": {
+      "status": "passed",
+      "reviewer": "Independent final re-check · Burano–Torcello (Claude Opus 5.5)",
+      "date": "2026-12-12",
+      "note": {
+        "en": "Passed on re-check of 134d5e6c4. Ground now covers the base map’s pond on the Torcello baptistery site, which no source gives as water in 1846, and nothing else near the cathedral changed. The San Martino tower is dated by the heritage catalogue. Nits remain: the Torcello palaces’ materials panel still reads house · C under appearance D, and the church walls’ panel shows lime plaster.",
+        "it": "Superata alla riverifica di 134d5e6c4. Il terreno copre ora lo stagno della base sul sito del battistero di Torcello, che nessuna fonte dà come acqua nel 1846, e nient’altro è cambiato vicino alla cattedrale. Il campanile di San Martino è datato dal catalogo dei beni culturali. Restano rilievi minori: il pannello dei materiali dei palazzi di Torcello dice ancora casa · C sotto un aspetto D, e quello dei muri delle chiese mostra l’intonaco a calce."
+      },
+      "record": "/reviews/district-audits/burano-torcello-1846-independent.json"
+    }
+  },
+  "burano-torcello/c1863": {
+    "independent": {
+      "status": "passed",
+      "reviewer": "Independent final re-check · Burano–Torcello (Claude Opus 5.5)",
+      "date": "2026-12-12",
+      "note": {
+        "en": "Passed on re-check of 134d5e6c4. Ground now covers the base map’s pond on the Torcello baptistery site, which no source gives as water in c. 1863, and nothing else near the cathedral changed. The San Martino tower is dated by the heritage catalogue. Nits remain: the Torcello palaces’ materials panel still reads house · C under appearance D, and the church walls’ panel shows lime plaster.",
+        "it": "Superata alla riverifica di 134d5e6c4. Il terreno copre ora lo stagno della base sul sito del battistero di Torcello, che nessuna fonte dà come acqua nel 1863 circa, e nient’altro è cambiato vicino alla cattedrale. Il campanile di San Martino è datato dal catalogo dei beni culturali. Restano rilievi minori: il pannello dei materiali dei palazzi di Torcello dice ancora casa · C sotto un aspetto D, e quello dei muri delle chiese mostra l’intonaco a calce."
+      },
+      "record": "/reviews/district-audits/burano-torcello-c1863-independent.json"
+    }
+  },
+  "burano-torcello/c1886": {
+    "independent": {
+      "status": "passed",
+      "reviewer": "Independent final re-check · Burano–Torcello (Claude Opus 5.5)",
+      "date": "2026-12-12",
+      "note": {
+        "en": "Passed on re-check of 134d5e6c4. Ground now covers the base map’s pond on the Torcello baptistery site, which no source gives as water in c. 1886, and nothing else near the cathedral changed. The San Martino tower is dated by the heritage catalogue. The note no longer counts the Archivio’s restoration of 1887–1889 among the edition’s changes. Nits remain: the Torcello palaces’ materials panel still reads house · C under appearance D, and the church walls’ panel shows lime plaster.",
+        "it": "Superata alla riverifica di 134d5e6c4. Il terreno copre ora lo stagno della base sul sito del battistero di Torcello, che nessuna fonte dà come acqua nel 1886 circa, e nient’altro è cambiato vicino alla cattedrale. Il campanile di San Martino è datato dal catalogo dei beni culturali. La nota non conta più il restauro dell’Archivio del 1887–1889 fra i cambiamenti dell’edizione. Restano rilievi minori: il pannello dei materiali dei palazzi di Torcello dice ancora casa · C sotto un aspetto D, e quello dei muri delle chiese mostra l’intonaco a calce."
+      },
+      "record": "/reviews/district-audits/burano-torcello-c1886-independent.json"
+    }
+  },
+  "burano-torcello/1913": {
+    "independent": {
+      "status": "passed",
+      "reviewer": "Independent final re-check · Burano–Torcello (Claude Opus 5.5)",
+      "date": "2026-12-12",
+      "note": {
+        "en": "Passed on re-check of 134d5e6c4. Ground now covers the base map’s pond on the Torcello baptistery site, which no source gives as water in 1913, and nothing else near the cathedral changed. The San Martino tower is dated by the heritage catalogue. Nits remain: the Torcello palaces’ materials panel still reads house · C under appearance D, and the church walls’ panel shows lime plaster.",
+        "it": "Superata alla riverifica di 134d5e6c4. Il terreno copre ora lo stagno della base sul sito del battistero di Torcello, che nessuna fonte dà come acqua nel 1913, e nient’altro è cambiato vicino alla cattedrale. Il campanile di San Martino è datato dal catalogo dei beni culturali. Restano rilievi minori: il pannello dei materiali dei palazzi di Torcello dice ancora casa · C sotto un aspetto D, e quello dei muri delle chiese mostra l’intonaco a calce."
+      },
+      "record": "/reviews/district-audits/burano-torcello-1913-independent.json"
+    }
+  },
+  "burano-torcello/1997": {
+    "independent": {
+      "status": "passed",
+      "reviewer": "Independent final re-check · Burano–Torcello (Claude Opus 5.5)",
+      "date": "2026-12-12",
+      "note": {
+        "en": "Passed on re-check of 134d5e6c4. The 1997 note now dates the imagery to August 1996, and keeping the pond on the Torcello baptistery site is reasoned: inside its outline the 1996 orthophoto is darker than 91.8% of the frame around it, as water would be, though at that scale it cannot be told from the cathedral’s shadow. The twelve sampled outlines, the named walls and the grades stand as first reviewed.",
+        "it": "Superata alla riverifica di 134d5e6c4. La nota del 1997 data ora le immagini all’agosto 1996, e il mantenimento dello stagno sul sito del battistero di Torcello è motivato: dentro il suo contorno l’ortofoto del 1996 è più scura del 91,8% della cornice attorno, come sarebbe l’acqua, benché a quella scala non si distingua dall’ombra della cattedrale. I dodici contorni del campione, i muri identificati e i gradi restano come nella prima verifica."
+      },
+      "record": "/reviews/district-audits/burano-torcello-1997-independent.json"
+    }
+  },
+  "burano-torcello/today": {
+    "independent": {
+      "status": "passed",
+      "reviewer": "Independent final re-check, round 3 (Claude Opus 5.5)",
+      "date": "2026-12-12",
+      "note": {
+        "en": "Passed on re-check of c060a12cc. What the cathedral and Santa Fosca models leave of the Torcello cathedral’s survey footprint, its portico and annexes, is appearance D again, with a card note that the closed walls take no type from the church’s outline. The remnant beside Santi Maria e Donato at Murano takes the same grade, and no other church or tower footprint that a site’s model cuts is typed by the building that model draws. Two nits on the materials panel are carried.",
+        "it": "Superata alla riverifica di c060a12cc. Ciò che i modelli della cattedrale e di Santa Fosca lasciano dell’impronta rilevata della cattedrale di Torcello, il portico e gli annessi, ha di nuovo aspetto D, con una nota nella scheda che i muri chiusi non prendono il tipo dalla sagoma della chiesa. Il residuo accanto ai Santi Maria e Donato a Murano riceve lo stesso grado, e nessun’altra impronta di chiesa o di torre tagliata dal modello di un sito è tipizzata dall’edificio che quel modello disegna. Restano due rilievi minori ripresi sul pannello dei materiali."
+      },
+      "record": "/reviews/district-audits/burano-torcello-today-independent.json"
+    }
+  },
+  "sant-erasmo/1500": {
+    "independent": {
+      "status": "passed",
+      "reviewer": "Independent final re-check · Sant'Erasmo (Claude Opus 5.5)",
+      "date": "2026-12-12",
+      "note": {
+        "en": "Passed on re-check of 134d5e6c4. The Certosa’s breakwater is now water, cut from the flats, which stay a D placeholder, and the Sant’Andrea islet is land only on the keep’s survey outline, with water over the fort’s trace. The Lazzaretto Nuovo locator, the event list and the register now match the input. Two nits remain: the keep ground’s note says more than Wikipedia, and every surface card cites the area’s whole source list.",
+        "it": "Superata alla riverifica di 134d5e6c4. Il frangiflutti della Certosa è ora acqua, tolto dalle barene, che restano un segnaposto D, e l’isolotto di Sant’Andrea è terra solo sulla sagoma di rilievo del mastio, con acqua sul tracciato del forte. Il localizzatore del Lazzaretto Nuovo, l’elenco degli eventi e il registro corrispondono ora ai dati. Restano due rilievi minori: la nota del suolo del mastio dice più di Wikipedia, e ogni scheda di superficie cita l’intero elenco delle fonti dell’area."
+      },
+      "record": "/reviews/district-audits/sant-erasmo-1500-independent.json"
+    }
+  },
+  "sant-erasmo/c1729": {
+    "independent": {
+      "status": "passed",
+      "reviewer": "Independent final re-check · Sant'Erasmo (Claude Opus 5.5)",
+      "date": "2026-12-12",
+      "note": {
+        "en": "Passed on re-check of 134d5e6c4. The Certosa’s breakwater is now water, cut from the flats, which stay a D placeholder. The fort’s date row names the lunette of 1646–1650 the model leaves out, and the Lazzaretto Nuovo locator has the Tezon Grande standing by 1593. One nit remains: the date row names Bunkerarcheo without citing it.",
+        "it": "Superata alla riverifica di 134d5e6c4. Il frangiflutti della Certosa è ora acqua, tolto dalle barene, che restano un segnaposto D. La riga della data del forte nomina la lunetta del 1646–1650 che il modello non disegna, e il localizzatore del Lazzaretto Nuovo dà il Tezon Grande in piedi entro il 1593. Resta un rilievo minore: la riga della data cita Bunkerarcheo senza collegarlo."
+      },
+      "record": "/reviews/district-audits/sant-erasmo-c1729-independent.json"
+    }
+  },
+  "sant-erasmo/1846": {
+    "independent": {
+      "status": "passed",
+      "reviewer": "Independent final re-check · Sant'Erasmo (Claude Opus 5.5)",
+      "date": "2026-12-12",
+      "note": {
+        "en": "Passed on re-check of 134d5e6c4. The Certosa’s breakwater is now water, cut from the flats, which stay a D placeholder. The Torre Massimiliana’s roof row still reads “Carried back to 1846”, which is right here.",
+        "it": "Superata alla riverifica di 134d5e6c4. Il frangiflutti della Certosa è ora acqua, tolto dalle barene, che restano un segnaposto D. La riga del tetto della Torre Massimiliana dice ancora «Riportato al 1846», che qui è corretto."
+      },
+      "record": "/reviews/district-audits/sant-erasmo-1846-independent.json"
+    }
+  },
+  "sant-erasmo/c1863": {
+    "independent": {
+      "status": "passed",
+      "reviewer": "Independent final re-check · Sant'Erasmo (Claude Opus 5.5)",
+      "date": "2026-12-12",
+      "note": {
+        "en": "Passed on re-check of 134d5e6c4. The Certosa’s breakwater is now water, cut from the flats, which stay a D placeholder. The area note carries forward the models and surfaces of 1846, and the Torre Massimiliana’s roof row follows the edition.",
+        "it": "Superata alla riverifica di 134d5e6c4. Il frangiflutti della Certosa è ora acqua, tolto dalle barene, che restano un segnaposto D. La nota dell’area riporta in avanti i modelli e le superfici del 1846, e la riga del tetto della Torre Massimiliana segue l’edizione."
+      },
+      "record": "/reviews/district-audits/sant-erasmo-c1863-independent.json"
+    }
+  },
+  "sant-erasmo/c1886": {
+    "independent": {
+      "status": "passed",
+      "reviewer": "Independent final re-check · Sant'Erasmo (Claude Opus 5.5)",
+      "date": "2026-12-12",
+      "note": {
+        "en": "Passed on re-check of 134d5e6c4. The Certosa’s breakwater is now water, cut from the flats, which stay a D placeholder. The area note carries forward the models and surfaces of 1846, and the Torre Massimiliana’s roof row follows the edition.",
+        "it": "Superata alla riverifica di 134d5e6c4. Il frangiflutti della Certosa è ora acqua, tolto dalle barene, che restano un segnaposto D. La nota dell’area riporta in avanti i modelli e le superfici del 1846, e la riga del tetto della Torre Massimiliana segue l’edizione."
+      },
+      "record": "/reviews/district-audits/sant-erasmo-c1886-independent.json"
+    }
+  },
+  "sant-erasmo/1913": {
+    "independent": {
+      "status": "passed",
+      "reviewer": "Independent final re-check · Sant'Erasmo (Claude Opus 5.5)",
+      "date": "2026-12-12",
+      "note": {
+        "en": "Passed on re-check of 134d5e6c4. The Certosa’s breakwater is now water, cut from the flats, which stay a D placeholder. The area note carries forward the models and surfaces of 1846 with the fort as photographed by 1910, and the Torre Massimiliana’s roof row follows the edition.",
+        "it": "Superata alla riverifica di 134d5e6c4. Il frangiflutti della Certosa è ora acqua, tolto dalle barene, che restano un segnaposto D. La nota dell’area riporta in avanti i modelli e le superfici del 1846 con il forte come fotografato entro il 1910, e la riga del tetto della Torre Massimiliana segue l’edizione."
+      },
+      "record": "/reviews/district-audits/sant-erasmo-1913-independent.json"
+    }
+  },
+  "sant-erasmo/1997": {
+    "independent": {
+      "status": "passed",
+      "reviewer": "Independent final re-check, round 3 (Claude Opus 5.5)",
+      "date": "2026-12-12",
+      "note": {
+        "en": "Passed on re-check of c060a12cc: 0 of 46 sampled attributes fail. The 1997 card of the Certosa flats now shows 1997’s own label and note, on the open question whether the breakwater stood on 17 September 1997, while the scene keeps it as land at D, and every island surface card shows its own edition’s label and note. One nit is carried: each surface’s card cites all the area’s sources under every attribute.",
+        "it": "Superata alla riverifica di c060a12cc: nessuno dei 46 attributi campionati fallisce. La scheda del 1997 delle barene della Certosa mostra ora l’etichetta e la nota proprie del 1997, sulla questione aperta se il frangiflutti esistesse il 17 settembre 1997, mentre la scena lo tiene come terra in D, e ogni scheda di superficie insulare mostra l’etichetta e la nota della propria edizione. Resta un rilievo minore ripreso: la scheda di ogni superficie cita tutte le fonti dell’area sotto ogni attributo."
+      },
+      "record": "/reviews/district-audits/sant-erasmo-1997-independent.json"
+    }
+  },
+  "sant-erasmo/today": {
+    "independent": {
+      "status": "passed",
+      "reviewer": "Independent final re-check · Sant'Erasmo (Claude Opus 5.5)",
+      "date": "2026-12-12",
+      "note": {
+        "en": "Passed on re-check of 134d5e6c4. Appearance is now C only where OpenStreetMap types the building: the five failed walls are D, 378 of the area’s drawn walls went from C to D and 9 from D to C, and both open roofs are D with the reason in both languages. The register grades footprints B. One nit remains: a D wall’s appearance row does not say its type comes from its size.",
+        "it": "Superata alla riverifica di 134d5e6c4. L’aspetto è ora C solo dove OpenStreetMap tipizza l’edificio: i cinque muri non superati sono D, 378 dei muri disegnati dell’area sono passati da C a D e 9 da D a C, e i due tetti aperti sono D con il motivo in entrambe le lingue. Il registro gradua le piante B. Resta un rilievo minore: la riga dell’aspetto di un muro D non dice che il tipo viene dalla dimensione."
+      },
+      "record": "/reviews/district-audits/sant-erasmo-today-independent.json"
+    }
+  },
+  "lido/1500": {
+    "independent": {
+      "status": "passed",
+      "reviewer": "Independent final review · Lido (Claude Opus 5.5)",
+      "date": "2026-12-12",
+      "note": {
+        "en": "Passed. All 108 attributes checked are supported: the 12 sampled units of Malamocco village, Santa Maria Assunta, San Nicolò in its 1500 state and the four dated surfaces. The village units are typological, with footprint and height D as the standard allows for ordinary buildings, and San Nicolò has no D. Its model follows the survey outlines of the east and west wings, and no wall enters its clearance. One nit remains on San Nicolò’s card: it does not name the medieval northern block among the held works, and it holds the bell tower although Levi dates its shaft to the fifteenth century, as the c. 1600 card now draws it.",
+        "it": "Superata. Tutti i 108 attributi verificati sono sostenuti: le 12 unità estratte del paese di Malamocco, Santa Maria Assunta, San Nicolò nello stato del 1500 e le quattro superfici datate. Le unità del paese sono tipologiche, con sagoma e altezza D come lo standard consente per gli edifici ordinari, e San Nicolò non ha alcun D. Il suo modello segue le sagome di rilievo delle ali est e ovest, e nessun muro entra nella sua area di rispetto. Resta un rilievo minore sulla scheda di San Nicolò: non nomina il corpo settentrionale medievale fra le parti sospese, e tiene in sospeso il campanile benché Levi dati la sua canna al Quattrocento, come ora la disegna la scheda del 1600 circa."
+      },
+      "record": "/reviews/district-audits/lido-1500-independent.json"
+    }
+  },
+  "lido/c1729": {
+    "independent": {
+      "status": "passed",
+      "reviewer": "Independent final review · Lido (Claude Opus 5.5)",
+      "date": "2026-12-12",
+      "note": {
+        "en": "Passed. All 120 attributes checked are supported: the 12 sampled units of Malamocco village, San Nicolò with the church of 1627–1628, the four dated surfaces, Santa Maria Assunta, Santa Maria Elisabetta and Malamocco’s bell tower. San Nicolò’s church and monastery follow their 2010 survey outlines in the model’s frame, and its bell tower takes Levi’s 38 m at the cap the 2012 orthophoto shows. Santa Maria Elisabetta stands as the church consecrated in 1671 and Malamocco’s bell tower at Levi’s 19 m. Nothing dated after 1729 appears: the Murazzi, both jetties and the Batteria Rocchetta are absent, and the Forte Alberoni is held.",
+        "it": "Superata. Tutti i 120 attributi verificati sono sostenuti: le 12 unità estratte del paese di Malamocco, San Nicolò con la chiesa del 1627–1628, le quattro superfici datate, Santa Maria Assunta, Santa Maria Elisabetta e il campanile di Malamocco. Chiesa e monastero di San Nicolò seguono le loro sagome di rilievo del 2010 nel sistema del modello, e il suo campanile prende i 38 m di Levi presso la cuspide che mostra l’ortofoto del 2012. Santa Maria Elisabetta sorge come la chiesa consacrata nel 1671 e il campanile di Malamocco ai 19 m di Levi. Nulla di datato dopo il 1729 compare: i Murazzi, entrambi i moli e la Batteria Rocchetta sono assenti, e il Forte Alberoni è sospeso."
+      },
+      "record": "/reviews/district-audits/lido-c1729-independent.json"
+    }
+  },
+  "lido/1846": {
+    "independent": {
+      "status": "passed",
+      "reviewer": "Independent final review · Lido (Claude Opus 5.5)",
+      "date": "2026-12-12",
+      "note": {
+        "en": "Passed. All 114 attributes checked are supported: 12 outlines of Malamocco’s old core, San Nicolò, the three dated surfaces, Santa Maria Assunta, Santa Maria Elisabetta and Malamocco’s bell tower. Each of the edition’s 93 walls has its Today footprint and its Today 2008 LiDAR height, except the bell tower at Levi’s 19 m, and the outlines whose Today height is a placeholder are held. The San Nicolò jetty is water, the Batteria Rocchetta’s moat is ground and the Alberoni jetty, finished in 1845, stands. One nit: the named outlines’ cards carry the edition note and do not name their building.",
+        "it": "Superata. Tutti i 114 attributi verificati sono sostenuti: 12 sagome del nucleo antico di Malamocco, San Nicolò, le tre superfici datate, Santa Maria Assunta, Santa Maria Elisabetta e il campanile di Malamocco. Ciascuno dei 93 muri dell’edizione ha la sagoma odierna e l’altezza LiDAR odierna del 2008, tranne il campanile ai 19 m di Levi, e le sagome la cui altezza odierna è un segnaposto sono sospese. Il molo di San Nicolò è acqua, il fossato della Batteria Rocchetta è terreno e il molo degli Alberoni, finito nel 1845, è in piedi. Un rilievo minore: le schede delle sagome nominate portano la nota dell’edizione e non nominano il loro edificio."
+      },
+      "record": "/reviews/district-audits/lido-1846-independent.json"
+    }
+  },
+  "lido/c1863": {
+    "independent": {
+      "status": "passed",
+      "reviewer": "Independent final review · Lido (Claude Opus 5.5)",
+      "date": "2026-12-12",
+      "note": {
+        "en": "Passed. All 108 attributes checked are supported: 12 outlines of Malamocco’s old core, San Nicolò, the two dated surfaces and the three named walls. The edition repeats the 1846 baseline, each wall with its Today footprint and LiDAR height and the bell tower at Levi’s 19 m. The Batteria Rocchetta of 1849–1850 now has its moat, the San Nicolò jetty is water, and Fisola’s bathing establishment, closed from 1859 to 1867, is held. One nit: the named outlines’ cards do not name their building.",
+        "it": "Superata. Tutti i 108 attributi verificati sono sostenuti: 12 sagome del nucleo antico di Malamocco, San Nicolò, le due superfici datate e i tre muri nominati. L’edizione ripete la base del 1846, ogni muro con la sagoma odierna e l’altezza LiDAR e il campanile ai 19 m di Levi. La Batteria Rocchetta del 1849–1850 ha ora il suo fossato, il molo di San Nicolò è acqua, e lo stabilimento balneare di Fisola, chiuso dal 1859 al 1867, è sospeso. Un rilievo minore: le schede delle sagome nominate non nominano il loro edificio."
+      },
+      "record": "/reviews/district-audits/lido-c1863-independent.json"
+    }
+  },
+  "lido/c1886": {
+    "independent": {
+      "status": "passed",
+      "reviewer": "Independent final review · Lido (Claude Opus 5.5)",
+      "date": "2026-12-12",
+      "note": {
+        "en": "Passed. All 108 attributes checked are supported: 12 outlines of Malamocco’s old core, San Nicolò, the two dated surfaces and the three named walls. The Ospizio Marino and the resort’s first buildings that Baedeker dates in 1886 are held for lack of positions, the San Nicolò arm begun after 1878 is held as water, and the Grand Hotel des Bains of 1899–1900 is absent. One nit: the named outlines’ cards do not name their building.",
+        "it": "Superata. Tutti i 108 attributi verificati sono sostenuti: 12 sagome del nucleo antico di Malamocco, San Nicolò, le due superfici datate e i tre muri nominati. L’Ospizio Marino e i primi edifici balneari che Baedeker data nel 1886 sono sospesi in mancanza di posizioni, il braccio di San Nicolò iniziato dopo il 1878 è sospeso come acqua, e il Grand Hotel des Bains del 1899–1900 è assente. Un rilievo minore: le schede delle sagome nominate non nominano il loro edificio."
+      },
+      "record": "/reviews/district-audits/lido-c1886-independent.json"
+    }
+  },
+  "lido/1913": {
+    "independent": {
+      "status": "passed",
+      "reviewer": "Independent final re-check · Lido (Claude Opus 5.5)",
+      "date": "2026-12-12",
+      "note": {
+        "en": "Passed on re-check of 134d5e6c4. The Grand Hotel des Bains is now the range Baedeker’s plan keys b, traced as its own block group of 3,692 m² at 18.6 m by type, 92% on the plan’s printed pixels, in place of its outline of 1924–1926; the plan’s two detached blocks beside it join its other buildings. The Excelsior stands at 18.6 m, five storeys by type, with its own note. Every named outline’s card names its building, and the traced Stabilimento and Colonia have footprint C with their reasoning. One nit: the change also draws a light-filled oval of 27 m² in the hotel’s park as a three-storey house.",
+        "it": "Superata alla riverifica di 134d5e6c4. Il Grand Hotel des Bains è ora il corpo che la pianta di Baedeker indica con b, ricalcato come gruppo proprio di 3.692 m² a 18,6 m dedotti dal tipo, al 92% su pixel stampati della pianta, al posto della sua sagoma del 1924–1926; i due isolati staccati della pianta accanto passano ai suoi altri edifici. L’Excelsior sorge a 18,6 m, cinque piani dedotti dal tipo, con una nota propria. La scheda di ogni sagoma nominata nomina il suo edificio, e lo Stabilimento e la Colonia ricalcati hanno sagoma C con la loro motivazione. Un rilievo minore: la modifica disegna anche come casa di tre piani un ovale chiaro di 27 m² nel parco dell’albergo."
+      },
+      "record": "/reviews/district-audits/lido-1913-independent.json"
+    }
+  },
+  "lido/1997": {
+    "independent": {
+      "status": "passed",
+      "reviewer": "Independent final re-check · Lido (Claude Opus 5.5)",
+      "date": "2026-12-12",
+      "note": {
+        "en": "Passed on re-check of 134d5e6c4. The Excelsior stands at 18.6 m, five storeys by type with its own note, and the Hungaria at the 20 m of its description of 1906, with the conflict with OpenStreetMap’s four storeys named on its card and in the edition note. Every named outline’s card names its building and cites its own sources, the Italian note has its comma, and the pools’ note no longer calls the hotels held.",
+        "it": "Superata alla riverifica di 134d5e6c4. L’Excelsior sorge a 18,6 m, cinque piani dedotti dal tipo con una nota propria, e l’Hungaria ai 20 m della sua descrizione del 1906, con il contrasto con i quattro piani di OpenStreetMap indicato sulla sua scheda e nella nota dell’edizione. La scheda di ogni sagoma nominata nomina il suo edificio e cita le proprie fonti, la nota italiana ha la sua virgola, e la nota delle piscine non dice più sospesi gli alberghi."
+      },
+      "record": "/reviews/district-audits/lido-1997-independent.json"
+    }
+  },
+  "lido/today": {
+    "independent": {
+      "status": "passed",
+      "reviewer": "Independent final re-check · Lido (Claude Opus 5.5)",
+      "date": "2026-12-12",
+      "note": {
+        "en": "Passed on re-check of 134d5e6c4. The island stock gives four Lido buildings dated heights at C: the Excelsior and the Grand Hotel des Bains 18.6 m in place of LiDAR proxies of a low part, the Hungaria the 20 m of 1906, and Malamocco’s bell tower Levi’s 19 m, so it now rises above the church. Appearance is C only where OpenStreetMap types the building: the 12 sampled walls follow the rule at the snapshot date, and the 4 open roofs are D with their reason. One nit: the Excelsior and the Des Bains draw a house façade at D where the Hungaria has an institutional one.",
+        "it": "Superata alla riverifica di 134d5e6c4. Lo stock delle isole dà a quattro edifici del Lido altezze datate con grado C: all’Excelsior e al Grand Hotel des Bains 18,6 m al posto di indicatori LiDAR di una parte bassa, all’Hungaria i 20 m del 1906 e al campanile di Malamocco i 19 m di Levi, perciò ora sale sopra la chiesa. L’aspetto è C solo dove OpenStreetMap dà un tipo all’edificio: i 12 muri estratti seguono la regola alla data dell’estratto, e i 4 tetti aperti sono D con la loro motivazione. Un rilievo minore: l’Excelsior e il Des Bains hanno una facciata di casa con grado D dove l’Hungaria ne ha una istituzionale."
+      },
+      "record": "/reviews/district-audits/lido-today-independent.json"
+    }
+  },
+  "minor-islands/1500": {
+    "independent": {
+      "status": "passed",
+      "reviewer": "Independent final re-check, round 3 (Claude Opus 5.5)",
+      "date": "2026-12-12",
+      "note": {
+        "en": "Passed on re-check of c060a12cc: none of the 35 attributes checked fails. Lagoon now covers the base map’s whole Ex Poveglia island, widened by 4 m, so no shore is left at any of the six battery sites, and the note says why Ex Poveglia’s water reaches beyond the OpenStreetMap outline.",
+        "it": "Superata alla riverifica di c060a12cc: nessuno dei 35 attributi verificati fallisce. La laguna copre ora l’intera isola di Ex Poveglia della base, allargata di 4 m, perciò in nessuno dei sei siti delle batterie resta una riva, e la nota spiega perché l’acqua di Ex Poveglia va oltre la sagoma OpenStreetMap."
+      },
+      "record": "/reviews/district-audits/minor-islands-1500-independent.json"
+    }
+  },
+  "minor-islands/c1729": {
+    "independent": {
+      "status": "passed",
+      "reviewer": "Independent final re-check, round 3 (Claude Opus 5.5)",
+      "date": "2026-12-12",
+      "note": {
+        "en": "Passed on re-check of c060a12cc: none of the 41 attributes checked fails. Lagoon now covers the base map’s whole Ex Poveglia island, widened by 4 m, so no shore is left at any of the six battery sites, and the note says why Ex Poveglia’s water reaches beyond the OpenStreetMap outline.",
+        "it": "Superata alla riverifica di c060a12cc: nessuno dei 41 attributi verificati fallisce. La laguna copre ora l’intera isola di Ex Poveglia della base, allargata di 4 m, perciò in nessuno dei sei siti delle batterie resta una riva, e la nota spiega perché l’acqua di Ex Poveglia va oltre la sagoma OpenStreetMap."
+      },
+      "record": "/reviews/district-audits/minor-islands-c1729-independent.json"
+    }
+  },
+  "minor-islands/1846": {
+    "independent": {
+      "status": "passed",
+      "reviewer": "Independent final re-check · Minor islands (Claude Opus 5.5)",
+      "date": "2026-12-12",
+      "note": {
+        "en": "Passed on re-check of 134d5e6c4. San Lazzaro’s ground in the detailed site now grades position and outline C: the drawn land measures 13,738 m² against the 13,700 m² dated after the fill of 1815. Santa Cristina’s modern pool is ground. The battery islands keep today’s ground as a held placeholder, an open question that now names 1846.",
+        "it": "Superata alla riverifica di 134d5e6c4. Il suolo di San Lazzaro nel sito di dettaglio ha ora grado C per posizione e contorno: il terreno disegnato misura 13.738 m² contro i 13.700 m² datati dopo la colmata del 1815. La piscina moderna di Santa Cristina è terreno. Le isole-batteria conservano il suolo attuale come segnaposto in sospeso, una questione aperta che ora nomina il 1846."
+      },
+      "record": "/reviews/district-audits/minor-islands-1846-independent.json"
+    }
+  },
+  "minor-islands/c1863": {
+    "independent": {
+      "status": "passed",
+      "reviewer": "Independent final re-check · Minor islands (Claude Opus 5.5)",
+      "date": "2026-12-12",
+      "note": {
+        "en": "Passed on re-check of 134d5e6c4. San Lazzaro’s ground in the detailed site now grades position and outline C: the drawn land measures 13,738 m² against the 13,700 m² dated after the fill of 1815. Santa Cristina’s modern pool is ground. The battery islands stay a held placeholder, an open question that now names c. 1863.",
+        "it": "Superata alla riverifica di 134d5e6c4. Il suolo di San Lazzaro nel sito di dettaglio ha ora grado C per posizione e contorno: il terreno disegnato misura 13.738 m² contro i 13.700 m² datati dopo la colmata del 1815. La piscina moderna di Santa Cristina è terreno. Le isole-batteria restano un segnaposto in sospeso, una questione aperta che ora nomina il 1863 circa."
+      },
+      "record": "/reviews/district-audits/minor-islands-c1863-independent.json"
+    }
+  },
+  "minor-islands/c1886": {
+    "independent": {
+      "status": "passed",
+      "reviewer": "Independent final re-check · Minor islands (Claude Opus 5.5)",
+      "date": "2026-12-12",
+      "note": {
+        "en": "Passed on re-check of 134d5e6c4. San Lazzaro’s ground in the detailed site now grades position and outline C, its drawn 13,738 m² within 1% of the 13,700 m² dated after 1815. The swimming pools of San Clemente, Sacca Sessola and Santa Cristina and Sacca Sessola’s dug channel are ground.",
+        "it": "Superata alla riverifica di 134d5e6c4. Il suolo di San Lazzaro nel sito di dettaglio ha ora grado C per posizione e contorno, con i 13.738 m² disegnati entro l’1% dei 13.700 m² datati dopo il 1815. Le piscine di San Clemente, Sacca Sessola e Santa Cristina e il canale scavato di Sacca Sessola sono terreno."
+      },
+      "record": "/reviews/district-audits/minor-islands-c1886-independent.json"
+    }
+  },
+  "minor-islands/1913": {
+    "independent": {
+      "status": "passed",
+      "reviewer": "Independent final re-check · Minor islands (Claude Opus 5.5)",
+      "date": "2026-12-12",
+      "note": {
+        "en": "Passed on re-check of 134d5e6c4. San Lazzaro’s ground in the detailed site now grades position and outline C, its drawn 17,014 m² within 1% of the 16,970 m² of 1912. The four modern water features, the pools of San Clemente, Sacca Sessola and Santa Cristina and Sacca Sessola’s channel, are ground. One nit remains in the Italian of San Lazzaro’s church card.",
+        "it": "Superata alla riverifica di 134d5e6c4. Il suolo di San Lazzaro nel sito di dettaglio ha ora grado C per posizione e contorno, con i 17.014 m² disegnati entro l’1% dei 16.970 m² del 1912. Le quattro acque moderne, le piscine di San Clemente, Sacca Sessola e Santa Cristina e il canale di Sacca Sessola, sono terreno. Resta un dettaglio nell’italiano della scheda della chiesa di San Lazzaro."
+      },
+      "record": "/reviews/district-audits/minor-islands-1913-independent.json"
+    }
+  },
+  "minor-islands/1997": {
+    "independent": {
+      "status": "passed",
+      "reviewer": "Independent final re-check · Minor islands (Claude Opus 5.5)",
+      "date": "2026-12-12",
+      "note": {
+        "en": "Passed on re-check of 134d5e6c4. The Ottagono Alberoni rampart outline and the Sacca Sessola quay building are out of the edition. San Lazzaro’s monastery, in the detailed site, grades height C at its 2008 LiDAR eaves of 7.83 m and appearance C from the regional catalogue record CRV-A_0001379. The pools of San Clemente and Sacca Sessola and Sacca Sessola’s channel are ground. Nits remain in the church card’s Italian and the build note.",
+        "it": "Superata alla riverifica di 134d5e6c4. La sagoma lungo il bastione dell’Ottagono Alberoni e l’edificio sulla banchina di Sacca Sessola sono fuori dall’edizione. Il monastero di San Lazzaro, nel sito di dettaglio, ha grado C per l’altezza, alla gronda LiDAR del 2008 di 7,83 m, e per l’aspetto, dalla scheda del catalogo regionale CRV-A_0001379. Le piscine di San Clemente e di Sacca Sessola e il canale di Sacca Sessola sono terreno. Restano dettagli nell’italiano della scheda della chiesa e nella nota della build."
+      },
+      "record": "/reviews/district-audits/minor-islands-1997-independent.json"
+    }
+  },
+  "minor-islands/today": {
+    "independent": {
+      "status": "passed",
+      "reviewer": "Independent final review · Minor islands (Claude Opus 5.5)",
+      "date": "2026-12-12",
+      "note": {
+        "en": "Passed. None of the 96 checked attributes fails. The 12 sampled walls match the 2012 and 2024 orthophotos at their stated grades, and the two bell towers, San Lazzaro’s church and its monastery carry C or better with their reasons.",
+        "it": "Approvato. Nessuno dei 96 attributi verificati fallisce. I 12 muri campionati corrispondono alle ortofoto del 2012 e del 2024 ai gradi dichiarati, e i due campanili, la chiesa di San Lazzaro e il suo monastero hanno grado C o migliore con le loro ragioni."
+      },
+      "record": "/reviews/district-audits/minor-islands-today-independent.json"
+    }
+  },
   "rivoalto/c1000": {
     "independent": {
       "status": "passed",
@@ -1922,11 +2362,11 @@
   "burano-torcello/c1600": {
     "independent": {
       "status": "passed",
-      "reviewer": "Independent island re-check (Claude Opus 5.5)",
+      "reviewer": "Independent final re-check · Burano–Torcello (Claude Opus 5.5)",
       "date": "2026-12-12",
       "note": {
-        "en": "Passed on re-check. San Martino’s bell tower is the earlier one and the 1927 Mazzorbo cut is land. The base-map lake on the Torcello baptistery site is the same in 1500 and c. 1729 and is an open question noted on the card.",
-        "it": "Approvato alla riverifica. Il campanile di San Martino è quello precedente e il taglio di Mazzorbo del 1927 è terra. Il lago della base sul sito del battistero di Torcello è identico nel 1500 e nel 1729 circa ed è una questione aperta indicata nella scheda."
+        "en": "Passed on re-check of 134d5e6c4. The excavated baptistery site in front of the Torcello cathedral is ground, as in every edition before 1997, and San Martino’s bell tower is the earlier one, since the heritage catalogue dates the standing tower to about the first half of the seventeenth century, restored in 1703–1714. The 1927 Mazzorbo cut is land.",
+        "it": "Superata alla riverifica di 134d5e6c4. Il sito scavato del battistero davanti alla cattedrale di Torcello è terra, come in ogni edizione anteriore al 1997, e il campanile di San Martino è quello precedente, poiché il catalogo dei beni culturali data quello attuale a circa la prima metà del Seicento, restaurato nel 1703–1714. Il taglio di Mazzorbo del 1927 è terra."
       },
       "record": "/reviews/district-audits/burano-torcello-c1600-independent.json"
     }
@@ -1934,11 +2374,11 @@
   "sant-erasmo/c1600": {
     "independent": {
       "status": "passed",
-      "reviewer": "Independent island re-check (Claude Opus 5.5)",
+      "reviewer": "Independent final re-check · Sant'Erasmo (Claude Opus 5.5)",
       "date": "2026-12-12",
       "note": {
-        "en": "Passed on re-check. The Lazzaretto Nuovo locator and the old church’s decision now give the right chronology. The Certosa breakwater and flats are the same D placeholder in 1500 and c. 1729 and are an open question named on the card.",
-        "it": "Approvato alla riverifica. Il localizzatore del Lazzaretto Nuovo e la decisione sulla vecchia chiesa danno ora la cronologia corretta. Frangiflutti e barene della Certosa sono lo stesso segnaposto D nel 1500 e nel 1729 circa e sono una questione aperta citata nella scheda."
+        "en": "Passed on re-check of 134d5e6c4. The Lazzaretto Nuovo locator and the old church’s decision give the right chronology. The Certosa breakwater is water, cut from the flats, because no source dates it before 1997; the flats stay a D placeholder, an open question named on the card.",
+        "it": "Superata alla riverifica di 134d5e6c4. Il localizzatore del Lazzaretto Nuovo e la decisione sulla vecchia chiesa danno la cronologia giusta. Il frangiflutti della Certosa è acqua, ritagliato dalle barene, perché nessuna fonte lo data prima del 1997; le barene restano un segnaposto D, una questione aperta nominata sulla scheda."
       },
       "record": "/reviews/district-audits/sant-erasmo-c1600-independent.json"
     }
@@ -1958,11 +2398,11 @@
   "minor-islands/c1600": {
     "independent": {
       "status": "passed",
-      "reviewer": "Independent island re-check (Claude Opus 5.5)",
+      "reviewer": "Independent final re-check, round 3 (Claude Opus 5.5)",
       "date": "2026-12-12",
       "note": {
-        "en": "Passed on re-check. Poveglia’s bell tower is held as in 1500 and San Lazzaro’s card describes the island before Mekhitar. The battery islands keep today’s land in 1500 and c. 1729 too and are an open question named on the card.",
-        "it": "Approvato alla riverifica. Il campanile di Poveglia è sospeso come nel 1500 e la scheda di San Lazzaro descrive l’isola prima di Mechitar. Le isole delle batterie mantengono il terreno odierno anche nel 1500 e nel 1729 circa e sono una questione aperta citata nella scheda."
+        "en": "Passed on re-check of c060a12cc: none of the 44 attributes checked fails. Lagoon now covers the base map’s whole Ex Poveglia island, widened by 4 m, so no shore is left at any of the six battery sites, and the note says why Ex Poveglia’s water reaches beyond the OpenStreetMap outline. One nit is carried: the card, taken from c. 1729, names c. 1729.",
+        "it": "Superata alla riverifica di c060a12cc: nessuno dei 44 attributi verificati fallisce. La laguna copre ora l’intera isola di Ex Poveglia della base, allargata di 4 m, perciò in nessuno dei sei siti delle batterie resta una riva, e la nota spiega perché l’acqua di Ex Poveglia va oltre la sagoma OpenStreetMap. Resta un rilievo minore ripreso: la scheda, ripresa dal 1729 circa, nomina il 1729 circa."
       },
       "record": "/reviews/district-audits/minor-islands-c1600-independent.json"
     }
