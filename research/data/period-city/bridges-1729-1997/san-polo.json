@@ -3578,28 +3578,41 @@
         45.436223
       ],
       "first": {
-        "year": 1997,
+        "year": 1808,
         "bound": "by",
-        "source": "today",
-        "grade": "C",
+        "source": "epfl-1808",
+        "grade": "B",
         "reading": {
-          "en": "Neither Ughi’s plan nor the 1808 register draws a crossing here, and no later plan resolves one. The present-day bridge has no record of being built after 17 September 1997, so it is drawn in 1997 only, by persistence from today.",
-          "it": "Né la pianta di Ughi né il catasto del 1808 disegnano qui un passaggio, e nessuna pianta successiva ne risolve uno. Il ponte attuale non ha notizia di costruzione dopo il 17 settembre 1997, perciò è disegnato solo nel 1997, per persistenza dall’oggi."
+          "en": "The 1808 register splits this reach of the Rio de San Tomà into separate water with three streets across it; the middle one, about 2 m wide, lies about 4.4 m along the rio from this outline, between the streets at the Scoazzera crossing and the Ponte San Tomà. Ughi’s plan is unreadable at a sheet seam here, so the crossing is dated from the register and held as not confirmed in c. 1729.",
+          "it": "Il catasto del 1808 divide questo tratto del rio de San Tomà in acque separate con tre strade che lo attraversano; quella di mezzo, larga circa 2 m, si trova circa 4,4 m lungo il rio da questa sagoma, tra le strade del passaggio della Scoazzera e del ponte San Tomà. La pianta di Ughi è illeggibile qui su una giunzione di fogli, perciò il passaggio è datato dal catasto e tenuto fuori come non confermato nel 1729 circa."
         }
       },
       "last": null,
       "forms": [
         {
-          "from": 1997,
+          "from": 1808,
+          "to": 1850,
+          "material": "stone",
+          "profile": "arched",
+          "parapets": "none",
+          "source": "https://artsandculture.google.com/story/uniquely-venetian-place-names-comitato-giovani-della-commissione-nazionale-italiana-per-l-unesco/kwVBgmeUwN1qJw",
+          "grade": "C",
+          "reading": {
+            "en": "The type of the date: by the eighteenth century the public bridges over the rii were arched in brick and Istrian stone, with steps, and they stood without parapets, which were added in the nineteenth century. No dated view of this crossing was read.",
+            "it": "Il tipo dell’epoca: nel Settecento i ponti pubblici sui rii erano ad arco in mattoni e pietra d’Istria, con gradini, ed erano privi di parapetti, aggiunti nell’Ottocento. Non è stata letta alcuna veduta datata di questo passaggio."
+          }
+        },
+        {
+          "from": 1850,
           "to": null,
           "material": "stone",
           "profile": "arched",
           "parapets": "rails",
-          "source": "today",
+          "source": "https://artsandculture.google.com/story/uniquely-venetian-place-names-comitato-giovani-della-commissione-nazionale-italiana-per-l-unesco/kwVBgmeUwN1qJw",
           "grade": "C",
           "reading": {
-            "en": "No dated view of this crossing was found. It is drawn as the type of the twentieth century: an arched brick and stone bridge with steps and iron railings.",
-            "it": "Non è stata trovata alcuna veduta datata di questo passaggio. È disegnato nel tipo del Novecento: un ponte ad arco in mattoni e pietra con gradini e ringhiere in ferro."
+            "en": "The parapets were added in the nineteenth century, so from the middle of the century the stone arch is drawn with railings. The year at this crossing is not recorded; 1850, between the editions of 1846 and c. 1863, is a placeholder for that change.",
+            "it": "I parapetti furono aggiunti nell’Ottocento, perciò dalla metà del secolo l’arco in pietra è disegnato con le ringhiere. L’anno in questo passaggio non è documentato; il 1850, tra le edizioni del 1846 e del 1863 circa, segna convenzionalmente il cambiamento."
           }
         }
       ],
@@ -3614,10 +3627,10 @@
       "confidence": "medium",
       "grades": {
         "position": {
-          "grade": "C",
+          "grade": "B",
           "reason": {
-            "en": "Carried back from the present-day outline. No dated plan or photograph read here resolves this crossing.",
-            "it": "Riportato indietro dalla sagoma attuale. Nessuna pianta o fotografia datata qui letta risolve questo passaggio."
+            "en": "The 1808 register draws a street across this canal here, which identifies the crossing. It is drawn on the present-day outline, since the register’s authors report bridges as less accurate than the parcels.",
+            "it": "Il catasto del 1808 disegna qui una strada attraverso questo rio, che identifica il passaggio. È disegnato sulla sagoma attuale, perché gli autori del catasto indicano i ponti come meno precisi delle particelle."
           }
         },
         "footprint": {
@@ -3656,10 +3669,10 @@
           }
         },
         "date": {
-          "grade": "C",
+          "grade": "B",
           "reason": {
-            "en": "The first date is inferred, as its reading states; the bridge still stands.",
-            "it": "La data iniziale è dedotta, come spiega la sua lettura; il ponte è ancora in piedi."
+            "en": "The first date rests on a dated plan, register or aerial that shows the crossing, or on a dated event; the bridge still stands.",
+            "it": "La data iniziale si fonda su una pianta, un catasto o una ripresa aerea datati che mostrano il passaggio, o su un evento datato; il ponte è ancora in piedi."
           }
         }
       }
@@ -3908,6 +3921,21 @@
       "note": {
         "en": "Ughi’s plan draws a bridge over the Rio della Pergola south-east of San Boldo, the canal filled in 1806 as the Rio Terà Secondo. It was filled before the 1808 survey, the event list carries no geometry for it and the atlas draws no canal there, so no period outline exists.",
         "it": "La pianta di Ughi disegna un ponte sul rio della Pergola a sud-est di San Boldo, il rio interrato nel 1806 come rio terà Secondo. Fu interrato prima del rilievo del 1808, l’elenco degli eventi non ne riporta la geometria e l’atlante non vi disegna un rio, perciò non esiste una sagoma d’epoca."
+      }
+    },
+    {
+      "id": "san-polo-ponte-sul-rio-de-san-toma-a-fondamenta-san-toma",
+      "name": "Ponte sul Rio de San Tomà a Fondamenta San Tomà",
+      "editions": [
+        "c1729"
+      ],
+      "reason": "not-confirmed",
+      "candidates": [
+        5570989662
+      ],
+      "note": {
+        "en": "The 1808 register draws this crossing, but Ughi’s plan of c. 1729 is unreadable here, where the crossing falls on a seam between two sheets, so its presence in c. 1729 is not confirmed and it is drawn from 1808.",
+        "it": "Il catasto del 1808 disegna questo passaggio, ma qui la pianta di Ughi del 1729 circa è illeggibile, perché il passaggio cade su una giunzione tra due fogli, perciò la sua presenza nel 1729 circa non è confermata ed è disegnato dal 1808."
       }
     },
     {

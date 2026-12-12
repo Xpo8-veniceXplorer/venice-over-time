@@ -215,8 +215,8 @@
         "material": {
           "grade": "C",
           "reason": {
-            "en": "Inferred: the material follows the type of the date until a compiled list of the cast-iron bridges dates the iron bridge here. No dated view or photograph of the crossing was read.",
-            "it": "Dedotto: il materiale segue il tipo dell’epoca finché un elenco compilato dei ponti in ghisa data qui il ponte in ferro. Non è stata letta alcuna veduta o fotografia datata del passaggio."
+            "en": "Inferred: the stone arch is the type of the date until the bridge became iron. Conoscere Venezia records it as iron and names it in its list of the nineteenth-century iron bridges without a year, so the iron form starts from a placeholder year. No dated view or photograph of the crossing was read.",
+            "it": "Dedotto: l’arco in pietra è il tipo dell’epoca finché il ponte non divenne in ferro. Conoscere Venezia lo registra in ferro e lo nomina senza anno nel suo elenco dei ponti in ferro dell’Ottocento, perciò la forma in ferro parte da un anno convenzionale. Non è stata letta alcuna veduta o fotografia datata del passaggio."
           }
         },
         "colour": {
@@ -1909,46 +1909,46 @@
         45.43973
       ],
       "first": {
-        "year": 1997,
+        "year": 1886,
         "bound": "by",
-        "source": "today",
+        "source": "epfl-1808",
         "grade": "C",
         "reading": {
-          "en": "Neither Ughi’s plan nor the 1808 register draws a crossing here, and no later plan resolves one. The present-day bridge has no record of being built after 17 September 1997, so it is drawn in 1997 only, by persistence from today.",
-          "it": "Né la pianta di Ughi né il catasto del 1808 disegnano qui un passaggio, e nessuna pianta successiva ne risolve uno. Il ponte attuale non ha notizia di costruzione dopo il 17 settembre 1997, perciò è disegnato solo nel 1997, per persistenza dall’oggi."
+          "en": "Ughi’s plan of c. 1729 draws a deck from the island of S. Chiara to the Corte del aqua, and the 1808 register draws a street about 2.5 m wide on this outline with water on both sides (way/18900), so the crossing stood by c. 1729. The atlas’s surface draws dry ground under the whole outline in c. 1729, 1846 and c. 1863, so the crossing is held as ambiguous in those editions and drawn from the c. 1886 edition, by persistence from the register; the plans of c. 1886 and 1913 do not resolve it.",
+          "it": "La pianta di Ughi del 1729 circa disegna un impalcato dall’isola di S. Chiara alla Corte del aqua, e il catasto del 1808 disegna su questa sagoma una strada larga circa 2,5 m con acqua da entrambi i lati (way/18900), perciò il passaggio esisteva entro il 1729 circa. La superficie dell’atlante disegna terreno asciutto sotto tutta la sagoma nel 1729 circa, nel 1846 e nel 1863 circa, perciò il passaggio è tenuto fuori come ambiguo in quelle edizioni e disegnato dall’edizione del 1886 circa, per persistenza dal catasto; le piante del 1886 circa e del 1913 non lo risolvono."
         }
       },
       "last": null,
       "forms": [
         {
-          "from": 1997,
+          "from": 1886,
           "to": null,
           "material": "stone",
           "profile": "arched",
           "parapets": "rails",
-          "source": "today",
+          "source": "https://artsandculture.google.com/story/uniquely-venetian-place-names-comitato-giovani-della-commissione-nazionale-italiana-per-l-unesco/kwVBgmeUwN1qJw",
           "grade": "C",
           "reading": {
-            "en": "No dated view of this crossing was found. It is drawn as the type of the twentieth century: an arched brick and stone bridge with steps and iron railings.",
-            "it": "Non è stata trovata alcuna veduta datata di questo passaggio. È disegnato nel tipo del Novecento: un ponte ad arco in mattoni e pietra con gradini e ringhiere in ferro."
+            "en": "No dated view of this crossing was read. It is drawn as the ordinary stone arch of the date, with railings by the parapet rule, which adds them from 1850.",
+            "it": "Non è stata letta alcuna veduta datata di questo passaggio. È disegnato come l’arco comune in pietra dell’epoca, con le ringhiere secondo la regola dei parapetti, che le aggiunge dal 1850."
           }
         }
       ],
       "seen": {
-        "c1729": false,
+        "c1729": true,
         "1846": null,
         "c1863": "unclear",
-        "c1886": false,
-        "1913": false,
+        "c1886": "unclear",
+        "1913": "unclear",
         "1997": null
       },
       "confidence": "medium",
       "grades": {
         "position": {
-          "grade": "C",
+          "grade": "B",
           "reason": {
-            "en": "Carried back from the present-day outline. No dated plan or photograph read here resolves this crossing.",
-            "it": "Riportato indietro dalla sagoma attuale. Nessuna pianta o fotografia datata qui letta risolve questo passaggio."
+            "en": "Ughi’s plan and the 1808 register show the crossing on this canal between the island of S. Chiara and the quay. It is drawn on the present-day outline, on which the register’s street lies.",
+            "it": "La pianta di Ughi e il catasto del 1808 mostrano il passaggio su questo canale tra l’isola di S. Chiara e la fondamenta. È disegnato sulla sagoma attuale, su cui si trova la strada del catasto."
           }
         },
         "footprint": {
@@ -3389,8 +3389,8 @@
         "source": "rio-novo-cut",
         "grade": "B",
         "reading": {
-          "en": "Built with the Rio Novo, cut from Piazzale Roma to the Grand Canal in 1932–33 and open by 25 April 1933, the date of the Giacomelli photograph of the inauguration. Ughi’s plan and the 1808 register draw dry ground or open water here.",
-          "it": "Costruito con il Rio Novo, scavato da Piazzale Roma al Canal Grande nel 1932–33 e aperto entro il 25 aprile 1933, data della fotografia Giacomelli dell’inaugurazione. La pianta di Ughi e il catasto del 1808 disegnano qui terreno asciutto o acqua aperta."
+          "en": "This date is that of the arch over the Rio Novo, which the present outline joins to the older spans of the Tre Ponti; the older crossing is held before 1933, as no present outline shows it alone. The arch was built with the Rio Novo, cut from Piazzale Roma to the Grand Canal in 1932–33 and open by 25 April 1933, the date of the Giacomelli photograph of the inauguration.",
+          "it": "Questa data è quella dell’arco sul Rio Novo, che la sagoma attuale unisce alle campate più antiche dei Tre Ponti; il passaggio più antico è tenuto fuori prima del 1933, perché nessuna sagoma attuale lo mostra da solo. L’arco fu costruito con il Rio Novo, scavato da Piazzale Roma al Canal Grande nel 1932–33 e aperto entro il 25 aprile 1933, data della fotografia Giacomelli dell’inaugurazione."
         }
       },
       "last": null,
@@ -3596,8 +3596,8 @@
         "source": "epfl-1808",
         "grade": "B",
         "reading": {
-          "en": "The 1808 register draws a street band about 4 m wide across the Rio delle Burchielle at this outline, dividing the water; Ughi’s plan of c. 1729 draws the garden of the convent of S. Andrea here and no bridge, so the crossing is dated from the register. The iron bridge of 1883 rebuilt it.",
-          "it": "Il catasto del 1808 disegna in questa sagoma una fascia stradale larga circa 4 m attraverso il rio de le Burchielle, che divide l’acqua; la pianta di Ughi del 1729 circa vi disegna il giardino del convento di S. Andrea e nessun ponte, perciò il passaggio è datato dal catasto. Il ponte in ferro del 1883 lo ricostruì."
+          "en": "The 1808 register draws a street band about 2 m wide across the Rio delle Burchielle at this outline, dividing the water; Ughi’s plan of c. 1729 draws the garden of the convent of S. Andrea here and no bridge, so the crossing is dated from the register. The iron bridge of 1883 rebuilt it.",
+          "it": "Il catasto del 1808 disegna in questa sagoma una fascia stradale larga circa 2 m attraverso il rio de le Burchielle, che divide l’acqua; la pianta di Ughi del 1729 circa vi disegna il giardino del convento di S. Andrea e nessun ponte, perciò il passaggio è datato dal catasto. Il ponte in ferro del 1883 lo ricostruì."
         }
       },
       "last": null,
@@ -4089,6 +4089,23 @@
       "note": {
         "en": "Ughi labels the Tre Ponti here and the 1808 register draws a street across the canal, so a crossing stood before 1933. The present-day outline joins those spans to the arch built over the Rio Novo in 1932–33, on ground that was dry until then, so no present outline shows the older crossing alone.",
         "it": "Ughi indica qui i Tre Ponti e il catasto del 1808 disegna una strada attraverso il rio, perciò prima del 1933 esisteva un passaggio. La sagoma attuale unisce quelle campate all’arco costruito sul Rio Novo nel 1932–33, su terreno fino ad allora asciutto, perciò nessuna sagoma attuale mostra da solo il passaggio più antico."
+      }
+    },
+    {
+      "id": "santa-croce-ponte-sul-canale-di-scomenzera-a-fondamenta-santa-chiara",
+      "name": "Ponte sul Canale di Scomenzera a Fondamenta Santa Chiara",
+      "editions": [
+        "c1729",
+        "1846",
+        "c1863"
+      ],
+      "reason": "ambiguous",
+      "candidates": [
+        5562200852
+      ],
+      "note": {
+        "en": "Ughi’s plan of c. 1729 draws a deck from the island of S. Chiara to the Corte del aqua, and the 1808 register draws a 2.5 m street on this outline with water on both sides, so the crossing stood. But the edition’s surface draws dry ground under the whole outline, so a deck here would stand on land. Held until the shore layer opens the water between the island and the quay (gap bridges-1729-1997-spd-santa-chiara-ground).",
+        "it": "La pianta di Ughi del 1729 circa disegna un impalcato dall’isola di S. Chiara alla Corte del aqua, e il catasto del 1808 disegna su questa sagoma una strada di 2,5 m con acqua da entrambi i lati, perciò il passaggio esisteva. Ma la superficie dell’edizione disegna terreno asciutto sotto tutta la sagoma, perciò un impalcato qui starebbe su terra. Tenuto fuori finché lo strato delle rive non apre l’acqua tra l’isola e la fondamenta (lacuna bridges-1729-1997-spd-santa-chiara-ground)."
       }
     },
     {
