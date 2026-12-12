@@ -1,0 +1,626 @@
+{
+  "area": "sant-erasmo",
+  "edition": "1913",
+  "key": "sant-erasmo/1913",
+  "stage": "independent",
+  "status": "corrections-required",
+  "reviewer": "Independent final review · Sant'Erasmo (Claude Opus 5.5)",
+  "date": "2026-12-12",
+  "note": {
+    "en": "Corrections required: 1 of 47 sampled attributes fails (2.1%). The Certosa’s modern breakwater stands as land without a dated source. The fort as photographed by 1910, the Tezon Grande, the Torre Massimiliana, the Ridotto Nuovo’s casemate and the event decisions are supported.",
+    "it": "Correzioni richieste: 1 attributo campionato su 47 non supera la verifica (2,1%). Il frangiflutti moderno della Certosa compare come terra senza una fonte datata. Il forte come fotografato entro il 1910, il Tezon Grande, la Torre Massimiliana, la casamatta del Ridotto Nuovo e le decisioni sugli eventi sono sostenuti."
+  },
+  "record": "/reviews/district-audits/sant-erasmo-1913-independent.json",
+  "reviewedHead": "adf427dcb53ecbbfe84df50d80750e6cc2eb82f6",
+  "bakedHead": "8ec876fa0886535b861bd61f6c371e60a778aaaa",
+  "method": {
+    "en": "One independent pass on the pinned head adf427dcb, whose tiles and roofs are the re-bake at 8ec876fa0; no Sant’Erasmo input, model, stock file or bake output changed between the two. Every z16 wall tile was decoded, the walls with island_area sant-erasmo kept and deduplicated by building_id, and every wall and roof batch of any area was also tested against the area’s registered polygons. Ordinary walls were ordered by the SHA-256 of auditPlan with run sant-erasmo/1913/adf427dcb and the first 12 taken, or the whole population if smaller. Every dated surface, landmark model and event decision of the edition was checked attribute by attribute against its input, its sources and the event list, through featureEvidence and the reader’s featureCard in English and Italian. The fixed overview, crossing and landmark orbit, with close views, were inspected in a local production build in headless Chromium.",
+    "it": "Un solo passaggio indipendente sulla revisione fissata adf427dcb, i cui tasselli e tetti sono la rigenerazione di 8ec876fa0; fra le due non è cambiato alcun dato, modello, archivio degli edifici o prodotto dell’elaborazione di Sant’Erasmo. Sono stati decodificati tutti i tasselli z16 dei muri, tenuti quelli con island_area sant-erasmo ed eliminati i doppioni per building_id; inoltre ogni muro e ogni gruppo di tetti di qualsiasi area è stato confrontato con i poligoni registrati dell’area. I muri ordinari sono stati ordinati per SHA-256 secondo auditPlan con l’identificativo sant-erasmo/1913/adf427dcb e ne sono stati presi i primi 12, o l’intera popolazione se inferiore. Ogni superficie datata, modello di monumento e decisione sugli eventi dell’edizione è stato verificato attributo per attributo rispetto ai dati, alle fonti e all’elenco degli eventi, tramite featureEvidence e featureCard del lettore in inglese e in italiano. Le viste fisse d’insieme, di attraversamento e l’orbita del monumento, con viste ravvicinate, sono state esaminate in una build di produzione locale con Chromium headless."
+  },
+  "sample": {
+    "run": "sant-erasmo/1913/adf427dcb",
+    "population": 0,
+    "ordinary": [],
+    "inventoryComplete": true,
+    "mandatory": [
+      "sant-erasmo-certosa-ground",
+      "sant-erasmo-certosa-marina-flats",
+      "sant-erasmo-seaward-shore",
+      "forte-sant-andrea",
+      "tezon-grande",
+      "torre-massimiliana",
+      "ridotto-nuovo-casemate",
+      "se-certosa-1913",
+      "se-vignole-photo",
+      "se-range-finder-towers",
+      "se-jetties",
+      "se-battery-service-building"
+    ]
+  },
+  "audit": {
+    "attributesChecked": 47,
+    "failed": 1,
+    "failureRate": 0.0213,
+    "threshold": 0.02,
+    "countMethod": {
+      "en": "Six attributes for each sampled wall, landmark model and dated surface, N included where its reason was checked, and one date attribute for each event decision. A cause that fails in one feature counts once.",
+      "it": "Sei attributi per ogni muro campionato, modello di monumento e superficie datata, compresi gli N di cui si è verificata la motivazione, e un attributo di data per ogni decisione sugli eventi. Una causa che fallisce in un elemento conta una volta."
+    },
+    "ordinaryAttributesChecked": 0,
+    "ordinaryAttributeFailures": 0,
+    "landmarkModels": [
+      {
+        "id": "forte-sant-andrea",
+        "form": {
+          "en": "Keep and sea front as photographed",
+          "it": "Mastio e fronte a mare come fotografati"
+        },
+        "note": {
+          "en": "Keep and both wings with seven ports at water level along the curved front and two rows of seven windows on the keep’s face, as the photograph published in 1910 shows. B at the photograph’s undated moment, C in this edition.",
+          "it": "Mastio e due ali con sette cannoniere a pelo d’acqua lungo il fronte curvo e due file di sette finestre sul lato del mastio, come mostra la fotografia pubblicata nel 1910. B al momento non datato della fotografia, C in questa edizione."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "C",
+          "roof": "C",
+          "appearance": "C",
+          "date": "C"
+        },
+        "sourceIds": {
+          "position": [
+            "se-osm-fort",
+            "veneto-edifici-2010",
+            "osm-islands-2026-12-11"
+          ],
+          "footprint": [
+            "veneto-edifici-2010",
+            "osm-islands-2026-12-11"
+          ],
+          "height": [
+            "se-molmenti-47"
+          ],
+          "roof": [
+            "se-molmenti-47"
+          ],
+          "appearance": [
+            "se-molmenti-47",
+            "se-visentini-andrea"
+          ],
+          "date": [
+            "se-molmenti-47",
+            "se-wiki-forte"
+          ]
+        },
+        "result": "passed"
+      },
+      {
+        "id": "tezon-grande",
+        "form": {
+          "en": "Lazzaretto Nuovo · Tezon Grande",
+          "it": "Lazzaretto Nuovo · Tezon Grande"
+        },
+        "note": {
+          "en": "Hall 105.4 by 22 m along 27.7°, matching its outline, eaves 7 m under a 22° gable, so the ridge stands at 11.4 m. Merchants’ inscriptions of 1593 and 1595 show it stood by 1593, which Wikipedia confirms; no construction date, C. The south annex keeps the eaves under a flat top.",
+          "it": "Capannone di 105,4 per 22 m orientato a 27,7°, coerente con la sagoma, gronda a 7 m sotto un tetto a due falde di 22°, perciò il colmo sta a 11,4 m. Le iscrizioni di mercanti del 1593 e del 1595 mostrano che esisteva entro il 1593, come conferma Wikipedia; nessuna data di costruzione, C. L’annesso sud mantiene la gronda sotto una copertura piana."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "C",
+          "roof": "C",
+          "appearance": "C",
+          "date": "C"
+        },
+        "sourceIds": {
+          "position": [
+            "se-osm-tezon",
+            "veneto-edifici-2010",
+            "osm-islands-2026-12-11"
+          ],
+          "footprint": [
+            "se-osm-tezon",
+            "veneto-edifici-2010",
+            "osm-islands-2026-12-11"
+          ],
+          "height": [
+            "se-visentini-lazzaretto",
+            "se-wiki-lazzaretto"
+          ],
+          "roof": [
+            "se-visentini-lazzaretto"
+          ],
+          "appearance": [
+            "se-wiki-lazzaretto",
+            "se-visentini-lazzaretto"
+          ],
+          "date": [
+            "se-wiki-lazzaretto"
+          ]
+        },
+        "result": "passed"
+      },
+      {
+        "id": "torre-massimiliana",
+        "form": {
+          "en": "Sant’Erasmo · Torre Massimiliana",
+          "it": "Sant’Erasmo · Torre Massimiliana"
+        },
+        "note": {
+          "en": "A drum 28 m across on its outline, 9 m high with a stone band, a turf bank to 9.8 m and a stair turret to 11 m under a 1 m dome, as the notes give them. Built in 1843–44 on the French fort, C from three agreeing secondary sources.",
+          "it": "Un tamburo di 28 m sulla sua sagoma, alto 9 m con una fascia di pietra, un terrapieno erboso fino a 9,8 m e una torretta della scala fino a 11 m sotto una cupoletta di 1 m, come dicono le schede. Costruita nel 1843–44 sul forte francese, C da tre fonti secondarie concordi."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "C",
+          "roof": "C",
+          "appearance": "C",
+          "date": "C"
+        },
+        "sourceIds": {
+          "position": [
+            "se-osm-torre",
+            "se-crv-torre",
+            "veneto-edifici-2010",
+            "osm-islands-2026-12-11"
+          ],
+          "footprint": [
+            "se-osm-torre",
+            "se-wiki-torre",
+            "se-crv-torre",
+            "veneto-edifici-2010",
+            "osm-islands-2026-12-11"
+          ],
+          "height": [
+            "se-crv-torre",
+            "se-wiki-torre"
+          ],
+          "roof": [
+            "se-crv-torre"
+          ],
+          "appearance": [
+            "se-crv-torre",
+            "se-forti"
+          ],
+          "date": [
+            "se-wiki-torre",
+            "se-crv-torre",
+            "se-forti"
+          ]
+        },
+        "result": "passed"
+      },
+      {
+        "id": "ridotto-nuovo-casemate",
+        "form": {
+          "en": "Punta Vela · casemate of the Ridotto Nuovo",
+          "it": "Punta Vela · casamatta del Ridotto Nuovo"
+        },
+        "note": {
+          "en": "The trilobed outline at Punta Vela, walls 4 m and a pavilion roof to a 6 m apex, as the regional record’s one storey and roof in coppi support. Dated 1832–33 by the regional record, C.",
+          "it": "La sagoma trilobata a Punta Vela, muri di 4 m e tetto a padiglione fino a un vertice di 6 m, come sostengono il piano unico e il tetto in coppi della scheda regionale. Datata al 1832–33 dalla scheda regionale, C."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "C",
+          "roof": "C",
+          "appearance": "C",
+          "date": "C"
+        },
+        "sourceIds": {
+          "position": [
+            "se-osm-ridotto",
+            "se-crv-ridotto-nuovo",
+            "veneto-edifici-2010",
+            "osm-islands-2026-12-11"
+          ],
+          "footprint": [
+            "se-osm-ridotto",
+            "se-crv-ridotto-nuovo",
+            "veneto-edifici-2010",
+            "osm-islands-2026-12-11"
+          ],
+          "height": [
+            "se-crv-ridotto-nuovo"
+          ],
+          "roof": [
+            "se-crv-ridotto-nuovo"
+          ],
+          "appearance": [
+            "se-crv-ridotto-nuovo",
+            "se-forti"
+          ],
+          "date": [
+            "se-crv-ridotto-nuovo",
+            "se-forti"
+          ]
+        },
+        "result": "passed"
+      }
+    ],
+    "namedStockWalls": [],
+    "datedSurfaces": [
+      {
+        "id": "sant-erasmo-certosa-ground",
+        "kind": "land",
+        "grades": {
+          "position": "C",
+          "footprint": "D",
+          "height": "N",
+          "roof": "N",
+          "appearance": "C",
+          "date": "C"
+        },
+        "result": "passed",
+        "note": {
+          "en": "Today’s Certosa outline, OpenStreetMap way 23077631 v31, matched exactly. Presence and position C from the priory of 1199, Visentini’s plate and Denaix’s survey; the outline D, since land was reclaimed after 1485 and no dated shore is open. It carries no building.",
+          "it": "Il contorno odierno della Certosa, elemento OpenStreetMap 23077631 v31, coincide esattamente. Presenza e posizione C dal priorato del 1199, dalla lastra di Visentini e dal rilievo di Denaix; il contorno D, perché si bonificò terra dopo il 1485 e nessuna riva datata è aperta. Non porta edifici."
+        }
+      },
+      {
+        "id": "sant-erasmo-certosa-marina-flats",
+        "kind": "land",
+        "grades": {
+          "position": "D",
+          "footprint": "D",
+          "height": "N",
+          "roof": "N",
+          "appearance": "D",
+          "date": "D"
+        },
+        "result": "failed: date",
+        "note": {
+          "en": "The union of OpenStreetMap ways 793222645 (man_made=breakwater), 172687490 (tidal flat) and 694043791 (mud flat), every attribute D or N. The breakwater, 6% of the surface, has no dated source.",
+          "it": "L’unione degli elementi OpenStreetMap 793222645 (man_made=breakwater), 172687490 (barena) e 694043791 (velma), con ogni attributo D o N. Il frangiflutti, il 6% della superficie, non ha alcuna fonte datata."
+        }
+      },
+      {
+        "id": "sant-erasmo-seaward-shore",
+        "kind": "land",
+        "grades": {
+          "position": "C",
+          "footprint": "D",
+          "height": "N",
+          "roof": "N",
+          "appearance": "C",
+          "date": "D"
+        },
+        "result": "passed",
+        "note": {
+          "en": "A band within 80 m of today’s south-east shore, position C and footprint and date D, disclosed in the note.",
+          "it": "Una fascia entro 80 m dalla riva sud-est odierna, posizione C, pianta e data D, dichiarate nella nota."
+        }
+      }
+    ],
+    "eventDecisions": [
+      {
+        "id": "se-certosa-1913",
+        "bounds": [
+          1913,
+          1913
+        ],
+        "grade": "C",
+        "treatment": "held",
+        "result": "passed",
+        "note": {
+          "en": "The Certosa’s use as a powder magazine and radio station in 1913 rests on Bunkerarcheo alone, and nothing is drawn on the Certosa.",
+          "it": "L’uso della Certosa come polveriera e stazione radiotelegrafica nel 1913 si basa solo su Bunkerarcheo, e nulla è disegnato sulla Certosa."
+        },
+        "sources": [
+          "http://www.bunkerarcheo.it/report_scheda.asp?Id_ComRep=46"
+        ]
+      },
+      {
+        "id": "se-vignole-photo",
+        "bounds": [
+          null,
+          1910
+        ],
+        "grade": "C",
+        "treatment": "held",
+        "result": "passed",
+        "note": {
+          "en": "The house, church and boathouse at the Vignole landing are photographed by 1910 but not located, so they are held.",
+          "it": "Casa, chiesa e cavana all’approdo delle Vignole sono fotografate entro il 1910 ma non localizzate, perciò restano in sospeso."
+        },
+        "sources": [
+          "https://archive.org/details/leisoledellalagu00molm/page/n152/mode/1up"
+        ]
+      },
+      {
+        "id": "se-range-finder-towers",
+        "bounds": [
+          null,
+          1997
+        ],
+        "grade": "C",
+        "treatment": "held",
+        "result": "passed",
+        "note": {
+          "en": "The range-finder towers have no construction date, so they are held.",
+          "it": "Le torri telemetriche non hanno data di costruzione, perciò restano in sospeso."
+        },
+        "sources": [
+          "https://beniculturali.regione.veneto.it/xway-front/application/crv/engine/crv.jsp?query=%28%5Bser_gen%5D%3D%22CRV-A_0001730%22%29&verbo=queryplain&view=%40completa",
+          "https://santerasmo.it/it/fortificazioni"
+        ]
+      },
+      {
+        "id": "se-jetties",
+        "bounds": [
+          1878,
+          1901
+        ],
+        "grade": "C",
+        "treatment": "held",
+        "result": "passed",
+        "note": {
+          "en": "Both jetties stood by 1897–1901, outside the area’s ground. The shore stays the disclosed D placeholder.",
+          "it": "Entrambe le dighe esistevano nel 1897–1901, fuori dal suolo dell’area. La riva resta il segnaposto D dichiarato."
+        },
+        "sources": [
+          "https://mosevenezia.eu/wp-content/uploads/2024/11/MOSE_bocca-lido-storia-1878.jpg",
+          "https://mosevenezia.eu/wp-content/uploads/2024/11/MOSE_bocca-lido-storia-1897.jpg",
+          "http://www.bunkerarcheo.it/report_scheda.asp?Id_ComRep=45"
+        ]
+      },
+      {
+        "id": "se-battery-service-building",
+        "bounds": [
+          1914,
+          1939
+        ],
+        "grade": "C",
+        "treatment": "after",
+        "result": "passed",
+        "note": {
+          "en": "The service building of 1914–1939 postdates 1913 and is not drawn.",
+          "it": "L’edificio di servizio del 1914–1939 è posteriore al 1913 e non è disegnato."
+        },
+        "sources": [
+          "https://beniculturali.regione.veneto.it/xway-front/application/crv/engine/crv.jsp?query=%28%5Bser_gen%5D%3D%22CRV-A_0001730%22%29&verbo=queryplain&view=%40completa"
+        ]
+      }
+    ]
+  },
+  "failures": [
+    {
+      "id": "sant-erasmo-certosa-marina-flats",
+      "attribute": "date",
+      "finding": {
+        "en": "The surface draws today’s ground north-west of the Certosa as land in 1913, the curved breakwater included, which OpenStreetMap tags man_made=breakwater (way 793222645). No source dates the breakwater, and the only works the register dates there, the restoration from 1997 and the marina from 2004, fall after this edition. The accuracy standard admits a form only from its first supported date, and the plan allows no island an outline from after its edition’s date; grade D discloses the gap but does not keep the modern outline out. The crossing and Certosa views show it as land. Fix: in research/data/islands/sant-erasmo.json, editions.1913.surfaces, draw the breakwater’s outline as a water surface and cut it from certosa-marina-flats, which keeps the tidal and mud flats as the D placeholder, until a dated source places it earlier. The same cause holds in every edition from 1500 to 1913 and in c. 1600.",
+        "it": "La superficie disegna come terra nel 1913 il suolo odierno a nord-ovest della Certosa, compreso il frangiflutti curvo che OpenStreetMap segna man_made=breakwater (elemento 793222645). Nessuna fonte data il frangiflutti, e le sole opere che il registro vi data, il restauro dal 1997 e la darsena dal 2004, sono posteriori a questa edizione. Lo standard di accuratezza ammette una forma solo dalla sua prima data sostenuta, e il piano non consente a nessuna isola un contorno posteriore alla data dell’edizione; il grado D dichiara la lacuna ma non tiene fuori il contorno moderno. Le viste di attraversamento e della Certosa lo mostrano come terra. Correzione: in research/data/islands/sant-erasmo.json, editions.1913.surfaces, disegnare il contorno del frangiflutti come superficie d’acqua e toglierlo da certosa-marina-flats, che tiene barena e velma come segnaposto D, finché una fonte datata non lo collochi prima. La stessa causa vale in ogni edizione dal 1500 al 1913 e nel 1600 circa."
+      },
+      "evidence": [
+        "research/data/islands/sant-erasmo.json, editions.1913.surfaces, certosa-marina-flats",
+        "research/data/islands/sant-erasmo-events.json, se-certosa-marina",
+        "OpenStreetMap way 793222645 v4, man_made=breakwater, no date tag",
+        "research/directory/gaps/islands-sant-erasmo-build.json, sant-erasmo-build-certosa-flats",
+        "sant-erasmo-1913-boundary.jpg",
+        "sant-erasmo-1913-certosa.jpg"
+      ]
+    }
+  ],
+  "observations": [
+    {
+      "en": "No wall stands in the area at slot 5. The z16 tiles hold 976 Sant’Erasmo walls, all of them Today only, and no wall or roof batch of another area lies on the area’s registered polygons in this edition, the Certosa included. The ordinary fabric is held and graded D, as the edition note says.",
+      "it": "Nell’area nessun muro sta alla posizione 5. I tasselli z16 contengono 976 muri di Sant’Erasmo, tutti solo di Oggi, e nessun muro o gruppo di tetti di un’altra area sta sui poligoni registrati dell’area in questa edizione, Certosa compresa. Il tessuto ordinario resta in sospeso con grado D, come dice la nota dell’edizione."
+    },
+    {
+      "en": "The seaward shore is today’s, graded footprint and date D and disclosed in both languages. The inlet maps of 1878 and 1897–1901 that would date it cannot be reused (gap sant-erasmo-build-shore-reuse). It is accepted as a disclosed placeholder.",
+      "it": "La riva verso il mare è quella odierna, con pianta e data D, dichiarata in entrambe le lingue. Le mappe della bocca del 1878 e del 1897–1901 che la daterebbero non si possono riusare (lacuna sant-erasmo-build-shore-reuse). È accettata come segnaposto dichiarato."
+    },
+    {
+      "en": "Sant’Erasmo’s interior canals and ponds are today’s water in every edition, among them a rectilinear grid of ponds at the north-east end. No surface dates or discloses them, and the edition notes name only the seaward shore and the Certosa flats. The IGM sheets of 1887 and 1908 (gap sant-erasmo-reg-igm-sheets) would show which of them existed. Recorded as an observation, since no source dates them later.",
+      "it": "I canali e gli specchi d’acqua interni di Sant’Erasmo sono l’acqua odierna in ogni edizione, fra cui una griglia rettilinea di vasche all’estremità nord-est. Nessuna superficie li data o li dichiara, e le note delle edizioni citano solo la riva verso il mare e le barene della Certosa. Le tavolette IGM del 1887 e del 1908 (lacuna sant-erasmo-reg-igm-sheets) mostrerebbero quali esistessero. È un’osservazione, perché nessuna fonte li data più tardi."
+    },
+    {
+      "en": "Nit: the area note opens “The 1846 state is carried forward at C”, while every ordinary grade of the edition is D and no ordinary building is drawn. Say that the models and the surfaces are carried forward.",
+      "it": "Dettaglio: la nota dell’area comincia con «Lo stato del 1846 è riportato in avanti in C», mentre ogni grado ordinario dell’edizione è D e nessun edificio ordinario è disegnato. Dire che sono i modelli e le superfici a essere riportati in avanti."
+    },
+    {
+      "en": "Nit: the Torre Massimiliana’s roof row ends “Carried back to 1846, C.” in every edition from 1846 to Today (src/sant-erasmo-works-evidence.js). Make the sentence follow the edition.",
+      "it": "Dettaglio: la riga del tetto della Torre Massimiliana termina con «Riportato al 1846, C.» in ogni edizione dal 1846 a Oggi (src/sant-erasmo-works-evidence.js). Adattare la frase all’edizione."
+    },
+    {
+      "en": "The Vignole seaplane station dates from 1914, and no wall stands on the Vignole in 1913. The Vignole’s east arm keeps today’s straight shores, which no source dates; the IGM sheet of 1908 would show them.",
+      "it": "L’idroscalo delle Vignole risale al 1914, e nel 1913 nessun muro sta alle Vignole. Il braccio est delle Vignole conserva le rive rettilinee odierne, che nessuna fonte data; la tavoletta IGM del 1908 le mostrerebbe."
+    },
+    {
+      "en": "Nit: the area’s coverage row lists the surfaces but not the fort or the works, because islandCoverage gives landmark IDs only to the Lido and the minor islands (src/island-evidence.js), so mandatoryAuditIds omits them. They were added to this sample by hand.",
+      "it": "Dettaglio: la riga di copertura dell’area elenca le superfici ma non il forte né le opere, perché islandCoverage dà gli ID dei monumenti solo al Lido e alle isole minori (src/island-evidence.js), perciò mandatoryAuditIds li omette. Sono stati aggiunti a mano a questo campione."
+    },
+    {
+      "en": "Nit: each surface’s card cites under every attribute all the sources of the edition’s entry, such as the Certosa breakwater’s OpenStreetMap way under the locator of the Sant’Andrea tower (src/island-evidence.js, islandSurfaceRevisions). Citations per attribute would make the cards easier to check.",
+      "it": "Dettaglio: la scheda di ogni superficie cita sotto ogni attributo tutte le fonti della voce dell’edizione, per esempio l’elemento OpenStreetMap del frangiflutti della Certosa sotto il localizzatore del torrione di Sant’Andrea (src/island-evidence.js, islandSurfaceRevisions). Citazioni per attributo renderebbero le schede più facili da verificare."
+    },
+    {
+      "en": "English and Italian agree in the area note, the surfaces, the models and the event notes.",
+      "it": "Inglese e italiano concordano nella nota dell’area, nelle superfici, nei modelli e nelle note degli eventi."
+    }
+  ],
+  "visual": {
+    "browser": "Headless Chromium 159.0.8154.6 (Playwright 1.65.1)",
+    "viewport": {
+      "width": 1280,
+      "height": 800
+    },
+    "editionSlot": 5,
+    "server": "npx vite preview on 127.0.0.1:4313 over npm run build at adf427dcb",
+    "fixedCameras": [
+      {
+        "approach": "overview",
+        "camera": {
+          "center": [
+            12.404,
+            45.453
+          ],
+          "zoom": 13.9,
+          "pitch": 35,
+          "bearing": 0
+        },
+        "file": "sant-erasmo-1913-overview.jpg"
+      },
+      {
+        "approach": "boundary",
+        "camera": {
+          "center": [
+            12.368,
+            45.4305
+          ],
+          "zoom": 15.6,
+          "pitch": 60,
+          "bearing": 50
+        },
+        "file": "sant-erasmo-1913-boundary.jpg"
+      },
+      {
+        "approach": "landmark orbit 1",
+        "camera": {
+          "center": [
+            12.41038,
+            45.45904
+          ],
+          "zoom": 17.2,
+          "pitch": 58,
+          "bearing": 40
+        },
+        "file": "sant-erasmo-1913-orbit-1.jpg"
+      },
+      {
+        "approach": "landmark orbit 2",
+        "camera": {
+          "center": [
+            12.41038,
+            45.45904
+          ],
+          "zoom": 17.2,
+          "pitch": 58,
+          "bearing": 160
+        },
+        "file": "sant-erasmo-1913-orbit-2.jpg"
+      },
+      {
+        "approach": "landmark orbit 3",
+        "camera": {
+          "center": [
+            12.41038,
+            45.45904
+          ],
+          "zoom": 17.2,
+          "pitch": 58,
+          "bearing": 280
+        },
+        "file": "sant-erasmo-1913-orbit-3.jpg"
+      }
+    ],
+    "additionalViews": [
+      {
+        "name": "fort",
+        "camera": {
+          "center": [
+            12.3815,
+            45.4345
+          ],
+          "zoom": 17.0,
+          "pitch": 55,
+          "bearing": 320
+        },
+        "file": "sant-erasmo-1913-fort.jpg"
+      },
+      {
+        "name": "tezon",
+        "camera": {
+          "center": [
+            12.3857,
+            45.4568
+          ],
+          "zoom": 17.2,
+          "pitch": 55,
+          "bearing": 200
+        },
+        "file": "sant-erasmo-1913-tezon.jpg"
+      },
+      {
+        "name": "torre",
+        "camera": {
+          "center": [
+            12.3931,
+            45.4451
+          ],
+          "zoom": 17.8,
+          "pitch": 55,
+          "bearing": 30
+        },
+        "file": "sant-erasmo-1913-torre.jpg"
+      },
+      {
+        "name": "casemate",
+        "camera": {
+          "center": [
+            12.4261,
+            45.472
+          ],
+          "zoom": 18.0,
+          "pitch": 55,
+          "bearing": 200
+        },
+        "file": "sant-erasmo-1913-casemate.jpg"
+      },
+      {
+        "name": "certosa",
+        "camera": {
+          "center": [
+            12.372,
+            45.435
+          ],
+          "zoom": 15.8,
+          "pitch": 50,
+          "bearing": 0
+        },
+        "file": "sant-erasmo-1913-certosa.jpg"
+      },
+      {
+        "name": "plan",
+        "file": "sant-erasmo-1913-vignole-plan.jpg"
+      }
+    ],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "httpErrors": [],
+    "note": {
+      "en": "The keep and both wings meet the water, with the seven ports along the curve and two rows of windows on the keep. The Torre Massimiliana stands on its ground inside the canal at the south-west tip, the casemate at Punta Vela and the Tezon Grande on the Lazzaretto Nuovo. The crossing and Certosa views show the breakwater as land. The Lazzaretto Nuovo and Sant’Erasmo’s north shore lie in the haze band at the model’s edge and read paler than the rest of the island, a rendering nit.",
+      "it": "Il mastio e le due ali incontrano l’acqua, con le sette cannoniere lungo la curva e due file di finestre sul mastio. La Torre Massimiliana poggia sul suo suolo dentro il canale alla punta sud-ovest, la casamatta a Punta Vela e il Tezon Grande al Lazzaretto Nuovo. Le viste di attraversamento e della Certosa mostrano il frangiflutti come terra. Il Lazzaretto Nuovo e la riva nord di Sant’Erasmo stanno nella fascia di foschia al margine del modello e appaiono più chiari del resto dell’isola, un dettaglio di resa."
+    }
+  },
+  "sources": {
+    "registers": [
+      "research/notes/registers/islands-sant-erasmo.md",
+      "research/notes/registers/islands-sant-erasmo-cadastre.md (restricted; cited by name only)",
+      "research/notes/registers/gaps-sant-erasmo-archive-checks.md",
+      "research/notes/registers/northern-lagoon.md",
+      "research/directory/gaps/islands-sant-erasmo.json",
+      "research/directory/gaps/islands-sant-erasmo-build.json",
+      "research/notes/city/islands-bake.md",
+      "research/data/islands/sant-erasmo.json",
+      "research/data/islands/sant-erasmo-events.json",
+      "research/data/islands/reader-inputs.json"
+    ],
+    "check": {
+      "en": "Re-read on 12 December 2026: Italian Wikipedia on the Forte di Sant’Andrea (fifteenth-century tower under the central body; works 1535, 1543, 1547, 1549, 1570–71; no lunette named) and on the Lazzaretto Nuovo (decree of 1468; inscriptions of 1593 and 1595 on the Teson grando; no construction date). The OpenStreetMap histories of ways 793222645, 172687490 and 694043791 give the breakwater tag from version 3 and no date. The IUAV frame records 73055 and 86994 give exposure dates and no preview link. The register’s other readings were checked as recorded, and nothing from the restricted note is used here.",
+      "it": "Riletti il 12 dicembre 2026: Wikipedia in italiano sul Forte di Sant’Andrea (torrione quattrocentesco sotto il corpo centrale; lavori 1535, 1543, 1547, 1549, 1570–71; nessuna lunetta citata) e sul Lazzaretto Nuovo (decreto del 1468; iscrizioni del 1593 e del 1595 sul teson grando; nessuna data di costruzione). Le cronologie OpenStreetMap degli elementi 793222645, 172687490 e 694043791 danno l’etichetta del frangiflutti dalla versione 3 e nessuna data. Le schede IUAV 73055 e 86994 danno le date di ripresa e nessun collegamento all’anteprima. Le altre letture del registro sono state verificate come registrate, e nulla della nota riservata è usato qui."
+    }
+  },
+  "registryEntry": {
+    "status": "corrections-required",
+    "reviewer": "Independent final review · Sant'Erasmo (Claude Opus 5.5)",
+    "date": "2026-12-12",
+    "note": {
+      "en": "Corrections required: 1 of 47 sampled attributes fails (2.1%). The Certosa’s modern breakwater stands as land without a dated source. The fort as photographed by 1910, the Tezon Grande, the Torre Massimiliana, the Ridotto Nuovo’s casemate and the event decisions are supported.",
+      "it": "Correzioni richieste: 1 attributo campionato su 47 non supera la verifica (2,1%). Il frangiflutti moderno della Certosa compare come terra senza una fonte datata. Il forte come fotografato entro il 1910, il Tezon Grande, la Torre Massimiliana, la casamatta del Ridotto Nuovo e le decisioni sugli eventi sono sostenuti."
+    },
+    "record": "/reviews/district-audits/sant-erasmo-1913-independent.json"
+  }
+}
