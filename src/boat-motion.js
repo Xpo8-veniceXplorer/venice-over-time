@@ -1,7 +1,8 @@
 // How the boats move: a boat under way travels its baked route (public/city/boats/<edition>.json `routes`) to one
-// end, slows, turns about its centre and comes back, forever, keeping to its right where the water allows. Every pose
-// is a pure function of one shared clock, in seconds. Points are planar, x east and y north, in any one unit; headings
-// are radians anticlockwise from east, as the scene's rotation about its up axis.
+// end, slows, turns about its centre and comes back, forever, along the route line itself both ways: no other boat
+// shares its water (scripts/boats.mjs). Every pose is a pure function of one shared clock, in seconds. Points are
+// planar, x east and y north, in any one unit; headings are radians anticlockwise from east, as the scene's rotation
+// about its up axis.
 
 // Near boats draw their full mesh; the rest a light one.
 export const highDetailMinZoom = 17
@@ -61,7 +62,6 @@ export function rowingInfluence(id, t) {
  * @property {number[]} along The distance along the route to each point.
  * @property {number} total
  * @property {number} length The boat's length.
- * @property {number} offset The most the boat keeps to its right.
  * @property {number} window Half the stretch of route the heading looks along.
  * @property {number} speed
  * @property {number} ramp The distance over which the boat gets under way, and slows to a stop at an end.
@@ -76,11 +76,11 @@ export function rowingInfluence(id, t) {
  * A boat's route, ready to pose; none when it has no route or no speed.
  * @param {number[][] | undefined} points The route of the boat's centre.
  * @param {number[]} clear How far the centre may move sideways either way at each point.
- * @param {{length: number, beam: number, speed: number | undefined, start: number[], heading: number}} boat Its size, its
- *   speed in units a second, and where it lies and faces at time 0.
+ * @param {{length: number, speed: number | undefined, start: number[], heading: number}} boat Its length, its speed in
+ *   units a second, and where it lies and faces at time 0.
  * @returns {BoatRoute | undefined}
  */
-export function boatRoute(points, clear, { length, beam, speed, start, heading }) {
+export function boatRoute(points, clear, { length, speed, start, heading }) {
   if (!points || points.length < 2 || !(speed > 0)) return
   const along = [0]
   for (let i = 1; i < points.length; i++) {
@@ -94,7 +94,7 @@ export function boatRoute(points, clear, { length, beam, speed, start, heading }
   const turnTime = Math.max(6, Math.PI * length / 2 / speed)
   /** @type {BoatRoute} */
   const route = {
-    points, clear, along, total, length, offset: 0.6 * beam, window: length / 2, speed, ramp, rampTime: 2 * ramp / speed,
+    points, clear, along, total, length, window: length / 2, speed, ramp, rampTime: 2 * ramp / speed,
     legTime, turnTime, period: 2 * (legTime + turnTime), startTime: 0,
   }
   // It sets off from where it lies, the way its bow points along the route.
@@ -137,7 +137,7 @@ function legAt({ total, ramp, rampTime, legTime, speed }, time) {
 }
 
 /** The point `distance` along the route, with its clearance. @param {BoatRoute} route @param {number} distance */
-function pointAt({ points, clear, along }, distance) {
+export function pointAt({ points, clear, along }, distance) {
   let low = 0
   let high = along.length - 1
   while (high - low > 1) {
@@ -164,19 +164,10 @@ export function routeHeading(route, distance) {
 }
 
 /**
- * How far the boat keeps to its right at `distance`: as far as the water allows, up to `offset`, easing to nothing
- * within a boat's length of each end, where it turns. @param {BoatRoute} route @param {number} distance
- */
-export function keepRight(route, distance) {
-  const u = Math.min(1, Math.min(distance, route.total - distance) / route.length)
-  return Math.min(pointAt(route, distance).clear, route.offset) * u * u * (3 - 2 * u)
-}
-
-/**
- * Where the boat is at time `t`: its centre, its heading, its speed as a share of its full speed, the clearance at its
- * place on the route and how far it keeps to its right there.
+ * Where the boat is at time `t`: its centre, its heading, its speed as a share of its full speed, and the clearance at
+ * its place on the route.
  * @param {BoatRoute} route @param {number} t
- * @returns {{x: number, y: number, heading: number, share: number, clear: number, offset: number}}
+ * @returns {{x: number, y: number, heading: number, share: number, clear: number}}
  */
 export function boatPose(route, t) {
   const { legTime, turnTime, period, total } = route
@@ -195,13 +186,12 @@ function travel(route, time, direction) {
   const distance = direction > 0 ? travelled : route.total - travelled
   const heading = routeHeading(route, distance) + (direction > 0 ? 0 : Math.PI)
   const { x, y, clear } = pointAt(route, distance)
-  const offset = keepRight(route, distance)
-  return { x: x + Math.sin(heading) * offset, y: y - Math.cos(heading) * offset, heading, share, clear, offset }
+  return { x, y, heading, share, clear }
 }
 
 /** Half a turn to port about the end's point, easing in and out. @param {BoatRoute} route @param {number} distance @param {number} from @param {number} time */
 function turn(route, distance, from, time) {
   const { x, y, clear } = pointAt(route, distance)
   const heading = from + Math.PI * (1 - Math.cos(Math.PI * time / route.turnTime)) / 2
-  return { x, y, heading, share: 0, clear, offset: 0 }
+  return { x, y, heading, share: 0, clear }
 }

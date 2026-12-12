@@ -1,14 +1,14 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
 import {
-  animateMinZoom, boatDetail, boatPose, boatRoute, boatSpeed, boatsAnimate, highDetailMinZoom, highDetailReachM, keepRight, rowingInfluence,
+  animateMinZoom, boatDetail, boatPose, boatRoute, boatSpeed, boatsAnimate, highDetailMinZoom, highDetailReachM, rowingInfluence,
   swayShare,
 } from '../src/boat-motion.js'
 
 // A route with a right-angled bend and a dog-leg, the clearance narrowing round the bend.
 const points = [[0, 0], [80, 0], [80, 60], [120, 90]]
 const clear = [3, 2, 0.4, 5]
-const gondola = { length: 10.8, beam: 1.4, speed: 1.3 }
+const gondola = { length: 10.8, speed: 1.3 }
 const route = /** @type {import('../src/boat-motion.js').BoatRoute} */ (
   boatRoute(points, clear, { ...gondola, start: [40, 0], heading: 0 }))
 
@@ -33,7 +33,7 @@ const samples = (/** @type {number} */ step) => Array.from({ length: Math.ceil(r
 
 test('a boat starts where it lies, facing along its bearing, and sets off the way its bow points', () => {
   const start = boatPose(route, 0)
-  assert.ok(Math.hypot(start.x - 40, start.y) <= route.offset + 1e-9)
+  assert.ok(Math.hypot(start.x - 40, start.y) < 1e-9)
   assert.ok(turnBetween(start.heading, 0) < 1e-9)
   assert.ok(boatPose(route, 5).x > start.x)
   const back = /** @type {import('../src/boat-motion.js').BoatRoute} */ (
@@ -43,33 +43,21 @@ test('a boat starts where it lies, facing along its bearing, and sets off the wa
   assert.ok(boatPose(back, 5).x < reversed.x)
 })
 
-test('a boat keeps to its route, offset to its right by no more than the water allows, and not at all at the ends', () => {
+test('a boat runs along the route line itself, both ways, with the clearance at its place', () => {
   for (const t of samples(0.25)) {
     const pose = boatPose(route, t)
     const { gap, distance } = foot(pose.x, pose.y)
-    assert.ok(gap <= Math.min(route.offset, pose.clear) + 1e-6, `${gap} off the route at ${t} s`)
-    assert.ok(pose.offset <= pose.clear + 1e-9)
+    assert.ok(gap < 1e-6, `${gap} off the route at ${t} s`)
     assert.ok(distance >= -1e-9 && distance <= route.total + 1e-9)
+    assert.ok(pose.clear >= 0.4 - 1e-9 && pose.clear <= 5 + 1e-9)
   }
-  assert.equal(keepRight(route, 0), 0)
-  assert.equal(keepRight(route, route.total), 0)
-  assert.ok(keepRight(route, 40) > 0)
-  // Past the bend the water is narrower than the boat would keep right.
-  assert.ok(Math.abs(keepRight(route, 140) - 0.4) < 1e-9)
-  for (let distance = 0; distance <= route.total; distance += 0.5) {
-    assert.ok(keepRight(route, distance) <= route.offset + 1e-9)
-    assert.ok(keepRight(route, distance) >= 0)
-  }
-})
-
-test('a boat keeps to the right of its direction of travel both ways', () => {
+  // Out along y = 0 heading east, and back along it heading west.
   const out = boatPose(route, 10)
-  // Heading east along y = 0, its right is to the south.
-  assert.ok(out.y < 0 && turnBetween(out.heading, 0) < 1e-6)
+  assert.ok(Math.abs(out.y) < 1e-9 && turnBetween(out.heading, 0) < 1e-6)
   const back = /** @type {import('../src/boat-motion.js').BoatRoute} */ (
     boatRoute(points, clear, { ...gondola, start: [40, 0], heading: Math.PI }))
   const home = boatPose(back, 10)
-  assert.ok(home.y > 0 && turnBetween(home.heading, Math.PI) < 1e-6)
+  assert.ok(Math.abs(home.y) < 1e-9 && turnBetween(home.heading, Math.PI) < 1e-6)
 })
 
 test('a boat’s heading turns smoothly through the bends and the turns at the ends', () => {

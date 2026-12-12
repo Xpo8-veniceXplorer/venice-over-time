@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
 import { footprint, placeBoats, routeBoats, toLngLat, waterClass } from '../scripts/boats.mjs'
+import { boatPose, boatRoute } from '../src/boat-motion.js'
 
 // A rio 10 m wide running east for 200 m, crossed by a bridge at 100–104 m, opens into a basin 400 m across.
 const rio = (x, y) => x >= 0 && x <= 200 && y >= 0 && y <= 10
@@ -241,13 +242,13 @@ test('a route follows a bend', () => {
 })
 
 test('a gondola passes under a bridge, while a masted boat stops before it with room to turn', () => {
-  // A rio 20 m wide between two basins, crossed by a bridge at 200–204 m.
+  // A rio 20 m wide between two basins, crossed by a bridge at 200–204 m, which each boat has to itself in turn.
   const water = (x, y) => x >= -100 && x <= 400 && ((y >= 0 && y <= 20) || ((x < 0 || x > 300) && y >= -50 && y <= 70))
   const bridges = (x, y) => x >= 200 && x <= 204 && y >= -1 && y <= 21
   const world = { water, blocked: bridges, bridges }
   const gondola = vessel('g', 'gondola', 100, 10, 90)
   const masted = vessel('t', 'trabaccolo', 150, 10, 90)
-  const { routes } = routeBoats(fleetRecord, world, [gondola, masted])
+  const routes = { ...routeBoats(fleetRecord, world, [gondola]).routes, ...routeBoats(fleetRecord, world, [masted]).routes }
   checkRoute(routes.g, gondola, water, [])
   assert.ok(routes.g.some(([x]) => x < 200) && routes.g.some(([x]) => x > 204), 'the gondola does not pass under the bridge')
   checkRoute(routes.t, masted, (x, y) => water(x, y) && !bridges(x, y), [])
@@ -276,4 +277,95 @@ test('a boat with no room to turn at one end stays still, and the routes repeat 
   assert.deepEqual([routes, stats], [{}, { rio: 0, rioStill: 1 }])
   const boats = [vessel('g', 'gondola', 150, 4, 90), vessel('m', 'gondola', 70, 6.5, 90, 'moored')]
   assert.deepEqual(routeBoats(fleetRecord, rioWorld, boats), routeBoats(fleetRecord, rioWorld, boats))
+})
+
+test('a route ends where the boat has room to turn, short of a blind end', () => {
+  // The rio widens into a pool 15 m across at 200–215 m, then runs on 65 m to a blind end.
+  const pool = (x, y) => x >= 200 && x <= 215 && y >= -3.5 && y <= 11.5
+  const water = (x, y) => basinWest(x, y) || (x >= 0 && x <= 280 && y >= 0 && y <= 8) || pool(x, y)
+  const gondola = vessel('g', 'gondola', 150, 4, 90)
+  const route = routeBoats(fleetRecord, { water, blocked: () => false }, [gondola]).routes.g
+  checkRoute(route, gondola, water, [])
+  const end = route.at(-1)[0]
+  assert.ok(end > 200 && end < 215, 'the route ends at ' + end.toFixed(1) + ', not in the pool')
+  // Every pose the runtime gives it, every quarter metre and every degree or so through the turns, keeps to the water.
+  for (const pose of poses(gondola, route, 0.25)) {
+    for (const [x, y] of footprint([pose.x, pose.y], pose.bearing, pose.length, pose.beam)) {
+      assert.ok(water(x, y), `the gondola leaves the water at ${x.toFixed(2)}, ${y.toFixed(2)}`)
+    }
+  }
+})
+
+// ---- Each boat under way on its own water ----
+
+/** Every pose the runtime gives a boat on its route, at a metre a second, every `step` seconds of a period. */
+function poses(boat, route, step) {
+  const motion = boatRoute(route.map(([x, y]) => [x, y]), route.map(([, , clear]) => clear),
+    { length: boat.length, speed: 1, start: [boat.x, boat.y], heading: (90 - boat.bearing) * Math.PI / 180 })
+  return Array.from({ length: Math.ceil(motion.period / step) }, (_, k) => {
+    const { x, y, heading } = boatPose(motion, k * step)
+    return { x, y, bearing: 90 - heading * 180 / Math.PI, length: boat.length, beam: boat.beam }
+  })
+}
+
+/** Whether any pose of one route meets any pose of another. */
+function corridorsMeet(a, b) {
+  const cells = new Map()
+  for (const pose of b) {
+    const key = Math.floor(pose.x / 20) + ',' + Math.floor(pose.y / 20)
+    if (!cells.has(key)) cells.set(key, [])
+    cells.get(key).push(pose)
+  }
+  return a.some(pose => [-1, 0, 1].some(i => [-1, 0, 1].some(j =>
+    (cells.get((Math.floor(pose.x / 20) + i) + ',' + (Math.floor(pose.y / 20) + j)) ?? []).some(other =>
+      Math.hypot(pose.x - other.x, pose.y - other.y) < (pose.length + other.length) / 2 + 1 && !separated(pose, other)))))
+}
+
+test('a boat under way is placed only where it has a route, and the next place is tried instead', () => {
+  // Three rii 8 m wide run 120 m between two basins; a fourth, as long as all three, is closed at both ends.
+  const through = (x, y) => x >= 0 && x <= 120 && [-40, 0, 40].some(y0 => y >= y0 && y <= y0 + 8)
+  const basins = (x, y) => (x >= -100 && x < 0 || x > 120 && x <= 220) && y >= -60 && y <= 60
+  const blind = (x, y) => x >= 0 && x <= 360 && y >= 200 && y <= 208
+  const world = {
+    water: (x, y) => through(x, y) || basins(x, y) || blind(x, y), blocked: () => false, areaAt: () => 'castello',
+    nearestArea: () => 'castello',
+    shores: [[[0, 200], [360, 200]], [[0, 208], [360, 208]],
+      ...[-40, 0, 40].flatMap(y0 => [[[0, y0], [120, y0]], [[0, y0 + 8], [120, y0 + 8]]])],
+  }
+  const rii = { edition: '1846', types: kinds, underWay: { rio: { count: [1, 3, 5], mix: { gondola: 1 } }, ...grade } }
+  const { boats, stats, routes } = placeBoats(rii, world)
+  assert.deepEqual(stats.underWay, { rio: 3, rioPlaced: 3 })
+  assert.deepEqual(stats.routes, { rio: 3, rioStill: 0 })
+  // One boat in each rio that runs through, none in the blind one, and each with its route.
+  assert.deepEqual(boats.map(boat => Math.round((boat.y - 4) / 40)).sort(), [-1, 0, 1])
+  for (const boat of boats) checkRoute(routes[boat.id], boat, world.water, [])
+})
+
+test('boats on one canal keep to lanes of their own, and the placement and routes repeat exactly', () => {
+  // A canal 50 m wide runs 400 m between two basins.
+  const canal = (x, y) => x >= 0 && x <= 400 && y >= 0 && y <= 50
+  const basins = (x, y) => (x >= -150 && x < 0 || x > 400 && x <= 550) && y >= -100 && y <= 150
+  const world = {
+    water: (x, y) => canal(x, y) || basins(x, y), blocked: () => false, areaAt: () => 'castello', nearestArea: () => 'castello',
+    shores: [[[0, 0], [400, 0]], [[0, 50], [400, 50]]],
+  }
+  const lanes = { edition: '1846', types: kinds, underWay: { canal: { count: [2, 4, 6], mix: { gondola: 1 } }, ...grade } }
+  const placed = placeBoats(lanes, world)
+  const { boats, routes } = placed
+  assert.ok(boats.length >= 2, boats.length + ' boats under way')
+  const corridors = boats.map(boat => {
+    checkRoute(routes[boat.id], boat, world.water, [])
+    return poses(boat, routes[boat.id], 0.25)
+  })
+  for (let i = 0; i < boats.length; i++) {
+    for (let j = i + 1; j < boats.length; j++) {
+      assert.ok(!corridorsMeet(corridors[i], corridors[j]), boats[i].id + ' and ' + boats[j].id + ' share water')
+    }
+  }
+  // At least two of them run side by side along the canal for most of its length.
+  const span = route => [Math.max(0, Math.min(...route.map(([x]) => x))), Math.min(400, Math.max(...route.map(([x]) => x)))]
+  const spans = boats.map(boat => span(routes[boat.id]))
+  const sideBySide = spans.some(([a, b], i) => spans.some(([c, d], j) => i !== j && Math.min(b, d) - Math.max(a, c) > 300))
+  assert.ok(sideBySide, 'no two boats run side by side')
+  assert.deepEqual(placeBoats(lanes, world), placed)
 })

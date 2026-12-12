@@ -188,7 +188,7 @@ ${rockChunks[2]}`)
       // An inspection keeps every boat at its shipped place.
       const path = grade || placement.rule !== 'under-way' ? undefined : routes[placement.id]
       const route = path && boatRoute(path.map(([lng, lat]) => scenePoint(lng, lat)), path.map(([, , clearM]) => clearM * ratio), {
-        length: form.lengthM * ratio, beam: form.beamM * ratio, start: [x, y], heading,
+        length: form.lengthM * ratio, start: [x, y], heading,
         speed: form.speedKmh && boatSpeed(placement.id, form.speedKmh) * ratio,
       })
       return {
@@ -252,7 +252,7 @@ ${rockChunks[2]}`)
     const [length, beam] = [form.lengthM * ratio, form.beamM * ratio]
     const [cos, sin] = [Math.cos(pose.heading), Math.sin(pose.heading)]
     // The arms run back until they meet the banks, which lie at least the clearance beyond the hull's side.
-    const side = Math.max(0, pose.clear - pose.offset) + beam / 2
+    const side = pose.clear + beam / 2
     const arms = Math.min(4 * length, side / Math.tan(kelvinAngle))
     placeWake(kelvin, pose.x + cos * length / 2, pose.y + sin * length / 2, pose.heading, arms, 2 * arms * Math.tan(kelvinAngle),
       0.9 * strength)
