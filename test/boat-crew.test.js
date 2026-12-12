@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict'
 import { readdirSync, readFileSync } from 'node:fs'
 import test from 'node:test'
-import { createBuilder } from '../src/boat-mesh.js'
+import { createBuilder, rgb } from '../src/boat-mesh.js'
 import { boatGeometry, boatTriangles, hullFrame } from '../src/boat-forms.js'
 import { crewTriangles } from '../src/boat-crew.js'
 
@@ -111,6 +111,39 @@ test('a standing figure stands on the deck where its record places it, about 1.7
       assert.ok(Math.abs(centre[0] - frame.x(at)) < 0.2 && Math.abs(centre[1] - side * frame.half(at, Math.sign(side) || 1)) < 0.2, id + ': in place')
     }
   }
+})
+
+test('a figure wears a cap and a sash only where its record gives their colours, and no hat', () => {
+  const frame = hullFrame(gondola)
+  const [cap, sash, hair] = ['#a3332b', '#2f5d8a', '#2a221c']
+  /** The corners of the triangles painted a colour. @param {ReturnType<typeof createBuilder>} built @param {string} hex */
+  const painted = (built, hex) => triangles(built).filter((_, i) =>
+    rgb(hex).every((value, k) => Math.abs(built.colours[i * 9 + k] - value) < 1e-6)).flatMap(({ rest }) => rest)
+  const [at, side] = [0.45, 0.2]
+  const [y, feet] = [side * frame.half(at, 1), frame.deck(at)]
+  const highest = (/** @type {number[][]} */ corners) => Math.max(...corners.map(corner => corner[2]))
+  // Nothing round the head reaches out to the sides like a brim.
+  const close = (/** @type {number[][]} */ corners) =>
+    corners.filter(corner => corner[2] > feet + 1.55).every(corner => Math.abs(corner[1] - y) < 0.1)
+  const colours = { hull: gondola.colours.hull, crew: '#d8cfbc' }
+
+  const bare = crewOf({ ...gondola, colours }, [{ at, side, pose: 'stand' }])
+  const all = triangles(bare).flatMap(({ rest }) => rest)
+  assert.equal(highest(painted(bare, hair)), highest(all), 'bareheaded, the crown is hair')
+  assert.ok(close(all), 'no brim')
+
+  const dressed = crewOf({ ...gondola, colours: { ...colours, cap, sash } }, [{ at, side, pose: 'stand' }])
+  const [capped, sashed] = [painted(dressed, cap), painted(dressed, sash)]
+  assert.equal(highest(capped), highest(triangles(dressed).flatMap(({ rest }) => rest)), 'the cap is on top')
+  const height = highest(capped) - Math.min(...capped.map(corner => corner[2]))
+  assert.ok(height > 0.1 && height < 0.15, 'a cap about 0.12 m tall: ' + height)
+  assert.ok(close(capped), 'close round the head')
+  assert.ok(sashed.length && sashed.every(corner => corner[2] > feet + 0.75 && corner[2] < feet + 1.1), 'the sash at the waist')
+  assert.ok(sashed.some(corner => corner[1] > y + 0.15) && sashed.some(corner => corner[1] < y - 0.15), 'wound round it')
+
+  const oarsmen = find('1846.json gondola-felze').crew
+  const pair = crewOf({ ...gondola, colours: { ...colours, cap } }, oarsmen)
+  assert.equal(painted(pair, cap).length, oarsmen.length * capped.length, 'every oarsman wears one')
 })
 
 test('a seated passenger sits with the feet on the floor', () => {

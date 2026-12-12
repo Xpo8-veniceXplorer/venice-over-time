@@ -132,3 +132,16 @@ test('ships and large coasters carry a bowsprit; small luggers and lateen rigs n
     assert.ok(beyondBow(find(id)) < 0.5, id)
   }
 })
+
+test('only a square-rigged ship carries a jib on its bowsprit, set or stowed; the lug-rigged coasters none', () => {
+  const forward = (/** @type {any} */ form, /** @type {'set' | 'furled'} */ sails) =>
+    trianglesIn(boatTriangles(form, { sails }), 'sail').flat().filter(corner => corner[0] > hullFrame(form).x(1) + 0.5).length
+  for (const id of ['1846.json square-rigger', 'c1729.json nave', 'c1729.json fregata-grossa']) {
+    for (const sails of sailings) assert.ok(forward(find(id), sails) > 0, id + ' ' + sails)
+  }
+  const coasters = recordTypes.filter(({ id }) => id.endsWith(' trabaccolo'))
+  assert.ok(coasters.length >= 4)
+  for (const { id, form } of coasters) {
+    for (const sails of sailings) assert.equal(forward(form, sails), 0, id + ' ' + sails)
+  }
+})

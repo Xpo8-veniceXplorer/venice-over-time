@@ -23,7 +23,10 @@ import { rgb, rod } from './boat-mesh.js'
  * An oar in one pose: its handle's end, the root and tip of its blade, and the way the blade faces.
  * @typedef {{handle: number[], root: number[], tip: number[], width: number[]}} Oar
  */
-/** @typedef {{clothes: number[], legs: number[], hat: number[], skin: number[], shoes: number[], oar: number[], post: number[]}} Tones */
+/**
+ * @typedef {{clothes: number[], legs: number[], hair: number[], cap?: number[], sash?: number[], skin: number[], shoes: number[],
+ *   oar: number[], post: number[]}} Tones
+ */
 
 // A grown man of about 1.72 m: the pelvis's height standing, the bones of the legs and arms, the shoulders' half-width.
 const pelvisHeight = 0.95
@@ -39,11 +42,16 @@ export function crewTriangles(builder, form, frame, { detail }) {
   // Far off a person is under a pixel; the crew and their oars are drawn only near.
   if (detail !== 'high' || !form.crew?.length) return
   const clothes = rgb(form.colours.crew ?? '#34302b')
+  // No record names a hat: a figure wears a cap or a sash only where its record gives the colour, and otherwise goes
+  // bareheaded.
+  const { cap, sash } = form.colours
   /** @type {Tones} */
   const tones = {
     clothes,
     legs: mix(clothes, 0.45, '#1e1c1a'),
-    hat: mix(clothes, 0.6, '#1b1917'),
+    hair: rgb('#2a221c'),
+    cap: cap ? rgb(cap) : undefined,
+    sash: sash ? rgb(sash) : undefined,
     skin: rgb('#b0866a'),
     shoes: rgb('#28211b'),
     oar: rgb('#a3825a'),
@@ -364,8 +372,9 @@ function body({ pelvis, heading, lean, turn = 0, feet, hands, reach = false, sea
   const at = {
     hips: point(0, 0, -0.1), waist: point(0, 0, 0.07), chest: point(0, 0, 0.47),
     neck: point(0.01, 0, 0.44), throat: point(0.02, 0, 0.58),
-    jaw: point(0.02, 0, 0.56), cheek: point(0.025, 0, 0.66), crown: point(0.02, 0, 0.755),
-    brim: point(0.015, 0, 0.715), hat: point(0.01, 0, 0.84),
+    jaw: point(0.02, 0, 0.56), cheek: point(0.02, 0, 0.66), crown: point(0.02, 0, 0.755), top: point(0.015, 0, 0.79),
+    band: point(0.025, 0, 0.695), capTop: point(0.01, 0, 0.765), fold: point(0, 0, 0.755), capTip: point(-0.1, 0, 0.735),
+    sashFoot: point(0, 0, 0.01), sashTop: point(0, 0, 0.13), knot: point(0, 0.17, 0.06), sashEnd: point(0.01, 0.19, -0.15),
   }
   for (const [k, side] of [[0, 1], [1, -1]]) {
     const name = k ? 'Right' : 'Left'
@@ -402,19 +411,20 @@ function bend(root, end, first, second, pole) {
 }
 
 /**
- * The figure: legs and shoes, hips and a torso in its clothes, arms with bare forearms and hands, the neck, head and a
- * brimmed hat. A rower passes the body at the end of the stroke.
+ * The figure: legs and shoes, hips and a torso in its clothes, arms with bare forearms and hands, the neck, the head
+ * with its hair, and a cap and a sash where they have colours. A rower passes the body at the end of the stroke.
  * @param {Builder} builder @param {Body} rest @param {Body | undefined} stroke @param {Tones} tones
  */
 function drawBody(builder, rest, stroke, tones) {
   /**
    * @param {string} a @param {string} b @param {number[]} from @param {number[]} to @param {number[]} colour
-   * @param {{finish?: import('./boat-mesh.js').Finish, sides?: number, cap?: boolean, legs?: boolean, phase?: number}} [options]
+   * @param {{finish?: import('./boat-mesh.js').Finish, sides?: number, cap?: boolean, legs?: boolean, phase?: number,
+   *   front?: number[]}} [options]
    */
-  const part = (a, b, from, to, colour, { finish = 'cloth', sides = 5, cap = false, legs = false, phase = 0 } = {}) => {
+  const part = (a, b, from, to, colour, { finish = 'cloth', sides = 5, cap = false, legs = false, phase = 0, front } = {}) => {
     const across = (/** @type {Body} */ pose) => legs ? pose.legsAcross : pose.across
     section(builder, rest.at[a], rest.at[b], across(rest), from, to, colour, finish, {
-      sides, cap, phase, stroke: stroke && [stroke.at[a], stroke.at[b], across(stroke)],
+      sides, cap, phase, front, stroke: stroke && [stroke.at[a], stroke.at[b], across(stroke)],
     })
   }
   for (const name of ['Left', 'Right']) {
@@ -426,41 +436,37 @@ function drawBody(builder, rest, stroke, tones) {
   }
   part('hips', 'waist', [0.17, 0.11], [0.155, 0.1], tones.legs, { sides: 6 })
   part('waist', 'chest', [0.155, 0.1], [0.19, 0.115], tones.clothes, { sides: 6, cap: true })
+  if (tones.sash) {
+    // Wound round the waist over the shirt and knotted at the left hip, its ends hanging.
+    part('sashFoot', 'sashTop', [0.168, 0.11], [0.172, 0.112], tones.sash, { sides: 6 })
+    part('knot', 'sashEnd', [0.012, 0.035], [0.01, 0.04], tones.sash, { sides: 4 })
+  }
   part('neck', 'throat', [0.05, 0.05], [0.045, 0.045], tones.skin, { finish: 'skin', sides: 4 })
-  part('jaw', 'cheek', [0.06, 0.07], [0.085, 0.095], tones.skin, { finish: 'skin', sides: 5 })
-  part('cheek', 'crown', [0.085, 0.095], [0.06, 0.065], tones.skin, { finish: 'skin', sides: 5 })
-  part('brim', 'hat', [0.1, 0.1], [0.09, 0.09], tones.hat, { cap: true })
-  // The brim, flat round the crown of the hat, seen from above and below.
-  const brim = (/** @type {Body} */ pose) => rim(pose.at.brim, pose.at.hat, pose.across, 0.16, 6)
-  const [top, end] = [brim(rest), stroke && brim(stroke)]
-  builder.face(top, tones.hat, 'cloth', { stroke: end })
-  builder.face(top.toReversed(), tones.hat, 'cloth', { stroke: end?.toReversed() })
-}
-
-/**
- * A polygon round `centre`, square to the line towards `toward`, counter-clockwise seen from that side.
- * @param {number[]} centre @param {number[]} toward @param {number[]} across @param {number} radius @param {number} sides
- */
-function rim(centre, toward, across, radius, sides) {
-  const axis = unit(minus(toward, centre))
-  const p = unit(minus(across, scale(axis, dot(across, axis))))
-  const q = cross(axis, p)
-  return Array.from({ length: sides }, (_, k) => {
-    const angle = 2 * Math.PI * k / sides
-    return plus(centre, plus(scale(p, radius * Math.cos(angle)), scale(q, radius * Math.sin(angle))))
-  })
+  // Turned so one side faces forward: the face in front, the hair behind.
+  const face = Math.PI / 10
+  part('jaw', 'cheek', [0.06, 0.07], [0.085, 0.095], tones.hair, { finish: 'skin', phase: face, front: tones.skin })
+  part('cheek', 'crown', [0.085, 0.095], [0.06, 0.065], tones.hair, { finish: 'skin', phase: face, front: tones.skin })
+  // A soft cap pulled down round the head, its loose top folded over and drooping behind, closed at the fold; bare, the
+  // top of the head is hair.
+  if (tones.cap) {
+    part('band', 'capTop', [0.08, 0.088], [0.068, 0.074], tones.cap, { phase: face, cap: true })
+    part('capTip', 'fold', [0.005, 0.005], [0.055, 0.055], tones.cap, { phase: face, cap: true })
+  } else {
+    part('crown', 'top', [0.06, 0.065], [0.03, 0.035], tones.hair, { finish: 'skin', phase: face, cap: true })
+  }
 }
 
 /**
  * A part of the body or a carved post between two points, its section an ellipse `width` across and `depth` front to
- * back at each end, its sides smooth, its far end closed when `cap` is set; and its ends at the end of a stroke.
+ * back at each end, its sides smooth, its far end closed when `cap` is set; and its ends at the end of a stroke. A
+ * `front` colour paints the sides facing forward, towards `across` × (`to` − `from`).
  * @param {Builder} builder @param {number[]} from @param {number[]} to @param {number[]} across
  * @param {number[]} start Width and depth at `from`. @param {number[]} end Width and depth at `to`.
  * @param {number[]} colour @param {import('./boat-mesh.js').Finish} finish
- * @param {{sides?: number, cap?: boolean, phase?: number, stroke?: (number[])[]}} [options] The stroke's `from`, `to`
- *   and `across`.
+ * @param {{sides?: number, cap?: boolean, phase?: number, front?: number[], stroke?: (number[])[]}} [options] The
+ *   stroke's `from`, `to` and `across`.
  */
-function section(builder, from, to, across, start, end, colour, finish, { sides = 5, cap = false, phase = 0, stroke } = {}) {
+function section(builder, from, to, across, start, end, colour, finish, { sides = 5, cap = false, phase = 0, front, stroke } = {}) {
   const rings = (/** @type {number[]} */ a, /** @type {number[]} */ b, /** @type {number[]} */ side) => {
     const axis = unit(minus(b, a))
     let p = minus(side, scale(axis, dot(side, axis)))
@@ -483,7 +489,9 @@ function section(builder, from, to, across, start, end, colour, finish, { sides 
     const l = (k + 1) % sides
     const corners = [shape.a[k], shape.a[l], shape.b[l], shape.b[k]]
     const normals = [shape.normals[k], shape.normals[l], shape.normals[l], shape.normals[k]]
-    builder.face(corners, colour, finish, { normals, stroke: moved && [moved.a[k], moved.a[l], moved.b[l], moved.b[k]] })
+    // Forward is -q, at three quarters of a turn: a side whose middle lies in that half takes the front colour.
+    const forward = front && Math.sin(phase + 2 * Math.PI * (k + 0.5) / sides) < 0
+    builder.face(corners, forward ? front : colour, finish, { normals, stroke: moved && [moved.a[k], moved.a[l], moved.b[l], moved.b[k]] })
   }
   if (cap) builder.face(shape.b, colour, finish, { stroke: moved?.b })
 }

@@ -90,7 +90,7 @@ test('every vessel type has a drawable form, a supported date range and graded a
         assert.ok(colour(funnel.colour), where + ': funnel colour')
       }
       for (const attribute of typeAttributes) checkGrade(record, type.grades?.[attribute], where + ' ' + attribute)
-      for (const key of ['sail', 'crew', 'trim']) {
+      for (const key of ['sail', 'crew', 'cap', 'sash', 'trim']) {
         if (form.colours[key] !== undefined) assert.ok(colour(form.colours[key]), where + ': ' + key + ' colour')
       }
       if (form.asymmetryM !== undefined) assert.ok(form.asymmetryM > 0 && form.asymmetryM < form.beamM / 2, where + ': asymmetry')

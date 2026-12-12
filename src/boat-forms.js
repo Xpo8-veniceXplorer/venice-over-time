@@ -29,7 +29,7 @@ import { rigTriangles } from './boat-rigs.js'
  * @property {{at: number, side: number, pose: Pose, oarSide?: number}[]} [crew] The people aboard when it is under way:
  *   where each stands from the stern (0) to the bow (1), across as a share of the half-beam (port positive), how, and for
  *   a rower the side of the oar (starboard, -1, by default).
- * @property {{hull: string, rig?: string, sail?: string, crew?: string, trim?: string}} colours
+ * @property {{hull: string, rig?: string, sail?: string, crew?: string, cap?: string, sash?: string, trim?: string}} colours
  */
 /**
  * @typedef {object} BoatOptions

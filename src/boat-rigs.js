@@ -242,7 +242,8 @@ function spankerSail(kit, mast, yard) {
 }
 
 /**
- * The bowsprit over the stem, steeved up, and when the sails are set a jib from its end to the foremast.
+ * The bowsprit over the stem, steeved up, with its stay to the foremast; and on a ship, a jib from its end to the
+ * foremast, set or stowed along it.
  * @param {Kit} kit @param {Mast} fore
  */
 function bowsprit(kit, fore) {
@@ -265,10 +266,10 @@ function bowsprit(kit, fore) {
   const masthead = [x, 0, deck + 0.8 * above]
   const tack = plus(stem, scale(direction, 0.95 * outboard))
   if (high) rod(kit.builder, tip, masthead, ropeRadius(fore), kit.rope, { sides: 3 })
-  // A cog's or carrack's bowsprit only led its bowlines and stays; the jib came later. On a ship it is one of several
-  // headsails, its head short of the masthead.
-  if (old) return
-  const head = lerp(tack, masthead, lug ? 0.9 : 0.75)
+  // A cog's or carrack's bowsprit only led its bowlines and stays; the jib came later. No record gives the lug-rigged
+  // coasters one. On a ship it is one of several headsails, its head short of the masthead.
+  if (old || fore.rig !== 'square') return
+  const head = lerp(tack, masthead, 0.75)
   if (set) {
     const clewX = x + 0.28 * (tack[0] - x)
     const clewT = clamp(fore.at + (clewX - x) / frame.length, 0, 1)
