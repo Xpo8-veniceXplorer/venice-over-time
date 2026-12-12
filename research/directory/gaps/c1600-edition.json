@@ -197,22 +197,22 @@
   {
     "id": "c1600-battery-islands",
     "areaEditions": [
-      "minor-islands/1500",
-      "minor-islands/c1600",
-      "minor-islands/c1729"
+      "minor-islands/1846",
+      "minor-islands/c1863"
     ],
     "status": "source",
     "text": {
-      "en": "Ex Poveglia, Campalto, Tessera and the Trezze battery (OpenStreetMap ways 23077212, 23077271, 23033444 and 157271376) are works islands that the Genio civile inventory names in 1873–77, yet every edition before them draws their present outlines as land. The independent review of c. 1600 found it; c. 1729 and 1500 show the same land.",
-      "it": "Ex Poveglia, Campalto, Tessera e la batteria delle Trezze (elementi OpenStreetMap 23077212, 23077271, 23033444 e 157271376) sono isole militari che l’inventario del Genio civile nomina nel 1873–77, eppure ogni edizione anteriore ne disegna come terra le sagome attuali. La revisione indipendente del 1600 circa lo ha rilevato; il 1729 circa e il 1500 mostrano la stessa terra."
+      "en": "Ex Poveglia, Campalto, Tessera, the Trezze battery, Fisolo and Carbonera (OpenStreetMap ways 23077212, 23077271, 23033444, 157271376, 23077219 and 4720054) are battery islands that the Genio civile inventory names in 1873–77 and the Comune’s pages of about 2001 date to the nineteenth century. 1500, c. 1600 and c. 1729 now draw lagoon over them. In 1846 and c. 1863 they keep today’s ground as a held placeholder, because the evidence leaves them open: the free-port boundary of 1829, quoted in Venezia e le sue lagune (1847, vol. II part I, p. 304), already passes the destroyed batteries of Campalto and at the meeting of the Tresse canals, so those two stood before 1829, and the same account (p. 46) records many batteries raised in the lagoon during the first Austrian rule of 1798–1805 without naming them, so no source places Ex Poveglia, Tessera, Fisolo or Carbonera before or after either date, nor any of the six outlines.",
+      "it": "Ex Poveglia, Campalto, Tessera, la batteria delle Trezze, Fisolo e Carbonera (elementi OpenStreetMap 23077212, 23077271, 23033444, 157271376, 23077219 e 4720054) sono isole-batteria che l’inventario del Genio civile nomina nel 1873–77 e le pagine comunali del 2001 circa datano all’Ottocento. Il 1500, il 1600 circa e il 1729 circa vi disegnano ora laguna. Nel 1846 e nel 1863 circa conservano il suolo attuale come segnaposto in sospeso, perché le prove lasciano la questione aperta: il confine del porto franco del 1829, riportato in Venezia e le sue lagune (1847, vol. II parte I, p. 304), passa già per le batterie distrutte di Campalto e dell’incontro dei canali delle Tresse, perciò queste due esistevano prima del 1829, e lo stesso testo (p. 46) ricorda molte batterie erette in laguna durante il primo dominio austriaco del 1798–1805 senza nominarle, perciò nessuna fonte colloca Ex Poveglia, Tessera, Fisolo o Carbonera prima o dopo l’una o l’altra data, né alcuna delle sei sagome."
     },
     "settle": {
-      "en": "Date each work (open question minor-islands-reg-battery-dates) and add dated water over its present outline in research/data/islands/minor-islands.json for every edition before it; c. 1600 then takes c. 1729’s.",
-      "it": "Datare ciascuna opera (questione aperta minor-islands-reg-battery-dates) e aggiungere acqua datata sulla sua sagoma attuale in research/data/islands/minor-islands.json per ogni edizione anteriore; il 1600 circa prende allora quella del 1729 circa."
+      "en": "A dated plan of the lagoon defences between 1798 and 1866 that shows each battery island, such as the Genio civile plans in ASVe b. 908 (7/3/1C) and b. 909 (7/3/1D), a sheet of the second military survey of 1818–1829, or the island sheets of the 1840s cadastre once their clearance is filed; or a dated record of each work’s construction. Each island found standing keeps today’s ground until its outline is fitted; each found later than an edition takes dated water over its present outline in research/data/islands/minor-islands.json, as 1500 and c. 1729 do.",
+      "it": "Una pianta datata delle difese lagunari fra il 1798 e il 1866 che mostri ogni isola-batteria, come le piante del Genio civile in ASVe b. 908 (7/3/1C) e b. 909 (7/3/1D), un foglio della seconda levata militare del 1818–1829 o i fogli insulari del catasto degli anni 1840 una volta depositato il nulla osta; oppure un documento datato della costruzione di ciascuna opera. Ogni isola trovata esistente conserva il suolo attuale finché la sagoma non è adattata; ogni isola trovata posteriore a un’edizione prende acqua datata sulla sagoma attuale in research/data/islands/minor-islands.json, come nel 1500 e nel 1729 circa."
     },
     "notes": [
       "research/notes/city/period-city-1600.md",
-      "research/notes/registers/islands-minor.md"
+      "research/notes/registers/islands-minor.md",
+      "research/notes/city/minor-islands-build.md"
     ]
   },
   {
