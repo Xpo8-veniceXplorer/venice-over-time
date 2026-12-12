@@ -126,8 +126,9 @@ test('the stock summary counts the stock’s own grades, and a type only OpenStr
       assert.deepEqual(tally, counts, `${id} ${attribute}`)
     }
   }
-  // The footprint's size gives only a house or a small building (scripts/island-stock.py, kind_of).
-  const typed = stock.filter((/** @type {any} */ item) => !['house', 'small'].includes(item.properties.kind))
+  // The footprint's size gives only a house or a small building (scripts/island-stock.py, kind_of). What a site model leaves
+  // of its church's footprint takes no type from that church (MODEL_REMNANTS).
+  const typed = stock.filter((/** @type {any} */ item) => !['house', 'small'].includes(item.properties.kind) && !item.properties.modelRemnant)
   assert.ok(typed.length)
   assert.deepEqual(typed.filter((/** @type {any} */ item) => item.properties.grades.appearance !== 'C').map((/** @type {any} */ item) => item.properties.id), [])
 })
