@@ -115,6 +115,23 @@ test('stock stands only in the city rectangle and the island areas, never on the
   }
 })
 
+test('the stock summary counts the stock’s own grades, and a type only OpenStreetMap gives grades appearance C', () => {
+  const summary = read('research/data/period-city/island-stock-summary.json')
+  for (const id of islandIds) {
+    const own = stock.filter((/** @type {any} */ item) => item.properties.area === id)
+    for (const [attribute, counts] of Object.entries(summary.areas[id].byGrade)) {
+      /** @type {Record<string, number>} */
+      const tally = {}
+      for (const item of own) tally[item.properties.grades[attribute]] = (tally[item.properties.grades[attribute]] ?? 0) + 1
+      assert.deepEqual(tally, counts, `${id} ${attribute}`)
+    }
+  }
+  // The footprint's size gives only a house or a small building (scripts/island-stock.py, kind_of).
+  const typed = stock.filter((/** @type {any} */ item) => !['house', 'small'].includes(item.properties.kind))
+  assert.ok(typed.length)
+  assert.deepEqual(typed.filter((/** @type {any} */ item) => item.properties.grades.appearance !== 'C').map((/** @type {any} */ item) => item.properties.id), [])
+})
+
 test('every island review camera opens inside the model, and each orbit circles its landmark’s footprint', () => {
   for (const id of islandIds) {
     for (const approach of ['overview', 'boundary']) assert.ok(insideModel(districtCamera(id, approach).center), `${id} ${approach}`)

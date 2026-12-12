@@ -241,12 +241,14 @@ def lidar_eaves(geometry, cells):
     return dict(height=round(float(np.percentile(heights, 20)), 2), cells=len(heights), lidarCells=names)
 
 
-def kind_of(row):
+def mapped_kind(row):
+    """The type that OpenStreetMap gives the footprint through its matching or containing outline, or None."""
     tags = (row['match'] or {}).get('tags', {}) if row['iou'] is None or (row['iou'] or 0) >= MATCH else {}
-    kind = osm_class(tags) or osm_class((row['container'] or {}).get('tags', {}))
-    if kind:
-        return kind
-    return 'small' if row['geometry'].area <= 30 else 'house'
+    return osm_class(tags) or osm_class((row['container'] or {}).get('tags', {}))
+
+
+def kind_of(row):
+    return mapped_kind(row) or ('small' if row['geometry'].area <= 30 else 'house')
 
 
 def storey_rule(area):
@@ -316,9 +318,11 @@ def base_id(row):
 def grades(row):
     """Per-attribute grades of a Today island building (research/notes/city/islands-bake.md#grades). They follow the
     city's own Today outlines: a mapped or surveyed outline is footprint B, its position and its presence Today C. Neither
-    the 2010 survey nor the extract date of an OpenStreetMap outline says when the building was last seen."""
+    the 2010 survey nor the extract date of an OpenStreetMap outline says when the building was last seen. Appearance is C
+    where OpenStreetMap types the building and D where the type comes from the footprint's size, as an outline tagged only
+    building=yes does."""
     height = 'C' if row['method'] in ('lidar-2008', 'osm-height', 'osm-levels', 'island-type-median') else 'D'
-    appearance = 'C' if row['container'] or (row['match'] and row['source'] == 'osm') else 'D'
+    appearance = 'C' if mapped_kind(row) else 'D'
     return dict(position='C', footprint='B', height=height, roof='C', appearance=appearance, date='C')
 
 

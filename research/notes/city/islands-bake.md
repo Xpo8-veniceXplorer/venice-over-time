@@ -26,7 +26,7 @@ The pinned OpenFreeMap z14 layer merges terraced houses into block multipolygons
 | Footprint | B for a survey footprint or an OpenStreetMap outline, as for the city's Today outlines. No footprint is graded A: the survey dates from 2010, and the date of an OpenStreetMap extract does not say when an outline was last observed |
 | Height | C from the LiDAR, an OpenStreetMap tag or the LiDAR median of the type in the area; D from the storey rule or a median borrowed from other islands |
 | Roof | C, generated from the outline |
-| Appearance | C where OpenStreetMap types the building, otherwise D |
+| Appearance | C where OpenStreetMap types the building: the wall's own outline, the outline that matches a survey footprint or the smallest outline that covers at least half of it gives a type such as a church, a tower, a shed, a house or works. D where the type comes from the footprint's size, as for an outline tagged only `building=yes` or a footprint that no outline matches or covers. Most island outlines carry only `building=yes`, so D is the commonest appearance grade in every area |
 | Date | C, the building's presence Today, as for the city's Today outlines. A survey footprint that an OpenStreetMap outline matches (intersection over union of at least 0.4) also takes that outline's tags |
 
 Each wall's card gives the reasoning for its height and outline. The coverage rows give each area's commonest grade per attribute.
@@ -92,9 +92,12 @@ python3 scripts/fetch-veneto-lidar.py "$TMPDIR/lidar" --cell 81532:C45421236_020
 uv run --python 3.13 --with 'shapely==2.2.0' --with rasterio python scripts/island-stock.py --fetch --lidar "$TMPDIR/lidar"
 uv run --python 3.13 --with 'shapely==2.2.0' --with mapbox-vector-tile python scripts/lagoon-context.py
 uv run --python 3.13 --with 'shapely==2.2.0' python -B -m unittest discover -s test -p 'period_city_islands_test.py'
+uv run --python 3.13 --with 'shapely==2.2.0' python -B -m unittest discover -s test -p 'island_stock_test.py'
 ```
 
 The summary lists the 21 contract-140 cells read on 11 December 2026. The 1 m cells over the east of Sant'Erasmo and the Tresse were not fetched.
+
+**Appearance regrade, 12 December 2026.** The first build graded appearance C wherever an OpenStreetMap outline matched or contained a footprint, typed or not. The stock was regraded without a rebuild, because the cached sources and the LiDAR rasters were no longer at hand and a fresh fetch would have moved outlines and heights. The OpenStreetMap buildings were fetched as they stood at 02:00 UTC on 11 December 2026, by the build's own query run against the Overpass API's history with `[date:"2026-12-11T02:00:00Z"]`; the same 5,857 outlines stood at the same versions at 00:00 and 03:00 UTC that day, so the hour of the first fetch does not matter. The CTRN footprints were fetched again from the same `rv:edifici_veneto_feb2022` layer. The script's `footprints()` rebuilt each wall's matching and containing outlines from them, over the area polygons the stock was built from (commit `ec8de315a`, before the Certosa's breakwater, tidal flat and mud flat joined Sant'Erasmo). The rebuilt rows give every area's survey and OpenStreetMap counts, and for each of the 7,485 walls its area, source, type, intersection over union, OpenStreetMap reference, and version for an outline drawn on its own, survey state and year, its old appearance grade and its other five grades, with every drawn part inside its rebuilt footprint. Only the appearance grades and the summary's appearance counts were rewritten, with the script's `grades()`: 4,262 walls went from C to D and 32 from D to C, survey footprints whose matching outline gives a type but covers less than half of them. By area, C to D and D to C: Murano 790 and 6, Burano–Torcello 450 and 5, Sant'Erasmo 381 and 9, the Lido 2,530 and 12, the minor islands 111 and 0. A full rebuild grades by the same rule.
 
 The citywide period paving, from the `period-paving` work, has not reached `main`. The island areas draw OpenStreetMap's pedestrian surfaces with the edition's paving pattern, as the city does, so that work reaches the islands through the same layer.
 
