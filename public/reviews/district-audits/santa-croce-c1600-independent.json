@@ -4,14 +4,15 @@
   "key": "santa-croce/c1600",
   "stage": "independent",
   "status": "passed",
-  "reviewer": "Independent final review · Santa Croce c. 1600 (Claude Opus 5.5)",
-  "date": "2026-12-11",
+  "reviewer": "Independent re-check · Santa Croce c. 1600 (Claude Opus 5.5)",
+  "date": "2026-12-12",
   "note": {
-    "en": "Passed: 1 of 158 applicable checks fails (0.6%). The 12 sampled houses hold at C, San Stae shows the earlier church without a D grade, San Nicola da Tolentino is marked as a site, and Ca’ Pesaro and Palazzo Mocenigo take their 1500 state. At Palazzo Mocenigo the c. 1729 remainder of roof unit 1008 also stands, inside its 1500 unit, so a 12.4 m block rises through the 9.3 m roof; it is fixed without a re-check.",
-    "it": "Superata: 1 delle 158 verifiche applicabili dà esito negativo (0,6%). Le 12 case estratte reggono al grado C, San Stae mostra la chiesa precedente senza gradi D, San Nicola da Tolentino è segnato come cantiere, e Ca’ Pesaro e Palazzo Mocenigo prendono lo stato del 1500. A Palazzo Mocenigo resta in piedi anche la parte del 1729 circa dell’unità di tetto 1008, dentro l’unità del 1500, perciò un volume di 12,4 m sporge dal tetto di 9,3 m; si corregge senza nuova verifica."
+    "en": "Passed on re-check of 9948fb00: none of 158 sampled checks fails. At Palazzo Mocenigo the c. 1729 remainder of roof unit 1008 no longer stands in c. 1600, so the 1500 palace stands once at 9.3 m with no overlap. The sampled cards lead their date row with the carry-back reason at C in both languages; its wording says a house first stands in c. 1729 though 1500 draws it, which the builder corrects before merging.",
+    "it": "Superata alla nuova verifica di 9948fb00: nessuna delle 158 verifiche del campione dà esito negativo. A Palazzo Mocenigo la parte del 1729 circa dell’unità di tetto 1008 non sta più nel 1600 circa, perciò il palazzo del 1500 sta una sola volta a 9,3 m senza sovrapposizioni. Le schede estratte aprono la riga della data con la motivazione del riporto al grado C in entrambe le lingue; la frase dice che una casa compare per la prima volta nel 1729 circa benché il 1500 la disegni, e il costruttore la corregge prima della fusione."
   },
   "record": "/reviews/district-audits/santa-croce-c1600-independent.json",
-  "reviewedHead": "7eb2636d8b32868adbc471d2c1f1999437d4ce30",
+  "reviewedHead": "9948fb00f480c2f83c6d0e21bd46310bfb43b5af",
+  "reviewRounds": 2,
   "method": {
     "en": "Independent final review by Claude (Opus 5.5), which did not build c. 1600 or sign any of its earlier records, of origin/period-city-c1600 at 7eb2636d in its own checkout, in one pass. Twelve ordinary walls were drawn from the published tiles in the SHA-256 order of auditPlan in scripts/evidence-audit.mjs, from the population that scripts/city-audit-tiles.mjs piped to scripts/city-audit-inventory.py --era c1600 gives, and each was compared with its pinned EPFL 1808 parcel and register entry (release 15dafe2, checksums verified), with its 1500 variant and with its reader card in English and Italian. Every feature and event of the c. 1600 coverage row and every dated change of the packet in the area were traced to the event register, research/data/period-city/c1600-build.json, the c1600 entries of bake-overrides.json and their sources. The c. 1600 runs were decoded from the tiles to find ground built in both 1500 and c. 1729 but empty in c. 1600, and walls that overlap in c. 1600. Boats were tested against the c. 1600 walls and land surfaces, and the wellheads against the walls. A local build was opened in headless Chromium at the fixed review cameras of scripts/review-cameras.mjs and at close cameras on the dated sites, comparing 1500, c. 1600 and c. 1729. Screenshots stayed outside the checkout.",
     "it": "Revisione finale indipendente di Claude (Opus 5.5), che non ha costruito il 1600 circa né firmato alcuna delle sue schede precedenti, su origin/period-city-c1600 a 7eb2636d, in una propria copia e in un solo passaggio. Dodici muri ordinari sono stati estratti dalle tessere pubblicate nell’ordine SHA-256 di auditPlan in scripts/evidence-audit.mjs, dalla popolazione che scripts/city-audit-tiles.mjs passato a scripts/city-audit-inventory.py --era c1600 restituisce, e ciascuno è stato confrontato con la particella EPFL del 1808 fissata e la sua voce di catasto (versione 15dafe2, impronte verificate), con la sua variante del 1500 e con la sua scheda nel lettore in inglese e in italiano. Ogni elemento ed evento della riga di copertura del 1600 circa e ogni cambiamento datato del pacchetto nell’area sono stati ricondotti al registro degli eventi, a research/data/period-city/c1600-build.json, alle voci c1600 di bake-overrides.json e alle loro fonti. Le serie del 1600 circa sono state decodificate dalle tessere per trovare il suolo costruito sia nel 1500 sia nel 1729 circa ma vuoto nel 1600 circa, e i muri che nel 1600 circa si sovrappongono. Le barche sono state confrontate con i muri e le superfici di terra del 1600 circa, e le vere da pozzo con i muri. Una build locale è stata aperta in Chromium headless dalle inquadrature fisse di scripts/review-cameras.mjs e da inquadrature ravvicinate sui siti datati, confrontando 1500, 1600 circa e 1729 circa. Le schermate sono rimaste fuori dalla copia di lavoro."
@@ -173,7 +174,7 @@
       "record": "wall matches 1808 parcel geometry 1396 (building, courtyard): IoU 0.782, 100% inside; register: “Casa, e corte d'affitto”. Stands in 1500 with the same outline (IoU 1.0) and in c. 1729, so its presence in 1600 is bracketed. Height 12.4 m, the c. 1729 estimate (1500: 9.3 m). Grades CCCCCC, record b57, façade palazzo. All six hold at C."
     }
   ],
-  "failures": [
+  "originalFailures": [
     {
       "id": "roof-epfl1808-1008-block-ac53ae93c3338e89",
       "variant": "first 0.5, last 1 (the c. 1729 remainder)",
@@ -219,13 +220,77 @@
     "EPFL 1808 parcels and register entries, release 15dafe2, both checksums matching public/cadastre/source.json and scripts/period_city/bake.py.",
     "Read online: canalgrandevenezia.it entries 57 and 59 (1520–1522, 1554 and about two years), Italian Wikipedia on Ca’ Vendramin Calergi (1614 wing) and on San Giovanni Grisostomo (1590 tower), the Rijksmuseum record and Commons files of Scolari’s plan and of Arzenti’s view (resolve)."
   ],
+  "failures": [],
+  "rechecks": [
+    {
+      "run": "santa-croce-c1600-recheck-9948fb00",
+      "date": "2026-12-12",
+      "reviewer": "Independent re-check · Santa Croce c. 1600 (Claude Opus 5.5)",
+      "reviewedHead": "9948fb00f480c2f83c6d0e21bd46310bfb43b5af",
+      "status": "passed",
+      "original": {
+        "status": "passed",
+        "reviewedHead": "7eb2636d8b32868adbc471d2c1f1999437d4ce30",
+        "reviewer": "Independent final review · Santa Croce c. 1600 (Claude Opus 5.5)",
+        "date": "2026-12-11",
+        "note": {
+          "en": "Passed: 1 of 158 applicable checks fails (0.6%). The 12 sampled houses hold at C, San Stae shows the earlier church without a D grade, San Nicola da Tolentino is marked as a site, and Ca’ Pesaro and Palazzo Mocenigo take their 1500 state. At Palazzo Mocenigo the c. 1729 remainder of roof unit 1008 also stands, inside its 1500 unit, so a 12.4 m block rises through the 9.3 m roof; it is fixed without a re-check.",
+          "it": "Superata: 1 delle 158 verifiche applicabili dà esito negativo (0,6%). Le 12 case estratte reggono al grado C, San Stae mostra la chiesa precedente senza gradi D, San Nicola da Tolentino è segnato come cantiere, e Ca’ Pesaro e Palazzo Mocenigo prendono lo stato del 1500. A Palazzo Mocenigo resta in piedi anche la parte del 1729 circa dell’unità di tetto 1008, dentro l’unità del 1500, perciò un volume di 12,4 m sporge dal tetto di 9,3 m; si corregge senza nuova verifica."
+        }
+      },
+      "method": {
+        "en": "Re-check of origin/period-city-c1600 at 9948fb00 in its own checkout, in the PR’s second and final review round. Only the features fixed or changed since 7eb2636d were checked; the sample of 7eb2636d stands, with no fresh draw, and the count is measured against its applicable checks. The c. 1600 runs were decoded from the zoom-16 tiles of both heads and compared with 1500 and c. 1729 for presence, outline, height, grades, overlaps and ground left bare; the reader cards were rendered with featureCard in English and Italian; and a local vite build was opened in headless Chromium at the fixed review cameras of scripts/review-cameras.mjs and at close cameras, comparing 1500, c. 1600 and c. 1729. Screenshots stayed outside the checkout.",
+        "it": "Nuova verifica di origin/period-city-c1600 a 9948fb00 in una propria copia, nel secondo e ultimo giro di revisione della PR. Sono stati verificati solo gli elementi corretti o cambiati dopo 7eb2636d; il campione di 7eb2636d resta valido, senza nuova estrazione, e il conteggio si misura sulle sue verifiche applicabili. Le serie del 1600 circa sono state decodificate dalle tessere di livello 16 di entrambi i commit e confrontate con il 1500 e il 1729 circa per presenza, sagoma, altezza, gradi, sovrapposizioni e suolo lasciato vuoto; le schede del lettore sono state generate con featureCard in inglese e in italiano; e una build locale vite è stata aperta in Chromium headless dalle inquadrature fisse di scripts/review-cameras.mjs e da inquadrature ravvicinate, confrontando 1500, 1600 circa e 1729 circa. Le schermate sono rimaste fuori dalla copia di lavoro."
+      },
+      "score": {
+        "applicable": 158,
+        "failed": 0,
+        "failurePercent": 0.0,
+        "threshold": 2,
+        "status": "passed",
+        "basis": "The 158 applicable checks of the 7eb2636d sample stand; its one failure, at Palazzo Mocenigo, now holds."
+      },
+      "checks": {
+        "palazzoMocenigo": {
+          "result": "holds",
+          "record": "The new nested rule (scripts/period_city/c1600.py, nested) takes slot 0.5 from the c. 1729 piece of roof-epfl1808-1008-block-ac53ae93c3338e89, which lies inside the unit’s 1500 state; bake-overrides.json lists it alone under c1600.gaveWay.nested. At c. 1600 the unit now draws only its 1500 wall (0–0.5, 9.3 m, CCCCCC) with its 1500 roof and ridge, and the c. 1729 piece runs 1–1. The 160.5 m² overlap is gone: Santa Croce has one c. 1600 overlap over 1 m², which also occurs in 1500 or c. 1729. The close frame shows the 1500 massing with no block through the roof. The reader card leads its date row with the 1500 reason at C in both languages."
+        },
+        "cards": {
+          "result": "holds",
+          "record": "All twelve sampled walls (each run 0.5–1, tile grades CCCCCC) lead their date row with the carry-back reason, date C, in English and Italian, ahead of the 1808 note."
+        },
+        "chimneysAndAltane": "Chimneys and altane: research/data/roof-fitting-rules.json now has c1600 with the funnel and the flared square (both first dated 1496) and the timber altana, the forms that 1500 and c. 1729 both draw; the short stack of 1703 is left out. Appearance C and the sources of both neighbours (Carpaccio, de’ Barbari, Canaletto, Carlevarijs). The generic card grades all six attributes C, as in 1500 and c. 1729, and the fittings show on the c. 1600 frames. Holds.",
+        "editionNote": "Edition note: it now says c. 1600 was compared by eye with Arzenti’s view of 1620–1630 and an impression of Scolari’s plan showing the city after 1631, and the Italian says the same."
+      },
+      "observations": [
+        "Carry-back wording (nit, edition-wide, not scored): the twelve sampled cards lead their date row with the reason at C in both languages, but the lead says the house “first stands in c. 1729” (“compare per la prima volta nel 1729 circa”) while 1500 draws it on the same outline with another height and record, so its presence in 1600 is in fact bracketed. The date C holds either way. src/c1600-cards.js takes the “carried back” branch for every run that starts at slot 0.5; the sentence should say that c. 1600 shows the c. 1729 state rather than that the building first stands then. The builder corrects it before merging, without another round.",
+        "The 29 m² of ground built in both 1500 and c. 1729 but bare in c. 1600 near Ca’ Pesaro (12.3313, 45.4407) is unchanged since 7eb2636d, a site edge under the open question c1600-site-edges."
+      ],
+      "visual": {
+        "method": "Local vite build of 9948fb00 served on 127.0.0.1 and stopped afterwards, headless Chromium 1280 × 800. Screenshots kept outside the checkout; dist deleted.",
+        "files": [
+          "santa-croce-c1600-overview",
+          "santa-croce-c1600-boundary",
+          "san-stae-c1600-first",
+          "san-stae-c1600-second",
+          "san-stae-c1600-third",
+          "close: Palazzo Mocenigo 12.32998, 45.44070, zoom 18, pitch 35, bearing 160 (1500, c1600, c1729)",
+          "close: San Stae 12.33064, 45.44132, zoom 18, pitch 55, bearing 200 (1500, c1600, c1729)"
+        ],
+        "consoleErrors": 0,
+        "pageErrors": 0,
+        "httpErrors": 0,
+        "observation": "Palazzo Mocenigo shows its 1500 massing once, with no c. 1729 block through the roof; San Stae keeps the earlier church and tower. Chimneys and altane appear. Nothing floats and no bare land or overlap opens."
+      }
+    }
+  ],
   "registryEntry": {
     "status": "passed",
-    "reviewer": "Independent final review · Santa Croce c. 1600 (Claude Opus 5.5)",
-    "date": "2026-12-11",
+    "reviewer": "Independent re-check · Santa Croce c. 1600 (Claude Opus 5.5)",
+    "date": "2026-12-12",
     "note": {
-      "en": "Passed: 1 of 158 applicable checks fails (0.6%). The 12 sampled houses hold at C, San Stae shows the earlier church without a D grade, San Nicola da Tolentino is marked as a site, and Ca’ Pesaro and Palazzo Mocenigo take their 1500 state. At Palazzo Mocenigo the c. 1729 remainder of roof unit 1008 also stands, inside its 1500 unit, so a 12.4 m block rises through the 9.3 m roof; it is fixed without a re-check.",
-      "it": "Superata: 1 delle 158 verifiche applicabili dà esito negativo (0,6%). Le 12 case estratte reggono al grado C, San Stae mostra la chiesa precedente senza gradi D, San Nicola da Tolentino è segnato come cantiere, e Ca’ Pesaro e Palazzo Mocenigo prendono lo stato del 1500. A Palazzo Mocenigo resta in piedi anche la parte del 1729 circa dell’unità di tetto 1008, dentro l’unità del 1500, perciò un volume di 12,4 m sporge dal tetto di 9,3 m; si corregge senza nuova verifica."
+      "en": "Passed on re-check of 9948fb00: none of 158 sampled checks fails. At Palazzo Mocenigo the c. 1729 remainder of roof unit 1008 no longer stands in c. 1600, so the 1500 palace stands once at 9.3 m with no overlap. The sampled cards lead their date row with the carry-back reason at C in both languages; its wording says a house first stands in c. 1729 though 1500 draws it, which the builder corrects before merging.",
+      "it": "Superata alla nuova verifica di 9948fb00: nessuna delle 158 verifiche del campione dà esito negativo. A Palazzo Mocenigo la parte del 1729 circa dell’unità di tetto 1008 non sta più nel 1600 circa, perciò il palazzo del 1500 sta una sola volta a 9,3 m senza sovrapposizioni. Le schede estratte aprono la riga della data con la motivazione del riporto al grado C in entrambe le lingue; la frase dice che una casa compare per la prima volta nel 1729 circa benché il 1500 la disegni, e il costruttore la corregge prima della fusione."
     },
     "record": "/reviews/district-audits/santa-croce-c1600-independent.json"
   }

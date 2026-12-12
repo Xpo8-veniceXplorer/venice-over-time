@@ -4,14 +4,15 @@
   "key": "cannaregio/c1600",
   "stage": "independent",
   "status": "passed",
-  "reviewer": "Independent final review · Cannaregio c. 1600 (Claude Opus 5.5)",
-  "date": "2026-12-11",
+  "reviewer": "Independent re-check · Cannaregio c. 1600 (Claude Opus 5.5)",
+  "date": "2026-12-12",
   "note": {
-    "en": "Passed: 3 of 185 applicable checks fail (1.6%), under the 2% threshold, so the three are fixed without a re-check. The 12 sampled houses stand in 1500 and c. 1729 on their 1808 parcels and hold at C. The reclaimed Fondamente Nove band also empties eight older roof units, 600 m² along its inner edge; Ca’ Vendramin keeps the wing of 1614 in its outline; and the San Giovanni Grisostomo bell tower is drawn finished although its own sources date completion to about 1604.",
-    "it": "Superata: 3 delle 185 verifiche applicabili danno esito negativo (1,6%), sotto la soglia del 2%, perciò le tre si correggono senza una nuova verifica. Le 12 case estratte stanno nel 1500 e nel 1729 circa sulle loro particelle del 1808 e reggono al grado C. La fascia di bonifica delle Fondamente Nove svuota anche otto unità di tetto più antiche, 600 m² lungo il suo margine interno; Ca’ Vendramin conserva nella sagoma l’ala del 1614; e il campanile di San Giovanni Grisostomo è disegnato finito, benché le sue stesse fonti ne datino il completamento al 1604 circa."
+    "en": "Passed on re-check of 9948fb00: 1 of 185 sampled checks still fails (0.5%). The 24 Cannaregio houses behind the Fondamente Nove band keep their 1500 outlines and grades, so ground built in 1500 and c. 1729 but bare in c. 1600 falls from 596 m² to 0.3 m², with no new overlap, and the Grisostomo bell tower is a works site. Ca’ Vendramin’s cards grade the footprint D with an honest reason, but the tiles still carry C, so the footprint review view colours the palace C; it is fixed without a re-check.",
+    "it": "Superata alla nuova verifica di 9948fb00: 1 delle 185 verifiche del campione dà ancora esito negativo (0,5%). Le 24 case di Cannaregio dietro la fascia delle Fondamente Nove mantengono sagome e gradi del 1500, perciò il suolo costruito nel 1500 e nel 1729 circa ma vuoto nel 1600 circa scende da 596 m² a 0,3 m², senza nuove sovrapposizioni, e il campanile di San Giovanni Grisostomo è un cantiere. Le schede di Ca’ Vendramin danno all’impronta il grado D con una motivazione onesta, ma le tessere portano ancora C, perciò la vista di revisione dell’impronta colora il palazzo C; si corregge senza nuova verifica."
   },
   "record": "/reviews/district-audits/cannaregio-c1600-independent.json",
-  "reviewedHead": "7eb2636d8b32868adbc471d2c1f1999437d4ce30",
+  "reviewedHead": "9948fb00f480c2f83c6d0e21bd46310bfb43b5af",
+  "reviewRounds": 2,
   "method": {
     "en": "Independent final review by Claude (Opus 5.5), which did not build c. 1600 or sign any of its earlier records, of origin/period-city-c1600 at 7eb2636d in its own checkout, in one pass. Twelve ordinary walls were drawn from the published tiles in the SHA-256 order of auditPlan in scripts/evidence-audit.mjs, from the population that scripts/city-audit-tiles.mjs piped to scripts/city-audit-inventory.py --era c1600 gives, and each was compared with its pinned EPFL 1808 parcel and register entry (release 15dafe2, checksums verified), with its 1500 variant and with its reader card in English and Italian. Every feature and event of the c. 1600 coverage row and every dated change of the packet in the area were traced to the event register, research/data/period-city/c1600-build.json, the c1600 entries of bake-overrides.json and their sources. The c. 1600 runs were decoded from the tiles to find ground built in both 1500 and c. 1729 but empty in c. 1600, and walls that overlap in c. 1600. Boats were tested against the c. 1600 walls and land surfaces, and the wellheads against the walls. A local build was opened in headless Chromium at the fixed review cameras of scripts/review-cameras.mjs and at close cameras on the dated sites, comparing 1500, c. 1600 and c. 1729. Screenshots stayed outside the checkout.",
     "it": "Revisione finale indipendente di Claude (Opus 5.5), che non ha costruito il 1600 circa né firmato alcuna delle sue schede precedenti, su origin/period-city-c1600 a 7eb2636d, in una propria copia e in un solo passaggio. Dodici muri ordinari sono stati estratti dalle tessere pubblicate nell’ordine SHA-256 di auditPlan in scripts/evidence-audit.mjs, dalla popolazione che scripts/city-audit-tiles.mjs passato a scripts/city-audit-inventory.py --era c1600 restituisce, e ciascuno è stato confrontato con la particella EPFL del 1808 fissata e la sua voce di catasto (versione 15dafe2, impronte verificate), con la sua variante del 1500 e con la sua scheda nel lettore in inglese e in italiano. Ogni elemento ed evento della riga di copertura del 1600 circa e ogni cambiamento datato del pacchetto nell’area sono stati ricondotti al registro degli eventi, a research/data/period-city/c1600-build.json, alle voci c1600 di bake-overrides.json e alle loro fonti. Le serie del 1600 circa sono state decodificate dalle tessere per trovare il suolo costruito sia nel 1500 sia nel 1729 circa ma vuoto nel 1600 circa, e i muri che nel 1600 circa si sovrappongono. Le barche sono state confrontate con i muri e le superfici di terra del 1600 circa, e le vere da pozzo con i muri. Una build locale è stata aperta in Chromium headless dalle inquadrature fisse di scripts/review-cameras.mjs e da inquadrature ravvicinate sui siti datati, confrontando 1500, 1600 circa e 1729 circa. Le schermate sono rimaste fuori dalla copia di lavoro."
@@ -205,7 +206,7 @@
       "record": "wall matches 1808 parcel geometry 13660 (building, courtyard): IoU 0.68, 99% inside; register: “Casa d'affitto ”. Stands in 1500 with the same outline (IoU 1.0) and in c. 1729, so its presence in 1600 is bracketed. Height 6.2 m, the c. 1729 estimate (1500: 6.2 m). Grades CCCCCC, record b57, façade casa. All six hold at C."
     }
   ],
-  "failures": [
+  "originalFailures": [
     {
       "id": "fondamente-nove-sacche-filled-site-c1600",
       "attribute": "footprint",
@@ -286,13 +287,136 @@
     "EPFL 1808 parcels and register entries, release 15dafe2, both checksums matching public/cadastre/source.json and scripts/period_city/bake.py.",
     "Read online: canalgrandevenezia.it entries 57 and 59 (1520–1522, 1554 and about two years), Italian Wikipedia on Ca’ Vendramin Calergi (1614 wing) and on San Giovanni Grisostomo (1590 tower), the Rijksmuseum record and Commons files of Scolari’s plan and of Arzenti’s view (resolve)."
   ],
+  "failures": [
+    {
+      "id": "ca-vendramin-calergi-built",
+      "walls": [
+        "roof-epfl1808-11522-block-796d2eaef769114a",
+        "roof-epfl1808-11522-way-21660-block-796d2eaef769114a"
+      ],
+      "attribute": "footprint",
+      "grade": "D on the card, C in the tiles and the review view",
+      "supportsGrade": false,
+      "record": "The c. 1600 cards now grade the palace’s footprint D with an honest reason and cite the event (src/c1600-cards.js), but the D lives only in the card. Both units carry footprint_grade C in the tiles for their shared run 0.5–1, and src/review-style.js colours pipeline walls by that property, so the footprint review view at 12.33020, 45.44275 (zoom 18, pitch 50, bearing 330) colours the palace C and its legend says “every ordinary building in view has grade C”. The plan has D highlighted in review, so the published grade still reads C there.",
+      "fix": "Show D for these two units at c. 1600 in the footprint review view and its legend (a c. 1600 case in src/review-style.js like the Arsenale ones, or the grade carried into the tile), without changing c. 1729. No re-check: 1 of 185 is under the threshold."
+    }
+  ],
+  "rechecks": [
+    {
+      "run": "cannaregio-c1600-recheck-9948fb00",
+      "date": "2026-12-12",
+      "reviewer": "Independent re-check · Cannaregio c. 1600 (Claude Opus 5.5)",
+      "reviewedHead": "9948fb00f480c2f83c6d0e21bd46310bfb43b5af",
+      "status": "passed",
+      "original": {
+        "status": "passed",
+        "reviewedHead": "7eb2636d8b32868adbc471d2c1f1999437d4ce30",
+        "reviewer": "Independent final review · Cannaregio c. 1600 (Claude Opus 5.5)",
+        "date": "2026-12-11",
+        "note": {
+          "en": "Passed: 3 of 185 applicable checks fail (1.6%), under the 2% threshold, so the three are fixed without a re-check. The 12 sampled houses stand in 1500 and c. 1729 on their 1808 parcels and hold at C. The reclaimed Fondamente Nove band also empties eight older roof units, 600 m² along its inner edge; Ca’ Vendramin keeps the wing of 1614 in its outline; and the San Giovanni Grisostomo bell tower is drawn finished although its own sources date completion to about 1604.",
+          "it": "Superata: 3 delle 185 verifiche applicabili danno esito negativo (1,6%), sotto la soglia del 2%, perciò le tre si correggono senza una nuova verifica. Le 12 case estratte stanno nel 1500 e nel 1729 circa sulle loro particelle del 1808 e reggono al grado C. La fascia di bonifica delle Fondamente Nove svuota anche otto unità di tetto più antiche, 600 m² lungo il suo margine interno; Ca’ Vendramin conserva nella sagoma l’ala del 1614; e il campanile di San Giovanni Grisostomo è disegnato finito, benché le sue stesse fonti ne datino il completamento al 1604 circa."
+        }
+      },
+      "method": {
+        "en": "Re-check of origin/period-city-c1600 at 9948fb00 in its own checkout, in the PR’s second and final review round. Only the features fixed or changed since 7eb2636d were checked; the sample of 7eb2636d stands, with no fresh draw, and the count is measured against its applicable checks. The c. 1600 runs were decoded from the zoom-16 tiles of both heads and compared with 1500 and c. 1729 for presence, outline, height, grades, overlaps and ground left bare; the reader cards were rendered with featureCard in English and Italian; and a local vite build was opened in headless Chromium at the fixed review cameras of scripts/review-cameras.mjs and at close cameras, comparing 1500, c. 1600 and c. 1729. Screenshots stayed outside the checkout.",
+        "it": "Nuova verifica di origin/period-city-c1600 a 9948fb00 in una propria copia, nel secondo e ultimo giro di revisione della PR. Sono stati verificati solo gli elementi corretti o cambiati dopo 7eb2636d; il campione di 7eb2636d resta valido, senza nuova estrazione, e il conteggio si misura sulle sue verifiche applicabili. Le serie del 1600 circa sono state decodificate dalle tessere di livello 16 di entrambi i commit e confrontate con il 1500 e il 1729 circa per presenza, sagoma, altezza, gradi, sovrapposizioni e suolo lasciato vuoto; le schede del lettore sono state generate con featureCard in inglese e in italiano; e una build locale vite è stata aperta in Chromium headless dalle inquadrature fisse di scripts/review-cameras.mjs e da inquadrature ravvicinate, confrontando 1500, 1600 circa e 1729 circa. Le schermate sono rimaste fuori dalla copia di lavoro."
+      },
+      "score": {
+        "applicable": 185,
+        "failed": 1,
+        "failurePercent": 0.5,
+        "threshold": 2,
+        "status": "passed",
+        "basis": "The 185 applicable checks of the 7eb2636d sample stand. Of its three failures, the Fondamente Nove band and the Grisostomo bell tower now hold and Ca’ Vendramin’s footprint holds on the card but not in the review view, so one still fails."
+      },
+      "checks": {
+        "fondamenteNoveBand": {
+          "result": "holds",
+          "record": "The bake keeps the 1500 state at c. 1600 for 33 units whose c. 1729 state reaches into the band (bake-overrides.json c1600.gaveWay.early): 24 in Cannaregio, all eight named in the first review among them, and 9 in Castello. Each Cannaregio unit draws its 1500 wall at c. 1600 with the 1500 outline (IoU 1.000), height (16 at 6.2 m, 7 at 9.3 m, 1 at 12.4 m), evidence record (b11–b13) and grades CCCCCC; its c. 1729 piece runs 1–1 only, and its roof and ridge pieces at c. 1600 come from the 1500 run alone. Unit roof-epfl1808-11122-block-530e4796b5828514, with no 1500 state, is cut at the band to 19.2 m² (0.5–0.5) from its 28.2 m² c. 1729 outline. Ground built in both 1500 and c. 1729 but empty in c. 1600 falls from 595.7 m² at 7eb2636d to 0.3 m², and c. 1600 walls cover 1.3 m² of the band in Cannaregio, slivers at tile precision (the bake reports about 0.8 m²). No unit near the band with both a 1500 and a c. 1729 state is left out of c. 1600. The six c. 1600 overlaps over 1 m² in the area all occur in 1500 or c. 1729 too, and the restored units overlap other c. 1600 walls by 0.04 m² at most. The research note and c1600-build.json describe the band rule; the 24 cards lead their date row with the 1500 reason at C in both languages.",
+          "units": [
+            "roof-epfl1808-11095-way-20596-block-530e4796b5828514",
+            "roof-epfl1808-11114-block-530e4796b5828514",
+            "roof-epfl1808-11115-block-530e4796b5828514",
+            "roof-epfl1808-11116-block-530e4796b5828514",
+            "roof-epfl1808-11117-block-530e4796b5828514",
+            "roof-epfl1808-11120-block-530e4796b5828514",
+            "roof-epfl1808-11124-block-530e4796b5828514",
+            "roof-epfl1808-11133-block-530e4796b5828514",
+            "roof-epfl1808-11137-block-e6c441ab5accc585",
+            "roof-epfl1808-11184-block-82244e52a76e9780",
+            "roof-epfl1808-11186-block-82244e52a76e9780",
+            "roof-epfl1808-11209-block-82244e52a76e9780",
+            "roof-epfl1808-11211-block-82244e52a76e9780",
+            "roof-epfl1808-11230-block-c21bde1bcd5dd5ef",
+            "roof-epfl1808-8079-block-2857cb2bc150c697",
+            "roof-epfl1808-8080-block-b5b5e28fa60b0f4d",
+            "roof-epfl1808-8111-block-4576795767b4710d",
+            "roof-epfl1808-8113-block-4576795767b4710d",
+            "roof-epfl1808-8120-block-d7505d2f0338b0f7",
+            "roof-epfl1808-8125-block-d7505d2f0338b0f7",
+            "roof-epfl1808-8211-block-656a15ca05567560",
+            "roof-epfl1808-8387-block-f69dfdd1096a50f1",
+            "roof-epfl1808-8394-block-f69dfdd1096a50f1",
+            "roof-epfl1808-8414-block-7c02a5a4e9a4323a"
+          ],
+          "cut": [
+            "roof-epfl1808-11122-block-530e4796b5828514"
+          ]
+        },
+        "grisostomoTower": {
+          "result": "holds",
+          "record": "osm-1629510362-14bba8ce62308626 now runs from slot 1 and is not drawn at c. 1600. The works locator san-giovanni-grisostomo-campanile-built-site-c1600 (0.5–0.5) is graded C, C, N, N, N, C, and its note, the build note and the research note give Stringa’s “in questi giorni” (1604) and Levi against Wikipedia’s 1590, in English and Italian. The event row keeps 1590–1604 with date C. The close frame shows no tower at c. 1600 and the tower at c. 1729, with no hole or floating form."
+        },
+        "caVendramin": {
+          "result": "fails in the review view only",
+          "record": "Both units’ c. 1600 cards grade the footprint D and say that the 1808 parcel includes the right wing Scamozzi enlarged over the garden in 1614, that no source locates the wing and that the drawn footprint is too large there; they cite Italian Wikipedia and the event and show the dated change of 1481–1509, in English and Italian. Italian Wikipedia places the wing only “a destra del blocco principale” and says an existing right wing was enlarged (“ampliare l’ala destra”), so no outline can be cut and D is an honest placeholder for an ordinary building. The gap c1600-ca-vendramin-wing is filed under cannaregio/c1600. The tiles still carry C (see failures)."
+        },
+        "cards": {
+          "result": "holds",
+          "record": "All twelve sampled walls (each run 0.5–1, tile grades CCCCCC) lead their date row with the carry-back reason, date C, in English and Italian, ahead of the 1808 note."
+        },
+        "chimneysAndAltane": "Chimneys and altane: research/data/roof-fitting-rules.json now has c1600 with the funnel and the flared square (both first dated 1496) and the timber altana, the forms that 1500 and c. 1729 both draw; the short stack of 1703 is left out. Appearance C and the sources of both neighbours (Carpaccio, de’ Barbari, Canaletto, Carlevarijs). The generic card grades all six attributes C, as in 1500 and c. 1729, and the fittings show on the c. 1600 frames. Holds.",
+        "editionNote": "Edition note: it now says c. 1600 was compared by eye with Arzenti’s view of 1620–1630 and an impression of Scolari’s plan showing the city after 1631, and the Italian says the same."
+      },
+      "observations": [
+        "Carry-back wording (nit, edition-wide, not scored): the twelve sampled cards lead their date row with the reason at C in both languages, but the lead says the house “first stands in c. 1729” (“compare per la prima volta nel 1729 circa”) while 1500 draws it on the same outline with another height and record, so its presence in 1600 is in fact bracketed. The date C holds either way. src/c1600-cards.js takes the “carried back” branch for every run that starts at slot 0.5; the sentence should say that c. 1600 shows the c. 1729 state rather than that the building first stands then. The builder corrects it before merging, without another round.",
+        "Restored houses (nit): their lead says “the site belongs to a change dated after 1600”, though the 1500 houses stand behind the band and it is their c. 1729 successors that reach into it. The grade holds.",
+        "The cut piece of roof-epfl1808-11122 (0.5–0.5) has no c. 1600 lead, since carryBackNote returns nothing for a c. 1600-only piece and no own note is written, so its card does not say it is cut at the band. It is the only c. 1600-only wall in the three areas.",
+        "Within 40 m of the band, 56 m² of c. 1729-only houses lie bare outside it: slivers of units standing 80% or more on the reclaimed band (roof-epfl1808-11187, 11218, 8085 and osm-19269990-488701e034418f53), which the band’s evidence puts after 1600. Another 54 m² are 1500-only houses (8072, 8117, 8118) and the larger 1500 outlines of 8069 and 8156, where c. 1729 draws no house and the edition rule leaves 1500-only walls out. Neither is ground built in both editions.",
+        "Nine restored units lie in Castello (15743, 15750, 15751, 15778, 9022, 9056, 9071, 9116, 9153); they belong to Castello’s re-check.",
+        "The gap c1600-ca-vendramin-wing says Scamozzi “added” the wing in 1614, where Wikipedia and the cards say he enlarged the right wing.",
+        "The Grisostomo locator’s sources list Wikipedia and Stringa; Levi, named in its note, derives from Stringa and is not cited."
+      ],
+      "visual": {
+        "method": "Local vite build of 9948fb00 served on 127.0.0.1 and stopped afterwards, headless Chromium 1280 × 800. Screenshots kept outside the checkout; dist deleted.",
+        "files": [
+          "cannaregio-c1600-overview",
+          "cannaregio-c1600-boundary",
+          "ponte-delle-guglie-c1600-first",
+          "ponte-delle-guglie-c1600-second",
+          "ponte-delle-guglie-c1600-third",
+          "close: Fondamente Nove 12.33760, 45.44345, zoom 18, pitch 45, bearing 200 (1500, c1600, c1729)",
+          "close: Fondamente Nove 12.33630, 45.44420, zoom 18, pitch 45, bearing 200 (1500, c1600, c1729)",
+          "close: Fondamente Nove 12.33950, 45.44260, zoom 17.6, pitch 50, bearing 210 (1500, c1600, c1729)",
+          "close: Fondamente Nove 12.34140, 45.44130, zoom 18, pitch 45, bearing 200 (1500, c1600, c1729)",
+          "close: Grisostomo tower 12.33714, 45.43923, zoom 18, pitch 60, bearing 200 (1500, c1600, c1729)",
+          "close: Ca’ Vendramin 12.33020, 45.44275, zoom 18, pitch 50, bearing 330 (1500, c1600, c1729, and the footprint review view at c1600 and c1729)"
+        ],
+        "consoleErrors": 0,
+        "pageErrors": 0,
+        "httpErrors": 0,
+        "observation": "Along the whole band c. 1600 shows the 1500 houses standing behind bare reclaimed ground, with chimneys, where 7eb2636d left them out; the only 1500 forms missing are 1500-only courtyard blocks that c. 1729 also lacks. The Grisostomo tower is absent at c. 1600. Nothing floats, no bare land opens and no block overlaps another."
+      }
+    }
+  ],
   "registryEntry": {
     "status": "passed",
-    "reviewer": "Independent final review · Cannaregio c. 1600 (Claude Opus 5.5)",
-    "date": "2026-12-11",
+    "reviewer": "Independent re-check · Cannaregio c. 1600 (Claude Opus 5.5)",
+    "date": "2026-12-12",
     "note": {
-      "en": "Passed: 3 of 185 applicable checks fail (1.6%), under the 2% threshold, so the three are fixed without a re-check. The 12 sampled houses stand in 1500 and c. 1729 on their 1808 parcels and hold at C. The reclaimed Fondamente Nove band also empties eight older roof units, 600 m² along its inner edge; Ca’ Vendramin keeps the wing of 1614 in its outline; and the San Giovanni Grisostomo bell tower is drawn finished although its own sources date completion to about 1604.",
-      "it": "Superata: 3 delle 185 verifiche applicabili danno esito negativo (1,6%), sotto la soglia del 2%, perciò le tre si correggono senza una nuova verifica. Le 12 case estratte stanno nel 1500 e nel 1729 circa sulle loro particelle del 1808 e reggono al grado C. La fascia di bonifica delle Fondamente Nove svuota anche otto unità di tetto più antiche, 600 m² lungo il suo margine interno; Ca’ Vendramin conserva nella sagoma l’ala del 1614; e il campanile di San Giovanni Grisostomo è disegnato finito, benché le sue stesse fonti ne datino il completamento al 1604 circa."
+      "en": "Passed on re-check of 9948fb00: 1 of 185 sampled checks still fails (0.5%). The 24 Cannaregio houses behind the Fondamente Nove band keep their 1500 outlines and grades, so ground built in 1500 and c. 1729 but bare in c. 1600 falls from 596 m² to 0.3 m², with no new overlap, and the Grisostomo bell tower is a works site. Ca’ Vendramin’s cards grade the footprint D with an honest reason, but the tiles still carry C, so the footprint review view colours the palace C; it is fixed without a re-check.",
+      "it": "Superata alla nuova verifica di 9948fb00: 1 delle 185 verifiche del campione dà ancora esito negativo (0,5%). Le 24 case di Cannaregio dietro la fascia delle Fondamente Nove mantengono sagome e gradi del 1500, perciò il suolo costruito nel 1500 e nel 1729 circa ma vuoto nel 1600 circa scende da 596 m² a 0,3 m², senza nuove sovrapposizioni, e il campanile di San Giovanni Grisostomo è un cantiere. Le schede di Ca’ Vendramin danno all’impronta il grado D con una motivazione onesta, ma le tessere portano ancora C, perciò la vista di revisione dell’impronta colora il palazzo C; si corregge senza nuova verifica."
     },
     "record": "/reviews/district-audits/cannaregio-c1600-independent.json"
   }
