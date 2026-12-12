@@ -300,13 +300,13 @@ function landing() {
   const accepted = index.areaEditions.filter(item => item.status === 'passed').length
   const areas = `<section><div class="block-head"><h2>${h(l.areasTitle)}</h2><span class="muted">${h(l.areasCount(rows.length))}</span></div>
     <ul class="areas">${rows.map(({ item, eras }) => `<li><a href="${h(routeHref({ ae: item.id + '/' + eras.at(-1) }))}"><span>${h(local(item.name))}</span>
-      <span class="dots" style="--lagoon:${lagoon.length};--city:${city.length}" aria-hidden="true">${dots(item, lagoon)}<i class="dots__gap"></i>${dots(item, city)}</span><span class="areas__n">${h(l.datesCount(eras.length))}</span></a></li>`).join('')}</ul>
+      <span class="dots" style="--lagoon:${lagoon.length};--city:${city.length}" role="img" aria-label="${h(l.range(shortLabel(eras[0]), shortLabel(eras.at(-1))))}">${dots(item, lagoon)}<i class="dots__gap"></i>${dots(item, city)}</span><span class="areas__n">${h(l.datesCount(eras.length))}</span></a></li>`).join('')}</ul>
     <p class="area-key">${h(l.areaKey(index.editions.length))} ${h(t.accepted(accepted, index.areaEditions.length))}.</p></section>`
 
   const statuses = ['source', 'archive', 'contested', 'rights']
   const count = status => index.gaps.filter(gap => gap.status === status).length
   const card = gap => {
-    const href = gap.places?.length ? routeHref({ place: gap.places[0] }) + '#questions' : gap.areaEditions.length ? routeHref({ ae: gap.areaEditions[0] }) : routeHref({ tab: 'questions', status: gap.status })
+    const href = routeHref({ tab: 'questions', q: gap.id })
     return `<article class="qcard"><div class="qcard__head">${tag(t.priority(gap.work.priority))}${gapStatus(gap.status)}${gap.areaEditions.slice(0, 2).map(key => `<a class="tag tag--date" href="${h(routeHref({ ae: key }))}">${h(aeLabel(key))}</a>`).join('')}${gap.areaEditions.length > 2 ? tag('+' + (gap.areaEditions.length - 2)) : ''}</div>
       <p class="qcard__text">${h(local(gap.text))}</p><p class="qcard__settle"><b>${h(t.settle)}:</b> ${h(local(gap.settle))}</p>
       <p class="qcard__foot">${gap.holder ? `<span>${h(t.holder)}: ${h(gap.holder)}</span>` : ''}<span>${h(t.checked)} · <time>${h(gap.work.checked)}</time></span>${more(href, l.readQuestion)}</p></article>`
@@ -628,6 +628,7 @@ function render() {
 }
 
 function navigate(href, { replace = false, scroll = true } = {}) {
+  clearTimeout(typing)
   history[replace ? 'replaceState' : 'pushState'](null, '', href)
   render()
   if (scroll && !location.hash) window.scrollTo(0, 0)
@@ -672,7 +673,7 @@ mount.addEventListener('click', async event => {
   const keepPlace = next.page === 'source' && matchMedia('(min-width: 861px)').matches
   navigate(href, { scroll: !keepPlace })
 })
-window.addEventListener('popstate', render)
+window.addEventListener('popstate', () => { clearTimeout(typing); render() })
 
 fetch(root + '/research/directory.json')
   .then(response => { if (!response.ok) throw new Error(String(response.status)); return response.json() })

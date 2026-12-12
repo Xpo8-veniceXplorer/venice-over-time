@@ -755,6 +755,7 @@ a.read-as__chip--on:hover { background: var(--accent-strong); }
 /* ---------- Front page (mockups/research-v2/2-directory.html, state 1) ---------- */
 
 .landing__wrap { max-width: 1240px; margin: 0 auto; padding: 0 24px; }
+.landing [id] { scroll-margin-top: 80px; }
 .link { display: inline-flex; align-items: center; gap: 5px; color: var(--ink); font-size: .84rem; font-weight: 600; }
 .link__icon { width: 16px; height: 16px; transition: transform .15s; }
 a.link:hover, a:hover .link { color: var(--accent); text-decoration: none; }
@@ -886,7 +887,7 @@ a.link:hover .link__icon, a:hover .link .link__icon { transform: translateX(2px)
   .feature__art { height: 180px; }
   .places { grid-template-columns: minmax(0, 1fr); }
   .areas a { grid-template-columns: minmax(0, 1fr) 56px; }
-  .areas .dots { display: none; }
+  .areas .dots { grid-column: 1 / -1; grid-row: 2; }
   .qtypes, .qfeat { grid-template-columns: minmax(0, 1fr); }
   .qcard { padding: 18px; }
 }
