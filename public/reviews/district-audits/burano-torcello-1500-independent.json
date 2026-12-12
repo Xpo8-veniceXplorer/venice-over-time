@@ -1,0 +1,610 @@
+{
+  "area": "burano-torcello",
+  "edition": "1500",
+  "key": "burano-torcello/1500",
+  "stage": "independent",
+  "status": "corrections-required",
+  "reviewer": "Independent final review · Burano–Torcello (Claude Opus 5.5)",
+  "date": "2026-12-12",
+  "note": {
+    "en": "Corrections required. The woodcut towers, Santa Caterina and the Torcello group are supported, and ordinary buildings are held with their reason. The base map draws a kerbed pond on the Torcello baptistery site, where no source gives water in 1500.",
+    "it": "Correzioni richieste. Le torri della xilografia, Santa Caterina e il gruppo di Torcello sono sostenuti, e gli edifici ordinari sono sospesi con la loro ragione. La base disegna uno stagno bordato sul sito del battistero di Torcello, dove nessuna fonte dà acqua nel 1500."
+  },
+  "record": "/reviews/district-audits/burano-torcello-1500-independent.json",
+  "reviewedHead": "adf427dcb53ecbbfe84df50d80750e6cc2eb82f6",
+  "bakedHead": "8ec876fa0886535b861bd61f6c371e60a778aaaa",
+  "method": {
+    "en": "One independent pass on the pinned head after the last re-bake. Decoded the published z16 wall tiles at slot 0, kept the features whose island_area is burano-torcello and deduplicated them by building_id. Separated the named and dated walls from the ordinary ones and drew the first 12 ordinary IDs in the SHA-256 order of auditPlan in scripts/evidence-audit.mjs, or took the whole population where it is smaller. Read every card through featureEvidence and the reader’s featureCard in English and Italian, and checked each attribute against its cited sources, the area register, the event list and the input file. Checked the held rows, their notes and what would settle them, and that no stock stands in spite of a hold. Viewed the fixed overview, boundary and three landmark orbits, with close views of Torcello, Mazzorbo and Burano, in a local production build in headless Chromium.",
+    "it": "Un solo passaggio indipendente sulla revisione fissata, dopo l’ultima rigenerazione. Sono stati decodificati i tasselli z16 dei muri pubblicati alla posizione 0, tenuti gli elementi con island_area burano-torcello ed eliminati i duplicati per building_id. I muri identificati e datati sono stati separati da quelli ordinari, e sono stati estratti i primi 12 ID ordinari nell’ordine SHA-256 di auditPlan in scripts/evidence-audit.mjs, o l’intera popolazione dove è minore. Ogni scheda è stata letta con featureEvidence e con featureCard del lettore in inglese e in italiano, e ogni attributo è stato verificato sulle fonti citate, sul registro dell’area, sull’elenco degli eventi e sul file di input. Sono state verificate le righe sospese, le loro note e ciò che le risolverebbe, e che nessun edificio di massa stia in piedi nonostante una sospensione. Le viste fisse d’insieme, di confine e le tre orbite del monumento, con viste ravvicinate di Torcello, Mazzorbo e Burano, sono state esaminate nella build di produzione locale con Chromium headless."
+  },
+  "sample": {
+    "run": "burano-torcello/1500/adf427dcb",
+    "population": 0,
+    "ordinary": [],
+    "inventoryComplete": true,
+    "mandatory": [
+      "burano-torcello-mazzorbo-canal-before-1927",
+      "burano-torcello-san-martino-before-rebuilding",
+      "island-ctrn-cde82aba-f223-4e7f-9ee2-2fdc1f3f5ff8",
+      "san-martino-bell-tower",
+      "santa-caterina-bell-tower",
+      "torcello-cathedral",
+      "torcello-bell-tower",
+      "santa-fosca",
+      "modern-water-1563057420",
+      "bt-burano-campanile-1500",
+      "bt-torcello-woodcut-tower-1500",
+      "bt-burano-san-martino-church",
+      "bt-sc-mazzorbo-church",
+      "bt-burano-cappuccine",
+      "bt-mazzorbo-canal-1927"
+    ],
+    "walls": 1,
+    "note": {
+      "en": "One wall stands at slot 0, Santa Caterina’s church, and it is named. Fewer than 12 ordinary walls exist: there are none, because the edition holds ordinary buildings.",
+      "it": "Alla posizione 0 sta un solo muro, la chiesa di Santa Caterina, ed è identificato. I muri ordinari sono meno di 12: non ve ne sono, perché l’edizione sospende gli edifici ordinari."
+    }
+  },
+  "audit": {
+    "attributesChecked": 60,
+    "failed": 1,
+    "failureRate": 0.0167,
+    "threshold": 0.02,
+    "countMethod": {
+      "en": "Six attributes for each wall, detailed site and drawn surface, the base-map water on the Torcello baptistery site included; one date attribute for each event decision. An attribute graded N counts as checked when its reason holds. A failure with one cause on one feature counts once.",
+      "it": "Sei attributi per ogni muro, sito di dettaglio e superficie disegnata, compresa l’acqua della base sul sito del battistero di Torcello; un attributo di data per ogni decisione su un evento. Un attributo con grado N conta come verificato quando la sua ragione regge. Un errore con una sola causa su un elemento conta una volta."
+    },
+    "ordinaryAttributesChecked": 0,
+    "ordinaryAttributeFailures": 0,
+    "ordinaryWalls": [],
+    "namedStockWalls": [
+      {
+        "id": "island-ctrn-cde82aba-f223-4e7f-9ee2-2fdc1f3f5ff8",
+        "note": {
+          "en": "Santa Caterina, rebuilt in 1283–1291 (ICCD 0500267122: construction from 1291), on its surveyed outline less the tower, which is modelled on its own. The 7.54 m lagoon church median and the appearance are placeholders.",
+          "it": "Santa Caterina, ricostruita nel 1283–1291 (ICCD 0500267122: costruzione dal 1291), sulla sagoma rilevata meno il campanile, modellato a parte. La mediana lagunare delle chiese di 7,54 m e l’aspetto sono segnaposto."
+        },
+        "evidenceId": "i16",
+        "height": 7.54,
+        "facadeType": "none",
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "D",
+          "roof": "C",
+          "appearance": "D",
+          "date": "C"
+        },
+        "result": "passed"
+      }
+    ],
+    "landmarkModels": [
+      {
+        "id": "san-martino-bell-tower",
+        "note": {
+          "en": "The woodcut’s tower at Burano (VPC 1231) supports presence in 1500 at B. Site, 6.2 m base, 40 m from the Torcello proportion, pavilion roof and brick are inferences recorded at C.",
+          "it": "La torre di Burano nella xilografia (VPC 1231) sostiene la presenza nel 1500 a B. Sito, base di 6,2 m, 40 m dalla proporzione di Torcello, tetto a padiglione e mattoni sono deduzioni registrate a C."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "C",
+          "roof": "C",
+          "appearance": "C",
+          "date": "B"
+        },
+        "sourceIds": {
+          "position": [
+            "bt-osm-san-martino-tower"
+          ],
+          "footprint": [
+            "bt-patriarcato-2023"
+          ],
+          "height": [
+            "bt-woodcut-placements"
+          ],
+          "roof": [
+            "bt-torcello-campanile-iccd"
+          ],
+          "appearance": [
+            "bt-woodcut-placements"
+          ],
+          "date": [
+            "bt-woodcut-placements",
+            "bt-san-martino-wikipedia",
+            "bt-marra-1970"
+          ]
+        },
+        "result": "passed",
+        "modelState": "earlier-tower"
+      },
+      {
+        "id": "santa-caterina-bell-tower",
+        "note": {
+          "en": "The OpenStreetMap outline, the 17.3 m cornice measured on the c. 1779 view and the woodcut’s pyramid top drawn as a tiled pavilion are C.",
+          "it": "La sagoma OpenStreetMap, la cornice di 17,3 m misurata sulla veduta del 1779 circa e la cima a piramide della xilografia, disegnata come padiglione in coppi, valgono C."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "C",
+          "roof": "C",
+          "appearance": "C",
+          "date": "B"
+        },
+        "sourceIds": {
+          "position": [
+            "bt-osm-santa-caterina-tower",
+            "bt-woodcut-placements"
+          ],
+          "footprint": [
+            "bt-osm-santa-caterina-tower"
+          ],
+          "height": [
+            "bt-tironi-sandi-mazzorbo",
+            "bt-osm-santa-caterina-tower"
+          ],
+          "roof": [
+            "bt-woodcut-placements",
+            "bt-torcello-campanile-iccd"
+          ],
+          "appearance": [
+            "bt-tironi-sandi-mazzorbo"
+          ],
+          "date": [
+            "bt-woodcut-placements",
+            "bt-santa-caterina-wikipedia"
+          ]
+        },
+        "result": "passed",
+        "modelState": "pavilion"
+      },
+      {
+        "id": "torcello-cathedral",
+        "note": {
+          "en": "The standing outline carried back from the c. 1346 model; three aisles and curved tiles from the heritage record; 14 m eaves and 22° gable inferred.",
+          "it": "La sagoma attuale riportata indietro dal modello del 1346 circa; tre navate e coppi dalla scheda; gronda di 14 m e falde di 22° dedotte."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "C",
+          "roof": "C",
+          "appearance": "C",
+          "date": "C"
+        },
+        "sourceIds": {
+          "position": [
+            "bt-osm-torcello-cathedral"
+          ],
+          "footprint": [
+            "bt-osm-torcello-cathedral"
+          ],
+          "height": [
+            "bt-osm-torcello-cathedral",
+            "bt-torcello-cathedral-iccd"
+          ],
+          "roof": [
+            "bt-osm-torcello-cathedral",
+            "bt-torcello-cathedral-iccd"
+          ],
+          "appearance": [
+            "bt-torcello-cathedral-iccd",
+            "bt-torcello-campanile-2016",
+            "bt-santa-fosca-monti-1977"
+          ],
+          "date": [
+            "bt-osm-torcello-cathedral",
+            "bt-torcello-cathedral-iccd"
+          ]
+        },
+        "result": "passed"
+      },
+      {
+        "id": "torcello-bell-tower",
+        "note": {
+          "en": "The standing outline and the heritage record’s pavilion roof; the 55 m eaves are approximate (gap islands-burano-torcello-torcello-campanile-height).",
+          "it": "La sagoma attuale e il tetto a padiglione della scheda; la gronda di 55 m è indicativa (lacuna islands-burano-torcello-torcello-campanile-height)."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "C",
+          "roof": "C",
+          "appearance": "C",
+          "date": "C"
+        },
+        "sourceIds": {
+          "position": [
+            "bt-osm-torcello-campanile"
+          ],
+          "footprint": [
+            "bt-osm-torcello-campanile"
+          ],
+          "height": [
+            "bt-osm-torcello-campanile",
+            "bt-torcello-campanile-iccd",
+            "bt-torcello-campanile-2016"
+          ],
+          "roof": [
+            "bt-osm-torcello-campanile",
+            "bt-torcello-campanile-iccd",
+            "bt-torcello-campanile-2016"
+          ],
+          "appearance": [
+            "bt-torcello-campanile-iccd",
+            "bt-torcello-campanile-2016",
+            "bt-torcello-campanile-2016",
+            "bt-santa-fosca-monti-1977"
+          ],
+          "date": [
+            "bt-woodcut-placements"
+          ]
+        },
+        "result": "passed"
+      },
+      {
+        "id": "santa-fosca",
+        "note": {
+          "en": "The standing outline under one gable with the drum and low cone of Monti’s 1977 photograph; the arms and portico roofs are simplified, as the card says.",
+          "it": "La sagoma attuale sotto un’unica falda doppia con il tamburo e il basso cono della fotografia di Monti del 1977; i tetti dei bracci e del portico sono semplificati, come dice la scheda."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "C",
+          "roof": "C",
+          "appearance": "C",
+          "date": "C"
+        },
+        "sourceIds": {
+          "position": [
+            "bt-osm-santa-fosca"
+          ],
+          "footprint": [
+            "bt-osm-santa-fosca"
+          ],
+          "height": [
+            "bt-osm-santa-fosca",
+            "bt-santa-fosca-iccd",
+            "bt-santa-fosca-monti-1977"
+          ],
+          "roof": [
+            "bt-osm-santa-fosca",
+            "bt-santa-fosca-iccd",
+            "bt-santa-fosca-monti-1977"
+          ],
+          "appearance": [
+            "bt-santa-fosca-iccd",
+            "bt-santa-fosca-monti-1977",
+            "bt-torcello-campanile-2016",
+            "bt-santa-fosca-monti-1977"
+          ],
+          "date": [
+            "bt-osm-santa-fosca",
+            "bt-santa-fosca-iccd",
+            "bt-santa-fosca-monti-1977"
+          ]
+        },
+        "result": "passed"
+      }
+    ],
+    "datedSurfaces": [
+      {
+        "id": "burano-torcello-mazzorbo-canal-before-1927",
+        "kind": "land",
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "N",
+          "roof": "N",
+          "appearance": "C",
+          "date": "C"
+        },
+        "result": "passed",
+        "note": {
+          "en": "Land over the 1927 cut, traced on the 1994–1998 orthophoto and closed across its mouths; height and roof N for flat ground.",
+          "it": "Terra sul taglio del 1927, ricalcato sull’ortofoto del 1994–1998 e chiuso alle bocche; altezza e tetto N per un suolo piano."
+        }
+      },
+      {
+        "id": "burano-torcello-san-martino-before-rebuilding",
+        "kind": "site-locator",
+        "grades": {
+          "position": "C",
+          "footprint": "N",
+          "height": "N",
+          "roof": "N",
+          "appearance": "N",
+          "date": "C"
+        },
+        "result": "passed",
+        "note": {
+          "en": "San Martino of 1500 is undescribed, so the locator marks the site and draws no building; Sanudo’s “cathedral” of 1512 supports its presence at C.",
+          "it": "Il San Martino del 1500 non è descritto, perciò il localizzatore segna il sito e non disegna edifici; la «cattedrale» di Sanudo del 1512 ne sostiene la presenza a C."
+        }
+      }
+    ],
+    "baseWater": [
+      {
+        "id": "modern-water-1563057420",
+        "result": "failed",
+        "grades": null,
+        "note": {
+          "en": "Kerbed pond on the baptistery site, from today’s base water. See failures.",
+          "it": "Stagno bordato sul sito del battistero, dall’acqua di base odierna. Vedi gli errori."
+        }
+      }
+    ],
+    "eventDecisions": [
+      {
+        "id": "bt-burano-campanile-1500",
+        "treatment": "drawn",
+        "note": {
+          "en": "The earlier tower stands on the present tower’s site, presence B from the woodcut.",
+          "it": "La torre precedente sta sul sito di quella attuale, presenza B dalla xilografia."
+        },
+        "result": "passed"
+      },
+      {
+        "id": "bt-torcello-woodcut-tower-1500",
+        "treatment": "drawn",
+        "note": {
+          "en": "The Torcello campanile stands; its identity with the woodcut’s tower is C.",
+          "it": "Il campanile di Torcello è in piedi; l’identità con la torre della xilografia vale C."
+        },
+        "result": "passed"
+      },
+      {
+        "id": "bt-burano-san-martino-church",
+        "treatment": "label",
+        "note": {
+          "en": "The church of 1500 is a site locator with no footprint; the rebuilt church first appears in c. 1729.",
+          "it": "La chiesa del 1500 è un localizzatore senza sagoma; la chiesa ricostruita compare dal 1729 circa."
+        },
+        "result": "passed"
+      },
+      {
+        "id": "bt-sc-mazzorbo-church",
+        "treatment": "drawn",
+        "note": {
+          "en": "Santa Caterina stands on its outline, rebuilt in 1283–1291.",
+          "it": "Santa Caterina sta sulla sua sagoma, ricostruita nel 1283–1291."
+        },
+        "result": "passed"
+      },
+      {
+        "id": "bt-burano-cappuccine",
+        "treatment": "absent",
+        "note": {
+          "en": "Santa Maria delle Grazie, built in 1533, is not drawn.",
+          "it": "Santa Maria delle Grazie, costruita nel 1533, non è disegnata."
+        },
+        "result": "passed"
+      },
+      {
+        "id": "bt-mazzorbo-canal-1927",
+        "treatment": "land",
+        "note": {
+          "en": "The cut of 1927 is land.",
+          "it": "Il taglio del 1927 è terra."
+        },
+        "result": "passed"
+      }
+    ],
+    "heldRows": [
+      {
+        "id": "burano-torcello/1500 ordinary buildings",
+        "note": {
+          "en": "Ordinary buildings are held, individually and at block scale: no plan of the northern islands of 1500 was found and the woodcut shows them only at the horizon. No stock stands in spite of the hold.",
+          "it": "Gli edifici ordinari sono sospesi, singolarmente e alla scala degli isolati: non si è trovata alcuna pianta delle isole settentrionali del 1500 e la xilografia le mostra solo all’orizzonte. Nessun edificio di massa sta in piedi nonostante la sospensione."
+        },
+        "settle": {
+          "en": "Sabbadino’s surveys of 1546–1557 (human-only action 2), named in the register. No gap row records this hold for 1500.",
+          "it": "I rilievi di Sabbadino del 1546–1557 (azione umana 2), citati nel registro. Nessuna riga di lacuna registra questa sospensione per il 1500."
+        },
+        "standsInSpite": false
+      }
+    ]
+  },
+  "failures": [
+    {
+      "id": "modern-water-1563057420",
+      "attribute": "date",
+      "finding": {
+        "en": "A kerbed pond is drawn on the Torcello baptistery site in front of the cathedral, at about 12.41895° E, 45.49845° N. It is OpenStreetMap way 1563057420 (“Antico battistero di San Giovanni Battista”, natural=water, version 1 of 28 September 2026), which the base water carries into every edition before Today. No registered source gives open water there in 1500: the baptistery stood in front of the church, and its remains were described as ruins in 1937. The water appears before its date, and its appearance is wrong for the same reason. The input file draws no land over it, and the 1500 note does not mention it.",
+        "it": "Sul sito del battistero di Torcello, davanti alla cattedrale, a circa 12,41895° E, 45,49845° N, è disegnato uno stagno bordato. È l’elemento OpenStreetMap 1563057420 («Antico battistero di San Giovanni Battista», natural=water, versione 1 del 28 settembre 2026), che l’acqua di base porta in ogni edizione anteriore a Oggi. Nessuna fonte registrata dà acqua libera in quel punto nel 1500: il battistero stava davanti alla chiesa e nel 1937 i suoi resti erano descritti come ruderi. L’acqua compare prima della sua data, e per la stessa ragione l’aspetto è errato. Il file di input non vi disegna terra sopra e la nota del 1500 non lo menziona."
+      },
+      "evidence": [
+        "public/city/shore z14 tile 8757/5861",
+        "https://www.openstreetmap.org/way/1563057420",
+        "research/data/early-north.json, torcello-baptistery and osm-torcello-baptistery",
+        "research/directory/gaps/c1600-edition.json, c1600-torcello-baptistery-water",
+        "burano-torcello-1500-torcello.jpg"
+      ],
+      "fix": {
+        "en": "Leave way 1563057420 out of the base water of every edition before Today, as the settle text of gap c1600-torcello-baptistery-water says, and re-bake the shore tiles; or add a land surface over the pond to editions 1500 to 1913 in research/data/islands/burano-torcello.json (editions.<edition>.surfaces). Extend the gap’s areaEditions to 1846, c1863, c1886 and 1913, which draw the same pond. One change fixes all six editions.",
+        "it": "Escludere l’elemento 1563057420 dall’acqua di base di ogni edizione anteriore a Oggi, come dice il testo di risoluzione della lacuna c1600-torcello-baptistery-water, e rigenerare i tasselli delle rive; oppure aggiungere una superficie di terra sopra lo stagno nelle edizioni dal 1500 al 1913 in research/data/islands/burano-torcello.json (editions.<edizione>.surfaces). Estendere le areaEditions della lacuna a 1846, c1863, c1886 e 1913, che disegnano lo stesso stagno. Un’unica modifica corregge tutte e sei le edizioni."
+      }
+    }
+  ],
+  "observations": [
+    {
+      "en": "Only one wall stands at slot 0, Santa Caterina’s church (i16). It is named, so there are no ordinary walls to sample.",
+      "it": "Alla posizione 0 sta un solo muro, la chiesa di Santa Caterina (i16). È identificato, perciò non vi sono muri ordinari da campionare."
+    },
+    {
+      "en": "The Palazzo del Consiglio (14th century, ICCD 0500267154) and the Palazzo dell’Archivio (loggia of the 11th–12th century) stood in 1500 on outlines that 1846 draws, but neither is drawn and the note gives no reason. Record the hold in the note or draw them as 1846 does.",
+      "it": "Il palazzo del Consiglio (Trecento, ICCD 0500267154) e il palazzo dell’Archivio (loggia dell’XI–XII secolo) esistevano nel 1500 sulle sagome che il 1846 disegna, ma nessuno dei due è disegnato e la nota non ne dà ragione. Registrare la sospensione nella nota o disegnarli come nel 1846."
+    },
+    {
+      "en": "Nit. The San Martino bell tower’s date row cites open question islands-burano-torcello-campanile-date, which the register marks resolved and which research/directory/gaps no longer holds. It leaves out the ICCD reading the register settled it with (0500242651: construction about the first half of the 17th century, restoration in 1703–1714), and event bt-burano-campanile-1703 still calls 1703–1714 construction. Nothing drawn changes. Fix the conflict text in src/burano-torcello-evidence.js and the event’s kind and note.",
+      "it": "Rilievo minore. La riga della data del campanile di San Martino cita la questione aperta islands-burano-torcello-campanile-date, che il registro dà per risolta e che research/directory/gaps non contiene più. Omette la lettura ICCD con cui il registro l’ha risolta (0500242651: costruzione nella prima metà circa del Seicento, restauro nel 1703–1714), e l’evento bt-burano-campanile-1703 chiama ancora costruzione il 1703–1714. Nulla di disegnato cambia. Correggere il testo del conflitto in src/burano-torcello-evidence.js e tipo e nota dell’evento."
+    },
+    {
+      "en": "Named walls carry D for height and appearance, as the input’s grades give every wall it places. D understates what the register knows of them but claims nothing it lacks, so it is highlighted here, not failed.",
+      "it": "I muri identificati hanno D per altezza e aspetto, come i gradi dell’input danno a ogni muro che colloca. Il D sottostima ciò che il registro sa di essi ma non afferma nulla che manchi, perciò qui è evidenziato, non contato come errore."
+    },
+    {
+      "en": "The materials panel of the church walls shows “Lime plaster · C” while the register describes brick churches and the row grade is D. The panel is the atlas’s generic period palette.",
+      "it": "Il pannello dei materiali dei muri delle chiese mostra «Intonaco a calce · C» mentre il registro descrive chiese in mattoni e il grado della riga è D. Il pannello è la tavolozza d’epoca generica dell’atlante."
+    },
+    {
+      "en": "The large internal water on eastern Torcello is today’s base water in every edition. No input dates it, and this review did not test it.",
+      "it": "La grande acqua interna di Torcello orientale è l’acqua di base odierna in ogni edizione. Nessun input la data, e questa revisione non l’ha verificata."
+    }
+  ],
+  "visual": {
+    "browser": "Headless Chromium 159.0.8154.6",
+    "viewport": {
+      "width": 1280,
+      "height": 800
+    },
+    "editionSlot": 0,
+    "fixedCameras": [
+      {
+        "approach": "overview",
+        "camera": {
+          "center": [
+            12.414,
+            45.492
+          ],
+          "zoom": 14.1,
+          "pitch": 35,
+          "bearing": 0
+        },
+        "file": "burano-torcello-1500-overview.jpg"
+      },
+      {
+        "approach": "boundary",
+        "camera": {
+          "center": [
+            12.4135,
+            45.482
+          ],
+          "zoom": 15.2,
+          "pitch": 60,
+          "bearing": 20
+        },
+        "file": "burano-torcello-1500-boundary.jpg"
+      },
+      {
+        "approach": "landmark orbit 1",
+        "camera": {
+          "center": [
+            12.41881,
+            45.48417
+          ],
+          "zoom": 17.4,
+          "pitch": 58,
+          "bearing": 20
+        },
+        "file": "burano-torcello-1500-orbit-1.jpg"
+      },
+      {
+        "approach": "landmark orbit 2",
+        "camera": {
+          "center": [
+            12.41881,
+            45.48417
+          ],
+          "zoom": 17.4,
+          "pitch": 58,
+          "bearing": 140
+        },
+        "file": "burano-torcello-1500-orbit-2.jpg"
+      },
+      {
+        "approach": "landmark orbit 3",
+        "camera": {
+          "center": [
+            12.41881,
+            45.48417
+          ],
+          "zoom": 17.4,
+          "pitch": 58,
+          "bearing": 260
+        },
+        "file": "burano-torcello-1500-orbit-3.jpg"
+      }
+    ],
+    "additionalViews": [
+      {
+        "name": "Torcello",
+        "camera": {
+          "center": [
+            12.41924,
+            45.49854
+          ],
+          "zoom": 17.7,
+          "pitch": 45,
+          "bearing": 0
+        },
+        "file": "burano-torcello-1500-torcello.jpg"
+      },
+      {
+        "name": "Mazzorbo",
+        "camera": {
+          "center": [
+            12.406,
+            45.484
+          ],
+          "zoom": 17.2,
+          "pitch": 50,
+          "bearing": 200
+        },
+        "file": "burano-torcello-1500-mazzorbo.jpg"
+      },
+      {
+        "name": "Burano",
+        "camera": {
+          "center": [
+            12.417,
+            45.4855
+          ],
+          "zoom": 16.4,
+          "pitch": 50,
+          "bearing": 340
+        },
+        "file": "burano-torcello-1500-burano.jpg"
+      }
+    ],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "httpErrors": [],
+    "note": {
+      "en": "The earlier tower stands alone at Burano by the San Martino locator. Santa Caterina with its pavilion-topped tower and the Torcello group meet the ground. Burano, Mazzorbo and Torcello are otherwise empty. The kerbed pond shows in front of the cathedral.",
+      "it": "La torre precedente sta sola a Burano accanto al localizzatore di San Martino. Santa Caterina con il campanile a padiglione e il gruppo di Torcello poggiano a terra. Burano, Mazzorbo e Torcello sono per il resto vuote. Lo stagno bordato si vede davanti alla cattedrale."
+    }
+  },
+  "sources": {
+    "registers": [
+      "research/data/islands/burano-torcello.json",
+      "research/data/islands/burano-torcello-events.json",
+      "research/data/islands/reader-inputs.json",
+      "research/notes/city/islands-bake.md",
+      "research/notes/registers/islands-burano-torcello.md",
+      "research/notes/registers/islands-burano-torcello-cadastre.md (restricted, cited by name only)",
+      "research/notes/registers/gaps-cartography-burano.md",
+      "research/notes/registers/gaps-minor-islands-and-torcello.md",
+      "research/notes/registers/northern-lagoon.md",
+      "research/directory/gaps/islands-burano-torcello-build.json",
+      "research/directory/gaps/islands-burano-torcello.json",
+      "research/data/period-city/tile-evidence.json"
+    ],
+    "check": {
+      "en": "Checked the woodcut placements, Paoletti, Venezia e le sue lagune, Ruskin, Battaglini, the Museo di Torcello history, Molmenti and Mantovani, the 2023 Patriarchate report, Marra, the Tironi–Sandi views, the ICCD readings in the gap note and the OpenStreetMap landmark ways for their dates and limits. The restricted cadastre register was not used for any finding.",
+      "it": "Verificati per date e limiti le collocazioni della xilografia, Paoletti, Venezia e le sue lagune, Ruskin, Battaglini, la storia del Museo di Torcello, Molmenti e Mantovani, la relazione del Patriarcato del 2023, Marra, le vedute Tironi–Sandi, le letture ICCD della nota delle lacune e gli elementi OpenStreetMap dei monumenti. Il registro riservato del catasto non è stato usato per alcun rilievo."
+    }
+  },
+  "registryEntry": {
+    "status": "corrections-required",
+    "reviewer": "Independent final review · Burano–Torcello (Claude Opus 5.5)",
+    "date": "2026-12-12",
+    "note": {
+      "en": "Corrections required. The woodcut towers, Santa Caterina and the Torcello group are supported, and ordinary buildings are held with their reason. The base map draws a kerbed pond on the Torcello baptistery site, where no source gives water in 1500.",
+      "it": "Correzioni richieste. Le torri della xilografia, Santa Caterina e il gruppo di Torcello sono sostenuti, e gli edifici ordinari sono sospesi con la loro ragione. La base disegna uno stagno bordato sul sito del battistero di Torcello, dove nessuna fonte dà acqua nel 1500."
+    },
+    "record": "/reviews/district-audits/burano-torcello-1500-independent.json"
+  }
+}
