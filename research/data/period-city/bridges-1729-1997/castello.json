@@ -8114,7 +8114,7 @@
         }
       ],
       "seen": {
-        "c1729": false,
+        "c1729": "unclear",
         "1846": null,
         "c1863": null,
         "c1886": "unclear",
@@ -8190,8 +8190,8 @@
         "source": "c1729",
         "grade": "B",
         "reading": {
-          "en": "Ughi's plan of c. 1729, read on the Library of Congress scan at full resolution, draws a bridge here, identified by the Rio de l'Arsenal and the streets at its ends. The plan's residuals are district-scale, so the crossing is placed by its canal, not by position.",
-          "it": "La pianta di Ughi del 1729 circa, letta sulla scansione della Library of Congress a piena risoluzione, vi disegna un ponte, identificato dal rio de l'Arsenal e dalle calli alle sue estremità. Gli scarti della pianta sono a scala di quartiere, per cui il passaggio è collocato dal suo rio, non dalla posizione."
+          "en": "Ughi's plan of c. 1729, read on the Library of Congress scan at full resolution, draws a bridge here, identified by the Rio de l'Arsenal and the streets at its ends. The plan's residuals are district-scale, so the crossing is placed by its canal, not by position. The 1808 vectors map water across the canal at this crossing, while beside it, at the Ponte de l'Inferno, they map a street across. They are less accurate at bridges, as their authors report, and no record of a removal was found, so the crossing is carried from c. 1729.",
+          "it": "La pianta di Ughi del 1729 circa, letta sulla scansione della Library of Congress a piena risoluzione, vi disegna un ponte, identificato dal rio de l'Arsenal e dalle calli alle sue estremità. Gli scarti della pianta sono a scala di quartiere, per cui il passaggio è collocato dal suo rio, non dalla posizione. I vettori del 1808 vi mappano acqua attraverso il rio, mentre accanto, al ponte de l’Inferno, mappano una strada di attraversamento. Sono meno precisi ai ponti, come indicano i loro autori, e non è stato trovato alcun documento di rimozione, per cui il passaggio è mantenuto dal 1729 circa."
         }
       },
       "last": null,
@@ -8295,28 +8295,28 @@
         45.434797
       ],
       "first": {
-        "year": 1839,
+        "year": 1703,
         "bound": "by",
-        "source": "https://archive.org/download/ilfioredivenezia02paol_0/page/n276.jpg",
+        "source": "https://www.metmuseum.org/art/collection/search/397540",
         "grade": "B",
         "reading": {
-          "en": "Paoletti's guide of 1839 (Il fiore di Venezia, vol. II, p. 193) describes a marble bridge joining the Campo dell'Arsenale to the land gate, ringed by a balustrade with eight marble statues: a dated description of the bridge standing, though not of its building date.",
-          "it": "La guida di Paoletti del 1839 (Il fiore di Venezia, vol. II, p. 193) descrive un ponte di marmo che congiunge il campo dell’Arsenale al portone d’ingresso, cinto da una balaustrata con otto statue di marmo: una descrizione datata del ponte in piedi, non della sua costruzione."
+          "en": "Carlevarijs's plate 63 in Le fabriche e vedute di Venetia (1703), Altra veduta delle porte del Arsenale, shows the terrace before the land gate standing on a stone arch over the Rio de l'Arsenal; Canaletto's view of 1732 shows the same terrace, and Paoletti (1839) describes it as a marble bridge. Conoscere Venezia, after Tassini, dates the forward barrier to 1682, but that is a secondary source, so the crossing is dated by the plate. Two of Ughi's sheets join over this spot in c. 1729.",
+          "it": "La tavola 63 di Carlevarijs in Le fabriche e vedute di Venetia (1703), Altra veduta delle porte del Arsenale, mostra la terrazza davanti al portone di terra su un arco in pietra sopra il rio de l’Arsenal; la veduta di Canaletto del 1732 mostra la stessa terrazza, e Paoletti (1839) la descrive come un ponte di marmo. Conoscere Venezia, sulla scorta di Tassini, data la barriera avanzata al 1682, ma è una fonte secondaria, per cui il passaggio è datato dalla tavola. Nel 1729 circa due fogli di Ughi si congiungono in questo punto."
         }
       },
       "last": null,
       "forms": [
         {
-          "from": 1839,
+          "from": 1703,
           "to": null,
           "material": "stone",
           "profile": "flat",
-          "parapets": "walls",
-          "source": "https://archive.org/download/ilfioredivenezia02paol_0/page/n276.jpg",
-          "grade": "C",
+          "parapets": "rails",
+          "source": "https://www.metmuseum.org/art/collection/search/397540",
+          "grade": "B",
           "reading": {
-            "en": "Paoletti (1839) describes the bridge as marble with a balustrade carrying eight marble statues, so it is drawn in stone with stone parapets. The level deck of the terrace before the gate is inferred.",
-            "it": "Paoletti (1839) descrive il ponte in marmo con una balaustrata che regge otto statue di marmo, per cui è disegnato in pietra con parapetti in pietra. L’impalcato piano della terrazza davanti al portone è dedotto."
+            "en": "Carlevarijs (1703) and Canaletto (1732) show a level stone terrace on an arch over the rio, with iron railings between the pillars that carry the statues; Paoletti's balustrade of 1839 names the same pillars and eight statues. The deck height is illustrative.",
+            "it": "Carlevarijs (1703) e Canaletto (1732) mostrano una terrazza piana in pietra su un arco sopra il rio, con ringhiere in ferro tra i pilastri che reggono le statue; la balaustrata di Paoletti del 1839 nomina gli stessi pilastri e le otto statue. L’altezza dell’impalcato è indicativa."
           }
         }
       ],
@@ -8331,10 +8331,10 @@
       "confidence": "high",
       "grades": {
         "position": {
-          "grade": "C",
+          "grade": "B",
           "reason": {
-            "en": "Carried back from the present-day outline at the land gate that Paoletti's description names.",
-            "it": "Riportata indietro dalla sagoma attuale al portone di terra che la descrizione di Paoletti nomina."
+            "en": "Carlevarijs's dated plate shows the crossing over the Rio de l'Arsenal before the land gate. It is drawn on the present-day outline, assuming its landings unchanged since.",
+            "it": "La tavola datata di Carlevarijs mostra l’attraversamento sul rio de l’Arsenal davanti al portone di terra. È disegnato sulla sagoma attuale, assumendo invariati gli appoggi da allora."
           }
         },
         "footprint": {
@@ -8359,10 +8359,10 @@
           }
         },
         "material": {
-          "grade": "C",
+          "grade": "B",
           "reason": {
-            "en": "No dated view or photograph of this bridge was read. The material follows the type of the date, or the dated rebuilding the reading names.",
-            "it": "Non è stata letta alcuna veduta o fotografia datata di questo ponte. Il materiale segue il tipo dell’epoca, o la ricostruzione datata che la lettura indica."
+            "en": "Carlevarijs (1703) and Canaletto (1732) depict the stone arch and terrace and the iron railings between the statue pillars.",
+            "it": "Carlevarijs (1703) e Canaletto (1732) raffigurano l’arco e la terrazza in pietra e le ringhiere in ferro tra i pilastri delle statue."
           }
         },
         "colour": {
@@ -8375,8 +8375,8 @@
         "date": {
           "grade": "B",
           "reason": {
-            "en": "Dated by Paoletti's description of 1839, which finds the bridge standing, as a dated view would.",
-            "it": "Datato dalla descrizione di Paoletti del 1839, che trova il ponte in piedi, come farebbe una veduta datata."
+            "en": "Dated by Carlevarijs's plate of 1703, which shows the crossing standing.",
+            "it": "Datato dalla tavola di Carlevarijs del 1703, che mostra l’attraversamento in piedi."
           }
         }
       }
@@ -11084,21 +11084,6 @@
       ]
     },
     {
-      "id": "castello-ponte-de-la-porta-monumentale",
-      "name": "Ponte de la Porta Monumentale (campo de l'Arsenal)",
-      "editions": [
-        "c1729"
-      ],
-      "reason": "not-confirmed",
-      "note": {
-        "en": "Paoletti describes this bridge standing in 1839. On Ughi's plan of c. 1729 two sheets join over the Rio de l'Arsenal at the land gate, so the plan neither shows nor excludes it, and it is held in c. 1729.",
-        "it": "Paoletti descrive questo ponte in piedi nel 1839. Sulla pianta di Ughi del 1729 circa due fogli si congiungono sul rio de l’Arsenal al portone di terra, per cui la pianta né lo mostra né lo esclude, e resta sospeso nel 1729 circa."
-      },
-      "candidates": [
-        5560193202
-      ]
-    },
-    {
       "id": "castello-ponte-de-la-celestia",
       "name": "Ponte e passerella de la Celestia",
       "editions": [
@@ -11310,6 +11295,21 @@
       },
       "candidates": [
         5557994052
+      ]
+    },
+    {
+      "id": "castello-ponte-de-l-arsenal-o-san-biagio-c1729",
+      "name": "Ponte de l'Arsenal o San Biagio de le Catene, c. 1729",
+      "editions": [
+        "c1729"
+      ],
+      "reason": "ambiguous",
+      "note": {
+        "en": "At the mouth of the Rio de l'Arsenal on the Riva, Ughi draws the same light block he draws at the Ca' di Dio and the Veneta Marina, which this layer reads as bridges, but here it lies beside a join between two of his sheets and the 1808 vectors map water across the mouth. A crossing may have stood in c. 1729, so it is held rather than drawn.",
+        "it": "Alla bocca del rio de l’Arsenal sulla riva, Ughi disegna lo stesso blocco chiaro che disegna alla Ca’ di Dio e alla Veneta Marina, che questo strato legge come ponti, ma qui si trova accanto alla giunzione tra due suoi fogli e i vettori del 1808 mappano acqua attraverso la bocca. Nel 1729 circa vi poteva esistere un passaggio, per cui resta sospeso invece di essere disegnato."
+      },
+      "candidates": [
+        5557940702
       ]
     }
   ]
