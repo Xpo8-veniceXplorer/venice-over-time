@@ -19,6 +19,12 @@ export function parseRoute(search) {
   }
 }
 
+/** True for the directory's front page: no entry, tab, search or filter. */
+export function isLanding(search) {
+  const params = new URLSearchParams(search)
+  return ![...pages, 'tab', 'q', 'era', 'district', 'type', 'status'].some(name => params.get(name))
+}
+
 /** A query string for the given values, leaving out empty ones. */
 export function routeHref(values) {
   const params = new URLSearchParams()
