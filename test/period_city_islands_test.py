@@ -58,9 +58,10 @@ class DatedInput(unittest.TestCase):
             self.assertNotIn('blockGroups', entries[era], era)
             self.assertTrue(1 <= len(entries[era]['keep']) <= 4, era)
             # The canal dug through Santa Caterina's island in 1927 is land until then; in 1500 a locator marks San
-            # Martino's undescribed church.
+            # Martino's undescribed church; the base map's pond on Torcello's baptistery site is ground before 1997.
             self.assertEqual([(item['id'], item['kind']) for item in entries[era]['surfaces']],
-                             [('mazzorbo-canal-before-1927', 'land')] + ([('san-martino-before-rebuilding', 'site-locator')] if era == '1500' else []))
+                             [('mazzorbo-canal-before-1927', 'land')] + ([('san-martino-before-rebuilding', 'site-locator')] if era == '1500' else [])
+                             + [('torcello-baptistery-site', 'land')])
         self.assertNotIn('surfaces', entries['1997'])
         # De Carlo's housing on Mazzorbo, built 1986–1995, stands in 1997 and in no earlier edition.
         housing = islands.project(Point(12.4106, 45.4869)).buffer(40)
@@ -194,7 +195,7 @@ class DatedInput(unittest.TestCase):
     def test_validation_accepts_a_complete_entry_on_its_own_area(self):
         murano = mapping(box(12.350, 45.455, 12.355, 45.458))
         valid = dict(area='murano', editions={'1846': entry(builtExtent=murano, keep=['island-ctrn-a'], height={'rule': 'today'},
-                                                             heights={'island-ctrn-a': HEIGHT},
+                                                             heights={'island-ctrn-a': dict(HEIGHT, appearance=dict(grade='C', note=NOTE))},
                                                              surfaces=[dict(id='sacca', kind='water', geometry=murano,
                                                                             label=NOTE, note=NOTE, grades=dict(GRADES, roof='N'))],
                                                              landmarks={'murano-donato': 'present'})})
@@ -239,6 +240,9 @@ class DatedInput(unittest.TestCase):
             (dict(area='murano', editions={'1846': entry(heights={'island-ctrn-a': dict(HEIGHT, grade='E')})}), 'heights must map'),
             (dict(area='murano', editions={'1846': entry(heights={'island-ctrn-a': dict(HEIGHT, sources=['elsewhere'])})}), 'heights must map'),
             (dict(area='murano', editions={'1846': entry(heights={'island-ctrn-a': dict(HEIGHT, note={'en': 'x'})})}), 'heights must map'),
+            (dict(area='murano', editions={'1846': entry(heights={'island-ctrn-a': dict(HEIGHT, appearance=dict(grade='E', note=NOTE))})}),
+             'heights must map'),
+            (dict(area='murano', editions={'1846': entry(heights={'island-ctrn-a': dict(HEIGHT, appearance=dict(grade='C'))})}), 'heights must map'),
             (dict(area='murano', editions={'1846': entry(heights={'island-ctrn-elsewhere': HEIGHT})}), 'heights names IDs outside'),
             # Malformed source lists are reported, not raised as a TypeError (review round 2, S10).
             (dict(area='murano', editions={'1846': entry(sources=None, heights={'island-ctrn-a': HEIGHT})}), 'cite its sources'),
@@ -316,6 +320,40 @@ class DatedInput(unittest.TestCase):
         self.assertIn((SLOT['1913'], 20.0, 'D'), drawn)
         self.assertIn((SLOT['today'], 6.9, 'C'), drawn)
         self.assertIn((['dated-plan'], {'height': NOTE}), keys)
+
+    def test_a_building_s_own_appearance_grade_and_reasoning_replace_the_entry_s(self):
+        # San Lazzaro's monastery in 1997: a catalogue record describes it, so it is not graded as the entry's ordinary walls.
+        lido = max(islands.area_polygons()['lido'], key=lambda polygon: polygon.area)
+        centre = lido.representative_point()
+        house = box(centre.x - 10, centre.y - 10, centre.x + 10, centre.y + 10)
+        props = dict(id='island-osm-way-1', area='lido', source='osm', height=6.9, method='lidar-2008', kind='house',
+                     facade='casa', grades=dict(GRADES, appearance='C'))
+        feature = dict(type='Feature', properties=props, geometry=mapping(transform(house, islands.geographic, interleaved=False)))
+        seen = {'en': 'The catalogue record describes its levels and roofs.', 'it': 'La scheda di catalogo ne descrive piani e tetti.'}
+        own = dict(HEIGHT, appearance=dict(grade='C', note=seen))
+        inputs = {area: {'editions': {}} for area in islands.AREAS}
+        inputs['lido'] = {'editions': {'1913': entry(keep=['island-osm-way-1'], height={'rule': 'today'}, grades=dict(GRADES, appearance='D'),
+                                                     heights={'island-osm-way-1': own})}}
+        drawn, keys = [], []
+
+        class Evidence:
+            def cite(self, *args):
+                pass
+
+            def key(self, prefix, kind, note, sources, notes=None):
+                keys.append((sources.get('appearance'), notes))
+                return 'i0'
+
+        with TemporaryDirectory() as folder:
+            path = Path(folder) / 'stock.geojson.gz'
+            with gzip.open(path, 'wt') as target:
+                json.dump(dict(type='FeatureCollection', features=[feature]), target)
+            with patch.object(islands, 'STOCK', path):
+                islands.stock(lambda first, last, footprint, height, *args, **kwargs:
+                              drawn.append((first, height, kwargs['height_grade'], kwargs['appearance_grade'])),
+                              Evidence(), {slot: Polygon() for slot in SLOTS}, inputs, {area: {} for area in islands.AREAS})
+        self.assertIn((SLOT['1913'], 20.0, 'C', 'C'), drawn)
+        self.assertIn((['dated-plan'], {'height': NOTE, 'appearance': seen}), keys)
 
     def test_an_extent_and_a_surface_on_west_certosa_or_the_vignole_tip_are_accepted(self):
         # Certosa and the west tip of the Vignole lie partly inside the city rectangle, which the island input may not

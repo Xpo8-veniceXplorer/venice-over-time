@@ -257,10 +257,8 @@ export function placeBoats(record, context) {
       const candidates = slots.filter(slot => slot.kind === kind)
         .map(slot => ({ slot, order: unitHash(record.edition + rule + slot.key) }))
         .sort((a, b) => a.order - b.order)
-      let placed = 0
-      for (const { slot } of candidates) {
-        if (placed >= target) break
-        const type = pick(rules[kind].mix, unitHash(record.edition + rule + 'type' + slot.key))
+      // A boat of a type at a slot, placed if it fits there, and, under way, if it has a route.
+      const place = (slot, type) => {
         const { lengthM, beamM } = size(type)
         // A moored boat lies along its bank; one under way keeps to the middle of a rio, to its lane on a canal, or out on
         // open water.
@@ -270,35 +268,86 @@ export function placeBoats(record, context) {
         const x = slot.x + slot.normal[0] * out
         const y = slot.y + slot.normal[1] * out
         // A boat moored on a bend would cross it: the bank must run straight along the boat's length.
-        if (!water(x, y)) continue
+        if (!water(x, y)) return false
         const heading = Math.atan2(slot.tangent[0], slot.tangent[1]) / radians
         const bearing = heading + (unitHash(record.edition + 'bow' + slot.key) < 0.5 ? 0 : 180)
         let id = `${record.edition}-${rule === 'moored' ? 'm' : 'w'}-${Math.floor(unitHash(slot.key + rule) * 36 ** 6).toString(36).padStart(6, '0')}`
         while (ids.has(id)) id += 'x'
         const boat = make(id, type, x, y, bearing, rule === 'moored' ? 'moored' : 'under-way', slot.area, 0, kind)
-        if (rule === 'moored' && !straightBank(slot, lengthM, water)) continue
-        if (footprint([boat.x, boat.y], boat.bearing, boat.length, boat.beam).some(([px, py]) => yard(px, py))) continue
+        if (rule === 'moored' && !straightBank(slot, lengthM, water)) return false
+        if (footprint([boat.x, boat.y], boat.bearing, boat.length, boat.beam).some(([px, py]) => yard(px, py))) return false
         // Ships keep to the deep channels; only small boats cross the flats.
         if (rule === 'underWay' && keeled.includes(size(type).hull) &&
-          !footprint([boat.x, boat.y], boat.bearing, boat.length, boat.beam).every(([px, py]) => deep(px, py))) continue
-        if (!fits(boat)) continue
+          !footprint([boat.x, boat.y], boat.bearing, boat.length, boat.beam).every(([px, py]) => deep(px, py))) return false
+        if (!fits(boat)) return false
         // A boat under way with nowhere to go is not placed: the next place is tried instead.
         if (rule === 'underWay' && routed) {
           const route = routeBoat(size(type), boat, context, fleet, claims)
-          if (!route) continue
+          if (!route) return false
           routes[id] = route
         }
         fleet.add(boat)
         ids.add(id)
-        placed++
+        return true
+      }
+      let placed = 0
+      let types
+      if (rule === 'underWay' && routed) {
+        // Boats that move keep to the record's mix: each type has its quota, and the types that need the widest water
+        // go first, so that the small boats do not take it from them. Each tries every place in turn until its quota
+        // is met; a type that finds too few places stays short, and its shortfall passes to no other type.
+        types = quotas(rules[kind].mix, target)
+        const taken = new Set()
+        for (const type of Object.keys(types).sort((a, b) => widestFirst(size(a), size(b)))) {
+          for (const { slot } of candidates) {
+            if (types[type][0] >= types[type][1]) break
+            if (taken.has(slot) || !place(slot, type)) continue
+            taken.add(slot)
+            types[type][0]++
+          }
+          placed += types[type][0]
+        }
+      } else {
+        for (const { slot } of candidates) {
+          if (placed >= target) break
+          if (place(slot, pick(rules[kind].mix, unitHash(record.edition + rule + 'type' + slot.key)))) placed++
+        }
       }
       stats[rule] ??= {}
       stats[rule][kind] = rule === 'moored' ? Math.round(lengths[kind]) : target
       stats[rule][kind + 'Placed'] = placed
+      if (types) stats[rule][kind + 'Types'] = types
     }
   }
   if (routed) stats.routes = routeStats(fleet.boats, routes)
   return { boats: fleet.boats, stats, routes }
+}
+
+/**
+ * Each type's quota of `count` boats, as [placed, quota], by its share of the mix: the running total of the shares,
+ * rounded, so that the quotas add up to the count. @param {Record<string, number>} mix @param {number} count
+ */
+function quotas(mix, count) {
+  let sum = 0
+  return Object.fromEntries(Object.entries(mix).map(([type, share]) => {
+    const from = Math.round(sum * count)
+    sum += share
+    return [type, [0, Math.round(sum * count) - from]]
+  }))
+}
+
+/**
+ * Orders two types under way by the water they need, the widest first: the breadth of their plan, oars and all, both
+ * ways along a route, then its reach from the centre, which a turn sweeps. @param {any} a @param {any} b
+ */
+function widestFirst(a, b) {
+  const room = form => {
+    const [astern, ahead, starboard, port] = underWayPlan(form)
+    const [long, wide] = [Math.max(-astern, ahead), Math.max(-starboard, port)]
+    return [wide, Math.hypot(long, wide)]
+  }
+  const [[wideA, reachA], [wideB, reachB]] = [room(a), room(b)]
+  return wideB - wideA || reachB - reachA
 }
 
 /** Whether the bank stays straight and close along a moored boat's length: the water's edge lies within a metre of
@@ -482,8 +531,10 @@ function routeBoat(form, boat, context, fleet, claims, slack = walkSlack) {
   const ways = astern === -bow && starboard === -port ? [0] : [0, 180]
   const posed = ([x, y, bearing]) => holds([x, y], plan([x, y], bearing, 0), unclaimed)
   // The route is walked with the boat a little larger all round, so that the runtime's poses, which look along a chord
-  // over the boat's length rather than along each segment, keep clear as well.
-  const fits = (point, bearing) => ways.every(way => holds(point, plan(point, bearing + way, slack), unclaimed))
+  // over the boat's length rather than along each segment, keep clear as well; and as the box about its centre that
+  // holds its plan either way, which the runtime's poses are then read against both ways.
+  const [reach, breadth] = [Math.max(-astern, bow) + slack, Math.max(-starboard, port) + slack]
+  const fits = ([x, y], bearing) => holds([x, y], { x, y, bearing, length: 2 * reach, beam: 2 * breadth }, unclaimed)
   const turns = (point, heading) => turnings.every(turn => fits(point, heading + turn))
   // At a vertex the hull swings from the heading of one segment to that of the next, read every 5° or less.
   const swings = (point, from, to) => {

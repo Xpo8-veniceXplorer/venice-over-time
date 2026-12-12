@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import test from 'node:test'
 import {
   animateMinZoom, boatDetail, boatPose, boatRoute, boatSpeed, boatsAnimate, highDetailMinZoom, highDetailReachM, minAnimatedRate,
-  rowingInfluence, swayShare, tooSlowToAnimate,
+  rowingInfluence, slowFrames, swayShare, tooSlowToAnimate,
 } from '../src/boat-motion.js'
 
 // A route with a right-angled bend and a dog-leg, the clearance narrowing round the bend.
@@ -154,11 +154,28 @@ test('a boat draws its full mesh only near the centre of a close view', () => {
 })
 
 test('boats keep still on a device that cannot draw them often enough once the map has settled', () => {
-  const every = (/** @type {number} */ ms, /** @type {number} */ until) => Array.from({ length: Math.floor(until / ms) }, (_, i) => (i + 1) * ms)
+  const every = (/** @type {number} */ ms, /** @type {number} */ from, /** @type {number} */ until) =>
+    Array.from({ length: Math.floor((until - from) / ms) }, (_, i) => from + (i + 1) * ms)
+  /** Whether a trace of frame times stops the boats at any of its frames, judging the frames drawn so far each time. */
+  const trips = (/** @type {number[]} */ trace) =>
+    trace.some((_, i) => tooSlowToAnimate(trace.slice(Math.max(0, i + 1 - slowFrames), i + 1)))
   // A display drawing 60 times a second keeps them moving; software drawing 5 times a second stops them.
-  assert.equal(tooSlowToAnimate(every(1000 / 60, 2000), 2000, 0), false)
-  assert.equal(tooSlowToAnimate(every(200, 2000), 2000, 0), true)
-  // The first second after the map settles is not judged, nor a rate just at the limit.
-  assert.equal(tooSlowToAnimate(every(200, 900), 900, 0), false)
-  assert.equal(tooSlowToAnimate(every(1000 / minAnimatedRate, 2000).map(time => time - 1), 2000, 0), false)
+  assert.equal(trips(every(1000 / 60, 0, 9000)), false)
+  assert.equal(trips(every(200, 0, 9000)), true)
+  // Too few frames say nothing yet, and a rate just above the limit does not stop them.
+  assert.equal(tooSlowToAnimate(every(200, 0, 200 * (slowFrames - 1))), false)
+  assert.equal(trips(every(1000 / minAnimatedRate - 1, 0, 9000)), false)
+  // A device that keeps dropping frames, 50, 50 and 200 ms apart, draws ten a second and stops them.
+  const stuttering = every(300, 0, 9000).flatMap(time => [time - 250, time - 200, time])
+  assert.equal(trips(stuttering), true)
+  // A single long stall on a capable device, at 60 or at 15 frames a second, wherever it falls and however long, does
+  // not stop them.
+  for (const rate of [60, 15]) {
+    for (const stall of [1700, 4100, 10000]) {
+      for (const from of [500, 1000, 2000, 2500, 3000, 4000]) {
+        const stalled = [...every(1000 / rate, 0, from), ...every(1000 / rate, from + stall, from + stall + 6000)]
+        assert.equal(trips(stalled), false, `${rate} fps, a ${stall} ms stall at ${from} ms`)
+      }
+    }
+  }
 })

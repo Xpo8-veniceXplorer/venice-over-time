@@ -13,7 +13,7 @@ import { boatGeometry } from './boat-forms.js'
 import { boatEvidence, boatGrade, boatPlacement } from './boat-evidence.js'
 import {
   boatDetail, boatPose, boatRoute, boatSpeed, boatsAnimate, highDetailMinZoom, idShare, kelvinAngle, rowingInfluence,
-  swayFrequency, swayShare, tooSlowToAnimate,
+  slowFrames, swayFrequency, swayShare, tooSlowToAnimate,
 } from './boat-motion.js'
 import { boatEditionIds, loadBoatRecord } from './boat-records.js'
 import { gradeColors } from './grade-colors.js'
@@ -22,11 +22,25 @@ import { releasePath } from './release-path.js'
 
 const { MercatorCoordinate } = maplibregl
 
+// A device found too slow to draw the moving boats keeps them still for the rest of the page's life, in every edition.
+let slowDevice = false
+
+// Looking straight down, MapLibre sets its far plane barely beyond the map's ground, which would cut off the floors of
+// boats on the water below the quays. A boat's depth is kept just inside the far plane, which changes no other view.
+const farChunk = '#include <project_vertex>'
+/** @param {{vertexShader: string}} shader */
+function keepBeforeFar(shader) {
+  shader.vertexShader = shader.vertexShader.replace(farChunk, `${farChunk}
+gl_Position.z = min(gl_Position.z, 0.99999 * gl_Position.w);`)
+}
+
 // Vessels this long read from the whole city; smaller boats only within `smallBoatsReach` of the centre, from
-// `smallBoatsMinZoom`, as a gondola is under a pixel wide below it.
+// `smallBoatsMinZoom`, as a gondola is under a pixel wide below it. Either is drawn only within this many metres of
+// the view, enough for the longest vessel lying across its edge.
 export const largeBoatM = 20
 export const smallBoatsMinZoom = 15.5
 export const smallBoatsReach = 700
+const viewMarginM = 60
 
 /** Whether an edition has boats to draw. @param {string} eraId */
 export const hasBoats = eraId => boatEditionIds.includes(eraId)
@@ -54,7 +68,7 @@ const strokeStart = Object.assign(new Mesh(), { morphTargetInfluences: [0] })
 
 /**
  * Float the edition's boats at the water's level, below the quays.
- * @param {Pick<import('maplibre-gl').Map, 'getCenter' | 'getZoom' | 'on' | 'off' | 'triggerRepaint'>} map
+ * @param {Pick<import('maplibre-gl').Map, 'getBounds' | 'getCenter' | 'getZoom' | 'on' | 'off' | 'triggerRepaint'>} map
  * @param {import('three').Scene} scene
  * @param {string} eraId
  * @param {import('maplibre-gl').MercatorCoordinate} origin
@@ -126,10 +140,11 @@ ${rockChunks[1]}`)
       .replace(rockChunks[2], `transformed = boatRock * transformed;
 transformed.z += boatSway.y * ${heaveM} * sin(boatPhase);
 ${rockChunks[2]}`)
+    keepBeforeFar(shader)
   }
   // Matte finishes and the glossy lacquer and ironwork; one plain material in an inspection.
   const materials = () => {
-    if (grade) return new MeshStandardMaterial({ roughness: 1 })
+    if (grade) return Object.assign(new MeshStandardMaterial({ roughness: 1 }), { onBeforeCompile: keepBeforeFar })
     return [0.85, 0.3].map(roughness => Object.assign(new MeshStandardMaterial({ vertexColors: true, roughness, metalness: 0 }),
       { onBeforeCompile: rock }))
   }
@@ -205,7 +220,8 @@ ${rockChunks[2]}`)
   const moverCount = groups.reduce((sum, { movers }) => sum + movers.length, 0)
   const wakes = moverCount && !grade ? [kelvinWake(), sternWash()].map(texture => {
     const mesh = new InstancedMesh(new PlaneGeometry(1, 1).translate(-0.5, 0, 0),
-      new MeshBasicMaterial({ map: texture, transparent: true, depthWrite: false, blending: AdditiveBlending }), moverCount)
+      Object.assign(new MeshBasicMaterial({ map: texture, transparent: true, depthWrite: false, blending: AdditiveBlending }),
+        { onBeforeCompile: keepBeforeFar }), moverCount)
     mesh.setColorAt(0, foam)
     mesh.count = 0
     mesh.visible = false
@@ -261,9 +277,13 @@ ${rockChunks[2]}`)
     if (mesh.morphTexture) mesh.morphTexture.needsUpdate = true
   }
 
-  let view = { zoom: 0, near: false, x: 0, y: 0, metre: 1 }
-  /** The detail a boat at a scene point shows at, or none beyond the small boats' reach. @param {boolean} large @param {number} x @param {number} y */
+  let view = { zoom: 0, near: false, x: 0, y: 0, metre: 1, west: 0, south: 0, east: 0, north: 0 }
+  /**
+   * The detail a boat at a scene point shows at, or none outside the view or beyond the small boats' reach.
+   * @param {boolean} large @param {number} x @param {number} y
+   */
   function detailAt(large, x, y) {
+    if (x < view.west || x > view.east || y < view.south || y > view.north) return
     const distance = Math.hypot(x - view.x, y - view.y) / view.metre
     if (!large && !(view.near && distance <= smallBoatsReach)) return
     return boatDetail(view.zoom, distance)
@@ -324,12 +344,17 @@ ${rockChunks[2]}`)
     const zoom = map.getZoom()
     const center = map.getCenter()
     const near = zoom >= smallBoatsMinZoom
-    const key = near ? `${center.lng.toFixed(6)},${center.lat.toFixed(6)},${zoom >= highDetailMinZoom}` : 'far'
+    const bounds = map.getBounds()
+    const key = [center.lng, center.lat, ...bounds.toArray().flat()].map(value => value.toFixed(6)).join() +
+      (zoom >= highDetailMinZoom) + near
     if (key !== last) {
       last = key
       const anchor = MercatorCoordinate.fromLngLat(center)
       const [x, y] = scenePoint(center.lng, center.lat)
-      view = { zoom, near, x, y, metre: anchor.meterInMercatorCoordinateUnits() / scale }
+      const metre = anchor.meterInMercatorCoordinateUnits() / scale
+      const [west, south] = scenePoint(bounds.getWest(), bounds.getSouth()).map(value => value - viewMarginM * metre)
+      const [east, north] = scenePoint(bounds.getEast(), bounds.getNorth()).map(value => value + viewMarginM * metre)
+      view = { zoom, near, x, y, metre, west, south, east, north }
       for (const group of groups) placeStill(group)
       placeMovers()
       map.triggerRepaint()
@@ -344,28 +369,26 @@ ${rockChunks[2]}`)
   // MapLibre draws only on demand, so the boats ask for each frame while they animate. While it loads or the camera
   // moves it draws anyway and the boats move with its frames, asking for none of their own so as never to slow a load.
   let settled = false
-  let settledAt = 0
-  // When this device draws the city too slowly for the boats to move, they keep still until the scene reloads.
-  let slow = false
   /** @type {number[]} */
   const frames = []
   const settle = () => {
     if (settled) return
     settled = true
-    settledAt = performance.now()
     frames.length = 0
   }
   const unsettle = () => {
     settled = false
   }
   function gate() {
-    const animate = !slow && boatsAnimate({
+    const animate = !slowDevice && boatsAnimate({
       grade: Boolean(grade), reducedMotion: Boolean(reducedMotion?.matches), hidden: document.hidden, zoom: map.getZoom(),
     })
     if (animate === running) return
     running = animate
     if (running) {
+      // Time spent still, as behind a hidden tab, says nothing of how fast the device draws: measure afresh.
       lastFrame = nextFrame = performance.now()
+      frames.length = 0
       frame = requestAnimationFrame(tick)
     } else {
       cancelAnimationFrame(frame)
@@ -379,9 +402,9 @@ ${rockChunks[2]}`)
     frame = requestAnimationFrame(tick)
     if (settled) {
       frames.push(now)
-      while (frames[0] <= now - 1000) frames.shift()
-      if (tooSlowToAnimate(frames, now, settledAt)) {
-        slow = true
+      if (frames.length > slowFrames) frames.shift()
+      if (tooSlowToAnimate(frames)) {
+        slowDevice = true
         gate()
         return
       }

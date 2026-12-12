@@ -4,7 +4,7 @@ import { editions } from '../src/catalog.js'
 import { timelinePositions } from '../src/timeline.js'
 
 const earlyIds = ['421', 'c540', 'c700', 'c840', 'c1000', 'c1100', 'c1200', 'c1346']
-const editionIds = [...earlyIds, '1500', 'c1729', '1846', 'c1863', 'c1886', '1913', '1997', 'today']
+const editionIds = [...earlyIds, '1500', 'c1600', 'c1729', '1846', 'c1863', 'c1886', '1913', '1997', 'today']
 const churchReadings = ['cattaneo', 'forlati', 'dorigo', 'herzner']
 // The slider places each edition by its year on a 0–1000 track.
 const stops = timelinePositions(editions('en').map(era => era.year)).map(stop => String(Math.round(stop * 1000)))
@@ -109,7 +109,7 @@ for (const [locale, t] of Object.entries(locales)) {
       await expectCamera(page, camera)
     })
 
-    test('selects all sixteen dates and keeps late city assets out of the eight early scenes', async ({ page }) => {
+    test('offers comparison at every historical date and keeps late city assets out of the eight early scenes', async ({ page }) => {
       test.setTimeout(120_000)
       const lateAssets = []
       const errors = []
@@ -138,6 +138,7 @@ for (const [locale, t] of Object.entries(locales)) {
         await test.step(id, async () => {
           await date.selectOption(id)
           await expect(date).toHaveValue(id)
+          await expect(page.locator('#split-today')).toBeVisible({ visible: id !== 'today' })
           await expect(page.locator(`[data-era="${id}"]`)).toHaveAttribute('aria-pressed', 'true')
           await expect(page.locator('#scrub')).toHaveValue(stops[index])
           expect(params(page).get('era')).toBe(id)
@@ -239,13 +240,14 @@ for (const [locale, t] of Object.entries(locales)) {
 
     test('shares and reopens a lagoon camera before and after comparing with Today', async ({ page, context }, testInfo) => {
       await context.grantPermissions(['clipboard-read', 'clipboard-write'])
-      const initialCamera = '12.41870,45.49621,13.25,35.0,15.0'
+      // Torcello itself now opens the 3D split. Centre just beyond the model to exercise the map fallback.
+      const initialCamera = '12.41870,45.50621,13.25,35.0,15.0'
       await page.goto(`${t.path}?era=c840&view=3d&place=${torcello}&water=high&reading=dorigo&cam=${initialCamera}`)
       await expectScene(page)
       await expectCamera(page, initialCamera)
       await expect(page.locator('#story h2')).toHaveText('Torcello')
       await page.locator('[data-camera="right"]').click()
-      const camera = '12.41870,45.49621,13.25,35.0,30.0'
+      const camera = '12.41870,45.50621,13.25,35.0,30.0'
       await expectCamera(page, camera)
       await expectScene(page)
 

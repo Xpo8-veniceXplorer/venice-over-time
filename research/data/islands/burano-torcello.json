@@ -227,6 +227,42 @@
               ]
             ]
           }
+        },
+        {
+          "id": "torcello-baptistery-site",
+          "kind": "land",
+          "label": {
+            "en": "Torcello · Ground on the baptistery site",
+            "it": "Torcello · Terreno sul sito del battistero"
+          },
+          "note": {
+            "en": "In front of the cathedral the modern base map draws the excavated site of the baptistery of San Giovanni as a kerbed pond: OpenStreetMap way 1563057420, mapped as water on 28 September 2026. The baptistery stood there, in front of the church, and the Enciclopedia Italiana of 1937 describes its remains there, with no mention of water. No source registered here gives open water on the site at this date, so it is ground: the pond’s outline, widened by 1.5 m to cover the base map’s kerb (C). The baptistery’s state at this date, standing or in ruins, is not recorded, so no building is drawn.",
+            "it": "Davanti alla cattedrale la base moderna disegna come uno stagno bordato il sito scavato del battistero di San Giovanni: l’elemento OpenStreetMap 1563057420, cartografato come acqua il 28 settembre 2026. Il battistero sorgeva lì, davanti alla chiesa, e l’Enciclopedia Italiana del 1937 ne descrive i resti in quel punto, senza menzionare acqua. Nessuna fonte registrata qui dà acqua libera sul sito a questa data, perciò è terra: la sagoma dello stagno, allargata di 1,5 m per coprire il bordo della base (C). Lo stato del battistero a questa data, in piedi o in rovina, non è documentato, perciò non si disegna alcun edificio."
+          },
+          "grades": {
+            "position": "C",
+            "footprint": "C",
+            "height": "N",
+            "roof": "N",
+            "appearance": "C",
+            "date": "C"
+          },
+          "geometry": {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [12.4189628, 45.4983951],
+                [12.41902, 45.4984202],
+                [12.4190345, 45.4984608],
+                [12.4190057, 45.4984961],
+                [12.4189485, 45.4985111],
+                [12.4188914, 45.4984911],
+                [12.4188697, 45.4984505],
+                [12.4188984, 45.4984102],
+                [12.4189628, 45.4983951]
+              ]
+            ]
+          }
         }
       ],
       "landmarks": {
@@ -280,11 +316,21 @@
           "id": "mase-orthophoto-1994-1998",
           "title": "MASE national orthophoto, black and white, 1994–1998 (WMS, layer OI.ORTOIMMAGINI.1994.32)",
           "url": "https://wms.pcn.minambiente.it/ogc?map=/ms_ogc/WMS_v1.3/raster/ortofoto_bn_94.map&service=WMS&request=GetCapabilities&version=1.3.0"
+        },
+        {
+          "id": "osm-torcello-baptistery",
+          "title": "OpenStreetMap, Battistero di San Giovanni, Torcello (way 1563057420)",
+          "url": "https://www.openstreetmap.org/way/1563057420"
+        },
+        {
+          "id": "forlati-brunetti-1937-torcello",
+          "title": "Forlati and Brunetti, Torcello, Enciclopedia Italiana (1937)",
+          "url": "https://www.treccani.it/enciclopedia/torcello_(Enciclopedia-Italiana)/"
         }
       ],
       "note": {
-        "en": "The woodcut of 1500 draws Burano, Mazzorbo and Torcello only at the horizon, with the bell towers of Burano and Mazzorbo and a tower beside the TORCELLO inscription, and no plan of the northern islands of this date was found. Santa Caterina of Mazzorbo, rebuilt in 1283–1291, stands on its present outline; its bell tower, which the survey takes into the church’s footprint, is cut from it and modelled on its own. Ordinary buildings are held, as the register holds them: none is drawn as an individual outline without open dated evidence. San Martino and its bell tower, Santa Caterina’s bell tower and the Torcello cathedral, its bell tower and Santa Fosca are modelled sites with their own records. San Martino’s church of 1500 is undescribed, so it has no footprint. The continuation of the Mazzorbo canal dug in 1927, which split the island of Santa Caterina and cut off an uninhabited islet (Wikipedia, Mazzorbo), is land: the channel is traced on the 1994–1998 orthophoto and closed straight across its mouths (C).",
-        "it": "La xilografia del 1500 disegna Burano, Mazzorbo e Torcello solo all’orizzonte, con i campanili di Burano e di Mazzorbo e una torre accanto alla scritta TORCELLO, e non si è trovata alcuna pianta delle isole settentrionali di questa data. Santa Caterina di Mazzorbo, ricostruita nel 1283–1291, sta sulla sagoma attuale; il campanile, che il rilievo include nell’impronta della chiesa, ne è tolto e modellato a sé. Gli edifici ordinari sono sospesi, come li sospende il registro: nessuno è disegnato come sagoma singola senza una prova datata aperta. San Martino con il suo campanile, il campanile di Santa Caterina e la cattedrale di Torcello con il campanile e Santa Fosca sono siti modellati con schede proprie. La chiesa di San Martino del 1500 non è descritta, perciò non ha sagoma. La prosecuzione del canale di Mazzorbo scavata nel 1927, che divise l’isola di Santa Caterina e staccò un isolotto disabitato (Wikipedia, Mazzorbo), è terra: il canale è ricalcato sull’ortofoto del 1994–1998 e chiuso in linea retta alle due bocche (C)."
+        "en": "The woodcut of 1500 draws Burano, Mazzorbo and Torcello only at the horizon, with the bell towers of Burano and Mazzorbo and a tower beside the TORCELLO inscription, and no plan of the northern islands of this date was found. Santa Caterina of Mazzorbo, rebuilt in 1283–1291, stands on its present outline; its bell tower, which the survey takes into the church’s footprint, is cut from it and modelled on its own. Ordinary buildings are held, as the register holds them: none is drawn as an individual outline without open dated evidence. At Torcello the Palazzo del Consiglio, of the 14th century, and the Palazzo dell’Archivio, whose loggia is of the 11th–12th century, stood on the square, but they are not drawn: no source of this date describes or depicts the square, where the Palazzo Pretorio, gone by 1871, also stood between them. They are drawn from 1846, when the 1847 guide and Ruskin describe them. San Martino and its bell tower, Santa Caterina’s bell tower and the Torcello cathedral, its bell tower and Santa Fosca are modelled sites with their own records. San Martino’s church of 1500 is undescribed, so it has no footprint. The continuation of the Mazzorbo canal dug in 1927, which split the island of Santa Caterina and cut off an uninhabited islet (Wikipedia, Mazzorbo), is land: the channel is traced on the 1994–1998 orthophoto and closed straight across its mouths (C). In front of the Torcello cathedral the base map’s pond on the excavated baptistery site (OpenStreetMap way 1563057420, mapped as water in 2026) is ground: no source gives open water there at this date.",
+        "it": "La xilografia del 1500 disegna Burano, Mazzorbo e Torcello solo all’orizzonte, con i campanili di Burano e di Mazzorbo e una torre accanto alla scritta TORCELLO, e non si è trovata alcuna pianta delle isole settentrionali di questa data. Santa Caterina di Mazzorbo, ricostruita nel 1283–1291, sta sulla sagoma attuale; il campanile, che il rilievo include nell’impronta della chiesa, ne è tolto e modellato a sé. Gli edifici ordinari sono sospesi, come li sospende il registro: nessuno è disegnato come sagoma singola senza una prova datata aperta. A Torcello il palazzo del Consiglio, del Trecento, e il palazzo dell’Archivio, la cui loggia è dell’XI–XII secolo, sorgevano sulla piazza, ma non sono disegnati: nessuna fonte di questa data descrive o raffigura la piazza, dove fra i due sorgeva anche il palazzo Pretorio, scomparso entro il 1871. Sono disegnati dal 1846, quando li descrivono la guida del 1847 e Ruskin. San Martino con il suo campanile, il campanile di Santa Caterina e la cattedrale di Torcello con il campanile e Santa Fosca sono siti modellati con schede proprie. La chiesa di San Martino del 1500 non è descritta, perciò non ha sagoma. La prosecuzione del canale di Mazzorbo scavata nel 1927, che divise l’isola di Santa Caterina e staccò un isolotto disabitato (Wikipedia, Mazzorbo), è terra: il canale è ricalcato sull’ortofoto del 1994–1998 e chiuso in linea retta alle due bocche (C). Davanti alla cattedrale di Torcello lo stagno della base sul sito scavato del battistero (elemento OpenStreetMap 1563057420, cartografato come acqua nel 2026) è terra: nessuna fonte vi dà acqua libera a questa data."
       }
     },
     "c1729": {
@@ -329,6 +375,42 @@
                 [12.403078, 45.485924],
                 [12.402778, 45.485687],
                 [12.402621, 45.4863]
+              ]
+            ]
+          }
+        },
+        {
+          "id": "torcello-baptistery-site",
+          "kind": "land",
+          "label": {
+            "en": "Torcello · Ground on the baptistery site",
+            "it": "Torcello · Terreno sul sito del battistero"
+          },
+          "note": {
+            "en": "In front of the cathedral the modern base map draws the excavated site of the baptistery of San Giovanni as a kerbed pond: OpenStreetMap way 1563057420, mapped as water on 28 September 2026. The baptistery stood there, in front of the church, and the Enciclopedia Italiana of 1937 describes its remains there, with no mention of water. No source registered here gives open water on the site at this date, so it is ground: the pond’s outline, widened by 1.5 m to cover the base map’s kerb (C). The baptistery’s state at this date, standing or in ruins, is not recorded, so no building is drawn.",
+            "it": "Davanti alla cattedrale la base moderna disegna come uno stagno bordato il sito scavato del battistero di San Giovanni: l’elemento OpenStreetMap 1563057420, cartografato come acqua il 28 settembre 2026. Il battistero sorgeva lì, davanti alla chiesa, e l’Enciclopedia Italiana del 1937 ne descrive i resti in quel punto, senza menzionare acqua. Nessuna fonte registrata qui dà acqua libera sul sito a questa data, perciò è terra: la sagoma dello stagno, allargata di 1,5 m per coprire il bordo della base (C). Lo stato del battistero a questa data, in piedi o in rovina, non è documentato, perciò non si disegna alcun edificio."
+          },
+          "grades": {
+            "position": "C",
+            "footprint": "C",
+            "height": "N",
+            "roof": "N",
+            "appearance": "C",
+            "date": "C"
+          },
+          "geometry": {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [12.4189628, 45.4983951],
+                [12.41902, 45.4984202],
+                [12.4190345, 45.4984608],
+                [12.4190057, 45.4984961],
+                [12.4189485, 45.4985111],
+                [12.4188914, 45.4984911],
+                [12.4188697, 45.4984505],
+                [12.4188984, 45.4984102],
+                [12.4189628, 45.4983951]
               ]
             ]
           }
@@ -400,11 +482,21 @@
           "id": "mase-orthophoto-1994-1998",
           "title": "MASE national orthophoto, black and white, 1994–1998 (WMS, layer OI.ORTOIMMAGINI.1994.32)",
           "url": "https://wms.pcn.minambiente.it/ogc?map=/ms_ogc/WMS_v1.3/raster/ortofoto_bn_94.map&service=WMS&request=GetCapabilities&version=1.3.0"
+        },
+        {
+          "id": "osm-torcello-baptistery",
+          "title": "OpenStreetMap, Battistero di San Giovanni, Torcello (way 1563057420)",
+          "url": "https://www.openstreetmap.org/way/1563057420"
+        },
+        {
+          "id": "forlati-brunetti-1937-torcello",
+          "title": "Forlati and Brunetti, Torcello, Enciclopedia Italiana (1937)",
+          "url": "https://www.treccani.it/enciclopedia/torcello_(Enciclopedia-Italiana)/"
         }
       ],
       "note": {
-        "en": "No survey of the islands of about 1729 was found; the Tironi–Sandi views of about 1779 show silhouettes, not outlines. Santa Caterina of Mazzorbo, rebuilt in 1283–1291, stands on its present outline; its bell tower, which the survey takes into the church’s footprint, is cut from it and modelled on its own. The Cappuccine church of Santa Maria delle Grazie, built in 1533, stands on its present outline. Ordinary buildings are held, as the register holds them: none is drawn as an individual outline without open dated evidence. Nor is any drawn at block scale: Paoletti’s statement that Burano always remained very populous gives no boundary, and the row of houses on the water that the Tironi–Sandi view of Mazzorbo draws about 1779 cannot be placed or bounded until the view is fitted. San Martino and its bell tower, Santa Caterina’s bell tower and the Torcello cathedral, its bell tower and Santa Fosca are modelled sites with their own records. The churches and convents suppressed in 1806–1810 still stood, but their sites are not established, so they are not drawn. The continuation of the Mazzorbo canal dug in 1927, which split the island of Santa Caterina and cut off an uninhabited islet (Wikipedia, Mazzorbo), is land: the channel is traced on the 1994–1998 orthophoto and closed straight across its mouths (C).",
-        "it": "Non si è trovato alcun rilievo delle isole del 1729 circa; le vedute Tironi–Sandi del 1779 circa mostrano profili, non sagome. Santa Caterina di Mazzorbo, ricostruita nel 1283–1291, sta sulla sagoma attuale; il campanile, che il rilievo include nell’impronta della chiesa, ne è tolto e modellato a sé. La chiesa delle Cappuccine, Santa Maria delle Grazie, costruita nel 1533, sta sulla sagoma attuale. Gli edifici ordinari sono sospesi, come li sospende il registro: nessuno è disegnato come sagoma singola senza una prova datata aperta. Né alcuno è disegnato alla scala degli isolati: l’affermazione di Paoletti che Burano si conservò sempre popolatissima non dà un limite, e la fila di case sull’acqua che la veduta Tironi–Sandi di Mazzorbo disegna verso il 1779 non si può collocare né delimitare finché la veduta non è adattata. San Martino con il suo campanile, il campanile di Santa Caterina e la cattedrale di Torcello con il campanile e Santa Fosca sono siti modellati con schede proprie. Le chiese e i conventi soppressi nel 1806–1810 erano ancora in piedi, ma i loro siti non sono accertati, perciò non sono disegnati. La prosecuzione del canale di Mazzorbo scavata nel 1927, che divise l’isola di Santa Caterina e staccò un isolotto disabitato (Wikipedia, Mazzorbo), è terra: il canale è ricalcato sull’ortofoto del 1994–1998 e chiuso in linea retta alle due bocche (C)."
+        "en": "No survey of the islands of about 1729 was found; the Tironi–Sandi views of about 1779 show silhouettes, not outlines. Santa Caterina of Mazzorbo, rebuilt in 1283–1291, stands on its present outline; its bell tower, which the survey takes into the church’s footprint, is cut from it and modelled on its own. The Cappuccine church of Santa Maria delle Grazie, built in 1533, stands on its present outline. Ordinary buildings are held, as the register holds them: none is drawn as an individual outline without open dated evidence. Nor is any drawn at block scale: Paoletti’s statement that Burano always remained very populous gives no boundary, and the row of houses on the water that the Tironi–Sandi view of Mazzorbo draws about 1779 cannot be placed or bounded until the view is fitted. At Torcello the Palazzo del Consiglio, of the 14th century, and the Palazzo dell’Archivio, whose loggia is of the 11th–12th century, stood on the square, but they are not drawn: no source of this date describes the square, where the Palazzo Pretorio, gone by 1871, also stood between them, and the Tironi–Sandi view of Torcello of about 1779 is not fitted. They are drawn from 1846, when the 1847 guide and Ruskin describe them. San Martino and its bell tower, Santa Caterina’s bell tower and the Torcello cathedral, its bell tower and Santa Fosca are modelled sites with their own records. The churches and convents suppressed in 1806–1810 still stood, but their sites are not established, so they are not drawn. The continuation of the Mazzorbo canal dug in 1927, which split the island of Santa Caterina and cut off an uninhabited islet (Wikipedia, Mazzorbo), is land: the channel is traced on the 1994–1998 orthophoto and closed straight across its mouths (C). In front of the Torcello cathedral the base map’s pond on the excavated baptistery site (OpenStreetMap way 1563057420, mapped as water in 2026) is ground: no source gives open water there at this date.",
+        "it": "Non si è trovato alcun rilievo delle isole del 1729 circa; le vedute Tironi–Sandi del 1779 circa mostrano profili, non sagome. Santa Caterina di Mazzorbo, ricostruita nel 1283–1291, sta sulla sagoma attuale; il campanile, che il rilievo include nell’impronta della chiesa, ne è tolto e modellato a sé. La chiesa delle Cappuccine, Santa Maria delle Grazie, costruita nel 1533, sta sulla sagoma attuale. Gli edifici ordinari sono sospesi, come li sospende il registro: nessuno è disegnato come sagoma singola senza una prova datata aperta. Né alcuno è disegnato alla scala degli isolati: l’affermazione di Paoletti che Burano si conservò sempre popolatissima non dà un limite, e la fila di case sull’acqua che la veduta Tironi–Sandi di Mazzorbo disegna verso il 1779 non si può collocare né delimitare finché la veduta non è adattata. A Torcello il palazzo del Consiglio, del Trecento, e il palazzo dell’Archivio, la cui loggia è dell’XI–XII secolo, sorgevano sulla piazza, ma non sono disegnati: nessuna fonte di questa data descrive la piazza, dove fra i due sorgeva anche il palazzo Pretorio, scomparso entro il 1871, e la veduta Tironi–Sandi di Torcello del 1779 circa non è adattata. Sono disegnati dal 1846, quando li descrivono la guida del 1847 e Ruskin. San Martino con il suo campanile, il campanile di Santa Caterina e la cattedrale di Torcello con il campanile e Santa Fosca sono siti modellati con schede proprie. Le chiese e i conventi soppressi nel 1806–1810 erano ancora in piedi, ma i loro siti non sono accertati, perciò non sono disegnati. La prosecuzione del canale di Mazzorbo scavata nel 1927, che divise l’isola di Santa Caterina e staccò un isolotto disabitato (Wikipedia, Mazzorbo), è terra: il canale è ricalcato sull’ortofoto del 1994–1998 e chiuso in linea retta alle due bocche (C). Davanti alla cattedrale di Torcello lo stagno della base sul sito scavato del battistero (elemento OpenStreetMap 1563057420, cartografato come acqua nel 2026) è terra: nessuna fonte vi dà acqua libera a questa data."
       }
     },
     "1846": {
@@ -454,107 +546,17 @@
               ]
             ]
           }
-        }
-      ],
-      "landmarks": {
-        "san-martino-bell-tower": "upright-angel",
-        "san-martino-burano": "rebuilt",
-        "santa-caterina-bell-tower": "dome",
-        "santa-fosca": "present",
-        "torcello-bell-tower": "present",
-        "torcello-cathedral": "present"
-      },
-      "grades": {
-        "position": "C",
-        "footprint": "C",
-        "height": "D",
-        "roof": "C",
-        "appearance": "D",
-        "date": "C"
-      },
-      "sources": [
-        {
-          "id": "wikipedia-santa-caterina-mazzorbo",
-          "title": "Wikipedia, Chiesa dei Santi Pietro e Caterina (Venezia)",
-          "url": "https://it.wikipedia.org/wiki/Chiesa_dei_Santi_Pietro_e_Caterina_(Venezia)"
         },
         {
-          "id": "osm-santa-caterina-mazzorbo",
-          "title": "OpenStreetMap, Santa Caterina, Mazzorbo (way 176654997)",
-          "url": "https://www.openstreetmap.org/way/176654997"
-        },
-        {
-          "id": "osm-santa-maria-delle-grazie-burano",
-          "title": "OpenStreetMap, Santa Maria delle Grazie (the Cappuccine), Burano (way 176657496)",
-          "url": "https://www.openstreetmap.org/way/176657496"
-        },
-        {
-          "id": "wikipedia-burano",
-          "title": "Wikipedia, Burano",
-          "url": "https://it.wikipedia.org/wiki/Burano"
-        },
-        {
-          "id": "osm-palazzo-del-consiglio-torcello",
-          "title": "OpenStreetMap, Palazzo del Consiglio, Torcello (way 176657628)",
-          "url": "https://www.openstreetmap.org/way/176657628"
-        },
-        {
-          "id": "osm-palazzo-dell-archivio-torcello",
-          "title": "OpenStreetMap, Palazzo dell’Archivio, Torcello (way 132932927)",
-          "url": "https://www.openstreetmap.org/way/132932927"
-        },
-        {
-          "id": "paoletti-1837-mazzorbo-burano",
-          "title": "Paoletti, Il fiore di Venezia, vol. I (1837), pp. 127–128",
-          "url": "https://archive.org/details/ilfioredivenezia01paol/page/n152/mode/2up"
-        },
-        {
-          "id": "venezia-e-le-sue-lagune-1847-burano",
-          "title": "Venezia e le sue lagune (1847), vol. II, part 2, pp. 507–509",
-          "url": "https://archive.org/details/veneziaelesuelag22corr/page/n538/mode/2up"
-        },
-        {
-          "id": "ruskin-stones-ii-torcello",
-          "title": "Ruskin, The Stones of Venice, vol. II (1853), ch. 2, p. 18",
-          "url": "https://www.lancaster.ac.uk/fass/ruskin/eSoV/texts/vol10/vol10p18.html"
-        },
-        {
-          "id": "wikipedia-mazzorbo",
-          "title": "Wikipedia, Mazzorbo",
-          "url": "https://it.wikipedia.org/wiki/Mazzorbo"
-        },
-        {
-          "id": "mase-orthophoto-1994-1998",
-          "title": "MASE national orthophoto, black and white, 1994–1998 (WMS, layer OI.ORTOIMMAGINI.1994.32)",
-          "url": "https://wms.pcn.minambiente.it/ogc?map=/ms_ogc/WMS_v1.3/raster/ortofoto_bn_94.map&service=WMS&request=GetCapabilities&version=1.3.0"
-        }
-      ],
-      "note": {
-        "en": "The cadastre sheets of the Burano group of 1841–1846 are restricted until the archive confirms that the clearance covers them (human-only action 30), so this edition rests on the 1837 and 1847 accounts: Burano dense and crowded with buildings, Mazzorbo mostly orchards, Torcello a few damaged buildings, two churches and the palaces on the square. Santa Caterina of Mazzorbo, rebuilt in 1283–1291, stands on its present outline; its bell tower, which the survey takes into the church’s footprint, is cut from it and modelled on its own. The Cappuccine church of Santa Maria delle Grazie, built in 1533, stands on its present outline. At Torcello the Palazzo del Consiglio and the Palazzo dell’Archivio stand on their present outlines on the square, as the 1847 guide and Ruskin describe them. Ordinary buildings are held, as the register holds them: none is drawn as an individual outline without open dated evidence. Nor is any drawn at block scale: the accounts of 1837 and 1847 call Burano crammed with buildings but give no boundary, no open dated plan bounds its built land, and when it reached today’s extent is not established. Mazzorbo’s scattered houses and Torcello’s few damaged buildings are placed by no source. San Martino and its bell tower, Santa Caterina’s bell tower and the Torcello cathedral, its bell tower and Santa Fosca are modelled sites with their own records. The continuation of the Mazzorbo canal dug in 1927, which split the island of Santa Caterina and cut off an uninhabited islet (Wikipedia, Mazzorbo), is land: the channel is traced on the 1994–1998 orthophoto and closed straight across its mouths (C).",
-        "it": "I fogli catastali del gruppo di Burano del 1841–1846 restano riservati finché l’archivio non conferma che l’autorizzazione li comprende (azione umana 30), perciò questa edizione si fonda sulle descrizioni del 1837 e del 1847: Burano densa e gremita di fabbriche, Mazzorbo soprattutto orti, Torcello pochi edifici guasti, due chiese e i palazzi sulla piazza. Santa Caterina di Mazzorbo, ricostruita nel 1283–1291, sta sulla sagoma attuale; il campanile, che il rilievo include nell’impronta della chiesa, ne è tolto e modellato a sé. La chiesa delle Cappuccine, Santa Maria delle Grazie, costruita nel 1533, sta sulla sagoma attuale. A Torcello il palazzo del Consiglio e il palazzo dell’Archivio stanno sulle sagome attuali sulla piazza, come li descrivono la guida del 1847 e Ruskin. Gli edifici ordinari sono sospesi, come li sospende il registro: nessuno è disegnato come sagoma singola senza una prova datata aperta. Né alcuno è disegnato alla scala degli isolati: le descrizioni del 1837 e del 1847 dicono Burano gremita di fabbriche ma non danno un limite, nessuna pianta datata aperta ne delimita il costruito, e non è accertato quando raggiunse l’estensione odierna. Le case sparse di Mazzorbo e i pochi edifici guasti di Torcello non sono collocati da alcuna fonte. San Martino con il suo campanile, il campanile di Santa Caterina e la cattedrale di Torcello con il campanile e Santa Fosca sono siti modellati con schede proprie. La prosecuzione del canale di Mazzorbo scavata nel 1927, che divise l’isola di Santa Caterina e staccò un isolotto disabitato (Wikipedia, Mazzorbo), è terra: il canale è ricalcato sull’ortofoto del 1994–1998 e chiuso in linea retta alle due bocche (C)."
-      }
-    },
-    "c1863": {
-      "keep": [
-        "island-ctrn-cde82aba-f223-4e7f-9ee2-2fdc1f3f5ff8",
-        "island-ctrn-1db151eb-2212-4ff3-9bb1-04bd96691831",
-        "island-ctrn-5fbd50c7-f5a2-426c-9761-9e4193820b99",
-        "island-ctrn-10df806f-99bd-439a-b4c4-69fadc474bd3"
-      ],
-      "height": {
-        "rule": "today"
-      },
-      "surfaces": [
-        {
-          "id": "mazzorbo-canal-before-1927",
+          "id": "torcello-baptistery-site",
           "kind": "land",
           "label": {
-            "en": "Mazzorbo · Santa Caterina’s island before the canal of 1927",
-            "it": "Mazzorbo · L’isola di Santa Caterina prima del canale del 1927"
+            "en": "Torcello · Ground on the baptistery site",
+            "it": "Torcello · Terreno sul sito del battistero"
           },
           "note": {
-            "en": "A continuation of the Mazzorbo canal dug in 1927 split the island of Santa Caterina and formed a third island, uninhabited and without bridges (Wikipedia, Mazzorbo). Before 1927 its line is land. The channel is traced on the national orthophoto of 1994–1998, between the islet’s embankment and the island’s shore, and closed straight across its two mouths, where the earlier shore is not recorded (C).",
-            "it": "Una prosecuzione del canale di Mazzorbo scavata nel 1927 divise l’isola di Santa Caterina e formò una terza isola, disabitata e senza ponti (Wikipedia, Mazzorbo). Prima del 1927 il suo tracciato è terra. Il canale è ricalcato sull’ortofoto nazionale del 1994–1998, fra l’argine dell’isolotto e la riva dell’isola, e chiuso in linea retta alle due bocche, dove la riva precedente non è documentata (C)."
+            "en": "In front of the cathedral the modern base map draws the excavated site of the baptistery of San Giovanni as a kerbed pond: OpenStreetMap way 1563057420, mapped as water on 28 September 2026. The baptistery stood there, in front of the church, and the Enciclopedia Italiana of 1937 describes its remains there, with no mention of water. No source registered here gives open water on the site at this date, so it is ground: the pond’s outline, widened by 1.5 m to cover the base map’s kerb (C). The baptistery’s state at this date, standing or in ruins, is not recorded, so no building is drawn.",
+            "it": "Davanti alla cattedrale la base moderna disegna come uno stagno bordato il sito scavato del battistero di San Giovanni: l’elemento OpenStreetMap 1563057420, cartografato come acqua il 28 settembre 2026. Il battistero sorgeva lì, davanti alla chiesa, e l’Enciclopedia Italiana del 1937 ne descrive i resti in quel punto, senza menzionare acqua. Nessuna fonte registrata qui dà acqua libera sul sito a questa data, perciò è terra: la sagoma dello stagno, allargata di 1,5 m per coprire il bordo della base (C). Lo stato del battistero a questa data, in piedi o in rovina, non è documentato, perciò non si disegna alcun edificio."
           },
           "grades": {
             "position": "C",
@@ -568,16 +570,15 @@
             "type": "Polygon",
             "coordinates": [
               [
-                [12.402621, 45.4863],
-                [12.404956, 45.487024],
-                [12.405316, 45.486814],
-                [12.404999, 45.486676],
-                [12.40451, 45.48651],
-                [12.404008, 45.486344],
-                [12.40357, 45.486191],
-                [12.403078, 45.485924],
-                [12.402778, 45.485687],
-                [12.402621, 45.4863]
+                [12.4189628, 45.4983951],
+                [12.41902, 45.4984202],
+                [12.4190345, 45.4984608],
+                [12.4190057, 45.4984961],
+                [12.4189485, 45.4985111],
+                [12.4188914, 45.4984911],
+                [12.4188697, 45.4984505],
+                [12.4188984, 45.4984102],
+                [12.4189628, 45.4983951]
               ]
             ]
           }
@@ -654,11 +655,194 @@
           "id": "mase-orthophoto-1994-1998",
           "title": "MASE national orthophoto, black and white, 1994–1998 (WMS, layer OI.ORTOIMMAGINI.1994.32)",
           "url": "https://wms.pcn.minambiente.it/ogc?map=/ms_ogc/WMS_v1.3/raster/ortofoto_bn_94.map&service=WMS&request=GetCapabilities&version=1.3.0"
+        },
+        {
+          "id": "osm-torcello-baptistery",
+          "title": "OpenStreetMap, Battistero di San Giovanni, Torcello (way 1563057420)",
+          "url": "https://www.openstreetmap.org/way/1563057420"
+        },
+        {
+          "id": "forlati-brunetti-1937-torcello",
+          "title": "Forlati and Brunetti, Torcello, Enciclopedia Italiana (1937)",
+          "url": "https://www.treccani.it/enciclopedia/torcello_(Enciclopedia-Italiana)/"
         }
       ],
       "note": {
-        "en": "The 1846 baseline carried forward: no survey or dated photograph of the islands of this date was found. Santa Caterina of Mazzorbo, rebuilt in 1283–1291, stands on its present outline; its bell tower, which the survey takes into the church’s footprint, is cut from it and modelled on its own. The Cappuccine church of Santa Maria delle Grazie, built in 1533, stands on its present outline. At Torcello the Palazzo del Consiglio and the Palazzo dell’Archivio stand on their present outlines on the square, as the 1847 guide and Ruskin describe them. Ordinary buildings are held, as the register holds them: none is drawn as an individual outline without open dated evidence. Nor is any drawn at block scale: the accounts of 1837 and 1847 call Burano crammed with buildings but give no boundary, no open dated plan bounds its built land, and when it reached today’s extent is not established. Mazzorbo’s scattered houses and Torcello’s few damaged buildings are placed by no source. San Martino and its bell tower, Santa Caterina’s bell tower and the Torcello cathedral, its bell tower and Santa Fosca are modelled sites with their own records. The friars returned to San Francesco del Deserto in 1858; no dated outline of the convent is registered, so it is not drawn. The continuation of the Mazzorbo canal dug in 1927, which split the island of Santa Caterina and cut off an uninhabited islet (Wikipedia, Mazzorbo), is land: the channel is traced on the 1994–1998 orthophoto and closed straight across its mouths (C).",
-        "it": "La base del 1846 riportata avanti: non si è trovato alcun rilievo né fotografia datata delle isole di questa data. Santa Caterina di Mazzorbo, ricostruita nel 1283–1291, sta sulla sagoma attuale; il campanile, che il rilievo include nell’impronta della chiesa, ne è tolto e modellato a sé. La chiesa delle Cappuccine, Santa Maria delle Grazie, costruita nel 1533, sta sulla sagoma attuale. A Torcello il palazzo del Consiglio e il palazzo dell’Archivio stanno sulle sagome attuali sulla piazza, come li descrivono la guida del 1847 e Ruskin. Gli edifici ordinari sono sospesi, come li sospende il registro: nessuno è disegnato come sagoma singola senza una prova datata aperta. Né alcuno è disegnato alla scala degli isolati: le descrizioni del 1837 e del 1847 dicono Burano gremita di fabbriche ma non danno un limite, nessuna pianta datata aperta ne delimita il costruito, e non è accertato quando raggiunse l’estensione odierna. Le case sparse di Mazzorbo e i pochi edifici guasti di Torcello non sono collocati da alcuna fonte. San Martino con il suo campanile, il campanile di Santa Caterina e la cattedrale di Torcello con il campanile e Santa Fosca sono siti modellati con schede proprie. I frati tornarono a San Francesco del Deserto nel 1858; non è registrata alcuna sagoma datata del convento, perciò non è disegnato. La prosecuzione del canale di Mazzorbo scavata nel 1927, che divise l’isola di Santa Caterina e staccò un isolotto disabitato (Wikipedia, Mazzorbo), è terra: il canale è ricalcato sull’ortofoto del 1994–1998 e chiuso in linea retta alle due bocche (C)."
+        "en": "The cadastre sheets of the Burano group of 1841–1846 are restricted until the archive confirms that the clearance covers them (human-only action 30), so this edition rests on the 1837 and 1847 accounts: Burano dense and crowded with buildings, Mazzorbo mostly orchards, Torcello a few damaged buildings, two churches and the palaces on the square. Santa Caterina of Mazzorbo, rebuilt in 1283–1291, stands on its present outline; its bell tower, which the survey takes into the church’s footprint, is cut from it and modelled on its own. The Cappuccine church of Santa Maria delle Grazie, built in 1533, stands on its present outline. At Torcello the Palazzo del Consiglio and the Palazzo dell’Archivio stand on their present outlines on the square, as the 1847 guide and Ruskin describe them. Ordinary buildings are held, as the register holds them: none is drawn as an individual outline without open dated evidence. Nor is any drawn at block scale: the accounts of 1837 and 1847 call Burano crammed with buildings but give no boundary, no open dated plan bounds its built land, and when it reached today’s extent is not established. Mazzorbo’s scattered houses and Torcello’s few damaged buildings are placed by no source. San Martino and its bell tower, Santa Caterina’s bell tower and the Torcello cathedral, its bell tower and Santa Fosca are modelled sites with their own records. The continuation of the Mazzorbo canal dug in 1927, which split the island of Santa Caterina and cut off an uninhabited islet (Wikipedia, Mazzorbo), is land: the channel is traced on the 1994–1998 orthophoto and closed straight across its mouths (C). In front of the Torcello cathedral the base map’s pond on the excavated baptistery site (OpenStreetMap way 1563057420, mapped as water in 2026) is ground: no source gives open water there at this date.",
+        "it": "I fogli catastali del gruppo di Burano del 1841–1846 restano riservati finché l’archivio non conferma che l’autorizzazione li comprende (azione umana 30), perciò questa edizione si fonda sulle descrizioni del 1837 e del 1847: Burano densa e gremita di fabbriche, Mazzorbo soprattutto orti, Torcello pochi edifici guasti, due chiese e i palazzi sulla piazza. Santa Caterina di Mazzorbo, ricostruita nel 1283–1291, sta sulla sagoma attuale; il campanile, che il rilievo include nell’impronta della chiesa, ne è tolto e modellato a sé. La chiesa delle Cappuccine, Santa Maria delle Grazie, costruita nel 1533, sta sulla sagoma attuale. A Torcello il palazzo del Consiglio e il palazzo dell’Archivio stanno sulle sagome attuali sulla piazza, come li descrivono la guida del 1847 e Ruskin. Gli edifici ordinari sono sospesi, come li sospende il registro: nessuno è disegnato come sagoma singola senza una prova datata aperta. Né alcuno è disegnato alla scala degli isolati: le descrizioni del 1837 e del 1847 dicono Burano gremita di fabbriche ma non danno un limite, nessuna pianta datata aperta ne delimita il costruito, e non è accertato quando raggiunse l’estensione odierna. Le case sparse di Mazzorbo e i pochi edifici guasti di Torcello non sono collocati da alcuna fonte. San Martino con il suo campanile, il campanile di Santa Caterina e la cattedrale di Torcello con il campanile e Santa Fosca sono siti modellati con schede proprie. La prosecuzione del canale di Mazzorbo scavata nel 1927, che divise l’isola di Santa Caterina e staccò un isolotto disabitato (Wikipedia, Mazzorbo), è terra: il canale è ricalcato sull’ortofoto del 1994–1998 e chiuso in linea retta alle due bocche (C). Davanti alla cattedrale di Torcello lo stagno della base sul sito scavato del battistero (elemento OpenStreetMap 1563057420, cartografato come acqua nel 2026) è terra: nessuna fonte vi dà acqua libera a questa data."
+      }
+    },
+    "c1863": {
+      "keep": [
+        "island-ctrn-cde82aba-f223-4e7f-9ee2-2fdc1f3f5ff8",
+        "island-ctrn-1db151eb-2212-4ff3-9bb1-04bd96691831",
+        "island-ctrn-5fbd50c7-f5a2-426c-9761-9e4193820b99",
+        "island-ctrn-10df806f-99bd-439a-b4c4-69fadc474bd3"
+      ],
+      "height": {
+        "rule": "today"
+      },
+      "surfaces": [
+        {
+          "id": "mazzorbo-canal-before-1927",
+          "kind": "land",
+          "label": {
+            "en": "Mazzorbo · Santa Caterina’s island before the canal of 1927",
+            "it": "Mazzorbo · L’isola di Santa Caterina prima del canale del 1927"
+          },
+          "note": {
+            "en": "A continuation of the Mazzorbo canal dug in 1927 split the island of Santa Caterina and formed a third island, uninhabited and without bridges (Wikipedia, Mazzorbo). Before 1927 its line is land. The channel is traced on the national orthophoto of 1994–1998, between the islet’s embankment and the island’s shore, and closed straight across its two mouths, where the earlier shore is not recorded (C).",
+            "it": "Una prosecuzione del canale di Mazzorbo scavata nel 1927 divise l’isola di Santa Caterina e formò una terza isola, disabitata e senza ponti (Wikipedia, Mazzorbo). Prima del 1927 il suo tracciato è terra. Il canale è ricalcato sull’ortofoto nazionale del 1994–1998, fra l’argine dell’isolotto e la riva dell’isola, e chiuso in linea retta alle due bocche, dove la riva precedente non è documentata (C)."
+          },
+          "grades": {
+            "position": "C",
+            "footprint": "C",
+            "height": "N",
+            "roof": "N",
+            "appearance": "C",
+            "date": "C"
+          },
+          "geometry": {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [12.402621, 45.4863],
+                [12.404956, 45.487024],
+                [12.405316, 45.486814],
+                [12.404999, 45.486676],
+                [12.40451, 45.48651],
+                [12.404008, 45.486344],
+                [12.40357, 45.486191],
+                [12.403078, 45.485924],
+                [12.402778, 45.485687],
+                [12.402621, 45.4863]
+              ]
+            ]
+          }
+        },
+        {
+          "id": "torcello-baptistery-site",
+          "kind": "land",
+          "label": {
+            "en": "Torcello · Ground on the baptistery site",
+            "it": "Torcello · Terreno sul sito del battistero"
+          },
+          "note": {
+            "en": "In front of the cathedral the modern base map draws the excavated site of the baptistery of San Giovanni as a kerbed pond: OpenStreetMap way 1563057420, mapped as water on 28 September 2026. The baptistery stood there, in front of the church, and the Enciclopedia Italiana of 1937 describes its remains there, with no mention of water. No source registered here gives open water on the site at this date, so it is ground: the pond’s outline, widened by 1.5 m to cover the base map’s kerb (C). The baptistery’s state at this date, standing or in ruins, is not recorded, so no building is drawn.",
+            "it": "Davanti alla cattedrale la base moderna disegna come uno stagno bordato il sito scavato del battistero di San Giovanni: l’elemento OpenStreetMap 1563057420, cartografato come acqua il 28 settembre 2026. Il battistero sorgeva lì, davanti alla chiesa, e l’Enciclopedia Italiana del 1937 ne descrive i resti in quel punto, senza menzionare acqua. Nessuna fonte registrata qui dà acqua libera sul sito a questa data, perciò è terra: la sagoma dello stagno, allargata di 1,5 m per coprire il bordo della base (C). Lo stato del battistero a questa data, in piedi o in rovina, non è documentato, perciò non si disegna alcun edificio."
+          },
+          "grades": {
+            "position": "C",
+            "footprint": "C",
+            "height": "N",
+            "roof": "N",
+            "appearance": "C",
+            "date": "C"
+          },
+          "geometry": {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [12.4189628, 45.4983951],
+                [12.41902, 45.4984202],
+                [12.4190345, 45.4984608],
+                [12.4190057, 45.4984961],
+                [12.4189485, 45.4985111],
+                [12.4188914, 45.4984911],
+                [12.4188697, 45.4984505],
+                [12.4188984, 45.4984102],
+                [12.4189628, 45.4983951]
+              ]
+            ]
+          }
+        }
+      ],
+      "landmarks": {
+        "san-martino-bell-tower": "upright-angel",
+        "san-martino-burano": "rebuilt",
+        "santa-caterina-bell-tower": "dome",
+        "santa-fosca": "present",
+        "torcello-bell-tower": "present",
+        "torcello-cathedral": "present"
+      },
+      "grades": {
+        "position": "C",
+        "footprint": "C",
+        "height": "D",
+        "roof": "C",
+        "appearance": "D",
+        "date": "C"
+      },
+      "sources": [
+        {
+          "id": "wikipedia-santa-caterina-mazzorbo",
+          "title": "Wikipedia, Chiesa dei Santi Pietro e Caterina (Venezia)",
+          "url": "https://it.wikipedia.org/wiki/Chiesa_dei_Santi_Pietro_e_Caterina_(Venezia)"
+        },
+        {
+          "id": "osm-santa-caterina-mazzorbo",
+          "title": "OpenStreetMap, Santa Caterina, Mazzorbo (way 176654997)",
+          "url": "https://www.openstreetmap.org/way/176654997"
+        },
+        {
+          "id": "osm-santa-maria-delle-grazie-burano",
+          "title": "OpenStreetMap, Santa Maria delle Grazie (the Cappuccine), Burano (way 176657496)",
+          "url": "https://www.openstreetmap.org/way/176657496"
+        },
+        {
+          "id": "wikipedia-burano",
+          "title": "Wikipedia, Burano",
+          "url": "https://it.wikipedia.org/wiki/Burano"
+        },
+        {
+          "id": "osm-palazzo-del-consiglio-torcello",
+          "title": "OpenStreetMap, Palazzo del Consiglio, Torcello (way 176657628)",
+          "url": "https://www.openstreetmap.org/way/176657628"
+        },
+        {
+          "id": "osm-palazzo-dell-archivio-torcello",
+          "title": "OpenStreetMap, Palazzo dell’Archivio, Torcello (way 132932927)",
+          "url": "https://www.openstreetmap.org/way/132932927"
+        },
+        {
+          "id": "paoletti-1837-mazzorbo-burano",
+          "title": "Paoletti, Il fiore di Venezia, vol. I (1837), pp. 127–128",
+          "url": "https://archive.org/details/ilfioredivenezia01paol/page/n152/mode/2up"
+        },
+        {
+          "id": "venezia-e-le-sue-lagune-1847-burano",
+          "title": "Venezia e le sue lagune (1847), vol. II, part 2, pp. 507–509",
+          "url": "https://archive.org/details/veneziaelesuelag22corr/page/n538/mode/2up"
+        },
+        {
+          "id": "ruskin-stones-ii-torcello",
+          "title": "Ruskin, The Stones of Venice, vol. II (1853), ch. 2, p. 18",
+          "url": "https://www.lancaster.ac.uk/fass/ruskin/eSoV/texts/vol10/vol10p18.html"
+        },
+        {
+          "id": "wikipedia-mazzorbo",
+          "title": "Wikipedia, Mazzorbo",
+          "url": "https://it.wikipedia.org/wiki/Mazzorbo"
+        },
+        {
+          "id": "mase-orthophoto-1994-1998",
+          "title": "MASE national orthophoto, black and white, 1994–1998 (WMS, layer OI.ORTOIMMAGINI.1994.32)",
+          "url": "https://wms.pcn.minambiente.it/ogc?map=/ms_ogc/WMS_v1.3/raster/ortofoto_bn_94.map&service=WMS&request=GetCapabilities&version=1.3.0"
+        },
+        {
+          "id": "osm-torcello-baptistery",
+          "title": "OpenStreetMap, Battistero di San Giovanni, Torcello (way 1563057420)",
+          "url": "https://www.openstreetmap.org/way/1563057420"
+        },
+        {
+          "id": "forlati-brunetti-1937-torcello",
+          "title": "Forlati and Brunetti, Torcello, Enciclopedia Italiana (1937)",
+          "url": "https://www.treccani.it/enciclopedia/torcello_(Enciclopedia-Italiana)/"
+        }
+      ],
+      "note": {
+        "en": "The 1846 baseline carried forward: no survey or dated photograph of the islands of this date was found. Santa Caterina of Mazzorbo, rebuilt in 1283–1291, stands on its present outline; its bell tower, which the survey takes into the church’s footprint, is cut from it and modelled on its own. The Cappuccine church of Santa Maria delle Grazie, built in 1533, stands on its present outline. At Torcello the Palazzo del Consiglio and the Palazzo dell’Archivio stand on their present outlines on the square, as the 1847 guide and Ruskin describe them. Ordinary buildings are held, as the register holds them: none is drawn as an individual outline without open dated evidence. Nor is any drawn at block scale: the accounts of 1837 and 1847 call Burano crammed with buildings but give no boundary, no open dated plan bounds its built land, and when it reached today’s extent is not established. Mazzorbo’s scattered houses and Torcello’s few damaged buildings are placed by no source. San Martino and its bell tower, Santa Caterina’s bell tower and the Torcello cathedral, its bell tower and Santa Fosca are modelled sites with their own records. The friars returned to San Francesco del Deserto in 1858; no dated outline of the convent is registered, so it is not drawn. The continuation of the Mazzorbo canal dug in 1927, which split the island of Santa Caterina and cut off an uninhabited islet (Wikipedia, Mazzorbo), is land: the channel is traced on the 1994–1998 orthophoto and closed straight across its mouths (C). In front of the Torcello cathedral the base map’s pond on the excavated baptistery site (OpenStreetMap way 1563057420, mapped as water in 2026) is ground: no source gives open water there at this date.",
+        "it": "La base del 1846 riportata avanti: non si è trovato alcun rilievo né fotografia datata delle isole di questa data. Santa Caterina di Mazzorbo, ricostruita nel 1283–1291, sta sulla sagoma attuale; il campanile, che il rilievo include nell’impronta della chiesa, ne è tolto e modellato a sé. La chiesa delle Cappuccine, Santa Maria delle Grazie, costruita nel 1533, sta sulla sagoma attuale. A Torcello il palazzo del Consiglio e il palazzo dell’Archivio stanno sulle sagome attuali sulla piazza, come li descrivono la guida del 1847 e Ruskin. Gli edifici ordinari sono sospesi, come li sospende il registro: nessuno è disegnato come sagoma singola senza una prova datata aperta. Né alcuno è disegnato alla scala degli isolati: le descrizioni del 1837 e del 1847 dicono Burano gremita di fabbriche ma non danno un limite, nessuna pianta datata aperta ne delimita il costruito, e non è accertato quando raggiunse l’estensione odierna. Le case sparse di Mazzorbo e i pochi edifici guasti di Torcello non sono collocati da alcuna fonte. San Martino con il suo campanile, il campanile di Santa Caterina e la cattedrale di Torcello con il campanile e Santa Fosca sono siti modellati con schede proprie. I frati tornarono a San Francesco del Deserto nel 1858; non è registrata alcuna sagoma datata del convento, perciò non è disegnato. La prosecuzione del canale di Mazzorbo scavata nel 1927, che divise l’isola di Santa Caterina e staccò un isolotto disabitato (Wikipedia, Mazzorbo), è terra: il canale è ricalcato sull’ortofoto del 1994–1998 e chiuso in linea retta alle due bocche (C). Davanti alla cattedrale di Torcello lo stagno della base sul sito scavato del battistero (elemento OpenStreetMap 1563057420, cartografato come acqua nel 2026) è terra: nessuna fonte vi dà acqua libera a questa data."
       }
     },
     "c1886": {
@@ -705,6 +889,42 @@
                 [12.403078, 45.485924],
                 [12.402778, 45.485687],
                 [12.402621, 45.4863]
+              ]
+            ]
+          }
+        },
+        {
+          "id": "torcello-baptistery-site",
+          "kind": "land",
+          "label": {
+            "en": "Torcello · Ground on the baptistery site",
+            "it": "Torcello · Terreno sul sito del battistero"
+          },
+          "note": {
+            "en": "In front of the cathedral the modern base map draws the excavated site of the baptistery of San Giovanni as a kerbed pond: OpenStreetMap way 1563057420, mapped as water on 28 September 2026. The baptistery stood there, in front of the church, and the Enciclopedia Italiana of 1937 describes its remains there, with no mention of water. No source registered here gives open water on the site at this date, so it is ground: the pond’s outline, widened by 1.5 m to cover the base map’s kerb (C). The baptistery’s state at this date, standing or in ruins, is not recorded, so no building is drawn.",
+            "it": "Davanti alla cattedrale la base moderna disegna come uno stagno bordato il sito scavato del battistero di San Giovanni: l’elemento OpenStreetMap 1563057420, cartografato come acqua il 28 settembre 2026. Il battistero sorgeva lì, davanti alla chiesa, e l’Enciclopedia Italiana del 1937 ne descrive i resti in quel punto, senza menzionare acqua. Nessuna fonte registrata qui dà acqua libera sul sito a questa data, perciò è terra: la sagoma dello stagno, allargata di 1,5 m per coprire il bordo della base (C). Lo stato del battistero a questa data, in piedi o in rovina, non è documentato, perciò non si disegna alcun edificio."
+          },
+          "grades": {
+            "position": "C",
+            "footprint": "C",
+            "height": "N",
+            "roof": "N",
+            "appearance": "C",
+            "date": "C"
+          },
+          "geometry": {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [12.4189628, 45.4983951],
+                [12.41902, 45.4984202],
+                [12.4190345, 45.4984608],
+                [12.4190057, 45.4984961],
+                [12.4189485, 45.4985111],
+                [12.4188914, 45.4984911],
+                [12.4188697, 45.4984505],
+                [12.4188984, 45.4984102],
+                [12.4189628, 45.4983951]
               ]
             ]
           }
@@ -801,11 +1021,21 @@
           "id": "mase-orthophoto-1994-1998",
           "title": "MASE national orthophoto, black and white, 1994–1998 (WMS, layer OI.ORTOIMMAGINI.1994.32)",
           "url": "https://wms.pcn.minambiente.it/ogc?map=/ms_ogc/WMS_v1.3/raster/ortofoto_bn_94.map&service=WMS&request=GetCapabilities&version=1.3.0"
+        },
+        {
+          "id": "osm-torcello-baptistery",
+          "title": "OpenStreetMap, Battistero di San Giovanni, Torcello (way 1563057420)",
+          "url": "https://www.openstreetmap.org/way/1563057420"
+        },
+        {
+          "id": "forlati-brunetti-1937-torcello",
+          "title": "Forlati and Brunetti, Torcello, Enciclopedia Italiana (1937)",
+          "url": "https://www.treccani.it/enciclopedia/torcello_(Enciclopedia-Italiana)/"
         }
       ],
       "note": {
-        "en": "The 1846 baseline carried forward with the dated changes: Battaglini (1871) records the churches lost at Torcello and the Palazzo Pretorio gone but for one arch; the Palazzo del Consiglio was restored in 1870–1872 and the Archivio in 1887–1889; the lace school of 1872 took an existing palace. Santa Caterina of Mazzorbo, rebuilt in 1283–1291, stands on its present outline; its bell tower, which the survey takes into the church’s footprint, is cut from it and modelled on its own. The Cappuccine church of Santa Maria delle Grazie, built in 1533, stands on its present outline. At Torcello the Palazzo del Consiglio and the Palazzo dell’Archivio stand on their present outlines on the square, as the 1847 guide and Ruskin describe them. Ordinary buildings are held, as the register holds them: none is drawn as an individual outline without open dated evidence. Nor is any drawn at block scale: the accounts of 1837 and 1847 call Burano crammed with buildings but give no boundary, no open dated plan bounds its built land, and when it reached today’s extent is not established. Mazzorbo’s scattered houses and Torcello’s few damaged buildings are placed by no source. San Martino and its bell tower, Santa Caterina’s bell tower and the Torcello cathedral, its bell tower and Santa Fosca are modelled sites with their own records. The continuation of the Mazzorbo canal dug in 1927, which split the island of Santa Caterina and cut off an uninhabited islet (Wikipedia, Mazzorbo), is land: the channel is traced on the 1994–1998 orthophoto and closed straight across its mouths (C).",
-        "it": "La base del 1846 riportata avanti con i cambiamenti datati: Battaglini (1871) registra le chiese scomparse a Torcello e il palazzo Pretorio ridotto a un arco; il palazzo del Consiglio fu restaurato nel 1870–1872 e l’Archivio nel 1887–1889; la scuola di merletti del 1872 occupò un palazzo esistente. Santa Caterina di Mazzorbo, ricostruita nel 1283–1291, sta sulla sagoma attuale; il campanile, che il rilievo include nell’impronta della chiesa, ne è tolto e modellato a sé. La chiesa delle Cappuccine, Santa Maria delle Grazie, costruita nel 1533, sta sulla sagoma attuale. A Torcello il palazzo del Consiglio e il palazzo dell’Archivio stanno sulle sagome attuali sulla piazza, come li descrivono la guida del 1847 e Ruskin. Gli edifici ordinari sono sospesi, come li sospende il registro: nessuno è disegnato come sagoma singola senza una prova datata aperta. Né alcuno è disegnato alla scala degli isolati: le descrizioni del 1837 e del 1847 dicono Burano gremita di fabbriche ma non danno un limite, nessuna pianta datata aperta ne delimita il costruito, e non è accertato quando raggiunse l’estensione odierna. Le case sparse di Mazzorbo e i pochi edifici guasti di Torcello non sono collocati da alcuna fonte. San Martino con il suo campanile, il campanile di Santa Caterina e la cattedrale di Torcello con il campanile e Santa Fosca sono siti modellati con schede proprie. La prosecuzione del canale di Mazzorbo scavata nel 1927, che divise l’isola di Santa Caterina e staccò un isolotto disabitato (Wikipedia, Mazzorbo), è terra: il canale è ricalcato sull’ortofoto del 1994–1998 e chiuso in linea retta alle due bocche (C)."
+        "en": "The 1846 baseline carried forward with the dated changes: Battaglini (1871) records the churches lost at Torcello and the Palazzo Pretorio gone but for one arch; the Palazzo del Consiglio was restored in 1870–1872, while the Archivio’s restoration of 1887–1889 follows this edition; the lace school of 1872 took an existing palace. Santa Caterina of Mazzorbo, rebuilt in 1283–1291, stands on its present outline; its bell tower, which the survey takes into the church’s footprint, is cut from it and modelled on its own. The Cappuccine church of Santa Maria delle Grazie, built in 1533, stands on its present outline. At Torcello the Palazzo del Consiglio and the Palazzo dell’Archivio stand on their present outlines on the square, as the 1847 guide and Ruskin describe them. Ordinary buildings are held, as the register holds them: none is drawn as an individual outline without open dated evidence. Nor is any drawn at block scale: the accounts of 1837 and 1847 call Burano crammed with buildings but give no boundary, no open dated plan bounds its built land, and when it reached today’s extent is not established. Mazzorbo’s scattered houses and Torcello’s few damaged buildings are placed by no source. San Martino and its bell tower, Santa Caterina’s bell tower and the Torcello cathedral, its bell tower and Santa Fosca are modelled sites with their own records. The continuation of the Mazzorbo canal dug in 1927, which split the island of Santa Caterina and cut off an uninhabited islet (Wikipedia, Mazzorbo), is land: the channel is traced on the 1994–1998 orthophoto and closed straight across its mouths (C). In front of the Torcello cathedral the base map’s pond on the excavated baptistery site (OpenStreetMap way 1563057420, mapped as water in 2026) is ground: no source gives open water there at this date.",
+        "it": "La base del 1846 riportata avanti con i cambiamenti datati: Battaglini (1871) registra le chiese scomparse a Torcello e il palazzo Pretorio ridotto a un arco; il palazzo del Consiglio fu restaurato nel 1870–1872, mentre il restauro dell’Archivio del 1887–1889 segue questa edizione; la scuola di merletti del 1872 occupò un palazzo esistente. Santa Caterina di Mazzorbo, ricostruita nel 1283–1291, sta sulla sagoma attuale; il campanile, che il rilievo include nell’impronta della chiesa, ne è tolto e modellato a sé. La chiesa delle Cappuccine, Santa Maria delle Grazie, costruita nel 1533, sta sulla sagoma attuale. A Torcello il palazzo del Consiglio e il palazzo dell’Archivio stanno sulle sagome attuali sulla piazza, come li descrivono la guida del 1847 e Ruskin. Gli edifici ordinari sono sospesi, come li sospende il registro: nessuno è disegnato come sagoma singola senza una prova datata aperta. Né alcuno è disegnato alla scala degli isolati: le descrizioni del 1837 e del 1847 dicono Burano gremita di fabbriche ma non danno un limite, nessuna pianta datata aperta ne delimita il costruito, e non è accertato quando raggiunse l’estensione odierna. Le case sparse di Mazzorbo e i pochi edifici guasti di Torcello non sono collocati da alcuna fonte. San Martino con il suo campanile, il campanile di Santa Caterina e la cattedrale di Torcello con il campanile e Santa Fosca sono siti modellati con schede proprie. La prosecuzione del canale di Mazzorbo scavata nel 1927, che divise l’isola di Santa Caterina e staccò un isolotto disabitato (Wikipedia, Mazzorbo), è terra: il canale è ricalcato sull’ortofoto del 1994–1998 e chiuso in linea retta alle due bocche (C). Davanti alla cattedrale di Torcello lo stagno della base sul sito scavato del battistero (elemento OpenStreetMap 1563057420, cartografato come acqua nel 2026) è terra: nessuna fonte vi dà acqua libera a questa data."
       }
     },
     "1913": {
@@ -852,6 +1082,42 @@
                 [12.403078, 45.485924],
                 [12.402778, 45.485687],
                 [12.402621, 45.4863]
+              ]
+            ]
+          }
+        },
+        {
+          "id": "torcello-baptistery-site",
+          "kind": "land",
+          "label": {
+            "en": "Torcello · Ground on the baptistery site",
+            "it": "Torcello · Terreno sul sito del battistero"
+          },
+          "note": {
+            "en": "In front of the cathedral the modern base map draws the excavated site of the baptistery of San Giovanni as a kerbed pond: OpenStreetMap way 1563057420, mapped as water on 28 September 2026. The baptistery stood there, in front of the church, and the Enciclopedia Italiana of 1937 describes its remains there, with no mention of water. No source registered here gives open water on the site at this date, so it is ground: the pond’s outline, widened by 1.5 m to cover the base map’s kerb (C). The baptistery’s state at this date, standing or in ruins, is not recorded, so no building is drawn.",
+            "it": "Davanti alla cattedrale la base moderna disegna come uno stagno bordato il sito scavato del battistero di San Giovanni: l’elemento OpenStreetMap 1563057420, cartografato come acqua il 28 settembre 2026. Il battistero sorgeva lì, davanti alla chiesa, e l’Enciclopedia Italiana del 1937 ne descrive i resti in quel punto, senza menzionare acqua. Nessuna fonte registrata qui dà acqua libera sul sito a questa data, perciò è terra: la sagoma dello stagno, allargata di 1,5 m per coprire il bordo della base (C). Lo stato del battistero a questa data, in piedi o in rovina, non è documentato, perciò non si disegna alcun edificio."
+          },
+          "grades": {
+            "position": "C",
+            "footprint": "C",
+            "height": "N",
+            "roof": "N",
+            "appearance": "C",
+            "date": "C"
+          },
+          "geometry": {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [12.4189628, 45.4983951],
+                [12.41902, 45.4984202],
+                [12.4190345, 45.4984608],
+                [12.4190057, 45.4984961],
+                [12.4189485, 45.4985111],
+                [12.4188914, 45.4984911],
+                [12.4188697, 45.4984505],
+                [12.4188984, 45.4984102],
+                [12.4189628, 45.4983951]
               ]
             ]
           }
@@ -943,11 +1209,21 @@
           "id": "mase-orthophoto-1994-1998",
           "title": "MASE national orthophoto, black and white, 1994–1998 (WMS, layer OI.ORTOIMMAGINI.1994.32)",
           "url": "https://wms.pcn.minambiente.it/ogc?map=/ms_ogc/WMS_v1.3/raster/ortofoto_bn_94.map&service=WMS&request=GetCapabilities&version=1.3.0"
+        },
+        {
+          "id": "osm-torcello-baptistery",
+          "title": "OpenStreetMap, Battistero di San Giovanni, Torcello (way 1563057420)",
+          "url": "https://www.openstreetmap.org/way/1563057420"
+        },
+        {
+          "id": "forlati-brunetti-1937-torcello",
+          "title": "Forlati and Brunetti, Torcello, Enciclopedia Italiana (1937)",
+          "url": "https://www.treccani.it/enciclopedia/torcello_(Enciclopedia-Italiana)/"
         }
       ],
       "note": {
-        "en": "The 1846 baseline carried forward. Molmenti and Mantovani (1904) describe Mazzorbo’s scattered houses and Santa Caterina, Burano’s crowded houses and Torcello’s square with the Archivio, the Consiglio, the cathedral and Santa Fosca; their photographs show Burano’s fronts and the leaning tower in 1904, not the outlines of 1913. Santa Caterina of Mazzorbo, rebuilt in 1283–1291, stands on its present outline; its bell tower, which the survey takes into the church’s footprint, is cut from it and modelled on its own. The Cappuccine church of Santa Maria delle Grazie, built in 1533, stands on its present outline. At Torcello the Palazzo del Consiglio and the Palazzo dell’Archivio stand on their present outlines on the square, as the 1847 guide and Ruskin describe them. Ordinary buildings are held, as the register holds them: none is drawn as an individual outline without open dated evidence. Nor is any drawn at block scale: the accounts of 1837 and 1847 call Burano crammed with buildings but give no boundary, no open dated plan bounds its built land, and when it reached today’s extent is not established. Mazzorbo’s scattered houses and Torcello’s few damaged buildings are placed by no source. The 1904 photographs show some of Burano’s canal fronts, but the stretches they show are not fitted to today’s canals. San Martino and its bell tower, Santa Caterina’s bell tower and the Torcello cathedral, its bell tower and Santa Fosca are modelled sites with their own records. The continuation of the Mazzorbo canal dug in 1927, which split the island of Santa Caterina and cut off an uninhabited islet (Wikipedia, Mazzorbo), is land: the channel is traced on the 1994–1998 orthophoto and closed straight across its mouths (C).",
-        "it": "La base del 1846 riportata avanti. Molmenti e Mantovani (1904) descrivono le case sparse di Mazzorbo e Santa Caterina, le case fitte di Burano e la piazza di Torcello con l’Archivio, il Consiglio, la cattedrale e Santa Fosca; le loro fotografie mostrano i fronti di Burano e il campanile pendente nel 1904, non le sagome del 1913. Santa Caterina di Mazzorbo, ricostruita nel 1283–1291, sta sulla sagoma attuale; il campanile, che il rilievo include nell’impronta della chiesa, ne è tolto e modellato a sé. La chiesa delle Cappuccine, Santa Maria delle Grazie, costruita nel 1533, sta sulla sagoma attuale. A Torcello il palazzo del Consiglio e il palazzo dell’Archivio stanno sulle sagome attuali sulla piazza, come li descrivono la guida del 1847 e Ruskin. Gli edifici ordinari sono sospesi, come li sospende il registro: nessuno è disegnato come sagoma singola senza una prova datata aperta. Né alcuno è disegnato alla scala degli isolati: le descrizioni del 1837 e del 1847 dicono Burano gremita di fabbriche ma non danno un limite, nessuna pianta datata aperta ne delimita il costruito, e non è accertato quando raggiunse l’estensione odierna. Le case sparse di Mazzorbo e i pochi edifici guasti di Torcello non sono collocati da alcuna fonte. Le fotografie del 1904 mostrano alcuni fronti sui canali di Burano, ma i tratti che mostrano non sono adattati ai canali odierni. San Martino con il suo campanile, il campanile di Santa Caterina e la cattedrale di Torcello con il campanile e Santa Fosca sono siti modellati con schede proprie. La prosecuzione del canale di Mazzorbo scavata nel 1927, che divise l’isola di Santa Caterina e staccò un isolotto disabitato (Wikipedia, Mazzorbo), è terra: il canale è ricalcato sull’ortofoto del 1994–1998 e chiuso in linea retta alle due bocche (C)."
+        "en": "The 1846 baseline carried forward. Molmenti and Mantovani (1904) describe Mazzorbo’s scattered houses and Santa Caterina, Burano’s crowded houses and Torcello’s square with the Archivio, the Consiglio, the cathedral and Santa Fosca; their photographs show Burano’s fronts and the leaning tower in 1904, not the outlines of 1913. Santa Caterina of Mazzorbo, rebuilt in 1283–1291, stands on its present outline; its bell tower, which the survey takes into the church’s footprint, is cut from it and modelled on its own. The Cappuccine church of Santa Maria delle Grazie, built in 1533, stands on its present outline. At Torcello the Palazzo del Consiglio and the Palazzo dell’Archivio stand on their present outlines on the square, as the 1847 guide and Ruskin describe them. Ordinary buildings are held, as the register holds them: none is drawn as an individual outline without open dated evidence. Nor is any drawn at block scale: the accounts of 1837 and 1847 call Burano crammed with buildings but give no boundary, no open dated plan bounds its built land, and when it reached today’s extent is not established. Mazzorbo’s scattered houses and Torcello’s few damaged buildings are placed by no source. The 1904 photographs show some of Burano’s canal fronts, but the stretches they show are not fitted to today’s canals. San Martino and its bell tower, Santa Caterina’s bell tower and the Torcello cathedral, its bell tower and Santa Fosca are modelled sites with their own records. The continuation of the Mazzorbo canal dug in 1927, which split the island of Santa Caterina and cut off an uninhabited islet (Wikipedia, Mazzorbo), is land: the channel is traced on the 1994–1998 orthophoto and closed straight across its mouths (C). In front of the Torcello cathedral the base map’s pond on the excavated baptistery site (OpenStreetMap way 1563057420, mapped as water in 2026) is ground: no source gives open water there at this date.",
+        "it": "La base del 1846 riportata avanti. Molmenti e Mantovani (1904) descrivono le case sparse di Mazzorbo e Santa Caterina, le case fitte di Burano e la piazza di Torcello con l’Archivio, il Consiglio, la cattedrale e Santa Fosca; le loro fotografie mostrano i fronti di Burano e il campanile pendente nel 1904, non le sagome del 1913. Santa Caterina di Mazzorbo, ricostruita nel 1283–1291, sta sulla sagoma attuale; il campanile, che il rilievo include nell’impronta della chiesa, ne è tolto e modellato a sé. La chiesa delle Cappuccine, Santa Maria delle Grazie, costruita nel 1533, sta sulla sagoma attuale. A Torcello il palazzo del Consiglio e il palazzo dell’Archivio stanno sulle sagome attuali sulla piazza, come li descrivono la guida del 1847 e Ruskin. Gli edifici ordinari sono sospesi, come li sospende il registro: nessuno è disegnato come sagoma singola senza una prova datata aperta. Né alcuno è disegnato alla scala degli isolati: le descrizioni del 1837 e del 1847 dicono Burano gremita di fabbriche ma non danno un limite, nessuna pianta datata aperta ne delimita il costruito, e non è accertato quando raggiunse l’estensione odierna. Le case sparse di Mazzorbo e i pochi edifici guasti di Torcello non sono collocati da alcuna fonte. Le fotografie del 1904 mostrano alcuni fronti sui canali di Burano, ma i tratti che mostrano non sono adattati ai canali odierni. San Martino con il suo campanile, il campanile di Santa Caterina e la cattedrale di Torcello con il campanile e Santa Fosca sono siti modellati con schede proprie. La prosecuzione del canale di Mazzorbo scavata nel 1927, che divise l’isola di Santa Caterina e staccò un isolotto disabitato (Wikipedia, Mazzorbo), è terra: il canale è ricalcato sull’ortofoto del 1994–1998 e chiuso in linea retta alle due bocche (C). Davanti alla cattedrale di Torcello lo stagno della base sul sito scavato del battistero (elemento OpenStreetMap 1563057420, cartografato come acqua nel 2026) è terra: nessuna fonte vi dà acqua libera a questa data."
       }
     },
     "1997": {
@@ -1401,8 +1677,8 @@
         }
       ],
       "note": {
-        "en": "Each Today outline on Burano, Mazzorbo, Mazzorbetto, Torcello, San Pieretto and San Francesco del Deserto was compared with the national black-and-white orthophoto of 1994–1998 (WMS requests at about 0.5 m per pixel over each island, December 2026). The series’ flight-date layer fails, so the image cannot be placed on either side of 17 September 1997: it corroborates presence within that window (C). Outlines stand where the image shows a building. One outline of 1,582 m² on Mazzorbo stands on a cleared site in the image and is removed. 76 isolated outlines under 40 m² away from Burano, which the image cannot resolve, are held pending evidence. De Carlo’s housing on Mazzorbo, built 1986–1995, stands. Crevan, Madonna del Monte, Sant’Ariano and La Cura were not checked and are held. Buildings on the image that the Today outlines lack, such as one range at San Francesco del Deserto, are not traced. Heights carry back from Today, where no LiDAR covers these islands and most follow the storey rule (D).",
-        "it": "Ogni sagoma odierna di Burano, Mazzorbo, Mazzorbetto, Torcello, San Pieretto e San Francesco del Deserto è stata confrontata con l’ortofoto nazionale in bianco e nero del 1994–1998 (richieste WMS a circa 0,5 m per pixel su ogni isola, dicembre 2026). Lo strato delle date di volo non risponde, perciò l’immagine non si colloca da una parte o dall’altra del 17 settembre 1997: conferma la presenza entro quella finestra (C). Le sagome stanno dove l’immagine mostra un edificio. Una sagoma di 1.582 m² a Mazzorbo sta su un’area sgombra nell’immagine ed è tolta. 76 sagome isolate sotto i 40 m² lontano da Burano, che l’immagine non risolve, sono sospese in attesa di prove. Il complesso di De Carlo a Mazzorbo, costruito nel 1986–1995, è presente. Crevan, Madonna del Monte, Sant’Ariano e La Cura non sono state verificate e sono sospese. Gli edifici dell’immagine che le sagome odierne non hanno, come un corpo a San Francesco del Deserto, non sono ricalcati. Le altezze sono quelle odierne: nessun LiDAR copre queste isole e la maggior parte segue la regola dei piani (D)."
+        "en": "Each Today outline on Burano, Mazzorbo, Mazzorbetto, Torcello, San Pieretto and San Francesco del Deserto was compared with the national black-and-white orthophoto of 1994–1998 (WMS requests at about 0.5 m per pixel over each island, December 2026). Its date index gives August 1996 at the sampled points on Burano, Mazzorbo, Torcello, Sant’Ariano, La Cura and Santa Cristina, about a year before the edition’s date of 17 September 1997, so the image corroborates presence a year earlier (C). Outlines stand where the image shows a building. One outline of 1,582 m² on Mazzorbo stands on a cleared site in the image and is removed. 76 isolated outlines under 40 m² away from Burano, which the image cannot resolve, are held pending evidence. De Carlo’s housing on Mazzorbo, built 1986–1995, stands. Crevan, Madonna del Monte, Sant’Ariano and La Cura were read at their centres on the same August 1996 image, but their outlines were not compared one by one, so they lie outside the built extent and are held. Buildings on the image that the Today outlines lack, such as one range at San Francesco del Deserto, are not traced. In front of the Torcello cathedral the base map’s pond on the excavated baptistery site (OpenStreetMap way 1563057420) stays: the August 1996 image shows the site dark, as water would be, though at its resolution water cannot be told from the cathedral’s shadow. Heights carry back from Today, where no LiDAR covers these islands and most follow the storey rule (D).",
+        "it": "Ogni sagoma odierna di Burano, Mazzorbo, Mazzorbetto, Torcello, San Pieretto e San Francesco del Deserto è stata confrontata con l’ortofoto nazionale in bianco e nero del 1994–1998 (richieste WMS a circa 0,5 m per pixel su ogni isola, dicembre 2026). Il suo indice delle date dà agosto 1996 nei punti campionati di Burano, Mazzorbo, Torcello, Sant’Ariano, La Cura e Santa Cristina, circa un anno prima della data dell’edizione, il 17 settembre 1997, perciò l’immagine conferma la presenza un anno prima (C). Le sagome stanno dove l’immagine mostra un edificio. Una sagoma di 1.582 m² a Mazzorbo sta su un’area sgombra nell’immagine ed è tolta. 76 sagome isolate sotto i 40 m² lontano da Burano, che l’immagine non risolve, sono sospese in attesa di prove. Il complesso di De Carlo a Mazzorbo, costruito nel 1986–1995, è presente. Crevan, Madonna del Monte, Sant’Ariano e La Cura sono state lette nei loro centri sulla stessa immagine dell’agosto 1996, ma le loro sagome non sono state confrontate una per una, perciò restano fuori dall’estensione edificata e sono sospese. Gli edifici dell’immagine che le sagome odierne non hanno, come un corpo a San Francesco del Deserto, non sono ricalcati. Davanti alla cattedrale di Torcello resta lo stagno della base sul sito scavato del battistero (elemento OpenStreetMap 1563057420): l’immagine dell’agosto 1996 mostra il sito scuro, come sarebbe l’acqua, ma alla sua risoluzione l’acqua non si distingue dall’ombra della cattedrale. Le altezze sono quelle odierne: nessun LiDAR copre queste isole e la maggior parte segue la regola dei piani (D)."
       }
     }
   }

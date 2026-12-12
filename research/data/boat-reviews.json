@@ -352,66 +352,157 @@
   },
   "1846": {
     "status": "passed",
-    "reviewed": "a9047e46",
-    "run": "boats-1846-a9047e46",
-    "date": "2026-12-11",
+    "reviewed": "590413e3",
+    "run": "boats-1846-590413e3",
+    "date": "2026-12-12",
     "reviewer": {
-      "en": "An independent review agent that neither researched nor placed this edition’s boats.",
-      "it": "Un agente di revisione indipendente, che non ha né ricercato né collocato le barche di questa edizione."
+      "en": "An independent review agent that neither researched, placed, modelled nor animated this edition’s boats.",
+      "it": "Un agente di revisione indipendente, che non ha né ricercato, né collocato, né modellato, né animato le barche di questa edizione."
     },
     "method": {
-      "en": "One pass at the reviewed commit: every vessel type’s grades and reasons checked against the sources they cite, the mooring densities and counts under way against their reasoning and the shipped statistics, the berths against their sources and the edition’s water, and a seeded sample of 12 moored boats and boats under way (scripts/boats.mjs --sample) on the map and in the reader, in English and Italian.",
-      "it": "Un solo passaggio sul commit esaminato: gradi e motivazioni di ogni tipo di imbarcazione verificati sulle fonti citate, densità d’ormeggio e barche in navigazione sulle motivazioni e sulle statistiche pubblicate, gli ormeggi singoli sulle fonti e sull’acqua dell’edizione, e un campione estratto di 12 barche ormeggiate o in navigazione (scripts/boats.mjs --sample) sulla mappa e nella scheda, in inglese e in italiano."
+      "en": "One pass at the reviewed commit: every vessel type’s grades and reasons, among them the new motion grades and the revised appearance, height and date reasons, checked against the sources they cite and against what is drawn (speeds, crews and their places, the ferro, the paddle boxes); the placements compared with origin/main and found unchanged apart from the new routes; the routes read against scripts/boats.mjs, every routed boat posed through a full period with src/boat-motion.js and tested against the edition’s water, bridges and boats, and every pair of boats under way posed over an hour of the shared clock; the seeded sample of 12 (scripts/boats.mjs --sample), all moored, the 8 berths and 8 boats under way on the map and in the reader, in English and Italian; and the motion watched at Rialto, in the basin and on a bragozzo under sail.",
+      "it": "Un solo passaggio sul commit esaminato: gradi e motivazioni di ogni tipo di imbarcazione, fra cui i nuovi gradi di movimento e le motivazioni riviste di aspetto, altezza e data, verificati sulle fonti citate e su ciò che è disegnato (velocità, equipaggi e loro posizioni, ferro, tamburi delle ruote); le collocazioni confrontate con origin/main e trovate invariate salvo le nuove rotte; le rotte lette sulle regole di scripts/boats.mjs, ogni barca con rotta mossa lungo un intero periodo con src/boat-motion.js e verificata sull’acqua, sui ponti e sulle barche dell’edizione, e ogni coppia di barche in navigazione mossa su un’ora dell’orologio comune; il campione estratto di 12 barche (scripts/boats.mjs --sample), tutte ormeggiate, gli 8 ormeggi singoli e 8 barche in navigazione sulla mappa e nella scheda, in inglese e in italiano; e il movimento osservato a Rialto, nel bacino e su un bragozzo sotto vela."
     },
     "sample": [
-      "1846-m-wg5sn6",
-      "1846-m-53oa19",
-      "1846-m-bi1f05",
-      "1846-m-v2pxv9",
-      "1846-m-bbbzvv",
-      "1846-m-uus4ef",
-      "1846-m-pfmmup",
-      "1846-m-lkr7so",
-      "1846-m-g1x60g",
-      "1846-m-ha2xto",
-      "1846-m-ucvzb8",
-      "1846-m-3z36jk"
+      "1846-m-a5r21u",
+      "1846-m-xsbatu",
+      "1846-m-inp8ed",
+      "1846-m-u4jcd1",
+      "1846-m-ncnp3u",
+      "1846-m-7c6vfr",
+      "1846-m-l8a57i",
+      "1846-m-4wuj7p",
+      "1846-m-pzgn82",
+      "1846-m-tedpui",
+      "1846-m-5b2rdq",
+      "1846-m-86y7jx"
     ],
     "berthsChecked": 8,
     "failures": [
       {
-        "feature": "square-rigger",
-        "attribute": "date",
+        "feature": "routes",
+        "attribute": "motion",
         "finding": {
-          "en": "The square-rigger’s presence in 1846 rests only on Mecklenburg’s view of 1849, which the record treats as carried back for the coasters.",
-          "it": "La presenza del veliero a vele quadre nel 1846 si basa solo sulla veduta di Mecklenburg del 1849, che il record considera riportata indietro per i velieri da cabotaggio."
+          "en": "42 of the 100 boats under way in the rii have no route (stats.routes.rioStill 42): 23 of 38 gondolas, 11 of 19 gondolas with felze, 6 of 39 sandoli and 2 of 4 topi. They never move and their rowers stand frozen mid-rio, while the reader calls each one under way and shows its Motion grade with a speed. The record does not say so.",
+          "it": "42 delle 100 barche in navigazione nei rii non hanno rotta (stats.routes.rioStill 42): 23 gondole su 38, 11 gondole con felze su 19, 6 sandoli su 39 e 2 topi su 4. Non si muovono mai e i loro vogatori restano fermi a metà rio, mentre la scheda le dice in navigazione e ne mostra il grado di movimento con una velocità. Il record non lo dice."
         },
         "fix": {
-          "en": "Its date is C.",
-          "it": "La sua data è C."
+          "en": "Every boat under way moves: bake a route for each, or place the rio boats under way only where a route exists, until stats.routes.rioStill is 0. A boat left still is neither called under way nor shown with the motion grade.",
+          "it": "Ogni barca in navigazione si muove: si calcoli una rotta per ciascuna, oppure si collochino le barche in navigazione nei rii solo dove esiste una rotta, finché stats.routes.rioStill sia 0. Una barca che resta ferma non è detta in navigazione e non mostra il grado di movimento."
         },
-        "fixed": "808fd85c"
+        "fixed": "4714ddf2"
       },
       {
-        "feature": "moored and under-way rules",
+        "feature": "routes",
         "attribute": "position",
         "finding": {
-          "en": "The mooring and under-way rules put ordinary boats inside the walled Arsenale, whose basins held only the state’s vessels.",
-          "it": "Le regole di ormeggio e di navigazione collocano barche comuni dentro l’Arsenale cintato, le cui darsene ospitavano solo le navi dello Stato."
+          "en": "Boats under way pass through one another: the bake keeps routes clear only of moored and placed boats, and nothing at runtime keeps boats under way apart. Over an hour of the clock, 141 pairs of moving boats and 9 pairs of a moving and a still boat under way overlap, for about 12,960 overlap-seconds. 1846-w-t1opof and 1846-w-g6j369, which start about 24 m apart on the same Grand Canal route at Rialto, lie inside each other for over five minutes; the sandolo 1846-w-gybaf3 rows through the still gondola 1846-w-dx26o8 every 2.5 minutes.",
+          "it": "Le barche in navigazione si attraversano a vicenda: il calcolo tiene le rotte lontane solo dalle barche ormeggiate e collocate singolarmente, e in esecuzione nulla separa le barche in navigazione. In un’ora dell’orologio si sovrappongono 141 coppie di barche in moto e 9 coppie di una barca in moto e una ferma in navigazione, per circa 12.960 secondi di sovrapposizione. 1846-w-t1opof e 1846-w-g6j369, che partono a circa 24 m di distanza sulla stessa rotta del Canal Grande a Rialto, stanno l’una dentro l’altra per oltre cinque minuti; il sandolo 1846-w-gybaf3 attraversa la gondola ferma 1846-w-dx26o8 ogni due minuti e mezzo."
         },
         "fix": {
-          "en": "From c. 1200 to 1913 the Arsenale’s walled water holds only the vessels placed one by one.",
-          "it": "Dal 1200 circa al 1913 le acque cintate dell’Arsenale ospitano solo le imbarcazioni collocate singolarmente."
+          "en": "No two boats under way overlap at any time: keep routes clear of the still boats under way and of each other, and add a test that poses every boat under way over an hour and finds no overlap.",
+          "it": "Due barche in navigazione non si sovrappongono mai: le rotte evitino le barche ferme in navigazione e le altre rotte, e si aggiunga un test che muova ogni barca in navigazione per un’ora senza trovare sovrapposizioni."
         },
-        "fixed": "7af0977d"
+        "fixed": "b9ee2e6c"
+      },
+      {
+        "feature": "gondola",
+        "attribute": "appearance",
+        "finding": {
+          "en": "The reason gives the gondolier a white shirt with a red cap and sash, as Mecklenburg paints him, and says no 1840s view shows the straw hat; the model draws him in off-white with a pale grey-beige brimmed hat and no sash, which reads as the straw hat.",
+          "it": "La motivazione dà al gondoliere camicia bianca, berretto e fascia rossi, come lo dipinge Mecklenburg, e dice che nessuna veduta degli anni Quaranta mostra il cappello di paglia; il modello lo disegna in bianco sporco con un cappello a tesa grigio-beige chiaro e senza fascia, che si legge come il cappello di paglia."
+        },
+        "fix": {
+          "en": "Draw the gondolier with a red brimless cap and a red sash at the waist, as Mecklenburg paints him; draw other crews’ caps only where the reasons name them, or state a source for the hat.",
+          "it": "Si disegni il gondoliere con un berretto rosso senza tesa e una fascia rossa in vita, come lo dipinge Mecklenburg; si disegnino i berretti degli altri equipaggi solo dove le motivazioni li nominano, o si indichi una fonte per il cappello."
+        },
+        "fixed": "67cb0649"
+      },
+      {
+        "feature": "gondola-felze",
+        "attribute": "appearance",
+        "finding": {
+          "en": "The reason gives the two gondoliers white shirts with red caps and sashes, as for the open gondola; both are drawn with a pale grey-beige brimmed hat and no sash.",
+          "it": "La motivazione dà ai due gondolieri camicie bianche, berretti e fasce rossi, come per la gondola scoperta; entrambi sono disegnati con un cappello a tesa grigio-beige chiaro e senza fascia."
+        },
+        "fix": {
+          "en": "Draw both gondoliers with red brimless caps and red sashes, as for the open gondola.",
+          "it": "Si disegnino entrambi i gondolieri con berretti rossi senza tesa e fasce rosse, come per la gondola scoperta."
+        },
+        "fixed": "67cb0649"
+      },
+      {
+        "feature": "gondola",
+        "attribute": "height",
+        "finding": {
+          "en": "The 0.9 m ferro stands on a stem head 1 m above the gunwale, so its top is about 2.2 m above the water, above the standing gondolier’s head. In Mecklenburg’s view of 1849, from which it is measured, its top is about 1.1–1.3 m above the water, near the gondolier’s knee, as the gap boats-1846-ferro-size records; the height reason does not say so.",
+          "it": "Il ferro di 0,9 m poggia su una cima di prua 1 m sopra il bordo, perciò la sua cima sta a circa 2,2 m sull’acqua, sopra la testa del gondoliere in piedi. Nella veduta di Mecklenburg del 1849, da cui è misurato, la cima sta a circa 1,1–1,3 m sull’acqua, all’altezza del ginocchio del gondoliere, come registra la lacuna boats-1846-ferro-size; la motivazione dell’altezza non lo dice."
+        },
+        "fix": {
+          "en": "Lower the stem head so the ferro’s top stands about 1.1–1.3 m above the water, as Mecklenburg paints it, or grade the height D with the conflict stated.",
+          "it": "Si abbassi la cima di prua perché la cima del ferro stia a circa 1,1–1,3 m sull’acqua, come la dipinge Mecklenburg, o si dia all’altezza il grado D dichiarando il contrasto."
+        },
+        "fixed": "67cb0649"
+      },
+      {
+        "feature": "gondola-felze",
+        "attribute": "height",
+        "finding": {
+          "en": "As for the open gondola: the ferro’s top is drawn about 2.2 m above the water, where Mecklenburg shows about 1.1–1.3 m.",
+          "it": "Come per la gondola scoperta: la cima del ferro è disegnata a circa 2,2 m sull’acqua, dove Mecklenburg la mostra a circa 1,1–1,3 m."
+        },
+        "fix": {
+          "en": "Lower the stem head with the open gondola’s, so the ferro’s top stands about 1.1–1.3 m above the water, or grade the height D with the conflict stated.",
+          "it": "Si abbassi la cima di prua come per la gondola scoperta, perché la cima del ferro stia a circa 1,1–1,3 m sull’acqua, o si dia all’altezza il grado D dichiarando il contrasto."
+        },
+        "fixed": "67cb0649"
+      },
+      {
+        "feature": "trabaccolo",
+        "attribute": "height",
+        "finding": {
+          "en": "The reason says the bowsprit is not drawn, but every trabaccolo now has a bowsprit about 5.6 m outboard, with a jib stowed along it at moorings and set under sail; the appearance reason names only lug sails.",
+          "it": "La motivazione dice che il bompresso non è disegnato, ma ogni trabaccolo ha ora un bompresso sporgente di circa 5,6 m, con un fiocco raccolto lungo di esso all’ormeggio e alzato sotto vela; la motivazione dell’aspetto nomina solo le vele al terzo."
+        },
+        "fix": {
+          "en": "State the bowsprit in the height reason, after Penzo’s ‘a due alberi e bompresso’, and the jib with a source, in both languages and in the c. 1863 and c. 1886 records; or stop drawing them.",
+          "it": "Si dichiari il bompresso nella motivazione dell’altezza, secondo il «a due alberi e bompresso» di Penzo, e il fiocco con una fonte, in entrambe le lingue e nei record del 1863 e del 1886 circa; oppure non li si disegni."
+        },
+        "fixed": "67cb0649"
+      },
+      {
+        "feature": "routes",
+        "attribute": "position",
+        "finding": {
+          "en": "Found at the re-check of b9ee2e6c: placing a boat under way only where it has its own corridor skewed the rii’s boats under way to 57 sandoli of 73 (78%), against the record’s 0.35, with 13 gondolas against 0.45, and left the canals one cargo boat of 40 against 0.15; the under-way reason did not say so.",
+          "it": "Rilevato alla verifica di b9ee2e6c: collocare una barca in navigazione solo dove ha un corridoio proprio ha sbilanciato le barche in navigazione nei rii a 57 sandoli su 73 (78%), contro lo 0,35 del record, con 13 gondole contro 0,45, e ha lasciato sui canali una barca da carico su 40 contro 0,15; la motivazione della navigazione non lo diceva."
+        },
+        "fix": {
+          "en": "Keep the record’s mix under way in the rii and on the canals, or state the drawn counts and mix, and why, in the under-way reason in both languages.",
+          "it": "Si mantenga la composizione del record per le barche in navigazione nei rii e sui canali, oppure si dichiarino nella motivazione della navigazione, in entrambe le lingue, i numeri e la composizione disegnati e il perché."
+        },
+        "fixed": "ae9542da"
+      },
+      {
+        "feature": "gondola, gondola-felze, sandolo",
+        "attribute": "appearance",
+        "finding": {
+          "en": "Found at the re-check of ae9542da, and present at the reviewed commit: in a straight-down view (pitch 0°) the open boats’ floors and lower hulls do not draw and the water shows through them; a sandolo under way appears as a rower standing on the water. From 10° of pitch the hulls draw whole.",
+          "it": "Rilevato alla verifica di ae9542da, e presente già al commit esaminato: nella vista verticale (inclinazione 0°) il pagliolo e la parte bassa dello scafo delle barche aperte non vengono disegnati e attraverso di essi si vede l’acqua; un sandolo in navigazione appare come un vogatore in piedi sull’acqua. Da 10° di inclinazione gli scafi sono disegnati per intero."
+        },
+        "fix": {
+          "en": "At every pitch, including 0°, each hull draws its floor, end decks and sides, and no water shows through a boat.",
+          "it": "A ogni inclinazione, 0° compreso, ogni scafo disegna il pagliolo, le coperte d’estremità e i fianchi, e attraverso una barca non si vede l’acqua."
+        },
+        "fixed": "3866333f"
       }
     ],
     "recheck": {
-      "reviewed": "7599a7ac",
+      "reviewed": "3866333f",
       "result": "passed",
       "note": {
-        "en": "Re-check of the fixed features by an independent agent at 7599a7ac: passed.",
-        "it": "Nuova verifica degli elementi corretti da parte di un agente indipendente a 7599a7ac: superata."
+        "en": "Re-check of the fixed features by an independent agent, at b9ee2e6c, ae9542da and finally 3866333f: passed. Every boat under way moves on its own water, with no hull or oar meeting land, a moored boat or another boat over an hour; each type meets its quota except the gondolas of the rii, as the record states; the gondoliers’ dress, the ferro and the trabaccolo’s bowsprit match their reasons; and the hulls draw whole at pitch 0.",
+        "it": "Nuova verifica degli elementi corretti da parte di un agente indipendente, a b9ee2e6c, ae9542da e infine 3866333f: superata. Ogni barca in navigazione si muove su un’acqua propria, senza che scafo o remo tocchi terra, una barca ormeggiata o un’altra barca in un’ora; ogni tipo raggiunge la sua quota salvo le gondole dei rii, come dichiara il record; l’abito dei gondolieri, il ferro e il bompresso del trabaccolo corrispondono alle motivazioni; e gli scafi sono disegnati per intero a inclinazione 0."
       }
     }
   },

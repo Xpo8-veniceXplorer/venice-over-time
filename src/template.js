@@ -88,14 +88,15 @@ export function shell(locale, prefix = '') {
         <div id="place-list"></div><a class="reader-link" href="#reader">${shellIcon('book')}${t.reader}</a></aside>
       <div id="tools"><button id="camera-toggle" aria-controls="camera-menu" aria-expanded="false" title="${t.camera}" aria-label="${t.camera}">${shellIcon('tiltu')}</button>
         <div id="camera-menu">${tools(t.zoom, tool('in', 'plus'), tool('out', 'minus'))}${tools(t.turn, tool('left', 'turnl'), tool('right', 'turnr'))}${tools(t.tilt, tool('up', 'tiltu'), tool('down', 'tiltd'), tool('flat', 'flat'))}${tools(t.view, tool('fit', 'near'), tool('reset', 'fit'))}</div>
-        <button id="split-today" type="button" aria-pressed="false" aria-label="${t.splitToday}" title="${t.splitToday}">${shellIcon('swap')}</button>
+        <button id="people-toggle" type="button" aria-pressed="true" aria-label="${t.people}" title="${t.people}">${shellIcon('people')}</button>
         <button data-camera="north" class="compass" aria-label="${t.north}" title="${t.north}"><b>N</b><i></i></button><output id="angles"></output></div>
       <aside id="detail" class="card"><button id="peek" aria-expanded="false"></button><div id="story"></div></aside>
       <aside id="review-key" hidden></aside>
       <p id="map-status" role="status" hidden></p>
       <button class="survey-credit" id="survey-credit" data-info></button>
     </main>
-    <footer class="dock"><div class="dock-heading"><div><span class="rule"></span><h2>${t.timeline}</h2></div><label>${t.date} <select id="date">${eras.map((era) => `<option value="${escape(era.id)}">${escape(era.label)} · ${escape(era.title)}</option>`).join('')}</select></label></div>
+    <footer class="dock"><div class="dock-heading"><div><span class="rule"></span><h2>${t.timeline}</h2></div><label>${t.date} <select id="date">${eras.map((era) => `<option value="${escape(era.id)}">${escape(era.label)} · ${escape(era.title)}</option>`).join('')}</select></label>
+      <button id="split-today" type="button" hidden aria-pressed="false" aria-controls="divider" aria-label="${t.splitToday}" title="${t.move}">${shellIcon('swap')}${t.compareToday}</button></div>
       <div class="rail"><button id="prev" class="step" aria-label="${t.prev}">${shellIcon('cl')}</button><div id="chips">${eras.map((era) => `<button class="chip" data-era="${escape(era.id)}"><span class="chip-image">${thumbnail(era, prefix)}</span><span class="chip-type"><b>${escape(era.label)}</b><small>${escape(era.title)}</small></span></button>`).join('')}</div>
       <button id="next" class="step" aria-label="${t.next}">${shellIcon('cr')}</button></div>
       <label class="scrub"><span class="sr">${t.range}</span><input id="scrub" type="range" min="0" max="1000" step="1"></label>

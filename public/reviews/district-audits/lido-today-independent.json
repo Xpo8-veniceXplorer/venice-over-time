@@ -1,0 +1,869 @@
+{
+  "area": "lido",
+  "edition": "today",
+  "key": "lido/today",
+  "stage": "independent",
+  "status": "passed",
+  "reviewer": "Independent final re-check · Lido (Claude Opus 5.5)",
+  "date": "2026-12-12",
+  "note": {
+    "en": "Passed on re-check of 134d5e6c4. The island stock gives four Lido buildings dated heights at C: the Excelsior and the Grand Hotel des Bains 18.6 m in place of LiDAR proxies of a low part, the Hungaria the 20 m of 1906, and Malamocco’s bell tower Levi’s 19 m, so it now rises above the church. Appearance is C only where OpenStreetMap types the building: the 12 sampled walls follow the rule at the snapshot date, and the 4 open roofs are D with their reason. One nit: the Excelsior and the Des Bains draw a house façade at D where the Hungaria has an institutional one.",
+    "it": "Superata alla riverifica di 134d5e6c4. Lo stock delle isole dà a quattro edifici del Lido altezze datate con grado C: all’Excelsior e al Grand Hotel des Bains 18,6 m al posto di indicatori LiDAR di una parte bassa, all’Hungaria i 20 m del 1906 e al campanile di Malamocco i 19 m di Levi, perciò ora sale sopra la chiesa. L’aspetto è C solo dove OpenStreetMap dà un tipo all’edificio: i 12 muri estratti seguono la regola alla data dell’estratto, e i 4 tetti aperti sono D con la loro motivazione. Un rilievo minore: l’Excelsior e il Des Bains hanno una facciata di casa con grado D dove l’Hungaria ne ha una istituzionale."
+  },
+  "record": "/reviews/district-audits/lido-today-independent.json",
+  "reviewedHead": "134d5e6c42ee08fab85c3b0b5b8856efd9b8bd00",
+  "bakedHead": "8ec876fa0886535b861bd61f6c371e60a778aaaa",
+  "rechecks": [
+    {
+      "run": "lido-today-recheck-134d5e6c",
+      "round": 2,
+      "date": "2026-12-12",
+      "reviewer": "Independent final re-check · Lido (Claude Opus 5.5)",
+      "reviewedHead": "134d5e6c42ee08fab85c3b0b5b8856efd9b8bd00",
+      "previousHead": "adf427dcb53ecbbfe84df50d80750e6cc2eb82f6",
+      "bakedHead": "068840ddd9d5971b452f5dfef6ce586cb6f37fc5",
+      "commitsReviewed": [
+        "7c6224fbe",
+        "cf21a0856",
+        "8f9440a12",
+        "068840ddd"
+      ],
+      "status": "passed",
+      "method": {
+        "en": "Re-check of the Lido features that changed between the review head adf427dcb (bake 8ec876fa0) and 134d5e6c4 (bake 068840ddd), under the plan’s rule to fix what failed, not the batch: the rest of the sample stands, with no fresh draw. I read 0af6e83db, 7c6224fbe, cf21a0856 and 8f9440a12 and the re-bake 068840ddd; the other commits in the range belong to other areas, and none of them changes a Lido feature. I decoded every wall, roof and ridge of the Lido in the z16 tiles of both bakes and compared them by building, slot, properties and geometry; resolved each Lido wall’s evidence record in tile-evidence.json at both bakes; compared the roof chunks triangle by triangle and the shore tiles by rasterising them; and compared research/data/islands/lido.json, the island stock, reader-inputs.json, bake-overrides.json and c1600-cards.json between the heads. I rendered the changed cards with the reader’s featureCard and featureEvidence in English and Italian. For the appearance rule I read, through Overpass at the snapshot date 2026-12-11T02:00Z, the OpenStreetMap tags of the outline that types each of the 12 sampled walls and the nine named walls, and of examples of the walls that went from D to C and of the open roofs, and counted the stock’s grades at adf427dcb, 7c6224fbe, cf21a0856 and 134d5e6c4. I opened a local production build in headless Chromium at close views of the hotels and of Malamocco.",
+        "it": "Riverifica degli elementi del Lido cambiati fra la revisione della verifica adf427dcb (rigenerazione 8ec876fa0) e 134d5e6c4 (rigenerazione 068840ddd), secondo la regola del piano di correggere ciò che non ha superato la verifica e non l’intero lotto: il resto del campione resta valido, senza nuova estrazione. Ho letto 0af6e83db, 7c6224fbe, cf21a0856 e 8f9440a12 e la rigenerazione 068840ddd; gli altri commit dell’intervallo riguardano altre aree, e nessuno cambia un elemento del Lido. Ho decodificato ogni muro, tetto e colmo del Lido nelle tessere a z16 delle due rigenerazioni e li ho confrontati per edificio, posizione, proprietà e geometria; ho risolto in tile-evidence.json la scheda di evidenza di ogni muro del Lido nelle due rigenerazioni; ho confrontato i blocchi dei tetti triangolo per triangolo e le tessere della riva rasterizzandole; e ho confrontato fra le due revisioni research/data/islands/lido.json, lo stock delle isole, reader-inputs.json, bake-overrides.json e c1600-cards.json. Ho generato le schede cambiate con featureCard e featureEvidence del lettore in inglese e in italiano. Per la regola dell’aspetto ho letto tramite Overpass, alla data dell’estratto 2026-12-11T02:00Z, gli attributi OpenStreetMap della sagoma che dà il tipo a ciascuno dei 12 muri estratti e dei nove muri nominati, e ad alcuni esempi dei muri passati da D a C e dei tetti aperti, e ho contato i gradi dello stock a adf427dcb, 7c6224fbe, cf21a0856 e 134d5e6c4. Ho aperto una build locale di produzione in Chromium headless da vedute ravvicinate degli alberghi e di Malamocco."
+      },
+      "results": [
+        {
+          "feature": "island-ctrn-c44d9675-c3ae-474c-b8fb-2f3f8648a818",
+          "attribute": "height",
+          "decision": "pass",
+          "evidence": {
+            "en": "The island stock gives the Excelsior 18.6 m, method dated-height, C, from its own entry in HEIGHTS, as 1913 and 1997 do; the card’s height row gives the note and its two sources in both languages. Its roof peaks at 23.1 m (11.1 m before), and from the sea it stands above the beach with five rows of windows.",
+            "it": "Lo stock delle isole dà all’Excelsior 18,6 m, metodo dated-height, C, dalla sua voce in HEIGHTS, come il 1913 e il 1997; la riga dell’altezza della scheda dà la nota e le sue due fonti in entrambe le lingue. Il suo tetto culmina a 23,1 m (prima 11,1 m), e dal mare sale sopra la spiaggia con cinque file di finestre."
+          }
+        },
+        {
+          "feature": "island-ctrn-31ff4c39-5c7a-4b2e-a5ab-ff13da9b0345",
+          "attribute": "height",
+          "decision": "pass",
+          "evidence": {
+            "en": "The Des Bains takes 18.6 m, dated-height, C, from Nicoletto’s six-storey centre and five-storey wings of Sicher’s form of 1924–1926, the wings at 3.71 m, as in 1997. The note names OpenStreetMap’s building=ruins tag on the outline, which I confirmed at the snapshot date, and says that no source records a loss of height since 1997. Its roof peaks at 23.1 m (11.4 m before).",
+            "it": "Il Des Bains prende 18,6 m, dated-height, C, dal corpo centrale di sei piani e dalle ali di cinque della forma di Sicher del 1924–1926 descritti da Nicoletto, le ali da 3,71 m, come nel 1997. La nota indica l’attributo building=ruins di OpenStreetMap sulla sagoma, che ho verificato alla data dell’estratto, e dice che nessuna fonte registra una perdita di altezza dal 1997. Il suo tetto culmina a 23,1 m (prima 11,4 m)."
+          }
+        },
+        {
+          "feature": "island-ctrn-945ceb48-5b36-4797-9227-8d904d93b01f",
+          "attribute": "height",
+          "decision": "pass",
+          "evidence": {
+            "en": "Malamocco’s bell tower takes Levi’s 19 m (1890, p. 72), dated-height, C, in place of the storey rule’s 9.3 m at D, as every edition from c. 1729 to 1997 does. From the east its shaft now rises above the 12.5 m eaves of Santa Maria Assunta.",
+            "it": "Il campanile di Malamocco prende i 19 m di Levi (1890, p. 72), dated-height, C, al posto dei 9,3 m della regola dei piani con grado D, come ogni edizione dal 1729 circa al 1997. Da est la sua canna sale ora sopra la gronda di 12,5 m di Santa Maria Assunta."
+          }
+        },
+        {
+          "feature": "island-ctrn-8d90cdac-66cf-41e8-9529-b75a78ca3f83",
+          "attribute": "height",
+          "decision": "pass",
+          "evidence": {
+            "en": "The Hungaria takes the 20 m of its description of 1906, dated-height, C, in place of OpenStreetMap’s four storeys (14.84 m), which its note names as an alternative reading. The review had passed 14.84 m; the change follows 1913 and 1997 and is supported. Its roof peaks at 24.5 m.",
+            "it": "L’Hungaria prende i 20 m della sua descrizione del 1906, dated-height, C, al posto dei quattro piani di OpenStreetMap (14,84 m), che la nota indica come lettura alternativa. La verifica aveva accettato 14,84 m; il cambiamento segue il 1913 e il 1997 ed è sostenuto. Il suo tetto culmina a 24,5 m."
+          }
+        },
+        {
+          "feature": "sample.ordinary (12 walls)",
+          "attribute": "appearance",
+          "decision": "pass",
+          "evidence": {
+            "en": "Under the new rule appearance is C only where the OpenStreetMap outline that types the wall gives a type. At the snapshot date the matching outlines of fc3d1e6b, 6762a244, 914b7348, fa08c2a3, f865fdb8, a1b7625c and 05250534 (ways 141981946, 146132100, 141988434, 141987253, 141979694, 141987501 and 141986921) are building=yes, and the containing outlines of 0e9f824a and 3cd89391 are building=yes (way 146055228) and building=construction (way 140951901), so these nine go from C to D, as the rule requires. 6283805c and 91399e38 have no typing outline and stay D; 4c7e5aeb lies in a building=hut (way 146056245) and stays C. No other attribute or height of the twelve changed. The card’s appearance row gives the rule in both languages.",
+            "it": "Con la nuova regola l’aspetto è C solo dove la sagoma OpenStreetMap che dà il tipo al muro indica un tipo. Alla data dell’estratto le sagome corrispondenti di fc3d1e6b, 6762a244, 914b7348, fa08c2a3, f865fdb8, a1b7625c e 05250534 (elementi 141981946, 146132100, 141988434, 141987253, 141979694, 141987501 e 141986921) sono building=yes, e le sagome contenitrici di 0e9f824a e 3cd89391 sono building=yes (elemento 146055228) e building=construction (elemento 140951901), perciò questi nove passano da C a D, come la regola richiede. 6283805c e 91399e38 non hanno una sagoma che dia il tipo e restano D; 4c7e5aeb sta in un building=hut (elemento 146056245) e resta C. Nessun altro attributo o altezza dei dodici è cambiato. La riga dell’aspetto della scheda dà la regola in entrambe le lingue."
+          }
+        },
+        {
+          "feature": "island stock, Lido",
+          "attribute": "appearance",
+          "decision": "pass",
+          "evidence": {
+            "en": "7c6224fbe moves 2,530 Lido walls of the stock from C to D and 12 from D to C, and cf21a0856 moves the 4 open roofs from C to D, as the commits state; besides the four dated heights nothing else in the stock’s Lido rows changes, and in the tiles every change is at slot 7 alone. The examples check: walls that went to C lie in a building=hut (way 140950572) and a building=apartments (way 141977700), and the open roofs’ outlines are building=roof (ways 141988992 and 141989504), whose cards say why the closed walls make the façade D.",
+            "it": "7c6224fbe porta 2.530 muri del Lido dello stock da C a D e 12 da D a C, e cf21a0856 porta i 4 tetti aperti da C a D, come dicono i commit; oltre alle quattro altezze datate nient’altro cambia nelle righe del Lido dello stock, e nelle tessere ogni cambiamento è alla sola posizione 7. Gli esempi tornano: muri passati a C stanno in un building=hut (elemento 140950572) e in un building=apartments (elemento 141977700), e le sagome dei tetti aperti sono building=roof (elementi 141988992 e 141989504), le cui schede dicono perché i muri chiusi rendono D la facciata."
+          }
+        },
+        {
+          "feature": "named stock walls",
+          "attribute": "appearance",
+          "decision": "pass",
+          "evidence": {
+            "en": "Five of the nine named walls go from C to D: the Des Bains (building=ruins) and the Excelsior, the Casinò, the Palazzo del Cinema and the airport terminal (building=yes), which the stock draws with a house façade. The Hungaria (building=hotel), the two churches and the bell tower stay C. D is the honest grade for a façade drawn from the footprint’s size, and the 1913 and 1997 editions already grade these outlines’ appearance D.",
+            "it": "Cinque dei nove muri nominati passano da C a D: il Des Bains (building=ruins) e l’Excelsior, il Casinò, il Palazzo del Cinema e l’aerostazione (building=yes), che lo stock disegna con una facciata di casa. L’Hungaria (building=hotel), le due chiese e il campanile restano C. D è il grado corretto per una facciata dedotta dalla dimensione dell’impronta, e le edizioni del 1913 e del 1997 danno già D all’aspetto di queste sagome."
+          }
+        },
+        {
+          "feature": "islandCoverage(\"lido\", \"today\").note",
+          "attribute": "note",
+          "decision": "pass",
+          "evidence": {
+            "en": "The Lido’s Today note now counts 2,389 heights from the LiDAR, 59 from OpenStreetMap tags, 4 from a dated source and 1,850 from the storey rule or the type median, which sum to its 4,302 walls, and the gap lido-build-hotel-heights names Today. English and Italian agree.",
+            "it": "La nota di Oggi del Lido conta ora 2.389 altezze dal LiDAR, 59 dagli attributi OpenStreetMap, 4 da una fonte datata e 1.850 dalla regola dei piani o dalla mediana del tipo, che sommano i suoi 4.302 muri, e la lacuna lido-build-hotel-heights nomina Oggi. Inglese e italiano concordano."
+          }
+        }
+      ],
+      "remainingFailures": [],
+      "nits": [
+        {
+          "id": "LToday-R2-N1",
+          "record": "scripts/island-stock.py, HEIGHTS and kind_of(); research/data/period-city/island-stock.geojson.gz, facade and grades.appearance of island-ctrn-c44d9675-c3ae-474c-b8fb-2f3f8648a818 and island-ctrn-31ff4c39-5c7a-4b2e-a5ab-ff13da9b0345",
+          "finding": {
+            "en": "The Excelsior and the Des Bains are hotels with height notes of their own, but OpenStreetMap types neither (building=yes and building=ruins), so Today draws them with a house façade graded D, while the Hungaria, tagged building=hotel, has an institutional façade at C.",
+            "it": "L’Excelsior e il Des Bains sono alberghi con note di altezza proprie, ma OpenStreetMap non dà un tipo a nessuno dei due (building=yes e building=ruins), perciò Oggi li disegna con una facciata di casa con grado D, mentre l’Hungaria, indicata come building=hotel, ha una facciata istituzionale con grado C."
+          },
+          "fix": {
+            "en": "Give the two hotels the institutional façade by their named type, with the reasoning in the HEIGHTS note, and grade it C; or keep D and say on their cards that the house façade stands in for a hotel.",
+            "it": "Dare ai due alberghi la facciata istituzionale per il loro tipo nominato, con la motivazione nella nota di HEIGHTS, e grado C; oppure mantenere D e dire sulle loro schede che la facciata di casa sta al posto di quella di un albergo."
+          }
+        }
+      ],
+      "visual": {
+        "browser": "Chromium 159.0.8154.6 headless via Playwright",
+        "viewport": {
+          "width": 1280,
+          "height": 800
+        },
+        "pageLoads": 29,
+        "consoleErrors": 0,
+        "pageErrors": 0,
+        "failedRequests": 0,
+        "externalRequests": 0,
+        "cameraPaths": [
+          "/?era=today&place=arsenale&view=3d&cam=12.3685%2C45.4035%2C17.6%2C60%2C290",
+          "/?era=today&place=arsenale&view=3d&cam=12.3730%2C45.4148%2C17.6%2C60%2C320",
+          "/?era=today&place=arsenale&view=3d&cam=12.33832%2C45.37253%2C17.9%2C55%2C250",
+          "/?era=today&place=arsenale&view=3d&cam=12.3745%2C45.4055%2C16.2%2C60%2C330"
+        ],
+        "note": {
+          "en": "The Excelsior now stands five storeys high behind its pier instead of as a low slab, the Hungaria rises above its neighbours, and from the east Malamocco’s bell tower rises above the church’s eaves. The session made 29 logged page loads on port 4325 with no console error, page error, failed request or request outside the local server. One further run stopped at a screenshot timeout under SwiftShader, and two cameras outside the map’s limits (pitch 70, zoom 18.2) fell back to the Arsenale. Views taken before the walls had loaded show roofs only; with a 30 s wait every view drew its walls. Screenshots stayed in the system temp folder, outside the checkout.",
+          "it": "L’Excelsior sorge ora alto cinque piani dietro il suo pontile invece che come una lastra bassa, l’Hungaria sale sopra i vicini, e da est il campanile di Malamocco sale sopra la gronda della chiesa. La sessione ha fatto 29 caricamenti di pagina registrati sulla porta 4325 senza errori di console o di pagina, richieste fallite o richieste esterne al server locale. Un’altra esecuzione si è fermata per il tempo scaduto di una schermata con SwiftShader, e due inquadrature fuori dai limiti della mappa (inclinazione 70, zoom 18,2) sono tornate all’Arsenale. Le vedute riprese prima che i muri fossero caricati mostrano solo i tetti; con un’attesa di 30 s ogni veduta ha disegnato i muri. Le schermate sono rimaste nella cartella temporanea di sistema, fuori dalla copia di lavoro."
+        }
+      },
+      "decision": "passed"
+    }
+  ],
+  "method": {
+    "en": "One independent pass on the pinned head adf427dcb, after the re-bake at 8ec876fa0; no open pull request changes a bake input. I decoded the z16 wall tiles at slot 7, kept the walls with island_area lido and deduplicated them by building_id: 4300 walls, 0 of them named or dated and 4300 ordinary. I drew the first 12 ordinary IDs in the SHA-256 order of auditPlan for run lido/today/adf427dcb. Today has no dated input, so all 4,300 of its walls are island stock and ordinary. I also checked, as named walls, the nine buildings the 1997 input keeps by name, which Today draws as stock, against the stock’s own records and the earlier editions. I read every card through featureEvidence and the reader’s featureCard in English and Italian, checked the edition against lido.json, the Lido register, the dated-input and island-bake notes and the event list, and opened a local production build in headless Chromium at the fixed overview, crossing and landmark orbit and at close views.",
+    "it": "Un solo passaggio indipendente sulla revisione fissata adf427dcb, dopo la rigenerazione di 8ec876fa0; nessuna richiesta di modifica aperta cambia un dato della rigenerazione. Ho decodificato le tessere dei muri a z16 alla posizione 7, tenuto i muri con island_area lido ed eliminato i duplicati per building_id: 4300 muri, 0 nominati o datati e 4300 ordinari. Ho preso i primi 12 ID ordinari nell’ordine SHA-256 di auditPlan per l’esecuzione lido/today/adf427dcb. Oggi non ha dati datati, perciò tutti i suoi 4.300 muri sono stock delle isole e ordinari. Ho verificato anche, come muri nominati, i nove edifici che i dati del 1997 conservano per nome e che Oggi disegna come stock, sui record dello stock e sulle edizioni precedenti. Ho letto ogni scheda con featureEvidence e con featureCard del lettore in inglese e in italiano, verificato l’edizione su lido.json, sul registro del Lido, sulle note dei dati datati e della rigenerazione delle isole e sull’elenco degli eventi, e aperto una build di produzione locale in Chromium headless dalle inquadrature fisse d’insieme, di attraversamento e d’orbita e da vedute ravvicinate."
+  },
+  "sample": {
+    "run": "lido/today/adf427dcb",
+    "population": 4300,
+    "ordinary": [
+      "island-ctrn-fc3d1e6b-014a-4a32-bf28-3ecff8287ad7",
+      "island-ctrn-6762a244-0729-490b-b690-204d4d9ba024",
+      "island-ctrn-0e9f824a-39d5-45b5-8edb-c6ff0fce0e66",
+      "island-ctrn-914b7348-8045-4930-8a5f-50111e6cde6b",
+      "island-ctrn-fa08c2a3-5dd4-4e97-9098-12686951ecd8",
+      "island-ctrn-3cd89391-6c5a-4a5b-8572-ee46bf156529",
+      "island-ctrn-6283805c-e6d6-4319-afbe-7ce97ede30d0",
+      "island-ctrn-f865fdb8-bbb9-4ada-a214-67da3e91ba81",
+      "island-ctrn-91399e38-3ec9-4663-ad00-6261b0bd3adc",
+      "island-ctrn-4c7e5aeb-0732-46f4-86d9-ac5d9dcbffbf",
+      "island-ctrn-a1b7625c-002e-407e-8270-28524f3062a0",
+      "island-ctrn-05250534-00fc-4209-9431-047a0a4570a0"
+    ],
+    "inventoryComplete": true,
+    "mandatory": [
+      "lido-san-nicolo",
+      "island-ctrn-31ff4c39-5c7a-4b2e-a5ab-ff13da9b0345",
+      "island-ctrn-8d90cdac-66cf-41e8-9529-b75a78ca3f83",
+      "island-ctrn-c44d9675-c3ae-474c-b8fb-2f3f8648a818",
+      "island-ctrn-6fb77857-88df-4c2d-a420-3ea9e9d9d4f4",
+      "island-ctrn-cc3191f0-f247-41b7-88f9-8ee56559574a",
+      "island-ctrn-418824b4-aa13-42bf-8a74-ae1477a71fe2",
+      "island-ctrn-11126232-749b-45d3-9a40-57ccbe6c9b0d",
+      "island-ctrn-0282c918-7c56-4bfd-b72f-992d5e6a8adc",
+      "island-ctrn-945ceb48-5b36-4797-9227-8d904d93b01f"
+    ]
+  },
+  "audit": {
+    "attributesChecked": 132,
+    "failed": 3,
+    "failureRate": 0.0227,
+    "threshold": 0.02,
+    "countMethod": {
+      "en": "Six attributes, N included, for each of the 12 ordinary walls, San Nicolò, no dated surface and the nine buildings the 1997 input keeps by name: 22 features. The events are checked against what the edition draws and are not counted as separate attributes.",
+      "it": "Sei attributi, N compresi, per ciascuno dei 12 muri ordinari, per San Nicolò, per nessuna superficie datata e per i nove edifici che i dati del 1997 conservano per nome: 22 elementi. Gli eventi sono verificati su ciò che l’edizione disegna e non sono contati come attributi a parte."
+    },
+    "ordinaryAttributesChecked": 72,
+    "ordinaryAttributeFailures": 0,
+    "ordinaryEvidenceId": [
+      "i81",
+      "i76",
+      "i109",
+      "i91",
+      "i28",
+      "i191",
+      "i23",
+      "i1",
+      "i34",
+      "i40"
+    ],
+    "ordinaryGrades": {
+      "position": "C",
+      "footprint": "B",
+      "height": "C",
+      "roof": "C",
+      "appearance": "C",
+      "date": "C"
+    },
+    "ordinaryEvidence": [
+      {
+        "id": "island-ctrn-fc3d1e6b-014a-4a32-bf28-3ecff8287ad7",
+        "evidenceId": "i81",
+        "heightMeters": 10.62,
+        "baseMeters": 0,
+        "heightMethod": "lidar-2008",
+        "centre": [
+          12.368613,
+          45.413206
+        ],
+        "first": 7,
+        "last": 7,
+        "grades": {
+          "position": "C",
+          "footprint": "B",
+          "height": "C",
+          "roof": "C",
+          "appearance": "C",
+          "date": "C"
+        }
+      },
+      {
+        "id": "island-ctrn-6762a244-0729-490b-b690-204d4d9ba024",
+        "evidenceId": "i76",
+        "heightMeters": 3.39,
+        "baseMeters": 0,
+        "heightMethod": "lidar-2008",
+        "centre": [
+          12.341735,
+          45.375442
+        ],
+        "first": 7,
+        "last": 7,
+        "grades": {
+          "position": "C",
+          "footprint": "B",
+          "height": "C",
+          "roof": "C",
+          "appearance": "C",
+          "date": "C"
+        }
+      },
+      {
+        "id": "island-ctrn-0e9f824a-39d5-45b5-8edb-c6ff0fce0e66",
+        "evidenceId": "i109",
+        "heightMeters": 7.58,
+        "baseMeters": 0,
+        "heightMethod": "lidar-2008",
+        "centre": [
+          12.328453,
+          45.354216
+        ],
+        "first": 7,
+        "last": 7,
+        "grades": {
+          "position": "C",
+          "footprint": "B",
+          "height": "C",
+          "roof": "C",
+          "appearance": "C",
+          "date": "C"
+        }
+      },
+      {
+        "id": "island-ctrn-914b7348-8045-4930-8a5f-50111e6cde6b",
+        "evidenceId": "i91",
+        "heightMeters": 9.05,
+        "baseMeters": 0,
+        "heightMethod": "lidar-2008",
+        "centre": [
+          12.366279,
+          45.414066
+        ],
+        "first": 7,
+        "last": 7,
+        "grades": {
+          "position": "C",
+          "footprint": "B",
+          "height": "C",
+          "roof": "C",
+          "appearance": "C",
+          "date": "C"
+        }
+      },
+      {
+        "id": "island-ctrn-fa08c2a3-5dd4-4e97-9098-12686951ecd8",
+        "evidenceId": "i28",
+        "heightMeters": 11.22,
+        "baseMeters": 0,
+        "heightMethod": "lidar-2008",
+        "centre": [
+          12.368852,
+          45.412954
+        ],
+        "first": 7,
+        "last": 7,
+        "grades": {
+          "position": "C",
+          "footprint": "B",
+          "height": "C",
+          "roof": "C",
+          "appearance": "C",
+          "date": "C"
+        }
+      },
+      {
+        "id": "island-ctrn-3cd89391-6c5a-4a5b-8572-ee46bf156529",
+        "evidenceId": "i191",
+        "heightMeters": 5.28,
+        "baseMeters": 0,
+        "heightMethod": "lidar-2008",
+        "centre": [
+          12.384129,
+          45.423892
+        ],
+        "first": 7,
+        "last": 7,
+        "grades": {
+          "position": "C",
+          "footprint": "B",
+          "height": "C",
+          "roof": "C",
+          "appearance": "C",
+          "date": "C"
+        }
+      },
+      {
+        "id": "island-ctrn-6283805c-e6d6-4319-afbe-7ce97ede30d0",
+        "evidenceId": "i23",
+        "heightMeters": 2.76,
+        "baseMeters": 0,
+        "heightMethod": "island-type-median",
+        "centre": [
+          12.379183,
+          45.416224
+        ],
+        "first": 7,
+        "last": 7,
+        "grades": {
+          "position": "C",
+          "footprint": "B",
+          "height": "C",
+          "roof": "C",
+          "appearance": "D",
+          "date": "C"
+        }
+      },
+      {
+        "id": "island-ctrn-f865fdb8-bbb9-4ada-a214-67da3e91ba81",
+        "evidenceId": "i1",
+        "heightMeters": 9.3,
+        "baseMeters": 0,
+        "heightMethod": "storey-rule",
+        "centre": [
+          12.379026,
+          45.423285
+        ],
+        "first": 7,
+        "last": 7,
+        "grades": {
+          "position": "C",
+          "footprint": "B",
+          "height": "D",
+          "roof": "C",
+          "appearance": "C",
+          "date": "C"
+        }
+      },
+      {
+        "id": "island-ctrn-91399e38-3ec9-4663-ad00-6261b0bd3adc",
+        "evidenceId": "i23",
+        "heightMeters": 2.76,
+        "baseMeters": 0,
+        "heightMethod": "island-type-median",
+        "centre": [
+          12.374926,
+          45.412447
+        ],
+        "first": 7,
+        "last": 7,
+        "grades": {
+          "position": "C",
+          "footprint": "B",
+          "height": "C",
+          "roof": "C",
+          "appearance": "D",
+          "date": "C"
+        }
+      },
+      {
+        "id": "island-ctrn-4c7e5aeb-0732-46f4-86d9-ac5d9dcbffbf",
+        "evidenceId": "i23",
+        "heightMeters": 2.76,
+        "baseMeters": 0,
+        "heightMethod": "island-type-median",
+        "centre": [
+          12.32993,
+          45.358237
+        ],
+        "first": 7,
+        "last": 7,
+        "grades": {
+          "position": "C",
+          "footprint": "B",
+          "height": "C",
+          "roof": "C",
+          "appearance": "C",
+          "date": "C"
+        }
+      },
+      {
+        "id": "island-ctrn-a1b7625c-002e-407e-8270-28524f3062a0",
+        "evidenceId": "i34",
+        "heightMeters": 4.05,
+        "baseMeters": 0,
+        "heightMethod": "lidar-2008",
+        "centre": [
+          12.366629,
+          45.412577
+        ],
+        "first": 7,
+        "last": 7,
+        "grades": {
+          "position": "C",
+          "footprint": "B",
+          "height": "C",
+          "roof": "C",
+          "appearance": "C",
+          "date": "C"
+        }
+      },
+      {
+        "id": "island-ctrn-05250534-00fc-4209-9431-047a0a4570a0",
+        "evidenceId": "i40",
+        "heightMeters": 4.03,
+        "baseMeters": 0,
+        "heightMethod": "lidar-2008",
+        "centre": [
+          12.366035,
+          45.413536
+        ],
+        "first": 7,
+        "last": 7,
+        "grades": {
+          "position": "C",
+          "footprint": "B",
+          "height": "C",
+          "roof": "C",
+          "appearance": "C",
+          "date": "C"
+        }
+      }
+    ],
+    "landmarkModels": [
+      {
+        "id": "lido-san-nicolo",
+        "note": {
+          "en": "The church of 1627–1628 follows the survey outline of way 140950703 (model x −15 to 9.4 m, y −77.25 to −26.9 m; outline x −15 to 9.5 m, y −77.1 to −27.5 m) and the four ranges the monastery outline (model x 4–82.5 m, y −31.9 to 28.9 m; outline x 4–81.9 m, y −31.9 to 28.9 m), at the 2008 LiDAR eaves of 12.47 m and 12.12 m. Levi (1890, §141, p. 88) gives the tower about 38 m with a fifteenth-century shaft and a seventeenth-century belfry, and Bernardello and Merlo date the cloister to 1530, the dormitory’s raising to 1584 and the north range’s present form to about 1620, all before 1729. Today’s survey outlines of the church and monastery give way to the model, and no stock wall enters the clearance. All six attributes are C with their reasoning. Supported.",
+          "it": "La chiesa del 1627–1628 segue la sagoma di rilievo del way 140950703 (modello x da −15 a 9,4 m, y da −77,25 a −26,9 m; sagoma x da −15 a 9,5 m, y da −77,1 a −27,5 m) e le quattro ali la sagoma del monastero (modello x 4–82,5 m, y da −31,9 a 28,9 m; sagoma x 4–81,9 m, y da −31,9 a 28,9 m), alle gronde LiDAR del 2008 di 12,47 m e 12,12 m. Levi (1890, §141, p. 88) dà al campanile circa 38 m con canna del Quattrocento e cella del Seicento, e Bernardello e Merlo datano il chiostro al 1530, il sopralzo del dormitorio al 1584 e la forma attuale dell’ala nord a verso il 1620, tutti anteriori al 1729. Le sagome di rilievo odierne della chiesa e del monastero cedono il posto al modello, e nessun muro dello stock entra nell’area di rispetto. Tutti e sei gli attributi sono C con la loro motivazione. Sostenuto."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "C",
+          "roof": "C",
+          "appearance": "C",
+          "date": "C"
+        },
+        "result": "pass"
+      }
+    ],
+    "namedStockWalls": [
+      {
+        "id": "island-ctrn-31ff4c39-5c7a-4b2e-a5ab-ff13da9b0345",
+        "name": {
+          "en": "The Grand Hotel des Bains",
+          "it": "Il Grand Hotel des Bains"
+        },
+        "evidenceId": "i182",
+        "heightMeters": 6.91,
+        "grades": {
+          "position": "C",
+          "footprint": "B",
+          "height": "C",
+          "roof": "C",
+          "appearance": "C",
+          "date": "C"
+        },
+        "result": "fail: height",
+        "note": {
+          "en": "Today draws the Grand Hotel des Bains as stock at 6.91 m, the 2008 LiDAR proxy, graded C. Its height fails: see the failures. Position C, footprint B, roof C, appearance C and date C are supported.",
+          "it": "Oggi disegna il Grand Hotel des Bains come stock a 6,91 m, l’indicatore LiDAR del 2008, con grado C. La sua altezza non supera la verifica: vedere gli errori. Posizione C, sagoma B, tetto C, aspetto C e data C sono sostenuti."
+        }
+      },
+      {
+        "id": "island-ctrn-8d90cdac-66cf-41e8-9529-b75a78ca3f83",
+        "name": {
+          "en": "The Ausonia & Hungaria",
+          "it": "L’Ausonia & Hungaria"
+        },
+        "evidenceId": "i12",
+        "heightMeters": 14.84,
+        "grades": {
+          "position": "C",
+          "footprint": "B",
+          "height": "C",
+          "roof": "C",
+          "appearance": "C",
+          "date": "C"
+        },
+        "result": "pass",
+        "note": {
+          "en": "The Hungaria stands at 14.84 m from an OpenStreetMap count of four storeys, graded C under the stock’s rule. The 1906 description gives five floors and about 20 m; the conflict is an observation, not a Today failure. Supported.",
+          "it": "L’Hungaria sorge a 14,84 m da un numero di quattro piani di OpenStreetMap, con grado C secondo la regola dello stock. La descrizione del 1906 dà cinque piani e circa 20 m; il contrasto è un’osservazione, non un errore di Oggi. Sostenuto."
+        }
+      },
+      {
+        "id": "island-ctrn-c44d9675-c3ae-474c-b8fb-2f3f8648a818",
+        "name": {
+          "en": "The Excelsior",
+          "it": "L’Excelsior"
+        },
+        "evidenceId": "i291",
+        "heightMeters": 6.54,
+        "grades": {
+          "position": "C",
+          "footprint": "B",
+          "height": "C",
+          "roof": "C",
+          "appearance": "C",
+          "date": "C"
+        },
+        "result": "fail: height",
+        "note": {
+          "en": "Today draws the Excelsior as stock at 6.54 m, the 2008 LiDAR proxy, graded C. Its height fails: see the failures. The other five attributes are supported.",
+          "it": "Oggi disegna l’Excelsior come stock a 6,54 m, l’indicatore LiDAR del 2008, con grado C. La sua altezza non supera la verifica: vedere gli errori. Gli altri cinque attributi sono sostenuti."
+        }
+      },
+      {
+        "id": "island-ctrn-6fb77857-88df-4c2d-a420-3ea9e9d9d4f4",
+        "name": {
+          "en": "The Casinò",
+          "it": "Il Casinò"
+        },
+        "evidenceId": "i234",
+        "heightMeters": 17.42,
+        "grades": {
+          "position": "C",
+          "footprint": "B",
+          "height": "C",
+          "roof": "C",
+          "appearance": "C",
+          "date": "C"
+        },
+        "result": "pass",
+        "note": {
+          "en": "The Casinò stands at its 2008 LiDAR eaves of 17.42 m, C. Supported.",
+          "it": "Il Casinò sorge alla gronda LiDAR del 2008 di 17,42 m, C. Sostenuto."
+        }
+      },
+      {
+        "id": "island-ctrn-cc3191f0-f247-41b7-88f9-8ee56559574a",
+        "name": {
+          "en": "The Palazzo del Cinema",
+          "it": "Il Palazzo del Cinema"
+        },
+        "evidenceId": "i295",
+        "heightMeters": 9.68,
+        "grades": {
+          "position": "C",
+          "footprint": "B",
+          "height": "C",
+          "roof": "C",
+          "appearance": "C",
+          "date": "C"
+        },
+        "result": "pass",
+        "note": {
+          "en": "The Palazzo del Cinema stands at its 2008 LiDAR eaves of 9.68 m, C. Supported.",
+          "it": "Il Palazzo del Cinema sorge alla gronda LiDAR del 2008 di 9,68 m, C. Sostenuto."
+        }
+      },
+      {
+        "id": "island-ctrn-418824b4-aa13-42bf-8a74-ae1477a71fe2",
+        "name": {
+          "en": "The airport terminal",
+          "it": "L’aerostazione"
+        },
+        "evidenceId": "i201",
+        "heightMeters": 4.43,
+        "grades": {
+          "position": "C",
+          "footprint": "B",
+          "height": "C",
+          "roof": "C",
+          "appearance": "C",
+          "date": "C"
+        },
+        "result": "pass",
+        "note": {
+          "en": "The airport terminal stands at its 2008 LiDAR eaves of 4.43 m, C. Supported.",
+          "it": "L’aerostazione sorge alla gronda LiDAR del 2008 di 4,43 m, C. Sostenuto."
+        }
+      },
+      {
+        "id": "island-ctrn-11126232-749b-45d3-9a40-57ccbe6c9b0d",
+        "name": {
+          "en": "Santa Maria Elisabetta",
+          "it": "Santa Maria Elisabetta"
+        },
+        "evidenceId": "i117",
+        "heightMeters": 7.25,
+        "grades": {
+          "position": "C",
+          "footprint": "B",
+          "height": "C",
+          "roof": "C",
+          "appearance": "C",
+          "date": "C"
+        },
+        "result": "pass",
+        "note": {
+          "en": "Santa Maria Elisabetta stands at its 2008 LiDAR eaves of 7.25 m, C. Supported.",
+          "it": "Santa Maria Elisabetta sorge alla gronda LiDAR del 2008 di 7,25 m, C. Sostenuto."
+        }
+      },
+      {
+        "id": "island-ctrn-0282c918-7c56-4bfd-b72f-992d5e6a8adc",
+        "name": {
+          "en": "Santa Maria Assunta, Malamocco",
+          "it": "Santa Maria Assunta, Malamocco"
+        },
+        "evidenceId": "i55",
+        "heightMeters": 12.5,
+        "grades": {
+          "position": "C",
+          "footprint": "B",
+          "height": "C",
+          "roof": "C",
+          "appearance": "C",
+          "date": "C"
+        },
+        "result": "pass",
+        "note": {
+          "en": "Santa Maria Assunta stands at its 2008 LiDAR eaves of 12.5 m, C, with a low pitched roof. Supported.",
+          "it": "Santa Maria Assunta sorge alla gronda LiDAR del 2008 di 12,5 m, C, con un tetto a falde basse. Sostenuto."
+        }
+      },
+      {
+        "id": "island-ctrn-945ceb48-5b36-4797-9227-8d904d93b01f",
+        "name": {
+          "en": "Malamocco’s bell tower",
+          "it": "Il campanile di Malamocco"
+        },
+        "evidenceId": "i1",
+        "heightMeters": 9.3,
+        "grades": {
+          "position": "C",
+          "footprint": "B",
+          "height": "D",
+          "roof": "C",
+          "appearance": "C",
+          "date": "C"
+        },
+        "result": "fail: height",
+        "note": {
+          "en": "Today draws Malamocco’s bell tower at 9.3 m by the house storey rule, graded D. Its height fails: see the failures. Position C, footprint B, roof C, appearance C and date C are supported.",
+          "it": "Oggi disegna il campanile di Malamocco a 9,3 m con la regola dei piani delle case, con grado D. La sua altezza non supera la verifica: vedere gli errori. Posizione C, sagoma B, tetto C, aspetto C e data C sono sostenuti."
+        }
+      }
+    ],
+    "datedSurfaces": [],
+    "eventDecisions": [
+      {
+        "id": "mose-inlet-works",
+        "treatment": "today",
+        "note": {
+          "en": "Today’s jetties include the MOSE widening. Supported.",
+          "it": "I moli odierni comprendono l’allargamento del MOSE. Sostenuto."
+        }
+      },
+      {
+        "id": "san-nicolo-church-1627",
+        "treatment": "drawn",
+        "note": {
+          "en": "The model replaces the survey outlines of the church and monastery. Supported.",
+          "it": "Il modello sostituisce le sagome di rilievo della chiesa e del monastero. Sostenuto."
+        }
+      }
+    ]
+  },
+  "failures": [
+    {
+      "id": "island-ctrn-c44d9675-c3ae-474c-b8fb-2f3f8648a818",
+      "attribute": "height",
+      "finding": {
+        "en": "Today draws the Excelsior as stock at 6.54 m, the 2008 LiDAR eaves proxy at C. The island stock uses the proxy unless an OpenStreetMap storey count shows it reading a low part, and this outline has none. The Lido’s dated-input note and gap lido-build-hotel-heights record that the proxy reads a courtyard or a low part here, and the standing hotel rises several storeys with its towers. In the close view it is a low slab beside the Casinò and the Palazzo del Cinema.",
+        "it": "Oggi disegna l’Excelsior come stock a 6,54 m, l’indicatore LiDAR di gronda del 2008 a C. Lo stock delle isole usa l’indicatore salvo che un numero di piani di OpenStreetMap mostri che legge una parte bassa, e questa sagoma non ne ha. La nota dei dati datati del Lido e la lacuna lido-build-hotel-heights registrano che qui l’indicatore legge una corte o una parte bassa, e l’albergo in piedi sale per più piani con le sue torri. Nella veduta ravvicinata è una lastra bassa accanto al Casinò e al Palazzo del Cinema."
+      },
+      "fix": {
+        "en": "Correct the feature: give the Excelsior a height of its own in the island stock (scripts/island-stock.py, build(); then research/data/period-city/island-stock.geojson.gz, height, method and grades.height of island-ctrn-c44d9675-c3ae-474c-b8fb-2f3f8648a818), from a storey count or a measured source, at the grade that source supports.",
+        "it": "Correggere l’elemento: dare all’Excelsior un’altezza propria nello stock delle isole (scripts/island-stock.py, build(); poi research/data/period-city/island-stock.geojson.gz, height, method e grades.height di island-ctrn-c44d9675-c3ae-474c-b8fb-2f3f8648a818), da un numero di piani o da una fonte misurata, al grado che quella fonte sostiene."
+      },
+      "evidence": [
+        "research/data/period-city/island-stock.geojson.gz",
+        "scripts/island-stock.py, build()",
+        "research/directory/gaps/islands-lido-build.json, lido-build-hotel-heights",
+        "lido-today-excelsior.jpg"
+      ]
+    },
+    {
+      "id": "island-ctrn-31ff4c39-5c7a-4b2e-a5ab-ff13da9b0345",
+      "attribute": "height",
+      "finding": {
+        "en": "Today draws the Grand Hotel des Bains as stock at 6.91 m, the 2008 LiDAR eaves proxy at C. The Lido’s dated-input note and gap lido-build-hotel-heights record that the proxy reads a courtyard or a low part of this outline, and the 1997 edition gives the same, unchanged building 18.6 m from the five-storey wings Nicoletto describes for Sicher’s form of 1924–1926. The Today height drops 11.7 m from 1997 with no change recorded.",
+        "it": "Oggi disegna il Grand Hotel des Bains come stock a 6,91 m, l’indicatore LiDAR di gronda del 2008 a C. La nota dei dati datati del Lido e la lacuna lido-build-hotel-heights registrano che l’indicatore legge una corte o una parte bassa di questa sagoma, e l’edizione del 1997 dà allo stesso edificio, invariato, 18,6 m dalle ali di cinque piani descritte da Nicoletto per la forma di Sicher del 1924–1926. L’altezza di Oggi scende di 11,7 m rispetto al 1997 senza alcun cambiamento registrato."
+      },
+      "fix": {
+        "en": "Correct the feature: give the Des Bains the 18.6 m of the 1997 entry, or a measured height, in the island stock (scripts/island-stock.py; research/data/period-city/island-stock.geojson.gz, height, method and grades.height of island-ctrn-31ff4c39-5c7a-4b2e-a5ab-ff13da9b0345).",
+        "it": "Correggere l’elemento: dare al Des Bains i 18,6 m della voce del 1997, o un’altezza misurata, nello stock delle isole (scripts/island-stock.py; research/data/period-city/island-stock.geojson.gz, height, method e grades.height di island-ctrn-31ff4c39-5c7a-4b2e-a5ab-ff13da9b0345)."
+      },
+      "evidence": [
+        "research/data/period-city/island-stock.geojson.gz",
+        "research/data/islands/lido.json, editions[\"1997\"].heights",
+        "lido-today-hotels.jpg"
+      ]
+    },
+    {
+      "id": "island-ctrn-945ceb48-5b36-4797-9227-8d904d93b01f",
+      "attribute": "height",
+      "finding": {
+        "en": "Today draws Malamocco’s bell tower at 9.3 m by the house storey rule, graded D, below the 12.5 m eaves of the church beside it. The stock classes it as a tower, finds no LiDAR height and no measured tower to borrow a median from, and falls back to the storey rule. Every edition from c. 1729 to 1997 gives it the 19 m that Levi (1890, p. 72) prints. D may stand only where nothing more is known about an ordinary building; this is a named tower with a printed height.",
+        "it": "Oggi disegna il campanile di Malamocco a 9,3 m con la regola dei piani delle case, con grado D, sotto la gronda di 12,5 m della chiesa accanto. Lo stock lo classifica come torre, non trova un’altezza LiDAR né una torre misurata da cui prendere una mediana, e ricade sulla regola dei piani. Ogni edizione dal 1729 circa al 1997 gli dà i 19 m stampati da Levi (1890, p. 72). Il grado D vale solo dove di un edificio ordinario non si sa altro; questa è una torre nominata con un’altezza stampata."
+      },
+      "fix": {
+        "en": "Correct the feature: give the tower Levi’s 19 m at C, or a measured height, in the island stock in place of the storey rule (scripts/island-stock.py, build(), which sends a tower without a measured type median to the storey rule; research/data/period-city/island-stock.geojson.gz, height, method and grades.height of island-ctrn-945ceb48-5b36-4797-9227-8d904d93b01f).",
+        "it": "Correggere l’elemento: dare al campanile i 19 m di Levi a C, o un’altezza misurata, nello stock delle isole al posto della regola dei piani (scripts/island-stock.py, build(), che manda alla regola dei piani una torre senza mediana misurata del tipo; research/data/period-city/island-stock.geojson.gz, height, method e grades.height di island-ctrn-945ceb48-5b36-4797-9227-8d904d93b01f)."
+      },
+      "evidence": [
+        "research/data/period-city/island-stock.geojson.gz, method storey-rule",
+        "scripts/island-stock.py, build()",
+        "research/data/islands/lido.json, editions[\"1997\"].heights",
+        "lido-today-malamocco.jpg"
+      ]
+    }
+  ],
+  "nits": [],
+  "observations": [
+    {
+      "en": "The 12 sampled stock walls are survey outlines: eight at their 2008 LiDAR eaves (3.4–11.2 m, C), three small pavilions at the type median of 2.76 m (C) and one house by the storey rule (9.3 m, D, the rule describes Venetian housing and is unchecked on the islands). Footprint B, position C, roof C and date C follow the stock’s rule, and appearance is D for two untyped pavilions. All 72 attributes are supported, and English and Italian agree row by row.",
+      "it": "I 12 muri dello stock estratti sono sagome di rilievo: otto alla gronda LiDAR del 2008 (3,4–11,2 m, C), tre piccoli padiglioni alla mediana del tipo di 2,76 m (C) e una casa con la regola dei piani (9,3 m, D, la regola descrive l’edilizia veneziana e non è verificata sulle isole). Sagoma B, posizione C, tetto C e data C seguono la regola dello stock, e l’aspetto è D per due padiglioni senza tipo. Tutti i 72 attributi sono sostenuti, e inglese e italiano concordano riga per riga."
+    },
+    {
+      "en": "Two sources disagree on the Hungaria’s height: the 1906 description gives five floors and about 20 m, and the OpenStreetMap tag four storeys, 14.84 m. Today follows the tag at C under the stock’s rule. Once the 1997 fix settles the reading, it should be published as an alternative reading in the source note.",
+      "it": "Due fonti discordano sull’altezza dell’Hungaria: la descrizione del 1906 dà cinque piani e circa 20 m, l’attributo OpenStreetMap quattro piani, 14,84 m. Oggi segue l’attributo a C secondo la regola dello stock. Quando la correzione del 1997 avrà fissato la lettura, va pubblicata come lettura alternativa nella nota delle fonti."
+    }
+  ],
+  "visual": {
+    "browser": "Headless Chromium 159.0.8154.6 via Playwright",
+    "viewport": {
+      "width": 1280,
+      "height": 800
+    },
+    "editionSlot": 7,
+    "pageLoads": 9,
+    "fixedCameras": [
+      {
+        "approach": "overview",
+        "url": "/?era=today&place=arsenale&view=3d&cam=12.36200%2C45.39200%2C12.90%2C35.0%2C25.0",
+        "file": "lido-today-overview.jpg"
+      },
+      {
+        "approach": "boundary",
+        "url": "/?era=today&place=arsenale&view=3d&cam=12.36000%2C45.41900%2C15.30%2C60.0%2C150.0",
+        "file": "lido-today-boundary.jpg"
+      },
+      {
+        "approach": "landmark orbit 1",
+        "url": "/?era=today&place=arsenale&view=3d&cam=12.38082%2C45.42793%2C17.20%2C58.0%2C200.0",
+        "file": "lido-today-orbit-1.jpg"
+      },
+      {
+        "approach": "landmark orbit 2",
+        "url": "/?era=today&place=arsenale&view=3d&cam=12.38082%2C45.42793%2C17.20%2C58.0%2C320.0",
+        "file": "lido-today-orbit-2.jpg"
+      },
+      {
+        "approach": "landmark orbit 3",
+        "url": "/?era=today&place=arsenale&view=3d&cam=12.38082%2C45.42793%2C17.20%2C58.0%2C80.0",
+        "file": "lido-today-orbit-3.jpg"
+      }
+    ],
+    "additionalViews": [
+      {
+        "view": "malamocco",
+        "url": "/?era=today&place=arsenale&view=3d&cam=12.33920%2C45.37270%2C17.60%2C55.0%2C20.0",
+        "file": "lido-today-malamocco.jpg"
+      },
+      {
+        "view": "sanNicolo",
+        "url": "/?era=today&place=arsenale&view=3d&cam=12.38180%2C45.42780%2C18.00%2C55.0%2C300.0",
+        "file": "lido-today-sanNicolo.jpg"
+      },
+      {
+        "view": "hotels",
+        "url": "/?era=today&place=arsenale&view=3d&cam=12.37350%2C45.41450%2C16.60%2C55.0%2C40.0",
+        "file": "lido-today-hotels.jpg"
+      },
+      {
+        "view": "excelsior",
+        "url": "/?era=today&place=arsenale&view=3d&cam=12.36670%2C45.40450%2C17.20%2C55.0%2C70.0",
+        "file": "lido-today-excelsior.jpg"
+      }
+    ],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "httpErrors": [],
+    "failedRequests": [],
+    "externalRequests": [],
+    "note": {
+      "en": "Today’s stock stands on its survey outlines and meets the ground. The Excelsior is a low slab beside the Casinò and the Palazzo del Cinema, and Malamocco’s bell tower does not rise above its church. San Nicolò’s model replaces the church and monastery outlines. No console error, page error, HTTP error, failed request or request outside the local server in any of the 9 views. Screenshots stayed in the system temp folder, outside the checkout.",
+      "it": "Lo stock di Oggi sta sulle sue sagome di rilievo e poggia a terra. L’Excelsior è una lastra bassa accanto al Casinò e al Palazzo del Cinema, e il campanile di Malamocco non si alza sopra la sua chiesa. Il modello di San Nicolò sostituisce le sagome della chiesa e del monastero. Nessun errore di console o di pagina, nessun errore HTTP, nessuna richiesta fallita o esterna al server locale in alcuna delle 9 vedute. Le schermate sono rimaste nella cartella temporanea di sistema, fuori dalla copia di lavoro."
+    }
+  },
+  "sources": {
+    "registers": [
+      "research/data/islands/lido.json",
+      "research/data/islands/lido-events.json",
+      "research/data/islands/reader-inputs.json",
+      "research/notes/registers/islands-lido.md",
+      "research/notes/registers/gaps-cartography-lido.md",
+      "research/notes/registers/lido-mainland-edge.md",
+      "research/notes/city/lido-dated-input.md",
+      "research/notes/city/islands-bake.md",
+      "research/directory/sources/islands-lido-build.json",
+      "research/data/period-city/tile-evidence.json"
+    ],
+    "check": {
+      "en": "All 35 sources the Lido input cites are entries of the research directory, and none is restricted; the restricted register islands-lido-cadastre.md is cited by name only and nothing from it is copied here. The edition’s events were checked against what it draws, and nothing appears before its date. test/lido-dated-input.test.js and test/island-areas.test.js pass at the reviewed head (13 of 13).",
+      "it": "Tutte le 35 fonti citate dai dati del Lido sono voci del repertorio della ricerca, e nessuna è riservata; il registro riservato islands-lido-cadastre.md è citato solo per nome e nulla vi è copiato. Gli eventi dell’edizione sono stati verificati su ciò che disegna, e nulla compare prima della sua data. test/lido-dated-input.test.js e test/island-areas.test.js passano alla revisione verificata (13 su 13)."
+    }
+  },
+  "registryEntry": {
+    "status": "passed",
+    "reviewer": "Independent final re-check · Lido (Claude Opus 5.5)",
+    "date": "2026-12-12",
+    "note": {
+      "en": "Passed on re-check of 134d5e6c4. The island stock gives four Lido buildings dated heights at C: the Excelsior and the Grand Hotel des Bains 18.6 m in place of LiDAR proxies of a low part, the Hungaria the 20 m of 1906, and Malamocco’s bell tower Levi’s 19 m, so it now rises above the church. Appearance is C only where OpenStreetMap types the building: the 12 sampled walls follow the rule at the snapshot date, and the 4 open roofs are D with their reason. One nit: the Excelsior and the Des Bains draw a house façade at D where the Hungaria has an institutional one.",
+      "it": "Superata alla riverifica di 134d5e6c4. Lo stock delle isole dà a quattro edifici del Lido altezze datate con grado C: all’Excelsior e al Grand Hotel des Bains 18,6 m al posto di indicatori LiDAR di una parte bassa, all’Hungaria i 20 m del 1906 e al campanile di Malamocco i 19 m di Levi, perciò ora sale sopra la chiesa. L’aspetto è C solo dove OpenStreetMap dà un tipo all’edificio: i 12 muri estratti seguono la regola alla data dell’estratto, e i 4 tetti aperti sono D con la loro motivazione. Un rilievo minore: l’Excelsior e il Des Bains hanno una facciata di casa con grado D dove l’Hungaria ne ha una istituzionale."
+    },
+    "record": "/reviews/district-audits/lido-today-independent.json"
+  }
+}

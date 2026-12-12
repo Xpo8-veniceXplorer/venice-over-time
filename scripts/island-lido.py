@@ -8,8 +8,9 @@ and group's label, note, grades, sources, storeys and type as they are written t
   presence check; nothing is traced from it), bounded by today's canals and streets. In 1500, c. 1729 and 1913 its
   blocks are a block group; from 1846 to c. 1886 its modern outlines stand, as the register's open baseline.
 - 1913: the buildings Baedeker's plan of the Lido prints (public domain), fitted on four points, are block groups:
-  the Stabilimento dei Bagni and the Colonia Bagni Marini where the plan names them, the bathing cabins on the beach
-  and the other buildings. Modern outlines stand only where a dated source identifies the building.
+  the Stabilimento dei Bagni and the Colonia Bagni Marini where the plan names them, the Grand Hotel des Bains it keys
+  b, whose survey outline is its form of 1924–1926, the bathing cabins on the beach and the other buildings. Modern
+  outlines stand only where a dated source identifies the building.
 - 1997: the built-up land of the Landsat 5 scene of 17 September 1997, 30 m pixels, within today's blocks, less the
   open land the snapshot maps.
 - Dated land and water: the San Nicolò jetty before 1878, its MOSE widening, the Alberoni jetty before 1839, the
@@ -36,7 +37,7 @@ from rasterio.warp import transform_bounds, transform_geom
 from rasterio.windows import from_bounds
 from scipy import ndimage
 from shapely import make_valid, transform, union_all
-from shapely.geometry import LineString, MultiPoint, Polygon, box, mapping, shape
+from shapely.geometry import LineString, MultiPoint, Point, Polygon, box, mapping, shape
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from period_city.islands import area_polygons, geographic, project  # noqa: E402
@@ -272,16 +273,24 @@ def main():
     surfaces = {'san-nicolo-jetty-before-1878': jetty, 'san-nicolo-jetty-mose-widening': widening,
                 'alberoni-jetty-before-1839': alberoni, 'rocchetta-moat-before-1849': moat, 'modern-swimming-pools': pools}
 
-    # The 1913 plan's buildings: not the identified outlines, which stand on their own.
-    identified = union_all([outlines[i] for i in (CHURCH_SME, DES_BAINS, HUNGARIA, EXCELSIOR, *VILLAS.values())])
+    # The 1913 plan's buildings: not the identified outlines, which stand on their own. The Des Bains' outline is the
+    # form of Sicher's rebuilding of 1924–1926, so in 1913 the hotel is the printed range Baedeker keys b, traced as
+    # its own group: the blocks within the plan's error of that outline and within 20 m of the plan's point for b.
+    identified = union_all([outlines[i] for i in (CHURCH_SME, HUNGARIA, EXCELSIOR, *VILLAS.values())])
+    des_bains, key_b = outlines[DES_BAINS].buffer(12), project(Point(*PLAN_CONTROLS[2][1]))
     # The Gran Viale a Mare, today's Lungomare, beyond which the plan prints the bathing cabins.
     shore = union_all([g for p, g in modern_layer('transportation_name') if p.get('name') in
                        ('Lungomare Guglielmo Marconi', "Lungomare Gabriele D'Annunzio") and g.geom_type.endswith('LineString')])
-    named = {key: [] for key in PLAN_NAMED}
+    named = {key: [] for key in (*PLAN_NAMED, 'grand-hotel-des-bains')}
     cabins, buildings = [], []
     for blob in plan_blobs():
         # A printed block within the plan's error of an identified outline is that building, which stands on its own.
         if blob.intersection(identified.buffer(12)).area > 0.3 * blob.area or not lido.covers(blob.centroid):
+            continue
+        # A block within the plan's error of the Des Bains' later outline and near the plan's point for b is the hotel;
+        # the plan's detached blocks beside it are other buildings.
+        if blob.intersection(des_bains).area > 0.3 * blob.area and blob.distance(key_b) < 20:
+            named['grand-hotel-des-bains'].append(blob)
             continue
         owner = next((key for key, bounds in PLAN_NAMED.items() if project(box(*bounds)).covers(blob.centroid)), None)
         if owner:
@@ -292,8 +301,11 @@ def main():
         else:
             buildings.append(blob)
     print('plan blobs: buildings', len(buildings), 'cabins', len(cabins), {key: len(parts) for key, parts in named.items()})
+    # A named block's lettering overprints it, so its pieces are joined across the gaps: 3 m, and for the 6 m
+    # that the letter b leaves in the Des Bains' range, 5 m so the join is wider than the plan's 0.8 m simplification.
+    join = {key: 3 for key in PLAN_NAMED} | {'grand-hotel-des-bains': 5}
     plan_groups = {'plan-buildings': union_all(buildings), 'bathing-cabins': union_all(cabins),
-                   **{key: union_all(parts).buffer(3).buffer(-3) for key, parts in named.items()}}
+                   **{key: union_all(parts).buffer(join[key]).buffer(-join[key]) for key, parts in named.items()}}
 
     # 1997: Landsat's built-up land in today's blocks, smoothed at the pixel's scale, less the open land the snapshot maps:
     # beaches and sand, the airfield, sports grounds, parks, cemeteries, woods and fields. At 30 m the scene reads a
@@ -336,7 +348,7 @@ def main():
         if era == '1913':
             for key, geometry in plan_groups.items():
                 group(entry, key, geometry, tolerance=0.8)
-            entry['keep'] = sorted({CHURCH_SME, CHURCH_MALAMOCCO, TOWER_MALAMOCCO, DES_BAINS, HUNGARIA, EXCELSIOR, *VILLAS.values()})
+            entry['keep'] = sorted({CHURCH_SME, CHURCH_MALAMOCCO, TOWER_MALAMOCCO, HUNGARIA, EXCELSIOR, *VILLAS.values()})
         if era == '1997':
             # The resort's houses face its roads; Malamocco's face its calli and canals, as in the village's group.
             front_1997 = union_all([frontage(built_1997.difference(core), roads), frontage(built_1997.intersection(core), cut)])

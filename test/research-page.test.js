@@ -3,7 +3,7 @@ import test from 'node:test'
 import { readFileSync } from 'node:fs'
 import { checkSampledEaves } from '../scripts/check-sampled-eaves.mjs'
 import { buildIndex, githubBase, headingSlug, noteFile, noteLink, renderNote, researchAssets } from '../scripts/research-page.mjs'
-import { coveringFiles, fileCovers, filterGaps, filterSources, matchesQuery, parseRoute, reviewStatus, routeHref } from '../src/research/model.js'
+import { coveringFiles, fileCovers, filterGaps, filterSources, isLanding, matchesQuery, parseRoute, reviewStatus, routeHref } from '../src/research/model.js'
 
 const fixture = {
   editions: ['1500', 'c1729', '1846'].map(id => ({ id, label: { en: id, it: id } })),
@@ -27,6 +27,13 @@ test('routes keep their filters and name their page', () => {
   assert.deepEqual([parseRoute('?ae=giudecca%2F1846').page, parseRoute('?ae=giudecca%2F1846').id], ['ae', 'giudecca/1846'])
   assert.equal(routeHref({ note: 'research/notes/a.md', q: '', show: 0 }), '?note=research%2Fnotes%2Fa.md')
   assert.equal(routeHref({}), '?')
+})
+
+test('only the bare directory address is the front page', () => {
+  for (const search of ['', '?', '?show=2', '?q=&era='])
+    assert.ok(isLanding(search), search)
+  for (const search of ['?tab=sources', '?q=rialto', '?era=1500', '?district=castello', '?type=map', '?status=archive', '?place=arsenale', '?source=https%3A%2F%2Fa.org', '?ae=giudecca%2F1846', '?note=research%2Fnotes%2Fa.md'])
+    assert.ok(!isLanding(search), search)
 })
 
 test('search ignores accents and case and needs every word', () => {
@@ -317,4 +324,30 @@ test('every note and data file in the index lists its areas and dates, so area p
   for (const entry of [...index.notes, ...index.datasets]) assert.ok(Array.isArray(entry.areas) && Array.isArray(entry.editions), entry.path)
   const [key] = index.areaEditions.map(item => item.key)
   assert.doesNotThrow(() => coveringFiles(index, key))
+})
+
+test('each timeline bar opens exactly its matching records, counting shared citations once', async () => {
+  const { catalogue, filterFiles } = await import('../src/research/model.js')
+  const index = { ...fixture, places: [], gaps: [
+    { id: 'a', text: {}, settle: {}, areaEditions: ['giudecca/1846', 'san-polo/1846', 'san-polo/1500'] },
+  ], sources: [...fixture.sources, {
+    ...fixture.sources[0], uses: [
+      { feature: 'bridge', editions: ['1846'], area: 'giudecca', findings: [] },
+      { feature: 'church', editions: ['1500'], area: 'san-polo', findings: [] },
+    ],
+  }] }
+  for (const [tab, filter] of Object.entries({ sources: filterSources, notes: filterFiles, questions: filterGaps })) {
+    for (const search of ['', '?district=giudecca', '?q=bridge', '?district=san-polo&q=bridge']) {
+      const route = { ...parseRoute(search), tab }
+      const { counts } = catalogue(index, route)
+      for (const { id: era } of index.editions) {
+        const selected = { ...route, era }
+        assert.equal(counts.get(era), filter(index, selected).length, tab + search + era)
+        assert.equal(catalogue(index, selected)[tab].length, counts.get(era))
+      }
+    }
+  }
+  const route = parseRoute('?tab=notes&type=dataset')
+  assert.equal(catalogue(index, route).notes.length, 1)
+  assert.equal(catalogue(index, route).counts.get('1846'), 0)
 })

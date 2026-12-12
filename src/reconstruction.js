@@ -17,6 +17,7 @@ import { attachParadisoFrontage } from './paradiso-frontage.js'
 import { attachQueriniFrontage } from './querini-frontage.js'
 import { attachRoofscape } from './roofscape.js'
 import { attachBoats, hasBoats } from './boats.js'
+import { attachPeople, hasPeople } from './people.js'
 import { attachBridgeDecks, attachGroundShadows, attachQuayWalls } from './ground-relief.js'
 import { attachPeriodGround } from './period-ground.js'
 import { bridge1500Forms } from './bridges-1500.js'
@@ -53,7 +54,14 @@ export function createPeriodSceneLayer({ eraId, grade, onBusy }) {
   if (gate) landmarks.push(gate)
   return renderLandmarks(landmarks,
     grade ? id => id === gate?.id ? 'B' : evidenceGrade(eraId, id, grade) : undefined, eraId,
-    grade ? hasBoats(eraId) ? (map, scene, origin, scale) => attachBoats(map, scene, eraId, origin, scale, { grade }) : undefined
+    grade ? hasBoats(eraId) || hasPeople(eraId) ? (map, scene, origin, scale) => {
+      const removeBoats = attachBoats(map, scene, eraId, origin, scale, { grade })
+      const removePeople = attachPeople(map, scene, eraId, origin, scale, { grade })
+      return () => {
+        removePeople()
+        removeBoats()
+      }
+    } : undefined
       : (map, scene, origin, scale) => {
       const fittings = attachCityRoofFittings(map, scene, eraId, origin, scale)
       const removeCampoFixtures = attachCampoFixtures(scene, eraId, origin, scale)
@@ -77,6 +85,7 @@ export function createPeriodSceneLayer({ eraId, grade, onBusy }) {
       const removeShadows = attachGroundShadows(map, scene, origin, scale, cityShadowCasters)
       const removeQuays = attachQuayWalls(map, scene, origin, scale)
       const removeBoats = attachBoats(map, scene, eraId, origin, scale)
+      const removePeople = attachPeople(map, scene, eraId, origin, scale)
       const period = periodBridgeEditions[eraId]
       const removeBridges = eraId === 'today' || eraId === '1500' || period ? attachBridgeDecks(map, scene, origin, scale,
         landmarks.filter(({ id }) => id.startsWith('ponte-')).map(({ coordinate }) => coordinate),
@@ -84,6 +93,7 @@ export function createPeriodSceneLayer({ eraId, grade, onBusy }) {
         period ? { layer: 'city-period-bridges', outlines: 'city-period-bridge-outlines' } : undefined) : undefined
       return () => {
         removeBridges?.()
+        removePeople()
         removeBoats()
         removeQuays()
         removeShadows()
