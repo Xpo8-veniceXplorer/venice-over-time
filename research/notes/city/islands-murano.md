@@ -45,19 +45,20 @@ The c. 1200 and c. 1346 model in [`early-donato.js`](../../../src/early-donato.j
 | South range of the sacristy and baptistery | 5.3 m deep lean-to, 9.5 m to 7.2 m, along the choir and transept | Forcellini's plan and transept section (figs. 3a and 8a) |
 | Cappella Filomena (1838) | 4.2 × 6.1 m, eaves 8.1 m, hipped roof to 9.7 m | Fig. 4a and the plan |
 | Bell tower | 45 m, 8.5 × 8.1 m, 8.5 m off the church's south-west corner and turned against it | Rahtgens p. 92; the 2010 outline; the 8.07 m belfry plan (fig. 99) |
+| Bell tower top in 1500 | A 1.9 m balustrade flush with the shaft, sixteen balusters to a face; an octagonal drum 6.2 m across its flats, rising 1.8 m above the rail; an octagonal spire 9.2 m high, to 48.75 m | Rahtgens' sketch of the woodcut's tower top (p. 94), scaled at the belfry's 8.1 m width. He reads the top as octagonal or conical; the octagon is his reading |
 
 The scale bars of figs. 4, 8 and 8a read 94 px a metre on the Internet Archive page images; the plan's axis agrees with the survey outline within about a metre. The scan omits the tower's elevation and section (figs. 96–97), so its storey, belfry and cube levels are scaled from the type and only its total is measured.
 
 | Edition | State | Church grades | Tower grades |
 | --- | --- | --- | --- |
-| 1500 | The church without annexes; the old baptistery to the west, pulled down in 1719, has no recorded form and is held. The tower with the tall spire Rahtgens reads on the woodcut. | C C C C C B | C C C B C B |
+| 1500 | The church without annexes; the old baptistery to the west, pulled down in 1719, has no recorded form and is held. The tower with the balustrade, set-back drum and tall spire of Rahtgens' sketch of the woodcut. | C C C C C B | C C C B C B |
 | c. 1729 | The south range of the sixteenth or seventeenth century; the tower's cube of about 1536 and pyramid roof | C C C C C C | C C C C C C |
 | 1846 | Also the Cappella Filomena of 1838 | C C C C C C | C C C C C C |
 | c. 1863 | Forcellini's survey of 1862, the church closed and shored since 1858 | C C A A C A | C C C C C C |
-| c. 1886 | Restored: the south side cleared. The sacristy and baptistery chapel built on the north side stand as ordinary buildings. | C C C C B C | C C C C C C |
+| c. 1886 | Restored: the south side cleared. The sacristy and baptistery chapel built on the north side stand as ordinary buildings. | C C C C C C | C C C C C C |
 | 1913, 1997, Today | Restored | C C C C C C | C C C C C C |
 
-No attribute of the site is D. The height and roof form of the church are A only in c. 1863: Forcellini measured them in 1862, and the church stood closed and unchanged between the emergency works of 1858 and the works let in 1866, so his survey is the state of that edition. Rahtgens' survey of about 1903 falls in no edition, so it carries to c. 1886, 1913, 1997 and Today at C. The roof covering is not named by any source read and is drawn as tile, from type, which the appearance grades C. The side walls take the restored windows only from c. 1886; before the restoration no measured drawing places their openings, so they are drawn plain.
+No attribute of the site is D. The height and roof form of the church are A only in c. 1863: Forcellini measured them in 1862, and the church stood closed and unchanged between the emergency works of 1858 and the works let in 1866, so his survey is the state of that edition. Rahtgens' survey of about 1903 falls in no edition, so it carries to c. 1886, 1913, 1997 and Today at C. The roof covering is not named by any source read and is drawn as tile, from type, which the appearance grades C. Naya's photograph of the 1880s shows only the restored apse, so in c. 1886 the apse's form and its brick and marble are B, while the other fronts rest on Ruskin's and Rahtgens' descriptions and the colours and covering are inferred; the appearance as a whole is C. The clock fitted in the tower in 1673 is not drawn from c. 1729: no source read gives its position or size. The side walls take the restored windows only from c. 1886; before the restoration no measured drawing places their openings, so they are drawn plain.
 
 ## The lighthouse
 
@@ -84,7 +85,8 @@ The finish-date method asks for the time each unit took ([citywide plan](../../.
 | Review round 1: Donato's windows and card, the reader copy, bake, tests and screenshots | 0.35 |
 | Typological row units for block groups, with the edition merge, bake, tests and screenshots | 0.7 |
 | Review round 2: the frontage fallback, the wording of the row dimensions, bake, tests and a screenshot | 0.3 |
-| **All of Murano, 1500 to 1997 with its detailed site** | **7.05** |
+| Wave 5 review: the 1500 bell tower top from Rahtgens' sketch, the cards' sources and notes, tests and a close view | 1.3 |
+| **All of Murano, 1500 to 1997 with its detailed site** | **8.35** |
 
 ## Rebuild
 
