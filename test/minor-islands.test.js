@@ -90,10 +90,11 @@ test('before Today the minor islands draw only the outlines their dated input ke
     const active = walls.filter(({ first, last }) => first <= index && index <= last)
     const standing = new Set(active.map(({ building_id }) => building_id))
     assert.deepEqual([...standing].filter(id => !(input[era].keep ?? []).includes(id)), [], era)
-    // Each dated wall carries its entry’s grades, D for the height it takes from Today, unless the entry gives it its own height.
+    // Each dated wall carries its entry’s grades, D for the height it takes from Today, unless the entry gives it its own
+    // height, and with it, for San Lazzaro’s monastery in 1997, its own appearance.
     for (const wall of active) {
       const own = input[era].heights?.[wall.building_id]
-      const grades = { ...input[era].grades, ...(own ? { height: own.grade } : {}) }
+      const grades = { ...input[era].grades, ...(own ? { height: own.grade } : {}), ...(own?.appearance ? { appearance: own.appearance.grade } : {}) }
       for (const attribute of evidenceAttributes) assert.equal(wall[`${attribute}_grade`], grades[attribute], `${era} ${wall.building_id}`)
     }
     // Sacca Sessola (12.316–12.325° E, 45.403–45.408° N) has no building before 1997.
