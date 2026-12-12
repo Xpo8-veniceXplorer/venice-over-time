@@ -3,15 +3,15 @@
   "edition": "1997",
   "key": "sant-erasmo/1997",
   "stage": "independent",
-  "status": "corrections-required",
-  "reviewer": "Independent final re-check · Sant'Erasmo (Claude Opus 5.5)",
+  "status": "passed",
+  "reviewer": "Independent final re-check, round 3 (Claude Opus 5.5)",
   "date": "2026-12-12",
   "note": {
-    "en": "Corrections required on re-check of 134d5e6c4: 1 of 46 sampled attributes fails (2.2%). The 1997 flats keep the breakwater as land at D and the area note discloses the open question, but the surface’s card shows the label and note of the editions before 1997, which say the breakwater is cut out and drawn as water. The Tezon Grande claim, the fort’s doubled space and the Torre Massimiliana’s roof row are fixed.",
-    "it": "Correzioni richieste alla riverifica di 134d5e6c4: 1 attributo campionato su 46 non supera la verifica (2,2%). Le barene del 1997 tengono il frangiflutti come terra in D e la nota dell’area dichiara la questione aperta, ma la scheda della superficie mostra l’etichetta e la nota delle edizioni anteriori al 1997, che dicono il frangiflutti tolto e disegnato come acqua. L’affermazione sul Tezon Grande, il doppio spazio del forte e la riga del tetto della Torre Massimiliana sono corretti."
+    "en": "Passed on re-check of c060a12cc: 0 of 46 sampled attributes fail. The 1997 card of the Certosa flats now shows 1997’s own label and note, on the open question whether the breakwater stood on 17 September 1997, while the scene keeps it as land at D, and every island surface card shows its own edition’s label and note. One nit is carried: each surface’s card cites all the area’s sources under every attribute.",
+    "it": "Superata alla riverifica di c060a12cc: nessuno dei 46 attributi campionati fallisce. La scheda del 1997 delle barene della Certosa mostra ora l’etichetta e la nota proprie del 1997, sulla questione aperta se il frangiflutti esistesse il 17 settembre 1997, mentre la scena lo tiene come terra in D, e ogni scheda di superficie insulare mostra l’etichetta e la nota della propria edizione. Resta un rilievo minore ripreso: la scheda di ogni superficie cita tutte le fonti dell’area sotto ogni attributo."
   },
   "record": "/reviews/district-audits/sant-erasmo-1997-independent.json",
-  "reviewedHead": "134d5e6c42ee08fab85c3b0b5b8856efd9b8bd00",
+  "reviewedHead": "c060a12cc85490eccb88783c9d0b73238468dc3b",
   "bakedHead": "8ec876fa0886535b861bd61f6c371e60a778aaaa",
   "rechecks": [
     {
@@ -156,6 +156,108 @@
         }
       },
       "decision": "corrections-required"
+    },
+    {
+      "run": "sant-erasmo-1997-recheck-c060a12c",
+      "round": 3,
+      "date": "2026-12-12",
+      "reviewer": "Independent final re-check, round 3 (Claude Opus 5.5)",
+      "reviewedHead": "c060a12cc85490eccb88783c9d0b73238468dc3b",
+      "previousHead": "134d5e6c42ee08fab85c3b0b5b8856efd9b8bd00",
+      "bakedHead": "c060a12cc85490eccb88783c9d0b73238468dc3b",
+      "commitsReviewed": [
+        "36c3e0007",
+        "c060a12cc"
+      ],
+      "status": "passed",
+      "method": {
+        "en": "Round 3 re-check of the fixes listed for this area–edition only, under the plan’s rule to fix what failed, not the batch: no fresh sample, and the rest of the sample stands. I read the diffs of 134d5e6c4..c060a12cc (36c3e0007, 4642a5314, c1f26a98a, 3221fca72, 363251fd9, the merge of origin/main at 21f45c296, which touches only CI, the rights register and its check, and the re-bake c060a12cc) and compared the two bakes: every feature of every layer in the 332 city tiles that changed, with each evidence ID resolved to its record in tile-evidence.json at its own head, the z12–z14 shore tiles of every edition, public/city/revisions.geojson, the roof chunks and the island stock. I rendered the card of sant-erasmo-certosa-marina-flats through featureEvidence and the reader’s featureCard in English and Italian in 1997, 1913 and c. 1600, and checked, for each of the 136 surface–edition pairs of the five island inputs (c. 1600 taking c. 1729’s), that the card’s heading is the edition’s own surface label and that the card note and date row are the edition’s own note, or c1600SurfaceNotes where it gives one. I viewed a local production build in headless Chromium.",
+        "it": "Riverifica del terzo turno limitata alle correzioni indicate per questa area–edizione, secondo la regola del piano di correggere ciò che non ha superato la verifica e non l’intero lotto: nessuna nuova estrazione, e il resto del campione resta valido. Ho letto le differenze di 134d5e6c4..c060a12cc (36c3e0007, 4642a5314, c1f26a98a, 3221fca72, 363251fd9, l’unione di origin/main in 21f45c296, che tocca solo la CI, il registro dei diritti e il suo controllo, e la rigenerazione c060a12cc) e confrontato le due rigenerazioni: ogni elemento di ogni livello nelle 332 tessere della città cambiate, con ogni ID di evidenza ricondotto al suo record in tile-evidence.json al proprio commit, le tessere di riva z12–z14 di ogni edizione, public/city/revisions.geojson, i blocchi dei tetti e lo stock insulare. Ho generato la scheda di sant-erasmo-certosa-marina-flats con featureEvidence e con featureCard del lettore in inglese e in italiano nel 1997, nel 1913 e nel 1600 circa, e verificato, per ciascuna delle 136 coppie superficie–edizione dei cinque dati insulari (il 1600 circa riprende quelli del 1729 circa), che il titolo della scheda sia l’etichetta propria della superficie in quell’edizione e che la nota della scheda e la riga della data siano la nota propria dell’edizione, o quella di c1600SurfaceNotes dove ne dà una. Ho esaminato una build di produzione locale con Chromium headless."
+      },
+      "results": [
+        {
+          "feature": "sant-erasmo-certosa-marina-flats",
+          "attribute": "date",
+          "decision": "pass",
+          "finding": {
+            "en": "Fixed. islandSurfaceRevisions now keeps each edition’s own label and note in editions[eraId], and featureEvidence reads both. The 1997 card is headed “La Certosa · breakwater and flats, a placeholder”, and its position, footprint, appearance and date rows carry the 1997 note: OpenStreetMap ways 793222645, 172687490 and 694043791 are undated, whether the breakwater stood on 17 September 1997 is open, and the IUAV frame 1994venezia_20_516 could settle it (gap sant-erasmo-build-certosa-flats). No row says the breakwater is cut out and drawn as water; the note says only that it is water before 1997. The grades stay D, D, N, N, D, D, as the input gives them. The 1913 and c. 1600 cards keep the flats’ own label and note, and the test the fix adds covers 1500, c. 1729, 1846, 1913 and 1997.",
+            "it": "Corretto. islandSurfaceRevisions conserva ora in editions[eraId] l’etichetta e la nota proprie di ogni edizione, e featureEvidence le legge entrambe. La scheda del 1997 si intitola «La Certosa · frangiflutti e barene, segnaposto», e le righe di posizione, sagoma, aspetto e data riportano la nota del 1997: gli elementi OpenStreetMap 793222645, 172687490 e 694043791 non sono datati, se il frangiflutti esistesse il 17 settembre 1997 è una questione aperta, e il fotogramma IUAV 1994venezia_20_516 potrebbe risolverla (lacuna sant-erasmo-build-certosa-flats). Nessuna riga dice che il frangiflutti è tolto e disegnato come acqua; la nota dice solo che è acqua prima del 1997. I gradi restano D, D, N, N, D, D, come li danno i dati. Le schede del 1913 e del 1600 circa mantengono l’etichetta e la nota proprie delle barene, e il test aggiunto dalla correzione copre il 1500, il 1729 circa, il 1846, il 1913 e il 1997."
+          },
+          "evidence": [
+            "src/island-evidence.js, islandSurfaceRevisions: label, note and editions[eraId]",
+            "src/city-evidence.js, featureEvidence: dated?.label ?? label, dated?.note ?? note",
+            "featureEvidence(\"1997\", \"sant-erasmo-certosa-marina-flats\") and featureCard, in English and Italian",
+            "research/data/islands/sant-erasmo.json, editions.1997.surfaces, certosa-marina-flats",
+            "test/sant-erasmo-island.test.js"
+          ]
+        },
+        {
+          "feature": "island surfaces, every edition",
+          "attribute": "date",
+          "decision": "pass",
+          "finding": {
+            "en": "Same cause, every island: for all 136 surface–edition pairs of the five inputs, the card’s heading equals the edition’s own surface label, and the card note and date row equal the edition’s own note, in both languages; every card is present. c. 1600 shows c. 1729’s label and note on every surface but the Lazzaretto Nuovo locator, which shows its own c. 1600 note from c1600SurfaceNotes (the Senate decree of 1468 and the Tezon Grande standing by 1593).",
+            "it": "Stessa causa, ogni isola: per tutte le 136 coppie superficie–edizione dei cinque dati, il titolo della scheda coincide con l’etichetta propria della superficie in quell’edizione, e la nota della scheda e la riga della data con la nota propria dell’edizione, in entrambe le lingue; ogni scheda è presente. Il 1600 circa mostra l’etichetta e la nota del 1729 circa su ogni superficie tranne il localizzatore del Lazzaretto Nuovo, che mostra la propria nota del 1600 circa da c1600SurfaceNotes (il decreto del Senato del 1468 e il Tezon Grande in piedi entro il 1593)."
+          },
+          "evidence": [
+            "research/data/islands/<area>.json, editions.<edition>.surfaces: label and note",
+            "featureEvidence(<edition>, <area>-<surface id>) for the 136 pairs",
+            "src/island-evidence.js, c1600SurfaceNotes"
+          ]
+        },
+        {
+          "feature": "bake comparison",
+          "attribute": "all",
+          "decision": "pass",
+          "finding": {
+            "en": "Between the two heads the only island features that differ in the city tiles are the Today walls of island-ctrn-e55fecc1-d72b-4b70-b856-4efb5776c127 (Torcello) and island-ctrn-d993b7d3-b36b-4544-a02e-33a29f6fb9ec (Murano), at slot 7 only: appearance C to D, with the new remnant record and the same geometry. No city feature differs. Every other changed tile differs only by evidence IDs renumbered by the two new records, whose content is otherwise identical. The roof chunks are unchanged. The shore tiles change only at z12 2187/1467, z13 4375/2934 and z14 8751/5869 in 1500, c. 1600 and c. 1729, the revisions only in minor-islands-battery-islands-1500 and -c1729, and the island stock only in those two walls’ appearance grade and modelRemnant flag. No Sant’Erasmo feature differs, so the 1997 scene, the breakwater drawn as land on the flats included, and the 1500 to 1913 bakes are unchanged.",
+            "it": "Fra i due commit gli unici elementi insulari diversi nelle tessere della città sono i muri di Oggi di island-ctrn-e55fecc1-d72b-4b70-b856-4efb5776c127 (Torcello) e di island-ctrn-d993b7d3-b36b-4544-a02e-33a29f6fb9ec (Murano), solo alla posizione 7: aspetto da C a D, con il nuovo record del residuo e la stessa geometria. Nessun elemento della città è diverso. Ogni altra tessera cambiata differisce solo per gli ID di evidenza rinumerati dai due nuovi record, il cui contenuto è per il resto identico. I blocchi dei tetti sono invariati. Le tessere di riva cambiano solo a z12 2187/1467, z13 4375/2934 e z14 8751/5869 nel 1500, nel 1600 circa e nel 1729 circa, le revisioni solo in minor-islands-battery-islands-1500 e -c1729, e lo stock insulare solo nel grado d’aspetto e nel contrassegno modelRemnant di quei due muri. Nessun elemento di Sant’Erasmo è diverso, perciò la scena del 1997, compreso il frangiflutti disegnato come terra sulle barene, e le rigenerazioni dal 1500 al 1913 sono invariate."
+          },
+          "evidence": [
+            "public/city/tiles at 134d5e6c4 and c060a12cc, the 332 changed tiles decoded with evidence IDs resolved",
+            "research/data/period-city/tile-evidence.json at both heads",
+            "public/city/shore/<edition>/{12,13,14} at both heads",
+            "public/city/revisions.geojson at both heads",
+            "research/data/period-city/island-stock.geojson.gz at both heads"
+          ]
+        }
+      ],
+      "remainingFailures": [],
+      "nits": [
+        {
+          "id": "SE-R3-N1",
+          "record": "src/island-evidence.js, islandSurfaceRevisions",
+          "finding": {
+            "en": "Carried from round 2 (SE-R2-N-cites), not changed by these commits: each surface’s card cites under every attribute all the sources of the area’s entries, so the 1997 flats card lists 35 sources, among them those of the forts and the Torre Massimiliana.",
+            "it": "Ripreso dal secondo turno (SE-R2-N-cites), non cambiato da questi commit: la scheda di ogni superficie cita sotto ogni attributo tutte le fonti delle voci dell’area, perciò la scheda delle barene del 1997 elenca 35 fonti, fra cui quelle dei forti e della Torre Massimiliana."
+          },
+          "fix": {
+            "en": "Cite each surface’s own sources per attribute.",
+            "it": "Citare per ogni attributo le fonti proprie di ciascuna superficie."
+          }
+        }
+      ],
+      "visual": {
+        "browser": "Chromium 159.0.8154.6 headless via Playwright 1.65.1",
+        "viewport": {
+          "width": 1280,
+          "height": 800
+        },
+        "server": "npx vite preview on 127.0.0.1:4326 over npm run build at c060a12cc",
+        "pageLoads": 10,
+        "consoleErrors": 0,
+        "pageErrors": 0,
+        "failedRequests": 0,
+        "externalRequests": 0,
+        "cameraPaths": [
+          "/?era=1997&place=arsenale&view=3d&cam=12.372%2C45.435%2C15.8%2C50%2C0"
+        ],
+        "note": {
+          "en": "The Certosa view shows the breakwater’s arc as a thin strip of land beside the flats, as before; the fix changes the card only. No console error, page error, failed request or request outside the local server in any of the 10 page loads of this round. Screenshots stayed in the system temp folder.",
+          "it": "La vista della Certosa mostra l’arco del frangiflutti come una sottile striscia di terra accanto alle barene, come prima; la correzione cambia solo la scheda. Nessun errore di console o di pagina, nessuna richiesta fallita o esterna al server locale in alcuno dei 10 caricamenti di questo turno. Le schermate sono rimaste nella cartella temporanea di sistema."
+        }
+      },
+      "decision": "passed"
     }
   ],
   "method": {
@@ -750,12 +852,12 @@
     }
   },
   "registryEntry": {
-    "status": "corrections-required",
-    "reviewer": "Independent final re-check · Sant'Erasmo (Claude Opus 5.5)",
+    "status": "passed",
+    "reviewer": "Independent final re-check, round 3 (Claude Opus 5.5)",
     "date": "2026-12-12",
     "note": {
-      "en": "Corrections required on re-check of 134d5e6c4: 1 of 46 sampled attributes fails (2.2%). The 1997 flats keep the breakwater as land at D and the area note discloses the open question, but the surface’s card shows the label and note of the editions before 1997, which say the breakwater is cut out and drawn as water. The Tezon Grande claim, the fort’s doubled space and the Torre Massimiliana’s roof row are fixed.",
-      "it": "Correzioni richieste alla riverifica di 134d5e6c4: 1 attributo campionato su 46 non supera la verifica (2,2%). Le barene del 1997 tengono il frangiflutti come terra in D e la nota dell’area dichiara la questione aperta, ma la scheda della superficie mostra l’etichetta e la nota delle edizioni anteriori al 1997, che dicono il frangiflutti tolto e disegnato come acqua. L’affermazione sul Tezon Grande, il doppio spazio del forte e la riga del tetto della Torre Massimiliana sono corretti."
+      "en": "Passed on re-check of c060a12cc: 0 of 46 sampled attributes fail. The 1997 card of the Certosa flats now shows 1997’s own label and note, on the open question whether the breakwater stood on 17 September 1997, while the scene keeps it as land at D, and every island surface card shows its own edition’s label and note. One nit is carried: each surface’s card cites all the area’s sources under every attribute.",
+      "it": "Superata alla riverifica di c060a12cc: nessuno dei 46 attributi campionati fallisce. La scheda del 1997 delle barene della Certosa mostra ora l’etichetta e la nota proprie del 1997, sulla questione aperta se il frangiflutti esistesse il 17 settembre 1997, mentre la scena lo tiene come terra in D, e ogni scheda di superficie insulare mostra l’etichetta e la nota della propria edizione. Resta un rilievo minore ripreso: la scheda di ogni superficie cita tutte le fonti dell’area sotto ogni attributo."
     },
     "record": "/reviews/district-audits/sant-erasmo-1997-independent.json"
   }
