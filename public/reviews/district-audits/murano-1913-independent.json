@@ -1,0 +1,615 @@
+{
+  "area": "murano",
+  "edition": "1913",
+  "key": "murano/1913",
+  "stage": "independent",
+  "status": "passed",
+  "reviewer": "Independent final review · Murano (Claude Opus 5.5)",
+  "date": "2026-12-12",
+  "note": {
+    "en": "Passed. The restored church, the bell tower, the block group carried forward and the five dated outlines match their sources at the grades given. The iron lighthouse of 1912 is held and both Sacche are water.",
+    "it": "Approvato. La chiesa restaurata, il campanile, il gruppo di isolati portato avanti e le cinque sagome datate corrispondono alle fonti ai gradi indicati. Il faro in ferro del 1912 è tenuto in sospeso ed entrambe le sacche sono acqua."
+  },
+  "record": "/reviews/district-audits/murano-1913-independent.json",
+  "reviewedHead": "adf427dcb53ecbbfe84df50d80750e6cc2eb82f6",
+  "bakedHead": "8ec876fa0886535b861bd61f6c371e60a778aaaa",
+  "method": {
+    "en": "One independent pass on the pinned head after its last re-bake. Decoded the z16 wall tiles at slot 5, kept the features with island_area murano, deduplicated them by building_id and separated the ordinary walls from the five named and dated outlines. Took the first 12 ordinary IDs in the SHA-256 order of auditPlan with run ID murano/1913/adf427dcb. Read each card through featureEvidence and the reader’s feature card in English and Italian. Checked each attribute of the sample, the detailed site, the named walls, the dated surfaces and the event decisions against the dated input, the event list, the register and the cited sources, among them Corner (1758), Rahtgens (1903), the MUVE dossier, Wikipedia and the woodcut photograph. Viewed the fixed overview, the crossing and the three landmark orbits, with close views, in a local production build in headless Chromium.",
+    "it": "Un solo passaggio indipendente sulla revisione fissata, dopo l’ultima rigenerazione. Sono stati decodificati i muri z16 alla posizione 5, tenuti gli elementi con island_area murano, eliminati i duplicati per building_id e separati i muri ordinari dalle cinque sagome nominate e datate. Sono stati presi i primi 12 ID ordinari nell’ordine SHA-256 di auditPlan con l’identificativo murano/1913/adf427dcb. Ogni scheda è stata letta con featureEvidence e nella scheda del lettore in inglese e in italiano. Ogni attributo del campione, del sito di dettaglio, dei muri nominati, delle superfici datate e delle decisioni sugli eventi è stato verificato sui dati datati, sull’elenco degli eventi, sul registro e sulle fonti citate, fra cui Corner (1758), Rahtgens (1903), il dossier MUVE, Wikipedia e la fotografia della xilografia. Le viste fisse d’insieme, di attraversamento e le tre orbite del monumento, con viste ravvicinate, sono state verificate in una build di produzione locale con Chromium headless."
+  },
+  "sample": {
+    "run": "murano/1913/adf427dcb",
+    "population": 1307,
+    "walls": 1312,
+    "ordinary": [
+      "island-block-murano-plan-blocks-4-u58",
+      "island-block-murano-plan-blocks-2-u35",
+      "island-block-murano-plan-blocks-84-u18",
+      "island-block-murano-plan-blocks-4-u70",
+      "island-block-murano-plan-blocks-5-u4",
+      "island-block-murano-plan-blocks-8-u35",
+      "island-block-murano-plan-blocks-4-u68",
+      "island-block-murano-plan-blocks-70-u5",
+      "island-block-murano-plan-blocks-69-u2",
+      "island-block-murano-plan-blocks-4-u25",
+      "island-block-murano-plan-blocks-52-u9",
+      "island-block-murano-plan-blocks-8-u26-2"
+    ],
+    "inventoryComplete": true,
+    "mandatory": [
+      "murano-sacca-san-mattia",
+      "murano-sacca-serenella",
+      "island-block-murano-palazzo-da-mula",
+      "island-block-murano-palazzo-giustinian",
+      "island-block-murano-san-pietro-martire",
+      "island-block-murano-santa-chiara",
+      "island-block-murano-santa-maria-degli-angeli",
+      "murano-donato",
+      "murano-donato-campanile",
+      "lighthouse-iron",
+      "san-donato-restoration",
+      "sacca-serenella-made"
+    ]
+  },
+  "audit": {
+    "attributesChecked": 129,
+    "failed": 0,
+    "failureRate": 0,
+    "threshold": 0.02,
+    "countMethod": {
+      "en": "Six attributes for each sampled ordinary wall, named wall, detailed-site model and dated surface, N included, and one date attribute for each event decision.",
+      "it": "Sei attributi per ogni muro ordinario estratto, muro nominato, modello del sito di dettaglio e superficie datata, N compreso, e un attributo di data per ogni decisione su un evento."
+    },
+    "ordinaryAttributesChecked": 72,
+    "ordinaryAttributeFailures": 0,
+    "ordinaryEvidenceId": "i358",
+    "ordinaryGrades": {
+      "position": "C",
+      "footprint": "D",
+      "height": "D",
+      "roof": "C",
+      "appearance": "C",
+      "date": "C"
+    },
+    "ordinaryGradeCounts": {
+      "position": {
+        "C": 12
+      },
+      "footprint": {
+        "D": 12
+      },
+      "height": {
+        "D": 12
+      },
+      "roof": {
+        "C": 12
+      },
+      "appearance": {
+        "C": 12
+      },
+      "date": {
+        "C": 12
+      }
+    },
+    "ordinarySourceIds": {
+      "position": [
+        "osm-copyright",
+        "pianta-di-murano-c1880"
+      ],
+      "footprint": [
+        "osm-copyright",
+        "pianta-di-murano-c1880",
+        "trincanato-housing"
+      ],
+      "height": [
+        "osm-copyright",
+        "pianta-di-murano-c1880",
+        "trincanato-housing"
+      ],
+      "roof": [
+        "osm-copyright",
+        "pianta-di-murano-c1880",
+        "trincanato-housing"
+      ],
+      "appearance": [
+        "osm-copyright",
+        "pianta-di-murano-c1880",
+        "trincanato-housing"
+      ],
+      "date": [
+        "osm-copyright",
+        "pianta-di-murano-c1880"
+      ]
+    },
+    "ordinaryEvidence": [
+      {
+        "id": "island-block-murano-plan-blocks-4-u58",
+        "heightMeters": 6.2,
+        "baseMeters": 0,
+        "centre": [
+          12.353265,
+          45.452562
+        ],
+        "grades": "CDDCCC",
+        "evidenceId": "i358"
+      },
+      {
+        "id": "island-block-murano-plan-blocks-2-u35",
+        "heightMeters": 6.2,
+        "baseMeters": 0,
+        "centre": [
+          12.352276,
+          45.454106
+        ],
+        "grades": "CDDCCC",
+        "evidenceId": "i358"
+      },
+      {
+        "id": "island-block-murano-plan-blocks-84-u18",
+        "heightMeters": 6.2,
+        "baseMeters": 0,
+        "centre": [
+          12.350007,
+          45.451614
+        ],
+        "grades": "CDDCCC",
+        "evidenceId": "i358"
+      },
+      {
+        "id": "island-block-murano-plan-blocks-4-u70",
+        "heightMeters": 12.4,
+        "baseMeters": 0,
+        "centre": [
+          12.353183,
+          45.453054
+        ],
+        "grades": "CDDCCC",
+        "evidenceId": "i358"
+      },
+      {
+        "id": "island-block-murano-plan-blocks-5-u4",
+        "heightMeters": 9.3,
+        "baseMeters": 0,
+        "centre": [
+          12.356692,
+          45.455786
+        ],
+        "grades": "CDDCCC",
+        "evidenceId": "i358"
+      },
+      {
+        "id": "island-block-murano-plan-blocks-8-u35",
+        "heightMeters": 6.2,
+        "baseMeters": 0,
+        "centre": [
+          12.352266,
+          45.453404
+        ],
+        "grades": "CDDCCC",
+        "evidenceId": "i358"
+      },
+      {
+        "id": "island-block-murano-plan-blocks-4-u68",
+        "heightMeters": 6.2,
+        "baseMeters": 0,
+        "centre": [
+          12.353036,
+          45.452914
+        ],
+        "grades": "CDDCCC",
+        "evidenceId": "i358"
+      },
+      {
+        "id": "island-block-murano-plan-blocks-70-u5",
+        "heightMeters": 9.3,
+        "baseMeters": 0,
+        "centre": [
+          12.349044,
+          45.458269
+        ],
+        "grades": "CDDCCC",
+        "evidenceId": "i358"
+      },
+      {
+        "id": "island-block-murano-plan-blocks-69-u2",
+        "heightMeters": 12.4,
+        "baseMeters": 0,
+        "centre": [
+          12.356763,
+          45.454262
+        ],
+        "grades": "CDDCCC",
+        "evidenceId": "i358"
+      },
+      {
+        "id": "island-block-murano-plan-blocks-4-u25",
+        "heightMeters": 6.2,
+        "baseMeters": 0,
+        "centre": [
+          12.351156,
+          45.452642
+        ],
+        "grades": "CDDCCC",
+        "evidenceId": "i358"
+      },
+      {
+        "id": "island-block-murano-plan-blocks-52-u9",
+        "heightMeters": 6.2,
+        "baseMeters": 0,
+        "centre": [
+          12.356479,
+          45.460517
+        ],
+        "grades": "CDDCCC",
+        "evidenceId": "i358"
+      },
+      {
+        "id": "island-block-murano-plan-blocks-8-u26-2",
+        "heightMeters": 6.2,
+        "baseMeters": 0,
+        "centre": [
+          12.35189,
+          45.453188
+        ],
+        "grades": "CDDCCC",
+        "evidenceId": "i358"
+      }
+    ],
+    "landmarkModels": [
+      {
+        "id": "murano-donato",
+        "note": {
+          "en": "The restored form is carried from Rahtgens’ survey of about 1900–1903 at C. The restored side windows are drawn, and the south side is cleared.",
+          "it": "La forma restaurata è riportata dal rilievo di Rahtgens del 1900–1903 circa a C. Le finestre laterali del restauro sono disegnate e il lato sud è liberato."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "C",
+          "roof": "C",
+          "appearance": "C",
+          "date": "C"
+        },
+        "sourceIds": {
+          "position": [
+            "edifici-veneto-murano",
+            "osm-donato-outline"
+          ],
+          "footprint": [
+            "edifici-veneto-murano",
+            "rahtgens-san-donato-1903",
+            "ruskin-donato-apse"
+          ],
+          "height": [
+            "rahtgens-san-donato-1903"
+          ],
+          "roof": [
+            "rahtgens-san-donato-1903"
+          ],
+          "appearance": [
+            "ruskin-donato-apse",
+            "rahtgens-san-donato-1903"
+          ],
+          "date": [
+            "rahtgens-san-donato-1903"
+          ]
+        }
+      },
+      {
+        "id": "murano-donato-campanile",
+        "note": {
+          "en": "The survey outline and Rahtgens support the position 8.5 m off the church’s south-west corner and the 45 m total, carried at C. Rahtgens assigns the cube to the sixteenth century, probably the repair of 1536, and records the new roof of 1837; the earlier pyramid is inferred. The clock of 1673 is not drawn.",
+          "it": "La sagoma rilevata e Rahtgens sostengono la posizione a 8,5 m dall’angolo sud-ovest della chiesa e l’altezza totale di 45 m, riportata a C. Rahtgens attribuisce il dado al Cinquecento, probabilmente al restauro del 1536, e registra il nuovo tetto del 1837; la piramide precedente è dedotta. L’orologio del 1673 non è disegnato."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "C",
+          "roof": "C",
+          "appearance": "C",
+          "date": "C"
+        },
+        "sourceIds": {
+          "position": [
+            "edifici-veneto-murano",
+            "rahtgens-san-donato-1903"
+          ],
+          "footprint": [
+            "edifici-veneto-murano",
+            "rahtgens-san-donato-1903"
+          ],
+          "height": [
+            "rahtgens-san-donato-1903"
+          ],
+          "roof": [
+            "rahtgens-san-donato-1903"
+          ],
+          "appearance": [
+            "rahtgens-san-donato-1903"
+          ],
+          "date": [
+            "rahtgens-san-donato-1903"
+          ]
+        }
+      }
+    ],
+    "namedStockWalls": [
+      {
+        "id": "island-block-murano-palazzo-da-mula",
+        "note": {
+          "en": "Wikipedia dates the house to the twelfth century and its Gothic loggia to the fourteenth; Zanetti (1881) and the plan of about 1880 show it standing. The 2010 outline is carried back at C. Height and roof stay D placeholders.",
+          "it": "Wikipedia data la casa al XII secolo e la loggia gotica al XIV; Zanetti (1881) e la pianta del 1880 circa la mostrano in piedi. La sagoma del 2010 è riportata indietro a C. Altezza e tetto restano segnaposto D."
+        },
+        "evidenceId": "i352",
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "D",
+          "roof": "D",
+          "appearance": "C",
+          "date": "C"
+        }
+      },
+      {
+        "id": "island-block-murano-palazzo-giustinian",
+        "note": {
+          "en": "The MUVE dossier records the see moved here in 1689 and the house “radicalmente ristrutturato” to Antonio Gaspari’s design, the town hall from 1840 and the museum from 1861. The end of the works is undated, so c. 1729 carries the palace at C. Height and roof stay D placeholders.",
+          "it": "Il dossier MUVE registra il trasferimento della sede nel 1689 e la casa «radicalmente ristrutturata» su progetto di Antonio Gaspari, municipio dal 1840 e museo dal 1861. La fine dei lavori non è datata, perciò il 1729 circa riporta il palazzo a C. Altezza e tetto restano segnaposto D."
+        },
+        "evidenceId": "i357",
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "D",
+          "roof": "D",
+          "appearance": "C",
+          "date": "C"
+        }
+      },
+      {
+        "id": "island-block-murano-san-pietro-martire",
+        "note": {
+          "en": "Wikipedia gives the church burnt in 1474 and rebuilt by 1511 “così come appare attualmente”; Moschini (1819) and Baedeker (1886) show it standing. The outline is C. Height and roof stay D placeholders.",
+          "it": "Wikipedia dice la chiesa incendiata nel 1474 e ricostruita entro il 1511 «così come appare attualmente»; Moschini (1819) e Baedeker (1886) la mostrano in piedi. La sagoma è C. Altezza e tetto restano segnaposto D."
+        },
+        "evidenceId": "i355",
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "D",
+          "roof": "D",
+          "appearance": "C",
+          "date": "C"
+        }
+      },
+      {
+        "id": "island-block-murano-santa-chiara",
+        "note": {
+          "en": "The woodcut inscribes “S. Ciara” on Murano’s south shore over a church and convent. Corner records the church renewed and consecrated on 19 May 1519, a glassworks from 1826 (Wikipedia) and “ora ad uso di vetraria” in 1881 (Zanetti). The outline is carried at C. Height and roof stay D placeholders.",
+          "it": "La xilografia scrive «S. Ciara» sulla riva sud di Murano sopra una chiesa e un convento. Corner registra la chiesa rinnovata e consacrata il 19 maggio 1519, vetreria dal 1826 (Wikipedia) e «ora ad uso di vetraria» nel 1881 (Zanetti). La sagoma è riportata a C. Altezza e tetto restano segnaposto D."
+        },
+        "evidenceId": "i353",
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "D",
+          "roof": "D",
+          "appearance": "C",
+          "date": "C"
+        }
+      },
+      {
+        "id": "island-block-murano-santa-maria-degli-angeli",
+        "note": {
+          "en": "Wikipedia gives the foundation plate of 1495, the reconsecration of 1529 and the monastery pulled down in 1832; Zanetti (1863) records the reopening of July 1863. The church outline is C and the monastery is not drawn. Height and roof stay D placeholders.",
+          "it": "Wikipedia indica la lamina di fondazione del 1495, la riconsacrazione del 1529 e il monastero demolito nel 1832; Zanetti (1863) registra la riapertura del luglio 1863. La sagoma della chiesa è C e il monastero non è disegnato. Altezza e tetto restano segnaposto D."
+        },
+        "evidenceId": "i356",
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "D",
+          "roof": "D",
+          "appearance": "C",
+          "date": "C"
+        }
+      }
+    ],
+    "datedSurfaces": [
+      {
+        "id": "murano-sacca-san-mattia",
+        "kind": "water",
+        "note": {
+          "en": "Water north of the San Mattia canal. The plan of about 1880 draws lagoon there and the frame of October 1955 first shows an embanked enclosure, so the water is C. The walled islet of San Mattia that the woodcut draws lay in this water and is a documented hold.",
+          "it": "Acqua a nord del canale di San Mattia. La pianta del 1880 circa vi disegna laguna e il fotogramma dell’ottobre 1955 mostra per la prima volta un recinto arginato, perciò l’acqua è C. L’isoletta murata di San Mattia, che la xilografia disegna, stava in quest’acqua ed è tenuta in sospeso con le sue ragioni."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "N",
+          "roof": "N",
+          "appearance": "C",
+          "date": "C"
+        }
+      },
+      {
+        "id": "murano-sacca-serenella",
+        "kind": "water",
+        "note": {
+          "en": "Water west of the Canale di Serenella. Insula (2004) dates the made ground to between the World Wars and the plan of about 1880 draws lagoon there, so the water is C.",
+          "it": "Acqua a ovest del canale di Serenella. Insula (2004) data la colmata fra le due guerre e la pianta del 1880 circa vi disegna laguna, perciò l’acqua è C."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "N",
+          "roof": "N",
+          "appearance": "C",
+          "date": "C"
+        }
+      }
+    ],
+    "eventDecisions": [
+      {
+        "id": "lighthouse-iron",
+        "note": {
+          "en": "Built in 1912; no dated plan or photograph places it. It is held, and the 1913 note says so.",
+          "it": "Costruito nel 1912; nessuna pianta o fotografia datata lo colloca. È tenuto in sospeso, e la nota del 1913 lo dice."
+        },
+        "treatment": "undrawn",
+        "sources": [
+          "https://bur.regione.veneto.it/BurvServices/pubblica/burvGalleryDettaglio.aspx?id=1057"
+        ]
+      },
+      {
+        "id": "san-donato-restoration",
+        "note": {
+          "en": "Finished in 1873 (Rahtgens). The restored form stands, the south annexes are cleared and the new north-side rooms stand as block units.",
+          "it": "Concluso nel 1873 (Rahtgens). La forma restaurata è presente, gli annessi sud sono rimossi e i nuovi vani sul lato nord sono unità d’isolato."
+        },
+        "treatment": "drawn",
+        "sources": [
+          "https://archive.org/details/sdonatozumurano00rahtgoog"
+        ]
+      },
+      {
+        "id": "sacca-serenella-made",
+        "note": {
+          "en": "Begun between the World Wars (Insula 2004), so it is water in 1913.",
+          "it": "Iniziata fra le due guerre (Insula 2004), perciò nel 1913 è acqua."
+        },
+        "treatment": "absent",
+        "sources": [
+          "https://www.insula.it/images/pdf/resource/_imgpdf/1214.pdf"
+        ]
+      }
+    ]
+  },
+  "failures": [],
+  "observations": [
+    {
+      "en": "The 12 sampled units are row units of the plan of about 1880, fitted with held-out points a median 20 m off. Their 6.2–12.4 m walls are D placeholders and their footprints D; position and date are C. Trincanato supports the pitched row-house type at C and the edition palettes supply the C colours.",
+      "it": "Le 12 unità estratte sono unità a schiera della pianta del 1880 circa, adattata con punti di controllo esclusi a 20 m in mediana. I muri di 6,2–12,4 m sono segnaposto D e le impronte D; posizione e data sono C. Trincanato sostiene a C il tipo a schiera con tetto a falde e le tavolozze dell’edizione forniscono i colori C."
+    },
+    {
+      "en": "No dated plan or photograph of Murano near 1913 is known, so the plan’s built land is carried forward at C, as the edition note says.",
+      "it": "Non si conosce una pianta o una fotografia datata di Murano vicina al 1913, perciò il costruito della pianta è portato avanti a C, come dice la nota dell’edizione."
+    }
+  ],
+  "nits": [
+    {
+      "en": "The block-unit card describes the plan of about 1880 but not its carrying forward to 1913; only the edition note gives the reason.",
+      "it": "La scheda delle unità d’isolato descrive la pianta del 1880 circa ma non il suo prolungamento al 1913; solo la nota dell’edizione ne dà la ragione."
+    }
+  ],
+  "visual": {
+    "browser": "Headless Chromium 159.0.8154.6",
+    "viewport": {
+      "width": 1280,
+      "height": 800
+    },
+    "editionSlot": 5,
+    "fixedCameras": [
+      {
+        "approach": "overview",
+        "camera": {
+          "center": [
+            12.353,
+            45.4575
+          ],
+          "zoom": 14.7,
+          "bearing": 0,
+          "pitch": 35
+        },
+        "file": "murano-1913-overview.jpg"
+      },
+      {
+        "approach": "crossing",
+        "camera": {
+          "center": [
+            12.3455,
+            45.449
+          ],
+          "zoom": 15.4,
+          "bearing": 20,
+          "pitch": 60
+        },
+        "file": "murano-1913-boundary.jpg"
+      },
+      {
+        "approach": "landmark orbit 1",
+        "camera": {
+          "center": [
+            12.35717,
+            45.45749
+          ],
+          "zoom": 17.3,
+          "pitch": 58,
+          "bearing": 300
+        },
+        "file": "murano-1913-orbit-1.jpg"
+      },
+      {
+        "approach": "landmark orbit 2",
+        "camera": {
+          "center": [
+            12.35717,
+            45.45749
+          ],
+          "zoom": 17.3,
+          "pitch": 58,
+          "bearing": 60
+        },
+        "file": "murano-1913-orbit-2.jpg"
+      },
+      {
+        "approach": "landmark orbit 3",
+        "camera": {
+          "center": [
+            12.35717,
+            45.45749
+          ],
+          "zoom": 17.3,
+          "pitch": 58,
+          "bearing": 180
+        },
+        "file": "murano-1913-orbit-3.jpg"
+      }
+    ],
+    "additionalViews": [
+      "murano-1913-close-santa-chiara.jpg",
+      "murano-1913-close-sacche.jpg"
+    ],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "httpErrors": [],
+    "note": {
+      "en": "The restored church, the bell tower and the block group stand at grade, and both Sacche are lagoon. The crossing also shows the separate San Michele work.",
+      "it": "La chiesa restaurata, il campanile e il gruppo di isolati poggiano a terra, ed entrambe le sacche sono laguna. L’attraversamento mostra anche il lavoro distinto su San Michele."
+    }
+  },
+  "sources": {
+    "registers": [
+      "research/directory/sources/islands-murano.json",
+      "research/notes/registers/islands-murano.md",
+      "research/notes/registers/murano-catalogue-buildings.md",
+      "research/notes/registers/gaps-cartography-murano.md",
+      "research/data/islands/murano-events.json",
+      "research/notes/city/islands-murano.md"
+    ],
+    "check": {
+      "en": "Read Corner pp. 648–649 on Santa Chiara, Rahtgens on the annexes, the restoration and the bell tower, with the sketch of the woodcut on p. 94, the MUVE dossier on Palazzo Giustinian, the Wikipedia pages cited and the woodcut photograph of Murano. Compared the CTR readings of 1994 and the island stock records for the 1997 and Today samples. Nothing read on the Austrian island sheets was used.",
+      "it": "Letti Corner pp. 648–649 su Santa Chiara, Rahtgens sugli annessi, sul restauro e sul campanile, con lo schizzo della xilografia a p. 94, il dossier MUVE su Palazzo Giustinian, le pagine di Wikipedia citate e la fotografia della xilografia di Murano. Confrontate le letture CTR del 1994 e i dati dello stock insulare per i campioni del 1997 e di Oggi. Non si è usato nulla di quanto letto sui fogli austriaci delle isole."
+    }
+  },
+  "registryEntry": {
+    "status": "passed",
+    "reviewer": "Independent final review · Murano (Claude Opus 5.5)",
+    "date": "2026-12-12",
+    "note": {
+      "en": "Passed. The restored church, the bell tower, the block group carried forward and the five dated outlines match their sources at the grades given. The iron lighthouse of 1912 is held and both Sacche are water.",
+      "it": "Approvato. La chiesa restaurata, il campanile, il gruppo di isolati portato avanti e le cinque sagome datate corrispondono alle fonti ai gradi indicati. Il faro in ferro del 1912 è tenuto in sospeso ed entrambe le sacche sono acqua."
+    },
+    "record": "/reviews/district-audits/murano-1913-independent.json"
+  }
+}

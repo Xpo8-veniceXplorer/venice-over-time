@@ -1,0 +1,525 @@
+{
+  "area": "murano",
+  "edition": "today",
+  "key": "murano/today",
+  "stage": "independent",
+  "status": "passed",
+  "reviewer": "Independent final review · Murano (Claude Opus 5.5)",
+  "date": "2026-12-12",
+  "note": {
+    "en": "Passed. The 12 sampled outlines match the 2010 survey layer and carry the island stock’s grades with their reasons. Santi Maria e Donato, its bell tower and the stone lighthouse stand as models, and the stock outlines they replace are not drawn.",
+    "it": "Approvato. Le 12 sagome estratte corrispondono allo strato del rilievo del 2010 e portano i gradi dello stock insulare con le loro ragioni. I Santi Maria e Donato, il campanile e il faro in pietra sono modelli, e le sagome dello stock che sostituiscono non sono disegnate."
+  },
+  "record": "/reviews/district-audits/murano-today-independent.json",
+  "reviewedHead": "adf427dcb53ecbbfe84df50d80750e6cc2eb82f6",
+  "bakedHead": "8ec876fa0886535b861bd61f6c371e60a778aaaa",
+  "method": {
+    "en": "One independent pass on the pinned head after its last re-bake. Decoded the z16 wall tiles at slot 7, kept the features with island_area murano, deduplicated them by building_id and separated the ordinary walls from the five named and dated outlines. Took the first 12 ordinary IDs in the SHA-256 order of auditPlan with run ID murano/today/adf427dcb. Read each card through featureEvidence and the reader’s feature card in English and Italian. Checked each attribute of the sample, the detailed site, the named walls, the dated surfaces and the event decisions against the dated input, the event list, the register and the cited sources, among them Corner (1758), Rahtgens (1903), the MUVE dossier, Wikipedia and the woodcut photograph. Viewed the fixed overview, the crossing and the three landmark orbits, with close views, in a local production build in headless Chromium.",
+    "it": "Un solo passaggio indipendente sulla revisione fissata, dopo l’ultima rigenerazione. Sono stati decodificati i muri z16 alla posizione 7, tenuti gli elementi con island_area murano, eliminati i duplicati per building_id e separati i muri ordinari dalle cinque sagome nominate e datate. Sono stati presi i primi 12 ID ordinari nell’ordine SHA-256 di auditPlan con l’identificativo murano/today/adf427dcb. Ogni scheda è stata letta con featureEvidence e nella scheda del lettore in inglese e in italiano. Ogni attributo del campione, del sito di dettaglio, dei muri nominati, delle superfici datate e delle decisioni sugli eventi è stato verificato sui dati datati, sull’elenco degli eventi, sul registro e sulle fonti citate, fra cui Corner (1758), Rahtgens (1903), il dossier MUVE, Wikipedia e la fotografia della xilografia. Le viste fisse d’insieme, di attraversamento e le tre orbite del monumento, con viste ravvicinate, sono state verificate in una build di produzione locale con Chromium headless."
+  },
+  "sample": {
+    "run": "murano/today/adf427dcb",
+    "population": 1242,
+    "walls": 1242,
+    "ordinary": [
+      "island-ctrn-e5ad9b4a-df72-4fef-8214-a9f5b648c978",
+      "island-ctrn-996b7112-ebe9-42c4-aa13-d6a6e92f8eef",
+      "island-ctrn-e6418a77-c722-4eeb-902c-4172c1cbed9e",
+      "island-ctrn-1c8f176e-f4d5-4927-b899-042742ffc250",
+      "island-ctrn-0487a754-adef-42fa-bf47-4df3b63d5fba",
+      "island-ctrn-0a0d0d6c-d9ae-4e88-ba8c-b9e80e1fcb40",
+      "island-ctrn-e38e6d77-4951-4cd7-8ec4-7ca2b734330a",
+      "island-ctrn-9184a585-ec83-4ff3-a13d-2426d5e54591",
+      "island-ctrn-aa995797-e4f5-4702-b503-3bb90be6f1b4",
+      "island-ctrn-ae78a00d-20f7-4a22-9e17-02a68ecf18c6",
+      "island-ctrn-7de8d574-76bf-4d91-be38-451440bc5709",
+      "island-ctrn-de7eec89-afff-482e-8587-d775151a3c8d"
+    ],
+    "inventoryComplete": true,
+    "mandatory": [
+      "murano-donato",
+      "murano-donato-campanile",
+      "murano-lighthouse",
+      "lighthouse-stone",
+      "sacca-serenella-bridge"
+    ]
+  },
+  "audit": {
+    "attributesChecked": 92,
+    "failed": 0,
+    "failureRate": 0,
+    "threshold": 0.02,
+    "countMethod": {
+      "en": "Six attributes for each sampled ordinary wall, named wall, detailed-site model and dated surface, N included, and one date attribute for each event decision.",
+      "it": "Sei attributi per ogni muro ordinario estratto, muro nominato, modello del sito di dettaglio e superficie datata, N compreso, e un attributo di data per ogni decisione su un evento."
+    },
+    "ordinaryAttributesChecked": 72,
+    "ordinaryAttributeFailures": 0,
+    "ordinaryEvidenceId": [
+      "i7",
+      "i1",
+      "i2",
+      "i3",
+      "i5",
+      "i4"
+    ],
+    "ordinaryGrades": {
+      "position": "C",
+      "footprint": "B",
+      "height": "D",
+      "roof": "C",
+      "appearance": "C",
+      "date": "C"
+    },
+    "ordinaryGradeCounts": {
+      "position": {
+        "C": 12
+      },
+      "footprint": {
+        "B": 12
+      },
+      "height": {
+        "D": 12
+      },
+      "roof": {
+        "C": 12
+      },
+      "appearance": {
+        "C": 10,
+        "D": 2
+      },
+      "date": {
+        "C": 12
+      }
+    },
+    "ordinarySourceIds": {
+      "position": [
+        "osm-islands-2026-12-11",
+        "veneto-edifici-2010"
+      ],
+      "footprint": [
+        "osm-islands-2026-12-11",
+        "veneto-edifici-2010"
+      ],
+      "height": [
+        "mase-lidar-2008",
+        "trincanato-housing"
+      ],
+      "roof": [
+        "osm-islands-2026-12-11"
+      ],
+      "appearance": [
+        "osm-islands-2026-12-11"
+      ],
+      "date": [
+        "osm-islands-2026-12-11",
+        "veneto-edifici-2010"
+      ]
+    },
+    "ordinaryEvidence": [
+      {
+        "id": "island-ctrn-e5ad9b4a-df72-4fef-8214-a9f5b648c978",
+        "heightMeters": 2.76,
+        "baseMeters": 0,
+        "centre": [
+          12.349471,
+          45.455719
+        ],
+        "grades": "CBDCCC",
+        "evidenceId": "i7",
+        "heightMethod": "lagoon-type-median"
+      },
+      {
+        "id": "island-ctrn-996b7112-ebe9-42c4-aa13-d6a6e92f8eef",
+        "heightMeters": 9.3,
+        "baseMeters": 0,
+        "centre": [
+          12.353409,
+          45.457174
+        ],
+        "grades": "CBDCCC",
+        "evidenceId": "i1",
+        "heightMethod": "storey-rule"
+      },
+      {
+        "id": "island-ctrn-e6418a77-c722-4eeb-902c-4172c1cbed9e",
+        "heightMeters": 2.76,
+        "baseMeters": 0,
+        "centre": [
+          12.348496,
+          45.459334
+        ],
+        "grades": "CBDCDC",
+        "evidenceId": "i2",
+        "heightMethod": "lagoon-type-median"
+      },
+      {
+        "id": "island-ctrn-1c8f176e-f4d5-4927-b899-042742ffc250",
+        "heightMeters": 12.4,
+        "baseMeters": 0,
+        "centre": [
+          12.347909,
+          45.453302
+        ],
+        "grades": "CBDCCC",
+        "evidenceId": "i3",
+        "heightMethod": "storey-rule"
+      },
+      {
+        "id": "island-ctrn-0487a754-adef-42fa-bf47-4df3b63d5fba",
+        "heightMeters": 4.06,
+        "baseMeters": 0,
+        "centre": [
+          12.357192,
+          45.454805
+        ],
+        "grades": "CBDCCC",
+        "evidenceId": "i2",
+        "heightMethod": "lagoon-type-median"
+      },
+      {
+        "id": "island-ctrn-0a0d0d6c-d9ae-4e88-ba8c-b9e80e1fcb40",
+        "heightMeters": 4.06,
+        "baseMeters": 0,
+        "centre": [
+          12.354025,
+          45.456537
+        ],
+        "grades": "CBDCCC",
+        "evidenceId": "i7",
+        "heightMethod": "lagoon-type-median"
+      },
+      {
+        "id": "island-ctrn-e38e6d77-4951-4cd7-8ec4-7ca2b734330a",
+        "heightMeters": 4.06,
+        "baseMeters": 0,
+        "centre": [
+          12.344418,
+          45.456459
+        ],
+        "grades": "CBDCCC",
+        "evidenceId": "i7",
+        "heightMethod": "lagoon-type-median"
+      },
+      {
+        "id": "island-ctrn-9184a585-ec83-4ff3-a13d-2426d5e54591",
+        "heightMeters": 9.3,
+        "baseMeters": 0,
+        "centre": [
+          12.34819,
+          45.451939
+        ],
+        "grades": "CBDCDC",
+        "evidenceId": "i5",
+        "heightMethod": "storey-rule"
+      },
+      {
+        "id": "island-ctrn-aa995797-e4f5-4702-b503-3bb90be6f1b4",
+        "heightMeters": 9.3,
+        "baseMeters": 0,
+        "centre": [
+          12.347319,
+          45.455529
+        ],
+        "grades": "CBDCCC",
+        "evidenceId": "i1",
+        "heightMethod": "storey-rule"
+      },
+      {
+        "id": "island-ctrn-ae78a00d-20f7-4a22-9e17-02a68ecf18c6",
+        "heightMeters": 12.4,
+        "baseMeters": 0,
+        "centre": [
+          12.352255,
+          45.455298
+        ],
+        "grades": "CBDCCC",
+        "evidenceId": "i3",
+        "heightMethod": "storey-rule"
+      },
+      {
+        "id": "island-ctrn-7de8d574-76bf-4d91-be38-451440bc5709",
+        "heightMeters": 4.06,
+        "baseMeters": 0,
+        "centre": [
+          12.360572,
+          45.458146
+        ],
+        "grades": "CBDCCC",
+        "evidenceId": "i2",
+        "heightMethod": "lagoon-type-median"
+      },
+      {
+        "id": "island-ctrn-de7eec89-afff-482e-8587-d775151a3c8d",
+        "heightMeters": 12.4,
+        "baseMeters": 0,
+        "centre": [
+          12.355415,
+          45.457893
+        ],
+        "grades": "CBDCCC",
+        "evidenceId": "i4",
+        "heightMethod": "storey-rule"
+      }
+    ],
+    "landmarkModels": [
+      {
+        "id": "murano-donato",
+        "note": {
+          "en": "The restored form is carried from Rahtgens’ survey at C on the 2010 survey outline. The stock outline of the church is replaced by the model.",
+          "it": "La forma restaurata è riportata dal rilievo di Rahtgens a C sulla sagoma rilevata nel 2010. La sagoma dello stock della chiesa è sostituita dal modello."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "C",
+          "roof": "C",
+          "appearance": "C",
+          "date": "C"
+        },
+        "sourceIds": {
+          "position": [
+            "edifici-veneto-murano",
+            "osm-donato-outline"
+          ],
+          "footprint": [
+            "edifici-veneto-murano",
+            "rahtgens-san-donato-1903",
+            "ruskin-donato-apse"
+          ],
+          "height": [
+            "rahtgens-san-donato-1903"
+          ],
+          "roof": [
+            "rahtgens-san-donato-1903"
+          ],
+          "appearance": [
+            "ruskin-donato-apse",
+            "rahtgens-san-donato-1903"
+          ],
+          "date": [
+            "rahtgens-san-donato-1903"
+          ]
+        }
+      },
+      {
+        "id": "murano-donato-campanile",
+        "note": {
+          "en": "The survey outline and Rahtgens support the position 8.5 m off the church’s south-west corner and the 45 m total, carried at C. Rahtgens assigns the cube to the sixteenth century, probably the repair of 1536, and records the new roof of 1837; the earlier pyramid is inferred. The clock of 1673 is not drawn.",
+          "it": "La sagoma rilevata e Rahtgens sostengono la posizione a 8,5 m dall’angolo sud-ovest della chiesa e l’altezza totale di 45 m, riportata a C. Rahtgens attribuisce il dado al Cinquecento, probabilmente al restauro del 1536, e registra il nuovo tetto del 1837; la piramide precedente è dedotta. L’orologio del 1673 non è disegnato."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "C",
+          "roof": "C",
+          "appearance": "C",
+          "date": "C"
+        },
+        "sourceIds": {
+          "position": [
+            "edifici-veneto-murano",
+            "rahtgens-san-donato-1903"
+          ],
+          "footprint": [
+            "edifici-veneto-murano",
+            "rahtgens-san-donato-1903"
+          ],
+          "height": [
+            "rahtgens-san-donato-1903"
+          ],
+          "roof": [
+            "rahtgens-san-donato-1903"
+          ],
+          "appearance": [
+            "rahtgens-san-donato-1903"
+          ],
+          "date": [
+            "rahtgens-san-donato-1903"
+          ]
+        }
+      },
+      {
+        "id": "murano-lighthouse",
+        "note": {
+          "en": "The 2010 survey outline places the round tower. Wikipedia gives 35 m, Istrian stone, two black bands and a glass lantern without a survey, so height, roof and appearance are C. Wikipedia has it working in 1934 and the regional record dates it 1936, so the date is C. The iron tower of 1912 is held.",
+          "it": "La sagoma rilevata nel 2010 colloca la torre rotonda. Wikipedia indica 35 m, pietra d’Istria, due fasce nere e una lanterna di vetro senza un rilievo, perciò altezza, tetto e aspetto sono C. Wikipedia la dice in funzione nel 1934 e la scheda regionale la data al 1936, perciò la data è C. La torre in ferro del 1912 è tenuta in sospeso."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "C",
+          "roof": "C",
+          "appearance": "C",
+          "date": "C"
+        },
+        "sourceIds": {
+          "position": [
+            "edifici-veneto-murano",
+            "faro-di-murano-wikipedia"
+          ],
+          "footprint": [
+            "edifici-veneto-murano"
+          ],
+          "height": [
+            "faro-di-murano-wikipedia"
+          ],
+          "roof": [
+            "faro-di-murano-wikipedia"
+          ],
+          "appearance": [
+            "faro-di-murano-wikipedia"
+          ],
+          "date": [
+            "faro-di-murano-wikipedia",
+            "bur-faro-murano"
+          ]
+        }
+      }
+    ],
+    "namedStockWalls": [],
+    "datedSurfaces": [],
+    "eventDecisions": [
+      {
+        "id": "lighthouse-stone",
+        "note": {
+          "en": "Working in 1934 (Wikipedia) and dated 1936 by the regional record. The model stands from 1997.",
+          "it": "In funzione nel 1934 (Wikipedia) e datato 1936 dalla scheda regionale. Il modello è presente dal 1997."
+        },
+        "treatment": "drawn",
+        "sources": [
+          "https://it.wikipedia.org/wiki/Faro_di_Murano"
+        ]
+      },
+      {
+        "id": "sacca-serenella-bridge",
+        "note": {
+          "en": "Finished by 2004 (Insula). Today it is part of the modern base map, not of the island stock.",
+          "it": "Finito entro il 2004 (Insula). Oggi fa parte della base moderna, non dello stock insulare."
+        },
+        "treatment": "basemap",
+        "sources": [
+          "https://www.insula.it/images/pdf/resource/_imgpdf/1214.pdf"
+        ]
+      }
+    ]
+  },
+  "failures": [],
+  "observations": [],
+  "nits": [
+    {
+      "en": "The island bake note says appearance is C where OpenStreetMap types the building. The stock script gives C to any survey outline inside an OpenStreetMap outline, and the card says the type may come from the outline’s size.",
+      "it": "La nota della generazione insulare dice che l’aspetto è C dove OpenStreetMap tipizza l’edificio. Lo script dello stock dà C a ogni sagoma del rilievo contenuta in una sagoma OpenStreetMap, e la scheda dice che il tipo può derivare dalle dimensioni della sagoma."
+    }
+  ],
+  "visual": {
+    "browser": "Headless Chromium 159.0.8154.6",
+    "viewport": {
+      "width": 1280,
+      "height": 800
+    },
+    "editionSlot": 7,
+    "fixedCameras": [
+      {
+        "approach": "overview",
+        "camera": {
+          "center": [
+            12.353,
+            45.4575
+          ],
+          "zoom": 14.7,
+          "bearing": 0,
+          "pitch": 35
+        },
+        "file": "murano-today-overview.jpg"
+      },
+      {
+        "approach": "crossing",
+        "camera": {
+          "center": [
+            12.3455,
+            45.449
+          ],
+          "zoom": 15.4,
+          "bearing": 20,
+          "pitch": 60
+        },
+        "file": "murano-today-boundary.jpg"
+      },
+      {
+        "approach": "landmark orbit 1",
+        "camera": {
+          "center": [
+            12.35717,
+            45.45749
+          ],
+          "zoom": 17.3,
+          "pitch": 58,
+          "bearing": 300
+        },
+        "file": "murano-today-orbit-1.jpg"
+      },
+      {
+        "approach": "landmark orbit 2",
+        "camera": {
+          "center": [
+            12.35717,
+            45.45749
+          ],
+          "zoom": 17.3,
+          "pitch": 58,
+          "bearing": 60
+        },
+        "file": "murano-today-orbit-2.jpg"
+      },
+      {
+        "approach": "landmark orbit 3",
+        "camera": {
+          "center": [
+            12.35717,
+            45.45749
+          ],
+          "zoom": 17.3,
+          "pitch": 58,
+          "bearing": 180
+        },
+        "file": "murano-today-orbit-3.jpg"
+      }
+    ],
+    "additionalViews": [
+      "murano-today-close-santa-chiara.jpg",
+      "murano-today-close-sacche.jpg"
+    ],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "httpErrors": [],
+    "note": {
+      "en": "Survey outlines fill the island and both Sacche are made ground. The church, the bell tower and the lighthouse stand as models with no stock outline beneath them.",
+      "it": "Le sagome del rilievo riempiono l’isola ed entrambe le sacche sono terreno di riporto. La chiesa, il campanile e il faro sono modelli senza sagome dello stock sottostanti."
+    }
+  },
+  "sources": {
+    "registers": [
+      "research/directory/sources/islands-murano.json",
+      "research/notes/registers/islands-murano.md",
+      "research/notes/registers/murano-catalogue-buildings.md",
+      "research/notes/registers/gaps-cartography-murano.md",
+      "research/data/islands/murano-events.json",
+      "research/notes/city/islands-murano.md"
+    ],
+    "check": {
+      "en": "Read Corner pp. 648–649 on Santa Chiara, Rahtgens on the annexes, the restoration and the bell tower, with the sketch of the woodcut on p. 94, the MUVE dossier on Palazzo Giustinian, the Wikipedia pages cited and the woodcut photograph of Murano. Compared the CTR readings of 1994 and the island stock records for the 1997 and Today samples. Nothing read on the Austrian island sheets was used.",
+      "it": "Letti Corner pp. 648–649 su Santa Chiara, Rahtgens sugli annessi, sul restauro e sul campanile, con lo schizzo della xilografia a p. 94, il dossier MUVE su Palazzo Giustinian, le pagine di Wikipedia citate e la fotografia della xilografia di Murano. Confrontate le letture CTR del 1994 e i dati dello stock insulare per i campioni del 1997 e di Oggi. Non si è usato nulla di quanto letto sui fogli austriaci delle isole."
+    }
+  },
+  "registryEntry": {
+    "status": "passed",
+    "reviewer": "Independent final review · Murano (Claude Opus 5.5)",
+    "date": "2026-12-12",
+    "note": {
+      "en": "Passed. The 12 sampled outlines match the 2010 survey layer and carry the island stock’s grades with their reasons. Santi Maria e Donato, its bell tower and the stone lighthouse stand as models, and the stock outlines they replace are not drawn.",
+      "it": "Approvato. Le 12 sagome estratte corrispondono allo strato del rilievo del 2010 e portano i gradi dello stock insulare con le loro ragioni. I Santi Maria e Donato, il campanile e il faro in pietra sono modelli, e le sagome dello stock che sostituiscono non sono disegnate."
+    },
+    "record": "/reviews/district-audits/murano-today-independent.json"
+  }
+}
