@@ -4,14 +4,14 @@
   "key": "burano-torcello/c1600",
   "stage": "independent",
   "status": "passed",
-  "reviewer": "Independent island re-check (Claude Opus 5.5)",
+  "reviewer": "Independent final re-check · Burano–Torcello (Claude Opus 5.5)",
   "date": "2026-12-12",
   "note": {
-    "en": "Passed on re-check. San Martino’s bell tower is the earlier one and the 1927 Mazzorbo cut is land. The base-map lake on the Torcello baptistery site is the same in 1500 and c. 1729 and is an open question noted on the card.",
-    "it": "Approvato alla riverifica. Il campanile di San Martino è quello precedente e il taglio di Mazzorbo del 1927 è terra. Il lago della base sul sito del battistero di Torcello è identico nel 1500 e nel 1729 circa ed è una questione aperta indicata nella scheda."
+    "en": "Passed on re-check of 134d5e6c4. The excavated baptistery site in front of the Torcello cathedral is ground, as in every edition before 1997, and San Martino’s bell tower is the earlier one, since the heritage catalogue dates the standing tower to about the first half of the seventeenth century, restored in 1703–1714. The 1927 Mazzorbo cut is land.",
+    "it": "Superata alla riverifica di 134d5e6c4. Il sito scavato del battistero davanti alla cattedrale di Torcello è terra, come in ogni edizione anteriore al 1997, e il campanile di San Martino è quello precedente, poiché il catalogo dei beni culturali data quello attuale a circa la prima metà del Seicento, restaurato nel 1703–1714. Il taglio di Mazzorbo del 1927 è terra."
   },
   "record": "/reviews/district-audits/burano-torcello-c1600-independent.json",
-  "reviewedHead": "9948fb00f480c2f83c6d0e21bd46310bfb43b5af",
+  "reviewedHead": "134d5e6c42ee08fab85c3b0b5b8856efd9b8bd00",
   "bakedHead": "78c52afb44ff9ce3db64b4ec4cb864aeb2a20427",
   "method": {
     "en": "One independent pass on the pinned, re-baked head. Decoded z16 walls at slot 0.5, deduplicated by building_id, and took the first 12 ordinary IDs in the SHA-256 order of auditPlan, or the entire population if smaller. Checked dated surfaces, event decisions and each landmark’s placement, plan, height, roof, appearance and date against its citations and geometry. Compared English and Italian in the area, feature and event evidence. Inspected the fixed overview, boundary and three landmark orbits and the listed close checks in a local production build in headless Chromium.",
@@ -532,11 +532,11 @@
   },
   "registryEntry": {
     "status": "passed",
-    "reviewer": "Independent island re-check (Claude Opus 5.5)",
+    "reviewer": "Independent final re-check · Burano–Torcello (Claude Opus 5.5)",
     "date": "2026-12-12",
     "note": {
-      "en": "Passed on re-check. San Martino’s bell tower is the earlier one and the 1927 Mazzorbo cut is land. The base-map lake on the Torcello baptistery site is the same in 1500 and c. 1729 and is an open question noted on the card.",
-      "it": "Approvato alla riverifica. Il campanile di San Martino è quello precedente e il taglio di Mazzorbo del 1927 è terra. Il lago della base sul sito del battistero di Torcello è identico nel 1500 e nel 1729 circa ed è una questione aperta indicata nella scheda."
+      "en": "Passed on re-check of 134d5e6c4. The excavated baptistery site in front of the Torcello cathedral is ground, as in every edition before 1997, and San Martino’s bell tower is the earlier one, since the heritage catalogue dates the standing tower to about the first half of the seventeenth century, restored in 1703–1714. The 1927 Mazzorbo cut is land.",
+      "it": "Superata alla riverifica di 134d5e6c4. Il sito scavato del battistero davanti alla cattedrale di Torcello è terra, come in ogni edizione anteriore al 1997, e il campanile di San Martino è quello precedente, poiché il catalogo dei beni culturali data quello attuale a circa la prima metà del Seicento, restaurato nel 1703–1714. Il taglio di Mazzorbo del 1927 è terra."
     },
     "record": "/reviews/district-audits/burano-torcello-c1600-independent.json"
   },

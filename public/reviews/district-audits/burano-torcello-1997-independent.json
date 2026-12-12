@@ -4,14 +4,14 @@
   "key": "burano-torcello/1997",
   "stage": "independent",
   "status": "passed",
-  "reviewer": "Independent final review · Burano–Torcello (Claude Opus 5.5)",
+  "reviewer": "Independent final re-check · Burano–Torcello (Claude Opus 5.5)",
   "date": "2026-12-12",
   "note": {
-    "en": "Passed. The twelve sampled outlines stand on the 1996 orthophoto, the named walls are standing buildings, the removed outline lies on a cleared site and the grades follow the evidence. The note’s statement on the flight date is out of date.",
-    "it": "Approvato. Le dodici sagome campionate compaiono nell’ortofoto del 1996, i muri identificati sono edifici in piedi, la sagoma tolta sta su un’area sgombra e i gradi seguono le prove. L’affermazione della nota sulla data di volo è superata."
+    "en": "Passed on re-check of 134d5e6c4. The 1997 note now dates the imagery to August 1996, and keeping the pond on the Torcello baptistery site is reasoned: inside its outline the 1996 orthophoto is darker than 91.8% of the frame around it, as water would be, though at that scale it cannot be told from the cathedral’s shadow. The twelve sampled outlines, the named walls and the grades stand as first reviewed.",
+    "it": "Superata alla riverifica di 134d5e6c4. La nota del 1997 data ora le immagini all’agosto 1996, e il mantenimento dello stagno sul sito del battistero di Torcello è motivato: dentro il suo contorno l’ortofoto del 1996 è più scura del 91,8% della cornice attorno, come sarebbe l’acqua, benché a quella scala non si distingua dall’ombra della cattedrale. I dodici contorni del campione, i muri identificati e i gradi restano come nella prima verifica."
   },
   "record": "/reviews/district-audits/burano-torcello-1997-independent.json",
-  "reviewedHead": "adf427dcb53ecbbfe84df50d80750e6cc2eb82f6",
+  "reviewedHead": "134d5e6c42ee08fab85c3b0b5b8856efd9b8bd00",
   "bakedHead": "8ec876fa0886535b861bd61f6c371e60a778aaaa",
   "rechecks": [
     {
@@ -1188,11 +1188,11 @@
   },
   "registryEntry": {
     "status": "passed",
-    "reviewer": "Independent final review · Burano–Torcello (Claude Opus 5.5)",
+    "reviewer": "Independent final re-check · Burano–Torcello (Claude Opus 5.5)",
     "date": "2026-12-12",
     "note": {
-      "en": "Passed. The twelve sampled outlines stand on the 1996 orthophoto, the named walls are standing buildings, the removed outline lies on a cleared site and the grades follow the evidence. The note’s statement on the flight date is out of date.",
-      "it": "Approvato. Le dodici sagome campionate compaiono nell’ortofoto del 1996, i muri identificati sono edifici in piedi, la sagoma tolta sta su un’area sgombra e i gradi seguono le prove. L’affermazione della nota sulla data di volo è superata."
+      "en": "Passed on re-check of 134d5e6c4. The 1997 note now dates the imagery to August 1996, and keeping the pond on the Torcello baptistery site is reasoned: inside its outline the 1996 orthophoto is darker than 91.8% of the frame around it, as water would be, though at that scale it cannot be told from the cathedral’s shadow. The twelve sampled outlines, the named walls and the grades stand as first reviewed.",
+      "it": "Superata alla riverifica di 134d5e6c4. La nota del 1997 data ora le immagini all’agosto 1996, e il mantenimento dello stagno sul sito del battistero di Torcello è motivato: dentro il suo contorno l’ortofoto del 1996 è più scura del 91,8% della cornice attorno, come sarebbe l’acqua, benché a quella scala non si distingua dall’ombra della cattedrale. I dodici contorni del campione, i muri identificati e i gradi restano come nella prima verifica."
     },
     "record": "/reviews/district-audits/burano-torcello-1997-independent.json"
   }
