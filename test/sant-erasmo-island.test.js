@@ -305,3 +305,17 @@ test('the named structures take the forms their 1997 records describe', () => {
   assert.equal(torre.down(0, 0).object.material.name, 'landmark-turf')
   assert.ok(torre.down(-12.5, 3.9).point.z > 11.5)
 })
+
+test('a surface the input repeats with different words in each edition shows each edition’s own label and note', () => {
+  // The Certosa flats: 1997 still draws the breakwater as land, so its card must not say the breakwater is water
+  // (sant-erasmo-1997-independent.json, re-check of 134d5e6c4).
+  const id = 'sant-erasmo-certosa-marina-flats'
+  for (const era of ['1500', 'c1729', '1846', '1913', '1997']) {
+    const surface = input.editions[era].surfaces.find((/** @type {any} */ item) => item.id === 'certosa-marina-flats')
+    const card = featureEvidence(era, id)
+    assert.deepEqual(card.form, surface.label, era)
+    assert.deepEqual(card.attributes.date.note, surface.note, era)
+  }
+  assert.match(featureEvidence('1997', id).form.en, /breakwater and flats/)
+  assert.doesNotMatch(featureEvidence('1997', id).attributes.date.note.en, /cut from this ground and drawn as water/)
+})

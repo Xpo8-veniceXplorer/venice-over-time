@@ -67,7 +67,8 @@ const c1600SurfaceNotes = {
  * (`<area>-<surface id>`), each spanning the editions that draw it, with the surface's own grades.
  * @type {Record<string, {area: string, first: number, last: number, label: {en: string, it: string}, sourceIds: string[],
  *   events: never[], note: {en: string, it: string}, grades: Record<string, string>, attributes: Record<string, any>,
- *   editions: Record<string, {grades: Record<string, string>, attributes: Record<string, any>}>, inputEditions: string[]}>}
+ *   editions: Record<string, {grades: Record<string, string>, attributes: Record<string, any>, label: {en: string, it: string},
+ *   note: {en: string, it: string}}>, inputEditions: string[]}>}
  */
 export const islandRevisions = islandSurfaceRevisions(inputs)
 
@@ -92,13 +93,15 @@ export function islandSurfaceRevisions(inputs) {
         const grades = { ...flatGrades, ...surface.grades }
         const attributes = Object.fromEntries(Object.entries(grades).filter(([, grade]) => grade === 'N')
           .map(([attribute]) => [attribute, { grade: 'N', sourceIds, note: notApplicable }]))
+        const label = surface.label ?? bi(`Dated ${surface.kind}`, `Superficie datata (${surface.kind})`)
+        const note = eraId === 'c1600' && c1600SurfaceNotes[id] ? c1600SurfaceNotes[id] : surface.note ?? entry.note
         revisions[id] = {
           area: areaId, first: Math.min(known?.first ?? edition, edition), last: Math.max(known?.last ?? edition, edition),
-          label: surface.label ?? bi(`Dated ${surface.kind}`, `Superficie datata (${surface.kind})`),
-          sourceIds, events: [], note: surface.note ?? entry.note, grades, attributes,
-          // A surface the input repeats in several editions keeps each edition's own grades. Its range can span an
-          // edition that does not draw it, so the editions are listed.
-          editions: { ...known?.editions, [eraId]: { grades, attributes, ...(eraId === 'c1600' && c1600SurfaceNotes[id] ? { note: c1600SurfaceNotes[id] } : {}) } },
+          label, sourceIds, events: [], note, grades, attributes,
+          // A surface the input repeats in several editions keeps each edition's own grades, label and note, as the
+          // Certosa flats do where only 1997 still draws the breakwater as land. Its range can span an edition that
+          // does not draw it, so the editions are listed.
+          editions: { ...known?.editions, [eraId]: { grades, attributes, label, note } },
           inputEditions: [...(known?.inputEditions ?? []), eraId],
         }
       }
