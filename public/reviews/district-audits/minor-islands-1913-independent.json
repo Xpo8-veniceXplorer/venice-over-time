@@ -1,0 +1,623 @@
+{
+  "area": "minor-islands",
+  "edition": "1913",
+  "key": "minor-islands/1913",
+  "stage": "independent",
+  "status": "corrections-required",
+  "reviewer": "Independent final review · Minor islands (Claude Opus 5.5)",
+  "date": "2026-12-12",
+  "note": {
+    "en": "Corrections required: 6 of 34 checked attributes fail (17.6%). San Lazzaro’s ground in the detailed site is graded D for position and outline, and the four modern water features of c. 1886 are still drawn. Both bell towers and San Lazzaro’s church pass.",
+    "it": "Correzioni richieste: 6 attributi verificati su 34 non superano la verifica (17,6%). Il suolo di San Lazzaro nel sito di dettaglio ha grado D per posizione e contorno, e le quattro acque moderne del 1886 circa sono ancora disegnate. Entrambi i campanili e la chiesa di San Lazzaro superano la verifica."
+  },
+  "record": "/reviews/district-audits/minor-islands-1913-independent.json",
+  "reviewedHead": "adf427dcb53ecbbfe84df50d80750e6cc2eb82f6",
+  "bakedHead": "8ec876fa0886535b861bd61f6c371e60a778aaaa",
+  "method": {
+    "en": "One independent pass on the pinned head adf427dcb, after the last re-bake of the tiles and roofscape at 8ec876fa0. Decoded the published z16 wall tiles at slot 5, kept the features with island_area minor-islands and deduplicated them by building_id. The edition draws no island wall, so the ordinary sample is empty. Checked every landmark model, dated surface and island ground the edition draws in the area against the register, the event list and the cited sources, and read each card through featureEvidence and the reader’s featureCard in English and Italian. Compared wall outlines and base-map water with the national orthophotos of 1994, 2000, 2006 and 2012 and the regional AGEA orthophoto of 2024. Viewed the fixed overview, crossing and three landmark orbits, with close views, in a local production build in headless Chromium.",
+    "it": "Un solo passaggio indipendente sulla revisione fissata adf427dcb, dopo l’ultima rigenerazione dei tasselli e dei tetti a 8ec876fa0. Sono stati decodificati i tasselli murari z16 pubblicati alla posizione 5, tenuti gli elementi con island_area minor-islands ed eliminati i duplicati per building_id. L’edizione non disegna alcun muro insulare, perciò il campione ordinario è vuoto. Ogni modello di monumento, superficie datata e terreno insulare che l’edizione disegna nell’area è stato verificato su registro, elenco degli eventi e fonti citate, e ogni scheda è stata letta con featureEvidence e con featureCard del lettore in inglese e in italiano. Sagome dei muri e acque della base sono state confrontate con le ortofoto nazionali del 1994, 2000, 2006 e 2012 e con l’ortofoto regionale AGEA del 2024. Le viste fisse d’insieme, di attraversamento e le tre orbite del monumento, con viste ravvicinate, sono state esaminate nella build di produzione locale con Chromium headless."
+  },
+  "sample": {
+    "run": "minor-islands/1913/adf427dcb",
+    "population": 0,
+    "ordinary": [],
+    "inventoryComplete": true,
+    "mandatory": [
+      "minor-islands-san-lazzaro-fills-1913",
+      "minor-islands-tresse-nuova-1913",
+      "poveglia-campanile",
+      "san-lazzaro-campanile",
+      "san-lazzaro-church"
+    ]
+  },
+  "audit": {
+    "attributesChecked": 34,
+    "failed": 6,
+    "failureRate": 0.1765,
+    "threshold": 0.02,
+    "countMethod": {
+      "en": "Six attributes for each sampled wall, landmark model, detailed-site wall and dated surface the edition draws, and one date attribute for each island ground or base-map water feature checked against its making. Event decisions are checked through the features they govern and are not counted again.",
+      "it": "Sei attributi per ogni muro campionato, modello di monumento, muro del sito di dettaglio e superficie datata che l’edizione disegna, e un attributo di data per ogni terreno insulare o acqua della base verificato rispetto alla sua formazione. Le decisioni sugli eventi sono verificate attraverso gli elementi che governano e non sono contate di nuovo."
+    },
+    "ordinaryAttributesChecked": 0,
+    "ordinaryAttributeFailures": 0,
+    "ordinaryWalls": [],
+    "landmarkModels": [
+      {
+        "id": "poveglia-campanile",
+        "note": {
+          "en": "The same outline, top and pyramid spire as in c. 1729, carried forward from Visentini’s plate in neutral tones. C for every attribute.",
+          "it": "La stessa sagoma, sommità e cuspide piramidale del 1729 circa, riportate in avanti dalla tavola di Visentini in tinte neutre. C per ogni attributo."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "C",
+          "roof": "C",
+          "appearance": "C",
+          "date": "C"
+        },
+        "sourceIds": {
+          "position": [
+            "poveglia-osm-tower",
+            "poveglia-ministry"
+          ],
+          "footprint": [
+            "poveglia-osm-tower",
+            "poveglia-tower-photo-2024"
+          ],
+          "height": [
+            "mase-lidar-2008",
+            "poveglia-ministry",
+            "poveglia-tower-photo-2024"
+          ],
+          "roof": [
+            "poveglia-visentini"
+          ],
+          "appearance": [
+            "poveglia-visentini"
+          ],
+          "date": [
+            "poveglia-ministry",
+            "poveglia-visentini"
+          ]
+        },
+        "verdict": "pass"
+      },
+      {
+        "id": "san-lazzaro-campanile",
+        "note": {
+          "en": "Absent from Visentini’s plate of 1735–1738 and present in the 1847 account, whose “hint of oriental taste” supports the onion cap. The outline follows OpenStreetMap way 141987051 and the 34.2 m top the 2008 LiDAR. The tower stands on the edition’s land. C for every attribute, in neutral tones.",
+          "it": "Assente nella tavola di Visentini del 1735–1738 e presente nel testo del 1847, il cui “indizio del gusto orientale” sostiene la cupola a cipolla. La sagoma segue l’elemento OpenStreetMap 141987051 e la sommità di 34,2 m il LiDAR del 2008. Il campanile poggia sul suolo dell’edizione. C per ogni attributo, in tinte neutre."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "C",
+          "roof": "C",
+          "appearance": "C",
+          "date": "C"
+        },
+        "sourceIds": {
+          "position": [
+            "san-lazzaro-osm-tower",
+            "san-lazzaro-1847"
+          ],
+          "footprint": [
+            "san-lazzaro-osm-tower",
+            "san-lazzaro-tower-photo-2013",
+            "san-lazzaro-tower-photo-2019",
+            "san-lazzaro-tower-photo-2021"
+          ],
+          "height": [
+            "mase-lidar-2008",
+            "san-lazzaro-tower-photo-2013",
+            "san-lazzaro-tower-photo-2019",
+            "san-lazzaro-tower-photo-2021",
+            "san-lazzaro-1847"
+          ],
+          "roof": [
+            "san-lazzaro-1847",
+            "san-lazzaro-tower-photo-2013",
+            "san-lazzaro-tower-photo-2019",
+            "san-lazzaro-tower-photo-2021"
+          ],
+          "appearance": [
+            "san-lazzaro-1847",
+            "san-lazzaro-tower-photo-2013",
+            "san-lazzaro-tower-photo-2019",
+            "san-lazzaro-tower-photo-2021"
+          ],
+          "date": [
+            "san-lazzaro-1847",
+            "san-lazzaro-visentini",
+            "san-lazzaro-harutyunyan-2022"
+          ]
+        },
+        "verdict": "pass"
+      },
+      {
+        "id": "san-lazzaro-church",
+        "note": {
+          "en": "Today’s outline includes the apse extended in 1899, which Harutyunyan and Samuelyan date, so it enters from 1913. The eaves of 9.3 m and ridge of 11.8 m come from the 2008 LiDAR. The church lies wholly on the edition’s land. C for every attribute, in neutral tones.",
+          "it": "La sagoma attuale comprende l’abside prolungata nel 1899, che Harutyunyan e Samuelyan datano, perciò entra dal 1913. Gronda di 9,3 m e colmo di 11,8 m vengono dal LiDAR del 2008. La chiesa poggia interamente sul suolo dell’edizione. C per ogni attributo, in tinte neutre."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "C",
+          "roof": "C",
+          "appearance": "C",
+          "date": "C"
+        },
+        "sourceIds": {
+          "position": [
+            "san-lazzaro-osm-church",
+            "san-lazzaro-harutyunyan-2022"
+          ],
+          "footprint": [
+            "san-lazzaro-osm-church",
+            "san-lazzaro-harutyunyan-2022"
+          ],
+          "height": [
+            "mase-lidar-2008"
+          ],
+          "roof": [
+            "mase-lidar-2008"
+          ],
+          "appearance": [
+            "san-lazzaro-osm-church",
+            "mase-lidar-2008"
+          ],
+          "date": [
+            "san-lazzaro-harutyunyan-2022"
+          ]
+        },
+        "verdict": "pass"
+      }
+    ],
+    "namedStockWalls": [],
+    "datedSurfaces": [
+      {
+        "id": "minor-islands-san-lazzaro-fills-1913",
+        "kind": "water",
+        "grades": {
+          "position": "D",
+          "footprint": "D",
+          "height": "N",
+          "roof": "N",
+          "appearance": "C",
+          "date": "C"
+        },
+        "note": {
+          "en": "Leaves 17,014 m² of land against the dated 16,970 m²; the tower stands on it. Position and outline are graded D inside the detailed site; see the failures.",
+          "it": "Lascia 17.014 m² di terra contro i 16.970 m² datati; il campanile vi poggia. Posizione e contorno hanno grado D dentro il sito di dettaglio; vedere gli errori."
+        },
+        "verdict": "fail"
+      },
+      {
+        "id": "minor-islands-tresse-nuova-1913",
+        "kind": "water",
+        "grades": {
+          "position": "C",
+          "footprint": "D",
+          "height": "N",
+          "roof": "N",
+          "appearance": "C",
+          "date": "D"
+        },
+        "note": {
+          "en": "Lagoon over the whole of today’s fill. Its date is D because no source says whether tipping had begun by 1913, which the standard allows outside a detailed site.",
+          "it": "Laguna su tutta la colmata attuale. La data è D perché nessuna fonte dice se lo scarico fosse iniziato nel 1913, cosa che lo standard ammette fuori da un sito di dettaglio."
+        },
+        "verdict": "pass"
+      }
+    ],
+    "islandGround": [],
+    "baseWater": [
+      {
+        "id": "osm-way-616959748",
+        "name": {
+          "en": "Santa Cristina swimming pool",
+          "it": "Piscina di Santa Cristina"
+        },
+        "attribute": "date",
+        "verdict": "fail"
+      },
+      {
+        "id": "osm-way-396951764",
+        "name": {
+          "en": "San Clemente swimming pool",
+          "it": "Piscina di San Clemente"
+        },
+        "attribute": "date",
+        "verdict": "fail"
+      },
+      {
+        "id": "osm-way-1293099354",
+        "name": {
+          "en": "Sacca Sessola swimming pool",
+          "it": "Piscina di Sacca Sessola"
+        },
+        "attribute": "date",
+        "verdict": "fail"
+      },
+      {
+        "id": "osm-way-1292917322",
+        "name": {
+          "en": "Sacca Sessola channel and basin",
+          "it": "Canale e darsena di Sacca Sessola"
+        },
+        "attribute": "date",
+        "verdict": "fail"
+      }
+    ],
+    "eventDecisions": [
+      {
+        "id": "sacca-sessola-1860-1870-made",
+        "treatment": "drawn",
+        "note": {
+          "en": "Made by 1870, so the island stands at today’s outline; its buildings are held.",
+          "it": "Formata entro il 1870, perciò l’isola sta al contorno attuale; i suoi edifici sono sospesi."
+        },
+        "sources": [
+          "https://ateneoveneto.org/it/corso-di-storia-della-sanita-2025-iii-lezione/",
+          "https://it.wikipedia.org/wiki/Sacca_Sessola",
+          "https://web.archive.org/web/20010726120128/http://www.comune.venezia.it:80/isole/mostra/sessola.asp"
+        ]
+      },
+      {
+        "id": "sacca-sessola-hospital-before-1914",
+        "treatment": "held",
+        "note": {
+          "en": "The hospital works are contested between 1892 and 1904, so no building is drawn.",
+          "it": "I lavori dell’ospedale sono contesi tra il 1892 e il 1904, perciò nessun edificio è disegnato."
+        },
+        "sources": [
+          "https://it.wikipedia.org/wiki/Sacca_Sessola",
+          "https://ateneoveneto.org/it/corso-di-storia-della-sanita-2025-iii-lezione/"
+        ]
+      },
+      {
+        "id": "tresse-tipping",
+        "treatment": "absent",
+        "note": {
+          "en": "A twentieth-century fill, so lagoon is drawn over it.",
+          "it": "Una colmata novecentesca, perciò vi è disegnata laguna."
+        },
+        "sources": [
+          "https://artificialislands.org/island/isola-nuova-delle-tresse"
+        ]
+      },
+      {
+        "id": "san-lazzaro-1717-mekhitar",
+        "treatment": "drawn",
+        "note": {
+          "en": "Mekhitar’s bell tower stands; the monastery ranges are held.",
+          "it": "Il campanile di Mechitar è disegnato; i corpi del monastero sono sospesi."
+        },
+        "sources": [
+          "https://beniculturali.regione.veneto.it/xway-front/application/crv/engine/crv.jsp?query=%28%5Bser_gen%5D%3D%22CRV-A_0001379%22%29&verbo=queryplain&view=%40completa",
+          "https://www.athena-publishing.com/series/atssh/ahti-22/articles/166/view",
+          "https://archive.org/details/veneziaelesuelag22corr/page/497/mode/1up"
+        ]
+      },
+      {
+        "id": "san-lazzaro-1815-fill",
+        "treatment": "drawn",
+        "note": {
+          "en": "The island stands at its area after the fill of 1815.",
+          "it": "L’isola ha l’estensione successiva alla colmata del 1815."
+        },
+        "sources": [
+          "https://www.athena-publishing.com/series/atssh/ahti-22/articles/166/view"
+        ]
+      },
+      {
+        "id": "san-lazzaro-1912-boathouse",
+        "treatment": "drawn",
+        "note": {
+          "en": "The island stands at its area of 1912, grown toward the western corner.",
+          "it": "L’isola ha l’estensione del 1912, cresciuta verso l’angolo occidentale."
+        },
+        "sources": [
+          "https://www.athena-publishing.com/series/atssh/ahti-22/articles/166/view"
+        ]
+      },
+      {
+        "id": "san-servolo-1849-1867-fills",
+        "treatment": "drawn",
+        "note": {
+          "en": "The island stands at today’s outline after the last fill of 1863–1867.",
+          "it": "L’isola sta al contorno attuale dopo l’ultima colmata del 1863–1867."
+        },
+        "sources": [
+          "https://www.research.unipd.it/retrieve/5ced9ac4-d0ec-4a4f-b541-5a7f9c59140c/1061_1080_Fatuzzo_Panarotto.pdf"
+        ]
+      },
+      {
+        "id": "san-servolo-1903-demolitions",
+        "treatment": "held",
+        "note": {
+          "en": "What replaced the demolished wings has no dated outline, so nothing is drawn.",
+          "it": "Ciò che sostituì le ali demolite non ha sagoma datata, perciò nulla è disegnato."
+        },
+        "sources": [
+          "https://www.research.unipd.it/retrieve/5ced9ac4-d0ec-4a4f-b541-5a7f9c59140c/1061_1080_Fatuzzo_Panarotto.pdf"
+        ]
+      },
+      {
+        "id": "san-clemente-1858-1873-asylum",
+        "treatment": "held",
+        "note": {
+          "en": "The enlarged island stands at today’s outline; the asylum has no dated outline and is held.",
+          "it": "L’isola ampliata sta al contorno attuale; il manicomio non ha sagoma datata ed è sospeso."
+        },
+        "sources": [
+          "https://cartedalegare.cultura.gov.it/guida-agli-archivi/veneto/ospedale-psichiatrico-provinciale-san-clemente-di-venezia/la-storia",
+          "https://pmc.ncbi.nlm.nih.gov/articles/PMC5112067/"
+        ]
+      },
+      {
+        "id": "sant-angelo-lightning",
+        "treatment": "undrawn",
+        "note": {
+          "en": "The 1589 and 1689 readings conflict; no building is drawn on the island.",
+          "it": "Le letture 1589 e 1689 divergono; nessun edificio è disegnato sull’isola."
+        },
+        "sources": [
+          "https://archive.org/details/veneziaelesuelag22corr/page/491/mode/1up",
+          "https://it.wikipedia.org/wiki/Sant%27Angelo_della_Polvere"
+        ]
+      },
+      {
+        "id": "spignon-lighthouse",
+        "treatment": "undrawn",
+        "note": {
+          "en": "The lighthouse lies outside the area’s registered islands and is not drawn.",
+          "it": "Il faro è fuori dalle isole registrate dell’area e non è disegnato."
+        },
+        "sources": [
+          "https://it.wikipedia.org/wiki/Spignon"
+        ]
+      }
+    ]
+  },
+  "failures": [
+    {
+      "id": "minor-islands-san-lazzaro-fills-1913",
+      "attribute": "position",
+      "finding": {
+        "en": "The islands plan makes San Lazzaro a detailed site: the monastery and its bell tower, with the island’s dated enlargements. This surface draws the island’s extent in 1913 and grades its position D. In a detailed site D is allowed only for the height and roof of a feature dated before 900. The record already holds the reasoning for C: Harutyunyan and Samuelyan give 16,970 m² for this date, and the drawn ground measures 17,014 m² around the monastery. Grade it C with that reasoning in research/data/islands/minor-islands.json, editions.1913.surfaces, id san-lazzaro-fills-1913, grades.position, or have the coordinator record that the shoreline lies outside the detailed site.",
+        "it": "Il piano delle isole fa di San Lazzaro un sito di dettaglio: il monastero e il suo campanile, con gli ampliamenti datati dell’isola. Questa superficie disegna l’estensione dell’isola nel 1913 e ne gradua la posizione D. In un sito di dettaglio il grado D è ammesso solo per altezza e tetto di un elemento anteriore al 900. La scheda contiene già il ragionamento per il grado C: Harutyunyan e Samuelyan danno 16.970 m² per questa data, e il suolo disegnato misura 17.014 m² attorno al monastero. Assegnare C con quel ragionamento in research/data/islands/minor-islands.json, editions.1913.surfaces, id san-lazzaro-fills-1913, grades.position, oppure far registrare al coordinatore che la riva è esterna al sito di dettaglio."
+      },
+      "evidence": [
+        "docs/islands-3d-plan.md, Detailed sites, item 2",
+        "research/data/islands/minor-islands.json, editions.1913.surfaces, san-lazzaro-fills-1913",
+        "research/notes/city/minor-islands-build.md, Dated land",
+        "Harutyunyan and Samuelyan (2022), AHTI 2022",
+        "AGENTS.md, Parallel agents, grade D rule"
+      ]
+    },
+    {
+      "id": "minor-islands-san-lazzaro-fills-1913",
+      "attribute": "footprint",
+      "finding": {
+        "en": "The islands plan makes San Lazzaro a detailed site: the monastery and its bell tower, with the island’s dated enlargements. This surface draws the island’s extent in 1913 and grades its outline D. In a detailed site D is allowed only for the height and roof of a feature dated before 900. The record already holds the reasoning for C: Harutyunyan and Samuelyan give 16,970 m² for this date, and the drawn ground measures 17,014 m² around the monastery. Grade it C with that reasoning in research/data/islands/minor-islands.json, editions.1913.surfaces, id san-lazzaro-fills-1913, grades.footprint, or have the coordinator record that the shoreline lies outside the detailed site.",
+        "it": "Il piano delle isole fa di San Lazzaro un sito di dettaglio: il monastero e il suo campanile, con gli ampliamenti datati dell’isola. Questa superficie disegna l’estensione dell’isola nel 1913 e ne gradua il contorno D. In un sito di dettaglio il grado D è ammesso solo per altezza e tetto di un elemento anteriore al 900. La scheda contiene già il ragionamento per il grado C: Harutyunyan e Samuelyan danno 16.970 m² per questa data, e il suolo disegnato misura 17.014 m² attorno al monastero. Assegnare C con quel ragionamento in research/data/islands/minor-islands.json, editions.1913.surfaces, id san-lazzaro-fills-1913, grades.footprint, oppure far registrare al coordinatore che la riva è esterna al sito di dettaglio."
+      },
+      "evidence": [
+        "docs/islands-3d-plan.md, Detailed sites, item 2",
+        "research/data/islands/minor-islands.json, editions.1913.surfaces, san-lazzaro-fills-1913",
+        "research/notes/city/minor-islands-build.md, Dated land",
+        "Harutyunyan and Samuelyan (2022), AHTI 2022",
+        "AGENTS.md, Parallel agents, grade D rule"
+      ]
+    },
+    {
+      "id": "osm-way-616959748",
+      "attribute": "date",
+      "finding": {
+        "en": "The base map’s swimming pool on Santa Cristina (OpenStreetMap way 616959748) is drawn as water in 1913. The 2006 orthophoto shows it beside the villa; no source shows a pool there in 1913, and a swimming pool is a twentieth-century form. Leave it out of the water and shore of every edition before 1997, as src/giudecca-water.js leaves out the Giudecca pools, and re-bake the shore tiles.",
+        "it": "La piscina della base cartografica a Santa Cristina (elemento OpenStreetMap 616959748) è disegnata come acqua nel 1913. L’ortofoto del 2006 la mostra accanto alla villa; nessuna fonte vi mostra una piscina nel 1913, e la piscina è una forma novecentesca. Escluderla dall’acqua e dalle rive di ogni edizione anteriore al 1997, come src/giudecca-water.js esclude le piscine della Giudecca, e rigenerare i tasselli di riva."
+      },
+      "evidence": [
+        "OpenStreetMap way 616959748 (leisure swimming pool) in public/modern/14",
+        "MASE orthophoto OI.ORTOIMMAGINI.2006.32",
+        "src/giudecca-water.js, omittedWaterIds",
+        "minor-islands-1913-cristina-pool.jpg"
+      ]
+    },
+    {
+      "id": "osm-way-396951764",
+      "attribute": "date",
+      "finding": {
+        "en": "The base map’s swimming pool on San Clemente (OpenStreetMap way 396951764) is drawn as water in 1913. The 1994 and 2000 orthophotos show lawn there and the 2006 orthophoto shows the hotel’s pool, so it postdates 2000. Leave it out of the water and shore of every edition before Today and re-bake the shore tiles.",
+        "it": "La piscina della base cartografica a San Clemente (elemento OpenStreetMap 396951764) è disegnata come acqua nel 1913. Le ortofoto del 1994 e del 2000 vi mostrano prato e quella del 2006 la piscina dell’albergo, perciò è posteriore al 2000. Escluderla dall’acqua e dalle rive di ogni edizione anteriore a Oggi e rigenerare i tasselli di riva."
+      },
+      "evidence": [
+        "OpenStreetMap way 396951764 (leisure swimming pool) in public/modern/14",
+        "MASE orthophotos OI.ORTOIMMAGINI.1994.32, 2000.32 and 2006.32",
+        "src/giudecca-water.js, omittedWaterIds",
+        "minor-islands-1913-clemente-pool.jpg"
+      ]
+    },
+    {
+      "id": "osm-way-1293099354",
+      "attribute": "date",
+      "finding": {
+        "en": "The base map’s swimming pool on Sacca Sessola (OpenStreetMap way 1293099354) is drawn as water in 1913. The 1994, 2000 and 2006 orthophotos show trees there, and the pool appears in the 2024 orthophoto with the hotel. Leave it out of the water and shore of every edition before Today and re-bake the shore tiles.",
+        "it": "La piscina della base cartografica a Sacca Sessola (elemento OpenStreetMap 1293099354) è disegnata come acqua nel 1913. Le ortofoto del 1994, 2000 e 2006 vi mostrano alberi, e la piscina compare nell’ortofoto del 2024 con l’albergo. Escluderla dall’acqua e dalle rive di ogni edizione anteriore a Oggi e rigenerare i tasselli di riva."
+      },
+      "evidence": [
+        "OpenStreetMap way 1293099354 (leisure swimming pool) in public/modern/14",
+        "MASE orthophotos OI.ORTOIMMAGINI.1994.32, 2000.32 and 2006.32",
+        "AGEA orthophoto 2024, Regione Veneto WMS ortofoto_agea_2024",
+        "minor-islands-1913-sacca.jpg"
+      ]
+    },
+    {
+      "id": "osm-way-1292917322",
+      "attribute": "date",
+      "finding": {
+        "en": "The base map’s channel along Sacca Sessola’s west side, with its side basin (OpenStreetMap way 1292917322, about 3,900 m²), is drawn as water in 1913. The 1994, 2000 and 2006 orthophotos show land and vegetation along its whole course, and the 2024 orthophoto shows the dug channel beside the hotel. No source shows it in 1913. Leave it out of the water and shore of every edition before Today and re-bake the shore tiles.",
+        "it": "Il canale della base cartografica lungo il lato ovest di Sacca Sessola, con la sua darsena laterale (elemento OpenStreetMap 1292917322, circa 3.900 m²), è disegnato come acqua nel 1913. Le ortofoto del 1994, 2000 e 2006 mostrano terra e vegetazione lungo tutto il tracciato, e l’ortofoto del 2024 il canale scavato accanto all’albergo. Nessuna fonte lo mostra nel 1913. Escluderlo dall’acqua e dalle rive di ogni edizione anteriore a Oggi e rigenerare i tasselli di riva."
+      },
+      "evidence": [
+        "OpenStreetMap way 1292917322 (water, class river) in public/modern/14",
+        "MASE orthophotos OI.ORTOIMMAGINI.1994.32, 2000.32 and 2006.32",
+        "AGEA orthophoto 2024, Regione Veneto WMS ortofoto_agea_2024",
+        "minor-islands-1913-sacca-channel.jpg"
+      ]
+    }
+  ],
+  "observations": [
+    {
+      "en": "Santa Cristina’s fish-farm basins and channels come from the modern base in every edition. The register holds the island and dates none of them.",
+      "it": "Le vasche e i canali della valle da pesca di Santa Cristina vengono dalla base moderna in ogni edizione. Il registro sospende l’isola e non ne data nessuno."
+    },
+    {
+      "en": "The islet of San Giuliano stands as today’s land. The register records the old toll tower gone by 1847 and the park laid out from 1990 on dump ground, and holds the islet.",
+      "it": "L’isolotto di San Giuliano sta come terra odierna. Il registro ricorda l’antica torre daziaria scomparsa entro il 1847 e il parco realizzato dal 1990 su terreno di discarica, e sospende l’isolotto."
+    },
+    {
+      "en": "Nit. The Italian notes of the San Lazzaro surfaces write the areas with an English thousands comma, “7,900 m²”, “13,700 m²” and “16,970 m²”, which read as decimals in Italian. Write “7.900”, “13.700” and “16.970” in research/data/islands/minor-islands.json and the reader inputs.",
+      "it": "Dettaglio. Le note italiane delle superfici di San Lazzaro scrivono le aree con la virgola inglese delle migliaia, «7,900 m²», «13,700 m²» e «16,970 m²», che in italiano si leggono come decimali. Scrivere «7.900», «13.700» e «16.970» in research/data/islands/minor-islands.json e nei dati del lettore."
+    },
+    {
+      "en": "Visentini’s plates and the Ministry’s Poveglia record could not be reopened on 12 December 2026: the ETH image service returned a placeholder and the Ministry site did not answer. Their readings are taken from the register, which an earlier reviewer checked.",
+      "it": "Le tavole di Visentini e la scheda ministeriale di Poveglia non si sono potute riaprire il 12 dicembre 2026: il servizio immagini dell’ETH ha restituito un segnaposto e il sito del Ministero non ha risposto. Le loro letture sono prese dal registro, che un revisore precedente ha verificato."
+    },
+    {
+      "en": "test/minor-islands.test.js, test/san-michele-islands.test.js and test/island-areas.test.js pass at the reviewed head (14 tests).",
+      "it": "test/minor-islands.test.js, test/san-michele-islands.test.js e test/island-areas.test.js passano alla revisione esaminata (14 test)."
+    }
+  ],
+  "visual": {
+    "browser": "Headless Chromium 159.0.8154.6",
+    "viewport": {
+      "width": 1280,
+      "height": 800
+    },
+    "editionSlot": 5,
+    "fixedCameras": [
+      {
+        "approach": "overview",
+        "camera": {
+          "center": [
+            12.3375,
+            45.415
+          ],
+          "zoom": 13.4,
+          "bearing": 0,
+          "pitch": 35
+        },
+        "file": "minor-islands-1913-overview.jpg"
+      },
+      {
+        "approach": "boundary",
+        "camera": {
+          "center": [
+            12.352,
+            45.4235
+          ],
+          "zoom": 15.3,
+          "bearing": 165,
+          "pitch": 60
+        },
+        "file": "minor-islands-1913-boundary.jpg"
+      },
+      {
+        "approach": "landmark orbit 1",
+        "camera": {
+          "center": [
+            12.36185,
+            45.41253
+          ],
+          "zoom": 17.4,
+          "pitch": 58,
+          "bearing": 150
+        },
+        "file": "minor-islands-1913-orbit-1.jpg"
+      },
+      {
+        "approach": "landmark orbit 2",
+        "camera": {
+          "center": [
+            12.36185,
+            45.41253
+          ],
+          "zoom": 17.4,
+          "pitch": 58,
+          "bearing": 270
+        },
+        "file": "minor-islands-1913-orbit-2.jpg"
+      },
+      {
+        "approach": "landmark orbit 3",
+        "camera": {
+          "center": [
+            12.36185,
+            45.41253
+          ],
+          "zoom": 17.4,
+          "pitch": 58,
+          "bearing": 30
+        },
+        "file": "minor-islands-1913-orbit-3.jpg"
+      }
+    ],
+    "additionalViews": [
+      "minor-islands-1913-poveglia.jpg",
+      "minor-islands-1913-sacca.jpg",
+      "minor-islands-1913-servolo.jpg",
+      "minor-islands-1913-clemente.jpg",
+      "minor-islands-1913-battery-campalto.jpg",
+      "minor-islands-1913-battery-tessera.jpg",
+      "minor-islands-1913-battery-trezze.jpg",
+      "minor-islands-1913-battery-ex-poveglia.jpg",
+      "minor-islands-1913-alberoni.jpg",
+      "minor-islands-1913-tresse.jpg",
+      "minor-islands-1913-cristina-pool.jpg",
+      "minor-islands-1913-clemente-pool.jpg",
+      "minor-islands-1913-sacca-channel.jpg"
+    ],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "httpErrors": [],
+    "files": {
+      "en": "The captures are kept in the system temp folder and are not committed.",
+      "it": "Le catture restano nella cartella temporanea di sistema e non sono committate."
+    },
+    "note": {
+      "en": "No console, page or HTTP error. The orbits show the tower and the church in neutral tones on the ground of 1912. The modern water seen in c. 1886 is still drawn.",
+      "it": "Nessun errore di console, di pagina o HTTP. Le orbite mostrano campanile e chiesa in tinte neutre sul suolo del 1912. L’acqua moderna vista nel 1886 circa è ancora disegnata."
+    }
+  },
+  "sources": {
+    "registers": [
+      "research/directory/sources/islands-minor.json",
+      "research/notes/registers/islands-minor.md",
+      "research/notes/registers/gaps-minor-islands-and-torcello.md",
+      "research/notes/registers/northern-lagoon.md",
+      "research/notes/registers/islands-minor-cadastre.md (restricted, consulted, nothing reproduced)",
+      "research/data/islands/minor-islands-events.json",
+      "research/notes/city/minor-islands-build.md",
+      "research/notes/city/islands-bake.md"
+    ],
+    "check": {
+      "en": "Read the register, the gap file, the event list and the build notes. Re-read Harutyunyan and Samuelyan (the areas of 1815 and 1912 and the apse of 1899), the Ateneo Veneto page and Italian Wikipedia on Sacca Sessola, and Venezia e le sue lagune (1847), vol. II part 1, pp. 46 and 304, whose note on the 1829 free-port boundary names the destroyed batteries of Campalto and at the Tresse. Fetched the MASE orthophotos of 1994, 2000, 2006 and 2012 and the regional AGEA orthophoto of 2024 over every sampled wall and modern water feature. The ETH image service and the Ministry’s Poveglia page did not answer, so those readings come from the register.",
+      "it": "Letti registro, file delle lacune, elenco degli eventi e note di costruzione. Riletti Harutyunyan e Samuelyan (le aree del 1815 e del 1912 e l’abside del 1899), la pagina dell’Ateneo Veneto e Wikipedia in italiano su Sacca Sessola, e Venezia e le sue lagune (1847), vol. II parte 1, pp. 46 e 304, la cui nota sul confine del porto franco del 1829 nomina le batterie distrutte di Campalto e delle Tresse. Scaricate le ortofoto MASE del 1994, 2000, 2006 e 2012 e l’ortofoto regionale AGEA del 2024 su ogni muro campionato e ogni acqua moderna. Il servizio immagini dell’ETH e la scheda ministeriale di Poveglia non hanno risposto, perciò quelle letture vengono dal registro."
+    }
+  },
+  "registryEntry": {
+    "status": "corrections-required",
+    "reviewer": "Independent final review · Minor islands (Claude Opus 5.5)",
+    "date": "2026-12-12",
+    "note": {
+      "en": "Corrections required: 6 of 34 checked attributes fail (17.6%). San Lazzaro’s ground in the detailed site is graded D for position and outline, and the four modern water features of c. 1886 are still drawn. Both bell towers and San Lazzaro’s church pass.",
+      "it": "Correzioni richieste: 6 attributi verificati su 34 non superano la verifica (17,6%). Il suolo di San Lazzaro nel sito di dettaglio ha grado D per posizione e contorno, e le quattro acque moderne del 1886 circa sono ancora disegnate. Entrambi i campanili e la chiesa di San Lazzaro superano la verifica."
+    },
+    "record": "/reviews/district-audits/minor-islands-1913-independent.json"
+  }
+}
