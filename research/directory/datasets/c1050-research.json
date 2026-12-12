@@ -1,0 +1,32 @@
+[
+  {
+    "path": "research/data/early-1050.json",
+    "title": {
+      "en": "Venice c. 1050",
+      "it": "Venezia intorno al 1050"
+    },
+    "summary": {
+      "en": "Machine-readable packet for the proposed c1050 edition, the state documented by July 1051: the window, dated written anchors with primary records and grades (including the deeds of 1038 and 1051 read in Baracchi’s transcription), landmark states at c. 1000, c. 1050 and c. 1100, a c. 1050 status for 55 parishes and churches with locators and the one held church, rules for built ground (60 m discs round 19 churches, the San Stin ground, the Rialto market block, the zones without houses), household rules by nucleus, house parameters with the first masonry share, the Rialto canal front of ten stalls with upper floors, the water level of 1050, the bilingual edition title and note, and open items.",
+      "it": "Pacchetto leggibile dalla macchina per l’edizione proposta c1050, lo stato documentato entro il luglio 1051: la finestra, riferimenti scritti datati con documenti primari e gradi (compresi gli atti del 1038 e del 1051 letti nella trascrizione di Baracchi), lo stato dei monumenti al 1000, al 1050 e al 1100 circa, uno stato al 1050 circa per 55 parrocchie e chiese con localizzatori e l’unica chiesa sospesa, regole per l’area edificata (dischi di 60 m attorno a 19 chiese, il terreno di San Stin, l’isolato del mercato di Rialto, le zone senza case), regole sui nuclei familiari per nucleo, parametri delle case con la prima quota in muratura, il fronte di Rialto con dieci botteghe sormontate da un piano, il livello dell’acqua del 1050, titolo e nota bilingui dell’edizione e questioni aperte."
+    },
+    "editions": [
+      "c1000",
+      "c1100"
+    ],
+    "areas": [
+      "rivoalto",
+      "northern-lagoon",
+      "lido-mainland-edge"
+    ],
+    "places": [
+      "basilica-di-san-marco",
+      "campanile-di-san-marco",
+      "palazzo-ducale",
+      "ponte-di-rialto",
+      "basilica-dei-frari",
+      "early-torcello",
+      "early-murano"
+    ],
+    "licence": "CC-BY-4.0"
+  }
+]

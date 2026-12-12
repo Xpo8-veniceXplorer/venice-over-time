@@ -1,0 +1,2644 @@
+{
+  "id": "early-1050",
+  "title": {
+    "en": "Venice c. 1050",
+    "it": "Venezia intorno al 1050"
+  },
+  "status": "research",
+  "method": "research/notes/early/early-1050.md",
+  "proposedEditions": [
+    "c1050"
+  ],
+  "editionIdNote": "scripts/research-directory.mjs does not list c1050 yet; the id is a proposal. The window is the state documented by July 1051 (the Gradenigo division); records from 1053 on are excluded.",
+  "window": {
+    "earliest": 1009,
+    "latest": 1051,
+    "grade": "C",
+    "text": {
+      "en": "c. 1050 shows the state the records document by July 1051. c. 1000 already shows the records to 1008. The Gradenigo division of July 1051 is admitted because a division shares out property that already stands: the deed says the solarii and stalls came from the brothers' father and uncle, and Dorigo reads the holding as old. The foundation of San Nicolò al Lido in 1053 is the first record excluded.",
+      "it": "Il 1050 circa mostra lo stato documentato entro il luglio 1051. Il 1000 circa mostra già le fonti fino al 1008. La divisione Gradenigo del luglio 1051 è ammessa perché una divisione ripartisce beni già esistenti: l’atto dice che solari e botteghe venivano dal padre e dallo zio dei fratelli, e Dorigo legge il possesso come antico. La fondazione di San Nicolò al Lido nel 1053 è la prima fonte esclusa."
+    }
+  },
+  "statusLegend": {
+    "yes": "A record or contemporary chronicle dated at or before July 1051.",
+    "yes-c": "As yes, but the record is known only through a secondary summary.",
+    "probable": "A record after the window, or an excavation, implies an older church.",
+    "unknown": "First record later; earlier dates are tradition only.",
+    "no": "Founded after the window."
+  },
+  "sources": {
+    "baracchi-1873": {
+      "title": "Antonio Baracchi (ed. Rinaldo Fulin), ‘Le carte del mille e del millecento che si conservano nel R. Archivio notarile di Venezia’, Archivio Veneto VI (1873), pp. 293 ff.: doc. I, Badoer division, 24 April 1038, pp. 312–317; doc. II, Gradenigo division, July 1051, pp. 317–319",
+      "url": "https://archive.org/details/ArchivioVeneto6",
+      "access": "Latin transcriptions read in the Internet Archive OCR text, 12 December 2026. Primary."
+    },
+    "dorigo-1995": {
+      "title": "Wladimiro Dorigo, ‘Le espressioni d’arte: gli edifici’, in Storia di Venezia II (Treccani, 1995)",
+      "url": "https://www.treccani.it/enciclopedia/le-espressioni-d-arte-gli-edifici_(Storia-di-Venezia)/",
+      "access": "Full text and notes read online, 12 December 2026: text to nn. 6, 38, 42, 52–56, 89, 115, 118, 133–134; notes 6, 50, 52–56."
+    },
+    "lorenzoni-1992": {
+      "title": "Giovanni Lorenzoni, ‘Espressioni d’arte: i principali monumenti architettonici’, in Storia di Venezia I (Treccani, 1992)",
+      "url": "https://www.treccani.it/enciclopedia/espressioni-d-arte-i-principali-monumenti-architettonici_(Storia-di-Venezia)/",
+      "access": "Full text read online, 12 December 2026: ‘Il cantiere orseoliano di Torcello’ and ‘Il cantiere contariniano’."
+    },
+    "castagnetti-1992": {
+      "title": "Andrea Castagnetti, ‘Insediamenti e “populi”’, in Storia di Venezia I (Treccani, 1992)",
+      "url": "https://www.treccani.it/enciclopedia/insediamenti-e-populi_(Storia-di-Venezia)/",
+      "access": "Full text and notes read online, 12 December 2026: nn. 50, 200, 211–216."
+    },
+    "agazzi-2023": {
+      "title": "Michela Agazzi, ‘The Medieval Rialto: The Transformation of an Area in the Developing City’, in Layers of Venice (Edizioni Ca’ Foscari, 2023), pp. 3–16",
+      "url": "https://edizionicafoscari.unive.it/media/pdf/books/978-88-6969-670-1/978-88-6969-670-1-ch-02_pS2mLAY.pdf",
+      "access": "Publisher's PDF read, 12 December 2026, pp. 4–7. Texts CC BY 4.0."
+    },
+    "saame-murano-999": {
+      "title": "SAAME, Documenti Veneziani, Venezia 34 (Cessi II, no. 87)",
+      "url": "https://saame.it/fonte/documenti-veneziani-venezia-34/",
+      "access": "Latin edition read 11 December 2026 for the c. 1000 packet."
+    },
+    "saame-san-servolo-819": {
+      "title": "SAAME, Documenti Veneziani, Venezia 2",
+      "url": "https://saame.it/fonte/documenti-veneziani-venezia-2/",
+      "access": "Read for the pre-1000 church note; cited here through it."
+    },
+    "procuratoria-campanile": {
+      "title": "Procuratoria di San Marco, ‘Campanile’",
+      "url": "https://www.basilicasanmarco.it/basilica/campanile-2/",
+      "access": "Read for the c. 1000 packet."
+    },
+    "procuratoria-chronology": {
+      "title": "Procuratoria di San Marco, ‘Essential chronology’",
+      "url": "https://www.basilicasanmarco.it/en/essential-chronology/",
+      "access": "Read online, 12 December 2026: entries 976–978, 1063, 1071–1084, 1094."
+    },
+    "corner-1758": {
+      "title": "Flaminio Corner, Notizie storiche delle chiese e monasteri di Venezia, e di Torcello (1758)",
+      "url": "https://archive.org/details/notiziestoriched00corn",
+      "access": "OCR text read, 12 December 2026: Murano, ‘Chiesa di S. Stefano, Parrocchia’; San Stin. Secondary."
+    },
+    "corner-san-secondo": {
+      "title": "Flaminio Corner, Notizie storiche (1758), p. 274, San Secondo",
+      "url": "https://archive.org/details/notiziestoriched00corn/page/n341/mode/1up",
+      "access": "Read for the minor-islands register. Secondary."
+    },
+    "paoletti-1837": {
+      "title": "Ermolao Paoletti, Il fiore di Venezia I (1837), pp. 132–133",
+      "url": "https://archive.org/details/ilfioredivenezia01paol/page/n157/mode/2up",
+      "access": "Read for the Burano–Torcello register. Secondary."
+    },
+    "itwiki-san-giacomo-in-paludo": {
+      "title": "Italian Wikipedia, ‘San Giacomo in Paludo’",
+      "url": "https://it.wikipedia.org/wiki/San_Giacomo_in_Paludo",
+      "access": "Read through the Wikipedia API, 12 December 2026. Secondary."
+    },
+    "itwiki-san-nicolo-lido": {
+      "title": "Italian Wikipedia, ‘Chiesa di San Nicolò (Venezia, Lido)’",
+      "url": "https://it.wikipedia.org/wiki/Chiesa_di_San_Nicol%C3%B2_al_Lido",
+      "access": "Read through the Wikipedia API, 12 December 2026. Secondary and unsourced on the foundation."
+    },
+    "itwiki-san-giovanni-elemosinario": {
+      "title": "Italian Wikipedia, ‘Chiesa di San Giovanni Elemosinario’",
+      "url": "https://it.wikipedia.org/wiki/Chiesa_di_San_Giovanni_Elemosinario",
+      "access": "Read through the Wikipedia API, 12 December 2026. The 1071 bell-tower collapse is unsourced there."
+    },
+    "itwiki-murano-duomo": {
+      "title": "Italian Wikipedia, ‘Duomo di Murano’",
+      "url": "https://it.wikipedia.org/wiki/Duomo_di_Murano",
+      "access": "Read for the c. 1000 packet. Secondary."
+    },
+    "john-the-deacon": {
+      "title": "Giovanni Diacono, Istoria Veneticorum, ed. Giovanni Monticolo, Cronache veneziane antichissime I (1890)",
+      "url": "https://archive.org/details/cronachevenezian00mont",
+      "access": "Cited through Dorigo, Lorenzoni and the pre-1000 church note; not re-read here."
+    },
+    "torcello-scavata-2": {
+      "title": "Calaon, Sainati and Granzo, in Torcello scavata 2 (2014)",
+      "url": "https://iris.unive.it/retrieve/handle/10278/3715411/167068/Torcello%20scavata%202_Cap_2_3_Calaon_Sainati_Granzo.pdf",
+      "access": "Read for the c. 1000 packet."
+    },
+    "churches-and-elite": {
+      "title": "Churches, seats of power and elite houses before c. 1100",
+      "url": "research/notes/early/pre1000/churches-and-elite.md",
+      "access": "Repository note."
+    },
+    "early-1000-1100": {
+      "title": "Venice c. 1000 and c. 1100",
+      "url": "research/data/early-1000-1100.json",
+      "access": "Repository file: parishes, statuses and locators of c. 1000 and c. 1100."
+    },
+    "settlement-1000": {
+      "title": "Settlement at Rivoalto and in the lagoon, c. 1000",
+      "url": "research/notes/early/settlement-1000.md",
+      "access": "Repository note: what the c. 1000 build drew."
+    },
+    "settlement-1100": {
+      "title": "Settlement at Rivoalto and in the lagoon, c. 1100",
+      "url": "research/notes/early/settlement-1100.md",
+      "access": "Repository note: what the c. 1100 build drew."
+    },
+    "early-settlement": {
+      "title": "Settlement packet",
+      "url": "research/data/early-settlement.json",
+      "access": "Repository file: the c. 1000 nuclei."
+    },
+    "early-settlement-1100": {
+      "title": "Settlement packet for c. 1100",
+      "url": "research/data/early-settlement-1100.json",
+      "access": "Repository file: the c. 1100 nuclei, the San Stin hamlet and the market stalls."
+    },
+    "early-c1100-sites": {
+      "title": "Sites of the c. 1100 edition",
+      "url": "research/data/early-c1100-sites.json",
+      "access": "Repository file: the market block, the generic churches of San Stin and San Giovanni Elemosinario, the Torcello cathedral at c. 1100."
+    },
+    "early-north": {
+      "title": "Northern lagoon, detailed sites",
+      "url": "research/data/early-north.json",
+      "access": "Repository file: torcello-cathedral-first and torcello-cathedral-orseolo."
+    },
+    "medieval-edges": {
+      "title": "Edges of built ground, c. 1200 and c. 1346",
+      "url": "research/data/period-city/medieval-edges.json",
+      "access": "Repository file: parish cores and first-record dates."
+    },
+    "archipelago-c1000": {
+      "title": "Rivoalto islands at c. 1000 and c. 1100",
+      "url": "research/data/early-lagoon/archipelago_c1000.py",
+      "access": "Repository script: made ground, zones without houses (NEVER) and the c. 1100 church discs."
+    },
+    "sea-levels": {
+      "title": "Sea level by edition",
+      "url": "research/data/early-lagoon/sea-levels.json",
+      "access": "Repository file: the linear fit, 0.43 mm a year."
+    },
+    "period-appearance": {
+      "title": "Dated materials",
+      "url": "research/data/period-appearance.json",
+      "access": "Repository file: altinella-brick and marble from 1100, clay-roof-tile from 1197."
+    },
+    "san-nicolo-note": {
+      "title": "San Nicolò al Lido · c. 1200 and c. 1346",
+      "url": "research/notes/early/san-nicolo.md",
+      "access": "Repository note."
+    },
+    "early-medieval": {
+      "title": "Medieval detailed sites",
+      "url": "research/data/early-medieval.json",
+      "access": "Repository file. The San Nicolò al Lido precinct."
+    },
+    "early-rivoalto": {
+      "title": "Rivoalto, excavations and early churches",
+      "url": "research/data/early-rivoalto.json",
+      "access": "Repository file. Geometry of the early church of San Lorenzo."
+    },
+    "events": {
+      "title": "Dated events for the citywide rebuild",
+      "url": "research/data/period-city/events.json",
+      "access": "Repository file. The 1808 parcels of the demolished churches of San Severo and San Boldo."
+    },
+    "itwiki-san-teodoro": {
+      "title": "Italian Wikipedia, ‘Chiesa di San Teodoro (Venezia)’",
+      "url": "https://it.wikipedia.org/wiki/Chiesa_di_San_Teodoro_(Venezia)",
+      "access": "Coordinates read through the Wikipedia API, 9 December 2026. They locate the present church, not the early one."
+    }
+  },
+  "anchors": [
+    {
+      "id": "campanile-shaft",
+      "label": {
+        "en": "Campanile shaft under construction, elevation unresolved",
+        "it": "Fusto del campanile in costruzione, altezza non determinata"
+      },
+      "earliest": 939,
+      "latest": 991,
+      "primaryRecord": null,
+      "sourceIds": [
+        "procuratoria-campanile",
+        "dorigo-1995"
+      ],
+      "grade": "C",
+      "secondaryOnly": true,
+      "note": "Raised to 60 m only in 1148–1156, bell chamber 1156–1172. No source mentions the tower between 991 and 1148."
+    },
+    {
+      "id": "rivoaltum-forum",
+      "label": {
+        "en": "Rivoaltum forum, placed between San Demetrio and Santi Apostoli by a deed of 1112",
+        "it": "Foro di Rivoalto, collocato tra San Demetrio e i Santi Apostoli da un atto del 1112"
+      },
+      "earliest": 942,
+      "latest": 959,
+      "primaryRecord": "John the Deacon, p. 137; CDV nr. 480 (September 1112)",
+      "sourceIds": [
+        "dorigo-1995",
+        "john-the-deacon"
+      ],
+      "grade": "B",
+      "secondaryOnly": false,
+      "note": "Date B, location C. Dorigo: ‘de citra, non de ultra canalem’."
+    },
+    {
+      "id": "orseolo-repair",
+      "label": {
+        "en": "Fire of 976; Pietro I Orseolo repairs the palace and San Marco",
+        "it": "Incendio del 976; Pietro I Orseolo restaura il palazzo e San Marco"
+      },
+      "earliest": 976,
+      "latest": 978,
+      "primaryRecord": "John the Deacon, pp. 139–141",
+      "sourceIds": [
+        "lorenzoni-1992",
+        "procuratoria-chronology",
+        "john-the-deacon"
+      ],
+      "grade": "B",
+      "secondaryOnly": false,
+      "note": "The Procuratoria's chronology lists nothing more until 1063."
+    },
+    {
+      "id": "forum-macelli-976",
+      "label": {
+        "en": "Bodies of Pietro IV Candiano and his son thrown into the forum macelli; a Giovanni Gradenigo asks for their burial",
+        "it": "I corpi di Pietro IV Candiano e del figlio gettati nel forum macelli; un Giovanni Gradenigo ne chiede la sepoltura"
+      },
+      "earliest": 976,
+      "latest": 976,
+      "primaryRecord": "John the Deacon, p. 140",
+      "sourceIds": [
+        "dorigo-1995",
+        "agazzi-2023",
+        "john-the-deacon"
+      ],
+      "grade": "B",
+      "secondaryOnly": false,
+      "note": "The slaughter market lay on the Rialto bank (Dorigo, n. 54; Agazzi, p. 7)."
+    },
+    {
+      "id": "otto-iii-1001",
+      "label": {
+        "en": "Otto III lodged in the castle's eastern tower, having landed at San Servolo",
+        "it": "Ottone III alloggiato nella torre orientale del castello, dopo lo sbarco a San Servolo"
+      },
+      "earliest": 1001,
+      "latest": 1001,
+      "primaryRecord": "John the Deacon, pp. 162–163",
+      "sourceIds": [
+        "churches-and-elite",
+        "john-the-deacon"
+      ],
+      "grade": "B",
+      "secondaryOnly": false,
+      "note": "Read through the atlas's pre-1000 church note."
+    },
+    {
+      "id": "san-zan-degola-1007",
+      "label": {
+        "en": "San Zan Degolà in records",
+        "it": "San Zan Degolà nelle fonti"
+      },
+      "earliest": 1007,
+      "latest": 1007,
+      "primaryRecord": null,
+      "sourceIds": [
+        "medieval-edges"
+      ],
+      "grade": "C",
+      "secondaryOnly": true
+    },
+    {
+      "id": "torcello-1008",
+      "label": {
+        "en": "Torcello cathedral rebuilding begun for Bishop Orso Orseolo",
+        "it": "Avvio della ricostruzione della cattedrale di Torcello per il vescovo Orso Orseolo"
+      },
+      "earliest": 1008,
+      "latest": 1008,
+      "primaryRecord": "John the Deacon, last chapter",
+      "sourceIds": [
+        "lorenzoni-1992",
+        "john-the-deacon"
+      ],
+      "grade": "B",
+      "secondaryOnly": false
+    },
+    {
+      "id": "torcello-raised",
+      "label": {
+        "en": "Torcello cathedral raised, with two side apses and the crypt finished",
+        "it": "Cattedrale di Torcello sopraelevata, con due absidi laterali e la cripta compiuta"
+      },
+      "earliest": 1020,
+      "latest": 1050,
+      "primaryRecord": null,
+      "sourceIds": [
+        "lorenzoni-1992",
+        "dorigo-1995"
+      ],
+      "grade": "C",
+      "secondaryOnly": true,
+      "note": "Lorenzoni's inference: a change to the larger project in Poppo's years at Aquileia (1020s–1030s), works carried on by Bishop Vitale, who held the see until about the middle of the century; mosaics of the mid-11th century after Demus, Andreescu and Furlan. Dorigo dates the three-apsed church to the beginning of the 11th century."
+    },
+    {
+      "id": "deed-1013",
+      "label": {
+        "en": "First deed with a building with an upper floor",
+        "it": "Primo atto con un edificio solariato"
+      },
+      "earliest": 1013,
+      "latest": 1013,
+      "primaryRecord": "CDV nr. 15, February 1013",
+      "sourceIds": [
+        "dorigo-1995"
+      ],
+      "grade": "B",
+      "secondaryOnly": false,
+      "note": "Place not given in the sources read."
+    },
+    {
+      "id": "san-secondo-1034",
+      "label": {
+        "en": "Nunnery on San Secondo built by the Baffo",
+        "it": "Monastero femminile di San Secondo costruito dai Baffo"
+      },
+      "earliest": 1034,
+      "latest": 1034,
+      "primaryRecord": null,
+      "sourceIds": [
+        "corner-san-secondo"
+      ],
+      "grade": "C",
+      "secondaryOnly": true,
+      "note": "Revenues granted by Vitale Falier on 7 September 1089."
+    },
+    {
+      "id": "badoer-1038",
+      "label": {
+        "en": "Badoer division at San Stin",
+        "it": "Divisione Badoer a San Stin"
+      },
+      "earliest": 1038,
+      "latest": 1038,
+      "primaryRecord": "CDV nr. 83, 24 April 1038, indiction 6; copy of February 1104 (Venetian style)",
+      "sourceIds": [
+        "baracchi-1873",
+        "dorigo-1995"
+      ],
+      "grade": "B",
+      "secondaryOnly": false,
+      "note": "First deed with masonry and first well: a house with walls, an arch, a portico, a vault with kitchen and heated room, an upper floor with a heated room, a boathouse and a court with a well, oven and flour store; vineyards, a ditch with boundary markers, a common calle 5 feet wide, a water mill and its lake, the public rio of San Stefano and the vineyard of the church of San Stefano. Dorigo's note 6 prints ‘2 (4) aprile’."
+    },
+    {
+      "id": "san-giacomo-in-paludo-1046",
+      "label": {
+        "en": "Marsh granted to Giovanni Trono of Mazzorbo for a pilgrims' hospice, later San Giacomo in Paludo",
+        "it": "Palude concessa a Giovanni Trono di Mazzorbo per un ospizio di pellegrini, poi San Giacomo in Paludo"
+      },
+      "earliest": 1046,
+      "latest": 1046,
+      "primaryRecord": null,
+      "sourceIds": [
+        "paoletti-1837",
+        "itwiki-san-giacomo-in-paludo"
+      ],
+      "grade": "C",
+      "secondaryOnly": true,
+      "note": "A grant of marsh, not a dated building."
+    },
+    {
+      "id": "deed-1048",
+      "label": {
+        "en": "Deed with masonry",
+        "it": "Atto con strutture murarie"
+      },
+      "earliest": 1048,
+      "latest": 1048,
+      "primaryRecord": "CDV nr. 109, 1 October 1048",
+      "sourceIds": [
+        "dorigo-1995"
+      ],
+      "grade": "B",
+      "secondaryOnly": false,
+      "note": "Place not given in the sources read."
+    },
+    {
+      "id": "gradenigo-1051",
+      "label": {
+        "en": "Gradenigo division at Rialto",
+        "it": "Divisione Gradenigo a Rialto"
+      },
+      "earliest": 1051,
+      "latest": 1051,
+      "primaryRecord": "CDV nr. 114, July 1051, indiction 4",
+      "sourceIds": [
+        "baracchi-1873",
+        "dorigo-1995",
+        "agazzi-2023"
+      ],
+      "grade": "B",
+      "secondaryOnly": false,
+      "note": "Solarii with stalls on the Rialto canal, 78 feet of frontage in two shares (58½ and 19½), against the rio of San Giovanni Confessore and the stalls of the heirs of Stefano Aurio; a common calle 3½ feet wide and a main common calle beside Pietro's garden; butchers' stalls with empty ground to the canal kept undivided; a vineyard on Murano; a place in the church of San Giovanni, in the scuola of Santa Maria. Earliest record of San Giovanni Elemosinario."
+    },
+    {
+      "id": "san-nicolo-lido",
+      "label": {
+        "en": "San Nicolò al Lido founded by Domenico Contarini",
+        "it": "Fondazione di San Nicolò al Lido da parte di Domenico Contarini"
+      },
+      "earliest": 1053,
+      "latest": 1063,
+      "primaryRecord": null,
+      "sourceIds": [
+        "dorigo-1995",
+        "lorenzoni-1992",
+        "san-nicolo-note",
+        "itwiki-san-nicolo-lido"
+      ],
+      "grade": "C",
+      "secondaryOnly": false,
+      "afterWindow": true,
+      "note": "Dorigo: ‘S. Nicolò di Lido, 1053’ (n. 50, Fabbiani, La fondazione monastica di S. Nicolò di Lido (1053–1628)); Lorenzoni: perhaps a decade before 1063. Absent at c. 1050. A popular account makes the convent older than Venice, without a source."
+    },
+    {
+      "id": "murano-see",
+      "label": {
+        "en": "Murano's pieve made a see by Alexander II, then revoked",
+        "it": "La pieve di Murano eretta in sede vescovile da Alessandro II, poi revocata"
+      },
+      "earliest": 1061,
+      "latest": 1065,
+      "primaryRecord": "Kehr, Italia pontificia VII/2, p. 104 nr. 2; p. 57 nr. 96",
+      "sourceIds": [
+        "castagnetti-1992",
+        "dorigo-1995"
+      ],
+      "grade": "B",
+      "secondaryOnly": false,
+      "afterWindow": true,
+      "note": "Nothing visible."
+    },
+    {
+      "id": "contarini-begun",
+      "label": {
+        "en": "Contarini basilica begun",
+        "it": "Inizio della basilica contariniana"
+      },
+      "earliest": 1063,
+      "latest": 1063,
+      "primaryRecord": "Tradition",
+      "sourceIds": [
+        "procuratoria-chronology",
+        "lorenzoni-1992"
+      ],
+      "grade": "C",
+      "secondaryOnly": false,
+      "afterWindow": true
+    },
+    {
+      "id": "murano-santo-stefano-1063",
+      "label": {
+        "en": "Promise of the vicars of Santo Stefano di Murano to the pieve",
+        "it": "Promissione dei vicari di Santo Stefano di Murano alla pieve"
+      },
+      "earliest": 1063,
+      "latest": 1063,
+      "primaryRecord": "Cartula promissionis produced in a trial of the mid-12th century (Ughelli, Italia sacra V, col. 1374)",
+      "sourceIds": [
+        "castagnetti-1992",
+        "corner-1758"
+      ],
+      "grade": "C",
+      "secondaryOnly": false,
+      "afterWindow": true,
+      "note": "First record of the church. Corner dates the church to about the beginning of the 11th century, without a source."
+    },
+    {
+      "id": "torcello-pievi-1064",
+      "label": {
+        "en": "The pievi of the diocese of Torcello (Ammiana, Costanziaco, Burano, Mazzorbo, Murano, the Lido Maggiore)",
+        "it": "Le pievi della diocesi di Torcello (Ammiana, Costanziaco, Burano, Mazzorbo, Murano, il lido Maggiore)"
+      },
+      "earliest": 1064,
+      "latest": 1064,
+      "primaryRecord": "Papal privilege, 30 June 1064 (Kehr VII/2, p. 90 nr. 9)",
+      "sourceIds": [
+        "castagnetti-1992"
+      ],
+      "grade": "B",
+      "secondaryOnly": false,
+      "afterWindow": true,
+      "note": "‘menzionate già’: the pievi are older, by an unknown span."
+    },
+    {
+      "id": "confinium-1067",
+      "label": {
+        "en": "First confinium",
+        "it": "Primo confinium"
+      },
+      "earliest": 1067,
+      "latest": 1077,
+      "primaryRecord": "Gloria, Codice diplomatico padovano I, nr. 197, 2 April 1067",
+      "sourceIds": [
+        "castagnetti-1992",
+        "dorigo-1995"
+      ],
+      "grade": "B",
+      "secondaryOnly": false,
+      "afterWindow": true,
+      "note": "Dorigo's first is 8 June 1077 (CDV nr. 204)."
+    },
+    {
+      "id": "murano-san-salvatore",
+      "label": {
+        "en": "San Salvatore di Murano, built by the judge Domenico Mauro",
+        "it": "San Salvatore di Murano, fatto costruire dal giudice Domenico Mauro"
+      },
+      "earliest": 1068,
+      "latest": 1068,
+      "primaryRecord": "Sentence of April 1068 (Ughelli V, coll. 1374–1375)",
+      "sourceIds": [
+        "castagnetti-1992"
+      ],
+      "grade": "C",
+      "secondaryOnly": false,
+      "afterWindow": true,
+      "note": "Built before 1068."
+    },
+    {
+      "id": "san-benetto-1069",
+      "label": {
+        "en": "Giovanni Aurio's timber house at San Benetto, with two solarii and a portico",
+        "it": "Casa lignea di Giovanni Aurio a San Benetto, con due solai e un portico"
+      },
+      "earliest": 1069,
+      "latest": 1069,
+      "primaryRecord": "CDV nr. 171, August 1069",
+      "sourceIds": [
+        "dorigo-1995"
+      ],
+      "grade": "B",
+      "secondaryOnly": false,
+      "afterWindow": true
+    },
+    {
+      "id": "patriarch-domus-1070",
+      "label": {
+        "en": "The patriarch's domus maior at San Silvestro; a nearby vineyard conceded",
+        "it": "La domus maior del patriarca a San Silvestro; concessione di una vigna vicina"
+      },
+      "earliest": 1070,
+      "latest": 1070,
+      "primaryRecord": "Concession of a vineyard, 1070",
+      "sourceIds": [
+        "agazzi-2023"
+      ],
+      "grade": "B",
+      "secondaryOnly": false,
+      "afterWindow": true
+    },
+    {
+      "id": "san-giovanni-tower-1071",
+      "label": {
+        "en": "Bell tower of San Giovanni Elemosinario collapsed",
+        "it": "Crollo del campanile di San Giovanni Elemosinario"
+      },
+      "earliest": 1071,
+      "latest": 1071,
+      "primaryRecord": null,
+      "sourceIds": [
+        "itwiki-san-giovanni-elemosinario"
+      ],
+      "grade": "D",
+      "secondaryOnly": true,
+      "afterWindow": true,
+      "note": "Unsourced. If true, a tower stood before 1071; no date or form is known, so none is drawn."
+    }
+  ],
+  "landmarks": [
+    {
+      "id": "san-marco",
+      "name": {
+        "en": "Basilica di San Marco",
+        "it": "Basilica di San Marco"
+      },
+      "c1000": {
+        "en": "First church as repaired after 976.",
+        "it": "Prima chiesa restaurata dopo il 976."
+      },
+      "c1050": {
+        "en": "The same church: Dorigo's plan with the atrium, drawn as a plan on the ground (ducal-first-dorigo, ducal-first-dorigo-atrium).",
+        "it": "La stessa chiesa: la pianta di Dorigo con l’atrio, disegnata come pianta sul terreno (ducal-first-dorigo, ducal-first-dorigo-atrium)."
+      },
+      "c1100": {
+        "en": "Contarini church, 1063–1094.",
+        "it": "Chiesa contariniana, 1063–1094."
+      },
+      "grades": {
+        "position": "C",
+        "footprint": "C",
+        "height": "N",
+        "roof": "N",
+        "appearance": "C",
+        "date": "B"
+      },
+      "sourceIds": [
+        "lorenzoni-1992",
+        "procuratoria-chronology",
+        "settlement-1000"
+      ],
+      "placeId": "basilica-di-san-marco",
+      "note": {
+        "en": "Detailed site: as at c. 1000. The chronology records nothing between 978 and 1063.",
+        "it": "Sito di dettaglio: come intorno al 1000. La cronologia non registra nulla tra il 978 e il 1063."
+      }
+    },
+    {
+      "id": "ducal-castle",
+      "name": {
+        "en": "Ducal castle",
+        "it": "Castello ducale"
+      },
+      "c1000": {
+        "en": "Walls and towers towards the brolo; repaired by Orseolo; Otto III in its eastern tower, 1001.",
+        "it": "Mura e torri verso il brolo; restaurato da Orseolo; Ottone III nella torre orientale, 1001."
+      },
+      "c1050": {
+        "en": "The same castle, as plans on the ground (ducal-castrum, ducal-castrum-towers, ducal-castrum-hall).",
+        "it": "Lo stesso castello, come piante sul terreno (ducal-castrum, ducal-castrum-towers, ducal-castrum-hall)."
+      },
+      "c1100": {
+        "en": "The same old castle beside the new church.",
+        "it": "Lo stesso castello antico accanto alla nuova chiesa."
+      },
+      "grades": {
+        "position": "C",
+        "footprint": "C",
+        "height": "N",
+        "roof": "N",
+        "appearance": "C",
+        "date": "B"
+      },
+      "sourceIds": [
+        "dorigo-1995",
+        "lorenzoni-1992",
+        "settlement-1000"
+      ],
+      "placeId": "palazzo-ducale",
+      "note": {
+        "en": "Date B for the enclosure and hall, C for the towers, as at c. 1000.",
+        "it": "Data B per la cinta e la sala, C per le torri, come intorno al 1000."
+      }
+    },
+    {
+      "id": "san-teodoro",
+      "name": {
+        "en": "San Teodoro",
+        "it": "San Teodoro"
+      },
+      "c1000": {
+        "en": "Repaired after 976.",
+        "it": "Restaurato dopo il 976."
+      },
+      "c1050": {
+        "en": "Standing; generic church as at c. 1000.",
+        "it": "Esistente; chiesa generica come intorno al 1000."
+      },
+      "c1100": {
+        "en": "Standing.",
+        "it": "Esistente."
+      },
+      "grades": {
+        "position": "C",
+        "date": "B"
+      },
+      "sourceIds": [
+        "lorenzoni-1992"
+      ]
+    },
+    {
+      "id": "square",
+      "name": {
+        "en": "Square west of San Marco",
+        "it": "Piazza a ovest di San Marco"
+      },
+      "c1000": {
+        "en": "Small; ended just west of the campanile.",
+        "it": "Piccola; terminava subito a ovest del campanile."
+      },
+      "c1050": {
+        "en": "Same.",
+        "it": "Uguale."
+      },
+      "c1100": {
+        "en": "Same.",
+        "it": "Uguale."
+      },
+      "grades": {
+        "position": "C",
+        "date": "C"
+      },
+      "sourceIds": [
+        "lorenzoni-1992"
+      ],
+      "placeId": "piazza-san-marco"
+    },
+    {
+      "id": "campanile",
+      "name": {
+        "en": "Campanile",
+        "it": "Campanile"
+      },
+      "c1000": {
+        "en": "Base only; shaft of 939–991, height unresolved.",
+        "it": "Solo il basamento; fusto del 939–991, altezza non determinata."
+      },
+      "c1050": {
+        "en": "Same: ducal-campanile-base, 12 m square, no height or roof.",
+        "it": "Uguale: ducal-campanile-base, 12 m di lato, senza altezza né copertura."
+      },
+      "c1100": {
+        "en": "Same.",
+        "it": "Uguale."
+      },
+      "grades": {
+        "position": "C",
+        "footprint": "C",
+        "height": "N",
+        "roof": "N",
+        "date": "C"
+      },
+      "sourceIds": [
+        "procuratoria-campanile",
+        "dorigo-1995"
+      ],
+      "placeId": "campanile-di-san-marco",
+      "heightUpperBoundM": 60
+    },
+    {
+      "id": "rialto-crossing",
+      "name": {
+        "en": "Rialto crossing",
+        "it": "Attraversamento di Rialto"
+      },
+      "c1000": {
+        "en": "None; ferries.",
+        "it": "Nessuno; traghetti."
+      },
+      "c1050": {
+        "en": "None; ferries.",
+        "it": "Nessuno; traghetti."
+      },
+      "c1100": {
+        "en": "None.",
+        "it": "Nessuno."
+      },
+      "grades": {
+        "position": "C",
+        "date": "B"
+      },
+      "sourceIds": [
+        "dorigo-1995",
+        "agazzi-2023"
+      ],
+      "placeId": "ponte-di-rialto"
+    },
+    {
+      "id": "rialto-forum",
+      "name": {
+        "en": "Forum on the San Bartolomeo bank",
+        "it": "Foro sulla riva di San Bartolomeo"
+      },
+      "c1000": {
+        "en": "Open ground of 40 × 50 m between San Bartolomeo and Santi Apostoli.",
+        "it": "Terreno aperto di 40 × 50 m tra San Bartolomeo e i Santi Apostoli."
+      },
+      "c1050": {
+        "en": "Locator at the middle of the bank between the two churches; houses keep off the same 40 × 50 m.",
+        "it": "Indicatore a metà della riva tra le due chiese; le case stanno lontane dagli stessi 40 × 50 m."
+      },
+      "c1100": {
+        "en": "Locator, as at c. 1050.",
+        "it": "Indicatore, come intorno al 1050."
+      },
+      "grades": {
+        "position": "C",
+        "footprint": "N",
+        "date": "B"
+      },
+      "sourceIds": [
+        "dorigo-1995",
+        "early-c1100-sites"
+      ],
+      "note": {
+        "en": "The change from drawn ground to a locator follows c. 1100: no source gives the forum's extent. No historical change is implied.",
+        "it": "Il passaggio da terreno disegnato a indicatore segue il 1100 circa: nessuna fonte dà l’estensione del foro. Non implica alcun cambiamento storico."
+      }
+    },
+    {
+      "id": "rialto-market",
+      "name": {
+        "en": "Rialto market, far bank",
+        "it": "Mercato di Rialto, riva opposta"
+      },
+      "c1000": {
+        "en": "Not drawn; slaughter ground recorded in 976.",
+        "it": "Non disegnato; area del macello attestata nel 976."
+      },
+      "c1050": {
+        "en": "The Gradenigo canal front of 10 stalls with upper floors, labels for the Aurio stalls and the butchers' stalls, open ground and a garden, on the block of c. 1100.",
+        "it": "Il fronte sul canale dei Gradenigo con 10 botteghe sormontate da un piano, indicatori per le botteghe degli Aurio e per le beccherie, terreno aperto e un orto, sull’isolato del 1100 circa."
+      },
+      "c1100": {
+        "en": "Block of 89 × 71 m with 124 one-storey stalls in four rows.",
+        "it": "Isolato di 89 × 71 m con 124 bancarelle a un piano in quattro file."
+      },
+      "grades": {
+        "position": "C",
+        "footprint": "C",
+        "height": "C",
+        "roof": "C",
+        "appearance": "C",
+        "date": "B"
+      },
+      "sourceIds": [
+        "baracchi-1873",
+        "dorigo-1995",
+        "agazzi-2023",
+        "early-c1100-sites"
+      ],
+      "detail": "builtGround.c1050.parts.rialto-market-ground; houses.parameters.c1050.marketCanalFront"
+    },
+    {
+      "id": "san-giovanni-elemosinario",
+      "name": {
+        "en": "San Giovanni Elemosinario",
+        "it": "San Giovanni Elemosinario"
+      },
+      "c1000": {
+        "en": "Not drawn.",
+        "it": "Non disegnata."
+      },
+      "c1050": {
+        "en": "Generic church at its parish core, on its 1808 parcel's axis.",
+        "it": "Chiesa generica al suo nucleo parrocchiale, sull’asse della particella del 1808."
+      },
+      "c1100": {
+        "en": "Same.",
+        "it": "Uguale."
+      },
+      "grades": {
+        "position": "C",
+        "footprint": "C",
+        "height": "D",
+        "roof": "D",
+        "appearance": "D",
+        "date": "B"
+      },
+      "sourceIds": [
+        "baracchi-1873",
+        "agazzi-2023",
+        "early-c1100-sites"
+      ],
+      "siteRecord": "san-giovanni-elemosinario-early-church"
+    },
+    {
+      "id": "san-giacomo-di-rialto",
+      "name": {
+        "en": "San Giacomo di Rialto",
+        "it": "San Giacomo di Rialto"
+      },
+      "c1000": {
+        "en": "Absent.",
+        "it": "Assente."
+      },
+      "c1050": {
+        "en": "Absent.",
+        "it": "Assente."
+      },
+      "c1100": {
+        "en": "Generic church (Selvo tradition, 1071–1084).",
+        "it": "Chiesa generica (tradizione di Selvo, 1071–1084)."
+      },
+      "grades": {
+        "date": "C"
+      },
+      "sourceIds": [
+        "dorigo-1995",
+        "agazzi-2023"
+      ]
+    },
+    {
+      "id": "mint",
+      "name": {
+        "en": "Mint",
+        "it": "Zecca"
+      },
+      "c1000": {
+        "en": "Not recorded.",
+        "it": "Non attestata."
+      },
+      "c1050": {
+        "en": "Not recorded.",
+        "it": "Non attestata."
+      },
+      "c1100": {
+        "en": "Not recorded; first record before 1112.",
+        "it": "Non attestata; prima attestazione prima del 1112."
+      },
+      "grades": {
+        "date": "B"
+      },
+      "sourceIds": [
+        "dorigo-1995"
+      ]
+    },
+    {
+      "id": "arsenale",
+      "name": {
+        "en": "Arsenale",
+        "it": "Arsenale"
+      },
+      "c1000": {
+        "en": "Absent.",
+        "it": "Assente."
+      },
+      "c1050": {
+        "en": "Absent.",
+        "it": "Assente."
+      },
+      "c1100": {
+        "en": "Absent; 1104 is tradition.",
+        "it": "Assente; il 1104 è tradizione."
+      },
+      "grades": {
+        "date": "C"
+      },
+      "sourceIds": [
+        "dorigo-1995"
+      ],
+      "placeId": "arsenale"
+    },
+    {
+      "id": "san-giorgio-maggiore",
+      "name": {
+        "en": "San Giorgio Maggiore",
+        "it": "San Giorgio Maggiore"
+      },
+      "c1000": {
+        "en": "Benedictine from 982.",
+        "it": "Benedettino dal 982."
+      },
+      "c1050": {
+        "en": "Same; generic church.",
+        "it": "Uguale; chiesa generica."
+      },
+      "c1100": {
+        "en": "Same.",
+        "it": "Uguale."
+      },
+      "grades": {
+        "position": "C",
+        "date": "B"
+      },
+      "sourceIds": [
+        "lorenzoni-1992"
+      ],
+      "placeId": "san-giorgio-maggiore"
+    },
+    {
+      "id": "san-zaccaria",
+      "name": {
+        "en": "San Zaccaria",
+        "it": "San Zaccaria"
+      },
+      "c1000": {
+        "en": "9th-century church and convent.",
+        "it": "Chiesa e monastero del IX secolo."
+      },
+      "c1050": {
+        "en": "Same.",
+        "it": "Uguale."
+      },
+      "c1100": {
+        "en": "Same, before the fire of 1105 or 1106.",
+        "it": "Uguale, prima dell’incendio del 1105 o 1106."
+      },
+      "grades": {
+        "position": "C",
+        "date": "B"
+      },
+      "sourceIds": [
+        "dorigo-1995"
+      ],
+      "coordinate": [
+        12.34357,
+        45.43471
+      ]
+    },
+    {
+      "id": "san-pietro-di-castello",
+      "name": {
+        "en": "San Pietro di Castello",
+        "it": "San Pietro di Castello"
+      },
+      "c1000": {
+        "en": "Orso's cathedral and the bishop's palace.",
+        "it": "Cattedrale di Orso e palazzo vescovile."
+      },
+      "c1050": {
+        "en": "Same.",
+        "it": "Uguale."
+      },
+      "c1100": {
+        "en": "Same; the palace burned in 1120.",
+        "it": "Uguale; il palazzo bruciò nel 1120."
+      },
+      "grades": {
+        "position": "C",
+        "date": "B"
+      },
+      "sourceIds": [
+        "lorenzoni-1992",
+        "medieval-edges"
+      ],
+      "placeId": "san-pietro-di-castello"
+    },
+    {
+      "id": "san-servolo",
+      "name": {
+        "en": "San Servolo",
+        "it": "San Servolo"
+      },
+      "c1000": {
+        "en": "Monastery church of 819; generic church.",
+        "it": "Chiesa del monastero dell’819; chiesa generica."
+      },
+      "c1050": {
+        "en": "Same.",
+        "it": "Uguale."
+      },
+      "c1100": {
+        "en": "Same.",
+        "it": "Uguale."
+      },
+      "grades": {
+        "position": "C",
+        "date": "B"
+      },
+      "sourceIds": [
+        "saame-san-servolo-819",
+        "churches-and-elite"
+      ]
+    },
+    {
+      "id": "torcello-cathedral",
+      "name": {
+        "en": "Torcello cathedral",
+        "it": "Cattedrale di Torcello"
+      },
+      "c1000": {
+        "en": "The first church floor, footprint without height.",
+        "it": "Il pavimento della prima chiesa, impronta senza altezza."
+      },
+      "c1050": {
+        "en": "The Orseolo church begun in 1008, raised, with side apses and a finished crypt, in the form drawn at c. 1100; no first church.",
+        "it": "La chiesa orseoliana iniziata nel 1008, sopraelevata, con absidi laterali e cripta compiuta, nella forma disegnata per il 1100 circa; senza la prima chiesa."
+      },
+      "c1100": {
+        "en": "Same.",
+        "it": "Uguale."
+      },
+      "grades": {
+        "position": "C",
+        "footprint": "C",
+        "height": "C",
+        "roof": "C",
+        "appearance": "C",
+        "date": "C"
+      },
+      "sourceIds": [
+        "lorenzoni-1992",
+        "dorigo-1995",
+        "early-north",
+        "early-c1100-sites"
+      ],
+      "placeId": "early-torcello",
+      "coordinate": [
+        12.41927,
+        45.49834
+      ],
+      "geometryRefs": {
+        "c1000": {
+          "file": "research/data/early-north.json",
+          "featureId": "torcello-cathedral-first",
+          "use": "footprint-without-height"
+        },
+        "c1050": {
+          "file": "research/data/early-north.json",
+          "featureId": "torcello-cathedral-orseolo",
+          "use": "as-c1100",
+          "note": "Same geometry, heights and roof (reused Roman flanged tiles) as c1100SiteEvidence in early-c1100-sites.json."
+        },
+        "c1100": {
+          "file": "research/data/early-north.json",
+          "featureId": "torcello-cathedral-orseolo"
+        }
+      },
+      "note": {
+        "en": "Lorenzoni: works begun in 1008 and carried on above all by Bishop Vitale, who held the see to about the middle of the 11th century; the raising a change of plan of the 1020s–1030s; mosaics of the mid-11th century. No source dates the end of the works, so the finished form is the best-supported reading at c. 1050.",
+        "it": "Lorenzoni: lavori iniziati nel 1008 e portati avanti soprattutto dal vescovo Vitale, che resse la sede fino a circa la metà dell’XI secolo; la sopraelevazione fu un cambio di progetto degli anni Venti–Trenta; mosaici della metà del secolo. Nessuna fonte data la fine dei lavori, perciò la forma compiuta è la lettura meglio sostenuta per il 1050 circa."
+      }
+    },
+    {
+      "id": "torcello-campanile-santa-fosca",
+      "name": {
+        "en": "Torcello campanile and Santa Fosca",
+        "it": "Campanile di Torcello e Santa Fosca"
+      },
+      "c1000": {
+        "en": "Absent.",
+        "it": "Assenti."
+      },
+      "c1050": {
+        "en": "Absent.",
+        "it": "Assenti."
+      },
+      "c1100": {
+        "en": "Absent.",
+        "it": "Assenti."
+      },
+      "grades": {
+        "date": "C"
+      },
+      "sourceIds": [
+        "lorenzoni-1992",
+        "dorigo-1995",
+        "settlement-1100"
+      ],
+      "note": {
+        "en": "No source read dates either before 1100. Lorenzoni's proposal puts Santa Fosca in the Orseolo works; Dorigo puts its apses after the import of the Contarini design.",
+        "it": "Nessuna fonte letta li data prima del 1100. La proposta di Lorenzoni pone Santa Fosca nel cantiere orseoliano; Dorigo ne colloca le absidi dopo l’importazione del progetto contariniano."
+      }
+    },
+    {
+      "id": "san-nicolo-lido",
+      "name": {
+        "en": "San Nicolò al Lido",
+        "it": "San Nicolò al Lido"
+      },
+      "c1000": {
+        "en": "Absent.",
+        "it": "Assente."
+      },
+      "c1050": {
+        "en": "Absent; founded 1053 at the earliest.",
+        "it": "Assente; fondato non prima del 1053."
+      },
+      "c1100": {
+        "en": "The basilica of 1053–1063.",
+        "it": "La basilica del 1053–1063."
+      },
+      "grades": {
+        "position": "C",
+        "date": "C"
+      },
+      "sourceIds": [
+        "dorigo-1995",
+        "lorenzoni-1992",
+        "san-nicolo-note",
+        "itwiki-san-nicolo-lido"
+      ]
+    },
+    {
+      "id": "murano-santa-maria",
+      "name": {
+        "en": "Santa Maria di Murano",
+        "it": "Santa Maria di Murano"
+      },
+      "c1000": {
+        "en": "The church of the promise of February 999.",
+        "it": "La chiesa della promissione del febbraio 999."
+      },
+      "c1050": {
+        "en": "Same.",
+        "it": "Uguale."
+      },
+      "c1100": {
+        "en": "Same, before the 12th-century rebuilding.",
+        "it": "Uguale, prima della ricostruzione del XII secolo."
+      },
+      "grades": {
+        "position": "C",
+        "date": "B"
+      },
+      "sourceIds": [
+        "saame-murano-999",
+        "itwiki-murano-duomo"
+      ],
+      "placeId": "early-murano"
+    },
+    {
+      "id": "murano-santo-stefano",
+      "name": {
+        "en": "Santo Stefano di Murano",
+        "it": "Santo Stefano di Murano"
+      },
+      "c1000": {
+        "en": "Not drawn.",
+        "it": "Non disegnata."
+      },
+      "c1050": {
+        "en": "Held: probable, not drawn.",
+        "it": "Sospesa: probabile, non disegnata."
+      },
+      "c1100": {
+        "en": "Not drawn.",
+        "it": "Non disegnata."
+      },
+      "grades": {
+        "date": "C"
+      },
+      "sourceIds": [
+        "castagnetti-1992",
+        "corner-1758"
+      ],
+      "placeId": "early-murano",
+      "note": {
+        "en": "First record 1063; no locator read. Drawing it needs c. 1100 to draw it too.",
+        "it": "Prima attestazione 1063; nessun localizzatore letto. Per disegnarla occorre che la disegni anche il 1100 circa."
+      }
+    },
+    {
+      "id": "badoer-house-san-stin",
+      "name": {
+        "en": "Badoer house at San Stin",
+        "it": "Casa Badoer a San Stin"
+      },
+      "c1000": {
+        "en": "Absent: no hamlet at San Stin.",
+        "it": "Assente: nessun abitato a San Stin."
+      },
+      "c1050": {
+        "en": "One masonry domus maior among the conjectural houses of the San Stin hamlet.",
+        "it": "Una domus maior in muratura tra le case congetturali dell’abitato di San Stin."
+      },
+      "c1100": {
+        "en": "Same.",
+        "it": "Uguale."
+      },
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "D",
+        "appearance": "C",
+        "date": "B"
+      },
+      "sourceIds": [
+        "baracchi-1873",
+        "dorigo-1995"
+      ],
+      "placeId": "basilica-dei-frari",
+      "note": {
+        "en": "An ordinary building. The deed's walls, arch, portico, vault, upper floor, heated rooms, boathouse and court with well go in the reader text, not the model.",
+        "it": "Un edificio ordinario. Muri, arco, portico, volta, piano superiore, stanze riscaldate, cavana e corte con pozzo dell’atto vanno nel testo per il lettore, non nel modello."
+      }
+    },
+    {
+      "id": "malamocco",
+      "name": {
+        "en": "Malamocco (Metamauco)",
+        "it": "Malamocco (Metamauco)"
+      },
+      "c1000": {
+        "en": "Inhabited; label only.",
+        "it": "Abitata; solo etichetta."
+      },
+      "c1050": {
+        "en": "Same.",
+        "it": "Uguale."
+      },
+      "c1100": {
+        "en": "Same.",
+        "it": "Uguale."
+      },
+      "grades": {
+        "date": "C"
+      },
+      "sourceIds": [
+        "castagnetti-1992"
+      ],
+      "placeId": "early-malamocco"
+    },
+    {
+      "id": "burano-mazzorbo-poveglia",
+      "name": {
+        "en": "Burano, Mazzorbo and Poveglia",
+        "it": "Burano, Mazzorbo e Poveglia"
+      },
+      "c1000": {
+        "en": "Labels.",
+        "it": "Etichette."
+      },
+      "c1050": {
+        "en": "Labels; the pievi are named only in 1064 and the terrain draws no firm ground at Burano or Mazzorbo.",
+        "it": "Etichette; le pievi sono nominate solo nel 1064 e il terreno non disegna suolo stabile a Burano né a Mazzorbo."
+      },
+      "c1100": {
+        "en": "Labels.",
+        "it": "Etichette."
+      },
+      "grades": {
+        "date": "C"
+      },
+      "sourceIds": [
+        "castagnetti-1992",
+        "settlement-1000"
+      ]
+    },
+    {
+      "id": "minor-islands",
+      "name": {
+        "en": "San Secondo and San Giacomo in Paludo",
+        "it": "San Secondo e San Giacomo in Paludo"
+      },
+      "c1000": {
+        "en": "Absent.",
+        "it": "Assenti."
+      },
+      "c1050": {
+        "en": "Not drawn: 1034 and 1046 rest on later accounts, and c. 1100 does not draw them.",
+        "it": "Non disegnati: il 1034 e il 1046 si basano su resoconti tardi, e il 1100 circa non li disegna."
+      },
+      "c1100": {
+        "en": "Not drawn.",
+        "it": "Non disegnati."
+      },
+      "grades": {
+        "date": "C"
+      },
+      "sourceIds": [
+        "corner-san-secondo",
+        "paoletti-1837",
+        "itwiki-san-giacomo-in-paludo"
+      ]
+    }
+  ],
+  "parishes": [
+    {
+      "id": "basilica-di-san-marco",
+      "name": "Basilica di San Marco",
+      "c1050": "yes",
+      "evidence": "Burned 976; repaired 976–978.",
+      "sourceIds": [
+        "lorenzoni-1992",
+        "medieval-edges"
+      ]
+    },
+    {
+      "id": "san-teodoro",
+      "name": "San Teodoro",
+      "c1050": "yes",
+      "evidence": "Burned 976.",
+      "sourceIds": [
+        "lorenzoni-1992"
+      ],
+      "locator": {
+        "coordinate": [
+          12.340367,
+          45.43495
+        ],
+        "method": "Present church beside the basilica; the early site is disputed.",
+        "sourceId": "itwiki-san-teodoro"
+      }
+    },
+    {
+      "id": "santa-maria-zobenigo",
+      "name": "Santa Maria Zobenigo",
+      "c1050": "yes",
+      "evidence": "End of Tribuno’s wall, 897; burned 976.",
+      "sourceIds": [
+        "dorigo-1995",
+        "medieval-edges"
+      ]
+    },
+    {
+      "id": "san-gregorio",
+      "name": "San Gregorio",
+      "c1050": "yes",
+      "evidence": "End of Tribuno’s chain, 897.",
+      "sourceIds": [
+        "dorigo-1995",
+        "medieval-edges"
+      ]
+    },
+    {
+      "id": "san-moise",
+      "name": "San Moisè",
+      "c1050": "yes-c",
+      "evidence": "9th century, in Gelichi, Ferri and Moine’s summary and John the Deacon, p. 103, as read by the church note.",
+      "sourceIds": [
+        "churches-and-elite",
+        "medieval-edges"
+      ]
+    },
+    {
+      "id": "san-zulian",
+      "name": "San Zulian",
+      "c1050": "yes-c",
+      "evidence": "Same summary; John the Deacon, p. 122, as read by the church note.",
+      "sourceIds": [
+        "churches-and-elite",
+        "medieval-edges"
+      ]
+    },
+    {
+      "id": "san-zaccaria",
+      "name": "San Zaccaria",
+      "c1050": "yes",
+      "evidence": "Will of [829].",
+      "sourceIds": [
+        "medieval-edges"
+      ]
+    },
+    {
+      "id": "san-lorenzo",
+      "name": "San Lorenzo",
+      "c1050": "yes",
+      "evidence": "Will of 853.",
+      "sourceIds": [
+        "dorigo-1995"
+      ],
+      "locator": {
+        "coordinate": [
+          12.34547,
+          45.43729
+        ],
+        "method": "Centroid of san-lorenzo-early-church in early-rivoalto.json.",
+        "sourceId": "early-rivoalto",
+        "featureId": "san-lorenzo-early-church"
+      }
+    },
+    {
+      "id": "san-severo",
+      "name": "San Severo",
+      "c1050": "probable",
+      "evidence": "Clause of the 853 will, possibly a later addition.",
+      "sourceIds": [
+        "dorigo-1995"
+      ],
+      "locator": {
+        "method": "1808 parcels of the demolished church, EPFL way/4147 and way/3782, as cited by the event san-severo-demolished in events.json.",
+        "sourceId": "events",
+        "epfl1808Ids": [
+          "way/4147",
+          "way/3782"
+        ]
+      }
+    },
+    {
+      "id": "san-pietro-di-castello",
+      "name": "San Pietro di Castello",
+      "c1050": "yes",
+      "evidence": "Will of 853; the conspirators of 976 met there.",
+      "sourceIds": [
+        "lorenzoni-1992",
+        "medieval-edges"
+      ]
+    },
+    {
+      "id": "san-bartolomeo",
+      "name": "San Bartolomeo (San Demetrio)",
+      "c1050": "probable",
+      "evidence": "The forum of 942–959, placed between this church and Santi Apostoli by the deed of 1112. The record is the deed of 1112; the church note counts the church probable on the forum, and c. 1000 and c. 1100 draw it.",
+      "sourceIds": [
+        "dorigo-1995",
+        "churches-and-elite",
+        "medieval-edges"
+      ]
+    },
+    {
+      "id": "santi-apostoli",
+      "name": "Santi Apostoli",
+      "c1050": "probable",
+      "evidence": "As San Bartolomeo.",
+      "sourceIds": [
+        "dorigo-1995",
+        "churches-and-elite",
+        "medieval-edges"
+      ]
+    },
+    {
+      "id": "san-giorgio-maggiore",
+      "name": "San Giorgio Maggiore",
+      "c1050": "yes",
+      "evidence": "Grant of 982.",
+      "sourceIds": [
+        "lorenzoni-1992"
+      ]
+    },
+    {
+      "id": "san-zan-degola",
+      "name": "San Zan Degolà",
+      "c1050": "yes-c",
+      "evidence": "Records from 1007, read only secondarily.",
+      "sourceIds": [
+        "medieval-edges"
+      ]
+    },
+    {
+      "id": "murano-santa-maria",
+      "name": "Santa Maria di Murano",
+      "c1050": "yes",
+      "evidence": "February 999, Cessi II, no. 87, read on SAAME.",
+      "sourceIds": [
+        "saame-murano-999"
+      ],
+      "locator": {
+        "coordinate": [
+          12.35718,
+          45.4575
+        ],
+        "method": "Present church of Santi Maria e Donato.",
+        "sourceId": "itwiki-murano-duomo"
+      }
+    },
+    {
+      "id": "san-stin",
+      "name": "San Stin",
+      "c1050": "yes",
+      "evidence": "24 April 1038: the deed bounds a vineyard on ‘vinea et territorio de aecclaesia sancti stephani’ and the ‘rivo publico beati Stefani’.",
+      "sourceIds": [
+        "baracchi-1873",
+        "dorigo-1995",
+        "medieval-edges"
+      ]
+    },
+    {
+      "id": "san-giovanni-elemosinario",
+      "name": "San Giovanni Elemosinario",
+      "c1050": "yes",
+      "evidence": "July 1051: ‘unum locum in ecclesia sancti iohannis, in scola sanctae mariae’ and the ‘rivo sancti iohannis confessoris’.",
+      "sourceIds": [
+        "baracchi-1873",
+        "agazzi-2023"
+      ],
+      "locator": {
+        "coordinate": [
+          12.334528,
+          45.438694
+        ],
+        "method": "Present church.",
+        "sourceId": "itwiki-san-giovanni-elemosinario"
+      }
+    },
+    {
+      "id": "san-nicolo-al-lido",
+      "name": "San Nicolò al Lido",
+      "c1050": "no",
+      "evidence": "Founded 1053–1063.",
+      "sourceIds": [
+        "dorigo-1995",
+        "san-nicolo-note"
+      ],
+      "locator": {
+        "coordinate": [
+          12.38075,
+          45.42778
+        ],
+        "method": "Centroid of medieval-lido-san-nicolo-precinct in early-medieval.json.",
+        "sourceId": "early-medieval",
+        "featureId": "medieval-lido-san-nicolo-precinct"
+      }
+    },
+    {
+      "id": "san-benetto",
+      "name": "San Benetto",
+      "c1050": "unknown",
+      "evidence": "First record 1069.",
+      "sourceIds": [
+        "dorigo-1995",
+        "medieval-edges"
+      ]
+    },
+    {
+      "id": "san-silvestro",
+      "name": "San Silvestro",
+      "c1050": "yes",
+      "evidence": "Its priest Victor became patriarch about 878 (John the Deacon, p. 125, as read by the church note). The c. 1000 packet’s unknown predates that reading.",
+      "sourceIds": [
+        "churches-and-elite",
+        "medieval-edges"
+      ]
+    },
+    {
+      "id": "sant-agostin",
+      "name": "Sant’Agostin",
+      "c1050": "unknown",
+      "evidence": "First record 1088.",
+      "sourceIds": [
+        "medieval-edges"
+      ]
+    },
+    {
+      "id": "santa-maria-formosa",
+      "name": "Santa Maria Formosa",
+      "c1050": "probable",
+      "evidence": "John the Deacon’s contested church of c. 864–867; the church archive edition begins in 1060 (not read); a calle given to the church in 1088. The c. 1000 build draws it as probable.",
+      "sourceIds": [
+        "churches-and-elite",
+        "dorigo-1995",
+        "medieval-edges"
+      ]
+    },
+    {
+      "id": "san-giacomo-di-rialto",
+      "name": "San Giacomo di Rialto",
+      "c1050": "unknown",
+      "evidence": "Selvo tradition, 1071–1084; first record 1152.",
+      "sourceIds": [
+        "dorigo-1995",
+        "agazzi-2023"
+      ]
+    },
+    {
+      "id": "san-cassiano",
+      "name": "San Cassiano",
+      "c1050": "unknown",
+      "evidence": "Burned 1106, 55 years after the window.",
+      "sourceIds": [
+        "medieval-edges"
+      ]
+    },
+    {
+      "id": "santa-maria-mater-domini",
+      "name": "Santa Maria Mater Domini",
+      "c1050": "unknown",
+      "evidence": "Burned 1106.",
+      "sourceIds": [
+        "medieval-edges"
+      ]
+    },
+    {
+      "id": "sant-agata-san-boldo",
+      "name": "Sant’Agata (San Boldo)",
+      "c1050": "unknown",
+      "evidence": "Burned 1106.",
+      "sourceIds": [
+        "medieval-edges"
+      ],
+      "locator": {
+        "method": "1808 parcel of the demolished church, EPFL way/16907, as cited by the event san-boldo-demolished in events.json.",
+        "sourceId": "events",
+        "epfl1808Ids": [
+          "way/16907"
+        ]
+      }
+    },
+    {
+      "id": "san-nicolo-dei-mendicoli",
+      "name": "San Nicolò dei Mendicoli",
+      "c1050": "unknown",
+      "evidence": "First verified record 1316.",
+      "sourceIds": [
+        "dorigo-1995",
+        "medieval-edges"
+      ]
+    },
+    {
+      "id": "san-giovanni-in-bragora",
+      "name": "San Zan Bragora",
+      "c1050": "unknown",
+      "evidence": "First record in medieval-edges.json is in the 12th–14th centuries, or unresolved; earlier dates are tradition.",
+      "sourceIds": [
+        "medieval-edges"
+      ]
+    },
+    {
+      "id": "san-polo",
+      "name": "San Polo",
+      "c1050": "unknown",
+      "evidence": "First record in medieval-edges.json is in the 12th–14th centuries, or unresolved; earlier dates are tradition.",
+      "sourceIds": [
+        "medieval-edges"
+      ]
+    },
+    {
+      "id": "san-salvador",
+      "name": "San Salvador",
+      "c1050": "unknown",
+      "evidence": "First record in medieval-edges.json is in the 12th–14th centuries, or unresolved; earlier dates are tradition.",
+      "sourceIds": [
+        "medieval-edges"
+      ]
+    },
+    {
+      "id": "santa-ternita",
+      "name": "Santa Ternita",
+      "c1050": "unknown",
+      "evidence": "First record in medieval-edges.json is in the 12th–14th centuries, or unresolved; earlier dates are tradition.",
+      "sourceIds": [
+        "medieval-edges"
+      ]
+    },
+    {
+      "id": "santa-marina",
+      "name": "Santa Marina",
+      "c1050": "unknown",
+      "evidence": "First record in medieval-edges.json is in the 12th–14th centuries, or unresolved; earlier dates are tradition.",
+      "sourceIds": [
+        "medieval-edges"
+      ]
+    },
+    {
+      "id": "san-biagio",
+      "name": "San Biagio",
+      "c1050": "unknown",
+      "evidence": "First record in medieval-edges.json is in the 12th–14th centuries, or unresolved; earlier dates are tradition.",
+      "sourceIds": [
+        "medieval-edges"
+      ]
+    },
+    {
+      "id": "santa-sofia",
+      "name": "Santa Sofia",
+      "c1050": "unknown",
+      "evidence": "First record in medieval-edges.json is in the 12th–14th centuries, or unresolved; earlier dates are tradition.",
+      "sourceIds": [
+        "medieval-edges"
+      ]
+    },
+    {
+      "id": "san-marziale",
+      "name": "San Marziale",
+      "c1050": "unknown",
+      "evidence": "First record in medieval-edges.json is in the 12th–14th centuries, or unresolved; earlier dates are tradition.",
+      "sourceIds": [
+        "medieval-edges"
+      ]
+    },
+    {
+      "id": "san-marcuola",
+      "name": "San Marcuola",
+      "c1050": "unknown",
+      "evidence": "First record in medieval-edges.json is in the 12th–14th centuries, or unresolved; earlier dates are tradition.",
+      "sourceIds": [
+        "medieval-edges"
+      ]
+    },
+    {
+      "id": "santa-lucia",
+      "name": "Santa Lucia",
+      "c1050": "unknown",
+      "evidence": "First record in medieval-edges.json is in the 12th–14th centuries, or unresolved; earlier dates are tradition.",
+      "sourceIds": [
+        "medieval-edges"
+      ]
+    },
+    {
+      "id": "san-toma",
+      "name": "San Tomà",
+      "c1050": "unknown",
+      "evidence": "First record in medieval-edges.json is in the 12th–14th centuries, or unresolved; earlier dates are tradition.",
+      "sourceIds": [
+        "medieval-edges"
+      ]
+    },
+    {
+      "id": "san-stae",
+      "name": "San Stae",
+      "c1050": "unknown",
+      "evidence": "First record in medieval-edges.json is in the 12th–14th centuries, or unresolved; earlier dates are tradition.",
+      "sourceIds": [
+        "medieval-edges"
+      ]
+    },
+    {
+      "id": "san-giacomo-dall-orio",
+      "name": "San Giacomo dall’Orio",
+      "c1050": "unknown",
+      "evidence": "First record in medieval-edges.json is in the 12th–14th centuries, or unresolved; earlier dates are tradition.",
+      "sourceIds": [
+        "medieval-edges"
+      ]
+    },
+    {
+      "id": "san-simeone-profeta",
+      "name": "San Simeone Profeta",
+      "c1050": "unknown",
+      "evidence": "First record in medieval-edges.json is in the 12th–14th centuries, or unresolved; earlier dates are tradition.",
+      "sourceIds": [
+        "medieval-edges"
+      ]
+    },
+    {
+      "id": "santi-simone-e-giuda",
+      "name": "Santi Simone e Giuda",
+      "c1050": "unknown",
+      "evidence": "First record in medieval-edges.json is in the 12th–14th centuries, or unresolved; earlier dates are tradition.",
+      "sourceIds": [
+        "medieval-edges"
+      ]
+    },
+    {
+      "id": "angelo-raffaele",
+      "name": "Angelo Raffaele",
+      "c1050": "unknown",
+      "evidence": "First record in medieval-edges.json is in the 12th–14th centuries, or unresolved; earlier dates are tradition.",
+      "sourceIds": [
+        "medieval-edges"
+      ]
+    },
+    {
+      "id": "san-trovaso",
+      "name": "San Trovaso",
+      "c1050": "unknown",
+      "evidence": "First record in medieval-edges.json is in the 12th–14th centuries, or unresolved; earlier dates are tradition.",
+      "sourceIds": [
+        "medieval-edges"
+      ]
+    },
+    {
+      "id": "sant-eufemia",
+      "name": "Sant’Eufemia",
+      "c1050": "unknown",
+      "evidence": "First record in medieval-edges.json is in the 12th–14th centuries, or unresolved; earlier dates are tradition.",
+      "sourceIds": [
+        "medieval-edges"
+      ]
+    },
+    {
+      "id": "san-samuele",
+      "name": "San Samuele",
+      "c1050": "probable",
+      "evidence": "Excavated floors and structures of the 9th–11th centuries (Fozzati, through the church note). The c. 1000 build draws it as probable.",
+      "sourceIds": [
+        "churches-and-elite",
+        "medieval-edges"
+      ],
+      "disc": false,
+      "discReason": "No c. 1100 disc in early-1000-1100.json; it keeps its c. 1000 made ground."
+    },
+    {
+      "id": "san-pantalon",
+      "name": "San Pantalon",
+      "c1050": "unknown",
+      "evidence": "Levi’s 1009 and 1025 are chronicle traditions; first record 1222.",
+      "sourceIds": [
+        "medieval-edges"
+      ]
+    },
+    {
+      "id": "santa-maria-della-carita",
+      "name": "Santa Maria della Carità",
+      "c1050": "no",
+      "evidence": "Founded 1109.",
+      "sourceIds": [
+        "medieval-edges"
+      ]
+    },
+    {
+      "id": "santi-biagio-e-cataldo",
+      "name": "Santi Biagio e Cataldo",
+      "c1050": "no",
+      "evidence": "Consecrated 1188.",
+      "sourceIds": [
+        "medieval-edges"
+      ]
+    },
+    {
+      "id": "santa-croce-della-giudecca",
+      "name": "Santa Croce della Giudecca",
+      "c1050": "no",
+      "evidence": "First named 1254.",
+      "sourceIds": [
+        "medieval-edges"
+      ]
+    },
+    {
+      "id": "santo-stefano",
+      "name": "Santo Stefano",
+      "c1050": "no",
+      "evidence": "Late 13th century.",
+      "sourceIds": [
+        "medieval-edges"
+      ]
+    },
+    {
+      "id": "san-servolo",
+      "name": "San Servolo",
+      "c1050": "yes",
+      "evidence": "Monastery of 819; Otto III landed at its church in 1001.",
+      "sourceIds": [
+        "saame-san-servolo-819",
+        "churches-and-elite"
+      ],
+      "siteRecord": "san-servolo-early-church",
+      "disc": false,
+      "discReason": "Not in early-1000-1100.json, so no c. 1100 disc; an island church drawn as at c. 1000."
+    },
+    {
+      "id": "san-paternian",
+      "name": "San Paternian",
+      "c1050": "yes-c",
+      "evidence": "10th-century document cited by Gelichi, Ferri and Moine, not read.",
+      "sourceIds": [
+        "churches-and-elite"
+      ],
+      "siteRecord": "san-paternian-early-church",
+      "disc": false,
+      "discReason": "Not in early-1000-1100.json, so no c. 1100 disc. It stays a locator: the terrain draws marsh at its 1808 parcel 1264."
+    },
+    {
+      "id": "murano-santo-stefano",
+      "name": "Santo Stefano di Murano",
+      "c1050": "probable",
+      "evidence": "Promise of its vicars to the pieve in 1063, produced in a trial of the mid-12th century (Castagnetti, n. 215, from Ughelli V, col. 1374). Corner: built about the beginning of the 11th century, without a source.",
+      "sourceIds": [
+        "castagnetti-1992",
+        "corner-1758"
+      ],
+      "hold": {
+        "drawn": false,
+        "reason": {
+          "en": "No locator for the demolished church was read, and c. 1100 does not draw it. Draw it at c. 1050 only together with c. 1100, where its record of 1063 makes it yes (C).",
+          "it": "Non è stato letto alcun localizzatore della chiesa demolita, e il 1100 circa non la disegna. Va disegnata al 1050 circa solo insieme al 1100 circa, dove l’attestazione del 1063 la rende yes (C)."
+        }
+      }
+    },
+    {
+      "id": "murano-san-salvatore",
+      "name": "San Salvatore di Murano",
+      "c1050": "unknown",
+      "evidence": "Built by the judge Domenico Mauro before the sentence of April 1068.",
+      "sourceIds": [
+        "castagnetti-1992"
+      ]
+    }
+  ],
+  "builtGround": {
+    "method": {
+      "en": "Each edge extends the c. 1000 ground. Position is C where a church or deed anchors it; footprint is D.",
+      "it": "Ogni margine estende il terreno del 1000 circa. La posizione è C dove una chiesa o un atto la ancora; la sagoma è D."
+    },
+    "parishLocator": {
+      "en": "A church disc is centred on the parish core with the same id in medieval-edges.json or, where none exists, on the locator given on the parish row, as at c. 1100.",
+      "it": "Il disco di una chiesa è centrato sul nucleo parrocchiale con lo stesso identificativo in medieval-edges.json o, dove manca, sul localizzatore indicato nella riga della parrocchia, come al 1100 circa."
+    },
+    "c1050": {
+      "parts": [
+        {
+          "id": "c1000-ground",
+          "text": {
+            "en": "All c. 1000 ground, with Pietro Tribuno's civitas in the reading of Lorenzoni and Dorigo (builtGround.c1000 in early-1000-1100.json).",
+            "it": "Tutto il terreno del 1000 circa, con la civitas di Pietro Tribuno nella lettura di Lorenzoni e Dorigo (builtGround.c1000 in early-1000-1100.json)."
+          }
+        },
+        {
+          "id": "church-discs",
+          "text": {
+            "en": "Disc of 60 m round each church whose c. 1050 status is yes, yes-c or probable and that also has a c. 1100 disc in early-1000-1100.json: 19 churches. Sixty metres is the radius the c. 1000 packet set; the c. 1100 disc of 80 m on the same centre contains it. As at c. 1100, a disc fills only the archipelago's marsh, so the discs at San Giorgio and Murano add nothing.",
+            "it": "Disco di 60 m attorno a ogni chiesa con stato yes, yes-c o probable per il 1050 circa che abbia anche un disco del 1100 circa in early-1000-1100.json: 19 chiese. Sessanta metri è il raggio fissato dal pacchetto del 1000 circa; il disco di 80 m del 1100 circa, con lo stesso centro, lo contiene. Come al 1100 circa, un disco colma solo le barene dell’arcipelago, perciò i dischi di San Giorgio e di Murano non aggiungono nulla."
+          },
+          "eligibleStatuses": [
+            "yes",
+            "yes-c",
+            "probable"
+          ],
+          "requiresC1100Disc": true,
+          "radiusM": 60,
+          "churches": [
+            "basilica-di-san-marco",
+            "san-teodoro",
+            "santa-maria-zobenigo",
+            "san-gregorio",
+            "san-moise",
+            "san-zulian",
+            "san-zaccaria",
+            "san-lorenzo",
+            "san-severo",
+            "san-pietro-di-castello",
+            "san-bartolomeo",
+            "santi-apostoli",
+            "san-giorgio-maggiore",
+            "san-zan-degola",
+            "murano-santa-maria",
+            "san-stin",
+            "san-giovanni-elemosinario",
+            "san-silvestro",
+            "santa-maria-formosa"
+          ],
+          "noDisc": {
+            "san-servolo": "No c. 1100 disc; an island church.",
+            "san-paternian": "No c. 1100 disc; stays a locator on marsh.",
+            "san-samuele": "No c. 1100 disc; keeps its c. 1000 made ground.",
+            "murano-santo-stefano": "Held; no locator."
+          },
+          "fill": {
+            "surfaceM": 0.45,
+            "onlyOver": "archipelago marsh",
+            "keepsOff": [
+              "firm ground",
+              "lakes",
+              "Grand Canal",
+              "zones without houses at c. 1050"
+            ]
+          },
+          "grades": {
+            "position": "C",
+            "footprint": "D"
+          },
+          "sourceIds": [
+            "early-1000-1100",
+            "medieval-edges",
+            "archipelago-c1000"
+          ]
+        },
+        {
+          "id": "san-stin",
+          "text": {
+            "en": "The Badoer division of 24 April 1038 shows a house with its court, vineyards, a ditch with boundary markers, a calle 5 feet wide, a public rio and the lake of a water mill at San Stin. The c. 1000 zone without houses over the Frari–San Tomà ponds lapses, as at c. 1100; the lakes stay water.",
+            "it": "La divisione Badoer del 24 aprile 1038 mostra a San Stin una casa con la sua corte, vigne, un fossato con termini, una calle larga 5 piedi, un rio pubblico e il lago di un mulino ad acqua. La zona senza case del 1000 circa sugli stagni dei Frari e di San Tomà decade, come al 1100 circa; i laghi restano acqua."
+          },
+          "sourceIds": [
+            "baracchi-1873",
+            "dorigo-1995"
+          ],
+          "grades": {
+            "position": "C",
+            "footprint": "D",
+            "date": "B"
+          }
+        },
+        {
+          "id": "rialto-market-ground",
+          "text": {
+            "en": "The market block of c. 1100 (rialto-market-block in early-c1100-sites.json), same centre, size and bearing, as unpaved settled ground with no conjectural house in it. The deed of July 1051 shows on it the Gradenigo solarii with stalls on the canal, the Aurio stalls, butchers' stalls with empty ground running to the canal, empty ground towards the rio of San Giovanni, a common calle and a garden.",
+            "it": "L’isolato del mercato del 1100 circa (rialto-market-block in early-c1100-sites.json), con lo stesso centro, le stesse misure e lo stesso orientamento, come terreno insediato non pavimentato senza case congetturali. L’atto del luglio 1051 vi mostra i solari con botteghe dei Gradenigo sul canale, le botteghe degli Aurio, le beccherie con il terreno vacuo fino al canale, terreno vacuo verso il rio di San Giovanni, una calle comune e un orto."
+          },
+          "siteRecord": "rialto-market-block",
+          "sourceIds": [
+            "baracchi-1873",
+            "dorigo-1995",
+            "agazzi-2023",
+            "early-c1100-sites"
+          ],
+          "grades": {
+            "position": "C",
+            "footprint": "C",
+            "height": "N",
+            "roof": "N",
+            "appearance": "C",
+            "date": "B"
+          }
+        },
+        {
+          "id": "rialto-forum",
+          "text": {
+            "en": "The forum of 942–959 on the San Bartolomeo bank, a locator at the middle of the bank between the two churches, as at c. 1100; houses keep off the 40 × 50 m drawn for it at c. 1000.",
+            "it": "Il foro del 942–959 sulla riva di San Bartolomeo, un indicatore a metà della riva tra le due chiese, come al 1100 circa; le case stanno lontane dai 40 × 50 m disegnati per esso al 1000 circa."
+          },
+          "siteRecord": "rialto-forum",
+          "grades": {
+            "position": "C",
+            "footprint": "N",
+            "date": "B"
+          }
+        }
+      ],
+      "rest": {
+        "en": "The San Silvestro vineyard keeps the houses of c. 1000: it is first recorded in 1070, and c. 1100 clears it. Everything else inside the c. 1200 edges is open ground, gardens, vineyards, ponds, salt pans or marsh, as at c. 1000. No continuous strip from Rialto to San Marco.",
+        "it": "La vigna di San Silvestro mantiene le case del 1000 circa: è attestata per la prima volta nel 1070, e il 1100 circa la sgombra. Tutto il resto entro i margini del 1200 circa è terreno aperto, orti, vigne, peschiere, saline o palude, come al 1000 circa. Nessuna fascia continua da Rialto a San Marco."
+      },
+      "neverZones": {
+        "file": "research/data/early-lagoon/archipelago_c1000.py",
+        "key": "NEVER",
+        "hold": [
+          "north-cannaregio",
+          "biria",
+          "west-dorsoduro",
+          "san-gregorio-marsh",
+          "luprio-dorsoduro-marsh",
+          "san-pietro-marsh",
+          "east-castello",
+          "giudecca"
+        ],
+        "lapse": [
+          "frari-san-toma-ponds"
+        ],
+        "reason": {
+          "en": "The zones without houses of c. 1000 hold at c. 1050, except the Frari–San Tomà ponds, where the Badoer had house plots by 1038. Castagnetti: the marsh between Luprio and Dorsoduro still existed in the 11th century. c. 1100 keeps only five of them.",
+          "it": "Le zone senza case del 1000 circa valgono anche al 1050 circa, tranne gli stagni dei Frari e di San Tomà, dove i Badoer avevano lotti con case entro il 1038. Castagnetti: la palude tra Luprio e Dorsoduro esisteva ancora nell’XI secolo. Il 1100 circa ne mantiene solo cinque."
+        },
+        "sourceIds": [
+          "archipelago-c1000",
+          "baracchi-1873",
+          "castagnetti-1992"
+        ],
+        "grade": {
+          "presence": "C",
+          "outline": "D"
+        }
+      }
+    },
+    "absent": {
+      "en": "North Cannaregio beyond the Misericordia, the Biria, Giudecca, the San Gregorio marsh, the Luprio–Dorsoduro marsh, the San Pietro marsh, west Dorsoduro beyond the Mendicoli hamlet, east Castello beyond Olivolo, every later-land zone in medieval-edges.json, and the San Nicolò shore on the Lido.",
+      "it": "Cannaregio settentrionale oltre la Misericordia, la Biria, la Giudecca, la palude di San Gregorio, la palude tra Luprio e Dorsoduro, la palude di San Pietro, Dorsoduro occidentale oltre l’abitato dei Mendicoli, Castello orientale oltre Olivolo, tutte le zone di terra successiva in medieval-edges.json e la riva di San Nicolò al Lido."
+    }
+  },
+  "houses": {
+    "deeds": {
+      "total": 57,
+      "throughJuly1051": {
+        "upperFloor": {
+          "years": [
+            1013,
+            1038
+          ],
+          "note": "Dorigo's four upper-floor deeds before 1100 are 1013, 1038, 1069 and 1070. The solarii with stalls of July 1051 are a separate case (see houses.parameters.c1050.marketCanalFront)."
+        },
+        "masonry": {
+          "years": [
+            1038,
+            1048
+          ],
+          "note": "Dorigo's three masonry deeds before 1100 are 1038, 1048 and 1086. None before 1038."
+        },
+        "well": {
+          "years": [
+            1038
+          ]
+        }
+      },
+      "sourceIds": [
+        "dorigo-1995",
+        "baracchi-1873"
+      ],
+      "grade": "B"
+    },
+    "badoerHouse1038": {
+      "text": {
+        "en": "The house the Badoer cousins Orso and Truno divide at San Stin on 24 April 1038: masonry walls (muro), a heated room (caminata), a portico, an arch (arco) with a boundary stone at its head, a vault with a kitchen and a heated room, an upper floor (solario) with a heated room above, a boathouse (cavanna), a court with a well, its head and curb, an oven and a flour store, a foundation on the main public rio and a common mooring for their boats. A strip 9 feet wide stays unbuilt to keep the light of Truno's father's house; bridges may be built at the head of the rio and a latrine on it. Their water mill and its lake are shared, with vineyards on the Lido Albo and the Lido Bovense.",
+        "it": "La casa che i cugini Badoer Orso e Truno si dividono a San Stin il 24 aprile 1038: muri (muro), una stanza riscaldata (caminata), un portico, un arco con un termine al suo capo, una volta con cucina e stanza riscaldata, un piano superiore (solario) con una stanza riscaldata, una cavana, una corte con pozzo, puteale e vera, forno e farinaio, una fondamenta sul rio maggiore pubblico e un approdo comune per le loro barche. Una striscia larga 9 piedi resta libera per non togliere luce alla casa del padre di Truno; si possono fare ponti al capo del rio e una latrina sul rio. Il mulino ad acqua e il suo lago sono in comune, con vigne sul lido Albo e sul lido Bovense."
+      },
+      "model": {
+        "en": "One masonry domus maior of the San Stin hamlet stands for it: position C (the parish), footprint, height and roof D. Its features go in the reader text.",
+        "it": "Una domus maior in muratura dell’abitato di San Stin la rappresenta: posizione C (la parrocchia), sagoma, altezza e copertura D. Le sue caratteristiche vanno nel testo per il lettore."
+      },
+      "sourceIds": [
+        "baracchi-1873",
+        "dorigo-1995"
+      ],
+      "grade": "B for the record; C for the position"
+    },
+    "typeHouse": {
+      "text": {
+        "en": "Torcello Area 1000, 9th to 11th century: 9 × 5 m, two rooms, post walls with reed matting and plaster, plank floor on clay, probably two storeys, facing a canal, five or six around a shared cistern.",
+        "it": "Torcello Area 1000, IX–XI secolo: 9 × 5 m, due vani, pareti di pali con incannucciato e intonaco, assito su argilla, probabilmente due piani, affaccio sul canale, cinque o sei attorno a un pozzo comune."
+      },
+      "sourceIds": [
+        "torcello-scavata-2"
+      ],
+      "grade": "A for the plan"
+    },
+    "parameters": {
+      "c1050": {
+        "archipelagoHouseholds": {
+          "value": 1796,
+          "grade": "D",
+          "rule": {
+            "en": "The sum of the nuclei: the c. 1000 settlement as drawn (1,805), with the Rialto Nova hamlet reduced to the ground outside the market block at its c. 1000 density, and a new hamlet at San Stin. The builder's sum governs; about 1,796 by this packet's estimate.",
+            "it": "La somma dei nuclei: l’insediamento del 1000 circa come disegnato (1.805), con l’abitato di Rialto Nova ridotto al terreno fuori dall’isolato del mercato alla sua densità del 1000 circa, e un nuovo abitato a San Stin. Vale la somma del generatore; circa 1.796 secondo la stima di questo pacchetto."
+          },
+          "reason": {
+            "en": "No count of people or houses exists between the tithe list of 994–1008 and 1051, and no record dates a change of density. The deeds of 1038 and 1051 describe estates with courts, gardens, vineyards, a mill lake and empty plots.",
+            "it": "Nessun conteggio di persone o case esiste tra l’elenco delle decime del 994–1008 e il 1051, e nessuna fonte data un cambiamento di densità. Gli atti del 1038 e del 1051 descrivono proprietà con corti, orti, vigne, un lago da mulino e terreni vacui."
+          },
+          "sourceIds": [
+            "settlement-1000",
+            "early-settlement",
+            "castagnetti-1992",
+            "baracchi-1873"
+          ]
+        },
+        "nuclei": [
+          {
+            "id": "civitas-strip",
+            "c1000": 450,
+            "c1050": 450,
+            "c1100": 530,
+            "rule": {
+              "en": "Unchanged: 450 at 33.4 per ha on 13.5 ha, in planned rows. The c. 1100 rise follows that packet's higher density range, not a dated record.",
+              "it": "Invariato: 450 a 33,4 per ha su 13,5 ha, in file pianificate. L’aumento del 1100 circa segue l’intervallo di densità più alto di quel pacchetto, non una fonte datata."
+            },
+            "grade": "D"
+          },
+          {
+            "id": "rialto-nova",
+            "c1000": 80,
+            "c1050": 65,
+            "c1100": 56,
+            "rule": {
+              "en": "Loses the market block of 1051 and keeps its c. 1000 density of 22.9 per ha on the ground left: about 65.",
+              "it": "Perde l’isolato del mercato del 1051 e mantiene la densità del 1000 circa di 22,9 per ha sul terreno che resta: circa 65."
+            },
+            "grade": "D"
+          },
+          {
+            "id": "san-stin",
+            "c1000": null,
+            "c1050": 6,
+            "c1050Range": [
+              4,
+              8
+            ],
+            "c1100": 10,
+            "rule": {
+              "en": "New: the ground of its 60 m disc that no older hamlet holds, at 14 per ha (8–20), the density c. 1100 gives the same hamlet: about 6. The deed of 1038 names seven people with houses or land there (the cousins Orso and Truno Badoer, Truno's father, Marino Heliadi, Leo Mauro, Giovanni de Lino, the priest Domenico Mauro), a check graded C.",
+              "it": "Nuovo: il terreno del suo disco di 60 m che nessun abitato più antico occupa, a 14 per ha (8–20), la densità che il 1100 circa dà allo stesso abitato: circa 6. L’atto del 1038 vi nomina sette persone con case o terre (i cugini Orso e Truno Badoer, il padre di Truno, Marino Heliadi, Leo Mauro, Giovanni de Lino, il prete Domenico Mauro), una verifica di grado C."
+            },
+            "grade": "D",
+            "coordinate": [
+              12.32697,
+              45.438
+            ],
+            "coordinateSourceId": "medieval-edges"
+          },
+          {
+            "id": "other-nuclei",
+            "rule": {
+              "en": "Every other hamlet, Torcello, Murano and Ammiana as drawn at c. 1000. Ground the discs add stays yards and gardens.",
+              "it": "Ogni altro abitato, Torcello, Murano e Ammiana come disegnati al 1000 circa. Il terreno aggiunto dai dischi resta corti e orti."
+            },
+            "grade": "D"
+          }
+        ],
+        "noHamletYet": [
+          "san-benetto"
+        ],
+        "ordinaryFootprintM": {
+          "type": [
+            5,
+            9
+          ],
+          "drawn": "as c1000",
+          "grade": {
+            "type": "C",
+            "drawn": "D"
+          },
+          "reason": {
+            "en": "As drawn at c. 1000. No record between 1000 and 1051 changes the ordinary house; c. 1100 draws 4.5–5 × 8–10 m from its packet, a change of source table.",
+            "it": "Come disegnata al 1000 circa. Nessuna fonte tra il 1000 e il 1051 cambia la casa ordinaria; il 1100 circa disegna 4,5–5 × 8–10 m dal suo pacchetto, un cambio di tabella, non di evidenza."
+          }
+        },
+        "eavesM": {
+          "oneStorey": [
+            2.0,
+            2.8
+          ],
+          "twoLevel": {
+            "value": 5.0,
+            "range": [
+              4.5,
+              5.5
+            ]
+          },
+          "domusMaior": 5.5,
+          "grade": "D"
+        },
+        "buildingsPerHousehold": {
+          "value": 2,
+          "range": [
+            1.5,
+            2.5
+          ],
+          "grade": "D"
+        },
+        "upperFloorSharePct": {
+          "value": 7.5,
+          "range": [
+            5,
+            10
+          ],
+          "footprintM": [
+            5,
+            9
+          ],
+          "grade": "D",
+          "directionGrade": "C",
+          "reason": {
+            "en": "As at c. 1000. The dated upper floors before July 1051 are those of 1013 and 1038.",
+            "it": "Come al 1000 circa. I piani superiori datati prima del luglio 1051 sono quelli del 1013 e del 1038."
+          }
+        },
+        "masonrySharePct": {
+          "value": 3,
+          "range": [
+            2,
+            5
+          ],
+          "subsetOf": "upperFloorSharePct",
+          "footprintM": [
+            8,
+            15
+          ],
+          "storeys": 2,
+          "walls": [
+            "reused-roman-brick"
+          ],
+          "grade": "D",
+          "directionGrade": "C",
+          "materialGrade": "C",
+          "reason": {
+            "en": "Masonry first appears in deeds in 1038 and again in 1048, so c. 1050 is the first edition with masonry houses. The share takes the c. 1000 packet's range of 2–5%, which the c. 1000 build could not use because no masonry deed predates 1038. All are two-level domus maiores of 8 × 15 m, as at c. 1100; one stands at San Stin. Walls of reused Roman brick and stone only: Dorigo finds the oldest walls rich in Roman bricks, and the atlas's altinella brick starts in 1100.",
+            "it": "La muratura compare negli atti nel 1038 e di nuovo nel 1048, perciò il 1050 circa è la prima edizione con case in muratura. La quota prende l’intervallo del pacchetto del 1000 circa, 2–5%, che la costruzione del 1000 circa non poteva usare perché nessun atto con muratura è anteriore al 1038. Sono tutte domus maiores su due livelli di 8 × 15 m, come al 1100 circa; una sorge a San Stin. Muri solo di laterizi romani di reimpiego e pietra: Dorigo trova le murature più antiche ricche di laterizi romani, e l’altinella dell’atlante inizia nel 1100."
+          },
+          "sourceIds": [
+            "dorigo-1995",
+            "baracchi-1873",
+            "period-appearance"
+          ]
+        },
+        "roof": {
+          "materials": [
+            "reed-thatch",
+            "straw-thatch",
+            "shingle"
+          ],
+          "thatchSharePct": {
+            "value": 90,
+            "range": [
+              85,
+              95
+            ]
+          },
+          "shingleOn": "two-level and masonry houses and 6% of the other buildings",
+          "tilesOnHouses": false,
+          "pitchDeg": {
+            "thatch": 50,
+            "thatchRange": [
+              45,
+              60
+            ],
+            "shingle": 40
+          },
+          "grade": {
+            "material": "C",
+            "shares": "D",
+            "pitchThatch": "C",
+            "pitchShingle": "D"
+          },
+          "reason": {
+            "en": "As at c. 1000 and c. 1100. No clay tile on any house: the tile kiln is first recorded in 1197.",
+            "it": "Come al 1000 e al 1100 circa. Nessun coppo su alcuna casa: la fornace di coppi è attestata per la prima volta nel 1197."
+          }
+        },
+        "densityPerHa": {
+          "civitas": {
+            "value": 33.4
+          },
+          "hamlets": {
+            "drawn": [
+              17,
+              25
+            ],
+            "range": [
+              12,
+              25
+            ]
+          },
+          "sanStin": {
+            "value": 14,
+            "range": [
+              8,
+              20
+            ]
+          },
+          "grade": "D",
+          "reason": {
+            "en": "The c. 1000 densities as drawn; San Stin at the density c. 1100 gives it.",
+            "it": "Le densità del 1000 circa come disegnate; San Stin alla densità che gli dà il 1100 circa."
+          }
+        },
+        "frontageM": {
+          "hamlets": {
+            "value": 9,
+            "range": [
+              8,
+              10
+            ]
+          },
+          "civitasRows": {
+            "value": 7,
+            "range": [
+              6,
+              8
+            ]
+          },
+          "grade": "D"
+        },
+        "plot": {
+          "text": {
+            "en": "One front on the Canal or a rio, the house at the front with a portico, court and well behind, gardens and vineyards beyond, private calli on a long side, corner markers.",
+            "it": "Un fronte sul Canale o su un rio, la casa sul fronte con portico, corte e pozzo dietro, orti e vigne oltre, calli private su un lato lungo, termini agli angoli."
+          },
+          "grade": "C",
+          "sourceIds": [
+            "baracchi-1873",
+            "dorigo-1995"
+          ]
+        },
+        "waterAndYards": {
+          "text": {
+            "en": "As at c. 1000: a boat for every 1.5 households, a reed fish fence for every 15, a garden for each and a pen for every 8; 25 boats under way and 8 ships round Rialto, 15 and 5 at Torcello.",
+            "it": "Come al 1000 circa: una barca ogni 1,5 nuclei familiari, una peschiera di canne ogni 15, un orto per ciascuno e un recinto ogni 8; 25 barche in navigazione e 8 navi attorno a Rialto, 15 e 5 a Torcello."
+          },
+          "grade": "D"
+        },
+        "marketCanalFront": {
+          "text": {
+            "en": "The Gradenigo canal front of July 1051: one row of 10 stalls, each 2.6 m wide and 3.85 m deep, 27 m in all, on the Grand Canal at the north end of the market block, with one timber upper floor over them (the deed's solarii).",
+            "it": "Il fronte sul canale dei Gradenigo del luglio 1051: una fila di 10 botteghe, ciascuna larga 2,6 m e profonda 3,85 m, 27 m in tutto, sul Canal Grande all’estremità settentrionale dell’isolato del mercato, con un piano superiore ligneo sopra (i solarii dell’atto)."
+          },
+          "frontageFeet": 78,
+          "frontageM": 27.1,
+          "frontageMRomanFoot": 23.1,
+          "stalls": 10,
+          "stallsRange": [
+            9,
+            11
+          ],
+          "stallM": {
+            "width": 2.6,
+            "depth": 3.85
+          },
+          "eavesM": {
+            "groundStorey": 2.6,
+            "withUpperFloor": 5.2
+          },
+          "wall": "timber",
+          "roof": "shingle",
+          "pitchDeg": 40,
+          "grades": {
+            "position": "C",
+            "footprint": "C",
+            "height": "C",
+            "roof": "C",
+            "appearance": "C",
+            "date": "B"
+          },
+          "reason": {
+            "position": {
+              "en": "The deed puts Pietro's shares against the rio of San Giovanni Confessore and the other end against the stalls of the Aurio heirs. Agazzi has the rio turn north to the Grand Canal, Dorigo has it bound the first market quadrangle; both readings, and the butchers' stalls, point to the north end of the block, towards the later Beccarie.",
+              "it": "L’atto pone le quote di Pietro contro il rio di San Giovanni Confessore e l’altra estremità contro le botteghe degli eredi di Stefano Aurio. Per Agazzi il rio piegava a nord verso il Canal Grande, per Dorigo delimitava il primo quadrilatero del mercato; entrambe le letture, e le beccherie, indicano l’estremità settentrionale dell’isolato, verso le future Beccarie."
+            },
+            "footprint": {
+              "en": "The deed gives 58½ + 19½ = 78 feet on the canal. In the Venetian foot of 0.3477 m that is 27.1 m, the unit in which c. 1100 draws Dorigo's statio of 7–8 by 10–12 feet as 2.6 × 3.85 m, so the front holds about ten stalls; in the Roman foot it is 23.1 m (Agazzi).",
+              "it": "L’atto dà 58½ + 19½ = 78 piedi sul canale. Nel piede veneto di 0,3477 m sono 27,1 m, l’unità in cui il 1100 circa disegna la statio di 7–8 per 10–12 piedi di Dorigo come 2,6 × 3,85 m, perciò il fronte accoglie circa dieci botteghe; nel piede romano sono 23,1 m (Agazzi)."
+            },
+            "height": {
+              "en": "A ground storey with eaves at 2.6 m, as the c. 1100 stalls, and one timber upper floor, the deed's solarii (Agazzi: multi-storey buildings), of the same height, by the type.",
+              "it": "Un piano terra con gronda a 2,6 m, come le bancarelle del 1100 circa, e un piano superiore ligneo, i solarii dell’atto (Agazzi: edifici a più piani), della stessa altezza, per tipo."
+            },
+            "roof": {
+              "en": "Shingle, from the deeds' coverings of timber buildings, at 40° as on the c. 1100 stalls.",
+              "it": "Scandole, dalle coperture degli edifici lignei negli atti, a 40° come sulle bancarelle del 1100 circa."
+            }
+          },
+          "labels": [
+            {
+              "id": "aurio-stalls",
+              "label": {
+                "en": "Stalls of the heirs of Stefano Aurio (1051)",
+                "it": "Botteghe degli eredi di Stefano Aurio (1051)"
+              },
+              "grades": {
+                "position": "C",
+                "footprint": "N",
+                "date": "B"
+              }
+            },
+            {
+              "id": "butchers-stalls",
+              "label": {
+                "en": "Butchers' stalls with empty ground to the canal (1051)",
+                "it": "Beccherie con terreno vacuo fino al canale (1051)"
+              },
+              "grades": {
+                "position": "C",
+                "footprint": "N",
+                "date": "B"
+              }
+            }
+          ],
+          "notAtC1050": {
+            "en": "The four rows of 124 one-storey stalls of c. 1100, which follow from the Aurio gift of a row of stalls in 1097; San Giacomo; any house in the block.",
+            "it": "Le quattro file di 124 bancarelle a un piano del 1100 circa, che seguono dalla donazione Aurio di una fila di botteghe nel 1097; San Giacomo; qualsiasi casa nell’isolato."
+          },
+          "sourceIds": [
+            "baracchi-1873",
+            "dorigo-1995",
+            "agazzi-2023",
+            "early-settlement-1100"
+          ]
+        }
+      }
+    },
+    "materials": {
+      "en": "As for c. 1000 (research/data/early-settlement.json), with reused-roman-brick on the masonry houses. altinella-brick and marble start in 1100 and clay-roof-tile in 1197 in research/data/period-appearance.json, so none appears at c. 1050.",
+      "it": "Come per il 1000 circa (research/data/early-settlement.json), con reused-roman-brick sulle case in muratura. In research/data/period-appearance.json altinella-brick e marble iniziano nel 1100 e clay-roof-tile nel 1197, perciò nessuno compare al 1050 circa."
+    }
+  },
+  "terrain": {
+    "water": {
+      "year": 1050,
+      "workingM": -0.68,
+      "lowM": -0.93,
+      "highM": -0.44,
+      "grade": "D",
+      "note": {
+        "en": "The linear fit of sea-levels.json at 1050, about 2 cm above c. 1000; the builder's run of scripts/early-sea-levels.mjs governs the values.",
+        "it": "La regressione lineare di sea-levels.json al 1050, circa 2 cm sopra il 1000 circa; valgono i valori dell’esecuzione di scripts/early-sea-levels.mjs."
+      },
+      "sourceIds": [
+        "sea-levels"
+      ]
+    },
+    "notYet": {
+      "en": "No San Nicolò shore (1053–1063). The Brenta reaches the lagoon only after 1143.",
+      "it": "Nessuna riva di San Nicolò (1053–1063). Il Brenta raggiunge la laguna solo dopo il 1143."
+    }
+  },
+  "editionNotes": {
+    "c1050": {
+      "id": "c1050",
+      "title": {
+        "en": "c. 1050 · The merchants of Rialto",
+        "it": "1050 circa · I mercanti di Rialto"
+      },
+      "note": {
+        "en": "Around 1050 the first San Marco, repaired after the fire of 976, still stands beside the doge’s castle; the Contarini church is not yet begun. On the Rialto bank the Gradenigo brothers share stalls with upper floors on the canal, beside butchers’ stalls, empty plots and a garden, and at San Stin the Badoer divide a walled house with a portico, a well and a share in a mill. At Torcello the cathedral begun in 1008 stands raised. Most houses are still timber and thatch; no picture or survey survives.",
+        "it": "Intorno al 1050 il primo San Marco, restaurato dopo l’incendio del 976, sorge ancora accanto al castello del doge; la chiesa dei Contarini non è ancora iniziata. Sulla riva di Rialto i fratelli Gradenigo si dividono botteghe con un piano superiore sul canale, accanto alle beccherie, a terreni vacui e a un orto, e a San Stin i Badoer si spartiscono una casa in muratura con portico, pozzo e una quota di un mulino. A Torcello la cattedrale iniziata nel 1008 sorge sopraelevata. Quasi tutte le case sono ancora di legno e paglia; non sopravvive alcuna immagine né rilievo."
+      },
+      "workingTitle": {
+        "en": "The emerging merchant city: supported, since both deeds divide colleganze, commendations, trading capital and stocks of metals; the shorter title names what the edition shows.",
+        "it": "La città mercantile nascente: sostenuto, perché entrambi gli atti dividono colleganze, commende, capitali di commercio e scorte di metalli; il titolo più breve nomina ciò che l’edizione mostra."
+      }
+    }
+  },
+  "otherYears": [
+    {
+      "candidate": "c. 1040",
+      "recommend": "no",
+      "reason": {
+        "en": "Loses the masonry deed of 1048 and the Rialto canal front of 1051, the changes that most separate the edition from c. 1000.",
+        "it": "Perde l’atto con muratura del 1048 e il fronte di Rialto del 1051, i cambiamenti che più distinguono l’edizione dal 1000 circa."
+      }
+    },
+    {
+      "candidate": "c. 1060",
+      "recommend": "no",
+      "reason": {
+        "en": "San Nicolò al Lido would be a building site of unknown form (1053–1063), and the Contarini church begins in 1063.",
+        "it": "San Nicolò al Lido sarebbe un cantiere di forma ignota (1053–1063), e la chiesa contariniana inizia nel 1063."
+      }
+    }
+  ],
+  "openItems": [
+    {
+      "id": "c1100-gradenigo-front",
+      "text": {
+        "en": "The Gradenigo canal front of 1051 should continue at c. 1100: Dorigo reads the deed of 1097 as placing the Aurio row among the Gradenigo stalls. The c. 1100 market draws only one-storey rows, so the front would disappear without a dated reason.",
+        "it": "Il fronte sul canale dei Gradenigo del 1051 dovrebbe continuare al 1100 circa: Dorigo legge l’atto del 1097 come se ponesse la fila degli Aurio tra le botteghe dei Gradenigo. Il mercato del 1100 circa disegna solo file a un piano, perciò il fronte sparirebbe senza una ragione datata."
+      }
+    },
+    {
+      "id": "murano-santo-stefano",
+      "text": {
+        "en": "Santo Stefano di Murano is probable at c. 1050 and yes (C) at c. 1100 but has no locator and is drawn at neither; draw it in both or neither.",
+        "it": "Santo Stefano di Murano è probabile al 1050 circa e yes (C) al 1100 circa ma non ha localizzatore e non è disegnata in nessuna delle due; va disegnata in entrambe o in nessuna."
+      }
+    },
+    {
+      "id": "population",
+      "text": {
+        "en": "No contemporary count of Venice's inhabitants or houses exists for c. 1050; the households follow the c. 1000 densities on documented ground.",
+        "it": "Non esiste alcun conteggio coevo di abitanti o case di Venezia per il 1050 circa; i nuclei familiari seguono le densità del 1000 circa sul terreno documentato."
+      }
+    },
+    {
+      "id": "campanile-height-pre-1148",
+      "text": {
+        "en": "No source gives the campanile's height or covering before 1148; both stay unresolved, below 60 m.",
+        "it": "Nessuna fonte indica l’altezza o la copertura del campanile prima del 1148; entrambe restano irrisolte, sotto i 60 m."
+      }
+    },
+    {
+      "id": "minor-island-labels",
+      "text": {
+        "en": "San Secondo (1034) and San Giacomo in Paludo (1046) rest on later accounts and are drawn at neither c. 1050 nor c. 1100; add them as labels to both together or to neither.",
+        "it": "San Secondo (1034) e San Giacomo in Paludo (1046) si basano su resoconti tardi e non sono disegnati né al 1050 né al 1100 circa; vanno aggiunti come etichette a entrambe le edizioni o a nessuna."
+      }
+    }
+  ]
+}
