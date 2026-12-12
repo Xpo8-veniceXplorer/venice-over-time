@@ -46,8 +46,8 @@
     ],
     "status": "source",
     "text": {
-      "en": "Seventeen present-day crossings in the three areas are drawn in 1997 only because neither Ughi’s plan nor the 1808 register draws them and no record dates them, among them the Ponte Vinanti, Lombardo, de le Sechere, Canal, del Pagan and de l’Abazia and several small private footbridges. At the Santa Chiara crossing on the Canale de la Scomenzera, dated from the 1996 orthophoto, the 1808 register draws a street across the water on the present outline, but the atlas draws the island of Santa Chiara as land there until c. 1863 and the plans of c. 1886 and 1913 draw the military hospital over it, so the crossing is not carried back. Some may be older than the register shows. Twenty-four others are carried back to c. 1729 from the 1808 register alone, where Ughi’s plan does not resolve the crossing.",
-      "it": "Diciassette passaggi attuali nelle tre aree sono disegnati solo nel 1997 perché né la pianta di Ughi né il catasto del 1808 li disegnano e nessun documento li data, tra cui i ponti Vinanti, Lombardo, de le Sechere, Canal, del Pagan e de l’Abazia e diverse piccole passerelle private. Al passaggio di Santa Chiara sul canale de la Scomenzera, datato dall’ortofoto del 1996, il catasto del 1808 disegna una strada attraverso l’acqua sulla sagoma attuale, ma l’atlante vi disegna come terra l’isola di Santa Chiara fino al 1863 circa e le piante del 1886 circa e del 1913 vi disegnano l’ospedale militare, perciò il passaggio non è riportato indietro. Alcuni possono essere più antichi di quanto mostri il catasto. Altri ventiquattro sono riportati al 1729 circa dal solo catasto del 1808, dove la pianta di Ughi non risolve il passaggio."
+      "en": "Fifteen present-day crossings in the three areas are drawn in 1997 only because neither Ughi’s plan nor the 1808 register draws them and no record dates them, among them the Ponte Vinanti, Lombardo, de le Sechere, Canal, del Pagan and de l’Abazia and several small private footbridges. Some may be older than the register shows. Twenty-four others are carried back to c. 1729 from the 1808 register alone, where Ughi’s plan does not resolve the crossing.",
+      "it": "Quindici passaggi attuali nelle tre aree sono disegnati solo nel 1997 perché né la pianta di Ughi né il catasto del 1808 li disegnano e nessun documento li data, tra cui i ponti Vinanti, Lombardo, de le Sechere, Canal, del Pagan e de l’Abazia e diverse piccole passerelle private. Alcuni possono essere più antichi di quanto mostri il catasto. Altri ventiquattro sono riportati al 1729 circa dal solo catasto del 1808, dove la pianta di Ughi non risolve il passaggio."
     },
     "settle": {
       "en": "A dated record of each bridge’s building, such as the municipal works records or Zucchetta’s bridge-by-bridge history checked against its primary sources, or a dated view or photograph that shows it.",
@@ -110,6 +110,26 @@
     "settle": {
       "en": "Dated views and photographs of each crossing, such as Canaletto’s and Visentini’s for c. 1729 and Naya’s or Ponti’s for the nineteenth century, and the municipal works records of the iron bridges.",
       "it": "Vedute e fotografie datate di ciascun passaggio, come quelle di Canaletto e Visentini per il 1729 circa e di Naya o Ponti per l’Ottocento, e i registri dei lavori comunali dei ponti in ferro."
+    },
+    "notes": [
+      "research/notes/city/bridges-1729-1997.md"
+    ]
+  },
+  {
+    "id": "bridges-1729-1997-spd-santa-chiara-ground",
+    "areaEditions": [
+      "santa-croce/c1729",
+      "santa-croce/1846",
+      "santa-croce/c1863"
+    ],
+    "status": "contested",
+    "text": {
+      "en": "At the crossing from the island of S. Chiara to the quay on the Canale de la Scomenzera, Ughi’s plan of c. 1729 draws a deck to the Corte del aqua and the 1808 register draws a 2.5 m street on the present outline with water on both sides (way/18900). The atlas’s surface for c. 1729, 1846 and c. 1863 (the santa-chiara ground of public/city/revisions.geojson, as the shore bake paints it) draws dry ground under the whole outline, so the crossing is held as ambiguous in those editions and drawn from c. 1886.",
+      "it": "Al passaggio dall’isola di S. Chiara alla fondamenta sul canale de la Scomenzera, la pianta di Ughi del 1729 circa disegna un impalcato verso la Corte del aqua e il catasto del 1808 disegna sulla sagoma attuale una strada di 2,5 m con acqua da entrambi i lati (way/18900). La superficie dell’atlante per il 1729 circa, il 1846 e il 1863 circa (il terreno santa-chiara di public/city/revisions.geojson, come lo dipinge la cottura delle rive) disegna terreno asciutto sotto tutta la sagoma, perciò il passaggio è tenuto fuori come ambiguo in quelle edizioni e disegnato dal 1886 circa."
+    },
+    "settle": {
+      "en": "For the shore layer’s owner: a revision of the Santa Chiara ground for c. 1729 to c. 1863 that keeps open the water between the island and the quay, as Ughi’s plan and the 1808 register draw it. The crossing can then be drawn from c. 1729 on Ughi’s plan.",
+      "it": "Per chi cura lo strato delle rive: una revisione del terreno di Santa Chiara dal 1729 circa al 1863 circa che lasci aperta l’acqua tra l’isola e la fondamenta, come la disegnano la pianta di Ughi e il catasto del 1808. Il passaggio potrà allora essere disegnato dal 1729 circa sulla pianta di Ughi."
     },
     "notes": [
       "research/notes/city/bridges-1729-1997.md"

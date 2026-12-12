@@ -427,19 +427,19 @@
         45.436265
       ],
       "first": {
-        "year": 1808,
+        "year": 1729,
         "bound": "by",
-        "source": "epfl-1808",
+        "source": "c1729",
         "grade": "B",
         "reading": {
-          "en": "The 1808 register draws a street across the Rio della Frescada within about 4 m of this outline, dividing the water, apart from the one at the Ponte San Rocco 27 m east. Ughi’s plan of c. 1729 draws a single deck on this reach, read as the Ponte San Rocco, so this crossing is dated from the register.",
-          "it": "Il catasto del 1808 disegna una strada attraverso il rio de la Frescada entro circa 4 m da questa sagoma, che divide l’acqua, distinta da quella del ponte San Rocco 27 m a est. La pianta di Ughi del 1729 circa disegna un solo impalcato su questo tratto, letto come il ponte San Rocco, perciò questo passaggio è datato dal catasto."
+          "en": "Ughi’s plan of c. 1729 draws two decks on this reach of the Rio della Frescada, south-east of the Scuola di S. Rocco, about 32 m apart. Matched to the 1808 register’s two streets across the canal, the western deck is this crossing and the eastern the Ponte San Rocco 27 m east, identified by the canal and the streets at their ends, not by position. The 1808 register also draws a street across the canal here.",
+          "it": "La pianta di Ughi del 1729 circa disegna due impalcati su questo tratto del rio de la Frescada, a sud-est della Scuola di S. Rocco, a circa 32 m l’uno dall’altro. Abbinato alle due strade del catasto del 1808 attraverso il rio, l’impalcato occidentale è questo passaggio e quello orientale il ponte San Rocco 27 m a est, identificati dal rio e dalle calli alle loro estremità, non dalla posizione. Anche il catasto del 1808 disegna qui una strada attraverso il rio."
         }
       },
       "last": null,
       "forms": [
         {
-          "from": 1808,
+          "from": 1729,
           "to": 1850,
           "material": "stone",
           "profile": "arched",
@@ -466,7 +466,7 @@
         }
       ],
       "seen": {
-        "c1729": "unclear",
+        "c1729": true,
         "1846": null,
         "c1863": "unclear",
         "c1886": null,
@@ -478,8 +478,8 @@
         "position": {
           "grade": "B",
           "reason": {
-            "en": "The 1808 register draws a street across this canal here, which identifies the crossing. It is drawn on the present-day outline, since the register’s authors report bridges as less accurate than the parcels.",
-            "it": "Il catasto del 1808 disegna qui una strada attraverso questo rio, che identifica il passaggio. È disegnato sulla sagoma attuale, perché gli autori del catasto indicano i ponti come meno precisi delle particelle."
+            "en": "Ughi’s plan shows a bridge on this canal between these quays. It is drawn on the present-day outline, since the plan’s registration (90% of held-out points within 68 m) identifies the crossing but does not place it.",
+            "it": "La pianta di Ughi mostra un ponte su questo rio tra queste fondamenta. È disegnato sulla sagoma attuale, perché la georeferenziazione della pianta (90% dei punti di controllo entro 68 m) identifica il passaggio ma non lo colloca."
           }
         },
         "footprint": {
@@ -2064,19 +2064,19 @@
         45.434889
       ],
       "first": {
-        "year": 1808,
+        "year": 1729,
         "bound": "by",
-        "source": "epfl-1808",
+        "source": "c1729",
         "grade": "B",
         "reading": {
-          "en": "The 1808 register draws a street across the Rio di Santa Maria Maggiore on this outline, dividing the water; Ughi’s plan of c. 1729 draws the convent gardens of S. Maria Maggiore here and no bridge, so the crossing is dated from the register.",
-          "it": "Il catasto del 1808 disegna su questa sagoma una strada attraverso il rio di Santa Maria Maggiore, che divide l’acqua; la pianta di Ughi del 1729 circa vi disegna i giardini del convento di S. Maria Maggiore e nessun ponte, perciò il passaggio è datato dal catasto."
+          "en": "Ughi’s plan of c. 1729 draws a deck across the mouth of the Rio di S. Maria Maggiore, south of the church and convent of S. Maria Maggiore, which lie on the north bank, and a second deck across the mouth of the Rio del Tintòr about 23 m south. The 1808 register draws a street across the rio mouth here, dividing it from the basin, so the deck is identified by the canal and the streets at its ends, not by position.",
+          "it": "La pianta di Ughi del 1729 circa disegna un impalcato attraverso la bocca del rio di S. Maria Maggiore, a sud della chiesa e del convento di S. Maria Maggiore, che stanno sulla riva nord, e un secondo impalcato sulla bocca del rio del Tintòr circa 23 m più a sud. Il catasto del 1808 disegna qui una strada attraverso la bocca del rio, che la divide dal bacino, perciò l’impalcato è identificato dal rio e dalle calli alle sue estremità, non dalla posizione."
         }
       },
       "last": null,
       "forms": [
         {
-          "from": 1808,
+          "from": 1729,
           "to": 1850,
           "material": "stone",
           "profile": "arched",
@@ -2103,7 +2103,7 @@
         }
       ],
       "seen": {
-        "c1729": "unclear",
+        "c1729": true,
         "1846": null,
         "c1863": "unclear",
         "c1886": null,
@@ -2115,8 +2115,8 @@
         "position": {
           "grade": "B",
           "reason": {
-            "en": "The 1808 register draws a street across this canal here, which identifies the crossing. It is drawn on the present-day outline, since the register’s authors report bridges as less accurate than the parcels.",
-            "it": "Il catasto del 1808 disegna qui una strada attraverso questo rio, che identifica il passaggio. È disegnato sulla sagoma attuale, perché gli autori del catasto indicano i ponti come meno precisi delle particelle."
+            "en": "Ughi’s plan shows a bridge on this canal between these quays. It is drawn on the present-day outline, since the plan’s registration (90% of held-out points within 68 m) identifies the crossing but does not place it.",
+            "it": "La pianta di Ughi mostra un ponte su questo rio tra queste fondamenta. È disegnato sulla sagoma attuale, perché la georeferenziazione della pianta (90% dei punti di controllo entro 68 m) identifica il passaggio ma non lo colloca."
           }
         },
         "footprint": {
