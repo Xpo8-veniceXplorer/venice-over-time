@@ -13,6 +13,300 @@
   "record": "/reviews/district-audits/sant-erasmo-c1600-independent.json",
   "reviewedHead": "9948fb00f480c2f83c6d0e21bd46310bfb43b5af",
   "bakedHead": "78c52afb44ff9ce3db64b4ec4cb864aeb2a20427",
+  "rechecks": [
+    {
+      "round": 2,
+      "reviewer": "Independent island re-check (Claude Opus 5.5)",
+      "date": "2026-12-12",
+      "reviewedHead": "9948fb00f480c2f83c6d0e21bd46310bfb43b5af",
+      "bakedHead": "78c52afb44ff9ce3db64b4ec4cb864aeb2a20427",
+      "earlierHead": "7eb2636d8b32868adbc471d2c1f1999437d4ce30",
+      "earlierRecordCommit": "2bb30c52e18c15d1ddda6f30b961cd6011a96ed7",
+      "method": {
+        "en": "Second and final round, under the plan’s rule “fix what failed, not the batch”: only the features that failed at 7eb2636d8 and the features the builder changed since were re-checked; the rest of the earlier sample stands. Each card was read at the reviewed head through featureEvidence and the reader’s featureCard in both languages; walls were decoded from the z16 tiles at slot 0.5; inherited findings were tested against the coordinator’s three conditions by comparing the 1500, c. 1600 and c. 1729 inputs, shore tiles and views. The 2% threshold is measured against the attributes sampled at 7eb2636d8.",
+        "it": "Secondo e ultimo giro, secondo la regola del piano «correggere ciò che è fallito, non il lotto»: sono stati riverificati solo gli elementi falliti a 7eb2636d8 e quelli modificati in seguito; il resto del campione precedente resta valido. Ogni scheda è stata letta alla revisione esaminata con featureEvidence e con featureCard del lettore in entrambe le lingue; i muri sono stati decodificati dai tasselli z16 alla posizione 0,5; i rilievi ereditati sono stati confrontati con le tre condizioni del coordinatore, paragonando dati, tasselli di riva e viste del 1500, del 1600 circa e del 1729 circa. La soglia del 2% è misurata sugli attributi campionati a 7eb2636d8."
+      },
+      "ruling": {
+        "en": "Coordinator ruling on inherited problems: an observation, not a c. 1600 failure, when it appears identically in the 1500 and c. 1729 island editions, comes from shared base or island data whose fix would change those editions, and is recorded as an open question and noted on the c. 1600 card.",
+        "it": "Decisione del coordinatore sui problemi ereditati: un’osservazione, non un errore del 1600 circa, quando compare identico nelle edizioni insulari del 1500 e del 1729 circa, deriva da dati di base o insulari condivisi la cui correzione cambierebbe quelle edizioni, ed è registrato come questione aperta e indicato nella scheda del 1600 circa."
+      },
+      "items": [
+        {
+          "id": "sant-erasmo-certosa-marina-flats",
+          "attribute": "date",
+          "earlier": "failed",
+          "outcome": "inherited",
+          "finding": {
+            "en": "Unchanged in the scene, and it now meets all three conditions of the ruling. The surface has the same geometry and the same D grades in the 1500 and c. 1729 inputs of research/data/islands/sant-erasmo.json, and the revisions draw one polygon in every edition to 1997. Dating or removing it changes all of them. The gap sant-erasmo-build-certosa-flats records it, and the c. 1600 card and area card name it in both languages.",
+            "it": "Invariato nella scena, ora soddisfa le tre condizioni della decisione. La superficie ha la stessa geometria e gli stessi gradi D nei dati del 1500 e del 1729 circa di research/data/islands/sant-erasmo.json, e le revisioni disegnano un solo poligono in ogni edizione fino al 1997. Datarla o toglierla le cambia tutte. La lacuna sant-erasmo-build-certosa-flats la registra, e la scheda del 1600 circa e quella dell’area la citano in entrambe le lingue."
+          },
+          "evidence": [
+            "research/data/islands/sant-erasmo.json, editions.1500 and editions.c1729, certosa-marina-flats",
+            "public/city/revisions.geojson, sant-erasmo-certosa-marina-flats",
+            "research/directory/gaps/islands-sant-erasmo-build.json, sant-erasmo-build-certosa-flats",
+            "sant-erasmo-c1600-certosa.jpg",
+            "sant-erasmo-1500-certosa.jpg",
+            "sant-erasmo-c1729-certosa.jpg"
+          ]
+        },
+        {
+          "id": "sant-erasmo-lazzaretto-nuovo",
+          "attribute": "date",
+          "earlier": "failed",
+          "outcome": "passed",
+          "finding": {
+            "en": "Fixed. The c. 1600 locator note says the Tezon Grande’s merchants’ inscriptions of 1593 show it standing by then and that it stands in c. 1600 as its own model; c. 1729 keeps its own note. Position and date C, the rest N. English and Italian agree.",
+            "it": "Corretto. La nota del localizzatore del 1600 circa dice che le iscrizioni di mercanti del 1593 mostrano il Tezon Grande in piedi entro quella data e che nel 1600 circa è disegnato come modello proprio; il 1729 circa mantiene la propria nota. Posizione e data C, il resto N. Inglese e italiano concordano."
+          },
+          "evidence": [
+            "src/island-evidence.js, c1600SurfaceNotes",
+            "src/city-evidence.js, featureEvidence"
+          ]
+        },
+        {
+          "id": "se-old-church",
+          "attribute": "date",
+          "earlier": "failed",
+          "outcome": "passed",
+          "finding": {
+            "en": "Fixed. The reason now has the church rebuilt in 1120 and pulled down in the early nineteenth century, in 1813 after Crovato as Wikipedia reports him, so it stood in 1600. The locator card and the area card say the same. English and Italian agree.",
+            "it": "Corretto. La motivazione dice ora la chiesa ricostruita nel 1120 e demolita ai primi dell’Ottocento, nel 1813 secondo Crovato come lo riporta Wikipedia, perciò esisteva nel 1600. La scheda del localizzatore e quella dell’area dicono lo stesso. Inglese e italiano concordano."
+          },
+          "evidence": [
+            "research/data/period-city/c1600-build.json, islands.events.sant-erasmo.se-old-church",
+            "sant-erasmo-old-parish-church card"
+          ]
+        },
+        {
+          "id": "sant-erasmo/c1600 area note",
+          "attribute": "date",
+          "earlier": "changed",
+          "outcome": "passed",
+          "finding": {
+            "en": "The area has a c. 1600 note of its own: the fort of 1570–71 without the lunette of 1646–1650, the Tezon Grande, the three locators, the held farms and the D placeholders of the seaward shore and the Certosa flats with their open question. English and Italian agree.",
+            "it": "L’area ha una nota propria del 1600 circa: il forte del 1570–71 senza la lunetta del 1646–1650, il Tezon Grande, i tre localizzatori, le case coloniche sospese e i segnaposto D della riva verso il mare e delle barene della Certosa con la loro questione aperta. Inglese e italiano concordano."
+          },
+          "evidence": [
+            "src/island-evidence.js, c1600Notes.sant-erasmo"
+          ]
+        }
+      ],
+      "audit": {
+        "attributesChecked": 51,
+        "remainingFailures": 0,
+        "failureRate": 0.0,
+        "threshold": 0.02,
+        "measuredAgainst": "the attributes sampled at 7eb2636d8"
+      },
+      "observations": [
+        {
+          "en": "Nit for the author: the gap sant-erasmo-build-certosa-flats lists 1500, c. 1729 and the editions to 1997 but not sant-erasmo/c1600, which the card cites. Add it.",
+          "it": "Dettaglio per l’autore: la lacuna sant-erasmo-build-certosa-flats elenca il 1500, il 1729 circa e le edizioni fino al 1997 ma non sant-erasmo/c1600, che la scheda cita. Aggiungerlo."
+        },
+        {
+          "en": "No wall stands in the area at slot 0.5, so the edition-wide wall-card change does not apply here.",
+          "it": "Nell’area nessun muro sta alla posizione 0,5, perciò la modifica delle schede dei muri non vi si applica."
+        }
+      ],
+      "visual": {
+        "browser": "Headless Chromium 159.0.8154.6",
+        "viewport": {
+          "width": 1280,
+          "height": 800
+        },
+        "editionSlot": 0.5,
+        "fixedCameras": [
+          {
+            "approach": "overview",
+            "camera": {
+              "center": [
+                12.404,
+                45.453
+              ],
+              "zoom": 13.9,
+              "pitch": 35,
+              "bearing": 0
+            },
+            "file": "sant-erasmo-c1600-overview.jpg"
+          },
+          {
+            "approach": "boundary",
+            "camera": {
+              "center": [
+                12.368,
+                45.4305
+              ],
+              "zoom": 15.6,
+              "pitch": 60,
+              "bearing": 50
+            },
+            "file": "sant-erasmo-c1600-boundary.jpg"
+          },
+          {
+            "approach": "landmark orbit 1",
+            "camera": {
+              "center": [
+                12.41038,
+                45.45904
+              ],
+              "zoom": 17.2,
+              "pitch": 58,
+              "bearing": 40
+            },
+            "file": "sant-erasmo-c1600-orbit-1.jpg"
+          },
+          {
+            "approach": "landmark orbit 2",
+            "camera": {
+              "center": [
+                12.41038,
+                45.45904
+              ],
+              "zoom": 17.2,
+              "pitch": 58,
+              "bearing": 160
+            },
+            "file": "sant-erasmo-c1600-orbit-2.jpg"
+          },
+          {
+            "approach": "landmark orbit 3",
+            "camera": {
+              "center": [
+                12.41038,
+                45.45904
+              ],
+              "zoom": 17.2,
+              "pitch": 58,
+              "bearing": 280
+            },
+            "file": "sant-erasmo-c1600-orbit-3.jpg"
+          }
+        ],
+        "additionalViews": [
+          "sant-erasmo-c1600-certosa.jpg",
+          "sant-erasmo-1500-certosa.jpg",
+          "sant-erasmo-c1729-certosa.jpg"
+        ],
+        "consoleErrors": [],
+        "pageErrors": [],
+        "httpErrors": [],
+        "note": {
+          "en": "The fixed cameras show the same scene as at 7eb2636d8. The curved Certosa breakwater is land at 1500, c. 1600 and c. 1729 alike.",
+          "it": "Le inquadrature fisse mostrano la stessa scena di 7eb2636d8. Il frangiflutti curvo della Certosa è terra nel 1500, nel 1600 circa e nel 1729 circa allo stesso modo."
+        }
+      }
+    },
+    {
+      "run": "sant-erasmo-c1600-recheck-134d5e6c",
+      "round": 2,
+      "date": "2026-12-12",
+      "reviewer": "Independent final re-check · Sant'Erasmo (Claude Opus 5.5)",
+      "reviewedHead": "134d5e6c42ee08fab85c3b0b5b8856efd9b8bd00",
+      "previousHead": "adf427dcb53ecbbfe84df50d80750e6cc2eb82f6",
+      "bakedHead": "068840ddd9d5971b452f5dfef6ce586cb6f37fc5",
+      "commitsReviewed": [
+        "9055741ce",
+        "3432604c1",
+        "068840ddd"
+      ],
+      "status": "passed",
+      "method": {
+        "en": "Re-check of the features that changed since the review of adf427dcb only, under the plan’s rule to fix what failed, not the batch; the rest of the sample stands, with no fresh draw. I read the diffs of adf427dcb..134d5e6c4 (9055741ce, a9e7bcc92, 3432604c1, 7c6224fbe, cf21a0856 and the re-bake 068840ddd) and compared the two bakes: the Sant’Erasmo input and its features in public/city/revisions.geojson, every z16 wall, roof and ridge feature on the area’s ground (976 walls, 974 roofs, 328 ridges), the shore lines of the z12–z14 shore tiles, the roofscape chunks over the area, the island stock and the evidence records the tiles point to. I measured the breakwater and the Sant’Andrea surfaces against OpenStreetMap ways 793222645 and 959080484 and the keep’s survey footprint, rendered every changed card through featureEvidence and the reader’s featureCard in English and Italian at both heads, read the Wikipedia article on the fort, checked two OpenStreetMap ways through the API, and viewed a local production build in headless Chromium.",
+        "it": "Riverifica dei soli elementi cambiati dopo la verifica di adf427dcb, secondo la regola del piano di correggere ciò che non ha superato la verifica e non l’intero lotto; il resto del campione resta valido, senza nuova estrazione. Ho letto le differenze di adf427dcb..134d5e6c4 (9055741ce, a9e7bcc92, 3432604c1, 7c6224fbe, cf21a0856 e la rigenerazione 068840ddd) e confrontato le due rigenerazioni: i dati di Sant’Erasmo e i loro elementi in public/city/revisions.geojson, ogni elemento z16 di muro, tetto e colmo sul suolo dell’area (976 muri, 974 tetti, 328 colmi), le linee di riva delle tessere di riva z12–z14, i blocchi dei tetti sopra l’area, lo stock insulare e i record di evidenza a cui rimandano le tessere. Ho misurato il frangiflutti e le superfici di Sant’Andrea sugli elementi OpenStreetMap 793222645 e 959080484 e sull’impronta di rilievo del mastio, generato con featureEvidence e con featureCard del lettore ogni scheda cambiata in inglese e in italiano a entrambi i commit, letto la voce di Wikipedia sul forte, verificato due elementi OpenStreetMap tramite l’API ed esaminato una build di produzione locale con Chromium headless."
+      },
+      "results": [
+        {
+          "feature": "sant-erasmo-certosa-breakwater",
+          "attribute": "date",
+          "decision": "pass",
+          "finding": {
+            "en": "Resolved. The finding the last round left as inherited no longer holds: c. 1600 builds back from c. 1729, and the revision draws the breakwater as water at slots 0.5–1, as research/data/period-city/c1600-cards.json lists it (water, 0.5, 1). The flats keep the pre-1997 note and D. The card for each reads the same as c. 1729’s in both languages, and the Certosa and crossing views show open water where the arc stood.",
+            "it": "Risolto. Il rilievo che il giro precedente aveva lasciato come ereditato non vale più: il 1600 circa è ricostruito a ritroso dal 1729 circa, e la revisione disegna il frangiflutti come acqua alle posizioni 0,5–1, come lo elenca research/data/period-city/c1600-cards.json (water, 0.5, 1). Le barene mantengono la nota anteriore al 1997 e il grado D. La scheda di ciascuno è uguale a quella del 1729 circa in entrambe le lingue, e le viste della Certosa e di attraversamento mostrano acqua aperta dove stava l’arco."
+          },
+          "evidence": [
+            "public/city/revisions.geojson, sant-erasmo-certosa-breakwater 0.5–1",
+            "research/data/period-city/c1600-cards.json, surfaces",
+            "sant-erasmo-c1600-certosa.jpg",
+            "sant-erasmo-c1600-boundary.jpg"
+          ]
+        },
+        {
+          "feature": "area note",
+          "attribute": "date",
+          "decision": "pass",
+          "finding": {
+            "en": "3432604c1 changes the c. 1600 note in src/island-evidence.js to say the Certosa’s north-west flats are a D placeholder and the breakwater beside them is water, because no source dates it before 1997 (open question sant-erasmo-build-certosa-flats). The Italian matches. Nothing else in the note changed.",
+            "it": "3432604c1 cambia la nota del 1600 circa in src/island-evidence.js per dire che le barene a nord-ovest della Certosa sono un segnaposto D e che il frangiflutti accanto è acqua, perché nessuna fonte lo data prima del 1997 (questione aperta sant-erasmo-build-certosa-flats). L’italiano corrisponde. Nient’altro nella nota è cambiato."
+          },
+          "evidence": [
+            "src/island-evidence.js, c1600Notes sant-erasmo"
+          ]
+        },
+        {
+          "feature": "sant-erasmo-lazzaretto-nuovo, forte-sant-andrea",
+          "attribute": "date",
+          "decision": "pass",
+          "finding": {
+            "en": "Unchanged at c. 1600: the locator keeps its own c. 1600 note and the fort’s card already named the lunette. The two new 1500 sources appear among the locator’s citations, as on every surface card.",
+            "it": "Invariati nel 1600 circa: il localizzatore mantiene la propria nota del 1600 circa e la scheda del forte nominava già la lunetta. Le due nuove fonti del 1500 compaiono fra le citazioni del localizzatore, come su ogni scheda di superficie."
+          },
+          "evidence": [
+            "src/island-evidence.js, c1600SurfaceNotes",
+            "src/sant-andrea-fort-evidence.js"
+          ]
+        }
+      ],
+      "remainingFailures": [],
+      "nits": [
+        {
+          "id": "SE-R2-N-bunkerarcheo",
+          "record": "src/sant-andrea-fort-evidence.js, visentini-view and the c. 1600 record: date row",
+          "finding": {
+            "en": "The date row names Bunkerarcheo’s dating of the lunette to 1646–1650, but its sources list only Visentini, Wikipedia and Molmenti and Mantovani. Bunkerarcheo is registered in research/directory/sources/islands-sant-erasmo.json but not linked from the card.",
+            "it": "La riga della data cita la datazione di Bunkerarcheo della lunetta al 1646–1650, ma le sue fonti elencano solo Visentini, Wikipedia e Molmenti e Mantovani. Bunkerarcheo è registrato in research/directory/sources/islands-sant-erasmo.json ma la scheda non lo collega."
+          },
+          "fix": {
+            "en": "Add the Bunkerarcheo source to the date row’s sourceIds in c. 1600 and c. 1729.",
+            "it": "Aggiungere la fonte Bunkerarcheo ai sourceIds della riga della data nel 1600 circa e nel 1729 circa."
+          }
+        },
+        {
+          "id": "SE-R2-N-cites",
+          "record": "src/island-evidence.js, islandSurfaceRevisions",
+          "finding": {
+            "en": "Carried from the review, not changed by these commits: each surface’s card cites under every attribute all the sources of the area’s entries. The two sources 9055741ce adds for the 1500 islet, OpenStreetMap way 959080484 and the Edifici del Veneto layer, now appear on every Sant’Erasmo surface card of every edition.",
+            "it": "Ripreso dalla verifica, non cambiato da questi commit: la scheda di ogni superficie cita sotto ogni attributo tutte le fonti delle voci dell’area. Le due fonti che 9055741ce aggiunge per l’isolotto del 1500, l’elemento OpenStreetMap 959080484 e lo strato Edifici del Veneto, compaiono ora su ogni scheda di superficie di Sant’Erasmo in ogni edizione."
+          },
+          "fix": {
+            "en": "Cite each surface’s own sources per attribute.",
+            "it": "Citare per ogni attributo le fonti proprie di ciascuna superficie."
+          }
+        }
+      ],
+      "visual": {
+        "browser": "Chromium 159.0.8154.6 headless via Playwright 1.65.1",
+        "viewport": {
+          "width": 1280,
+          "height": 800
+        },
+        "server": "npx vite preview on 127.0.0.1:4323 over npm run build at 134d5e6c4",
+        "pageLoads": 15,
+        "consoleErrors": 0,
+        "pageErrors": 0,
+        "failedRequests": 0,
+        "externalRequests": 0,
+        "cameraPaths": [
+          "/?era=c1600&place=arsenale&view=3d&cam=12.372%2C45.435%2C15.8%2C50%2C0",
+          "/?era=c1600&place=arsenale&view=3d&cam=12.368%2C45.4305%2C15.6%2C60%2C50"
+        ],
+        "note": {
+          "en": "The Certosa and crossing views show open water where the curved breakwater stood and the flats as land, as at c. 1729. No console error, page error, failed request or request outside the local server in any of the 15 page loads. Screenshots stayed outside the checkout.",
+          "it": "Le viste della Certosa e di attraversamento mostrano acqua aperta dove stava il frangiflutti curvo e le barene come terra, come nel 1729 circa. Nessun errore di console o di pagina, nessuna richiesta fallita o esterna al server locale in alcuno dei 15 caricamenti. Le schermate sono rimaste fuori dalla copia di lavoro."
+        }
+      },
+      "decision": "passed"
+    }
+  ],
   "method": {
     "en": "One independent pass on the pinned, re-baked head. Decoded z16 walls at slot 0.5, deduplicated by building_id, and took the first 12 ordinary IDs in the SHA-256 order of auditPlan, or the entire population if smaller. Checked dated surfaces, event decisions and each landmark’s placement, plan, height, roof, appearance and date against its citations and geometry. Compared English and Italian in the area, feature and event evidence. Inspected the fixed overview, boundary and three landmark orbits and the listed close checks in a local production build in headless Chromium.",
     "it": "Un solo passaggio indipendente sulla revisione fissata, dopo la rigenerazione. Sono stati decodificati i muri z16 alla posizione 0,5, eliminati i duplicati per building_id e selezionati i primi 12 ID ordinari nell’ordine SHA-256 di auditPlan, o l’intera popolazione se inferiore. Superfici datate, decisioni sugli eventi e posizione, pianta, altezza, tetto, aspetto e data di ogni monumento sono stati verificati rispetto alle fonti e alla geometria. Sono stati confrontati inglese e italiano nelle schede di area, degli elementi e degli eventi. Le viste fisse d’insieme, di confine e le tre orbite, con le viste ravvicinate indicate, sono state verificate nella build di produzione locale con Chromium headless."
@@ -403,187 +697,5 @@
       "it": "Approvato alla riverifica. Il localizzatore del Lazzaretto Nuovo e la decisione sulla vecchia chiesa danno ora la cronologia corretta. Frangiflutti e barene della Certosa sono lo stesso segnaposto D nel 1500 e nel 1729 circa e sono una questione aperta citata nella scheda."
     },
     "record": "/reviews/district-audits/sant-erasmo-c1600-independent.json"
-  },
-  "rechecks": {
-    "round": 2,
-    "reviewer": "Independent island re-check (Claude Opus 5.5)",
-    "date": "2026-12-12",
-    "reviewedHead": "9948fb00f480c2f83c6d0e21bd46310bfb43b5af",
-    "bakedHead": "78c52afb44ff9ce3db64b4ec4cb864aeb2a20427",
-    "earlierHead": "7eb2636d8b32868adbc471d2c1f1999437d4ce30",
-    "earlierRecordCommit": "2bb30c52e18c15d1ddda6f30b961cd6011a96ed7",
-    "method": {
-      "en": "Second and final round, under the plan’s rule “fix what failed, not the batch”: only the features that failed at 7eb2636d8 and the features the builder changed since were re-checked; the rest of the earlier sample stands. Each card was read at the reviewed head through featureEvidence and the reader’s featureCard in both languages; walls were decoded from the z16 tiles at slot 0.5; inherited findings were tested against the coordinator’s three conditions by comparing the 1500, c. 1600 and c. 1729 inputs, shore tiles and views. The 2% threshold is measured against the attributes sampled at 7eb2636d8.",
-      "it": "Secondo e ultimo giro, secondo la regola del piano «correggere ciò che è fallito, non il lotto»: sono stati riverificati solo gli elementi falliti a 7eb2636d8 e quelli modificati in seguito; il resto del campione precedente resta valido. Ogni scheda è stata letta alla revisione esaminata con featureEvidence e con featureCard del lettore in entrambe le lingue; i muri sono stati decodificati dai tasselli z16 alla posizione 0,5; i rilievi ereditati sono stati confrontati con le tre condizioni del coordinatore, paragonando dati, tasselli di riva e viste del 1500, del 1600 circa e del 1729 circa. La soglia del 2% è misurata sugli attributi campionati a 7eb2636d8."
-    },
-    "ruling": {
-      "en": "Coordinator ruling on inherited problems: an observation, not a c. 1600 failure, when it appears identically in the 1500 and c. 1729 island editions, comes from shared base or island data whose fix would change those editions, and is recorded as an open question and noted on the c. 1600 card.",
-      "it": "Decisione del coordinatore sui problemi ereditati: un’osservazione, non un errore del 1600 circa, quando compare identico nelle edizioni insulari del 1500 e del 1729 circa, deriva da dati di base o insulari condivisi la cui correzione cambierebbe quelle edizioni, ed è registrato come questione aperta e indicato nella scheda del 1600 circa."
-    },
-    "items": [
-      {
-        "id": "sant-erasmo-certosa-marina-flats",
-        "attribute": "date",
-        "earlier": "failed",
-        "outcome": "inherited",
-        "finding": {
-          "en": "Unchanged in the scene, and it now meets all three conditions of the ruling. The surface has the same geometry and the same D grades in the 1500 and c. 1729 inputs of research/data/islands/sant-erasmo.json, and the revisions draw one polygon in every edition to 1997. Dating or removing it changes all of them. The gap sant-erasmo-build-certosa-flats records it, and the c. 1600 card and area card name it in both languages.",
-          "it": "Invariato nella scena, ora soddisfa le tre condizioni della decisione. La superficie ha la stessa geometria e gli stessi gradi D nei dati del 1500 e del 1729 circa di research/data/islands/sant-erasmo.json, e le revisioni disegnano un solo poligono in ogni edizione fino al 1997. Datarla o toglierla le cambia tutte. La lacuna sant-erasmo-build-certosa-flats la registra, e la scheda del 1600 circa e quella dell’area la citano in entrambe le lingue."
-        },
-        "evidence": [
-          "research/data/islands/sant-erasmo.json, editions.1500 and editions.c1729, certosa-marina-flats",
-          "public/city/revisions.geojson, sant-erasmo-certosa-marina-flats",
-          "research/directory/gaps/islands-sant-erasmo-build.json, sant-erasmo-build-certosa-flats",
-          "sant-erasmo-c1600-certosa.jpg",
-          "sant-erasmo-1500-certosa.jpg",
-          "sant-erasmo-c1729-certosa.jpg"
-        ]
-      },
-      {
-        "id": "sant-erasmo-lazzaretto-nuovo",
-        "attribute": "date",
-        "earlier": "failed",
-        "outcome": "passed",
-        "finding": {
-          "en": "Fixed. The c. 1600 locator note says the Tezon Grande’s merchants’ inscriptions of 1593 show it standing by then and that it stands in c. 1600 as its own model; c. 1729 keeps its own note. Position and date C, the rest N. English and Italian agree.",
-          "it": "Corretto. La nota del localizzatore del 1600 circa dice che le iscrizioni di mercanti del 1593 mostrano il Tezon Grande in piedi entro quella data e che nel 1600 circa è disegnato come modello proprio; il 1729 circa mantiene la propria nota. Posizione e data C, il resto N. Inglese e italiano concordano."
-        },
-        "evidence": [
-          "src/island-evidence.js, c1600SurfaceNotes",
-          "src/city-evidence.js, featureEvidence"
-        ]
-      },
-      {
-        "id": "se-old-church",
-        "attribute": "date",
-        "earlier": "failed",
-        "outcome": "passed",
-        "finding": {
-          "en": "Fixed. The reason now has the church rebuilt in 1120 and pulled down in the early nineteenth century, in 1813 after Crovato as Wikipedia reports him, so it stood in 1600. The locator card and the area card say the same. English and Italian agree.",
-          "it": "Corretto. La motivazione dice ora la chiesa ricostruita nel 1120 e demolita ai primi dell’Ottocento, nel 1813 secondo Crovato come lo riporta Wikipedia, perciò esisteva nel 1600. La scheda del localizzatore e quella dell’area dicono lo stesso. Inglese e italiano concordano."
-        },
-        "evidence": [
-          "research/data/period-city/c1600-build.json, islands.events.sant-erasmo.se-old-church",
-          "sant-erasmo-old-parish-church card"
-        ]
-      },
-      {
-        "id": "sant-erasmo/c1600 area note",
-        "attribute": "date",
-        "earlier": "changed",
-        "outcome": "passed",
-        "finding": {
-          "en": "The area has a c. 1600 note of its own: the fort of 1570–71 without the lunette of 1646–1650, the Tezon Grande, the three locators, the held farms and the D placeholders of the seaward shore and the Certosa flats with their open question. English and Italian agree.",
-          "it": "L’area ha una nota propria del 1600 circa: il forte del 1570–71 senza la lunetta del 1646–1650, il Tezon Grande, i tre localizzatori, le case coloniche sospese e i segnaposto D della riva verso il mare e delle barene della Certosa con la loro questione aperta. Inglese e italiano concordano."
-        },
-        "evidence": [
-          "src/island-evidence.js, c1600Notes.sant-erasmo"
-        ]
-      }
-    ],
-    "audit": {
-      "attributesChecked": 51,
-      "remainingFailures": 0,
-      "failureRate": 0.0,
-      "threshold": 0.02,
-      "measuredAgainst": "the attributes sampled at 7eb2636d8"
-    },
-    "observations": [
-      {
-        "en": "Nit for the author: the gap sant-erasmo-build-certosa-flats lists 1500, c. 1729 and the editions to 1997 but not sant-erasmo/c1600, which the card cites. Add it.",
-        "it": "Dettaglio per l’autore: la lacuna sant-erasmo-build-certosa-flats elenca il 1500, il 1729 circa e le edizioni fino al 1997 ma non sant-erasmo/c1600, che la scheda cita. Aggiungerlo."
-      },
-      {
-        "en": "No wall stands in the area at slot 0.5, so the edition-wide wall-card change does not apply here.",
-        "it": "Nell’area nessun muro sta alla posizione 0,5, perciò la modifica delle schede dei muri non vi si applica."
-      }
-    ],
-    "visual": {
-      "browser": "Headless Chromium 159.0.8154.6",
-      "viewport": {
-        "width": 1280,
-        "height": 800
-      },
-      "editionSlot": 0.5,
-      "fixedCameras": [
-        {
-          "approach": "overview",
-          "camera": {
-            "center": [
-              12.404,
-              45.453
-            ],
-            "zoom": 13.9,
-            "pitch": 35,
-            "bearing": 0
-          },
-          "file": "sant-erasmo-c1600-overview.jpg"
-        },
-        {
-          "approach": "boundary",
-          "camera": {
-            "center": [
-              12.368,
-              45.4305
-            ],
-            "zoom": 15.6,
-            "pitch": 60,
-            "bearing": 50
-          },
-          "file": "sant-erasmo-c1600-boundary.jpg"
-        },
-        {
-          "approach": "landmark orbit 1",
-          "camera": {
-            "center": [
-              12.41038,
-              45.45904
-            ],
-            "zoom": 17.2,
-            "pitch": 58,
-            "bearing": 40
-          },
-          "file": "sant-erasmo-c1600-orbit-1.jpg"
-        },
-        {
-          "approach": "landmark orbit 2",
-          "camera": {
-            "center": [
-              12.41038,
-              45.45904
-            ],
-            "zoom": 17.2,
-            "pitch": 58,
-            "bearing": 160
-          },
-          "file": "sant-erasmo-c1600-orbit-2.jpg"
-        },
-        {
-          "approach": "landmark orbit 3",
-          "camera": {
-            "center": [
-              12.41038,
-              45.45904
-            ],
-            "zoom": 17.2,
-            "pitch": 58,
-            "bearing": 280
-          },
-          "file": "sant-erasmo-c1600-orbit-3.jpg"
-        }
-      ],
-      "additionalViews": [
-        "sant-erasmo-c1600-certosa.jpg",
-        "sant-erasmo-1500-certosa.jpg",
-        "sant-erasmo-c1729-certosa.jpg"
-      ],
-      "consoleErrors": [],
-      "pageErrors": [],
-      "httpErrors": [],
-      "note": {
-        "en": "The fixed cameras show the same scene as at 7eb2636d8. The curved Certosa breakwater is land at 1500, c. 1600 and c. 1729 alike.",
-        "it": "Le inquadrature fisse mostrano la stessa scena di 7eb2636d8. Il frangiflutti curvo della Certosa è terra nel 1500, nel 1600 circa e nel 1729 circa allo stesso modo."
-      }
-    }
   }
 }
