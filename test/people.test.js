@@ -156,17 +156,14 @@ test('a figure stands its recorded height, a kneeling one lower, and no part rea
   }
 })
 
-test('every position, height and date names its sources; footprint and appearance may rest on reasoning alone', () => {
+test('every graded attribute but the roof names the sources its reasoning rests on', () => {
   for (const id of editions) {
     const data = record(id)
     for (const [key, rule] of Object.entries(data.rules)) assert.ok(rule.position.sourceIds.length, `${id} ${key} position`)
     for (const figure of data.figures) assert.ok(figure.position.sourceIds.length, `${id} ${figure.id} position`)
     for (const [key, activity] of Object.entries(data.activities)) {
-      for (const attribute of ['height', 'date']) assert.ok(activity.grades[attribute].sourceIds.length, `${id} ${key} ${attribute}`)
-      // An uncited footprint or appearance says what was not measured or read.
-      for (const attribute of ['footprint', 'appearance']) {
-        const { reason, sourceIds } = activity.grades[attribute]
-        if (!sourceIds.length) assert.match(reason.en, /not measured|has been read|have been measured|been measured here|illustrative/, `${id} ${key} ${attribute}`)
+      for (const attribute of ['footprint', 'height', 'appearance', 'date']) {
+        assert.ok(activity.grades[attribute].sourceIds.length, `${id} ${key} ${attribute}`)
       }
     }
   }

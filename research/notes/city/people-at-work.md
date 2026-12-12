@@ -24,10 +24,10 @@ The grades follow the [accuracy standard](../../../docs/citywide-3d-delivery-pla
 | Attribute | Grade | Reasoning |
 | --- | --- | --- |
 | Position | B or C | B where a dated view shows the work at that spot; C where a rule places it at an anchor a source dates. The spot and the number at an anchor are a working sample. |
-| Footprint | C | The reach of the body and its load: the yoke, the bale, the cart. None is measured. |
+| Footprint | C | The reach of the body and its load: the yoke, the bale, the cart. None is measured. The grade cites the sources that show the work, which show its loads but not their size. |
 | Height | C | Stature by period, from measured series: medieval central Italy (Giannecchini and Moggi-Cecchi 2008), Italian conscripts born from 1854 to 1980 (Arcaleni 2006; A’Hearn, Peracchi and Vecchi 2009) and adult height by cohort (NCD-RisC 2016). No series measures Venetians. Women are drawn 12 cm shorter than men. |
 | Roof | N | A person has no roof. |
-| Appearance | C | Dress from the nearest dated source of working dress: the trades carved on San Marco's main portal for c. 1200 and c. 1346, Vecellio's costume book of 1590 for 1500 and c. 1600, Zompini's etchings of 1753 and Grevembroch's watercolours for c. 1729. None grades colour B: the sculpture, woodcuts and etchings are colourless and the watercolours are 25 years late, so the colours are illustrative. |
+| Appearance | C | Dress from the nearest dated source of working dress: the trades carved on San Marco's main portal for c. 1200 and c. 1346, Vecellio's costume book of 1590 for 1500 and c. 1600, Zompini's etchings of 1753 and Grevembroch's watercolours for c. 1729. None grades colour B: the sculpture, woodcuts and etchings are colourless and the watercolours are 25 years late, so the colours are illustrative. Before 1200 the dress is undyed wool and linen, as early Venice kept sheep for wool (Fecchio 2023). Where no source of dress at the date has been read, the grade cites the sources of the work and says they do not show its dress. |
 | Date | C | The years the work is recorded in Venice, from secondary sources that report its documents, such as the guilds of the porters. No dated view read shows the work in most editions. |
 
 ### Stature

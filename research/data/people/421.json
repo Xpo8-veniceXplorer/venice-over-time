@@ -15,6 +15,13 @@
       },
       "url": "https://hdl.handle.net/10278/5118007"
     },
+    "fecchio-2023": {
+      "title": {
+        "en": "Fecchio, La risorsa animale agli albori di Venezia urbana, 2023",
+        "it": "Fecchio, La risorsa animale agli albori di Venezia urbana, 2023"
+      },
+      "url": "https://hdl.handle.net/11577/3499594"
+    },
     "stature-medieval": {
       "title": {
         "en": "Giannecchini and Moggi-Cecchi, Stature in archeological samples from central Italy, 2008",
@@ -54,10 +61,14 @@
         "footprint": {
           "grade": "C",
           "reason": {
-            "en": "A bale or sack about 0.4 × 0.35 × 0.55 m carried on the back. The size of the loads has not been measured here. C.",
-            "it": "Una balla o un sacco di circa 0,4 × 0,35 × 0,55 m portato sulla schiena. La misura dei carichi non è stata misurata qui. C."
+            "en": "A bale or sack about 0.4 × 0.35 × 0.55 m carried on the back. The size of the loads has not been measured here. The sources show the work, not the size of its loads and tools, so the size is illustrative. C.",
+            "it": "Una balla o un sacco di circa 0,4 × 0,35 × 0,55 m portato sulla schiena. La misura dei carichi non è stata misurata qui. Le fonti mostrano il lavoro, non la misura dei carichi e degli attrezzi, perciò la misura è indicativa. C."
           },
-          "sourceIds": []
+          "sourceIds": [
+            "altinum-gate",
+            "altinum-waterways",
+            "fecchio-2023"
+          ]
         },
         "height": {
           "grade": "C",
@@ -72,10 +83,12 @@
         "appearance": {
           "grade": "C",
           "reason": {
-            "en": "Plain undyed and earth-dyed wool and linen, as no picture of the lagoon’s people survives from before 900 and none of working dress from these dates has been read. The colours are illustrative. C.",
-            "it": "Lana e lino semplici, grezzi o tinti con terre, perché nessuna immagine degli abitanti della laguna sopravvive da prima del 900 e nessuna di abiti da lavoro di queste date è stata letta. I colori sono indicativi. C."
+            "en": "Plain undyed and earth-dyed wool and linen: early Venice kept sheep by its houses for milk and wool (Fecchio 2023). No picture of the lagoon’s people survives from before 900 and none of working dress from these dates has been read, so the colours are illustrative. C.",
+            "it": "Lana e lino semplici, grezzi o tinti con terre: la prima Venezia teneva pecore accanto alle case per latte e lana (Fecchio 2023). Nessuna immagine degli abitanti della laguna sopravvive da prima del 900 e nessuna di abiti da lavoro di queste date è stata letta, perciò i colori sono indicativi. C."
           },
-          "sourceIds": []
+          "sourceIds": [
+            "fecchio-2023"
+          ]
         },
         "date": {
           "grade": "C",
