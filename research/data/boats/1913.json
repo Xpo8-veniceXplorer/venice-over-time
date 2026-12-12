@@ -190,6 +190,82 @@
       },
       "url": "https://idt2.regione.veneto.it/ortofoto-agea-2024/",
       "date": "2024"
+    },
+    "arras-gondola-1913": {
+      "title": {
+        "en": "Edmund F. Arras, a gondola rowed by two on the Grand Canal before the Grand Hotel (1913), negative",
+        "it": "Edmund F. Arras, una gondola vogata da due sul Canal Grande davanti al Grand Hotel (1913), negativo"
+      },
+      "url": "https://commons.wikimedia.org/wiki/File:Gondola_along_the_Grand_Canal_-_DPLA_-_7c1e16903383a4eb61cc10f30a062b90.jpg",
+      "date": "1913"
+    },
+    "arras-gondola-slide": {
+      "title": {
+        "en": "Edmund F. Arras, the same gondola, coloured lantern slide (1913)",
+        "it": "Edmund F. Arras, la stessa gondola, diapositiva su vetro colorata (1913)"
+      },
+      "url": "https://commons.wikimedia.org/wiki/File:Gondola_along_the_Grand_Canal_-_DPLA_-_495789e8f58488e65d07782ee24322e8.jpg",
+      "date": "1913"
+    },
+    "arras-sunset": {
+      "title": {
+        "en": "Edmund F. Arras, gondolas at sunset, coloured lantern slide (1913)",
+        "it": "Edmund F. Arras, gondole al tramonto, diapositiva su vetro colorata (1913)"
+      },
+      "url": "https://commons.wikimedia.org/wiki/File:Gondolas_at_sunset_-_DPLA_-_53de94213bbe78e8dab496509838da62.jpg",
+      "date": "1913"
+    },
+    "arras-lagoon-gondolas": {
+      "title": {
+        "en": "Edmund F. Arras, San Giorgio Maggiore from the Piazzetta, with gondolas under way (1913)",
+        "it": "Edmund F. Arras, San Giorgio Maggiore dalla Piazzetta, con gondole in navigazione (1913)"
+      },
+      "url": "https://commons.wikimedia.org/wiki/File:Venetian_Lagoon_-_DPLA_-_e243a9924f7e6339c1406e5eb67be05d.jpg",
+      "date": "1913"
+    },
+    "rude-kvety-1913": {
+      "title": {
+        "en": "A wedding procession on the lagoon, Venice, photograph printed in Rudé květy (1913)",
+        "it": "Un corteo nuziale in laguna, Venezia, fotografia pubblicata su Rudé květy (1913)"
+      },
+      "url": "https://commons.wikimedia.org/wiki/File:Svatebn%C3%AD_pr%C5%AFvod_na_lagun%C3%A1ch_(Ben%C3%A1tky,_1913).jpg",
+      "date": "1913"
+    },
+    "maroniez-chioggia": {
+      "title": {
+        "en": "Georges Maroniez, bragozzi with coloured sails at the “Quai Chioggia”, undated autochrome (before 1933)",
+        "it": "Georges Maroniez, bragozzi con vele colorate al «Quai Chioggia», autocromia non datata (prima del 1933)"
+      },
+      "url": "https://commons.wikimedia.org/wiki/File:Fonds_Georges_Maroniez._Plaques_de_verre,_n%C3%A9gatifs_souples,_autochromes,_daguerr%C3%A9otypes,_diapositives,_pris_par_Georges_Maroniez_ou_reproduits_d%27apr%C3%A8s_ses_oeuvres._Bo%C3%AEte_n%C2%B07._Venise._Quai_Chioggia._Bateaux_%C3%A0..._-_btv1b10705747r.jpg"
+    },
+    "penzo-voga": {
+      "title": {
+        "en": "Gilberto Penzo, “Venetian rowing”, veniceboats.com",
+        "it": "Gilberto Penzo, «Voga alla veneta», veniceboats.com"
+      },
+      "url": "https://www.veniceboats.com/it-flotta-barche-voga.htm"
+    },
+    "unioncamere-tramontin": {
+      "title": {
+        "en": "Unioncamere, register of historic firms: Domenico Tramontin & figli",
+        "it": "Unioncamere, registro delle imprese storiche: Domenico Tramontin & figli"
+      },
+      "url": "https://www.unioncamere.gov.it/imprese-storiche/domenico-tramontin-figli-snc-di-elena-ed-elisabetta-tramontin"
+    },
+    "itwiki-gondola": {
+      "title": {
+        "en": "Wikipedia (Italian), Gondola",
+        "it": "Wikipedia, Gondola"
+      },
+      "url": "https://it.wikipedia.org/wiki/Gondola"
+    },
+    "osm": {
+      "title": {
+        "en": "OpenStreetMap, the Grand Canal’s centreline and the Lido landing stages (© OpenStreetMap contributors, ODbL)",
+        "it": "OpenStreetMap, l’asse del Canal Grande e i pontili del Lido (© contributori di OpenStreetMap, ODbL)"
+      },
+      "url": "https://www.openstreetmap.org/copyright",
+      "date": "2026-12-12"
     }
   },
   "types": {
@@ -199,8 +275,8 @@
         "it": "gondola"
       },
       "description": {
-        "en": "The black Venetian passenger boat, rowed standing by one gondolier at the stern. By 1913 its hull was long, narrow and slightly asymmetric.",
-        "it": "La barca nera da passeggeri veneziana, vogata in piedi da un solo gondoliere a poppa. Nel 1913 lo scafo era lungo, stretto e leggermente asimmetrico."
+        "en": "The black Venetian passenger boat, rowed standing by one gondolier at the stern. By 1913 its hull was long, narrow and asymmetric, and its bow carried the toothed iron, the ferro.",
+        "it": "La barca nera da passeggeri veneziana, vogata in piedi da un solo gondoliere a poppa. Nel 1913 lo scafo era lungo, stretto e asimmetrico, e la prua portava il ferro dentato."
       },
       "years": [
         1850,
@@ -211,10 +287,24 @@
         "lengthM": 10.75,
         "beamM": 1.41,
         "freeboardM": 0.3,
-        "bowRiseM": 0.9,
+        "bowRiseM": 0.8,
         "sternRiseM": 0.7,
+        "asymmetryM": 0.24,
+        "bowIron": {
+          "heightM": 0.75
+        },
+        "speedKmh": 4,
+        "crew": [
+          {
+            "at": 0.1,
+            "side": 0.15,
+            "pose": "oar",
+            "oarSide": -1
+          }
+        ],
         "colours": {
-          "hull": "#141414"
+          "hull": "#141414",
+          "crew": "#d8cfbc"
         }
       },
       "grades": {
@@ -231,25 +321,33 @@
         "height": {
           "grade": "C",
           "reason": {
-            "en": "The same table gives a hull depth of 0.48 m. The 0.3 m of freeboard and the raised bow and stern are read from the 1912 autochromes and Arras’s 1913 photographs of the Molo.",
-            "it": "La stessa tavola dà un’altezza di scafo di 0,48 m. Il bordo libero di 0,3 m e la prua e la poppa rialzate sono letti nelle autocromie del 1912 e nelle fotografie del Molo scattate da Arras nel 1913."
+            "en": "The same table gives a hull depth of 0.48 m. The 0.3 m of freeboard is read from the 1912 autochromes and Arras’s 1913 photographs of the Molo. Arras photographed a gondola under way before the Grand Hotel in 1913 from close by: measured against its forward gondolier, who stands about 2.5 m aft of the stem, and allowing for the bow lying nearer the camera, the stem head stands about 1.05–1.15 m above the water and the top of the ferro about 1.6–1.8 m, its teeth running down the face of the stem below the head. The bow is drawn rising 0.8 m, so that the stem head stands 1.1 m above the water, and the ferro 0.75 m tall from its foot set into the stem, its top 1.7 m above the water; the drawn iron keeps one standard form, its teeth higher on the stem than the photograph shows. The stern rises 0.7 m.",
+            "it": "La stessa tavola dà un’altezza di scafo di 0,48 m. Il bordo libero di 0,3 m è letto nelle autocromie del 1912 e nelle fotografie del Molo scattate da Arras nel 1913. Nel 1913 Arras fotografò da vicino una gondola in navigazione davanti al Grand Hotel: misurate rispetto al gondoliere di prua, in piedi circa 2,5 m a poppavia della ruota, e tenendo conto che la prua è più vicina all’obiettivo, la cima della ruota di prua sta a circa 1,05–1,15 m sull’acqua e la cima del ferro a circa 1,6–1,8 m, con i denti che scendono lungo la ruota sotto la cima. La prua è disegnata alzata di 0,8 m, perciò la cima della ruota sta a 1,1 m sull’acqua, e il ferro è alto 0,75 m dal piede infisso nella ruota, con la cima a 1,7 m sull’acqua; il ferro disegnato mantiene una forma unica, con i denti più in alto sulla ruota di quanto mostri la fotografia. La poppa si alza di 0,7 m."
           },
           "sourceIds": [
             "cherini-gondole",
             "kahn-a4012",
-            "arras-molo"
+            "arras-molo",
+            "arras-gondola-1913"
           ]
         },
         "appearance": {
           "grade": "B",
           "reason": {
-            "en": "Léon’s autochromes of October 1912 show the gondolas black, and Baedeker (1913) says they are entirely black.",
-            "it": "Le autocromie di Léon dell’ottobre 1912 mostrano le gondole nere, e il Baedeker (1913) dice che sono interamente nere."
+            "en": "Léon’s autochromes of October 1912 show the gondolas black, and Baedeker (1913) says they are entirely black and calls the heavy indented iron prow, the ferro, the highest part of the craft. Arras’s photograph of a gondola under way in 1913 shows the ferro with six teeth forward and one aft, as it is drawn. The gondolier is drawn in a white shirt, bareheaded and without a sash, as Arras photographs the forward of that gondola’s two gondoliers, and as the coloured lantern slide made from the photograph paints both their shirts; the dark brimmed felt hat that its stern gondolier wears, as do the gondoliers of Arras’s slide at sunset, is not drawn. A man in a striped shirt and a neckerchief, by his dress a gondolier, stands beside a wedding party’s gondola in a photograph printed in Rudé květy in 1913; no source of 1913 read shows a gondolier in a straw hat. The hull is drawn 0.24 m wider to port than to starboard: Cherini, after describing the gondola at the end of the 19th century, credits Domenico Tramontin, whose yard opened in 1884, with making the hull asymmetric, 24 cm off centre, as rowing by two declined, and the register of historic firms says the other builders adopted his changes to the hull. Italian Wikipedia holds that designs of the late 19th century were only slightly asymmetric and that the asymmetry was strongly accentuated only in the early 20th century.",
+            "it": "Le autocromie di Léon dell’ottobre 1912 mostrano le gondole nere, e il Baedeker (1913) dice che sono interamente nere e chiama la pesante prua di ferro dentata, il ferro, la parte più alta della barca. La fotografia di Arras di una gondola in navigazione nel 1913 mostra il ferro con sei denti in avanti e uno indietro, come è disegnato. Il gondoliere è disegnato in camicia bianca, a capo scoperto e senza fascia, come Arras fotografa il primo dei due gondolieri di quella gondola, e come la diapositiva colorata tratta dalla fotografia dipinge le camicie di entrambi; il cappello di feltro scuro a tesa del gondoliere di poppa, portato anche dai gondolieri della diapositiva di Arras al tramonto, non è disegnato. Un uomo in maglia a righe e fazzoletto al collo, a giudicare dall’abito un gondoliere, sta accanto alla gondola di un corteo nuziale in una fotografia pubblicata su Rudé květy nel 1913; nessuna fonte del 1913 fra quelle lette mostra un gondoliere con il cappello di paglia. Lo scafo è disegnato più largo di 0,24 m a sinistra che a destra: Cherini, dopo aver descritto la gondola della fine dell’Ottocento, attribuisce a Domenico Tramontin, il cui squero aprì nel 1884, lo scafo reso asimmetrico, con uno stacco di 24 cm, al decadere della voga a due, e il registro delle imprese storiche dice che gli altri costruttori adottarono le sue modifiche allo scafo. Wikipedia in italiano sostiene che i progetti della fine dell’Ottocento erano solo marginalmente asimmetrici e che l’asimmetria fu accentuata in modo deciso solo all’inizio del Novecento."
           },
           "sourceIds": [
             "kahn-a4012",
             "kahn-a4016",
-            "baedeker-1913"
+            "baedeker-1913",
+            "arras-gondola-1913",
+            "arras-gondola-slide",
+            "arras-sunset",
+            "rude-kvety-1913",
+            "cherini-gondole",
+            "unioncamere-tramontin",
+            "itwiki-gondola"
           ]
         },
         "date": {
@@ -262,6 +360,20 @@
             "kahn-a4012",
             "arras-molo",
             "cherini-gondole"
+          ]
+        },
+        "motion": {
+          "grade": "C",
+          "reason": {
+            "en": "One gondolier, standing on the stern deck and facing the bow, rows with a single oar on a forcola to starboard, the principal Venetian stroke as Penzo describes it and as Arras photographs the stern gondolier of a gondola on the Grand Canal in 1913, his oar running forward on the far, starboard side. Baedeker’s tariff of 1913 hires a gondola with one rower and says one suffices in the town, a second rower costing double, and Arras photographs gondolas under way in 1913 rowed by one gondolier at the stern off San Giorgio and by two on the Grand Canal. Drawn at 4 km/h: Baedeker gives three quarters of an hour by gondola to the Lido, a trip his tariff prices with one rower, and from the Molo to the landing of Santa Maria Elisabetta is about 2.8 km in a straight line and about 3 km by water.",
+            "it": "Un gondoliere, in piedi sulla coperta di poppa e rivolto verso la prua, voga con un solo remo sulla forcola a destra, la voga principale come la descrive Penzo e come Arras fotografa nel 1913 il gondoliere di poppa di una gondola sul Canal Grande, con il remo che corre in avanti sul lato lontano, il destro. La tariffa del Baedeker del 1913 noleggia la gondola con un rematore e dice che uno basta in città, mentre un secondo rematore costa il doppio, e Arras fotografa nel 1913 gondole in navigazione vogate da un gondoliere a poppa davanti a San Giorgio e da due sul Canal Grande. Disegnata a 4 km/h: il Baedeker indica tre quarti d’ora in gondola fino al Lido, un tragitto che la sua tariffa prevede con un rematore, e dal Molo all’approdo di Santa Maria Elisabetta ci sono circa 2,8 km in linea retta e circa 3 km per acqua."
+          },
+          "sourceIds": [
+            "penzo-voga",
+            "baedeker-1913",
+            "arras-lagoon-gondolas",
+            "arras-gondola-1913",
+            "osm"
           ]
         }
       }
@@ -284,8 +396,12 @@
         "lengthM": 10.75,
         "beamM": 1.41,
         "freeboardM": 0.3,
-        "bowRiseM": 0.9,
+        "bowRiseM": 0.8,
         "sternRiseM": 0.7,
+        "asymmetryM": 0.24,
+        "bowIron": {
+          "heightM": 0.75
+        },
         "colours": {
           "hull": "#141414"
         },
@@ -313,22 +429,26 @@
         "height": {
           "grade": "C",
           "reason": {
-            "en": "The felze was not measured. It is drawn 1.05 m above the floor, low over the hull as the 1913 photographs of the Molo show it.",
-            "it": "Il felze non è stato misurato. È disegnato alto 1,05 m sopra il pagliolo, basso sullo scafo come lo mostrano le fotografie del Molo del 1913."
+            "en": "The felze was not measured. It is drawn 1.05 m above the floor, low over the hull as the 1913 photographs of the Molo show it. The hull, the bow and the ferro are as for the open gondola, measured on Arras’s 1913 photograph of a gondola under way: the stem head stands 1.1 m above the water and the ferro’s top 1.7 m.",
+            "it": "Il felze non è stato misurato. È disegnato alto 1,05 m sopra il pagliolo, basso sullo scafo come lo mostrano le fotografie del Molo del 1913. Lo scafo, la prua e il ferro sono come nella gondola scoperta, misurati sulla fotografia di Arras del 1913 di una gondola in navigazione: la cima della ruota di prua sta a 1,1 m sull’acqua e la cima del ferro a 1,7 m."
           },
           "sourceIds": [
             "arras-piazzetta",
-            "arras-molo"
+            "arras-molo",
+            "arras-gondola-1913"
           ]
         },
         "appearance": {
           "grade": "B",
           "reason": {
-            "en": "Baedeker (1913) describes a low covering or cabin, the felze, which may be removed, on gondolas that are entirely black.",
-            "it": "Il Baedeker (1913) descrive una copertura o cabina bassa, il felze, che si può togliere, su gondole interamente nere."
+            "en": "Baedeker (1913) describes a low covering or cabin, the felze, which may be removed, on gondolas that are entirely black. The ferro, with six teeth forward and one aft, and the hull 0.24 m wider to port are as for the open gondola, after Arras’s 1913 photograph and Cherini’s account of Tramontin’s hull.",
+            "it": "Il Baedeker (1913) descrive una copertura o cabina bassa, il felze, che si può togliere, su gondole interamente nere. Il ferro, con sei denti in avanti e uno indietro, e lo scafo più largo di 0,24 m a sinistra sono come nella gondola scoperta, secondo la fotografia di Arras del 1913 e il racconto di Cherini sullo scafo di Tramontin."
           },
           "sourceIds": [
-            "baedeker-1913"
+            "baedeker-1913",
+            "arras-gondola-1913",
+            "cherini-gondole",
+            "unioncamere-tramontin"
           ]
         },
         "date": {
@@ -362,8 +482,18 @@
         "lengthM": 7.6,
         "beamM": 1.47,
         "freeboardM": 0.3,
+        "speedKmh": 4,
+        "crew": [
+          {
+            "at": 0.07,
+            "side": 0.15,
+            "pose": "oar",
+            "oarSide": -1
+          }
+        ],
         "colours": {
-          "hull": "#2a2521"
+          "hull": "#2a2521",
+          "crew": "#d8cfbc"
         }
       },
       "grades": {
@@ -389,15 +519,16 @@
           ]
         },
         "appearance": {
-          "grade": "B",
+          "grade": "C",
           "reason": {
-            "en": "The October 1912 autochromes show small dark boats, tarred or painted black, moored in the rii.",
-            "it": "Le autocromie dell’ottobre 1912 mostrano piccole barche scure, catramate o dipinte di nero, ormeggiate nei rii."
+            "en": "The October 1912 autochromes show small dark boats, tarred or painted black, moored in the rii. The boatman is drawn bareheaded, in a light shirt and without a sash: Arras photographs the man rowing a loaded market boat alone on the Grand Canal in 1913 in a light shirt and a peaked cloth cap; the photograph is black and white, so the shirt’s colour is inferred, and the cap is not drawn.",
+            "it": "Le autocromie dell’ottobre 1912 mostrano piccole barche scure, catramate o dipinte di nero, ormeggiate nei rii. Il barcaiolo è disegnato a capo scoperto, in camicia chiara e senza fascia: Arras fotografa nel 1913 l’uomo che voga da solo una barca del mercato carica sul Canal Grande in camicia chiara e berretto di panno con visiera; la fotografia è in bianco e nero, perciò il colore della camicia è dedotto, e il berretto non è disegnato."
           },
           "sourceIds": [
             "kahn-a4015",
             "kahn-a4017",
-            "kahn-a4018"
+            "kahn-a4018",
+            "arras-market-boat"
           ]
         },
         "date": {
@@ -409,6 +540,19 @@
           "sourceIds": [
             "kahn-a4017",
             "kahn-a4018"
+          ]
+        },
+        "motion": {
+          "grade": "C",
+          "reason": {
+            "en": "One rower standing on the stern deck, facing the bow, with his oar on a forcola to starboard: the single-oared stroke that Penzo describes as the lagoon’s principal one; Arras photographs a man rowing a loaded market boat alone in this way on the Grand Canal in 1913. Drawn at 4 km/h, as the gondola with one rower: no speed of a sandolo was read, and the lighter, shorter hull is taken to go as fast.",
+            "it": "Un vogatore in piedi sulla coperta di poppa, rivolto verso la prua, con il remo sulla forcola a destra: la voga a un solo remo che Penzo descrive come la principale della laguna; Arras fotografa nel 1913 un uomo che voga così da solo una barca del mercato carica sul Canal Grande. Disegnato a 4 km/h, come la gondola con un rematore: non si è letta alcuna velocità del sandolo, e si assume che lo scafo più leggero e corto vada altrettanto veloce."
+          },
+          "sourceIds": [
+            "penzo-voga",
+            "penzo-sandoli",
+            "arras-market-boat",
+            "baedeker-1913"
           ]
         }
       }
@@ -431,8 +575,24 @@
         "lengthM": 10,
         "beamM": 2.6,
         "freeboardM": 0.5,
+        "speedKmh": 3.5,
+        "crew": [
+          {
+            "at": 0.06,
+            "side": 0.2,
+            "pose": "oar",
+            "oarSide": -1
+          },
+          {
+            "at": 0.82,
+            "side": -0.2,
+            "pose": "oar",
+            "oarSide": 1
+          }
+        ],
         "colours": {
-          "hull": "#3a3029"
+          "hull": "#3a3029",
+          "crew": "#d8cfbc"
         }
       },
       "grades": {
@@ -458,14 +618,15 @@
           ]
         },
         "appearance": {
-          "grade": "B",
+          "grade": "C",
           "reason": {
-            "en": "The working boats in the 1912 autochromes of the Rio della Pietà and the Mendicanti are of dark brown, tarred or bare timber.",
-            "it": "Le barche da lavoro nelle autocromie del 1912 del Rio della Pietà e dei Mendicanti sono di legno bruno scuro, catramato o nudo."
+            "en": "The working boats in the 1912 autochromes of the Rio della Pietà and the Mendicanti are of dark brown, tarred or bare timber. The boatmen are drawn bareheaded, in light shirts and without sashes: Arras photographs the man rowing a loaded market boat alone on the Grand Canal in 1913 in a light shirt and a peaked cloth cap; the photograph is black and white, so the shirt’s colour is inferred, and the cap is not drawn.",
+            "it": "Le barche da lavoro nelle autocromie del 1912 del Rio della Pietà e dei Mendicanti sono di legno bruno scuro, catramato o nudo. I barcaioli sono disegnati a capo scoperto, in camicia chiara e senza fascia: Arras fotografa nel 1913 l’uomo che voga da solo una barca del mercato carica sul Canal Grande in camicia chiara e berretto di panno con visiera; la fotografia è in bianco e nero, perciò il colore della camicia è dedotto, e il berretto non è disegnato."
           },
           "sourceIds": [
             "kahn-a4015",
-            "kahn-a4021"
+            "kahn-a4021",
+            "arras-market-boat"
           ]
         },
         "date": {
@@ -477,6 +638,17 @@
           "sourceIds": [
             "kahn-a4015",
             "kahn-a4021",
+            "penzo-cargo-fishing"
+          ]
+        },
+        "motion": {
+          "grade": "D",
+          "reason": {
+            "en": "Rowed by two standing rowers, one on the stern deck with his oar to starboard and one forward with his to port, as Penzo describes rowers on alternate sides; no source read gives the topo’s crew in the city in 1913. Drawn at 3.5 km/h, slower than the gondola for a beamy, loaded hull; no speed was read. It is rowed on open water too, as its mast is not drawn.",
+            "it": "Vogato da due vogatori in piedi, uno sulla coperta di poppa con il remo a destra e uno a prua con il remo a sinistra, come Penzo descrive i vogatori su lati alterni; nessuna fonte letta indica l’equipaggio del topo in città nel 1913. Disegnato a 3,5 km/h, più lento della gondola per uno scafo largo e carico; non si è letta alcuna velocità. È vogato anche sull’acqua aperta, poiché l’albero non è disegnato."
+          },
+          "sourceIds": [
+            "penzo-voga",
             "penzo-cargo-fishing"
           ]
         }
@@ -500,8 +672,24 @@
         "lengthM": 15.5,
         "beamM": 3.6,
         "freeboardM": 0.5,
+        "speedKmh": 2.5,
+        "crew": [
+          {
+            "at": 0.06,
+            "side": 0.2,
+            "pose": "oar",
+            "oarSide": -1
+          },
+          {
+            "at": 0.92,
+            "side": -0.2,
+            "pose": "oar",
+            "oarSide": 1
+          }
+        ],
         "colours": {
-          "hull": "#3b3026"
+          "hull": "#3b3026",
+          "crew": "#d8cfbc"
         }
       },
       "grades": {
@@ -526,13 +714,14 @@
           ]
         },
         "appearance": {
-          "grade": "B",
+          "grade": "C",
           "reason": {
-            "en": "A large covered barge moored in the 1912 autochrome of the Rio dei Mendicanti is of dark tarred timber.",
-            "it": "Una grande barca coperta ormeggiata nell’autocromia del 1912 del Rio dei Mendicanti è di legno scuro catramato."
+            "en": "A large covered barge moored in the 1912 autochrome of the Rio dei Mendicanti is of dark tarred timber. The boatmen are drawn bareheaded, in light shirts and without sashes: Arras photographs the man rowing a loaded market boat alone on the Grand Canal in 1913 in a light shirt and a peaked cloth cap; the photograph is black and white, so the shirt’s colour is inferred, and the cap is not drawn.",
+            "it": "Una grande barca coperta ormeggiata nell’autocromia del 1912 del Rio dei Mendicanti è di legno scuro catramato. I barcaioli sono disegnati a capo scoperto, in camicia chiara e senza fascia: Arras fotografa nel 1913 l’uomo che voga da solo una barca del mercato carica sul Canal Grande in camicia chiara e berretto di panno con visiera; la fotografia è in bianco e nero, perciò il colore della camicia è dedotto, e il berretto non è disegnato."
           },
           "sourceIds": [
-            "kahn-a4021"
+            "kahn-a4021",
+            "arras-market-boat"
           ]
         },
         "date": {
@@ -544,6 +733,18 @@
           "sourceIds": [
             "kahn-a4021",
             "penzo-cargo-fishing",
+            "penzo-peata-model"
+          ]
+        },
+        "motion": {
+          "grade": "D",
+          "reason": {
+            "en": "Rowed by two, as Penzo says the peata generally was: one standing on each end deck, the stern rower’s oar to starboard and the bow rower’s to port. Drawn at 2.5 km/h, a slow walk, for a barge carrying some 37 tonnes like the 370-quintal peata Penzo modelled; no speed was read.",
+            "it": "Vogata da due, come Penzo dice che la peata era condotta in genere: uno in piedi su ciascuna coperta d’estremità, il remo del poppiere a destra e quello del prodiere a sinistra. Disegnata a 2,5 km/h, un passo lento, per una barca che porta circa 37 tonnellate come la peata da 370 quintali modellata da Penzo; non si è letta alcuna velocità."
+          },
+          "sourceIds": [
+            "penzo-cargo-fishing",
+            "penzo-voga",
             "penzo-peata-model"
           ]
         }
@@ -581,9 +782,34 @@
             "yardM": 5
           }
         ],
+        "speedKmh": 6,
+        "crew": [
+          {
+            "at": 0.04,
+            "side": 0,
+            "pose": "helm"
+          },
+          {
+            "at": 0.2,
+            "side": 0.4,
+            "pose": "sit"
+          },
+          {
+            "at": 0.32,
+            "side": 0.45,
+            "pose": "stand"
+          },
+          {
+            "at": 0.72,
+            "side": 0.4,
+            "pose": "stand"
+          }
+        ],
         "colours": {
           "hull": "#2a2622",
-          "rig": "#a0602c"
+          "rig": "#5b4631",
+          "crew": "#d8cfbc",
+          "sail": "#a0602c"
         }
       },
       "grades": {
@@ -610,11 +836,12 @@
         "appearance": {
           "grade": "C",
           "reason": {
-            "en": "The form follows Penzo: two masts with lug sails, drawn furled on their yards. No colour source of 1913 was found; the dark hull and ochre sails are inferred.",
-            "it": "La forma segue Penzo: due alberi con vele al terzo, disegnate serrate sui pennoni. Non si è trovata alcuna fonte a colori del 1913; lo scafo scuro e le vele ocra sono dedotti."
+            "en": "The form follows Penzo: two masts with lug sails, set under way on open water and furled on their yards otherwise, and no bowsprit. No colour source of 1913 was found: the dark hull, the timber spars and the ochre sails are inferred, the sails as an undated autochrome by Georges Maroniez (1865–1933) shows bragozzi at Chioggia under red-brown, ochre and yellow lug sails. The crew is drawn bareheaded, in light shirts and without sashes, also inferred.",
+            "it": "La forma segue Penzo: due alberi con vele al terzo, alzate in navigazione sull’acqua aperta e serrate sui pennoni negli altri casi, e nessun bompresso. Non si è trovata alcuna fonte a colori del 1913: lo scafo scuro, l’alberatura di legno e le vele ocra sono dedotti, le vele come un’autocromia non datata di Georges Maroniez (1865–1933) mostra i bragozzi a Chioggia con vele al terzo rosso bruno, ocra e gialle. L’equipaggio è disegnato a capo scoperto, in camicia chiara e senza fascia, anch’esso dedotto."
           },
           "sourceIds": [
-            "penzo-cargo-fishing"
+            "penzo-cargo-fishing",
+            "maroniez-chioggia"
           ]
         },
         "date": {
@@ -625,6 +852,16 @@
           },
           "sourceIds": [
             "arras-molo"
+          ]
+        },
+        "motion": {
+          "grade": "D",
+          "reason": {
+            "en": "Under sail on open water, with a helmsman at the tiller and three hands, sitting and standing to windward of the set sails. No dated crew list of 1913 was read. Drawn at 6 km/h, about 3 knots in the light airs of the basin; no speed was read.",
+            "it": "Sotto vela sull’acqua aperta, con un timoniere alla barra e tre marinai, seduti e in piedi sopravvento alle vele alzate. Non si è letto alcun ruolo d’equipaggio datato del 1913. Disegnato a 6 km/h, circa 3 nodi nelle brezze leggere del bacino; non si è letta alcuna velocità."
+          },
+          "sourceIds": [
+            "penzo-cargo-fishing"
           ]
         }
       }
@@ -661,9 +898,39 @@
             "yardM": 8
           }
         ],
+        "speedKmh": 6,
+        "crew": [
+          {
+            "at": 0.03,
+            "side": 0,
+            "pose": "helm"
+          },
+          {
+            "at": 0.16,
+            "side": 0.45,
+            "pose": "sit"
+          },
+          {
+            "at": 0.42,
+            "side": 0.4,
+            "pose": "stand"
+          },
+          {
+            "at": 0.5,
+            "side": 0.45,
+            "pose": "stand"
+          },
+          {
+            "at": 0.8,
+            "side": 0.35,
+            "pose": "stand"
+          }
+        ],
         "colours": {
           "hull": "#2b2520",
-          "rig": "#9c5f2e"
+          "rig": "#5b4631",
+          "crew": "#d8cfbc",
+          "sail": "#9c5f2e"
         }
       },
       "grades": {
@@ -680,8 +947,8 @@
         "height": {
           "grade": "C",
           "reason": {
-            "en": "Masts of 16 and 13 m above the water are inferred from the length; no mast was measured.",
-            "it": "Alberi alti 16 e 13 m sopra l’acqua dedotti dalla lunghezza; nessun albero è stato misurato."
+            "en": "Masts of 16 and 13 m above the water are inferred from the length; no mast was measured. The bowsprit Penzo gives the type is drawn running about 5.5 m out beyond the stem.",
+            "it": "Alberi alti 16 e 13 m sopra l’acqua dedotti dalla lunghezza; nessun albero è stato misurato. Il bompresso che Penzo attribuisce al tipo è disegnato sporgente di circa 5,5 m oltre la prua."
           },
           "sourceIds": [
             "penzo-cargo-fishing"
@@ -690,11 +957,12 @@
         "appearance": {
           "grade": "C",
           "reason": {
-            "en": "The form follows Penzo: two masts with lug sails and a bowsprit. No colour source of 1913 was found; the dark hull and ochre sails are inferred.",
-            "it": "La forma segue Penzo: due alberi con vele al terzo e bompresso. Non si è trovata alcuna fonte a colori del 1913; lo scafo scuro e le vele ocra sono dedotti."
+            "en": "The form follows Penzo: two masts with lug sails, set under way on open water and furled otherwise, and a bowsprit, drawn with a stay to the forward mast and no jib, as Penzo names only the lug sails. No colour source of 1913 was found: the dark hull, the timber spars and the ochre sails are inferred, the sails as for the bragozzo, whose red-brown, ochre and yellow lug sails an undated autochrome by Georges Maroniez (1865–1933) shows at Chioggia. The crew is drawn bareheaded, in light shirts and without sashes, also inferred.",
+            "it": "La forma segue Penzo: due alberi con vele al terzo, alzate in navigazione sull’acqua aperta e serrate negli altri casi, e un bompresso, disegnato con uno strallo all’albero di prua e senza fiocco, poiché Penzo nomina solo le vele al terzo. Non si è trovata alcuna fonte a colori del 1913: lo scafo scuro, l’alberatura di legno e le vele ocra sono dedotti, le vele come nel bragozzo, le cui vele al terzo rosso bruno, ocra e gialle sono mostrate a Chioggia da un’autocromia non datata di Georges Maroniez (1865–1933). L’equipaggio è disegnato a capo scoperto, in camicia chiara e senza fascia, anch’esso dedotto."
           },
           "sourceIds": [
-            "penzo-cargo-fishing"
+            "penzo-cargo-fishing",
+            "maroniez-chioggia"
           ]
         },
         "date": {
@@ -705,6 +973,16 @@
           },
           "sourceIds": [
             "arras-molo"
+          ]
+        },
+        "motion": {
+          "grade": "D",
+          "reason": {
+            "en": "Under sail on open water, with a helmsman at the tiller and four hands for the larger coaster, sitting and standing to windward of the set sails. No dated crew list of 1913 was read. Drawn at 6 km/h, about 3 knots in the light airs of the basin; no speed was read.",
+            "it": "Sotto vela sull’acqua aperta, con un timoniere alla barra e quattro marinai per il veliero più grande, seduti e in piedi sopravvento alle vele alzate. Non si è letto alcun ruolo d’equipaggio datato del 1913. Disegnato a 6 km/h, circa 3 nodi nelle brezze leggere del bacino; non si è letta alcuna velocità."
+          },
+          "sourceIds": [
+            "penzo-cargo-fishing"
           ]
         }
       }
@@ -727,6 +1005,43 @@
         "lengthM": 19,
         "beamM": 3.8,
         "freeboardM": 0.8,
+        "speedKmh": 12,
+        "crew": [
+          {
+            "at": 0.66,
+            "side": 0,
+            "pose": "helm"
+          },
+          {
+            "at": 0.72,
+            "side": 0.55,
+            "pose": "stand"
+          },
+          {
+            "at": 0.76,
+            "side": -0.5,
+            "pose": "stand"
+          },
+          {
+            "at": 0.82,
+            "side": 0.25,
+            "pose": "stand"
+          },
+          {
+            "at": 0.86,
+            "side": -0.3,
+            "pose": "stand"
+          },
+          {
+            "at": 0.92,
+            "side": 0.1,
+            "pose": "stand"
+          }
+        ],
+        "colours": {
+          "hull": "#1f1f1f",
+          "crew": "#3a3632"
+        },
         "deckhouses": [
           {
             "from": 0.04,
@@ -750,10 +1065,7 @@
             "diameterM": 0.5,
             "colour": "#1c1c1c"
           }
-        ],
-        "colours": {
-          "hull": "#1f1f1f"
-        }
+        ]
       },
       "grades": {
         "footprint": {
@@ -780,11 +1092,12 @@
         "appearance": {
           "grade": "C",
           "reason": {
-            "en": "Penzo’s photographs of no. 20 show the fully open bow of the Regina Margherita series. No colour source of 1913 was found, so the dark hull and varnished cabin are inferred.",
-            "it": "Le fotografie di Penzo del n. 20 mostrano la prua completamente aperta dei vaporetti della serie Regina Margherita. Non si è trovata alcuna fonte a colori del 1913, perciò lo scafo scuro e la cabina verniciata sono dedotti."
+            "en": "Penzo’s photographs of no. 20 show the fully open bow of the Regina Margherita series. No colour source of 1913 was found, so the dark hull and varnished cabin are inferred; the people aboard are drawn in dark clothes, as Arras photographs the passengers of a gondola in 1913 in dark coats, a tone in a black-and-white photograph.",
+            "it": "Le fotografie di Penzo del n. 20 mostrano la prua completamente aperta dei vaporetti della serie Regina Margherita. Non si è trovata alcuna fonte a colori del 1913, perciò lo scafo scuro e la cabina verniciata sono dedotti; le persone a bordo sono disegnate in abiti scuri, come Arras fotografa nel 1913 i passeggeri di una gondola in cappotti scuri, un tono in una fotografia in bianco e nero."
           },
           "sourceIds": [
-            "penzo-vaporetto-1905"
+            "penzo-vaporetto-1905",
+            "arras-gondola-1913"
           ]
         },
         "date": {
@@ -796,6 +1109,17 @@
           "sourceIds": [
             "baedeker-1913",
             "actv-history"
+          ]
+        },
+        "motion": {
+          "grade": "C",
+          "reason": {
+            "en": "Drawn at 12 km/h, about 6.5 knots. Baedeker (1913) gives the municipal boats a quarter of an hour from the Ponte della Paglia to the Lido at Santa Maria Elisabetta, about 2.8 km in a straight line and about 3 km by water, 11–12 km/h; and 25 minutes from Santa Chiara to San Marco, about 3.6 km along the Grand Canal with ten landings between, which at 12 km/h leaves about 40 seconds at each. A helmsman stands at a wheel just forward of the engine house, where the cabin aft does not block his view; no view read shows where the wheel stood. Five people stand on the open foredeck: passengers, who Baedeker says pay on the piers as they leave the boat, and the purser he mentions on board.",
+            "it": "Disegnato a 12 km/h, circa 6,5 nodi. Il Baedeker (1913) indica per i battelli municipali un quarto d’ora dal Ponte della Paglia al Lido a Santa Maria Elisabetta, circa 2,8 km in linea retta e circa 3 km per acqua, cioè 11–12 km/h; e 25 minuti da Santa Chiara a San Marco, circa 3,6 km lungo il Canal Grande con dieci pontili intermedi, il che a 12 km/h lascia circa 40 secondi per ciascuno. Un timoniere sta a una ruota appena a proravia del locale macchine, dove la cabina di poppa non gli toglie la vista; nessuna veduta letta mostra dove stesse la ruota. Cinque persone stanno in piedi sulla coperta di prua aperta: passeggeri, che secondo il Baedeker pagano ai pontili scendendo dal battello, e il commissario di bordo che egli menziona."
+          },
+          "sourceIds": [
+            "baedeker-1913",
+            "osm"
           ]
         }
       }
