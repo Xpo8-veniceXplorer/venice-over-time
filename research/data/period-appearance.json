@@ -42,6 +42,7 @@
     "c700": "lagoon",
     "c840": "lagoon",
     "c1000": "lagoon",
+    "c1100": "lagoon",
     "c1200": "romanesque",
     "c1346": "gothic",
     "1500": "renaissance",
@@ -1457,6 +1458,11 @@
       ],
       "torcello-cathedral-orseolo": [
         {
+          "eraIds": ["c1100"],
+          "wall": { "value": "masonry", "grade": "C", "sourceIds": ["torcello-orseolo-phases", "torcello-complex-phases"], "note": { "en": "The mass uses masonry as an inference from the standing medieval complex. The fabric, finish and colour of individual walls at this date remain unresolved.", "it": "Il volume usa la muratura per confronto con il complesso medievale conservato. Restano ignoti tessitura, finitura e tinta delle singole pareti alla data rappresentata." } },
+          "roof": { "value": "roman-flanged-roof-tile", "grade": "C", "sourceIds": ["torcello-cathedral-iccd", "torcello-orseolo-phases", "altinum-late-church"], "note": { "en": "The surviving cathedral has curved clay tiles, but the atlas dates the curved tiles of the lagoon’s kilns from 1197, so at c. 1100 the roof is drawn in the reused Roman flanged tiles of the lagoon’s early churches, as at Altinum’s late hall. The covering of 1100 is inferred (C).", "it": "La cattedrale conservata ha coppi, ma l’atlante data i coppi delle fornaci lagunari dal 1197, perciò intorno al 1100 il tetto è reso con le tegole romane ad alette di reimpiego delle prime chiese lagunari, come nell’aula tarda di Altino. Il manto del 1100 è dedotto (C)." } }
+        },
+        {
           "eraIds": [
             "c1200",
             "c1346"
@@ -1980,7 +1986,7 @@
         "roof": { "value": "unspecified", "grade": "D", "sourceIds": ["lorenzoni-ducal-masonry", "muve-old-castle"], "note": { "en": "The top marks the schematic wall height. The original wall head is unknown.", "it": "La sommità indica l’altezza schematica del muro. Il coronamento originario è ignoto." } }
       },
       {
-        "eraIds": ["c1000"],
+        "eraIds": ["c1000", "c1100"],
         "wall": { "value": "masonry", "grade": "C", "sourceIds": ["galli-ducal-exposures", "lorenzoni-ducal-masonry", "muve-old-castle"], "note": { "en": "Galli’s palace-wall exposure provides a local basis for inferring enclosure masonry (C). Galli attributed the rough blocks in the Piazzetta canal wall to the Euganean Hills. The rock type and source of the c. 840 enclosure remain unidentified, so the model shows generic masonry.", "it": "Il muro osservato da Galli a Palazzo Ducale offre un riscontro locale per l’ipotesi di una cinta in muratura (C). Galli attribuì ai Colli Euganei i massi irregolari del muro del canale in Piazzetta. Il tipo e la provenienza della pietra della cinta intorno all’840 restano non identificati, perciò il modello mostra una muratura generica." } },
         "colour": { "value": "#817a6c", "grade": "C", "sourceIds": ["lorenzoni-ducal-masonry", "muve-old-castle"], "note": { "en": "The grey-brown tone follows the stone faces and the core of stones and brick that Lorenzoni quotes from Galli (C). Any plaster or other exterior finish is unknown.", "it": "La tinta grigio-bruna segue i paramenti in pietra e il nucleo di sassi e mattoni che Lorenzoni riprende da Galli (C). Restano ignoti l’eventuale intonaco o altre finiture esterne." } }
       }
@@ -1993,7 +1999,7 @@
         "roof": { "value": "unspecified", "grade": "D", "sourceIds": ["lorenzoni-ducal-masonry", "muve-old-castle"], "note": { "en": "The flat top closes the schematic volume. The period covering is unknown.", "it": "La sommità piana chiude il volume schematico. La copertura dell’epoca è ignota." } }
       },
       {
-        "eraIds": ["c1000"],
+        "eraIds": ["c1000", "c1100"],
         "wall": { "value": "masonry", "grade": "C", "sourceIds": ["lorenzoni-ducal-masonry", "muve-old-castle"], "note": { "en": "Masonry at the treasury and Molo is tentatively associated with two of the proposed towers, so the towers are drawn as masonry like the enclosure (C). Their fabric and finish in c. 840 are unknown.", "it": "Resti murari presso il Tesoro e il Molo sono associati in via ipotetica a due delle torri proposte, perciò le torri sono rese in muratura come la cinta (C). Tessitura e finitura intorno all’840 restano ignote." } },
         "colour": { "value": "#938b7d", "grade": "C", "sourceIds": ["lorenzoni-ducal-masonry", "muve-old-castle"], "note": { "en": "The grey tone follows the masonry inferred for the towers (C). Any plaster or other exterior finish is unknown.", "it": "La tinta grigia segue la muratura ipotizzata per le torri (C). Restano ignoti l’eventuale intonaco o altre finiture esterne." } }
       }
@@ -2006,7 +2012,7 @@
         "roof": { "value": "unspecified", "grade": "D", "sourceIds": ["translatio-upper-room", "lorenzoni-ducal-masonry"], "note": { "en": "The flat top closes the schematic volume. The period covering is unknown.", "it": "La sommità piana chiude il volume schematico. La copertura dell’epoca è ignota." } }
       },
       {
-        "eraIds": ["c1000"],
+        "eraIds": ["c1000", "c1100"],
         "wall": { "value": "masonry", "grade": "C", "sourceIds": ["translatio-upper-room", "lorenzoni-ducal-masonry", "will-equilo-stone"], "note": { "en": "The relic translation describes a stair to an upper room. The hall stands inside the enclosure, and Giustiniano’s will gives stone to the church works beside it, so the hall is drawn as masonry (C). Its wall fabric and exterior finish are unknown.", "it": "Il racconto della traslazione descrive una scala verso un vano superiore. La residenza sorge entro la cinta e il testamento di Giustiniano destina pietra al cantiere della chiesa vicina, perciò la residenza è resa in muratura (C). Tessitura muraria e finitura esterna restano ignote." } },
         "colour": { "value": "#a99e90", "grade": "C", "sourceIds": ["translatio-upper-room", "lorenzoni-ducal-masonry"], "note": { "en": "The neutral tone follows the masonry inferred for the hall (C). Any plaster or other exterior finish is unknown.", "it": "La tinta neutra segue la muratura ipotizzata per la residenza (C). Restano ignoti l’eventuale intonaco o altre finiture esterne." } }
       }
@@ -2078,7 +2084,7 @@
     ],
     "san-lorenzo-early-church": [
       {
-        "eraIds": ["c840", "c1000"],
+        "eraIds": ["c840", "c1000", "c1100"],
         "wall": { "value": "unspecified", "grade": "D", "sourceIds": ["gelichi-castello-excavations", "meadows-san-lorenzo"], "note": { "en": "The excavation records structures and pavements associated with the early church. Reeds and woven brush belong to earlier ground works. The exposed wall fabric and finish above ground are unknown.", "it": "Lo scavo documenta strutture e pavimentazioni della prima chiesa. Canne e ramaglie intrecciate appartengono a opere di bonifica precedenti. Materiali e finiture dei muri in alzato sono ignoti." } },
         "colour": { "value": "#a99e90", "grade": "D", "sourceIds": ["gelichi-castello-excavations", "meadows-san-lorenzo"], "note": { "en": "The swatch is an illustrative render colour. The historic exterior colour is unknown.", "it": "Il campione indica una tinta di resa schematica. Il colore storico dell’esterno è ignoto." } },
         "roof": { "value": "unspecified", "grade": "D", "sourceIds": ["gelichi-castello-excavations", "meadows-san-lorenzo"], "note": { "en": "The flat top closes the schematic volume. The period covering is unknown.", "it": "La sommità piana chiude il volume schematico. La copertura dell’epoca è ignota." } },
@@ -2087,7 +2093,7 @@
     ],
     "olivolo-early-cathedral": [
       {
-        "eraIds": ["c840", "c1000"],
+        "eraIds": ["c840", "c1000", "c1100"],
         "wall": { "value": "unspecified", "grade": "D", "sourceIds": ["orso-olivolo", "gelichi-castello-excavations"], "note": { "en": "Orso records building the cathedral from its foundations. Reused brick footings in the nearby excavation belong to an earlier building. The cathedral’s wall fabric and finish are unknown.", "it": "Orso ricorda di aver costruito la cattedrale dalle fondamenta. Le fondazioni in laterizi di reimpiego nello scavo vicino appartengono a un edificio precedente. Materiali e finiture dei muri della cattedrale sono ignoti." } },
         "colour": { "value": "#a99e90", "grade": "D", "sourceIds": ["orso-olivolo", "gelichi-castello-excavations"], "note": { "en": "The swatch is an illustrative render colour. The historic exterior colour is unknown.", "it": "Il campione indica una tinta di resa schematica. Il colore storico dell’esterno è ignoto." } },
         "roof": { "value": "unspecified", "grade": "D", "sourceIds": ["orso-olivolo", "gelichi-castello-excavations"], "note": { "en": "The flat top closes the schematic volume. The period covering is unknown.", "it": "La sommità piana chiude il volume schematico. La copertura dell’epoca è ignota." } },
@@ -2096,7 +2102,7 @@
     ],
     "san-moise-early-church": [
       {
-        "eraIds": ["c840", "c1000"],
+        "eraIds": ["c840", "c1000", "c1100"],
         "wall": { "value": "unspecified", "grade": "D", "sourceIds": ["dorigo-equilo-churches"], "note": { "en": "John the Deacon names the church and its plebanus but not its fabric. Whether its walls were timber or masonry is unknown.", "it": "Giovanni Diacono nomina la chiesa e il suo pievano ma non i materiali. Non si sa se i muri fossero di legno o in muratura." } },
         "colour": { "value": "#a99e90", "grade": "D", "sourceIds": ["dorigo-equilo-churches"], "note": { "en": "The swatch is an illustrative render colour. The historic exterior colour is unknown.", "it": "Il campione indica una tinta di resa schematica. Il colore storico dell’esterno è ignoto." } },
         "roof": { "value": "unspecified", "grade": "D", "sourceIds": ["dorigo-equilo-churches"], "note": { "en": "The flat top closes the schematic volume. The timber roof and its covering are unknown.", "it": "La sommità piana chiude il volume schematico. Il tetto di legno e la sua copertura sono ignoti." } },
@@ -2105,7 +2111,7 @@
     ],
     "san-severo-early-church": [
       {
-        "eraIds": ["c840", "c1000"],
+        "eraIds": ["c840", "c1000", "c1100"],
         "wall": { "value": "unspecified", "grade": "D", "sourceIds": ["dorigo-equilo-churches"], "note": { "en": "John the Deacon names the church but not its fabric. Whether its walls were timber or masonry is unknown.", "it": "Giovanni Diacono nomina la chiesa ma non i materiali. Non si sa se i muri fossero di legno o in muratura." } },
         "colour": { "value": "#a99e90", "grade": "D", "sourceIds": ["dorigo-equilo-churches"], "note": { "en": "The swatch is an illustrative render colour. The historic exterior colour is unknown.", "it": "Il campione indica una tinta di resa schematica. Il colore storico dell’esterno è ignoto." } },
         "roof": { "value": "unspecified", "grade": "D", "sourceIds": ["dorigo-equilo-churches"], "note": { "en": "The flat top closes the schematic volume. The timber roof and its covering are unknown.", "it": "La sommità piana chiude il volume schematico. Il tetto di legno e la sua copertura sono ignoti." } },
@@ -2114,7 +2120,7 @@
     ],
     "san-teodoro-early-church": [
       {
-        "eraIds": ["c1000"],
+        "eraIds": ["c1000", "c1100"],
         "wall": { "value": "unspecified", "grade": "D", "sourceIds": ["dorigo-equilo-churches"], "note": { "en": "The written record names the church but not its fabric. Whether its walls were timber or masonry is unknown.", "it": "Le fonti scritte nominano la chiesa ma non i materiali. Non si sa se i muri fossero di legno o in muratura." } },
         "colour": { "value": "#a99e90", "grade": "D", "sourceIds": ["dorigo-equilo-churches"], "note": { "en": "The swatch is an illustrative render colour. The historic exterior colour is unknown.", "it": "Il campione indica una tinta di resa schematica. Il colore storico dell’esterno è ignoto." } },
         "roof": { "value": "unspecified", "grade": "D", "sourceIds": ["dorigo-equilo-churches"], "note": { "en": "The flat top closes the schematic volume. The timber roof and its covering are unknown.", "it": "La sommità piana chiude il volume schematico. Il tetto di legno e la sua copertura sono ignoti." } },
@@ -2123,7 +2129,7 @@
     ],
     "san-zulian-early-church": [
       {
-        "eraIds": ["c1000"],
+        "eraIds": ["c1000", "c1100"],
         "wall": { "value": "unspecified", "grade": "D", "sourceIds": ["dorigo-equilo-churches"], "note": { "en": "The written record names the church but not its fabric. Whether its walls were timber or masonry is unknown.", "it": "Le fonti scritte nominano la chiesa ma non i materiali. Non si sa se i muri fossero di legno o in muratura." } },
         "colour": { "value": "#a99e90", "grade": "D", "sourceIds": ["dorigo-equilo-churches"], "note": { "en": "The swatch is an illustrative render colour. The historic exterior colour is unknown.", "it": "Il campione indica una tinta di resa schematica. Il colore storico dell’esterno è ignoto." } },
         "roof": { "value": "unspecified", "grade": "D", "sourceIds": ["dorigo-equilo-churches"], "note": { "en": "The flat top closes the schematic volume. The timber roof and its covering are unknown.", "it": "La sommità piana chiude il volume schematico. Il tetto di legno e la sua copertura sono ignoti." } },
@@ -2132,7 +2138,7 @@
     ],
     "san-silvestro-early-church": [
       {
-        "eraIds": ["c1000"],
+        "eraIds": ["c1000", "c1100"],
         "wall": { "value": "unspecified", "grade": "D", "sourceIds": ["dorigo-equilo-churches"], "note": { "en": "The written record names the church but not its fabric. Whether its walls were timber or masonry is unknown.", "it": "Le fonti scritte nominano la chiesa ma non i materiali. Non si sa se i muri fossero di legno o in muratura." } },
         "colour": { "value": "#a99e90", "grade": "D", "sourceIds": ["dorigo-equilo-churches"], "note": { "en": "The swatch is an illustrative render colour. The historic exterior colour is unknown.", "it": "Il campione indica una tinta di resa schematica. Il colore storico dell’esterno è ignoto." } },
         "roof": { "value": "unspecified", "grade": "D", "sourceIds": ["dorigo-equilo-churches"], "note": { "en": "The flat top closes the schematic volume. The timber roof and its covering are unknown.", "it": "La sommità piana chiude il volume schematico. Il tetto di legno e la sua copertura sono ignoti." } },
@@ -2141,7 +2147,7 @@
     ],
     "santa-maria-zobenigo-early-church": [
       {
-        "eraIds": ["c1000"],
+        "eraIds": ["c1000", "c1100"],
         "wall": { "value": "unspecified", "grade": "D", "sourceIds": ["dorigo-equilo-churches"], "note": { "en": "The written record names the church but not its fabric. Whether its walls were timber or masonry is unknown.", "it": "Le fonti scritte nominano la chiesa ma non i materiali. Non si sa se i muri fossero di legno o in muratura." } },
         "colour": { "value": "#a99e90", "grade": "D", "sourceIds": ["dorigo-equilo-churches"], "note": { "en": "The swatch is an illustrative render colour. The historic exterior colour is unknown.", "it": "Il campione indica una tinta di resa schematica. Il colore storico dell’esterno è ignoto." } },
         "roof": { "value": "unspecified", "grade": "D", "sourceIds": ["dorigo-equilo-churches"], "note": { "en": "The flat top closes the schematic volume. The timber roof and its covering are unknown.", "it": "La sommità piana chiude il volume schematico. Il tetto di legno e la sua copertura sono ignoti." } },
@@ -2150,7 +2156,7 @@
     ],
     "san-giorgio-maggiore-early-church": [
       {
-        "eraIds": ["c1000"],
+        "eraIds": ["c1000", "c1100"],
         "wall": { "value": "unspecified", "grade": "D", "sourceIds": ["dorigo-equilo-churches"], "note": { "en": "The written record names the church but not its fabric. Whether its walls were timber or masonry is unknown.", "it": "Le fonti scritte nominano la chiesa ma non i materiali. Non si sa se i muri fossero di legno o in muratura." } },
         "colour": { "value": "#a99e90", "grade": "D", "sourceIds": ["dorigo-equilo-churches"], "note": { "en": "The swatch is an illustrative render colour. The historic exterior colour is unknown.", "it": "Il campione indica una tinta di resa schematica. Il colore storico dell’esterno è ignoto." } },
         "roof": { "value": "unspecified", "grade": "D", "sourceIds": ["dorigo-equilo-churches"], "note": { "en": "The flat top closes the schematic volume. The timber roof and its covering are unknown.", "it": "La sommità piana chiude il volume schematico. Il tetto di legno e la sua copertura sono ignoti." } },
@@ -2159,7 +2165,7 @@
     ],
     "santi-apostoli-early-church": [
       {
-        "eraIds": ["c1000"],
+        "eraIds": ["c1000", "c1100"],
         "wall": { "value": "unspecified", "grade": "D", "sourceIds": ["dorigo-equilo-churches"], "note": { "en": "The written record names the church but not its fabric. Whether its walls were timber or masonry is unknown.", "it": "Le fonti scritte nominano la chiesa ma non i materiali. Non si sa se i muri fossero di legno o in muratura." } },
         "colour": { "value": "#a99e90", "grade": "D", "sourceIds": ["dorigo-equilo-churches"], "note": { "en": "The swatch is an illustrative render colour. The historic exterior colour is unknown.", "it": "Il campione indica una tinta di resa schematica. Il colore storico dell’esterno è ignoto." } },
         "roof": { "value": "unspecified", "grade": "D", "sourceIds": ["dorigo-equilo-churches"], "note": { "en": "The flat top closes the schematic volume. The timber roof and its covering are unknown.", "it": "La sommità piana chiude il volume schematico. Il tetto di legno e la sua copertura sono ignoti." } },
@@ -2168,7 +2174,7 @@
     ],
     "san-bartolomeo-early-church": [
       {
-        "eraIds": ["c1000"],
+        "eraIds": ["c1000", "c1100"],
         "wall": { "value": "unspecified", "grade": "D", "sourceIds": ["dorigo-equilo-churches"], "note": { "en": "The written record names the church but not its fabric. Whether its walls were timber or masonry is unknown.", "it": "Le fonti scritte nominano la chiesa ma non i materiali. Non si sa se i muri fossero di legno o in muratura." } },
         "colour": { "value": "#a99e90", "grade": "D", "sourceIds": ["dorigo-equilo-churches"], "note": { "en": "The swatch is an illustrative render colour. The historic exterior colour is unknown.", "it": "Il campione indica una tinta di resa schematica. Il colore storico dell’esterno è ignoto." } },
         "roof": { "value": "unspecified", "grade": "D", "sourceIds": ["dorigo-equilo-churches"], "note": { "en": "The flat top closes the schematic volume. The timber roof and its covering are unknown.", "it": "La sommità piana chiude il volume schematico. Il tetto di legno e la sua copertura sono ignoti." } },
@@ -2177,7 +2183,7 @@
     ],
     "santa-maria-formosa-early-church": [
       {
-        "eraIds": ["c1000"],
+        "eraIds": ["c1000", "c1100"],
         "wall": { "value": "unspecified", "grade": "D", "sourceIds": ["dorigo-equilo-churches"], "note": { "en": "The written record names the church but not its fabric. Whether its walls were timber or masonry is unknown.", "it": "Le fonti scritte nominano la chiesa ma non i materiali. Non si sa se i muri fossero di legno o in muratura." } },
         "colour": { "value": "#a99e90", "grade": "D", "sourceIds": ["dorigo-equilo-churches"], "note": { "en": "The swatch is an illustrative render colour. The historic exterior colour is unknown.", "it": "Il campione indica una tinta di resa schematica. Il colore storico dell’esterno è ignoto." } },
         "roof": { "value": "unspecified", "grade": "D", "sourceIds": ["dorigo-equilo-churches"], "note": { "en": "The flat top closes the schematic volume. The timber roof and its covering are unknown.", "it": "La sommità piana chiude il volume schematico. Il tetto di legno e la sua copertura sono ignoti." } },
@@ -2186,7 +2192,7 @@
     ],
     "san-zan-degola-early-church": [
       {
-        "eraIds": ["c1000"],
+        "eraIds": ["c1000", "c1100"],
         "wall": { "value": "unspecified", "grade": "D", "sourceIds": ["dorigo-equilo-churches"], "note": { "en": "The written record names the church but not its fabric. Whether its walls were timber or masonry is unknown.", "it": "Le fonti scritte nominano la chiesa ma non i materiali. Non si sa se i muri fossero di legno o in muratura." } },
         "colour": { "value": "#a99e90", "grade": "D", "sourceIds": ["dorigo-equilo-churches"], "note": { "en": "The swatch is an illustrative render colour. The historic exterior colour is unknown.", "it": "Il campione indica una tinta di resa schematica. Il colore storico dell’esterno è ignoto." } },
         "roof": { "value": "unspecified", "grade": "D", "sourceIds": ["dorigo-equilo-churches"], "note": { "en": "The flat top closes the schematic volume. The timber roof and its covering are unknown.", "it": "La sommità piana chiude il volume schematico. Il tetto di legno e la sua copertura sono ignoti." } },
@@ -2195,7 +2201,7 @@
     ],
     "san-samuele-early-church": [
       {
-        "eraIds": ["c1000"],
+        "eraIds": ["c1000", "c1100"],
         "wall": { "value": "unspecified", "grade": "D", "sourceIds": ["dorigo-equilo-churches"], "note": { "en": "The written record names the church but not its fabric. Whether its walls were timber or masonry is unknown.", "it": "Le fonti scritte nominano la chiesa ma non i materiali. Non si sa se i muri fossero di legno o in muratura." } },
         "colour": { "value": "#a99e90", "grade": "D", "sourceIds": ["dorigo-equilo-churches"], "note": { "en": "The swatch is an illustrative render colour. The historic exterior colour is unknown.", "it": "Il campione indica una tinta di resa schematica. Il colore storico dell’esterno è ignoto." } },
         "roof": { "value": "unspecified", "grade": "D", "sourceIds": ["dorigo-equilo-churches"], "note": { "en": "The flat top closes the schematic volume. The timber roof and its covering are unknown.", "it": "La sommità piana chiude il volume schematico. Il tetto di legno e la sua copertura sono ignoti." } },
@@ -2204,7 +2210,7 @@
     ],
     "murano-santa-maria-early-church": [
       {
-        "eraIds": ["c1000"],
+        "eraIds": ["c1000", "c1100"],
         "wall": { "value": "unspecified", "grade": "D", "sourceIds": ["dorigo-equilo-churches"], "note": { "en": "The written record names the church but not its fabric. Whether its walls were timber or masonry is unknown.", "it": "Le fonti scritte nominano la chiesa ma non i materiali. Non si sa se i muri fossero di legno o in muratura." } },
         "colour": { "value": "#a99e90", "grade": "D", "sourceIds": ["dorigo-equilo-churches"], "note": { "en": "The swatch is an illustrative render colour. The historic exterior colour is unknown.", "it": "Il campione indica una tinta di resa schematica. Il colore storico dell’esterno è ignoto." } },
         "roof": { "value": "unspecified", "grade": "D", "sourceIds": ["dorigo-equilo-churches"], "note": { "en": "The flat top closes the schematic volume. The timber roof and its covering are unknown.", "it": "La sommità piana chiude il volume schematico. Il tetto di legno e la sua copertura sono ignoti." } },
@@ -2213,7 +2219,7 @@
     ],
     "san-gregorio-early-church": [
       {
-        "eraIds": ["c840", "c1000"],
+        "eraIds": ["c840", "c1000", "c1100"],
         "wall": { "value": "unspecified", "grade": "D", "sourceIds": ["dorigo-equilo-churches"], "note": { "en": "John the Deacon names the church but not its fabric. Whether its walls were timber or masonry is unknown.", "it": "Giovanni Diacono nomina la chiesa ma non i materiali. Non si sa se i muri fossero di legno o in muratura." } },
         "colour": { "value": "#a99e90", "grade": "D", "sourceIds": ["dorigo-equilo-churches"], "note": { "en": "The swatch is an illustrative render colour. The historic exterior colour is unknown.", "it": "Il campione indica una tinta di resa schematica. Il colore storico dell’esterno è ignoto." } },
         "roof": { "value": "unspecified", "grade": "D", "sourceIds": ["dorigo-equilo-churches"], "note": { "en": "The flat top closes the schematic volume. The timber roof and its covering are unknown.", "it": "La sommità piana chiude il volume schematico. Il tetto di legno e la sua copertura sono ignoti." } },
@@ -2222,7 +2228,7 @@
     ],
     "san-servolo-early-church": [
       {
-        "eraIds": ["c840", "c1000"],
+        "eraIds": ["c840", "c1000", "c1100"],
         "wall": { "value": "unspecified", "grade": "D", "sourceIds": ["dorigo-equilo-churches"], "note": { "en": "The privilege of 819 names the church but not its fabric. Whether its walls were timber or masonry is unknown.", "it": "Il privilegio dell’819 nomina la chiesa ma non i materiali. Non si sa se i muri fossero di legno o in muratura." } },
         "colour": { "value": "#a99e90", "grade": "D", "sourceIds": ["dorigo-equilo-churches"], "note": { "en": "The swatch is an illustrative render colour. The historic exterior colour is unknown.", "it": "Il campione indica una tinta di resa schematica. Il colore storico dell’esterno è ignoto." } },
         "roof": { "value": "unspecified", "grade": "D", "sourceIds": ["dorigo-equilo-churches"], "note": { "en": "The flat top closes the schematic volume. The timber roof and its covering are unknown.", "it": "La sommità piana chiude il volume schematico. Il tetto di legno e la sua copertura sono ignoti." } },
@@ -2231,14 +2237,93 @@
     ],
     "san-zaccaria-early-church": [
       {
-        "eraIds": ["c840", "c1000"],
+        "eraIds": ["c840", "c1000", "c1100"],
         "wall": { "value": "unspecified", "grade": "D", "sourceIds": ["will-equilo-stone", "lorenzoni-san-zaccaria"], "note": { "en": "The will allocates Equilo stone first to Sant’Ilario and the surplus, together with other stone including material from Teofilato’s house at Torcello, to San Marco. The possible wall reported by Lorenzoni has uncertain attribution. San Zaccaria’s exterior wall materials and finish are unknown.", "it": "Il testamento destina la pietra di Equilo prima a Sant’Ilario e poi assegna a San Marco quella avanzata e altre pietre, tra cui quelle della casa di Teofilato a Torcello. Il possibile tratto di muro segnalato da Lorenzoni resta di attribuzione incerta. I materiali e le finiture dei muri esterni di San Zaccaria sono ignoti." } },
         "colour": { "value": "#a99e90", "grade": "D", "sourceIds": ["lorenzoni-san-zaccaria"], "note": { "en": "The swatch is an illustrative render colour. The historic exterior colour is unknown.", "it": "Il campione indica una tinta di resa schematica. Il colore storico dell’esterno è ignoto." } },
         "roof": { "value": "unspecified", "grade": "D", "sourceIds": ["lorenzoni-san-zaccaria"], "note": { "en": "The flat top closes the schematic volume. The period covering is unknown.", "it": "La sommità piana chiude il volume schematico. La copertura dell’epoca è ignota." } },
         "facade": { "value": "none", "grade": "D", "sourceIds": ["lorenzoni-san-zaccaria"] }
       }
     ],
+    "san-stin-early-church": [
+      {
+        "eraIds": ["c1100"],
+        "wall": { "value": "unspecified", "grade": "D", "sourceIds": ["dorigo-equilo-churches"], "note": { "en": "The written record names the church but not its fabric. Whether its walls were timber or masonry is unknown.", "it": "Le fonti scritte nominano la chiesa ma non i materiali. Non si sa se i muri fossero di legno o in muratura." } },
+        "colour": { "value": "#a99e90", "grade": "D", "sourceIds": ["dorigo-equilo-churches"], "note": { "en": "The swatch is an illustrative render colour. The historic exterior colour is unknown.", "it": "Il campione indica una tinta di resa schematica. Il colore storico dell’esterno è ignoto." } },
+        "roof": { "value": "unspecified", "grade": "D", "sourceIds": ["dorigo-equilo-churches"], "note": { "en": "The flat top closes the schematic volume. The timber roof and its covering are unknown.", "it": "La sommità piana chiude il volume schematico. Il tetto di legno e la sua copertura sono ignoti." } },
+        "facade": { "value": "none", "grade": "D", "sourceIds": ["dorigo-equilo-churches"] }
+      }
+    ],
+    "san-giovanni-elemosinario-early-church": [
+      {
+        "eraIds": ["c1100"],
+        "wall": { "value": "unspecified", "grade": "D", "sourceIds": ["dorigo-equilo-churches"], "note": { "en": "The written record names the church but not its fabric. Whether its walls were timber or masonry is unknown.", "it": "Le fonti scritte nominano la chiesa ma non i materiali. Non si sa se i muri fossero di legno o in muratura." } },
+        "colour": { "value": "#a99e90", "grade": "D", "sourceIds": ["dorigo-equilo-churches"], "note": { "en": "The swatch is an illustrative render colour. The historic exterior colour is unknown.", "it": "Il campione indica una tinta di resa schematica. Il colore storico dell’esterno è ignoto." } },
+        "roof": { "value": "unspecified", "grade": "D", "sourceIds": ["dorigo-equilo-churches"], "note": { "en": "The flat top closes the schematic volume. The timber roof and its covering are unknown.", "it": "La sommità piana chiude il volume schematico. Il tetto di legno e la sua copertura sono ignoti." } },
+        "facade": { "value": "none", "grade": "D", "sourceIds": ["dorigo-equilo-churches"] }
+      }
+    ],
+    "san-benetto-early-church": [
+      {
+        "eraIds": ["c1100"],
+        "wall": { "value": "unspecified", "grade": "D", "sourceIds": ["dorigo-equilo-churches"], "note": { "en": "The written record names the church but not its fabric. Whether its walls were timber or masonry is unknown.", "it": "Le fonti scritte nominano la chiesa ma non i materiali. Non si sa se i muri fossero di legno o in muratura." } },
+        "colour": { "value": "#a99e90", "grade": "D", "sourceIds": ["dorigo-equilo-churches"], "note": { "en": "The swatch is an illustrative render colour. The historic exterior colour is unknown.", "it": "Il campione indica una tinta di resa schematica. Il colore storico dell’esterno è ignoto." } },
+        "roof": { "value": "unspecified", "grade": "D", "sourceIds": ["dorigo-equilo-churches"], "note": { "en": "The flat top closes the schematic volume. The timber roof and its covering are unknown.", "it": "La sommità piana chiude il volume schematico. Il tetto di legno e la sua copertura sono ignoti." } },
+        "facade": { "value": "none", "grade": "D", "sourceIds": ["dorigo-equilo-churches"] }
+      }
+    ],
+    "sant-agostin-early-church": [
+      {
+        "eraIds": ["c1100"],
+        "wall": { "value": "unspecified", "grade": "D", "sourceIds": ["dorigo-equilo-churches"], "note": { "en": "The written record names the church but not its fabric. Whether its walls were timber or masonry is unknown.", "it": "Le fonti scritte nominano la chiesa ma non i materiali. Non si sa se i muri fossero di legno o in muratura." } },
+        "colour": { "value": "#a99e90", "grade": "D", "sourceIds": ["dorigo-equilo-churches"], "note": { "en": "The swatch is an illustrative render colour. The historic exterior colour is unknown.", "it": "Il campione indica una tinta di resa schematica. Il colore storico dell’esterno è ignoto." } },
+        "roof": { "value": "unspecified", "grade": "D", "sourceIds": ["dorigo-equilo-churches"], "note": { "en": "The flat top closes the schematic volume. The timber roof and its covering are unknown.", "it": "La sommità piana chiude il volume schematico. Il tetto di legno e la sua copertura sono ignoti." } },
+        "facade": { "value": "none", "grade": "D", "sourceIds": ["dorigo-equilo-churches"] }
+      }
+    ],
+    "san-giacomo-di-rialto-early-church": [
+      {
+        "eraIds": ["c1100"],
+        "wall": { "value": "unspecified", "grade": "D", "sourceIds": ["dorigo-equilo-churches"], "note": { "en": "The written record names the church but not its fabric. Whether its walls were timber or masonry is unknown.", "it": "Le fonti scritte nominano la chiesa ma non i materiali. Non si sa se i muri fossero di legno o in muratura." } },
+        "colour": { "value": "#a99e90", "grade": "D", "sourceIds": ["dorigo-equilo-churches"], "note": { "en": "The swatch is an illustrative render colour. The historic exterior colour is unknown.", "it": "Il campione indica una tinta di resa schematica. Il colore storico dell’esterno è ignoto." } },
+        "roof": { "value": "unspecified", "grade": "D", "sourceIds": ["dorigo-equilo-churches"], "note": { "en": "The flat top closes the schematic volume. The timber roof and its covering are unknown.", "it": "La sommità piana chiude il volume schematico. Il tetto di legno e la sua copertura sono ignoti." } },
+        "facade": { "value": "none", "grade": "D", "sourceIds": ["dorigo-equilo-churches"] }
+      }
+    ],
+    "san-cassiano-early-church": [
+      {
+        "eraIds": ["c1100"],
+        "wall": { "value": "unspecified", "grade": "D", "sourceIds": ["dorigo-equilo-churches"], "note": { "en": "The written record names the church but not its fabric. Whether its walls were timber or masonry is unknown.", "it": "Le fonti scritte nominano la chiesa ma non i materiali. Non si sa se i muri fossero di legno o in muratura." } },
+        "colour": { "value": "#a99e90", "grade": "D", "sourceIds": ["dorigo-equilo-churches"], "note": { "en": "The swatch is an illustrative render colour. The historic exterior colour is unknown.", "it": "Il campione indica una tinta di resa schematica. Il colore storico dell’esterno è ignoto." } },
+        "roof": { "value": "unspecified", "grade": "D", "sourceIds": ["dorigo-equilo-churches"], "note": { "en": "The flat top closes the schematic volume. The timber roof and its covering are unknown.", "it": "La sommità piana chiude il volume schematico. Il tetto di legno e la sua copertura sono ignoti." } },
+        "facade": { "value": "none", "grade": "D", "sourceIds": ["dorigo-equilo-churches"] }
+      }
+    ],
+    "santa-maria-mater-domini-early-church": [
+      {
+        "eraIds": ["c1100"],
+        "wall": { "value": "unspecified", "grade": "D", "sourceIds": ["dorigo-equilo-churches"], "note": { "en": "The written record names the church but not its fabric. Whether its walls were timber or masonry is unknown.", "it": "Le fonti scritte nominano la chiesa ma non i materiali. Non si sa se i muri fossero di legno o in muratura." } },
+        "colour": { "value": "#a99e90", "grade": "D", "sourceIds": ["dorigo-equilo-churches"], "note": { "en": "The swatch is an illustrative render colour. The historic exterior colour is unknown.", "it": "Il campione indica una tinta di resa schematica. Il colore storico dell’esterno è ignoto." } },
+        "roof": { "value": "unspecified", "grade": "D", "sourceIds": ["dorigo-equilo-churches"], "note": { "en": "The flat top closes the schematic volume. The timber roof and its covering are unknown.", "it": "La sommità piana chiude il volume schematico. Il tetto di legno e la sua copertura sono ignoti." } },
+        "facade": { "value": "none", "grade": "D", "sourceIds": ["dorigo-equilo-churches"] }
+      }
+    ],
+    "sant-agata-san-boldo-early-church": [
+      {
+        "eraIds": ["c1100"],
+        "wall": { "value": "unspecified", "grade": "D", "sourceIds": ["dorigo-equilo-churches"], "note": { "en": "The written record names the church but not its fabric. Whether its walls were timber or masonry is unknown.", "it": "Le fonti scritte nominano la chiesa ma non i materiali. Non si sa se i muri fossero di legno o in muratura." } },
+        "colour": { "value": "#a99e90", "grade": "D", "sourceIds": ["dorigo-equilo-churches"], "note": { "en": "The swatch is an illustrative render colour. The historic exterior colour is unknown.", "it": "Il campione indica una tinta di resa schematica. Il colore storico dell’esterno è ignoto." } },
+        "roof": { "value": "unspecified", "grade": "D", "sourceIds": ["dorigo-equilo-churches"], "note": { "en": "The flat top closes the schematic volume. The timber roof and its covering are unknown.", "it": "La sommità piana chiude il volume schematico. Il tetto di legno e la sua copertura sono ignoti." } },
+        "facade": { "value": "none", "grade": "D", "sourceIds": ["dorigo-equilo-churches"] }
+      }
+    ],
     "ducal-basilica": [
+      {
+        "eraIds": ["c1100"],
+        "wall": { "value": "altinella-brick", "grade": "C", "sourceIds": ["lorenzoni-ducal-masonry", "period-appearance-plan"], "note": { "en": "Lorenzoni describes the Contarini church of 1094 with its brick exposed. The brick is drawn as the altinella of c. 1200, the atlas’s brick from 1100; no marble skin covers it yet.", "it": "Lorenzoni descrive la chiesa contariniana del 1094 con i mattoni a vista. Il laterizio è reso come l’altinella del 1200 circa, il mattone dell’atlante dal 1100; non lo copre ancora alcun rivestimento marmoreo." } },
+        "trim": { "value": "altinella-brick", "grade": "C", "sourceIds": ["lorenzoni-ducal-masonry", "period-appearance-plan"], "note": { "en": "The marble revetment of the exterior is later, so the trim is the same exposed brick.", "it": "Il rivestimento marmoreo dell’esterno è più tardo, perciò le finiture sono dello stesso laterizio a vista." } },
+        "roof": { "value": "altinella-brick", "grade": "C", "sourceIds": ["lorenzoni-ducal-masonry", "period-appearance-plan"], "note": { "en": "Lorenzoni’s low domes are drawn in brick, as for c. 1200; the lead-covered outer shells came in the 13th century.", "it": "Le basse cupole di Lorenzoni sono rese in laterizio, come per il 1200 circa; le sovracupole coperte di piombo vennero nel XIII secolo." } },
+        "facade": { "value": "none", "grade": "C", "sourceIds": ["period-appearance-plan"] }
+      },
       {
         "eraIds": ["c1200"],
         "wall": { "value": "altinella-brick", "grade": "C", "sourceIds": ["period-appearance-plan"] },

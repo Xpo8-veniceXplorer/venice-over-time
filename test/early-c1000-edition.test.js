@@ -22,7 +22,8 @@ const between = (list, name) => {
   const at = list.indexOf('c1000')
   assert.ok(at > 0, name)
   assert.equal(list[at - 1], 'c840', name)
-  if (list.includes('c1200')) assert.equal(list[at + 1], 'c1200', name)
+  // c. 1100 follows c. 1000 where the list has it.
+  if (list.includes('c1200')) assert.equal(list[at + 1], list.includes('c1100') ? 'c1100' : 'c1200', name)
 }
 
 test('c. 1000 sits between c. 840 and c. 1200 wherever the editions are listed', () => {

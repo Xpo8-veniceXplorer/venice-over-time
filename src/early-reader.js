@@ -45,6 +45,7 @@ const northernPlaceRecords = {
     c700: torcello.featureId,
     c840: torcello.featureId,
     c1000: torcello.featureId,
+    c1100: 'torcello-cathedral-orseolo',
     c1200: 'torcello-cathedral-orseolo',
     c1346: 'torcello-cathedral-orseolo',
   },
@@ -520,6 +521,7 @@ const blockMaterials = {
   'wattle-and-daub': { en: 'reed matting and clay plaster on posts', it: 'incannucciato e intonaco d’argilla su pali' },
   'reed-thatch': { en: 'reed thatch', it: 'canna palustre' },
   'altinella-brick': { en: 'altinella brick', it: 'mattoni altinelle' },
+  'reused-roman-brick': { en: 'reused Roman brick', it: 'laterizi romani di reimpiego' },
   'gothic-brick': { en: 'Gothic brick', it: 'mattoni gotici' },
   'clay-roof-tile': { en: 'clay tile', it: 'coppi' },
   shingle: { en: 'shingle', it: 'scandole' },
@@ -605,11 +607,14 @@ const settlementWords = {
   en: {
     house: 'Conjectural house', elite: 'Conjectural two-level house', large: 'Conjectural large building',
     shed: 'Conjectural shed or dependant’s hut', hut: 'Conjectural work hut', landing: 'Conjectural landing', group: 'Conjectural settlement',
+    stall: 'Conjectural market stall',
     describe: (width, length, storeys, eaves, roof, pitch, wall) => `${width} × ${length} m, ${storeys} ${storeys === 1 ? 'storey' : 'levels'}, ` +
       `eaves at ${eaves} m, ${roof} roof at ${pitch}°, walls of ${wall}.`,
     landingNote: 'A plank landing on posts in front of its house, for the household’s boats, afloat or drawn up beside it.',
     high: 'Hidden in the high-water scenario, where the terrain model shows marsh under it.',
-    count: (g, n) => !g.households_target ? `${g.buildings} of ${g.buildings_target} work ${g.buildings_target === 1 ? 'hut' : 'huts'} drawn beside ` +
+    count: (g, n) => g.stalls_target ? `${g.stalls} of ${g.stalls_target} timber stalls drawn in rows in the market block of ${n(g.extent_ha)} ha, ` +
+      `${n(g.roofed_share_pct)}% of it roofed; the rest is open market ground.` :
+      !g.households_target ? `${g.buildings} of ${g.buildings_target} work ${g.buildings_target === 1 ? 'hut' : 'huts'} drawn beside ` +
       `the dated reclamation patch, on ${n(g.extent_ha)} ha of firm ground (target ${n(g.extent_target_ha)} ha).` :
       `${g.households} of ${g.households_target} households drawn (working value ${g.households_target}, range ` +
       `${g.households_range[0]}–${g.households_range[1]}), in ${g.buildings} of ${g.buildings_target} buildings` +
@@ -678,11 +683,14 @@ const settlementWords = {
   it: {
     house: 'Casa congetturale', elite: 'Casa congetturale su due livelli', large: 'Grande edificio congetturale',
     shed: 'Tettoia o capanna congetturale', hut: 'Capanna da lavoro congetturale', landing: 'Approdo congetturale', group: 'Abitato congetturale',
+    stall: 'Bancarella del mercato congetturale',
     describe: (width, length, storeys, eaves, roof, pitch, wall) => `${width} × ${length} m, ${storeys} ${storeys === 1 ? 'piano' : 'livelli'}, ` +
       `gronda a ${eaves} m, tetto in ${roof} a ${pitch}°, pareti di ${wall}.`,
     landingNote: 'Un approdo di tavole su pali davanti alla sua casa, per le barche della famiglia, in acqua o tirate in secco accanto.',
     high: 'Nascosto nello scenario di acqua alta, in cui il modello del terreno vi mostra una barena.',
-    count: (g, n) => !g.households_target ? `Disegnate ${g.buildings} capanne da lavoro su ${g.buildings_target} accanto all’area di ` +
+    count: (g, n) => g.stalls_target ? `Disegnate ${g.stalls} bancarelle lignee su ${g.stalls_target}, in file nell’isolato del mercato di ${n(g.extent_ha)} ha, ` +
+      `coperto per il ${n(g.roofed_share_pct)}%; il resto è terreno aperto da mercato.` :
+      !g.households_target ? `Disegnate ${g.buildings} capanne da lavoro su ${g.buildings_target} accanto all’area di ` +
       `bonifica datata, su ${n(g.extent_ha)} ha di terreno solido (obiettivo ${n(g.extent_target_ha)} ha).` :
       `Disegnati ${g.households} nuclei familiari su ${g.households_target} (valore di lavoro ${g.households_target}, intervallo ` +
       `${g.households_range[0]}–${g.households_range[1]}), in ${g.buildings} edifici su ${g.buildings_target}` +

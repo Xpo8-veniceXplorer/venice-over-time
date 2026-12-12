@@ -4,6 +4,7 @@ import ducal from '../research/data/early-ducal.json' with { type: 'json' }
 import medieval from '../research/data/early-medieval.json' with { type: 'json' }
 import santaCroce from '../research/data/early-santa-croce.json' with { type: 'json' }
 import castello from '../research/data/early-castello-c1346.json' with { type: 'json' }
+import sites1100 from '../research/data/early-c1100-sites.json' with { type: 'json' }
 import waterWorks from '../research/data/early-water-works.json' with { type: 'json' }
 import { absorbedBlock } from './early-block-ids.js'
 import { earlyPiazzaPacket } from './early-piazza.js'
@@ -31,7 +32,7 @@ const medievalPacket = {
   sources: { ...medieval.sources, ...santaCroce.sources },
 }
 const castelloPacket = { sources: { ...medieval.sources, ...castello.sources }, features: castello.features }
-const packets = [north, waterWorks, rivoalto, ducal, medievalPacket, castelloPacket, earlyPiazzaPacket, donatoPacket, sanNicoloPacket, {
+const packets = [north, waterWorks, rivoalto, ducal, sites1100, medievalPacket, castelloPacket, earlyPiazzaPacket, donatoPacket, sanNicoloPacket, {
   sources: arcadeReferences,
   features: [{
     geometry: {
@@ -67,8 +68,20 @@ const torcelloSources = { ...north.sources, ...torcello.sources }
 // The state at c. 1000 of a site an earlier edition also draws: its own note, date and sources, and, in a detailed
 // site, a plan on the ground without height, since no source gives one after 900 and grade D is not allowed then.
 const c1000SiteEvidence = { ...north.c1000SiteEvidence, ...rivoalto.c1000SiteEvidence, ...ducal.c1000SiteEvidence }
+// The records of c. 1000 and c. 1200 that c. 1100 also draws, with their state at c. 1100 (research/data/early-c1100-sites.json):
+// its note, grades and further sources, and for the ducal castle a plan clipped by the Contarini church.
+const c1100SiteEvidence = sites1100.c1100SiteEvidence
+const carried1100 = (/** @type {string} */ era, /** @type {string} */ id) => era === 'c1100' && Object.hasOwn(c1100SiteEvidence, id)
 
 function propertiesForEra(properties, era) {
+  if (carried1100(era, properties.id)) {
+    // The evidence's geometry replaces the feature's in earlySiteFeatures, not a property.
+    const evidence = Object.fromEntries(Object.entries(c1100SiteEvidence[properties.id]).filter(([key]) => key !== 'geometry'))
+    return {
+      ...properties, ...evidence, eras: [...new Set([...properties.eras, 'c1100'])], grades: { ...properties.grades, ...evidence.grades },
+      sourceIds: [...new Set([...properties.sourceIds, ...evidence.sourceIds])],
+    }
+  }
   const evidence1000 = era === 'c1000' && c1000SiteEvidence[properties.id]
   if (evidence1000) return { ...properties, ...evidence1000, grades: { ...properties.grades, ...evidence1000.grades } }
   const castelloEvidence = era === 'c1346' && castello.overrides[properties.id]?.properties
@@ -103,7 +116,8 @@ export const torcelloHouses = 'torcello-north-timber-houses'
 // Only c. 840 offers the four San Marco plans. c. 1000 draws the one plan whose records list it, Dorigo's, whatever
 // reading the link carries, and its c. 1000 evidence clears the reading.
 function visible(properties, era, reading, arcades) {
-  return properties.eras.includes(era) && (!properties.reading || era === 'c1000' || properties.reading === reading) &&
+  return (properties.eras.includes(era) || carried1100(era, properties.id)) &&
+    (!properties.reading || era === 'c1000' || properties.reading === reading) &&
     (era !== 'c1200' || properties.id !== loredan || arcades === undefined || arcades === arcadeReading) &&
     (!properties.alternative || arcades === undefined || arcades === properties.alternative)
 }
@@ -131,7 +145,7 @@ export function earlySiteRecord(id, era, reading = defaultChurchReading, arcades
     }
     return {
       properties,
-      sources: arcadeRecord(id, era) ? arcadeReferences : packet.sources,
+      sources: arcadeRecord(id, era) ? arcadeReferences : carried1100(era, id) ? { ...sites1100.sources, ...packet.sources } : packet.sources,
     }
   }
 }
@@ -150,7 +164,8 @@ export function earlySiteFeatures(era, reading = defaultChurchReading, arcades =
       .map(([attribute, grade]) => [attribute + '_grade', grade]))
     const arcade = arcadeRecord(properties.id, era)
     const editionGeometry = era === 'c1200' ? medieval.c1200SiteGeometry[properties.id]
-      : era === 'c1346' ? castello.overrides[properties.id]?.geometry : undefined
+      : era === 'c1346' ? castello.overrides[properties.id]?.geometry
+      : carried1100(era, properties.id) ? c1100SiteEvidence[properties.id].geometry : undefined
     const shape = arcade ? { type: 'Polygon', coordinates: [arcadeFootprint(arcade)] } : editionGeometry ?? geometry
     features.push({ type: 'Feature', geometry: shape, properties: { ...properties, ...grades } })
   }

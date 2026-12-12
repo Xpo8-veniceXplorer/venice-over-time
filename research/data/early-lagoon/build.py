@@ -12,7 +12,7 @@ from shapely.geometry.polygon import orient
 from landforms import (
     ARCHIPELAGO, BATHYMETRY, BATHYMETRY_ZONES, BOUNDS, BUILT_GROUND, CASTELLO_EAST_SECTOR, CHANNEL_OUTLINES,
     CHANNEL_OUTLINES_C1000, CHANNELS, CUT_BY_CHANNELS, EDGES, EDITION_SITE_GEOMETRY, LAND_FORMS, LEVELS, MEDIEVAL_PACKET,
-    SAN_MARCO_BASIN_REACH, SITES_BEFORE_900, elevation_in,
+    SAN_MARCO_BASIN_REACH, SITES_BEFORE_900, edition_entry, elevation_in,
 )
 from reference_1500 import REFERENCE_CHANNELS, REFERENCE_LANDFORMS, REFERENCE_REPLACEMENTS
 
@@ -28,8 +28,9 @@ EXTENT = set_precision(box(*BOUNDS), PRECISION)
 # Terrain zones drawn from the dated waterways of the site packet in both medieval editions (landforms.py).
 DATED_WATERWAYS = {"medieval-grand-canal", "giudecca-channel"}
 BEFORE_900 = {"421", "c540", "c700", "c840"}
-# The editions drawn on the natural Rivoalto archipelago: those before 900, and c. 1000, which adds its made ground.
-NATURAL = BEFORE_900 | {"c1000"}
+# The editions drawn on the natural Rivoalto archipelago: those before 900, and c. 1000 and c. 1100, which add their
+# made ground.
+NATURAL = BEFORE_900 | {"c1000", "c1100"}
 # Drawn islands that take the firm ground of the Rivoalto archipelago before 900.
 ARCHIPELAGO_ISLANDS = {"rivoalto-north", "rivoalto-south", "olivolo"}
 # About 30 m: the bathymetry's channels stop short of the archipelago and the later town, where the archipelago's
@@ -41,6 +42,9 @@ SITES = unary_union([shape(geometry) for geometry in SITES_BEFORE_900])
 # Outlines kept as drawn before 900: the map extent, and cells shared with the site packets.
 EXACT_OUTLINES = {"lagoon", "torcello-occupation", "torcello-port", "san-marco-settlement-ground", "san-marco-tidal-basin"}
 OUTPUT = Path(__file__).with_name("geometry.json")
+# Editions written to a file of their own, geometry-<edition>.json, so that adding them leaves geometry.json, which the
+# settlement outputs of the earlier editions hash, as it was.
+SEPARATE = {"c1100"}
 
 
 def channel_polygon(points, width, smooth=False):
@@ -220,9 +224,10 @@ def edition(era, levels):
         if isinstance(points, dict) and "type" in points:
             geometry = shape(points)
         elif isinstance(points, dict):
-            # An outline for each edition: the union of its rings, drawn as authored.
-            rings = points[era]
-            geometry = Polygon(rings[0]) if len(rings) == 1 else unary_union([Polygon(ring) for ring in rings])
+            # An outline for each edition: a geometry, or the union of its rings, drawn as authored.
+            rings = edition_entry(points, era)
+            geometry = shape(rings) if isinstance(rings, dict) else Polygon(rings[0]) if len(rings) == 1 \
+                else unary_union([Polygon(ring) for ring in rings])
         else:
             geometry = Polygon(spline(points) if smooth and zone not in EXACT_OUTLINES else points)
         zones.append((zone, en, it, refs, height, geometry))
@@ -244,7 +249,7 @@ def edition(era, levels):
         giudecca = next(zone[-1] for zone in zones if zone[0] == "giudecca-channel")
         reach = unary_union([Polygon(ring) for ring in SAN_MARCO_BASIN_REACH]).difference(town).difference(giudecca)
         zones = [(*zone[:-1], zone[-1].union(reach)) if zone[0] == "san-marco-basin" else zone for zone in zones]
-    outlines = CHANNEL_OUTLINES_C1000 if era == "c1000" else CHANNEL_OUTLINES
+    outlines = CHANNEL_OUTLINES_C1000 if era in ("c1000", "c1100") else CHANNEL_OUTLINES
     zones.extend(
         (zone, en, it, refs, -1.35, shape(outlines[zone]) if smooth and zone in outlines
          else channel_polygon(points, width, smooth))
@@ -326,7 +331,11 @@ def waterway_banks(terrain, cannaregio=None):
 
 if __name__ == "__main__":
     result = {era: edition(era, levels) for era, levels in LEVELS.items()}
-    OUTPUT.write_text(json.dumps({"bounds": BOUNDS, "editions": result}, separators=(",", ":")) + "\n")
+    OUTPUT.write_text(json.dumps({"bounds": BOUNDS, "editions": {era: terrain for era, terrain in result.items()
+                                                                 if era not in SEPARATE}}, separators=(",", ":")) + "\n")
+    for era in sorted(SEPARATE):
+        OUTPUT.with_name(f"geometry-{era}.json").write_text(
+            json.dumps({"bounds": BOUNDS, "editions": {era: result[era]}}, separators=(",", ":")) + "\n")
     cannaregio = shape(MEDIEVAL_PACKET["c1200SiteGeometry"]["medieval-cannaregio-channel"])
     banks = {
         "c1200": waterway_banks(result["c1200"]["features"], cannaregio),

@@ -482,3 +482,12 @@ test('job E: San Giorgio’s façade strip spans its west front, and the Trinit�
   assert.ok(trinita.events.some(({ id }) => id === 'trinita-cleared-for-salute'))
   assert.ok(!featureEvidence('1500', 'santa-maria-della-salute').events.some(({ id }) => id === 'trinita-cleared-for-salute'))
 })
+
+test('the c. 1600 timeline entry links the packet’s first source image, Scolari’s plan', () => {
+  const [scolari] = packet.sourceImages
+  for (const locale of ['en', 'it']) {
+    const entry = editions(locale).find(({ id }) => id === 'c1600')
+    assert.equal(entry.url, scolari.url)
+    assert.equal(entry.rights, scolari.licence)
+  }
+})

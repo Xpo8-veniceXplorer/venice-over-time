@@ -5,7 +5,7 @@ import { earlyEditionIds } from '../src/early-editions.js'
 import { earlyLandmarkHistory, earlyLandmarksForEra } from '../src/early-landmark-history.js'
 
 test('each early edition has one bilingual, sourced state for each original detailed landmark', () => {
-  assert.equal(earlyLandmarkHistory.length, 56)
+  assert.equal(earlyLandmarkHistory.length, 64)
   assert.ok(Object.isFrozen(earlyLandmarkHistory))
   for (const eraId of earlyEditionIds) {
     const rows = earlyLandmarksForEra(eraId)

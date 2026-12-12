@@ -26,6 +26,13 @@ what changed by c. 1000. Run from the repository root after archipelago.py:
    complex; its position is a choice among the zones the note gives.
 
 The random wobble comes from SEED, so two runs give the same file. The c. 840 file is not changed.
+
+c. 1100 (builtGround.c1100 in research/data/early-1000-1100.json) keeps all of this and adds, in
+rivoalto-archipelago-c1100.json, a disc of made ground round each church the packet marks yes, yes-c or probable at
+c. 1100, centred on the parish core of research/data/period-city/medieval-edges.json or on the packet's locator. A
+disc fills only the marsh of the archipelago: it keeps off the firm ground, the lakes, the canal, the San Gregorio
+marsh and the places where the packet puts no house at either date (ABSENT_AT_BOTH), and it fills no open water, so
+a disc at San Giorgio, Murano or the Lido adds nothing. The c. 1000 file is not changed.
 """
 
 import json
@@ -37,11 +44,20 @@ from shapely.geometry import Point, Polygon, shape
 from shapely.ops import unary_union
 
 from archipelago import (
-    LAKE_RIM, MIN_ISLAND_M2, SIMPLIFY_M, WOBBLE, bearing_along, blob, clean, draw, grand_canal, metres, multipolygon,
-    parts, point,
+    DATA, LAKE_RIM, MIN_ISLAND_M2, SIMPLIFY_M, WOBBLE, bearing_along, blob, clean, draw, grand_canal, metres,
+    multipolygon, parts, point,
 )
 
 OUTPUT = Path(__file__).with_name("rivoalto-archipelago-c1000.json")
+OUTPUT_C1100 = Path(__file__).with_name("rivoalto-archipelago-c1100.json")
+PACKET = DATA / "early-1000-1100.json"
+EDGES = DATA / "period-city" / "medieval-edges.json"
+# The churches the packet locates only by the 1808 parcel of the demolished church: the parcel's centroid in the EPFL
+# land register (commit 15dafe2), San Severo's way/4147 (parcel 3786) and San Boldo's way/16907 (parcel 10740).
+PARCEL_LOCATORS = {"san-severo": (12.34358, 45.436197), "sant-agata-san-boldo": (12.328745, 45.439412)}
+# The discs of NEVER that name the places the packet puts no house at either date (builtGround.absentAtBoth). The
+# other discs of NEVER hold for c. 1000 only: San Stin, for one, had divided house plots by 1038.
+ABSENT_AT_BOTH = ["north-cannaregio", "west-dorsoduro", "san-gregorio-marsh", "east-castello", "giudecca"]
 BATHYMETRY = Path(__file__).with_name("bathymetry-2002.json")
 SEED = 1000
 
@@ -254,6 +270,49 @@ def main():
         "sanGiorgioGround": multipolygon(church.difference(mill).simplify(SIMPLIFY_M)),
         "millLakes": multipolygon(mill.simplify(SIMPLIFY_M)),
         "saltPans": {group: multipolygon(pans) for group, pans in salt.items()},
+    }, separators=(",", ":")) + "\n")
+    main_c1100(made, islands, firm, lakes, canal, gregorio)
+
+
+def church_discs():
+    """The packet's c. 1100 church discs: (church, [lon, lat], radius in metres, where the centre comes from)."""
+    packet = json.loads(PACKET.read_text(encoding="utf-8"))
+    rule = next(part for part in packet["builtGround"]["c1100"]["parts"] if part["id"] == "church-discs")
+    cores = {core["id"]: core["coordinate"] for core in json.loads(EDGES.read_text(encoding="utf-8"))["parishCores"]}
+    discs = []
+    for parish in packet["parishes"]:
+        if parish["c1100"] not in rule["eligibleStatuses"]:
+            continue
+        church = parish["id"]
+        if church in cores:
+            centre, where = cores[church], "parish core in medieval-edges.json"
+        elif "coordinate" in parish.get("locator", {}):
+            centre, where = parish["locator"]["coordinate"], "packet locator"
+        else:
+            centre, where = PARCEL_LOCATORS[church], "centroid of the 1808 parcel " + ", ".join(parish["locator"]["epfl1808Ids"])
+        discs.append((church, centre, rule["radiusM"], where))
+    return discs
+
+
+def main_c1100(made, islands, firm, lakes, canal, gregorio):
+    """c. 1100: the made ground of c. 1000 and the packet's church discs, filled where they meet the archipelago's marsh."""
+    discs = church_discs()
+    absent = unary_union([point(lonlat).buffer(radius, quad_segs=16) for name, lonlat, radius in NEVER if name in ABSENT_AT_BOTH])
+    round_churches = unary_union([point(lonlat).buffer(radius, quad_segs=16) for _, lonlat, radius, _ in discs])
+    fill = round_churches.intersection(islands).difference(firm).difference(lakes).difference(canal).difference(gregorio)
+    # Every piece of the fill is kept, however small, so no sliver of marsh is left between it and the c. 1000 ground.
+    added = unary_union([part for part in parts(fill.difference(absent).difference(made)) if part.area >= 1])
+    OUTPUT_C1100.write_text(json.dumps({
+        "method": {
+            "inputs": ["research/data/early-lagoon/rivoalto-archipelago-c1000.json (the made ground, lakes and canal of c. 1000)",
+                       "research/data/early-1000-1100.json (builtGround.c1100: the church discs and their statuses)",
+                       "research/data/period-city/medieval-edges.json (the parish cores)"],
+            "discs": [[church, list(centre), radius, where] for church, centre, radius, where in discs],
+            "absentAtBoth": ABSENT_AT_BOTH,
+        },
+        "neverAt1100": [[name, list(lonlat), radius] for name, lonlat, radius in NEVER if name in ABSENT_AT_BOTH],
+        "churchDiscs": multipolygon(added),
+        "made": multipolygon(unary_union([made, added])),
     }, separators=(",", ":")) + "\n")
 
 

@@ -7,7 +7,7 @@ import domesticSources from '../research/data/domestic-facade-sources.json' with
 import { cannaregioAppearanceSources } from './cannaregio-c1863-facade.js'
 import { ordinaryEarlyAppearance } from './early-appearance.js'
 import { palmieriHouse, palmieriTowers } from './early-palmieri-evidence.js'
-import { sanNicoloAppearance, sanNicoloEras, sanNicoloId, sanNicoloSurvey } from './early-san-nicolo.js'
+import { sanNicoloAppearanceFor, sanNicoloEras, sanNicoloId, sanNicoloSurvey } from './early-san-nicolo.js'
 import { donatoBlocksId, donatoBrickColour, donatoId, donatoPacket } from './murano-donato.js'
 import { arcadeRecord, timberHouse } from './grand-canal-arcades.js'
 import data from '../research/data/period-appearance.json' with { type: 'json' }
@@ -150,7 +150,7 @@ const donatoBlocksDetails = {
 
 /** @param {string} eraId @param {string} [buildingId] */
 function overrideFor(eraId, buildingId) {
-  if (buildingId === sanNicoloId && sanNicoloEras.includes(eraId)) return sanNicoloAppearance
+  if (buildingId === sanNicoloId && sanNicoloEras.includes(eraId)) return sanNicoloAppearanceFor(eraId)
   if (eraId === 'c1346' && buildingId === caDaMosto) return mostoAppearance
   if (eraId === 'c1346' && buildingId === palmieriHouse) return palmieriAppearance
   if (eraId === 'c1346' && buildingId === palmieriTowers) return palmieriTowerAppearance
