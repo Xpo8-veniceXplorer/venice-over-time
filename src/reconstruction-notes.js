@@ -1,7 +1,7 @@
 import c1600Packet from '../research/data/period-city/c1600.json' with { type: 'json' }
 import { editions, places } from './catalog.js'
 import { arsenaleCrossings, campanile1886Photo, campanile1886Note } from './evidence-landmarks.js'
-import { revisions } from './evidence-revisions.js'
+import { placeRevisions } from './place-revisions.js'
 import { evidenceSources } from './evidence-sources.js'
 import { campanile1913Dimensions, campanile1913Photo, salute1913DrumEvidence } from './landmark-references.js'
 
@@ -205,7 +205,7 @@ export function reconstructionNotes(eraId, placeId, locale) {
     }
   }
   if (era.id === '1500' && placeId === 'il-redentore') {
-    const { note, sourceIds } = revisions['redentore-pre-church-site']
+    const { note, sourceIds } = placeRevisions['redentore-pre-church-site']
     const source = evidenceSources[sourceIds[0]]
     return { edition: editionNotes[era.id][language], place: note[language], credit: source.archive, url: source.url }
   }
@@ -220,7 +220,7 @@ export function reconstructionNotes(eraId, placeId, locale) {
     }
   }
   if (era.id === '1997' && placeId === 'teatro-la-fenice') {
-    const { note, sourceIds } = revisions['fenice-fire-footprint']
+    const { note, sourceIds } = placeRevisions['fenice-fire-footprint']
     const source = evidenceSources[sourceIds[0]]
     return { edition: editionNotes[era.id][language], place: note[language], credit: source.archive, url: source.url }
   }

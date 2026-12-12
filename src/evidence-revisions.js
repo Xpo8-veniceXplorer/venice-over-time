@@ -10,6 +10,7 @@ import { addReference, bilingual as bi, evidenceSources } from './evidence-sourc
 import { finalRegrade, openRoof } from './final-review-regrades.js'
 import { datedEvent, placeEvents } from './evidence-landmarks.js'
 import { eventSourceIds, eventStatus } from './event-citations.js'
+import { placeRevisions } from './place-revisions.js'
 import { waterfrontRevisions, waterfrontVolumes } from './waterfront-evidence.js'
 import { cemeteryHistory, cityLeaflet, islandHistory } from './city-cemetery.js'
 
@@ -65,12 +66,6 @@ const santaLuciaTassini = addReference('santa-lucia-tassini', 'Giuseppe Tassini 
       'Trascrizione di una testimonianza successiva che data al 1861 la demolizione della chiesa.'),
   })
 
-addReference('fenice-reconstruction-history', 'La Fenice · Storia', 'Fondazione Teatro La Fenice',
-  'https://www.teatrolafenice.it/fondazione-teatro-la-fenice/storia/', {
-    acquisition: 'inspected',
-    limits: bi('Documents the 1996 fire, surviving masonry and the reconstruction chronology. The September 1997 wall heights and temporary cover remain uncertain.',
-      'Documenta il rogo del 1996, le murature superstiti e la cronologia della ricostruzione. Restano incerte le altezze dei muri e le eventuali coperture provvisorie nel settembre 1997.'),
-  })
 addReference('fenice-colour-orthophoto', 'Ortofoto a colori · 2000', 'MASE · Geoportale Nazionale',
   'https://wms.pcn.minambiente.it/ogc?map=/ms_ogc/WMS_v1.3/raster/ortofoto_colore_00.map&service=WMS&request=GetCapabilities', {
     acquisition: 'inspected',
@@ -209,10 +204,6 @@ const accademiaConnectionSources = accademiaConnections.map(({ id, version }) =>
         'Cartografa l’asse del passaggio pedonale odierno in legno. Larghezza, quota e data di costruzione restano da verificare.'),
     }))
 
-const redentoreSources = [
-  '1500', 'redentore-angeli', 'redentore-palladio-museum', 'c1729', 'redentore-osm-site',
-]
-
 addReference('redentore-angeli', 'Chiesa e Convento del Santissimo Redentore', 'Flaminio Corner · Notizie storiche, 1763',
   'https://www.conoscerevenezia.it/?p=24543', {
     acquisition: 'inspected',
@@ -290,19 +281,7 @@ export const revisions = {
   ...waterfrontRevisions,
   ...giudecca1846Revisions,
   ...giudecca1863Revisions,
-  'redentore-pre-church-site': {
-    ...revision('giudecca', 0, 0, 'Giudecca waterfront before Il Redentore',
-      'Riva della Giudecca prima del Redentore', redentoreSources, [], bi(
-        'De’ Barbari’s 1500 woodcut shows low buildings along the wider Giudecca waterfront and gardens behind them. Santa Maria degli Angeli and its hermitage are documented in the 1530s and 1540s. Work on Palladio’s church began in 1577. It appears on Ughi’s plan around 1729. The dot locates the entrance of the later church. The exact bank line and earlier buildings at this point are uncertain.',
-        'Nella xilografia del 1500 di de’ Barbari si vedono edifici bassi lungo la riva della Giudecca, con orti alle spalle. Santa Maria degli Angeli e il suo eremo sono documentati negli anni Trenta e Quaranta del Cinquecento. Nel 1577 iniziarono i lavori della chiesa di Palladio, raffigurata nella pianta di Ughi del 1729 circa. Il punto indica l’ingresso della chiesa palladiana. Qui restano incerti il tracciato della riva e gli edifici precedenti.')),
-    // The dot draws no building at this detailed site, so the undrawn attributes do not apply.
-    grades: { position: 'B', footprint: 'N', height: 'N', roof: 'N', appearance: 'N', date: 'B' },
-    attributes: Object.fromEntries(['footprint', 'height', 'roof', 'appearance'].map(attribute => [attribute, {
-      grade: 'N', sourceIds: redentoreSources, note: bi(
-        'The dot locates the site and draws no building, so this attribute does not apply.',
-        'Il punto localizza il sito e non disegna alcun edificio, quindi l’attributo non si applica.'),
-    }])),
-  },
+  'redentore-pre-church-site': placeRevisions['redentore-pre-church-site'],
   'fenice-pre-theatre': {
     ...revision('san-marco', 0, 1, 'Campo San Fantin · Before La Fenice',
       'Campo San Fantin · Prima della Fenice',
@@ -311,13 +290,7 @@ export const revisions = {
         'Le carte collocano il sito nel tessuto edificato di San Fantin. Qui la società teatrale acquistò un gruppo di case. Le demolizioni iniziarono nell’aprile 1790 e la Fenice fu inaugurata il 16 maggio 1792. Il contorno localizza il sito con il perimetro del teatro attuale. Restano incerti i confini delle proprietà precedenti, le altezze dei muri e le coperture.')),
     grades: { position: 'B', footprint: 'D', height: 'D', roof: 'D', appearance: 'D', date: 'B' },
   },
-  'fenice-fire-footprint': {
-    ...revision('san-marco', 6, 6, 'La Fenice · Fire-damaged, awaiting reconstruction',
-      'La Fenice · Danneggiata dal rogo, in attesa di ricostruzione', ['fenice-reconstruction-history', 'fenice-colour-orthophoto', 'today'], [], bi(
-        'The fire of 29 January 1996 severely damaged La Fenice. On 17 September 1997 the auditorium and stage tower were still awaiting reconstruction. Part of the entrance range on Campo San Fantin survived, and the finished roof over the inner Apollinee range belongs to the later reconstruction. Approximate modern OpenStreetMap footprints locate these parts of the theatre. The 2000 aerial mosaic shows a possible construction cover. Its installation date and the extent and height of surviving masonry in September 1997 remain uncertain. The other entrance and wing roofs are schematic.',
-        'Il rogo del 29 gennaio 1996 danneggiò gravemente la Fenice. Il 17 settembre 1997 la sala teatrale e la torre scenica erano ancora da ricostruire. Parte dell’avancorpo su campo San Fantin era rimasta in piedi. Il tetto definitivo del corpo più interno delle Sale Apollinee risale alla successiva ricostruzione. Le sagome attuali di OpenStreetMap localizzano approssimativamente queste parti del teatro. Nel mosaico aereo del 2000 si vede una possibile copertura di cantiere. Restano incerte la data di posa e l’estensione e l’altezza delle murature superstiti nel settembre 1997. Gli altri tetti dell’avancorpo e quelli delle ali sono schematici.')),
-    grades: { position: 'B', footprint: 'C', height: 'D', roof: 'D', appearance: 'D', date: 'C' },
-  },
+  'fenice-fire-footprint': placeRevisions['fenice-fire-footprint'],
   'accademia-platform-connections': {
     ...revision('dorsoduro', 7, 7, 'Accademia boarding platform connections', 'Passerelle degli approdi di Accademia',
       accademiaConnectionSources, [], bi(
