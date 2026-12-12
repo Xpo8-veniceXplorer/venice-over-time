@@ -13,7 +13,7 @@ import { boatGeometry } from './boat-forms.js'
 import { boatEvidence, boatGrade, boatPlacement } from './boat-evidence.js'
 import {
   boatDetail, boatPose, boatRoute, boatSpeed, boatsAnimate, highDetailMinZoom, idShare, kelvinAngle, rowingInfluence,
-  swayFrequency, swayShare, tooSlowToAnimate,
+  slowWindowMs, swayFrequency, swayShare, tooSlowToAnimate,
 } from './boat-motion.js'
 import { boatEditionIds, loadBoatRecord } from './boat-records.js'
 import { gradeColors } from './grade-colors.js'
@@ -21,6 +21,9 @@ import { quayDepth } from './ground-relief.js'
 import { releasePath } from './release-path.js'
 
 const { MercatorCoordinate } = maplibregl
+
+// A device found too slow to draw the moving boats keeps them still for the rest of the page's life, in every edition.
+let slowDevice = false
 
 // Vessels this long read from the whole city; smaller boats only within `smallBoatsReach` of the centre, from
 // `smallBoatsMinZoom`, as a gondola is under a pixel wide below it.
@@ -345,8 +348,6 @@ ${rockChunks[2]}`)
   // moves it draws anyway and the boats move with its frames, asking for none of their own so as never to slow a load.
   let settled = false
   let settledAt = 0
-  // When this device draws the city too slowly for the boats to move, they keep still until the scene reloads.
-  let slow = false
   /** @type {number[]} */
   const frames = []
   const settle = () => {
@@ -359,13 +360,15 @@ ${rockChunks[2]}`)
     settled = false
   }
   function gate() {
-    const animate = !slow && boatsAnimate({
+    const animate = !slowDevice && boatsAnimate({
       grade: Boolean(grade), reducedMotion: Boolean(reducedMotion?.matches), hidden: document.hidden, zoom: map.getZoom(),
     })
     if (animate === running) return
     running = animate
     if (running) {
-      lastFrame = nextFrame = performance.now()
+      // Time spent still, as behind a hidden tab, says nothing of how fast the device draws: measure afresh.
+      lastFrame = nextFrame = settledAt = performance.now()
+      frames.length = 0
       frame = requestAnimationFrame(tick)
     } else {
       cancelAnimationFrame(frame)
@@ -379,9 +382,9 @@ ${rockChunks[2]}`)
     frame = requestAnimationFrame(tick)
     if (settled) {
       frames.push(now)
-      while (frames[0] <= now - 1000) frames.shift()
+      while (frames[0] <= now - slowWindowMs) frames.shift()
       if (tooSlowToAnimate(frames, now, settledAt)) {
-        slow = true
+        slowDevice = true
         gate()
         return
       }
