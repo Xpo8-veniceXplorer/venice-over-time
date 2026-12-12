@@ -225,7 +225,8 @@ function browse(typed) {
   const reading = typed.q ? readQuery(index, typed.q) : null
   const eraName = id => { const era = index.editions.find(item => item.id === id); return [local(era?.label), local(era?.title)].filter(Boolean).join(' · ') }
   // Keep the words used to count the bars. Removing a date and treating the year as text are separate actions.
-  const dateHref = id => routeHref({ ...filters(typed), q: route.q, era: route.era === id ? '' : id, exact: reading?.era && typed === route ? '1' : '' })
+  const literalYear = route.q && readQuery(index, route.q).era
+  const dateHref = id => routeHref({ ...filters(typed), q: route.q, era: route.era === id ? '' : id, exact: literalYear ? '1' : '' })
   const readAs = reading && (reading.era || reading.places.length || route.era) ? `<div class="read-as"><span class="read-as__label">${h(t.readAs)}</span>
     ${route.q ? `<span class="read-as__chip">${h(t.words)} <b>${h(route.q)}</b></span>` : ''}
     ${route.era ? `<a class="read-as__chip read-as__chip--on" href="${h(dateHref(route.era))}" aria-label="${h(t.removeDate)}">${h(eraName(route.era))} <span aria-hidden="true">×</span></a>` : ''}

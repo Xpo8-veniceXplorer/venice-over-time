@@ -114,6 +114,11 @@ test('clearing a typed date, changing collection and loading more preserve the r
   await page.locator('.more').press('Enter')
   await expect(results.nth(firstNew)).toBeFocused()
 
+  await page.goto('/research/?q=1500+1846')
+  await page.locator('[data-filter="date"]').selectOption('')
+  await expect(page.locator('input[name="q"]')).toHaveValue('1846')
+  await expect(page.locator('.bar[aria-current]')).toHaveCount(0)
+
   await page.goto('/research/?q=rialto+1500&era=c1729')
   const places = page.locator('.tab[href*="places"]')
   const count = Number(await places.locator('.tab__count').innerText())
