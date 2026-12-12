@@ -42,6 +42,7 @@ import { zeccaCourt } from './zecca-c1886.js'
 import { alaNapoleonica1886Evidence } from './ala-napoleonica-c1886.js'
 
 import { editionSlot, editionTable, evidenceAttributes, evidenceEditionIds } from './evidence-editions.js'
+import { c1600Surface, c1600Surfaces } from './c1600-cards.js'
 import { uniqueLinks } from './event-citations.js'
 
 export { evidenceAttributes, evidenceEditionIds, evidenceSources, detailedSiteIds }
@@ -251,12 +252,21 @@ const arsenaleDial = {
 }
 
 /**
+ * A feature's card in an edition. A surface standing in c. 1600 takes the grades its c. 1600 card gives, so the grade view
+ * reads what the card says (src/c1600-cards.js).
  * @param {string} eraId
  * @param {string} id
  * @returns {(ReturnType<typeof entry> & Partial<Pick<ReturnType<typeof dieciSaviEvidence>, 'roofFitting'>> &
  *   { ordinaryReview?: boolean, arsenaleDial?: typeof arsenaleDial }) | undefined}
  */
 export function featureEvidence(eraId, id) {
+  const record = editionEvidence(eraId, id)
+  const surface = eraId === 'c1600' && record ? c1600Surfaces[id] : undefined
+  return surface ? c1600Surface(record, { kind: surface[0], first: surface[1], last: surface[2] }) : record
+}
+
+/** @param {string} eraId @param {string} id @returns {ReturnType<typeof featureEvidence>} */
+function editionEvidence(eraId, id) {
   const edition = editionSlot(eraId)
   if (edition < 0) return undefined
   const sanMarco = sanMarcoModelEvidence(eraId, id)

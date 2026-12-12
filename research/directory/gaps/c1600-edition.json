@@ -3,18 +3,25 @@
     "id": "c1600-ordinary-bridges",
     "areaEditions": [
       "cannaregio/1500",
+      "cannaregio/c1600",
       "cannaregio/c1729",
       "castello/1500",
+      "castello/c1600",
       "castello/c1729",
       "dorsoduro/1500",
+      "dorsoduro/c1600",
       "dorsoduro/c1729",
       "giudecca/1500",
+      "giudecca/c1600",
       "giudecca/c1729",
       "san-marco/1500",
+      "san-marco/c1600",
       "san-marco/c1729",
       "san-polo/1500",
+      "san-polo/c1600",
       "san-polo/c1729",
       "santa-croce/1500",
+      "santa-croce/c1600",
       "santa-croce/c1729"
     ],
     "status": "source",
@@ -38,12 +45,12 @@
     ],
     "status": "source",
     "text": {
-      "en": "Ca’ Vendramin Calergi stood in 1600 without the wing that Vincenzo Scamozzi added over the garden in 1614. The c. 1729 roof units follow the 1808 parcel, which already includes that wing, so c. 1600 draws it too. The c. 1600 cards of the two roof units say so, cite the event and grade the footprint D.",
-      "it": "Nel 1600 Ca’ Vendramin Calergi esisteva senza l’ala che Vincenzo Scamozzi aggiunse sul giardino nel 1614. Le unità di tetto del 1729 circa seguono la particella del 1808, che comprende già quell’ala, perciò anche il 1600 circa la disegna. Le schede del 1600 circa delle due unità di copertura lo dicono, citano l’evento e danno all’impronta il grado D."
+      "en": "Ca’ Vendramin Calergi stood in 1600 before Vincenzo Scamozzi enlarged its wing over the garden in 1614. The c. 1729 roof units follow the 1808 parcel, which already includes the enlarged wing, so c. 1600 draws it too. The c. 1600 cards of the two roof units say so, cite the event and grade the footprint D.",
+      "it": "Nel 1600 Ca’ Vendramin Calergi esisteva prima che Vincenzo Scamozzi ne ampliasse l’ala sul giardino nel 1614. Le unità di tetto del 1729 circa seguono la particella del 1808, che comprende già l’ala ampliata, perciò anche il 1600 circa la disegna. Le schede del 1600 circa delle due unità di copertura lo dicono, citano l’evento e danno all’impronta il grado D."
     },
     "settle": {
-      "en": "A dated plan or survey that separates the 1614 wing from the palace of 1481–1509, and an event row for the wing with its primary record.",
-      "it": "Una pianta o un rilievo datati che distinguano l’ala del 1614 dal palazzo del 1481–1509, e una riga di evento per l’ala con il suo documento primario."
+      "en": "A dated plan or survey that separates Scamozzi’s enlargement of 1614 from the palace of 1481–1509, and an event row for the enlargement with its primary record.",
+      "it": "Una pianta o un rilievo datati che distinguano l’ampliamento di Scamozzi del 1614 dal palazzo del 1481–1509, e una riga di evento per l’ampliamento con il suo documento primario."
     },
     "notes": [
       "research/notes/city/period-city-1600.md"
@@ -131,18 +138,25 @@
     "id": "c1600-boats-ships",
     "areaEditions": [
       "cannaregio/1500",
+      "cannaregio/c1600",
       "cannaregio/c1729",
       "castello/1500",
+      "castello/c1600",
       "castello/c1729",
       "dorsoduro/1500",
+      "dorsoduro/c1600",
       "dorsoduro/c1729",
       "giudecca/1500",
+      "giudecca/c1600",
       "giudecca/c1729",
       "san-marco/1500",
+      "san-marco/c1600",
       "san-marco/c1729",
       "san-polo/1500",
+      "san-polo/c1600",
       "san-polo/c1729",
       "santa-croce/1500",
+      "santa-croce/c1600",
       "santa-croce/c1729"
     ],
     "status": "source",
@@ -263,8 +277,7 @@
     "id": "c1600-san-giorgio-harbour-towers",
     "areaEditions": [
       "san-marco/1500",
-      "san-marco/c1729",
-      "san-marco/1846"
+      "san-marco/c1729"
     ],
     "status": "source",
     "text": {

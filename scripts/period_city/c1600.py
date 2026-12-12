@@ -179,6 +179,13 @@ def sites(buildings, periods, context, events, plan, build):
             parts.extend(polygonal(project(shape(item['geometry']))) for item in buildings
                          if item['properties']['tier'] == 'wall' and item['properties']['building_id'] in treatment['walls'])
         footprint = union_all([part.buffer(0) for part in parts if not part.is_empty])
+        if treatment.get('kind') == 'reclaimed':
+            # The reclaimed ground ends at the quay c. 1729 draws, and the rii that reach that quay stay open: the band is
+            # the ground c. 1729 draws behind its quay, not the 1500 water polygon, which runs on into the lagoon.
+            water = union_all([context.modern_water, *[polygonal(project(shape(item['geometry']))) for item in periods
+                               if item['properties']['kind'] == 'water' and any(run['first'] <= LATE <= run['last']
+                                                                               for run in runs(item['properties']))]])
+            footprint = polygonal(footprint.difference(water))
         if footprint.is_empty:
             continue
         footprints[event_id] = footprint
@@ -385,6 +392,100 @@ def nested(buildings, project, threshold):
     return sorted(set(found))
 
 
+def origin(pieces, run, geometry, project):
+    """Where a wall standing in c. 1600 comes from, for its card (src/c1600-cards.js): `both` editions in one form, `1500`
+    kept inside a later change's site, `twin` carried back from c. 1729 on the outline 1500 draws too, or `c1729` alone."""
+    if run['first'] <= EARLY and run['last'] >= LATE:
+        return 'both'
+    if run['last'] == C1600:
+        return '1500'
+    for piece in pieces:
+        if piece['properties']['tier'] == 'wall' and early_only(piece['properties']):
+            old = make_valid(project(shape(piece['geometry'])))
+            if old.symmetric_difference(geometry).area <= 0.05 * geometry.area:
+                return 'twin'
+    return 'c1729'
+
+
+KEEP = ('height_source', 'facade_type', 'ridge_deg', 'parcel_id', 'height_method', 'roof_form', 'roof_rise', 'event_ids',
+        'island_area')
+
+
+def draw_alone(building, polygon, variant, grades, **marks):
+    """Draw a piece of a wall in c. 1600 alone, with its grades and the marks its card reads."""
+    building(C1600, C1600, polygon, variant['height'], variant['tone'], variant['building_id'],
+             polygon.representative_point(), base=variant.get('base', 0), wall_decimals=7,
+             **({'evidence_id': variant['evidence_id']} if 'evidence_id' in variant else {}),
+             **{f'{attribute}_grade': grades[attribute] for attribute in ATTRIBUTES},
+             **{name: variant[name] for name in KEEP if variant.get(name) is not None}, **marks)
+
+
+def regrade(buildings, project, building, overrides):
+    """Draw in c. 1600 alone, with c. 1600's grades, each wall that its c. 1600 card grades otherwise, so that the grade
+    view reads what the card says: a date of A or B, which the card caps at C, and the grades the build sets for c. 1600,
+    such as Ca' Vendramin's footprint. Returns the building IDs."""
+    pieces = defaultdict(list)
+    for item in buildings:
+        pieces[item['properties']['building_id']].append(item)
+    found = []
+    for item in list(buildings):
+        props = item['properties']
+        if props['tier'] != 'wall':
+            continue
+        here = [run for run in runs(props) if run['first'] <= C1600 <= run['last']]
+        if not here or (here[0]['first'] == C1600 and here[0]['last'] == C1600):
+            continue
+        variant = {**props, **{name: value for name, value in here[0].items() if name not in ('first', 'last')}}
+        grades = {attribute: variant.get(f'{attribute}_grade', 'C') for attribute in ATTRIBUTES}
+        regraded = dict(grades, date='C' if grades['date'] in ('A', 'B') else grades['date'])
+        for prefix, row in overrides.items():
+            if str(props['building_id']).startswith(prefix):
+                regraded.update(row['grades'])
+        if regraded == grades:
+            continue
+        geometry = make_valid(project(shape(item['geometry'])))
+        source = origin(pieces[props['building_id']], here[0], geometry, project)
+        span = (here[0]['first'], here[0]['last'])
+        for piece in pieces[props['building_id']]:
+            if any((run['first'], run['last']) == span for run in runs(piece['properties'])):
+                apply_runs(piece['properties'], [part for run in runs(piece['properties']) for part in without_c1600(run)])
+        for polygon in getattr(geometry, 'geoms', [geometry]):
+            if polygon.geom_type == 'Polygon' and polygon.area >= MIN_AREA:
+                draw_alone(building, polygon, variant, regraded, c1600_from=source, c1600_reason='graded')
+        found.append(props['building_id'])
+    return sorted(set(found))
+
+
+def card_index(buildings, surfaces, project, kept, reasons):
+    """What c. 1600's cards need beyond a wall's own run (src/c1600-cards.js): the walls carried back from c. 1729 that
+    1500 does not draw on the same outline, why each wall kept from 1500 keeps that state, and the kind and run of each
+    surface standing in c. 1600."""
+    pieces = defaultdict(list)
+    for item in buildings:
+        pieces[item['properties']['building_id']].append(item)
+    not_twins = set()
+    for item in buildings:
+        props = item['properties']
+        if props['tier'] != 'wall':
+            continue
+        for run in runs(props):
+            if run['first'] == C1600 and run['last'] >= LATE:
+                geometry = make_valid(project(shape(item['geometry'])))
+                if origin(pieces[props['building_id']], run, geometry, project) != 'twin':
+                    not_twins.add(props['building_id'])
+    standing = {}
+    for item in surfaces:
+        props = item['properties']
+        for run in runs(props):
+            if run['first'] <= C1600 <= run['last']:
+                standing[props['id']] = [props['kind'], run['first'], run['last']]
+    return dict(
+        note={'en': 'Written by the bake for c. 1600’s cards (scripts/period_city/c1600.py): the walls carried back from c. 1729 that 1500 does not draw on the same outline, why each wall kept from 1500 keeps that state, and the kind and run of each surface standing in c. 1600.',
+              'it': 'Scritto dalla cottura per le schede del 1600 circa (scripts/period_city/c1600.py): i muri riportati dal 1729 circa che il 1500 non disegna sulla stessa sagoma, perché ogni muro mantenuto dal 1500 conserva quello stato, e il tipo e l’intervallo di ogni superficie presente nel 1600 circa.'},
+        notTwins=sorted(not_twins), kept=dict(sorted(kept.items())), reasons=dict(sorted(reasons.items())),
+        surfaces=dict(sorted(standing.items())))
+
+
 def give_way(buildings, project, building, water, cuts, threshold, reclaimed=None, index=None):
     """Take slot 0.5 from each city wall that stands then and also in another edition, with its roof and ridge pieces,
     where it lies at least `threshold` in `water`, and draw in c. 1600 alone the part of it outside `cuts` where it
@@ -395,7 +496,6 @@ def give_way(buildings, project, building, water, cuts, threshold, reclaimed=Non
         pieces[item['properties']['building_id']].append(item)
     reclaimed = reclaimed if reclaimed is not None else Polygon()
     result = {'water': [], 'cut': [], 'early': []}
-    keep = ('height_source', 'facade_type', 'ridge_deg', 'parcel_id', 'height_method', 'roof_form', 'roof_rise', 'event_ids')
     for item in list(buildings):
         props = item['properties']
         if props['tier'] != 'wall' or 'island_area' in props:
@@ -427,14 +527,15 @@ def give_way(buildings, project, building, water, cuts, threshold, reclaimed=Non
             continue
         result['cut'].append(props['building_id'])
         variant = {**props, **{name: value for name, value in here[0].items() if name not in ('first', 'last')}}
+        grades = {attribute: variant.get(f'{attribute}_grade', 'C') for attribute in ATTRIBUTES}
+        # Its card caps the date at C, as for every wall carried into c. 1600 (src/c1600-cards.js).
+        grades['date'] = 'C' if grades['date'] in ('A', 'B') else grades['date']
+        source = origin(pieces[props['building_id']], here[0], geometry, project)
+        reason = 'band' if not reclaimed.is_empty and geometry.intersection(reclaimed).area > 1 else 'facade'
         rest = geometry.difference(cuts)
         for polygon in getattr(rest, 'geoms', [rest]):
             if polygon.geom_type == 'Polygon' and polygon.area >= MIN_AREA:
-                building(C1600, C1600, polygon, variant['height'], variant['tone'], variant['building_id'],
-                         polygon.representative_point(), base=variant.get('base', 0), wall_decimals=7,
-                         **({'evidence_id': variant['evidence_id']} if 'evidence_id' in variant else {}),
-                         **{f'{attribute}_grade': variant.get(f'{attribute}_grade', 'C') for attribute in ATTRIBUTES},
-                         **{name: variant[name] for name in keep if variant.get(name) is not None})
+                draw_alone(building, polygon, variant, grades, c1600_from=source, c1600_reason=reason)
     return {key: sorted(set(value)) for key, value in result.items()}
 
 
@@ -472,6 +573,7 @@ def derive(buildings, periods, context, evidence, building, feature, cutouts, su
     partial_walls = []
     island_walls = defaultdict(Counter)
     zoned = {}
+    kept = {}
     for item in buildings:
         props = item['properties']
         before = runs(props)
@@ -481,6 +583,8 @@ def derive(buildings, periods, context, evidence, building, feature, cutouts, su
         event_id, kind = zone_of(geometry)
         zoned[id(item)] = (event_id, before)
         revised = runs_for_c1600(before, kind)
+        if props['tier'] == 'wall' and kind == 'revert' and any(run['last'] == C1600 for run in revised):
+            kept[props['building_id']] = event_id
         if revised != before:
             apply_runs(props, revised)
         if props['tier'] == 'wall' and 'island_area' in props:
@@ -541,9 +645,12 @@ def derive(buildings, periods, context, evidence, building, feature, cutouts, su
                          **{f'{attribute}_grade': 'C' for attribute in ATTRIBUTES}, **keep)
         counts['procuratie-nuove-built']['ten-arcades'] += 1
 
-    def mark(site_id, event_id, kind, geometry, note, grades):
+    def mark(site_id, event_id, kind, geometry, note, grades, sources=()):
         periods.append(feature(geometry, id=site_id, kind=kind, first=C1600, last=C1600))
-        surface_rows.append(dict(event_record(context, event_id, site_id, kind, C1600, C1600, note), grades=grades))
+        row = dict(event_record(context, event_id, site_id, kind, C1600, C1600, note), grades=grades)
+        if sources:
+            row['footprintSourceIds'] = [*row.get('footprintSourceIds', []), *sources]
+        surface_rows.append(row)
         evidence.event(events[event_id])
 
     site_grades = dict(position='C', footprint='C', height='N', roof='N', appearance='N')
@@ -554,7 +661,8 @@ def derive(buildings, periods, context, evidence, building, feature, cutouts, su
             works = footprint.difference(union_all(standing).buffer(0.5)) if standing else footprint
             mark(f'{event_id}-site-c1600', event_id, 'site-locator', works, treatment['siteNote'], grades)
         else:
-            mark(f'{event_id}-site-c1600', event_id, treatment.get('kind', 'site-locator'), footprint, treatment['note'], grades)
+            mark(f'{event_id}-site-c1600', event_id, treatment.get('kind', 'site-locator'), footprint, treatment['note'], grades,
+                 treatment.get('sourceIds', ()))
     # The dated changes that c. 1600's cards show on the walls of the parcels their rows name (src/c1600-cards.js).
     for event_id in sorted(build.get('cardEvents', {}).get('events', {})):
         evidence.event(events[event_id])
@@ -601,6 +709,30 @@ def derive(buildings, periods, context, evidence, building, feature, cutouts, su
     trimmed = give_way(buildings, project, building, water, union_all([reclaimed, *strips]), threshold, reclaimed, index)
     trimmed['early'] = sorted({*trimmed['early'], *kept_early})
     trimmed['nested'] = nested(buildings, project, threshold)
+    trimmed['graded'] = regrade(buildings, project, building, build.get('c1600Grades', {}))
+    for unit in trimmed['early']:
+        kept[unit] = 'band'
+
+    def island_event(key):
+        area, _, event_id = key.partition('/')
+        if not event_id or area not in island_inputs:
+            return None
+        found = [event for event in json.loads((ISLANDS / f'{area}-events.json').read_text())['events'] if event['id'] == event_id]
+        return found and {'title': found[0]['label'], 'earliest': year(found[0].get('earliest')), 'latest': year(found[0].get('latest'))}
+
+    def reason(key):
+        if key == 'band':
+            return {'en': 'its c. 1729 successor reaches into the Fondamente Nove band, ground filled only from 1588 and still bare in 1600 (fondamente-nove-sacche-filled), while this house stands behind the band on the old land',
+                    'it': 'il suo successore del 1729 circa entra nella fascia delle Fondamente Nove, terreno interrato solo dal 1588 e ancora nudo nel 1600 (fondamente-nove-sacche-filled), mentre questa casa sta dietro la fascia, sul terreno antico'}
+        event = events.get(key) or build['landmarkReverts'].get(key) or island_event(key) or {}
+        years = '–'.join(str(value) for value in dict.fromkeys([event.get('earliest'), event.get('latest')]) if value is not None)
+        title = event.get('title') or {'en': key, 'it': key}
+        return {'en': f"the site belongs to a change dated after 1600, {title['en']} ({years}, {key})" if years
+                else f'the site belongs to a change dated after 1600 ({key})',
+                'it': f"il sito appartiene a un cambiamento datato dopo il 1600, {title['it']} ({years}, {key})" if years
+                else f'il sito appartiene a un cambiamento datato dopo il 1600 ({key})'}
+    cards = card_index(buildings, [*periods, *island_periods], project, kept, {key: reason(key) for key in set(kept.values())})
+    (DATA / 'c1600-cards.json').write_text(json.dumps(cards, ensure_ascii=False, separators=(',', ':')) + '\n', encoding='utf-8')
 
     return dict(
         rule=build['rule'],

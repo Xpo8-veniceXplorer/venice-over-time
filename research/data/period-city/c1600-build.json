@@ -97,8 +97,8 @@
         "date": "B"
       },
       "note": {
-        "en": "The sacche behind the Fondamente Nove were being filled from 1588 and sold from 1593, and the quay was built from 1588 to 1607. A record of 11 June 1599 still required 36 passi of embankment on the lagoon side and 14 along the rio at the last sacca by the Crociferi (Galeazzo, p. 44 n. 49). c. 1600 draws the 100 m band behind today’s quay as bare reclaimed ground without buildings, because no source places the houses built on the lots by 1600. The extent of the finished quay in 1600 is open. Height and roof do not apply to open ground.",
-        "it": "Le sacche dietro le Fondamente Nove furono interrate dal 1588 e vendute dal 1593, e la fondamenta fu costruita dal 1588 al 1607. Un atto dell’11 giugno 1599 richiedeva ancora 36 passi di arginatura verso la laguna e 14 lungo il rio nell’ultima sacca presso i Crociferi (Galeazzo, p. 44 n. 49). Il 1600 circa disegna la fascia di 100 m dietro la fondamenta attuale come terreno di bonifica nudo e senza edifici, perché nessuna fonte colloca le case costruite sui lotti entro il 1600. L’estensione della fondamenta finita nel 1600 resta aperta. Altezza e copertura non si applicano a un terreno aperto."
+        "en": "The sacche behind the Fondamente Nove were being filled from 1588 and sold from 1593, and the quay was built from 1588 to 1607. A record of 11 June 1599 still required 36 passi of embankment on the lagoon side and 14 along the rio at the last sacca by the Crociferi (Galeazzo, p. 44 n. 49). c. 1600 draws the ground that c. 1729 draws behind its quay, lagoon in 1500, as bare reclaimed ground without buildings, because no source places the houses built on the lots by 1600, and the rii that reach that quay stay open, as no source closes them in 1600. The extent of the finished quay in 1600 is open. Height and roof do not apply to open ground.",
+        "it": "Le sacche dietro le Fondamente Nove furono interrate dal 1588 e vendute dal 1593, e la fondamenta fu costruita dal 1588 al 1607. Un atto dell’11 giugno 1599 richiedeva ancora 36 passi di arginatura verso la laguna e 14 lungo il rio nell’ultima sacca presso i Crociferi (Galeazzo, p. 44 n. 49). Il 1600 circa disegna il terreno che il 1729 circa disegna dietro la sua fondamenta, laguna nel 1500, come terreno di bonifica nudo e senza edifici, perché nessuna fonte colloca le case costruite sui lotti entro il 1600, e i rii che raggiungono quella fondamenta restano aperti, poiché nessuna fonte li chiude nel 1600. L’estensione della fondamenta finita nel 1600 resta aperta. Altezza e copertura non si applicano a un terreno aperto."
       }
     },
     "fondamente-nove-quay": {
@@ -161,7 +161,10 @@
       "note": {
         "en": "Italian Wikipedia dates San Giovanni Grisostomo’s bell tower to 1590, but Stringa’s edition of Sansovino’s Venetia (1604) has it built “in questi giorni”, and Levi (1890) says it was finished only in Stringa’s time. The contemporary account puts completion about 1604, so c. 1600 marks the tower as works under way.",
         "it": "Wikipedia in italiano data al 1590 il campanile di San Giovanni Grisostomo, ma l’edizione di Stringa della Venetia di Sansovino (1604) lo dice costruito «in questi giorni», e Levi (1890) afferma che fu compiuto solo al tempo di Stringa. Il resoconto coevo ne colloca il completamento verso il 1604, perciò il 1600 circa segna la torre come cantiere aperto."
-      }
+      },
+      "sourceIds": [
+        "levi-1890-campanili"
+      ]
     }
   },
   "landmarkReverts": {
@@ -306,8 +309,8 @@
             "san-nicolo": "romanesque-cloister"
           },
           "note": {
-            "en": "The church of 1627–1628 replaced the Romanesque basilica, so c. 1600 draws the basilica, as 1500 does. Bernardello and Merlo date the cloister to 1530 and the raising of the dormitory to 1584, so the monastery stands with the four ranges round the cloister and the raised west range that c. 1729 draws, without the church of 1627 and its bell tower.",
-            "it": "La chiesa del 1627–1628 sostituì la basilica romanica, perciò il 1600 circa disegna la basilica, come il 1500. Bernardello e Merlo datano il chiostro al 1530 e il sopralzo del dormitorio al 1584, perciò il monastero sta con le quattro ali attorno al chiostro e l’ala ovest sopraelevata che il 1729 circa disegna, senza la chiesa del 1627 e il suo campanile."
+            "en": "The church of 1627–1628 replaced the Romanesque basilica, so c. 1600 draws the basilica, as 1500 does, with the bell tower beside it that Gallo’s drawing of 1559 shows and Levi dates to the fifteenth century up to the belfry. Bernardello and Merlo date the cloister to 1530 and the raising of the dormitory to 1584, so the east and west ranges of c. 1729 stand, kept clear of the basilica as the 1500 blocks are. The north range’s present form dates from about 1620, when the old church’s side aisle was walled in, so it is held. The church of 1627 is not drawn.",
+            "it": "La chiesa del 1627–1628 sostituì la basilica romanica, perciò il 1600 circa disegna la basilica, come il 1500, con accanto il campanile che il disegno di Gallo del 1559 mostra e che Levi data al Quattrocento fino alla cella. Bernardello e Merlo datano il chiostro al 1530 e il sopralzo del dormitorio al 1584, perciò stanno le ali est e ovest del 1729 circa, tenute lontane dalla basilica come i corpi del 1500. La forma attuale dell’ala nord risale a verso il 1620, quando fu tamponata la navata laterale della chiesa antica, perciò è tenuta in sospeso. La chiesa del 1627 non è disegnata."
           }
         },
         "forte-alberoni": {
@@ -373,6 +376,17 @@
       "fabbriche-nuove-built": {
         "geometryId": 14727,
         "landmark": "san-polo-c1729-fabbriche-bank-range"
+      }
+    }
+  },
+  "c1600Grades": {
+    "roof-epfl1808-11522-": {
+      "grades": {
+        "footprint": "D"
+      },
+      "reason": {
+        "en": "Ca’ Vendramin Calergi’s parcel of 1808 includes the wing Scamozzi enlarged over the garden in 1614, which no source locates, so the footprint drawn in 1600 is too large there (c1600-ca-vendramin-wing).",
+        "it": "La particella del 1808 di Ca’ Vendramin Calergi comprende l’ala ampliata sul giardino da Scamozzi nel 1614, che nessuna fonte localizza, perciò l’impronta disegnata nel 1600 vi risulta troppo ampia (c1600-ca-vendramin-wing)."
       }
     }
   }

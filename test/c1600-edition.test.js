@@ -24,7 +24,7 @@ import { santAndreaFortState } from '../src/sant-andrea-fort-evidence.js'
 import { santErasmoWorkStands, tezonGrandeId } from '../src/sant-erasmo-works-evidence.js'
 import { muranoCampanileId, muranoDonatoId, muranoDonatoStates } from '../src/murano-evidence.js'
 import { povegliaTowerEditions, povegliaTowerId, sanLazzaroStates } from '../src/minor-islands-evidence.js'
-import { lidoSanNicoloStates } from '../src/lido-san-nicolo.js'
+import { lidoSanNicolo, lidoSanNicoloStates } from '../src/lido-san-nicolo.js'
 import { landmarkDefinitions as definitionsAt } from '../src/city-landmarks.js'
 import { Scene } from 'three'
 import maplibregl from 'maplibre-gl'
@@ -40,6 +40,7 @@ import { c1600Surface, carryBackNote, landmarkEvents, parcelEvents } from '../sr
 import { fittingForm } from '../src/roof-fitting-placement.js'
 import fittingRules from '../research/data/roof-fitting-rules.json' with { type: 'json' }
 import gaps from '../research/directory/gaps/c1600-edition.json' with { type: 'json' }
+import cardIndex from '../research/data/period-city/c1600-cards.json' with { type: 'json' }
 import { editions as catalogEditions } from '../src/catalog.js'
 import sanMarcoC1729 from '../research/data/period-city/c1600.json' with { type: 'json' }
 import { appearanceFor } from '../src/period-materials.js'
@@ -352,17 +353,107 @@ test('a c. 1600 wall card says why the wall stands in 1600, with its date at C a
   for (const id of reviewSample) {
     const p = standing(id)[0]
     assert.ok(p, id)
-    for (const [locale, reason] of [['en', /no dated change (between them|after 1600) touches its site/], ['it', /nessun cambiamento datato/]]) {
+    for (const [locale, reason] of [['en', /no dated change between (them|1600 and c\. 1729) touches its site/], ['it', /nessun cambiamento datato fra/]]) {
       const html = featureCard('c1600', 'ordinary-building', locale, p)
       assert.match(html, reason, `${id} ${locale}`)
     }
   }
-  // The three runs a wall of c. 1600 can belong to, and a piece drawn for c. 1600 alone.
+  // The runs a wall of c. 1600 can belong to, and a piece drawn for c. 1600 alone, with the bake's index.
   const form = { en: 'Building from the 1808 cadastre', it: 'Edificio dal catasto del 1808' }
-  assert.match(carryBackNote(0.5, 5, form).en, /first stands in c\. 1729 \(“Building from the 1808 cadastre”/)
-  assert.match(carryBackNote(0, 1, form).en, /stands in both 1500 and c\. 1729/)
-  assert.match(carryBackNote(0, 0.5, form).en, /keeps the 1500 state here/)
-  assert.equal(carryBackNote(0.5, 0.5, form), undefined)
+  const note = (/** @type {Record<string, unknown>} */ properties) => carryBackNote(properties, form)?.en
+  const [notTwin] = cardIndex.notTwins
+  const keptBy = (/** @type {(key: string) => boolean} */ test) => Object.entries(cardIndex.kept).find(([, key]) => test(key))?.[0]
+  assert.match(note({ first: 0.5, last: 5, building_id: notTwin }), /first stands on this outline in c\. 1729 \(“Building from the 1808 cadastre”/)
+  assert.match(note({ first: 0.5, last: 1, building_id: 'twinned-in-1500' }), /c\. 1729 state \(“Building from the 1808 cadastre”.*stands on the same outline in 1500 and in c\. 1729, and no dated change between 1600 and c\. 1729/)
+  assert.match(note({ first: 0, last: 1 }), /stands on the same outline and in the same form in 1500 and in c\. 1729/)
+  assert.match(note({ first: 0, last: 0.5, building_id: keptBy(key => key === 'band') }), /keeps the 1500 state here: its c\. 1729 successor reaches into the Fondamente Nove band/)
+  const byEvent = keptBy(key => Object.hasOwn(events, key))
+  assert.match(note({ first: 0, last: 0.5, building_id: byEvent }), new RegExp(`a change dated after 1600, ${events[cardIndex.kept[byEvent]].title.en.replace(/[()]/g, '.')} \\(\\d{4}`))
+  assert.equal(note({ first: 0.5, last: 0.5 }), undefined)
+  assert.match(note({ first: 0.5, last: 0.5, c1600_from: 'twin', c1600_reason: 'band' }), /stands on the same outline in 1500.*cut at the band/)
+  assert.match(note({ first: 0.5, last: 0.5, c1600_from: 'c1729', c1600_reason: 'facade' }), /first stands on this outline.*cut at the strip/)
+})
+
+test('job G: the c. 1600 cards of the band, Ca’ Vendramin and the islands read as their tiles and evidence say', () => {
+  // A house kept in its 1500 state behind the band names its c. 1729 successor; unit 11122 is cut at the band.
+  const restored = overrides.c1600.gaveWay.early
+  assert.ok(restored.length >= 8)
+  for (const id of restored) {
+    const p = standing(id).find(({ first, last }) => first < slot && last === slot)
+    assert.ok(p, id)
+    assert.match(featureCard('c1600', 'ordinary-building', 'en', p), /successor reaches into the Fondamente Nove band/, id)
+  }
+  const cut = walls.find(p => /^roof-epfl1808-11122-/.test(p.building_id) && p.first === slot && p.last === slot)
+  assert.equal(cut.c1600_reason, 'band')
+  assert.match(featureCard('c1600', 'ordinary-building', 'en', cut), /cut at the band/)
+  // Ca' Vendramin's tiles carry footprint D in c. 1600 only, and no wall the card caps at C keeps A or B on its tile.
+  const vendramin = walls.filter(p => p.building_id.startsWith('roof-epfl1808-11522-'))
+  assert.ok(vendramin.some(p => p.first === slot && p.last === slot))
+  for (const p of vendramin) assert.equal(p.footprint_grade, p.first <= slot && slot <= p.last ? 'D' : 'C', `${p.first}–${p.last}`)
+  const capped = walls.filter(p => p.first <= slot && slot <= p.last && typeof p.evidence_id === 'string' &&
+    (p.first !== slot || p.last !== slot || p.c1600_from))
+  assert.ok(capped.length > 15000)
+  assert.deepEqual(capped.filter(p => ['A', 'B'].includes(p.date_grade)).map(p => p.building_id), [])
+  for (const id of ['san-marco-c1729-san-geminiano', 'san-marco-c1729-procuratie-vecchie-west-wing', 'osm-4308969490-58f59cd31c6c6efb']) {
+    assert.deepEqual(standing(id).map(p => p.date_grade), standing(id).map(() => 'C'), id)
+  }
+  // Each card's grades are its tile's, for every regraded or cut wall and a spread of the rest.
+  const grade = (/** @type {string} */ html, /** @type {string} */ attribute) => html.match(new RegExp(`data-grade-attr="${attribute}"><dt>[^<]+</dt><dd><details><summary>([A-DN])`))?.[1]
+  const sample = [...capped.filter(p => p.c1600_from), ...capped.filter((_, i) => i % 97 === 0)]
+  for (const p of sample) {
+    const html = featureCard('c1600', 'ordinary-building', 'en', p)
+    for (const attribute of ['position', 'footprint', 'height', 'roof', 'appearance', 'date']) {
+      assert.equal(grade(html, attribute), p[`${attribute}_grade`], `${p.building_id} ${attribute}`)
+    }
+  }
+  // Ca' Vendramin's date row names the enlargement of 1614 in place of "no dated change", and a carried-back wall whose card
+  // lists a change begun by c. 1729 but ended after it says that c. 1729 still draws the state before it.
+  const vendraminCard = featureCard('c1600', 'ordinary-building', 'en', vendramin.find(p => p.first === slot))
+  assert.match(vendraminCard, /the only change known on its site between 1600 and c\. 1729, Scamozzi’s enlargement of its garden wing in 1614/)
+  assert.doesNotMatch(vendraminCard, /no dated change between 1600 and c\. 1729 touches its site/)
+  const fosca = standing('osm-19270230-c1337699f15b621a').find(p => p.first === slot)
+  assert.match(featureCard('c1600', 'ordinary-building', 'en', fosca), /Santa Fosca rebuilt \(1679–1741\), which the card lists, ends after c\. 1729, and c\. 1729 still draws the state before it/)
+  // A site locator's height reads N in the grade view, as on its card.
+  assert.equal(featureEvidence('c1600', 'teatro-san-moise-built-site').attributes.height.grade, 'N')
+  // The index knows every surface standing in c. 1600.
+  for (const p of revisions.filter(p => p.first <= slot && slot <= p.last)) assert.ok(Object.hasOwn(cardIndex.surfaces, p.id), p.id)
+})
+
+test('job G: San Nicolò in c. 1600 keeps its ranges clear of the basilica, draws its bell tower, and its cards say so', () => {
+  const points = (/** @type {string} */ eraId) => {
+    const out = /** @type {number[][]} */ ([])
+    lidoSanNicolo(eraId)?.build(false).traverse((/** @type {any} */ item) => {
+      const position = item.geometry?.getAttribute('position')
+      for (let i = 0; i < (position?.count ?? 0); i++) out.push([position.getX(i), position.getY(i), position.getZ(i)])
+    })
+    return out
+  }
+  const model = points('c1600')
+  // Nothing rises over the basilica's south aisle (local x 3.5–7 m, y 0–17.5 m) above its roofs, as in 1500.
+  const overAisle = (/** @type {number[][]} */ list) => list.filter(([x, y, z]) => x > 3.6 && x < 6.9 && y > 0.1 && y < 17.4 && z > 9.5)
+  assert.deepEqual(overAisle(model), [])
+  assert.deepEqual(overAisle(points('1500')), [])
+  // The fifteenth-century shaft rises to the belfry at the later tower's place.
+  assert.ok(model.some(([x, y, z]) => Math.abs(x + 14.2) <= 3.1 && Math.abs(y + 44.4) <= 3.1 && z >= 28))
+  const lidoNote = islandCoverage('lido', 'c1600').note
+  assert.match(lidoNote.en, /bell tower beside it that Gallo’s drawing of 1559 shows/)
+  assert.match(lidoNote.en, /Castel Vecchio/)
+  assert.match(lidoNote.en, /Santa Maria Assunta/)
+  const nicolo = featureEvidence('c1600', 'lido-san-nicolo-1600')
+  assert.doesNotMatch(nicolo.note.en, /bell tower are not drawn/)
+  assert.match(nicolo.note.en, /about 1620/)
+  assert.ok(Object.values(nicolo.attributes).every(({ grade }) => grade === 'C'))
+  assert.match(build.islands.events.lido['san-nicolo-church-1627'].note.en, /bell tower/)
+  // Santa Maria Assunta's c. 1600 card carries the area's c. 1600 note, not c. 1729's.
+  const assunta = standing('island-ctrn-0282c918-7c56-4bfd-b72f-992d5e6a8adc')[0]
+  const html = featureCard('c1600', 'ordinary-building', 'en', assunta)
+  assert.ok(html.includes(lidoNote.en.slice(0, 120)))
+  assert.doesNotMatch(html, /Its church, Santa Maria Elisabetta’s church, a parish from 1627/)
+  assert.match(html, /stands on the same outline in 1500 and in c\. 1729/)
+  // San Lazzaro's note no longer reads Corner as giving the island in 1182.
+  assert.doesNotMatch(islandCoverage('minor-islands', 'c1600').note.en, /1182/)
+  // San Giorgio has a c. 1600 note of its own.
+  assert.match(featureEvidence('c1600', 'san-giorgio-maggiore').note.en, /^In 1600 the island holds/)
 })
 
 test('the c. 1600 cards of the San Marco and Castello review read as the evidence allows', () => {
@@ -464,7 +555,8 @@ test('c. 1600 draws chimneys and altane in the forms both 1500 and c. 1729 draw,
   // The research note describes the sentence the reader adds.
   const note = read('research/notes/city/period-city-1600.md')
   assert.match(note, /date row opens with the reason/)
-  assert.match(carryBackNote(slot, 1, { en: 'x', it: 'x' }).en, /no dated change after 1600 touches its site/)
+  assert.match(carryBackNote({ first: slot, last: 1, building_id: 'x' }, { en: 'x', it: 'x' }).en, /no dated change between 1600 and c\. 1729 touches its site/)
+  assert.match(note, /no dated change between 1600 and c\. 1729 touches its site/)
 })
 
 test('job E: San Giorgio’s façade strip spans its west front, and the Trinità card at c. 1600 cites its clearance', () => {

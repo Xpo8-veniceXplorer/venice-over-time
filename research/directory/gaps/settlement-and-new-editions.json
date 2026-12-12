@@ -360,8 +360,10 @@
   {
     "id": "c1600-quays-extent",
     "areaEditions": [
-      "dorsoduro/c1729",
-      "cannaregio/c1729"
+      "cannaregio/c1600",
+      "cannaregio/c1729",
+      "dorsoduro/c1600",
+      "dorsoduro/c1729"
     ],
     "status": "source",
     "text": {

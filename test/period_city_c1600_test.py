@@ -197,6 +197,56 @@ class GiveWay(unittest.TestCase):
         # Its part outside the cut is drawn for c. 1600 alone.
         self.assertEqual(drawn, [(0.5, 0.5, 'reaching', 150)])
 
+    def test_a_cut_piece_says_where_it_comes_from_and_why_it_is_cut(self):
+        marks = []
+        buildings = [self.wall('reaching', 0.5, 1, box(20, 0, 40, 10)), self.wall('reaching', 0, 0, box(20, 0, 40, 10)),
+                     self.wall('other', 0.5, 1, box(60, 0, 80, 10))]
+
+        def building(first, last, footprint, height, tone, building_id, anchor, **evidence):
+            marks.append((building_id, evidence['c1600_from'], evidence['c1600_reason']))
+        band = box(35, -5, 75, 15)
+        # The 1500 state of `reaching` lies in the band, so it is cut there; `other` has no 1500 state on its outline.
+        c1600.give_way(buildings, lambda geometry: geometry, building, Polygon(), band, 0.5, band)
+        self.assertEqual(marks, [('reaching', 'twin', 'band'), ('other', 'c1729', 'band')])
+
+    def test_the_origin_of_a_wall_standing_in_c1600(self):
+        project = lambda geometry: geometry
+        twin = [self.wall('unit', 0, 0, box(0, 0, 10, 10))]
+        self.assertEqual(c1600.origin(twin, run(0, 5), box(0, 0, 10, 10), project), 'both')
+        self.assertEqual(c1600.origin(twin, run(0, 0.5), box(0, 0, 10, 10), project), '1500')
+        self.assertEqual(c1600.origin(twin, run(0.5, 1), box(0, 0, 10, 10.2), project), 'twin')
+        self.assertEqual(c1600.origin(twin, run(0.5, 1), box(0, 0, 10, 20), project), 'c1729')
+
+    def test_a_wall_graded_otherwise_in_c1600_is_drawn_alone_with_its_card_grades(self):
+        drawn = []
+        dated = self.wall('roof-epfl1808-11522-block-x', 0, 5, box(0, 0, 10, 10))
+        dated['properties']['date_grade'] = 'B'
+        plain = self.wall('plain', 0.5, 1, box(20, 0, 30, 10))
+        buildings = [dated, self.wall('roof-epfl1808-11522-block-x', 0, 5, box(1, 1, 9, 9), tier='roof'), plain]
+
+        def building(first, last, footprint, height, tone, building_id, anchor, **evidence):
+            drawn.append((first, last, building_id, evidence['date_grade'], evidence['footprint_grade'], evidence['c1600_reason']))
+        overrides = {'roof-epfl1808-11522-': {'grades': {'footprint': 'D'}}}
+        self.assertEqual(c1600.regrade(buildings, lambda geometry: geometry, building, overrides), ['roof-epfl1808-11522-block-x'])
+        # The shared run and its roof leave slot 0.5, and c. 1600 draws the wall with the card's grades; a wall its card
+        # grades as its tile does is untouched.
+        self.assertEqual([item['properties']['ordinary_variants'] for item in buildings[:2]], [[run(0, 0), run(1, 5)]] * 2)
+        self.assertEqual(drawn, [(0.5, 0.5, 'roof-epfl1808-11522-block-x', 'C', 'D', 'graded')])
+        self.assertEqual((plain['properties']['first'], plain['properties']['last']), (0.5, 1))
+
+    def test_the_card_index_lists_walls_not_twinned_in_1500_and_surfaces_standing_in_c1600(self):
+        project = lambda geometry: geometry
+        buildings = [self.wall('twin', 0.5, 1, box(0, 0, 10, 10)), self.wall('twin', 0, 0, box(0, 0, 10, 10)),
+                     self.wall('new', 0.5, 1, box(20, 0, 30, 10)), self.wall('both', 0, 5, box(40, 0, 50, 10))]
+        surfaces = [{'properties': {'id': 'rio', 'kind': 'water', 'first': 0.5, 'last': 1}, 'geometry': box(0, 0, 1, 1).__geo_interface__},
+                    {'properties': {'id': 'old', 'kind': 'ground', 'first': 0, 'last': 0}, 'geometry': box(0, 0, 1, 1).__geo_interface__}]
+        reasons = {'band': {'en': 'b', 'it': 'b'}}
+        index = c1600.card_index(buildings, surfaces, project, {'kept': 'band'}, reasons)
+        self.assertEqual(index['notTwins'], ['new'])
+        self.assertEqual(index['kept'], {'kept': 'band'})
+        self.assertEqual(index['reasons'], reasons)
+        self.assertEqual(index['surfaces'], {'rio': ['water', 0.5, 1]})
+
 
     def test_a_wall_reaching_into_the_band_gives_way_to_its_1500_state_outside_it(self):
         band = box(10, -5, 30, 15)
@@ -242,6 +292,48 @@ class Arcades(unittest.TestCase):
         kept = main.intersection(c1600.arcade_band(main, 10, 3.43))
         self.assertGreater(kept.centroid.x, 70)
         self.assertAlmostEqual(kept.area / main.area, 34.3 / 107.703, places=3)
+
+
+class Baked(unittest.TestCase):
+    """The baked c. 1600 surfaces (public/city/revisions.geojson)."""
+
+    @classmethod
+    def setUpClass(cls):
+        from subprocess import check_output
+        from pyproj import Transformer
+        from shapely.ops import transform, unary_union
+        from shapely.geometry import shape
+        to_metres = Transformer.from_crs('EPSG:4326', 'EPSG:32633', always_xy=True).transform
+        cls.project = staticmethod(lambda geometry: transform(to_metres, geometry))
+        root = SCRIPTS.parent
+        cls.revisions = json.loads((root / 'public/city/revisions.geojson').read_text(encoding='utf-8'))['features']
+        cls.modern_water = unary_union([cls.project(shape(item)).buffer(0) for item in
+                                        json.loads(check_output(['node', str(root / 'scripts/modern-water.mjs')]))['water']])
+        areas = json.loads((root / 'research/data/production-areas.geojson').read_text(encoding='utf-8'))['features']
+        cls.coverage = unary_union([cls.project(shape(item['geometry'])).buffer(0) for item in areas])
+        cls.shape = staticmethod(lambda item: cls.project(shape(item['geometry'])).buffer(0))
+
+    def standing(self, item, slot):
+        return any(r['first'] <= slot <= r['last'] for r in c1600.runs(item['properties']))
+
+    def test_the_fondamente_nove_band_stops_at_the_c1729_quay_and_leaves_its_rii_open(self):
+        from shapely.ops import unary_union
+        band = self.shape(next(item for item in self.revisions if item['properties']['id'] == 'fondamente-nove-sacche-filled-site-c1600'))
+        late_water = unary_union([self.shape(item) for item in self.revisions
+                                  if item['properties']['kind'] == 'water' and self.standing(item, c1600.LATE)])
+        # The band was the 1500 lagoon polygon, 215,961 m², of which 112,303 m² lay beyond every production area.
+        self.assertLess(band.area, 110_000)
+        self.assertLess(band.difference(self.coverage).area, 0.01 * band.area)
+        # The modern water is read from z14 tiles, whose grid is about 2.4 cm here, so the band is compared 5 cm inside its edge.
+        self.assertLess(band.buffer(-0.05).intersection(self.modern_water).area, 1)
+        self.assertLess(band.buffer(-0.05).intersection(late_water).area, 1)
+        # The rii across the old band, today's water inside the city, stay open in c. 1600: no ground covers them.
+        before = self.shape(next(item for item in self.revisions if item['properties']['id'] == 'fondamente-nove-sacche-filled-before'))
+        rii = self.modern_water.intersection(before).intersection(self.coverage)
+        self.assertGreater(rii.area, 5000)
+        for item in self.revisions:
+            if item['properties']['kind'] != 'water' and self.standing(item, c1600.C1600):
+                self.assertLess(self.shape(item).buffer(-0.05).intersection(rii).area, 1, item['properties']['id'])
 
 
 if __name__ == '__main__':

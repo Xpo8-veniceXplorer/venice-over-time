@@ -84,5 +84,37 @@
     ],
     "places": [],
     "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "research/data/period-city/c1600-cards.json",
+    "title": {
+      "en": "What c. 1600’s cards read from the bake",
+      "it": "Che cosa le schede del 1600 circa leggono dalla cottura"
+    },
+    "summary": {
+      "en": "Written by the bake (scripts/period_city/c1600.py) for the c. 1600 cards (src/c1600-cards.js): the walls carried back from c. 1729 that 1500 does not draw on the same outline, so that every other carried-back wall’s card can say it stands on that outline in 1500 and c. 1729; why each wall kept in its 1500 state keeps it, naming the later change whose site it lies in or the Fondamente Nove band; and the kind and run of each surface standing in c. 1600, which the grade view reads.",
+      "it": "Scritto dalla cottura (scripts/period_city/c1600.py) per le schede del 1600 circa (src/c1600-cards.js): i muri riportati dal 1729 circa che il 1500 non disegna sulla stessa sagoma, così che la scheda di ogni altro muro riportato possa dire che sta su quella sagoma nel 1500 e nel 1729 circa; perché ogni muro mantenuto nel suo stato del 1500 lo conserva, nominando il cambiamento successivo nel cui sito ricade o la fascia delle Fondamente Nove; e il tipo e l’intervallo di ogni superficie presente nel 1600 circa, che la vista dei gradi legge."
+    },
+    "editions": [
+      "1500",
+      "c1600",
+      "c1729"
+    ],
+    "areas": [
+      "burano-torcello",
+      "cannaregio",
+      "castello",
+      "dorsoduro",
+      "giudecca",
+      "lido",
+      "minor-islands",
+      "murano",
+      "san-marco",
+      "san-polo",
+      "sant-erasmo",
+      "santa-croce"
+    ],
+    "places": [],
+    "licence": "CC-BY-4.0"
   }
 ]

@@ -37,7 +37,7 @@ import { dorsoduro1846Disposition, dorsoduro1846Palette } from './dorsoduro-1846
 import { marketGrades1997, marketPlan1901, marketReport1908, marketRoof1997, sanPoloMarket1997 } from './san-polo-market-1997.js'
 import { grassiGardenDisposition } from './grassi-garden-1913.js'
 import { researchLink } from './research-links.js'
-import { c1600Surface, carriedBack, landmarkEvents, withLandmarkEvents } from './c1600-cards.js'
+import { carriedBack, landmarkEvents, withLandmarkEvents } from './c1600-cards.js'
 
 export { areaReviewNotes, attributeName, cadastreCredit, gradeLegend }
 export { reviewWords } from './review-common.js'
@@ -180,17 +180,14 @@ function evidenceSection(card, locale) {
 
 /** A whole feature record. @param {import('./evidence-cards/index.js').EvidenceCard} card @param {string} eraId @param {'en' | 'it'} locale */
 /**
- * A c. 1600 card says why the wall or surface it shares with 1500 or c. 1729 stands in 1600, from the run the clicked
- * feature belongs to (src/c1600-cards.js).
+ * A c. 1600 card says why the wall it shares with 1500 or c. 1729 stands in 1600, from the run the clicked feature belongs
+ * to; a surface's c. 1600 grades come with its card (src/c1600-cards.js, src/city-evidence.js).
  * @template T @param {string} eraId @param {string} featureId @param {Record<string, any>} properties @param {T} card @returns {T}
  */
 function c1600Card(eraId, featureId, properties, card) {
   if (eraId !== 'c1600' || !card) return card
   if (Object.hasOwn(landmarkEvents, featureId)) return withLandmarkEvents(card, featureId)
   if (properties.tier === 'wall' && typeof properties.evidence_id === 'string') return /** @type {T} */ (carriedBack(/** @type {any} */ (card), properties))
-  if (typeof properties.kind === 'string' && Number.isFinite(Number(properties.first))) {
-    return /** @type {T} */ (c1600Surface(/** @type {any} */ (card), { kind: properties.kind, first: Number(properties.first), last: Number(properties.last) }))
-  }
   return card
 }
 

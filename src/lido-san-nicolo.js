@@ -67,9 +67,9 @@ function church1627(g) {
     for (const x of [-15.15, 5.75]) g.box(x, y, 6.2, 0.2, 1.4, 3.4, 'ink')
   }
   // The bell tower, about 38 m with its belfry (Levi, p. 88), at the round cap on the church's north flank.
-  const [tx, ty] = [-14.2, -44.4]
-  const belfry = 28
-  g.box(tx, ty, 0, 6.2, 6.2, belfry, 'brick')
+  const [tx, ty] = towerAt
+  const belfry = towerBelfry
+  towerShaft(g)
   g.box(tx, ty, belfry, 6.8, 6.8, 0.6, 'trim')
   g.box(tx, ty, belfry + 0.6, 6.2, 6.2, 4.6, 'brick')
   for (const side of [-1, 1]) {
@@ -82,19 +82,32 @@ function church1627(g) {
   cloister(g, true)
 }
 
+// The bell tower stands where the 2012 orthophoto shows its round cap. Levi (p. 88) dates its shaft to the fifteenth
+// century up to the belfry, and the belfry and top above to the seventeenth.
+const towerAt = [-14.2, -44.4]
+const towerBelfry = 28
+
+/** The bell tower's shaft, to the belfry. @param {LandmarkGeometry} g */
+function towerShaft(g) {
+  const [tx, ty] = towerAt
+  g.box(tx, ty, 0, 6.2, 6.2, towerBelfry, 'brick')
+}
+
 /**
  * The monastery: the four ranges round the cloister of 1530 and the west range, raised as the dormitory in 1584. Once the
- * basilica is gone, its surviving south arcade stands in the north wing.
- * @param {LandmarkGeometry} g @param {boolean} arcade
+ * basilica is gone, its surviving south arcade stands in the north wing. Beside the basilica, in c. 1600, the east range
+ * stops clear of its south aisle, as the blocks of 1500 do, and the north range, whose present form dates from about
+ * 1620 (Bernardello and Merlo, p. 75), is held.
+ * @param {LandmarkGeometry} g @param {boolean} arcade @param {boolean} [beside]
  */
-function cloister(g, arcade) {
+function cloister(g, arcade, beside = false) {
   const monastery = lidoSanNicoloEaves.monastery
-  range(g, 4, 13.3, -16.4, 12.6, monastery, 3.4)
+  if (!beside) range(g, 4, 13.3, -16.4, 12.6, monastery, 3.4)
   range(g, 4, 82.5, -31.9, -16.4, monastery, 4.2)
-  range(g, 4, 82.1, 12.6, 25.5, monastery, 3.8)
+  range(g, beside ? 7.2 : 4, 82.1, 12.6, 25.5, monastery, 3.8)
   range(g, 42.4, 57, -16.4, 12.6, monastery, 4)
   if (arcade) range(g, 4, 32.2, 25.5, 28.9, 9.5, 1.4)
-  chimneys(g, [[20, -24], [50, -24], [70, -24], [30, 19], [60, 19], [8.6, 0], [49.7, -6]], monastery)
+  chimneys(g, [[20, -24], [50, -24], [70, -24], [30, 19], [60, 19], ...(beside ? [] : [[8.6, 0]]), [49.7, -6]], monastery)
   // Window rows on the cloister and outer faces.
   for (let x = 16; x <= 40; x += 4.8) {
     for (const y of [-16.3, 12.5]) g.box(x, y, 7.4, 1.2, 0.2, 2.2, 'ink')
@@ -132,7 +145,10 @@ export function lidoSanNicolo(eraId) {
       if (romanesque) monastery1500(g)
       else if (cloistered) {
         sanNicoloBasilica(g)
-        cloister(g, false)
+        cloister(g, false, true)
+        // The fifteenth-century shaft, under a plain cap: the belfry and top of 1600 are not recorded.
+        towerShaft(g)
+        g.round(towerAt[0], towerAt[1], towerBelfry, 4.4, 0.15, 4, 'roof', 4, Math.PI / 4)
       } else church1627(g)
       return g.finish(romanesque ? 'San Nicolò al Lido in 1500' : cloistered ? 'San Nicolò al Lido in 1600' : 'San Nicolò al Lido, church of 1627–1628')
     },
