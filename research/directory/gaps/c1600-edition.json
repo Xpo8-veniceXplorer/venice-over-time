@@ -26,16 +26,17 @@
     ],
     "status": "source",
     "text": {
-      "en": "The ordinary bridges are not drawn in c. 1600. A separate effort is adding them for c. 1729 to 1997. A crossing that both the 1500 bridge layer and the c. 1729 layer draw very likely stood in 1600, but its material in 1600 (timber or stone) is not dated.",
-      "it": "I ponti comuni non sono disegnati nel 1600 circa. Un lavoro distinto li sta aggiungendo per il 1729 circa–1997. Un passaggio che compare sia nello strato dei ponti del 1500 sia in quello del 1729 circa con ogni probabilità esisteva nel 1600, ma il suo materiale nel 1600 (legno o pietra) non è datato."
+      "en": "The ordinary bridges are not drawn in c. 1600. The layer of c. 1729 to 1997 (src/bridges-period.js, research/data/period-city/bridges-1729-1997/) draws them only in its six editions. Its records date no crossing before 1618, when the Ponte dei Dai was built, so a crossing drawn in c. 1729 alone is no evidence for 1600. A crossing that both the 1500 bridge layer and the c. 1729 records draw very likely stood in 1600, but its material in 1600 (timber or stone) is not dated: the c. 1729 records give a form before 1729 for only two crossings.",
+      "it": "I ponti comuni non sono disegnati nel 1600 circa. Lo strato del 1729 circa–1997 (src/bridges-period.js, research/data/period-city/bridges-1729-1997/) li disegna solo nelle sue sei edizioni. I suoi dati non datano alcun passaggio prima del 1618, quando fu costruito il ponte dei Dai, perciò un passaggio disegnato soltanto nel 1729 circa non prova nulla per il 1600. Un passaggio presente sia nello strato dei ponti del 1500 sia nei dati del 1729 circa con ogni probabilità esisteva nel 1600, ma il suo materiale nel 1600 (legno o pietra) non è datato: i dati del 1729 circa danno una forma anteriore al 1729 per due soli passaggi."
     },
     "settle": {
-      "en": "After the bridge layers for 1500 and c. 1729 merge, take the crossings both draw, and date each change from timber to stone between them from the Provveditori di comun records or a dated view of 1597–1630.",
-      "it": "Dopo l’unione degli strati dei ponti del 1500 e del 1729 circa, prendere i passaggi presenti in entrambi e datare ogni passaggio dal legno alla pietra tra le due date con gli atti dei Provveditori di comun o una veduta datata del 1597–1630."
+      "en": "Take the crossings that both the 1500 bridge layer (research/data/period-city/bridges-1500/) and the c. 1729 records draw, and date each change from timber to stone between them from the Provveditori di comun records or a dated view of 1597–1630, then draw them in c. 1600 with that form.",
+      "it": "Prendere i passaggi presenti sia nello strato dei ponti del 1500 (research/data/period-city/bridges-1500/) sia nei dati del 1729 circa, datare ogni passaggio dal legno alla pietra tra le due date con gli atti dei Provveditori di comun o una veduta datata del 1597–1630, poi disegnarli nel 1600 circa con quella forma."
     },
     "notes": [
       "research/notes/city/period-city-1600.md",
-      "research/notes/city/bridges-1500.md"
+      "research/notes/city/bridges-1500.md",
+      "research/notes/city/bridges-1729-1997.md"
     ]
   },
   {
