@@ -1,8 +1,8 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
 import {
-  animateMinZoom, boatDetail, boatPose, boatRoute, boatSpeed, boatsAnimate, highDetailMinZoom, highDetailReachM, rowingInfluence,
-  swayShare,
+  animateMinZoom, boatDetail, boatPose, boatRoute, boatSpeed, boatsAnimate, highDetailMinZoom, highDetailReachM, minAnimatedRate,
+  rowingInfluence, swayShare, tooSlowToAnimate,
 } from '../src/boat-motion.js'
 
 // A route with a right-angled bend and a dog-leg, the clearance narrowing round the bend.
@@ -151,4 +151,14 @@ test('a boat draws its full mesh only near the centre of a close view', () => {
   assert.equal(boatDetail(18, highDetailReachM), 'high')
   assert.equal(boatDetail(18, highDetailReachM + 1), 'low')
   assert.equal(boatDetail(highDetailMinZoom - 0.01, 10), 'low')
+})
+
+test('boats keep still on a device that cannot draw them often enough once the map has settled', () => {
+  const every = (/** @type {number} */ ms, /** @type {number} */ until) => Array.from({ length: Math.floor(until / ms) }, (_, i) => (i + 1) * ms)
+  // A display drawing 60 times a second keeps them moving; software drawing 5 times a second stops them.
+  assert.equal(tooSlowToAnimate(every(1000 / 60, 2000), 2000, 0), false)
+  assert.equal(tooSlowToAnimate(every(200, 2000), 2000, 0), true)
+  // The first second after the map settles is not judged, nor a rate just at the limit.
+  assert.equal(tooSlowToAnimate(every(200, 900), 900, 0), false)
+  assert.equal(tooSlowToAnimate(every(1000 / minAnimatedRate, 2000).map(time => time - 1), 2000, 0), false)
 })

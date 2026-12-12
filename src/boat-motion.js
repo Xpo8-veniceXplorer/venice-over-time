@@ -24,6 +24,19 @@ export const animateMinZoom = 16
  */
 export const boatsAnimate = ({ grade, reducedMotion, hidden, zoom }) => !grade && !reducedMotion && !hidden && zoom >= animateMinZoom
 
+// A device that draws the city fewer times a second than this while the boats move, as one drawing in software does,
+// would be left too slow to use by redrawing it for them, so its boats keep still.
+export const minAnimatedRate = 12
+
+/**
+ * Whether the boats are moving faster than this device can draw: after a second of moving with the map settled, fewer
+ * than `minAnimatedRate` frames in the last second.
+ * @param {number[]} frames The times of the frames drawn while settled, in milliseconds. @param {number} now
+ * @param {number} settledAt
+ */
+export const tooSlowToAnimate = (frames, now, settledAt) =>
+  now - settledAt >= 1000 && frames.filter(time => time > now - 1000).length < minAnimatedRate
+
 /** A stable share in [0, 1) from a boat's id, a different one for each salt. @param {string} id @param {number} [salt] */
 export function idShare(id, salt = 0) {
   let hash = 2166136261 ^ salt

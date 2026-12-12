@@ -1,23 +1,23 @@
 // The edition's boats on the water of the 3D city: one instanced mesh for each vessel type, state and detail, read from
 // the placements scripts/boats.mjs bakes into public/city/boats/<edition>.json. Large vessels show from afar; small boats
 // only near the map centre once the city is close enough for them to read. Each instance carries its graded record for
-// the reader. In the plain view the boats rock and cast shadows on the water, and a boat under way whose type has a
+// the reader. In the plain view the boats rock on the water, and a boat under way whose type has a
 // speed and which has a baked route travels it, rowing, with its wake behind it (src/boat-motion.js).
 import maplibregl from 'maplibre-gl'
 import {
-  AdditiveBlending, Box3, BufferGeometry, Color, DataTexture, Float32BufferAttribute, InstancedBufferAttribute, InstancedMesh,
-  LinearFilter, LinearMipmapLinearFilter, MathUtils, Matrix4, Mesh, MeshBasicMaterial, MeshStandardMaterial, Object3D, PlaneGeometry,
+  AdditiveBlending, Box3, Color, DataTexture, InstancedBufferAttribute, InstancedMesh,
+  LinearFilter, LinearMipmapLinearFilter, MathUtils, Mesh, MeshBasicMaterial, MeshStandardMaterial, Object3D, PlaneGeometry,
   Sphere, Vector3,
 } from 'three'
 import { boatGeometry } from './boat-forms.js'
 import { boatEvidence, boatGrade, boatPlacement } from './boat-evidence.js'
 import {
   boatDetail, boatPose, boatRoute, boatSpeed, boatsAnimate, highDetailMinZoom, idShare, kelvinAngle, rowingInfluence,
-  swayFrequency, swayShare,
+  swayFrequency, swayShare, tooSlowToAnimate,
 } from './boat-motion.js'
 import { boatEditionIds, loadBoatRecord } from './boat-records.js'
 import { gradeColors } from './grade-colors.js'
-import { planarShadow, quayDepth, shadowFade, shadowMaterial, shadowOpacity } from './ground-relief.js'
+import { quayDepth } from './ground-relief.js'
 import { releasePath } from './release-path.js'
 
 const { MercatorCoordinate } = maplibregl
@@ -38,11 +38,10 @@ const states = { moored: {}, 'under-way': { underWay: true, sails: 'furled' }, '
 const stateOf = placement => placement.rule !== 'under-way' ? 'moored' : placement.water === 'open' ? 'under-sail' : 'under-way'
 const details = /** @type {const} */ (['high', 'low'])
 
-// The boats move at most 30 times a second, less a little for the display's jitter.
-const frameMs = 1000 / 30 - 4
-// The parts of a boat lower than this, in metres above the water, cast a shadow on it.
-const shadowHeight = 3
-// Wakes lie just above the water and the shadows on it.
+// The boats move at most 30 times a second, whatever the display's rate; a frame may come this early for its jitter.
+const frameMs = 1000 / 30
+const frameJitterMs = 2
+// Wakes lie just above the water.
 const wakeLift = 0.05
 // Pale broken water, added to the water's own colour, a faster boat's wake the brighter.
 const foam = new Color('#ece8e0')
@@ -101,8 +100,6 @@ export function attachBoats(map, scene, eraId, origin, scale, { grade, waterZ = 
 function mountBoats(map, scene, record, origin, scale, rows, routes, grade, waterZ) {
   const transform = new Object3D()
   const time = { value: 0 }
-  const shade = grade ? undefined : shadowMaterial()
-  const onWater = new Matrix4().makeTranslation(0, 0, waterZ).multiply(planarShadow).multiply(new Matrix4().makeTranslation(0, 0, -waterZ))
   /** @param {number} lng @param {number} lat */
   const scenePoint = (lng, lat) => {
     const point = MercatorCoordinate.fromLngLat([lng, lat])
@@ -150,20 +147,6 @@ ${rockChunks[2]}`)
     scene.add(mesh)
     return mesh
   }
-  /** A boat's low parts flattened onto the water along the key light, drawn with its mesh's instances. @param {InstancedMesh} mesh @param {BufferGeometry} geometry */
-  function shadowMesh(mesh, geometry) {
-    const shadow = new InstancedMesh(geometry, shade, 0)
-    shadow.instanceMatrix = mesh.instanceMatrix
-    if (geometry.morphAttributes.position) shadow.morphTexture = mesh.morphTexture
-    shadow.matrixAutoUpdate = false
-    shadow.matrix.copy(onWater)
-    shadow.frustumCulled = false
-    shadow.renderOrder = -10
-    shadow.raycast = () => {}
-    shadow.visible = false
-    scene.add(shadow)
-    return shadow
-  }
 
   /** @type {Map<string, import('./boat-evidence.js').BoatPlacement[]>} */
   const byGroup = new Map()
@@ -200,8 +183,6 @@ ${rockChunks[2]}`)
     })
     const geometries = Object.fromEntries(details.map(detail => [detail, boatGeometry(form, { ...states[state], detail })]))
     const meshes = Object.fromEntries(details.map(detail => [detail, boatMesh(geometries[detail], boats.length, `boats/${key}/${detail}`)]))
-    const morph = Boolean(geometries.high.morphAttributes.position && geometries.low.morphAttributes.position)
-    const shadowGeometry = shade ? lowParts(geometries.low, morph) : undefined
     const movers = boats.filter(({ route }) => route)
     // Picking and culling test a mesh's bounding sphere, which covers its moving boats' whole routes, so it is not
     // recomputed as they move.
@@ -215,8 +196,7 @@ ${rockChunks[2]}`)
         .getBoundingSphere(new Sphere())
     }
     return {
-      large: form.lengthM >= largeBoatM, form, meshes, movers, moverSphere, shadowGeometry,
-      shadows: shadowGeometry ? Object.fromEntries(details.map(detail => [detail, shadowMesh(meshes[detail], shadowGeometry)])) : undefined,
+      large: form.lengthM >= largeBoatM, form, meshes, movers, moverSphere,
       still: boats.filter(({ route }) => !route), shown: { high: [], low: [] }, dirty: true,
     }
   })
@@ -269,8 +249,8 @@ ${rockChunks[2]}`)
     if (mesh.morphTexture) mesh.morphTexture.image.data.set([1 - stroke, stroke], i * 2)
     mesh.userData.boats[i] = boat.evidence
   }
-  /** @param {InstancedMesh} mesh @param {InstancedMesh | undefined} shadow @param {number} count */
-  function finish(mesh, shadow, count) {
+  /** @param {InstancedMesh} mesh @param {number} count */
+  function finish(mesh, count) {
     mesh.count = count
     mesh.visible = count > 0
     mesh.userData.boats.length = count
@@ -279,10 +259,6 @@ ${rockChunks[2]}`)
     const sway = mesh.geometry.getAttribute('boatSway')
     if (sway) sway.needsUpdate = true
     if (mesh.morphTexture) mesh.morphTexture.needsUpdate = true
-    if (shadow) {
-      shadow.count = count
-      shadow.visible = count > 0
-    }
   }
 
   let view = { zoom: 0, near: false, x: 0, y: 0, metre: 1 }
@@ -328,7 +304,7 @@ ${rockChunks[2]}`)
         write(group.meshes[detail], counts[detail]++, boat, transform.matrix, rowingInfluence(boat.id, clock))
         if (running) wake(group, boat)
       }
-      for (const detail of details) finish(group.meshes[detail], group.shadows?.[detail], counts[detail])
+      for (const detail of details) finish(group.meshes[detail], counts[detail])
       if (!group.dirty) continue
       for (const mesh of Object.values(group.meshes)) {
         mesh.computeBoundingSphere()
@@ -346,7 +322,6 @@ ${rockChunks[2]}`)
   let last = ''
   function update() {
     const zoom = map.getZoom()
-    if (shade) shade.opacity = shadowOpacity * shadowFade(zoom)
     const center = map.getCenter()
     const near = zoom >= smallBoatsMinZoom
     const key = near ? `${center.lng.toFixed(6)},${center.lat.toFixed(6)},${zoom >= highDetailMinZoom}` : 'far'
@@ -365,23 +340,32 @@ ${rockChunks[2]}`)
   const reducedMotion = grade || typeof matchMedia !== 'function' ? undefined : matchMedia('(prefers-reduced-motion: reduce)')
   let frame = 0
   let lastFrame = 0
+  let nextFrame = 0
   // MapLibre draws only on demand, so the boats ask for each frame while they animate. While it loads or the camera
   // moves it draws anyway and the boats move with its frames, asking for none of their own so as never to slow a load.
   let settled = false
+  let settledAt = 0
+  // When this device draws the city too slowly for the boats to move, they keep still until the scene reloads.
+  let slow = false
+  /** @type {number[]} */
+  const frames = []
   const settle = () => {
+    if (settled) return
     settled = true
+    settledAt = performance.now()
+    frames.length = 0
   }
   const unsettle = () => {
     settled = false
   }
   function gate() {
-    const animate = boatsAnimate({
+    const animate = !slow && boatsAnimate({
       grade: Boolean(grade), reducedMotion: Boolean(reducedMotion?.matches), hidden: document.hidden, zoom: map.getZoom(),
     })
     if (animate === running) return
     running = animate
     if (running) {
-      lastFrame = performance.now()
+      lastFrame = nextFrame = performance.now()
       frame = requestAnimationFrame(tick)
     } else {
       cancelAnimationFrame(frame)
@@ -393,7 +377,18 @@ ${rockChunks[2]}`)
   /** @param {number} now */
   function tick(now) {
     frame = requestAnimationFrame(tick)
-    if (now - lastFrame < frameMs) return
+    if (settled) {
+      frames.push(now)
+      while (frames[0] <= now - 1000) frames.shift()
+      if (tooSlowToAnimate(frames, now, settledAt)) {
+        slow = true
+        gate()
+        return
+      }
+    }
+    if (now < nextFrame - frameJitterMs) return
+    // Each frame is due a thirtieth of a second after the last was due, never piling up after a stall.
+    nextFrame = Math.max(nextFrame + frameMs, now)
     // After a stall the boats move on no more than a tenth of a second.
     clock += Math.min(0.1, (now - lastFrame) / 1000)
     lastFrame = now
@@ -421,10 +416,7 @@ ${rockChunks[2]}`)
     running = false
     document.removeEventListener('visibilitychange', gate)
     reducedMotion?.removeEventListener('change', gate)
-    for (const { meshes, shadows, shadowGeometry } of groups) {
-      // A shadow shares its boats' instances, which the boat mesh disposes.
-      for (const shadow of Object.values(shadows ?? {})) scene.remove(shadow)
-      shadowGeometry?.dispose()
+    for (const { meshes } of groups) {
       for (const mesh of Object.values(meshes)) {
         scene.remove(mesh)
         mesh.dispose()
@@ -440,33 +432,7 @@ ${rockChunks[2]}`)
       material.map.dispose()
       material.dispose()
     }
-    shade?.dispose()
   }
-}
-
-/**
- * The triangles of a boat lower than `shadowHeight`, with their rowing stroke when the shadow swings with the oars.
- * @param {BufferGeometry} geometry @param {boolean} morph
- */
-function lowParts(geometry, morph) {
-  const position = geometry.getAttribute('position')
-  const stroke = morph ? geometry.morphAttributes.position[0] : undefined
-  /** @type {number[]} */ const kept = []
-  /** @type {number[]} */ const keptStroke = []
-  for (let i = 0; i < position.count; i += 3) {
-    if (Math.max(position.getZ(i), position.getZ(i + 1), position.getZ(i + 2)) >= shadowHeight) continue
-    for (let k = i; k < i + 3; k++) {
-      kept.push(position.getX(k), position.getY(k), position.getZ(k))
-      if (stroke) keptStroke.push(stroke.getX(k), stroke.getY(k), stroke.getZ(k))
-    }
-  }
-  const low = new BufferGeometry()
-  low.setAttribute('position', new Float32BufferAttribute(kept, 3))
-  if (stroke) {
-    low.morphAttributes.position = [new Float32BufferAttribute(keptStroke, 3)]
-    low.morphTargetsRelative = false
-  }
-  return low
 }
 
 /**
