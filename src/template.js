@@ -89,6 +89,7 @@ export function shell(locale, prefix = '') {
       <div id="tools"><button id="camera-toggle" aria-controls="camera-menu" aria-expanded="false" title="${t.camera}" aria-label="${t.camera}">${shellIcon('tiltu')}</button>
         <div id="camera-menu">${tools(t.zoom, tool('in', 'plus'), tool('out', 'minus'))}${tools(t.turn, tool('left', 'turnl'), tool('right', 'turnr'))}${tools(t.tilt, tool('up', 'tiltu'), tool('down', 'tiltd'), tool('flat', 'flat'))}${tools(t.view, tool('fit', 'near'), tool('reset', 'fit'))}</div>
         <button id="split-today" type="button" aria-pressed="false" aria-label="${t.splitToday}" title="${t.splitToday}">${shellIcon('swap')}</button>
+        <button id="people-toggle" type="button" aria-pressed="true" aria-label="${t.people}" title="${t.people}">${shellIcon('people')}</button>
         <button data-camera="north" class="compass" aria-label="${t.north}" title="${t.north}"><b>N</b><i></i></button><output id="angles"></output></div>
       <aside id="detail" class="card"><button id="peek" aria-expanded="false"></button><div id="story"></div></aside>
       <aside id="review-key" hidden></aside>

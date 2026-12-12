@@ -278,7 +278,9 @@ export function mountMap(
       const features = primary.queryRenderedFeatures(event.point, { layers })
       const locator = features.find(feature => feature.layer.id === 'early-site-locator')
       if (locator) return onInspect('early-site', { id: locator.properties.id })
-      // A boat checks for a nearer roof itself, so it goes first: a roof behind it cannot take the click.
+      // A person or a boat checks for a nearer roof itself, so they go first: a roof behind cannot take the click.
+      const person = periodLayer?.pickPerson(event.point, primary.getCanvas(), features)
+      if (person) return onInspect('city-person', person)
       const boat = periodLayer?.pickBoat(event.point, primary.getCanvas(), features)
       if (boat) return onInspect('city-boat', boat)
       const roof = periodLayer?.pickFaceRecord(event.point, primary.getCanvas(), features)

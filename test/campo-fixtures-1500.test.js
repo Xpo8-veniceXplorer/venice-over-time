@@ -8,11 +8,13 @@ import maplibregl from 'maplibre-gl'
 import Pbf from 'pbf'
 import { Scene } from 'three'
 import labels from '../research/data/woodcut-labels.json' with { type: 'json' }
+import fixturesC1600 from '../research/data/period-city/campo-fixtures-c1600.json' with { type: 'json' }
 import {
-  campoFixtureEvidence, campoFixtureForms, campoFixtureHolds1500, campoFixtures1500, campoFixtureSources,
+  campoFixtureEvidence, campoFixtureForms, campoFixtureHolds1500, campoFixtures1500, campoFixtureSources, campoFixturesFor,
+  campoFixturesLater,
 } from '../src/campo-fixture-evidence.js'
 import { attachCampoFixtures, mastGeometry, pedestalGeometry, wellheadGeometry } from '../src/campo-fixtures-1500.js'
-import { evidenceEditionIds } from '../src/evidence-editions.js'
+import { editionSlot, evidenceEditionIds } from '../src/evidence-editions.js'
 import { featureCard } from '../src/review-reader.js'
 
 globalThis.location ??= new URL('https://example.org')
@@ -71,8 +73,8 @@ test('no two drawn fixtures overlap', () => {
   }
 })
 
-/** The 1500 wall footprints of the baked z16 tiles around a point, as rings of longitude and latitude. */
-function walls1500([lng, lat]) {
+/** The wall footprints of an edition's baked z16 tiles around a point, as rings of longitude and latitude. */
+function walls1500([lng, lat], slot = edition) {
   const n = 2 ** 16
   const x = Math.floor((lng + 180) / 360 * n)
   const y = Math.floor((1 - Math.asinh(Math.tan(lat * Math.PI / 180)) / Math.PI) / 2 * n)
@@ -90,7 +92,7 @@ function walls1500([lng, lat]) {
       for (let i = 0; i < (layer?.length ?? 0); i++) {
         const feature = layer.feature(i)
         const { tier, first, last } = feature.properties
-        if (tier !== 'wall' || first > edition || last < edition) continue
+        if (tier !== 'wall' || first > slot || last < slot) continue
         const geometry = feature.toGeoJSON(tx, ty, 16).geometry
         polygons.push(...(geometry.type === 'Polygon' ? [geometry.coordinates] : geometry.coordinates))
       }
@@ -140,8 +142,8 @@ test('the geometry matches the recorded dimensions', () => {
 test('only the 1500 scene gets the meshes, one instance per fixture on the ground, and removing them clears the scene', () => {
   const origin = maplibregl.MercatorCoordinate.fromLngLat([12.335, 45.435])
   const scale = origin.meterInMercatorCoordinateUnits()
-  // c. 1600 keeps them too (test/c1600-edition.test.js).
-  for (const eraId of evidenceEditionIds.filter(id => !['1500', 'c1600'].includes(id))) {
+  // c. 1600 keeps them too (test/c1600-edition.test.js), and c. 1729 to c. 1886 keep the wellheads (below).
+  for (const eraId of evidenceEditionIds.filter(id => !['1500', 'c1600', ...Object.keys(campoFixturesLater)].includes(id))) {
     const scene = new Scene()
     const remove = attachCampoFixtures(scene, eraId, origin, scale)
     assert.equal(scene.children.length, 0, eraId)
@@ -175,4 +177,48 @@ test('the record card shows the reading, six grades and the sources in both lang
     assert.equal(card.match(/<dt>/g).length, 6)
     assert.equal(card.match(/<li><a href=/g).length, campoFixtureEvidence(fixture).sourceIds.length)
   }
+})
+
+test('c. 1729 to c. 1886 keep each wellhead of c. 1600 that stands on their open ground, and hold the rest with a reason', () => {
+  const wells = fixturesC1600.standing.filter(id => campoFixtures1500.find(fixture => fixture.id === id).kind === 'wellhead')
+  assert.deepEqual(Object.keys(campoFixturesLater).sort(), ['1846', 'c1729', 'c1863', 'c1886'])
+  for (const [eraId, { standing, held, date }] of Object.entries(campoFixturesLater)) {
+    assert.deepEqual([...standing, ...held.map(({ id }) => id)].sort(), [...wells].sort(), eraId)
+    for (const hold of held) assert.ok(bilingual(hold.reason), `${eraId} ${hold.id}`)
+    assert.equal(date.grade, 'C', eraId)
+    assert.ok(bilingual(date.reason), eraId)
+    assert.deepEqual(campoFixturesFor(eraId).map(({ id }) => id), campoFixtures1500.map(({ id }) => id).filter(id => standing.includes(id)))
+    for (const fixture of campoFixturesFor(eraId)) {
+      const [lng, lat] = fixture.coordinate
+      const half = campoFixtureForms.wellhead.step[0] / 2
+      const polygons = walls1500(fixture.coordinate, editionSlot(eraId))
+      for (const point of [[0, 0], [-half, -half], [-half, half], [half, -half], [half, half]]
+        .map(([east, north]) => [lng + east / 78100, lat + north / 111200])) {
+        const wall = polygons.find(([outer, ...holes]) => inRing(point, outer) && !holes.some(hole => inRing(point, hole)))
+        assert.equal(wall, undefined, `${eraId} ${fixture.id}: ${point} lies inside a wall`)
+      }
+      const { grades } = campoFixtureEvidence(fixture, eraId)
+      assert.deepEqual(grades.date, date, `${eraId} ${fixture.id}`)
+      assert.deepEqual(grades.position, campoFixtureEvidence(fixture).grades.position)
+    }
+    // Every edition after c. 1886 draws none.
+    for (const later of ['1913', '1997', 'today']) assert.deepEqual(campoFixturesFor(later), [])
+  }
+})
+
+test('a later edition draws only its wellheads, and their card cites the date’s sources', () => {
+  const origin = maplibregl.MercatorCoordinate.fromLngLat([12.335, 45.435])
+  const scale = origin.meterInMercatorCoordinateUnits()
+  const scene = new Scene()
+  const remove = attachCampoFixtures(scene, 'c1886', origin, scale)
+  assert.deepEqual(scene.children.map(mesh => [mesh.name, mesh.count]), [['campo-fixtures/wellhead', 14]])
+  const [record] = scene.children[0].userData.campoFixtures
+  assert.ok(record.sourceIds.includes('aqueduct-1884'))
+  for (const locale of ['en', 'it']) {
+    const card = featureCard('c1886', 'campo-fixture', locale, { id: 'campo-fixture', campoFixture: record })
+    assert.equal(card.match(/<li><a href=/g).length, record.sourceIds.length)
+    assert.ok(card.includes('veneziatoday.it'))
+  }
+  remove()
+  assert.equal(scene.children.length, 0)
 })

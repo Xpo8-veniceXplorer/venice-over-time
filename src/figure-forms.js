@@ -1,0 +1,222 @@
+// Low meshes for the people at work: a body in one of a few working poses, dressed in a long skirt or in hose, with the
+// thing the work needs, such as a yoke and two buckets, a sack, a hand cart or a long-handled tool. At the map's closest
+// zoom a person is about eight pixels tall, so the pose and the load carry the work, not the face or the cut of the
+// clothes. Sizes come from the activity's form in research/data/people/<edition>.json. Model space is metres: x to the
+// figure's right, y ahead of it, z up from the ground.
+import { BufferGeometry, Color, Float32BufferAttribute } from 'three'
+
+/** @typedef {'stand' | 'yoke' | 'sack' | 'kneel' | 'hoe' | 'staff' | 'basket' | 'cart' | 'broom'} Pose */
+/**
+ * @typedef {object} FigureForm
+ * @property {Pose} pose
+ * @property {number} heightM The standing height, from the soles to the top of the head.
+ * @property {'skirt' | 'hose'} dress A skirt to the ankles, or hose or trousers.
+ * @property {number} [coatShare] How far a tunic or coat reaches down the legs, as a share of their length.
+ * @property {boolean} [hat]
+ * @property {{skin: string, hair: string, top: string, bottom: string, prop?: string, load?: string}} colours
+ */
+
+/** The poses and how far the body leans forward at the hips in each, in degrees. */
+export const poses = {
+  stand: { lean: 4 },
+  yoke: { lean: 3 },
+  sack: { lean: 28 },
+  kneel: { lean: 18 },
+  hoe: { lean: 40 },
+  staff: { lean: 2 },
+  basket: { lean: 6 },
+  cart: { lean: 16 },
+  broom: { lean: 22 },
+}
+
+const radians = Math.PI / 180
+
+/**
+ * A figure's triangles in metres, with a colour for each vertex.
+ * @param {FigureForm} form
+ * @returns {{positions: number[], colours: number[]}}
+ */
+export function figureTriangles(form) {
+  const H = form.heightM
+  const positions = []
+  const colours = []
+  const rgb = (/** @type {string} */ hex) => new Color(hex).toArray()
+  const { skin, hair, top, bottom } = form.colours
+  const prop = form.colours.prop ?? '#6b5233'
+  const load = form.colours.load ?? '#b9a27c'
+  const lean = poses[form.pose].lean * radians
+  const kneeling = form.pose === 'kneel'
+  // Joint heights as shares of the standing height. A kneeling figure's hips drop to its knees.
+  const hipZ = kneeling ? 0.3 * H : 0.52 * H
+  /** Tip a point forward about the hips by the pose's lean. @param {number[]} p */
+  const tip = ([x, y, z]) => {
+    const dz = z - hipZ
+    return [x, y + dz * Math.sin(lean), hipZ + dz * Math.cos(lean)]
+  }
+  const push = (/** @type {number[][]} */ points, /** @type {number[]} */ colour) => {
+    for (const point of points) {
+      positions.push(...point)
+      colours.push(...colour)
+    }
+  }
+  /** A box between two corner heights, `w` wide and `d` deep, centred on (x, y), its corners mapped by `at`. */
+  const box = (x, y, z0, z1, w, d, colour, at = (/** @type {number[]} */ p) => p) =>
+    frustum(x, y, z0, z1, w, d, w, d, colour, at)
+  /** A tapered box from a w0 × d0 base at z0 to a w1 × d1 top at z1. */
+  function frustum(x, y, z0, z1, w0, d0, w1, d1, colour, at = (/** @type {number[]} */ p) => p) {
+    const ring = (z, w, d) => [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([sx, sy]) => at([x + sx * w / 2, y + sy * d / 2, z]))
+    const [b, t] = [ring(z0, w0, d0), ring(z1, w1, d1)]
+    const c = rgb(colour)
+    for (let i = 0; i < 4; i++) {
+      const j = (i + 1) % 4
+      push([b[i], b[j], t[j], b[i], t[j], t[i]], c)
+    }
+    push([t[0], t[1], t[2], t[0], t[2], t[3], b[0], b[2], b[1], b[0], b[3], b[2]], c)
+  }
+  /** A square limb of side `size` between two points. */
+  function limb(/** @type {number[]} */ from, /** @type {number[]} */ to, size, colour) {
+    const axis = to.map((value, i) => value - from[i])
+    const length = Math.hypot(...axis) || 1
+    const a = axis.map(value => value / length)
+    const cross = (/** @type {number[]} */ u, /** @type {number[]} */ v) =>
+      [u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]]
+    const side = cross(a, Math.abs(a[2]) < 0.9 ? [0, 0, 1] : [1, 0, 0])
+    const p = side.map(value => value / Math.hypot(...side))
+    const q = cross(a, p)
+    const corner = ([s, t]) => p.map((value, i) => (value * s + q[i] * t) * size / 2)
+    const ring = [[1, 1], [-1, 1], [-1, -1], [1, -1]].map(corner)
+    const c = rgb(colour)
+    const at = (/** @type {number[]} */ point, /** @type {number[]} */ offset) => point.map((value, i) => value + offset[i])
+    for (let k = 0; k < 4; k++) {
+      const [r0, r1] = [ring[k], ring[(k + 1) % 4]]
+      push([at(from, r0), at(from, r1), at(to, r1), at(from, r0), at(to, r1), at(to, r0)], c)
+    }
+  }
+
+  // Legs and the skirt, below the hips.
+  const legGap = 0.055 * H
+  const legSize = 0.075 * H
+  if (kneeling) {
+    // One knee on the ground, the other foot planted ahead.
+    for (const [side, ahead] of [[-1, 0], [1, 0.24 * H]]) {
+      const knee = [side * legGap, ahead + 0.04 * H, ahead ? 0.26 * H : 0.04 * H]
+      limb([side * legGap, 0, hipZ], knee, legSize, bottom)
+      limb(knee, [side * legGap, ahead ? ahead : -0.24 * H, 0.03 * H], legSize * 0.9, bottom)
+    }
+  } else if (form.dress === 'skirt') {
+    frustum(0, 0, 0, hipZ + 0.04 * H, 0.3 * H, 0.22 * H, 0.2 * H, 0.13 * H, bottom)
+  } else {
+    for (const side of [-1, 1]) limb([side * legGap, 0, hipZ], [side * legGap * 1.15, 0, 0], legSize, bottom)
+  }
+  // The tunic or coat over the legs, and the torso, tipped forward with the head and arms.
+  const coat = form.dress === 'hose' ? (form.coatShare ?? 0.25) * hipZ : 0
+  const shoulderZ = hipZ + 0.3 * H
+  if (coat) frustum(0, 0, hipZ - coat, hipZ + 0.02 * H, 0.27 * H, 0.17 * H, 0.23 * H, 0.14 * H, top, tip)
+  frustum(0, 0, hipZ, shoulderZ, 0.21 * H, 0.13 * H, 0.25 * H, 0.14 * H, top, tip)
+  // The head rises 0.14 of the height above the neck, so it reaches the full height standing and drops with the body.
+  const headZ = shoulderZ + 0.04 * H
+  const crown = headZ + 0.14 * H
+  box(0, 0, headZ, crown - (form.hat ? 0.03 * H : 0), 0.1 * H, 0.115 * H, skin, tip)
+  box(0, -0.012 * H, crown - 0.045 * H, crown - (form.hat ? 0.03 * H : 0), 0.108 * H, 0.1 * H, hair, tip)
+  if (form.hat) box(0, 0, crown - 0.035 * H, crown, 0.17 * H, 0.17 * H, hair, tip)
+
+  // The arms, the tool and the load for each pose. Shoulders and hands are given upright, then tipped with the body.
+  const shoulder = (/** @type {number} */ side) => tip([side * 0.13 * H, 0, shoulderZ - 0.02 * H])
+  const armSize = 0.055 * H
+  const arms = (/** @type {number[]} */ left, /** @type {number[]} */ right, upright = true) => {
+    limb(shoulder(-1), upright ? tip(left) : left, armSize, top)
+    limb(shoulder(1), upright ? tip(right) : right, armSize, top)
+  }
+  switch (form.pose) {
+    case 'yoke': {
+      // A bigolo across the shoulders, a bucket hanging from each end on its hook.
+      const yokeZ = shoulderZ + 0.015 * H
+      const half = 0.62
+      limb([-half, 0, yokeZ], [half, 0, yokeZ], 0.045, prop)
+      arms([-0.24 * H, 0.02 * H, yokeZ], [0.24 * H, 0.02 * H, yokeZ])
+      for (const side of [-1, 1]) {
+        limb([side * (half - 0.04), 0, yokeZ], [side * (half - 0.04), 0, 0.92], 0.015, prop)
+        frustum(side * (half - 0.04), 0, 0.58, 0.92, 0.24, 0.24, 0.3, 0.3, load)
+      }
+      break
+    }
+    case 'sack': {
+      // A bale or sack across the bent back, held at the shoulder.
+      box(0, -0.12 * H, shoulderZ - 0.05 * H, shoulderZ + 0.2 * H, 0.42, 0.34, load, tip)
+      arms([-0.17 * H, -0.02 * H, shoulderZ + 0.08 * H], [0.17 * H, -0.02 * H, shoulderZ + 0.08 * H])
+      break
+    }
+    case 'kneel': {
+      // A block of stone on the ground ahead, worked with a mallet and chisel.
+      box(0, 0.62, 0, 0.42, 0.7, 0.5, load)
+      arms([-0.06 * H, 0.33 * H, hipZ + 0.1 * H], [0.06 * H, 0.3 * H, hipZ + 0.18 * H])
+      limb(tip([0.06 * H, 0.3 * H, hipZ + 0.18 * H]), tip([0.06 * H, 0.3 * H, hipZ + 0.3 * H]), 0.06, prop)
+      break
+    }
+    case 'hoe': {
+      // A long-handled hoe or rake reaching the ground ahead.
+      const hands = [tip([-0.05 * H, 0.22 * H, hipZ + 0.06 * H]), tip([0.05 * H, 0.18 * H, hipZ + 0.18 * H])]
+      arms(hands[0], hands[1], false)
+      const blade = [0, 0.95 * H * 0.75, 0.03]
+      limb(hands[1], blade, 0.035, prop)
+      box(blade[0], blade[1], 0, 0.06, 0.32, 0.08, prop)
+      break
+    }
+    case 'staff': {
+      // A herder's staff, planted beside the figure.
+      arms([-0.15 * H, 0.03 * H, hipZ - 0.04 * H], [0.2 * H, 0.08 * H, hipZ + 0.12 * H])
+      limb([0.21 * H, 0.1 * H, 0], [0.21 * H, 0.1 * H, H * 1.02], 0.035, prop)
+      break
+    }
+    case 'basket': {
+      // A broad basket or tub of goods on the ground in front, the seller's hands at it.
+      frustum(0, 0.45, 0, 0.32, 0.42, 0.42, 0.56, 0.56, prop)
+      box(0, 0.45, 0.32, 0.38, 0.5, 0.5, load)
+      arms([-0.12 * H, 0.16 * H, hipZ], [0.12 * H, 0.16 * H, hipZ])
+      break
+    }
+    case 'cart': {
+      // A two-wheeled hand cart ahead, pushed by its handles.
+      const front = 0.45
+      box(0, front + 0.55, 0.28, 0.42, 0.62, 1.1, prop)
+      box(0, front + 0.55, 0.42, 0.95, 0.56, 0.95, load)
+      for (const side of [-1, 1]) {
+        box(side * 0.34, front + 0.3, 0, 0.3, 0.05, 0.3, '#2b2b2b')
+        limb([side * 0.25, front, 0.42], [side * 0.22, 0.28 * H, hipZ + 0.06 * H], 0.03, prop)
+      }
+      arms([-0.12 * H, 0.27 * H, hipZ + 0.06 * H], [0.12 * H, 0.27 * H, hipZ + 0.06 * H], false)
+      break
+    }
+    case 'broom': {
+      // A broom of twigs swept across the paving ahead.
+      const hands = [tip([-0.04 * H, 0.2 * H, hipZ + 0.02 * H]), tip([0.04 * H, 0.14 * H, hipZ + 0.18 * H])]
+      arms(hands[0], hands[1], false)
+      const head = [0.18, 0.7, 0.1]
+      limb(hands[1], head, 0.03, prop)
+      frustum(head[0], head[1], 0, 0.14, 0.34, 0.14, 0.12, 0.08, load)
+      break
+    }
+    default:
+      arms([-0.15 * H, 0.03 * H, hipZ - 0.03 * H], [0.15 * H, 0.03 * H, hipZ - 0.03 * H])
+  }
+  return { positions, colours }
+}
+
+/** How far the figure and its load reach from its centre across the ground, in metres: what keeps it clear of walls,
+ * water and other people. @param {FigureForm} form */
+export function figureReach(form) {
+  const { positions } = figureTriangles(form)
+  let reach = 0
+  for (let i = 0; i < positions.length; i += 3) reach = Math.max(reach, Math.hypot(positions[i], positions[i + 1]))
+  return Math.ceil(reach * 100) / 100
+}
+
+/** The figure as geometry, with vertex colours and normals for flat shading. @param {FigureForm} form */
+export function figureGeometry(form) {
+  const { positions, colours } = figureTriangles(form)
+  const geometry = new BufferGeometry()
+  geometry.setAttribute('position', new Float32BufferAttribute(positions, 3))
+  geometry.setAttribute('color', new Float32BufferAttribute(colours, 3))
+  geometry.computeVertexNormals()
+  return geometry
+}
