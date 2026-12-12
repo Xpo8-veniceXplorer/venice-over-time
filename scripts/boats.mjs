@@ -19,6 +19,7 @@ import { earlyLandscape } from '../src/early-landscape.js'
 import { earlySiteFeatures } from '../src/early-sites.js'
 import { giudeccaWaterTile, omittedWaterIds } from '../src/giudecca-water.js'
 import { boatPose, boatRoute, pointAt, routeHeading } from '../src/boat-motion.js'
+import { boatTriangles } from '../src/boat-forms.js'
 
 const root = fileURLToPath(new URL('../', import.meta.url))
 export const cityEditions = ['1500', 'c1600', 'c1729', '1846', 'c1863', 'c1886', '1913', '1997', 'today']
@@ -153,8 +154,18 @@ function pick(mix, unit) {
 }
 
 /**
- * Place an edition's boats on its water. A boat under way is placed only where it has a route, clear of every other
- * boat's place and route (see routeBoat).
+ * Whether the runtime can move every boat an edition's record sets under way: whether each type in its mixes under way
+ * has a speed. Only then are its boats under way placed with routes. @param {any} record
+ */
+export function movesUnderWay(record) {
+  const types = ['rio', 'canal', 'open'].flatMap(kind => Object.keys(record.underWay?.[kind]?.mix ?? {}))
+  return types.length > 0 && types.every(type => record.types[type].form.speedKmh > 0)
+}
+
+/**
+ * Place an edition's boats on its water. Where the runtime can move them (movesUnderWay), a boat under way is placed only
+ * where it has a route, clear of every other boat's place and route (see routeBoat), and on a canal keeps to a lane;
+ * elsewhere the boats under way lie still in the middle of their channels, with no routes.
  * @param {any} record The edition's boat record.
  * @param {{water: (x: number, y: number) => boolean, blocked: (x: number, y: number) => boolean,
  *   areaAt: (x: number, y: number) => string | undefined, nearestArea: (x: number, y: number) => string | undefined,
@@ -170,6 +181,7 @@ function pick(mix, unit) {
 export function placeBoats(record, context) {
   const { water, blocked, areaAt, nearestArea, shores, exact = water, deep = water, yard = () => false } = context
   const fleet = new Fleet()
+  const routed = movesUnderWay(record)
   const claims = new Claims()
   const routes = {}
   const size = type => record.types[type].form
@@ -252,7 +264,7 @@ export function placeBoats(record, context) {
         const { lengthM, beamM } = size(type)
         // A moored boat lies along its bank; one under way keeps to the middle of a rio, to its lane on a canal, or out on
         // open water.
-        const lane = kind === 'canal' ? lanes[Math.floor(unitHash(record.edition + 'lane' + slot.key) * lanes.length)] : 0
+        const lane = routed && kind === 'canal' ? lanes[Math.floor(unitHash(record.edition + 'lane' + slot.key) * lanes.length)] : 0
         const out = rule === 'moored' ? offBank + beamM / 2
           : kind === 'open' ? 15 + unitHash(record.edition + 'out' + slot.key) * 120 : slot.width / 2 * (1 + lane)
         const x = slot.x + slot.normal[0] * out
@@ -271,7 +283,7 @@ export function placeBoats(record, context) {
           !footprint([boat.x, boat.y], boat.bearing, boat.length, boat.beam).every(([px, py]) => deep(px, py))) continue
         if (!fits(boat)) continue
         // A boat under way with nowhere to go is not placed: the next place is tried instead.
-        if (rule === 'underWay') {
+        if (rule === 'underWay' && routed) {
           const route = routeBoat(size(type), boat, context, fleet, claims)
           if (!route) continue
           routes[id] = route
@@ -285,7 +297,7 @@ export function placeBoats(record, context) {
       stats[rule][kind + 'Placed'] = placed
     }
   }
-  if (record.underWay) stats.routes = routeStats(fleet.boats, routes)
+  if (routed) stats.routes = routeStats(fleet.boats, routes)
   return { boats: fleet.boats, stats, routes }
 }
 
@@ -333,9 +345,38 @@ const turnSteps = 57
 const turnOrder = Array.from({ length: turnSteps + 1 }, (_, k) => k)
   .sort((a, b) => Math.abs(2 * a - turnSteps) - Math.abs(2 * b - turnSteps) || a - b)
 
+// The parts of a boat lower than this above the water can meet a quay, which stands as high.
+const quayHeight = 2
+
 const bearingOf = ([ax, ay], [bx, by]) => Math.atan2(bx - ax, by - ay) / radians
 // A point where it ships, at 7 decimals of longitude and latitude.
 const shippedPoint = point => toLocal(toLngLat(point).map(value => +value.toFixed(7)))
+
+const plans = new Map()
+/**
+ * The plan of a boat under way as the runtime draws it (src/boat-forms.js), as [astern, ahead, starboard, port], each
+ * in metres from its centre and to port positive: its hull and, where it has a crew, every part of it lower than a quay
+ * in both poses of the stroke, its sails furled or set, so that the oars are swept from the catch to the end of the
+ * push. A boat with no crew keeps the rectangle of its length and beam. @param {any} form
+ */
+function underWayPlan(form) {
+  if (plans.has(form)) return plans.get(form)
+  const plan = [-form.lengthM / 2, form.lengthM / 2, -form.beamM / 2, form.beamM / 2]
+  for (const sails of form.crew?.length ? ['furled', 'set'] : []) {
+    const { positions, stroke } = boatTriangles(form, { underWay: true, sails })
+    for (const corners of [positions, stroke]) {
+      for (let i = 0; i < corners.length; i += 3) {
+        if (corners[i + 2] >= quayHeight) continue
+        plan[0] = Math.min(plan[0], corners[i])
+        plan[1] = Math.max(plan[1], corners[i])
+        plan[2] = Math.min(plan[2], corners[i + 1])
+        plan[3] = Math.max(plan[3], corners[i + 1])
+      }
+    }
+  }
+  plans.set(form, plan)
+  return plan
+}
 
 /** The water the routes have claimed, on half-metre cells kept in chunks of 64 by 64. */
 class Claims {
@@ -352,8 +393,8 @@ class Claims {
     const [i, j] = [Math.floor(x / claimCell), Math.floor(y / claimCell)]
     return this.chunk(i, j)?.[(j & 63) * 64 + (i & 63)] === 1
   }
-  /** Claim every cell whose centre lies within `claimReach` of a hull. */
-  claim(x, y, bearing, length, beam) {
+  /** Claim every cell whose centre lies within `claimReach` of a boat's plan. */
+  claim({ x, y, bearing, length, beam }) {
     const [ux, uy] = [Math.sin(bearing * radians), Math.cos(bearing * radians)]
     const reachX = Math.abs(ux) * length / 2 + Math.abs(uy) * beam / 2 + claimReach
     const reachY = Math.abs(uy) * length / 2 + Math.abs(ux) * beam / 2 + claimReach
@@ -407,9 +448,9 @@ export function routeBoats(record, context, boats) {
  * from turning room to turning room through its own place, ordered from astern to ahead, as [x, y, clearM] in local
  * metres. A boat in a rio follows its channel's midline, and one on a canal its lane, easing aside only to pass a
  * moored boat or round a tight bend; one on open water runs straight along its bearing. Every pose the runtime gives the
- * boat (src/boat-motion.js) keeps its whole hull on water, clear of every placed boat and of the water every route
- * before it has claimed; then the route claims its own. clearM is how far the centre may move sideways either way at
- * that vertex, clear of the land and the placed boats.
+ * boat (src/boat-motion.js) keeps the whole of it, oars and all (underWayPlan), on water, clear of every placed boat and
+ * of the water every route before it has claimed; then the route claims its own. clearM is how far the centre may move
+ * sideways either way at that vertex, the hull clear of the land and the placed boats.
  * @param {any} form The boat's form. @param {any} boat The boat, as placeBoats makes it.
  * @param {Parameters<typeof placeBoats>[1]} context @param {Fleet} fleet The placed boats. @param {Claims} claims
  * @param {number} [slack] How much larger all round the walk reads the hull.
@@ -423,17 +464,26 @@ function routeBoat(form, boat, context, fleet, claims, slack = walkSlack) {
   const underBridges = boat.water !== 'open' && !form.masts?.length && !form.funnels?.length
   const passable = (x, y) => !(blocked(x, y) && !(underBridges && bridges(x, y))) && !yard(x, y) && (!keel || deep(x, y))
   const free = (x, y) => water(x, y) && passable(x, y)
-  // The raster finds the banks. The hull is read on the water polygons, as for placement, and its centre must lie on
-  // the raster, which ends at the model's edge. Under way it keeps clear of the water claimed by the routes before it.
-  const holds = ([x, y], bearing, width, extent, allowed) => water(x, y) &&
-    fleet.clear({ x, y, bearing, length: extent, beam: width }) &&
-    everyPoint([x, y], bearing, extent, width, (px, py) => allowed(px, py) && exact(px, py))
+  // The raster finds the banks. A plan is read on the water polygons, as for placement, and the boat's centre must lie
+  // on the raster, which ends at the model's edge. Under way it keeps clear of the water claimed by the routes before it.
+  const holds = ([x, y], plan, allowed) => water(x, y) && fleet.clear(plan) &&
+    everyPoint([plan.x, plan.y], plan.bearing, plan.length, plan.beam, (px, py) => allowed(px, py) && exact(px, py))
   const unclaimed = (x, y) => passable(x, y) && !claims.has(x, y)
-  const posed = ([x, y, bearing]) => holds([x, y], bearing, beam, length, unclaimed)
-  // The route is walked with the hull a little larger all round, so that the runtime's poses, which look along a chord
+  // The boat under way, oars and all, about a centre ahead of its own and to port, grown all round. It travels its
+  // route both ways, its oars on the other side of the route each way, so where its plan is lopsided both are read.
+  const [astern, bow, starboard, port] = underWayPlan(form)
+  const plan = ([x, y], bearing, grow) => {
+    const [ux, uy] = [Math.sin(bearing * radians), Math.cos(bearing * radians)]
+    const [s, t] = [(astern + bow) / 2, (starboard + port) / 2]
+    return {
+      x: x + ux * s - uy * t, y: y + uy * s + ux * t, bearing, length: bow - astern + 2 * grow, beam: port - starboard + 2 * grow,
+    }
+  }
+  const ways = astern === -bow && starboard === -port ? [0] : [0, 180]
+  const posed = ([x, y, bearing]) => holds([x, y], plan([x, y], bearing, 0), unclaimed)
+  // The route is walked with the boat a little larger all round, so that the runtime's poses, which look along a chord
   // over the boat's length rather than along each segment, keep clear as well.
-  const fits = (point, bearing, width = beam + 2 * slack, extent = length + 2 * slack) =>
-    holds(point, bearing, width, extent, unclaimed)
+  const fits = (point, bearing) => ways.every(way => holds(point, plan(point, bearing + way, slack), unclaimed))
   const turns = (point, heading) => turnings.every(turn => fits(point, heading + turn))
   // At a vertex the hull swings from the heading of one segment to that of the next, read every 5° or less.
   const swings = (point, from, to) => {
@@ -637,7 +687,7 @@ function routeBoat(form, boat, context, fleet, claims, slack = walkSlack) {
 
   // Then posed as the runtime poses it, and trimmed where a pose fails.
   const kept = [...keep].sort((i, j) => i - j)
-  const settled = settle(kept.map(i => points[i]), kept.indexOf(b), length, posed)
+  const settled = settle(kept.map(i => points[i]), kept.indexOf(b), length, posed, ways)
   // Where they do not hold, the boat walks its channel once more, giving all it passes twice the room.
   if (!settled) return slack > walkSlack ? undefined : routeBoat(form, boat, context, fleet, claims, 2 * walkSlack)
   const { path, poses } = settled
@@ -645,7 +695,8 @@ function routeBoat(form, boat, context, fleet, claims, slack = walkSlack) {
   // How far the centre may move sideways at each vertex, clear of the land and the placed boats: the most the hull may
   // grow on both sides, in steps of 0.1 m, and still fit at the vertex at the heading of each segment meeting there,
   // and all along both segments, so that the lesser clearM of a segment's ends holds anywhere along it.
-  const roomy = (point, bearing, width, extent = length) => holds(point, bearing, width, extent, passable)
+  const roomy = (point, bearing, width, extent = length) =>
+    holds(point, { x: point[0], y: point[1], bearing, length: extent, beam: width }, passable)
   const room = test => {
     let [low, high] = [0, widestClear * 10]
     while (low < high) {
@@ -668,7 +719,7 @@ function routeBoat(form, boat, context, fleet, claims, slack = walkSlack) {
     return [...point, Math.min(room(width => headings.every(heading => roomy(point, heading, width))), ...sides)]
   })
   // The route's water, and the boat's own place, are its own.
-  for (const [x, y, bearing] of [[...start, boat.bearing], ...poses]) claims.claim(x, y, bearing, length, beam)
+  for (const [x, y, bearing] of [[...start, boat.bearing], ...poses]) claims.claim(plan([x, y], bearing, 0))
   return route
 }
 
@@ -683,10 +734,14 @@ function spaced(from, to) {
   return Array.from({ length: n + 1 }, (_, k) => from + (to - from) * k / n)
 }
 
-/** The runtime's pose `distance` along a route, as [x, y, bearing], heading along the chord over the boat's length. */
-function poseAt(route, distance) {
+/**
+ * The runtime's poses `distance` along a route, as [x, y, bearing], heading along the chord over the boat's length: out
+ * along the route, and back along it as well for each of `ways` past the first.
+ */
+function posesAt(route, distance, ways) {
   const { x, y } = pointAt(route, distance)
-  return [x, y, 90 - routeHeading(route, distance) / radians]
+  const bearing = 90 - routeHeading(route, distance) / radians
+  return ways.map(way => [x, y, bearing + way])
 }
 
 /** The runtime's poses through the turn at the far end of a route (1) or its near end (0), across the channel first. */
@@ -714,23 +769,26 @@ function cutAt(path, along, end) {
  * stays on the route.
  * @param {number[][]} path @param {number} b The index of the boat's own place on the path. @param {number} length
  * @param {(pose: number[]) => boolean} test Whether a pose, [x, y, bearing], holds.
+ * @param {number[]} ways [0] where the boat's plan is the same either way along the route, or [0, 180].
  * @returns {{path: number[][], poses: number[][]} | undefined} The route and its poses, where it is long enough.
  */
-function settle(path, b, length, test) {
-  const ahead = trimEnd(path, b, length, test)
-  const astern = ahead && trimEnd([...ahead].reverse(), ahead.length - 1 - b, length, test)?.reverse()
+function settle(path, b, length, test, ways) {
+  const ahead = trimEnd(path, b, length, test, ways)
+  const astern = ahead && trimEnd([...ahead].reverse(), ahead.length - 1 - b, length, test, ways)?.reverse()
   if (!astern) return
   const route = motion(astern, length)
   if (route.total < shortestRoute) return
-  const poses = [...spaced(0, route.total).map(distance => poseAt(route, distance)), ...turning(route, 1), ...turning(route, 0)]
+  const poses = [...spaced(0, route.total).flatMap(distance => posesAt(route, distance, ways)), ...turning(route, 1),
+    ...turning(route, 0)]
   if (poses.every(test)) return { path: astern, poses }
 }
 
 /** A path cut back beyond its point b to where every pose up to its far end, and the turn there, holds. */
-function trimEnd(path, b, length, test) {
+function trimEnd(path, b, length, test, ways) {
   const route = motion(path, length)
+  const holdsAt = (on, distance) => posesAt(on, distance, ways).every(test)
   const from = route.along[b]
-  const failure = spaced(from, route.total).find(distance => !test(poseAt(route, distance)))
+  const failure = spaced(from, route.total).find(distance => !holdsAt(route, distance))
   if (failure === from) return
   if (failure === undefined && turning(route, 1).every(test)) return path
   for (const end of spaced(from, failure ?? route.total).reverse().slice(1)) {
@@ -739,7 +797,7 @@ function trimEnd(path, b, length, test) {
     const shorter = motion(cut, length)
     // Within half a boat of the new end the heading looks along a shorter chord.
     if (turning(shorter, 1).every(test) &&
-      spaced(Math.max(from, end - shorter.window), end).every(distance => test(poseAt(shorter, distance)))) return cut
+      spaced(Math.max(from, end - shorter.window), end).every(distance => holdsAt(shorter, distance))) return cut
   }
 }
 
@@ -1189,8 +1247,8 @@ if (argv[1] && import.meta.url === pathToFileURL(argv[1]).href && argv[2] === '-
     const record = JSON.parse(readFileSync(boatRecordPath(id), 'utf8'))
     const context = editionContext(id)
     const { boats, stats, routes } = placeBoats(record, context)
-    writeFileSync(boatOutputPath(id),
-      JSON.stringify({ edition: id, stats, boats: shippedBoats(boats), routes: shippedRoutes(routes) }) + '\n')
+    const moving = movesUnderWay(record) ? { routes: shippedRoutes(routes) } : {}
+    writeFileSync(boatOutputPath(id), JSON.stringify({ edition: id, stats, boats: shippedBoats(boats), ...moving }) + '\n')
     log(id, boats.length, 'boats', JSON.stringify(stats))
   }
 }

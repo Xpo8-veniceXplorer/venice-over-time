@@ -2,14 +2,45 @@
 import assert from 'node:assert/strict'
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import test from 'node:test'
-import { boatEditions, boatOutputPath, boatRecordPath, dryDockEditions, editionContext, footprint, toLocal, waterTest } from '../scripts/boats.mjs'
+import {
+  boatEditions, boatOutputPath, boatRecordPath, dryDockEditions, editionContext, footprint, movesUnderWay, toLocal, waterTest,
+} from '../scripts/boats.mjs'
 import { boatCard, boatEvidence, boatPlacement } from '../src/boat-evidence.js'
+import { boatTriangles } from '../src/boat-forms.js'
 import { boatPose, boatRoute, boatSpeed } from '../src/boat-motion.js'
 import { boatEditionIds } from '../src/boat-records.js'
 import { escape } from '../src/template.js'
 
 const recorded = readdirSync(new URL('../research/data/boats/', import.meta.url)).map(name => name.replace(/\.json$/, ''))
 const editions = boatEditions.filter(id => recorded.includes(id))
+
+/**
+ * A boat under way as the runtime draws it (src/boats.js), its sails set on open water and furled elsewhere: every part
+ * lower than a quay, 2 m above the water, in both poses of the stroke, as [astern, ahead, starboard, port] in metres
+ * from its centre and to port, so that the oars are swept from the catch to the end of the push.
+ * @param {any} form @param {'' | 'rio' | 'canal' | 'open'} water
+ */
+function underWayPlan(form, water) {
+  const { positions, stroke } = boatTriangles(form, { underWay: true, sails: water === 'open' ? 'set' : 'furled' })
+  const plan = [Infinity, -Infinity, Infinity, -Infinity]
+  for (const corners of [positions, stroke]) {
+    for (let i = 0; i < corners.length; i += 3) {
+      if (corners[i + 2] >= 2) continue
+      plan[0] = Math.min(plan[0], corners[i])
+      plan[1] = Math.max(plan[1], corners[i])
+      plan[2] = Math.min(plan[2], corners[i + 1])
+      plan[3] = Math.max(plan[3], corners[i + 1])
+    }
+  }
+  return plan
+}
+
+/** A boat's plan at a pose, as a rectangle about its own centre, with the heading anticlockwise from east. */
+function planAt({ x, y, heading }, [astern, ahead, starboard, port]) {
+  const [s, t] = [(astern + ahead) / 2, (starboard + port) / 2]
+  return { x: x + Math.cos(heading) * s - Math.sin(heading) * t, y: y + Math.sin(heading) * s + Math.cos(heading) * t, heading,
+    length: ahead - astern, beam: port - starboard }
+}
 
 /** An edition's water with its seams closed: the water polygons meet along seams where a point can fall in neither, so
  * land narrower than 0.2 m is a seam, not a bank. @param {string} id */
@@ -102,15 +133,25 @@ for (const id of editions) {
     }
   })
 
-  test(`${id}: every boat under way moves, on the water and clear of every other boat, for an hour`, t => {
+  test(`${id}: its boats under way have routes exactly where every type under way has a speed`, () => {
+    const { routes, stats } = JSON.parse(readFileSync(boatOutputPath(id), 'utf8'))
+    const record = JSON.parse(readFileSync(boatRecordPath(id), 'utf8'))
+    assert.equal(Boolean(routes), movesUnderWay(record), id + ': routes')
+    assert.equal(Boolean(stats.routes), movesUnderWay(record), id + ': stats.routes')
+  })
+
+  test(`${id}: every boat under way moves, oars and all on the water and clear of every other boat, for an hour`, t => {
     const { boats, routes, stats } = JSON.parse(readFileSync(boatOutputPath(id), 'utf8'))
     if (!routes) return t.skip('no routes baked yet')
     const record = JSON.parse(readFileSync(boatRecordPath(id), 'utf8'))
     const placements = boats.map(boatPlacement)
     for (const [kind, count] of Object.entries(stats.routes)) if (kind.endsWith('Still')) assert.equal(count, 0, `${id}: ${kind}`)
-    // Each boat under way as the runtime moves it, in local metres.
-    const movers = placements.filter(({ rule }) => rule === 'under-way').map(({ id: boatId, type, coordinate, bearing }) => {
-      const { lengthM, beamM, speedKmh } = record.types[type].form
+    // Each boat under way as the runtime moves and draws it, in local metres.
+    const plans = new Map()
+    const movers = placements.filter(({ rule }) => rule === 'under-way').map(({ id: boatId, type, coordinate, bearing, water }) => {
+      const { form } = record.types[type]
+      const { lengthM, speedKmh } = form
+      if (!plans.has(type + water)) plans.set(type + water, underWayPlan(form, water))
       assert.ok(routes[boatId], boatId + ' has no route')
       assert.ok(speedKmh > 0, boatId + ': its type has no speed')
       const path = routes[boatId].map(([lng, lat]) => toLocal([lng, lat]))
@@ -118,9 +159,9 @@ for (const id of editions) {
         length: lengthM, speed: boatSpeed(boatId, speedKmh), start: toLocal(coordinate), heading: (90 - bearing) * Math.PI / 180,
       })
       assert.ok(route, boatId + ' does not move')
-      return { id: boatId, length: lengthM, beam: beamM, route }
+      return { id: boatId, route, plan: plans.get(type + water) }
     })
-    const posed = (mover, time) => ({ ...mover, ...boatPose(mover.route, time) })
+    const posed = (mover, time) => ({ id: mover.id, ...planAt(boatPose(mover.route, time), mover.plan) })
     // The boats that do not move, filed by 50 m cells.
     const still = new Map()
     const cell = (x, y) => Math.floor(x / 50) + ',' + Math.floor(y / 50)
@@ -133,7 +174,7 @@ for (const id of editions) {
     }
     const near = ({ x, y }) => [-1, 0, 1].flatMap(i => [-1, 0, 1].flatMap(j =>
       still.get((Math.floor(x / 50) + i) + ',' + (Math.floor(y / 50) + j)) ?? []))
-    // Every half second for an hour no two hulls meet, nor a moving hull a still one.
+    // Every half second for an hour no two boats under way meet, nor one under way a still one.
     for (let time = 0; time <= 3600; time += 0.5) {
       const poses = movers.map(mover => posed(mover, time))
       const cells = new Map()
@@ -150,12 +191,12 @@ for (const id of editions) {
         }
       }
     }
-    // And over one period of each boat, every half second, its whole hull stays on the water.
+    // And over one period of each boat, every half second, the whole of it stays on the water.
     const wet = seamlessWater(id)
     for (const mover of movers) {
       for (let time = 0; time < mover.route.period; time += 0.5) {
-        const { x, y, heading } = posed(mover, time)
-        for (const [px, py] of footprint([x, y], 90 - heading * 180 / Math.PI, mover.length, mover.beam)) {
+        const { x, y, heading, length, beam } = posed(mover, time)
+        for (const [px, py] of footprint([x, y], 90 - heading * 180 / Math.PI, length, beam)) {
           assert.ok(wet(px, py), `${mover.id} leaves the water at ${time} s`)
         }
       }

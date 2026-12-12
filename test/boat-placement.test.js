@@ -1,6 +1,8 @@
 import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
 import test from 'node:test'
-import { footprint, placeBoats, routeBoats, toLngLat, waterClass } from '../scripts/boats.mjs'
+import { boatRecordPath, footprint, movesUnderWay, placeBoats, routeBoats, toLngLat, waterClass } from '../scripts/boats.mjs'
+import { boatTriangles } from '../src/boat-forms.js'
 import { boatPose, boatRoute } from '../src/boat-motion.js'
 
 // A rio 10 m wide running east for 200 m, crossed by a bridge at 100–104 m, opens into a basin 400 m across.
@@ -129,10 +131,10 @@ test('a hull clears land that lies between the points of its outline', () => {
 // ---- Routes for the boats under way ----
 
 const kinds = {
-  gondola: { form: { hull: 'gondola', lengthM: 11, beamM: 1.4 } },
-  topo: { form: { hull: 'flat', lengthM: 10, beamM: 2.6 } },
-  trabaccolo: { form: { hull: 'round', lengthM: 10, beamM: 3, masts: [{ at: 0.5, heightM: 9, rig: 'lug' }] } },
-  galley: { form: { hull: 'galley', lengthM: 40, beamM: 5 } },
+  gondola: { form: { hull: 'gondola', lengthM: 11, beamM: 1.4, speedKmh: 4.5 } },
+  topo: { form: { hull: 'flat', lengthM: 10, beamM: 2.6, speedKmh: 3.5 } },
+  trabaccolo: { form: { hull: 'round', lengthM: 10, beamM: 3, masts: [{ at: 0.5, heightM: 9, rig: 'lug' }], speedKmh: 6 } },
+  galley: { form: { hull: 'galley', lengthM: 40, beamM: 5, speedKmh: 5 } },
 }
 const fleetRecord = { edition: '1846', types: kinds }
 /** A boat as placeBoats returns it. */
@@ -321,24 +323,82 @@ function corridorsMeet(a, b) {
       Math.hypot(pose.x - other.x, pose.y - other.y) < (pose.length + other.length) / 2 + 1 && !separated(pose, other)))))
 }
 
+// Three rii 8 m wide run 120 m between two basins; a fourth, longer than all three, is closed at both ends.
+const through = (x, y) => x >= 0 && x <= 120 && [-40, 0, 40].some(y0 => y >= y0 && y <= y0 + 8)
+const basins = (x, y) => (x >= -100 && x < 0 || x > 120 && x <= 220) && y >= -60 && y <= 60
+const blind = (x, y) => x >= 0 && x <= 600 && y >= 200 && y <= 208
+const network = {
+  water: (x, y) => through(x, y) || basins(x, y) || blind(x, y), blocked: () => false, areaAt: () => 'castello',
+  nearestArea: () => 'castello',
+  shores: [[[0, 200], [600, 200]], [[0, 208], [600, 208]],
+    ...[-40, 0, 40].flatMap(y0 => [[[0, y0], [120, y0]], [[0, y0 + 8], [120, y0 + 8]]])],
+}
+const rii = { edition: '1846', types: kinds, underWay: { rio: { count: [1, 3, 5], mix: { gondola: 1 } }, ...grade } }
+
 test('a boat under way is placed only where it has a route, and the next place is tried instead', () => {
-  // Three rii 8 m wide run 120 m between two basins; a fourth, as long as all three, is closed at both ends.
-  const through = (x, y) => x >= 0 && x <= 120 && [-40, 0, 40].some(y0 => y >= y0 && y <= y0 + 8)
-  const basins = (x, y) => (x >= -100 && x < 0 || x > 120 && x <= 220) && y >= -60 && y <= 60
-  const blind = (x, y) => x >= 0 && x <= 360 && y >= 200 && y <= 208
-  const world = {
-    water: (x, y) => through(x, y) || basins(x, y) || blind(x, y), blocked: () => false, areaAt: () => 'castello',
-    nearestArea: () => 'castello',
-    shores: [[[0, 200], [360, 200]], [[0, 208], [360, 208]],
-      ...[-40, 0, 40].flatMap(y0 => [[[0, y0], [120, y0]], [[0, y0 + 8], [120, y0 + 8]]])],
-  }
-  const rii = { edition: '1846', types: kinds, underWay: { rio: { count: [1, 3, 5], mix: { gondola: 1 } }, ...grade } }
+  const world = network
   const { boats, stats, routes } = placeBoats(rii, world)
   assert.deepEqual(stats.underWay, { rio: 3, rioPlaced: 3 })
   assert.deepEqual(stats.routes, { rio: 3, rioStill: 0 })
   // One boat in each rio that runs through, none in the blind one, and each with its route.
   assert.deepEqual(boats.map(boat => Math.round((boat.y - 4) / 40)).sort(), [-1, 0, 1])
   for (const boat of boats) checkRoute(routes[boat.id], boat, world.water, [])
+})
+
+test('only an edition whose every type under way has a speed places its boats under way by their routes', () => {
+  const speedless = { ...rii, types: { ...kinds, gondola: { form: { ...kinds.gondola.form, speedKmh: undefined } } } }
+  assert.equal(movesUnderWay(rii), true)
+  assert.equal(movesUnderWay(speedless), false)
+  assert.equal(movesUnderWay({ ...rii, underWay: undefined }), false)
+  // Without speeds the boats lie still in the middle of their rii, the blind one among them, as before routes.
+  const { boats, stats, routes } = placeBoats(speedless, network)
+  assert.deepEqual(routes, {})
+  assert.deepEqual(stats, { underWay: { rio: 3, rioPlaced: 3 } })
+  assert.ok(boats.some(boat => boat.y > 200), 'no boat lies in the blind rio')
+  for (const boat of boats) assert.ok(Math.abs((boat.y % 40 + 40) % 40 - 4) < 0.5, boat.id + ' lies off the middle of its rio')
+})
+
+/** A rowed boat's plan under way, [astern, ahead, starboard, port]: every part lower than 2 m in both poses of its stroke. */
+function oarPlan(form) {
+  const { positions, stroke } = boatTriangles(form, { underWay: true, sails: 'furled' })
+  const plan = [Infinity, -Infinity, Infinity, -Infinity]
+  for (const corners of [positions, stroke]) {
+    for (let i = 0; i < corners.length; i += 3) {
+      if (corners[i + 2] >= 2) continue
+      plan[0] = Math.min(plan[0], corners[i])
+      plan[1] = Math.max(plan[1], corners[i])
+      plan[2] = Math.min(plan[2], corners[i + 1])
+      plan[3] = Math.max(plan[3], corners[i + 1])
+    }
+  }
+  return plan
+}
+
+test('a rowed boat keeps its oars on the water: a rio wide enough for its hull but not its oars gives it no route', () => {
+  const { form } = JSON.parse(readFileSync(boatRecordPath('1846'), 'utf8')).types.sandolo
+  const rowed = { types: { sandolo: { form }, unmanned: { form: { ...form, crew: undefined } } } }
+  const plan = oarPlan(form)
+  assert.ok(plan[2] < -form.beamM / 2 - 1, 'the oar reaches no more than a metre beyond the gunwale')
+  const world = width => ({ water: (x, y) => basinWest(x, y) || (x >= 0 && x <= 300 && y >= 0 && y <= width) || canalEast(x, y),
+    blocked: () => false })
+  const sandolo = (type, width) => ({ id: 's', type, x: 150, y: width / 2, bearing: 90, rule: 'under-way', water: 'rio',
+    area: 'castello', nudgedM: 0, length: form.lengthM, beam: form.beamM })
+  // A rio 4 m wide holds the hull, 1.4 m across, but not the oars swept to starboard each way along it.
+  assert.ok(routeBoats(rowed, world(4), [sandolo('unmanned', 4)]).routes.s, 'the unmanned sandolo has no route')
+  assert.equal(routeBoats(rowed, world(4), [sandolo('sandolo', 4)]).routes.s, undefined)
+  // In a rio 6 m wide every pose of the runtime keeps the oars, through their whole stroke, on the water.
+  const boat = sandolo('sandolo', 6)
+  const route = routeBoats(rowed, world(6), [boat]).routes.s
+  assert.ok(route, 'the rowed sandolo has no route in a rio 6 m wide')
+  const [astern, ahead, starboard, port] = plan
+  for (const pose of poses(boat, route, 0.25)) {
+    const [ux, uy] = [Math.sin(pose.bearing * Math.PI / 180), Math.cos(pose.bearing * Math.PI / 180)]
+    const [s, t] = [(astern + ahead) / 2, (starboard + port) / 2]
+    const centre = [pose.x + ux * s - uy * t, pose.y + uy * s + ux * t]
+    for (const [x, y] of footprint(centre, pose.bearing, ahead - astern, port - starboard)) {
+      assert.ok(world(6).water(x, y), `an oar leaves the water at ${x.toFixed(2)}, ${y.toFixed(2)}`)
+    }
+  }
 })
 
 test('boats on one canal keep to lanes of their own, and the placement and routes repeat exactly', () => {
