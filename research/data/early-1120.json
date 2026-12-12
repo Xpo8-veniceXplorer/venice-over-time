@@ -2714,8 +2714,8 @@
         {
           "id": "gradenigo-canal-front",
           "text": {
-            "en": "The Gradenigo canal front of July 1051 at the north end of the market block on the Grand Canal, as the c. 1050 packet defines it (houses.parameters.c1120.marketCanalFront). Where it overlaps the c. 1100 stall rows, the overlapped stalls are dropped and the count reported.",
-            "it": "Il fronte sul canale dei Gradenigo del luglio 1051 all’estremità settentrionale dell’isolato del mercato sul Canal Grande, come lo definisce il pacchetto del 1050 circa (houses.parameters.c1120.marketCanalFront). Dove si sovrappone alle file di bancarelle del 1100, le bancarelle sovrapposte sono tolte e il numero riportato."
+            "en": "The Gradenigo canal front of July 1051 at the north end of the market block on the Grand Canal, as the c. 1050 packet defines it (houses.parameters.c1050.marketCanalFront). Where it overlaps the c. 1100 stall rows, the overlapped stalls are dropped and the count reported.",
+            "it": "Il fronte sul canale dei Gradenigo del luglio 1051 all’estremità settentrionale dell’isolato del mercato sul Canal Grande, come lo definisce il pacchetto del 1050 circa (houses.parameters.c1050.marketCanalFront). Dove si sovrappone alle file di bancarelle del 1100, le bancarelle sovrapposte sono tolte e il numero riportato."
           },
           "grades": {
             "position": "C",
@@ -3072,8 +3072,8 @@
   },
   "fires": {
     "show": {
-      "en": "Each church named in the notices of 1106 and 1117 stands as a generic church with its date of fire in its record; the volume marks the parish church’s presence, not an intact building. The fires appear in the edition note.",
-      "it": "Ogni chiesa nominata nelle notizie del 1106 e del 1117 è una chiesa generica con la data dell’incendio nella sua scheda; il volume indica la presenza della chiesa parrocchiale, non un edificio intatto. Gli incendi compaiono nella nota dell’edizione."
+      "en": "Each church named in the notices of 1106 and 1117 carries its date of fire in its record. How it appears is governed by its own parish or landmark row: San Marco keeps its detailed model, a held row such as Santa Scolastica stays held, and the other parish churches stand as generic churches, whose volume marks the parish church’s presence, not an intact building. The fires appear in the edition note.",
+      "it": "Ogni chiesa nominata nelle notizie del 1106 e del 1117 porta la data dell’incendio nella sua scheda. Il suo aspetto dipende dalla propria riga di parrocchia o di monumento: San Marco conserva il modello di dettaglio, una riga sospesa come Santa Scolastica resta sospesa e le altre chiese parrocchiali sono chiese generiche, il cui volume indica la presenza della chiesa parrocchiale, non un edificio intatto. Gli incendi compaiono nella nota dell’edizione."
     },
     "doNotShow": {
       "en": "No burned-area outline, ruin, scorch or rebuilt form: the notices name churches and their neighbourhoods but give no boundary, and no rebuilding date was found except the palace’s use in 1116.",
