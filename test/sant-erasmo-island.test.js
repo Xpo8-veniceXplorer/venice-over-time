@@ -241,6 +241,18 @@ test('every site carries six grades without D, and registered sources, in each e
   assert.equal(featureEvidence('1846', 'torre-massimiliana').attributes.roof.grade, 'C')
 })
 
+test('the fort’s cards name the lunette c. 1729 leaves out and join their sentences with single spaces', () => {
+  const view = featureEvidence('c1729', 'forte-sant-andrea').attributes.date.note
+  assert.match(view.en, /lunette on the gorge front to 1646–1650, which the model does not draw\.$/)
+  assert.match(view.it, /lunetta sul fronte di gola, che il modello non disegna\.$/)
+  for (const era of ['1913', '1997']) {
+    const record = featureEvidence(era, 'forte-sant-andrea')
+    for (const text of [record.note, record.attributes.date.note].flatMap(({ en, it }) => [en, it])) {
+      assert.doesNotMatch(text, /\s\s|\s$/, `${era} ${text}`)
+    }
+  }
+})
+
 test('the Torre Massimiliana’s roof row carries its 1997 record to each edition that draws it', () => {
   const roof = (/** @type {string} */ era) => featureEvidence(era, 'torre-massimiliana').attributes.roof.note
   assert.match(roof('1846').en, /under its dome\. Carried back to 1846, C\.$/)

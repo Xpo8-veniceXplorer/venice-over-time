@@ -43,7 +43,7 @@ const scaled = bi(
   'The photograph published in 1910 shows the curved front with seven gun ports at water level, each about a third of the wall’s height, and the keep rising about 9 m above the rampart, a little over a third of its mapped width of about 25 m. So the front is drawn 4.5 m high and the keep 13 m. They are estimates scaled from an unscaled photograph, C.',
   'La fotografia pubblicata nel 1910 mostra il fronte curvo con sette cannoniere a pelo d’acqua, ciascuna alta circa un terzo del muro, e il mastio che sale circa 9 m sopra il terrapieno, poco più di un terzo della sua larghezza cartografata di circa 25 m. Perciò il fronte è alto 4,5 m e il mastio 13 m. Sono stime ricavate da una fotografia senza scala, C.')
 const join = (/** @type {{ en: string, it: string }[]} */ ...notes) =>
-  bi(notes.map(({ en }) => en).join(' '), notes.map(({ it }) => it).join(' '))
+  bi(notes.map(({ en }) => en).filter(Boolean).join(' '), notes.map(({ it }) => it).filter(Boolean).join(' '))
 /** @param {string} grade @param {string[]} sourceIds @param {{ en: string, it: string }} note */
 const row = (grade, sourceIds, note) => ({ grade, sourceIds, note })
 
@@ -67,8 +67,8 @@ const records = {
         'Three arches open on the water in the gate front, as the plate shows. Brick for the keep and stone for the sea wall follow the photograph published in 1910, since the plate shows no colour. C.',
         'Tre arcate si aprono sull’acqua nel fronte della porta, come mostra la lastra. Il laterizio del mastio e la pietra del muro a mare seguono la fotografia pubblicata nel 1910, perché la lastra non mostra colori. C.')),
       date: row('C', [visentini, wiki, molmenti], bi(
-        'The fort was contracted in 1543 and finished in 1570–71 (Wikipedia; Molmenti and Mantovani give 1544 and 1571), later compilations, so C. The plate dates the forms it shows to 1735–38, B at that date and C carried to c. 1729.',
-        'Il forte fu appaltato nel 1543 e compiuto nel 1570–71 (Wikipedia; Molmenti e Mantovani danno 1544 e 1571), compilazioni successive, perciò C. La lastra data le forme che mostra al 1735–38, B a quella data e C riportate al 1729 circa.')),
+        'The fort was contracted in 1543 and finished in 1570–71 (Wikipedia; Molmenti and Mantovani give 1544 and 1571), later compilations, so C. The plate dates the forms it shows to 1735–38, B at that date and C carried to c. 1729. Bunkerarcheo dates a lunette on the gorge front to 1646–1650, which the model does not draw.',
+        'Il forte fu appaltato nel 1543 e compiuto nel 1570–71 (Wikipedia; Molmenti e Mantovani danno 1544 e 1571), compilazioni successive, perciò C. La lastra data le forme che mostra al 1735–38, B a quella data e C riportate al 1729 circa. Bunkerarcheo data al 1646–1650 una lunetta sul fronte di gola, che il modello non disegna.')),
     },
   },
   'sea-front': {
@@ -99,8 +99,8 @@ const records = {
 const photographed = (/** @type {string} */ eraId) => {
   const today = eraId === 'today'
   const later = eraId === '1997' ? bi(
-    ' The photograph published in 1910 and the Demanio’s sheet of February 2024 both show the keep and the sea front, so they stood in 1997 by persistence. The IUAV frames of 1994 and 1999 are not read at building scale.',
-    ' La fotografia pubblicata nel 1910 e la scheda del Demanio del febbraio 2024 mostrano entrambe il mastio e il fronte a mare, perciò esistevano nel 1997 per persistenza. I fotogrammi IUAV del 1994 e del 1999 non sono letti alla scala degli edifici.') : bi('', '')
+    'The photograph published in 1910 and the Demanio’s sheet of February 2024 both show the keep and the sea front, so they stood in 1997 by persistence. The IUAV frames of 1994 and 1999 are not read at building scale.',
+    'La fotografia pubblicata nel 1910 e la scheda del Demanio del febbraio 2024 mostrano entrambe il mastio e il fronte a mare, perciò esistevano nel 1997 per persistenza. I fotogrammi IUAV del 1994 e del 1999 non sono letti alla scala degli edifici.') : bi('', '')
   const both = eraId === '1913' ? [photo] : [photo, demanio]
   return {
     label: bi('Keep and sea front as photographed', 'Mastio e fronte a mare come fotografati'),
