@@ -113,6 +113,34 @@ const earlyCityAnchors = {
       },
     }),
   },
+  c1120: {
+    'ponte-di-rialto': {
+      ...anchor('Rialto market', 'Mercato di Rialto', 'locator', {
+        text: {
+          en: 'Around 1120 the market of timber stalls stands round San Giovanni Elemosinario and San Giacomo, with the Gradenigo stalls of 1051 and their timber upper floor on the Grand Canal at its north end. Across the canal, by the old forum, a deed of 1112 records the mint. No bridge crossed the Grand Canal: the first dates from 1173 or about 1180. The number and layout of the other stalls remain unknown.',
+          it: 'Intorno al 1120 il mercato di bancarelle lignee sorge attorno a San Giovanni Elemosinario e a San Giacomo, con le botteghe dei Gradenigo del 1051 e il loro piano superiore ligneo sul Canal Grande all’estremità settentrionale. Oltre il canale, presso l’antico foro, un atto del 1112 registra la moneta. Nessun ponte attraversava il Canal Grande: il primo risale al 1173 o al 1180 circa. Numero e disposizione delle altre bancarelle restano ignoti.',
+        },
+        source: 'Wladimiro Dorigo · Medieval buildings',
+        url: 'https://www.treccani.it/enciclopedia/le-espressioni-d-arte-gli-edifici_(Storia-di-Venezia)/',
+      }),
+      // The pin stands in the market block (rialto-market-block in research/data/early-c1100-sites.json) and opens its record.
+      coordinate: [12.334988, 45.438595],
+      coordinateSource: 'https://www.treccani.it/enciclopedia/le-espressioni-d-arte-gli-edifici_(Storia-di-Venezia)/',
+      recordId: 'rialto-market-block',
+    },
+    'palazzo-ducale': anchor('Ducal castle', 'Castello ducale', 'structure', {
+      text: {
+        en: 'The old castle of the doges stands beside San Marco as around 1100. The fire of 5 April 1106 burned part of the palace, and the Emperor Henry V lodged in it in 1116, so it was in use again. Its plan and height remain uncertain, and no record dates a rebuilding.',
+        it: 'Il vecchio castello dei dogi sorge accanto a San Marco come intorno al 1100. L’incendio del 5 aprile 1106 bruciò una parte del palazzo, e l’imperatore Enrico V vi alloggiò nel 1116, perciò era di nuovo in uso. Pianta e altezza restano incerte, e nessuna fonte ne data una ricostruzione.',
+      },
+    }),
+    'basilica-di-san-marco': anchor('Contarini basilica of San Marco', 'Basilica contariniana di San Marco', 'structure', {
+      text: {
+        en: 'The Contarini church, dedicated on 8 October 1094, was partly burned on 5 April 1106 and in use again within a few years. A doge was buried in its atrium in 1102, so its bare brick west narthex is drawn. Its domes were still low; the marble skin, the raised domes and the horses came later.',
+        it: 'La chiesa contariniana, dedicata l’8 ottobre 1094, bruciò in parte il 5 aprile 1106 e fu di nuovo in uso entro pochi anni. Un doge fu sepolto nel suo atrio nel 1102, perciò è disegnato il nartece occidentale in laterizio a vista. Le cupole erano ancora basse; il rivestimento marmoreo, le cupole rialzate e i cavalli vennero più tardi.',
+      },
+    }),
+  },
   c1200: {
     'ponte-di-rialto': anchor('Rialto crossing on boats', 'Passaggio di Rialto su barche', 'structure', {
       ...medievalBridge,

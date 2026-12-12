@@ -1,0 +1,132 @@
+# Settlement at Rivoalto and in the lagoon, c. 1120
+
+This note supplies the terrain, the conjectural settlement, the churches and the detailed sites of the c. 1120 edition, “After the great fires”. It builds on [settlement, c. 1100](settlement-1100.md), whose rules, houses, placement and market it keeps, and takes every parameter from the [c. 1120 packet](early-1120.md) ([data](../../data/early-1120.json)): the parishes and their c. 1120 status, the 48 selected church discs, the households rule, the ordinary houses table, the terrain changes, the fires and what must not appear. The Gradenigo canal front of 1051 comes from the [c. 1050 packet](early-1050.md) ([data](../../data/early-1050.json)). Grades follow the [accuracy standard](../../../docs/citywide-3d-delivery-plan.md#accuracy-standard). No picture or survey survives from c. 1120.
+
+The owner’s rule holds as before: conjectural massing may show a documented settlement with footprint, height and roof at grade D, in a style that can be switched off, its position C or better where a record locates the nucleus. After 900 no attribute of a detailed site may be D.
+
+## Files of its own
+
+c. 1120 extends the generators of c. 1100 and keeps its inputs and outputs in files of its own, so that the c. 700, c. 840, c. 1000 and c. 1100 outputs stay byte for byte. [early-terrain-c1120.test.js](../../../test/early-terrain-c1120.test.js) pins their hashes.
+
+- [archipelago_c1000.py](../../data/early-lagoon/archipelago_c1000.py) also writes [rivoalto-archipelago-c1120.json](../../data/early-lagoon/rivoalto-archipelago-c1120.json); [build.py](../../data/early-lagoon/build.py) writes the c. 1120 terrain to [geometry-c1120.json](../../data/early-lagoon/geometry-c1120.json). `landforms.py` lets c. 1120 inherit every landform of c. 1100, which inherits those of c. 1000.
+- The settlement entries of c. 1120 are in [early-settlement-1120.json](../../data/early-settlement-1120.json). It names c. 1100 as the edition it `inherits` from: [early-settlement.mjs](../../../scripts/early-settlement.mjs) reads the c. 1100 file first and gives c. 1120 every c. 1100 parameter, nucleus entry and water-and-yards entry it does not give itself. c. 1160 can build on c. 1120 the same way.
+- The c. 1120 site records, and the state at c. 1120 of each record of c. 1000, c. 1100 or c. 1200 that the edition draws, are in [early-c1120-sites.json](../../data/early-c1120-sites.json). A record listed there takes its c. 1120 evidence over its c. 1100 evidence, so the castle keeps the plans c. 1100 clipped round the Contarini church.
+
+## Terrain
+
+- **Water.** The same fit at the year 1120: low −0.91 m, working −0.65 m, high −0.40 m. The low water lies 0.26 m below working water, so the open flats of the lagoon, 0.26 m below working water, read as marsh at low water, as at c. 1100.
+- **The c. 1100 ground.** Every landform of c. 1100 stays at its height above the water.
+- **Church discs.** The 48 discs of `builtGround.c1120.parts[church-discs].selectedIds`, 80 m round each locator the packet gives. The 26 discs of c. 1100 stand where they stood and add nothing new. The 22 new discs fill the archipelago’s marsh with made ground at +0.45 m, as at c. 1100, and also the tidal flats inside the later town, since nine of their churches stand on the flats of the model (see Departures). They keep off the firm ground, the lakes, the canal, the San Gregorio marsh, the five zones without houses of c. 1100 and the 2002 survey’s channels, and they fill nothing at Murano or San Servolo. The made ground grows from about 31 to about 52 ha.
+- **Salt pans.** The Luprio complex is gone soon after 1107 (Hocquet), and its ground is the flats and marsh of c. 840 again. One complex of 1106, `castello-salt-pans`, lies between the rio dell’Arsenal and the canal of San Pietro, taken as Hocquet’s rio di Castello: 380 × 320 m (12.2 ha, the Luprio complex’s size) on the flats between the Olivolo channel, the later rio dell’Arsenal, and that canal, laid along the channel, clear of the San Pietro di Castello disc. Position C, footprint D, date C. The salt pans of Castello before 1046 stay present with their geometry held: no place is known for them.
+- **Unchanged.** No change at Metamauco, which is unlocated; no Brenta mouth at Fusina before 1143; the Lido shore at San Nicolò, Torcello and Murano as at c. 1100.
+
+Positions are C where a text, parish or church places the ground; outlines, areas and heights are D.
+
+## Households
+
+No population is known for c. 1120. The densities stay those of c. 1100, and each c. 1100 nucleus keeps its households: 2,050 in the Rialto archipelago, against 1,837 at c. 1100, and 2,330 in all, against 2,114. The total follows from the ground; it is D and is not a population. No record dates a loss of households in the fires or a gain after them.
+
+A church hamlet new at c. 1120 stands at the working density of 14 per ha on the land of its church’s 80 m disc that no older hamlet holds. The generator places the nuclei of c. 1100 first, as if the new hamlets were not there, and each new hamlet after them on the rest: the ground nearest its church, within its disc, outside the ground each older nucleus holds out to its extent. It reports that ground for each hamlet (`disc_ground_ha`), and the hamlet’s households are 14 times it.
+
+| Hamlet | Households | Free disc ground | Record |
+| --- | ---: | ---: | --- |
+| Sant’Angelo | 15 | 1.08 ha | Burned 5 April 1106 |
+| San Maurizio | 3 | 0.22 ha | Burned 5 April 1106 |
+| San Vidal | 19 | 1.33 ha | Burned 5 April 1106 |
+| San Samuele | 10 | 0.68 ha | Burned 5 April 1106 |
+| Sant’Agnese | 4 | 0.31 ha | Burned 5 April 1106 |
+| San Trovaso | 28 | 2.00 ha | Burned 5 April 1106 |
+| San Barnaba | 15 | 1.09 ha | Burned 5 April 1106 |
+| San Basilio | 25 | 1.80 ha | Burned 5 April 1106 |
+| Angelo Raffaele | 28 | 1.97 ha | Burned 5 April 1106 |
+| San Nicolò dei Mendicoli | 25 | 1.75 ha | Burned 5 April 1106 (identification C) |
+| San Paternian | 18 | 1.29 ha | Burned 5 April 1106 (Dandolo) |
+| Santa Croce di Luprio | 16 | 1.14 ha | Given to the Cluniacs in 1109 |
+| San Tomà | 7 | 0.49 ha | Deed of March 1121 |
+| San Salvatore di Murano | 3 | 0.21 ha | Built before 1068 |
+
+San Provolo, San Basso, San Marcuola and San Lio get no hamlet: San Zaccaria, the civitas, Ca’ Vendramin and the hamlets round them hold all the land of their discs. San Geminiano and San Salvador already anchor the civitas and the Rialto rise. San Cipriano and San Servolo have no houses, as the packet says, and nor do New Malamocco, the market block or the vineyard. Torcello, Murano and Ammiana are drawn as at c. 1100.
+
+## Houses
+
+- **Type, upper floors and roofs** as at c. 1100: houses of 4.5–5 × 8–10 m with eaves at 2.6–3.0 m; 10% of the households in a two-level house with eaves at 5.5 m; reed thatch at 50° and shingle at 40°, no curved clay tile.
+- **Masonry.** 5% of the households (3–8%) have a masonry house, a domus maior of 8 × 15 m with walls of reused Roman brick and altinella brick in turn. At c. 1120 each stands in the first row on the bank, its timber buildings behind it on the plot, as the deed of July 1115 at San Zulian describes a stone house with a stone upper building on the bank beside timber and stone buildings (placement C). Where no first-row slot holds a domus maior, as at Murano, whose houses stand in inland rows, the household has a timber two-level house and the next two-level house is masonry instead, so the drawn share is 4.5%.
+- **Drawn.** 2,330 houses, of which 10.2% have an upper floor and 105 (4.5%) are masonry, all in the first row; 4,767 buildings in all, against 4,331 at c. 1100, and 1,344 landings.
+
+## The Rialto market and the Gradenigo canal front
+
+The market block of c. 1100 (`rialto-market-block`, position C, footprint C, date B) keeps its four rows of one-storey timber stalls. The Gradenigo canal front of July 1051 stands on the Grand Canal at the block’s north end, as the c. 1050 packet defines it: one row of ten stalls of 2.6 × 3.85 m, filled from the north-west end and facing the canal, with a timber upper floor (two storeys, eaves at 5.2 m), timber walls and a shingle roof at 40°. Its position, footprint, height, roof and appearance are C and its date B, from the deed of 1051. It stands where the outer row of c. 1100 runs, so the ten stalls of that row it overlaps give way to it: 114 one-storey stalls and 10 two-storey stalls, 124 in all, as at c. 1100. Ten stalls of 2.6 m make 26 m of the deed’s 78 feet, 27.1 m.
+
+## Open ground and the edge of the town
+
+- **The San Silvestro vineyard and the forum** stay open, as at c. 1100.
+- **The mint** (`rialto-mint`), recorded in September 1112 by the old forum, is a locator on the San Bartolomeo bank at the foot of the later bridge, where the bridge left the riva della moneta: position C, footprint N, date B (the deed read through Dorigo).
+- **No continuous strip from Rialto to San Marco.** No chain of buildings each within 25 m of the next joins the civitas and San Zulian to the Rialto rise and the market. The nearest buildings of the two, at San Zulian and the Rialto rise, stand 32 m apart, centre to centre (30 m at c. 1100).
+- **The zones without houses** are the five discs of c. 1100: north Cannaregio, west Dorsoduro, the San Gregorio marsh, east Castello and the Giudecca.
+
+## Churches and the detailed sites
+
+The scene draws all 48 churches the packet selects, each with its fire date, if any, in its record. The volume of a church burned in 1106 or 1117 marks its presence, not an intact building: no ruin, scorch or rebuilt form is drawn.
+
+| Church | How drawn | Date |
+| --- | --- | --- |
+| San Marco | The Contarini church and its west narthex, a detailed site (below) | B |
+| Churches of c. 1000 and c. 1100 | As at c. 1100, with a c. 1120 note and fire date | B where a record of 1120 or earlier names them, else C |
+| San Provolo, San Geminiano, Sant’Angelo, San Maurizio, San Vidal, Sant’Agnese, San Trovaso, San Barnaba, San Basilio, Angelo Raffaele, San Marcuola | Generic church at the parish core or the 1808 church parcel’s centroid, on the parcel’s axis; San Geminiano, which has no 1808 parcel, laid east–west | B (the fires of 1106 and 1117) |
+| San Nicolò dei Mendicoli | Generic church at its parish core | C (identification) |
+| San Paternian | Generic church on its 1808 parcel, a locator until c. 1100 | C (Dandolo only) |
+| San Lio, San Salvador, Santa Croce di Luprio, San Tomà | Generic church on its parcel or parish core | C |
+| San Cipriano and San Salvatore di Murano | Generic church at the street locator that keeps its name, laid east–west | C |
+| San Basso | A locator on its 1808 parcel (see Departures) | B |
+
+The generic church is the 13 × 18 m volume of c. 1000, 7 m high: position and footprint C, height, roof and appearance D, as these churches are not detailed sites. Santa Scolastica, San Secondo and San Giacomo in Paludo stay held, and Santa Maria della Carità is absent.
+
+**The ducal centre is a detailed site** and carries no D:
+
+- **The Contarini church**, dedicated on 8 October 1094 (the annals; date B), drawn as at c. 1100. The fire of 5 April 1106 burned some part of it with the palace (Dandolo), and it was in use again; no record dates a change of form.
+- **The west narthex** of the c. 1200 edition (`ducal-basilica-west`) in bare brick, without marble or bronze: position, footprint, height and roof C carried back from the surviving basilica, appearance C from Lorenzoni’s exposed brick, date C from Dandolo’s burial of Doge Vitale Michiel *in atrio ducalis capele* in 1102. The reading without a narthex stays the alternative.
+- **The old castle** as at c. 1100: plans without height (height and roof N). Henry V lodged in the palace in 1116.
+- **The campanile** is the shaft’s base only, height and roof N.
+
+**Torcello** shows the Orseolo cathedral as at c. 1100, and the campanile and Santa Fosca in their c. 1200 forms and grades (all C), their roofs in reused Roman flanged tiles instead of curved tiles. **San Nicolò al Lido** and **Santa Maria di Murano** are drawn as at c. 1100.
+
+## What must not appear
+
+No burned-area outline, ruin or rebuilt form, and no burned San Pietro di Castello; no geometry for old Metamauco and no houses at New Malamocco; no Arsenale; no height, bell chamber or spire on the campanile; no marble skin, raised domes or horses on San Marco and no marble or bronze on its narthex; no curved clay tile on any building; no Santa Maria della Carità; no Rialto bridge; no Luprio salt pans; no foundations after 1120; no Brenta mouth at Fusina; no San Nicolò tower and no volume for Santa Scolastica; no house in the market block, the vineyard, the zones without houses, a lake, a salt pan or a mill lake. [early-c1120-edition.test.js](../../../test/early-c1120-edition.test.js) checks each.
+
+## Departures from the packet
+
+- **The new discs fill tidal flats.** The packet’s disc rule, as at c. 1100, fills only the archipelago’s marsh. Nine new churches (Sant’Angelo, San Maurizio, San Vidal, San Trovaso, San Barnaba, San Basilio, Angelo Raffaele, San Nicolò dei Mendicoli and Santa Croce di Luprio) stand on the model’s tidal flats, where that rule would leave them in the water without the houses the fire notices put beside them. So the 22 new discs also fill the flats inside the later town (`laterTown` of the c. 840 archipelago), never a channel, the Grand Canal, a lake or the 2002 survey’s channels; the 26 discs of c. 1100 are unchanged. They add about 20 ha, against 2 ha at c. 1100.
+- **The zones without houses of c. 1000 lapse where the new hamlets stand.** At c. 1100 the generator still applied the broader polygons of c. 1000 for west Dorsoduro, the Luprio–Dorsoduro marsh and the Frari–San Tomà ponds beside the five discs. The packet measures the Mendicoli, Raffaele and San Basilio discs against the west-Dorsoduro disc, holds the Frari–San Tomà zone for c. 1000 only and keeps a Mendicoli hamlet, so at c. 1120 those three polygons lapse (`lapsedZones`); the five discs hold.
+- **San Basso is a locator.** Its 1808 parcel lies a few metres from the Contarini church’s north flank, on ground the model draws 0.45 m lower than the ducal ground; the relief cannot set a volume there level with its own ground without lifting it onto the basilica’s terrace, so it is a locator, as San Paternian was at c. 1100.
+- **San Geminiano has no earlier volume.** The packet says San Geminiano was drawn as a church from c. 1000; it was a settlement anchor only, so c. 1120 adds its volume.
+- **New hamlets only on free ground.** The packet’s rule, read with “Each c. 1100 nucleus keeps its households”, gives the new hamlets only the disc land no older nucleus holds, so four new churches get none, and the archipelago draws 2,050 households rather than the larger figure the full discs would give.
+- **The canal front** is 26 m, ten stalls of 2.6 m, not the 27 m the packet rounds the deed’s 78 feet to.
+
+## Generator features added
+
+All are read only from c. 1120’s own entries, so the outputs of the earlier editions are byte for byte as they were:
+
+- `inherits` on an edition file (early-settlement.mjs).
+- `maxStalls`, `startAt`, `facing` and `over` on a market, and `stall.storeys` (placeStalls); a market’s stalls give way to the market standing over its row, and the count is reported (`stalls_displaced`).
+- `masonry.atBank`: a masonry house takes a first-row slot.
+- `yields` on a nucleus entry: the nucleus is placed after the others on the ground they do not hold, within its disc (`heldGround`), and its free disc ground is reported.
+- `lapsedZones`: shared zones of c. 1000 an edition lets lapse.
+- The corners as the output rounds them are tested for marsh at high water.
+
+## Regenerating
+
+```sh
+node scripts/early-sea-levels.mjs
+uv run --with 'shapely==2.1.2' python -B research/data/early-lagoon/archipelago_c1000.py
+uv run --with 'shapely==2.1.2' python -B research/data/early-lagoon/build.py
+node scripts/early-settlement.mjs
+```
+
+## Gaps
+
+- **The extent of the fires.** No deed of 1106–1120 read describes burned or rebuilt plots, so the hamlets keep the households of c. 1100.
+- **The flats under the new churches.** No record dates the fill under the churches of west Dorsoduro and the San Marco bend; the discs’ made ground on the flats is D.
+- **The salt pan of 1106.** Its extent, and which rio Hocquet’s source calls the rio di Castello.
+- **Population.** None is known for c. 1120.
+- **The parishes marked unknown**, and the documents behind Corner’s dates for San Cipriano, San Servolo and the Carità.

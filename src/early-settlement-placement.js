@@ -8,7 +8,9 @@
 // A nucleus takes the free slots nearest its anchors (churches or excavations) up to the edge of
 // its largest extent. Where the firm ground runs out it places fewer houses and reports the shortfall.
 // The civitas of c. 1000 stands in planned rows: a tighter frontage, two rows back to back, then a lane.
-// At c. 1100 a share of the two-level houses is masonry, and the Rialto market's stalls stand in rows in its block.
+// At c. 1100 a share of the two-level houses is masonry, and the Rialto market's stalls stand in rows in its block. At c. 1120
+// the masonry houses stand in the first row on the bank, and the Gradenigo canal front of 1051, a row of two-storey stalls
+// facing the canal, stands over the end of one row of the market.
 
 const earthRadius = 6371008.8
 const latitude0 = 45.437
@@ -302,21 +304,23 @@ export function bankSamples(land, water, spacing) {
  * @typedef {{frontageM: number, setbacksM: number[], periodM?: number}} RowScheme The bank spacing of a nucleus's rows and
  *   their setbacks. Without a period, rows beyond the list go on at the step between its first two; with one, the list repeats.
  * @typedef {{id: string, anchors: number[][], households: number, huts: number, elite: number, large: number,
- *   extentHa: number, extentMaxHa: number, radiusM: number, densityMaxPerHa: number, rows?: RowScheme, masonry?: number}} NucleusTarget
+ *   extentHa: number, extentMaxHa: number, radiusM: number, densityMaxPerHa: number, rows?: RowScheme, masonry?: number,
+ *   discM?: number}} NucleusTarget The ground within `discM` of the anchors that a nucleus holds is reported as its disc ground.
  * @typedef {{frontageM: number, setbacksM: number[], rowPenaltyM: number, gapM: number, siteMarginM: number, groundCheckM?: number,
  *   buildingsPerHousehold: number, maxReachM: number, maxDepthM: number, sampleM: number, landing: {widthM: number, reachM: number},
  *   types: Record<string, BuildingType>, houseWidthsM: number[], houseLengthsM: number[], eavesM: number[],
- *   shingleShare: number, pitch: {thatch: number, shingle: number}, masonryWalls?: string[]}} PlacementRules
+ *   shingleShare: number, pitch: {thatch: number, shingle: number}, masonryWalls?: string[], masonryAtBank?: boolean}} PlacementRules
  */
 
 /**
- * Place the conjectural houses of one edition.
+ * Place the conjectural houses of one edition. Ground and slots for which `held` is true, the ground of nuclei placed
+ * before (heldGround), are left out.
  * @param {{edition: string, land: Polygon[], highLand: Polygon[], water: Polygon[], exclusions: {id: string, polygon: Polygon}[],
- *   nuclei: NucleusTarget[], rules: PlacementRules}} input
+ *   nuclei: NucleusTarget[], rules: PlacementRules, held?: (point: number[]) => boolean}} input
  */
 /** @typedef {{sample: number, row: number, setback: number, tier: number, point: number[], inward: number[], distance: number}} Slot */
 
-export function placeSettlement({ edition, land: landPolygons, highLand: highPolygons, water: waterPolygons, exclusions, nuclei, rules }) {
+export function placeSettlement({ edition, land: landPolygons, highLand: highPolygons, water: waterPolygons, exclusions, nuclei, rules, held }) {
   const land = region(landPolygons)
   const highLand = region(highPolygons)
   const water = region(waterPolygons)
@@ -355,7 +359,7 @@ export function placeSettlement({ edition, land: landPolygons, highLand: highPol
         area.add(key)
         const point = [x, y]
         const nearest = owner(point)
-        if (nearest.distance > rules.maxReachM || !land.contains(point)) continue
+        if (nearest.distance > rules.maxReachM || !land.contains(point) || held?.(point)) continue
         if (blocked.some(({ box: [w, s, e, n], polygon }) => x >= w && x <= e && y >= s && y <= n && polygonContains(point, polygon))) continue
         ground.get(nearest.nucleus.id).push(nearest.distance)
       }
@@ -367,7 +371,8 @@ export function placeSettlement({ edition, land: landPolygons, highLand: highPol
   // position plus the radius of a disc of its largest extent, and never beyond the longest reach.
   const radiusFor = (nucleus, hectares) => {
     const distances = ground.get(nucleus.id)
-    const cap = Math.min(rules.maxReachM, nucleus.radiusM + Math.sqrt(nucleus.extentMaxHa * 1e4 / Math.PI))
+    // A nucleus measured on a disc, such as a church hamlet new at c. 1120, reaches no further than the disc.
+    const cap = Math.min(rules.maxReachM, nucleus.discM ?? nucleus.radiusM + Math.sqrt(nucleus.extentMaxHa * 1e4 / Math.PI))
     const needed = Math.ceil(hectares / cellHa)
     return Math.min(cap, needed <= distances.length ? distances[needed - 1] : cap)
   }
@@ -404,6 +409,7 @@ export function placeSettlement({ edition, land: landPolygons, highLand: highPol
         if (row >= setbacksM.length && !land.contains(centre)) break
         const nearest = owner(centre)
         if (!nearest.nucleus || nearest.distance > reach.get(nearest.nucleus.id) || schemeOf(nearest.nucleus) !== scheme) continue
+        if (held?.(centre)) continue
         const tier = row >= setbacksM.length ? 2 : faces === 'water' ? 0 : 1
         slots.get(nearest.nucleus.id).push({ sample: offset + index, row, setback, tier, point, inward, distance: nearest.distance })
       }
@@ -426,6 +432,8 @@ export function placeSettlement({ edition, land: landPolygons, highLand: highPol
   const occupy = rect => placed.add(rect, bounds(corners(rect)))
 
   const report = []
+  /** @type {Map<string, number>} */
+  const extentRadius = new Map()
   for (const nucleus of nuclei) {
     const own = slots.get(nucleus.id)
       .map((slot, order) => ({ ...slot, order, score: slot.distance + rules.rowPenaltyM * slot.row }))
@@ -473,7 +481,9 @@ export function placeSettlement({ edition, land: landPolygons, highLand: highPol
         const building = {
           id, nucleus: nucleus.id, type, household, quad, rect, eaves: shape.eaves, storeys: shape.storeys, wall: shape.wall,
           roof: shingle ? 'shingle' : 'reed-thatch', pitch: shingle ? rules.pitch.shingle : rules.pitch.thatch,
-          marshAtHigh: !highLand.containsQuad(quad) || !solid(highLand, rect, rules.groundCheckM), row: slot.row, slot,
+          // The corners as the output writes them, rounded to 1e-7°, count too: rounding can move one a centimetre onto marsh.
+          marshAtHigh: !highLand.containsQuad(quad) || !solid(highLand, rect, rules.groundCheckM) ||
+            quad.some(corner => !highLand.contains(toLocal(toLngLat(corner)))), row: slot.row, slot,
         }
         buildings.push(building)
         return building
@@ -499,7 +509,7 @@ export function placeSettlement({ edition, land: landPolygons, highLand: highPol
       ...own.filter(slot => slot.sample === house.slot.sample && slot.row > house.row),
       ...own.filter(slot => slot.row > 0 && Math.hypot(slot.point[0] - house.slot.point[0], slot.point[1] - house.slot.point[1]) <= 25),
     ]
-    let households = 0, extra = 0, wanted = 0, twoLevel = 0, masonry = 0
+    let households = 0, extra = 0, wanted = 0, twoLevel = 0, masonry = 0, owed = 0
     const extraPerHousehold = rules.buildingsPerHousehold - 1
     // A nucleus holds no more households than its firm ground carries at its highest density.
     const room = Math.floor(extentWithin(nucleus, reach.get(nucleus.id)) * nucleus.densityMaxPerHa + 1e-9)
@@ -510,11 +520,21 @@ export function placeSettlement({ edition, land: landPolygons, highLand: highPol
         Math.floor((household - 1) * nucleus.elite / nucleus.households)
       const type = elite ? 'elite' : household < Math.min(nucleus.elite, 1) + nucleus.large ? 'large' : 'house'
       // A share of the two-level houses, spread among them, is masonry: a domus maior, its walls of each brick in turn.
-      const isMasonry = type === 'elite' && nucleus.masonry > 0 && Math.floor(twoLevel * nucleus.masonry / nucleus.elite) !==
+      const due = type === 'elite' && nucleus.masonry > 0 && Math.floor(twoLevel * nucleus.masonry / nucleus.elite) !==
         Math.floor((twoLevel - 1) * nucleus.masonry / nucleus.elite)
-      const house = build(type, household, own, isMasonry ? 'masonry' : type)
+      // Where the edition puts masonry at the bank front of its plot, a masonry house takes a slot of the first row only. If
+      // none holds it, the household has a timber two-level house, and the next two-level house is masonry instead.
+      const isMasonry = due || (rules.masonryAtBank && type === 'elite' && owed > 0)
+      let house = build(type, household, isMasonry && rules.masonryAtBank ? own.filter(slot => slot.row === 0) : own, isMasonry ? 'masonry' : type)
+      const stone = isMasonry && Boolean(house)
+      if (isMasonry && rules.masonryAtBank) {
+        if (!house) {
+          if (due) owed++
+          house = build(type, household, own)
+        } else if (!due) owed--
+      }
       if (!house) continue
-      if (isMasonry) house.wall = rules.masonryWalls[masonry++ % rules.masonryWalls.length]
+      if (stone) house.wall = rules.masonryWalls[masonry++ % rules.masonryWalls.length]
       if (type === 'elite') twoLevel++
       households++
       if (house.row === 0) addLanding(house)
@@ -531,7 +551,8 @@ export function placeSettlement({ edition, land: landPolygons, highLand: highPol
     const mine = buildings.filter(building => building.nucleus === nucleus.id)
     const radius = mine.length ? Math.max(...mine.map(({ rect }) => distance(rect.centre, nucleus.anchors))) : 0
     // The extent is the firm ground the nucleus holds out to its target extent, or to its farthest building if that is further.
-    const extentHa = mine.length ? extentWithin(nucleus, Math.max(radius, radiusFor(nucleus, nucleus.extentHa))) : 0
+    extentRadius.set(nucleus.id, Math.max(radius, radiusFor(nucleus, nucleus.extentHa)))
+    const extentHa = mine.length ? extentWithin(nucleus, extentRadius.get(nucleus.id)) : 0
     const roofedM2 = mine.reduce((sum, { rect }) => sum + 4 * rect.halfLength * rect.halfWidth, 0)
     report.push({
       id: nucleus.id,
@@ -547,21 +568,48 @@ export function placeSettlement({ edition, land: landPolygons, highLand: highPol
       marshAtHigh: mine.filter(building => building.marshAtHigh).length,
       facingMarsh: mine.filter(building => building.slot.tier === 1).length,
       inland: mine.filter(building => building.slot.tier === 2).length,
+      // The radius from its anchors out to which the nucleus holds its ground (heldGround).
+      extentRadiusM: extentRadius.get(nucleus.id),
+      ...(nucleus.discM && { discGroundHa: Math.round(extentWithin(nucleus, nucleus.discM) * 100) / 100 }),
     })
   }
   return { buildings, landings, report }
 }
 
 /**
+ * The ground placed nuclei hold: land nearest a nucleus's anchors, out to the radius of its extent in the placement's
+ * report. A nucleus that yields, such as a church hamlet new at c. 1120, is placed after them on the rest.
+ * @param {{land: Polygon[], nuclei: NucleusTarget[], report: {id: string, extentRadiusM: number}[]}} input
+ * @returns {(point: number[]) => boolean}
+ */
+export function heldGround({ land: landPolygons, nuclei, report }) {
+  const land = region(landPolygons)
+  const radius = new Map(report.map(({ id, extentRadiusM }) => [id, extentRadiusM]))
+  return point => {
+    let best, nearest = Infinity
+    for (const nucleus of nuclei) {
+      for (const [x, y] of nucleus.anchors) {
+        const d = Math.hypot(point[0] - x, point[1] - y)
+        if (d < nearest) [best, nearest] = [nucleus, d]
+      }
+    }
+    return Boolean(best) && nearest <= radius.get(best.id) && land.contains(point)
+  }
+}
+
+/**
  * The stalls of a market in rows inside its block: each row runs along the block at an offset across it, its stalls
- * side by side and facing the lane on the side the offset's sign points away from. A stall stands only wholly on land,
- * clear of every site but the block, and its row stops `edgeM` short of the block's ends.
+ * side by side and facing the lane on the side the offset's sign points away from, or the other way with `facing`
+ * 'out'. A stall stands only wholly on land, clear of every site but the block, and its row stops `edgeM` short of the
+ * block's ends. With `maxStalls` a row holds that many stalls at most, from the end `startAt` names. A stall that meets
+ * one of the `occupied` quads, the stalls of a market standing over the row, gives way to it and is counted as displaced.
  * @param {{edition: string, nucleus: string, block: Rect, rows: number[], land: ReturnType<typeof region>,
  *   highLand: ReturnType<typeof region>, exclusions: {id: string, polygon: Polygon}[], siteMarginM: number,
- *   stall: {widthM: number, depthM: number, eavesM: number, wall: string, roof: string, pitch: number, edgeM: number},
- *   groundCheckM?: number}} input
+ *   stall: {widthM: number, depthM: number, eavesM: number, wall: string, roof: string, pitch: number, edgeM: number, storeys?: number},
+ *   groundCheckM?: number, maxStalls?: number, startAt?: 'start' | 'end', facing?: 'in' | 'out', occupied?: number[][][]}} input
  */
-export function placeStalls({ edition, nucleus, block, rows, land, highLand, exclusions, siteMarginM, stall, groundCheckM }) {
+export function placeStalls({ edition, nucleus, block, rows, land, highLand, exclusions, siteMarginM, stall, groundCheckM, maxStalls, startAt = 'start',
+  facing: side = 'in', occupied }) {
   const [ux, uy] = block.u
   const across = [uy, -ux]
   const blocked = exclusions.map(({ polygon }) => ({ polygon, box: bounds(polygon[0]) }))
@@ -569,14 +617,17 @@ export function placeStalls({ edition, nucleus, block, rows, land, highLand, exc
     const box = bounds(quad)
     return !blocked.some(item => boxesMeet(item.box, box) && polygonMeetsQuad(item.polygon, quad))
   }
+  const taken = (occupied ?? []).map(quad => ({ polygon: [[...quad, quad[0]]], box: bounds(quad) }))
   const stalls = []
   let target = 0
+  let displaced = 0
   for (const [row, offset] of rows.entries()) {
-    const facing = offset >= 0 ? -1 : 1
+    const facing = (offset >= 0 ? -1 : 1) * (side === 'out' ? -1 : 1)
     const length = 2 * (block.halfLength - stall.edgeM)
-    const count = Math.floor(length / stall.widthM)
-    for (let k = 0; k < count; k++) {
+    const count = Math.min(Math.floor(length / stall.widthM), maxStalls ?? Infinity)
+    for (let n = 0; n < count; n++) {
       target++
+      const k = startAt === 'end' ? Math.floor(length / stall.widthM) - 1 - n : n
       const along = -length / 2 + (k + 0.5) * stall.widthM
       /** @type {Rect} */
       const rect = {
@@ -585,9 +636,16 @@ export function placeStalls({ edition, nucleus, block, rows, land, highLand, exc
       }
       const quad = corners(rect)
       if (!land.containsQuad(quad) || !solid(land, rect, groundCheckM) || !clear(corners(rect, siteMarginM))) continue
+      // Stalls that only touch side by side do not displace each other.
+      const inner = corners(rect, -0.1)
+      if (taken.some(item => boxesMeet(item.box, bounds(inner)) && polygonMeetsQuad(item.polygon, inner))) {
+        displaced++
+        target--
+        continue
+      }
       stalls.push({
         id: `${edition}-${nucleus}-stall-${String(stalls.length + 1).padStart(3, '0')}`, nucleus, type: 'stall', household: null, quad, rect,
-        eaves: stall.eavesM, storeys: 1, wall: stall.wall, roof: stall.roof, pitch: stall.pitch,
+        eaves: stall.eavesM, storeys: stall.storeys ?? 1, wall: stall.wall, roof: stall.roof, pitch: stall.pitch,
         marshAtHigh: !highLand.containsQuad(quad) || !solid(highLand, rect, groundCheckM), row,
         slot: { point: rect.centre, inward: rect.u, setback: 0, tier: 0 },
       })
@@ -603,6 +661,7 @@ export function placeStalls({ edition, nucleus, block, rows, land, highLand, exc
       extentHa: Math.round(extentHa * 100) / 100, roofedM2: Math.round(roofedM2),
       roofedSharePct: Math.round(roofedM2 / (extentHa * 1e4) * 1000) / 10, densityPerHa: 0,
       marshAtHigh: stalls.filter(({ marshAtHigh }) => marshAtHigh).length, facingMarsh: 0, inland: 0,
+      ...(occupied && { displaced }),
     },
   }
 }

@@ -126,7 +126,10 @@ test('conjectural houses and landings keep 2 m clear of every detailed site and 
     // At c. 1000 also the edition's own zones and the discs of the lagoon model where no house stood before 1000.
     const E = inputs[edition].data.parameters[edition]
     const discs = E.neverBefore1000 ? JSON.parse(read(E.neverBefore1000.file))[E.neverBefore1000.key] : []
-    const zones = [...data.parameters.neverZones, ...(E.neverZones ?? [])].map(({ id, polygon }) => [id, [[polygon.map(toLocal)]]])
+    // The shared zones, less those an edition lets lapse (c. 1120), and the edition's own.
+    const lapsed = E.lapsedZones?.ids ?? []
+    const zones = [...data.parameters.neverZones.filter(({ id }) => !lapsed.includes(id)), ...(E.neverZones ?? [])]
+      .map(({ id, polygon }) => [id, [[polygon.map(toLocal)]]])
     const precinct = inputs[edition].terrain.editions[edition].features.filter(({ zone }) => zone === 'torcello-cathedral-ground')
       .map(({ id, geometry }) => [id, local(geometry)])
     for (const feature of [...buildings(edition), ...landings(edition)]) {

@@ -22,6 +22,9 @@ ARCHIPELAGO = json.loads(Path(__file__).with_name("rivoalto-archipelago.json").r
 ARCHIPELAGO_C1000 = json.loads(Path(__file__).with_name("rivoalto-archipelago-c1000.json").read_text(encoding="utf-8"))
 # What c. 1100 adds to c. 1000: made ground round the churches of c. 1100 (archipelago_c1000.py).
 ARCHIPELAGO_C1100 = json.loads(Path(__file__).with_name("rivoalto-archipelago-c1100.json").read_text(encoding="utf-8"))
+# What c. 1120 changes in c. 1100: made ground round the churches new at c. 1120, and the salt pans of 1106 in Castello in
+# place of those of the Luprio margin (archipelago_c1000.py).
+ARCHIPELAGO_C1120 = json.loads(Path(__file__).with_name("rivoalto-archipelago-c1120.json").read_text(encoding="utf-8"))
 
 MEDIEVAL_PACKET = json.loads(
     (Path(__file__).resolve().parents[1] / "early-medieval.json").read_text(encoding="utf-8")
@@ -95,17 +98,20 @@ CAMPANILE_GROUND = patch((12.33905, 45.43404), 0.045, 1, 0)
 #   0.25 ha round the courtyard about 20 m west of the palace, its long axis along the later canal. It holds no house.
 PRIULI_MANFRIN_BANK = patch((12.32445, 45.4439), 0.25, 1.5, 135)
 
-# The editions an elevation tuple gives values for, in its order. c. 1000 and c. 1100 have no place in the tuples:
-# they stand on the pre-900 terrain and take c. 840's value. A landform drawn only from c. 1000 gives a dict instead.
+# The editions an elevation tuple gives values for, in its order. c. 1000, c. 1100 and c. 1120 have no place in the
+# tuples: they stand on the pre-900 terrain and take c. 840's value. A landform drawn only from c. 1000 gives a dict instead.
 TUPLE_EDITIONS = ("421", "c540", "c700", "c840", "c1200", "c1346", "1500")
-# c. 1100 stands on the c. 1000 ground: a landform drawn at c. 1000 keeps its height and outline at c. 1100 unless its
-# dict gives c. 1100 its own.
-INHERITS = {"c1100": "c1000"}
+ON_C840 = ("c1000", "c1100", "c1120")
+# c. 1100 stands on the c. 1000 ground and c. 1120 on the c. 1100 ground: a landform drawn at c. 1000 keeps its height
+# and outline in the editions after it unless its dict gives one of them its own, or None to leave it out.
+INHERITS = {"c1100": "c1000", "c1120": "c1100"}
 
 
 def edition_entry(entries, era):
-    """A dict's entry for an edition, or for the edition it inherits from."""
-    return entries[era] if era in entries else entries.get(INHERITS.get(era))
+    """A dict's entry for an edition, or for the nearest edition it inherits from that has one."""
+    while era is not None and era not in entries:
+        era = INHERITS.get(era)
+    return entries.get(era) if era is not None else None
 
 
 def elevation_in(elevations, era):
@@ -115,7 +121,7 @@ def elevation_in(elevations, era):
         return edition_entry(elevations, era)
     if not isinstance(elevations, tuple):
         return elevations
-    index = TUPLE_EDITIONS.index("c840" if era in ("c1000", "c1100") else era)
+    index = TUPLE_EDITIONS.index("c840" if era in ON_C840 else era)
     return elevations[min(index, len(elevations) - 1)]
 
 
@@ -248,19 +254,24 @@ LAND_FORMS = [
     # At c. 1000 the made ground of 864–1000 joins the natural islands (archipelago_c1000.py), at +0.45 m: at
     # Sant'Agostin the construction surface of about 1000, probably laid for the first church, stood at −0.30 m ZMPS,
     # 0.40 m above the c. 1000 water, and the note gives +0.3 to +0.6 m.
-    # It keeps off the firm ground, which stays as at c. 840. At c. 1100 the discs round the churches of c. 1100 join it.
+    # It keeps off the firm ground, which stays as at c. 840. At c. 1100 the discs round the churches of c. 1100 join it,
+    # and at c. 1120 those round the churches new at c. 1120.
     ("rivoalto-made-ground", "Made ground of the Rivoalto islands", "Terreni di riporto delle isole di Rivoalto",
      "island-map gelichi-2015 bortoletto-2000 bortoletto-2001 crouzet-pavan-1995", {"c1000": .45},
-     {"c1000": ARCHIPELAGO_C1000["made"], "c1100": ARCHIPELAGO_C1100["made"]}),
+     {"c1000": ARCHIPELAGO_C1000["made"], "c1100": ARCHIPELAGO_C1100["made"], "c1120": ARCHIPELAGO_C1120["made"]}),
     ("rivoalto-lakes", "Lakes and ponds of the Rivoalto islands", "Laghi e stagni delle isole di Rivoalto",
      "island-map bortoletto-2001 crouzet-pavan-1995 bazzani", {"c1000": -1.35}, ARCHIPELAGO_C1000["lakes"]),
     ("san-gregorio-marsh", "San Gregorio marsh", "Palude di San Gregorio",
      "crouzet-pavan-1995 island-map", {"c1000": .12}, ARCHIPELAGO_C1000["sanGregorioMarsh"]),
-    # Salt-pan complexes are closed water: diked basins held below the land at every water level.
+    # Salt-pan complexes are closed water: diked basins held below the land at every water level. Those of the Luprio
+    # margin are gone soon after 1107, and at c. 1120 one complex of 1106 lies in Castello.
     ("rivoalto-salt-pans", "Salt pans on the Luprio marsh", "Saline ai margini della palude di Luprio",
-     "hocquet-saline", {"c1000": -.8}, ARCHIPELAGO_C1000["saltPans"]["rivoalto"]),
+     "hocquet-saline", {"c1000": -.8, "c1120": None}, ARCHIPELAGO_C1000["saltPans"]["rivoalto"]),
     ("murano-salt-pans", "Salt pans of Murano", "Saline di Murano",
      "hocquet-saline saame-venezia-17", {"c1000": -.8}, ARCHIPELAGO_C1000["saltPans"]["murano"]),
+    ("castello-salt-pans", "Salt pans between the rio dell’Arsenal and the canal of San Pietro",
+     "Saline tra il rio dell’Arsenal e il canale di San Pietro",
+     "hocquet-saline", {"c1120": -.8}, ARCHIPELAGO_C1120["saltPans"]["castello"]),
     # A low bank just above the land threshold at working water, marsh at high water, as the plot stood just above the
     # tides; the settlement draws gardens and a pen on it and no house.
     ("priuli-manfrin-bank", "Bank at Palazzo Priuli Manfrin", "Riva di Palazzo Priuli Manfrin",
@@ -474,25 +485,25 @@ CASTELLO_EAST_SECTOR = [
 # Before 900 these channels follow a dated outline rather than a centre line and width.
 CHANNEL_OUTLINES = {"rivoalto-channel": ARCHIPELAGO["grandCanal"]}
 # At c. 1000 the banks have advanced by fill (archipelago_c1000.py).
-CHANNEL_OUTLINES_C1000 = {"rivoalto-channel": ARCHIPELAGO_C1000["grandCanal"]}  # and at c. 1100
+CHANNEL_OUTLINES_C1000 = {"rivoalto-channel": ARCHIPELAGO_C1000["grandCanal"]}  # and at c. 1100 and c. 1120
 
 # Widths are full widths in metres. River paths reflect approximate entry
 # directions rather than surveyed historical courses. At c. 1000 the Piave Vecchia still enters the lagoon:
 # nothing dates its exit before the right-bank walls of 1215. The Brenta reaches it only after the cut of 1143.
 CHANNELS = [
-    ("rivoalto-channel", "Rivoalto tidal channel", "Canale di marea di Rivoalto", "central2017 palaeochannels med-dorigo med-paolino", "421 c540 c700 c840 c1000 c1100",
+    ("rivoalto-channel", "Rivoalto tidal channel", "Canale di marea di Rivoalto", "central2017 palaeochannels med-dorigo med-paolino", "421 c540 c700 c840 c1000 c1100 c1120",
      115, [(12.307,45.443),(12.318,45.439),(12.328,45.44),(12.33594,45.43805),
            (12.331,45.435),(12.334,45.433),(12.344,45.43),(12.359,45.429)]),
-    ("olivolo-channel", "Olivolo tidal channel", "Canale di marea di Olivolo", "central2017 palaeochannels", "421 c540 c700 c840 c1000 c1100 c1200 c1346",
+    ("olivolo-channel", "Olivolo tidal channel", "Canale di marea di Olivolo", "central2017 palaeochannels", "421 c540 c700 c840 c1000 c1100 c1120 c1200 c1346",
      215, [(12.347,45.450),(12.346,45.443),(12.350,45.436),(12.359,45.43),(12.376,45.44)]),
-    ("piave-vecchia", "Piave Vecchia inflow", "Immissione della Piave Vecchia", "rivers north2017", "c540 c700 c840 c1000 c1100",
+    ("piave-vecchia", "Piave Vecchia inflow", "Immissione della Piave Vecchia", "rivers north2017", "c540 c700 c840 c1000 c1100 c1120",
      370, [(12.508,45.56),(12.504,45.545),(12.494,45.534),(12.489,45.515),(12.474,45.509),(12.463,45.507),(12.454,45.502)]),
-    ("sile-inflow", "Sile inflow", "Immissione del Sile", "rivers north2017", "421 c540 c700 c840 c1000 c1100 c1200 c1346 1500",
+    ("sile-inflow", "Sile inflow", "Immissione del Sile", "rivers north2017", "421 c540 c700 c840 c1000 c1100 c1120 c1200 c1346 1500",
      290, [(12.424,45.545),(12.418,45.531),(12.417,45.520),(12.423,45.512),(12.429,45.503),(12.436,45.491)]),
     ("brenta-sant-ilario", "Brenta at Sant’Ilario and Fusina", "Brenta presso Sant’Ilario e Fusina", "works rivers", "c1200",
      420, [(12.24,45.435),(12.248,45.426),(12.254,45.417),(12.266,45.413),(12.28,45.418),(12.297,45.419)]),
     ("brenta-southern", "Redirected Brenta inflow", "Immissione del Brenta deviato", "works rivers", "c1346",
      400, [(12.24,45.434),(12.249,45.422),(12.25,45.409),(12.247,45.394),(12.253,45.38),(12.265,45.37)]),
-    ("torcello-channel", "Torcello tidal channel", "Canale di marea di Torcello", "north2017 north1983", "421 c540 c700 c840 c1000 c1100 c1200 c1346 1500",
+    ("torcello-channel", "Torcello tidal channel", "Canale di marea di Torcello", "north2017 north1983", "421 c540 c700 c840 c1000 c1100 c1120 c1200 c1346 1500",
      190, [(12.445,45.492),(12.44,45.487),(12.435,45.484),(12.424,45.482),(12.414,45.474)]),
 ]

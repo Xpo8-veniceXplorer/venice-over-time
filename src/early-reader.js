@@ -46,6 +46,7 @@ const northernPlaceRecords = {
     c840: torcello.featureId,
     c1000: torcello.featureId,
     c1100: 'torcello-cathedral-orseolo',
+    c1120: 'torcello-cathedral-orseolo',
     c1200: 'torcello-cathedral-orseolo',
     c1346: 'torcello-cathedral-orseolo',
   },

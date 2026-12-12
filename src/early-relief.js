@@ -2,6 +2,7 @@ import maplibregl from 'maplibre-gl'
 import { Group } from 'three'
 import { lagoonModel as model } from './early-lagoon-model.js'
 import { reliefEditions, reliefExaggeration } from './early-editions.js'
+import { earlyRoofForm } from './early-roof-forms.js'
 import { earlySiteFeatures } from './early-sites.js'
 import { earlyMeshSites } from './early-style.js'
 import { shadowStep } from './key-light.js'
@@ -376,7 +377,11 @@ function standingVolumes(eraId, { reading = defaultChurchReading, arcades = '' }
       const corners = [footprint, ...sweeps].flat()
       const box = [0, 1, 0, 1].map((axis, i) => (i < 2 ? Math.min : Math.max)(...corners.map(point => point[axis])))
       const area = Math.abs(footprint.slice(1).reduce((sum, [bx, by], i) => sum + footprint[i][0] * by - bx * footprint[i][1], 0)) / 2
-      return { footprint, sweeps, box, centroid, area, model: meshes.includes(properties.id) }
+      // A tower or centrally planned church whose roof a scene model draws, such as the campanile and Santa Fosca at
+      // Torcello at c. 1120, stands on the zoom 14 relief as a scene model does: at a coarser zoom its tall shadow would
+      // reach past its footprint's pixel and raise the water beside it.
+      const towerRoof = ['pyramid', 'drum'].includes(earlyRoofForm(eraId, properties.id)?.form ?? '')
+      return { footprint, sweeps, box, centroid, area, model: meshes.includes(properties.id) || towerRoof }
     })
   })
 }
