@@ -9,7 +9,7 @@
   "proposedEditions": [
     "c1160"
   ],
-  "editionIdNote": "scripts/research-directory.mjs does not list c1160 yet; the id here is a proposal. The directory entries for this packet therefore name the bracketing editions c1100 and c1200.",
+  "editionIdNote": "scripts/research-directory.mjs does not list c1160 yet; the id here is a proposal. The directory entries for this packet therefore name the bracketing editions c1100 and c1200. c. 1160 is built after c. 1120 and starts from research/data/early-1120.json.",
   "window": {
     "stateYear": 1160,
     "earliest": 1156,
@@ -221,6 +221,21 @@
       "title": "Edges of built ground, c. 1200 and c. 1346",
       "url": "research/data/period-city/medieval-edges.json",
       "access": "Repository file. Parish cores, zones and first secure dates."
+    },
+    "early-1120": {
+      "title": "Venice c. 1120 (packet)",
+      "url": "research/data/early-1120.json",
+      "access": "Repository file, read 12 December 2026 during its review round. The baseline: parish rows and locators, the 47 church discs, the Gradenigo canal front, the salt pans."
+    },
+    "early-1050": {
+      "title": "Venice c. 1050 (packet)",
+      "url": "research/data/early-1050.json",
+      "access": "Repository file. The Gradenigo canal front of July 1051 (houses.parameters.c1050.marketCanalFront)."
+    },
+    "epfl-1808": {
+      "title": "EPFL, Venice 1808 land register (Napoleonic cadastre), geometries and textual entries",
+      "url": "https://github.com/epfl-timemachine/venice-1808-landregister/tree/15dafe2f9d72bbcc4b6bec59f54ea1b95fa5c717",
+      "access": "Pinned commit read 12 December 2026; parcel centroids computed here for way/4672 and way/5055. CC BY 4.0."
     },
     "early-1000-1100": {
       "title": "Venice c. 1000 and c. 1100 (packet)",
@@ -942,9 +957,9 @@
         "en": "Basilica di San Marco",
         "it": "Basilica di San Marco"
       },
-      "c1100": {
-        "en": "Contarini church, 1063–1094: low brick domes, bare brick walls.",
-        "it": "Chiesa contariniana, 1063–1094: basse cupole in laterizio, muri a mattoni a vista."
+      "c1120": {
+        "en": "The Contarini church, partly burned on 5 April 1106 and in use again; low brick domes, bare brick.",
+        "it": "La chiesa contariniana, in parte bruciata il 5 aprile 1106 e di nuovo in uso; basse cupole in laterizio, mattoni a vista."
       },
       "c1160": {
         "en": "The same church, repaired after the fire of 5 April 1106: low brick domes, bare brick walls. Dedicated on 8 October 1094 (Annales). No marble skin, raised domes or horses.",
@@ -982,9 +997,9 @@
         "en": "San Marco, west narthex",
         "it": "San Marco, nartece occidentale"
       },
-      "c1100": {
-        "en": "Left out: the first dated record of an atrium is of 1102.",
-        "it": "Omesso: la prima attestazione datata di un atrio è del 1102."
+      "c1120": {
+        "en": "Drawn as the bare-brick narthex of c. 1200: atrium recorded in 1102.",
+        "it": "Disegnato come il nartece in laterizio del 1200 circa: atrio attestato nel 1102."
       },
       "c1160": {
         "en": "Drawn as the brick narthex of c. 1200, without marble, as from c. 1120. First dated record: Dandolo has Doge Vitale Michiel buried “in atrio ducalis capele” in 1102 (p. 224). Lorenzoni: the Contarini building “probabilmente … aveva, sul lato della facciata, l’atrio”; the Procuratoria keeps remains of a façade arrangement “dell’XI o del primo XII secolo” and dates the four west portals to the 12th century.",
@@ -1039,9 +1054,9 @@
         "en": "Ducal castle",
         "it": "Castello ducale"
       },
-      "c1100": {
-        "en": "The old castle, drawn as plans without height.",
-        "it": "Il vecchio castello, disegnato in pianta senza altezza."
+      "c1120": {
+        "en": "As at c. 1100, partly burned in April 1106; Henry V lodged in it in 1116.",
+        "it": "Come nel 1100 circa, in parte bruciato nell’aprile 1106; Enrico V vi alloggiò nel 1116."
       },
       "c1160": {
         "en": "The same old castle, burned with San Marco on 5 April 1106 and repaired; drawn as at c. 1100.",
@@ -1072,9 +1087,9 @@
         "en": "Campanile",
         "it": "Campanile"
       },
-      "c1100": {
-        "en": "Base only; height unresolved.",
-        "it": "Solo il basamento; altezza non determinata."
+      "c1120": {
+        "en": "Base only; height unresolved, below 60 m.",
+        "it": "Solo il basamento; altezza non determinata, sotto i 60 m."
       },
       "c1160": {
         "en": "The finished shaft, 12 m square and 60 m high, with a flat top and no belfry or spire. Finished up to the capella by January 1151 (charter); the belfry was built in 1156–1172 and its state in 1160 is unknown.",
@@ -1121,9 +1136,9 @@
         "en": "Square west of San Marco and the Rio Batario",
         "it": "Piazza a ovest di San Marco e rio Batario"
       },
-      "c1100": {
-        "en": "Small; it ended just west of the campanile. The c. 1100 terrain leaves a gap of about 40 m for the Rio Batario.",
-        "it": "Piccola; finiva subito a ovest del campanile. Il terreno del 1100 circa lascia uno spazio di circa 40 m per il rio Batario."
+      "c1120": {
+        "en": "Small; the Rio Batario gap of the c. 1100 terrain.",
+        "it": "Piccola; lo spazio del rio Batario del terreno del 1100 circa."
       },
       "c1160": {
         "en": "Same. The Rio Batario still crosses about 60 m from the basilica, and the dock still lies before the palace; beyond the rio stand the old San Geminiano and the brolo, the San Zaccaria orchard, with the Templars’ Santa Maria in Broglio. No columns, no Procuratie, no paving.",
@@ -1178,13 +1193,13 @@
         "en": "Old San Geminiano",
         "it": "Antico San Geminiano"
       },
-      "c1100": {
-        "en": "Not drawn (ground only, from c. 700).",
-        "it": "Non disegnato (solo il terreno, dal 700 circa)."
+      "c1120": {
+        "en": "A generic church at the early-settlement.json locator, drawn since c. 1000.",
+        "it": "Una chiesa generica al localizzatore di early-settlement.json, disegnata dal 1000 circa."
       },
       "c1160": {
-        "en": "Standing in the middle of the later Piazza, burned in 1106; demolished in the second half of the century and rebuilt at the west end in 1173. A locator only: the detailed site takes no grade D, and no source gives its form.",
-        "it": "In piedi al centro della Piazza successiva, bruciato nel 1106; demolito nella seconda metà del secolo e ricostruito all’estremità occidentale nel 1173. Solo un localizzatore: il sito di dettaglio non ammette il grado D e nessuna fonte ne dà la forma."
+        "en": "Drawn as at c. 1120, a generic church at the same locator, in the middle of the later Piazza beyond the rio Batario. Burned in 1106; demolished later in the century and rebuilt at the west end in 1173.",
+        "it": "Disegnato come nel 1120 circa, chiesa generica allo stesso localizzatore, al centro della Piazza successiva oltre il rio Batario. Bruciato nel 1106; demolito più avanti nel secolo e ricostruito all’estremità occidentale nel 1173."
       },
       "c1200": {
         "en": "Rebuilt at the west end of the enlarged Piazza.",
@@ -1192,23 +1207,21 @@
       },
       "grades": {
         "position": "C",
-        "footprint": "N",
-        "height": "N",
-        "roof": "N",
-        "appearance": "N",
         "date": "B"
       },
       "coordinate": [
         12.3378,
         45.4342
       ],
-      "coordinateMethod": "The San Geminiano locator of early-settlement.json (Percivaldi 2024; walls and burials on the north side of the Piazza), ±50 m.",
+      "coordinateMethod": "The San Geminiano locator of early-settlement.json, as at c. 1120 (Percivaldi 2024; walls and burials on the north side of the Piazza), ±50 m. The c. 1120 note calls it the church east of the rio Batario; landforms.py, Italian Wikipedia and di Lenardo et al. put it beyond (west of) the rio, which this packet follows. The locator is the same either way.",
       "sourceIds": [
         "annales-venetici-breves-70",
         "di-lenardo-2025",
         "percivaldi-2024",
-        "early-settlement"
-      ]
+        "early-settlement",
+        "early-1120"
+      ],
+      "gradeNote": "Footprint, height, roof and appearance as c. 1120 draws the generic church; the grade-D tension inside the ducal centre is reported to the coordinator."
     },
     {
       "id": "rialto-crossing",
@@ -1216,9 +1229,9 @@
         "en": "Rialto crossing",
         "it": "Attraversamento di Rialto"
       },
-      "c1100": {
-        "en": "None.",
-        "it": "Nessuno."
+      "c1120": {
+        "en": "None; ferries.",
+        "it": "Nessuno; traghetti."
       },
       "c1160": {
         "en": "None; ferries.",
@@ -1245,13 +1258,13 @@
         "en": "Rialto market",
         "it": "Mercato di Rialto"
       },
-      "c1100": {
-        "en": "Block of 89 × 71 m with 124 timber stalls in four rows.",
-        "it": "Isolato di 89 × 71 m con 124 bancarelle lignee in quattro file."
+      "c1120": {
+        "en": "The c. 1100 block and stall rows, with the Gradenigo canal front of 1051.",
+        "it": "L’isolato e le file di bancarelle del 1100 circa, con il fronte sul canale dei Gradenigo del 1051."
       },
       "c1160": {
-        "en": "The same block, its stalls multiplied: San Matteo was founded in 1156 on “una minuscola area libera fra il moltiplicarsi delle stationes”. San Giacomo (first certain mention 1152) with the inscribed cross on its apse; San Matteo at the north end near the rivus Magadessus.",
-        "it": "Lo stesso isolato con le botteghe moltiplicate: San Matteo fu fondato nel 1156 su «una minuscola area libera fra il moltiplicarsi delle stationes». San Giacomo (prima menzione certa 1152) con la croce incisa sull’abside; San Matteo all’estremità nord presso il rivus Magadessus."
+        "en": "The same block, not moved, with the c. 1100 stall layout and the Gradenigo canal front. More stalls stood by 1156 (“il moltiplicarsi delle stationes”), stated in text only. San Giacomo (first certain mention 1152). San Matteo, founded in 1156, stands at its own locator about 84 m north-west of the block: the market had spread beyond the block towards the rivus Magadessus (Dorigo), over an extent no source gives.",
+        "it": "Lo stesso isolato, non spostato, con la disposizione delle bancarelle del 1100 circa e il fronte sul canale dei Gradenigo. Nel 1156 le botteghe erano più numerose («il moltiplicarsi delle stationes»), detto solo nel testo. San Giacomo (prima menzione certa 1152). San Matteo, fondato nel 1156, sta al proprio localizzatore circa 84 m a nord-ovest dell’isolato: il mercato si era esteso oltre l’isolato verso il rivus Magadessus (Dorigo), su un’estensione che nessuna fonte indica."
       },
       "c1200": {
         "en": "Market rows and open market ground (D and C).",
@@ -1266,7 +1279,9 @@
       },
       "sourceIds": [
         "dorigo-1995",
-        "settlement-1100"
+        "settlement-1100",
+        "early-1050",
+        "early-1120"
       ]
     },
     {
@@ -1275,9 +1290,9 @@
         "en": "Mint (moneta)",
         "it": "Zecca (moneta)"
       },
-      "c1100": {
-        "en": "Not recorded.",
-        "it": "Non attestata."
+      "c1120": {
+        "en": "Recorded by September 1112; a locator.",
+        "it": "Attestata entro il settembre 1112; un localizzatore."
       },
       "c1160": {
         "en": "Attested before 1112 near the forum on the San Bartolomeo bank, the later riva della moneta. A locator: its form is unknown.",
@@ -1302,9 +1317,9 @@
         "en": "Patriarch’s palace, San Silvestro",
         "it": "Palazzo del patriarca, San Silvestro"
       },
-      "c1100": {
-        "en": "The patriarch’s domus maior of 1070; not drawn.",
-        "it": "La domus maior del patriarca del 1070; non disegnata."
+      "c1120": {
+        "en": "Not drawn.",
+        "it": "Non disegnato."
       },
       "c1160": {
         "en": "Not drawn: raised between 1156 and 1164, first named on 15 July 1164.",
@@ -1328,7 +1343,7 @@
         "en": "Merchant houses on the Grand Canal",
         "it": "Case mercantili sul Canal Grande"
       },
-      "c1100": {
+      "c1120": {
         "en": "None drawn as individual buildings.",
         "it": "Nessuna disegnata come edificio individuale."
       },
@@ -1381,7 +1396,7 @@
         "en": "Arsenale",
         "it": "Arsenale"
       },
-      "c1100": {
+      "c1120": {
         "en": "Absent.",
         "it": "Assente."
       },
@@ -1408,7 +1423,7 @@
         "en": "San Giorgio Maggiore",
         "it": "San Giorgio Maggiore"
       },
-      "c1100": {
+      "c1120": {
         "en": "Benedictine monastery from 982; form unknown.",
         "it": "Monastero benedettino dal 982; forma ignota."
       },
@@ -1436,9 +1451,9 @@
         "en": "San Zaccaria and San Lorenzo",
         "it": "San Zaccaria e San Lorenzo"
       },
-      "c1100": {
-        "en": "9th-century churches and convents.",
-        "it": "Chiese e monasteri del IX secolo."
+      "c1120": {
+        "en": "Burned in 1106 and in use again; drawn as at c. 1100.",
+        "it": "Bruciati nel 1106 e di nuovo in uso; disegnati come nel 1100 circa."
       },
       "c1160": {
         "en": "Burned on 5 April 1106 and rebuilt towards the middle of the century (Dorigo). Form unknown; generic church volumes as at c. 1100.",
@@ -1463,9 +1478,9 @@
         "en": "San Pietro di Castello",
         "it": "San Pietro di Castello"
       },
-      "c1100": {
-        "en": "Cathedral and bishop’s palace.",
-        "it": "Cattedrale e palazzo vescovile."
+      "c1120": {
+        "en": "As at c. 1100; it burns on 17 December 1120, after that edition’s moment.",
+        "it": "Come nel 1100 circa; brucia il 17 dicembre 1120, dopo il momento di quell’edizione."
       },
       "c1160": {
         "en": "Burned with the whole bishop’s house in December 1120 and rebuilt; form unknown.",
@@ -1486,14 +1501,69 @@
       "placeId": "san-pietro-di-castello"
     },
     {
+      "id": "santa-croce-di-luprio",
+      "name": {
+        "en": "Santa Croce di Luprio",
+        "it": "Santa Croce di Luprio"
+      },
+      "c1120": {
+        "en": "The Badoer church given to the Cluniacs in 1109; generic church on its 1808 parcel, no cloister.",
+        "it": "La chiesa dei Badoer donata ai cluniacensi nel 1109; chiesa generica sulla sua particella del 1808, senza chiostro."
+      },
+      "c1160": {
+        "en": "As at c. 1120. No record of 1120–1160 dates its cloister.",
+        "it": "Come nel 1120 circa. Nessun documento del 1120–1160 ne data il chiostro."
+      },
+      "c1200": {
+        "en": "Cluniac priory.",
+        "it": "Priorato cluniacense."
+      },
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "date": "C"
+      },
+      "sourceIds": [
+        "early-1120"
+      ]
+    },
+    {
+      "id": "santa-maria-della-carita",
+      "name": {
+        "en": "Santa Maria della Carità",
+        "it": "Santa Maria della Carità"
+      },
+      "c1120": {
+        "en": "Absent: Giuliani’s gift and the papal first stone date from about 1120–1124.",
+        "it": "Assente: il dono di Giuliani e la prima pietra papale risalgono al 1120–1124 circa."
+      },
+      "c1160": {
+        "en": "A generic church at its parish core: built by 1134, consecrated 1177 (Corner, p. 445). It founds a new hamlet.",
+        "it": "Una chiesa generica al suo nucleo parrocchiale: costruita entro il 1134, consacrata nel 1177 (Corner, p. 445). Fonda un nuovo abitato."
+      },
+      "c1200": {
+        "en": "Church.",
+        "it": "Chiesa."
+      },
+      "grades": {
+        "position": "C",
+        "footprint": "C",
+        "date": "C"
+      },
+      "sourceIds": [
+        "corner-carita",
+        "medieval-edges"
+      ]
+    },
+    {
       "id": "torcello",
       "name": {
         "en": "Torcello cathedral, campanile and Santa Fosca",
         "it": "Cattedrale, campanile e Santa Fosca di Torcello"
       },
-      "c1100": {
-        "en": "The Orseolo cathedral alone.",
-        "it": "La sola cattedrale orseoliana."
+      "c1120": {
+        "en": "The Orseolo cathedral with the campanile and Santa Fosca (C).",
+        "it": "La cattedrale orseoliana con il campanile e Santa Fosca (C)."
       },
       "c1160": {
         "en": "The Orseolo cathedral, with the campanile and Santa Fosca in their c. 1200 forms: the regional heritage record gives the tower to the 11th century and Lorenzoni puts Santa Fosca in the Orseolo works of the first half of the 11th century. Roofs in reused Roman flanged tiles.",
@@ -1541,7 +1611,7 @@
         "en": "San Nicolò al Lido",
         "it": "San Nicolò al Lido"
       },
-      "c1100": {
+      "c1120": {
         "en": "The basilica of 1053–1063.",
         "it": "La basilica del 1053–1063."
       },
@@ -1567,7 +1637,7 @@
         "en": "Murano, Santi Maria e Donato",
         "it": "Murano, Santi Maria e Donato"
       },
-      "c1100": {
+      "c1120": {
         "en": "The church of 999, before its rebuilding.",
         "it": "La chiesa del 999, prima della ricostruzione."
       },
@@ -1601,13 +1671,13 @@
         "en": "Murano’s parish churches and San Cipriano",
         "it": "Le parrocchie di Murano e San Cipriano"
       },
-      "c1100": {
-        "en": "Santa Maria only.",
-        "it": "Solo Santa Maria."
+      "c1120": {
+        "en": "Santa Maria, and San Cipriano as a generic church without houses; Santo Stefano unknown.",
+        "it": "Santa Maria, e San Cipriano come chiesa generica senza case; Santo Stefano incerto."
       },
       "c1160": {
-        "en": "Santo Stefano, San Martino (by April 1137), San Salvatore (by October 1143) and San Cipriano (1109–1111) as locators, with the settlement groups of c. 1200 beside them. Santa Maria degli Angeli (1187) absent.",
-        "it": "Santo Stefano, San Martino (entro l’aprile 1137), San Salvatore (entro l’ottobre 1143) e San Cipriano (1109–1111) come localizzatori, con accanto i gruppi insediativi del 1200 circa. Santa Maria degli Angeli (1187) assente."
+        "en": "Discs at San Martino (by April 1137) and San Salvatore (by October 1143), with San Cipriano as at c. 1120 (no houses). Santo Stefano stays unknown, as at c. 1120. Santa Maria degli Angeli (1187) absent.",
+        "it": "Dischi a San Martino (entro l’aprile 1137) e San Salvatore (entro l’ottobre 1143), con San Cipriano come nel 1120 circa (senza case). Santo Stefano resta incerto, come nel 1120 circa. Santa Maria degli Angeli (1187) assente."
       },
       "c1200": {
         "en": "The same, with Santa Maria degli Angeli.",
@@ -1620,7 +1690,8 @@
       },
       "sourceIds": [
         "corner-murano",
-        "early-medieval"
+        "early-medieval",
+        "early-1120"
       ],
       "placeId": "early-murano"
     },
@@ -1630,9 +1701,9 @@
         "en": "Malamocco",
         "it": "Malamocco"
       },
-      "c1100": {
-        "en": "Old Metamauco inhabited; label only.",
-        "it": "Antica Metamauco abitata; solo etichetta."
+      "c1120": {
+        "en": "Old Metamauco’s cathedral under the sea by April 1110; label only.",
+        "it": "La cattedrale dell’antica Metamauco sotto il mare entro l’aprile 1110; solo etichetta."
       },
       "c1160": {
         "en": "Old Metamauco lost (1107–1116), named in the edition note only. New Malamocco as a label at the present village, with no ground and no house groups: no dated record read places its houses before c. 1200. The see moved to Chioggia in 1110 (outside the scene).",
@@ -1659,7 +1730,7 @@
         "en": "Brenta",
         "it": "Brenta"
       },
-      "c1100": {
+      "c1120": {
         "en": "Does not reach the lagoon.",
         "it": "Non raggiunge la laguna."
       },
@@ -1688,13 +1759,13 @@
         "en": "Monasteries on the minor islands",
         "it": "Monasteri delle isole minori"
       },
-      "c1100": {
-        "en": "San Servolo (monks).",
-        "it": "San Servolo (monaci)."
+      "c1120": {
+        "en": "San Servolo drawn (nuns from 1109); San Secondo and San Giacomo in Paludo yes-c but held.",
+        "it": "San Servolo disegnato (monache dal 1109); San Secondo e San Giacomo in Paludo yes-c ma sospesi."
       },
       "c1160": {
-        "en": "Labels: San Servolo (nuns of Santi Basso e Leone from February 1109), San Clemente (hospice, 1141), San Secondo (1034), San Giacomo in Paludo (1046). Not before 1160: San Lazzaro (1182), San Giorgio in Alga (consecrated 1228); Santo Spirito and Sant’Elena unresolved.",
-        "it": "Etichette: San Servolo (monache dei Santi Basso e Leone dal febbraio 1109), San Clemente (ospizio, 1141), San Secondo (1034), San Giacomo in Paludo (1046). Non prima del 1160: San Lazzaro (1182), San Giorgio in Alga (consacrato nel 1228); Santo Spirito e Sant’Elena irrisolti."
+        "en": "As at c. 1120: San Servolo drawn; San Secondo and San Giacomo in Paludo held. San Clemente (hospice, 1141) is yes-c and held on the same rule. Not before 1160: San Lazzaro (1182), San Giorgio in Alga (consecrated 1228); Santo Spirito and Sant’Elena unresolved.",
+        "it": "Come nel 1120 circa: San Servolo disegnato; San Secondo e San Giacomo in Paludo sospesi. San Clemente (ospizio, 1141) è yes-c e sospeso per la stessa regola. Non prima del 1160: San Lazzaro (1182), San Giorgio in Alga (consacrato nel 1228); Santo Spirito e Sant’Elena irrisolti."
       },
       "c1200": {
         "en": "Labels, with San Lazzaro and Santo Spirito.",
@@ -1710,7 +1781,8 @@
         "corner-san-secondo",
         "corner-santo-spirito",
         "corner-san-giorgio-in-alga",
-        "islands-minor-register"
+        "islands-minor-register",
+        "early-1120"
       ]
     }
   ],
@@ -1718,763 +1790,1342 @@
     {
       "id": "basilica-di-san-marco",
       "name": "Basilica di San Marco",
-      "c1100": "yes",
+      "c1120": "yes",
       "c1160": "yes",
-      "evidence": "Dedicated 8 October 1094; burned 5 April 1106.",
+      "evidence": "As at c. 1120: Dedicated 8 October 1094; partly burned 5 April 1106.",
       "sourceIds": [
-        "annales-venetici-breves-70",
-        "medieval-edges"
-      ]
+        "early-1120"
+      ],
+      "locator": {
+        "coordinate": [
+          12.33982,
+          45.43455
+        ],
+        "method": "As in early-1120.json: The parish core basilica-di-san-marco of medieval-edges.json, from the OpenStreetMap church (ODbL).",
+        "sourceId": "early-1120",
+        "parishCoreId": "basilica-di-san-marco"
+      }
     },
     {
       "id": "san-teodoro",
       "name": "San Teodoro",
-      "c1100": "yes",
+      "c1120": "yes",
       "c1160": "yes",
-      "evidence": "Burned 976; standing (Dorigo).",
+      "evidence": "As at c. 1120: Burned 976; not in the 1106 lists.",
+      "sourceIds": [
+        "early-1120"
+      ],
       "locator": {
         "coordinate": [
           12.340367,
           45.43495
         ],
-        "method": "As in the c. 1100 packet.",
-        "sourceId": "early-1000-1100"
-      },
-      "sourceIds": [
-        "dorigo-1995"
-      ]
+        "method": "As in early-1120.json: The present church beside the basilica, coordinate read through the Wikipedia API, copied from early-1000-1100.json; the early site is disputed.",
+        "sourceId": "early-1120"
+      }
     },
     {
       "id": "santa-maria-zobenigo",
       "name": "Santa Maria Zobenigo",
-      "c1100": "yes",
+      "c1120": "yes",
       "c1160": "yes",
-      "evidence": "Burned 5 April 1106 (“sancte Marie Iubanici”).",
+      "evidence": "As at c. 1120: Burned 5 April 1106 with its houses (Annales Venetici breves, p. 70).",
       "sourceIds": [
-        "annales-venetici-breves-70",
-        "medieval-edges"
-      ]
+        "early-1120"
+      ],
+      "locator": {
+        "coordinate": [
+          12.3328,
+          45.43262
+        ],
+        "method": "As in early-1120.json: The parish core santa-maria-zobenigo of medieval-edges.json, from the OpenStreetMap church (ODbL).",
+        "sourceId": "early-1120",
+        "parishCoreId": "santa-maria-zobenigo"
+      }
     },
     {
       "id": "san-gregorio",
       "name": "San Gregorio",
-      "c1100": "yes",
+      "c1120": "yes",
       "c1160": "yes",
-      "evidence": "Burned 5 April 1106.",
+      "evidence": "As at c. 1120: Burned 5 April 1106 with its houses (Annales Venetici breves, p. 70).",
       "sourceIds": [
-        "annales-venetici-breves-70",
-        "medieval-edges"
-      ]
+        "early-1120"
+      ],
+      "locator": {
+        "coordinate": [
+          12.33396,
+          45.43067
+        ],
+        "method": "As in early-1120.json: The parish core san-gregorio of medieval-edges.json, from the OpenStreetMap church (ODbL).",
+        "sourceId": "early-1120",
+        "parishCoreId": "san-gregorio"
+      }
     },
     {
       "id": "san-moise",
       "name": "San Moisè",
-      "c1100": "yes",
+      "c1120": "yes",
       "c1160": "yes",
-      "evidence": "Burned 5 April 1106; gardens and vineyards along the Canal, 1144.",
+      "evidence": "As at c. 1120: Burned 5 April 1106 with its houses (Annales Venetici breves, p. 70). Gardens and vineyards along the Canal, 1144.",
       "sourceIds": [
-        "annales-venetici-breves-70",
-        "dorigo-1995",
-        "medieval-edges"
-      ]
+        "early-1120"
+      ],
+      "locator": {
+        "coordinate": [
+          12.33617,
+          45.43309
+        ],
+        "method": "As in early-1120.json: The parish core san-moise of medieval-edges.json, from the OpenStreetMap church (ODbL).",
+        "sourceId": "early-1120",
+        "parishCoreId": "san-moise"
+      }
     },
     {
       "id": "san-zulian",
       "name": "San Zulian",
-      "c1100": "yes",
+      "c1120": "yes",
       "c1160": "yes",
-      "evidence": "Burned 5 April 1106; stone house with a solario on the bank, 1115.",
+      "evidence": "As at c. 1120: Burned 5 April 1106 with its houses (Annales Venetici breves, p. 70). Deed of July 1115.",
       "sourceIds": [
-        "annales-venetici-breves-70",
-        "dorigo-1995",
-        "medieval-edges"
-      ]
+        "early-1120"
+      ],
+      "locator": {
+        "coordinate": [
+          12.33864,
+          45.43581
+        ],
+        "method": "As in early-1120.json: The parish core san-zulian of medieval-edges.json, from the OpenStreetMap church (ODbL).",
+        "sourceId": "early-1120",
+        "parishCoreId": "san-zulian"
+      }
     },
     {
       "id": "san-zaccaria",
       "name": "San Zaccaria",
-      "c1100": "yes",
+      "c1120": "yes",
       "c1160": "yes",
-      "evidence": "Burned 5 April 1106 with its convent; rebuilt towards mid-century.",
+      "evidence": "As at c. 1120: Burned 5 April 1106 with its houses (Annales Venetici breves, p. 70). Pievano named 1107 (Corner). Rebuilt towards the middle of the century (Dorigo).",
       "sourceIds": [
-        "annales-venetici-breves-70",
-        "dorigo-1995",
-        "medieval-edges"
-      ]
+        "early-1120"
+      ],
+      "locator": {
+        "coordinate": [
+          12.34357,
+          45.43471
+        ],
+        "method": "As in early-1120.json: The parish core san-zaccaria of medieval-edges.json, from the OpenStreetMap church (ODbL).",
+        "sourceId": "early-1120",
+        "parishCoreId": "san-zaccaria"
+      }
     },
     {
       "id": "san-lorenzo",
       "name": "San Lorenzo",
-      "c1100": "yes",
+      "c1120": "yes",
       "c1160": "yes",
-      "evidence": "Burned 5 April 1106 with its monastery; rebuilt towards mid-century.",
+      "evidence": "As at c. 1120: Burned 5 April 1106 with its houses (Annales Venetici breves, p. 70). Rebuilt towards the middle of the century (Dorigo).",
+      "sourceIds": [
+        "early-1120"
+      ],
       "locator": {
         "coordinate": [
           12.34547,
           45.43729
         ],
-        "method": "As in the c. 1100 packet.",
-        "sourceId": "early-1000-1100"
-      },
-      "sourceIds": [
-        "annales-venetici-breves-70",
-        "dorigo-1995"
-      ]
+        "method": "As in early-1120.json: Centroid of san-lorenzo-early-church in early-rivoalto.json, copied from early-1000-1100.json.",
+        "sourceId": "early-1120",
+        "featureId": "san-lorenzo-early-church"
+      }
     },
     {
       "id": "san-severo",
       "name": "San Severo",
-      "c1100": "probable",
+      "c1120": "yes",
       "c1160": "yes",
-      "evidence": "Burned 5 April 1106.",
+      "evidence": "As at c. 1120: Burned 5 April 1106 with its houses (Annales Venetici breves, p. 70).",
+      "sourceIds": [
+        "early-1120"
+      ],
       "locator": {
-        "method": "1808 parcels way/4147 and way/3782, as in the c. 1100 packet.",
-        "sourceId": "events",
+        "coordinate": [
+          12.34358,
+          45.436197
+        ],
+        "method": "As in early-1120.json: Centroid of the 1808 parcel of the demolished church, EPFL way/4147 (parcel 3786), as computed in PARCEL_LOCATORS of archipelago_c1000.py; early-1000-1100.json also cites way/3782.",
+        "sourceId": "early-1120",
         "epfl1808Ids": [
           "way/4147",
           "way/3782"
         ]
-      },
-      "sourceIds": [
-        "annales-venetici-breves-70"
-      ]
+      }
     },
     {
       "id": "san-pietro-di-castello",
       "name": "San Pietro di Castello",
-      "c1100": "yes",
+      "c1120": "yes",
       "c1160": "yes",
-      "evidence": "Burned with the bishop’s house, December 1120.",
+      "evidence": "Will of 853. Burned with the whole bishop’s house and several houses beside it on 17 December 1120 (Annales, p. 71) and rebuilt; form unknown.",
       "sourceIds": [
-        "annales-venetici-breves-71",
-        "medieval-edges"
-      ]
+        "early-1120"
+      ],
+      "locator": {
+        "coordinate": [
+          12.35982,
+          45.43454
+        ],
+        "method": "As in early-1120.json: The parish core san-pietro-di-castello of medieval-edges.json, from the OpenStreetMap church (ODbL).",
+        "sourceId": "early-1120",
+        "parishCoreId": "san-pietro-di-castello"
+      }
     },
     {
       "id": "san-bartolomeo",
       "name": "San Bartolomeo (San Demetrio)",
-      "c1100": "yes",
+      "c1120": "yes",
       "c1160": "yes",
-      "evidence": "Forum of 942–959; deed of 1112.",
+      "evidence": "As at c. 1120: Forum of 942–959; the mint beside it by 1112.",
       "sourceIds": [
-        "dorigo-1995",
-        "medieval-edges"
-      ]
+        "early-1120"
+      ],
+      "locator": {
+        "coordinate": [
+          12.33646,
+          45.43755
+        ],
+        "method": "As in early-1120.json: The parish core san-bartolomeo of medieval-edges.json, from the OpenStreetMap church (ODbL).",
+        "sourceId": "early-1120",
+        "parishCoreId": "san-bartolomeo"
+      }
     },
     {
       "id": "santi-apostoli",
       "name": "Santi Apostoli",
-      "c1100": "yes",
+      "c1120": "yes",
       "c1160": "yes",
-      "evidence": "Burned 28 January 1106.",
+      "evidence": "As at c. 1120: Burned 28 January 1106 (Annales, p. 70).",
       "sourceIds": [
-        "annales-venetici-breves-70",
-        "medieval-edges"
-      ]
+        "early-1120"
+      ],
+      "locator": {
+        "coordinate": [
+          12.33675,
+          45.44049
+        ],
+        "method": "As in early-1120.json: The parish core santi-apostoli of medieval-edges.json, from the OpenStreetMap church (ODbL).",
+        "sourceId": "early-1120",
+        "parishCoreId": "santi-apostoli"
+      }
     },
     {
       "id": "san-giorgio-maggiore",
       "name": "San Giorgio Maggiore",
-      "c1100": "yes",
+      "c1120": "yes",
       "c1160": "yes",
-      "evidence": "Grant of 982; deeds of 1145 and 1152 in its archive edition.",
+      "evidence": "As at c. 1120: Grant of 982; St Stephen’s body 1109–1110.",
       "sourceIds": [
-        "dorigo-1995"
-      ]
+        "early-1120"
+      ],
+      "locator": {
+        "coordinate": [
+          12.34328,
+          45.42939
+        ],
+        "method": "As in early-1120.json: The parish core san-giorgio-maggiore of medieval-edges.json, from the OpenStreetMap church (ODbL).",
+        "sourceId": "early-1120",
+        "parishCoreId": "san-giorgio-maggiore"
+      }
     },
     {
       "id": "san-zan-degola",
       "name": "San Zan Degolà",
-      "c1100": "yes-c",
+      "c1120": "yes",
       "c1160": "yes",
-      "evidence": "Burned 3 January 1117 (“sancti Iohannis Decollati”).",
+      "evidence": "As at c. 1120: Burned 3 January 1117 “cum multis earum casis” (Annales, p. 71).",
       "sourceIds": [
-        "annales-venetici-breves-71",
-        "medieval-edges"
-      ]
+        "early-1120"
+      ],
+      "locator": {
+        "coordinate": [
+          12.3279,
+          45.4416
+        ],
+        "method": "As in early-1120.json: The parish core san-zan-degola of medieval-edges.json, from the OpenStreetMap church (ODbL).",
+        "sourceId": "early-1120",
+        "parishCoreId": "san-zan-degola"
+      }
     },
     {
       "id": "murano-santa-maria",
-      "name": "Santi Maria e Donato, Murano",
-      "c1100": "yes-c",
+      "name": "Santa Maria di Murano",
+      "c1120": "yes-c",
       "c1160": "yes",
       "evidence": "999; relics of San Donato 1125; floor inscription September 1141.",
+      "sourceIds": [
+        "itwiki-murano-duomo",
+        "dorigo-1995"
+      ],
       "locator": {
         "coordinate": [
           12.35718,
           45.4575
         ],
-        "method": "As in the c. 1100 packet.",
-        "sourceId": "early-1000-1100"
-      },
-      "sourceIds": [
-        "itwiki-murano-duomo",
-        "dorigo-1995"
-      ]
+        "method": "As in early-1120.json: The present church of Santi Maria e Donato (Italian Wikipedia coordinate), copied from early-1000-1100.json.",
+        "sourceId": "early-1120"
+      }
     },
     {
       "id": "san-stin",
       "name": "San Stin",
-      "c1100": "yes",
+      "c1120": "yes",
       "c1160": "yes",
-      "evidence": "Burned 28 January 1106 (“sancti Stefani confessoris”).",
+      "evidence": "As at c. 1120: 1038 division; burned 28 January 1106 as Santo Stefano confessore.",
       "sourceIds": [
-        "annales-venetici-breves-70",
-        "medieval-edges"
-      ]
+        "early-1120"
+      ],
+      "locator": {
+        "coordinate": [
+          12.32697,
+          45.438
+        ],
+        "method": "As in early-1120.json: The parish core san-stin of medieval-edges.json, from the OpenStreetMap church (ODbL).",
+        "sourceId": "early-1120",
+        "parishCoreId": "san-stin"
+      }
     },
     {
       "id": "san-giovanni-elemosinario",
       "name": "San Giovanni Elemosinario",
-      "c1100": "yes",
+      "c1120": "yes",
       "c1160": "yes",
-      "evidence": "1051; porticoed houses on the Canal, 1134.",
+      "evidence": "As at c. 1120: 1051; confinio of San Giovanni confessore, February 1120 (CDV 570, Dorigo n. 58). Porticoed houses on the Canal, 1134.",
+      "sourceIds": [
+        "early-1120"
+      ],
       "locator": {
         "coordinate": [
           12.334528,
           45.438694
         ],
-        "method": "As in the c. 1100 packet.",
-        "sourceId": "early-1000-1100"
-      },
-      "sourceIds": [
-        "dorigo-1995"
-      ]
+        "method": "As in early-1120.json: The present church (Italian Wikipedia coordinate), copied from early-1000-1100.json.",
+        "sourceId": "early-1120"
+      }
     },
     {
       "id": "san-nicolo-al-lido",
       "name": "San Nicolò al Lido",
-      "c1100": "yes",
+      "c1120": "yes",
       "c1160": "yes",
-      "evidence": "1053–1063.",
+      "evidence": "As at c. 1120: 1053–1063; relics 1100.",
+      "sourceIds": [
+        "early-1120"
+      ],
       "locator": {
         "coordinate": [
           12.38075,
           45.42778
         ],
-        "method": "As in the c. 1100 packet.",
-        "sourceId": "early-1000-1100"
-      },
-      "sourceIds": [
-        "san-nicolo-note"
-      ]
+        "method": "As in early-1120.json: Centroid of medieval-lido-san-nicolo-precinct in early-medieval.json, copied from early-1000-1100.json.",
+        "sourceId": "early-1120",
+        "featureId": "medieval-lido-san-nicolo-precinct"
+      }
     },
     {
       "id": "san-benetto",
       "name": "San Benetto",
-      "c1100": "yes",
+      "c1120": "yes",
       "c1160": "yes",
-      "evidence": "Porticoed timber house of 1069; burned 1167.",
+      "evidence": "As at c. 1120: 1069. Burned in December 1167, after the edition.",
       "sourceIds": [
-        "dorigo-1995",
-        "medieval-edges"
-      ]
+        "early-1120"
+      ],
+      "locator": {
+        "coordinate": [
+          12.33239,
+          45.43566
+        ],
+        "method": "As in early-1120.json: The parish core san-benetto of medieval-edges.json, from the OpenStreetMap church (ODbL).",
+        "sourceId": "early-1120",
+        "parishCoreId": "san-benetto"
+      }
     },
     {
       "id": "san-silvestro",
       "name": "San Silvestro",
-      "c1100": "yes",
+      "c1120": "yes",
       "c1160": "yes",
-      "evidence": "1070; 1098; the patriarch’s seat.",
+      "evidence": "As at c. 1120: 1070; 1098.",
       "sourceIds": [
-        "agazzi-2023",
-        "medieval-edges"
-      ]
+        "early-1120"
+      ],
+      "locator": {
+        "coordinate": [
+          12.3334,
+          45.43743
+        ],
+        "method": "As in early-1120.json: The parish core san-silvestro of medieval-edges.json, from the OpenStreetMap church (ODbL).",
+        "sourceId": "early-1120",
+        "parishCoreId": "san-silvestro"
+      }
     },
     {
       "id": "sant-agostin",
       "name": "Sant’Agostin",
-      "c1100": "yes",
+      "c1120": "yes",
       "c1160": "yes",
-      "evidence": "Burned 28 January 1106.",
+      "evidence": "As at c. 1120: 1088; burned 28 January 1106.",
       "sourceIds": [
-        "annales-venetici-breves-70",
-        "medieval-edges"
-      ]
+        "early-1120"
+      ],
+      "locator": {
+        "coordinate": [
+          12.32857,
+          45.43865
+        ],
+        "method": "As in early-1120.json: The parish core sant-agostin of medieval-edges.json, from the OpenStreetMap church (ODbL).",
+        "sourceId": "early-1120",
+        "parishCoreId": "sant-agostin"
+      }
     },
     {
       "id": "santa-maria-formosa",
       "name": "Santa Maria Formosa",
-      "c1100": "yes",
+      "c1120": "yes",
       "c1160": "yes",
-      "evidence": "Burned 5 April 1106.",
+      "evidence": "As at c. 1120: 1088; Burned 5 April 1106 with its houses (Annales Venetici breves, p. 70).",
       "sourceIds": [
-        "annales-venetici-breves-70",
-        "medieval-edges"
-      ]
+        "early-1120"
+      ],
+      "locator": {
+        "coordinate": [
+          12.34104,
+          45.43703
+        ],
+        "method": "As in early-1120.json: The parish core santa-maria-formosa of medieval-edges.json, from the OpenStreetMap church (ODbL).",
+        "sourceId": "early-1120",
+        "parishCoreId": "santa-maria-formosa"
+      }
     },
     {
       "id": "san-giacomo-di-rialto",
       "name": "San Giacomo di Rialto",
-      "c1100": "probable",
+      "c1120": "probable",
       "c1160": "yes-c",
       "evidence": "First certain mention May 1152 (secondary).",
       "sourceIds": [
         "medieval-edges",
         "dorigo-1995"
-      ]
+      ],
+      "locator": {
+        "coordinate": [
+          12.33546,
+          45.4385
+        ],
+        "method": "As in early-1120.json: The parish core san-giacomo-di-rialto of medieval-edges.json, from the OpenStreetMap church (ODbL).",
+        "sourceId": "early-1120",
+        "parishCoreId": "san-giacomo-di-rialto"
+      }
     },
     {
       "id": "san-cassiano",
       "name": "San Cassiano",
-      "c1100": "probable",
+      "c1120": "yes",
       "c1160": "yes",
-      "evidence": "Burned 28 January 1106.",
+      "evidence": "As at c. 1120: Burned 28 January 1106.",
       "sourceIds": [
-        "annales-venetici-breves-70",
-        "medieval-edges"
-      ]
+        "early-1120"
+      ],
+      "locator": {
+        "coordinate": [
+          12.33214,
+          45.43971
+        ],
+        "method": "As in early-1120.json: The parish core san-cassiano of medieval-edges.json, from the OpenStreetMap church (ODbL).",
+        "sourceId": "early-1120",
+        "parishCoreId": "san-cassiano"
+      }
     },
     {
       "id": "santa-maria-mater-domini",
       "name": "Santa Maria Mater Domini",
-      "c1100": "probable",
+      "c1120": "yes",
       "c1160": "yes",
-      "evidence": "Burned 28 January 1106; the fire of October 1149 began in its confinio.",
+      "evidence": "As at c. 1120: Burned 28 January 1106. The fire of October 1149 began in its confinio.",
       "sourceIds": [
-        "annales-venetici-breves-70",
-        "annales-venetici-breves-71",
-        "medieval-edges"
-      ]
+        "early-1120"
+      ],
+      "locator": {
+        "coordinate": [
+          12.33034,
+          45.44005
+        ],
+        "method": "As in early-1120.json: The parish core santa-maria-mater-domini of medieval-edges.json, from the OpenStreetMap church (ODbL).",
+        "sourceId": "early-1120",
+        "parishCoreId": "santa-maria-mater-domini"
+      }
     },
     {
       "id": "sant-agata-san-boldo",
       "name": "Sant’Agata (San Boldo)",
-      "c1100": "probable",
+      "c1120": "yes",
       "c1160": "yes",
-      "evidence": "Burned 28 January 1106.",
+      "evidence": "As at c. 1120: Burned 28 January 1106.",
+      "sourceIds": [
+        "early-1120"
+      ],
       "locator": {
-        "method": "1808 parcel way/16907, as in the c. 1100 packet.",
-        "sourceId": "events",
+        "coordinate": [
+          12.328745,
+          45.439412
+        ],
+        "method": "As in early-1120.json: Centroid of the 1808 parcel of the demolished church, EPFL way/16907 (parcel 10740), as computed in PARCEL_LOCATORS of archipelago_c1000.py.",
+        "sourceId": "early-1120",
         "epfl1808Ids": [
           "way/16907"
         ]
-      },
-      "sourceIds": [
-        "annales-venetici-breves-70"
-      ]
+      }
     },
     {
       "id": "san-nicolo-dei-mendicoli",
       "name": "San Nicolò dei Mendicoli",
-      "c1100": "unknown",
+      "c1120": "yes",
       "c1160": "yes",
-      "evidence": "Burned 5 April 1106 as “sancti Nicolay de Dorsoduro” (identification C).",
+      "evidence": "As at c. 1120: “Sancti Nicolay de Dorsoduro”, burned 5 April 1106 (Annales, p. 70). The identification is C: no other San Nicolò stood in Dorsoduro.",
       "sourceIds": [
-        "annales-venetici-breves-70",
-        "medieval-edges"
+        "early-1120"
+      ],
+      "locator": {
+        "coordinate": [
+          12.3159,
+          45.43252
+        ],
+        "method": "As in early-1120.json: The parish core san-nicolo-dei-mendicoli of medieval-edges.json, from the OpenStreetMap church (ODbL).",
+        "sourceId": "early-1120",
+        "parishCoreId": "san-nicolo-dei-mendicoli"
+      }
+    },
+    {
+      "id": "san-giovanni-in-bragora",
+      "name": "San Giovanni in Bragora",
+      "c1120": "unknown",
+      "c1160": "unknown",
+      "evidence": "As at c. 1120: First record 1205–1229.",
+      "sourceIds": [
+        "early-1120"
       ]
     },
     {
-      "id": "san-samuele",
-      "name": "San Samuele",
-      "c1100": "unknown",
-      "c1160": "yes",
-      "evidence": "Burned 5 April 1106; burned again 1167.",
+      "id": "san-polo",
+      "name": "San Polo",
+      "c1120": "unknown",
+      "c1160": "unknown",
+      "evidence": "As at c. 1120: First record 1224; not in the 1106 lists.",
       "sourceIds": [
-        "annales-venetici-breves-70",
-        "medieval-edges"
-      ]
-    },
-    {
-      "id": "san-trovaso",
-      "name": "San Trovaso (San Gervasio)",
-      "c1100": "unknown",
-      "c1160": "yes",
-      "evidence": "Burned 5 April 1106 as “sancti Iervasii” (identification C).",
-      "sourceIds": [
-        "annales-venetici-breves-70",
-        "medieval-edges"
-      ]
-    },
-    {
-      "id": "angelo-raffaele",
-      "name": "Angelo Raffaele",
-      "c1100": "unknown",
-      "c1160": "yes",
-      "evidence": "Burned 5 April 1106 and October 1149 (“sancti Raphaelis”).",
-      "sourceIds": [
-        "annales-venetici-breves-70",
-        "annales-venetici-breves-71",
-        "medieval-edges"
-      ]
-    },
-    {
-      "id": "san-marcuola",
-      "name": "San Marcuola (Santi Ermagora e Fortunato)",
-      "c1100": "unknown",
-      "c1160": "yes",
-      "evidence": "Burned 3 January 1117 as “sancti Hermachore” (identification C).",
-      "sourceIds": [
-        "annales-venetici-breves-71",
-        "medieval-edges"
-      ]
-    },
-    {
-      "id": "santa-ternita",
-      "name": "Santa Ternita",
-      "c1100": "unknown",
-      "c1160": "yes",
-      "evidence": "Sale of a stone house, February 1130.",
-      "sourceIds": [
-        "dorigo-1995",
-        "medieval-edges"
-      ]
-    },
-    {
-      "id": "san-toma",
-      "name": "San Tomà",
-      "c1100": "unknown",
-      "c1160": "yes",
-      "evidence": "Division of March 1121.",
-      "sourceIds": [
-        "dorigo-1995",
-        "medieval-edges"
-      ]
-    },
-    {
-      "id": "san-stae",
-      "name": "San Stae",
-      "c1100": "unknown",
-      "c1160": "yes-c",
-      "evidence": "Attested 1127 (date C).",
-      "sourceIds": [
-        "medieval-edges"
+        "early-1120"
       ]
     },
     {
       "id": "san-salvador",
       "name": "San Salvador",
-      "c1100": "unknown",
+      "c1120": "yes-c",
       "c1160": "yes",
-      "evidence": "Deed of March 1153; the fire of 1167 began at its solario.",
+      "evidence": "Deed of March 1153 (CDV nr. 2153); the fire of 1167 began at its solario.",
       "sourceIds": [
         "dorigo-1995",
         "annales-venetici-breves-71",
         "medieval-edges"
+      ],
+      "locator": {
+        "coordinate": [
+          12.33655,
+          45.43669
+        ],
+        "method": "As in early-1120.json: The parish core san-salvador of medieval-edges.json, from the OpenStreetMap church (ODbL).",
+        "sourceId": "early-1120",
+        "parishCoreId": "san-salvador"
+      }
+    },
+    {
+      "id": "san-samuele",
+      "name": "San Samuele",
+      "c1120": "yes",
+      "c1160": "yes",
+      "evidence": "As at c. 1120: Burned 5 April 1106 with its houses (Annales Venetici breves, p. 70). Burned again in December 1167, after the edition.",
+      "sourceIds": [
+        "early-1120"
+      ],
+      "locator": {
+        "coordinate": [
+          12.32829,
+          45.43362
+        ],
+        "method": "As in early-1120.json: The parish core san-samuele of medieval-edges.json, from the OpenStreetMap church (ODbL).",
+        "sourceId": "early-1120",
+        "parishCoreId": "san-samuele"
+      }
+    },
+    {
+      "id": "santa-ternita",
+      "name": "Santa Ternita",
+      "c1120": "unknown",
+      "c1160": "yes",
+      "evidence": "Sale of half a stone house, February 1130 (CDV nr. 708).",
+      "sourceIds": [
+        "dorigo-1995",
+        "medieval-edges"
+      ],
+      "locator": {
+        "coordinate": [
+          12.34872,
+          45.43728
+        ],
+        "method": "Parish core in medieval-edges.json, as c. 1100 and c. 1120 centre the disc.",
+        "sourceId": "medieval-edges"
+      }
+    },
+    {
+      "id": "santa-marina",
+      "name": "Santa Marina",
+      "c1120": "unknown",
+      "c1160": "unknown",
+      "evidence": "As at c. 1120: First record 1224.",
+      "sourceIds": [
+        "early-1120"
+      ]
+    },
+    {
+      "id": "san-biagio",
+      "name": "San Biagio",
+      "c1120": "unknown",
+      "c1160": "unknown",
+      "evidence": "As at c. 1120: First record 1266.",
+      "sourceIds": [
+        "early-1120"
+      ]
+    },
+    {
+      "id": "santa-sofia",
+      "name": "Santa Sofia",
+      "c1120": "unknown",
+      "c1160": "unknown",
+      "evidence": "As at c. 1120: Twelfth century, undated.",
+      "sourceIds": [
+        "early-1120"
+      ]
+    },
+    {
+      "id": "san-marziale",
+      "name": "San Marziale",
+      "c1120": "unknown",
+      "c1160": "unknown",
+      "evidence": "As at c. 1120: First record 1236.",
+      "sourceIds": [
+        "early-1120"
+      ]
+    },
+    {
+      "id": "san-marcuola",
+      "name": "San Marcuola (Santi Ermagora e Fortunato)",
+      "c1120": "yes",
+      "c1160": "yes",
+      "evidence": "As at c. 1120: Sant’Ermagora burned 3 January 1117 with many houses (Annales, p. 71; Dandolo, p. 231). Dandolo calls it newly built under Bishop Vitale Michiel.",
+      "sourceIds": [
+        "early-1120"
+      ],
+      "locator": {
+        "coordinate": [
+          12.32868,
+          45.44293
+        ],
+        "method": "As in early-1120.json: The parish core san-marcuola of medieval-edges.json, from the OpenStreetMap church (ODbL).",
+        "sourceId": "early-1120",
+        "parishCoreId": "san-marcuola"
+      }
+    },
+    {
+      "id": "santa-lucia",
+      "name": "Santa Lucia",
+      "c1120": "unknown",
+      "c1160": "unknown",
+      "evidence": "As at c. 1120: Second half of the 12th century.",
+      "sourceIds": [
+        "early-1120"
+      ]
+    },
+    {
+      "id": "san-toma",
+      "name": "San Tomà",
+      "c1120": "probable",
+      "c1160": "yes",
+      "evidence": "Division of land and house, March 1121 (CDV nr. 591).",
+      "sourceIds": [
+        "dorigo-1995",
+        "medieval-edges"
+      ],
+      "locator": {
+        "coordinate": [
+          12.32776,
+          45.43594
+        ],
+        "method": "As in early-1120.json: The parish core san-toma of medieval-edges.json, from the OpenStreetMap church (ODbL).",
+        "sourceId": "early-1120",
+        "parishCoreId": "san-toma"
+      }
+    },
+    {
+      "id": "san-stae",
+      "name": "San Stae",
+      "c1120": "unknown",
+      "c1160": "yes-c",
+      "evidence": "Attested 1127 (medieval-edges.json, date C).",
+      "sourceIds": [
+        "medieval-edges"
+      ],
+      "locator": {
+        "coordinate": [
+          12.33066,
+          45.44133
+        ],
+        "method": "Parish core in medieval-edges.json, as c. 1100 and c. 1120 centre the disc.",
+        "sourceId": "medieval-edges"
+      }
+    },
+    {
+      "id": "san-giacomo-dall-orio",
+      "name": "San Giacomo dall’Orio",
+      "c1120": "unknown",
+      "c1160": "unknown",
+      "evidence": "As at c. 1120: First record 1225.",
+      "sourceIds": [
+        "early-1120"
+      ]
+    },
+    {
+      "id": "san-simeone-profeta",
+      "name": "San Simeone Profeta",
+      "c1120": "unknown",
+      "c1160": "unknown",
+      "evidence": "As at c. 1120: 1222–1230.",
+      "sourceIds": [
+        "early-1120"
+      ]
+    },
+    {
+      "id": "santi-simone-e-giuda",
+      "name": "Santi Simone e Giuda",
+      "c1120": "unknown",
+      "c1160": "unknown",
+      "evidence": "As at c. 1120: 1222–1230.",
+      "sourceIds": [
+        "early-1120"
+      ]
+    },
+    {
+      "id": "angelo-raffaele",
+      "name": "Angelo Raffaele",
+      "c1120": "yes",
+      "c1160": "yes",
+      "evidence": "As at c. 1120: “Sancti Raphaelis”, Burned 5 April 1106 with its houses (Annales Venetici breves, p. 70). Burned again in October 1149.",
+      "sourceIds": [
+        "early-1120"
+      ],
+      "locator": {
+        "coordinate": [
+          12.31899,
+          45.43244
+        ],
+        "method": "As in early-1120.json: The parish core angelo-raffaele of medieval-edges.json, from the OpenStreetMap church (ODbL).",
+        "sourceId": "early-1120",
+        "parishCoreId": "angelo-raffaele"
+      }
+    },
+    {
+      "id": "san-pantalon",
+      "name": "San Pantalon",
+      "c1120": "unknown",
+      "c1160": "unknown",
+      "evidence": "As at c. 1120: First record 1222.",
+      "sourceIds": [
+        "early-1120"
+      ]
+    },
+    {
+      "id": "san-trovaso",
+      "name": "San Trovaso (Santi Gervasio e Protasio)",
+      "c1120": "yes",
+      "c1160": "yes",
+      "evidence": "As at c. 1120: “Sancti Iervasii”, Burned 5 April 1106 with its houses (Annales Venetici breves, p. 70).",
+      "sourceIds": [
+        "early-1120"
+      ],
+      "locator": {
+        "coordinate": [
+          12.32603,
+          45.43079
+        ],
+        "method": "As in early-1120.json: The parish core san-trovaso of medieval-edges.json, from the OpenStreetMap church (ODbL).",
+        "sourceId": "early-1120",
+        "parishCoreId": "san-trovaso"
+      }
+    },
+    {
+      "id": "sant-eufemia",
+      "name": "Sant’Eufemia",
+      "c1120": "unknown",
+      "c1160": "unknown",
+      "evidence": "As at c. 1120: First record 1236.",
+      "sourceIds": [
+        "early-1120"
       ]
     },
     {
       "id": "santa-maria-della-carita",
       "name": "Santa Maria della Carità",
-      "c1100": "no",
+      "c1120": "no",
       "c1160": "yes-c",
       "evidence": "Founded by Marco Giuliani about 1120–1124 (Calixtus II’s first stone); church by 1134; consecrated 1177 (Corner, p. 445; date C, secondary only). Not the 1109 record, which concerns Santa Croce in Luprio.",
       "sourceIds": [
         "corner-carita"
+      ],
+      "locator": {
+        "coordinate": [
+          12.32809,
+          45.43137
+        ],
+        "method": "Parish core in medieval-edges.json, as c. 1100 and c. 1120 centre the disc.",
+        "sourceId": "medieval-edges"
+      }
+    },
+    {
+      "id": "santi-biagio-e-cataldo",
+      "name": "Santi Biagio e Cataldo",
+      "c1120": "no",
+      "c1160": "no",
+      "evidence": "As at c. 1120: Consecrated 1188.",
+      "sourceIds": [
+        "early-1120"
+      ]
+    },
+    {
+      "id": "santa-croce-della-giudecca",
+      "name": "Santa Croce della Giudecca",
+      "c1120": "no",
+      "c1160": "no",
+      "evidence": "As at c. 1120: First named 1254.",
+      "sourceIds": [
+        "early-1120"
+      ]
+    },
+    {
+      "id": "santo-stefano",
+      "name": "Santo Stefano",
+      "c1120": "no",
+      "c1160": "no",
+      "evidence": "As at c. 1120: Late 13th century.",
+      "sourceIds": [
+        "early-1120"
       ]
     },
     {
       "id": "san-provolo",
       "name": "San Provolo",
-      "c1100": null,
+      "c1120": "yes",
       "c1160": "yes",
-      "evidence": "Burned 5 April 1106 (“sancti Proculi”).",
+      "evidence": "As at c. 1120: “Sancti Proculi”, Burned 5 April 1106 with its houses (Annales Venetici breves, p. 70).",
+      "sourceIds": [
+        "early-1120"
+      ],
       "locator": {
         "coordinate": [
-          12.34246,
-          45.43512
+          12.342753,
+          45.4352
         ],
-        "method": "Campo San Provolo, OSM way 323250902, where the church stood; ±40 m.",
-        "sourceId": "osm-overpass"
-      },
-      "sourceIds": [
-        "annales-venetici-breves-70"
-      ]
+        "method": "As in early-1120.json: Centroid of the 1808 parcel of Chiesa di S. Provolo (parcel 3758), EPFL way/4024.",
+        "sourceId": "early-1120",
+        "epfl1808Ids": [
+          "way/4024"
+        ]
+      }
     },
     {
       "id": "santa-scolastica",
       "name": "Santa Scolastica",
-      "c1100": null,
+      "c1120": "yes",
       "c1160": "yes",
-      "evidence": "Burned 5 April 1106.",
-      "locator": {
-        "coordinate": [
-          12.34121,
-          45.43427
-        ],
-        "method": "Corte Santa Scolastica, OSM way 1135735728; the street keeps the name; ±60 m.",
-        "sourceId": "osm-overpass"
-      },
+      "evidence": "As at c. 1120: Burned 5 April 1106 with its houses (Annales Venetici breves, p. 70). Rebuilt, later the sacristy of Santi Filippo e Giacomo (Corner, p. 174).",
       "sourceIds": [
-        "annales-venetici-breves-70"
-      ]
+        "early-1120"
+      ],
+      "drawn": false,
+      "drawnNote": "Held as at c. 1120. Position unresolved: the oratory in the Corte di Santa Scolastica (1808 parcel way/4942, about 12.34114 E, 45.43450 N) by tradition, or Santi Filippo e Giacomo, as Corner prefers. Both lie inside the discs of San Provolo, San Zulian and San Basso, so it adds no ground; no volume."
     },
     {
       "id": "san-basso",
       "name": "San Basso",
-      "c1100": null,
+      "c1120": "yes",
       "c1160": "yes",
-      "evidence": "Burned 5 April 1106.",
+      "evidence": "As at c. 1120: Burned 5 April 1106 with its houses (Annales Venetici breves, p. 70).",
+      "sourceIds": [
+        "early-1120"
+      ],
       "locator": {
         "coordinate": [
-          12.33935,
-          45.43496
+          12.339278,
+          45.434969
         ],
-        "method": "Present church, OSM way 451956687.",
-        "sourceId": "osm-overpass"
-      },
-      "sourceIds": [
-        "annales-venetici-breves-70"
-      ]
+        "method": "As in early-1120.json: Centroid of the 1808 parcel of Chiesa sopressa di S. Basso (parcel 2207), EPFL way/5132.",
+        "sourceId": "early-1120",
+        "epfl1808Ids": [
+          "way/5132"
+        ]
+      }
     },
     {
-      "id": "san-geminiano-old",
-      "name": "San Geminiano (old church)",
-      "c1100": null,
+      "id": "san-geminiano",
+      "name": "San Geminiano",
+      "c1120": "yes",
       "c1160": "yes",
-      "evidence": "Burned 5 April 1106 (“sancti Ieminiani”); rebuilt at the west end in 1173.",
+      "evidence": "Burned 5 April 1106 with its houses (Annales Venetici breves, p. 70). The old church in the middle of the later Piazza, beyond the rio Batario from the basilica; demolished in the second half of the century and rebuilt at the west end of the enlarged Piazza in 1173 (di Lenardo et al.).",
+      "sourceIds": [
+        "early-1120"
+      ],
       "locator": {
         "coordinate": [
           12.3378,
           45.4342
         ],
-        "method": "San Geminiano locator of early-settlement.json; ±50 m. Locator only in the detailed site.",
-        "sourceId": "early-settlement"
-      },
-      "sourceIds": [
-        "annales-venetici-breves-70",
-        "di-lenardo-2025"
-      ]
+        "method": "As in early-1120.json: The san-geminiano nucleus of early-settlement.json, as drawn since c. 700.",
+        "sourceId": "early-1120"
+      }
     },
     {
       "id": "sant-angelo",
-      "name": "Sant’Angelo (San Michele Arcangelo)",
-      "c1100": null,
+      "name": "Sant’Angelo",
+      "c1120": "yes",
       "c1160": "yes",
-      "evidence": "Burned 5 April 1106.",
+      "evidence": "As at c. 1120: Burned 5 April 1106 with its houses (Annales Venetici breves, p. 70).",
+      "sourceIds": [
+        "early-1120"
+      ],
       "locator": {
-        "method": "1808 parcel way/6501, as cited by the event sant-angelo-demolished in events.json.",
-        "sourceId": "events",
+        "coordinate": [
+          12.331971,
+          45.434087
+        ],
+        "method": "As in early-1120.json: Centroid of the 1808 parcel of Chiesa Parrocchiale di S. Angelo (parcel M), EPFL way/6501.",
+        "sourceId": "early-1120",
         "epfl1808Ids": [
           "way/6501"
         ]
-      },
-      "sourceIds": [
-        "annales-venetici-breves-70"
-      ]
+      }
     },
     {
       "id": "san-maurizio",
       "name": "San Maurizio",
-      "c1100": null,
+      "c1120": "yes",
       "c1160": "yes",
-      "evidence": "Burned 5 April 1106.",
+      "evidence": "As at c. 1120: Burned 5 April 1106 with its houses (Annales Venetici breves, p. 70).",
+      "sourceIds": [
+        "early-1120"
+      ],
       "locator": {
         "coordinate": [
-          12.33159,
-          45.43308
+          12.331547,
+          45.433131
         ],
-        "method": "Present church, OSM way 205848942.",
-        "sourceId": "osm-overpass"
-      },
-      "sourceIds": [
-        "annales-venetici-breves-70"
-      ]
+        "method": "As in early-1120.json: Centroid of the 1808 parcel of Chiesa Parrocchiale di S. Maurizio (parcel G), EPFL way/6920.",
+        "sourceId": "early-1120",
+        "epfl1808Ids": [
+          "way/6920"
+        ]
+      }
     },
     {
       "id": "san-vidal",
-      "name": "San Vidal (San Vitale)",
-      "c1100": null,
+      "name": "San Vidal",
+      "c1120": "yes",
       "c1160": "yes",
-      "evidence": "Burned 5 April 1106.",
+      "evidence": "As at c. 1120: “Sancti Vitalis”, Burned 5 April 1106 with its houses (Annales Venetici breves, p. 70).",
+      "sourceIds": [
+        "early-1120"
+      ],
       "locator": {
         "coordinate": [
-          12.32952,
-          45.43242
+          12.329485,
+          45.432417
         ],
-        "method": "Present church, OSM way 138842959.",
-        "sourceId": "osm-overpass"
-      },
-      "sourceIds": [
-        "annales-venetici-breves-70"
-      ]
+        "method": "As in early-1120.json: Centroid of the 1808 parcel of Chiesa di S. Vitale (parcel BB), EPFL way/6802.",
+        "sourceId": "early-1120",
+        "epfl1808Ids": [
+          "way/6802"
+        ]
+      }
     },
     {
       "id": "sant-agnese",
       "name": "Sant’Agnese",
-      "c1100": null,
+      "c1120": "yes",
       "c1160": "yes",
-      "evidence": "Burned 5 April 1106.",
+      "evidence": "As at c. 1120: Burned 5 April 1106 with its houses (Annales Venetici breves, p. 70). Corner cites a document of 1081 naming its pievano.",
+      "sourceIds": [
+        "early-1120"
+      ],
       "locator": {
         "coordinate": [
-          12.32818,
-          45.42978
+          12.328165,
+          45.429836
         ],
-        "method": "Present church, OSM way 138842963.",
-        "sourceId": "osm-overpass"
-      },
-      "sourceIds": [
-        "annales-venetici-breves-70"
-      ]
+        "method": "As in early-1120.json: Centroid of the 1808 parcel of Chiesa Parrocchiale di Sant’Agnese (parcel VS), EPFL way/1045.",
+        "sourceId": "early-1120",
+        "epfl1808Ids": [
+          "way/1045"
+        ]
+      }
     },
     {
       "id": "san-barnaba",
       "name": "San Barnaba",
-      "c1100": null,
+      "c1120": "yes",
       "c1160": "yes",
-      "evidence": "Burned 5 April 1106 and 1167.",
+      "evidence": "As at c. 1120: Burned 5 April 1106 with its houses (Annales Venetici breves, p. 70). Burned again in December 1167, after the edition.",
+      "sourceIds": [
+        "early-1120"
+      ],
       "locator": {
         "coordinate": [
-          12.32546,
-          45.43307
+          12.325446,
+          45.433062
         ],
-        "method": "Present church, OSM way 138843464.",
-        "sourceId": "osm-overpass"
-      },
-      "sourceIds": [
-        "annales-venetici-breves-70"
-      ]
+        "method": "As in early-1120.json: Centroid of the 1808 parcel of Chiesa Parrocchiale di San Barnaba (parcel VE), EPFL way/8343.",
+        "sourceId": "early-1120",
+        "epfl1808Ids": [
+          "way/8343"
+        ]
+      }
     },
     {
       "id": "san-basilio",
       "name": "San Basilio (San Basegio)",
-      "c1100": null,
+      "c1120": "yes",
       "c1160": "yes",
-      "evidence": "Burned 5 April 1106 and 1167.",
+      "evidence": "As at c. 1120: Burned 5 April 1106 with its houses (Annales Venetici breves, p. 70). Burned again in December 1167, after the edition.",
+      "sourceIds": [
+        "early-1120"
+      ],
       "locator": {
         "coordinate": [
-          12.3208,
-          45.43117
+          12.321188,
+          45.431317
         ],
-        "method": "Campo de San Basegio, OSM way 172447978; the church footprint is not identified among the 1808 parcels (events.json); ±40 m.",
-        "sourceId": "osm-overpass"
-      },
+        "method": "As in early-1120.json: Centroid of the 1808 parcel of Chiesa di San Basilio, subsidiary of San Trovaso (parcel UT), EPFL way/31058.",
+        "sourceId": "early-1120",
+        "epfl1808Ids": [
+          "way/31058"
+        ]
+      }
+    },
+    {
+      "id": "san-paternian",
+      "name": "San Paternian",
+      "c1120": "yes-c",
+      "c1160": "yes-c",
+      "evidence": "As at c. 1120: Dandolo (p. 225) names it in the April 1106 fire; the annals list 23 names against a count of 24 (Simonsfeld, n. 7). Burned again in December 1167, after the edition.",
       "sourceIds": [
-        "annales-venetici-breves-70"
+        "early-1120"
+      ],
+      "locator": {
+        "coordinate": [
+          12.334286,
+          45.43533
+        ],
+        "method": "As in early-1120.json: Centroid of the 1808 parcel of Chiesa sopressa di S. Paterniano (parcel 1264), as cited by the event campo-manin-san-paternian, EPFL way/6260.",
+        "sourceId": "early-1120",
+        "epfl1808Ids": [
+          "way/6260"
+        ]
+      }
+    },
+    {
+      "id": "san-lio",
+      "name": "San Lio (San Leone)",
+      "c1120": "yes-c",
+      "c1160": "yes-c",
+      "evidence": "As at c. 1120: Badoer, “ecclesie sancti Leonis vicarius”, gives Santa Croce in 1109 (Dandolo, p. 226). Corner (pp. 47–48) reads the church as the parish of San Leone; identification C.",
+      "sourceIds": [
+        "early-1120"
+      ],
+      "locator": {
+        "coordinate": [
+          12.338578,
+          45.43756
+        ],
+        "method": "As in early-1120.json: Centroid of the 1808 parcel of Chiesa parrocchiale di San Leone detta di San Lio (parcel RR), EPFL way/12664.",
+        "sourceId": "early-1120",
+        "epfl1808Ids": [
+          "way/12664"
+        ]
+      }
+    },
+    {
+      "id": "santa-croce-di-luprio",
+      "name": "Santa Croce di Luprio",
+      "c1120": "yes-c",
+      "c1160": "yes-c",
+      "evidence": "As at c. 1120: Given by the Badoer to the Cluniacs in 1109 (Dandolo, p. 226; Corner, p. 380).",
+      "sourceIds": [
+        "early-1120"
+      ],
+      "locator": {
+        "coordinate": [
+          12.320575,
+          45.438834
+        ],
+        "method": "As in early-1120.json: Centroid of the 1808 parcel of Chiesa delle RR. MM. Francescane di Santa Croce (parcel TX), the church rebuilt by 1342 on its site, EPFL way/17978.",
+        "sourceId": "early-1120",
+        "epfl1808Ids": [
+          "way/17978"
+        ]
+      }
+    },
+    {
+      "id": "san-cipriano-di-murano",
+      "name": "San Cipriano di Murano",
+      "c1120": "yes-c",
+      "c1160": "yes-c",
+      "evidence": "As at c. 1120: Plot granted February 1109; abbey built 1109–1111 (Corner, pp. 640–641).",
+      "sourceIds": [
+        "early-1120"
+      ],
+      "locator": {
+        "coordinate": [
+          12.3493,
+          45.45363
+        ],
+        "method": "As in early-1120.json: The modern anchor “Calle San Cipriano, Murano” in early-medieval.json (modernAnchors.sites.medieval-murano-glass), taken from the OpenFreeMap extract of 15 November 2026, as c. 1200 locates the abbey. The street keeps the name of the abbey, which no longer stands; position C.",
+        "sourceId": "early-1120"
+      }
+    },
+    {
+      "id": "san-servolo",
+      "name": "San Servolo",
+      "c1120": "yes",
+      "c1160": "yes",
+      "evidence": "As at c. 1120: Monks from 819; nuns of Santi Basso e Leone from February 1109.",
+      "sourceIds": [
+        "early-1120"
+      ],
+      "locator": {
+        "coordinate": [
+          12.357473,
+          45.418516
+        ],
+        "method": "As in early-1120.json: The san-servolo nucleus of early-settlement.json.",
+        "sourceId": "early-1120"
+      }
+    },
+    {
+      "id": "santo-stefano-di-murano",
+      "name": "Santo Stefano di Murano",
+      "c1120": "unknown",
+      "c1160": "unknown",
+      "evidence": "As at c. 1120: Corner dates it to about the beginning of the 11th century without a record.",
+      "sourceIds": [
+        "early-1120"
       ]
     },
     {
-      "id": "san-giovanni-grisostomo",
-      "name": "San Giovanni Grisostomo",
-      "c1100": null,
-      "c1160": "yes",
-      "evidence": "Confinio of the Basilio brothers, January 1151.",
-      "locator": {
-        "coordinate": [
-          12.33725,
-          45.43916
-        ],
-        "method": "Present church, OSM way 138804284.",
-        "sourceId": "osm-overpass"
-      },
+      "id": "san-secondo",
+      "name": "San Secondo",
+      "c1120": "yes-c",
+      "c1160": "yes-c",
+      "evidence": "As at c. 1120: Nunnery of 1034; revenues granted 1089 (Corner, via the minor-islands register).",
       "sourceIds": [
-        "ongania-p9"
-      ]
+        "early-1120"
+      ],
+      "drawn": false,
+      "drawnNote": "Held as at c. 1120. Neither c. 1000 nor c. 1100 draws it though it stood at both dates. Draw it at c. 1120 only if c. 1100 gains it too."
+    },
+    {
+      "id": "san-giacomo-in-paludo",
+      "name": "San Giacomo in Paludo",
+      "c1120": "yes-c",
+      "c1160": "yes-c",
+      "evidence": "As at c. 1120: 1046 (minor-islands register).",
+      "sourceIds": [
+        "early-1120"
+      ],
+      "drawn": false,
+      "drawnNote": "Held as at c. 1120. As San Secondo."
     },
     {
       "id": "san-daniele",
       "name": "San Daniele",
-      "c1100": null,
+      "c1120": null,
       "c1160": "yes",
-      "evidence": "Given to the Cistercians, June 1138.",
+      "evidence": "Given to the Cistercians, June 1138 (CDV nr. 881): “ecclesiam sancti Danielis positam in castello”.",
+      "sourceIds": [
+        "dorigo-1995"
+      ],
       "locator": {
         "coordinate": [
           12.35729,
           45.43489
         ],
-        "method": "Ramo San Daniel, OSM way 219330218; the street keeps the name; ±100 m.",
+        "method": "Ramo San Daniel, OpenStreetMap way 219330218, read through the Overpass API; the street keeps the name of the demolished church, ±100 m. No 1808 church parcel identified.",
         "sourceId": "osm-overpass"
-      },
-      "sourceIds": [
-        "dorigo-1995"
-      ]
+      }
     },
     {
       "id": "santa-maria-in-broglio",
       "name": "Santa Maria in Broglio (Templars)",
-      "c1100": null,
+      "c1120": null,
       "c1160": "yes",
-      "evidence": "Attested before June 1144.",
+      "evidence": "Attested before June 1144 (CDV nr. 1120).",
+      "sourceIds": [
+        "dorigo-1995"
+      ],
       "locator": {
-        "method": "1808 parcel way/4672 (“Chiesa dell’Asunsione”), as cited by the event santa-maria-in-broglio-demolished in events.json.",
+        "coordinate": [
+          12.337038,
+          45.433197
+        ],
+        "method": "Centroid of the 1808 parcel of the Chiesa dell’Ascensione (parcel GG), EPFL way/4672, as cited by the event santa-maria-in-broglio-demolished in events.json.",
         "sourceId": "events",
         "epfl1808Ids": [
           "way/4672"
         ]
-      },
+      }
+    },
+    {
+      "id": "san-giovanni-grisostomo",
+      "name": "San Giovanni Grisostomo",
+      "c1120": null,
+      "c1160": "yes",
+      "evidence": "Confinio of the Basilio brothers, January 1151 (Ongania, doc. 79).",
       "sourceIds": [
-        "dorigo-1995"
-      ]
+        "ongania-p9"
+      ],
+      "locator": {
+        "coordinate": [
+          12.33725,
+          45.43916
+        ],
+        "method": "Present church, OpenStreetMap way 138804284, read through the Overpass API; the church stands on its medieval site (C).",
+        "sourceId": "osm-overpass"
+      }
     },
     {
       "id": "santi-filippo-e-giacomo",
       "name": "Santi Filippo e Giacomo (Sant’Apollonia)",
-      "c1100": null,
+      "c1120": null,
       "c1160": "yes",
-      "evidence": "The Ammiana monks’ church, attested before November 1153.",
-      "locator": {
-        "coordinate": [
-          12.34072,
-          45.43481
-        ],
-        "method": "Fondamenta Sant’Apollonia, OSM way 452312318, beside the surviving cloister; ±40 m.",
-        "sourceId": "osm-overpass"
-      },
+      "evidence": "The church of the monks of Ammiana, attested before November 1153 (CDV nr. 2176).",
       "sourceIds": [
         "dorigo-1995"
-      ]
+      ],
+      "locator": {
+        "coordinate": [
+          12.340873,
+          45.434856
+        ],
+        "method": "Centroid of the 1808 parcel “Chiesa sopressa di Santa Appolonia e loccali annessi” (parcel 2437), EPFL way/5055; identification of the Ammiana house with Sant’Apollonia C.",
+        "sourceId": "epfl-1808",
+        "epfl1808Ids": [
+          "way/5055"
+        ]
+      }
     },
     {
       "id": "san-matteo-di-rialto",
       "name": "San Matteo di Rialto",
-      "c1100": null,
+      "c1120": null,
       "c1160": "yes",
-      "evidence": "Founded February 1156.",
+      "evidence": "Founded February 1156 (CDV nr. 2250) on a tiny free plot among the stalls; it stands about 84 m north-west of the inherited market block.",
+      "sourceIds": [
+        "dorigo-1995"
+      ],
       "locator": {
         "coordinate": [
           12.33323,
           45.43883
         ],
-        "method": "Campiello San Mattio, OSM way 498881572; ±40 m.",
+        "method": "Campiello San Mattio, OpenStreetMap way 498881572, read through the Overpass API; ±40 m. No 1808 church parcel identified.",
         "sourceId": "osm-overpass"
-      },
-      "sourceIds": [
-        "dorigo-1995"
-      ]
+      }
     },
     {
       "id": "san-luca",
       "name": "San Luca",
-      "c1100": null,
+      "c1120": null,
       "c1160": "probable",
       "evidence": "The Dandolo houses “de sancto Luca” of 1147 (Dandolo’s chronicle); burned December 1167.",
+      "sourceIds": [
+        "dorigo-1995",
+        "annales-venetici-breves-71"
+      ],
       "locator": {
         "coordinate": [
           12.33378,
           45.43575
         ],
-        "method": "Present church, OSM way 138800554.",
+        "method": "Present church, OpenStreetMap way 138800554, read through the Overpass API.",
         "sourceId": "osm-overpass"
-      },
-      "sourceIds": [
-        "dorigo-1995",
-        "annales-venetici-breves-71"
-      ]
+      }
     },
     {
-      "id": "san-paternian",
-      "name": "San Paternian",
-      "c1100": null,
-      "c1160": "probable",
-      "evidence": "Burned 1106 according to Dandolo (Simonsfeld, n. 7); burned December 1167.",
-      "locator": {
-        "method": "1808 parcels way/6260 (church) and way/6094 (campanile), as cited by the event campo-manin-san-paternian in events.json.",
-        "sourceId": "events",
-        "epfl1808Ids": [
-          "way/6260",
-          "way/6094"
-        ]
-      },
+      "id": "murano-san-martino",
+      "name": "San Martino, Murano",
+      "c1120": null,
+      "c1160": "yes-c",
+      "evidence": "Standing by April 1137 (Corner).",
       "sourceIds": [
-        "annales-venetici-breves-70",
-        "annales-venetici-breves-71"
-      ]
+        "corner-murano"
+      ],
+      "locator": {
+        "coordinate": [
+          12.35819,
+          45.45786
+        ],
+        "method": "Feature medieval-murano-san-martino in early-medieval.json.",
+        "sourceId": "early-medieval",
+        "featureId": "medieval-murano-san-martino"
+      }
+    },
+    {
+      "id": "murano-san-salvatore",
+      "name": "San Salvatore, Murano",
+      "c1120": null,
+      "c1160": "yes-c",
+      "evidence": "Standing by October 1143 (Corner).",
+      "sourceIds": [
+        "corner-murano"
+      ],
+      "locator": {
+        "coordinate": [
+          12.35511,
+          45.45816
+        ],
+        "method": "Feature medieval-murano-san-salvatore in early-medieval.json.",
+        "sourceId": "early-medieval",
+        "featureId": "medieval-murano-san-salvatore"
+      }
+    },
+    {
+      "id": "san-clemente",
+      "name": "San Clemente",
+      "c1120": null,
+      "c1160": "yes-c",
+      "evidence": "Pilgrims’ hospice, 1141 (Corner citing Dandolo).",
+      "sourceIds": [
+        "corner-san-clemente"
+      ],
+      "drawn": false,
+      "drawnNote": "Held as c. 1120 holds San Secondo and San Giacomo in Paludo: neither c. 1000 nor c. 1100 draws the minor islands’ houses. No disc, no volume; label at most."
     },
     {
       "id": "san-giovanni-del-tempio",
       "name": "San Giovanni del Tempio",
-      "c1100": null,
+      "c1120": null,
       "c1160": "unknown",
       "evidence": "Attested before August 1172.",
       "sourceIds": [
@@ -2484,7 +3135,7 @@
     {
       "id": "crociferi",
       "name": "Crociferi",
-      "c1100": null,
+      "c1120": null,
       "c1160": "unknown",
       "evidence": "Founded ‘a century before’ the 1254 sale, about 1154; cannot be placed before or after 1160.",
       "sourceIds": [
@@ -2492,235 +3143,9 @@
       ]
     },
     {
-      "id": "santa-sofia",
-      "name": "Santa Sofia",
-      "c1100": "unknown",
-      "c1160": "unknown",
-      "evidence": "12th century, through the Crociferi house (C).",
-      "sourceIds": [
-        "medieval-edges"
-      ]
-    },
-    {
-      "id": "santa-lucia",
-      "name": "Santa Lucia",
-      "c1100": "unknown",
-      "c1160": "unknown",
-      "evidence": "Second half of the 12th century (secondary).",
-      "sourceIds": [
-        "medieval-edges"
-      ]
-    },
-    {
-      "id": "san-giovanni-in-bragora",
-      "name": "San Giovanni in Bragora",
-      "c1100": "unknown",
-      "c1160": "unknown",
-      "evidence": "1205–1229.",
-      "sourceIds": [
-        "medieval-edges"
-      ]
-    },
-    {
-      "id": "san-polo",
-      "name": "San Polo",
-      "c1100": "unknown",
-      "c1160": "unknown",
-      "evidence": "1224; older market by tradition.",
-      "sourceIds": [
-        "medieval-edges"
-      ]
-    },
-    {
-      "id": "santa-marina",
-      "name": "Santa Marina",
-      "c1100": "unknown",
-      "c1160": "unknown",
-      "evidence": "1224.",
-      "sourceIds": [
-        "medieval-edges"
-      ]
-    },
-    {
-      "id": "san-biagio",
-      "name": "San Biagio",
-      "c1100": "unknown",
-      "c1160": "unknown",
-      "evidence": "1266.",
-      "sourceIds": [
-        "medieval-edges"
-      ]
-    },
-    {
-      "id": "san-marziale",
-      "name": "San Marziale",
-      "c1100": "unknown",
-      "c1160": "unknown",
-      "evidence": "1236.",
-      "sourceIds": [
-        "medieval-edges"
-      ]
-    },
-    {
-      "id": "san-giacomo-dall-orio",
-      "name": "San Giacomo dall’Orio",
-      "c1100": "unknown",
-      "c1160": "unknown",
-      "evidence": "1225. The c. 1100 Luprio hamlet stays.",
-      "sourceIds": [
-        "medieval-edges"
-      ]
-    },
-    {
-      "id": "san-simeone-profeta",
-      "name": "San Simeone Profeta",
-      "c1100": "unknown",
-      "c1160": "unknown",
-      "evidence": "1222–1230.",
-      "sourceIds": [
-        "medieval-edges"
-      ]
-    },
-    {
-      "id": "santi-simone-e-giuda",
-      "name": "Santi Simone e Giuda",
-      "c1100": "unknown",
-      "c1160": "unknown",
-      "evidence": "1222–1230.",
-      "sourceIds": [
-        "medieval-edges"
-      ]
-    },
-    {
-      "id": "san-pantalon",
-      "name": "San Pantalon",
-      "c1100": "unknown",
-      "c1160": "unknown",
-      "evidence": "1222.",
-      "sourceIds": [
-        "medieval-edges"
-      ]
-    },
-    {
-      "id": "sant-eufemia",
-      "name": "Sant’Eufemia",
-      "c1100": "unknown",
-      "c1160": "unknown",
-      "evidence": "1236.",
-      "sourceIds": [
-        "medieval-edges"
-      ]
-    },
-    {
-      "id": "santi-biagio-e-cataldo",
-      "name": "Santi Biagio e Cataldo",
-      "c1100": "no",
-      "c1160": "no",
-      "evidence": "Consecrated 1188.",
-      "sourceIds": [
-        "medieval-edges"
-      ]
-    },
-    {
-      "id": "santa-croce-della-giudecca",
-      "name": "Santa Croce della Giudecca",
-      "c1100": "no",
-      "c1160": "no",
-      "evidence": "First named 1254.",
-      "sourceIds": [
-        "medieval-edges"
-      ]
-    },
-    {
-      "id": "santo-stefano",
-      "name": "Santo Stefano",
-      "c1100": "no",
-      "c1160": "no",
-      "evidence": "Late 13th century.",
-      "sourceIds": [
-        "medieval-edges"
-      ]
-    },
-    {
-      "id": "murano-santo-stefano",
-      "name": "Santo Stefano, Murano",
-      "c1100": null,
-      "c1160": "yes-c",
-      "evidence": "About the beginning of the 11th century (Corner).",
-      "locator": {
-        "coordinate": [
-          12.35315,
-          45.4552
-        ],
-        "method": "Feature medieval-murano-santo-stefano in early-medieval.json.",
-        "sourceId": "early-medieval",
-        "featureId": "medieval-murano-santo-stefano"
-      },
-      "sourceIds": [
-        "corner-murano"
-      ]
-    },
-    {
-      "id": "murano-san-martino",
-      "name": "San Martino, Murano",
-      "c1100": null,
-      "c1160": "yes-c",
-      "evidence": "Standing by April 1137 (Corner).",
-      "locator": {
-        "coordinate": [
-          12.35819,
-          45.45786
-        ],
-        "method": "Feature medieval-murano-san-martino in early-medieval.json.",
-        "sourceId": "early-medieval",
-        "featureId": "medieval-murano-san-martino"
-      },
-      "sourceIds": [
-        "corner-murano"
-      ]
-    },
-    {
-      "id": "murano-san-salvatore",
-      "name": "San Salvatore, Murano",
-      "c1100": null,
-      "c1160": "yes-c",
-      "evidence": "Standing by October 1143 (Corner).",
-      "locator": {
-        "coordinate": [
-          12.35511,
-          45.45816
-        ],
-        "method": "Feature medieval-murano-san-salvatore in early-medieval.json.",
-        "sourceId": "early-medieval",
-        "featureId": "medieval-murano-san-salvatore"
-      },
-      "sourceIds": [
-        "corner-murano"
-      ]
-    },
-    {
-      "id": "murano-san-cipriano",
-      "name": "San Cipriano, Murano",
-      "c1100": null,
-      "c1160": "yes-c",
-      "evidence": "Monks from Malamocco, land given February 1109, cloister 1111 (Corner).",
-      "locator": {
-        "coordinate": [
-          12.3493,
-          45.45363
-        ],
-        "method": "Feature medieval-murano-san-cipriano in early-medieval.json.",
-        "sourceId": "early-medieval",
-        "featureId": "medieval-murano-san-cipriano"
-      },
-      "sourceIds": [
-        "corner-murano"
-      ]
-    },
-    {
       "id": "murano-santa-maria-degli-angeli",
       "name": "Santa Maria degli Angeli, Murano",
-      "c1100": null,
+      "c1120": null,
       "c1160": "no",
       "evidence": "Marsh given June 1187.",
       "sourceIds": [
@@ -2728,82 +3153,9 @@
       ]
     },
     {
-      "id": "san-servolo",
-      "name": "San Servolo",
-      "c1100": null,
-      "c1160": "yes-c",
-      "evidence": "Monks from 819; nuns of Santi Basso e Leone from February 1109 (Corner).",
-      "locator": {
-        "coordinate": [
-          12.35736,
-          45.41861
-        ],
-        "method": "Island, OSM way 172262441.",
-        "sourceId": "osm-overpass"
-      },
-      "sourceIds": [
-        "corner-san-servolo",
-        "southern-lagoon-note"
-      ]
-    },
-    {
-      "id": "san-clemente",
-      "name": "San Clemente",
-      "c1100": null,
-      "c1160": "yes-c",
-      "evidence": "Pilgrims’ hospice, 1141 (Corner citing Dandolo).",
-      "locator": {
-        "coordinate": [
-          12.33551,
-          45.41077
-        ],
-        "method": "Island, OSM way 23074603.",
-        "sourceId": "osm-overpass"
-      },
-      "sourceIds": [
-        "corner-san-clemente"
-      ]
-    },
-    {
-      "id": "san-secondo",
-      "name": "San Secondo",
-      "c1100": null,
-      "c1160": "yes-c",
-      "evidence": "Church and nunnery of the Baffo, 1034; revenues 7 September 1089 (Corner).",
-      "locator": {
-        "coordinate": [
-          12.30764,
-          45.4512
-        ],
-        "method": "Island, OSM way 23074644.",
-        "sourceId": "osm-overpass"
-      },
-      "sourceIds": [
-        "corner-san-secondo"
-      ]
-    },
-    {
-      "id": "san-giacomo-in-paludo",
-      "name": "San Giacomo in Paludo",
-      "c1100": null,
-      "c1160": "yes-c",
-      "evidence": "1046 (burano-torcello register).",
-      "locator": {
-        "coordinate": [
-          12.37938,
-          45.4695
-        ],
-        "method": "Island, OSM way 23077378.",
-        "sourceId": "osm-overpass"
-      },
-      "sourceIds": [
-        "islands-minor-register"
-      ]
-    },
-    {
       "id": "santo-spirito",
       "name": "Santo Spirito",
-      "c1100": null,
+      "c1120": null,
       "c1160": "unknown",
       "evidence": "Canons from “tempi remoti” (Corner); 1140 in Italian Wikipedia, unsourced.",
       "sourceIds": [
@@ -2814,7 +3166,7 @@
     {
       "id": "sant-elena",
       "name": "Sant’Elena",
-      "c1100": null,
+      "c1120": null,
       "c1160": "unknown",
       "evidence": "Chapel of 1028 in Italian Wikipedia, unsourced; no settlement before 1211 verified.",
       "sourceIds": [
@@ -2825,7 +3177,7 @@
     {
       "id": "san-giorgio-in-alga",
       "name": "San Giorgio in Alga",
-      "c1100": null,
+      "c1120": null,
       "c1160": "no",
       "evidence": "Built by the Gattara and consecrated 27 April 1228 (Corner).",
       "sourceIds": [
@@ -2835,7 +3187,7 @@
     {
       "id": "san-lazzaro",
       "name": "San Lazzaro",
-      "c1100": null,
+      "c1120": null,
       "c1160": "no",
       "evidence": "Hospital 1182.",
       "sourceIds": [
@@ -2845,7 +3197,7 @@
     {
       "id": "sant-adriano-costanziaco",
       "name": "Sant’Adriano di Costanziaco",
-      "c1100": null,
+      "c1120": null,
       "c1160": "unknown",
       "evidence": "Founded c. 1160 (secondary); a nunnery, which the northern-lagoon rule keeps off before c. 1150, and too close to the edition to draw.",
       "sourceIds": [
@@ -2856,32 +3208,116 @@
   ],
   "builtGround": {
     "method": {
-      "en": "Each part extends the c. 1100 ground. Growth comes from the churches the records place before 1160, not from a larger radius: the disc stays 80 m, as at c. 1100. Position is C where a church anchors it; footprint is D.",
-      "it": "Ogni parte estende il terreno del 1100 circa. La crescita viene dalle chiese che i documenti collocano prima del 1160, non da un raggio maggiore: il disco resta di 80 m come intorno al 1100. La posizione è C dove una chiesa la ancora; la sagoma è D."
+      "en": "Each part extends the c. 1120 ground of early-1120.json. Growth comes from the churches the records place between 1120 and 1160, not from a larger radius: the disc stays 80 m. Position is C where a church anchors it; footprint is D.",
+      "it": "Ogni parte estende il terreno del 1120 circa di early-1120.json. La crescita viene dalle chiese che i documenti collocano fra il 1120 e il 1160, non da un raggio maggiore: il disco resta di 80 m. La posizione è C dove una chiesa la ancora; la sagoma è D."
     },
     "parishLocator": {
-      "en": "A church disc is centred on the parish core with the same id in medieval-edges.json or, where none exists, on the locator given on the parish row.",
-      "it": "Il disco di una chiesa è centrato sul nucleo parrocchiale con lo stesso identificativo in medieval-edges.json o, dove manca, sul localizzatore indicato nella riga della parrocchia."
+      "en": "Select the discs by selectedIds, not by status. Every selected row carries a coordinate with its derivation: the parish core of medieval-edges.json, an 1808 parcel centroid, an OpenStreetMap way or a feature of early-medieval.json. Rows with drawn: false get no disc and no volume.",
+      "it": "Selezionare i dischi con selectedIds, non per stato. Ogni riga selezionata ha una coordinata con la sua derivazione: il nucleo parrocchiale di medieval-edges.json, il baricentro di una particella del 1808, una via di OpenStreetMap o un elemento di early-medieval.json. Le righe con drawn: false non hanno né disco né volume."
     },
     "c1160": {
       "parts": [
         {
-          "id": "c1100-ground",
+          "id": "c1120-ground",
           "text": {
-            "en": "All c. 1100 ground: the civitas strip, the 26 discs, the market block and the San Nicolò shore.",
-            "it": "Tutto il terreno del 1100 circa: la fascia della civitas, i 26 dischi, l’isolato del mercato e la riva di San Nicolò."
+            "en": "All c. 1120 ground: the c. 1100 ground less the Luprio salt pans, the 47 discs of c. 1120, the market block with its stall rows and the Gradenigo canal front, the San Silvestro vineyard, the forum and mint locators, and the Castello salt pans.",
+            "it": "Tutto il terreno del 1120 circa: il terreno del 1100 circa meno le saline di Luprio, i 47 dischi del 1120 circa, l’isolato del mercato con le sue file di bancarelle e il fronte sul canale dei Gradenigo, la vigna di San Silvestro, i localizzatori del foro e della zecca e le saline di Castello."
           }
         },
         {
           "id": "church-discs",
           "text": {
-            "en": "Disc of 80 m around each church in the Rialto group whose c. 1160 status is yes, yes-c or probable: 51 churches, against 24 at c. 1100 (26 with Murano and the Lido).",
-            "it": "Disco di 80 m attorno a ogni chiesa del gruppo di Rialto con stato yes, yes-c o probable per il 1160 circa: 51 chiese, contro 24 intorno al 1100 (26 con Murano e il Lido)."
+            "en": "Disc of 80 m around each selected church: the 47 of c. 1120 and 11 more that the records place between 1120 and 1160, 58 in all, 52 of them in the Rialto group.",
+            "it": "Disco di 80 m attorno a ogni chiesa selezionata: le 47 del 1120 circa e altre 11 che i documenti collocano fra il 1120 e il 1160, 58 in tutto, di cui 52 nel gruppo di Rialto."
           },
           "eligibleStatuses": [
             "yes",
             "yes-c",
             "probable"
+          ],
+          "selectBy": "selectedIds",
+          "selectedIds": [
+            "basilica-di-san-marco",
+            "san-teodoro",
+            "santa-maria-zobenigo",
+            "san-gregorio",
+            "san-moise",
+            "san-zulian",
+            "san-zaccaria",
+            "san-lorenzo",
+            "san-severo",
+            "san-pietro-di-castello",
+            "san-bartolomeo",
+            "santi-apostoli",
+            "san-giorgio-maggiore",
+            "san-zan-degola",
+            "murano-santa-maria",
+            "san-stin",
+            "san-giovanni-elemosinario",
+            "san-nicolo-al-lido",
+            "san-benetto",
+            "san-silvestro",
+            "sant-agostin",
+            "santa-maria-formosa",
+            "san-giacomo-di-rialto",
+            "san-cassiano",
+            "santa-maria-mater-domini",
+            "sant-agata-san-boldo",
+            "san-nicolo-dei-mendicoli",
+            "san-salvador",
+            "san-samuele",
+            "santa-ternita",
+            "san-marcuola",
+            "san-toma",
+            "san-stae",
+            "angelo-raffaele",
+            "san-trovaso",
+            "santa-maria-della-carita",
+            "san-provolo",
+            "san-basso",
+            "san-geminiano",
+            "sant-angelo",
+            "san-maurizio",
+            "san-vidal",
+            "sant-agnese",
+            "san-barnaba",
+            "san-basilio",
+            "san-paternian",
+            "san-lio",
+            "santa-croce-di-luprio",
+            "san-cipriano-di-murano",
+            "san-servolo",
+            "san-daniele",
+            "santa-maria-in-broglio",
+            "san-giovanni-grisostomo",
+            "santi-filippo-e-giacomo",
+            "san-matteo-di-rialto",
+            "san-luca",
+            "murano-san-martino",
+            "murano-san-salvatore"
+          ],
+          "notSelected": [
+            "santa-scolastica",
+            "san-secondo",
+            "san-giacomo-in-paludo",
+            "san-clemente"
+          ],
+          "selectNote": {
+            "en": "A status selector would give 62: Santa Scolastica, San Secondo and San Giacomo in Paludo stay held as at c. 1120, and San Clemente is held on the same rule.",
+            "it": "Un selettore per stato ne darebbe 62: Santa Scolastica, San Secondo e San Giacomo in Paludo restano sospese come nel 1120 circa, e San Clemente è sospesa per la stessa regola."
+          },
+          "newAtC1160": [
+            "santa-ternita",
+            "san-stae",
+            "santa-maria-della-carita",
+            "san-daniele",
+            "santa-maria-in-broglio",
+            "san-giovanni-grisostomo",
+            "santi-filippo-e-giacomo",
+            "san-matteo-di-rialto",
+            "san-luca",
+            "murano-san-martino",
+            "murano-san-salvatore"
           ],
           "radiusM": 80,
           "grades": {
@@ -2892,19 +3328,14 @@
         {
           "id": "new-hamlets",
           "text": {
-            "en": "Nine churches stand 90 m or more from the nearest c. 1100 house and found new hamlets on their discs: San Vidal (194 m), San Trovaso (233 m), San Barnaba (91 m), San Basilio (491 m), Angelo Raffaele (543 m), San Nicolò dei Mendicoli (772 m), Santa Maria della Carità (162 m), Santa Ternita (153 m) and San Paternian (90 m). The others extend an existing nucleus. Distances run from each locator to the nearest house centroid in early-settlement-c1100.geojson; San Paternian’s from Campo Manin, which took its site.",
-            "it": "Nove chiese distano 90 m o più dalla casa più vicina del 1100 circa e fondano nuovi abitati sui loro dischi: San Vidal (194 m), San Trovaso (233 m), San Barnaba (91 m), San Basilio (491 m), Angelo Raffaele (543 m), San Nicolò dei Mendicoli (772 m), Santa Maria della Carità (162 m), Santa Ternita (153 m) e San Paternian (90 m). Le altre estendono un nucleo esistente. Distanze misurate da ogni localizzatore al baricentro della casa più vicina in early-settlement-c1100.geojson; per San Paternian da campo Manin, che ne occupò il sito."
+            "en": "A new church whose disc meets no c. 1120 disc on its own bank (centres 160 m or more apart) founds a hamlet at the working density of 14 per ha: Santa Ternita (254 m from San Lorenzo), San Daniele (201 m from San Pietro di Castello) and Santa Maria della Carità (171 m from Sant’Agnese; San Vidal’s disc, 159 m away, is across the Grand Canal). San Salvatore of Murano (177 m from Santa Maria) founds one only where the Murano nucleus of c. 1100 does not hold its ground nearer. The other seven extend the hamlet of the nearest c. 1120 church: San Stae (145 m, Mater Domini), San Giovanni Grisostomo (153 m, Santi Apostoli), San Matteo (102 m, San Giovanni Elemosinario), San Luca (61 m, San Paternian), Santa Maria in Broglio (69 m, San Moisè), Santi Filippo e Giacomo (41 m, San Teodoro) and San Martino of Murano (88 m, Santa Maria). Distances between the locators of this packet.",
+            "it": "Una chiesa nuova il cui disco non incontra alcun disco del 1120 circa sulla stessa riva (centri a 160 m o più) fonda un abitato alla densità di lavoro di 14 per ha: Santa Ternita (254 m da San Lorenzo), San Daniele (201 m da San Pietro di Castello) e Santa Maria della Carità (171 m da Sant’Agnese; il disco di San Vidal, a 159 m, è oltre il Canal Grande). San Salvatore di Murano (177 m da Santa Maria) ne fonda uno solo dove il nucleo di Murano del 1100 circa non tiene il terreno più vicino. Le altre sette estendono l’abitato della chiesa del 1120 circa più vicina: San Stae (145 m, Mater Domini), San Giovanni Grisostomo (153 m, Santi Apostoli), San Matteo (102 m, San Giovanni Elemosinario), San Luca (61 m, San Paternian), Santa Maria in Broglio (69 m, San Moisè), Santi Filippo e Giacomo (41 m, San Teodoro) e San Martino di Murano (88 m, Santa Maria). Distanze fra i localizzatori di questo pacchetto."
           },
           "ids": [
-            "san-vidal",
-            "san-trovaso",
-            "san-barnaba",
-            "san-basilio",
-            "angelo-raffaele",
-            "san-nicolo-dei-mendicoli",
-            "santa-maria-della-carita",
             "santa-ternita",
-            "san-paternian"
+            "san-daniele",
+            "santa-maria-della-carita",
+            "murano-san-salvatore"
           ],
           "grades": {
             "position": "C",
@@ -2914,12 +3345,29 @@
         {
           "id": "rialto-market",
           "text": {
-            "en": "The c. 1100 market block of about 89 × 71 m, its stalls multiplied, and San Matteo at the north end. Dorigo: the market area was recognised during the 12th century between the rio di San Silvestro and the rivus Magadessus.",
-            "it": "L’isolato del mercato del 1100 circa, di circa 89 × 71 m, con le botteghe moltiplicate, e San Matteo all’estremità nord. Dorigo: l’area del mercato si riconobbe nel corso del XII secolo fra il rio di San Silvestro e il rivus Magadessus."
+            "en": "The market block of c. 1100, not moved, with the c. 1100 stall layout and the Gradenigo canal front of 1051 as c. 1050 and c. 1120 define it. San Matteo stands at its own locator, about 84 m north-west of the block: by 1156 the market had spread beyond the block towards the rivus Magadessus (Dorigo), over an extent no source gives. More stalls stood by 1156 than at c. 1100 (“il moltiplicarsi delle stationes”); no source gives their number or rows, so the build keeps the c. 1100 layout and the increase is stated in text only.",
+            "it": "L’isolato del mercato del 1100 circa, non spostato, con la disposizione delle bancarelle del 1100 circa e il fronte sul canale dei Gradenigo del 1051 come lo definiscono il 1050 e il 1120 circa. San Matteo sta al proprio localizzatore, circa 84 m a nord-ovest dell’isolato: entro il 1156 il mercato si era esteso oltre l’isolato verso il rivus Magadessus (Dorigo), su un’estensione che nessuna fonte indica. Nel 1156 le botteghe erano più numerose che nel 1100 circa («il moltiplicarsi delle stationes»); nessuna fonte ne dà il numero o le file, perciò la costruzione mantiene la disposizione del 1100 circa e l’aumento è detto solo nel testo."
           },
           "grades": {
             "position": "C",
             "footprint": "C"
+          }
+        },
+        {
+          "id": "gradenigo-canal-front",
+          "text": {
+            "en": "The Gradenigo canal front of July 1051 at the north end of the market block on the Grand Canal, carried as c. 1050 defines it (research/data/early-1050.json, houses.parameters.c1050.marketCanalFront) and as c. 1120 carries it (record gradenigo-canal-front). No record before 1160 replaces it.",
+            "it": "Il fronte sul canale dei Gradenigo del luglio 1051 all’estremità settentrionale dell’isolato del mercato sul Canal Grande, riportato come lo definisce il 1050 circa (research/data/early-1050.json, houses.parameters.c1050.marketCanalFront) e come lo riporta il 1120 circa (scheda gradenigo-canal-front). Nessun documento anteriore al 1160 lo sostituisce."
+          },
+          "record": "gradenigo-canal-front",
+          "definedIn": "research/data/early-1050.json, houses.parameters.c1050.marketCanalFront",
+          "grades": {
+            "position": "C",
+            "footprint": "C",
+            "height": "C",
+            "roof": "C",
+            "appearance": "C",
+            "date": "B"
           }
         },
         {
@@ -2945,14 +3393,23 @@
           }
         },
         {
+          "id": "castello-salt-pans",
+          "text": {
+            "en": "As at c. 1120: the complex built in 1106 between the rio dell’Arsenal and the rio di Castello, worked until November 1181 at the latest (one complex of 10–15 ha, closed water, outside the San Pietro di Castello disc and, at c. 1160, the San Daniele disc); and, as a separate record with its geometry held, the pans Hocquet records in Castello before August 1046, whose end he does not date.",
+            "it": "Come nel 1120 circa: il complesso costruito nel 1106 tra il rio dell’Arsenal e il rio di Castello, lavorato fino al novembre 1181 al più tardi (un complesso di 10–15 ha, acqua chiusa, fuori dal disco di San Pietro di Castello e, nel 1160 circa, da quello di San Daniele); e, come scheda distinta con la geometria sospesa, le saline che Hocquet registra a Castello prima dell’agosto 1046, di cui non data la fine."
+          },
+          "grades": {
+            "position": "C",
+            "footprint": "D",
+            "date": "C"
+          }
+        },
+        {
           "id": "lagoon",
           "text": {
-            "en": "Murano’s parish groups as at c. 1200; Torcello, Murano and Ammiana otherwise as at c. 1100. New Malamocco is a label only.",
-            "it": "I gruppi parrocchiali di Murano come intorno al 1200; Torcello, Murano e Ammiana per il resto come intorno al 1100. Malamocco nuova è solo un’etichetta."
+            "en": "As at c. 1120: Torcello, Murano, Ammiana and San Servolo, with no houses at San Cipriano or San Servolo; New Malamocco a label only. Murano gains the discs of San Martino and San Salvatore. The c. 1200 groups by Murano’s churches are not carried as such, since Santo Stefano stays unknown as at c. 1120.",
+            "it": "Come nel 1120 circa: Torcello, Murano, Ammiana e San Servolo, senza case a San Cipriano né a San Servolo; Malamocco nuova solo un’etichetta. Murano acquista i dischi di San Martino e San Salvatore. I gruppi del 1200 circa presso le chiese di Murano non sono riportati come tali, perché Santo Stefano resta incerto come nel 1120 circa."
           },
-          "featureRefs": [
-            "medieval-murano-parish-groups"
-          ],
           "grades": {
             "position": "C",
             "footprint": "D"
@@ -2960,8 +3417,8 @@
         }
       ],
       "rest": {
-        "en": "Gardens, vineyards, fishponds and empty plots stay between the houses (San Moisè 1144, San Salvador 1153). No continuous strip from Rialto to San Marco: the Merceria became continuous only in the 13th century, so no chain of buildings each within 25 m of the next joins the civitas to Rialto.",
-        "it": "Orti, vigne, peschiere e lotti vuoti restano fra le case (San Moisè 1144, San Salvador 1153). Nessuna fascia continua da Rialto a San Marco: la Merceria divenne continua solo nel Duecento, perciò nessuna catena di edifici, ciascuno entro 25 m dal successivo, unisce la civitas a Rialto."
+        "en": "The San Silvestro vineyard stays open, as at c. 1120. Gardens, vineyards, fishponds and empty plots stay between the houses (San Moisè 1144, San Salvador 1153). No continuous strip from Rialto to San Marco: no chain of buildings each within 25 m of the next joins the civitas to Rialto. No houses at San Cipriano, at San Servolo, in the market block or in the vineyard.",
+        "it": "La vigna di San Silvestro resta aperta, come nel 1120 circa. Orti, vigne, peschiere e lotti vuoti restano fra le case (San Moisè 1144, San Salvador 1153). Nessuna fascia continua da Rialto a San Marco: nessuna catena di edifici, ciascuno entro 25 m dal successivo, unisce la civitas a Rialto. Nessuna casa a San Cipriano, a San Servolo, nell’isolato del mercato o nella vigna."
       }
     },
     "absentAtC1160": {
@@ -3050,8 +3507,8 @@
     },
     "densityInference": {
       "text": {
-        "en": "No count of houses or people survives for c. 1160. Dorigo reads the small plots of the century as “crescita notevole di popolazione”, but he also finds empty plots, poor shacks and gardens common in its second half. The two pull opposite ways inside a nucleus, so the densities stay those of c. 1100 and the growth is carried by the new church discs.",
-        "it": "Per il 1160 circa non sopravvive alcun conteggio di case o persone. Dorigo legge i piccoli lotti del secolo come «crescita notevole di popolazione», ma trova anche frequenti, nella seconda metà, lotti vuoti, povere baracche e orti. Le due indicazioni vanno in direzioni opposte all’interno di un nucleo, perciò le densità restano quelle del 1100 circa e la crescita è affidata ai nuovi dischi delle chiese."
+        "en": "No count of houses or people survives for c. 1160. Dorigo reads the small plots of the century as “crescita notevole di popolazione”, but he also finds empty plots, poor shacks and gardens common in its second half. The two pull opposite ways inside a nucleus, so the densities stay those of c. 1100 and c. 1120 and the growth is carried by the new church discs.",
+        "it": "Per il 1160 circa non sopravvive alcun conteggio di case o persone. Dorigo legge i piccoli lotti del secolo come «crescita notevole di popolazione», ma trova anche frequenti, nella seconda metà, lotti vuoti, povere baracche e orti. Le due indicazioni vanno in direzioni opposte all’interno di un nucleo, perciò le densità restano quelle del 1100 e del 1120 circa e la crescita è affidata ai nuovi dischi delle chiese."
       },
       "grade": "C for direction (more ground, same density); D for every value."
     },
@@ -3168,9 +3625,27 @@
           ],
           "storeys": 1,
           "grade": "C",
-          "rows": 6,
-          "rowsGrade": "D",
-          "rowsNote": "Four rows at c. 1100; Dorigo’s “moltiplicarsi delle stationes” by 1156 is C for more stalls, the number of rows is D."
+          "layout": "As at c. 1100 and c. 1120: the c. 1100 stall rows of early-settlement-1100.json, unchanged.",
+          "increase": {
+            "en": "Dorigo’s “moltiplicarsi delle stationes” by 1156 supports more stalls than at c. 1100, but no source gives a number or rows. Stated in text only; the build keeps the c. 1100 layout.",
+            "it": "Il «moltiplicarsi delle stationes» di Dorigo entro il 1156 indica più botteghe che nel 1100 circa, ma nessuna fonte ne dà il numero o le file. Detto solo nel testo; la costruzione mantiene la disposizione del 1100 circa."
+          }
+        },
+        "marketCanalFront": {
+          "record": "gradenigo-canal-front",
+          "definedIn": "research/data/early-1050.json, houses.parameters.c1050.marketCanalFront",
+          "text": {
+            "en": "Carried unchanged from c. 1050 and c. 1120: ten stalls, 2.6 × 3.85 m each, 27 m on the Grand Canal at the north end of the block, with one timber upper floor (eaves 2.6 and 5.2 m), shingle at 40°. No record before 1160 dates its removal.",
+            "it": "Riportato invariato dal 1050 e dal 1120 circa: dieci botteghe di 2,6 × 3,85 m ciascuna, 27 m sul Canal Grande all’estremità settentrionale dell’isolato, con un solaio ligneo (gronde a 2,6 e 5,2 m), scandole a 40°. Nessun documento anteriore al 1160 ne data la scomparsa."
+          },
+          "grades": {
+            "position": "C",
+            "footprint": "C",
+            "height": "C",
+            "roof": "C",
+            "appearance": "C",
+            "date": "B"
+          }
         },
         "plot": {
           "text": {
@@ -3188,23 +3663,23 @@
   },
   "terrain": {
     "water": {
-      "en": "The same fit at the year 1160 (scripts/early-sea-levels.mjs). Dorigo puts the 12th-century acme of the marine transgression at its start: Old Metamauco was swallowed around 1110, and the Dandolo house at San Luca was rebuilt on a raised level after 1147.",
-      "it": "La stessa curva all’anno 1160 (scripts/early-sea-levels.mjs). Dorigo pone l’apice della trasgressione marina del XII secolo al suo inizio: l’antica Metamauco fu inghiottita intorno al 1110 e la casa Dandolo a San Luca fu ricostruita su un piano rialzato dopo il 1147."
+      "en": "The sea-level fit at the year 1160 (scripts/early-sea-levels.mjs); no value is set here. Dorigo puts the 12th-century acme of the marine transgression at its start: Old Metamauco was swallowed around 1110, and the Dandolo house at San Luca was rebuilt on a raised level after 1147.",
+      "it": "La curva del livello marino all’anno 1160 (scripts/early-sea-levels.mjs); qui non si fissa alcun valore. Dorigo pone l’apice della trasgressione marina del XII secolo al suo inizio: l’antica Metamauco fu inghiottita intorno al 1110 e la casa Dandolo a San Luca fu ricostruita su un piano rialzato dopo il 1147."
     },
     "changes": [
       {
         "id": "church-disc-fill",
         "text": {
-          "en": "Made ground at +0.45 m where the new discs meet marsh, outside the absent zones.",
-          "it": "Terreno di riporto a +0,45 m dove i nuovi dischi incontrano la barena, fuori dalle zone escluse."
+          "en": "The 11 new discs fill marsh with made ground at +0.45 m where they meet it, outside the absent zones, and fill no open water.",
+          "it": "Gli 11 nuovi dischi colmano la barena con terreno di riporto a +0,45 m dove la incontrano, fuori dalle zone escluse, e non colmano acque aperte."
         },
         "grade": "C position, D outline"
       },
       {
         "id": "luprio-salt-pans",
         "text": {
-          "en": "Remove the Luprio-margin salt-pan complex of c. 1000 and c. 1100: Hocquet, a secondary synthesis, has the salt pans on the Luprio margins only until soon after 1107. Return it to marsh and flats.",
-          "it": "Togliere il complesso di saline del margine di Luprio del 1000 e del 1100 circa: Hocquet, una sintesi secondaria, colloca le saline ai margini di Luprio solo fino a poco dopo il 1107. Restituirlo a barena e velme."
+          "en": "As at c. 1120: the Luprio-margin complex stays removed. Hocquet, a secondary synthesis, has the salt pans on the Luprio margins only until soon after 1107.",
+          "it": "Come nel 1120 circa: il complesso del margine di Luprio resta tolto. Hocquet, una sintesi secondaria, colloca le saline ai margini di Luprio solo fino a poco dopo il 1107."
         },
         "grade": "C date, D outline",
         "sourceIds": [
@@ -3213,16 +3688,49 @@
         ]
       },
       {
-        "id": "castello-salt-pan",
+        "id": "castello-salt-pans-1106",
         "text": {
-          "en": "Keep the salt pan Hocquet has built in 1106 between the rio dell’Arsenal and the rio di Castello and worked until November 1181 at the latest: one complex of about 10–15 ha, as the atlas’s other complexes, closed water, outside the San Pietro di Castello disc and the San Daniele disc of c. 1160. The rio di Castello is taken as the canal of San Pietro, as in the c. 1120 packet (identification C); medieval-edges.json also has a Rio di Castello on the line of the later Via Garibaldi.",
-          "it": "Mantenere la salina che Hocquet fa costruire nel 1106 tra il rio dell’Arsenal e il rio di Castello e lavorare fino al novembre 1181 al più tardi: un complesso di circa 10–15 ha, come gli altri complessi dell’atlante, acqua chiusa, fuori dal disco di San Pietro di Castello e dal disco di San Daniele del 1160 circa. Il rio di Castello è inteso come il canale di San Pietro, come nel pacchetto del 1120 circa (identificazione C); medieval-edges.json ha anche un rio di Castello sul tracciato della futura via Garibaldi."
+          "en": "As at c. 1120: keep the complex Hocquet has built in 1106 between the rio dell’Arsenal and the rio di Castello and worked until November 1181 at the latest; one complex of 10–15 ha, closed water, outside the San Pietro di Castello disc and the San Daniele disc of c. 1160. The rio di Castello is taken as the canal of San Pietro (identification C); medieval-edges.json also has a Rio di Castello on the line of the later Via Garibaldi.",
+          "it": "Come nel 1120 circa: mantenere il complesso che Hocquet fa costruire nel 1106 tra il rio dell’Arsenal e il rio di Castello e lavorare fino al novembre 1181 al più tardi; un complesso di 10–15 ha, acqua chiusa, fuori dal disco di San Pietro di Castello e da quello di San Daniele del 1160 circa. Il rio di Castello è inteso come il canale di San Pietro (identificazione C); medieval-edges.json ha anche un rio di Castello sul tracciato della futura via Garibaldi."
         },
         "grades": {
           "position": "C",
           "footprint": "D",
           "date": "C"
         },
+        "sourceIds": [
+          "hocquet-saline"
+        ]
+      },
+      {
+        "id": "castello-salt-pans-1046",
+        "text": {
+          "en": "As at c. 1120: the salt pans Hocquet records in Castello before August 1046 stay present, since he dates no end for them. Their geometry is held, and they are a separate record from the complex built in 1106.",
+          "it": "Come nel 1120 circa: le saline che Hocquet registra a Castello prima dell’agosto 1046 restano presenti, perché non ne data la fine. La geometria resta sospesa, e sono una scheda distinta dal complesso costruito nel 1106."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "N",
+          "date": "C"
+        },
+        "geometry": "held",
+        "sourceIds": [
+          "hocquet-saline",
+          "early-1120"
+        ]
+      },
+      {
+        "id": "cannaregio-salt-pan",
+        "text": {
+          "en": "Hocquet has the Cannaregio salt pan, on the margin of the canal towards San Secondo, gone only after September 1177, so it stands at c. 1160. Its geometry is held; whether c. 1120 draws it is for the c. 1120 packet.",
+          "it": "Hocquet fa scomparire la salina di Cannaregio, sul margine del canale verso San Secondo, solo dopo il settembre 1177, perciò esiste nel 1160 circa. La geometria resta sospesa; se il 1120 circa la disegni spetta al pacchetto del 1120 circa."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "N",
+          "date": "C"
+        },
+        "geometry": "held",
         "sourceIds": [
           "hocquet-saline"
         ]
@@ -3241,8 +3749,8 @@
       {
         "id": "unchanged",
         "text": {
-          "en": "Rio Batario gap, palace dock, Badoer lake, Piave Vecchia, the Murano salt pans and the lakes and ponds of c. 1100 unchanged. No village ground at New Malamocco.",
-          "it": "Spazio del rio Batario, darsena del palazzo, lago dei Badoer, Piave Vecchia, saline di Murano e laghi e peschiere del 1100 circa invariati. Nessun terreno di villaggio a Malamocco nuova."
+          "en": "As at c. 1120: the Rio Batario gap, the palace dock, the Badoer lake, the Piave Vecchia, the Murano salt pans and the lakes and ponds. No village ground at New Malamocco.",
+          "it": "Come nel 1120 circa: lo spazio del rio Batario, la darsena del palazzo, il lago dei Badoer, la Piave Vecchia, le saline di Murano e i laghi e le peschiere. Nessun terreno di villaggio a Malamocco nuova."
         }
       }
     ]
@@ -3283,6 +3791,10 @@
     {
       "en": "San Lazzaro, San Giorgio in Alga, Santa Maria degli Angeli, the San Lorenzo di Ammiana nunnery, Sant’Adriano, Santi Biagio e Cataldo; any building at Old Metamauco; village ground or house groups at New Malamocco.",
       "it": "San Lazzaro, San Giorgio in Alga, Santa Maria degli Angeli, il monastero femminile di San Lorenzo di Ammiana, Sant’Adriano, Santi Biagio e Cataldo; qualsiasi edificio dell’antica Metamauco; terreno di villaggio o gruppi di case a Malamocco nuova."
+    },
+    {
+      "en": "A disc or volume for Santa Scolastica, San Secondo, San Giacomo in Paludo or San Clemente (held); a moved market block or a prescribed number of new stall rows.",
+      "it": "Un disco o un volume per Santa Scolastica, San Secondo, San Giacomo in Paludo o San Clemente (sospesi); un isolato del mercato spostato o un numero prescritto di nuove file di bancarelle."
     }
   ],
   "continuity": {
@@ -3295,7 +3807,7 @@
       "medieval-san-giorgio-monastic-ground (982)",
       "medieval-olivolo-precinct and Olivolo channel",
       "medieval-murano-donato-ground and channel (999, 1141)",
-      "medieval-murano-parish-groups and the locators of Santo Stefano, San Martino, San Salvatore, San Cipriano",
+      "Murano’s churches of San Martino, San Salvatore and San Cipriano, by their discs and locators",
       "medieval-burano-pievi and medieval-mazzorbo-pieve (1064, 1106, 1151)",
       "medieval-torcello-groups",
       "medieval-brenta-north-course (1143)",
@@ -3321,9 +3833,13 @@
       "the c. 1200 block groups, their tile and masonry shares and the San Samuele campanile (12th century, unresolved within it)"
     ],
     "note": {
-      "en": "The c. 1200 block groups omit San Marcuola and San Nicolò dei Mendicoli as dated after 1200, and San Trovaso as undated; the Annales place all three before 1118.",
-      "it": "I gruppi di isolati del 1200 circa omettono San Marcuola e San Nicolò dei Mendicoli come datati dopo il 1200, e San Trovaso come non datato; gli Annales li collocano tutti e tre prima del 1118."
-    }
+      "en": "The c. 1200 block groups omit San Marcuola and San Nicolò dei Mendicoli as dated after 1200, and San Trovaso as undated; the Annales place all three before 1118. c. 1120 already draws all three.",
+      "it": "I gruppi di isolati del 1200 circa omettono San Marcuola e San Nicolò dei Mendicoli come datati dopo il 1200, e San Trovaso come non datato; gli Annales li collocano tutti e tre prima del 1118. Il 1120 circa li disegna già tutti e tre."
+    },
+    "heldAtC1160": [
+      "medieval-murano-santo-stefano and medieval-murano-parish-groups as drawn at c. 1200: Santo Stefano stays unknown, as at c. 1120 (Corner’s date without a record)",
+      "Santa Scolastica, San Secondo, San Giacomo in Paludo and San Clemente: yes or yes-c, held as at c. 1120"
+    ]
   },
   "c1200Endpoint": {
     "c1100": {
@@ -3349,16 +3865,20 @@
     },
     "c1160Indicative": {
       "text": {
-        "en": "Indicative only (D), for the builder to replace with the computed counts: the c. 1100 nuclei keep their 1,837 households; nine new hamlets of 1–2 ha each at 14 per ha add about 125–250; the discs that extend existing nuclei add less than that again. The archipelago would draw roughly 2,000–2,500 households, between c. 1100 and the c. 1200 block groups.",
-        "it": "Solo indicativo (D), da sostituire con i conteggi calcolati: i nuclei del 1100 circa mantengono i loro 1.837 nuclei familiari; nove nuovi abitati di 1–2 ha ciascuno a 14 per ha ne aggiungono circa 125–250; i dischi che estendono nuclei esistenti aggiungono meno di altrettanto. L’arcipelago conterebbe circa 2.000–2.500 nuclei familiari, fra il 1100 circa e i gruppi di isolati del 1200 circa."
+        "en": "Indicative only (D), for the builder to replace with the computed counts: c. 1160 adds to the c. 1120 total three new hamlets of 1–2 ha each at 14 per ha (about 40–85 households), a fourth on Murano only if its ground is free, and less than that again on the seven extension discs. On the c. 1100 base of 1,837 households and c. 1120’s 21 new discs, the archipelago would draw roughly 2,000–2,500 households, between c. 1100 and the c. 1200 block groups.",
+        "it": "Solo indicativo (D), da sostituire con i conteggi calcolati: il 1160 circa aggiunge al totale del 1120 circa tre nuovi abitati di 1–2 ha ciascuno a 14 per ha (circa 40–85 nuclei familiari), un quarto a Murano solo se il terreno è libero, e meno di altrettanto sui sette dischi di estensione. Sulla base dei 1.837 nuclei del 1100 circa e dei 21 nuovi dischi del 1120 circa, l’arcipelago conterebbe circa 2.000–2.500 nuclei familiari, fra il 1100 circa e i gruppi di isolati del 1200 circa."
       },
       "grade": "D"
     },
     "sourceIds": [
       "early-settlement-c1100",
       "blocks-c1200",
-      "medieval-blocks-summary"
-    ]
+      "medieval-blocks-summary",
+      "early-1120"
+    ],
+    "c1120": {
+      "note": "Draws the 26 nuclei of c. 1100 plus the hamlets on its 21 new discs; its counts come from the c. 1120 build."
+    }
   },
   "editionNotes": {
     "c1160": {
@@ -3442,6 +3962,24 @@
         "en": "No dated record read places New Malamocco’s houses before c. 1200; the 1107 date rests on Italian Wikipedia and secondary accounts.",
         "it": "Nessun documento datato letto colloca le case di Malamocco nuova prima del 1200 circa; la data del 1107 si basa su Wikipedia in italiano e su resoconti secondari."
       }
+    },
+    {
+      "id": "market-extent-1156",
+      "text": {
+        "en": "How far the market had spread beyond the c. 1100 block towards the rivus Magadessus by 1156, and how many stalls stood then.",
+        "it": "Fin dove il mercato si fosse esteso oltre l’isolato del 1100 circa verso il rivus Magadessus entro il 1156, e quante botteghe vi fossero allora."
+      }
+    },
+    {
+      "id": "san-geminiano-side",
+      "text": {
+        "en": "Whether the old San Geminiano stood east of the rio Batario, as the c. 1120 note says, or beyond it to the west, as this packet reads its sources.",
+        "it": "Se l’antico San Geminiano sorgesse a est del rio Batario, come dice la nota del 1120 circa, o oltre il rio a ovest, come questo pacchetto legge le sue fonti."
+      }
     }
-  ]
+  ],
+  "baseline": {
+    "en": "c. 1120 (research/data/early-1120.json). Every church, settlement and terrain decision of c. 1120 carries forward, held sites included, unless a dated record of 1120–1160 changes it. Parish rows keep the c. 1120 status beside the c. 1160 one.",
+    "it": "Il 1120 circa (research/data/early-1120.json). Ogni decisione del 1120 circa su chiese, insediamenti e terreno prosegue, compresi i siti sospesi, salvo che un documento datato del 1120–1160 la cambi. Le righe delle parrocchie riportano lo stato del 1120 circa accanto a quello del 1160 circa."
+  }
 }

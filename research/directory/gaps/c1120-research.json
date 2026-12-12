@@ -85,12 +85,12 @@
     ],
     "status": "contested",
     "text": {
-      "en": "c. 1120 draws the Torcello campanile and Santa Fosca in their c. 1200 forms at date C. The campanile’s 11th-century date rests on the regional record after Lorenzetti (1939), which dates no stage separately; Santa Fosca’s rests on Lorenzoni’s proposal of the first half of the 11th century, against a traditional 12th-century date that no source read in the atlas supports. The same datings put both before 1100, yet c. 1100 leaves them out.",
-      "it": "Il 1120 circa disegna il campanile di Torcello e Santa Fosca nelle forme del 1200 con data C. La datazione all’XI secolo del campanile si fonda sulla scheda regionale dopo Lorenzetti (1939), che non data le singole fasi; quella di Santa Fosca sulla proposta di Lorenzoni per la prima metà dell’XI secolo, contro una datazione tradizionale al XII secolo che nessuna fonte letta nell’atlante sostiene. Le stesse datazioni li collocano entrambi prima del 1100, eppure il 1100 circa li esclude."
+      "en": "c. 1120 draws the Torcello campanile and Santa Fosca in their c. 1200 forms at date C. The campanile’s 11th-century date rests on the regional record after Lorenzetti (1939), which dates no stage separately; Santa Fosca’s rests on Lorenzoni’s proposal of the first half of the 11th century, against a traditional 12th-century date that no source read in the atlas supports. The same datings put both before 1100; c. 1100 leaves them out, and a later continuity PR adds both to c. 1100 so that the default is the same from c. 1100 on. The later date stays the switchable alternative.",
+      "it": "Il 1120 circa disegna il campanile di Torcello e Santa Fosca nelle forme del 1200 con data C. La datazione all’XI secolo del campanile si fonda sulla scheda regionale dopo Lorenzetti (1939), che non data le singole fasi; quella di Santa Fosca sulla proposta di Lorenzoni per la prima metà dell’XI secolo, contro una datazione tradizionale al XII secolo che nessuna fonte letta nell’atlante sostiene. Le stesse datazioni li collocano entrambi prima del 1100; il 1100 circa li esclude, e una successiva PR di continuità li aggiunge al 1100 perché il predefinito sia lo stesso dal 1100 in poi. La datazione più tarda resta l’alternativa selezionabile."
     },
     "settle": {
-      "en": "A fabric study or dated record of the campanile and of Santa Fosca, and a decision on whether c. 1100 shows them.",
-      "it": "Uno studio delle murature o una fonte datata del campanile e di Santa Fosca, e una decisione sulla loro presenza nel 1100 circa."
+      "en": "A fabric study or dated record of the campanile and of Santa Fosca.",
+      "it": "Uno studio delle murature o una fonte datata del campanile e di Santa Fosca."
     },
     "notes": [
       "research/notes/early/early-1120.md",
@@ -127,8 +127,8 @@
     ],
     "status": "source",
     "text": {
-      "en": "Hocquet dates a salt pan between the rio dell’Arsenal and the rio di Castello to 1106–1181 and the end of the Luprio salt pans to soon after 1107. The c. 1120 terrain adds one complex in Castello and removes the Luprio one, but the Castello complex’s size is the atlas’s usual 10–15 ha and its rio di Castello is taken as the canal of San Pietro.",
-      "it": "Hocquet data una salina tra il rio dell’Arsenal e il rio di Castello al 1106–1181 e la fine delle saline di Luprio a poco dopo il 1107. Il terreno del 1120 circa aggiunge un complesso a Castello e toglie quello di Luprio, ma l’estensione del complesso di Castello è quella consueta dell’atlante di 10–15 ha e il rio di Castello è inteso come il canale di San Pietro."
+      "en": "Hocquet dates a salt pan between the rio dell’Arsenal and the rio di Castello to 1106–1181 and the end of the Luprio salt pans to soon after 1107. The c. 1120 terrain adds the 1106 complex in Castello, keeps the separate pans Hocquet records in Castello before August 1046 present with their geometry held, and removes the Luprio complex, but the Castello complex’s size is the atlas’s usual 10–15 ha and its rio di Castello is taken as the canal of San Pietro.",
+      "it": "Hocquet data una salina tra il rio dell’Arsenal e il rio di Castello al 1106–1181 e la fine delle saline di Luprio a poco dopo il 1107. Il terreno del 1120 circa aggiunge il complesso del 1106 a Castello, mantiene presenti con geometria sospesa le saline distinte che Hocquet registra a Castello prima dell’agosto 1046 e toglie il complesso di Luprio, ma l’estensione del complesso di Castello è quella consueta dell’atlante di 10–15 ha e il rio di Castello è inteso come il canale di San Pietro."
     },
     "settle": {
       "en": "The deeds behind Hocquet’s note 9, which may give the salt pan’s bounds and name the rio.",

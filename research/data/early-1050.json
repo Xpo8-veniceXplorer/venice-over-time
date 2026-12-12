@@ -201,6 +201,11 @@
       "title": "Italian Wikipedia, ‘Chiesa di San Teodoro (Venezia)’",
       "url": "https://it.wikipedia.org/wiki/Chiesa_di_San_Teodoro_(Venezia)",
       "access": "Coordinates read through the Wikipedia API, 9 December 2026. They locate the present church, not the early one."
+    },
+    "hocquet-1992": {
+      "title": "Jean-Claude Hocquet, ‘Le saline’, in Storia di Venezia I (Treccani, 1992)",
+      "url": "https://www.treccani.it/enciclopedia/le-saline_(Storia-di-Venezia)/",
+      "access": "Full text read online, 12 December 2026: section 1 and notes 8–9 (Hocquet, ‘Histoire et cartographie’, 1970, pp. 568–569)."
     }
   },
   "anchors": [
@@ -406,6 +411,22 @@
       "note": "A grant of marsh, not a dated building."
     },
     {
+      "id": "castello-salt-pans-1046",
+      "label": {
+        "en": "Salt pans at Castello, already present before August 1046",
+        "it": "Saline a Castello, già esistenti prima dell’agosto 1046"
+      },
+      "earliest": null,
+      "latest": 1046,
+      "primaryRecord": "A record of August 1046, not identified in the text read",
+      "sourceIds": [
+        "hocquet-1992"
+      ],
+      "grade": "C",
+      "secondaryOnly": true,
+      "note": "Hocquet: ‘esistevano già delle saline a Castello prima dell’agosto del 1046’; a further salt-pan complex between the rio dell’Arsenal and the rio di Castello was built in 1106 and used until November 1181 at the latest. He locates the earlier pans no more closely than Castello."
+    },
+    {
       "id": "deed-1048",
       "label": {
         "en": "Deed with masonry",
@@ -438,6 +459,23 @@
       "grade": "B",
       "secondaryOnly": false,
       "note": "Solarii with stalls on the Rialto canal, 78 feet of frontage in two shares (58½ and 19½), against the rio of San Giovanni Confessore and the stalls of the heirs of Stefano Aurio; a common calle 3½ feet wide and a main common calle beside Pietro's garden; butchers' stalls with empty ground to the canal kept undivided; a vineyard on Murano; a place in the church of San Giovanni, in the scuola of Santa Maria. Earliest record of San Giovanni Elemosinario."
+    },
+    {
+      "id": "castello-salt-pans-1106",
+      "label": {
+        "en": "Salt-pan complex built between the rio dell’Arsenal and the rio di Castello",
+        "it": "Fondamento di saline costruito tra il rio dell’Arsenal e il rio di Castello"
+      },
+      "earliest": 1106,
+      "latest": 1106,
+      "primaryRecord": null,
+      "sourceIds": [
+        "hocquet-1992"
+      ],
+      "grade": "C",
+      "secondaryOnly": true,
+      "afterWindow": true,
+      "note": "Used until November 1181 at the latest. Not at c. 1050."
     },
     {
       "id": "san-nicolo-lido",
@@ -2149,47 +2187,54 @@
   "houses": {
     "deeds": {
       "total": 57,
-      "throughJuly1051": {
-        "upperFloor": {
-          "years": [
-            1013,
-            1038
-          ],
-          "note": "Dorigo's four upper-floor deeds before 1100 are 1013, 1038, 1069 and 1070. The solarii with stalls of July 1051 are a separate case (see houses.parameters.c1050.marketCanalFront)."
-        },
-        "masonry": {
-          "years": [
-            1038,
-            1048
-          ],
-          "note": "Dorigo's three masonry deeds before 1100 are 1038, 1048 and 1086. None before 1038."
-        },
-        "well": {
-          "years": [
-            1038
-          ]
-        }
+      "upperFloor": {
+        "count": 4,
+        "years": [
+          1013,
+          1038,
+          1069,
+          1070
+        ]
+      },
+      "masonry": {
+        "count": 3,
+        "years": [
+          1038,
+          1048,
+          1086
+        ]
       },
       "sourceIds": [
         "dorigo-1995",
         "baracchi-1873"
       ],
-      "grade": "B"
-    },
-    "badoerHouse1038": {
-      "text": {
-        "en": "The house the Badoer cousins Orso and Truno divide at San Stin on 24 April 1038: masonry walls (muro), a heated room (caminata), a portico, an arch (arco) with a boundary stone at its head, a vault with a kitchen and a heated room, an upper floor (solario) with a heated room above, a boathouse (cavanna), a court with a well, its head and curb, an oven and a flour store, a foundation on the main public rio and a common mooring for their boats. A strip 9 feet wide stays unbuilt to keep the light of Truno's father's house; bridges may be built at the head of the rio and a latrine on it. Their water mill and its lake are shared, with vineyards on the Lido Albo and the Lido Bovense.",
-        "it": "La casa che i cugini Badoer Orso e Truno si dividono a San Stin il 24 aprile 1038: muri (muro), una stanza riscaldata (caminata), un portico, un arco con un termine al suo capo, una volta con cucina e stanza riscaldata, un piano superiore (solario) con una stanza riscaldata, una cavana, una corte con pozzo, puteale e vera, forno e farinaio, una fondamenta sul rio maggiore pubblico e un approdo comune per le loro barche. Una striscia larga 9 piedi resta libera per non togliere luce alla casa del padre di Truno; si possono fare ponti al capo del rio e una latrina sul rio. Il mulino ad acqua e il suo lago sono in comune, con vigne sul lido Albo e sul lido Bovense."
-      },
-      "model": {
-        "en": "One masonry domus maior of the San Stin hamlet stands for it: position C (the parish), footprint, height and roof D. Its features go in the reader text.",
-        "it": "Una domus maior in muratura dell’abitato di San Stin la rappresenta: posizione C (la parrocchia), sagoma, altezza e copertura D. Le sue caratteristiche vanno nel testo per il lettore."
-      },
-      "sourceIds": [
-        "baracchi-1873",
-        "dorigo-1995"
-      ],
-      "grade": "B for the record; C for the position"
+      "grade": "B",
+      "byJuly1051": {
+        "upperFloor": {
+          "count": 2,
+          "years": [
+            1013,
+            1038
+          ]
+        },
+        "masonry": {
+          "count": 2,
+          "years": [
+            1038,
+            1048
+          ]
+        },
+        "well": {
+          "count": 1,
+          "years": [
+            1038
+          ]
+        },
+        "note": {
+          "en": "Dorigo’s deeds dated before the window closes. The solarii with stalls of July 1051 are drawn as the market canal front (marketStallsM), not counted here.",
+          "it": "Gli atti di Dorigo datati prima della chiusura della finestra. I solarii con botteghe del luglio 1051 sono disegnati come fronte del mercato sul canale (marketStallsM), non contati qui."
+        }
+      }
     },
     "typeHouse": {
       "text": {
@@ -2201,154 +2246,101 @@
       ],
       "grade": "A for the plan"
     },
+    "densityInference": {
+      "text": {
+        "en": "Conditional: if the 300 houses burned in 976 stood in the selected strip, about 600 m long and 150–250 m deep (9–15 ha), the density was 20–35 houses per ha. The chronicle gives neither the boundary nor the depth of the burned ground.",
+        "it": "Condizionale: se le trecento case bruciate nel 976 sorgevano nella fascia scelta, lunga circa 600 m e profonda 150–250 m (9–15 ha), la densità era di 20–35 case per ettaro. La cronaca non indica né il limite né la profondità dell’area bruciata."
+      },
+      "conditionalOn": "builtGround.c1050.parts.c1000-ground",
+      "grade": "C (the count of 300); D (the extent, which is conjectural, and the depth). The derived density is D.",
+      "note": {
+        "en": "The civitas keeps its c. 1000 extent and households at c. 1050, so the inference of c. 1000 stands; the c. 1000 build drew the strip at 25–40 per ha (33.4 drawn).",
+        "it": "La civitas mantiene al 1050 circa l’estensione e i nuclei familiari del 1000 circa, perciò l’inferenza del 1000 circa resta valida; la costruzione del 1000 circa ha disegnato la fascia a 25–40 per ha (33,4 disegnati)."
+      }
+    },
     "parameters": {
       "c1050": {
-        "archipelagoHouseholds": {
-          "value": 1796,
-          "grade": "D",
-          "rule": {
-            "en": "The sum of the nuclei: the c. 1000 settlement as drawn (1,805), with the Rialto Nova hamlet reduced to the ground outside the market block at its c. 1000 density, and a new hamlet at San Stin. The builder's sum governs; about 1,796 by this packet's estimate.",
-            "it": "La somma dei nuclei: l’insediamento del 1000 circa come disegnato (1.805), con l’abitato di Rialto Nova ridotto al terreno fuori dall’isolato del mercato alla sua densità del 1000 circa, e un nuovo abitato a San Stin. Vale la somma del generatore; circa 1.796 secondo la stima di questo pacchetto."
-          },
-          "reason": {
-            "en": "No count of people or houses exists between the tithe list of 994–1008 and 1051, and no record dates a change of density. The deeds of 1038 and 1051 describe estates with courts, gardens, vineyards, a mill lake and empty plots.",
-            "it": "Nessun conteggio di persone o case esiste tra l’elenco delle decime del 994–1008 e il 1051, e nessuna fonte data un cambiamento di densità. Gli atti del 1038 e del 1051 descrivono proprietà con corti, orti, vigne, un lago da mulino e terreni vacui."
-          },
-          "sourceIds": [
-            "settlement-1000",
-            "early-settlement",
-            "castagnetti-1992",
-            "baracchi-1873"
-          ]
-        },
-        "nuclei": [
-          {
-            "id": "civitas-strip",
-            "c1000": 450,
-            "c1050": 450,
-            "c1100": 530,
-            "rule": {
-              "en": "Unchanged: 450 at 33.4 per ha on 13.5 ha, in planned rows. The c. 1100 rise follows that packet's higher density range, not a dated record.",
-              "it": "Invariato: 450 a 33,4 per ha su 13,5 ha, in file pianificate. L’aumento del 1100 circa segue l’intervallo di densità più alto di quel pacchetto, non una fonte datata."
-            },
-            "grade": "D"
-          },
-          {
-            "id": "rialto-nova",
-            "c1000": 80,
-            "c1050": 65,
-            "c1100": 56,
-            "rule": {
-              "en": "Loses the market block of 1051 and keeps its c. 1000 density of 22.9 per ha on the ground left: about 65.",
-              "it": "Perde l’isolato del mercato del 1051 e mantiene la densità del 1000 circa di 22,9 per ha sul terreno che resta: circa 65."
-            },
-            "grade": "D"
-          },
-          {
-            "id": "san-stin",
-            "c1000": null,
-            "c1050": 6,
-            "c1050Range": [
-              4,
-              8
-            ],
-            "c1100": 10,
-            "rule": {
-              "en": "New: the ground of its 60 m disc that no older hamlet holds, at 14 per ha (8–20), the density c. 1100 gives the same hamlet: about 6. The deed of 1038 names seven people with houses or land there (the cousins Orso and Truno Badoer, Truno's father, Marino Heliadi, Leo Mauro, Giovanni de Lino, the priest Domenico Mauro), a check graded C.",
-              "it": "Nuovo: il terreno del suo disco di 60 m che nessun abitato più antico occupa, a 14 per ha (8–20), la densità che il 1100 circa dà allo stesso abitato: circa 6. L’atto del 1038 vi nomina sette persone con case o terre (i cugini Orso e Truno Badoer, il padre di Truno, Marino Heliadi, Leo Mauro, Giovanni de Lino, il prete Domenico Mauro), una verifica di grado C."
-            },
-            "grade": "D",
-            "coordinate": [
-              12.32697,
-              45.438
-            ],
-            "coordinateSourceId": "medieval-edges"
-          },
-          {
-            "id": "other-nuclei",
-            "rule": {
-              "en": "Every other hamlet, Torcello, Murano and Ammiana as drawn at c. 1000. Ground the discs add stays yards and gardens.",
-              "it": "Ogni altro abitato, Torcello, Murano e Ammiana come disegnati al 1000 circa. Il terreno aggiunto dai dischi resta corti e orti."
-            },
-            "grade": "D"
-          }
-        ],
-        "noHamletYet": [
-          "san-benetto"
-        ],
         "ordinaryFootprintM": {
+          "min": [
+            4.5,
+            8
+          ],
+          "max": [
+            6,
+            12
+          ],
           "type": [
             5,
             9
           ],
-          "drawn": "as c1000",
-          "grade": {
-            "type": "C",
-            "drawn": "D"
+          "grade": "D",
+          "working": {
+            "drawnWidths": [
+              4.5,
+              5,
+              5.5
+            ],
+            "drawnLengths": [
+              8,
+              9,
+              10
+            ],
+            "as": "c1000"
           },
           "reason": {
-            "en": "As drawn at c. 1000. No record between 1000 and 1051 changes the ordinary house; c. 1100 draws 4.5–5 × 8–10 m from its packet, a change of source table.",
-            "it": "Come disegnata al 1000 circa. Nessuna fonte tra il 1000 e il 1051 cambia la casa ordinaria; il 1100 circa disegna 4,5–5 × 8–10 m dal suo pacchetto, un cambio di tabella, non di evidenza."
+            "en": "The range and drawn sizes the c. 1000 build used (houseFootprintM in early-settlement.json). No record between 1000 and 1051 changes the ordinary house; c. 1100 draws 4.5–5 × 8–10 m from its packet, a change of source table, not of evidence.",
+            "it": "L’intervallo e le misure disegnate usati dalla costruzione del 1000 circa (houseFootprintM in early-settlement.json). Nessuna fonte tra il 1000 e il 1051 cambia la casa ordinaria; il 1100 circa disegna 4,5–5 × 8–10 m dal suo pacchetto, un cambio di tabella, non di evidenza."
           }
         },
-        "eavesM": {
-          "oneStorey": [
-            2.0,
-            2.8
+        "domusMaiorFootprintM": {
+          "min": [
+            8,
+            15
           ],
-          "twoLevel": {
-            "value": 5.0,
-            "range": [
-              4.5,
-              5.5
-            ]
+          "max": [
+            12,
+            20
+          ],
+          "storeys": 2,
+          "grade": "D",
+          "working": {
+            "footprintM": [
+              8,
+              15
+            ],
+            "drawnEavesM": 5.5,
+            "walls": [
+              "reused-roman-brick"
+            ],
+            "roof": "shingle"
           },
-          "domusMaior": 5.5,
-          "grade": "D"
-        },
-        "buildingsPerHousehold": {
-          "value": 2,
-          "range": [
-            1.5,
-            2.5
-          ],
-          "grade": "D"
+          "reason": {
+            "en": "Every masonry house is a two-level domus maior drawn at 8 × 15 m, the smallest of the range, as at c. 1100, with walls of reused Roman brick only: the atlas’s altinella brick starts in 1100.",
+            "it": "Ogni casa in muratura è una domus maior su due livelli disegnata a 8 × 15 m, la misura minima dell’intervallo, come al 1100 circa, con muri solo di laterizi romani di reimpiego: l’altinella dell’atlante inizia nel 1100."
+          }
         },
         "upperFloorSharePct": {
-          "value": 7.5,
-          "range": [
+          "value": [
             5,
             10
           ],
-          "footprintM": [
-            5,
-            9
-          ],
           "grade": "D",
           "directionGrade": "C",
+          "working": 7.5,
           "reason": {
             "en": "As at c. 1000. The dated upper floors before July 1051 are those of 1013 and 1038.",
             "it": "Come al 1000 circa. I piani superiori datati prima del luglio 1051 sono quelli del 1013 e del 1038."
           }
         },
         "masonrySharePct": {
-          "value": 3,
-          "range": [
+          "value": [
             2,
             5
           ],
-          "subsetOf": "upperFloorSharePct",
-          "footprintM": [
-            8,
-            15
-          ],
-          "storeys": 2,
-          "walls": [
-            "reused-roman-brick"
-          ],
           "grade": "D",
           "directionGrade": "C",
-          "materialGrade": "C",
+          "working": 3,
+          "note": "A subset of the upper-floor share; plus churches and the castle.",
           "reason": {
             "en": "Masonry first appears in deeds in 1038 and again in 1048, so c. 1050 is the first edition with masonry houses. The share takes the c. 1000 packet's range of 2–5%, which the c. 1000 build could not use because no masonry deed predates 1038. All are two-level domus maiores of 8 × 15 m, as at c. 1100; one stands at San Stin. Walls of reused Roman brick and stone only: Dorigo finds the oldest walls rich in Roman bricks, and the atlas's altinella brick starts in 1100.",
             "it": "La muratura compare negli atti nel 1038 e di nuovo nel 1048, perciò il 1050 circa è la prima edizione con case in muratura. La quota prende l’intervallo del pacchetto del 1000 circa, 2–5%, che la costruzione del 1000 circa non poteva usare perché nessun atto con muratura è anteriore al 1038. Sono tutte domus maiores su due livelli di 8 × 15 m, come al 1100 circa; una sorge a San Stin. Muri solo di laterizi romani di reimpiego e pietra: Dorigo trova le murature più antiche ricche di laterizi romani, e l’altinella dell’atlante inizia nel 1100."
@@ -2359,21 +2351,38 @@
             "period-appearance"
           ]
         },
+        "eavesM": {
+          "oneStorey": [
+            2.0,
+            2.8
+          ],
+          "twoStorey": [
+            4.5,
+            5.5
+          ],
+          "grade": "D",
+          "working": {
+            "oneStorey": [
+              2.2,
+              2.4,
+              2.6
+            ],
+            "twoStorey": 5.0,
+            "domusMaior": 5.5
+          },
+          "reason": {
+            "en": "The ranges and drawn eaves of the c. 1000 build (storeys and elite in early-settlement.json); the masonry domus maior takes 5.5 m, as at c. 1100.",
+            "it": "Gli intervalli e le gronde disegnate della costruzione del 1000 circa (storeys ed elite in early-settlement.json); la domus maior in muratura prende 5,5 m, come al 1100 circa."
+          }
+        },
         "roof": {
           "materials": [
-            "reed-thatch",
             "straw-thatch",
+            "reed-thatch",
             "shingle"
           ],
-          "thatchSharePct": {
-            "value": 90,
-            "range": [
-              85,
-              95
-            ]
-          },
-          "shingleOn": "two-level and masonry houses and 6% of the other buildings",
           "tilesOnHouses": false,
+          "shinglesOnMasonry": true,
           "pitchDeg": {
             "thatch": 50,
             "thatchRange": [
@@ -2384,9 +2393,13 @@
           },
           "grade": {
             "material": "C",
-            "shares": "D",
             "pitchThatch": "C",
             "pitchShingle": "D"
+          },
+          "working": {
+            "shingleSharePct": 6,
+            "shingleOn": "two-level and masonry houses and 6% of the other buildings",
+            "thatchSharePct": 90
           },
           "reason": {
             "en": "As at c. 1000 and c. 1100. No clay tile on any house: the tile kiln is first recorded in 1197.",
@@ -2394,66 +2407,56 @@
           }
         },
         "densityPerHa": {
-          "civitas": {
-            "value": 33.4
+          "civitas": [
+            25,
+            40
+          ],
+          "hamletsAndRialto": [
+            12,
+            25
+          ],
+          "grade": {
+            "civitas": "D",
+            "hamlets": "D"
           },
-          "hamlets": {
-            "drawn": [
-              17,
-              25
-            ],
-            "range": [
-              12,
-              25
-            ]
+          "civitasConditionalOn": "houses.densityInference",
+          "working": {
+            "civitas": 33.4,
+            "hamlets": "as drawn at c. 1000",
+            "sanStin": 14
           },
-          "sanStin": {
-            "value": 14,
-            "range": [
-              8,
-              20
-            ]
-          },
-          "grade": "D",
           "reason": {
-            "en": "The c. 1000 densities as drawn; San Stin at the density c. 1100 gives it.",
-            "it": "Le densità del 1000 circa come disegnate; San Stin alla densità che gli dà il 1100 circa."
+            "en": "The c. 1000 ranges and densities as drawn; San Stin at 14 per ha, the density c. 1100 gives the same hamlet.",
+            "it": "Gli intervalli e le densità del 1000 circa come disegnati; San Stin a 14 per ha, la densità che il 1100 circa dà allo stesso abitato."
           }
         },
-        "frontageM": {
-          "hamlets": {
-            "value": 9,
-            "range": [
-              8,
-              10
-            ]
-          },
-          "civitasRows": {
-            "value": 7,
-            "range": [
-              6,
-              8
-            ]
-          },
-          "grade": "D"
-        },
-        "plot": {
-          "text": {
-            "en": "One front on the Canal or a rio, the house at the front with a portico, court and well behind, gardens and vineyards beyond, private calli on a long side, corner markers.",
-            "it": "Un fronte sul Canale o su un rio, la casa sul fronte con portico, corte e pozzo dietro, orti e vigne oltre, calli private su un lato lungo, termini agli angoli."
-          },
+        "marketStallsM": {
+          "width": [
+            2.4,
+            2.8
+          ],
+          "length": [
+            3.5,
+            4.2
+          ],
+          "storeys": 2,
           "grade": "C",
-          "sourceIds": [
-            "baracchi-1873",
-            "dorigo-1995"
-          ]
-        },
-        "waterAndYards": {
-          "text": {
-            "en": "As at c. 1000: a boat for every 1.5 households, a reed fish fence for every 15, a garden for each and a pen for every 8; 25 boats under way and 8 ships round Rialto, 15 and 5 at Torcello.",
-            "it": "Come al 1000 circa: una barca ogni 1,5 nuclei familiari, una peschiera di canne ogni 15, un orto per ciascuno e un recinto ogni 8; 25 barche in navigazione e 8 navi attorno a Rialto, 15 e 5 a Torcello."
+          "working": {
+            "count": 10,
+            "countRange": [
+              9,
+              11
+            ],
+            "width": 2.6,
+            "length": 3.85,
+            "groundEavesM": 2.6,
+            "eavesM": 5.2,
+            "frontageM": 27.1
           },
-          "grade": "D"
+          "reason": {
+            "en": "The Gradenigo canal front of July 1051: stalls of Dorigo’s statio with one timber upper floor, the deed’s solarii (storeys 2). Detail in marketCanalFront.",
+            "it": "Il fronte Gradenigo sul canale del luglio 1051: botteghe della statio di Dorigo con un piano superiore ligneo, i solarii dell’atto (storeys 2). Dettagli in marketCanalFront."
+          }
         },
         "marketCanalFront": {
           "text": {
@@ -2547,6 +2550,454 @@
     "materials": {
       "en": "As for c. 1000 (research/data/early-settlement.json), with reused-roman-brick on the masonry houses. altinella-brick and marble start in 1100 and clay-roof-tile in 1197 in research/data/period-appearance.json, so none appears at c. 1050.",
       "it": "Come per il 1000 circa (research/data/early-settlement.json), con reused-roman-brick sulle case in muratura. In research/data/period-appearance.json altinella-brick e marble iniziano nel 1100 e clay-roof-tile nel 1197, perciò nessuno compare al 1050 circa."
+    },
+    "badoerHouse1038": {
+      "text": {
+        "en": "The house the Badoer cousins Orso and Truno divide at San Stin on 24 April 1038: masonry walls (muro), a heated room (caminata), a portico, an arch (arco) with a boundary stone at its head, a vault with a kitchen and a heated room, an upper floor (solario) with a heated room above, a boathouse (cavanna), a court with a well, its head and curb, an oven and a flour store, a foundation on the main public rio and a common mooring for their boats. A strip 9 feet wide stays unbuilt to keep the light of Truno's father's house; bridges may be built at the head of the rio and a latrine on it. Their water mill and its lake are shared, with vineyards on the Lido Albo and the Lido Bovense.",
+        "it": "La casa che i cugini Badoer Orso e Truno si dividono a San Stin il 24 aprile 1038: muri (muro), una stanza riscaldata (caminata), un portico, un arco con un termine al suo capo, una volta con cucina e stanza riscaldata, un piano superiore (solario) con una stanza riscaldata, una cavana, una corte con pozzo, puteale e vera, forno e farinaio, una fondamenta sul rio maggiore pubblico e un approdo comune per le loro barche. Una striscia larga 9 piedi resta libera per non togliere luce alla casa del padre di Truno; si possono fare ponti al capo del rio e una latrina sul rio. Il mulino ad acqua e il suo lago sono in comune, con vigne sul lido Albo e sul lido Bovense."
+      },
+      "model": {
+        "en": "A fixed building of the San Stin nucleus (houses.settlement.newNuclei, fixedBuildings): one masonry domus maior with an upper floor, position C (the parish), footprint, height and roof D. Its features go in the reader text.",
+        "it": "Un edificio fissato del nucleo di San Stin (houses.settlement.newNuclei, fixedBuildings): una domus maior in muratura con piano superiore, posizione C (la parrocchia), sagoma, altezza e copertura D. Le sue caratteristiche vanno nel testo per il lettore."
+      },
+      "sourceIds": [
+        "baracchi-1873",
+        "dorigo-1995"
+      ],
+      "grade": "B for the record; C for the position"
+    },
+    "plot": {
+      "text": {
+        "en": "One front on the Canal or a rio, the house at the front with a portico, court and well behind, gardens and vineyards beyond, private calli on a long side, corner markers.",
+        "it": "Un fronte sul Canale o su un rio, la casa sul fronte con portico, corte e pozzo dietro, orti e vigne oltre, calli private su un lato lungo, termini agli angoli."
+      },
+      "grade": "C",
+      "sourceIds": [
+        "baracchi-1873",
+        "dorigo-1995"
+      ]
+    },
+    "settlement": {
+      "mirrors": "research/data/early-settlement-1100.json",
+      "note": {
+        "en": "The c. 1050 settlement parameters in the shapes of early-settlement-1100.json, so a generator can read them as it reads c. 1100.",
+        "it": "I parametri insediativi del 1050 circa nelle forme di early-settlement-1100.json, perché un generatore li legga come legge il 1100 circa."
+      },
+      "sharedParameters": {
+        "houseFootprintM": {
+          "type": [
+            5,
+            9
+          ],
+          "range": [
+            [
+              4.5,
+              8
+            ],
+            [
+              6,
+              12
+            ]
+          ],
+          "drawnWidths": [
+            4.5,
+            5,
+            5.5
+          ],
+          "drawnLengths": [
+            8,
+            9,
+            10
+          ],
+          "grade": {
+            "type": "C",
+            "drawn": "D"
+          },
+          "reason": {
+            "en": "As drawn at c. 1000 (early-settlement.json).",
+            "it": "Come disegnata al 1000 circa (early-settlement.json)."
+          },
+          "sourceIds": [
+            "early-settlement",
+            "torcello-scavata-2"
+          ]
+        },
+        "storeys": {
+          "value": 1,
+          "eavesM": [
+            2.0,
+            2.8
+          ],
+          "drawnEavesM": [
+            2.2,
+            2.4,
+            2.6
+          ],
+          "grade": "D",
+          "reason": {
+            "en": "As drawn at c. 1000 (early-settlement.json).",
+            "it": "Come disegnata al 1000 circa (early-settlement.json)."
+          },
+          "sourceIds": [
+            "early-settlement"
+          ]
+        }
+      },
+      "parameters": {
+        "c1050": {
+          "archipelagoHouseholds": {
+            "value": 1796,
+            "range": [
+              1004,
+              2698
+            ],
+            "grade": "D",
+            "reason": {
+              "en": "The sum of the nuclei: the c. 1000 settlement as drawn (1,805), with the Rialto Nova hamlet reduced to the ground outside the market block at its c. 1000 density, and a new hamlet at San Stin. The builder's sum governs; about 1,796 by this packet's estimate. No count of people or houses exists between the tithe list of 994–1008 and 1051, and no record dates a change of density. The deeds of 1038 and 1051 describe estates with courts, gardens, vineyards, a mill lake and empty plots. The range is c. 1100’s, the sum of the nuclei’s ranges, to be recomputed by the generator.",
+              "it": "La somma dei nuclei: l’insediamento del 1000 circa come disegnato (1.805), con l’abitato di Rialto Nova ridotto al terreno fuori dall’isolato del mercato alla sua densità del 1000 circa, e un nuovo abitato a San Stin. Vale la somma del generatore; circa 1.796 secondo la stima di questo pacchetto. Nessun conteggio di persone o case esiste tra l’elenco delle decime del 994–1008 e il 1051, e nessuna fonte data un cambiamento di densità. Gli atti del 1038 e del 1051 descrivono proprietà con corti, orti, vigne, un lago da mulino e terreni vacui. L’intervallo è quello del 1100 circa, la somma degli intervalli dei nuclei, da ricalcolare con il generatore."
+            },
+            "sourceIds": [
+              "settlement-1000",
+              "early-settlement",
+              "castagnetti-1992",
+              "baracchi-1873"
+            ]
+          },
+          "buildingsPerHousehold": {
+            "value": 2,
+            "range": [
+              1.5,
+              2.5
+            ],
+            "grade": "D",
+            "sourceIds": [
+              "early-settlement"
+            ]
+          },
+          "elite": {
+            "where": "a share of the households of every nucleus, spread among them",
+            "sharePct": {
+              "value": 7.5,
+              "range": [
+                5,
+                10
+              ]
+            },
+            "footprintM": [
+              5,
+              9
+            ],
+            "storeys": 2,
+            "eavesM": [
+              4.5,
+              5.5
+            ],
+            "drawnEavesM": 5,
+            "roof": "shingle",
+            "grade": {
+              "form": "C",
+              "share": "D",
+              "eaves": "D"
+            },
+            "reason": {
+              "en": "As at c. 1000: 7.5% of the households (5–10%) have a two-level house of 9 × 5 m, eaves 5 m.",
+              "it": "Come al 1000 circa: il 7,5% dei nuclei familiari (5–10%) ha una casa su due livelli di 9 × 5 m, gronda 5 m."
+            },
+            "sourceIds": [
+              "early-settlement",
+              "dorigo-1995"
+            ]
+          },
+          "masonry": {
+            "sharePct": {
+              "value": 3,
+              "range": [
+                2,
+                5
+              ]
+            },
+            "walls": [
+              "reused-roman-brick"
+            ],
+            "footprintM": [
+              8,
+              15
+            ],
+            "storeys": 2,
+            "drawnEavesM": 5.5,
+            "grade": {
+              "direction": "C",
+              "share": "D",
+              "material": "C"
+            },
+            "reason": {
+              "en": "Masonry first appears in deeds in 1038 and again in 1048, so c. 1050 is the first edition with masonry houses. The share takes the c. 1000 packet's range of 2–5%, which the c. 1000 build could not use because no masonry deed predates 1038. All are two-level domus maiores of 8 × 15 m, as at c. 1100; one stands at San Stin. Walls of reused Roman brick and stone only: Dorigo finds the oldest walls rich in Roman bricks, and the atlas's altinella brick starts in 1100.",
+              "it": "La muratura compare negli atti nel 1038 e di nuovo nel 1048, perciò il 1050 circa è la prima edizione con case in muratura. La quota prende l’intervallo del pacchetto del 1000 circa, 2–5%, che la costruzione del 1000 circa non poteva usare perché nessun atto con muratura è anteriore al 1038. Sono tutte domus maiores su due livelli di 8 × 15 m, come al 1100 circa; una sorge a San Stin. Muri solo di laterizi romani di reimpiego e pietra: Dorigo trova le murature più antiche ricche di laterizi romani, e l’altinella dell’atlante inizia nel 1100."
+            },
+            "sourceIds": [
+              "dorigo-1995",
+              "baracchi-1873",
+              "period-appearance"
+            ]
+          },
+          "frontageM": {
+            "value": 9,
+            "range": [
+              8,
+              10
+            ],
+            "grade": "D",
+            "sourceIds": [
+              "early-settlement"
+            ]
+          },
+          "plannedRows": {
+            "frontageM": {
+              "value": 7,
+              "range": [
+                6,
+                8
+              ]
+            },
+            "setbacksM": [
+              2,
+              13,
+              26,
+              37
+            ],
+            "periodM": 48,
+            "densityInRowPerHa": {
+              "value": 60,
+              "range": [
+                50,
+                100
+              ]
+            },
+            "grade": "D",
+            "as": "c1000",
+            "sourceIds": [
+              "early-settlement"
+            ]
+          },
+          "densityPerHa": {
+            "value": 18.5,
+            "range": [
+              12,
+              25
+            ],
+            "civitas": {
+              "value": 32.5,
+              "range": [
+                25,
+                40
+              ]
+            },
+            "grade": "D",
+            "reason": {
+              "en": "The c. 1000 values (early-settlement.json); each nucleus keeps the density it was drawn at.",
+              "it": "I valori del 1000 circa (early-settlement.json); ogni nucleo mantiene la densità con cui è stato disegnato."
+            },
+            "sourceIds": [
+              "early-settlement"
+            ]
+          },
+          "shingleSharePct": {
+            "value": 6,
+            "range": [
+              2,
+              11
+            ],
+            "grade": "D",
+            "sourceIds": [
+              "early-settlement",
+              "dorigo-1995"
+            ]
+          }
+        }
+      },
+      "nuclei": {
+        "civitas-strip": {
+          "c1050": {
+            "state": "present",
+            "massing": "default-on",
+            "households": {
+              "value": 450,
+              "range": [
+                300,
+                600
+              ],
+              "grade": "D",
+              "basis": {
+                "en": "Unchanged: 450 at 33.4 per ha on 13.5 ha, in planned rows. The c. 1100 rise follows that packet's higher density range, not a dated record.",
+                "it": "Invariato: 450 a 33,4 per ha su 13,5 ha, in file pianificate. L’aumento del 1100 circa segue l’intervallo di densità più alto di quel pacchetto, non una fonte datata."
+              },
+              "sourceIds": [
+                "early-settlement"
+              ]
+            },
+            "as": "c1000"
+          }
+        },
+        "rialto-nova": {
+          "c1050": {
+            "state": "present",
+            "massing": "default-on",
+            "households": {
+              "value": 65,
+              "range": [
+                40,
+                120
+              ],
+              "grade": "D",
+              "basis": {
+                "en": "Loses the market block of 1051 and keeps its c. 1000 density of 22.9 per ha on the ground left: about 65.",
+                "it": "Perde l’isolato del mercato del 1051 e mantiene la densità del 1000 circa di 22,9 per ha sul terreno che resta: circa 65."
+              },
+              "sourceIds": [
+                "early-settlement",
+                "baracchi-1873"
+              ]
+            },
+            "excludes": [
+              "rialto-market-block"
+            ]
+          }
+        }
+      },
+      "otherNuclei": {
+        "en": "Every other hamlet, Torcello, Murano and Ammiana as drawn at c. 1000. Ground the discs add stays yards and gardens.",
+        "it": "Ogni altro abitato, Torcello, Murano e Ammiana come disegnati al 1000 circa. Il terreno aggiunto dai dischi resta corti e orti."
+      },
+      "newNuclei": [
+        {
+          "id": "san-stin",
+          "name": {
+            "en": "San Stin",
+            "it": "San Stin"
+          },
+          "kind": "house-cluster",
+          "area": "rivoalto",
+          "editions": {
+            "c1050": {
+              "state": "present",
+              "text": {
+                "en": "Houses round San Stin, on the plots the Badoer divided in 1038, among them their masonry house with a portico and a court with a well, beside their vineyards and the lake of their water mill.",
+                "it": "Case attorno a San Stin, sui lotti che i Badoer divisero nel 1038, tra cui la loro casa in muratura con portico e corte con pozzo, accanto alle vigne e al lago del loro mulino ad acqua."
+              },
+              "massing": "default-on",
+              "households": {
+                "value": 6,
+                "range": [
+                  4,
+                  8
+                ],
+                "grade": "D",
+                "basis": {
+                  "en": "New: the ground of its 60 m disc that no older hamlet holds, at 14 per ha (8–20), the density c. 1100 gives the same hamlet: about 6. The deed of 1038 names seven people with houses or land there (the cousins Orso and Truno Badoer, Truno's father, Marino Heliadi, Leo Mauro, Giovanni de Lino, the priest Domenico Mauro), a check graded C.",
+                  "it": "Nuovo: il terreno del suo disco di 60 m che nessun abitato più antico occupa, a 14 per ha (8–20), la densità che il 1100 circa dà allo stesso abitato: circa 6. L’atto del 1038 vi nomina sette persone con case o terre (i cugini Orso e Truno Badoer, il padre di Truno, Marino Heliadi, Leo Mauro, Giovanni de Lino, il prete Domenico Mauro), una verifica di grado C."
+                },
+                "sourceIds": [
+                  "early-settlement-1100",
+                  "baracchi-1873"
+                ]
+              },
+              "extentHa": {
+                "value": 0.4,
+                "range": [
+                  0.3,
+                  1.1
+                ],
+                "grade": "D"
+              },
+              "fixedBuildings": [
+                {
+                  "id": "badoer-house-1038",
+                  "count": 1,
+                  "replacesHousehold": true,
+                  "countsTowardShares": true,
+                  "kind": "domus-maior",
+                  "masonry": true,
+                  "upperFloor": true,
+                  "storeys": 2,
+                  "footprintM": [
+                    8,
+                    15
+                  ],
+                  "drawnEavesM": 5.5,
+                  "walls": "reused-roman-brick",
+                  "roof": "shingle",
+                  "grades": {
+                    "position": "C",
+                    "footprint": "D",
+                    "height": "D",
+                    "roof": "D",
+                    "appearance": "C",
+                    "date": "B"
+                  },
+                  "reason": {
+                    "en": "The deed of 24 April 1038 divides a house with masonry walls (muro), an arch, a portico, a vault with a kitchen and a heated room, and an upper floor with a heated room (solario et caminata de sursum). The hamlet’s six households at the edition’s shares would round to no upper-floor and no masonry house, so this house is fixed: one of the six households has it, whatever the shares give.",
+                    "it": "L’atto del 24 aprile 1038 divide una casa con muri (muro), un arco, un portico, una volta con cucina e stanza riscaldata, e un piano superiore con una stanza riscaldata (solario et caminata de sursum). I sei nuclei familiari dell’abitato, alle quote dell’edizione, si arrotonderebbero a nessuna casa con piano superiore e nessuna in muratura, perciò questa casa è fissata: uno dei sei nuclei la possiede, qualunque cosa diano le quote."
+                  },
+                  "sourceIds": [
+                    "baracchi-1873",
+                    "dorigo-1995"
+                  ]
+                }
+              ]
+            }
+          },
+          "coordinate": [
+            12.32697,
+            45.438
+          ],
+          "coordinateMethod": "Parish core in medieval-edges.json.",
+          "coordinateSourceId": "medieval-edges",
+          "radiusM": 60,
+          "firstSecureDate": {
+            "earliest": 1038,
+            "latest": 1038,
+            "text": {
+              "en": "The division of the Badoer property at San Stin of 24 April 1038, which names the church of San Stefano, its vineyard and the public rio.",
+              "it": "La divisione della proprietà Badoer a San Stin del 24 aprile 1038, che nomina la chiesa di Santo Stefano, la sua vigna e il rio pubblico."
+            }
+          },
+          "sourceIds": [
+            "baracchi-1873",
+            "dorigo-1995",
+            "medieval-edges"
+          ],
+          "grades": {
+            "position": "C",
+            "date": "B",
+            "footprint": "D",
+            "height": "D",
+            "roof": "D"
+          },
+          "anchors": [
+            {
+              "name": {
+                "en": "the San Stin parish core",
+                "it": "il nucleo parrocchiale di San Stin"
+              },
+              "coordinate": [
+                12.32697,
+                45.438
+              ],
+              "sourceId": "medieval-edges"
+            }
+          ]
+        }
+      ],
+      "noHamletYet": [
+        "san-benetto"
+      ],
+      "waterAndYards": {
+        "text": {
+          "en": "As at c. 1000: a boat for every 1.5 households, a reed fish fence for every 15, a garden for each and a pen for every 8; 25 boats under way and 8 ships round Rialto, 15 and 5 at Torcello.",
+          "it": "Come al 1000 circa: una barca ogni 1,5 nuclei familiari, una peschiera di canne ogni 15, un orto per ciascuno e un recinto ogni 8; 25 barche in navigazione e 8 navi attorno a Rialto, 15 e 5 a Torcello."
+        },
+        "grade": "D"
+      }
     }
   },
   "terrain": {
@@ -2565,9 +3016,41 @@
       ]
     },
     "notYet": {
-      "en": "No San Nicolò shore (1053–1063). The Brenta reaches the lagoon only after 1143.",
-      "it": "Nessuna riva di San Nicolò (1053–1063). Il Brenta raggiunge la laguna solo dopo il 1143."
-    }
+      "en": "No San Nicolò shore (1053–1063). No salt-pan complex between the rio dell’Arsenal and the rio di Castello (1106). The Brenta reaches the lagoon only after 1143.",
+      "it": "Nessuna riva di San Nicolò (1053–1063). Nessun fondamento di saline tra il rio dell’Arsenal e il rio di Castello (1106). Il Brenta raggiunge la laguna solo dopo il 1143."
+    },
+    "saltPans": [
+      {
+        "id": "luprio-margin",
+        "state": "present",
+        "geometry": "as-c1000",
+        "text": {
+          "en": "The salt-pan complex the c. 1000 terrain draws on the Luprio margin stays. Hocquet has the Luprio pans give way shortly after 1107.",
+          "it": "Il fondamento di saline che il terreno del 1000 circa disegna sul margine di Luprio resta. Per Hocquet le saline di Luprio scompaiono poco dopo il 1107."
+        },
+        "sourceIds": [
+          "archipelago-c1000",
+          "hocquet-1992"
+        ]
+      },
+      {
+        "id": "castello-pre-1046",
+        "state": "present",
+        "geometry": "held",
+        "text": {
+          "en": "Salt pans at Castello, already present before August 1046 (Hocquet). Present at c. 1050 (date C), but held: Hocquet locates them no more closely than Castello and does not name the record, so no polygon is drawn. c. 1100 draws none at Castello either; when they are located, decide both editions together.",
+          "it": "Saline a Castello, già esistenti prima dell’agosto 1046 (Hocquet). Presenti al 1050 circa (data C), ma sospese: Hocquet non le localizza più precisamente che a Castello e non nomina l’atto, perciò non è disegnato alcun poligono. Neppure il 1100 circa ne disegna a Castello; quando saranno localizzate, si decida per entrambe le edizioni insieme."
+        },
+        "grades": {
+          "position": "unresolved",
+          "date": "C"
+        },
+        "holdReason": "No location closer than ‘Castello’ in the source read.",
+        "sourceIds": [
+          "hocquet-1992"
+        ]
+      }
+    ]
   },
   "editionNotes": {
     "c1050": {
@@ -2638,6 +3121,13 @@
       "text": {
         "en": "San Secondo (1034) and San Giacomo in Paludo (1046) rest on later accounts and are drawn at neither c. 1050 nor c. 1100; add them as labels to both together or to neither.",
         "it": "San Secondo (1034) e San Giacomo in Paludo (1046) si basano su resoconti tardi e non sono disegnati né al 1050 né al 1100 circa; vanno aggiunti come etichette a entrambe le edizioni o a nessuna."
+      }
+    },
+    {
+      "id": "castello-salt-pans",
+      "text": {
+        "en": "The salt pans at Castello before August 1046 are present at c. 1050 but held without geometry until located.",
+        "it": "Le saline a Castello anteriori all’agosto 1046 sono presenti al 1050 circa ma sospese senza geometria finché non saranno localizzate."
       }
     }
   ]
