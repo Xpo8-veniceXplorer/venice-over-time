@@ -1,0 +1,622 @@
+{
+  "area": "lido",
+  "edition": "1500",
+  "key": "lido/1500",
+  "stage": "independent",
+  "status": "passed",
+  "reviewer": "Independent final review · Lido (Claude Opus 5.5)",
+  "date": "2026-12-12",
+  "note": {
+    "en": "Passed. All 108 attributes checked are supported: the 12 sampled units of Malamocco village, Santa Maria Assunta, San Nicolò in its 1500 state and the four dated surfaces. The village units are typological, with footprint and height D as the standard allows for ordinary buildings, and San Nicolò has no D. Its model follows the survey outlines of the east and west wings, and no wall enters its clearance. One nit remains on San Nicolò’s card: it does not name the medieval northern block among the held works, and it holds the bell tower although Levi dates its shaft to the fifteenth century, as the c. 1600 card now draws it.",
+    "it": "Superata. Tutti i 108 attributi verificati sono sostenuti: le 12 unità estratte del paese di Malamocco, Santa Maria Assunta, San Nicolò nello stato del 1500 e le quattro superfici datate. Le unità del paese sono tipologiche, con sagoma e altezza D come lo standard consente per gli edifici ordinari, e San Nicolò non ha alcun D. Il suo modello segue le sagome di rilievo delle ali est e ovest, e nessun muro entra nella sua area di rispetto. Resta un rilievo minore sulla scheda di San Nicolò: non nomina il corpo settentrionale medievale fra le parti sospese, e tiene in sospeso il campanile benché Levi dati la sua canna al Quattrocento, come ora la disegna la scheda del 1600 circa."
+  },
+  "record": "/reviews/district-audits/lido-1500-independent.json",
+  "reviewedHead": "adf427dcb53ecbbfe84df50d80750e6cc2eb82f6",
+  "bakedHead": "8ec876fa0886535b861bd61f6c371e60a778aaaa",
+  "method": {
+    "en": "One independent pass on the pinned head adf427dcb, after the re-bake at 8ec876fa0; no open pull request changes a bake input. I decoded the z16 wall tiles at slot 0, kept the walls with island_area lido and deduplicated them by building_id: 725 walls, 1 of them named or dated and 724 ordinary. I drew the first 12 ordinary IDs in the SHA-256 order of auditPlan for run lido/1500/adf427dcb. The 12 draws are units of the Malamocco village block group, and Santa Maria Assunta is the one named wall. I compared San Nicolò’s model with the survey outlines of the church and monastery in the model’s frame and checked that no wall enters its clearance. I read every card through featureEvidence and the reader’s featureCard in English and Italian, checked the edition against lido.json, the Lido register, the dated-input and island-bake notes and the event list, and opened a local production build in headless Chromium at the fixed overview, crossing and landmark orbit and at close views.",
+    "it": "Un solo passaggio indipendente sulla revisione fissata adf427dcb, dopo la rigenerazione di 8ec876fa0; nessuna richiesta di modifica aperta cambia un dato della rigenerazione. Ho decodificato le tessere dei muri a z16 alla posizione 0, tenuto i muri con island_area lido ed eliminato i duplicati per building_id: 725 muri, 1 nominati o datati e 724 ordinari. Ho preso i primi 12 ID ordinari nell’ordine SHA-256 di auditPlan per l’esecuzione lido/1500/adf427dcb. Le 12 estrazioni sono unità del gruppo di isolati del paese di Malamocco, e Santa Maria Assunta è l’unico muro nominato. Ho confrontato il modello di San Nicolò con le sagome di rilievo della chiesa e del monastero nel sistema del modello e verificato che nessun muro entri nella sua area di rispetto. Ho letto ogni scheda con featureEvidence e con featureCard del lettore in inglese e in italiano, verificato l’edizione su lido.json, sul registro del Lido, sulle note dei dati datati e della rigenerazione delle isole e sull’elenco degli eventi, e aperto una build di produzione locale in Chromium headless dalle inquadrature fisse d’insieme, di attraversamento e d’orbita e da vedute ravvicinate."
+  },
+  "sample": {
+    "run": "lido/1500/adf427dcb",
+    "population": 724,
+    "ordinary": [
+      "island-block-lido-malamocco-village-2-u29",
+      "island-block-lido-malamocco-village-24-u14",
+      "island-block-lido-malamocco-village-29-u2",
+      "island-block-lido-malamocco-village-17-u12",
+      "island-block-lido-malamocco-village-u34",
+      "island-block-lido-malamocco-village-3-u43",
+      "island-block-lido-malamocco-village-15-u17",
+      "island-block-lido-malamocco-village-11-u40",
+      "island-block-lido-malamocco-village-8-u10",
+      "island-block-lido-malamocco-village-18-u12",
+      "island-block-lido-malamocco-village-4-u57",
+      "island-block-lido-malamocco-village-2-u46"
+    ],
+    "inventoryComplete": true,
+    "mandatory": [
+      "lido-alberoni-jetty-before-1839",
+      "lido-modern-swimming-pools",
+      "lido-rocchetta-moat-before-1849",
+      "lido-san-nicolo-1500",
+      "lido-san-nicolo-jetty-before-1878",
+      "island-ctrn-0282c918-7c56-4bfd-b72f-992d5e6a8adc"
+    ]
+  },
+  "audit": {
+    "attributesChecked": 108,
+    "failed": 0,
+    "failureRate": 0,
+    "threshold": 0.02,
+    "countMethod": {
+      "en": "Six attributes, N included, for each of the 12 ordinary walls, San Nicolò, the four dated surfaces and Santa Maria Assunta: 18 features. The events are checked against what the edition draws and are not counted as separate attributes.",
+      "it": "Sei attributi, N compresi, per ciascuno dei 12 muri ordinari, per San Nicolò, per le quattro superfici datate e per Santa Maria Assunta: 18 elementi. Gli eventi sono verificati su ciò che l’edizione disegna e non sono contati come attributi a parte."
+    },
+    "ordinaryAttributesChecked": 72,
+    "ordinaryAttributeFailures": 0,
+    "ordinaryEvidenceId": [
+      "i359"
+    ],
+    "ordinaryGrades": {
+      "position": "C",
+      "footprint": "D",
+      "height": "D",
+      "roof": "C",
+      "appearance": "C",
+      "date": "C"
+    },
+    "ordinaryEvidence": [
+      {
+        "id": "island-block-lido-malamocco-village-2-u29",
+        "evidenceId": "i359",
+        "heightMeters": 6.2,
+        "baseMeters": 0,
+        "heightMethod": "island-block-group",
+        "centre": [
+          12.337087,
+          45.373301
+        ],
+        "first": 0,
+        "last": 1,
+        "grades": {
+          "position": "C",
+          "footprint": "D",
+          "height": "D",
+          "roof": "C",
+          "appearance": "C",
+          "date": "C"
+        }
+      },
+      {
+        "id": "island-block-lido-malamocco-village-24-u14",
+        "evidenceId": "i359",
+        "heightMeters": 3.1,
+        "baseMeters": 0,
+        "heightMethod": "island-block-group",
+        "centre": [
+          12.338852,
+          45.371261
+        ],
+        "first": 0,
+        "last": 1,
+        "grades": {
+          "position": "C",
+          "footprint": "D",
+          "height": "D",
+          "roof": "C",
+          "appearance": "C",
+          "date": "C"
+        }
+      },
+      {
+        "id": "island-block-lido-malamocco-village-29-u2",
+        "evidenceId": "i359",
+        "heightMeters": 6.2,
+        "baseMeters": 0,
+        "heightMethod": "island-block-group",
+        "centre": [
+          12.339309,
+          45.372119
+        ],
+        "first": 0,
+        "last": 1,
+        "grades": {
+          "position": "C",
+          "footprint": "D",
+          "height": "D",
+          "roof": "C",
+          "appearance": "C",
+          "date": "C"
+        }
+      },
+      {
+        "id": "island-block-lido-malamocco-village-17-u12",
+        "evidenceId": "i359",
+        "heightMeters": 6.2,
+        "baseMeters": 0,
+        "heightMethod": "island-block-group",
+        "centre": [
+          12.337143,
+          45.372463
+        ],
+        "first": 0,
+        "last": 1,
+        "grades": {
+          "position": "C",
+          "footprint": "D",
+          "height": "D",
+          "roof": "C",
+          "appearance": "C",
+          "date": "C"
+        }
+      },
+      {
+        "id": "island-block-lido-malamocco-village-u34",
+        "evidenceId": "i359",
+        "heightMeters": 6.2,
+        "baseMeters": 0,
+        "heightMethod": "island-block-group",
+        "centre": [
+          12.337048,
+          45.37434
+        ],
+        "first": 0,
+        "last": 1,
+        "grades": {
+          "position": "C",
+          "footprint": "D",
+          "height": "D",
+          "roof": "C",
+          "appearance": "C",
+          "date": "C"
+        }
+      },
+      {
+        "id": "island-block-lido-malamocco-village-3-u43",
+        "evidenceId": "i359",
+        "heightMeters": 3.1,
+        "baseMeters": 0,
+        "heightMethod": "island-block-group",
+        "centre": [
+          12.341367,
+          45.373207
+        ],
+        "first": 0,
+        "last": 1,
+        "grades": {
+          "position": "C",
+          "footprint": "D",
+          "height": "D",
+          "roof": "C",
+          "appearance": "C",
+          "date": "C"
+        }
+      },
+      {
+        "id": "island-block-lido-malamocco-village-15-u17",
+        "evidenceId": "i359",
+        "heightMeters": 6.2,
+        "baseMeters": 0,
+        "heightMethod": "island-block-group",
+        "centre": [
+          12.338894,
+          45.372345
+        ],
+        "first": 0,
+        "last": 1,
+        "grades": {
+          "position": "C",
+          "footprint": "D",
+          "height": "D",
+          "roof": "C",
+          "appearance": "C",
+          "date": "C"
+        }
+      },
+      {
+        "id": "island-block-lido-malamocco-village-11-u40",
+        "evidenceId": "i359",
+        "heightMeters": 9.3,
+        "baseMeters": 0,
+        "heightMethod": "island-block-group",
+        "centre": [
+          12.340484,
+          45.374099
+        ],
+        "first": 0,
+        "last": 1,
+        "grades": {
+          "position": "C",
+          "footprint": "D",
+          "height": "D",
+          "roof": "C",
+          "appearance": "C",
+          "date": "C"
+        }
+      },
+      {
+        "id": "island-block-lido-malamocco-village-8-u10",
+        "evidenceId": "i359",
+        "heightMeters": 6.2,
+        "baseMeters": 0,
+        "heightMethod": "island-block-group",
+        "centre": [
+          12.339444,
+          45.372986
+        ],
+        "first": 0,
+        "last": 1,
+        "grades": {
+          "position": "C",
+          "footprint": "D",
+          "height": "D",
+          "roof": "C",
+          "appearance": "C",
+          "date": "C"
+        }
+      },
+      {
+        "id": "island-block-lido-malamocco-village-18-u12",
+        "evidenceId": "i359",
+        "heightMeters": 3.1,
+        "baseMeters": 0,
+        "heightMethod": "island-block-group",
+        "centre": [
+          12.340437,
+          45.372927
+        ],
+        "first": 0,
+        "last": 1,
+        "grades": {
+          "position": "C",
+          "footprint": "D",
+          "height": "D",
+          "roof": "C",
+          "appearance": "C",
+          "date": "C"
+        }
+      },
+      {
+        "id": "island-block-lido-malamocco-village-4-u57",
+        "evidenceId": "i359",
+        "heightMeters": 6.2,
+        "baseMeters": 0,
+        "heightMethod": "island-block-group",
+        "centre": [
+          12.339133,
+          45.371365
+        ],
+        "first": 0,
+        "last": 1,
+        "grades": {
+          "position": "C",
+          "footprint": "D",
+          "height": "D",
+          "roof": "C",
+          "appearance": "C",
+          "date": "C"
+        }
+      },
+      {
+        "id": "island-block-lido-malamocco-village-2-u46",
+        "evidenceId": "i359",
+        "heightMeters": 9.3,
+        "baseMeters": 0,
+        "heightMethod": "island-block-group",
+        "centre": [
+          12.338741,
+          45.374318
+        ],
+        "first": 0,
+        "last": 1,
+        "grades": {
+          "position": "C",
+          "footprint": "D",
+          "height": "D",
+          "roof": "C",
+          "appearance": "C",
+          "date": "C"
+        }
+      }
+    ],
+    "landmarkModels": [
+      {
+        "id": "lido-san-nicolo-1500",
+        "note": {
+          "en": "The Romanesque basilica keeps the c. 1346 model’s plan and heights (beam seats about 6.77 m and 9 m, ridge 11 m; Lazzaretto et al. 2025). In the model’s frame the eastern block runs x 7.2–42.4 m and the western block x 4–82.5 m, on the 2010 outline of the monastery (relation 1907176, x 4–81.9 m), both at 8 m eaves inferred from the dormitory’s raising under the contract of 1584. Bernardello and Merlo date the western block’s extension to 1451–1496, and the roof is C by type from the woodcut. No wall enters the site’s clearance. All six attributes are C and supported; the card’s held list is a nit.",
+          "it": "La basilica romanica mantiene pianta e altezze del modello del 1346 circa (appoggi delle travi a circa 6,77 m e 9 m, colmo a 11 m; Lazzaretto et al. 2025). Nel sistema del modello il corpo orientale va da x 7,2 a 42,4 m e quello occidentale da x 4 a 82,5 m, sulla sagoma del 2010 del monastero (relazione 1907176, x 4–81,9 m), entrambi con gronda a 8 m dedotta dal sopralzo del dormitorio del contratto del 1584. Bernardello e Merlo datano l’ampliamento del corpo occidentale al 1451–1496, e il tetto è C per tipo dalla xilografia. Nessun muro entra nell’area di rispetto del sito. Tutti e sei gli attributi sono C e sostenuti; l’elenco delle parti sospese della scheda è un rilievo minore."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "C",
+          "roof": "C",
+          "appearance": "C",
+          "date": "C"
+        },
+        "result": "pass"
+      }
+    ],
+    "namedStockWalls": [
+      {
+        "id": "island-ctrn-0282c918-7c56-4bfd-b72f-992d5e6a8adc",
+        "name": {
+          "en": "Santa Maria Assunta, Malamocco",
+          "it": "Santa Maria Assunta, Malamocco"
+        },
+        "evidenceId": "i48",
+        "heightMeters": 12.5,
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "C",
+          "roof": "C",
+          "appearance": "D",
+          "date": "C"
+        },
+        "result": "pass",
+        "note": {
+          "en": "Santa Maria Assunta stands on its 2010 survey outline at 12.5 m, its 2008 LiDAR eaves carried back under its own heights entry. Italian Wikipedia dates the church to the fifteenth century and Levi (1890, p. 72) has it rebuilt on an older one, which supports presence, position, footprint and height at C. Its appearance is D, with no façade type, and its roof C. From bearing 200 the model shows a low pitched roof; from the fixed bearings it reads as nearly flat, as the c. 1600 review noted. Supported.",
+          "it": "Santa Maria Assunta sorge sulla sua sagoma di rilievo del 2010 a 12,5 m, la sua gronda LiDAR del 2008 riportata indietro con una voce di altezza propria. Wikipedia in italiano data la chiesa al Quattrocento e Levi (1890, p. 72) la dice rifabbricata su una più antica, il che sostiene presenza, posizione, sagoma e altezza a C. Il suo aspetto è D, senza tipo di facciata, e il tetto C. Dalla direzione 200 il modello mostra un tetto a falde basse; dalle inquadrature fisse appare quasi piatto, come notava la verifica del 1600 circa. Sostenuto."
+        }
+      }
+    ],
+    "datedSurfaces": [
+      {
+        "id": "lido-san-nicolo-jetty-before-1878",
+        "kind": "water",
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "N",
+          "roof": "N",
+          "appearance": "C",
+          "date": "C"
+        },
+        "result": "pass",
+        "note": {
+          "en": "Water over the San Nicolò jetty’s registered outline east of 12.4005° E. The 1878 map shows no jetty, the 1897–1901 map shows it, and D’Alpaos gives the jetties finished in 1892. Height and roof are N for a flat surface. Supported.",
+          "it": "Acqua sulla sagoma registrata del molo di San Nicolò a est di 12,4005° E. La carta del 1878 non mostra il molo, quella del 1897–1901 lo mostra, e D’Alpaos dà i moli finiti nel 1892. Altezza e tetto sono N per una superficie piana. Sostenuto."
+        }
+      },
+      {
+        "id": "lido-alberoni-jetty-before-1839",
+        "kind": "water",
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "N",
+          "roof": "N",
+          "appearance": "C",
+          "date": "C"
+        },
+        "result": "pass",
+        "note": {
+          "en": "Water over the Alberoni jetty, which D’Alpaos dates to 1839–1845. Height and roof are N. Supported.",
+          "it": "Acqua sul molo degli Alberoni, che D’Alpaos data al 1839–1845. Altezza e tetto sono N. Sostenuto."
+        }
+      },
+      {
+        "id": "lido-rocchetta-moat-before-1849",
+        "kind": "land",
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "N",
+          "roof": "N",
+          "appearance": "C",
+          "date": "C"
+        },
+        "result": "pass",
+        "note": {
+          "en": "Ground over the moat of the Batteria Rocchetta, built in 1849–1850 (fortificazioni.net), on OpenStreetMap water polygon 146174757 grown by 2 m. Height and roof are N. Supported.",
+          "it": "Terreno sul fossato della Batteria Rocchetta, costruita nel 1849–1850 (fortificazioni.net), sul poligono d’acqua OpenStreetMap 146174757 allargato di 2 m. Altezza e tetto sono N. Sostenuto."
+        }
+      },
+      {
+        "id": "lido-modern-swimming-pools",
+        "kind": "land",
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "N",
+          "roof": "N",
+          "appearance": "C",
+          "date": "C"
+        },
+        "result": "pass",
+        "note": {
+          "en": "Ground under the modern swimming pools, which no source dates before 1913. Height and roof are N. Supported.",
+          "it": "Terreno sotto le piscine moderne, che nessuna fonte data prima del 1913. Altezza e tetto sono N. Sostenuto."
+        }
+      }
+    ],
+    "eventDecisions": [
+      {
+        "id": "san-nicolo-romanesque-church",
+        "treatment": "drawn",
+        "note": {
+          "en": "The basilica of 1053–1063 is the model’s church. Supported.",
+          "it": "La basilica del 1053–1063 è la chiesa del modello. Sostenuto."
+        }
+      },
+      {
+        "id": "san-nicolo-west-dormitory",
+        "treatment": "drawn",
+        "note": {
+          "en": "The western block, extended in 1451–1496, stands at 8 m eaves. Supported.",
+          "it": "Il corpo occidentale, ampliato nel 1451–1496, sta con gronda a 8 m. Sostenuto."
+        }
+      },
+      {
+        "id": "san-nicolo-refectory",
+        "treatment": "held",
+        "note": {
+          "en": "Begun in 1496, its state in 1500 is unknown. Supported.",
+          "it": "Avviato nel 1496, il suo stato nel 1500 non è noto. Sostenuto."
+        }
+      },
+      {
+        "id": "san-nicolo-cloister",
+        "treatment": "absent",
+        "note": {
+          "en": "Dated 1530, after the edition. Supported.",
+          "it": "Datato 1530, dopo l’edizione. Sostenuto."
+        }
+      },
+      {
+        "id": "castel-vecchio",
+        "treatment": "held",
+        "note": {
+          "en": "Present after 1379, position not established. Supported.",
+          "it": "Presente dopo il 1379, posizione non accertata. Sostenuto."
+        }
+      },
+      {
+        "id": "malamocco-church",
+        "treatment": "drawn",
+        "note": {
+          "en": "Santa Maria Assunta on its outline. Supported.",
+          "it": "Santa Maria Assunta sulla sua sagoma. Sostenuto."
+        }
+      },
+      {
+        "id": "santa-maria-elisabetta-church",
+        "treatment": "undrawn",
+        "note": {
+          "en": "Its form before 1627 is not recorded, and nothing stands on its outline. Supported.",
+          "it": "La sua forma prima del 1627 non è documentata, e nulla sta sulla sua sagoma. Sostenuto."
+        }
+      },
+      {
+        "id": "murazzi-lido",
+        "treatment": "undrawn",
+        "note": {
+          "en": "Built in 1744–1782; today’s shore stands as an undated placeholder, as the card says. Supported.",
+          "it": "Costruiti nel 1744–1782; resta la riva odierna come segnaposto non datato, come dice la scheda. Sostenuto."
+        }
+      }
+    ]
+  },
+  "failures": [],
+  "nits": [
+    {
+      "id": "L1500-N1",
+      "record": "src/lido-evidence.js, lido-san-nicolo-1500: note",
+      "finding": {
+        "en": "The card lists the refectory, the cloister of 1530, the Council of Ten’s house, the walls and the bell tower as held, but not the medieval northern block linking the two blocks, which Bernardello and Merlo deduce from Gallo’s drawing, or the medieval cloister of unknown form. It also holds the bell tower as first shown in 1559, while the c. 1600 card draws its shaft because Levi dates it to the fifteenth century.",
+        "it": "La scheda elenca come sospesi il refettorio, il chiostro del 1530, la casa del Consiglio dei dieci, le mura e il campanile, ma non il corpo settentrionale medievale che univa i due corpi, che Bernardello e Merlo deducono dal disegno di Gallo, né il chiostro medievale di forma ignota. Tiene inoltre in sospeso il campanile come mostrato per la prima volta nel 1559, mentre la scheda del 1600 circa ne disegna la canna perché Levi la data al Quattrocento."
+      },
+      "fix": {
+        "en": "Name the northern block and the medieval cloister among the held works in both languages, and say why the tower is held in 1500 although Levi dates its shaft to the fifteenth century, or draw the shaft as c. 1600 does.",
+        "it": "Nominare il corpo settentrionale e il chiostro medievale fra le parti sospese in entrambe le lingue, e dire perché il campanile è sospeso nel 1500 benché Levi dati la sua canna al Quattrocento, oppure disegnarne la canna come nel 1600 circa."
+      }
+    }
+  ],
+  "observations": [
+    {
+      "en": "The 12 sampled units belong to the Malamocco village block group on the old core’s land (12.3366–12.3418° E, 45.37105–45.3748° N), every one inside it. Position is C from Denaix’s presence check and the dated village, footprint and height are D, 3.1–9.3 m, within “two storeys give or take one”, the pitched roof is C after Trincanato and the colour C from the edition palette. All 72 attributes are supported, and English and Italian agree row by row.",
+      "it": "Le 12 unità estratte appartengono al gruppo di isolati del paese di Malamocco sul terreno del nucleo antico (12,3366–12,3418° E, 45,37105–45,3748° N), tutte al suo interno. La posizione è C dalla verifica di presenza di Denaix e dal paese datato, sagoma e altezza sono D, 3,1–9,3 m, entro «due piani, uno in più o in meno», il tetto a falde è C secondo Trincanato e il colore C dalla tavolozza dell’edizione. Tutti i 72 attributi sono sostenuti, e inglese e italiano concordano riga per riga."
+    },
+    {
+      "en": "Inherited under the coordinator’s ruling: the north tip’s beach is today’s, a D placeholder, until the San Nicolò jetty, recorded as the open question lido-build-1878-shore-reuse and stated on the edition card.",
+      "it": "Ereditato secondo la decisione del coordinatore: la spiaggia della punta nord è quella odierna, un segnaposto D, fino al molo di San Nicolò, registrata come questione aperta lido-build-1878-shore-reuse e dichiarata nella scheda dell’edizione."
+    }
+  ],
+  "visual": {
+    "browser": "Headless Chromium 159.0.8154.6 via Playwright",
+    "viewport": {
+      "width": 1280,
+      "height": 800
+    },
+    "editionSlot": 0,
+    "pageLoads": 9,
+    "fixedCameras": [
+      {
+        "approach": "overview",
+        "url": "/?era=1500&place=arsenale&view=3d&cam=12.36200%2C45.39200%2C12.90%2C35.0%2C25.0",
+        "file": "lido-1500-overview.jpg"
+      },
+      {
+        "approach": "boundary",
+        "url": "/?era=1500&place=arsenale&view=3d&cam=12.36000%2C45.41900%2C15.30%2C60.0%2C150.0",
+        "file": "lido-1500-boundary.jpg"
+      },
+      {
+        "approach": "landmark orbit 1",
+        "url": "/?era=1500&place=arsenale&view=3d&cam=12.38082%2C45.42793%2C17.20%2C58.0%2C200.0",
+        "file": "lido-1500-orbit-1.jpg"
+      },
+      {
+        "approach": "landmark orbit 2",
+        "url": "/?era=1500&place=arsenale&view=3d&cam=12.38082%2C45.42793%2C17.20%2C58.0%2C320.0",
+        "file": "lido-1500-orbit-2.jpg"
+      },
+      {
+        "approach": "landmark orbit 3",
+        "url": "/?era=1500&place=arsenale&view=3d&cam=12.38082%2C45.42793%2C17.20%2C58.0%2C80.0",
+        "file": "lido-1500-orbit-3.jpg"
+      }
+    ],
+    "additionalViews": [
+      {
+        "view": "malamocco",
+        "url": "/?era=1500&place=arsenale&view=3d&cam=12.33920%2C45.37270%2C17.60%2C55.0%2C20.0",
+        "file": "lido-1500-malamocco.jpg"
+      },
+      {
+        "view": "sanNicolo",
+        "url": "/?era=1500&place=arsenale&view=3d&cam=12.38180%2C45.42780%2C18.00%2C55.0%2C300.0",
+        "file": "lido-1500-sanNicolo.jpg"
+      },
+      {
+        "view": "alberoniJetty",
+        "url": "/?era=1500&place=arsenale&view=3d&cam=12.32750%2C45.34050%2C15.00%2C45.0%2C160.0",
+        "file": "lido-1500-alberoniJetty.jpg"
+      },
+      {
+        "view": "sanNicoloJetty",
+        "url": "/?era=1500&place=arsenale&view=3d&cam=12.40500%2C45.42850%2C15.30%2C45.0%2C20.0",
+        "file": "lido-1500-sanNicoloJetty.jpg"
+      }
+    ],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "httpErrors": [],
+    "failedRequests": [],
+    "externalRequests": [],
+    "note": {
+      "en": "The Malamocco rows and Santa Maria Assunta meet the ground, and the church carries a low pitched roof that reads as nearly flat from the fixed bearings. San Nicolò shows the basilica with its two blocks and nothing floats. Both jetties are water. No console error, page error, HTTP error, failed request or request outside the local server in any of the 9 views. Screenshots stayed in the system temp folder, outside the checkout.",
+      "it": "Le schiere di Malamocco e Santa Maria Assunta poggiano a terra, e la chiesa porta un tetto a falde basse che dalle inquadrature fisse appare quasi piatto. San Nicolò mostra la basilica con i due corpi e nulla galleggia. Entrambi i moli sono acqua. Nessun errore di console o di pagina, nessun errore HTTP, nessuna richiesta fallita o esterna al server locale in alcuna delle 9 vedute. Le schermate sono rimaste nella cartella temporanea di sistema, fuori dalla copia di lavoro."
+    }
+  },
+  "sources": {
+    "registers": [
+      "research/data/islands/lido.json",
+      "research/data/islands/lido-events.json",
+      "research/data/islands/reader-inputs.json",
+      "research/notes/registers/islands-lido.md",
+      "research/notes/registers/gaps-cartography-lido.md",
+      "research/notes/registers/lido-mainland-edge.md",
+      "research/notes/city/lido-dated-input.md",
+      "research/notes/city/islands-bake.md",
+      "research/directory/sources/islands-lido-build.json",
+      "research/data/period-city/tile-evidence.json"
+    ],
+    "check": {
+      "en": "All 35 sources the Lido input cites are entries of the research directory, and none is restricted; the restricted register islands-lido-cadastre.md is cited by name only and nothing from it is copied here. The edition’s events were checked against what it draws, and nothing appears before its date. test/lido-dated-input.test.js and test/island-areas.test.js pass at the reviewed head (13 of 13).",
+      "it": "Tutte le 35 fonti citate dai dati del Lido sono voci del repertorio della ricerca, e nessuna è riservata; il registro riservato islands-lido-cadastre.md è citato solo per nome e nulla vi è copiato. Gli eventi dell’edizione sono stati verificati su ciò che disegna, e nulla compare prima della sua data. test/lido-dated-input.test.js e test/island-areas.test.js passano alla revisione verificata (13 su 13)."
+    }
+  },
+  "registryEntry": {
+    "status": "passed",
+    "reviewer": "Independent final review · Lido (Claude Opus 5.5)",
+    "date": "2026-12-12",
+    "note": {
+      "en": "Passed. All 108 attributes checked are supported: the 12 sampled units of Malamocco village, Santa Maria Assunta, San Nicolò in its 1500 state and the four dated surfaces. The village units are typological, with footprint and height D as the standard allows for ordinary buildings, and San Nicolò has no D. Its model follows the survey outlines of the east and west wings, and no wall enters its clearance. One nit remains on San Nicolò’s card: it does not name the medieval northern block among the held works, and it holds the bell tower although Levi dates its shaft to the fifteenth century, as the c. 1600 card now draws it.",
+      "it": "Superata. Tutti i 108 attributi verificati sono sostenuti: le 12 unità estratte del paese di Malamocco, Santa Maria Assunta, San Nicolò nello stato del 1500 e le quattro superfici datate. Le unità del paese sono tipologiche, con sagoma e altezza D come lo standard consente per gli edifici ordinari, e San Nicolò non ha alcun D. Il suo modello segue le sagome di rilievo delle ali est e ovest, e nessun muro entra nella sua area di rispetto. Resta un rilievo minore sulla scheda di San Nicolò: non nomina il corpo settentrionale medievale fra le parti sospese, e tiene in sospeso il campanile benché Levi dati la sua canna al Quattrocento, come ora la disegna la scheda del 1600 circa."
+    },
+    "record": "/reviews/district-audits/lido-1500-independent.json"
+  }
+}

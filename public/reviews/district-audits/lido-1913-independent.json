@@ -1,0 +1,965 @@
+{
+  "area": "lido",
+  "edition": "1913",
+  "key": "lido/1913",
+  "stage": "independent",
+  "status": "corrections-required",
+  "reviewer": "Independent final review · Lido (Claude Opus 5.5)",
+  "date": "2026-12-12",
+  "note": {
+    "en": "Corrections required: 2 of 180 attributes fail (1.1%, below the 2% threshold). The Excelsior stands at 6.54 m, a LiDAR proxy that the Lido input itself records as reading a low part. The Grand Hotel des Bains stands on its 2010 outline, whose western wings Baedeker’s plan does not print and whose present form Nicoletto dates to Sicher’s rebuilding of 1924–1926. The 12 sampled walls, San Nicolò, the two surfaces, the Hungaria at 20 m, Santa Maria Elisabetta, Malamocco’s church and tower, the seven dated villas and the traced Stabilimento dei Bagni and Colonia Bagni Marini are supported. Nits: the named outlines’ cards do not name their building, and the traced Stabilimento and Colonia keep footprint D where the register proposes C.",
+    "it": "Correzioni richieste: 2 attributi su 180 non superano la verifica (1,1%, sotto la soglia del 2%). L’Excelsior sorge a 6,54 m, un indicatore LiDAR che gli stessi dati del Lido registrano come lettura di una parte bassa. Il Grand Hotel des Bains sorge sulla sua sagoma del 2010, le cui ali occidentali la pianta di Baedeker non stampa e la cui forma attuale Nicoletto data alla ricostruzione di Sicher del 1924–1926. I 12 muri estratti, San Nicolò, le due superfici, l’Hungaria a 20 m, Santa Maria Elisabetta, la chiesa e il campanile di Malamocco, le sette ville datate e lo Stabilimento dei Bagni e la Colonia Bagni Marini ricalcati sono sostenuti. Rilievi minori: le schede delle sagome nominate non nominano il loro edificio, e lo Stabilimento e la Colonia ricalcati mantengono la sagoma D dove il registro propone C."
+  },
+  "record": "/reviews/district-audits/lido-1913-independent.json",
+  "reviewedHead": "adf427dcb53ecbbfe84df50d80750e6cc2eb82f6",
+  "bakedHead": "8ec876fa0886535b861bd61f6c371e60a778aaaa",
+  "method": {
+    "en": "One independent pass on the pinned head adf427dcb, after the re-bake at 8ec876fa0; no open pull request changes a bake input. I decoded the z16 wall tiles at slot 5, kept the walls with island_area lido and deduplicated them by building_id: 1158 walls, 20 of them named or dated and 1138 ordinary. I drew the first 12 ordinary IDs in the SHA-256 order of auditPlan for run lido/1913/adf427dcb. The 12 draws are 11 units of the Malamocco village group and one block traced from Baedeker’s plan, and the 13 kept outlines and the traced Stabilimento dei Bagni and Colonia Bagni Marini are the named walls. I fitted the Internet Archive’s page image of p. 411 on the input’s four control points and measured how much of each named wall and of the sampled block falls on the plan’s printed pixels, and placed the seven villas by the snapshot’s house numbers and street names. I read every card through featureEvidence and the reader’s featureCard in English and Italian, checked the edition against lido.json, the Lido register, the dated-input and island-bake notes and the event list, and opened a local production build in headless Chromium at the fixed overview, crossing and landmark orbit and at close views.",
+    "it": "Un solo passaggio indipendente sulla revisione fissata adf427dcb, dopo la rigenerazione di 8ec876fa0; nessuna richiesta di modifica aperta cambia un dato della rigenerazione. Ho decodificato le tessere dei muri a z16 alla posizione 5, tenuto i muri con island_area lido ed eliminato i duplicati per building_id: 1158 muri, 20 nominati o datati e 1138 ordinari. Ho preso i primi 12 ID ordinari nell’ordine SHA-256 di auditPlan per l’esecuzione lido/1913/adf427dcb. Le 12 estrazioni sono 11 unità del gruppo del paese di Malamocco e un isolato ricalcato dalla pianta di Baedeker, e le 13 sagome conservate e lo Stabilimento dei Bagni e la Colonia Bagni Marini ricalcati sono i muri nominati. Ho adattato l’immagine della p. 411 dell’Internet Archive sui quattro punti di controllo dei dati e misurato quanta parte di ogni muro nominato e dell’isolato estratto cade sui pixel stampati della pianta, e collocato le sette ville con i numeri civici e i nomi delle vie dell’estratto. Ho letto ogni scheda con featureEvidence e con featureCard del lettore in inglese e in italiano, verificato l’edizione su lido.json, sul registro del Lido, sulle note dei dati datati e della rigenerazione delle isole e sull’elenco degli eventi, e aperto una build di produzione locale in Chromium headless dalle inquadrature fisse d’insieme, di attraversamento e d’orbita e da vedute ravvicinate."
+  },
+  "sample": {
+    "run": "lido/1913/adf427dcb",
+    "population": 1138,
+    "ordinary": [
+      "island-block-lido-malamocco-village-13-u13",
+      "island-block-lido-malamocco-village-10-u44",
+      "island-block-lido-malamocco-village-9-u15",
+      "island-block-lido-plan-buildings-338",
+      "island-block-lido-malamocco-village-20-u1",
+      "island-block-lido-malamocco-village-27-u4",
+      "island-block-lido-malamocco-village-9-u5",
+      "island-block-lido-malamocco-village-3-u38",
+      "island-block-lido-malamocco-village-17-u17",
+      "island-block-lido-malamocco-village-11-u2",
+      "island-block-lido-malamocco-village-24-u13",
+      "island-block-lido-malamocco-village-3-u8"
+    ],
+    "inventoryComplete": true,
+    "mandatory": [
+      "lido-modern-swimming-pools",
+      "lido-san-nicolo",
+      "lido-san-nicolo-jetty-mose-widening",
+      "island-ctrn-31ff4c39-5c7a-4b2e-a5ab-ff13da9b0345",
+      "island-ctrn-8d90cdac-66cf-41e8-9529-b75a78ca3f83",
+      "island-ctrn-c44d9675-c3ae-474c-b8fb-2f3f8648a818",
+      "island-ctrn-11126232-749b-45d3-9a40-57ccbe6c9b0d",
+      "island-ctrn-36a9f293-03c4-4f69-9404-c73003328410",
+      "island-ctrn-96d7f669-bc1a-40b4-a051-ed21c172ae07",
+      "island-ctrn-52e091ad-949c-45ea-9faa-32482c63b722",
+      "island-ctrn-a74e96bb-332d-445d-9ee1-113754cab77c",
+      "island-ctrn-fdb5eb13-32bf-430e-8639-6fd0c4838af7",
+      "island-ctrn-6af93f89-dbe7-41b5-9713-e87eea331b83",
+      "island-ctrn-c39acf5b-9ffd-481d-a669-41c879c01dbc",
+      "island-ctrn-0282c918-7c56-4bfd-b72f-992d5e6a8adc",
+      "island-ctrn-945ceb48-5b36-4797-9227-8d904d93b01f",
+      "island-block-lido-stabilimento-dei-bagni",
+      "island-block-lido-colonia-bagni-marini"
+    ]
+  },
+  "audit": {
+    "attributesChecked": 180,
+    "failed": 2,
+    "failureRate": 0.0111,
+    "threshold": 0.02,
+    "countMethod": {
+      "en": "Six attributes, N included, for each of the 12 ordinary walls, San Nicolò, the two dated surfaces and the 13 kept outlines and the two traced named groups (the Stabilimento’s 3 walls and the Colonia’s 4, each counted once): 30 features. The events are checked against what the edition draws and are not counted as separate attributes.",
+      "it": "Sei attributi, N compresi, per ciascuno dei 12 muri ordinari, per San Nicolò, per le due superfici datate e per le 13 sagome conservate e i due gruppi nominati ricalcati (i 3 muri dello Stabilimento e i 4 della Colonia, contati una volta ciascuno): 30 elementi. Gli eventi sono verificati su ciò che l’edizione disegna e non sono contati come attributi a parte."
+    },
+    "ordinaryAttributesChecked": 72,
+    "ordinaryAttributeFailures": 0,
+    "ordinaryEvidenceId": [
+      "i360",
+      "i361"
+    ],
+    "ordinaryGrades": {
+      "position": "C",
+      "footprint": "D",
+      "height": "D",
+      "roof": "C",
+      "appearance": "C",
+      "date": "C"
+    },
+    "ordinaryEvidence": [
+      {
+        "id": "island-block-lido-malamocco-village-13-u13",
+        "evidenceId": "i360",
+        "heightMeters": 6.2,
+        "baseMeters": 0,
+        "heightMethod": "island-block-group",
+        "centre": [
+          12.340121,
+          45.374535
+        ],
+        "first": 5,
+        "last": 5,
+        "grades": {
+          "position": "C",
+          "footprint": "D",
+          "height": "D",
+          "roof": "C",
+          "appearance": "C",
+          "date": "C"
+        }
+      },
+      {
+        "id": "island-block-lido-malamocco-village-10-u44",
+        "evidenceId": "i360",
+        "heightMeters": 6.2,
+        "baseMeters": 0,
+        "heightMethod": "island-block-group",
+        "centre": [
+          12.340169,
+          45.371097
+        ],
+        "first": 5,
+        "last": 5,
+        "grades": {
+          "position": "C",
+          "footprint": "D",
+          "height": "D",
+          "roof": "C",
+          "appearance": "C",
+          "date": "C"
+        }
+      },
+      {
+        "id": "island-block-lido-malamocco-village-9-u15",
+        "evidenceId": "i360",
+        "heightMeters": 9.3,
+        "baseMeters": 0,
+        "heightMethod": "island-block-group",
+        "centre": [
+          12.341066,
+          45.374134
+        ],
+        "first": 5,
+        "last": 5,
+        "grades": {
+          "position": "C",
+          "footprint": "D",
+          "height": "D",
+          "roof": "C",
+          "appearance": "C",
+          "date": "C"
+        }
+      },
+      {
+        "id": "island-block-lido-plan-buildings-338",
+        "evidenceId": "i361",
+        "heightMeters": 9.3,
+        "baseMeters": 0,
+        "heightMethod": "island-block-group",
+        "centre": [
+          12.373423,
+          45.413993
+        ],
+        "first": 5,
+        "last": 5,
+        "grades": {
+          "position": "C",
+          "footprint": "D",
+          "height": "D",
+          "roof": "D",
+          "appearance": "C",
+          "date": "B"
+        }
+      },
+      {
+        "id": "island-block-lido-malamocco-village-20-u1",
+        "evidenceId": "i360",
+        "heightMeters": 9.3,
+        "baseMeters": 0,
+        "heightMethod": "island-block-group",
+        "centre": [
+          12.341782,
+          45.373047
+        ],
+        "first": 5,
+        "last": 5,
+        "grades": {
+          "position": "C",
+          "footprint": "D",
+          "height": "D",
+          "roof": "C",
+          "appearance": "C",
+          "date": "C"
+        }
+      },
+      {
+        "id": "island-block-lido-malamocco-village-27-u4",
+        "evidenceId": "i360",
+        "heightMeters": 9.3,
+        "baseMeters": 0,
+        "heightMethod": "island-block-group",
+        "centre": [
+          12.337044,
+          45.37158
+        ],
+        "first": 5,
+        "last": 5,
+        "grades": {
+          "position": "C",
+          "footprint": "D",
+          "height": "D",
+          "roof": "C",
+          "appearance": "C",
+          "date": "C"
+        }
+      },
+      {
+        "id": "island-block-lido-malamocco-village-9-u5",
+        "evidenceId": "i360",
+        "heightMeters": 12.4,
+        "baseMeters": 0,
+        "heightMethod": "island-block-group",
+        "centre": [
+          12.341567,
+          45.373575
+        ],
+        "first": 5,
+        "last": 5,
+        "grades": {
+          "position": "C",
+          "footprint": "D",
+          "height": "D",
+          "roof": "C",
+          "appearance": "C",
+          "date": "C"
+        }
+      },
+      {
+        "id": "island-block-lido-malamocco-village-3-u38",
+        "evidenceId": "i360",
+        "heightMeters": 12.4,
+        "baseMeters": 0,
+        "heightMethod": "island-block-group",
+        "centre": [
+          12.340961,
+          45.373482
+        ],
+        "first": 5,
+        "last": 5,
+        "grades": {
+          "position": "C",
+          "footprint": "D",
+          "height": "D",
+          "roof": "C",
+          "appearance": "C",
+          "date": "C"
+        }
+      },
+      {
+        "id": "island-block-lido-malamocco-village-17-u17",
+        "evidenceId": "i360",
+        "heightMeters": 9.3,
+        "baseMeters": 0,
+        "heightMethod": "island-block-group",
+        "centre": [
+          12.336937,
+          45.372666
+        ],
+        "first": 5,
+        "last": 5,
+        "grades": {
+          "position": "C",
+          "footprint": "D",
+          "height": "D",
+          "roof": "C",
+          "appearance": "C",
+          "date": "C"
+        }
+      },
+      {
+        "id": "island-block-lido-malamocco-village-11-u2",
+        "evidenceId": "i360",
+        "heightMeters": 12.4,
+        "baseMeters": 0,
+        "heightMethod": "island-block-group",
+        "centre": [
+          12.340721,
+          45.373955
+        ],
+        "first": 5,
+        "last": 5,
+        "grades": {
+          "position": "C",
+          "footprint": "D",
+          "height": "D",
+          "roof": "C",
+          "appearance": "C",
+          "date": "C"
+        }
+      },
+      {
+        "id": "island-block-lido-malamocco-village-24-u13",
+        "evidenceId": "i360",
+        "heightMeters": 6.2,
+        "baseMeters": 0,
+        "heightMethod": "island-block-group",
+        "centre": [
+          12.338761,
+          45.371241
+        ],
+        "first": 5,
+        "last": 5,
+        "grades": {
+          "position": "C",
+          "footprint": "D",
+          "height": "D",
+          "roof": "C",
+          "appearance": "C",
+          "date": "C"
+        }
+      },
+      {
+        "id": "island-block-lido-malamocco-village-3-u8",
+        "evidenceId": "i360",
+        "heightMeters": 12.4,
+        "baseMeters": 0,
+        "heightMethod": "island-block-group",
+        "centre": [
+          12.340551,
+          45.373179
+        ],
+        "first": 5,
+        "last": 5,
+        "grades": {
+          "position": "C",
+          "footprint": "D",
+          "height": "D",
+          "roof": "C",
+          "appearance": "C",
+          "date": "C"
+        }
+      }
+    ],
+    "landmarkModels": [
+      {
+        "id": "lido-san-nicolo",
+        "note": {
+          "en": "The church of 1627–1628 follows the survey outline of way 140950703 (model x −15 to 9.4 m, y −77.25 to −26.9 m; outline x −15 to 9.5 m, y −77.1 to −27.5 m) and the four ranges the monastery outline (model x 4–82.5 m, y −31.9 to 28.9 m; outline x 4–81.9 m, y −31.9 to 28.9 m), at the 2008 LiDAR eaves of 12.47 m and 12.12 m. Levi (1890, §141, p. 88) gives the tower about 38 m with a fifteenth-century shaft and a seventeenth-century belfry, and Bernardello and Merlo date the cloister to 1530, the dormitory’s raising to 1584 and the north range’s present form to about 1620, all before 1729. No wall enters the site’s clearance. All six attributes are C with their reasoning. Supported.",
+          "it": "La chiesa del 1627–1628 segue la sagoma di rilievo del way 140950703 (modello x da −15 a 9,4 m, y da −77,25 a −26,9 m; sagoma x da −15 a 9,5 m, y da −77,1 a −27,5 m) e le quattro ali la sagoma del monastero (modello x 4–82,5 m, y da −31,9 a 28,9 m; sagoma x 4–81,9 m, y da −31,9 a 28,9 m), alle gronde LiDAR del 2008 di 12,47 m e 12,12 m. Levi (1890, §141, p. 88) dà al campanile circa 38 m con canna del Quattrocento e cella del Seicento, e Bernardello e Merlo datano il chiostro al 1530, il sopralzo del dormitorio al 1584 e la forma attuale dell’ala nord a verso il 1620, tutti anteriori al 1729. Nessun muro entra nell’area di rispetto del sito. Tutti e sei gli attributi sono C con la loro motivazione. Sostenuto."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "C",
+          "roof": "C",
+          "appearance": "C",
+          "date": "C"
+        },
+        "result": "pass"
+      }
+    ],
+    "namedStockWalls": [
+      {
+        "id": "island-ctrn-31ff4c39-5c7a-4b2e-a5ab-ff13da9b0345",
+        "name": {
+          "en": "The Grand Hotel des Bains",
+          "it": "Il Grand Hotel des Bains"
+        },
+        "evidenceId": "i180",
+        "heightMeters": 18.6,
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "C",
+          "roof": "C",
+          "appearance": "D",
+          "date": "C"
+        },
+        "result": "fail: footprint",
+        "note": {
+          "en": "The Grand Hotel des Bains, keyed b on Baedeker’s plan, opened in 1900 and was enlarged in 1905–1906 (Nicoletto). Its 18.6 m height is reasoned by type, five storeys at 3.71 m like the Hungaria of 1907, at C with its note. Its footprint fails: see the failures. Position, height, roof, appearance D and date C are supported.",
+          "it": "Il Grand Hotel des Bains, indicato con b sulla pianta di Baedeker, aprì nel 1900 e fu ampliato nel 1905–1906 (Nicoletto). La sua altezza di 18,6 m è dedotta dal tipo, cinque piani da 3,71 m come l’Hungaria del 1907, a C con la sua nota. La sua sagoma non supera la verifica: vedere gli errori. Posizione, altezza, tetto, aspetto D e data C sono sostenuti."
+        }
+      },
+      {
+        "id": "island-ctrn-8d90cdac-66cf-41e8-9529-b75a78ca3f83",
+        "name": {
+          "en": "The Ausonia & Hungaria",
+          "it": "L’Ausonia & Hungaria"
+        },
+        "evidenceId": "i255",
+        "heightMeters": 20,
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "C",
+          "roof": "C",
+          "appearance": "D",
+          "date": "C"
+        },
+        "result": "pass",
+        "note": {
+          "en": "The Hungaria, opened in 1907, stands at 20 m: the Gazzettino of 19 March 1906 (via Nicoletto) describes 130 rooms on five floors and the Comune objected to its height of about 20 m. On the fitted 1913 plan 51% of the outline falls on printed pixels and 100% within 5 m of them. Supported.",
+          "it": "L’Hungaria, aperto nel 1907, sorge a 20 m: il Gazzettino del 19 marzo 1906 (tramite Nicoletto) descrive 130 camere su cinque piani e il Comune si oppose alla sua altezza di circa 20 m. Sulla pianta del 1913 adattata il 51% della sagoma cade su pixel stampati e il 100% entro 5 m da essi. Sostenuto."
+        }
+      },
+      {
+        "id": "island-ctrn-c44d9675-c3ae-474c-b8fb-2f3f8648a818",
+        "name": {
+          "en": "The Excelsior",
+          "it": "L’Excelsior"
+        },
+        "evidenceId": "i53",
+        "heightMeters": 6.54,
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "C",
+          "roof": "C",
+          "appearance": "D",
+          "date": "C"
+        },
+        "result": "fail: height",
+        "note": {
+          "en": "The Excelsior, opened on 21 July 1908 and keyed a on the plan, stands on its survey outline. On the fitted 1913 plan 65% of the outline falls on printed pixels and 91% within 5 m of them. Its height fails: see the failures. Position, footprint, roof, appearance D and date C are supported.",
+          "it": "L’Excelsior, aperto il 21 luglio 1908 e indicato con a sulla pianta, sorge sulla sua sagoma di rilievo. Sulla pianta del 1913 adattata il 65% della sagoma cade su pixel stampati e il 91% entro 5 m da essi. La sua altezza non supera la verifica: vedere gli errori. Posizione, sagoma, tetto, aspetto D e data C sono sostenuti."
+        }
+      },
+      {
+        "id": "island-ctrn-11126232-749b-45d3-9a40-57ccbe6c9b0d",
+        "name": {
+          "en": "Santa Maria Elisabetta",
+          "it": "Santa Maria Elisabetta"
+        },
+        "evidenceId": "i53",
+        "heightMeters": 7.25,
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "C",
+          "roof": "C",
+          "appearance": "D",
+          "date": "C"
+        },
+        "result": "pass",
+        "note": {
+          "en": "Santa Maria Elisabetta stands on its survey outline at its 2008 LiDAR eaves of 7.25 m. Levi (1890, pp. 72–73) has the old oratory made a parish in 1627 and probably rebuilt larger before its consecration in 1671, still in use in 1890. Presence and date C are supported, the roof is drawn hipped and the appearance is D with no façade type. The plan prints the church’s block at the edge of the outline, within the fit’s error (49% of the outline within 5 m of printed pixels). Supported.",
+          "it": "Santa Maria Elisabetta sorge sulla sua sagoma di rilievo alla gronda LiDAR del 2008 di 7,25 m. Levi (1890, pp. 72–73) dice l’antico oratorio eretto in parrocchia nel 1627 e probabilmente rifatto più ampio prima della consacrazione del 1671, ancora in uso nel 1890. Presenza e data C sono sostenute, il tetto è disegnato a padiglione e l’aspetto è D, senza tipo di facciata. La pianta stampa l’isolato della chiesa al margine della sagoma, entro l’errore dell’adattamento (49% della sagoma entro 5 m da pixel stampati). Sostenuto."
+        }
+      },
+      {
+        "id": "island-ctrn-36a9f293-03c4-4f69-9404-c73003328410",
+        "name": {
+          "en": "The Villa Gemma, via Dardanelli 22 (record 132)",
+          "it": "La Villa Gemma, via Dardanelli 22 (scheda 132)"
+        },
+        "evidenceId": "i53",
+        "heightMeters": 12.81,
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "C",
+          "roof": "C",
+          "appearance": "D",
+          "date": "C"
+        },
+        "result": "pass",
+        "note": {
+          "en": "The Villa Gemma, via Dardanelli 22 (record 132), dated 1905–1906 in L’architettura del Lido, stands on the survey outline the snapshot’s house numbers and street names place at that address, at its 2008 LiDAR eaves carried back at C. The house number 22b falls inside the outline. On the fitted 1913 plan 35% of the outline falls on printed pixels and 85% within 5 m of them. Supported.",
+          "it": "La Villa Gemma, via Dardanelli 22 (scheda 132), datata 1905–1906 da L’architettura del Lido, sorge sulla sagoma di rilievo che i numeri civici e i nomi delle vie dell’estratto collocano a quell’indirizzo, alla sua gronda LiDAR del 2008 riportata indietro con grado C. Il civico 22b cade dentro la sagoma. Sulla pianta del 1913 adattata il 35% della sagoma cade su pixel stampati e il 85% entro 5 m da essi. Sostenuto."
+        }
+      },
+      {
+        "id": "island-ctrn-96d7f669-bc1a-40b4-a051-ed21c172ae07",
+        "name": {
+          "en": "The Villa Romanelli, via Enrico Dandolo 20 (record 103)",
+          "it": "La Villa Romanelli, via Enrico Dandolo 20 (scheda 103)"
+        },
+        "evidenceId": "i53",
+        "heightMeters": 12.11,
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "C",
+          "roof": "C",
+          "appearance": "D",
+          "date": "C"
+        },
+        "result": "pass",
+        "note": {
+          "en": "The Villa Romanelli, via Enrico Dandolo 20 (record 103), dated 1906 in L’architettura del Lido, stands on the survey outline the snapshot’s house numbers and street names place at that address, at its 2008 LiDAR eaves carried back at C. On the fitted 1913 plan 46% of the outline falls on printed pixels and 100% within 5 m of them. Supported.",
+          "it": "La Villa Romanelli, via Enrico Dandolo 20 (scheda 103), datata 1906 da L’architettura del Lido, sorge sulla sagoma di rilievo che i numeri civici e i nomi delle vie dell’estratto collocano a quell’indirizzo, alla sua gronda LiDAR del 2008 riportata indietro con grado C. Sulla pianta del 1913 adattata il 46% della sagoma cade su pixel stampati e il 100% entro 5 m da essi. Sostenuto."
+        }
+      },
+      {
+        "id": "island-ctrn-52e091ad-949c-45ea-9faa-32482c63b722",
+        "name": {
+          "en": "The Villa Margherita, now the Hotel Atlanta, via Lepanto 15 (record 101)",
+          "it": "La Villa Margherita, oggi Hotel Atlanta, via Lepanto 15 (scheda 101)"
+        },
+        "evidenceId": "i53",
+        "heightMeters": 13.48,
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "C",
+          "roof": "C",
+          "appearance": "D",
+          "date": "C"
+        },
+        "result": "pass",
+        "note": {
+          "en": "The Villa Margherita, now the Hotel Atlanta, via Lepanto 15 (record 101), dated 1908–1909 in L’architettura del Lido, stands on the survey outline the snapshot’s house numbers and street names place at that address, at its 2008 LiDAR eaves carried back at C. On the fitted 1913 plan 34% of the outline falls on printed pixels and 76% within 5 m of them. Supported.",
+          "it": "La Villa Margherita, oggi Hotel Atlanta, via Lepanto 15 (scheda 101), datata 1908–1909 da L’architettura del Lido, sorge sulla sagoma di rilievo che i numeri civici e i nomi delle vie dell’estratto collocano a quell’indirizzo, alla sua gronda LiDAR del 2008 riportata indietro con grado C. Sulla pianta del 1913 adattata il 34% della sagoma cade su pixel stampati e il 76% entro 5 m da essi. Sostenuto."
+        }
+      },
+      {
+        "id": "island-ctrn-a74e96bb-332d-445d-9ee1-113754cab77c",
+        "name": {
+          "en": "The Villa Quarti, Riviera San Nicolò 7 (record 036)",
+          "it": "La Villa Quarti, Riviera San Nicolò 7 (scheda 036)"
+        },
+        "evidenceId": "i53",
+        "heightMeters": 12.12,
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "C",
+          "roof": "C",
+          "appearance": "D",
+          "date": "C"
+        },
+        "result": "pass",
+        "note": {
+          "en": "The Villa Quarti, Riviera San Nicolò 7 (record 036), dated 1909 in L’architettura del Lido, stands on the survey outline the snapshot’s house numbers and street names place at that address, at its 2008 LiDAR eaves carried back at C. The outline lies north of the plan’s frame. Supported.",
+          "it": "La Villa Quarti, Riviera San Nicolò 7 (scheda 036), datata 1909 da L’architettura del Lido, sorge sulla sagoma di rilievo che i numeri civici e i nomi delle vie dell’estratto collocano a quell’indirizzo, alla sua gronda LiDAR del 2008 riportata indietro con grado C. La sagoma si trova a nord della cornice della pianta. Sostenuto."
+        }
+      },
+      {
+        "id": "island-ctrn-fdb5eb13-32bf-430e-8639-6fd0c4838af7",
+        "name": {
+          "en": "The Villa Lisa, via Negroponte 11 (record 065)",
+          "it": "La Villa Lisa, via Negroponte 11 (scheda 065)"
+        },
+        "evidenceId": "i53",
+        "heightMeters": 10.57,
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "C",
+          "roof": "C",
+          "appearance": "D",
+          "date": "C"
+        },
+        "result": "pass",
+        "note": {
+          "en": "The Villa Lisa, via Negroponte 11 (record 065), dated 1912 in L’architettura del Lido, stands on the survey outline the snapshot’s house numbers and street names place at that address, at its 2008 LiDAR eaves carried back at C. The plan draws the street but no building on the plot, so its survey predates 1912; the record’s year stands at C. Supported.",
+          "it": "La Villa Lisa, via Negroponte 11 (scheda 065), datata 1912 da L’architettura del Lido, sorge sulla sagoma di rilievo che i numeri civici e i nomi delle vie dell’estratto collocano a quell’indirizzo, alla sua gronda LiDAR del 2008 riportata indietro con grado C. La pianta disegna la via ma nessun edificio sul lotto, perciò il suo rilievo è anteriore al 1912; l’anno della scheda vale a C. Sostenuto."
+        }
+      },
+      {
+        "id": "island-ctrn-6af93f89-dbe7-41b5-9713-e87eea331b83",
+        "name": {
+          "en": "The Villa Tripoli, via Smirne 4a (record 032)",
+          "it": "La Villa Tripoli, via Smirne 4a (scheda 032)"
+        },
+        "evidenceId": "i53",
+        "heightMeters": 8.4,
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "C",
+          "roof": "C",
+          "appearance": "D",
+          "date": "C"
+        },
+        "result": "pass",
+        "note": {
+          "en": "The Villa Tripoli, via Smirne 4a (record 032), dated 1912 in L’architettura del Lido, stands on the survey outline the snapshot’s house numbers and street names place at that address, at its 2008 LiDAR eaves carried back at C. The plan draws the street but no building on the plot, so its survey predates 1912; the record’s year stands at C. Supported.",
+          "it": "La Villa Tripoli, via Smirne 4a (scheda 032), datata 1912 da L’architettura del Lido, sorge sulla sagoma di rilievo che i numeri civici e i nomi delle vie dell’estratto collocano a quell’indirizzo, alla sua gronda LiDAR del 2008 riportata indietro con grado C. La pianta disegna la via ma nessun edificio sul lotto, perciò il suo rilievo è anteriore al 1912; l’anno della scheda vale a C. Sostenuto."
+        }
+      },
+      {
+        "id": "island-ctrn-c39acf5b-9ffd-481d-a669-41c879c01dbc",
+        "name": {
+          "en": "The Villa Dalla Baratta, Gran Viale Santa Maria Elisabetta 61 (record 059)",
+          "it": "La Villa Dalla Baratta, Gran Viale Santa Maria Elisabetta 61 (scheda 059)"
+        },
+        "evidenceId": "i53",
+        "heightMeters": 12.5,
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "C",
+          "roof": "C",
+          "appearance": "D",
+          "date": "C"
+        },
+        "result": "pass",
+        "note": {
+          "en": "The Villa Dalla Baratta, Gran Viale Santa Maria Elisabetta 61 (record 059), dated 1913 in L’architettura del Lido, stands on the survey outline the snapshot’s house numbers and street names place at that address, at its 2008 LiDAR eaves carried back at C. The house numbers 61 to 61e fall inside the outline. On the fitted 1913 plan 2% of the outline falls on printed pixels and 51% within 5 m of them. Supported.",
+          "it": "La Villa Dalla Baratta, Gran Viale Santa Maria Elisabetta 61 (scheda 059), datata 1913 da L’architettura del Lido, sorge sulla sagoma di rilievo che i numeri civici e i nomi delle vie dell’estratto collocano a quell’indirizzo, alla sua gronda LiDAR del 2008 riportata indietro con grado C. I civici da 61 a 61e cadono dentro la sagoma. Sulla pianta del 1913 adattata il 2% della sagoma cade su pixel stampati e il 51% entro 5 m da essi. Sostenuto."
+        }
+      },
+      {
+        "id": "island-ctrn-0282c918-7c56-4bfd-b72f-992d5e6a8adc",
+        "name": {
+          "en": "Santa Maria Assunta, Malamocco",
+          "it": "Santa Maria Assunta, Malamocco"
+        },
+        "evidenceId": "i53",
+        "heightMeters": 12.5,
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "C",
+          "roof": "C",
+          "appearance": "D",
+          "date": "C"
+        },
+        "result": "pass",
+        "note": {
+          "en": "Santa Maria Assunta stands on its survey outline at its 12.5 m LiDAR eaves, outside the plan, as the church of the village Baedeker (p. 412) describes. Supported.",
+          "it": "Santa Maria Assunta sorge sulla sua sagoma di rilievo alla gronda LiDAR di 12,5 m, fuori della pianta, come chiesa del paese che Baedeker (p. 412) descrive. Sostenuto."
+        }
+      },
+      {
+        "id": "island-ctrn-945ceb48-5b36-4797-9227-8d904d93b01f",
+        "name": {
+          "en": "Malamocco’s bell tower",
+          "it": "Il campanile di Malamocco"
+        },
+        "evidenceId": "i264",
+        "heightMeters": 19,
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "C",
+          "roof": "C",
+          "appearance": "D",
+          "date": "C"
+        },
+        "result": "pass",
+        "note": {
+          "en": "Malamocco’s bell tower stands on its survey outline at the 19 m that Levi (1890, p. 72) prints, dating it to the seventeenth century as a replacement for an older tower. Height C rests on that printed figure. It is drawn as a plain prism, appearance D. Supported.",
+          "it": "Il campanile di Malamocco sorge sulla sua sagoma di rilievo ai 19 m stampati da Levi (1890, p. 72), che lo data al Seicento in sostituzione di una torre più antica. L’altezza C poggia su quella cifra stampata. È disegnato come un prisma semplice, aspetto D. Sostenuto."
+        }
+      },
+      {
+        "id": "island-block-lido-stabilimento-dei-bagni",
+        "walls": 3,
+        "grades": {
+          "position": "C",
+          "footprint": "D",
+          "height": "D",
+          "roof": "D",
+          "appearance": "C",
+          "date": "B"
+        },
+        "result": "pass",
+        "note": {
+          "en": "The Stabilimento dei Bagni with the post office, which the plan names at the sea end of the Viale Vittorio Emanuele III and Baedeker dates as enlarged in 1908, is traced as one whole group of three walls. 81% of it falls on printed pixels and all of it within 5 m. Presence B from the dated plan is supported; its two storeys are a placeholder. Footprint D is a nit, since the register proposes C.",
+          "it": "Lo Stabilimento dei Bagni con la posta, che la pianta nomina in fondo al Viale Vittorio Emanuele III e Baedeker dice ampliato nel 1908, è ricalcato come un unico gruppo intero di tre muri. L’81% cade su pixel stampati e tutto entro 5 m. La presenza B dalla pianta datata è sostenuta; i due piani sono un segnaposto. La sagoma D è un rilievo minore, poiché il registro propone C."
+        }
+      },
+      {
+        "id": "island-block-lido-colonia-bagni-marini",
+        "walls": 4,
+        "grades": {
+          "position": "C",
+          "footprint": "D",
+          "height": "D",
+          "roof": "D",
+          "appearance": "C",
+          "date": "B"
+        },
+        "result": "pass",
+        "note": {
+          "en": "The Colonia Bagni Marini, the Ospizio Marino of 1868–1869, is traced from the plan as one whole group of four walls. 88% of it falls on printed pixels and all of it within 5 m. Presence B is supported; its two storeys are a placeholder. Footprint D is a nit, since the register proposes C.",
+          "it": "La Colonia Bagni Marini, l’Ospizio Marino del 1868–1869, è ricalcata dalla pianta come un unico gruppo intero di quattro muri. L’88% cade su pixel stampati e tutto entro 5 m. La presenza B è sostenuta; i due piani sono un segnaposto. La sagoma D è un rilievo minore, poiché il registro propone C."
+        }
+      }
+    ],
+    "datedSurfaces": [
+      {
+        "id": "lido-san-nicolo-jetty-mose-widening",
+        "kind": "water",
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "N",
+          "roof": "N",
+          "appearance": "C",
+          "date": "C"
+        },
+        "result": "pass",
+        "note": {
+          "en": "Water over today’s jetty root outside a 14 m band about the pre-MOSE centreline read on the 1994–1998 national orthophoto. The MOSE works began on 14 May 2003. In the jetty view the arm is a narrow mole. Height and roof are N. Supported.",
+          "it": "Acqua sulla radice odierna del molo fuori di una fascia di 14 m attorno all’asse anteriore al MOSE letto sull’ortofoto nazionale 1994–1998. I lavori del MOSE iniziarono il 14 maggio 2003. Nella veduta del molo il braccio è un molo stretto. Altezza e tetto sono N. Sostenuto."
+        }
+      },
+      {
+        "id": "lido-modern-swimming-pools",
+        "kind": "land",
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "N",
+          "roof": "N",
+          "appearance": "C",
+          "date": "C"
+        },
+        "result": "pass",
+        "note": {
+          "en": "Ground under the modern swimming pools, which no source dates before 1913. Height and roof are N. Supported.",
+          "it": "Terreno sotto le piscine moderne, che nessuna fonte data prima del 1913. Altezza e tetto sono N. Sostenuto."
+        }
+      }
+    ],
+    "eventDecisions": [
+      {
+        "id": "des-bains-built",
+        "treatment": "drawn",
+        "note": {
+          "en": "Drawn on today’s outline; its footprint fails. See the failures.",
+          "it": "Disegnato sulla sagoma odierna; la sua sagoma non supera la verifica. Vedere gli errori."
+        }
+      },
+      {
+        "id": "des-bains-rebuilt",
+        "treatment": "appears early",
+        "note": {
+          "en": "The outline drawn is the form of 1924–1926, so this event’s form appears early in the footprint failure.",
+          "it": "La sagoma disegnata è la forma del 1924–1926, perciò la forma di questo evento compare in anticipo nell’errore della sagoma."
+        }
+      },
+      {
+        "id": "hungaria",
+        "treatment": "drawn",
+        "note": {
+          "en": "Opened in 1907, at 20 m. Supported.",
+          "it": "Aperto nel 1907, a 20 m. Sostenuto."
+        }
+      },
+      {
+        "id": "excelsior",
+        "treatment": "drawn",
+        "note": {
+          "en": "Opened in 1908; its height fails. See the failures.",
+          "it": "Aperto nel 1908; la sua altezza non supera la verifica. Vedere gli errori."
+        }
+      },
+      {
+        "id": "villa-quarter-1900-1913",
+        "treatment": "drawn",
+        "note": {
+          "en": "Seven dated villas and the plan’s blocks. Supported.",
+          "it": "Sette ville datate e gli isolati della pianta. Sostenuto."
+        }
+      },
+      {
+        "id": "stabilimento-enlarged-1908",
+        "treatment": "drawn",
+        "note": {
+          "en": "Traced from the plan. Supported.",
+          "it": "Ricalcato dalla pianta. Sostenuto."
+        }
+      },
+      {
+        "id": "lido-inlet-south-jetty",
+        "treatment": "drawn",
+        "note": {
+          "en": "Standing by 1897–1901, narrow before the MOSE works. Supported.",
+          "it": "In piedi nel 1897–1901, stretto prima dei lavori del MOSE. Sostenuto."
+        }
+      },
+      {
+        "id": "airfield",
+        "treatment": "absent",
+        "note": {
+          "en": "Opened in 1915. Supported.",
+          "it": "Aperto nel 1915. Sostenuto."
+        }
+      }
+    ]
+  },
+  "failures": [
+    {
+      "id": "island-ctrn-31ff4c39-5c7a-4b2e-a5ab-ff13da9b0345",
+      "attribute": "footprint",
+      "finding": {
+        "en": "The Grand Hotel des Bains stands on its 2010 survey outline, two pieces of 6,295 m², graded C as persistence. Fitted on the input’s four control points (residuals 0.3–7 m), Baedeker’s plan prints the hotel, keyed b, as a narrow range along the Gran Viale a Mare. The outline’s western wings and northern arm lie over the plan’s park: 30% of the outline falls on printed pixels and 75% within 5 m, against 100% for the Hungaria and 91% for the Excelsior. Nicoletto has the south wing destroyed in 1916 and the hotel given its present form by Sicher in 1924–1926. The outline drawn in 1913 is therefore the later form, and persistence at C is not supported.",
+        "it": "Il Grand Hotel des Bains sorge sulla sua sagoma di rilievo del 2010, due pezzi per 6.295 m², con grado C per persistenza. Adattata sui quattro punti di controllo dei dati (residui 0,3–7 m), la pianta di Baedeker stampa l’albergo, indicato con b, come un corpo stretto lungo il Gran Viale a Mare. Le ali occidentali e il braccio nord della sagoma cadono sul parco della pianta: il 30% della sagoma cade su pixel stampati e il 75% entro 5 m, contro il 100% dell’Hungaria e il 91% dell’Excelsior. Nicoletto dice l’ala sud distrutta nel 1916 e la forma attuale data all’albergo da Sicher nel 1924–1926. La sagoma disegnata nel 1913 è dunque la forma posteriore, e la persistenza a C non è sostenuta."
+      },
+      "fix": {
+        "en": "Correct the feature: in research/data/islands/lido.json, editions[\"1913\"], take island-ctrn-31ff4c39-5c7a-4b2e-a5ab-ff13da9b0345 out of keep and heights and trace the printed block b as a whole block group (blockGroups, whole: true) with its own grades and storeys, as the Stabilimento is traced; or cut the outline to the printed range. The 1997 outline, Sicher’s form, stays.",
+        "it": "Correggere l’elemento: in research/data/islands/lido.json, editions[\"1913\"], togliere island-ctrn-31ff4c39-5c7a-4b2e-a5ab-ff13da9b0345 da keep e da heights e ricalcare l’isolato stampato b come gruppo intero (blockGroups, whole: true) con gradi e piani propri, come è ricalcato lo Stabilimento; oppure ridurre la sagoma al corpo stampato. La sagoma del 1997, la forma di Sicher, resta."
+      },
+      "evidence": [
+        "research/data/islands/lido.json, editions[\"1913\"].keep",
+        "scripts/island-lido.py, PLAN_CONTROLS",
+        "Baedeker (1913), p. 411, page image n584",
+        "research/notes/registers/islands-lido.md, 1913 (Nicoletto)",
+        "lido-1913-hotels.jpg"
+      ]
+    },
+    {
+      "id": "island-ctrn-c44d9675-c3ae-474c-b8fb-2f3f8648a818",
+      "attribute": "height",
+      "finding": {
+        "en": "The Excelsior stands on its survey outline at 6.54 m, the 2008 LiDAR eaves proxy carried back at C, and its card gives only the edition’s rule. Baedeker (1913, p. 341) describes the Excelsior Palace of 1907–1908 with a view-tower and 500 beds, the regional photograph CRV-F_0020738 (between 1894 and 1915) shows its long seafront elevation rising behind the beach, and the Lido’s dated-input note and gap lido-build-hotel-heights record that the proxy reads a courtyard or a low part of this 8,059 m² outline. Two storeys to the eaves do not represent the hotel of 1913, so C is not supported. In the close view it is no taller than the villas near it.",
+        "it": "L’Excelsior sorge sulla sua sagoma di rilievo a 6,54 m, l’indicatore LiDAR di gronda del 2008 riportato indietro con grado C, e la sua scheda dà solo la regola dell’edizione. Baedeker (1913, p. 341) descrive l’Excelsior Palace del 1907–1908 con una torre panoramica e 500 letti, la fotografia regionale CRV-F_0020738 (fra il 1894 e il 1915) mostra il suo lungo prospetto a mare che si eleva dietro l’arenile, e la nota dei dati datati del Lido e la lacuna lido-build-hotel-heights registrano che l’indicatore legge una corte o una parte bassa di questa sagoma di 8.059 m². Due piani alla gronda non rappresentano l’albergo del 1913, perciò C non è sostenuto. Nella veduta ravvicinata non è più alto delle ville vicine."
+      },
+      "fix": {
+        "en": "Correct the feature: give the Excelsior a height of its own in research/data/islands/lido.json, editions[\"1913\"].heights[\"island-ctrn-c44d9675-c3ae-474c-b8fb-2f3f8648a818\"], from a source of its storeys (Nicoletto, the dated Filippi photograph) or reasoned by type as for the Des Bains, at C with its note and sources; or hold the outline. Lowering the grade is not open: the hotel is a named building whose form is known.",
+        "it": "Correggere l’elemento: dare all’Excelsior un’altezza propria in research/data/islands/lido.json, editions[\"1913\"].heights[\"island-ctrn-c44d9675-c3ae-474c-b8fb-2f3f8648a818\"], da una fonte dei suoi piani (Nicoletto, la fotografia datata del fondo Filippi) o dedotta dal tipo come per il Des Bains, a C con nota e fonti; oppure tenere la sagoma in sospeso. Abbassare il grado non è possibile: l’albergo è un edificio nominato di forma nota."
+      },
+      "evidence": [
+        "research/data/islands/lido.json, editions[\"1913\"].keep and .heights",
+        "research/notes/city/lido-dated-input.md, Heights of their own",
+        "research/directory/gaps/islands-lido-build.json, lido-build-hotel-heights",
+        "research/notes/registers/gaps-cartography-lido.md, CRV-F_0020738",
+        "Baedeker (1913), p. 341",
+        "lido-1913-excelsior.jpg"
+      ]
+    }
+  ],
+  "nits": [
+    {
+      "id": "L1913-N-cards",
+      "record": "research/data/islands/lido.json, editions[\"1913\"].keep; the reader’s featureCard",
+      "finding": {
+        "en": "The kept outlines’ cards carry the edition note and the edition’s whole source list, and are headed “Building carried back from its Today outline and height”. A reader who opens one does not learn which named building it is, except where a heights entry gives a note of its own.",
+        "it": "Le schede delle sagome conservate portano la nota dell’edizione e l’intero elenco delle fonti dell’edizione, con il titolo «Edificio riportato dalla sua sagoma e altezza odierne». Chi ne apre una non sa quale edificio nominato sia, salvo dove una voce di altezza dà una nota propria."
+      },
+      "fix": {
+        "en": "Give each kept named outline a note of its own in both languages that names it and cites its own sources.",
+        "it": "Dare a ogni sagoma nominata conservata una nota propria in entrambe le lingue che la nomini e citi le sue fonti."
+      }
+    },
+    {
+      "id": "L1913-N-traced",
+      "record": "research/data/islands/lido.json, editions[\"1913\"].blockGroups stabilimento-dei-bagni and colonia-bagni-marini: grades.footprint",
+      "finding": {
+        "en": "The register (1913) proposes footprint C for the lost buildings the plan draws, such as the Stabilimento and the Colonia; the input grades them D. Both fall wholly within 5 m of the plan’s printed pixels.",
+        "it": "Il registro (1913) propone sagoma C per gli edifici scomparsi che la pianta disegna, come lo Stabilimento e la Colonia; i dati li valutano D. Entrambi cadono per intero entro 5 m dai pixel stampati della pianta."
+      },
+      "fix": {
+        "en": "Grade their footprints C with the plan’s fit as the reasoning, or record why D.",
+        "it": "Dare alle loro sagome grado C con l’adattamento della pianta come motivazione, o registrare perché D."
+      }
+    }
+  ],
+  "observations": [
+    {
+      "en": "Eleven sampled units belong to the Malamocco village group, three storeys give or take one (6.2–12.4 m), graded C D D C C C, and one is a block traced from the plan, graded C D D D C B. All 72 attributes are supported, and English and Italian agree row by row.",
+      "it": "Undici unità estratte appartengono al gruppo del paese di Malamocco, tre piani uno in più o in meno (6,2–12,4 m), con gradi C D D C C C, e una è un isolato ricalcato dalla pianta, con gradi C D D D C B. Tutti i 72 attributi sono sostenuti, e inglese e italiano concordano riga per riga."
+    },
+    {
+      "en": "Baedeker’s plan was fitted on the input’s four control points and reproduces its residuals (0.3, 5.6, 6.8 and 0.8 m). The sampled traced block plan-buildings-338 falls 81% on printed pixels and wholly within 5 m, which supports its presence at B. The villas at via Smirne and via Negroponte, dated 1912, are not printed on their plots, so the plan’s survey predates them, and the Riviera San Nicolò villa lies beyond the plan’s frame.",
+      "it": "La pianta di Baedeker è stata adattata sui quattro punti di controllo dei dati e ne riproduce i residui (0,3, 5,6, 6,8 e 0,8 m). L’isolato ricalcato estratto plan-buildings-338 cade per l’81% su pixel stampati e per intero entro 5 m, il che ne sostiene la presenza a B. Le ville di via Smirne e via Negroponte, datate 1912, non sono stampate sui loro lotti, perciò il rilievo della pianta è anteriore, e la villa della Riviera San Nicolò sta oltre la cornice della pianta."
+    },
+    {
+      "en": "The plan prints the canals of the Parco and the Giardini Pubblici, since filled, which the edition does not yet draw as water; the builder records this as the open question lido-build-1913-traced.",
+      "it": "La pianta stampa i canali del Parco e dei Giardini Pubblici, poi interrati, che l’edizione non disegna ancora come acqua; il costruttore lo registra come questione aperta lido-build-1913-traced."
+    }
+  ],
+  "visual": {
+    "browser": "Headless Chromium 159.0.8154.6 via Playwright",
+    "viewport": {
+      "width": 1280,
+      "height": 800
+    },
+    "editionSlot": 5,
+    "pageLoads": 11,
+    "fixedCameras": [
+      {
+        "approach": "overview",
+        "url": "/?era=1913&place=arsenale&view=3d&cam=12.36200%2C45.39200%2C12.90%2C35.0%2C25.0",
+        "file": "lido-1913-overview.jpg"
+      },
+      {
+        "approach": "boundary",
+        "url": "/?era=1913&place=arsenale&view=3d&cam=12.36000%2C45.41900%2C15.30%2C60.0%2C150.0",
+        "file": "lido-1913-boundary.jpg"
+      },
+      {
+        "approach": "landmark orbit 1",
+        "url": "/?era=1913&place=arsenale&view=3d&cam=12.38082%2C45.42793%2C17.20%2C58.0%2C200.0",
+        "file": "lido-1913-orbit-1.jpg"
+      },
+      {
+        "approach": "landmark orbit 2",
+        "url": "/?era=1913&place=arsenale&view=3d&cam=12.38082%2C45.42793%2C17.20%2C58.0%2C320.0",
+        "file": "lido-1913-orbit-2.jpg"
+      },
+      {
+        "approach": "landmark orbit 3",
+        "url": "/?era=1913&place=arsenale&view=3d&cam=12.38082%2C45.42793%2C17.20%2C58.0%2C80.0",
+        "file": "lido-1913-orbit-3.jpg"
+      }
+    ],
+    "additionalViews": [
+      {
+        "view": "malamocco",
+        "url": "/?era=1913&place=arsenale&view=3d&cam=12.33920%2C45.37270%2C17.60%2C55.0%2C20.0",
+        "file": "lido-1913-malamocco.jpg"
+      },
+      {
+        "view": "sanNicolo",
+        "url": "/?era=1913&place=arsenale&view=3d&cam=12.38180%2C45.42780%2C18.00%2C55.0%2C300.0",
+        "file": "lido-1913-sanNicolo.jpg"
+      },
+      {
+        "view": "sme",
+        "url": "/?era=1913&place=arsenale&view=3d&cam=12.36890%2C45.41720%2C17.60%2C55.0%2C60.0",
+        "file": "lido-1913-sme.jpg"
+      },
+      {
+        "view": "hotels",
+        "url": "/?era=1913&place=arsenale&view=3d&cam=12.37350%2C45.41450%2C16.60%2C55.0%2C40.0",
+        "file": "lido-1913-hotels.jpg"
+      },
+      {
+        "view": "excelsior",
+        "url": "/?era=1913&place=arsenale&view=3d&cam=12.36670%2C45.40450%2C17.20%2C55.0%2C70.0",
+        "file": "lido-1913-excelsior.jpg"
+      },
+      {
+        "view": "sanNicoloJetty",
+        "url": "/?era=1913&place=arsenale&view=3d&cam=12.40500%2C45.42850%2C15.30%2C45.0%2C20.0",
+        "file": "lido-1913-sanNicoloJetty.jpg"
+      }
+    ],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "httpErrors": [],
+    "failedRequests": [],
+    "externalRequests": [],
+    "note": {
+      "en": "The resort reads as the plan’s scattered villas and blocks, with the Des Bains, the Hungaria and the Excelsior standing on their outlines. The Excelsior is no taller than the villas near it, and the Des Bains reaches west over the plan’s park. San Nicolò and Malamocco are grounded, and the San Nicolò jetty is a narrow mole. No console error, page error, HTTP error, failed request or request outside the local server in any of the 11 views. Screenshots stayed in the system temp folder, outside the checkout.",
+      "it": "La località appare come le ville e gli isolati sparsi della pianta, con il Des Bains, l’Hungaria e l’Excelsior sulle loro sagome. L’Excelsior non è più alto delle ville vicine, e il Des Bains si estende a ovest sul parco della pianta. San Nicolò e Malamocco poggiano a terra, e il molo di San Nicolò è un molo stretto. Nessun errore di console o di pagina, nessun errore HTTP, nessuna richiesta fallita o esterna al server locale in alcuna delle 11 vedute. Le schermate sono rimaste nella cartella temporanea di sistema, fuori dalla copia di lavoro."
+    }
+  },
+  "sources": {
+    "registers": [
+      "research/data/islands/lido.json",
+      "research/data/islands/lido-events.json",
+      "research/data/islands/reader-inputs.json",
+      "research/notes/registers/islands-lido.md",
+      "research/notes/registers/gaps-cartography-lido.md",
+      "research/notes/registers/lido-mainland-edge.md",
+      "research/notes/city/lido-dated-input.md",
+      "research/notes/city/islands-bake.md",
+      "research/directory/sources/islands-lido-build.json",
+      "research/data/period-city/tile-evidence.json"
+    ],
+    "check": {
+      "en": "All 35 sources the Lido input cites are entries of the research directory, and none is restricted; the restricted register islands-lido-cadastre.md is cited by name only and nothing from it is copied here. The edition’s events were checked against what it draws, and nothing appears before its date except the Des Bains’s later wings, which are the footprint failure. Baedeker’s plan was read on the Internet Archive’s page image of p. 411 (public domain) and fitted on the input’s control points. test/lido-dated-input.test.js and test/island-areas.test.js pass at the reviewed head (13 of 13).",
+      "it": "Tutte le 35 fonti citate dai dati del Lido sono voci del repertorio della ricerca, e nessuna è riservata; il registro riservato islands-lido-cadastre.md è citato solo per nome e nulla vi è copiato. Gli eventi dell’edizione sono stati verificati su ciò che disegna, e nulla compare prima della sua data tranne le ali posteriori del Des Bains, che sono l’errore della sagoma. La pianta di Baedeker è stata letta sull’immagine della p. 411 dell’Internet Archive (pubblico dominio) e adattata sui punti di controllo dei dati. test/lido-dated-input.test.js e test/island-areas.test.js passano alla revisione verificata (13 su 13)."
+    }
+  },
+  "registryEntry": {
+    "status": "corrections-required",
+    "reviewer": "Independent final review · Lido (Claude Opus 5.5)",
+    "date": "2026-12-12",
+    "note": {
+      "en": "Corrections required: 2 of 180 attributes fail (1.1%, below the 2% threshold). The Excelsior stands at 6.54 m, a LiDAR proxy that the Lido input itself records as reading a low part. The Grand Hotel des Bains stands on its 2010 outline, whose western wings Baedeker’s plan does not print and whose present form Nicoletto dates to Sicher’s rebuilding of 1924–1926. The 12 sampled walls, San Nicolò, the two surfaces, the Hungaria at 20 m, Santa Maria Elisabetta, Malamocco’s church and tower, the seven dated villas and the traced Stabilimento dei Bagni and Colonia Bagni Marini are supported. Nits: the named outlines’ cards do not name their building, and the traced Stabilimento and Colonia keep footprint D where the register proposes C.",
+      "it": "Correzioni richieste: 2 attributi su 180 non superano la verifica (1,1%, sotto la soglia del 2%). L’Excelsior sorge a 6,54 m, un indicatore LiDAR che gli stessi dati del Lido registrano come lettura di una parte bassa. Il Grand Hotel des Bains sorge sulla sua sagoma del 2010, le cui ali occidentali la pianta di Baedeker non stampa e la cui forma attuale Nicoletto data alla ricostruzione di Sicher del 1924–1926. I 12 muri estratti, San Nicolò, le due superfici, l’Hungaria a 20 m, Santa Maria Elisabetta, la chiesa e il campanile di Malamocco, le sette ville datate e lo Stabilimento dei Bagni e la Colonia Bagni Marini ricalcati sono sostenuti. Rilievi minori: le schede delle sagome nominate non nominano il loro edificio, e lo Stabilimento e la Colonia ricalcati mantengono la sagoma D dove il registro propone C."
+    },
+    "record": "/reviews/district-audits/lido-1913-independent.json"
+  }
+}

@@ -1,0 +1,612 @@
+{
+  "area": "lido",
+  "edition": "c1863",
+  "key": "lido/c1863",
+  "stage": "independent",
+  "status": "passed",
+  "reviewer": "Independent final review · Lido (Claude Opus 5.5)",
+  "date": "2026-12-12",
+  "note": {
+    "en": "Passed. All 108 attributes checked are supported: 12 outlines of Malamocco’s old core, San Nicolò, the two dated surfaces and the three named walls. The edition repeats the 1846 baseline, each wall with its Today footprint and LiDAR height and the bell tower at Levi’s 19 m. The Batteria Rocchetta of 1849–1850 now has its moat, the San Nicolò jetty is water, and Fisola’s bathing establishment, closed from 1859 to 1867, is held. One nit: the named outlines’ cards do not name their building.",
+    "it": "Superata. Tutti i 108 attributi verificati sono sostenuti: 12 sagome del nucleo antico di Malamocco, San Nicolò, le due superfici datate e i tre muri nominati. L’edizione ripete la base del 1846, ogni muro con la sagoma odierna e l’altezza LiDAR e il campanile ai 19 m di Levi. La Batteria Rocchetta del 1849–1850 ha ora il suo fossato, il molo di San Nicolò è acqua, e lo stabilimento balneare di Fisola, chiuso dal 1859 al 1867, è sospeso. Un rilievo minore: le schede delle sagome nominate non nominano il loro edificio."
+  },
+  "record": "/reviews/district-audits/lido-c1863-independent.json",
+  "reviewedHead": "adf427dcb53ecbbfe84df50d80750e6cc2eb82f6",
+  "bakedHead": "8ec876fa0886535b861bd61f6c371e60a778aaaa",
+  "method": {
+    "en": "One independent pass on the pinned head adf427dcb, after the re-bake at 8ec876fa0; no open pull request changes a bake input. I decoded the z16 wall tiles at slot 3, kept the walls with island_area lido and deduplicated them by building_id: 93 walls, 3 of them named or dated and 90 ordinary. I drew the first 12 ordinary IDs in the SHA-256 order of auditPlan for run lido/c1863/adf427dcb. The 12 draws are outlines of Malamocco’s old core, and Santa Maria Assunta, Santa Maria Elisabetta and Malamocco’s bell tower are the named walls. I compared each of the edition’s 93 walls with its Today wall: every footprint matches and every height is the Today LiDAR height, except the bell tower at Levi’s 19 m. I read every card through featureEvidence and the reader’s featureCard in English and Italian, checked the edition against lido.json, the Lido register, the dated-input and island-bake notes and the event list, and opened a local production build in headless Chromium at the fixed overview, crossing and landmark orbit and at close views.",
+    "it": "Un solo passaggio indipendente sulla revisione fissata adf427dcb, dopo la rigenerazione di 8ec876fa0; nessuna richiesta di modifica aperta cambia un dato della rigenerazione. Ho decodificato le tessere dei muri a z16 alla posizione 3, tenuto i muri con island_area lido ed eliminato i duplicati per building_id: 93 muri, 3 nominati o datati e 90 ordinari. Ho preso i primi 12 ID ordinari nell’ordine SHA-256 di auditPlan per l’esecuzione lido/c1863/adf427dcb. Le 12 estrazioni sono sagome del nucleo antico di Malamocco, e Santa Maria Assunta, Santa Maria Elisabetta e il campanile di Malamocco sono i muri nominati. Ho confrontato ciascuno dei 93 muri dell’edizione con il suo muro di Oggi: ogni sagoma corrisponde e ogni altezza è quella LiDAR odierna, tranne il campanile ai 19 m di Levi. Ho letto ogni scheda con featureEvidence e con featureCard del lettore in inglese e in italiano, verificato l’edizione su lido.json, sul registro del Lido, sulle note dei dati datati e della rigenerazione delle isole e sull’elenco degli eventi, e aperto una build di produzione locale in Chromium headless dalle inquadrature fisse d’insieme, di attraversamento e d’orbita e da vedute ravvicinate."
+  },
+  "sample": {
+    "run": "lido/c1863/adf427dcb",
+    "population": 90,
+    "ordinary": [
+      "island-ctrn-b07931c9-3309-45a7-93c1-fe14358720f6",
+      "island-ctrn-e78cdee5-83b2-4845-9437-53d1d2fe9f85",
+      "island-ctrn-70d9baa8-b8db-4b6f-a865-33ca2bcf7af9",
+      "island-ctrn-6ab5a7f1-ce0b-46ad-bbad-39c05f8620f7",
+      "island-ctrn-a8cbbebc-8878-44b3-bc2d-d12a109eea45",
+      "island-ctrn-4462d69a-456e-4f89-9e6a-26e7f0005108",
+      "island-ctrn-94545882-86ce-4ec7-a7ca-354e40da7ed4",
+      "island-ctrn-bd3fb123-dda0-42e7-8e1f-267a0bab4887",
+      "island-ctrn-4ff1c3f4-60fb-4b61-be68-e018c3a2138f",
+      "island-ctrn-3f73760d-d664-406c-86f4-144d0eb16fb6",
+      "island-ctrn-ee6e4548-4f73-4573-9c0f-5a83ea1b7f23",
+      "island-ctrn-9b242503-596f-44a6-8cbb-04a4ae65c7da"
+    ],
+    "inventoryComplete": true,
+    "mandatory": [
+      "lido-modern-swimming-pools",
+      "lido-san-nicolo",
+      "lido-san-nicolo-jetty-before-1878",
+      "island-ctrn-0282c918-7c56-4bfd-b72f-992d5e6a8adc",
+      "island-ctrn-11126232-749b-45d3-9a40-57ccbe6c9b0d",
+      "island-ctrn-945ceb48-5b36-4797-9227-8d904d93b01f"
+    ]
+  },
+  "audit": {
+    "attributesChecked": 108,
+    "failed": 0,
+    "failureRate": 0,
+    "threshold": 0.02,
+    "countMethod": {
+      "en": "Six attributes, N included, for each of the 12 ordinary walls, San Nicolò, the two dated surfaces and the three named walls: 18 features. The events are checked against what the edition draws and are not counted as separate attributes.",
+      "it": "Sei attributi, N compresi, per ciascuno dei 12 muri ordinari, per San Nicolò, per le due superfici datate e per i tre muri nominati: 18 elementi. Gli eventi sono verificati su ciò che l’edizione disegna e non sono contati come attributi a parte."
+    },
+    "ordinaryAttributesChecked": 72,
+    "ordinaryAttributeFailures": 0,
+    "ordinaryEvidenceId": [
+      "i51"
+    ],
+    "ordinaryGrades": {
+      "position": "C",
+      "footprint": "C",
+      "height": "C",
+      "roof": "C",
+      "appearance": "D",
+      "date": "C"
+    },
+    "ordinaryEvidence": [
+      {
+        "id": "island-ctrn-b07931c9-3309-45a7-93c1-fe14358720f6",
+        "evidenceId": "i51",
+        "heightMeters": 7.79,
+        "baseMeters": 0,
+        "heightMethod": "island-dated-input",
+        "centre": [
+          12.339503,
+          45.372294
+        ],
+        "first": 3,
+        "last": 3,
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "C",
+          "roof": "C",
+          "appearance": "D",
+          "date": "C"
+        }
+      },
+      {
+        "id": "island-ctrn-e78cdee5-83b2-4845-9437-53d1d2fe9f85",
+        "evidenceId": "i51",
+        "heightMeters": 7.02,
+        "baseMeters": 0,
+        "heightMethod": "island-dated-input",
+        "centre": [
+          12.338674,
+          45.371755
+        ],
+        "first": 3,
+        "last": 3,
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "C",
+          "roof": "C",
+          "appearance": "D",
+          "date": "C"
+        }
+      },
+      {
+        "id": "island-ctrn-70d9baa8-b8db-4b6f-a865-33ca2bcf7af9",
+        "evidenceId": "i51",
+        "heightMeters": 9.49,
+        "baseMeters": 0,
+        "heightMethod": "island-dated-input",
+        "centre": [
+          12.339984,
+          45.371196
+        ],
+        "first": 3,
+        "last": 3,
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "C",
+          "roof": "C",
+          "appearance": "D",
+          "date": "C"
+        }
+      },
+      {
+        "id": "island-ctrn-6ab5a7f1-ce0b-46ad-bbad-39c05f8620f7",
+        "evidenceId": "i51",
+        "heightMeters": 7.44,
+        "baseMeters": 0,
+        "heightMethod": "island-dated-input",
+        "centre": [
+          12.337232,
+          45.371097
+        ],
+        "first": 3,
+        "last": 3,
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "C",
+          "roof": "C",
+          "appearance": "D",
+          "date": "C"
+        }
+      },
+      {
+        "id": "island-ctrn-a8cbbebc-8878-44b3-bc2d-d12a109eea45",
+        "evidenceId": "i51",
+        "heightMeters": 7.78,
+        "baseMeters": 0,
+        "heightMethod": "island-dated-input",
+        "centre": [
+          12.338989,
+          45.374287
+        ],
+        "first": 3,
+        "last": 3,
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "C",
+          "roof": "C",
+          "appearance": "D",
+          "date": "C"
+        }
+      },
+      {
+        "id": "island-ctrn-4462d69a-456e-4f89-9e6a-26e7f0005108",
+        "evidenceId": "i51",
+        "heightMeters": 10.09,
+        "baseMeters": 0,
+        "heightMethod": "island-dated-input",
+        "centre": [
+          12.340243,
+          45.371347
+        ],
+        "first": 3,
+        "last": 3,
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "C",
+          "roof": "C",
+          "appearance": "D",
+          "date": "C"
+        }
+      },
+      {
+        "id": "island-ctrn-94545882-86ce-4ec7-a7ca-354e40da7ed4",
+        "evidenceId": "i51",
+        "heightMeters": 7.21,
+        "baseMeters": 0,
+        "heightMethod": "island-dated-input",
+        "centre": [
+          12.339939,
+          45.373802
+        ],
+        "first": 3,
+        "last": 3,
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "C",
+          "roof": "C",
+          "appearance": "D",
+          "date": "C"
+        }
+      },
+      {
+        "id": "island-ctrn-bd3fb123-dda0-42e7-8e1f-267a0bab4887",
+        "evidenceId": "i51",
+        "heightMeters": 8.62,
+        "baseMeters": 0,
+        "heightMethod": "island-dated-input",
+        "centre": [
+          12.338066,
+          45.371703
+        ],
+        "first": 3,
+        "last": 3,
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "C",
+          "roof": "C",
+          "appearance": "D",
+          "date": "C"
+        }
+      },
+      {
+        "id": "island-ctrn-4ff1c3f4-60fb-4b61-be68-e018c3a2138f",
+        "evidenceId": "i51",
+        "heightMeters": 6.76,
+        "baseMeters": 0,
+        "heightMethod": "island-dated-input",
+        "centre": [
+          12.338683,
+          45.371358
+        ],
+        "first": 3,
+        "last": 3,
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "C",
+          "roof": "C",
+          "appearance": "D",
+          "date": "C"
+        }
+      },
+      {
+        "id": "island-ctrn-3f73760d-d664-406c-86f4-144d0eb16fb6",
+        "evidenceId": "i51",
+        "heightMeters": 3.01,
+        "baseMeters": 0,
+        "heightMethod": "island-dated-input",
+        "centre": [
+          12.339212,
+          45.37293
+        ],
+        "first": 3,
+        "last": 3,
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "C",
+          "roof": "C",
+          "appearance": "D",
+          "date": "C"
+        }
+      },
+      {
+        "id": "island-ctrn-ee6e4548-4f73-4573-9c0f-5a83ea1b7f23",
+        "evidenceId": "i51",
+        "heightMeters": 9.52,
+        "baseMeters": 0,
+        "heightMethod": "island-dated-input",
+        "centre": [
+          12.337665,
+          45.372436
+        ],
+        "first": 3,
+        "last": 3,
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "C",
+          "roof": "C",
+          "appearance": "D",
+          "date": "C"
+        }
+      },
+      {
+        "id": "island-ctrn-9b242503-596f-44a6-8cbb-04a4ae65c7da",
+        "evidenceId": "i51",
+        "heightMeters": 6.04,
+        "baseMeters": 0,
+        "heightMethod": "island-dated-input",
+        "centre": [
+          12.338945,
+          45.372185
+        ],
+        "first": 3,
+        "last": 3,
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "C",
+          "roof": "C",
+          "appearance": "D",
+          "date": "C"
+        }
+      }
+    ],
+    "landmarkModels": [
+      {
+        "id": "lido-san-nicolo",
+        "note": {
+          "en": "The church of 1627–1628 follows the survey outline of way 140950703 (model x −15 to 9.4 m, y −77.25 to −26.9 m; outline x −15 to 9.5 m, y −77.1 to −27.5 m) and the four ranges the monastery outline (model x 4–82.5 m, y −31.9 to 28.9 m; outline x 4–81.9 m, y −31.9 to 28.9 m), at the 2008 LiDAR eaves of 12.47 m and 12.12 m. Levi (1890, §141, p. 88) gives the tower about 38 m with a fifteenth-century shaft and a seventeenth-century belfry, and Bernardello and Merlo date the cloister to 1530, the dormitory’s raising to 1584 and the north range’s present form to about 1620, all before 1729. No wall enters the site’s clearance. All six attributes are C with their reasoning. Supported.",
+          "it": "La chiesa del 1627–1628 segue la sagoma di rilievo del way 140950703 (modello x da −15 a 9,4 m, y da −77,25 a −26,9 m; sagoma x da −15 a 9,5 m, y da −77,1 a −27,5 m) e le quattro ali la sagoma del monastero (modello x 4–82,5 m, y da −31,9 a 28,9 m; sagoma x 4–81,9 m, y da −31,9 a 28,9 m), alle gronde LiDAR del 2008 di 12,47 m e 12,12 m. Levi (1890, §141, p. 88) dà al campanile circa 38 m con canna del Quattrocento e cella del Seicento, e Bernardello e Merlo datano il chiostro al 1530, il sopralzo del dormitorio al 1584 e la forma attuale dell’ala nord a verso il 1620, tutti anteriori al 1729. Nessun muro entra nell’area di rispetto del sito. Tutti e sei gli attributi sono C con la loro motivazione. Sostenuto."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "C",
+          "roof": "C",
+          "appearance": "C",
+          "date": "C"
+        },
+        "result": "pass"
+      }
+    ],
+    "namedStockWalls": [
+      {
+        "id": "island-ctrn-0282c918-7c56-4bfd-b72f-992d5e6a8adc",
+        "name": {
+          "en": "Santa Maria Assunta, Malamocco",
+          "it": "Santa Maria Assunta, Malamocco"
+        },
+        "evidenceId": "i51",
+        "heightMeters": 12.5,
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "C",
+          "roof": "C",
+          "appearance": "D",
+          "date": "C"
+        },
+        "result": "pass",
+        "note": {
+          "en": "Santa Maria Assunta stands on its 2010 survey outline at 12.5 m, its 2008 LiDAR eaves carried back under its own heights entry. Italian Wikipedia dates the church to the fifteenth century and Levi (1890, p. 72) has it rebuilt on an older one, which supports presence, position, footprint and height at C. Its appearance is D, with no façade type, and its roof C. From bearing 200 the model shows a low pitched roof; from the fixed bearings it reads as nearly flat, as the c. 1600 review noted. Supported.",
+          "it": "Santa Maria Assunta sorge sulla sua sagoma di rilievo del 2010 a 12,5 m, la sua gronda LiDAR del 2008 riportata indietro con una voce di altezza propria. Wikipedia in italiano data la chiesa al Quattrocento e Levi (1890, p. 72) la dice rifabbricata su una più antica, il che sostiene presenza, posizione, sagoma e altezza a C. Il suo aspetto è D, senza tipo di facciata, e il tetto C. Dalla direzione 200 il modello mostra un tetto a falde basse; dalle inquadrature fisse appare quasi piatto, come notava la verifica del 1600 circa. Sostenuto."
+        }
+      },
+      {
+        "id": "island-ctrn-11126232-749b-45d3-9a40-57ccbe6c9b0d",
+        "name": {
+          "en": "Santa Maria Elisabetta",
+          "it": "Santa Maria Elisabetta"
+        },
+        "evidenceId": "i51",
+        "heightMeters": 7.25,
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "C",
+          "roof": "C",
+          "appearance": "D",
+          "date": "C"
+        },
+        "result": "pass",
+        "note": {
+          "en": "Santa Maria Elisabetta stands on its survey outline at its 2008 LiDAR eaves of 7.25 m. Levi (1890, pp. 72–73) has the old oratory made a parish in 1627 and probably rebuilt larger before its consecration in 1671, still in use in 1890. Presence and date C are supported, the roof is drawn hipped and the appearance is D with no façade type. Supported.",
+          "it": "Santa Maria Elisabetta sorge sulla sua sagoma di rilievo alla gronda LiDAR del 2008 di 7,25 m. Levi (1890, pp. 72–73) dice l’antico oratorio eretto in parrocchia nel 1627 e probabilmente rifatto più ampio prima della consacrazione del 1671, ancora in uso nel 1890. Presenza e data C sono sostenute, il tetto è disegnato a padiglione e l’aspetto è D, senza tipo di facciata. Sostenuto."
+        }
+      },
+      {
+        "id": "island-ctrn-945ceb48-5b36-4797-9227-8d904d93b01f",
+        "name": {
+          "en": "Malamocco’s bell tower",
+          "it": "Il campanile di Malamocco"
+        },
+        "evidenceId": "i262",
+        "heightMeters": 19,
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "C",
+          "roof": "C",
+          "appearance": "D",
+          "date": "C"
+        },
+        "result": "pass",
+        "note": {
+          "en": "Malamocco’s bell tower stands on its survey outline at the 19 m that Levi (1890, p. 72) prints, dating it to the seventeenth century as a replacement for an older tower. Height C rests on that printed figure. It is drawn as a plain prism, appearance D. Supported.",
+          "it": "Il campanile di Malamocco sorge sulla sua sagoma di rilievo ai 19 m stampati da Levi (1890, p. 72), che lo data al Seicento in sostituzione di una torre più antica. L’altezza C poggia su quella cifra stampata. È disegnato come un prisma semplice, aspetto D. Sostenuto."
+        }
+      }
+    ],
+    "datedSurfaces": [
+      {
+        "id": "lido-san-nicolo-jetty-before-1878",
+        "kind": "water",
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "N",
+          "roof": "N",
+          "appearance": "C",
+          "date": "C"
+        },
+        "result": "pass",
+        "note": {
+          "en": "Water over the San Nicolò jetty’s registered outline east of 12.4005° E. The 1878 map shows no jetty, the 1897–1901 map shows it, and D’Alpaos gives the jetties finished in 1892. Height and roof are N for a flat surface. Supported.",
+          "it": "Acqua sulla sagoma registrata del molo di San Nicolò a est di 12,4005° E. La carta del 1878 non mostra il molo, quella del 1897–1901 lo mostra, e D’Alpaos dà i moli finiti nel 1892. Altezza e tetto sono N per una superficie piana. Sostenuto."
+        }
+      },
+      {
+        "id": "lido-modern-swimming-pools",
+        "kind": "land",
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "N",
+          "roof": "N",
+          "appearance": "C",
+          "date": "C"
+        },
+        "result": "pass",
+        "note": {
+          "en": "Ground under the modern swimming pools, which no source dates before 1913. Height and roof are N. Supported.",
+          "it": "Terreno sotto le piscine moderne, che nessuna fonte data prima del 1913. Altezza e tetto sono N. Sostenuto."
+        }
+      }
+    ],
+    "eventDecisions": [
+      {
+        "id": "batteria-rocchetta",
+        "treatment": "today",
+        "note": {
+          "en": "Built in 1849–1850; its moat is today’s water. Supported.",
+          "it": "Costruita nel 1849–1850; il fossato è l’acqua odierna. Sostenuto."
+        }
+      },
+      {
+        "id": "bathing-establishment-1857",
+        "treatment": "held",
+        "note": {
+          "en": "Closed from 1859 to 1867 and not located on a plan. Supported.",
+          "it": "Chiuso dal 1859 al 1867 e non localizzato su una pianta. Sostenuto."
+        }
+      },
+      {
+        "id": "forte-malamocco",
+        "treatment": "held",
+        "note": {
+          "en": "No outline of its own. Supported.",
+          "it": "Nessuna sagoma propria. Sostenuto."
+        }
+      },
+      {
+        "id": "ospizio-marino-quattro-fontane",
+        "treatment": "absent",
+        "note": {
+          "en": "Founded in 1868–1869, after the edition. Supported.",
+          "it": "Fondato nel 1868–1869, dopo l’edizione. Sostenuto."
+        }
+      },
+      {
+        "id": "lido-inlet-south-jetty",
+        "treatment": "water",
+        "note": {
+          "en": "Built after 1878. Supported.",
+          "it": "Costruito dopo il 1878. Sostenuto."
+        }
+      }
+    ]
+  },
+  "failures": [],
+  "nits": [
+    {
+      "id": "Lc1863-N-cards",
+      "record": "research/data/islands/lido.json, editions[\"c1863\"].keep; the reader’s featureCard",
+      "finding": {
+        "en": "The kept outlines’ cards carry the edition note and the edition’s whole source list, and are headed “Building carried back from its Today outline and height”. A reader who opens one does not learn which named building it is, except where a heights entry gives a note of its own.",
+        "it": "Le schede delle sagome conservate portano la nota dell’edizione e l’intero elenco delle fonti dell’edizione, con il titolo «Edificio riportato dalla sua sagoma e altezza odierne». Chi ne apre una non sa quale edificio nominato sia, salvo dove una voce di altezza dà una nota propria."
+      },
+      "fix": {
+        "en": "Give each kept named outline a note of its own in both languages that names it and cites its own sources.",
+        "it": "Dare a ogni sagoma nominata conservata una nota propria in entrambe le lingue che la nomini e citi le sue fonti."
+      }
+    }
+  ],
+  "observations": [
+    {
+      "en": "The 12 sampled outlines lie in Malamocco’s old core. Each has its Today footprint and its Today 2008 LiDAR height (3.0–10.1 m) at C, with Position C, Footprint C, Roof C, Appearance D and Date C, as the edition grades them. All 72 attributes are supported, and English and Italian agree row by row.",
+      "it": "Le 12 sagome estratte stanno nel nucleo antico di Malamocco. Ognuna ha la sagoma odierna e l’altezza LiDAR odierna del 2008 (3,0–10,1 m) a C, con posizione C, sagoma C, tetto C, aspetto D e data C, come le valuta l’edizione. Tutti i 72 attributi sono sostenuti, e inglese e italiano concordano riga per riga."
+    },
+    {
+      "en": "The core’s outlines stand by persistence from the 2010 survey, as the register’s open baseline allows at C, with Denaix’s sheets of 1809–1811 as a presence check; the outlines whose Today height is a placeholder and the sheds are held. The 2011 census counts many houses of the Malamocco band built after 1945, so whether each outline stood at the edition’s date can be settled only on the Austrian sheets of group 10, which stay restricted until the island clearance (islands-lido-cadastre.md, cited by name).",
+      "it": "Le sagome del nucleo stanno per persistenza dal rilievo del 2010, come la base aperta del registro consente a C, con i fogli di Denaix del 1809–1811 come verifica di presenza; le sagome la cui altezza odierna è un segnaposto e le baracche sono sospese. Il censimento del 2011 conta molte case della fascia di Malamocco costruite dopo il 1945, perciò se ogni sagoma esistesse alla data dell’edizione si potrà stabilire solo sui fogli austriaci del gruppo 10, che restano riservati fino al nulla osta per le isole (islands-lido-cadastre.md, citato per nome)."
+    },
+    {
+      "en": "Inherited under the coordinator’s ruling: the north tip’s beach is today’s, a D placeholder, until the San Nicolò jetty, recorded as the open question lido-build-1878-shore-reuse and stated on the edition card.",
+      "it": "Ereditato secondo la decisione del coordinatore: la spiaggia della punta nord è quella odierna, un segnaposto D, fino al molo di San Nicolò, registrata come questione aperta lido-build-1878-shore-reuse e dichiarata nella scheda dell’edizione."
+    }
+  ],
+  "visual": {
+    "browser": "Headless Chromium 159.0.8154.6 via Playwright",
+    "viewport": {
+      "width": 1280,
+      "height": 800
+    },
+    "editionSlot": 3,
+    "pageLoads": 9,
+    "fixedCameras": [
+      {
+        "approach": "overview",
+        "url": "/?era=c1863&place=arsenale&view=3d&cam=12.36200%2C45.39200%2C12.90%2C35.0%2C25.0",
+        "file": "lido-c1863-overview.jpg"
+      },
+      {
+        "approach": "boundary",
+        "url": "/?era=c1863&place=arsenale&view=3d&cam=12.36000%2C45.41900%2C15.30%2C60.0%2C150.0",
+        "file": "lido-c1863-boundary.jpg"
+      },
+      {
+        "approach": "landmark orbit 1",
+        "url": "/?era=c1863&place=arsenale&view=3d&cam=12.38082%2C45.42793%2C17.20%2C58.0%2C200.0",
+        "file": "lido-c1863-orbit-1.jpg"
+      },
+      {
+        "approach": "landmark orbit 2",
+        "url": "/?era=c1863&place=arsenale&view=3d&cam=12.38082%2C45.42793%2C17.20%2C58.0%2C320.0",
+        "file": "lido-c1863-orbit-2.jpg"
+      },
+      {
+        "approach": "landmark orbit 3",
+        "url": "/?era=c1863&place=arsenale&view=3d&cam=12.38082%2C45.42793%2C17.20%2C58.0%2C80.0",
+        "file": "lido-c1863-orbit-3.jpg"
+      }
+    ],
+    "additionalViews": [
+      {
+        "view": "malamocco",
+        "url": "/?era=c1863&place=arsenale&view=3d&cam=12.33920%2C45.37270%2C17.60%2C55.0%2C20.0",
+        "file": "lido-c1863-malamocco.jpg"
+      },
+      {
+        "view": "sanNicolo",
+        "url": "/?era=c1863&place=arsenale&view=3d&cam=12.38180%2C45.42780%2C18.00%2C55.0%2C300.0",
+        "file": "lido-c1863-sanNicolo.jpg"
+      },
+      {
+        "view": "sme",
+        "url": "/?era=c1863&place=arsenale&view=3d&cam=12.36890%2C45.41720%2C17.60%2C55.0%2C60.0",
+        "file": "lido-c1863-sme.jpg"
+      },
+      {
+        "view": "sanNicoloJetty",
+        "url": "/?era=c1863&place=arsenale&view=3d&cam=12.40500%2C45.42850%2C15.30%2C45.0%2C20.0",
+        "file": "lido-c1863-sanNicoloJetty.jpg"
+      }
+    ],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "httpErrors": [],
+    "failedRequests": [],
+    "externalRequests": [],
+    "note": {
+      "en": "As in 1846. Nothing floats, no resort building is drawn and the San Nicolò jetty is water. No console error, page error, HTTP error, failed request or request outside the local server in any of the 9 views. Screenshots stayed in the system temp folder, outside the checkout.",
+      "it": "Come nel 1846. Nulla galleggia, non è disegnato alcun edificio balneare e il molo di San Nicolò è acqua. Nessun errore di console o di pagina, nessun errore HTTP, nessuna richiesta fallita o esterna al server locale in alcuna delle 9 vedute. Le schermate sono rimaste nella cartella temporanea di sistema, fuori dalla copia di lavoro."
+    }
+  },
+  "sources": {
+    "registers": [
+      "research/data/islands/lido.json",
+      "research/data/islands/lido-events.json",
+      "research/data/islands/reader-inputs.json",
+      "research/notes/registers/islands-lido.md",
+      "research/notes/registers/gaps-cartography-lido.md",
+      "research/notes/registers/lido-mainland-edge.md",
+      "research/notes/city/lido-dated-input.md",
+      "research/notes/city/islands-bake.md",
+      "research/directory/sources/islands-lido-build.json",
+      "research/data/period-city/tile-evidence.json"
+    ],
+    "check": {
+      "en": "All 35 sources the Lido input cites are entries of the research directory, and none is restricted; the restricted register islands-lido-cadastre.md is cited by name only and nothing from it is copied here. The edition’s events were checked against what it draws, and nothing appears before its date. test/lido-dated-input.test.js and test/island-areas.test.js pass at the reviewed head (13 of 13).",
+      "it": "Tutte le 35 fonti citate dai dati del Lido sono voci del repertorio della ricerca, e nessuna è riservata; il registro riservato islands-lido-cadastre.md è citato solo per nome e nulla vi è copiato. Gli eventi dell’edizione sono stati verificati su ciò che disegna, e nulla compare prima della sua data. test/lido-dated-input.test.js e test/island-areas.test.js passano alla revisione verificata (13 su 13)."
+    }
+  },
+  "registryEntry": {
+    "status": "passed",
+    "reviewer": "Independent final review · Lido (Claude Opus 5.5)",
+    "date": "2026-12-12",
+    "note": {
+      "en": "Passed. All 108 attributes checked are supported: 12 outlines of Malamocco’s old core, San Nicolò, the two dated surfaces and the three named walls. The edition repeats the 1846 baseline, each wall with its Today footprint and LiDAR height and the bell tower at Levi’s 19 m. The Batteria Rocchetta of 1849–1850 now has its moat, the San Nicolò jetty is water, and Fisola’s bathing establishment, closed from 1859 to 1867, is held. One nit: the named outlines’ cards do not name their building.",
+      "it": "Superata. Tutti i 108 attributi verificati sono sostenuti: 12 sagome del nucleo antico di Malamocco, San Nicolò, le due superfici datate e i tre muri nominati. L’edizione ripete la base del 1846, ogni muro con la sagoma odierna e l’altezza LiDAR e il campanile ai 19 m di Levi. La Batteria Rocchetta del 1849–1850 ha ora il suo fossato, il molo di San Nicolò è acqua, e lo stabilimento balneare di Fisola, chiuso dal 1859 al 1867, è sospeso. Un rilievo minore: le schede delle sagome nominate non nominano il loro edificio."
+    },
+    "record": "/reviews/district-audits/lido-c1863-independent.json"
+  }
+}
