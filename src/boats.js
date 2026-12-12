@@ -13,7 +13,7 @@ import { boatGeometry } from './boat-forms.js'
 import { boatEvidence, boatGrade, boatPlacement } from './boat-evidence.js'
 import {
   boatDetail, boatPose, boatRoute, boatSpeed, boatsAnimate, highDetailMinZoom, idShare, kelvinAngle, rowingInfluence,
-  slowWindowMs, swayFrequency, swayShare, tooSlowToAnimate,
+  slowFrames, swayFrequency, swayShare, tooSlowToAnimate,
 } from './boat-motion.js'
 import { boatEditionIds, loadBoatRecord } from './boat-records.js'
 import { gradeColors } from './grade-colors.js'
@@ -347,13 +347,11 @@ ${rockChunks[2]}`)
   // MapLibre draws only on demand, so the boats ask for each frame while they animate. While it loads or the camera
   // moves it draws anyway and the boats move with its frames, asking for none of their own so as never to slow a load.
   let settled = false
-  let settledAt = 0
   /** @type {number[]} */
   const frames = []
   const settle = () => {
     if (settled) return
     settled = true
-    settledAt = performance.now()
     frames.length = 0
   }
   const unsettle = () => {
@@ -367,7 +365,7 @@ ${rockChunks[2]}`)
     running = animate
     if (running) {
       // Time spent still, as behind a hidden tab, says nothing of how fast the device draws: measure afresh.
-      lastFrame = nextFrame = settledAt = performance.now()
+      lastFrame = nextFrame = performance.now()
       frames.length = 0
       frame = requestAnimationFrame(tick)
     } else {
@@ -382,8 +380,8 @@ ${rockChunks[2]}`)
     frame = requestAnimationFrame(tick)
     if (settled) {
       frames.push(now)
-      while (frames[0] <= now - slowWindowMs) frames.shift()
-      if (tooSlowToAnimate(frames, now, settledAt)) {
+      if (frames.length > slowFrames) frames.shift()
+      if (tooSlowToAnimate(frames)) {
         slowDevice = true
         gate()
         return

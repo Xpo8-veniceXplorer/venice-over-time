@@ -25,23 +25,23 @@ export const animateMinZoom = 16
 export const boatsAnimate = ({ grade, reducedMotion, hidden, zoom }) => !grade && !reducedMotion && !hidden && zoom >= animateMinZoom
 
 // A device that draws the city fewer times a second than this while the boats move, as one drawing in software does,
-// would be left too slow to use by redrawing it for them, so its boats keep still. It is judged on the typical gap
-// between its frames over the last four seconds, so that a long task or two on a capable device does not count.
+// would be left too slow to use by redrawing it for them, so its boats keep still. It is judged on its last
+// `slowFrames` frames, leaving out the longest gap between them, so that one long task, however long, does not count.
 export const minAnimatedRate = 12
-export const slowWindowMs = 4000
+export const slowFrames = 24
 
 /**
- * Whether the boats are moving faster than this device can draw: after four seconds of moving on a settled map, the
- * median gap between the frames drawn in the last four is longer than `minAnimatedRate` allows.
- * @param {number[]} frames The times of the frames drawn while settled, in milliseconds. @param {number} now
- * @param {number} settledAt When the boats last began moving on a settled map.
+ * Whether the boats are moving faster than this device can draw: over the last `slowFrames` frames drawn since they
+ * began moving on a settled map, the mean gap between frames, the longest left out, is longer than `minAnimatedRate`
+ * allows. Too few frames say nothing yet.
+ * @param {number[]} frames The times of the frames drawn since, in milliseconds, oldest first.
  */
-export function tooSlowToAnimate(frames, now, settledAt) {
-  if (now - settledAt < slowWindowMs) return false
-  const recent = frames.filter(time => time > now - slowWindowMs)
-  if (recent.length < 3) return true
-  const gaps = recent.slice(1).map((time, i) => time - recent[i]).sort((a, b) => a - b)
-  return gaps[Math.floor(gaps.length / 2)] > 1000 / minAnimatedRate
+export function tooSlowToAnimate(frames) {
+  if (frames.length < slowFrames) return false
+  const recent = frames.slice(-slowFrames)
+  const gaps = recent.slice(1).map((time, i) => time - recent[i])
+  const typical = (recent.at(-1) - recent[0] - Math.max(...gaps)) / (gaps.length - 1)
+  return typical > 1000 / minAnimatedRate
 }
 
 /** A stable share in [0, 1) from a boat's id, a different one for each salt. @param {string} id @param {number} [salt] */
