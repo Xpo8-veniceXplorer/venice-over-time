@@ -3,8 +3,8 @@
     "burano-torcello": {
       "byGrade": {
         "appearance": {
-          "C": 577,
-          "D": 202
+          "C": 119,
+          "D": 660
         },
         "date": {
           "C": 779
@@ -50,8 +50,8 @@
     "lido": {
       "byGrade": {
         "appearance": {
-          "C": 3466,
-          "D": 836
+          "C": 944,
+          "D": 3358
         },
         "date": {
           "C": 4302
@@ -60,8 +60,8 @@
           "B": 4302
         },
         "height": {
-          "C": 3774,
-          "D": 528
+          "C": 3775,
+          "D": 527
         },
         "position": {
           "C": 4302
@@ -71,11 +71,12 @@
         }
       },
       "byHeightMethod": {
+        "dated-height": 4,
         "island-type-median": 1323,
-        "lidar-2008": 2391,
+        "lidar-2008": 2389,
         "osm-height": 39,
-        "osm-levels": 21,
-        "storey-rule": 528
+        "osm-levels": 20,
+        "storey-rule": 527
       },
       "bySource": {
         "ctrn": 3822,
@@ -98,8 +99,8 @@
     "minor-islands": {
       "byGrade": {
         "appearance": {
-          "C": 141,
-          "D": 35
+          "C": 28,
+          "D": 148
         },
         "date": {
           "C": 176
@@ -144,8 +145,8 @@
     "murano": {
       "byGrade": {
         "appearance": {
-          "C": 1101,
-          "D": 144
+          "C": 302,
+          "D": 943
         },
         "date": {
           "C": 1245
@@ -190,8 +191,8 @@
     "sant-erasmo": {
       "byGrade": {
         "appearance": {
-          "C": 673,
-          "D": 310
+          "C": 299,
+          "D": 684
         },
         "date": {
           "C": 983

@@ -395,6 +395,10 @@ HEIGHT_NOTES = {
     'lagoon-type-median': (
         'No measurement or tag gives this building a height, and its island area has too few LiDAR measurements of its type, so it takes the median LiDAR eaves of its type across the islands, graded D.',
         'Nessuna misura o attributo dà un’altezza a questo edificio e la sua area ha troppo poche misure LiDAR del suo tipo, perciò riceve la mediana delle gronde LiDAR del tipo in tutte le isole, con grado D.'),
+    # A named building whose height a dated or printed source gives (scripts/island-stock.py, HEIGHTS), with its own note.
+    'dated-height': (
+        'The island stock gives this building a height of its own, graded {grade}, from the sources cited, in place of the 2008 LiDAR proxy, an OpenStreetMap tag or the storey rule. {note}',
+        'Lo stock delle isole dà a questo edificio un’altezza propria, con grado {grade}, dalle fonti citate, al posto dell’indicatore LiDAR del 2008, di un attributo OpenStreetMap o della regola dei piani. {note}'),
 }
 OUTLINE_NOTES = {
     'ctrn': (
@@ -412,14 +416,20 @@ OUTLINE_NOTES = {
 }
 ROOF_NOTE = ('The roof is generated from the outline and the façade from the building type that OpenStreetMap gives the outline, or from its size.',
              'Il tetto è generato dalla sagoma e la facciata dal tipo edilizio che OpenStreetMap attribuisce alla sagoma, o dalla sua dimensione.')
+# The appearance of a wall whose type comes from an outline tagged building=roof (scripts/island-stock.py, open_roof).
+OPEN_ROOF_NOTE = (' That outline is tagged as a roof on open sides (building=roof), such as a waterbus-stop shelter, but the island stock draws every outline with closed walls, so the façade is a placeholder, graded D.',
+                  ' Quella sagoma è indicata come copertura su lati aperti (building=roof), per esempio la pensilina di un imbarcadero, ma lo stock delle isole disegna ogni sagoma con muri chiusi, perciò la facciata è un segnaposto, con grado D.')
 
 
 def today_record(evidence, props):
     """The evidence key of a Today island wall: the height reasoning, with the outline reasoning per attribute."""
     method = props['method']
     en, it = HEIGHT_NOTES[method]
-    values = dict(cells=props.get('lidarCells', 0), storey=f'{LEVEL_HEIGHT:g}', storeys=round(props['height'] / STOREY))
-    note = {'en': en.format(**values), 'it': it.format(**{**values, 'storey': values['storey'].replace('.', ',')})}
+    values = dict(cells=props.get('lidarCells', 0), storey=f'{LEVEL_HEIGHT:g}', storeys=round(props['height'] / STOREY),
+                  grade=props['grades']['height'])
+    own = props.get('heightNote', {})
+    note = {'en': en.format(**values, note=own.get('en')),
+            'it': it.format(**{**values, 'storey': values['storey'].replace('.', ',')}, note=own.get('it'))}
     if props['source'] == 'ctrn':
         state = 'matched' if 'osm' in props else 'alone'
         outline = {language: OUTLINE_NOTES['ctrn'][i].format(updated=props.get('updated') or '2010') + OUTLINE_NOTES[state][i]
@@ -428,17 +438,24 @@ def today_record(evidence, props):
     else:
         outline = {'en': OUTLINE_NOTES['osm'][0], 'it': OUTLINE_NOTES['osm'][1]}
         footprint_sources = ['osm-islands-2026-12-11']
-    height_sources = {'lidar-2008': ['mase-lidar-2008'], 'island-type-median': ['mase-lidar-2008'],
-                      'lagoon-type-median': ['mase-lidar-2008'], 'storey-rule': ['trincanato-venezia-minore-1948'],
-                      'osm-height': ['osm-islands-2026-12-11'], 'osm-levels': ['osm-islands-2026-12-11']}[method]
     for identifier, (title, url) in SOURCES.items():
         evidence.cite(identifier, title, url)
+    if method == 'dated-height':
+        for source in props['heightSources']:
+            evidence.cite(source['id'], source['title'], source['url'])
+        height_sources = [source['id'] for source in props['heightSources']]
+    else:
+        height_sources = {'lidar-2008': ['mase-lidar-2008'], 'island-type-median': ['mase-lidar-2008'],
+                          'lagoon-type-median': ['mase-lidar-2008'], 'storey-rule': ['trincanato-venezia-minore-1948'],
+                          'osm-height': ['osm-islands-2026-12-11'], 'osm-levels': ['osm-islands-2026-12-11']}[method]
     roof = {'en': ROOF_NOTE[0], 'it': ROOF_NOTE[1]}
+    appearance = {'en': ROOF_NOTE[0] + OPEN_ROOF_NOTE[0], 'it': ROOF_NOTE[1] + OPEN_ROOF_NOTE[1]} if props.get('openRoof') else roof
     sources = {attribute: footprint_sources for attribute in ('position', 'footprint', 'date')}
     sources.update(height=height_sources, roof=['osm-islands-2026-12-11'], appearance=['osm-islands-2026-12-11'])
-    return evidence.key('i', 'city-today', note, sources,
+    # The card is headed by the record's kind, so a named building with its own dated height is not called ordinary.
+    return evidence.key('i', 'island-height' if method == 'dated-height' else 'city-today', note, sources,
                         {attribute: outline for attribute in ('position', 'footprint', 'date')} |
-                        {'roof': roof, 'appearance': roof})
+                        {'roof': roof, 'appearance': appearance})
 
 
 def dated_record(evidence, entry, rule, own=None):
