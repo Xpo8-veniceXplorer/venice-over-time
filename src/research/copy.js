@@ -76,7 +76,7 @@ export const copy = {
     landing: {
       intro: 'Every research note, data file and source behind the reconstruction of Venice from 421 to today, with what each is used for, how it may be reused, and the questions that are still open.',
       search: 'Search places, sources, notes, archives…', try: 'Try',
-      tryHint: 'A year in the search becomes a date filter you can remove, and a place’s name puts that place first. Accents are ignored, so citta finds città.',
+      tryHint: 'A year that matches one of the map’s dates becomes a date filter you can remove, and a place’s name puts that place first. Accents are ignored, so citta finds città.',
       featuredSource: 'Featured source', featuredUse: 'the main source for the 1500 date',
       datesTitle: 'Browse by date', datesNote: n => `The map shows Venice at ${n} dates. Each one is drawn from its own dated sources, from the legendary lagoon of 421 to today’s map.`,
       placesTitle: 'Featured places', allPlaces: n => `All ${n} places`, openPlace: 'Open the place page',
@@ -162,7 +162,7 @@ export const copy = {
     landing: {
       intro: 'Tutte le note di ricerca, i dati e le fonti della ricostruzione di Venezia dal 421 a oggi, con l’uso che ne fa la ricerca, le condizioni di riuso e le questioni ancora aperte.',
       search: 'Cerca luoghi, fonti, note, archivi…', try: 'Prova',
-      tryHint: 'Un anno nella ricerca diventa un filtro di data che si può togliere, e il nome di un luogo lo mette in evidenza. Gli accenti non contano: citta trova città.',
+      tryHint: 'Un anno che corrisponde a una delle date della mappa diventa un filtro di data che si può togliere, e il nome di un luogo lo mette in evidenza. Gli accenti non contano: citta trova città.',
       featuredSource: 'Fonte in evidenza', featuredUse: 'la fonte principale della data 1500',
       datesTitle: 'Sfoglia per data', datesNote: n => `La mappa mostra Venezia a ${n} date. Ognuna è disegnata dalle proprie fonti datate, dalla laguna leggendaria del 421 alla mappa di oggi.`,
       placesTitle: 'Luoghi in evidenza', allPlaces: n => `Tutti i ${n} luoghi`, openPlace: 'Apri la pagina del luogo',
