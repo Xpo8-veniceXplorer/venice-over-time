@@ -9,7 +9,7 @@ import {
   clearanceM, editionYear, groundContext, peopleEditions, peopleOutputPath, peopleRecordPath, placePeople, shippedPeople,
 } from '../scripts/people.mjs'
 import { toLocal } from '../scripts/boats.mjs'
-import { figureGeometry, poses } from '../src/figure-forms.js'
+import { figureGeometry, figureReach, poses } from '../src/figure-forms.js'
 import { personCard, personEvidence, personGrade, personPlacement } from '../src/people-evidence.js'
 import { mountPeople, peopleMinZoom } from '../src/people.js'
 import { hasPeople, peopleEditionIds, peopleShown, showPeople } from '../src/people-switch.js'
@@ -83,7 +83,7 @@ for (const id of editions) {
     for (const person of placed) {
       assert.ok(!ids.has(person.id), person.id + ' is listed twice')
       ids.add(person.id)
-      const reach = poses[data.activities[person.activity].form.pose].reachM
+      const reach = figureReach(data.activities[person.activity].form)
       const [x, y] = toLocal(person.coordinate)
       assert.ok(context.open(x, y, reach), `${person.id} (${person.activity}) is not on open ground: re-run node scripts/people.mjs ${id}`)
       person.local = [x, y, reach]
@@ -136,19 +136,39 @@ test('the placement repeats exactly', () => {
   }
 })
 
-test('a figure stands its recorded height, and each pose keeps within its reach', () => {
+test('a figure stands its recorded height, a kneeling one lower, and no part reaches beyond its reach', () => {
   for (const pose of Object.keys(poses)) {
-    const form = { pose, heightM: 1.66, dress: 'hose', colours: { skin: '#b98463', hair: '#3a2b20', top: '#7d4b33', bottom: '#4c4a5a' } }
+    const form = { pose, heightM: 1.66, dress: 'hose', hat: true, colours: { skin: '#b98463', hair: '#3a2b20', top: '#7d4b33', bottom: '#4c4a5a' } }
     const geometry = figureGeometry(/** @type {any} */ (form))
     geometry.computeBoundingBox()
     const { min, max } = geometry.boundingBox
     assert.ok(min.z >= -0.01, pose)
-    // A kneeling or bending figure is lower; an upright one reaches its height, a herder's staff a little above it.
+    // An upright figure reaches its height and a herder's staff a little above it; a bending one is lower, and a kneeling
+    // one well below, its head dropping with its body.
     if (['stand', 'yoke', 'basket'].includes(pose)) assert.ok(Math.abs(max.z - 1.66) < 0.03, `${pose}: ${max.z}`)
+    else if (pose === 'kneel') assert.ok(max.z < 1.66 * 0.85, `${pose}: ${max.z}`)
     else assert.ok(max.z <= 1.66 * 1.05, `${pose}: ${max.z}`)
-    const reach = Math.max(-min.x, max.x, -min.y, max.y)
-    // The reach keeps the body and load clear; a cart or a tool reaching ahead is allowed one clearance more.
-    assert.ok(reach <= poses[pose].reachM * 2.2, `${pose}: ${reach.toFixed(2)} m against ${poses[pose].reachM}`)
+    // The reach the bake keeps clear covers every vertex of the figure and its load.
+    const positions = geometry.getAttribute('position').array
+    for (let i = 0; i < positions.length; i += 3) {
+      assert.ok(Math.hypot(positions[i], positions[i + 1]) <= figureReach(/** @type {any} */ (form)) + 1e-6, pose)
+    }
+  }
+})
+
+test('every position, height and date names its sources; footprint and appearance may rest on reasoning alone', () => {
+  for (const id of editions) {
+    const data = record(id)
+    for (const [key, rule] of Object.entries(data.rules)) assert.ok(rule.position.sourceIds.length, `${id} ${key} position`)
+    for (const figure of data.figures) assert.ok(figure.position.sourceIds.length, `${id} ${figure.id} position`)
+    for (const [key, activity] of Object.entries(data.activities)) {
+      for (const attribute of ['height', 'date']) assert.ok(activity.grades[attribute].sourceIds.length, `${id} ${key} ${attribute}`)
+      // An uncited footprint or appearance says what was not measured or read.
+      for (const attribute of ['footprint', 'appearance']) {
+        const { reason, sourceIds } = activity.grades[attribute]
+        if (!sourceIds.length) assert.match(reason.en, /not measured|has been read|have been measured|been measured here|illustrative/, `${id} ${key} ${attribute}`)
+      }
+    }
   }
 })
 

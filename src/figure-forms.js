@@ -16,18 +16,17 @@ import { BufferGeometry, Color, Float32BufferAttribute } from 'three'
  * @property {{skin: string, hair: string, top: string, bottom: string, prop?: string, load?: string}} colours
  */
 
-/** The poses and what each one adds: how far the body leans forward at the hips, and the reach of the figure and its
- * load from its centre, which keeps it clear of walls, water and other figures. */
+/** The poses and how far the body leans forward at the hips in each, in degrees. */
 export const poses = {
-  stand: { lean: 4, reachM: 0.35 },
-  yoke: { lean: 3, reachM: 0.7 },
-  sack: { lean: 28, reachM: 0.45 },
-  kneel: { lean: 18, reachM: 0.7 },
-  hoe: { lean: 40, reachM: 0.8 },
-  staff: { lean: 2, reachM: 0.45 },
-  basket: { lean: 6, reachM: 0.6 },
-  cart: { lean: 16, reachM: 1.1 },
-  broom: { lean: 22, reachM: 0.75 },
+  stand: { lean: 4 },
+  yoke: { lean: 3 },
+  sack: { lean: 28 },
+  kneel: { lean: 18 },
+  hoe: { lean: 40 },
+  staff: { lean: 2 },
+  basket: { lean: 6 },
+  cart: { lean: 16 },
+  broom: { lean: 22 },
 }
 
 const radians = Math.PI / 180
@@ -114,10 +113,12 @@ export function figureTriangles(form) {
   const shoulderZ = hipZ + 0.3 * H
   if (coat) frustum(0, 0, hipZ - coat, hipZ + 0.02 * H, 0.27 * H, 0.17 * H, 0.23 * H, 0.14 * H, top, tip)
   frustum(0, 0, hipZ, shoulderZ, 0.21 * H, 0.13 * H, 0.25 * H, 0.14 * H, top, tip)
+  // The head rises 0.14 of the height above the neck, so it reaches the full height standing and drops with the body.
   const headZ = shoulderZ + 0.04 * H
-  box(0, 0, headZ, H - (form.hat ? 0.03 * H : 0), 0.1 * H, 0.115 * H, skin, tip)
-  box(0, -0.012 * H, H - 0.045 * H, H - (form.hat ? 0.03 * H : 0), 0.108 * H, 0.1 * H, hair, tip)
-  if (form.hat) box(0, 0, H - 0.035 * H, H, 0.17 * H, 0.17 * H, hair, tip)
+  const crown = headZ + 0.14 * H
+  box(0, 0, headZ, crown - (form.hat ? 0.03 * H : 0), 0.1 * H, 0.115 * H, skin, tip)
+  box(0, -0.012 * H, crown - 0.045 * H, crown - (form.hat ? 0.03 * H : 0), 0.108 * H, 0.1 * H, hair, tip)
+  if (form.hat) box(0, 0, crown - 0.035 * H, crown, 0.17 * H, 0.17 * H, hair, tip)
 
   // The arms, the tool and the load for each pose. Shoulders and hands are given upright, then tipped with the body.
   const shoulder = (/** @type {number} */ side) => tip([side * 0.13 * H, 0, shoulderZ - 0.02 * H])
@@ -199,6 +200,15 @@ export function figureTriangles(form) {
       arms([-0.15 * H, 0.03 * H, hipZ - 0.03 * H], [0.15 * H, 0.03 * H, hipZ - 0.03 * H])
   }
   return { positions, colours }
+}
+
+/** How far the figure and its load reach from its centre across the ground, in metres: what keeps it clear of walls,
+ * water and other people. @param {FigureForm} form */
+export function figureReach(form) {
+  const { positions } = figureTriangles(form)
+  let reach = 0
+  for (let i = 0; i < positions.length; i += 3) reach = Math.max(reach, Math.hypot(positions[i], positions[i + 1]))
+  return Math.ceil(reach * 100) / 100
 }
 
 /** The figure as geometry, with vertex colours and normals for flat shading. @param {FigureForm} form */

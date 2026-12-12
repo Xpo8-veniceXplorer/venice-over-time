@@ -705,7 +705,10 @@
           "en": "At a building site the event register dates as under way about 1729: the Gesuati on the Zattere, 1725–1743, and San Simeon Piccolo on the Grand Canal, 1718–1738. The spot on the site and the number of masons are a working sample. C.",
           "it": "In un cantiere che il registro degli eventi data come in corso intorno al 1729: i Gesuati sulle Zattere, 1725–1743, e San Simeon Piccolo sul Canal Grande, 1718–1738. Il punto nel cantiere e il numero dei tagliapietra sono un campione indicativo. C."
         },
-        "sourceIds": []
+        "sourceIds": [
+          "event-gesuati",
+          "event-san-simeon"
+        ]
       }
     }
   },

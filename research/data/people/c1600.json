@@ -642,7 +642,10 @@
           "en": "At a building site the event register dates as under way in 1600: the Prigioni Nuove on the Riva, 1589–1614, and the Procuratie Nuove on the south side of the Piazza, 1583–1660, of which only the first ten arcades stood in 1597. The spot on the site and the number of masons are a working sample. C.",
           "it": "In un cantiere che il registro degli eventi data come in corso nel 1600: le Prigioni Nuove sulla riva, 1589–1614, e le Procuratie Nuove sul lato sud della Piazza, 1583–1660, delle quali nel 1597 stavano solo le prime dieci arcate. Il punto nel cantiere e il numero dei tagliapietra sono un campione indicativo. C."
         },
-        "sourceIds": []
+        "sourceIds": [
+          "event-prigioni",
+          "event-procuratie"
+        ]
       }
     }
   },

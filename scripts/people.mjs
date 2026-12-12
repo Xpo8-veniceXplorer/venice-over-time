@@ -17,7 +17,7 @@ import { campoFixtureForms, campoFixturesFor } from '../src/campo-fixture-eviden
 import { earlyLandscape } from '../src/early-landscape.js'
 import { earlySiteFeatures } from '../src/early-sites.js'
 import { editionSlot } from '../src/evidence-editions.js'
-import { poses } from '../src/figure-forms.js'
+import { figureReach } from '../src/figure-forms.js'
 
 const root = fileURLToPath(new URL('../', import.meta.url))
 export const cityEditions = ['1500', 'c1600', 'c1729', '1846', 'c1863', 'c1886', '1913', '1997', 'today']
@@ -252,7 +252,7 @@ export function placePeople(record, { open, wells, plots }) {
   }
   const placed = []
   const ids = new Set()
-  const reachOf = activity => poses[record.activities[activity].form.pose].reachM
+  const reachOf = activity => figureReach(record.activities[activity].form)
   const clear = (x, y, reach) => open(x, y, reach) &&
     placed.every(other => Math.hypot(other.x - x, other.y - y) >= other.reach + reach + clearanceM)
   // A person is checked where they ship: at their rounded coordinate.
