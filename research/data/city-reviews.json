@@ -1823,16 +1823,148 @@
       "record": "/reviews/district-audits/lido-mainland-edge-c1100-independent.json"
     }
   },
-  "cannaregio/c1600": {},
-  "castello/c1600": {},
-  "dorsoduro/c1600": {},
-  "giudecca/c1600": {},
-  "san-marco/c1600": {},
-  "san-polo/c1600": {},
-  "santa-croce/c1600": {},
-  "murano/c1600": {},
-  "burano-torcello/c1600": {},
-  "sant-erasmo/c1600": {},
-  "lido/c1600": {},
-  "minor-islands/c1600": {}
+  "cannaregio/c1600": {
+    "independent": {
+      "status": "passed",
+      "reviewer": "Independent final re-check · Cannaregio c. 1600 (Claude Opus 5.5)",
+      "date": "2026-12-12",
+      "note": {
+        "en": "Passed on the final re-check of 357227f09: 0 of 185 sampled checks fail. The Fondamente Nove band now stops at the c. 1729 quay, so the 72,800 m² it drew in the lagoon off Cannaregio are water again and 55,595 m² remain in Cannaregio, with the rii that reach the quay open. The 24 Cannaregio houses behind it keep their 1500 state. Ca’ Vendramin’s two units now carry footprint D in the c. 1600 tiles, so the footprint review view colours the palace D, as its cards grade it.",
+        "it": "Superata alla riverifica finale di 357227f09: 0 delle 185 verifiche del campione danno esito negativo. La fascia delle Fondamente Nove si ferma ora alla fondamenta del 1729 circa, perciò i 72.800 m² che disegnava in laguna davanti a Cannaregio tornano acqua e 55.595 m² restano in Cannaregio, con aperti i rii che raggiungono la fondamenta. Le 24 case di Cannaregio dietro la fascia mantengono lo stato del 1500. Le due unità di Ca’ Vendramin portano ora nelle tessere del 1600 circa la sagoma in pianta D, perciò la vista di verifica della sagoma colora il palazzo D, come lo classificano le sue schede."
+      },
+      "record": "/reviews/district-audits/cannaregio-c1600-independent.json"
+    }
+  },
+  "castello/c1600": {
+    "independent": {
+      "status": "passed",
+      "reviewer": "Independent c. 1600 final re-check · Castello (Claude Opus 5.5)",
+      "date": "2026-12-12",
+      "note": {
+        "en": "Passed on the final re-check of 357227f09. The one remaining failure, the Fondamente Nove band, is fixed: it is now the 1500 lagoon polygon less the water that c. 1729 or Today draws, 96,901 m², of which 41,238 m² lie in Castello, and at four longitudes from 12.338 to 12.3465 it ends on the c. 1729 quay, where it ran 117–125 m beyond it. Only 67 m² lies outside every production area, against 112,303 m²; the rii that reach the quay stay open; and c. 1600 walls touch the band by 2.4 m² of slivers. The rest of the sample stands: 0 of 72 sampled attributes fail.",
+        "it": "Superata alla riverifica finale di 357227f09. L’unico difetto residuo, la fascia delle Fondamente Nove, è corretto: la fascia è ora il poligono lagunare del 1500 meno l’acqua che il 1729 circa o Oggi disegnano, 96.901 m², di cui 41.238 m² in Castello, e a quattro longitudini fra 12,338 e 12,3465 termina sulla fondamenta del 1729 circa, mentre prima la superava di 117–125 m. Solo 67 m² stanno fuori da ogni area di produzione, contro 112.303 m²; i rii che raggiungono la fondamenta restano aperti; e i muri del 1600 circa toccano la fascia per 2,4 m² di margini. Il resto del campione resta valido: 0 attributi su 72 del campione non superano la verifica."
+      },
+      "record": "/reviews/district-audits/castello-c1600-independent.json"
+    }
+  },
+  "dorsoduro/c1600": {
+    "independent": {
+      "status": "passed",
+      "reviewer": "Independent c. 1600 re-check · Dorsoduro",
+      "date": "2026-12-12",
+      "note": {
+        "en": "Re-check of 9948fb00f passed. The three nits are answered. The twelve sampled cards now say why each wall stands in 1600, and the edition note says Arzenti and the Scolari impression were compared by eye. The Trinità card has its own c. 1600 note, all C, with the clearance of 1631 among its dated changes. c. 1600 now draws chimneys and altane. None of the 146 sampled attributes fails.",
+        "it": "La riverifica di 9948fb00f è superata. I tre rilievi minori hanno risposta. Le dodici schede del campione dicono ora perché ogni muro esiste nel 1600, e la nota dell’edizione dice che Arzenti e l’esemplare di Scolari sono stati confrontati a vista. La scheda della Trinità ha una nota propria del 1600 circa, tutta C, con la demolizione del 1631 fra i cambiamenti datati. Il 1600 circa disegna ora comignoli e altane. Nessuno dei 146 attributi del campione è non superato."
+      },
+      "record": "/reviews/district-audits/dorsoduro-c1600-independent.json"
+    }
+  },
+  "giudecca/c1600": {
+    "independent": {
+      "status": "passed",
+      "reviewer": "Independent c. 1600 re-check · Giudecca",
+      "date": "2026-12-12",
+      "note": {
+        "en": "Re-check of 9948fb00f passed. San Giorgio’s façade works strip now spans the whole 34.7 m west front (175 m², 6 m deep) and the church walls give way to it, which answers the one failure. The twelve sampled cards now give the carry-back reasoning, and the edition note says what was compared. The two volumes in the water off San Giorgio are left out, and chimneys and altane are drawn. None of the 101 attributes fails.",
+        "it": "La riverifica di 9948fb00f è superata. La fascia di cantiere della facciata di San Giorgio copre ora l’intero fronte occidentale di 34,7 m (175 m², profonda 6 m) e i muri della chiesa le lasciano posto, il che risponde all’unico difetto. Le dodici schede del campione danno ora il ragionamento sul riporto, e la nota dell’edizione dice che cosa è stato confrontato. I due volumi in acqua davanti a San Giorgio sono esclusi, e comignoli e altane sono disegnati. Nessuno dei 101 attributi è non superato."
+      },
+      "record": "/reviews/district-audits/giudecca-c1600-independent.json"
+    }
+  },
+  "san-marco/c1600": {
+    "independent": {
+      "status": "passed",
+      "reviewer": "Independent c. 1600 re-check · San Marco",
+      "date": "2026-12-12",
+      "note": {
+        "en": "Re-check of 9948fb00f passed. All twelve sampled cards now say why the wall stands in 1600, with the date at C at most, and the edition note says what was compared. The two volumes in San Giorgio’s harbour water are gone, and the façade works strip spans the 34.7 m west front. The Zecca, Procuratie Nuove, Loggetta and seven theatre locators read as the evidence allows. San Giorgio’s D grades stand: it is not a detailed site, and the grades match the accepted c. 1729. Its placeholder bell tower is inherited from 1500 and c. 1729. Nits remain.",
+        "it": "La riverifica di 9948fb00f è superata. Le dodici schede del campione dicono ora perché il muro esiste nel 1600, con la data al massimo C, e la nota dell’edizione dice che cosa è stato confrontato. I due volumi nelle acque della darsena di San Giorgio non ci sono più, e la fascia di cantiere della facciata copre il fronte occidentale di 34,7 m. Le schede della Zecca, delle Procuratie Nuove, della Loggetta e dei sette localizzatori dei teatri si attengono alle prove. I gradi D di San Giorgio restano: non è un sito di dettaglio, e i gradi coincidono con il 1729 circa già accettato. Il campanile segnaposto è ereditato dal 1500 e dal 1729 circa. Restano rilievi minori."
+      },
+      "record": "/reviews/district-audits/san-marco-c1600-independent.json"
+    }
+  },
+  "san-polo/c1600": {
+    "independent": {
+      "status": "passed",
+      "reviewer": "Independent re-check · San Polo c. 1600 (Claude Opus 5.5)",
+      "date": "2026-12-12",
+      "note": {
+        "en": "Passed on re-check of 9948fb00: none of 134 sampled checks fails. The Fabbriche Vecchie parcel and the Fabbriche Nuove frontage now show their dated changes of 1520–1522 and 1554–1556, citing the Canal Grande catalogue. The sampled cards lead their date row with the carry-back reason at C in both languages; its wording says a house first stands in c. 1729 though 11 of the 12 stand in 1500, which the builder corrects before merging.",
+        "it": "Superata alla nuova verifica di 9948fb00: nessuna delle 134 verifiche del campione dà esito negativo. La particella delle Fabbriche Vecchie e il fronte delle Fabbriche Nuove mostrano ora i loro cambiamenti datati del 1520–1522 e del 1554–1556, citando il catalogo del Canal Grande. Le schede estratte aprono la riga della data con la motivazione del riporto al grado C in entrambe le lingue; la frase dice che una casa compare per la prima volta nel 1729 circa benché 11 delle 12 stiano nel 1500, e il costruttore la corregge prima della fusione."
+      },
+      "record": "/reviews/district-audits/san-polo-c1600-independent.json"
+    }
+  },
+  "santa-croce/c1600": {
+    "independent": {
+      "status": "passed",
+      "reviewer": "Independent re-check · Santa Croce c. 1600 (Claude Opus 5.5)",
+      "date": "2026-12-12",
+      "note": {
+        "en": "Passed on re-check of 9948fb00: none of 158 sampled checks fails. At Palazzo Mocenigo the c. 1729 remainder of roof unit 1008 no longer stands in c. 1600, so the 1500 palace stands once at 9.3 m with no overlap. The sampled cards lead their date row with the carry-back reason at C in both languages; its wording says a house first stands in c. 1729 though 1500 draws it, which the builder corrects before merging.",
+        "it": "Superata alla nuova verifica di 9948fb00: nessuna delle 158 verifiche del campione dà esito negativo. A Palazzo Mocenigo la parte del 1729 circa dell’unità di tetto 1008 non sta più nel 1600 circa, perciò il palazzo del 1500 sta una sola volta a 9,3 m senza sovrapposizioni. Le schede estratte aprono la riga della data con la motivazione del riporto al grado C in entrambe le lingue; la frase dice che una casa compare per la prima volta nel 1729 circa benché il 1500 la disegni, e il costruttore la corregge prima della fusione."
+      },
+      "record": "/reviews/district-audits/santa-croce-c1600-independent.json"
+    }
+  },
+  "murano/c1600": {
+    "independent": {
+      "status": "passed",
+      "reviewer": "Independent island re-check (Claude Opus 5.5)",
+      "date": "2026-12-12",
+      "note": {
+        "en": "Passed on re-check. Santi Maria e Donato is drawn without its south annex, which may postdate 1600, and its card records the old baptistery that stood until 1719. Palazzo Giustinian is absent and the two modern sacche are water.",
+        "it": "Approvato alla riverifica. I Santi Maria e Donato sono disegnati senza l’annesso sud, forse posteriore al 1600, e la scheda registra l’antico battistero rimasto fino al 1719. Palazzo Giustinian è assente e le due sacche moderne sono acqua."
+      },
+      "record": "/reviews/district-audits/murano-c1600-independent.json"
+    }
+  },
+  "burano-torcello/c1600": {
+    "independent": {
+      "status": "passed",
+      "reviewer": "Independent island re-check (Claude Opus 5.5)",
+      "date": "2026-12-12",
+      "note": {
+        "en": "Passed on re-check. San Martino’s bell tower is the earlier one and the 1927 Mazzorbo cut is land. The base-map lake on the Torcello baptistery site is the same in 1500 and c. 1729 and is an open question noted on the card.",
+        "it": "Approvato alla riverifica. Il campanile di San Martino è quello precedente e il taglio di Mazzorbo del 1927 è terra. Il lago della base sul sito del battistero di Torcello è identico nel 1500 e nel 1729 circa ed è una questione aperta indicata nella scheda."
+      },
+      "record": "/reviews/district-audits/burano-torcello-c1600-independent.json"
+    }
+  },
+  "sant-erasmo/c1600": {
+    "independent": {
+      "status": "passed",
+      "reviewer": "Independent island re-check (Claude Opus 5.5)",
+      "date": "2026-12-12",
+      "note": {
+        "en": "Passed on re-check. The Lazzaretto Nuovo locator and the old church’s decision now give the right chronology. The Certosa breakwater and flats are the same D placeholder in 1500 and c. 1729 and are an open question named on the card.",
+        "it": "Approvato alla riverifica. Il localizzatore del Lazzaretto Nuovo e la decisione sulla vecchia chiesa danno ora la cronologia corretta. Frangiflutti e barene della Certosa sono lo stesso segnaposto D nel 1500 e nel 1729 circa e sono una questione aperta citata nella scheda."
+      },
+      "record": "/reviews/district-audits/sant-erasmo-c1600-independent.json"
+    }
+  },
+  "lido/c1600": {
+    "independent": {
+      "status": "passed",
+      "reviewer": "Independent c. 1600 re-check · Lido (Claude Opus 5.5)",
+      "date": "2026-12-12",
+      "note": {
+        "en": "Passed on re-check of 357227f09. San Nicolò’s c. 1600 east range now starts 7.2 m from the basilica’s axis, clear of the south aisle that ends at 7 m, and no part of the monastery enters the basilica; the north range, whose present form dates from about 1620, is held. The fifteenth-century bell tower stands to a 28 m belfry under a plain cap, graded C from Gallo’s drawing of 1559 as Bernardello and Merlo read it and from Levi, and is no longer tied to 1627. Santa Maria Assunta’s card carries the Lido’s own c. 1600 note in both languages. One nit remains: the card names the east and west ranges but not the south range the model also draws.",
+        "it": "Superata alla riverifica di 357227f09. L’ala est del 1600 circa di San Nicolò parte ora a 7,2 m dall’asse della basilica, oltre la navata sud che finisce a 7 m, e nessuna parte del monastero entra nella basilica; l’ala nord, la cui forma attuale risale a verso il 1620, è tenuta in sospeso. Il campanile quattrocentesco sale fino alla cella di 28 m sotto una copertura semplice, con grado C dal disegno di Gallo del 1559 come lo leggono Bernardello e Merlo e da Levi, e non è più legato al 1627. La scheda di Santa Maria Assunta porta in entrambe le lingue la nota propria del Lido per il 1600 circa. Resta un rilievo minore: la scheda nomina le ali est e ovest ma non l’ala sud che il modello disegna."
+      },
+      "record": "/reviews/district-audits/lido-c1600-independent.json"
+    }
+  },
+  "minor-islands/c1600": {
+    "independent": {
+      "status": "passed",
+      "reviewer": "Independent island re-check (Claude Opus 5.5)",
+      "date": "2026-12-12",
+      "note": {
+        "en": "Passed on re-check. Poveglia’s bell tower is held as in 1500 and San Lazzaro’s card describes the island before Mekhitar. The battery islands keep today’s land in 1500 and c. 1729 too and are an open question named on the card.",
+        "it": "Approvato alla riverifica. Il campanile di Poveglia è sospeso come nel 1500 e la scheda di San Lazzaro descrive l’isola prima di Mechitar. Le isole delle batterie mantengono il terreno odierno anche nel 1500 e nel 1729 circa e sono una questione aperta citata nella scheda."
+      },
+      "record": "/reviews/district-audits/minor-islands-c1600-independent.json"
+    }
+  }
 }

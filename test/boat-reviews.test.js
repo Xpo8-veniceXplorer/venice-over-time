@@ -11,7 +11,7 @@ const recorded = readdirSync(new URL('../research/data/boats/', import.meta.url)
 const commit = /^[0-9a-f]{8}$/
 // Editions whose boats await their first independent review. The coordinator records the review in
 // research/data/boat-reviews.json and removes the edition here.
-const awaiting = ['c1600']
+const awaiting = /** @type {string[]} */ ([])
 
 test('every edition with boats has one review, of a named commit', () => {
   assert.deepEqual(Object.keys(reviews).toSorted(), boatEditions.filter(id => recorded.includes(id) && !awaiting.includes(id)).toSorted())

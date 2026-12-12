@@ -882,5 +882,35 @@
         "it": "Due nuove verifiche da parte di agenti indipendenti (7599a7ac, 16ee6177) hanno superato tutte le altre correzioni. L’ultimo difetto, una striscia dei bacini a pettine rimasta aperta, è stato corretto a 3c9d6f6f ed è verificato da test/boats.test.js, che fallisce sulla versione precedente e passa su questa; il coordinatore ha accettato il test al posto di un terzo passaggio."
       }
     }
+  },
+  "c1600": {
+    "status": "passed",
+    "reviewed": "7eb2636d",
+    "run": "boats-c1600-7eb2636d",
+    "date": "2026-12-11",
+    "reviewer": {
+      "en": "An independent review agent that neither researched nor placed this edition’s boats.",
+      "it": "Un agente di revisione indipendente, che non ha né ricercato né collocato le barche di questa edizione."
+    },
+    "method": {
+      "en": "One pass at the reviewed commit: every vessel type’s grades and reasons checked against the sources they cite (the gondola’s change of form in 1600–1700 and the black finish from the decrees of 1609 in the cited Italian Wikipedia revision), the mooring densities and counts under way against their date-weighted reasoning and the shipped statistics, the absence of berths, ships and galleys against gap c1600-boats-ships, every boat’s footprint against the edition’s painted water and the Arsenale yard, and a seeded sample of 12 moored boats and boats under way (scripts/boats.mjs --sample) on the map and in the reader, in English and Italian.",
+      "it": "Un solo passaggio sul commit esaminato: gradi e motivazioni di ogni tipo di imbarcazione verificati sulle fonti citate (il mutamento di forma della gondola nel 1600–1700 e il nero dei decreti del 1609 nella revisione citata di Wikipedia in italiano), densità d’ormeggio e barche in navigazione sulle motivazioni pesate per data e sulle statistiche pubblicate, l’assenza di ormeggi singoli, navi e galee sulla lacuna c1600-boats-ships, l’impronta di ogni barca sull’acqua dipinta dell’edizione e sul recinto dell’Arsenale, e un campione estratto di 12 barche ormeggiate o in navigazione (scripts/boats.mjs --sample) sulla mappa e nella scheda, in inglese e in italiano."
+    },
+    "sample": [
+      "c1600-m-0ewv8z",
+      "c1600-m-g8r442",
+      "c1600-m-i2xe9e",
+      "c1600-m-wzmya4",
+      "c1600-w-ifw890",
+      "c1600-m-bj8wip",
+      "c1600-m-yvdqca",
+      "c1600-m-dob0l2",
+      "c1600-m-vfr3hc",
+      "c1600-m-egewdd",
+      "c1600-m-de6fnz",
+      "c1600-m-tkwd0q"
+    ],
+    "berthsChecked": 0,
+    "failures": []
   }
 }
