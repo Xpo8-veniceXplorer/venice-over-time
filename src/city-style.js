@@ -270,6 +270,28 @@ export function cityStyle(era, { cadastre = false, grade = '', tracings = false 
         id: 'city-ground-islands', type: 'fill', source: 'city-ground-islands',
         paint: { 'fill-color': land, 'fill-antialias': false },
       })] : []),
+      // The contemporary tiles also distinguish the Lido’s beaches, the fields of Sant’Erasmo
+      // and the barene. Keep these fills and the roads under the mapped paving and water.
+      ...(plain && id === 'today' ? /** @type {import('maplibre-gl').LayerSpecification[]} */ ([
+        {
+          id: 'city-present-landcover', type: 'fill', source: 'venice', 'source-layer': 'landcover',
+          filter: ['in', ['get', 'class'], ['literal', ['farmland', 'wetland', 'sand']]],
+          paint: { 'fill-color': ['match', ['get', 'class'], 'farmland', '#a5ae76', 'wetland', '#80977c', '#e4d4ac'] },
+        },
+        {
+          id: 'city-present-roads', type: 'line', source: 'venice', 'source-layer': 'transportation', minzoom: 13,
+          filter: ['all', ['==', ['geometry-type'], 'LineString'],
+            ['in', ['get', 'class'], ['literal', ['primary', 'secondary', 'tertiary', 'minor', 'service', 'track']]],
+            ['!', ['in', ['get', 'brunnel'], ['literal', ['bridge', 'tunnel']]]]],
+          layout: { 'line-cap': 'round', 'line-join': 'round' },
+          paint: {
+            'line-color': ['match', ['get', 'class'], 'track', '#cdb896', '#948e84'],
+            // Approximate road widths by class, about 4.8 pixels per metre at zoom 18.
+            'line-width': ['interpolate', ['exponential', 2], ['zoom'], 13, 0.6, 18,
+              ['match', ['get', 'class'], 'track', 12, 'service', 15, 'minor', 21, 30]],
+          },
+        },
+      ]) : []),
       // Today's ground is modern, so the islands keep the paved campi and fondamente the map draws as pedestrian
       // areas. Earlier editions pave an island only where its dated input gives paved ground.
       ...(plain && id === 'today' ? [/** @type {import('maplibre-gl').FillLayerSpecification} */ ({
