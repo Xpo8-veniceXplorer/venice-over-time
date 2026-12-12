@@ -13,6 +13,145 @@
   "record": "/reviews/district-audits/burano-torcello-1997-independent.json",
   "reviewedHead": "adf427dcb53ecbbfe84df50d80750e6cc2eb82f6",
   "bakedHead": "8ec876fa0886535b861bd61f6c371e60a778aaaa",
+  "rechecks": [
+    {
+      "run": "burano-torcello-1997-recheck-134d5e6c",
+      "round": 2,
+      "date": "2026-12-12",
+      "reviewer": "Independent final re-check · Burano–Torcello (Claude Opus 5.5)",
+      "reviewedHead": "134d5e6c42ee08fab85c3b0b5b8856efd9b8bd00",
+      "previousHead": "adf427dcb53ecbbfe84df50d80750e6cc2eb82f6",
+      "bakedHead": "068840ddd9d5971b452f5dfef6ce586cb6f37fc5",
+      "commitsReviewed": [
+        "ca90b737f",
+        "068840ddd"
+      ],
+      "status": "passed",
+      "method": {
+        "en": "Re-check of the features that changed for Burano–Torcello between the review of adf427dcb and 134d5e6c4, under the plan’s rule to fix what failed, not the batch. The rest of the review’s sample stands, with no fresh draw. I read ca90b737f, 3432604c1, 7c6224fbe, cf21a0856 and the re-bake 068840ddd. At both heads I decoded the area’s building tiles at zooms 13 to 16, edition by edition, resolving each wall’s evidence key to its record in research/data/period-city/tile-evidence.json, and the shore tiles at zooms 12 to 14 and public/city/revisions.geojson as rows; I compared the island stock wall by wall, and the roof chunks over the area are byte-identical. I read the changed cards with featureEvidence and the reader’s featureCard in English and Italian from their z16 tile properties. I checked the OpenStreetMap ways that the regrade reads, through the OpenStreetMap API; the ICCD record 0500242651 with its dating events; the cathedral’s ICCD record 0500267157; and the 1994–1998 orthophoto at the baptistery site. I opened a local build in headless Chromium at the baptistery in every edition, from above and obliquely, and at the changed Today walls.",
+        "it": "Riverifica degli elementi di Burano–Torcello cambiati fra la verifica di adf427dcb e 134d5e6c4, secondo la regola del piano di correggere ciò che non ha superato la verifica e non l’intero lotto. Il resto del campione della verifica resta valido, senza nuova estrazione. Ho letto ca90b737f, 3432604c1, 7c6224fbe, cf21a0856 e la rigenerazione 068840ddd. A entrambi i commit ho decodificato i tasselli degli edifici dell’area agli zoom da 13 a 16, edizione per edizione, risolvendo la chiave di evidenza di ogni muro nel suo record di research/data/period-city/tile-evidence.json, e i tasselli delle rive agli zoom da 12 a 14 e public/city/revisions.geojson riga per riga; ho confrontato lo stock insulare muro per muro, e i blocchi dei tetti sopra l’area sono identici byte per byte. Ho letto le schede cambiate con featureEvidence e con featureCard del lettore in inglese e in italiano dalle proprietà dei tasselli z16. Ho verificato tramite l’API di OpenStreetMap gli elementi che la riclassificazione legge, la scheda ICCD 0500242651 con i suoi eventi di datazione, la scheda ICCD della cattedrale 0500267157 e l’ortofoto del 1994–1998 sul sito del battistero. Ho aperto una build locale in Chromium headless sul battistero in ogni edizione, dall’alto e in obliquo, e sui muri di Oggi cambiati."
+      },
+      "results": [
+        {
+          "feature": "burano-torcello/1997 note",
+          "attribute": "note",
+          "decision": "pass",
+          "evidence": {
+            "en": "The review’s nit is fixed. The note now dates the orthophoto by its date index, August 1996 at the sampled points, about a year before the edition’s date, and says Crevan, Madonna del Monte, Sant’Ariano and La Cura were read at their centres on the same image but not compared outline by outline, so they are held, as the register and gap islands-burano-torcello-1997-untraced say. English and Italian agree.",
+            "it": "Il rilievo minore della verifica è corretto. La nota data ora l’ortofoto con il suo indice delle date, agosto 1996 nei punti campionati, circa un anno prima della data dell’edizione, e dice che Crevan, Madonna del Monte, Sant’Ariano e La Cura sono state lette nei loro centri sulla stessa immagine ma non confrontate sagoma per sagoma, perciò sono sospese, come dicono il registro e la lacuna islands-burano-torcello-1997-untraced. Inglese e italiano concordano."
+          }
+        },
+        {
+          "feature": "modern-water-1563057420",
+          "attribute": "date",
+          "decision": "pass",
+          "evidence": {
+            "en": "The base map’s pond stays in 1997, and the note and gap c1600-torcello-baptistery-water, now narrowed to 1997, give the reason. I fetched the 1994–1998 orthophoto over a frame of about 94 × 100 m around it at about 0.5 m per pixel: inside the pond’s outline the image averages 33 against a frame median of 84, darker than 91.8% of the frame, as the note and gap say. At that resolution water cannot be told from shadow, and when the excavated remains first held water is not recorded, both of which the gap states with what would settle them. Keeping today’s water at the edition’s first dark image, with the doubt stated, is a reasoned hold. The 1997 shore tiles, revisions and views are unchanged at the pond. A reader who opens the pond sees the atlas’s generic base-water card, graded C, not this reasoning.",
+            "it": "Lo stagno della base resta nel 1997, e la nota e la lacuna c1600-torcello-baptistery-water, ora ristretta al 1997, ne danno la ragione. Ho scaricato l’ortofoto del 1994–1998 su un riquadro di circa 94 × 100 m attorno, a circa 0,5 m per pixel: dentro la sagoma dello stagno l’immagine ha media 33 contro una mediana del riquadro di 84, più scura del 91,8% del riquadro, come dicono la nota e la lacuna. A quella risoluzione l’acqua non si distingue dall’ombra, e non è documentato quando i resti scavati cominciarono a contenere acqua; la lacuna dice entrambe le cose e ciò che le risolverebbe. Mantenere l’acqua odierna alla prima immagine scura dell’edizione, dichiarando il dubbio, è una sospensione motivata. Allo stagno i tasselli delle rive, le revisioni e le vedute del 1997 sono invariati. Chi apre lo stagno vede la scheda generica dell’acqua di base dell’atlante, con grado C, non questo ragionamento."
+          }
+        },
+        {
+          "feature": "san-martino-bell-tower",
+          "attribute": "date",
+          "decision": "pass",
+          "evidence": {
+            "en": "Grade C. The row gives the catalogue’s dates of the standing tower, construction about the first half of the 17th century and restoration in 1703–1714, the years Wikipedia gives, with the 2023 report’s and Marra’s readings, and concludes that on the catalogue’s dates it stood by c. 1729. The row cites ICCD 0500242651 and no longer the settled open question islands-burano-torcello-campanile-date. On the catalogue record the top-level date is 1703–1714; its dating events give construction “ca. prima metà XVII” and restoration 1703–1714, both on criterion B 00001577, p. 119, and its bibliography lists De Biasi M, 1994. The catalogue server timed out on the entry that carries identifier 00001577, so “after De Biasi 1994, p. 119” matches the record but was not confirmed entry by entry. The English and Italian rows agree.",
+            "it": "Grado C. La riga dà le date del catalogo per il campanile attuale, costruzione nella prima metà circa del Seicento e restauro nel 1703–1714, gli anni indicati da Wikipedia, con le letture della relazione del 2023 e di Marra, e conclude che secondo le date del catalogo esisteva entro il 1729 circa. La riga cita ICCD 0500242651 e non più la questione chiusa islands-burano-torcello-campanile-date. Nella scheda del catalogo la data generale è 1703–1714; i suoi eventi di datazione danno la costruzione «ca. prima metà XVII» e il restauro 1703–1714, entrambi sul criterio B 00001577, p. 119, e la sua bibliografia elenca De Biasi M, 1994. Il server del catalogo non ha risposto per la voce con identificativo 00001577, perciò «da De Biasi 1994, p. 119» concorda con la scheda ma non è stato confermato voce per voce. Le righe inglese e italiana concordano."
+          }
+        },
+        {
+          "feature": "bt-burano-campanile-1703",
+          "attribute": "date",
+          "decision": "pass",
+          "evidence": {
+            "en": "The event is now a restoration (kind restoration, label “restored”), dated 1703–1714 at C, with ICCD 0500242651 as its primary source; its note gives the catalogue’s construction about the first half of the 17th century and reads Wikipedia’s 1703–1714 as the restoration, in both languages.",
+            "it": "L’evento è ora un restauro (kind restoration, etichetta «restauro»), datato 1703–1714 con grado C, con ICCD 0500242651 come fonte primaria; la sua nota dà la costruzione nella prima metà circa del Seicento secondo il catalogo e legge il 1703–1714 di Wikipedia come restauro, in entrambe le lingue."
+          }
+        },
+        {
+          "feature": "686 walls of the area in 1997",
+          "attribute": "all",
+          "decision": "pass",
+          "evidence": {
+            "en": "The tiles draw the same 686 walls at both heads, with the same geometry, edition ranges, heights and six grades at every zoom from 13 to 16; nothing is added or removed. Only their evidence record changed: the 1997 edition note. The cathedral’s remainder, island-ctrn-e55fecc1-d72b-4b70-b856-4efb5776c127, keeps appearance D in 1997.",
+            "it": "I tasselli disegnano gli stessi 686 muri a entrambi i commit, con la stessa geometria, gli stessi intervalli di edizione, le stesse altezze e gli stessi sei gradi a ogni zoom da 13 a 16; nulla è aggiunto o tolto. È cambiato solo il loro record di evidenza: la nota dell’edizione 1997. Il resto della cattedrale, island-ctrn-e55fecc1-d72b-4b70-b856-4efb5776c127, mantiene l’aspetto D nel 1997."
+          }
+        }
+      ],
+      "remainingFailures": [],
+      "nits": [
+        {
+          "id": "BT-RC-N1",
+          "record": "src/facade-types.js typeFacadeFor and src/review-reader.js, the façade line of the materials panel",
+          "finding": {
+            "en": "Not fixed, and a nit, not a failure: the Palazzo del Consiglio’s and the Palazzo dell’Archivio’s cards give appearance D, but their materials panel still reads “House (casa) · C”, an ordinary house with a door and evenly spaced windows. The attribute row, which the review grades, is honest at D; the panel line is the reader’s generic type rule, which grades every generated façade C whatever the row says.",
+            "it": "Non corretto, ed è un rilievo minore, non un errore: le schede del palazzo del Consiglio e del palazzo dell’Archivio danno aspetto D, ma il loro pannello dei materiali dice ancora «Casa · C», una casa ordinaria con porta e finestre a intervalli regolari. La riga dell’attributo, che la verifica gradua, è onesta a D; la riga del pannello è la regola generica del tipo del lettore, che dà C a ogni facciata generata qualunque cosa dica la riga."
+          },
+          "fix": {
+            "en": "In typeFacadeFor, grade the generated façade no higher than the wall’s appearance_grade, as the Arsenale’s open walls already are (typeAppearanceAttribute keeps their row and panel both D), or give the two palaces a façade of their own.",
+            "it": "In typeFacadeFor, non dare alla facciata generata un grado superiore all’appearance_grade del muro, come già avviene per i muri aperti dell’Arsenale (typeAppearanceAttribute tiene a D sia la riga sia il pannello), oppure dare ai due palazzi una facciata propria."
+          }
+        },
+        {
+          "id": "BT-RC-N2",
+          "record": "src/review-reader.js and src/period-materials.js, the materials panel of ordinary walls",
+          "finding": {
+            "en": "Not fixed, and a nit, not a failure: the materials panel of the named church walls still shows “Lime plaster · C · Inferred” where the register describes brick churches. The panel is the atlas’s generic period palette for every ordinary wall, says the palette is illustrative and the building’s own materials unverified, and the walls’ appearance rows stay D; no graded attribute claims plaster.",
+            "it": "Non corretto, ed è un rilievo minore, non un errore: il pannello dei materiali dei muri delle chiese identificate mostra ancora «Intonaco a calce · C · Inferito» dove il registro descrive chiese in mattoni. Il pannello è la tavolozza d’epoca generica dell’atlante per ogni muro ordinario, dice che la tavolozza è indicativa e che i materiali dell’edificio restano da verificare, e le righe dell’aspetto dei muri restano D; nessun attributo graduato afferma l’intonaco."
+          },
+          "fix": {
+            "en": "Show no wall material, or grade it D, on a wall whose evidence record names a church, or give the island churches a brick wall in their appearance fields.",
+            "it": "Non mostrare il materiale dei muri, o dargli grado D, su un muro il cui record di evidenza nomina una chiesa, oppure dare alle chiese delle isole un muro in mattoni nei loro campi di aspetto."
+          }
+        },
+        {
+          "id": "BT-RC-N3",
+          "record": "research/directory/gaps/c1600-edition.json, c1600-torcello-baptistery-water",
+          "finding": {
+            "en": "The gap now concerns 1997 alone (areaEditions burano-torcello/1997) but keeps its c. 1600 ID and stays in the c. 1600 gap file, so a reader of 1997 finds it under c. 1600.",
+            "it": "La lacuna riguarda ora il solo 1997 (areaEditions burano-torcello/1997) ma mantiene il suo ID del 1600 circa e resta nel file delle lacune del 1600 circa, perciò chi legge il 1997 la trova sotto il 1600 circa."
+          },
+          "fix": {
+            "en": "Move the row to research/directory/gaps/islands-burano-torcello-build.json under an ID such as islands-burano-torcello-1997-baptistery-water, with the notes that cite it.",
+            "it": "Spostare la riga in research/directory/gaps/islands-burano-torcello-build.json con un ID come islands-burano-torcello-1997-baptistery-water, insieme alle note che la citano."
+          }
+        },
+        {
+          "id": "BT-RC-N4",
+          "record": "burano-torcello-1997-independent.json, note and registryEntry",
+          "finding": {
+            "en": "The decision does not change, so this re-check leaves the record’s top-level note as it was, and it still says the 1997 note’s statement on the flight date is out of date, which the fix has settled.",
+            "it": "La decisione non cambia, perciò questa riverifica lascia com’era la nota principale del record, che dice ancora superata l’affermazione della nota del 1997 sulla data di volo, ormai corretta."
+          },
+          "fix": {
+            "en": "When the coordinator records 1997, use: “Passed. The twelve sampled outlines stand on the 1996 orthophoto, the named walls are standing buildings, the removed outline lies on a cleared site and the grades follow the evidence. The note dates the imagery to August 1996 and keeps the baptistery pond with its reason.”",
+            "it": "Quando il coordinatore registra il 1997, usare: «Superata. Le dodici sagome campionate stanno sull’ortofoto del 1996, i muri identificati sono edifici in piedi, la sagoma tolta sta su un’area sgombra e i gradi seguono le prove. La nota data le immagini all’agosto 1996 e mantiene lo stagno del battistero con la sua ragione.»"
+          }
+        }
+      ],
+      "visual": {
+        "browser": "Chromium 159.0.8154.6 headless via Playwright",
+        "viewport": {
+          "width": 1280,
+          "height": 800
+        },
+        "pageLoads": 39,
+        "consoleErrors": 0,
+        "pageErrors": 0,
+        "failedRequests": 0,
+        "externalRequests": 0,
+        "cameraPaths": [
+          "/?era=1997&place=arsenale&view=3d&cam=12.41905%2C45.49835%2C18%2C0%2C0",
+          "/?era=1997&place=arsenale&view=3d&cam=12.41880%2C45.49815%2C18%2C55%2C40"
+        ],
+        "note": {
+          "en": "From above and obliquely the octagonal kerbed pond stands in front of the cathedral, north-west of its façade, as in Today, beside the closed block of the cathedral’s remainder; nothing floats. The page loads count every edition at both baptistery cameras, three Today views and an earlier pass whose zoom of 18.3 and 19 the reader refused. No console error, page error, failed request or request outside the local server. Screenshots stayed outside the checkout.",
+          "it": "Dall’alto e in obliquo lo stagno ottagonale bordato sta davanti alla cattedrale, a nord-ovest della facciata, come in Oggi, accanto al blocco chiuso del resto della cattedrale; nulla galleggia. Il conteggio comprende ogni edizione dalle due inquadrature del battistero, tre vedute di Oggi e un passaggio precedente il cui zoom di 18,3 e 19 il lettore ha rifiutato. Nessun errore di console, errore di pagina, richiesta fallita o richiesta fuori dal server locale. Le schermate sono rimaste fuori dalla copia di lavoro."
+        }
+      },
+      "decision": "passed"
+    }
+  ],
   "method": {
     "en": "One independent pass on the pinned head after the last re-bake. Decoded the published z16 wall tiles at slot 6, kept the features whose island_area is burano-torcello and deduplicated them by building_id. Separated the named and dated walls from the ordinary ones and drew the first 12 ordinary IDs in the SHA-256 order of auditPlan in scripts/evidence-audit.mjs, or took the whole population where it is smaller. Read every card through featureEvidence and the reader’s featureCard in English and Italian, and checked each attribute against its cited sources, the area register, the event list and the input file. Checked the held rows, their notes and what would settle them, and that no stock stands in spite of a hold. Compared each sampled outline, the removed outline and the baptistery site with the national black-and-white orthophoto through its WMS. Viewed the fixed overview, boundary and three landmark orbits, with close views of Torcello, Mazzorbo and Burano, in a local production build in headless Chromium.",
     "it": "Un solo passaggio indipendente sulla revisione fissata, dopo l’ultima rigenerazione. Sono stati decodificati i tasselli z16 dei muri pubblicati alla posizione 6, tenuti gli elementi con island_area burano-torcello ed eliminati i duplicati per building_id. I muri identificati e datati sono stati separati da quelli ordinari, e sono stati estratti i primi 12 ID ordinari nell’ordine SHA-256 di auditPlan in scripts/evidence-audit.mjs, o l’intera popolazione dove è minore. Ogni scheda è stata letta con featureEvidence e con featureCard del lettore in inglese e in italiano, e ogni attributo è stato verificato sulle fonti citate, sul registro dell’area, sull’elenco degli eventi e sul file di input. Sono state verificate le righe sospese, le loro note e ciò che le risolverebbe, e che nessun edificio di massa stia in piedi nonostante una sospensione. Ogni sagoma campionata, la sagoma tolta e il sito del battistero sono stati confrontati con l’ortofoto nazionale in bianco e nero tramite il suo WMS. Le viste fisse d’insieme, di confine e le tre orbite del monumento, con viste ravvicinate di Torcello, Mazzorbo e Burano, sono state esaminate nella build di produzione locale con Chromium headless."
