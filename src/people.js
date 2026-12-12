@@ -71,7 +71,6 @@ export function attachPeople(map, scene, eraId, origin, scale, { grade, ground, 
 export function mountPeople(map, scene, { record, people }, origin, scale, { grade, ground, settlement }) {
   const transform = new Object3D()
   const motionPreference = !grade && typeof matchMedia === 'function' ? matchMedia('(prefers-reduced-motion: reduce)') : undefined
-  const stroke = Object.assign(new Mesh(), { morphTargetInfluences: [0] })
   const step = new Matrix4()
   const byActivity = new Map()
   for (const placement of people.map(personPlacement)) {
@@ -92,15 +91,31 @@ export function mountPeople(map, scene, { record, people }, origin, scale, { gra
     })
     const material = new MeshStandardMaterial({ vertexColors: !grade, roughness: 1, flatShading: true })
     const mesh = new InstancedMesh(figureGeometry(form, Boolean(motionPreference)), material, records.length)
-    // Three sizes the texture for per-person poses from the mesh's count on the first write.
-    if (motionPreference) mesh.setMorphAt(0, stroke)
+    const stroke = new Mesh(mesh.geometry, material)
+    if (motionPreference) {
+      // Size the pose texture before reducing the count to just the people nearby.
+      mesh.setMorphAt(0, stroke)
+      // Three's instanced raycast applies the matrix but omits the pose. Pick the moving limbs too.
+      mesh.raycast = (ray, hits) => {
+        for (let i = 0; i < mesh.count; i++) {
+          mesh.getMatrixAt(i, stroke.matrixWorld).premultiply(mesh.matrixWorld)
+          mesh.getMorphAt(i, stroke)
+          const first = hits.length
+          stroke.raycast(ray, hits)
+          for (let j = first; j < hits.length; j++) {
+            hits[j].object = mesh
+            hits[j].instanceId = i
+          }
+        }
+      }
+    }
     mesh.name = `people/${activity}`
     mesh.count = 0
     mesh.visible = false
     mesh.userData.people = []
     scene.add(mesh)
     const carrier = ['sack', 'cart', 'yoke'].includes(form.pose)
-    batches.push({ mesh, records, carrier, active: /** @type {number[]} */ ([]), visible: /** @type {typeof records} */ ([]) })
+    batches.push({ mesh, stroke, records, carrier, active: /** @type {number[]} */ ([]), visible: /** @type {typeof records} */ ([]) })
   }
 
   /** A person's matrix, made the first time they show: the relief's ground is costly to read, and most people of a
@@ -129,7 +144,7 @@ export function mountPeople(map, scene, { record, people }, origin, scale, { gra
 
   let clock = 0
   /** @param {(typeof batches)[number]} batch @param {number} i */
-  function pose({ mesh, visible, carrier }, i) {
+  function pose({ mesh, stroke, visible, carrier }, i) {
     const item = visible[i]
     const { placement: { walkM }, phase, heights, evidence } = item
     const time = clock * (0.8 + 0.3 * phase) + phase * 8
@@ -219,6 +234,7 @@ export function mountPeople(map, scene, { record, people }, origin, scale, { gra
   let last = ''
   function refresh(reset = false) {
     pause()
+    slow = 0
     dirty = true
     const zoom = map.getZoom()
     const center = map.getCenter()

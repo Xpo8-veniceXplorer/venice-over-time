@@ -246,7 +246,24 @@ test('a walking porter stays pickable, reuses ground readings and only asks for 
   const ray = new Raycaster(moved.clone().setZ(5), new Vector3(0, 0, -1))
   const [hit] = ray.intersectObject(mesh)
   assert.equal(mesh.userData.people[hit.instanceId].id, row[0])
+  // A side view of the forward shin misses both legs of the resting pose.
+  const matrix = mesh.getMatrixAt(0, new Matrix4())
+  const shin = new Raycaster(new Vector3(2, 0.16, 0.13).applyMatrix4(matrix),
+    new Vector3(-1, 0, 0).transformDirection(matrix))
+  assert.equal(shin.intersectObject(mesh)[0]?.instanceId, 0)
   events.get('idle')()
+  for (let i = 0; i < 8; i++) {
+    t.mock.timers.tick(100)
+    now += 110
+    events.get('idle')()
+  }
+  frames = 0
+  t.mock.timers.tick(300)
+  assert.equal(frames, 0, 'stop redrawing a slow view')
+  events.get('move')()
+  events.get('idle')()
+  t.mock.timers.tick(100)
+  assert.equal(frames, 1, 'try again in a new view')
   x = -500
   events.get('move')()
   events.get('idle')()
