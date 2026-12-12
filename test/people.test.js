@@ -1,0 +1,195 @@
+// The people at work of each edition: the records in research/data/people/, the placements scripts/people.mjs ships in
+// public/city/people/, the figures, the reader card, the switch and the link that keeps it.
+import assert from 'node:assert/strict'
+import { existsSync, readdirSync, readFileSync } from 'node:fs'
+import test from 'node:test'
+import maplibregl from 'maplibre-gl'
+import { Scene } from 'three'
+import {
+  clearanceM, editionYear, groundContext, peopleEditions, peopleOutputPath, peopleRecordPath, placePeople, shippedPeople,
+} from '../scripts/people.mjs'
+import { toLocal } from '../scripts/boats.mjs'
+import { figureGeometry, poses } from '../src/figure-forms.js'
+import { personCard, personEvidence, personGrade, personPlacement } from '../src/people-evidence.js'
+import { mountPeople, peopleMinZoom } from '../src/people.js'
+import { hasPeople, peopleEditionIds, peopleShown, showPeople } from '../src/people-switch.js'
+import { readState, stateURL } from '../src/state.js'
+
+globalThis.location ??= new URL('https://example.org')
+
+const recorded = readdirSync(new URL('../research/data/people/', import.meta.url)).map(name => name.replace(/\.json$/, ''))
+const editions = peopleEditions.filter(id => recorded.includes(id))
+const record = id => JSON.parse(readFileSync(peopleRecordPath(id), 'utf8'))
+const shipped = id => JSON.parse(readFileSync(peopleOutputPath(id), 'utf8'))
+const bilingual = value => typeof value?.en === 'string' && value.en.length > 3 && typeof value?.it === 'string' && value.it.length > 3
+
+test('the switch, the bake and the renderer name the same editions, and each has a record and shipped people', () => {
+  assert.deepEqual([...peopleEditionIds].sort(), [...peopleEditions].sort())
+  for (const id of recorded) assert.ok(hasPeople(id), id + ': add it to src/people-switch.js')
+  for (const id of editions) {
+    assert.ok(existsSync(peopleOutputPath(id)), id + ': run node scripts/people.mjs ' + id)
+    assert.deepEqual(shipped(id).record, record(id), id + ': the shipped record is stale, run node scripts/people.mjs ' + id)
+  }
+})
+
+for (const id of editions) {
+  test(`${id}: each kind of work is dated to include the edition, drawable and graded with its reasons and sources`, () => {
+    const data = record(id)
+    assert.equal(data.edition, id)
+    const year = editionYear(id)
+    const cited = new Set()
+    for (const [key, activity] of Object.entries(data.activities)) {
+      assert.ok(bilingual(activity.name) && bilingual(activity.description), key)
+      assert.ok(activity.years[0] <= year && year <= activity.years[1], `${id} ${key}: dated ${activity.years.join('–')}`)
+      assert.ok(Object.hasOwn(poses, activity.form.pose), `${key}: unknown pose ${activity.form.pose}`)
+      assert.ok(activity.form.heightM > 1.3 && activity.form.heightM < 2, key)
+      for (const attribute of ['footprint', 'height', 'appearance', 'date']) {
+        const { grade, reason, sourceIds } = activity.grades[attribute]
+        // People are no detailed site: every attribute is measured, depicted or inferred, with its reasoning.
+        assert.ok(['A', 'B', 'C'].includes(grade), `${id} ${key} ${attribute}: grade ${grade}`)
+        assert.ok(bilingual(reason), `${id} ${key} ${attribute}`)
+        for (const source of sourceIds) cited.add(source)
+      }
+    }
+    for (const [key, rule] of Object.entries(data.rules)) {
+      assert.ok(['A', 'B', 'C'].includes(rule.position.grade), `${id} ${key}`)
+      assert.ok(bilingual(rule.position.reason), `${id} ${key}`)
+      for (const source of rule.position.sourceIds) cited.add(source)
+      for (const activity of Object.keys(rule.mix)) assert.ok(data.activities[activity], `${id} ${key}: no activity ${activity}`)
+      const [low, working, high] = rule.count
+      assert.ok(low <= working && working <= high, `${id} ${key}: count ${rule.count}`)
+      for (const site of rule.sites ?? []) assert.ok(bilingual(site.name), `${id} ${key} ${site.id}`)
+    }
+    for (const figure of data.figures) {
+      assert.ok(data.activities[figure.activity], figure.id)
+      assert.ok(['A', 'B', 'C'].includes(figure.position.grade) && bilingual(figure.position.reason), figure.id)
+      for (const source of figure.position.sourceIds) cited.add(source)
+    }
+    for (const source of cited) {
+      assert.ok(data.sources[source], `${id}: source ${source} is not listed`)
+      assert.ok(bilingual(data.sources[source].title) && /^https?:\/\//.test(data.sources[source].url), source)
+    }
+    assert.deepEqual(Object.keys(data.sources).sort(), [...cited].sort(), `${id}: list exactly the sources cited`)
+  })
+
+  test(`${id}: every person stands on open ground, clear of the others, at the counts the record gives`, () => {
+    const data = record(id)
+    const { people, stats } = shipped(id)
+    const context = groundContext(id, data)
+    const placed = people.map(personPlacement)
+    const ids = new Set()
+    for (const person of placed) {
+      assert.ok(!ids.has(person.id), person.id + ' is listed twice')
+      ids.add(person.id)
+      const reach = poses[data.activities[person.activity].form.pose].reachM
+      const [x, y] = toLocal(person.coordinate)
+      assert.ok(context.open(x, y, reach), `${person.id} (${person.activity}) is not on open ground: re-run node scripts/people.mjs ${id}`)
+      person.local = [x, y, reach]
+    }
+    for (const [i, a] of placed.entries()) {
+      for (const b of placed.slice(i + 1)) {
+        const gap = Math.hypot(a.local[0] - b.local[0], a.local[1] - b.local[1])
+        assert.ok(gap >= a.local[2] + b.local[2] + clearanceM - 0.01, `${a.id} and ${b.id} overlap`)
+      }
+    }
+    for (const figure of data.figures) assert.ok(ids.has(figure.id), figure.id + ' is not shipped')
+    for (const [key, rule] of Object.entries(data.rules)) {
+      const counts = new Map()
+      for (const person of placed.filter(({ rule: name }) => name === key)) counts.set(person.anchor, (counts.get(person.anchor) ?? 0) + 1)
+      for (const [anchor, count] of counts) {
+        const site = rule.sites?.find(({ id: siteId }) => siteId === anchor)
+        const [, , high] = site?.count ?? rule.count
+        assert.ok(count <= high, `${id} ${key} ${anchor}: ${count} people, above ${high}`)
+      }
+      assert.equal(stats[key].placed, stats[key].target, `${id} ${key}: placed ${stats[key].placed} of ${stats[key].target}`)
+      assert.ok(stats[key].placed > 0, `${id} ${key}: no one placed`)
+    }
+  })
+
+  test(`${id}: a person's card names the work, six grades and the sources in both languages`, () => {
+    const data = record(id)
+    for (const rule of [...Object.keys(data.rules), 'figure']) {
+      const row = shipped(id).people.find(item => item[5] === rule)
+      if (!row) continue
+      const evidence = personEvidence(data, personPlacement(row))
+      assert.equal(personGrade(evidence, 'roof'), 'N')
+      assert.equal(personGrade(evidence, 'position'), evidence.attributes.position.grade)
+      for (const locale of /** @type {const} */ (['en', 'it'])) {
+        const card = personCard(id, { person: evidence }, locale)
+        assert.match(card, /data-person-record/)
+        assert.equal(card.match(/<dt>/g).length, 6)
+        assert.equal(card.match(/<li><a href=/g).length, new Set(evidence.sources.map(({ url }) => url)).size)
+        assert.ok(card.includes(locale === 'it' ? 'campione' : 'sample'))
+      }
+    }
+  })
+}
+
+test('the placement repeats exactly', () => {
+  for (const id of editions.slice(0, 2)) {
+    const data = record(id)
+    const once = shippedPeople(placePeople(data, groundContext(id, data)).people)
+    assert.deepEqual(once, shipped(id).people, id)
+  }
+})
+
+test('a figure stands its recorded height, and each pose keeps within its reach', () => {
+  for (const pose of Object.keys(poses)) {
+    const form = { pose, heightM: 1.66, dress: 'hose', colours: { skin: '#b98463', hair: '#3a2b20', top: '#7d4b33', bottom: '#4c4a5a' } }
+    const geometry = figureGeometry(/** @type {any} */ (form))
+    geometry.computeBoundingBox()
+    const { min, max } = geometry.boundingBox
+    assert.ok(min.z >= -0.01, pose)
+    // A kneeling or bending figure is lower; an upright one reaches its height, a herder's staff a little above it.
+    if (['stand', 'yoke', 'basket'].includes(pose)) assert.ok(Math.abs(max.z - 1.66) < 0.03, `${pose}: ${max.z}`)
+    else assert.ok(max.z <= 1.66 * 1.05, `${pose}: ${max.z}`)
+    const reach = Math.max(-min.x, max.x, -min.y, max.y)
+    // The reach keeps the body and load clear; a cart or a tool reaching ahead is allowed one clearance more.
+    assert.ok(reach <= poses[pose].reachM * 2.2, `${pose}: ${reach.toFixed(2)} m against ${poses[pose].reachM}`)
+  }
+})
+
+test('the people show near the map centre once close, hide with the switch, and leave the scene when removed', () => {
+  const [id] = editions
+  const baked = shipped(id)
+  const [first] = baked.people.map(personPlacement)
+  const origin = maplibregl.MercatorCoordinate.fromLngLat([12.335, 45.435])
+  const scale = origin.meterInMercatorCoordinateUnits()
+  const handlers = []
+  let zoom = 18
+  const map = {
+    getCenter: () => ({ lng: first.coordinate[0], lat: first.coordinate[1] }),
+    getZoom: () => zoom,
+    on: (_, handler) => handlers.push(handler),
+    off: () => handlers.splice(0),
+    triggerRepaint: () => {},
+  }
+  const scene = new Scene()
+  const shown = () => scene.children.reduce((sum, mesh) => sum + /** @type {any} */ (mesh).count, 0)
+  const remove = mountPeople(/** @type {any} */ (map), scene, baked, origin, scale, { settlement: true })
+  assert.equal(scene.children.length, new Set(baked.people.map(row => row[1])).size)
+  assert.ok(shown() > 0)
+  const mesh = scene.children.find(child => child.userData.people.length)
+  assert.equal(mesh.userData.people[0].attributes.roof.grade, 'N')
+  showPeople(false)
+  assert.equal(peopleShown(), false)
+  assert.equal(shown(), 0)
+  showPeople(true)
+  assert.ok(shown() > 0)
+  zoom = peopleMinZoom - 0.1
+  handlers.forEach(handler => handler())
+  assert.equal(shown(), 0)
+  remove()
+  assert.equal(scene.children.length, 0)
+})
+
+test('a link keeps the people switched off, and a link without it draws them', () => {
+  const eras = [{ id: '1500', mode: 'print', label: '1500', title: '' }]
+  const places = [{ id: 'ponte-di-rialto', coordinate: [12.33593, 45.43804], name: 'Rialto' }]
+  const on = readState('?era=1500&view=3d&place=ponte-di-rialto', eras, places)
+  assert.equal(on.people, true)
+  assert.equal(stateURL(on, 'https://example.org/').searchParams.has('people'), false)
+  const off = readState('?era=1500&view=3d&place=ponte-di-rialto&people=hidden', eras, places)
+  assert.equal(off.people, false)
+  assert.equal(stateURL(off, 'https://example.org/').searchParams.get('people'), 'hidden')
+})

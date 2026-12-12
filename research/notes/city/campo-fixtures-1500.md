@@ -69,7 +69,7 @@ The two VPC tracings at Santa Giustina, items 732 and 499, mark the same wellhea
 
 ## Later editions
 
-c. 1729, 1846, c. 1863 and c. 1886 keep the wellheads of c. 1600, so that the people at work can draw water at them ([decision](../../data/period-city/campo-fixtures-later.json)). A wellhead is kept in an edition where its whole step stays clear of that edition’s walls in the baked tiles. c. 1729 keeps all fifteen. From 1846 the buildings cover the southern wellhead of Campo San Fantin, on the side where the Teatro La Fenice was built in 1792, so 1846, c. 1863 and c. 1886 keep fourteen and hold that one. The flagstaff is not carried past c. 1600.
+c. 1729, 1846, c. 1863 and c. 1886 keep the wellheads of c. 1600, so that the [people at work](people-at-work.md) can draw water at them ([decision](../../data/period-city/campo-fixtures-later.json)). A wellhead is kept in an edition where its whole step stays clear of that edition’s walls in the baked tiles. c. 1729 keeps all fifteen. From 1846 the buildings cover the southern wellhead of Campo San Fantin, on the side where the Teatro La Fenice was built in 1792, so 1846, c. 1863 and c. 1886 keep fourteen and hold that one. The flagstaff is not carried past c. 1600.
 
 Position, footprint, height and appearance keep their 1500 grades, all C. The date is C in each edition, because no dated view or survey of that edition has been read for any of them. The public cistern wells stayed in use throughout: the city counted about 180 public wells in 1858, and from February 1884 the new aqueduct’s water was let into the wells and fountains before the aqueduct opened on 23 June 1884. [VeneziaToday, 2024](https://www.veneziatoday.it/attualita/acquedotto-venezia-140-anni.html)
 
