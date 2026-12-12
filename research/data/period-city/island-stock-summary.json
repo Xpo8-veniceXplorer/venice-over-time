@@ -155,8 +155,8 @@
           "B": 1245
         },
         "height": {
-          "C": 14,
-          "D": 1231
+          "C": 15,
+          "D": 1230
         },
         "position": {
           "C": 1245
@@ -166,9 +166,10 @@
         }
       },
       "byHeightMethod": {
+        "dated-height": 1,
         "lagoon-type-median": 379,
         "osm-levels": 14,
-        "storey-rule": 852
+        "storey-rule": 851
       },
       "bySource": {
         "ctrn": 1191,

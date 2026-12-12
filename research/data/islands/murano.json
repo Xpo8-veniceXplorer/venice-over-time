@@ -2118,6 +2118,17 @@
    "keep": [
     "island-ctrn-381d2c69-9734-4c11-aee3-03d353bcff73"
    ],
+   "heights": {
+    "island-ctrn-b9479446-ec5f-45cc-94c5-f9c72fff1f30": {
+     "metres": 6.2,
+     "grade": "D",
+     "sources": ["ctr-raster-murano-1994", "edifici-veneto-murano"],
+     "note": {
+      "en": "The 1994 raster supports the footprint alone. The 1997 view retains its two-storey placeholder for the bell tower of San Pietro Martire pending a check of the upper stages in that year.",
+      "it": "Il raster del 1994 documenta solo l’impronta. La veduta del 1997 conserva il volume provvisorio di due piani per il campanile di San Pietro Martire in attesa di una verifica dei corpi superiori in quell’anno."
+     }
+    }
+   },
    "height": {
     "rule": "today"
    }

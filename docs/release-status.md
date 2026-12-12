@@ -134,11 +134,11 @@ In total it took 168 route images and 192 landmark images. Its six findings, and
 | Finding | Severity | Outcome |
 | --- | --- | --- |
 | Port railway tracks run through water and houses, 1846–1913 | High | Fixed in I10. The c. 1886 and 1913 plans draw the line west of the Ospitale Militare, down the Molo di Levante and along Campo di Marte, so the tracks were redrawn that way and the quay the plans show was opened. 1808 houses lying mostly under the 1846 track bed and the c. 1863 yard were removed. The line still crosses about 107 m and 38 m of water with no deck. |
-| Molino Stucky missing in 1997 | High | Fixed in I10. The Stucky stands in 1997 on the 11 m envelope it has in 1913 and Today, dated B from the 1994 and 2000 orthophotos. Its height is graded D, because the CTRN puts the eaves near 21.93 m. |
+| Molino Stucky missing in 1997 | High | Fixed in I10. The 1997 mill keeps the 11 m placeholder of 1913, graded D for height and B for presence from the August 1996 and July 1998 orthophotos. Today separates four ranges at their groups’ median CTRN eaves, 7.81 to 30.02 m. |
 | The Dogana belvedere stands on its warehouse only in c. 1729 | Medium | Fixed: from c. 1729 to Today it stands on the warehouse, and its position is graded C for a 6.6 m shift |
 | Circular landmark masks break the frontages at San Stae, the Salute and the Redentore, 1913–Today | Medium | Fixed in I10. The clearances follow each model's plan instead of a circle, in the bake and in the 1997 pipeline. In 1500 the Salute and the Redentore keep their circles, because no model of either church stands then. |
 | Ordinary bridges missing from c. 1729 to 1997 | Medium | Fixed: a dated bridge layer draws 272 ordinary bridges in c. 1729, rising to 402 in 1997, each with its first and last dates, and holds 123 crossings with the reason ([Ordinary bridges from c. 1729 to 1997](../research/notes/city/bridges-1729-1997.md)). Lost crossings over canals the event list does not draw stay held. |
-| A bell tower meets a roof by the Salute, 1997 and Today | Low | Fixed in I10. Tower volumes clear the modern outlines they overlap in 1997 and Today, which also fixed five overlaps the route had not scanned. Tower parcel 14856 still overlaps two outlines in Today by 3.86 m² and 7.19 m², because a pinned Rialto roof holds it. |
+| A bell tower meets a roof by the Salute, 1997 and Today | Low | Fixed in I10. Tower volumes clear the modern outlines they overlap in 1997 and Today, which also fixed five overlaps the route had not scanned. The Today bake now clears parcel 14856 at San Giovanni Elemosinario too. The Rialto roof tiles follow the shortened roof. |
 
 The route found no doubled water, tile seams, floating landings, flicker or anachronisms.
 
@@ -225,8 +225,6 @@ CI runs lint, typecheck, `npm test` and the build, but not the browser suite. #3
 - **Open defaults.** San Marcuola (1728–1736), Santa Fosca (1679–1741) and San Vidal are open for c. 1729, because the sources put their rebuilding on both sides of the edition, which still draws the earlier churches ([event sources audit](../research/notes/city/event-sources-audit.md#second-pass-10-december-2026)).
 - **Held features.** Each of these is recorded as a hold in its bake record and stated on its card:
   - The port railway crosses about 107 m and 38 m of water with no deck (I10).
-  - Tower parcel 14856 overlaps two Today outlines by 3.86 m² and 7.19 m², because a pinned Rialto roof holds it (I10).
-  - Today grades the Molino Stucky's 11 m height C, against the CTRN's 21.93 m eaves (I10).
   - Giudecca draw 9 stands at the storey rule's 12.4 m before 1997, against the 4.9 m the CTRN surveys today, with no dated view to settle it.
   - The portico under Palazzo Dolfin Manin's canal front is drawn 3.1 m high, about 2.4 m lower than the CTRN suggests (I11 final).
 - **Palazzo Dolfin Manin's main front.** A wall standing over an opening gets no type façade, so from the Grand Canal the raised front shows as a plain wall about 15 m high, while its note still says a façade type is inferred.

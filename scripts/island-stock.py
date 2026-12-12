@@ -56,6 +56,7 @@ FACADES = {'tower': 'none', 'church': 'none', 'small': 'pavilion', 'industrial':
            'house': 'casa'}
 # The sources of the heights below, with the titles and links of the Lido's dated input (research/data/islands/lido.json).
 HEIGHT_SOURCES = {
+    'levi-1890-murano': ('Levi, I campanili di Venezia (1890), §151, pp. 95–96, tav. VII O', 'https://archive.org/details/icampanilidivene00levi'),
     'levi-1890': ('Levi, I campanili di Venezia (1890), §§100–101, pp. 72–73', 'https://archive.org/details/icampanilidivene00levi'),
     'nicoletto-2024': ('Nicoletto, L’albergo tra Ottocento e Novecento (Ca’ Foscari, 2024)',
                        'https://unitesi.unive.it/retrieve/090ec1b7-2df9-47e9-9670-9026fbc697ed/tesi%20di%20laurea%20Sofia%20Nicoletto%20874388.pdf'),
@@ -83,6 +84,9 @@ MODEL_REMNANTS = {
 # that conflicts with a dated description, or the storey rule (research/notes/city/islands-bake.md). It comes before
 # every measured or typological height, and the wall carries its grade, note and sources.
 HEIGHTS = {
+    'island-ctrn-b9479446-ec5f-45cc-94c5-f9c72fff1f30': dict(metres=32, apex=46, grade='C', sources=['levi-1890-murano'], note=dict(
+        en='Levi (1890, §151) gives the bell tower of San Pietro Martire on Murano an overall height of about 46 m. In plate VII O the square belfry ends about seven tenths of the way up. The model ends the shaft at roughly 32 m and tapers the remaining 14 m to suggest the smaller upper stage and curved cap. The proportions and their survival today are inferred.',
+        it='Levi (1890, §151) indica per il campanile di San Pietro Martire a Murano un’altezza complessiva di circa 46 m. Nella tavola VII O la cella quadrata termina a circa sette decimi dell’altezza. Il modello ferma la canna a circa 32 m e rastrema gli ultimi 14 m per suggerire il corpo superiore più stretto e la copertura curva. Le proporzioni e la loro permanenza fino a oggi sono dedotte.')),
     'island-ctrn-c44d9675-c3ae-474c-b8fb-2f3f8648a818': dict(metres=18.6, grade='C', sources=['baedeker-1913-hotels', 'nicoletto-2024'], note=dict(
         en='The Excelsior Palace, built in 1907–1908 to Giovanni Sardi’s design. No source read counts its storeys, so its height is reasoned by type, as in 1913 and 1997: five storeys at the city’s calibrated 3.71 m, like the Hungaria of 1907 and the wings of the Des Bains. The survey outline joins the hotel’s guest range and its lower public rooms, so one height stands for both, and the view-tower is not drawn. The 2008 LiDAR eaves proxy, 6.54 m, reads a courtyard or a low part of the outline.',
         it='L’Excelsior Palace, costruito nel 1907–1908 su progetto di Giovanni Sardi. Nessuna fonte letta ne conta i piani, perciò l’altezza è dedotta dal tipo, come nel 1913 e nel 1997: cinque piani da 3,71 m, l’altezza di piano tarata per la città, come l’Hungaria del 1907 e le ali del Des Bains. La sagoma di rilievo unisce il corpo delle camere e le sale comuni più basse, perciò una sola altezza vale per entrambi, e la torre panoramica non è disegnata. L’indicatore LiDAR di gronda del 2008, 6,54 m, legge una corte o una parte bassa della sagoma.')),
@@ -404,6 +408,8 @@ def feature(row, part, identifier):
     if row['method'] == 'lidar-2008':
         properties.update(lidarCells=row['lidar']['cells'], lidarTiles=row['lidar']['lidarCells'])
     if row['method'] == 'dated-height':
+        if 'apex' in row['dated']:
+            properties['apex'] = row['dated']['apex']
         properties.update(heightNote=row['dated']['note'], heightSources=[
             dict(id=source, title=HEIGHT_SOURCES[source][0], url=HEIGHT_SOURCES[source][1]) for source in row['dated']['sources']])
     if open_roof(row):
