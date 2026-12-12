@@ -7,11 +7,609 @@
   "reviewer": "Independent final evidence review · Castello",
   "date": "2026-12-11",
   "note": {
-    "en": "Independent review failed. The date reasoning is missing on all twelve sampled cards. Four wall footprints extend into the bare Fondamente Nove band in Castello. The Arsenale slips, San Francesco di Paola and two water cards need corrections to their forms or evidence.",
-    "it": "Verifica indipendente non superata. Nelle dodici schede del campione manca il ragionamento sulla data. Quattro sagome edilizie penetrano nella fascia di bonifica nuda delle Fondamente Nove a Castello. I tezoni dell’Arsenale, San Francesco di Paola e due schede delle acque richiedono correzioni alle forme o alle fonti."
+    "en": "Re-check of 9948fb00f failed on one feature. The twelve sampled cards now give the carry-back reasoning, San Francesco di Paola is a works site, open water has no height and Rio de Castelo’s appearance is C. c. 1600 walls overlap the Fondamente Nove band by 1 m² instead of 352 m². But the band itself, the 1500 water polygon redrawn as reclaimed ground, runs about 120 m past the quay that c. 1729 and Today draw. Some 39,500 m² of ground lies in the open lagoon off Castello, and 112,300 m² along the whole band. That is 1 of 72 sampled attributes, but not a nit, so the coordinator decides.",
+    "it": "La riverifica di 9948fb00f non è superata per un elemento. Le dodici schede del campione danno ora il ragionamento sul riporto, San Francesco di Paola è un cantiere, l’acqua libera non ha altezza e l’aspetto del rio de Castelo è C. I muri del 1600 circa si sovrappongono alla fascia delle Fondamente Nove per 1 m² anziché 352 m². Ma la fascia stessa, il poligono d’acqua del 1500 ridisegnato come terreno di bonifica, si spinge circa 120 m oltre la fondamenta che il 1729 circa e Oggi disegnano. Circa 39.500 m² di terreno stanno in laguna aperta davanti a Castello, e 112.300 m² lungo l’intera fascia. È 1 attributo su 72 del campione, ma non un rilievo minore, perciò decide il coordinamento."
   },
   "record": "/reviews/district-audits/castello-c1600-independent.json",
-  "reviewedHead": "7eb2636d8b32868adbc471d2c1f1999437d4ce30",
+  "reviewedHead": "9948fb00f480c2f83c6d0e21bd46310bfb43b5af",
+  "rechecks": [
+    {
+      "round": 2,
+      "date": "2026-12-12",
+      "reviewer": "Independent c. 1600 re-check · Castello",
+      "reviewedHead": "9948fb00f480c2f83c6d0e21bd46310bfb43b5af",
+      "previousHead": "7eb2636d8b32868adbc471d2c1f1999437d4ce30",
+      "commitsReviewed": [
+        "da11574e7",
+        "78c52afb4",
+        "574c708ff",
+        "9948fb00f"
+      ],
+      "method": {
+        "en": "Second and final round, under the plan’s rule to fix what failed, not the batch. I re-checked only the features the review of 7eb2636d8 failed or flagged in this area, and the changes in da11574e7, 78c52afb4 and 574c708ff. The rest of the earlier sample stands and no new sample was drawn. I read the code at 9948fb00f in a separate checkout and decoded the z16 city tiles and public/city/revisions.geojson. I generated each card in English and Italian with featureCard from src/review-reader.js, and measured overlaps with shapely on the unbuffered tile cores in UTM 33N. I built the atlas, served it on 127.0.0.1 and opened it in headless Chromium at the fixed review cameras and at targeted views, with every request outside the local server blocked.",
+        "it": "Secondo e ultimo giro, secondo la regola del piano di correggere ciò che non ha superato la verifica e non l’intero lotto. Ho ricontrollato solo gli elementi che la verifica di 7eb2636d8 ha respinto o segnalato in quest’area e le modifiche di da11574e7, 78c52afb4 e 574c708ff. Il resto del campione precedente resta valido e non è stato estratto un nuovo campione. Ho letto il codice di 9948fb00f in una copia separata e decodificato le tessere della città a z16 e public/city/revisions.geojson. Ho generato ogni scheda in inglese e in italiano con featureCard di src/review-reader.js e misurato le sovrapposizioni con shapely sulle parti delle tessere prive di margine, in UTM 33N. Ho compilato l’atlante, l’ho servito su 127.0.0.1 e l’ho aperto in Chromium headless dalle inquadrature fisse di verifica e da inquadrature mirate, bloccando ogni richiesta esterna al server locale."
+      },
+      "results": [
+        {
+          "feature": "ordinary-building / c1600",
+          "attributes": [
+            "date"
+          ],
+          "result": "pass",
+          "affected": [
+            "roof-epfl1808-6179-block-a84ee9e2feda41ff",
+            "roof-epfl1808-8981-block-1f81639b88ac5f38",
+            "roof-epfl1808-6298-block-a84ee9e2feda41ff",
+            "roof-epfl1808-6051-block-a2993a45a774d5bb",
+            "roof-epfl1808-10149-block-5fb2f78bc29fcb87",
+            "roof-epfl1808-8810-way-4121-block-636d618103a6d789",
+            "roof-epfl1808-6279-block-a84ee9e2feda41ff",
+            "roof-epfl1808-7567-block-b3dea41e6974cf9b",
+            "roof-epfl1808-8688-block-4d97c0688aff7f63",
+            "roof-epfl1808-9871-block-fc0b20c45e6aa2ad",
+            "roof-epfl1808-7457-block-eacd7be8f8c80e87",
+            "roof-epfl1808-7546-block-fef56665703d8332"
+          ],
+          "detail": {
+            "en": "All twelve sampled walls stand on a run from 0.5 and now open their date row with the carry-back sentence: “c. 1600 is built back from c. 1729: this building first stands in c. 1729 (…), and no dated change after 1600 touches its site (research/data/period-city/c1600-build.json), so its c. 1729 state is carried back to 1600. Its presence in 1600 is inferred, so the date is C at most.” The Italian card says the same. Their grades are unchanged, so the date stays C (D where the earlier record had D).",
+            "it": "I dodici muri del campione stanno su indici da 0,5 e la loro riga della data si apre ora con la frase sul riporto: «Il 1600 circa è ricostruito a ritroso dal 1729 circa: questo edificio compare per la prima volta nel 1729 circa (…), e nessun cambiamento datato dopo il 1600 ne tocca il sito (research/data/period-city/c1600-build.json), perciò il suo stato del 1729 circa è riportato al 1600. La sua presenza nel 1600 è dedotta, perciò la data vale al massimo C.» La scheda italiana dice lo stesso. I gradi sono invariati, perciò la data resta C (D dove la verifica precedente aveva D)."
+          }
+        },
+        {
+          "feature": "c1600.editionNote.note",
+          "attributes": [
+            "source description"
+          ],
+          "result": "pass",
+          "detail": {
+            "en": "research/data/period-city/c1600.json, which the catalogue shows, now ends “compared by eye with Arzenti’s view of 1620–1630 and with an impression of Scolari’s plan that shows the city after 1631”. The Italian matches (“confrontata a vista con la veduta di Arzenti del 1620–1630 e con un esemplare della pianta di Scolari che mostra la città dopo il 1631”), and the credit names Scolari’s plan as the comparison in both languages. The research note’s quotation is stale (nit R2-N1).",
+            "it": "research/data/period-city/c1600.json, mostrato dal catalogo, termina ora con «confrontata a vista con la veduta di Arzenti del 1620–1630 e con un esemplare della pianta di Scolari che mostra la città dopo il 1631». L’inglese corrisponde, e il credito indica la pianta di Scolari come confronto in entrambe le lingue. La citazione nella nota di ricerca non è aggiornata (rilievo R2-N1)."
+          }
+        },
+        {
+          "feature": "fondamente-nove-sacche-filled-site-c1600",
+          "attributes": [
+            "footprint",
+            "appearance"
+          ],
+          "result": "pass-walls",
+          "affected": [
+            "roof-epfl1808-15750-block-e62479f650889e81",
+            "roof-epfl1808-9116-block-e62479f650889e81",
+            "roof-epfl1808-15778-block-fc3b5a762ba73d43",
+            "roof-epfl1808-9056-block-e62479f650889e81"
+          ],
+          "detail": {
+            "en": "The walls that the earlier record found in the band are answered. c. 1600 walls now overlap the band by 1.02 m² inside Castello, down from about 352 m². The four named units stand in their 1500 state (run 0–0.5, 9.3 m), overlapping it by 0.16 m² or less, and bake-overrides.json lists them under gaveWay.early. Their cards say “c. 1600 keeps the 1500 state here” at date C in both languages. No pair of c. 1600 walls in the four areas overlaps by more than 5 m² unless it does so at c. 1729 too, and no c. 1600 boat lies on the band. The band’s own footprint fails (R2-F1).",
+            "it": "I muri che la verifica precedente trovava nella fascia hanno risposta. I muri del 1600 circa si sovrappongono ora alla fascia per 1,02 m² dentro Castello, contro circa 352 m². Le quattro unità indicate stanno nel loro stato del 1500 (indici 0–0,5, 9,3 m), sovrapponendosi per 0,16 m² o meno, e bake-overrides.json le elenca in gaveWay.early. Le loro schede dicono «Il 1600 circa mantiene qui lo stato del 1500» con data C in entrambe le lingue. Nessuna coppia di muri del 1600 circa nelle quattro aree si sovrappone per più di 5 m², salvo dove lo fa anche nel 1729 circa, e nessuna barca del 1600 circa sta sulla fascia. L’impronta della fascia stessa non è superata (R2-F1)."
+          }
+        },
+        {
+          "id": "R2-F1",
+          "feature": "fondamente-nove-sacche-filled-site-c1600",
+          "attributes": [
+            "footprint"
+          ],
+          "result": "fail",
+          "measurements": {
+            "bandAreaM2": 215961,
+            "bandOutsideEveryProductionAreaM2": 112303,
+            "lagoonPartNearestCastelloM2": 39471,
+            "lagoonPartNearestCannaregioM2": 72832,
+            "northShoreLatitude": {
+              "12.3380": {
+                "1500": 45.44332,
+                "c1600": 45.4456,
+                "c1729": 45.4445,
+                "1846": 45.4445,
+                "today": 45.4445
+              },
+              "12.3420": {
+                "1500": 45.44084,
+                "c1600": 45.44338,
+                "c1729": 45.44226,
+                "1846": 45.44226,
+                "today": 45.44226
+              },
+              "12.3450": {
+                "1500": 45.43934,
+                "c1600": 45.44167,
+                "c1729": 45.44057,
+                "1846": 45.44057,
+                "today": 45.44057
+              },
+              "12.3465": {
+                "1500": 45.4391,
+                "c1600": 45.4408,
+                "c1729": 45.43975,
+                "1846": 45.43975,
+                "today": 45.43975
+              }
+            },
+            "beyondQuayM": [
+              122,
+              125,
+              122,
+              117
+            ],
+            "geometryUnchangedSince": "7eb2636d8"
+          },
+          "detail": {
+            "en": "The band is the 1500 water polygon fondamente-nove-sacche-filled-before redrawn as reclaimed ground, and its geometry has not changed since 7eb2636d8. It runs from the 1500 shore to about 120 m beyond the quay that c. 1729, 1846 and Today draw. At four longitudes from 12.338 to 12.3465 the c. 1600 shore tiles put the northern shore 117–125 m north of theirs. Of its 215,961 m², 112,303 m² lie outside every production area, in the open lagoon: about 39,500 m² nearest Castello and 72,800 m² nearest Cannaregio. The decision describes “the 100 m band behind today’s quay”, and the quay of 1588–1607 is the outer limit of the fill, so no source supports ground beyond it. The rii that reach the c. 1729 quay also stop at the band’s inner edge in c. 1600, although the record of 1599 that the decision cites asks for embankment along the rio. The overreach shows from the fixed castello-c1600-overview camera and in plan.",
+            "it": "La fascia è il poligono d’acqua del 1500 fondamente-nove-sacche-filled-before ridisegnato come terreno di bonifica, e la sua geometria non è cambiata da 7eb2636d8. Va dalla riva del 1500 a circa 120 m oltre la fondamenta che il 1729 circa, il 1846 e Oggi disegnano. A quattro longitudini fra 12,338 e 12,3465 le tessere della riva del 1600 circa collocano la riva nord 117–125 m più a nord delle loro. Dei suoi 215.961 m², 112.303 m² stanno fuori da ogni area di produzione, in laguna aperta: circa 39.500 m² più vicini a Castello e 72.800 m² più vicini a Cannaregio. La decisione descrive «la fascia di 100 m dietro la fondamenta attuale», e la fondamenta del 1588–1607 è il limite esterno dell’interramento, perciò nessuna fonte sostiene terreno oltre di essa. Anche i rii che raggiungono la fondamenta del 1729 circa si fermano nel 1600 circa al margine interno della fascia, benché l’atto del 1599 citato dalla decisione chieda un’arginatura lungo il rio. L’eccedenza si vede dall’inquadratura fissa castello-c1600-overview e in pianta."
+          },
+          "evidence": [
+            "public/city/revisions.geojson (fondamente-nove-sacche-filled-site-c1600, fondamente-nove-sacche-filled-before)",
+            "public/city/shore/c1600/14",
+            "public/city/shore/c1729/14",
+            "research/data/production-areas.geojson",
+            "research/data/period-city/c1600-build.json#treatments.fondamente-nove-sacche-filled",
+            "/?era=c1600&place=arsenale&view=3d&cam=12.3528%2C45.4355%2C14.3%2C35%2C88",
+            "/?era=c1600&place=arsenale&view=3d&cam=12.3415%2C45.442%2C16.2%2C0%2C0",
+            "/?era=c1729&place=arsenale&view=3d&cam=12.3415%2C45.442%2C16.2%2C0%2C0",
+            "/?era=c1600&place=arsenale&view=3d&cam=12.345%2C45.4416%2C17.4%2C55%2C200",
+            "/?era=c1729&place=arsenale&view=3d&cam=12.345%2C45.4416%2C17.4%2C55%2C200"
+          ],
+          "fix": {
+            "en": "Clip the band to the ground that c. 1729 draws behind the quay, keep open the rii that cross it unless a dated source closes them, and re-bake c. 1600. The same band lies off cannaregio/c1600.",
+            "it": "Ritagliare la fascia sul terreno che il 1729 circa disegna dietro la fondamenta, lasciare aperti i rii che la attraversano salvo che una fonte datata li chiuda, e ricuocere il 1600 circa. La stessa fascia si estende davanti a cannaregio/c1600."
+          },
+          "recheck": {
+            "en": "Compare the c. 1600 and c. 1729 northern shore along the band, and the rii mouths, in plan and from the overview camera.",
+            "it": "Confrontare la riva nord del 1600 circa e del 1729 circa lungo la fascia, e gli sbocchi dei rii, in pianta e dall’inquadratura d’insieme."
+          }
+        },
+        {
+          "feature": "arsenale-novissimo-slips-built",
+          "attributes": [
+            "date",
+            "roof"
+          ],
+          "result": "observation-inherited",
+          "detail": {
+            "en": "The decision now says no completion year is known. It keeps the c. 1729 slips at C for presence, 55 years after the last start, and notes that the Novissimetta roofs were raised in 1680–1745. Neither edition draws the slips as slips: c. 1600 and c. 1729 share generic roof units of the 1808 Arsenale parcel, such as roof-epfl1808-15800-block-78919b54f795e260 (12.4 m, all C), whose cards do not cite the event. Gap c1600-arsenale-slips records this for castello/c1600 and c1729. Linking or tracing the slips changes the accepted c. 1729 cards, so under the coordinator’s ruling this is an observation. The packet row is stale (nit R2-N6).",
+            "it": "La decisione dice ora che non si conosce l’anno di completamento. Mantiene i tezoni del 1729 circa con C per la presenza, 55 anni dopo l’ultimo avvio, e annota che i tetti della Novissimetta furono sopraelevati nel 1680–1745. Nessuna delle due edizioni disegna i tezoni come tali: il 1600 circa e il 1729 circa condividono unità di tetto generiche della particella dell’Arsenale del 1808, come roof-epfl1808-15800-block-78919b54f795e260 (12,4 m, tutto C), le cui schede non citano l’evento. La lacuna c1600-arsenale-slips lo registra per castello/c1600 e c1729. Collegare o tracciare i tezoni modifica le schede del 1729 circa già accettate, perciò secondo la decisione del coordinamento è un’osservazione. La riga del dossier non è aggiornata (rilievo R2-N6)."
+          }
+        },
+        {
+          "feature": "gaggiandre",
+          "attributes": [
+            "appearance"
+          ],
+          "result": "observation-inherited",
+          "affected": [
+            "roof-epfl1808-15800-way-2713-block-78919b54f795e260",
+            "roof-epfl1808-15800-way-2998-block-78919b54f795e260"
+          ],
+          "detail": {
+            "en": "Unchanged and shared with c. 1729 (run 0.5–1). Gap c1600-gaggiandre-slips says that the walls are closed volumes with house fronts and housing-type appearance, and that its fix changes the accepted c. 1729 Castello. That record is accurate, so this is an observation.",
+            "it": "Invariato e comune con il 1729 circa (indici 0,5–1). La lacuna c1600-gaggiandre-slips dice che i muri sono volumi chiusi con fronti e aspetto da abitazione, e che la correzione modifica il Castello del 1729 circa già accettato. La registrazione è corretta, perciò è un’osservazione."
+          }
+        },
+        {
+          "feature": "san-francesco-di-paola-rebuilt",
+          "attributes": [
+            "date"
+          ],
+          "result": "pass",
+          "affected": [
+            "osm-8201913272-c7f36ff22039708b",
+            "osm-4101059602-c39ff7ebe8f23baa"
+          ],
+          "detail": {
+            "en": "Neither church wall, nor the 1500 parcel piece roof-epfl1808-15788-way-2197-block-fe36c4f30c84bca7, stands at 0.5. The works locator san-francesco-di-paola-rebuilt-site-c1600 (687 m²) grades CCNNNC and cites Corner for 1588 and Stringa for 1604 in both languages. Only slivers of two neighbours (0.5 and 0.9 m²) touch it. No other wall there differs from c. 1729. In the atlas the site is an open court inside the convent ranges.",
+            "it": "Né i muri della chiesa né il pezzo della particella del 1500 roof-epfl1808-15788-way-2197-block-fe36c4f30c84bca7 stanno all’indice 0,5. Il localizzatore del cantiere san-francesco-di-paola-rebuilt-site-c1600 (687 m²) ha i gradi CCNNNC e cita Corner per il 1588 e Stringa per il 1604 in entrambe le lingue. Lo toccano solo margini di due edifici vicini (0,5 e 0,9 m²). Nessun altro muro lì differisce dal 1729 circa. Nell’atlante il sito è una corte libera fra i corpi del convento."
+          }
+        },
+        {
+          "feature": "arsenale-before-dry-docks-c1729",
+          "attributes": [
+            "height"
+          ],
+          "result": "pass",
+          "detail": {
+            "en": "At c. 1600 the card grades CCNNCC: height N, “Open water has no height” (IT “L’acqua libera non ha altezza”). The c. 1729 card keeps its own grades.",
+            "it": "Nel 1600 circa la scheda ha i gradi CCNNCC: altezza N, «L’acqua libera non ha altezza». La scheda del 1729 circa mantiene i propri gradi."
+          }
+        },
+        {
+          "feature": "rio-de-castelo",
+          "attributes": [
+            "height",
+            "appearance"
+          ],
+          "result": "pass",
+          "detail": {
+            "en": "At c. 1600 the card grades CCNNCB: height N, and appearance C with the carry-back sentence in both languages. The date stays B, as the earlier review accepted (observation).",
+            "it": "Nel 1600 circa la scheda ha i gradi CCNNCB: altezza N, e aspetto C con la frase sul riporto in entrambe le lingue. La data resta B, come accettato dalla verifica precedente (osservazione)."
+          }
+        }
+      ],
+      "sampledCards": [
+        {
+          "id": "roof-epfl1808-6179-block-a84ee9e2feda41ff",
+          "run": [
+            0.5,
+            1
+          ],
+          "reason": "carried-back-from-c1729",
+          "gradesEn": "CCCCCC",
+          "gradesIt": "CCCCCC",
+          "dateGrade": "C",
+          "carryBackSentence": {
+            "en": true,
+            "it": true
+          },
+          "result": "pass"
+        },
+        {
+          "id": "roof-epfl1808-8981-block-1f81639b88ac5f38",
+          "run": [
+            0.5,
+            1
+          ],
+          "reason": "carried-back-from-c1729",
+          "gradesEn": "CCCCCC",
+          "gradesIt": "CCCCCC",
+          "dateGrade": "C",
+          "carryBackSentence": {
+            "en": true,
+            "it": true
+          },
+          "result": "pass"
+        },
+        {
+          "id": "roof-epfl1808-6298-block-a84ee9e2feda41ff",
+          "run": [
+            0.5,
+            1
+          ],
+          "reason": "carried-back-from-c1729",
+          "gradesEn": "CCCCCC",
+          "gradesIt": "CCCCCC",
+          "dateGrade": "C",
+          "carryBackSentence": {
+            "en": true,
+            "it": true
+          },
+          "result": "pass"
+        },
+        {
+          "id": "roof-epfl1808-6051-block-a2993a45a774d5bb",
+          "run": [
+            0.5,
+            1
+          ],
+          "reason": "carried-back-from-c1729",
+          "gradesEn": "CCCCCC",
+          "gradesIt": "CCCCCC",
+          "dateGrade": "C",
+          "carryBackSentence": {
+            "en": true,
+            "it": true
+          },
+          "result": "pass"
+        },
+        {
+          "id": "roof-epfl1808-10149-block-5fb2f78bc29fcb87",
+          "run": [
+            0.5,
+            1
+          ],
+          "reason": "carried-back-from-c1729",
+          "gradesEn": "CCCCCC",
+          "gradesIt": "CCCCCC",
+          "dateGrade": "C",
+          "carryBackSentence": {
+            "en": true,
+            "it": true
+          },
+          "result": "pass"
+        },
+        {
+          "id": "roof-epfl1808-8810-way-4121-block-636d618103a6d789",
+          "run": [
+            0.5,
+            1
+          ],
+          "reason": "carried-back-from-c1729",
+          "gradesEn": "CCCCCC",
+          "gradesIt": "CCCCCC",
+          "dateGrade": "C",
+          "carryBackSentence": {
+            "en": true,
+            "it": true
+          },
+          "result": "pass"
+        },
+        {
+          "id": "roof-epfl1808-6279-block-a84ee9e2feda41ff",
+          "run": [
+            0.5,
+            1
+          ],
+          "reason": "carried-back-from-c1729",
+          "gradesEn": "CCCCCC",
+          "gradesIt": "CCCCCC",
+          "dateGrade": "C",
+          "carryBackSentence": {
+            "en": true,
+            "it": true
+          },
+          "result": "pass"
+        },
+        {
+          "id": "roof-epfl1808-7567-block-b3dea41e6974cf9b",
+          "run": [
+            0.5,
+            1
+          ],
+          "reason": "carried-back-from-c1729",
+          "gradesEn": "CCCCCC",
+          "gradesIt": "CCCCCC",
+          "dateGrade": "C",
+          "carryBackSentence": {
+            "en": true,
+            "it": true
+          },
+          "result": "pass"
+        },
+        {
+          "id": "roof-epfl1808-8688-block-4d97c0688aff7f63",
+          "run": [
+            0.5,
+            1
+          ],
+          "reason": "carried-back-from-c1729",
+          "gradesEn": "CCCCCC",
+          "gradesIt": "CCCCCC",
+          "dateGrade": "C",
+          "carryBackSentence": {
+            "en": true,
+            "it": true
+          },
+          "result": "pass"
+        },
+        {
+          "id": "roof-epfl1808-9871-block-fc0b20c45e6aa2ad",
+          "run": [
+            0.5,
+            1
+          ],
+          "reason": "carried-back-from-c1729",
+          "gradesEn": "CCCCCC",
+          "gradesIt": "CCCCCC",
+          "dateGrade": "C",
+          "carryBackSentence": {
+            "en": true,
+            "it": true
+          },
+          "result": "pass"
+        },
+        {
+          "id": "roof-epfl1808-7457-block-eacd7be8f8c80e87",
+          "run": [
+            0.5,
+            1
+          ],
+          "reason": "carried-back-from-c1729",
+          "gradesEn": "CCCCCC",
+          "gradesIt": "CCCCCC",
+          "dateGrade": "C",
+          "carryBackSentence": {
+            "en": true,
+            "it": true
+          },
+          "result": "pass"
+        },
+        {
+          "id": "roof-epfl1808-7546-block-fef56665703d8332",
+          "run": [
+            0.5,
+            1
+          ],
+          "reason": "carried-back-from-c1729",
+          "gradesEn": "CCCCCC",
+          "gradesIt": "CCCCCC",
+          "dateGrade": "C",
+          "carryBackSentence": {
+            "en": true,
+            "it": true
+          },
+          "result": "pass"
+        }
+      ],
+      "remainingFailures": [
+        {
+          "id": "R2-F1",
+          "feature": "fondamente-nove-sacche-filled-site-c1600",
+          "attributes": [
+            "footprint"
+          ],
+          "result": "fail",
+          "measurements": {
+            "bandAreaM2": 215961,
+            "bandOutsideEveryProductionAreaM2": 112303,
+            "lagoonPartNearestCastelloM2": 39471,
+            "lagoonPartNearestCannaregioM2": 72832,
+            "northShoreLatitude": {
+              "12.3380": {
+                "1500": 45.44332,
+                "c1600": 45.4456,
+                "c1729": 45.4445,
+                "1846": 45.4445,
+                "today": 45.4445
+              },
+              "12.3420": {
+                "1500": 45.44084,
+                "c1600": 45.44338,
+                "c1729": 45.44226,
+                "1846": 45.44226,
+                "today": 45.44226
+              },
+              "12.3450": {
+                "1500": 45.43934,
+                "c1600": 45.44167,
+                "c1729": 45.44057,
+                "1846": 45.44057,
+                "today": 45.44057
+              },
+              "12.3465": {
+                "1500": 45.4391,
+                "c1600": 45.4408,
+                "c1729": 45.43975,
+                "1846": 45.43975,
+                "today": 45.43975
+              }
+            },
+            "beyondQuayM": [
+              122,
+              125,
+              122,
+              117
+            ],
+            "geometryUnchangedSince": "7eb2636d8"
+          },
+          "detail": {
+            "en": "The band is the 1500 water polygon fondamente-nove-sacche-filled-before redrawn as reclaimed ground, and its geometry has not changed since 7eb2636d8. It runs from the 1500 shore to about 120 m beyond the quay that c. 1729, 1846 and Today draw. At four longitudes from 12.338 to 12.3465 the c. 1600 shore tiles put the northern shore 117–125 m north of theirs. Of its 215,961 m², 112,303 m² lie outside every production area, in the open lagoon: about 39,500 m² nearest Castello and 72,800 m² nearest Cannaregio. The decision describes “the 100 m band behind today’s quay”, and the quay of 1588–1607 is the outer limit of the fill, so no source supports ground beyond it. The rii that reach the c. 1729 quay also stop at the band’s inner edge in c. 1600, although the record of 1599 that the decision cites asks for embankment along the rio. The overreach shows from the fixed castello-c1600-overview camera and in plan.",
+            "it": "La fascia è il poligono d’acqua del 1500 fondamente-nove-sacche-filled-before ridisegnato come terreno di bonifica, e la sua geometria non è cambiata da 7eb2636d8. Va dalla riva del 1500 a circa 120 m oltre la fondamenta che il 1729 circa, il 1846 e Oggi disegnano. A quattro longitudini fra 12,338 e 12,3465 le tessere della riva del 1600 circa collocano la riva nord 117–125 m più a nord delle loro. Dei suoi 215.961 m², 112.303 m² stanno fuori da ogni area di produzione, in laguna aperta: circa 39.500 m² più vicini a Castello e 72.800 m² più vicini a Cannaregio. La decisione descrive «la fascia di 100 m dietro la fondamenta attuale», e la fondamenta del 1588–1607 è il limite esterno dell’interramento, perciò nessuna fonte sostiene terreno oltre di essa. Anche i rii che raggiungono la fondamenta del 1729 circa si fermano nel 1600 circa al margine interno della fascia, benché l’atto del 1599 citato dalla decisione chieda un’arginatura lungo il rio. L’eccedenza si vede dall’inquadratura fissa castello-c1600-overview e in pianta."
+          },
+          "evidence": [
+            "public/city/revisions.geojson (fondamente-nove-sacche-filled-site-c1600, fondamente-nove-sacche-filled-before)",
+            "public/city/shore/c1600/14",
+            "public/city/shore/c1729/14",
+            "research/data/production-areas.geojson",
+            "research/data/period-city/c1600-build.json#treatments.fondamente-nove-sacche-filled",
+            "/?era=c1600&place=arsenale&view=3d&cam=12.3528%2C45.4355%2C14.3%2C35%2C88",
+            "/?era=c1600&place=arsenale&view=3d&cam=12.3415%2C45.442%2C16.2%2C0%2C0",
+            "/?era=c1729&place=arsenale&view=3d&cam=12.3415%2C45.442%2C16.2%2C0%2C0",
+            "/?era=c1600&place=arsenale&view=3d&cam=12.345%2C45.4416%2C17.4%2C55%2C200",
+            "/?era=c1729&place=arsenale&view=3d&cam=12.345%2C45.4416%2C17.4%2C55%2C200"
+          ],
+          "fix": {
+            "en": "Clip the band to the ground that c. 1729 draws behind the quay, keep open the rii that cross it unless a dated source closes them, and re-bake c. 1600. The same band lies off cannaregio/c1600.",
+            "it": "Ritagliare la fascia sul terreno che il 1729 circa disegna dietro la fondamenta, lasciare aperti i rii che la attraversano salvo che una fonte datata li chiuda, e ricuocere il 1600 circa. La stessa fascia si estende davanti a cannaregio/c1600."
+          },
+          "recheck": {
+            "en": "Compare the c. 1600 and c. 1729 northern shore along the band, and the rii mouths, in plan and from the overview camera.",
+            "it": "Confrontare la riva nord del 1600 circa e del 1729 circa lungo la fascia, e gli sbocchi dei rii, in pianta e dall’inquadratura d’insieme."
+          }
+        }
+      ],
+      "nits": [
+        {
+          "id": "R2-N1",
+          "record": "research/notes/city/period-city-1600.md (Edition title and note, lines 147–148)",
+          "finding": {
+            "en": "The published note is fixed, but the research note’s section that quotes it still ends “checked against plans of 1597–1630” (IT “verificata su piante del 1597–1630”).",
+            "it": "La nota pubblicata è corretta, ma la sezione della nota di ricerca che la riporta termina ancora con “checked against plans of 1597–1630” (IT «verificata su piante del 1597–1630»)."
+          },
+          "fix": {
+            "en": "Quote the sentence now in research/data/period-city/c1600.json.",
+            "it": "Riportare la frase ora presente in research/data/period-city/c1600.json."
+          }
+        },
+        {
+          "id": "R2-N2",
+          "record": "src/c1600-cards.js (carryBackNote)",
+          "finding": {
+            "en": "A carried-back card says “no dated change after 1600 touches its site”, but the rule only needs none between 1600 and c. 1729, and some cards list a later change on the same card. The house on the Fenice site, roof-epfl1808-8392-block-72538774de5ee660 (run 0.5–1), lists Teatro La Fenice built by Selva, 1790–1792, under its dated changes. The sentence for walls kept from both editions already says “between them”.",
+            "it": "Una scheda riportata dice «nessun cambiamento datato dopo il 1600 ne tocca il sito», ma la regola richiede solo che non ve ne siano fra il 1600 e il 1729 circa, e alcune schede elencano un cambiamento successivo nella stessa scheda. La casa sul sito della Fenice, roof-epfl1808-8392-block-72538774de5ee660 (indici 0,5–1), elenca fra i cambiamenti datati la costruzione del Teatro La Fenice di Selva, 1790–1792. La frase per i muri presenti in entrambe le edizioni dice già «fra le due date»."
+          },
+          "fix": {
+            "en": "Say “between 1600 and c. 1729” in both languages.",
+            "it": "Dire «fra il 1600 e il 1729 circa» in entrambe le lingue."
+          }
+        },
+        {
+          "id": "R2-N6",
+          "record": "research/data/period-city/c1600.json (changes, arsenale-novissimo)",
+          "finding": {
+            "en": "The packet row still says “Not in events.json … an event row is needed”, although arsenale-novissimo-slips-built exists, and gives stateAt1600 “complete” without the decision’s caveat.",
+            "it": "La riga del dossier dice ancora «Assente da events.json … serve una riga di evento», benché arsenale-novissimo-slips-built esista, e indica stateAt1600 «complete» senza la riserva della decisione."
+          },
+          "fix": {
+            "en": "Point the row to the event and the decision.",
+            "it": "Rimandare dalla riga all’evento e alla decisione."
+          }
+        },
+        {
+          "id": "R2-N7",
+          "record": "src/c1600-cards.js (carryBackNote, kept from 1500)",
+          "finding": {
+            "en": "A unit kept in its 1500 state is told only that “the site belongs to a change dated after 1600”. For the Fondamente Nove units the change is the building of the sacche lots (fondamente-nove-sacche-filled, 1588–1641), which the card does not name.",
+            "it": "A un’unità mantenuta nello stato del 1500 si dice solo che «il sito appartiene a un cambiamento datato dopo il 1600». Per le unità delle Fondamente Nove il cambiamento è l’edificazione dei lotti delle sacche (fondamente-nove-sacche-filled, 1588–1641), che la scheda non nomina."
+          },
+          "fix": {
+            "en": "Name the event or decision that keeps the 1500 state.",
+            "it": "Nominare l’evento o la decisione che mantiene lo stato del 1500."
+          }
+        }
+      ],
+      "observations": [
+        {
+          "en": "The rest of the Fondamente Nove band lies off Cannaregio: about 72,800 m² of the 112,300 m² beyond the quay. cannaregio/c1600 is outside this re-check.",
+          "it": "Il resto della fascia delle Fondamente Nove si estende davanti a Cannaregio: circa 72.800 dei 112.300 m² oltre la fondamenta. cannaregio/c1600 è fuori da questa riverifica."
+        },
+        {
+          "en": "Rio de Castelo’s c. 1600 date stays B, from the 1500 woodcut and Ughi on either side of 1600, while the edition caps a carried-back wall’s date at C. The earlier review accepted the date.",
+          "it": "La data del rio de Castelo nel 1600 circa resta B, dalla xilografia del 1500 e da Ughi ai due lati del 1600, mentre l’edizione limita a C la data dei muri riportati. La verifica precedente ha accettato la data."
+        },
+        {
+          "en": "The only c. 1600 wall in the four areas that overlaps c. 1600 water by more than 2 m² is roof-epfl1808-15800-block-78919b54f795e260 in the Arsenale, by 2.9 m², the same as at c. 1729.",
+          "it": "L’unico muro del 1600 circa nelle quattro aree che si sovrappone all’acqua del 1600 circa per più di 2 m² è roof-epfl1808-15800-block-78919b54f795e260 all’Arsenale, per 2,9 m², come nel 1729 circa."
+        }
+      ],
+      "score": {
+        "originalSampledAttributes": 72,
+        "earlierFailed": 12,
+        "failedNow": 0,
+        "remainingFailuresOutsideSample": 1,
+        "failureRateAgainstSample": 0.0139,
+        "threshold": 0.02,
+        "note": {
+          "en": "The one remaining failure, counted against the 72 originally sampled attributes as the coordinator ruled, is 1.4%, under 2%. I do not treat it as a nit, because it draws about 39,500 m² of ground in the open lagoon off Castello (112,300 m² along the whole band), visible from the fixed overview camera. This is the second round, so the coordinator decides whether to merge, split or close.",
+          "it": "L’unico difetto residuo, contato sui 72 attributi del campione originale come ha deciso il coordinamento, vale l’1,4%, sotto il 2%. Non lo considero un rilievo minore, perché disegna circa 39.500 m² di terreno in laguna aperta davanti a Castello (112.300 m² lungo l’intera fascia), visibili dall’inquadratura fissa d’insieme. È il secondo giro, perciò decide il coordinamento se unire, dividere o chiudere."
+        }
+      },
+      "visual": {
+        "browser": "Chromium 159.0.8154.6 headless via Playwright",
+        "viewport": {
+          "width": 1280,
+          "height": 800
+        },
+        "pageLoads": 40,
+        "pageLoadsNote": {
+          "en": "33 views at c. 1600 across the four areas, with 5 at c. 1729 and 2 at 1500 from the same cameras for comparison.",
+          "it": "33 inquadrature del 1600 circa nelle quattro aree, più 5 del 1729 circa e 2 del 1500 dalle stesse inquadrature per confronto."
+        },
+        "consoleErrors": 0,
+        "externalRequests": 0,
+        "cameraPaths": [
+          "/?era=c1600&place=arsenale&view=3d&cam=12.3528%2C45.4355%2C14.3%2C35%2C88",
+          "/?era=c1600&place=palazzo-ducale&view=3d&cam=12.3414%2C45.43433%2C16.6%2C52%2C5",
+          "/?era=c1600&place=arsenale&view=3d&cam=12.350201%2C45.434836%2C17.5%2C55%2C10",
+          "/?era=c1600&place=arsenale&view=3d&cam=12.350201%2C45.434836%2C17.5%2C55%2C130",
+          "/?era=c1600&place=arsenale&view=3d&cam=12.350201%2C45.434836%2C17.5%2C55%2C250",
+          "/?era=c1600&place=arsenale&view=3d&cam=12.34%2C45.443%2C16.6%2C55%2C190",
+          "/?era=c1600&place=arsenale&view=3d&cam=12.3455%2C45.4425%2C16.6%2C55%2C200",
+          "/?era=c1600&place=arsenale&view=3d&cam=12.345%2C45.4416%2C17.4%2C55%2C200",
+          "/?era=c1729&place=arsenale&view=3d&cam=12.345%2C45.4416%2C17.4%2C55%2C200",
+          "/?era=1500&place=arsenale&view=3d&cam=12.345%2C45.4416%2C17.4%2C55%2C200",
+          "/?era=c1600&place=arsenale&view=3d&cam=12.3415%2C45.442%2C16.2%2C0%2C0",
+          "/?era=c1729&place=arsenale&view=3d&cam=12.3415%2C45.442%2C16.2%2C0%2C0",
+          "/?era=1500&place=arsenale&view=3d&cam=12.3415%2C45.442%2C16.2%2C0%2C0",
+          "/?era=c1600&place=arsenale&view=3d&cam=12.3542%2C45.4326%2C17.8%2C50%2C20",
+          "/?era=c1729&place=arsenale&view=3d&cam=12.3542%2C45.4326%2C17.8%2C50%2C20"
+        ],
+        "notes": {
+          "en": "No wall stands in the band or in the water, and nothing floats. San Francesco di Paola’s site is an open court. The Fondamente Nove band reaches about 120 m past the c. 1729 quay, and the rii stop at its inner edge (R2-F1). No screenshot is in the repository.",
+          "it": "Nessun muro sta nella fascia o in acqua, e nulla è sospeso. Il sito di San Francesco di Paola è una corte libera. La fascia delle Fondamente Nove si spinge circa 120 m oltre la fondamenta del 1729 circa, e i rii si fermano al suo margine interno (R2-F1). Nessuna cattura dello schermo è nel repository."
+        }
+      },
+      "decision": "failed"
+    }
+  ],
   "method": {
     "en": "Independent single pass on the reviewed commit after its last tile re-bake. I decoded z16 vector walls, assigned each stable ID to the district with greatest footprint overlap using scripts/city-audit-inventory.py, then removed mandatory IDs, event-linked walls and specialist wall kinds before taking the first twelve in auditPlan’s SHA-256 order. I compared the selected walls at slots 0, 0.5 and 1 and generated the actual featureCard in both languages. I followed the named changes from the packet and register to bake dispositions, source IDs, rendered landmarks and local geometry. I measured polygon intersections using unbuffered tile cores and checked the source register entries against repository descriptions. External source images and archives were outside the authorized browser scope, so the visual pass used the atlas only.",
     "it": "Verifica indipendente in un solo passaggio sulla revisione indicata dopo la sua ultima elaborazione delle tessere. Ho decodificato i muri vettoriali a z16, assegnato ciascun identificativo stabile al distretto con la maggiore sovrapposizione dell’impronta tramite scripts/city-audit-inventory.py, poi escluso gli identificativi obbligatori, i muri collegati a eventi e le tipologie specialistiche prima di scegliere i primi dodici nell’ordine SHA-256 di auditPlan. Ho confrontato i muri selezionati agli indici 0, 0,5 e 1 e generato le schede featureCard in entrambe le lingue. Ho seguito gli eventi del dossier e del registro fino agli esiti dell’elaborazione, agli identificativi delle fonti, ai modelli in scena e alle geometrie locali. Ho misurato le intersezioni con le parti delle tessere prive di margine e controllato il repertorio sulle descrizioni nel repository. Le immagini e gli archivi esterni erano fuori dall’ambito autorizzato, perciò il riscontro visivo ha usato solo l’atlante."
@@ -2224,11 +2822,11 @@
   },
   "registryEntry": {
     "status": "failed",
-    "reviewer": "Independent final evidence review · Castello",
-    "date": "2026-12-11",
+    "reviewer": "Independent c. 1600 re-check · Castello",
+    "date": "2026-12-12",
     "note": {
-      "en": "Independent review failed. The date reasoning is missing on all twelve sampled cards. Four wall footprints extend into the bare Fondamente Nove band in Castello. The Arsenale slips, San Francesco di Paola and two water cards need corrections to their forms or evidence.",
-      "it": "Verifica indipendente non superata. Nelle dodici schede del campione manca il ragionamento sulla data. Quattro sagome edilizie penetrano nella fascia di bonifica nuda delle Fondamente Nove a Castello. I tezoni dell’Arsenale, San Francesco di Paola e due schede delle acque richiedono correzioni alle forme o alle fonti."
+      "en": "Re-check of 9948fb00f failed on one feature. The twelve sampled cards now give the carry-back reasoning, San Francesco di Paola is a works site, open water has no height and Rio de Castelo’s appearance is C. c. 1600 walls overlap the Fondamente Nove band by 1 m² instead of 352 m². But the band itself, the 1500 water polygon redrawn as reclaimed ground, runs about 120 m past the quay that c. 1729 and Today draw. Some 39,500 m² of ground lies in the open lagoon off Castello, and 112,300 m² along the whole band. That is 1 of 72 sampled attributes, but not a nit, so the coordinator decides.",
+      "it": "La riverifica di 9948fb00f non è superata per un elemento. Le dodici schede del campione danno ora il ragionamento sul riporto, San Francesco di Paola è un cantiere, l’acqua libera non ha altezza e l’aspetto del rio de Castelo è C. I muri del 1600 circa si sovrappongono alla fascia delle Fondamente Nove per 1 m² anziché 352 m². Ma la fascia stessa, il poligono d’acqua del 1500 ridisegnato come terreno di bonifica, si spinge circa 120 m oltre la fondamenta che il 1729 circa e Oggi disegnano. Circa 39.500 m² di terreno stanno in laguna aperta davanti a Castello, e 112.300 m² lungo l’intera fascia. È 1 attributo su 72 del campione, ma non un rilievo minore, perciò decide il coordinamento."
     },
     "record": "/reviews/district-audits/castello-c1600-independent.json"
   }
