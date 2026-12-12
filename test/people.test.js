@@ -25,7 +25,9 @@ const bilingual = value => typeof value?.en === 'string' && value.en.length > 3 
 
 test('the switch, the bake and the renderer name the same editions, and each has a record and shipped people', () => {
   assert.deepEqual([...peopleEditionIds].sort(), [...peopleEditions].sort())
-  for (const id of recorded) assert.ok(hasPeople(id), id + ': add it to src/people-switch.js')
+  assert.deepEqual([...recorded].sort(), [...peopleEditionIds].sort(), 'every edition with people has a record')
+  for (const id of recorded) assert.ok(hasPeople(id), id)
+  assert.equal(hasPeople('c1500'), false)
   for (const id of editions) {
     assert.ok(existsSync(peopleOutputPath(id)), id + ': run node scripts/people.mjs ' + id)
     assert.deepEqual(shipped(id).record, record(id), id + ': the shipped record is stale, run node scripts/people.mjs ' + id)
@@ -120,6 +122,7 @@ for (const id of editions) {
         assert.equal(card.match(/<dt>/g).length, 6)
         assert.equal(card.match(/<li><a href=/g).length, new Set(evidence.sources.map(({ url }) => url)).size)
         assert.ok(card.includes(locale === 'it' ? 'campione' : 'sample'))
+        assert.equal(card.includes(locale === 'it' ? 'Congetturale' : 'Conjectural'), Boolean(data.rules[rule]?.conjectural), `${id} ${rule}`)
       }
     }
   })

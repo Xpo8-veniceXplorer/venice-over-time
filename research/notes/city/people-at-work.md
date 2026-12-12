@@ -47,20 +47,70 @@ The grades follow the [accuracy standard](../../../docs/citywide-3d-delivery-pla
 
 - **Open ground.** A person stands where every point of the body and its load, with 0.15 m to spare, lies on the edition's land and outside its walls. From 1500 to Today the land is the edition's water as the boats read it and the walls are the edition's own in the baked z16 tiles. In c. 1200 and c. 1346 they are the early lagoon's working water, the canals and the medieval block groups. Before 1200 they are the lagoon's working water, the dated sites and the houses and landings of the conjectural settlement.
 - **Bridges and wellheads.** A person keeps 3 m clear of the line of every bridge of the pinned modern map, so no one stands on a bridge's steps, and stands outside the step of every wellhead.
-- **Anchors.** Each anchor takes the working number of people on average: a seeded share of one more person, between the low and high values. Around a wellhead people stand just beyond its step, half facing it and half walking away. At a site they stand within its radius, starting from its centre. In a garden or pen they stand wholly inside the plot.
+- **Anchors.** Each anchor takes the working number of people on average: a seeded share of one more person, between the low and high values. Around a wellhead people stand just beyond its step, half facing it and half walking away. At a site each person searches out from a seeded distance within its radius, and then back towards its centre, so a site's people spread over it. In a garden or pen they stand wholly inside the plot.
 - **Each other.** Two people keep their reaches and 0.15 m apart.
 
 [`test/people.test.js`](../../../test/people.test.js) re-checks every shipped person against the edition's open ground, every count against the record, every date against the edition's year and every grade against its sources. Re-run the script whenever an edition's ground, walls or wellheads change.
 
 ## Drawing
 
-[`src/figure-forms.js`](../../../src/figure-forms.js) builds a low figure in metres for each pose. [`src/people.js`](../../../src/people.js) draws one instanced mesh for each kind of work, on the city's street level from 1500 and on the relief before 1200. Before 1500 the people stand at the working water only, as the boats do, and the people of the settlement's gardens and pens go with its houses when they are switched off. In the inspection modes each person takes the colour of its grade for the inspected attribute. Selecting a person opens its record.
+[`src/figure-forms.js`](../../../src/figure-forms.js) builds a low figure in metres for each pose. [`src/people.js`](../../../src/people.js) draws one instanced mesh for each kind of work, on the city's street level from 1500, on the flat ground of c. 1200 and c. 1346, and on the relief before 1200. 421 draws its 3D scene for its people alone. Before 1500 the people stand at the working water only, as the boats do, and the people of the settlement's gardens and pens go with its houses when they are switched off. In the inspection modes each person takes the colour of its grade for the inspected attribute. Selecting a person opens its record.
 
 ## Editions
+
+| Edition | People | Kinds of work |
+| --- | ---: | --- |
+| 421 | 2 | Porters at Altinum's harbour gate |
+| c. 540 | 11 | Porters at Altinum and on Torcello's quay; salt workers and fishers at Lio Piccolo, conjectural |
+| c. 700 | 5 | Gardeners and herders of the conjectural settlement |
+| c. 840 | 74 | Gardeners and herders of the conjectural settlement |
+| c. 1000 | 221 | Gardeners and herders of the conjectural settlement |
+| c. 1100 | 224 | Gardeners and herders of the conjectural settlement; porters at the Rialto market |
+| c. 1200 | 6 | Porters at the Rialto market |
+| c. 1346 | 19 | Porters, vegetable sellers and fishmongers at Rialto; masons at the Doge's Palace and the Frari |
+| 1500 | 33 | Water carriers, Rialto porters, vegetable sellers and fishmongers |
+| c. 1600 | 41 | As 1500, with masons at the Prigioni Nuove and the Procuratie Nuove |
+| c. 1729 | 44 | As 1500, with porters at the Dogana da Mar and masons at the Gesuati, San Simeon Piccolo and Campo San Vidal |
+| 1846, c. 1863, c. 1886 | 33–35 | Water carriers, porters at Rialto and the Dogana da Mar, vegetable sellers and fishmongers |
+| 1913 | 17 | Porters at Rialto and the Dogana da Mar, vegetable sellers and fishmongers |
+| 1997 | 14 | Porters with hand carts at Rialto, vegetable sellers and fishmongers |
+| Today | 20 | As 1997, with Veritas street cleaners in six campi |
+
+### 421 and c. 540
+
+No picture survives from before 900, so these people rest on archaeology and documents. Porters stand at the harbour gate of Altinum, a river port whose gate stood on the canal across the city ([ArcheoVeneto](https://archeoveneto.beniculturali.unipd.it/stampe/stampa_scheda_estesa.php?recid=144)). In c. 540 more stand on Torcello's late antique quay by the port warehouse ([Calaon 2019](https://iris.unive.it/handle/10278/3725838)). Cassiodorus tells the maritime tribunes in 537–538 that their whole effort goes into the salt pans and that they live chiefly on fish ([Variae XII.24](https://fontesistrie.eu/537_CV3)), so salt workers with rakes and fishers with the catch stand at Lio Piccolo, beside the salt works and fish pond the atlas draws by conjecture. Those pans lie on tidal flat below the working water, so the workers stand on the island's dry shore next to them, and the card marks them conjectural.
+
+### c. 700 to c. 1100
+
+The conjectural settlement draws gardens and stock pens beside its houses ([land and water use](../early/pre1000/land-and-water-use.md)). About one garden in eight has a gardener with a hoe and one pen in five a herder with a staff. Gardens and vineyards lay beside the houses of the parishes ([Bortolami](https://www.treccani.it/enciclopedia/l-agricoltura_(Storia-di-Venezia)/)), and sheep and goats were kept by the house for milk and wool ([Fecchio 2023](https://hdl.handle.net/11577/3499594)). These people go with the settlement when it is switched off. By c. 1100 a market of shops stood on the Rialto bank, recorded in 1051 and 1097 ([Agazzi](https://iris.unive.it/retrieve/feb91477-e2c6-42cc-9fa0-cd2145971ba6/AGAZZI_2023_RIALTO_978-88-6969-670-1-ch-02.pdf)), and porters work there.
+
+### c. 1200 and c. 1346
+
+No survey of either date exists and no view of the streets survives. Porters work the Rialto market bank and the market by San Giacomo. In c. 1346 vegetable sellers stand in the market and fishmongers by the Grand Canal, where the Pescaria recorded from 1332 stood before it moved north ([Venicewiki](https://venicewiki.org/wiki/Rialto_Mercato)). Masons work at the two Gothic building sites of the edition: the Doge's Palace's basin wing, rebuilt from 1340 ([Palazzo Ducale](https://palazzoducale.visitmuve.it/en/building-and-history/)), and the Gothic Frari, begun about 1330 or 1340 ([Corvinus](https://corvinus.nl/2017/09/16/venice-santa-maria-gloriosa-dei-frari/)). Working dress follows the trades carved on San Marco's main portal ([Conoscere Venezia](https://www.conoscerevenezia.it/?p=49821)).
 
 ### 1500
 
 Water carriers stand at the 15 wellheads the woodcut shows ([wellheads](campo-fixtures-1500.md)), porters on the Riva del Vin, where the Dogana da Terra stood, the Riva del Ferro and the Riva de l'Ogio, and sellers in the Erbaria and the Pescaria. The porters' guilds of the Fondaco dei Tedeschi and the Dogana da Terra date from 1413 and 1414 ([Veneziamuseo](https://www.veneziamuseo.it/TERRA/San_Polo/Zuane/zuane_sp_bastazi_tera_arte.htm)), the Erbaria from the thirteenth century and the Pescaria from 1332 ([Venicewiki](https://venicewiki.org/wiki/Rialto_Mercato)). The bigolanti carried water from the public wells ([Manente, after Gentilcore](https://reflectionsofvenice.substack.com/p/venice-in-water-yet-without-water)). Working dress follows Vecellio's Venetian plates of 1590 ([1598 edition](https://archive.org/details/habitiantichietm00vece)), 90 years later.
+
+### c. 1600
+
+As 1500, with masons at the two building sites the event register dates as under way in 1600: the Prigioni Nuove on the Riva, 1589–1614, and the Procuratie Nuove on the Piazza, 1583–1660 ([c. 1600](period-city-1600.md)).
+
+### c. 1729
+
+As 1500, with porters at the Dogana da Mar, whose guild the Senate founded in 1628 ([Veneziamuseo](https://www.veneziamuseo.it/TERRA/San_Polo/Zuane/zuane_sp_bastazi_mar_arte.htm)), and masons at the Gesuati, 1725–1743, and San Simeon Piccolo, 1718–1738. Three masons kneel in Campo San Vidal where Canaletto's *The Stonemason's Yard*, about 1725, shows them ([National Gallery](https://www.nationalgallery.org.uk/paintings/canaletto-the-stonemason-s-yard)). Their position is B, the only one placed from a dated view. The edition's ground leaves open only the approach to the San Vidal ferry beside the rio, so they kneel there. Water carriers and dress follow Zompini's etchings of the street trades of 1753 ([National Gallery of Art](https://www.nga.gov/artworks/76619-le-arti-che-vanno-nella-citta-di-venezia)) and Grevembroch's watercolours ([History Walks in Venice](https://historywalksvenice.com/article/sources-and-publications/gli-abiti-de-veneziani-by-giovanni-grevembroch/)).
+
+### 1846, c. 1863 and c. 1886
+
+Water carriers stand at the fourteen wellheads these editions keep, porters at Rialto and the Dogana da Mar, and sellers in the markets. The city counted about 180 public wells in 1858. In c. 1886 the aqueduct, open from 23 June 1884, had begun to fill the wells, and few houses were yet supplied ([VeneziaToday](https://www.veneziatoday.it/attualita/acquedotto-venezia-140-anni.html)), so water was still carried from them.
+
+### 1913
+
+No water carriers: the aqueduct supplied the city, and the edition draws no wellheads. Porters and sellers work Rialto and the Dogana da Mar.
+
+### 1997 and Today
+
+Porters push hand carts at Rialto, as licensed porters with numbered carts do ([La Nuova Venezia](https://www.nuovavenezia.it/cronaca/guerra-facchini-venezia-regolari-scacciati-nuove-regole-sp4apzx4)), and sellers stand in the Erbaria and the Pescaria. Today adds Veritas street cleaners with their carts in six campi, on the door-to-door rounds extended to the whole historic centre in October 2016 ([VeneziaToday](https://www.veneziatoday.it/cronaca/venezia-stop-spazzatura-fuori-casa.html)).
 
 ## Limits
 

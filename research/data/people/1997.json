@@ -1,0 +1,384 @@
+{
+  "edition": "1997",
+  "sources": {
+    "pescaria": {
+      "title": {
+        "en": "Curiosità veneziane, the Pescaria at Rialto, after Tassini",
+        "it": "Curiosità veneziane, la Pescaria a Rialto, da Tassini"
+      },
+      "url": "https://curiositaveneziane.it/curiosita/pescaria-ponte-traghetto-di/"
+    },
+    "porters-carts": {
+      "title": {
+        "en": "La Nuova Venezia, the porters’ war over tourists, with licensed porters’ carts",
+        "it": "La Nuova Venezia, la guerra dei facchini a caccia di turisti, con i carrelli dei facchini regolari"
+      },
+      "url": "https://www.nuovavenezia.it/cronaca/guerra-facchini-venezia-regolari-scacciati-nuove-regole-sp4apzx4"
+    },
+    "rialto-market": {
+      "title": {
+        "en": "Venicewiki, Rialto Mercato",
+        "it": "Venicewiki, Rialto Mercato"
+      },
+      "url": "https://venicewiki.org/wiki/Rialto_Mercato"
+    },
+    "stature-conscripts": {
+      "title": {
+        "en": "Arcaleni, Secular trend and regional differences in the stature of Italians, 1854–1980, 2006",
+        "it": "Arcaleni, andamento secolare e differenze regionali della statura degli italiani, 1854–1980, 2006"
+      },
+      "url": "https://www.sciencedirect.com/science/article/abs/pii/S1570677X05000365"
+    }
+  },
+  "activities": {
+    "vegetable-seller": {
+      "name": {
+        "en": "vegetable seller",
+        "it": "erbarolo"
+      },
+      "description": {
+        "en": "A seller of vegetables and fruit at the Erbaria of Rialto, standing at a basket of produce brought in by boat.",
+        "it": "Un venditore di erbe e frutta all’Erbaria di Rialto, in piedi davanti a una cesta di prodotti arrivati in barca."
+      },
+      "years": [
+        1201,
+        2026
+      ],
+      "form": {
+        "pose": "basket",
+        "heightM": 1.72,
+        "dress": "hose",
+        "colours": {
+          "skin": "#b98463",
+          "hair": "#2a2420",
+          "top": "#2f4a6b",
+          "bottom": "#2b2c30",
+          "prop": "#8a6a3e",
+          "load": "#6f8f3c"
+        },
+        "coatShare": 0.25
+      },
+      "grades": {
+        "footprint": {
+          "grade": "C",
+          "reason": {
+            "en": "Standing at a basket or tub about 0.5 m across. The baskets are not measured. C.",
+            "it": "In piedi davanti a una cesta o a un mastello largo circa 0,5 m. Le ceste non sono misurate. C."
+          },
+          "sourceIds": []
+        },
+        "height": {
+          "grade": "C",
+          "reason": {
+            "en": "About 1.72 m for a man. Adults of 1997 were born from about 1930 to 1979. Italian conscripts grew from 162.4 cm in the cohort of 1854 to 174.6 cm in that of 1980, about a centimetre a decade (Arcaleni 2006). C.",
+            "it": "Circa 1,72 m per un uomo. Gli adulti del 1997 erano nati tra il 1930 e il 1979 circa. I coscritti italiani passarono dai 162,4 cm della classe del 1854 ai 174,6 cm di quella del 1980, circa un centimetro ogni dieci anni (Arcaleni 2006). C."
+          },
+          "sourceIds": [
+            "stature-conscripts"
+          ]
+        },
+        "appearance": {
+          "grade": "C",
+          "reason": {
+            "en": "Present-day workwear. No dated colour photograph of these workers has been read, so the colours are illustrative. C.",
+            "it": "Abiti da lavoro odierni. Nessuna fotografia a colori datata di questi lavoratori è stata letta, perciò i colori sono indicativi. C."
+          },
+          "sourceIds": []
+        },
+        "date": {
+          "grade": "C",
+          "reason": {
+            "en": "Produce reached the Erbaria by boat from the thirteenth century, and its bank was paved in stone in 1398 (Venicewiki); the market still trades there. No dated view of its sellers in this edition has been read. C.",
+            "it": "I prodotti arrivavano in barca all’Erbaria dal XIII secolo, e la sua riva fu lastricata in pietra nel 1398 (Venicewiki); il mercato vi si tiene ancora. Nessuna veduta datata dei suoi venditori in questa edizione è stata letta. C."
+          },
+          "sourceIds": [
+            "rialto-market"
+          ]
+        }
+      }
+    },
+    "fishmonger": {
+      "name": {
+        "en": "fishmonger",
+        "it": "pescivendolo"
+      },
+      "description": {
+        "en": "A fishmonger at the Pescaria of Rialto, standing at a tub of the day’s catch.",
+        "it": "Un pescivendolo alla Pescaria di Rialto, in piedi davanti a un mastello con il pescato del giorno."
+      },
+      "years": [
+        1332,
+        2026
+      ],
+      "form": {
+        "pose": "basket",
+        "heightM": 1.72,
+        "dress": "hose",
+        "colours": {
+          "skin": "#b98463",
+          "hair": "#2a2420",
+          "top": "#2f4a6b",
+          "bottom": "#2b2c30",
+          "prop": "#6d5a46",
+          "load": "#9aa3a8"
+        },
+        "coatShare": 0.25
+      },
+      "grades": {
+        "footprint": {
+          "grade": "C",
+          "reason": {
+            "en": "Standing at a basket or tub about 0.5 m across. The baskets are not measured. C.",
+            "it": "In piedi davanti a una cesta o a un mastello largo circa 0,5 m. Le ceste non sono misurate. C."
+          },
+          "sourceIds": []
+        },
+        "height": {
+          "grade": "C",
+          "reason": {
+            "en": "About 1.72 m for a man. Adults of 1997 were born from about 1930 to 1979. Italian conscripts grew from 162.4 cm in the cohort of 1854 to 174.6 cm in that of 1980, about a centimetre a decade (Arcaleni 2006). C.",
+            "it": "Circa 1,72 m per un uomo. Gli adulti del 1997 erano nati tra il 1930 e il 1979 circa. I coscritti italiani passarono dai 162,4 cm della classe del 1854 ai 174,6 cm di quella del 1980, circa un centimetro ogni dieci anni (Arcaleni 2006). C."
+          },
+          "sourceIds": [
+            "stature-conscripts"
+          ]
+        },
+        "appearance": {
+          "grade": "C",
+          "reason": {
+            "en": "Present-day workwear. No dated colour photograph of these workers has been read, so the colours are illustrative. C.",
+            "it": "Abiti da lavoro odierni. Nessuna fotografia a colori datata di questi lavoratori è stata letta, perciò i colori sono indicativi. C."
+          },
+          "sourceIds": []
+        },
+        "date": {
+          "grade": "C",
+          "reason": {
+            "en": "The Pescaria of Rialto is recorded from 1332, when only fishermen of San Nicolò and Poveglia over fifty, with twenty years at sea, could sell there (Tassini, after Curiosità veneziane); the market still trades there. No dated view of its sellers in this edition has been read. C.",
+            "it": "La Pescaria di Rialto è registrata dal 1332, quando potevano vendervi solo i pescatori di San Nicolò e di Poveglia sopra i cinquant’anni, con vent’anni di pesca (Tassini, da Curiosità veneziane); il mercato vi si tiene ancora. Nessuna veduta datata dei suoi venditori in questa edizione è stata letta. C."
+          },
+          "sourceIds": [
+            "pescaria",
+            "rialto-market"
+          ]
+        }
+      }
+    },
+    "cart-porter": {
+      "name": {
+        "en": "porter with a hand cart",
+        "it": "facchino con il carrello"
+      },
+      "description": {
+        "en": "A porter pushing a two-wheeled hand cart of goods over the paving. With no wheeled traffic in the city, goods go the last stretch from the boats by hand or by hand cart, lifted up and down the steps of each bridge.",
+        "it": "Un facchino che spinge sul selciato un carrello a due ruote carico di merci. Senza traffico su ruote in città, le merci fanno l’ultimo tratto dalle barche a mano o con il carrello, sollevato su e giù per i gradini di ogni ponte."
+      },
+      "years": [
+        1990,
+        2026
+      ],
+      "form": {
+        "pose": "cart",
+        "heightM": 1.72,
+        "dress": "hose",
+        "colours": {
+          "skin": "#b98463",
+          "hair": "#2a2420",
+          "top": "#2f4a6b",
+          "bottom": "#2b2c30",
+          "prop": "#5d6670",
+          "load": "#c9b48e"
+        },
+        "coatShare": 0.25
+      },
+      "grades": {
+        "footprint": {
+          "grade": "C",
+          "reason": {
+            "en": "Pushing a two-wheeled hand cart about 1.1 m long. The carts are not measured. C.",
+            "it": "Spinge un carrello a due ruote lungo circa 1,1 m. I carrelli non sono misurati. C."
+          },
+          "sourceIds": []
+        },
+        "height": {
+          "grade": "C",
+          "reason": {
+            "en": "About 1.72 m for a man. Adults of 1997 were born from about 1930 to 1979. Italian conscripts grew from 162.4 cm in the cohort of 1854 to 174.6 cm in that of 1980, about a centimetre a decade (Arcaleni 2006). C.",
+            "it": "Circa 1,72 m per un uomo. Gli adulti del 1997 erano nati tra il 1930 e il 1979 circa. I coscritti italiani passarono dai 162,4 cm della classe del 1854 ai 174,6 cm di quella del 1980, circa un centimetro ogni dieci anni (Arcaleni 2006). C."
+          },
+          "sourceIds": [
+            "stature-conscripts"
+          ]
+        },
+        "appearance": {
+          "grade": "C",
+          "reason": {
+            "en": "Present-day workwear. No dated colour photograph of these workers has been read, so the colours are illustrative. C.",
+            "it": "Abiti da lavoro odierni. Nessuna fotografia a colori datata di questi lavoratori è stata letta, perciò i colori sono indicativi. C."
+          },
+          "sourceIds": []
+        },
+        "date": {
+          "grade": "C",
+          "reason": {
+            "en": "No dated record of porters in 1997 has been read. The city has no wheeled traffic, so goods went the last stretch from the boats by hand or by hand cart, as licensed porters with numbered carts still do (La Nuova Venezia). C.",
+            "it": "Nessun documento datato sui facchini nel 1997 è stato letto. La città non ha traffico su ruote, perciò le merci facevano l’ultimo tratto dalle barche a mano o con il carrello, come fanno ancora i facchini autorizzati con i carrelli numerati (La Nuova Venezia). C."
+          },
+          "sourceIds": [
+            "porters-carts"
+          ]
+        }
+      }
+    }
+  },
+  "rules": {
+    "erbaria": {
+      "anchors": "sites",
+      "sites": [
+        {
+          "id": "erbaria",
+          "name": {
+            "en": "Erbaria, the Rialto vegetable market",
+            "it": "Erbaria, il mercato delle erbe di Rialto"
+          },
+          "coordinate": [
+            12.3348,
+            45.43895
+          ],
+          "radiusM": 18
+        }
+      ],
+      "count": [
+        2,
+        4,
+        6
+      ],
+      "mix": {
+        "vegetable-seller": 1
+      },
+      "facing": "any",
+      "position": {
+        "grade": "C",
+        "reason": {
+          "en": "In the open ground of the Erbaria, where produce came by boat from the lagoon islands and the mainland from the thirteenth century; its bank was paved in stone in 1398 (Venicewiki). The spot and the number of sellers are a working sample. C.",
+          "it": "Nello spazio libero dell’Erbaria, dove dal XIII secolo arrivavano in barca i prodotti delle isole della laguna e della terraferma; la sua riva fu lastricata in pietra nel 1398 (Venicewiki). Il punto e il numero dei venditori sono un campione indicativo. C."
+        },
+        "sourceIds": [
+          "rialto-market"
+        ]
+      }
+    },
+    "pescaria": {
+      "anchors": "sites",
+      "sites": [
+        {
+          "id": "pescaria",
+          "name": {
+            "en": "Pescaria, the Rialto fish market",
+            "it": "Pescaria, il mercato del pesce di Rialto"
+          },
+          "coordinate": [
+            12.33345,
+            45.43955
+          ],
+          "radiusM": 18
+        }
+      ],
+      "count": [
+        2,
+        4,
+        6
+      ],
+      "mix": {
+        "fishmonger": 1
+      },
+      "facing": "any",
+      "position": {
+        "grade": "C",
+        "reason": {
+          "en": "In the open ground of the Pescaria by the Grand Canal, the fish market recorded at Rialto from 1332 and later moved north towards the butchers’ market (Venicewiki, Tassini). The spot and the number of sellers are a working sample. C.",
+          "it": "Nello spazio libero della Pescaria sul Canal Grande, il mercato del pesce registrato a Rialto dal 1332 e poi spostato verso nord, presso la Beccaria (Venicewiki, Tassini). Il punto e il numero dei venditori sono un campione indicativo. C."
+        },
+        "sourceIds": [
+          "rialto-market",
+          "pescaria"
+        ]
+      }
+    },
+    "carts": {
+      "anchors": "sites",
+      "sites": [
+        {
+          "id": "ruga-rialto",
+          "name": {
+            "en": "Campo San Giacomo di Rialto and the Ruga",
+            "it": "Campo San Giacomo di Rialto e la Ruga"
+          },
+          "coordinate": [
+            12.33513,
+            45.4388
+          ],
+          "radiusM": 16
+        },
+        {
+          "id": "riva-del-vin",
+          "name": {
+            "en": "Riva del Vin",
+            "it": "Riva del Vin"
+          },
+          "coordinate": [
+            12.33455,
+            45.4375
+          ],
+          "radiusM": 14
+        },
+        {
+          "id": "riva-de-l-ogio",
+          "name": {
+            "en": "Riva de l’Ogio",
+            "it": "Riva de l’Ogio"
+          },
+          "coordinate": [
+            12.33341,
+            45.44014
+          ],
+          "radiusM": 14
+        }
+      ],
+      "count": [
+        1,
+        2,
+        3
+      ],
+      "mix": {
+        "cart-porter": 1
+      },
+      "facing": "any",
+      "position": {
+        "grade": "C",
+        "reason": {
+          "en": "At Rialto, where the market’s goods come ashore and go on by cart. The spot and the number are a working sample. C.",
+          "it": "A Rialto, dove le merci del mercato scendono a riva e proseguono con il carrello. Il punto e il numero sono un campione indicativo. C."
+        },
+        "sourceIds": [
+          "porters-carts"
+        ]
+      }
+    }
+  },
+  "figures": [],
+  "exclusions": [
+    {
+      "reason": {
+        "en": "The layer draws a sample of the people at work in the open, where a source places the work. It is not a count of the crowd or of the population, and it leaves out work done indoors and the people simply passing by.",
+        "it": "Lo strato disegna un campione delle persone al lavoro all’aperto, dove una fonte colloca il lavoro. Non è un conteggio della folla né della popolazione, e lascia fuori il lavoro al chiuso e chi semplicemente passa."
+      }
+    },
+    {
+      "reason": {
+        "en": "The people aboard boats, rowing or poling, belong to the boats of the edition and are not drawn here.",
+        "it": "Le persone a bordo delle barche, ai remi o alla pertica, appartengono alle barche dell’edizione e non sono disegnate qui."
+      }
+    }
+  ]
+}

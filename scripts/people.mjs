@@ -317,10 +317,16 @@ export function placePeople(record, { open, wells, plots }) {
             if (inside && clear(x, y, reach)) spot = [x, y]
           }
         } else {
-          // Rings out from the anchor, each started at a seeded angle; a wellhead's people stand beyond its step.
-          const start = rule.anchors === 'wellheads' ? campoFixtureForms.wellhead.step[0] / 2 + reach + 0.2 : 0
+          // Rings out from a seeded distance, each started at a seeded angle, then back in towards the anchor, so the
+          // people of a site spread over it; a wellhead's people stand just beyond its step.
+          const near = rule.anchors === 'wellheads' ? campoFixtureForms.wellhead.step[0] / 2 + reach + 0.2 : 0
+          const start = near + Math.floor(unitHash(key + 'start') * (rule.anchors === 'wellheads' ? 3 : 0.7 * anchor.radius) * 2) / 2
+          const radii = []
+          for (let radius = start; radius <= anchor.radius; radius += 0.5) radii.push(radius)
+          for (let radius = start - 0.5; radius >= near; radius -= 0.5) radii.push(radius)
           const turn = unitHash(key + 'angle') * 2 * Math.PI
-          for (let radius = start; radius <= anchor.radius && !spot; radius += 0.5) {
+          for (const radius of radii) {
+            if (spot) break
             const steps = radius ? Math.max(8, Math.ceil(2 * Math.PI * radius / 0.75)) : 1
             for (let s = 0; s < steps && !spot; s++) {
               const angle = turn + 2 * Math.PI * s / steps
