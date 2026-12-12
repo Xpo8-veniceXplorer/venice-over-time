@@ -132,6 +132,44 @@ test('the stock summary counts the stock’s own grades, and a type only OpenStr
   assert.deepEqual(typed.filter((/** @type {any} */ item) => item.properties.grades.appearance !== 'C').map((/** @type {any} */ item) => item.properties.id), [])
 })
 
+test('named Lido buildings take their dated heights Today, and roof-only outlines grade appearance D', () => {
+  /** @param {string} id */
+  const wall = id => stock.find((/** @type {any} */ item) => item.properties.id === id)?.properties
+  // The Excelsior and the Des Bains in place of a LiDAR proxy of a low part, the Hungaria in place of OpenStreetMap's
+  // four storeys and Malamocco's bell tower in place of the storey rule (lido-today-independent.json).
+  const dated = {
+    'island-ctrn-c44d9675-c3ae-474c-b8fb-2f3f8648a818': [18.6, ['baedeker-1913-hotels', 'nicoletto-2024']],
+    'island-ctrn-31ff4c39-5c7a-4b2e-a5ab-ff13da9b0345': [18.6, ['nicoletto-2024', 'osm-islands-2026-12-11']],
+    'island-ctrn-8d90cdac-66cf-41e8-9529-b75a78ca3f83': [20, ['nicoletto-2024', 'osm-islands-2026-12-11']],
+    'island-ctrn-945ceb48-5b36-4797-9227-8d904d93b01f': [19, ['levi-1890']],
+  }
+  for (const [id, [metres, sources]] of Object.entries(dated)) {
+    const props = wall(id)
+    assert.deepEqual([props.height, props.method, props.grades.height], [metres, 'dated-height', 'C'], id)
+    assert.deepEqual(props.heightSources.map((/** @type {any} */ source) => source.id), sources, id)
+    assert.ok(props.heightNote.en && props.heightNote.it && props.heightNote.en !== props.heightNote.it, id)
+  }
+  assert.deepEqual(stock.filter((/** @type {any} */ item) => item.properties.method === 'dated-height')
+    .map((/** @type {any} */ item) => item.properties.id).sort(), Object.keys(dated).sort())
+  // An open roof such as Burano's waterbus-stop shelter is drawn as a closed pavilion, so its appearance is D.
+  const burano = wall('island-ctrn-d4ffcd2c-af5d-4bed-8006-bc0d9fe024ae')
+  assert.deepEqual([burano.openRoof, burano.kind, burano.grades.appearance], [true, 'small', 'D'])
+  const open = stock.filter((/** @type {any} */ item) => item.properties.openRoof)
+  assert.deepEqual(open.filter((/** @type {any} */ item) => item.properties.grades.appearance !== 'D' || item.properties.kind !== 'small'), [])
+  /** @type {Record<string, number>} */
+  const byArea = {}
+  for (const item of open) byArea[item.properties.area] = (byArea[item.properties.area] ?? 0) + 1
+  assert.deepEqual(byArea, { murano: 15, 'burano-torcello': 13, 'sant-erasmo': 2, lido: 4, 'minor-islands': 2 })
+  // The summary counts the stock's own height methods.
+  const summary = read('research/data/period-city/island-stock-summary.json')
+  for (const id of islandIds) {
+    /** @type {Record<string, number>} */
+    const tally = {}
+    for (const item of stock.filter((/** @type {any} */ item) => item.properties.area === id)) tally[item.properties.method] = (tally[item.properties.method] ?? 0) + 1
+    assert.deepEqual(tally, summary.areas[id].byHeightMethod, id)
+  }
+})
+
 test('every island review camera opens inside the model, and each orbit circles its landmark’s footprint', () => {
   for (const id of islandIds) {
     for (const approach of ['overview', 'boundary']) assert.ok(insideModel(districtCamera(id, approach).center), `${id} ${approach}`)
