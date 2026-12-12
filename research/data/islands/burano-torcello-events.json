@@ -85,10 +85,10 @@
     {
       "id": "bt-burano-campanile-1703",
       "label": {
-        "en": "Bell tower of San Martino, Burano",
-        "it": "Campanile di San Martino, Burano"
+        "en": "Bell tower of San Martino, Burano, restored",
+        "it": "Campanile di San Martino, Burano, restauro"
       },
-      "kind": "construction",
+      "kind": "restoration",
       "earliest": "1703",
       "latest": "1714",
       "location": [
@@ -97,16 +97,17 @@
       ],
       "placement": "standing",
       "osm": "https://www.openstreetmap.org/way/176657615",
-      "primary": "https://it.wikipedia.org/wiki/Chiesa_di_San_Martino_(Venezia,_Burano)",
+      "primary": "https://w3id.org/arco/resource/ArchitecturalOrLandscapeHeritage/0500242651",
       "sources": [
+        "https://w3id.org/arco/resource/ArchitecturalOrLandscapeHeritage/0500242651",
         "https://it.wikipedia.org/wiki/Chiesa_di_San_Martino_(Venezia,_Burano)",
         "https://www.patriarcatovenezia.it/ufficio-amministrativo/wp-content/uploads/sites/8/2023/08/scheda-di-proposta-progettuale-249.pdf",
         "https://associazionegeotecnica.it/wp-content/uploads/2011/04/rig_1971_4_255.pdf"
       ],
       "grade": "C",
       "note": {
-        "en": "Wikipedia dates the tower 1703–1714 and attributes it to Andrea Tirali; the 2023 Patriarchate report says it was built in the 18th century; Marra (1970) calls it 16th-century, about 53 m high on a footing of 7.50 × 7.50 m. Brick, square, 6.20 m at the base and 53 m high according to the report and Wikipedia: rusticated base about 3 m high, shaft with pilasters, belfry with two round-arched openings on each side under Istrian stone pediments, brick spire. Height C until checked against the LiDAR surface, which can make it A in Today.",
-        "it": "Wikipedia data la torre al 1703–1714 e la attribuisce ad Andrea Tirali; la relazione del Patriarcato del 2023 la dice edificata nel Settecento; Marra (1970) la chiama cinquecentesca, alta circa 53 m su una fondazione di 7,50 × 7,50 m. In mattoni, a pianta quadrata, 6,20 m di lato alla base e 53 m di altezza secondo la relazione e Wikipedia: basamento bugnato alto circa 3 m, canna a lesene, cella con due aperture ad arco a tutto sesto per lato sotto timpani in pietra d'Istria, cuspide in mattoni. Altezza C finché non è verificata sulla superficie LiDAR, che può renderla A in Today."
+        "en": "The heritage catalogue (ICCD 0500242651, after De Biasi 1994, p. 119) dates the tower's construction to about the first half of the 17th century and its restoration to 1703–1714; its top-level date gives only the restoration. Wikipedia's 1703–1714, with an attribution to Andrea Tirali, is that restoration range. The 2023 Patriarchate report calls the tower 18th-century and Marra (1970) 16th-century, about 53 m high on a footing of 7.50 × 7.50 m. Brick, square, 6.20 m at the base and 53 m high according to the report and Wikipedia: rusticated base about 3 m high, shaft with pilasters, belfry with two round-arched openings on each side under Istrian stone pediments, brick spire. Height C until checked against the LiDAR surface, which can make it A in Today.",
+        "it": "Il catalogo dei beni culturali (ICCD 0500242651, da De Biasi 1994, p. 119) data la costruzione della torre alla prima metà circa del Seicento e il restauro al 1703–1714; il campo data generale riporta solo il restauro. Il 1703–1714 di Wikipedia, con l'attribuzione ad Andrea Tirali, è quell'intervallo di restauro. La relazione del Patriarcato del 2023 dice la torre settecentesca e Marra (1970) cinquecentesca, alta circa 53 m su una fondazione di 7,50 × 7,50 m. In mattoni, a pianta quadrata, 6,20 m di lato alla base e 53 m di altezza secondo la relazione e Wikipedia: basamento bugnato alto circa 3 m, canna a lesene, cella con due aperture ad arco a tutto sesto per lato sotto timpani in pietra d'Istria, cuspide in mattoni. Altezza C finché non è verificata sulla superficie LiDAR, che può renderla A in Today."
       }
     },
     {

@@ -1043,13 +1043,15 @@ body:has(#reader:target) #app {
 #tools .icon {
   width: 17px;
 }
-#tools #split-today {
+#tools #split-today,
+#tools #people-toggle {
   width: 38px;
   border-radius: 8px;
   background: white;
   box-shadow: var(--shadow);
 }
-#tools #split-today[aria-pressed='true'] {
+#tools #split-today[aria-pressed='true'],
+#tools #people-toggle[aria-pressed='true'] {
   background: var(--brick);
   color: #fff;
 }
@@ -1640,7 +1642,8 @@ dialog input {
     width: 40px;
     height: 40px;
   }
-  #tools #split-today {
+  #tools #split-today,
+  #tools #people-toggle {
     width: 40px;
     height: 40px;
   }

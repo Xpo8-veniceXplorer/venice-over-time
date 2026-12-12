@@ -1,0 +1,881 @@
+{
+  "area": "murano",
+  "edition": "today",
+  "key": "murano/today",
+  "stage": "independent",
+  "status": "passed",
+  "reviewer": "Independent final review · Murano (Claude Opus 5.5)",
+  "date": "2026-12-12",
+  "note": {
+    "en": "Passed. The 12 sampled outlines match the 2010 survey layer and carry the island stock’s grades with their reasons. Santi Maria e Donato, its bell tower and the stone lighthouse stand as models, and the stock outlines they replace are not drawn.",
+    "it": "Approvato. Le 12 sagome estratte corrispondono allo strato del rilievo del 2010 e portano i gradi dello stock insulare con le loro ragioni. I Santi Maria e Donato, il campanile e il faro in pietra sono modelli, e le sagome dello stock che sostituiscono non sono disegnate."
+  },
+  "record": "/reviews/district-audits/murano-today-independent.json",
+  "reviewedHead": "adf427dcb53ecbbfe84df50d80750e6cc2eb82f6",
+  "bakedHead": "8ec876fa0886535b861bd61f6c371e60a778aaaa",
+  "method": {
+    "en": "One independent pass on the pinned head after its last re-bake. Decoded the z16 wall tiles at slot 7, kept the features with island_area murano, deduplicated them by building_id and separated the ordinary walls from the five named and dated outlines. Took the first 12 ordinary IDs in the SHA-256 order of auditPlan with run ID murano/today/adf427dcb. Read each card through featureEvidence and the reader’s feature card in English and Italian. Checked each attribute of the sample, the detailed site, the named walls, the dated surfaces and the event decisions against the dated input, the event list, the register and the cited sources, among them Corner (1758), Rahtgens (1903), the MUVE dossier, Wikipedia and the woodcut photograph. Viewed the fixed overview, the crossing and the three landmark orbits, with close views, in a local production build in headless Chromium.",
+    "it": "Un solo passaggio indipendente sulla revisione fissata, dopo l’ultima rigenerazione. Sono stati decodificati i muri z16 alla posizione 7, tenuti gli elementi con island_area murano, eliminati i duplicati per building_id e separati i muri ordinari dalle cinque sagome nominate e datate. Sono stati presi i primi 12 ID ordinari nell’ordine SHA-256 di auditPlan con l’identificativo murano/today/adf427dcb. Ogni scheda è stata letta con featureEvidence e nella scheda del lettore in inglese e in italiano. Ogni attributo del campione, del sito di dettaglio, dei muri nominati, delle superfici datate e delle decisioni sugli eventi è stato verificato sui dati datati, sull’elenco degli eventi, sul registro e sulle fonti citate, fra cui Corner (1758), Rahtgens (1903), il dossier MUVE, Wikipedia e la fotografia della xilografia. Le viste fisse d’insieme, di attraversamento e le tre orbite del monumento, con viste ravvicinate, sono state verificate in una build di produzione locale con Chromium headless."
+  },
+  "sample": {
+    "run": "murano/today/adf427dcb",
+    "population": 1242,
+    "walls": 1242,
+    "ordinary": [
+      "island-ctrn-e5ad9b4a-df72-4fef-8214-a9f5b648c978",
+      "island-ctrn-996b7112-ebe9-42c4-aa13-d6a6e92f8eef",
+      "island-ctrn-e6418a77-c722-4eeb-902c-4172c1cbed9e",
+      "island-ctrn-1c8f176e-f4d5-4927-b899-042742ffc250",
+      "island-ctrn-0487a754-adef-42fa-bf47-4df3b63d5fba",
+      "island-ctrn-0a0d0d6c-d9ae-4e88-ba8c-b9e80e1fcb40",
+      "island-ctrn-e38e6d77-4951-4cd7-8ec4-7ca2b734330a",
+      "island-ctrn-9184a585-ec83-4ff3-a13d-2426d5e54591",
+      "island-ctrn-aa995797-e4f5-4702-b503-3bb90be6f1b4",
+      "island-ctrn-ae78a00d-20f7-4a22-9e17-02a68ecf18c6",
+      "island-ctrn-7de8d574-76bf-4d91-be38-451440bc5709",
+      "island-ctrn-de7eec89-afff-482e-8587-d775151a3c8d"
+    ],
+    "inventoryComplete": true,
+    "mandatory": [
+      "murano-donato",
+      "murano-donato-campanile",
+      "murano-lighthouse",
+      "lighthouse-stone",
+      "sacca-serenella-bridge"
+    ]
+  },
+  "audit": {
+    "attributesChecked": 92,
+    "failed": 0,
+    "failureRate": 0,
+    "threshold": 0.02,
+    "countMethod": {
+      "en": "Six attributes for each sampled ordinary wall, named wall, detailed-site model and dated surface, N included, and one date attribute for each event decision.",
+      "it": "Sei attributi per ogni muro ordinario estratto, muro nominato, modello del sito di dettaglio e superficie datata, N compreso, e un attributo di data per ogni decisione su un evento."
+    },
+    "ordinaryAttributesChecked": 72,
+    "ordinaryAttributeFailures": 0,
+    "ordinaryEvidenceId": [
+      "i7",
+      "i1",
+      "i2",
+      "i3",
+      "i5",
+      "i4"
+    ],
+    "ordinaryGrades": {
+      "position": "C",
+      "footprint": "B",
+      "height": "D",
+      "roof": "C",
+      "appearance": "C",
+      "date": "C"
+    },
+    "ordinaryGradeCounts": {
+      "position": {
+        "C": 12
+      },
+      "footprint": {
+        "B": 12
+      },
+      "height": {
+        "D": 12
+      },
+      "roof": {
+        "C": 12
+      },
+      "appearance": {
+        "C": 10,
+        "D": 2
+      },
+      "date": {
+        "C": 12
+      }
+    },
+    "ordinarySourceIds": {
+      "position": [
+        "osm-islands-2026-12-11",
+        "veneto-edifici-2010"
+      ],
+      "footprint": [
+        "osm-islands-2026-12-11",
+        "veneto-edifici-2010"
+      ],
+      "height": [
+        "mase-lidar-2008",
+        "trincanato-housing"
+      ],
+      "roof": [
+        "osm-islands-2026-12-11"
+      ],
+      "appearance": [
+        "osm-islands-2026-12-11"
+      ],
+      "date": [
+        "osm-islands-2026-12-11",
+        "veneto-edifici-2010"
+      ]
+    },
+    "ordinaryEvidence": [
+      {
+        "id": "island-ctrn-e5ad9b4a-df72-4fef-8214-a9f5b648c978",
+        "heightMeters": 2.76,
+        "baseMeters": 0,
+        "centre": [
+          12.349471,
+          45.455719
+        ],
+        "grades": "CBDCCC",
+        "evidenceId": "i7",
+        "heightMethod": "lagoon-type-median"
+      },
+      {
+        "id": "island-ctrn-996b7112-ebe9-42c4-aa13-d6a6e92f8eef",
+        "heightMeters": 9.3,
+        "baseMeters": 0,
+        "centre": [
+          12.353409,
+          45.457174
+        ],
+        "grades": "CBDCCC",
+        "evidenceId": "i1",
+        "heightMethod": "storey-rule"
+      },
+      {
+        "id": "island-ctrn-e6418a77-c722-4eeb-902c-4172c1cbed9e",
+        "heightMeters": 2.76,
+        "baseMeters": 0,
+        "centre": [
+          12.348496,
+          45.459334
+        ],
+        "grades": "CBDCDC",
+        "evidenceId": "i2",
+        "heightMethod": "lagoon-type-median"
+      },
+      {
+        "id": "island-ctrn-1c8f176e-f4d5-4927-b899-042742ffc250",
+        "heightMeters": 12.4,
+        "baseMeters": 0,
+        "centre": [
+          12.347909,
+          45.453302
+        ],
+        "grades": "CBDCCC",
+        "evidenceId": "i3",
+        "heightMethod": "storey-rule"
+      },
+      {
+        "id": "island-ctrn-0487a754-adef-42fa-bf47-4df3b63d5fba",
+        "heightMeters": 4.06,
+        "baseMeters": 0,
+        "centre": [
+          12.357192,
+          45.454805
+        ],
+        "grades": "CBDCCC",
+        "evidenceId": "i2",
+        "heightMethod": "lagoon-type-median"
+      },
+      {
+        "id": "island-ctrn-0a0d0d6c-d9ae-4e88-ba8c-b9e80e1fcb40",
+        "heightMeters": 4.06,
+        "baseMeters": 0,
+        "centre": [
+          12.354025,
+          45.456537
+        ],
+        "grades": "CBDCCC",
+        "evidenceId": "i7",
+        "heightMethod": "lagoon-type-median"
+      },
+      {
+        "id": "island-ctrn-e38e6d77-4951-4cd7-8ec4-7ca2b734330a",
+        "heightMeters": 4.06,
+        "baseMeters": 0,
+        "centre": [
+          12.344418,
+          45.456459
+        ],
+        "grades": "CBDCCC",
+        "evidenceId": "i7",
+        "heightMethod": "lagoon-type-median"
+      },
+      {
+        "id": "island-ctrn-9184a585-ec83-4ff3-a13d-2426d5e54591",
+        "heightMeters": 9.3,
+        "baseMeters": 0,
+        "centre": [
+          12.34819,
+          45.451939
+        ],
+        "grades": "CBDCDC",
+        "evidenceId": "i5",
+        "heightMethod": "storey-rule"
+      },
+      {
+        "id": "island-ctrn-aa995797-e4f5-4702-b503-3bb90be6f1b4",
+        "heightMeters": 9.3,
+        "baseMeters": 0,
+        "centre": [
+          12.347319,
+          45.455529
+        ],
+        "grades": "CBDCCC",
+        "evidenceId": "i1",
+        "heightMethod": "storey-rule"
+      },
+      {
+        "id": "island-ctrn-ae78a00d-20f7-4a22-9e17-02a68ecf18c6",
+        "heightMeters": 12.4,
+        "baseMeters": 0,
+        "centre": [
+          12.352255,
+          45.455298
+        ],
+        "grades": "CBDCCC",
+        "evidenceId": "i3",
+        "heightMethod": "storey-rule"
+      },
+      {
+        "id": "island-ctrn-7de8d574-76bf-4d91-be38-451440bc5709",
+        "heightMeters": 4.06,
+        "baseMeters": 0,
+        "centre": [
+          12.360572,
+          45.458146
+        ],
+        "grades": "CBDCCC",
+        "evidenceId": "i2",
+        "heightMethod": "lagoon-type-median"
+      },
+      {
+        "id": "island-ctrn-de7eec89-afff-482e-8587-d775151a3c8d",
+        "heightMeters": 12.4,
+        "baseMeters": 0,
+        "centre": [
+          12.355415,
+          45.457893
+        ],
+        "grades": "CBDCCC",
+        "evidenceId": "i4",
+        "heightMethod": "storey-rule"
+      }
+    ],
+    "landmarkModels": [
+      {
+        "id": "murano-donato",
+        "note": {
+          "en": "The restored form is carried from Rahtgens’ survey at C on the 2010 survey outline. The stock outline of the church is replaced by the model.",
+          "it": "La forma restaurata è riportata dal rilievo di Rahtgens a C sulla sagoma rilevata nel 2010. La sagoma dello stock della chiesa è sostituita dal modello."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "C",
+          "roof": "C",
+          "appearance": "C",
+          "date": "C"
+        },
+        "sourceIds": {
+          "position": [
+            "edifici-veneto-murano",
+            "osm-donato-outline"
+          ],
+          "footprint": [
+            "edifici-veneto-murano",
+            "rahtgens-san-donato-1903",
+            "ruskin-donato-apse"
+          ],
+          "height": [
+            "rahtgens-san-donato-1903"
+          ],
+          "roof": [
+            "rahtgens-san-donato-1903"
+          ],
+          "appearance": [
+            "ruskin-donato-apse",
+            "rahtgens-san-donato-1903"
+          ],
+          "date": [
+            "rahtgens-san-donato-1903"
+          ]
+        }
+      },
+      {
+        "id": "murano-donato-campanile",
+        "note": {
+          "en": "The survey outline and Rahtgens support the position 8.5 m off the church’s south-west corner and the 45 m total, carried at C. Rahtgens assigns the cube to the sixteenth century, probably the repair of 1536, and records the new roof of 1837; the earlier pyramid is inferred. The clock of 1673 is not drawn.",
+          "it": "La sagoma rilevata e Rahtgens sostengono la posizione a 8,5 m dall’angolo sud-ovest della chiesa e l’altezza totale di 45 m, riportata a C. Rahtgens attribuisce il dado al Cinquecento, probabilmente al restauro del 1536, e registra il nuovo tetto del 1837; la piramide precedente è dedotta. L’orologio del 1673 non è disegnato."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "C",
+          "roof": "C",
+          "appearance": "C",
+          "date": "C"
+        },
+        "sourceIds": {
+          "position": [
+            "edifici-veneto-murano",
+            "rahtgens-san-donato-1903"
+          ],
+          "footprint": [
+            "edifici-veneto-murano",
+            "rahtgens-san-donato-1903"
+          ],
+          "height": [
+            "rahtgens-san-donato-1903"
+          ],
+          "roof": [
+            "rahtgens-san-donato-1903"
+          ],
+          "appearance": [
+            "rahtgens-san-donato-1903"
+          ],
+          "date": [
+            "rahtgens-san-donato-1903"
+          ]
+        }
+      },
+      {
+        "id": "murano-lighthouse",
+        "note": {
+          "en": "The 2010 survey outline places the round tower. Wikipedia gives 35 m, Istrian stone, two black bands and a glass lantern without a survey, so height, roof and appearance are C. Wikipedia has it working in 1934 and the regional record dates it 1936, so the date is C. The iron tower of 1912 is held.",
+          "it": "La sagoma rilevata nel 2010 colloca la torre rotonda. Wikipedia indica 35 m, pietra d’Istria, due fasce nere e una lanterna di vetro senza un rilievo, perciò altezza, tetto e aspetto sono C. Wikipedia la dice in funzione nel 1934 e la scheda regionale la data al 1936, perciò la data è C. La torre in ferro del 1912 è tenuta in sospeso."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "C",
+          "roof": "C",
+          "appearance": "C",
+          "date": "C"
+        },
+        "sourceIds": {
+          "position": [
+            "edifici-veneto-murano",
+            "faro-di-murano-wikipedia"
+          ],
+          "footprint": [
+            "edifici-veneto-murano"
+          ],
+          "height": [
+            "faro-di-murano-wikipedia"
+          ],
+          "roof": [
+            "faro-di-murano-wikipedia"
+          ],
+          "appearance": [
+            "faro-di-murano-wikipedia"
+          ],
+          "date": [
+            "faro-di-murano-wikipedia",
+            "bur-faro-murano"
+          ]
+        }
+      }
+    ],
+    "namedStockWalls": [],
+    "datedSurfaces": [],
+    "eventDecisions": [
+      {
+        "id": "lighthouse-stone",
+        "note": {
+          "en": "Working in 1934 (Wikipedia) and dated 1936 by the regional record. The model stands from 1997.",
+          "it": "In funzione nel 1934 (Wikipedia) e datato 1936 dalla scheda regionale. Il modello è presente dal 1997."
+        },
+        "treatment": "drawn",
+        "sources": [
+          "https://it.wikipedia.org/wiki/Faro_di_Murano"
+        ]
+      },
+      {
+        "id": "sacca-serenella-bridge",
+        "note": {
+          "en": "Finished by 2004 (Insula). Today it is part of the modern base map, not of the island stock.",
+          "it": "Finito entro il 2004 (Insula). Oggi fa parte della base moderna, non dello stock insulare."
+        },
+        "treatment": "basemap",
+        "sources": [
+          "https://www.insula.it/images/pdf/resource/_imgpdf/1214.pdf"
+        ]
+      }
+    ]
+  },
+  "failures": [],
+  "observations": [],
+  "nits": [
+    {
+      "en": "The island bake note says appearance is C where OpenStreetMap types the building. The stock script gives C to any survey outline inside an OpenStreetMap outline, and the card says the type may come from the outline’s size.",
+      "it": "La nota della generazione insulare dice che l’aspetto è C dove OpenStreetMap tipizza l’edificio. Lo script dello stock dà C a ogni sagoma del rilievo contenuta in una sagoma OpenStreetMap, e la scheda dice che il tipo può derivare dalle dimensioni della sagoma."
+    }
+  ],
+  "visual": {
+    "browser": "Headless Chromium 159.0.8154.6",
+    "viewport": {
+      "width": 1280,
+      "height": 800
+    },
+    "editionSlot": 7,
+    "fixedCameras": [
+      {
+        "approach": "overview",
+        "camera": {
+          "center": [
+            12.353,
+            45.4575
+          ],
+          "zoom": 14.7,
+          "bearing": 0,
+          "pitch": 35
+        },
+        "file": "murano-today-overview.jpg"
+      },
+      {
+        "approach": "crossing",
+        "camera": {
+          "center": [
+            12.3455,
+            45.449
+          ],
+          "zoom": 15.4,
+          "bearing": 20,
+          "pitch": 60
+        },
+        "file": "murano-today-boundary.jpg"
+      },
+      {
+        "approach": "landmark orbit 1",
+        "camera": {
+          "center": [
+            12.35717,
+            45.45749
+          ],
+          "zoom": 17.3,
+          "pitch": 58,
+          "bearing": 300
+        },
+        "file": "murano-today-orbit-1.jpg"
+      },
+      {
+        "approach": "landmark orbit 2",
+        "camera": {
+          "center": [
+            12.35717,
+            45.45749
+          ],
+          "zoom": 17.3,
+          "pitch": 58,
+          "bearing": 60
+        },
+        "file": "murano-today-orbit-2.jpg"
+      },
+      {
+        "approach": "landmark orbit 3",
+        "camera": {
+          "center": [
+            12.35717,
+            45.45749
+          ],
+          "zoom": 17.3,
+          "pitch": 58,
+          "bearing": 180
+        },
+        "file": "murano-today-orbit-3.jpg"
+      }
+    ],
+    "additionalViews": [
+      "murano-today-close-santa-chiara.jpg",
+      "murano-today-close-sacche.jpg"
+    ],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "httpErrors": [],
+    "note": {
+      "en": "Survey outlines fill the island and both Sacche are made ground. The church, the bell tower and the lighthouse stand as models with no stock outline beneath them.",
+      "it": "Le sagome del rilievo riempiono l’isola ed entrambe le sacche sono terreno di riporto. La chiesa, il campanile e il faro sono modelli senza sagome dello stock sottostanti."
+    }
+  },
+  "sources": {
+    "registers": [
+      "research/directory/sources/islands-murano.json",
+      "research/notes/registers/islands-murano.md",
+      "research/notes/registers/murano-catalogue-buildings.md",
+      "research/notes/registers/gaps-cartography-murano.md",
+      "research/data/islands/murano-events.json",
+      "research/notes/city/islands-murano.md"
+    ],
+    "check": {
+      "en": "Read Corner pp. 648–649 on Santa Chiara, Rahtgens on the annexes, the restoration and the bell tower, with the sketch of the woodcut on p. 94, the MUVE dossier on Palazzo Giustinian, the Wikipedia pages cited and the woodcut photograph of Murano. Compared the CTR readings of 1994 and the island stock records for the 1997 and Today samples. Nothing read on the Austrian island sheets was used.",
+      "it": "Letti Corner pp. 648–649 su Santa Chiara, Rahtgens sugli annessi, sul restauro e sul campanile, con lo schizzo della xilografia a p. 94, il dossier MUVE su Palazzo Giustinian, le pagine di Wikipedia citate e la fotografia della xilografia di Murano. Confrontate le letture CTR del 1994 e i dati dello stock insulare per i campioni del 1997 e di Oggi. Non si è usato nulla di quanto letto sui fogli austriaci delle isole."
+    }
+  },
+  "registryEntry": {
+    "status": "passed",
+    "reviewer": "Independent final review · Murano (Claude Opus 5.5)",
+    "date": "2026-12-12",
+    "note": {
+      "en": "Passed. The 12 sampled outlines match the 2010 survey layer and carry the island stock’s grades with their reasons. Santi Maria e Donato, its bell tower and the stone lighthouse stand as models, and the stock outlines they replace are not drawn.",
+      "it": "Approvato. Le 12 sagome estratte corrispondono allo strato del rilievo del 2010 e portano i gradi dello stock insulare con le loro ragioni. I Santi Maria e Donato, il campanile e il faro in pietra sono modelli, e le sagome dello stock che sostituiscono non sono disegnate."
+    },
+    "record": "/reviews/district-audits/murano-today-independent.json"
+  },
+  "rechecks": [
+    {
+      "run": "murano-today-recheck-134d5e6c",
+      "round": 2,
+      "date": "2026-12-12",
+      "reviewer": "Independent final re-check · Murano (Claude Opus 5.5)",
+      "reviewedHead": "134d5e6c42ee08fab85c3b0b5b8856efd9b8bd00",
+      "previousHead": "adf427dcb53ecbbfe84df50d80750e6cc2eb82f6",
+      "bakedHead": "068840ddd9d5971b452f5dfef6ce586cb6f37fc5",
+      "commitsReviewed": [
+        "fd03029ee",
+        "7c6224fbe",
+        "cf21a0856",
+        "068840ddd"
+      ],
+      "status": "passed",
+      "method": {
+        "en": "Re-check of the changes since the review of adf427dcb only, under the plan’s rule to fix what failed, not the batch: no fresh sample, and the rest of the earlier sample stands. I decoded every Murano wall, roof and ridge feature (island_area murano, 3,244 building IDs) from the z16 tiles of adf427dcb and of 134d5e6c4, whose last re-bake is 068840ddd, and compared them tile by tile, geometry and properties. The only differences are the Today appearance regrade, Santa Chiara’s run split at 1500, and evidence IDs renumbered by the re-bake, whose records are identical except those the fixes rewrote. I built the models of Santi Maria e Donato, its bell tower and the lighthouse for every edition from 1500 to Today at both heads in Node, in the full and the overview builds: only the 1500 bell tower differs. I read each changed card through featureEvidence and the reader’s featureCard in English and Italian and checked it against its sources: Rahtgens (1903, pp. 92–95 and figs. 96–99 of the Internet Archive scan), Corner (1758, p. 649), the Museo del Vetro dossier and OpenStreetMap. I opened a local production build in headless Chromium for the tower.",
+        "it": "Riverifica delle sole modifiche successive alla verifica di adf427dcb, secondo la regola del piano di correggere ciò che non ha superato la verifica e non l’intero lotto: nessun nuovo campione, e il resto del campione precedente resta valido. Ho decodificato tutti gli elementi di muro, tetto e colmo di Murano (island_area murano, 3.244 identificativi di edificio) dai tasselli z16 di adf427dcb e di 134d5e6c4, la cui ultima rigenerazione è 068840ddd, e li ho confrontati tassello per tassello, geometria e proprietà. Le sole differenze sono la rivalutazione dell’aspetto di Oggi, la divisione del tratto di Santa Chiara al 1500 e gli identificativi di evidenza rinumerati dalla rigenerazione, i cui record sono identici salvo quelli riscritti dalle correzioni. Ho costruito in Node i modelli dei Santi Maria e Donato, del campanile e del faro per ogni edizione dal 1500 a Oggi a entrambi i commit, nella build completa e in quella di panoramica: differisce solo il campanile del 1500. Ho letto ogni scheda modificata con featureEvidence e con featureCard del lettore in inglese e in italiano e l’ho confrontata con le sue fonti: Rahtgens (1903, pp. 92–95 e figg. 96–99 della scansione dell’Internet Archive), Corner (1758, p. 649), il dossier del Museo del Vetro e OpenStreetMap. Ho aperto una build di produzione locale in Chromium headless per il campanile."
+      },
+      "results": [
+        {
+          "feature": "the 12 sampled walls of murano/today/adf427dcb",
+          "attribute": "appearance",
+          "decision": "pass",
+          "measurements": {
+            "osmRead": "OpenStreetMap API 0.6, 12 December 2026, multipolygon buildings assembled",
+            "walls": [
+              {
+                "id": "island-ctrn-e5ad9b4a-df72-4fef-8214-a9f5b648c978",
+                "typing": "way 142024075, building=hut, IoU 0.543",
+                "grade": "C to C"
+              },
+              {
+                "id": "island-ctrn-996b7112-ebe9-42c4-aa13-d6a6e92f8eef",
+                "typing": "way 383404160, building=yes, IoU 0.858",
+                "grade": "C to D"
+              },
+              {
+                "id": "island-ctrn-e6418a77-c722-4eeb-902c-4172c1cbed9e",
+                "typing": "no outline",
+                "grade": "D to D"
+              },
+              {
+                "id": "island-ctrn-1c8f176e-f4d5-4927-b899-042742ffc250",
+                "typing": "inside relation 1922550, building=yes",
+                "grade": "C to D"
+              },
+              {
+                "id": "island-ctrn-0487a754-adef-42fa-bf47-4df3b63d5fba",
+                "typing": "inside relation 1922522, building=industrial",
+                "grade": "C to C"
+              },
+              {
+                "id": "island-ctrn-0a0d0d6c-d9ae-4e88-ba8c-b9e80e1fcb40",
+                "typing": "way 142022999, building=industrial, IoU 0.784",
+                "grade": "C to C"
+              },
+              {
+                "id": "island-ctrn-e38e6d77-4951-4cd7-8ec4-7ca2b734330a",
+                "typing": "way 142021328, building=industrial, IoU 0.542",
+                "grade": "C to C"
+              },
+              {
+                "id": "island-ctrn-9184a585-ec83-4ff3-a13d-2426d5e54591",
+                "typing": "none: way 142022404, building=yes, IoU 0.341, covers less than half",
+                "grade": "D to D"
+              },
+              {
+                "id": "island-ctrn-aa995797-e4f5-4702-b503-3bb90be6f1b4",
+                "typing": "way 142023639, building=yes, IoU 0.671",
+                "grade": "C to D"
+              },
+              {
+                "id": "island-ctrn-ae78a00d-20f7-4a22-9e17-02a68ecf18c6",
+                "typing": "inside way 1055006409, building=yes",
+                "grade": "C to D"
+              },
+              {
+                "id": "island-ctrn-7de8d574-76bf-4d91-be38-451440bc5709",
+                "typing": "inside way 142022918, building=industrial",
+                "grade": "C to C"
+              },
+              {
+                "id": "island-ctrn-de7eec89-afff-482e-8587-d775151a3c8d",
+                "typing": "way 142022352, building=yes, IoU 0.518",
+                "grade": "C to D"
+              }
+            ]
+          },
+          "finding": {
+            "en": "Each sampled wall’s new grade follows the rule in scripts/island-stock.py: C only where the matching outline (IoU at least 0.4) or the smallest outline covering half the footprint carries a type that osm_class() reads. I rebuilt both from OpenStreetMap, read a day after the stock’s snapshot, and reproduced the stock’s IoU for every wall. Five walls go from C to D because their outlines carry only building=yes. Five stay C on a typed outline: a hut, two matched industrial buildings and two industrial buildings that contain them. Two stay D: one has no outline, and the other’s best match (IoU 0.34) is too weak and covers less than half of it. Only the appearance grade changed.",
+            "it": "Il nuovo grado di ogni muro del campione segue la regola di scripts/island-stock.py: C solo dove la sagoma corrispondente (IoU almeno 0,4) o la più piccola sagoma che copre metà dell’impronta porta un tipo che osm_class() legge. Le ho ricostruite entrambe da OpenStreetMap, letto un giorno dopo l’istantanea dello stock, e ho riprodotto l’IoU dello stock per ogni muro. Cinque muri passano da C a D perché le loro sagome portano solo building=yes. Cinque restano C su una sagoma tipizzata: una baracca, due edifici industriali corrispondenti e due edifici industriali che li contengono. Due restano D: uno non ha sagoma, e la migliore corrispondenza dell’altro (IoU 0,34) è troppo debole e ne copre meno della metà. È cambiato solo il grado dell’aspetto."
+          },
+          "evidence": [
+            "scripts/island-stock.py, typing_tags(), mapped_kind() and grades()",
+            "research/data/period-city/island-stock.geojson.gz at adf427dcb and 134d5e6c4",
+            "OpenStreetMap ways and relations listed in measurements"
+          ]
+        },
+        {
+          "feature": "15 open-roof walls (records i14 and i23)",
+          "attribute": "appearance",
+          "decision": "pass",
+          "finding": {
+            "en": "Each of the 15 walls flagged openRoof is typed by an OpenStreetMap outline tagged building=roof. Five carry public_transport=platform, four of them named waterbus stops (Da Mula, Murano Navagero, Murano Serenella, Venier). Their appearance is D in the stock and in the tiles, they keep their small type, height and pavilion façade, and the appearance row adds that the outline is a roof on open sides that the stock draws with closed walls, so the façade is a placeholder graded D. English and Italian agree.",
+            "it": "Ciascuno dei 15 muri segnati openRoof è tipizzato da una sagoma OpenStreetMap con building=roof. Cinque portano public_transport=platform, quattro dei quali sono imbarcaderi con nome (Da Mula, Murano Navagero, Murano Serenella, Venier). Il loro aspetto è D nello stock e nei tasselli, mantengono tipo piccolo, altezza e facciata a padiglione, e la riga dell’aspetto aggiunge che la sagoma è una copertura su lati aperti che lo stock disegna con muri chiusi, perciò la facciata è un segnaposto con grado D. Inglese e italiano concordano."
+          },
+          "evidence": [
+            "scripts/island-stock.py, open_roof()",
+            "scripts/period_city/islands.py, OPEN_ROOF_NOTE",
+            "featureCard(today, island-ctrn-11728cbe-0d92-4828-93f8-f9c13b978995) in en and it"
+          ]
+        },
+        {
+          "feature": "6 walls regraded from D to C",
+          "attribute": "appearance",
+          "decision": "pass",
+          "finding": {
+            "en": "Each of the six walls that went from D to C matches an outline at IoU 0.41–0.48 that OpenStreetMap types: four industrial buildings and two huts. The old rule gave them D because no outline covered half of them.",
+            "it": "Ciascuno dei sei muri passati da D a C corrisponde con IoU 0,41–0,48 a una sagoma che OpenStreetMap tipizza: quattro edifici industriali e due baracche. La regola precedente dava loro D perché nessuna sagoma ne copriva la metà."
+          },
+          "evidence": [
+            "OpenStreetMap ways 142022590, 142021106, 383405674, 383405684, 142023581 and 142022907"
+          ]
+        },
+        {
+          "feature": "Murano Today stock and tiles",
+          "attribute": "appearance",
+          "decision": "pass",
+          "finding": {
+            "en": "In the stock, 790 Murano walls went from C to D and 6 from D to C under 7c6224fbe, and 15 more from C to D as open roofs under cf21a0856; no other property changed. The tiles show 804 and 6, because one regraded outline is among the three the detailed models replace and is not drawn. Every drawn Today wall’s tile grade matches the stock. The area’s appearance counts are now C 302 and D 943, so the commonest grade is D, as research/notes/city/islands-bake.md says.",
+            "it": "Nello stock 790 muri di Murano sono passati da C a D e 6 da D a C con 7c6224fbe, e altri 15 da C a D come coperture aperte con cf21a0856; nessun’altra proprietà è cambiata. I tasselli mostrano 804 e 6, perché una delle sagome rivalutate è fra le tre che i modelli di dettaglio sostituiscono e non è disegnata. Il grado di ogni muro odierno disegnato nei tasselli corrisponde allo stock. I conteggi dell’aspetto dell’area sono ora C 302 e D 943, perciò il grado più frequente è D, come dice research/notes/city/islands-bake.md."
+          },
+          "evidence": [
+            "research/data/period-city/island-stock-summary.json",
+            "public/city/tiles/16 at adf427dcb and 134d5e6c4"
+          ]
+        },
+        {
+          "feature": "murano-donato-campanile",
+          "attribute": "appearance",
+          "decision": "pass",
+          "finding": {
+            "en": "The appearance row now says the clock fitted in 1673 is not drawn because no source read gives its position or size, in both languages, from c. 1729 to Today, and not in 1500 or c. 1600, which predate it. The tower model is identical to adf427dcb. Leaving the clock out stands; the sentence’s second reason, that the scan omits fig. 96, is false (nit).",
+            "it": "La riga dell’aspetto dice ora che l’orologio installato nel 1673 non è disegnato perché nessuna fonte letta ne dà posizione o dimensioni, in entrambe le lingue, dal 1729 circa a Oggi, e non nel 1500 o nel 1600 circa, che lo precedono. Il modello del campanile è identico a quello di adf427dcb. L’omissione dell’orologio resta valida; il secondo motivo della frase, che la scansione ometta la fig. 96, è falso (rilievo minore)."
+          },
+          "evidence": [
+            "src/murano-evidence.js, campanileRecord(), clock",
+            "rahtgens-san-donato-1903, p. 92 and fig. 96 (p. 93 of the Internet Archive scan)",
+            "featureCard(c1729 and today, murano-donato-campanile) in en and it"
+          ]
+        }
+      ],
+      "remainingFailures": [],
+      "nits": [
+        {
+          "id": "Mtoday-N1",
+          "record": "scripts/period_city/islands.py, ROOF_NOTE and today_record()",
+          "finding": {
+            "en": "A regraded wall’s appearance row still reads “from the building type that OpenStreetMap gives the outline, or from its size” for either grade, so the card does not say which case applies to the wall in hand. The grade shows it, and the bake note gives the rule.",
+            "it": "La riga dell’aspetto di un muro rivalutato dice ancora «dal tipo edilizio che OpenStreetMap attribuisce alla sagoma, o dalla sua dimensione» per entrambi i gradi, perciò la scheda non dice quale caso valga per quel muro. Lo mostra il grado, e la nota della generazione dà la regola."
+          },
+          "fix": {
+            "en": "Name the case on the row: the OpenStreetMap type for C, the footprint’s size for D.",
+            "it": "Nominare il caso nella riga: il tipo OpenStreetMap per C, la dimensione dell’impronta per D."
+          }
+        },
+        {
+          "id": "Mtoday-N2",
+          "record": "src/murano-evidence.js, campanileRecord(), appearance from c. 1729; research/notes/registers/islands-murano.md; research/directory/gaps/islands-murano-build.json",
+          "finding": {
+            "en": "The new clock sentence says the scan of Rahtgens omits the tower’s elevation (fig. 96). It does not: p. 93 of the Internet Archive scan carries fig. 96, the east elevation, and that face shows no clock. Leaving the clock out is still right, since no source read places it, but the clause is false, and so are the register’s “The scan leaves the east elevation (fig. 96) blank” and the gap’s claim that the scan omits figs. 96–97.",
+            "it": "La nuova frase sull’orologio dice che la scansione di Rahtgens omette il prospetto della torre (fig. 96). Non è così: la p. 93 della scansione dell’Internet Archive contiene la fig. 96, il prospetto est, e su quel lato non c’è alcun orologio. Non disegnare l’orologio resta corretto, perché nessuna fonte letta lo colloca, ma l’inciso è falso, come lo sono la frase del registro «The scan leaves the east elevation (fig. 96) blank» e l’affermazione della lacuna che la scansione ometta le figg. 96–97."
+          },
+          "fix": {
+            "en": "Replace the clause with “and Rahtgens’ east elevation (fig. 96) draws none” in both languages, and correct the register and the gap the same way.",
+            "it": "Sostituire l’inciso con «e il prospetto est di Rahtgens (fig. 96) non ne disegna alcuno» in entrambe le lingue, e correggere allo stesso modo registro e lacuna."
+          }
+        }
+      ],
+      "observations": [
+        {
+          "en": "Outside this re-check, and not counted against it because those attributes did not change since the review: the Internet Archive scan of Rahtgens does carry the bell tower’s measured drawings on p. 93 (fig. 96, the east elevation, with a metre scale; fig. 97, the section; figs. 98–99, the plans). On that scale the belfry sill is at about 32.4 m, the cornice over the belfry at about 37.4 m, the cube’s eaves at about 42.3 m and the apex at about 44.1 m above the scale’s zero, with the ground line about 1.4 m below it. The model, built on the premise that the scan omits figs. 96–97, puts the belfry at 31.2–35.4 m, its cornice at 35.85 m, the cube’s eaves at 39.6 m and the apex at 45 m: its belfry stands at least 1.6 m low and its pyramid rises 5.4 m where fig. 96 draws about 1.8 m. The premise is written in the gap islands-murano-build, in the limits of the Rahtgens reference in src/murano-evidence.js, in the comment in campanile() and in the register. Re-levelling the tower from fig. 96 would change every edition from 1500 to Today, so it needs its own fix and review.",
+          "it": "Al di fuori di questa riverifica, e non conteggiato in essa perché quegli attributi non sono cambiati dopo la verifica: la scansione dell’Internet Archive di Rahtgens contiene i disegni misurati del campanile a p. 93 (fig. 96, il prospetto est, con una scala metrica; fig. 97, la sezione; figg. 98–99, le piante). Su quella scala il davanzale della cella è a circa 32,4 m, la cornice sopra la cella a circa 37,4 m, la gronda del dado a circa 42,3 m e la cima a circa 44,1 m sopra lo zero della scala, con la linea di terra circa 1,4 m più in basso. Il modello, costruito sulla premessa che la scansione ometta le figg. 96–97, pone la cella a 31,2–35,4 m, la sua cornice a 35,85 m, la gronda del dado a 39,6 m e la cima a 45 m: la cella sta almeno 1,6 m più in basso e la piramide sale di 5,4 m dove la fig. 96 disegna circa 1,8 m. La premessa è scritta nella lacuna islands-murano-build, nei limiti del riferimento a Rahtgens in src/murano-evidence.js, nel commento di campanile() e nel registro. Riportare le quote del campanile alla fig. 96 cambierebbe ogni edizione dal 1500 a Oggi, perciò richiede una correzione e una verifica proprie."
+        }
+      ],
+      "visual": {
+        "browser": "Chromium 159.0.8154.6 headless via Playwright",
+        "viewport": {
+          "width": 1280,
+          "height": 800
+        },
+        "pageLoads": 7,
+        "consoleErrors": 0,
+        "pageErrors": 0,
+        "failedRequests": 0,
+        "externalRequests": 0,
+        "cameraPaths": [
+          "/?era=1500&place=arsenale&view=3d&cam=12.35717%2C45.45749%2C17.3%2C58%2C300",
+          "/?era=1500&place=arsenale&view=3d&cam=12.35694%2C45.45724%2C18%2C60%2C300",
+          "/?era=1500&place=arsenale&view=3d&cam=12.35694%2C45.45724%2C18%2C60%2C60",
+          "/?era=1500&place=arsenale&view=3d&cam=12.35694%2C45.45724%2C18%2C55%2C160",
+          "/?era=c1600&place=arsenale&view=3d&cam=12.35694%2C45.45724%2C18%2C60%2C300",
+          "/?era=c1729&place=arsenale&view=3d&cam=12.35694%2C45.45724%2C18%2C60%2C300"
+        ],
+        "note": {
+          "en": "The regrade changes grades and card text only: no wall moved or changed height, and the church, bell tower and lighthouse models are identical vertex for vertex at both heads, so no Today view was needed beyond the tower checks. No console error, page error, failed request or request beyond the local server in any view; screenshots stayed outside the checkout.",
+          "it": "La rivalutazione cambia solo gradi e testo delle schede: nessun muro si è spostato o ha cambiato altezza, e i modelli della chiesa, del campanile e del faro sono identici vertice per vertice ai due commit, perciò non è servita alcuna vista di Oggi oltre ai controlli del campanile. Nessun errore di console o di pagina, nessuna richiesta fallita o esterna al server locale in alcuna inquadratura; le schermate sono rimaste fuori dalla copia di lavoro."
+        }
+      },
+      "decision": "passed"
+    },
+    {
+      "run": "murano-today-recheck-c060a12c",
+      "round": 3,
+      "date": "2026-12-12",
+      "reviewer": "Independent final re-check, round 3 (Claude Opus 5.5)",
+      "reviewedHead": "c060a12cc85490eccb88783c9d0b73238468dc3b",
+      "previousHead": "134d5e6c42ee08fab85c3b0b5b8856efd9b8bd00",
+      "bakedHead": "c060a12cc85490eccb88783c9d0b73238468dc3b",
+      "commitsReviewed": [
+        "4642a5314",
+        "c1f26a98a",
+        "3221fca72",
+        "c060a12cc"
+      ],
+      "status": "passed",
+      "method": {
+        "en": "Round 3 re-check of the fixes listed for this area–edition only, under the plan’s rule to fix what failed, not the batch: no fresh sample, and the rest of the sample stands. I read the diffs of 134d5e6c4..c060a12cc (36c3e0007, 4642a5314, c1f26a98a, 3221fca72, 363251fd9, the merge of origin/main at 21f45c296, which touches only CI, the rights register and its check, and the re-bake c060a12cc) and compared the two bakes: every feature of every layer in the 332 city tiles that changed, with each evidence ID resolved to its record in tile-evidence.json at its own head, the z12–z14 shore tiles of every edition, public/city/revisions.geojson, the roof chunks and the island stock. I read the island stock rows and the z16 wall features of island-ctrn-d993b7d3-b36b-4544-a02e-33a29f6fb9ec at both heads, rendered its Today card and the bell tower’s card through the reader’s featureCard in English and Italian, and measured the footprint against OpenStreetMap way 142023249, fetched through the API, and the murano-donato clearance. For the clock clause I read p. 93 of Rahtgens (1903) in the Internet Archive item sdonatozumurano00rahtgoog twice: as the page image the item’s viewer serves (leaf n109) and in the item’s original PDF (page 110 of the file), rendered at 300 dpi, and measured fig. 96 against its scale bar. I viewed a local production build in headless Chromium.",
+        "it": "Riverifica del terzo turno limitata alle correzioni indicate per questa area–edizione, secondo la regola del piano di correggere ciò che non ha superato la verifica e non l’intero lotto: nessuna nuova estrazione, e il resto del campione resta valido. Ho letto le differenze di 134d5e6c4..c060a12cc (36c3e0007, 4642a5314, c1f26a98a, 3221fca72, 363251fd9, l’unione di origin/main in 21f45c296, che tocca solo la CI, il registro dei diritti e il suo controllo, e la rigenerazione c060a12cc) e confrontato le due rigenerazioni: ogni elemento di ogni livello nelle 332 tessere della città cambiate, con ogni ID di evidenza ricondotto al suo record in tile-evidence.json al proprio commit, le tessere di riva z12–z14 di ogni edizione, public/city/revisions.geojson, i blocchi dei tetti e lo stock insulare. Ho letto le righe dello stock insulare e gli elementi di muro z16 di island-ctrn-d993b7d3-b36b-4544-a02e-33a29f6fb9ec a entrambi i commit, generato la sua scheda di Oggi e quella del campanile con featureCard del lettore in inglese e in italiano e misurato l’impronta sull’elemento OpenStreetMap 142023249, letto tramite l’API, e sullo sgombero di murano-donato. Per l’inciso sull’orologio ho letto la p. 93 di Rahtgens (1903) nell’elemento dell’Internet Archive sdonatozumurano00rahtgoog due volte: come immagine di pagina servita dal visore dell’elemento (foglio n109) e nel PDF originale dell’elemento (pagina 110 del file), reso a 300 dpi, e ho misurato la fig. 96 sulla sua scala grafica. Ho esaminato una build di produzione locale con Chromium headless."
+      },
+      "results": [
+        {
+          "feature": "island-ctrn-d993b7d3-b36b-4544-a02e-33a29f6fb9ec",
+          "attribute": "appearance",
+          "decision": "pass",
+          "finding": {
+            "en": "Same cause as the Torcello remnant, fixed with it. The survey footprint has no OpenStreetMap outline of its own (IoU 0.17): 190 of its 191 m² lie inside way 142023249, the Basilica dei Santi Maria e Donato (building=church), which typed it, and the murano-donato clearance cuts 54 m², leaving 137 m² beside the model, 136 m² of them inside the church’s outline. The stock row is now appearance D with modelRemnant; the Today walls in z16 tile 35017/23456 carry appearance_grade D and façade type none on unchanged geometry, and the 1997 walls stay D. The card reads Appearance D · Placeholder with the remnant note in both languages. Murano’s appearance counts move from 302 C and 943 D to 301 C and 944 D.",
+            "it": "Stessa causa del residuo di Torcello, corretta con esso. L’impronta rilevata non ha una sagoma OpenStreetMap propria (IoU 0,17): 190 dei suoi 191 m² stanno dentro l’elemento 142023249, la Basilica dei Santi Maria e Donato (building=church), che l’ha tipizzata, e lo sgombero di murano-donato ne taglia 54 m², lasciando 137 m² accanto al modello, 136 dei quali dentro la sagoma della chiesa. La riga dello stock ha ora aspetto D con modelRemnant; i muri di Oggi nella tessera z16 35017/23456 portano appearance_grade D e tipo di facciata none sulla geometria invariata, e i muri del 1997 restano D. La scheda dice Aspetto D · Segnaposto con la nota del residuo in entrambe le lingue. I conteggi dell’aspetto di Murano passano da 302 C e 943 D a 301 C e 944 D."
+          },
+          "evidence": [
+            "research/data/period-city/island-stock.geojson.gz, island-ctrn-d993b7d3-b36b-4544-a02e-33a29f6fb9ec: appearance D and modelRemnant at c060a12cc",
+            "public/city/tiles/16/35017/23456.pbf, slot 7: appearance_grade D, facade_type none",
+            "https://www.openstreetmap.org/way/142023249",
+            "research/data/islands/murano.json, sites, murano-donato, clearance",
+            "research/data/period-city/island-stock-summary.json, murano, appearance"
+          ]
+        },
+        {
+          "feature": "murano-donato-campanile",
+          "attribute": "appearance",
+          "decision": "pass",
+          "finding": {
+            "en": "Round 2’s nit is fixed in substance: the clock clause no longer says the scan omits the elevation. The item’s original PDF carries figs. 96–99 whole on p. 93, at 1:250 with a scale bar from 0 to 40 m, and fig. 96, the east elevation, shows the stepped plinth, three storeys of blind arcades, a small bracket over the door, the belfry’s three arches, the cube with its arched frieze and the pyramid roof, and no clock. It is the only face drawn, as the clause says, and the model uses none of its levels: the model’s belfry cornice tops out at 35.85 m and its eaves at 39.6 m, and its roof rises 5.4 m to 45 m (src/murano-donato-editions.js). Leaving out the clock of 1673, which Rahtgens records on p. 92 (“1673 wurde die Uhr im Turm untergebracht”), stays right. The source’s limits in src/murano-evidence.js say the same; the cards do not show them.",
+            "it": "Il rilievo minore del secondo turno è corretto nella sostanza: l’inciso sull’orologio non dice più che la scansione omette il prospetto. Il PDF originale dell’elemento porta a p. 93 le figg. 96–99 complete, in scala 1:250 con una scala grafica da 0 a 40 m, e la fig. 96, il prospetto est, mostra lo zoccolo a gradini, tre piani di arcate cieche, una piccola mensola sopra la porta, le tre arcate della cella, il dado con il suo fregio ad archetti e il tetto a piramide, e nessun orologio. È l’unico lato rappresentato, come dice l’inciso, e il modello non ne usa alcuna quota: la cornice della cella del modello arriva a 35,85 m e la sua gronda a 39,6 m, e il suo tetto sale di 5,4 m fino a 45 m (src/murano-donato-editions.js). Non disegnare l’orologio del 1673, che Rahtgens registra a p. 92 («1673 wurde die Uhr im Turm untergebracht»), resta corretto. I limiti della fonte in src/murano-evidence.js dicono lo stesso; le schede non li mostrano."
+          },
+          "evidence": [
+            "src/murano-evidence.js, campanileRecord(), appearance, and the Rahtgens reference’s limits",
+            "featureCard(<edition>, \"murano-donato-campanile\") in English and Italian",
+            "https://archive.org/download/sdonatozumurano00rahtgoog/sdonatozumurano00rahtgoog.pdf, page 110 of the file (printed p. 93), rendered at 300 dpi",
+            "https://archive.org/details/sdonatozumurano00rahtgoog, p. 92",
+            "src/murano-donato-editions.js, campanile(): levels, eaves and campanileHeight"
+          ]
+        },
+        {
+          "feature": "bake comparison",
+          "attribute": "all",
+          "decision": "pass",
+          "finding": {
+            "en": "Between the two heads the only island features that differ in the city tiles are the Today walls of island-ctrn-e55fecc1-d72b-4b70-b856-4efb5776c127 (Torcello) and island-ctrn-d993b7d3-b36b-4544-a02e-33a29f6fb9ec (Murano), at slot 7 only: appearance C to D, with the new remnant record and the same geometry. No city feature differs. Every other changed tile differs only by evidence IDs renumbered by the two new records, whose content is otherwise identical. The roof chunks are unchanged. The shore tiles change only at z12 2187/1467, z13 4375/2934 and z14 8751/5869 in 1500, c. 1600 and c. 1729, the revisions only in minor-islands-battery-islands-1500 and -c1729, and the island stock only in those two walls’ appearance grade and modelRemnant flag. For Murano only the Donato remnant’s Today walls differ, so its 1500 to 1997 bakes are unchanged.",
+            "it": "Fra i due commit gli unici elementi insulari diversi nelle tessere della città sono i muri di Oggi di island-ctrn-e55fecc1-d72b-4b70-b856-4efb5776c127 (Torcello) e di island-ctrn-d993b7d3-b36b-4544-a02e-33a29f6fb9ec (Murano), solo alla posizione 7: aspetto da C a D, con il nuovo record del residuo e la stessa geometria. Nessun elemento della città è diverso. Ogni altra tessera cambiata differisce solo per gli ID di evidenza rinumerati dai due nuovi record, il cui contenuto è per il resto identico. I blocchi dei tetti sono invariati. Le tessere di riva cambiano solo a z12 2187/1467, z13 4375/2934 e z14 8751/5869 nel 1500, nel 1600 circa e nel 1729 circa, le revisioni solo in minor-islands-battery-islands-1500 e -c1729, e lo stock insulare solo nel grado d’aspetto e nel contrassegno modelRemnant di quei due muri. Per Murano differiscono solo i muri di Oggi del residuo di San Donato, perciò le rigenerazioni dal 1500 al 1997 sono invariate."
+          },
+          "evidence": [
+            "public/city/tiles at 134d5e6c4 and c060a12cc, the 332 changed tiles decoded with evidence IDs resolved",
+            "research/data/period-city/tile-evidence.json at both heads",
+            "public/city/shore/<edition>/{12,13,14} at both heads",
+            "public/city/revisions.geojson at both heads",
+            "research/data/period-city/island-stock.geojson.gz at both heads"
+          ]
+        }
+      ],
+      "remainingFailures": [],
+      "nits": [
+        {
+          "id": "Mtoday-R3-N1",
+          "record": "src/murano-evidence.js, the clock clause and the Rahtgens limits; research/notes/city/islands-murano.md; research/directory/gaps/islands-murano-build.json, islands-murano-build-campanile-storeys",
+          "finding": {
+            "en": "The clause, the source’s limits, the build note and the gap say p. 93 of the Internet Archive scan keeps the measured drawing. That holds for the item’s original PDF only. The page images that the cited archive.org link shows (the JP2 derivative, leaf n109) drop the grey figure layers: at p. 93 figs. 96 and 98 are blank and fig. 97 keeps only its belfry storey and roof apex, beside fig. 99 and the scale’s figures. That is why the scan was earlier said to omit the elevation, and a reader who follows the link still finds none.",
+            "it": "L’inciso, i limiti della fonte, la nota di costruzione e la lacuna dicono che la p. 93 della scansione dell’Internet Archive conserva il disegno misurato. Vale solo per il PDF originale dell’elemento. Le immagini di pagina che mostra il collegamento archive.org citato (il derivato JP2, foglio n109) perdono i livelli grigi delle figure: a p. 93 le figg. 96 e 98 sono bianche e la fig. 97 conserva solo il piano della cella e la punta del tetto, accanto alla fig. 99 e ai numeri della scala. Per questo la scansione era stata detta priva del prospetto, e chi segue il collegamento ancora non lo trova."
+          },
+          "fix": {
+            "en": "Name the PDF (https://archive.org/download/sdonatozumurano00rahtgoog/sdonatozumurano00rahtgoog.pdf, page 110 of the file) wherever p. 93’s drawing is cited, and say that the page images drop it.",
+            "it": "Nominare il PDF (https://archive.org/download/sdonatozumurano00rahtgoog/sdonatozumurano00rahtgoog.pdf, pagina 110 del file) ovunque si citi il disegno di p. 93, e dire che le immagini di pagina lo perdono."
+          }
+        },
+        {
+          "id": "Mtoday-R3-N2",
+          "record": "research/notes/city/islands-murano.md; research/directory/gaps/islands-murano-build.json, islands-murano-build-campanile-storeys",
+          "finding": {
+            "en": "The build note and the gap put the belfry cornice at about 37.4 m on the drawing, against the model’s 35.85 m. That reads the height from the scale bar’s zero, which fig. 96 draws about 1.9 m above its ground line (the zero tick 91 px above the ground line at 47.2 px a metre, on a 300 dpi render of the PDF). From the ground line, the datum of the model’s levels, the top of the belfry cornice is about 39.3 m, the eaves about 44.2 m and the apex about 46.0 m. The roof’s rise of about 1.8 m does not depend on the datum and stands. The gap is real, and larger than stated.",
+            "it": "La nota di costruzione e la lacuna pongono la cornice della cella a circa 37,4 m nel disegno, contro i 35,85 m del modello. Così l’altezza è letta dallo zero della scala grafica, che la fig. 96 disegna circa 1,9 m sopra la sua linea di terra (la tacca dello zero sta 91 px sopra la linea di terra, a 47,2 px per metro, in una resa del PDF a 300 dpi). Dalla linea di terra, il riferimento delle quote del modello, la sommità della cornice della cella sta a circa 39,3 m, la gronda a circa 44,2 m e la punta a circa 46,0 m. L’altezza del tetto, circa 1,8 m, non dipende dal riferimento ed è corretta. Lo scarto è reale, e maggiore di quanto detto."
+          },
+          "fix": {
+            "en": "Give the levels from fig. 96’s ground line (about 39.3 m for the belfry cornice, 44.2 m for the eaves and 46.0 m for the apex, against Rahtgens’ “rd. 45 m”), or name the datum used, in islands-murano.md and the gap, in both languages.",
+            "it": "Dare le quote dalla linea di terra della fig. 96 (circa 39,3 m per la cornice della cella, 44,2 m per la gronda e 46,0 m per la punta, contro i «rd. 45 m» di Rahtgens), o nominare il riferimento usato, in islands-murano.md e nella lacuna, in entrambe le lingue."
+          }
+        },
+        {
+          "id": "Mtoday-R3-N3",
+          "record": "research/notes/registers/islands-murano.md, Rahtgens; research/directory/gaps/islands-murano-build.json, settle; research/notes/city/islands-murano.md, the open questions",
+          "finding": {
+            "en": "Not changed by these commits: the register still says “The scan leaves the east elevation (fig. 96) blank, so no figure read places the clock of 1673”, which round 2 asked to correct, and the gap’s settle text and the build note’s list of open questions ask for an “uncut copy” of figs. 96–97, though the PDF’s figures are whole.",
+            "it": "Non cambiato da questi commit: il registro dice ancora «The scan leaves the east elevation (fig. 96) blank, so no figure read places the clock of 1673», che il secondo turno chiedeva di correggere, e il testo di risoluzione della lacuna e l’elenco delle questioni aperte della nota di costruzione chiedono una «copia integra» delle figg. 96–97, benché le figure del PDF siano complete."
+          },
+          "fix": {
+            "en": "Correct the register as the clause was corrected, and point the gap and the build note at the PDF in place of an uncut copy.",
+            "it": "Correggere il registro come è stato corretto l’inciso, e indirizzare la lacuna e la nota di costruzione al PDF al posto di una copia integra."
+          }
+        },
+        {
+          "id": "Mtoday-R3-N4",
+          "record": "scripts/period_city/islands.py, ROOF_NOTE and today_record()",
+          "finding": {
+            "en": "Carried from round 2 (Mtoday-N1), not changed by these commits: a regraded wall’s appearance row still reads “from the building type that OpenStreetMap gives the outline, or from its size” for either grade; only the open roofs and the two remnants add the case that applies.",
+            "it": "Ripreso dal secondo turno (Mtoday-N1), non cambiato da questi commit: la riga dell’aspetto di un muro rivalutato dice ancora «dal tipo edilizio che OpenStreetMap attribuisce alla sagoma, o dalla sua dimensione» per entrambi i gradi; solo le coperture aperte e i due residui aggiungono il caso che vale."
+          },
+          "fix": {
+            "en": "Name the case on the row: the OpenStreetMap type for C, the footprint’s size for D.",
+            "it": "Nominare il caso nella riga: il tipo OpenStreetMap per C, la dimensione dell’impronta per D."
+          }
+        }
+      ],
+      "visual": {
+        "browser": "Chromium 159.0.8154.6 headless via Playwright 1.65.1",
+        "viewport": {
+          "width": 1280,
+          "height": 800
+        },
+        "server": "npx vite preview on 127.0.0.1:4326 over npm run build at c060a12cc",
+        "pageLoads": 10,
+        "consoleErrors": 0,
+        "pageErrors": 0,
+        "failedRequests": 0,
+        "externalRequests": 0,
+        "cameraPaths": [
+          "/?era=today&place=arsenale&view=3d&cam=12.3571%2C45.4572%2C18%2C45%2C0"
+        ],
+        "note": {
+          "en": "Today’s view of Santi Maria e Donato shows the church and its bell tower as models, with no clock on the tower; the remnant is a low closed block beside the church, too small to tell apart at this zoom, and its grade was read from the tiles. No console error, page error, failed request or request outside the local server in any of the 10 page loads of this round. Screenshots stayed in the system temp folder.",
+          "it": "La vista di Oggi dei Santi Maria e Donato mostra la chiesa e il campanile come modelli, senza orologio sulla torre; il residuo è un basso blocco chiuso accanto alla chiesa, troppo piccolo per distinguerlo a questo ingrandimento, e il suo grado è stato letto dalle tessere. Nessun errore di console o di pagina, nessuna richiesta fallita o esterna al server locale in alcuno dei 10 caricamenti di questo turno. Le schermate sono rimaste nella cartella temporanea di sistema."
+        }
+      },
+      "decision": "passed"
+    }
+  ]
+}

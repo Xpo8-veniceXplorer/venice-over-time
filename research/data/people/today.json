@@ -1,0 +1,582 @@
+{
+  "edition": "today",
+  "sources": {
+    "pescaria": {
+      "title": {
+        "en": "Curiosità veneziane, the Pescaria at Rialto, after Tassini",
+        "it": "Curiosità veneziane, la Pescaria a Rialto, da Tassini"
+      },
+      "url": "https://curiositaveneziane.it/curiosita/pescaria-ponte-traghetto-di/"
+    },
+    "porters-carts": {
+      "title": {
+        "en": "La Nuova Venezia, the porters’ war over tourists, with licensed porters’ carts",
+        "it": "La Nuova Venezia, la guerra dei facchini a caccia di turisti, con i carrelli dei facchini regolari"
+      },
+      "url": "https://www.nuovavenezia.it/cronaca/guerra-facchini-venezia-regolari-scacciati-nuove-regole-sp4apzx4"
+    },
+    "rialto-market": {
+      "title": {
+        "en": "Venicewiki, Rialto Mercato",
+        "it": "Venicewiki, Rialto Mercato"
+      },
+      "url": "https://venicewiki.org/wiki/Rialto_Mercato"
+    },
+    "stature-conscripts": {
+      "title": {
+        "en": "Arcaleni, Secular trend and regional differences in the stature of Italians, 1854–1980, 2006",
+        "it": "Arcaleni, andamento secolare e differenze regionali della statura degli italiani, 1854–1980, 2006"
+      },
+      "url": "https://www.sciencedirect.com/science/article/abs/pii/S1570677X05000365"
+    },
+    "stature-ncd": {
+      "title": {
+        "en": "NCD Risk Factor Collaboration, A century of trends in adult human height, eLife, 2016",
+        "it": "NCD Risk Factor Collaboration, un secolo di andamenti della statura adulta, eLife, 2016"
+      },
+      "url": "https://elifesciences.org/articles/13410"
+    },
+    "veritas-2016": {
+      "title": {
+        "en": "VeneziaToday, Veritas sweepers will ring at the door for the rubbish, 2016",
+        "it": "VeneziaToday, gli spazzini Veritas suoneranno al campanello per i rifiuti, 2016"
+      },
+      "url": "https://www.veneziatoday.it/cronaca/venezia-stop-spazzatura-fuori-casa.html"
+    }
+  },
+  "activities": {
+    "vegetable-seller": {
+      "name": {
+        "en": "vegetable seller",
+        "it": "erbarolo"
+      },
+      "description": {
+        "en": "A seller of vegetables and fruit at the Erbaria of Rialto, standing at a basket of produce brought in by boat.",
+        "it": "Un venditore di erbe e frutta all’Erbaria di Rialto, in piedi davanti a una cesta di prodotti arrivati in barca."
+      },
+      "years": [
+        1201,
+        2026
+      ],
+      "form": {
+        "pose": "basket",
+        "heightM": 1.75,
+        "dress": "hose",
+        "colours": {
+          "skin": "#b98463",
+          "hair": "#2a2420",
+          "top": "#2f4a6b",
+          "bottom": "#2b2c30",
+          "prop": "#8a6a3e",
+          "load": "#6f8f3c"
+        },
+        "coatShare": 0.25
+      },
+      "grades": {
+        "footprint": {
+          "grade": "C",
+          "reason": {
+            "en": "Standing at a basket or tub about 0.5 m across. The baskets are not measured. The sources show the work, not its loads and tools or how they were carried, so the load, the pose and their size are illustrative choices. C.",
+            "it": "In piedi davanti a una cesta o a un mastello largo circa 0,5 m. Le ceste non sono misurate. Le fonti mostrano il lavoro, non i carichi e gli attrezzi né come si portavano, perciò il carico, la posa e la loro misura sono scelte indicative. C."
+          },
+          "sourceIds": [
+            "rialto-market"
+          ]
+        },
+        "height": {
+          "grade": "C",
+          "reason": {
+            "en": "About 1.75 m for a man. Italian conscripts born in 1980 measured 174.6 cm on average (Arcaleni 2006), and NCD-RisC follows adult height in Italy to the cohort born in 1996. C.",
+            "it": "Circa 1,75 m per un uomo. I coscritti italiani nati nel 1980 misuravano in media 174,6 cm (Arcaleni 2006), e NCD-RisC segue la statura adulta in Italia fino alla classe nata nel 1996. C."
+          },
+          "sourceIds": [
+            "stature-conscripts",
+            "stature-ncd"
+          ]
+        },
+        "appearance": {
+          "grade": "D",
+          "sourceIds": [
+            "rialto-market"
+          ],
+          "reason": {
+            "en": "Present-day workwear. No dated colour photograph of these workers has been read, so the colours are illustrative. The sources show only that the work was done at this date, so the dress is a placeholder. D.",
+            "it": "Abiti da lavoro odierni. Nessuna fotografia a colori datata di questi lavoratori è stata letta, perciò i colori sono indicativi. Le fonti mostrano solo che il lavoro si svolgeva a questa data, perciò l’abito è provvisorio. D."
+          }
+        },
+        "date": {
+          "grade": "C",
+          "reason": {
+            "en": "Produce reached the Erbaria by boat from the thirteenth century, and its bank was paved in stone in 1398 (Venicewiki); the market still trades there. No dated view of its sellers in this edition has been read. C.",
+            "it": "I prodotti arrivavano in barca all’Erbaria dal XIII secolo, e la sua riva fu lastricata in pietra nel 1398 (Venicewiki); il mercato vi si tiene ancora. Nessuna veduta datata dei suoi venditori in questa edizione è stata letta. C."
+          },
+          "sourceIds": [
+            "rialto-market"
+          ]
+        }
+      }
+    },
+    "fishmonger": {
+      "name": {
+        "en": "fishmonger",
+        "it": "pescivendolo"
+      },
+      "description": {
+        "en": "A fishmonger at the Pescaria of Rialto, standing at a tub of the day’s catch.",
+        "it": "Un pescivendolo alla Pescaria di Rialto, in piedi davanti a un mastello con il pescato del giorno."
+      },
+      "years": [
+        1332,
+        2026
+      ],
+      "form": {
+        "pose": "basket",
+        "heightM": 1.75,
+        "dress": "hose",
+        "colours": {
+          "skin": "#b98463",
+          "hair": "#2a2420",
+          "top": "#2f4a6b",
+          "bottom": "#2b2c30",
+          "prop": "#6d5a46",
+          "load": "#9aa3a8"
+        },
+        "coatShare": 0.25
+      },
+      "grades": {
+        "footprint": {
+          "grade": "C",
+          "reason": {
+            "en": "Standing at a basket or tub about 0.5 m across. The baskets are not measured. The sources show the work, not its loads and tools or how they were carried, so the load, the pose and their size are illustrative choices. C.",
+            "it": "In piedi davanti a una cesta o a un mastello largo circa 0,5 m. Le ceste non sono misurate. Le fonti mostrano il lavoro, non i carichi e gli attrezzi né come si portavano, perciò il carico, la posa e la loro misura sono scelte indicative. C."
+          },
+          "sourceIds": [
+            "pescaria",
+            "rialto-market"
+          ]
+        },
+        "height": {
+          "grade": "C",
+          "reason": {
+            "en": "About 1.75 m for a man. Italian conscripts born in 1980 measured 174.6 cm on average (Arcaleni 2006), and NCD-RisC follows adult height in Italy to the cohort born in 1996. C.",
+            "it": "Circa 1,75 m per un uomo. I coscritti italiani nati nel 1980 misuravano in media 174,6 cm (Arcaleni 2006), e NCD-RisC segue la statura adulta in Italia fino alla classe nata nel 1996. C."
+          },
+          "sourceIds": [
+            "stature-conscripts",
+            "stature-ncd"
+          ]
+        },
+        "appearance": {
+          "grade": "D",
+          "sourceIds": [
+            "pescaria",
+            "rialto-market"
+          ],
+          "reason": {
+            "en": "Present-day workwear. No dated colour photograph of these workers has been read, so the colours are illustrative. The sources show only that the work was done at this date, so the dress is a placeholder. D.",
+            "it": "Abiti da lavoro odierni. Nessuna fotografia a colori datata di questi lavoratori è stata letta, perciò i colori sono indicativi. Le fonti mostrano solo che il lavoro si svolgeva a questa data, perciò l’abito è provvisorio. D."
+          }
+        },
+        "date": {
+          "grade": "C",
+          "reason": {
+            "en": "The Pescaria of Rialto is recorded from 1332, when only fishermen of San Nicolò and Poveglia over fifty, with twenty years at sea, could sell there (Tassini, after Curiosità veneziane); the market still trades there. No dated view of its sellers in this edition has been read. C.",
+            "it": "La Pescaria di Rialto è registrata dal 1332, quando potevano vendervi solo i pescatori di San Nicolò e di Poveglia sopra i cinquant’anni, con vent’anni di pesca (Tassini, da Curiosità veneziane); il mercato vi si tiene ancora. Nessuna veduta datata dei suoi venditori in questa edizione è stata letta. C."
+          },
+          "sourceIds": [
+            "pescaria",
+            "rialto-market"
+          ]
+        }
+      }
+    },
+    "cart-porter": {
+      "name": {
+        "en": "porter with a hand cart",
+        "it": "facchino con il carrello"
+      },
+      "description": {
+        "en": "A porter pushing a two-wheeled hand cart of goods over the paving. With no wheeled traffic in the city, goods go the last stretch from the boats by hand or by hand cart, lifted up and down the steps of each bridge.",
+        "it": "Un facchino che spinge sul selciato un carrello a due ruote carico di merci. Senza traffico su ruote in città, le merci fanno l’ultimo tratto dalle barche a mano o con il carrello, sollevato su e giù per i gradini di ogni ponte."
+      },
+      "years": [
+        1990,
+        2026
+      ],
+      "form": {
+        "pose": "cart",
+        "heightM": 1.75,
+        "dress": "hose",
+        "colours": {
+          "skin": "#b98463",
+          "hair": "#2a2420",
+          "top": "#2f4a6b",
+          "bottom": "#2b2c30",
+          "prop": "#5d6670",
+          "load": "#c9b48e"
+        },
+        "coatShare": 0.25
+      },
+      "grades": {
+        "footprint": {
+          "grade": "C",
+          "reason": {
+            "en": "Pushing a two-wheeled hand cart about 1.1 m long. The carts are not measured. The sources show the work, not its loads and tools or how they were carried, so the load, the pose and their size are illustrative choices. C.",
+            "it": "Spinge un carrello a due ruote lungo circa 1,1 m. I carrelli non sono misurati. Le fonti mostrano il lavoro, non i carichi e gli attrezzi né come si portavano, perciò il carico, la posa e la loro misura sono scelte indicative. C."
+          },
+          "sourceIds": [
+            "porters-carts"
+          ]
+        },
+        "height": {
+          "grade": "C",
+          "reason": {
+            "en": "About 1.75 m for a man. Italian conscripts born in 1980 measured 174.6 cm on average (Arcaleni 2006), and NCD-RisC follows adult height in Italy to the cohort born in 1996. C.",
+            "it": "Circa 1,75 m per un uomo. I coscritti italiani nati nel 1980 misuravano in media 174,6 cm (Arcaleni 2006), e NCD-RisC segue la statura adulta in Italia fino alla classe nata nel 1996. C."
+          },
+          "sourceIds": [
+            "stature-conscripts",
+            "stature-ncd"
+          ]
+        },
+        "appearance": {
+          "grade": "D",
+          "sourceIds": [
+            "porters-carts"
+          ],
+          "reason": {
+            "en": "Present-day workwear. No dated colour photograph of these workers has been read, so the colours are illustrative. The sources show only that the work was done at this date, so the dress is a placeholder. D.",
+            "it": "Abiti da lavoro odierni. Nessuna fotografia a colori datata di questi lavoratori è stata letta, perciò i colori sono indicativi. Le fonti mostrano solo che il lavoro si svolgeva a questa data, perciò l’abito è provvisorio. D."
+          }
+        },
+        "date": {
+          "grade": "C",
+          "reason": {
+            "en": "Licensed porters with numbered hand carts carry goods and luggage over the bridges under the city’s rules (La Nuova Venezia, 2025). A news report gives the date. C.",
+            "it": "Facchini autorizzati con carrelli numerati portano merci e bagagli sui ponti secondo le regole della città (La Nuova Venezia, 2025). Un articolo di giornale dà la data. C."
+          },
+          "sourceIds": [
+            "porters-carts"
+          ]
+        }
+      }
+    },
+    "street-cleaner": {
+      "name": {
+        "en": "street cleaner",
+        "it": "operatore ecologico"
+      },
+      "description": {
+        "en": "A street cleaner of Veritas with a hand cart, collecting the rubbish door to door in the calli and campi.",
+        "it": "Un operatore ecologico di Veritas con il carretto, che raccoglie i rifiuti porta a porta nelle calli e nei campi."
+      },
+      "years": [
+        2016,
+        2026
+      ],
+      "form": {
+        "pose": "cart",
+        "heightM": 1.75,
+        "dress": "hose",
+        "colours": {
+          "skin": "#b98463",
+          "hair": "#2a2420",
+          "top": "#d9762b",
+          "bottom": "#2b2c30",
+          "prop": "#3f5a3c",
+          "load": "#4f6b4a"
+        },
+        "coatShare": 0.25
+      },
+      "grades": {
+        "footprint": {
+          "grade": "C",
+          "reason": {
+            "en": "Pushing a two-wheeled hand cart about 1.1 m long. The carts are not measured. The sources show the work, not its loads and tools or how they were carried, so the load, the pose and their size are illustrative choices. C.",
+            "it": "Spinge un carrello a due ruote lungo circa 1,1 m. I carrelli non sono misurati. Le fonti mostrano il lavoro, non i carichi e gli attrezzi né come si portavano, perciò il carico, la posa e la loro misura sono scelte indicative. C."
+          },
+          "sourceIds": [
+            "veritas-2016"
+          ]
+        },
+        "height": {
+          "grade": "C",
+          "reason": {
+            "en": "About 1.75 m for a man. Italian conscripts born in 1980 measured 174.6 cm on average (Arcaleni 2006), and NCD-RisC follows adult height in Italy to the cohort born in 1996. C.",
+            "it": "Circa 1,75 m per un uomo. I coscritti italiani nati nel 1980 misuravano in media 174,6 cm (Arcaleni 2006), e NCD-RisC segue la statura adulta in Italia fino alla classe nata nel 1996. C."
+          },
+          "sourceIds": [
+            "stature-conscripts",
+            "stature-ncd"
+          ]
+        },
+        "appearance": {
+          "grade": "D",
+          "sourceIds": [
+            "veritas-2016"
+          ],
+          "reason": {
+            "en": "Present-day workwear. No dated colour photograph of these workers has been read, so the colours are illustrative. The sources show only that the work was done at this date, so the dress is a placeholder. D.",
+            "it": "Abiti da lavoro odierni. Nessuna fotografia a colori datata di questi lavoratori è stata letta, perciò i colori sono indicativi. Le fonti mostrano solo che il lavoro si svolgeva a questa data, perciò l’abito è provvisorio. D."
+          }
+        },
+        "date": {
+          "grade": "C",
+          "reason": {
+            "en": "Veritas has collected the rubbish door to door across the historic centre since October 2016, its operators calling at each door with their carts (VeneziaToday). A news report gives the date. C.",
+            "it": "Veritas raccoglie i rifiuti porta a porta in tutto il centro storico dall’ottobre 2016, con gli operatori che passano a ogni porta con i carretti (VeneziaToday). Un articolo di giornale dà la data. C."
+          },
+          "sourceIds": [
+            "veritas-2016"
+          ]
+        }
+      }
+    }
+  },
+  "rules": {
+    "erbaria": {
+      "anchors": "sites",
+      "sites": [
+        {
+          "id": "erbaria",
+          "name": {
+            "en": "Erbaria, the Rialto vegetable market",
+            "it": "Erbaria, il mercato delle erbe di Rialto"
+          },
+          "coordinate": [
+            12.3348,
+            45.43895
+          ],
+          "radiusM": 18
+        }
+      ],
+      "count": [
+        2,
+        4,
+        6
+      ],
+      "mix": {
+        "vegetable-seller": 1
+      },
+      "facing": "any",
+      "position": {
+        "grade": "C",
+        "reason": {
+          "en": "In the open ground of the Erbaria, where produce came by boat from the lagoon islands and the mainland from the thirteenth century; its bank was paved in stone in 1398 (Venicewiki). The spot and the number of sellers are a working sample. C.",
+          "it": "Nello spazio libero dell’Erbaria, dove dal XIII secolo arrivavano in barca i prodotti delle isole della laguna e della terraferma; la sua riva fu lastricata in pietra nel 1398 (Venicewiki). Il punto e il numero dei venditori sono un campione indicativo. C."
+        },
+        "sourceIds": [
+          "rialto-market"
+        ]
+      }
+    },
+    "pescaria": {
+      "anchors": "sites",
+      "sites": [
+        {
+          "id": "pescaria",
+          "name": {
+            "en": "Pescaria, the Rialto fish market",
+            "it": "Pescaria, il mercato del pesce di Rialto"
+          },
+          "coordinate": [
+            12.33345,
+            45.43955
+          ],
+          "radiusM": 18
+        }
+      ],
+      "count": [
+        2,
+        4,
+        6
+      ],
+      "mix": {
+        "fishmonger": 1
+      },
+      "facing": "any",
+      "position": {
+        "grade": "C",
+        "reason": {
+          "en": "In the open ground of the Pescaria by the Grand Canal, the fish market recorded at Rialto from 1332 and later moved north towards the butchers’ market (Venicewiki, Tassini). The spot and the number of sellers are a working sample. C.",
+          "it": "Nello spazio libero della Pescaria sul Canal Grande, il mercato del pesce registrato a Rialto dal 1332 e poi spostato verso nord, presso la Beccaria (Venicewiki, Tassini). Il punto e il numero dei venditori sono un campione indicativo. C."
+        },
+        "sourceIds": [
+          "rialto-market",
+          "pescaria"
+        ]
+      }
+    },
+    "carts": {
+      "anchors": "sites",
+      "sites": [
+        {
+          "id": "ruga-rialto",
+          "name": {
+            "en": "Campo San Giacomo di Rialto and the Ruga",
+            "it": "Campo San Giacomo di Rialto e la Ruga"
+          },
+          "coordinate": [
+            12.33513,
+            45.4388
+          ],
+          "radiusM": 16
+        },
+        {
+          "id": "riva-del-vin",
+          "name": {
+            "en": "Riva del Vin",
+            "it": "Riva del Vin"
+          },
+          "coordinate": [
+            12.33455,
+            45.4375
+          ],
+          "radiusM": 14
+        },
+        {
+          "id": "riva-de-l-ogio",
+          "name": {
+            "en": "Riva de l’Ogio",
+            "it": "Riva de l’Ogio"
+          },
+          "coordinate": [
+            12.33341,
+            45.44014
+          ],
+          "radiusM": 14
+        }
+      ],
+      "count": [
+        1,
+        2,
+        3
+      ],
+      "mix": {
+        "cart-porter": 1
+      },
+      "facing": "any",
+      "position": {
+        "grade": "C",
+        "reason": {
+          "en": "At Rialto, where the market’s goods come ashore and go on by cart. The spot and the number are a working sample. C.",
+          "it": "A Rialto, dove le merci del mercato scendono a riva e proseguono con il carrello. Il punto e il numero sono un campione indicativo. C."
+        },
+        "sourceIds": [
+          "porters-carts"
+        ]
+      }
+    },
+    "cleaners": {
+      "anchors": "sites",
+      "sites": [
+        {
+          "id": "campo-santa-margherita",
+          "name": {
+            "en": "Campo Santa Margherita",
+            "it": "Campo Santa Margherita"
+          },
+          "coordinate": [
+            12.32453,
+            45.43472
+          ],
+          "radiusM": 15
+        },
+        {
+          "id": "campo-santa-maria-formosa",
+          "name": {
+            "en": "Campo Santa Maria Formosa",
+            "it": "Campo Santa Maria Formosa"
+          },
+          "coordinate": [
+            12.34137,
+            45.43725
+          ],
+          "radiusM": 15
+        },
+        {
+          "id": "campo-san-giacomo-dall-orio",
+          "name": {
+            "en": "Campo San Giacomo dall’Orio",
+            "it": "Campo San Giacomo dall’Orio"
+          },
+          "coordinate": [
+            12.32701,
+            45.43997
+          ],
+          "radiusM": 15
+        },
+        {
+          "id": "campo-santi-apostoli",
+          "name": {
+            "en": "Campo Santi Apostoli",
+            "it": "Campo Santi Apostoli"
+          },
+          "coordinate": [
+            12.33645,
+            45.44045
+          ],
+          "radiusM": 12
+        },
+        {
+          "id": "campo-san-geremia",
+          "name": {
+            "en": "Campo San Geremia",
+            "it": "Campo San Geremia"
+          },
+          "coordinate": [
+            12.32448,
+            45.44266
+          ],
+          "radiusM": 15
+        },
+        {
+          "id": "campo-sant-aponal",
+          "name": {
+            "en": "Campo Sant’Aponal",
+            "it": "Campo Sant’Aponal"
+          },
+          "coordinate": [
+            12.33141,
+            45.43748
+          ],
+          "radiusM": 10
+        }
+      ],
+      "count": [
+        0,
+        0.8,
+        1
+      ],
+      "mix": {
+        "street-cleaner": 1
+      },
+      "facing": "any",
+      "position": {
+        "grade": "C",
+        "reason": {
+          "en": "In a campo on the door-to-door rounds, between 8.30 and noon from Monday to Saturday (VeneziaToday). Which campi a round crosses at any moment is not recorded, so the spot is a working sample. C.",
+          "it": "In un campo lungo il giro porta a porta, tra le 8.30 e mezzogiorno dal lunedì al sabato (VeneziaToday). Quali campi un giro attraversi in un dato momento non è registrato, perciò il punto è un campione indicativo. C."
+        },
+        "sourceIds": [
+          "veritas-2016"
+        ]
+      }
+    }
+  },
+  "figures": [],
+  "exclusions": [
+    {
+      "reason": {
+        "en": "The layer draws a sample of the people at work in the open, where a source places the work. It is not a count of the crowd or of the population, and it leaves out work done indoors and the people simply passing by.",
+        "it": "Lo strato disegna un campione delle persone al lavoro all’aperto, dove una fonte colloca il lavoro. Non è un conteggio della folla né della popolazione, e lascia fuori il lavoro al chiuso e chi semplicemente passa."
+      }
+    },
+    {
+      "reason": {
+        "en": "The people aboard boats, rowing or poling, belong to the boats of the edition and are not drawn here.",
+        "it": "Le persone a bordo delle barche, ai remi o alla pertica, appartengono alle barche dell’edizione e non sono disegnate qui."
+      }
+    }
+  ]
+}

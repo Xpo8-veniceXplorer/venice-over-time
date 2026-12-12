@@ -1,0 +1,906 @@
+{
+  "area": "lido",
+  "edition": "1997",
+  "key": "lido/1997",
+  "stage": "independent",
+  "status": "passed",
+  "reviewer": "Independent final re-check · Lido (Claude Opus 5.5)",
+  "date": "2026-12-12",
+  "note": {
+    "en": "Passed on re-check of 134d5e6c4. The Excelsior stands at 18.6 m, five storeys by type with its own note, and the Hungaria at the 20 m of its description of 1906, with the conflict with OpenStreetMap’s four storeys named on its card and in the edition note. Every named outline’s card names its building and cites its own sources, the Italian note has its comma, and the pools’ note no longer calls the hotels held.",
+    "it": "Superata alla riverifica di 134d5e6c4. L’Excelsior sorge a 18,6 m, cinque piani dedotti dal tipo con una nota propria, e l’Hungaria ai 20 m della sua descrizione del 1906, con il contrasto con i quattro piani di OpenStreetMap indicato sulla sua scheda e nella nota dell’edizione. La scheda di ogni sagoma nominata nomina il suo edificio e cita le proprie fonti, la nota italiana ha la sua virgola, e la nota delle piscine non dice più sospesi gli alberghi."
+  },
+  "record": "/reviews/district-audits/lido-1997-independent.json",
+  "reviewedHead": "134d5e6c42ee08fab85c3b0b5b8856efd9b8bd00",
+  "bakedHead": "8ec876fa0886535b861bd61f6c371e60a778aaaa",
+  "rechecks": [
+    {
+      "run": "lido-1997-recheck-134d5e6c",
+      "round": 2,
+      "date": "2026-12-12",
+      "reviewer": "Independent final re-check · Lido (Claude Opus 5.5)",
+      "reviewedHead": "134d5e6c42ee08fab85c3b0b5b8856efd9b8bd00",
+      "previousHead": "adf427dcb53ecbbfe84df50d80750e6cc2eb82f6",
+      "bakedHead": "068840ddd9d5971b452f5dfef6ce586cb6f37fc5",
+      "commitsReviewed": [
+        "0af6e83db",
+        "068840ddd"
+      ],
+      "status": "passed",
+      "method": {
+        "en": "Re-check of the Lido features that changed between the review head adf427dcb (bake 8ec876fa0) and 134d5e6c4 (bake 068840ddd), under the plan’s rule to fix what failed, not the batch: the rest of the sample stands, with no fresh draw. I read 0af6e83db, 7c6224fbe, cf21a0856 and 8f9440a12 and the re-bake 068840ddd; the other commits in the range belong to other areas, and none of them changes a Lido feature. I decoded every wall, roof and ridge of the Lido in the z16 tiles of both bakes and compared them by building, slot, properties and geometry; resolved each Lido wall’s evidence record in tile-evidence.json at both bakes; compared the roof chunks triangle by triangle and the shore tiles by rasterising them; and compared research/data/islands/lido.json, the island stock, reader-inputs.json, bake-overrides.json and c1600-cards.json between the heads. I rendered the changed cards with the reader’s featureCard and featureEvidence in English and Italian. I opened a local production build in headless Chromium at close views of the Excelsior, the Hungaria, the Des Bains and Malamocco.",
+        "it": "Riverifica degli elementi del Lido cambiati fra la revisione della verifica adf427dcb (rigenerazione 8ec876fa0) e 134d5e6c4 (rigenerazione 068840ddd), secondo la regola del piano di correggere ciò che non ha superato la verifica e non l’intero lotto: il resto del campione resta valido, senza nuova estrazione. Ho letto 0af6e83db, 7c6224fbe, cf21a0856 e 8f9440a12 e la rigenerazione 068840ddd; gli altri commit dell’intervallo riguardano altre aree, e nessuno cambia un elemento del Lido. Ho decodificato ogni muro, tetto e colmo del Lido nelle tessere a z16 delle due rigenerazioni e li ho confrontati per edificio, posizione, proprietà e geometria; ho risolto in tile-evidence.json la scheda di evidenza di ogni muro del Lido nelle due rigenerazioni; ho confrontato i blocchi dei tetti triangolo per triangolo e le tessere della riva rasterizzandole; e ho confrontato fra le due revisioni research/data/islands/lido.json, lo stock delle isole, reader-inputs.json, bake-overrides.json e c1600-cards.json. Ho generato le schede cambiate con featureCard e featureEvidence del lettore in inglese e in italiano. Ho aperto una build locale di produzione in Chromium headless da vedute ravvicinate dell’Excelsior, dell’Hungaria, del Des Bains e di Malamocco."
+      },
+      "results": [
+        {
+          "feature": "island-ctrn-c44d9675-c3ae-474c-b8fb-2f3f8648a818",
+          "attribute": "height",
+          "decision": "pass",
+          "evidence": {
+            "en": "The Excelsior stands at 18.6 m, C, from its own heights entry: five storeys at 3.71 m reasoned by type, as in 1913, with one height for the guest range and the lower public rooms and the 6.54 m LiDAR proxy named as reading a low part. Its roof now peaks at 23.1 m (11.1 m before); in the close view from the sea it stands above the houses with five rows of windows.",
+            "it": "L’Excelsior sorge a 18,6 m, C, dalla sua voce di altezza: cinque piani da 3,71 m dedotti dal tipo, come nel 1913, con una sola altezza per il corpo delle camere e le sale comuni più basse e l’indicatore LiDAR di 6,54 m indicato come lettura di una parte bassa. Il suo tetto culmina ora a 23,1 m (prima 11,1 m); nella veduta ravvicinata dal mare sale sopra le case con cinque file di finestre."
+          }
+        },
+        {
+          "feature": "island-ctrn-8d90cdac-66cf-41e8-9529-b75a78ca3f83",
+          "attribute": "height",
+          "decision": "pass",
+          "evidence": {
+            "en": "The Hungaria stands at 20 m, C, from the Gazzettino of 19 March 1906 via Nicoletto (five floors, about 20 m), with no change recorded before 1997. The note names OpenStreetMap’s four storeys today (14.84 m) as conflicting with the five floors of 1906 and prefers the dated description, and the edition note’s height sentence now says the same in both languages. Its roof peaks at 24.5 m (19.4 m before); in the close view it rises above the Landsat block units around it.",
+            "it": "L’Hungaria sorge a 20 m, C, dal Gazzettino del 19 marzo 1906 tramite Nicoletto (cinque piani, circa 20 m), senza cambiamenti registrati prima del 1997. La nota indica i quattro piani odierni di OpenStreetMap (14,84 m) come in contrasto con i cinque piani del 1906 e preferisce la descrizione datata, e la frase sulle altezze della nota dell’edizione dice ora lo stesso in entrambe le lingue. Il suo tetto culmina a 24,5 m (prima 19,4 m); nella veduta ravvicinata sale sopra le unità d’isolato Landsat attorno."
+          }
+        },
+        {
+          "feature": "named outlines kept in 1997",
+          "attribute": "height (note)",
+          "decision": "pass",
+          "evidence": {
+            "en": "All nine outlines the edition keeps now have their own heights entry: new ones for the Excelsior, the Hungaria, Santa Maria Assunta, Santa Maria Elisabetta, the Casinò, the Palazzo del Cinema and the airport terminal, beside the Des Bains and the bell tower. Each names its building and cites its own source: the Casinò as Eugenio Miozzi’s building of 1938 on the casemate of the Forte Quattro Fontane, the Palazzo del Cinema as Luigi Quagliata’s of 1937 from the Catalogo generale, the terminal as Mario Emmer’s of 1935 from the airport’s history. Apart from the Excelsior and the Hungaria, each height equals the one the wall carried before. English and Italian agree; L1997-N-cards is answered.",
+            "it": "Tutte e nove le sagome che l’edizione conserva hanno ora una propria voce di altezza: nuove per l’Excelsior, l’Hungaria, Santa Maria Assunta, Santa Maria Elisabetta, il Casinò, il Palazzo del Cinema e l’aerostazione, accanto al Des Bains e al campanile. Ognuna nomina il suo edificio e cita la propria fonte: il Casinò come l’edificio di Eugenio Miozzi del 1938 sulla casamatta del Forte Quattro Fontane, il Palazzo del Cinema come quello di Luigi Quagliata del 1937 dal Catalogo generale, l’aerostazione come quella di Mario Emmer del 1935 dalla storia dell’aeroporto. Salvo l’Excelsior e l’Hungaria, ogni altezza è uguale a quella che il muro portava prima. Inglese e italiano concordano; L1997-N-cards è risolto."
+          }
+        },
+        {
+          "feature": "editions[\"1997\"].note",
+          "attribute": "note",
+          "decision": "pass",
+          "evidence": {
+            "en": "The Italian note now reads “l’aerostazione del 1935, le chiese”, as the English does, and both name the Excelsior’s five storeys by type and the Hungaria’s 20 m of 1906; L1997-N1 is answered.",
+            "it": "La nota italiana dice ora «l’aerostazione del 1935, le chiese», come l’inglese, ed entrambe nominano i cinque piani dell’Excelsior dedotti dal tipo e i 20 m del 1906 dell’Hungaria; L1997-N1 è risolto."
+          }
+        },
+        {
+          "feature": "lido-modern-swimming-pools",
+          "attribute": "note",
+          "decision": "pass",
+          "evidence": {
+            "en": "The pools’ note, which every edition’s card shares, now says that no source dates any of the pools before 1997, so they are ground from 1500 to 1997. Its geometry and grades are unchanged in all seven editions, and in 1997 the pools are ground. English and Italian agree. It no longer says that the hotels are held; L1997-N2 is answered.",
+            "it": "La nota delle piscine, comune alle schede di tutte le edizioni, dice ora che nessuna fonte data alcuna piscina prima del 1997, perciò sono terreno dal 1500 al 1997. Geometria e gradi sono invariati in tutte e sette le edizioni, e nel 1997 le piscine sono terreno. Inglese e italiano concordano. Non dice più che gli alberghi sono sospesi; L1997-N2 è risolto."
+          }
+        }
+      ],
+      "remainingFailures": [],
+      "nits": [],
+      "visual": {
+        "browser": "Chromium 159.0.8154.6 headless via Playwright",
+        "viewport": {
+          "width": 1280,
+          "height": 800
+        },
+        "pageLoads": 29,
+        "consoleErrors": 0,
+        "pageErrors": 0,
+        "failedRequests": 0,
+        "externalRequests": 0,
+        "cameraPaths": [
+          "/?era=1997&place=arsenale&view=3d&cam=12.3685%2C45.4035%2C17.6%2C60%2C290",
+          "/?era=1997&place=arsenale&view=3d&cam=12.3730%2C45.4148%2C17.6%2C60%2C320",
+          "/?era=1997&place=arsenale&view=3d&cam=12.3762%2C45.4128%2C17.8%2C60%2C300",
+          "/?era=1997&place=arsenale&view=3d&cam=12.3389%2C45.3720%2C17.9%2C60%2C330"
+        ],
+        "note": {
+          "en": "The Excelsior stands above the beach behind its pier with five rows of windows, the Hungaria rises above the Landsat block units around it, and the Des Bains stands on its outline of 1924–1926; Malamocco’s church is unchanged. The session made 29 logged page loads on port 4325 with no console error, page error, failed request or request outside the local server. One further run stopped at a screenshot timeout under SwiftShader, and two cameras outside the map’s limits (pitch 70, zoom 18.2) fell back to the Arsenale. Views taken before the walls had loaded show roofs only; with a 30 s wait every view drew its walls. Screenshots stayed in the system temp folder, outside the checkout.",
+          "it": "L’Excelsior sorge sopra la spiaggia dietro il suo pontile con cinque file di finestre, l’Hungaria sale sopra le unità d’isolato Landsat attorno, e il Des Bains sorge sulla sua sagoma del 1924–1926; la chiesa di Malamocco è invariata. La sessione ha fatto 29 caricamenti di pagina registrati sulla porta 4325 senza errori di console o di pagina, richieste fallite o richieste esterne al server locale. Un’altra esecuzione si è fermata per il tempo scaduto di una schermata con SwiftShader, e due inquadrature fuori dai limiti della mappa (inclinazione 70, zoom 18,2) sono tornate all’Arsenale. Le vedute riprese prima che i muri fossero caricati mostrano solo i tetti; con un’attesa di 30 s ogni veduta ha disegnato i muri. Le schermate sono rimaste nella cartella temporanea di sistema, fuori dalla copia di lavoro."
+        }
+      },
+      "decision": "passed"
+    }
+  ],
+  "method": {
+    "en": "One independent pass on the pinned head adf427dcb, after the re-bake at 8ec876fa0; no open pull request changes a bake input. I decoded the z16 wall tiles at slot 6, kept the walls with island_area lido and deduplicated them by building_id: 6896 walls, 9 of them named or dated and 6887 ordinary. I drew the first 12 ordinary IDs in the SHA-256 order of auditPlan for run lido/1997/adf427dcb. The 12 draws are units of the Landsat built-up block group, and the nine kept outlines are the named walls. I identified the hotels, the Casinò, the Palazzo del Cinema and the terminal by the snapshot’s points of interest and the bake script’s constants, and compared their heights with 1913 and Today. I read every card through featureEvidence and the reader’s featureCard in English and Italian, checked the edition against lido.json, the Lido register, the dated-input and island-bake notes and the event list, and opened a local production build in headless Chromium at the fixed overview, crossing and landmark orbit and at close views.",
+    "it": "Un solo passaggio indipendente sulla revisione fissata adf427dcb, dopo la rigenerazione di 8ec876fa0; nessuna richiesta di modifica aperta cambia un dato della rigenerazione. Ho decodificato le tessere dei muri a z16 alla posizione 6, tenuto i muri con island_area lido ed eliminato i duplicati per building_id: 6896 muri, 9 nominati o datati e 6887 ordinari. Ho preso i primi 12 ID ordinari nell’ordine SHA-256 di auditPlan per l’esecuzione lido/1997/adf427dcb. Le 12 estrazioni sono unità del gruppo di isolati del costruito Landsat, e le nove sagome conservate sono i muri nominati. Ho identificato gli alberghi, il Casinò, il Palazzo del Cinema e l’aerostazione con i punti di interesse dell’estratto e le costanti dello script, e confrontato le loro altezze con il 1913 e con Oggi. Ho letto ogni scheda con featureEvidence e con featureCard del lettore in inglese e in italiano, verificato l’edizione su lido.json, sul registro del Lido, sulle note dei dati datati e della rigenerazione delle isole e sull’elenco degli eventi, e aperto una build di produzione locale in Chromium headless dalle inquadrature fisse d’insieme, di attraversamento e d’orbita e da vedute ravvicinate."
+  },
+  "sample": {
+    "run": "lido/1997/adf427dcb",
+    "population": 6887,
+    "ordinary": [
+      "island-block-lido-built-up-1997-62-u23",
+      "island-block-lido-built-up-1997-10-u34",
+      "island-block-lido-built-up-1997-63-u13",
+      "island-block-lido-built-up-1997-128-u18",
+      "island-block-lido-built-up-1997-186-u8",
+      "island-block-lido-built-up-1997-105-u21",
+      "island-block-lido-built-up-1997-368-u11",
+      "island-block-lido-built-up-1997-203-u3",
+      "island-block-lido-built-up-1997-34-u22",
+      "island-block-lido-built-up-1997-286-u4",
+      "island-block-lido-built-up-1997-12-u99",
+      "island-block-lido-built-up-1997-104-u21"
+    ],
+    "inventoryComplete": true,
+    "mandatory": [
+      "lido-modern-swimming-pools",
+      "lido-san-nicolo",
+      "lido-san-nicolo-jetty-mose-widening",
+      "island-ctrn-31ff4c39-5c7a-4b2e-a5ab-ff13da9b0345",
+      "island-ctrn-8d90cdac-66cf-41e8-9529-b75a78ca3f83",
+      "island-ctrn-c44d9675-c3ae-474c-b8fb-2f3f8648a818",
+      "island-ctrn-6fb77857-88df-4c2d-a420-3ea9e9d9d4f4",
+      "island-ctrn-cc3191f0-f247-41b7-88f9-8ee56559574a",
+      "island-ctrn-418824b4-aa13-42bf-8a74-ae1477a71fe2",
+      "island-ctrn-11126232-749b-45d3-9a40-57ccbe6c9b0d",
+      "island-ctrn-0282c918-7c56-4bfd-b72f-992d5e6a8adc",
+      "island-ctrn-945ceb48-5b36-4797-9227-8d904d93b01f"
+    ]
+  },
+  "audit": {
+    "attributesChecked": 144,
+    "failed": 2,
+    "failureRate": 0.0139,
+    "threshold": 0.02,
+    "countMethod": {
+      "en": "Six attributes, N included, for each of the 12 ordinary walls, San Nicolò, the two dated surfaces and the nine kept outlines: 24 features. The events are checked against what the edition draws and are not counted as separate attributes.",
+      "it": "Sei attributi, N compresi, per ciascuno dei 12 muri ordinari, per San Nicolò, per le due superfici datate e per le nove sagome conservate: 24 elementi. Gli eventi sono verificati su ciò che l’edizione disegna e non sono contati come attributi a parte."
+    },
+    "ordinaryAttributesChecked": 72,
+    "ordinaryAttributeFailures": 0,
+    "ordinaryEvidenceId": [
+      "i365"
+    ],
+    "ordinaryGrades": {
+      "position": "C",
+      "footprint": "D",
+      "height": "D",
+      "roof": "C",
+      "appearance": "C",
+      "date": "C"
+    },
+    "ordinaryEvidence": [
+      {
+        "id": "island-block-lido-built-up-1997-62-u23",
+        "evidenceId": "i365",
+        "heightMeters": 12.4,
+        "baseMeters": 0,
+        "heightMethod": "island-block-group",
+        "centre": [
+          12.378384,
+          45.42281
+        ],
+        "first": 6,
+        "last": 6,
+        "grades": {
+          "position": "C",
+          "footprint": "D",
+          "height": "D",
+          "roof": "C",
+          "appearance": "C",
+          "date": "C"
+        }
+      },
+      {
+        "id": "island-block-lido-built-up-1997-10-u34",
+        "evidenceId": "i365",
+        "heightMeters": 12.4,
+        "baseMeters": 0,
+        "heightMethod": "island-block-group",
+        "centre": [
+          12.339903,
+          45.369779
+        ],
+        "first": 6,
+        "last": 6,
+        "grades": {
+          "position": "C",
+          "footprint": "D",
+          "height": "D",
+          "roof": "C",
+          "appearance": "C",
+          "date": "C"
+        }
+      },
+      {
+        "id": "island-block-lido-built-up-1997-63-u13",
+        "evidenceId": "i365",
+        "heightMeters": 6.2,
+        "baseMeters": 0,
+        "heightMethod": "island-block-group",
+        "centre": [
+          12.370214,
+          45.41766
+        ],
+        "first": 6,
+        "last": 6,
+        "grades": {
+          "position": "C",
+          "footprint": "D",
+          "height": "D",
+          "roof": "C",
+          "appearance": "C",
+          "date": "C"
+        }
+      },
+      {
+        "id": "island-block-lido-built-up-1997-128-u18",
+        "evidenceId": "i365",
+        "heightMeters": 12.4,
+        "baseMeters": 0,
+        "heightMethod": "island-block-group",
+        "centre": [
+          12.371989,
+          45.417686
+        ],
+        "first": 6,
+        "last": 6,
+        "grades": {
+          "position": "C",
+          "footprint": "D",
+          "height": "D",
+          "roof": "C",
+          "appearance": "C",
+          "date": "C"
+        }
+      },
+      {
+        "id": "island-block-lido-built-up-1997-186-u8",
+        "evidenceId": "i365",
+        "heightMeters": 12.4,
+        "baseMeters": 0,
+        "heightMethod": "island-block-group",
+        "centre": [
+          12.376011,
+          45.419207
+        ],
+        "first": 6,
+        "last": 6,
+        "grades": {
+          "position": "C",
+          "footprint": "D",
+          "height": "D",
+          "roof": "C",
+          "appearance": "C",
+          "date": "C"
+        }
+      },
+      {
+        "id": "island-block-lido-built-up-1997-105-u21",
+        "evidenceId": "i365",
+        "heightMeters": 12.4,
+        "baseMeters": 0,
+        "heightMethod": "island-block-group",
+        "centre": [
+          12.371517,
+          45.41116
+        ],
+        "first": 6,
+        "last": 6,
+        "grades": {
+          "position": "C",
+          "footprint": "D",
+          "height": "D",
+          "roof": "C",
+          "appearance": "C",
+          "date": "C"
+        }
+      },
+      {
+        "id": "island-block-lido-built-up-1997-368-u11",
+        "evidenceId": "i365",
+        "heightMeters": 6.2,
+        "baseMeters": 0,
+        "heightMethod": "island-block-group",
+        "centre": [
+          12.360497,
+          45.403541
+        ],
+        "first": 6,
+        "last": 6,
+        "grades": {
+          "position": "C",
+          "footprint": "D",
+          "height": "D",
+          "roof": "C",
+          "appearance": "C",
+          "date": "C"
+        }
+      },
+      {
+        "id": "island-block-lido-built-up-1997-203-u3",
+        "evidenceId": "i365",
+        "heightMeters": 12.4,
+        "baseMeters": 0,
+        "heightMethod": "island-block-group",
+        "centre": [
+          12.368801,
+          45.409114
+        ],
+        "first": 6,
+        "last": 6,
+        "grades": {
+          "position": "C",
+          "footprint": "D",
+          "height": "D",
+          "roof": "C",
+          "appearance": "C",
+          "date": "C"
+        }
+      },
+      {
+        "id": "island-block-lido-built-up-1997-34-u22",
+        "evidenceId": "i365",
+        "heightMeters": 12.4,
+        "baseMeters": 0,
+        "heightMethod": "island-block-group",
+        "centre": [
+          12.376756,
+          45.422212
+        ],
+        "first": 6,
+        "last": 6,
+        "grades": {
+          "position": "C",
+          "footprint": "D",
+          "height": "D",
+          "roof": "C",
+          "appearance": "C",
+          "date": "C"
+        }
+      },
+      {
+        "id": "island-block-lido-built-up-1997-286-u4",
+        "evidenceId": "i365",
+        "heightMeters": 12.4,
+        "baseMeters": 0,
+        "heightMethod": "island-block-group",
+        "centre": [
+          12.366917,
+          45.405546
+        ],
+        "first": 6,
+        "last": 6,
+        "grades": {
+          "position": "C",
+          "footprint": "D",
+          "height": "D",
+          "roof": "C",
+          "appearance": "C",
+          "date": "C"
+        }
+      },
+      {
+        "id": "island-block-lido-built-up-1997-12-u99",
+        "evidenceId": "i365",
+        "heightMeters": 12.4,
+        "baseMeters": 0,
+        "heightMethod": "island-block-group",
+        "centre": [
+          12.362677,
+          45.400073
+        ],
+        "first": 6,
+        "last": 6,
+        "grades": {
+          "position": "C",
+          "footprint": "D",
+          "height": "D",
+          "roof": "C",
+          "appearance": "C",
+          "date": "C"
+        }
+      },
+      {
+        "id": "island-block-lido-built-up-1997-104-u21",
+        "evidenceId": "i365",
+        "heightMeters": 12.4,
+        "baseMeters": 0,
+        "heightMethod": "island-block-group",
+        "centre": [
+          12.358467,
+          45.399872
+        ],
+        "first": 6,
+        "last": 6,
+        "grades": {
+          "position": "C",
+          "footprint": "D",
+          "height": "D",
+          "roof": "C",
+          "appearance": "C",
+          "date": "C"
+        }
+      }
+    ],
+    "landmarkModels": [
+      {
+        "id": "lido-san-nicolo",
+        "note": {
+          "en": "The church of 1627–1628 follows the survey outline of way 140950703 (model x −15 to 9.4 m, y −77.25 to −26.9 m; outline x −15 to 9.5 m, y −77.1 to −27.5 m) and the four ranges the monastery outline (model x 4–82.5 m, y −31.9 to 28.9 m; outline x 4–81.9 m, y −31.9 to 28.9 m), at the 2008 LiDAR eaves of 12.47 m and 12.12 m. Levi (1890, §141, p. 88) gives the tower about 38 m with a fifteenth-century shaft and a seventeenth-century belfry, and Bernardello and Merlo date the cloister to 1530, the dormitory’s raising to 1584 and the north range’s present form to about 1620, all before 1729. No wall enters the site’s clearance. All six attributes are C with their reasoning. Supported.",
+          "it": "La chiesa del 1627–1628 segue la sagoma di rilievo del way 140950703 (modello x da −15 a 9,4 m, y da −77,25 a −26,9 m; sagoma x da −15 a 9,5 m, y da −77,1 a −27,5 m) e le quattro ali la sagoma del monastero (modello x 4–82,5 m, y da −31,9 a 28,9 m; sagoma x 4–81,9 m, y da −31,9 a 28,9 m), alle gronde LiDAR del 2008 di 12,47 m e 12,12 m. Levi (1890, §141, p. 88) dà al campanile circa 38 m con canna del Quattrocento e cella del Seicento, e Bernardello e Merlo datano il chiostro al 1530, il sopralzo del dormitorio al 1584 e la forma attuale dell’ala nord a verso il 1620, tutti anteriori al 1729. Nessun muro entra nell’area di rispetto del sito. Tutti e sei gli attributi sono C con la loro motivazione. Sostenuto."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "C",
+          "roof": "C",
+          "appearance": "C",
+          "date": "C"
+        },
+        "result": "pass"
+      }
+    ],
+    "namedStockWalls": [
+      {
+        "id": "island-ctrn-31ff4c39-5c7a-4b2e-a5ab-ff13da9b0345",
+        "name": {
+          "en": "The Grand Hotel des Bains",
+          "it": "Il Grand Hotel des Bains"
+        },
+        "evidenceId": "i181",
+        "heightMeters": 18.6,
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "C",
+          "roof": "C",
+          "appearance": "D",
+          "date": "C"
+        },
+        "result": "pass",
+        "note": {
+          "en": "The Grand Hotel des Bains stands on its survey outline, the form Sicher gave it in 1924–1926, at 18.6 m: the five-storey wings Nicoletto describes at 3.71 m, at C with its note. Supported.",
+          "it": "Il Grand Hotel des Bains sorge sulla sua sagoma di rilievo, la forma datagli da Sicher nel 1924–1926, a 18,6 m: le ali di cinque piani descritte da Nicoletto a 3,71 m, a C con la sua nota. Sostenuto."
+        }
+      },
+      {
+        "id": "island-ctrn-8d90cdac-66cf-41e8-9529-b75a78ca3f83",
+        "name": {
+          "en": "The Ausonia & Hungaria",
+          "it": "L’Ausonia & Hungaria"
+        },
+        "evidenceId": "i54",
+        "heightMeters": 14.84,
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "C",
+          "roof": "C",
+          "appearance": "D",
+          "date": "C"
+        },
+        "result": "fail: height",
+        "note": {
+          "en": "The Hungaria stands on its survey outline. Its height fails: see the failures. The other five attributes are supported.",
+          "it": "L’Hungaria sorge sulla sua sagoma di rilievo. La sua altezza non supera la verifica: vedere gli errori. Gli altri cinque attributi sono sostenuti."
+        }
+      },
+      {
+        "id": "island-ctrn-c44d9675-c3ae-474c-b8fb-2f3f8648a818",
+        "name": {
+          "en": "The Excelsior",
+          "it": "L’Excelsior"
+        },
+        "evidenceId": "i54",
+        "heightMeters": 6.54,
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "C",
+          "roof": "C",
+          "appearance": "D",
+          "date": "C"
+        },
+        "result": "fail: height",
+        "note": {
+          "en": "The Excelsior stands on its survey outline, still a hotel in 1997. Its height fails: see the failures. The other five attributes are supported.",
+          "it": "L’Excelsior sorge sulla sua sagoma di rilievo, ancora albergo nel 1997. La sua altezza non supera la verifica: vedere gli errori. Gli altri cinque attributi sono sostenuti."
+        }
+      },
+      {
+        "id": "island-ctrn-6fb77857-88df-4c2d-a420-3ea9e9d9d4f4",
+        "name": {
+          "en": "The Casinò",
+          "it": "Il Casinò"
+        },
+        "evidenceId": "i54",
+        "heightMeters": 17.42,
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "C",
+          "roof": "C",
+          "appearance": "D",
+          "date": "C"
+        },
+        "result": "pass",
+        "note": {
+          "en": "The Casinò of 1934–1938 (Miozzi; fortificazioni.net) stands on way 141987773 at its 2008 LiDAR eaves of 17.42 m, carried back at C. Supported.",
+          "it": "Il Casinò del 1934–1938 (Miozzi; fortificazioni.net) sorge sul way 141987773 alla gronda LiDAR del 2008 di 17,42 m, riportata indietro con grado C. Sostenuto."
+        }
+      },
+      {
+        "id": "island-ctrn-cc3191f0-f247-41b7-88f9-8ee56559574a",
+        "name": {
+          "en": "The Palazzo del Cinema",
+          "it": "Il Palazzo del Cinema"
+        },
+        "evidenceId": "i54",
+        "heightMeters": 9.68,
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "C",
+          "roof": "C",
+          "appearance": "D",
+          "date": "C"
+        },
+        "result": "pass",
+        "note": {
+          "en": "The Palazzo del Cinema of 1937 (Catalogo generale 0500266691) stands on way 141989006, where the snapshot places its point, at its 2008 LiDAR eaves of 9.68 m. Supported.",
+          "it": "Il Palazzo del Cinema del 1937 (Catalogo generale 0500266691) sorge sul way 141989006, dove l’estratto ne colloca il punto, alla gronda LiDAR del 2008 di 9,68 m. Sostenuto."
+        }
+      },
+      {
+        "id": "island-ctrn-418824b4-aa13-42bf-8a74-ae1477a71fe2",
+        "name": {
+          "en": "The airport terminal",
+          "it": "L’aerostazione"
+        },
+        "evidenceId": "i54",
+        "heightMeters": 4.43,
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "C",
+          "roof": "C",
+          "appearance": "D",
+          "date": "C"
+        },
+        "result": "pass",
+        "note": {
+          "en": "The airport terminal, inaugurated in 1935, stands on way 140950525 at its 2008 LiDAR eaves of 4.43 m. Supported.",
+          "it": "L’aerostazione, inaugurata nel 1935, sorge sul way 140950525 alla gronda LiDAR del 2008 di 4,43 m. Sostenuto."
+        }
+      },
+      {
+        "id": "island-ctrn-11126232-749b-45d3-9a40-57ccbe6c9b0d",
+        "name": {
+          "en": "Santa Maria Elisabetta",
+          "it": "Santa Maria Elisabetta"
+        },
+        "evidenceId": "i54",
+        "heightMeters": 7.25,
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "C",
+          "roof": "C",
+          "appearance": "D",
+          "date": "C"
+        },
+        "result": "pass",
+        "note": {
+          "en": "Santa Maria Elisabetta stands on its survey outline at its 2008 LiDAR eaves of 7.25 m. Levi (1890, pp. 72–73) has the old oratory made a parish in 1627 and probably rebuilt larger before its consecration in 1671, still in use in 1890. Presence and date C are supported, the roof is drawn hipped and the appearance is D with no façade type. Supported.",
+          "it": "Santa Maria Elisabetta sorge sulla sua sagoma di rilievo alla gronda LiDAR del 2008 di 7,25 m. Levi (1890, pp. 72–73) dice l’antico oratorio eretto in parrocchia nel 1627 e probabilmente rifatto più ampio prima della consacrazione del 1671, ancora in uso nel 1890. Presenza e data C sono sostenute, il tetto è disegnato a padiglione e l’aspetto è D, senza tipo di facciata. Sostenuto."
+        }
+      },
+      {
+        "id": "island-ctrn-0282c918-7c56-4bfd-b72f-992d5e6a8adc",
+        "name": {
+          "en": "Santa Maria Assunta, Malamocco",
+          "it": "Santa Maria Assunta, Malamocco"
+        },
+        "evidenceId": "i54",
+        "heightMeters": 12.5,
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "C",
+          "roof": "C",
+          "appearance": "D",
+          "date": "C"
+        },
+        "result": "pass",
+        "note": {
+          "en": "Santa Maria Assunta stands on its 2010 survey outline at 12.5 m, its 2008 LiDAR eaves carried back under its own heights entry. Italian Wikipedia dates the church to the fifteenth century and Levi (1890, p. 72) has it rebuilt on an older one, which supports presence, position, footprint and height at C. Its appearance is D, with no façade type, and its roof C. From bearing 200 the model shows a low pitched roof; from the fixed bearings it reads as nearly flat, as the c. 1600 review noted. Supported.",
+          "it": "Santa Maria Assunta sorge sulla sua sagoma di rilievo del 2010 a 12,5 m, la sua gronda LiDAR del 2008 riportata indietro con una voce di altezza propria. Wikipedia in italiano data la chiesa al Quattrocento e Levi (1890, p. 72) la dice rifabbricata su una più antica, il che sostiene presenza, posizione, sagoma e altezza a C. Il suo aspetto è D, senza tipo di facciata, e il tetto C. Dalla direzione 200 il modello mostra un tetto a falde basse; dalle inquadrature fisse appare quasi piatto, come notava la verifica del 1600 circa. Sostenuto."
+        }
+      },
+      {
+        "id": "island-ctrn-945ceb48-5b36-4797-9227-8d904d93b01f",
+        "name": {
+          "en": "Malamocco’s bell tower",
+          "it": "Il campanile di Malamocco"
+        },
+        "evidenceId": "i265",
+        "heightMeters": 19,
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "C",
+          "roof": "C",
+          "appearance": "D",
+          "date": "C"
+        },
+        "result": "pass",
+        "note": {
+          "en": "Malamocco’s bell tower stands on its survey outline at the 19 m that Levi (1890, p. 72) prints, dating it to the seventeenth century as a replacement for an older tower. Height C rests on that printed figure. It is drawn as a plain prism, appearance D. Supported.",
+          "it": "Il campanile di Malamocco sorge sulla sua sagoma di rilievo ai 19 m stampati da Levi (1890, p. 72), che lo data al Seicento in sostituzione di una torre più antica. L’altezza C poggia su quella cifra stampata. È disegnato come un prisma semplice, aspetto D. Sostenuto."
+        }
+      }
+    ],
+    "datedSurfaces": [
+      {
+        "id": "lido-san-nicolo-jetty-mose-widening",
+        "kind": "water",
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "N",
+          "roof": "N",
+          "appearance": "C",
+          "date": "C"
+        },
+        "result": "pass",
+        "note": {
+          "en": "Water over today’s jetty root outside a 14 m band about the pre-MOSE centreline read on the 1994–1998 national orthophoto. The MOSE works began on 14 May 2003. In the jetty view the arm is a narrow mole. Height and roof are N. Supported.",
+          "it": "Acqua sulla radice odierna del molo fuori di una fascia di 14 m attorno all’asse anteriore al MOSE letto sull’ortofoto nazionale 1994–1998. I lavori del MOSE iniziarono il 14 maggio 2003. Nella veduta del molo il braccio è un molo stretto. Altezza e tetto sono N. Sostenuto."
+        }
+      },
+      {
+        "id": "lido-modern-swimming-pools",
+        "kind": "land",
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "N",
+          "roof": "N",
+          "appearance": "C",
+          "date": "C"
+        },
+        "result": "pass",
+        "note": {
+          "en": "Ground under the modern swimming pools. As drawn it is supported, since no source dates any of them before 1997. The card’s reason, that the hotels and villas they belong to are held, is wrong for the parts beside the Excelsior (537 m²) and the Des Bains (727 m² and 171 m²), which stand in 1997: see the nits.",
+          "it": "Terreno sotto le piscine moderne. Così disegnato è sostenuto, poiché nessuna fonte ne data alcuna prima del 1997. La ragione della scheda, che gli alberghi e le ville cui appartengono sono sospesi, è errata per le parti accanto all’Excelsior (537 m²) e al Des Bains (727 m² e 171 m²), che nel 1997 sono in piedi: vedere i rilievi minori."
+        }
+      }
+    ],
+    "eventDecisions": [
+      {
+        "id": "des-bains-rebuilt",
+        "treatment": "drawn",
+        "note": {
+          "en": "Sicher’s form of 1924–1926 at 18.6 m. Supported.",
+          "it": "La forma di Sicher del 1924–1926 a 18,6 m. Sostenuto."
+        }
+      },
+      {
+        "id": "casino",
+        "treatment": "drawn",
+        "note": {
+          "en": "Finished in 1938. Supported.",
+          "it": "Compiuto nel 1938. Sostenuto."
+        }
+      },
+      {
+        "id": "palazzo-del-cinema",
+        "treatment": "drawn",
+        "note": {
+          "en": "Dated 1937. Supported.",
+          "it": "Datato 1937. Sostenuto."
+        }
+      },
+      {
+        "id": "airport-terminal",
+        "treatment": "drawn",
+        "note": {
+          "en": "Inaugurated in 1935. Supported.",
+          "it": "Inaugurata nel 1935. Sostenuto."
+        }
+      },
+      {
+        "id": "growth-1946-1970",
+        "treatment": "block group",
+        "note": {
+          "en": "Inside the Landsat built-up land, not drawn building by building. Supported.",
+          "it": "Dentro il costruito della scena Landsat, non disegnato edificio per edificio. Sostenuto."
+        }
+      },
+      {
+        "id": "mose-inlet-works",
+        "treatment": "water",
+        "note": {
+          "en": "Begun on 14 May 2003; the widening is water. Supported.",
+          "it": "Iniziati il 14 maggio 2003; l’allargamento è acqua. Sostenuto."
+        }
+      }
+    ]
+  },
+  "failures": [
+    {
+      "id": "island-ctrn-c44d9675-c3ae-474c-b8fb-2f3f8648a818",
+      "attribute": "height",
+      "finding": {
+        "en": "The Excelsior stands at 6.54 m, the 2008 LiDAR eaves proxy carried back at C, on a card that gives only the edition’s rule. The 1997 note lists it among the hotels still in use, and the Lido’s dated-input note and gap lido-build-hotel-heights record that the proxy reads a courtyard or a low part of this outline. Two storeys to the eaves do not represent the standing hotel, so C is not supported.",
+        "it": "L’Excelsior sorge a 6,54 m, l’indicatore LiDAR di gronda del 2008 riportato indietro con grado C, su una scheda che dà solo la regola dell’edizione. La nota del 1997 lo elenca fra gli alberghi ancora in uso, e la nota dei dati datati del Lido e la lacuna lido-build-hotel-heights registrano che l’indicatore legge una corte o una parte bassa di questa sagoma. Due piani alla gronda non rappresentano l’albergo in piedi, perciò C non è sostenuto."
+      },
+      "fix": {
+        "en": "Correct the feature: give the Excelsior a height of its own in research/data/islands/lido.json, editions[\"1997\"].heights[\"island-ctrn-c44d9675-c3ae-474c-b8fb-2f3f8648a818\"], from a source of its storeys, at C with its note and sources; or hold the outline.",
+        "it": "Correggere l’elemento: dare all’Excelsior un’altezza propria in research/data/islands/lido.json, editions[\"1997\"].heights[\"island-ctrn-c44d9675-c3ae-474c-b8fb-2f3f8648a818\"], da una fonte dei suoi piani, a C con nota e fonti; oppure tenere la sagoma in sospeso."
+      },
+      "evidence": [
+        "research/data/islands/lido.json, editions[\"1997\"].keep and .heights",
+        "research/directory/gaps/islands-lido-build.json, lido-build-hotel-heights",
+        "lido-1997-excelsior.jpg"
+      ]
+    },
+    {
+      "id": "island-ctrn-8d90cdac-66cf-41e8-9529-b75a78ca3f83",
+      "attribute": "height",
+      "finding": {
+        "en": "The Hungaria stands at 14.84 m, its Today height from an OpenStreetMap count of four storeys at 3.71 m. The 1913 edition gives the same building 20 m from the Gazzettino of 19 March 1906 (five floors, about 20 m, via Nicoletto), and no source records a change between 1913 and 1997. The carried-back height is more than one storey from that dated description, and the 1997 card says its heights are the 2008 LiDAR eaves, which is not this wall’s source.",
+        "it": "L’Hungaria sorge a 14,84 m, la sua altezza odierna da un numero di quattro piani di OpenStreetMap a 3,71 m. L’edizione del 1913 dà allo stesso edificio 20 m dal Gazzettino del 19 marzo 1906 (cinque piani, circa 20 m, tramite Nicoletto), e nessuna fonte registra un cambiamento fra il 1913 e il 1997. L’altezza riportata indietro dista più di un piano da quella descrizione datata, e la scheda del 1997 dice che le sue altezze sono le gronde LiDAR del 2008, che non è la fonte di questo muro."
+      },
+      "fix": {
+        "en": "Correct the feature: add island-ctrn-8d90cdac-66cf-41e8-9529-b75a78ca3f83 to research/data/islands/lido.json, editions[\"1997\"].heights at the 20 m of the 1913 entry, with its note and the nicoletto-2024 source; or give the storey count with its reasoning and name the conflict with the 1906 description. Correct the height sentence of editions[\"1997\"].note in both languages.",
+        "it": "Correggere l’elemento: aggiungere island-ctrn-8d90cdac-66cf-41e8-9529-b75a78ca3f83 a research/data/islands/lido.json, editions[\"1997\"].heights con i 20 m della voce del 1913, con la sua nota e la fonte nicoletto-2024; oppure dare il numero dei piani con la sua motivazione e nominare il contrasto con la descrizione del 1906. Correggere la frase sulle altezze di editions[\"1997\"].note in entrambe le lingue."
+      },
+      "evidence": [
+        "research/data/islands/lido.json, editions[\"1913\"].heights and editions[\"1997\"].heights",
+        "research/data/period-city/island-stock.geojson.gz, method osm-levels",
+        "research/notes/city/lido-dated-input.md, Heights of their own"
+      ]
+    }
+  ],
+  "nits": [
+    {
+      "id": "L1997-N1",
+      "record": "research/data/islands/lido.json, editions[\"1997\"].note.it",
+      "finding": {
+        "en": "The Italian note lacks a comma: “l’aerostazione del 1935 le chiese di Santa Maria Elisabetta”, where the English reads “the airport terminal of 1935, the churches”.",
+        "it": "Nella nota italiana manca una virgola: «l’aerostazione del 1935 le chiese di Santa Maria Elisabetta», dove l’inglese dice «the airport terminal of 1935, the churches»."
+      },
+      "fix": {
+        "en": "Write “l’aerostazione del 1935, le chiese”.",
+        "it": "Scrivere «l’aerostazione del 1935, le chiese»."
+      }
+    },
+    {
+      "id": "L1997-N2",
+      "record": "research/data/islands/lido.json, editions[\"1997\"].surfaces modern-swimming-pools: note",
+      "finding": {
+        "en": "The pool surface’s note says the hotels and villas the pools belong to are held in 1997, but its parts beside the Excelsior (537 m²) and the Des Bains (727 m² and 171 m²) belong to hotels the edition draws.",
+        "it": "La nota della superficie delle piscine dice che gli alberghi e le ville cui appartengono sono sospesi nel 1997, ma le sue parti accanto all’Excelsior (537 m²) e al Des Bains (727 m² e 171 m²) appartengono ad alberghi che l’edizione disegna."
+      },
+      "fix": {
+        "en": "Say that no source dates any of the pools before 1997, in both languages.",
+        "it": "Dire in entrambe le lingue che nessuna fonte data alcuna piscina prima del 1997."
+      }
+    },
+    {
+      "id": "L1997-N-cards",
+      "record": "research/data/islands/lido.json, editions[\"1997\"].keep; the reader’s featureCard",
+      "finding": {
+        "en": "The kept outlines’ cards carry the edition note and the edition’s whole source list, and are headed “Building carried back from its Today outline and height”. A reader who opens one does not learn which named building it is, except where a heights entry gives a note of its own.",
+        "it": "Le schede delle sagome conservate portano la nota dell’edizione e l’intero elenco delle fonti dell’edizione, con il titolo «Edificio riportato dalla sua sagoma e altezza odierne». Chi ne apre una non sa quale edificio nominato sia, salvo dove una voce di altezza dà una nota propria."
+      },
+      "fix": {
+        "en": "Give each kept named outline a note of its own in both languages that names it and cites its own sources.",
+        "it": "Dare a ogni sagoma nominata conservata una nota propria in entrambe le lingue che la nomini e citi le sue fonti."
+      }
+    }
+  ],
+  "observations": [
+    {
+      "en": "The 12 sampled units belong to the built-up block group of the Landsat 5 scene of 17 September 1997, three storeys give or take one by the 2011 census median (6.2–12.4 m), graded C D D C C C. None lies on the beaches, the airfield, the sports grounds or the parks, and none enters a kept outline or San Nicolò’s clearance. All 72 attributes are supported, and English and Italian agree row by row.",
+      "it": "Le 12 unità estratte appartengono al gruppo di isolati del costruito della scena Landsat 5 del 17 settembre 1997, tre piani uno in più o in meno secondo la mediana del censimento del 2011 (6,2–12,4 m), con gradi C D D C C C. Nessuna sta su spiagge, aeroporto, campi sportivi o parchi, e nessuna entra in una sagoma conservata o nell’area di rispetto di San Nicolò. Tutti i 72 attributi sono sostenuti, e inglese e italiano concordano riga per riga."
+    }
+  ],
+  "visual": {
+    "browser": "Headless Chromium 159.0.8154.6 via Playwright",
+    "viewport": {
+      "width": 1280,
+      "height": 800
+    },
+    "editionSlot": 6,
+    "pageLoads": 10,
+    "fixedCameras": [
+      {
+        "approach": "overview",
+        "url": "/?era=1997&place=arsenale&view=3d&cam=12.36200%2C45.39200%2C12.90%2C35.0%2C25.0",
+        "file": "lido-1997-overview.jpg"
+      },
+      {
+        "approach": "boundary",
+        "url": "/?era=1997&place=arsenale&view=3d&cam=12.36000%2C45.41900%2C15.30%2C60.0%2C150.0",
+        "file": "lido-1997-boundary.jpg"
+      },
+      {
+        "approach": "landmark orbit 1",
+        "url": "/?era=1997&place=arsenale&view=3d&cam=12.38082%2C45.42793%2C17.20%2C58.0%2C200.0",
+        "file": "lido-1997-orbit-1.jpg"
+      },
+      {
+        "approach": "landmark orbit 2",
+        "url": "/?era=1997&place=arsenale&view=3d&cam=12.38082%2C45.42793%2C17.20%2C58.0%2C320.0",
+        "file": "lido-1997-orbit-2.jpg"
+      },
+      {
+        "approach": "landmark orbit 3",
+        "url": "/?era=1997&place=arsenale&view=3d&cam=12.38082%2C45.42793%2C17.20%2C58.0%2C80.0",
+        "file": "lido-1997-orbit-3.jpg"
+      }
+    ],
+    "additionalViews": [
+      {
+        "view": "malamocco",
+        "url": "/?era=1997&place=arsenale&view=3d&cam=12.33920%2C45.37270%2C17.60%2C55.0%2C20.0",
+        "file": "lido-1997-malamocco.jpg"
+      },
+      {
+        "view": "sanNicolo",
+        "url": "/?era=1997&place=arsenale&view=3d&cam=12.38180%2C45.42780%2C18.00%2C55.0%2C300.0",
+        "file": "lido-1997-sanNicolo.jpg"
+      },
+      {
+        "view": "hotels",
+        "url": "/?era=1997&place=arsenale&view=3d&cam=12.37350%2C45.41450%2C16.60%2C55.0%2C40.0",
+        "file": "lido-1997-hotels.jpg"
+      },
+      {
+        "view": "excelsior",
+        "url": "/?era=1997&place=arsenale&view=3d&cam=12.36670%2C45.40450%2C17.20%2C55.0%2C70.0",
+        "file": "lido-1997-excelsior.jpg"
+      },
+      {
+        "view": "sanNicoloJetty",
+        "url": "/?era=1997&place=arsenale&view=3d&cam=12.40500%2C45.42850%2C15.30%2C45.0%2C20.0",
+        "file": "lido-1997-sanNicoloJetty.jpg"
+      }
+    ],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "httpErrors": [],
+    "failedRequests": [],
+    "externalRequests": [],
+    "note": {
+      "en": "The built-up group fills the villa quarters with row units, and the beaches, the airfield and the parks stay open. The Des Bains stands at 18.6 m and the Excelsior as a low slab. The San Nicolò jetty is the narrow pre-MOSE mole. No console error, page error, HTTP error, failed request or request outside the local server in any of the 10 views. Screenshots stayed in the system temp folder, outside the checkout.",
+      "it": "Il gruppo del costruito riempie i quartieri delle ville con unità a schiera, e spiagge, aeroporto e parchi restano aperti. Il Des Bains sorge a 18,6 m e l’Excelsior come una lastra bassa. Il molo di San Nicolò è il molo stretto anteriore al MOSE. Nessun errore di console o di pagina, nessun errore HTTP, nessuna richiesta fallita o esterna al server locale in alcuna delle 10 vedute. Le schermate sono rimaste nella cartella temporanea di sistema, fuori dalla copia di lavoro."
+    }
+  },
+  "sources": {
+    "registers": [
+      "research/data/islands/lido.json",
+      "research/data/islands/lido-events.json",
+      "research/data/islands/reader-inputs.json",
+      "research/notes/registers/islands-lido.md",
+      "research/notes/registers/gaps-cartography-lido.md",
+      "research/notes/registers/lido-mainland-edge.md",
+      "research/notes/city/lido-dated-input.md",
+      "research/notes/city/islands-bake.md",
+      "research/directory/sources/islands-lido-build.json",
+      "research/data/period-city/tile-evidence.json"
+    ],
+    "check": {
+      "en": "All 35 sources the Lido input cites are entries of the research directory, and none is restricted; the restricted register islands-lido-cadastre.md is cited by name only and nothing from it is copied here. The edition’s events were checked against what it draws, and nothing appears before its date. test/lido-dated-input.test.js and test/island-areas.test.js pass at the reviewed head (13 of 13).",
+      "it": "Tutte le 35 fonti citate dai dati del Lido sono voci del repertorio della ricerca, e nessuna è riservata; il registro riservato islands-lido-cadastre.md è citato solo per nome e nulla vi è copiato. Gli eventi dell’edizione sono stati verificati su ciò che disegna, e nulla compare prima della sua data. test/lido-dated-input.test.js e test/island-areas.test.js passano alla revisione verificata (13 su 13)."
+    }
+  },
+  "registryEntry": {
+    "status": "passed",
+    "reviewer": "Independent final re-check · Lido (Claude Opus 5.5)",
+    "date": "2026-12-12",
+    "note": {
+      "en": "Passed on re-check of 134d5e6c4. The Excelsior stands at 18.6 m, five storeys by type with its own note, and the Hungaria at the 20 m of its description of 1906, with the conflict with OpenStreetMap’s four storeys named on its card and in the edition note. Every named outline’s card names its building and cites its own sources, the Italian note has its comma, and the pools’ note no longer calls the hotels held.",
+      "it": "Superata alla riverifica di 134d5e6c4. L’Excelsior sorge a 18,6 m, cinque piani dedotti dal tipo con una nota propria, e l’Hungaria ai 20 m della sua descrizione del 1906, con il contrasto con i quattro piani di OpenStreetMap indicato sulla sua scheda e nella nota dell’edizione. La scheda di ogni sagoma nominata nomina il suo edificio e cita le proprie fonti, la nota italiana ha la sua virgola, e la nota delle piscine non dice più sospesi gli alberghi."
+    },
+    "record": "/reviews/district-audits/lido-1997-independent.json"
+  }
+}

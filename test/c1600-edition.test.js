@@ -232,7 +232,7 @@ test('the island areas are built back from c. 1729, with the changes after 1600 
   // Lazzaretto Nuovo locator has the Tezon Grande standing in c. 1600.
   assert.doesNotMatch(islandCoverage('minor-islands', 'c1600').note.en, /1717–1740/)
   assert.match(featureEvidence('c1600', 'sant-erasmo-lazzaretto-nuovo').note.en, /stands in c\. 1600 as its own model/)
-  assert.match(featureEvidence('c1729', 'sant-erasmo-lazzaretto-nuovo').note.en, /stands from c\. 1729/)
+  assert.match(featureEvidence('c1729', 'sant-erasmo-lazzaretto-nuovo').note.en, /stands from c\. 1600 as its own model/)
   assert.match(build.islands.events['sant-erasmo']['se-old-church'].reason.en, /rebuilt in 1120 and pulled down/)
   // Santi Maria e Donato holds its south annex, of the 16th or 17th century, and records the baptistery that stood until
   // 1719; Poveglia's tower, first shown in 1735–1738, is held.

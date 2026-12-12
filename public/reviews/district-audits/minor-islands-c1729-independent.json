@@ -1,0 +1,910 @@
+{
+  "area": "minor-islands",
+  "edition": "c1729",
+  "key": "minor-islands/c1729",
+  "stage": "independent",
+  "status": "passed",
+  "reviewer": "Independent final re-check, round 3 (Claude Opus 5.5)",
+  "date": "2026-12-12",
+  "note": {
+    "en": "Passed on re-check of c060a12cc: none of the 41 attributes checked fails. Lagoon now covers the base map’s whole Ex Poveglia island, widened by 4 m, so no shore is left at any of the six battery sites, and the note says why Ex Poveglia’s water reaches beyond the OpenStreetMap outline.",
+    "it": "Superata alla riverifica di c060a12cc: nessuno dei 41 attributi verificati fallisce. La laguna copre ora l’intera isola di Ex Poveglia della base, allargata di 4 m, perciò in nessuno dei sei siti delle batterie resta una riva, e la nota spiega perché l’acqua di Ex Poveglia va oltre la sagoma OpenStreetMap."
+  },
+  "record": "/reviews/district-audits/minor-islands-c1729-independent.json",
+  "reviewedHead": "c060a12cc85490eccb88783c9d0b73238468dc3b",
+  "bakedHead": "8ec876fa0886535b861bd61f6c371e60a778aaaa",
+  "rechecks": [
+    {
+      "run": "minor-islands-c1729-recheck-134d5e6c",
+      "round": 2,
+      "date": "2026-12-12",
+      "reviewer": "Independent final re-check · Minor islands (Claude Opus 5.5)",
+      "reviewedHead": "134d5e6c42ee08fab85c3b0b5b8856efd9b8bd00",
+      "previousHead": "adf427dcb53ecbbfe84df50d80750e6cc2eb82f6",
+      "bakedHead": "068840ddd9d5971b452f5dfef6ce586cb6f37fc5",
+      "commitsReviewed": [
+        "a9dc988fe",
+        "85b458ef9",
+        "4f2f261bd",
+        "7c6224fbe",
+        "cf21a0856",
+        "068840ddd"
+      ],
+      "status": "corrections-required",
+      "method": {
+        "en": "Re-check of the review of adf427dcb, under the plan’s rule to fix what failed, not the batch: only the features that failed in c. 1729, the observations with the same cause and the features the fix commits changed are re-checked; the rest of the sample stands, with no fresh draw. I read the fix commits a9dc988fe, 85b458ef9 and 4f2f261bd, the Today stock regrades 7c6224fbe and cf21a0856 and the re-bake 068840ddd. At both heads I decoded every changed z12–z16 building tile (walls, roofs and ridges), the changed roof chunks, public/city/revisions.geojson and the changed shore tiles, resolved each evidence key to its record and kept the minor islands’ features. I measured each dated surface against the base map’s z14 water on a 0.5–1 m grid, rendered each changed card with the reader’s featureCard in English and Italian, and opened a local production build of 134d5e6c4 in headless Chromium at close views of each changed site.",
+        "it": "Riverifica della verifica di adf427dcb, secondo la regola del piano di correggere ciò che non ha superato la verifica e non l’intero lotto: sono riverificati solo gli elementi che non hanno superato la verifica nel 1729 circa, le osservazioni con la stessa causa e gli elementi modificati dai commit di correzione; il resto del campione resta valido, senza nuova estrazione. Ho letto i commit di correzione a9dc988fe, 85b458ef9 e 4f2f261bd, le riclassificazioni dello stock di Oggi 7c6224fbe e cf21a0856 e la rigenerazione 068840ddd. A entrambe le revisioni ho decodificato ogni tassello degli edifici modificato da z12 a z16 (muri, tetti e colmi), i blocchi dei tetti modificati, public/city/revisions.geojson e i tasselli di riva modificati, risolto ogni chiave di evidenza nella sua scheda e tenuto gli elementi delle isole minori. Ho misurato ogni superficie datata sull’acqua z14 della base con una griglia di 0,5–1 m, generato ogni scheda modificata con featureCard del lettore in inglese e in italiano, e aperto una build di produzione locale di 134d5e6c4 in Chromium headless con vedute ravvicinate di ogni sito modificato."
+      },
+      "results": [
+        {
+          "feature": "minor-islands bake",
+          "attribute": "all",
+          "decision": "pass",
+          "evidence": {
+            "en": "Between adf427dcb and 134d5e6c4 the minor islands draw no wall or roof in c. 1729, and no building tile, roof chunk or ridge of theirs changes at slot 1. The revisions gain minor-islands-battery-islands-c1729 (water, six polygons) and minor-islands-modern-pools-c1729 (land, Santa Cristina’s pool); the San Lazzaro, San Servolo, San Clemente, Sacca Sessola and Tresse surfaces keep their geometry. In the z14 shore tiles the kerbs of Campalto (800 m), Carbonera (323 m), Fisolo (312 m), Tessera (331 m), the Trezze (284 m) and the pool (40 m) go, and Ex Poveglia gains 293 m. Every other changed shore segment lies at the Certosa and Sant’Andrea or at Torcello, the Sant’Erasmo and Burano–Torcello fixes, and no city feature changed. Nothing else changed.",
+            "it": "Fra adf427dcb e 134d5e6c4 le isole minori non disegnano alcun muro o tetto nel 1729 circa, e nessun loro tassello degli edifici, blocco dei tetti o colmo cambia alla posizione 1. Le revisioni acquistano minor-islands-battery-islands-c1729 (acqua, sei poligoni) e minor-islands-modern-pools-c1729 (terreno, la piscina di Santa Cristina); le superfici di San Lazzaro, San Servolo, San Clemente, Sacca Sessola e Tresse mantengono la loro geometria. Nei tasselli di riva z14 scompaiono le rive di Campalto (800 m), Carbonera (323 m), Fisolo (312 m), Tessera (331 m), Trezze (284 m) e della piscina (40 m), ed Ex Poveglia ne acquista 293 m. Ogni altro tratto di riva modificato sta alla Certosa e a Sant’Andrea o a Torcello, correzioni di Sant’Erasmo e di Burano–Torcello, e nessun elemento della città è cambiato. Nient’altro è cambiato."
+          }
+        },
+        {
+          "feature": "osm-way-23077212",
+          "attribute": "date",
+          "decision": "fail",
+          "evidence": {
+            "en": "Still fails. minor-islands-battery-islands-c1729 draws lagoon over OpenStreetMap way 23077212 (place=islet, natural=shingle, 4,327 m² at version 13) widened by 4 m, 5,443 m², but the base map’s island at Ex Poveglia is larger: of its 8,102 m² of land, 2,654 m² stay uncovered, in a band reaching 13.9 m outside the water. The edition therefore draws a ring of today’s land round a pool of lagoon. The close view shows the ring, and the z14 shore tile c1729/14/8751/5869 gains 293 m of kerb, the ring’s inner edge, where the other five sites lose theirs.",
+            "it": "Non supera ancora la verifica. minor-islands-battery-islands-c1729 disegna laguna sull’elemento OpenStreetMap 23077212 (place=islet, natural=shingle, 4.327 m² alla versione 13) allargato di 4 m, 5.443 m², ma l’isola della base a Ex Poveglia è più ampia: dei suoi 8.102 m² di terra, 2.654 m² restano scoperti, in una fascia che arriva a 13,9 m oltre l’acqua. L’edizione disegna perciò un anello di terra odierna attorno a uno specchio di laguna. La veduta ravvicinata mostra l’anello, e il tassello di riva z14 c1729/14/8751/5869 acquista 293 m di riva, il bordo interno dell’anello, mentre gli altri cinque siti perdono le loro."
+          },
+          "measurements": {
+            "baseLandM2": 8102,
+            "coveredM2": 5448,
+            "uncoveredM2": 2654,
+            "farthestUncoveredM": 13.9,
+            "osmWayAreaM2": 4327,
+            "drawnWaterM2": 5443,
+            "shoreKerbAddedM": 293
+          }
+        },
+        {
+          "feature": "osm-way-23077271",
+          "attribute": "date",
+          "decision": "pass",
+          "evidence": {
+            "en": "Passes. Lagoon now covers all 42,723 m² of the base map’s land at Campalto, with a 3,246 m² margin over the water, and no land is left in a 400 m square round it. The z14 shore tiles lose its 800 m of kerb, and the close view shows open lagoon. The card cites the Comune’s island pages of about 2001, the Genio civile inventory of 1873–77, Venezia e le sue lagune (1847) and Viero’s map of 1777, each registered; English and Italian agree.",
+            "it": "Supera la verifica. La laguna copre ora tutti i 42.723 m² di terra della base a Campalto, con un margine di 3.246 m² sull’acqua, e nessuna terra resta in un quadrato di 400 m attorno. I tasselli di riva z14 perdono i suoi 800 m di riva, e la veduta ravvicinata mostra laguna aperta. La scheda cita le pagine comunali sulle isole del 2001 circa, l’inventario del Genio civile del 1873–77, Venezia e le sue lagune (1847) e la carta di Viero del 1777, ciascuna registrata; inglese e italiano concordano."
+          },
+          "measurements": {
+            "baseLandM2": 42723,
+            "uncoveredM2": 0,
+            "waterMarginM2": 3246,
+            "shoreKerbRemovedM": 800
+          }
+        },
+        {
+          "feature": "osm-way-23033444",
+          "attribute": "date",
+          "decision": "pass",
+          "evidence": {
+            "en": "Passes. Lagoon now covers all 7,530 m² of the base map’s land at Tessera, with a 1,397 m² margin over the water, and no land is left in a 220 m square round it. The z14 shore tiles lose its 331 m of kerb, and the close view shows open lagoon. The card cites the Comune’s island pages of about 2001, the Genio civile inventory of 1873–77, Venezia e le sue lagune (1847) and Viero’s map of 1777, each registered; English and Italian agree.",
+            "it": "Supera la verifica. La laguna copre ora tutti i 7.530 m² di terra della base a Tessera, con un margine di 1.397 m² sull’acqua, e nessuna terra resta in un quadrato di 220 m attorno. I tasselli di riva z14 perdono i suoi 331 m di riva, e la veduta ravvicinata mostra laguna aperta. La scheda cita le pagine comunali sulle isole del 2001 circa, l’inventario del Genio civile del 1873–77, Venezia e le sue lagune (1847) e la carta di Viero del 1777, ciascuna registrata; inglese e italiano concordano."
+          },
+          "measurements": {
+            "baseLandM2": 7530,
+            "uncoveredM2": 0,
+            "waterMarginM2": 1397,
+            "shoreKerbRemovedM": 331
+          }
+        },
+        {
+          "feature": "osm-way-157271376",
+          "attribute": "date",
+          "decision": "pass",
+          "evidence": {
+            "en": "Passes. Lagoon now covers all 5,408 m² of the base map’s land at the Trezze battery, with a 1,158 m² margin over the water, and no land is left in a 200 m square round it. The z14 shore tiles lose its 284 m of kerb, and the close view shows open lagoon. The card cites the Comune’s island pages of about 2001, the Genio civile inventory of 1873–77, Venezia e le sue lagune (1847) and Viero’s map of 1777, each registered; English and Italian agree.",
+            "it": "Supera la verifica. La laguna copre ora tutti i 5.408 m² di terra della base a la batteria delle Trezze, con un margine di 1.158 m² sull’acqua, e nessuna terra resta in un quadrato di 200 m attorno. I tasselli di riva z14 perdono i suoi 284 m di riva, e la veduta ravvicinata mostra laguna aperta. La scheda cita le pagine comunali sulle isole del 2001 circa, l’inventario del Genio civile del 1873–77, Venezia e le sue lagune (1847) e la carta di Viero del 1777, ciascuna registrata; inglese e italiano concordano."
+          },
+          "measurements": {
+            "baseLandM2": 5408,
+            "uncoveredM2": 0,
+            "waterMarginM2": 1158,
+            "shoreKerbRemovedM": 284
+          }
+        },
+        {
+          "feature": "osm-way-23077219",
+          "attribute": "date",
+          "decision": "pass",
+          "evidence": {
+            "en": "Passes, and the review’s observation of the same cause is settled. Lagoon now covers all 6,840 m² of the base map’s land at Fisolo, with a 1,321 m² margin over the water, and no land is left in a 200 m square round it. The z14 shore tiles lose its 312 m of kerb, and the close view shows open lagoon. The card cites the Comune’s island pages of about 2001, the Genio civile inventory of 1873–77, Venezia e le sue lagune (1847) and Viero’s map of 1777, each registered; English and Italian agree.",
+            "it": "Supera la verifica, e l’osservazione della verifica con la stessa causa è risolta. La laguna copre ora tutti i 6.840 m² di terra della base a Fisolo, con un margine di 1.321 m² sull’acqua, e nessuna terra resta in un quadrato di 200 m attorno. I tasselli di riva z14 perdono i suoi 312 m di riva, e la veduta ravvicinata mostra laguna aperta. La scheda cita le pagine comunali sulle isole del 2001 circa, l’inventario del Genio civile del 1873–77, Venezia e le sue lagune (1847) e la carta di Viero del 1777, ciascuna registrata; inglese e italiano concordano."
+          },
+          "measurements": {
+            "baseLandM2": 6840,
+            "uncoveredM2": 0,
+            "waterMarginM2": 1321,
+            "shoreKerbRemovedM": 312
+          }
+        },
+        {
+          "feature": "osm-way-4720054",
+          "attribute": "date",
+          "decision": "pass",
+          "evidence": {
+            "en": "Passes, and the review’s observation of the same cause is settled. Lagoon now covers all 7,234 m² of the base map’s land at Carbonera, with a 1,363 m² margin over the water, and no land is left in a 200 m square round it. The z14 shore tiles lose its 323 m of kerb, and the close view shows open lagoon. The card cites the Comune’s island pages of about 2001, the Genio civile inventory of 1873–77, Venezia e le sue lagune (1847) and Viero’s map of 1777, each registered; English and Italian agree.",
+            "it": "Supera la verifica, e l’osservazione della verifica con la stessa causa è risolta. La laguna copre ora tutti i 7.234 m² di terra della base a Carbonera, con un margine di 1.363 m² sull’acqua, e nessuna terra resta in un quadrato di 200 m attorno. I tasselli di riva z14 perdono i suoi 323 m di riva, e la veduta ravvicinata mostra laguna aperta. La scheda cita le pagine comunali sulle isole del 2001 circa, l’inventario del Genio civile del 1873–77, Venezia e le sue lagune (1847) e la carta di Viero del 1777, ciascuna registrata; inglese e italiano concordano."
+          },
+          "measurements": {
+            "baseLandM2": 7234,
+            "uncoveredM2": 0,
+            "waterMarginM2": 1363,
+            "shoreKerbRemovedM": 323
+          }
+        },
+        {
+          "feature": "minor-islands-san-lazzaro-fills-c1729",
+          "attribute": "position",
+          "decision": "pass",
+          "evidence": {
+            "en": "Passes. The surface now grades position and outline C, with its reasoning in both languages: both are inferred from the 7,900 m² Harutyunyan and Samuelyan give for the island before the fill of 1815 and from where their account places the fills, the drawn land measures 7,951 m², and the shore’s exact line is left unresolved. I measured 7,952 m² of land on a 0.5 m grid (today’s base land less the dated water), 0.7% over the dated area. The grade-D rule for detailed sites is met.",
+            "it": "Supera la verifica. La superficie ha ora grado C per posizione e contorno, con la motivazione in entrambe le lingue: entrambi sono dedotti dai 7.900 m² che Harutyunyan e Samuelyan danno per l’isola prima della colmata del 1815 e da dove il loro resoconto colloca le colmate, il terreno disegnato misura 7.951 m², e l’andamento esatto della riva resta da accertare. Ho misurato 7.952 m² di terra su una griglia di 0,5 m (la terra odierna della base meno l’acqua datata), lo 0,7% oltre l’area datata. La regola del grado D per i siti di dettaglio è rispettata."
+          },
+          "measurements": {
+            "cardDrawnM2": 7951,
+            "measuredM2": 7952,
+            "datedM2": 7900
+          }
+        },
+        {
+          "feature": "minor-islands-san-lazzaro-fills-c1729",
+          "attribute": "footprint",
+          "decision": "pass",
+          "evidence": {
+            "en": "Passes for the same reason: the outline is C, its area within 1% of the dated 7,900 m².",
+            "it": "Supera la verifica per lo stesso motivo: il contorno ha grado C, con l’area entro l’1% dei 7.900 m² datati."
+          }
+        },
+        {
+          "feature": "minor-islands-san-lazzaro-fills-c1729",
+          "attribute": "note (Italian)",
+          "decision": "fixed",
+          "evidence": {
+            "en": "The Italian note now writes thousands with a point (7.900 and 7.951 m²), as the review’s nit asked.",
+            "it": "La nota italiana scrive ora le migliaia con il punto (7.900 e 7.951 m²), come chiedeva il dettaglio della verifica."
+          }
+        },
+        {
+          "feature": "osm-way-616959748",
+          "attribute": "date",
+          "decision": "pass",
+          "evidence": {
+            "en": "Passes. minor-islands-modern-pools-c1729 draws ground over all 96 m² of Santa Cristina’s pool (OpenStreetMap way 616959748) on a 1 m grid, the pool’s 40 m of kerb leaves the shore tiles, and the close view shows bare ground where the pool is. The card says the layer labelled 1994 is the earliest image of the pool read; I reopened the 1994 and 2000 orthophotos, which both show it in its paved surround, so 1997 rightly keeps it as water. English and Italian agree.",
+            "it": "Supera la verifica. minor-islands-modern-pools-c1729 disegna terreno su tutti i 96 m² della piscina di Santa Cristina (elemento OpenStreetMap 616959748) su una griglia di 1 m, i 40 m di riva della piscina escono dai tasselli di riva, e la veduta ravvicinata mostra terreno nudo dove sta la piscina. La scheda dice che lo strato intitolato 1994 è la prima immagine letta della piscina; ho riaperto le ortofoto del 1994 e del 2000, che la mostrano entrambe nel suo bordo pavimentato, perciò il 1997 la tiene giustamente come acqua. Inglese e italiano concordano."
+          },
+          "measurements": {
+            "poolM2": 96,
+            "coveredM2": 96,
+            "shoreKerbRemovedM": 40
+          }
+        },
+        {
+          "feature": "poveglia-campanile",
+          "attribute": "card (Italian)",
+          "decision": "fixed",
+          "evidence": {
+            "en": "Poveglia’s bell tower card now reads “riportato al 1729 circa” and “riportata al 1729 circa” in Italian, as the review’s nit asked; carried() in src/minor-islands-evidence.js writes every approximate edition that way.",
+            "it": "La scheda del campanile di Poveglia legge ora in italiano «riportato al 1729 circa» e «riportata al 1729 circa», come chiedeva il dettaglio della verifica; carried() in src/minor-islands-evidence.js scrive così ogni edizione approssimata."
+          }
+        }
+      ],
+      "remainingFailures": [
+        {
+          "feature": "osm-way-23077212",
+          "attribute": "date",
+          "finding": {
+            "en": "Ex Poveglia still stands in c. 1729 as a ring of today’s land, 2,654 m² of the base map’s 8,102 m², round the lagoon drawn over the smaller OpenStreetMap outline.",
+            "it": "Ex Poveglia sta ancora nel 1729 circa come un anello di terra odierna, 2.654 m² degli 8.102 m² della base, attorno alla laguna disegnata sulla sagoma OpenStreetMap più piccola."
+          },
+          "fix": {
+            "en": "In research/data/islands/minor-islands.json, battery-islands-1500 and battery-islands-c1729 (which c. 1600 takes): replace the Ex Poveglia polygon with the base map’s land at the site, the island hole in water feature 3049430 of public/modern/14/8751/5869, widened by 4 m, or widen way 23077212 by at least 15 m. Re-bake the shore tiles and check that no land is left in a 120 m square round the site, as at the other five. The same change fixes 1500, c. 1600 and c. 1729.",
+            "it": "In research/data/islands/minor-islands.json, battery-islands-1500 e battery-islands-c1729 (che il 1600 circa riprende): sostituire il poligono di Ex Poveglia con la terra della base nel sito, il vuoto insulare dell’elemento d’acqua 3049430 di public/modern/14/8751/5869, allargato di 4 m, oppure allargare l’elemento 23077212 di almeno 15 m. Rigenerare i tasselli di riva e verificare che non resti terra in un quadrato di 120 m attorno al sito, come negli altri cinque. La stessa modifica corregge il 1500, il 1600 circa e il 1729 circa."
+          }
+        }
+      ],
+      "nits": [],
+      "visual": {
+        "browser": "Chromium 159.0.8154.6 headless via Playwright",
+        "viewport": {
+          "width": 1280,
+          "height": 800
+        },
+        "pageLoads": 2,
+        "consoleErrors": 0,
+        "pageErrors": 0,
+        "failedRequests": 0,
+        "externalRequests": 0,
+        "cameraPaths": [
+          "/?era=c1729&place=arsenale&view=3d&cam=12.2925%2C45.3748%2C17.3%2C0%2C0",
+          "/?era=c1729&place=arsenale&view=3d&cam=12.2977%2C45.438%2C17%2C0%2C0"
+        ],
+        "note": {
+          "en": "The Trezze battery is open lagoon. Ex Poveglia is a ring of land round a pool of lagoon, as in 1500 and c. 1600. No console error, page error, failed request or request outside the local server in any view. Screenshots stayed in the system temp folder.",
+          "it": "La batteria delle Trezze è laguna aperta. Ex Poveglia è un anello di terra attorno a uno specchio di laguna, come nel 1500 e nel 1600 circa. Nessun errore di console o di pagina, nessuna richiesta fallita o esterna al server locale in alcuna inquadratura. Le schermate sono rimaste nella cartella temporanea di sistema."
+        }
+      },
+      "audit": {
+        "attributesChecked": 41,
+        "remainingFailures": 1,
+        "failureRate": 0.0244,
+        "threshold": 0.02,
+        "measuredAgainst": "the attributes checked at adf427dcb"
+      },
+      "decision": "corrections-required"
+    },
+    {
+      "run": "minor-islands-c1729-recheck-c060a12c",
+      "round": 3,
+      "date": "2026-12-12",
+      "reviewer": "Independent final re-check, round 3 (Claude Opus 5.5)",
+      "reviewedHead": "c060a12cc85490eccb88783c9d0b73238468dc3b",
+      "previousHead": "134d5e6c42ee08fab85c3b0b5b8856efd9b8bd00",
+      "bakedHead": "c060a12cc85490eccb88783c9d0b73238468dc3b",
+      "commitsReviewed": [
+        "363251fd9",
+        "c060a12cc"
+      ],
+      "status": "passed",
+      "method": {
+        "en": "Round 3 re-check of the fixes listed for this area–edition only, under the plan’s rule to fix what failed, not the batch: no fresh sample, and the rest of the sample stands. I read the diffs of 134d5e6c4..c060a12cc (36c3e0007, 4642a5314, c1f26a98a, 3221fca72, 363251fd9, the merge of origin/main at 21f45c296, which touches only CI, the rights register and its check, and the re-bake c060a12cc) and compared the two bakes: every feature of every layer in the 332 city tiles that changed, with each evidence ID resolved to its record in tile-evidence.json at its own head, the z12–z14 shore tiles of every edition, public/city/revisions.geojson, the roof chunks and the island stock. I compared the battery-islands-c1729 polygons of research/data/islands/minor-islands.json at both heads with the island hole in water feature 3049430 of public/modern/14/8751/5869.pbf in a metric frame, decoded the shore lines of the z12, z13 and z14 shore tiles over the six battery sites in 1500, c. 1600, c. 1729, 1846, 1913 and Today at both heads and measured their length within a 120 m square round each site, read the revisions in public/city/revisions.geojson, rendered the battery water’s card through the reader’s featureCard in English and Italian, and read the c. 1600 area note in src/island-evidence.js. I viewed a local production build in headless Chromium.",
+        "it": "Riverifica del terzo turno limitata alle correzioni indicate per questa area–edizione, secondo la regola del piano di correggere ciò che non ha superato la verifica e non l’intero lotto: nessuna nuova estrazione, e il resto del campione resta valido. Ho letto le differenze di 134d5e6c4..c060a12cc (36c3e0007, 4642a5314, c1f26a98a, 3221fca72, 363251fd9, l’unione di origin/main in 21f45c296, che tocca solo la CI, il registro dei diritti e il suo controllo, e la rigenerazione c060a12cc) e confrontato le due rigenerazioni: ogni elemento di ogni livello nelle 332 tessere della città cambiate, con ogni ID di evidenza ricondotto al suo record in tile-evidence.json al proprio commit, le tessere di riva z12–z14 di ogni edizione, public/city/revisions.geojson, i blocchi dei tetti e lo stock insulare. Ho confrontato i poligoni di battery-islands-c1729 in research/data/islands/minor-islands.json a entrambi i commit con il vuoto insulare dell’elemento d’acqua 3049430 di public/modern/14/8751/5869.pbf in un sistema metrico, decodificato le linee di riva delle tessere di riva z12, z13 e z14 sui sei siti delle batterie nel 1500, nel 1600 circa, nel 1729 circa, nel 1846, nel 1913 e oggi a entrambi i commit e misurato la loro lunghezza entro un quadrato di 120 m attorno a ciascun sito, letto le revisioni in public/city/revisions.geojson, generato la scheda dell’acqua delle batterie con featureCard del lettore in inglese e in italiano e letto la nota del 1600 circa dell’area in src/island-evidence.js. Ho esaminato una build di produzione locale con Chromium headless."
+      },
+      "results": [
+        {
+          "feature": "osm-way-23077212",
+          "attribute": "date",
+          "decision": "pass",
+          "finding": {
+            "en": "Fixed. Ex Poveglia’s polygon in battery-islands-1500 and battery-islands-c1729, which c. 1600 takes, is now the base map’s island, the hole in lagoon feature 3049430, widened by 4 m: it lies within 0.24 m of that 4 m offset, covers all 8,078 m² of the island, where the old water left 2,652 m² of it as land, and comes within 50 m of no other land. Its water is 9,472 m², against 5,427 m² before, and the other five polygons are unchanged. public/city/revisions.geojson carries it in minor-islands-battery-islands-1500 (slot 0) and -c1729 (slots 0.5–1), rounded to six decimals. In the shore tiles the shoreline within 120 m of the site goes from 591 m to none at z14 (from 594 m at z13 and 418 m at z12) in 1500, c. 1600 and c. 1729, as at Campalto, Tessera, the Trezze, Fisolo and Carbonera; 1846 onward keep today’s island and are unchanged.",
+            "it": "Corretto. Il poligono di Ex Poveglia in battery-islands-1500 e battery-islands-c1729, che il 1600 circa riprende, è ora l’isola della base, il vuoto nell’elemento lagunare 3049430, allargato di 4 m: sta entro 0,24 m da quella fascia di 4 m, copre tutti gli 8.078 m² dell’isola, di cui l’acqua precedente lasciava 2.652 m² come terra, e non si avvicina a meno di 50 m da altra terra. La sua acqua misura 9.472 m², contro 5.427 m² prima, e gli altri cinque poligoni sono invariati. public/city/revisions.geojson lo riporta in minor-islands-battery-islands-1500 (posizione 0) e -c1729 (posizioni 0,5–1), arrotondato a sei decimali. Nelle tessere di riva la linea di riva entro 120 m dal sito passa da 591 m a nessuna a z14 (da 594 m a z13 e 418 m a z12) nel 1500, nel 1600 circa e nel 1729 circa, come a Campalto, Tessera, Trezze, Fisolo e Carbonera; dal 1846 in poi resta l’isola odierna, invariata."
+          },
+          "evidence": [
+            "research/data/islands/minor-islands.json, battery-islands-c1729, the first polygon",
+            "public/modern/14/8751/5869.pbf, water feature 3049430",
+            "public/city/revisions.geojson, minor-islands-battery-islands-c1729",
+            "public/city/shore/1500, c1600 and c1729: 12/2187/1467, 13/4375/2934 and 14/8751/5869",
+            "test/minor-islands.test.js, the Ex Poveglia test"
+          ]
+        },
+        {
+          "feature": "minor-islands-battery-islands-c1729",
+          "attribute": "date",
+          "decision": "pass",
+          "finding": {
+            "en": "The battery water’s note adds, in both languages, that at Ex Poveglia the base map’s island reaches beyond the OpenStreetMap outline, so the lagoon there covers that island, widened by 4 m; the cards of 1500, c. 1600 and c. 1729 show it. The c. 1600 area note in src/island-evidence.js says the battery islands of Ex Poveglia and the other five are lagoon, minor-islands-build.md says they are lagoon in 1500 and c. 1729, which c. 1600 takes, and the gap c1600-battery-islands says those editions draw lagoon over them.",
+            "it": "La nota dell’acqua delle batterie aggiunge, in entrambe le lingue, che a Ex Poveglia l’isola della base va oltre la sagoma OpenStreetMap, perciò lì la laguna copre quell’isola, allargata di 4 m; le schede del 1500, del 1600 circa e del 1729 circa la mostrano. La nota del 1600 circa dell’area in src/island-evidence.js dice laguna le isole-batteria di Ex Poveglia e le altre cinque, minor-islands-build.md le dice laguna nel 1500 e nel 1729 circa, che il 1600 circa riprende, e la lacuna c1600-battery-islands dice che quelle edizioni vi disegnano laguna."
+          },
+          "evidence": [
+            "research/data/islands/minor-islands.json, battery-islands-c1729, note",
+            "featureCard(\"c1729\", \"minor-islands-battery-islands-c1729\") in English and Italian",
+            "src/island-evidence.js, c1600Notes, minor-islands",
+            "research/notes/city/minor-islands-build.md, Battery islands",
+            "research/directory/gaps/c1600-edition.json, c1600-battery-islands"
+          ]
+        },
+        {
+          "feature": "bake comparison",
+          "attribute": "all",
+          "decision": "pass",
+          "finding": {
+            "en": "Between the two heads the only island features that differ in the city tiles are the Today walls of island-ctrn-e55fecc1-d72b-4b70-b856-4efb5776c127 (Torcello) and island-ctrn-d993b7d3-b36b-4544-a02e-33a29f6fb9ec (Murano), at slot 7 only: appearance C to D, with the new remnant record and the same geometry. No city feature differs. Every other changed tile differs only by evidence IDs renumbered by the two new records, whose content is otherwise identical. The roof chunks are unchanged. The shore tiles change only at z12 2187/1467, z13 4375/2934 and z14 8751/5869 in 1500, c. 1600 and c. 1729, the revisions only in minor-islands-battery-islands-1500 and -c1729, and the island stock only in those two walls’ appearance grade and modelRemnant flag. No other minor-islands feature differs in this edition, so apart from Ex Poveglia’s water and shore its bake is unchanged.",
+            "it": "Fra i due commit gli unici elementi insulari diversi nelle tessere della città sono i muri di Oggi di island-ctrn-e55fecc1-d72b-4b70-b856-4efb5776c127 (Torcello) e di island-ctrn-d993b7d3-b36b-4544-a02e-33a29f6fb9ec (Murano), solo alla posizione 7: aspetto da C a D, con il nuovo record del residuo e la stessa geometria. Nessun elemento della città è diverso. Ogni altra tessera cambiata differisce solo per gli ID di evidenza rinumerati dai due nuovi record, il cui contenuto è per il resto identico. I blocchi dei tetti sono invariati. Le tessere di riva cambiano solo a z12 2187/1467, z13 4375/2934 e z14 8751/5869 nel 1500, nel 1600 circa e nel 1729 circa, le revisioni solo in minor-islands-battery-islands-1500 e -c1729, e lo stock insulare solo nel grado d’aspetto e nel contrassegno modelRemnant di quei due muri. Nessun altro elemento delle isole minori è diverso in questa edizione, perciò, a parte l’acqua e la riva di Ex Poveglia, la sua rigenerazione è invariata."
+          },
+          "evidence": [
+            "public/city/tiles at 134d5e6c4 and c060a12cc, the 332 changed tiles decoded with evidence IDs resolved",
+            "research/data/period-city/tile-evidence.json at both heads",
+            "public/city/shore/<edition>/{12,13,14} at both heads",
+            "public/city/revisions.geojson at both heads",
+            "research/data/period-city/island-stock.geojson.gz at both heads"
+          ]
+        }
+      ],
+      "remainingFailures": [],
+      "nits": [],
+      "visual": {
+        "browser": "Chromium 159.0.8154.6 headless via Playwright 1.65.1",
+        "viewport": {
+          "width": 1280,
+          "height": 800
+        },
+        "server": "npx vite preview on 127.0.0.1:4326 over npm run build at c060a12cc",
+        "pageLoads": 10,
+        "consoleErrors": 0,
+        "pageErrors": 0,
+        "failedRequests": 0,
+        "externalRequests": 0,
+        "cameraPaths": [
+          "/?era=c1729&place=arsenale&view=3d&cam=12.2925%2C45.3748%2C17.3%2C0%2C0",
+          "/?era=1846&place=arsenale&view=3d&cam=12.2925%2C45.3748%2C17.3%2C0%2C0"
+        ],
+        "note": {
+          "en": "The c. 1729 view of Ex Poveglia is open lagoon, as at the other five battery sites, where 134d5e6c4 drew a ring of land round a pool; 1846 still draws the island, held. No console error, page error, failed request or request outside the local server in any of the 10 page loads of this round. Screenshots stayed in the system temp folder.",
+          "it": "La vista di Ex Poveglia del 1729 circa è laguna aperta, come negli altri cinque siti delle batterie, dove 134d5e6c4 disegnava un anello di terra attorno a uno specchio d’acqua; il 1846 disegna ancora l’isola, in sospeso. Nessun errore di console o di pagina, nessuna richiesta fallita o esterna al server locale in alcuno dei 10 caricamenti di questo turno. Le schermate sono rimaste nella cartella temporanea di sistema."
+        }
+      },
+      "audit": {
+        "attributesChecked": 41,
+        "remainingFailures": 0,
+        "failureRate": 0.0,
+        "threshold": 0.02,
+        "measuredAgainst": "the attributes checked at adf427dcb"
+      },
+      "decision": "passed"
+    }
+  ],
+  "method": {
+    "en": "One independent pass on the pinned head adf427dcb, after the last re-bake of the tiles and roofscape at 8ec876fa0. Decoded the published z16 wall tiles at slot 1, kept the features with island_area minor-islands and deduplicated them by building_id. The edition draws no island wall, so the ordinary sample is empty. Checked every landmark model, dated surface and island ground the edition draws in the area against the register, the event list and the cited sources, and read each card through featureEvidence and the reader’s featureCard in English and Italian. Compared wall outlines and base-map water with the national orthophotos of 1994, 2000, 2006 and 2012 and the regional AGEA orthophoto of 2024. Viewed the fixed overview, crossing and three landmark orbits, with close views, in a local production build in headless Chromium.",
+    "it": "Un solo passaggio indipendente sulla revisione fissata adf427dcb, dopo l’ultima rigenerazione dei tasselli e dei tetti a 8ec876fa0. Sono stati decodificati i tasselli murari z16 pubblicati alla posizione 1, tenuti gli elementi con island_area minor-islands ed eliminati i duplicati per building_id. L’edizione non disegna alcun muro insulare, perciò il campione ordinario è vuoto. Ogni modello di monumento, superficie datata e terreno insulare che l’edizione disegna nell’area è stato verificato su registro, elenco degli eventi e fonti citate, e ogni scheda è stata letta con featureEvidence e con featureCard del lettore in inglese e in italiano. Sagome dei muri e acque della base sono state confrontate con le ortofoto nazionali del 1994, 2000, 2006 e 2012 e con l’ortofoto regionale AGEA del 2024. Le viste fisse d’insieme, di attraversamento e le tre orbite del monumento, con viste ravvicinate, sono state esaminate nella build di produzione locale con Chromium headless."
+  },
+  "sample": {
+    "run": "minor-islands/c1729/adf427dcb",
+    "population": 0,
+    "ordinary": [],
+    "inventoryComplete": true,
+    "mandatory": [
+      "minor-islands-sacca-sessola-c1729",
+      "minor-islands-san-clemente-fills-c1729",
+      "minor-islands-san-lazzaro-fills-c1729",
+      "minor-islands-san-servolo-fills-c1729",
+      "minor-islands-tresse-nuova-c1729",
+      "poveglia-campanile"
+    ]
+  },
+  "audit": {
+    "attributesChecked": 41,
+    "failed": 7,
+    "failureRate": 0.1707,
+    "threshold": 0.02,
+    "countMethod": {
+      "en": "Six attributes for each sampled wall, landmark model, detailed-site wall and dated surface the edition draws, and one date attribute for each island ground or base-map water feature checked against its making. Event decisions are checked through the features they govern and are not counted again.",
+      "it": "Sei attributi per ogni muro campionato, modello di monumento, muro del sito di dettaglio e superficie datata che l’edizione disegna, e un attributo di data per ogni terreno insulare o acqua della base verificato rispetto alla sua formazione. Le decisioni sugli eventi sono verificate attraverso gli elementi che governano e non sono contate di nuovo."
+    },
+    "ordinaryAttributesChecked": 0,
+    "ordinaryAttributeFailures": 0,
+    "ordinaryWalls": [],
+    "landmarkModels": [
+      {
+        "id": "poveglia-campanile",
+        "note": {
+          "en": "Position and outline follow OpenStreetMap way 146037529, the 35.5 m top the 2008 LiDAR, and the pyramid spire Visentini’s plate of 1735–1738. The plate falls within ten years of the edition, and the Ministry’s record names the tower as the old pieve’s. C for every attribute, in neutral tones.",
+          "it": "Posizione e sagoma seguono l’elemento OpenStreetMap 146037529, la sommità di 35,5 m il LiDAR del 2008, e la cuspide piramidale la tavola di Visentini del 1735–1738. La tavola cade entro dieci anni dall’edizione e la scheda del Ministero indica il campanile come quello dell’antica pieve. C per ogni attributo, in tinte neutre."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "C",
+          "roof": "C",
+          "appearance": "C",
+          "date": "C"
+        },
+        "sourceIds": {
+          "position": [
+            "poveglia-osm-tower",
+            "poveglia-ministry"
+          ],
+          "footprint": [
+            "poveglia-osm-tower",
+            "poveglia-tower-photo-2024"
+          ],
+          "height": [
+            "mase-lidar-2008",
+            "poveglia-ministry",
+            "poveglia-tower-photo-2024"
+          ],
+          "roof": [
+            "poveglia-visentini"
+          ],
+          "appearance": [
+            "poveglia-visentini"
+          ],
+          "date": [
+            "poveglia-ministry",
+            "poveglia-visentini"
+          ]
+        },
+        "verdict": "pass"
+      }
+    ],
+    "namedStockWalls": [],
+    "datedSurfaces": [
+      {
+        "id": "minor-islands-sacca-sessola-c1729",
+        "kind": "water",
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "N",
+          "roof": "N",
+          "appearance": "C",
+          "date": "C"
+        },
+        "note": {
+          "en": "Lagoon over the whole of today’s island. The Ateneo Veneto page of 2025 and Italian Wikipedia, both re-read, date its making to 1860–1870.",
+          "it": "Laguna su tutta l’isola attuale. La pagina dell’Ateneo Veneto del 2025 e Wikipedia in italiano, entrambe rilette, ne datano la formazione al 1860–1870."
+        },
+        "verdict": "pass"
+      },
+      {
+        "id": "minor-islands-san-clemente-fills-c1729",
+        "kind": "water",
+        "grades": {
+          "position": "D",
+          "footprint": "D",
+          "height": "N",
+          "roof": "N",
+          "appearance": "C",
+          "date": "C"
+        },
+        "note": {
+          "en": "Leaves 20,093 m² of convent precinct before the enlargement reported in 1875; D placeholders outside the detailed site, with the reason stated.",
+          "it": "Lascia 20.093 m² del recinto conventuale prima dell’ampliamento riferito nel 1875; segnaposto D fuori dal sito di dettaglio, con il motivo dichiarato."
+        },
+        "verdict": "pass"
+      },
+      {
+        "id": "minor-islands-san-lazzaro-fills-c1729",
+        "kind": "water",
+        "grades": {
+          "position": "D",
+          "footprint": "D",
+          "height": "N",
+          "roof": "N",
+          "appearance": "C",
+          "date": "C"
+        },
+        "note": {
+          "en": "Leaves 7,951 m² of land against the dated 7,900 m²; the tower stands on it. Position and outline are graded D inside the detailed site; see the failures.",
+          "it": "Lascia 7.951 m² di terra contro i 7.900 m² datati; il campanile vi poggia. Posizione e contorno hanno grado D dentro il sito di dettaglio; vedere gli errori."
+        },
+        "verdict": "fail"
+      },
+      {
+        "id": "minor-islands-san-servolo-fills-c1729",
+        "kind": "water",
+        "grades": {
+          "position": "D",
+          "footprint": "D",
+          "height": "N",
+          "roof": "N",
+          "appearance": "C",
+          "date": "C"
+        },
+        "note": {
+          "en": "Leaves 10,843 m², the ground of the convent of 1734–1759 as a proxy for the earlier island; D placeholders outside the detailed site, with the reason stated.",
+          "it": "Lascia 10.843 m², il suolo del convento del 1734–1759 come riferimento per l’isola precedente; segnaposto D fuori dal sito di dettaglio, con il motivo dichiarato."
+        },
+        "verdict": "pass"
+      },
+      {
+        "id": "minor-islands-tresse-nuova-c1729",
+        "kind": "water",
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "N",
+          "roof": "N",
+          "appearance": "C",
+          "date": "C"
+        },
+        "note": {
+          "en": "Lagoon over the whole of today’s fill, which the register excludes before 1900.",
+          "it": "Laguna su tutta la colmata attuale, che il registro esclude prima del 1900."
+        },
+        "verdict": "pass"
+      }
+    ],
+    "islandGround": [
+      {
+        "id": "osm-way-23077212",
+        "name": {
+          "en": "Ex Poveglia",
+          "it": "Ex Poveglia"
+        },
+        "attribute": "date",
+        "drawn": "today’s land",
+        "verdict": "fail"
+      },
+      {
+        "id": "osm-way-23077271",
+        "name": {
+          "en": "Campalto",
+          "it": "Campalto"
+        },
+        "attribute": "date",
+        "drawn": "today’s land",
+        "verdict": "fail"
+      },
+      {
+        "id": "osm-way-23033444",
+        "name": {
+          "en": "Isola Tessera",
+          "it": "Isola Tessera"
+        },
+        "attribute": "date",
+        "drawn": "today’s land",
+        "verdict": "fail"
+      },
+      {
+        "id": "osm-way-157271376",
+        "name": {
+          "en": "Trezze battery",
+          "it": "Batteria delle Trezze"
+        },
+        "attribute": "date",
+        "drawn": "today’s land",
+        "verdict": "fail"
+      }
+    ],
+    "baseWater": [
+      {
+        "id": "osm-way-616959748",
+        "name": {
+          "en": "Santa Cristina swimming pool",
+          "it": "Piscina di Santa Cristina"
+        },
+        "attribute": "date",
+        "verdict": "fail"
+      }
+    ],
+    "eventDecisions": [
+      {
+        "id": "sacca-sessola-1860-1870-made",
+        "treatment": "absent",
+        "note": {
+          "en": "Made in 1860–1870, so the edition draws lagoon over today’s island.",
+          "it": "Formata nel 1860–1870, perciò l’edizione disegna laguna sull’isola attuale."
+        },
+        "sources": [
+          "https://ateneoveneto.org/it/corso-di-storia-della-sanita-2025-iii-lezione/",
+          "https://it.wikipedia.org/wiki/Sacca_Sessola",
+          "https://web.archive.org/web/20010726120128/http://www.comune.venezia.it:80/isole/mostra/sessola.asp"
+        ]
+      },
+      {
+        "id": "tresse-tipping",
+        "treatment": "absent",
+        "note": {
+          "en": "A twentieth-century fill, so lagoon is drawn over it.",
+          "it": "Una colmata novecentesca, perciò vi è disegnata laguna."
+        },
+        "sources": [
+          "https://artificialislands.org/island/isola-nuova-delle-tresse"
+        ]
+      },
+      {
+        "id": "san-lazzaro-1717-mekhitar",
+        "treatment": "held",
+        "note": {
+          "en": "No building of the monastery is drawn. Mekhitar’s bell tower is absent from Visentini’s plate of 1735–1738.",
+          "it": "Nessun edificio del monastero è disegnato. Il campanile di Mechitar manca nella tavola di Visentini del 1735–1738."
+        },
+        "sources": [
+          "https://beniculturali.regione.veneto.it/xway-front/application/crv/engine/crv.jsp?query=%28%5Bser_gen%5D%3D%22CRV-A_0001379%22%29&verbo=queryplain&view=%40completa",
+          "https://www.athena-publishing.com/series/atssh/ahti-22/articles/166/view",
+          "https://archive.org/details/veneziaelesuelag22corr/page/497/mode/1up"
+        ]
+      },
+      {
+        "id": "san-lazzaro-1815-fill",
+        "treatment": "absent",
+        "note": {
+          "en": "The island stands at its area before the fill of 1815.",
+          "it": "L’isola ha l’estensione anteriore alla colmata del 1815."
+        },
+        "sources": [
+          "https://www.athena-publishing.com/series/atssh/ahti-22/articles/166/view"
+        ]
+      },
+      {
+        "id": "san-servolo-1822-fill",
+        "treatment": "absent",
+        "note": {
+          "en": "The island stands on its convent ground before the doubling of 1822–1824.",
+          "it": "L’isola sta sul suolo del convento prima del raddoppio del 1822–1824."
+        },
+        "sources": [
+          "https://www.research.unipd.it/retrieve/5ced9ac4-d0ec-4a4f-b541-5a7f9c59140c/1061_1080_Fatuzzo_Panarotto.pdf"
+        ]
+      },
+      {
+        "id": "sant-angelo-lightning",
+        "treatment": "undrawn",
+        "note": {
+          "en": "The 1589 and 1689 readings conflict; no building is drawn on the island.",
+          "it": "Le letture 1589 e 1689 divergono; nessun edificio è disegnato sull’isola."
+        },
+        "sources": [
+          "https://archive.org/details/veneziaelesuelag22corr/page/491/mode/1up",
+          "https://it.wikipedia.org/wiki/Sant%27Angelo_della_Polvere"
+        ]
+      }
+    ]
+  },
+  "failures": [
+    {
+      "id": "osm-way-23077212",
+      "attribute": "date",
+      "finding": {
+        "en": "The edition draws Ex Poveglia (OpenStreetMap way 23077212) as today’s land. The Comune’s island pages of about 2001 say the work was built and fortified in the nineteenth century, and the Genio civile inventory names it a lagoon battery in 1873–77. Viero’s lagoon map of 1777 draws a single bastion, south of Poveglia, which the register ties to the Ottagono di Poveglia alone. No source shows an island here in c. 1729. The event list holds it, so it admits no geometry. Draw dated water over its present outline in research/data/islands/minor-islands.json, editions.c1729.surfaces, as for Sacca Sessola, or cite a dated source for earlier ground.",
+        "it": "L’edizione disegna Ex Poveglia (elemento OpenStreetMap 23077212) come terra odierna. Le pagine comunali sulle isole del 2001 circa dicono l’opera costruita e fortificata nell’Ottocento, e l’inventario del Genio civile la nomina batteria di laguna nel 1873–77. La carta lagunare di Viero del 1777 disegna un solo bastione, a sud di Poveglia, che il registro lega al solo Ottagono di Poveglia. Nessuna fonte mostra un’isola qui nel 1729 circa. L’elenco degli eventi la tiene in sospeso, perciò non ammette geometria. Disegnare acqua datata sulla sagoma attuale in research/data/islands/minor-islands.json, editions.c1729.surfaces, come per Sacca Sessola, oppure citare una fonte datata per un terreno anteriore."
+      },
+      "evidence": [
+        "OpenStreetMap way 23077212",
+        "Comune di Venezia, Isole minori della laguna (c. 2001), in research/notes/registers/islands-minor.md",
+        "ASVe, Genio civile, inventory 602, pp. 625–626",
+        "Viero, lagoon map of 1777, ETH 2014.373.2",
+        "research/data/islands/minor-islands-events.json, editions.c1729.held",
+        "research/directory/gaps/c1600-edition.json, c1600-battery-islands",
+        "minor-islands-c1729-battery-ex-poveglia.jpg"
+      ]
+    },
+    {
+      "id": "osm-way-23077271",
+      "attribute": "date",
+      "finding": {
+        "en": "The edition draws Campalto (OpenStreetMap way 23077271) as today’s land. The Comune’s island pages of about 2001 say the work was built and fortified in the nineteenth century, and the Genio civile inventory names it a lagoon battery in 1873–77. Viero’s lagoon map of 1777 draws a single bastion, south of Poveglia, which the register ties to the Ottagono di Poveglia alone. The 1829 free-port boundary quoted in Venezia e le sue lagune (1847) already calls it a destroyed battery, so the work stood before 1829. No source shows an island here in c. 1729. The event list holds it, so it admits no geometry. Draw dated water over its present outline in research/data/islands/minor-islands.json, editions.c1729.surfaces, as for Sacca Sessola, or cite a dated source for earlier ground.",
+        "it": "L’edizione disegna Campalto (elemento OpenStreetMap 23077271) come terra odierna. Le pagine comunali sulle isole del 2001 circa dicono l’opera costruita e fortificata nell’Ottocento, e l’inventario del Genio civile la nomina batteria di laguna nel 1873–77. La carta lagunare di Viero del 1777 disegna un solo bastione, a sud di Poveglia, che il registro lega al solo Ottagono di Poveglia. Il confine del porto franco del 1829, riportato in Venezia e le sue lagune (1847), la chiama già batteria distrutta, perciò l’opera esisteva prima del 1829. Nessuna fonte mostra un’isola qui nel 1729 circa. L’elenco degli eventi la tiene in sospeso, perciò non ammette geometria. Disegnare acqua datata sulla sagoma attuale in research/data/islands/minor-islands.json, editions.c1729.surfaces, come per Sacca Sessola, oppure citare una fonte datata per un terreno anteriore."
+      },
+      "evidence": [
+        "OpenStreetMap way 23077271",
+        "Comune di Venezia, Isole minori della laguna (c. 2001), in research/notes/registers/islands-minor.md",
+        "ASVe, Genio civile, inventory 602, pp. 625–626",
+        "Viero, lagoon map of 1777, ETH 2014.373.2",
+        "Venezia e le sue lagune, vol. II part 1 (1847), p. 304, note on the 1829 free-port boundary",
+        "research/data/islands/minor-islands-events.json, editions.c1729.held",
+        "research/directory/gaps/c1600-edition.json, c1600-battery-islands",
+        "minor-islands-c1729-battery-campalto.jpg"
+      ]
+    },
+    {
+      "id": "osm-way-23033444",
+      "attribute": "date",
+      "finding": {
+        "en": "The edition draws Isola Tessera (OpenStreetMap way 23033444) as today’s land. The Comune’s island pages of about 2001 say the work was built and fortified in the nineteenth century, and the Genio civile inventory names it a lagoon battery in 1873–77. Viero’s lagoon map of 1777 draws a single bastion, south of Poveglia, which the register ties to the Ottagono di Poveglia alone. No source shows an island here in c. 1729. The event list holds it, so it admits no geometry. Draw dated water over its present outline in research/data/islands/minor-islands.json, editions.c1729.surfaces, as for Sacca Sessola, or cite a dated source for earlier ground.",
+        "it": "L’edizione disegna l’Isola Tessera (elemento OpenStreetMap 23033444) come terra odierna. Le pagine comunali sulle isole del 2001 circa dicono l’opera costruita e fortificata nell’Ottocento, e l’inventario del Genio civile la nomina batteria di laguna nel 1873–77. La carta lagunare di Viero del 1777 disegna un solo bastione, a sud di Poveglia, che il registro lega al solo Ottagono di Poveglia. Nessuna fonte mostra un’isola qui nel 1729 circa. L’elenco degli eventi la tiene in sospeso, perciò non ammette geometria. Disegnare acqua datata sulla sagoma attuale in research/data/islands/minor-islands.json, editions.c1729.surfaces, come per Sacca Sessola, oppure citare una fonte datata per un terreno anteriore."
+      },
+      "evidence": [
+        "OpenStreetMap way 23033444",
+        "Comune di Venezia, Isole minori della laguna (c. 2001), in research/notes/registers/islands-minor.md",
+        "ASVe, Genio civile, inventory 602, pp. 625–626",
+        "Viero, lagoon map of 1777, ETH 2014.373.2",
+        "research/data/islands/minor-islands-events.json, editions.c1729.held",
+        "research/directory/gaps/c1600-edition.json, c1600-battery-islands",
+        "minor-islands-c1729-battery-tessera.jpg"
+      ]
+    },
+    {
+      "id": "osm-way-157271376",
+      "attribute": "date",
+      "finding": {
+        "en": "The edition draws the Trezze battery (OpenStreetMap way 157271376) as today’s land. The Comune’s island pages of about 2001 say the work was built and fortified in the nineteenth century, and the Genio civile inventory names it a lagoon battery in 1873–77. Viero’s lagoon map of 1777 draws a single bastion, south of Poveglia, which the register ties to the Ottagono di Poveglia alone. The 1829 free-port boundary quoted in Venezia e le sue lagune (1847) already calls it a destroyed battery, so the work stood before 1829. No source shows an island here in c. 1729. The event list holds it, so it admits no geometry. Draw dated water over its present outline in research/data/islands/minor-islands.json, editions.c1729.surfaces, as for Sacca Sessola, or cite a dated source for earlier ground.",
+        "it": "L’edizione disegna la batteria delle Trezze (elemento OpenStreetMap 157271376) come terra odierna. Le pagine comunali sulle isole del 2001 circa dicono l’opera costruita e fortificata nell’Ottocento, e l’inventario del Genio civile la nomina batteria di laguna nel 1873–77. La carta lagunare di Viero del 1777 disegna un solo bastione, a sud di Poveglia, che il registro lega al solo Ottagono di Poveglia. Il confine del porto franco del 1829, riportato in Venezia e le sue lagune (1847), la chiama già batteria distrutta, perciò l’opera esisteva prima del 1829. Nessuna fonte mostra un’isola qui nel 1729 circa. L’elenco degli eventi la tiene in sospeso, perciò non ammette geometria. Disegnare acqua datata sulla sagoma attuale in research/data/islands/minor-islands.json, editions.c1729.surfaces, come per Sacca Sessola, oppure citare una fonte datata per un terreno anteriore."
+      },
+      "evidence": [
+        "OpenStreetMap way 157271376",
+        "Comune di Venezia, Isole minori della laguna (c. 2001), in research/notes/registers/islands-minor.md",
+        "ASVe, Genio civile, inventory 602, pp. 625–626",
+        "Viero, lagoon map of 1777, ETH 2014.373.2",
+        "Venezia e le sue lagune, vol. II part 1 (1847), p. 304, note on the 1829 free-port boundary",
+        "research/data/islands/minor-islands-events.json, editions.c1729.held",
+        "research/directory/gaps/c1600-edition.json, c1600-battery-islands",
+        "minor-islands-c1729-battery-trezze.jpg"
+      ]
+    },
+    {
+      "id": "minor-islands-san-lazzaro-fills-c1729",
+      "attribute": "position",
+      "finding": {
+        "en": "The islands plan makes San Lazzaro a detailed site: the monastery and its bell tower, with the island’s dated enlargements. This surface draws the island’s extent in c. 1729 and grades its position D. In a detailed site D is allowed only for the height and roof of a feature dated before 900. The record already holds the reasoning for C: Harutyunyan and Samuelyan give 7,900 m² for this date, and the drawn ground measures 7,951 m² around the monastery. Grade it C with that reasoning in research/data/islands/minor-islands.json, editions.c1729.surfaces, id san-lazzaro-fills-c1729, grades.position, or have the coordinator record that the shoreline lies outside the detailed site.",
+        "it": "Il piano delle isole fa di San Lazzaro un sito di dettaglio: il monastero e il suo campanile, con gli ampliamenti datati dell’isola. Questa superficie disegna l’estensione dell’isola nel 1729 circa e ne gradua la posizione D. In un sito di dettaglio il grado D è ammesso solo per altezza e tetto di un elemento anteriore al 900. La scheda contiene già il ragionamento per il grado C: Harutyunyan e Samuelyan danno 7.900 m² per questa data, e il suolo disegnato misura 7.951 m² attorno al monastero. Assegnare C con quel ragionamento in research/data/islands/minor-islands.json, editions.c1729.surfaces, id san-lazzaro-fills-c1729, grades.position, oppure far registrare al coordinatore che la riva è esterna al sito di dettaglio."
+      },
+      "evidence": [
+        "docs/islands-3d-plan.md, Detailed sites, item 2",
+        "research/data/islands/minor-islands.json, editions.c1729.surfaces, san-lazzaro-fills-c1729",
+        "research/notes/city/minor-islands-build.md, Dated land",
+        "Harutyunyan and Samuelyan (2022), AHTI 2022",
+        "AGENTS.md, Parallel agents, grade D rule"
+      ]
+    },
+    {
+      "id": "minor-islands-san-lazzaro-fills-c1729",
+      "attribute": "footprint",
+      "finding": {
+        "en": "The islands plan makes San Lazzaro a detailed site: the monastery and its bell tower, with the island’s dated enlargements. This surface draws the island’s extent in c. 1729 and grades its outline D. In a detailed site D is allowed only for the height and roof of a feature dated before 900. The record already holds the reasoning for C: Harutyunyan and Samuelyan give 7,900 m² for this date, and the drawn ground measures 7,951 m² around the monastery. Grade it C with that reasoning in research/data/islands/minor-islands.json, editions.c1729.surfaces, id san-lazzaro-fills-c1729, grades.footprint, or have the coordinator record that the shoreline lies outside the detailed site.",
+        "it": "Il piano delle isole fa di San Lazzaro un sito di dettaglio: il monastero e il suo campanile, con gli ampliamenti datati dell’isola. Questa superficie disegna l’estensione dell’isola nel 1729 circa e ne gradua il contorno D. In un sito di dettaglio il grado D è ammesso solo per altezza e tetto di un elemento anteriore al 900. La scheda contiene già il ragionamento per il grado C: Harutyunyan e Samuelyan danno 7.900 m² per questa data, e il suolo disegnato misura 7.951 m² attorno al monastero. Assegnare C con quel ragionamento in research/data/islands/minor-islands.json, editions.c1729.surfaces, id san-lazzaro-fills-c1729, grades.footprint, oppure far registrare al coordinatore che la riva è esterna al sito di dettaglio."
+      },
+      "evidence": [
+        "docs/islands-3d-plan.md, Detailed sites, item 2",
+        "research/data/islands/minor-islands.json, editions.c1729.surfaces, san-lazzaro-fills-c1729",
+        "research/notes/city/minor-islands-build.md, Dated land",
+        "Harutyunyan and Samuelyan (2022), AHTI 2022",
+        "AGENTS.md, Parallel agents, grade D rule"
+      ]
+    },
+    {
+      "id": "osm-way-616959748",
+      "attribute": "date",
+      "finding": {
+        "en": "The base map’s swimming pool on Santa Cristina (OpenStreetMap way 616959748) is drawn as water in c. 1729. The 2006 orthophoto shows it beside the villa; no source shows a pool there in c. 1729, and a swimming pool is a twentieth-century form. Leave it out of the water and shore of every edition before 1997, as src/giudecca-water.js leaves out the Giudecca pools, and re-bake the shore tiles.",
+        "it": "La piscina della base cartografica a Santa Cristina (elemento OpenStreetMap 616959748) è disegnata come acqua nel 1729 circa. L’ortofoto del 2006 la mostra accanto alla villa; nessuna fonte vi mostra una piscina nel 1729 circa, e la piscina è una forma novecentesca. Escluderla dall’acqua e dalle rive di ogni edizione anteriore al 1997, come src/giudecca-water.js esclude le piscine della Giudecca, e rigenerare i tasselli di riva."
+      },
+      "evidence": [
+        "OpenStreetMap way 616959748 (leisure swimming pool) in public/modern/14",
+        "MASE orthophoto OI.ORTOIMMAGINI.2006.32",
+        "src/giudecca-water.js, omittedWaterIds",
+        "minor-islands-c1729-cristina-pool.jpg"
+      ]
+    }
+  ],
+  "observations": [
+    {
+      "en": "Same cause to check with the battery fix: Fisolo (way 23077219) and Carbonera (way 4720054), which the Genio civile names as batteries by 1877, and Campana (way 93486706), an octagon in 1847 and a nineteenth-century battery in the Comune’s pages, all stand as today’s land.",
+      "it": "Stessa causa da verificare con la correzione delle batterie: Fisolo (elemento 23077219) e Carbonera (elemento 4720054), che il Genio civile nomina batterie entro il 1877, e Campana (elemento 93486706), ottagono nel 1847 e batteria ottocentesca nelle pagine comunali, stanno tutte come terra odierna."
+    },
+    {
+      "en": "San Servolo stands on the ground of its convent of 1734–1759 and San Clemente on its convent precinct, as stated placeholders graded D outside the detailed site.",
+      "it": "San Servolo sta sul suolo del convento del 1734–1759 e San Clemente sul recinto conventuale, come segnaposto dichiarati con grado D fuori dal sito di dettaglio."
+    },
+    {
+      "en": "Santa Cristina’s fish-farm basins and channels come from the modern base in every edition. The register holds the island and dates none of them.",
+      "it": "Le vasche e i canali della valle da pesca di Santa Cristina vengono dalla base moderna in ogni edizione. Il registro sospende l’isola e non ne data nessuno."
+    },
+    {
+      "en": "The islet of San Giuliano stands as today’s land. The register records the old toll tower gone by 1847 and the park laid out from 1990 on dump ground, and holds the islet.",
+      "it": "L’isolotto di San Giuliano sta come terra odierna. Il registro ricorda l’antica torre daziaria scomparsa entro il 1847 e il parco realizzato dal 1990 su terreno di discarica, e sospende l’isolotto."
+    },
+    {
+      "en": "Nit. The Italian notes of the San Lazzaro surfaces write the areas with an English thousands comma, “7,900 m²”, “13,700 m²” and “16,970 m²”, which read as decimals in Italian. Write “7.900”, “13.700” and “16.970” in research/data/islands/minor-islands.json and the reader inputs.",
+      "it": "Dettaglio. Le note italiane delle superfici di San Lazzaro scrivono le aree con la virgola inglese delle migliaia, «7,900 m²», «13,700 m²» e «16,970 m²», che in italiano si leggono come decimali. Scrivere «7.900», «13.700» e «16.970» in research/data/islands/minor-islands.json e nei dati del lettore."
+    },
+    {
+      "en": "Nit. The landmark cards’ Italian reads “riportato al c. 1729”; Italian usage is “riportato al 1729 circa” (src/minor-islands-evidence.js, carried).",
+      "it": "Dettaglio. L’italiano delle schede dei monumenti recita «riportato al c. 1729»; l’uso italiano è «riportato al 1729 circa» (src/minor-islands-evidence.js, carried)."
+    },
+    {
+      "en": "The c. 1600 record passed the same D grades on San Lazzaro’s ground. The coordinator should apply one ruling to every edition that draws it.",
+      "it": "La scheda del 1600 circa ha approvato gli stessi gradi D sul suolo di San Lazzaro. Il coordinatore dovrebbe applicare un’unica decisione a ogni edizione che lo disegna."
+    },
+    {
+      "en": "Visentini’s plates and the Ministry’s Poveglia record could not be reopened on 12 December 2026: the ETH image service returned a placeholder and the Ministry site did not answer. Their readings are taken from the register, which an earlier reviewer checked.",
+      "it": "Le tavole di Visentini e la scheda ministeriale di Poveglia non si sono potute riaprire il 12 dicembre 2026: il servizio immagini dell’ETH ha restituito un segnaposto e il sito del Ministero non ha risposto. Le loro letture sono prese dal registro, che un revisore precedente ha verificato."
+    },
+    {
+      "en": "test/minor-islands.test.js, test/san-michele-islands.test.js and test/island-areas.test.js pass at the reviewed head (14 tests).",
+      "it": "test/minor-islands.test.js, test/san-michele-islands.test.js e test/island-areas.test.js passano alla revisione esaminata (14 test)."
+    }
+  ],
+  "visual": {
+    "browser": "Headless Chromium 159.0.8154.6",
+    "viewport": {
+      "width": 1280,
+      "height": 800
+    },
+    "editionSlot": 1,
+    "fixedCameras": [
+      {
+        "approach": "overview",
+        "camera": {
+          "center": [
+            12.3375,
+            45.415
+          ],
+          "zoom": 13.4,
+          "bearing": 0,
+          "pitch": 35
+        },
+        "file": "minor-islands-c1729-overview.jpg"
+      },
+      {
+        "approach": "boundary",
+        "camera": {
+          "center": [
+            12.352,
+            45.4235
+          ],
+          "zoom": 15.3,
+          "bearing": 165,
+          "pitch": 60
+        },
+        "file": "minor-islands-c1729-boundary.jpg"
+      },
+      {
+        "approach": "landmark orbit 1",
+        "camera": {
+          "center": [
+            12.36185,
+            45.41253
+          ],
+          "zoom": 17.4,
+          "pitch": 58,
+          "bearing": 150
+        },
+        "file": "minor-islands-c1729-orbit-1.jpg"
+      },
+      {
+        "approach": "landmark orbit 2",
+        "camera": {
+          "center": [
+            12.36185,
+            45.41253
+          ],
+          "zoom": 17.4,
+          "pitch": 58,
+          "bearing": 270
+        },
+        "file": "minor-islands-c1729-orbit-2.jpg"
+      },
+      {
+        "approach": "landmark orbit 3",
+        "camera": {
+          "center": [
+            12.36185,
+            45.41253
+          ],
+          "zoom": 17.4,
+          "pitch": 58,
+          "bearing": 30
+        },
+        "file": "minor-islands-c1729-orbit-3.jpg"
+      }
+    ],
+    "additionalViews": [
+      "minor-islands-c1729-poveglia.jpg",
+      "minor-islands-c1729-sacca.jpg",
+      "minor-islands-c1729-servolo.jpg",
+      "minor-islands-c1729-clemente.jpg",
+      "minor-islands-c1729-battery-campalto.jpg",
+      "minor-islands-c1729-battery-tessera.jpg",
+      "minor-islands-c1729-battery-trezze.jpg",
+      "minor-islands-c1729-battery-ex-poveglia.jpg",
+      "minor-islands-c1729-alberoni.jpg",
+      "minor-islands-c1729-tresse.jpg",
+      "minor-islands-c1729-cristina-pool.jpg",
+      "minor-islands-c1729-clemente-pool.jpg",
+      "minor-islands-c1729-sacca-channel.jpg"
+    ],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "httpErrors": [],
+    "files": {
+      "en": "The captures are kept in the system temp folder and are not committed.",
+      "it": "Le catture restano nella cartella temporanea di sistema e non sono committate."
+    },
+    "note": {
+      "en": "No console, page or HTTP error. San Lazzaro is bare in the orbits, as in 1500. The close view shows Poveglia’s bell tower in neutral tones under its pyramid spire. The four battery islands stand as land and Santa Cristina’s pool as water.",
+      "it": "Nessun errore di console, di pagina o HTTP. San Lazzaro è spoglia nelle orbite, come nel 1500. La vista ravvicinata mostra il campanile di Poveglia in tinte neutre sotto la cuspide piramidale. Le quattro isole-batteria stanno come terra e la piscina di Santa Cristina come acqua."
+    }
+  },
+  "sources": {
+    "registers": [
+      "research/directory/sources/islands-minor.json",
+      "research/notes/registers/islands-minor.md",
+      "research/notes/registers/gaps-minor-islands-and-torcello.md",
+      "research/notes/registers/northern-lagoon.md",
+      "research/notes/registers/islands-minor-cadastre.md (restricted, consulted, nothing reproduced)",
+      "research/data/islands/minor-islands-events.json",
+      "research/notes/city/minor-islands-build.md",
+      "research/notes/city/islands-bake.md"
+    ],
+    "check": {
+      "en": "Read the register, the gap file, the event list and the build notes. Re-read Harutyunyan and Samuelyan (the areas of 1815 and 1912 and the apse of 1899), the Ateneo Veneto page and Italian Wikipedia on Sacca Sessola, and Venezia e le sue lagune (1847), vol. II part 1, pp. 46 and 304, whose note on the 1829 free-port boundary names the destroyed batteries of Campalto and at the Tresse. Fetched the MASE orthophotos of 1994, 2000, 2006 and 2012 and the regional AGEA orthophoto of 2024 over every sampled wall and modern water feature. The ETH image service and the Ministry’s Poveglia page did not answer, so those readings come from the register.",
+      "it": "Letti registro, file delle lacune, elenco degli eventi e note di costruzione. Riletti Harutyunyan e Samuelyan (le aree del 1815 e del 1912 e l’abside del 1899), la pagina dell’Ateneo Veneto e Wikipedia in italiano su Sacca Sessola, e Venezia e le sue lagune (1847), vol. II parte 1, pp. 46 e 304, la cui nota sul confine del porto franco del 1829 nomina le batterie distrutte di Campalto e delle Tresse. Scaricate le ortofoto MASE del 1994, 2000, 2006 e 2012 e l’ortofoto regionale AGEA del 2024 su ogni muro campionato e ogni acqua moderna. Il servizio immagini dell’ETH e la scheda ministeriale di Poveglia non hanno risposto, perciò quelle letture vengono dal registro."
+    }
+  },
+  "registryEntry": {
+    "status": "passed",
+    "reviewer": "Independent final re-check, round 3 (Claude Opus 5.5)",
+    "date": "2026-12-12",
+    "note": {
+      "en": "Passed on re-check of c060a12cc: none of the 41 attributes checked fails. Lagoon now covers the base map’s whole Ex Poveglia island, widened by 4 m, so no shore is left at any of the six battery sites, and the note says why Ex Poveglia’s water reaches beyond the OpenStreetMap outline.",
+      "it": "Superata alla riverifica di c060a12cc: nessuno dei 41 attributi verificati fallisce. La laguna copre ora l’intera isola di Ex Poveglia della base, allargata di 4 m, perciò in nessuno dei sei siti delle batterie resta una riva, e la nota spiega perché l’acqua di Ex Poveglia va oltre la sagoma OpenStreetMap."
+    },
+    "record": "/reviews/district-audits/minor-islands-c1729-independent.json"
+  }
+}

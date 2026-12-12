@@ -24,8 +24,8 @@ test('a wellhead and the San Luca flagstaff open their own evidence records in 1
   await expect(card.locator('div').filter({ hasText: 'Roof' }).locator('summary')).toHaveText('N · Not applicable')
   await expect(card.getByRole('link', { name: /Tiepolo conspiracy/ })).toBeVisible()
 
-  // Later editions draw neither.
-  await page.goto('/?view=3d&era=c1729&cam=12.32495,45.443039,18,55,20')
+  // c. 1729 to c. 1886 keep the wellheads; 1913 and later draw neither.
+  await page.goto('/?view=3d&era=1913&cam=12.32495,45.443039,18,55,20')
   await expect(page.locator('#geography')).toHaveAttribute('aria-busy', 'false')
   await page.mouse.click(x, y)
   await expect(card).toHaveCount(0)

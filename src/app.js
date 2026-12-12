@@ -6,6 +6,7 @@ import { copy } from './copy.js'
 import { allPlaces, editions, places, placeForEra, placesForEra, nearestObservation, normalized } from './catalog.js'
 import { escape as h, icon, illustration, placeIcon } from './markup.js'
 import { alternativeReading, churchReadings, defaultChurchReading, earlyBounds, editionView, hiddenSettlement, inscriptionReading, lidoMainlandAreaEditions, lidoMainlandOverview, northernLagoonOverview, readState, stateURL, torcelloHouseReading, waterLevels } from './state.js'
+import { hasPeople, showPeople } from './people-switch.js'
 import { reconstructionNotes } from './reconstruction-notes.js'
 import { roofTerraceNotes } from './roof-terrace-notes.js'
 import { attributeName, cadastreCredit, gradeLegend, reviewWords } from './review-common.js'
@@ -431,7 +432,7 @@ async function renderMap() {
       const early = era.mode === 'early' || state.terrainReference
       const legacyCity = city && !early
       const todaySplit = city && state.todaySplit && era.id !== 'today'
-      const earlyDetails = city && !state.terrainReference && ['c540', 'c700', 'c840', 'c1000', 'c1100', 'c1200', 'c1346'].includes(era.id)
+      const earlyDetails = city && !state.terrainReference && ['421', 'c540', 'c700', 'c840', 'c1000', 'c1100', 'c1200', 'c1346'].includes(era.id)
       if (!geography || (early && !earlyRenderer) || ((legacyCity || todaySplit) && !reconstruction) ||
           (earlyDetails && !earlyReconstruction)) {
         if (map) map.waitForScene()
@@ -619,6 +620,10 @@ function refresh() {
   const todaySplit = state.view === '3d' && state.todaySplit && era.id !== 'today'
   $('split-today').hidden = state.view !== '3d' || era.id === 'today'
   $('split-today').setAttribute('aria-pressed', String(todaySplit))
+  // The people at work stand in the 3D scenes, and the switch hides or shows them in place.
+  $('people-toggle').hidden = state.view !== '3d' || !hasPeople(era.id) || state.terrainReference
+  $('people-toggle').setAttribute('aria-pressed', String(state.people))
+  showPeople(state.people)
   const strip = $('chips'),
     chip = /** @type {HTMLButtonElement} */ (strip.children[i])
   strip.scrollLeft =
@@ -833,6 +838,11 @@ document.addEventListener('click', (event) => {
   }
   if (button.id === 'split-today') {
     state.todaySplit = !state.todaySplit
+    record(true)
+    return refresh()
+  }
+  if (button.id === 'people-toggle') {
+    state.people = !state.people
     record(true)
     return refresh()
   }
