@@ -13,6 +13,70 @@
   "record": "/reviews/district-audits/lido-1500-independent.json",
   "reviewedHead": "adf427dcb53ecbbfe84df50d80750e6cc2eb82f6",
   "bakedHead": "8ec876fa0886535b861bd61f6c371e60a778aaaa",
+  "rechecks": [
+    {
+      "run": "lido-1500-recheck-134d5e6c",
+      "round": 2,
+      "date": "2026-12-12",
+      "reviewer": "Independent final re-check · Lido (Claude Opus 5.5)",
+      "reviewedHead": "134d5e6c42ee08fab85c3b0b5b8856efd9b8bd00",
+      "previousHead": "adf427dcb53ecbbfe84df50d80750e6cc2eb82f6",
+      "bakedHead": "068840ddd9d5971b452f5dfef6ce586cb6f37fc5",
+      "commitsReviewed": [
+        "0af6e83db",
+        "068840ddd"
+      ],
+      "status": "passed",
+      "method": {
+        "en": "Re-check of the Lido features that changed between the review head adf427dcb (bake 8ec876fa0) and 134d5e6c4 (bake 068840ddd), under the plan’s rule to fix what failed, not the batch: the rest of the sample stands, with no fresh draw. I read 0af6e83db, 7c6224fbe, cf21a0856 and 8f9440a12 and the re-bake 068840ddd; the other commits in the range belong to other areas, and none of them changes a Lido feature. I decoded every wall, roof and ridge of the Lido in the z16 tiles of both bakes and compared them by building, slot, properties and geometry; resolved each Lido wall’s evidence record in tile-evidence.json at both bakes; compared the roof chunks triangle by triangle and the shore tiles by rasterising them; and compared research/data/islands/lido.json, the island stock, reader-inputs.json, bake-overrides.json and c1600-cards.json between the heads. I rendered the changed cards with the reader’s featureCard and featureEvidence in English and Italian.",
+        "it": "Riverifica degli elementi del Lido cambiati fra la revisione della verifica adf427dcb (rigenerazione 8ec876fa0) e 134d5e6c4 (rigenerazione 068840ddd), secondo la regola del piano di correggere ciò che non ha superato la verifica e non l’intero lotto: il resto del campione resta valido, senza nuova estrazione. Ho letto 0af6e83db, 7c6224fbe, cf21a0856 e 8f9440a12 e la rigenerazione 068840ddd; gli altri commit dell’intervallo riguardano altre aree, e nessuno cambia un elemento del Lido. Ho decodificato ogni muro, tetto e colmo del Lido nelle tessere a z16 delle due rigenerazioni e li ho confrontati per edificio, posizione, proprietà e geometria; ho risolto in tile-evidence.json la scheda di evidenza di ogni muro del Lido nelle due rigenerazioni; ho confrontato i blocchi dei tetti triangolo per triangolo e le tessere della riva rasterizzandole; e ho confrontato fra le due revisioni research/data/islands/lido.json, lo stock delle isole, reader-inputs.json, bake-overrides.json e c1600-cards.json. Ho generato le schede cambiate con featureCard e featureEvidence del lettore in inglese e in italiano."
+      },
+      "results": [
+        {
+          "feature": "lido-san-nicolo-1500",
+          "attribute": "note",
+          "decision": "pass",
+          "evidence": {
+            "en": "San Nicolò’s 1500 card now names what it does not draw: the medieval northern block that linked the two blocks, which Bernardello and Merlo deduce from Gallo’s drawing of 1559, the medieval cloister of unknown form, the refectory, the cloister of 1530, the Council of Ten’s house, the walls and the ground. It says the bell tower probably stood, since Levi dates its shaft to the fifteenth century, but that no source shows it before 1559 and it is drawn from c. 1600. English and Italian agree, the six grades stay C and the model is unchanged; L1500-N1 is answered.",
+            "it": "La scheda del 1500 di San Nicolò nomina ora ciò che non disegna: il corpo settentrionale medievale che univa i due corpi, che Bernardello e Merlo deducono dal disegno di Gallo del 1559, il chiostro medievale di forma ignota, il refettorio, il chiostro del 1530, la casa del Consiglio dei dieci, le mura e il terreno. Dice che il campanile probabilmente esisteva, poiché Levi ne data la canna al Quattrocento, ma che nessuna fonte lo mostra prima del 1559 ed è disegnato dal 1600 circa. Inglese e italiano concordano, i sei gradi restano C e il modello è invariato; L1500-N1 è risolto."
+          }
+        },
+        {
+          "feature": "lido-modern-swimming-pools",
+          "attribute": "note",
+          "decision": "pass",
+          "evidence": {
+            "en": "The pools’ note, which every edition’s card shares, now says that no source dates any of the pools before 1997, so they are ground from 1500 to 1997. Its geometry and grades are unchanged in all seven editions, and in 1500 the pools are ground. English and Italian agree.",
+            "it": "La nota delle piscine, comune alle schede di tutte le edizioni, dice ora che nessuna fonte data alcuna piscina prima del 1997, perciò sono terreno dal 1500 al 1997. Geometria e gradi sono invariati in tutte e sette le edizioni, e nel 1500 le piscine sono terreno. Inglese e italiano concordano."
+          }
+        },
+        {
+          "feature": "Lido walls, roofs, ridges and shore at slot 0",
+          "attribute": "all",
+          "decision": "unchanged",
+          "evidence": {
+            "en": "Between the bakes 8ec876fa0 and 068840ddd no Lido wall, roof, ridge or shore changed at slot 0.",
+            "it": "Fra le rigenerazioni 8ec876fa0 e 068840ddd nessun muro, tetto, colmo o riva del Lido è cambiato alla posizione 0."
+          }
+        }
+      ],
+      "remainingFailures": [],
+      "nits": [],
+      "visual": {
+        "browser": "Chromium 159.0.8154.6 headless via Playwright",
+        "viewport": {
+          "width": 1280,
+          "height": 800
+        },
+        "pageLoads": 0,
+        "note": {
+          "en": "No Lido wall, roof, ridge or shore changed at slot 0 between the bakes 8ec876fa0 and 068840ddd, so no view was retaken; the changed text was read on the cards.",
+          "it": "Nessun muro, tetto, colmo o riva del Lido è cambiato alla posizione 0 fra le rigenerazioni 8ec876fa0 e 068840ddd, perciò nessuna veduta è stata ripresa; il testo cambiato è stato letto sulle schede."
+        }
+      },
+      "decision": "passed"
+    }
+  ],
   "method": {
     "en": "One independent pass on the pinned head adf427dcb, after the re-bake at 8ec876fa0; no open pull request changes a bake input. I decoded the z16 wall tiles at slot 0, kept the walls with island_area lido and deduplicated them by building_id: 725 walls, 1 of them named or dated and 724 ordinary. I drew the first 12 ordinary IDs in the SHA-256 order of auditPlan for run lido/1500/adf427dcb. The 12 draws are units of the Malamocco village block group, and Santa Maria Assunta is the one named wall. I compared San Nicolò’s model with the survey outlines of the church and monastery in the model’s frame and checked that no wall enters its clearance. I read every card through featureEvidence and the reader’s featureCard in English and Italian, checked the edition against lido.json, the Lido register, the dated-input and island-bake notes and the event list, and opened a local production build in headless Chromium at the fixed overview, crossing and landmark orbit and at close views.",
     "it": "Un solo passaggio indipendente sulla revisione fissata adf427dcb, dopo la rigenerazione di 8ec876fa0; nessuna richiesta di modifica aperta cambia un dato della rigenerazione. Ho decodificato le tessere dei muri a z16 alla posizione 0, tenuto i muri con island_area lido ed eliminato i duplicati per building_id: 725 muri, 1 nominati o datati e 724 ordinari. Ho preso i primi 12 ID ordinari nell’ordine SHA-256 di auditPlan per l’esecuzione lido/1500/adf427dcb. Le 12 estrazioni sono unità del gruppo di isolati del paese di Malamocco, e Santa Maria Assunta è l’unico muro nominato. Ho confrontato il modello di San Nicolò con le sagome di rilievo della chiesa e del monastero nel sistema del modello e verificato che nessun muro entri nella sua area di rispetto. Ho letto ogni scheda con featureEvidence e con featureCard del lettore in inglese e in italiano, verificato l’edizione su lido.json, sul registro del Lido, sulle note dei dati datati e della rigenerazione delle isole e sull’elenco degli eventi, e aperto una build di produzione locale in Chromium headless dalle inquadrature fisse d’insieme, di attraversamento e d’orbita e da vedute ravvicinate."

@@ -13,6 +13,79 @@
   "record": "/reviews/district-audits/lido-c1863-independent.json",
   "reviewedHead": "adf427dcb53ecbbfe84df50d80750e6cc2eb82f6",
   "bakedHead": "8ec876fa0886535b861bd61f6c371e60a778aaaa",
+  "rechecks": [
+    {
+      "run": "lido-c1863-recheck-134d5e6c",
+      "round": 2,
+      "date": "2026-12-12",
+      "reviewer": "Independent final re-check · Lido (Claude Opus 5.5)",
+      "reviewedHead": "134d5e6c42ee08fab85c3b0b5b8856efd9b8bd00",
+      "previousHead": "adf427dcb53ecbbfe84df50d80750e6cc2eb82f6",
+      "bakedHead": "068840ddd9d5971b452f5dfef6ce586cb6f37fc5",
+      "commitsReviewed": [
+        "0af6e83db",
+        "068840ddd"
+      ],
+      "status": "passed",
+      "method": {
+        "en": "Re-check of the Lido features that changed between the review head adf427dcb (bake 8ec876fa0) and 134d5e6c4 (bake 068840ddd), under the plan’s rule to fix what failed, not the batch: the rest of the sample stands, with no fresh draw. I read 0af6e83db, 7c6224fbe, cf21a0856 and 8f9440a12 and the re-bake 068840ddd; the other commits in the range belong to other areas, and none of them changes a Lido feature. I decoded every wall, roof and ridge of the Lido in the z16 tiles of both bakes and compared them by building, slot, properties and geometry; resolved each Lido wall’s evidence record in tile-evidence.json at both bakes; compared the roof chunks triangle by triangle and the shore tiles by rasterising them; and compared research/data/islands/lido.json, the island stock, reader-inputs.json, bake-overrides.json and c1600-cards.json between the heads. I rendered the changed cards with the reader’s featureCard and featureEvidence in English and Italian.",
+        "it": "Riverifica degli elementi del Lido cambiati fra la revisione della verifica adf427dcb (rigenerazione 8ec876fa0) e 134d5e6c4 (rigenerazione 068840ddd), secondo la regola del piano di correggere ciò che non ha superato la verifica e non l’intero lotto: il resto del campione resta valido, senza nuova estrazione. Ho letto 0af6e83db, 7c6224fbe, cf21a0856 e 8f9440a12 e la rigenerazione 068840ddd; gli altri commit dell’intervallo riguardano altre aree, e nessuno cambia un elemento del Lido. Ho decodificato ogni muro, tetto e colmo del Lido nelle tessere a z16 delle due rigenerazioni e li ho confrontati per edificio, posizione, proprietà e geometria; ho risolto in tile-evidence.json la scheda di evidenza di ogni muro del Lido nelle due rigenerazioni; ho confrontato i blocchi dei tetti triangolo per triangolo e le tessere della riva rasterizzandole; e ho confrontato fra le due revisioni research/data/islands/lido.json, lo stock delle isole, reader-inputs.json, bake-overrides.json e c1600-cards.json. Ho generato le schede cambiate con featureCard e featureEvidence del lettore in inglese e in italiano."
+      },
+      "results": [
+        {
+          "feature": "island-ctrn-0282c918-7c56-4bfd-b72f-992d5e6a8adc",
+          "attribute": "height (note)",
+          "decision": "pass",
+          "evidence": {
+            "en": "Santa Maria Assunta has its own heights entry in c. 1863: 12.5 m, C, the 2008 LiDAR eaves of its survey outline carried back, the height the wall carried before. The note names the church, dates it from Italian Wikipedia and Levi (1890, p. 72) and cites the LiDAR. The card is headed as a building with a height of its own and shows the note and its three sources on its height row, in English and Italian, which agree.",
+            "it": "Santa Maria Assunta ha nel 1863 circa una propria voce di altezza: 12,5 m, C, la gronda LiDAR del 2008 della sua sagoma di rilievo riportata indietro, l’altezza che il muro portava prima. La nota nomina la chiesa, la data da Wikipedia in italiano e da Levi (1890, p. 72) e cita il LiDAR. La scheda ha il titolo di edificio con un’altezza propria e mostra la nota e le sue tre fonti nella riga dell’altezza, in inglese e in italiano, che concordano."
+          }
+        },
+        {
+          "feature": "island-ctrn-11126232-749b-45d3-9a40-57ccbe6c9b0d",
+          "attribute": "height (note)",
+          "decision": "pass",
+          "evidence": {
+            "en": "Santa Maria Elisabetta has its own entry: 7.25 m, C, its LiDAR eaves as before. The note gives Levi’s account (1890, p. 73) of the parish of 1627, probably rebuilt larger and consecrated in 1671 and still serving in 1890. With Malamocco’s bell tower, whose entry was already its own, every named outline of c. 1863 now names its building on its card; Lc1863-N-cards is answered. No height or grade in the tiles changed; only the two churches’ evidence records did.",
+            "it": "Santa Maria Elisabetta ha una voce propria: 7,25 m, C, la sua gronda LiDAR come prima. La nota riporta da Levi (1890, p. 73) la parrocchia del 1627, probabilmente rifatta più ampia e consacrata nel 1671 e ancora in uso nel 1890. Con il campanile di Malamocco, la cui voce era già propria, ogni sagoma nominata del 1863 circa nomina ora il suo edificio sulla scheda; Lc1863-N-cards è risolto. Nessuna altezza o grado delle tessere è cambiato; sono cambiate solo le schede di evidenza delle due chiese."
+          }
+        },
+        {
+          "feature": "lido-modern-swimming-pools",
+          "attribute": "note",
+          "decision": "pass",
+          "evidence": {
+            "en": "The pools’ note, which every edition’s card shares, now says that no source dates any of the pools before 1997, so they are ground from 1500 to 1997. Its geometry and grades are unchanged in all seven editions, and in c. 1863 the pools are ground. English and Italian agree.",
+            "it": "La nota delle piscine, comune alle schede di tutte le edizioni, dice ora che nessuna fonte data alcuna piscina prima del 1997, perciò sono terreno dal 1500 al 1997. Geometria e gradi sono invariati in tutte e sette le edizioni, e nel 1863 circa le piscine sono terreno. Inglese e italiano concordano."
+          }
+        },
+        {
+          "feature": "Lido walls, roofs, ridges and shore at slot 3",
+          "attribute": "all",
+          "decision": "unchanged",
+          "evidence": {
+            "en": "Between the bakes 8ec876fa0 and 068840ddd no Lido wall, roof, ridge or shore changed at slot 3. Only the evidence records of the two churches changed.",
+            "it": "Fra le rigenerazioni 8ec876fa0 e 068840ddd nessun muro, tetto, colmo o riva del Lido è cambiato alla posizione 3. Sono cambiate solo le schede di evidenza delle due chiese."
+          }
+        }
+      ],
+      "remainingFailures": [],
+      "nits": [],
+      "visual": {
+        "browser": "Chromium 159.0.8154.6 headless via Playwright",
+        "viewport": {
+          "width": 1280,
+          "height": 800
+        },
+        "pageLoads": 0,
+        "note": {
+          "en": "No Lido wall, roof, ridge or shore changed at slot 3 between the bakes 8ec876fa0 and 068840ddd, so no view was retaken; the changed text was read on the cards.",
+          "it": "Nessun muro, tetto, colmo o riva del Lido è cambiato alla posizione 3 fra le rigenerazioni 8ec876fa0 e 068840ddd, perciò nessuna veduta è stata ripresa; il testo cambiato è stato letto sulle schede."
+        }
+      },
+      "decision": "passed"
+    }
+  ],
   "method": {
     "en": "One independent pass on the pinned head adf427dcb, after the re-bake at 8ec876fa0; no open pull request changes a bake input. I decoded the z16 wall tiles at slot 3, kept the walls with island_area lido and deduplicated them by building_id: 93 walls, 3 of them named or dated and 90 ordinary. I drew the first 12 ordinary IDs in the SHA-256 order of auditPlan for run lido/c1863/adf427dcb. The 12 draws are outlines of Malamocco’s old core, and Santa Maria Assunta, Santa Maria Elisabetta and Malamocco’s bell tower are the named walls. I compared each of the edition’s 93 walls with its Today wall: every footprint matches and every height is the Today LiDAR height, except the bell tower at Levi’s 19 m. I read every card through featureEvidence and the reader’s featureCard in English and Italian, checked the edition against lido.json, the Lido register, the dated-input and island-bake notes and the event list, and opened a local production build in headless Chromium at the fixed overview, crossing and landmark orbit and at close views.",
     "it": "Un solo passaggio indipendente sulla revisione fissata adf427dcb, dopo la rigenerazione di 8ec876fa0; nessuna richiesta di modifica aperta cambia un dato della rigenerazione. Ho decodificato le tessere dei muri a z16 alla posizione 3, tenuto i muri con island_area lido ed eliminato i duplicati per building_id: 93 muri, 3 nominati o datati e 90 ordinari. Ho preso i primi 12 ID ordinari nell’ordine SHA-256 di auditPlan per l’esecuzione lido/c1863/adf427dcb. Le 12 estrazioni sono sagome del nucleo antico di Malamocco, e Santa Maria Assunta, Santa Maria Elisabetta e il campanile di Malamocco sono i muri nominati. Ho confrontato ciascuno dei 93 muri dell’edizione con il suo muro di Oggi: ogni sagoma corrisponde e ogni altezza è quella LiDAR odierna, tranne il campanile ai 19 m di Levi. Ho letto ogni scheda con featureEvidence e con featureCard del lettore in inglese e in italiano, verificato l’edizione su lido.json, sul registro del Lido, sulle note dei dati datati e della rigenerazione delle isole e sull’elenco degli eventi, e aperto una build di produzione locale in Chromium headless dalle inquadrature fisse d’insieme, di attraversamento e d’orbita e da vedute ravvicinate."

@@ -3,16 +3,156 @@
   "edition": "1913",
   "key": "lido/1913",
   "stage": "independent",
-  "status": "corrections-required",
-  "reviewer": "Independent final review · Lido (Claude Opus 5.5)",
+  "status": "passed",
+  "reviewer": "Independent final re-check · Lido (Claude Opus 5.5)",
   "date": "2026-12-12",
   "note": {
-    "en": "Corrections required: 2 of 180 attributes fail (1.1%, below the 2% threshold). The Excelsior stands at 6.54 m, a LiDAR proxy that the Lido input itself records as reading a low part. The Grand Hotel des Bains stands on its 2010 outline, whose western wings Baedeker’s plan does not print and whose present form Nicoletto dates to Sicher’s rebuilding of 1924–1926. The 12 sampled walls, San Nicolò, the two surfaces, the Hungaria at 20 m, Santa Maria Elisabetta, Malamocco’s church and tower, the seven dated villas and the traced Stabilimento dei Bagni and Colonia Bagni Marini are supported. Nits: the named outlines’ cards do not name their building, and the traced Stabilimento and Colonia keep footprint D where the register proposes C.",
-    "it": "Correzioni richieste: 2 attributi su 180 non superano la verifica (1,1%, sotto la soglia del 2%). L’Excelsior sorge a 6,54 m, un indicatore LiDAR che gli stessi dati del Lido registrano come lettura di una parte bassa. Il Grand Hotel des Bains sorge sulla sua sagoma del 2010, le cui ali occidentali la pianta di Baedeker non stampa e la cui forma attuale Nicoletto data alla ricostruzione di Sicher del 1924–1926. I 12 muri estratti, San Nicolò, le due superfici, l’Hungaria a 20 m, Santa Maria Elisabetta, la chiesa e il campanile di Malamocco, le sette ville datate e lo Stabilimento dei Bagni e la Colonia Bagni Marini ricalcati sono sostenuti. Rilievi minori: le schede delle sagome nominate non nominano il loro edificio, e lo Stabilimento e la Colonia ricalcati mantengono la sagoma D dove il registro propone C."
+    "en": "Passed on re-check of 134d5e6c4. The Grand Hotel des Bains is now the range Baedeker’s plan keys b, traced as its own block group of 3,692 m² at 18.6 m by type, 92% on the plan’s printed pixels, in place of its outline of 1924–1926; the plan’s two detached blocks beside it join its other buildings. The Excelsior stands at 18.6 m, five storeys by type, with its own note. Every named outline’s card names its building, and the traced Stabilimento and Colonia have footprint C with their reasoning. One nit: the change also draws a light-filled oval of 27 m² in the hotel’s park as a three-storey house.",
+    "it": "Superata alla riverifica di 134d5e6c4. Il Grand Hotel des Bains è ora il corpo che la pianta di Baedeker indica con b, ricalcato come gruppo proprio di 3.692 m² a 18,6 m dedotti dal tipo, al 92% su pixel stampati della pianta, al posto della sua sagoma del 1924–1926; i due isolati staccati della pianta accanto passano ai suoi altri edifici. L’Excelsior sorge a 18,6 m, cinque piani dedotti dal tipo, con una nota propria. La scheda di ogni sagoma nominata nomina il suo edificio, e lo Stabilimento e la Colonia ricalcati hanno sagoma C con la loro motivazione. Un rilievo minore: la modifica disegna anche come casa di tre piani un ovale chiaro di 27 m² nel parco dell’albergo."
   },
   "record": "/reviews/district-audits/lido-1913-independent.json",
-  "reviewedHead": "adf427dcb53ecbbfe84df50d80750e6cc2eb82f6",
+  "reviewedHead": "134d5e6c42ee08fab85c3b0b5b8856efd9b8bd00",
   "bakedHead": "8ec876fa0886535b861bd61f6c371e60a778aaaa",
+  "rechecks": [
+    {
+      "run": "lido-1913-recheck-134d5e6c",
+      "round": 2,
+      "date": "2026-12-12",
+      "reviewer": "Independent final re-check · Lido (Claude Opus 5.5)",
+      "reviewedHead": "134d5e6c42ee08fab85c3b0b5b8856efd9b8bd00",
+      "previousHead": "adf427dcb53ecbbfe84df50d80750e6cc2eb82f6",
+      "bakedHead": "068840ddd9d5971b452f5dfef6ce586cb6f37fc5",
+      "commitsReviewed": [
+        "0af6e83db",
+        "068840ddd"
+      ],
+      "status": "passed",
+      "method": {
+        "en": "Re-check of the Lido features that changed between the review head adf427dcb (bake 8ec876fa0) and 134d5e6c4 (bake 068840ddd), under the plan’s rule to fix what failed, not the batch: the rest of the sample stands, with no fresh draw. I read 0af6e83db, 7c6224fbe, cf21a0856 and 8f9440a12 and the re-bake 068840ddd; the other commits in the range belong to other areas, and none of them changes a Lido feature. I decoded every wall, roof and ridge of the Lido in the z16 tiles of both bakes and compared them by building, slot, properties and geometry; resolved each Lido wall’s evidence record in tile-evidence.json at both bakes; compared the roof chunks triangle by triangle and the shore tiles by rasterising them; and compared research/data/islands/lido.json, the island stock, reader-inputs.json, bake-overrides.json and c1600-cards.json between the heads. I rendered the changed cards with the reader’s featureCard and featureEvidence in English and Italian. I fitted Baedeker’s plan (page image n584) on the input’s four control points, which reproduces their residuals of 0.3, 5.6, 6.8 and 0.8 m at 0.79 m a pixel, and measured the traced blocks and the 2010 outline against the script’s orange mask of printed pixels; I read Baedeker’s text on p. 341 for the hotels. I opened a local production build in headless Chromium at close views of the Des Bains, the Excelsior and the hotels.",
+        "it": "Riverifica degli elementi del Lido cambiati fra la revisione della verifica adf427dcb (rigenerazione 8ec876fa0) e 134d5e6c4 (rigenerazione 068840ddd), secondo la regola del piano di correggere ciò che non ha superato la verifica e non l’intero lotto: il resto del campione resta valido, senza nuova estrazione. Ho letto 0af6e83db, 7c6224fbe, cf21a0856 e 8f9440a12 e la rigenerazione 068840ddd; gli altri commit dell’intervallo riguardano altre aree, e nessuno cambia un elemento del Lido. Ho decodificato ogni muro, tetto e colmo del Lido nelle tessere a z16 delle due rigenerazioni e li ho confrontati per edificio, posizione, proprietà e geometria; ho risolto in tile-evidence.json la scheda di evidenza di ogni muro del Lido nelle due rigenerazioni; ho confrontato i blocchi dei tetti triangolo per triangolo e le tessere della riva rasterizzandole; e ho confrontato fra le due revisioni research/data/islands/lido.json, lo stock delle isole, reader-inputs.json, bake-overrides.json e c1600-cards.json. Ho generato le schede cambiate con featureCard e featureEvidence del lettore in inglese e in italiano. Ho adattato la pianta di Baedeker (immagine di pagina n584) sui quattro punti di controllo dei dati, che ne riproduce i residui di 0,3, 5,6, 6,8 e 0,8 m a 0,79 m per pixel, e ho misurato gli isolati ricalcati e la sagoma del 2010 sulla maschera arancione dei pixel stampati dello script; ho letto il testo di Baedeker a p. 341 sugli alberghi. Ho aperto una build locale di produzione in Chromium headless da vedute ravvicinate del Des Bains, dell’Excelsior e degli alberghi."
+      },
+      "results": [
+        {
+          "feature": "island-ctrn-31ff4c39-5c7a-4b2e-a5ab-ff13da9b0345",
+          "attribute": "footprint",
+          "decision": "pass",
+          "evidence": {
+            "en": "The Grand Hotel des Bains’ 2010 outline is out of keep and heights, and no wall of it stands at slot 5. The hotel is now the block group grand-hotel-des-bains, one whole wall of 3,692 m² on the range that Baedeker’s plan keys b along the Gran Viale a Mare, joined across the gap the letter b leaves. On the fitted plan 92% of the trace falls on printed pixels and all of it within 5 m, against 29% and 56% for the 2010 outline by the same mask. Baedeker (p. 341) places the hotel, keyed b, near the Stabilimento dei Bagni, with a park. Its grades are C C C D C B, with the reasoning in its note in both languages. The two detached printed blocks beside the range, 388 m² towards the post office and 174 m² south of its wing, join the plan’s other buildings; 84% and 96% of them fall on printed pixels.",
+            "it": "La sagoma del 2010 del Grand Hotel des Bains è tolta da keep e da heights, e nessun suo muro sta alla posizione 5. L’albergo è ora il gruppo grand-hotel-des-bains, un unico muro di 3.692 m² sul corpo che la pianta di Baedeker indica con b lungo il Gran Viale a Mare, unito attraverso il varco lasciato dalla lettera b. Sulla pianta adattata il 92% del ricalco cade su pixel stampati e tutto entro 5 m, contro il 29% e il 56% della sagoma del 2010 con la stessa maschera. Baedeker (p. 341) colloca l’albergo, indicato con b, presso lo Stabilimento dei Bagni, con un parco. I suoi gradi sono C C C D C B, con la motivazione nella sua nota in entrambe le lingue. I due isolati stampati staccati accanto al corpo, 388 m² verso la posta e 174 m² a sud della sua ala, passano agli altri edifici della pianta; l’84% e il 96% di essi cadono su pixel stampati."
+          }
+        },
+        {
+          "feature": "island-block-lido-grand-hotel-des-bains",
+          "attribute": "height",
+          "decision": "pass",
+          "evidence": {
+            "en": "18.6 m at C, drawn as six of the bake’s 3.1 m storeys for five hotel storeys at the city’s calibrated 3.71 m, reasoned by type from the Hungaria of 1907, whose five floors and about 20 m Nicoletto reports; the note says that no source of 1913 counts the hotel’s storeys. The roof is D and the façade institutional. In the close view from the sea the range stands six storeys high above the villas, with the one-storey bathing cabins in front.",
+            "it": "18,6 m con grado C, disegnati come sei piani da 3,1 m del bake per cinque piani d’albergo da 3,71 m, l’altezza di piano tarata per la città, dedotti dal tipo dall’Hungaria del 1907, di cui Nicoletto riporta cinque piani e circa 20 m; la nota dice che nessuna fonte del 1913 conta i piani dell’albergo. Il tetto è D e la facciata istituzionale. Nella veduta ravvicinata dal mare il corpo sale di sei piani sopra le ville, con davanti le cabine a un piano."
+          }
+        },
+        {
+          "feature": "island-ctrn-c44d9675-c3ae-474c-b8fb-2f3f8648a818",
+          "attribute": "height",
+          "decision": "pass",
+          "evidence": {
+            "en": "The Excelsior stands at 18.6 m, C, from its own heights entry: five storeys at 3.71 m reasoned by type, the guest range and the lower public rooms under one height, the view-tower not drawn, and the 6.54 m LiDAR proxy named as reading a low part. Baedeker (1913, p. 341) has the Excelsior Palace, keyed a, “erected in 1907–8 in the Moorish-Venetian style by Giov. Sardi … with view-tower … 500 beds”, and the Des Bains with 500 beds too, as the note says. Its roof now peaks at 23.1 m (11.1 m before), and in the close view the hotel stands above the villas with five rows of windows.",
+            "it": "L’Excelsior sorge a 18,6 m, C, dalla sua voce di altezza: cinque piani da 3,71 m dedotti dal tipo, il corpo delle camere e le sale comuni più basse sotto una sola altezza, la torre panoramica non disegnata, e l’indicatore LiDAR di 6,54 m indicato come lettura di una parte bassa. Baedeker (1913, p. 341) dice l’Excelsior Palace, indicato con a, «erected in 1907–8 in the Moorish-Venetian style by Giov. Sardi … with view-tower … 500 beds», e anche il Des Bains con 500 letti, come dice la nota. Il suo tetto culmina ora a 23,1 m (prima 11,1 m), e nella veduta ravvicinata l’albergo sale sopra le ville con cinque file di finestre."
+          }
+        },
+        {
+          "feature": "island-block-lido-stabilimento-dei-bagni",
+          "attribute": "footprint",
+          "decision": "pass",
+          "evidence": {
+            "en": "Footprint C, with its reasoning in the note in both languages: the plan names the block, the fit places it within 7 m, and it lies wholly within 5 m of the printed pixels (77% on them by my mask). Its other grades, its height and its geometry are unchanged; L1913-N-traced is answered for it.",
+            "it": "Sagoma C, con la motivazione nella nota in entrambe le lingue: la pianta nomina l’isolato, l’adattamento lo colloca entro 7 m, e l’isolato sta per intero entro 5 m dai pixel stampati (77% su di essi con la mia maschera). Gli altri gradi, l’altezza e la geometria sono invariati; L1913-N-traced è risolto per esso."
+          }
+        },
+        {
+          "feature": "island-block-lido-colonia-bagni-marini",
+          "attribute": "footprint",
+          "decision": "pass",
+          "evidence": {
+            "en": "Footprint C, with the same reasoning in both languages: named on the plan, placed within 7 m by the fit, and wholly within 5 m of the printed pixels (91% on them). Its other grades, its height and its geometry are unchanged; L1913-N-traced is answered.",
+            "it": "Sagoma C, con la stessa motivazione in entrambe le lingue: nominata sulla pianta, collocata entro 7 m dall’adattamento e per intero entro 5 m dai pixel stampati (91% su di essi). Gli altri gradi, l’altezza e la geometria sono invariati; L1913-N-traced è risolto."
+          }
+        },
+        {
+          "feature": "named outlines kept in 1913",
+          "attribute": "height (note)",
+          "decision": "pass",
+          "evidence": {
+            "en": "Each of the twelve outlines the edition keeps now has its own heights entry. Ten are new: the Excelsior, Santa Maria Assunta, Santa Maria Elisabetta and the seven villas. The Hungaria’s note now names the hotel and its key e, and the bell tower’s is unchanged. Each note names its building and cites its own sources: the villas their record in L’architettura del Lido and the OpenStreetMap house number that places the address on the outline, the churches Levi and, for Santa Maria Elisabetta, Baedeker’s plan. Apart from the Excelsior, every height equals the Today height the wall carried before, so no other tile height moved. The card shows the note and its sources on its height row, in English and Italian, which agree; L1913-N-cards is answered.",
+            "it": "Ognuna delle dodici sagome che l’edizione conserva ha ora una propria voce di altezza. Dieci sono nuove: l’Excelsior, Santa Maria Assunta, Santa Maria Elisabetta e le sette ville. La nota dell’Hungaria nomina ora l’albergo e la sua lettera e, e quella del campanile è invariata. Ogni nota nomina il suo edificio e cita le proprie fonti: le ville la loro scheda de L’architettura del Lido e il numero civico di OpenStreetMap che colloca l’indirizzo sulla sagoma, le chiese Levi e, per Santa Maria Elisabetta, la pianta di Baedeker. Salvo l’Excelsior, ogni altezza è uguale all’altezza odierna che il muro portava prima, perciò nessun’altra altezza delle tessere è cambiata. La scheda mostra la nota e le sue fonti nella riga dell’altezza, in inglese e in italiano, che concordano; L1913-N-cards è risolto."
+          }
+        },
+        {
+          "feature": "island-block-lido-plan-buildings",
+          "attribute": "footprint",
+          "decision": "pass",
+          "evidence": {
+            "en": "Besides the two detached blocks, the group gains a third piece of 27 m² (see the nit), and 53 of its other pieces move by at most 0.86 m, within the 0.8 m simplification, because the group’s union was simplified again; their grades and heights are unchanged. The units after each new piece are renumbered, but every unit shares the group’s card. bake-overrides.json counts 1,149 block walls in 1913 (1,145 before) and 12 dated walls (13 before).",
+            "it": "Oltre ai due isolati staccati, il gruppo acquista un terzo pezzo di 27 m² (vedere il rilievo minore), e 53 dei suoi altri pezzi si spostano al massimo di 0,86 m, entro la semplificazione di 0,8 m, perché l’unione del gruppo è stata semplificata di nuovo; gradi e altezze sono invariati. Le unità dopo ogni pezzo nuovo sono rinumerate, ma ogni unità condivide la scheda del gruppo. bake-overrides.json conta 1.149 muri di isolato nel 1913 (prima 1.145) e 12 muri datati (prima 13)."
+          }
+        },
+        {
+          "feature": "editions[\"1913\"].note",
+          "attribute": "note",
+          "decision": "pass",
+          "evidence": {
+            "en": "The edition note moves the Des Bains from the identified outlines to the traced groups, names its rebuilding of 1924–1926, gives the Excelsior five storeys by type and says that the card of each named outline names its building. English and Italian agree.",
+            "it": "La nota dell’edizione sposta il Des Bains dalle sagome identificate ai gruppi ricalcati, nomina la sua ricostruzione del 1924–1926, dà all’Excelsior cinque piani dedotti dal tipo e dice che la scheda di ogni sagoma nominata nomina il suo edificio. Inglese e italiano concordano."
+          }
+        },
+        {
+          "feature": "lido-modern-swimming-pools",
+          "attribute": "note",
+          "decision": "pass",
+          "evidence": {
+            "en": "The pools’ note, which every edition’s card shares, now says that no source dates any of the pools before 1997, so they are ground from 1500 to 1997. Its geometry and grades are unchanged in all seven editions, and in 1913 the pools are ground. English and Italian agree.",
+            "it": "La nota delle piscine, comune alle schede di tutte le edizioni, dice ora che nessuna fonte data alcuna piscina prima del 1997, perciò sono terreno dal 1500 al 1997. Geometria e gradi sono invariati in tutte e sette le edizioni, e nel 1913 le piscine sono terreno. Inglese e italiano concordano."
+          }
+        }
+      ],
+      "remainingFailures": [],
+      "nits": [
+        {
+          "id": "L1913-R2-N1",
+          "record": "research/data/islands/lido.json, editions[\"1913\"].blockGroups plan-buildings; scripts/island-lido.py, plan_blobs() and main()",
+          "finding": {
+            "en": "Taking the Des Bains’ 2010 outline out of the identified set lets a third printed piece into plan-buildings that the fix’s notes do not count: 27 m² at 12.37476, 45.41423 (pixels 1606–1612 by 1792–1800 of page n584), drawn as a three-storey house (plan-buildings-300). On the plan it is the light-filled inside of a small oval in the hotel’s park, the same ring that frames the tree beds beside it, so it is more likely a planted bed or a kiosk than a house; its fill is lighter than the hatched range (red minus blue 78 against 89). The same rule already drew a 25 m² piece of the same kind 60 m to the north-east (12.37526, 45.41457).",
+            "it": "Togliere dall’insieme identificato la sagoma del 2010 del Des Bains fa entrare in plan-buildings un terzo pezzo stampato che le note della correzione non contano: 27 m² a 12,37476, 45,41423 (pixel 1606–1612 per 1792–1800 dell’immagine n584), disegnato come una casa di tre piani (plan-buildings-300). Sulla pianta è l’interno chiaro di un piccolo ovale nel parco dell’albergo, lo stesso anello che incornicia le aiuole alberate accanto, perciò è più probabilmente un’aiuola o un chiosco che una casa; il suo riempimento è più chiaro del corpo tratteggiato (rosso meno blu 78 contro 89). La stessa regola disegnava già un pezzo dello stesso tipo di 25 m² 60 m a nord-est (12,37526, 45,41457)."
+          },
+          "fix": {
+            "en": "Decide from the plan whether such light-filled pieces in the parks are buildings; hold those that are not, or record the doubt in the build note in both languages. The two detached blocks stay.",
+            "it": "Stabilire dalla pianta se questi pezzi chiari nei parchi sono edifici; tenere in sospeso quelli che non lo sono, o registrare il dubbio nella nota della build in entrambe le lingue. I due isolati staccati restano."
+          }
+        }
+      ],
+      "visual": {
+        "browser": "Chromium 159.0.8154.6 headless via Playwright",
+        "viewport": {
+          "width": 1280,
+          "height": 800
+        },
+        "pageLoads": 29,
+        "consoleErrors": 0,
+        "pageErrors": 0,
+        "failedRequests": 0,
+        "externalRequests": 0,
+        "cameraPaths": [
+          "/?era=1913&place=arsenale&view=3d&cam=12.3752%2C45.4130%2C17.5%2C60%2C300",
+          "/?era=1913&place=arsenale&view=3d&cam=12.3685%2C45.4035%2C17.6%2C60%2C290",
+          "/?era=1913&place=arsenale&view=3d&cam=12.37350%2C45.41450%2C16.60%2C55.0%2C40.0"
+        ],
+        "note": {
+          "en": "From the sea the Des Bains stands as the printed range, six storeys high on its curved plan, with the villas behind it and the bathing cabins in front, and no longer reaches west over the park. The Excelsior rises above the villas behind its pier with five rows of windows. The session made 29 logged page loads on port 4325 with no console error, page error, failed request or request outside the local server. One further run stopped at a screenshot timeout under SwiftShader, and two cameras outside the map’s limits (pitch 70, zoom 18.2) fell back to the Arsenale. Views taken before the walls had loaded show roofs only; with a 30 s wait every view drew its walls. Screenshots stayed in the system temp folder, outside the checkout.",
+          "it": "Dal mare il Des Bains sorge come il corpo stampato, alto sei piani sulla sua pianta curva, con le ville dietro e le cabine davanti, e non si estende più a ovest sul parco. L’Excelsior sale sopra le ville dietro il suo pontile con cinque file di finestre. La sessione ha fatto 29 caricamenti di pagina registrati sulla porta 4325 senza errori di console o di pagina, richieste fallite o richieste esterne al server locale. Un’altra esecuzione si è fermata per il tempo scaduto di una schermata con SwiftShader, e due inquadrature fuori dai limiti della mappa (inclinazione 70, zoom 18,2) sono tornate all’Arsenale. Le vedute riprese prima che i muri fossero caricati mostrano solo i tetti; con un’attesa di 30 s ogni veduta ha disegnato i muri. Le schermate sono rimaste nella cartella temporanea di sistema, fuori dalla copia di lavoro."
+        }
+      },
+      "decision": "passed"
+    }
+  ],
   "method": {
     "en": "One independent pass on the pinned head adf427dcb, after the re-bake at 8ec876fa0; no open pull request changes a bake input. I decoded the z16 wall tiles at slot 5, kept the walls with island_area lido and deduplicated them by building_id: 1158 walls, 20 of them named or dated and 1138 ordinary. I drew the first 12 ordinary IDs in the SHA-256 order of auditPlan for run lido/1913/adf427dcb. The 12 draws are 11 units of the Malamocco village group and one block traced from Baedeker’s plan, and the 13 kept outlines and the traced Stabilimento dei Bagni and Colonia Bagni Marini are the named walls. I fitted the Internet Archive’s page image of p. 411 on the input’s four control points and measured how much of each named wall and of the sampled block falls on the plan’s printed pixels, and placed the seven villas by the snapshot’s house numbers and street names. I read every card through featureEvidence and the reader’s featureCard in English and Italian, checked the edition against lido.json, the Lido register, the dated-input and island-bake notes and the event list, and opened a local production build in headless Chromium at the fixed overview, crossing and landmark orbit and at close views.",
     "it": "Un solo passaggio indipendente sulla revisione fissata adf427dcb, dopo la rigenerazione di 8ec876fa0; nessuna richiesta di modifica aperta cambia un dato della rigenerazione. Ho decodificato le tessere dei muri a z16 alla posizione 5, tenuto i muri con island_area lido ed eliminato i duplicati per building_id: 1158 muri, 20 nominati o datati e 1138 ordinari. Ho preso i primi 12 ID ordinari nell’ordine SHA-256 di auditPlan per l’esecuzione lido/1913/adf427dcb. Le 12 estrazioni sono 11 unità del gruppo del paese di Malamocco e un isolato ricalcato dalla pianta di Baedeker, e le 13 sagome conservate e lo Stabilimento dei Bagni e la Colonia Bagni Marini ricalcati sono i muri nominati. Ho adattato l’immagine della p. 411 dell’Internet Archive sui quattro punti di controllo dei dati e misurato quanta parte di ogni muro nominato e dell’isolato estratto cade sui pixel stampati della pianta, e collocato le sette ville con i numeri civici e i nomi delle vie dell’estratto. Ho letto ogni scheda con featureEvidence e con featureCard del lettore in inglese e in italiano, verificato l’edizione su lido.json, sul registro del Lido, sulle note dei dati datati e della rigenerazione delle isole e sull’elenco degli eventi, e aperto una build di produzione locale in Chromium headless dalle inquadrature fisse d’insieme, di attraversamento e d’orbita e da vedute ravvicinate."
@@ -953,12 +1093,12 @@
     }
   },
   "registryEntry": {
-    "status": "corrections-required",
-    "reviewer": "Independent final review · Lido (Claude Opus 5.5)",
+    "status": "passed",
+    "reviewer": "Independent final re-check · Lido (Claude Opus 5.5)",
     "date": "2026-12-12",
     "note": {
-      "en": "Corrections required: 2 of 180 attributes fail (1.1%, below the 2% threshold). The Excelsior stands at 6.54 m, a LiDAR proxy that the Lido input itself records as reading a low part. The Grand Hotel des Bains stands on its 2010 outline, whose western wings Baedeker’s plan does not print and whose present form Nicoletto dates to Sicher’s rebuilding of 1924–1926. The 12 sampled walls, San Nicolò, the two surfaces, the Hungaria at 20 m, Santa Maria Elisabetta, Malamocco’s church and tower, the seven dated villas and the traced Stabilimento dei Bagni and Colonia Bagni Marini are supported. Nits: the named outlines’ cards do not name their building, and the traced Stabilimento and Colonia keep footprint D where the register proposes C.",
-      "it": "Correzioni richieste: 2 attributi su 180 non superano la verifica (1,1%, sotto la soglia del 2%). L’Excelsior sorge a 6,54 m, un indicatore LiDAR che gli stessi dati del Lido registrano come lettura di una parte bassa. Il Grand Hotel des Bains sorge sulla sua sagoma del 2010, le cui ali occidentali la pianta di Baedeker non stampa e la cui forma attuale Nicoletto data alla ricostruzione di Sicher del 1924–1926. I 12 muri estratti, San Nicolò, le due superfici, l’Hungaria a 20 m, Santa Maria Elisabetta, la chiesa e il campanile di Malamocco, le sette ville datate e lo Stabilimento dei Bagni e la Colonia Bagni Marini ricalcati sono sostenuti. Rilievi minori: le schede delle sagome nominate non nominano il loro edificio, e lo Stabilimento e la Colonia ricalcati mantengono la sagoma D dove il registro propone C."
+      "en": "Passed on re-check of 134d5e6c4. The Grand Hotel des Bains is now the range Baedeker’s plan keys b, traced as its own block group of 3,692 m² at 18.6 m by type, 92% on the plan’s printed pixels, in place of its outline of 1924–1926; the plan’s two detached blocks beside it join its other buildings. The Excelsior stands at 18.6 m, five storeys by type, with its own note. Every named outline’s card names its building, and the traced Stabilimento and Colonia have footprint C with their reasoning. One nit: the change also draws a light-filled oval of 27 m² in the hotel’s park as a three-storey house.",
+      "it": "Superata alla riverifica di 134d5e6c4. Il Grand Hotel des Bains è ora il corpo che la pianta di Baedeker indica con b, ricalcato come gruppo proprio di 3.692 m² a 18,6 m dedotti dal tipo, al 92% su pixel stampati della pianta, al posto della sua sagoma del 1924–1926; i due isolati staccati della pianta accanto passano ai suoi altri edifici. L’Excelsior sorge a 18,6 m, cinque piani dedotti dal tipo, con una nota propria. La scheda di ogni sagoma nominata nomina il suo edificio, e lo Stabilimento e la Colonia ricalcati hanno sagoma C con la loro motivazione. Un rilievo minore: la modifica disegna anche come casa di tre piani un ovale chiaro di 27 m² nel parco dell’albergo."
     },
     "record": "/reviews/district-audits/lido-1913-independent.json"
   }
