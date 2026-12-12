@@ -1,0 +1,203 @@
+{
+  "$comment": "Restricted: readings on the Austrian cadastre sheets of the Archivio di Stato di Venezia at the ordinary bridges of San Polo, kept off the public area file until the archive clears their use (docs/rights.md, item 5); method in research/notes/city/bridges-1729-1997.md.",
+  "area": "san-polo",
+  "status": "restricted",
+  "public": false,
+  "checked": "2026-12-11",
+  "method": {
+    "en": "Each crossing’s present-day centre was carried onto the sheet through the sheet’s committed affine fit (research/data/survey-registrations), and a window of about 95 m around it was read on the archive’s IIIF image at about 4 px per metre. The checks cover crossings where Ughi’s plan and the 1808 register leave the date unclear or disagree. Their results are not applied to the public area file.",
+    "it": "Il centro attuale di ciascun passaggio è stato riportato sul foglio con l’affinità registrata del foglio (research/data/survey-registrations), e una finestra di circa 95 m intorno è stata letta sull’immagine IIIF dell’archivio a circa 4 px per metro. Le verifiche riguardano i passaggi in cui la pianta di Ughi e il catasto del 1808 lasciano incerta la data o non concordano. I risultati non sono applicati al file pubblico dell’area."
+  },
+  "sheets": [
+    {
+      "archiveId": "ASVE_MA_003270",
+      "label": "1: Città di Venezia – 5. San Polo",
+      "record": "https://asve.arianna4.cloud/patrimonio/2d0e0e7c-7fb6-4211-9897-852a4a40c4d7",
+      "registration": "research/data/survey-registrations/ASVE_MA_003270.json"
+    },
+    {
+      "archiveId": "ASVE_MA_003271",
+      "label": "2: Città di Venezia – 5. San Polo",
+      "record": "https://asve.arianna4.cloud/patrimonio/b9adecb3-a772-4ebc-b059-797bf6d21864",
+      "registration": "research/data/survey-registrations/ASVE_MA_003271.json"
+    }
+  ],
+  "checks": [
+    {
+      "bridge": "san-polo-ponte-raspi-o-sansoni",
+      "feature": 5694084742,
+      "sheet": "ASVE_MA_003271",
+      "result": "bridge",
+      "publicReading": "c1729 true; 1808 unclear",
+      "note": {
+        "en": "The sheet draws a crossing over the canal at this place.",
+        "it": "Il foglio disegna un passaggio sul rio in questo punto."
+      }
+    },
+    {
+      "bridge": "san-polo-ponte-sul-rio-de-la-madoneta-a-calle-cavalli",
+      "feature": 5694142132,
+      "sheet": "ASVE_MA_003271",
+      "result": "bridge",
+      "publicReading": "c1729 unclear; 1808 true",
+      "note": {
+        "en": "The sheet draws a crossing over the canal at this place.",
+        "it": "Il foglio disegna un passaggio sul rio in questo punto."
+      }
+    },
+    {
+      "bridge": "san-polo-ponte-sul-rio-san-cassian",
+      "feature": 12320604322,
+      "sheet": "ASVE_MA_003271",
+      "result": "no-bridge",
+      "publicReading": "c1729 false; 1808 false",
+      "note": {
+        "en": "The sheet draws the canal open at this place, with no crossing.",
+        "it": "Il foglio disegna il rio aperto in questo punto, senza passaggio."
+      }
+    },
+    {
+      "bridge": "san-polo-ponte-sul-rio-delle-muneghete-a-fondamenta-de-le-sechere",
+      "feature": 5697431162,
+      "sheet": "ASVE_MA_003270",
+      "result": "no-bridge",
+      "publicReading": "c1729 unclear; 1808 false",
+      "note": {
+        "en": "The sheet draws the canal open at this place, with no crossing.",
+        "it": "Il foglio disegna il rio aperto in questo punto, senza passaggio."
+      }
+    },
+    {
+      "bridge": "san-polo-ponte-de-le-sechere",
+      "feature": 5697426442,
+      "sheet": "ASVE_MA_003270",
+      "result": "no-bridge",
+      "publicReading": "c1729 unclear; 1808 false",
+      "note": {
+        "en": "The sheet draws the canal open at this place, with no crossing.",
+        "it": "Il foglio disegna il rio aperto in questo punto, senza passaggio."
+      }
+    },
+    {
+      "bridge": "san-polo-ponte-canal",
+      "feature": 5697433002,
+      "sheet": "ASVE_MA_003270",
+      "result": "unclear",
+      "publicReading": "c1729 unclear; 1808 false",
+      "note": {
+        "en": "The sheet draws the canal here, but at the scale read a crossing cannot be told from the quays and streets around it.",
+        "it": "Il foglio disegna qui il rio, ma alla scala letta non si distingue un passaggio dalle fondamenta e dalle calli intorno."
+      }
+    },
+    {
+      "bridge": "san-polo-ponte-sul-rio-san-cassian-a-campo-san-cassan-nord",
+      "feature": 5564724202,
+      "sheet": "ASVE_MA_003271",
+      "result": "unclear",
+      "publicReading": null,
+      "note": {
+        "en": "The sheet draws the canal here, but at the scale read a crossing cannot be told from the quays and streets around it.",
+        "it": "Il foglio disegna qui il rio, ma alla scala letta non si distingue un passaggio dalle fondamenta e dalle calli intorno."
+      }
+    },
+    {
+      "bridge": "san-polo-ponte-sul-rio-de-le-becarie-a-fondamenta-de-la-pescaria",
+      "feature": 5694101632,
+      "sheet": "ASVE_MA_003271",
+      "result": "unclear",
+      "publicReading": null,
+      "note": {
+        "en": "The sheet draws the canal here, but at the scale read a crossing cannot be told from the quays and streets around it.",
+        "it": "Il foglio disegna qui il rio, ma alla scala letta non si distingue un passaggio dalle fondamenta e dalle calli intorno."
+      }
+    },
+    {
+      "bridge": "san-polo-ponte-de-le-do-spade",
+      "feature": 5694094592,
+      "sheet": "ASVE_MA_003271",
+      "result": "unclear",
+      "publicReading": null,
+      "note": {
+        "en": "The sheet draws the canal here, but at the scale read a crossing cannot be told from the quays and streets around it.",
+        "it": "Il foglio disegna qui il rio, ma alla scala letta non si distingue un passaggio dalle fondamenta e dalle calli intorno."
+      }
+    },
+    {
+      "bridge": "san-polo-ponte-del-forner",
+      "feature": 5694168502,
+      "sheet": "ASVE_MA_003271",
+      "result": "unclear",
+      "publicReading": null,
+      "note": {
+        "en": "The sheet draws the canal here, but at the scale read a crossing cannot be told from the quays and streets around it.",
+        "it": "Il foglio disegna qui il rio, ma alla scala letta non si distingue un passaggio dalle fondamenta e dalle calli intorno."
+      }
+    },
+    {
+      "bridge": "san-polo-ponte-de-la-furatola",
+      "feature": 5694128042,
+      "sheet": "ASVE_MA_003271",
+      "result": "unclear",
+      "publicReading": null,
+      "note": {
+        "en": "The sheet draws the canal here, but at the scale read a crossing cannot be told from the quays and streets around it.",
+        "it": "Il foglio disegna qui il rio, ma alla scala letta non si distingue un passaggio dalle fondamenta e dalle calli intorno."
+      }
+    },
+    {
+      "bridge": "san-polo-ponte-ca-grimani",
+      "feature": 5694149842,
+      "sheet": "ASVE_MA_003271",
+      "result": "unclear",
+      "publicReading": null,
+      "note": {
+        "en": "The sheet draws the canal here, but at the scale read a crossing cannot be told from the quays and streets around it.",
+        "it": "Il foglio disegna qui il rio, ma alla scala letta non si distingue un passaggio dalle fondamenta e dalle calli intorno."
+      }
+    },
+    {
+      "bridge": "san-polo-ponte-sul-rio-de-san-toma-a-campiello-scoazzera",
+      "feature": 5570943392,
+      "sheet": "ASVE_MA_003271",
+      "result": "unclear",
+      "publicReading": null,
+      "note": {
+        "en": "The sheet draws the canal here, but at the scale read a crossing cannot be told from the quays and streets around it.",
+        "it": "Il foglio disegna qui il rio, ma alla scala letta non si distingue un passaggio dalle fondamenta e dalle calli intorno."
+      }
+    },
+    {
+      "bridge": "san-polo-ponte-sul-rio-de-san-toma-a-fondamenta-san-toma",
+      "feature": 5570989662,
+      "sheet": "ASVE_MA_003271",
+      "result": "unclear",
+      "publicReading": null,
+      "note": {
+        "en": "The sheet draws the canal here, but at the scale read a crossing cannot be told from the quays and streets around it.",
+        "it": "Il foglio disegna qui il rio, ma alla scala letta non si distingue un passaggio dalle fondamenta e dalle calli intorno."
+      }
+    },
+    {
+      "bridge": "san-polo-ponte-san-toma",
+      "feature": 5570989692,
+      "sheet": "ASVE_MA_003271",
+      "result": "unclear",
+      "publicReading": null,
+      "note": {
+        "en": "The sheet draws the canal here, but at the scale read a crossing cannot be told from the quays and streets around it.",
+        "it": "Il foglio disegna qui il rio, ma alla scala letta non si distingue un passaggio dalle fondamenta e dalle calli intorno."
+      }
+    },
+    {
+      "bridge": "san-polo-ponte-del-traghetto",
+      "feature": 5570989782,
+      "sheet": "ASVE_MA_003271",
+      "result": "outside-drawn-area",
+      "publicReading": null,
+      "note": {
+        "en": "The place falls on the sheet’s frame outside the area the sheet draws, so the sheet says nothing about it.",
+        "it": "Il punto cade nella cornice del foglio fuori dall’area disegnata, perciò il foglio non dice nulla al riguardo."
+      }
+    }
+  ]
+}

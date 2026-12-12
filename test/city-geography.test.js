@@ -104,10 +104,11 @@ test('early lagoon masks extend across the western ends of the reclaimed islands
 
 test('the pre-dock Arsenale editions show open lagoon at the later dock mouths', () => {
   const { features } = JSON.parse(readFileSync(new URL('../public/city/revisions.geojson', import.meta.url), 'utf8'))
-  for (const [edition, suffix] of ['', '-c1729', '-1846', '-c1863'].entries()) {
+  // c. 1600 is built back from the c. 1729 water (scripts/period_city/c1600.py).
+  for (const [first, last, suffix] of [[0, 0, ''], [0.5, 1, '-c1729'], [2, 2, '-1846'], [3, 3, '-c1863']]) {
     const id = 'arsenale-before-dry-docks' + suffix
     const water = features.find(({ properties }) => properties.id === id)
-    assert.deepEqual(water.properties, { id, kind: 'water', first: edition, last: edition })
+    assert.deepEqual(water.properties, { id, kind: 'water', first, last })
     const ring = water.geometry.coordinates[0]
     for (const point of [
       [12.358, 45.4392], [12.3625, 45.4404], [12.3629, 45.4386],

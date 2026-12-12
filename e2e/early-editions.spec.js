@@ -3,7 +3,7 @@ import { expect, test } from '@playwright/test'
 import { editions } from '../src/catalog.js'
 import { timelinePositions } from '../src/timeline.js'
 
-const earlyIds = ['421', 'c540', 'c700', 'c840', 'c1000', 'c1200', 'c1346']
+const earlyIds = ['421', 'c540', 'c700', 'c840', 'c1000', 'c1100', 'c1200', 'c1346']
 const editionIds = [...earlyIds, '1500', 'c1729', '1846', 'c1863', 'c1886', '1913', '1997', 'today']
 const churchReadings = ['cattaneo', 'forlati', 'dorigo', 'herzner']
 // The slider places each edition by its year on a 0–1000 track.
@@ -109,7 +109,7 @@ for (const [locale, t] of Object.entries(locales)) {
       await expectCamera(page, camera)
     })
 
-    test('selects all fifteen dates and keeps late city assets out of the seven early scenes', async ({ page }) => {
+    test('selects all sixteen dates and keeps late city assets out of the eight early scenes', async ({ page }) => {
       test.setTimeout(120_000)
       const lateAssets = []
       const errors = []

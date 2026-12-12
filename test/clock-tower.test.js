@@ -9,6 +9,7 @@ import Pbf from 'pbf'
 import { Raycaster, Vector3 } from 'three'
 import { evidenceAttributes, featureEvidence } from '../src/city-evidence.js'
 import { clockTower1500 } from '../src/landmark-clock-tower.js'
+import { editionSlot, evidenceEditionIds } from '../src/evidence-editions.js'
 import { featureCard } from '../src/review-reader.js'
 import { installSceneDoubles } from './support/scene-entry.js'
 
@@ -35,11 +36,12 @@ test('baked stock walls, roof tiles and pitched mesh start after the 1500 tower'
     const tile = new VectorTile(new Pbf(readFileSync(new URL(`../public/city/tiles/${z}/${x}/${y}.pbf`, import.meta.url)))).layers.buildings
     const stock = Array.from({ length: tile.length }, (_, i) => tile.feature(i).properties)
       .filter(properties => properties.building_id === stockId)
-    // The stock keeps its massing from c. 1729 to 1913 and takes the pipeline evidence in 1997 and Today.
-    assert.deepEqual(stock.filter(({ last }) => last === 5).map(({ tier, first }) => [tier, first]), [['wall', 1], ['roof', 1]])
+    // The stock keeps its massing from c. 1600, built back from c. 1729, to 1913 and takes the pipeline evidence in 1997 and
+    // Today. The wings of 1506 stood in 1600.
+    assert.deepEqual(stock.filter(({ last }) => last === 5).map(({ tier, first }) => [tier, first]), [['wall', 0.5], ['roof', 0.5]])
     assert.deepEqual(stock.filter(({ last }) => last === 6).map(({ tier, first }) => [tier, first]), [['wall', 6], ['roof', 6]])
     assert.deepEqual(stock.filter(({ last }) => last === 7).map(({ tier, first }) => [tier, first]), [['wall', 7], ['roof', 7]])
-    assert.ok(stock.every(({ first }) => first >= 1))
+    assert.ok(stock.every(({ first }) => first >= 0.5))
   }
 
   const { origin, quantization, chunks } = JSON.parse(readFileSync(new URL('../public/roofscape/index.json', import.meta.url)))
@@ -56,9 +58,9 @@ test('baked stock walls, roof tiles and pitched mesh start after the 1500 tower'
     }
     return false
   })
-  assert.ok(roofAtCore.length && roofAtCore.every(([first]) => first >= 1))
-  assert.deepEqual([...new Set(roofAtCore.flatMap(([first, last]) => Array.from({ length: last - first + 1 }, (_, i) => first + i)))].sort(),
-    [1, 2, 3, 4, 5, 6, 7])
+  assert.ok(roofAtCore.length && roofAtCore.every(([first]) => first >= 0.5))
+  assert.deepEqual([...new Set(roofAtCore.flatMap(([first, last]) => evidenceEditionIds.map(editionSlot)
+    .filter(slot => first <= slot && slot <= last)))].sort(), [0.5, 1, 2, 3, 4, 5, 6, 7])
 })
 
 test('a normal Piazza camera draws the dial and resolves the tower in both languages', async t => {

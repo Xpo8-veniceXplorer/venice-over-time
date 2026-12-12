@@ -2,9 +2,11 @@ import assert from 'node:assert/strict'
 import test from 'node:test'
 import { featureFilter } from '@maplibre/maplibre-gl-style-spec'
 import {
-  footprintGround, reliefCells, reliefEditions, reliefHeight, reliefTile, revetmentSlope, terraces,
+  bankSlope, footprintGround, reliefCells, reliefEditions, reliefHeight, reliefTile, revetmentSlope, terraces,
 } from '../src/early-relief.js'
-import { earlyStyle } from '../src/early-style.js'
+import { earlySceneLandmarks } from '../src/early-reconstruction.js'
+import { earlySiteFeatures } from '../src/early-sites.js'
+import { earlyMeshSites, earlyStyle } from '../src/early-style.js'
 import * as groundRelief from '../src/ground-relief.js'
 import { churchReadings, torcelloHouseReading } from '../src/state.js'
 
@@ -14,7 +16,6 @@ const scenarios = /** @type {const} */ (['low', 'working', 'high'])
 const mercatorX = (/** @type {number} */ lng) => (lng + 180) / 360
 const mercatorY = (/** @type {number} */ lat) => (1 - Math.log(Math.tan(Math.PI / 4 + lat * Math.PI / 360)) / Math.PI) / 2
 const [z, size] = [14, 512]
-const pixel = 1 / 2 ** z / size
 
 /** Whether a point lies in a polygon, by the even-odd rule over all its rings. */
 function includesPoint(rings, [x, y]) {
@@ -178,69 +179,124 @@ test('every volume before 900 stands on level ground with the shadow drawn on th
   assert.deepEqual(failures, [])
 })
 
-// Tiles are drawn per reading, so a reading's terraces hold exactly the volumes it draws.
+// A scene model, such as a basilica drawn as a mesh, stands on the relief at its anchor (onRelief), so the
+// ground must lie level under its walls as under an extrusion: at every vertex and across its footprint.
+test('every scene model on the relief stands with its walls on the ground at every water level', () => {
+  const failures = []
+  let checked = 0
+  for (const eraId of reliefEditions) {
+    for (const water of scenarios) {
+      for (const reading of churchReadings) {
+        for (const arcades of ['', torcelloHouseReading]) {
+          const { features } = earlySiteFeatures(eraId, reading, arcades, { water })
+          const outlines = new Map(features.filter(({ geometry }) => ['Polygon', 'MultiPolygon'].includes(geometry.type))
+            .map(({ geometry, properties }) => [properties.id, geometry.type === 'Polygon' ? [geometry.coordinates] : geometry.coordinates]))
+          const groundAt = (/** @type {number[]} */ point) => reliefHeight(eraId, water, point, { reading, arcades })
+          for (const { id, coordinate } of earlySceneLandmarks(eraId, features, reading, arcades, water)) {
+            if (!outlines.has(id)) continue
+            const stand = groundAt(coordinate)
+            for (const polygon of outlines.get(id)) {
+              const [sunk, buried] = extent(footprintPoints(polygon).map(point => groundAt(point) - stand))
+              if (buried > 0.3 || sunk < -0.3) {
+                failures.push(`${eraId} ${water} ${reading}${arcades ? ` ${arcades}` : ''} ${id}: ground under the walls from ${sunk.toFixed(2)} to +${buried.toFixed(2)} m of ${stand.toFixed(2)} m`)
+              }
+              checked++
+            }
+          }
+        }
+      }
+    }
+  }
+  assert.ok(checked > 0)
+  assert.deepEqual([...new Set(failures)], [])
+})
+
+/** The polygons a reading draws as scene models in place of extrusions, such as a basilica mesh. */
+function sceneModels(eraId, water, { reading, arcades }) {
+  const { features } = earlySiteFeatures(eraId, reading, arcades)
+  const drawn = new Set(earlySceneLandmarks(eraId, features, reading, arcades, water).map(({ id }) => id))
+  return features.filter(({ properties }) => earlyMeshSites(eraId).includes(properties.id) &&
+    Number(properties.height) > (Number(properties.base) || 0)).flatMap(({ geometry, properties }) => {
+    assert.ok(drawn.has(properties.id), `${eraId} ${properties.id} is drawn as a scene model`)
+    return geometry.type === 'Polygon' ? [geometry.coordinates] : geometry.type === 'MultiPolygon' ? geometry.coordinates : []
+  })
+}
+
+// Tiles are drawn per reading, so a reading's terraces hold exactly the volumes it draws: its extrusions and its scene models.
 test('each reading levels the ground under its own volumes only', () => {
   for (const eraId of reliefEditions) {
     for (const water of scenarios) {
       for (const { options, volumes } of readings(eraId, water)) {
-        assert.equal(terraces(eraId, water, options).flatMap(({ footprints }) => footprints).length, volumes.length,
-          `${eraId} ${water} ${JSON.stringify(options)}`)
+        assert.equal(terraces(eraId, water, options).flatMap(({ footprints }) => footprints).length,
+          volumes.length + sceneModels(eraId, water, options).length, `${eraId} ${water} ${JSON.stringify(options)}`)
       }
     }
   }
 })
 
 // A terrace cuts and builds out the banks around it. The water rises only as a quay, within one
-// blending margin of a footprint, and no other bank steepens beyond the revetment slope.
+// blending margin of an extruded footprint, and no other bank steepens beyond the revetment slope,
+// at every zoom the map draws. A scene model builds no quay.
 test('the terraces raise the water only as quays and steepen no other bank beyond the revetment slope', () => {
   let checked = 0
   for (const eraId of reliefEditions) {
     for (const water of scenarios) {
       const cells = reliefCells(eraId, water)
+      const highest = Math.max(...cells.map(({ height }) => height))
       for (const { options, volumes } of readings(eraId, water)) {
         const rings = volumes.map(({ polygon }) => polygon[0].map(([lng, lat]) => [mercatorX(lng), mercatorY(lat)]))
         const boxes = terraces(eraId, water, options).map(({ box }) => box)
-        const tiles = new Set(boxes.flatMap(box => {
-          const [x0, y0, x1, y1] = box.map(value => Math.floor(value * 2 ** z))
-          return Array.from({ length: (x1 - x0 + 1) * (y1 - y0 + 1) }, (_, i) => `${x0 + i % (x1 - x0 + 1)}/${y0 + Math.floor(i / (x1 - x0 + 1))}`)
-        }))
-        for (const key of tiles) {
-          const [x, y] = key.split('/').map(Number)
-          const tile = reliefTile(eraId, water, z, x, y, size, options)
-          const latitude = Math.atan(Math.sinh(Math.PI * (1 - 2 * (y + 0.5) / 2 ** z)))
-          const steepest = revetmentSlope * 40075016.686 * Math.cos(latitude) / 2 ** z / size * 1.01
-          const at = (/** @type {number} */ column, /** @type {number} */ row) => [(x * size + column) * pixel, (y * size + row) * pixel]
-          // The quays: the pixels MapLibre blends into a footprint, those within a diagonal of it.
-          const quay = new Set()
-          for (const ring of rings) {
-            const [left, top] = [0, 1].map(axis => Math.floor(Math.min(...ring.map(point => point[axis])) / pixel) - 2)
-            const [right, bottom] = [0, 1].map(axis => Math.ceil(Math.max(...ring.map(point => point[axis])) / pixel) + 2)
-            for (let row = Math.max(0, top - y * size); row <= Math.min(size - 1, bottom - y * size); row++) {
-              for (let column = Math.max(0, left - x * size); column <= Math.min(size - 1, right - x * size); column++) {
-                if (distanceToRing(ring, at(column, row)) <= Math.SQRT2 * pixel) quay.add(row * size + column)
+        for (let zoom = 0; zoom <= z; zoom++) {
+          const step = 1 / 2 ** zoom / size
+          // Within a bank's reach of a terrace: 60 pixels at zoom 14, and at a coarser zoom a diagonal and the pixels a
+          // bank from the highest ground spans, at the lagoon's northern edge, where a pixel is narrowest.
+          const reach = (zoom === z ? 60 : Math.SQRT2 + Math.ceil(highest / (bankSlope * step * 40075016.686 * Math.cos(46 * Math.PI / 180))) + 1) * step
+          const tiles = new Set(boxes.flatMap(box => {
+            const [x0, y0, x1, y1] = (zoom === z ? box : [box[0] - reach, box[1] - reach, box[2] + reach, box[3] + reach]).map(value => Math.floor(value * 2 ** zoom))
+            return Array.from({ length: (x1 - x0 + 1) * (y1 - y0 + 1) }, (_, i) => `${x0 + i % (x1 - x0 + 1)}/${y0 + Math.floor(i / (x1 - x0 + 1))}`)
+          }))
+          for (const key of tiles) {
+            const [x, y] = key.split('/').map(Number)
+            const tile = reliefTile(eraId, water, zoom, x, y, size, options)
+            const latitude = Math.atan(Math.sinh(Math.PI * (1 - 2 * (y + 0.5) / 2 ** zoom)))
+            const steepest = revetmentSlope * 40075016.686 * Math.cos(latitude) / 2 ** zoom / size * 1.01
+            const at = (/** @type {number} */ column, /** @type {number} */ row) => [(x * size + column) * step, (y * size + row) * step]
+            // The quays: the pixels MapLibre blends into an extruded footprint, those within a diagonal of it.
+            const quay = new Set()
+            for (const ring of rings) {
+              const [left, top] = [0, 1].map(axis => Math.floor(Math.min(...ring.map(point => point[axis])) / step) - 2)
+              const [right, bottom] = [0, 1].map(axis => Math.ceil(Math.max(...ring.map(point => point[axis])) / step) + 2)
+              for (let row = Math.max(0, top - y * size); row <= Math.min(size - 1, bottom - y * size); row++) {
+                for (let column = Math.max(0, left - x * size); column <= Math.min(size - 1, right - x * size); column++) {
+                  if (distanceToRing(ring, at(column, row)) <= Math.SQRT2 * step) quay.add(row * size + column)
+                }
               }
             }
-          }
-          // Every other pixel of a cell at the water, within a bank's reach of a terrace, stays at the water.
-          const reach = 60 * pixel
-          for (let row = 0; row < size; row += 2) {
-            const cellOnRow = cellsAlong(cells, at(0, row)[1])
-            for (let column = 0; column < size; column += 2) {
-              const [px, py] = at(column, row)
-              if (quay.has(row * size + column) ||
-                !boxes.some(box => px >= box[0] - reach && px <= box[2] + reach && py >= box[1] - reach && py <= box[3] + reach)) continue
-              const cell = cellOnRow(px)
-              if (cell?.height !== 0) continue
-              assert.equal(tile[row * size + column], 0, `${eraId} ${water} ${options.reading} ${cell.id} at ${column}, ${row} of ${key}`)
-              checked++
+            // Every other pixel of a cell at the water, within a bank's reach of a terrace, stays at the water. Zoom 14
+            // is checked at every other pixel; the coarser zooms, where a terrace covers a few pixels, at every pixel.
+            const stride = zoom === z ? 2 : 1
+            for (const box of boxes) {
+              const [left, top] = [0, 1].map(axis => Math.max(0, Math.ceil((box[axis] - reach) / step) - [x, y][axis] * size))
+              const [right, bottom] = [0, 1].map(axis => Math.min(size - 1, Math.floor((box[axis + 2] + reach) / step) - [x, y][axis] * size))
+              for (let row = top + top % stride; row <= bottom; row += stride) {
+                // The cells' crossings of a row are found once, and every pixel of the row is compared against them.
+                const cellOnRow = cellsAlong(cells, at(0, row)[1])
+                for (let column = left + left % stride; column <= right; column += stride) {
+                  if (quay.has(row * size + column)) continue
+                  const cell = cellOnRow(at(column, row)[0])
+                  if (cell?.height !== 0) continue
+                  assert.equal(tile[row * size + column], 0, `${eraId} ${water} ${options.reading} ${cell.id} at ${column}, ${row} of ${zoom}/${key}`)
+                  checked++
+                }
+              }
             }
-          }
-          for (let row = 0; row < size; row++) {
-            for (let column = 0; column < size; column++) {
-              const i = row * size + column
-              if (quay.has(i)) continue
-              if (column > 0 && !quay.has(i - 1)) assert.ok(Math.abs(tile[i] - tile[i - 1]) <= steepest, `${eraId} ${water} ${key} ${column}, ${row}`)
-              if (row > 0 && !quay.has(i - size)) assert.ok(Math.abs(tile[i] - tile[i - size]) <= steepest, `${eraId} ${water} ${key} ${column}, ${row}`)
+            for (let row = 0; row < size; row++) {
+              for (let column = 0; column < size; column++) {
+                const i = row * size + column
+                if (quay.has(i)) continue
+                if (column > 0 && !quay.has(i - 1)) assert.ok(Math.abs(tile[i] - tile[i - 1]) <= steepest, `${eraId} ${water} ${zoom}/${key} ${column}, ${row}`)
+                if (row > 0 && !quay.has(i - size)) assert.ok(Math.abs(tile[i] - tile[i - size]) <= steepest, `${eraId} ${water} ${zoom}/${key} ${column}, ${row}`)
+              }
             }
           }
         }
@@ -248,4 +304,54 @@ test('the terraces raise the water only as quays and steepen no other bank beyon
     }
   }
   assert.ok(checked > 0, 'the terraces stand near the water')
+})
+
+// A scene model stands on the relief of the zoom 14 tiles (reliefHeight), and only they level the ground under it.
+// At a coarser zoom its footprint is a fraction of a pixel, and a terrace there would raise the lagoon around it. A bank
+// only lowers the ground, so away from the extrusions' terraces no pixel near a scene model stands above the surface of
+// the cell at its point.
+test('below zoom 14 no scene model raises the ground above the surface of its cell', () => {
+  let checked = 0
+  const failures = []
+  for (const eraId of reliefEditions) {
+    for (const water of scenarios) {
+      const cells = reliefCells(eraId, water)
+      const highest = Math.max(...cells.map(({ height }) => height))
+      for (const { options } of readings(eraId, water)) {
+        const models = new Set(sceneModels(eraId, water, options).map(([[[lng, lat]]]) => `${mercatorX(lng)},${mercatorY(lat)}`))
+        const levels = terraces(eraId, water, options)
+        const ofModel = (/** @type {{footprints: number[][][]}} */ { footprints }) => footprints.every(([[x, y]]) => models.has(`${x},${y}`))
+        const others = levels.filter(level => !ofModel(level)).map(({ box }) => box)
+        for (const { box } of levels.filter(ofModel)) {
+          const latitude = Math.atan(Math.sinh(Math.PI * (1 - box[1] - box[3])))
+          for (let zoom = 0; zoom < z; zoom++) {
+            const step = 1 / 2 ** zoom / size
+            // Within a diagonal of the terrace, or down a bank from it.
+            const rise = bankSlope * step * 40075016.686 * Math.cos(latitude)
+            const reach = (Math.SQRT2 + Math.ceil(highest / rise) + 1) * step
+            const near = (/** @type {number[]} */ b, /** @type {number[]} */ [px, py]) =>
+              px >= b[0] - reach && px <= b[2] + reach && py >= b[1] - reach && py <= b[3] + reach
+            const [x0, y0, x1, y1] = [box[0] - reach, box[1] - reach, box[2] + reach, box[3] + reach].map(value => Math.floor(value * 2 ** zoom))
+            for (let x = x0; x <= x1; x++) {
+              for (let y = y0; y <= y1; y++) {
+                const tile = reliefTile(eraId, water, zoom, x, y, size, options)
+                for (let row = 0; row < size; row++) {
+                  for (let column = 0; column < size; column++) {
+                    const point = [(x * size + column) * step, (y * size + row) * step]
+                    if (!near(box, point) || others.some(other => near(other, point))) continue
+                    const surface = cellAt(cells, point)?.height ?? 0
+                    const height = tile[row * size + column]
+                    if (height > surface + 1e-4) failures.push(`${eraId} ${water} ${options.reading} z${zoom} ${x}/${y} ${column},${row}: ${height.toFixed(2)} m on ground at ${surface.toFixed(2)} m`)
+                    checked++
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+  assert.ok(checked > 0)
+  assert.deepEqual(failures, [])
 })

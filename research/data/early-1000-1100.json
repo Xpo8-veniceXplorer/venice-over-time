@@ -19,6 +19,11 @@
     "no": "Founded after the edition."
   },
   "sources": {
+    "saame-murano-999": {
+      "title": "SAAME, Documenti Veneziani, Venezia 34 (Cessi II, no. 87)",
+      "url": "https://saame.it/fonte/documenti-veneziani-venezia-34/",
+      "access": "Latin edition and archival reference read 11 December 2026."
+    },
     "castagnetti-1992": {
       "title": "Andrea Castagnetti, ‘Insediamenti e “populi”’, in Storia di Venezia I (Treccani, 1992)",
       "url": "https://www.treccani.it/enciclopedia/insediamenti-e-populi_(Storia-di-Venezia)/",
@@ -283,12 +288,12 @@
       },
       "earliest": 999,
       "latest": 999,
-      "primaryRecord": null,
+      "primaryRecord": "February 999, Torcello (Cessi II, no. 87)",
       "sourceIds": [
-        "itwiki-murano-duomo"
+        "saame-murano-999"
       ],
-      "grade": "C",
-      "secondaryOnly": true
+      "grade": "B",
+      "secondaryOnly": false
     },
     {
       "id": "john-the-deacon",
@@ -850,8 +855,8 @@
         "it": "Santa Maria di Murano"
       },
       "c1000": {
-        "en": "Church attested 999 (secondary).",
-        "it": "Chiesa attestata nel 999 (fonte secondaria)."
+        "en": "The February 999 promise names the pieve of Santa Maria.",
+        "it": "La promessa del febbraio 999 nomina la pieve di Santa Maria."
       },
       "c1100": {
         "en": "Same church, before the 12th-century rebuilding.",
@@ -1066,7 +1071,7 @@
       "name": "Santa Maria di Murano",
       "c1000": "yes-c",
       "c1100": "yes-c",
-      "evidence": "999, secondary.",
+      "evidence": "February 999, Cessi II, no. 87 (SAAME, Venezia 34).",
       "locator": {
         "coordinate": [
           12.35718,
@@ -1932,8 +1937,8 @@
     {
       "id": "population",
       "text": {
-        "en": "No population estimate for c. 1000 or c. 1100 was found.",
-        "it": "Non è stata trovata alcuna stima di popolazione per il 1000 o il 1100 circa."
+        "en": "A contemporary count of Venice’s inhabitants in c. 1000 or c. 1100 remains unknown. Modern city estimates differ and the tithe lists count payers.",
+        "it": "Resta ignoto il numero di abitanti di Venezia attestato da fonti coeve intorno al 1000 e al 1100. Le stime moderne della popolazione urbana divergono e gli elenchi delle decime contano i contribuenti."
       }
     },
     {

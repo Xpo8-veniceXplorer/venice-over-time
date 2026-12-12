@@ -1,0 +1,26 @@
+[
+  {
+    "path": "research/data/period-city/campo-fixtures-1500.json",
+    "title": {
+      "en": "Wellheads and the flagstaff of 1500",
+      "it": "Vere da pozzo e antenna portastendardo del 1500"
+    },
+    "summary": {
+      "en": "The 15 wellheads and the San Luca flagstaff that the 1500 edition draws where de’ Barbari’s woodcut shows them, and the 6 VPC tracings held off the map with the reason. Each fixture gives the VPC item, the proof pixel read on the print, the coordinate in its present-day campo, how it was placed, a reading and a confidence. The forms and placements carry the graded attributes with bilingual reasoning.",
+      "it": "Le 15 vere da pozzo e l’antenna di San Luca che l’edizione del 1500 disegna dove la xilografia di de’ Barbari le mostra, e i 6 tracciati VPC tenuti fuori dalla mappa con il motivo. Per ciascuna indica l’elemento VPC, il pixel della prova letto sulla stampa, la coordinata nel campo attuale, il modo di collocazione, una lettura e un grado di fiducia. Le forme e i modi di collocazione portano gli attributi graduati con le motivazioni nelle due lingue."
+    },
+    "editions": [
+      "1500"
+    ],
+    "areas": [
+      "cannaregio",
+      "castello",
+      "dorsoduro",
+      "san-marco",
+      "san-polo",
+      "santa-croce"
+    ],
+    "places": [],
+    "licence": "ODbL-1.0"
+  }
+]

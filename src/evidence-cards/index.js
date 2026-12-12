@@ -1,7 +1,7 @@
 // Per-building evidence cards, one data module per production area.
 // See "Evidence cards" in research/notes/city/city-evidence.md for the schema.
 // Area modules hold data only and must not import mesh modules (three or maplibre-gl).
-import { evidenceEditionIds } from '../evidence-editions.js'
+import { editionSlot } from '../evidence-editions.js'
 import cannaregio from './cannaregio.js'
 import castello from './castello.js'
 import dorsoduro from './dorsoduro.js'
@@ -59,7 +59,7 @@ export function evidenceCard(id) {
  * @param {{ feature?: string, trace?: string, place?: string, properties?: Record<string, any>, parcelEdges?: boolean }} selection
  */
 export function evidenceCardsFor(slot, eraId, { feature, trace, place, properties = {}, parcelEdges = false }) {
-  const index = evidenceEditionIds.indexOf(eraId)
+  const index = editionSlot(eraId)
   const among = (value, accepted) => [accepted].flat().includes(value)
   return evidenceCards.filter(({ slot: cardSlot, edition, match: m }) => cardSlot === slot && among(eraId, edition) &&
     (!('feature' in m) || feature === m.feature) &&

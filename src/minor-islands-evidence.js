@@ -15,7 +15,7 @@ export const sanLazzaroAnchor = [12.3618467, 45.4125323]
 export const sanLazzaroBearing = -8.1
 /** Each edition's state, as `landmarks['san-lazzaro-degli-armeni']` in research/data/islands/minor-islands.json. */
 export const sanLazzaroStates = {
-  '1500': 'held', c1729: 'held', '1846': 'bell-tower', c1863: 'bell-tower', c1886: 'bell-tower',
+  '1500': 'held', c1600: 'held', c1729: 'held', '1846': 'bell-tower', c1863: 'bell-tower', c1886: 'bell-tower',
   '1913': 'bell-tower-and-church', '1997': 'bell-tower-and-church', today: 'bell-tower-and-church',
 }
 /** The editions that draw each part. */
@@ -33,7 +33,8 @@ export const povegliaTowerId = 'poveglia-campanile'
 export const povegliaAnchor = [12.3317981, 45.3810993]
 // The outline's sides run 37° west of north and 53° east of north.
 export const povegliaBearing = -37
-/** The editions that draw it: the register holds Poveglia's buildings in 1500 and admits the tower from c. 1729. */
+/** The editions that draw it: the register holds Poveglia's buildings in 1500 and admits the tower from c. 1729. c. 1600
+ * holds it too: its first view is Visentini's of 1735–1738 (research/data/period-city/c1600-build.json). */
 export const povegliaTowerEditions = ['c1729', '1846', 'c1863', 'c1886', '1913', '1997', 'today']
 // The tower's highest return in the same survey.
 export const povegliaTop = 35.5

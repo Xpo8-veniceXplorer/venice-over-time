@@ -12,17 +12,19 @@ const records = plannedReviewRecords()
 const early = records.filter(row => row.eraId)
 const photos = early.flatMap(row => row.photos)
 
-test('gallery adds the 33 early coverage rows and retains the 307 legacy photos and adds two Piazza views', () => {
-  assert.equal(early.length, 33)
+test('gallery adds the 36 early coverage rows and retains the 307 legacy photos and adds two Piazza views', () => {
+  assert.equal(early.length, 36)
   assert.deepEqual(early.map(row => [row.area,row.eraId]), earlyCoverageRows.map(row => [row.areaId,row.eraId]))
   const legacyRows = records.filter(row => !row.eraId)
   const legacy = legacyRows.flatMap(row => row.photos)
   const districts = legacyRows.filter(row => row.area)
-  assert.equal(districts.length, 96)
+  assert.equal(districts.length, 108)
   assert.deepEqual(districts.map(row => [row.area,row.photos[0].eraId]), coverageRows.map(row => [row.areaId,row.eraId]))
-  // The 40 island area–editions add an overview, a boundary crossing and a three-view landmark orbit each.
-  assert.equal(legacy.length, 509)
-  assert.equal(legacy.length + photos.length, 602)
+  // The 45 island area–editions add an overview, a boundary crossing and a three-view landmark orbit each. c. 1600 adds
+  // 64: three approaches to each of the 8 detailed sites, two views of each of its 7 city areas, five of each of its 5
+  // island areas and its Piazza north frontage.
+  assert.equal(legacy.length, 573)
+  assert.equal(legacy.length + photos.length, 674)
   assert.deepEqual(new Set(legacy.map(photo => photo.eraId)), new Set(legacyEditions('en').map(era => era.id)))
   assert.equal(new Set(records.flatMap(row => row.photos.map(photo => photo.file))).size, legacy.length + photos.length)
   assert.deepEqual(early.map(row => row.state), earlyCoverageRows.map(row => row.review.independent.status))
@@ -72,8 +74,8 @@ test('Altinum, Torcello and the ducal basin keep one camera across their compari
     ['altinum', ['421','c540','c700','c840']],
     ['torcello port', ['c700','c840']],
     ['ammiana', ['c700','c840']],
-    ['torcello', ['421','c540','c700','c840','c1000','c1200','c1346']],
-    ['ducal', ['c700','c840','c1000','c1200','c1346']],
+    ['torcello', ['421','c540','c700','c840','c1000','c1100','c1200','c1346']],
+    ['ducal', ['c700','c840','c1000','c1100','c1200','c1346']],
   ]) {
     const matching = photos.filter(photo => photo.approach === approach || (approach === 'ducal' && photo.approach.startsWith('ducal ')))
     assert.deepEqual([...new Set(matching.map(photo => photo.eraId))], eraIds)
@@ -147,10 +149,10 @@ test('the 421 marsh comparison distinguishes the foundation tradition from water
   assert.match(overview.caption, /low and high water models/)
 })
 
-test('Lido journeys through c. 1000 select an area and preserve explicitly linked places', () => {
+test('Lido journeys through c. 1100 select an area and preserve explicitly linked places', () => {
   const journeys = photos.filter(photo => photo.area === 'lido-mainland-edge')
-  assert.deepEqual([...new Set(journeys.map(photo => photo.eraId))], ['421', 'c540', 'c700', 'c840', 'c1000'])
-  assert.equal(journeys.length, 10)
+  assert.deepEqual([...new Set(journeys.map(photo => photo.eraId))], ['421', 'c540', 'c700', 'c840', 'c1000', 'c1100'])
+  assert.equal(journeys.length, 12)
   for (const photo of journeys) {
     const { eraId:era, area, place, camera } = photo
     for (const water of ['low', 'working', 'high']) {
@@ -180,9 +182,10 @@ test('the new San Marco comparison pairs preserve their cameras and saved readin
   assert.match(arcades[0].caption, /Ca’ Farsetti.*timber house/)
   assert.match(arcades[1].caption, /Ca’ Loredan.*may postdate/)
   const piazza = frames.filter(photo => photo.approach === 'Piazza north frontage')
-  assert.deepEqual(piazza.map(photo => photo.file), ['san-marco-1500-piazza-north.jpg', 'san-marco-c1729-piazza-north.jpg'])
+  assert.deepEqual(piazza.map(photo => photo.file), ['san-marco-1500-piazza-north.jpg', 'san-marco-c1600-piazza-north.jpg', 'san-marco-c1729-piazza-north.jpg'])
   assert.match(piazza[0].caption, /medieval north arcade.*schematic/)
-  assert.match(piazza[1].caption, /Renaissance Procuratie Vecchie.*Ughi/)
+  assert.match(piazza[1].caption, /Renaissance Procuratie Vecchie.*1514–1538.*back to 1600/)
+  assert.match(piazza[2].caption, /Renaissance Procuratie Vecchie.*Ughi/)
   for (const photo of [...arcades, ...piazza]) {
     const isArcade = photo.eraId === 'c1200'
     assert.deepEqual(photo.camera, isArcade ? arcadeView.camera : piazza[0].camera, photo.file)

@@ -6,11 +6,12 @@ import Pbf from 'pbf'
 import { evidenceEditionIds } from '../src/city-evidence.js'
 import { featureCard } from '../src/review-reader.js'
 import { wallAt } from './support/tile-walls.js'
+import { editionSlot } from '../src/evidence-editions.js'
 
 const wallId = 'osm-19269730-b2739173ca103e06'
 const inlandId = 'osm-19269730-3da0fd2de4db98aa'
 const edition = '1913'
-const editionIndex = evidenceEditionIds.indexOf(edition)
+const editionIndex = editionSlot(edition)
 const active = (part, index) => part.first <= index && part.last >= index
 const section = /<details data-barbarigo-1913-evidence>[\s\S]*?<\/details>/
 const tile = new URL('../public/city/tiles/16/35012/23462.pbf', import.meta.url)
@@ -70,7 +71,7 @@ test('the Barbarigo note stays off nearby walls, roof and ridge picks, inactive 
       assert.doesNotMatch(featureCard(edition, 'ordinary-building', locale, pick), section)
     }
     assert.doesNotMatch(featureCard(edition, 'modern-water', locale, wall), section)
-    for (const [index, era] of evidenceEditionIds.entries()) {
+    for (const [index, era] of evidenceEditionIds.map(id => /** @type {[number, string]} */ ([editionSlot(id), id]))) {
       if (era === edition) continue
       // In 1846–c. 1886 the 1808 parcel at the palace anchor replaces the stock wall.
       const eraWall = palace.find(part => part.tier === 'wall' && active(part, index)) ??

@@ -9,7 +9,7 @@ export const muranoLighthouseId = 'murano-lighthouse'
 export const muranoLighthouseEras = ['1997', 'today']
 /** The state of the site in each edition, as research/data/islands/murano.json records it; Today keeps the restored form. */
 export const muranoDonatoStates = /** @type {const} */ ({
-  1500: 'medieval', c1729: 'pre-restoration', 1846: 'pre-restoration', c1863: 'pre-restoration',
+  1500: 'medieval', c1600: 'before-south-range', c1729: 'pre-restoration', 1846: 'pre-restoration', c1863: 'pre-restoration',
   c1886: 'restored', 1913: 'restored', 1997: 'restored', today: 'restored',
 })
 
@@ -63,7 +63,11 @@ function churchRecord(eraId) {
   const state = muranoDonatoStates[/** @type {keyof typeof muranoDonatoStates} */ (eraId)]
   const survey1862 = eraId === 'c1863'
   const restored = state === 'restored'
-  const annexes = state === 'pre-restoration'
+  // c. 1600 holds the south range, which may postdate 1600, while the old baptistery still stood (c1600-build.json).
+  const annexes = state === 'before-south-range'
+    ? bi(' The old baptistery in front of the west side, repaired in 1535 and 1653 and pulled down in 1719 (Rahtgens, after the parish archive), still stood, but its form is not recorded, so it is not drawn. The south annex with the sacristy, which Rahtgens says seems to have been built in the sixteenth or seventeenth century, may postdate 1600, so it is held.',
+      ' L’antico battistero davanti al lato ovest, riparato nel 1535 e nel 1653 e demolito nel 1719 (Rahtgens, dall’archivio parrocchiale), era ancora in piedi, ma la sua forma non è documentata, perciò non è disegnato. L’annesso sud con la sacrestia, che secondo Rahtgens sembra costruito nel Cinque o nel Seicento, può essere posteriore al 1600, perciò è tenuto in sospeso.')
+    : state === 'pre-restoration'
     ? bi(` The sacristy and baptistery range along the south side, of the sixteenth or seventeenth century, stands as Forcellini measured it${eraId === 'c1729' ? '' : ', with the Cappella Filomena of 1838 beside the south aisle'}.`,
       ` Il corpo della sacrestia e del battistero lungo il lato sud, del Cinque o Seicento, è come lo misurò Forcellini${eraId === 'c1729' ? '' : ', con la cappella Filomena del 1838 accanto alla navata sud'}.`)
     : restored ? bi(' The restoration of 1858–1873 cleared the south side; the sacristy and baptistery chapel it built on the north side are drawn as ordinary buildings.',
@@ -88,6 +92,8 @@ function churchRecord(eraId) {
       : { grade: 'C', sourceIds: [ruskin, rahtgens], note: bi(`Brick walls with marble trim, as Ruskin and Rahtgens describe; colours and window detail are inferred.${restored ? '' : ' The side walls are drawn without openings, because no measured drawing places those of this date.'} The roof covering is not named in any source read and is drawn as tile, from type.`, `Muri in laterizio con finiture in marmo, come li descrivono Ruskin e Rahtgens; colori e dettagli delle finestre sono dedotti.${restored ? '' : ' I fianchi sono disegnati senza aperture, perché nessun disegno misurato colloca quelle di questa data.'} Il manto del tetto non è nominato da alcuna fonte letta ed è reso in coppi, per tipo.`) },
     date: state === 'medieval'
       ? { grade: 'B', sourceIds: [woodcut], note: bi('The woodcut of about 1500 shows the church.', 'La xilografia del 1500 circa mostra la chiesa.') }
+      : state === 'before-south-range'
+      ? { grade: 'C', sourceIds: [woodcut, rahtgens], note: bi('The woodcut shows the church in 1500, carried to c. 1600. Rahtgens dates the south annex only to the sixteenth or seventeenth century and the baptistery’s demolition to 1719, from the parish archive.', 'La xilografia mostra la chiesa nel 1500, riportata al 1600 circa. Rahtgens data l’annesso sud solo al Cinque o al Seicento e la demolizione del battistero al 1719, dall’archivio parrocchiale.') }
       : { grade: survey1862 ? 'A' : 'C', sourceIds: [rahtgens], note: bi(survey1862 ? 'Forcellini’s survey fixes the state in 1862; the works were let only in February 1866.' : 'The annexes and the restoration are dated from the parish archive and the restoration files that Rahtgens read.', survey1862 ? 'Il rilievo di Forcellini fissa lo stato nel 1862; i lavori furono appaltati solo nel febbraio 1866.' : 'Gli annessi e il restauro sono datati dall’archivio parrocchiale e dagli atti del restauro letti da Rahtgens.') },
   }
   return { form, note, attributes }

@@ -1,7 +1,7 @@
 """Sample the ordinary-building colour palettes of the later editions.
 
 uv run --with 'Pillow==11.3.0' --with 'numpy==2.2.6' --with 'mapbox-vector-tile==2.1.0' \
-  python scripts/period-palettes.py [--cache DIR]
+  python scripts/period-palettes.py [--cache DIR] [--carried-only]
 
 Inputs are the dated colour sources and pixel boxes in research/data/period-palette-samples.json
 and the dated roofs in public/city/tiles/16. The script measures every box, samples the
@@ -28,8 +28,8 @@ SAMPLES = ROOT / 'research/data/period-palette-samples.json'
 PALETTES = ROOT / 'research/data/period-palettes.json'
 TILES = ROOT / 'public/city/tiles/16'
 AGENT = 'atlas-period-palettes/1.0'
-YEARS = {'1500': 1500, 'c1729': 1729, '1846': 1846, 'c1863': 1863, 'c1886': 1886, '1913': 1913, '1997': 1997, 'today': 2026}
-SLOTS = {'1500': 0, 'c1729': 1, '1846': 2, 'c1863': 3, 'c1886': 4, '1913': 5, '1997': 6, 'today': 7}
+YEARS = {'1500': 1500, 'c1600': 1600, 'c1729': 1729, '1846': 1846, 'c1863': 1863, 'c1886': 1886, '1913': 1913, '1997': 1997, 'today': 2026}
+SLOTS = {'1500': 0, 'c1600': 0.5, 'c1729': 1, '1846': 2, 'c1863': 3, 'c1886': 4, '1913': 5, '1997': 6, 'today': 7}
 MATERIALS = {'wall': 'lime-plaster', 'trim': 'istrian-stone', 'roof': 'clay-roof-tile'}
 CLUSTERS = {'wall': 4, 'trim': 2}
 LIT = 0.09  # Relative luminance below this marks a face the source shows in shade.
@@ -261,7 +261,22 @@ def carried(palettes, eraId, part):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--cache', type=Path, default=Path(tempfile.gettempdir()) / 'period-palettes')
-    cache = parser.parse_args().cache
+    # Rejoin only the carried palettes from the committed measured ones, without fetching any source, as for an edition
+    # added between two measured ones (c. 1600).
+    parser.add_argument('--carried-only', action='store_true')
+    args = parser.parse_args()
+    if args.carried_only:
+        measured = json.loads(PALETTES.read_text())
+        # The parts in the order the full run adds them: sampled views, then orthophoto roofs, then carried.
+        palettes = {eraId: {part: measured[eraId][part] for part in (*VIEW_PARTS, 'roof')
+                            if measured.get(eraId, {}).get(part, {}).get('basis', 'carried') != 'carried'} for eraId in YEARS}
+        for eraId in YEARS:
+            for part in ('wall', 'trim', 'roof'):
+                if part not in palettes[eraId]:
+                    palettes[eraId][part] = carried(palettes, eraId, part)
+        PALETTES.write_text(json.dumps(palettes, indent=1, ensure_ascii=False) + '\n')
+        return
+    cache = args.cache
     cache.mkdir(parents=True, exist_ok=True)
     data = json.loads(SAMPLES.read_text())
     measure_boxes(data, cache)

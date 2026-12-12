@@ -47,6 +47,26 @@ export const evidenceSources = {
     rights: bilingual('CC0', 'CC0'), acquisition: 'atlas',
     limits: bilingual('Multiple viewpoints and local distortion. Read adjacency and silhouettes from the print. Obscured roofs require inference.', 'Punti di vista multipli e deformazioni locali. La stampa documenta adiacenze e profili. I tetti nascosti richiedono inferenze.'),
   }),
+  // c. 1600 is built back from c. 1729. Scolari's plan is its comparison, not a traced source: it grades no footprint, and
+  // presence or form only where a dated record shows the depicted state stood in 1600 (research/data/period-city/c1600.json).
+  c1600: source('Venetia', 'Rijksmuseum', 'RP-P-1952-235',
+    'https://www.rijksmuseum.nl/en/collection/object/Plattegrond-van-Venetie--dd80e1521e14c3b3480a11d587384621', {
+      depiction: bilingual('Bird’s-eye plan, dated 1603–1655 by the museum', 'Pianta a volo d’uccello, datata 1603–1655 dal museo'),
+      publication: bilingual('Stefano Scolari, publisher; four sheets', 'Stefano Scolari, editore; quattro fogli'),
+      scale: bilingual('Bird’s-eye plan, 578 × 982 mm', 'Pianta a volo d’uccello, 578 × 982 mm'),
+      rights: bilingual('Public domain (Rijksmuseum)', 'Pubblico dominio (Rijksmuseum)'), acquisition: 'inspected',
+      limits: bilingual('A comparison for c. 1600, not a traced source. It grades no footprint, and presence or form at B only where a dated record shows the depicted state already stood in 1600; otherwise it supports C. Its date window is wide and its relation to Salvioni’s plan of 1597 is unsettled.',
+        'Un termine di confronto per il 1600 circa, non una fonte ricalcata. Non gradua alcuna sagoma, e presenza o forma al grado B solo dove un documento datato mostra che lo stato raffigurato esisteva già nel 1600; altrimenti sostiene il grado C. La finestra di datazione è ampia e il rapporto con la pianta di Salvioni del 1597 non è chiarito.'),
+    }),
+  'c1600-arzenti': source('Veduta di Venezia', 'Museo Correr', 'Cl. XVI n. 0020',
+    'https://commons.wikimedia.org/wiki/File:(Venice)_Veduta_di_Venezia_-_Gian_Battista_Arzenti_-_Museo_Correr.jpg', {
+      title: bilingual('Gian Battista Arzenti · View of Venice', 'Gian Battista Arzenti · Veduta di Venezia'),
+      depiction: bilingual('Painted 1620–1630', 'Dipinta nel 1620–1630'),
+      rights: bilingual('Public-domain painting; photograph released on Commons', 'Dipinto di pubblico dominio; fotografia rilasciata su Commons'),
+      acquisition: 'inspected',
+      limits: bilingual('The only colour view near 1600, compared by eye for colour at the fixed cameras. It is 20–30 years later and schematic, so a colour it shows supports C for c. 1600 unless a dated record shows the surface unchanged since 1600.',
+        'L’unica veduta a colori vicina al 1600, confrontata a vista per i colori dalle inquadrature fisse. È più tarda di 20–30 anni e schematica, perciò un colore che mostra sostiene il grado C per il 1600 circa, salvo che un documento datato mostri la superficie invariata dal 1600.'),
+    }),
   ...Object.fromEntries(surveys.map((era) => [era.id, source(era.title, ...archives[era.id], era.url, {
     depiction: bilingual(era.depiction, era.depictionIt), publication: bilingual(era.publication, era.publicationIt),
     rights: bilingual(era.rights, era.rightsIt), scale: editionScales[era.id], acquisition: 'atlas',

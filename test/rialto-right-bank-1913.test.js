@@ -13,8 +13,9 @@ import { mosto1913 } from '../src/mosto-1913-frontage.js'
 import { appearanceFieldsFor } from '../src/period-materials.js'
 import { featureCard } from '../src/review-reader.js'
 import { dolfin1913 } from '../src/rialto-right-bank-1913.js'
+import { editionSlot } from '../src/evidence-editions.js'
 
-const edition = evidenceEditionIds.indexOf('1913')
+const edition = editionSlot('1913')
 const tile = new URL('../public/city/tiles/16/35013/23461.pbf', import.meta.url)
 const buildings = new VectorTile(new Pbf(readFileSync(tile))).layers.buildings
 const wallFeatures = Array.from({ length: buildings.length }, (_, index) => buildings.feature(index))

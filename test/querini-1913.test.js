@@ -12,12 +12,13 @@ import { attachQueriniFrontage } from '../src/querini-frontage.js'
 import { featureCard } from '../src/review-reader.js'
 import { readState } from '../src/state.js'
 import { wallAt } from './support/tile-walls.js'
+import { editionSlot } from '../src/evidence-editions.js'
 
 const wallId = 'osm-19269730-e441812e00ec301d'
 // The 1808 parcel that replaced the eastern stock wall osm-19269730-07c98251e629bd3b from 1846.
 const eastId = 'epfl1808-8628'
 const edition = '1913'
-const editionIndex = evidenceEditionIds.indexOf(edition)
+const editionIndex = editionSlot(edition)
 const active = (part, index) => part.first <= index && part.last >= index
 const section = /<details data-querini-1913-evidence>[\s\S]*?<\/details>/
 const tile = new URL('../public/city/tiles/16/35014/23462.pbf', import.meta.url)
@@ -144,7 +145,7 @@ test('the Querini note stays off nearby walls, roof tiers, inactive picks and ot
       assert.doesNotMatch(featureCard(edition, 'ordinary-building', locale, pick), section)
     }
     assert.doesNotMatch(featureCard(edition, 'modern-water', locale, owner), section)
-    for (const [index, era] of evidenceEditionIds.entries()) {
+    for (const [index, era] of evidenceEditionIds.map(id => /** @type {[number, string]} */ ([editionSlot(id), id]))) {
       if (era === edition) continue
       // In 1846–c. 1886 the 1808 parcel at the owner's anchor replaces the stock wall.
       const wall = ownerParts.find(part => part.tier === 'wall' && active(part, index)) ??

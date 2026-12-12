@@ -1,0 +1,120 @@
+[
+  {
+    "path": "research/data/period-city/c1600-build.json",
+    "title": {
+      "en": "How the bake builds c. 1600",
+      "it": "Come la cottura costruisce il 1600 circa"
+    },
+    "summary": {
+      "en": "The build decisions for the c. 1600 edition that the research packet leaves to the bake: the rule that builds c. 1600 back from c. 1729, the treatment of each dated change between 1500 and c. 1729 that is not simply kept (the Ghetto Novissimo enclosure kept, the works under way in 1600 marked as sites, the Procuratie Nuove cut back to ten arcades, San Giorgio’s façade marked), the San Stae site reverted from its landmark model, and the bilingual notes and grades of the sites, and the decision for each dated island event between 1600 and 1729, and for the changes an island input dates without an event row, that build the five island areas back from their c. 1729 inputs: Palazzo Giustinian, Burano’s bell tower, Santa Maria Elisabetta, Malamocco’s bell tower and Poveglia’s bell tower in their 1500 state, San Nicolò al Lido and Santi Maria e Donato in a state of their own, the rest kept or recorded as undrawn.",
+      "it": "Le decisioni di costruzione dell’edizione del 1600 circa che il pacchetto di ricerca lascia alla cottura: la regola che ricostruisce il 1600 circa a ritroso dal 1729 circa, il trattamento di ciascun cambiamento datato tra il 1500 e il 1729 circa che non viene semplicemente mantenuto (la recinzione del Ghetto Novissimo mantenuta, i cantieri aperti nel 1600 segnati come siti, le Procuratie Nuove ridotte a dieci arcate, la facciata di San Giorgio segnata), il sito di San Stae ripristinato in base al suo modello, e le note e i gradi bilingui dei siti, e la decisione per ciascun evento insulare datato tra il 1600 e il 1729, e per i cambiamenti che un dato insulare data senza una riga di evento, che ricostruiscono le cinque aree insulari a ritroso dai loro dati del 1729 circa: Palazzo Giustinian, il campanile di Burano, Santa Maria Elisabetta, il campanile di Malamocco e il campanile di Poveglia nel loro stato del 1500, San Nicolò al Lido e i Santi Maria e Donato in uno stato proprio, gli altri mantenuti o registrati come non disegnati."
+    },
+    "editions": [
+      "1500",
+      "c1600",
+      "c1729"
+    ],
+    "areas": [
+      "burano-torcello",
+      "cannaregio",
+      "castello",
+      "dorsoduro",
+      "giudecca",
+      "lido",
+      "minor-islands",
+      "murano",
+      "san-marco",
+      "san-polo",
+      "sant-erasmo",
+      "santa-croce"
+    ],
+    "places": [
+      "piazza-san-marco",
+      "san-giorgio-maggiore",
+      "san-pietro-di-castello",
+      "san-stae"
+    ],
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "research/data/boats/c1600.json",
+    "title": {
+      "en": "Boat record for c. 1600",
+      "it": "Scheda delle barche del 1600 circa"
+    },
+    "summary": {
+      "en": "The c. 1600 edition’s boats: the gondola, rowing boat and cargo boat of 1500, whose forms are supported in 1600, carried forward with their grades no better than C; mooring densities and boats under way between those counted for 1500 and c. 1729, weighted by date; no ship or galley placed; and what is left out.",
+      "it": "Le barche dell’edizione del 1600 circa: la gondola, la barca a remi e il burchio del 1500, le cui forme sono attestate nel 1600, riportati con gradi non migliori di C; densità degli ormeggi e barche in navigazione fra quelle contate per il 1500 e il 1729 circa, pesate secondo la data; nessuna nave né galea collocata; e ciò che è escluso."
+    },
+    "editions": [
+      "c1600"
+    ],
+    "areas": [
+      "cannaregio",
+      "castello",
+      "dorsoduro",
+      "giudecca",
+      "san-marco",
+      "san-polo",
+      "santa-croce"
+    ],
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "research/data/period-city/campo-fixtures-c1600.json",
+    "title": {
+      "en": "Wellheads and the flagstaff in c. 1600",
+      "it": "Vere da pozzo e antenna nel 1600 circa"
+    },
+    "summary": {
+      "en": "Which of the fifteen wellheads and the San Luca flagstaff that 1500 draws from de’ Barbari’s woodcut also stand in c. 1600: all sixteen, as each footprint stays on open ground in c. 1600 and c. 1729, with the date graded C for each form and the reason.",
+      "it": "Quali delle quindici vere da pozzo e dell’antenna di San Luca che il 1500 disegna dalla xilografia di de’ Barbari stanno anche nel 1600 circa: tutte e sedici, poiché ogni impronta resta su suolo libero nel 1600 circa e nel 1729 circa, con la data graduata C per ciascuna forma e la ragione."
+    },
+    "editions": [
+      "1500",
+      "c1600"
+    ],
+    "areas": [
+      "cannaregio",
+      "castello",
+      "dorsoduro",
+      "san-marco",
+      "san-polo",
+      "santa-croce"
+    ],
+    "places": [],
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "research/data/period-city/c1600-cards.json",
+    "title": {
+      "en": "What c. 1600’s cards read from the bake",
+      "it": "Che cosa le schede del 1600 circa leggono dalla cottura"
+    },
+    "summary": {
+      "en": "Written by the bake (scripts/period_city/c1600.py) for the c. 1600 cards (src/c1600-cards.js): the walls carried back from c. 1729 that 1500 does not draw on the same outline, so that every other carried-back wall’s card can say it stands on that outline in 1500 and c. 1729; why each wall kept in its 1500 state keeps it, naming the later change whose site it lies in or the Fondamente Nove band; and the kind and run of each surface standing in c. 1600, which the grade view reads.",
+      "it": "Scritto dalla cottura (scripts/period_city/c1600.py) per le schede del 1600 circa (src/c1600-cards.js): i muri riportati dal 1729 circa che il 1500 non disegna sulla stessa sagoma, così che la scheda di ogni altro muro riportato possa dire che sta su quella sagoma nel 1500 e nel 1729 circa; perché ogni muro mantenuto nel suo stato del 1500 lo conserva, nominando il cambiamento successivo nel cui sito ricade o la fascia delle Fondamente Nove; e il tipo e l’intervallo di ogni superficie presente nel 1600 circa, che la vista dei gradi legge."
+    },
+    "editions": [
+      "1500",
+      "c1600",
+      "c1729"
+    ],
+    "areas": [
+      "burano-torcello",
+      "cannaregio",
+      "castello",
+      "dorsoduro",
+      "giudecca",
+      "lido",
+      "minor-islands",
+      "murano",
+      "san-marco",
+      "san-polo",
+      "sant-erasmo",
+      "santa-croce"
+    ],
+    "places": [],
+    "licence": "CC-BY-4.0"
+  }
+]

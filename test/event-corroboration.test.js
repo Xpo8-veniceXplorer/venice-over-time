@@ -9,17 +9,17 @@ import { VectorTile } from '@mapbox/vector-tile'
 import Pbf from 'pbf'
 import events from '../research/data/period-city/events.json' with { type: 'json' }
 import tileEvidence from '../research/data/period-city/tile-evidence.json' with { type: 'json' }
-import { evidenceEditionIds } from '../src/city-evidence.js'
 import { revisions } from '../src/evidence-revisions.js'
 import { evidenceSources } from '../src/evidence-sources.js'
 import { featureCard } from '../src/review-reader.js'
+import { editionSlot } from '../src/evidence-editions.js'
 
 const byId = Object.fromEntries(events.events.map(event => [event.id, event]))
 const tile = new VectorTile(new Pbf(Uint8Array.from(readFileSync(new URL('../public/city/tiles/16/35011/23461.pbf', import.meta.url))))).layers.buildings
 const walls = Array.from({ length: tile.length }, (_, i) => tile.feature(i).properties).filter(({ tier }) => tier === 'wall')
 /** @param {string} id @param {string} eraId */
 function wall(id, eraId) {
-  const edition = evidenceEditionIds.indexOf(eraId)
+  const edition = editionSlot(eraId)
   const found = walls.find(p => p.building_id === id && p.first <= edition && edition <= p.last)
   assert.ok(found, `${id} ${eraId}`)
   return found

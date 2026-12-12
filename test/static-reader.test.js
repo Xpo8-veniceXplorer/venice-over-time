@@ -6,13 +6,13 @@ const prePortSource = 'https://repository.royalholloway.ac.uk/file/3f95bce6-3672
 const excavationSource = 'https://iris.unive.it/handle/10278/43962'
 const cathedralSource = 'https://www.treccani.it/enciclopedia/espressioni-d-arte-i-principali-monumenti-architettonici_(Storia-di-Venezia)/'
 const editions = [
-  '421', 'c540', 'c700', 'c840', 'c1000', 'c1200', 'c1346', '1500',
-  'c1729', '1846', 'c1863', 'c1886', '1913', '1997', 'today',
+  '421', 'c540', 'c700', 'c840', 'c1000', 'c1100', 'c1200', 'c1346', '1500',
+  'c1600', 'c1729', '1846', 'c1863', 'c1886', '1913', '1997', 'today',
 ]
 
-for (const [locale, prePort, port, transition, episcopal, before1008, cathedral] of [
-  ['en', 'Late Roman activity at Torcello', 'The early port quarter', 'From warehouse to timber housing', 'Earlier housing and the episcopal site', 'The ninth-century cathedral before 1008', 'The cathedral complex after 1008'],
-  ['it', 'Frequentazione tardoromana a Torcello', 'Il primo quartiere portuale', 'Dal magazzino alle abitazioni lignee', 'Le abitazioni precedenti e il sito episcopale', 'La cattedrale del IX secolo prima del 1008', 'Il complesso della cattedrale dopo il 1008'],
+for (const [locale, prePort, port, transition, episcopal, before1008, orseolo, cathedral] of [
+  ['en', 'Late Roman activity at Torcello', 'The early port quarter', 'From warehouse to timber housing', 'Earlier housing and the episcopal site', 'The ninth-century cathedral before 1008', 'The Orseolo cathedral', 'The cathedral complex after 1008'],
+  ['it', 'Frequentazione tardoromana a Torcello', 'Il primo quartiere portuale', 'Dal magazzino alle abitazioni lignee', 'Le abitazioni precedenti e il sito episcopale', 'La cattedrale del IX secolo prima del 1008', 'La cattedrale orseoliana', 'Il complesso della cattedrale dopo il 1008'],
 ]) {
   test(`the static ${locale} reader includes the dated Torcello phases and citations`, () => {
     const html = reader(locale)
@@ -26,6 +26,7 @@ for (const [locale, prePort, port, transition, episcopal, before1008, cathedral]
       [`700 · ${transition}`, excavationSource],
       [`840 · ${episcopal}`, excavationSource],
       [`1000 · ${before1008}`, cathedralSource],
+      [`1100 · ${orseolo}`, cathedralSource],
       [`1200 · ${cathedral}`, cathedralSource],
     ])
     assert.match(article, locale === 'it'

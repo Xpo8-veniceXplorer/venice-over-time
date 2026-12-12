@@ -14,7 +14,7 @@ import { basilicaDomeIds, basilicaId, dogesPalaceId, insideRing, loggettaId, mod
 
 globalThis.location ??= new URL('https://example.com')
 
-const cityEditions = ['1500', 'c1729', '1846', 'c1863', 'c1886', '1913', '1997', 'today']
+const cityEditions = ['1500', 'c1600', 'c1729', '1846', 'c1863', 'c1886', '1913', '1997', 'today']
 const palace = (/** @type {string} */ era, overview = false) => {
   const model = landmarkDefinitions(era).find(({ id }) => id === dogesPalaceId)?.build(overview)
   model?.updateMatrixWorld(true)
@@ -28,7 +28,8 @@ test('the Doge’s Palace stands as a model in every city edition', () => {
   for (const era of cityEditions) {
     const model = palace(era)
     assert.ok(model, era)
-    assert.equal(/Sospiri/.test(model.name), era !== '1500', `${era}: Ponte dei Sospiri`)
+    // The Ponte dei Sospiri is drawn from 1603, so not in 1500 or c. 1600.
+    assert.equal(/Sospiri/.test(model.name), !['1500', 'c1600'].includes(era), `${era}: Ponte dei Sospiri`)
   }
 })
 
@@ -55,7 +56,7 @@ test('the palace’s arcade and loggia are open and its upper wall is solid on b
 
 test('the Ponte dei Sospiri crosses the Rio di Palazzo from c. 1729 and the canal front waits for its rebuilding', () => {
   const across = model => hit(model, [80.5, 10, 9], [0, 1, 0])
-  assert.equal(across(palace('1500')), undefined)
+  for (const era of ['1500', 'c1600']) assert.equal(across(palace(era)), undefined, era)
   for (const era of ['c1729', 'today']) {
     const bridge = across(palace(era))
     assert.ok(bridge && bridge.point.y > 21 && bridge.point.y < 23, era)
@@ -64,6 +65,8 @@ test('the Ponte dei Sospiri crosses the Rio di Palazzo from c. 1729 and the cana
   const windows = model => model.children.find(({ material }) => material.name === 'landmark-ink')
     .geometry.attributes.position.count
   assert.ok(windows(palace('c1729')) > windows(palace('1500')))
+  // By 1600 the canal front was finished (1483–1565), so c. 1600 draws its windows too.
+  assert.ok(windows(palace('c1600')) > windows(palace('1500')))
 })
 
 test('the palace’s lattice and windows lie on the face of both Gothic fronts', () => {
@@ -260,7 +263,10 @@ test('the Piazzetta columns stand in every city edition and the Loggetta from 15
     const side = hit(loggetta, [8.6, -20, 3], [0, 1, 0]).object.material.name
     assert.equal(side, ['1913', '1997', 'today'].includes(era) ? 'landmark-stone' : 'landmark-brick', era)
     // Gai's bronze gate closes the podium from 1735–37.
-    assert.equal(hit(loggetta, [30, -0.3, 1.5], [-1, 0, 0]).object.material.name === 'landmark-bronze', era !== 'c1729', era)
+    assert.equal(hit(loggetta, [30, -0.3, 1.5], [-1, 0, 0]).object.material.name === 'landmark-bronze', !['c1600', 'c1729'].includes(era), era)
+    // The podium and the side portals date from 1663: before them the side arches stand open and nothing stands in front.
+    assert.equal(hit(loggetta, [13.5, -0.3, 5], [0, 0, -1])?.object.material.name, era === 'c1600' ? undefined : 'landmark-stone', era)
+    assert.equal(hit(loggetta, [30, -5.17, 3.8], [-1, 0, 0]).object.material.name, era === 'c1600' ? 'landmark-ink' : 'landmark-trim', era)
     assert.ok(featureEvidence(era, loggettaId), era)
   }
   assert.ok(modelWallIds.includes('osm-2526376942-ca5dff331a69e243'))

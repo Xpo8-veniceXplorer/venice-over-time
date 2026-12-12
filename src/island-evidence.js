@@ -6,8 +6,9 @@ import summary from '../research/data/period-city/island-stock-summary.json' wit
 // the startup script carries the surface revisions, and the built extents would outgrow it.
 import readerInputs from '../research/data/islands/reader-inputs.json' with { type: 'json' }
 import { addReference, bilingual as bi } from './evidence-sources.js'
-import { evidenceAttributes, evidenceEditionIds } from './evidence-editions.js'
+import { editionSlot, evidenceAttributes } from './evidence-editions.js'
 import { minorIslandsFeatureIds } from './minor-islands-evidence.js'
+import { lidoFeatureIds } from './lido-evidence.js'
 
 export const islandAreas = {
   murano: { name: 'Murano', label: bi('Murano', 'Murano'),
@@ -55,12 +56,18 @@ const flatGrades = { position: 'C', footprint: 'C', height: 'N', roof: 'N', appe
 const notApplicable = bi('This attribute does not apply to a flat surface or a site locator, which draws no building.',
   'L’attributo non si applica a una superficie piana o a un localizzatore di sito, che non disegna alcun edificio.')
 
+// c. 1600 notes for the island surfaces whose c. 1729 note describes a later state.
+const c1600SurfaceNotes = {
+  'sant-erasmo-lazzaretto-nuovo': bi('A Senate decree of 1468 made the island a quarantine station for sailors and goods (Wikipedia; Lazzaretti Veneziani). Visentini’s plate of 1735–38 shows its enclosure wall, long ranges, a three-storey house and two pavilions, but no source ties them to a present outline except the Tezon Grande, whose merchants’ inscriptions of 1593 show it standing by then and which stands in c. 1600 as its own model. The locator marks the island and draws no building. Position and date C.',
+    'Un decreto del Senato del 1468 fece dell’isola un lazzaretto per marinai e merci (Wikipedia; Lazzaretti Veneziani). La lastra di Visentini del 1735–38 ne mostra il muro di cinta, i lunghi corpi, una casa di tre piani e due padiglioni, ma nessuna fonte li lega a una sagoma odierna tranne il Tezon Grande, che le iscrizioni di mercanti del 1593 mostrano in piedi entro quella data e che nel 1600 circa è disegnato come modello proprio. Il localizzatore segna l’isola e non disegna alcun edificio. Posizione e data C.'),
+}
+
 /**
  * The dated land and water of the island inputs, as surface revisions under the IDs the bake gives them
  * (`<area>-<surface id>`), each spanning the editions that draw it, with the surface's own grades.
  * @type {Record<string, {area: string, first: number, last: number, label: {en: string, it: string}, sourceIds: string[],
  *   events: never[], note: {en: string, it: string}, grades: Record<string, string>, attributes: Record<string, any>,
- *   editions: Record<string, {grades: Record<string, string>, attributes: Record<string, any>}>}>}
+ *   editions: Record<string, {grades: Record<string, string>, attributes: Record<string, any>}>, inputEditions: string[]}>}
  */
 export const islandRevisions = islandSurfaceRevisions(inputs)
 
@@ -72,8 +79,12 @@ export function islandSurfaceRevisions(inputs) {
   /** @type {typeof islandRevisions} */
   const revisions = {}
   for (const [areaId, input] of Object.entries(inputs)) {
-    for (const [eraId, entry] of Object.entries(input.editions)) {
-      const edition = evidenceEditionIds.indexOf(eraId)
+    // c. 1600 is built back from c. 1729, so it draws every c. 1729 surface: no island change that c. 1600 reverts names
+    // a surface (research/data/period-city/c1600-build.json).
+    const editions = Object.entries(input.editions)
+    if (input.editions.c1729) editions.push(['c1600', input.editions.c1729])
+    for (const [eraId, entry] of editions) {
+      const edition = editionSlot(eraId)
       for (const surface of entry.surfaces ?? []) {
         const id = `${areaId}-${surface.id}`
         const known = revisions[id]
@@ -85,13 +96,41 @@ export function islandSurfaceRevisions(inputs) {
           area: areaId, first: Math.min(known?.first ?? edition, edition), last: Math.max(known?.last ?? edition, edition),
           label: surface.label ?? bi(`Dated ${surface.kind}`, `Superficie datata (${surface.kind})`),
           sourceIds, events: [], note: surface.note ?? entry.note, grades, attributes,
-          // A surface the input repeats in several editions keeps each edition's own grades.
-          editions: { ...known?.editions, [eraId]: { grades, attributes } },
+          // A surface the input repeats in several editions keeps each edition's own grades. Its range can span an
+          // edition that does not draw it, so the editions are listed.
+          editions: { ...known?.editions, [eraId]: { grades, attributes, ...(eraId === 'c1600' && c1600SurfaceNotes[id] ? { note: c1600SurfaceNotes[id] } : {}) } },
+          inputEditions: [...(known?.inputEditions ?? []), eraId],
         }
       }
     }
   }
   return revisions
+}
+
+// Each island area's c. 1600 note, written for 1600 rather than carried from c. 1729's, whose text describes later states
+// (research/data/period-city/c1600-build.json and research/notes/city/period-city-1600.md).
+const c1600Notes = {
+  murano: bi('No survey of Murano near 1600 is known, so c. 1600 is built back from c. 1729 by the city’s rule. Ordinary buildings are one block group at C: the blocks within 30 m of a canal bank, which the de’ Barbari woodcut shows built in 1500 and the plan of about 1880 still draws built; nothing behind the banks is drawn. The buildings a dated source shows standing by 1600, such as San Pietro Martire (finished by 1509–1511) and Santa Maria degli Angeli (reconsecrated in 1529), are drawn as groups of their own outlines. Palazzo Giustinian, rebuilt for the bishops from 1689, is not drawn, as in 1500. The churches, convents and palaces pulled down between 1806 and 1861 are known only from texts and street names, so they are held. Sacca San Mattia and Sacca Serenella are water, as both were made in the twentieth century. Santi Maria e Donato and its bell tower are the detailed model; the church’s south annex, which may postdate 1600, is held, and its old baptistery stood but is not drawn.',
+    'Non è noto alcun rilievo di Murano vicino al 1600, perciò il 1600 circa è ricostruito a ritroso dal 1729 circa con la regola della città. Gli edifici ordinari sono un unico gruppo di isolati con grado C: gli isolati entro 30 m da una riva di canale, che la xilografia di de’ Barbari mostra costruiti nel 1500 e la pianta del 1880 circa disegna ancora costruiti; nulla è disegnato dietro le rive. Gli edifici che una fonte datata mostra in piedi entro il 1600, come San Pietro Martire (compiuto entro il 1509–1511) e Santa Maria degli Angeli (riconsacrata nel 1529), sono disegnati come gruppi delle proprie sagome. Palazzo Giustinian, ricostruito per i vescovi dal 1689, non è disegnato, come nel 1500. Le chiese, i conventi e i palazzi demoliti fra il 1806 e il 1861 sono noti solo da testi e toponimi, perciò sono tenuti in sospeso. La Sacca San Mattia e la Sacca Serenella sono acqua, perché entrambe furono create nel Novecento. I Santi Maria e Donato e il loro campanile sono il modello di dettaglio; l’annesso sud della chiesa, che può essere posteriore al 1600, è tenuto in sospeso, e il suo antico battistero esisteva ma non è disegnato.'),
+  'burano-torcello': bi('No survey of the islands near 1600 was found, so c. 1600 is built back from c. 1729 by the city’s rule. Santa Caterina of Mazzorbo, rebuilt in 1283–1291, and the Cappuccine church of Santa Maria delle Grazie, built in 1533, stand on their present outlines; Santa Caterina’s bell tower is modelled on its own. Ordinary buildings are held, as the register holds them, individually and at block scale. San Martino is the church the 2023 report calls late 16th-century, and its bell tower is the earlier tower that the woodcut shows in 1500, as the standing one dates from 1703–1714. The Torcello cathedral, its bell tower and Santa Fosca are modelled sites with their own records. The continuation of the Mazzorbo canal dug in 1927 is land. In front of the Torcello cathedral the modern base map draws the excavated baptistery site as water (OpenStreetMap way 1563057420): that water is today’s, not the period’s, and stays until the base water is corrected for every edition before Today.',
+    'Non è stato trovato alcun rilievo delle isole vicino al 1600, perciò il 1600 circa è ricostruito a ritroso dal 1729 circa con la regola della città. Santa Caterina di Mazzorbo, ricostruita nel 1283–1291, e la chiesa delle Cappuccine di Santa Maria delle Grazie, costruita nel 1533, stanno sulle loro sagome attuali; il campanile di Santa Caterina è modellato a parte. Gli edifici ordinari sono tenuti in sospeso, come li tiene il registro, sia singolarmente sia alla scala degli isolati. San Martino è la chiesa che la relazione del 2023 dice della fine del Cinquecento, e il suo campanile è la torre precedente che la xilografia mostra nel 1500, poiché quello attuale data dal 1703–1714. La cattedrale di Torcello, il suo campanile e Santa Fosca sono siti modellati con le proprie schede. Il prolungamento del canale di Mazzorbo scavato nel 1927 è terra. Davanti alla cattedrale di Torcello la base moderna disegna come acqua il sito scavato del battistero (elemento OpenStreetMap 1563057420): è acqua della base odierna, non del periodo, e resta finché la base non sarà corretta per tutte le edizioni anteriori a Oggi.'),
+  'sant-erasmo': bi('No plan of the area near 1600 is known, so c. 1600 is built back from c. 1729 by the city’s rule. The Sant’Andrea fort, finished in 1570–71, is drawn as Visentini’s view of 1735–38 shows it (C), without the lunette of 1646–1650. The Tezon Grande, whose merchants’ inscriptions of 1593 are on the standing building, is drawn as its own model. The Certosa monastery, the lazzaretto’s other buildings and the old parish church, rebuilt in 1120 and pulled down about 1813, are site locators. The farms of Sant’Erasmo and the Vignole are held: no open source of the period ties a farm, house or work to a present outline, so the ordinary fabric is graded D. The seaward shore is today’s, a D placeholder, and so are the Certosa’s north-west flats and breakwater (open question sant-erasmo-build-certosa-flats).',
+    'Non è nota alcuna pianta dell’area vicina al 1600, perciò il 1600 circa è ricostruito a ritroso dal 1729 circa con la regola della città. Il forte di Sant’Andrea, compiuto nel 1570–71, è disegnato come lo mostra la veduta di Visentini del 1735–38 (C), senza la lunetta del 1646–1650. Il Tezon Grande, sui cui muri stanno le iscrizioni di mercanti del 1593, è disegnato come modello proprio. Il monastero della Certosa, gli altri edifici del lazzaretto e la vecchia chiesa parrocchiale, ricostruita nel 1120 e demolita verso il 1813, sono localizzatori di sito. Le case coloniche di Sant’Erasmo e delle Vignole sono tenute in sospeso: nessuna fonte aperta del periodo lega una casa, un edificio o un’opera a una sagoma odierna, perciò il tessuto ordinario ha grado D. La riva verso il mare è quella odierna, un segnaposto D, come le barene e il frangiflutti a nord-ovest della Certosa (questione aperta sant-erasmo-build-certosa-flats).'),
+  lido: bi('c. 1600 is built back from c. 1729 by the city’s rule. As in 1500 and c. 1729, Malamocco village is a block group on its old core’s land, and Santa Maria Assunta, the fifteenth-century church that Levi (1890, p. 72) has rebuilt on an older one, stands on its survey outline at the height of its 2008 LiDAR eaves. Santa Maria Elisabetta, which c. 1729 draws as the parish church of 1627 consecrated in 1671, and Malamocco’s bell tower, which Levi dates to the seventeenth century, are not drawn: their forms in 1600 are not recorded. San Nicolò is its detailed site: the Romanesque basilica with the bell tower beside it that Gallo’s drawing of 1559 shows, whose shaft Levi dates to the fifteenth century, and the east, south and west ranges round the cloister of 1530, with the dormitory raised in 1584, stopping clear of the basilica. Its north range, whose present form dates from about 1620, is held, and the church of 1627–1628 is not drawn. Held: the scattered farmhouses, the barracks of 1591–1596, the Castel Vecchio built after 1379, whose position is not established, and every building that only Denaix shows. The shore before the Murazzi is not dated, so today’s stands. Both jetties are water, and the north tip’s beach is today’s, a placeholder (D); the Batteria Rocchetta’s moat and the modern pools are ground.',
+    'Il 1600 circa è ricostruito a ritroso dal 1729 circa con la regola della città. Come nel 1500 e nel 1729 circa, il paese di Malamocco è un gruppo di isolati sul terreno del suo nucleo antico, e Santa Maria Assunta, la chiesa quattrocentesca che Levi (1890, p. 72) dice rifabbricata su una più antica, sorge sulla sua sagoma di rilievo all’altezza della sua gronda LiDAR del 2008. Santa Maria Elisabetta, che il 1729 circa disegna come la chiesa parrocchiale del 1627 consacrata nel 1671, e il campanile di Malamocco, che Levi data al Seicento, non sono disegnati: le loro forme nel 1600 non sono documentate. San Nicolò è il suo sito di dettaglio: la basilica romanica con accanto il campanile che il disegno di Gallo del 1559 mostra, la cui canna Levi data al Quattrocento, e le ali est, sud e ovest attorno al chiostro del 1530, con il dormitorio sopraelevato nel 1584, che si fermano prima della basilica. L’ala nord, la cui forma attuale risale a verso il 1620, è tenuta in sospeso, e la chiesa del 1627–1628 non è disegnata. In sospeso: le case coloniche sparse, la caserma del 1591–1596, il Castel Vecchio costruito dopo il 1379, la cui posizione non è accertata, e ogni edificio che mostra solo Denaix. La riva prima dei Murazzi non è datata, perciò resta quella odierna. Entrambi i moli sono acqua, e la spiaggia della punta nord è quella odierna, un segnaposto (D); il fossato della Batteria Rocchetta e le piscine moderne sono terreno.'),
+  'minor-islands': bi('c. 1600 is built back from c. 1729 by the city’s rule. No ordinary building is drawn. The religious islands stood, but no open plan of the period has been read, so their footprints are held and nothing is drawn. The bell tower of San Vitale on Poveglia is held, as in 1500: Visentini’s plate of 1735–1738 is its first view, and no source dates it. San Lazzaro, a medieval hospital island with a church of San Leone, stands at its area before the fill of 1815 as a placeholder, with nothing drawn on it; it was ceded to Mekhitar only in 1717. San Servolo and San Clemente stand only on the ground of their convents. Sacca Sessola and the Tresse fill are lagoon; other shorelines are today’s, a placeholder. The battery islands of the 1870s, among them Ex Poveglia, Campalto, Tessera and the Trezze, still show today’s land, an open question for every edition before them.',
+    'Il 1600 circa è ricostruito a ritroso dal 1729 circa con la regola della città. Nessun edificio ordinario è disegnato. Le isole religiose esistevano, ma non è stata letta alcuna pianta aperta del periodo, perciò le loro impronte sono tenute in sospeso e nulla è disegnato. Il campanile di San Vitale a Poveglia è tenuto in sospeso, come nel 1500: la tavola di Visentini del 1735–1738 ne è la prima veduta, e nessuna fonte lo data. San Lazzaro, isola ospedaliera medievale con una chiesa di San Leone, sta con la sua estensione anteriore alla colmata del 1815 come segnaposto, senza nulla disegnato sopra; fu ceduta a Mechitar solo nel 1717. San Servolo e San Clemente stanno solo sul terreno dei loro conventi. La Sacca Sessola e la colmata delle Tresse sono laguna; le altre rive sono quelle odierne, un segnaposto. Le isole delle batterie degli anni 1870, fra cui Ex Poveglia, Campalto, Tessera e le Trezze, mostrano ancora il terreno odierno, una questione aperta per ogni edizione anteriore.'),
+}
+
+/**
+ * An island area's c. 1600 entry, built back from its c. 1729 input as the city is (scripts/period_city/c1600.py), with
+ * its own note, or undefined where the area has no c. 1729 input.
+ * @param {keyof typeof islandAreas} areaId
+ */
+function builtBack(areaId) {
+  const entry = inputs[areaId].editions.c1729
+  if (!entry) return undefined
+  return { ...entry, note: c1600Notes[areaId] }
 }
 
 /**
@@ -101,8 +140,8 @@ export function islandSurfaceRevisions(inputs) {
 export function islandCoverage(areaId, eraId) {
   const file = `research/data/islands/${areaId}.json`
   // The landmarks an area models in the edition.
-  const landmarkIds = areaId === 'minor-islands' ? minorIslandsFeatureIds(eraId) : []
-  const entry = inputs[areaId].editions[eraId]
+  const landmarkIds = areaId === 'minor-islands' ? minorIslandsFeatureIds(eraId) : areaId === 'lido' ? lidoFeatureIds(eraId) : []
+  const entry = eraId === 'c1600' ? builtBack(areaId) : inputs[areaId].editions[eraId]
   if (entry) {
     // The edition's dated input: its note, grades and sources are those of every island wall it places.
     return {
@@ -119,8 +158,11 @@ export function islandCoverage(areaId, eraId) {
         `In questa edizione nessun edificio insulare è disegnato finché i dati datati dell’area, ${file}, non la forniscono. Suolo e acque sono quelli odierni, perciò le bonifiche successive e le isole scomparse non sono ancora datate.${eraId === '1997' ? ' I voli aerei vicini al settembre 1997 non sono ancora stati verificati per le isole.' : ''}`),
       grades: Object.fromEntries(evidenceAttributes.map(attribute => [attribute, 'D'])),
       sourceIds: ['today'],
-      candidateSourceIds: [['1500'], [], ['cadastre-austrian'], ['cadastre-austrian'], ['cadastre-austrian'],
-        ['cadastre-austrian', 'cadastre-italian'], ['mase-orthophoto-1994-1998', 'aerofototeca', 'veneto-edifici-2010'], []][evidenceEditionIds.indexOf(eraId)],
+      candidateSourceIds: {
+        '1500': ['1500'], c1729: [], '1846': ['cadastre-austrian'], c1863: ['cadastre-austrian'],
+        c1886: ['cadastre-austrian'], '1913': ['cadastre-austrian', 'cadastre-italian'],
+        '1997': ['mase-orthophoto-1994-1998', 'aerofototeca', 'veneto-edifici-2010'],
+      }[eraId] ?? [],
       featureIds: landmarkIds,
     }
   }

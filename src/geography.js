@@ -7,7 +7,8 @@ import { insideFootprint, settlementEditions } from './state.js'
 import { modernStyle } from './modern.js'
 import { frameCamera, insideBounds, insideModel, lagoonBounds, lagoonMinZoom, lagoonReferenceStyle } from './lagoon-coverage.js'
 import { addDistrictTraces } from './district-tracings.js'
-import { evidenceAttributes, evidenceEditionIds } from './city-evidence.js'
+import { evidenceAttributes } from './city-evidence.js'
+import { editionSlot } from './evidence-editions.js'
 import { sceneLocation } from './scene-location.js'
 import { edgeLabelDirection, isEarlyEdgePlace } from './edge-label.js'
 import { releasePath } from './release-path.js'
@@ -155,13 +156,13 @@ export function mountMap(
     })
     if (building && inspection && !reference) {
       const wall = style.layers.find(layer => layer.id === 'city-buildings')
-      const edition = evidenceEditionIds.indexOf(current.id)
+      const edition = editionSlot(current.id)
       const wallOrLandmarkAnchor = ['any', wall.filter, ['all', ['has', 'landmark_anchor'], ['==', ['get', 'first'], edition]]]
       style.layers.push({type:'line',id:'audit-building-outline',source:'buildings','source-layer':'buildings',
         filter:['all', wallOrLandmarkAnchor, ['==',['get','building_id'],building]],
         paint:{'line-color':'#283037','line-width':4,'line-offset':2}})
     }
-    return inspection === 'tracings' ? addDistrictTraces(style, evidenceEditionIds.indexOf(current.id)) : style
+    return inspection === 'tracings' ? addDistrictTraces(style, editionSlot(current.id)) : style
   }
   const options = {
     ...state.camera,
@@ -277,6 +278,9 @@ export function mountMap(
       const features = primary.queryRenderedFeatures(event.point, { layers })
       const locator = features.find(feature => feature.layer.id === 'early-site-locator')
       if (locator) return onInspect('early-site', { id: locator.properties.id })
+      // A boat checks for a nearer roof itself, so it goes first: a roof behind it cannot take the click.
+      const boat = periodLayer?.pickBoat(event.point, primary.getCanvas(), features)
+      if (boat) return onInspect('city-boat', boat)
       const roof = periodLayer?.pickFaceRecord(event.point, primary.getCanvas(), features)
       if (roof) return onInspect('early-block', { id: roof })
       const landmark = periodLayer?.pickLandmark(event.point, primary.getCanvas(), features)
@@ -307,7 +311,7 @@ export function mountMap(
       const normalLayers = ['city-buildings', ...towerLayers, 'city-redentore-locator', 'city-site-locator', 'city-fire-damaged-footprint', 'city-filled-streets',
         'city-giudecca-building-roofs', 'city-giudecca-building-walls',
         'city-giudecca-building', 'city-giudecca-square', 'city-giudecca-water', 'city-giudecca-land']
-      const pickVectorRoof = !inspection && ['1500', 'c1729', '1846'].includes(current.id)
+      const pickVectorRoof = !inspection && ['1500', 'c1600', 'c1729', '1846'].includes(current.id)
       const pickLaneRoof = !inspection && ['c1863', 'c1886', '1913', '1997'].includes(current.id)
       const roofLayers = pickVectorRoof || pickLaneRoof || ['c1863', '1913', '1997', 'today'].includes(current.id) ? ['city-roofs', 'city-ridges'] : []
       normalLayers.unshift(...roofLayers)
@@ -842,7 +846,7 @@ export function mountMap(
         onInspect('city-landmark', { id: carminiTowerId })
         return true
       }
-      const edition = evidenceEditionIds.indexOf(current.id)
+      const edition = editionSlot(current.id)
       const [feature] = primary.querySourceFeatures('buildings', {sourceLayer:'buildings',filter:['all',
         ['==',['get','building_id'], building], ['==',['get','tier'],'wall'],
         ['<=',['get','first'],edition], ['>=',['get','last'],edition]]})

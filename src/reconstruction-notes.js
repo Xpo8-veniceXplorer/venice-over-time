@@ -1,6 +1,7 @@
+import c1600Packet from '../research/data/period-city/c1600.json' with { type: 'json' }
 import { editions, places } from './catalog.js'
 import { arsenaleCrossings, campanile1886Photo, campanile1886Note } from './evidence-landmarks.js'
-import { revisions } from './evidence-revisions.js'
+import { placeRevisions } from './place-revisions.js'
 import { evidenceSources } from './evidence-sources.js'
 import { campanile1913Dimensions, campanile1913Photo, salute1913DrumEvidence } from './landmark-references.js'
 
@@ -9,6 +10,8 @@ const editionNotes = {
     en: 'Jacopo de’ Barbari’s woodcut shows a timber Rialto and the twin towers of the Arsenale water gate. Its bird’s-eye view guides the silhouettes. Ordinary bridges appear only where the woodcut shows one, as timber decks without steps, with stone only where the print draws masonry.',
     it: 'La xilografia di Jacopo de’ Barbari mostra il Rialto in legno e le due torri della porta d’acqua dell’Arsenale. La veduta a volo d’uccello suggerisce le sagome. I ponti comuni compaiono solo dove la xilografia ne mostra uno, come impalcati in legno senza gradini, in pietra solo dove la stampa disegna la muratura.',
   },
+  // The edition note of the c. 1600 packet (research/data/period-city/c1600.json).
+  c1600: c1600Packet.editionNote.note,
   c1729: {
     en: 'Ughi’s plan shows the shops on Rialto and the open Rio di San Leonardo, which ran east from the Cannaregio Canal.',
     it: 'La pianta di Ughi mostra le botteghe di Rialto e il Rio di San Leonardo ancora aperto, verso est dal Canale di Cannaregio.',
@@ -59,6 +62,11 @@ const accademiaStudy = {
   url: 'https://hdl.handle.net/11578/275735',
 }
 
+const rialtoCompleted = {
+  sourceYear: 1591,
+  en: 'Morosini’s history and Stringa’s description of 1604 date the completed bridge and its shops to 1591, the year of the bridge’s inscription. One later account has the shops finished in 1592. The model shows the completed shop rows with simplified façades.',
+  it: 'La storia di Morosini e la descrizione di Stringa del 1604 datano al 1591, l’anno dell’iscrizione sul ponte, il ponte compiuto con le sue botteghe. Un resoconto successivo pone la fine delle botteghe nel 1592. Il modello mostra le file di botteghe completate, con facciate semplificate.',
+}
 /** @type {Record<string, {from: number, sourceYear?: number, evidence?: typeof cannaregioBridgeHistory, en: string, it: string}[]>} */
 const landmarks = {
   'ponte-di-rialto': [
@@ -66,14 +74,13 @@ const landmarks = {
       en: 'The woodcut shows sloped timber ramps and the raised leaves of the drawbridge. Carpaccio’s 1496 painting shows boarded shop ranges on the fixed ramps. Neither is to scale, and no measured dimension of the bridge was found: its 46 m length follows the later stone bridge, and the width and heights of the deck, the depth of the shops and the timber bracing are estimated.',
       it: 'La xilografia mostra le rampe in legno e le due parti mobili sollevate al centro. Nel dipinto del 1496 di Carpaccio si vedono i tavolati che chiudono le file di botteghe sulle rampe fisse. Nessuna delle due vedute è in scala e non è stata trovata alcuna misura del ponte: la lunghezza di 46 m segue quella del successivo ponte in pietra, mentre larghezza e quote dell’impalcato, profondità delle botteghe e controventature sono stimate.',
     },
+    // c. 1600 has no plan of its own, so its note dates the completed bridge.
+    { from: 1592, ...rialtoCompleted },
     { from: 1729, sourceYear: 1729,
       en: 'Ughi’s plan records the stairs and passages between the shop blocks. The stone arch and shop fronts are simplified in the model.',
       it: 'La pianta di Ughi documenta le scale e i percorsi tra i blocchi di botteghe. L’arcata in pietra e le facciate sono semplificate.',
     },
-    { from: 1846, sourceYear: 1591,
-      en: 'Morosini’s history and Stringa’s description of 1604 date the completed bridge and its shops to 1591, the year of the bridge’s inscription. One later account has the shops finished in 1592. The model shows the completed shop rows with simplified façades.',
-      it: 'La storia di Morosini e la descrizione di Stringa del 1604 datano al 1591, l’anno dell’iscrizione sul ponte, il ponte compiuto con le sue botteghe. Un resoconto successivo pone la fine delle botteghe nel 1592. Il modello mostra le file di botteghe completate, con facciate semplificate.',
-    },
+    { from: 1846, ...rialtoCompleted },
   ],
   'campanile-di-san-marco': [
     { from: 1500, evidence: { source: 'Procuratoria di San Marco', url: 'https://www.basilicasanmarco.it/basilica/campanile-2/' },
@@ -198,7 +205,7 @@ export function reconstructionNotes(eraId, placeId, locale) {
     }
   }
   if (era.id === '1500' && placeId === 'il-redentore') {
-    const { note, sourceIds } = revisions['redentore-pre-church-site']
+    const { note, sourceIds } = placeRevisions['redentore-pre-church-site']
     const source = evidenceSources[sourceIds[0]]
     return { edition: editionNotes[era.id][language], place: note[language], credit: source.archive, url: source.url }
   }
@@ -213,7 +220,7 @@ export function reconstructionNotes(eraId, placeId, locale) {
     }
   }
   if (era.id === '1997' && placeId === 'teatro-la-fenice') {
-    const { note, sourceIds } = revisions['fenice-fire-footprint']
+    const { note, sourceIds } = placeRevisions['fenice-fire-footprint']
     const source = evidenceSources[sourceIds[0]]
     return { edition: editionNotes[era.id][language], place: note[language], credit: source.archive, url: source.url }
   }

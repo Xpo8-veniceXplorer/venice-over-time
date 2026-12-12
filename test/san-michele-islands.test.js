@@ -41,7 +41,8 @@ function walls() {
       const points = feature.toGeoJSON(x, y, 16).geometry.coordinates.flat(3)
       const centre = [0, 1].map(axis => points.filter((_, index) => index % 2 === axis).reduce((sum, value) => sum + value, 0) / (points.length / 2))
       if (centre[0] < 12.3425 || centre[0] > 12.353 || centre[1] < 45.444 || centre[1] > 45.4505) continue
-      for (let slot = first; slot <= last; slot++) bySlot[slot].set(building, centre)
+      // The baked editions by slot; c. 1600 (slot 0.5) is checked separately against them.
+      for (let slot = Math.ceil(first); slot <= last; slot++) bySlot[slot].set(building, centre)
     }
   }
   return bySlot

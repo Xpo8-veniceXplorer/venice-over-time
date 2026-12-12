@@ -11,6 +11,7 @@ import { featureCard, reviewPanel, traceCard } from '../src/review-reader.js'
 import { sanSimeonWalls } from '../src/san-simeon-1913-evidence.js'
 import { santaSofiaFrontageHolds } from '../src/santa-sofia-frontage-evidence.js'
 import { escape as h } from '../src/template.js'
+import { editionSlot } from '../src/evidence-editions.js'
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 
@@ -70,7 +71,7 @@ const generatedCards = [
 /** Wall properties that satisfy a card's match rule in one of its editions. */
 function selectionFor(card) {
   const eraId = [card.edition].flat()[0]
-  const index = evidenceEditionIds.indexOf(eraId)
+  const index = editionSlot(eraId)
   const { match: m } = card
   const properties = {
     tier: m.tier ?? 'wall', base: m.base ?? 0, height: m.height ?? 15, first: index, last: index,

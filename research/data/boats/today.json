@@ -1,0 +1,897 @@
+{
+  "edition": "today",
+  "sources": {
+    "agea-2024": {
+      "title": {
+        "en": "Regione del Veneto, AGEA 2024 colour orthophoto at 20 cm",
+        "it": "Regione del Veneto, ortofoto a colori AGEA 2024 a 20 cm"
+      },
+      "url": "https://idt2.regione.veneto.it/ortofoto-agea-2024/",
+      "date": "2024"
+    },
+    "agea-2024-wms": {
+      "title": {
+        "en": "Regione del Veneto, IDT2 web map service (layer rv:ortofoto_agea_2024)",
+        "it": "Regione del Veneto, servizio WMS IDT2 (livello rv:ortofoto_agea_2024)"
+      },
+      "url": "https://idt2-geoserver.regione.veneto.it/geoserver/ows?service=WMS&version=1.3.0&request=GetCapabilities",
+      "date": "2024"
+    },
+    "veneto-terms": {
+      "title": {
+        "en": "Regione del Veneto, terms of use of the geoportal",
+        "it": "Regione del Veneto, condizioni di utilizzo del geoportale"
+      },
+      "url": "https://idt2.regione.veneto.it/condizioni_utilizzo_geoportale/"
+    },
+    "osm-canals": {
+      "title": {
+        "en": "OpenStreetMap, canal centrelines (© OpenStreetMap contributors, ODbL)",
+        "it": "OpenStreetMap, assi dei canali (© contributori di OpenStreetMap, ODbL)"
+      },
+      "url": "https://www.openstreetmap.org/copyright",
+      "date": "2026-12-11"
+    },
+    "cherini-gondole": {
+      "title": {
+        "en": "Aldo Cherini, Le gondole di Venezia (Associazione Marinara Aldebaran, Trieste)",
+        "it": "Aldo Cherini, Le gondole di Venezia (Associazione Marinara Aldebaran, Trieste)"
+      },
+      "url": "https://www.cherini.eu/pdf/Gondole.pdf"
+    },
+    "penzo-sandoli": {
+      "title": {
+        "en": "Gilberto Penzo, Venetian boats: sandoli",
+        "it": "Gilberto Penzo, Barche veneziane: sandoli"
+      },
+      "url": "https://www.veniceboats.com/it-flotta-barche-sandoli.htm"
+    },
+    "penzo-cargo-fishing": {
+      "title": {
+        "en": "Gilberto Penzo, Venetian boats: cargo and fishing boats",
+        "it": "Gilberto Penzo, Barche veneziane: barche da carico e da pesca"
+      },
+      "url": "https://www.veniceboats.com/it-flotta-barche-carico-pesca.htm"
+    },
+    "classic-boats-taxi": {
+      "title": {
+        "en": "Classic Boats Venice, water taxis in Venice",
+        "it": "Classic Boats Venice, i taxi d’acqua a Venezia"
+      },
+      "url": "https://www.classicboatsvenice.com/it/tutte-le-cose-dei-taxi-dacqua-a-venezia/"
+    },
+    "naviecapitani-actv-45": {
+      "title": {
+        "en": "Navi e Capitani, data sheet of ACTV 45 (2010)",
+        "it": "Navi e Capitani, scheda di ACTV 45 (2010)"
+      },
+      "url": "https://www.naviecapitani.it/gallerie%20navi/Navi%20servizio%20pubblico%20interno/schede/A/ACTV/ACTV%2045.htm",
+      "date": "2010"
+    },
+    "naviecapitani-actv-200": {
+      "title": {
+        "en": "Navi e Capitani, data sheet of the motoscafo ACTV 200 (1978)",
+        "it": "Navi e Capitani, scheda del motoscafo ACTV 200 (1978)"
+      },
+      "url": "https://www.naviecapitani.it/gallerie%20navi/Navi%20servizio%20pubblico%20interno/schede/A/ACTV/ACTV%20200.htm",
+      "date": "1978"
+    },
+    "dl-103-2021": {
+      "title": {
+        "en": "Decree-law of 20 July 2021, no. 103 (Normattiva)",
+        "it": "Decreto-legge 20 luglio 2021, n. 103 (Normattiva)"
+      },
+      "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legge:2021-07-20;103",
+      "date": "2021-07-20"
+    }
+  },
+  "types": {
+    "gondola": {
+      "name": {
+        "en": "gondola",
+        "it": "gondola"
+      },
+      "description": {
+        "en": "The black Venetian passenger boat, rowed standing by one gondolier at the stern, with an asymmetric hull that keeps it straight under a single oar.",
+        "it": "La barca nera da passeggeri veneziana, vogata in piedi da un solo gondoliere a poppa, con lo scafo asimmetrico che la tiene diritta sotto un solo remo."
+      },
+      "years": [
+        1850,
+        2026
+      ],
+      "form": {
+        "hull": "gondola",
+        "lengthM": 10.83,
+        "beamM": 1.42,
+        "freeboardM": 0.32,
+        "bowRiseM": 0.9,
+        "sternRiseM": 0.7,
+        "colours": {
+          "hull": "#141414"
+        }
+      },
+      "grades": {
+        "footprint": {
+          "grade": "A",
+          "reason": {
+            "en": "Cherini’s table gives Tramontin’s present gondola as 10.83 × 1.42 m, and his asymmetric hull as offset 24 cm to starboard.",
+            "it": "La tavola di Cherini dà la gondola attuale di Tramontin di 10,83 × 1,42 m, e il suo scafo asimmetrico con uno scarto di 24 cm a dritta."
+          },
+          "sourceIds": [
+            "cherini-gondole"
+          ]
+        },
+        "height": {
+          "grade": "C",
+          "reason": {
+            "en": "The table gives a hull depth of 0.54 m; 0.32 m of freeboard and the raised ends are inferred.",
+            "it": "La tavola indica un’altezza di scafo di 0,54 m; il bordo libero di 0,32 m e le estremità rialzate sono dedotti."
+          },
+          "sourceIds": [
+            "cherini-gondole"
+          ]
+        },
+        "appearance": {
+          "grade": "B",
+          "reason": {
+            "en": "Gondolas are black by long custom, and the AGEA 2024 orthophoto shows them dark at the Molo under blue and red covers.",
+            "it": "Le gondole sono nere per lunga consuetudine, e l’ortofoto AGEA del 2024 le mostra scure al Molo sotto teli blu e rossi."
+          },
+          "sourceIds": [
+            "cherini-gondole",
+            "agea-2024"
+          ]
+        },
+        "date": {
+          "grade": "A",
+          "reason": {
+            "en": "The AGEA 2024 orthophoto shows rows of gondolas at the Molo and at San Zaccaria.",
+            "it": "L’ortofoto AGEA del 2024 mostra file di gondole al Molo e a San Zaccaria."
+          },
+          "sourceIds": [
+            "agea-2024"
+          ]
+        }
+      }
+    },
+    "sandolo": {
+      "name": {
+        "en": "sandolo",
+        "it": "sandolo"
+      },
+      "description": {
+        "en": "The commonest small rowing boat of the lagoon, flat-bottomed, with a straight raked stem and a square stern; many now carry an outboard motor.",
+        "it": "La barca a remi più comune della laguna, a fondo piatto, con la ruota di prua dritta e inclinata e lo specchio di poppa dritto; oggi molti montano un motore fuoribordo."
+      },
+      "years": [
+        1961,
+        2026
+      ],
+      "form": {
+        "hull": "flat",
+        "lengthM": 7.6,
+        "beamM": 1.47,
+        "freeboardM": 0.3,
+        "colours": {
+          "hull": "#2e2b28"
+        }
+      },
+      "grades": {
+        "footprint": {
+          "grade": "C",
+          "reason": {
+            "en": "Drawn at 7.60 × 1.47 m, Penzo’s measured sandolo of 1961, inside his 5–9 m for the type.",
+            "it": "Disegnato di 7,60 × 1,47 m, il sandolo misurato da Penzo nel 1961, entro i 5–9 m che egli indica per il tipo."
+          },
+          "sourceIds": [
+            "penzo-sandoli"
+          ]
+        },
+        "height": {
+          "grade": "C",
+          "reason": {
+            "en": "Penzo gives a construction depth of 0.39 m; 0.3 m of freeboard is drawn.",
+            "it": "Penzo indica un’altezza di costruzione di 0,39 m; si disegnano 0,3 m di bordo libero."
+          },
+          "sourceIds": [
+            "penzo-sandoli"
+          ]
+        },
+        "appearance": {
+          "grade": "C",
+          "reason": {
+            "en": "Penzo describes the sandolo da barcariol painted black; other sandoli vary, so a dark hull is drawn.",
+            "it": "Penzo descrive il sandolo da barcariol dipinto di nero; gli altri sandoli variano, perciò si disegna uno scafo scuro."
+          },
+          "sourceIds": [
+            "penzo-sandoli"
+          ]
+        },
+        "date": {
+          "grade": "C",
+          "reason": {
+            "en": "Penzo describes the sandolo as one of the most widely used boats of the lagoon, in present use, and measured one built in 1961.",
+            "it": "Penzo descrive il sandolo come una delle barche più usate della laguna, tuttora in uso, e ne ha misurato uno costruito nel 1961."
+          },
+          "sourceIds": [
+            "penzo-sandoli"
+          ]
+        }
+      }
+    },
+    "topo": {
+      "name": {
+        "en": "motor topo",
+        "it": "mototopo"
+      },
+      "description": {
+        "en": "The flat-bottomed lagoon working boat in its motor form, the commonest carrier of goods through the canals.",
+        "it": "La barca da lavoro lagunare a fondo piatto nella versione a motore, il mezzo più comune per il trasporto delle merci nei canali."
+      },
+      "years": [
+        2024,
+        2026
+      ],
+      "form": {
+        "hull": "flat",
+        "lengthM": 10.5,
+        "beamM": 2.7,
+        "freeboardM": 0.6,
+        "colours": {
+          "hull": "#5b5548"
+        }
+      },
+      "grades": {
+        "footprint": {
+          "grade": "C",
+          "reason": {
+            "en": "Drawn at 10.5 × 2.7 m, inside Penzo’s 6–14 m for the topo, with the proportions of his topa.",
+            "it": "Disegnato di 10,5 × 2,7 m, entro i 6–14 m che Penzo indica per il topo, con le proporzioni della sua topa."
+          },
+          "sourceIds": [
+            "penzo-cargo-fishing"
+          ]
+        },
+        "height": {
+          "grade": "C",
+          "reason": {
+            "en": "Drawn with 0.6 m of freeboard; no height was read.",
+            "it": "Disegnato con 0,6 m di bordo libero; non è stata letta alcuna altezza."
+          },
+          "sourceIds": [
+            "penzo-cargo-fishing"
+          ]
+        },
+        "appearance": {
+          "grade": "C",
+          "reason": {
+            "en": "No colour source distinguishes the topi; a weathered grey-brown hull is drawn.",
+            "it": "Nessuna fonte a colori distingue i topi; si disegna uno scafo grigio-bruno consumato."
+          },
+          "sourceIds": [
+            "penzo-cargo-fishing"
+          ]
+        },
+        "date": {
+          "grade": "C",
+          "reason": {
+            "en": "Penzo describes the motor topo as one of today’s most widespread lagoon carriers; his text is undated.",
+            "it": "Penzo descrive il mototopo come uno dei mezzi lagunari oggi più diffusi; il suo testo non è datato."
+          },
+          "sourceIds": [
+            "penzo-cargo-fishing"
+          ]
+        }
+      }
+    },
+    "motor-launch": {
+      "name": {
+        "en": "motorboat",
+        "it": "barca a motore"
+      },
+      "description": {
+        "en": "A small private motorboat, mostly of white fibreglass, the boat most Venetian households keep moored outside.",
+        "it": "Una piccola barca a motore privata, per lo più di vetroresina bianca, la barca che molte famiglie veneziane tengono ormeggiata sotto casa."
+      },
+      "years": [
+        2024,
+        2026
+      ],
+      "form": {
+        "hull": "flat",
+        "lengthM": 6.8,
+        "beamM": 2.2,
+        "freeboardM": 0.5,
+        "colours": {
+          "hull": "#e9ebe8"
+        }
+      },
+      "grades": {
+        "footprint": {
+          "grade": "C",
+          "reason": {
+            "en": "The small motorboats moored in the sample rii of the 2024 orthophoto measure about 6–7.5 × 2–2.4 m; it is drawn at 6.8 × 2.2 m.",
+            "it": "Le piccole barche a motore ormeggiate nei rii campione dell’ortofoto del 2024 misurano circa 6–7,5 × 2–2,4 m; è disegnata di 6,8 × 2,2 m."
+          },
+          "sourceIds": [
+            "agea-2024"
+          ]
+        },
+        "height": {
+          "grade": "C",
+          "reason": {
+            "en": "Drawn with 0.5 m of freeboard; no height was read.",
+            "it": "Disegnata con 0,5 m di bordo libero; non è stata letta alcuna altezza."
+          },
+          "sourceIds": [
+            "agea-2024"
+          ]
+        },
+        "appearance": {
+          "grade": "B",
+          "reason": {
+            "en": "The AGEA 2024 orthophoto shows most small boats along the canals and quays with white hulls.",
+            "it": "L’ortofoto AGEA del 2024 mostra con scafo bianco la maggior parte delle piccole barche lungo i canali e le rive."
+          },
+          "sourceIds": [
+            "agea-2024"
+          ]
+        },
+        "date": {
+          "grade": "A",
+          "reason": {
+            "en": "The AGEA 2024 orthophoto shows small motorboats moored along the Grand Canal and the Cannaregio canal.",
+            "it": "L’ortofoto AGEA del 2024 mostra piccole barche a motore ormeggiate lungo il Canal Grande e il canale di Cannaregio."
+          },
+          "sourceIds": [
+            "agea-2024"
+          ]
+        }
+      }
+    },
+    "water-taxi": {
+      "name": {
+        "en": "water taxi",
+        "it": "taxi acqueo"
+      },
+      "description": {
+        "en": "A licensed motor launch for hire, about nine and a half metres long, with a cabin amidships; the traditional ones are varnished mahogany.",
+        "it": "Un motoscafo a noleggio con licenza, lungo circa nove metri e mezzo, con una cabina a mezza barca; quelli tradizionali sono di mogano verniciato."
+      },
+      "years": [
+        1920,
+        2026
+      ],
+      "form": {
+        "hull": "ship",
+        "lengthM": 9.5,
+        "beamM": 2.3,
+        "freeboardM": 0.7,
+        "deckhouses": [
+          {
+            "from": 0.35,
+            "to": 0.75,
+            "widthShare": 0.75,
+            "heightM": 1.1,
+            "colour": "#6b3e1f"
+          }
+        ],
+        "colours": {
+          "hull": "#5a3218"
+        }
+      },
+      "grades": {
+        "footprint": {
+          "grade": "C",
+          "reason": {
+            "en": "Classic Boats Venice gives an ordinary taxi as 9.50 m long on average and 2.20–2.40 m wide; it is drawn at 9.5 × 2.3 m.",
+            "it": "Classic Boats Venice indica per un taxi normale 9,50 m di lunghezza media e 2,20–2,40 m di larghezza; è disegnato di 9,5 × 2,3 m."
+          },
+          "sourceIds": [
+            "classic-boats-taxi"
+          ]
+        },
+        "height": {
+          "grade": "C",
+          "reason": {
+            "en": "A cabin 1.1 m above the deck is inferred; no height was read.",
+            "it": "Una cabina alta 1,1 m sopra il ponte è dedotta; non è stata letta alcuna altezza."
+          },
+          "sourceIds": [
+            "classic-boats-taxi"
+          ]
+        },
+        "appearance": {
+          "grade": "C",
+          "reason": {
+            "en": "Drawn as the traditional varnished mahogany launch; the same source says most boats of the 1980s and 1990s were built in fibreglass.",
+            "it": "Disegnato come il tradizionale motoscafo di mogano verniciato; la stessa fonte dice che la maggior parte delle barche degli anni Ottanta e Novanta fu costruita in vetroresina."
+          },
+          "sourceIds": [
+            "classic-boats-taxi"
+          ]
+        },
+        "date": {
+          "grade": "B",
+          "reason": {
+            "en": "Classic Boats Venice dates the first licensed taxi boats to the 1920s; the orthophoto shows varnished launches moored at the Molo.",
+            "it": "Classic Boats Venice data i primi taxi autorizzati agli anni Venti; l’ortofoto mostra motoscafi verniciati ormeggiati al Molo."
+          },
+          "sourceIds": [
+            "classic-boats-taxi",
+            "agea-2024"
+          ]
+        }
+      }
+    },
+    "vaporetto": {
+      "name": {
+        "en": "vaporetto",
+        "it": "vaporetto"
+      },
+      "description": {
+        "en": "The ACTV water bus of the Grand Canal and the main lines, a diesel boat of about 24 m with a long passenger cabin and an open deck at the ends.",
+        "it": "Il battello di linea dell’ACTV sul Canal Grande e sulle linee principali, un’unità diesel di circa 24 m con una lunga cabina passeggeri e il ponte aperto alle estremità."
+      },
+      "years": [
+        2010,
+        2026
+      ],
+      "form": {
+        "hull": "ship",
+        "lengthM": 23.57,
+        "beamM": 4.23,
+        "freeboardM": 0.8,
+        "deckhouses": [
+          {
+            "from": 0.12,
+            "to": 0.8,
+            "widthShare": 0.92,
+            "heightM": 2.1,
+            "colour": "#e6e4dc"
+          },
+          {
+            "from": 0.6,
+            "to": 0.7,
+            "widthShare": 0.45,
+            "heightM": 2.8,
+            "colour": "#e6e4dc"
+          }
+        ],
+        "colours": {
+          "hull": "#3e4446"
+        }
+      },
+      "grades": {
+        "footprint": {
+          "grade": "A",
+          "reason": {
+            "en": "The register sheet of ACTV 45, delivered in 2010, gives 23.57 m overall and 4.23 m in beam.",
+            "it": "La scheda di ACTV 45, consegnata nel 2010, indica 23,57 m fuori tutto e 4,23 m di larghezza."
+          },
+          "sourceIds": [
+            "naviecapitani-actv-45"
+          ]
+        },
+        "height": {
+          "grade": "C",
+          "reason": {
+            "en": "The sheet gives a depth of 1.93 m and a draught of 1.441 m; freeboard and cabin heights are inferred.",
+            "it": "La scheda indica un’altezza di costruzione di 1,93 m e un pescaggio di 1,441 m; bordo libero e altezze della cabina sono dedotti."
+          },
+          "sourceIds": [
+            "naviecapitani-actv-45"
+          ]
+        },
+        "appearance": {
+          "grade": "C",
+          "reason": {
+            "en": "The orthophoto shows white roofs from above; the hull colour is inferred.",
+            "it": "L’ortofoto mostra dall’alto i tetti bianchi; il colore dello scafo è dedotto."
+          },
+          "sourceIds": [
+            "agea-2024"
+          ]
+        },
+        "date": {
+          "grade": "A",
+          "reason": {
+            "en": "The 2024 orthophoto shows boats of about 22 m at the landing stages of San Zaccaria and Rialto Mercato.",
+            "it": "L’ortofoto del 2024 mostra battelli di circa 22 m ai pontili di San Zaccaria e di Rialto Mercato."
+          },
+          "sourceIds": [
+            "agea-2024"
+          ]
+        }
+      }
+    },
+    "motoscafo": {
+      "name": {
+        "en": "ACTV motoscafo",
+        "it": "motoscafo ACTV"
+      },
+      "description": {
+        "en": "The narrower, lower ACTV water bus that can pass the low bridges of the Rio Novo and the side canals.",
+        "it": "Il battello ACTV più stretto e più basso, che passa sotto i ponti bassi del Rio Novo e dei canali laterali."
+      },
+      "years": [
+        1978,
+        2026
+      ],
+      "form": {
+        "hull": "ship",
+        "lengthM": 22.83,
+        "beamM": 3.4,
+        "freeboardM": 0.6,
+        "deckhouses": [
+          {
+            "from": 0.1,
+            "to": 0.85,
+            "widthShare": 0.92,
+            "heightM": 1.6,
+            "colour": "#e6e4dc"
+          }
+        ],
+        "colours": {
+          "hull": "#3e4446"
+        }
+      },
+      "grades": {
+        "footprint": {
+          "grade": "A",
+          "reason": {
+            "en": "The register sheet of the motoscafo ACTV 200, delivered in 1978, gives 22.83 m overall and 3.40 m in beam.",
+            "it": "La scheda del motoscafo ACTV 200, consegnato nel 1978, indica 22,83 m fuori tutto e 3,40 m di larghezza."
+          },
+          "sourceIds": [
+            "naviecapitani-actv-200"
+          ]
+        },
+        "height": {
+          "grade": "C",
+          "reason": {
+            "en": "The sheet gives a depth of 1.48 m; a cabin 1.6 m above the deck is inferred.",
+            "it": "La scheda indica un’altezza di costruzione di 1,48 m; una cabina alta 1,6 m sopra il ponte è dedotta."
+          },
+          "sourceIds": [
+            "naviecapitani-actv-200"
+          ]
+        },
+        "appearance": {
+          "grade": "C",
+          "reason": {
+            "en": "Drawn like the vaporetto, with a white cabin; no colour source was read.",
+            "it": "Disegnato come il vaporetto, con la cabina bianca; non è stata letta alcuna fonte a colori."
+          },
+          "sourceIds": [
+            "naviecapitani-actv-200"
+          ]
+        },
+        "date": {
+          "grade": "C",
+          "reason": {
+            "en": "ACTV 200 was delivered in 1978; its service in 2026 is inferred, not read.",
+            "it": "ACTV 200 fu consegnato nel 1978; il suo servizio nel 2026 è dedotto, non letto."
+          },
+          "sourceIds": [
+            "naviecapitani-actv-200"
+          ]
+        }
+      }
+    }
+  },
+  "moored": {
+    "rio": {
+      "per100m": [
+        1,
+        3.2,
+        6
+      ],
+      "mix": {
+        "motor-launch": 0.55,
+        "topo": 0.2,
+        "sandolo": 0.1,
+        "gondola": 0.08,
+        "water-taxi": 0.07
+      }
+    },
+    "canal": {
+      "per100m": [
+        4,
+        6,
+        10.5
+      ],
+      "mix": {
+        "motor-launch": 0.3,
+        "water-taxi": 0.25,
+        "gondola": 0.2,
+        "topo": 0.2,
+        "sandolo": 0.05
+      }
+    },
+    "open": {
+      "per100m": [
+        0.4,
+        1.5,
+        6
+      ],
+      "mix": {
+        "motor-launch": 0.35,
+        "water-taxi": 0.25,
+        "gondola": 0.2,
+        "topo": 0.15,
+        "sandolo": 0.05
+      }
+    },
+    "grade": "C",
+    "reason": {
+      "en": "Counted on the 2024 orthophoto at 20 cm: 136 boats along eight 170–260 m rio stretches in six of the seven areas (3.7 per 100 m of bank, median 3.2, from 0.6 in the Rio San Luca to 10 in the Rio del Ponte Longo), 115 along three canal stretches (6.7, median 5.8) and about 50 along 2 km of open quay. Extended citywide, the rates are grade C.",
+      "it": "Contate sull’ortofoto del 2024 a 20 cm: 136 barche lungo otto tratti di rio di 170–260 m in sei delle sette aree (3,7 ogni 100 m di riva, mediana 3,2, da 0,6 nel Rio San Luca a 10 nel Rio del Ponte Longo), 115 lungo tre tratti di canale (6,7, mediana 5,8) e circa 50 lungo 2 km di rive aperte. Estesi a tutta la città, i tassi sono di grado C."
+    },
+    "sourceIds": [
+      "agea-2024",
+      "osm-canals"
+    ]
+  },
+  "underWay": {
+    "rio": {
+      "count": [
+        20,
+        45,
+        90
+      ],
+      "mix": {
+        "motor-launch": 0.35,
+        "gondola": 0.3,
+        "topo": 0.2,
+        "water-taxi": 0.1,
+        "sandolo": 0.05
+      }
+    },
+    "canal": {
+      "count": [
+        120,
+        200,
+        260
+      ],
+      "mix": {
+        "motor-launch": 0.22,
+        "water-taxi": 0.28,
+        "topo": 0.2,
+        "gondola": 0.13,
+        "vaporetto": 0.12,
+        "motoscafo": 0.02,
+        "sandolo": 0.03
+      }
+    },
+    "open": {
+      "count": [
+        60,
+        100,
+        200
+      ],
+      "mix": {
+        "motor-launch": 0.3,
+        "water-taxi": 0.3,
+        "topo": 0.2,
+        "vaporetto": 0.12,
+        "gondola": 0.03,
+        "sandolo": 0.05
+      }
+    },
+    "grade": "C",
+    "reason": {
+      "en": "Boats with wakes on the 2024 orthophoto: 2 in 1.8 km of sample rii, 32 on 0.86 km of canal (about 37 per km) and 21 off 2 km of open quay, with about 25 more across the basin of San Marco. Scaled to about 40 km of rio, 6 km of canal and 21 km of open bank.",
+      "it": "Barche con scia sull’ortofoto del 2024: 2 in 1,8 km di rii campione, 32 su 0,86 km di canale (circa 37 per km) e 21 davanti a 2 km di rive aperte, con circa altre 25 nel bacino di San Marco. Il dato è esteso a circa 40 km di rio, 6 km di canale e 21 km di riva aperta."
+    },
+    "sourceIds": [
+      "agea-2024"
+    ]
+  },
+  "berths": [
+    {
+      "id": "today-san-zaccaria-vaporetto",
+      "type": "vaporetto",
+      "coordinate": [
+        12.342734,
+        45.43343
+      ],
+      "bearing": 270,
+      "position": {
+        "grade": "A",
+        "reason": {
+          "en": "Measured on the 2024 orthophoto: a boat of about 22 m alongside the south face of a San Zaccaria landing stage.",
+          "it": "Misurato sull’ortofoto del 2024: un battello di circa 22 m accostato al lato sud di un pontile di San Zaccaria."
+        },
+        "sourceIds": [
+          "agea-2024"
+        ]
+      }
+    },
+    {
+      "id": "today-rialto-mercato-vaporetto",
+      "type": "vaporetto",
+      "coordinate": [
+        12.335269,
+        45.439521
+      ],
+      "bearing": 140,
+      "position": {
+        "grade": "A",
+        "reason": {
+          "en": "Measured on the 2024 orthophoto: a boat of about 22 m alongside the Rialto Mercato landing stage of the Grand Canal line.",
+          "it": "Misurato sull’ortofoto del 2024: un battello di circa 22 m accostato al pontile di Rialto Mercato della linea del Canal Grande."
+        },
+        "sourceIds": [
+          "agea-2024"
+        ]
+      }
+    },
+    {
+      "id": "today-molo-gondola-1",
+      "type": "gondola",
+      "coordinate": [
+        12.339825,
+        45.432921
+      ],
+      "bearing": 158,
+      "position": {
+        "grade": "B",
+        "reason": {
+          "en": "The 2024 orthophoto shows a row of gondolas moored bow-out along the Molo, within about 12 m of the quay. The atlas draws landing stages in that band, so the row is drawn 2.4 m apart and 17 m out from the quay line measured on the 2024 orthophoto, about 10 m further out.",
+          "it": "L’ortofoto del 2024 mostra una fila di gondole ormeggiate di prua verso l’acqua lungo il Molo, entro circa 12 m dalla riva. L’atlante disegna pontili in quella fascia, perciò la fila è disegnata con le gondole a 2,4 m l’una dall’altra e a 17 m dalla linea della riva misurata sull’ortofoto del 2024, circa 10 m più al largo."
+        },
+        "sourceIds": [
+          "agea-2024"
+        ]
+      }
+    },
+    {
+      "id": "today-molo-gondola-2",
+      "type": "gondola",
+      "coordinate": [
+        12.339854,
+        45.432929
+      ],
+      "bearing": 158,
+      "position": {
+        "grade": "B",
+        "reason": {
+          "en": "The 2024 orthophoto shows a row of gondolas moored bow-out along the Molo, within about 12 m of the quay. The atlas draws landing stages in that band, so the row is drawn 2.4 m apart and 17 m out from the quay line measured on the 2024 orthophoto, about 10 m further out.",
+          "it": "L’ortofoto del 2024 mostra una fila di gondole ormeggiate di prua verso l’acqua lungo il Molo, entro circa 12 m dalla riva. L’atlante disegna pontili in quella fascia, perciò la fila è disegnata con le gondole a 2,4 m l’una dall’altra e a 17 m dalla linea della riva misurata sull’ortofoto del 2024, circa 10 m più al largo."
+        },
+        "sourceIds": [
+          "agea-2024"
+        ]
+      }
+    },
+    {
+      "id": "today-molo-gondola-3",
+      "type": "gondola",
+      "coordinate": [
+        12.339883,
+        45.432937
+      ],
+      "bearing": 158,
+      "position": {
+        "grade": "B",
+        "reason": {
+          "en": "The 2024 orthophoto shows a row of gondolas moored bow-out along the Molo, within about 12 m of the quay. The atlas draws landing stages in that band, so the row is drawn 2.4 m apart and 17 m out from the quay line measured on the 2024 orthophoto, about 10 m further out.",
+          "it": "L’ortofoto del 2024 mostra una fila di gondole ormeggiate di prua verso l’acqua lungo il Molo, entro circa 12 m dalla riva. L’atlante disegna pontili in quella fascia, perciò la fila è disegnata con le gondole a 2,4 m l’una dall’altra e a 17 m dalla linea della riva misurata sull’ortofoto del 2024, circa 10 m più al largo."
+        },
+        "sourceIds": [
+          "agea-2024"
+        ]
+      }
+    },
+    {
+      "id": "today-molo-gondola-4",
+      "type": "gondola",
+      "coordinate": [
+        12.339911,
+        45.432945
+      ],
+      "bearing": 158,
+      "position": {
+        "grade": "B",
+        "reason": {
+          "en": "The 2024 orthophoto shows a row of gondolas moored bow-out along the Molo, within about 12 m of the quay. The atlas draws landing stages in that band, so the row is drawn 2.4 m apart and 17 m out from the quay line measured on the 2024 orthophoto, about 10 m further out.",
+          "it": "L’ortofoto del 2024 mostra una fila di gondole ormeggiate di prua verso l’acqua lungo il Molo, entro circa 12 m dalla riva. L’atlante disegna pontili in quella fascia, perciò la fila è disegnata con le gondole a 2,4 m l’una dall’altra e a 17 m dalla linea della riva misurata sull’ortofoto del 2024, circa 10 m più al largo."
+        },
+        "sourceIds": [
+          "agea-2024"
+        ]
+      }
+    },
+    {
+      "id": "today-molo-gondola-5",
+      "type": "gondola",
+      "coordinate": [
+        12.33994,
+        45.432952
+      ],
+      "bearing": 158,
+      "position": {
+        "grade": "B",
+        "reason": {
+          "en": "The 2024 orthophoto shows a row of gondolas moored bow-out along the Molo, within about 12 m of the quay. The atlas draws landing stages in that band, so the row is drawn 2.4 m apart and 17 m out from the quay line measured on the 2024 orthophoto, about 10 m further out.",
+          "it": "L’ortofoto del 2024 mostra una fila di gondole ormeggiate di prua verso l’acqua lungo il Molo, entro circa 12 m dalla riva. L’atlante disegna pontili in quella fascia, perciò la fila è disegnata con le gondole a 2,4 m l’una dall’altra e a 17 m dalla linea della riva misurata sull’ortofoto del 2024, circa 10 m più al largo."
+        },
+        "sourceIds": [
+          "agea-2024"
+        ]
+      }
+    },
+    {
+      "id": "today-molo-gondola-6",
+      "type": "gondola",
+      "coordinate": [
+        12.339969,
+        45.43296
+      ],
+      "bearing": 158,
+      "position": {
+        "grade": "B",
+        "reason": {
+          "en": "The 2024 orthophoto shows a row of gondolas moored bow-out along the Molo, within about 12 m of the quay. The atlas draws landing stages in that band, so the row is drawn 2.4 m apart and 17 m out from the quay line measured on the 2024 orthophoto, about 10 m further out.",
+          "it": "L’ortofoto del 2024 mostra una fila di gondole ormeggiate di prua verso l’acqua lungo il Molo, entro circa 12 m dalla riva. L’atlante disegna pontili in quella fascia, perciò la fila è disegnata con le gondole a 2,4 m l’una dall’altra e a 17 m dalla linea della riva misurata sull’ortofoto del 2024, circa 10 m più al largo."
+        },
+        "sourceIds": [
+          "agea-2024"
+        ]
+      }
+    },
+    {
+      "id": "today-molo-gondola-7",
+      "type": "gondola",
+      "coordinate": [
+        12.339997,
+        45.432968
+      ],
+      "bearing": 158,
+      "position": {
+        "grade": "B",
+        "reason": {
+          "en": "The 2024 orthophoto shows a row of gondolas moored bow-out along the Molo, within about 12 m of the quay. The atlas draws landing stages in that band, so the row is drawn 2.4 m apart and 17 m out from the quay line measured on the 2024 orthophoto, about 10 m further out.",
+          "it": "L’ortofoto del 2024 mostra una fila di gondole ormeggiate di prua verso l’acqua lungo il Molo, entro circa 12 m dalla riva. L’atlante disegna pontili in quella fascia, perciò la fila è disegnata con le gondole a 2,4 m l’una dall’altra e a 17 m dalla linea della riva misurata sull’ortofoto del 2024, circa 10 m più al largo."
+        },
+        "sourceIds": [
+          "agea-2024"
+        ]
+      }
+    },
+    {
+      "id": "today-molo-gondola-8",
+      "type": "gondola",
+      "coordinate": [
+        12.340026,
+        45.432976
+      ],
+      "bearing": 158,
+      "position": {
+        "grade": "B",
+        "reason": {
+          "en": "The 2024 orthophoto shows a row of gondolas moored bow-out along the Molo, within about 12 m of the quay. The atlas draws landing stages in that band, so the row is drawn 2.4 m apart and 17 m out from the quay line measured on the 2024 orthophoto, about 10 m further out.",
+          "it": "L’ortofoto del 2024 mostra una fila di gondole ormeggiate di prua verso l’acqua lungo il Molo, entro circa 12 m dalla riva. L’atlante disegna pontili in quella fascia, perciò la fila è disegnata con le gondole a 2,4 m l’una dall’altra e a 17 m dalla linea della riva misurata sull’ortofoto del 2024, circa 10 m più al largo."
+        },
+        "sourceIds": [
+          "agea-2024"
+        ]
+      }
+    }
+  ],
+  "exclusions": [
+    {
+      "reason": {
+        "en": "No cruise ship is drawn. Decree-law no. 103 of 20 July 2021 declared the Bacino di San Marco, the Canale di San Marco and the Canale della Giudecca a national monument and, from 1 August 2021, barred ships over 25,000 gross tonnage, 180 m at the waterline or 35 m of air draft. The 2024 orthophoto shows the Stazione Marittima’s cruise basin empty.",
+        "it": "Nessuna nave da crociera è disegnata. Il decreto-legge 20 luglio 2021, n. 103 ha dichiarato monumento nazionale il Bacino di San Marco, il Canale di San Marco e il Canale della Giudecca e dal 1° agosto 2021 vi ha vietato il transito delle navi oltre 25.000 di stazza lorda, 180 m di lunghezza al galleggiamento o 35 m di altezza sull’acqua. L’ortofoto del 2024 mostra vuoto il bacino crocieristico della Stazione Marittima."
+      }
+    },
+    {
+      "reason": {
+        "en": "No naval vessel is drawn in the Arsenale: the 2024 orthophoto shows only small boats in its basins.",
+        "it": "Nessuna nave militare è disegnata all’Arsenale: l’ortofoto del 2024 mostra solo piccole barche nei suoi bacini."
+      }
+    }
+  ]
+}

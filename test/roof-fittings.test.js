@@ -4,9 +4,9 @@ import { test } from 'node:test'
 import { gunzipSync } from 'node:zlib'
 import maplibregl from 'maplibre-gl'
 import { BufferGeometry, DoubleSide, Float32BufferAttribute, InstancedMesh, Matrix4, Mesh, MeshBasicMaterial, Raycaster, Scene, Vector3 } from 'three'
-import { evidenceEditionIds } from '../src/city-evidence.js'
 import { attachRoofFittings, rialtoRoofFittings, roofFittingsMaxDistance, roofFittingsMinZoom } from '../src/roof-fittings.js'
 import { roofscapeBuffers } from '../src/roofscape.js'
+import { editionSlot } from '../src/evidence-editions.js'
 
 const { LngLat, MercatorCoordinate } = maplibregl
 const origin = MercatorCoordinate.fromLngLat([12.335, 45.435])
@@ -78,7 +78,7 @@ test('the Rialto pilot uses the documented Today roof and baked mounting height'
   const index = JSON.parse(await readFile(new URL('index.json', assets), 'utf8'))
   const [id, x, y] = index.chunks.find(([key]) => key === '0_0')
   const batches = JSON.parse(gunzipSync(await readFile(new URL(`${id}.json.gz`, assets))))
-  const { positions } = roofscapeBuffers(batches, evidenceEditionIds.indexOf('today'), index.quantization)
+  const { positions } = roofscapeBuffers(batches, editionSlot('today'), index.quantization)
   const geometry = new BufferGeometry().setAttribute('position', new Float32BufferAttribute(positions, 3))
   const roof = new Mesh(geometry, new MeshBasicMaterial({ side: DoubleSide }))
   const anchor = MercatorCoordinate.fromLngLat(placement.coordinate)

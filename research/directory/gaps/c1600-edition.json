@@ -1,0 +1,296 @@
+[
+  {
+    "id": "c1600-ordinary-bridges",
+    "areaEditions": [
+      "cannaregio/1500",
+      "cannaregio/c1600",
+      "cannaregio/c1729",
+      "castello/1500",
+      "castello/c1600",
+      "castello/c1729",
+      "dorsoduro/1500",
+      "dorsoduro/c1600",
+      "dorsoduro/c1729",
+      "giudecca/1500",
+      "giudecca/c1600",
+      "giudecca/c1729",
+      "san-marco/1500",
+      "san-marco/c1600",
+      "san-marco/c1729",
+      "san-polo/1500",
+      "san-polo/c1600",
+      "san-polo/c1729",
+      "santa-croce/1500",
+      "santa-croce/c1600",
+      "santa-croce/c1729"
+    ],
+    "status": "source",
+    "text": {
+      "en": "The ordinary bridges are not drawn in c. 1600. The layer of c. 1729 to 1997 (src/bridges-period.js, research/data/period-city/bridges-1729-1997/) draws them only in its six editions. Its records date no crossing before 1618, when the Ponte dei Dai was built, so a crossing drawn in c. 1729 alone is no evidence for 1600. A crossing that both the 1500 bridge layer and the c. 1729 records draw very likely stood in 1600, but its material in 1600 (timber or stone) is not dated: the c. 1729 records give a form before 1729 for only two crossings.",
+      "it": "I ponti comuni non sono disegnati nel 1600 circa. Lo strato del 1729 circa–1997 (src/bridges-period.js, research/data/period-city/bridges-1729-1997/) li disegna solo nelle sue sei edizioni. I suoi dati non datano alcun passaggio prima del 1618, quando fu costruito il ponte dei Dai, perciò un passaggio disegnato soltanto nel 1729 circa non prova nulla per il 1600. Un passaggio presente sia nello strato dei ponti del 1500 sia nei dati del 1729 circa con ogni probabilità esisteva nel 1600, ma il suo materiale nel 1600 (legno o pietra) non è datato: i dati del 1729 circa danno una forma anteriore al 1729 per due soli passaggi."
+    },
+    "settle": {
+      "en": "Take the crossings that both the 1500 bridge layer (research/data/period-city/bridges-1500/) and the c. 1729 records draw, and date each change from timber to stone between them from the Provveditori di comun records or a dated view of 1597–1630, then draw them in c. 1600 with that form.",
+      "it": "Prendere i passaggi presenti sia nello strato dei ponti del 1500 (research/data/period-city/bridges-1500/) sia nei dati del 1729 circa, datare ogni passaggio dal legno alla pietra tra le due date con gli atti dei Provveditori di comun o una veduta datata del 1597–1630, poi disegnarli nel 1600 circa con quella forma."
+    },
+    "notes": [
+      "research/notes/city/period-city-1600.md",
+      "research/notes/city/bridges-1500.md",
+      "research/notes/city/bridges-1729-1997.md"
+    ]
+  },
+  {
+    "id": "c1600-ca-vendramin-wing",
+    "areaEditions": [
+      "cannaregio/c1600"
+    ],
+    "status": "source",
+    "text": {
+      "en": "Ca’ Vendramin Calergi stood in 1600 before Vincenzo Scamozzi enlarged its wing over the garden in 1614. The c. 1729 roof units follow the 1808 parcel, which already includes the enlarged wing, so c. 1600 draws it too. The c. 1600 cards of the two roof units say so, cite the event and grade the footprint D.",
+      "it": "Nel 1600 Ca’ Vendramin Calergi esisteva prima che Vincenzo Scamozzi ne ampliasse l’ala sul giardino nel 1614. Le unità di tetto del 1729 circa seguono la particella del 1808, che comprende già l’ala ampliata, perciò anche il 1600 circa la disegna. Le schede del 1600 circa delle due unità di copertura lo dicono, citano l’evento e danno all’impronta il grado D."
+    },
+    "settle": {
+      "en": "A dated plan or survey that separates Scamozzi’s enlargement of 1614 from the palace of 1481–1509, and an event row for the enlargement with its primary record.",
+      "it": "Una pianta o un rilievo datati che distinguano l’ampliamento di Scamozzi del 1614 dal palazzo del 1481–1509, e una riga di evento per l’ampliamento con il suo documento primario."
+    },
+    "notes": [
+      "research/notes/city/period-city-1600.md"
+    ]
+  },
+  {
+    "id": "c1600-san-stae-event",
+    "places": [
+      "san-stae"
+    ],
+    "status": "source",
+    "text": {
+      "en": "San Stae was rebuilt from 1678, with Rossi’s façade of 1709, but the event register has no row for it. The c. 1600 bake reverts its site from the dating of the landmark model instead of an event.",
+      "it": "San Stae fu ricostruita dal 1678, con la facciata di Rossi del 1709, ma il registro degli eventi non ha una riga per essa. La cottura del 1600 circa ne annulla il sito in base alla datazione del modello e non a un evento."
+    },
+    "settle": {
+      "en": "An event row for the rebuilding of San Stae with a primary record for 1678 and 1709.",
+      "it": "Una riga di evento per la ricostruzione di San Stae con un documento primario per il 1678 e il 1709."
+    },
+    "notes": [
+      "research/notes/city/period-city-1600.md"
+    ]
+  },
+  {
+    "id": "c1600-colour",
+    "places": [
+      "piazza-san-marco",
+      "ponte-di-rialto"
+    ],
+    "status": "source",
+    "text": {
+      "en": "No colour source of about 1600 has been sampled. The ordinary walls and roofs of c. 1600 take the 1500 and c. 1729 palettes joined by year. Arzenti’s view of 1620–1630 is the only colour comparison near 1600 and has only been compared by eye at the fixed cameras.",
+      "it": "Nessuna fonte a colori del 1600 circa è stata campionata. I muri e i tetti comuni del 1600 circa prendono le tavolozze del 1500 e del 1729 circa unite per anno. La veduta di Arzenti del 1620–1630 è l’unico confronto a colori vicino al 1600 ed è stata confrontata solo a vista dalle inquadrature fisse."
+    },
+    "settle": {
+      "en": "Lit plaster and stone boxes measured on Arzenti’s view (Museo Correr), entered in research/data/period-palette-samples.json for a palette graded C for 1600, because the view is 20–30 years later.",
+      "it": "Riquadri di intonaco e pietra in luce misurati sulla veduta di Arzenti (Museo Correr) e inseriti in research/data/period-palette-samples.json per una tavolozza di grado C per il 1600, perché la veduta è più tarda di 20–30 anni."
+    },
+    "notes": [
+      "research/notes/city/period-city-1600.md",
+      "research/notes/city/period-appearance.md"
+    ]
+  },
+  {
+    "id": "c1600-site-edges",
+    "places": [
+      "santa-maria-della-salute",
+      "ca-pesaro",
+      "punta-della-dogana"
+    ],
+    "status": "source",
+    "text": {
+      "en": "Inside the site of a change dated after 1600, c. 1600 takes each wall from 1500 or c. 1729 by the larger share of its footprint, so walls at a site’s edge can meet with a gap or a small overlap where the two editions cut the 1808 parcels differently.",
+      "it": "Nel sito di un cambiamento datato dopo il 1600, il 1600 circa prende ciascun muro dal 1500 o dal 1729 circa secondo la quota maggiore della sua impronta, perciò ai margini di un sito i muri possono incontrarsi con un vuoto o una piccola sovrapposizione dove le due edizioni tagliano diversamente le particelle del 1808."
+    },
+    "settle": {
+      "en": "A c. 1600 block export that cuts the 1808 parcels once for the edition, or a dated plan of each site in about 1600.",
+      "it": "Un’esportazione degli isolati del 1600 circa che tagli una sola volta le particelle del 1808 per l’edizione, o una pianta datata di ciascun sito intorno al 1600."
+    },
+    "notes": [
+      "research/notes/city/period-city-1600.md"
+    ]
+  },
+  {
+    "id": "c1600-scolari-impression-state",
+    "places": [
+      "santa-maria-della-salute",
+      "san-giorgio-maggiore",
+      "piazza-san-marco"
+    ],
+    "status": "source",
+    "text": {
+      "en": "The Rijksmuseum impression of Scolari’s plan (RP-P-1952-235), the edition’s linked comparison, draws the Salute with its dome, San Giorgio’s finished façade and a continuous Procuratie Nuove, so its plate state is after 1631. It cannot confirm the state of 1600 at those sites, and no earlier state of the plate has been found.",
+      "it": "L’esemplare del Rijksmuseum della pianta di Scolari (RP-P-1952-235), termine di confronto collegato all’edizione, disegna la Salute con la cupola, la facciata finita di San Giorgio e le Procuratie Nuove continue, perciò lo stato della lastra è posteriore al 1631. Non può confermare lo stato del 1600 in quei siti, e non è stato trovato uno stato più antico della lastra."
+    },
+    "settle": {
+      "en": "An impression of an early state of the plate, or of Salvioni’s or Franco’s plan of 1597, compared at the same sites.",
+      "it": "Un esemplare di uno stato antico della lastra, o della pianta di Salvioni o di Franco del 1597, confrontato negli stessi siti."
+    },
+    "notes": [
+      "research/notes/city/period-city-1600.md"
+    ]
+  },
+  {
+    "id": "c1600-boats-ships",
+    "areaEditions": [
+      "cannaregio/1500",
+      "cannaregio/c1600",
+      "cannaregio/c1729",
+      "castello/1500",
+      "castello/c1600",
+      "castello/c1729",
+      "dorsoduro/1500",
+      "dorsoduro/c1600",
+      "dorsoduro/c1729",
+      "giudecca/1500",
+      "giudecca/c1600",
+      "giudecca/c1729",
+      "san-marco/1500",
+      "san-marco/c1600",
+      "san-marco/c1729",
+      "san-polo/1500",
+      "san-polo/c1600",
+      "san-polo/c1729",
+      "santa-croce/1500",
+      "santa-croce/c1600",
+      "santa-croce/c1729"
+    ],
+    "status": "source",
+    "text": {
+      "en": "c. 1600 places no ship or galley. The ship and galley forms of the 1500 boat record are supported only to 1500, and those of c. 1729 only from the 1700s, apart from the galea of 1550–1730. No view of about 1600 has been read for the vessels in the basin of San Marco, the Giudecca canal or the Arsenale, so c. 1600 shows only gondolas, rowing boats and cargo boats.",
+      "it": "Il 1600 circa non colloca alcuna nave né galea. Le forme di navi e galee della scheda delle barche del 1500 sono attestate solo fino al 1500, e quelle del 1729 circa solo dal Settecento, salvo la galea del 1550–1730. Nessuna veduta del 1600 circa è stata letta per le imbarcazioni del bacino di San Marco, del canale della Giudecca o dell’Arsenale, perciò il 1600 circa mostra solo gondole, barche a remi e burchi."
+    },
+    "settle": {
+      "en": "Read Arzenti’s view of 1620–1630 and Scolari’s plan of 1603–1655 for the ships, galleys and their places in the basin, add the vessel types of about 1600 with their forms and grades, and place the vessels one by one where the views show them.",
+      "it": "Leggere la veduta di Arzenti del 1620–1630 e la pianta di Scolari del 1603–1655 per le navi, le galee e i loro posti nel bacino, aggiungere i tipi di imbarcazione del 1600 circa con forme e gradi, e collocare le imbarcazioni una per una dove le vedute le mostrano."
+    },
+    "notes": [
+      "research/notes/city/period-city-1600.md",
+      "research/notes/city/boats-method.md"
+    ]
+  },
+  {
+    "id": "c1600-torcello-baptistery-water",
+    "areaEditions": [
+      "burano-torcello/1500",
+      "burano-torcello/c1600",
+      "burano-torcello/c1729"
+    ],
+    "status": "source",
+    "text": {
+      "en": "The modern base map classes the excavated baptistery site in front of the Torcello cathedral (OpenStreetMap way 1563057420) as a lake, so every edition before Today draws it as kerbed water. The independent review of c. 1600 found it; c. 1729 and 1500 show the same water, and no source gives open water there in any of them.",
+      "it": "La base moderna classifica come lago il sito scavato del battistero davanti alla cattedrale di Torcello (elemento OpenStreetMap 1563057420), perciò ogni edizione anteriore a Oggi lo disegna come acqua bordata. La revisione indipendente del 1600 circa lo ha rilevato; il 1729 circa e il 1500 mostrano la stessa acqua, e nessuna fonte vi indica acqua libera in alcuna di esse."
+    },
+    "settle": {
+      "en": "Leave way 1563057420 out of the base water of every edition before Today, as the modern ponds are (src/giudecca-water.js), and re-bake the shore; the change belongs to all those editions, not to c. 1600 alone.",
+      "it": "Escludere l’elemento 1563057420 dall’acqua di base di ogni edizione anteriore a Oggi, come gli stagni moderni (src/giudecca-water.js), e ricuocere le rive; la modifica riguarda tutte quelle edizioni, non il solo 1600 circa."
+    },
+    "notes": [
+      "research/notes/city/period-city-1600.md",
+      "research/notes/early/north.md"
+    ]
+  },
+  {
+    "id": "c1600-battery-islands",
+    "areaEditions": [
+      "minor-islands/1500",
+      "minor-islands/c1600",
+      "minor-islands/c1729"
+    ],
+    "status": "source",
+    "text": {
+      "en": "Ex Poveglia, Campalto, Tessera and the Trezze battery (OpenStreetMap ways 23077212, 23077271, 23033444 and 157271376) are works islands that the Genio civile inventory names in 1873–77, yet every edition before them draws their present outlines as land. The independent review of c. 1600 found it; c. 1729 and 1500 show the same land.",
+      "it": "Ex Poveglia, Campalto, Tessera e la batteria delle Trezze (elementi OpenStreetMap 23077212, 23077271, 23033444 e 157271376) sono isole militari che l’inventario del Genio civile nomina nel 1873–77, eppure ogni edizione anteriore ne disegna come terra le sagome attuali. La revisione indipendente del 1600 circa lo ha rilevato; il 1729 circa e il 1500 mostrano la stessa terra."
+    },
+    "settle": {
+      "en": "Date each work (open question minor-islands-reg-battery-dates) and add dated water over its present outline in research/data/islands/minor-islands.json for every edition before it; c. 1600 then takes c. 1729’s.",
+      "it": "Datare ciascuna opera (questione aperta minor-islands-reg-battery-dates) e aggiungere acqua datata sulla sua sagoma attuale in research/data/islands/minor-islands.json per ogni edizione anteriore; il 1600 circa prende allora quella del 1729 circa."
+    },
+    "notes": [
+      "research/notes/city/period-city-1600.md",
+      "research/notes/registers/islands-minor.md"
+    ]
+  },
+  {
+    "id": "c1600-arsenale-slips",
+    "areaEditions": [
+      "castello/c1600",
+      "castello/c1729"
+    ],
+    "status": "source",
+    "text": {
+      "en": "No wall of the Arsenale Novissimo’s slips cites their event (arsenale-novissimo-slips-built), so their cards give neither its start dates of 1527–1545 nor the raising of the four Novissimetta roofs in 1680–1745. c. 1600 draws the c. 1729 slips, whose Novissimetta roofs stand higher than in 1600 by an amount no source gives.",
+      "it": "Nessun muro dei tezoni dell’Arsenale Novissimo cita il loro evento (arsenale-novissimo-slips-built), perciò le loro schede non riportano né gli avvii del 1527–1545 né il sopralzo dei quattro tetti della Novissimetta nel 1680–1745. Il 1600 circa disegna i tezoni del 1729 circa, i cui tetti della Novissimetta stanno più in alto che nel 1600 di una misura che nessuna fonte indica."
+    },
+    "settle": {
+      "en": "Trace the slips of San Cristoforo, the Novissima Granda, Loreto and the Novissimetta on Maffioletti’s plan of 1798 or a dated survey, give the event their outlines, and find a dated record of the Novissimetta roofs before 1680.",
+      "it": "Tracciare i tezoni di San Cristoforo, della Novissima Granda, di Loreto e della Novissimetta sulla pianta di Maffioletti del 1798 o su un rilievo datato, dare all’evento le loro sagome e trovare un documento datato dei tetti della Novissimetta prima del 1680."
+    },
+    "notes": [
+      "research/notes/city/period-city-1600.md"
+    ]
+  },
+  {
+    "id": "c1600-zecca-event",
+    "areaEditions": [
+      "san-marco/c1600",
+      "san-marco/c1729",
+      "san-marco/1846"
+    ],
+    "status": "source",
+    "text": {
+      "en": "The tile of the Zecca (osm-4310036220-7d6cd0d7228a44fc) cites the Library’s construction (libreria-sansoviniana-built) from c. 1729 to 1913, because the Zecca’s own event (zecca-rebuilt) has no outline. c. 1600’s card gives the Zecca its own event; the later editions’ cards still date it by the Library.",
+      "it": "Il tassello della Zecca (osm-4310036220-7d6cd0d7228a44fc) cita la costruzione della Libreria (libreria-sansoviniana-built) dal 1729 circa al 1913, perché l’evento proprio della Zecca (zecca-rebuilt) non ha una sagoma. La scheda del 1600 circa dà alla Zecca il suo evento; le schede delle edizioni successive la datano ancora con la Libreria."
+    },
+    "settle": {
+      "en": "Give zecca-rebuilt the Zecca’s outline and re-bake, so every edition’s card dates it by its own event; this changes the accepted editions’ cards.",
+      "it": "Dare a zecca-rebuilt la sagoma della Zecca e ricuocere, perché la scheda di ogni edizione la dati con il suo evento; ciò modifica le schede delle edizioni accettate."
+    },
+    "notes": [
+      "research/notes/city/period-city-1600.md"
+    ]
+  },
+  {
+    "id": "c1600-gaggiandre-slips",
+    "areaEditions": [
+      "castello/c1600",
+      "castello/c1729"
+    ],
+    "status": "source",
+    "text": {
+      "en": "The Gaggiandre’s two covered slips of 1568–1573 open onto the water, but the walls drawn there in c. 1729, and so in c. 1600, are closed volumes with house fronts and windows, and their cards give a housing type’s appearance.",
+      "it": "Le due tettoie acquatiche delle Gaggiandre del 1568–1573 si aprono sull’acqua, ma i muri disegnati lì nel 1729 circa, e quindi nel 1600 circa, sono volumi chiusi con fronti e finestre da abitazione, e le loro schede danno l’aspetto di un tipo abitativo."
+    },
+    "settle": {
+      "en": "Draw the slips as open-fronted sheds on their piers, or grade their appearance D with the reason, in every edition from c. 1600; this changes the accepted c. 1729 Castello.",
+      "it": "Disegnare le tettoie come capannoni aperti sui loro pilastri, o dare all’aspetto il grado D con la ragione, in ogni edizione dal 1600 circa; ciò modifica il Castello del 1729 circa già accettato."
+    },
+    "notes": [
+      "research/notes/city/period-city-1600.md"
+    ]
+  },
+  {
+    "id": "c1600-san-giorgio-harbour-towers",
+    "areaEditions": [
+      "san-marco/1500",
+      "san-marco/c1729"
+    ],
+    "status": "source",
+    "text": {
+      "en": "Two small six-sided towers at the mouth of San Giorgio’s harbour (osm-21069800-7490a7aec69609a9 and osm-21069800-cf5915124a271ac6) stand from 1500 to 1913, although the harbour wall they belong to dates from 1729–1841 (san-giorgio-harbour-wall) and 1500 and c. 1729 draw open water there. c. 1600 leaves them out, as no wall stands in its open water.",
+      "it": "Due piccole torri a sei lati all’imboccatura della darsena di San Giorgio (osm-21069800-7490a7aec69609a9 e osm-21069800-cf5915124a271ac6) stanno dal 1500 al 1913, benché la diga cui appartengono dati dal 1729–1841 (san-giorgio-harbour-wall) e il 1500 e il 1729 circa vi disegnino acqua libera. Il 1600 circa le esclude, perché nessun muro sta nella sua acqua libera."
+    },
+    "settle": {
+      "en": "Date the towers with the harbour wall and start them from the first edition after it, 1846, in every edition; this changes the accepted 1500 and c. 1729 San Marco.",
+      "it": "Datare le torri con la diga e farle partire dalla prima edizione successiva, il 1846, in ogni edizione; ciò modifica il San Marco del 1500 e del 1729 circa già accettato."
+    },
+    "notes": [
+      "research/notes/city/period-city-1600.md"
+    ]
+  }
+]

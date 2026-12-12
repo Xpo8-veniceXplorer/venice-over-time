@@ -10,11 +10,12 @@ import { reconstructionNotes } from '../src/reconstruction-notes.js'
 import { auditPlan, auditResult, mandatoryAuditIds, sheetResiduals } from '../scripts/evidence-audit.mjs'
 import { escape as h } from '../src/template.js'
 import { islandAreas } from '../src/island-evidence.js'
+import { editionAtSlot, editionSlot } from '../src/evidence-editions.js'
 
-test('evidence inventory names 96 distinct area–editions and documents pending review', () => {
-  // 56 city area–editions and 40 for the five island areas.
-  assert.equal(coverageRows.length, 96)
-  assert.equal(new Set(coverageRows.map((row) => `${row.areaId}/${row.eraId}`)).size, 96)
+test('evidence inventory names 108 distinct area–editions and documents pending review', () => {
+  // 63 city area–editions and 45 for the five island areas, c. 1600 included.
+  assert.equal(coverageRows.length, 108)
+  assert.equal(new Set(coverageRows.map((row) => `${row.areaId}/${row.eraId}`)).size, 108)
   assert.match(coverageFor('1846', 'San Marco').extent.en, /San Giorgio Maggiore/)
   assert.match(coverageFor('1997', 'giudecca').extent.it, /Sacca Fisola/)
   for (const row of coverageRows) {
@@ -31,10 +32,13 @@ test('the c. 1729 Fabbriche Nuove model is included in the San Polo audit draw',
   const id = 'san-polo-c1729-fabbriche-bank-range'
   const { packets } = JSON.parse(readFileSync(new URL('../public/reviews/building-draws.json', import.meta.url), 'utf8'))
   for (const era of evidenceEditionIds) {
-    const visible = era === 'c1729'
+    // The Fabbriche Nuove of 1554–1556 stand in c. 1600 too.
+    const visible = era === 'c1600' || era === 'c1729'
     assert.equal(Boolean(featureEvidence(era, id)), visible)
     assert.equal(coverageFor(era, 'san-polo').featureIds.includes(id), visible)
-    assert.equal(packets.find(row => row.area === 'san-polo' && row.eraId === era).mandatory.includes(id), visible)
+    // c. 1600 takes its draws when its review is prepared.
+    if (era !== 'c1600') assert.equal(packets.find(row => row.area === 'san-polo' && row.eraId === era).mandatory.includes(id), visible)
+    assert.equal(mandatoryAuditIds(era, 'san-polo').includes(id), visible)
   }
 })
 
@@ -268,7 +272,7 @@ test('the pre-theatre locator gives bilingual evidence only for the two early ci
   assert.equal(geometry.type, 'Polygon')
   assert.deepEqual(properties, { id, kind: 'site-locator', first: 0, last: 1 })
   for (const era of evidenceEditionIds) {
-    const early = era === '1500' || era === 'c1729'
+    const early = ['1500', 'c1600', 'c1729'].includes(era)
     assert.equal(featureEvidence(era, id).state, early ? 'present' : 'outside-edition')
     assert.equal(revisionIds(era).includes(id), early)
     if (!early) continue
@@ -286,7 +290,8 @@ test('the pre-theatre locator gives bilingual evidence only for the two early ci
 
 test('revision evidence matches the published geometry and period windows', () => {
   const { features } = JSON.parse(readFileSync(new URL('../public/city/revisions.geojson', import.meta.url), 'utf8'))
-  for (const [index, era] of evidenceEditionIds.entries()) {
+  for (const era of evidenceEditionIds) {
+    const index = editionSlot(era)
     const expected = features.filter(({ properties }) => properties.first <= index && index <= properties.last)
     assert.deepEqual(revisionIds(era).sort(), expected.map(({ properties }) => properties.id).sort())
     for (const { properties: { id } } of expected) {
@@ -326,11 +331,11 @@ test('each modeled fish-market feature keeps its dated trace grades and mandator
   for (const { properties: { id, first, grades: packetGrades, sourceIds, kind } } of packet.features) {
     const grades = Object.fromEntries(Object.entries(packetGrades).map(([attribute, grade]) =>
       [attribute, regrades.find(row => row.id === id && row.attribute === attribute)?.grade ?? grade]))
-    for (const [index, era] of evidenceEditionIds.entries()) {
+    for (const era of evidenceEditionIds) {
       const plan = auditPlan({ eraId: era, area: packet.area, run: 'market', ordinaryIds: [] })
-      assert.equal(plan.mandatory.includes(id), index === first, id)
+      assert.equal(plan.mandatory.includes(id), editionSlot(era) === first, id)
     }
-    const record = featureEvidence(evidenceEditionIds[first], id)
+    const record = featureEvidence(/** @type {string} */ (editionAtSlot(first)), id)
     assert.deepEqual(record.sourceIds, sourceIds)
     // Open market ground has no building height or roof (grade N).
     for (const attribute of evidenceAttributes) {
@@ -504,9 +509,11 @@ test('the published building packets cover the current mandatory IDs', () => {
   const { inventoryComplete, packets } = JSON.parse(readFileSync(
     new URL('../public/reviews/building-draws.json', import.meta.url), 'utf8'))
   assert.equal(inventoryComplete, false)
-  // The island area–editions take their draws when their reviews are prepared (research/notes/city/islands-bake.md).
+  // The island area–editions take their draws when their reviews are prepared (research/notes/city/islands-bake.md), and
+  // so do those of c. 1600 (research/notes/city/period-city-1600.md).
   assert.deepEqual(packets.map(({ eraId, area }) => [eraId, area]),
-    coverageRows.filter(({ areaId }) => !Object.hasOwn(islandAreas, areaId)).map(({ eraId, areaId }) => [eraId, areaId]))
+    coverageRows.filter(({ areaId, eraId }) => !Object.hasOwn(islandAreas, areaId) && eraId !== 'c1600')
+      .map(({ eraId, areaId }) => [eraId, areaId]))
   for (const { eraId, area, mandatory, ordinary } of packets) {
     assert.deepEqual(mandatory, mandatoryAuditIds(eraId, area), eraId + '/' + area)
     assert.ok(ordinary.every(([id]) => !mandatory.includes(id)), eraId + '/' + area)

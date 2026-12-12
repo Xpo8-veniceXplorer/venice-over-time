@@ -29,8 +29,8 @@
    "it": "Dati datati dell’area insulare Burano–Torcello"
   },
   "summary": {
-   "en": "The editions from 1500 to 1997 for which the Burano–Torcello area builder supplies built extent, kept and removed outlines, a storey rule, dated land and water, landmark states, grades and sources (research/notes/city/islands-bake.md). It supplies none yet, so the area draws no building before Today.",
-   "it": "Le edizioni dal 1500 al 1997 per cui chi costruisce l’area Burano–Torcello fornisce l’estensione edificata, le sagome mantenute e tolte, una regola dei piani, terre e acque datate, gli stati dei monumenti, i gradi e le fonti (research/notes/city/islands-bake.md). Per ora non ne fornisce alcuna, perciò l’area non disegna edifici prima di oggi."
+   "en": "The editions from 1500 to 1997 for which the Burano–Torcello area builder supplies kept and removed outlines, a built extent in 1997, a storey rule, dated land and water, landmark states, the detailed sites’ clearances, grades and sources (research/notes/city/islands-bake.md). Before 1997 it keeps only dated landmarks and holds Burano’s and Mazzorbo’s ordinary fabric, which no open dated source bounds.",
+   "it": "Le edizioni dal 1500 al 1997 per cui chi costruisce l’area Burano–Torcello fornisce le sagome mantenute e tolte, un’estensione edificata nel 1997, una regola dei piani, terre e acque datate, gli stati dei monumenti, gli ingombri dei siti di dettaglio, i gradi e le fonti (research/notes/city/islands-bake.md). Prima del 1997 mantiene solo i monumenti datati e sospende il tessuto ordinario di Burano e Mazzorbo, che nessuna fonte datata aperta delimita."
   },
   "editions": [
    "1500",
@@ -52,8 +52,8 @@
    "it": "Dati datati dell’area insulare Sant’Erasmo"
   },
   "summary": {
-   "en": "The editions from 1500 to 1997 for which the Sant’Erasmo area builder supplies built extent, kept and removed outlines, a storey rule, dated land and water, landmark states, grades and sources (research/notes/city/islands-bake.md). It supplies none yet, so the area draws no building before Today.",
-   "it": "Le edizioni dal 1500 al 1997 per cui chi costruisce l’area Sant’Erasmo fornisce l’estensione edificata, le sagome mantenute e tolte, una regola dei piani, terre e acque datate, gli stati dei monumenti, i gradi e le fonti (research/notes/city/islands-bake.md). Per ora non ne fornisce alcuna, perciò l’area non disegna edifici prima di oggi."
+   "en": "The Sant’Erasmo area’s dated input for every edition from 1500 to 1997 (research/notes/city/islands-bake.md): the Certosa’s ground in each edition, a placeholder for the seaward shore until 1913, site locators for the documented buildings of 1500 and c. 1729, the states of the Sant’Andrea fort and of four named structures (the Tezon Grande, the Torre Massimiliana, the Ridotto Nuovo’s casemate and the parish church) with the clearances their models take from the stock, and grades, sources and notes from the Sant’Erasmo register. Every ordinary outline is held.",
+   "it": "I dati datati dell’area Sant’Erasmo per ogni edizione dal 1500 al 1997 (research/notes/city/islands-bake.md): il suolo della Certosa in ciascuna edizione, un segnaposto per la riva verso mare fino al 1913, i localizzatori degli edifici documentati del 1500 e del 1729 circa, gli stati del forte di Sant’Andrea e di quattro strutture con nome (il Tezon Grande, la Torre Massimiliana, la casamatta del Ridotto Nuovo e la chiesa parrocchiale) con le aree che i loro modelli sottraggono allo stock, e gradi, fonti e note dal registro di Sant’Erasmo. Ogni sagoma ordinaria resta in sospeso."
   },
   "editions": [
    "1500",
@@ -75,8 +75,8 @@
    "it": "Dati datati dell’area insulare Lido"
   },
   "summary": {
-   "en": "The editions from 1500 to 1997 for which the Lido area builder supplies built extent, kept and removed outlines, a storey rule, dated land and water, landmark states, grades and sources (research/notes/city/islands-bake.md). It supplies none yet, so the area draws no building before Today.",
-   "it": "Le edizioni dal 1500 al 1997 per cui chi costruisce l’area Lido fornisce l’estensione edificata, le sagome mantenute e tolte, una regola dei piani, terre e acque datate, gli stati dei monumenti, i gradi e le fonti (research/notes/city/islands-bake.md). Per ora non ne fornisce alcuna, perciò l’area non disegna edifici prima di oggi."
+   "en": "The Lido's dated input to the city bake for every edition from 1500 to 1997: Malamocco's old core, as a block group in 1500 and c. 1729 and on its outlines from 1846, the buildings that dated sources identify, the 1913 plan's buildings traced as block groups, 1997's built-up land from the Landsat scene of that day, the churches', bell tower's and hotels' own heights, the dated jetties, the Batteria Rocchetta's moat and the pools, San Nicolò's clearance and landmark states, grades and sources (research/notes/city/lido-dated-input.md).",
+   "it": "I dati datati del Lido per il calcolo della città in ogni edizione dal 1500 al 1997: il nucleo antico di Malamocco, come gruppo di isolati nel 1500 e nel 1729 circa e sulle sue sagome dal 1846, gli edifici che le fonti datate identificano, gli edifici della pianta del 1913 ricalcati come gruppi di isolati, il costruito del 1997 dalla scena Landsat di quel giorno, le altezze proprie delle chiese, del campanile e degli alberghi, i moli datati, il fossato della Batteria Rocchetta e le piscine, l'area di rispetto e gli stati di San Nicolò, i gradi e le fonti (research/notes/city/lido-dated-input.md)."
   },
   "editions": [
    "1500",
@@ -87,7 +87,9 @@
    "1913",
    "1997"
   ],
-  "areas": [],
+  "areas": [
+   "lido"
+  ],
   "places": [],
   "licence": "CC-BY-4.0"
  },

@@ -192,13 +192,14 @@ test('the Arsenale has no Porta Magna before about 1460', () => {
 
 for (const [name, id, firstYear, firstEdition, predecessor] of [
   ['Accademia bridge', 'ponte-dell-accademia', 1854, 'c1863'],
-  ['Salute', 'santa-maria-della-salute', 1631, 'c1729', { era: '1500', name: /^Santissima Trinità precinct/ }],
-  ['Redentore', 'il-redentore', 1577, 'c1729'],
+  // The Trinità stood until 1631, so c. 1600 draws it as 1500 does; the Redentore of 1577–1592 first stands in c. 1600.
+  ['Salute', 'santa-maria-della-salute', 1631, 'c1729', { eras: ['1500', 'c1600'], name: /^Santissima Trinità precinct/ }],
+  ['Redentore', 'il-redentore', 1577, 'c1600'],
 ]) {
   test(`the ${name} stays out of editions before ${firstYear}`, () => {
     for (const { id: era } of timeline.filter(({ year }) => year < firstYear)) {
       // A documented predecessor may stand on the site. The later building may not.
-      if (predecessor?.era === era) assert.match(landmarkFor(era, id).build(true).name, predecessor.name, era)
+      if (predecessor?.eras.includes(era)) assert.match(landmarkFor(era, id).build(true).name, predecessor.name, era)
       else assert.equal(landmarkFor(era, id), undefined, `${era}: ${name} mesh`)
       assert.ok(!earlySiteFeatures(era).features.some(({ properties }) => properties.id === id), `${era}: ${name} footprint`)
     }

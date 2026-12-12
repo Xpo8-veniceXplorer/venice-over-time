@@ -60,7 +60,7 @@ export function landmarkMaterialId(part, eraId, id) {
   const exact = appearanceFieldsFor(eraId, id)
   const wall = appearance.wall.value
   const early = ['421', 'c540', 'c700', 'c840', 'c1000'].includes(eraId)
-  const brick = early ? 'reused-roman-brick' : eraId === 'c1200' ? 'altinella-brick' : 'gothic-brick'
+  const brick = early ? 'reused-roman-brick' : eraId === 'c1100' || eraId === 'c1200' ? 'altinella-brick' : 'gothic-brick'
   const trim = appearance.trim.value
   // A generic timber trim never stands in for a monument's authored stone.
   const authoredStone = exact.includes('trim') || trim !== 'timber' ? trim : undefined
@@ -208,8 +208,9 @@ export function landmarkNearView({ coordinate: [lng, lat], bounds = [lng, lat, l
  * @returns {import('maplibre-gl').CustomLayerInterface & {
  *   pickFaceRecord(point: { x: number, y: number }, canvas: HTMLCanvasElement, foreground?: import('maplibre-gl').MapGeoJSONFeature[]): string | undefined,
  *   pickLandmark(point: { x: number, y: number }, canvas: HTMLCanvasElement, foreground?: import('maplibre-gl').MapGeoJSONFeature[]): string | undefined,
+ *   pickBoat(point: { x: number, y: number }, canvas: HTMLCanvasElement, foreground?: import('maplibre-gl').MapGeoJSONFeature[]): {id: 'boat', boat: object} | undefined,
  *   pickCityLandmark(point: { x: number, y: number }, map: import('maplibre-gl').Map): {
- *     layer: 'city-landmark' | 'city-buildings' | 'city-roof-fitting', properties: object
+ *     layer: 'city-landmark' | 'city-buildings' | 'city-roof-fitting' | 'city-campo-fixture' | 'city-boat', properties: object
  *   } | undefined,
  *   pickOrdinarySurface(point: { x: number, y: number }, canvas: HTMLCanvasElement, features: import('maplibre-gl').MapGeoJSONFeature[], map: import('maplibre-gl').Map): object | undefined
  * }}
@@ -483,6 +484,17 @@ export function createPeriodSceneLayer(landmarks, gradeFor, eraId, attachRoofs, 
       const { ids, faces } = hit.object.geometry.userData.faceRecords
       return ids[faces[hit.faceIndex]]
     },
+    // A boat of the early editions, unless a landmark, a roof or an extrusion stands in front of it.
+    pickBoat(point, canvas, foreground = []) {
+      const hit = pick(point, canvas, part => part.userData.boats?.length)
+      if (!hit) return
+      const landmark = pickLandmarkHit(point, canvas)
+      const roof = pick(point, canvas, part => part instanceof THREE.Mesh && part.geometry.userData.faceRecords)
+      if ((landmark && landmark.distance < hit.distance) || (roof && roof.distance < hit.distance) ||
+          foreground.some(feature => extrusionBeforeMesh(feature, hit, localToMercator, ground))) return
+      const record = hit.object.userData.boats[hit.instanceId]
+      return record && { id: /** @type {const} */ ('boat'), boat: record }
+    },
     pickLandmark(point, canvas, foreground = []) {
       const hit = pickLandmarkHit(point, canvas)
       if (!hit) return
@@ -494,10 +506,17 @@ export function createPeriodSceneLayer(landmarks, gradeFor, eraId, attachRoofs, 
     pickCityLandmark(point, map) {
       const canvas = map.getCanvas()
       const hit = pickLandmarkHit(point, canvas)
-      const fitting = pick(point, canvas, part => part.userData.roofFittings?.length)
+      const fitting = pick(point, canvas, part => part.userData.roofFittings?.length || part.userData.campoFixtures?.length)
       if (fitting && (!hit || fitting.distance < hit.distance) && extrusionsForVisibleMesh(point, map, fitting)) {
-        const record = fitting.object.userData.roofFittings[fitting.instanceId]
+        const record = fitting.object.userData.roofFittings?.[fitting.instanceId]
         if (record) return { layer: 'city-roof-fitting', properties: { id: 'roof-fitting', roofFitting: record } }
+        const fixture = fitting.object.userData.campoFixtures?.[fitting.instanceId]
+        if (fixture) return { layer: 'city-campo-fixture', properties: { id: 'campo-fixture', campoFixture: fixture } }
+      }
+      const boat = pick(point, canvas, part => part.userData.boats?.length)
+      if (boat && (!hit || boat.distance < hit.distance) && extrusionsForVisibleMesh(point, map, boat)) {
+        const record = boat.object.userData.boats[boat.instanceId]
+        if (record) return { layer: 'city-boat', properties: { id: 'boat', boat: record } }
       }
       if (!hit) return pickRegisteredDomesticFrontage(point, map) ?? pickRegisteredFacade(point, map)
       const { id, checkExtrusions } = pickableMeshes.get(hit.object)
@@ -544,7 +563,7 @@ export function createPeriodSceneLayer(landmarks, gradeFor, eraId, attachRoofs, 
         if (!review || features.slice(0, 1).some(feature => extrusionBeforeMesh(feature, cap, localToMercator))) return
         return { ...review.tags, building_id: review.id, tier: 'roof', ordinary_review: review.profile, wall_height: review.wallHeight, ...review.surface }
       }
-      const resolveOrdinaryRoof = ['1500', 'c1729', '1846', 'c1863'].includes(eraId)
+      const resolveOrdinaryRoof = ['1500', 'c1600', 'c1729', '1846', 'c1863'].includes(eraId)
       const laneEdition = ['c1886', '1913', '1997'].includes(eraId)
       if (!resolveOrdinaryRoof && !laneEdition) return
       const dolfinWall = eraId === dolfin1913.edition && features.find(feature =>

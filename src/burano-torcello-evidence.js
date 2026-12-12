@@ -1,7 +1,6 @@
-// The evidence of the Burano–Torcello detailed sites from 1500 to Today: their states by edition, from the area's dated
-// input (research/data/islands/burano-torcello.json, landmarks), and each site's six graded attributes and sources. The
-// models are in src/burano-torcello-sites.js. Evidence: research/notes/registers/islands-burano-torcello.md.
-import input from '../research/data/islands/burano-torcello.json' with { type: 'json' }
+// The evidence of the Burano–Torcello detailed sites from 1500 to Today: their states by edition, as the area's dated
+// input records them (research/data/islands/burano-torcello.json, landmarks), and each site's six graded attributes and
+// sources. The models are in src/burano-torcello-sites.js. Evidence: research/notes/registers/islands-burano-torcello.md.
 import { addReference, bilingual as bi } from './evidence-sources.js'
 
 export const torcelloCathedralId = 'torcello-cathedral'
@@ -30,9 +29,25 @@ export const santaCaterinaTower = {
   cross: above(caterina.widths.cross),
 }
 
+// The `landmarks` of each edition of the dated input, kept here so the scene and the reader do not load the input's block
+// geometry, as src/murano-evidence.js keeps Murano's. test/burano-torcello.test.js checks them against the input.
+const torcello = { 'santa-fosca': 'present', 'torcello-bell-tower': 'present', 'torcello-cathedral': 'present' }
+const states = /** @type {Record<string, Record<string, string>>} */ ({
+  1500: { 'san-martino-bell-tower': 'earlier-tower', 'san-martino-burano': 'label', 'santa-caterina-bell-tower': 'pavilion', ...torcello },
+  c1729: { 'san-martino-bell-tower': 'upright', 'san-martino-burano': 'rebuilt', 'santa-caterina-bell-tower': 'pavilion', ...torcello },
+  1846: { 'san-martino-bell-tower': 'upright-angel', 'san-martino-burano': 'rebuilt', 'santa-caterina-bell-tower': 'dome', ...torcello },
+  c1863: { 'san-martino-bell-tower': 'upright-angel', 'san-martino-burano': 'rebuilt', 'santa-caterina-bell-tower': 'dome', ...torcello },
+  c1886: { 'san-martino-bell-tower': 'upright-cross', 'san-martino-burano': 'rebuilt', 'santa-caterina-bell-tower': 'dome', ...torcello },
+  1913: { 'san-martino-bell-tower': 'leaning-cross', 'san-martino-burano': 'rebuilt', 'santa-caterina-bell-tower': 'dome', ...torcello },
+  1997: { 'san-martino-bell-tower': 'leaning-cross', 'san-martino-burano': 'rebuilt', 'santa-caterina-bell-tower': 'dome', ...torcello },
+})
+
 /** The states of the sites in an edition, from the area's dated input. Today keeps the 1997 states. */
 export function siteStates(eraId) {
-  return /** @type {Record<string, string>} */ (input.editions[eraId === 'today' ? '1997' : eraId]?.landmarks ?? {})
+  // c. 1600 is built back from c. 1729, but the standing bell tower dates from 1703–1714, so the earlier tower of 1500
+  // stands (research/data/period-city/c1600-build.json, bt-burano-campanile-1703).
+  if (eraId === 'c1600') return { ...siteStates('c1729'), [sanMartinoTowerId]: siteStates('1500')[sanMartinoTowerId] }
+  return states[eraId === 'today' ? '1997' : eraId] ?? {}
 }
 
 // Sources, all registered in research/directory/sources/islands-burano-torcello.json or by the northern-lagoon work.
@@ -117,7 +132,7 @@ export function buranoTorcelloEvidence(eraId, id) {
   const state = states[id]
   if (!state || state === 'label') return undefined
   const today = eraId === 'today'
-  const year = { '1500': 1500, c1729: 1729, '1846': 1846, c1863: 1863, c1886: 1886, '1913': 1913, '1997': 1997, today: 2026 }[eraId]
+  const year = { '1500': 1500, c1600: 1600, c1729: 1729, '1846': 1846, c1863: 1863, c1886: 1886, '1913': 1913, '1997': 1997, today: 2026 }[eraId]
   if (torcelloIds.includes(id)) {
     const own = { [torcelloCathedralId]: [sources.cathedral, sources.cathedralRecord], [torcelloBellTowerId]: [sources.tower, sources.towerRecord, sources.towerPhoto],
       [santaFoscaId]: [sources.fosca, sources.foscaRecord, sources.foscaPhoto] }[id]
@@ -203,8 +218,11 @@ export function buranoTorcelloEvidence(eraId, id) {
       'La xilografia disegna la torre all’orizzonte, dove non si può misurare. Il modello le dà la proporzione del campanile medievale lagunare dell’atlante, il modello del campanile di Torcello di 55 m su 8,5 m, sulla base di 6,2 m: 40 m alla gronda (C).'),
     roof: bi('A tiled pavilion roof at 22°, the form the regional record gives the Torcello campanile, the lagoon’s surviving medieval tower (C).', 'Un tetto a padiglione in coppi di 22°, la forma che la scheda regionale dà al campanile di Torcello, la torre medievale superstite della laguna (C).'),
     appearance: bi('Brick, as the lagoon’s medieval towers (C).', 'Mattoni, come le torri medievali della laguna (C).'),
-    date: bi(`The woodcut shows a bell tower at Burano on the horizon (VPC 1231): its presence in 1500 is depicted (B). It is the predecessor of the present tower. ${conflict.en}`,
-      `La xilografia mostra un campanile a Burano all’orizzonte (VPC 1231): la presenza nel 1500 è raffigurata (B). È il predecessore della torre attuale. ${conflict.it}`),
+    date: eraId === 'c1600'
+      ? bi('The woodcut shows a bell tower at Burano on the horizon in 1500 (VPC 1231), carried forward to c. 1600 (C): Wikipedia dates the standing tower to 1703–1714 and the 2023 report calls it 18th-century. Marra (1970) calls the standing tower 16th-century; if he is right it stood in 1600 (open question islands-burano-torcello-campanile-date).',
+        'La xilografia mostra un campanile a Burano all’orizzonte nel 1500 (VPC 1231), riportato al 1600 circa (C): Wikipedia data il campanile attuale al 1703–1714 e la relazione del 2023 lo dice settecentesco. Marra (1970) dice cinquecentesco il campanile attuale; se ha ragione, esisteva nel 1600 (questione aperta islands-burano-torcello-campanile-date).')
+      : bi(`The woodcut shows a bell tower at Burano on the horizon (VPC 1231): its presence in 1500 is depicted (B). It is the predecessor of the present tower. ${conflict.en}`,
+        `La xilografia mostra un campanile a Burano all’orizzonte (VPC 1231): la presenza nel 1500 è raffigurata (B). È il predecessore della torre attuale. ${conflict.it}`),
   } : {
     position: bi('The centre of OpenStreetMap way 176657615 joined with the regional survey footprint it overlaps; the 2023 report finds its coordinates match the OpenStreetMap tower.', 'Il centro della via OpenStreetMap 176657615 unita all’impronta del rilievo regionale che sovrappone; la relazione del 2023 trova che le sue coordinate coincidono con la torre di OpenStreetMap.'),
     footprint: bi('A square of the report’s 6.20 m base on the faces of the mapped outline, with the rusticated base 0.2 m proud.', 'Un quadrato della base di 6,20 m della relazione sui lati della sagoma cartografata, con il basamento bugnato sporgente di 0,2 m.'),
@@ -216,7 +234,7 @@ export function buranoTorcelloEvidence(eraId, id) {
     date: conflict,
   }
   const dated = eraId === '1913' ? [sources.photo1904] : []
-  return record(id, bi('Burano · San Martino bell tower', 'Burano · Campanile di San Martino'), `CCCCC${earlier ? 'B' : 'C'}`, notes, earlier ? {
+  return record(id, bi('Burano · San Martino bell tower', 'Burano · Campanile di San Martino'), `CCCCC${earlier && eraId === '1500' ? 'B' : 'C'}`, notes, earlier ? {
     position: [sources.towerOutline], footprint: [sources.report], height: [sources.woodcut], roof: [sources.towerRecord], appearance: [sources.woodcut],
     date: [sources.woodcut, sources.churchHistory, sources.marra],
   } : {

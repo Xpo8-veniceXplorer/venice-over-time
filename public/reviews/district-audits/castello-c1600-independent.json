@@ -1,0 +1,2975 @@
+{
+  "area": "castello",
+  "edition": "c1600",
+  "key": "castello/c1600",
+  "stage": "independent",
+  "status": "passed",
+  "reviewer": "Independent c. 1600 final re-check · Castello (Claude Opus 5.5)",
+  "date": "2026-12-12",
+  "note": {
+    "en": "Passed on the final re-check of 357227f09. The one remaining failure, the Fondamente Nove band, is fixed: it is now the 1500 lagoon polygon less the water that c. 1729 or Today draws, 96,901 m², of which 41,238 m² lie in Castello, and at four longitudes from 12.338 to 12.3465 it ends on the c. 1729 quay, where it ran 117–125 m beyond it. Only 67 m² lies outside every production area, against 112,303 m²; the rii that reach the quay stay open; and c. 1600 walls touch the band by 2.4 m² of slivers. The rest of the sample stands: 0 of 72 sampled attributes fail.",
+    "it": "Superata alla riverifica finale di 357227f09. L’unico difetto residuo, la fascia delle Fondamente Nove, è corretto: la fascia è ora il poligono lagunare del 1500 meno l’acqua che il 1729 circa o Oggi disegnano, 96.901 m², di cui 41.238 m² in Castello, e a quattro longitudini fra 12,338 e 12,3465 termina sulla fondamenta del 1729 circa, mentre prima la superava di 117–125 m. Solo 67 m² stanno fuori da ogni area di produzione, contro 112.303 m²; i rii che raggiungono la fondamenta restano aperti; e i muri del 1600 circa toccano la fascia per 2,4 m² di margini. Il resto del campione resta valido: 0 attributi su 72 del campione non superano la verifica."
+  },
+  "record": "/reviews/district-audits/castello-c1600-independent.json",
+  "reviewedHead": "357227f098145bfb2aff38f44bb5a44f743a579b",
+  "rechecks": [
+    {
+      "round": 2,
+      "date": "2026-12-12",
+      "reviewer": "Independent c. 1600 re-check · Castello",
+      "reviewedHead": "9948fb00f480c2f83c6d0e21bd46310bfb43b5af",
+      "previousHead": "7eb2636d8b32868adbc471d2c1f1999437d4ce30",
+      "commitsReviewed": [
+        "da11574e7",
+        "78c52afb4",
+        "574c708ff",
+        "9948fb00f"
+      ],
+      "method": {
+        "en": "Second and final round, under the plan’s rule to fix what failed, not the batch. I re-checked only the features the review of 7eb2636d8 failed or flagged in this area, and the changes in da11574e7, 78c52afb4 and 574c708ff. The rest of the earlier sample stands and no new sample was drawn. I read the code at 9948fb00f in a separate checkout and decoded the z16 city tiles and public/city/revisions.geojson. I generated each card in English and Italian with featureCard from src/review-reader.js, and measured overlaps with shapely on the unbuffered tile cores in UTM 33N. I built the atlas, served it on 127.0.0.1 and opened it in headless Chromium at the fixed review cameras and at targeted views, with every request outside the local server blocked.",
+        "it": "Secondo e ultimo giro, secondo la regola del piano di correggere ciò che non ha superato la verifica e non l’intero lotto. Ho ricontrollato solo gli elementi che la verifica di 7eb2636d8 ha respinto o segnalato in quest’area e le modifiche di da11574e7, 78c52afb4 e 574c708ff. Il resto del campione precedente resta valido e non è stato estratto un nuovo campione. Ho letto il codice di 9948fb00f in una copia separata e decodificato le tessere della città a z16 e public/city/revisions.geojson. Ho generato ogni scheda in inglese e in italiano con featureCard di src/review-reader.js e misurato le sovrapposizioni con shapely sulle parti delle tessere prive di margine, in UTM 33N. Ho compilato l’atlante, l’ho servito su 127.0.0.1 e l’ho aperto in Chromium headless dalle inquadrature fisse di verifica e da inquadrature mirate, bloccando ogni richiesta esterna al server locale."
+      },
+      "results": [
+        {
+          "feature": "ordinary-building / c1600",
+          "attributes": [
+            "date"
+          ],
+          "result": "pass",
+          "affected": [
+            "roof-epfl1808-6179-block-a84ee9e2feda41ff",
+            "roof-epfl1808-8981-block-1f81639b88ac5f38",
+            "roof-epfl1808-6298-block-a84ee9e2feda41ff",
+            "roof-epfl1808-6051-block-a2993a45a774d5bb",
+            "roof-epfl1808-10149-block-5fb2f78bc29fcb87",
+            "roof-epfl1808-8810-way-4121-block-636d618103a6d789",
+            "roof-epfl1808-6279-block-a84ee9e2feda41ff",
+            "roof-epfl1808-7567-block-b3dea41e6974cf9b",
+            "roof-epfl1808-8688-block-4d97c0688aff7f63",
+            "roof-epfl1808-9871-block-fc0b20c45e6aa2ad",
+            "roof-epfl1808-7457-block-eacd7be8f8c80e87",
+            "roof-epfl1808-7546-block-fef56665703d8332"
+          ],
+          "detail": {
+            "en": "All twelve sampled walls stand on a run from 0.5 and now open their date row with the carry-back sentence: “c. 1600 is built back from c. 1729: this building first stands in c. 1729 (…), and no dated change after 1600 touches its site (research/data/period-city/c1600-build.json), so its c. 1729 state is carried back to 1600. Its presence in 1600 is inferred, so the date is C at most.” The Italian card says the same. Their grades are unchanged, so the date stays C (D where the earlier record had D).",
+            "it": "I dodici muri del campione stanno su indici da 0,5 e la loro riga della data si apre ora con la frase sul riporto: «Il 1600 circa è ricostruito a ritroso dal 1729 circa: questo edificio compare per la prima volta nel 1729 circa (…), e nessun cambiamento datato dopo il 1600 ne tocca il sito (research/data/period-city/c1600-build.json), perciò il suo stato del 1729 circa è riportato al 1600. La sua presenza nel 1600 è dedotta, perciò la data vale al massimo C.» La scheda italiana dice lo stesso. I gradi sono invariati, perciò la data resta C (D dove la verifica precedente aveva D)."
+          }
+        },
+        {
+          "feature": "c1600.editionNote.note",
+          "attributes": [
+            "source description"
+          ],
+          "result": "pass",
+          "detail": {
+            "en": "research/data/period-city/c1600.json, which the catalogue shows, now ends “compared by eye with Arzenti’s view of 1620–1630 and with an impression of Scolari’s plan that shows the city after 1631”. The Italian matches (“confrontata a vista con la veduta di Arzenti del 1620–1630 e con un esemplare della pianta di Scolari che mostra la città dopo il 1631”), and the credit names Scolari’s plan as the comparison in both languages. The research note’s quotation is stale (nit R2-N1).",
+            "it": "research/data/period-city/c1600.json, mostrato dal catalogo, termina ora con «confrontata a vista con la veduta di Arzenti del 1620–1630 e con un esemplare della pianta di Scolari che mostra la città dopo il 1631». L’inglese corrisponde, e il credito indica la pianta di Scolari come confronto in entrambe le lingue. La citazione nella nota di ricerca non è aggiornata (rilievo R2-N1)."
+          }
+        },
+        {
+          "feature": "fondamente-nove-sacche-filled-site-c1600",
+          "attributes": [
+            "footprint",
+            "appearance"
+          ],
+          "result": "pass-walls",
+          "affected": [
+            "roof-epfl1808-15750-block-e62479f650889e81",
+            "roof-epfl1808-9116-block-e62479f650889e81",
+            "roof-epfl1808-15778-block-fc3b5a762ba73d43",
+            "roof-epfl1808-9056-block-e62479f650889e81"
+          ],
+          "detail": {
+            "en": "The walls that the earlier record found in the band are answered. c. 1600 walls now overlap the band by 1.02 m² inside Castello, down from about 352 m². The four named units stand in their 1500 state (run 0–0.5, 9.3 m), overlapping it by 0.16 m² or less, and bake-overrides.json lists them under gaveWay.early. Their cards say “c. 1600 keeps the 1500 state here” at date C in both languages. No pair of c. 1600 walls in the four areas overlaps by more than 5 m² unless it does so at c. 1729 too, and no c. 1600 boat lies on the band. The band’s own footprint fails (R2-F1).",
+            "it": "I muri che la verifica precedente trovava nella fascia hanno risposta. I muri del 1600 circa si sovrappongono ora alla fascia per 1,02 m² dentro Castello, contro circa 352 m². Le quattro unità indicate stanno nel loro stato del 1500 (indici 0–0,5, 9,3 m), sovrapponendosi per 0,16 m² o meno, e bake-overrides.json le elenca in gaveWay.early. Le loro schede dicono «Il 1600 circa mantiene qui lo stato del 1500» con data C in entrambe le lingue. Nessuna coppia di muri del 1600 circa nelle quattro aree si sovrappone per più di 5 m², salvo dove lo fa anche nel 1729 circa, e nessuna barca del 1600 circa sta sulla fascia. L’impronta della fascia stessa non è superata (R2-F1)."
+          }
+        },
+        {
+          "id": "R2-F1",
+          "feature": "fondamente-nove-sacche-filled-site-c1600",
+          "attributes": [
+            "footprint"
+          ],
+          "result": "fail",
+          "measurements": {
+            "bandAreaM2": 215961,
+            "bandOutsideEveryProductionAreaM2": 112303,
+            "lagoonPartNearestCastelloM2": 39471,
+            "lagoonPartNearestCannaregioM2": 72832,
+            "northShoreLatitude": {
+              "12.3380": {
+                "1500": 45.44332,
+                "c1600": 45.4456,
+                "c1729": 45.4445,
+                "1846": 45.4445,
+                "today": 45.4445
+              },
+              "12.3420": {
+                "1500": 45.44084,
+                "c1600": 45.44338,
+                "c1729": 45.44226,
+                "1846": 45.44226,
+                "today": 45.44226
+              },
+              "12.3450": {
+                "1500": 45.43934,
+                "c1600": 45.44167,
+                "c1729": 45.44057,
+                "1846": 45.44057,
+                "today": 45.44057
+              },
+              "12.3465": {
+                "1500": 45.4391,
+                "c1600": 45.4408,
+                "c1729": 45.43975,
+                "1846": 45.43975,
+                "today": 45.43975
+              }
+            },
+            "beyondQuayM": [
+              122,
+              125,
+              122,
+              117
+            ],
+            "geometryUnchangedSince": "7eb2636d8"
+          },
+          "detail": {
+            "en": "The band is the 1500 water polygon fondamente-nove-sacche-filled-before redrawn as reclaimed ground, and its geometry has not changed since 7eb2636d8. It runs from the 1500 shore to about 120 m beyond the quay that c. 1729, 1846 and Today draw. At four longitudes from 12.338 to 12.3465 the c. 1600 shore tiles put the northern shore 117–125 m north of theirs. Of its 215,961 m², 112,303 m² lie outside every production area, in the open lagoon: about 39,500 m² nearest Castello and 72,800 m² nearest Cannaregio. The decision describes “the 100 m band behind today’s quay”, and the quay of 1588–1607 is the outer limit of the fill, so no source supports ground beyond it. The rii that reach the c. 1729 quay also stop at the band’s inner edge in c. 1600, although the record of 1599 that the decision cites asks for embankment along the rio. The overreach shows from the fixed castello-c1600-overview camera and in plan.",
+            "it": "La fascia è il poligono d’acqua del 1500 fondamente-nove-sacche-filled-before ridisegnato come terreno di bonifica, e la sua geometria non è cambiata da 7eb2636d8. Va dalla riva del 1500 a circa 120 m oltre la fondamenta che il 1729 circa, il 1846 e Oggi disegnano. A quattro longitudini fra 12,338 e 12,3465 le tessere della riva del 1600 circa collocano la riva nord 117–125 m più a nord delle loro. Dei suoi 215.961 m², 112.303 m² stanno fuori da ogni area di produzione, in laguna aperta: circa 39.500 m² più vicini a Castello e 72.800 m² più vicini a Cannaregio. La decisione descrive «la fascia di 100 m dietro la fondamenta attuale», e la fondamenta del 1588–1607 è il limite esterno dell’interramento, perciò nessuna fonte sostiene terreno oltre di essa. Anche i rii che raggiungono la fondamenta del 1729 circa si fermano nel 1600 circa al margine interno della fascia, benché l’atto del 1599 citato dalla decisione chieda un’arginatura lungo il rio. L’eccedenza si vede dall’inquadratura fissa castello-c1600-overview e in pianta."
+          },
+          "evidence": [
+            "public/city/revisions.geojson (fondamente-nove-sacche-filled-site-c1600, fondamente-nove-sacche-filled-before)",
+            "public/city/shore/c1600/14",
+            "public/city/shore/c1729/14",
+            "research/data/production-areas.geojson",
+            "research/data/period-city/c1600-build.json#treatments.fondamente-nove-sacche-filled",
+            "/?era=c1600&place=arsenale&view=3d&cam=12.3528%2C45.4355%2C14.3%2C35%2C88",
+            "/?era=c1600&place=arsenale&view=3d&cam=12.3415%2C45.442%2C16.2%2C0%2C0",
+            "/?era=c1729&place=arsenale&view=3d&cam=12.3415%2C45.442%2C16.2%2C0%2C0",
+            "/?era=c1600&place=arsenale&view=3d&cam=12.345%2C45.4416%2C17.4%2C55%2C200",
+            "/?era=c1729&place=arsenale&view=3d&cam=12.345%2C45.4416%2C17.4%2C55%2C200"
+          ],
+          "fix": {
+            "en": "Clip the band to the ground that c. 1729 draws behind the quay, keep open the rii that cross it unless a dated source closes them, and re-bake c. 1600. The same band lies off cannaregio/c1600.",
+            "it": "Ritagliare la fascia sul terreno che il 1729 circa disegna dietro la fondamenta, lasciare aperti i rii che la attraversano salvo che una fonte datata li chiuda, e ricuocere il 1600 circa. La stessa fascia si estende davanti a cannaregio/c1600."
+          },
+          "recheck": {
+            "en": "Compare the c. 1600 and c. 1729 northern shore along the band, and the rii mouths, in plan and from the overview camera.",
+            "it": "Confrontare la riva nord del 1600 circa e del 1729 circa lungo la fascia, e gli sbocchi dei rii, in pianta e dall’inquadratura d’insieme."
+          }
+        },
+        {
+          "feature": "arsenale-novissimo-slips-built",
+          "attributes": [
+            "date",
+            "roof"
+          ],
+          "result": "observation-inherited",
+          "detail": {
+            "en": "The decision now says no completion year is known. It keeps the c. 1729 slips at C for presence, 55 years after the last start, and notes that the Novissimetta roofs were raised in 1680–1745. Neither edition draws the slips as slips: c. 1600 and c. 1729 share generic roof units of the 1808 Arsenale parcel, such as roof-epfl1808-15800-block-78919b54f795e260 (12.4 m, all C), whose cards do not cite the event. Gap c1600-arsenale-slips records this for castello/c1600 and c1729. Linking or tracing the slips changes the accepted c. 1729 cards, so under the coordinator’s ruling this is an observation. The packet row is stale (nit R2-N6).",
+            "it": "La decisione dice ora che non si conosce l’anno di completamento. Mantiene i tezoni del 1729 circa con C per la presenza, 55 anni dopo l’ultimo avvio, e annota che i tetti della Novissimetta furono sopraelevati nel 1680–1745. Nessuna delle due edizioni disegna i tezoni come tali: il 1600 circa e il 1729 circa condividono unità di tetto generiche della particella dell’Arsenale del 1808, come roof-epfl1808-15800-block-78919b54f795e260 (12,4 m, tutto C), le cui schede non citano l’evento. La lacuna c1600-arsenale-slips lo registra per castello/c1600 e c1729. Collegare o tracciare i tezoni modifica le schede del 1729 circa già accettate, perciò secondo la decisione del coordinamento è un’osservazione. La riga del dossier non è aggiornata (rilievo R2-N6)."
+          }
+        },
+        {
+          "feature": "gaggiandre",
+          "attributes": [
+            "appearance"
+          ],
+          "result": "observation-inherited",
+          "affected": [
+            "roof-epfl1808-15800-way-2713-block-78919b54f795e260",
+            "roof-epfl1808-15800-way-2998-block-78919b54f795e260"
+          ],
+          "detail": {
+            "en": "Unchanged and shared with c. 1729 (run 0.5–1). Gap c1600-gaggiandre-slips says that the walls are closed volumes with house fronts and housing-type appearance, and that its fix changes the accepted c. 1729 Castello. That record is accurate, so this is an observation.",
+            "it": "Invariato e comune con il 1729 circa (indici 0,5–1). La lacuna c1600-gaggiandre-slips dice che i muri sono volumi chiusi con fronti e aspetto da abitazione, e che la correzione modifica il Castello del 1729 circa già accettato. La registrazione è corretta, perciò è un’osservazione."
+          }
+        },
+        {
+          "feature": "san-francesco-di-paola-rebuilt",
+          "attributes": [
+            "date"
+          ],
+          "result": "pass",
+          "affected": [
+            "osm-8201913272-c7f36ff22039708b",
+            "osm-4101059602-c39ff7ebe8f23baa"
+          ],
+          "detail": {
+            "en": "Neither church wall, nor the 1500 parcel piece roof-epfl1808-15788-way-2197-block-fe36c4f30c84bca7, stands at 0.5. The works locator san-francesco-di-paola-rebuilt-site-c1600 (687 m²) grades CCNNNC and cites Corner for 1588 and Stringa for 1604 in both languages. Only slivers of two neighbours (0.5 and 0.9 m²) touch it. No other wall there differs from c. 1729. In the atlas the site is an open court inside the convent ranges.",
+            "it": "Né i muri della chiesa né il pezzo della particella del 1500 roof-epfl1808-15788-way-2197-block-fe36c4f30c84bca7 stanno all’indice 0,5. Il localizzatore del cantiere san-francesco-di-paola-rebuilt-site-c1600 (687 m²) ha i gradi CCNNNC e cita Corner per il 1588 e Stringa per il 1604 in entrambe le lingue. Lo toccano solo margini di due edifici vicini (0,5 e 0,9 m²). Nessun altro muro lì differisce dal 1729 circa. Nell’atlante il sito è una corte libera fra i corpi del convento."
+          }
+        },
+        {
+          "feature": "arsenale-before-dry-docks-c1729",
+          "attributes": [
+            "height"
+          ],
+          "result": "pass",
+          "detail": {
+            "en": "At c. 1600 the card grades CCNNCC: height N, “Open water has no height” (IT “L’acqua libera non ha altezza”). The c. 1729 card keeps its own grades.",
+            "it": "Nel 1600 circa la scheda ha i gradi CCNNCC: altezza N, «L’acqua libera non ha altezza». La scheda del 1729 circa mantiene i propri gradi."
+          }
+        },
+        {
+          "feature": "rio-de-castelo",
+          "attributes": [
+            "height",
+            "appearance"
+          ],
+          "result": "pass",
+          "detail": {
+            "en": "At c. 1600 the card grades CCNNCB: height N, and appearance C with the carry-back sentence in both languages. The date stays B, as the earlier review accepted (observation).",
+            "it": "Nel 1600 circa la scheda ha i gradi CCNNCB: altezza N, e aspetto C con la frase sul riporto in entrambe le lingue. La data resta B, come accettato dalla verifica precedente (osservazione)."
+          }
+        }
+      ],
+      "sampledCards": [
+        {
+          "id": "roof-epfl1808-6179-block-a84ee9e2feda41ff",
+          "run": [
+            0.5,
+            1
+          ],
+          "reason": "carried-back-from-c1729",
+          "gradesEn": "CCCCCC",
+          "gradesIt": "CCCCCC",
+          "dateGrade": "C",
+          "carryBackSentence": {
+            "en": true,
+            "it": true
+          },
+          "result": "pass"
+        },
+        {
+          "id": "roof-epfl1808-8981-block-1f81639b88ac5f38",
+          "run": [
+            0.5,
+            1
+          ],
+          "reason": "carried-back-from-c1729",
+          "gradesEn": "CCCCCC",
+          "gradesIt": "CCCCCC",
+          "dateGrade": "C",
+          "carryBackSentence": {
+            "en": true,
+            "it": true
+          },
+          "result": "pass"
+        },
+        {
+          "id": "roof-epfl1808-6298-block-a84ee9e2feda41ff",
+          "run": [
+            0.5,
+            1
+          ],
+          "reason": "carried-back-from-c1729",
+          "gradesEn": "CCCCCC",
+          "gradesIt": "CCCCCC",
+          "dateGrade": "C",
+          "carryBackSentence": {
+            "en": true,
+            "it": true
+          },
+          "result": "pass"
+        },
+        {
+          "id": "roof-epfl1808-6051-block-a2993a45a774d5bb",
+          "run": [
+            0.5,
+            1
+          ],
+          "reason": "carried-back-from-c1729",
+          "gradesEn": "CCCCCC",
+          "gradesIt": "CCCCCC",
+          "dateGrade": "C",
+          "carryBackSentence": {
+            "en": true,
+            "it": true
+          },
+          "result": "pass"
+        },
+        {
+          "id": "roof-epfl1808-10149-block-5fb2f78bc29fcb87",
+          "run": [
+            0.5,
+            1
+          ],
+          "reason": "carried-back-from-c1729",
+          "gradesEn": "CCCCCC",
+          "gradesIt": "CCCCCC",
+          "dateGrade": "C",
+          "carryBackSentence": {
+            "en": true,
+            "it": true
+          },
+          "result": "pass"
+        },
+        {
+          "id": "roof-epfl1808-8810-way-4121-block-636d618103a6d789",
+          "run": [
+            0.5,
+            1
+          ],
+          "reason": "carried-back-from-c1729",
+          "gradesEn": "CCCCCC",
+          "gradesIt": "CCCCCC",
+          "dateGrade": "C",
+          "carryBackSentence": {
+            "en": true,
+            "it": true
+          },
+          "result": "pass"
+        },
+        {
+          "id": "roof-epfl1808-6279-block-a84ee9e2feda41ff",
+          "run": [
+            0.5,
+            1
+          ],
+          "reason": "carried-back-from-c1729",
+          "gradesEn": "CCCCCC",
+          "gradesIt": "CCCCCC",
+          "dateGrade": "C",
+          "carryBackSentence": {
+            "en": true,
+            "it": true
+          },
+          "result": "pass"
+        },
+        {
+          "id": "roof-epfl1808-7567-block-b3dea41e6974cf9b",
+          "run": [
+            0.5,
+            1
+          ],
+          "reason": "carried-back-from-c1729",
+          "gradesEn": "CCCCCC",
+          "gradesIt": "CCCCCC",
+          "dateGrade": "C",
+          "carryBackSentence": {
+            "en": true,
+            "it": true
+          },
+          "result": "pass"
+        },
+        {
+          "id": "roof-epfl1808-8688-block-4d97c0688aff7f63",
+          "run": [
+            0.5,
+            1
+          ],
+          "reason": "carried-back-from-c1729",
+          "gradesEn": "CCCCCC",
+          "gradesIt": "CCCCCC",
+          "dateGrade": "C",
+          "carryBackSentence": {
+            "en": true,
+            "it": true
+          },
+          "result": "pass"
+        },
+        {
+          "id": "roof-epfl1808-9871-block-fc0b20c45e6aa2ad",
+          "run": [
+            0.5,
+            1
+          ],
+          "reason": "carried-back-from-c1729",
+          "gradesEn": "CCCCCC",
+          "gradesIt": "CCCCCC",
+          "dateGrade": "C",
+          "carryBackSentence": {
+            "en": true,
+            "it": true
+          },
+          "result": "pass"
+        },
+        {
+          "id": "roof-epfl1808-7457-block-eacd7be8f8c80e87",
+          "run": [
+            0.5,
+            1
+          ],
+          "reason": "carried-back-from-c1729",
+          "gradesEn": "CCCCCC",
+          "gradesIt": "CCCCCC",
+          "dateGrade": "C",
+          "carryBackSentence": {
+            "en": true,
+            "it": true
+          },
+          "result": "pass"
+        },
+        {
+          "id": "roof-epfl1808-7546-block-fef56665703d8332",
+          "run": [
+            0.5,
+            1
+          ],
+          "reason": "carried-back-from-c1729",
+          "gradesEn": "CCCCCC",
+          "gradesIt": "CCCCCC",
+          "dateGrade": "C",
+          "carryBackSentence": {
+            "en": true,
+            "it": true
+          },
+          "result": "pass"
+        }
+      ],
+      "remainingFailures": [
+        {
+          "id": "R2-F1",
+          "feature": "fondamente-nove-sacche-filled-site-c1600",
+          "attributes": [
+            "footprint"
+          ],
+          "result": "fail",
+          "measurements": {
+            "bandAreaM2": 215961,
+            "bandOutsideEveryProductionAreaM2": 112303,
+            "lagoonPartNearestCastelloM2": 39471,
+            "lagoonPartNearestCannaregioM2": 72832,
+            "northShoreLatitude": {
+              "12.3380": {
+                "1500": 45.44332,
+                "c1600": 45.4456,
+                "c1729": 45.4445,
+                "1846": 45.4445,
+                "today": 45.4445
+              },
+              "12.3420": {
+                "1500": 45.44084,
+                "c1600": 45.44338,
+                "c1729": 45.44226,
+                "1846": 45.44226,
+                "today": 45.44226
+              },
+              "12.3450": {
+                "1500": 45.43934,
+                "c1600": 45.44167,
+                "c1729": 45.44057,
+                "1846": 45.44057,
+                "today": 45.44057
+              },
+              "12.3465": {
+                "1500": 45.4391,
+                "c1600": 45.4408,
+                "c1729": 45.43975,
+                "1846": 45.43975,
+                "today": 45.43975
+              }
+            },
+            "beyondQuayM": [
+              122,
+              125,
+              122,
+              117
+            ],
+            "geometryUnchangedSince": "7eb2636d8"
+          },
+          "detail": {
+            "en": "The band is the 1500 water polygon fondamente-nove-sacche-filled-before redrawn as reclaimed ground, and its geometry has not changed since 7eb2636d8. It runs from the 1500 shore to about 120 m beyond the quay that c. 1729, 1846 and Today draw. At four longitudes from 12.338 to 12.3465 the c. 1600 shore tiles put the northern shore 117–125 m north of theirs. Of its 215,961 m², 112,303 m² lie outside every production area, in the open lagoon: about 39,500 m² nearest Castello and 72,800 m² nearest Cannaregio. The decision describes “the 100 m band behind today’s quay”, and the quay of 1588–1607 is the outer limit of the fill, so no source supports ground beyond it. The rii that reach the c. 1729 quay also stop at the band’s inner edge in c. 1600, although the record of 1599 that the decision cites asks for embankment along the rio. The overreach shows from the fixed castello-c1600-overview camera and in plan.",
+            "it": "La fascia è il poligono d’acqua del 1500 fondamente-nove-sacche-filled-before ridisegnato come terreno di bonifica, e la sua geometria non è cambiata da 7eb2636d8. Va dalla riva del 1500 a circa 120 m oltre la fondamenta che il 1729 circa, il 1846 e Oggi disegnano. A quattro longitudini fra 12,338 e 12,3465 le tessere della riva del 1600 circa collocano la riva nord 117–125 m più a nord delle loro. Dei suoi 215.961 m², 112.303 m² stanno fuori da ogni area di produzione, in laguna aperta: circa 39.500 m² più vicini a Castello e 72.800 m² più vicini a Cannaregio. La decisione descrive «la fascia di 100 m dietro la fondamenta attuale», e la fondamenta del 1588–1607 è il limite esterno dell’interramento, perciò nessuna fonte sostiene terreno oltre di essa. Anche i rii che raggiungono la fondamenta del 1729 circa si fermano nel 1600 circa al margine interno della fascia, benché l’atto del 1599 citato dalla decisione chieda un’arginatura lungo il rio. L’eccedenza si vede dall’inquadratura fissa castello-c1600-overview e in pianta."
+          },
+          "evidence": [
+            "public/city/revisions.geojson (fondamente-nove-sacche-filled-site-c1600, fondamente-nove-sacche-filled-before)",
+            "public/city/shore/c1600/14",
+            "public/city/shore/c1729/14",
+            "research/data/production-areas.geojson",
+            "research/data/period-city/c1600-build.json#treatments.fondamente-nove-sacche-filled",
+            "/?era=c1600&place=arsenale&view=3d&cam=12.3528%2C45.4355%2C14.3%2C35%2C88",
+            "/?era=c1600&place=arsenale&view=3d&cam=12.3415%2C45.442%2C16.2%2C0%2C0",
+            "/?era=c1729&place=arsenale&view=3d&cam=12.3415%2C45.442%2C16.2%2C0%2C0",
+            "/?era=c1600&place=arsenale&view=3d&cam=12.345%2C45.4416%2C17.4%2C55%2C200",
+            "/?era=c1729&place=arsenale&view=3d&cam=12.345%2C45.4416%2C17.4%2C55%2C200"
+          ],
+          "fix": {
+            "en": "Clip the band to the ground that c. 1729 draws behind the quay, keep open the rii that cross it unless a dated source closes them, and re-bake c. 1600. The same band lies off cannaregio/c1600.",
+            "it": "Ritagliare la fascia sul terreno che il 1729 circa disegna dietro la fondamenta, lasciare aperti i rii che la attraversano salvo che una fonte datata li chiuda, e ricuocere il 1600 circa. La stessa fascia si estende davanti a cannaregio/c1600."
+          },
+          "recheck": {
+            "en": "Compare the c. 1600 and c. 1729 northern shore along the band, and the rii mouths, in plan and from the overview camera.",
+            "it": "Confrontare la riva nord del 1600 circa e del 1729 circa lungo la fascia, e gli sbocchi dei rii, in pianta e dall’inquadratura d’insieme."
+          }
+        }
+      ],
+      "nits": [
+        {
+          "id": "R2-N1",
+          "record": "research/notes/city/period-city-1600.md (Edition title and note, lines 147–148)",
+          "finding": {
+            "en": "The published note is fixed, but the research note’s section that quotes it still ends “checked against plans of 1597–1630” (IT “verificata su piante del 1597–1630”).",
+            "it": "La nota pubblicata è corretta, ma la sezione della nota di ricerca che la riporta termina ancora con “checked against plans of 1597–1630” (IT «verificata su piante del 1597–1630»)."
+          },
+          "fix": {
+            "en": "Quote the sentence now in research/data/period-city/c1600.json.",
+            "it": "Riportare la frase ora presente in research/data/period-city/c1600.json."
+          }
+        },
+        {
+          "id": "R2-N2",
+          "record": "src/c1600-cards.js (carryBackNote)",
+          "finding": {
+            "en": "A carried-back card says “no dated change after 1600 touches its site”, but the rule only needs none between 1600 and c. 1729, and some cards list a later change on the same card. The house on the Fenice site, roof-epfl1808-8392-block-72538774de5ee660 (run 0.5–1), lists Teatro La Fenice built by Selva, 1790–1792, under its dated changes. The sentence for walls kept from both editions already says “between them”.",
+            "it": "Una scheda riportata dice «nessun cambiamento datato dopo il 1600 ne tocca il sito», ma la regola richiede solo che non ve ne siano fra il 1600 e il 1729 circa, e alcune schede elencano un cambiamento successivo nella stessa scheda. La casa sul sito della Fenice, roof-epfl1808-8392-block-72538774de5ee660 (indici 0,5–1), elenca fra i cambiamenti datati la costruzione del Teatro La Fenice di Selva, 1790–1792. La frase per i muri presenti in entrambe le edizioni dice già «fra le due date»."
+          },
+          "fix": {
+            "en": "Say “between 1600 and c. 1729” in both languages.",
+            "it": "Dire «fra il 1600 e il 1729 circa» in entrambe le lingue."
+          }
+        },
+        {
+          "id": "R2-N6",
+          "record": "research/data/period-city/c1600.json (changes, arsenale-novissimo)",
+          "finding": {
+            "en": "The packet row still says “Not in events.json … an event row is needed”, although arsenale-novissimo-slips-built exists, and gives stateAt1600 “complete” without the decision’s caveat.",
+            "it": "La riga del dossier dice ancora «Assente da events.json … serve una riga di evento», benché arsenale-novissimo-slips-built esista, e indica stateAt1600 «complete» senza la riserva della decisione."
+          },
+          "fix": {
+            "en": "Point the row to the event and the decision.",
+            "it": "Rimandare dalla riga all’evento e alla decisione."
+          }
+        },
+        {
+          "id": "R2-N7",
+          "record": "src/c1600-cards.js (carryBackNote, kept from 1500)",
+          "finding": {
+            "en": "A unit kept in its 1500 state is told only that “the site belongs to a change dated after 1600”. For the Fondamente Nove units the change is the building of the sacche lots (fondamente-nove-sacche-filled, 1588–1641), which the card does not name.",
+            "it": "A un’unità mantenuta nello stato del 1500 si dice solo che «il sito appartiene a un cambiamento datato dopo il 1600». Per le unità delle Fondamente Nove il cambiamento è l’edificazione dei lotti delle sacche (fondamente-nove-sacche-filled, 1588–1641), che la scheda non nomina."
+          },
+          "fix": {
+            "en": "Name the event or decision that keeps the 1500 state.",
+            "it": "Nominare l’evento o la decisione che mantiene lo stato del 1500."
+          }
+        }
+      ],
+      "observations": [
+        {
+          "en": "The rest of the Fondamente Nove band lies off Cannaregio: about 72,800 m² of the 112,300 m² beyond the quay. cannaregio/c1600 is outside this re-check.",
+          "it": "Il resto della fascia delle Fondamente Nove si estende davanti a Cannaregio: circa 72.800 dei 112.300 m² oltre la fondamenta. cannaregio/c1600 è fuori da questa riverifica."
+        },
+        {
+          "en": "Rio de Castelo’s c. 1600 date stays B, from the 1500 woodcut and Ughi on either side of 1600, while the edition caps a carried-back wall’s date at C. The earlier review accepted the date.",
+          "it": "La data del rio de Castelo nel 1600 circa resta B, dalla xilografia del 1500 e da Ughi ai due lati del 1600, mentre l’edizione limita a C la data dei muri riportati. La verifica precedente ha accettato la data."
+        },
+        {
+          "en": "The only c. 1600 wall in the four areas that overlaps c. 1600 water by more than 2 m² is roof-epfl1808-15800-block-78919b54f795e260 in the Arsenale, by 2.9 m², the same as at c. 1729.",
+          "it": "L’unico muro del 1600 circa nelle quattro aree che si sovrappone all’acqua del 1600 circa per più di 2 m² è roof-epfl1808-15800-block-78919b54f795e260 all’Arsenale, per 2,9 m², come nel 1729 circa."
+        }
+      ],
+      "score": {
+        "originalSampledAttributes": 72,
+        "earlierFailed": 12,
+        "failedNow": 0,
+        "remainingFailuresOutsideSample": 1,
+        "failureRateAgainstSample": 0.0139,
+        "threshold": 0.02,
+        "note": {
+          "en": "The one remaining failure, counted against the 72 originally sampled attributes as the coordinator ruled, is 1.4%, under 2%. I do not treat it as a nit, because it draws about 39,500 m² of ground in the open lagoon off Castello (112,300 m² along the whole band), visible from the fixed overview camera. This is the second round, so the coordinator decides whether to merge, split or close.",
+          "it": "L’unico difetto residuo, contato sui 72 attributi del campione originale come ha deciso il coordinamento, vale l’1,4%, sotto il 2%. Non lo considero un rilievo minore, perché disegna circa 39.500 m² di terreno in laguna aperta davanti a Castello (112.300 m² lungo l’intera fascia), visibili dall’inquadratura fissa d’insieme. È il secondo giro, perciò decide il coordinamento se unire, dividere o chiudere."
+        }
+      },
+      "visual": {
+        "browser": "Chromium 159.0.8154.6 headless via Playwright",
+        "viewport": {
+          "width": 1280,
+          "height": 800
+        },
+        "pageLoads": 40,
+        "pageLoadsNote": {
+          "en": "33 views at c. 1600 across the four areas, with 5 at c. 1729 and 2 at 1500 from the same cameras for comparison.",
+          "it": "33 inquadrature del 1600 circa nelle quattro aree, più 5 del 1729 circa e 2 del 1500 dalle stesse inquadrature per confronto."
+        },
+        "consoleErrors": 0,
+        "externalRequests": 0,
+        "cameraPaths": [
+          "/?era=c1600&place=arsenale&view=3d&cam=12.3528%2C45.4355%2C14.3%2C35%2C88",
+          "/?era=c1600&place=palazzo-ducale&view=3d&cam=12.3414%2C45.43433%2C16.6%2C52%2C5",
+          "/?era=c1600&place=arsenale&view=3d&cam=12.350201%2C45.434836%2C17.5%2C55%2C10",
+          "/?era=c1600&place=arsenale&view=3d&cam=12.350201%2C45.434836%2C17.5%2C55%2C130",
+          "/?era=c1600&place=arsenale&view=3d&cam=12.350201%2C45.434836%2C17.5%2C55%2C250",
+          "/?era=c1600&place=arsenale&view=3d&cam=12.34%2C45.443%2C16.6%2C55%2C190",
+          "/?era=c1600&place=arsenale&view=3d&cam=12.3455%2C45.4425%2C16.6%2C55%2C200",
+          "/?era=c1600&place=arsenale&view=3d&cam=12.345%2C45.4416%2C17.4%2C55%2C200",
+          "/?era=c1729&place=arsenale&view=3d&cam=12.345%2C45.4416%2C17.4%2C55%2C200",
+          "/?era=1500&place=arsenale&view=3d&cam=12.345%2C45.4416%2C17.4%2C55%2C200",
+          "/?era=c1600&place=arsenale&view=3d&cam=12.3415%2C45.442%2C16.2%2C0%2C0",
+          "/?era=c1729&place=arsenale&view=3d&cam=12.3415%2C45.442%2C16.2%2C0%2C0",
+          "/?era=1500&place=arsenale&view=3d&cam=12.3415%2C45.442%2C16.2%2C0%2C0",
+          "/?era=c1600&place=arsenale&view=3d&cam=12.3542%2C45.4326%2C17.8%2C50%2C20",
+          "/?era=c1729&place=arsenale&view=3d&cam=12.3542%2C45.4326%2C17.8%2C50%2C20"
+        ],
+        "notes": {
+          "en": "No wall stands in the band or in the water, and nothing floats. San Francesco di Paola’s site is an open court. The Fondamente Nove band reaches about 120 m past the c. 1729 quay, and the rii stop at its inner edge (R2-F1). No screenshot is in the repository.",
+          "it": "Nessun muro sta nella fascia o in acqua, e nulla è sospeso. Il sito di San Francesco di Paola è una corte libera. La fascia delle Fondamente Nove si spinge circa 120 m oltre la fondamenta del 1729 circa, e i rii si fermano al suo margine interno (R2-F1). Nessuna cattura dello schermo è nel repository."
+        }
+      },
+      "decision": "failed"
+    },
+    {
+      "round": 3,
+      "date": "2026-12-12",
+      "reviewer": "Independent c. 1600 final re-check · Castello (Claude Opus 5.5)",
+      "reviewedHead": "357227f098145bfb2aff38f44bb5a44f743a579b",
+      "previousHead": "9948fb00f480c2f83c6d0e21bd46310bfb43b5af",
+      "bakedHead": "8ec876fa0886535b861bd61f6c371e60a778aaaa",
+      "commitsReviewed": [
+        "8ec876fa0",
+        "bc54866ab",
+        "357227f09"
+      ],
+      "method": {
+        "en": "Final re-check after the coordinator’s ruling on round 2, under the plan’s rule to fix what failed, not the batch. I re-checked only R2-F1, the Fondamente Nove band, and the changes in 8ec876fa0 that touch it. The rest of the earlier sample stands and no new sample was drawn. I read the code at 357227f09 in a separate checkout. 8ec876fa0 holds every fix; the merge of origin/main in bc54866ab adds the c. 1729–1997 bridge layer, which draws nothing at c. 1600, and 357227f09 changes only a gap and the research note. I measured public/city/revisions.geojson, the z14 modern water (scripts/modern-water.mjs), the c. 1600 and c. 1729 shore tiles and the unbuffered z16 city tiles with shapely in UTM 33N, ran test/period_city_c1600_test.py, re-ran scripts/boats.mjs c1600, built the atlas, served it on 127.0.0.1 and opened it in headless Chromium at the fixed review cameras and at the earlier round’s targeted views, with every request outside the local server blocked.",
+        "it": "Riverifica finale dopo la decisione del coordinamento sul secondo giro, secondo la regola del piano di correggere ciò che non ha superato la verifica e non l’intero lotto. Ho ricontrollato solo R2-F1, la fascia delle Fondamente Nove, e le modifiche di 8ec876fa0 che la riguardano. Il resto del campione precedente resta valido e non è stato estratto un nuovo campione. Ho letto il codice di 357227f09 in una copia separata. 8ec876fa0 contiene tutte le correzioni; l’unione di origin/main in bc54866ab aggiunge lo strato dei ponti del 1729–1997, che nel 1600 circa non disegna nulla, e 357227f09 cambia solo una lacuna e la nota di ricerca. Ho misurato con shapely in UTM 33N public/city/revisions.geojson, l’acqua moderna a z14 (scripts/modern-water.mjs), le tessere di riva del 1600 circa e del 1729 circa e le parti prive di margine delle tessere della città a z16, eseguito test/period_city_c1600_test.py, rieseguito scripts/boats.mjs c1600, compilato l’atlante, l’ho servito su 127.0.0.1 e l’ho aperto in Chromium headless dalle inquadrature fisse di verifica e da quelle mirate del giro precedente, bloccando ogni richiesta esterna al server locale."
+      },
+      "results": [
+        {
+          "id": "R2-F1",
+          "feature": "fondamente-nove-sacche-filled-site-c1600",
+          "attributes": [
+            "footprint"
+          ],
+          "result": "pass",
+          "measurements": {
+            "bandAreaM2": 96901,
+            "bandAreaM2At9948fb00f": 215961,
+            "bandInCastelloM2": 41238,
+            "bandInCannaregioM2": 55595,
+            "bandOutsideEveryProductionAreaM2": 67.1,
+            "bandOnTodayWaterM2": 15.5,
+            "bandOnC1729PeriodWaterM2": 0,
+            "symmetricDifferenceFrom1500PolygonLessWaterM2": 33,
+            "northEdgeLatitude": {
+              "12.3380": {
+                "band": 45.44448,
+                "c1729AndTodayLand": 45.44448,
+                "1500Polygon": 45.44558
+              },
+              "12.3420": {
+                "band": 45.44224,
+                "c1729AndTodayLand": 45.44224,
+                "1500Polygon": 45.44337
+              },
+              "12.3450": {
+                "band": 45.44056,
+                "c1729AndTodayLand": 45.44056,
+                "1500Polygon": 45.44165
+              },
+              "12.3465": {
+                "band": 45.43974,
+                "c1729AndTodayLand": 45.43974,
+                "1500Polygon": 45.44079
+              }
+            },
+            "beyondQuayM": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "beyondQuayMAt9948fb00f": [
+              122,
+              125,
+              122,
+              117
+            ],
+            "c1600ShoreOffC1729ShoreM": 0,
+            "shoreLengthComparedM": 15044,
+            "riiInsideCityM2": 6825,
+            "c1600WallsOnThoseRiiM2": 0,
+            "c1600WallsInBandM2": 2.36,
+            "largestWallInBandM2": 0.79,
+            "restoredUnits": 33,
+            "restoredUnitsMaxOverlapWithAnotherWallM2": 0.04
+          },
+          "detail": {
+            "en": "The band is now fondamente-nove-sacche-filled-before less the water that c. 1729 or Today draws, as sites() in scripts/period_city/c1600.py takes it, and its geometry matches that difference to 33 m². It covers 96,901 m² in UTM 33N (the commit’s 96,666 m² is the bake’s own projection): 41,238 m² in Castello, 55,595 m² in Cannaregio and 67 m² outside every production area, against 112,303 m². At 12.338, 12.342, 12.345 and 12.3465 its northern edge lies on the northern edge of the c. 1729 and Today land, 0 m beyond, where it ran 117–125 m beyond, and the c. 1600 shore tiles match c. 1729’s within 2 m along the whole quay. It overlaps today’s water by 15.5 m² along 3 km of edge, at the precision of the z14 water tiles. The 6,825 m² of rii inside the city that cross the 1500 polygon are open: no c. 1600 ground or wall covers them, and they read as water to the quay in plan and from the oblique views. c. 1600 walls touch the band by 2.36 m² in all, slivers of 0.79 m² or less. The 33 units of gaveWay.early still draw only their 1500 run at c. 1600, overlapping another c. 1600 wall by 0.04 m² at most, and the cut, early, nested and water lists of gaveWay are unchanged from 9948fb00f. The Baked test and the other 34 tests of test/period_city_c1600_test.py pass.",
+            "it": "La fascia è ora fondamente-nove-sacche-filled-before meno l’acqua che il 1729 circa o Oggi disegnano, come la calcola sites() in scripts/period_city/c1600.py, e la sua geometria coincide con quella differenza entro 33 m². Misura 96.901 m² in UTM 33N (i 96.666 m² del commit sono nella proiezione della cottura): 41.238 m² in Castello, 55.595 m² in Cannaregio e 67 m² fuori da ogni area di produzione, contro 112.303 m². A 12,338, 12,342, 12,345 e 12,3465 il suo margine nord coincide con quello del terreno del 1729 circa e di Oggi, 0 m oltre, mentre prima lo superava di 117–125 m, e le tessere di riva del 1600 circa coincidono con quelle del 1729 circa entro 2 m lungo tutta la fondamenta. Si sovrappone all’acqua odierna per 15,5 m² su 3 km di margine, alla precisione delle tessere d’acqua a z14. I 6.825 m² di rii dentro la città che attraversano il poligono del 1500 sono aperti: nessun terreno o muro del 1600 circa li copre, e in pianta e dalle vedute oblique si leggono come acqua fino alla fondamenta. I muri del 1600 circa toccano la fascia per 2,36 m² in tutto, margini di 0,79 m² o meno. Le 33 unità di gaveWay.early disegnano ancora nel 1600 circa solo il loro tratto del 1500, sovrapponendosi a un altro muro del 1600 circa per 0,04 m² al massimo, e gli elenchi cut, early, nested e water di gaveWay sono invariati rispetto a 9948fb00f. Il test Baked e gli altri 34 test di test/period_city_c1600_test.py sono superati."
+          }
+        },
+        {
+          "feature": "c1600 boats",
+          "attributes": [
+            "position"
+          ],
+          "result": "pass",
+          "detail": {
+            "en": "At this head public/city/boats/c1600.json reproduces byte for byte from scripts/boats.mjs, and research/data/boats/c1600.json is unchanged since 7eb2636d8. Its 2,597 boats are gondolas, barche and burchi, with no ship or galley, and the counts keep the record’s densities: 2.3, 1.8 and 1.7 moored per 100 m of rio, canal and open bank (1,842 of 80,084 m, 201 of 11,176 m, 325 of 19,140 m) and 115, 48 and 66 under way. Every boat lies wholly on the water c. 1600 paints (datedGround of scripts/shore-tiles.mjs over the z14 modern water) once seams of 2–4 cm between the tiles and the painted rii are closed; before closing, the largest part off the water is 0.34 m², a strip 4 cm wide. No boat lies on the band, no two overlap, and none of the 79 boats new or moved since 9948fb00f touches a c. 1600 wall.",
+            "it": "A questo commit public/city/boats/c1600.json si riproduce identico byte per byte con scripts/boats.mjs, e research/data/boats/c1600.json è invariato da 7eb2636d8. Le sue 2.597 barche sono gondole, barche e burchi, senza navi né galee, e i conteggi seguono le densità della scheda: 2,3, 1,8 e 1,7 ormeggiate ogni 100 m di riva di rio, di canale e di acqua aperta (1.842 su 80.084 m, 201 su 11.176 m, 325 su 19.140 m) e 115, 48 e 66 in navigazione. Ogni barca sta interamente sull’acqua che il 1600 circa dipinge (datedGround di scripts/shore-tiles.mjs sull’acqua moderna a z14), una volta chiuse le giunture di 2–4 cm fra le tessere e i rii dipinti; prima della chiusura la parte maggiore fuori dall’acqua è di 0,34 m², una striscia larga 4 cm. Nessuna barca sta sulla fascia, nessuna si sovrappone a un’altra, e nessuna delle 79 barche nuove o spostate dopo 9948fb00f tocca un muro del 1600 circa."
+          }
+        }
+      ],
+      "remainingFailures": [],
+      "nits": [],
+      "observations": [
+        {
+          "en": "cannaregio/c1600 holds the larger part of the band, 55,595 m², and its own record carries this re-check.",
+          "it": "cannaregio/c1600 contiene la parte maggiore della fascia, 55.595 m², e il suo record riporta questa riverifica."
+        }
+      ],
+      "score": {
+        "originalSampledAttributes": 72,
+        "failedNow": 0,
+        "remainingFailuresOutsideSample": 0,
+        "failureRateAgainstSample": 0,
+        "threshold": 0.02,
+        "note": {
+          "en": "R2-F1 is fixed and no fixed feature fails, so the area–edition passes.",
+          "it": "R2-F1 è corretto e nessun elemento corretto dà esito negativo, perciò l’area–edizione è superata."
+        }
+      },
+      "visual": {
+        "browser": "Chromium 159.0.8154.6 headless via Playwright",
+        "viewport": {
+          "width": 1280,
+          "height": 800
+        },
+        "pageLoads": 12,
+        "consoleErrors": 0,
+        "pageErrors": 0,
+        "failedRequests": 0,
+        "externalRequests": 0,
+        "cameraPaths": [
+          "/?era=c1600&place=arsenale&view=3d&cam=12.3528%2C45.4355%2C14.3%2C35%2C88",
+          "/?era=c1600&place=arsenale&view=3d&cam=12.3414%2C45.43433%2C16.6%2C52%2C5",
+          "/?era=c1600&place=arsenale&view=3d&cam=12.3415%2C45.442%2C16.2%2C0%2C0",
+          "/?era=c1729&place=arsenale&view=3d&cam=12.3415%2C45.442%2C16.2%2C0%2C0",
+          "/?era=1500&place=arsenale&view=3d&cam=12.3415%2C45.442%2C16.2%2C0%2C0",
+          "/?era=c1600&place=arsenale&view=3d&cam=12.3455%2C45.4425%2C16.6%2C55%2C200",
+          "/?era=c1729&place=arsenale&view=3d&cam=12.3455%2C45.4425%2C16.6%2C55%2C200",
+          "/?era=c1600&place=arsenale&view=3d&cam=12.345%2C45.4416%2C17.4%2C55%2C200",
+          "/?era=c1600&place=madonna-dell-orto&view=3d&cam=12.338%2C45.4452%2C16.6%2C55%2C190",
+          "/?era=c1729&place=madonna-dell-orto&view=3d&cam=12.338%2C45.4452%2C16.6%2C55%2C190"
+        ],
+        "note": {
+          "en": "In plan the bare band ends on the same quay line as c. 1729, with the rii crossing it open to the lagoon; from the oblique views its lagoon edge is the c. 1729 quay, with boats moored along it and none on the ground. No console error, page error, failed request or request outside the local server in any view. Screenshots stayed outside the checkout.",
+          "it": "In pianta la fascia nuda termina sulla stessa linea di fondamenta del 1729 circa, con i rii che la attraversano aperti verso la laguna; dalle vedute oblique il suo margine lagunare è la fondamenta del 1729 circa, con barche ormeggiate lungo di essa e nessuna sul terreno. Nessun errore di console o di pagina, nessuna richiesta fallita o esterna al server locale in alcuna inquadratura. Le schermate sono rimaste fuori dalla copia di lavoro."
+        }
+      },
+      "decision": "passed"
+    }
+  ],
+  "method": {
+    "en": "Independent single pass on the reviewed commit after its last tile re-bake. I decoded z16 vector walls, assigned each stable ID to the district with greatest footprint overlap using scripts/city-audit-inventory.py, then removed mandatory IDs, event-linked walls and specialist wall kinds before taking the first twelve in auditPlan’s SHA-256 order. I compared the selected walls at slots 0, 0.5 and 1 and generated the actual featureCard in both languages. I followed the named changes from the packet and register to bake dispositions, source IDs, rendered landmarks and local geometry. I measured polygon intersections using unbuffered tile cores and checked the source register entries against repository descriptions. External source images and archives were outside the authorized browser scope, so the visual pass used the atlas only.",
+    "it": "Verifica indipendente in un solo passaggio sulla revisione indicata dopo la sua ultima elaborazione delle tessere. Ho decodificato i muri vettoriali a z16, assegnato ciascun identificativo stabile al distretto con la maggiore sovrapposizione dell’impronta tramite scripts/city-audit-inventory.py, poi escluso gli identificativi obbligatori, i muri collegati a eventi e le tipologie specialistiche prima di scegliere i primi dodici nell’ordine SHA-256 di auditPlan. Ho confrontato i muri selezionati agli indici 0, 0,5 e 1 e generato le schede featureCard in entrambe le lingue. Ho seguito gli eventi del dossier e del registro fino agli esiti dell’elaborazione, agli identificativi delle fonti, ai modelli in scena e alle geometrie locali. Ho misurato le intersezioni con le parti delle tessere prive di margine e controllato il repertorio sulle descrizioni nel repository. Le immagini e gli archivi esterni erano fuori dall’ambito autorizzato, perciò il riscontro visivo ha usato solo l’atlante."
+  },
+  "sample": {
+    "run": "castello/c1600/7eb2636d8b32868adbc471d2c1f1999437d4ce30",
+    "population": 2843,
+    "drawSize": 12,
+    "seed": "SHA-256 of JSON.stringify([areaId, eraId, run, id]) in auditPlan, first 12",
+    "attributeOrder": [
+      "position",
+      "footprint",
+      "height",
+      "roof",
+      "appearance",
+      "date"
+    ],
+    "tupleOrder": [
+      "firstSlot",
+      "lastSlot",
+      "evidenceId",
+      "wallHeightMetres"
+    ],
+    "score": {
+      "checked": 72,
+      "failed": 12,
+      "failureRate": 0.16666666666666666,
+      "recheckThreshold": 0.02
+    },
+    "scope": {
+      "en": "The score counts six attributes per ordinary wall. It counts the date reasoning gap once per wall. Detailed site, visual and editorial failures are additional to this score.",
+      "it": "Il conteggio comprende sei attributi per muro ordinario. La motivazione mancante sulla data conta una volta per muro. I difetti di dettaglio, visivi e di testo si aggiungono al conteggio."
+    },
+    "buildings": [
+      {
+        "id": "roof-epfl1808-6179-block-a84ee9e2feda41ff",
+        "anchor": [
+          12.354572,
+          45.430518
+        ],
+        "wallAt1500": [
+          [
+            0,
+            0,
+            "b12",
+            6.2
+          ]
+        ],
+        "wallAt1600": [
+          [
+            0.5,
+            1,
+            "b57",
+            9.3
+          ]
+        ],
+        "wallAt1729": [
+          [
+            0.5,
+            1,
+            "b57",
+            9.3
+          ]
+        ],
+        "gradeString": "CCCCCC",
+        "gradeStringEn": "CCCCCC",
+        "gradeStringIt": "CCCCCC",
+        "failedAttributes": [
+          "date"
+        ],
+        "sourceIdsByAttribute": {
+          "position": [
+            "cadastre-1808"
+          ],
+          "footprint": [
+            "cadastre-1808"
+          ],
+          "height": [
+            "gianighian-pavanini-housing",
+            "trincanato-housing"
+          ],
+          "roof": [
+            "cadastre-1808",
+            "gianighian-pavanini-housing",
+            "trincanato-housing"
+          ],
+          "appearance": [
+            "cadastre-1808",
+            "gianighian-pavanini-housing",
+            "trincanato-housing"
+          ],
+          "date": [
+            "c1729",
+            "cadastre-1808"
+          ]
+        }
+      },
+      {
+        "id": "roof-epfl1808-8981-block-1f81639b88ac5f38",
+        "anchor": [
+          12.341989,
+          45.438848
+        ],
+        "wallAt1500": [
+          [
+            0,
+            0,
+            "b13",
+            9.3
+          ]
+        ],
+        "wallAt1600": [
+          [
+            0.5,
+            1,
+            "b58",
+            12.4
+          ]
+        ],
+        "wallAt1729": [
+          [
+            0.5,
+            1,
+            "b58",
+            12.4
+          ]
+        ],
+        "gradeString": "CCCCCC",
+        "gradeStringEn": "CCCCCC",
+        "gradeStringIt": "CCCCCC",
+        "failedAttributes": [
+          "date"
+        ],
+        "sourceIdsByAttribute": {
+          "position": [
+            "cadastre-1808"
+          ],
+          "footprint": [
+            "cadastre-1808"
+          ],
+          "height": [
+            "cadastre-1808",
+            "gianighian-pavanini-housing",
+            "trincanato-housing"
+          ],
+          "roof": [
+            "cadastre-1808",
+            "gianighian-pavanini-housing",
+            "trincanato-housing"
+          ],
+          "appearance": [
+            "cadastre-1808",
+            "gianighian-pavanini-housing",
+            "trincanato-housing"
+          ],
+          "date": [
+            "c1729",
+            "cadastre-1808"
+          ]
+        }
+      },
+      {
+        "id": "roof-epfl1808-6298-block-a84ee9e2feda41ff",
+        "anchor": [
+          12.353152,
+          45.432098
+        ],
+        "wallAt1500": [
+          [
+            0,
+            0,
+            "b12",
+            6.2
+          ]
+        ],
+        "wallAt1600": [
+          [
+            0.5,
+            1,
+            "b57",
+            6.2
+          ]
+        ],
+        "wallAt1729": [
+          [
+            0.5,
+            1,
+            "b57",
+            6.2
+          ]
+        ],
+        "gradeString": "CCCCCC",
+        "gradeStringEn": "CCCCCC",
+        "gradeStringIt": "CCCCCC",
+        "failedAttributes": [
+          "date"
+        ],
+        "sourceIdsByAttribute": {
+          "position": [
+            "cadastre-1808"
+          ],
+          "footprint": [
+            "cadastre-1808"
+          ],
+          "height": [
+            "gianighian-pavanini-housing",
+            "trincanato-housing"
+          ],
+          "roof": [
+            "cadastre-1808",
+            "gianighian-pavanini-housing",
+            "trincanato-housing"
+          ],
+          "appearance": [
+            "cadastre-1808",
+            "gianighian-pavanini-housing",
+            "trincanato-housing"
+          ],
+          "date": [
+            "c1729",
+            "cadastre-1808"
+          ]
+        }
+      },
+      {
+        "id": "roof-epfl1808-6051-block-a2993a45a774d5bb",
+        "anchor": [
+          12.357559,
+          45.431094
+        ],
+        "wallAt1500": [
+          [
+            0,
+            0,
+            "b12",
+            6.2
+          ]
+        ],
+        "wallAt1600": [
+          [
+            0.5,
+            1,
+            "b57",
+            6.2
+          ]
+        ],
+        "wallAt1729": [
+          [
+            0.5,
+            1,
+            "b57",
+            6.2
+          ]
+        ],
+        "gradeString": "CCCCCC",
+        "gradeStringEn": "CCCCCC",
+        "gradeStringIt": "CCCCCC",
+        "failedAttributes": [
+          "date"
+        ],
+        "sourceIdsByAttribute": {
+          "position": [
+            "cadastre-1808"
+          ],
+          "footprint": [
+            "cadastre-1808"
+          ],
+          "height": [
+            "gianighian-pavanini-housing",
+            "trincanato-housing"
+          ],
+          "roof": [
+            "cadastre-1808",
+            "gianighian-pavanini-housing",
+            "trincanato-housing"
+          ],
+          "appearance": [
+            "cadastre-1808",
+            "gianighian-pavanini-housing",
+            "trincanato-housing"
+          ],
+          "date": [
+            "c1729",
+            "cadastre-1808"
+          ]
+        }
+      },
+      {
+        "id": "roof-epfl1808-10149-block-5fb2f78bc29fcb87",
+        "anchor": [
+          12.349489,
+          45.433493
+        ],
+        "wallAt1500": [
+          [
+            0,
+            0,
+            "b11",
+            6.2
+          ]
+        ],
+        "wallAt1600": [
+          [
+            0.5,
+            1,
+            "b56",
+            9.3
+          ]
+        ],
+        "wallAt1729": [
+          [
+            0.5,
+            1,
+            "b56",
+            9.3
+          ]
+        ],
+        "gradeString": "CCCCCC",
+        "gradeStringEn": "CCCCCC",
+        "gradeStringIt": "CCCCCC",
+        "failedAttributes": [
+          "date"
+        ],
+        "sourceIdsByAttribute": {
+          "position": [
+            "cadastre-1808"
+          ],
+          "footprint": [
+            "cadastre-1808"
+          ],
+          "height": [
+            "arpav-ctrn-edifici",
+            "gianighian-pavanini-housing",
+            "trincanato-housing"
+          ],
+          "roof": [
+            "cadastre-1808",
+            "gianighian-pavanini-housing",
+            "trincanato-housing"
+          ],
+          "appearance": [
+            "cadastre-1808",
+            "gianighian-pavanini-housing",
+            "trincanato-housing"
+          ],
+          "date": [
+            "c1729",
+            "cadastre-1808"
+          ]
+        }
+      },
+      {
+        "id": "roof-epfl1808-8810-way-4121-block-636d618103a6d789",
+        "anchor": [
+          12.343942,
+          45.435932
+        ],
+        "wallAt1500": [
+          [
+            0,
+            0,
+            "b12",
+            6.2
+          ]
+        ],
+        "wallAt1600": [
+          [
+            0.5,
+            1,
+            "b57",
+            6.2
+          ]
+        ],
+        "wallAt1729": [
+          [
+            0.5,
+            1,
+            "b57",
+            6.2
+          ]
+        ],
+        "gradeString": "CCCCCC",
+        "gradeStringEn": "CCCCCC",
+        "gradeStringIt": "CCCCCC",
+        "failedAttributes": [
+          "date"
+        ],
+        "sourceIdsByAttribute": {
+          "position": [
+            "cadastre-1808"
+          ],
+          "footprint": [
+            "cadastre-1808"
+          ],
+          "height": [
+            "gianighian-pavanini-housing",
+            "trincanato-housing"
+          ],
+          "roof": [
+            "cadastre-1808",
+            "gianighian-pavanini-housing",
+            "trincanato-housing"
+          ],
+          "appearance": [
+            "cadastre-1808",
+            "gianighian-pavanini-housing",
+            "trincanato-housing"
+          ],
+          "date": [
+            "c1729",
+            "cadastre-1808"
+          ]
+        }
+      },
+      {
+        "id": "roof-epfl1808-6279-block-a84ee9e2feda41ff",
+        "anchor": [
+          12.353472,
+          45.431662
+        ],
+        "wallAt1500": [
+          [
+            0,
+            0,
+            "b12",
+            6.2
+          ]
+        ],
+        "wallAt1600": [
+          [
+            0.5,
+            1,
+            "b57",
+            9.3
+          ]
+        ],
+        "wallAt1729": [
+          [
+            0.5,
+            1,
+            "b57",
+            9.3
+          ]
+        ],
+        "gradeString": "CCCCCC",
+        "gradeStringEn": "CCCCCC",
+        "gradeStringIt": "CCCCCC",
+        "failedAttributes": [
+          "date"
+        ],
+        "sourceIdsByAttribute": {
+          "position": [
+            "cadastre-1808"
+          ],
+          "footprint": [
+            "cadastre-1808"
+          ],
+          "height": [
+            "gianighian-pavanini-housing",
+            "trincanato-housing"
+          ],
+          "roof": [
+            "cadastre-1808",
+            "gianighian-pavanini-housing",
+            "trincanato-housing"
+          ],
+          "appearance": [
+            "cadastre-1808",
+            "gianighian-pavanini-housing",
+            "trincanato-housing"
+          ],
+          "date": [
+            "c1729",
+            "cadastre-1808"
+          ]
+        }
+      },
+      {
+        "id": "roof-epfl1808-7567-block-b3dea41e6974cf9b",
+        "anchor": [
+          12.33985,
+          45.437415
+        ],
+        "wallAt1500": [
+          [
+            0,
+            0,
+            "b12",
+            6.2
+          ]
+        ],
+        "wallAt1600": [
+          [
+            0.5,
+            1,
+            "b57",
+            6.2
+          ]
+        ],
+        "wallAt1729": [
+          [
+            0.5,
+            1,
+            "b57",
+            6.2
+          ]
+        ],
+        "gradeString": "CCCCCC",
+        "gradeStringEn": "CCCCCC",
+        "gradeStringIt": "CCCCCC",
+        "failedAttributes": [
+          "date"
+        ],
+        "sourceIdsByAttribute": {
+          "position": [
+            "cadastre-1808"
+          ],
+          "footprint": [
+            "cadastre-1808"
+          ],
+          "height": [
+            "gianighian-pavanini-housing",
+            "trincanato-housing"
+          ],
+          "roof": [
+            "cadastre-1808",
+            "gianighian-pavanini-housing",
+            "trincanato-housing"
+          ],
+          "appearance": [
+            "cadastre-1808",
+            "gianighian-pavanini-housing",
+            "trincanato-housing"
+          ],
+          "date": [
+            "c1729",
+            "cadastre-1808"
+          ]
+        }
+      },
+      {
+        "id": "roof-epfl1808-8688-block-4d97c0688aff7f63",
+        "anchor": [
+          12.342226,
+          45.436251
+        ],
+        "wallAt1500": [
+          [
+            0,
+            0,
+            "b11",
+            9.3
+          ]
+        ],
+        "wallAt1600": [
+          [
+            0.5,
+            1,
+            "b56",
+            12.4
+          ]
+        ],
+        "wallAt1729": [
+          [
+            0.5,
+            1,
+            "b56",
+            12.4
+          ]
+        ],
+        "gradeString": "CCCCCC",
+        "gradeStringEn": "CCCCCC",
+        "gradeStringIt": "CCCCCC",
+        "failedAttributes": [
+          "date"
+        ],
+        "sourceIdsByAttribute": {
+          "position": [
+            "cadastre-1808"
+          ],
+          "footprint": [
+            "cadastre-1808"
+          ],
+          "height": [
+            "arpav-ctrn-edifici",
+            "gianighian-pavanini-housing",
+            "trincanato-housing"
+          ],
+          "roof": [
+            "cadastre-1808",
+            "gianighian-pavanini-housing",
+            "trincanato-housing"
+          ],
+          "appearance": [
+            "cadastre-1808",
+            "gianighian-pavanini-housing",
+            "trincanato-housing"
+          ],
+          "date": [
+            "c1729",
+            "cadastre-1808"
+          ]
+        }
+      },
+      {
+        "id": "roof-epfl1808-9871-block-fc0b20c45e6aa2ad",
+        "anchor": [
+          12.347631,
+          45.437093
+        ],
+        "wallAt1500": [
+          [
+            0,
+            0,
+            "b12",
+            6.2
+          ]
+        ],
+        "wallAt1600": [
+          [
+            0.5,
+            1,
+            "b57",
+            9.3
+          ]
+        ],
+        "wallAt1729": [
+          [
+            0.5,
+            1,
+            "b57",
+            9.3
+          ]
+        ],
+        "gradeString": "CCCCCC",
+        "gradeStringEn": "CCCCCC",
+        "gradeStringIt": "CCCCCC",
+        "failedAttributes": [
+          "date"
+        ],
+        "sourceIdsByAttribute": {
+          "position": [
+            "cadastre-1808"
+          ],
+          "footprint": [
+            "cadastre-1808"
+          ],
+          "height": [
+            "gianighian-pavanini-housing",
+            "trincanato-housing"
+          ],
+          "roof": [
+            "cadastre-1808",
+            "gianighian-pavanini-housing",
+            "trincanato-housing"
+          ],
+          "appearance": [
+            "cadastre-1808",
+            "gianighian-pavanini-housing",
+            "trincanato-housing"
+          ],
+          "date": [
+            "c1729",
+            "cadastre-1808"
+          ]
+        }
+      },
+      {
+        "id": "roof-epfl1808-7457-block-eacd7be8f8c80e87",
+        "anchor": [
+          12.341679,
+          45.435855
+        ],
+        "wallAt1500": [
+          [
+            0,
+            0,
+            "b11",
+            9.3
+          ]
+        ],
+        "wallAt1600": [
+          [
+            0.5,
+            1,
+            "b56",
+            12.4
+          ]
+        ],
+        "wallAt1729": [
+          [
+            0.5,
+            1,
+            "b56",
+            12.4
+          ]
+        ],
+        "gradeString": "CCCCCC",
+        "gradeStringEn": "CCCCCC",
+        "gradeStringIt": "CCCCCC",
+        "failedAttributes": [
+          "date"
+        ],
+        "sourceIdsByAttribute": {
+          "position": [
+            "cadastre-1808"
+          ],
+          "footprint": [
+            "cadastre-1808"
+          ],
+          "height": [
+            "arpav-ctrn-edifici",
+            "gianighian-pavanini-housing",
+            "trincanato-housing"
+          ],
+          "roof": [
+            "cadastre-1808",
+            "gianighian-pavanini-housing",
+            "trincanato-housing"
+          ],
+          "appearance": [
+            "cadastre-1808",
+            "gianighian-pavanini-housing",
+            "trincanato-housing"
+          ],
+          "date": [
+            "c1729",
+            "cadastre-1808"
+          ]
+        }
+      },
+      {
+        "id": "roof-epfl1808-7546-block-fef56665703d8332",
+        "anchor": [
+          12.34009,
+          45.436928
+        ],
+        "wallAt1500": [
+          [
+            0,
+            0,
+            "b11",
+            12.4
+          ]
+        ],
+        "wallAt1600": [
+          [
+            0.5,
+            1,
+            "b56",
+            15.5
+          ]
+        ],
+        "wallAt1729": [
+          [
+            0.5,
+            1,
+            "b56",
+            15.5
+          ]
+        ],
+        "gradeString": "CCCCCC",
+        "gradeStringEn": "CCCCCC",
+        "gradeStringIt": "CCCCCC",
+        "failedAttributes": [
+          "date"
+        ],
+        "sourceIdsByAttribute": {
+          "position": [
+            "cadastre-1808"
+          ],
+          "footprint": [
+            "cadastre-1808"
+          ],
+          "height": [
+            "arpav-ctrn-edifici",
+            "gianighian-pavanini-housing",
+            "trincanato-housing"
+          ],
+          "roof": [
+            "cadastre-1808",
+            "gianighian-pavanini-housing",
+            "trincanato-housing"
+          ],
+          "appearance": [
+            "cadastre-1808",
+            "gianighian-pavanini-housing",
+            "trincanato-housing"
+          ],
+          "date": [
+            "c1729",
+            "cadastre-1808"
+          ]
+        }
+      }
+    ]
+  },
+  "checked": {
+    "detailedSites": [
+      {
+        "id": "arsenale",
+        "result": "pass-gateway",
+        "note": "Porta Magna, two crenellated water-gate towers and the post-1571 roof monument stand. The 1680s lions/forecourt changes and both later crossing models are withheld. Tassini and Treccani establish the sequence, de’ Barbari identifies the older ensemble, and the model keeps dimensions at C.",
+        "renderedLandmark": true,
+        "gradesAndSources": {
+          "position": {
+            "grade": "C",
+            "sourceIds": [
+              "arsenale-osm",
+              "c1600"
+            ]
+          },
+          "footprint": {
+            "grade": "C",
+            "sourceIds": [
+              "arsenale-osm",
+              "arsenale-gates"
+            ]
+          },
+          "height": {
+            "grade": "C",
+            "sourceIds": [
+              "arsenale-gates"
+            ]
+          },
+          "roof": {
+            "grade": "C",
+            "sourceIds": [
+              "arsenale-gates"
+            ]
+          },
+          "appearance": {
+            "grade": "C",
+            "sourceIds": [
+              "arsenale-gates"
+            ]
+          },
+          "date": {
+            "grade": "C",
+            "sourceIds": [
+              "1500",
+              "arsenale-gates",
+              "arsenale-lions",
+              "arsenale-1579",
+              "arsenale-carlevarijs-bridge",
+              "arsenale-canaletto",
+              "arsenale-canaletto-painting",
+              "arsenale-carlevarijs",
+              "1846",
+              "arsenale-paoletti",
+              "arsenale-ponti",
+              "arsenale-photochrom",
+              "arsenale-naya",
+              "arsenale-cotterill",
+              "arsenale-baedeker",
+              "arsenale-1980",
+              "mase-orthophoto-1994-1998",
+              "arsenale-outer-photo",
+              "arsenale-inner-photo",
+              "arsenale-outer-osm",
+              "arsenale-inner-osm",
+              "arsenale-inner-gate-photo",
+              "arsenale-miozzi",
+              "c1600"
+            ]
+          }
+        }
+      },
+      {
+        "id": "corderie",
+        "result": "pass-presence",
+        "note": "The long EPFL unit roof-epfl1808-15821-block-78919b54f795e260 covers the registered ropewalk footprint at 0.5. It is absent at slot 0. The 315 m 1579–1583 range is supported by the Tana account citing the façade inscription. Height and roof are inferred proxies.",
+        "gradesAndSources": {}
+      },
+      {
+        "id": "san-lorenzo-rebuilt-site-c1600",
+        "result": "pass",
+        "note": "The 1592–1602 works are located on the modern outline, with N for the absent mass, roof and appearance. The close view shows an open church site. The wall sliver on the modern outline is about 0.4%.",
+        "gradesAndSources": {
+          "position": {
+            "grade": "C",
+            "sourceIds": [
+              "cadastre-1808",
+              "period-city-event-san-lorenzo-rebuilt"
+            ]
+          },
+          "footprint": {
+            "grade": "C",
+            "sourceIds": [
+              "cadastre-1808",
+              "period-city-event-san-lorenzo-rebuilt"
+            ]
+          },
+          "height": {
+            "grade": "N",
+            "sourceIds": [
+              "cadastre-1808",
+              "period-city-event-san-lorenzo-rebuilt"
+            ]
+          },
+          "roof": {
+            "grade": "N",
+            "sourceIds": [
+              "cadastre-1808",
+              "period-city-event-san-lorenzo-rebuilt"
+            ]
+          },
+          "appearance": {
+            "grade": "N",
+            "sourceIds": [
+              "cadastre-1808",
+              "period-city-event-san-lorenzo-rebuilt"
+            ]
+          },
+          "date": {
+            "grade": "C",
+            "sourceIds": [
+              "cadastre-1808",
+              "period-city-event-san-lorenzo-rebuilt"
+            ]
+          }
+        }
+      },
+      {
+        "id": "san-pietro-di-castello-rebuilt-site-c1600",
+        "result": "pass",
+        "note": "The 1596–1619 church is a locator on the present outline. The close view shows the church site open with a separate standing campanile. The wall sliver on the modern outline is about 0.5%.",
+        "gradesAndSources": {
+          "position": {
+            "grade": "C",
+            "sourceIds": [
+              "cadastre-1808",
+              "period-city-event-san-pietro-di-castello-rebuilt"
+            ]
+          },
+          "footprint": {
+            "grade": "C",
+            "sourceIds": [
+              "cadastre-1808",
+              "period-city-event-san-pietro-di-castello-rebuilt"
+            ]
+          },
+          "height": {
+            "grade": "N",
+            "sourceIds": [
+              "cadastre-1808",
+              "period-city-event-san-pietro-di-castello-rebuilt"
+            ]
+          },
+          "roof": {
+            "grade": "N",
+            "sourceIds": [
+              "cadastre-1808",
+              "period-city-event-san-pietro-di-castello-rebuilt"
+            ]
+          },
+          "appearance": {
+            "grade": "N",
+            "sourceIds": [
+              "cadastre-1808",
+              "period-city-event-san-pietro-di-castello-rebuilt"
+            ]
+          },
+          "date": {
+            "grade": "C",
+            "sourceIds": [
+              "cadastre-1808",
+              "period-city-event-san-pietro-di-castello-rebuilt"
+            ]
+          }
+        }
+      },
+      {
+        "id": "prigioni-nuove-built-site-c1600",
+        "result": "pass",
+        "note": "The 1589–1614 works are located on EPFL parcel 15796. The finished prison has zero wall coverage there at slot 0.5, versus 87.7% in the two input scenes. The Bridge of Sighs is absent.",
+        "gradesAndSources": {
+          "position": {
+            "grade": "C",
+            "sourceIds": [
+              "cadastre-1808",
+              "period-city-event-prigioni-nuove-built",
+              "period-city-event-prigioni-nuove-built-source-2"
+            ]
+          },
+          "footprint": {
+            "grade": "C",
+            "sourceIds": [
+              "cadastre-1808",
+              "period-city-event-prigioni-nuove-built",
+              "period-city-event-prigioni-nuove-built-source-2"
+            ]
+          },
+          "height": {
+            "grade": "N",
+            "sourceIds": [
+              "cadastre-1808",
+              "period-city-event-prigioni-nuove-built",
+              "period-city-event-prigioni-nuove-built-source-2"
+            ]
+          },
+          "roof": {
+            "grade": "N",
+            "sourceIds": [
+              "cadastre-1808",
+              "period-city-event-prigioni-nuove-built",
+              "period-city-event-prigioni-nuove-built-source-2"
+            ]
+          },
+          "appearance": {
+            "grade": "N",
+            "sourceIds": [
+              "cadastre-1808",
+              "period-city-event-prigioni-nuove-built",
+              "period-city-event-prigioni-nuove-built-source-2"
+            ]
+          },
+          "date": {
+            "grade": "C",
+            "sourceIds": [
+              "cadastre-1808",
+              "period-city-event-prigioni-nuove-built",
+              "period-city-event-prigioni-nuove-built-source-2"
+            ]
+          }
+        }
+      },
+      {
+        "id": "santa-maria-della-fava-rebuilt",
+        "result": "pass-reversion",
+        "note": "The 1705–1715 church footprint has about 0.3% wall coverage at 0.5, versus 78.5% at 1. The old chapel remains undrawn because Corner locates it in front without providing an outline.",
+        "gradesAndSources": {}
+      },
+      {
+        "id": "santa-maria-formosa-campanile-built",
+        "result": "pass-reversion",
+        "note": "The 1611–1688 tower footprint has about 0.6% wall coverage at 0.5, versus 99.1% at 1. The three wells remain on open ground.",
+        "gradesAndSources": {}
+      },
+      {
+        "id": "sant-antonin-rebuilt",
+        "result": "pass-reversion",
+        "note": "Five linked wall IDs carry from 1500 to 0.5. The area remains visibly joined to the surrounding city, with the church shown by the existing proxy. Corner and the event note document the later rebuild rather than the earlier roof.",
+        "gradesAndSources": {}
+      },
+      {
+        "id": "eastern-castello-before-gardens",
+        "result": "pass",
+        "note": "Open water at the later gardens and modern Sant’Elena reclamation is active. The historic monastery islet remains land. These date bounds agree with the 1500 depiction and the later reclamation sequence.",
+        "gradesAndSources": {
+          "position": {
+            "grade": "C",
+            "sourceIds": [
+              "c1729",
+              "1846"
+            ]
+          },
+          "footprint": {
+            "grade": "C",
+            "sourceIds": [
+              "c1729",
+              "1846"
+            ]
+          },
+          "height": {
+            "grade": "C",
+            "sourceIds": [
+              "c1729",
+              "1846"
+            ]
+          },
+          "roof": {
+            "grade": "N",
+            "sourceIds": [
+              "c1729",
+              "1846"
+            ]
+          },
+          "appearance": {
+            "grade": "C",
+            "sourceIds": [
+              "c1729",
+              "1846"
+            ]
+          },
+          "date": {
+            "grade": "C",
+            "sourceIds": [
+              "c1729",
+              "1846"
+            ]
+          }
+        }
+      }
+    ],
+    "coverageFeatures": [
+      "arsenale",
+      "rielo-del-forner-fill-before",
+      "rio-de-sant-isepo-fill-before",
+      "via-eugenia-fill-before",
+      "prigioni-nuove-built-site-c1600",
+      "san-lorenzo-rebuilt-site-c1600",
+      "san-pietro-di-castello-rebuilt-site-c1600",
+      "santelena-modern-reclamation",
+      "historic-santelena-islet",
+      "eastern-castello-before-gardens",
+      "arsenale-basin-divider",
+      "arsenale-before-dry-docks-c1729",
+      "arsenale-darsena-channels",
+      "rio-de-castelo"
+    ],
+    "packetChanges": [
+      {
+        "id": "prigioni-nuove",
+        "earliest": 1589,
+        "latest": 1614,
+        "stateAt1600": "under-construction",
+        "dateGrade": "C",
+        "sourceIds": [
+          "mic-prigioni"
+        ]
+      },
+      {
+        "id": "arsenale-novissimo",
+        "earliest": 1527,
+        "latest": null,
+        "stateAt1600": "complete",
+        "dateGrade": "C",
+        "sourceIds": [
+          "vm-novissimo",
+          "vm-novissimetta"
+        ]
+      },
+      {
+        "id": "gaggiandre",
+        "earliest": 1568,
+        "latest": 1573,
+        "stateAt1600": "complete",
+        "dateGrade": "C",
+        "sourceIds": [
+          "vtf-arsenale"
+        ]
+      },
+      {
+        "id": "corderie",
+        "earliest": 1579,
+        "latest": 1583,
+        "stateAt1600": "complete",
+        "dateGrade": "C",
+        "sourceIds": [
+          "vm-tana"
+        ]
+      },
+      {
+        "id": "san-francesco-della-vigna",
+        "earliest": 1534,
+        "latest": 1582,
+        "stateAt1600": "complete",
+        "dateGrade": "C",
+        "sourceIds": [
+          "events"
+        ]
+      },
+      {
+        "id": "san-pietro-di-castello",
+        "earliest": 1596,
+        "latest": 1619,
+        "stateAt1600": "under-construction",
+        "dateGrade": "C",
+        "sourceIds": [
+          "events"
+        ]
+      },
+      {
+        "id": "san-lorenzo",
+        "earliest": 1592,
+        "latest": 1602,
+        "stateAt1600": "under-construction",
+        "dateGrade": "C",
+        "sourceIds": [
+          "events"
+        ]
+      },
+      {
+        "id": "san-giorgio-dei-greci",
+        "earliest": 1539,
+        "latest": 1577,
+        "stateAt1600": "complete",
+        "dateGrade": "C",
+        "sourceIds": [
+          "events"
+        ]
+      },
+      {
+        "id": "fondamente-nove-quay",
+        "earliest": 1588,
+        "latest": 1607,
+        "stateAt1600": "under-construction",
+        "dateGrade": "B",
+        "sourceIds": [
+          "events"
+        ]
+      },
+      {
+        "id": "fondamente-nove-sacche",
+        "earliest": 1588,
+        "latest": 1641,
+        "stateAt1600": "partly-filled",
+        "dateGrade": "B",
+        "sourceIds": [
+          "events"
+        ]
+      }
+    ],
+    "datedEvents": [
+      {
+        "id": "arsenale-novissimo-slips-built",
+        "years": [
+          1527,
+          1729
+        ],
+        "grade": "C",
+        "treatment": "after",
+        "sources": [
+          "veneziamuseo.it, Arsenal novissimo",
+          "veneziamuseo.it, Tesoni de novissimetta"
+        ],
+        "linkedWallCounts1500_c1600_c1729": [
+          0,
+          0,
+          0
+        ],
+        "surfaceIds": []
+      },
+      {
+        "id": "fondamente-nove-quay",
+        "years": [
+          1588,
+          1607
+        ],
+        "grade": "B",
+        "treatment": "after",
+        "sources": [
+          "Terminazione of the Savi ed esecutori alle acque, 23 February 1589 more veneto (1590): ASVe, Savi ed esecutori alle acque, reg. 347, cc. 4v–5r",
+          "Elena Svalduz, “Atorno questa nostra città”: dai marginamenti cinquecenteschi alle Fondamente Nuove, Insula Quaderni 17",
+          "Ludovica Galeazzo, «Dalli Crosechieri fino alla Misericordia». La terza tranche delle Fondamente Nuove, Ateneo Veneto CCVI, 18/II (2019)",
+          "Wikipedia (it), Fondamente Nove"
+        ],
+        "linkedWallCounts1500_c1600_c1729": [
+          0,
+          0,
+          0
+        ],
+        "surfaceIds": []
+      },
+      {
+        "id": "fondamente-nove-sacche-filled",
+        "years": [
+          1588,
+          1641
+        ],
+        "grade": "B",
+        "treatment": "site",
+        "sources": [
+          "Land sales of the Savi ed esecutori alle acque: ASVe, SEA, reg. 347, c. 23r (24 June 1593); reg. 323, cc. 22r–23v (30 August 1595) to cc. 135v–136v (8 July 1641)",
+          "Ludovica Galeazzo, «Dalli Crosechieri fino alla Misericordia». La terza tranche delle Fondamente Nuove, Ateneo Veneto CCVI, 18/II (2019)",
+          "Elena Svalduz, “Atorno questa nostra città”: dai marginamenti cinquecenteschi alle Fondamente Nuove, Insula Quaderni 17"
+        ],
+        "linkedWallCounts1500_c1600_c1729": [
+          0,
+          0,
+          0
+        ],
+        "surfaceIds": [
+          "fondamente-nove-sacche-filled-site-c1600"
+        ],
+        "wallCoverPerCent1500_c1600_c1729": [
+          0,
+          0.9,
+          24.4
+        ],
+        "representativeActiveWallIds": [
+          "roof-epfl1808-11137-block-e6c441ab5accc585",
+          "roof-epfl1808-8387-block-f69dfdd1096a50f1",
+          "roof-epfl1808-11133-block-530e4796b5828514",
+          "roof-epfl1808-9116-block-e62479f650889e81",
+          "roof-epfl1808-8211-block-656a15ca05567560"
+        ]
+      },
+      {
+        "id": "ospedaletto-church-built",
+        "years": [
+          1575,
+          1575
+        ],
+        "grade": "C",
+        "treatment": "after",
+        "sources": [
+          "Wikipedia (it), Chiesa dell'Ospedaletto"
+        ],
+        "linkedWallCounts1500_c1600_c1729": [
+          0,
+          0,
+          0
+        ],
+        "surfaceIds": [],
+        "wallCoverPerCent1500_c1600_c1729": [
+          0.2,
+          82.1,
+          82.1
+        ],
+        "representativeActiveWallIds": [
+          "osm-19270230-6755f1b49add9b8c",
+          "osm-4492680980-0a4ffebbfb020eaa"
+        ]
+      },
+      {
+        "id": "prigioni-nuove-built",
+        "years": [
+          1589,
+          1614
+        ],
+        "grade": "C",
+        "treatment": "site",
+        "sources": [
+          "Ministero della cultura, Palazzo delle prigioni",
+          "MUVE, Palazzo Ducale, Le Prigioni"
+        ],
+        "linkedWallCounts1500_c1600_c1729": [
+          0,
+          0,
+          0
+        ],
+        "surfaceIds": [
+          "prigioni-nuove-built-site-c1600"
+        ],
+        "wallCoverPerCent1500_c1600_c1729": [
+          87.7,
+          0,
+          87.7
+        ],
+        "representativeActiveWallIds": []
+      },
+      {
+        "id": "san-francesco-della-vigna-campanile-built",
+        "years": [
+          1543,
+          1581
+        ],
+        "grade": "C",
+        "treatment": "after",
+        "sources": [
+          "Wikipedia (it), Chiesa di San Francesco della Vigna"
+        ],
+        "linkedWallCounts1500_c1600_c1729": [
+          1,
+          0,
+          0
+        ],
+        "surfaceIds": [],
+        "wallCoverPerCent1500_c1600_c1729": [
+          63.1,
+          63.1,
+          63.1
+        ],
+        "representativeActiveWallIds": [
+          "osm-8148715072-00bd6c47ff5b96f4"
+        ]
+      },
+      {
+        "id": "san-francesco-della-vigna-rebuilt",
+        "years": [
+          1534,
+          1582
+        ],
+        "grade": "C",
+        "treatment": "after",
+        "sources": [
+          "Wikipedia (it), Chiesa di San Francesco della Vigna",
+          "Flaminio Corner, Notizie storiche delle chiese e monasteri di Venezia, e di Torcello (Padua, 1758), p. 80"
+        ],
+        "linkedWallCounts1500_c1600_c1729": [
+          5,
+          0,
+          0
+        ],
+        "surfaceIds": [],
+        "wallCoverPerCent1500_c1600_c1729": [
+          92.2,
+          92.2,
+          92.2
+        ],
+        "representativeActiveWallIds": [
+          "osm-19270180-05d198e5baca1903",
+          "osm-20658830-9ee7c5e5dddcbdc8",
+          "osm-20717560-6f1ee1e060f70ed5",
+          "osm-8148715072-00bd6c47ff5b96f4",
+          "osm-66393180-2fd0bdf890b6ba8a"
+        ]
+      },
+      {
+        "id": "san-francesco-di-paola-rebuilt",
+        "years": [
+          1588,
+          1604
+        ],
+        "grade": "C",
+        "treatment": "after",
+        "sources": [
+          "Wikipedia (it), Chiesa di San Francesco di Paola (Venezia)",
+          "Flaminio Corner, Notizie storiche delle chiese e monasteri di Venezia, e di Torcello (Padua, 1758), p. 77",
+          "Francesco Sansovino, Venetia città nobilissima et singolare, enlarged by Giovanni Stringa (Venezia, 1604), Lib. II, c. 114r"
+        ],
+        "linkedWallCounts1500_c1600_c1729": [
+          3,
+          0,
+          0
+        ],
+        "surfaceIds": [],
+        "wallCoverPerCent1500_c1600_c1729": [
+          97.9,
+          97.9,
+          97.9
+        ],
+        "representativeActiveWallIds": [
+          "osm-8201913272-c7f36ff22039708b",
+          "osm-4101059602-c39ff7ebe8f23baa"
+        ]
+      },
+      {
+        "id": "san-giorgio-dei-greci-built",
+        "years": [
+          1539,
+          1577
+        ],
+        "grade": "C",
+        "treatment": "after",
+        "sources": [
+          "Wikipedia (it), Chiesa di San Giorgio dei Greci"
+        ],
+        "linkedWallCounts1500_c1600_c1729": [
+          0,
+          0,
+          0
+        ],
+        "surfaceIds": [],
+        "wallCoverPerCent1500_c1600_c1729": [
+          0,
+          89.4,
+          89.4
+        ],
+        "representativeActiveWallIds": [
+          "osm-1388008450-59c22f88965268a4",
+          "osm-8146217882-06325432c85e1012"
+        ]
+      },
+      {
+        "id": "san-giovanni-di-malta-rebuilt",
+        "years": [
+          1565,
+          1565
+        ],
+        "grade": "C",
+        "treatment": "after",
+        "sources": [
+          "Wikipedia (it), Chiesa di San Giovanni di Malta (Venezia)"
+        ],
+        "linkedWallCounts1500_c1600_c1729": [
+          2,
+          0,
+          0
+        ],
+        "surfaceIds": [],
+        "wallCoverPerCent1500_c1600_c1729": [
+          89.7,
+          89.7,
+          89.7
+        ],
+        "representativeActiveWallIds": [
+          "osm-23733090-e6df7a7a871ea99b",
+          "roof-epfl1808-9589-block-27406854f5eaa240",
+          "roof-epfl1808-9588-block-27406854f5eaa240"
+        ]
+      },
+      {
+        "id": "san-giovanni-in-bragora-rebuilt",
+        "years": [
+          1475,
+          1505
+        ],
+        "grade": "C",
+        "treatment": "after",
+        "sources": [
+          "Wikipedia (it), Chiesa di San Giovanni in Bragora",
+          "Flaminio Corner, Notizie storiche delle chiese e monasteri di Venezia, e di Torcello (Padua, 1758), p. 29"
+        ],
+        "linkedWallCounts1500_c1600_c1729": [
+          6,
+          0,
+          0
+        ],
+        "surfaceIds": [],
+        "wallCoverPerCent1500_c1600_c1729": [
+          91.4,
+          91.4,
+          91.4
+        ],
+        "representativeActiveWallIds": [
+          "osm-23733090-3425befb6244493d",
+          "osm-19269990-145fcf2e24038fb4",
+          "osm-19269990-82220044770e4996",
+          "osm-1388003650-6d4bc59b3a524acc",
+          "osm-21069800-541e9bfcce813cd4"
+        ]
+      },
+      {
+        "id": "san-giuseppe-di-castello-built",
+        "years": [
+          1512,
+          1525
+        ],
+        "grade": "C",
+        "treatment": "after",
+        "sources": [
+          "Wikipedia (it), Chiesa di San Giuseppe di Castello"
+        ],
+        "linkedWallCounts1500_c1600_c1729": [
+          0,
+          0,
+          0
+        ],
+        "surfaceIds": [],
+        "wallCoverPerCent1500_c1600_c1729": [
+          0,
+          91.6,
+          91.6
+        ],
+        "representativeActiveWallIds": [
+          "osm-8147499120-a7a9c09287ac1c6b",
+          "osm-8201732432-fd9e7b935c08c65e",
+          "osm-8147499090-531b1177c8f62fe5",
+          "osm-8201732422-076d2bbf557a21c6"
+        ]
+      },
+      {
+        "id": "san-lorenzo-rebuilt",
+        "years": [
+          1592,
+          1602
+        ],
+        "grade": "C",
+        "treatment": "site",
+        "sources": [
+          "Wikipedia (it), Chiesa di San Lorenzo (Venezia)"
+        ],
+        "linkedWallCounts1500_c1600_c1729": [
+          1,
+          0,
+          0
+        ],
+        "surfaceIds": [
+          "san-lorenzo-rebuilt-site-c1600"
+        ],
+        "wallCoverPerCent1500_c1600_c1729": [
+          99.3,
+          0.4,
+          99.3
+        ],
+        "representativeActiveWallIds": []
+      },
+      {
+        "id": "san-martino-castello-rebuilt",
+        "years": [
+          1546,
+          1546
+        ],
+        "grade": "C",
+        "treatment": "after",
+        "sources": [
+          "Wikipedia (it), Chiesa di San Martino (Venezia, Castello)"
+        ],
+        "linkedWallCounts1500_c1600_c1729": [
+          8,
+          0,
+          0
+        ],
+        "surfaceIds": [],
+        "wallCoverPerCent1500_c1600_c1729": [
+          89.2,
+          89.2,
+          89.2
+        ],
+        "representativeActiveWallIds": [
+          "osm-20658830-73ddcff09fdc446c",
+          "osm-8147499120-57df836c1b4c2155",
+          "roof-epfl1808-15783-block-bf72548c46960f87",
+          "roof-epfl1808-15784-block-bf72548c46960f87",
+          "osm-8147499130-f7b744903fc020af"
+        ]
+      },
+      {
+        "id": "san-pietro-di-castello-rebuilt",
+        "years": [
+          1596,
+          1619
+        ],
+        "grade": "C",
+        "treatment": "site",
+        "sources": [
+          "Wikipedia (it), Basilica di San Pietro di Castello"
+        ],
+        "linkedWallCounts1500_c1600_c1729": [
+          13,
+          0,
+          0
+        ],
+        "surfaceIds": [
+          "san-pietro-di-castello-rebuilt-site-c1600"
+        ],
+        "wallCoverPerCent1500_c1600_c1729": [
+          89.4,
+          0.5,
+          89.4
+        ],
+        "representativeActiveWallIds": []
+      },
+      {
+        "id": "sant-antonin-rebuilt",
+        "years": [
+          1650,
+          1680
+        ],
+        "grade": "B",
+        "treatment": "revert",
+        "sources": [
+          "Wikipedia (it), Chiesa di Sant'Antonin",
+          "Flaminio Corner, Notizie storiche delle chiese e monasteri di Venezia, e di Torcello (Padua, 1758), pp. 33–34",
+          "Pietro Selvatico and Vincenzo Lazari, Guida di Venezia e delle isole circonvicine (Venezia, 1852), p. 100"
+        ],
+        "linkedWallCounts1500_c1600_c1729": [
+          5,
+          5,
+          0
+        ],
+        "surfaceIds": [],
+        "wallCoverPerCent1500_c1600_c1729": [
+          86.3,
+          86.3,
+          86.3
+        ],
+        "representativeActiveWallIds": [
+          "osm-8146268370-0d807a15524e6f1a",
+          "roof-epfl1808-9537-block-c9d881116028f070",
+          "roof-epfl1808-15774-way-3666-block-c9d881116028f070",
+          "osm-8146268370-efcb2c4c6a788de1",
+          "roof-epfl1808-9536-block-c9d881116028f070"
+        ]
+      },
+      {
+        "id": "santa-maria-della-fava-rebuilt",
+        "years": [
+          1705,
+          1715
+        ],
+        "grade": "C",
+        "treatment": "revert",
+        "sources": [
+          "Wikipedia (it), Chiesa di Santa Maria della Fava",
+          "Flaminio Corner, Notizie storiche delle chiese e monasteri di Venezia, e di Torcello (Padua, 1758), pp. 90–92",
+          "Cesare Augusto Levi, I campanili di Venezia (Venice, 1890), §105, p. 74"
+        ],
+        "linkedWallCounts1500_c1600_c1729": [
+          0,
+          0,
+          3
+        ],
+        "surfaceIds": [],
+        "wallCoverPerCent1500_c1600_c1729": [
+          0.1,
+          0.3,
+          78.5
+        ],
+        "representativeActiveWallIds": []
+      },
+      {
+        "id": "santa-maria-formosa-campanile-built",
+        "years": [
+          1611,
+          1688
+        ],
+        "grade": "C",
+        "treatment": "revert",
+        "sources": [
+          "Wikipedia (it), Chiesa di Santa Maria Formosa"
+        ],
+        "linkedWallCounts1500_c1600_c1729": [
+          0,
+          0,
+          0
+        ],
+        "surfaceIds": [],
+        "wallCoverPerCent1500_c1600_c1729": [
+          0.1,
+          0.6,
+          99.1
+        ],
+        "representativeActiveWallIds": []
+      },
+      {
+        "id": "scuola-dalmata-seat-built",
+        "years": [
+          1501,
+          1552
+        ],
+        "grade": "C",
+        "treatment": "after",
+        "sources": [
+          "Wikipedia (it), Scuola di San Giorgio degli Schiavoni"
+        ],
+        "linkedWallCounts1500_c1600_c1729": [
+          0,
+          0,
+          0
+        ],
+        "surfaceIds": [],
+        "wallCoverPerCent1500_c1600_c1729": [
+          0,
+          73.5,
+          73.5
+        ],
+        "representativeActiveWallIds": [
+          "roof-epfl1808-15773-block-27406854f5eaa240",
+          "roof-epfl1808-9587-block-27406854f5eaa240"
+        ]
+      },
+      {
+        "id": "sant-antonin-campanile-completed",
+        "years": [
+          1750,
+          1750
+        ],
+        "grade": "C",
+        "treatment": "edition bounds in events.json",
+        "sources": [
+          "Wikipedia (it), Chiesa di Sant'Antonin",
+          "Cesare Augusto Levi, I campanili di Venezia (Venice, 1890), § 11, p. 17"
+        ]
+      },
+      {
+        "id": "via-eugenia-fill",
+        "years": [
+          1807,
+          1809
+        ],
+        "grade": "B",
+        "treatment": "edition bounds in events.json",
+        "sources": [
+          "Royal decree of 7 December 1807, n. 261, launching the gardens and their access road",
+          "Conoscere Venezia, Rio Terà Garibaldi o Via Garibaldi",
+          "Conoscere Venezia, Elenco dei rio terà (canali interrati) esistenti a Venezia",
+          "Wikipedia (it), Rio terà, chronological list of fills"
+        ]
+      },
+      {
+        "id": "rielo-del-forner-fill",
+        "years": [
+          1812,
+          1844
+        ],
+        "grade": "C",
+        "treatment": "edition bounds in events.json",
+        "sources": [
+          "Napoleonic cadastre of 1808, vector edition by EPFL (di Lenardo et al.), pinned commit 15dafe2",
+          "Conoscere Venezia, Elenco dei rio terà (canali interrati) esistenti a Venezia",
+          "Wikipedia (it), Rio terà, chronological list of fills"
+        ]
+      },
+      {
+        "id": "rio-de-sant-isepo-fill",
+        "years": [
+          1807,
+          1811
+        ],
+        "grade": "C",
+        "treatment": "edition bounds in events.json",
+        "sources": [
+          "Conoscere Venezia, Elenco dei rio terà (canali interrati) esistenti a Venezia",
+          "Wikipedia (it), Rio terà, chronological list of fills"
+        ]
+      }
+    ],
+    "sourceRegister": {
+      "packetChanges": 36,
+      "sourceImages": [
+        {
+          "id": "scolari-venetia",
+          "date": "1603–1655 (museum)",
+          "recommended": true
+        },
+        {
+          "id": "arzenti-view",
+          "date": "1620–1630",
+          "recommended": false
+        },
+        {
+          "id": "franco-venetia",
+          "date": "Impression 1640–1660 (fifth of seven states); prototype 1597",
+          "recommended": false
+        },
+        {
+          "id": "salvioni-1597",
+          "date": "1597",
+          "recommended": false
+        },
+        {
+          "id": "merian-1636",
+          "date": "1636",
+          "recommended": false
+        }
+      ],
+      "datedComparison": {
+        "en": "Scolari RP-P-1952-235 is a comparison of a state after 1631 based on the atlas’s documented reading of the Salute dome, San Giorgio façade and continuous Procuratie Nuove. Arzenti is a schematic colour comparison of 1620–1630. A later depiction needs independent dating of the depicted state to earn B for this edition.",
+        "it": "Scolari RP-P-1952-235 è un confronto con uno stato posteriore al 1631 secondo la lettura documentata della cupola della Salute, della facciata di San Giorgio e delle Procuratie Nuove continue. Arzenti è un confronto cromatico schematico del 1620–1630. Una veduta più tarda richiede una datazione indipendente dello stato raffigurato per ottenere B in questa edizione."
+      },
+      "newEvents": [
+        {
+          "id": "loggetta-built",
+          "years": [
+            1537,
+            1549
+          ],
+          "dateGrade": "C",
+          "primaryRecord": null,
+          "primaryRecordMissing": "Primary record not found. Neither page of the Procuratoria cites a building record, payment or decree for the Loggetta.",
+          "secondarySources": [
+            "Procuratoria di San Marco, La Loggetta",
+            "Procuratoria di San Marco, Campanile"
+          ]
+        },
+        {
+          "id": "prigioni-nuove-built",
+          "years": [
+            1589,
+            1614
+          ],
+          "dateGrade": "C",
+          "primaryRecord": null,
+          "primaryRecordMissing": "Primary record not found. The ministry’s record cites no building record or decree for the resumption of 1589 or the completion of 1614.",
+          "secondarySources": [
+            "Ministero della cultura, Palazzo delle prigioni",
+            "MUVE, Palazzo Ducale, Le Prigioni"
+          ]
+        },
+        {
+          "id": "fabbriche-vecchie-built",
+          "years": [
+            1520,
+            1522
+          ],
+          "dateGrade": "C",
+          "primaryRecord": null,
+          "primaryRecordMissing": "Primary record not found. The catalogue names the fire of 1514 and the competition won by Scarpagnino but cites no decree or building record.",
+          "secondarySources": [
+            "Canal Grande di Venezia, catalogue, Fabbriche Vecchie di Rialto"
+          ]
+        },
+        {
+          "id": "fabbriche-nuove-built",
+          "years": [
+            1554,
+            1556
+          ],
+          "dateGrade": "C",
+          "primaryRecord": null,
+          "primaryRecordMissing": "Primary record not found. The catalogue cites no decree or building record.",
+          "secondarySources": [
+            "Canal Grande di Venezia, catalogue, Fabbriche Nuove di Rialto"
+          ]
+        },
+        {
+          "id": "ca-vendramin-calergi-built",
+          "years": [
+            1481,
+            1509
+          ],
+          "dateGrade": "C",
+          "primaryRecord": null,
+          "primaryRecordMissing": "Primary record not found. The encyclopaedia reports Girolamo Priuli for the dates through Brusegan; Priuli’s text was not read.",
+          "secondarySources": [
+            "Wikipedia (it), Ca’ Vendramin Calergi"
+          ]
+        },
+        {
+          "id": "arsenale-novissimo-slips-built",
+          "years": [
+            1527,
+            1729
+          ],
+          "dateGrade": "C",
+          "primaryRecord": null,
+          "primaryRecordMissing": "Primary record not found. The veneziamuseo pages date each group of slips by its start and cite no decree; the only archival source they name is Maffioletti’s plan of 1798.",
+          "secondarySources": [
+            "veneziamuseo.it, Arsenal novissimo",
+            "veneziamuseo.it, Tesoni de novissimetta"
+          ]
+        }
+      ],
+      "directory": {
+        "sources": [
+          "Arsenal novissimo"
+        ],
+        "datasets": [
+          "research/data/period-city/c1600-build.json",
+          "research/data/boats/c1600.json",
+          "research/data/period-city/campo-fixtures-c1600.json"
+        ],
+        "gaps": [
+          "c1600-ordinary-bridges",
+          "c1600-ca-vendramin-wing",
+          "c1600-san-stae-event",
+          "c1600-colour",
+          "c1600-site-edges",
+          "c1600-scolari-impression-state",
+          "c1600-boats-ships"
+        ]
+      }
+    },
+    "italian": {
+      "en": "All twelve sample grade strips and the field meanings agree with the English. The date rationale is missing in both languages. The edition wording has the same source discrepancy in both languages.",
+      "it": "Tutte le barre dei gradi del campione e il significato dei campi corrispondono all’inglese. La ragione per la data manca in entrambe le lingue. La descrizione dell’edizione presenta la stessa discrepanza sulle fonti in entrambe le lingue."
+    },
+    "boats": {
+      "placementsChecked": 488,
+      "placementsFailing": 0,
+      "method": "Tested each published hull footprint at intervals up to 0.5 m against scripts/boats.mjs waterTest for c1600."
+    },
+    "fixtures": {
+      "ids": [
+        "campo-san-provolo",
+        "campo-santa-giustina",
+        "campo-santa-maria-formosa-east",
+        "campo-santa-maria-formosa-middle",
+        "campo-santa-maria-formosa-north"
+      ],
+      "dateGrade": "C",
+      "editionStandingCount": 16,
+      "onDryGround": true,
+      "method": "Checked c1600 fixture selection, dates and open ground. Existing c1600 edition tests check each fixture footprint against both editions’ active walls."
+    }
+  },
+  "failures": [
+    {
+      "feature": "ordinary-building / c1600",
+      "attributes": [
+        "date"
+      ],
+      "detail": {
+        "en": "Every sampled c. 1600 wall uses its c. 1729 active variant, as required. The rendered date rows repeat the 1808 roof-unit explanation, or the modern outline and storey-rule explanation. Neither locale records why that c. 1729 state can be carried back to 1600, although the build note promises the feature card will explain the inference. This is a failure of the recorded argument for presence. The grades for the underlying massing were assessed separately.",
+        "it": "Tutti i muri campionati usano la variante attiva nel 1729 circa, come previsto. Le righe della data ripetono la spiegazione delle coperture catastali del 1808 o quella della sagoma moderna e della regola dei piani. Non spiegano, in nessuna lingua, perché lo stato del 1729 circa possa essere riportato al 1600, sebbene la nota di costruzione preveda tale motivazione nella scheda. Il difetto riguarda il ragionamento pubblicato per la presenza. I gradi dei volumi sono stati valutati a parte."
+      },
+      "evidence": [
+        "src/pipeline-evidence.js",
+        "src/review-reader.js",
+        "research/data/period-city/tile-evidence.json",
+        "research/notes/city/period-city-1600.md#how-the-bake-builds-it"
+      ],
+      "recheck": "Read the date row in both locales for the same twelve IDs.",
+      "affected": [
+        "roof-epfl1808-6179-block-a84ee9e2feda41ff",
+        "roof-epfl1808-8981-block-1f81639b88ac5f38",
+        "roof-epfl1808-6298-block-a84ee9e2feda41ff",
+        "roof-epfl1808-6051-block-a2993a45a774d5bb",
+        "roof-epfl1808-10149-block-5fb2f78bc29fcb87",
+        "roof-epfl1808-8810-way-4121-block-636d618103a6d789",
+        "roof-epfl1808-6279-block-a84ee9e2feda41ff",
+        "roof-epfl1808-7567-block-b3dea41e6974cf9b",
+        "roof-epfl1808-8688-block-4d97c0688aff7f63",
+        "roof-epfl1808-9871-block-fc0b20c45e6aa2ad",
+        "roof-epfl1808-7457-block-eacd7be8f8c80e87",
+        "roof-epfl1808-7546-block-fef56665703d8332"
+      ]
+    },
+    {
+      "feature": "c1600.editionNote.note",
+      "attributes": [
+        "source description"
+      ],
+      "detail": {
+        "en": "Both languages claim verification against plans from 1597–1630. The note records a visual comparison with Arzenti’s painting of 1620–1630 and a Scolari impression whose depicted state is after 1631. The plans of 1597 are unresolved leads. The Italian matches the English, including its source claim.",
+        "it": "Entrambe le lingue dichiarano una verifica su piante del 1597–1630. La nota registra un confronto a vista con il dipinto di Arzenti del 1620–1630 e con un esemplare di Scolari che raffigura uno stato posteriore al 1631. Le piante del 1597 sono piste ancora aperte. L’italiano corrisponde all’inglese, anche nell’affermazione sulle fonti."
+      },
+      "evidence": [
+        "research/data/period-city/c1600.json",
+        "research/notes/city/period-city-1600.md#comparisons",
+        "research/directory/gaps/c1600-edition.json"
+      ],
+      "recheck": "Read the edition description and linked source credit in both locales."
+    },
+    {
+      "feature": "fondamente-nove-sacche-filled-site-c1600",
+      "attributes": [
+        "footprint",
+        "appearance"
+      ],
+      "detail": {
+        "en": "The record calls the band bare and says there is no evidence for buildings on the lots in 1600. Four active c. 1729 wall polygons still enter the part within Castello by about 352 m² combined. The bake’s half-footprint test leaves them uncut because most of each wall lies outside the band.",
+        "it": "La scheda descrive una fascia nuda e indica che mancano riscontri sugli edifici dei lotti nel 1600. Quattro poligoni murari del 1729 circa entrano ancora per circa 352 m² complessivi nella parte di Castello. La soglia di metà impronta lascia interi i muri perché per la maggior parte sono fuori dalla fascia."
+      },
+      "evidence": [
+        "research/data/period-city/c1600-build.json",
+        "public/city/revisions.geojson",
+        "public/city/tiles/16",
+        "research/data/production-areas.geojson"
+      ],
+      "recheck": "Measure wall overlap with the published reclamation polygon inside Castello. Check the quay view.",
+      "affected": [
+        "roof-epfl1808-15750-block-e62479f650889e81",
+        "roof-epfl1808-9116-block-e62479f650889e81",
+        "roof-epfl1808-15778-block-fc3b5a762ba73d43",
+        "roof-epfl1808-9056-block-e62479f650889e81"
+      ]
+    },
+    {
+      "feature": "arsenale-novissimo-slips-built",
+      "attributes": [
+        "date",
+        "roof"
+      ],
+      "detail": {
+        "en": "The packet calls all the Novissimo slips complete in 1600 and relies on the c. 1729 Arsenale. The grade-C event correctly records start dates only, uses 1729 as its latest bound and cites roof raisings at the four Novissimetta slips from 1680 to 1745. The bake marks the entire event as after and supplies no dated attribution or separate roof treatment for the slips. A c. 1729 basin plan can locate the site, but its generic stock cannot establish the completed c. 1600 roof form.",
+        "it": "Il dossier dà per completi nel 1600 i tezoni del Novissimo e rimanda all’Arsenale del 1729 circa. L’evento di grado C registra correttamente solo gli inizi, usa il 1729 come limite superiore e cita i rialzi delle coperture dei quattro tezoni della Novissimetta dal 1680 al 1745. La cottura tratta tutto l’evento come compiuto, senza datazione specifica o trattamento separato delle coperture. La pianta del bacino del 1729 circa localizza il sito, ma i volumi generici non attestano la copertura compiuta nel 1600."
+      },
+      "evidence": [
+        "research/data/period-city/c1600.json",
+        "research/data/period-city/events.json",
+        "research/data/period-city/bake-overrides.json",
+        "research/data/district-work/castello.json"
+      ],
+      "recheck": "Check the completion wording, the feature-level evidence and the chronologically appropriate roof handling."
+    },
+    {
+      "feature": "gaggiandre",
+      "attributes": [
+        "appearance"
+      ],
+      "detail": {
+        "en": "The two covered water slips dated 1568–1573 in the packet read as closed, windowed block fronts at the basin bend. The active EPFL units in the dated district’s Gaggiandre envelope have generic housing-type appearance reasoning and no slip-specific form or inference.",
+        "it": "I due scali coperti sull’acqua, datati al 1568–1573 nel dossier, appaiono come isolati chiusi a finestre presso la svolta della darsena. Le unità EPFL attive entro il perimetro delle Gaggiandre hanno una motivazione d’aspetto per l’edilizia comune, senza forma o inferenza specifica per gli scali."
+      },
+      "evidence": [
+        "research/data/period-city/c1600.json",
+        "research/data/district-work/castello-c1886-arsenale.json",
+        "public/city/tiles/16"
+      ],
+      "recheck": "Compare the water-facing opening/form and the card’s stated limits with the dated slips.",
+      "affected": [
+        "roof-epfl1808-15800-way-2713-block-78919b54f795e260",
+        "roof-epfl1808-15800-way-2998-block-78919b54f795e260"
+      ]
+    },
+    {
+      "feature": "san-francesco-di-paola-rebuilt",
+      "attributes": [
+        "date"
+      ],
+      "detail": {
+        "en": "The bake uses the completed c. 1729 church volume for works begun in 1588. The first cited statement of completion is Stringa in 1604, and the packet provides no reason to place completion by 1600. The c. 1600 treatment is after without a c. 1600 decision explaining the inference, unlike the site locators for other works spanning 1600.",
+        "it": "La cottura usa il volume compiuto del 1729 circa per i lavori iniziati nel 1588. La prima attestazione citata dell’opera finita è Stringa nel 1604, e il dossier non motiva una conclusione entro il 1600. Lo stato è trattato come compiuto senza una decisione che motivi l’inferenza per il 1600, a differenza degli altri cantieri aperti a quella data."
+      },
+      "evidence": [
+        "research/data/period-city/events.json",
+        "research/data/period-city/bake-overrides.json",
+        "research/data/period-city/c1600-build.json",
+        "public/city/tiles/16"
+      ],
+      "recheck": "Check the selected construction state and its evidence in the atlas.",
+      "affected": [
+        "osm-8201913272-c7f36ff22039708b",
+        "osm-4101059602-c39ff7ebe8f23baa"
+      ]
+    },
+    {
+      "feature": "arsenale-before-dry-docks-c1729",
+      "attributes": [
+        "height"
+      ],
+      "detail": {
+        "en": "The c. 1600 water card keeps height D even though the geometry is open lagoon and the note supplies no height. The bake correctly keeps the water open.",
+        "it": "La scheda dell’acqua nel 1600 circa conserva D per l’altezza anche se la geometria è laguna aperta e la nota non attribuisce alcuna altezza. La cottura lascia correttamente l’acqua aperta."
+      },
+      "evidence": [
+        "src/evidence-revisions.js",
+        "public/city/revisions.geojson"
+      ],
+      "recheck": "Confirm the open-water height reads N or gives an applicable evidenced quantity."
+    },
+    {
+      "feature": "rio-de-castelo",
+      "attributes": [
+        "height",
+        "appearance"
+      ],
+      "detail": {
+        "en": "The open canal is correctly carried back, but its card gives D for height and B for appearance using the shared c. 1729 note. Earlier depiction and the dated 1807 fill support the canal’s presence. The card supplies no dated record showing that the later Ughi bank connection and appearance stood in 1600. A C inference for that connection and N for open-water height match the recorded limits.",
+        "it": "Il rio aperto è correttamente riportato indietro, ma la scheda dà D all’altezza e B all’aspetto usando la nota comune del 1729 circa. La veduta precedente e l’interramento datato al 1807 sostengono la presenza del rio. La scheda non presenta un atto datato che attesti nel 1600 il raccordo e l’aspetto delle rive di Ughi. Il grado C per quel raccordo e N per l’altezza delle acque aperte rispettano i limiti esposti."
+      },
+      "evidence": [
+        "src/evidence-revisions.js",
+        "public/city/revisions.geojson",
+        "research/data/period-city/events.json#via-eugenia-fill"
+      ],
+      "recheck": "Check the c. 1600 attribute grades and notes while leaving the canal geometry subject to its existing inference."
+    }
+  ],
+  "observations": [
+    {
+      "feature": "research/directory/gaps/c1600-edition.json",
+      "blocking": false,
+      "en": "The ordinary-bridges and boats/ships gap entries explain the limitations of c. 1600, but their explicit areaEditions point to 1500 and c. 1729. The wider research directory carries the dated source links. The roof palette’s 1998 imagery is openly named at C in the cards. Both parent editions already use that roof palette.",
+      "it": "Le lacune relative ai ponti ordinari e alle navi spiegano i limiti del 1600 circa, ma i loro riferimenti espliciti per area ed edizione puntano al 1500 e al 1729 circa. Il repertorio più ampio contiene i riferimenti alle fonti datate. Nelle schede la tavolozza dei tetti ricavata dalle immagini del 1998 è dichiarata di grado C. Entrambe le edizioni di partenza usano già quella tavolozza."
+    },
+    {
+      "feature": "arsenale-novissima-basin",
+      "blocking": false,
+      "en": "The c. 1729 wet outline and the carried wall layer overlap by about 2.1% inside the traced Darsena Novissima. The build already records clashes with the modern parcel registration. Some marine structures may legitimately extend over water and the dated slip positions are unresolved.",
+      "it": "La sagoma delle acque del 1729 circa e i muri ripresi si sovrappongono per circa il 2,1% entro il tracciato della Darsena Novissima. La cottura registra già conflitti con le particelle moderne. Alcune strutture marittime possono protendersi legittimamente sull’acqua e le posizioni storiche dei tezoni restano irrisolte."
+    },
+    {
+      "feature": "gaggiandre,corderie",
+      "blocking": false,
+      "en": "The Corderie are easy to locate as a long volume. The institutional parcel evidence is a proxy and the packet’s façade inscription reference is indirect.",
+      "it": "Le Corderie sono riconoscibili per il volume allungato. La particella istituzionale rappresenta una sagoma approssimata e il riferimento alla lapide di facciata nel dossier è indiretto."
+    }
+  ],
+  "visual": {
+    "browser": "Google Chrome 158.0.8127.108 headless via Playwright",
+    "viewport": {
+      "width": 1280,
+      "height": 800
+    },
+    "cameraPaths": [
+      "/?era=c1600&place=arsenale&view=3d&cam=12.35280%2C45.43550%2C14.30%2C35.0%2C88.0",
+      "/?era=c1600&place=palazzo-ducale&view=3d&cam=12.34140%2C45.43433%2C16.60%2C52.0%2C5.0",
+      "/?era=c1600&place=campanile-di-san-marco&view=3d&cam=12.33963%2C45.43362%2C17.90%2C48.0%2C345.0",
+      "/?era=c1600&place=san-giorgio-maggiore&view=3d&cam=12.34331%2C45.42937%2C15.70%2C55.0%2C160.0",
+      "/?era=c1600&place=arsenale&view=3d&cam=12.35020%2C45.43484%2C17.50%2C55.0%2C10.0",
+      "/?era=c1600&place=arsenale&view=3d&cam=12.35020%2C45.43484%2C16.50%2C55.0%2C10.0",
+      "/?era=c1600&place=arsenale&view=3d&cam=12.34852%2C45.44069%2C16.90%2C46.0%2C286.0",
+      "/?era=c1600&place=arsenale&view=3d&cam=12.35986%2C45.43454%2C18.00%2C42.0%2C20.0",
+      "/?era=c1600&place=arsenale&view=3d&cam=12.34554%2C45.43726%2C18.00%2C42.0%2C20.0",
+      "/?era=c1600&place=palazzo-ducale&view=3d&cam=12.34116%2C45.43402%2C18.00%2C42.0%2C12.0",
+      "/?era=c1600&place=arsenale&view=3d&cam=12.34640%2C45.43561%2C18.00%2C42.0%2C340.0",
+      "/?era=c1600&place=arsenale&view=3d&cam=12.35391%2C45.43802%2C18.00%2C42.0%2C0.0",
+      "/?era=c1600&place=arsenale&view=3d&cam=12.35375%2C45.43336%2C18.00%2C42.0%2C0.0",
+      "/?era=c1600&place=arsenale&view=3d&cam=12.35565%2C45.43548%2C18.00%2C42.0%2C340.0"
+    ],
+    "viewIds": [
+      "castello-c1600-overview.jpg",
+      "castello-c1600-boundary.jpg",
+      "piazzetta",
+      "basin",
+      "arsenale",
+      "arsenale-basin",
+      "fondamente-nove",
+      "san-pietro",
+      "san-lorenzo",
+      "prigioni",
+      "antonin",
+      "novissimetta",
+      "corderie",
+      "gaggiandre"
+    ],
+    "errors": [],
+    "externalRequests": 0,
+    "notes": {
+      "en": "Fixed district views and named approaches loaded at slot 0.5. I checked restored joins at targeted views and compared their tile footprints. No screen captures are in the repository.",
+      "it": "Le inquadrature fisse dei distretti e gli approcci nominati si sono aperti all’indice 0,5. Ho verificato i raccordi ripristinati con inquadrature mirate e confrontato le sagome nelle tessere. Nel repository non sono presenti le catture dello schermo."
+    }
+  },
+  "sources": [
+    "docs/citywide-3d-delivery-plan.md#accuracy-standard",
+    "research/notes/city/period-city-1600.md",
+    "research/data/period-city/c1600.json",
+    "research/data/period-city/c1600-build.json",
+    "research/data/period-city/bake-overrides.json",
+    "research/data/period-city/events.json",
+    "research/data/period-city/tile-evidence.json",
+    "research/data/period-city/event-surfaces.json",
+    "research/data/period-city/campo-fixtures-c1600.json",
+    "research/directory/sources/c1600-edition.json",
+    "research/directory/datasets/c1600-edition.json",
+    "research/directory/gaps/c1600-edition.json",
+    "research/data/boats/c1600.json",
+    "public/city/tiles/16",
+    "public/city/revisions.geojson",
+    "public/city/boats/c1600.json",
+    "scripts/evidence-audit.mjs",
+    "scripts/city-audit-inventory.py",
+    "scripts/review-cameras.mjs",
+    "src/review-reader.js",
+    "src/pipeline-evidence.js",
+    "src/evidence-revisions.js",
+    "research/data/district-work/castello.json",
+    "research/data/district-work/castello-c1886-arsenale.json"
+  ],
+  "reviewedObjects": {
+    "public/city/tiles": "ce4ec2313d3059a510b87f0ba38dd579d9b6ace8",
+    "public/city/revisions.geojson": "944164adf6184de7fe11f07a0a8d5e377ac64af4",
+    "research/data/period-city/tile-evidence.json": "4f3a919b588031217a79895fd216a188989ef2c1"
+  },
+  "registryEntry": {
+    "status": "passed",
+    "reviewer": "Independent c. 1600 final re-check · Castello (Claude Opus 5.5)",
+    "date": "2026-12-12",
+    "note": {
+      "en": "Passed on the final re-check of 357227f09. The one remaining failure, the Fondamente Nove band, is fixed: it is now the 1500 lagoon polygon less the water that c. 1729 or Today draws, 96,901 m², of which 41,238 m² lie in Castello, and at four longitudes from 12.338 to 12.3465 it ends on the c. 1729 quay, where it ran 117–125 m beyond it. Only 67 m² lies outside every production area, against 112,303 m²; the rii that reach the quay stay open; and c. 1600 walls touch the band by 2.4 m² of slivers. The rest of the sample stands: 0 of 72 sampled attributes fail.",
+      "it": "Superata alla riverifica finale di 357227f09. L’unico difetto residuo, la fascia delle Fondamente Nove, è corretto: la fascia è ora il poligono lagunare del 1500 meno l’acqua che il 1729 circa o Oggi disegnano, 96.901 m², di cui 41.238 m² in Castello, e a quattro longitudini fra 12,338 e 12,3465 termina sulla fondamenta del 1729 circa, mentre prima la superava di 117–125 m. Solo 67 m² stanno fuori da ogni area di produzione, contro 112.303 m²; i rii che raggiungono la fondamenta restano aperti; e i muri del 1600 circa toccano la fascia per 2,4 m² di margini. Il resto del campione resta valido: 0 attributi su 72 del campione non superano la verifica."
+    },
+    "record": "/reviews/district-audits/castello-c1600-independent.json"
+  }
+}

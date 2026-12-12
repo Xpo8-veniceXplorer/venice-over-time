@@ -6,6 +6,7 @@ import { addCityGardens, cityGardenLayerId } from './city-gardens.js'
 import { addCityCemetery } from './city-cemetery.js'
 import { bridgeDeckZoom, cityGroundFill, cityGroundNearZoom, cityGroundPattern } from './city-ground.js'
 import { bridge1500Filter, bridge1500Stone } from './bridges-1500.js'
+import { periodBridgeEditions } from './bridges-period.js'
 import { appearanceFor, ordinaryWallColour, periodMaterials } from './period-materials.js'
 import { domesticWallPaint } from './domestic-facades.js'
 import { ordinaryRoofColour } from './giudecca-roof-colour.js'
@@ -20,17 +21,18 @@ import { dorsoduro1846Plan } from './dorsoduro-1846-ordinary.js'
 import { santaLucia1913Locator, santaLucia1913LocatorLayer, santaLuciaFrontageEvidence } from './santa-lucia-frontage-evidence.js'
 import { hasPalette, roofToneExpression, wallToneExpression } from './city-tones.js'
 import { earlyTextureSprite, texture, texturesSupported } from './early-textures.js'
+import { editionSlot, evidenceEditionIds } from './evidence-editions.js'
 
-const editions = ['1500', 'c1729', '1846', 'c1863', 'c1886', '1913', '1997', 'today']
 // The normal render's palette, with the trachyte paving of the campi and calli.
 // The cadastre, grade and tracing views keep the original palette.
 const palettes = {
   plain: { water: '#36706c', land: '#c4baa9', paving: '#d3ccbf' },
   inspection: { water: '#709b98', land: '#c6bcab', paving: '#c9c0af' },
 }
-// The Istrian stone of small bridges, and the planking of the timber bridges of 1500.
+// The Istrian stone of small bridges, the planking of timber bridges, and the iron of the landmark models.
 const bridgeStone = '#e4ded2'
 const bridgeTimber = '#9a7a58'
+const bridgeIron = '#655a4a'
 const shore = '#637a6d'
 // Wet stone at the water line and the Istrian stone kerbs above it.
 const waterShade = '#1d4341'
@@ -77,13 +79,13 @@ function metres(value, minimum) {
  */
 export function cityStyle(era, { cadastre = false, grade = '', tracings = false } = {}) {
   const id = typeof era === 'string' ? era : era.id
-  const edition = Math.max(0, editions.indexOf(id))
+  const edition = Math.max(0, editionSlot(id))
   const { sources } = modernStyle()
   const modern = /** @type {import('maplibre-gl').VectorSourceSpecification} */ (sources.venice)
   const giudecca = id === '1997' && !cadastre && !tracings
   // The San Giorgio campanile model of the 1970 survey stands from 1846 to Today, and the bell towers whose pyramidal cap
   // the citywide tower rule draws stand in every edition (scripts/city-geography.py, tower_spires).
-  const towers = ['1500', 'c1729', '1846', 'c1863', 'c1886', '1913', '1997', 'today'].includes(id) && !cadastre && !tracings
+  const towers = evidenceEditionIds.includes(id) && !cadastre && !tracings
   const detailed1846 = id === '1846' && !cadastre && !tracings
   const plain = !cadastre && !grade && !tracings
   // The Cadastre and Tracings views draw no 3D scene, so they keep the tile pieces the San Marco models replace.
@@ -700,7 +702,7 @@ export function cityStyle(era, { cadastre = false, grade = '', tracings = false 
   }
   if (plain) {
     // The shore follows the dated ground, so it draws above every ground fill.
-    // Timber decks, canopies and the present or 1500 bridges stand over it, and the
+    // Timber decks, canopies and the edition's bridges stand over it, and the
     // lagoon context still masks everything outside the city model.
     const raised = style.layers.find(layer => layer.id === 'city-raised-ground')
     // The decks and canopies are solid, so they keep the plain fill without the ground's pattern.
@@ -711,6 +713,8 @@ export function cityStyle(era, { cadastre = false, grade = '', tracings = false 
       filter: /** @type {import('maplibre-gl').FilterSpecification} */ (['all', surfaces,
         ['in', ['get', 'kind'], ['literal', ['deck', 'canopy-projection']]]]),
     }] : []
+    const period = periodBridgeEditions[id]
+    if (period) style.sources['period-bridges'] = { type: 'geojson', data: period.outlines }
     const bridges = id === 'today' ? [/** @type {import('maplibre-gl').LayerSpecification} */ ({
       id: 'city-present-bridges',
       type: 'fill',
@@ -738,6 +742,30 @@ export function cityStyle(era, { cadastre = false, grade = '', tracings = false 
         'fill-color': ['case', bridge1500Stone, bridgeStone, bridgeTimber],
         'fill-outline-color': '#7d6a55',
         // Closer in, the period scene raises each deck over the water.
+        'fill-opacity': ['step', ['zoom'], 1, bridgeDeckZoom, 0],
+      },
+    })] : period ? [/** @type {import('maplibre-gl').LayerSpecification} */ ({
+      // Only the present-day bridges at a crossing standing in the edition (src/bridges-period.js).
+      id: 'city-period-bridges',
+      type: 'fill',
+      source: 'venice',
+      'source-layer': 'transportation',
+      minzoom: 14,
+      filter: ['all', ['==', ['geometry-type'], 'Polygon'], ['==', ['get', 'class'], 'bridge'], period.filter],
+      paint: {
+        'fill-color': ['case', period.stone, bridgeStone, period.iron, bridgeIron, bridgeTimber],
+        'fill-outline-color': '#7d6a55',
+        'fill-opacity': ['step', ['zoom'], 1, bridgeDeckZoom, 0],
+      },
+    }), /** @type {import('maplibre-gl').LayerSpecification} */ ({
+      // The crossings with no present-day outline, on their period outlines.
+      id: 'city-period-bridge-outlines',
+      type: 'fill',
+      source: 'period-bridges',
+      minzoom: 14,
+      paint: {
+        'fill-color': ['match', ['get', 'material'], 'stone', bridgeStone, 'iron', bridgeIron, bridgeTimber],
+        'fill-outline-color': '#7d6a55',
         'fill-opacity': ['step', ['zoom'], 1, bridgeDeckZoom, 0],
       },
     })] : []

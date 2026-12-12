@@ -99,7 +99,7 @@ test('the built index links every source to the files that cite it and withholds
   for (const entry of [...index.notes, ...index.datasets].filter(item => item.rendered)) assert.ok(assets.has(noteFile(entry.path)), entry.path)
   assert.ok(index.datasets.some(entry => entry.rendered), 'a Markdown data file is rendered')
   assert.equal(index.places.find(place => place.id === 'ponte-di-rialto').forms.find(form => form.edition === '1500').grades, 'CCCBBB')
-  assert.equal(index.areaEditions.length, 129)
+  assert.equal(index.areaEditions.length, 144)
   for (const { key, stages } of index.areaEditions) {
     for (const stage of ['independent', 'archaeology']) {
       const decision = stages[stage]
@@ -163,12 +163,13 @@ test('an area page opens the map on that area, not on Rialto', async () => {
 
 test('priority questions appear first and point to the existing enquiry', () => {
   const index = buildIndex()
-  const priorities = index.gaps.filter(gap => gap.work)
+  const worked = index.gaps.filter(gap => gap.work)
+  const priorities = worked.filter(gap => gap.work.priority !== undefined)
   assert.ok(priorities.length)
   assert.deepEqual(index.gaps.slice(0, priorities.length), priorities)
   const actions = readFileSync(new URL('../docs/human-actions.md', import.meta.url), 'utf8')
   const headings = new Set(renderNote('docs/human-actions.md', actions).headings.map(heading => heading.id))
-  for (const gap of priorities) {
+  for (const gap of worked) {
     assert.ok(filterGaps(index, { ...parseRoute(''), q: gap.id }).includes(gap))
     if (gap.work.request) assert.ok(headings.has(gap.work.request), gap.id + ' archive request')
   }

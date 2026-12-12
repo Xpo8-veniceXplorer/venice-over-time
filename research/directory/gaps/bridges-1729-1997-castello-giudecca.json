@@ -1,0 +1,127 @@
+[
+  {
+    "id": "bridges-castello-napoleonic-originals",
+    "areaEditions": [
+      "castello/c1729",
+      "castello/1846"
+    ],
+    "status": "archive",
+    "text": {
+      "en": "The 1808 bridge positions in Castello were checked only against the Austrian copies of 1838–1846, on one sheet (Castello VI), and that check is restricted. The original Napoleonic sheets can be seen only on the archive's reading-room terminals, and at three crossings the restricted sheet check disagrees with the 1808 vectors.",
+      "it": "Le posizioni dei ponti del 1808 a Castello sono state verificate solo sulle copie austriache del 1838–1846, su un solo foglio (Castello VI), e quella verifica è riservata. I fogli napoleonici originali sono consultabili solo dalle postazioni della sala di studio, e in tre attraversamenti la verifica riservata sui fogli non concorda con i vettori del 1808."
+    },
+    "settle": {
+      "en": "A reading-room check of the Napoleonic Castello sheets at the crossings the restricted sheet check names, and the archive's clearance for the Austrian sheets, so that the check can inform the public layer.",
+      "it": "Una verifica in sala di studio dei fogli napoleonici di Castello negli attraversamenti indicati dalla verifica riservata, e l’autorizzazione dell’archivio per le mappe austriache, così che la verifica possa informare lo strato pubblico."
+    },
+    "holder": "Archivio di Stato di Venezia, Censo stabile",
+    "notes": [
+      "research/notes/city/bridges-1729-1997.md"
+    ]
+  },
+  {
+    "id": "bridges-castello-giudecca-later-plans",
+    "areaEditions": [
+      "castello/1846",
+      "castello/c1863",
+      "castello/c1886",
+      "castello/1913",
+      "giudecca/1846",
+      "giudecca/c1863",
+      "giudecca/c1886",
+      "giudecca/1913"
+    ],
+    "status": "source",
+    "text": {
+      "en": "Every Castello and Giudecca crossing was read on Ughi's plan at full resolution, but the 1846, c. 1863, c. 1886 and 1913 plans were read only at the crossings that neither Ughi nor the 1808 vectors date, and at their scale most small bridges are unresolved. A crossing standing in c. 1729 or 1808 is carried to today unless a dated record changes it, and 24 crossings are held in one or more of these editions as not confirmed.",
+      "it": "Ogni attraversamento di Castello e della Giudecca è stato letto sulla pianta di Ughi a piena risoluzione, ma le piante del 1846, del 1863 circa, del 1886 circa e del 1913 sono state lette solo negli attraversamenti che né Ughi né i vettori del 1808 datano, e alla loro scala la maggior parte dei ponti piccoli non è risolta. Un attraversamento presente nel 1729 circa o nel 1808 è mantenuto fino a oggi salvo un documento datato che lo modifichi, e 24 attraversamenti restano sospesi in una o più di queste edizioni come non confermati."
+    },
+    "settle": {
+      "en": "A reading of each held crossing on the full-resolution scans of the 1846 plan and Ettling's plan, or dated photographs (Naya, Ponti) and municipal works records of the bridges rebuilt between 1846 and 1913.",
+      "it": "Una lettura di ciascun attraversamento sospeso sulle scansioni a piena risoluzione della pianta del 1846 e della pianta di Ettling, oppure fotografie datate (Naya, Ponti) e documenti dei lavori comunali sui ponti ricostruiti tra il 1846 e il 1913."
+    },
+    "notes": [
+      "research/notes/city/bridges-1729-1997.md"
+    ]
+  },
+  {
+    "id": "bridges-castello-lost-crossings",
+    "areaEditions": [
+      "castello/c1729"
+    ],
+    "status": "source",
+    "text": {
+      "en": "The crossings over Castello's canals filled since c. 1729 have no drawn outline. Ughi draws bars over the Rio de Sant'Antonin (filled 1802–05), held as one entry; those over the Rio de Castelo (Via Eugenia, 1807–09), the Rielo del Forner (1812–44) and the east reach of the Rio de Sant'Isepo (1807–11) were not identified one by one. The event list carries no way geometry for these fills, so a period outline over them would fail the water check.",
+      "it": "Gli attraversamenti sui rii di Castello interrati dopo il 1729 circa non hanno una sagoma disegnata. Ughi disegna tratti sul rio de Sant’Antonin (interrato nel 1802–05), tenuti sospesi in una sola voce; quelli sul rio de Castelo (via Eugenia, 1807–09), sul rielo del Forner (1812–44) e sul tratto est del rio de Sant’Isepo (1807–11) non sono stati identificati uno per uno. L’elenco degli eventi non registra geometrie di vie per questi interramenti, per cui una sagoma d’epoca sopra di essi non supererebbe la verifica dell’acqua."
+    },
+    "settle": {
+      "en": "Way geometry for the four fills in the event list, then each crossing read on Ughi and, where it stood in 1808, the 1808 street polygon over the water as its outline.",
+      "it": "Le geometrie delle vie per i quattro interramenti nell’elenco degli eventi, poi la lettura di ciascun attraversamento su Ughi e, dove esisteva nel 1808, il poligono stradale del 1808 sopra l’acqua come sua sagoma."
+    },
+    "notes": [
+      "research/notes/city/bridges-1729-1997.md"
+    ]
+  },
+  {
+    "id": "bridges-castello-giudecca-secondary-dates",
+    "areaEditions": [
+      "castello/1846",
+      "castello/c1863",
+      "castello/c1886",
+      "castello/1913",
+      "castello/1997",
+      "giudecca/c1886",
+      "giudecca/1913"
+    ],
+    "status": "contested",
+    "text": {
+      "en": "The iron and 20th-century bridges are dated from a secondary compilation and local histories, graded C, and some dates conflict: the Ponte Marco Polo is given as 1860 and 1861, the Ponte Longo as 1893 (the compilation) and 1895 (its acceptance, in a press report), and the Ponte de Quintavalle as an iron bridge of 1829, which the plans of 1846 to 1913 do not show. The iron swing bridge that preceded the Ponte de l'Arsenal o San Biagio of 1936 is undated.",
+      "it": "I ponti in ferro e del Novecento sono datati da una compilazione secondaria e da storie locali, con grado C, e alcune date contrastano: il ponte Marco Polo è dato al 1860 e al 1861, il ponte Longo al 1893 (la compilazione) e al 1895 (il collaudo, in un articolo di giornale), e il ponte de Quintavalle come ponte in ferro del 1829, che le piante dal 1846 al 1913 non mostrano. Il ponte girevole in ferro che precedette il ponte de l’Arsenal o San Biagio del 1936 non è datato."
+    },
+    "settle": {
+      "en": "The municipal works records (Archivio Municipale di Venezia, Lavori pubblici) for each bridge, or Zucchetta's Venezia ponte per ponte (1992), which the compilation cites.",
+      "it": "I documenti dei lavori comunali (Archivio Municipale di Venezia, Lavori pubblici) per ciascun ponte, oppure Venezia ponte per ponte di Zucchetta (1992), che la compilazione cita."
+    },
+    "holder": "Archivio Municipale di Venezia",
+    "notes": [
+      "research/notes/city/bridges-1729-1997.md"
+    ]
+  },
+  {
+    "id": "bridges-giudecca-junghans-crossings",
+    "areaEditions": [
+      "giudecca/1997"
+    ],
+    "status": "source",
+    "text": {
+      "en": "The Ponte dei Scorzeri and the Ponte dei Bolzeri cross the Rio dei Scorzeri on the former Junghans site, where the August 1996 orthophoto shows built ground and no canal. They are held in 1997, but the list of changes after 17 September 1997 does not record the canal or its bridges.",
+      "it": "Il ponte dei Scorzeri e il ponte dei Bolzeri attraversano il rio dei Scorzeri nell’area dell’ex Junghans, dove l’ortofoto dell’agosto 1996 mostra terreno costruito e nessun canale. Restano sospesi nel 1997, ma l’elenco delle modifiche successive al 17 settembre 1997 non registra il canale né i suoi ponti."
+    },
+    "settle": {
+      "en": "A dated record of the Junghans redevelopment that cut the Rio dei Scorzeri, then an entry in research/data/period-city/post-1997.json.",
+      "it": "Un documento datato della riqualificazione dell’ex Junghans che aprì il rio dei Scorzeri, poi una voce in research/data/period-city/post-1997.json."
+    },
+    "notes": [
+      "research/notes/city/bridges-1729-1997.md"
+    ]
+  },
+  {
+    "id": "bridges-castello-paludo-parade-ground-surface",
+    "areaEditions": [
+      "castello/c1886",
+      "castello/1913"
+    ],
+    "status": "contested",
+    "text": {
+      "en": "In c. 1886 and 1913 the dated surface santelena-parade-ground paints ground over today's Rio dei Giardini, so the Ponte del Paludo (iron, 1890), drawn on its present outline in 1913, stands on dry ground there. The Wagner & Debes and Baedeker plans both draw the canal between the Giardini and the parade ground; the surface was traced on those plans, whose registration puts that canal about 25–30 m west of today's, and its west edge stops at the plan's canal rather than today's. The surface is wrong at the canal, not the bridge. Until it is corrected the bridge is held in 1913 and drawn from the August 1996 orthophoto; its iron form keeps the 1890 date.",
+      "it": "Nel 1886 circa e nel 1913 la superficie datata santelena-parade-ground dipinge terreno sopra l’attuale rio dei Giardini, per cui il ponte del Paludo (in ferro, 1890), disegnato sulla sagoma attuale nel 1913, vi poggia su terreno asciutto. Le piante di Wagner & Debes e del Baedeker disegnano entrambe il rio tra i Giardini e la piazza d’armi; la superficie è stata tracciata su quelle piante, la cui registrazione colloca il rio circa 25–30 m a ovest di quello attuale, e il suo margine ovest si ferma al rio della pianta invece che a quello attuale. È la superficie a essere errata sul rio, non il ponte. Finché non sarà corretta il ponte resta sospeso nel 1913 ed è disegnato dall’ortofoto dell’agosto 1996; la sua forma in ferro conserva la data del 1890."
+    },
+    "settle": {
+      "en": "Move the west edge of santelena-parade-ground to today's east bank of the Rio dei Giardini, where both plans draw the canal, in the next re-bake of the dated surfaces. Then date the bridge from 1890 again and remove its 1913 hold.",
+      "it": "Spostare il margine ovest di santelena-parade-ground sulla sponda est attuale del rio dei Giardini, dove entrambe le piante disegnano il rio, alla prossima rielaborazione delle superfici datate. Poi datare di nuovo il ponte dal 1890 e togliere la sospensione del 1913."
+    },
+    "notes": [
+      "research/notes/city/bridges-1729-1997.md"
+    ]
+  }
+]

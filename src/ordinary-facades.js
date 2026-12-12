@@ -5,7 +5,8 @@ import { hasPalette, trimTone } from './city-tones.js'
 import { cannaregioHouse } from './cannaregio-c1863-facade.js'
 import { calleOrbiFrontage, calleOrbiMesh, containsCalleOrbiCorner, sameGridPoint } from './calle-orbi-c1863-frontage.js'
 import { castello5136Frontage, castello5136Meshes } from './castello-5136-1846-frontage.js'
-import { calleOrbiWallId, domesticFacadeEditions, domesticFacadeFor, parcelFrontageRequiresHit } from './domestic-facades.js'
+import { calleOrbiWallId, domesticFacadeFor, parcelFrontageRequiresHit } from './domestic-facades.js'
+import { editionSlot, isEditionSlot } from './evidence-editions.js'
 import { fraternaFrontage, fraternaFrontageMesh, isFraternaWall } from './fraterna-1913-frontage.js'
 import { fregnanCourtyard, fregnanWallSwatch, giudeccaFacadeWall } from './giudecca-domestic-facades.js'
 import { mendicantiFrontage, mendicantiFrontageMesh } from './mendicanti-1913-frontage.js'
@@ -25,22 +26,29 @@ const tileExtent = 4096
 const tileBuffer = 64
 const worldExtent = 2 ** tileZoom * tileExtent
 // Drawing dimensions are grade C comparisons, including the vertical rhythm.
-const periods = [
-  { bay: 2.25, rise: 3.0, width: 0.72, height: 1.58, arch: 0.32, door: 2.12, bays: 3 },
-  { bay: 2.6, rise: 3.35, width: 0.82, height: 1.60, arch: 0, door: 2.26, bays: 4 },
-  { bay: 2.65, rise: 3.25, width: 0.88, height: 1.55, arch: 0, door: 2.21, bays: 4 },
-  { bay: 2.55, rise: 3.2, width: 0.91, height: 1.48, arch: 0, door: 2.20, bays: 4 },
-  { bay: 2.5, rise: 3.15, width: 0.94, height: 1.45, arch: 0, door: 2.19, bays: 5 },
-  { bay: 2.55, rise: 3.12, width: 0.94, height: 1.43, arch: 0, door: 2.18, bays: 5 },
-  { bay: 2.55, rise: 3.15, width: 0.88, height: 1.40, arch: 0, door: 2.16, bays: 4 },
-  { bay: 2.55, rise: 3.15, width: 0.88, height: 1.40, arch: 0, door: 2.16, bays: 4 },
-]
+// By edition. c. 1600 takes the 1500 house, the type of its appearance profile (research/data/period-appearance.json).
+const gothicPeriod = { bay: 2.25, rise: 3.0, width: 0.72, height: 1.58, arch: 0.32, door: 2.12, bays: 3 }
+/** @type {Record<string, Period>} */
+const periods = {
+  '1500': gothicPeriod,
+  c1600: gothicPeriod,
+  c1729: { bay: 2.6, rise: 3.35, width: 0.82, height: 1.60, arch: 0, door: 2.26, bays: 4 },
+  '1846': { bay: 2.65, rise: 3.25, width: 0.88, height: 1.55, arch: 0, door: 2.21, bays: 4 },
+  c1863: { bay: 2.55, rise: 3.2, width: 0.91, height: 1.48, arch: 0, door: 2.20, bays: 4 },
+  c1886: { bay: 2.5, rise: 3.15, width: 0.94, height: 1.45, arch: 0, door: 2.19, bays: 5 },
+  '1913': { bay: 2.55, rise: 3.12, width: 0.94, height: 1.43, arch: 0, door: 2.18, bays: 5 },
+  '1997': { bay: 2.55, rise: 3.15, width: 0.88, height: 1.40, arch: 0, door: 2.16, bays: 4 },
+  today: { bay: 2.55, rise: 3.15, width: 0.88, height: 1.40, arch: 0, door: 2.16, bays: 4 },
+}
 const rialtoTypes = { '1500': 'gothic-house', c1729: 'early-modern-house', today: 'modern-house' }
 // Early block runs repeat upper openings. A doorway requires a registered frontage.
-const earlyBlockPeriods = [
-  { bay: 2.35, rise: 3.05, width: 0.68, height: 1.42, arch: 0, door: 0, bays: 7 },
-  { bay: 2.65, rise: 3.15, width: 0.76, height: 1.48, arch: 0, door: 2.26, bays: 8 },
-]
+const earlyBlock1500 = { bay: 2.35, rise: 3.05, width: 0.68, height: 1.42, arch: 0, door: 0, bays: 7 }
+/** @type {Record<string, Period>} */
+const earlyBlockPeriods = {
+  '1500': earlyBlock1500,
+  c1600: earlyBlock1500,
+  c1729: { bay: 2.65, rise: 3.15, width: 0.76, height: 1.48, arch: 0, door: 2.26, bays: 8 },
+}
 const blockPeriod = { bay: 3.1, rise: 3.0, width: 1.02, height: 1.32, arch: 0, door: 0, bays: 9 }
 const giudeccaPeriod = { bay: 3.2, rise: 3.0, width: 0.9, height: 1.3, arch: 0, door: 0, bays: 9 }
 // At most three wall-strip batches and 2100 wall strips, plus the localized c. 1863 corner.
@@ -70,7 +78,7 @@ const fregnanConcrete = new Color(fregnanWallSwatch)
 /** @typedef {{x: number, y: number, z: number}} Tile */
 /** @typedef {ReturnType<import('maplibre-gl').Map['querySourceFeatures']>[number] & { tile?: Tile }} WallFeature */
 /** @typedef {WallFeature & { tile: Tile }} CanonicalWallFeature */
-/** @typedef {typeof periods[number]} Period */
+/** @typedef {{bay: number, rise: number, width: number, height: number, arch: number, door: number, bays: number}} Period */
 /** @typedef {[number, number]} Point */
 /** @typedef {{feature: CanonicalWallFeature, rings: Point[][], minX: number, minY: number, maxX: number, maxY: number}} Footprint */
 /** @typedef {{start: Point, end: Point, length: number, flip: boolean, broad: boolean, height: number, colour: Color, stone: Color, trim: number, panels: boolean, canalHouse: boolean, parcelMatched: boolean, parcelFrontageId?: string, campoCorner: boolean, pairedWindows: boolean, santaCroceWindows: boolean, laneLayout: number}} Edge */
@@ -97,7 +105,7 @@ export function footprintsByTile(features, edition) {
   const tiles = new Map()
   for (const feature of features) {
     const { tier, first, last, base, height } = feature.properties
-    if (tier !== 'wall' || !Number.isInteger(first) || !Number.isInteger(last) ||
+    if (tier !== 'wall' || !isEditionSlot(first) || !isEditionSlot(last) ||
         edition < first || edition > last || base !== 0 || !(height > 0)) continue
     const geometry = feature.geometry
     if (geometry.type !== 'Polygon' && geometry.type !== 'MultiPolygon') continue
@@ -500,8 +508,8 @@ const fragment = `
 
 /** @param {Period} period @param {{value: number}} fade */
 function facadeMaterial(period, fade) {
-  const hasCanalHouse = period === periods[domesticFacadeEditions.indexOf('c1863')]
-  const hasCastelloLane = period === earlyBlockPeriods[domesticFacadeEditions.indexOf('c1729')]
+  const hasCanalHouse = period === periods.c1863
+  const hasCastelloLane = period === earlyBlockPeriods.c1729
   // Blend only the openings over the existing lit wall, with its depth intact.
   const material = new MeshStandardMaterial({
     vertexColors: true, roughness: 0.98, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -2,
@@ -590,12 +598,12 @@ export function attachFregnanCourtyard(map, scene, origin, scale) {
  * @returns {() => void}
  */
 export function attachOrdinaryFacades(map, scene, eraId, origin, scale, appearanceFor, typeFacades) {
-  const edition = domesticFacadeEditions.indexOf(eraId)
+  const edition = editionSlot(eraId)
   if (edition < 0 || !appearanceFor) return () => {}
   const fade = { value: 0 }
   /** @type {{batch: Batch, period: Period, material: MeshStandardMaterial, mesh?: Mesh}[]} */
-  const batches = [{ batch: 'historic', period: periods[edition], material: facadeMaterial(periods[edition], fade) }]
-  const block = earlyBlockPeriods[edition] ?? (edition >= 6 ? blockPeriod : undefined)
+  const batches = [{ batch: 'historic', period: periods[eraId], material: facadeMaterial(periods[eraId], fade) }]
+  const block = earlyBlockPeriods[eraId] ?? (edition >= 6 ? blockPeriod : undefined)
   if (block) batches.push({ batch: 'block', period: block, material: facadeMaterial(block, fade) })
   if (eraId === 'today') batches.push({ batch: 'giudecca', period: giudeccaPeriod, material: facadeMaterial(giudeccaPeriod, fade) })
   const generated = typeFacades?.(scene, eraId, origin, scale, appearanceFor, fade)

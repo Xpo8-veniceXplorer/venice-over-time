@@ -7,7 +7,7 @@ import { gunzipSync } from 'node:zlib'
 
 export const repoRoot = fileURLToPath(new URL('..', import.meta.url))
 
-export const editionIds = ['421', 'c540', 'c700', 'c840', 'c1000', 'c1200', 'c1346', '1500', 'c1729', '1846', 'c1863', 'c1886', '1913', '1997', 'today']
+export const editionIds = ['421', 'c540', 'c700', 'c840', 'c1000', 'c1100', 'c1200', 'c1346', '1500', 'c1600', 'c1729', '1846', 'c1863', 'c1886', '1913', '1997', 'today']
 export const sourceTypes = ['map', 'archive', 'book', 'article', 'view', 'photo', 'dataset', 'map-feature', 'image', 'encyclopedia', 'web']
 export const sourceRights = ['cleared', 'holder', 'own', 'unverified', 'restricted']
 export const licences = ['CC-BY-4.0', 'ODbL-1.0', 'CC-BY-3.0', 'CC-BY-NC-SA-3.0-IT', 'CC0-1.0', 'MIT', 'restricted']
@@ -172,12 +172,17 @@ export function checkEntries(directory, { areaEditionKeys, placeIds }) {
     for (const id of gap.places ?? []) if (!places.has(id)) problems.push(name + ': unknown place ' + id)
     for (const path of gap.notes ?? []) if (!notePaths.has(path)) problems.push(name + ': no note entry for ' + path)
     if (gap.work) {
-      const { priority, checked, result, next, request } = gap.work
-      if (!Number.isInteger(priority) || priority < 1 || priorities.has(priority)) problems.push(name + ': work priority must be a unique positive integer')
-      priorities.add(priority)
+      const { priority, checked, result, next, request, sources } = gap.work
+      if (priority !== undefined) {
+        if (!Number.isInteger(priority) || priority < 1 || priorities.has(priority)) problems.push(name + ': work priority must be a unique positive integer')
+        priorities.add(priority)
+      }
       if (!/^\d{4}-\d{2}-\d{2}$/.test(checked ?? '') || !Number.isFinite(Date.parse(checked)) ||
         new Date(checked).toISOString().slice(0, 10) !== checked) problems.push(name + ': work needs a valid check date')
       if (!bilingual(result) || !bilingual(next)) problems.push(name + ': work needs a result and next source in en and it')
+      if (sources !== undefined && (!Array.isArray(sources) || sources.some(url => !urls.has(url)))) {
+        problems.push(name + ': work sources must name registered source URLs')
+      }
       if (request !== undefined && !/^\d+-[a-z0-9-]+$/.test(request)) problems.push(name + ': invalid archive request anchor')
     }
     if (gap.holder !== undefined && !isText(gap.holder)) problems.push(name + ': holder must be text')

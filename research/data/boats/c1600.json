@@ -1,0 +1,460 @@
+{
+ "edition": "c1600",
+ "sources": {
+  "debarbari": {
+   "title": {
+    "en": "Jacopo de’ Barbari, View of Venice (1500), Cleveland Museum of Art 1949.565",
+    "it": "Jacopo de’ Barbari, Veduta di Venezia (1500), Cleveland Museum of Art 1949.565"
+   },
+   "url": "https://www.clevelandart.org/art/1949.565",
+   "date": "1500"
+  },
+  "carpaccio-rialto": {
+   "title": {
+    "en": "Vittore Carpaccio, Miracle of the Relic of the Cross at the Ponte di Rialto, Gallerie dell’Accademia (Commons file)",
+    "it": "Vittore Carpaccio, Miracolo della reliquia della Croce al ponte di Rialto, Gallerie dell’Accademia (file di Commons)"
+   },
+   "url": "https://commons.wikimedia.org/wiki/File:Accademia_-_Miracle_of_the_Holy_Cross_at_Rialto_by_Vittore_Carpaccio.jpg",
+   "date": "c. 1494–1496"
+  },
+  "carpaccio-rialto-yorck": {
+   "title": {
+    "en": "Vittore Carpaccio, Miracle of the Relic of the Cross at the Ponte di Rialto (Yorck Project reproduction on Commons)",
+    "it": "Vittore Carpaccio, Miracolo della reliquia della Croce al ponte di Rialto (riproduzione Yorck Project su Commons)"
+   },
+   "url": "https://commons.wikimedia.org/wiki/File:Vittore_Carpaccio_-_The_Miracle_of_the_Relic_of_the_Cross_at_the_Ponte_di_Rialto_-_Gallerie_dell'Accademia_Venice.jpg",
+   "date": "c. 1494–1496"
+  },
+  "wiki-gondola": {
+   "title": {
+    "en": "Gondola, Italian Wikipedia (revision 152935227)",
+    "it": "Gondola, Wikipedia in italiano (revisione 152935227)"
+   },
+   "url": "https://it.wikipedia.org/w/index.php?title=Gondola&oldid=152935227",
+   "date": "2026-10-16"
+  },
+  "penzo-models": {
+   "title": {
+    "en": "Gilberto Penzo, models of Venetian work boats",
+    "it": "Gilberto Penzo, modelli di barche da lavoro veneziane"
+   },
+   "url": "https://www.veniceboats.com/it-modelli-barche-lavoro.htm"
+  },
+  "wiki-burchio": {
+   "title": {
+    "en": "Burchio, Italian Wikipedia (revision 149200177)",
+    "it": "Burchio, Wikipedia in italiano (revisione 149200177)"
+   },
+   "url": "https://it.wikipedia.org/w/index.php?title=Burchio&oldid=149200177",
+   "date": "2026-02-02"
+  },
+  "penzo-boccalama": {
+   "title": {
+    "en": "Gilberto Penzo, the galley and the rascona of San Marco in Boccalama",
+    "it": "Gilberto Penzo, la galea e la rascona di San Marco in Boccalama"
+   },
+   "url": "https://www.veniceboats.com/it-flotta-archeologia-boccalama.htm",
+   "date": "14th-century wrecks, excavated 2001"
+  },
+  "canaletto-mendicanti": {
+   "title": {
+    "en": "Canaletto, The Rio dei Mendicanti (Ca’ Rezzonico), Commons reproduction",
+    "it": "Canaletto, Il rio dei Mendicanti (Ca’ Rezzonico), riproduzione su Commons"
+   },
+   "url": "https://commons.wikimedia.org/wiki/File:Ca%27_Rezzonico_-_Il_rio_dei_Mendicanti_-_Canaletto.jpg",
+   "date": "1721–24"
+  },
+  "canaletto-balbi": {
+   "title": {
+    "en": "Canaletto, The Grand Canal from Palazzo Balbi towards the Rialto (Ca’ Rezzonico), Commons reproduction",
+    "it": "Canaletto, Il Canal Grande da palazzo Balbi verso Rialto (Ca’ Rezzonico), riproduzione su Commons"
+   },
+   "url": "https://commons.wikimedia.org/wiki/File:Ca%27_Rezzonico_-_Canal_Grande_da_Palazzo_Balbi_a_Rialto_C.1722_-_Canaletto.jpg",
+   "date": "1721–24"
+  },
+  "canaletto-stonemason": {
+   "title": {
+    "en": "Canaletto, The Stonemason’s Yard (National Gallery, NG127)",
+    "it": "Canaletto, Il cantiere dei tagliapietra (National Gallery, NG127)"
+   },
+   "url": "https://www.nationalgallery.org.uk/paintings/canaletto-the-stonemason-s-yard",
+   "date": "late 1720s"
+  },
+  "canaletto-riva-khm": {
+   "title": {
+    "en": "Canaletto, The Riva degli Schiavoni (Kunsthistorisches Museum, GG 6332)",
+    "it": "Canaletto, La Riva degli Schiavoni (Kunsthistorisches Museum, GG 6332)"
+   },
+   "url": "https://www.khm.at/en/artworks/die-riva-degli-schiavoni-in-venedig-420",
+   "date": "c. 1724–30"
+  },
+  "canaletto-bacino-cardiff": {
+   "title": {
+    "en": "Canaletto, The Bacino di San Marco looking north (National Museum Cardiff, NMW A 76), Commons reproduction",
+    "it": "Canaletto, Il bacino di San Marco verso nord (National Museum Cardiff, NMW A 76), riproduzione su Commons"
+   },
+   "url": "https://commons.wikimedia.org/wiki/File:Canaletto_(1697-1768)_-_The_Bacino_di_San_Marco,_Looking_North_-_NMW_A_76_-_National_Museum_Cardiff.jpg",
+   "date": "1730"
+  }
+ },
+ "types": {
+  "gondola": {
+   "name": {
+    "en": "gondola",
+    "it": "gondola"
+   },
+   "description": {
+    "en": "The Venetian passenger boat as drawn around 1500 and carried to c. 1600: shorter, wider and lower than today’s, the same at both ends, with a removable cabin (felze), rowed standing from the stern. Its form drew near today’s only between 1600 and 1700.",
+    "it": "La barca da passeggeri veneziana come è disegnata intorno al 1500 e riportata al 1600 circa: più corta, più larga e più bassa di quella odierna, uguale alle due estremità, con una cabina smontabile (felze), vogata in piedi da poppa. La sua forma si avvicinò a quella attuale solo fra il 1600 e il 1700."
+   },
+   "years": [
+    1094,
+    2026
+   ],
+   "form": {
+    "hull": "gondola",
+    "lengthM": 9.5,
+    "beamM": 1.6,
+    "freeboardM": 0.35,
+    "bowRiseM": 0.5,
+    "sternRiseM": 0.5,
+    "deckhouses": [
+     {
+      "from": 0.4,
+      "to": 0.62,
+      "widthShare": 0.8,
+      "heightM": 1.1,
+      "colour": "#45382e"
+     }
+    ],
+    "colours": {
+     "hull": "#272525"
+    }
+   },
+   "grades": {
+    "footprint": {
+     "grade": "C",
+     "reason": {
+      "en": "No gondola of 1500 was measured. Wikipedia reads Gentile Bellini’s painting of about 1500 as showing gondolas shorter and wider than today’s 10.85 × 1.5 m, and Carpaccio’s match it; the atlas draws 9.5 × 1.6 m. The form of about 1500 is carried to c. 1600, as Wikipedia dates the change towards today’s shape to 1600–1700.",
+      "it": "Nessuna gondola del 1500 fu misurata. Wikipedia legge nel dipinto di Gentile Bellini del 1500 circa gondole più corte e più larghe delle attuali, di 10,85 × 1,5 m, e quelle di Carpaccio concordano; l’atlante le disegna di 9,5 × 1,6 m. La forma del 1500 circa è riportata al 1600 circa, poiché Wikipedia data al 1600–1700 il mutamento verso la forma attuale."
+     },
+     "sourceIds": [
+      "wiki-gondola",
+      "carpaccio-rialto"
+     ]
+    },
+    "height": {
+     "grade": "C",
+     "reason": {
+      "en": "Carpaccio’s gondolas sit very low, their decks just above the water and their ends rising only a little; read against the standing oarsmen, that gives 0.35 m of freeboard, ends 0.5 m higher and a cabin 1.1 m high. Carried to c. 1600 with the form.",
+      "it": "Le gondole di Carpaccio stanno molto basse, con i ponti appena sopra l’acqua e le estremità poco rialzate; confrontate con i rematori in piedi danno 0,35 m di bordo libero, estremità più alte di 0,5 m e una cabina alta 1,1 m. Riportati al 1600 circa con la forma."
+     },
+     "sourceIds": [
+      "carpaccio-rialto",
+      "wiki-gondola"
+     ]
+    },
+    "appearance": {
+     "grade": "C",
+     "reason": {
+      "en": "Carpaccio’s Rialto canvas shows dark pitched hulls and the felze as an arched frame under a dark cover; the colours are the mean of the two reproductions sampled, which differ in tone. The woodcut shows the same form. Carried to c. 1600, which no sampled view shows, so C. The Senate’s sumptuary decrees that spread black over the whole boat began in 1609 (Wikipedia).",
+      "it": "La tela di Carpaccio a Rialto mostra scafi scuri impeciati e il felze come un’armatura ad archi sotto una copertura scura; i colori sono la media delle due riproduzioni campionate, che differiscono nel tono. La xilografia mostra la stessa forma. Riportati al 1600 circa, che nessuna veduta campionata mostra, perciò C. I decreti suntuari del Senato che estesero il nero a tutta la barca iniziarono nel 1609 (Wikipedia)."
+     },
+     "sourceIds": [
+      "carpaccio-rialto",
+      "carpaccio-rialto-yorck",
+      "debarbari"
+     ]
+    },
+    "date": {
+     "grade": "C",
+     "reason": {
+      "en": "A ducal privilege of 1094 first names the gondola, and Wikipedia gives about 10,000 gondolas in 1580, without a cited source. No view of c. 1600 has been read for this form, so C.",
+      "it": "Un privilegio dogale del 1094 nomina per primo la gondola, e Wikipedia indica circa 10.000 gondole nel 1580, senza fonte citata. Nessuna veduta del 1600 circa è stata letta per questa forma, perciò C."
+     },
+     "sourceIds": [
+      "wiki-gondola",
+      "carpaccio-rialto",
+      "debarbari"
+     ]
+    }
+   }
+  },
+  "barca": {
+   "name": {
+    "en": "rowing boat (barca)",
+    "it": "barca a remi"
+   },
+   "description": {
+    "en": "The everyday flat-bottomed boat of the lagoon, rowed standing by one to four oarsmen, for goods, fishing and errands.",
+    "it": "La barca di tutti i giorni della laguna, a fondo piatto, vogata in piedi da uno a quattro rematori, per merci, pesca e commissioni."
+   },
+   "years": [
+    1494,
+    2026
+   ],
+   "form": {
+    "hull": "flat",
+    "lengthM": 8,
+    "beamM": 1.5,
+    "freeboardM": 0.4,
+    "bowRiseM": 0.2,
+    "sternRiseM": 0.15,
+    "colours": {
+     "hull": "#272525"
+    }
+   },
+   "grades": {
+    "footprint": {
+     "grade": "C",
+     "reason": {
+      "en": "The length is that of the traditional sandolo, whose 1:10 model by Penzo is 80 cm long; the woodcut’s small rowed boats stand in the same proportion to their oarsmen. The beam of 1.5 m is inferred. Carried to c. 1600 unchanged.",
+      "it": "La lunghezza è quella del sandolo tradizionale, il cui modello in scala 1:10 di Penzo è lungo 80 cm; le piccole barche a remi della xilografia stanno nella stessa proporzione con i rematori. La larghezza di 1,5 m è dedotta. Riportato al 1600 circa senza modifiche."
+     },
+     "sourceIds": [
+      "penzo-models",
+      "debarbari"
+     ]
+    },
+    "height": {
+     "grade": "C",
+     "reason": {
+      "en": "The woodcut and Carpaccio draw these boats as low as the gondolas, with the oarsmen standing high above the gunwale; 0.4 m of freeboard is inferred. Carried to c. 1600 unchanged.",
+      "it": "La xilografia e Carpaccio disegnano queste barche basse come le gondole, con i rematori in piedi ben sopra la falchetta; il bordo libero di 0,4 m è dedotto. Riportato al 1600 circa senza modifiche."
+     },
+     "sourceIds": [
+      "debarbari",
+      "carpaccio-rialto"
+     ]
+    },
+    "appearance": {
+     "grade": "C",
+     "reason": {
+      "en": "The plain open form is the woodcut’s. Carpaccio paints the boats round Rialto dark with pitch, but which of them are working boats is not certain, so the colour is inferred from the gondolas. Carried to c. 1600 unchanged.",
+      "it": "La forma semplice e aperta è quella della xilografia. Carpaccio dipinge scure di pece le barche intorno a Rialto, ma non è certo quali siano barche da lavoro, perciò il colore è dedotto dalle gondole. Riportato al 1600 circa senza modifiche."
+     },
+     "sourceIds": [
+      "debarbari",
+      "carpaccio-rialto"
+     ]
+    },
+    "date": {
+     "grade": "C",
+     "reason": {
+      "en": "The woodcut shows many such boats under way and moored in 1500; the range starts at the earliest dated view used here, though the type is older. The type is still in use today, so it stood in 1600, but no view of c. 1600 has been read for it: C.",
+      "it": "La xilografia mostra molte barche di questo tipo in navigazione e ormeggiate nel 1500; l’intervallo parte dalla prima veduta datata usata qui, anche se il tipo è più antico. Il tipo è in uso ancora oggi, perciò esisteva nel 1600, ma nessuna veduta del 1600 circa è stata letta per esso: C."
+     },
+     "sourceIds": [
+      "debarbari",
+      "carpaccio-rialto"
+     ]
+    }
+   }
+  },
+  "burchio": {
+   "name": {
+    "en": "cargo boat (burchio)",
+    "it": "burchio"
+   },
+   "description": {
+    "en": "A large flat-bottomed cargo boat of the lagoon and rivers, with a raised pointed bow, a cabin aft and a mast, also poled or rowed.",
+    "it": "Grossa barca da carico a fondo piatto della laguna e dei fiumi, con la prua a punta rialzata, una cabina a poppa e un albero; si spingeva anche con pertiche o remi."
+   },
+   "years": [
+    1500,
+    2026
+   ],
+   "form": {
+    "hull": "flat",
+    "lengthM": 20,
+    "beamM": 5,
+    "freeboardM": 0.8,
+    "bowRiseM": 0.8,
+    "sternRiseM": 0.3,
+    "deckhouses": [
+     {
+      "from": 0.1,
+      "to": 0.65,
+      "widthShare": 0.7,
+      "heightM": 1.6,
+      "colour": "#45382e"
+     }
+    ],
+    "masts": [
+     {
+      "at": 0.55,
+      "heightM": 11,
+      "rig": "lug",
+      "yardM": 7
+     }
+    ],
+    "colours": {
+     "hull": "#272525",
+     "rig": "#957373"
+    }
+   },
+   "grades": {
+    "footprint": {
+     "grade": "C",
+     "reason": {
+      "en": "Wikipedia gives burchi 20–35 m long; the atlas takes the low end, 20 × 5 m, with the beam in the proportion of the 14th-century flat-bottomed rascona found at Boccalama, 23.6 × 6 m. The woodcut’s cargo boats are drawn smaller than its ships. Carried to c. 1600 unchanged.",
+      "it": "Wikipedia indica burchi lunghi 20–35 m; l’atlante prende il valore minimo, 20 × 5 m, con la larghezza nella proporzione della rascona a fondo piatto del Trecento trovata a Boccalama, di 23,6 × 6 m. I burchi della xilografia sono disegnati più piccoli delle navi. Riportato al 1600 circa senza modifiche."
+     },
+     "sourceIds": [
+      "wiki-burchio",
+      "penzo-boccalama",
+      "debarbari"
+     ]
+    },
+    "height": {
+     "grade": "D",
+     "reason": {
+      "en": "No burchio of 1500 was measured: 0.8 m of freeboard, a cabin 1.6 m high and an 11 m mast are placeholders in the woodcut’s proportions. Carried to c. 1600 unchanged.",
+      "it": "Nessun burchio del 1500 fu misurato: 0,8 m di bordo libero, una cabina alta 1,6 m e un albero di 11 m sono valori provvisori nelle proporzioni della xilografia. Riportato al 1600 circa senza modifiche."
+     },
+     "sourceIds": [
+      "debarbari"
+     ]
+    },
+    "appearance": {
+     "grade": "C",
+     "reason": {
+      "en": "The woodcut draws cargo boats with a cabin aft and one mast at the Molo and at Rialto; Wikipedia’s later burchio has two masts with lug sails. No painting of 1500 gives their colour, so the hull takes the gondolas’ pitch. Carried to c. 1600 unchanged.",
+      "it": "La xilografia disegna al Molo e a Rialto barche da carico con una cabina a poppa e un albero; il burchio più tardo descritto da Wikipedia ha due alberi con vele al terzo. Nessun dipinto del 1500 ne dà il colore, perciò lo scafo prende la pece delle gondole. Riportato al 1600 circa senza modifiche."
+     },
+     "sourceIds": [
+      "debarbari",
+      "wiki-burchio",
+      "carpaccio-rialto"
+     ]
+    },
+    "date": {
+     "grade": "C",
+     "reason": {
+      "en": "The woodcut shows such cargo boats, with cabins and masts, at the Molo and at Rialto in 1500. Canaletto paints burchi in the 1720s too, so the type was in use in 1600, but no view of c. 1600 has been read for it: C.",
+      "it": "La xilografia mostra barche da carico di questo tipo, con cabina e albero, al Molo e a Rialto nel 1500. Canaletto dipinge burchi anche negli anni 1720, perciò il tipo era in uso nel 1600, ma nessuna veduta del 1600 circa è stata letta per esso: C."
+     },
+     "sourceIds": [
+      "debarbari"
+     ]
+    }
+   }
+  }
+ },
+ "moored": {
+  "rio": {
+   "per100m": [
+    1,
+    2.3,
+    6
+   ],
+   "mix": {
+    "gondola": 0.5,
+    "barca": 0.5
+   }
+  },
+  "canal": {
+   "per100m": [
+    0.5,
+    1.8,
+    6
+   ],
+   "mix": {
+    "gondola": 0.5,
+    "barca": 0.35,
+    "burchio": 0.15
+   }
+  },
+  "open": {
+   "per100m": [
+    0.5,
+    1.7,
+    4
+   ],
+   "mix": {
+    "barca": 0.5,
+    "gondola": 0.22,
+    "burchio": 0.28
+   }
+  },
+  "grade": "C",
+  "reason": {
+   "en": "No view of about 1600 has been counted. The densities lie between those counted for 1500 on the woodcut and for c. 1729 on Canaletto’s views, weighted by date: 1600 is 100 of the 229 years between them. The low and high values take the wider of the two ranges. The mix is 1500’s without its lateen ships, whose form is not supported after 1500.",
+   "it": "Nessuna veduta del 1600 circa è stata contata. Le densità stanno fra quelle contate per il 1500 sulla xilografia e per il 1729 circa sulle vedute di Canaletto, pesate secondo la data: il 1600 cade a 100 dei 229 anni che le separano. I valori minimo e massimo prendono il più ampio dei due intervalli. La composizione è quella del 1500 senza le navi latine, la cui forma non è attestata dopo il 1500."
+  },
+  "sourceIds": [
+   "debarbari",
+   "carpaccio-rialto",
+   "wiki-gondola",
+   "canaletto-mendicanti",
+   "canaletto-balbi",
+   "canaletto-stonemason",
+   "canaletto-riva-khm",
+   "canaletto-bacino-cardiff"
+  ]
+ },
+ "underWay": {
+  "rio": {
+   "count": [
+    30,
+    115,
+    400
+   ],
+   "mix": {
+    "gondola": 0.6,
+    "barca": 0.4
+   }
+  },
+  "canal": {
+   "count": [
+    20,
+    48,
+    70
+   ],
+   "mix": {
+    "gondola": 0.6,
+    "barca": 0.3,
+    "burchio": 0.1
+   }
+  },
+  "open": {
+   "count": [
+    30,
+    66,
+    170
+   ],
+   "mix": {
+    "barca": 0.58,
+    "gondola": 0.32,
+    "burchio": 0.1
+   }
+  },
+  "grade": "C",
+  "reason": {
+   "en": "No view of about 1600 has been counted. The counts lie between the woodcut’s of 1500 and those scaled from Canaletto’s views for c. 1729, weighted by date, with the wider of the two ranges. The mix is 1500’s without its lateen ships. Each boat is placed by rule.",
+   "it": "Nessuna veduta del 1600 circa è stata contata. I conteggi stanno fra quelli della xilografia del 1500 e quelli ricavati dalle vedute di Canaletto per il 1729 circa, pesati secondo la data, con il più ampio dei due intervalli. La composizione è quella del 1500 senza le navi latine. Ogni barca è collocata secondo la regola."
+  },
+  "sourceIds": [
+   "debarbari",
+   "canaletto-mendicanti",
+   "canaletto-balbi",
+   "canaletto-riva-khm",
+   "canaletto-bacino-cardiff"
+  ]
+ },
+ "berths": [],
+ "exclusions": [
+  {
+   "reason": {
+    "en": "No ship or galley is placed. The ship and galley forms of 1500 are supported only to 1500 and those of c. 1729 only from the 1700s, apart from the galea of 1550–1730, and no view of about 1600 has been read for the vessels in the basin or the Arsenale. Arzenti’s view of 1620–1630 and Scolari’s plan of 1603–1655 are the candidates (open question c1600-boats-ships).",
+    "it": "Non è collocata alcuna nave né galea. Le forme di navi e galee del 1500 sono attestate solo fino al 1500 e quelle del 1729 circa solo dal Settecento, salvo la galea del 1550–1730, e nessuna veduta del 1600 circa è stata letta per le imbarcazioni del bacino o dell’Arsenale. La veduta di Arzenti del 1620–1630 e la pianta di Scolari del 1603–1655 sono le candidate (questione aperta c1600-boats-ships)."
+   }
+  },
+  {
+   "reason": {
+    "en": "The Bucintoro is not placed: as in c. 1729, on an ordinary day it lay in its shed at the Arsenale.",
+    "it": "Il Bucintoro non è collocato: come nel 1729 circa, in un giorno qualsiasi stava nel suo capannone all’Arsenale."
+   }
+  }
+ ]
+}

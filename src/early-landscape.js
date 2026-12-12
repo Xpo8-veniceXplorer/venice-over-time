@@ -1,4 +1,4 @@
-import model from '../research/data/early-lagoon/geometry.json' with { type: 'json' }
+import { lagoonModel as model } from './early-lagoon-model.js'
 import { rivoalto540Limit } from './early-landscape-sources.js'
 
 export { earlyLandscapeSources, rivoalto540Limit } from './early-landscape-sources.js'
@@ -11,6 +11,7 @@ const waterSources = {
   c700: ['datum', 'index2016', 'central2017', 'north2017', 'north1983'],
   c840: ['datum', 'index2016', 'central2017', 'north2017', 'north1983'],
   c1000: ['datum', 'index2016', 'central2017', 'north2017', 'north1983'],
+  c1100: ['datum', 'index2016', 'central2017', 'north2017', 'north1983'],
   c1200: ['datum', 'index2016', 'central1999', 'north1983'],
   c1346: ['datum', 'index2016', 'central1999', 'north1983', 'stairs'],
   '1500': ['datum', 'stairs'],
@@ -210,11 +211,12 @@ const groundNotes = {
 }
 
 const before900 = new Set(['421', 'c540', 'c700', 'c840'])
-// The editions on the natural Rivoalto archipelago: those before 900 and c. 1000 (research/data/early-lagoon/build.py).
-const natural = new Set([...before900, 'c1000'])
-// c. 1000 stands on the c. 840 terrain: its cells take the reviewed grades, notes and sources of the c. 840 cell of the
-// same zone, unless terrain1000Notes and terrain1000Grades below give their own.
-const reviewedId = (/** @type {string} */ eraId, /** @type {string} */ id) => eraId === 'c1000' ? id.replace(/^c1000-/, 'c840-') : id
+// The editions on the natural Rivoalto archipelago: those before 900, c. 1000 and c. 1100 (research/data/early-lagoon/build.py).
+const natural = new Set([...before900, 'c1000', 'c1100'])
+// c. 1000 and c. 1100 stand on the c. 840 terrain: their cells take the reviewed grades, notes and sources of the c. 840
+// cell of the same zone, unless terrain1000Notes, terrain1100Notes and terrain1000Grades below give their own.
+const reviewedId = (/** @type {string} */ eraId, /** @type {string} */ id) =>
+  eraId === 'c1000' || eraId === 'c1100' ? id.replace(/^c1[01]00-/, 'c840-') : id
 
 // Before 900 the channels and salt marshes of the 2002 survey (research/data/early-lagoon/bathymetry.py).
 const bathymetryGrades = {
@@ -316,6 +318,21 @@ const terrain1000Notes = {
   'priuli-manfrin-bank': {
     en: 'A low bank of about 0.25 ha round the courtyard of Palazzo Priuli Manfrin on the Cannaregio canal. There Rossi et al. dated a reed surface to 893–1155 and a stake pen to 892–1152, and read the plot of c. 1000 as emerged ground used for gardens or stock, with no house. The bank stands 0.35 m above the water: dry at low and working water, marsh at high water. The gardens and the pen drawn on it are conjectural. The place follows the excavation (C). Outline, area and height are schematic (D).',
     it: 'Una riva bassa di circa 0,25 ha attorno al cortile di Palazzo Priuli Manfrin sul canale di Cannaregio. Qui Rossi et al. hanno datato un piano di canne all’893–1155 e un recinto di pali all’892–1152, e leggono il lotto del 1000 circa come terreno emerso usato per orti o per il bestiame, senza case. La riva sta 0,35 m sopra l’acqua: asciutta con acqua bassa e di riferimento, barena con acqua alta. Gli orti e il recinto disegnati sopra sono ipotetici. La posizione segue lo scavo (C). Perimetro, superficie e quota sono schematici (D).',
+  },
+}
+// What c. 1100 changes in the c. 1000 ground (archipelago_c1000.py). Its other cells keep their c. 1000 notes.
+const terrain1100Notes = {
+  'rivoalto-made-ground': {
+    en: 'Made ground of c. 1100, about 31 ha: the made ground of c. 1000, from Pietro Tribuno’s civitas strip to the reclamations towards Castello, and the marsh within 80 m of each church that a record dates by 1100 or that burned in 1106, filled round the parish core. The fill keeps off the firm ground, the lakes, the canal, the San Gregorio marsh and the places where no house stood at either date, and it reaches no open water, so it adds about 2 ha. With the firm ground the Rialto group holds about 106 ha of firm and made ground. It stands 0.45 m above the water, as at c. 1000: dry at low and working water, wet at high water. The places follow the texts and the parishes (C). Outlines, areas and height are schematic (D).',
+    it: 'Terreni di riporto del 1100 circa, circa 31 ha: i terreni di riporto del 1000 circa, dalla fascia della civitas di Pietro Tribuno alle bonifiche verso Castello, e la barena entro 80 m da ogni chiesa che una fonte data entro il 1100 o che bruciò nel 1106, interrata attorno al nucleo parrocchiale. L’interramento evita il suolo stabile, i laghi, il canale, la palude di San Gregorio e i luoghi dove a nessuna delle due date sorgevano case, e non raggiunge l’acqua aperta, perciò aggiunge circa 2 ha. Con il suolo stabile il gruppo di Rialto conta circa 106 ha di suolo stabile e di riporto. Il terreno sta 0,45 m sopra l’acqua, come intorno al 1000: asciutto con acqua bassa e di riferimento, bagnato con acqua alta. Le posizioni seguono i testi e le parrocchie (C). Perimetri, superfici e quota sono schematici (D).',
+  },
+  'rivoalto-marsh-islands': {
+    en: 'Marsh round the firm ground of the islands, and marsh islands where the research places marsh: Canaleclo, the ground between Luprio and Dorsoduro, the Frari ponds and Castello. By c. 1100 the fill round the churches has taken a little more of it, leaving about 68 ha, without houses. The pattern follows Ammerman’s map of the early archipelago, which is not traced. The place is inferred (C). Outlines, areas, ground level and date are schematic (D).',
+    it: 'Barene intorno al suolo stabile delle isole, e isole di barena dove la ricerca colloca la palude: Canaleclo, i terreni tra Luprio e Dorsoduro, gli stagni dei Frari e Castello. Intorno al 1100 gli interramenti attorno alle chiese ne hanno occupato ancora una piccola parte, e restano circa 68 ha, senza case. Il disegno segue la carta dell’arcipelago delle origini di Ammerman, senza ricalcarla. La posizione è dedotta (C). Perimetri, superfici, quota e data sono schematici (D).',
+  },
+  'rivoalto-channel': {
+    en: 'The Grand Canal at c. 1100 is drawn as at c. 1000: the course of c. 840 between banks advanced by fill, about 58–84 m wide north of Rialto and 116–122 m to the south. No source dates a change to its banks between 1000 and 1100. Its course, widths, banks and bed are schematic (D).',
+    it: 'Intorno al 1100 il Canal Grande è disegnato come intorno al 1000: il corso dell’840 circa tra rive avanzate con interramenti, largo circa 58–84 m a nord di Rialto e 116–122 m più a sud. Nessuna fonte data un cambiamento delle sue rive tra il 1000 e il 1100. Corso, larghezze, rive e fondale sono schematici (D).',
   },
 }
 const terrain1000Grades = {
@@ -471,9 +488,10 @@ export function earlyLandscape(eraId, water = 'working') {
       const channelLabel = rivoalto && rivoaltoEarlyChannelLabels[properties.zone]
       const medievalGround = eraId === 'c1346' && ['rivoalto-flats', 'rivoalto-north'].includes(properties.zone)
       const medievalCanal = eraId === 'c1346' && properties.zone === 'medieval-grand-canal'
-      const northScenario = ['c700', 'c840', 'c1000'].includes(eraId) && northScenarioZones.has(properties.zone)
+      const northScenario = ['c700', 'c840', 'c1000', 'c1100'].includes(eraId) && northScenarioZones.has(properties.zone)
       const reviewed = reviewedId(eraId, properties.id)
-      const own1000 = eraId === 'c1000' ? terrain1000Notes[properties.zone] : undefined
+      const own1000 = eraId === 'c1000' ? terrain1000Notes[properties.zone]
+        : eraId === 'c1100' ? terrain1100Notes[properties.zone] ?? terrain1000Notes[properties.zone] : undefined
       const medievalNote = eraId === 'c1200' && cannaregio1200Terrain[properties.zone]
       const giudeccaNote = giudeccaTerrain[properties.zone]
       // On the natural archipelago the 2002 survey and the archipelago explain their own cells; a row's general note follows.
@@ -526,7 +544,7 @@ export function earlyLandscape(eraId, water = 'working') {
             ...(builtGround ? { roof: 'N' } : {}),
             ...(northScenario ? { date: 'D', ...(northScenarioChannels.has(properties.zone) ? { position: 'D' } : {}) } : {}),
             ...(natural.has(eraId) ? bathymetryGrades[properties.zone] : {}),
-            ...(eraId === 'c1000' ? terrain1000Grades[properties.zone] : {}),
+            ...(eraId === 'c1000' || eraId === 'c1100' ? terrain1000Grades[properties.zone] : {}),
           },
           basis: 'schematic',
           ...(castelloNote ? { note: castelloNote } : {}),

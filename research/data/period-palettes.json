@@ -88,6 +88,134 @@
    ]
   }
  },
+ "c1600": {
+  "wall": {
+   "basis": "carried",
+   "from": [
+    "1500",
+    "c1729"
+   ],
+   "sourceIds": [
+    "canaletto-ca-rezzonico-views",
+    "carlevarijs-regatta-1711",
+    "rialto-carpaccio-frontages",
+    "true-cross-bellini-san-lorenzo",
+    "true-cross-mansueti-san-lio"
+   ],
+   "tones": [
+    {
+     "colour": "#e0ccc4",
+     "material": "lime-plaster",
+     "share": 0.056
+    },
+    {
+     "colour": "#b7a498",
+     "material": "lime-plaster",
+     "share": 0.113
+    },
+    {
+     "colour": "#bb9276",
+     "material": "lime-plaster",
+     "share": 0.225
+    },
+    {
+     "colour": "#806456",
+     "material": "lime-plaster",
+     "share": 0.169
+    },
+    {
+     "colour": "#e4d2b5",
+     "material": "lime-plaster",
+     "share": 0.073
+    },
+    {
+     "colour": "#b3936b",
+     "material": "lime-plaster",
+     "share": 0.109
+    },
+    {
+     "colour": "#957c5d",
+     "material": "lime-plaster",
+     "share": 0.145
+    },
+    {
+     "colour": "#725648",
+     "material": "lime-plaster",
+     "share": 0.109
+    }
+   ]
+  },
+  "trim": {
+   "basis": "carried",
+   "from": [
+    "1500",
+    "c1729"
+   ],
+   "sourceIds": [
+    "canaletto-ca-rezzonico-views",
+    "rialto-carpaccio-frontages",
+    "true-cross-bellini-san-lorenzo"
+   ],
+   "tones": [
+    {
+     "colour": "#dfd3cf",
+     "material": "istrian-stone",
+     "share": 0.282
+    },
+    {
+     "colour": "#ddc3a9",
+     "material": "istrian-stone",
+     "share": 0.282
+    },
+    {
+     "colour": "#ccbda5",
+     "material": "istrian-stone",
+     "share": 0.218
+    },
+    {
+     "colour": "#98805a",
+     "material": "istrian-stone",
+     "share": 0.218
+    }
+   ]
+  },
+  "roof": {
+   "basis": "carried",
+   "from": [
+    "1997"
+   ],
+   "sourceIds": [
+    "pcn-orthophoto-2000"
+   ],
+   "tones": [
+    {
+     "colour": "#c8af9e",
+     "material": "clay-roof-tile",
+     "share": 0.183
+    },
+    {
+     "colour": "#ba9c8d",
+     "material": "clay-roof-tile",
+     "share": 0.366
+    },
+    {
+     "colour": "#a98f83",
+     "material": "clay-roof-tile",
+     "share": 0.318
+    },
+    {
+     "colour": "#927b72",
+     "material": "clay-roof-tile",
+     "share": 0.112
+    },
+    {
+     "colour": "#63544e",
+     "material": "clay-roof-tile",
+     "share": 0.021
+    }
+   ]
+  }
+ },
  "c1729": {
   "wall": {
    "basis": "sampled",

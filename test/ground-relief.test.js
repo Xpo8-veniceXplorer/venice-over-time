@@ -356,6 +356,34 @@ test('over the water a timber bridge stands on pairs of posts, and a stone one o
   assert.equal(footings(undefined, canal).feet.length, 0, 'a stone bridge stands on its arch')
 })
 
+/** The vertex offsets in a flat colour array that carry a colour. */
+const coloured = (colours, hex) => {
+  const colour = new Color(hex).toArray()
+  const found = []
+  for (let i = 0; i < colours.length; i += 3) if (colour.every((value, k) => Math.abs(colours[i + k] - value) < 1e-6)) found.push(i)
+  return found
+}
+
+test('an iron bridge keeps the stone bridge’s steps and arch, with its sides, arch and rails in iron', () => {
+  const ring = [[0, 0], [12, 0], [12, 3], [0, 3]]
+  const [positions, colours, stone, stoneColours] = [[], [], [], []]
+  bridgeDeck([ring], positions, colours, undefined, { shores: canal, parapets: 'rails', iron: true })
+  bridgeDeck([ring], stone, stoneColours, undefined, { shores: canal, parapets: 'rails' })
+  // The same steps, arch and rails as a stone bridge: only the colours change.
+  assert.deepEqual(positions, stone)
+  const iron = new Set(coloured(colours, '#655a4a'))
+  assert.ok(iron.size, 'iron')
+  assert.equal(coloured(colours, '#8f6d5b').length, 0, 'no brick')
+  assert.equal(coloured(stoneColours, '#655a4a').length, 0, 'a stone bridge has no iron')
+  // Everything below the street is the iron arch, and everything well above the crown is the iron rail.
+  for (let i = 0; i < positions.length; i += 3) {
+    const z = positions[i + 2]
+    if (z < -1e-9 || z > bridgeRise(12) + 0.5) assert.ok(iron.has(i), `iron at ${positions.slice(i, i + 3).map(v => v.toFixed(2))}`)
+  }
+  // The treads keep their stone.
+  assert.ok(coloured(colours, '#bab3a7').length && coloured(colours, '#ebe5d9').length)
+})
+
 test('a short bridge keeps its steps low and lowers its crown instead', () => {
   const positions = []
   bridgeDeck([[[0, 0], [3, 0], [3, 2], [0, 2]]], positions, [])
@@ -669,4 +697,79 @@ test('a bridge across the edge of the city model is cut at the edge', async () =
   const edge = (maplibregl.MercatorCoordinate.fromLngLat([12.306, 45.435]).x - origin.x) / scale
   assert.ok(Math.min(...xs) > edge - 0.01)
   dispose()
+})
+
+test('an iron or stone bridge recorded flat lies as a smooth deck at the flat rise, in its own colours', async () => {
+  const at = ([x, y]) => [12.335 + x / 78117, 45.435 + y / 111132]
+  const tile = { z: 14, x: 1, y: 1 }
+  const deck = y => ({ type: 'Polygon', coordinates: [[[0, y], [12, y], [12, y + 3], [0, y + 3], [0, y]].map(at)] })
+  const map = new FakeMap({ zoom: 16, layers: { 'city-period-bridges': {}, 'city-period-bridge-outlines': {} }, features: [
+    { source: 'venice', id: 21, tile, properties: { class: 'bridge' }, geometry: deck(0) },
+    { source: 'venice', id: 22, tile, properties: { class: 'bridge' }, geometry: deck(40) },
+  ] })
+  // An iron passerella and a stone slab, both recorded flat and without parapets.
+  const forms = new Map([[21, { material: 'iron', profile: 'flat', parapets: 'none' }], [22, { material: 'stone', profile: 'flat', parapets: 'none' }]])
+  const scene = new Scene()
+  const dispose = attachBridgeDecks(/** @type {any} */ (map), scene, origin, scale, [], forms,
+    { layer: 'city-period-bridges', outlines: 'city-period-bridge-outlines' })
+  await settle()
+  const [mesh] = scene.children.filter(child => child instanceof Mesh)
+  const [positions, colours] = ['position', 'color'].map(name => [...(mesh?.geometry.getAttribute(name).array ?? [])])
+  const near = y => Array.from({ length: positions.length / 3 }, (_, i) => i)
+    .filter(i => Math.abs(positions[i * 3 + 1] - y - 1.5) < 3)
+  const top = vertices => Math.max(...vertices.map(i => positions[i * 3 + 2]))
+  const has = (vertices, hex) => vertices.some(i => coloured(colours.slice(i * 3, i * 3 + 3), hex).length === 1)
+  const [iron, stone] = [near(0), near(40)]
+  assert.ok(iron.length && stone.length, 'both bridges')
+  // Neither climbs the stepped flights of an arched bridge.
+  assert.ok(Math.abs(top(iron) - timberRise('flat', 12)) < 0.05, `iron crown ${top(iron)}`)
+  assert.ok(Math.abs(top(stone) - timberRise('flat', 12)) < 0.05, `stone crown ${top(stone)}`)
+  assert.ok(has(iron, '#655a4a'), 'iron sides')
+  assert.ok(has(stone, '#bab3a7') && !has(stone, '#9a7a58'), 'a stone deck, not timber planking')
+  dispose()
+})
+
+test('a period edition builds only its own bridges, iron ones stepped, and its period outlines from their source', async () => {
+  const at = ([x, y]) => [12.335 + x / 78117, 45.435 + y / 111132]
+  const tile = { z: 14, x: 1, y: 1 }
+  const deck = y => ({ type: 'Polygon', coordinates: [[[0, y], [12, y], [12, y + 3], [0, y + 3], [0, y]].map(at)] })
+  const map = new FakeMap({ zoom: 16, layers: { 'city-period-bridges': {}, 'city-period-bridge-outlines': {} }, features: [
+    { source: 'venice', id: 11, tile, properties: { class: 'bridge' }, geometry: deck(0) },
+    // A present-day bridge the edition does not draw.
+    { source: 'venice', id: 12, tile, properties: { class: 'bridge' }, geometry: deck(40) },
+    // A crossing over a canal filled since, drawn on its period outline.
+    { source: 'period-bridges', tile, properties: { bridge: 'ponte-filled', class: 'bridge', material: 'timber' }, geometry: deck(80) },
+  ] })
+  const forms = new Map([[11, { material: 'iron', profile: 'arched', parapets: 'rails' }],
+    ['ponte-filled', { material: 'timber', profile: 'ramped', parapets: 'none' }]])
+  const layers = { layer: 'city-period-bridges', outlines: 'city-period-bridge-outlines' }
+  /** The deck's vertices with their colours, from a scene. */
+  const vertices = scene => {
+    const [mesh] = scene.children.filter(child => child instanceof Mesh)
+    const [positions, colours] = ['position', 'color'].map(name => [...(mesh?.geometry.getAttribute(name).array ?? [])])
+    return Array.from({ length: positions.length / 3 }, (_, i) => ({ at: positions.slice(i * 3, i * 3 + 3), colour: colours.slice(i * 3, i * 3 + 3) }))
+  }
+  const near = (found, y) => found.filter(({ at }) => Math.abs(at[1] - y - 1.5) < 3)
+  const is = (hex, { colour }) => coloured(colour, hex).length === 1
+  const scene = new Scene()
+  const dispose = attachBridgeDecks(/** @type {any} */ (map), scene, origin, scale, [], forms, layers)
+  await settle()
+  const found = vertices(scene)
+  // The iron bridge steps up to its crown under iron rails.
+  const iron = near(found, 0)
+  assert.ok(iron.some(vertex => is('#655a4a', vertex)), 'iron')
+  assert.ok(Math.abs(Math.max(...iron.map(({ at }) => at[2])) - (bridgeRise(12) + 1)) < 0.2, 'rails a metre above the crown')
+  assert.equal(near(found, 40).length, 0, 'a bridge the edition does not draw')
+  // The period outline is a smooth timber deck at the recorded profile, without parapets.
+  const outline = near(found, 80)
+  assert.ok(outline.length && outline.some(vertex => is('#9a7a58', vertex)), 'the timber outline')
+  assert.ok(Math.abs(Math.max(...outline.map(({ at }) => at[2])) - timberRise('ramped', 12)) < 0.05)
+  dispose()
+  // A landmark anchor leaves the crossing to its model, on a period outline as on a basemap bridge.
+  const anchored = new Scene()
+  const disposeAnchored = attachBridgeDecks(/** @type {any} */ (map), anchored, origin, scale, [at([6, 81.5])], forms, layers)
+  await settle()
+  assert.equal(near(vertices(anchored), 80).length, 0)
+  assert.ok(near(vertices(anchored), 0).length, 'the other bridge still stands')
+  disposeAnchored()
 })

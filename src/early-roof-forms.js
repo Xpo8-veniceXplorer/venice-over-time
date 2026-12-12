@@ -1,4 +1,4 @@
-// The roof form over each c. 1200 and c. 1346 site volume that has one. Shared with the early map
+// The roof form over each c. 1100, c. 1200 and c. 1346 site volume that has one. Shared with the early map
 // style without loading Three.js. A flat extrusion top with no entry here is a placeholder: ordinary
 // fabric grades its roof D, and a detailed site may not keep one after 900.
 //
@@ -37,6 +37,12 @@ const arsenale = /** @type {Record<string, RoofForm>} */ ({
 
 /** @type {Record<string, Record<string, RoofForm>>} */
 export const earlyRoofForms = {
+  // c. 1100 draws the Orseolo cathedral, the Contarini church and San Nicolò in the forms of c. 1200.
+  c1100: {
+    'torcello-cathedral-orseolo': torcello['torcello-cathedral-orseolo'],
+    'ducal-basilica': ducal['ducal-basilica'],
+    'medieval-lido-san-nicolo-church': { form: 'mesh' },
+  },
   c1200: {
     ...torcello,
     ...ducal,

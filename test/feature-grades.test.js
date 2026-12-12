@@ -28,6 +28,7 @@ import { bovoloCard, featureCard, santaCroce1913SampleCard, santaCroce1913Sample
 import { carpaccioChimneys, roofFittingEvidence } from '../src/roof-fitting-evidence.js'
 import { santaLucia1913LocatorLayer } from '../src/santa-lucia-frontage-evidence.js'
 import { churchReadings, defaultChurchReading, settlementEditions, torcelloHouseReading, torcelloInscription, waterLevels } from '../src/state.js'
+import { editionSlot } from '../src/evidence-editions.js'
 
 globalThis.location ??= new URL('https://example.org')
 
@@ -120,7 +121,7 @@ test('every building in the city tiles and every roofscape roof resolves six gra
   const features = [...buildings.map(properties => ({ first: properties.first, last: properties.last, properties })), ...roofs]
   const failures = []
   let checked = 0
-  for (const [edition, eraId] of evidenceEditionIds.entries()) {
+  for (const [edition, eraId] of evidenceEditionIds.map(id => /** @type {[number, string]} */ ([editionSlot(id), id]))) {
     for (const { first, last, properties } of features) {
       if (first > edition || last < edition) continue
       checked++
@@ -134,7 +135,7 @@ test('every building in the city tiles and every roofscape roof resolves six gra
 
 test('every city landmark, detailed site, map-layer feature, tracing, roof fitting and base record resolves six grades and registered sources', () => {
   const failures = []
-  for (const [edition, eraId] of evidenceEditionIds.entries()) {
+  for (const [edition, eraId] of evidenceEditionIds.map(id => /** @type {[number, string]} */ ([editionSlot(id), id]))) {
     for (const id of [...cityRecordIds(eraId), 'ordinary-building', 'modern-water']) {
       for (const gap of cityGaps(eraId, featureEvidence(eraId, id))) failures.push(`${eraId} ${id}: ${gap}`)
     }
@@ -265,7 +266,7 @@ function pickCard(eraId, layer, properties) {
   if (traced) {
     const { records, sources } = tracings.get(traced)
     const trace = records[recordId]
-    const edition = evidenceEditionIds.indexOf(eraId)
+    const edition = editionSlot(eraId)
     return trace && trace.first <= edition && edition <= trace.last ? traceCard(eraId, trace, sources, 'en') : ''
   }
   const featureId = layer === 'city-buildings' ? 'ordinary-building' : layer === 'city-water' ? 'modern-water' : properties.id
@@ -283,7 +284,7 @@ test('reader cards show six grades and a source link, apart from the frozen card
   }
   const pick = (eraId, layer, properties) => check([eraId, properties.building_id || properties.id, properties.tier]
     .filter(Boolean).join(' '), pickCard(eraId, layer, properties))
-  for (const [edition, eraId] of evidenceEditionIds.entries()) {
+  for (const [edition, eraId] of evidenceEditionIds.map(id => /** @type {[number, string]} */ ([editionSlot(id), id]))) {
     const drawn = buildings.filter(({ first, last }) => first <= edition && edition <= last)
     const random = seeded(edition + 1)
     // A fixed sample of the edition's buildings, each tier of every named building and every roofscape roof.

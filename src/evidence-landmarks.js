@@ -196,23 +196,32 @@ const giorgioEarlier = bi(
 export const sites = {
   'ponte-di-rialto': civil('san-polo', [
     form(0, 'present', 'Timber ramps and lifting leaves', 'Rampe e impalcato mobile in legno', 'CCCBBB', ['1500', 'carpaccio-rialto']),
+    // c. 1600 forms (slot 0.5) state what stood in 1600, graded without the later depictions (research/data/period-city/c1600.json).
+    { ...form(0.5, 'present', 'Stone arch with shops', 'Arcata in pietra con botteghe', 'CCCCCC', ['rialto-rondelet-1841', 'arpav-ctrn-edifici', 'rialto-osm-steps', 'rialto-size', 'rialto-span-enwiki', 'rialto-span-itwiki'], 1), note: rialtoStone },
     { ...form(1, 'present', 'Stone arch with shops', 'Arcata in pietra con botteghe', 'CCCCCC', ['rialto-rondelet-1841', 'arpav-ctrn-edifici', 'rialto-osm-steps', 'rialto-size', 'rialto-span-enwiki', 'rialto-span-itwiki']), note: rialtoStone },
   ], bi('The sources consulted give no measured dimension of the timber bridge. Its 46 m length follows the banks of the later stone bridge, and the 7 m deck, the ramps rising to 4.7 m and the raised leaves are estimated from Carpaccio’s and de’ Barbari’s unscaled views, as are the timber supports and the span’s clearances.',
     'Le fonti consultate non danno alcuna misura del ponte in legno. La lunghezza di 46 m segue le rive del successivo ponte in pietra, e l’impalcato di 7 m, le rampe che salgono a 4,7 m e le parti mobili sollevate sono stimati dalle vedute senza scala di Carpaccio e de’ Barbari, come i sostegni in legno e le luci libere.')),
   // An open bridge deck has no roof, and an open channel has no height or roof (grade N).
   'ponte-dell-accademia': civil('dorsoduro', [
     form(0, 'absent', 'Open channel before the first bridge', 'Canale aperto prima del primo ponte', 'CCNNBB'),
+    form(0.5, 'absent', 'Open channel before the first bridge', 'Canale aperto prima del primo ponte', 'CCNNCC'),
     form(3, 'present', 'Neville’s iron crossing', 'Ponte in ferro di Neville', 'CCCNCC'),
     form(6, 'present', 'Wood-clad arch following Miozzi’s design', 'Arcata rivestita in legno secondo il progetto di Miozzi', 'CCCNCC'),
   ],bi('Historic landing positions follow the modern banks approximately. The 1986 works replaced the original timber load-bearing structure with wood-clad steel. The modeled deck and metalwork need dated drawings.', 'Gli approdi storici seguono approssimativamente le rive odierne. Nel 1986 la struttura portante lignea fu sostituita con acciaio rivestito in legno. Impalcato e opere metalliche del modello richiedono disegni datati.')),
   'campanile-di-san-marco': civil('san-marco', [
     form(0, 'present', 'Earlier tower with temporary timber cap', 'Campanile precedente con copertura provvisoria in legno', 'CCCBBC', ['1500', 'campanile-cap']),
+    form(0.5, 'present', 'Earlier tower with spire', 'Campanile precedente con cuspide', 'CCCCCC', ['campanile-cap'], 1),
     form(1, 'present', 'Earlier tower with spire', 'Campanile precedente con cuspide', 'CCCCCC', ['campanile-cap']),
     rebuiltCampanile(5, 'CCACCC'), rebuiltCampanile(6, 'CCCCCC'),
   ], bi('The earlier and rebuilt towers have similar silhouettes. Donghi’s dimensioned section of June 1913 measures the rebuilt tower at 100.06 m from the foot of its stepped base, and the model follows it. The Procuratoria’s undated 98.6 m agrees with it above the steps. The measurement is of the 1913 edition’s date, so the height is graded A in 1913. Later editions carry it forward unchanged and stay C until a dated measurement supports A. Belfry details and the earlier tower’s dimensions remain approximate.', 'Il campanile precedente e quello ricostruito hanno profili simili. La sezione quotata di Donghi del giugno 1913 misura il campanile ricostruito in 100,06 m dal piede della base a gradoni e il modello la segue. I 98,6 m non datati indicati dalla Procuratoria vi corrispondono al di sopra dei gradoni. La misura è coeva all’edizione del 1913, perciò l’altezza ha grado A nel 1913. Le edizioni successive la riprendono invariata e restano C finché una misura datata non giustifichi il grado A. Restano approssimativi i dettagli della cella campanaria e le dimensioni del campanile precedente.')),
   'santa-maria-della-salute': civil('dorsoduro', [
     form(0, 'inferred', 'Santissima Trinità precinct before the votive church', 'Complesso della Santissima Trinità prima della chiesa votiva', 'CCCCCC',
       ['1500', 'salute-trinita-history', 'salute-trinita-detail']),
+    // In 1600 the precinct still stood: it was cleared for the votive church in 1631 (trinita-cleared-for-salute).
+    { ...form(0.5, 'inferred', 'Santissima Trinità precinct before the votive church', 'Complesso della Santissima Trinità prima della chiesa votiva', 'CCCCCC',
+      ['1500', 'salute-trinita-history', 'salute-trinita-detail'], 0), note: bi(
+      'In 1600 the Santissima Trinità precinct still stood on the future site of the Salute: Corner’s eighteenth-century history dates the clearance of its church, monastery and scuola for the votive church to 1631 (event trinita-cleared-for-salute). Its church, convent ranges, cloister and corner tower are the woodcut’s reading of 1500, carried forward, so every attribute is C, the date included. Which range was the church, and the precinct’s wall lines and heights, are estimated.',
+      'Nel 1600 il complesso della Santissima Trinità sorgeva ancora sul futuro sito della Salute: la storia settecentesca di Corner data al 1631 la demolizione della chiesa, del monastero e della scuola per la chiesa votiva (evento trinita-cleared-for-salute). Chiesa, corpi del convento, chiostro e torre d’angolo sono la lettura della xilografia del 1500, riportata in avanti, perciò ogni attributo, data compresa, è C. Quale corpo fosse la chiesa, e i fili dei muri e le altezze del complesso, sono stimati.') },
     form(1, 'present', 'Votive church with principal and secondary domes', 'Chiesa votiva con cupola principale e cupola minore', 'CCBCCC',
       ['c1729', 'santa-maria-della-salute-osm', 'salute-canaletto-400519', ...saluteMeasured]),
     saluteWithPlates(2, '1846'), saluteWithPlates(3, 'c1863'), saluteWithPlates(4, 'c1886'), saluteWithPlates(5, '1913'),
@@ -221,25 +230,32 @@ export const sites = {
   'san-stae': civil('santa-croce', [
     form(0, 'inferred', 'Earlier church with its nave parallel to the canal', 'Chiesa precedente con la navata parallela al canale', 'CCCCCB',
       ['1500', 'san-stae-veneziamuseo', 'san-stae-orientation', 'san-stae-bell-tower-osm']),
+    // In 1600 the earlier church stood; the woodcut dates 1500, so the date is inferred from the rebuilding of 1678.
+    form(0.5, 'inferred', 'Earlier church with its nave parallel to the canal', 'Chiesa precedente con la navata parallela al canale', 'CCCCCC',
+      ['san-stae-veneziamuseo', 'san-stae-orientation', 'san-stae-bell-tower-osm'], 0),
     form(1, 'present', 'Rossi façade facing the Grand Canal', 'Facciata di Rossi sul Canal Grande', 'CCCCCC'),
     form(7, 'present', 'Rossi façade facing the Grand Canal', 'Facciata di Rossi sul Canal Grande', 'BCCCCC', [], 1),
   ], bi('The 1500 woodcut labels S. Stai beside a crenellated tower without a roof. Veneziamuseo reads the print as showing the old church with its façade on the salizada, its apse on the Rio de San Stae and its flank to the canal, and the rebuilding begun in 1678 turned it to face the canal. The 1500 model follows that reading and places the tower on the mapped bell-tower site. The five aisles are documented. Their widths, the heights, the roofs and the finishes are estimated, so those attributes stay C. From c. 1729 the model places the tower on that site, behind the rebuilt church against its chancel. The 1808 land register first locates it there, and the modern map agrees.', 'La xilografia del 1500 indica S. Stai accanto a una torre merlata senza tetto. Veneziamuseo legge nella stampa la chiesa antica con la facciata sulla salizada, l’abside sul Rio de San Stae e il fianco sul canale; la ricostruzione avviata nel 1678 la rivolse al canale. Il modello del 1500 segue questa lettura e colloca la torre sul sito cartografato del campanile. Le cinque navate sono documentate. Larghezze, altezze, coperture e finiture sono stimate, perciò questi attributi restano C. Dal 1729 circa il modello colloca la torre su quel sito, dietro la chiesa ricostruita e addossata al presbiterio. Il catasto del 1808 è la prima fonte che la localizza lì, e la cartografia odierna concorda.')),
   'ponte-delle-guglie': civil('cannaregio', [
     form(0, 'inferred', 'Earlier timber crossing', 'Ponte precedente in legno', 'CCCNCC', ['guglie-earlier', 'guglie-accessibilita', '1500']),
+    form(0.5, 'present', 'Arch before the pinnacles', 'Arcata prima delle guglie', 'CCCNCC', ['guglie-earlier'], 1),
     form(1, 'present', 'Arch before the pinnacles', 'Arcata prima delle guglie', 'CCCNCC', ['guglie-earlier']),
     form(2, 'present', 'Stone and brick arch with four pinnacles', 'Arcata in pietra e laterizio con quattro guglie', 'CCCNCC'),
     form(6, 'present', 'Bridge after the 1987 intervention', 'Ponte dopo l’intervento del 1987', 'CCCNCC', ['guglie-accessibilita'], 2),
   ], bi('The timber geometry is inferred. The model simplifies the approaches and the two ramps with assisted steps added in 1987.', 'La geometria del ponte ligneo è ipotetica. Il modello semplifica gli accessi e le due rampe a gradino agevolato aggiunte nel 1987.')),
   arsenale: civil('castello', [
     form(0, 'present', 'Porta Magna and the two water-gate towers', 'Porta Magna e le due torri dell’ingresso d’acqua', 'CCCCBB', ['1500', 'arsenale-gates']),
+    form(0.5, 'present', 'Porta Magna with the Lepanto monuments and the water-gate towers', 'Porta Magna con i monumenti di Lepanto e le torri dell’ingresso d’acqua', 'CCCCCC', ['arsenale-gates']),
     form(1, 'present', 'Land portal with later monuments and water-gate towers', 'Portale di terra con i monumenti successivi e torri dell’ingresso d’acqua', 'CCCCCC', ['arsenale-gates']),
   ], bi('The print identifies both entrances. Verify tower rooflines, crenellations, monuments and their exact dates against drawings and works records.', 'La stampa identifica entrambi gli ingressi. Verificare profili delle coperture, merlature, monumenti e date precise su disegni e documenti di cantiere.')),
   'il-redentore': civil('giudecca', [
     form(0, 'absent', 'Giudecca waterfront before the church', 'Riva della Giudecca prima della chiesa', 'CCCCBC', ['1500']),
+    form(0.5, 'present', 'Palladian church with dome and twin towers', 'Chiesa palladiana con cupola e campanili gemelli', 'CCCCCC', [], 1),
     form(1, 'present', 'Palladian church with dome and twin towers', 'Chiesa palladiana con cupola e campanili gemelli', 'CCCCCC'),
   ], bi('The contemporary footprint informs the later church. On CISA’s 1:100 survey plan of July 1961 the nave and side chapels measure about 28.4–29.5 m across and about 71–73 m from the apse to the façade wall, against 28.8 m and 71.3 m in the model. Those two dimensions corroborate the model. The plan’s rectangular rooms beside the apse differ from the modeled round tower bases, and no survey matches an edition’s date, so the footprint stays C. Verify historical roof details and the 1500 shoreline locally.', 'La pianta odierna guida la chiesa successiva. Nella pianta di rilievo CISA in scala 1:100 del luglio 1961 il corpo della navata con le cappelle laterali misura circa 28,4–29,5 m di larghezza e circa 71–73 m dall’abside al muro di facciata, contro 28,8 m e 71,3 m nel modello. Le due misure confermano il modello. Gli ambienti rettangolari della pianta ai lati dell’abside differiscono dalle basi circolari delle torri nel modello e nessun rilievo coincide con la data di un’edizione, perciò la pianta resta C. Verificare i dettagli storici delle coperture e la linea di riva del 1500.')),
   'fondaco-dei-tedeschi': civil('san-marco', [
     form(0, 'inferred', 'Earlier depot', 'Fondaco precedente', 'CCCCCC'),
+    form(0.5, 'present', 'Rebuilt depot with courtyard', 'Fondaco ricostruito con cortile', 'CCCCCC'),
     form(1, 'present', 'Rebuilt depot with courtyard', 'Fondaco ricostruito con cortile', 'CCCCBC', ['fondaco-canaletto', 'c1729']),
     form(2, 'present', 'Rebuilt depot with courtyard', 'Fondaco ricostruito con cortile', 'CCCCCC', [], 1),
     form(6, 'present', 'Depot with inferred courtyard roof', 'Fondaco con copertura del cortile ipotizzata', 'CCCCCC', ['mase-orthophoto-1994-1998']),
@@ -247,6 +263,9 @@ export const sites = {
   ], bi('The earlier depot is conjectural. Canaletto’s view supports the c. 1729 canal-front chimney caps. The courtyard is modeled open through c. 1886, with a schematic iron-and-glass cover in 1913. The 1997 roof is inferred from the August 1996 aerial image. Its first installation date and exact profile remain uncertain. Today’s edition shows the post-conversion roof terrace.', 'Il fondaco precedente è ipotetico. La veduta di Canaletto documenta i comignoli del prospetto sul canale per il 1729 circa. Il cortile è rappresentato scoperto fino al 1886 circa e con una copertura schematica in ferro e vetro nel 1913. La copertura del 1997 è dedotta dalla ripresa aerea dell’agosto 1996. Restano incerti la data della prima posa e il profilo esatto. L’edizione odierna mostra la terrazza sul tetto realizzata con la riconversione.')),
   'san-giorgio-maggiore': civil('san-marco', [
     form(0, 'proxy', 'Modern proxy for the earlier complex', 'Sagome moderne per il complesso precedente', 'CDDDDC', ['1500', 'giorgio-palladio-church']),
+    { ...form(0.5, 'proxy', 'Schematic church and monastery massing', 'Volumi schematici della chiesa e del monastero', 'CCDDDC', [], 1), note: bi(
+      'In 1600 Palladio’s church of 1565 stands without its façade of 1607–11, which a site locator marks. Church and monastery are modern outlines carried back from c. 1729, and the tower stands in for the earlier one, which fell in 1774 (Levi).',
+      'Nel 1600 la chiesa di Palladio del 1565 sta senza la facciata del 1607–11, segnata da un localizzatore di sito. Chiesa e monastero sono sagome moderne riportate dal 1729 circa, e il campanile sostituisce quello precedente, crollato nel 1774 (Levi).') },
     { ...form(1, 'proxy', 'Schematic church and monastery massing', 'Volumi schematici della chiesa e del monastero', 'CCDDDC'), note: giorgioEarlier },
     { ...form(6, 'present', 'Palladian church, monastery and bell tower', 'Chiesa palladiana, monastero e campanile', 'CCCCCC',
       ['1997', 'san-giorgio-bon-1997', 'mase-orthophoto-1994-1998']), note: giorgio1997 },
@@ -321,6 +340,11 @@ const rialtoPrints = ['rialto-photochrom-1185', 'rialto-photochrom-1101']
 /** Edition-specific attribute evidence that replaces a site form's defaults. */
 export const siteEvidence = {
   'ponte-di-rialto': {
+    c1600: {
+      roof: { grade: 'C', sourceIds: ['c1600-arzenti'], note: bi(
+        'Arzenti’s view of 1620–1630 shows the stone arch with its two arcaded shop rows under low roofs and the pedimented central arch. The bridge and its shops were finished in 1591, so their roofs stood in 1600, but the view is 20–30 years later and schematic, and the model gives each shop its own gable, so the roof stays C. Pitches, levels and covering are estimated.',
+        'La veduta di Arzenti del 1620–1630 mostra l’arcata in pietra con le due file di botteghe porticate sotto tetti bassi e l’arco centrale con il timpano. Il ponte e le botteghe furono finiti nel 1591, perciò i loro tetti esistevano nel 1600, ma la veduta è più tarda di 20–30 anni e schematica, e il modello dà a ogni bottega un proprio timpano, perciò il tetto resta C. Pendenze, quote e manto sono stimati.') },
+    },
     c1729: {
       roof: { grade: 'C', sourceIds: ['rialto-canaletto'], note: bi(
         'Canaletto’s view of the 1740s, taken from the south, shows the pitched roof of the southern shop row and the gabled roof over the central arch. The central gable and the general layout follow it, and the northern row is inferred from the symmetric plan. The painted perspective is pictorial and the model gives each shop its own gable, so the shop roofs are schematic and the roof stays C. Pitches, levels and covering are estimated.',
@@ -642,6 +666,10 @@ export const arsenaleCrossings = {
     bi('The woodcut shows the land portal and the twin water-gate towers. Rigging partly hides the outer canal, and structures between the towers are unclear. The model estimates the gates’ proportions and ornament and omits both crossings.',
       'La xilografia mostra il portale di terra e le due torri della porta d’acqua. Il sartiame nasconde in parte il canale esterno e le strutture tra le torri restano indistinte. Il modello stima le proporzioni e le decorazioni degli ingressi e omette entrambi i ponti.'),
     ['1500'], 'period-depiction'),
+  c1600: datedEvent('arsenale-crossings-c1600', 1600, 1600, 'Crossings unresolved for c. 1600', 'Attraversamenti incerti per il 1600 circa',
+    bi('No dated plan or view of about 1600 that shows the water gate has been read. Scolari’s plan, dated 1603–1655, draws the Arsenale at too small a scale to show a crossing between the towers, so the model omits both crossings.',
+      'Non è stata letta alcuna pianta o veduta datata intorno al 1600 che mostri la porta d’acqua. La pianta di Scolari, datata 1603–1655, disegna l’Arsenale a una scala troppo piccola per mostrare un passaggio tra le torri, perciò il modello omette entrambi gli attraversamenti.'),
+    ['c1600']),
   c1729: datedEvent('arsenale-outer-timber', 1703, 1733, 'Outer timber bridge in the engravings and views', 'Ponte esterno in legno nelle incisioni e nelle vedute',
     bi('For c. 1729, Carlevarijs’s 1703 plate 62 and Canaletto’s c. 1730–33 views support the peaked timber predecessor of Ponte de l’Arsenal. The bracing between the towers belongs to the water gate. The model omits an inner crossing. Plate 63 chiefly shows the land portal and towers, whose sculpture and details are simplified.',
       'Per il 1729 circa, la tavola 62 di Carlevarijs del 1703 e le vedute di Canaletto del 1730–33 circa documentano il predecessore in legno del ponte de l’Arsenal, con le rampe che salgono verso il centro. Le controventature tra le torri appartengono alla porta d’acqua. Il modello omette il ponte interno. La tavola 63 mostra soprattutto il portale di terra e le torri, di cui il modello semplifica sculture e dettagli.'),
@@ -672,7 +700,15 @@ export const arsenaleCrossings = {
     ['arsenale-outer-osm', 'arsenale-inner-osm', 'arsenale-outer-photo', 'arsenale-inner-photo', 'arsenale-inner-gate-photo', 'arsenale-miozzi'], 'contemporary-record'),
 }
 
-placeEvents.arsenale.push(...Object.values(arsenaleCrossings),
+// The c. 1600 record belongs to that edition's card alone, so the signed draws of the other editions keep their events.
+export const editionPlaceEvents = {
+  arsenale: { c1600: [arsenaleCrossings.c1600] },
+  // c. 1600 draws the Trinità precinct, which its clearance of 1631 ends (research/data/period-city/events.json).
+  'santa-maria-della-salute': { c1600: [datedEvent('trinita-cleared-for-salute', 1631, 1631, 'Santissima Trinità cleared for the Salute',
+    'Demolizione della Santissima Trinità per la Salute', bi('Corner’s eighteenth-century history, reproduced by Conoscere Venezia, dates the clearance of the church, monastery and scuola of the Santissima Trinità for the votive church to 1631.',
+      'La storia settecentesca di Corner, riprodotta da Conoscere Venezia, data al 1631 la demolizione della chiesa, del monastero e della scuola della Santissima Trinità per la chiesa votiva.'), ['salute-trinita-history'], 'primary-record')] },
+}
+placeEvents.arsenale.push(...Object.entries(arsenaleCrossings).filter(([eraId]) => eraId !== 'c1600').map(([, event]) => event),
   datedEvent('arsenale-later-monuments', 1571, 1688, 'Later portal decoration', 'Decorazione successiva del portale',
     bi('Tassini distinguishes the existing Saint Mark emblem from the memorial additions after Lepanto and records a forecourt enclosure in 1682 and trophies in 1688. The Enciclopedia Italiana records several arrivals of the stone lions, especially after Morosini’s 1687 campaign.', 'Tassini distingue l’insegna di San Marco già presente dalle aggiunte celebrative successive a Lepanto e registra la barriera del 1682 e i trofei del 1688. L’Enciclopedia Italiana attesta più arrivi dei leoni in pietra, soprattutto dopo la campagna di Morosini del 1687.'), ['arsenale-gates', 'arsenale-lions']))
 placeEvents.arsenale.sort((a, b) => a.earliest - b.earliest)

@@ -8,6 +8,7 @@ import Pbf from 'pbf'
 import { Box3 } from 'three'
 import { coverageFor, evidenceEditionIds, evidenceSources, featureEvidence } from '../src/city-evidence.js'
 import { landmarkDefinitions } from '../src/city-landmarks.js'
+import { editionSlot } from '../src/evidence-editions.js'
 
 const id = 'vittorio-emanuele-ii-monument'
 const proxy = 'osm-19269730-7406b4fccb78317e'
@@ -53,7 +54,7 @@ test('the Riva monument has no ordinary pitched roof at its quay anchor', () => 
 })
 
 test('Ferrari’s roofless monument uses the 1887 inauguration and qualified evidence', () => {
-  for (const [index, era] of evidenceEditionIds.entries()) {
+  for (const [index, era] of evidenceEditionIds.map(id => /** @type {[number, string]} */ ([editionSlot(id), id]))) {
     const present = index >= 5
     const record = featureEvidence(era, id)
     const landmark = landmarkDefinitions(era).find(site => site.id === id)

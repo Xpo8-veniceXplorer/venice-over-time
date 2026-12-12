@@ -6,8 +6,8 @@ import { readFileSync } from 'node:fs'
 import test from 'node:test'
 import { VectorTile } from '@mapbox/vector-tile'
 import Pbf from 'pbf'
-import { evidenceEditionIds } from '../src/city-evidence.js'
 import { featureCard } from '../src/review-reader.js'
+import { editionSlot } from '../src/evidence-editions.js'
 
 const crossing = 'osm-8142485202-a2c185a42d0d9d8c'
 const revision = 'https://it.wikipedia.org/w/index.php?title=Chiesa_di_Santa_Maria_Formosa&amp;oldid=151447677'
@@ -17,7 +17,7 @@ const pieces = Array.from({ length: tile.length }, (_, i) => tile.feature(i).pro
 // A click on the crossing can land on its wall or on its roof cap, which carries the wall's record but not its height source.
 /** @param {string} eraId @param {string} [tier] */
 function wall(eraId, tier = 'wall') {
-  const edition = evidenceEditionIds.indexOf(eraId)
+  const edition = editionSlot(eraId)
   const found = pieces.find(p => p.tier === tier && p.first <= edition && edition <= p.last)
   assert.ok(found, `${eraId} ${tier}`)
   return found

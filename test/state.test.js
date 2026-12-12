@@ -92,7 +92,7 @@ test('fresh visits in both languages open the 1500 city looking up the Grand Can
 })
 
 test('each edition opens on the Rialto, in the lagoon before the first crossing and in the city after it', () => {
-  const lagoonEditions = ['421', 'c540', 'c700', 'c840', 'c1000']
+  const lagoonEditions = ['421', 'c540', 'c700', 'c840', 'c1000', 'c1100']
   for (const eras of [en, it]) {
     for (const { id } of eras) {
       for (const query of [`?era=${id}&view=3d`, `?era=${id}&view=3d&place=ponte-di-rialto`, `?era=${id}&view=3d&place=unknown`]) {
@@ -242,7 +242,8 @@ test('legacy links preserve their camera, edition and view across languages', ()
   const inspection = readState('?inspect=cadastre', en, allPlaces)
   assert.deepEqual(inspection, { ...fallback, inspection: 'cadastre' })
   for (const era of en.filter(({ id }) => !earlyEditionIds.includes(id))) {
-    const views = era.mode === 'survey' ? ['historic', 'split', 'today', '3d'] : [era.mode, '3d']
+    // c. 1600 has no plan of its own and shows only the 3D city.
+    const views = era.mode === 'survey' ? ['historic', 'split', 'today', '3d'] : era.mode === 'reconstruction' ? ['3d'] : [era.mode, '3d']
     for (const view of views) {
       for (const [camera, expected] of [
         ['12.345,45.434,15.75,42,315', { center: [12.345, 45.434], zoom: 15.75, pitch: 42, bearing: 315 }],

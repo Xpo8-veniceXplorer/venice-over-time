@@ -9,7 +9,7 @@ import { appearanceFor, periodAppearanceSources, periodMaterials } from '../src/
 import { roofscapeBuffers } from '../src/roofscape.js'
 
 const colour = latest['paint_fill-extrusion']['fill-extrusion-color']
-const later = ['1500', 'c1729', '1846', 'c1863', 'c1886', '1913', '1997', 'today']
+const later = ['1500', 'c1600', 'c1729', '1846', 'c1863', 'c1886', '1913', '1997', 'today']
 const years = new Map(editions('en').map(({ id, year }) => [id, year]))
 const ids = ['osm-1388022190-dc6844bdc5aecf3c', 'ctrn-2847706-b8a06ac0a8b1d60b', 'osm-813451654',
   'atlas-transport-1', 'giudecca-ex-fregnan-lot-1-ctrn-2826073-1997', 'x', '']
@@ -38,8 +38,9 @@ test('each later edition has its own dated wall, trim and roof palette', () => {
       }
       assert.ok(palette.sourceIds.every(id => periodAppearanceSources[id]), `${eraId} ${part} sources`)
       // Black-and-white photography grades no colour, so the three photographic editions carry
-      // theirs. Only the orthophotos measure roofs, so earlier roofs carry the 1998 palette.
-      const carried = ['1846', 'c1863', 'c1886'].includes(eraId) || (part === 'roof' ? !['1997', 'today'].includes(eraId) : eraId === '1997')
+      // theirs, and no colour source of about 1600 is sampled. Only the orthophotos measure roofs, so earlier roofs carry
+      // the 1998 palette.
+      const carried = ['c1600', '1846', 'c1863', 'c1886'].includes(eraId) || (part === 'roof' ? !['1997', 'today'].includes(eraId) : eraId === '1997')
       assert.equal(palette.basis === 'carried', carried, `${eraId} ${part}`)
     }
     walls.add(JSON.stringify(paletteFor(eraId, 'wall').tones))
@@ -48,6 +49,7 @@ test('each later edition has its own dated wall, trim and roof palette', () => {
   assert.equal(walls.size, later.length)
   assert.deepEqual(paletteFor('1997', 'roof').sourceIds, ['pcn-orthophoto-2000'])
   assert.deepEqual(paletteFor('1846', 'wall').from, ['c1729', '1913'])
+  assert.deepEqual(paletteFor('c1600', 'wall').from, ['1500', 'c1729'])
   assert.deepEqual(paletteFor('1500', 'roof').from, ['1997'])
   assert.deepEqual(paletteFor('1500', 'roof').tones, paletteFor('1997', 'roof').tones)
 })

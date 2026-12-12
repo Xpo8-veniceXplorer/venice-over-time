@@ -1,5 +1,6 @@
 import { dieciSaviChimney } from './dieci-savi-chimney.js'
 import { modernStockSources, surveySource } from './stock-sources.js'
+import { editionTable, isEditionSlot } from './evidence-editions.js'
 
 // Same Rialto extent and dated house types as the close façade trial.
 export const rialtoFacadeBounds = { west: 12.3340, south: 45.4367, east: 12.3379, north: 45.4394 }
@@ -76,8 +77,8 @@ export function isRialtoFacadeWall(properties, edition) {
   const { west, south, east, north } = rialtoFacadeBounds
   return tier === 'wall' && base === 0 && typeof height === 'number' && height >= minHeight && height <= maxHeight &&
     typeof lon === 'number' && lon >= west && lon <= east && typeof lat === 'number' && lat >= south && lat <= north &&
-    typeof first === 'number' && Number.isInteger(first) && first <= edition &&
-    typeof last === 'number' && Number.isInteger(last) && last >= edition &&
+    isEditionSlot(first) && typeof first === 'number' && first <= edition &&
+    isEditionSlot(last) && typeof last === 'number' && last >= edition &&
     typeof id === 'string' && !isRialtoNonHouse(id) &&
     ((modernStockSources.includes(String(source)) && id.startsWith('osm-')) || (source === surveySource && id.startsWith('ctrn-')))
 }
@@ -107,7 +108,7 @@ export function rialtoWallPaint(eraId, fallback, exactIds) {
     ['>=', ['number', ['get', 'building_lon'], 0], west], ['<=', ['number', ['get', 'building_lon'], 0], east],
     ['>=', ['number', ['get', 'building_lat'], 0], south], ['<=', ['number', ['get', 'building_lat'], 0], north],
     ['<=', ['var', 'first'], edition], ['>=', ['var', 'last'], edition],
-    ['==', ['%', ['var', 'first'], 1], 0], ['==', ['%', ['var', 'last'], 1], 0],
+    ['in', ['var', 'first'], ['literal', editionTable.map(({ slot }) => slot)]], ['in', ['var', 'last'], ['literal', editionTable.map(({ slot }) => slot)]],
     ['!', ['in', ['var', 'id'], ['literal', [...rialtoPiers, ...nonHouseWalls, ...exactIds]]]],
     ['any',
       ['all', ['in', ['get', 'height_source'], ['literal', modernStockSources]], ['==', ['slice', ['var', 'id'], 0, 4], 'osm-']],

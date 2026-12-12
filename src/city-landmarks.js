@@ -26,6 +26,9 @@ import { LandmarkGeometry } from './landmark-geometry.js'
 import { muranoDonatoLandmarks } from './murano-donato-editions.js'
 import { arsenaleGate } from './scene-location.js'
 import { buranoTorcelloLandmarks } from './burano-torcello-sites.js'
+import { santAndreaFort } from './sant-andrea-fort.js'
+import { santErasmoWorks } from './sant-erasmo-works.js'
+import { lidoSanNicolo } from './lido-san-nicolo.js'
 
 const years = new Map(editions('en').map(({ id, year }) => [id, year]))
 
@@ -307,8 +310,11 @@ export function landmarkDefinitions(eraId) {
   if (eraId === '1500') landmarks.push(sanLorenzoBridge, eufemiaBellTower1500)
   if (eraId === '1500') landmarks.push({ id: procuratie1500Id, coordinate: procuratie1500Anchor,
     bearing: procuratie1500Bearing, build: medievalProcuratie })
-  if (eraId === '1500') landmarks.push(clockTower1500, trinita1500)
-  if (eraId === 'c1729') landmarks.push(sanPoloMarketC1729)
+  if (eraId === '1500') landmarks.push(clockTower1500)
+  // The Santissima Trinità stood until 1631 and the Fabbriche Nuove from 1554–1556, so c. 1600 draws both
+  // (research/data/period-city/c1600-build.json).
+  if (['1500', 'c1600'].includes(eraId)) landmarks.push(trinita1500)
+  if (['c1600', 'c1729'].includes(eraId)) landmarks.push(sanPoloMarketC1729)
   if (eraId === carminiEdition) landmarks.push(carminiLandmark)
   if (eraId === fondacoTurchiEdition) landmarks.push(fondacoTurchiLandmark)
   if (eraId === '1846') landmarks.push(railwayApproach1846)
@@ -324,10 +330,17 @@ export function landmarkDefinitions(eraId) {
     pickable: true, build: vittorioEmanueleMonument })
   const scalzi = scalziDefinition(year)
   if (scalzi) landmarks.push(scalzi)
+  // The Lido's detailed site (research/data/islands/lido.json, landmarks).
+  const sanNicolo = lidoSanNicolo(eraId)
+  if (sanNicolo) landmarks.push(sanNicolo)
   if (year >= 2008) landmarks.push({ id: 'ponte-della-costituzione', coordinate: [12.319437, 45.438842], bearing: -52, build: overview => costituzione(overview) })
   landmarks.push(...buranoTorcelloLandmarks(eraId))
   landmarks.push(...minorIslandsLandmarks(eraId))
   landmarks.push(...muranoDonatoLandmarks(eraId))
+  // The Sant'Andrea fort, the sant-erasmo area's detailed site, and its named structures, in the forms its dated input records.
+  const fort = santAndreaFort(eraId)
+  if (fort) landmarks.push(fort)
+  landmarks.push(...santErasmoWorks(eraId))
   return landmarks
 }
 

@@ -1,0 +1,161 @@
+[
+  {
+    "id": "bridges-1729-1997-spd-later-plans",
+    "areaEditions": [
+      "san-polo/1846",
+      "san-polo/c1886",
+      "san-polo/1913",
+      "santa-croce/1846",
+      "santa-croce/c1886",
+      "santa-croce/1913",
+      "dorsoduro/1846",
+      "dorsoduro/c1886",
+      "dorsoduro/1913"
+    ],
+    "status": "source",
+    "text": {
+      "en": "The 1846 plan, Wagner & Debes of c. 1886 and the 1913 Baedeker sheet were read at a sample of crossings in San Polo, Santa Croce and Dorsoduro, where none resolves an ordinary rio bridge at the scans’ resolution, so they were not read crossing by crossing. Their `seen` values are null except where sampled, and those editions rest on persistence between Ughi’s plan, the 1808 register and today.",
+      "it": "La pianta del 1846, Wagner & Debes del 1886 circa e il foglio Baedeker del 1913 sono stati letti in un campione di passaggi a San Polo, Santa Croce e Dorsoduro, dove nessuna risolve un ponte comune su un rio alla risoluzione delle scansioni, perciò non sono stati letti passaggio per passaggio. I loro valori `seen` sono nulli salvo dove campionati, e quelle edizioni si fondano sulla persistenza tra la pianta di Ughi, il catasto del 1808 e oggi."
+    },
+    "settle": {
+      "en": "A plan of each date that draws ordinary bridges, such as Combatti’s 1846 plates read at full resolution, or the Austrian sheets once their use is cleared, read at each crossing.",
+      "it": "Una pianta di ciascuna data che disegni i ponti comuni, come le tavole del Combatti del 1846 lette a piena risoluzione, o i fogli austriaci una volta autorizzato il loro uso, letta in ogni passaggio."
+    },
+    "notes": [
+      "research/notes/city/bridges-1729-1997.md"
+    ]
+  },
+  {
+    "id": "bridges-1729-1997-spd-undated-crossings",
+    "areaEditions": [
+      "san-polo/c1729",
+      "san-polo/1846",
+      "san-polo/c1863",
+      "san-polo/c1886",
+      "san-polo/1913",
+      "santa-croce/c1729",
+      "santa-croce/1846",
+      "santa-croce/c1863",
+      "santa-croce/c1886",
+      "santa-croce/1913",
+      "dorsoduro/c1729",
+      "dorsoduro/1846",
+      "dorsoduro/c1863",
+      "dorsoduro/c1886",
+      "dorsoduro/1913"
+    ],
+    "status": "source",
+    "text": {
+      "en": "Fifteen present-day crossings in the three areas are drawn in 1997 only because neither Ughi’s plan nor the 1808 register draws them and no record dates them, among them the Ponte Vinanti, Lombardo, de le Sechere, Canal, del Pagan and de l’Abazia and several small private footbridges. Some may be older than the register shows. Twenty-four others are carried back to c. 1729 from the 1808 register alone, where Ughi’s plan does not resolve the crossing.",
+      "it": "Quindici passaggi attuali nelle tre aree sono disegnati solo nel 1997 perché né la pianta di Ughi né il catasto del 1808 li disegnano e nessun documento li data, tra cui i ponti Vinanti, Lombardo, de le Sechere, Canal, del Pagan e de l’Abazia e diverse piccole passerelle private. Alcuni possono essere più antichi di quanto mostri il catasto. Altri ventiquattro sono riportati al 1729 circa dal solo catasto del 1808, dove la pianta di Ughi non risolve il passaggio."
+    },
+    "settle": {
+      "en": "A dated record of each bridge’s building, such as the municipal works records or Zucchetta’s bridge-by-bridge history checked against its primary sources, or a dated view or photograph that shows it.",
+      "it": "Un documento datato della costruzione di ciascun ponte, come i registri dei lavori comunali o la storia ponte per ponte dello Zucchetta verificata sulle sue fonti primarie, o una veduta o fotografia datata che lo mostri."
+    },
+    "notes": [
+      "research/notes/city/bridges-1729-1997.md"
+    ]
+  },
+  {
+    "id": "bridges-1729-1997-spd-lost-crossings",
+    "areaEditions": [
+      "san-polo/c1729",
+      "san-polo/1846",
+      "san-polo/c1863",
+      "dorsoduro/c1729",
+      "dorsoduro/1846",
+      "dorsoduro/c1863"
+    ],
+    "status": "source",
+    "text": {
+      "en": "Crossings over canals filled since are held with reason no-present-outline where the atlas draws no water under them: on the Rio de la Carità, the Rio de Sant’Agnese at the Zattere and on its northern reach, the Rio dei Catecumeni, the Rio dei Saloni, the Rio de Sant’Aponal and the Rio de la Pergola (Rio Terà Secondo). Only the crossing of the Rio de Ca’ Canal is drawn, on its 1808 outline. The filled canals of San Silvestro, the Nomboli, the Carampane, the Pensieri, Gesù e Maria, Ognissanti, the Sechi, the Isola and Sant’Andrea show no lost crossing in the 1808 register beyond those that still stand. Ughi’s plan already draws the east side of Campo San Polo, where the 1500 woodcut shows five arches, without a canal.",
+      "it": "I passaggi sui rii interrati da allora sono tenuti fuori con il motivo no-present-outline dove l’atlante non vi disegna acqua: sul rio de la Carità, sul rio de Sant’Agnese alle Zattere e nel tratto nord, sul rio dei Catecumeni, sul rio dei Saloni, sul rio de Sant’Aponal e sul rio de la Pergola (rio terà Secondo). È disegnato solo il passaggio sul rio de Ca’ Canal, sulla sua sagoma del 1808. I rii interrati di San Silvestro, dei Nomboli, de le Carampane, dei Pensieri, di Gesù e Maria, di Ognissanti, dei Sechi, de l’Isola e di Sant’Andrea non mostrano nel catasto del 1808 passaggi perduti oltre a quelli ancora esistenti. La pianta di Ughi disegna già senza rio il lato est di campo San Polo, dove la xilografia del 1500 mostra cinque archi."
+    },
+    "settle": {
+      "en": "Geometry for each filled canal in the event list that the atlas draws as water, including the crossing’s place, so the held crossings can take their 1808 or registered-plan outlines.",
+      "it": "Una geometria per ciascun rio interrato nell’elenco degli eventi che l’atlante disegni come acqua, compreso il punto del passaggio, così che i passaggi tenuti fuori possano ricevere la sagoma del 1808 o di una pianta georeferenziata."
+    },
+    "notes": [
+      "research/notes/city/bridges-1729-1997.md"
+    ]
+  },
+  {
+    "id": "bridges-1729-1997-spd-forms",
+    "areaEditions": [
+      "san-polo/c1729",
+      "san-polo/1846",
+      "san-polo/c1863",
+      "san-polo/c1886",
+      "san-polo/1913",
+      "san-polo/1997",
+      "santa-croce/c1729",
+      "santa-croce/1846",
+      "santa-croce/c1863",
+      "santa-croce/c1886",
+      "santa-croce/1913",
+      "santa-croce/1997",
+      "dorsoduro/c1729",
+      "dorsoduro/1846",
+      "dorsoduro/c1863",
+      "dorsoduro/c1886",
+      "dorsoduro/1913",
+      "dorsoduro/1997"
+    ],
+    "status": "source",
+    "text": {
+      "en": "The forms are the types of their dates, graded C: stone arches without parapets until a placeholder year of 1850, then with railings, with iron from the years a compiled list gives. No dated view or photograph of an ordinary bridge in the three areas was read. The year the Ponte Giovanelli was rebuilt in iron (drawn from a placeholder of 1900), the year the Ponte del Monastero was rebuilt in iron and stone, and which of the two decks on the Canale di Scomenzera is the Marittima link of 1881 are not known.",
+      "it": "Le forme sono i tipi delle loro date, di grado C: archi in pietra senza parapetti fino a un anno convenzionale, il 1850, poi con ringhiere, in ferro dagli anni che un elenco compilato indica. Non è stata letta alcuna veduta o fotografia datata di un ponte comune nelle tre aree. Non sono noti l’anno in cui il ponte Giovanelli fu ricostruito in ferro (disegnato da un anno convenzionale, il 1900), l’anno in cui il ponte del Monastero fu ricostruito in ferro e pietra, né quale dei due impalcati sul canale della Scomenzera sia il raccordo alla Marittima del 1881."
+    },
+    "settle": {
+      "en": "Dated views and photographs of each crossing, such as Canaletto’s and Visentini’s for c. 1729 and Naya’s or Ponti’s for the nineteenth century, and the municipal works records of the iron bridges.",
+      "it": "Vedute e fotografie datate di ciascun passaggio, come quelle di Canaletto e Visentini per il 1729 circa e di Naya o Ponti per l’Ottocento, e i registri dei lavori comunali dei ponti in ferro."
+    },
+    "notes": [
+      "research/notes/city/bridges-1729-1997.md"
+    ]
+  },
+  {
+    "id": "bridges-1729-1997-spd-santa-chiara-ground",
+    "areaEditions": [
+      "santa-croce/c1729",
+      "santa-croce/1846",
+      "santa-croce/c1863"
+    ],
+    "status": "contested",
+    "text": {
+      "en": "At the crossing from the island of S. Chiara to the quay on the Canale de la Scomenzera, Ughi’s plan of c. 1729 draws a deck to the Corte del aqua and the 1808 register draws a 2.5 m street on the present outline with water on both sides (way/18900). The atlas’s surface for c. 1729, 1846 and c. 1863 (the santa-chiara ground of public/city/revisions.geojson, as the shore bake paints it) draws dry ground under the whole outline, so the crossing is held as ambiguous in those editions and drawn from c. 1886.",
+      "it": "Al passaggio dall’isola di S. Chiara alla fondamenta sul canale de la Scomenzera, la pianta di Ughi del 1729 circa disegna un impalcato verso la Corte del aqua e il catasto del 1808 disegna sulla sagoma attuale una strada di 2,5 m con acqua da entrambi i lati (way/18900). La superficie dell’atlante per il 1729 circa, il 1846 e il 1863 circa (il terreno santa-chiara di public/city/revisions.geojson, come lo dipinge la cottura delle rive) disegna terreno asciutto sotto tutta la sagoma, perciò il passaggio è tenuto fuori come ambiguo in quelle edizioni e disegnato dal 1886 circa."
+    },
+    "settle": {
+      "en": "For the shore layer’s owner: a revision of the Santa Chiara ground for c. 1729 to c. 1863 that keeps open the water between the island and the quay, as Ughi’s plan and the 1808 register draw it. The crossing can then be drawn from c. 1729 on Ughi’s plan.",
+      "it": "Per chi cura lo strato delle rive: una revisione del terreno di Santa Chiara dal 1729 circa al 1863 circa che lasci aperta l’acqua tra l’isola e la fondamenta, come la disegnano la pianta di Ughi e il catasto del 1808. Il passaggio potrà allora essere disegnato dal 1729 circa sulla pianta di Ughi."
+    },
+    "notes": [
+      "research/notes/city/bridges-1729-1997.md"
+    ]
+  },
+  {
+    "id": "bridges-1729-1997-spd-sheet-checks",
+    "areaEditions": [
+      "san-polo/c1729",
+      "san-polo/1846",
+      "santa-croce/c1729",
+      "santa-croce/1846",
+      "dorsoduro/c1729",
+      "dorsoduro/1846"
+    ],
+    "status": "rights",
+    "text": {
+      "en": "The 1808 crossings in the three areas were checked on the Austrian cadastre sheets of the Archivio di Stato di Venezia where the archive’s registered sheets draw them. Those readings stay restricted and are not applied to the public area files. Most contested crossings fall outside the drawn parts of the six registered sheets, and the sheets of Santa Croce, San Polo and Dorsoduro that are not registered were not read.",
+      "it": "I passaggi del 1808 nelle tre aree sono stati verificati sui fogli del catasto austriaco dell’Archivio di Stato di Venezia dove i fogli registrati li disegnano. Quelle letture restano riservate e non sono applicate ai file pubblici delle aree. La maggior parte dei passaggi contestati cade fuori dalle parti disegnate dei sei fogli registrati, e i fogli di Santa Croce, San Polo e Dorsoduro non registrati non sono stati letti."
+    },
+    "settle": {
+      "en": "The archive’s clearance for the use of what is read on its sheets, and a registration of the remaining sheets of the three sestieri.",
+      "it": "L’autorizzazione dell’archivio all’uso di quanto letto sui suoi fogli e la registrazione dei restanti fogli dei tre sestieri."
+    },
+    "notes": [
+      "research/notes/city/bridges-1729-1997.md"
+    ]
+  }
+]

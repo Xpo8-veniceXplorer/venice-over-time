@@ -1,0 +1,125 @@
+{
+  "area": "northern-lagoon",
+  "edition": "c540",
+  "key": "northern-lagoon/c540",
+  "stage": "independent",
+  "status": "corrections-required",
+  "reviewer": "Independent water-works review · Northern lagoon c. 540 (GPT-6.2 Sol)",
+  "date": "2026-12-11",
+  "record": "/reviews/district-audits/northern-lagoon-c540-independent-water-works-2026-12-11.json",
+  "note": {
+    "en": "The independent review checked all 12 grades, both languages, the geometry at all three water levels, and the reader, inventory and polygon audit. The salt works’ date needs grade D unless local evidence can support an inference of activity around 540. The bilingual text should clarify that Cassiodorus names no specific salt-working site.",
+    "it": "La verifica indipendente ha controllato tutti e 12 i gradi, entrambe le lingue, la geometria ai tre livelli dell’acqua, le schede del lettore, l’inventario e la verifica dei poligoni. La data delle saline richiede il grado D, salvo che evidenze locali consentano di ipotizzarne l’attività intorno al 540. Il testo bilingue dovrebbe precisare che Cassiodoro non indica alcun sito specifico di produzione del sale."
+  },
+  "method": {
+    "en": "Independent review by GPT-6.2 Sol (gpt-6.2-sol, high reasoning effort), which built neither record, of commit 5aeddea71 of PR #425 against the accuracy standard, the Lio Piccolo research and building-types table, and the land-and-water-use research and source registers. It checked the bilingual text against Fontes Istriae, the 2024 excavation interview, Hocquet and Zug Tucci. Both university repositories returned HTTP 403, so it checked Della Mora and Cottica et al. through the repository’s research records. GEOS validated both MultiPolygons. The salt enclosure covers 9,012 m² and its nine pans are 11.3–11.4 m wide. The pond covers 989 m², its 7.0 m fence spans the 6.0 m opening in plan, and the separate mouth overlaps the channel by 1.23 m² at each water level. The salt enclosure, pond basin and fence lie wholly on modelled tidal flat in all three scenarios. All 28 focused tests passed, and direct checks found both records in the English and Italian reader cards, the coverage inventory and the polygon audit, with four citations each.",
+    "it": "Verifica indipendente di GPT-6.2 Sol (gpt-6.2-sol, ragionamento alto), che non ha prodotto nessuna delle due schede, sul commit 5aeddea71 della PR #425, rispetto allo standard di accuratezza, alle ricerche su Lio Piccolo e alla tabella dei tipi edilizi, e alle ricerche e ai registri delle fonti sull’uso di terre e acque. Ha confrontato il testo bilingue con Fontes Istriae, l’intervista sullo scavo del 2024, Hocquet e Zug Tucci. I due archivi universitari hanno risposto HTTP 403, quindi ha verificato Della Mora e Cottica et al. attraverso le schede di ricerca del repository. GEOS ha convalidato entrambi i MultiPolygon. Il recinto delle saline misura 9.012 m² e le nove saline sono larghe 11,3–11,4 m. La peschiera misura 989 m², la grisiola di 7,0 m attraversa in pianta l’apertura di 6,0 m e la bocca separata si sovrappone al canale per 1,23 m² a ogni livello dell’acqua. Recinto delle saline, vasca della peschiera e grisiola stanno interamente sulla velma del modello nei tre scenari. I 28 test mirati sono passati, e verifiche dirette hanno trovato entrambe le schede nelle schede del lettore in inglese e in italiano, nell’inventario della copertura e nella verifica dei poligoni, con quattro citazioni ciascuna."
+  },
+  "scope": "Independent review of the two water-works sites PR #425 adds to the accepted row: every attribute grade, the English and Italian text, the geometry at low, working and high water, and the records in the reader, coverage inventory and polygon audit. The rest of the row is unchanged since its registered independent review.",
+  "reviewedHead": "5aeddea714f3ca580c5f9ffe591b69cc0dd8917e",
+  "previousReview": {
+    "record": "/reviews/district-audits/northern-lagoon-c540-independent-relief-fix2-recheck-2026-12-10.json",
+    "status": "passed"
+  },
+  "verdict": "CHANGES",
+  "findings": [
+    {
+      "id": "lio-piccolo-salt-works",
+      "attribute": "position",
+      "grade": "C",
+      "outcome": "supported",
+      "basis": "The reported amphora-lined banks support a placement in the vicinity of the Sparesera villa, with the exact outline positioned schematically on the tidal flat."
+    },
+    {
+      "id": "lio-piccolo-salt-works",
+      "attribute": "footprint",
+      "grade": "D",
+      "outcome": "supported",
+      "basis": "The 0.90 ha enclosure, first basin, two concentration basins and nine pans form a schematic layout whose parts and pan widths draw on later deeds."
+    },
+    {
+      "id": "lio-piccolo-salt-works",
+      "attribute": "height",
+      "grade": "D",
+      "outcome": "supported",
+      "basis": "The flat marker leaves bank height conjectural because no crest elevation is known for the installation."
+    },
+    {
+      "id": "lio-piccolo-salt-works",
+      "attribute": "roof",
+      "grade": "N",
+      "outcome": "not-applicable",
+      "basis": "The depicted banks and basins are open features."
+    },
+    {
+      "id": "lio-piccolo-salt-works",
+      "attribute": "appearance",
+      "grade": "D",
+      "outcome": "supported",
+      "basis": "The pale tint is schematic and the sources leave the visible finish of the drawn complex unknown."
+    },
+    {
+      "id": "lio-piccolo-salt-works",
+      "attribute": "date",
+      "grade": "C",
+      "outcome": "failed",
+      "basis": "Cassiodorus supplies regional context in 537–538, while the banks are undated, the possible salt warehouse was dismantled around the mid-fifth century, and the later stripping dates the villa rather than the salt works."
+    },
+    {
+      "id": "lio-piccolo-fish-pond",
+      "attribute": "position",
+      "grade": "D",
+      "outcome": "supported",
+      "basis": "Della Mora’s alternative interpretations of the shore banks leave the location of any individual fish pond unresolved."
+    },
+    {
+      "id": "lio-piccolo-fish-pond",
+      "attribute": "footprint",
+      "grade": "D",
+      "outcome": "supported",
+      "basis": "The 0.10 ha basin and fenced channel mouth are schematic and draw on later lagoon enclosures without a measured late antique plan."
+    },
+    {
+      "id": "lio-piccolo-fish-pond",
+      "attribute": "height",
+      "grade": "D",
+      "outcome": "supported",
+      "basis": "The marker lies flat and the sources give no height for any bank or reed fence at this location."
+    },
+    {
+      "id": "lio-piccolo-fish-pond",
+      "attribute": "roof",
+      "grade": "N",
+      "outcome": "not-applicable",
+      "basis": "The depicted pond, mouth and fence are open features."
+    },
+    {
+      "id": "lio-piccolo-fish-pond",
+      "attribute": "appearance",
+      "grade": "D",
+      "outcome": "supported",
+      "basis": "The water tint and fence are schematic, with the reed screen drawn from Zug Tucci’s account of later practice."
+    },
+    {
+      "id": "lio-piccolo-fish-pond",
+      "attribute": "date",
+      "grade": "D",
+      "outcome": "supported",
+      "basis": "The villa’s net weights and Cassiodorus’s account attest fishing activity without dating a fish pond at Sparesera."
+    }
+  ],
+  "nits": [
+    "Use “vasche di concentrazione” for “concentration basins” in the Italian salt-works note, matching the description of the corboli.",
+    "Specify that the distance from the Sparesera anchor is to the nearest edge of the salt works, about 132 m away, since the centre is about 200 m away."
+  ],
+  "registryEntry": {
+    "status": "corrections-required",
+    "reviewer": "Independent water-works review · Northern lagoon c. 540 (GPT-6.2 Sol)",
+    "date": "2026-12-11",
+    "note": {
+      "en": "The independent review checked all 12 grades, both languages, the geometry at all three water levels, and the reader, inventory and polygon audit. The salt works’ date needs grade D unless local evidence can support an inference of activity around 540. The bilingual text should clarify that Cassiodorus names no specific salt-working site.",
+      "it": "La verifica indipendente ha controllato tutti e 12 i gradi, entrambe le lingue, la geometria ai tre livelli dell’acqua, le schede del lettore, l’inventario e la verifica dei poligoni. La data delle saline richiede il grado D, salvo che evidenze locali consentano di ipotizzarne l’attività intorno al 540. Il testo bilingue dovrebbe precisare che Cassiodoro non indica alcun sito specifico di produzione del sale."
+    },
+    "record": "/reviews/district-audits/northern-lagoon-c540-independent-water-works-2026-12-11.json"
+  }
+}

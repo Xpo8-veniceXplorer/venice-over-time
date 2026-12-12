@@ -52,17 +52,11 @@ L’anteprima CIRCE del GAI 18_0791 (8 giugno 1954, object ID 15818) inquadra il
 
 ### `islands-burano-torcello-campanile-date`
 
-**Open · Aperta**
+**Resolved · Risolta**
 
-Marra’s p. 262 summary directly calls the standing 53 m tower a sixteenth-century monument, without citing a construction record. Lionello and Romaro’s later survey report calls it eighteenth-century. The 1913 Baedeker p. 415 already identifies the lofty leaning campanile but gives no foundation year. The earlier tower’s depiction in the woodcut cannot date the shaft visible in either modern technical report. The 1703–1714 heritage attribution still needs the item itself or a primary witness.
+The Ministry’s record 0500242651 locates the brick tower in Piazza Baldassarre Galuppi, Burano. Its two dating events distinguish construction in approximately the first half of the seventeenth century from restoration in 1703–1714. Both cite De Biasi (1994), p. 119, local bibliography 00001577. The top-level date displays only the restoration range. Marra’s description of a sixteenth-century monument and the Lionello–Romaro account of an eighteenth-century tower remain distinct attributions. The catalogue reading settles which phase its dates describe. [ICCD 0500242651, construction and restoration records](https://w3id.org/arco/resource/ArchitecturalOrLandscapeHeritage/0500242651)
 
-La sintesi di Marra a p. 262 chiama direttamente il campanile attuale di 53 m monumento del Cinquecento, senza documento di costruzione. Il successivo rilievo di Lionello e Romaro lo dice settecentesco. Baedeker 1913 p. 415 identifica l’alto campanile pendente senza anno di fondazione. La raffigurazione del precedente campanile nella xilografia non data la canna dei due rapporti tecnici moderni. L’attribuzione di catalogo 1703–1714 richiede ancora la scheda stessa o una fonte primaria.
-
-**Next evidence** · Read ICCD record 0500242651 and its dating citation, or Lionello’s bibliographic notes and the 1703–1714 parish or works accounts. Distinguish the dates of foundation, shaft, belfry and spire.
-
-**Prossima prova** · Leggere la scheda ICCD 0500242651 e la sua citazione per la datazione, o le note bibliografiche di Lionello e i conti parrocchiali o di fabbrica del 1703–1714. Distinguere fondazione, canna, cella e cuspide.
-
-[Marra pp. 255–262](https://associazionegeotecnica.it/wp-content/uploads/2011/04/rig_1971_4_255.pdf) · [Patriarchate report](https://www.patriarcatovenezia.it/ufficio-amministrativo/wp-content/uploads/sites/8/2023/08/scheda-di-proposta-progettuale-249.pdf) · [Baedeker p. 415](https://archive.org/details/northernitalyi00karl/page/415/mode/1up)
+La scheda ministeriale 0500242651 localizza il campanile in mattoni in piazza Baldassarre Galuppi a Burano. Le due voci cronologiche distinguono la costruzione, nella prima metà circa del Seicento, dal restauro del 1703–1714. Entrambe rinviano a De Biasi (1994), p. 119, bibliografia locale 00001577. Il campo data generale riporta soltanto l’intervallo del restauro. Restano distinte le attribuzioni al Cinquecento di Marra e al Settecento di Lionello e Romaro. La lettura della scheda chiarisce a quale fase si riferisce ciascuna data.
 
 ### `islands-burano-torcello-campanile-lean`
 
@@ -122,17 +116,23 @@ La riproduzione di Torcello attribuita al 12 marzo 1688 e letta direttamente ha 
 
 ### `islands-burano-torcello-catalogue-records`
 
-**Open · Aperta**
+**Resolved · Risolta**
 
-Direct heritage record requests for 0500242651, 0500267121, 0500242300 and 0500267154 returned the same HTTP 401 access-challenge page. Those responses reveal no object information. The Museo di Torcello page independently describes the acquisition and restoration of Palazzo del Consiglio in 1870–1872. It does not provide the cataloguer’s measurements, dates or source for the other buildings.
+All nine national catalogue records were read on 11 December 2026 through the Ministry’s ArCo open data. The object, address, dating event and linked time interval distinguish construction, alteration and acquisition. The record numbers below link to the source data.
 
-Le richieste dirette delle schede 0500242651, 0500267121, 0500242300 e 0500267154 hanno restituito la stessa pagina di verifica HTTP 401 senza informazioni sugli oggetti. Il Museo di Torcello descrive indipendentemente acquisto e ripristino del Palazzo del Consiglio nel 1870–1872. Non fornisce misure, date o fonti del catalogatore per gli altri edifici.
+Le nove schede del catalogo nazionale sono state consultate l’11 dicembre 2026 nei dati aperti ArCo del Ministero. Bene, indirizzo, evento cronologico e relativo intervallo consentono di distinguere costruzione, interventi successivi e acquisto. I numeri di scheda rimandano ai dati di origine.
 
-**Next evidence** · Obtain public record exports or holder snapshots for all nine specified identifiers. Record construction and restoration dates separately, the basis for the novitiate and cavana dates, and any measurements for the tower and Santa Caterina.
-
-**Prossima prova** · Acquisire esportazioni pubbliche o copie del detentore per tutti e nove gli identificativi. Registrare separatamente costruzione e restauri, le basi per le date dei noviziati e della cavana e le eventuali misure di campanile e Santa Caterina.
-
-[Museo di Torcello](https://torcello.visitmuve.it/en/building-and-history/) · [Catalogue identifier list](islands-burano-torcello.md#not-verified)
+| ICCD | English finding | Riscontro italiano |
+| --- | --- | --- |
+| [0500242651 · Burano, campanile di San Martino](https://w3id.org/arco/resource/ArchitecturalOrLandscapeHeritage/0500242651) | Dates the construction to approximately the first half of the seventeenth century and the restoration to 1703–1714, citing De Biasi 1994, p. 119. | Data la costruzione alla prima metà circa del Seicento e il restauro al 1703–1714, con rinvio a De Biasi 1994, p. 119. |
+| [0500267121 · Mazzorbo, complesso di Santa Caterina](https://w3id.org/arco/resource/ArchitecturalOrLandscapeHeritage/0500267121) | Describes the church, campanile and former guesthouse and dates the complex approximately to the second half of the thirteenth century. | Descrive chiesa, campanile ed ex foresteria e data il complesso alla seconda metà circa del Duecento. |
+| [0500267122 · Mazzorbo, chiesa di Santa Caterina](https://w3id.org/arco/resource/ArchitecturalOrLandscapeHeritage/0500267122) | Records construction from 1291 and restoration in 1921. Describes a single nave under a ship’s-keel ceiling. | Registra la costruzione dal 1291 e il restauro nel 1921. Descrive un’unica navata con copertura a carena di nave. |
+| [0500267123 · Mazzorbo, campanile di Santa Caterina](https://w3id.org/arco/resource/ArchitecturalOrLandscapeHeritage/0500267123) | Places construction in approximately the second half of the thirteenth century and assigns 1762 to restoration. | Colloca la costruzione nella seconda metà circa del Duecento e riferisce il 1762 al restauro. |
+| [0500242300 · San Francesco del Deserto, chiesa](https://w3id.org/arco/resource/ArchitecturalOrLandscapeHeritage/0500242300) | Relates the foundation to Francis’s canonisation in 1228 and Giacomo Michieli’s donation of the church and island in 1233. Later works have separate catalogue events. | Collega la fondazione alla canonizzazione di Francesco nel 1228 e alla donazione della chiesa e dell’isola da parte di Giacomo Michieli nel 1233. Gli interventi successivi hanno eventi di catalogo distinti. |
+| [0500242304 · San Francesco del Deserto, noviziato](https://w3id.org/arco/resource/ArchitecturalOrLandscapeHeritage/0500242304) | The qualified 1858 date and the quoted request for a new novitiate wing identify the works horizon. The passage describes work continuing. | La data qualificata del 1858 e il brano sulla richiesta di costruire l’ala del noviziato individuano la fase di cantiere. Il testo descrive lavori in corso. |
+| [0500242305 · San Francesco del Deserto, nuovo noviziato](https://w3id.org/arco/resource/ArchitecturalOrLandscapeHeritage/0500242305) | Quotes a 1931 construction date for the second wing. A separate catalogue statement records its omission from the 1932 cadastre. | Cita il 1931 per la costruzione della seconda ala. Una distinta notizia di catalogo segnala che nel catasto del 1932 l’edificio non era ancora riportato. |
+| [0500242306 · San Francesco del Deserto, cavana](https://w3id.org/arco/resource/ArchitecturalOrLandscapeHeritage/0500242306) | The catalogue describes the cavana on a 1639 plan and records rebuilding and enlargement in 1848. | Il catalogo attesta la cavana nella pianta del 1639 e ne registra il rifacimento con ampliamento nel 1848. |
+| [0500267154 · Torcello, Palazzo del Consiglio](https://w3id.org/arco/resource/ArchitecturalOrLandscapeHeritage/0500267154) | Dates construction to the fourteenth century and identifies 1870 as the provincial acquisition. Describes the exterior stair, bifore and hipped roof. | Data la costruzione al Trecento e riferisce il 1870 all’acquisto da parte della Provincia. Descrive la scala esterna, le bifore e la copertura a padiglione. |
 
 ### `islands-burano-torcello-1997-frames`
 

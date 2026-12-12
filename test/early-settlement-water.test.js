@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import test from 'node:test'
 import maplibregl from 'maplibre-gl'
-import { buildEditions, editions, outputPath, reportText } from '../scripts/early-settlement.mjs'
+import { buildEditions, editionInputs, editions, outputPath, reportText } from '../scripts/early-settlement.mjs'
 import { earlyBlockLayers, prepareEarlyBlocks } from '../src/early-block-groups.js'
 import { earlyBlockRoofGroup } from '../src/early-block-roofs.js'
 import { fenceTriangles, hullTriangles, rigTriangles } from '../src/early-boats.js'
@@ -16,7 +16,8 @@ import { churchReadings } from '../src/state.js'
 const read = path => readFileSync(new URL('../' + path, import.meta.url), 'utf8')
 const data = JSON.parse(read('research/data/early-settlement.json'))
 const W = data.waterAndYards
-const terrain = JSON.parse(read('research/data/early-lagoon/geometry.json'))
+// Each edition's packet and terrain as the generator reads them: c. 1100 keeps both in files of its own.
+const inputs = Object.fromEntries(editions.map(edition => [edition, editionInputs(edition)]))
 const outputs = Object.fromEntries(editions.map(edition => [edition, JSON.parse(read(outputPath(edition)))]))
 const of = (edition, test) => outputs[edition].features.filter(({ properties }) => test(properties))
 const groups = edition => of(edition, ({ kind }) => kind === 'block-group')
@@ -34,7 +35,7 @@ const inPolygon = (point, polygon) => inRing(point, polygon[0]) && !polygon.slic
 const polygonsOf = geometry => geometry.type === 'Polygon' ? [geometry.coordinates] : geometry.coordinates
 const local = geometry => polygonsOf(geometry).map(polygon => polygon.map(ring => ring.map(toLocal)))
 const box = ring => [Math.min(...ring.map(([x]) => x)), Math.min(...ring.map(([, y]) => y)), Math.max(...ring.map(([x]) => x)), Math.max(...ring.map(([, y]) => y))]
-const cellsOf = (edition, level) => terrain.editions[edition].features.map(({ classes, geometry, zone }) =>
+const cellsOf = (edition, level) => inputs[edition].terrain.editions[edition].features.map(({ classes, geometry, zone }) =>
   ({ cls: classes[level], zone, polygons: local(geometry).map(polygon => ({ polygon, box: box(polygon[0]) })) }))
 const cellAt = (cells, [x, y]) => cells.find(({ polygons }) => polygons.some(({ polygon, box: [w, s, e, n] }) =>
   x >= w && x <= e && y >= s && y <= n && inPolygon([x, y], polygon)))
@@ -109,7 +110,8 @@ test('reed fish fences stand wholly on the tidal flats, never on land or in or a
     // Apart, so they read as separate enclosures.
     const centres = fences.map(({ geometry }) => geometry.coordinates.map(toLocal)).map(([a, b]) => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2])
     for (const [i, a] of centres.entries()) {
-      for (const b of centres.slice(i + 1)) assert.ok(Math.hypot(a[0] - b[0], a[1] - b[1]) >= W.fishFences.placement.spacingM, edition)
+      // Less the centimetre each rounded end may move.
+      for (const b of centres.slice(i + 1)) assert.ok(Math.hypot(a[0] - b[0], a[1] - b[1]) >= W.fishFences.placement.spacingM - 0.02, edition)
     }
   }
   assert.ok(of('c840', ({ kind }) => kind === 'fence').length > 0)
@@ -118,9 +120,10 @@ test('reed fish fences stand wholly on the tidal flats, never on land or in or a
 test('gardens, the vineyard and pens stand on firm ground inside their nucleus, clear of the sites, the buildings and each other', () => {
   for (const edition of editions) {
     // An edition may place a nucleus from anchors of its own.
-    const anchors = new Map(data.nuclei.map(({ id, anchors: points, editions: states }) =>
+    const anchors = new Map(inputs[edition].data.nuclei.map(({ id, anchors: points, editions: states }) =>
       [id, (states[edition]?.anchors ?? points ?? []).map(({ coordinate }) => toLocal(coordinate))]))
-    const drawn = groups(edition).map(({ properties }) => properties.setting)
+    // A market's stalls stand in its block and take no part in the houses' placement.
+    const drawn = groups(edition).filter(({ properties }) => !properties.stalls).map(({ properties }) => properties.setting)
     const distance = (point, id) => Math.min(...anchors.get(id).map(([x, y]) => Math.hypot(point[0] - x, point[1] - y)))
     const reach = new Map(groups(edition).map(({ properties }) => [properties.setting, properties.reach_m]))
     const sites = []
@@ -129,9 +132,9 @@ test('gardens, the vineyard and pens stand on firm ground inside their nucleus, 
         if (geometry.type === 'Polygon' || geometry.type === 'MultiPolygon') for (const [outer] of local(geometry)) sites.push([properties.id, outer])
       }
     }
-    for (const { id, polygon } of [...data.parameters.neverZones, ...(data.parameters[edition].neverZones ?? [])]) sites.push([id, polygon.map(toLocal)])
-    // At c. 1000 the discs of the lagoon model where no house stood before 1000.
-    const E = data.parameters[edition]
+    const E = inputs[edition].data.parameters[edition]
+    for (const { id, polygon } of [...data.parameters.neverZones, ...(E.neverZones ?? [])]) sites.push([id, polygon.map(toLocal)])
+    // At c. 1000 the discs of the lagoon model where no house stood before 1000, and at c. 1100 those of either date.
     const discs = (E.neverBefore1000 ? JSON.parse(read(E.neverBefore1000.file))[E.neverBefore1000.key] : [])
       .map(([id, centre, radius]) => ({ id, centre: toLocal(centre), radius }))
     // The gardens and pen of a bank without houses have a test of their own (early-settlement-c1000.test.js).
@@ -174,7 +177,7 @@ test('each nucleus draws its boats, fences, gardens and pens from the households
       const mine = item => of(edition, p => p.block_id === g.id && p.item === item).length
       const targets = {
         boats: Math.round(g.households / W.boats.householdsPerBoat.value),
-        ships: W.ships[edition]?.at?.[g.setting] ?? 0,
+        ships: inputs[edition].data.waterAndYards.ships[edition]?.at?.[g.setting] ?? 0,
         fences: Math.round(g.households / W.fishFences.householdsPerFence.value),
         gardens: Math.round(g.households * W.gardens.perHousehold.value),
         vineyards: W.vineyard[edition]?.nucleus === g.setting ? 1 : 0,
@@ -194,9 +197,10 @@ test('each nucleus draws its boats, fences, gardens and pens from the households
     const { waterAndYards: summary } = outputs[edition].summary
     assert.equal(summary.underWay.placed, of(edition, ({ item }) => item === 'boat-under-way').length)
     // c. 1000 has two groups under way, round Rialto and at Torcello.
-    assert.equal(summary.underWay.target, [W.underWay[edition] ?? []].flat().reduce((sum, { value }) => sum + value, 0))
+    const own = inputs[edition].data.waterAndYards
+    assert.equal(summary.underWay.target, [own.underWay[edition] ?? []].flat().reduce((sum, { value }) => sum + value, 0))
     assert.ok(summary.underWay.placed <= summary.underWay.target)
-    assert.deepEqual(summary.shipsRange, W.ships[edition]?.range ?? [0, 0])
+    assert.deepEqual(summary.shipsRange, own.ships[edition]?.range ?? [0, 0])
     assert.equal(summary.boats.placed, of(edition, ({ item }) => item === 'boat').length)
   }
   // Ships and boats under way are drawn only where the land-and-water theme gives a value: Torcello at c. 700, Rialto at c. 840.
@@ -210,8 +214,8 @@ test('no salt pan is drawn before 958, and at c. 1000 the settlement counts the 
   assert.equal(W.saltPans.drawn, false)
   const years = Object.fromEntries(timeline('en').map(era => [era.id, era.year]))
   for (const edition of editions) {
-    // The c. 1000 terrain draws one complex at the edge of the Rialto group and three at Murano.
-    if (edition === 'c1000') assert.equal(outputs[edition].summary.waterAndYards.saltPans, 4)
+    // The c. 1000 terrain draws one complex at the edge of the Rialto group and three at Murano; c. 1100 keeps them.
+    if (edition === 'c1000' || edition === 'c1100') assert.equal(outputs[edition].summary.waterAndYards.saltPans, 4)
     else {
       assert.ok(years[edition] < W.saltPans.firstRecordYear, edition)
       assert.equal(outputs[edition].summary.waterAndYards.saltPans, 0)

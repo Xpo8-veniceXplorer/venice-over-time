@@ -1,0 +1,134 @@
+[
+  {
+    "path": "research/data/period-city/bridges-1729-1997/san-polo.json",
+    "title": {
+      "en": "Bridges of c. 1729 to 1997: San Polo",
+      "it": "Ponti dal 1729 circa al 1997: San Polo"
+    },
+    "summary": {
+      "en": "The ordinary bridges of San Polo in the editions from c. 1729 to 1997 (36 entries) and the crossings held off the map with the reason (4). Each entry gives its basemap feature id or a period outline from the 1808 register, its first and last dates with their sources and grades, its forms by date, what each edition’s registered plan shows at the crossing, a confidence and graded position, footprint, height, roof, material, colour and date with bilingual reasoning.",
+      "it": "I ponti comuni di San Polo nelle edizioni dal 1729 circa al 1997 (36 voci) e i passaggi tenuti fuori dalla mappa con il motivo (4). Ogni voce indica l’identificativo dell’elemento nella mappa di base o una sagoma d’epoca dal catasto del 1808, le date iniziale e finale con fonti e gradi, le forme per data, ciò che la pianta georeferenziata di ogni edizione mostra nel passaggio, un grado di fiducia e i gradi di posizione, impronta, altezza, copertura, materiale, colore e data con le motivazioni nelle due lingue."
+    },
+    "editions": [
+      "c1729",
+      "1846",
+      "c1863",
+      "c1886",
+      "1913",
+      "1997"
+    ],
+    "areas": [
+      "san-polo"
+    ],
+    "places": [],
+    "licence": "ODbL-1.0"
+  },
+  {
+    "path": "research/data/period-city/bridges-1729-1997/santa-croce.json",
+    "title": {
+      "en": "Bridges of c. 1729 to 1997: Santa Croce",
+      "it": "Ponti dal 1729 circa al 1997: Santa Croce"
+    },
+    "summary": {
+      "en": "The ordinary bridges of Santa Croce in the editions from c. 1729 to 1997 (37 entries) and the crossings held off the map with the reason (6). Each entry gives its basemap feature id or a period outline from the 1808 register, its first and last dates with their sources and grades, its forms by date, what each edition’s registered plan shows at the crossing, a confidence and graded position, footprint, height, roof, material, colour and date with bilingual reasoning.",
+      "it": "I ponti comuni di Santa Croce nelle edizioni dal 1729 circa al 1997 (37 voci) e i passaggi tenuti fuori dalla mappa con il motivo (6). Ogni voce indica l’identificativo dell’elemento nella mappa di base o una sagoma d’epoca dal catasto del 1808, le date iniziale e finale con fonti e gradi, le forme per data, ciò che la pianta georeferenziata di ogni edizione mostra nel passaggio, un grado di fiducia e i gradi di posizione, impronta, altezza, copertura, materiale, colore e data con le motivazioni nelle due lingue."
+    },
+    "editions": [
+      "c1729",
+      "1846",
+      "c1863",
+      "c1886",
+      "1913",
+      "1997"
+    ],
+    "areas": [
+      "santa-croce"
+    ],
+    "places": [],
+    "licence": "ODbL-1.0"
+  },
+  {
+    "path": "research/data/period-city/bridges-1729-1997/dorsoduro.json",
+    "title": {
+      "en": "Bridges of c. 1729 to 1997: Dorsoduro",
+      "it": "Ponti dal 1729 circa al 1997: Dorsoduro"
+    },
+    "summary": {
+      "en": "The ordinary bridges of Dorsoduro in the editions from c. 1729 to 1997 (79 entries) and the crossings held off the map with the reason (6). Each entry gives its basemap feature id or a period outline from the 1808 register, its first and last dates with their sources and grades, its forms by date, what each edition’s registered plan shows at the crossing, a confidence and graded position, footprint, height, roof, material, colour and date with bilingual reasoning.",
+      "it": "I ponti comuni di Dorsoduro nelle edizioni dal 1729 circa al 1997 (79 voci) e i passaggi tenuti fuori dalla mappa con il motivo (6). Ogni voce indica l’identificativo dell’elemento nella mappa di base o una sagoma d’epoca dal catasto del 1808, le date iniziale e finale con fonti e gradi, le forme per data, ciò che la pianta georeferenziata di ogni edizione mostra nel passaggio, un grado di fiducia e i gradi di posizione, impronta, altezza, copertura, materiale, colore e data con le motivazioni nelle due lingue."
+    },
+    "editions": [
+      "c1729",
+      "1846",
+      "c1863",
+      "c1886",
+      "1913",
+      "1997"
+    ],
+    "areas": [
+      "dorsoduro"
+    ],
+    "places": [],
+    "licence": "ODbL-1.0"
+  },
+  {
+    "path": "research/data/period-city/bridges-1729-1997-sheet-checks/san-polo.json",
+    "title": {
+      "en": "Bridge checks on the Austrian cadastre sheets: San Polo",
+      "it": "Verifiche dei ponti sui fogli del catasto austriaco: San Polo"
+    },
+    "summary": {
+      "en": "Readings on the Austrian cadastre sheets of the Archivio di Stato di Venezia at ordinary bridges of San Polo whose date Ughi’s plan and the 1808 register leave unclear: for each crossing, the sheet and whether it draws a crossing there. Withheld from publication and not applied to the public area file until the archive clears the use of what is read on its sheets.",
+      "it": "Letture sui fogli del catasto austriaco dell’Archivio di Stato di Venezia nei ponti comuni di San Polo la cui data resta incerta nella pianta di Ughi e nel catasto del 1808: per ogni passaggio, il foglio e se vi disegna un passaggio. Non pubblicate e non applicate al file pubblico dell’area finché l’archivio non autorizza l’uso di quanto letto sui suoi fogli."
+    },
+    "editions": [
+      "1846"
+    ],
+    "areas": [
+      "san-polo"
+    ],
+    "places": [],
+    "licence": "restricted",
+    "public": false
+  },
+  {
+    "path": "research/data/period-city/bridges-1729-1997-sheet-checks/santa-croce.json",
+    "title": {
+      "en": "Bridge checks on the Austrian cadastre sheets: Santa Croce",
+      "it": "Verifiche dei ponti sui fogli del catasto austriaco: Santa Croce"
+    },
+    "summary": {
+      "en": "Readings on the Austrian cadastre sheets of the Archivio di Stato di Venezia at ordinary bridges of Santa Croce whose date Ughi’s plan and the 1808 register leave unclear: for each crossing, the sheet and whether it draws a crossing there. Withheld from publication and not applied to the public area file until the archive clears the use of what is read on its sheets.",
+      "it": "Letture sui fogli del catasto austriaco dell’Archivio di Stato di Venezia nei ponti comuni di Santa Croce la cui data resta incerta nella pianta di Ughi e nel catasto del 1808: per ogni passaggio, il foglio e se vi disegna un passaggio. Non pubblicate e non applicate al file pubblico dell’area finché l’archivio non autorizza l’uso di quanto letto sui suoi fogli."
+    },
+    "editions": [
+      "1846"
+    ],
+    "areas": [
+      "santa-croce"
+    ],
+    "places": [],
+    "licence": "restricted",
+    "public": false
+  },
+  {
+    "path": "research/data/period-city/bridges-1729-1997-sheet-checks/dorsoduro.json",
+    "title": {
+      "en": "Bridge checks on the Austrian cadastre sheets: Dorsoduro",
+      "it": "Verifiche dei ponti sui fogli del catasto austriaco: Dorsoduro"
+    },
+    "summary": {
+      "en": "Readings on the Austrian cadastre sheets of the Archivio di Stato di Venezia at ordinary bridges of Dorsoduro whose date Ughi’s plan and the 1808 register leave unclear: for each crossing, the sheet and whether it draws a crossing there. Withheld from publication and not applied to the public area file until the archive clears the use of what is read on its sheets.",
+      "it": "Letture sui fogli del catasto austriaco dell’Archivio di Stato di Venezia nei ponti comuni di Dorsoduro la cui data resta incerta nella pianta di Ughi e nel catasto del 1808: per ogni passaggio, il foglio e se vi disegna un passaggio. Non pubblicate e non applicate al file pubblico dell’area finché l’archivio non autorizza l’uso di quanto letto sui suoi fogli."
+    },
+    "editions": [
+      "1846"
+    ],
+    "areas": [
+      "dorsoduro"
+    ],
+    "places": [],
+    "licence": "restricted",
+    "public": false
+  }
+]
