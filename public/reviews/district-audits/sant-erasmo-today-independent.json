@@ -3,16 +3,216 @@
   "edition": "today",
   "key": "sant-erasmo/today",
   "stage": "independent",
-  "status": "corrections-required",
-  "reviewer": "Independent final review · Sant'Erasmo (Claude Opus 5.5)",
+  "status": "passed",
+  "reviewer": "Independent final re-check · Sant'Erasmo (Claude Opus 5.5)",
   "date": "2026-12-12",
   "note": {
-    "en": "Corrections required: 5 of 105 sampled attributes fail (4.8%). Five sampled walls take appearance C from OpenStreetMap outlines that give no building type, where the islands’ grade rule gives D; the same cause reaches at least 354 of the area’s 983 stock walls. Positions, footprints, storey-rule heights, the five models and the event decisions are supported.",
-    "it": "Correzioni richieste: 5 attributi campionati su 105 non superano la verifica (4,8%). Cinque muri del campione prendono l’aspetto C da sagome OpenStreetMap che non danno alcun tipo edilizio, dove la regola dei gradi delle isole dà D; la stessa causa riguarda almeno 354 dei 983 muri dell’archivio dell’area. Posizioni, piante, altezze dalla regola dei piani, i cinque modelli e le decisioni sugli eventi sono sostenuti."
+    "en": "Passed on re-check of 134d5e6c4. Appearance is now C only where OpenStreetMap types the building: the five failed walls are D, 378 of the area’s drawn walls went from C to D and 9 from D to C, and both open roofs are D with the reason in both languages. The register grades footprints B. One nit remains: a D wall’s appearance row does not say its type comes from its size.",
+    "it": "Superata alla riverifica di 134d5e6c4. L’aspetto è ora C solo dove OpenStreetMap tipizza l’edificio: i cinque muri non superati sono D, 378 dei muri disegnati dell’area sono passati da C a D e 9 da D a C, e i due tetti aperti sono D con il motivo in entrambe le lingue. Il registro gradua le piante B. Resta un rilievo minore: la riga dell’aspetto di un muro D non dice che il tipo viene dalla dimensione."
   },
   "record": "/reviews/district-audits/sant-erasmo-today-independent.json",
-  "reviewedHead": "adf427dcb53ecbbfe84df50d80750e6cc2eb82f6",
+  "reviewedHead": "134d5e6c42ee08fab85c3b0b5b8856efd9b8bd00",
   "bakedHead": "8ec876fa0886535b861bd61f6c371e60a778aaaa",
+  "rechecks": [
+    {
+      "run": "sant-erasmo-today-recheck-134d5e6c",
+      "round": 2,
+      "date": "2026-12-12",
+      "reviewer": "Independent final re-check · Sant'Erasmo (Claude Opus 5.5)",
+      "reviewedHead": "134d5e6c42ee08fab85c3b0b5b8856efd9b8bd00",
+      "previousHead": "adf427dcb53ecbbfe84df50d80750e6cc2eb82f6",
+      "bakedHead": "068840ddd9d5971b452f5dfef6ce586cb6f37fc5",
+      "commitsReviewed": [
+        "9055741ce",
+        "7c6224fbe",
+        "cf21a0856",
+        "068840ddd"
+      ],
+      "status": "passed",
+      "method": {
+        "en": "Re-check of the features that changed since the review of adf427dcb only, under the plan’s rule to fix what failed, not the batch; the rest of the sample stands, with no fresh draw. I read the diffs of adf427dcb..134d5e6c4 (9055741ce, a9e7bcc92, 3432604c1, 7c6224fbe, cf21a0856 and the re-bake 068840ddd) and compared the two bakes: the Sant’Erasmo input and its features in public/city/revisions.geojson, every z16 wall, roof and ridge feature on the area’s ground (976 walls, 974 roofs, 328 ridges), the shore lines of the z12–z14 shore tiles, the roofscape chunks over the area, the island stock and the evidence records the tiles point to. I measured the breakwater and the Sant’Andrea surfaces against OpenStreetMap ways 793222645 and 959080484 and the keep’s survey footprint, rendered every changed card through featureEvidence and the reader’s featureCard in English and Italian at both heads, read the Wikipedia article on the fort, checked two OpenStreetMap ways through the API, and viewed a local production build in headless Chromium.",
+        "it": "Riverifica dei soli elementi cambiati dopo la verifica di adf427dcb, secondo la regola del piano di correggere ciò che non ha superato la verifica e non l’intero lotto; il resto del campione resta valido, senza nuova estrazione. Ho letto le differenze di adf427dcb..134d5e6c4 (9055741ce, a9e7bcc92, 3432604c1, 7c6224fbe, cf21a0856 e la rigenerazione 068840ddd) e confrontato le due rigenerazioni: i dati di Sant’Erasmo e i loro elementi in public/city/revisions.geojson, ogni elemento z16 di muro, tetto e colmo sul suolo dell’area (976 muri, 974 tetti, 328 colmi), le linee di riva delle tessere di riva z12–z14, i blocchi dei tetti sopra l’area, lo stock insulare e i record di evidenza a cui rimandano le tessere. Ho misurato il frangiflutti e le superfici di Sant’Andrea sugli elementi OpenStreetMap 793222645 e 959080484 e sull’impronta di rilievo del mastio, generato con featureEvidence e con featureCard del lettore ogni scheda cambiata in inglese e in italiano a entrambi i commit, letto la voce di Wikipedia sul forte, verificato due elementi OpenStreetMap tramite l’API ed esaminato una build di produzione locale con Chromium headless."
+      },
+      "results": [
+        {
+          "feature": "island-ctrn-facd0b62-50b3-4e31-ba70-a7d3f9fcda23",
+          "attribute": "appearance",
+          "decision": "pass",
+          "finding": {
+            "en": "Fixed. Appearance is now D in the island stock and in the z16 wall, roof and ridge features, and the card reads “D · Placeholder” in both languages. Its OpenStreetMap outline, way/141997981 v2, carries only building=yes, so its type comes from its 91.2 m² footprint, which the rule grades D. The other five grades are unchanged.",
+            "it": "Corretto. L’aspetto è ora D nello stock insulare e negli elementi z16 di muro, tetto e colmo, e la scheda dice «D · Segnaposto» in entrambe le lingue. La sua sagoma OpenStreetMap, way/141997981 v2, porta solo building=yes, perciò il suo tipo viene dai 91,2 m² dell’impronta, che la regola gradua D. Gli altri cinque gradi sono invariati."
+          },
+          "evidence": [
+            "research/data/period-city/island-stock.geojson.gz, island-ctrn-facd0b62-50b3-4e31-ba70-a7d3f9fcda23",
+            "public/city/tiles/16, island-ctrn-facd0b62-50b3-4e31-ba70-a7d3f9fcda23",
+            "OpenStreetMap way/141997981 v2, building=yes",
+            "scripts/island-stock.py, mapped_kind and grades"
+          ]
+        },
+        {
+          "feature": "island-ctrn-cecfff94-6e6e-4233-bb95-77535717acfb",
+          "attribute": "appearance",
+          "decision": "pass",
+          "finding": {
+            "en": "Fixed. Appearance is now D in the island stock and in the z16 wall, roof and ridge features, and the card reads “D · Placeholder” in both languages. Its OpenStreetMap outline, way/141997296 v1, carries only building=yes, so its type comes from its 99.2 m² footprint, which the rule grades D. The other five grades are unchanged.",
+            "it": "Corretto. L’aspetto è ora D nello stock insulare e negli elementi z16 di muro, tetto e colmo, e la scheda dice «D · Segnaposto» in entrambe le lingue. La sua sagoma OpenStreetMap, way/141997296 v1, porta solo building=yes, perciò il suo tipo viene dai 99,2 m² dell’impronta, che la regola gradua D. Gli altri cinque gradi sono invariati."
+          },
+          "evidence": [
+            "research/data/period-city/island-stock.geojson.gz, island-ctrn-cecfff94-6e6e-4233-bb95-77535717acfb",
+            "public/city/tiles/16, island-ctrn-cecfff94-6e6e-4233-bb95-77535717acfb",
+            "OpenStreetMap way/141997296 v1, building=yes",
+            "scripts/island-stock.py, mapped_kind and grades"
+          ]
+        },
+        {
+          "feature": "island-ctrn-914bc2d6-7498-4ef6-9680-a3948c54ca72",
+          "attribute": "appearance",
+          "decision": "pass",
+          "finding": {
+            "en": "Fixed. Appearance is now D in the island stock and in the z16 wall, roof and ridge features, and the card reads “D · Placeholder” in both languages. Its OpenStreetMap outline, way/141998294 v1, carries only building=yes, so its type comes from its 246.9 m² footprint, which the rule grades D. The other five grades are unchanged.",
+            "it": "Corretto. L’aspetto è ora D nello stock insulare e negli elementi z16 di muro, tetto e colmo, e la scheda dice «D · Segnaposto» in entrambe le lingue. La sua sagoma OpenStreetMap, way/141998294 v1, porta solo building=yes, perciò il suo tipo viene dai 246,9 m² dell’impronta, che la regola gradua D. Gli altri cinque gradi sono invariati."
+          },
+          "evidence": [
+            "research/data/period-city/island-stock.geojson.gz, island-ctrn-914bc2d6-7498-4ef6-9680-a3948c54ca72",
+            "public/city/tiles/16, island-ctrn-914bc2d6-7498-4ef6-9680-a3948c54ca72",
+            "OpenStreetMap way/141998294 v1, building=yes",
+            "scripts/island-stock.py, mapped_kind and grades"
+          ]
+        },
+        {
+          "feature": "island-ctrn-e2d4bec8-be41-4ebe-94d1-0ca8f4d04500",
+          "attribute": "appearance",
+          "decision": "pass",
+          "finding": {
+            "en": "Fixed. Appearance is now D in the island stock and in the z16 wall, roof and ridge features, and the card reads “D · Placeholder” in both languages. Its OpenStreetMap outline, way/141998388 v1, carries only building=yes, so its type comes from its 185.2 m² footprint, which the rule grades D. The other five grades are unchanged.",
+            "it": "Corretto. L’aspetto è ora D nello stock insulare e negli elementi z16 di muro, tetto e colmo, e la scheda dice «D · Segnaposto» in entrambe le lingue. La sua sagoma OpenStreetMap, way/141998388 v1, porta solo building=yes, perciò il suo tipo viene dai 185,2 m² dell’impronta, che la regola gradua D. Gli altri cinque gradi sono invariati."
+          },
+          "evidence": [
+            "research/data/period-city/island-stock.geojson.gz, island-ctrn-e2d4bec8-be41-4ebe-94d1-0ca8f4d04500",
+            "public/city/tiles/16, island-ctrn-e2d4bec8-be41-4ebe-94d1-0ca8f4d04500",
+            "OpenStreetMap way/141998388 v1, building=yes",
+            "scripts/island-stock.py, mapped_kind and grades"
+          ]
+        },
+        {
+          "feature": "island-osm-way-1282221532",
+          "attribute": "appearance",
+          "decision": "pass",
+          "finding": {
+            "en": "Fixed. Appearance is now D in the island stock and in the z16 wall, roof and ridge features, and the card reads “D · Placeholder” in both languages. Its OpenStreetMap outline, way/1282221532 v1, carries only building=yes, so its type comes from its 23.6 m² footprint, which the rule grades D. The other five grades are unchanged.",
+            "it": "Corretto. L’aspetto è ora D nello stock insulare e negli elementi z16 di muro, tetto e colmo, e la scheda dice «D · Segnaposto» in entrambe le lingue. La sua sagoma OpenStreetMap, way/1282221532 v1, porta solo building=yes, perciò il suo tipo viene dai 23,6 m² dell’impronta, che la regola gradua D. Gli altri cinque gradi sono invariati."
+          },
+          "evidence": [
+            "research/data/period-city/island-stock.geojson.gz, island-osm-way-1282221532",
+            "public/city/tiles/16, island-osm-way-1282221532",
+            "OpenStreetMap way/1282221532 v1, building=yes",
+            "scripts/island-stock.py, mapped_kind and grades"
+          ]
+        },
+        {
+          "feature": "the other seven sampled walls",
+          "attribute": "appearance",
+          "decision": "pass",
+          "finding": {
+            "en": "Unchanged and right under the new rule. island-ctrn-1009dca9-256b-47e9-a3fa-c2670409afda and island-ctrn-3d3e8bce-5430-4509-b5ff-ebd9b443173b have no matching outline and stay D. island-osm-way-141997448, island-ctrn-6668a6b8-3a3b-477f-a301-7bac59eea283, island-ctrn-31615221-a64b-4df0-ab4b-82d7cb7d376a and island-ctrn-0921e544-a735-4061-87ab-26a745ff0e56 take building=hut and island-osm-way-1128011185 building=retail from their outlines, types osm_class reads, so they stay C. Their cards are identical at both heads.",
+            "it": "Invariati e corretti con la nuova regola. island-ctrn-1009dca9-256b-47e9-a3fa-c2670409afda e island-ctrn-3d3e8bce-5430-4509-b5ff-ebd9b443173b non hanno sagoma corrispondente e restano D. island-osm-way-141997448, island-ctrn-6668a6b8-3a3b-477f-a301-7bac59eea283, island-ctrn-31615221-a64b-4df0-ab4b-82d7cb7d376a e island-ctrn-0921e544-a735-4061-87ab-26a745ff0e56 prendono dalle loro sagome building=hut e island-osm-way-1128011185 building=retail, tipi che osm_class legge, perciò restano C. Le loro schede sono identiche a entrambi i commit."
+          },
+          "evidence": [
+            "public/reviews/district-audits/sant-erasmo-today-independent.json, audit.ordinaryWalls",
+            "scripts/island-stock.py, osm_class"
+          ]
+        },
+        {
+          "feature": "Sant’Erasmo Today stock",
+          "attribute": "appearance",
+          "decision": "pass",
+          "finding": {
+            "en": "Of the area’s 983 stock walls, 383 went from C to D (381 under the typing rule and the two open roofs) and 9 from D to C, as the bake note gives; nothing else in the stock changed but the two openRoof flags. Five of the walls that went to D lie under the fort’s and the works’ clearances and are not drawn, so 378 drawn walls, with their 378 roofs and 236 ridges, went from C to D and 9 walls from D to C. Every drawn wall’s six grades equal its stock grades. Every D wall has the type the size rule gives (small to 30 m², house above), every typed wall (church, tower, public, industrial) is C, and the 9 walls that went to C are pavilions of 38.7–163.2 m² whose matching outline (intersection over union 0.407–0.475) gives the small type, which their size would not; way 141998194, one of them, is building=hut in the OpenStreetMap API. Only appearance_grade and the renumbered evidence_id differ between the two bakes on the area’s ground, and each renumbered record is identical except the open roofs’ added note.",
+            "it": "Dei 983 muri dello stock dell’area, 383 sono passati da C a D (381 per la regola dei tipi e i due tetti aperti) e 9 da D a C, come dice la nota della rigenerazione; nello stock non è cambiato altro che i due indicatori openRoof. Cinque dei muri passati a D stanno sotto gli ingombri del forte e delle opere e non sono disegnati, perciò 378 muri disegnati, con i loro 378 tetti e 236 colmi, sono passati da C a D e 9 muri da D a C. I sei gradi di ogni muro disegnato sono uguali a quelli dello stock. Ogni muro D ha il tipo che dà la regola della dimensione (small fino a 30 m², house oltre), ogni muro tipizzato (church, tower, public, industrial) è C, e i 9 muri passati a C sono padiglioni di 38,7–163,2 m² la cui sagoma corrispondente (intersezione su unione 0,407–0,475) dà il tipo small, che la loro dimensione non darebbe; l’elemento 141998194, uno di essi, è building=hut nell’API di OpenStreetMap. Fra le due rigenerazioni, sul suolo dell’area, differiscono solo appearance_grade e l’evidence_id rinumerato, e ogni record rinumerato è identico salvo la nota aggiunta dei tetti aperti."
+          },
+          "evidence": [
+            "research/data/period-city/island-stock.geojson.gz",
+            "research/data/period-city/tile-evidence.json",
+            "research/notes/city/islands-bake.md, Appearance regrade",
+            "public/city/tiles/16"
+          ]
+        },
+        {
+          "feature": "island-ctrn-67a71ed8-edfe-4bd1-a304-df60a9ae4426 and island-osm-way-199797098",
+          "attribute": "appearance",
+          "decision": "pass",
+          "finding": {
+            "en": "The two open roofs keep their small type, 2.76 m height and pavilion façade and are now appearance D, with the reason on the card in both languages: their typing outline is building=roof, a roof on open sides, which the closed walls contradict.",
+            "it": "I due tetti aperti mantengono il tipo small, l’altezza di 2,76 m e la facciata a padiglione e hanno ora aspetto D, con il motivo nella scheda in entrambe le lingue: la sagoma che li tipizza è building=roof, una copertura su lati aperti, che i muri chiusi contraddicono."
+          },
+          "evidence": [
+            "research/data/period-city/island-stock.geojson.gz, openRoof",
+            "research/data/period-city/tile-evidence.json, notes.appearance"
+          ]
+        },
+        {
+          "feature": "register and event list, Today",
+          "attribute": "footprint",
+          "decision": "pass",
+          "finding": {
+            "en": "Nit fixed. The register’s Today paragraph and the event list’s Today note grade footprints B, as the island bake does, and the event row’s grade is B. The Torre Massimiliana’s roof row now ends “Carried forward to Today, C.” and “Riportato a oggi, C.”.",
+            "it": "Rilievo minore corretto. Il paragrafo di Oggi del registro e la nota di Oggi dell’elenco degli eventi graduano le piante B, come la rigenerazione delle isole, e il grado della riga dell’evento è B. La riga del tetto della Torre Massimiliana finisce ora con «Riportato a oggi, C.» e «Carried forward to Today, C.»."
+          },
+          "evidence": [
+            "research/notes/registers/islands-sant-erasmo.md, Today",
+            "research/data/islands/sant-erasmo-events.json, editions.today",
+            "src/sant-erasmo-works-evidence.js, fromRecord"
+          ]
+        }
+      ],
+      "remainingFailures": [],
+      "nits": [
+        {
+          "id": "SE-R2-N-appearance-row",
+          "record": "research/data/period-city/tile-evidence.json, island Today records: notes.appearance (scripts/period_city/islands.py)",
+          "finding": {
+            "en": "A D wall’s appearance row gives the same text as a C wall’s, “the façade from the building type that OpenStreetMap gives the outline, or from its size”, so it does not say which applies. Only the open roofs say why they are D.",
+            "it": "La riga dell’aspetto di un muro D dà lo stesso testo di un muro C, «la facciata dal tipo edilizio che OpenStreetMap attribuisce alla sagoma, o dalla sua dimensione», perciò non dice quale dei due casi vale. Solo i tetti aperti dicono perché sono D."
+          },
+          "fix": {
+            "en": "Give D walls a note that the type comes from the footprint’s size because no outline types the building, in both languages.",
+            "it": "Dare ai muri D una nota che dica, in entrambe le lingue, che il tipo viene dalla dimensione dell’impronta perché nessuna sagoma tipizza l’edificio."
+          }
+        },
+        {
+          "id": "SE-R2-N-pavilion",
+          "record": "src/facade-types.js, facadeTypeIds and facadeTypeFor",
+          "finding": {
+            "en": "Not changed by these commits, recorded for the coordinator: for a wall the stock types pavilion, the card’s façade panel shows “House (casa) · C · The type is inferred from the wall height”, because facadeTypeIds has no pavilion. Whether the drawn façade is a house front was not checked.",
+            "it": "Non cambiato da questi commit, registrato per il coordinatore: per un muro che lo stock tipizza come padiglione, il pannello della facciata della scheda mostra «Casa · C · Il tipo è dedotto dall’altezza del muro», perché facadeTypeIds non contiene pavilion. Se la facciata disegnata sia quella di una casa non è stato verificato."
+          },
+          "fix": {
+            "en": "Map the stock’s pavilion type to a façade type or say on the card that the pavilion has no type façade.",
+            "it": "Associare il tipo pavilion dello stock a un tipo di facciata o dire nella scheda che il padiglione non ha una facciata tipo."
+          }
+        }
+      ],
+      "visual": {
+        "browser": "Chromium 159.0.8154.6 headless via Playwright 1.65.1",
+        "viewport": {
+          "width": 1280,
+          "height": 800
+        },
+        "server": "npx vite preview on 127.0.0.1:4323 over npm run build at 134d5e6c4",
+        "pageLoads": 15,
+        "consoleErrors": 0,
+        "pageErrors": 0,
+        "failedRequests": 0,
+        "externalRequests": 0,
+        "cameraPaths": [],
+        "note": {
+          "en": "No view was needed: only grades and card text changed on the area’s Today walls, and the shore tiles and roof chunks over the area are unchanged. No console error, page error, failed request or request outside the local server in any of the 15 page loads. Screenshots stayed outside the checkout.",
+          "it": "Non serviva alcuna vista: sui muri di Oggi dell’area sono cambiati solo i gradi e il testo delle schede, e le tessere di riva e i blocchi dei tetti sopra l’area sono invariati. Nessun errore di console o di pagina, nessuna richiesta fallita o esterna al server locale in alcuno dei 15 caricamenti. Le schermate sono rimaste fuori dalla copia di lavoro."
+        }
+      },
+      "decision": "passed"
+    }
+  ],
   "method": {
     "en": "One independent pass on the pinned head adf427dcb, whose tiles and roofs are the re-bake at 8ec876fa0; no Sant’Erasmo input, model, stock file or bake output changed between the two. Every z16 wall tile was decoded, the walls with island_area sant-erasmo kept and deduplicated by building_id, and every wall and roof batch of any area was also tested against the area’s registered polygons. Ordinary walls were ordered by the SHA-256 of auditPlan with run sant-erasmo/today/adf427dcb and the first 12 taken, or the whole population if smaller. Every dated surface, landmark model and event decision of the edition was checked attribute by attribute against its input, its sources and the event list, through featureEvidence and the reader’s featureCard in English and Italian. The fixed overview, crossing and landmark orbit, with close views, were inspected in a local production build in headless Chromium.",
     "it": "Un solo passaggio indipendente sulla revisione fissata adf427dcb, i cui tasselli e tetti sono la rigenerazione di 8ec876fa0; fra le due non è cambiato alcun dato, modello, archivio degli edifici o prodotto dell’elaborazione di Sant’Erasmo. Sono stati decodificati tutti i tasselli z16 dei muri, tenuti quelli con island_area sant-erasmo ed eliminati i doppioni per building_id; inoltre ogni muro e ogni gruppo di tetti di qualsiasi area è stato confrontato con i poligoni registrati dell’area. I muri ordinari sono stati ordinati per SHA-256 secondo auditPlan con l’identificativo sant-erasmo/today/adf427dcb e ne sono stati presi i primi 12, o l’intera popolazione se inferiore. Ogni superficie datata, modello di monumento e decisione sugli eventi dell’edizione è stato verificato attributo per attributo rispetto ai dati, alle fonti e all’elenco degli eventi, tramite featureEvidence e featureCard del lettore in inglese e in italiano. Le viste fisse d’insieme, di attraversamento e l’orbita del monumento, con viste ravvicinate, sono state esaminate in una build di produzione locale con Chromium headless."
@@ -1057,12 +1257,12 @@
     }
   },
   "registryEntry": {
-    "status": "corrections-required",
-    "reviewer": "Independent final review · Sant'Erasmo (Claude Opus 5.5)",
+    "status": "passed",
+    "reviewer": "Independent final re-check · Sant'Erasmo (Claude Opus 5.5)",
     "date": "2026-12-12",
     "note": {
-      "en": "Corrections required: 5 of 105 sampled attributes fail (4.8%). Five sampled walls take appearance C from OpenStreetMap outlines that give no building type, where the islands’ grade rule gives D; the same cause reaches at least 354 of the area’s 983 stock walls. Positions, footprints, storey-rule heights, the five models and the event decisions are supported.",
-      "it": "Correzioni richieste: 5 attributi campionati su 105 non superano la verifica (4,8%). Cinque muri del campione prendono l’aspetto C da sagome OpenStreetMap che non danno alcun tipo edilizio, dove la regola dei gradi delle isole dà D; la stessa causa riguarda almeno 354 dei 983 muri dell’archivio dell’area. Posizioni, piante, altezze dalla regola dei piani, i cinque modelli e le decisioni sugli eventi sono sostenuti."
+      "en": "Passed on re-check of 134d5e6c4. Appearance is now C only where OpenStreetMap types the building: the five failed walls are D, 378 of the area’s drawn walls went from C to D and 9 from D to C, and both open roofs are D with the reason in both languages. The register grades footprints B. One nit remains: a D wall’s appearance row does not say its type comes from its size.",
+      "it": "Superata alla riverifica di 134d5e6c4. L’aspetto è ora C solo dove OpenStreetMap tipizza l’edificio: i cinque muri non superati sono D, 378 dei muri disegnati dell’area sono passati da C a D e 9 da D a C, e i due tetti aperti sono D con il motivo in entrambe le lingue. Il registro gradua le piante B. Resta un rilievo minore: la riga dell’aspetto di un muro D non dice che il tipo viene dalla dimensione."
     },
     "record": "/reviews/district-audits/sant-erasmo-today-independent.json"
   }

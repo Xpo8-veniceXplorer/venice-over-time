@@ -3,16 +3,167 @@
   "edition": "1500",
   "key": "sant-erasmo/1500",
   "stage": "independent",
-  "status": "corrections-required",
-  "reviewer": "Independent final review · Sant'Erasmo (Claude Opus 5.5)",
+  "status": "passed",
+  "reviewer": "Independent final re-check · Sant'Erasmo (Claude Opus 5.5)",
   "date": "2026-12-12",
   "note": {
-    "en": "Corrections required: 2 of 46 sampled attributes fail (4.3%). The Certosa’s modern breakwater stands as land, and the Sant’Andrea islet is drawn on the trace of the fort of 1543–1571. The four site locators, the disclosed shore placeholder and the other event decisions are supported, and no wall stands in the area.",
-    "it": "Correzioni richieste: 2 attributi campionati su 46 non superano la verifica (4,3%). Il frangiflutti moderno della Certosa compare come terra, e l’isolotto di Sant’Andrea è disegnato sul tracciato del forte del 1543–1571. I quattro localizzatori, il segnaposto dichiarato della riva e le altre decisioni sugli eventi sono sostenuti, e nell’area non sta alcun muro."
+    "en": "Passed on re-check of 134d5e6c4. The Certosa’s breakwater is now water, cut from the flats, which stay a D placeholder, and the Sant’Andrea islet is land only on the keep’s survey outline, with water over the fort’s trace. The Lazzaretto Nuovo locator, the event list and the register now match the input. Two nits remain: the keep ground’s note says more than Wikipedia, and every surface card cites the area’s whole source list.",
+    "it": "Superata alla riverifica di 134d5e6c4. Il frangiflutti della Certosa è ora acqua, tolto dalle barene, che restano un segnaposto D, e l’isolotto di Sant’Andrea è terra solo sulla sagoma di rilievo del mastio, con acqua sul tracciato del forte. Il localizzatore del Lazzaretto Nuovo, l’elenco degli eventi e il registro corrispondono ora ai dati. Restano due rilievi minori: la nota del suolo del mastio dice più di Wikipedia, e ogni scheda di superficie cita l’intero elenco delle fonti dell’area."
   },
   "record": "/reviews/district-audits/sant-erasmo-1500-independent.json",
-  "reviewedHead": "adf427dcb53ecbbfe84df50d80750e6cc2eb82f6",
+  "reviewedHead": "134d5e6c42ee08fab85c3b0b5b8856efd9b8bd00",
   "bakedHead": "8ec876fa0886535b861bd61f6c371e60a778aaaa",
+  "rechecks": [
+    {
+      "run": "sant-erasmo-1500-recheck-134d5e6c",
+      "round": 2,
+      "date": "2026-12-12",
+      "reviewer": "Independent final re-check · Sant'Erasmo (Claude Opus 5.5)",
+      "reviewedHead": "134d5e6c42ee08fab85c3b0b5b8856efd9b8bd00",
+      "previousHead": "adf427dcb53ecbbfe84df50d80750e6cc2eb82f6",
+      "bakedHead": "068840ddd9d5971b452f5dfef6ce586cb6f37fc5",
+      "commitsReviewed": [
+        "9055741ce",
+        "068840ddd"
+      ],
+      "status": "passed",
+      "method": {
+        "en": "Re-check of the features that changed since the review of adf427dcb only, under the plan’s rule to fix what failed, not the batch; the rest of the sample stands, with no fresh draw. I read the diffs of adf427dcb..134d5e6c4 (9055741ce, a9e7bcc92, 3432604c1, 7c6224fbe, cf21a0856 and the re-bake 068840ddd) and compared the two bakes: the Sant’Erasmo input and its features in public/city/revisions.geojson, every z16 wall, roof and ridge feature on the area’s ground (976 walls, 974 roofs, 328 ridges), the shore lines of the z12–z14 shore tiles, the roofscape chunks over the area, the island stock and the evidence records the tiles point to. I measured the breakwater and the Sant’Andrea surfaces against OpenStreetMap ways 793222645 and 959080484 and the keep’s survey footprint, rendered every changed card through featureEvidence and the reader’s featureCard in English and Italian at both heads, read the Wikipedia article on the fort, checked two OpenStreetMap ways through the API, and viewed a local production build in headless Chromium.",
+        "it": "Riverifica dei soli elementi cambiati dopo la verifica di adf427dcb, secondo la regola del piano di correggere ciò che non ha superato la verifica e non l’intero lotto; il resto del campione resta valido, senza nuova estrazione. Ho letto le differenze di adf427dcb..134d5e6c4 (9055741ce, a9e7bcc92, 3432604c1, 7c6224fbe, cf21a0856 e la rigenerazione 068840ddd) e confrontato le due rigenerazioni: i dati di Sant’Erasmo e i loro elementi in public/city/revisions.geojson, ogni elemento z16 di muro, tetto e colmo sul suolo dell’area (976 muri, 974 tetti, 328 colmi), le linee di riva delle tessere di riva z12–z14, i blocchi dei tetti sopra l’area, lo stock insulare e i record di evidenza a cui rimandano le tessere. Ho misurato il frangiflutti e le superfici di Sant’Andrea sugli elementi OpenStreetMap 793222645 e 959080484 e sull’impronta di rilievo del mastio, generato con featureEvidence e con featureCard del lettore ogni scheda cambiata in inglese e in italiano a entrambi i commit, letto la voce di Wikipedia sul forte, verificato due elementi OpenStreetMap tramite l’API ed esaminato una build di produzione locale con Chromium headless."
+      },
+      "results": [
+        {
+          "feature": "sant-erasmo-certosa-marina-flats",
+          "attribute": "date",
+          "decision": "pass",
+          "finding": {
+            "en": "Fixed. In 1500 the flats are the review’s polygon less the breakwater: 52 vertices and 165,090 m², with position, footprint, appearance and date D and the label “tidal and mud flats, a placeholder”. The breakwater’s outline is cut from it as the water surface certosa-breakwater, 34 vertices and 9,942 m², identical vertex for vertex to OpenStreetMap way 793222645 v4 in research/data/production-areas.geojson. The two add up to the review’s 175,032 m² polygon to within 1 m², and no breakwater vertex lies inside the new flats. public/city/revisions.geojson draws both within 5×10⁻⁷° of the input. The card says why the breakwater is water and the flats D, and English and Italian agree.",
+            "it": "Corretto. Nel 1500 le barene sono il poligono della verifica meno il frangiflutti: 52 vertici e 165.090 m², con posizione, pianta, aspetto e data D e l’etichetta «barena e velma, segnaposto». Il contorno del frangiflutti ne è tolto come superficie d’acqua certosa-breakwater, 34 vertici e 9.942 m², identica vertice per vertice all’elemento OpenStreetMap 793222645 v4 in research/data/production-areas.geojson. Le due sommano il poligono di 175.032 m² della verifica entro 1 m², e nessun vertice del frangiflutti cade dentro le nuove barene. public/city/revisions.geojson le disegna entrambe entro 5×10⁻⁷° dai dati. La scheda spiega perché il frangiflutti è acqua e le barene D, e inglese e italiano concordano."
+          },
+          "evidence": [
+            "research/data/islands/sant-erasmo.json, certosa-marina-flats and certosa-breakwater",
+            "research/data/production-areas.geojson, La Certosa, breakwater, OpenStreetMap way 793222645 v4",
+            "public/city/revisions.geojson, sant-erasmo-certosa-marina-flats and sant-erasmo-certosa-breakwater",
+            "research/directory/gaps/islands-sant-erasmo-build.json, sant-erasmo-build-certosa-flats"
+          ]
+        },
+        {
+          "feature": "sant-erasmo-certosa-breakwater",
+          "attribute": "date",
+          "decision": "pass",
+          "finding": {
+            "en": "New water surface, drawn at slot 0. Position C, footprint D, appearance C, date D, height and roof N. Its note gives the reason in both languages: OpenStreetMap gives the breakwater no date, the only works dated there are the restoration from 1997 and the marina from November 2004 (Wikipedia, La Certosa), so before 1997 its outline is lagoon, and what lay there is not known. In 1500 the Certosa view shows open water where the arc stood and the flats as land. The shore lines change only along the breakwater and the flats’ new edge.",
+            "it": "Nuova superficie d’acqua, disegnata alla posizione 0. Posizione C, pianta D, aspetto C, data D, altezza e tetto N. La sua nota ne dà il motivo in entrambe le lingue: OpenStreetMap non dà una data al frangiflutti, le sole opere datate in quel luogo sono il restauro dal 1997 e la darsena dal novembre 2004 (Wikipedia, La Certosa), perciò prima del 1997 il suo contorno è laguna, e che cosa vi fosse non è noto. Nel 1500 la vista della Certosa mostra acqua aperta dove stava l’arco e le barene come terra. Le linee di riva cambiano solo lungo il frangiflutti e il nuovo margine delle barene."
+          },
+          "evidence": [
+            "research/data/islands/sant-erasmo.json, certosa-breakwater",
+            "public/city/revisions.geojson, sant-erasmo-certosa-breakwater",
+            "public/city/shore, z12–z14 tiles over the Certosa",
+            "sant-erasmo-1500-certosa.jpg"
+          ]
+        },
+        {
+          "feature": "se-sant-andrea-fort",
+          "attribute": "date",
+          "decision": "pass",
+          "finding": {
+            "en": "Fixed. The fort’s trace no longer stands in 1500. sant-andrea-keep-ground is land on the keep’s survey footprint, island-ctrn-94a8cbf2-32d2-43c5-a889-c42cafc18ab7, which way 140952584 matches at an intersection over union of 0.953: 26 vertices, identical, 550 m², position and date C, footprint D. sant-andrea-islet-water draws the rest of today’s islet, way 959080484 v3, as water: 23,020 m², footprint and date D. On a 0.5 m grid the two cover the islet with no gap or overlap; the keep ground passes the islet’s edge by at most 0.2 m. The tower’s locator is centred on the keep ground, 8.3 m inside its edge. Wikipedia supports land at the keep: the fort’s central body was “costruito sui resti dell’originario torrione quattrocentesco”. The new gap sant-erasmo-build-sant-andrea-1500-shore records that the islet’s shore in 1500 is not known. The plan view shows the keep ground alone in open water, where 1846 shows the fort’s trace with its model, and the shore lines change only along the islet and the keep.",
+            "it": "Corretto. Il tracciato del forte non compare più nel 1500. sant-andrea-keep-ground è terra sull’impronta di rilievo del mastio, island-ctrn-94a8cbf2-32d2-43c5-a889-c42cafc18ab7, a cui corrisponde l’elemento 140952584 con intersezione su unione 0,953: 26 vertici, identici, 550 m², posizione e data C, pianta D. sant-andrea-islet-water disegna come acqua il resto dell’isolotto odierno, elemento 959080484 v3: 23.020 m², pianta e data D. Su una griglia di 0,5 m le due coprono l’isolotto senza vuoti né sovrapposizioni; il suolo del mastio supera il margine dell’isolotto di al più 0,2 m. Il localizzatore del torrione è centrato sul suolo del mastio, 8,3 m dentro il suo margine. Wikipedia sostiene la terra al mastio: il corpo centrale del forte fu «costruito sui resti dell’originario torrione quattrocentesco». La nuova lacuna sant-erasmo-build-sant-andrea-1500-shore registra che la riva dell’isolotto nel 1500 non è nota. La vista in pianta mostra il suolo del mastio solo in acqua aperta, dove il 1846 mostra il tracciato del forte con il suo modello, e le linee di riva cambiano solo lungo l’isolotto e il mastio."
+          },
+          "evidence": [
+            "research/data/islands/sant-erasmo.json, editions.1500.surfaces, sant-andrea-keep-ground and sant-andrea-islet-water",
+            "research/data/period-city/island-stock.geojson.gz, island-ctrn-94a8cbf2-32d2-43c5-a889-c42cafc18ab7",
+            "research/data/production-areas.geojson, Sant’Andrea, OpenStreetMap way 959080484 v3",
+            "public/city/revisions.geojson, sant-erasmo-sant-andrea-keep-ground and sant-erasmo-sant-andrea-islet-water",
+            "https://it.wikipedia.org/wiki/Forte_di_Sant'Andrea",
+            "research/directory/gaps/islands-sant-erasmo-build.json, sant-erasmo-build-sant-andrea-1500-shore",
+            "sant-erasmo-1500-sant-andrea-plan.jpg",
+            "sant-erasmo-1846-sant-andrea-plan.jpg",
+            "sant-erasmo-1500-fort.jpg"
+          ]
+        },
+        {
+          "feature": "sant-erasmo-lazzaretto-nuovo",
+          "attribute": "date",
+          "decision": "pass",
+          "finding": {
+            "en": "Nit fixed. The locator now says the Tezon Grande’s merchants’ inscriptions of 1593 show it standing by then and that it stands from c. 1600 as its own model, in both languages; 1500 and c. 1729 share the note.",
+            "it": "Rilievo minore corretto. Il localizzatore dice ora che le iscrizioni di mercanti del 1593 mostrano il Tezon Grande in piedi entro quella data e che dal 1600 circa è disegnato come modello proprio, in entrambe le lingue; 1500 e 1729 circa condividono la nota."
+          },
+          "evidence": [
+            "research/data/islands/sant-erasmo.json, editions.1500.surfaces, lazzaretto-nuovo"
+          ]
+        },
+        {
+          "feature": "area note, event list and register, 1500",
+          "attribute": "date",
+          "decision": "pass",
+          "finding": {
+            "en": "Nit fixed. The area note adds the islet in both languages. The event list’s editions.1500 note and the register’s 1500 paragraph now say the four locators draw no building, the farms are held and no block group is drawn, matching the input.",
+            "it": "Rilievo minore corretto. La nota dell’area aggiunge l’isolotto in entrambe le lingue. La nota editions.1500 dell’elenco degli eventi e il paragrafo del 1500 del registro dicono ora che i quattro localizzatori non disegnano edifici, che i poderi restano in sospeso e che non si disegna alcun gruppo di isolati, come nei dati."
+          },
+          "evidence": [
+            "research/data/islands/sant-erasmo.json, editions.1500.note",
+            "research/data/islands/sant-erasmo-events.json, editions.1500",
+            "research/notes/registers/islands-sant-erasmo.md, 1500"
+          ]
+        }
+      ],
+      "remainingFailures": [],
+      "nits": [
+        {
+          "id": "SE-R2-N-keep",
+          "record": "research/data/islands/sant-erasmo.json, editions.1500.surfaces, sant-andrea-keep-ground: note",
+          "finding": {
+            "en": "The note says Sanmicheli’s fort was raised on the tower, “keeping it in its central body (Wikipedia, after Davies and Hemsoll)”. Wikipedia says only that the central body was built on the remains of the fifteenth-century tower.",
+            "it": "La nota dice che il forte di Sanmicheli fu innalzato sul torrione e «lo conserva nel corpo centrale (Wikipedia, da Davies e Hemsoll)». Wikipedia dice solo che il corpo centrale fu costruito sui resti del torrione quattrocentesco."
+          },
+          "fix": {
+            "en": "Say that the fort’s central body was built on the remains of the tower, in both languages.",
+            "it": "Dire in entrambe le lingue che il corpo centrale del forte fu costruito sui resti del torrione."
+          }
+        },
+        {
+          "id": "SE-R2-N-cites",
+          "record": "src/island-evidence.js, islandSurfaceRevisions",
+          "finding": {
+            "en": "Carried from the review, not changed by these commits: each surface’s card cites under every attribute all the sources of the area’s entries. The two sources 9055741ce adds for the 1500 islet, OpenStreetMap way 959080484 and the Edifici del Veneto layer, now appear on every Sant’Erasmo surface card of every edition.",
+            "it": "Ripreso dalla verifica, non cambiato da questi commit: la scheda di ogni superficie cita sotto ogni attributo tutte le fonti delle voci dell’area. Le due fonti che 9055741ce aggiunge per l’isolotto del 1500, l’elemento OpenStreetMap 959080484 e lo strato Edifici del Veneto, compaiono ora su ogni scheda di superficie di Sant’Erasmo in ogni edizione."
+          },
+          "fix": {
+            "en": "Cite each surface’s own sources per attribute.",
+            "it": "Citare per ogni attributo le fonti proprie di ciascuna superficie."
+          }
+        }
+      ],
+      "visual": {
+        "browser": "Chromium 159.0.8154.6 headless via Playwright 1.65.1",
+        "viewport": {
+          "width": 1280,
+          "height": 800
+        },
+        "server": "npx vite preview on 127.0.0.1:4323 over npm run build at 134d5e6c4",
+        "pageLoads": 15,
+        "consoleErrors": 0,
+        "pageErrors": 0,
+        "failedRequests": 0,
+        "externalRequests": 0,
+        "cameraPaths": [
+          "/?era=1500&place=arsenale&view=3d&cam=12.372%2C45.435%2C15.8%2C50%2C0",
+          "/?era=1500&place=arsenale&view=3d&cam=12.368%2C45.4305%2C15.6%2C60%2C50",
+          "/?era=1500&place=arsenale&view=3d&cam=12.3700%2C45.4362%2C16.4%2C0%2C0",
+          "/?era=1500&place=arsenale&view=3d&cam=12.381%2C45.4347%2C17.6%2C0%2C0",
+          "/?era=1846&place=arsenale&view=3d&cam=12.381%2C45.4347%2C17.6%2C0%2C0",
+          "/?era=1500&place=arsenale&view=3d&cam=12.3815%2C45.4345%2C17%2C55%2C320"
+        ],
+        "note": {
+          "en": "The Certosa, crossing and plan views show open water where the curved breakwater stood and the flats as land. The plan view of Sant’Andrea shows only the small keep ground, with the tower’s locator disc, in open water; 1846 shows the fort’s trace and model. No console error, page error, failed request or request outside the local server in any of the 15 page loads. Screenshots stayed outside the checkout.",
+          "it": "Le viste della Certosa, di attraversamento e in pianta mostrano acqua aperta dove stava il frangiflutti curvo e le barene come terra. La vista in pianta di Sant’Andrea mostra solo il piccolo suolo del mastio, con il disco del localizzatore del torrione, in acqua aperta; il 1846 mostra il tracciato e il modello del forte. Nessun errore di console o di pagina, nessuna richiesta fallita o esterna al server locale in alcuno dei 15 caricamenti. Le schermate sono rimaste fuori dalla copia di lavoro."
+        }
+      },
+      "decision": "passed"
+    }
+  ],
   "method": {
     "en": "One independent pass on the pinned head adf427dcb, whose tiles and roofs are the re-bake at 8ec876fa0; no Sant’Erasmo input, model, stock file or bake output changed between the two. Every z16 wall tile was decoded, the walls with island_area sant-erasmo kept and deduplicated by building_id, and every wall and roof batch of any area was also tested against the area’s registered polygons. Ordinary walls were ordered by the SHA-256 of auditPlan with run sant-erasmo/1500/adf427dcb and the first 12 taken, or the whole population if smaller. Every dated surface, landmark model and event decision of the edition was checked attribute by attribute against its input, its sources and the event list, through featureEvidence and the reader’s featureCard in English and Italian. The fixed overview, crossing and landmark orbit, with close views, were inspected in a local production build in headless Chromium.",
     "it": "Un solo passaggio indipendente sulla revisione fissata adf427dcb, i cui tasselli e tetti sono la rigenerazione di 8ec876fa0; fra le due non è cambiato alcun dato, modello, archivio degli edifici o prodotto dell’elaborazione di Sant’Erasmo. Sono stati decodificati tutti i tasselli z16 dei muri, tenuti quelli con island_area sant-erasmo ed eliminati i doppioni per building_id; inoltre ogni muro e ogni gruppo di tetti di qualsiasi area è stato confrontato con i poligoni registrati dell’area. I muri ordinari sono stati ordinati per SHA-256 secondo auditPlan con l’identificativo sant-erasmo/1500/adf427dcb e ne sono stati presi i primi 12, o l’intera popolazione se inferiore. Ogni superficie datata, modello di monumento e decisione sugli eventi dell’edizione è stato verificato attributo per attributo rispetto ai dati, alle fonti e all’elenco degli eventi, tramite featureEvidence e featureCard del lettore in inglese e in italiano. Le viste fisse d’insieme, di attraversamento e l’orbita del monumento, con viste ravvicinate, sono state esaminate in una build di produzione locale con Chromium headless."
@@ -489,12 +640,12 @@
     }
   },
   "registryEntry": {
-    "status": "corrections-required",
-    "reviewer": "Independent final review · Sant'Erasmo (Claude Opus 5.5)",
+    "status": "passed",
+    "reviewer": "Independent final re-check · Sant'Erasmo (Claude Opus 5.5)",
     "date": "2026-12-12",
     "note": {
-      "en": "Corrections required: 2 of 46 sampled attributes fail (4.3%). The Certosa’s modern breakwater stands as land, and the Sant’Andrea islet is drawn on the trace of the fort of 1543–1571. The four site locators, the disclosed shore placeholder and the other event decisions are supported, and no wall stands in the area.",
-      "it": "Correzioni richieste: 2 attributi campionati su 46 non superano la verifica (4,3%). Il frangiflutti moderno della Certosa compare come terra, e l’isolotto di Sant’Andrea è disegnato sul tracciato del forte del 1543–1571. I quattro localizzatori, il segnaposto dichiarato della riva e le altre decisioni sugli eventi sono sostenuti, e nell’area non sta alcun muro."
+      "en": "Passed on re-check of 134d5e6c4. The Certosa’s breakwater is now water, cut from the flats, which stay a D placeholder, and the Sant’Andrea islet is land only on the keep’s survey outline, with water over the fort’s trace. The Lazzaretto Nuovo locator, the event list and the register now match the input. Two nits remain: the keep ground’s note says more than Wikipedia, and every surface card cites the area’s whole source list.",
+      "it": "Superata alla riverifica di 134d5e6c4. Il frangiflutti della Certosa è ora acqua, tolto dalle barene, che restano un segnaposto D, e l’isolotto di Sant’Andrea è terra solo sulla sagoma di rilievo del mastio, con acqua sul tracciato del forte. Il localizzatore del Lazzaretto Nuovo, l’elenco degli eventi e il registro corrispondono ora ai dati. Restano due rilievi minori: la nota del suolo del mastio dice più di Wikipedia, e ogni scheda di superficie cita l’intero elenco delle fonti dell’area."
     },
     "record": "/reviews/district-audits/sant-erasmo-1500-independent.json"
   }

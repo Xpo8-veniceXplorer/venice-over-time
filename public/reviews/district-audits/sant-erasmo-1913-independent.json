@@ -3,16 +3,141 @@
   "edition": "1913",
   "key": "sant-erasmo/1913",
   "stage": "independent",
-  "status": "corrections-required",
-  "reviewer": "Independent final review · Sant'Erasmo (Claude Opus 5.5)",
+  "status": "passed",
+  "reviewer": "Independent final re-check · Sant'Erasmo (Claude Opus 5.5)",
   "date": "2026-12-12",
   "note": {
-    "en": "Corrections required: 1 of 47 sampled attributes fails (2.1%). The Certosa’s modern breakwater stands as land without a dated source. The fort as photographed by 1910, the Tezon Grande, the Torre Massimiliana, the Ridotto Nuovo’s casemate and the event decisions are supported.",
-    "it": "Correzioni richieste: 1 attributo campionato su 47 non supera la verifica (2,1%). Il frangiflutti moderno della Certosa compare come terra senza una fonte datata. Il forte come fotografato entro il 1910, il Tezon Grande, la Torre Massimiliana, la casamatta del Ridotto Nuovo e le decisioni sugli eventi sono sostenuti."
+    "en": "Passed on re-check of 134d5e6c4. The Certosa’s breakwater is now water, cut from the flats, which stay a D placeholder. The area note carries forward the models and surfaces of 1846 with the fort as photographed by 1910, and the Torre Massimiliana’s roof row follows the edition.",
+    "it": "Superata alla riverifica di 134d5e6c4. Il frangiflutti della Certosa è ora acqua, tolto dalle barene, che restano un segnaposto D. La nota dell’area riporta in avanti i modelli e le superfici del 1846 con il forte come fotografato entro il 1910, e la riga del tetto della Torre Massimiliana segue l’edizione."
   },
   "record": "/reviews/district-audits/sant-erasmo-1913-independent.json",
-  "reviewedHead": "adf427dcb53ecbbfe84df50d80750e6cc2eb82f6",
+  "reviewedHead": "134d5e6c42ee08fab85c3b0b5b8856efd9b8bd00",
   "bakedHead": "8ec876fa0886535b861bd61f6c371e60a778aaaa",
+  "rechecks": [
+    {
+      "run": "sant-erasmo-1913-recheck-134d5e6c",
+      "round": 2,
+      "date": "2026-12-12",
+      "reviewer": "Independent final re-check · Sant'Erasmo (Claude Opus 5.5)",
+      "reviewedHead": "134d5e6c42ee08fab85c3b0b5b8856efd9b8bd00",
+      "previousHead": "adf427dcb53ecbbfe84df50d80750e6cc2eb82f6",
+      "bakedHead": "068840ddd9d5971b452f5dfef6ce586cb6f37fc5",
+      "commitsReviewed": [
+        "9055741ce",
+        "a9e7bcc92",
+        "068840ddd"
+      ],
+      "status": "passed",
+      "method": {
+        "en": "Re-check of the features that changed since the review of adf427dcb only, under the plan’s rule to fix what failed, not the batch; the rest of the sample stands, with no fresh draw. I read the diffs of adf427dcb..134d5e6c4 (9055741ce, a9e7bcc92, 3432604c1, 7c6224fbe, cf21a0856 and the re-bake 068840ddd) and compared the two bakes: the Sant’Erasmo input and its features in public/city/revisions.geojson, every z16 wall, roof and ridge feature on the area’s ground (976 walls, 974 roofs, 328 ridges), the shore lines of the z12–z14 shore tiles, the roofscape chunks over the area, the island stock and the evidence records the tiles point to. I measured the breakwater and the Sant’Andrea surfaces against OpenStreetMap ways 793222645 and 959080484 and the keep’s survey footprint, rendered every changed card through featureEvidence and the reader’s featureCard in English and Italian at both heads, read the Wikipedia article on the fort, checked two OpenStreetMap ways through the API, and viewed a local production build in headless Chromium.",
+        "it": "Riverifica dei soli elementi cambiati dopo la verifica di adf427dcb, secondo la regola del piano di correggere ciò che non ha superato la verifica e non l’intero lotto; il resto del campione resta valido, senza nuova estrazione. Ho letto le differenze di adf427dcb..134d5e6c4 (9055741ce, a9e7bcc92, 3432604c1, 7c6224fbe, cf21a0856 e la rigenerazione 068840ddd) e confrontato le due rigenerazioni: i dati di Sant’Erasmo e i loro elementi in public/city/revisions.geojson, ogni elemento z16 di muro, tetto e colmo sul suolo dell’area (976 muri, 974 tetti, 328 colmi), le linee di riva delle tessere di riva z12–z14, i blocchi dei tetti sopra l’area, lo stock insulare e i record di evidenza a cui rimandano le tessere. Ho misurato il frangiflutti e le superfici di Sant’Andrea sugli elementi OpenStreetMap 793222645 e 959080484 e sull’impronta di rilievo del mastio, generato con featureEvidence e con featureCard del lettore ogni scheda cambiata in inglese e in italiano a entrambi i commit, letto la voce di Wikipedia sul forte, verificato due elementi OpenStreetMap tramite l’API ed esaminato una build di produzione locale con Chromium headless."
+      },
+      "results": [
+        {
+          "feature": "sant-erasmo-certosa-marina-flats",
+          "attribute": "date",
+          "decision": "pass",
+          "finding": {
+            "en": "Fixed. In 1913 the flats are the review’s polygon less the breakwater: 52 vertices and 165,090 m², with position, footprint, appearance and date D and the label “tidal and mud flats, a placeholder”. The breakwater’s outline is cut from it as the water surface certosa-breakwater, 34 vertices and 9,942 m², identical vertex for vertex to OpenStreetMap way 793222645 v4 in research/data/production-areas.geojson. The two add up to the review’s 175,032 m² polygon to within 1 m², and no breakwater vertex lies inside the new flats. public/city/revisions.geojson draws both within 5×10⁻⁷° of the input. The card says why the breakwater is water and the flats D, and English and Italian agree.",
+            "it": "Corretto. Nel 1913 le barene sono il poligono della verifica meno il frangiflutti: 52 vertici e 165.090 m², con posizione, pianta, aspetto e data D e l’etichetta «barena e velma, segnaposto». Il contorno del frangiflutti ne è tolto come superficie d’acqua certosa-breakwater, 34 vertici e 9.942 m², identica vertice per vertice all’elemento OpenStreetMap 793222645 v4 in research/data/production-areas.geojson. Le due sommano il poligono di 175.032 m² della verifica entro 1 m², e nessun vertice del frangiflutti cade dentro le nuove barene. public/city/revisions.geojson le disegna entrambe entro 5×10⁻⁷° dai dati. La scheda spiega perché il frangiflutti è acqua e le barene D, e inglese e italiano concordano."
+          },
+          "evidence": [
+            "research/data/islands/sant-erasmo.json, certosa-marina-flats and certosa-breakwater",
+            "research/data/production-areas.geojson, La Certosa, breakwater, OpenStreetMap way 793222645 v4",
+            "public/city/revisions.geojson, sant-erasmo-certosa-marina-flats and sant-erasmo-certosa-breakwater",
+            "research/directory/gaps/islands-sant-erasmo-build.json, sant-erasmo-build-certosa-flats"
+          ]
+        },
+        {
+          "feature": "sant-erasmo-certosa-breakwater",
+          "attribute": "date",
+          "decision": "pass",
+          "finding": {
+            "en": "New water surface, drawn at slot 5. Position C, footprint D, appearance C, date D, height and roof N. Its note gives the reason in both languages: OpenStreetMap gives the breakwater no date, the only works dated there are the restoration from 1997 and the marina from November 2004 (Wikipedia, La Certosa), so before 1997 its outline is lagoon, and what lay there is not known. In 1913 the Certosa view shows open water where the arc stood and the flats as land. The shore lines change only along the breakwater and the flats’ new edge.",
+            "it": "Nuova superficie d’acqua, disegnata alla posizione 5. Posizione C, pianta D, aspetto C, data D, altezza e tetto N. La sua nota ne dà il motivo in entrambe le lingue: OpenStreetMap non dà una data al frangiflutti, le sole opere datate in quel luogo sono il restauro dal 1997 e la darsena dal novembre 2004 (Wikipedia, La Certosa), perciò prima del 1997 il suo contorno è laguna, e che cosa vi fosse non è noto. Nel 1913 la vista della Certosa mostra acqua aperta dove stava l’arco e le barene come terra. Le linee di riva cambiano solo lungo il frangiflutti e il nuovo margine delle barene."
+          },
+          "evidence": [
+            "research/data/islands/sant-erasmo.json, certosa-breakwater",
+            "public/city/revisions.geojson, sant-erasmo-certosa-breakwater",
+            "public/city/shore, z12–z14 tiles over the Certosa",
+            "sant-erasmo-1913-certosa.jpg"
+          ]
+        },
+        {
+          "feature": "area note",
+          "attribute": "date",
+          "decision": "pass",
+          "finding": {
+            "en": "Nit fixed. The 1913 note now opens “The models and surfaces of 1846 are carried forward, each with its own grades”, and the Sant’Andrea fort takes the form photographed by 1910, in place of “The 1846 state is carried forward at C”; the Italian matches.",
+            "it": "Rilievo minore corretto. La nota del 1913 si apre ora con «I modelli e le superfici del 1846 sono riportati in avanti, ciascuno con i propri gradi», e il forte di Sant’Andrea prende la forma fotografata entro il 1910, al posto di «Lo stato del 1846 è riportato in avanti in C»; l’inglese corrisponde."
+          },
+          "evidence": [
+            "research/data/islands/sant-erasmo.json, editions note"
+          ]
+        },
+        {
+          "feature": "torre-massimiliana",
+          "attribute": "roof",
+          "decision": "pass",
+          "finding": {
+            "en": "Nit fixed. The roof row now ends “Carried back to 1913, C.” in 1913, and “Riportato al 1913, C.” in Italian.",
+            "it": "Rilievo minore corretto. La riga del tetto finisce ora con «Riportato al 1913, C.» nel 1913, e «Carried back to 1913, C.» in inglese."
+          },
+          "evidence": [
+            "src/sant-erasmo-works-evidence.js, fromRecord"
+          ]
+        },
+        {
+          "feature": "forte-sant-andrea",
+          "attribute": "date",
+          "decision": "pass",
+          "finding": {
+            "en": "The note and the date row no longer end with a trailing space; nothing else in the card changed.",
+            "it": "La nota e la riga della data non finiscono più con uno spazio; nient’altro nella scheda è cambiato."
+          },
+          "evidence": [
+            "src/sant-andrea-fort-evidence.js, join"
+          ]
+        }
+      ],
+      "remainingFailures": [],
+      "nits": [
+        {
+          "id": "SE-R2-N-cites",
+          "record": "src/island-evidence.js, islandSurfaceRevisions",
+          "finding": {
+            "en": "Carried from the review, not changed by these commits: each surface’s card cites under every attribute all the sources of the area’s entries. The two sources 9055741ce adds for the 1500 islet, OpenStreetMap way 959080484 and the Edifici del Veneto layer, now appear on every Sant’Erasmo surface card of every edition.",
+            "it": "Ripreso dalla verifica, non cambiato da questi commit: la scheda di ogni superficie cita sotto ogni attributo tutte le fonti delle voci dell’area. Le due fonti che 9055741ce aggiunge per l’isolotto del 1500, l’elemento OpenStreetMap 959080484 e lo strato Edifici del Veneto, compaiono ora su ogni scheda di superficie di Sant’Erasmo in ogni edizione."
+          },
+          "fix": {
+            "en": "Cite each surface’s own sources per attribute.",
+            "it": "Citare per ogni attributo le fonti proprie di ciascuna superficie."
+          }
+        }
+      ],
+      "visual": {
+        "browser": "Chromium 159.0.8154.6 headless via Playwright 1.65.1",
+        "viewport": {
+          "width": 1280,
+          "height": 800
+        },
+        "server": "npx vite preview on 127.0.0.1:4323 over npm run build at 134d5e6c4",
+        "pageLoads": 15,
+        "consoleErrors": 0,
+        "pageErrors": 0,
+        "failedRequests": 0,
+        "externalRequests": 0,
+        "cameraPaths": [
+          "/?era=1913&place=arsenale&view=3d&cam=12.372%2C45.435%2C15.8%2C50%2C0"
+        ],
+        "note": {
+          "en": "The Certosa view shows open water where the curved breakwater stood and the flats as land, as at 1500. No console error, page error, failed request or request outside the local server in any of the 15 page loads. Screenshots stayed outside the checkout.",
+          "it": "La vista della Certosa mostra acqua aperta dove stava il frangiflutti curvo e le barene come terra, come nel 1500. Nessun errore di console o di pagina, nessuna richiesta fallita o esterna al server locale in alcuno dei 15 caricamenti. Le schermate sono rimaste fuori dalla copia di lavoro."
+        }
+      },
+      "decision": "passed"
+    }
+  ],
   "method": {
     "en": "One independent pass on the pinned head adf427dcb, whose tiles and roofs are the re-bake at 8ec876fa0; no Sant’Erasmo input, model, stock file or bake output changed between the two. Every z16 wall tile was decoded, the walls with island_area sant-erasmo kept and deduplicated by building_id, and every wall and roof batch of any area was also tested against the area’s registered polygons. Ordinary walls were ordered by the SHA-256 of auditPlan with run sant-erasmo/1913/adf427dcb and the first 12 taken, or the whole population if smaller. Every dated surface, landmark model and event decision of the edition was checked attribute by attribute against its input, its sources and the event list, through featureEvidence and the reader’s featureCard in English and Italian. The fixed overview, crossing and landmark orbit, with close views, were inspected in a local production build in headless Chromium.",
     "it": "Un solo passaggio indipendente sulla revisione fissata adf427dcb, i cui tasselli e tetti sono la rigenerazione di 8ec876fa0; fra le due non è cambiato alcun dato, modello, archivio degli edifici o prodotto dell’elaborazione di Sant’Erasmo. Sono stati decodificati tutti i tasselli z16 dei muri, tenuti quelli con island_area sant-erasmo ed eliminati i doppioni per building_id; inoltre ogni muro e ogni gruppo di tetti di qualsiasi area è stato confrontato con i poligoni registrati dell’area. I muri ordinari sono stati ordinati per SHA-256 secondo auditPlan con l’identificativo sant-erasmo/1913/adf427dcb e ne sono stati presi i primi 12, o l’intera popolazione se inferiore. Ogni superficie datata, modello di monumento e decisione sugli eventi dell’edizione è stato verificato attributo per attributo rispetto ai dati, alle fonti e all’elenco degli eventi, tramite featureEvidence e featureCard del lettore in inglese e in italiano. Le viste fisse d’insieme, di attraversamento e l’orbita del monumento, con viste ravvicinate, sono state esaminate in una build di produzione locale con Chromium headless."
@@ -614,12 +739,12 @@
     }
   },
   "registryEntry": {
-    "status": "corrections-required",
-    "reviewer": "Independent final review · Sant'Erasmo (Claude Opus 5.5)",
+    "status": "passed",
+    "reviewer": "Independent final re-check · Sant'Erasmo (Claude Opus 5.5)",
     "date": "2026-12-12",
     "note": {
-      "en": "Corrections required: 1 of 47 sampled attributes fails (2.1%). The Certosa’s modern breakwater stands as land without a dated source. The fort as photographed by 1910, the Tezon Grande, the Torre Massimiliana, the Ridotto Nuovo’s casemate and the event decisions are supported.",
-      "it": "Correzioni richieste: 1 attributo campionato su 47 non supera la verifica (2,1%). Il frangiflutti moderno della Certosa compare come terra senza una fonte datata. Il forte come fotografato entro il 1910, il Tezon Grande, la Torre Massimiliana, la casamatta del Ridotto Nuovo e le decisioni sugli eventi sono sostenuti."
+      "en": "Passed on re-check of 134d5e6c4. The Certosa’s breakwater is now water, cut from the flats, which stay a D placeholder. The area note carries forward the models and surfaces of 1846 with the fort as photographed by 1910, and the Torre Massimiliana’s roof row follows the edition.",
+      "it": "Superata alla riverifica di 134d5e6c4. Il frangiflutti della Certosa è ora acqua, tolto dalle barene, che restano un segnaposto D. La nota dell’area riporta in avanti i modelli e le superfici del 1846 con il forte come fotografato entro il 1910, e la riga del tetto della Torre Massimiliana segue l’edizione."
     },
     "record": "/reviews/district-audits/sant-erasmo-1913-independent.json"
   }
