@@ -67,8 +67,8 @@
     },
     "murray-1852": {
       "title": {
-        "en": "Murray, Handbook for Travellers in Northern Italy, 1852, p. 349",
-        "it": "Murray, Handbook for Travellers in Northern Italy, 1852, p. 349"
+        "en": "Murray, Handbook for Travellers in Northern Italy, 1852, pp. 299 and 349",
+        "it": "Murray, Handbook for Travellers in Northern Italy, 1852, pp. 299 e 349"
       },
       "url": "https://archive.org/details/handbookfortrav18firgoog",
       "date": "1852"
@@ -128,6 +128,54 @@
       },
       "url": "https://en.wikipedia.org/wiki/Brig",
       "date": "n.d."
+    },
+    "venezia-lagune-1847": {
+      "title": {
+        "en": "Venezia e le sue lagune, 1847, vol. 1, part 2, p. 206: the gondola in the table of Venetian vessels",
+        "it": "Venezia e le sue lagune, 1847, vol. I, parte 2, p. 206: la gondola nel quadro dei navigli veneziani"
+      },
+      "url": "https://archive.org/details/veneziaelesuelag01corr/page/n595/mode/1up",
+      "date": "1847"
+    },
+    "penzo-voga": {
+      "title": {
+        "en": "Gilberto Penzo, “Venetian rowing”, veniceboats.com",
+        "it": "Gilberto Penzo, «Voga alla veneta», veniceboats.com"
+      },
+      "url": "https://www.veniceboats.com/it-flotta-barche-voga.htm",
+      "date": "n.d."
+    },
+    "capelli-1990": {
+      "title": {
+        "en": "Capelli and others, “Energy cost and efficiency of sculling a Venetian gondola”, European Journal of Applied Physiology 60 (1990)",
+        "it": "Capelli e altri, «Energy cost and efficiency of sculling a Venetian gondola», European Journal of Applied Physiology 60 (1990)"
+      },
+      "url": "https://pubmed.ncbi.nlm.nih.gov/2347317/",
+      "date": "1990"
+    },
+    "gazzettino-ferri-2021": {
+      "title": {
+        "en": "Alessandro Marzo Magno, “Venezia, le leggende dei ferri”, Il Gazzettino, 16 May 2021",
+        "it": "Alessandro Marzo Magno, «Venezia, le leggende dei ferri», Il Gazzettino, 16 maggio 2021"
+      },
+      "url": "https://www.ilgazzettino.it/nordest/venezia/gondole_leggende_ferri_denti_gondole-5963180.html",
+      "date": "2021"
+    },
+    "unioncamere-tramontin": {
+      "title": {
+        "en": "Unioncamere, register of historic firms: Domenico Tramontin & figli",
+        "it": "Unioncamere, registro delle imprese storiche: Domenico Tramontin & figli"
+      },
+      "url": "https://www.unioncamere.gov.it/imprese-storiche/domenico-tramontin-figli-snc-di-elena-ed-elisabetta-tramontin",
+      "date": "n.d."
+    },
+    "lloyd-advert-1848": {
+      "title": {
+        "en": "Austrian Lloyd, sailings from Trieste for February to April 1848, advertisement in the Illustrirte Zeitung",
+        "it": "Lloyd austriaco, partenze da Trieste per febbraio–aprile 1848, inserzione nella Illustrirte Zeitung"
+      },
+      "url": "https://commons.wikimedia.org/wiki/File:%C3%96sterr._Lloyd_Dampfschiffahrt_Februar_1848.jpg",
+      "date": "1848"
     }
   },
   "types": {
@@ -151,8 +199,21 @@
         "freeboardM": 0.45,
         "bowRiseM": 1.0,
         "sternRiseM": 0.8,
+        "bowIron": {
+          "heightM": 0.9
+        },
+        "speedKmh": 4.5,
+        "crew": [
+          {
+            "at": 0.1,
+            "side": 0.15,
+            "pose": "oar",
+            "oarSide": -1
+          }
+        ],
         "colours": {
-          "hull": "#141414"
+          "hull": "#141414",
+          "crew": "#d8cfbc"
         }
       },
       "grades": {
@@ -170,23 +231,28 @@
         "height": {
           "grade": "C",
           "reason": {
-            "en": "0.45 m of freeboard, a little under Penzo’s side height of 50–52 cm for the empty hull. Bow and stern rise about 1 m and 0.8 m above the gunwale, as the pictures show them beside the gondolier.",
-            "it": "Bordo libero di 0,45 m, poco meno dei 50–52 cm di altezza di costruzione indicati da Penzo per lo scafo vuoto. Prua e poppa si alzano di circa 1 m e 0,8 m sopra il bordo, come le mostrano le immagini accanto al gondoliere."
+            "en": "0.45 m of freeboard, a little under Penzo’s side height of 50–52 cm for the empty hull. Bow and stern rise about 1 m and 0.8 m above the gunwale, as the pictures show them beside the gondolier. About 0.65–0.9 m of the ferro shows above the stem head in Mecklenburg’s view of 1849, measured against the gondolier beside it; it is drawn 0.9 m tall from its foot on the stem, within Ervas’s rule that it spans two overlapping squares as high as the hull at the bow thwart.",
+            "it": "Bordo libero di 0,45 m, poco meno dei 50–52 cm di altezza di costruzione indicati da Penzo per lo scafo vuoto. Prua e poppa si alzano di circa 1 m e 0,8 m sopra il bordo, come le mostrano le immagini accanto al gondoliere. Del ferro si vedono circa 0,65–0,9 m sopra la cima della prua nella veduta di Mecklenburg del 1849, misurati rispetto al gondoliere accanto; è disegnato alto 0,9 m dal piede sulla prua, entro la regola di Ervas per cui occupa due quadrati sovrapposti alti quanto lo scafo al trasto di prua."
           },
           "sourceIds": [
             "penzo-gondola",
-            "holland-1846"
+            "holland-1846",
+            "mecklenburg-1849",
+            "gazzettino-ferri-2021"
           ]
         },
         "appearance": {
           "grade": "B",
           "reason": {
-            "en": "Black, as Mecklenburg’s colour view of 1849 paints every gondola at the Riva and the Molo; Caffi’s Fondamenta Nove of July 1842 shows the same dark hulls.",
-            "it": "Nera, come la veduta a colori di Mecklenburg del 1849 dipinge ogni gondola alla Riva e al Molo; la Fondamenta Nove di Caffi del luglio 1842 mostra gli stessi scafi scuri."
+            "en": "Black, as Mecklenburg’s colour view of 1849 paints every gondola at the Riva and the Molo; Caffi’s Fondamenta Nove of July 1842 shows the same dark hulls. Mecklenburg paints the ferro as a tall, light iron blade with a comb of teeth forward, and the survey Venezia e le sue lagune of 1847 says that only the bow iron had been kept since the 18th century. It is drawn with the six teeth of today’s iron, where many photographs of the 19th and early 20th centuries show five, or sometimes four. The gondolier wears a white shirt with a red cap and sash, as Mecklenburg paints him; no dated view of the 1840s read shows the striped shirt or the straw hat. The hull is drawn symmetric: the asymmetric gondola is popularly credited to Domenico Tramontin, whose yard opened in 1884, and no source read dates it as early as 1846.",
+            "it": "Nera, come la veduta a colori di Mecklenburg del 1849 dipinge ogni gondola alla Riva e al Molo; la Fondamenta Nove di Caffi del luglio 1842 mostra gli stessi scafi scuri. Mecklenburg dipinge il ferro come un’alta lama chiara di ferro con un pettine di denti a prua, e Venezia e le sue lagune del 1847 dice che dal Settecento era rimasto solo il ferro di prua. È disegnato con i sei denti del ferro odierno, mentre molte fotografie fra Ottocento e primo Novecento ne mostrano cinque, talvolta quattro. Il gondoliere porta camicia bianca, berretto e fascia rossi, come lo dipinge Mecklenburg; nessuna veduta datata degli anni Quaranta fra quelle lette mostra la maglia a righe o il cappello di paglia. Lo scafo è disegnato simmetrico: lo scafo asimmetrico è attribuito comunemente a Domenico Tramontin, il cui squero aprì nel 1884, e nessuna fonte letta lo data già al 1846."
           },
           "sourceIds": [
             "mecklenburg-1849",
-            "caffi-eclipse-1842"
+            "caffi-eclipse-1842",
+            "venezia-lagune-1847",
+            "gazzettino-ferri-2021",
+            "unioncamere-tramontin"
           ]
         },
         "date": {
@@ -198,6 +264,20 @@
           "sourceIds": [
             "holland-1846",
             "caffi-eclipse-1842"
+          ]
+        },
+        "motion": {
+          "grade": "C",
+          "reason": {
+            "en": "One gondolier, standing on the stern deck and facing the bow, rows with a single oar on a forcola to starboard, as Mecklenburg paints the gondolas off the Riva in 1849 and Penzo describes the stroke; Murray’s tariff of 1852 prices gondolas with one rower or two. Drawn at 4.5 km/h. Murray allows 4–5 hours with two rowers for the passage to Chioggia, at least 24 km across the lagoon, about 5–6 km/h. Capelli and colleagues measured a gondola’s drag rising as the 2.2 power of its speed, so one rower’s half of the power gives about four fifths of that speed.",
+            "it": "Un gondoliere, in piedi sulla coperta di poppa e rivolto verso la prua, voga con un solo remo sulla forcola a destra, come Mecklenburg dipinge le gondole davanti alla Riva nel 1849 e Penzo descrive la voga; la tariffa della guida Murray del 1852 noleggia gondole con uno o due rematori. Disegnata a 4,5 km/h. Murray calcola 4–5 ore con due rematori per il tragitto fino a Chioggia, almeno 24 km attraverso la laguna, cioè circa 5–6 km/h. Capelli e colleghi hanno misurato una resistenza della gondola che cresce con la potenza 2,2 della velocità, perciò la metà della forza, quella di un solo rematore, dà circa quattro quinti di quella velocità."
+          },
+          "sourceIds": [
+            "mecklenburg-1849",
+            "penzo-voga",
+            "penzo-gondola",
+            "murray-1852",
+            "capelli-1990"
           ]
         }
       }
@@ -222,8 +302,27 @@
         "freeboardM": 0.45,
         "bowRiseM": 1.0,
         "sternRiseM": 0.8,
+        "bowIron": {
+          "heightM": 0.9
+        },
+        "speedKmh": 5.5,
+        "crew": [
+          {
+            "at": 0.1,
+            "side": 0.15,
+            "pose": "oar",
+            "oarSide": -1
+          },
+          {
+            "at": 0.76,
+            "side": -0.15,
+            "pose": "oar",
+            "oarSide": 1
+          }
+        ],
         "colours": {
-          "hull": "#141414"
+          "hull": "#141414",
+          "crew": "#d8cfbc"
         },
         "deckhouses": [
           {
@@ -251,22 +350,27 @@
         "height": {
           "grade": "C",
           "reason": {
-            "en": "Hull as the open gondola. The felze stands about 1.05 m above the gunwale, the height of a seated passenger, as the photographs show it beside the gondolier.",
-            "it": "Scafo come la gondola scoperta. Il felze si alza di circa 1,05 m sopra il bordo, l’altezza di un passeggero seduto, come lo mostrano le fotografie accanto al gondoliere."
+            "en": "Hull as the open gondola. The felze stands about 1.05 m above the gunwale, the height of a seated passenger, as the photographs show it beside the gondolier. About 0.65–0.9 m of the ferro shows above the stem head in Mecklenburg’s view of 1849, measured against the gondolier beside it; it is drawn 0.9 m tall from its foot on the stem, within Ervas’s rule that it spans two overlapping squares as high as the hull at the bow thwart.",
+            "it": "Scafo come la gondola scoperta. Il felze si alza di circa 1,05 m sopra il bordo, l’altezza di un passeggero seduto, come lo mostrano le fotografie accanto al gondoliere. Del ferro si vedono circa 0,65–0,9 m sopra la cima della prua nella veduta di Mecklenburg del 1849, misurati rispetto al gondoliere accanto; è disegnato alto 0,9 m dal piede sulla prua, entro la regola di Ervas per cui occupa due quadrati sovrapposti alti quanto lo scafo al trasto di prua."
           },
           "sourceIds": [
             "penzo-gondola",
-            "naya-canonica"
+            "naya-canonica",
+            "mecklenburg-1849",
+            "gazzettino-ferri-2021"
           ]
         },
         "appearance": {
           "grade": "B",
           "reason": {
-            "en": "Black hull and black felze, as Mecklenburg paints both at the Riva in 1849.",
-            "it": "Scafo nero e felze nero, come Mecklenburg li dipinge entrambi alla Riva nel 1849."
+            "en": "Black hull and black felze, as Mecklenburg paints both at the Riva in 1849. The ferro, the gondoliers’ dress and the symmetric hull are as for the open gondola: a tall toothed iron, white shirts with red caps and sashes, and no asymmetry dated by 1846.",
+            "it": "Scafo nero e felze nero, come Mecklenburg li dipinge entrambi alla Riva nel 1849. Il ferro, l’abito dei gondolieri e lo scafo simmetrico sono come nella gondola scoperta: un alto ferro dentato, camicie bianche con berretti e fasce rossi, e nessuna asimmetria datata entro il 1846."
           },
           "sourceIds": [
-            "mecklenburg-1849"
+            "mecklenburg-1849",
+            "venezia-lagune-1847",
+            "gazzettino-ferri-2021",
+            "unioncamere-tramontin"
           ]
         },
         "date": {
@@ -277,6 +381,19 @@
           },
           "sourceIds": [
             "holland-1846",
+            "mecklenburg-1849"
+          ]
+        },
+        "motion": {
+          "grade": "C",
+          "reason": {
+            "en": "Rowed by two, the crew that Venezia e le sue lagune gives the gondola in 1847: one on the stern deck with his oar to starboard and one forward of the felze with his to port, both standing and facing the bow, as Penzo describes rowers on alternate sides. Murray’s tariff of 1852 also prices gondolas with one rower, and Mecklenburg paints a covered gondola rowed by one. Drawn at 5.5 km/h, within the 5–6 km/h of the 4–5 hours that Murray allows two rowers for the passage to Chioggia, at least 24 km across the lagoon; the felze makes it the heavier boat.",
+            "it": "Vogata da due, l’equipaggio che Venezia e le sue lagune attribuisce alla gondola nel 1847: uno sulla coperta di poppa con il remo a destra e uno a proravia del felze con il remo a sinistra, entrambi in piedi e rivolti verso la prua, come Penzo descrive i vogatori su lati alterni. La tariffa della guida Murray del 1852 noleggia gondole anche con un solo rematore, e Mecklenburg dipinge una gondola coperta vogata da uno. Disegnata a 5,5 km/h, entro i 5–6 km/h delle 4–5 ore che Murray calcola con due rematori per il tragitto fino a Chioggia, almeno 24 km attraverso la laguna; il felze la rende la barca più pesante."
+          },
+          "sourceIds": [
+            "venezia-lagune-1847",
+            "penzo-voga",
+            "murray-1852",
             "mecklenburg-1849"
           ]
         }
@@ -302,8 +419,18 @@
         "freeboardM": 0.35,
         "bowRiseM": 0.25,
         "sternRiseM": 0.15,
+        "speedKmh": 4.5,
+        "crew": [
+          {
+            "at": 0.07,
+            "side": 0.15,
+            "pose": "oar",
+            "oarSide": -1
+          }
+        ],
         "colours": {
-          "hull": "#4f3526"
+          "hull": "#4f3526",
+          "crew": "#d8cfbc"
         }
       },
       "grades": {
@@ -332,8 +459,8 @@
         "appearance": {
           "grade": "B",
           "reason": {
-            "en": "Dark brown timber, as Mecklenburg paints the small working boats at the Riva in 1849.",
-            "it": "Legno bruno scuro, come Mecklenburg dipinge le piccole barche da lavoro alla Riva nel 1849."
+            "en": "Dark brown timber, as Mecklenburg paints the small working boats at the Riva in 1849. The boatmen wear white shirts, as Mecklenburg paints the men at the working boats on the Riva.",
+            "it": "Legno bruno scuro, come Mecklenburg dipinge le piccole barche da lavoro alla Riva nel 1849. I barcaioli portano camicie bianche, come Mecklenburg dipinge gli uomini alle barche da lavoro sulla Riva."
           },
           "sourceIds": [
             "mecklenburg-1849"
@@ -349,6 +476,19 @@
             "itwiki-sandolo",
             "penzo-sandoli",
             "mecklenburg-1849"
+          ]
+        },
+        "motion": {
+          "grade": "C",
+          "reason": {
+            "en": "One rower standing on the stern deck, facing the bow, with his oar on a forcola to starboard: the single-oared stroke that Penzo describes as the lagoon’s principal one. Drawn at 4.5 km/h, as the gondola with one rower: no speed of a sandolo was read, and the lighter, shorter hull is taken to go as fast.",
+            "it": "Un vogatore in piedi sulla coperta di poppa, rivolto verso la prua, con il remo sulla forcola a destra: la voga a un solo remo che Penzo descrive come la principale della laguna. Disegnato a 4,5 km/h, come la gondola con un rematore: non si è letta alcuna velocità del sandolo, e si assume che lo scafo più leggero e corto vada altrettanto veloce."
+          },
+          "sourceIds": [
+            "penzo-voga",
+            "penzo-sandoli",
+            "murray-1852",
+            "capelli-1990"
           ]
         }
       }
@@ -373,8 +513,24 @@
         "freeboardM": 0.6,
         "bowRiseM": 0.4,
         "sternRiseM": 0.2,
+        "speedKmh": 3.5,
+        "crew": [
+          {
+            "at": 0.06,
+            "side": 0.2,
+            "pose": "oar",
+            "oarSide": -1
+          },
+          {
+            "at": 0.82,
+            "side": -0.2,
+            "pose": "oar",
+            "oarSide": 1
+          }
+        ],
         "colours": {
-          "hull": "#44322a"
+          "hull": "#44322a",
+          "crew": "#d8cfbc"
         }
       },
       "grades": {
@@ -402,8 +558,8 @@
         "appearance": {
           "grade": "C",
           "reason": {
-            "en": "Dark tarred timber, as Mecklenburg paints the working boats at the Riva in 1849; the type cannot be told apart in that view.",
-            "it": "Legno scuro catramato, come Mecklenburg dipinge le barche da lavoro alla Riva nel 1849; in quella veduta il tipo non si distingue."
+            "en": "Dark tarred timber, as Mecklenburg paints the working boats at the Riva in 1849; the type cannot be told apart in that view. The boatmen wear white shirts, as Mecklenburg paints the men at the working boats on the Riva.",
+            "it": "Legno scuro catramato, come Mecklenburg dipinge le barche da lavoro alla Riva nel 1849; in quella veduta il tipo non si distingue. I barcaioli portano camicie bianche, come Mecklenburg dipinge gli uomini alle barche da lavoro sulla Riva."
           },
           "sourceIds": [
             "mecklenburg-1849"
@@ -416,6 +572,17 @@
             "it": "Penzo descrive il topo come un tipo tradizionale della laguna; nessuna veduta degli anni Quaranta fra quelle lette ne identifica uno, perciò la sua presenza nel 1846 è dedotta."
           },
           "sourceIds": [
+            "penzo-cargo-fishing"
+          ]
+        },
+        "motion": {
+          "grade": "D",
+          "reason": {
+            "en": "Rowed by two standing rowers, one on the stern deck with his oar to starboard and one forward with his to port, as Penzo describes rowers on alternate sides; no source read gives the topo’s crew in the city. Drawn at 3.5 km/h, slower than the gondola for a beamy, loaded hull; no speed was read. It is rowed on open water too, as its mast is not drawn.",
+            "it": "Vogato da due vogatori in piedi, uno sulla coperta di poppa con il remo a destra e uno a prua con il remo a sinistra, come Penzo descrive i vogatori su lati alterni; nessuna fonte letta indica l’equipaggio del topo in città. Disegnato a 3,5 km/h, più lento della gondola per uno scafo largo e carico; non si è letta alcuna velocità. È vogato anche sull’acqua aperta, poiché l’albero non è disegnato."
+          },
+          "sourceIds": [
+            "penzo-voga",
             "penzo-cargo-fishing"
           ]
         }
@@ -441,8 +608,24 @@
         "freeboardM": 0.7,
         "bowRiseM": 0.5,
         "sternRiseM": 0.3,
+        "speedKmh": 2.5,
+        "crew": [
+          {
+            "at": 0.06,
+            "side": 0.2,
+            "pose": "oar",
+            "oarSide": -1
+          },
+          {
+            "at": 0.92,
+            "side": -0.2,
+            "pose": "oar",
+            "oarSide": 1
+          }
+        ],
         "colours": {
-          "hull": "#3a2d24"
+          "hull": "#3a2d24",
+          "crew": "#d8cfbc"
         }
       },
       "grades": {
@@ -469,8 +652,8 @@
         "appearance": {
           "grade": "C",
           "reason": {
-            "en": "Dark tarred timber, like the working boats in Mecklenburg’s view of 1849 and Law’s of the 1880s; no colour view read shows a peata on its own.",
-            "it": "Legno scuro catramato, come le barche da lavoro nella veduta di Mecklenburg del 1849 e in quella di Law degli anni Ottanta; nessuna veduta a colori letta mostra una peata da sola."
+            "en": "Dark tarred timber, like the working boats in Mecklenburg’s view of 1849 and Law’s of the 1880s; no colour view read shows a peata on its own. The boatmen wear white shirts, as Mecklenburg paints the men at the working boats on the Riva.",
+            "it": "Legno scuro catramato, come le barche da lavoro nella veduta di Mecklenburg del 1849 e in quella di Law degli anni Ottanta; nessuna veduta a colori letta mostra una peata da sola. I barcaioli portano camicie bianche, come Mecklenburg dipinge gli uomini alle barche da lavoro sulla Riva."
           },
           "sourceIds": [
             "mecklenburg-1849",
@@ -485,6 +668,17 @@
           },
           "sourceIds": [
             "penzo-cargo-fishing"
+          ]
+        },
+        "motion": {
+          "grade": "D",
+          "reason": {
+            "en": "Rowed by two, as Penzo says the peata generally was: one standing on each end deck, the stern rower’s oar to starboard and the bow rower’s to port. Drawn at 2.5 km/h, a slow walk, for a barge carrying up to 40 tonnes; no speed was read.",
+            "it": "Vogata da due, come Penzo dice che la peata era condotta in genere: uno in piedi su ciascuna coperta d’estremità, il remo del poppiere a destra e quello del prodiere a sinistra. Disegnata a 2,5 km/h, un passo lento, per una barca che porta fino a 40 tonnellate; non si è letta alcuna velocità."
+          },
+          "sourceIds": [
+            "penzo-cargo-fishing",
+            "penzo-voga"
           ]
         }
       }
@@ -523,9 +717,34 @@
             "yardM": 5.5
           }
         ],
+        "speedKmh": 6,
+        "crew": [
+          {
+            "at": 0.04,
+            "side": 0,
+            "pose": "helm"
+          },
+          {
+            "at": 0.2,
+            "side": 0.4,
+            "pose": "sit"
+          },
+          {
+            "at": 0.3,
+            "side": -0.4,
+            "pose": "stand"
+          },
+          {
+            "at": 0.55,
+            "side": 0.4,
+            "pose": "stand"
+          }
+        ],
         "colours": {
           "hull": "#2b2520",
-          "rig": "#9a6a3a"
+          "rig": "#5b4631",
+          "crew": "#d8cfbc",
+          "sail": "#9a6a3a"
         }
       },
       "grades": {
@@ -555,8 +774,8 @@
         "appearance": {
           "grade": "B",
           "reason": {
-            "en": "Dark hull and ochre-brown lug sails, as Mecklenburg paints the two-masted coasters at the Riva in 1849; the sails are drawn furled.",
-            "it": "Scafo scuro e vele al terzo color ocra bruno, come Mecklenburg dipinge i velieri a due alberi alla Riva nel 1849; le vele sono disegnate raccolte."
+            "en": "Dark hull and ochre-brown lug sails, as Mecklenburg paints the two-masted coasters at the Riva in 1849 and one under sail in the basin beyond; the sails are set under way on open water and furled otherwise. The crew is drawn in white shirts, as most of the men Mecklenburg paints aboard the coasters wear them, among red caps and one red shirt.",
+            "it": "Scafo scuro e vele al terzo color ocra bruno, come Mecklenburg dipinge i velieri a due alberi alla Riva nel 1849 e uno sotto vela nel bacino; le vele sono alzate in navigazione sull’acqua aperta e raccolte negli altri casi. L’equipaggio è disegnato in camicia bianca, come la porta la maggior parte degli uomini che Mecklenburg dipinge a bordo dei velieri, fra berretti rossi e una camicia rossa."
           },
           "sourceIds": [
             "mecklenburg-1849"
@@ -570,6 +789,17 @@
           },
           "sourceIds": [
             "mecklenburg-1849"
+          ]
+        },
+        "motion": {
+          "grade": "D",
+          "reason": {
+            "en": "Under sail on open water, with a helmsman at the tiller and three hands. No dated crew list was read; Mecklenburg paints two or three men aboard a moored coaster. Drawn at 6 km/h, about 3 knots in the light airs of the basin; no speed was read.",
+            "it": "Sotto vela sull’acqua aperta, con un timoniere alla barra e tre marinai. Non si è letto alcun ruolo d’equipaggio datato; Mecklenburg dipinge due o tre uomini a bordo di un veliero ormeggiato. Disegnato a 6 km/h, circa 3 nodi nelle brezze leggere del bacino; non si è letta alcuna velocità."
+          },
+          "sourceIds": [
+            "mecklenburg-1849",
+            "penzo-cargo-fishing"
           ]
         }
       }
@@ -608,9 +838,39 @@
             "yardM": 8.5
           }
         ],
+        "speedKmh": 6,
+        "crew": [
+          {
+            "at": 0.03,
+            "side": 0,
+            "pose": "helm"
+          },
+          {
+            "at": 0.18,
+            "side": -0.45,
+            "pose": "sit"
+          },
+          {
+            "at": 0.28,
+            "side": 0.4,
+            "pose": "stand"
+          },
+          {
+            "at": 0.56,
+            "side": -0.45,
+            "pose": "stand"
+          },
+          {
+            "at": 0.72,
+            "side": 0.4,
+            "pose": "stand"
+          }
+        ],
         "colours": {
           "hull": "#2a2420",
-          "rig": "#9a6a3a"
+          "rig": "#5b4631",
+          "crew": "#d8cfbc",
+          "sail": "#9a6a3a"
         }
       },
       "grades": {
@@ -638,8 +898,8 @@
         "appearance": {
           "grade": "B",
           "reason": {
-            "en": "Dark hull and ochre-brown lug sails, as Mecklenburg paints the two-masted coasters at the Riva in 1849; the sails are drawn furled.",
-            "it": "Scafo scuro e vele al terzo color ocra bruno, come Mecklenburg dipinge i velieri a due alberi alla Riva nel 1849; le vele sono disegnate raccolte."
+            "en": "Dark hull and ochre-brown lug sails, as Mecklenburg paints the two-masted coasters at the Riva in 1849 and one under sail in the basin beyond; the sails are set under way on open water and furled otherwise. The crew is drawn in white shirts, as most of the men Mecklenburg paints aboard the coasters wear them, among red caps and one red shirt.",
+            "it": "Scafo scuro e vele al terzo color ocra bruno, come Mecklenburg dipinge i velieri a due alberi alla Riva nel 1849 e uno sotto vela nel bacino; le vele sono alzate in navigazione sull’acqua aperta e raccolte negli altri casi. L’equipaggio è disegnato in camicia bianca, come la porta la maggior parte degli uomini che Mecklenburg dipinge a bordo dei velieri, fra berretti rossi e una camicia rossa."
           },
           "sourceIds": [
             "mecklenburg-1849"
@@ -653,6 +913,17 @@
           },
           "sourceIds": [
             "mecklenburg-1849"
+          ]
+        },
+        "motion": {
+          "grade": "D",
+          "reason": {
+            "en": "Under sail on open water, with a helmsman at the tiller and four hands for the larger coaster. No dated crew list was read; Mecklenburg paints two or three men aboard a moored coaster. Drawn at 6 km/h, about 3 knots in the light airs of the basin; no speed was read.",
+            "it": "Sotto vela sull’acqua aperta, con un timoniere alla barra e quattro marinai per il veliero più grande. Non si è letto alcun ruolo d’equipaggio datato; Mecklenburg dipinge due o tre uomini a bordo di un veliero ormeggiato. Disegnato a 6 km/h, circa 3 nodi nelle brezze leggere del bacino; non si è letta alcuna velocità."
+          },
+          "sourceIds": [
+            "mecklenburg-1849",
+            "penzo-cargo-fishing"
           ]
         }
       }
@@ -699,7 +970,8 @@
         ],
         "colours": {
           "hull": "#1f1d1b",
-          "rig": "#6e5b44"
+          "rig": "#6e5b44",
+          "sail": "#cbbd9a"
         }
       },
       "grades": {
@@ -769,13 +1041,6 @@
         "sternRiseM": 0.3,
         "deckhouses": [
           {
-            "from": 0.44,
-            "to": 0.56,
-            "widthShare": 1,
-            "heightM": 3.2,
-            "colour": "#262626"
-          },
-          {
             "from": 0.1,
             "to": 0.32,
             "widthShare": 0.7,
@@ -803,6 +1068,11 @@
             "colour": "#1a1a1a"
           }
         ],
+        "paddleBoxes": {
+          "at": 0.55,
+          "radiusM": 3.2,
+          "widthM": 2.2
+        },
         "colours": {
           "hull": "#1c1c1c",
           "rig": "#4a3f35"
@@ -822,11 +1092,12 @@
         "height": {
           "grade": "D",
           "reason": {
-            "en": "Freeboard, paddle boxes, funnel and masts are drawn from the type; no view read shows a Lloyd steamer of these years close enough to measure.",
-            "it": "Bordo libero, tamburi delle ruote, fumaiolo e alberi sono disegnati secondo il tipo; nessuna veduta letta mostra un piroscafo del Lloyd di questi anni abbastanza da vicino da misurarlo."
+            "en": "Freeboard, funnel and masts are drawn from the type. The paddle boxes stand amidships, a little forward of the single funnel, as the Lloyd’s advertisement of February 1848 draws its steamers; their size, 6.4 m across and 2.2 m out from each side, is assumed. No view read shows a Lloyd steamer of these years close enough to measure.",
+            "it": "Bordo libero, fumaiolo e alberi sono disegnati secondo il tipo. I tamburi delle ruote stanno a centro nave, poco a proravia dell’unico fumaiolo, come l’inserzione del Lloyd del febbraio 1848 disegna i suoi piroscafi; la loro misura, 6,4 m di diametro e 2,2 m di sporgenza per lato, è ipotizzata. Nessuna veduta letta mostra un piroscafo del Lloyd di questi anni abbastanza da vicino da misurarlo."
           },
           "sourceIds": [
-            "lloyd-venezia-forum"
+            "lloyd-venezia-forum",
+            "lloyd-advert-1848"
           ]
         },
         "appearance": {
@@ -842,12 +1113,13 @@
         "date": {
           "grade": "C",
           "reason": {
-            "en": "The Lloyd’s steam department dates from 1836. Murray’s guide of 1852 gives steamers to Trieste four times a week and nightly in summer, leaving their moorings opposite the Riva degli Schiavoni; the service in 1846 is carried back from it.",
-            "it": "La sezione di navigazione a vapore del Lloyd risale al 1836. La guida Murray del 1852 indica piroscafi per Trieste quattro volte la settimana e ogni notte d’estate, in partenza dall’ormeggio davanti alla Riva degli Schiavoni; il servizio nel 1846 è riportato indietro da questa."
+            "en": "The Lloyd’s steam department dates from 1836. Murray’s guide of 1852 gives steamers to Trieste four times a week and nightly in summer, leaving their moorings opposite the Riva degli Schiavoni; the service in 1846 is carried back from it. The Lloyd’s advertisement of February 1848 gives four sailings a week each way between Trieste and Venice.",
+            "it": "La sezione di navigazione a vapore del Lloyd risale al 1836. La guida Murray del 1852 indica piroscafi per Trieste quattro volte la settimana e ogni notte d’estate, in partenza dall’ormeggio davanti alla Riva degli Schiavoni; il servizio nel 1846 è riportato indietro da questa. L’inserzione del Lloyd del febbraio 1848 indica quattro partenze la settimana in ciascun senso fra Trieste e Venezia."
           },
           "sourceIds": [
             "lloyd-wikipedia",
-            "murray-1852"
+            "murray-1852",
+            "lloyd-advert-1848"
           ]
         }
       }

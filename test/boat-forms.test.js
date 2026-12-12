@@ -143,9 +143,10 @@ test('a gondola is wider to port than to starboard only when its record says so'
 })
 
 test('the ferro is drawn in metal only from a recorded bow iron', () => {
-  assert.ok(gondola && !gondola.bowIron)
+  assert.ok(gondola?.bowIron, 'the 1846 gondola records its ferro')
   const metal = (/** @type {any} */ form) => boatTriangles(form).finishes.filter(finish => finish === 'metal').length
-  assert.equal(metal(gondola), 0)
+  assert.ok(metal(gondola) > 0)
+  assert.equal(metal({ ...gondola, bowIron: undefined }), 0)
   const ironed = { ...gondola, bowIron: { heightM: 0.8 } }
   assert.ok(metal(ironed) > 0)
   // It rises from the stem head at the bow.
