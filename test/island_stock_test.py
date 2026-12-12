@@ -86,6 +86,8 @@ class OpenRoof(unittest.TestCase):
 
 
 LON, LAT = 12.37, 45.41
+# The Ottagono Alberoni rampart's survey outline, under trees or open in every orthophoto since 1994.
+OTTAGONO = 'b8d364fe-5910-45b4-b2e5-1f34d7c00a7c'
 
 
 def square(east, north, side):
@@ -122,6 +124,7 @@ class DatedHeights(unittest.TestCase):
             (TOWER, square(300, 0, 8), {'building': 'yes', 'man_made': 'tower', 'tower:type': 'bell_tower'}),
             ('house-with-lidar', square(400, 0, 20), dict(building='yes')),
             ('canopy', square(500, 0, 20), dict(building='roof', name='Burano')),
+            (OTTAGONO, square(600, 0, 20), None),
         )
         # The 2008 proxy over each building: a low part of the two hotels, as on the Lido.
         readings = {EXCELSIOR: 6.54, DES_BAINS: 6.91, 'house-with-lidar': 8.2}
@@ -161,6 +164,12 @@ class DatedHeights(unittest.TestCase):
         self.assertEqual((wall['kind'], wall['facade'], wall['grades']['appearance']), ('small', 'pavilion', 'D'))
         self.assertIs(wall['openRoof'], True)
         self.assertNotIn('openRoof', self.walls[EXCELSIOR])
+
+
+    def test_a_survey_outline_with_no_roof_today_is_not_drawn(self):
+        self.assertNotIn(OTTAGONO, self.walls)
+        self.assertEqual(self.summary['lido']['drawnWalls'], len(self.walls))
+        self.assertIn('orthophoto', stock.ABSENT['island-ctrn-' + OTTAGONO])
 
 
 if __name__ == '__main__':

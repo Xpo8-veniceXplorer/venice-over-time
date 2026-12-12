@@ -160,6 +160,8 @@ test('named Lido buildings take their dated heights Today, and roof-only outline
   const byArea = {}
   for (const item of open) byArea[item.properties.area] = (byArea[item.properties.area] ?? 0) + 1
   assert.deepEqual(byArea, { murano: 15, 'burano-torcello': 13, 'sant-erasmo': 2, lido: 4, 'minor-islands': 2 })
+  // The Ottagono Alberoni rampart's survey outline carries no roof on any orthophoto since 1994 (minor-islands-1997-independent.json).
+  assert.equal(wall('island-ctrn-b8d364fe-5910-45b4-b2e5-1f34d7c00a7c'), undefined)
   // The summary counts the stock's own height methods.
   const summary = read('research/data/period-city/island-stock-summary.json')
   for (const id of islandIds) {

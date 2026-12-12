@@ -100,35 +100,35 @@
       "byGrade": {
         "appearance": {
           "C": 28,
-          "D": 148
+          "D": 147
         },
         "date": {
-          "C": 176
+          "C": 175
         },
         "footprint": {
-          "B": 176
+          "B": 175
         },
         "height": {
           "C": 18,
-          "D": 158
+          "D": 157
         },
         "position": {
-          "C": 176
+          "C": 175
         },
         "roof": {
-          "C": 176
+          "C": 175
         }
       },
       "byHeightMethod": {
         "lagoon-type-median": 37,
         "lidar-2008": 18,
-        "storey-rule": 121
+        "storey-rule": 120
       },
       "bySource": {
-        "ctrn": 149,
+        "ctrn": 148,
         "osm": 27
       },
-      "drawnWalls": 176,
+      "drawnWalls": 175,
       "lidarAgainstOsmHeight": {
         "count": 0,
         "medianDifferenceM": null

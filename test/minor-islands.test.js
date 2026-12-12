@@ -195,6 +195,10 @@ test('1997 keeps no outline the orthophotos do not show, and gives San Lazzaroâ€
   // The 2008 LiDAR eaves proxy that Today grades C.
   assert.deepEqual([monastery.metres, monastery.grade], [7.83, 'C'])
   assert.ok(monastery.note.en && monastery.note.it)
+  // The regional catalogue record CRV-A_0001379 describes its levels and roofs, so its appearance is C inside the detailed site.
+  assert.equal(monastery.appearance?.grade, 'C')
+  assert.match(monastery.appearance.note.en, /CRV-A_0001379/)
+  assert.match(monastery.appearance.note.it, /CRV-A_0001379/)
   const listed = input['1997'].sources.map((/** @type {any} */ { id }) => id)
   assert.ok(monastery.sources.length && monastery.sources.every((/** @type {string} */ id) => listed.includes(id)))
 })

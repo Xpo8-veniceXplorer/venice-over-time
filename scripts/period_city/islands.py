@@ -210,12 +210,17 @@ def validate(data, area, scope):
         if not isinstance(rule, dict) or rule.get('rule') not in HEIGHT_RULES or set(rule) - {'rule', 'storeyCap'} or \
                 isinstance(cap, bool) or not isinstance(cap, int) or cap < 1:
             problems.append(f'{where}: height needs a rule of {sorted(HEIGHT_RULES)} and an optional whole storeyCap')
-        # A building's own height: finite metres, its grade, its reasoning and the entry's sources that give it.
+        # A building's own height: finite metres, its grade, its reasoning and the entry's sources that give it. A source
+        # that describes the building, such as a catalogue record, may also give it its own appearance grade and reasoning.
         heights = entry.get('heights', {})
         listed = entry.get('sources')
         entry_sources = {source.get('id') for source in listed if isinstance(source, dict)} if isinstance(listed, list) else set()
         if not isinstance(heights, dict) or not all(
-                isinstance(value, dict) and set(value) == {'metres', 'grade', 'note', 'sources'} and
+                isinstance(value, dict) and set(value) - {'appearance'} == {'metres', 'grade', 'note', 'sources'} and
+                ('appearance' not in value or isinstance(value['appearance'], dict) and
+                 set(value['appearance']) == {'grade', 'note'} and value['appearance']['grade'] in GRADES and
+                 isinstance(value['appearance']['note'], dict) and text(value['appearance']['note'].get('en')) and
+                 text(value['appearance']['note'].get('it'))) and
                 isinstance(value['metres'], (int, float)) and not isinstance(value['metres'], bool) and
                 math.isfinite(value['metres']) and value['metres'] > 0 and value['grade'] in GRADES and
                 isinstance(value['note'], dict) and text(value['note'].get('en')) and text(value['note'].get('it')) and
@@ -223,7 +228,7 @@ def validate(data, area, scope):
                 all(isinstance(item, str) for item in value['sources']) and set(value['sources']) <= entry_sources
                 for value in heights.values()):
             problems.append(f'{where}: heights must map building IDs to finite metres, a grade, a bilingual note and the '
-                            f'entry sources that give them')
+                            f'entry sources that give them, with an optional appearance grade and bilingual note')
         elif unknown := sorted(set(heights) - scope['stock']):
             problems.append(f'{where}: heights names IDs outside the {area} stock: {", ".join(unknown[:5])}')
         surfaces = entry.get('surfaces', [])
@@ -467,7 +472,10 @@ def dated_record(evidence, entry, rule, own=None):
     if own is not None:
         # The card is headed by the record's kind, so a wall with its own dated height is not called a storey-rule house.
         sources = {attribute: ids for attribute in ATTRIBUTES} | {'height': own['sources']}
-        return evidence.key('i', 'island-height', entry['note'], sources, {'height': own['note']})
+        notes = {'height': own['note']}
+        if 'appearance' in own:
+            sources, notes = sources | {'appearance': own['sources']}, notes | {'appearance': own['appearance']['note']}
+        return evidence.key('i', 'island-height', entry['note'], sources, notes)
     if rule.get('rule', 'storey-rule') == 'storey-rule':
         cap = f' capped at {rule["storeyCap"]} storeys' if 'storeyCap' in rule else ''
         cap_it = f' con un massimo di {rule["storeyCap"]} piani' if 'storeyCap' in rule else ''
@@ -675,6 +683,8 @@ def stock(building, evidence, masks, inputs, record):
                 own = entry.get('heights', {}).get(props['id'])
                 if own is not None:
                     height, grades = own['metres'], dict(grades, height=own['grade'])
+                    if 'appearance' in own:
+                        grades['appearance'] = own['appearance']['grade']
                 key = dated_record(evidence, entry, rule, own)
                 changes = dict(height_source='period-city-typology', height_method='island-dated-input')
                 record[area]['datedWalls'][era] = record[area]['datedWalls'].get(era, 0) + 1

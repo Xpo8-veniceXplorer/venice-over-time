@@ -62,6 +62,13 @@ HEIGHT_SOURCES = {
     'baedeker-1913-hotels': ('Baedeker, Northern Italy (1913), p. 341', 'https://archive.org/details/northernitalyi00karl/page/341/mode/1up'),
     'osm-islands-2026-12-11': ('OpenStreetMap building outlines, 11 December 2026', 'https://www.openstreetmap.org/copyright'),
 }
+# Survey outlines on which no roofed building stands Today, by stock ID, with the evidence. The 2010 survey records them,
+# but the orthophotos show open ground or trees there, so the build draws no wall (research/notes/city/islands-bake.md).
+ABSENT = {
+    'island-ctrn-b8d364fe-5910-45b4-b2e5-1f34d7c00a7c': 'The Ottagono Alberoni rampart: tree canopy on the orthophoto of '
+    '1994, a roofless pale band running past the outline on those of 2000 and 2006, no clear roof on that of 2012 and bare '
+    'ground on that of 2024 (minor-islands-1997-independent.json).',
+}
 # Buildings whose height a dated or printed source gives, or lets be reasoned by type, by stock ID: the height the Lido's
 # dated input gives each from 1913 or c. 1729 to 1997, in place of a LiDAR proxy that reads a low part, a storey count
 # that conflicts with a dated description, or the storey rule (research/notes/city/islands-bake.md). It comes before
@@ -297,6 +304,7 @@ def storey_rule(area):
 
 def build(areas, osm, ctrn, cells):
     stock, survey, mapped = footprints(areas, osm, ctrn)
+    stock = [row for row in stock if base_id(row) not in ABSENT]
     # The taller outline wins an overlap, as in the city bake, so heights come first.
     for row in stock:
         row['kind'] = kind_of(row)
