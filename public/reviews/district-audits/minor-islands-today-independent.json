@@ -13,6 +13,286 @@
   "record": "/reviews/district-audits/minor-islands-today-independent.json",
   "reviewedHead": "adf427dcb53ecbbfe84df50d80750e6cc2eb82f6",
   "bakedHead": "8ec876fa0886535b861bd61f6c371e60a778aaaa",
+  "rechecks": [
+    {
+      "run": "minor-islands-today-recheck-134d5e6c",
+      "round": 2,
+      "date": "2026-12-12",
+      "reviewer": "Independent final re-check · Minor islands (Claude Opus 5.5)",
+      "reviewedHead": "134d5e6c42ee08fab85c3b0b5b8856efd9b8bd00",
+      "previousHead": "adf427dcb53ecbbfe84df50d80750e6cc2eb82f6",
+      "bakedHead": "068840ddd9d5971b452f5dfef6ce586cb6f37fc5",
+      "commitsReviewed": [
+        "a9dc988fe",
+        "85b458ef9",
+        "4f2f261bd",
+        "7c6224fbe",
+        "cf21a0856",
+        "068840ddd"
+      ],
+      "status": "passed",
+      "method": {
+        "en": "Re-check of the review of adf427dcb, under the plan’s rule to fix what failed, not the batch: only the features that failed in Today, the observations with the same cause and the features the fix commits changed are re-checked; the rest of the sample stands, with no fresh draw. I read the fix commits a9dc988fe, 85b458ef9 and 4f2f261bd, the Today stock regrades 7c6224fbe and cf21a0856 and the re-bake 068840ddd. At both heads I decoded every changed z12–z16 building tile (walls, roofs and ridges), the changed roof chunks, public/city/revisions.geojson and the changed shore tiles, resolved each evidence key to its record and kept the minor islands’ features. I measured each dated surface against the base map’s z14 water on a 0.5–1 m grid, rendered each changed card with the reader’s featureCard in English and Italian, and opened a local production build of 134d5e6c4 in headless Chromium at close views of each changed site. For the Today sample I read the OpenStreetMap tags of each wall’s matching outline (IoU of at least 0.4) and of the smallest outline covering half its footprint, as scripts/island-stock.py types them, from Overpass on 12 December 2026 at 09:56 UTC; a query dated 11 December 2026 at 02:00 UTC, the stock’s extract, failed on every public server.",
+        "it": "Riverifica della verifica di adf427dcb, secondo la regola del piano di correggere ciò che non ha superato la verifica e non l’intero lotto: sono riverificati solo gli elementi che non hanno superato la verifica nel Oggi, le osservazioni con la stessa causa e gli elementi modificati dai commit di correzione; il resto del campione resta valido, senza nuova estrazione. Ho letto i commit di correzione a9dc988fe, 85b458ef9 e 4f2f261bd, le riclassificazioni dello stock di Oggi 7c6224fbe e cf21a0856 e la rigenerazione 068840ddd. A entrambe le revisioni ho decodificato ogni tassello degli edifici modificato da z12 a z16 (muri, tetti e colmi), i blocchi dei tetti modificati, public/city/revisions.geojson e i tasselli di riva modificati, risolto ogni chiave di evidenza nella sua scheda e tenuto gli elementi delle isole minori. Ho misurato ogni superficie datata sull’acqua z14 della base con una griglia di 0,5–1 m, generato ogni scheda modificata con featureCard del lettore in inglese e in italiano, e aperto una build di produzione locale di 134d5e6c4 in Chromium headless con vedute ravvicinate di ogni sito modificato. Per il campione di Oggi ho letto le etichette OpenStreetMap della sagoma corrispondente di ogni muro (IoU di almeno 0,4) e della sagoma più piccola che copre metà della sua impronta, come le tipizza scripts/island-stock.py, da Overpass il 12 dicembre 2026 alle 09:56 UTC; una richiesta datata 11 dicembre 2026 alle 02:00 UTC, l’estratto dello stock, è fallita su ogni server pubblico."
+      },
+      "results": [
+        {
+          "feature": "minor-islands bake",
+          "attribute": "all",
+          "decision": "pass",
+          "evidence": {
+            "en": "Between adf427dcb and 134d5e6c4 the minor islands’ Today walls change only in appearance and by one removal: 110 walls with their roofs and ridges go from appearance C to D under the new rule, the two open roofs island-ctrn-e8ec4699 and island-ctrn-a606e3b4 go from C to D with a note of their own, and the Ottagono Alberoni rampart (island-ctrn-b8d364fe) is gone from every tile and from roof chunk -2700_-9720. Heights, outlines and every other grade are unchanged. The stock summary agrees: 176 walls to 175, appearance C 141 to 28 and D 35 to 147, that is 111 walls to D in 7c6224fbe, the Ottagono among them, 2 open roofs in cf21a0856 and the Ottagono left out in 4f2f261bd. Every other changed tile or chunk belongs to another area, and no city feature changed.",
+            "it": "Fra adf427dcb e 134d5e6c4 i muri di Oggi delle isole minori cambiano solo nell’aspetto e per un’esclusione: 110 muri con tetti e colmi passano da aspetto C a D secondo la nuova regola, le due coperture aperte island-ctrn-e8ec4699 e island-ctrn-a606e3b4 passano da C a D con una nota propria, e il bastione dell’Ottagono Alberoni (island-ctrn-b8d364fe) scompare da ogni tassello e dal blocco dei tetti -2700_-9720. Altezze, sagome e ogni altro grado sono invariati. Il riepilogo dello stock concorda: da 176 a 175 muri, aspetto C da 141 a 28 e D da 35 a 147, cioè 111 muri a D in 7c6224fbe, fra cui l’Ottagono, 2 coperture aperte in cf21a0856 e l’Ottagono escluso in 4f2f261bd. Ogni altro tassello o blocco modificato appartiene a un’altra area, e nessun elemento della città è cambiato."
+          }
+        },
+        {
+          "feature": "island-ctrn-b8d364fe-5910-45b4-b2e5-1f34d7c00a7c",
+          "attribute": "date",
+          "decision": "pass",
+          "evidence": {
+            "en": "Passes, settling the review’s observation. The ABSENT table in scripts/island-stock.py leaves the rampart outline out of the Today stock with its evidence, the orthophotos of 1994 to 2024, and no Today tile or roof chunk draws it. The view shows the octagon’s ground with only the separate outline island-ctrn-13d7bdde.",
+            "it": "Supera la verifica e risolve l’osservazione della verifica. La tabella ABSENT di scripts/island-stock.py esclude dallo stock di Oggi la sagoma del bastione con la sua evidenza, le ortofoto dal 1994 al 2024, e nessun tassello o blocco dei tetti di Oggi la disegna. La veduta mostra il terreno dell’ottagono con la sola sagoma distinta island-ctrn-13d7bdde."
+          }
+        },
+        {
+          "feature": "island-osm-way-1329672667",
+          "attribute": "appearance",
+          "decision": "pass",
+          "evidence": {
+            "en": "Campalto: its own outline, way 1329672667, building=yes. The rule gives D, down from C, and the tile and card carry D. Its position, footprint, height, roof and date stand as the review found them.",
+            "it": "Campalto: la sua sagoma, elemento 1329672667, building=yes. La regola dà D, sceso da C, e tassello e scheda portano D. Posizione, sagoma in pianta, altezza, tetto e data restano come li ha trovati la verifica."
+          },
+          "measurements": {
+            "draw": 1,
+            "appearanceBefore": "C",
+            "appearanceAfter": "D"
+          }
+        },
+        {
+          "feature": "island-osm-way-176651589",
+          "attribute": "appearance",
+          "decision": "pass",
+          "evidence": {
+            "en": "Santa Cristina: its own outline, way 176651589, building=yes. The rule gives D, down from C, and the tile and card carry D. Its position, footprint, height, roof and date stand as the review found them.",
+            "it": "Santa Cristina: la sua sagoma, elemento 176651589, building=yes. La regola dà D, sceso da C, e tassello e scheda portano D. Posizione, sagoma in pianta, altezza, tetto e data restano come li ha trovati la verifica."
+          },
+          "measurements": {
+            "draw": 2,
+            "appearanceBefore": "C",
+            "appearanceAfter": "D"
+          }
+        },
+        {
+          "feature": "island-ctrn-68555750-8161-4729-b9c9-2e2948cc625e",
+          "attribute": "appearance",
+          "decision": "pass",
+          "evidence": {
+            "en": "San Giacomo in Paludo: way 119029765 (IoU 0.725), building=semidetached_house. The rule gives C, unchanged, and the tile and card carry C. Its position, footprint, height, roof and date stand as the review found them.",
+            "it": "San Giacomo in Paludo: elemento 119029765 (IoU 0,725), building=semidetached_house. La regola dà C, invariato, e tassello e scheda portano C. Posizione, sagoma in pianta, altezza, tetto e data restano come li ha trovati la verifica."
+          },
+          "measurements": {
+            "draw": 3,
+            "appearanceBefore": "C",
+            "appearanceAfter": "C"
+          }
+        },
+        {
+          "feature": "island-ctrn-01445abb-3cc7-4997-b86f-a16651e101e6",
+          "attribute": "appearance",
+          "decision": "pass",
+          "evidence": {
+            "en": "San Giacomo in Paludo: way 119029767 (IoU 0.687), building=semidetached_house. The rule gives C, unchanged, and the tile and card carry C. Its position, footprint, height, roof and date stand as the review found them.",
+            "it": "San Giacomo in Paludo: elemento 119029767 (IoU 0,687), building=semidetached_house. La regola dà C, invariato, e tassello e scheda portano C. Posizione, sagoma in pianta, altezza, tetto e data restano come li ha trovati la verifica."
+          },
+          "measurements": {
+            "draw": 4,
+            "appearanceBefore": "C",
+            "appearanceAfter": "C"
+          }
+        },
+        {
+          "feature": "island-ctrn-e1212def-aa7d-4991-8616-1614bac08a8c",
+          "attribute": "appearance",
+          "decision": "pass",
+          "evidence": {
+            "en": "Sacca Sessola: way 140873405 (IoU 0.891), building=yes. The rule gives D, down from C, and the tile and card carry D. Its position, footprint, height, roof and date stand as the review found them.",
+            "it": "Sacca Sessola: elemento 140873405 (IoU 0,891), building=yes. La regola dà D, sceso da C, e tassello e scheda portano D. Posizione, sagoma in pianta, altezza, tetto e data restano come li ha trovati la verifica."
+          },
+          "measurements": {
+            "draw": 5,
+            "appearanceBefore": "C",
+            "appearanceAfter": "D"
+          }
+        },
+        {
+          "feature": "island-ctrn-2caf3281-60df-48b6-8a90-f7b3a5b945ce",
+          "attribute": "appearance",
+          "decision": "pass",
+          "evidence": {
+            "en": "Isola Nuova delle Tresse: no OpenStreetMap outline. The rule gives D, unchanged, and the tile and card carry D. Its position, footprint, height, roof and date stand as the review found them.",
+            "it": "Isola Nuova delle Tresse: nessuna sagoma OpenStreetMap. La regola dà D, invariato, e tassello e scheda portano D. Posizione, sagoma in pianta, altezza, tetto e data restano come li ha trovati la verifica."
+          },
+          "measurements": {
+            "draw": 6,
+            "appearanceBefore": "D",
+            "appearanceAfter": "D"
+          }
+        },
+        {
+          "feature": "island-osm-way-1322477576",
+          "attribute": "appearance",
+          "decision": "pass",
+          "evidence": {
+            "en": "Sant’Angelo della Polvere: its own outline, way 1322477576, building=yes. The rule gives D, down from C, and the tile and card carry D. Its position, footprint, height, roof and date stand as the review found them.",
+            "it": "Sant’Angelo della Polvere: la sua sagoma, elemento 1322477576, building=yes. La regola dà D, sceso da C, e tassello e scheda portano D. Posizione, sagoma in pianta, altezza, tetto e data restano come li ha trovati la verifica."
+          },
+          "measurements": {
+            "draw": 7,
+            "appearanceBefore": "C",
+            "appearanceAfter": "D"
+          }
+        },
+        {
+          "feature": "island-ctrn-19f38ec3-c01c-47f5-b5f7-9e5e4a2fc6bf",
+          "attribute": "appearance",
+          "decision": "pass",
+          "evidence": {
+            "en": "San Servolo: no OpenStreetMap outline. The rule gives D, unchanged, and the tile and card carry D. Its position, footprint, height, roof and date stand as the review found them.",
+            "it": "San Servolo: nessuna sagoma OpenStreetMap. La regola dà D, invariato, e tassello e scheda portano D. Posizione, sagoma in pianta, altezza, tetto e data restano come li ha trovati la verifica."
+          },
+          "measurements": {
+            "draw": 8,
+            "appearanceBefore": "D",
+            "appearanceAfter": "D"
+          }
+        },
+        {
+          "feature": "island-ctrn-4cf1b191-f633-49a5-a769-a4a3a582b8f5",
+          "attribute": "appearance",
+          "decision": "pass",
+          "evidence": {
+            "en": "Campalto: no OpenStreetMap outline. The rule gives D, unchanged, and the tile and card carry D. Its position, footprint, height, roof and date stand as the review found them.",
+            "it": "Campalto: nessuna sagoma OpenStreetMap. La regola dà D, invariato, e tassello e scheda portano D. Posizione, sagoma in pianta, altezza, tetto e data restano come li ha trovati la verifica."
+          },
+          "measurements": {
+            "draw": 9,
+            "appearanceBefore": "D",
+            "appearanceAfter": "D"
+          }
+        },
+        {
+          "feature": "island-ctrn-33f64d24-23e4-4957-b3f6-5d333a844288",
+          "attribute": "appearance",
+          "decision": "pass",
+          "evidence": {
+            "en": "San Servolo: way 141982508 (IoU 0.61), building=yes, and no typed outline containing it. The rule gives D, down from C, and the tile and card carry D. Its position, footprint, height, roof and date stand as the review found them.",
+            "it": "San Servolo: elemento 141982508 (IoU 0,61), building=yes, e nessuna sagoma tipizzata che la contenga. La regola dà D, sceso da C, e tassello e scheda portano D. Posizione, sagoma in pianta, altezza, tetto e data restano come li ha trovati la verifica."
+          },
+          "measurements": {
+            "draw": 10,
+            "appearanceBefore": "C",
+            "appearanceAfter": "D"
+          }
+        },
+        {
+          "feature": "island-ctrn-0442472b-94d4-48f6-9954-180e799b5d11",
+          "attribute": "appearance",
+          "decision": "pass",
+          "evidence": {
+            "en": "San Servolo: way 141988629 (IoU 0.912), building=church. The rule gives C, unchanged, and the tile and card carry C. Its position, footprint, height, roof and date stand as the review found them.",
+            "it": "San Servolo: elemento 141988629 (IoU 0,912), building=church. La regola dà C, invariato, e tassello e scheda portano C. Posizione, sagoma in pianta, altezza, tetto e data restano come li ha trovati la verifica."
+          },
+          "measurements": {
+            "draw": 11,
+            "appearanceBefore": "C",
+            "appearanceAfter": "C"
+          }
+        },
+        {
+          "feature": "island-ctrn-4e6393b9-71c3-4134-a83e-89ed1e56203a",
+          "attribute": "appearance",
+          "decision": "pass",
+          "evidence": {
+            "en": "Lazzaretto Vecchio: best IoU 0.361, under the 0.4 match; containing way 141982596, building=yes. The rule gives D, down from C, and the tile and card carry D. Its position, footprint, height, roof and date stand as the review found them.",
+            "it": "Lazzaretto Vecchio: IoU migliore 0,361, sotto la soglia di 0,4; contenuta nell’elemento 141982596, building=yes. La regola dà D, sceso da C, e tassello e scheda portano D. Posizione, sagoma in pianta, altezza, tetto e data restano come li ha trovati la verifica."
+          },
+          "measurements": {
+            "draw": 12,
+            "appearanceBefore": "C",
+            "appearanceAfter": "D"
+          }
+        },
+        {
+          "feature": "island-ctrn-e8ec4699-fef1-4108-96cd-5a02c0788d1d, island-ctrn-a606e3b4-0604-4916-8a99-dc87b4ad9fe2",
+          "attribute": "appearance",
+          "decision": "pass",
+          "evidence": {
+            "en": "Passes. The two outlines typed building=roof draw closed walls, so appearance is D, and the card’s appearance row says why in both languages, naming a waterbus-stop shelter as the type.",
+            "it": "Supera la verifica. Le due sagome tipizzate building=roof disegnano muri chiusi, perciò l’aspetto è D, e la riga dell’aspetto della scheda ne dice il motivo in entrambe le lingue, citando come esempio la pensilina di un imbarcadero."
+          }
+        },
+        {
+          "feature": "island-ctrn-c0bd0d24-82ff-4ade-8d3a-cfa1319b9f0b",
+          "attribute": "height, appearance",
+          "decision": "pass",
+          "evidence": {
+            "en": "San Lazzaro’s monastery is unchanged Today: 7.83 m from 567 LiDAR cells at C and appearance C, typed by OpenStreetMap. The 1997 entry now matches it.",
+            "it": "Il monastero di San Lazzaro è invariato Oggi: 7,83 m da 567 celle LiDAR con grado C e aspetto C, tipizzato da OpenStreetMap. La voce del 1997 vi corrisponde ora."
+          }
+        }
+      ],
+      "remainingFailures": [],
+      "nits": [
+        {
+          "id": "MI-today-N1",
+          "record": "scripts/island-stock.py and the Today island card, appearance row",
+          "finding": {
+            "en": "A wall whose outline OpenStreetMap does not type, now D, shows the same appearance note as a typed wall at C: “The roof is generated from the outline and the façade from the building type that OpenStreetMap gives the outline, or from its size.” It does not say which applies, so the D is unexplained on 145 of the area’s 147 walls at D; the 2 open roofs explain theirs.",
+            "it": "Un muro la cui sagoma OpenStreetMap non tipizza, ora D, mostra la stessa nota d’aspetto di un muro tipizzato a C: «Il tetto è generato dalla sagoma e la facciata dal tipo edilizio che OpenStreetMap attribuisce alla sagoma, o dalla sua dimensione.» Non dice quale caso valga, perciò il D resta senza spiegazione su 145 dei 147 muri a D dell’area; le 2 coperture aperte spiegano il loro."
+          },
+          "fix": {
+            "en": "Give the untyped case its own appearance note, for example “OpenStreetMap gives the outline no type, so the façade follows its size, graded D”, as the open roofs have theirs.",
+            "it": "Dare al caso non tipizzato una nota d’aspetto propria, per esempio «OpenStreetMap non dà un tipo alla sagoma, perciò la facciata segue la sua dimensione, con grado D», come l’hanno le coperture aperte."
+          }
+        },
+        {
+          "id": "MI-today-N1",
+          "record": "src/minor-islands-evidence.js, churchEvidence and carried(); San Lazzaro’s church card in 1913, 1997 and Today",
+          "finding": {
+            "en": "The church card’s Italian footprint row reads “La sagoma cartografata della chiesa attuale, riportato al 1913” (1997, “a oggi” Today): carried() gives a masculine participle after a feminine noun. It predates this round; the “1729 circa” fix changed the same function.",
+            "it": "La riga della sagoma nella scheda italiana della chiesa legge «La sagoma cartografata della chiesa attuale, riportato al 1913» (1997, «a oggi» per Oggi): carried() dà un participio maschile dopo un nome femminile. Precede questo giro; la correzione «1729 circa» ha modificato la stessa funzione."
+          },
+          "fix": {
+            "en": "Make carried() return both genders, or reword the row, for example “riportata al 1913”, in each edition that draws the church.",
+            "it": "Far restituire a carried() entrambi i generi, o riformulare la riga, per esempio «riportata al 1913», in ogni edizione che disegna la chiesa."
+          }
+        }
+      ],
+      "visual": {
+        "browser": "Chromium 159.0.8154.6 headless via Playwright",
+        "viewport": {
+          "width": 1280,
+          "height": 800
+        },
+        "pageLoads": 4,
+        "consoleErrors": 0,
+        "pageErrors": 0,
+        "failedRequests": 0,
+        "externalRequests": 0,
+        "cameraPaths": [
+          "/?era=today&place=arsenale&view=3d&cam=12.45805%2C45.50885%2C18%2C0%2C0",
+          "/?era=today&place=arsenale&view=3d&cam=12.33496%2C45.41029%2C18%2C30%2C0",
+          "/?era=today&place=arsenale&view=3d&cam=12.32%2C45.4049%2C16.8%2C0%2C0",
+          "/?era=today&place=arsenale&view=3d&cam=12.307%2C45.348%2C17.6%2C45%2C135"
+        ],
+        "note": {
+          "en": "The pools of Santa Cristina and San Clemente and Sacca Sessola’s channel are water, and the Ottagono Alberoni carries only its one remaining outline. No console error, page error, failed request or request outside the local server in any view. Screenshots stayed in the system temp folder.",
+          "it": "Le piscine di Santa Cristina e di San Clemente e il canale di Sacca Sessola sono acqua, e l’Ottagono Alberoni porta solo la sagoma che vi resta. Nessun errore di console o di pagina, nessuna richiesta fallita o esterna al server locale in alcuna inquadratura. Le schermate sono rimaste nella cartella temporanea di sistema."
+        }
+      },
+      "decision": "passed"
+    }
+  ],
   "method": {
     "en": "One independent pass on the pinned head adf427dcb, after the last re-bake of the tiles and roofscape at 8ec876fa0. Decoded the published z16 wall tiles at slot 7, kept the features with island_area minor-islands and deduplicated them by building_id. Drew the first 12 of the 173 ordinary walls in the SHA-256 order of auditPlan in scripts/evidence-audit.mjs, run minor-islands/today/adf427dcb. Checked every landmark model, dated surface and island ground the edition draws in the area against the register, the event list and the cited sources, and read each card through featureEvidence and the reader’s featureCard in English and Italian. Compared wall outlines and base-map water with the national orthophotos of 1994, 2000, 2006 and 2012 and the regional AGEA orthophoto of 2024. Viewed the fixed overview, crossing and three landmark orbits, with close views, in a local production build in headless Chromium.",
     "it": "Un solo passaggio indipendente sulla revisione fissata adf427dcb, dopo l’ultima rigenerazione dei tasselli e dei tetti a 8ec876fa0. Sono stati decodificati i tasselli murari z16 pubblicati alla posizione 7, tenuti gli elementi con island_area minor-islands ed eliminati i duplicati per building_id. Sono stati estratti i primi 12 dei 173 muri ordinari nell’ordine SHA-256 di auditPlan in scripts/evidence-audit.mjs, esecuzione minor-islands/today/adf427dcb. Ogni modello di monumento, superficie datata e terreno insulare che l’edizione disegna nell’area è stato verificato su registro, elenco degli eventi e fonti citate, e ogni scheda è stata letta con featureEvidence e con featureCard del lettore in inglese e in italiano. Sagome dei muri e acque della base sono state confrontate con le ortofoto nazionali del 1994, 2000, 2006 e 2012 e con l’ortofoto regionale AGEA del 2024. Le viste fisse d’insieme, di attraversamento e le tre orbite del monumento, con viste ravvicinate, sono state esaminate nella build di produzione locale con Chromium headless."
@@ -44,7 +324,7 @@
   "audit": {
     "attributesChecked": 96,
     "failed": 0,
-    "failureRate": 0.0,
+    "failureRate": 0,
     "threshold": 0.02,
     "countMethod": {
       "en": "Six attributes for each sampled wall, landmark model, detailed-site wall and dated surface the edition draws, and one date attribute for each island ground or base-map water feature checked against its making. Event decisions are checked through the features they govern and are not counted again.",

@@ -13,6 +13,232 @@
   "record": "/reviews/district-audits/minor-islands-c1729-independent.json",
   "reviewedHead": "adf427dcb53ecbbfe84df50d80750e6cc2eb82f6",
   "bakedHead": "8ec876fa0886535b861bd61f6c371e60a778aaaa",
+  "rechecks": [
+    {
+      "run": "minor-islands-c1729-recheck-134d5e6c",
+      "round": 2,
+      "date": "2026-12-12",
+      "reviewer": "Independent final re-check · Minor islands (Claude Opus 5.5)",
+      "reviewedHead": "134d5e6c42ee08fab85c3b0b5b8856efd9b8bd00",
+      "previousHead": "adf427dcb53ecbbfe84df50d80750e6cc2eb82f6",
+      "bakedHead": "068840ddd9d5971b452f5dfef6ce586cb6f37fc5",
+      "commitsReviewed": [
+        "a9dc988fe",
+        "85b458ef9",
+        "4f2f261bd",
+        "7c6224fbe",
+        "cf21a0856",
+        "068840ddd"
+      ],
+      "status": "corrections-required",
+      "method": {
+        "en": "Re-check of the review of adf427dcb, under the plan’s rule to fix what failed, not the batch: only the features that failed in c. 1729, the observations with the same cause and the features the fix commits changed are re-checked; the rest of the sample stands, with no fresh draw. I read the fix commits a9dc988fe, 85b458ef9 and 4f2f261bd, the Today stock regrades 7c6224fbe and cf21a0856 and the re-bake 068840ddd. At both heads I decoded every changed z12–z16 building tile (walls, roofs and ridges), the changed roof chunks, public/city/revisions.geojson and the changed shore tiles, resolved each evidence key to its record and kept the minor islands’ features. I measured each dated surface against the base map’s z14 water on a 0.5–1 m grid, rendered each changed card with the reader’s featureCard in English and Italian, and opened a local production build of 134d5e6c4 in headless Chromium at close views of each changed site.",
+        "it": "Riverifica della verifica di adf427dcb, secondo la regola del piano di correggere ciò che non ha superato la verifica e non l’intero lotto: sono riverificati solo gli elementi che non hanno superato la verifica nel 1729 circa, le osservazioni con la stessa causa e gli elementi modificati dai commit di correzione; il resto del campione resta valido, senza nuova estrazione. Ho letto i commit di correzione a9dc988fe, 85b458ef9 e 4f2f261bd, le riclassificazioni dello stock di Oggi 7c6224fbe e cf21a0856 e la rigenerazione 068840ddd. A entrambe le revisioni ho decodificato ogni tassello degli edifici modificato da z12 a z16 (muri, tetti e colmi), i blocchi dei tetti modificati, public/city/revisions.geojson e i tasselli di riva modificati, risolto ogni chiave di evidenza nella sua scheda e tenuto gli elementi delle isole minori. Ho misurato ogni superficie datata sull’acqua z14 della base con una griglia di 0,5–1 m, generato ogni scheda modificata con featureCard del lettore in inglese e in italiano, e aperto una build di produzione locale di 134d5e6c4 in Chromium headless con vedute ravvicinate di ogni sito modificato."
+      },
+      "results": [
+        {
+          "feature": "minor-islands bake",
+          "attribute": "all",
+          "decision": "pass",
+          "evidence": {
+            "en": "Between adf427dcb and 134d5e6c4 the minor islands draw no wall or roof in c. 1729, and no building tile, roof chunk or ridge of theirs changes at slot 1. The revisions gain minor-islands-battery-islands-c1729 (water, six polygons) and minor-islands-modern-pools-c1729 (land, Santa Cristina’s pool); the San Lazzaro, San Servolo, San Clemente, Sacca Sessola and Tresse surfaces keep their geometry. In the z14 shore tiles the kerbs of Campalto (800 m), Carbonera (323 m), Fisolo (312 m), Tessera (331 m), the Trezze (284 m) and the pool (40 m) go, and Ex Poveglia gains 293 m. Every other changed shore segment lies at the Certosa and Sant’Andrea or at Torcello, the Sant’Erasmo and Burano–Torcello fixes, and no city feature changed. Nothing else changed.",
+            "it": "Fra adf427dcb e 134d5e6c4 le isole minori non disegnano alcun muro o tetto nel 1729 circa, e nessun loro tassello degli edifici, blocco dei tetti o colmo cambia alla posizione 1. Le revisioni acquistano minor-islands-battery-islands-c1729 (acqua, sei poligoni) e minor-islands-modern-pools-c1729 (terreno, la piscina di Santa Cristina); le superfici di San Lazzaro, San Servolo, San Clemente, Sacca Sessola e Tresse mantengono la loro geometria. Nei tasselli di riva z14 scompaiono le rive di Campalto (800 m), Carbonera (323 m), Fisolo (312 m), Tessera (331 m), Trezze (284 m) e della piscina (40 m), ed Ex Poveglia ne acquista 293 m. Ogni altro tratto di riva modificato sta alla Certosa e a Sant’Andrea o a Torcello, correzioni di Sant’Erasmo e di Burano–Torcello, e nessun elemento della città è cambiato. Nient’altro è cambiato."
+          }
+        },
+        {
+          "feature": "osm-way-23077212",
+          "attribute": "date",
+          "decision": "fail",
+          "evidence": {
+            "en": "Still fails. minor-islands-battery-islands-c1729 draws lagoon over OpenStreetMap way 23077212 (place=islet, natural=shingle, 4,327 m² at version 13) widened by 4 m, 5,443 m², but the base map’s island at Ex Poveglia is larger: of its 8,102 m² of land, 2,654 m² stay uncovered, in a band reaching 13.9 m outside the water. The edition therefore draws a ring of today’s land round a pool of lagoon. The close view shows the ring, and the z14 shore tile c1729/14/8751/5869 gains 293 m of kerb, the ring’s inner edge, where the other five sites lose theirs.",
+            "it": "Non supera ancora la verifica. minor-islands-battery-islands-c1729 disegna laguna sull’elemento OpenStreetMap 23077212 (place=islet, natural=shingle, 4.327 m² alla versione 13) allargato di 4 m, 5.443 m², ma l’isola della base a Ex Poveglia è più ampia: dei suoi 8.102 m² di terra, 2.654 m² restano scoperti, in una fascia che arriva a 13,9 m oltre l’acqua. L’edizione disegna perciò un anello di terra odierna attorno a uno specchio di laguna. La veduta ravvicinata mostra l’anello, e il tassello di riva z14 c1729/14/8751/5869 acquista 293 m di riva, il bordo interno dell’anello, mentre gli altri cinque siti perdono le loro."
+          },
+          "measurements": {
+            "baseLandM2": 8102,
+            "coveredM2": 5448,
+            "uncoveredM2": 2654,
+            "farthestUncoveredM": 13.9,
+            "osmWayAreaM2": 4327,
+            "drawnWaterM2": 5443,
+            "shoreKerbAddedM": 293
+          }
+        },
+        {
+          "feature": "osm-way-23077271",
+          "attribute": "date",
+          "decision": "pass",
+          "evidence": {
+            "en": "Passes. Lagoon now covers all 42,723 m² of the base map’s land at Campalto, with a 3,246 m² margin over the water, and no land is left in a 400 m square round it. The z14 shore tiles lose its 800 m of kerb, and the close view shows open lagoon. The card cites the Comune’s island pages of about 2001, the Genio civile inventory of 1873–77, Venezia e le sue lagune (1847) and Viero’s map of 1777, each registered; English and Italian agree.",
+            "it": "Supera la verifica. La laguna copre ora tutti i 42.723 m² di terra della base a Campalto, con un margine di 3.246 m² sull’acqua, e nessuna terra resta in un quadrato di 400 m attorno. I tasselli di riva z14 perdono i suoi 800 m di riva, e la veduta ravvicinata mostra laguna aperta. La scheda cita le pagine comunali sulle isole del 2001 circa, l’inventario del Genio civile del 1873–77, Venezia e le sue lagune (1847) e la carta di Viero del 1777, ciascuna registrata; inglese e italiano concordano."
+          },
+          "measurements": {
+            "baseLandM2": 42723,
+            "uncoveredM2": 0,
+            "waterMarginM2": 3246,
+            "shoreKerbRemovedM": 800
+          }
+        },
+        {
+          "feature": "osm-way-23033444",
+          "attribute": "date",
+          "decision": "pass",
+          "evidence": {
+            "en": "Passes. Lagoon now covers all 7,530 m² of the base map’s land at Tessera, with a 1,397 m² margin over the water, and no land is left in a 220 m square round it. The z14 shore tiles lose its 331 m of kerb, and the close view shows open lagoon. The card cites the Comune’s island pages of about 2001, the Genio civile inventory of 1873–77, Venezia e le sue lagune (1847) and Viero’s map of 1777, each registered; English and Italian agree.",
+            "it": "Supera la verifica. La laguna copre ora tutti i 7.530 m² di terra della base a Tessera, con un margine di 1.397 m² sull’acqua, e nessuna terra resta in un quadrato di 220 m attorno. I tasselli di riva z14 perdono i suoi 331 m di riva, e la veduta ravvicinata mostra laguna aperta. La scheda cita le pagine comunali sulle isole del 2001 circa, l’inventario del Genio civile del 1873–77, Venezia e le sue lagune (1847) e la carta di Viero del 1777, ciascuna registrata; inglese e italiano concordano."
+          },
+          "measurements": {
+            "baseLandM2": 7530,
+            "uncoveredM2": 0,
+            "waterMarginM2": 1397,
+            "shoreKerbRemovedM": 331
+          }
+        },
+        {
+          "feature": "osm-way-157271376",
+          "attribute": "date",
+          "decision": "pass",
+          "evidence": {
+            "en": "Passes. Lagoon now covers all 5,408 m² of the base map’s land at the Trezze battery, with a 1,158 m² margin over the water, and no land is left in a 200 m square round it. The z14 shore tiles lose its 284 m of kerb, and the close view shows open lagoon. The card cites the Comune’s island pages of about 2001, the Genio civile inventory of 1873–77, Venezia e le sue lagune (1847) and Viero’s map of 1777, each registered; English and Italian agree.",
+            "it": "Supera la verifica. La laguna copre ora tutti i 5.408 m² di terra della base a la batteria delle Trezze, con un margine di 1.158 m² sull’acqua, e nessuna terra resta in un quadrato di 200 m attorno. I tasselli di riva z14 perdono i suoi 284 m di riva, e la veduta ravvicinata mostra laguna aperta. La scheda cita le pagine comunali sulle isole del 2001 circa, l’inventario del Genio civile del 1873–77, Venezia e le sue lagune (1847) e la carta di Viero del 1777, ciascuna registrata; inglese e italiano concordano."
+          },
+          "measurements": {
+            "baseLandM2": 5408,
+            "uncoveredM2": 0,
+            "waterMarginM2": 1158,
+            "shoreKerbRemovedM": 284
+          }
+        },
+        {
+          "feature": "osm-way-23077219",
+          "attribute": "date",
+          "decision": "pass",
+          "evidence": {
+            "en": "Passes, and the review’s observation of the same cause is settled. Lagoon now covers all 6,840 m² of the base map’s land at Fisolo, with a 1,321 m² margin over the water, and no land is left in a 200 m square round it. The z14 shore tiles lose its 312 m of kerb, and the close view shows open lagoon. The card cites the Comune’s island pages of about 2001, the Genio civile inventory of 1873–77, Venezia e le sue lagune (1847) and Viero’s map of 1777, each registered; English and Italian agree.",
+            "it": "Supera la verifica, e l’osservazione della verifica con la stessa causa è risolta. La laguna copre ora tutti i 6.840 m² di terra della base a Fisolo, con un margine di 1.321 m² sull’acqua, e nessuna terra resta in un quadrato di 200 m attorno. I tasselli di riva z14 perdono i suoi 312 m di riva, e la veduta ravvicinata mostra laguna aperta. La scheda cita le pagine comunali sulle isole del 2001 circa, l’inventario del Genio civile del 1873–77, Venezia e le sue lagune (1847) e la carta di Viero del 1777, ciascuna registrata; inglese e italiano concordano."
+          },
+          "measurements": {
+            "baseLandM2": 6840,
+            "uncoveredM2": 0,
+            "waterMarginM2": 1321,
+            "shoreKerbRemovedM": 312
+          }
+        },
+        {
+          "feature": "osm-way-4720054",
+          "attribute": "date",
+          "decision": "pass",
+          "evidence": {
+            "en": "Passes, and the review’s observation of the same cause is settled. Lagoon now covers all 7,234 m² of the base map’s land at Carbonera, with a 1,363 m² margin over the water, and no land is left in a 200 m square round it. The z14 shore tiles lose its 323 m of kerb, and the close view shows open lagoon. The card cites the Comune’s island pages of about 2001, the Genio civile inventory of 1873–77, Venezia e le sue lagune (1847) and Viero’s map of 1777, each registered; English and Italian agree.",
+            "it": "Supera la verifica, e l’osservazione della verifica con la stessa causa è risolta. La laguna copre ora tutti i 7.234 m² di terra della base a Carbonera, con un margine di 1.363 m² sull’acqua, e nessuna terra resta in un quadrato di 200 m attorno. I tasselli di riva z14 perdono i suoi 323 m di riva, e la veduta ravvicinata mostra laguna aperta. La scheda cita le pagine comunali sulle isole del 2001 circa, l’inventario del Genio civile del 1873–77, Venezia e le sue lagune (1847) e la carta di Viero del 1777, ciascuna registrata; inglese e italiano concordano."
+          },
+          "measurements": {
+            "baseLandM2": 7234,
+            "uncoveredM2": 0,
+            "waterMarginM2": 1363,
+            "shoreKerbRemovedM": 323
+          }
+        },
+        {
+          "feature": "minor-islands-san-lazzaro-fills-c1729",
+          "attribute": "position",
+          "decision": "pass",
+          "evidence": {
+            "en": "Passes. The surface now grades position and outline C, with its reasoning in both languages: both are inferred from the 7,900 m² Harutyunyan and Samuelyan give for the island before the fill of 1815 and from where their account places the fills, the drawn land measures 7,951 m², and the shore’s exact line is left unresolved. I measured 7,952 m² of land on a 0.5 m grid (today’s base land less the dated water), 0.7% over the dated area. The grade-D rule for detailed sites is met.",
+            "it": "Supera la verifica. La superficie ha ora grado C per posizione e contorno, con la motivazione in entrambe le lingue: entrambi sono dedotti dai 7.900 m² che Harutyunyan e Samuelyan danno per l’isola prima della colmata del 1815 e da dove il loro resoconto colloca le colmate, il terreno disegnato misura 7.951 m², e l’andamento esatto della riva resta da accertare. Ho misurato 7.952 m² di terra su una griglia di 0,5 m (la terra odierna della base meno l’acqua datata), lo 0,7% oltre l’area datata. La regola del grado D per i siti di dettaglio è rispettata."
+          },
+          "measurements": {
+            "cardDrawnM2": 7951,
+            "measuredM2": 7952,
+            "datedM2": 7900
+          }
+        },
+        {
+          "feature": "minor-islands-san-lazzaro-fills-c1729",
+          "attribute": "footprint",
+          "decision": "pass",
+          "evidence": {
+            "en": "Passes for the same reason: the outline is C, its area within 1% of the dated 7,900 m².",
+            "it": "Supera la verifica per lo stesso motivo: il contorno ha grado C, con l’area entro l’1% dei 7.900 m² datati."
+          }
+        },
+        {
+          "feature": "minor-islands-san-lazzaro-fills-c1729",
+          "attribute": "note (Italian)",
+          "decision": "fixed",
+          "evidence": {
+            "en": "The Italian note now writes thousands with a point (7.900 and 7.951 m²), as the review’s nit asked.",
+            "it": "La nota italiana scrive ora le migliaia con il punto (7.900 e 7.951 m²), come chiedeva il dettaglio della verifica."
+          }
+        },
+        {
+          "feature": "osm-way-616959748",
+          "attribute": "date",
+          "decision": "pass",
+          "evidence": {
+            "en": "Passes. minor-islands-modern-pools-c1729 draws ground over all 96 m² of Santa Cristina’s pool (OpenStreetMap way 616959748) on a 1 m grid, the pool’s 40 m of kerb leaves the shore tiles, and the close view shows bare ground where the pool is. The card says the layer labelled 1994 is the earliest image of the pool read; I reopened the 1994 and 2000 orthophotos, which both show it in its paved surround, so 1997 rightly keeps it as water. English and Italian agree.",
+            "it": "Supera la verifica. minor-islands-modern-pools-c1729 disegna terreno su tutti i 96 m² della piscina di Santa Cristina (elemento OpenStreetMap 616959748) su una griglia di 1 m, i 40 m di riva della piscina escono dai tasselli di riva, e la veduta ravvicinata mostra terreno nudo dove sta la piscina. La scheda dice che lo strato intitolato 1994 è la prima immagine letta della piscina; ho riaperto le ortofoto del 1994 e del 2000, che la mostrano entrambe nel suo bordo pavimentato, perciò il 1997 la tiene giustamente come acqua. Inglese e italiano concordano."
+          },
+          "measurements": {
+            "poolM2": 96,
+            "coveredM2": 96,
+            "shoreKerbRemovedM": 40
+          }
+        },
+        {
+          "feature": "poveglia-campanile",
+          "attribute": "card (Italian)",
+          "decision": "fixed",
+          "evidence": {
+            "en": "Poveglia’s bell tower card now reads “riportato al 1729 circa” and “riportata al 1729 circa” in Italian, as the review’s nit asked; carried() in src/minor-islands-evidence.js writes every approximate edition that way.",
+            "it": "La scheda del campanile di Poveglia legge ora in italiano «riportato al 1729 circa» e «riportata al 1729 circa», come chiedeva il dettaglio della verifica; carried() in src/minor-islands-evidence.js scrive così ogni edizione approssimata."
+          }
+        }
+      ],
+      "remainingFailures": [
+        {
+          "feature": "osm-way-23077212",
+          "attribute": "date",
+          "finding": {
+            "en": "Ex Poveglia still stands in c. 1729 as a ring of today’s land, 2,654 m² of the base map’s 8,102 m², round the lagoon drawn over the smaller OpenStreetMap outline.",
+            "it": "Ex Poveglia sta ancora nel 1729 circa come un anello di terra odierna, 2.654 m² degli 8.102 m² della base, attorno alla laguna disegnata sulla sagoma OpenStreetMap più piccola."
+          },
+          "fix": {
+            "en": "In research/data/islands/minor-islands.json, battery-islands-1500 and battery-islands-c1729 (which c. 1600 takes): replace the Ex Poveglia polygon with the base map’s land at the site, the island hole in water feature 3049430 of public/modern/14/8751/5869, widened by 4 m, or widen way 23077212 by at least 15 m. Re-bake the shore tiles and check that no land is left in a 120 m square round the site, as at the other five. The same change fixes 1500, c. 1600 and c. 1729.",
+            "it": "In research/data/islands/minor-islands.json, battery-islands-1500 e battery-islands-c1729 (che il 1600 circa riprende): sostituire il poligono di Ex Poveglia con la terra della base nel sito, il vuoto insulare dell’elemento d’acqua 3049430 di public/modern/14/8751/5869, allargato di 4 m, oppure allargare l’elemento 23077212 di almeno 15 m. Rigenerare i tasselli di riva e verificare che non resti terra in un quadrato di 120 m attorno al sito, come negli altri cinque. La stessa modifica corregge il 1500, il 1600 circa e il 1729 circa."
+          }
+        }
+      ],
+      "nits": [],
+      "visual": {
+        "browser": "Chromium 159.0.8154.6 headless via Playwright",
+        "viewport": {
+          "width": 1280,
+          "height": 800
+        },
+        "pageLoads": 2,
+        "consoleErrors": 0,
+        "pageErrors": 0,
+        "failedRequests": 0,
+        "externalRequests": 0,
+        "cameraPaths": [
+          "/?era=c1729&place=arsenale&view=3d&cam=12.2925%2C45.3748%2C17.3%2C0%2C0",
+          "/?era=c1729&place=arsenale&view=3d&cam=12.2977%2C45.438%2C17%2C0%2C0"
+        ],
+        "note": {
+          "en": "The Trezze battery is open lagoon. Ex Poveglia is a ring of land round a pool of lagoon, as in 1500 and c. 1600. No console error, page error, failed request or request outside the local server in any view. Screenshots stayed in the system temp folder.",
+          "it": "La batteria delle Trezze è laguna aperta. Ex Poveglia è un anello di terra attorno a uno specchio di laguna, come nel 1500 e nel 1600 circa. Nessun errore di console o di pagina, nessuna richiesta fallita o esterna al server locale in alcuna inquadratura. Le schermate sono rimaste nella cartella temporanea di sistema."
+        }
+      },
+      "audit": {
+        "attributesChecked": 41,
+        "remainingFailures": 1,
+        "failureRate": 0.0244,
+        "threshold": 0.02,
+        "measuredAgainst": "the attributes checked at adf427dcb"
+      },
+      "decision": "corrections-required"
+    }
+  ],
   "method": {
     "en": "One independent pass on the pinned head adf427dcb, after the last re-bake of the tiles and roofscape at 8ec876fa0. Decoded the published z16 wall tiles at slot 1, kept the features with island_area minor-islands and deduplicated them by building_id. The edition draws no island wall, so the ordinary sample is empty. Checked every landmark model, dated surface and island ground the edition draws in the area against the register, the event list and the cited sources, and read each card through featureEvidence and the reader’s featureCard in English and Italian. Compared wall outlines and base-map water with the national orthophotos of 1994, 2000, 2006 and 2012 and the regional AGEA orthophoto of 2024. Viewed the fixed overview, crossing and three landmark orbits, with close views, in a local production build in headless Chromium.",
     "it": "Un solo passaggio indipendente sulla revisione fissata adf427dcb, dopo l’ultima rigenerazione dei tasselli e dei tetti a 8ec876fa0. Sono stati decodificati i tasselli murari z16 pubblicati alla posizione 1, tenuti gli elementi con island_area minor-islands ed eliminati i duplicati per building_id. L’edizione non disegna alcun muro insulare, perciò il campione ordinario è vuoto. Ogni modello di monumento, superficie datata e terreno insulare che l’edizione disegna nell’area è stato verificato su registro, elenco degli eventi e fonti citate, e ogni scheda è stata letta con featureEvidence e con featureCard del lettore in inglese e in italiano. Sagome dei muri e acque della base sono state confrontate con le ortofoto nazionali del 1994, 2000, 2006 e 2012 e con l’ortofoto regionale AGEA del 2024. Le viste fisse d’insieme, di attraversamento e le tre orbite del monumento, con viste ravvicinate, sono state esaminate nella build di produzione locale con Chromium headless."
