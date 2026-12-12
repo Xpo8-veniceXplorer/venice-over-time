@@ -239,13 +239,14 @@ for (const [locale, t] of Object.entries(locales)) {
 
     test('shares and reopens a lagoon camera before and after comparing with Today', async ({ page, context }, testInfo) => {
       await context.grantPermissions(['clipboard-read', 'clipboard-write'])
-      const initialCamera = '12.41870,45.49621,13.25,35.0,15.0'
+      // Torcello itself now opens the 3D split. Centre just beyond the model to exercise the map fallback.
+      const initialCamera = '12.41870,45.50621,13.25,35.0,15.0'
       await page.goto(`${t.path}?era=c840&view=3d&place=${torcello}&water=high&reading=dorigo&cam=${initialCamera}`)
       await expectScene(page)
       await expectCamera(page, initialCamera)
       await expect(page.locator('#story h2')).toHaveText('Torcello')
       await page.locator('[data-camera="right"]').click()
-      const camera = '12.41870,45.49621,13.25,35.0,30.0'
+      const camera = '12.41870,45.50621,13.25,35.0,30.0'
       await expectCamera(page, camera)
       await expectScene(page)
 

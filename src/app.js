@@ -103,6 +103,7 @@ let listOpen = false,
   expanded = false,
   scrubbing = false,
   detailOpen = true
+let detailBeforeSplit
 const small = matchMedia('(max-width: 760px)')
 // The slider places each edition by its year (src/timeline.js), on a 0–1000 track.
 const stops = timelinePositions(eras.map(era => era.year)).map(stop => Math.round(stop * 1000))
@@ -309,7 +310,11 @@ function keepReadings() {
 function divider(value) {
   state.split = Math.max(5, Math.min(95, value))
   $('divider').style.left = state.split + '%'
-  $('divider').setAttribute('aria-valuenow', String(Math.round(state.split)))
+  const percent = Math.round(state.split)
+  $('divider').setAttribute('aria-valuenow', String(percent))
+  if (state.view === '3d' && state.todaySplit) {
+    $('divider').setAttribute('aria-valuetext', `${findEra().label} ${percent}%, ${t.today} ${100 - percent}%`)
+  } else $('divider').removeAttribute('aria-valuetext')
   map?.applySplit(state.split)
 }
 function mapStatus(code) {
@@ -618,6 +623,16 @@ function refresh() {
       String(chip.getAttribute('data-era') === era.id),
     )
   const todaySplit = state.view === '3d' && state.todaySplit && era.id !== 'today'
+  // Fold the story once on entry so the handle can travel across Today's side.
+  if (todaySplit && detailBeforeSplit === undefined) {
+    detailBeforeSplit = detailOpen
+    setDetail(false)
+    setSheet(false)
+  } else if (!todaySplit && detailBeforeSplit !== undefined) {
+    setDetail(detailBeforeSplit)
+    detailBeforeSplit = undefined
+  }
+  $('app').classList.toggle('comparing', todaySplit)
   $('split-today').hidden = state.view !== '3d' || era.id === 'today'
   $('split-today').setAttribute('aria-pressed', String(todaySplit))
   // The people at work stand in the 3D scenes, and the switch hides or shows them in place.
@@ -824,22 +839,20 @@ document.addEventListener('click', (event) => {
     }
     return
   }
-  if (button.hasAttribute('data-compare-today')) {
-    // Within Today's 3D city the button opens the split. Beyond it, and from the early flat view, it moves to Today's map.
-    const [lng, lat] = state.camera.center
-    if (state.view === '3d' && insideModel([lng, lat])) {
-      state.todaySplit = true
-      record(true)
-      return refresh()
-    }
+  const comparePlace = button.hasAttribute('data-compare-today')
+  // The place card still opens Today's map beyond the model and from the early flat view.
+  if (comparePlace && (state.view !== '3d' || !insideModel(state.camera.center))) {
     if (findEra().mode === 'early') return chooseEra('today', false, state.era)
     if (['cadastre','tracings'].includes(state.inspection)) state.inspection = ''
     return chooseEra('today')
   }
-  if (button.id === 'split-today') {
-    state.todaySplit = !state.todaySplit
+  if (button.id === 'split-today' || comparePlace) {
+    if (!state.todaySplit) state.split = 50
+    state.todaySplit = comparePlace || !state.todaySplit
     record(true)
-    return refresh()
+    refresh()
+    if (state.todaySplit) drag.focus({ preventScroll: true })
+    return
   }
   if (button.id === 'people-toggle') {
     state.people = !state.people
