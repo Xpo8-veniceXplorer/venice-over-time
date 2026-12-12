@@ -25,6 +25,15 @@ const { MercatorCoordinate } = maplibregl
 // A device found too slow to draw the moving boats keeps them still for the rest of the page's life, in every edition.
 let slowDevice = false
 
+// Looking straight down, MapLibre sets its far plane barely beyond the map's ground, which would cut off the floors of
+// boats on the water below the quays. A boat's depth is kept just inside the far plane, which changes no other view.
+const farChunk = '#include <project_vertex>'
+/** @param {{vertexShader: string}} shader */
+function keepBeforeFar(shader) {
+  shader.vertexShader = shader.vertexShader.replace(farChunk, `${farChunk}
+gl_Position.z = min(gl_Position.z, 0.99999 * gl_Position.w);`)
+}
+
 // Vessels this long read from the whole city; smaller boats only within `smallBoatsReach` of the centre, from
 // `smallBoatsMinZoom`, as a gondola is under a pixel wide below it.
 export const largeBoatM = 20
@@ -129,10 +138,11 @@ ${rockChunks[1]}`)
       .replace(rockChunks[2], `transformed = boatRock * transformed;
 transformed.z += boatSway.y * ${heaveM} * sin(boatPhase);
 ${rockChunks[2]}`)
+    keepBeforeFar(shader)
   }
   // Matte finishes and the glossy lacquer and ironwork; one plain material in an inspection.
   const materials = () => {
-    if (grade) return new MeshStandardMaterial({ roughness: 1 })
+    if (grade) return Object.assign(new MeshStandardMaterial({ roughness: 1 }), { onBeforeCompile: keepBeforeFar })
     return [0.85, 0.3].map(roughness => Object.assign(new MeshStandardMaterial({ vertexColors: true, roughness, metalness: 0 }),
       { onBeforeCompile: rock }))
   }
@@ -208,7 +218,8 @@ ${rockChunks[2]}`)
   const moverCount = groups.reduce((sum, { movers }) => sum + movers.length, 0)
   const wakes = moverCount && !grade ? [kelvinWake(), sternWash()].map(texture => {
     const mesh = new InstancedMesh(new PlaneGeometry(1, 1).translate(-0.5, 0, 0),
-      new MeshBasicMaterial({ map: texture, transparent: true, depthWrite: false, blending: AdditiveBlending }), moverCount)
+      Object.assign(new MeshBasicMaterial({ map: texture, transparent: true, depthWrite: false, blending: AdditiveBlending }),
+        { onBeforeCompile: keepBeforeFar }), moverCount)
     mesh.setColorAt(0, foam)
     mesh.count = 0
     mesh.visible = false
