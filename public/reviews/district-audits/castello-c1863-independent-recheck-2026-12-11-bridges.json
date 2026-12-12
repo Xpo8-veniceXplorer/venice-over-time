@@ -7,11 +7,11 @@
   "reviewer": "Independent bridge recheck · Castello",
   "date": "2026-12-11",
   "note": {
-    "en": "Castello's ordinary bridges in c. 1863 pass the re-check: all 72 sampled attributes of the 8 sampled bridges drawn in this edition trace to their plans and records, the holds and counts agree with the edition rule, and the visual pass is clean. Parapets are recorded as an observation under the coordinator's harmonisation run.",
-    "it": "I ponti comuni di Castello nel 1863 circa superano la riverifica: tutti i 72 attributi campionati dei 8 ponti del campione disegnati in questa edizione risalgono alle loro piante e ai loro documenti, sospensioni e conteggi concordano con la regola delle edizioni e la verifica visiva è corretta. I parapetti sono registrati come osservazione nella fase di armonizzazione del coordinatore."
+    "en": "Castello's ordinary bridges in c. 1863 pass the re-check of the fixed features under the 2% rule: 1 of 117 re-checked attributes (0.8%) fail, castello-ponte-de-la-porta-monumentale (form · parapets), which the builder fixes without a further re-check. Holds, counts, restricted wording and the visual pass are clean.",
+    "it": "I ponti comuni di Castello nel 1863 circa superano la riverifica degli elementi corretti secondo la regola del 2%: 1 attributo riverificato su 117 (0,8%) non è corretto, castello-ponte-de-la-porta-monumentale (forma · parapetti), che il costruttore corregge senza ulteriore riverifica. Sospensioni, conteggi, formulazione riservata e verifica visiva sono corretti."
   },
   "record": "/reviews/district-audits/castello-c1863-independent-recheck-2026-12-11-bridges.json",
-  "reviewedHead": "36a7b10a072814fd6b44f1dd50e121fb615b6e37",
+  "reviewedHead": "5fa45d07a96e78db97bf19c4dfc6a0792e9b4af3",
   "scope": "The ordinary-bridge layer of c. 1729–1997 for Castello in c. 1863 (research/data/period-city/bridges-1729-1997/castello.json and its holds), added on branch bridges-c1729-1997. The rest of the accepted area–edition stands.",
   "method": {
     "en": "A single-pass re-check by a Claude agent (claude-opus-5-5) that built none of the bridge layer and signed none of its records, on branch review/bridges-castello-giudecca at 36a7b10a0. Read AGENTS.md, the plan's accuracy standard, research/notes/city/bridges-1729-1997.md, src/bridges-period.js, test/bridges-period.test.js, the area file, its research-directory entries and the restricted sheet checks. Drew 12 of the area's 101 bridges in the SHA-256 order of \"<run id>:<bridge id>\". For each sampled bridge, fitted each plan's affine transform from scripts/surveys/control-points.csv and read the plans at full resolution through the holders' IIIF services (Ughi, Library of Congress ct001653, 0.20 m/px; the 1846 plan and Ettling, Boston Public Library; Wagner & Debes, Library of Congress ct000630) and the 1913 Texas scan, beside the EPFL 1808 vectors and today's basemap drawn from public/cadastre and public/modern; re-read the AIMA 1996 orthophoto on the MASE WMS; and read the cited Conoscere Venezia and Insula pages. Checked every landmark, no-present-outline and ambiguous hold, listed the basemap bridges near the area that no file draws or holds, and recounted each edition through src/bridges-period.js. Built the app, served it with vite preview and drove Playwright's headless Chromium (SwiftShader, 1280 × 800) to the district cameras of src/review-cameras.js in all six editions and to overhead and oblique close views of sampled bridges, logging console errors. A sampled bridge counts 9 attributes in each edition that draws it, or should: position, footprint, height, roof, material, colour, date (with presence), profile and parapets. Ran npm test.",
@@ -448,11 +448,317 @@
   "registryEntry": {
     "status": "passed",
     "reviewer": "Independent bridge recheck · Castello",
-    "date": "2026-12-11",
+    "date": "2026-12-12",
     "note": {
-      "en": "Castello's ordinary bridges in c. 1863 pass the re-check: all 72 sampled attributes of the 8 sampled bridges drawn in this edition trace to their plans and records, the holds and counts agree with the edition rule, and the visual pass is clean. Parapets are recorded as an observation under the coordinator's harmonisation run.",
-      "it": "I ponti comuni di Castello nel 1863 circa superano la riverifica: tutti i 72 attributi campionati dei 8 ponti del campione disegnati in questa edizione risalgono alle loro piante e ai loro documenti, sospensioni e conteggi concordano con la regola delle edizioni e la verifica visiva è corretta. I parapetti sono registrati come osservazione nella fase di armonizzazione del coordinatore."
+      "en": "Castello's ordinary bridges in c. 1863 pass the re-check of the fixed features under the 2% rule: 1 of 117 re-checked attributes (0.8%) fail, castello-ponte-de-la-porta-monumentale (form · parapets), which the builder fixes without a further re-check. Holds, counts, restricted wording and the visual pass are clean.",
+      "it": "I ponti comuni di Castello nel 1863 circa superano la riverifica degli elementi corretti secondo la regola del 2%: 1 attributo riverificato su 117 (0,8%) non è corretto, castello-ponte-de-la-porta-monumentale (forma · parapetti), che il costruttore corregge senza ulteriore riverifica. Sospensioni, conteggi, formulazione riservata e verifica visiva sono corretti."
     },
     "record": "/reviews/district-audits/castello-c1863-independent-recheck-2026-12-11-bridges.json"
-  }
+  },
+  "rechecks": [
+    {
+      "run": "castello-giudecca-bridges-fix-recheck@5fa45d07a96e78db97bf19c4dfc6a0792e9b4af3",
+      "date": "2026-12-12",
+      "reviewer": "Independent bridge recheck · Castello",
+      "reviewedHead": "5fa45d07a96e78db97bf19c4dfc6a0792e9b4af3",
+      "previousHead": "36a7b10a072814fd6b44f1dd50e121fb615b6e37",
+      "baseRecords": "79544597af24d5a41b2d3a6b085fef1c04b3ef6d",
+      "scope": "The features changed since the earlier review (36a7b10a0): the 18 bridges, the new Palada hold, the reworded hold notes, the parapet forms, the Ponte del Paludo's 1913 hold and the restricted wording. The earlier sample stands.",
+      "method": {
+        "en": "A re-check of the fixed features only, by a Claude agent (claude-opus-5-5) that built none of the bridge layer and signed none of its records, on branch review/bridges-castello-giudecca-recheck from the earlier records (79544597a), reading the data at the PR head 5fa45d07a of origin/bridges-c1729-1997 in a detached worktree. The earlier sample stands; no fresh sample was drawn. Re-checked the 18 bridges the fixes changed in every edition each is drawn in, the new Palada hold, three of the 15 hold notes whose wording changed (Minich, Corte Nova, Sant'Eufemia private), the parapet rule by script over every stone form of both files and the sources of its exceptions, the Ponte del Paludo hold, the restricted wording and the counts through src/bridges-period.js. Read Ughi's plan at full resolution through the Library of Congress IIIF service (ct001653, 0.20 m/px), with a distance-weighted affine fit to the c1729 control points in scripts/surveys/control-points.csv and the basemap water and bridges overlaid, matching each crossing by its canals and quays; read the EPFL 1808 vectors on the full release (downloaded, SHA-256 checked against public/cadastre/source.json) on 1 m grids and as cover shares of each outline; read Paoletti's vol. II (p. 193 and title page), Carlevarijs' plate 63, Canaletto's 1732 view and the cited Conoscere Venezia pages; checked the 1913 dated ground with scripts/shore-tiles.mjs datedGround. Built the app, served it with vite preview on 127.0.0.1 and drove Playwright's headless Chromium (SwiftShader, 1280 × 800) to overhead and oblique close views of the Penini, Priuli and San Provolo in c. 1729 and 1913, and of the riva at the Veneta Marina, logging console errors. A changed bridge counts 9 attributes in each edition that draws it, or should; a changed bridge not drawn in an edition whose seen value or hold changed there counts 1 (date with presence). Ran npm test.",
+        "it": "Una riverifica dei soli elementi corretti, svolta da un agente Claude (claude-opus-5-5) che non ha prodotto alcuna parte dello strato dei ponti né firmato alcuno dei suoi registri, sul ramo review/bridges-castello-giudecca-recheck dai registri precedenti (79544597a), leggendo i dati alla testa della PR 5fa45d07a di origin/bridges-c1729-1997 in un worktree separato. Il campione precedente resta valido; non è stato estratto un nuovo campione. Riverificati i 18 ponti cambiati dalle correzioni in ogni edizione che li disegna, la nuova sospensione della Palada, tre delle 15 note di sospensione riformulate (Minich, Corte Nova, privato di Sant'Eufemia), la regola dei parapetti con uno script su ogni forma in pietra dei due file e le fonti delle sue eccezioni, la sospensione del ponte del Paludo, la formulazione riservata e i conteggi tramite src/bridges-period.js. Letta la pianta di Ughi a piena risoluzione tramite il servizio IIIF della Library of Congress (ct001653, 0,20 m/px), con una trasformazione affine pesata sulla distanza dai punti di controllo c1729 di scripts/surveys/control-points.csv e con acqua e ponti della mappa di base sovrapposti, riconoscendo ogni passaggio dai suoi rii e dalle sue rive; letti i vettori EPFL del 1808 sulla pubblicazione completa (scaricata, SHA-256 confrontato con public/cadastre/source.json) su griglie di 1 m e come quote di copertura di ogni sagoma; letti il vol. II di Paoletti (p. 193 e frontespizio), la tavola 63 di Carlevarijs, la veduta di Canaletto del 1732 e le pagine citate di Conoscere Venezia; verificato il terreno datato del 1913 con datedGround di scripts/shore-tiles.mjs. Compilata l’applicazione, servita con vite preview su 127.0.0.1 e guidato Chromium headless di Playwright (SwiftShader, 1280 × 800) a viste ravvicinate dall’alto e oblique dei ponti dei Penini, Priuli e San Provolo nel 1729 circa e nel 1913, e della riva alla Veneta Marina, registrando gli errori di console. Un ponte cambiato conta 9 attributi in ogni edizione che lo disegna, o dovrebbe; un ponte cambiato non disegnato in un’edizione in cui il suo valore seen o la sua sospensione è cambiato conta 1 attributo (data con la presenza). Eseguito npm test."
+      },
+      "checked": {
+        "attributes": 117,
+        "attributesFailed": 1,
+        "failureRate": 0.85,
+        "threshold": 2,
+        "bridges": [
+          {
+            "id": "castello-ponte-dei-penini",
+            "drawn": true,
+            "attributes": 9,
+            "evidence": "Ughi (LoC ct001653, full resolution) draws a bar from the wedge between the Rio de la Ca' di Dio and the northern canal across the channel to San Martin, about 20 m east of his bar over the head of the Rio de San Martin, where the Penini lands. On the full EPFL release (SHA-256 144775c7…acc8d) the 1808 street relation/1100 covers 99% of the present outline, and on a 1 m grid it runs as a 2–3 m strip from the wedge across the 1808 canal to the south bank with water on both sides, which is how the vectors draw a bridge. The earlier record's \"the 1808 vectors map water across the channel\" was wrong; one continuous entry from c. 1729 is right. Stone without parapets to 1850, rails 1850–52, iron from 1852 (Neville, confirmed in the cited list).",
+            "italianMatchesEnglish": true,
+            "result": "pass"
+          },
+          {
+            "id": "castello-ponte-de-san-provolo",
+            "drawn": true,
+            "attributes": 9,
+            "evidence": "Presence stands from the earlier sample. Forms are now none 1729–1870 and rails from 1870. The cited list names \"le balaustre del Ponte de San Provolo\" among the Layet foundry's works without a year; Layet's dated works run from the Ponte de la Donna Onesta (1870) to the Ponte Longo (1893), so 1870 is the earliest year it supports, as the reading says. The c. 1863 edition draws no rails, a departure from the 1850 rule that the dated record justifies. The earlier failure is fixed.",
+            "italianMatchesEnglish": true,
+            "result": "pass"
+          },
+          {
+            "id": "castello-ponte-de-l-inferno",
+            "drawn": true,
+            "attributes": 9,
+            "evidence": "Ughi draws two bars across the channel east of the Penini, about 25 m and 39 m beyond it; the present Inferno and Purgatorio lie 32 m and 51 m beyond it, the same spacing at Ughi's local scale of about 0.78 here, so the reading of the first bar as the Inferno holds at medium confidence. The 1808 vectors draw a 2 m street strip across the 1808 canal 1.5 m west of its outline.",
+            "italianMatchesEnglish": true,
+            "result": "pass"
+          },
+          {
+            "id": "castello-ponte-del-purgatorio",
+            "drawn": true,
+            "attributes": 9,
+            "evidence": "The second of Ughi's two bars east of the Penini, read as above at medium confidence. The 1808 vectors draw continuous water across the canal here (see the observation).",
+            "italianMatchesEnglish": true,
+            "result": "pass"
+          },
+          {
+            "id": "castello-ponte-storto-san-martin",
+            "drawn": true,
+            "attributes": 9,
+            "evidence": "Ughi draws a bar across the head of the Rio de San Martin at the basin where it meets the Rio de la Ca' di Dio, about 20 m west of the Penini bar. The reading states that the 1808 vectors show water there (83% of the outline) and why the crossing is carried. The list's \"Ponte Storto (1852) … ponte piano con travi portanti in ghisa\" (Neville) matches the flat iron form from 1852.",
+            "italianMatchesEnglish": true,
+            "result": "pass"
+          },
+          {
+            "id": "castello-ponte-erizzo",
+            "drawn": true,
+            "attributes": 9,
+            "evidence": "Ughi draws a bar across the Rio de San Martin just south of San Martin church (his 'd'), at the end of a street from the west; the 1808 street crosses the canal at the same place, south of the large building, over 74% of the outline.",
+            "italianMatchesEnglish": true,
+            "result": "pass"
+          },
+          {
+            "id": "castello-ponte-del-diavolo-osmarin",
+            "drawn": true,
+            "attributes": 9,
+            "evidence": "Ughi draws a bar across the Rio de San Provolo at the foot of the calle that runs south from his \"Cale dei Preti\"; the 1808 vectors carry the same calle to the canal and across it at the Diavolo (59% of the outline is 1808 street). By the plan's transform the bar lies about 15 m east of the outline, within Ughi's residuals.",
+            "italianMatchesEnglish": true,
+            "result": "pass"
+          },
+          {
+            "id": "castello-ponte-del-remedio",
+            "drawn": true,
+            "attributes": 9,
+            "evidence": "Ughi draws a bar across the canal at the foot of his labelled \"Cale del Remedio\".",
+            "italianMatchesEnglish": true,
+            "result": "pass"
+          },
+          {
+            "id": "castello-ponte-dei-pensieri",
+            "drawn": true,
+            "attributes": 9,
+            "evidence": "Ughi draws a bar across his labelled \"Rio delle Vergini\" at the end of a calle from the south.",
+            "italianMatchesEnglish": true,
+            "result": "pass"
+          },
+          {
+            "id": "castello-ponte-de-la-veneta-marina",
+            "drawn": true,
+            "attributes": 9,
+            "evidence": "Ughi draws the riva across the mouth of the Rio de la Tana as a light block between the rio's hatching and the basin, the mark he uses for the riva bridges (the Ponte de la Ca' di Dio, drawn from c. 1729, has the same mark). Presence passes; see the observation on its outline.",
+            "italianMatchesEnglish": true,
+            "result": "pass"
+          },
+          {
+            "id": "castello-ponte-al-campo-santa-giustina",
+            "drawn": true,
+            "attributes": 9,
+            "evidence": "Ughi draws a crossroads of canals here with no bar on any arm, so seen.c1729 false and the removal of the c. 1729 hold are right; the 1808 date stands. Stone without parapets 1808–1850 and rails from 1850 follow the rule.",
+            "italianMatchesEnglish": true,
+            "result": "pass"
+          },
+          {
+            "id": "castello-ponte-dei-carmini-osmarin",
+            "drawn": true,
+            "attributes": 9,
+            "evidence": "Ughi draws the junction of the canal from San Giovanni Novo with the Rio de San Provolo with no bar, so seen.c1729 false and the removal of the c. 1729 hold are right; the 1808 date stands.",
+            "italianMatchesEnglish": true,
+            "result": "pass"
+          },
+          {
+            "id": "castello-ponte-de-la-porta-monumentale",
+            "drawn": true,
+            "attributes": 9,
+            "evidence": "Paoletti, Il fiore di Venezia, vol. II (Venezia, Tommaso Fontana, 1839, title page read), p. 193, describes \"un ponte di marmo\" joining the Campo dell'Arsenale to the land gate, with \"una balaustrata, sui pilastri della quale sorgono otto statue\": the reading quotes it correctly. The 1808 vectors draw the terrace across the canal as a courtyard. See the failures on its first date and its parapets.",
+            "italianMatchesEnglish": true,
+            "result": "fail: form · parapets"
+          }
+        ],
+        "holds": [],
+        "holdNotesSpotChecked": [
+          {
+            "id": "castello-ponte-minich",
+            "result": "pass",
+            "note": "Only the sentence-initial capital changed; editions 1846–1913, the English and the Italian agree with the entry."
+          },
+          {
+            "id": "castello-ponte-de-la-corte-nova",
+            "result": "pass",
+            "note": "Only the sentence-initial capital changed; editions 1846–1913, the English and the Italian agree with the entry."
+          }
+        ],
+        "parapetRule": {
+          "stoneForms": 171,
+          "followRule": 166,
+          "departures": [
+            {
+              "id": "castello-ponte-de-l-arsenal-o-san-biagio",
+              "form": "1936–null walls",
+              "source": "https://www.conoscerevenezia.it/?p=36488",
+              "result": "supported: \"bande in pietra\", plaque of 1936"
+            },
+            {
+              "id": "castello-ponte-san-domenego",
+              "form": "1937–null walls",
+              "source": "https://www.conoscerevenezia.it/?p=36547",
+              "result": "supported: \"bande in pietra\", \"Costruito nell'anno 1937\""
+            },
+            {
+              "id": "castello-ponte-dei-giardini-riva-dei-partigiani",
+              "form": "1927–null walls",
+              "source": "https://www.conoscerevenezia.it/?p=36557",
+              "result": "supported: \"bande mattoni\", \"Costruito nell'anno 1927\""
+            },
+            {
+              "id": "castello-ponte-de-la-porta-monumentale",
+              "form": "1839–null walls",
+              "source": "Paoletti 1839, p. 193",
+              "result": "not supported: see the failure"
+            },
+            {
+              "id": "castello-ponte-de-san-provolo",
+              "form": "1729–1870 none, 1870–null rails",
+              "source": "https://www.conoscerevenezia.it/?p=118890",
+              "result": "supported: Layet's dated works run 1870–1893; the balustrades are undated"
+            }
+          ],
+          "note": "Every stone form was tested against the rule (none for a span ending by 1850, rails for one starting from 1850). The run changed the forms of 110 bridges (95 in Castello, 15 on the Giudecca), now 198 forms."
+        },
+        "counts": {
+          "byEdition": {
+            "c1729": 62,
+            "1846": 74,
+            "c1863": 75,
+            "c1886": 76,
+            "1913": 76,
+            "1997": 101
+          },
+          "entries": 101,
+          "holds": 26,
+          "agrees": true,
+          "note": "Recounted through standsIn and periodBridgeYears in src/bridges-period.js; equal to the note's counts table and the dataset summary. The gap entry's 24 not-confirmed crossings in 1846–1913 also agree."
+        },
+        "restricted": {
+          "result": "pass",
+          "note": "The gap entry bridges-castello-napoleonic-originals no longer names the crossings; it and the restricted dataset summary give only that three of ten checked crossings disagree with the 1808 vectors. Neither area file names an ASVe sheet or carries a reading from one (the only \"sheets\" are Ughi's paper sheets at the Arsenale gate), and no file under src/ imports the sheet checks; src/bridges-period.js imports only the seven area files."
+        },
+        "italian": "Every re-checked reading, grade reason and hold note says the same in Italian as in English."
+      },
+      "resolved": [],
+      "failures": [
+        {
+          "feature": [
+            "castello-ponte-de-la-porta-monumentale"
+          ],
+          "basemapFeature": 5560193202,
+          "edition": "c1863",
+          "attribute": "form · parapets",
+          "found": "Form 1839–null: stone, flat, walls (C), source Paoletti (1839): \"drawn in stone with stone parapets\".",
+          "cause": {
+            "en": "Paoletti writes \"una balaustrata, sui pilastri della quale sorgono otto statue\", which names the pillars and the statues, not a stone wall. The dated views show the parapet: Carlevarijs (1703, plate 63) and Canaletto (1732) draw wrought-iron railings between the statue pillars, and the terrace keeps an iron railing between its pillars today. \"walls\", a stone wall with a coping, is not what any dated record shows, so this exception to the parapet rule rests on a misreading.",
+            "it": "Paoletti scrive «una balaustrata, sui pilastri della quale sorgono otto statue», che nomina i pilastri e le statue, non un muro di pietra. Le vedute datate mostrano il parapetto: Carlevarijs (1703, tavola 63) e Canaletto (1732) disegnano ringhiere in ferro battuto tra i pilastri delle statue, e la terrazza conserva oggi una ringhiera in ferro tra i pilastri. «walls», un muro di pietra con copertina, non è ciò che mostra alcun documento datato, per cui questa eccezione alla regola dei parapetti poggia su una lettura errata."
+          },
+          "fix": {
+            "en": "Draw rails (the iron railing between the pillars), citing Carlevarijs' plate 63, or keep walls only with a dated record of a stone parapet.",
+            "it": "Disegnare ringhiere (la ringhiera in ferro tra i pilastri), citando la tavola 63 di Carlevarijs, oppure mantenere i muri solo con un documento datato di un parapetto in pietra."
+          },
+          "evidence": [
+            "https://archive.org/details/gri_33125008240109/page/n132/mode/1up",
+            "https://commons.wikimedia.org/wiki/File:View_of_the_entrance_to_the_Arsenal_by_Canaletto,_1732.jpg",
+            "https://archive.org/download/ilfioredivenezia02paol_0/page/n276.jpg"
+          ]
+        }
+      ],
+      "observations": [
+        {
+          "feature": "castello-ponte-del-purgatorio (1808)",
+          "blocking": false,
+          "en": "The 1808 vectors draw continuous water across the canal at the Purgatorio (no street strip; the outline lies on 1808 building and fondamenta), while they draw strips across it at the Penini and the Inferno and the terrace across it at the land gate. The Storto's reading states its 1808 water and why the crossing is carried; the Purgatorio's should say the same.",
+          "it": "I vettori del 1808 disegnano acqua continua attraverso il rio al Purgatorio (nessuna striscia stradale; la sagoma cade su edifici e fondamenta del 1808), mentre disegnano strisce attraverso di esso ai Penini e all’Inferno e la terrazza alla porta di terra. La lettura del ponte Storto dichiara l’acqua del 1808 e perché il passaggio è mantenuto; quella del Purgatorio dovrebbe dire lo stesso."
+        },
+        {
+          "feature": "castello-ponte-de-la-veneta-marina, castello-ponte-de-l-arsenal-o-san-biagio (outlines)",
+          "blocking": false,
+          "en": "The 1808 vectors put the whole present outline of both riva bridges over open basin, while the Ca' di Dio outline is 42% 1808 street. Conoscere Venezia (?p=36488) has the Riva dell'Impero of 1936 start at the Veneta Marina bridge, so that bridge was not built out with it, but its 18th-century landings may have stood a few metres inland. The position reasoning \"assuming its landings unchanged since c. 1729\" is unverified there. The atlas's dated ground keeps today's riva line in every edition, so the deck lands on both quays in c. 1729 and 1913 (checked in the app).",
+          "it": "I vettori del 1808 collocano l’intera sagoma attuale di entrambi i ponti di riva nel bacino aperto, mentre la sagoma della Ca' di Dio è al 42% strada del 1808. Conoscere Venezia (?p=36488) fa iniziare la riva dell’Impero del 1936 al ponte de la Veneta Marina, per cui quel ponte non fu costruito con essa, ma i suoi appoggi settecenteschi potevano stare qualche metro più all’interno. Lì la motivazione della posizione «assumendo invariati gli appoggi dal 1729 circa» non è verificata. Il terreno datato dell’atlante mantiene in ogni edizione la linea di riva attuale, per cui l’impalcato poggia su entrambe le rive nel 1729 circa e nel 1913 (verificato nell’applicazione)."
+        },
+        {
+          "feature": "castello-ponte-del-paludo (hold reason)",
+          "blocking": false,
+          "en": "The 1913 hold uses the reason ambiguous, which the note defines for a deck that cannot be told from another; here the cause is a surface that paints ground under the crossing. The note and the gap entry bridges-castello-paludo-parade-ground-surface say so plainly, so the record is honest; a reason for a surface conflict, or not-confirmed, would read more exactly.",
+          "it": "La sospensione del 1913 usa il motivo ambiguous, che la nota definisce per un impalcato che non si distingue da un altro; qui la causa è una superficie che dipinge terreno sotto l’attraversamento. La nota e la voce di lacuna bridges-castello-paludo-parade-ground-surface lo dicono chiaramente, per cui il registro è onesto; un motivo per un conflitto di superficie, o not-confirmed, sarebbe più preciso."
+        },
+        {
+          "feature": "earlier observations",
+          "blocking": false,
+          "en": "The earlier observations are settled as follows. Parapets: the rule is applied (see checked.parapetRule). Position grades: the note's table now says one grade per bridge from its best reading, carried forward on the same outline. Inferno, Purgatorio and Porta Monumentale: the first two are drawn from c. 1729; the third is dated by 1839 (see the failures). Lower-case hold notes: fixed. Restricted gap wording: fixed. Rio della Palada: held. The other earlier observations stand as recorded.",
+          "it": "Le osservazioni precedenti sono risolte così. Parapetti: la regola è applicata (vedi checked.parapetRule). Gradi di posizione: la tabella della nota ora dice un solo grado per ponte, dalla sua lettura migliore, mantenuto sulla stessa sagoma. Inferno, Purgatorio e Porta Monumentale: i primi due sono disegnati dal 1729 circa; il terzo è datato entro il 1839 (vedi le mancanze). Note delle sospensioni in minuscolo: corrette. Formulazione riservata della lacuna: corretta. Rio della Palada: sospeso. Le altre osservazioni precedenti restano come registrate."
+        }
+      ],
+      "visual": {
+        "browser": "Playwright Chromium headless shell 1.65.1, --enable-unsafe-swiftshader --use-angle=swiftshader",
+        "viewport": {
+          "width": 1280,
+          "height": 800
+        },
+        "server": "npm run build at 5fa45d07a, then vite preview on 127.0.0.1",
+        "closeViews": [
+          "/?era=c1729&view=3d&cam=12.348888,45.43487,18.00,0.0,0.0",
+          "/?era=c1729&view=3d&cam=12.348888,45.43487,18.00,45.0,0.0",
+          "/?era=c1729&view=3d&cam=12.319673,45.426737,18.00,0.0,0.0",
+          "/?era=c1729&view=3d&cam=12.319673,45.426737,18.00,45.0,0.0",
+          "/?era=c1729&view=3d&cam=12.342166,45.434953,18.00,0.0,0.0",
+          "/?era=c1729&view=3d&cam=12.342166,45.434953,18.00,45.0,0.0",
+          "/?era=1913&view=3d&cam=12.348888,45.43487,18.00,0.0,0.0",
+          "/?era=1913&view=3d&cam=12.348888,45.43487,18.00,45.0,0.0",
+          "/?era=1913&view=3d&cam=12.319673,45.426737,18.00,0.0,0.0",
+          "/?era=1913&view=3d&cam=12.319673,45.426737,18.00,45.0,0.0",
+          "/?era=1913&view=3d&cam=12.342166,45.434953,18.00,0.0,0.0",
+          "/?era=1913&view=3d&cam=12.342166,45.434953,18.00,45.0,0.0",
+          "/?era=c1729&view=3d&cam=12.35000,45.43230,17.60,0.0,0.0",
+          "/?era=1913&view=3d&cam=12.35000,45.43230,17.60,0.0,0.0"
+        ],
+        "checks": {
+          "decksMeetQuays": true,
+          "archesOverWater": true,
+          "floatingOrDoubled": 0
+        },
+        "errors": 0,
+        "note": "Screenshots kept in the system temp folder, not in the repository. Overhead at zoom 18, the Penini, the Storto and the Inferno each land on both quays of their canals in c. 1729 and 1913; the Priuli lands on the open ground west of the Rio de San Biagio and the south quay; San Provolo shows no rails in c. 1729 and rails in 1913. No deck is over land, floating or drawn twice. No console errors in 14 views."
+      },
+      "sources": [
+        "research/notes/city/bridges-1729-1997.md",
+        "research/data/period-city/bridges-1729-1997/castello.json",
+        "research/data/period-city/bridges-1729-1997/giudecca.json",
+        "research/directory/gaps/bridges-1729-1997-castello-giudecca.json",
+        "research/directory/datasets/bridges-1729-1997-castello-giudecca.json",
+        "research/notes/districts/arsenale-crossings.md",
+        "research/data/period-city/events.json",
+        "scripts/surveys/control-points.csv",
+        "scripts/shore-tiles.mjs",
+        "src/bridges-period.js",
+        "public/cadastre/source.json",
+        "https://tile.loc.gov/image-services/iiif/service:gmd:gmd6:g6714:g6714v:ct001653/info.json",
+        "https://raw.githubusercontent.com/epfl-timemachine/venice-1808-landregister/15dafe2f9d72bbcc4b6bec59f54ea1b95fa5c717/venice_1808_landregister_geometries.geojson",
+        "https://archive.org/download/ilfioredivenezia02paol_0/page/n276.jpg",
+        "https://archive.org/download/ilfioredivenezia02paol_0/page/n6.jpg",
+        "https://archive.org/details/gri_33125008240109/page/n132/mode/1up",
+        "https://commons.wikimedia.org/wiki/File:View_of_the_entrance_to_the_Arsenal_by_Canaletto,_1732.jpg",
+        "https://www.conoscerevenezia.it/?p=118890",
+        "https://www.conoscerevenezia.it/?p=36488",
+        "https://www.conoscerevenezia.it/?p=36547",
+        "https://www.conoscerevenezia.it/?p=36557",
+        "https://www.conoscerevenezia.it/?p=36418"
+      ],
+      "note": {
+        "en": "Castello's ordinary bridges in c. 1863 pass the re-check of the fixed features under the 2% rule: 1 of 117 re-checked attributes (0.8%) fail, castello-ponte-de-la-porta-monumentale (form · parapets), which the builder fixes without a further re-check. Holds, counts, restricted wording and the visual pass are clean.",
+        "it": "I ponti comuni di Castello nel 1863 circa superano la riverifica degli elementi corretti secondo la regola del 2%: 1 attributo riverificato su 117 (0,8%) non è corretto, castello-ponte-de-la-porta-monumentale (forma · parapetti), che il costruttore corregge senza ulteriore riverifica. Sospensioni, conteggi, formulazione riservata e verifica visiva sono corretti."
+      }
+    }
+  ]
 }
