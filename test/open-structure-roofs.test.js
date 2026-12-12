@@ -66,8 +66,11 @@ test('the stone Rialto cites its span readings and dated roof depictions', () =>
     assert.doesNotMatch(note.en, /timber/, era)
     assert.match(note.en, /Rondelet.*28\.83 m.*38\.44 m/, era)
     assert.ok(attributes.footprint.sourceIds.includes('rialto-rondelet-1841'), era)
-    // Between the end piers the bridge matches Rondelet, but its end flights descend 1.9 m further than
-    // Tav. IV's and its San Marco approaches miss Tav. III, so footprint and height stay C in every edition.
+    // The San Marco approaches depart from Tav. III, and the water datum remains an estimate.
+    if (era === 'today') {
+      assert.match(note.en, /14 risers/)
+      assert.match(note.it, /14 alzate/)
+    }
     assert.equal(attributes.footprint.grade, 'C', era)
     assert.equal(attributes.height.grade, 'C', era)
     if (era !== '1846') assert.ok(attributes.footprint.sourceIds.includes('rialto-span-itwiki'), era)

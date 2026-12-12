@@ -20,7 +20,7 @@ import { lidoEvidence } from './lido-evidence.js'
 export { reviewStages } from './area-review.js'
 import { addReference, bilingual as bi, evidenceSources } from './evidence-sources.js'
 import sanPoloMarket from '../research/data/san-polo-market-c1729.json' with { type: 'json' }
-import { sites, siteEvidence, positionSources, placeEvents, editionPlaceEvents, detailedSiteIds, campanile1886Photo, campanile1886Note, sanStaeRebuilt } from './evidence-landmarks.js'
+import { sites, siteEvidence, rialtoToday, positionSources, placeEvents, editionPlaceEvents, detailedSiteIds, campanile1886Photo, campanile1886Note, sanStaeRebuilt } from './evidence-landmarks.js'
 import { revisions as cityRevisions, modeledVolumes } from './evidence-revisions.js'
 import { campanile1913Dimensions, landmarkDepictions, landmarkResearch, salute1913DrumEvidence, saluteTodayDrumEvidence } from './landmark-references.js'
 import { giudecca1997FeatureIds, giudeccaEvidence } from './giudecca-evidence.js'
@@ -405,8 +405,9 @@ function editionEvidence(eraId, id) {
     const visualIds = current.extra.length ? current.extra : [eraId, positionSources[id]]
     const sourceIds = [...new Set([positionSources[id], ...visualIds, ...dateIds])]
     const fondaco1913 = id === 'fondaco-dei-tedeschi' && eraId === '1913' ? fondaco1913Evidence : undefined
+    const bridge = id === 'ponte-di-rialto' && eraId === 'today' ? rialtoToday : undefined
     const record = entry(id, site.area, current.state, frontage?.title ?? current.label,
-      current.grades, sourceIds, fondaco1913?.note ?? current.note ?? site.gap, events)
+      current.grades, sourceIds, fondaco1913?.note ?? bridge ?? current.note ?? site.gap, events)
     record.attributes.position.sourceIds = [positionSources[id], eraId]
     record.attributes.footprint.sourceIds = [...new Set([positionSources[id], ...visualIds])]
     record.attributes.date.sourceIds = dateIds
