@@ -7,6 +7,7 @@ import test from 'node:test'
 import { gunzipSync } from 'node:zlib'
 import { Mesh, Raycaster, Vector3 } from 'three'
 import { evidenceSources, featureEvidence } from '../src/city-evidence.js'
+import { islandSurfaceRevisions } from '../src/island-evidence.js'
 import { landmarkDefinitions } from '../src/city-landmarks.js'
 import { curvedFrontPorts } from '../src/sant-andrea-fort.js'
 import { insideRing, tileFeatures } from './support/tile-walls.js'
@@ -68,6 +69,61 @@ test('1500 and c. 1729 mark the documented buildings with locators, and the seaw
   assert.match(featureEvidence('1846', shore).note.en, /reserve all rights/)
   // The tower stands as a locator in 1500, not as a model.
   assert.deepEqual(drawn('1500'), [])
+})
+
+/** An input surface of an edition. @param {string} era @param {string} id */
+const surfaceOf = (era, id) => input.editions[era].surfaces.find((/** @type {any} */ surface) => surface.id === id)
+/** A ring's area in square metres, in the bake's metric frame. @param {number[][]} ring */
+const ringArea = ring => Math.abs(ring.slice(1).reduce((sum, [x, y], k) => sum + (ring[k][0] - 12.33) * 78100 * (y - 45.43) * 111100 - (x - 12.33) * 78100 * (ring[k][1] - 45.43) * 111100, 0)) / 2
+
+test('the Certosa breakwater is water until 1913 and in c. 1600, cut from the flats, and an open question in 1997', () => {
+  const breakwater = area.find((/** @type {any} */ { properties }) => properties.name === 'La Certosa, breakwater').geometry.coordinates[0]
+  // Points across the breakwater's arms, each midway between an outer and an inner vertex of its outline.
+  const across = [[12.3674216, 45.4371474], [12.3696424, 45.4389645], [12.3728188, 45.4382343]]
+  for (const point of across) assert.ok(insideRing(/** @type {[number, number]} */ (point), breakwater), String(point))
+  for (const era of ['1500', 'c1729', '1846', 'c1863', 'c1886', '1913']) {
+    const water = surfaceOf(era, 'certosa-breakwater')
+    assert.equal(water?.kind, 'water', era)
+    assert.deepEqual(water.geometry.coordinates, [breakwater], era)
+    assert.equal(Object.values(water.grades).join(''), 'CDNNCD', era)
+    const flats = surfaceOf(era, 'certosa-marina-flats').geometry.coordinates[0]
+    for (const point of across) assert.ok(!insideRing(/** @type {[number, number]} */ (point), flats), `${era} ${point}`)
+    assert.ok(Math.abs(ringArea(flats) + ringArea(breakwater) - 174654) < 50, era)
+  }
+  // c. 1600 is built back from c. 1729 and draws its surfaces, as the reader does from the baked copy of the input;
+  // 1997 keeps today's breakwater as a placeholder.
+  const { inputEditions } = islandSurfaceRevisions({ 'sant-erasmo': input })['sant-erasmo-certosa-breakwater']
+  for (const era of ['1500', 'c1600', 'c1729', '1846', 'c1863', 'c1886', '1913', '1997']) {
+    assert.equal(inputEditions.includes(era), era !== '1997', era)
+  }
+  const placeholder = surfaceOf('1997', 'certosa-marina-flats')
+  for (const point of across) assert.ok(insideRing(/** @type {[number, number]} */ (point), placeholder.geometry.coordinates[0]))
+  assert.match(placeholder.note.en, /17 September 1997 is open.*20_516/)
+  assert.match(placeholder.note.it, /17 settembre 1997 è una questione aperta.*20_516/)
+})
+
+test('in 1500 the Sant’Andrea islet is land only at the keep, not on the fort’s trace', () => {
+  const islet = area.find((/** @type {any} */ { properties }) => properties.name === 'Sant’Andrea').geometry.coordinates[0]
+  const keep = surfaceOf('1500', 'sant-andrea-keep-ground')
+  const water = surfaceOf('1500', 'sant-andrea-islet-water')
+  assert.equal(keep?.kind, 'land')
+  assert.equal(water?.kind, 'water')
+  assert.equal(Object.values(keep.grades).join(''), 'CDNNCC')
+  assert.equal(water.geometry.coordinates.length, 1)
+  // The water lies on today's islet and covers all of it but the keep, which holds the tower's locator.
+  const [ring] = water.geometry.coordinates
+  for (const point of ring) assert.ok(insideRing(point, islet) || edge(point, islet) < 0.1, String(point))
+  assert.ok(ringArea(keep.geometry.coordinates[0]) < 0.03 * ringArea(islet))
+  assert.ok(Math.abs(ringArea(ring) + ringArea(keep.geometry.coordinates[0]) - ringArea(islet)) < 5)
+  // The tower's locator is centred on the keep.
+  const tower = /** @type {[number, number]} */ ([12.381692, 45.434325])
+  assert.deepEqual(surfaceOf('1500', 'sant-andrea-tower').geometry.coordinates[0][4], [tower[0], 45.434415])
+  assert.ok(insideRing(tower, keep.geometry.coordinates[0]) && !insideRing(tower, ring))
+  // A point in each wing's surveyed outline (ways 959080482 and 959080483), which the model draws from c. 1729, lies
+  // in the water in 1500.
+  assert.ok(insideRing([12.3822752, 45.4351296], ring) && insideRing([12.380615, 45.4340079], ring))
+  assert.match(keep.note.en, /not known/)
+  assert.match(water.note.it, /non è nota/)
 })
 
 test('no ordinary building stands before Today, and the named structures stand from the editions their sources support', () => {
@@ -183,6 +239,16 @@ test('every site carries six grades without D, and registered sources, in each e
   }
   assert.equal(featureEvidence('today', 'forte-sant-andrea').attributes.footprint.grade, 'B')
   assert.equal(featureEvidence('1846', 'torre-massimiliana').attributes.roof.grade, 'C')
+})
+
+test('the Torre Massimiliana’s roof row carries its 1997 record to each edition that draws it', () => {
+  const roof = (/** @type {string} */ era) => featureEvidence(era, 'torre-massimiliana').attributes.roof.note
+  assert.match(roof('1846').en, /under its dome\. Carried back to 1846, C\.$/)
+  assert.match(roof('c1886').en, /Carried back to c\. 1886, C\.$/)
+  assert.match(roof('c1863').it, /Riportato al 1863 circa, C\.$/)
+  assert.match(roof('1997').en, /under its dome\. C\.$/)
+  assert.match(roof('today').en, /Carried forward to Today, C\.$/)
+  assert.match(roof('today').it, /Riportato a oggi, C\.$/)
 })
 
 test('the named structures take the forms their 1997 records describe', () => {

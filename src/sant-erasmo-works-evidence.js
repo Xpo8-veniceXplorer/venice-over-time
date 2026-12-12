@@ -35,6 +35,10 @@ const surveyed = bi(' A surveyed outline, B as for the islands’ Today outlines
 const footprint = (eraId, sourceIds, note) => eraId === 'today'
   ? row('B', sourceIds, bi(note.en + surveyed.en, note.it + surveyed.it))
   : row('C', sourceIds, bi(note.en + carried.en, note.it + carried.it))
+/** How a 1997 record reaches an edition: carried back before 1997 and forward to Today. @param {string} eraId */
+const fromRecord = eraId => eraId === '1997' ? bi(' C.', ' C.')
+  : eraId === 'today' ? bi(' Carried forward to Today, C.', ' Riportato a oggi, C.')
+    : bi(` Carried back to ${eraId.replace(/^c/, 'c. ')}, C.`, ` Riportato al ${eraId.replace(/^c(\d+)$/, '$1 circa')}, C.`)
 
 /** @type {Record<string, (eraId: string) => { label: { en: string, it: string }, note: { en: string, it: string }, attributes: Record<string, { grade: string, sourceIds: string[], note: { en: string, it: string } }> }>} */
 const records = {
@@ -73,8 +77,8 @@ const records = {
           'La sagoma circolare misura circa 28 m; Wikipedia indica una base poligonale di 25 m. La scheda regionale colloca la scala a chiocciola in un pozzo tangente al muro, dentro una torretta in muratura: la torretta, larga 3 m, è posta dove la sagoma si allarga sul lato ovest, perché la scheda non dice dove stia.')),
         height: row('C', [record, wiki], bi('The regional record and Wikipedia give two storeys; no height is measured. The drum is drawn 9 m high, two storeys of 4.5 m, the earth bank round the platform 0.8 m above it, and the stair turret 11 m to the foot of its 1 m dome: estimates, C.',
           'La scheda regionale e Wikipedia indicano due piani; nessuna altezza è misurata. Il tamburo è alto 9 m, due piani di 4,5 m, il terrapieno attorno alla piattaforma 0,8 m più su e la torretta della scala 11 m fino all’imposta della cupoletta di 1 m: stime, C.')),
-        roof: row('C', [record], bi('The regional record of 1997 describes rampant barrel vaults in masonry under a cover of earth and grass, the platform where the guns turned on a rail, and a small dome over the stair turret. The vaults are hidden, so the top is drawn as grassed earth within a low earth bank, and the turret under its dome. Carried back to 1846, C.',
-          'La scheda regionale del 1997 descrive volte a botte rampanti in muratura sotto una copertura di terra ed erba, la piattaforma dove i cannoni giravano su rotaia, e una cupoletta sulla torretta della scala. Le volte non si vedono, perciò la sommità è disegnata come terra erbosa dentro un basso terrapieno, e la torretta sotto la sua cupoletta. Riportato al 1846, C.')),
+        roof: row('C', [record], bi(`The regional record of 1997 describes rampant barrel vaults in masonry under a cover of earth and grass, the platform where the guns turned on a rail, and a small dome over the stair turret. The vaults are hidden, so the top is drawn as grassed earth within a low earth bank, and the turret under its dome.${fromRecord(eraId).en}`,
+          `La scheda regionale del 1997 descrive volte a botte rampanti in muratura sotto una copertura di terra ed erba, la piattaforma dove i cannoni giravano su rotaia, e una cupoletta sulla torretta della scala. Le volte non si vedono, perciò la sommità è disegnata come terra erbosa dentro un basso terrapieno, e la torretta sotto la sua cupoletta.${fromRecord(eraId).it}`)),
         appearance: row('C', [record, forti], bi('Brick and Istrian stone, as the regional record gives the walls: a brick drum with a stone band at the platform. The record’s gun ports and arched window frames on the first floor are not drawn, since their number is not recorded. The grassed top takes a turf green, as no period material covers earth and grass. C.',
           'Laterizio e pietra d’Istria, come la scheda regionale indica i muri: un tamburo in laterizio con una fascia di pietra alla piattaforma. Le cannoniere e le cornici di finestre ad arco del primo piano della scheda non sono disegnate, perché il loro numero non è registrato. La sommità erbosa ha un verde prato, perché nessun materiale d’epoca copre terra ed erba. C.')),
         date: row('C', [wiki, record, forti], bi('Built in 1843–44 inside the French fort of 1811–14 (regional record, Wikipedia, F’Orti). The sources agree but none is a primary record, so C.',
