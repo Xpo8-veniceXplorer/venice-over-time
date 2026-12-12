@@ -1,0 +1,638 @@
+{
+  "area": "minor-islands",
+  "edition": "today",
+  "key": "minor-islands/today",
+  "stage": "independent",
+  "status": "passed",
+  "reviewer": "Independent final review · Minor islands (Claude Opus 5.5)",
+  "date": "2026-12-12",
+  "note": {
+    "en": "Passed. None of the 96 checked attributes fails. The 12 sampled walls match the 2012 and 2024 orthophotos at their stated grades, and the two bell towers, San Lazzaro’s church and its monastery carry C or better with their reasons.",
+    "it": "Approvato. Nessuno dei 96 attributi verificati fallisce. I 12 muri campionati corrispondono alle ortofoto del 2012 e del 2024 ai gradi dichiarati, e i due campanili, la chiesa di San Lazzaro e il suo monastero hanno grado C o migliore con le loro ragioni."
+  },
+  "record": "/reviews/district-audits/minor-islands-today-independent.json",
+  "reviewedHead": "adf427dcb53ecbbfe84df50d80750e6cc2eb82f6",
+  "bakedHead": "8ec876fa0886535b861bd61f6c371e60a778aaaa",
+  "method": {
+    "en": "One independent pass on the pinned head adf427dcb, after the last re-bake of the tiles and roofscape at 8ec876fa0. Decoded the published z16 wall tiles at slot 7, kept the features with island_area minor-islands and deduplicated them by building_id. Drew the first 12 of the 173 ordinary walls in the SHA-256 order of auditPlan in scripts/evidence-audit.mjs, run minor-islands/today/adf427dcb. Checked every landmark model, dated surface and island ground the edition draws in the area against the register, the event list and the cited sources, and read each card through featureEvidence and the reader’s featureCard in English and Italian. Compared wall outlines and base-map water with the national orthophotos of 1994, 2000, 2006 and 2012 and the regional AGEA orthophoto of 2024. Viewed the fixed overview, crossing and three landmark orbits, with close views, in a local production build in headless Chromium.",
+    "it": "Un solo passaggio indipendente sulla revisione fissata adf427dcb, dopo l’ultima rigenerazione dei tasselli e dei tetti a 8ec876fa0. Sono stati decodificati i tasselli murari z16 pubblicati alla posizione 7, tenuti gli elementi con island_area minor-islands ed eliminati i duplicati per building_id. Sono stati estratti i primi 12 dei 173 muri ordinari nell’ordine SHA-256 di auditPlan in scripts/evidence-audit.mjs, esecuzione minor-islands/today/adf427dcb. Ogni modello di monumento, superficie datata e terreno insulare che l’edizione disegna nell’area è stato verificato su registro, elenco degli eventi e fonti citate, e ogni scheda è stata letta con featureEvidence e con featureCard del lettore in inglese e in italiano. Sagome dei muri e acque della base sono state confrontate con le ortofoto nazionali del 1994, 2000, 2006 e 2012 e con l’ortofoto regionale AGEA del 2024. Le viste fisse d’insieme, di attraversamento e le tre orbite del monumento, con viste ravvicinate, sono state esaminate nella build di produzione locale con Chromium headless."
+  },
+  "sample": {
+    "run": "minor-islands/today/adf427dcb",
+    "population": 173,
+    "ordinary": [
+      "island-osm-way-1329672667",
+      "island-osm-way-176651589",
+      "island-ctrn-68555750-8161-4729-b9c9-2e2948cc625e",
+      "island-ctrn-01445abb-3cc7-4997-b86f-a16651e101e6",
+      "island-ctrn-e1212def-aa7d-4991-8616-1614bac08a8c",
+      "island-ctrn-2caf3281-60df-48b6-8a90-f7b3a5b945ce",
+      "island-osm-way-1322477576",
+      "island-ctrn-19f38ec3-c01c-47f5-b5f7-9e5e4a2fc6bf",
+      "island-ctrn-4cf1b191-f633-49a5-a769-a4a3a582b8f5",
+      "island-ctrn-33f64d24-23e4-4957-b3f6-5d333a844288",
+      "island-ctrn-0442472b-94d4-48f6-9954-180e799b5d11",
+      "island-ctrn-4e6393b9-71c3-4134-a83e-89ed1e56203a"
+    ],
+    "inventoryComplete": true,
+    "mandatory": [
+      "poveglia-campanile",
+      "san-lazzaro-campanile",
+      "san-lazzaro-church"
+    ]
+  },
+  "audit": {
+    "attributesChecked": 96,
+    "failed": 0,
+    "failureRate": 0.0,
+    "threshold": 0.02,
+    "countMethod": {
+      "en": "Six attributes for each sampled wall, landmark model, detailed-site wall and dated surface the edition draws, and one date attribute for each island ground or base-map water feature checked against its making. Event decisions are checked through the features they govern and are not counted again.",
+      "it": "Sei attributi per ogni muro campionato, modello di monumento, muro del sito di dettaglio e superficie datata che l’edizione disegna, e un attributo di data per ogni terreno insulare o acqua della base verificato rispetto alla sua formazione. Le decisioni sugli eventi sono verificate attraverso gli elementi che governano e non sono contate di nuovo."
+    },
+    "ordinaryAttributesChecked": 72,
+    "ordinaryAttributeFailures": 0,
+    "ordinaryWalls": [
+      {
+        "draw": 1,
+        "id": "island-osm-way-1329672667",
+        "island": "Campalto",
+        "height": 9.3,
+        "heightMethod": "storey-rule",
+        "facadeType": "casa",
+        "grades": {
+          "position": "C",
+          "footprint": "B",
+          "height": "D",
+          "roof": "C",
+          "appearance": "C",
+          "date": "C"
+        },
+        "check": {
+          "en": "A small building on Campalto with a pale roof in 2012 and a rusted roof in 2024. Footprint B from OpenStreetMap, height D from the storey rule.",
+          "it": "Un piccolo edificio a Campalto con tetto chiaro nel 2012 e tetto arrugginito nel 2024. Pianta B da OpenStreetMap, altezza D dalla regola dei piani."
+        },
+        "verdict": "pass"
+      },
+      {
+        "draw": 2,
+        "id": "island-osm-way-176651589",
+        "island": "Santa Cristina",
+        "height": 2.76,
+        "heightMethod": "lagoon-type-median",
+        "facadeType": "pavilion",
+        "grades": {
+          "position": "C",
+          "footprint": "B",
+          "height": "D",
+          "roof": "C",
+          "appearance": "C",
+          "date": "C"
+        },
+        "check": {
+          "en": "A small structure over the channel at Santa Cristina’s sluice, shown in 2012 and 2024.",
+          "it": "Una piccola struttura sul canale alla chiusa di Santa Cristina, visibile nel 2012 e nel 2024."
+        },
+        "verdict": "pass"
+      },
+      {
+        "draw": 3,
+        "id": "island-ctrn-68555750-8161-4729-b9c9-2e2948cc625e",
+        "island": "San Giacomo in Paludo",
+        "height": 12.4,
+        "heightMethod": "storey-rule",
+        "facadeType": "casa",
+        "grades": {
+          "position": "C",
+          "footprint": "B",
+          "height": "D",
+          "roof": "C",
+          "appearance": "C",
+          "date": "C"
+        },
+        "check": {
+          "en": "A range on the north quay of San Giacomo in Paludo under a new tiled roof in 2024.",
+          "it": "Un corpo sulla riva nord di San Giacomo in Paludo sotto un nuovo tetto in coppi nel 2024."
+        },
+        "verdict": "pass"
+      },
+      {
+        "draw": 4,
+        "id": "island-ctrn-01445abb-3cc7-4997-b86f-a16651e101e6",
+        "island": "San Giacomo in Paludo",
+        "height": 9.3,
+        "heightMethod": "storey-rule",
+        "facadeType": "casa",
+        "grades": {
+          "position": "C",
+          "footprint": "B",
+          "height": "D",
+          "roof": "C",
+          "appearance": "C",
+          "date": "C"
+        },
+        "check": {
+          "en": "A long range on the north shore of San Giacomo in Paludo, roofed in 2024.",
+          "it": "Un lungo corpo sulla riva nord di San Giacomo in Paludo, coperto nel 2024."
+        },
+        "verdict": "pass"
+      },
+      {
+        "draw": 5,
+        "id": "island-ctrn-e1212def-aa7d-4991-8616-1614bac08a8c",
+        "island": "Sacca Sessola",
+        "height": 9.3,
+        "heightMethod": "storey-rule",
+        "facadeType": "casa",
+        "grades": {
+          "position": "C",
+          "footprint": "B",
+          "height": "D",
+          "roof": "C",
+          "appearance": "C",
+          "date": "C"
+        },
+        "check": {
+          "en": "The apsed building at the end of Sacca Sessola’s north path, shown in 2012.",
+          "it": "L’edificio absidato in fondo al viale nord di Sacca Sessola, visibile nel 2012."
+        },
+        "verdict": "pass"
+      },
+      {
+        "draw": 6,
+        "id": "island-ctrn-2caf3281-60df-48b6-8a90-f7b3a5b945ce",
+        "island": "Isola Nuova delle Tresse",
+        "height": 12.4,
+        "heightMethod": "storey-rule",
+        "facadeType": "casa",
+        "grades": {
+          "position": "C",
+          "footprint": "B",
+          "height": "D",
+          "roof": "C",
+          "appearance": "D",
+          "date": "C"
+        },
+        "check": {
+          "en": "A works building on Isola Nuova delle Tresse, roofed in 2012 and 2024. Height D from the storey rule.",
+          "it": "Un edificio di servizio sull’Isola Nuova delle Tresse, coperto nel 2012 e nel 2024. Altezza D dalla regola dei piani."
+        },
+        "verdict": "pass"
+      },
+      {
+        "draw": 7,
+        "id": "island-osm-way-1322477576",
+        "island": "Sant’Angelo della Polvere",
+        "height": 2.76,
+        "heightMethod": "lagoon-type-median",
+        "facadeType": "pavilion",
+        "grades": {
+          "position": "C",
+          "footprint": "B",
+          "height": "D",
+          "roof": "C",
+          "appearance": "C",
+          "date": "C"
+        },
+        "check": {
+          "en": "A small structure in the vegetation of Sant’Angelo della Polvere, shown in 2024.",
+          "it": "Una piccola struttura nella vegetazione di Sant’Angelo della Polvere, visibile nel 2024."
+        },
+        "verdict": "pass"
+      },
+      {
+        "draw": 8,
+        "id": "island-ctrn-19f38ec3-c01c-47f5-b5f7-9e5e4a2fc6bf",
+        "island": "San Servolo",
+        "height": 9.3,
+        "heightMethod": "storey-rule",
+        "facadeType": "casa",
+        "grades": {
+          "position": "C",
+          "footprint": "B",
+          "height": "D",
+          "roof": "C",
+          "appearance": "D",
+          "date": "C"
+        },
+        "check": {
+          "en": "A long narrow covered structure on San Servolo’s east quay, shown in 2012 and 2024. Height D from the storey rule.",
+          "it": "Una lunga struttura coperta e stretta sulla riva est di San Servolo, visibile nel 2012 e nel 2024. Altezza D dalla regola dei piani."
+        },
+        "verdict": "pass"
+      },
+      {
+        "draw": 9,
+        "id": "island-ctrn-4cf1b191-f633-49a5-a769-a4a3a582b8f5",
+        "island": "Campalto",
+        "height": 9.3,
+        "heightMethod": "storey-rule",
+        "facadeType": "casa",
+        "grades": {
+          "position": "C",
+          "footprint": "B",
+          "height": "D",
+          "roof": "C",
+          "appearance": "D",
+          "date": "C"
+        },
+        "check": {
+          "en": "A surveyed outline under tree cover on Campalto. The 2010 survey records it and neither image excludes it, so footprint B and date C stand.",
+          "it": "Una sagoma rilevata sotto gli alberi a Campalto. Il rilievo del 2010 la registra e nessuna immagine la esclude, perciò pianta B e data C sono confermate."
+        },
+        "verdict": "pass"
+      },
+      {
+        "draw": 10,
+        "id": "island-ctrn-33f64d24-23e4-4957-b3f6-5d333a844288",
+        "island": "San Servolo",
+        "height": 12.4,
+        "heightMethod": "storey-rule",
+        "facadeType": "casa",
+        "grades": {
+          "position": "C",
+          "footprint": "B",
+          "height": "D",
+          "roof": "C",
+          "appearance": "C",
+          "date": "C"
+        },
+        "check": {
+          "en": "The curved range on San Servolo, roofed in 2012 and 2024.",
+          "it": "Il corpo curvo di San Servolo, coperto nel 2012 e nel 2024."
+        },
+        "verdict": "pass"
+      },
+      {
+        "draw": 11,
+        "id": "island-ctrn-0442472b-94d4-48f6-9954-180e799b5d11",
+        "island": "San Servolo",
+        "height": 7.54,
+        "heightMethod": "lagoon-type-median",
+        "facadeType": "none",
+        "grades": {
+          "position": "C",
+          "footprint": "B",
+          "height": "D",
+          "roof": "C",
+          "appearance": "C",
+          "date": "C"
+        },
+        "check": {
+          "en": "San Servolo’s church, roofed in 2012 and 2024. Its height is the islands’ type median, 7.54 m, graded D.",
+          "it": "La chiesa di San Servolo, coperta nel 2012 e nel 2024. La sua altezza è la mediana del tipo nelle isole, 7,54 m, con grado D."
+        },
+        "verdict": "pass"
+      },
+      {
+        "draw": 12,
+        "id": "island-ctrn-4e6393b9-71c3-4134-a83e-89ed1e56203a",
+        "island": "Lazzaretto Vecchio",
+        "height": 7.68,
+        "heightMethod": "lidar-2008",
+        "facadeType": "casa",
+        "grades": {
+          "position": "C",
+          "footprint": "B",
+          "height": "C",
+          "roof": "C",
+          "appearance": "C",
+          "date": "C"
+        },
+        "check": {
+          "en": "A range on the Lazzaretto Vecchio, roofed in 2012 and 2024. Height C from the 2008 LiDAR.",
+          "it": "Un corpo del Lazzaretto Vecchio, coperto nel 2012 e nel 2024. Altezza C dal LiDAR del 2008."
+        },
+        "verdict": "pass"
+      }
+    ],
+    "landmarkModels": [
+      {
+        "id": "poveglia-campanile",
+        "note": {
+          "en": "The 2024 photograph gives the brick shaft, the pale belfry with one opening a face and the octagonal brick spire; the 2008 LiDAR gives the 35.5 m top. C for every attribute.",
+          "it": "La fotografia del 2024 dà il fusto in mattoni, la cella chiara con un’apertura per lato e la cuspide ottagonale in mattoni; il LiDAR del 2008 dà la sommità di 35,5 m. C per ogni attributo."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "C",
+          "roof": "C",
+          "appearance": "C",
+          "date": "C"
+        },
+        "sourceIds": {
+          "position": [
+            "poveglia-osm-tower",
+            "poveglia-ministry"
+          ],
+          "footprint": [
+            "poveglia-osm-tower",
+            "poveglia-tower-photo-2024"
+          ],
+          "height": [
+            "mase-lidar-2008",
+            "poveglia-ministry",
+            "poveglia-tower-photo-2024"
+          ],
+          "roof": [
+            "poveglia-tower-photo-2024",
+            "poveglia-visentini"
+          ],
+          "appearance": [
+            "poveglia-tower-photo-2024"
+          ],
+          "date": [
+            "poveglia-ministry",
+            "poveglia-visentini"
+          ]
+        },
+        "verdict": "pass"
+      },
+      {
+        "id": "san-lazzaro-campanile",
+        "note": {
+          "en": "The photographs of 2013–2021 give the brick shaft, the pale belfry with three openings a face and the fluted onion; the 2008 LiDAR gives the 34.2 m top. C for every attribute.",
+          "it": "Le fotografie del 2013–2021 danno il fusto in mattoni, la cella chiara con tre aperture per lato e la cipolla scanalata; il LiDAR del 2008 dà la sommità di 34,2 m. C per ogni attributo."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "C",
+          "roof": "C",
+          "appearance": "C",
+          "date": "C"
+        },
+        "sourceIds": {
+          "position": [
+            "san-lazzaro-osm-tower",
+            "san-lazzaro-1847"
+          ],
+          "footprint": [
+            "san-lazzaro-osm-tower",
+            "san-lazzaro-tower-photo-2013",
+            "san-lazzaro-tower-photo-2019",
+            "san-lazzaro-tower-photo-2021"
+          ],
+          "height": [
+            "mase-lidar-2008",
+            "san-lazzaro-tower-photo-2013",
+            "san-lazzaro-tower-photo-2019",
+            "san-lazzaro-tower-photo-2021",
+            "san-lazzaro-1847"
+          ],
+          "roof": [
+            "san-lazzaro-tower-photo-2013",
+            "san-lazzaro-tower-photo-2019",
+            "san-lazzaro-tower-photo-2021",
+            "san-lazzaro-1847"
+          ],
+          "appearance": [
+            "san-lazzaro-tower-photo-2013",
+            "san-lazzaro-tower-photo-2019",
+            "san-lazzaro-tower-photo-2021"
+          ],
+          "date": [
+            "san-lazzaro-1847",
+            "san-lazzaro-visentini",
+            "san-lazzaro-harutyunyan-2022"
+          ]
+        },
+        "verdict": "pass"
+      },
+      {
+        "id": "san-lazzaro-church",
+        "note": {
+          "en": "Today’s outline with the apse of 1899, eaves of 9.3 m and ridge of 11.8 m from the 2008 LiDAR, and the rendered front and pantile roof of the 2021 photograph. C for every attribute.",
+          "it": "La sagoma attuale con l’abside del 1899, gronda di 9,3 m e colmo di 11,8 m dal LiDAR del 2008, e la facciata intonacata e il tetto in coppi della fotografia del 2021. C per ogni attributo."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "C",
+          "roof": "C",
+          "appearance": "C",
+          "date": "C"
+        },
+        "sourceIds": {
+          "position": [
+            "san-lazzaro-osm-church",
+            "san-lazzaro-harutyunyan-2022",
+            "san-lazzaro-orthophoto-1994"
+          ],
+          "footprint": [
+            "san-lazzaro-osm-church",
+            "san-lazzaro-harutyunyan-2022"
+          ],
+          "height": [
+            "mase-lidar-2008"
+          ],
+          "roof": [
+            "san-lazzaro-church-photo-2021",
+            "mase-lidar-2008"
+          ],
+          "appearance": [
+            "san-lazzaro-church-photo-2021"
+          ],
+          "date": [
+            "san-lazzaro-harutyunyan-2022"
+          ]
+        },
+        "verdict": "pass"
+      }
+    ],
+    "namedStockWalls": [
+      {
+        "id": "island-ctrn-c0bd0d24-82ff-4ade-8d3a-cfa1319b9f0b",
+        "height": 7.83,
+        "heightMethod": "lidar-2008",
+        "grades": {
+          "position": "C",
+          "footprint": "B",
+          "height": "C",
+          "roof": "C",
+          "appearance": "C",
+          "date": "C"
+        },
+        "note": {
+          "en": "The Mekhitarist monastery around its cloister, part of the San Lazzaro detailed site: the 2010 survey outline at B and the 2008 LiDAR eaves of 7.83 m at C, roofed in the 2024 orthophoto. No D.",
+          "it": "Il monastero mechitarista attorno al chiostro, parte del sito di dettaglio di San Lazzaro: la sagoma del rilievo del 2010 con grado B e la gronda LiDAR del 2008 di 7,83 m con grado C, coperto nell’ortofoto del 2024. Nessun D."
+        },
+        "verdict": "pass"
+      }
+    ],
+    "datedSurfaces": [],
+    "islandGround": [],
+    "baseWater": [],
+    "eventDecisions": [
+      {
+        "id": "tresse-tipping",
+        "treatment": "drawn",
+        "note": {
+          "en": "The fill stands as land without buildings in 1997 and with its surveyed buildings Today.",
+          "it": "La colmata sta come terra senza edifici nel 1997 e con gli edifici rilevati a Oggi."
+        },
+        "sources": [
+          "https://artificialislands.org/island/isola-nuova-delle-tresse"
+        ]
+      },
+      {
+        "id": "san-lazzaro-1947-fills",
+        "treatment": "drawn",
+        "note": {
+          "en": "The island stands at today’s outline after the fills of 1947–1949.",
+          "it": "L’isola sta al contorno attuale dopo le colmate del 1947–1949."
+        },
+        "sources": [
+          "https://www.athena-publishing.com/series/atssh/ahti-22/articles/166/view"
+        ]
+      }
+    ]
+  },
+  "failures": [],
+  "observations": [
+    {
+      "en": "San Lazzaro’s monastery stands Today at the 2008 LiDAR eaves of 7.83 m, graded C, with footprint B and appearance C, so the detailed site carries no D.",
+      "it": "Il monastero di San Lazzaro sta a Oggi alla gronda LiDAR del 2008 di 7,83 m, con grado C, pianta B e aspetto C, perciò il sito di dettaglio non ha alcun D."
+    },
+    {
+      "en": "The Ottagono Alberoni outline that fails in 1997 also stands Today as a 12.4 m storey-rule house; the 2024 orthophoto shows bare ground inside it. It is outside the Today sample.",
+      "it": "La sagoma dell’Ottagono Alberoni che non supera il 1997 sta anche a Oggi come casa di 12,4 m dalla regola dei piani; l’ortofoto del 2024 vi mostra terreno nudo. È fuori dal campione di Oggi."
+    },
+    {
+      "en": "Nit. Storey-rule and type-median heights stand at D where the 2008 LiDAR covers the island: San Servolo’s main complex at 5.31 m and its church at 7.54 m, and single-storey sheds at 9.3–12.4 m. The grades say so.",
+      "it": "Dettaglio. Altezze dalla regola dei piani e dalla mediana del tipo restano D dove il LiDAR del 2008 copre l’isola: il complesso principale di San Servolo a 5,31 m e la sua chiesa a 7,54 m, e baracche di un piano a 9,3–12,4 m. I gradi lo dichiarano."
+    },
+    {
+      "en": "test/minor-islands.test.js, test/san-michele-islands.test.js and test/island-areas.test.js pass at the reviewed head (14 tests).",
+      "it": "test/minor-islands.test.js, test/san-michele-islands.test.js e test/island-areas.test.js passano alla revisione esaminata (14 test)."
+    }
+  ],
+  "visual": {
+    "browser": "Headless Chromium 159.0.8154.6",
+    "viewport": {
+      "width": 1280,
+      "height": 800
+    },
+    "editionSlot": 7,
+    "fixedCameras": [
+      {
+        "approach": "overview",
+        "camera": {
+          "center": [
+            12.3375,
+            45.415
+          ],
+          "zoom": 13.4,
+          "bearing": 0,
+          "pitch": 35
+        },
+        "file": "minor-islands-today-overview.jpg"
+      },
+      {
+        "approach": "boundary",
+        "camera": {
+          "center": [
+            12.352,
+            45.4235
+          ],
+          "zoom": 15.3,
+          "bearing": 165,
+          "pitch": 60
+        },
+        "file": "minor-islands-today-boundary.jpg"
+      },
+      {
+        "approach": "landmark orbit 1",
+        "camera": {
+          "center": [
+            12.36185,
+            45.41253
+          ],
+          "zoom": 17.4,
+          "pitch": 58,
+          "bearing": 150
+        },
+        "file": "minor-islands-today-orbit-1.jpg"
+      },
+      {
+        "approach": "landmark orbit 2",
+        "camera": {
+          "center": [
+            12.36185,
+            45.41253
+          ],
+          "zoom": 17.4,
+          "pitch": 58,
+          "bearing": 270
+        },
+        "file": "minor-islands-today-orbit-2.jpg"
+      },
+      {
+        "approach": "landmark orbit 3",
+        "camera": {
+          "center": [
+            12.36185,
+            45.41253
+          ],
+          "zoom": 17.4,
+          "pitch": 58,
+          "bearing": 30
+        },
+        "file": "minor-islands-today-orbit-3.jpg"
+      }
+    ],
+    "additionalViews": [
+      "minor-islands-today-poveglia.jpg",
+      "minor-islands-today-sacca.jpg",
+      "minor-islands-today-servolo.jpg",
+      "minor-islands-today-clemente.jpg",
+      "minor-islands-today-battery-campalto.jpg",
+      "minor-islands-today-battery-tessera.jpg",
+      "minor-islands-today-battery-trezze.jpg",
+      "minor-islands-today-battery-ex-poveglia.jpg",
+      "minor-islands-today-alberoni.jpg",
+      "minor-islands-today-tresse.jpg",
+      "minor-islands-today-cristina-pool.jpg",
+      "minor-islands-today-clemente-pool.jpg",
+      "minor-islands-today-sacca-channel.jpg"
+    ],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "httpErrors": [],
+    "files": {
+      "en": "The captures are kept in the system temp folder and are not committed.",
+      "it": "Le catture restano nella cartella temporanea di sistema e non sono committate."
+    },
+    "note": {
+      "en": "No console, page or HTTP error. The orbits show the photographed brick tower with its onion, the rendered church and the monastery; the close view shows Poveglia’s tower with its brick spire.",
+      "it": "Nessun errore di console, di pagina o HTTP. Le orbite mostrano il campanile fotografato in mattoni con la cipolla, la chiesa intonacata e il monastero; la vista ravvicinata mostra il campanile di Poveglia con la cuspide in mattoni."
+    }
+  },
+  "sources": {
+    "registers": [
+      "research/directory/sources/islands-minor.json",
+      "research/notes/registers/islands-minor.md",
+      "research/notes/registers/gaps-minor-islands-and-torcello.md",
+      "research/notes/registers/northern-lagoon.md",
+      "research/notes/registers/islands-minor-cadastre.md (restricted, consulted, nothing reproduced)",
+      "research/data/islands/minor-islands-events.json",
+      "research/notes/city/minor-islands-build.md",
+      "research/notes/city/islands-bake.md"
+    ],
+    "check": {
+      "en": "Read the register, the gap file, the event list and the build notes. Re-read Harutyunyan and Samuelyan (the areas of 1815 and 1912 and the apse of 1899), the Ateneo Veneto page and Italian Wikipedia on Sacca Sessola, and Venezia e le sue lagune (1847), vol. II part 1, pp. 46 and 304, whose note on the 1829 free-port boundary names the destroyed batteries of Campalto and at the Tresse. Fetched the MASE orthophotos of 1994, 2000, 2006 and 2012 and the regional AGEA orthophoto of 2024 over every sampled wall and modern water feature. The ETH image service and the Ministry’s Poveglia page did not answer, so those readings come from the register.",
+      "it": "Letti registro, file delle lacune, elenco degli eventi e note di costruzione. Riletti Harutyunyan e Samuelyan (le aree del 1815 e del 1912 e l’abside del 1899), la pagina dell’Ateneo Veneto e Wikipedia in italiano su Sacca Sessola, e Venezia e le sue lagune (1847), vol. II parte 1, pp. 46 e 304, la cui nota sul confine del porto franco del 1829 nomina le batterie distrutte di Campalto e delle Tresse. Scaricate le ortofoto MASE del 1994, 2000, 2006 e 2012 e l’ortofoto regionale AGEA del 2024 su ogni muro campionato e ogni acqua moderna. Il servizio immagini dell’ETH e la scheda ministeriale di Poveglia non hanno risposto, perciò quelle letture vengono dal registro."
+    }
+  },
+  "registryEntry": {
+    "status": "passed",
+    "reviewer": "Independent final review · Minor islands (Claude Opus 5.5)",
+    "date": "2026-12-12",
+    "note": {
+      "en": "Passed. None of the 96 checked attributes fails. The 12 sampled walls match the 2012 and 2024 orthophotos at their stated grades, and the two bell towers, San Lazzaro’s church and its monastery carry C or better with their reasons.",
+      "it": "Approvato. Nessuno dei 96 attributi verificati fallisce. I 12 muri campionati corrispondono alle ortofoto del 2012 e del 2024 ai gradi dichiarati, e i due campanili, la chiesa di San Lazzaro e il suo monastero hanno grado C o migliore con le loro ragioni."
+    },
+    "record": "/reviews/district-audits/minor-islands-today-independent.json"
+  }
+}

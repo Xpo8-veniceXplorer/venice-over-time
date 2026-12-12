@@ -1,0 +1,585 @@
+{
+  "area": "minor-islands",
+  "edition": "c1729",
+  "key": "minor-islands/c1729",
+  "stage": "independent",
+  "status": "corrections-required",
+  "reviewer": "Independent final review · Minor islands (Claude Opus 5.5)",
+  "date": "2026-12-12",
+  "note": {
+    "en": "Corrections required: 7 of 41 checked attributes fail (17.1%). As in 1500, the four nineteenth-century battery islands stand as today’s land, San Lazzaro’s ground in the detailed site is graded D for position and outline, and Santa Cristina’s modern pool is water. Poveglia’s bell tower passes.",
+    "it": "Correzioni richieste: 7 attributi verificati su 41 non superano la verifica (17,1%). Come nel 1500, le quattro isole-batteria ottocentesche stanno come terra odierna, il suolo di San Lazzaro nel sito di dettaglio ha grado D per posizione e contorno, e la piscina moderna di Santa Cristina è acqua. Il campanile di Poveglia supera la verifica."
+  },
+  "record": "/reviews/district-audits/minor-islands-c1729-independent.json",
+  "reviewedHead": "adf427dcb53ecbbfe84df50d80750e6cc2eb82f6",
+  "bakedHead": "8ec876fa0886535b861bd61f6c371e60a778aaaa",
+  "method": {
+    "en": "One independent pass on the pinned head adf427dcb, after the last re-bake of the tiles and roofscape at 8ec876fa0. Decoded the published z16 wall tiles at slot 1, kept the features with island_area minor-islands and deduplicated them by building_id. The edition draws no island wall, so the ordinary sample is empty. Checked every landmark model, dated surface and island ground the edition draws in the area against the register, the event list and the cited sources, and read each card through featureEvidence and the reader’s featureCard in English and Italian. Compared wall outlines and base-map water with the national orthophotos of 1994, 2000, 2006 and 2012 and the regional AGEA orthophoto of 2024. Viewed the fixed overview, crossing and three landmark orbits, with close views, in a local production build in headless Chromium.",
+    "it": "Un solo passaggio indipendente sulla revisione fissata adf427dcb, dopo l’ultima rigenerazione dei tasselli e dei tetti a 8ec876fa0. Sono stati decodificati i tasselli murari z16 pubblicati alla posizione 1, tenuti gli elementi con island_area minor-islands ed eliminati i duplicati per building_id. L’edizione non disegna alcun muro insulare, perciò il campione ordinario è vuoto. Ogni modello di monumento, superficie datata e terreno insulare che l’edizione disegna nell’area è stato verificato su registro, elenco degli eventi e fonti citate, e ogni scheda è stata letta con featureEvidence e con featureCard del lettore in inglese e in italiano. Sagome dei muri e acque della base sono state confrontate con le ortofoto nazionali del 1994, 2000, 2006 e 2012 e con l’ortofoto regionale AGEA del 2024. Le viste fisse d’insieme, di attraversamento e le tre orbite del monumento, con viste ravvicinate, sono state esaminate nella build di produzione locale con Chromium headless."
+  },
+  "sample": {
+    "run": "minor-islands/c1729/adf427dcb",
+    "population": 0,
+    "ordinary": [],
+    "inventoryComplete": true,
+    "mandatory": [
+      "minor-islands-sacca-sessola-c1729",
+      "minor-islands-san-clemente-fills-c1729",
+      "minor-islands-san-lazzaro-fills-c1729",
+      "minor-islands-san-servolo-fills-c1729",
+      "minor-islands-tresse-nuova-c1729",
+      "poveglia-campanile"
+    ]
+  },
+  "audit": {
+    "attributesChecked": 41,
+    "failed": 7,
+    "failureRate": 0.1707,
+    "threshold": 0.02,
+    "countMethod": {
+      "en": "Six attributes for each sampled wall, landmark model, detailed-site wall and dated surface the edition draws, and one date attribute for each island ground or base-map water feature checked against its making. Event decisions are checked through the features they govern and are not counted again.",
+      "it": "Sei attributi per ogni muro campionato, modello di monumento, muro del sito di dettaglio e superficie datata che l’edizione disegna, e un attributo di data per ogni terreno insulare o acqua della base verificato rispetto alla sua formazione. Le decisioni sugli eventi sono verificate attraverso gli elementi che governano e non sono contate di nuovo."
+    },
+    "ordinaryAttributesChecked": 0,
+    "ordinaryAttributeFailures": 0,
+    "ordinaryWalls": [],
+    "landmarkModels": [
+      {
+        "id": "poveglia-campanile",
+        "note": {
+          "en": "Position and outline follow OpenStreetMap way 146037529, the 35.5 m top the 2008 LiDAR, and the pyramid spire Visentini’s plate of 1735–1738. The plate falls within ten years of the edition, and the Ministry’s record names the tower as the old pieve’s. C for every attribute, in neutral tones.",
+          "it": "Posizione e sagoma seguono l’elemento OpenStreetMap 146037529, la sommità di 35,5 m il LiDAR del 2008, e la cuspide piramidale la tavola di Visentini del 1735–1738. La tavola cade entro dieci anni dall’edizione e la scheda del Ministero indica il campanile come quello dell’antica pieve. C per ogni attributo, in tinte neutre."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "C",
+          "roof": "C",
+          "appearance": "C",
+          "date": "C"
+        },
+        "sourceIds": {
+          "position": [
+            "poveglia-osm-tower",
+            "poveglia-ministry"
+          ],
+          "footprint": [
+            "poveglia-osm-tower",
+            "poveglia-tower-photo-2024"
+          ],
+          "height": [
+            "mase-lidar-2008",
+            "poveglia-ministry",
+            "poveglia-tower-photo-2024"
+          ],
+          "roof": [
+            "poveglia-visentini"
+          ],
+          "appearance": [
+            "poveglia-visentini"
+          ],
+          "date": [
+            "poveglia-ministry",
+            "poveglia-visentini"
+          ]
+        },
+        "verdict": "pass"
+      }
+    ],
+    "namedStockWalls": [],
+    "datedSurfaces": [
+      {
+        "id": "minor-islands-sacca-sessola-c1729",
+        "kind": "water",
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "N",
+          "roof": "N",
+          "appearance": "C",
+          "date": "C"
+        },
+        "note": {
+          "en": "Lagoon over the whole of today’s island. The Ateneo Veneto page of 2025 and Italian Wikipedia, both re-read, date its making to 1860–1870.",
+          "it": "Laguna su tutta l’isola attuale. La pagina dell’Ateneo Veneto del 2025 e Wikipedia in italiano, entrambe rilette, ne datano la formazione al 1860–1870."
+        },
+        "verdict": "pass"
+      },
+      {
+        "id": "minor-islands-san-clemente-fills-c1729",
+        "kind": "water",
+        "grades": {
+          "position": "D",
+          "footprint": "D",
+          "height": "N",
+          "roof": "N",
+          "appearance": "C",
+          "date": "C"
+        },
+        "note": {
+          "en": "Leaves 20,093 m² of convent precinct before the enlargement reported in 1875; D placeholders outside the detailed site, with the reason stated.",
+          "it": "Lascia 20.093 m² del recinto conventuale prima dell’ampliamento riferito nel 1875; segnaposto D fuori dal sito di dettaglio, con il motivo dichiarato."
+        },
+        "verdict": "pass"
+      },
+      {
+        "id": "minor-islands-san-lazzaro-fills-c1729",
+        "kind": "water",
+        "grades": {
+          "position": "D",
+          "footprint": "D",
+          "height": "N",
+          "roof": "N",
+          "appearance": "C",
+          "date": "C"
+        },
+        "note": {
+          "en": "Leaves 7,951 m² of land against the dated 7,900 m²; the tower stands on it. Position and outline are graded D inside the detailed site; see the failures.",
+          "it": "Lascia 7.951 m² di terra contro i 7.900 m² datati; il campanile vi poggia. Posizione e contorno hanno grado D dentro il sito di dettaglio; vedere gli errori."
+        },
+        "verdict": "fail"
+      },
+      {
+        "id": "minor-islands-san-servolo-fills-c1729",
+        "kind": "water",
+        "grades": {
+          "position": "D",
+          "footprint": "D",
+          "height": "N",
+          "roof": "N",
+          "appearance": "C",
+          "date": "C"
+        },
+        "note": {
+          "en": "Leaves 10,843 m², the ground of the convent of 1734–1759 as a proxy for the earlier island; D placeholders outside the detailed site, with the reason stated.",
+          "it": "Lascia 10.843 m², il suolo del convento del 1734–1759 come riferimento per l’isola precedente; segnaposto D fuori dal sito di dettaglio, con il motivo dichiarato."
+        },
+        "verdict": "pass"
+      },
+      {
+        "id": "minor-islands-tresse-nuova-c1729",
+        "kind": "water",
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "N",
+          "roof": "N",
+          "appearance": "C",
+          "date": "C"
+        },
+        "note": {
+          "en": "Lagoon over the whole of today’s fill, which the register excludes before 1900.",
+          "it": "Laguna su tutta la colmata attuale, che il registro esclude prima del 1900."
+        },
+        "verdict": "pass"
+      }
+    ],
+    "islandGround": [
+      {
+        "id": "osm-way-23077212",
+        "name": {
+          "en": "Ex Poveglia",
+          "it": "Ex Poveglia"
+        },
+        "attribute": "date",
+        "drawn": "today’s land",
+        "verdict": "fail"
+      },
+      {
+        "id": "osm-way-23077271",
+        "name": {
+          "en": "Campalto",
+          "it": "Campalto"
+        },
+        "attribute": "date",
+        "drawn": "today’s land",
+        "verdict": "fail"
+      },
+      {
+        "id": "osm-way-23033444",
+        "name": {
+          "en": "Isola Tessera",
+          "it": "Isola Tessera"
+        },
+        "attribute": "date",
+        "drawn": "today’s land",
+        "verdict": "fail"
+      },
+      {
+        "id": "osm-way-157271376",
+        "name": {
+          "en": "Trezze battery",
+          "it": "Batteria delle Trezze"
+        },
+        "attribute": "date",
+        "drawn": "today’s land",
+        "verdict": "fail"
+      }
+    ],
+    "baseWater": [
+      {
+        "id": "osm-way-616959748",
+        "name": {
+          "en": "Santa Cristina swimming pool",
+          "it": "Piscina di Santa Cristina"
+        },
+        "attribute": "date",
+        "verdict": "fail"
+      }
+    ],
+    "eventDecisions": [
+      {
+        "id": "sacca-sessola-1860-1870-made",
+        "treatment": "absent",
+        "note": {
+          "en": "Made in 1860–1870, so the edition draws lagoon over today’s island.",
+          "it": "Formata nel 1860–1870, perciò l’edizione disegna laguna sull’isola attuale."
+        },
+        "sources": [
+          "https://ateneoveneto.org/it/corso-di-storia-della-sanita-2025-iii-lezione/",
+          "https://it.wikipedia.org/wiki/Sacca_Sessola",
+          "https://web.archive.org/web/20010726120128/http://www.comune.venezia.it:80/isole/mostra/sessola.asp"
+        ]
+      },
+      {
+        "id": "tresse-tipping",
+        "treatment": "absent",
+        "note": {
+          "en": "A twentieth-century fill, so lagoon is drawn over it.",
+          "it": "Una colmata novecentesca, perciò vi è disegnata laguna."
+        },
+        "sources": [
+          "https://artificialislands.org/island/isola-nuova-delle-tresse"
+        ]
+      },
+      {
+        "id": "san-lazzaro-1717-mekhitar",
+        "treatment": "held",
+        "note": {
+          "en": "No building of the monastery is drawn. Mekhitar’s bell tower is absent from Visentini’s plate of 1735–1738.",
+          "it": "Nessun edificio del monastero è disegnato. Il campanile di Mechitar manca nella tavola di Visentini del 1735–1738."
+        },
+        "sources": [
+          "https://beniculturali.regione.veneto.it/xway-front/application/crv/engine/crv.jsp?query=%28%5Bser_gen%5D%3D%22CRV-A_0001379%22%29&verbo=queryplain&view=%40completa",
+          "https://www.athena-publishing.com/series/atssh/ahti-22/articles/166/view",
+          "https://archive.org/details/veneziaelesuelag22corr/page/497/mode/1up"
+        ]
+      },
+      {
+        "id": "san-lazzaro-1815-fill",
+        "treatment": "absent",
+        "note": {
+          "en": "The island stands at its area before the fill of 1815.",
+          "it": "L’isola ha l’estensione anteriore alla colmata del 1815."
+        },
+        "sources": [
+          "https://www.athena-publishing.com/series/atssh/ahti-22/articles/166/view"
+        ]
+      },
+      {
+        "id": "san-servolo-1822-fill",
+        "treatment": "absent",
+        "note": {
+          "en": "The island stands on its convent ground before the doubling of 1822–1824.",
+          "it": "L’isola sta sul suolo del convento prima del raddoppio del 1822–1824."
+        },
+        "sources": [
+          "https://www.research.unipd.it/retrieve/5ced9ac4-d0ec-4a4f-b541-5a7f9c59140c/1061_1080_Fatuzzo_Panarotto.pdf"
+        ]
+      },
+      {
+        "id": "sant-angelo-lightning",
+        "treatment": "undrawn",
+        "note": {
+          "en": "The 1589 and 1689 readings conflict; no building is drawn on the island.",
+          "it": "Le letture 1589 e 1689 divergono; nessun edificio è disegnato sull’isola."
+        },
+        "sources": [
+          "https://archive.org/details/veneziaelesuelag22corr/page/491/mode/1up",
+          "https://it.wikipedia.org/wiki/Sant%27Angelo_della_Polvere"
+        ]
+      }
+    ]
+  },
+  "failures": [
+    {
+      "id": "osm-way-23077212",
+      "attribute": "date",
+      "finding": {
+        "en": "The edition draws Ex Poveglia (OpenStreetMap way 23077212) as today’s land. The Comune’s island pages of about 2001 say the work was built and fortified in the nineteenth century, and the Genio civile inventory names it a lagoon battery in 1873–77. Viero’s lagoon map of 1777 draws a single bastion, south of Poveglia, which the register ties to the Ottagono di Poveglia alone. No source shows an island here in c. 1729. The event list holds it, so it admits no geometry. Draw dated water over its present outline in research/data/islands/minor-islands.json, editions.c1729.surfaces, as for Sacca Sessola, or cite a dated source for earlier ground.",
+        "it": "L’edizione disegna Ex Poveglia (elemento OpenStreetMap 23077212) come terra odierna. Le pagine comunali sulle isole del 2001 circa dicono l’opera costruita e fortificata nell’Ottocento, e l’inventario del Genio civile la nomina batteria di laguna nel 1873–77. La carta lagunare di Viero del 1777 disegna un solo bastione, a sud di Poveglia, che il registro lega al solo Ottagono di Poveglia. Nessuna fonte mostra un’isola qui nel 1729 circa. L’elenco degli eventi la tiene in sospeso, perciò non ammette geometria. Disegnare acqua datata sulla sagoma attuale in research/data/islands/minor-islands.json, editions.c1729.surfaces, come per Sacca Sessola, oppure citare una fonte datata per un terreno anteriore."
+      },
+      "evidence": [
+        "OpenStreetMap way 23077212",
+        "Comune di Venezia, Isole minori della laguna (c. 2001), in research/notes/registers/islands-minor.md",
+        "ASVe, Genio civile, inventory 602, pp. 625–626",
+        "Viero, lagoon map of 1777, ETH 2014.373.2",
+        "research/data/islands/minor-islands-events.json, editions.c1729.held",
+        "research/directory/gaps/c1600-edition.json, c1600-battery-islands",
+        "minor-islands-c1729-battery-ex-poveglia.jpg"
+      ]
+    },
+    {
+      "id": "osm-way-23077271",
+      "attribute": "date",
+      "finding": {
+        "en": "The edition draws Campalto (OpenStreetMap way 23077271) as today’s land. The Comune’s island pages of about 2001 say the work was built and fortified in the nineteenth century, and the Genio civile inventory names it a lagoon battery in 1873–77. Viero’s lagoon map of 1777 draws a single bastion, south of Poveglia, which the register ties to the Ottagono di Poveglia alone. The 1829 free-port boundary quoted in Venezia e le sue lagune (1847) already calls it a destroyed battery, so the work stood before 1829. No source shows an island here in c. 1729. The event list holds it, so it admits no geometry. Draw dated water over its present outline in research/data/islands/minor-islands.json, editions.c1729.surfaces, as for Sacca Sessola, or cite a dated source for earlier ground.",
+        "it": "L’edizione disegna Campalto (elemento OpenStreetMap 23077271) come terra odierna. Le pagine comunali sulle isole del 2001 circa dicono l’opera costruita e fortificata nell’Ottocento, e l’inventario del Genio civile la nomina batteria di laguna nel 1873–77. La carta lagunare di Viero del 1777 disegna un solo bastione, a sud di Poveglia, che il registro lega al solo Ottagono di Poveglia. Il confine del porto franco del 1829, riportato in Venezia e le sue lagune (1847), la chiama già batteria distrutta, perciò l’opera esisteva prima del 1829. Nessuna fonte mostra un’isola qui nel 1729 circa. L’elenco degli eventi la tiene in sospeso, perciò non ammette geometria. Disegnare acqua datata sulla sagoma attuale in research/data/islands/minor-islands.json, editions.c1729.surfaces, come per Sacca Sessola, oppure citare una fonte datata per un terreno anteriore."
+      },
+      "evidence": [
+        "OpenStreetMap way 23077271",
+        "Comune di Venezia, Isole minori della laguna (c. 2001), in research/notes/registers/islands-minor.md",
+        "ASVe, Genio civile, inventory 602, pp. 625–626",
+        "Viero, lagoon map of 1777, ETH 2014.373.2",
+        "Venezia e le sue lagune, vol. II part 1 (1847), p. 304, note on the 1829 free-port boundary",
+        "research/data/islands/minor-islands-events.json, editions.c1729.held",
+        "research/directory/gaps/c1600-edition.json, c1600-battery-islands",
+        "minor-islands-c1729-battery-campalto.jpg"
+      ]
+    },
+    {
+      "id": "osm-way-23033444",
+      "attribute": "date",
+      "finding": {
+        "en": "The edition draws Isola Tessera (OpenStreetMap way 23033444) as today’s land. The Comune’s island pages of about 2001 say the work was built and fortified in the nineteenth century, and the Genio civile inventory names it a lagoon battery in 1873–77. Viero’s lagoon map of 1777 draws a single bastion, south of Poveglia, which the register ties to the Ottagono di Poveglia alone. No source shows an island here in c. 1729. The event list holds it, so it admits no geometry. Draw dated water over its present outline in research/data/islands/minor-islands.json, editions.c1729.surfaces, as for Sacca Sessola, or cite a dated source for earlier ground.",
+        "it": "L’edizione disegna l’Isola Tessera (elemento OpenStreetMap 23033444) come terra odierna. Le pagine comunali sulle isole del 2001 circa dicono l’opera costruita e fortificata nell’Ottocento, e l’inventario del Genio civile la nomina batteria di laguna nel 1873–77. La carta lagunare di Viero del 1777 disegna un solo bastione, a sud di Poveglia, che il registro lega al solo Ottagono di Poveglia. Nessuna fonte mostra un’isola qui nel 1729 circa. L’elenco degli eventi la tiene in sospeso, perciò non ammette geometria. Disegnare acqua datata sulla sagoma attuale in research/data/islands/minor-islands.json, editions.c1729.surfaces, come per Sacca Sessola, oppure citare una fonte datata per un terreno anteriore."
+      },
+      "evidence": [
+        "OpenStreetMap way 23033444",
+        "Comune di Venezia, Isole minori della laguna (c. 2001), in research/notes/registers/islands-minor.md",
+        "ASVe, Genio civile, inventory 602, pp. 625–626",
+        "Viero, lagoon map of 1777, ETH 2014.373.2",
+        "research/data/islands/minor-islands-events.json, editions.c1729.held",
+        "research/directory/gaps/c1600-edition.json, c1600-battery-islands",
+        "minor-islands-c1729-battery-tessera.jpg"
+      ]
+    },
+    {
+      "id": "osm-way-157271376",
+      "attribute": "date",
+      "finding": {
+        "en": "The edition draws the Trezze battery (OpenStreetMap way 157271376) as today’s land. The Comune’s island pages of about 2001 say the work was built and fortified in the nineteenth century, and the Genio civile inventory names it a lagoon battery in 1873–77. Viero’s lagoon map of 1777 draws a single bastion, south of Poveglia, which the register ties to the Ottagono di Poveglia alone. The 1829 free-port boundary quoted in Venezia e le sue lagune (1847) already calls it a destroyed battery, so the work stood before 1829. No source shows an island here in c. 1729. The event list holds it, so it admits no geometry. Draw dated water over its present outline in research/data/islands/minor-islands.json, editions.c1729.surfaces, as for Sacca Sessola, or cite a dated source for earlier ground.",
+        "it": "L’edizione disegna la batteria delle Trezze (elemento OpenStreetMap 157271376) come terra odierna. Le pagine comunali sulle isole del 2001 circa dicono l’opera costruita e fortificata nell’Ottocento, e l’inventario del Genio civile la nomina batteria di laguna nel 1873–77. La carta lagunare di Viero del 1777 disegna un solo bastione, a sud di Poveglia, che il registro lega al solo Ottagono di Poveglia. Il confine del porto franco del 1829, riportato in Venezia e le sue lagune (1847), la chiama già batteria distrutta, perciò l’opera esisteva prima del 1829. Nessuna fonte mostra un’isola qui nel 1729 circa. L’elenco degli eventi la tiene in sospeso, perciò non ammette geometria. Disegnare acqua datata sulla sagoma attuale in research/data/islands/minor-islands.json, editions.c1729.surfaces, come per Sacca Sessola, oppure citare una fonte datata per un terreno anteriore."
+      },
+      "evidence": [
+        "OpenStreetMap way 157271376",
+        "Comune di Venezia, Isole minori della laguna (c. 2001), in research/notes/registers/islands-minor.md",
+        "ASVe, Genio civile, inventory 602, pp. 625–626",
+        "Viero, lagoon map of 1777, ETH 2014.373.2",
+        "Venezia e le sue lagune, vol. II part 1 (1847), p. 304, note on the 1829 free-port boundary",
+        "research/data/islands/minor-islands-events.json, editions.c1729.held",
+        "research/directory/gaps/c1600-edition.json, c1600-battery-islands",
+        "minor-islands-c1729-battery-trezze.jpg"
+      ]
+    },
+    {
+      "id": "minor-islands-san-lazzaro-fills-c1729",
+      "attribute": "position",
+      "finding": {
+        "en": "The islands plan makes San Lazzaro a detailed site: the monastery and its bell tower, with the island’s dated enlargements. This surface draws the island’s extent in c. 1729 and grades its position D. In a detailed site D is allowed only for the height and roof of a feature dated before 900. The record already holds the reasoning for C: Harutyunyan and Samuelyan give 7,900 m² for this date, and the drawn ground measures 7,951 m² around the monastery. Grade it C with that reasoning in research/data/islands/minor-islands.json, editions.c1729.surfaces, id san-lazzaro-fills-c1729, grades.position, or have the coordinator record that the shoreline lies outside the detailed site.",
+        "it": "Il piano delle isole fa di San Lazzaro un sito di dettaglio: il monastero e il suo campanile, con gli ampliamenti datati dell’isola. Questa superficie disegna l’estensione dell’isola nel 1729 circa e ne gradua la posizione D. In un sito di dettaglio il grado D è ammesso solo per altezza e tetto di un elemento anteriore al 900. La scheda contiene già il ragionamento per il grado C: Harutyunyan e Samuelyan danno 7.900 m² per questa data, e il suolo disegnato misura 7.951 m² attorno al monastero. Assegnare C con quel ragionamento in research/data/islands/minor-islands.json, editions.c1729.surfaces, id san-lazzaro-fills-c1729, grades.position, oppure far registrare al coordinatore che la riva è esterna al sito di dettaglio."
+      },
+      "evidence": [
+        "docs/islands-3d-plan.md, Detailed sites, item 2",
+        "research/data/islands/minor-islands.json, editions.c1729.surfaces, san-lazzaro-fills-c1729",
+        "research/notes/city/minor-islands-build.md, Dated land",
+        "Harutyunyan and Samuelyan (2022), AHTI 2022",
+        "AGENTS.md, Parallel agents, grade D rule"
+      ]
+    },
+    {
+      "id": "minor-islands-san-lazzaro-fills-c1729",
+      "attribute": "footprint",
+      "finding": {
+        "en": "The islands plan makes San Lazzaro a detailed site: the monastery and its bell tower, with the island’s dated enlargements. This surface draws the island’s extent in c. 1729 and grades its outline D. In a detailed site D is allowed only for the height and roof of a feature dated before 900. The record already holds the reasoning for C: Harutyunyan and Samuelyan give 7,900 m² for this date, and the drawn ground measures 7,951 m² around the monastery. Grade it C with that reasoning in research/data/islands/minor-islands.json, editions.c1729.surfaces, id san-lazzaro-fills-c1729, grades.footprint, or have the coordinator record that the shoreline lies outside the detailed site.",
+        "it": "Il piano delle isole fa di San Lazzaro un sito di dettaglio: il monastero e il suo campanile, con gli ampliamenti datati dell’isola. Questa superficie disegna l’estensione dell’isola nel 1729 circa e ne gradua il contorno D. In un sito di dettaglio il grado D è ammesso solo per altezza e tetto di un elemento anteriore al 900. La scheda contiene già il ragionamento per il grado C: Harutyunyan e Samuelyan danno 7.900 m² per questa data, e il suolo disegnato misura 7.951 m² attorno al monastero. Assegnare C con quel ragionamento in research/data/islands/minor-islands.json, editions.c1729.surfaces, id san-lazzaro-fills-c1729, grades.footprint, oppure far registrare al coordinatore che la riva è esterna al sito di dettaglio."
+      },
+      "evidence": [
+        "docs/islands-3d-plan.md, Detailed sites, item 2",
+        "research/data/islands/minor-islands.json, editions.c1729.surfaces, san-lazzaro-fills-c1729",
+        "research/notes/city/minor-islands-build.md, Dated land",
+        "Harutyunyan and Samuelyan (2022), AHTI 2022",
+        "AGENTS.md, Parallel agents, grade D rule"
+      ]
+    },
+    {
+      "id": "osm-way-616959748",
+      "attribute": "date",
+      "finding": {
+        "en": "The base map’s swimming pool on Santa Cristina (OpenStreetMap way 616959748) is drawn as water in c. 1729. The 2006 orthophoto shows it beside the villa; no source shows a pool there in c. 1729, and a swimming pool is a twentieth-century form. Leave it out of the water and shore of every edition before 1997, as src/giudecca-water.js leaves out the Giudecca pools, and re-bake the shore tiles.",
+        "it": "La piscina della base cartografica a Santa Cristina (elemento OpenStreetMap 616959748) è disegnata come acqua nel 1729 circa. L’ortofoto del 2006 la mostra accanto alla villa; nessuna fonte vi mostra una piscina nel 1729 circa, e la piscina è una forma novecentesca. Escluderla dall’acqua e dalle rive di ogni edizione anteriore al 1997, come src/giudecca-water.js esclude le piscine della Giudecca, e rigenerare i tasselli di riva."
+      },
+      "evidence": [
+        "OpenStreetMap way 616959748 (leisure swimming pool) in public/modern/14",
+        "MASE orthophoto OI.ORTOIMMAGINI.2006.32",
+        "src/giudecca-water.js, omittedWaterIds",
+        "minor-islands-c1729-cristina-pool.jpg"
+      ]
+    }
+  ],
+  "observations": [
+    {
+      "en": "Same cause to check with the battery fix: Fisolo (way 23077219) and Carbonera (way 4720054), which the Genio civile names as batteries by 1877, and Campana (way 93486706), an octagon in 1847 and a nineteenth-century battery in the Comune’s pages, all stand as today’s land.",
+      "it": "Stessa causa da verificare con la correzione delle batterie: Fisolo (elemento 23077219) e Carbonera (elemento 4720054), che il Genio civile nomina batterie entro il 1877, e Campana (elemento 93486706), ottagono nel 1847 e batteria ottocentesca nelle pagine comunali, stanno tutte come terra odierna."
+    },
+    {
+      "en": "San Servolo stands on the ground of its convent of 1734–1759 and San Clemente on its convent precinct, as stated placeholders graded D outside the detailed site.",
+      "it": "San Servolo sta sul suolo del convento del 1734–1759 e San Clemente sul recinto conventuale, come segnaposto dichiarati con grado D fuori dal sito di dettaglio."
+    },
+    {
+      "en": "Santa Cristina’s fish-farm basins and channels come from the modern base in every edition. The register holds the island and dates none of them.",
+      "it": "Le vasche e i canali della valle da pesca di Santa Cristina vengono dalla base moderna in ogni edizione. Il registro sospende l’isola e non ne data nessuno."
+    },
+    {
+      "en": "The islet of San Giuliano stands as today’s land. The register records the old toll tower gone by 1847 and the park laid out from 1990 on dump ground, and holds the islet.",
+      "it": "L’isolotto di San Giuliano sta come terra odierna. Il registro ricorda l’antica torre daziaria scomparsa entro il 1847 e il parco realizzato dal 1990 su terreno di discarica, e sospende l’isolotto."
+    },
+    {
+      "en": "Nit. The Italian notes of the San Lazzaro surfaces write the areas with an English thousands comma, “7,900 m²”, “13,700 m²” and “16,970 m²”, which read as decimals in Italian. Write “7.900”, “13.700” and “16.970” in research/data/islands/minor-islands.json and the reader inputs.",
+      "it": "Dettaglio. Le note italiane delle superfici di San Lazzaro scrivono le aree con la virgola inglese delle migliaia, «7,900 m²», «13,700 m²» e «16,970 m²», che in italiano si leggono come decimali. Scrivere «7.900», «13.700» e «16.970» in research/data/islands/minor-islands.json e nei dati del lettore."
+    },
+    {
+      "en": "Nit. The landmark cards’ Italian reads “riportato al c. 1729”; Italian usage is “riportato al 1729 circa” (src/minor-islands-evidence.js, carried).",
+      "it": "Dettaglio. L’italiano delle schede dei monumenti recita «riportato al c. 1729»; l’uso italiano è «riportato al 1729 circa» (src/minor-islands-evidence.js, carried)."
+    },
+    {
+      "en": "The c. 1600 record passed the same D grades on San Lazzaro’s ground. The coordinator should apply one ruling to every edition that draws it.",
+      "it": "La scheda del 1600 circa ha approvato gli stessi gradi D sul suolo di San Lazzaro. Il coordinatore dovrebbe applicare un’unica decisione a ogni edizione che lo disegna."
+    },
+    {
+      "en": "Visentini’s plates and the Ministry’s Poveglia record could not be reopened on 12 December 2026: the ETH image service returned a placeholder and the Ministry site did not answer. Their readings are taken from the register, which an earlier reviewer checked.",
+      "it": "Le tavole di Visentini e la scheda ministeriale di Poveglia non si sono potute riaprire il 12 dicembre 2026: il servizio immagini dell’ETH ha restituito un segnaposto e il sito del Ministero non ha risposto. Le loro letture sono prese dal registro, che un revisore precedente ha verificato."
+    },
+    {
+      "en": "test/minor-islands.test.js, test/san-michele-islands.test.js and test/island-areas.test.js pass at the reviewed head (14 tests).",
+      "it": "test/minor-islands.test.js, test/san-michele-islands.test.js e test/island-areas.test.js passano alla revisione esaminata (14 test)."
+    }
+  ],
+  "visual": {
+    "browser": "Headless Chromium 159.0.8154.6",
+    "viewport": {
+      "width": 1280,
+      "height": 800
+    },
+    "editionSlot": 1,
+    "fixedCameras": [
+      {
+        "approach": "overview",
+        "camera": {
+          "center": [
+            12.3375,
+            45.415
+          ],
+          "zoom": 13.4,
+          "bearing": 0,
+          "pitch": 35
+        },
+        "file": "minor-islands-c1729-overview.jpg"
+      },
+      {
+        "approach": "boundary",
+        "camera": {
+          "center": [
+            12.352,
+            45.4235
+          ],
+          "zoom": 15.3,
+          "bearing": 165,
+          "pitch": 60
+        },
+        "file": "minor-islands-c1729-boundary.jpg"
+      },
+      {
+        "approach": "landmark orbit 1",
+        "camera": {
+          "center": [
+            12.36185,
+            45.41253
+          ],
+          "zoom": 17.4,
+          "pitch": 58,
+          "bearing": 150
+        },
+        "file": "minor-islands-c1729-orbit-1.jpg"
+      },
+      {
+        "approach": "landmark orbit 2",
+        "camera": {
+          "center": [
+            12.36185,
+            45.41253
+          ],
+          "zoom": 17.4,
+          "pitch": 58,
+          "bearing": 270
+        },
+        "file": "minor-islands-c1729-orbit-2.jpg"
+      },
+      {
+        "approach": "landmark orbit 3",
+        "camera": {
+          "center": [
+            12.36185,
+            45.41253
+          ],
+          "zoom": 17.4,
+          "pitch": 58,
+          "bearing": 30
+        },
+        "file": "minor-islands-c1729-orbit-3.jpg"
+      }
+    ],
+    "additionalViews": [
+      "minor-islands-c1729-poveglia.jpg",
+      "minor-islands-c1729-sacca.jpg",
+      "minor-islands-c1729-servolo.jpg",
+      "minor-islands-c1729-clemente.jpg",
+      "minor-islands-c1729-battery-campalto.jpg",
+      "minor-islands-c1729-battery-tessera.jpg",
+      "minor-islands-c1729-battery-trezze.jpg",
+      "minor-islands-c1729-battery-ex-poveglia.jpg",
+      "minor-islands-c1729-alberoni.jpg",
+      "minor-islands-c1729-tresse.jpg",
+      "minor-islands-c1729-cristina-pool.jpg",
+      "minor-islands-c1729-clemente-pool.jpg",
+      "minor-islands-c1729-sacca-channel.jpg"
+    ],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "httpErrors": [],
+    "files": {
+      "en": "The captures are kept in the system temp folder and are not committed.",
+      "it": "Le catture restano nella cartella temporanea di sistema e non sono committate."
+    },
+    "note": {
+      "en": "No console, page or HTTP error. San Lazzaro is bare in the orbits, as in 1500. The close view shows Poveglia’s bell tower in neutral tones under its pyramid spire. The four battery islands stand as land and Santa Cristina’s pool as water.",
+      "it": "Nessun errore di console, di pagina o HTTP. San Lazzaro è spoglia nelle orbite, come nel 1500. La vista ravvicinata mostra il campanile di Poveglia in tinte neutre sotto la cuspide piramidale. Le quattro isole-batteria stanno come terra e la piscina di Santa Cristina come acqua."
+    }
+  },
+  "sources": {
+    "registers": [
+      "research/directory/sources/islands-minor.json",
+      "research/notes/registers/islands-minor.md",
+      "research/notes/registers/gaps-minor-islands-and-torcello.md",
+      "research/notes/registers/northern-lagoon.md",
+      "research/notes/registers/islands-minor-cadastre.md (restricted, consulted, nothing reproduced)",
+      "research/data/islands/minor-islands-events.json",
+      "research/notes/city/minor-islands-build.md",
+      "research/notes/city/islands-bake.md"
+    ],
+    "check": {
+      "en": "Read the register, the gap file, the event list and the build notes. Re-read Harutyunyan and Samuelyan (the areas of 1815 and 1912 and the apse of 1899), the Ateneo Veneto page and Italian Wikipedia on Sacca Sessola, and Venezia e le sue lagune (1847), vol. II part 1, pp. 46 and 304, whose note on the 1829 free-port boundary names the destroyed batteries of Campalto and at the Tresse. Fetched the MASE orthophotos of 1994, 2000, 2006 and 2012 and the regional AGEA orthophoto of 2024 over every sampled wall and modern water feature. The ETH image service and the Ministry’s Poveglia page did not answer, so those readings come from the register.",
+      "it": "Letti registro, file delle lacune, elenco degli eventi e note di costruzione. Riletti Harutyunyan e Samuelyan (le aree del 1815 e del 1912 e l’abside del 1899), la pagina dell’Ateneo Veneto e Wikipedia in italiano su Sacca Sessola, e Venezia e le sue lagune (1847), vol. II parte 1, pp. 46 e 304, la cui nota sul confine del porto franco del 1829 nomina le batterie distrutte di Campalto e delle Tresse. Scaricate le ortofoto MASE del 1994, 2000, 2006 e 2012 e l’ortofoto regionale AGEA del 2024 su ogni muro campionato e ogni acqua moderna. Il servizio immagini dell’ETH e la scheda ministeriale di Poveglia non hanno risposto, perciò quelle letture vengono dal registro."
+    }
+  },
+  "registryEntry": {
+    "status": "corrections-required",
+    "reviewer": "Independent final review · Minor islands (Claude Opus 5.5)",
+    "date": "2026-12-12",
+    "note": {
+      "en": "Corrections required: 7 of 41 checked attributes fail (17.1%). As in 1500, the four nineteenth-century battery islands stand as today’s land, San Lazzaro’s ground in the detailed site is graded D for position and outline, and Santa Cristina’s modern pool is water. Poveglia’s bell tower passes.",
+      "it": "Correzioni richieste: 7 attributi verificati su 41 non superano la verifica (17,1%). Come nel 1500, le quattro isole-batteria ottocentesche stanno come terra odierna, il suolo di San Lazzaro nel sito di dettaglio ha grado D per posizione e contorno, e la piscina moderna di Santa Cristina è acqua. Il campanile di Poveglia supera la verifica."
+    },
+    "record": "/reviews/district-audits/minor-islands-c1729-independent.json"
+  }
+}
