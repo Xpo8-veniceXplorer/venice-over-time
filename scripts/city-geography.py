@@ -2109,7 +2109,6 @@ if __name__ == '__main__':
     palace = doges_palace(evidence)
     catalogue = {**modern_sources, **blocks.pop('sources'), **parcel_sources}
     classes = {**blocks.pop('byEdition'), **parcels.pop('byEdition')}
-    frozen = bake.freeze_draws(buildings, classes, project)
     # One pass gives the carried-back and storey-rule walls their values in 1500–1913, so equal runs stay joined.
     plan = defaultdict(dict)
     for rows in (blocks.pop('plan'), parcels.pop('plan')):
@@ -2135,6 +2134,8 @@ if __name__ == '__main__':
     bake.restyle(buildings, stucky_1997(evidence))
     stucky_today(evidence)
     modern['kept'][7].pop(STUCKY)
+    # The sampled CTRN wall at the mill now falls in its eastern range.
+    frozen = bake.freeze_draws(buildings, classes, project)
     # The island stock comes last, so no city pipeline reads or restyles it (research/notes/city/islands-bake.md).
     # Its walls give way to any city wall that reaches the island ground in the same edition, such as the dated Murano
     # Colonna ferry platform, so nothing is drawn twice.

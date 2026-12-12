@@ -48,9 +48,13 @@ export function checkSampledEaves(collection = resolve(root, 'public'), sourceRo
         method:wall.height_method ?? wall.height_source, grade:wall.height_grade}
       // CTRN survey volumes, and stock walls whose pipeline height is a CTRN eaves record (height_source_id).
       if (wall.height_source === 'arpav-ctrn-edifici' || wall.height_method === 'arpav-ctrn-edifici') {
-        const record = survey.get(String(wall.height_source_id))
+        // A range at the mill carries several eaves. Compare its median with the original
+        // sampled wall's record, not with the median itself.
+        const sources = String(wall.height_source_id).split(',')
+        const sourceId = sources.length === 1 ? wall.height_source_id : /^ctrn-(\d+)-/.exec(sampled)?.[1]
+        const record = sources.includes(String(sourceId)) && survey.get(String(sourceId))
         if (!Number.isFinite(record?.gronda)) throw new Error('Missing ARPAV eaves: ' + id)
-        Object.assign(row, {sourceId:wall.height_source_id, eavesM:record.gronda,
+        Object.assign(row, {sourceId, eavesM:record.gronda,
           differenceM:Number((wall.height - record.gronda).toFixed(4))})
       }
       results.push(row)
