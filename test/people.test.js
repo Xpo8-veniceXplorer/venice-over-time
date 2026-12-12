@@ -87,13 +87,23 @@ for (const id of editions) {
       ids.add(person.id)
       const reach = figureReach(data.activities[person.activity].form)
       const [x, y] = toLocal(person.coordinate)
-      assert.ok(context.open(x, y, reach), `${person.id} (${person.activity}) is not on open ground: re-run node scripts/people.mjs ${id}`)
-      person.local = [x, y, reach]
+      const angle = person.bearing * Math.PI / 180
+      person.path = []
+      for (let step = 0; step <= Math.abs(person.walkM) * 4; step++) {
+        const d = Math.sign(person.walkM) * step / 4
+        const px = x + d * Math.sin(angle), py = y + d * Math.cos(angle)
+        assert.ok(context.open(px, py, reach), `${person.id} is not on open ground: re-run node scripts/people.mjs ${id}`)
+        person.path.push([px, py, reach])
+      }
     }
+    const carries = person => ['sack', 'yoke', 'cart'].includes(data.activities[person.activity].form.pose)
+    if (placed.some(carries)) assert.ok(placed.some(person => person.walkM), id + ' has no walks')
     for (const [i, a] of placed.entries()) {
+      assert.ok(a.path.length && (!a.walkM || carries(a)), a.id)
       for (const b of placed.slice(i + 1)) {
-        const gap = Math.hypot(a.local[0] - b.local[0], a.local[1] - b.local[1])
-        assert.ok(gap >= a.local[2] + b.local[2] + clearanceM - 0.01, `${a.id} and ${b.id} overlap`)
+        for (const [x, y, reach] of a.path) for (const [u, v, other] of b.path) {
+          assert.ok(Math.hypot(x - u, y - v) >= reach + other + clearanceM - 0.01, `${a.id} and ${b.id} overlap`)
+        }
       }
     }
     for (const figure of data.figures) assert.ok(ids.has(figure.id), figure.id + ' is not shipped')

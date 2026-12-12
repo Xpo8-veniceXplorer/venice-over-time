@@ -19,11 +19,12 @@ const noRoof = {
  * @property {string} rule The rule that placed the figure, or `figure` for one placed by itself.
  * @property {string} anchor The wellhead, site, plot or landing the figure works at.
  * @property {number} nudgedM
+ * @property {number} walkM A short walk in metres along the bearing, negative for the opposite direction.
  */
 
-/** The shipped row [id, activity, lng, lat, bearing, rule, anchor, nudge] as a placement. @returns {PersonPlacement} */
-export function personPlacement([id, activity, lng, lat, bearing, rule, anchor, nudgedM]) {
-  return { id, activity, coordinate: [lng, lat], bearing, rule, anchor, nudgedM }
+/** The shipped row as a placement. @returns {PersonPlacement} */
+export function personPlacement([id, activity, lng, lat, bearing, rule, anchor, nudgedM, walkM = 0]) {
+  return { id, activity, coordinate: [lng, lat], bearing, rule, anchor, nudgedM, walkM }
 }
 
 /**

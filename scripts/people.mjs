@@ -243,7 +243,7 @@ export function groundContext(id, record) {
  * @param {any} record The edition's people record.
  * @param {ReturnType<typeof groundContext>} context
  * @returns {{people: {id: string, activity: string, x: number, y: number, bearing: number, rule: string, anchor: string,
- *   nudgedM: number, reach: number}[], stats: Record<string, {anchors: number, target: number, placed: number}>}}
+ *   nudgedM: number, reach: number, walkM?: number}[], stats: Record<string, {anchors: number, target: number, placed: number}>}}
  */
 export function placePeople(record, { open, wells, plots }) {
   const year = editionYear(record.edition)
@@ -251,6 +251,7 @@ export function placePeople(record, { open, wells, plots }) {
     if (year < activity.years[0] || year > activity.years[1]) throw new Error(`${record.edition}: ${id} is dated ${activity.years.join('–')}`)
   }
   const placed = []
+  const walkers = []
   const ids = new Set()
   const reachOf = activity => figureReach(record.activities[activity].form)
   const clear = (x, y, reach) => open(x, y, reach) &&
@@ -262,7 +263,8 @@ export function placePeople(record, { open, wells, plots }) {
     let id = person.id
     while (ids.has(id)) id += 'x'
     ids.add(id)
-    placed.push({ ...person, id })
+    person.id = id
+    placed.push(person)
   }
 
   // Figures placed one by one: at their recorded place, or the nearest open ground within their radius.
@@ -340,21 +342,43 @@ export function placePeople(record, { open, wells, plots }) {
         const facing = rule.facing === 'anchor' ? bearingTo(x, y, anchor.x, anchor.y)
           : rule.facing === 'away-or-anchor' ? bearingTo(x, y, anchor.x, anchor.y) + (unitHash(key + 'away') < 0.5 ? 0 : 180)
             : unitHash(key + 'bearing') * 360
-        add({ id: `${record.edition}-${ruleId}-${Math.floor(unitHash(key) * 36 ** 6).toString(36).padStart(6, '0')}`,
-          activity, x, y, bearing: Math.round(((facing % 360) + 360) % 360), rule: ruleId, anchor: anchor.id, nudgedM: 0, reach })
+        const person = { id: `${record.edition}-${ruleId}-${Math.floor(unitHash(key) * 36 ** 6).toString(36).padStart(6, '0')}`,
+          activity, x, y, bearing: Math.round(((facing % 360) + 360) % 360), rule: ruleId, anchor: anchor.id, nudgedM: 0, reach }
+        add(person)
+        if (anchor.radius && ['sack', 'yoke', 'cart'].includes(record.activities[activity].form.pose)) walkers.push({ person, anchor })
         stat.placed++
       }
     }
   }
+  // Keep every original placement. A carrier can walk either way along the bearing, within the site's radius.
+  // Check each quarter metre against the ground and reserve the whole walk against later carriers, even on turns.
+  const point = (p, d) => [p.x + d * Math.sin(p.bearing * radians), p.y + d * Math.cos(p.bearing * radians)]
+  for (const { person, anchor } of walkers) {
+    const length = direction => {
+      let distance = 0
+      for (let d = 0.25; d <= 6; d += 0.25) {
+        const [x, y] = point(person, direction * d)
+        if (Math.hypot(x - anchor.x, y - anchor.y) > anchor.radius || !open(x, y, person.reach)) break
+        if (placed.some(other => other !== person &&
+          segmentDistance([x, y], [other.x, other.y], point(other, other.walkM ?? 0)) < person.reach + other.reach + clearanceM + 0.02)) break
+        distance = d
+      }
+      return Math.floor(distance)
+    }
+    const forward = length(1), back = length(-1)
+    if (Math.max(forward, back) >= 2) person.walkM = forward >= back ? forward : -back
+  }
   return { people: placed, stats }
 }
 
-/** The edition's people in the shipped form, [id, activity, lng, lat, bearing, rule, anchor, nudge in metres], which
+/** The edition's people in the shipped form, [id, activity, lng, lat, bearing, rule, anchor, nudge in metres, walk?], which
  * src/people-evidence.js reads. */
 export function shippedPeople(people) {
-  return people.map(({ id, activity, x, y, bearing, rule, anchor, nudgedM }) => {
+  return people.map(({ id, activity, x, y, bearing, rule, anchor, nudgedM, walkM }) => {
     const [lng, lat] = toLngLat([x, y])
-    return [id, activity, +lng.toFixed(7), +lat.toFixed(7), bearing, rule, anchor, nudgedM]
+    const row = [id, activity, +lng.toFixed(7), +lat.toFixed(7), bearing, rule, anchor, nudgedM]
+    if (walkM) row.push(walkM)
+    return row
   })
 }
 
