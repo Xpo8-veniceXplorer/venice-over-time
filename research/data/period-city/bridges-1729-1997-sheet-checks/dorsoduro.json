@@ -1,0 +1,149 @@
+{
+  "$comment": "Restricted: readings on the Austrian cadastre sheets of the Archivio di Stato di Venezia at the ordinary bridges of Dorsoduro, kept off the public area file until the archive clears their use (docs/rights.md, item 5); method in research/notes/city/bridges-1729-1997.md.",
+  "area": "dorsoduro",
+  "status": "restricted",
+  "public": false,
+  "checked": "2026-12-11",
+  "method": {
+    "en": "Each crossing’s present-day centre was carried onto the sheet through the sheet’s committed affine fit (research/data/survey-registrations), and a window of about 95 m around it was read on the archive’s IIIF image at about 4 px per metre. The checks cover crossings where Ughi’s plan and the 1808 register leave the date unclear or disagree. Their results are not applied to the public area file.",
+    "it": "Il centro attuale di ciascun passaggio è stato riportato sul foglio con l’affinità registrata del foglio (research/data/survey-registrations), e una finestra di circa 95 m intorno è stata letta sull’immagine IIIF dell’archivio a circa 4 px per metro. Le verifiche riguardano i passaggi in cui la pianta di Ughi e il catasto del 1808 lasciano incerta la data o non concordano. I risultati non sono applicati al file pubblico dell’area."
+  },
+  "sheets": [
+    {
+      "archiveId": "ASVE_MA_003270",
+      "label": "1: Città di Venezia – 5. San Polo",
+      "record": "https://asve.arianna4.cloud/patrimonio/2d0e0e7c-7fb6-4211-9897-852a4a40c4d7",
+      "registration": "research/data/survey-registrations/ASVE_MA_003270.json"
+    },
+    {
+      "archiveId": "ASVE_MA_003280",
+      "label": "6: Città di Venezia – 6. Dorsoduro",
+      "record": "https://asve.arianna4.cloud/patrimonio/431c6268-a0f1-40a1-8b1a-2d690bab8100",
+      "registration": "research/data/survey-registrations/ASVE_MA_003280.json"
+    },
+    {
+      "archiveId": "ASVE_MA_003283",
+      "label": "9: Città di Venezia – 6. Dorsoduro",
+      "record": "https://asve.arianna4.cloud/patrimonio/be4f7c40-1b25-474e-b4da-8732dd5039b4",
+      "registration": "research/data/survey-registrations/ASVE_MA_003283.json"
+    },
+    {
+      "archiveId": "ASVE_MA_003284",
+      "label": "10: Città di Venezia – 6. Dorsoduro",
+      "record": "https://asve.arianna4.cloud/patrimonio/06370206-e4c6-42a5-b12c-958d145c43da",
+      "registration": "research/data/survey-registrations/ASVE_MA_003284.json"
+    }
+  ],
+  "checks": [
+    {
+      "bridge": "dorsoduro-ponte-de-la-scuola",
+      "feature": 5593587082,
+      "sheet": "ASVE_MA_003270",
+      "result": "bridge",
+      "publicReading": "c1729 true; 1808 true",
+      "note": {
+        "en": "The sheet draws a crossing over the canal at this place.",
+        "it": "Il foglio disegna un passaggio sul rio in questo punto."
+      }
+    },
+    {
+      "bridge": "dorsoduro-ponte-de-la-toletta",
+      "feature": 5694331192,
+      "sheet": "ASVE_MA_003280",
+      "result": "bridge",
+      "publicReading": "c1729 unclear; 1808 true",
+      "note": {
+        "en": "The sheet draws a crossing over the canal at this place.",
+        "it": "Il foglio disegna un passaggio sul rio in questo punto."
+      }
+    },
+    {
+      "bridge": "dorsoduro-ponte-san-cristoforo",
+      "feature": 5562655632,
+      "sheet": "ASVE_MA_003283",
+      "result": "bridge",
+      "publicReading": "c1729 true; 1808 unclear",
+      "note": {
+        "en": "The sheet draws a crossing over the canal at this place.",
+        "it": "Il foglio disegna un passaggio sul rio in questo punto."
+      }
+    },
+    {
+      "bridge": "dorsoduro-ponte-de-l-umilta",
+      "feature": 5564509452,
+      "sheet": "ASVE_MA_003284",
+      "result": "bridge",
+      "publicReading": "c1729 unclear; 1808 true",
+      "note": {
+        "en": "The sheet draws a crossing over the canal at this place.",
+        "it": "Il foglio disegna un passaggio sul rio in questo punto."
+      }
+    },
+    {
+      "bridge": "dorsoduro-ponte-de-l-abazia",
+      "feature": 5564580642,
+      "sheet": "ASVE_MA_003284",
+      "result": "no-bridge",
+      "publicReading": "c1729 unclear; 1808 false",
+      "note": {
+        "en": "The sheet draws the canal open at this place, with no crossing.",
+        "it": "Il foglio disegna il rio aperto in questo punto, senza passaggio."
+      }
+    },
+    {
+      "bridge": "dorsoduro-ponte-sul-rio-della-salute-a-campo-de-la-salute",
+      "feature": 5564515352,
+      "sheet": "ASVE_MA_003284",
+      "result": "no-bridge",
+      "publicReading": "c1729 false; 1808 false",
+      "note": {
+        "en": "The sheet draws the canal open at this place, with no crossing.",
+        "it": "Il foglio disegna il rio aperto in questo punto, senza passaggio."
+      }
+    },
+    {
+      "bridge": "dorsoduro-ponte-dei-squartai",
+      "feature": 5562281062,
+      "sheet": "ASVE_MA_003270",
+      "result": "outside-drawn-area",
+      "publicReading": null,
+      "note": {
+        "en": "The place falls on the sheet’s frame outside the area the sheet draws, so the sheet says nothing about it.",
+        "it": "Il punto cade nella cornice del foglio fuori dall’area disegnata, perciò il foglio non dice nulla al riguardo."
+      }
+    },
+    {
+      "bridge": "dorsoduro-ponte-del-pagan",
+      "feature": 5562288352,
+      "sheet": "ASVE_MA_003270",
+      "result": "outside-drawn-area",
+      "publicReading": null,
+      "note": {
+        "en": "The place falls on the sheet’s frame outside the area the sheet draws, so the sheet says nothing about it.",
+        "it": "Il punto cade nella cornice del foglio fuori dall’area disegnata, perciò il foglio non dice nulla al riguardo."
+      }
+    },
+    {
+      "bridge": "dorsoduro-ponte-vinanti",
+      "feature": 5593595852,
+      "sheet": "ASVE_MA_003270",
+      "result": "outside-drawn-area",
+      "publicReading": null,
+      "note": {
+        "en": "The place falls on the sheet’s frame outside the area the sheet draws, so the sheet says nothing about it.",
+        "it": "Il punto cade nella cornice del foglio fuori dall’area disegnata, perciò il foglio non dice nulla al riguardo."
+      }
+    },
+    {
+      "bridge": "dorsoduro-ponte-lombardo",
+      "feature": 5694342892,
+      "sheet": "ASVE_MA_003280",
+      "result": "outside-drawn-area",
+      "publicReading": null,
+      "note": {
+        "en": "The place falls on the sheet’s frame outside the area the sheet draws, so the sheet says nothing about it.",
+        "it": "Il punto cade nella cornice del foglio fuori dall’area disegnata, perciò il foglio non dice nulla al riguardo."
+      }
+    }
+  ]
+}

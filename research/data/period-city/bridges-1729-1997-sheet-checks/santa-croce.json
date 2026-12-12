@@ -1,0 +1,154 @@
+{
+  "$comment": "Restricted: readings on the Austrian cadastre sheets of the Archivio di Stato di Venezia at the ordinary bridges of Santa Croce, kept off the public area file until the archive clears their use (docs/rights.md, item 5); method in research/notes/city/bridges-1729-1997.md.",
+  "area": "santa-croce",
+  "status": "restricted",
+  "public": false,
+  "checked": "2026-12-11",
+  "method": {
+    "en": "Each crossing’s present-day centre was carried onto the sheet through the sheet’s committed affine fit (research/data/survey-registrations), and a window of about 95 m around it was read on the archive’s IIIF image at about 4 px per metre. The checks cover crossings where Ughi’s plan and the 1808 register leave the date unclear or disagree. Their results are not applied to the public area file.",
+    "it": "Il centro attuale di ciascun passaggio è stato riportato sul foglio con l’affinità registrata del foglio (research/data/survey-registrations), e una finestra di circa 95 m intorno è stata letta sull’immagine IIIF dell’archivio a circa 4 px per metro. Le verifiche riguardano i passaggi in cui la pianta di Ughi e il catasto del 1808 lasciano incerta la data o non concordano. I risultati non sono applicati al file pubblico dell’area."
+  },
+  "sheets": [
+    {
+      "archiveId": "ASVE_MA_003263",
+      "label": "3: Città di Venezia – 4. Santa Croce",
+      "record": "https://asve.arianna4.cloud/patrimonio/32a7bf2b-82da-40b5-a223-45dcb1af7450",
+      "registration": "research/data/survey-registrations/ASVE_MA_003263.json"
+    },
+    {
+      "archiveId": "ASVE_MA_003270",
+      "label": "1: Città di Venezia – 5. San Polo",
+      "record": "https://asve.arianna4.cloud/patrimonio/2d0e0e7c-7fb6-4211-9897-852a4a40c4d7",
+      "registration": "research/data/survey-registrations/ASVE_MA_003270.json"
+    },
+    {
+      "archiveId": "ASVE_MA_003271",
+      "label": "2: Città di Venezia – 5. San Polo",
+      "record": "https://asve.arianna4.cloud/patrimonio/b9adecb3-a772-4ebc-b059-797bf6d21864",
+      "registration": "research/data/survey-registrations/ASVE_MA_003271.json"
+    }
+  ],
+  "checks": [
+    {
+      "bridge": "santa-croce-ponte-giovanelli",
+      "feature": 5694040062,
+      "sheet": "ASVE_MA_003263",
+      "result": "bridge",
+      "publicReading": "c1729 true; 1808 false",
+      "note": {
+        "en": "The sheet draws a crossing over the canal at this place.",
+        "it": "Il foglio disegna un passaggio sul rio in questo punto."
+      }
+    },
+    {
+      "bridge": "santa-croce-ponte-sul-rio-san-stae-a-fondamenta-giovanelli",
+      "feature": 5694035452,
+      "sheet": "ASVE_MA_003263",
+      "result": "unclear",
+      "publicReading": null,
+      "note": {
+        "en": "The sheet draws the canal here, but at the scale read a crossing cannot be told from the quays and streets around it.",
+        "it": "Il foglio disegna qui il rio, ma alla scala letta non si distingue un passaggio dalle fondamenta e dalle calli intorno."
+      }
+    },
+    {
+      "bridge": "santa-croce-ponte-sul-rio-san-stae-a-calle-va-al-forno",
+      "feature": 5694026252,
+      "sheet": "ASVE_MA_003263",
+      "result": "outside-drawn-area",
+      "publicReading": null,
+      "note": {
+        "en": "The place falls on the sheet’s frame outside the area the sheet draws, so the sheet says nothing about it.",
+        "it": "Il punto cade nella cornice del foglio fuori dall’area disegnata, perciò il foglio non dice nulla al riguardo."
+      }
+    },
+    {
+      "bridge": "santa-croce-ponte-del-tentor",
+      "feature": 5694011792,
+      "sheet": "ASVE_MA_003263",
+      "result": "outside-drawn-area",
+      "publicReading": null,
+      "note": {
+        "en": "The place falls on the sheet’s frame outside the area the sheet draws, so the sheet says nothing about it.",
+        "it": "Il punto cade nella cornice del foglio fuori dall’area disegnata, perciò il foglio non dice nulla al riguardo."
+      }
+    },
+    {
+      "bridge": "santa-croce-ponte-sul-rio-san-stae-a-fondamenta-de-le-grue",
+      "feature": 5694021272,
+      "sheet": "ASVE_MA_003271",
+      "result": "outside-drawn-area",
+      "publicReading": null,
+      "note": {
+        "en": "The place falls on the sheet’s frame outside the area the sheet draws, so the sheet says nothing about it.",
+        "it": "Il punto cade nella cornice del foglio fuori dall’area disegnata, perciò il foglio non dice nulla al riguardo."
+      }
+    },
+    {
+      "bridge": "santa-croce-ponte-cappello-o-dei-garzoti",
+      "feature": 5570865892,
+      "sheet": "ASVE_MA_003271",
+      "result": "outside-drawn-area",
+      "publicReading": null,
+      "note": {
+        "en": "The place falls on the sheet’s frame outside the area the sheet draws, so the sheet says nothing about it.",
+        "it": "Il punto cade nella cornice del foglio fuori dall’area disegnata, perciò il foglio non dice nulla al riguardo."
+      }
+    },
+    {
+      "bridge": "santa-croce-ponte-dei-tolentini",
+      "feature": 5694202712,
+      "sheet": "ASVE_MA_003270",
+      "result": "outside-drawn-area",
+      "publicReading": null,
+      "note": {
+        "en": "The place falls on the sheet’s frame outside the area the sheet draws, so the sheet says nothing about it.",
+        "it": "Il punto cade nella cornice del foglio fuori dall’area disegnata, perciò il foglio non dice nulla al riguardo."
+      }
+    },
+    {
+      "bridge": "santa-croce-ponte-cossetti",
+      "feature": 5562192062,
+      "sheet": "ASVE_MA_003270",
+      "result": "outside-drawn-area",
+      "publicReading": null,
+      "note": {
+        "en": "The place falls on the sheet’s frame outside the area the sheet draws, so the sheet says nothing about it.",
+        "it": "Il punto cade nella cornice del foglio fuori dall’area disegnata, perciò il foglio non dice nulla al riguardo."
+      }
+    },
+    {
+      "bridge": "santa-croce-ponte-marcello",
+      "feature": 5562297782,
+      "sheet": "ASVE_MA_003270",
+      "result": "outside-drawn-area",
+      "publicReading": null,
+      "note": {
+        "en": "The place falls on the sheet’s frame outside the area the sheet draws, so the sheet says nothing about it.",
+        "it": "Il punto cade nella cornice del foglio fuori dall’area disegnata, perciò il foglio non dice nulla al riguardo."
+      }
+    },
+    {
+      "bridge": "santa-croce-ponte-dei-tabacchi",
+      "feature": 5562269532,
+      "sheet": "ASVE_MA_003270",
+      "result": "outside-drawn-area",
+      "publicReading": null,
+      "note": {
+        "en": "The place falls on the sheet’s frame outside the area the sheet draws, so the sheet says nothing about it.",
+        "it": "Il punto cade nella cornice del foglio fuori dall’area disegnata, perciò il foglio non dice nulla al riguardo."
+      }
+    },
+    {
+      "bridge": "santa-croce-ponte-de-la-bergama",
+      "feature": 5570865902,
+      "sheet": "ASVE_MA_003270",
+      "result": "outside-drawn-area",
+      "publicReading": null,
+      "note": {
+        "en": "The place falls on the sheet’s frame outside the area the sheet draws, so the sheet says nothing about it.",
+        "it": "Il punto cade nella cornice del foglio fuori dall’area disegnata, perciò il foglio non dice nulla al riguardo."
+      }
+    }
+  ]
+}

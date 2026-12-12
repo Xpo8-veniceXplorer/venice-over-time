@@ -20,6 +20,7 @@ import { attachBoats, hasBoats } from './boats.js'
 import { attachBridgeDecks, attachGroundShadows, attachQuayWalls } from './ground-relief.js'
 import { attachPeriodGround } from './period-ground.js'
 import { bridge1500Forms } from './bridges-1500.js'
+import { periodBridgeEditions } from './bridges-period.js'
 import { attachSanSimeonFrontage } from './san-simeon-frontage.js'
 import { doganaFor } from './dogana-c1729.js'
 import { giustinianGateFor } from './giustinian-recanati-gate.js'
@@ -76,9 +77,11 @@ export function createPeriodSceneLayer({ eraId, grade, onBusy }) {
       const removeShadows = attachGroundShadows(map, scene, origin, scale, cityShadowCasters)
       const removeQuays = attachQuayWalls(map, scene, origin, scale)
       const removeBoats = attachBoats(map, scene, eraId, origin, scale)
-      const removeBridges = eraId === 'today' || eraId === '1500' ? attachBridgeDecks(map, scene, origin, scale,
+      const period = periodBridgeEditions[eraId]
+      const removeBridges = eraId === 'today' || eraId === '1500' || period ? attachBridgeDecks(map, scene, origin, scale,
         landmarks.filter(({ id }) => id.startsWith('ponte-')).map(({ coordinate }) => coordinate),
-        eraId === '1500' ? bridge1500Forms : undefined) : undefined
+        eraId === '1500' ? bridge1500Forms : period?.forms,
+        period ? { layer: 'city-period-bridges', outlines: 'city-period-bridge-outlines' } : undefined) : undefined
       return () => {
         removeBridges?.()
         removeBoats()
