@@ -18,9 +18,12 @@ import { roofscapeBuffers } from '../src/roofscape.js'
 import { blockSource, noFacade, parcelSources } from '../src/stock-sources.js'
 import { keptClass, overrides } from './support/bake-overrides.js'
 import { insideRing, tileFeatures, wallAt } from './support/tile-walls.js'
+import { stateAt } from './support/edition-effect.js'
 
 globalThis.location ??= new URL('https://example.org')
 const eras = ['1500', 'c1729', '1846', 'c1863', 'c1886', '1913', '1997', 'today']
+// A run that c. 1600 built back from c. 1729 starts at slot 0.5 and carries its c. 1729 record (scripts/period_city/c1600.py).
+const recordEra = slot => eras[Math.ceil(slot)]
 const parcels = JSON.parse(gunzipSync(readFileSync(new URL('../research/data/period-city/parcels-1846.geojson.gz', import.meta.url))))
 const parcel = id => parcels.features.find(({ properties }) => properties.id === id).properties
 const attributes = ['position', 'footprint', 'height', 'roof', 'appearance', 'date']
@@ -66,7 +69,7 @@ test('a parcel wall appears in 1846–1913 with the grades, height, type and not
     assert.ok(wall.first >= 2 && wall.last <= 5)
     assert.equal(wall.height, photograph.heightM)
     assert.equal(wall.facade_type, record.type)
-    const grades = { ...record.grades, height: photograph.editions[eras[wall.first]] }
+    const grades = { ...record.grades, height: photograph.editions[recordEra(wall.first)] }
     assert.deepEqual(attributes.map(attribute => wall[attribute + '_grade']), attributes.map(attribute => grades[attribute]))
     const { note } = tileEvidence.records[wall.evidence_id]
     for (const locale of ['en', 'it']) {
@@ -85,21 +88,21 @@ test('a parcel wall appears in 1846–1913 with the grades, height, type and not
     // A tall building carried back to 1500 or c. 1729 has no record before the 1808 register, so its date is unknown.
     const undated = /No record dates it before the 1808 register/.test(note) && wall.last <= 1
     // A Giudecca grade record of the period mask can grade an attribute D on its own evidence, as for the Zitelle roof.
-    const masked = giudeccaMask.gradeRecords.find(row => row.id === wall.building_id && row.editions.includes(eras[wall.first]))?.attributes ?? {}
+    const masked = giudeccaMask.gradeRecords.find(row => row.id === wall.building_id && row.editions.includes(recordEra(wall.first)))?.attributes ?? {}
     // A present tower standing in for the same or an earlier tower before its dated completion has height D, and D
     // for whatever else no source gives (research/data/period-city/church-rebuilds.json).
-    const event = churchEntry(wall, eras[wall.first])
+    const event = churchEntry(wall, recordEra(wall.first))
     const standin = event?.treatment === 'standin' ? event : null
     if (standin?.standinHeight) assert.equal(wall.height, standin.standinHeight, wall.building_id)
     // The earlier church grades D what its source says the present outline does not describe, such as San Lorenzo's
     // footprint and roof; a church parcel standing with it takes the same grades.
-    const earlier = wall.height_method === 'atlas-church-type' ? churchEntry(wall, eras[wall.first]) : null
+    const earlier = wall.height_method === 'atlas-church-type' ? churchEntry(wall, recordEra(wall.first)) : null
     // A bell tower on a parcel of its own follows the citywide tower rule (research/data/period-city/bell-towers.json).
     const tower = isTower(wall) ? towerRule(registerEntry(wall.building_id), eras[Math.min(wall.first, 2)]) : null
     // A bell-tower outline ends flat at its height with the roof D, takes its own edition grades, and a tower without a
     // measured or tagged height is a placeholder (D).
     const outline = bellTowers.outlines[wall.building_id]
-    const own = outline?.editions?.[eras[wall.first]]?.grades ?? {}
+    const own = outline?.editions?.[recordEra(wall.first)]?.grades ?? {}
     const outlineD = attribute => Boolean(outline) && ((attribute === 'roof' && wall.gable_across_rise === 0) ||
       own[attribute] === 'D' || (attribute === 'height' && /No survey record or tag gives this tower’s height/.test(note)))
     for (const attribute of attributes) {
@@ -120,9 +123,9 @@ test('the inspector shows the parcel grades and its pipeline note in English and
   const record = parcel('epfl1808-6639')
   for (const [locale, form, position] of [['en', 'Building from the 1808 cadastre', 'B · Depicted'],
     ['it', 'Edificio dal catasto del 1808', 'B · Raffigurato']]) {
-    const card = featureCard(eras[wall.first], 'ordinary-building', locale, wall)
+    const card = featureCard(recordEra(wall.first), 'ordinary-building', locale, wall)
     assert.ok(card.includes(form), locale)
-    assert.ok(card.includes(`${eras[wall.first]} / epfl1808-6639`), locale)
+    assert.ok(card.includes(`${recordEra(wall.first)} / epfl1808-6639`), locale)
     // The height sentence gives way to the photograph's reading (I11 bake); the concordance sentence follows it.
     const concordance = record.note[locale].split('. ')[1]
     assert.ok(card.includes(concordance.replaceAll('’', '&#39;')) || card.includes(concordance), locale)
@@ -167,7 +170,7 @@ test('demolitions cite the event only while the parcel stands and remove it afte
   for (const { id, effect } of events.events.filter(({ id }) => ['campo-manin-san-paternian', 'san-basilio-demolished',
     'santa-lucia-church-demolished', 'santa-lucia-first-station'].includes(id))) {
     for (const wall of overview.filter(p => p.tier === 'wall' && String(p.event_ids).split(',').includes(id))) {
-      assert.ok(effect.before.includes(wall.first) && effect.before.includes(wall.last), `${id} / ${wall.building_id}`)
+      assert.ok(stateAt({ id, effect }, wall.first) === 'before' && stateAt({ id, effect }, wall.last) === 'before', `${id} / ${wall.building_id}`)
     }
   }
   // The campo misses the church, so the Sommarioni entries for San Basilio and its campanile identify the parcels.
@@ -294,7 +297,8 @@ test('no ordinary wall keeps a placeholder height in 1500–Today outside the do
   const unexplained = []
   for (const wall of overview) {
     if (wall.tier !== 'wall' || wall.height_source !== 'atlas-modern-massing' || wall.height_grade !== 'D') continue
-    for (let edition = wall.first; edition <= Math.min(7, wall.last); edition++) {
+    // The baked editions; c. 1600 takes its runs from them (scripts/period_city/c1600.py).
+    for (const edition of [0, 1, 2, 3, 4, 5, 6, 7].filter(slot => wall.first <= slot && slot <= wall.last)) {
       // The edition's own class first: in 1500 and c. 1729 a held wall outside the cadastre is classed as bespoke.
       const groups = overrides.keptStock[String(edition)] ?? {}
       const own = Object.keys(groups).find(group => Array.isArray(groups[group])
@@ -327,8 +331,8 @@ test('no ordinary wall keeps a placeholder height in 1500–Today outside the do
     const proxy = /stand in for the earlier Benedictine complex|stands in for the earlier one/
       .test(tileEvidence.records[wall.evidence_id]?.note.en)
     // A Giudecca grade record of the period mask can grade the height D on its own evidence.
-    const masked = giudeccaMask.gradeRecords.find(row => row.id === wall.building_id && row.editions.includes(eras[wall.first]))?.attributes.height?.grade === 'D'
-    const outlineGrade = bellTowers.outlines[wall.building_id]?.editions?.[eras[wall.first]]?.grades?.height
+    const masked = giudeccaMask.gradeRecords.find(row => row.id === wall.building_id && row.editions.includes(recordEra(wall.first)))?.attributes.height?.grade === 'D'
+    const outlineGrade = bellTowers.outlines[wall.building_id]?.editions?.[recordEra(wall.first)]?.grades?.height
     assert.equal(wall.height_grade, outlineGrade ?? ((proxy && wall.last <= 1) || masked ? 'D' : 'C'), wall.building_id)
     assert.ok(wall.last <= 5, wall.building_id)
     if (wall.height_method === 'footprint-area') assert.ok([2, 3, 4].map(n => n * 3.1).some(h => Math.abs(h - wall.height) < 0.01) ||
@@ -371,7 +375,7 @@ test('churches, towers and other non-houses carry the no-façade type and draw n
   assert.ok(none.some(p => p.height_source === 'period-city-persisted'))
   assert.ok(none.some(p => p.height_source === 'period-city-today'))
   for (const wall of none.slice(0, 200)) {
-    assert.equal(typeFacadeEligible(eras[wall.first], wall), false, wall.building_id)
+    assert.equal(typeFacadeEligible(recordEra(wall.first), wall), false, wall.building_id)
   }
   const house = { building_id: 'test-house', tier: 'wall', base: 0, height: 12, first: 2, last: 5, height_source: 'epfl-1808-parcels' }
   assert.equal(typeFacadeEligible('1846', { ...house, facade_type: 'palazzetto' }), true)
@@ -390,7 +394,8 @@ test('block roof units stand in 1500 and c. 1729 with the grades, height, type a
     for (const wall of walls) {
       const record = blockRecords[era].get(wall.building_id)
       assert.ok(record, wall.building_id)
-      assert.deepEqual([wall.first, wall.last], [edition, edition], wall.building_id)
+      // c. 1600 extends a unit's run to slot 0.5 where it builds the edition back from it (scripts/period_city/c1600.py).
+      assert.ok([[edition, edition], edition ? [0.5, 1] : [0, 0.5]].some(run => run.join() === [wall.first, wall.last].join()), wall.building_id)
       // A church parcel lying mostly inside a church that the edition draws as the earlier church stands with it, at
       // 9 m with the church's record and grades (san-marco-1500-independent-final-recheck-i6.json, bakeCorrections[0]).
       if (wall.height_method === 'atlas-church-type') {

@@ -42,6 +42,9 @@ const events = Object.fromEntries(Object.entries(table.events).map(([id, event])
   }]
 }))
 
+/** A dated event as a pipeline card lists it, by its id in the event list. @param {string} id */
+export const pipelineEvent = id => events[id]
+
 const forms = {
   parcel: bi('Building from the 1808 cadastre', 'Edificio dal catasto del 1808'),
   persisted: bi('Church, tower or large building carried back', 'Chiesa, torre o grande edificio riportato'),

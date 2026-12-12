@@ -15,6 +15,7 @@ import { earlyEditionNotes } from '../src/early-reader.js'
 import { readState } from '../src/state.js'
 import { validateCatalog } from '../scripts/validate.js'
 import { reader } from '../src/template.js'
+import { editionSlot } from '../src/evidence-editions.js'
 
 const eras = editions('en')
 test('published catalog covers the landmark inventory and both languages', () => {
@@ -40,9 +41,11 @@ test('published catalog covers the landmark inventory and both languages', () =>
     for (const p of places) assert.ok(page.includes('id="read-' + p.id + '"'))
   }
 })
-test('the public timeline includes eight early editions and tile indices keep their original order', () => {
+test('the public timeline includes eight early editions and the city editions in slot order', () => {
   const early = ['421', 'c540', 'c700', 'c840', 'c1000', 'c1100', 'c1200', 'c1346']
-  const legacy = ['1500', 'c1729', '1846', 'c1863', 'c1886', '1913', '1997', 'today']
+  const legacy = ['1500', 'c1600', 'c1729', '1846', 'c1863', 'c1886', '1913', '1997', 'today']
+  // Tile and tracing ranges use each edition's slot, which rises with the list (src/evidence-editions.js).
+  assert.deepEqual(legacy.map(editionSlot), [0, 0.5, 1, 2, 3, 4, 5, 6, 7])
   assert.deepEqual([...earlyEditionIds], early)
   for (const locale of ['en', 'it']) {
     assert.deepEqual(editions(locale).map(({ id }) => id), [...early, ...legacy])

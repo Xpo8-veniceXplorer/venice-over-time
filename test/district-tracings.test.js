@@ -12,6 +12,7 @@ import { addDistrictTraces, findEditionTrace, loadTraceRecord, traceFromHits } f
 import { featureCard, traceCard } from '../src/review-reader.js'
 import { escape as h } from '../src/template.js'
 import { validateStyleMin } from '@maplibre/maplibre-gl-style-spec'
+import { editionSlot } from '../src/evidence-editions.js'
 
 test('tracings publish searchable date ranges, local polygons and clickable source records', () => {
   const lng = 12.33, lat = 45.44
@@ -141,7 +142,7 @@ test('the tobacco works comparison belongs to the original c. 1863 Sant’Andrea
   const edition = 'c1863'
   const { records, sources } = await loadTraceRecord('santa-croce')
   const trace = records[id]
-  assert.equal((await findEditionTrace(id, evidenceEditionIds.indexOf(edition))).id, id)
+  assert.equal((await findEditionTrace(id, editionSlot(edition))).id, id)
   assert.equal(trace.kind, 'water')
   assert.equal(trace.height, 0)
   const comparison = /ASVE_MA_003264/
@@ -265,7 +266,7 @@ test('the Giudecca woodcut details belong only to their published 1500 group sel
       assert.ok(card.includes(`<strong>${grade}</strong>`))
       assert.ok(card.includes(`href="${path}"`))
       for (const era of evidenceEditionIds.slice(1)) {
-        assert.equal(await findEditionTrace(id, evidenceEditionIds.indexOf(era)), undefined)
+        assert.equal(await findEditionTrace(id, editionSlot(era)), undefined)
         assert.doesNotMatch(traceCard(era, trace, sources, locale), marker)
       }
     }
@@ -298,7 +299,7 @@ test('map hits prefer nested plans and shorelines while preserving unrelated lay
   assert.equal(await traceFromHits([unrelated, island, church]), unrelated.properties)
   assert.equal(await traceFromHits([island, island]), island.properties)
 
-  const edition = evidenceEditionIds.indexOf('1997')
+  const edition = editionSlot('1997')
   assert.equal(await findEditionTrace(church.properties.id, edition), index.find(f => f.id === church.properties.id))
   assert.equal(await findEditionTrace(church.properties.id, edition - 1), undefined)
   assert.equal(await findEditionTrace(church.properties.id, edition + 1), undefined)

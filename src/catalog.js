@@ -1,6 +1,7 @@
 import santaCroce from '../research/data/early-santa-croce.json' with { type: 'json' }
 import surveys from '../research/data/surveys.json' with { type: 'json' }
 import places from '../research/data/places.json' with { type: 'json' }
+import c1600 from '../research/data/period-city/c1600.json' with { type: 'json' }
 import { copy } from './copy.js'
 import { earlyEditionIds, earlyEditions, earlyPlaces } from './early-editions.js'
 
@@ -256,7 +257,7 @@ export function placeForEra(era, placeId, locale = 'en', compareFrom = '') {
  * accuracy?:string, accuracyIt?:string, depiction?:string, depictionIt?:string,
  * publication?:string, publicationIt?:string, rightsIt?:string,
  * registration?:{checkpoints:number, p90Meters:number}}} Edition */
-// Tile and tracing feature ranges use the index in this list.
+// Tile and tracing feature ranges use each edition's slot (src/evidence-editions.js), not its index in this list.
 /** @returns {Edition[]} */
 export function legacyEditions(locale) {
   const t = copy[locale]
@@ -271,6 +272,22 @@ export function legacyEditions(locale) {
       url: 'https://www.clevelandart.org/art/1949.565',
       rights: 'CC0',
       thumbnail: '/prints/venice-1500-thumb.webp',
+    },
+    // c. 1600 is built back from c. 1729 and has no plan of its own, so it shows only the 3D city. Scolari's plan is
+    // its linked comparison source, the packet's first source image (research/data/period-city/c1600.json); its link and
+    // rights are written here, as 1500's are, so the startup script leaves the packet's image list out
+    // (test/c1600-edition.test.js checks they match).
+    {
+      id: 'c1600',
+      year: 1600,
+      mode: 'reconstruction',
+      label: 'c. 1600',
+      title: c1600.editionNote.title[locale].split(' · ')[1],
+      credit: t.c1600Credit,
+      url: 'https://www.rijksmuseum.nl/en/collection/object/Plattegrond-van-Venetie--dd80e1521e14c3b3480a11d587384621',
+      rights: 'Public domain (Rijksmuseum)',
+      depiction: c1600.editionNote.note.en,
+      depictionIt: c1600.editionNote.note.it,
     },
     ...surveys.map((era) => ({ ...era, mode: 'survey' })),
     {

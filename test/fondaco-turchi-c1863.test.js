@@ -9,8 +9,9 @@ import { landmarkDefinitions } from '../src/city-landmarks.js'
 import { earlySiteRecord } from '../src/early-sites.js'
 import { fondacoTurchiEdge, fondacoTurchiEdition, fondacoTurchiId, fondacoTurchiLandmark } from '../src/fondaco-turchi-c1863.js'
 import { featureCard } from '../src/review-reader.js'
+import { editionSlot } from '../src/evidence-editions.js'
 
-const editionIndex = evidenceEditionIds.indexOf(fondacoTurchiEdition)
+const editionIndex = editionSlot(fondacoTurchiEdition)
 const wallId = 'osm-19269730-ce80a21211d73f72'
 
 test('the lower arcade follows the canal edge of the shipped courtyard wall', () => {

@@ -72,6 +72,7 @@ Each edition from 1500 has its own palette for wall plaster, stone trim and roof
 | Edition | Colour source | Samples | Grade |
 | --- | --- | --- | --- |
 | 1500 | The True Cross cycle: Carpaccio’s Rialto (c. 1496), Gentile Bellini’s San Lorenzo (1500) and Mansueti’s Campo San Lio (c. 1494), Gallerie dell’Accademia | 10 lit wall areas, 4 trim. Roofs from the 1998 orthophoto. | C. B only for a frontage a canvas shows, recorded on that frontage. |
+| c. 1600 | None sampled. Arzenti’s view of 1620–1630 (Museo Correr) is the only colour view near 1600; it was compared by eye at the fixed cameras (red-brown roofs, pink, ochre and cream plaster, white Istrian stone on the public buildings) and not measured. | Walls and trim: the 1500 and c. 1729 palettes joined, weighted by year, 56% and 44%. Roofs from the 1998 orthophoto. | C, carried from the neighbouring editions |
 | c. 1729 | Canaletto’s two Ca’ Rezzonico views (1721–1724) and Carlevarijs’s regatta of 1711 (Getty) | 12 walls, 2 trim. Roofs from the 1998 orthophoto. | C. B where a view shows the frontage. |
 | 1846, c. 1863 and c. 1886 | None. Daguerreotypes and albumen prints are black and white, so they grade form, never colour. | Walls and trim: the c. 1729 and 1913 palettes joined, weighted by year, 36% and 64% in 1846, 27% and 73% in c. 1863, 15% and 85% in c. 1886. Roofs from the 1998 orthophoto. | C, carried from the neighbouring editions |
 | 1913 | Léon’s October 1912 autochromes A 71 253, A 4 020 S, A 4 011 and A 4 006 S (CC0 per plate) | 6 walls, 2 trim. Roofs from the 1998 orthophoto. | C. B where a plate shows the frontage. |
@@ -141,6 +142,8 @@ In the eight city editions from 1500 to Today, every ordinary wall without its o
 - No finished pink-and-white lozenge wall on the Doge's Palace in c. 1346. The basin wing was only begun in 1340.
 - No frescoes on the Fondaco dei Tedeschi in 1500.
 - No stone Rialto bridge before its rebuilding in 1588–1591, and no timber one after.
+- In c. 1600, no Salute before 1631 and no rebuilt Dogana da Mar before 1676: the Santissima Trinità and the earlier customs house stand there. No Rossi façade on San Stae before 1709.
+- In c. 1600, no Procuratie Nuove beyond the ten arcades that stood in 1597, no finished Prigioni Nuove (1589–1614) and no Bridge of Sighs (1600–1603 or 1614). [How the bake builds c. 1600](period-city-1600.md#how-the-bake-builds-it)
 - No tall lead domes on San Marco in c. 1200.
 - No tiled roofscape in 421 to c. 840 in the lagoon settlements. Thatch or shingle is unresolved, so both stay C.
 

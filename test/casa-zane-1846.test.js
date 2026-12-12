@@ -4,11 +4,11 @@ import test from 'node:test'
 import { setTimeout } from 'node:timers/promises'
 import { VectorTile } from '@mapbox/vector-tile'
 import Pbf from 'pbf'
-import { evidenceEditionIds } from '../src/city-evidence.js'
 import { domesticFacadeFor } from '../src/domestic-facades.js'
 import { featureCard } from '../src/review-reader.js'
 import { installSceneDoubles } from './support/scene-entry.js'
 import { wallAt } from './support/tile-walls.js'
+import { editionSlot } from '../src/evidence-editions.js'
 
 const wallId = 'osm-20223010-e6d950de06605680'
 const marker = /data-casa-zane-1846-evidence/
@@ -19,7 +19,7 @@ const buildings = new VectorTile(new Pbf(readFileSync(new URL(
 const records = Array.from({ length: buildings.length }, (_, i) => buildings.feature(i))
 
 function active(part, era) {
-  const edition = evidenceEditionIds.indexOf(era)
+  const edition = editionSlot(era)
   return part.properties.first <= edition && part.properties.last >= edition
 }
 
@@ -30,7 +30,7 @@ function partOfHouse(tier, era = '1846') {
   const anchor = records.find(part => active(part, '1846') && part.properties.building_id === wallId &&
     part.properties.tier === 'wall').properties
   const successor = part ?? (tier === 'wall' && ['1500', 'c1729', 'c1863', 'c1886', '1913'].includes(era)
-    ? wallAt([anchor.building_lon, anchor.building_lat], evidenceEditionIds.indexOf(era)) : undefined)
+    ? wallAt([anchor.building_lon, anchor.building_lat], editionSlot(era)) : undefined)
   assert.ok(successor, `${era} ${tier}`)
   return successor
 }

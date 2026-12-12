@@ -1,9 +1,9 @@
-// Meshes for the wellheads and the flagstaff of the 1500 edition (src/campo-fixture-evidence.js), standing on the
+// Meshes for the wellheads and the flagstaff of the 1500 edition and of c. 1600 (src/campo-fixture-evidence.js), standing on the
 // ground of their campo. Each part is one instanced mesh whose instances name their records for picking.
 import maplibregl from 'maplibre-gl'
 import { BoxGeometry, CylinderGeometry, InstancedMesh, LatheGeometry, MeshStandardMaterial, Object3D, Vector2 } from 'three'
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js'
-import { campoFixtureEdition, campoFixtureEvidence, campoFixtureForms, campoFixtures1500 } from './campo-fixture-evidence.js'
+import { campoFixtureEvidence, campoFixtureForms, campoFixturesFor } from './campo-fixture-evidence.js'
 
 const { MercatorCoordinate } = maplibregl
 const { wellhead, flagstaff } = campoFixtureForms
@@ -59,10 +59,11 @@ const parts = [
  * @returns {() => void}
  */
 export function attachCampoFixtures(scene, eraId, origin, scale) {
-  if (eraId !== campoFixtureEdition) return () => {}
+  const drawn = campoFixturesFor(eraId)
+  if (!drawn.length) return () => {}
   const transform = new Object3D()
   const meshes = parts.map(({ name, kind, geometry, color }) => {
-    const fixtures = campoFixtures1500.filter(fixture => fixture.kind === kind)
+    const fixtures = drawn.filter(fixture => fixture.kind === kind)
     const mesh = new InstancedMesh(geometry(), new MeshStandardMaterial({ color, roughness: 1, flatShading: true }), fixtures.length)
     mesh.name = `campo-fixtures/${name}`
     fixtures.forEach(({ coordinate }, index) => {
@@ -73,7 +74,7 @@ export function attachCampoFixtures(scene, eraId, origin, scale) {
       transform.updateMatrix()
       mesh.setMatrixAt(index, transform.matrix)
     })
-    mesh.userData.campoFixtures = fixtures.map(campoFixtureEvidence)
+    mesh.userData.campoFixtures = fixtures.map(fixture => campoFixtureEvidence(fixture, eraId))
     mesh.computeBoundingSphere()
     scene.add(mesh)
     return mesh

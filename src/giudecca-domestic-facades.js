@@ -1,5 +1,6 @@
 import { periodMaterials } from './period-materials.js'
 import { modernStockSources } from './stock-sources.js'
+import { isEditionSlot } from './evidence-editions.js'
 
 /** @typedef {Partial<import('./period-materials.js').Appearance>} Evidence */
 
@@ -69,8 +70,8 @@ export function giudeccaFacadeWall(properties) {
   const { building_id: id, tier, base, height, first, last, height_source: source } = properties
   if (tier !== 'wall' || base !== 0 || typeof id !== 'string' ||
       typeof height !== 'number' || height < 5.5 || height > 16 || !Number.isFinite(height) ||
-      typeof first !== 'number' || !Number.isInteger(first) || first > todayEdition ||
-      typeof last !== 'number' || !Number.isInteger(last) || last < todayEdition ||
+      typeof first !== 'number' || !isEditionSlot(first) || first > todayEdition ||
+      typeof last !== 'number' || !isEditionSlot(last) || last < todayEdition ||
       !modernStockSources.includes(String(source))) return
   return id === fregnanWallId ? fregnan : giudeccaFacadeEvidence('today', id)
 }

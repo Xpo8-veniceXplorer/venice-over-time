@@ -310,8 +310,11 @@ export function landmarkDefinitions(eraId) {
   if (eraId === '1500') landmarks.push(sanLorenzoBridge, eufemiaBellTower1500)
   if (eraId === '1500') landmarks.push({ id: procuratie1500Id, coordinate: procuratie1500Anchor,
     bearing: procuratie1500Bearing, build: medievalProcuratie })
-  if (eraId === '1500') landmarks.push(clockTower1500, trinita1500)
-  if (eraId === 'c1729') landmarks.push(sanPoloMarketC1729)
+  if (eraId === '1500') landmarks.push(clockTower1500)
+  // The Santissima Trinità stood until 1631 and the Fabbriche Nuove from 1554–1556, so c. 1600 draws both
+  // (research/data/period-city/c1600-build.json).
+  if (['1500', 'c1600'].includes(eraId)) landmarks.push(trinita1500)
+  if (['c1600', 'c1729'].includes(eraId)) landmarks.push(sanPoloMarketC1729)
   if (eraId === carminiEdition) landmarks.push(carminiLandmark)
   if (eraId === fondacoTurchiEdition) landmarks.push(fondacoTurchiLandmark)
   if (eraId === '1846') landmarks.push(railwayApproach1846)

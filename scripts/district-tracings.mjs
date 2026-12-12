@@ -4,7 +4,8 @@ import { URL } from 'node:url'
 import { GeoJSONVT } from '@maplibre/geojson-vt'
 import { fromGeojsonVt } from '@maplibre/vt-pbf'
 import { districtTraceBounds as bounds } from '../src/district-tracings.js'
-import { productionAreas, evidenceAttributes, coverageRows, evidenceSources, evidenceEditionIds } from '../src/city-evidence.js'
+import { productionAreas, evidenceAttributes, coverageRows, evidenceSources } from '../src/city-evidence.js'
+import { editionSlot } from '../src/evidence-editions.js'
 
 const sourceDir = new URL('../research/data/district-work/', import.meta.url)
 const world = [-180, -85, 180, 85]
@@ -83,7 +84,7 @@ export function traceAssets(districts) {
   }
   assets.set('index.json', JSON.stringify(index))
   const rows = coverageRows.map(row => {
-    const edition = evidenceEditionIds.indexOf(row.eraId)
+    const edition = editionSlot(row.eraId)
     const traces = index.filter(f => f.area === row.areaId && f.first <= edition && edition <= f.last)
     return {
       ...row,

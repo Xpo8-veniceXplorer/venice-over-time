@@ -13,7 +13,7 @@ import { bovolo } from './bovolo.js'
 import { giudecca1913Disposition, giudecca1913DispositionLabel, giudecca1913Target } from './giudecca-1913-audit.js'
 import { zeccaCourt } from './zecca-c1886.js'
 import { findEditionTrace, loadTraceRecord, traceFromHits, traceInEdition } from './district-tracings.js'
-import { evidenceAttributes, evidenceEditionIds } from './evidence-editions.js'
+import { editionSlot, evidenceAttributes } from './evidence-editions.js'
 import { districtCamera, isComparisonCamera, nearestPlace, reviewCamera } from './review-cameras.js'
 import { sceneLocation } from './scene-location.js'
 import { insideModel } from './lagoon-coverage.js'
@@ -346,7 +346,7 @@ async function restoreTrace() {
   pendingTrace = trace ? saved : undefined
   if (!trace) return
   try {
-    const feature = await findEditionTrace(trace, evidenceEditionIds.indexOf(era))
+    const feature = await findEditionTrace(trace, editionSlot(era))
     if (pendingTrace !== saved || state.trace !== trace || state.era !== era) return
     pendingTrace = undefined
     if (!feature) {
@@ -360,7 +360,7 @@ async function restoreTrace() {
 }
 async function showTrace(target, opener) {
   const eraId = state.era
-  const edition = evidenceEditionIds.indexOf(eraId)
+  const edition = editionSlot(eraId)
   const token = revision
   const action = ++traceAction
   try {
@@ -840,7 +840,7 @@ document.addEventListener('click', (event) => {
   if (button.dataset.mode || button.hasAttribute('data-source')) {
     if (state.compareFrom && button.dataset.mode === '3d') return
     const era = findEra()
-    state.view = button.dataset.mode || (era.mode === 'survey' ? 'historic' : era.mode)
+    state.view = button.dataset.mode || (era.mode === 'survey' ? 'historic' : era.mode === 'reconstruction' ? '3d' : era.mode)
     if (state.view !== '3d') state.todaySplit = false
     if (state.view === 'flat') state.camera = { ...state.camera, pitch: 0, bearing: 0 }
     record(true)
@@ -884,7 +884,7 @@ document.addEventListener('click', (event) => {
     return
   }
   if (button.hasAttribute('data-open-trace'))
-    return showTrace(findEditionTrace(state.trace, evidenceEditionIds.indexOf(state.era)), button)
+    return showTrace(findEditionTrace(state.trace, editionSlot(state.era)), button)
   if (button.hasAttribute('data-open-building')) return withInspector(({ santaCroce1913SamplePath }) => {
     if (sampleOmission(state.era, state.building) || giudecca1913Disposition(state.era, state.building) ||
         santaCroce1913SamplePath(state.era, state.building))
@@ -959,7 +959,7 @@ document.addEventListener('click', (event) => {
         if (!chooser.open) return
         const host = chooser.querySelector('div')
         try {
-          const index = evidenceEditionIds.indexOf(state.era)
+          const index = editionSlot(state.era)
           const available = (await loadTraceRecord()).filter(f => traceInEdition(f, index))
           if (pendingTrace === state) await restoreTrace()
           const { productionAreas } = await import('./city-evidence.js')
@@ -1084,7 +1084,7 @@ infoControl.addEventListener('submit', async (event) => {
   }
   if (form.id === 'trace-form') {
     const token = revision
-    const feature = await findEditionTrace(fields.get('feature'), evidenceEditionIds.indexOf(state.era))
+    const feature = await findEditionTrace(fields.get('feature'), editionSlot(state.era))
     if (!feature || token !== revision || !form.isConnected || !infoControl.open) return
     const camera = map?.traceCamera(feature.bounds)
     if (!camera) return

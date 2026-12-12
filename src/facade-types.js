@@ -6,7 +6,8 @@ import { bovolo } from './bovolo.js'
 import { cannaregioHouse } from './cannaregio-c1863-facade.js'
 import { botera1500Appearance, featureEvidence } from './city-evidence.js'
 import { cannaregioTypeFacadeIds } from './cannaregio-today-evidence.js'
-import { domesticFacadeEditions, domesticFacadeFor, isHeldWall } from './domestic-facades.js'
+import { domesticFacadeFor, isHeldWall } from './domestic-facades.js'
+import { editionSlot, isEditionSlot } from './evidence-editions.js'
 import { evidenceCards } from './evidence-cards/index.js'
 import { addReference, bilingual } from './evidence-sources.js'
 import { giudecca1913Disposition } from './giudecca-1913-audit.js'
@@ -34,6 +35,9 @@ export const facadeTypeIds = ['casa', 'casa-a-schiera', 'palazzetto', 'palazzo',
 export const facadeTypeEditions = /** @type {Record<string, number>} */ (data.editions)
 export const facadeTypeSources = data.sources
 const rules = /** @type {Record<string, Record<FacadeType, FacadeRule>>} */ (/** @type {unknown} */ (data.rules))
+// c. 1600 builds its houses from the 1500 types, the types of its appearance profile (research/data/period-appearance.json).
+/** @type {Record<string, string>} */
+const ruleEditions = { c1600: '1500' }
 // A conservative cutoff: above 32 m the shipped ordinary walls are mostly churches and bell towers at
 // the 38 m massing cap. A few taller surveyed buildings in Today wait with them until the tiles assign a type.
 const houseHeightLimit = 32
@@ -63,8 +67,9 @@ export function hasBespokeFrontage(eraId, id) {
 
 /** @param {string} eraId @param {string} type @returns {FacadeRule | undefined} */
 export function facadeTypeRule(eraId, type) {
-  return Object.hasOwn(rules, eraId) && Object.hasOwn(rules[eraId], type)
-    ? rules[eraId][/** @type {FacadeType} */ (type)] : undefined
+  const edition = ruleEditions[eraId] ?? eraId
+  return Object.hasOwn(rules, edition) && Object.hasOwn(rules[edition], type)
+    ? rules[edition][/** @type {FacadeType} */ (type)] : undefined
 }
 
 /** Stone trim is drawn only from the material's first supported year. @param {string} eraId @param {FacadeRule} rule */
@@ -164,12 +169,12 @@ export function facadeTypeFor(properties) {
  */
 export function typeFacadeEligible(eraId, properties) {
   // Edition slots follow the city bake, not the key order of the rule data.
-  const edition = Object.hasOwn(facadeTypeEditions, eraId) ? domesticFacadeEditions.indexOf(eraId) : -1
+  const edition = Object.hasOwn(facadeTypeEditions, eraId) ? editionSlot(eraId) : -1
   const { building_id: id, tier, base, height, first, last, height_source: source } = properties
   return edition >= 0 && tier === 'wall' && base === 0 && typeof id === 'string' &&
     typeof height === 'number' && Number.isFinite(height) && height > 0 &&
     (height <= houseHeightLimit || facadeTypeIds.includes(/** @type {FacadeType} */ (properties.facade_type))) &&
-    Number.isInteger(first) && Number.isInteger(last) && Number(first) <= edition && edition <= Number(last) &&
+    isEditionSlot(first) && isEditionSlot(last) && Number(first) <= edition && edition <= Number(last) &&
     ordinarySources.includes(String(source)) && properties.facade_type !== noFacade && !Object.hasOwn(properties, 'landmark_anchor') &&
     !Object.hasOwn(properties, 'ordinary_review') && !isRialtoNonHouse(id) && !bespokeFrontages.has(eraId + '/' + id) &&
     !isHeldWall(eraId, id) && !giudecca1913Disposition(eraId, id) && !grassiGardenDisposition(eraId, id) &&

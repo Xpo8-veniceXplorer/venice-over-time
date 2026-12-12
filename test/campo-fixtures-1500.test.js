@@ -140,7 +140,8 @@ test('the geometry matches the recorded dimensions', () => {
 test('only the 1500 scene gets the meshes, one instance per fixture on the ground, and removing them clears the scene', () => {
   const origin = maplibregl.MercatorCoordinate.fromLngLat([12.335, 45.435])
   const scale = origin.meterInMercatorCoordinateUnits()
-  for (const eraId of evidenceEditionIds.filter(id => id !== '1500')) {
+  // c. 1600 keeps them too (test/c1600-edition.test.js).
+  for (const eraId of evidenceEditionIds.filter(id => !['1500', 'c1600'].includes(id))) {
     const scene = new Scene()
     const remove = attachCampoFixtures(scene, eraId, origin, scale)
     assert.equal(scene.children.length, 0, eraId)

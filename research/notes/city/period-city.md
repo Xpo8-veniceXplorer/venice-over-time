@@ -479,6 +479,10 @@ The I11 bake fixes what the cards cite and say where the independent re-checks o
 - **Sources a card names.** Every distinct wall card was swept for a note naming an author and year that no source on the card names. Santa Fosca in c. 1729 now cites Levi’s p. 33, San Nicolò dei Mendicoli in 1846–1913 his p. 87, and San Giorgio Maggiore’s tower in 1500 his book; the Santa Chiara parcel names in each edition only the plan it cites there.
 - **Wording and links.** A single storey reads “1 storey at 3.1 m”, without “each”, and every card’s source lists hold each link once.
 
+### c. 1600
+
+c. 1600 takes slot 0.5 between 1500 and c. 1729 ([`slots.py`](../../../scripts/period_city/slots.py)). The bake draws the eight other editions unchanged and then [`c1600.py`](../../../scripts/period_city/c1600.py) builds c. 1600 back from their runs: every c. 1729 run outside a dated site is extended to slot 0.5, the 1500 state stands inside the sites of the 25 changes after 1600 and of San Stae, nothing of either edition stands inside the six works under way, which are marked as site locators, the Procuratie Nuove keep ten arcades and the Fondamente Nove band is bare reclaimed ground. The island areas are built back by the same rule from their dated inputs, with the changes dated after 1600 in their 1500 state. The roof bake joins a unit's 1500, c. 1600 and c. 1729 runs when the roof is unchanged. `c1600` in [`bake-overrides.json`](../../data/period-city/bake-overrides.json) records each treatment, site and count. [How the bake builds c. 1600](period-city-1600.md#how-the-bake-builds-it)
+
 ### Tower measurements after the independent rechecks
 
 The regional survey distinguishes elevation at the foot, eaves elevation and relative building height. Levi often gives an overall tower height. The map cards identify the surveyed unit and show the measurements available for it. Where the historical form differs, the edition record gives the source for the difference and grades the reconstructed height or roof separately. [Tower records by parcel and outline](../../data/period-city/bell-towers.json)

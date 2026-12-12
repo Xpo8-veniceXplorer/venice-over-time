@@ -10,6 +10,7 @@ import { evidenceSources, featureEvidence } from '../src/city-evidence.js'
 import { landmarkDefinitions } from '../src/city-landmarks.js'
 import { curvedFrontPorts } from '../src/sant-andrea-fort.js'
 import { insideRing, tileFeatures } from './support/tile-walls.js'
+import { editionSlot } from '../src/evidence-editions.js'
 
 const eras = ['1500', 'c1729', '1846', 'c1863', 'c1886', '1913', '1997', 'today']
 const read = (/** @type {string} */ path) => JSON.parse(readFileSync(new URL('../' + path, import.meta.url), 'utf8'))
@@ -27,8 +28,9 @@ const slots = id => [...new Set(walls.filter(wall => wall.building_id === id)
 const sites = ['forte-sant-andrea', 'tezon-grande', 'torre-massimiliana', 'ridotto-nuovo-casemate', 'sant-erasmo-church']
 /** The area's sites an edition draws. @param {string} era */
 const drawn = era => landmarkDefinitions(era).filter(({ id }) => sites.includes(id))
-/** The slots in which a surface id stands. @param {string} id */
-const surfaceSlots = id => revisions.filter((/** @type {any} */ { properties }) => properties.id === id).map((/** @type {any} */ { properties }) => properties.first).sort()
+/** The editions, by slot, whose input draws a surface id: each surface's last slot, as c. 1600 (slot 0.5) is built back
+ * from c. 1729 (scripts/period_city/c1600.py). @param {string} id */
+const surfaceSlots = id => revisions.filter((/** @type {any} */ { properties }) => properties.id === id).map((/** @type {any} */ { properties }) => properties.last).sort()
 
 test('the Certosa has dated ground in every edition from 1500 to 1997 and no building before Today', () => {
   const centre = /** @type {[number, number]} */ ([12.3720, 45.4335])
@@ -38,8 +40,9 @@ test('the Certosa has dated ground in every edition from 1500 to 1997 and no bui
   for (const [slot, era] of eras.entries()) {
     assert.equal(featureEvidence(era, id).state, slot <= 6 ? 'present' : 'outside-edition', era)
     if (slot > 6) continue
-    const ground = revisions.find((/** @type {any} */ { properties }) => properties.id === id && properties.first === slot)
-    assert.deepEqual(ground.properties, { id, kind: 'land', first: slot, last: slot, area: 'sant-erasmo' }, era)
+    const ground = revisions.find((/** @type {any} */ { properties }) => properties.id === id && properties.last === slot)
+    const first = era === 'c1729' ? editionSlot('c1600') : slot
+    assert.deepEqual(ground.properties, { id, kind: 'land', first, last: slot, area: 'sant-erasmo' }, era)
     assert.ok(insideRing(centre, ground.geometry.coordinates[0]), era)
     assert.equal(Object.values(featureEvidence(era, id).attributes).map(({ grade }) => grade).join(''), 'CDNNCC')
   }

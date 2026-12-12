@@ -11,6 +11,7 @@ import { featureCard } from '../src/review-reader.js'
 import { isRialtoFacadeWall, rialtoFacadeEditions } from '../src/rialto-ordinary-finishes.js'
 import { escape } from '../src/template.js'
 import { wallAt } from './support/tile-walls.js'
+import { editionSlot } from '../src/evidence-editions.js'
 
 const id = 'osm-20223010-54bfc881731a438c'
 const { buildings } = new VectorTile(new Pbf(readFileSync(
@@ -62,7 +63,7 @@ test('the exact Today wall displays localized, independently graded chimney evid
 
 test('the exact civic wall skips the domestic trial while its chimney and mandatory audit are Today-only', () => {
   const anchor = exact.find(({ tier }) => tier === 'wall')
-  for (const [edition, eraId] of evidenceEditionIds.entries()) {
+  for (const [edition, eraId] of evidenceEditionIds.map(id => /** @type {[number, string]} */ ([editionSlot(id), id]))) {
     const stock = exact.find(({ tier, first, last }) => tier === 'wall' && first <= edition && edition <= last)
     // In 1846–1913 the 1808 parcel at the wall anchor replaces the stock wall and carries no chimney record.
     const wall = stock ?? (edition >= 2 && edition <= 5

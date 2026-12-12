@@ -2,6 +2,7 @@ import { readFile } from 'node:fs/promises'
 import { registerHooks } from 'node:module'
 import maplibregl from 'maplibre-gl'
 import { MathUtils, Matrix4, PerspectiveCamera } from 'three'
+import { editions } from '../../src/catalog.js'
 
 const { LngLat, MercatorCoordinate } = maplibregl
 const canvas = { clientWidth: 800, clientHeight: 600 }
@@ -159,7 +160,7 @@ export function installSceneDoubles() {
     getElementById: get,
     createElement: () => new Element(),
   })
-  get('chips').children = Array.from({ length: 16 }, () => new Element())
+  get('chips').children = Array.from({ length: editions('en').length }, () => new Element())
   const matchMedia = () => ({ matches: false, addEventListener() {} })
   const window = Object.assign(new EventTarget(), { matchMedia })
   function setURL(url) {

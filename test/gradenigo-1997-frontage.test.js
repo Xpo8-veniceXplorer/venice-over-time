@@ -9,9 +9,10 @@ import { evidenceEditionIds } from '../src/city-evidence.js'
 import { gradenigo1997 } from '../src/gradenigo-1997-evidence.js'
 import { attachGradenigoFrontage } from '../src/gradenigo-1997-frontage.js'
 import { featureCard } from '../src/review-reader.js'
+import { editionSlot } from '../src/evidence-editions.js'
 
 const { edition, edge, wallId } = gradenigo1997
-const era = evidenceEditionIds.indexOf(edition)
+const era = editionSlot(edition)
 const [z, x, y] = [16, 35011, 23461]
 const tile = new URL(`../public/city/tiles/${z}/${x}/${y}.pbf`, import.meta.url)
 const { buildings } = new VectorTile(new Pbf(readFileSync(tile))).layers

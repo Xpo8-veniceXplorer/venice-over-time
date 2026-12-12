@@ -3,9 +3,9 @@ import { readFileSync } from 'node:fs'
 import test from 'node:test'
 import { VectorTile } from '@mapbox/vector-tile'
 import Pbf from 'pbf'
-import { evidenceEditionIds } from '../src/city-evidence.js'
 import { featureCard } from '../src/review-reader.js'
 import { insideFootprint } from '../src/state.js'
+import { editionSlot } from '../src/evidence-editions.js'
 
 const wallId = 'osm-19269990-5ddc7c024f31b27e'
 const wing = [12.346311, 45.438365]
@@ -17,7 +17,7 @@ const { buildings } = new VectorTile(new Pbf(Uint8Array.from(readFileSync(new UR
 ))))).layers
 const features = Array.from({ length: buildings.length }, (_, index) => buildings.feature(index).toGeoJSON(...tile))
 const active = (era, { properties }) => {
-  const index = evidenceEditionIds.indexOf(era)
+  const index = editionSlot(era)
   return properties.first <= index && properties.last >= index
 }
 const section = /<details data-santa-giustina-evidence open>[\s\S]*?<\/details>/

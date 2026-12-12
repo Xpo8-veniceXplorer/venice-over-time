@@ -7,17 +7,18 @@ import { Color, createPropertyExpression, latest } from '@maplibre/maplibre-gl-s
 import { VectorTile } from '@mapbox/vector-tile'
 import maplibregl from 'maplibre-gl'
 import Pbf from 'pbf'
-import { evidenceAttributes, evidenceEditionIds, featureEvidence } from '../src/city-evidence.js'
+import { evidenceAttributes, featureEvidence } from '../src/city-evidence.js'
 import { cityStyle } from '../src/city-style.js'
 import { domesticFacadeFor } from '../src/domestic-facades.js'
 import { featureCard } from '../src/review-reader.js'
 import { gradeColors } from '../src/review-style.js'
 import { keptClass } from './support/bake-overrides.js'
 import retirements from '../research/data/domestic-facade-retirements.json' with { type: 'json' }
+import { editionSlot } from '../src/evidence-editions.js'
 
 globalThis.location ??= new URL('https://example.org')
 const edition = '1846'
-const editionIndex = evidenceEditionIds.indexOf(edition)
+const editionIndex = editionSlot(edition)
 const downloadPath = '/reviews/ordinary/dorsoduro-1846.json'
 const download = readFileSync(new URL('../public' + downloadPath, import.meta.url), 'utf8')
 const report = JSON.parse(download)

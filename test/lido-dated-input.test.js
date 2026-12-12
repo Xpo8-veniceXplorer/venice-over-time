@@ -141,8 +141,10 @@ test('1997 draws its dated buildings singly and the Landsat scene’s built-up l
 test('the San Nicolò jetty is water before the 1880s and loses its MOSE widening in 1913 and 1997', () => {
   const surface = (/** @type {string} */ id) => revisions.find(({ properties }) => properties.id === `lido-${id}`)
   const jetty = revisions.filter(({ properties }) => properties.id === 'lido-san-nicolo-jetty-before-1878')
-  assert.deepEqual(jetty.map(({ properties }) => eras[properties.first]).sort(), ['1500', '1846', 'c1729', 'c1863', 'c1886'].sort())
-  assert.ok(jetty.every(({ properties }) => properties.kind === 'water' && properties.first === properties.last))
+  // A run's last slot names its edition: c. 1600 (slot 0.5) is built back from c. 1729 (scripts/period_city/c1600.py).
+  assert.deepEqual(jetty.map(({ properties }) => eras[properties.last]).sort(), ['1500', '1846', 'c1729', 'c1863', 'c1886'].sort())
+  assert.ok(jetty.every(({ properties }) => properties.kind === 'water' &&
+    properties.first === (properties.last === 1 ? 0.5 : properties.last)))
   const widening = revisions.filter(({ properties }) => properties.id === 'lido-san-nicolo-jetty-mose-widening')
   assert.deepEqual(widening.map(({ properties }) => eras[properties.first]).sort(), ['1913', '1997'])
   // Nothing of the MOSE works, begun on 14 May 2003, stands in 1997: no wall reaches the widened root of the jetty.
@@ -154,7 +156,7 @@ test('the San Nicolò jetty is water before the 1880s and loses its MOSE widenin
   assert.ok(!revisions.some(({ properties }) => properties.id.startsWith('lido-north-tip-beach')))
   for (const era of ['1500', 'c1729', '1846', 'c1863', 'c1886']) assert.match(lido.editions[era].note.en, /placeholder \(D\)/, era)
   const pools = revisions.filter(({ properties }) => properties.id === 'lido-modern-swimming-pools')
-  assert.deepEqual(pools.map(({ properties }) => eras[properties.first]).sort(), eras.slice(0, 7).sort())
+  assert.deepEqual(pools.map(({ properties }) => eras[properties.last]).sort(), eras.slice(0, 7).sort())
 })
 
 test('San Nicolò al Lido is drawn in every edition from 1500 in the state the dated input records, with no D grade', () => {

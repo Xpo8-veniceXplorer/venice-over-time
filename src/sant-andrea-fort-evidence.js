@@ -11,6 +11,9 @@ export const santAndreaFortAnchor = [12.381692, 45.434325]
 /** The fort's state in an edition: visentini-view, sea-front or photographed, or undefined. 1500 marks the tower with a site locator. @param {string} eraId */
 export function santAndreaFortState(eraId) {
   if (eraId === 'today') return 'photographed'
+  // c. 1600 is built back from c. 1729: the fort was finished in 1570–71, and the model of Visentini's view does not draw the
+  // lunette of 1646–50 (research/data/period-city/c1600-build.json).
+  if (eraId === 'c1600') return santAndreaFortState('c1729')
   return /** @type {Record<string, { landmarks?: Record<string, string> }>} */ (input.editions)[eraId]?.landmarks?.[santAndreaFortId]
 }
 
@@ -134,6 +137,16 @@ const photographed = (/** @type {string} */ eraId) => {
   }
 }
 
+/** Visentini's view carried back to c. 1600, rather than to c. 1729. */
+const carriedToC1600 = () => ({
+  roof: row('C', [visentini], bi(
+    'The plate shows the keep flat-topped behind its parapet, the round tower with a small cupola and a flagstaff: B at the plate’s date, C carried back to c. 1600.',
+    'La lastra mostra il mastio con la sommità piana dietro il parapetto, la torre tonda con una piccola cupola e l’asta della bandiera: B alla data della lastra, C riportato al 1600 circa.')),
+  date: row('C', [visentini, wiki, molmenti], bi(
+    'The fort was contracted in 1543 and finished in 1570–71 (Wikipedia; Molmenti and Mantovani give 1544 and 1571), later compilations, so C. The plate dates the forms it shows to 1735–38, B at that date and C carried back to c. 1600. Bunkerarcheo dates a lunette on the gorge front to 1646–1650, which the model does not draw.',
+    'Il forte fu appaltato nel 1543 e compiuto nel 1570–71 (Wikipedia; Molmenti e Mantovani danno 1544 e 1571), compilazioni successive, perciò C. La lastra data le forme che mostra al 1735–38, B a quella data e C riportate al 1600 circa. Bunkerarcheo data al 1646–1650 una lunetta sul fronte di gola, che il modello non disegna.')),
+})
+
 /**
  * The fort's evidence record in an edition that draws it, in the shape of featureEvidence (src/city-evidence.js).
  * @param {string} eraId @param {string} id
@@ -141,7 +154,8 @@ const photographed = (/** @type {string} */ eraId) => {
 export function santAndreaFortEvidence(eraId, id) {
   const state = id === santAndreaFortId ? santAndreaFortState(eraId) : undefined
   if (!state) return undefined
-  const { label, note, attributes } = state === 'photographed' ? photographed(eraId) : records[/** @type {keyof typeof records} */ (state)]
+  const record = state === 'photographed' ? photographed(eraId) : records[/** @type {keyof typeof records} */ (state)]
+  const { label, note, attributes } = eraId === 'c1600' ? { ...record, attributes: { ...record.attributes, ...carriedToC1600() } } : record
   const sourceIds = [...new Set(Object.values(attributes).flatMap(attribute => attribute.sourceIds))]
   return { id, area: 'sant-erasmo', state: 'present', form: label, note, attributes, sourceIds, events: [] }
 }

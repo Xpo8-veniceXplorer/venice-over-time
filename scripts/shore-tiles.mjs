@@ -14,12 +14,13 @@ import { fromGeojsonVt } from '@maplibre/vt-pbf'
 import { Color, createPropertyExpression, featureFilter, latest } from '@maplibre/maplibre-gl-style-spec'
 import { cityStyle } from '../src/city-style.js'
 import { cityModelBounds } from '../src/lagoon-coverage.js'
+import { evidenceEditionIds } from '../src/evidence-editions.js'
 import { giudeccaWaterTile, omittedWaterIds } from '../src/giudecca-water.js'
 
 globalThis.location ??= /** @type {any} */ (new URL('http://bake.invalid/'))
 
 const root = fileURLToPath(new URL('../public/', import.meta.url))
-const editions = ['1500', 'c1729', '1846', 'c1863', 'c1886', '1913', '1997', 'today']
+const editions = evidenceEditionIds
 // The style layers that turn modern water into dated land or land into dated water.
 const groundLayers = new Set(['city-historic-ground', 'city-island-ground', 'city-raised-ground', 'city-raised-ground-1846',
   'city-filled-streets', 'city-giudecca-1846-ground', 'city-giudecca-c1863-ground',

@@ -6,6 +6,7 @@ import { coverageFor, evidenceEditionIds, featureEvidence } from '../src/city-ev
 import { landmarkDefinitions } from '../src/city-landmarks.js'
 import { procuratie1500Id } from '../src/landmark-procuratie.js'
 import { featureCard } from '../src/review-reader.js'
+import { mandatoryAuditIds } from '../scripts/evidence-audit.mjs'
 
 test('the medieval Procuratie definition and evidence match only the 1500 edition', () => {
   const entry = landmarkDefinitions('1500').find(({ id }) => id === procuratie1500Id)
@@ -36,8 +37,10 @@ test('the medieval Procuratie definition and evidence match only the 1500 editio
 test('the public San Marco audit requires the medieval north arcade only in 1500', () => {
   const { packets } = JSON.parse(readFileSync(new URL('../public/reviews/building-draws.json', import.meta.url), 'utf8'))
   for (const eraId of evidenceEditionIds) {
-    const draw = packets.find(packet => packet.area === 'san-marco' && packet.eraId === eraId)
-    assert.equal(draw.mandatory.includes(procuratie1500Id), eraId === '1500', eraId)
+    // c. 1600 takes its draws when its review is prepared, so its mandatory list is checked directly.
+    const mandatory = packets.find(packet => packet.area === 'san-marco' && packet.eraId === eraId)?.mandatory ??
+      mandatoryAuditIds(eraId, 'san-marco')
+    assert.equal(mandatory.includes(procuratie1500Id), eraId === '1500', eraId)
     assert.equal(coverageFor(eraId, 'san-marco').featureIds.includes(procuratie1500Id), eraId === '1500', eraId)
   }
 })

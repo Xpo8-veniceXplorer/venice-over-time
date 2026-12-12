@@ -8,6 +8,7 @@ import { Color, Raycaster, Scene, Vector3 } from 'three'
 import { evidenceEditionIds } from '../src/city-evidence.js'
 import { featureCard } from '../src/review-reader.js'
 import { attachSanSimeonFrontage, sanSimeonPorticoHeight } from '../src/san-simeon-frontage.js'
+import { editionSlot } from '../src/evidence-editions.js'
 
 const portico = 'osm-20804300-0bbe2e9068a1bad4'
 const rotunda = 'osm-8154422150-df3a776b84ba4d50'
@@ -20,7 +21,7 @@ const excluded = [
   'epfl1808-1760',
 ]
 const marker = /data-san-simeon-1913-evidence/
-const edition = evidenceEditionIds.indexOf('1913')
+const edition = editionSlot('1913')
 const tile = new VectorTile(new Pbf(readFileSync(new URL('../public/city/tiles/16/35011/23461.pbf', import.meta.url))))
 const buildings = tile.layers.buildings
 const features = Array.from({ length: buildings.length }, (_, i) => buildings.feature(i))

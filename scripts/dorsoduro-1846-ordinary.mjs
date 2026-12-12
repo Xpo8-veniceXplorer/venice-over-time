@@ -2,7 +2,8 @@
 import { readFileSync } from 'node:fs'
 import process from 'node:process'
 import { URL } from 'node:url'
-import { evidenceEditionIds, evidenceSources } from '../src/city-evidence.js'
+import { evidenceSources } from '../src/city-evidence.js'
+import { editionSlot } from '../src/evidence-editions.js'
 import { domesticParcelFacade } from '../src/domestic-facades.js'
 import { dorsoduro1846Ordinary, dorsoduro1846Palette } from '../src/dorsoduro-1846-ordinary.js'
 import { periodAppearanceSources } from '../src/period-materials.js'
@@ -15,7 +16,7 @@ if (membership.size !== draw.ordinary.length || draw.ordinary.some(([id]) => !me
   throw new Error('Dorsoduro 1846 evidence membership differs from the frozen ordinary draw')
 }
 
-const editionIndex = evidenceEditionIds.indexOf(edition)
+const editionIndex = editionSlot(edition)
 const records = Object.fromEntries(draw.ordinary.map(([id], i) => {
   const profile = membership.get(id)
   const disposition = dispositions[id]

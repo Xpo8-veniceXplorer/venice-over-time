@@ -1,0 +1,281 @@
+{
+  "area": "san-polo",
+  "edition": "c1600",
+  "key": "san-polo/c1600",
+  "stage": "independent",
+  "status": "passed",
+  "reviewer": "Independent re-check · San Polo c. 1600 (Claude Opus 5.5)",
+  "date": "2026-12-12",
+  "note": {
+    "en": "Passed on re-check of 9948fb00: none of 134 sampled checks fails. The Fabbriche Vecchie parcel and the Fabbriche Nuove frontage now show their dated changes of 1520–1522 and 1554–1556, citing the Canal Grande catalogue. The sampled cards lead their date row with the carry-back reason at C in both languages; its wording says a house first stands in c. 1729 though 11 of the 12 stand in 1500, which the builder corrects before merging.",
+    "it": "Superata alla nuova verifica di 9948fb00: nessuna delle 134 verifiche del campione dà esito negativo. La particella delle Fabbriche Vecchie e il fronte delle Fabbriche Nuove mostrano ora i loro cambiamenti datati del 1520–1522 e del 1554–1556, citando il catalogo del Canal Grande. Le schede estratte aprono la riga della data con la motivazione del riporto al grado C in entrambe le lingue; la frase dice che una casa compare per la prima volta nel 1729 circa benché 11 delle 12 stiano nel 1500, e il costruttore la corregge prima della fusione."
+  },
+  "record": "/reviews/district-audits/san-polo-c1600-independent.json",
+  "reviewedHead": "9948fb00f480c2f83c6d0e21bd46310bfb43b5af",
+  "reviewRounds": 2,
+  "method": {
+    "en": "Independent final review by Claude (Opus 5.5), which did not build c. 1600 or sign any of its earlier records, of origin/period-city-c1600 at 7eb2636d in its own checkout, in one pass. Twelve ordinary walls were drawn from the published tiles in the SHA-256 order of auditPlan in scripts/evidence-audit.mjs, from the population that scripts/city-audit-tiles.mjs piped to scripts/city-audit-inventory.py --era c1600 gives, and each was compared with its pinned EPFL 1808 parcel and register entry (release 15dafe2, checksums verified), with its 1500 variant and with its reader card in English and Italian. Every feature and event of the c. 1600 coverage row and every dated change of the packet in the area were traced to the event register, research/data/period-city/c1600-build.json, the c1600 entries of bake-overrides.json and their sources. The c. 1600 runs were decoded from the tiles to find ground built in both 1500 and c. 1729 but empty in c. 1600, and walls that overlap in c. 1600. Boats were tested against the c. 1600 walls and land surfaces, and the wellheads against the walls. A local build was opened in headless Chromium at the fixed review cameras of scripts/review-cameras.mjs and at close cameras on the dated sites, comparing 1500, c. 1600 and c. 1729. Screenshots stayed outside the checkout.",
+    "it": "Revisione finale indipendente di Claude (Opus 5.5), che non ha costruito il 1600 circa né firmato alcuna delle sue schede precedenti, su origin/period-city-c1600 a 7eb2636d, in una propria copia e in un solo passaggio. Dodici muri ordinari sono stati estratti dalle tessere pubblicate nell’ordine SHA-256 di auditPlan in scripts/evidence-audit.mjs, dalla popolazione che scripts/city-audit-tiles.mjs passato a scripts/city-audit-inventory.py --era c1600 restituisce, e ciascuno è stato confrontato con la particella EPFL del 1808 fissata e la sua voce di catasto (versione 15dafe2, impronte verificate), con la sua variante del 1500 e con la sua scheda nel lettore in inglese e in italiano. Ogni elemento ed evento della riga di copertura del 1600 circa e ogni cambiamento datato del pacchetto nell’area sono stati ricondotti al registro degli eventi, a research/data/period-city/c1600-build.json, alle voci c1600 di bake-overrides.json e alle loro fonti. Le serie del 1600 circa sono state decodificate dalle tessere per trovare il suolo costruito sia nel 1500 sia nel 1729 circa ma vuoto nel 1600 circa, e i muri che nel 1600 circa si sovrappongono. Le barche sono state confrontate con i muri e le superfici di terra del 1600 circa, e le vere da pozzo con i muri. Una build locale è stata aperta in Chromium headless dalle inquadrature fisse di scripts/review-cameras.mjs e da inquadrature ravvicinate sui siti datati, confrontando 1500, 1600 circa e 1729 circa. Le schermate sono rimaste fuori dalla copia di lavoro."
+  },
+  "sample": {
+    "run": "san-polo-c1600-final-7eb2636d",
+    "drawnAt": "7eb2636d8b32868adbc471d2c1f1999437d4ce30",
+    "population": 1598,
+    "drawMethod": "auditPlan order of scripts/evidence-audit.mjs (SHA-256 of [area, era, run, id]); the first 12 IDs. Population from scripts/city-audit-tiles.mjs piped to scripts/city-audit-inventory.py --area san-polo --era c1600.",
+    "ordinary": [
+      "roof-epfl1808-2032-block-4b8851dbc775d1d1",
+      "roof-epfl1808-758-block-57221803a2654cf2",
+      "roof-epfl1808-777-block-f49877c214dfb893",
+      "roof-epfl1808-15516-block-46903590f6589556",
+      "roof-epfl1808-15940-block-577cb208c5b9024e",
+      "osm-66393180-ac9f027d075e5f18",
+      "roof-epfl1808-288-block-6032ab8fed086b67",
+      "roof-epfl1808-238-block-1d986288daf57f9d",
+      "roof-epfl1808-525-block-fd5d16ef0eb9533c",
+      "roof-epfl1808-15897-block-b2fcd60ebb0504e8",
+      "roof-epfl1808-2078-block-e0b2587f8255f9f1",
+      "roof-epfl1808-241-block-1d986288daf57f9d"
+    ],
+    "mandatory": {
+      "features": [
+        "ponte-di-rialto",
+        "rio-de-san-silvestro-fill-before",
+        "rio-de-sant-aponal-fill-before",
+        "rio-dei-nomboli-fill-before",
+        "rio-de-le-carampane-fill-before",
+        "san-polo-c1729-fabbriche-bank-range"
+      ],
+      "events": [
+        "ponte-di-rialto-1500",
+        "ponte-di-rialto-1588",
+        "ponte-di-rialto-1590",
+        "ponte-di-rialto-1592",
+        "ponte-di-rialto-1729",
+        "ponte-di-rialto-2016",
+        "period-city-rio-de-san-silvestro-fill",
+        "period-city-rio-de-sant-aponal-fill",
+        "period-city-rio-dei-nomboli-fill",
+        "period-city-rio-de-le-carampane-fill"
+      ]
+    },
+    "datedChanges": [
+      {
+        "id": "fabbriche-vecchie-built",
+        "checks": 6,
+        "state": "the c. 1729 roof units round Campo San Giacomo, all of which also stand in 1500"
+      },
+      {
+        "id": "camerlenghi (packet change, no event row)",
+        "checks": 6,
+        "state": "the c. 1729 roof units of the palace carried back"
+      },
+      {
+        "id": "san-giacomo-di-rialto-replanned",
+        "checks": 6,
+        "state": "reverted: the 1500 church at 9 m (e43, e88) stands and the seven c. 1729 walls are left out"
+      },
+      {
+        "id": "san-rocco-dome-completed",
+        "checks": 6,
+        "state": "complete in 1507: the c. 1729 church (osm-1388430950-e98c7e7b8d7dc461, 26 m) stands; the 1725–1732 rebuilding stays after c. 1729"
+      }
+    ]
+  },
+  "score": {
+    "applicable": 134,
+    "failed": 0,
+    "failurePercent": 0.0,
+    "threshold": 2,
+    "status": "passed",
+    "parts": {
+      "ordinary": 72,
+      "mandatoryFeatures": 28,
+      "mandatoryEvents": 10,
+      "datedChanges": 24
+    },
+    "basis": "Ordinary walls count six attributes. Each feature of the c. 1600 coverage row counts its grades other than N, and each event of the row its date. Each further dated change of the packet in the area counts the grades other than N of the c. 1600 feature that carries it, or its date where nothing is drawn. As in the c. 1729 San Polo record, features outside these checks that share a failure’s cause are listed for the fix, not scored."
+  },
+  "checks": [
+    {
+      "draw": 1,
+      "id": "roof-epfl1808-2032-block-4b8851dbc775d1d1",
+      "result": "holds",
+      "record": "wall matches 1808 parcel geometry 2032 (building): IoU 0.98, 98% inside; register: “Casa con botega d'affitto”. Stands in 1500 with the same outline (IoU 1.0) and in c. 1729, so its presence in 1600 is bracketed. Height 6.2 m, the c. 1729 estimate (1500: 6.2 m). Grades CCCCCC, record b57, façade casa-a-schiera. All six hold at C."
+    },
+    {
+      "draw": 2,
+      "id": "roof-epfl1808-758-block-57221803a2654cf2",
+      "result": "holds",
+      "record": "wall matches 1808 parcel geometry 758 (building): IoU 0.99, 99% inside; register: “Casa con boteghe d'affitto”. Stands in 1500 with the same outline (IoU 1.0) and in c. 1729, so its presence in 1600 is bracketed. Height 9.3 m, the c. 1729 estimate (1500: 6.2 m). Grades CCCCCC, record b57, façade casa. All six hold at C."
+    },
+    {
+      "draw": 3,
+      "id": "roof-epfl1808-777-block-f49877c214dfb893",
+      "result": "holds",
+      "record": "wall matches 1808 parcel geometry 777 (building): IoU 0.968, 99% inside; register: “Casa con magazino d'affitto”. Stands in 1500 with the same outline (IoU 1.0) and in c. 1729, so its presence in 1600 is bracketed. Height 9.3 m, the c. 1729 estimate (1500: 6.2 m). Grades CCCCCC, record b59, façade palazzetto. All six hold at C."
+    },
+    {
+      "draw": 4,
+      "id": "roof-epfl1808-15516-block-46903590f6589556",
+      "result": "holds",
+      "record": "wall matches 1808 parcel geometry 15516 (building): IoU 0.988, 100% inside; register: “Magazino d'affitto; Porzione di casa d'affitto unita al N° 9801”. Stands in 1500 with the same outline (IoU 1.0) and in c. 1729, so its presence in 1600 is bracketed. Height 6.2 m, the c. 1729 estimate (1500: 6.2 m). Grades CCCCCC, record b56, façade casa. All six hold at C."
+    },
+    {
+      "draw": 5,
+      "id": "roof-epfl1808-15940-block-577cb208c5b9024e",
+      "result": "holds",
+      "record": "wall matches 1808 parcel geometry 15940 (building): IoU 0.992, 99% inside; register: “”. Stands in 1500 with the same outline (IoU 1.0) and in c. 1729, so its presence in 1600 is bracketed. Height 12.4 m, the c. 1729 estimate (1500: 9.3 m). Grades CCCCCC, record b57, façade palazzetto. All six hold at C."
+    },
+    {
+      "draw": 6,
+      "id": "osm-66393180-ac9f027d075e5f18",
+      "result": "holds",
+      "record": "Modern outline kept for its façade, standing for 1808 parcel 823 (record b7); the 1500 roof unit of parcel 823 covers 99% of it, so its presence in 1600 is bracketed. Height 12.4 m, the c. 1729 estimate. Grades CCCCCC. All six hold at C."
+    },
+    {
+      "draw": 7,
+      "id": "roof-epfl1808-288-block-6032ab8fed086b67",
+      "result": "holds",
+      "record": "wall matches 1808 parcel geometry 288 (building): IoU 0.991, 99% inside; register: “Casa con magazzino d'affitto; Porzione di casa d'affitto al secondo, terzo, e quarto piano unita al sub.o 1 del N° 10256”. Stands in 1500 with the same outline (IoU 1.0) and in c. 1729, so its presence in 1600 is bracketed. Height 15.5 m, the c. 1729 estimate (1500: 12.4 m). Grades CCCCCC, record b56, façade casa-a-schiera. All six hold at C."
+    },
+    {
+      "draw": 8,
+      "id": "roof-epfl1808-238-block-1d986288daf57f9d",
+      "result": "holds",
+      "record": "wall matches 1808 parcel geometry 238 (building): IoU 0.996, 100% inside; register: “Casa con magazzino d'affitto”. Stands in 1500 with the same outline (IoU 1.0) and in c. 1729, so its presence in 1600 is bracketed. Height 9.3 m, the c. 1729 estimate (1500: 6.2 m). Grades CCCCCC, record b57, façade casa. All six hold at C."
+    },
+    {
+      "draw": 9,
+      "id": "roof-epfl1808-525-block-fd5d16ef0eb9533c",
+      "result": "holds",
+      "record": "wall matches 1808 parcel geometry 525 (building): IoU 0.993, 100% inside; register: “Casa d'affitto”. Stands in 1500 with the same outline (IoU 1.0) and in c. 1729, so its presence in 1600 is bracketed. Height 12.4 m, the c. 1729 estimate (1500: 9.3 m). Grades CCCCCC, record b80, façade palazzetto. All six hold at C."
+    },
+    {
+      "draw": 10,
+      "id": "roof-epfl1808-15897-block-b2fcd60ebb0504e8",
+      "result": "holds",
+      "record": "wall matches 1808 parcel geometry 15897 (building): IoU 0.99, 99% inside; register: “”. Stands in 1500 with the same outline (IoU 1.0) and in c. 1729, so its presence in 1600 is bracketed. Height 15.5 m, the c. 1729 estimate (1500: 12.4 m). Grades CCCCCC, record b56, façade palazzetto. All six hold at C."
+    },
+    {
+      "draw": 11,
+      "id": "roof-epfl1808-2078-block-e0b2587f8255f9f1",
+      "result": "holds",
+      "record": "wall matches 1808 parcel geometry 2078 (building, courtyard): IoU 0.829, 100% inside; register: “Casa d'affitto”. Stands in 1500 with the same outline (IoU 1.0) and in c. 1729, so its presence in 1600 is bracketed. Height 6.2 m, the c. 1729 estimate (1500: 6.2 m). Grades CCCCCC, record b57, façade casa-a-schiera. All six hold at C."
+    },
+    {
+      "draw": 12,
+      "id": "roof-epfl1808-241-block-1d986288daf57f9d",
+      "result": "holds",
+      "record": "wall matches 1808 parcel geometry 241 (sottoportico): IoU 0.983, 99% inside; register: “Porzione di casa d'affitto in tre piani unita al sub.o 2 del N° 10213; Sottoportico pubblico”. Stands in 1500 with the same outline (IoU 1.0) and in c. 1729, so its presence in 1600 is bracketed. Height 15.5 m, the c. 1729 estimate (1500: 12.4 m). Grades CCCCCC, record b56, façade casa-a-schiera. All six hold at C."
+    }
+  ],
+  "originalFailures": [],
+  "observations": [
+    "Chimneys and altane: research/data/roof-fitting-rules.json has no c1600 edition, so fittingForm returns nothing and c. 1600 draws no chimney or altana anywhere, while 1500 and c. 1729 draw them from the same cameras (compare the Vendramin and Fondamente Nove frames). Not scored, as the fittings have their own records, but the edition looks barer than both neighbours and Arzenti’s view. Add c1600 to the rules with forms supported in both 1500 and c. 1729.",
+    "Carried-back cards: research/notes/city/period-city-1600.md says the reader adds that a feature is carried back from c. 1729 because no dated change between 1600 and 1729 removes it (C). No card does: pipelineEvidence replaces the ordinary note, and the sampled cards give the 1808 note with Ughi and the 1808 register for the date. The reasoning is recorded in the edition’s ordinary-building note and area panel, so the sampled dates hold at C, but the research note or the reader needs correcting.",
+    "Edition note: “checked against plans of 1597–1630” overstates the comparison. The plan compared is Scolari’s impression of 1603–1655, whose state the builder found to be after 1631, and Arzenti’s is a view of 1620–1630. The Italian matches the English.",
+    "Italian: the edition note, the c. 1600 notes of the sites, the market frontage, the Rialto roof and the wellhead dates, and the sampled cards (records b56, b57, b58, b59, b80 and b7 and their appearance sections) say the same in both languages.",
+    "Event rows: the six new rows (loggetta-built, prigioni-nuove-built, fabbriche-vecchie-built, fabbriche-nuove-built, ca-vendramin-calergi-built, arsenale-novissimo-slips-built) are graded C with primaryRecordMissing and corroborationPending, and their secondary sources say what the rows report. Only prigioni-nuove-built is cited by a tile or card, so the reader shows no dated change for the Fabbriche Vecchie, the Fabbriche Nuove or Ca’ Vendramin in c. 1600.",
+    "The c. 1600 card of the Fabbriche Nuove frontage names fabbriche-nuove-built in its date note but cites only Ughi and Canaletto, not the Canal Grande catalogue that dates the range to 1554–1556.",
+    "Agazzi (2023), the packet’s source for the Camerlenghi, returned HTTP 403 to a scripted request and was not read."
+  ],
+  "visual": {
+    "method": "Local vite build of 7eb2636d served on 127.0.0.1, headless Chromium 1280 × 800, the fixed cameras of scripts/review-cameras.mjs for the area and for its detailed sites, and close cameras at zoom 18 comparing 1500, c. 1600 and c. 1729. Screenshots kept outside the checkout.",
+    "files": [
+      "san-polo-c1600-overview",
+      "san-polo-c1600-boundary",
+      "ponte-di-rialto-c1600-first",
+      "ponte-di-rialto-c1600-second",
+      "ponte-di-rialto-c1600-third",
+      "close: San Giacomo di Rialto 12.33550, 45.43850, zoom 18, pitch 55, bearing 30",
+      "close: Rialto market 12.33480, 45.43870, zoom 18, pitch 55, bearing 300"
+    ],
+    "consoleErrors": 0,
+    "observation": "The stone Rialto lands on both quays, the Fabbriche Nuove frontage and the market stand on their bank, San Giacomo di Rialto is the lower 1500 church, and boats lie on the water. Nothing appears before its date, nothing floats and no gap opens at the San Giacomo site.",
+    "boats": "152 c. 1600 boats in the area; no hull overlaps a c. 1600 wall or lies on c. 1600 land, reclaimed ground or a site locator.",
+    "wellheads": "Campo Sant’Aponal (9.5 m) stand in c. 1600 as campo-fixtures-c1600.json lists, on open ground, graded C, C, C, N, C, C with the c. 1600 date reason."
+  },
+  "sources": [
+    "research/notes/city/period-city-1600.md and research/data/period-city/c1600.json: the 36 dated changes, the 25 reverted events and the source images.",
+    "research/data/period-city/c1600-build.json and the c1600 entries of research/data/period-city/bake-overrides.json.",
+    "research/data/period-city/events.json: every event of the three areas that changes between 1500 and c. 1729, and the six new rows.",
+    "research/directory/datasets/c1600-edition.json, research/directory/sources/c1600-edition.json and research/directory/gaps/c1600-edition.json: bilingual, and their claims match the build.",
+    "EPFL 1808 parcels and register entries, release 15dafe2, both checksums matching public/cadastre/source.json and scripts/period_city/bake.py.",
+    "Read online: canalgrandevenezia.it entries 57 and 59 (1520–1522, 1554 and about two years), Italian Wikipedia on Ca’ Vendramin Calergi (1614 wing) and on San Giovanni Grisostomo (1590 tower), the Rijksmuseum record and Commons files of Scolari’s plan and of Arzenti’s view (resolve)."
+  ],
+  "failures": [],
+  "rechecks": [
+    {
+      "run": "san-polo-c1600-recheck-9948fb00",
+      "date": "2026-12-12",
+      "reviewer": "Independent re-check · San Polo c. 1600 (Claude Opus 5.5)",
+      "reviewedHead": "9948fb00f480c2f83c6d0e21bd46310bfb43b5af",
+      "status": "passed",
+      "original": {
+        "status": "passed",
+        "reviewedHead": "7eb2636d8b32868adbc471d2c1f1999437d4ce30",
+        "reviewer": "Independent final review · San Polo c. 1600 (Claude Opus 5.5)",
+        "date": "2026-12-11",
+        "note": {
+          "en": "Passed: none of 134 applicable checks fails. The 12 sampled houses hold at C. The stone Rialto, the Fabbriche Nuove frontage and the market stand as built by 1591, San Giacomo di Rialto keeps its 1500 church until the replanning of 1600–1601, and the four canals filled after 1729 stay open. The Sant’Aponal wellhead and the boats lie clear of every wall.",
+          "it": "Superata: nessuna delle 134 verifiche applicabili dà esito negativo. Le 12 case estratte reggono al grado C. Il Rialto in pietra, il fronte delle Fabbriche Nuove e il mercato stanno come costruiti entro il 1591, San Giacomo di Rialto mantiene la chiesa del 1500 fino al rifacimento del 1600–1601, e i quattro rii interrati dopo il 1729 restano aperti. La vera di Sant’Aponal e le barche non toccano alcun muro."
+        }
+      },
+      "method": {
+        "en": "Re-check of origin/period-city-c1600 at 9948fb00 in its own checkout, in the PR’s second and final review round. Only the features fixed or changed since 7eb2636d were checked; the sample of 7eb2636d stands, with no fresh draw, and the count is measured against its applicable checks. The c. 1600 runs were decoded from the zoom-16 tiles of both heads and compared with 1500 and c. 1729 for presence, outline, height, grades, overlaps and ground left bare; the reader cards were rendered with featureCard in English and Italian; and a local vite build was opened in headless Chromium at the fixed review cameras of scripts/review-cameras.mjs and at close cameras, comparing 1500, c. 1600 and c. 1729. Screenshots stayed outside the checkout.",
+        "it": "Nuova verifica di origin/period-city-c1600 a 9948fb00 in una propria copia, nel secondo e ultimo giro di revisione della PR. Sono stati verificati solo gli elementi corretti o cambiati dopo 7eb2636d; il campione di 7eb2636d resta valido, senza nuova estrazione, e il conteggio si misura sulle sue verifiche applicabili. Le serie del 1600 circa sono state decodificate dalle tessere di livello 16 di entrambi i commit e confrontate con il 1500 e il 1729 circa per presenza, sagoma, altezza, gradi, sovrapposizioni e suolo lasciato vuoto; le schede del lettore sono state generate con featureCard in inglese e in italiano; e una build locale vite è stata aperta in Chromium headless dalle inquadrature fisse di scripts/review-cameras.mjs e da inquadrature ravvicinate, confrontando 1500, 1600 circa e 1729 circa. Le schermate sono rimaste fuori dalla copia di lavoro."
+      },
+      "score": {
+        "applicable": 134,
+        "failed": 0,
+        "failurePercent": 0.0,
+        "threshold": 2,
+        "status": "passed",
+        "basis": "The 134 applicable checks of the 7eb2636d sample stand, with no failure then or now."
+      },
+      "checks": {
+        "fabbricheVecchie": {
+          "result": "holds",
+          "record": "The c. 1600 cards of the walls on 1808 parcel 14694 (c1600-build.json cardEvents; src/c1600-cards.js parcelEvents) now show the dated change “Fabbriche Vecchie di Rialto built by Scarpagnino”, 1520–1522, date C, citing the Canal Grande catalogue, in English and Italian. Grades unchanged (CCCCCC)."
+        },
+        "fabbricheNuove": {
+          "result": "holds",
+          "record": "The c. 1600 card of san-polo-c1729-fabbriche-bank-range now shows “Fabbriche Nuove di Rialto built by Sansovino”, 1554–1556, date C, citing the Canal Grande catalogue, in English and Italian; the c. 1729 card is unchanged. This answers the first review’s observation that the card cited only Ughi and Canaletto."
+        },
+        "cards": {
+          "result": "holds",
+          "record": "All twelve sampled walls (each run 0.5–1, tile grades CCCCCC) lead their date row with the carry-back reason, date C, in English and Italian, ahead of the 1808 note."
+        },
+        "chimneysAndAltane": "Chimneys and altane: research/data/roof-fitting-rules.json now has c1600 with the funnel and the flared square (both first dated 1496) and the timber altana, the forms that 1500 and c. 1729 both draw; the short stack of 1703 is left out. Appearance C and the sources of both neighbours (Carpaccio, de’ Barbari, Canaletto, Carlevarijs). The generic card grades all six attributes C, as in 1500 and c. 1729, and the fittings show on the c. 1600 frames. Holds.",
+        "editionNote": "Edition note: it now says c. 1600 was compared by eye with Arzenti’s view of 1620–1630 and an impression of Scolari’s plan showing the city after 1631, and the Italian says the same."
+      },
+      "observations": [
+        "Carry-back wording (nit, edition-wide, not scored): the twelve sampled cards lead their date row with the reason at C in both languages, but the lead says the house “first stands in c. 1729” (“compare per la prima volta nel 1729 circa”) while 1500 draws it on the same outline with another height and record, so its presence in 1600 is in fact bracketed. The date C holds either way. src/c1600-cards.js takes the “carried back” branch for every run that starts at slot 0.5; the sentence should say that c. 1600 shows the c. 1729 state rather than that the building first stands then. The builder corrects it before merging, without another round. In San Polo 11 of the 12 sampled walls stand in 1500 on the same outline; osm-66393180-ac9f027d075e5f18 alone first stands in c. 1729, so its sentence is right."
+      ],
+      "visual": {
+        "method": "Local vite build of 9948fb00 served on 127.0.0.1 and stopped afterwards, headless Chromium 1280 × 800. Screenshots kept outside the checkout; dist deleted.",
+        "files": [
+          "san-polo-c1600-overview",
+          "san-polo-c1600-boundary",
+          "ponte-di-rialto-c1600-first",
+          "ponte-di-rialto-c1600-second",
+          "ponte-di-rialto-c1600-third"
+        ],
+        "consoleErrors": 0,
+        "pageErrors": 0,
+        "httpErrors": 0,
+        "observation": "The stone Rialto, the Camerlenghi and the market stand as at 7eb2636d, now with chimneys and altane. Nothing floats and no bare land or overlap opens."
+      }
+    }
+  ],
+  "registryEntry": {
+    "status": "passed",
+    "reviewer": "Independent re-check · San Polo c. 1600 (Claude Opus 5.5)",
+    "date": "2026-12-12",
+    "note": {
+      "en": "Passed on re-check of 9948fb00: none of 134 sampled checks fails. The Fabbriche Vecchie parcel and the Fabbriche Nuove frontage now show their dated changes of 1520–1522 and 1554–1556, citing the Canal Grande catalogue. The sampled cards lead their date row with the carry-back reason at C in both languages; its wording says a house first stands in c. 1729 though 11 of the 12 stand in 1500, which the builder corrects before merging.",
+      "it": "Superata alla nuova verifica di 9948fb00: nessuna delle 134 verifiche del campione dà esito negativo. La particella delle Fabbriche Vecchie e il fronte delle Fabbriche Nuove mostrano ora i loro cambiamenti datati del 1520–1522 e del 1554–1556, citando il catalogo del Canal Grande. Le schede estratte aprono la riga della data con la motivazione del riporto al grado C in entrambe le lingue; la frase dice che una casa compare per la prima volta nel 1729 circa benché 11 delle 12 stiano nel 1500, e il costruttore la corregge prima della fusione."
+    },
+    "record": "/reviews/district-audits/san-polo-c1600-independent.json"
+  }
+}

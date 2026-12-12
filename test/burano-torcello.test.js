@@ -9,6 +9,7 @@ import { sanMartinoLean, sanMartinoTower, sanMartinoTowerId, sanMartinoId, santa
 import { santaCaterinaTower, siteStates } from '../src/burano-torcello-evidence.js'
 import { landmarkMaterialId } from '../src/engraving.js'
 import { islandSurfaceRevisions } from '../src/island-evidence.js'
+import { editionAtSlot } from '../src/evidence-editions.js'
 import { insideRing, tileFeatures } from './support/tile-walls.js'
 
 const input = JSON.parse(readFileSync(new URL('../research/data/islands/burano-torcello.json', import.meta.url), 'utf8'))
@@ -47,17 +48,19 @@ function vertices(site, overview = false) {
 test('before 1997 the area draws only its dated landmarks and holds every ordinary building, as the register does', () => {
   const failures = []
   for (const wall of walls) {
-    for (let slot = wall.first; slot <= Math.min(wall.last, 5); slot++) {
-      if (!input.editions[eras[slot]].keep.includes(wall.building_id)) failures.push(`${wall.building_id}/${eras[slot]}`)
+    // c. 1600 (slot 0.5) is built back from c. 1729's input (scripts/period_city/c1600.py).
+    for (const slot of [0, 0.5, 1, 2, 3, 4, 5].filter(slot => wall.first <= slot && slot <= wall.last)) {
+      if (!input.editions[eras[Math.ceil(slot)]].keep.includes(wall.building_id)) failures.push(`${wall.building_id}/${editionAtSlot(slot)}`)
     }
   }
   assert.deepEqual(failures, [])
   // No open dated source bounds Burano's or Mazzorbo's fabric at block scale either (review round 1 of #429).
   for (const era of eras.slice(0, 7)) assert.equal(input.editions[era].blockGroups, undefined, era)
-  // Santa Caterina of Mazzorbo, rebuilt in 1283–1291, stands from 1500; the Cappuccine church of 1533 from c. 1729.
-  const standing = id => walls.filter(wall => wall.building_id === id).map(wall => eras[wall.first])
+  // Santa Caterina of Mazzorbo, rebuilt in 1283–1291, stands from 1500; the Cappuccine church of 1533 from c. 1600, built
+  // back from c. 1729.
+  const standing = id => walls.filter(wall => wall.building_id === id).map(wall => editionAtSlot(wall.first))
   assert.ok(standing('island-ctrn-cde82aba-f223-4e7f-9ee2-2fdc1f3f5ff8').includes('1500'))
-  assert.ok(standing('island-ctrn-1db151eb-2212-4ff3-9bb1-04bd96691831').includes('c1729'))
+  assert.ok(standing('island-ctrn-1db151eb-2212-4ff3-9bb1-04bd96691831').includes('c1600'))
 })
 
 test('the scene’s site states are the dated input’s landmark states', () => {

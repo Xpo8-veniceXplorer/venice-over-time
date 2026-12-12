@@ -18,11 +18,13 @@ test('gallery adds the 36 early coverage rows and retains the 307 legacy photos 
   const legacyRows = records.filter(row => !row.eraId)
   const legacy = legacyRows.flatMap(row => row.photos)
   const districts = legacyRows.filter(row => row.area)
-  assert.equal(districts.length, 96)
+  assert.equal(districts.length, 108)
   assert.deepEqual(districts.map(row => [row.area,row.photos[0].eraId]), coverageRows.map(row => [row.areaId,row.eraId]))
-  // The 40 island area–editions add an overview, a boundary crossing and a three-view landmark orbit each.
-  assert.equal(legacy.length, 509)
-  assert.equal(legacy.length + photos.length, 610)
+  // The 45 island area–editions add an overview, a boundary crossing and a three-view landmark orbit each. c. 1600 adds
+  // 64: three approaches to each of the 8 detailed sites, two views of each of its 7 city areas, five of each of its 5
+  // island areas and its Piazza north frontage.
+  assert.equal(legacy.length, 573)
+  assert.equal(legacy.length + photos.length, 674)
   assert.deepEqual(new Set(legacy.map(photo => photo.eraId)), new Set(legacyEditions('en').map(era => era.id)))
   assert.equal(new Set(records.flatMap(row => row.photos.map(photo => photo.file))).size, legacy.length + photos.length)
   assert.deepEqual(early.map(row => row.state), earlyCoverageRows.map(row => row.review.independent.status))
@@ -180,9 +182,10 @@ test('the new San Marco comparison pairs preserve their cameras and saved readin
   assert.match(arcades[0].caption, /Ca’ Farsetti.*timber house/)
   assert.match(arcades[1].caption, /Ca’ Loredan.*may postdate/)
   const piazza = frames.filter(photo => photo.approach === 'Piazza north frontage')
-  assert.deepEqual(piazza.map(photo => photo.file), ['san-marco-1500-piazza-north.jpg', 'san-marco-c1729-piazza-north.jpg'])
+  assert.deepEqual(piazza.map(photo => photo.file), ['san-marco-1500-piazza-north.jpg', 'san-marco-c1600-piazza-north.jpg', 'san-marco-c1729-piazza-north.jpg'])
   assert.match(piazza[0].caption, /medieval north arcade.*schematic/)
-  assert.match(piazza[1].caption, /Renaissance Procuratie Vecchie.*Ughi/)
+  assert.match(piazza[1].caption, /Renaissance Procuratie Vecchie.*1514–1538.*back to 1600/)
+  assert.match(piazza[2].caption, /Renaissance Procuratie Vecchie.*Ughi/)
   for (const photo of [...arcades, ...piazza]) {
     const isArcade = photo.eraId === 'c1200'
     assert.deepEqual(photo.camera, isArcade ? arcadeView.camera : piazza[0].camera, photo.file)

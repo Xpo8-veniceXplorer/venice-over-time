@@ -63,14 +63,14 @@ export function loggetta(year, overview = false) {
   const pitch = width / 3
   for (let bay = 0; bay < 3; bay++) {
     const y = left + (bay + 0.5) * pitch
-    // Three arches; in 1663 the side arches became portals.
+    // Three open arches; in 1663 the side arches became portals.
     const half = 1.15
     const spring = 4.2
     const arch = [[y - half, 0], [y + half, 0], ...Array.from({ length: steps + 1 }, (_, i) => {
       const angle = Math.PI * i / steps
       return [y + half * Math.cos(angle), spring + half * Math.sin(angle)]
     })]
-    if (bay === 1) g.profile(arch, -(face + 0.05), 0.12, 'ink', 'ink', Math.PI / 2)
+    if (bay === 1 || year < 1663) g.profile(arch, -(face + 0.05), 0.12, 'ink', 'ink', Math.PI / 2)
     else {
       g.profile(arch, -(face + 0.02), 0.06, 'trim', 'trim', Math.PI / 2)
       g.box(face + 0.06, y, 0, 0.08, 1.6, 3.2, 'ink')
@@ -85,6 +85,7 @@ export function loggetta(year, overview = false) {
   }
   g.box(face + 0.4, middle, 5.6, 0.9, width, 1.0, 'trim')
   // The balustraded podium of 1663, closed from 1735–37 by Antonio Gai's bronze gate.
+  if (year < 1663) return g.finish('Loggetta')
   g.box((face + 15.6) / 2, middle, 0, 15.6 - face, width - 1.2, 1.0, 'stone')
   for (const [from, to] of [[left + 0.6, middle - 0.9], [middle + 0.9, right - 0.6]]) {
     g.box(15.45, (from + to) / 2, 1.0, 0.3, to - from, 0.95, 'trim')

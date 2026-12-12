@@ -16,11 +16,12 @@ import { roofscapeBuffers } from '../src/roofscape.js'
 import { installSceneDoubles } from './support/scene-entry.js'
 import draws from '../public/reviews/building-draws.json' with { type: 'json' }
 import roofIndex from '../public/roofscape/index.json' with { type: 'json' }
+import { editionSlot } from '../src/evidence-editions.js'
 
 const { MercatorCoordinate } = maplibregl
 const churchWallId = 'osm-1388414470-b4e983193cce910a'
 const tiles = [[12, 2188, 1466], [13, 4376, 2932], [14, 8752, 5865], [15, 17505, 11731], [16, 35011, 23463]]
-const editionIndex = evidenceEditionIds.indexOf(carminiEdition)
+const editionIndex = editionSlot(carminiEdition)
 const towerParts = /^osm-81804013[12]2-/
 // The tagged pyramidal cap of the tower's roof mesh in c. 1863.
 const CAP_VERTICES = 24

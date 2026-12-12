@@ -23,7 +23,7 @@ from urllib.request import urlopen
 from shapely import STRtree, box, make_valid, union_all
 from shapely.geometry import LineString, Point, Polygon, mapping, shape
 
-from .slots import EDITIONS, ERA, SLOT, between, following, preceding
+from .slots import BAKED, ERA, SLOT, between, following, preceding
 
 ROOT = Path(__file__).resolve().parents[2]
 DATA = ROOT / 'research' / 'data' / 'period-city'
@@ -750,7 +750,7 @@ def bespoke_walls(buildings):
     with NamedTemporaryFile('w', suffix='.json', dir=ROOT) as staging:
         json.dump(walls, staging)
         staging.flush()
-        table = json.dumps([[era, slot] for era, _, slot, _ in EDITIONS])
+        table = json.dumps([[era, slot] for era, _, slot, _ in BAKED])
         keep = json.loads(check_output(['node', str(ROOT / 'scripts/period-city-bespoke.mjs'), staging.name, table]))
     # The walls whose card falls back to the district record, by edition. The flag is not a treatment.
     district = {(SLOT[era], identifier) for era, rows in keep.items() for identifier, reasons in rows.items()
@@ -2733,7 +2733,7 @@ def kept_stock(classes):
 
 
 def write_overrides(classes, blocks, parcels, bespoke, modern, carried_back, event_water, omitted, held, frozen, trimmed,
-                    small, islands):
+                    small, islands, c1600):
     """Record how the bake treated each override (research/data/period-city/bake-overrides.json)."""
     OVERRIDES.write_text(json.dumps(dict(
         note='Written by scripts/city-geography.py. See research/notes/city/period-city.md.',
@@ -2760,6 +2760,7 @@ def write_overrides(classes, blocks, parcels, bespoke, modern, carried_back, eve
         smallStructuresOmitted={ERA[edition]: len(identifiers) for edition, identifiers in sorted(small.items())},
         frozenDraws=frozen,
         islands=islands,
+        c1600=c1600,
     ), ensure_ascii=False, separators=(',', ':'), sort_keys=True) + '\n')
 
 

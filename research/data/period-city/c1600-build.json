@@ -1,0 +1,393 @@
+{
+  "$comment": "How scripts/period_city/c1600.py builds c. 1600 back from c. 1729 after the bake (research/notes/city/period-city-1600.md#how-the-bake-builds-it). The research packet research/data/period-city/c1600.json lists the dated changes and the events to revert; this file records the build decisions that the packet leaves to the bake.",
+  "schema": "period-city-c1600-build/1",
+  "packet": "research/data/period-city/c1600.json",
+  "rule": {
+    "en": "c. 1600 is built back from c. 1729. A wall, roof or surface that stands in both 1500 and c. 1729 stands in c. 1600. One that first stands in c. 1729 stands in c. 1600 too, unless it lies mostly inside the site of a change dated after 1600, where c. 1600 shows the 1500 state instead, or inside a work under way in 1600, which is marked as a site. Nothing that stands only in 1500 stands in c. 1600 outside those sites.",
+    "it": "Il 1600 circa è ricostruito a ritroso dal 1729 circa. Un muro, un tetto o una superficie presente sia nel 1500 sia nel 1729 circa è presente nel 1600 circa. Uno che compare per la prima volta nel 1729 circa è presente anche nel 1600 circa, salvo che cada per la maggior parte nel sito di un cambiamento datato dopo il 1600, dove il 1600 circa mostra invece lo stato del 1500, o in un cantiere aperto nel 1600, che è segnato come sito. Fuori da questi siti nulla di ciò che esiste solo nel 1500 compare nel 1600 circa."
+  },
+  "siteShare": 0.5,
+  "treatments": {
+    "ghetto-novissimo": {
+      "treatment": "after",
+      "reason": {
+        "en": "The event dates the enclosure of 1633, not the houses inside it, which the block export also leaves unmasked (ENCLOSURES in scripts/period_city/blocks.py), so c. 1600 keeps the c. 1729 houses.",
+        "it": "L’evento data la recinzione del 1633, non le case al suo interno, che anche l’esportazione degli isolati non maschera (ENCLOSURES in scripts/period_city/blocks.py), perciò il 1600 circa mantiene le case del 1729 circa."
+      }
+    },
+    "procuratie-nuove-built": {
+      "treatment": "partial",
+      "arcades": 10,
+      "bayMetres": 3.43,
+      "mainRange": "osm-176512910-07658f2688430445",
+      "sourceIds": [
+        "wiki-procuratie-nuove",
+        "dilenardo-2025"
+      ],
+      "note": {
+        "en": "The first ten arcades of the Procuratie Nuove, at the Library end, stood when Scamozzi was dismissed in 1597, and twenty by 1611 (Morolli 1994, through Italian Wikipedia). c. 1600 draws the c. 1729 range cut back to ten arcades from its east end, with each arcade 3.43 m wide: the 24 m of Longhena’s seven bays in the point-cloud reconstruction of di Lenardo et al. (2025). The bay width of the main range is not measured, so the cut is inferred (C). Whether more than ten arcades stood in 1600 is open. The ten bays are drawn as a volume with a generic front: the ground-floor arcades are not modelled, so the appearance is C for the volume only. The rest of the south side is drawn as a building site.",
+        "it": "Le prime dieci arcate delle Procuratie Nuove, verso la Libreria, erano in piedi quando Scamozzi fu allontanato nel 1597, e venti entro il 1611 (Morolli 1994, tramite Wikipedia in italiano). Il 1600 circa disegna il corpo del 1729 circa ridotto a dieci arcate dalla sua estremità orientale, ciascuna larga 3,43 m: i 24 m delle sette arcate di Longhena nella ricostruzione sulla nuvola di punti di di Lenardo et al. (2025). La larghezza delle campate del corpo principale non è misurata, perciò il taglio è dedotto (C). Resta aperto se nel 1600 fossero in piedi più di dieci arcate. Le dieci campate sono disegnate come un volume con un fronte generico: le arcate del piano terra non sono modellate, perciò l’aspetto vale C solo per il volume. Il resto del lato sud è disegnato come cantiere."
+      },
+      "siteNote": {
+        "en": "The south side of the Piazza west of the first ten arcades of the Procuratie Nuove: the old procurators’ houses were cleared in 1581–1591 and the new range was still rising, with twenty arcades by 1611. The site is marked and no building is drawn, because no plan or view of 1597–1600 shows the state of the works.",
+        "it": "Il lato sud della Piazza a ovest delle prime dieci arcate delle Procuratie Nuove: le vecchie case dei procuratori furono demolite nel 1581–1591 e il nuovo corpo era ancora in costruzione, con venti arcate entro il 1611. Il sito è segnato e non si disegna alcun edificio, perché nessuna pianta o veduta del 1597–1600 mostra lo stato dei lavori."
+      }
+    },
+    "prigioni-nuove-built": {
+      "treatment": "site",
+      "walls": [
+        "roof-epfl1808-15796-block-645312517dbc7bb8"
+      ],
+      "note": {
+        "en": "The Prigioni Nuove were under construction in 1600: the works resumed under Antonio da Ponte in 1589 and Antonio and Tommaso Contin finished them in 1614. The site is marked on the 1808 parcel of the prisons and no building is drawn, because no plan or view of 1597–1600 shows how far the works had risen.",
+        "it": "Nel 1600 le Prigioni Nuove erano in costruzione: i lavori ripresero con Antonio da Ponte nel 1589 e Antonio e Tommaso Contin li conclusero nel 1614. Il sito è segnato sulla particella delle prigioni del 1808 e non si disegna alcun edificio, perché nessuna pianta o veduta del 1597–1600 mostra fin dove fossero giunti i lavori."
+      }
+    },
+    "san-pietro-di-castello-rebuilt": {
+      "treatment": "site",
+      "note": {
+        "en": "San Pietro di Castello was being rebuilt in 1600 (1596–1619). The site is marked on the present outline and no building is drawn, because no source shows the state of the works in 1600.",
+        "it": "Nel 1600 San Pietro di Castello era in ricostruzione (1596–1619). Il sito è segnato sulla sagoma attuale e non si disegna alcun edificio, perché nessuna fonte mostra lo stato dei lavori nel 1600."
+      }
+    },
+    "san-lorenzo-rebuilt": {
+      "treatment": "site",
+      "note": {
+        "en": "San Lorenzo was being rebuilt in 1600 (1592–1602). The site is marked on the present outline and no building is drawn, because no source shows the state of the works in 1600.",
+        "it": "Nel 1600 San Lorenzo era in ricostruzione (1592–1602). Il sito è segnato sulla sagoma attuale e non si disegna alcun edificio, perché nessuna fonte mostra lo stato dei lavori nel 1600."
+      }
+    },
+    "san-nicola-da-tolentino-built": {
+      "treatment": "site",
+      "note": {
+        "en": "San Nicola da Tolentino was being built in 1600 (1591–1602). The site is marked on the present outline and no building is drawn, because no source shows the state of the works in 1600.",
+        "it": "Nel 1600 San Nicola da Tolentino era in costruzione (1591–1602). Il sito è segnato sulla sagoma attuale e non si disegna alcun edificio, perché nessuna fonte mostra lo stato dei lavori nel 1600."
+      }
+    },
+    "san-luca-rebuilt": {
+      "treatment": "site",
+      "note": {
+        "en": "San Luca was being rebuilt in 1600 (1550–1617). The site is marked on the present outline and no building is drawn, because no source shows the state of the works in 1600.",
+        "it": "Nel 1600 San Luca era in ricostruzione (1550–1617). Il sito è segnato sulla sagoma attuale e non si disegna alcun edificio, perché nessuna fonte mostra lo stato dei lavori nel 1600."
+      }
+    },
+    "teatro-san-luca-built": {
+      "treatment": "site",
+      "note": {
+        "en": "The Teatro San Luca was being built in 1600 (1595–1622). The site is marked on the hall that the 1808 register names, and no building is drawn, because no source shows the state of the works in 1600.",
+        "it": "Nel 1600 il Teatro San Luca era in costruzione (1595–1622). Il sito è segnato sulla sala indicata dal catasto del 1808 e non si disegna alcun edificio, perché nessuna fonte mostra lo stato dei lavori nel 1600."
+      }
+    },
+    "fondamente-nove-sacche-filled": {
+      "treatment": "site",
+      "kind": "reclaimed",
+      "surfaces": [
+        "fondamente-nove-sacche-filled-before"
+      ],
+      "events": [
+        "fondamente-nove-sacche-filled",
+        "fondamente-nove-quay"
+      ],
+      "grades": {
+        "position": "C",
+        "footprint": "C",
+        "height": "N",
+        "roof": "N",
+        "appearance": "C",
+        "date": "B"
+      },
+      "note": {
+        "en": "The sacche behind the Fondamente Nove were being filled from 1588 and sold from 1593, and the quay was built from 1588 to 1607. A record of 11 June 1599 still required 36 passi of embankment on the lagoon side and 14 along the rio at the last sacca by the Crociferi (Galeazzo, p. 44 n. 49). c. 1600 draws the ground that c. 1729 draws behind its quay, lagoon in 1500, as bare reclaimed ground without buildings, because no source places the houses built on the lots by 1600, and the rii that reach that quay stay open, as no source closes them in 1600. The extent of the finished quay in 1600 is open. Height and roof do not apply to open ground.",
+        "it": "Le sacche dietro le Fondamente Nove furono interrate dal 1588 e vendute dal 1593, e la fondamenta fu costruita dal 1588 al 1607. Un atto dell’11 giugno 1599 richiedeva ancora 36 passi di arginatura verso la laguna e 14 lungo il rio nell’ultima sacca presso i Crociferi (Galeazzo, p. 44 n. 49). Il 1600 circa disegna il terreno che il 1729 circa disegna dietro la sua fondamenta, laguna nel 1500, come terreno di bonifica nudo e senza edifici, perché nessuna fonte colloca le case costruite sui lotti entro il 1600, e i rii che raggiungono quella fondamenta restano aperti, poiché nessuna fonte li chiude nel 1600. L’estensione della fondamenta finita nel 1600 resta aperta. Altezza e copertura non si applicano a un terreno aperto."
+      }
+    },
+    "fondamente-nove-quay": {
+      "treatment": "after",
+      "reason": {
+        "en": "The bake draws no quay line in any edition. Its state in 1600 is recorded on the reclaimed band of fondamente-nove-sacche-filled.",
+        "it": "La cottura non disegna la linea di una fondamenta in alcuna edizione. Il suo stato nel 1600 è registrato sulla fascia di bonifica di fondamente-nove-sacche-filled."
+      }
+    },
+    "san-giorgio-maggiore-church": {
+      "treatment": "after",
+      "reason": {
+        "en": "Palladio’s church body was complete by 1600; only the façade, built 1597–1610 or 1607–1611, was under way or not begun. c. 1600 draws the c. 1729 outline and marks the façade along the front.",
+        "it": "Il corpo della chiesa di Palladio era completo entro il 1600; solo la facciata, costruita nel 1597–1610 o nel 1607–1611, era in corso o non ancora iniziata. Il 1600 circa disegna la sagoma del 1729 circa e segna la facciata lungo il fronte."
+      },
+      "locator": {
+        "id": "san-giorgio-maggiore-facade-c1600",
+        "towards": [
+          12.33905,
+          45.43404
+        ],
+        "depthMetres": 6,
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "N",
+          "roof": "N",
+          "appearance": "N",
+          "date": "C"
+        },
+        "note": {
+          "en": "The façade of San Giorgio Maggiore was under way or not yet begun in 1600: Beltramini dates its construction to 1597–1610 and the event register also gives 1607–1611. The church behind it is drawn complete; the façade is marked as a strip 6 m deep along the front, where it stands today, because no record or view shows its state in 1600. The strip draws no building, so it has no height, roof or appearance.",
+          "it": "Nel 1600 la facciata di San Giorgio Maggiore era in corso o non ancora iniziata: Beltramini ne data la costruzione al 1597–1610 e il registro degli eventi indica anche il 1607–1611. La chiesa retrostante è disegnata completa; la facciata è segnata da una fascia profonda 6 m lungo il fronte, dove sorge oggi, perché nessun documento o veduta ne mostra lo stato nel 1600. La fascia non disegna alcun edificio, perciò non ha altezza, copertura né aspetto."
+        }
+      }
+    },
+    "arsenale-novissimo-slips-built": {
+      "treatment": "after",
+      "reason": {
+        "en": "The slips of the Arsenale Novissimo were begun in groups: San Cristoforo in 1527, the Novissima Granda and Loreto in 1544, the Novissimetta from 1545 (veneziamuseo.it). No completion year is known, and the event’s latest date is only the c. 1729 plan. Fifty-five years after the last start, c. 1600 keeps the c. 1729 slips, at C for their presence. The four Novissimetta slips had their roofs raised from 1680 to 1745, so the c. 1729 roofs drawn there stand higher than in 1600, by an amount no source gives. No wall of the slips cites this event yet, so their cards do not carry this reasoning; that is an open question (c1600-arsenale-slips).",
+        "it": "I tezoni dell’Arsenale Novissimo furono iniziati per gruppi: San Cristoforo nel 1527, la Novissima Granda e Loreto nel 1544, la Novissimetta dal 1545 (veneziamuseo.it). Non si conosce l’anno di completamento, e la data più tarda dell’evento è solo la pianta del 1729 circa. Cinquantacinque anni dopo l’ultimo avvio, il 1600 circa mantiene i tezoni del 1729 circa, con grado C per la loro presenza. I quattro tezoni della Novissimetta ebbero i tetti sopraelevati dal 1680 al 1745, perciò i tetti del 1729 circa disegnati lì stanno più in alto che nel 1600, di una misura che nessuna fonte indica. Nessun muro dei tezoni cita ancora questo evento, perciò le loro schede non riportano questo ragionamento; è una questione aperta (c1600-arsenale-slips)."
+      }
+    },
+    "zattere-quay": {
+      "treatment": "after",
+      "reason": {
+        "en": "The stone quay was decreed in 1520 and has no completion date. The bake draws the same shore in 1500 and c. 1729 and no quay line in any edition, so c. 1600 keeps that shore; the quay’s unknown extent in 1600 is recorded as an open question (c1600-quays-extent).",
+        "it": "La fondamenta in pietra fu decretata nel 1520 e non ha una data di completamento. La cottura disegna la stessa riva nel 1500 e nel 1729 circa e in nessuna edizione la linea di una fondamenta, perciò il 1600 circa mantiene quella riva; l’estensione ignota della fondamenta nel 1600 è registrata come questione aperta (c1600-quays-extent)."
+      }
+    },
+    "san-francesco-di-paola-rebuilt": {
+      "treatment": "site",
+      "note": {
+        "en": "Patriarch Giovanni Trevisan laid the first stone of San Francesco di Paola in 1588 (Corner, 1758). Stringa’s Venetia of 1604 is the first to describe the church as entirely rebuilt, and it was consecrated on 19 April 1619. No source places its completion by 1600, so c. 1600 marks the works as a site and draws neither the church of 1500 nor the finished one.",
+        "it": "Il patriarca Giovanni Trevisan pose la prima pietra di San Francesco di Paola nel 1588 (Corner, 1758). La Venetia di Stringa del 1604 è la prima a descrivere la chiesa del tutto rifatta, consacrata il 19 aprile 1619. Nessuna fonte ne colloca il completamento entro il 1600, perciò il 1600 circa segna il cantiere come sito e non disegna né la chiesa del 1500 né quella compiuta."
+      }
+    },
+    "san-giovanni-grisostomo-campanile-built": {
+      "treatment": "site",
+      "note": {
+        "en": "Italian Wikipedia dates San Giovanni Grisostomo’s bell tower to 1590, but Stringa’s edition of Sansovino’s Venetia (1604) has it built “in questi giorni”, and Levi (1890) says it was finished only in Stringa’s time. The contemporary account puts completion about 1604, so c. 1600 marks the tower as works under way.",
+        "it": "Wikipedia in italiano data al 1590 il campanile di San Giovanni Grisostomo, ma l’edizione di Stringa della Venetia di Sansovino (1604) lo dice costruito «in questi giorni», e Levi (1890) afferma che fu compiuto solo al tempo di Stringa. Il resoconto coevo ne colloca il completamento verso il 1604, perciò il 1600 circa segna la torre come cantiere aperto."
+      },
+      "sourceIds": [
+        "levi-1890-campanili"
+      ]
+    }
+  },
+  "landmarkReverts": {
+    "san-stae-rebuilt": {
+      "cutouts": [
+        "san-stae",
+        "san-stae-medieval"
+      ],
+      "earliest": 1678,
+      "latest": 1709,
+      "note": {
+        "en": "San Stae was rebuilt facing the canal from 1678, with Domenico Rossi’s façade of 1709 (src/evidence-landmarks.js). The event register has no row for it, so c. 1600 takes the 1500 state inside the plans of both landmark models, where the earlier church is drawn.",
+        "it": "San Stae fu ricostruita rivolta al canale dal 1678, con la facciata di Domenico Rossi del 1709 (src/evidence-landmarks.js). Il registro degli eventi non ha una riga per essa, perciò il 1600 circa prende lo stato del 1500 dentro le piante dei due modelli, dove è disegnata la chiesa precedente."
+      }
+    }
+  },
+  "islands": {
+    "note": {
+      "en": "The island areas are built back from c. 1729 by the same rule, from their dated inputs (research/data/islands/<area>.json) and dated events (research/data/islands/<area>-events.json). Every event of an area with dated inputs whose dates reach past 1600 and begin by 1729 is decided here, except a depiction or a record of presence. `revert` gives c. 1600 the 1500 state of the block groups, kept outlines, surfaces and landmark models it names. `partial` names a landmark state that neither neighbour draws. `after` keeps the c. 1729 state, with the reason. `undrawn` records why neither input draws the change. `unlisted` decides the changes between 1500 and c. 1729 that the input or a model’s evidence dates but no event row records.",
+      "it": "Le aree insulari sono ricostruite a ritroso dal 1729 circa con la stessa regola, dai loro dati datati (research/data/islands/<area>.json) e dagli eventi datati (research/data/islands/<area>-events.json). Ogni evento di un’area con dati datati le cui date vanno oltre il 1600 e iniziano entro il 1729 è deciso qui, salvo una raffigurazione o un’attestazione di presenza. `revert` dà al 1600 circa lo stato del 1500 dei gruppi di isolati, delle sagome mantenute, delle superfici e dei modelli dei monumenti che nomina. `partial` indica uno stato di un monumento che nessuna delle due edizioni vicine disegna. `after` mantiene lo stato del 1729 circa, con la ragione. `undrawn` registra perché nessuno dei due dati disegna il cambiamento. `unlisted` decide i cambiamenti fra il 1500 e il 1729 circa che il dato o le prove di un modello datano ma che nessuna riga di evento registra."
+    },
+    "events": {
+      "murano": {
+        "palazzo-giustinian-bishops": {
+          "treatment": "revert",
+          "blockGroups": [
+            "palazzo-giustinian"
+          ],
+          "note": {
+            "en": "Bishop Marco Giustinian rebuilt the palace from 1689, and the c. 1729 input draws the rebuilt palace. The Gothic house before it has no recorded form, and 1500 draws nothing there, so neither does c. 1600.",
+            "it": "Il vescovo Marco Giustinian ricostruì il palazzo dal 1689, e il dato del 1729 circa disegna il palazzo ricostruito. La casa gotica precedente non ha una forma documentata e il 1500 non vi disegna nulla, perciò nemmeno il 1600 circa."
+          }
+        },
+        "san-donato-baptistery-demolished": {
+          "treatment": "undrawn",
+          "reason": {
+            "en": "The baptistery stood until 1719, but neither the 1500 nor the c. 1729 model of Santi Maria e Donato draws it, its form being unrecorded, so c. 1600 does not draw it either.",
+            "it": "Il battistero rimase in piedi fino al 1719, ma né il modello del 1500 né quello del 1729 circa dei Santi Maria e Donato lo disegna, perché la sua forma non è documentata, perciò non lo disegna nemmeno il 1600 circa."
+          }
+        }
+      },
+      "burano-torcello": {
+        "bt-burano-san-martino-church": {
+          "treatment": "after",
+          "reason": {
+            "en": "The 2023 Patriarchate report calls the standing church late 16th-century, so it stood by 1600; the reconsecration of 1645 followed. c. 1600 keeps the rebuilt church of c. 1729.",
+            "it": "La relazione del Patriarcato del 2023 dice la chiesa attuale della fine del Cinquecento, perciò esisteva nel 1600; la riconsacrazione del 1645 venne dopo. Il 1600 circa mantiene la chiesa ricostruita del 1729 circa."
+          }
+        },
+        "bt-burano-campanile-1703": {
+          "treatment": "revert",
+          "landmarks": [
+            "san-martino-bell-tower"
+          ],
+          "note": {
+            "en": "Wikipedia dates the standing tower to 1703–1714 and the 2023 report calls it 18th-century, so c. 1600 draws the earlier tower of 1500. Marra (1970) calls the tower 16th-century; if he is right it stood in 1600 (open question islands-burano-torcello-campanile-date).",
+            "it": "Wikipedia data il campanile attuale al 1703–1714 e la relazione del 2023 lo dice settecentesco, perciò il 1600 circa disegna la torre precedente del 1500. Marra (1970) dice il campanile cinquecentesco; se ha ragione, esisteva nel 1600 (questione aperta islands-burano-torcello-campanile-date)."
+          }
+        },
+        "bt-burano-campanile-lean": {
+          "treatment": "undrawn",
+          "reason": {
+            "en": "The lean belongs to the tower of 1703–1714, which c. 1600 does not draw, and the editions before 1913 draw that tower plumb.",
+            "it": "La pendenza appartiene al campanile del 1703–1714, che il 1600 circa non disegna, e le edizioni anteriori al 1913 disegnano quel campanile a piombo."
+          }
+        },
+        "bt-mdm-rosario-1712": {
+          "treatment": "undrawn",
+          "reason": {
+            "en": "The church of 1712 is a label only: its site is not established, so neither input draws it.",
+            "it": "La chiesa del 1712 è solo un’etichetta: il suo sito non è accertato, perciò nessuno dei due dati la disegna."
+          }
+        }
+      },
+      "sant-erasmo": {
+        "se-certosa-powder-house": {
+          "treatment": "undrawn",
+          "reason": {
+            "en": "The powder house is not located on a dated survey, so neither input draws it.",
+            "it": "Il casello delle polveri non è localizzato su un rilievo datato, perciò nessuno dei due dati lo disegna."
+          }
+        },
+        "se-sant-andrea-lunette": {
+          "treatment": "undrawn",
+          "reason": {
+            "en": "The model of Visentini’s view draws the keep, the gate front and one wall, not the lunette on the gorge front, so the fort finished in 1570–71 stands in c. 1600 as in c. 1729.",
+            "it": "Il modello della veduta di Visentini disegna il mastio, il fronte della porta e un muro, non la lunetta sul fronte di gola, perciò il forte compiuto nel 1570–71 sta nel 1600 circa come nel 1729 circa."
+          }
+        },
+        "se-old-church": {
+          "treatment": "after",
+          "reason": {
+            "en": "The old parish church was rebuilt in 1120 and pulled down in the early nineteenth century, in 1813 according to Crovato as Wikipedia reports him, so it stood in 1600. Its site locator stands in 1500 and c. 1729 alike, and c. 1600 keeps it.",
+            "it": "La vecchia chiesa parrocchiale fu ricostruita nel 1120 e demolita ai primi dell’Ottocento, nel 1813 secondo Crovato come lo riporta Wikipedia, perciò esisteva nel 1600. Il suo localizzatore compare sia nel 1500 sia nel 1729 circa, e il 1600 circa lo mantiene."
+          }
+        }
+      },
+      "minor-islands": {
+        "sant-angelo-lightning": {
+          "treatment": "undrawn",
+          "reason": {
+            "en": "A label only: the input draws no building on Sant’Angelo della Polvere in 1500 or c. 1729.",
+            "it": "Solo un’etichetta: il dato non disegna alcun edificio a Sant’Angelo della Polvere nel 1500 né nel 1729 circa."
+          }
+        },
+        "san-clemente-1646-hermitage": {
+          "treatment": "undrawn",
+          "reason": {
+            "en": "A label only: the input draws no building on San Clemente in 1500 or c. 1729, and the island’s water and fills are the same in both.",
+            "it": "Solo un’etichetta: il dato non disegna alcun edificio a San Clemente nel 1500 né nel 1729 circa, e le acque e i riempimenti dell’isola sono gli stessi in entrambi."
+          }
+        },
+        "san-giorgio-in-alga-1716-fire": {
+          "treatment": "undrawn",
+          "reason": {
+            "en": "A label only: the input draws no building on San Giorgio in Alga in 1500 or c. 1729.",
+            "it": "Solo un’etichetta: il dato non disegna alcun edificio a San Giorgio in Alga nel 1500 né nel 1729 circa."
+          }
+        },
+        "san-lazzaro-1717-mekhitar": {
+          "treatment": "undrawn",
+          "reason": {
+            "en": "The register holds San Lazzaro’s buildings in 1500 and c. 1729, and the island’s water and fills are the same in both, so c. 1600 holds them too.",
+            "it": "Il registro tiene in sospeso gli edifici di San Lazzaro nel 1500 e nel 1729 circa, e le acque e i riempimenti dell’isola sono gli stessi in entrambi, perciò anche il 1600 circa li tiene in sospeso."
+          }
+        }
+      },
+      "lido": {
+        "santa-maria-elisabetta-church": {
+          "treatment": "revert",
+          "keep": [
+            "island-ctrn-11126232-749b-45d3-9a40-57ccbe6c9b0d"
+          ],
+          "note": {
+            "en": "The outline c. 1729 draws is the church made a parish in 1627 and, Levi (1890) writes, probably rebuilt larger and consecrated in 1671. Wikipedia’s foundation in the sixteenth century gives no form and cites no source, so c. 1600 leaves the church out, as 1500 does.",
+            "it": "La sagoma che il 1729 circa disegna è la chiesa divenuta parrocchia nel 1627 e, scrive Levi (1890), probabilmente rifatta più ampia e consacrata nel 1671. La fondazione cinquecentesca indicata da Wikipedia non dà una forma e non cita fonti, perciò il 1600 circa lascia fuori la chiesa, come il 1500."
+          }
+        },
+        "san-nicolo-church-1627": {
+          "treatment": "partial",
+          "landmarks": {
+            "san-nicolo": "romanesque-cloister"
+          },
+          "note": {
+            "en": "The church of 1627–1628 replaced the Romanesque basilica, so c. 1600 draws the basilica, as 1500 does, with the bell tower beside it that Gallo’s drawing of 1559 shows and Levi dates to the fifteenth century up to the belfry. Bernardello and Merlo date the cloister to 1530 and the raising of the dormitory to 1584, so the east, south and west ranges of c. 1729 stand, kept clear of the basilica as the 1500 blocks are. The north range’s present form dates from about 1620, when the old church’s side aisle was walled in, so it is held. The church of 1627 is not drawn.",
+            "it": "La chiesa del 1627–1628 sostituì la basilica romanica, perciò il 1600 circa disegna la basilica, come il 1500, con accanto il campanile che il disegno di Gallo del 1559 mostra e che Levi data al Quattrocento fino alla cella. Bernardello e Merlo datano il chiostro al 1530 e il sopralzo del dormitorio al 1584, perciò stanno le ali est, sud e ovest del 1729 circa, tenute lontane dalla basilica come i corpi del 1500. La forma attuale dell’ala nord risale a verso il 1620, quando fu tamponata la navata laterale della chiesa antica, perciò è tenuta in sospeso. La chiesa del 1627 non è disegnata."
+          }
+        },
+        "forte-alberoni": {
+          "treatment": "undrawn",
+          "reason": {
+            "en": "A commission of 1646 judged the fort feasible and it stood by 1726, but c. 1729 holds it, as its form is undrawn before Denaix, so c. 1600 draws nothing of it either.",
+            "it": "Una commissione del 1646 giudicò fattibile il forte, che esisteva nel 1726, ma il 1729 circa lo tiene in sospeso, perché la sua forma non è disegnata prima di Denaix, perciò nemmeno il 1600 circa ne disegna qualcosa."
+          }
+        }
+      }
+    },
+    "unlisted": {
+      "lido": {
+        "malamocco-bell-tower": {
+          "treatment": "revert",
+          "keep": [
+            "island-ctrn-945ceb48-5b36-4797-9227-8d904d93b01f"
+          ],
+          "note": {
+            "en": "Levi (1890, p. 72) dates Malamocco’s bell tower to the seventeenth century, built to replace an older one and thought to be by Tirali; the c. 1729 input draws it from c. 1729 and holds the older tower of 1500. So c. 1600 holds both, as 1500 does.",
+            "it": "Levi (1890, p. 72) data al Seicento il campanile di Malamocco, eretto in sostituzione di uno più antico e creduto di Tirali; il dato del 1729 circa lo disegna dal 1729 circa e tiene in sospeso la torre più antica del 1500. Perciò il 1600 circa tiene in sospeso entrambi, come il 1500."
+          }
+        }
+      },
+      "murano": {
+        "san-donato-south-range": {
+          "treatment": "partial",
+          "landmarks": {
+            "murano-donato": "before-south-range"
+          },
+          "note": {
+            "en": "Rahtgens (1903) writes that the south annex holding the sacristy seems to have been built in the sixteenth or seventeenth century, so it may postdate 1600 and c. 1600 holds it. The bell tower keeps the cube of c. 1729, probably of the repair of 1536.",
+            "it": "Rahtgens (1903) scrive che l’annesso sud con la sacrestia sembra costruito nel Cinque o nel Seicento, perciò può essere posteriore al 1600 e il 1600 circa lo tiene in sospeso. Il campanile mantiene il dado del 1729 circa, probabilmente della riparazione del 1536."
+          }
+        }
+      },
+      "minor-islands": {
+        "poveglia-bell-tower-undated": {
+          "treatment": "revert",
+          "landmarks": [
+            "poveglia-bell-tower"
+          ],
+          "note": {
+            "en": "Visentini’s plate of 1735–1738 is the first view of Poveglia’s bell tower, and neither it nor the Ministry’s record gives its building date. The register holds it in 1500, and nothing supports carrying it back over 130 years, so c. 1600 holds it too.",
+            "it": "La tavola di Visentini del 1735–1738 è la prima veduta del campanile di Poveglia, e né essa né la scheda del Ministero ne indicano la data di costruzione. Il registro lo tiene in sospeso nel 1500, e nulla giustifica il riporto di oltre 130 anni, perciò anche il 1600 circa lo tiene in sospeso."
+          }
+        }
+      }
+    }
+  },
+  "cardEvents": {
+    "note": {
+      "en": "Dated changes that their event rows locate by a parcel of 1808 but that no wall cites, so the bake attaches them to no feature. c. 1600’s cards of the walls on that parcel show the change, or the card of the model that draws the range where the parcel draws no wall after 1500 (src/c1600-cards.js).",
+      "it": "Cambiamenti datati che le righe di evento localizzano con una particella del 1808 ma che nessun muro cita, perciò la cottura non li lega ad alcun elemento. Le schede del 1600 circa dei muri su quella particella mostrano il cambiamento, oppure la scheda del modello che disegna il corpo dove la particella non disegna alcun muro dopo il 1500 (src/c1600-cards.js)."
+    },
+    "events": {
+      "ca-vendramin-calergi-built": {
+        "geometryId": 11522
+      },
+      "fabbriche-vecchie-built": {
+        "geometryId": 14694
+      },
+      "fabbriche-nuove-built": {
+        "geometryId": 14727,
+        "landmark": "san-polo-c1729-fabbriche-bank-range"
+      }
+    }
+  },
+  "c1600Grades": {
+    "roof-epfl1808-11522-": {
+      "grades": {
+        "footprint": "D"
+      },
+      "reason": {
+        "en": "Ca’ Vendramin Calergi’s parcel of 1808 includes the wing Scamozzi enlarged over the garden in 1614, which no source locates, so the footprint drawn in 1600 is too large there (c1600-ca-vendramin-wing).",
+        "it": "La particella del 1808 di Ca’ Vendramin Calergi comprende l’ala ampliata sul giardino da Scamozzi nel 1614, che nessuna fonte localizza, perciò l’impronta disegnata nel 1600 vi risulta troppo ampia (c1600-ca-vendramin-wing)."
+      }
+    }
+  }
+}
