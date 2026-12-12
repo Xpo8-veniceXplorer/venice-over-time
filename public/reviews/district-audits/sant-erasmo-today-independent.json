@@ -1,0 +1,1069 @@
+{
+  "area": "sant-erasmo",
+  "edition": "today",
+  "key": "sant-erasmo/today",
+  "stage": "independent",
+  "status": "corrections-required",
+  "reviewer": "Independent final review · Sant'Erasmo (Claude Opus 5.5)",
+  "date": "2026-12-12",
+  "note": {
+    "en": "Corrections required: 5 of 105 sampled attributes fail (4.8%). Five sampled walls take appearance C from OpenStreetMap outlines that give no building type, where the islands’ grade rule gives D; the same cause reaches at least 354 of the area’s 983 stock walls. Positions, footprints, storey-rule heights, the five models and the event decisions are supported.",
+    "it": "Correzioni richieste: 5 attributi campionati su 105 non superano la verifica (4,8%). Cinque muri del campione prendono l’aspetto C da sagome OpenStreetMap che non danno alcun tipo edilizio, dove la regola dei gradi delle isole dà D; la stessa causa riguarda almeno 354 dei 983 muri dell’archivio dell’area. Posizioni, piante, altezze dalla regola dei piani, i cinque modelli e le decisioni sugli eventi sono sostenuti."
+  },
+  "record": "/reviews/district-audits/sant-erasmo-today-independent.json",
+  "reviewedHead": "adf427dcb53ecbbfe84df50d80750e6cc2eb82f6",
+  "bakedHead": "8ec876fa0886535b861bd61f6c371e60a778aaaa",
+  "method": {
+    "en": "One independent pass on the pinned head adf427dcb, whose tiles and roofs are the re-bake at 8ec876fa0; no Sant’Erasmo input, model, stock file or bake output changed between the two. Every z16 wall tile was decoded, the walls with island_area sant-erasmo kept and deduplicated by building_id, and every wall and roof batch of any area was also tested against the area’s registered polygons. Ordinary walls were ordered by the SHA-256 of auditPlan with run sant-erasmo/today/adf427dcb and the first 12 taken, or the whole population if smaller. Every dated surface, landmark model and event decision of the edition was checked attribute by attribute against its input, its sources and the event list, through featureEvidence and the reader’s featureCard in English and Italian. The fixed overview, crossing and landmark orbit, with close views, were inspected in a local production build in headless Chromium.",
+    "it": "Un solo passaggio indipendente sulla revisione fissata adf427dcb, i cui tasselli e tetti sono la rigenerazione di 8ec876fa0; fra le due non è cambiato alcun dato, modello, archivio degli edifici o prodotto dell’elaborazione di Sant’Erasmo. Sono stati decodificati tutti i tasselli z16 dei muri, tenuti quelli con island_area sant-erasmo ed eliminati i doppioni per building_id; inoltre ogni muro e ogni gruppo di tetti di qualsiasi area è stato confrontato con i poligoni registrati dell’area. I muri ordinari sono stati ordinati per SHA-256 secondo auditPlan con l’identificativo sant-erasmo/today/adf427dcb e ne sono stati presi i primi 12, o l’intera popolazione se inferiore. Ogni superficie datata, modello di monumento e decisione sugli eventi dell’edizione è stato verificato attributo per attributo rispetto ai dati, alle fonti e all’elenco degli eventi, tramite featureEvidence e featureCard del lettore in inglese e in italiano. Le viste fisse d’insieme, di attraversamento e l’orbita del monumento, con viste ravvicinate, sono state esaminate in una build di produzione locale con Chromium headless."
+  },
+  "sample": {
+    "run": "sant-erasmo/today/adf427dcb",
+    "population": 976,
+    "ordinary": [
+      "island-ctrn-facd0b62-50b3-4e31-ba70-a7d3f9fcda23",
+      "island-ctrn-1009dca9-256b-47e9-a3fa-c2670409afda",
+      "island-ctrn-3d3e8bce-5430-4509-b5ff-ebd9b443173b",
+      "island-osm-way-141997448",
+      "island-ctrn-cecfff94-6e6e-4233-bb95-77535717acfb",
+      "island-osm-way-1128011185",
+      "island-ctrn-914bc2d6-7498-4ef6-9680-a3948c54ca72",
+      "island-ctrn-6668a6b8-3a3b-477f-a301-7bac59eea283",
+      "island-ctrn-e2d4bec8-be41-4ebe-94d1-0ca8f4d04500",
+      "island-osm-way-1282221532",
+      "island-ctrn-31615221-a64b-4df0-ab4b-82d7cb7d376a",
+      "island-ctrn-0921e544-a735-4061-87ab-26a745ff0e56"
+    ],
+    "inventoryComplete": true,
+    "mandatory": [
+      "forte-sant-andrea",
+      "tezon-grande",
+      "torre-massimiliana",
+      "ridotto-nuovo-casemate",
+      "sant-erasmo-church",
+      "se-sant-andrea-today",
+      "se-torre-restored",
+      "se-certosa-marina"
+    ]
+  },
+  "audit": {
+    "attributesChecked": 105,
+    "failed": 5,
+    "failureRate": 0.0476,
+    "threshold": 0.02,
+    "countMethod": {
+      "en": "Six attributes for each sampled wall, landmark model and dated surface, N included where its reason was checked, and one date attribute for each event decision. A cause that fails in one feature counts once.",
+      "it": "Sei attributi per ogni muro campionato, modello di monumento e superficie datata, compresi gli N di cui si è verificata la motivazione, e un attributo di data per ogni decisione sugli eventi. Una causa che fallisce in un elemento conta una volta."
+    },
+    "ordinaryAttributesChecked": 72,
+    "ordinaryAttributeFailures": 5,
+    "ordinaryWalls": [
+      {
+        "id": "island-ctrn-facd0b62-50b3-4e31-ba70-a7d3f9fcda23",
+        "anchor": [
+          12.393516,
+          45.452401
+        ],
+        "footprintSource": "Regione Veneto CTRN 2010",
+        "osm": "way/141997981 v2",
+        "osmTags": "building=yes",
+        "kind": "house",
+        "facade": "casa",
+        "areaM2": 91.2,
+        "height": 9.3,
+        "heightMethod": "storey-rule",
+        "heightCheck": "storey rule on 91.2 m², 3 storeys at 3.1 m, D",
+        "grades": {
+          "position": "C",
+          "footprint": "B",
+          "height": "D",
+          "roof": "C",
+          "appearance": "C",
+          "date": "C"
+        },
+        "tileOutlineIoU": 0.984,
+        "results": {
+          "position": "passed",
+          "footprint": "passed",
+          "height": "passed",
+          "roof": "passed",
+          "appearance": "failed",
+          "date": "passed"
+        },
+        "surveyStatus": "03",
+        "osmMatchIoU": 0.64
+      },
+      {
+        "id": "island-ctrn-1009dca9-256b-47e9-a3fa-c2670409afda",
+        "anchor": [
+          12.399012,
+          45.454171
+        ],
+        "footprintSource": "Regione Veneto CTRN 2010",
+        "osm": null,
+        "osmTags": null,
+        "kind": "house",
+        "facade": "casa",
+        "areaM2": 45.1,
+        "height": 6.2,
+        "heightMethod": "storey-rule",
+        "heightCheck": "storey rule on 45.1 m², 2 storeys at 3.1 m, D",
+        "grades": {
+          "position": "C",
+          "footprint": "B",
+          "height": "D",
+          "roof": "C",
+          "appearance": "D",
+          "date": "C"
+        },
+        "tileOutlineIoU": 0.979,
+        "results": {
+          "position": "passed",
+          "footprint": "passed",
+          "height": "passed",
+          "roof": "passed",
+          "appearance": "passed",
+          "date": "passed"
+        },
+        "surveyStatus": "91",
+        "osmMatchIoU": 0.372
+      },
+      {
+        "id": "island-ctrn-3d3e8bce-5430-4509-b5ff-ebd9b443173b",
+        "anchor": [
+          12.373768,
+          45.432638
+        ],
+        "footprintSource": "Regione Veneto CTRN 2010",
+        "osm": null,
+        "osmTags": null,
+        "kind": "house",
+        "facade": "casa",
+        "areaM2": 88.9,
+        "height": 9.3,
+        "heightMethod": "storey-rule",
+        "heightCheck": "storey rule on 88.9 m², 3 storeys at 3.1 m, D",
+        "grades": {
+          "position": "C",
+          "footprint": "B",
+          "height": "D",
+          "roof": "C",
+          "appearance": "D",
+          "date": "C"
+        },
+        "tileOutlineIoU": 0.989,
+        "results": {
+          "position": "passed",
+          "footprint": "passed",
+          "height": "passed",
+          "roof": "passed",
+          "appearance": "passed",
+          "date": "passed"
+        },
+        "surveyStatus": "02",
+        "osmMatchIoU": 0
+      },
+      {
+        "id": "island-osm-way-141997448",
+        "anchor": [
+          12.401117,
+          45.450292
+        ],
+        "footprintSource": "OpenStreetMap outline",
+        "osm": "way/141997448 v1",
+        "osmTags": "building=hut",
+        "kind": "small",
+        "facade": "pavilion",
+        "areaM2": 38.8,
+        "height": 2.76,
+        "heightMethod": "lagoon-type-median",
+        "heightCheck": "lagoon median of the small type, no LiDAR return over the area, D",
+        "grades": {
+          "position": "C",
+          "footprint": "B",
+          "height": "D",
+          "roof": "C",
+          "appearance": "C",
+          "date": "C"
+        },
+        "tileOutlineIoU": 0.978,
+        "results": {
+          "position": "passed",
+          "footprint": "passed",
+          "height": "passed",
+          "roof": "passed",
+          "appearance": "passed",
+          "date": "passed"
+        }
+      },
+      {
+        "id": "island-ctrn-cecfff94-6e6e-4233-bb95-77535717acfb",
+        "anchor": [
+          12.412408,
+          45.460215
+        ],
+        "footprintSource": "Regione Veneto CTRN 2010",
+        "osm": "way/141997296 v1",
+        "osmTags": "building=yes",
+        "kind": "house",
+        "facade": "casa",
+        "areaM2": 99.2,
+        "height": 9.3,
+        "heightMethod": "storey-rule",
+        "heightCheck": "storey rule on 99.2 m², 3 storeys at 3.1 m, D",
+        "grades": {
+          "position": "C",
+          "footprint": "B",
+          "height": "D",
+          "roof": "C",
+          "appearance": "C",
+          "date": "C"
+        },
+        "tileOutlineIoU": 0.991,
+        "results": {
+          "position": "passed",
+          "footprint": "passed",
+          "height": "passed",
+          "roof": "passed",
+          "appearance": "failed",
+          "date": "passed"
+        },
+        "surveyStatus": "03",
+        "osmMatchIoU": 0.759
+      },
+      {
+        "id": "island-osm-way-1128011185",
+        "anchor": [
+          12.369445,
+          45.431611
+        ],
+        "footprintSource": "OpenStreetMap outline",
+        "osm": "way/1128011185 v2",
+        "osmTags": "building=retail",
+        "kind": "public",
+        "facade": "institutional",
+        "areaM2": 520.7,
+        "height": 5.31,
+        "heightMethod": "lagoon-type-median",
+        "heightCheck": "lagoon median of the public type, no LiDAR return over the area, D",
+        "grades": {
+          "position": "C",
+          "footprint": "B",
+          "height": "D",
+          "roof": "C",
+          "appearance": "C",
+          "date": "C"
+        },
+        "tileOutlineIoU": 0.99,
+        "results": {
+          "position": "passed",
+          "footprint": "passed",
+          "height": "passed",
+          "roof": "passed",
+          "appearance": "passed",
+          "date": "passed"
+        }
+      },
+      {
+        "id": "island-ctrn-914bc2d6-7498-4ef6-9680-a3948c54ca72",
+        "anchor": [
+          12.414314,
+          45.463055
+        ],
+        "footprintSource": "Regione Veneto CTRN 2010",
+        "osm": "way/141998294 v1",
+        "osmTags": "building=yes",
+        "kind": "house",
+        "facade": "casa",
+        "areaM2": 246.9,
+        "height": 12.4,
+        "heightMethod": "storey-rule",
+        "heightCheck": "storey rule on 246.9 m², 4 storeys at 3.1 m, D",
+        "grades": {
+          "position": "C",
+          "footprint": "B",
+          "height": "D",
+          "roof": "C",
+          "appearance": "C",
+          "date": "C"
+        },
+        "tileOutlineIoU": 0.985,
+        "results": {
+          "position": "passed",
+          "footprint": "passed",
+          "height": "passed",
+          "roof": "passed",
+          "appearance": "failed",
+          "date": "passed"
+        },
+        "surveyStatus": "03",
+        "osmMatchIoU": 0.868
+      },
+      {
+        "id": "island-ctrn-6668a6b8-3a3b-477f-a301-7bac59eea283",
+        "anchor": [
+          12.420432,
+          45.467123
+        ],
+        "footprintSource": "Regione Veneto CTRN 2010",
+        "osm": "way/177046984 v1",
+        "osmTags": "building=hut",
+        "kind": "small",
+        "facade": "pavilion",
+        "areaM2": 64.5,
+        "height": 2.76,
+        "heightMethod": "lagoon-type-median",
+        "heightCheck": "lagoon median of the small type, no LiDAR return over the area, D",
+        "grades": {
+          "position": "C",
+          "footprint": "B",
+          "height": "D",
+          "roof": "C",
+          "appearance": "C",
+          "date": "C"
+        },
+        "tileOutlineIoU": 0.97,
+        "results": {
+          "position": "passed",
+          "footprint": "passed",
+          "height": "passed",
+          "roof": "passed",
+          "appearance": "passed",
+          "date": "passed"
+        },
+        "surveyStatus": "02",
+        "osmMatchIoU": 0.793
+      },
+      {
+        "id": "island-ctrn-e2d4bec8-be41-4ebe-94d1-0ca8f4d04500",
+        "anchor": [
+          12.399363,
+          45.454341
+        ],
+        "footprintSource": "Regione Veneto CTRN 2010",
+        "osm": "way/141998388 v1",
+        "osmTags": "building=yes",
+        "kind": "house",
+        "facade": "casa",
+        "areaM2": 185.2,
+        "height": 12.4,
+        "heightMethod": "storey-rule",
+        "heightCheck": "storey rule on 185.2 m², 4 storeys at 3.1 m, D",
+        "grades": {
+          "position": "C",
+          "footprint": "B",
+          "height": "D",
+          "roof": "C",
+          "appearance": "C",
+          "date": "C"
+        },
+        "tileOutlineIoU": 0.985,
+        "results": {
+          "position": "passed",
+          "footprint": "passed",
+          "height": "passed",
+          "roof": "passed",
+          "appearance": "failed",
+          "date": "passed"
+        },
+        "surveyStatus": "03",
+        "osmMatchIoU": 0.84
+      },
+      {
+        "id": "island-osm-way-1282221532",
+        "anchor": [
+          12.393445,
+          45.447891
+        ],
+        "footprintSource": "OpenStreetMap outline",
+        "osm": "way/1282221532 v1",
+        "osmTags": "building=yes",
+        "kind": "small",
+        "facade": "pavilion",
+        "areaM2": 23.6,
+        "height": 2.76,
+        "heightMethod": "lagoon-type-median",
+        "heightCheck": "lagoon median of the small type, no LiDAR return over the area, D",
+        "grades": {
+          "position": "C",
+          "footprint": "B",
+          "height": "D",
+          "roof": "C",
+          "appearance": "C",
+          "date": "C"
+        },
+        "tileOutlineIoU": 0.983,
+        "results": {
+          "position": "passed",
+          "footprint": "passed",
+          "height": "passed",
+          "roof": "passed",
+          "appearance": "failed",
+          "date": "passed"
+        }
+      },
+      {
+        "id": "island-ctrn-31615221-a64b-4df0-ab4b-82d7cb7d376a",
+        "anchor": [
+          12.410917,
+          45.45878
+        ],
+        "footprintSource": "Regione Veneto CTRN 2010",
+        "osm": "way/141997416 v1",
+        "osmTags": "building=hut",
+        "kind": "small",
+        "facade": "pavilion",
+        "areaM2": 18.7,
+        "height": 2.76,
+        "heightMethod": "lagoon-type-median",
+        "heightCheck": "lagoon median of the small type, no LiDAR return over the area, D",
+        "grades": {
+          "position": "C",
+          "footprint": "B",
+          "height": "D",
+          "roof": "C",
+          "appearance": "C",
+          "date": "C"
+        },
+        "tileOutlineIoU": 0.932,
+        "results": {
+          "position": "passed",
+          "footprint": "passed",
+          "height": "passed",
+          "roof": "passed",
+          "appearance": "passed",
+          "date": "passed"
+        },
+        "surveyStatus": "91",
+        "osmMatchIoU": 0.896
+      },
+      {
+        "id": "island-ctrn-0921e544-a735-4061-87ab-26a745ff0e56",
+        "anchor": [
+          12.382904,
+          45.444725
+        ],
+        "footprintSource": "Regione Veneto CTRN 2010",
+        "osm": "way/140952061 v1",
+        "osmTags": "building=hut",
+        "kind": "small",
+        "facade": "pavilion",
+        "areaM2": 83.3,
+        "height": 2.76,
+        "heightMethod": "lagoon-type-median",
+        "heightCheck": "lagoon median of the small type, no LiDAR return over the area, D",
+        "grades": {
+          "position": "C",
+          "footprint": "B",
+          "height": "D",
+          "roof": "C",
+          "appearance": "C",
+          "date": "C"
+        },
+        "tileOutlineIoU": 0.992,
+        "results": {
+          "position": "passed",
+          "footprint": "passed",
+          "height": "passed",
+          "roof": "passed",
+          "appearance": "passed",
+          "date": "passed"
+        },
+        "surveyStatus": "03",
+        "osmMatchIoU": 0.711
+      }
+    ],
+    "landmarkModels": [
+      {
+        "id": "forte-sant-andrea",
+        "form": {
+          "en": "Keep and sea front as photographed",
+          "it": "Mastio e fronte a mare come fotografati"
+        },
+        "note": {
+          "en": "The photographed form in place of the three survey outlines, footprint B from the survey, appearance and date B from the Demanio’s sheet of February 2024. No island wall overlaps the fort’s clearance.",
+          "it": "La forma fotografata al posto delle tre sagome del rilievo, pianta B dal rilievo, aspetto e data B dalla scheda del Demanio del febbraio 2024. Nessun muro insulare si sovrappone all’area riservata del forte."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "B",
+          "height": "C",
+          "roof": "C",
+          "appearance": "B",
+          "date": "B"
+        },
+        "sourceIds": {
+          "position": [
+            "se-osm-fort",
+            "veneto-edifici-2010",
+            "osm-islands-2026-12-11"
+          ],
+          "footprint": [
+            "veneto-edifici-2010",
+            "osm-islands-2026-12-11",
+            "se-demanio-2024"
+          ],
+          "height": [
+            "se-molmenti-47",
+            "se-demanio-2024"
+          ],
+          "roof": [
+            "se-molmenti-47",
+            "se-demanio-2024"
+          ],
+          "appearance": [
+            "se-demanio-2024",
+            "se-molmenti-47"
+          ],
+          "date": [
+            "se-demanio-2024"
+          ]
+        },
+        "result": "passed"
+      },
+      {
+        "id": "tezon-grande",
+        "form": {
+          "en": "Lazzaretto Nuovo · Tezon Grande",
+          "it": "Lazzaretto Nuovo · Tezon Grande"
+        },
+        "note": {
+          "en": "Hall 105.4 by 22 m along 27.7°, matching its outline, eaves 7 m under a 22° gable, so the ridge stands at 11.4 m. Merchants’ inscriptions of 1593 and 1595 show it stood by 1593, which Wikipedia confirms; no construction date, C. The south annex keeps the eaves under a flat top.",
+          "it": "Capannone di 105,4 per 22 m orientato a 27,7°, coerente con la sagoma, gronda a 7 m sotto un tetto a due falde di 22°, perciò il colmo sta a 11,4 m. Le iscrizioni di mercanti del 1593 e del 1595 mostrano che esisteva entro il 1593, come conferma Wikipedia; nessuna data di costruzione, C. L’annesso sud mantiene la gronda sotto una copertura piana."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "B",
+          "height": "C",
+          "roof": "C",
+          "appearance": "C",
+          "date": "C"
+        },
+        "sourceIds": {
+          "position": [
+            "se-osm-tezon",
+            "veneto-edifici-2010",
+            "osm-islands-2026-12-11"
+          ],
+          "footprint": [
+            "se-osm-tezon",
+            "veneto-edifici-2010",
+            "osm-islands-2026-12-11"
+          ],
+          "height": [
+            "se-visentini-lazzaretto",
+            "se-wiki-lazzaretto"
+          ],
+          "roof": [
+            "se-visentini-lazzaretto"
+          ],
+          "appearance": [
+            "se-wiki-lazzaretto",
+            "se-visentini-lazzaretto"
+          ],
+          "date": [
+            "se-wiki-lazzaretto"
+          ]
+        },
+        "result": "passed"
+      },
+      {
+        "id": "torre-massimiliana",
+        "form": {
+          "en": "Sant’Erasmo · Torre Massimiliana",
+          "it": "Sant’Erasmo · Torre Massimiliana"
+        },
+        "note": {
+          "en": "A drum 28 m across on its outline, 9 m high with a stone band, a turf bank to 9.8 m and a stair turret to 11 m under a 1 m dome, as the notes give them. Built in 1843–44 on the French fort, C from three agreeing secondary sources.",
+          "it": "Un tamburo di 28 m sulla sua sagoma, alto 9 m con una fascia di pietra, un terrapieno erboso fino a 9,8 m e una torretta della scala fino a 11 m sotto una cupoletta di 1 m, come dicono le schede. Costruita nel 1843–44 sul forte francese, C da tre fonti secondarie concordi."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "B",
+          "height": "C",
+          "roof": "C",
+          "appearance": "C",
+          "date": "C"
+        },
+        "sourceIds": {
+          "position": [
+            "se-osm-torre",
+            "se-crv-torre",
+            "veneto-edifici-2010",
+            "osm-islands-2026-12-11"
+          ],
+          "footprint": [
+            "se-osm-torre",
+            "se-wiki-torre",
+            "se-crv-torre",
+            "veneto-edifici-2010",
+            "osm-islands-2026-12-11"
+          ],
+          "height": [
+            "se-crv-torre",
+            "se-wiki-torre"
+          ],
+          "roof": [
+            "se-crv-torre"
+          ],
+          "appearance": [
+            "se-crv-torre",
+            "se-forti"
+          ],
+          "date": [
+            "se-wiki-torre",
+            "se-crv-torre",
+            "se-forti"
+          ]
+        },
+        "result": "passed"
+      },
+      {
+        "id": "ridotto-nuovo-casemate",
+        "form": {
+          "en": "Punta Vela · casemate of the Ridotto Nuovo",
+          "it": "Punta Vela · casamatta del Ridotto Nuovo"
+        },
+        "note": {
+          "en": "The trilobed outline at Punta Vela, walls 4 m and a pavilion roof to a 6 m apex, as the regional record’s one storey and roof in coppi support. Dated 1832–33 by the regional record, C.",
+          "it": "La sagoma trilobata a Punta Vela, muri di 4 m e tetto a padiglione fino a un vertice di 6 m, come sostengono il piano unico e il tetto in coppi della scheda regionale. Datata al 1832–33 dalla scheda regionale, C."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "B",
+          "height": "C",
+          "roof": "C",
+          "appearance": "C",
+          "date": "C"
+        },
+        "sourceIds": {
+          "position": [
+            "se-osm-ridotto",
+            "se-crv-ridotto-nuovo",
+            "veneto-edifici-2010",
+            "osm-islands-2026-12-11"
+          ],
+          "footprint": [
+            "se-osm-ridotto",
+            "se-crv-ridotto-nuovo",
+            "veneto-edifici-2010",
+            "osm-islands-2026-12-11"
+          ],
+          "height": [
+            "se-crv-ridotto-nuovo"
+          ],
+          "roof": [
+            "se-crv-ridotto-nuovo"
+          ],
+          "appearance": [
+            "se-crv-ridotto-nuovo",
+            "se-forti"
+          ],
+          "date": [
+            "se-crv-ridotto-nuovo",
+            "se-forti"
+          ]
+        },
+        "result": "passed"
+      },
+      {
+        "id": "sant-erasmo-church",
+        "form": {
+          "en": "Sant’Erasmo · parish church of 1928–29",
+          "it": "Sant’Erasmo · chiesa parrocchiale del 1928–29"
+        },
+        "note": {
+          "en": "Nave 27.2 by 16.4 m to 9 m eaves with the ridge at 12.3 m, the side body 18 by 5.1 m at 4.5 m, on an outline 34 by 22.4 m. Rebuilt in 1928 and consecrated in 1929, C.",
+          "it": "Navata di 27,2 per 16,4 m con gronda a 9 m e colmo a 12,3 m, corpo laterale di 18 per 5,1 m a 4,5 m, su una sagoma di 34 per 22,4 m. Ricostruita nel 1928 e consacrata nel 1929, C."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "B",
+          "height": "C",
+          "roof": "C",
+          "appearance": "C",
+          "date": "C"
+        },
+        "sourceIds": {
+          "position": [
+            "se-osm-church",
+            "se-crv-church",
+            "veneto-edifici-2010",
+            "osm-islands-2026-12-11"
+          ],
+          "footprint": [
+            "se-osm-church",
+            "se-crv-church",
+            "veneto-edifici-2010",
+            "osm-islands-2026-12-11"
+          ],
+          "height": [
+            "se-crv-church"
+          ],
+          "roof": [
+            "se-crv-church"
+          ],
+          "appearance": [
+            "se-crv-church"
+          ],
+          "date": [
+            "se-crv-church",
+            "se-wiki-santerasmo"
+          ]
+        },
+        "result": "passed"
+      }
+    ],
+    "namedStockWalls": [],
+    "datedSurfaces": [],
+    "eventDecisions": [
+      {
+        "id": "se-sant-andrea-today",
+        "bounds": [
+          2013,
+          2024
+        ],
+        "grade": "A",
+        "treatment": "drawn",
+        "result": "passed",
+        "note": {
+          "en": "The Demanio’s sheet of February 2024 records the fort standing, and the model draws it with footprint, appearance and date B.",
+          "it": "La scheda del Demanio del febbraio 2024 registra il forte in piedi, e il modello lo disegna con pianta, aspetto e data B."
+        },
+        "sources": [
+          "https://www.agenziademanio.it/export/sites/demanio/download/schedeapprofondimento/SCHEDA-VENEZIA_SANTANDREA_REVD.pdf",
+          "https://beniabbandonati.cultura.gov.it/beni/isola-ex-forte-di-s-andrea/"
+        ]
+      },
+      {
+        "id": "se-torre-restored",
+        "bounds": [
+          2004,
+          2004
+        ],
+        "grade": "C",
+        "treatment": "drawn",
+        "result": "passed",
+        "note": {
+          "en": "The tower restored in 2004 is drawn Today on its outline.",
+          "it": "La torre restaurata nel 2004 è disegnata Oggi sulla sua sagoma."
+        },
+        "sources": [
+          "https://it.wikipedia.org/wiki/Torre_Massimiliana_(laguna_veneta)",
+          "https://santerasmo.it/it/fortificazioni"
+        ]
+      },
+      {
+        "id": "se-certosa-marina",
+        "bounds": [
+          1997,
+          2004
+        ],
+        "grade": "C",
+        "treatment": "drawn",
+        "result": "passed",
+        "note": {
+          "en": "The marina of 2004 stands Today in the island stock: the Certosa’s survey and OpenStreetMap outlines are drawn.",
+          "it": "La darsena del 2004 sta Oggi nell’archivio degli edifici insulari: sono disegnate le sagome del rilievo e di OpenStreetMap della Certosa."
+        },
+        "sources": [
+          "https://it.wikipedia.org/wiki/La_Certosa",
+          "https://www.openstreetmap.org/way/23077631/history/31"
+        ]
+      }
+    ]
+  },
+  "failures": [
+    {
+      "id": "island-ctrn-facd0b62-50b3-4e31-ba70-a7d3f9fcda23",
+      "attribute": "appearance",
+      "finding": {
+        "en": "Appearance is graded C, but the OpenStreetMap outline the survey footprint takes its tags from, way/141997981 v2 (intersection over union 0.64), is tagged only building=yes. So its casa façade comes from the footprint’s 91.2 m², exactly as for walls with no OpenStreetMap outline, which are graded D. The islands’ grade rule (research/notes/city/islands-bake.md, Grades) gives appearance C only where OpenStreetMap types the building; scripts/island-stock.py grades() gives C to any footprint inside or matching an OpenStreetMap outline, typed or not. Fix: give C only where osm_class finds a type in the matched or containing outline’s tags, otherwise D, then rebuild research/data/period-city/island-stock.geojson.gz and its summary and re-bake. At least 354 of the area’s 983 stock walls share the cause.",
+        "it": "L’aspetto ha grado C, ma la sagoma OpenStreetMap da cui l’impronta del rilievo prende gli attributi, way/141997981 v2 (intersezione su unione 0,64), porta solo building=yes. Perciò la sua facciata a casa deriva dai 91,2 m² dell’impronta, esattamente come per i muri senza sagoma OpenStreetMap, che hanno grado D. La regola dei gradi delle isole (research/notes/city/islands-bake.md, sezione Grades) dà all’aspetto C solo dove OpenStreetMap tipizza l’edificio; grades() in scripts/island-stock.py dà C a ogni impronta contenuta in una sagoma OpenStreetMap o corrispondente a essa, tipizzata o no. Correzione: dare C solo dove osm_class trova un tipo negli attributi della sagoma corrispondente o contenitrice, altrimenti D, poi rigenerare research/data/period-city/island-stock.geojson.gz e il suo riepilogo e rielaborare. Almeno 354 dei 983 muri dell’archivio dell’area condividono la causa."
+      },
+      "evidence": [
+        "research/data/period-city/island-stock.geojson.gz, island-ctrn-facd0b62-50b3-4e31-ba70-a7d3f9fcda23",
+        "OpenStreetMap way/141997981 v2, building=yes",
+        "scripts/island-stock.py, grades() and osm_class()",
+        "research/notes/city/islands-bake.md, Grades",
+        "src/review-reader.js featureCard, appearance row: “or from its size”"
+      ]
+    },
+    {
+      "id": "island-ctrn-cecfff94-6e6e-4233-bb95-77535717acfb",
+      "attribute": "appearance",
+      "finding": {
+        "en": "Appearance is graded C, but the OpenStreetMap outline the survey footprint takes its tags from, way/141997296 v1 (intersection over union 0.759), is tagged only building=yes. So its casa façade comes from the footprint’s 99.2 m², exactly as for walls with no OpenStreetMap outline, which are graded D. The islands’ grade rule (research/notes/city/islands-bake.md, Grades) gives appearance C only where OpenStreetMap types the building; scripts/island-stock.py grades() gives C to any footprint inside or matching an OpenStreetMap outline, typed or not. Fix: give C only where osm_class finds a type in the matched or containing outline’s tags, otherwise D, then rebuild research/data/period-city/island-stock.geojson.gz and its summary and re-bake. At least 354 of the area’s 983 stock walls share the cause.",
+        "it": "L’aspetto ha grado C, ma la sagoma OpenStreetMap da cui l’impronta del rilievo prende gli attributi, way/141997296 v1 (intersezione su unione 0,759), porta solo building=yes. Perciò la sua facciata a casa deriva dai 99,2 m² dell’impronta, esattamente come per i muri senza sagoma OpenStreetMap, che hanno grado D. La regola dei gradi delle isole (research/notes/city/islands-bake.md, sezione Grades) dà all’aspetto C solo dove OpenStreetMap tipizza l’edificio; grades() in scripts/island-stock.py dà C a ogni impronta contenuta in una sagoma OpenStreetMap o corrispondente a essa, tipizzata o no. Correzione: dare C solo dove osm_class trova un tipo negli attributi della sagoma corrispondente o contenitrice, altrimenti D, poi rigenerare research/data/period-city/island-stock.geojson.gz e il suo riepilogo e rielaborare. Almeno 354 dei 983 muri dell’archivio dell’area condividono la causa."
+      },
+      "evidence": [
+        "research/data/period-city/island-stock.geojson.gz, island-ctrn-cecfff94-6e6e-4233-bb95-77535717acfb",
+        "OpenStreetMap way/141997296 v1, building=yes",
+        "scripts/island-stock.py, grades() and osm_class()",
+        "research/notes/city/islands-bake.md, Grades",
+        "src/review-reader.js featureCard, appearance row: “or from its size”"
+      ]
+    },
+    {
+      "id": "island-ctrn-914bc2d6-7498-4ef6-9680-a3948c54ca72",
+      "attribute": "appearance",
+      "finding": {
+        "en": "Appearance is graded C, but the OpenStreetMap outline the survey footprint takes its tags from, way/141998294 v1 (intersection over union 0.868), is tagged only building=yes. So its casa façade comes from the footprint’s 246.9 m², exactly as for walls with no OpenStreetMap outline, which are graded D. The islands’ grade rule (research/notes/city/islands-bake.md, Grades) gives appearance C only where OpenStreetMap types the building; scripts/island-stock.py grades() gives C to any footprint inside or matching an OpenStreetMap outline, typed or not. Fix: give C only where osm_class finds a type in the matched or containing outline’s tags, otherwise D, then rebuild research/data/period-city/island-stock.geojson.gz and its summary and re-bake. At least 354 of the area’s 983 stock walls share the cause.",
+        "it": "L’aspetto ha grado C, ma la sagoma OpenStreetMap da cui l’impronta del rilievo prende gli attributi, way/141998294 v1 (intersezione su unione 0,868), porta solo building=yes. Perciò la sua facciata a casa deriva dai 246,9 m² dell’impronta, esattamente come per i muri senza sagoma OpenStreetMap, che hanno grado D. La regola dei gradi delle isole (research/notes/city/islands-bake.md, sezione Grades) dà all’aspetto C solo dove OpenStreetMap tipizza l’edificio; grades() in scripts/island-stock.py dà C a ogni impronta contenuta in una sagoma OpenStreetMap o corrispondente a essa, tipizzata o no. Correzione: dare C solo dove osm_class trova un tipo negli attributi della sagoma corrispondente o contenitrice, altrimenti D, poi rigenerare research/data/period-city/island-stock.geojson.gz e il suo riepilogo e rielaborare. Almeno 354 dei 983 muri dell’archivio dell’area condividono la causa."
+      },
+      "evidence": [
+        "research/data/period-city/island-stock.geojson.gz, island-ctrn-914bc2d6-7498-4ef6-9680-a3948c54ca72",
+        "OpenStreetMap way/141998294 v1, building=yes",
+        "scripts/island-stock.py, grades() and osm_class()",
+        "research/notes/city/islands-bake.md, Grades",
+        "src/review-reader.js featureCard, appearance row: “or from its size”"
+      ]
+    },
+    {
+      "id": "island-ctrn-e2d4bec8-be41-4ebe-94d1-0ca8f4d04500",
+      "attribute": "appearance",
+      "finding": {
+        "en": "Appearance is graded C, but the OpenStreetMap outline the survey footprint takes its tags from, way/141998388 v1 (intersection over union 0.84), is tagged only building=yes. So its casa façade comes from the footprint’s 185.2 m², exactly as for walls with no OpenStreetMap outline, which are graded D. The islands’ grade rule (research/notes/city/islands-bake.md, Grades) gives appearance C only where OpenStreetMap types the building; scripts/island-stock.py grades() gives C to any footprint inside or matching an OpenStreetMap outline, typed or not. Fix: give C only where osm_class finds a type in the matched or containing outline’s tags, otherwise D, then rebuild research/data/period-city/island-stock.geojson.gz and its summary and re-bake. At least 354 of the area’s 983 stock walls share the cause.",
+        "it": "L’aspetto ha grado C, ma la sagoma OpenStreetMap da cui l’impronta del rilievo prende gli attributi, way/141998388 v1 (intersezione su unione 0,84), porta solo building=yes. Perciò la sua facciata a casa deriva dai 185,2 m² dell’impronta, esattamente come per i muri senza sagoma OpenStreetMap, che hanno grado D. La regola dei gradi delle isole (research/notes/city/islands-bake.md, sezione Grades) dà all’aspetto C solo dove OpenStreetMap tipizza l’edificio; grades() in scripts/island-stock.py dà C a ogni impronta contenuta in una sagoma OpenStreetMap o corrispondente a essa, tipizzata o no. Correzione: dare C solo dove osm_class trova un tipo negli attributi della sagoma corrispondente o contenitrice, altrimenti D, poi rigenerare research/data/period-city/island-stock.geojson.gz e il suo riepilogo e rielaborare. Almeno 354 dei 983 muri dell’archivio dell’area condividono la causa."
+      },
+      "evidence": [
+        "research/data/period-city/island-stock.geojson.gz, island-ctrn-e2d4bec8-be41-4ebe-94d1-0ca8f4d04500",
+        "OpenStreetMap way/141998388 v1, building=yes",
+        "scripts/island-stock.py, grades() and osm_class()",
+        "research/notes/city/islands-bake.md, Grades",
+        "src/review-reader.js featureCard, appearance row: “or from its size”"
+      ]
+    },
+    {
+      "id": "island-osm-way-1282221532",
+      "attribute": "appearance",
+      "finding": {
+        "en": "Appearance is graded C, but its OpenStreetMap outline, way/1282221532 v1, is tagged only building=yes. So its pavilion façade comes from its 23.6 m² size, exactly as for walls with no OpenStreetMap outline, which are graded D. The islands’ grade rule (research/notes/city/islands-bake.md, Grades) gives appearance C only where OpenStreetMap types the building; scripts/island-stock.py grades() gives C to any footprint inside or matching an OpenStreetMap outline, typed or not. Fix: give C only where osm_class finds a type in the matched or containing outline’s tags, otherwise D, then rebuild research/data/period-city/island-stock.geojson.gz and its summary and re-bake. At least 354 of the area’s 983 stock walls share the cause.",
+        "it": "L’aspetto ha grado C, ma la sua sagoma OpenStreetMap, way/1282221532 v1, porta solo building=yes. Perciò la sua facciata a padiglione deriva dai suoi 23,6 m², esattamente come per i muri senza sagoma OpenStreetMap, che hanno grado D. La regola dei gradi delle isole (research/notes/city/islands-bake.md, sezione Grades) dà all’aspetto C solo dove OpenStreetMap tipizza l’edificio; grades() in scripts/island-stock.py dà C a ogni impronta contenuta in una sagoma OpenStreetMap o corrispondente a essa, tipizzata o no. Correzione: dare C solo dove osm_class trova un tipo negli attributi della sagoma corrispondente o contenitrice, altrimenti D, poi rigenerare research/data/period-city/island-stock.geojson.gz e il suo riepilogo e rielaborare. Almeno 354 dei 983 muri dell’archivio dell’area condividono la causa."
+      },
+      "evidence": [
+        "research/data/period-city/island-stock.geojson.gz, island-osm-way-1282221532",
+        "OpenStreetMap way/1282221532 v1, building=yes",
+        "scripts/island-stock.py, grades() and osm_class()",
+        "research/notes/city/islands-bake.md, Grades",
+        "src/review-reader.js featureCard, appearance row: “or from its size”"
+      ]
+    }
+  ],
+  "observations": [
+    {
+      "en": "The population is the 976 distinct Sant’Erasmo walls of the z16 tiles, all at slot 7: the 983 stock walls less the seven under the five sites’ clearances, where the models stand. auditPlan draws 49 at this size; the first 12 are the sample. Each sampled wall’s tile outline matches its stock outline at an intersection over union of 0.93 or more.",
+      "it": "La popolazione è di 976 muri distinti di Sant’Erasmo nei tasselli z16, tutti alla posizione 7: i 983 muri dell’archivio meno i sette sotto le aree riservate dei cinque siti, dove stanno i modelli. auditPlan ne estrae 49 a questa dimensione; i primi 12 sono il campione. La sagoma nei tasselli di ogni muro campionato coincide con quella dell’archivio con un’intersezione su unione di 0,93 o più."
+    },
+    {
+      "en": "37 of the area’s survey footprints carry status 02, which the Regione Veneto topographic database catalogue gives as “in disuso/diruto” (EDIFC_STAT, Specifiche DBT v2.6, p. 44). They are drawn as standing buildings. Two sampled walls are among them: island-ctrn-3d3e8bce-5430-4509-b5ff-ebd9b443173b on the Certosa, a three-storey house by the storey rule that adjoins an OpenStreetMap building=ruins outline (way 1138480930), and the hut island-ctrn-6668a6b8-3a3b-477f-a301-7bac59eea283. Their heights are already D, so they are not counted, but the cards should give the survey status, and the stock could hold a ruin rather than draw it whole.",
+      "it": "37 impronte del rilievo dell’area hanno lo stato 02, che il catalogo della banca dati topografica della Regione Veneto indica come «in disuso/diruto» (EDIFC_STAT, Specifiche DBT v2.6, p. 44). Sono disegnate come edifici in piedi. Due muri del campione sono fra queste: island-ctrn-3d3e8bce-5430-4509-b5ff-ebd9b443173b alla Certosa, una casa di tre piani dalla regola dei piani che confina con una sagoma OpenStreetMap building=ruins (elemento 1138480930), e la baracca island-ctrn-6668a6b8-3a3b-477f-a301-7bac59eea283. Le loro altezze hanno già grado D, perciò non contano come errori, ma le schede dovrebbero dare lo stato del rilievo, e l’archivio potrebbe tenere in sospeso un rudere anziché disegnarlo intero."
+    },
+    {
+      "en": "970 of the area’s 983 stock heights are D: no 2008 LiDAR cell returns over Sant’Erasmo, the Vignole or the Certosa, so the storey rule or the lagoon median of the type applies, as each card says. The storey counts of the sampled houses match their areas.",
+      "it": "970 delle 983 altezze dell’archivio dell’area sono D: nessuna cella LiDAR del 2008 restituisce valori su Sant’Erasmo, le Vignole o la Certosa, perciò vale la regola dei piani o la mediana lagunare del tipo, come dice ogni scheda. I piani delle case campionate corrispondono alle loro superfici."
+    },
+    {
+      "en": "No island wall overlaps the clearances of the fort, the Tezon Grande, the Torre Massimiliana, the casemate or the church, so nothing is drawn twice.",
+      "it": "Nessun muro insulare si sovrappone alle aree riservate del forte, del Tezon Grande, della Torre Massimiliana, della casamatta o della chiesa, perciò nulla è disegnato due volte."
+    },
+    {
+      "en": "Nit: the register’s Today paragraph and the event list’s Today note grade footprints C until compared outline by outline, while the bake grades the 2010 survey outlines B by the city’s convention. Align the register with research/notes/city/islands-bake.md.",
+      "it": "Dettaglio: il paragrafo di Oggi del registro e la nota di Oggi dell’elenco degli eventi danno alle piante grado C finché non siano confrontate sagoma per sagoma, mentre l’elaborazione dà B alle sagome del rilievo 2010 secondo la convenzione della città. Allineare il registro a research/notes/city/islands-bake.md."
+    },
+    {
+      "en": "Nit: the Torre Massimiliana’s roof row ends “Carried back to 1846, C.” in every edition from 1846 to Today (src/sant-erasmo-works-evidence.js). Make the sentence follow the edition.",
+      "it": "Dettaglio: la riga del tetto della Torre Massimiliana termina con «Riportato al 1846, C.» in ogni edizione dal 1846 a Oggi (src/sant-erasmo-works-evidence.js). Adattare la frase all’edizione."
+    },
+    {
+      "en": "Nit: the Today coverage row has no feature IDs, so the area card does not link the fort or the four works and mandatoryAuditIds returns nothing (src/island-evidence.js, islandCoverage).",
+      "it": "Dettaglio: la riga di copertura di Oggi non ha ID di elementi, perciò la scheda dell’area non collega il forte né le quattro opere e mandatoryAuditIds non restituisce nulla (src/island-evidence.js, islandCoverage)."
+    },
+    {
+      "en": "English and Italian agree in the area note, the surfaces, the models and the event notes. The wall cards give the same height and appearance reasoning in both languages.",
+      "it": "Inglese e italiano concordano nella nota dell’area, nelle superfici, nei modelli e nelle note degli eventi. Le schede dei muri danno la stessa motivazione di altezza e aspetto nelle due lingue."
+    }
+  ],
+  "visual": {
+    "browser": "Headless Chromium 159.0.8154.6 (Playwright 1.65.1)",
+    "viewport": {
+      "width": 1280,
+      "height": 800
+    },
+    "editionSlot": 7,
+    "server": "npx vite preview on 127.0.0.1:4313 over npm run build at adf427dcb",
+    "fixedCameras": [
+      {
+        "approach": "overview",
+        "camera": {
+          "center": [
+            12.404,
+            45.453
+          ],
+          "zoom": 13.9,
+          "pitch": 35,
+          "bearing": 0
+        },
+        "file": "sant-erasmo-today-overview.jpg"
+      },
+      {
+        "approach": "boundary",
+        "camera": {
+          "center": [
+            12.368,
+            45.4305
+          ],
+          "zoom": 15.6,
+          "pitch": 60,
+          "bearing": 50
+        },
+        "file": "sant-erasmo-today-boundary.jpg"
+      },
+      {
+        "approach": "landmark orbit 1",
+        "camera": {
+          "center": [
+            12.41038,
+            45.45904
+          ],
+          "zoom": 17.2,
+          "pitch": 58,
+          "bearing": 40
+        },
+        "file": "sant-erasmo-today-orbit-1.jpg"
+      },
+      {
+        "approach": "landmark orbit 2",
+        "camera": {
+          "center": [
+            12.41038,
+            45.45904
+          ],
+          "zoom": 17.2,
+          "pitch": 58,
+          "bearing": 160
+        },
+        "file": "sant-erasmo-today-orbit-2.jpg"
+      },
+      {
+        "approach": "landmark orbit 3",
+        "camera": {
+          "center": [
+            12.41038,
+            45.45904
+          ],
+          "zoom": 17.2,
+          "pitch": 58,
+          "bearing": 280
+        },
+        "file": "sant-erasmo-today-orbit-3.jpg"
+      }
+    ],
+    "additionalViews": [
+      {
+        "name": "fort",
+        "camera": {
+          "center": [
+            12.3815,
+            45.4345
+          ],
+          "zoom": 17.0,
+          "pitch": 55,
+          "bearing": 320
+        },
+        "file": "sant-erasmo-today-fort.jpg"
+      },
+      {
+        "name": "tezon",
+        "camera": {
+          "center": [
+            12.3857,
+            45.4568
+          ],
+          "zoom": 17.2,
+          "pitch": 55,
+          "bearing": 200
+        },
+        "file": "sant-erasmo-today-tezon.jpg"
+      },
+      {
+        "name": "torre",
+        "camera": {
+          "center": [
+            12.3931,
+            45.4451
+          ],
+          "zoom": 17.8,
+          "pitch": 55,
+          "bearing": 30
+        },
+        "file": "sant-erasmo-today-torre.jpg"
+      },
+      {
+        "name": "casemate",
+        "camera": {
+          "center": [
+            12.4261,
+            45.472
+          ],
+          "zoom": 18.0,
+          "pitch": 55,
+          "bearing": 200
+        },
+        "file": "sant-erasmo-today-casemate.jpg"
+      },
+      {
+        "name": "certosa",
+        "camera": {
+          "center": [
+            12.372,
+            45.435
+          ],
+          "zoom": 15.8,
+          "pitch": 50,
+          "bearing": 0
+        },
+        "file": "sant-erasmo-today-certosa.jpg"
+      },
+      {
+        "name": "plan",
+        "file": "sant-erasmo-today-vignole-plan.jpg"
+      }
+    ],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "httpErrors": [],
+    "note": {
+      "en": "The island stock stands on the ground across Sant’Erasmo, the Vignole, the Certosa and the Lazzaretto Nuovo. The five models stand in place of their survey outlines, the fort with its barracks from the stock behind it, and none is drawn twice. The breakwater and the marina pontoons show at the Certosa. The Lazzaretto Nuovo and Sant’Erasmo’s north shore lie in the haze band at the model’s edge and read paler than the rest of the island, a rendering nit.",
+      "it": "L’archivio degli edifici insulari poggia sul suolo di Sant’Erasmo, delle Vignole, della Certosa e del Lazzaretto Nuovo. I cinque modelli stanno al posto delle sagome del rilievo, il forte con le caserme dell’archivio alle spalle, e nessuno è disegnato due volte. Alla Certosa si vedono il frangiflutti e i pontili della darsena. Il Lazzaretto Nuovo e la riva nord di Sant’Erasmo stanno nella fascia di foschia al margine del modello e appaiono più chiari del resto dell’isola, un dettaglio di resa."
+    }
+  },
+  "sources": {
+    "registers": [
+      "research/notes/registers/islands-sant-erasmo.md",
+      "research/notes/registers/islands-sant-erasmo-cadastre.md (restricted; cited by name only)",
+      "research/notes/registers/gaps-sant-erasmo-archive-checks.md",
+      "research/notes/registers/northern-lagoon.md",
+      "research/directory/gaps/islands-sant-erasmo.json",
+      "research/directory/gaps/islands-sant-erasmo-build.json",
+      "research/notes/city/islands-bake.md",
+      "research/data/islands/sant-erasmo.json",
+      "research/data/islands/sant-erasmo-events.json",
+      "research/data/islands/reader-inputs.json"
+    ],
+    "check": {
+      "en": "Re-read on 12 December 2026: Italian Wikipedia on the Forte di Sant’Andrea (fifteenth-century tower under the central body; works 1535, 1543, 1547, 1549, 1570–71; no lunette named) and on the Lazzaretto Nuovo (decree of 1468; inscriptions of 1593 and 1595 on the Teson grando; no construction date). The OpenStreetMap histories of ways 793222645, 172687490 and 694043791 give the breakwater tag from version 3 and no date. The IUAV frame records 73055 and 86994 give exposure dates and no preview link. The register’s other readings were checked as recorded, and nothing from the restricted note is used here.",
+      "it": "Riletti il 12 dicembre 2026: Wikipedia in italiano sul Forte di Sant’Andrea (torrione quattrocentesco sotto il corpo centrale; lavori 1535, 1543, 1547, 1549, 1570–71; nessuna lunetta citata) e sul Lazzaretto Nuovo (decreto del 1468; iscrizioni del 1593 e del 1595 sul teson grando; nessuna data di costruzione). Le cronologie OpenStreetMap degli elementi 793222645, 172687490 e 694043791 danno l’etichetta del frangiflutti dalla versione 3 e nessuna data. Le schede IUAV 73055 e 86994 danno le date di ripresa e nessun collegamento all’anteprima. Le altre letture del registro sono state verificate come registrate, e nulla della nota riservata è usato qui."
+    }
+  },
+  "registryEntry": {
+    "status": "corrections-required",
+    "reviewer": "Independent final review · Sant'Erasmo (Claude Opus 5.5)",
+    "date": "2026-12-12",
+    "note": {
+      "en": "Corrections required: 5 of 105 sampled attributes fail (4.8%). Five sampled walls take appearance C from OpenStreetMap outlines that give no building type, where the islands’ grade rule gives D; the same cause reaches at least 354 of the area’s 983 stock walls. Positions, footprints, storey-rule heights, the five models and the event decisions are supported.",
+      "it": "Correzioni richieste: 5 attributi campionati su 105 non superano la verifica (4,8%). Cinque muri del campione prendono l’aspetto C da sagome OpenStreetMap che non danno alcun tipo edilizio, dove la regola dei gradi delle isole dà D; la stessa causa riguarda almeno 354 dei 983 muri dell’archivio dell’area. Posizioni, piante, altezze dalla regola dei piani, i cinque modelli e le decisioni sugli eventi sono sostenuti."
+    },
+    "record": "/reviews/district-audits/sant-erasmo-today-independent.json"
+  }
+}
