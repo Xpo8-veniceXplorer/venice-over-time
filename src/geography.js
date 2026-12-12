@@ -170,6 +170,9 @@ export function mountMap(
     maxPitch: 60,
     renderWorldCopies: false,
     attributionControl: false,
+    // Labels appear at once. Their 0.3 s fade would keep the map drawing every frame while the boats move
+    // (src/boats.js), twice as often as the boats need.
+    fadeDuration: 0,
     dragRotate: true,
     pitchWithRotate: true,
     locale: locale === 'it' ? { 'Map.Title': 'Mappa di Venezia' } : {},
@@ -367,7 +370,7 @@ export function mountMap(
   })
   primary.on('idle', () => {
     if (sceneLoading || roofsBusy || blocksBusy || todayBusy || primaryContextLost || !(city || current.mode === 'early')) return
-    host.setAttribute('aria-busy', 'false')
+    if (host.getAttribute('aria-busy') !== 'false') host.setAttribute('aria-busy', 'false')
     if (styleStarted !== undefined && !baseFailed) {
       const ms = Math.round(performance.now() - styleStarted)
       if (firstLoadMs === undefined) firstLoadMs = ms

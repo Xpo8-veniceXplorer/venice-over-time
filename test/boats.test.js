@@ -2,13 +2,52 @@
 import assert from 'node:assert/strict'
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import test from 'node:test'
-import { boatEditions, boatOutputPath, boatRecordPath, dryDockEditions, editionContext, footprint, toLocal, waterTest } from '../scripts/boats.mjs'
+import {
+  boatEditions, boatOutputPath, boatRecordPath, dryDockEditions, editionContext, footprint, movesUnderWay, toLocal, waterTest,
+} from '../scripts/boats.mjs'
 import { boatCard, boatEvidence, boatPlacement } from '../src/boat-evidence.js'
+import { boatTriangles } from '../src/boat-forms.js'
+import { boatPose, boatRoute, boatSpeed } from '../src/boat-motion.js'
 import { boatEditionIds } from '../src/boat-records.js'
 import { escape } from '../src/template.js'
 
 const recorded = readdirSync(new URL('../research/data/boats/', import.meta.url)).map(name => name.replace(/\.json$/, ''))
 const editions = boatEditions.filter(id => recorded.includes(id))
+
+/**
+ * A boat under way as the runtime draws it (src/boats.js), its sails set on open water and furled elsewhere: every part
+ * lower than a quay, 2 m above the water, in both poses of the stroke, as [astern, ahead, starboard, port] in metres
+ * from its centre and to port, so that the oars are swept from the catch to the end of the push.
+ * @param {any} form @param {'' | 'rio' | 'canal' | 'open'} water
+ */
+function underWayPlan(form, water) {
+  const { positions, stroke } = boatTriangles(form, { underWay: true, sails: water === 'open' ? 'set' : 'furled' })
+  const plan = [Infinity, -Infinity, Infinity, -Infinity]
+  for (const corners of [positions, stroke]) {
+    for (let i = 0; i < corners.length; i += 3) {
+      if (corners[i + 2] >= 2) continue
+      plan[0] = Math.min(plan[0], corners[i])
+      plan[1] = Math.max(plan[1], corners[i])
+      plan[2] = Math.min(plan[2], corners[i + 1])
+      plan[3] = Math.max(plan[3], corners[i + 1])
+    }
+  }
+  return plan
+}
+
+/** A boat's plan at a pose, as a rectangle about its own centre, with the heading anticlockwise from east. */
+function planAt({ x, y, heading }, [astern, ahead, starboard, port]) {
+  const [s, t] = [(astern + ahead) / 2, (starboard + port) / 2]
+  return { x: x + Math.cos(heading) * s - Math.sin(heading) * t, y: y + Math.sin(heading) * s + Math.cos(heading) * t, heading,
+    length: ahead - astern, beam: port - starboard }
+}
+
+/** An edition's water with its seams closed: the water polygons meet along seams where a point can fall in neither, so
+ * land narrower than 0.2 m is a seam, not a bank. @param {string} id */
+function seamlessWater(id) {
+  const water = waterTest(id)
+  return (x, y) => water(x, y) || (water(x - 0.1, y) && water(x + 0.1, y)) || (water(x, y - 0.1) && water(x, y + 0.1))
+}
 
 test('every edition with a boat record ships its placements and loads the record', () => {
   for (const id of editions) {
@@ -51,6 +90,119 @@ for (const id of editions) {
     }
   })
 
+  test(`${id}: each route runs on the edition’s water through its boat, from turning room to turning room`, t => {
+    const { boats, routes } = JSON.parse(readFileSync(boatOutputPath(id), 'utf8'))
+    if (!routes) return t.skip('no routes baked yet')
+    const record = JSON.parse(readFileSync(boatRecordPath(id), 'utf8'))
+    const water = seamlessWater(id)
+    const placed = new Map(boats.map(row => [row[0], boatPlacement(row)]))
+    const heading = ([ax, ay], [bx, by]) => Math.atan2(bx - ax, by - ay) * 180 / Math.PI
+    for (const [boatId, shipped] of Object.entries(routes)) {
+      const boat = placed.get(boatId)
+      assert.equal(boat?.rule, 'under-way', boatId + ' is not a boat under way')
+      const { lengthM, beamM } = record.types[boat.type].form
+      const route = shipped.map(([lng, lat]) => toLocal([lng, lat]))
+      const onWater = (point, bearing, what) => {
+        for (const [x, y] of footprint(point, bearing, lengthM, beamM)) {
+          assert.ok(water(x, y), `${boatId} ${what} leaves the water: re-run node scripts/boats.mjs ${id}`)
+        }
+      }
+      assert.ok(route.length >= 2, boatId + ': a route of two vertices or more')
+      assert.ok(shipped.every(([, , clear]) => clear >= 0 && clear <= 4), boatId + ': clearM from 0 to 4 m')
+      const [bx, by] = toLocal(boat.coordinate)
+      const off = Math.min(...route.slice(1).map(([x, y], i) => {
+        const [ax, ay] = route[i]
+        const along = Math.max(0, Math.min(1, ((bx - ax) * (x - ax) + (by - ay) * (y - ay)) / ((x - ax) ** 2 + (y - ay) ** 2)))
+        return Math.hypot(bx - ax - along * (x - ax), by - ay - along * (y - ay))
+      }))
+      assert.ok(off <= 0.5, `${boatId} lies ${off.toFixed(2)} m off its route`)
+      // The hull along each segment at its heading, at points no more than 5 m apart.
+      for (let i = 1; i < route.length; i++) {
+        const [a, b] = [route[i - 1], route[i]]
+        const n = Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]) / 5)
+        for (let k = 0; k < n; k++) {
+          const along = k / n
+          onWater([a[0] + (b[0] - a[0]) * along, a[1] + (b[1] - a[1]) * along], heading(a, b), 'under way')
+        }
+        onWater(b, heading(a, b), 'under way')
+      }
+      const ends = [[route[0], heading(route[0], route[1])], [route.at(-1), heading(route.at(-2), route.at(-1))]]
+      for (const [end, bearing] of ends) {
+        for (let k = 0; k <= 12; k++) onWater(end, bearing + 15 * k, 'turning')
+      }
+    }
+  })
+
+  test(`${id}: its boats under way have routes exactly where every type under way has a speed`, () => {
+    const { routes, stats } = JSON.parse(readFileSync(boatOutputPath(id), 'utf8'))
+    const record = JSON.parse(readFileSync(boatRecordPath(id), 'utf8'))
+    assert.equal(Boolean(routes), movesUnderWay(record), id + ': routes')
+    assert.equal(Boolean(stats.routes), movesUnderWay(record), id + ': stats.routes')
+  })
+
+  test(`${id}: every boat under way moves, oars and all on the water and clear of every other boat, for an hour`, t => {
+    const { boats, routes, stats } = JSON.parse(readFileSync(boatOutputPath(id), 'utf8'))
+    if (!routes) return t.skip('no routes baked yet')
+    const record = JSON.parse(readFileSync(boatRecordPath(id), 'utf8'))
+    const placements = boats.map(boatPlacement)
+    for (const [kind, count] of Object.entries(stats.routes)) if (kind.endsWith('Still')) assert.equal(count, 0, `${id}: ${kind}`)
+    // Each boat under way as the runtime moves and draws it, in local metres.
+    const plans = new Map()
+    const movers = placements.filter(({ rule }) => rule === 'under-way').map(({ id: boatId, type, coordinate, bearing, water }) => {
+      const { form } = record.types[type]
+      const { lengthM, speedKmh } = form
+      if (!plans.has(type + water)) plans.set(type + water, underWayPlan(form, water))
+      assert.ok(routes[boatId], boatId + ' has no route')
+      assert.ok(speedKmh > 0, boatId + ': its type has no speed')
+      const path = routes[boatId].map(([lng, lat]) => toLocal([lng, lat]))
+      const route = boatRoute(path, routes[boatId].map(([, , clear]) => clear), {
+        length: lengthM, speed: boatSpeed(boatId, speedKmh), start: toLocal(coordinate), heading: (90 - bearing) * Math.PI / 180,
+      })
+      assert.ok(route, boatId + ' does not move')
+      return { id: boatId, route, plan: plans.get(type + water) }
+    })
+    const posed = (mover, time) => ({ id: mover.id, ...planAt(boatPose(mover.route, time), mover.plan) })
+    // The boats that do not move, filed by 50 m cells.
+    const still = new Map()
+    const cell = (x, y) => Math.floor(x / 50) + ',' + Math.floor(y / 50)
+    for (const { id: boatId, type, coordinate, bearing, rule } of placements) {
+      if (rule === 'under-way') continue
+      const [x, y] = toLocal(coordinate)
+      const { lengthM, beamM } = record.types[type].form
+      if (!still.has(cell(x, y))) still.set(cell(x, y), [])
+      still.get(cell(x, y)).push({ id: boatId, x, y, heading: (90 - bearing) * Math.PI / 180, length: lengthM, beam: beamM })
+    }
+    const near = ({ x, y }) => [-1, 0, 1].flatMap(i => [-1, 0, 1].flatMap(j =>
+      still.get((Math.floor(x / 50) + i) + ',' + (Math.floor(y / 50) + j)) ?? []))
+    // Every half second for an hour no two boats under way meet, nor one under way a still one.
+    for (let time = 0; time <= 3600; time += 0.5) {
+      const poses = movers.map(mover => posed(mover, time))
+      const cells = new Map()
+      for (const pose of poses) {
+        for (const other of near(pose)) assert.ok(!meet(pose, other), `${pose.id} runs into ${other.id} at ${time} s`)
+        const key = Math.floor(pose.x / 30) + ',' + Math.floor(pose.y / 30)
+        if (!cells.has(key)) cells.set(key, [])
+        cells.get(key).push(pose)
+      }
+      for (const pose of poses) {
+        const [i, j] = [Math.floor(pose.x / 30), Math.floor(pose.y / 30)]
+        for (const other of [-1, 0, 1].flatMap(u => [-1, 0, 1].flatMap(v => cells.get((i + u) + ',' + (j + v)) ?? []))) {
+          if (other.id > pose.id) assert.ok(!meet(pose, other), `${pose.id} and ${other.id} meet at ${time} s`)
+        }
+      }
+    }
+    // And over one period of each boat, every half second, the whole of it stays on the water.
+    const wet = seamlessWater(id)
+    for (const mover of movers) {
+      for (let time = 0; time < mover.route.period; time += 0.5) {
+        const { x, y, heading, length, beam } = posed(mover, time)
+        for (const [px, py] of footprint([x, y], 90 - heading * 180 / Math.PI, length, beam)) {
+          assert.ok(wet(px, py), `${mover.id} leaves the water at ${time} s`)
+        }
+      }
+    }
+  })
+
   test(`${id}: a boat’s reader card names its type, its grades and its sources`, () => {
     const { boats } = JSON.parse(readFileSync(boatOutputPath(id), 'utf8'))
     const record = JSON.parse(readFileSync(boatRecordPath(id), 'utf8'))
@@ -64,9 +216,28 @@ for (const id of editions) {
         for (const { sourceIds } of Object.values(evidence.attributes)) {
           for (const sourceId of sourceIds) assert.ok(card.includes(escape(record.sources[sourceId].url)), row[0] + ': source ' + sourceId)
         }
-        assert.equal((card.match(/<dt>/g) ?? []).length, 6, row[0] + ': six graded attributes')
+        // A boat under way adds its motion where its type grades it.
+        const motion = rule === 'under-way' && record.types[evidence.type].grades.motion ? 1 : 0
+        assert.equal((card.match(/<dt>/g) ?? []).length, 6 + motion, row[0] + ': six graded attributes, and its motion under way')
       }
     }
+  })
+}
+
+/** Whether two hulls, {x, y, heading, length, beam} in local metres with headings anticlockwise from east, overlap. */
+function meet(a, b) {
+  const reach = (Math.hypot(a.length, a.beam) + Math.hypot(b.length, b.beam)) / 2
+  if ((a.x - b.x) ** 2 + (a.y - b.y) ** 2 >= reach * reach) return false
+  const frame = ({ heading }) => [[Math.cos(heading), Math.sin(heading)], [-Math.sin(heading), Math.cos(heading)]]
+  const corners = hull => {
+    const [[ax, ay], [cx, cy]] = frame(hull)
+    return [[1, 1], [1, -1], [-1, -1], [-1, 1]].map(([s, t]) => [hull.x + (ax * s * hull.length + cx * t * hull.beam) / 2,
+      hull.y + (ay * s * hull.length + cy * t * hull.beam) / 2])
+  }
+  const [ca, cb] = [corners(a), corners(b)]
+  return [...frame(a), ...frame(b)].every(([ux, uy]) => {
+    const [pa, pb] = [ca, cb].map(points => points.map(([x, y]) => x * ux + y * uy))
+    return Math.max(...pa) > Math.min(...pb) && Math.max(...pb) > Math.min(...pa)
   })
 }
 

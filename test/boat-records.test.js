@@ -14,6 +14,7 @@ const hulls = ['flat', 'gondola', 'round', 'galley', 'ship']
 const rigs = ['lateen', 'square', 'lug', 'pole']
 const classes = ['rio', 'canal', 'open']
 const typeAttributes = ['footprint', 'height', 'appearance', 'date']
+const poses = ['oar', 'oar-seated', 'stand', 'sit', 'helm']
 const files = readdirSync(folder).filter(name => name.endsWith('.json')).sort()
 const records = files.map(name => ({ name, record: JSON.parse(readFileSync(new URL(name, folder), 'utf8')) }))
 
@@ -89,6 +90,28 @@ test('every vessel type has a drawable form, a supported date range and graded a
         assert.ok(colour(funnel.colour), where + ': funnel colour')
       }
       for (const attribute of typeAttributes) checkGrade(record, type.grades?.[attribute], where + ' ' + attribute)
+      for (const key of ['sail', 'crew', 'cap', 'sash', 'trim']) {
+        if (form.colours[key] !== undefined) assert.ok(colour(form.colours[key]), where + ': ' + key + ' colour')
+      }
+      if (form.asymmetryM !== undefined) assert.ok(form.asymmetryM > 0 && form.asymmetryM < form.beamM / 2, where + ': asymmetry')
+      if (form.bowIron !== undefined) assert.ok(form.bowIron.heightM > 0 && form.bowIron.heightM < 3, where + ': bow iron')
+      if (form.paddleBoxes !== undefined) {
+        const { at, radiusM, widthM } = form.paddleBoxes
+        assert.ok(at > 0 && at < 1 && radiusM > 0 && radiusM < form.freeboardM * 3 && widthM > 0, where + ': paddle boxes')
+      }
+      // What a boat under way does: its speed and its crew, graded together as its motion.
+      if (form.speedKmh !== undefined) assert.ok(form.speedKmh > 0 && form.speedKmh <= 60, where + ': speed')
+      for (const person of form.crew ?? []) {
+        assert.ok(person.at >= 0 && person.at <= 1 && Math.abs(person.side) <= 1, where + ': crew place')
+        assert.ok(poses.includes(person.pose), where + ': pose must be one of ' + poses.join(', '))
+        if (person.oarSide !== undefined) assert.ok([1, -1].includes(person.oarSide), where + ': oar side')
+      }
+      const moves = form.speedKmh !== undefined || form.crew !== undefined
+      assert.equal(moves, type.grades.motion !== undefined, where + ': a speed or crew needs a motion grade, and a motion grade a speed')
+      if (moves) {
+        assert.ok(form.speedKmh !== undefined, where + ': a crew needs a speed')
+        checkGrade(record, type.grades.motion, where + ' motion')
+      }
     }
   }
 })
