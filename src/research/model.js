@@ -68,18 +68,21 @@ const textFields = text => typeof text === 'string' ? [text] : [text?.en, text?.
 const useFields = use => [use.feature, ...textFields(use.title), ...textFields(use.locator),
   ...use.findings.flatMap(item => [item.attribute, ...textFields(item.label), ...textFields(item.note)])]
 
-/** Match a date and district on the same use, including citations from map cards. */
+/** Collect dates from matching citations only. A source can have several records in different districts. */
 export function filterSources(index, route) {
-  return index.sources
-    .map((source, i) => ({ source, i }))
-    .filter(({ source }) => {
-      if (route.type && source.type !== route.type) return false
-      const fields = sourceFields(source)
-      const scoped = route.era || route.district
-      if (matchesQuery(fields, route.q) && (!scoped || citedFiles(index, source).some(file => inScope(file, route)))) return true
-      return (source.uses ?? []).some(use => inScope(useScope(use), route) && matchesQuery([...fields, ...useFields(use)], route.q))
-    })
-    .sort((a, b) => b.source.citedBy.length - a.source.citedBy.length || a.source.title.localeCompare(b.source.title))
+  const results = []
+  index.sources.forEach((source, i) => {
+    if (route.type && source.type !== route.type) return
+    const fields = sourceFields(source)
+    const direct = matchesQuery(fields, route.q)
+    const scopes = direct ? citedFiles(index, source).filter(file => inScope(file, route)) : []
+    for (const use of source.uses ?? []) {
+      if (inScope(useScope(use), route) && (direct || matchesQuery([...fields, ...useFields(use)], route.q))) scopes.push(use)
+    }
+    if (scopes.length || (direct && !route.era && !route.district))
+      results.push({ source, i, editions: new Set(scopes.flatMap(scope => scope.editions)) })
+  })
+  return results.sort((a, b) => b.source.citedBy.length - a.source.citedBy.length || a.source.title.localeCompare(b.source.title))
 }
 
 /** Notes, then data files, that match the filters. `type` picks one kind. */
@@ -102,6 +105,33 @@ export function filterGaps(index, route) {
 export function filterPlaces(index, route) {
   return index.places.filter(place => matchesQuery([place.name, ...place.aliases, place.district,
     ...place.observations.flatMap(item => [item.title.en, item.title.it, item.text.en, item.text.it])], route.q))
+}
+
+/** The timeline compares all dates under the current search. Each record counts once per date,
+ * and records without dates remain available in the unfiltered list. */
+export function catalogue(index, route) {
+  const { tab, q, era, district } = route
+  const scope = { q, district }
+  const sources = filterSources(index, { ...scope, type: tab === 'sources' && route.type })
+  const files = filterFiles(index, { ...scope, type: tab === 'notes' && route.type })
+  const gaps = filterGaps(index, { ...scope, status: tab === 'questions' && route.status })
+  const counts = new Map(index.editions.map(item => [item.id, 0]))
+  function select(name, items, dates) {
+    return items.filter(item => {
+      const ids = dates(item)
+      if (tab === name) for (const id of ids) counts.set(id, counts.get(id) + 1)
+      return !era || ids.has(era)
+    })
+  }
+  return {
+    sources: select('sources', sources, item => item.editions),
+    notes: select('notes', files, item => new Set(item.entry.editions)),
+    questions: select('questions', gaps, gap => new Set(gap.areaEditions
+      .filter(key => !district || key.startsWith(district + '/')).map(key => key.split('/')[1]))),
+    places: filterPlaces(index, route),
+    areas: index.areaEditions,
+    counts,
+  }
 }
 
 export { reviewStatus } from '../review-status.js'
