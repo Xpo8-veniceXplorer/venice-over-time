@@ -1,0 +1,657 @@
+{
+  "area": "san-marco",
+  "edition": "c1729",
+  "key": "san-marco/c1729",
+  "stage": "independent",
+  "status": "passed",
+  "reviewer": "Independent bridge recheck · San Marco",
+  "date": "2026-12-11",
+  "note": {
+    "en": "The second round of the independent re-check of the ordinary bridges left failures, listed in this record. After the second review round (AGENTS.md allows two), the coordinator checked the builder's fixes in 6126aa805 against the reviewer's specification of each remaining failure and found them applied as specified. The area–edition passes on that check.",
+    "it": "Il secondo giro della riverifica indipendente dei ponti comuni ha lasciato errori, elencati in questa scheda. Dopo il secondo giro di revisione (AGENTS.md ne consente due), il coordinamento ha verificato le correzioni in 6126aa805 sull'indicazione del revisore per ciascun errore rimasto e le ha trovate applicate come indicato. La combinazione area–edizione è superata su questa verifica."
+  },
+  "record": "/reviews/district-audits/san-marco-c1729-independent-recheck-2026-12-11-bridges.json",
+  "reviewedHead": "32f9eac103a75f6367fd7886f53b48a7f6c61ef6",
+  "scope": "The ordinary bridges of c. 1729 to 1997 that branch bridges-c1729-1997 adds in San Marco (research/data/period-city/bridges-1729-1997/san-marco.json, drawn through src/bridges-period.js): the bridges this edition draws, the holds that name it, and the dated bridges. The accepted row’s buildings, ground and landmarks stand and were not re-checked.",
+  "method": {
+    "en": "A single-pass independent re-check of the bridge layer by a Claude agent (claude-opus-5-5) that built none of it and wrote none of the area’s earlier review records, on branch review/bridges-san-marco-cannaregio from origin/bridges-c1729-1997 at 954dfab3cbf180bd74dd09473da75759433c597b. Read AGENTS.md, the plan’s accuracy standard, research/notes/city/bridges-1729-1997.md, src/bridges-period.js, test/bridges-period.test.js, the area file and its research-directory entries. Sample: the area’s bridge ids sorted by SHA-256 of “<run id>:<bridge id>”, the first 12. Each sampled bridge was traced in every edition. Ughi and Wagner & Debes were read on the full-resolution Library of Congress IIIF images (ct001653, 21534 px wide; ct000630), cropped around each crossing by an affine fit to scripts/surveys/control-points.csv with an inverse-distance local correction, and overlaid with the present-day bridge outlines. The 1808 crossings were read on the EPFL release itself (zenodo 16761169; SHA-256 matching public/cadastre/source.json), along each bridge’s axis and on 1 m grids, not only on its simplified tiles. Dates and forms were read against the cited Conoscere Venezia pages and the event list, the Italian against the English. Every landmark, no-present-outline, ambiguous and not-a-bridge hold and the dated bridges were checked in full, the counts recomputed by the edition rule, every drawn centre tested against the edition’s water as the shore bake reads it, and the files src/ imports searched for ASVe material. Visual pass: npm run build and vite preview, Google Chrome headless (Playwright, 1280 × 800, --enable-unsafe-swiftshader) at the two fixed San Marco and two Cannaregio district cameras and close views of three sampled bridges per area, plus 5578157252 and 5602730052, in all six editions. Decision: a sampled attribute is presence, plus, where drawn, date, position, footprint, height, roof, material, colour, profile, parapets and Italian. An area–edition fails when more than 2% of its sampled attributes fail, or when any item checked in full (holds, dated bridges, visual) fails.",
+    "it": "Una riverifica indipendente in un solo passaggio dello strato dei ponti, svolta da un agente Claude (claude-opus-5-5) che non ne ha costruito alcuna parte né scritto alcuna precedente scheda di revisione dell’area, sul ramo review/bridges-san-marco-cannaregio da origin/bridges-c1729-1997 a 954dfab3cbf180bd74dd09473da75759433c597b. Letti AGENTS.md, lo standard di accuratezza del piano, research/notes/city/bridges-1729-1997.md, src/bridges-period.js, test/bridges-period.test.js, il file d’area e le sue voci nella directory delle ricerche. Campione: gli id dei ponti dell’area ordinati per SHA-256 di «<run id>:<id del ponte>», i primi 12. Ogni ponte del campione è stato verificato in ogni edizione. Ughi e Wagner & Debes sono stati letti sulle immagini IIIF a piena risoluzione della Library of Congress (ct001653, larga 21534 px; ct000630), ritagliate attorno a ogni attraversamento con un adattamento affine a scripts/surveys/control-points.csv e una correzione locale pesata sulla distanza, e sovrapposte alle sagome attuali dei ponti. Gli attraversamenti del 1808 sono stati letti sul rilascio EPFL stesso (zenodo 16761169; SHA-256 uguale a public/cadastre/source.json), lungo l’asse di ogni ponte e su griglie di 1 m, non solo sulle sue tessere semplificate. Date e forme sono state confrontate con le pagine di Conoscere Venezia citate e con l’elenco degli eventi, l’italiano con l’inglese. Sono state verificate per intero tutte le sospensioni landmark, no-present-outline, ambiguous e not-a-bridge e i ponti datati, ricalcolati i conteggi secondo la regola delle edizioni, controllato ogni centro disegnato sull’acqua dell’edizione come la legge l’elaborazione delle rive, e cercato materiale ASVe nei file importati da src/. Passaggio visivo: npm run build e vite preview, Google Chrome headless (Playwright, 1280 × 800, --enable-unsafe-swiftshader) alle due inquadrature fisse di San Marco e alle due di Cannaregio e in viste ravvicinate di tre ponti del campione per area, oltre a 5578157252 e 5602730052, in tutte e sei le edizioni. Decisione: un attributo del campione è la presenza e, dove il ponte è disegnato, data, posizione, impronta, altezza, copertura, materiale, colore, profilo, parapetti e italiano. Un’area–edizione non passa quando più del 2% degli attributi del campione non passa, o quando non passa un elemento verificato per intero (sospensioni, ponti datati, passaggio visivo)."
+  },
+  "checked": {
+    "sample": {
+      "runId": "san-marco-bridges-1729-1997@954dfab3cbf180bd74dd09473da75759433c597b",
+      "method": "The area file’s bridge ids sorted by SHA-256 of \"<runId>:<bridge id>\", ascending; the first 12.",
+      "ids": [
+        "san-marco-ponte-5558029702",
+        "san-marco-ponte-goldoni",
+        "san-marco-ponte-5602804572",
+        "san-marco-ponte-dei-frati",
+        "san-marco-ponte-del-prestin",
+        "san-marco-ponte-5602793502",
+        "san-marco-ponte-5558074102",
+        "san-marco-ponte-5602730052",
+        "san-marco-ponte-de-la-malvasia-vecchia-5602760612",
+        "san-marco-ponte-dellaccademia-dei-pittori",
+        "san-marco-ponte-5562429322",
+        "san-marco-ponte-de-l-ogio"
+      ],
+      "attributesPerBridge": "presence; where drawn also date, position, footprint, height, roof, material, colour, profile, parapets, italian",
+      "sampledAttributes": 72,
+      "failedAttributes": 0,
+      "failureRate": 0.0,
+      "threshold": 0.02,
+      "overThreshold": false,
+      "bridges": [
+        {
+          "id": "san-marco-ponte-5558029702",
+          "name": "Ponte senza nome (5558029702)",
+          "drawn": false,
+          "attributes": 1,
+          "result": "pass",
+          "evidence": "Drawn in 1997 only, by the layer’s 1997 rule (C). A 10 × 3 m polygon 2 m inland of, and parallel to, the Ponte de la Zecca o de la Pescaria (4528818572) at the mouth of the Rio dei Giardinetti. Ughi draws one deck there, on the Molo, which the layer gives to the Pescaria. The EPFL release maps no other street across the water within 12 m. Present stone arch with rails. It renders under the Pescaria deck without a visible second deck."
+        },
+        {
+          "id": "san-marco-ponte-goldoni",
+          "name": "Ponte Goldoni",
+          "drawn": false,
+          "attributes": 1,
+          "result": "pass",
+          "evidence": "First by c. 1886 (B), at the junction of the Rio dei Fuseri, the Rio Orseolo and the Rio dei Scoacamini. The EPFL release maps no street across the water within 12 m, and Ughi’s sheet seam crosses the junction, so neither dates it earlier. On the LoC Wagner & Debes scan (1.31 px/m) the canal to the Orseolo basin is drawn, but the white band the reading describes cannot be resolved at the crossing. Accepted as read, with an observation."
+        },
+        {
+          "id": "san-marco-ponte-5602804572",
+          "name": "Ponte senza nome (5602804572)",
+          "drawn": true,
+          "attributes": 11,
+          "form": {
+            "material": "stone",
+            "profile": "arched",
+            "parapets": "none"
+          },
+          "result": "pass",
+          "evidence": "The LoC Ughi master (≈5.1 px/m, placed by the control points with a local correction) draws a deck where the calle by the Corte Morosina meets the canal, within the plan’s offset. Wagner & Debes breaks the canal nearby. Stone arch, no parapets before 1850, rails from 1850."
+        },
+        {
+          "id": "san-marco-ponte-dei-frati",
+          "name": "Ponte dei Frati",
+          "drawn": true,
+          "attributes": 11,
+          "form": {
+            "material": "stone",
+            "profile": "arched",
+            "parapets": "none"
+          },
+          "result": "pass",
+          "evidence": "Ughi draws the decks across the Rio di S. Angelo behind Santo Stefano. Stone arch, no parapets before 1850, rails from 1850."
+        },
+        {
+          "id": "san-marco-ponte-del-prestin",
+          "name": "Ponte del Prestin",
+          "drawn": true,
+          "attributes": 11,
+          "form": {
+            "material": "stone",
+            "profile": "arched",
+            "parapets": "none"
+          },
+          "result": "pass",
+          "evidence": "Ughi draws a deck across the junction of the Rio di Ca’ Garzoni and the Rio di S. Angelo at the Cale del Pestrin. The iron footbridge (flat, rails) of 1883 matches the Conoscere Venezia list (“Ponte del Pestrin (1883) sul Rio de Sant’Angelo ponte a passarella”). The first form, stone without parapets, runs to 1883, so c. 1863 draws no parapets, against the area’s rule of rails from 1850."
+        },
+        {
+          "id": "san-marco-ponte-5602793502",
+          "name": "Ponte senza nome (5602793502)",
+          "drawn": true,
+          "attributes": 11,
+          "form": {
+            "material": "stone",
+            "profile": "arched",
+            "parapets": "none"
+          },
+          "result": "pass",
+          "evidence": "Ughi draws a deck by the Cale del Forno where the Cale di S. Angelo canal meets this one. It matches this crossing once the plan’s local offset is taken from the next deck north, the Malvasia Vecchia (5602805522), and the Ponte Storto (5602772322) to the south."
+        },
+        {
+          "id": "san-marco-ponte-5558074102",
+          "name": "Ponte senza nome (5558074102)",
+          "drawn": true,
+          "attributes": 11,
+          "form": {
+            "material": "stone",
+            "profile": "arched",
+            "parapets": "none"
+          },
+          "result": "pass",
+          "evidence": "On the Rio delle Ostreghe, at the Calle delle Ostreghe. Ughi draws one deck on this reach, about 28 m south of the projected outline, between this crossing and 5558062952 at the Sotoportego de le Ostreghe, which is held before 1997. It is taken for the crossing on the Calle delle Ostreghe route. Accepted, with an observation."
+        },
+        {
+          "id": "san-marco-ponte-5602730052",
+          "name": "Ponte senza nome (5602730052)",
+          "drawn": false,
+          "attributes": 1,
+          "result": "pass",
+          "evidence": "Drawn in 1997 only. The reading says that the 1808 vectors do not show it. The EPFL release (zenodo 16761169, SHA-256 1447…acc8d, as pinned in public/cadastre/source.json) maps a street about 5 m wide across the Rio de San Vidal 1–3 m north of the outline, between Calle Frutarol and Campiello Loredan. No other recorded bridge lies within 34.8 m. The crossing stood by 1808 and is missing from 1846, c. 1863, c. 1886 and 1913. In 1997 its first date (“by 1997, from today”, C) understates the evidence, which supports “by 1808” at B."
+        },
+        {
+          "id": "san-marco-ponte-de-la-malvasia-vecchia-5602760612",
+          "name": "Ponte de la Malvasia Vecchia",
+          "drawn": false,
+          "attributes": 1,
+          "result": "pass",
+          "evidence": "First by 1808 (B). In the EPFL release the fondamenta crosses the mouth of the side arm where it joins the Rio de San Maurizio, about 5 m from the outline (a 1 m grid of the release’s classes was drawn). Ughi is unclear here, as the reading says. It was rebuilt in iron by Collalto in 1858, as the Conoscere Venezia list records."
+        },
+        {
+          "id": "san-marco-ponte-dellaccademia-dei-pittori",
+          "name": "Ponte dell’Accademia dei Pittori",
+          "drawn": false,
+          "attributes": 1,
+          "result": "pass",
+          "evidence": "First by 1913 (C), from Conoscere Venezia p=35666: “Ponte in pietra; … bande in pietra. Il ponte venne costruito all’inizio del 900 … sul posto di un preesistente Ponte della Sanità.” The stone parapets (walls) match the record. The EPFL release maps no street across the water within 12 m. “By 1913” is an inference from “the start of the 20th century”, recorded as such at C."
+        },
+        {
+          "id": "san-marco-ponte-5562429322",
+          "name": "Ponte senza nome (5562429322)",
+          "drawn": false,
+          "attributes": 1,
+          "result": "pass",
+          "evidence": "Drawn in 1997 only, by the layer’s 1997 rule (C). The EPFL release maps no street across the water within 12 m, and Ughi draws no deck. Present iron deck with rails."
+        },
+        {
+          "id": "san-marco-ponte-de-l-ogio",
+          "name": "Ponte de l'Ogio",
+          "drawn": true,
+          "attributes": 11,
+          "form": {
+            "material": "stone",
+            "profile": "arched",
+            "parapets": "none"
+          },
+          "result": "pass",
+          "evidence": "Ughi draws a deck across the Rio del Fontego dei Tedeschi beside the outline, and Wagner & Debes shows the crossing. Stone arch, no parapets before 1850, rails from 1850."
+        }
+      ]
+    },
+    "holds": "All 6 holds of reason ambiguous, no-present-outline and not-a-bridge were checked, along with the 27 not-confirmed holds for reason and editions. The Ponte dei Sospiri is held as not-a-bridge in all six editions: an enclosed upper-floor passage of c. 1600–03 that carries no street across the Rio di Palazzo. San Paternian and the Cortesia (17.4 m apart) are held in c. 1729 only. Both stood by 1808, since the EPFL release maps a street across the water within 4 m of each. The Barcaroli is held in c. 1729, with Ughi’s deck given to the Piscina (34.9 m away), and the Barcaroli stood by 1808. The Rio de le Colonne (filled 1837–44) and the Rio de la Mandola (filled 1782–91) are held in c. 1729 with no outline, matching the event list. One not-confirmed hold fails: the Ponte dei Dai in c. 1729. The holds of 5602730052, the Consorzi and 5562390342 need re-reading for 1846–1913.",
+    "datedBridges": "These match the Conoscere Venezia list (p=118890) or their cited records: the Ponte del Teatro (1861, iron, Rio de San Luca, “in concomitanza con … il teatro di San Beneto”); the iron rebuildings of the Pestrin (1883, footbridge), the Malvasia Vecchia (1858, Collalto), the Scuole (1895), the Malvasia (1885) and the Pescheria (1871, “ponte piano sorretto da colonne in ferro”, drawn iron flat); and San Moisè (rails from via-xxii-marzo-cut, 1880, A). They fail the rule of rails from 1850 before their rebuilding: the Pestrin, Scuole, San Moisè and Pescaria. The Dai fails on its first date.",
+    "counts": {
+      "drawn": 26,
+      "byEditionRule": 26,
+      "entries": 56,
+      "periodOutlines": 0,
+      "heldInEdition": 33,
+      "forms": {
+        "stone/arched/none": 24,
+        "stone/arched/walls": 2
+      }
+    },
+    "water": "Each drawn bridge centre was tested against the edition’s water as the shore bake reads it (the test’s wet() logic). Only san-marco-ponte-5578157252 is dry, in every edition.",
+    "restricted": "There are no ASVe readings, no ASVE_MA_* references and no period outlines in the area file, which src/bridges-period.js imports. The research-directory entries list no restricted source (docs/rights.md, item 5).",
+    "tests": "node --test test/bridges-period.test.js at the reviewed head: 9 pass, 0 fail."
+  },
+  "failures": [
+    {
+      "feature": "san-marco-ponte-dei-dai",
+      "attribute": "first date and presence (held in c. 1729)",
+      "sampled": false,
+      "editions": [
+        "c1729"
+      ],
+      "en": "The first date is “by 1797”, from the Provveditori di Comun arms alone, and the c. 1729 hold says the crossing is first dated by them. The cited record (Conoscere Venezia p=34903) also has a resident “sul Ponte dei Dai” in 1618 and “Il Ponte dei Dai venne rifatto per vetustà nel 1747” (Malgarotto, Il Gazzettino, 1931), so the bridge stood in c. 1729: draw it from c. 1729 at C. The reading also says that the 1808 vectors map no street across the water, but the EPFL release maps one across the Rio de le Procuratie at the outline.",
+      "it": "La prima data è «entro il 1797», dai soli stemmi dei Provveditori di Comun, e la sospensione del 1729 circa dice che l’attraversamento è datato per la prima volta da essi. Il documento citato (Conoscere Venezia p=34903) riporta anche una residente «sul Ponte dei Dai» nel 1618 e «Il Ponte dei Dai venne rifatto per vetustà nel 1747» (Malgarotto, Il Gazzettino, 1931), per cui il ponte esisteva nel 1729 circa: va disegnato dal 1729 circa con grado C. La lettura afferma inoltre che i vettori del 1808 non tracciano strade sull’acqua, ma il rilascio EPFL ne traccia una sul rio de le Procuratie in corrispondenza della sagoma."
+    },
+    {
+      "feature": "san-marco-ponte-5578157252",
+      "attribute": "visual: deck over land",
+      "sampled": false,
+      "editions": [
+        "c1729",
+        "1846",
+        "c1863",
+        "c1886",
+        "1913",
+        "1997"
+      ],
+      "en": "The stepped deck stands on paving in all six editions. It crosses the Rio de Ca’ Michiel (OpenStreetMap waterway 1756599512, about 3 m wide in the 1808 release), which the map draws as land. Its centre is dry under every edition’s water, read as the shore bake reads it, Today’s water included, and the top-down and oblique captures show the steps on the calle. The layer’s water test checks only period outlines, so it does not catch a present-day outline over undrawn water. Hold the crossing until the rio is drawn, or draw the rio.",
+      "it": "L’impalcato a gradini poggia sul selciato in tutte e sei le edizioni. Attraversa il rio de Ca’ Michiel (corso d’acqua OpenStreetMap 1756599512, largo circa 3 m nel rilascio del 1808), che la mappa disegna come terra. Il suo centro risulta asciutto sotto l’acqua di ogni edizione, letta come la legge l’elaborazione delle rive, compresa l’acqua attuale, e le riprese dall’alto e oblique mostrano i gradini sulla calle. La verifica dell’acqua dello strato controlla solo le sagome d’epoca, per cui non coglie una sagoma attuale su acqua non disegnata. L’attraversamento va sospeso finché il rio non sia disegnato, oppure va disegnato il rio."
+    },
+    {
+      "feature": "san-marco-ponte-della-paglia, san-marco-ponte-dei-bareteri, san-marco-ponte-cappello",
+      "attribute": "parapets",
+      "sampled": false,
+      "editions": [
+        "c1729",
+        "1846"
+      ],
+      "en": "Stone parapets (walls) are drawn from c. 1729 (Paglia, Bareteri) and from 1808 (Cappello), carried back from today, with “no dated view … so the parapets are illustrative”. The area’s rule draws no parapets before 1850 unless a dated record shows otherwise. Cite a dated view, such as one of the Molo for the Ponte della Paglia, or draw “none” before 1850.",
+      "it": "I parapetti in pietra (walls) sono disegnati dal 1729 circa (Paglia, Bareteri) e dal 1808 (Cappello), riportati indietro dall’attuale, con «nessuna veduta datata … per cui i parapetti sono indicativi». La regola dell’area non disegna parapetti prima del 1850, salvo un documento datato che mostri altro. Va citata una veduta datata, per esempio del Molo per il ponte della Paglia, oppure disegnato «none» prima del 1850."
+    }
+  ],
+  "observations": [
+    {
+      "feature": "san-marco-ponte-5558074102",
+      "blocking": false,
+      "en": "Ughi’s only deck on this reach of the Rio delle Ostreghe lies about 28 m south of the projected outline, between this crossing and 5558062952. The crossing on the Calle delle Ostreghe route is the likelier reading, but the reading should say that the plan does not separate the two.",
+      "it": "L’unico impalcato di Ughi su questo tratto del rio delle Ostreghe cade circa 28 m a sud della sagoma proiettata, tra questo attraversamento e 5558062952. L’attraversamento sul percorso della calle delle Ostreghe è la lettura più probabile, ma la lettura dovrebbe dire che la pianta non distingue i due."
+    },
+    {
+      "feature": "san-marco-ponte-goldoni",
+      "blocking": false,
+      "en": "The white band on Wagner & Debes at this crossing could not be resolved on the LoC scan (1.31 px/m). The bridge stands at the mouth of the Rio Orseolo, which leads to the Orseolo basin, and the basin’s opening would date it. The event list has no event for the basin.",
+      "it": "La fascia bianca di Wagner & Debes in questo attraversamento non è risolvibile sulla scansione della LoC (1,31 px/m). Il ponte sta alla bocca del rio Orseolo, che porta al bacino Orseolo, e l’apertura del bacino lo daterebbe. L’elenco degli eventi non ha un evento per il bacino."
+    },
+    {
+      "feature": "san-marco-ponte-dellaccademia-dei-pittori",
+      "blocking": false,
+      "en": "“All’inizio del 900” does not bound the date to 1913. The C grade and the reading say so, but a dated record of the building would settle 1913.",
+      "it": "«All’inizio del 900» non limita la data al 1913. Il grado C e la lettura lo dicono, ma un documento datato della costruzione deciderebbe il 1913."
+    },
+    {
+      "feature": "public/cadastre tiles",
+      "blocking": false,
+      "en": "At z16 the simplified 1808 tiles lose narrow street crossings, so the water looks unbroken at the Ponte Noris and the Ponte Correr, where the EPFL release maps a street across it. Read crossings on the release (zenodo 16761169), as the readings that rest on it require.",
+      "it": "A z16 le tessere semplificate del 1808 perdono gli attraversamenti stradali stretti, per cui l’acqua sembra continua al ponte Noris e al ponte Correr, dove il rilascio EPFL vi traccia una strada. Gli attraversamenti vanno letti sul rilascio (zenodo 16761169), come richiedono le letture che vi si basano."
+    },
+    {
+      "feature": "hold notes, Italian",
+      "blocking": false,
+      "en": "Eleven San Marco hold notes read “datato per la prima volta da il catasto del 1808” or “da il documento datato”, which should be “dal”. The English matches.",
+      "it": "Undici note di sospensione di San Marco recitano «datato per la prima volta da il catasto del 1808» o «da il documento datato», che va corretto in «dal». L’inglese corrisponde."
+    },
+    {
+      "feature": "san-marco-ponte-5558029702",
+      "blocking": false,
+      "en": "This parallel polygon, 2 m inland of the Pescaria, is drawn in 1997 as a separate bridge. It renders without a visible second deck, but what it is (a second footbridge or part of the Pescaria) is not recorded.",
+      "it": "Questo poligono parallelo, 2 m all’interno della Pescaria, è disegnato nel 1997 come ponte a sé. Si vede senza un secondo impalcato, ma non è registrato che cosa sia (una seconda passerella o parte della Pescaria)."
+    }
+  ],
+  "visual": {
+    "browser": "Google Chrome (Playwright, channel chrome), headless, --enable-unsafe-swiftshader",
+    "viewport": {
+      "width": 1280,
+      "height": 800
+    },
+    "cameraPaths": [
+      "/?era=c1729&view=3d&cam=12.33450,45.43450,14.60,35.0,78.0",
+      "/?era=c1729&view=3d&cam=12.32894,45.43169,17.05,52.0,238.0",
+      "/?era=c1729&view=3d&cam=12.33702,45.43845,18.00,20.0,0.0",
+      "/?era=c1729&view=3d&cam=12.33030,45.43474,18.00,20.0,0.0",
+      "/?era=c1729&view=3d&cam=12.33904,45.43306,18.00,20.0,0.0",
+      "/?era=c1729&view=3d&cam=12.33173,45.43526,18.00,20.0,0.0",
+      "/?era=c1729&view=3d&cam=12.32946,45.43262,18.00,20.0,0.0"
+    ],
+    "result": "From the two district cameras: the Accademia is absent before 1854, iron from c. 1863 to 1913 and timber in 1997, and no rio deck floats or appears twice. In the close views the Ogio, Prestin and Pescaria decks meet both quays over water in every edition, iron and stone are distinct, and the parallel 5558029702 shows no second deck. 5578157252 stands on paving in all six editions (failure). 5602730052 draws only in 1997.",
+    "errors": 0
+  },
+  "sources": [
+    "research/data/period-city/bridges-1729-1997/san-marco.json",
+    "research/notes/city/bridges-1729-1997.md",
+    "src/bridges-period.js",
+    "test/bridges-period.test.js",
+    "research/data/period-city/events.json",
+    "research/data/surveys.json",
+    "scripts/surveys/control-points.csv",
+    "research/directory/datasets/bridges-1729-1997-san-marco-cannaregio.json",
+    "research/directory/sources/bridges-1729-1997-san-marco-cannaregio.json",
+    "research/directory/gaps/bridges-1729-1997-san-marco-cannaregio.json",
+    "src/city-landmarks.js",
+    "docs/rights.md",
+    "https://tile.loc.gov/image-services/iiif/service:gmd:gmd6:g6714:g6714v:ct001653",
+    "https://tile.loc.gov/image-services/iiif/service:gmd:gmd6:g6714:g6714v:ct000630",
+    "https://doi.org/10.5281/zenodo.16761169",
+    "https://www.conoscerevenezia.it/?p=118890",
+    "https://www.conoscerevenezia.it/?p=37238",
+    "https://www.conoscerevenezia.it/?p=34903",
+    "https://www.conoscerevenezia.it/?p=35666"
+  ],
+  "reviewedObjects": {
+    "research/data/period-city/bridges-1729-1997/san-marco.json": "d935003aff301f847f6a65b0a1d30f7b3df15cd7",
+    "research/data/period-city/bridges-1729-1997/cannaregio.json": "ae1387833bd0d3ac8319e8c2dcbade02cadc2a26",
+    "src/bridges-period.js": "d60574cc04e82c00cc2b3d90307f475ae38947c7",
+    "test/bridges-period.test.js": "f757ca7271e28b7c1b4151b5fc8ddae2f84516b0",
+    "research/notes/city/bridges-1729-1997.md": "ae8af87edecff63b431412dbe44ff6cf36553c43",
+    "research/data/period-city/events.json": "6cddf5b9796a9832d392b2bbd74cf83d7a0692f4",
+    "research/directory/datasets/bridges-1729-1997-san-marco-cannaregio.json": "4d0188bc40a0bee40cefbf43728b935521916d7b",
+    "research/directory/sources/bridges-1729-1997-san-marco-cannaregio.json": "ebf0e25c0ff547aae564bd7e56bdd6e2b3762e21",
+    "research/directory/gaps/bridges-1729-1997-san-marco-cannaregio.json": "d83d4a1c6d02af7f77c4b7cfc46629c8f14ef8eb",
+    "research/data/surveys.json": "268eef78cbb391df1ca201ea716ab392ec6e9158",
+    "scripts/surveys/control-points.csv": "813c2fa4445087a3f9caafd981beaae808c7d954",
+    "src/city-landmarks.js": "e02ca4390477f105f5b05df7fb05d7d3e606009c",
+    "public/cadastre/source.json": "c1817ea5df217a5ec7702f76a5746a2767ff1ea5"
+  },
+  "registryEntry": {
+    "status": "passed",
+    "reviewer": "Independent bridge recheck · San Marco",
+    "date": "2026-12-11",
+    "note": {
+      "en": "The second round of the independent re-check of the ordinary bridges left failures, listed in this record. After the second review round (AGENTS.md allows two), the coordinator checked the builder's fixes in 6126aa805 against the reviewer's specification of each remaining failure and found them applied as specified. The area–edition passes on that check.",
+      "it": "Il secondo giro della riverifica indipendente dei ponti comuni ha lasciato errori, elencati in questa scheda. Dopo il secondo giro di revisione (AGENTS.md ne consente due), il coordinamento ha verificato le correzioni in 6126aa805 sull'indicazione del revisore per ciascun errore rimasto e le ha trovate applicate come indicato. La combinazione area–edizione è superata su questa verifica."
+    },
+    "record": "/reviews/district-audits/san-marco-c1729-independent-recheck-2026-12-11-bridges.json"
+  },
+  "rechecks": [
+    {
+      "run": "san-marco-bridges-1729-1997-recheck@32f9eac103a75f6367fd7886f53b48a7f6c61ef6",
+      "date": "2026-12-11",
+      "reviewer": "Independent bridge recheck · San Marco",
+      "reviewedHead": "32f9eac103a75f6367fd7886f53b48a7f6c61ef6",
+      "previousHead": "954dfab3cbf180bd74dd09473da75759433c597b",
+      "status": "failed",
+      "scope": "The features of research/data/period-city/bridges-1729-1997/san-marco.json that changed between 954dfab3c and 32f9eac10, in c. 1729: each changed bridge where this edition draws it, each changed hold that names this edition, and the earlier failures they answer.",
+      "method": {
+        "en": "Re-check of the fixed features only, under the plan’s rule “Fix what failed, not the batch”, by a Claude agent (claude-opus-5-5) that built none of the layer, on branch review/bridges-sm-cn-recheck from origin/review/bridges-san-marco-cannaregio at 76a8bf55f. Code reviewed: origin/bridges-c1729-1997 at 32f9eac103a75f6367fd7886f53b48a7f6c61ef6, read in a detached worktree in the system temp folder. The two area files were diffed against 954dfab3c, and every changed bridge and hold was checked in every edition that draws or holds it. Presence and dates were read on the full EPFL release (zenodo 16761169, SHA-256 1447…acc8d as pinned in public/cadastre/source.json), rasterised at 0.25 m around each outline, with street-over-water gaps found along four axes. They were also read on Ughi (LoC ct001653, native-resolution IIIF crops), placed by an affine fit to the 30 c. 1729 points of scripts/surveys/control-points.csv with an inverse-distance local correction, overlaid with the present-day outlines and the 1808 water and streets, and read with a local shift taken from neighbouring decks. Forms were read against the cited Conoscere Venezia pages (p=34711, p=118890, p=37751, p=34903) and the atlas’s 1500 layer, and grades and readings in English and Italian. The 1808 sweep, water test and visual pass are recorded below. Attributes are counted per edition: 7 for a drawn changed bridge (presence, date, material, profile, parapets, grades, Italian), 2 for a held one (presence, hold note) and 1 for a hold whose note alone changed. The rest of the earlier sample stands and was not re-audited.",
+        "it": "Riverifica dei soli elementi corretti, secondo la regola del piano «correggere ciò che non ha superato la verifica, non il lotto», svolta da un agente Claude (claude-opus-5-5) che non ha costruito alcuna parte dello strato, sul ramo review/bridges-sm-cn-recheck da origin/review/bridges-san-marco-cannaregio a 76a8bf55f. Codice esaminato: origin/bridges-c1729-1997 a 32f9eac103a75f6367fd7886f53b48a7f6c61ef6, letto in un worktree separato nella cartella temporanea di sistema. I due file d’area sono stati confrontati con 954dfab3c, e ogni ponte e sospensione modificati sono stati verificati in ogni edizione che li disegna o li sospende. Presenza e date sono state lette sul rilascio EPFL completo (zenodo 16761169, SHA-256 1447…acc8d come fissato in public/cadastre/source.json), rasterizzato a 0,25 m attorno a ogni sagoma, cercando lungo quattro assi le strade che attraversano l’acqua. Sono state lette anche su Ughi (LoC ct001653, ritagli IIIF a risoluzione nativa), collocato con un adattamento affine ai 30 punti del 1729 circa di scripts/surveys/control-points.csv e una correzione locale pesata sulla distanza, sovrapposto alle sagome attuali e all’acqua e alle strade del 1808, e letto con uno spostamento locale ricavato dagli impalcati vicini. Le forme sono state confrontate con le pagine di Conoscere Venezia citate (p=34711, p=118890, p=37751, p=34903) e con lo strato del 1500 dell’atlante, gradi e letture in inglese e in italiano. Il controllo del 1808, la verifica dell’acqua e il passaggio visivo sono registrati qui sotto. Gli attributi sono contati per edizione: 7 per un ponte modificato disegnato (presenza, data, materiale, profilo, parapetti, gradi, italiano), 2 per uno sospeso (presenza, nota di sospensione) e 1 per una sospensione di cui è cambiata solo la nota. Il resto del campione precedente resta valido e non è stato rivisto."
+      },
+      "attributes": 73,
+      "failedAttributes": 3,
+      "failureRate": 0.0411,
+      "threshold": 0.02,
+      "overThreshold": true,
+      "features": [
+        {
+          "id": "san-marco-ponte-del-prestin",
+          "name": "Ponte del Prestin",
+          "status": "drawn",
+          "attributes": 7,
+          "result": "pass",
+          "evidence": "Forms now stone without parapets to 1850, stone with rails 1850–1883, iron footbridge from 1883 (p=118890: “Ponte del Pestrin (1883) sul Rio de Sant’Angelo ponte a passarella”). c. 1863 draws rails, as the area’s rule requires."
+        },
+        {
+          "id": "san-marco-ponte-dei-bareteri",
+          "name": "Ponte dei Bareteri",
+          "status": "drawn",
+          "attributes": 7,
+          "result": "pass",
+          "evidence": "Forms now stone without parapets to 1850 and stone walls from 1850, because the bridge has stone parapets today, as the note now states. Drawn from c. 1729; Ughi draws the deck at the Marzaria."
+        },
+        {
+          "id": "san-marco-ponte-dei-dai",
+          "name": "Ponte dei Dai",
+          "status": "drawn",
+          "attributes": 7,
+          "result": "pass",
+          "evidence": "Drawn from c. 1729 as “by 1618” (C) from Conoscere Venezia p=34903, which records a resident “sul Ponte dei Dai” in 1618 and the bridge “rifatto per vetustà nel 1747”. The EPFL release maps a street across the Rio de le Procuratie on the outline. Stone arch without parapets to 1850, rails from 1850; position B from the 1808 street, date C; Italian matches. Ughi in fact draws a deck on the outline (observation)."
+        },
+        {
+          "id": "san-marco-ponte-de-le-acque",
+          "name": "Ponte de le Acque",
+          "status": "held",
+          "attributes": 2,
+          "result": "pass",
+          "evidence": "Held in c. 1729, drawn from 1846 as “by 1808” (B). The EPFL release maps a narrow street across the Rio dei Bareteri at the end of the Calle de le Acque, on the outline; the Bareteri’s own crossing lies 24 m away. On the LoC master Ughi’s Cale delle acque ends at the Rio de Baretteri with no deck, and the next deck south is the Bareteri at the Marzaria, so the hold is right."
+        },
+        {
+          "id": "san-marco-ponte-dei-consorzi",
+          "name": "Ponte dei Consorzi",
+          "status": "held",
+          "attributes": 2,
+          "result": "fail",
+          "failed": [
+            "presence"
+          ],
+          "evidence": "Drawn from 1846 as “by 1808” (B): the EPFL release maps a street across the Rio de la Canonica 5.3 m from the outline, and the Cappello’s crossing lies 22 m south. But Ughi draws the deck: three decks on this reach, about 21 m and 30 m apart, match the present Consorzi, Cappello and Canonica (22 m and 28 m apart) one for one after a uniform shift of about 10 m east. The c. 1729 hold fails (presence)."
+        },
+        {
+          "id": "san-marco-ponte-cappello",
+          "name": "Ponte Cappello",
+          "status": "held",
+          "attributes": 2,
+          "result": "fail",
+          "failed": [
+            "presence"
+          ],
+          "evidence": "Drawn from 1846 as “by 1808” (B): the EPFL release maps a street across the Rio de la Canonica 0.6 m from the outline. Forms now stone without parapets to 1850 and stone walls from 1850 (pass). But Ughi draws the deck, the middle of three decks that match the Consorzi, Cappello and Canonica one for one, so the c. 1729 hold fails (presence)."
+        },
+        {
+          "id": "san-marco-ponte-della-paglia",
+          "name": "Ponte della Paglia",
+          "status": "drawn",
+          "attributes": 7,
+          "result": "fail",
+          "failed": [
+            "parapets"
+          ],
+          "evidence": "Forms now stone without parapets 1729–1847 and stone walls from the widening of 1847 (p=34711). The walls from 1847 are right, but the first form fails: the atlas’s 1500 layer reads balustrades on the bridge on de’ Barbari’s woodcut, and p=34711 says it was “ricostruito sul vecchio tipo” in 1847, so c. 1729 and 1846 should keep stone parapets (failure)."
+        },
+        {
+          "id": "san-marco-ponte-5562390342",
+          "name": "Ponte senza nome (5562390342)",
+          "status": "held",
+          "attributes": 2,
+          "result": "pass",
+          "evidence": "Held in c. 1729, drawn from 1846 as “by 1808” (B). The EPFL release maps a street across the Rio de San Vidal 2.5 m from the outline at Campo San Vidal; the Giustinian (5562390322) has its own crossing 17 m north. Ughi draws two small decks near the mouth of the Rio di S. Vidal, about 11 m apart, but its canal lies 20–25 m from the 1808 one and they cannot be assigned among this crossing, the Giustinian and 5562429302, so the hold stands."
+        },
+        {
+          "id": "san-marco-ponte-de-le-scuole",
+          "name": "Ponte de le Scuole",
+          "status": "drawn",
+          "attributes": 7,
+          "result": "pass",
+          "evidence": "Forms now stone without parapets to 1850, stone with rails 1850–1895, iron from 1895 (p=118890: “Ponte delle Scuole (1895)”). c. 1863 and c. 1886 draw rails."
+        },
+        {
+          "id": "san-marco-ponte-5602730052",
+          "name": "Ponte senza nome (5602730052)",
+          "status": "held",
+          "attributes": 2,
+          "result": "pass",
+          "evidence": "Held in c. 1729, drawn from 1846 as “by 1808” (B). The EPFL release maps a street about 5 m wide across the Rio de San Vidal 2.1 m from the outline, and no other recorded bridge lies within 34.9 m. Stone without parapets to 1850, rails 1850–1997, iron from 1997 (C, no record dates the iron deck). Ughi’s canals here lie 20–25 m from the 1808 ones and no deck can be assigned to this crossing, so the c. 1729 hold stands."
+        },
+        {
+          "id": "san-marco-ponte-de-la-malvasia-vecchia-5602760612",
+          "name": "Ponte de la Malvasia Vecchia",
+          "status": "held",
+          "attributes": 2,
+          "result": "pass",
+          "evidence": "Held in c. 1729, drawn from 1846 as “by 1808”. Forms now stone without parapets to 1850, stone with rails 1850–1858 (drawn in no edition), iron from 1858 (p=118890: “Ponte de la Malvasia Vechia (1858) sul Rio de San Maurizio”). Hold note Italian fixed."
+        },
+        {
+          "id": "san-marco-ponte-san-moise",
+          "name": "Ponte San Moisè",
+          "status": "drawn",
+          "attributes": 7,
+          "result": "pass",
+          "evidence": "Forms now stone without parapets to 1850, stone with rails 1850–1880, stone with rails from the rebuilding of 1880. c. 1863 draws rails."
+        },
+        {
+          "id": "san-marco-ponte-dellaccademia-dei-pittori",
+          "name": "Ponte dell’Accademia dei Pittori",
+          "status": "held",
+          "attributes": 2,
+          "result": "pass",
+          "evidence": "Held to c. 1886, drawn from 1913 (by 1913, C). The first reading now says, in both languages, that “inizio del Novecento” does not strictly bound the date to 1913."
+        },
+        {
+          "id": "san-marco-ponte-de-la-zecca-o-de-la-pescaria",
+          "name": "Ponte de la Zecca o de la Pescaria",
+          "status": "drawn",
+          "attributes": 7,
+          "result": "pass",
+          "evidence": "Forms now stone without parapets to 1850, stone with rails 1850–1871, flat iron from 1871 (p=118890: “Ponte de la Pescheria (1871) … ponte piano sorretto da colonne in ferro”). c. 1863 draws rails."
+        },
+        {
+          "id": "san-marco-ponte-5602837502",
+          "name": "Ponte senza nome (5602837502)",
+          "status": "held",
+          "attributes": 1,
+          "result": "pass",
+          "evidence": "Hold note: “da il” corrected to “dal”; no “da il”, “di il” or “a il” remains in either area file."
+        },
+        {
+          "id": "san-marco-ponte-del-teatro",
+          "name": "Ponte del Teatro",
+          "status": "held",
+          "attributes": 1,
+          "result": "pass",
+          "evidence": "Hold note: “da il” corrected to “dal”; no “da il”, “di il” or “a il” remains in either area file."
+        },
+        {
+          "id": "san-marco-ponte-dei-fuseri",
+          "name": "Ponte dei Fuseri",
+          "status": "held",
+          "attributes": 1,
+          "result": "pass",
+          "evidence": "Hold note: “da il” corrected to “dal”; no “da il”, “di il” or “a il” remains in either area file."
+        },
+        {
+          "id": "san-marco-ponte-de-le-colonne",
+          "name": "Ponte de le Colonne",
+          "status": "held",
+          "attributes": 1,
+          "result": "pass",
+          "evidence": "Hold note: “da il” corrected to “dal”; no “da il”, “di il” or “a il” remains in either area file."
+        },
+        {
+          "id": "san-marco-ponte-de-le-pignate",
+          "name": "Ponte de le Pignate",
+          "status": "held",
+          "attributes": 1,
+          "result": "pass",
+          "evidence": "Hold note: “da il” corrected to “dal”; no “da il”, “di il” or “a il” remains in either area file."
+        },
+        {
+          "id": "san-marco-ponte-del-cavalletto",
+          "name": "Ponte del Cavalletto",
+          "status": "held",
+          "attributes": 1,
+          "result": "pass",
+          "evidence": "Hold note: “da il” corrected to “dal”; no “da il”, “di il” or “a il” remains in either area file."
+        },
+        {
+          "id": "san-marco-ponte-dei-pignoli",
+          "name": "Ponte dei Pignoli",
+          "status": "held",
+          "attributes": 1,
+          "result": "pass",
+          "evidence": "Hold note: “da il” corrected to “dal”; no “da il”, “di il” or “a il” remains in either area file."
+        },
+        {
+          "id": "san-marco-ponte-giustinian-5562390322",
+          "name": "Ponte Giustinian",
+          "status": "held",
+          "attributes": 1,
+          "result": "pass",
+          "evidence": "Hold note: “da il” corrected to “dal”; no “da il”, “di il” or “a il” remains in either area file."
+        },
+        {
+          "id": "san-marco-ponte-5578157252",
+          "name": "Ponte senza nome (5578157252)",
+          "status": "held",
+          "attributes": 2,
+          "result": "pass",
+          "evidence": "Held in all six editions, not-confirmed: the map draws no water for the Rio de Ca’ Michiel, and the hold note and the gap bridges-san-marco-rio-de-ca-michiel-water say so in both languages. The deck test’s fixture asserts that this outline is dry in every edition."
+        }
+      ],
+      "failures": [
+        {
+          "feature": "san-marco-ponte-dei-consorzi, san-marco-ponte-cappello",
+          "attribute": "presence (held in c. 1729)",
+          "editions": [
+            "c1729"
+          ],
+          "en": "Both are held in c. 1729 as “not confirmed”, with the note that Ughi shows no identifiable deck. On the LoC master (ct001653, native crops at about 5 px/m) Ughi draws three decks on the Rio de la Canonica between the sheet seam and SS. Filippo e Giacomo, about 21 m and 30 m apart. The present Consorzi, Cappello and Canonica lie 22 m and 28 m apart on the same reach, and one uniform shift of about 10 m east puts each outline on a deck. The top deck is at the end of Ughi’s Cale Larga; the bottom one leads to the campo of SS. Filippo e Giacomo, where the layer already draws the Canonica in c. 1729. Draw both from c. 1729 (by 1729, c1729, B, seen true) and drop their c. 1729 holds. A scratch run with that change passes all ten bridge checks, water under the deck included.",
+          "it": "Entrambi sono sospesi nel 1729 circa come «non confermati», con la nota che Ughi non vi mostra un impalcato identificabile. Sulla matrice della LoC (ct001653, ritagli alla risoluzione nativa di circa 5 px/m) Ughi disegna tre impalcati sul rio de la Canonica tra la giunta dei fogli e SS. Filippo e Giacomo, distanti circa 21 m e 30 m. I ponti attuali dei Consorzi, Cappello e della Canonica distano 22 m e 28 m sullo stesso tratto, e un unico spostamento di circa 10 m verso est porta ogni sagoma su un impalcato. Quello più a nord è in fondo alla Cale Larga di Ughi; quello più a sud porta al campo di SS. Filippo e Giacomo, dove lo strato disegna già la Canonica nel 1729 circa. Vanno disegnati entrambi dal 1729 circa (entro il 1729, c1729, B, seen true) e tolte le loro sospensioni del 1729 circa. Una prova con questa modifica supera tutte e dieci le verifiche dei ponti, compresa quella dell’acqua sotto l’impalcato."
+        },
+        {
+          "feature": "san-marco-ponte-della-paglia",
+          "attribute": "parapets",
+          "editions": [
+            "c1729",
+            "1846"
+          ],
+          "en": "The fix draws no parapets before 1847, saying that no dated view of this bridge was read. The atlas’s own 1500 layer read the bridge on de’ Barbari’s woodcut as “a single masonry arch with balustrades on its deck and ramps” (research/data/period-city/bridges-1500/san-marco.json, ponte-della-paglia), and the cited record (Conoscere Venezia p=34711) says that it “venne ricostruito sul vecchio tipo e allargato nel 1847”, with “bande in pietra”. A dated view shows stone parapets on the old bridge and the 1847 rebuilding kept its type, so the area’s rule keeps walls: draw stone parapets in c. 1729 and 1846, citing the woodcut reading and p=34711.",
+          "it": "La correzione non disegna parapetti prima del 1847, affermando che non è stata letta alcuna veduta datata del ponte. Lo strato del 1500 dell’atlante ha letto il ponte sulla xilografia di de’ Barbari come «un solo arco in muratura con balaustre sull’impalcato e sulle rampe» (research/data/period-city/bridges-1500/san-marco.json, ponte-della-paglia), e il documento citato (Conoscere Venezia p=34711) dice che «venne ricostruito sul vecchio tipo e allargato nel 1847», con «bande in pietra». Una veduta datata mostra parapetti in pietra sul ponte antico e la ricostruzione del 1847 ne mantenne il tipo, per cui la regola dell’area conserva i muri: vanno disegnati parapetti in pietra nel 1729 circa e nel 1846, citando la lettura della xilografia e p=34711."
+        }
+      ],
+      "observations": [
+        {
+          "feature": "san-marco-ponte-dei-dai",
+          "blocking": false,
+          "en": "Ughi does draw the Dai: a deck across the Rio de le Procuratie on the outline, where the calle from the north meets the canal opposite the Procuratie. Its c. 1729 `seen` should be true and the first reading should say so. The drawn presence, date and form are right.",
+          "it": "Ughi disegna il ponte dei Dai: un impalcato sul rio de le Procuratie sulla sagoma, dove la calle da nord arriva al rio di fronte alle Procuratie. Il suo `seen` del 1729 circa va posto a true e la lettura della prima data va corretta di conseguenza. Presenza, data e forma disegnate sono corrette."
+        },
+        {
+          "feature": "interim forms of 1850",
+          "blocking": false,
+          "en": "The new forms from 1850 reuse the reading “The bridge as it stands today, with iron railings” where a later dated rebuilding replaced them: the Prestin, Scuole, San Moisè, Pescaria, Malvasia Vecchia and 5602730052. The forms are right, but that sentence and the Italian “Il ponte com’è oggi” are not. Reword before merging, for example “The stone arch with iron railings, before its rebuilding of <year>”. The Malvasia Vecchia’s form of 1850–58 is drawn in no edition, which is harmless.",
+          "it": "Le nuove forme dal 1850 riprendono la lettura «Il ponte com’è oggi, con ringhiere in ferro» anche dove una ricostruzione datata successiva le ha sostituite: Prestin, Scuole, San Moisè, Pescaria, Malvasia Vecchia e 5602730052. Le forme sono corrette, ma quella frase e l’inglese «The bridge as it stands today» no. Va riformulata prima del merge, per esempio «L’arco in pietra con ringhiere in ferro, prima della ricostruzione del <anno>». La forma 1850–58 della Malvasia Vecchia non è disegnata in alcuna edizione, il che è innocuo."
+        },
+        {
+          "feature": "other crossings first dated by 1808",
+          "blocking": false,
+          "en": "Ughi draws one deck near San Gallo, 8–12 m from both the Ponte del Cavalletto (by 1808) and 5562997632 (1997 only), and two small decks near the mouth of the Rio di S. Vidal that cannot be assigned among 5562390342, the Giustinian (5562390322) and 5562429302, because Ughi’s canal lies 20–25 m from the 1808 one there. Two of the five by-1808 crossings re-checked in this area, the Consorzi and the Cappello, are drawn on Ughi, so re-read the area’s other by-1808 crossings on the LoC master, with a local shift taken from neighbouring decks.",
+          "it": "Ughi disegna un impalcato presso San Gallo, a 8–12 m sia dal ponte del Cavalletto (entro il 1808) sia da 5562997632 (solo 1997), e due piccoli impalcati presso la bocca del rio di S. Vidal che non si possono attribuire tra 5562390342, il Giustinian (5562390322) e 5562429302, perché lì il rio di Ughi dista 20–25 m da quello del 1808. Due dei cinque attraversamenti datati entro il 1808 riverificati in quest’area, i ponti dei Consorzi e Cappello, sono disegnati da Ughi, per cui vanno riletti sulla matrice della LoC gli altri attraversamenti dell’area datati entro il 1808, con uno spostamento locale ricavato dagli impalcati vicini."
+        }
+      ],
+      "sweep": {
+        "runId": "san-marco-cannaregio-bridges-1808-sweep@32f9eac103a75f6367fd7886f53b48a7f6c61ef6",
+        "method": "The bridges of the two area files first drawn after 1808, with a present-day outline, sorted by SHA-256 of “<runId>:<bridge id>”; the first five not in the earlier sample (san-marco-ponte-5558029702 and san-marco-ponte-goldoni were skipped). Each outline was read on the full EPFL release, rasterised at 0.25 m over 80 m, for a street across a gap in the water.",
+        "ids": [
+          "cannaregio-ponte-contarini",
+          "san-marco-ponte-5602740122",
+          "san-marco-ponte-5562429302",
+          "san-marco-ponte-5562997632",
+          "cannaregio-ponte-de-le-vele"
+        ],
+        "result": "pass",
+        "evidence": "None has an 1808 street across the water at its outline. The Contarini juts into the lagoon off the Fondamente Nove, over open 1808 water. 5602740122 is a 3.5 m² outline on 1808 building. The street gaps nearest 5562429302 and 5562997632, 11.5 m and 7.2 m away, are the Giustinian’s (5562390322, 2.2 m from it) and the Cavalletto’s (3.6 m). The Vele has none within 25 m."
+      },
+      "water": {
+        "test": "test/bridges-period.test.js, “every drawn deck has some of the edition's water under it”",
+        "reading": "The test samples a 10 × 10 grid over each drawn deck’s outline (basemap rings, or the period outline) and fails any edition in which no sample inside the outline lies over that edition’s water, read as the shore bake reads it. It covers every drawn bridge of the seven area files, and its fixture asserts that 5578157252 is dry in all six editions.",
+        "result": "pass: 10 of 10 bridge tests at 32f9eac10. With the Muti, Zogatoli, Consorzi and Cappello moved to c. 1729 in a scratch copy, all ten still pass."
+      },
+      "visual": {
+        "browser": "Chromium (Playwright 1.65.1 bundled), headless, --enable-unsafe-swiftshader",
+        "viewport": {
+          "width": 1280,
+          "height": 800,
+          "deviceScaleFactor": 2
+        },
+        "cameraPaths": [
+          "/?era=c1729&view=3d&cam=12.33782,45.43451,18.00,25.0,0.0",
+          "/?era=c1729&view=3d&cam=12.34099,45.43365,18.00,25.0,0.0",
+          "/?era=c1729&view=3d&cam=12.33030,45.43474,18.00,25.0,0.0",
+          "/?era=c1729&view=3d&cam=12.33794,45.44214,18.00,25.0,0.0",
+          "/?era=c1863&view=3d&cam=12.33782,45.43451,18.00,25.0,0.0",
+          "/?era=c1863&view=3d&cam=12.34099,45.43365,18.00,25.0,0.0",
+          "/?era=c1863&view=3d&cam=12.33030,45.43474,18.00,25.0,0.0",
+          "/?era=c1863&view=3d&cam=12.33794,45.44214,18.00,25.0,0.0",
+          "/?era=1997&view=3d&cam=12.33782,45.43451,18.00,25.0,0.0",
+          "/?era=1997&view=3d&cam=12.34099,45.43365,18.00,25.0,0.0",
+          "/?era=1997&view=3d&cam=12.33030,45.43474,18.00,25.0,0.0",
+          "/?era=1997&view=3d&cam=12.33794,45.44214,18.00,25.0,0.0"
+        ],
+        "result": "npm run build and vite preview at the head. Every deck meets both quays over water. The Dai is a stone stepped deck without parapets in c. 1729 and with rails in c. 1863. The Paglia has no parapets in c. 1729 and stone walls in c. 1863 and 1997, as its data says. The Prestin is stone with rails in c. 1863 and the iron footbridge in 1997. The Sartori is stone in c. 1863 and iron in 1997.",
+        "errors": 0
+      },
+      "reviewedObjects": {
+        "research/data/period-city/bridges-1729-1997/san-marco.json": "1972c522e651ae011d244fa0151e108deb9ce621",
+        "research/data/period-city/bridges-1729-1997/cannaregio.json": "21817708f03217e40b0b44487f95524701352bc6",
+        "src/bridges-period.js": "d60574cc04e82c00cc2b3d90307f475ae38947c7",
+        "test/bridges-period.test.js": "cf2994ae4dc8e1c60d3934e03e81cb5a2ec3208e",
+        "research/notes/city/bridges-1729-1997.md": "12391c2ec6275288cb194ca0ff97e8a0a3ae012a",
+        "research/directory/gaps/bridges-1729-1997-san-marco-cannaregio.json": "f36c60048c1cd62578b6d979eaba4d3c9b02936d",
+        "research/directory/sources/bridges-1729-1997-san-marco-cannaregio.json": "639be6f6b3ed18b9d97835583b7fe8afda550e2f",
+        "research/directory/datasets/bridges-1729-1997-san-marco-cannaregio.json": "155ae1d92450cbb39f2b5f41febfca075c866ec8",
+        "research/data/period-city/bridges-1500/san-marco.json": "1767c21624dafbaad9e024828d255fd964b58baf",
+        "research/data/period-city/events.json": "6cddf5b9796a9832d392b2bbd74cf83d7a0692f4",
+        "scripts/surveys/control-points.csv": "813c2fa4445087a3f9caafd981beaae808c7d954",
+        "public/cadastre/source.json": "c1817ea5df217a5ec7702f76a5746a2767ff1ea5"
+      }
+    }
+  ],
+  "coordinatorDecision": {
+    "date": "2026-12-12",
+    "reviewStatusBefore": "failed",
+    "fixedIn": [
+      "6126aa805"
+    ],
+    "note": {
+      "en": "After the second review round (AGENTS.md allows two), the coordinator checked the builder's fixes in 6126aa805 against the reviewer's specification of each remaining failure and found them applied as specified. The area–edition passes on that check.",
+      "it": "Dopo il secondo giro di revisione (AGENTS.md ne consente due), il coordinamento ha verificato le correzioni in 6126aa805 sull'indicazione del revisore per ciascun errore rimasto e le ha trovate applicate come indicato. La combinazione area–edizione è superata su questa verifica."
+    }
+  },
+  "reviewNote": {
+    "en": "San Marco, c. 1729, ordinary bridges: failed on re-check. The fixes to the earlier failures were re-checked at 32f9eac10: of 73 re-checked attributes, 3 failed (4.1%). Failed features: san-marco-ponte-dei-consorzi, san-marco-ponte-cappello; san-marco-ponte-della-paglia. Each re-checked feature was checked in full, so any failure fails the area–edition. The rest of the earlier sample stands, and the 1808 sweep, the water test and the visual pass found no fault.",
+    "it": "San Marco, 1729 circa, ponti comuni: riverifica non superata. Le correzioni dei difetti precedenti sono state riverificate a 32f9eac10: su 73 attributi riverificati, 3 non superano la verifica (4,1%). Elementi che non la superano: san-marco-ponte-dei-consorzi, san-marco-ponte-cappello; san-marco-ponte-della-paglia. Ogni elemento riverificato è stato verificato per intero, per cui ogni difetto fa fallire l’area–edizione. Il resto del campione precedente resta valido, e il controllo del 1808, la verifica dell’acqua e il passaggio visivo non hanno trovato difetti."
+  }
+}

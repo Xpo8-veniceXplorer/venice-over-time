@@ -1,0 +1,537 @@
+{
+  "area": "giudecca",
+  "edition": "1913",
+  "key": "giudecca/1913",
+  "stage": "independent",
+  "status": "passed",
+  "reviewer": "Independent bridge recheck · Giudecca",
+  "date": "2026-12-12",
+  "note": {
+    "en": "The Giudecca's ordinary bridges in 1913 pass the re-check of the fixed features: 0 of 9 re-checked attributes fail. The earlier failure, the Priuli's first date, is fixed. Holds, counts, restricted wording and the visual pass are clean. After the second review round (AGENTS.md allows two), the coordinator checked the builder's fixes in 9b5e20c38 against the reviewer's specification of each remaining failure and found them applied as specified. The area–edition had passed; its remaining failures are fixed.",
+    "it": "I ponti comuni della Giudecca nel 1913 superano la riverifica degli elementi corretti: nessuno dei 9 attributi riverificati è errato. La mancanza precedente, la prima data del ponte Priuli, è corretta. Sospensioni, conteggi, formulazione riservata e verifica visiva sono corretti. Dopo il secondo giro di revisione (AGENTS.md ne consente due), il coordinamento ha verificato le correzioni in 9b5e20c38 sull'indicazione del revisore per ciascun errore rimasto e le ha trovate applicate come indicato. La combinazione area–edizione era già superata; gli errori rimasti sono corretti."
+  },
+  "record": "/reviews/district-audits/giudecca-1913-independent-recheck-2026-12-11-bridges.json",
+  "reviewedHead": "5fa45d07a96e78db97bf19c4dfc6a0792e9b4af3",
+  "scope": "The ordinary-bridge layer of c. 1729–1997 for Giudecca in 1913 (research/data/period-city/bridges-1729-1997/giudecca.json and its holds), added on branch bridges-c1729-1997. The rest of the accepted area–edition stands.",
+  "method": {
+    "en": "A single-pass re-check by a Claude agent (claude-opus-5-5) that built none of the bridge layer and signed none of its records, on branch review/bridges-castello-giudecca at 36a7b10a0. Read AGENTS.md, the plan's accuracy standard, research/notes/city/bridges-1729-1997.md, src/bridges-period.js, test/bridges-period.test.js, the area file, its research-directory entries and the restricted sheet checks. Drew 12 of the area's 18 bridges in the SHA-256 order of \"<run id>:<bridge id>\". For each sampled bridge, fitted each plan's affine transform from scripts/surveys/control-points.csv and read the plans at full resolution through the holders' IIIF services (Ughi, Library of Congress ct001653, 0.20 m/px; the 1846 plan and Ettling, Boston Public Library; Wagner & Debes, Library of Congress ct000630) and the 1913 Texas scan, beside the EPFL 1808 vectors and today's basemap drawn from public/cadastre and public/modern; re-read the AIMA 1996 orthophoto on the MASE WMS; and read the cited Conoscere Venezia and Insula pages. Checked every landmark, no-present-outline and ambiguous hold, listed the basemap bridges near the area that no file draws or holds, and recounted each edition through src/bridges-period.js. Built the app, served it with vite preview and drove Playwright's headless Chromium (SwiftShader, 1280 × 800) to the district cameras of src/review-cameras.js in all six editions and to overhead and oblique close views of sampled bridges, logging console errors. A sampled bridge counts 9 attributes in each edition that draws it, or should: position, footprint, height, roof, material, colour, date (with presence), profile and parapets. Ran npm test.",
+    "it": "Una riverifica in un solo passaggio svolta da un agente Claude (claude-opus-5-5) che non ha prodotto alcuna parte dello strato dei ponti né firmato alcuno dei suoi registri, sul ramo review/bridges-castello-giudecca da 36a7b10a0. Letti AGENTS.md, lo standard di accuratezza del piano, research/notes/city/bridges-1729-1997.md, src/bridges-period.js, test/bridges-period.test.js, il file d’area, le sue voci nella directory della ricerca e le verifiche riservate sui fogli. Estratti 12 dei 18 ponti dell’area nell’ordine SHA-256 di «<run id>:<bridge id>». Per ogni ponte del campione, ricavata la trasformazione affine di ciascuna pianta da scripts/surveys/control-points.csv e lette le piante a piena risoluzione tramite i servizi IIIF dei conservatori (Ughi, Library of Congress ct001653, 0,20 m/px; la pianta del 1846 ed Ettling, Boston Public Library; Wagner & Debes, Library of Congress ct000630) e la scansione texana del 1913, accanto ai vettori EPFL del 1808 e alla mappa di base attuale tratti da public/cadastre e public/modern; riletta l’ortofoto AIMA del 1996 sul WMS del MASE; lette le pagine citate di Conoscere Venezia e di Insula. Verificate tutte le sospensioni landmark, no-present-outline e ambiguous, elencati i ponti della mappa di base vicini all’area che nessun file disegna o sospende, e ricontata ogni edizione tramite src/bridges-period.js. Compilata l’applicazione, servita con vite preview e guidato Chromium headless di Playwright (SwiftShader, 1280 × 800) alle inquadrature di quartiere di src/review-cameras.js in tutte e sei le edizioni e a viste ravvicinate, dall’alto e oblique, dei ponti del campione, registrando gli errori di console. Un ponte del campione conta 9 attributi in ogni edizione che lo disegna, o dovrebbe disegnarlo: posizione, impronta, altezza, copertura, materiale, colore, data (con la presenza), profilo e parapetti. Eseguito npm test."
+  },
+  "checked": {
+    "sample": {
+      "runId": "giudecca-bridges-1729-1997@36a7b10a072814fd6b44f1dd50e121fb615b6e37",
+      "method": "Sort the area file's bridge ids by SHA-256 of \"<run id>:<bridge id>\" (hex, ascending) and take the first 12; check each in every edition it is drawn in, and in any edition a failure shows it is due.",
+      "population": 18,
+      "sampled": [
+        {
+          "id": "giudecca-ponte-picolo",
+          "sha256": "003face96406"
+        },
+        {
+          "id": "giudecca-ponte-privato-de-sant-eufemia",
+          "sha256": "10850f864efe"
+        },
+        {
+          "id": "giudecca-ponte-sant-angelo-giudecca",
+          "sha256": "16b662b3f782"
+        },
+        {
+          "id": "giudecca-ponte-de-la-palada",
+          "sha256": "3fd4b8533e00"
+        },
+        {
+          "id": "giudecca-ponte-sul-ramo-secondo-de-sacca-fisola",
+          "sha256": "43c1a2fee1bf"
+        },
+        {
+          "id": "giudecca-ponte-dei-lavraneri",
+          "sha256": "51491997c723"
+        },
+        {
+          "id": "giudecca-ponte-sacca-fisola-ovest",
+          "sha256": "53c30918794e"
+        },
+        {
+          "id": "giudecca-ponte-sul-ramo-primo-de-sacca-fisola",
+          "sha256": "53e06cff7311"
+        },
+        {
+          "id": "giudecca-ponte-de-le-case-nove-convertite",
+          "sha256": "611ba40105fa"
+        },
+        {
+          "id": "giudecca-ponte-priuli-giudecca",
+          "sha256": "8d5444fc3fed"
+        },
+        {
+          "id": "giudecca-ponte-longo",
+          "sha256": "ae213687b806"
+        },
+        {
+          "id": "giudecca-ponte-de-la-croce",
+          "sha256": "d5ff8f1fe580"
+        }
+      ],
+      "drawnInThisEdition": [
+        "giudecca-ponte-picolo",
+        "giudecca-ponte-de-la-palada",
+        "giudecca-ponte-de-le-case-nove-convertite",
+        "giudecca-ponte-longo",
+        "giudecca-ponte-de-la-croce"
+      ],
+      "dueInThisEdition": [
+        "giudecca-ponte-priuli-giudecca"
+      ],
+      "notDrawnInThisEdition": [
+        "giudecca-ponte-privato-de-sant-eufemia",
+        "giudecca-ponte-sant-angelo-giudecca",
+        "giudecca-ponte-sul-ramo-secondo-de-sacca-fisola",
+        "giudecca-ponte-dei-lavraneri",
+        "giudecca-ponte-sacca-fisola-ovest",
+        "giudecca-ponte-sul-ramo-primo-de-sacca-fisola"
+      ],
+      "attributesPerBridge": 9,
+      "attributesChecked": 54,
+      "attributesFailed": 1,
+      "failureRate": 1.85,
+      "threshold": 2
+    },
+    "bridges": [
+      {
+        "id": "giudecca-ponte-picolo",
+        "name": "Ponte Picolo",
+        "features": [
+          5775723442
+        ],
+        "first": "1729 by c1729 (B)",
+        "last": null,
+        "form": "stone, arched, walls (C)",
+        "grades": {
+          "position": "B",
+          "footprint": "C",
+          "height": "C",
+          "roof": "N",
+          "material": "C",
+          "colour": "C",
+          "date": "B"
+        },
+        "evidence": "Ughi draws a bar across the mouth of the Rio del Ponte Piccolo along the fondamenta, where today's bridge lies.",
+        "italianMatchesEnglish": true,
+        "result": "pass"
+      },
+      {
+        "id": "giudecca-ponte-de-la-palada",
+        "name": "Ponte de la Palada",
+        "features": [
+          5836941942
+        ],
+        "first": "1729 by c1729 (B)",
+        "last": null,
+        "form": "stone, arched, walls (C)",
+        "grades": {
+          "position": "B",
+          "footprint": "C",
+          "height": "C",
+          "roof": "N",
+          "material": "C",
+          "colour": "C",
+          "date": "B"
+        },
+        "evidence": "Ughi draws bars across the Rio della Palada 13 m and 52 m east of its junction with the Rio del Ponte Piccolo; today's bridge lies 32 m east. Presence passes.",
+        "italianMatchesEnglish": true,
+        "result": "pass"
+      },
+      {
+        "id": "giudecca-ponte-de-le-case-nove-convertite",
+        "name": "Ponte de le Case Nove (rio de le Convertite)",
+        "features": [
+          5836819552
+        ],
+        "first": "1729 by c1729 (B)",
+        "last": null,
+        "form": "stone, arched, walls (C)",
+        "grades": {
+          "position": "B",
+          "footprint": "C",
+          "height": "C",
+          "roof": "N",
+          "material": "C",
+          "colour": "C",
+          "date": "B"
+        },
+        "evidence": "Ughi draws two bars across the Rio delle Convertite within 30 m of today's outline.",
+        "italianMatchesEnglish": true,
+        "result": "pass"
+      },
+      {
+        "id": "giudecca-ponte-longo",
+        "name": "Ponte Longo",
+        "features": [
+          5775726642
+        ],
+        "first": "1729 by c1729 (B)",
+        "last": null,
+        "form": "iron, arched, rails (C)",
+        "grades": {
+          "position": "B",
+          "footprint": "C",
+          "height": "C",
+          "roof": "N",
+          "material": "C",
+          "colour": "C",
+          "date": "B"
+        },
+        "evidence": "Ughi draws a long low bar across the mouth of the Rio del Ponte Longo; the iron-bridge list dates the iron Ponte Longo to 1893 (Layet). Timber and ramped to 1893, iron after, pass as C.",
+        "italianMatchesEnglish": true,
+        "result": "pass"
+      },
+      {
+        "id": "giudecca-ponte-de-la-croce",
+        "name": "Ponte de la Croce",
+        "features": [
+          5836987022
+        ],
+        "first": "1729 by c1729 (B)",
+        "last": null,
+        "form": "stone, arched, walls (C)",
+        "grades": {
+          "position": "B",
+          "footprint": "C",
+          "height": "C",
+          "roof": "N",
+          "material": "C",
+          "colour": "C",
+          "date": "B"
+        },
+        "evidence": "Ughi draws a bar across the mouth of the Rio della Croce at the fondamenta.",
+        "italianMatchesEnglish": true,
+        "result": "pass"
+      },
+      {
+        "id": "giudecca-ponte-priuli-giudecca",
+        "name": "Ponte de le Convertite o Priuli",
+        "features": [
+          5836813652
+        ],
+        "drawn": false,
+        "dueBy": "Ughi c. 1729 reading",
+        "first": "1996 by mase-orthophoto-1994-1998 (B)",
+        "evidence": "Ughi at 0.20 m/px draws a bridge bar across the Rio di San Biasio at its junction with the Rio delle Convertite, joining the public ground on the west bank to the fondamenta on the south bank of the Rio delle Convertite: the landings of today's Ponte Priuli. The entry calls Ughi unclear, dates it from the 1996 orthophoto and holds it in c1729–1913.",
+        "italianMatchesEnglish": true,
+        "result": "fail: date (first) · presence"
+      }
+    ],
+    "holds": {
+      "checked": [],
+      "inThisEdition": 3,
+      "byReason": {
+        "not-confirmed": 3
+      },
+      "note": "Every landmark, no-present-outline and ambiguous hold of the area was checked for reason and editions (the area has no ambiguous hold). Not-confirmed holds were read where they bear on the sample: giudecca-ponte-priuli-giudecca and castello-ponte-dei-penini fail (see failures); giudecca-ponte-sant-angelo-giudecca, castello-ponte-de-la-corte-nova and castello-ponte-de-l-arsenal-o-san-biagio stand."
+    },
+    "leftOut": "Every basemap bridge within 15 m of the Giudecca and Sacca Fisola areas is drawn or held (20 of 20).",
+    "counts": {
+      "byEdition": {
+        "1846": 8,
+        "1913": 9,
+        "1997": 18,
+        "c1729": 8,
+        "c1863": 8,
+        "c1886": 8
+      },
+      "thisEdition": 9,
+      "entries": 18,
+      "periodOutlines": 0,
+      "holds": 6,
+      "agrees": true,
+      "note": "Recounted with periodBridgeEditions in src/bridges-period.js; equal to the edition rule and to the dataset summary in research/directory/datasets/bridges-1729-1997-castello-giudecca.json. The counts table of research/notes/city/bridges-1729-1997.md is still \"…\", for the coordinator to fill at merge."
+    },
+    "restricted": {
+      "result": "pass",
+      "note": "src/bridges-period.js imports only the seven area files; neither area file names an ASVe sheet, and no src file imports research/data/period-city/bridges-1729-1997-sheet-checks/. The sheet-check entries are \"public\": false and are listed, not rendered, in the research directory."
+    },
+    "italian": "Every sampled bridge's readings and grade reasons, and every checked hold's note, say the same in Italian as in English."
+  },
+  "failures": [
+    {
+      "feature": [
+        "giudecca-ponte-priuli-giudecca"
+      ],
+      "basemapFeature": 5836813652,
+      "edition": "1913",
+      "attribute": "date (first) · presence",
+      "found": "first 1996 by mase-orthophoto-1994-1998 (B); hold giudecca-ponte-priuli-giudecca in c1729–1913 as not-confirmed (\"Ughi is unclear here\"); seen.c1729 \"unclear\".",
+      "cause": {
+        "en": "Ughi's plan at full resolution (Library of Congress IIIF ct001653, 0.20 m/px) draws a bridge bar across the Rio di San Biasio at its junction with the Rio delle Convertite, joining the public ground on the west bank to the fondamenta on the south bank of the Rio delle Convertite: the landings of the present Ponte Priuli, drawn like Ughi's other bridges. The crossing stands in c. 1729, and by the layer's own rule (a crossing standing in c. 1729 is carried to today unless a dated record changes it) in 1846, c. 1863, c. 1886 and 1913; the entry dates it from 1996 and holds it in all five.",
+        "it": "La pianta di Ughi a piena risoluzione (IIIF della Library of Congress ct001653, 0,20 m/px) disegna un ponte sul rio di San Biasio alla sua confluenza con il rio delle Convertite, che unisce lo spazio pubblico sulla riva ovest alla fondamenta sulla riva sud del rio delle Convertite: gli appoggi dell’attuale ponte Priuli, disegnato come gli altri ponti di Ughi. Il passaggio esiste nel 1729 circa e, secondo la regola dello strato (un attraversamento presente nel 1729 circa è mantenuto fino a oggi salvo un documento datato che lo modifichi), nel 1846, nel 1863 circa, nel 1886 circa e nel 1913; la voce lo data dal 1996 e lo sospende in tutte e cinque."
+      },
+      "fix": {
+        "en": "Date it from c. 1729 (by, c1729, B), set seen.c1729 to true, remove the c1729–1913 hold and grade position B for the Ughi reading, with a type-of-date form.",
+        "it": "Datarlo dal 1729 circa (by, c1729, B), porre seen.c1729 a true, togliere la sospensione 1729–1913 e graduare la posizione B per la lettura di Ughi, con una forma tipica dell’epoca."
+      },
+      "evidence": [
+        "https://tile.loc.gov/image-services/iiif/service:gmd:gmd6:g6714:g6714v:ct001653/info.json"
+      ]
+    }
+  ],
+  "observations": [
+    {
+      "feature": "forms whose reading is the type of the date (stone, arched, walls)",
+      "blocking": false,
+      "run": "parapet harmonisation (coordinator ruling at integration, 11 December 2026)",
+      "en": "Type-of-date stone forms draw walls in every edition. At integration the coordinator harmonised the seven areas: the ordinary stone arch has no parapets before 1850 and rails from 1850 unless a dated record shows otherwise, and the builder is changing these forms in the parapet harmonisation run. As the coordinator directed, this attribute is recorded here as an observation, not a failure; the changed forms will be re-checked on their own.",
+      "it": "Le forme in pietra tipiche dell’epoca disegnano parapetti in muratura in ogni edizione. All’integrazione il coordinatore ha armonizzato le sette aree: l’arco in pietra comune non ha parapetti prima del 1850 e ha ringhiere dal 1850, salvo un documento datato che dica altro, e il costruttore sta cambiando queste forme nella fase di armonizzazione dei parapetti. Come indicato dal coordinatore, questo attributo è registrato qui come osservazione, non come mancanza; le forme cambiate saranno riverificate a parte."
+    },
+    {
+      "feature": "grades.position of bridges dated by an earlier plan",
+      "blocking": false,
+      "en": "Each bridge carries one position grade for all the editions that draw it. A bridge read on Ughi is graded B with Ughi as the reason in 1846 to 1997 too, where the note's own table grades a position carried from another edition C. Either grade position per edition or say in the note that the grade is that of the reading that dates the crossing.",
+      "it": "Ogni ponte ha un solo grado di posizione per tutte le edizioni che lo disegnano. Un ponte letto su Ughi ha grado B con Ughi come motivo anche dal 1846 al 1997, dove la tabella della nota stessa assegna C a una posizione riportata da un’altra edizione. Graduare la posizione per edizione, oppure dire nella nota che il grado è quello della lettura che data il passaggio."
+    },
+    {
+      "feature": "iron forms in the raised decks",
+      "blocking": false,
+      "en": "At zoom 18 the iron Ponte Longo (1913) and Ponte dei Penini read as pale stepped decks; the iron sides and rails the note describes could not be told from stone at the review distance. Unverified; a closer render would settle it.",
+      "it": "A zoom 18 il ponte Longo in ferro (1913) e il ponte dei Penini appaiono come impalcati a gradini chiari; i fianchi e le ringhiere in ferro descritti dalla nota non si distinguono dalla pietra alla distanza di revisione. Non verificato; un rendering più ravvicinato lo chiarirebbe."
+    },
+    {
+      "feature": "not-confirmed hold notes",
+      "blocking": false,
+      "en": "The not-confirmed hold notes for crossings dated from 1996 or 1997 read \"dated only from 1997. the later plans read…\", and the Italian \"dal 1997. le piante…\", with a lower-case sentence start.",
+      "it": "Le note delle sospensioni not-confirmed per i passaggi datati dal 1996 o dal 1997 leggono «dated only from 1997. the later plans read…» e in italiano «dal 1997. le piante…», con la frase che inizia in minuscolo."
+    }
+  ],
+  "visual": {
+    "browser": "Playwright Chromium headless shell 1.65.1, --enable-unsafe-swiftshader --use-angle=swiftshader",
+    "viewport": {
+      "width": 1280,
+      "height": 800
+    },
+    "server": "npm run build, then vite preview on 127.0.0.1",
+    "cameraPaths": [
+      "/?era=1913&view=3d&cam=12.3258,45.4270,14.30,32.0,0.0",
+      "/?era=1913&view=3d&cam=12.3269,45.4279,15.70,52.0,10.0"
+    ],
+    "closeViews": [
+      {
+        "bridge": "giudecca-ponte-longo",
+        "path": "/?era=1913&view=3d&cam=12.32901,45.425826,18.00,0.0,0.0"
+      },
+      {
+        "bridge": "giudecca-ponte-longo",
+        "path": "/?era=1913&view=3d&cam=12.32901,45.42575,18.00,60.0,0.0"
+      },
+      {
+        "bridge": "giudecca-ponte-longo",
+        "path": "/?era=1913&view=3d&cam=12.32901,45.425826,18.00,50.0,160.0"
+      }
+    ],
+    "checks": {
+      "decksMeetQuays": true,
+      "archesOverWater": true,
+      "floatingOrDoubled": 0
+    },
+    "errors": 0,
+    "note": "Screenshots kept in the system temp folder, not in the repository. The district cameras show the bridges small; the close views (zoom 18, the app's limit) show each sampled deck landing on both quays, its arch over water and no bridge over land or drawn twice."
+  },
+  "sources": [
+    "research/notes/city/bridges-1729-1997.md",
+    "research/data/period-city/bridges-1729-1997/giudecca.json",
+    "research/directory/datasets/bridges-1729-1997-castello-giudecca.json",
+    "research/directory/sources/bridges-1729-1997-castello-giudecca.json",
+    "research/directory/gaps/bridges-1729-1997-castello-giudecca.json",
+    "research/data/period-city/bridges-1729-1997-sheet-checks/giudecca.json",
+    "research/notes/districts/arsenale-crossings.md",
+    "scripts/surveys/control-points.csv",
+    "https://www.loc.gov/item/2006629148/",
+    "https://tile.loc.gov/image-services/iiif/service:gmd:gmd6:g6714:g6714v:ct001653/info.json",
+    "https://iiif.digitalcommonwealth.org/iiif/2/commonwealth:ht250964g/info.json",
+    "https://iiif.digitalcommonwealth.org/iiif/2/commonwealth:0g359h94w/info.json",
+    "https://tile.loc.gov/image-services/iiif/service:gmd:gmd6:g6714:g6714v:ct000630/info.json",
+    "https://maps.lib.utexas.edu/maps/historical/venezia_italy_1913.jpg",
+    "https://wms.pcn.minambiente.it/ogc?map=/ms_ogc/WMS_v1.3/raster/ortofoto_bn_94.map&service=WMS&request=GetCapabilities",
+    "https://doi.org/10.5281/zenodo.16761169",
+    "https://www.conoscerevenezia.it/?p=118890",
+    "https://sezione-storica.insula.it/interventi/ponte-dei-lavraneri/"
+  ],
+  "reviewedObjects": {
+    "research/data/period-city/bridges-1729-1997/giudecca.json": "5864ba4ff5db5220d0e05374aad700665aac7be0",
+    "research/data/period-city/bridges-1729-1997-sheet-checks/giudecca.json": "6db9486afa0fc5663bf8a39591b27ad052ea71b8",
+    "research/notes/city/bridges-1729-1997.md": "ae8af87edecff63b431412dbe44ff6cf36553c43",
+    "src/bridges-period.js": "d60574cc04e82c00cc2b3d90307f475ae38947c7",
+    "test/bridges-period.test.js": "f757ca7271e28b7c1b4151b5fc8ddae2f84516b0",
+    "src/ground-relief.js": "752b74e8e386ccbb83f9bcd030992ab477f47f44",
+    "src/city-style.js": "c6ebaf81c54dcbf9eb299625fb60a7b495cc4e18",
+    "research/directory/datasets/bridges-1729-1997-castello-giudecca.json": "4b1210f0b43fdf1edec4241cade296a1ab1a54de",
+    "research/directory/sources/bridges-1729-1997-castello-giudecca.json": "21df04f1805d9554b9bbcff60d5687629d55c29f",
+    "research/directory/gaps/bridges-1729-1997-castello-giudecca.json": "50a5f88febb536636ea6bb684fda487a399039d3",
+    "research/notes/districts/arsenale-crossings.md": "57e6994e328a449afadb67e86df36f55952e6201",
+    "research/data/period-city/events.json": "6cddf5b9796a9832d392b2bbd74cf83d7a0692f4",
+    "scripts/surveys/control-points.csv": "813c2fa4445087a3f9caafd981beaae808c7d954"
+  },
+  "registryEntry": {
+    "status": "passed",
+    "reviewer": "Independent bridge recheck · Giudecca",
+    "date": "2026-12-12",
+    "note": {
+      "en": "The Giudecca's ordinary bridges in 1913 pass the re-check of the fixed features: 0 of 9 re-checked attributes fail. The earlier failure, the Priuli's first date, is fixed. Holds, counts, restricted wording and the visual pass are clean. After the second review round (AGENTS.md allows two), the coordinator checked the builder's fixes in 9b5e20c38 against the reviewer's specification of each remaining failure and found them applied as specified. The area–edition had passed; its remaining failures are fixed.",
+      "it": "I ponti comuni della Giudecca nel 1913 superano la riverifica degli elementi corretti: nessuno dei 9 attributi riverificati è errato. La mancanza precedente, la prima data del ponte Priuli, è corretta. Sospensioni, conteggi, formulazione riservata e verifica visiva sono corretti. Dopo il secondo giro di revisione (AGENTS.md ne consente due), il coordinamento ha verificato le correzioni in 9b5e20c38 sull'indicazione del revisore per ciascun errore rimasto e le ha trovate applicate come indicato. La combinazione area–edizione era già superata; gli errori rimasti sono corretti."
+    },
+    "record": "/reviews/district-audits/giudecca-1913-independent-recheck-2026-12-11-bridges.json"
+  },
+  "rechecks": [
+    {
+      "run": "castello-giudecca-bridges-fix-recheck@5fa45d07a96e78db97bf19c4dfc6a0792e9b4af3",
+      "date": "2026-12-12",
+      "reviewer": "Independent bridge recheck · Giudecca",
+      "reviewedHead": "5fa45d07a96e78db97bf19c4dfc6a0792e9b4af3",
+      "previousHead": "36a7b10a072814fd6b44f1dd50e121fb615b6e37",
+      "baseRecords": "79544597af24d5a41b2d3a6b085fef1c04b3ef6d",
+      "scope": "The features changed since the earlier review (36a7b10a0): the 18 bridges, the new Palada hold, the reworded hold notes, the parapet forms, the Ponte del Paludo's 1913 hold and the restricted wording. The earlier sample stands.",
+      "method": {
+        "en": "A re-check of the fixed features only, by a Claude agent (claude-opus-5-5) that built none of the bridge layer and signed none of its records, on branch review/bridges-castello-giudecca-recheck from the earlier records (79544597a), reading the data at the PR head 5fa45d07a of origin/bridges-c1729-1997 in a detached worktree. The earlier sample stands; no fresh sample was drawn. Re-checked the 18 bridges the fixes changed in every edition each is drawn in, the new Palada hold, three of the 15 hold notes whose wording changed (Minich, Corte Nova, Sant'Eufemia private), the parapet rule by script over every stone form of both files and the sources of its exceptions, the Ponte del Paludo hold, the restricted wording and the counts through src/bridges-period.js. Read Ughi's plan at full resolution through the Library of Congress IIIF service (ct001653, 0.20 m/px), with a distance-weighted affine fit to the c1729 control points in scripts/surveys/control-points.csv and the basemap water and bridges overlaid, matching each crossing by its canals and quays; read the EPFL 1808 vectors on the full release (downloaded, SHA-256 checked against public/cadastre/source.json) on 1 m grids and as cover shares of each outline; read Paoletti's vol. II (p. 193 and title page), Carlevarijs' plate 63, Canaletto's 1732 view and the cited Conoscere Venezia pages; checked the 1913 dated ground with scripts/shore-tiles.mjs datedGround. Built the app, served it with vite preview on 127.0.0.1 and drove Playwright's headless Chromium (SwiftShader, 1280 × 800) to overhead and oblique close views of the Penini, Priuli and San Provolo in c. 1729 and 1913, and of the riva at the Veneta Marina, logging console errors. A changed bridge counts 9 attributes in each edition that draws it, or should; a changed bridge not drawn in an edition whose seen value or hold changed there counts 1 (date with presence). Ran npm test.",
+        "it": "Una riverifica dei soli elementi corretti, svolta da un agente Claude (claude-opus-5-5) che non ha prodotto alcuna parte dello strato dei ponti né firmato alcuno dei suoi registri, sul ramo review/bridges-castello-giudecca-recheck dai registri precedenti (79544597a), leggendo i dati alla testa della PR 5fa45d07a di origin/bridges-c1729-1997 in un worktree separato. Il campione precedente resta valido; non è stato estratto un nuovo campione. Riverificati i 18 ponti cambiati dalle correzioni in ogni edizione che li disegna, la nuova sospensione della Palada, tre delle 15 note di sospensione riformulate (Minich, Corte Nova, privato di Sant'Eufemia), la regola dei parapetti con uno script su ogni forma in pietra dei due file e le fonti delle sue eccezioni, la sospensione del ponte del Paludo, la formulazione riservata e i conteggi tramite src/bridges-period.js. Letta la pianta di Ughi a piena risoluzione tramite il servizio IIIF della Library of Congress (ct001653, 0,20 m/px), con una trasformazione affine pesata sulla distanza dai punti di controllo c1729 di scripts/surveys/control-points.csv e con acqua e ponti della mappa di base sovrapposti, riconoscendo ogni passaggio dai suoi rii e dalle sue rive; letti i vettori EPFL del 1808 sulla pubblicazione completa (scaricata, SHA-256 confrontato con public/cadastre/source.json) su griglie di 1 m e come quote di copertura di ogni sagoma; letti il vol. II di Paoletti (p. 193 e frontespizio), la tavola 63 di Carlevarijs, la veduta di Canaletto del 1732 e le pagine citate di Conoscere Venezia; verificato il terreno datato del 1913 con datedGround di scripts/shore-tiles.mjs. Compilata l’applicazione, servita con vite preview su 127.0.0.1 e guidato Chromium headless di Playwright (SwiftShader, 1280 × 800) a viste ravvicinate dall’alto e oblique dei ponti dei Penini, Priuli e San Provolo nel 1729 circa e nel 1913, e della riva alla Veneta Marina, registrando gli errori di console. Un ponte cambiato conta 9 attributi in ogni edizione che lo disegna, o dovrebbe; un ponte cambiato non disegnato in un’edizione in cui il suo valore seen o la sua sospensione è cambiato conta 1 attributo (data con la presenza). Eseguito npm test."
+      },
+      "checked": {
+        "attributes": 9,
+        "attributesFailed": 0,
+        "failureRate": 0.0,
+        "threshold": 2,
+        "bridges": [
+          {
+            "id": "giudecca-ponte-priuli-giudecca",
+            "drawn": true,
+            "attributes": 9,
+            "evidence": "Ughi draws a bar across the Rio de San Biagio at its junction with the Rio de le Convertite, from the open ground on the west bank to the south fondamenta. The earlier failure is fixed: first c. 1729 (by, B), seen.c1729 true, the hold removed, position B, stone without parapets to 1850 and rails from 1850.",
+            "italianMatchesEnglish": true,
+            "result": "pass"
+          }
+        ],
+        "holds": [],
+        "holdNotesSpotChecked": [
+          {
+            "id": "giudecca-ponte-privato-de-sant-eufemia",
+            "result": "pass",
+            "note": "Only the sentence-initial capital changed; editions 1846–1913, the English and the Italian agree with the entry."
+          }
+        ],
+        "parapetRule": {
+          "stoneForms": 23,
+          "followRule": 23,
+          "departures": [],
+          "note": "Every stone form was tested against the rule (none for a span ending by 1850, rails for one starting from 1850). The run changed the forms of 110 bridges (95 in Castello, 15 on the Giudecca), now 198 forms."
+        },
+        "counts": {
+          "byEdition": {
+            "c1729": 9,
+            "1846": 9,
+            "c1863": 9,
+            "c1886": 9,
+            "1913": 10,
+            "1997": 18
+          },
+          "entries": 18,
+          "holds": 6,
+          "agrees": true,
+          "note": "Recounted through standsIn and periodBridgeYears in src/bridges-period.js; equal to the note's counts table and the dataset summary. The gap entry's 24 not-confirmed crossings in 1846–1913 also agree."
+        },
+        "restricted": {
+          "result": "pass",
+          "note": "The gap entry bridges-castello-napoleonic-originals no longer names the crossings; it and the restricted dataset summary give only that three of ten checked crossings disagree with the 1808 vectors. Neither area file names an ASVe sheet or carries a reading from one (the only \"sheets\" are Ughi's paper sheets at the Arsenale gate), and no file under src/ imports the sheet checks; src/bridges-period.js imports only the seven area files."
+        },
+        "italian": "Every re-checked reading, grade reason and hold note says the same in Italian as in English."
+      },
+      "resolved": [
+        {
+          "feature": "giudecca-ponte-priuli-giudecca (date (first) · presence)",
+          "result": "fixed"
+        }
+      ],
+      "failures": [],
+      "observations": [
+        {
+          "feature": "giudecca-ponte-sul-rio-de-sacca-fisola (seen.c1729)",
+          "blocking": false,
+          "en": "Ughi's decorative cartouche covers this site, so the plan shows nothing here, neither crossing nor water. seen.c1729 false reads as \"the plan shows no crossing\"; null or \"unclear\" would be exact. The crossing is rightly not drawn before 1996.",
+          "it": "Il cartiglio decorativo di Ughi copre questo luogo, per cui la pianta qui non mostra nulla, né passaggio né acqua. seen.c1729 false si legge come «la pianta non mostra alcun passaggio»; null o «unclear» sarebbe esatto. Il passaggio giustamente non è disegnato prima del 1996."
+        },
+        {
+          "feature": "earlier observations",
+          "blocking": false,
+          "en": "The earlier observations are settled as follows. Parapets: the rule is applied (see checked.parapetRule). Position grades: the note's table now says one grade per bridge from its best reading, carried forward on the same outline. Inferno, Purgatorio and Porta Monumentale: the first two are drawn from c. 1729; the third is dated by 1839 (see the failures). Lower-case hold notes: fixed. Restricted gap wording: fixed. Rio della Palada: held. The other earlier observations stand as recorded.",
+          "it": "Le osservazioni precedenti sono risolte così. Parapetti: la regola è applicata (vedi checked.parapetRule). Gradi di posizione: la tabella della nota ora dice un solo grado per ponte, dalla sua lettura migliore, mantenuto sulla stessa sagoma. Inferno, Purgatorio e Porta Monumentale: i primi due sono disegnati dal 1729 circa; il terzo è datato entro il 1839 (vedi le mancanze). Note delle sospensioni in minuscolo: corrette. Formulazione riservata della lacuna: corretta. Rio della Palada: sospeso. Le altre osservazioni precedenti restano come registrate."
+        }
+      ],
+      "visual": {
+        "browser": "Playwright Chromium headless shell 1.65.1, --enable-unsafe-swiftshader --use-angle=swiftshader",
+        "viewport": {
+          "width": 1280,
+          "height": 800
+        },
+        "server": "npm run build at 5fa45d07a, then vite preview on 127.0.0.1",
+        "closeViews": [
+          "/?era=c1729&view=3d&cam=12.348888,45.43487,18.00,0.0,0.0",
+          "/?era=c1729&view=3d&cam=12.348888,45.43487,18.00,45.0,0.0",
+          "/?era=c1729&view=3d&cam=12.319673,45.426737,18.00,0.0,0.0",
+          "/?era=c1729&view=3d&cam=12.319673,45.426737,18.00,45.0,0.0",
+          "/?era=c1729&view=3d&cam=12.342166,45.434953,18.00,0.0,0.0",
+          "/?era=c1729&view=3d&cam=12.342166,45.434953,18.00,45.0,0.0",
+          "/?era=1913&view=3d&cam=12.348888,45.43487,18.00,0.0,0.0",
+          "/?era=1913&view=3d&cam=12.348888,45.43487,18.00,45.0,0.0",
+          "/?era=1913&view=3d&cam=12.319673,45.426737,18.00,0.0,0.0",
+          "/?era=1913&view=3d&cam=12.319673,45.426737,18.00,45.0,0.0",
+          "/?era=1913&view=3d&cam=12.342166,45.434953,18.00,0.0,0.0",
+          "/?era=1913&view=3d&cam=12.342166,45.434953,18.00,45.0,0.0",
+          "/?era=c1729&view=3d&cam=12.35000,45.43230,17.60,0.0,0.0",
+          "/?era=1913&view=3d&cam=12.35000,45.43230,17.60,0.0,0.0"
+        ],
+        "checks": {
+          "decksMeetQuays": true,
+          "archesOverWater": true,
+          "floatingOrDoubled": 0
+        },
+        "errors": 0,
+        "note": "Screenshots kept in the system temp folder, not in the repository. Overhead at zoom 18, the Penini, the Storto and the Inferno each land on both quays of their canals in c. 1729 and 1913; the Priuli lands on the open ground west of the Rio de San Biagio and the south quay; San Provolo shows no rails in c. 1729 and rails in 1913. No deck is over land, floating or drawn twice. No console errors in 14 views."
+      },
+      "sources": [
+        "research/notes/city/bridges-1729-1997.md",
+        "research/data/period-city/bridges-1729-1997/castello.json",
+        "research/data/period-city/bridges-1729-1997/giudecca.json",
+        "research/directory/gaps/bridges-1729-1997-castello-giudecca.json",
+        "research/directory/datasets/bridges-1729-1997-castello-giudecca.json",
+        "research/notes/districts/arsenale-crossings.md",
+        "research/data/period-city/events.json",
+        "scripts/surveys/control-points.csv",
+        "scripts/shore-tiles.mjs",
+        "src/bridges-period.js",
+        "public/cadastre/source.json",
+        "https://tile.loc.gov/image-services/iiif/service:gmd:gmd6:g6714:g6714v:ct001653/info.json",
+        "https://raw.githubusercontent.com/epfl-timemachine/venice-1808-landregister/15dafe2f9d72bbcc4b6bec59f54ea1b95fa5c717/venice_1808_landregister_geometries.geojson",
+        "https://archive.org/download/ilfioredivenezia02paol_0/page/n276.jpg",
+        "https://archive.org/download/ilfioredivenezia02paol_0/page/n6.jpg",
+        "https://archive.org/details/gri_33125008240109/page/n132/mode/1up",
+        "https://commons.wikimedia.org/wiki/File:View_of_the_entrance_to_the_Arsenal_by_Canaletto,_1732.jpg",
+        "https://www.conoscerevenezia.it/?p=118890",
+        "https://www.conoscerevenezia.it/?p=36488",
+        "https://www.conoscerevenezia.it/?p=36547",
+        "https://www.conoscerevenezia.it/?p=36557",
+        "https://www.conoscerevenezia.it/?p=36418"
+      ],
+      "note": {
+        "en": "The Giudecca's ordinary bridges in 1913 pass the re-check of the fixed features: 0 of 9 re-checked attributes fail. The earlier failure, the Priuli's first date, is fixed. Holds, counts, restricted wording and the visual pass are clean.",
+        "it": "I ponti comuni della Giudecca nel 1913 superano la riverifica degli elementi corretti: nessuno dei 9 attributi riverificati è errato. La mancanza precedente, la prima data del ponte Priuli, è corretta. Sospensioni, conteggi, formulazione riservata e verifica visiva sono corretti."
+      }
+    }
+  ],
+  "coordinatorDecision": {
+    "date": "2026-12-12",
+    "reviewStatusBefore": "passed",
+    "fixedIn": [
+      "9b5e20c38"
+    ],
+    "note": {
+      "en": "After the second review round (AGENTS.md allows two), the coordinator checked the builder's fixes in 9b5e20c38 against the reviewer's specification of each remaining failure and found them applied as specified. The area–edition had passed; its remaining failures are fixed.",
+      "it": "Dopo il secondo giro di revisione (AGENTS.md ne consente due), il coordinamento ha verificato le correzioni in 9b5e20c38 sull'indicazione del revisore per ciascun errore rimasto e le ha trovate applicate come indicato. La combinazione area–edizione era già superata; gli errori rimasti sono corretti."
+    }
+  }
+}

@@ -1,0 +1,154 @@
+{
+  "$comment": "Restricted (public: false): checks of crossings in Castello against the ASVe cadastral sheets, for the bridge layer described in research/notes/city/bridges-1729-1997.md. Nothing read here enters a file the build ships.",
+  "area": "castello",
+  "status": "restricted",
+  "napoleonicOriginals": {
+    "record": "https://asve.arianna4.cloud/patrimonio/095a14f8-911d-4806-8d73-34601659f8cb",
+    "reachable": false,
+    "note": {
+      "en": "The original Napoleonic sheets of 1807–1816 (Censo stabile, Mappe napoleoniche) can be seen only on the archive's reading-room terminals, so the 1808 bridge positions were checked instead against the Austrian sheets, which the archive describes as updated copies of the Napoleonic plans (1838–1846).",
+      "it": "I fogli napoleonici originali del 1807–1816 (Censo stabile, Mappe napoleoniche) sono consultabili solo dalle postazioni della sala di studio, per cui le posizioni dei ponti del 1808 sono state verificate invece sulle mappe austriache, che l’archivio descrive come copie aggiornate delle mappe napoleoniche (1838–1846)."
+    }
+  },
+  "sheets": [
+    {
+      "archiveId": "ASVE_MA_003240",
+      "title": "Austrian cadastre, Castello sheet VI",
+      "record": "https://asve.arianna4.cloud/patrimonio/cc518569-ee76-45aa-9ffe-e56f566b7ecd",
+      "dateRange": [
+        1838,
+        1846
+      ],
+      "read": {
+        "en": "The archive's IIIF overview and three detail regions (the Riva from the Rio del Vin to the Rio de la Pietà, San Zaccaria to Sant'Antonin, and Sant'Antonin to San Martin), inspected privately on 11 December 2026. Bridges are drawn as stippled decks across the canals.",
+        "it": "La vista d’insieme IIIF dell’archivio e tre regioni di dettaglio (la riva dal rio del Vin al rio de la Pietà, da San Zaccaria a Sant’Antonin e da Sant’Antonin a San Martin), esaminate privatamente l’11 dicembre 2026. I ponti sono disegnati come impalcati punteggiati attraverso i rii."
+      }
+    }
+  ],
+  "checks": [
+    {
+      "bridge": "castello-ponte-del-vin",
+      "feature": 4528818612,
+      "sheet": "ASVE_MA_003240",
+      "sheetShows": "bridge",
+      "epfl1808": "street over water",
+      "agrees": true,
+      "note": {
+        "en": "A bridge across the mouth of the Rio del Vin on the Riva, as the 1808 vectors map it.",
+        "it": "Un ponte attraverso la bocca del rio del Vin sulla riva, come lo mappano i vettori del 1808."
+      }
+    },
+    {
+      "bridge": "castello-ponte-de-la-pieta",
+      "feature": 5557916902,
+      "sheet": "ASVE_MA_003240",
+      "sheetShows": "bridge",
+      "epfl1808": "street over water",
+      "agrees": true,
+      "note": {
+        "en": "A bridge across the mouth of the Rio dei Greci on the Riva, as the 1808 vectors map it.",
+        "it": "Un ponte attraverso la bocca del rio dei Greci sulla riva, come lo mappano i vettori del 1808."
+      }
+    },
+    {
+      "bridge": "castello-ponte-del-sepolcro",
+      "feature": 5557921322,
+      "sheet": "ASVE_MA_003240",
+      "sheetShows": "bridge",
+      "epfl1808": "street over water",
+      "agrees": true,
+      "note": {
+        "en": "A bridge across the mouth of the Rio de la Pietà on the Riva, as the 1808 vectors map it.",
+        "it": "Un ponte attraverso la bocca del rio de la Pietà sulla riva, come lo mappano i vettori del 1808."
+      }
+    },
+    {
+      "bridge": "castello-ponte-dei-greci",
+      "feature": 5558306072,
+      "sheet": "ASVE_MA_003240",
+      "sheetShows": "bridge",
+      "epfl1808": "street over water",
+      "agrees": true,
+      "note": {
+        "en": "A bridge at the north end of the Rio dei Greci, where the Fondamenta dell'Osmarin meets the Calle della Madonna, as the 1808 vectors map it.",
+        "it": "Un ponte all’estremità nord del rio dei Greci, dove la fondamenta dell’Osmarin incontra la calle della Madonna, come lo mappano i vettori del 1808."
+      }
+    },
+    {
+      "bridge": "castello-ponte-de-sant-antonin",
+      "feature": 5558307542,
+      "sheet": "ASVE_MA_003240",
+      "sheetShows": "bridge",
+      "epfl1808": "street over water",
+      "agrees": true,
+      "note": {
+        "en": "A bridge into the Campo di Sant'Antonin, as the 1808 vectors map it.",
+        "it": "Un ponte verso il campo di Sant’Antonin, come lo mappano i vettori del 1808."
+      }
+    },
+    {
+      "bridge": "castello-ponte-erizzo",
+      "feature": 5560238192,
+      "sheet": "ASVE_MA_003240",
+      "sheetShows": "bridge",
+      "epfl1808": "street over water",
+      "agrees": true,
+      "note": {
+        "en": "A bridge at the Calle Erizzo over the Rio de la Ca' di Dio, as the 1808 vectors map it.",
+        "it": "Un ponte alla calle Erizzo sul rio de la Ca’ di Dio, come lo mappano i vettori del 1808."
+      }
+    },
+    {
+      "bridge": "castello-ponte-de-san-provolo",
+      "feature": 5563498822,
+      "sheet": "ASVE_MA_003240",
+      "sheetShows": "bridge",
+      "epfl1808": "no street over water",
+      "agrees": false,
+      "note": {
+        "en": "The sheet draws a bridge over the Rio del Vin at the Campiello di San Provolo, where the 1808 vectors map buildings and water but no street across. The layer dates this crossing from Ughi, so the difference changes nothing; it shows the vectors missing a bridge, as their authors warn.",
+        "it": "Il foglio disegna un ponte sul rio del Vin al campiello di San Provolo, dove i vettori del 1808 mappano edifici e acqua ma nessuna strada di attraversamento. Lo strato data il passaggio da Ughi, per cui la differenza non cambia nulla; mostra che i vettori mancano un ponte, come avvertono i loro autori."
+      }
+    },
+    {
+      "bridge": "castello-ponte-de-l-arco-san-martin",
+      "feature": 5560340212,
+      "sheet": "ASVE_MA_003240",
+      "sheetShows": "bridge",
+      "epfl1808": "no street over water",
+      "agrees": false,
+      "note": {
+        "en": "The sheet draws a bridge over the Rio de San Martin at the Calle dell'Arco, which it also names Calle del Ponte dell'Arco, where the 1808 vectors map only water. The open sources date this crossing only from its iron rebuilding of 1868, so the public layer holds it in 1846 and c. 1863; this reading would support drawing it from 1846 once the archive clears the sheets.",
+        "it": "Il foglio disegna un ponte sul rio de San Martin alla calle dell’Arco, che chiama anche calle del Ponte dell’Arco, dove i vettori del 1808 mappano solo acqua. Le fonti aperte datano il passaggio solo dalla ricostruzione in ferro del 1868, per cui lo strato pubblico lo tiene sospeso nel 1846 e nel 1863 circa; questa lettura sosterrebbe il disegno dal 1846 una volta che l’archivio autorizzi i fogli."
+      }
+    },
+    {
+      "bridge": "castello-ponte-storto-san-martin",
+      "feature": 5560140332,
+      "sheet": "ASVE_MA_003240",
+      "sheetShows": "bridge",
+      "epfl1808": "no street over water",
+      "agrees": false,
+      "note": {
+        "en": "The sheet draws a bridge into the Campo San Martino over the Rio de San Martin, where the 1808 vectors map only water. The public layer dates this crossing from Ughi's plan of c. 1729 and carries it through 1808 to its cast-iron rebuilding of 1852; this reading agrees with that.",
+        "it": "Il foglio disegna un ponte verso il campo San Martino sul rio de San Martin, dove i vettori del 1808 mappano solo acqua. Lo strato pubblico data il passaggio dalla pianta di Ughi del 1729 circa e lo mantiene oltre il 1808 fino alla ricostruzione in ghisa del 1852; questa lettura concorda."
+      }
+    },
+    {
+      "bridge": "castello-ponti-del-rio-de-sant-antonin",
+      "feature": null,
+      "sheet": "ASVE_MA_003240",
+      "sheetShows": "street over the filled canal",
+      "epfl1808": "street",
+      "agrees": true,
+      "note": {
+        "en": "The sheet draws the Salizzada Sant'Antonin and the Salizzada del Pignater as streets, as the 1808 vectors do, so the crossings Ughi draws on this canal were gone before both surveys.",
+        "it": "Il foglio disegna la salizzada Sant’Antonin e la salizzada del Pignater come strade, come i vettori del 1808, per cui gli attraversamenti che Ughi disegna su questo rio non esistevano più al tempo di entrambi i rilievi."
+      }
+    }
+  ],
+  "unchecked": {
+    "en": "The other Castello crossings dated from the 1808 vectors were not checked on a sheet in this pass. Castello sheets I–X and the assembly sheet are catalogued in research/notes/city/austrian-cadastre-sheets.csv.",
+    "it": "Gli altri attraversamenti di Castello datati dai vettori del 1808 non sono stati verificati su un foglio in questa fase. I fogli I–X di Castello e il quadro d’unione sono catalogati in research/notes/city/austrian-cadastre-sheets.csv."
+  }
+}

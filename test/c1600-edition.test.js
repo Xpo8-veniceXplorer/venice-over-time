@@ -453,7 +453,7 @@ test('job G: San Nicolò in c. 1600 keeps its ranges clear of the basilica, draw
   // San Lazzaro's note no longer reads Corner as giving the island in 1182.
   assert.doesNotMatch(islandCoverage('minor-islands', 'c1600').note.en, /1182/)
   // San Giorgio has a c. 1600 note of its own.
-  assert.match(featureEvidence('c1600', 'san-giorgio-maggiore').note.en, /^In 1600 the island holds/)
+  assert.match(featureEvidence('c1600', 'san-giorgio-maggiore').note.en, /^In 1600 Palladio’s church of 1565 stands without its façade/)
 })
 
 test('the c. 1600 cards of the San Marco and Castello review read as the evidence allows', () => {

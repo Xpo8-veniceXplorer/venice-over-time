@@ -264,8 +264,8 @@ export const sites = {
   'san-giorgio-maggiore': civil('san-marco', [
     form(0, 'proxy', 'Modern proxy for the earlier complex', 'Sagome moderne per il complesso precedente', 'CDDDDC', ['1500', 'giorgio-palladio-church']),
     { ...form(0.5, 'proxy', 'Schematic church and monastery massing', 'Volumi schematici della chiesa e del monastero', 'CCDDDC', [], 1), note: bi(
-      'In 1600 the island holds Palladio’s church of 1565, without the façade of 1607–11, whose strip is a site locator (san-giorgio-maggiore-facade-c1600), and the monastery, on modern outlines carried back from c. 1729, so heights, roofs and appearance stay schematic. The bell tower is a placeholder for the earlier tower, which fell in 1774 (Levi).',
-      'Nel 1600 l’isola comprende la chiesa di Palladio del 1565, senza la facciata del 1607–11, la cui fascia è un localizzatore di sito (san-giorgio-maggiore-facade-c1600), e il monastero, su sagome moderne riportate dal 1729 circa, perciò altezze, coperture e aspetto restano schematici. Il campanile è un segnaposto per la torre precedente, crollata nel 1774 (Levi).') },
+      'In 1600 Palladio’s church of 1565 stands without its façade of 1607–11, which a site locator marks. Church and monastery are modern outlines carried back from c. 1729, and the tower stands in for the earlier one, which fell in 1774 (Levi).',
+      'Nel 1600 la chiesa di Palladio del 1565 sta senza la facciata del 1607–11, segnata da un localizzatore di sito. Chiesa e monastero sono sagome moderne riportate dal 1729 circa, e il campanile sostituisce quello precedente, crollato nel 1774 (Levi).') },
     { ...form(1, 'proxy', 'Schematic church and monastery massing', 'Volumi schematici della chiesa e del monastero', 'CCDDDC'), note: giorgioEarlier },
     { ...form(6, 'present', 'Palladian church, monastery and bell tower', 'Chiesa palladiana, monastero e campanile', 'CCCCCC',
       ['1997', 'san-giorgio-bon-1997', 'mase-orthophoto-1994-1998']), note: giorgio1997 },
