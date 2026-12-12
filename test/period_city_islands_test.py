@@ -58,9 +58,10 @@ class DatedInput(unittest.TestCase):
             self.assertNotIn('blockGroups', entries[era], era)
             self.assertTrue(1 <= len(entries[era]['keep']) <= 4, era)
             # The canal dug through Santa Caterina's island in 1927 is land until then; in 1500 a locator marks San
-            # Martino's undescribed church.
+            # Martino's undescribed church; the base map's pond on Torcello's baptistery site is ground before 1997.
             self.assertEqual([(item['id'], item['kind']) for item in entries[era]['surfaces']],
-                             [('mazzorbo-canal-before-1927', 'land')] + ([('san-martino-before-rebuilding', 'site-locator')] if era == '1500' else []))
+                             [('mazzorbo-canal-before-1927', 'land')] + ([('san-martino-before-rebuilding', 'site-locator')] if era == '1500' else [])
+                             + [('torcello-baptistery-site', 'land')])
         self.assertNotIn('surfaces', entries['1997'])
         # De Carlo's housing on Mazzorbo, built 1986–1995, stands in 1997 and in no earlier edition.
         housing = islands.project(Point(12.4106, 45.4869)).buffer(40)

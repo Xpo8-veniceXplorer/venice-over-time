@@ -177,22 +177,21 @@
   {
     "id": "c1600-torcello-baptistery-water",
     "areaEditions": [
-      "burano-torcello/1500",
-      "burano-torcello/c1600",
-      "burano-torcello/c1729"
+      "burano-torcello/1997"
     ],
     "status": "source",
     "text": {
-      "en": "The modern base map classes the excavated baptistery site in front of the Torcello cathedral (OpenStreetMap way 1563057420) as a lake, so every edition before Today draws it as kerbed water. The independent review of c. 1600 found it; c. 1729 and 1500 show the same water, and no source gives open water there in any of them.",
-      "it": "La base moderna classifica come lago il sito scavato del battistero davanti alla cattedrale di Torcello (elemento OpenStreetMap 1563057420), perciò ogni edizione anteriore a Oggi lo disegna come acqua bordata. La revisione indipendente del 1600 circa lo ha rilevato; il 1729 circa e il 1500 mostrano la stessa acqua, e nessuna fonte vi indica acqua libera in alcuna di esse."
+      "en": "The modern base map classes the excavated baptistery site in front of the Torcello cathedral as a lake (OpenStreetMap way 1563057420, water since its first version of 28 September 2026). From 1500 to 1913 the Burano–Torcello input draws ground over it (surface torcello-baptistery-site), and c. 1600 takes that ground from c. 1729: no source gives open water there in those editions. 1997 keeps the water. On the national orthophoto, dated August 1996 at Torcello, the pond’s outline is darker than 91% of the frame around it, as water would be, but at about 1 m per pixel water cannot be told from the cathedral’s shadow, and when the excavated remains first held water is not recorded.",
+      "it": "La base moderna classifica come lago il sito scavato del battistero davanti alla cattedrale di Torcello (elemento OpenStreetMap 1563057420, acqua dalla sua prima versione del 28 settembre 2026). Dal 1500 al 1913 il dato di Burano–Torcello vi disegna terra (superficie torcello-baptistery-site), e il 1600 circa prende quella terra dal 1729 circa: nessuna fonte vi dà acqua libera in quelle edizioni. Il 1997 mantiene l’acqua. Sull’ortofoto nazionale, datata agosto 1996 a Torcello, la sagoma dello stagno è più scura del 91% del riquadro attorno, come sarebbe l’acqua, ma a circa 1 m per pixel l’acqua non si distingue dall’ombra della cattedrale, e non è documentato quando i resti scavati cominciarono a contenere acqua."
     },
     "settle": {
-      "en": "Leave way 1563057420 out of the base water of every edition before Today, as the modern ponds are (src/giudecca-water.js), and re-bake the shore; the change belongs to all those editions, not to c. 1600 alone.",
-      "it": "Escludere l’elemento 1563057420 dall’acqua di base di ogni edizione anteriore a Oggi, come gli stagni moderni (src/giudecca-water.js), e ricuocere le rive; la modifica riguarda tutte quelle edizioni, non il solo 1600 circa."
+      "en": "A dated account or plan of the baptistery’s excavation that says when its remains were left open below the water table, or an original-scale frame of 1994–1999 in which water and shadow can be told apart.",
+      "it": "Un resoconto o una pianta datati dello scavo del battistero che dicano quando i resti furono lasciati aperti sotto il livello della falda, o un fotogramma in scala originale del 1994–1999 in cui acqua e ombra si distinguano."
     },
     "notes": [
       "research/notes/city/period-city-1600.md",
-      "research/notes/early/north.md"
+      "research/notes/early/north.md",
+      "research/notes/registers/islands-burano-torcello.md"
     ]
   },
   {
