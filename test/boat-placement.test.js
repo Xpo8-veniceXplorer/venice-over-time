@@ -2,7 +2,8 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import test from 'node:test'
 import {
-  boatRecordPath, buildingIndex, footprint, landingShelter, movesUnderWay, placeBoats, routeBoats, stations, toLngLat, waterClass,
+  boatRecordPath, buildingIndex, depthIndex, footprint, landingShelter, movesUnderWay, placeBoats, routeBoats, stations, toLngLat,
+  waterClass,
 } from '../scripts/boats.mjs'
 import { boatTriangles } from '../src/boat-forms.js'
 import { boatPose, boatRoute, routeHeading } from '../src/boat-motion.js'
@@ -374,16 +375,37 @@ test('a boat under way keeps to water at least as deep as it draws, 0.3 of its f
   assert.ok(ahead(routes.b) > 200, 'the barca does not cross the flat')
 })
 
-test('each pose keeps to water deep enough on the polygons, whatever the raster the route is searched on reads', () => {
-  // The raster reads the water deep throughout, but the polygons hold a flat 15 cm deep from 100 m to 200 m east.
+/** A rectangle of local metres as a surface's rings. */
+const square = ([x0, y0, x1, y1]) => [[[x0, y0], [x1, y0], [x1, y1], [x0, y1], [x0, y0]]]
+
+test('each pose keeps off water shallower than it draws, read exactly on the polygons in the order they are painted', () => {
+  // Open water 3 m deep, whatever the raster the route is searched on reads. A cargo boat 12 m long draws 0.18 m.
   const types = { cargo: { form: { ...drawn, hull: 'flat', lengthM: 12, beamM: 3, freeboardM: 0.6, speedKmh: 3 } } }
   const water = (x, y) => x >= -400 && x <= 400 && y >= -200 && y <= 200
-  const exactDepth = x => x >= 100 && x <= 200 ? 0.15 : 3
+  const sea = { rings: square([-400, -200, 400, 200]), water: true, depth: 3 }
   const boat = { id: 'c', type: 'cargo', x: 0, y: 0, bearing: 90, rule: 'under-way', water: 'open', area: 'castello', nudgedM: 0,
     length: 12, beam: 3 }
-  const { routes } = routeBoats({ types }, { water, depth: () => 3, exactDepth, blocked: () => false }, [boat])
+  const ahead = surfaces => {
+    const world = { water, depth: () => 3, soundings: depthIndex(surfaces), blocked: () => false }
+    return Math.max(...routeBoats({ types }, world, [boat]).routes.c.map(([x]) => x))
+  }
   // Turning at its end, the boat sweeps a circle as wide as its corners reach.
-  assert.ok(Math.max(...routes.c.map(([x]) => x)) + Math.hypot(6, 1.5) <= 100, 'the cargo boat runs onto the flat')
+  const turning = Math.hypot(6, 1.5)
+  // A flat 15 cm deep from 100 m to 200 m east.
+  assert.ok(ahead([sea, { rings: square([100, -200, 200, 200]), water: true, depth: 0.15 }]) + turning <= 100,
+    'the cargo boat runs onto the flat')
+  // A shoal 5 cm across, 15 cm deep, on its line between the points its outline and footprint are read at.
+  const shoal = { rings: square([100.2, 0.22, 100.25, 0.27]), water: true, depth: 0.15 }
+  assert.ok(ahead([sea, shoal]) + turning <= 100.2, 'the cargo boat runs over the shoal')
+  // The same shoal under a deeper channel painted after it is deep, and the boat runs on its full 300 m.
+  const channel = { rings: square([90, -10, 110, 10]), water: true, depth: 2 }
+  assert.ok(ahead([sea, shoal, channel]) > 290, 'the channel over the shoal is read shallow')
+})
+
+test('a route that doubles back on itself has no stations, as its heading folds where no halving reaches', () => {
+  const path = [[0, 0], [10, 0], [0, 0]]
+  const route = boatRoute(path, path.map(() => 0), { length: 11, speed: 1, start: path[0], heading: 0 })
+  assert.equal(stations(route, 0, route.total), undefined)
 })
 
 test('quotas add up to the target even where the mix’s shares add up to a little less than 1', () => {

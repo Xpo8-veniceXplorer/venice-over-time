@@ -191,10 +191,10 @@ export function movesUnderWay(record) {
  *   areaAt: (x: number, y: number) => string | undefined, nearestArea: (x: number, y: number) => string | undefined,
  *   shores: number[][][], exact?: (x: number, y: number) => boolean, deep?: (x: number, y: number) => boolean,
  *   yard?: (x: number, y: number) => boolean, bridges?: (x: number, y: number) => boolean,
- *   depth?: (x: number, y: number) => number, exactDepth?: (x: number, y: number) => number,
+ *   depth?: (x: number, y: number) => number, soundings?: ReturnType<typeof depthIndex>,
  *   buildings?: ReturnType<typeof buildingIndex>}} context Local metres throughout. `deep` is the water a keeled vessel
  *   under way can cross, by default all of it; `depth` is the water's depth at the working level for the routes' search,
- *   by default enough for any boat, and `exactDepth` the same read exactly for each pose; `yard` is a closed yard that
+ *   by default enough for any boat, and `soundings` the same read exactly for each pose; `yard` is a closed yard that
  *   holds only the vessels placed one by one; `bridges` is the part of `blocked` that a boat with neither masts nor
  *   funnels passes under; `buildings` are the edition's buildings, which no boat meets, even by a bridge.
  * @returns {{boats: {id: string, type: string, x: number, y: number, bearing: number, rule: string, water: string,
@@ -608,7 +608,7 @@ export function routeBoats(record, context, boats) {
  */
 function routeBoat(form, boat, context, fleet, claims, slack = walkSlack) {
   const { water, blocked, bridges = () => false, buildings = noBuildings, exact = water, deep = water, depth = () => Infinity,
-    exactDepth = depth, yard = () => false, zone = () => true } = context
+    soundings = noSoundings, yard = () => false, zone = () => true } = context
   const { length, beam } = boat
   const keel = keeled.includes(form.hull)
   // A boat keeps to water at least as deep as it draws at the working level; where the record gives no draught, it is
@@ -633,12 +633,12 @@ function routeBoat(form, boat, context, fleet, claims, slack = walkSlack) {
   const [astern, bow, starboard, port] = lowPlan
   const ways = astern === -bow && starboard === -port ? [0] : [0, 180]
   // Each pose the runtime gives the boat is read all round its outline as well, every tenth of a metre, so that no
-  // corner of a bank slips between the points of the half-metre grid; and on the depth of the water polygons.
-  const sounded = (x, y) => unclaimed(x, y) && exactDepth(x, y) >= draught
+  // corner of a bank slips between the points of the half-metre grid; and its plan meets no water shallower than it
+  // draws, read exactly on the water's polygons.
   const posed = ([x, y, bearing]) => {
     const at = planAt([x, y], bearing, lowPlan)
-    return everyEdgePoint([at.x, at.y], bearing, at.length, at.beam, (px, py) => sounded(px, py) && exact(px, py)) &&
-      holds([x, y], at, sounded, planAt([x, y], bearing, whole))
+    return everyEdgePoint([at.x, at.y], bearing, at.length, at.beam, (px, py) => unclaimed(px, py) && exact(px, py)) &&
+      !soundings.shallower(at, draught) && holds([x, y], at, unclaimed, planAt([x, y], bearing, whole))
   }
   // The route is walked with the boat a little larger all round, so that the runtime's poses, which look along a chord
   // over the boat's length rather than along each segment, keep clear as well; and as the box about its centre that
@@ -905,19 +905,24 @@ function spaced(from, to) {
  * heading looks along a chord whose ends run along the route, so between the distances where an end passes a vertex
  * the chord's ends move along straight segments and its heading turns one way only. The route is cut at those
  * distances, and each piece halved until its ends lie close enough: within a piece no heading lies outside its ends'.
+ * Where the chord folds back on itself, as on a route that doubles back, the heading jumps where no halving reaches,
+ * and the route has no stations.
  * @param {import('../src/boat-motion.js').BoatRoute} route @param {number} from @param {number} to
+ * @returns {number[] | undefined}
  */
 export function stations(route, from, to) {
   const turn = (a, b) => Math.abs(((routeHeading(route, b) - routeHeading(route, a)) / radians % 360 + 540) % 360 - 180)
   const distances = [from]
+  // Whether a piece could be halved into close enough stations.
   const halve = (a, b) => {
     if (b - a <= poseStep && turn(a, b) <= headingStep) return distances.push(b)
-    halve(a, (a + b) / 2)
-    halve((a + b) / 2, b)
+    const middle = (a + b) / 2
+    if (middle <= a || middle >= b) return false
+    return halve(a, middle) && halve(middle, b)
   }
   const cuts = route.along.flatMap(at => [at - route.window, at + route.window]).filter(at => at > from && at < to)
   const ends = [from, ...[...new Set(cuts)].sort((a, b) => a - b), to]
-  for (let k = 1; k < ends.length; k++) halve(ends[k - 1], ends[k])
+  for (let k = 1; k < ends.length; k++) if (!halve(ends[k - 1], ends[k])) return
   return distances
 }
 
@@ -964,9 +969,9 @@ function settle(path, b, length, test, ways) {
   const astern = ahead && trimEnd([...ahead].reverse(), ahead.length - 1 - b, length, test, ways)?.reverse()
   if (!astern) return
   const route = motion(astern, length)
-  if (route.total < shortestRoute) return
-  const poses = [...stations(route, 0, route.total).flatMap(distance => posesAt(route, distance, ways)),
-    ...turning(route, 1), ...turning(route, 0)]
+  const along = stations(route, 0, route.total)
+  if (route.total < shortestRoute || !along) return
+  const poses = [...along.flatMap(distance => posesAt(route, distance, ways)), ...turning(route, 1), ...turning(route, 0)]
   if (poses.every(test)) return { path: astern, poses }
 }
 
@@ -975,7 +980,9 @@ function trimEnd(path, b, length, test, ways) {
   const route = motion(path, length)
   const holdsAt = (on, distance) => posesAt(on, distance, ways).every(test)
   const from = route.along[b]
-  const failure = stations(route, from, route.total).find(distance => !holdsAt(route, distance))
+  const along = stations(route, from, route.total)
+  if (!along) return
+  const failure = along.find(distance => !holdsAt(route, distance))
   if (failure === from) return
   if (failure === undefined && turning(route, 1).every(test)) return path
   for (const end of spaced(from, failure ?? route.total).reverse().slice(1)) {
@@ -984,7 +991,7 @@ function trimEnd(path, b, length, test, ways) {
     const shorter = motion(cut, length)
     // Within half a boat of the new end the heading looks along a shorter chord.
     if (turning(shorter, 1).every(test) &&
-      stations(shorter, Math.max(from, end - shorter.window), end).every(distance => holdsAt(shorter, distance))) {
+      stations(shorter, Math.max(from, end - shorter.window), end)?.every(distance => holdsAt(shorter, distance))) {
       return cut
     }
   }
@@ -1247,13 +1254,106 @@ export function waterTest(id) {
 }
 
 /**
- * The depth of a block-group edition's water at a point at its working level, polygon by polygon: none on land, and
- * Infinity where the edition models no depth. A city edition models none. @param {string} id
+ * The depth of an edition's water at its working level, read exactly (depthIndex). A city edition models none.
+ * @param {string} id
  */
-export function waterDepth(id) {
-  if (!earlyEditions.includes(id)) return () => Infinity
-  const surfaceAt = earlySurfaceAt(id)
-  return (/** @type {number} */ x, /** @type {number} */ y) => surfaceAt(x, y)?.depth ?? 0
+export const waterSoundings = id => depthIndex(earlyEditions.includes(id) ? earlySurfaces(id) : [])
+
+/**
+ * Surfaces in paint order, each water or not with the depth of its water, filed by the 25 m cells their boxes meet:
+ * whether a rectangle {x, y, bearing, length, beam} meets water shallower than a draught over any area, the last
+ * surface painted at each point deciding it, so that deeper water painted over a flat is deep. The rectangle is cut,
+ * across its length, at every corner of a surface and every point where two edges cross inside it; between two cuts no
+ * edges cross, so each piece of each strip lies wholly on one surface, and one point at its middle tells which.
+ * @param {{rings: number[][][], water: boolean, depth: number}[]} surfaces
+ */
+export function depthIndex(surfaces) {
+  const filed = surfaces.map((surface, order) => {
+    const points = surface.rings.flat()
+    const xs = points.map(([x]) => x)
+    const ys = points.map(([, y]) => y)
+    const box = [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)]
+    return { ...surface, order, banded: bandedRings(surface.rings), box }
+  })
+  const cells = new Map()
+  const key = (/** @type {number} */ i, /** @type {number} */ j) => (i + 32768) * 65536 + j + 32768
+  for (const surface of filed) {
+    const [x0, y0, x1, y1] = surface.box
+    for (let i = Math.floor(x0 / 25); i <= Math.floor(x1 / 25); i++) {
+      for (let j = Math.floor(y0 / 25); j <= Math.floor(y1 / 25); j++) {
+        if (!cells.has(key(i, j))) cells.set(key(i, j), [])
+        cells.get(key(i, j)).push(surface)
+      }
+    }
+  }
+  return {
+    shallower: ({ x, y, bearing, length, beam }, draught) => {
+      const [ux, uy] = [Math.sin(bearing * radians), Math.cos(bearing * radians)]
+      const [half, side] = [length / 2, beam / 2]
+      const reach = Math.hypot(half, side)
+      const near = new Set()
+      for (let i = Math.floor((x - reach) / 25); i <= Math.floor((x + reach) / 25); i++) {
+        for (let j = Math.floor((y - reach) / 25); j <= Math.floor((y + reach) / 25); j++) {
+          for (const surface of cells.get(key(i, j)) ?? []) {
+            const { box } = surface
+            if (box[0] <= x + reach && box[2] >= x - reach && box[1] <= y + reach && box[3] >= y - reach) near.add(surface)
+          }
+        }
+      }
+      if (![...near].some(surface => surface.water && surface.depth < draught)) return false
+      const painted = [...near].sort((a, b) => b.order - a.order)
+      // The surfaces' edges near the rectangle, in its frame: s along it, t across it.
+      const frame = ([px, py]) => [(px - x) * ux + (py - y) * uy, (px - x) * uy - (py - y) * ux]
+      const edges = []
+      for (const { rings } of near) {
+        for (const ring of rings) {
+          for (let k = 1; k < ring.length; k++) {
+            const [a, b] = [frame(ring[k - 1]), frame(ring[k])]
+            if (Math.max(a[0], b[0]) < -half || Math.min(a[0], b[0]) > half) continue
+            if (Math.max(a[1], b[1]) < -side || Math.min(a[1], b[1]) > side) continue
+            edges.push([a, b])
+          }
+        }
+      }
+      const cuts = new Set([-half, half])
+      const cut = s => { if (s > -half && s < half) cuts.add(s) }
+      for (const [a, b] of edges) {
+        for (const [s, t] of [a, b]) if (Math.abs(t) <= side) cut(s)
+        for (const t of [-side, side]) if ((a[1] - t) * (b[1] - t) < 0) cut(a[0] + (b[0] - a[0]) * (t - a[1]) / (b[1] - a[1]))
+      }
+      for (let i = 0; i < edges.length; i++) {
+        for (let j = i + 1; j < edges.length; j++) {
+          const [[a, b], [c, d]] = [edges[i], edges[j]]
+          const denominator = (b[0] - a[0]) * (d[1] - c[1]) - (b[1] - a[1]) * (d[0] - c[0])
+          if (!denominator) continue
+          const u = ((c[0] - a[0]) * (d[1] - c[1]) - (c[1] - a[1]) * (d[0] - c[0])) / denominator
+          const v = ((c[0] - a[0]) * (b[1] - a[1]) - (c[1] - a[1]) * (b[0] - a[0])) / denominator
+          if (u >= 0 && u <= 1 && v >= 0 && v <= 1 && Math.abs(a[1] + (b[1] - a[1]) * u) <= side) cut(a[0] + (b[0] - a[0]) * u)
+        }
+      }
+      const strips = [...cuts].sort((a, b) => a - b)
+      for (let k = 1; k < strips.length; k++) {
+        if (strips[k] - strips[k - 1] < 1e-9) continue
+        const s = (strips[k - 1] + strips[k]) / 2
+        const across = [-side, side]
+        for (const [a, b] of edges) {
+          if ((a[0] - s) * (b[0] - s) >= 0) continue
+          const t = a[1] + (b[1] - a[1]) * (s - a[0]) / (b[0] - a[0])
+          if (Math.abs(t) < side) across.push(t)
+        }
+        across.sort((a, b) => a - b)
+        for (let n = 1; n < across.length; n++) {
+          if (across[n] - across[n - 1] < 1e-9) continue
+          const t = (across[n - 1] + across[n]) / 2
+          const [px, py] = [x + ux * s + uy * t, y + uy * s - ux * t]
+          const surface = painted.find(({ banded, box }) =>
+            px >= box[0] && px <= box[2] && py >= box[1] && py <= box[3] && insideBanded(px, py, banded))
+          if (surface?.water && surface.depth < draught) return true
+        }
+      }
+      return false
+    },
+  }
 }
 
 /** The surface last painted at a point of a block-group edition, polygon by polygon. @param {string} id */
@@ -1328,7 +1428,7 @@ export function earlyEditionContext(id) {
       for (let i = -1; i <= 1; i++) for (let j = -1; j <= 1; j++) least = Math.min(least, depth.at(x + i, y + j) || 255)
       return least / 100
     },
-    exactDepth: waterDepth(id),
+    soundings: waterSoundings(id),
     blocked: (x, y) => blocked.at(x, y) === 1,
     buildings: buildingIndex(drawnBuildings(id)),
     yard: closedYard(id, bounds),
@@ -1487,6 +1587,8 @@ export function buildingIndex(buildings) {
 
 /** No buildings, for water that has none. */
 const noBuildings = buildingIndex([])
+/** No depth read, for water deep enough throughout. */
+const noSoundings = { shallower: () => false }
 
 /** Whether two segments meet, touching included. */
 function crosses(a, b, c, d) {

@@ -4,7 +4,7 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import test from 'node:test'
 import {
   boatEditions, boatOutputPath, boatRecordPath, drawnBuildings, dryDockEditions, editionContext, footprint, movesUnderWay,
-  toLocal, waterDepth, waterTest,
+  toLocal, waterSoundings, waterTest,
 } from '../scripts/boats.mjs'
 import { boatCard, boatEvidence, boatPlacement } from '../src/boat-evidence.js'
 import { boatTriangles } from '../src/boat-forms.js'
@@ -295,10 +295,8 @@ for (const id of editions) {
     // And over one period of each boat, every half second, the whole of it stays on water at least as deep as it draws,
     // in its zone, and in no building the edition draws.
     const wet = seamlessWater(id)
-    const depth = waterDepth(id)
-    // Deep enough, its seams closed as the water's are.
-    const deep = (x, y, draught) => depth(x, y) >= draught || (depth(x - 0.1, y) >= draught && depth(x + 0.1, y) >= draught) ||
-      (depth(x, y - 0.1) >= draught && depth(x, y + 0.1) >= draught)
+    // Its plan meets no water shallower than it draws, read exactly on the edition's polygons.
+    const soundings = waterSoundings(id)
     const meetsBuilding = buildingsMet(id)
     for (const mover of movers) {
       for (let time = 0; time < mover.route.period; time += 0.5) {
@@ -306,9 +304,10 @@ for (const id of editions) {
         const { x, y, heading, length, beam } = planAt(pose, mover.plan)
         for (const [px, py] of footprint([x, y], 90 - heading * 180 / Math.PI, length, beam)) {
           assert.ok(wet(px, py), `${mover.id} leaves the water at ${time} s`)
-          assert.ok(deep(px, py, mover.draught), `${mover.id} runs aground at ${time} s, in ${depth(px, py)} m of water`)
           assert.ok(mover.zone(px, py), `${mover.id} leaves its zone at ${time} s`)
         }
+        const bearing = 90 - heading * 180 / Math.PI
+        assert.ok(!soundings.shallower({ x, y, bearing, length, beam }, mover.draught), `${mover.id} runs aground at ${time} s`)
         assert.ok(!meetsBuilding(planAt(pose, mover.whole)), `${mover.id} runs into a building at ${time} s`)
       }
     }
