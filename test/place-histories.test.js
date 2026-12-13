@@ -1,16 +1,41 @@
 import assert from 'node:assert/strict'
+import { existsSync } from 'node:fs'
 import test from 'node:test'
 import places from '../research/data/places.json' with { type: 'json' }
 import histories from '../research/data/place-histories.json' with { type: 'json' }
-import { allPlaces } from '../src/catalog.js'
-import { buildIndex } from '../scripts/research-page.mjs'
+import { allPlaces, centuryLabel, withHistory } from '../src/catalog.js'
+import { buildIndex, placeHistoryFile, researchAssets } from '../scripts/research-page.mjs'
 
+const bilingual = (value, where) => assert.ok(value?.en && value?.it, where)
+const sources = (where, item) => {
+  for (const url of [item.url, ...(item.citations ?? []).map(cite => cite.url)].filter(url => url !== undefined))
+    assert.match(url, /^https:\/\//, where)
+  for (const cite of item.citations ?? []) bilingual(cite.title, `${where} citation`)
+}
 const entry = (id, item) => {
   assert.ok(Number.isInteger(item.year), `${id} year`)
-  for (const field of ['title', 'text']) assert.ok(item[field]?.en && item[field]?.it, `${id} ${item.year} ${field}`)
-  assert.ok(item.source, `${id} ${item.year} source`)
-  for (const url of [item.url, ...(item.citations ?? []).map(cite => cite.url)]) assert.match(url, /^https:\/\//, `${id} ${item.year}`)
-  for (const cite of item.citations ?? []) assert.ok(cite.title.en && cite.title.it, `${id} ${item.year} citation`)
+  for (const field of ['title', 'text']) bilingual(item[field], `${id} ${item.year} ${field}`)
+  assert.ok(item.source && item.url, `${id} ${item.year} source`)
+  sources(`${id} ${item.year}`, item)
+}
+// The basis each grade of a date stands for, as in the dated event list (test/dated-change-rule.test.js).
+const bases = { A: 'primary-record', B: 'independent-sources', C: 'single-source' }
+const graded = (where, item) => {
+  if (item.grade === undefined) return assert.equal(item.basis, undefined, where)
+  assert.ok(Object.keys(bases).includes(item.grade), `${where} grade`)
+  assert.equal(item.basis, bases[item.grade], where)
+  if (item.grade === 'C') bilingual(item.pending, `${where} pending`)
+}
+const licences = /^(Public domain|CC0|CC BY(-SA)? \d\.\d)$/
+const pictured = (where, { picture }) => {
+  if (!picture) return
+  assert.match(picture.src, /^place-histories\/[a-z0-9-]+\.webp$/, where)
+  assert.ok(existsSync(new URL(`../public/${picture.src}`, import.meta.url)), `${where} ${picture.src}`)
+  assert.ok(Number.isInteger(picture.width) && Number.isInteger(picture.height), `${where} size`)
+  bilingual(picture.caption, `${where} caption`)
+  assert.ok(picture.attribution, `${where} attribution`)
+  assert.match(picture.page, /^https:\/\/commons\.wikimedia\.org\/wiki\/File:/, where)
+  assert.match(picture.licence, licences, where)
 }
 const ascending = years => years.every((year, i) => !i || years[i - 1] < year)
 
@@ -22,16 +47,52 @@ test('each city place lists its observations in year order, one a year', () => {
   }
 })
 
-test('each place’s history runs in year order and takes no year its observations already use', () => {
+test('each place’s history runs in year order, and only a card entry’s long account takes that entry’s year', () => {
   for (const [id, items] of Object.entries(histories)) {
     const place = allPlaces.find(known => known.id === id)
     assert.ok(place, id)
     assert.ok(ascending(items.map(item => item.year)), id)
     const used = new Set(place.observations.map(item => item.year))
     for (const item of items) {
-      entry(id, item)
-      assert.ok(!used.has(item.year), `${id} ${item.year}`)
+      const where = `${id} ${item.year}`
+      if (item.card) {
+        assert.ok(used.has(item.year), `${where} has no card entry`)
+        bilingual(item.text, `${where} text`)
+        sources(where, item)
+      } else {
+        entry(id, item)
+        assert.ok(!used.has(item.year), where)
+      }
+      graded(where, item)
+      pictured(where, item)
     }
+  }
+})
+
+test('a card entry’s long account takes its place in the list, under its title and with both sets of sources', () => {
+  const title = { en: 'A wooden crossing', it: 'Un ponte di legno' }
+  const card = [{ year: 1500, title, text: { en: 'Short.', it: 'Breve.' }, source: 'Woodcut', url: 'https://a.example',
+    citations: [{ title: { en: 'X', it: 'X' }, url: 'https://x.example' }] }]
+  const later = { year: 1588, title: { en: 'Stone', it: 'Pietra' }, text: { en: 'S.', it: 'S.' }, source: 'S', url: 'https://s.example' }
+  const earlier = { year: 1180, title: { en: 'First', it: 'Primo' }, text: { en: 'F.', it: 'F.' }, source: 'F', url: 'https://f.example' }
+  // The account cannot replace the card entry's title or source, even when it carries its own.
+  const account = { year: 1500, card: true, text: { en: 'Long.', it: 'Lungo.' }, grade: 'B', basis: 'independent-sources',
+    citations: [{ title: { en: 'Y', it: 'Y' }, url: 'https://y.example' }],
+    title: { en: 'Other', it: 'Altro' }, source: 'Other', url: 'https://other.example', dateLabel: { en: 'c. 1500', it: '1500 circa' } }
+  const list = withHistory(card, [earlier, account, later])
+  assert.deepEqual(list.map(item => item.year), [1180, 1500, 1588])
+  assert.deepEqual(list[1], { ...card[0], text: account.text, grade: 'B', basis: 'independent-sources',
+    citations: [...card[0].citations, ...account.citations] })
+  assert.deepEqual(withHistory(card), card)
+})
+
+test('the card list heads its entries by century', () => {
+  const cases = [[50, '1st century', 'I secolo'], [1100, '11th century', 'XI secolo'], [1180, '12th century', 'XII secolo'],
+    [1213, '13th century', 'XIII secolo'], [1449, '15th century', 'XV secolo'], [2016, '21st century', 'XXI secolo'],
+    [-49, '1st century BC', 'I secolo a.C.'], [-150, '2nd century BC', 'II secolo a.C.']]
+  for (const [year, en, it] of cases) {
+    assert.equal(centuryLabel(year, 'en'), en, String(year))
+    assert.equal(centuryLabel(year, 'it'), it, String(year))
   }
 })
 
@@ -40,6 +101,16 @@ test('the research page lays each place’s history on its timeline with its obs
   for (const [id, items] of Object.entries(histories)) {
     const story = index.places.find(place => place.id === id).observations
     assert.ok(ascending(story.map(item => item.year)), id)
-    for (const item of items) assert.ok(story.some(shown => shown.year === item.year && shown.title.en === item.title.en), `${id} ${item.year}`)
+    for (const item of items) {
+      const shown = story.find(known => known.year === item.year)
+      assert.ok(shown && shown.text.en === item.text.en, `${id} ${item.year}`)
+      if (!item.card) assert.equal(shown.title.en, item.title.en, `${id} ${item.year}`)
+    }
   }
+})
+
+test('the build gives each place’s history its own file, which the map card loads when the place opens', () => {
+  const assets = researchAssets()
+  for (const [id, items] of Object.entries(histories)) assert.deepEqual(JSON.parse(assets.get(placeHistoryFile(id))), items, id)
+  assert.equal(assets.has('research/place-histories.json'), false)
 })
