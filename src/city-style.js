@@ -6,6 +6,7 @@ import { addCityGardens, cityGardenLayerId } from './city-gardens.js'
 import { addCityCemetery } from './city-cemetery.js'
 import { bridgeDeckZoom, cityGroundFill, cityGroundNearZoom, cityGroundPattern } from './city-ground.js'
 import { bridge1500Filter, bridge1500Stone } from './bridges-1500.js'
+import { todayBridgeFilter } from './today-bridges.js'
 import { periodBridgeEditions } from './bridges-period.js'
 import { appearanceFor, ordinaryWallColour, periodMaterials } from './period-materials.js'
 import { domesticWallPaint } from './domestic-facades.js'
@@ -269,6 +270,28 @@ export function cityStyle(era, { cadastre = false, grade = '', tracings = false 
         id: 'city-ground-islands', type: 'fill', source: 'city-ground-islands',
         paint: { 'fill-color': land, 'fill-antialias': false },
       })] : []),
+      // The contemporary tiles also distinguish the Lido’s beaches, the fields of Sant’Erasmo
+      // and the barene. Keep these fills and the roads under the mapped paving and water.
+      ...(plain && id === 'today' ? /** @type {import('maplibre-gl').LayerSpecification[]} */ ([
+        {
+          id: 'city-present-landcover', type: 'fill', source: 'venice', 'source-layer': 'landcover',
+          filter: ['in', ['get', 'class'], ['literal', ['farmland', 'wetland', 'sand']]],
+          paint: { 'fill-color': ['match', ['get', 'class'], 'farmland', '#a5ae76', 'wetland', '#80977c', '#e4d4ac'] },
+        },
+        {
+          id: 'city-present-roads', type: 'line', source: 'venice', 'source-layer': 'transportation', minzoom: 13,
+          filter: ['all', ['==', ['geometry-type'], 'LineString'],
+            ['in', ['get', 'class'], ['literal', ['primary', 'secondary', 'tertiary', 'minor', 'service', 'track']]],
+            ['!', ['in', ['get', 'brunnel'], ['literal', ['bridge', 'tunnel']]]]],
+          layout: { 'line-cap': 'round', 'line-join': 'round' },
+          paint: {
+            'line-color': ['match', ['get', 'class'], 'track', '#cdb896', '#948e84'],
+            // Approximate road widths by class, about 4.8 pixels per metre at zoom 18.
+            'line-width': ['interpolate', ['exponential', 2], ['zoom'], 13, 0.6, 18,
+              ['match', ['get', 'class'], 'track', 12, 'service', 15, 'minor', 21, 30]],
+          },
+        },
+      ]) : []),
       // Today's ground is modern, so the islands keep the paved campi and fondamente the map draws as pedestrian
       // areas. Earlier editions pave an island only where its dated input gives paved ground.
       ...(plain && id === 'today' ? [/** @type {import('maplibre-gl').FillLayerSpecification} */ ({
@@ -467,7 +490,7 @@ export function cityStyle(era, { cadastre = false, grade = '', tracings = false 
         type: 'fill-extrusion',
         source: 'buildings',
         'source-layer': 'buildings',
-        filter: scene ? ['all', walls, withoutIds(modelWallIds)] : walls,
+        filter: scene ? ['all', walls, withoutIds(modelWallIds, id)] : walls,
         paint: {
           'fill-extrusion-color': plain ? basilicaPaint('wall', dogesPalacePaint(id, 'wall', domesticWallPaint(id, ordinaryWallColour(id, wallColour))))
             : domesticWallPaint(id, ordinaryWallColour(id, wallColour)),
@@ -481,7 +504,7 @@ export function cityStyle(era, { cadastre = false, grade = '', tracings = false 
         type: 'fill-extrusion',
         source: 'buildings',
         'source-layer': 'buildings',
-        filter: ['all', dated, ['==', ['get', 'tier'], 'roof'], ...(scene ? [withoutIds(modelRoofIds)] : [])],
+        filter: ['all', dated, ['==', ['get', 'tier'], 'roof'], ...(scene ? [withoutIds(modelRoofIds, id)] : [])],
         paint: {
           'fill-extrusion-color': plain ? basilicaPaint('roof', dogesPalacePaint(id, 'roof', roofColour)) : roofColour,
           'fill-extrusion-height': ['step', ['zoom'], ['get', 'height'], 15, ['+', ['get', 'base'], 0.04]],
@@ -521,7 +544,7 @@ export function cityStyle(era, { cadastre = false, grade = '', tracings = false 
         type: 'fill-extrusion',
         source: 'buildings',
         'source-layer': 'buildings',
-        filter: ['all', dated, ['==', ['get', 'tier'], 'ridge'], ...(scene ? [withoutIds(modelRoofIds)] : [])],
+        filter: ['all', dated, ['==', ['get', 'tier'], 'ridge'], ...(scene ? [withoutIds(modelRoofIds, id)] : [])],
         minzoom: 14.5,
         maxzoom: 15,
         paint: {
@@ -721,7 +744,7 @@ export function cityStyle(era, { cadastre = false, grade = '', tracings = false 
       source: 'venice',
       'source-layer': 'transportation',
       minzoom: 14,
-      filter: ['all', ['==', ['geometry-type'], 'Polygon'], ['in', ['get', 'class'], ['literal', ['bridge', 'pier']]]],
+      filter: ['all', ['==', ['geometry-type'], 'Polygon'], ['in', ['get', 'class'], ['literal', ['bridge', 'pier']]], todayBridgeFilter],
       paint: {
         'fill-color': ['match', ['get', 'class'], 'pier', paving, bridgeStone],
         // The stone moles and quays mapped as piers are paved like the ground they leave from.

@@ -34,6 +34,12 @@ function insideRing([lng, lat], ring) {
   return inside
 }
 
+// Most shore segments are far from all but one of the model polygons.
+const areas = modelRegion.polygons.map(rings => {
+  const xs = rings[0].map(point => point[0]), ys = rings[0].map(point => point[1])
+  return { rings, bounds: [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)] }
+})
+
 /**
  * Whether a point lies in the dated model: the city rectangle, or an island area with the water around it. The muted
  * context covers everything else, such as the mainland, Pellestrina and the Treporti shore.
@@ -41,7 +47,56 @@ function insideRing([lng, lat], ring) {
  */
 export function insideModel(point) {
   return insideBounds(point, cityBounds) || insideBounds(point, cityModelBounds) &&
-    modelRegion.polygons.some(([shell, ...holes]) => insideRing(point, shell) && !holes.some(hole => insideRing(point, hole)))
+    areas.some(({ bounds, rings }) => insideBounds(point, bounds) && insideRing(point, rings[0]) &&
+      !rings.slice(1).some(hole => insideRing(point, hole)))
+}
+
+/**
+ * Split a shore at every model boundary crossing. A single segment can leave a
+ * concave island and re-enter it. Keep adjacent covered pieces joined for shade at corners.
+ * @param {number[][]} line
+ * @returns {number[][][]}
+ */
+export function clipShore(line) {
+  if (line.every(point => insideBounds(point, cityBounds))) return [line]
+  const runs = []
+  let run
+  for (let i = 1; i < line.length; i++) {
+    const a = line[i - 1], b = line[i]
+    const dx = b[0] - a[0], dy = b[1] - a[1]
+    const cuts = [0, 1]
+    for (const { bounds: [west, south, east, north], rings } of areas) {
+      if (Math.max(a[0], b[0]) < west || Math.min(a[0], b[0]) > east ||
+          Math.max(a[1], b[1]) < south || Math.min(a[1], b[1]) > north) continue
+      for (const ring of rings) {
+        for (let j = 1; j < ring.length; j++) {
+          const p = ring[j - 1], q = ring[j]
+          const ex = q[0] - p[0], ey = q[1] - p[1]
+          const det = dx * ey - dy * ex
+          if (det === 0) continue
+          const x = p[0] - a[0], y = p[1] - a[1]
+          const t = (x * ey - y * ex) / det, u = (x * dy - y * dx) / det
+          if (t > 0 && t < 1 && u >= 0 && u <= 1) cuts.push(t)
+        }
+      }
+    }
+    cuts.sort((x, y) => x - y)
+    const at = t => t === 0 ? a : t === 1 ? b : [a[0] + t * dx, a[1] + t * dy]
+    for (let j = 1; j < cuts.length; j++) {
+      const start = cuts[j - 1], end = cuts[j]
+      if (start === end) continue
+      if (!insideModel(at((start + end) / 2))) {
+        run = undefined
+        continue
+      }
+      if (!run) {
+        run = [at(start)]
+        runs.push(run)
+      }
+      run.push(at(end))
+    }
+  }
+  return runs
 }
 
 const mercatorY = (/** @type {number} */ lat) => (1 - Math.log(Math.tan(Math.PI / 4 + lat * Math.PI / 360)) / Math.PI) / 2

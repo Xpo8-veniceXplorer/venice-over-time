@@ -1,4 +1,5 @@
 import { dogesPalaceWingIds } from './doges-palace.js'
+import { clockTowerTodayTiles } from './piazza-today.js'
 import { periodMaterials } from './period-materials.js'
 
 // From 1500 the Doge's Palace and the Basilica di San Marco are drawn as models (src/landmark-doges-palace.js,
@@ -84,8 +85,11 @@ export const modelRoofIds = [...basilicaDomeIds, ...loggettaTileIds]
 /** Pieces that take no ordinary window grid or chimney. */
 export const monumentIds = [...dogesPalaceWingIds, ...basilicaDomeIds, ...basilicaBodyIds, ...loggettaTileIds]
 
-/** @param {string[]} ids @returns {import('maplibre-gl').ExpressionSpecification} */
-export const withoutIds = ids => ['!', ['in', ['get', 'building_id'], ['literal', ids]]]
+/** @param {string[]} ids @param {string} eraId @returns {import('maplibre-gl').ExpressionSpecification} */
+export function withoutIds(ids, eraId) {
+  const replaced = eraId === 'today' ? [...ids, ...clockTowerTodayTiles] : ids
+  return ['!', ['in', ['get', 'building_id'], ['literal', replaced]]]
+}
 
 /**
  * Paint the Basilica's body over an ordinary wall or roof colour.

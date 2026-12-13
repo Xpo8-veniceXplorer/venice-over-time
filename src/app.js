@@ -416,6 +416,7 @@ async function renderMap() {
   $('tools').hidden = pictorial
   $('app').classList.toggle('pictorial', pictorial)
   $('app').classList.toggle('reconstruction', city)
+  $('scene-loading').hidden = !city || (era.id !== 'today' && !state.todaySplit)
   mapStatus('')
   try {
     if (pictorial) {
@@ -445,6 +446,7 @@ async function renderMap() {
       const earlyDetails = city && !state.terrainReference && ['421', 'c540', 'c700', 'c840', 'c1000', 'c1100', 'c1200', 'c1346'].includes(era.id)
       if (!geography || (early && !earlyRenderer) || ((legacyCity || todaySplit) && !reconstruction) ||
           (earlyDetails && !earlyReconstruction)) {
+        if (city) host.setAttribute('data-scene-loading', '')
         if (map) map.waitForScene()
         else if (city || early) host.setAttribute('aria-busy', 'true')
         await Promise.all([

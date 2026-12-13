@@ -20,9 +20,9 @@ import { lidoEvidence } from './lido-evidence.js'
 export { reviewStages } from './area-review.js'
 import { addReference, bilingual as bi, evidenceSources } from './evidence-sources.js'
 import sanPoloMarket from '../research/data/san-polo-market-c1729.json' with { type: 'json' }
-import { sites, siteEvidence, positionSources, placeEvents, editionPlaceEvents, detailedSiteIds, campanile1886Photo, campanile1886Note, sanStaeRebuilt } from './evidence-landmarks.js'
+import { sites, siteEvidence, rialtoToday, positionSources, placeEvents, editionPlaceEvents, detailedSiteIds, campanile1886Photo, campanile1886Note, sanStaeRebuilt } from './evidence-landmarks.js'
 import { revisions as cityRevisions, modeledVolumes } from './evidence-revisions.js'
-import { campanile1913Dimensions, landmarkDepictions, landmarkResearch, salute1913DrumEvidence } from './landmark-references.js'
+import { campanile1913Dimensions, landmarkDepictions, landmarkResearch, salute1913DrumEvidence, saluteTodayDrumEvidence } from './landmark-references.js'
 import { giudecca1997FeatureIds, giudeccaEvidence } from './giudecca-evidence.js'
 import { dieciSaviChimney } from './dieci-savi-chimney.js'
 import { doganaEvidence, doganaEvidenceFor } from './dogana-c1729-evidence.js'
@@ -31,6 +31,7 @@ import { fondacoTurchiEdition, fondacoTurchiEvidence, fondacoTurchiId } from './
 import { fondaco1913Evidence } from './fondaco-1913-evidence.js'
 import { ordinaryReviewRecord, ordinaryReviewSource } from './ordinary-review.js'
 import { clockTower1500Id, procuratie1500Id } from './san-marco-1500-landmarks.js'
+import { piazzaTodayEvidence, piazzaTodayIds } from './piazza-today-evidence.js'
 import { sanMarcoModelEvidence } from './san-marco-evidence.js'
 import { santaLuciaFrontageEvidence } from './santa-lucia-frontage-evidence.js'
 import { alaNapoleonicaId, alaNapoleonicaSourceId, alaNapoleonicaSourceUrl } from './ala-napoleonica-1913.js'
@@ -271,6 +272,7 @@ function editionEvidence(eraId, id) {
   if (edition < 0) return undefined
   const sanMarco = sanMarcoModelEvidence(eraId, id)
   if (sanMarco) return sanMarco
+  if (eraId === 'today' && piazzaTodayIds.includes(id)) return piazzaTodayEvidence(id)
   if (eraId === frari1913Edition && id === frari1913Id) {
     return { id, area: 'san-polo', state: 'present', events: [], ...frari1913Evidence }
   }
@@ -403,8 +405,9 @@ function editionEvidence(eraId, id) {
     const visualIds = current.extra.length ? current.extra : [eraId, positionSources[id]]
     const sourceIds = [...new Set([positionSources[id], ...visualIds, ...dateIds])]
     const fondaco1913 = id === 'fondaco-dei-tedeschi' && eraId === '1913' ? fondaco1913Evidence : undefined
+    const bridge = id === 'ponte-di-rialto' && eraId === 'today' ? rialtoToday : undefined
     const record = entry(id, site.area, current.state, frontage?.title ?? current.label,
-      current.grades, sourceIds, fondaco1913?.note ?? current.note ?? site.gap, events)
+      current.grades, sourceIds, fondaco1913?.note ?? bridge ?? current.note ?? site.gap, events)
     record.attributes.position.sourceIds = [positionSources[id], eraId]
     record.attributes.footprint.sourceIds = [...new Set([positionSources[id], ...visualIds])]
     record.attributes.date.sourceIds = dateIds
@@ -434,6 +437,9 @@ function editionEvidence(eraId, id) {
     Object.assign(record.attributes, siteEvidence[id]?.[eraId])
     if (id === 'santa-maria-della-salute' && eraId === '1913') {
       record.attributes.appearance = salute1913DrumEvidence
+    }
+    if (id === 'santa-maria-della-salute' && eraId === 'today') {
+      record.attributes.appearance = saluteTodayDrumEvidence
     }
     if (id === 'campanile-di-san-marco' && eraId === 'c1886') {
       record.note = campanile1886Note
@@ -858,6 +864,7 @@ export const coverageRows = Object.entries(productionAreas).flatMap(([areaId, { 
     if (areaId === 'dorsoduro' && eraId === 'c1729') activeVolumes.push(balbiId)
     if (areaId === 'dorsoduro' && eraId === carminiEdition) activeVolumes.push(carminiTowerId)
     if (areaId === 'san-marco' && eraId === '1500') activeVolumes.push(procuratie1500Id)
+    if (areaId === 'san-marco' && eraId === 'today') activeVolumes.push(...piazzaTodayIds)
     if (areaId === 'castello' && eraId === sanLorenzo1500.edition) activeVolumes.push(sanLorenzo1500.id)
     const reviewedWalls = eraId === 'today' ? (todayReviewedWalls[areaId] ?? []) : []
     const localWalls = areaId === dieciSaviArea && dieciSaviChimney.editions.includes(eraId)

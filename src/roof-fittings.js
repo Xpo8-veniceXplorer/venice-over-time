@@ -231,7 +231,7 @@ export function attachCityRoofFittings(map, scene, eraId, origin, scale) {
       ['<=', ['get', 'first'], edition], ['>=', ['get', 'last'], edition],
       ['>=', ['get', 'building_lon'], center.lng - longitude], ['<=', ['get', 'building_lon'], center.lng + longitude],
       ['>=', ['get', 'building_lat'], center.lat - latitude], ['<=', ['get', 'building_lat'], center.lat + latitude],
-      withoutIds(monumentIds),
+      withoutIds(monumentIds, eraId),
     ] })
     const ordinary = new Map()
     for (const wall of features) {

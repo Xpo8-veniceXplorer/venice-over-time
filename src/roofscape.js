@@ -82,15 +82,25 @@ function roofComponents(keys, heights) {
   return { roofs, find }
 }
 
+// The outline of the Today Clock Tower core and the narrow wing fronts,
+// with clearance for the quantized edges of the two pitched roofs.
+/** @type {[number, number][]} */
+const clockRoof = [
+  [12.33883817, 45.43464905], [12.33908704, 45.43475650], [12.33906803, 45.43477818], [12.33898595, 45.43474274],
+  [12.33894573, 45.43478863], [12.33887478, 45.43475800], [12.33891500, 45.43471211], [12.33881916, 45.43467073],
+]
+const todayRoofMasks = [...roofMasks, { ring: clockRoof, dropAbove: -Infinity, colour: '#777e82' }]
+
 /**
  * The model masks (src/san-marco-models.js) in the metres of the roof chunk at (x, y) from the index's origin, for
  * the chunks they reach.
- * @param {[number, number]} origin @param {number} x @param {number} y
+ * @param {[number, number]} origin @param {number} x @param {number} y @param {string} [eraId]
  */
-export function chunkRoofMasks(origin, x, y) {
+export function chunkRoofMasks(origin, x, y, eraId) {
   const indexOrigin = MercatorCoordinate.fromLngLat(origin)
   const scale = indexOrigin.meterInMercatorCoordinateUnits()
-  return roofMasks.map(mask => ({ ...mask, ring: mask.ring.map(point => {
+  const masks = eraId === 'today' ? todayRoofMasks : roofMasks
+  return masks.map(mask => ({ ...mask, ring: mask.ring.map(point => {
     const coordinate = MercatorCoordinate.fromLngLat(point)
     return [(coordinate.x - indexOrigin.x) / scale - x, (indexOrigin.y - coordinate.y) / scale - y]
   }) })).filter(({ ring }) => ring.some(([px, py]) => px >= -60 && px <= 600 && py >= -60 && py <= 600))
@@ -365,7 +375,7 @@ export function attachRoofscape(map, scene, eraId, origin, scale, engrave, onBus
         return
       }
       if (current !== sequence) return
-      const buffers = roofscapeBuffers(data, edition, index.quantization, chunkRoofMasks(index.origin, x, y))
+      const buffers = roofscapeBuffers(data, edition, index.quantization, chunkRoofMasks(index.origin, x, y, eraId))
       const group = chunkGroup(buffers, material, ridgeMaterial)
       group.scale.setScalar(ratio)
       group.position.set(x * ratio + dx, y * ratio + dy, 0)

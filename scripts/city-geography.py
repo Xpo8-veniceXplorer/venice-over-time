@@ -7,6 +7,7 @@ import json
 import re
 from math import atan2, cos, hypot, radians, sin
 from pathlib import Path
+from statistics import median
 from subprocess import check_call, check_output
 from sys import argv
 
@@ -704,16 +705,16 @@ SPIRE_TAGS = ('first', 'last', 'tone', 'building_id', 'building_lon', 'building_
               'position_grade', 'footprint_grade', 'height_grade', 'roof_grade', 'appearance_grade', 'date_grade', 'event_ids')
 
 
-def tower_spires(evidence):
-    """Overview tiers for the bell towers whose cap the citywide tower rule draws (research/data/period-city/bell-towers.json)."""
+def tower_spires(evidence, walls):
+    """Overview tiers for the capped bell towers in the city and on the islands."""
     towers = set(bake.TOWER_OUTLINES)
     spires = []
-    for item in buildings:
+    for item in walls:
         props = item['properties']
         identifier = props['building_id']
         if props['tier'] != 'wall' or 'taper_rise' not in props or 'taper_colour' in props or \
                 props.get('height_source') == SAN_GIORGIO_MODEL or \
-                not (identifier in towers or evidence.records.get(props.get('evidence_id'), {}).get('kind') == 'tower'):
+                not (identifier in towers or evidence.records.get(props.get('evidence_id'), {}).get('kind') in ('tower', 'island-height')):
             continue
         footprint = project(make_valid(shape(item['geometry'])))
         seat, rise = props['height'], props['taper_rise']
@@ -1133,9 +1134,7 @@ def extract_buildings(extract):
         shapes = {item['properties']['id']: item['geometry'] for item in json.load(source)['features']}
     for gid, eras in sorted(bake.BELL_TOWERS['volumes'].items()):
         for edition in (6, 7):
-            # Today's roof beside San Bartolomeo's tower parcel 14856 carries the Rialto coppi faces, which
-            # src/rialto-coppi-faces.json keys by their exact triangles, so it stays until those are keyed again.
-            if edition in map(SLOT.get, eras) and (gid, edition) != ('14856', 7):
+            if edition in map(SLOT.get, eras):
                 cutouts.append((edition, edition, project(shape(shapes[f'epfl1808-{gid}']))))
     # These bridge footprints occupy water and are modeled independently. The narrow
     # masks extend only to the immediate approaches and are active during absences.
@@ -1700,18 +1699,18 @@ STUCKY = 'osm-20804210-f6726d0537930a01'
 
 def stucky_1997(evidence):
     """The Molino Stucky in 1997, which both orthophotos of the post-1997 inventory show (post-1997.json,
-    molino-stucky-hotel), as a restyle plan: the held envelope of 1913 and Today, its height a placeholder."""
+    molino-stucky-hotel), as a restyle plan: the held envelope of 1913, its height a placeholder."""
     note = dict(
         en='The Molino Stucky stands in 1997: the MASE orthophotos flown in August 1996 and on 9 July 1998 '
            'both show the mill, before its conversion into the hotel that opened in 2007. The Giudecca scene of 1997 '
            'draws only the land under it, so the modern outline is carried back as an envelope, at the 11 m massing '
-           'that 1913 and Today also draw. That massing is a placeholder: the CTRN records inside the outline put the '
+           'also drawn in 1913. That massing is a placeholder: the CTRN records inside the outline put the '
            'lower median of their eaves at 21.93 m, so the height is graded D. The date is graded B from the two '
            'flights, one before the edition and one after it.',
         it='Il Molino Stucky esiste nel 1997: le ortofoto MASE riprese nell’agosto 1996 e il 9 luglio 1998 '
            'mostrano entrambe il mulino, prima della trasformazione nell’albergo aperto nel 2007. La scena della '
            'Giudecca del 1997 disegna solo il terreno su cui sorge, perciò la sagoma moderna è riportata come '
-           'ingombro, con la volumetria di 11 m che disegnano anche il 1913 e oggi. Quella volumetria è provvisoria: '
+           'ingombro, con la volumetria di 11 m disegnata anche nel 1913. Quella volumetria è provvisoria: '
            'i record CTRN nella sagoma danno una mediana inferiore delle gronde di 21,93 m, perciò l’altezza ha grado '
            'D. La data ha grado B per i due voli, uno prima e uno dopo l’edizione.')
     outline = ['osm-openfreemap-2026-11-15']
@@ -1719,6 +1718,50 @@ def stucky_1997(evidence):
         position=outline, footprint=outline, height=['arpav-ctrn-edifici', *outline], roof=outline,
         appearance=outline, date=['aima-1996-08', 'mase-1998-07-09']))
     return {STUCKY: {6: (dict(height_grade='D', date_grade='B', height_method='held-envelope', evidence_id=key), 11)}}
+
+
+def stucky_today(evidence):
+    """Divide the mill at three necks in the stock outline. The reduced CTRN records locate groups of eaves,
+    not the precise lines of the party walls (research/notes/city/period-city.md)."""
+    mill, = (item for item in buildings if (p := item['properties'])['building_id'] == STUCKY
+             and p['tier'] == 'wall' and bake.active(p, 7))
+    footprint = project(shape(mill['geometry']))
+    with gzip.open(bake.DATA / 'today-heights.json.gz', 'rt') as source:
+        ids = set(json.load(source)[STUCKY]['surveyIds'])
+    with gzip.open(ROOT / 'research/data/ctrn-venice.json.gz', 'rt') as source:
+        samples = {row['id']: (project(make_valid(shape(row['geometry']))).centroid, row['properties']['gronda'])
+                   for row in json.load(source)['features'] if row['id'] in ids}
+    # The low southern works, the west wing, the narrow connecting range and what remains to the east.
+    south, rest = sorted(split(footprint, line([(19.7057, 27.4571), (20.0381, 27.3627)])).geoms,
+                         key=lambda part: part.centroid.y)
+    west, rest = sorted(split(rest, line([(19.1101, 28.199), (19.302, 28.5329)])).geoms,
+                        key=lambda part: part.centroid.x)
+    link, east = sorted(split(rest, line([(19.6588, 28.0723), (19.685, 28.1901), (19.6393, 28.2186),
+                                         (19.6456, 28.2897)])).geoms, key=lambda part: part.centroid.x)
+    bake.retire(buildings, {STUCKY: {7}})
+    bake.materialize(buildings, {STUCKY})
+    for suffix, section, en, it in [('', south, 'southern works', 'corpi meridionali'),
+                                    ('-west', west, 'west wing', 'ala occidentale'),
+                                    ('-link', link, 'connecting range', 'corpo di raccordo'),
+                                    ('-east', east, 'east wing', 'ala orientale')]:
+        records = sorted(key for key, (point, _) in samples.items() if section.covers(point))
+        ids.difference_update(records)
+        height = median(samples[key][1] for key in records)
+        note = bi(f'Molino Stucky, {en}. The median eaves of the {len(records)} CTRN records in this section are '
+                  f'{height:g} m. The four sections follow breaks in the OpenStreetMap outline. Their divisions and roofs '
+                  'are approximate. The survey dates of these individual eaves are unknown.',
+                  f'Molino Stucky, {it}. La mediana delle gronde dei {len(records)} record CTRN in questa parte è '
+                  f'di {bake.comma(height)} m. I quattro corpi seguono le rientranze della sagoma OpenStreetMap. '
+                  'Le divisioni e i tetti sono approssimativi. Non si conoscono le date di rilievo delle singole gronde.')
+        key = evidence.key('t', 'city-today', note, {
+            attribute: ['arpav-ctrn-edifici'] if attribute == 'height' else ['openstreetmap']
+            for attribute in bake.ATTRIBUTES})
+        building(7, 7, section, height, mill['properties']['tone'], STUCKY + suffix, section.representative_point(),
+                 wall_decimals=8, height_source=bake.MODERN_SOURCES[7], height_method='arpav-ctrn-edifici',
+                 height_source_id=','.join(records), survey_eaves_m=height, facade_type='none',
+                 evidence_id=key, **{f'{attribute}_grade': 'C' for attribute in bake.ATTRIBUTES})
+    if ids:
+        raise ValueError(f'Molino Stucky survey records outside the four sections: {ids}')
 
 
 def lost_buildings(evidence, pipelines):
@@ -2066,7 +2109,6 @@ if __name__ == '__main__':
     palace = doges_palace(evidence)
     catalogue = {**modern_sources, **blocks.pop('sources'), **parcel_sources}
     classes = {**blocks.pop('byEdition'), **parcels.pop('byEdition')}
-    frozen = bake.freeze_draws(buildings, classes, project)
     # One pass gives the carried-back and storey-rule walls their values in 1500–1913, so equal runs stay joined.
     plan = defaultdict(dict)
     for rows in (blocks.pop('plan'), parcels.pop('plan')):
@@ -2076,7 +2118,7 @@ if __name__ == '__main__':
     # The bell-tower outlines carried back or standing in end flat at their eaves (bell-towers.json).
     bake.drop_caps(buildings, carryback.capless)
     tower_volumes(evidence, pipelines, carryback)
-    tower_spires(evidence)
+    tower_spires(evidence, buildings)
     attach_san_giorgio_campanile(campanile)
     bake.restyle(buildings, palace)
     # The palace's overview ridge tiers reach the tagged roof height, as its roof meshes do.
@@ -2090,6 +2132,10 @@ if __name__ == '__main__':
     bake.restyle(buildings, giudecca_grades(evidence, giudecca_mask))
     bake.restyle(buildings, height_overrides(evidence))
     bake.restyle(buildings, stucky_1997(evidence))
+    stucky_today(evidence)
+    modern['kept'][7].pop(STUCKY)
+    # The sampled CTRN wall at the mill now falls in its eastern range.
+    frozen = bake.freeze_draws(buildings, classes, project)
     # The island stock comes last, so no city pipeline reads or restyles it (research/notes/city/islands-bake.md).
     # Its walls give way to any city wall that reaches the island ground in the same edition, such as the dated Murano
     # Colonna ferry platform, so nothing is drawn twice.
@@ -2103,7 +2149,9 @@ if __name__ == '__main__':
                     city_walls[index].append(footprint)
     island_masks = {index: unary_union([geometry for first, last, geometry in [*build_masks, *island_masks_dated]
                                         if first <= index <= last] + city_walls[index]) for index in SLOTS}
+    island_start = len(buildings)
     islands.stock(building, evidence, island_masks, island_inputs, island_record)
+    tower_spires(evidence, buildings[island_start:])
     # c. 1600 is built back from the c. 1729 and 1500 runs once every other edition is drawn (scripts/period_city/c1600.py).
     surface_rows = json.loads(bake.SURFACES.read_text())
     c1600_record = c1600.derive(buildings, periods, pipelines, evidence, building, feature, LANDMARK_CUTOUTS, surface_rows,

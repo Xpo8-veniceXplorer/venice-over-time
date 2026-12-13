@@ -664,7 +664,7 @@ export function attachOrdinaryFacades(map, scene, eraId, origin, scale, appearan
     /** @type {WallFeature[]} */
     const features = map.querySourceFeatures('buildings', { sourceLayer: 'buildings', filter: ['all',
       ['==', ['get', 'tier'], 'wall'], ['<=', ['get', 'first'], edition], ['>=', ['get', 'last'], edition],
-      withoutIds(monumentIds),
+      withoutIds(monumentIds, eraId),
     ] })
     // Tile coordinates are canonical, even when the view overzooms the source.
     const canonical = features.filter(
