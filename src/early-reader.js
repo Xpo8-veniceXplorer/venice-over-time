@@ -348,10 +348,14 @@ export function earlyEditionNotes(era, locale) {
   const depiction = (locale === 'it' && era.depictionIt) || era.depiction
   const legendary = era.id === '421'
   const roofs = domesticRoofNotes[era.id]
+  const ducalNote = locale === 'it'
+    ? 'Nella vista 3D le linee sfumate lungo le piante ipotetiche a San Marco indicano gli edifici di cui è attestata la presenza. L’altezza, la forma del tetto e i materiali restano incerti. Delle tre torri del palazzo, Giovanni Diacono menziona solo la torre orientale.'
+    : 'In the 3D view, fading lines along the inferred plans at San Marco mark buildings known to have stood here. Their height, roof shape and materials remain uncertain. Of the three palace towers, John the Deacon mentions only the eastern tower.'
   return `<div class="review-panel"><h2>${h(t.notes)}</h2><p class="date-pill">${h(era.label)}</p><h3>${h(era.title)}</h3>
     ${legendary ? `<h3>${h(t.early.legend)}</h3>` : ''}<p>${h(depiction)}</p>
     ${legendary ? rivoalto421Notes(locale) : ''}
     ${limits ? `<h3>${h(t.early.limits)}</h3><p>${h(limits)}</p>` : ''}
+    ${['c1000', 'c1100'].includes(era.id) ? `<p>${h(ducalNote)}</p>` : ''}
     ${era.id === 'c1346' ? sanSalvadorAppearance(locale) : ''}
     ${roofs ? `<details data-domestic-roof-notes><summary>${locale === 'it' ? 'Coperture degli edifici' : 'Building roofs'}</summary>
       <p>${h(roofs.note[locale])}</p>${sourceList(roofs.sources, locale)}</details>` : ''}
