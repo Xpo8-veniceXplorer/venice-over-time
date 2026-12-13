@@ -37,9 +37,9 @@ The grades follow the [accuracy standard](../../../docs/citywide-3d-delivery-pla
 | 421 to c. 1346 | 1.67 m | 1.55 m | Medieval men of central Italy, 166.9 cm. [Giannecchini and Moggi-Cecchi 2008](https://pubmed.ncbi.nlm.nih.gov/18000888/) |
 | 1500 to c. 1729 | 1.66 m | 1.54 m | Between the medieval mean and the conscripts of 1854. |
 | 1846 to c. 1886 | 1.63 m | 1.51 m | Italian conscripts born in 1854, 162.4 cm. [Arcaleni 2006](https://www.sciencedirect.com/science/article/abs/pii/S1570677X05000365) |
-| 1913 | 1351 | 1.52 m | The cohorts of 1855 to 1910 grew taller. [A’Hearn, Peracchi and Vecchi 2009](https://pubmed.ncbi.nlm.nih.gov/19348106/) |
-| 1997 | 2158 | 1.60 m | Adults born about 1930 to 1979, about a centimetre a decade taller. |
-| Today | 2171 | 1.63 m | Conscripts born in 1980, 174.6 cm; adult height by cohort to 1996. [NCD-RisC 2016](https://elifesciences.org/articles/13410) |
+| 1913 | 1.64 m | 1.52 m | The cohorts of 1855 to 1910 grew taller. [A’Hearn, Peracchi and Vecchi 2009](https://pubmed.ncbi.nlm.nih.gov/19348106/) |
+| 1997 | 1.72 m | 1.60 m | Adults born about 1930 to 1979, about a centimetre a decade taller. |
+| Today | 1.75 m | 1.63 m | Conscripts born in 1980, 174.6 cm; adult height by cohort to 1996. [NCD-RisC 2016](https://elifesciences.org/articles/13410) |
 
 ## Placement
 
