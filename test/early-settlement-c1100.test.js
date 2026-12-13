@@ -20,7 +20,7 @@ const groups = of(output, 'block-group').map(({ properties }) => properties)
 const group = id => groups.find(({ setting }) => setting === id)
 const buildings = of(output, 'roof-unit')
 const houses = buildings.filter(({ properties }) => ['house', 'elite'].includes(properties.building))
-const stalls = buildings.filter(({ properties }) => properties.building === 'stall')
+const stalls = buildings.filter(({ properties }) => properties.building === 'stall' && properties.setting === 'rialto-market')
 const sites = new Map(earlySiteFeatures('c1100').features.map(feature => [feature.properties.id, feature]))
 
 // Plain geometry, independent of the placement code.
@@ -128,6 +128,15 @@ test('every house of c. 1100 takes the packet’s sizes: ordinary houses 4–5 �
   assert.ok(of(before, 'roof-unit').some(({ properties }) => properties.building === 'house' && properties.height < 2.5))
 })
 
+test('the separate Gradenigo canal frontage of 1051 already has timber upper floors at c. 1100', () => {
+  const front = buildings.filter(({ properties }) => properties.setting === 'gradenigo-canal-front')
+  assert.equal(front.length, 10)
+  assert.match(output.profiles['gradenigo-canal-front'].reasoning.date.en, /July 1051/)
+  for (const { properties: p } of front) {
+    assert.deepEqual([p.building, p.storeys, p.wall, p.roof], ['stall', 2, 'timber', 'shingle'])
+  }
+})
+
 test('the Rialto market block of about 89 × 71 m at San Giovanni Elemosinario holds rows of one-storey timber stalls and no house', () => {
   const block = sites.get('rialto-market-block')
   assert.equal(block.properties.kind, 'land')
@@ -199,7 +208,7 @@ test('the San Silvestro vineyard stays open ground beside its church, and no con
   }
   const parts = settings => new Set(centres.flatMap(({ setting }, i) => settings.includes(setting) ? [find(i)] : []))
   const sanMarco = parts(['civitas-strip', 'san-zulian'])
-  for (const part of parts(['rialto-rise', 'rialto-market', 'rialto-nova'])) assert.ok(!sanMarco.has(part))
+  for (const part of parts(['rialto-rise', 'rialto-market', 'gradenigo-canal-front', 'rialto-nova'])) assert.ok(!sanMarco.has(part))
 })
 
 test('no building of c. 1100 stands in a lake, salt pan or mill lake, or where the packet puts no house at either date', () => {

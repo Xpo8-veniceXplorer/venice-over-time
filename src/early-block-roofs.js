@@ -18,23 +18,21 @@ import { shadowFade, shadowMaterial, shadowOpacity } from './ground-relief.js'
 import { shadowStep } from './key-light.js'
 import { periodMaterials } from './period-materials.js'
 
-// Pitches by covering. Thatch needs the steepest fall and tile the lowest. These are inferred
-// from the coverings, not measured on Venetian roofs of either date.
+// Pitches inferred from the coverings in period-city-medieval-blocks.md.
 export const roofPitch = { 'clay-roof-tile': 22, shingle: 30, 'straw-thatch': 42 }
-const maxRise = 4.5
 
 /**
- * Triangles of one roof unit in local metres: the roof surfaces and the gable walls.
+ * Triangles of one roof unit in local metres, including the gable walls.
  * @param {[number, number][][]} rings Outer ring then holes, east/north metres, closed or open.
  * @param {number} eaves Eaves height in metres.
  * @param {number} ridge Ridge bearing in degrees clockwise from north.
  * @param {number} pitch Roof pitch in degrees.
- * @param {number} [shed] 0 for a ridge on the middle line; 1 or -1 for a lean-to rising toward
- *   positive or negative offsets across the ridge bearing.
- * @param {number} [limit] The highest rise. Wide block roofs stop at 4.5 m.
+ * @param {number} [shed] 0 for a gable, 1 or -1 for a lean-to rising across the bearing.
+ * @param {number} [limit] Maximum rise above the eaves.
+ * @param {boolean} [ordinary] Allow adjoining spans within one ordinary block unit.
  * @returns {{roof: number[], gables: number[]}} Flat xyz triangle lists.
  */
-export function roofTriangles(rings, eaves, ridge, pitch, shed = 0, limit = maxRise) {
+export function roofTriangles(rings, eaves, ridge, pitch, shed = 0, limit = 4.5, ordinary = false) {
   const open = rings.map(ring => {
     const points = ring.map(([x, y]) => new Vector2(x, y))
     if (points.length > 1 && points[0].equals(points.at(-1))) points.pop()
@@ -43,56 +41,72 @@ export function roofTriangles(rings, eaves, ridge, pitch, shed = 0, limit = maxR
   const roof = [], gables = []
   if (!open.length) return { roof, gables }
   const angle = ridge * Math.PI / 180
-  // Across-ridge axis: positive to the right of the ridge direction.
   const across = new Vector2(Math.cos(angle), -Math.sin(angle))
   const offsets = open[0].map(point => point.dot(across))
-  const low = Math.min(...offsets), high = Math.max(...offsets)
-  const middle = (low + high) / 2, half = (high - low) / 2
-  if (!(half > 0)) return { roof, gables }
-  // A lean-to rises across the whole width; a ridged roof across half of it each way.
-  const rise = Math.min((shed ? 2 * half : half) * Math.tan(pitch * Math.PI / 180), limit, eaves)
-  const side = point => point.dot(across) - middle
+  const low = Math.min(...offsets), width = Math.max(...offsets) - low
+  if (!(width > 0)) return { roof, gables }
+
+  // A later parcel can be much wider than a medieval roof. Use the fewest
+  // parallel gables that keep the covering's pitch within the rise cap.
+  // The spans illustrate a roof profile and imply no separate properties.
+  const slope = Math.tan(pitch * Math.PI / 180)
+  const cap = Math.min(limit, eaves)
+  const spans = ordinary && !shed && cap > 0 ? Math.ceil(width * slope / (2 * cap)) : 1
+  const run = shed ? width : width / (2 * spans)
+  const rise = Math.min(run * slope, cap)
+  const offset = point => point.dot(across) - low
   const height = shed
-    ? point => eaves + rise * (half + shed * side(point)) / (2 * half)
-    : point => eaves + rise * Math.max(0, 1 - Math.abs(side(point)) / half)
-  const crossing = (a, b) => a.clone().lerp(b, side(a) / (side(a) - side(b)))
+    ? point => eaves + rise * (shed > 0 ? offset(point) / width : 1 - offset(point) / width)
+    : point => eaves + rise * (1 - Math.abs(offset(point) / run % 2 - 1))
+  const cuts = Array.from({ length: shed ? 0 : 2 * spans - 1 }, (_, i) => (i + 1) * run)
+  const crossing = (a, b, cut) => a.clone().lerp(b, (cut - offset(a)) / (offset(b) - offset(a)))
 
-  // Split each triangle on the ridge line so each piece lies on one plane of the roof.
-  const outer = ShapeUtils.isClockWise(open[0]) ? open[0].slice().reverse() : open[0]
-  const holes = open.slice(1).map(ring => ShapeUtils.isClockWise(ring) ? ring : ring.slice().reverse())
+  // Triangulate first so every cut crosses a convex piece, even at a courtyard.
+  // Each piece between consecutive ridges and valleys lies on one roof plane.
+  const outer = ShapeUtils.isClockWise(open[0]) ? open[0].reverse() : open[0]
+  const holes = open.slice(1).map(ring => ShapeUtils.isClockWise(ring) ? ring : ring.reverse())
   const vertices = [outer, ...holes].flat()
-  const push = (list, ...points) => {
-    for (const point of points) list.push(point.x, point.y, height(point))
-  }
-  for (const [i, j, k] of ShapeUtils.triangulateShape(outer, holes)) {
-    const triangle = [vertices[i], vertices[j], vertices[k]]
-    const sides = triangle.map(point => Math.sign(side(point)))
-    const positive = triangle.filter((_, index) => sides[index] > 0)
-    const negative = triangle.filter((_, index) => sides[index] < 0)
-    if (shed || !positive.length || !negative.length) {
-      push(roof, ...triangle)
-      continue
+  const emit = polygon => {
+    for (let i = 2; i < polygon.length; i++) {
+      for (const p of [polygon[0], polygon[i - 1], polygon[i]]) roof.push(p.x, p.y, height(p))
     }
-    // Rotate so the lone vertex comes first, keeping the winding.
-    const lone = positive.length === 1 ? positive[0] : negative[0]
-    const start = triangle.indexOf(lone)
-    const [a, b, c] = [0, 1, 2].map(offset => triangle[(start + offset) % 3])
-    const ab = Math.sign(side(b)) === 0 ? b : crossing(a, b)
-    const ac = Math.sign(side(c)) === 0 ? c : crossing(a, c)
-    push(roof, a, ab, ac)
-    if (ab !== b) push(roof, ab, b, c)
-    if (ac !== c) push(roof, ab, c, ac)
+  }
+  for (const indices of ShapeUtils.triangulateShape(outer, holes)) {
+    let piece = indices.map(i => vertices[i])
+    const values = piece.map(offset)
+    const min = Math.min(...values), max = Math.max(...values)
+    for (const cut of cuts) {
+      if (cut <= min) continue
+      if (cut >= max) break
+      const before = [], after = []
+      for (let i = 0; i < piece.length; i++) {
+        const a = piece[i], b = piece[(i + 1) % piece.length]
+        const da = offset(a) - cut, db = offset(b) - cut
+        if (da <= 0) before.push(a)
+        if (da >= 0) after.push(a)
+        if (da * db < 0) {
+          const point = crossing(a, b, cut)
+          before.push(point)
+          after.push(point)
+        }
+      }
+      emit(before)
+      piece = after
+    }
+    emit(piece)
   }
 
-  // Gable walls: each edge from the eaves up to the roof edge above it.
+  // Close only the exterior and courtyard edges, including every change of slope.
   for (const ring of [outer, ...holes]) {
     for (let index = 0; index < ring.length; index++) {
       const a = ring[index], b = ring[(index + 1) % ring.length]
-      const points = !shed && Math.sign(side(a)) * Math.sign(side(b)) < 0 ? [a, crossing(a, b), b] : [a, b]
+      const start = offset(a), end = offset(b)
+      const between = cuts.filter(cut => (start - cut) * (end - cut) < 0)
+      if (start > end) between.reverse()
+      const points = [a, ...between.map(cut => crossing(a, b, cut)), b]
       for (let part = 0; part < points.length - 1; part++) {
         const p = points[part], q = points[part + 1]
         const hp = height(p), hq = height(q)
-        if (hp - eaves < 0.01 && hq - eaves < 0.01) continue
         if (hq - eaves >= 0.01) gables.push(p.x, p.y, eaves, q.x, q.y, eaves, q.x, q.y, hq)
         if (hp - eaves >= 0.01) gables.push(p.x, p.y, eaves, q.x, q.y, hq, p.x, p.y, hp)
       }
@@ -234,7 +248,7 @@ function split(triangles, step, settled = () => false) {
 // samples more closely.
 const groundStep = 1.5
 const footing = 0.5
-// A house on the bank of the exaggerated relief keeps at least this much wall above the highest ground under its roof.
+// A house on the sloping bank keeps at least this much wall above the highest ground under its roof.
 const eaveClearance = 0.3
 const fenceStep = 1
 // Hulls, their rim lines and the sides of landings, which run down the steepest part of the bank, sample it closer.
@@ -330,7 +344,7 @@ export function earlyBlockRoofGroup(blocks, origin, scale, grade = '', { water =
   }
   /** Upright strips along a line from `bottom` to `top`, each a function of the ground under a point. */
   /** Feet along a run, with feet added between two wherever the ground between them leaves the line joining them by more
-   * than `tolerance`, so a sharp fold of the ×20 relief shows no sky under a wall and buries no fence. A wall's foot reaches
+   * than `tolerance`, so a sharp fold of the bank shows no sky under a wall and buries no fence. A wall's foot reaches
    * under the ground, so only a dip counts for it; a fence stands on the ground, so a rise counts too. On level ground and
    * even slopes the feet stay those of `along`. The ground is probed midway between two feet, or at each of `probes`, the
    * shares of the way between them, and feet come no closer than `shortest` metres.
@@ -423,10 +437,9 @@ export function earlyBlockRoofGroup(blocks, origin, scale, grade = '', { water =
       : properties.roof_form === 'cone'
         ? apexTriangles(rings, eaves, local(/** @type {[number, number]} */ (properties.apex)), Number(properties.rise))
         : roofTriangles(rings, eaves, Number(properties.ridge), landmark ? Number(properties.pitch) : roofPitch[properties.roof],
-          properties.roof_form === 'shed' ? Number(properties.shed) : 0)
+          properties.roof_form === 'shed' ? Number(properties.shed) : 0, undefined, !landmark)
     // A conjectural house stands level at the ground under its middle, as MapLibre stands a volume, raised only as far
-    // as keeps its eaves and overhang clear of the highest ground along its walls and under its roof. A house that
-    // stood on the highest ground would show a wall several times its height on the downhill side of a ×20 bank.
+    // as keeps its eaves and overhang clear of the highest ground along its walls and under its roof.
     const feet = properties.conjectural ? follow(along(rings[0], groundStep), footing / 2) : []
     let floor = 0
     if (feet.length) {
@@ -443,7 +456,7 @@ export function earlyBlockRoofGroup(blocks, origin, scale, grade = '', { water =
     if (!graded) ink.push(...lift(lines, floor))
     if (properties.conjectural && whole) {
       // The walls rise from the floor, or from the ground where it stands higher, to the level eaves. Below the floor a
-      // timber skirt reaches down the bank to the ground: a drawing device for the ×20 relief, not a claim about
+      // timber skirt reaches down the bank to the ground: a drawing device for sloping ground, not a claim about
       // foundations, so the house keeps its own height on the downhill side.
       add(unitWalls, tone + properties.wall, upright(feet, base => Math.max(base - foot, floor), () => floor + eaves), owner)
       add(unitWalls, tone + 'timber', upright(feet, base => base - foot, base => Math.max(base - foot, floor)), owner)

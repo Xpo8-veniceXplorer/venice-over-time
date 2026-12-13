@@ -7,15 +7,15 @@ import { earlyMeshSites } from './early-style.js'
 import { shadowStep } from './key-light.js'
 import { defaultChurchReading } from './state.js'
 
-// Relief for the lagoon editions before 900 in the 3D view. Each cell of the lagoon model
+// Relief for the lagoon editions in the 3D view. Each cell of the lagoon model
 // stands at its schematic surface above the edition's water. Water and the flats under it lie
-// level. The land and marsh rise under 3 m above the water, under 2 pixels at neighbourhood zoom, so
-// the heights are exaggerated. Each cell climbs to its height up a bank inside its own outline,
+// level. The land and marsh rise at the same scale as the buildings.
+// Each cell climbs to its height up a bank inside its own outline,
 // so no water runs up a bank. The bank slope is illustrative. The browser draws the height tiles.
 // MapLibre stands each extruded volume on the relief at one point and lays its shadow flat at that
 // height, so every volume and its shadow stand on a level terrace (see terraces).
 export { reliefEditions, reliefExaggeration }
-// Exaggerated metres of rise per metre inland. An island narrower than twice a bank's reach
+// Metres of rise per metre inland. An island narrower than twice a bank's reach
 // rises to a ridge rather than a level top.
 export const bankSlope = 0.6
 // A bank built out below a terrace steepens to this slope where it meets the water. Illustrative.
@@ -42,7 +42,7 @@ const frame = { left: mercatorX(west), right: mercatorX(east), top: mercatorY(no
 const cache = new Map()
 
 /**
- * The cells of an edition with their exaggerated heights above a water level, in metres.
+ * The cells of an edition with their modelled heights above a water level, in metres.
  * The cells tile the model's frame. Cells at or under the water have no height.
  * @param {string} eraId @param {'low' | 'working' | 'high'} water
  * @returns {ReliefCell[]}
@@ -435,7 +435,7 @@ export function encodeTerrarium(heights) {
 const supported = () => typeof globalThis.createImageBitmap === 'function' && typeof globalThis.ImageData === 'function'
 
 /**
- * Whether an early style stands on relief: the 3D view of an edition before 900. The inspection
+ * Whether an early style stands on relief: the 3D view of a lagoon edition. The inspection
  * views and the 1500 terrain reference stay flat, as their banks do.
  * @param {string} eraId @param {{flat?: boolean, grade?: string, terrainReference?: boolean}} [options]
  */

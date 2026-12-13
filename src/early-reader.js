@@ -348,10 +348,14 @@ export function earlyEditionNotes(era, locale) {
   const depiction = (locale === 'it' && era.depictionIt) || era.depiction
   const legendary = era.id === '421'
   const roofs = domesticRoofNotes[era.id]
+  const ducalNote = locale === 'it'
+    ? 'Nella vista 3D le linee sfumate lungo le piante ipotetiche a San Marco indicano gli edifici di cui è attestata la presenza. L’altezza, la forma del tetto e i materiali restano incerti. Delle tre torri del palazzo, Giovanni Diacono menziona solo la torre orientale.'
+    : 'In the 3D view, fading lines along the inferred plans at San Marco mark buildings known to have stood here. Their height, roof shape and materials remain uncertain. Of the three palace towers, John the Deacon mentions only the eastern tower.'
   return `<div class="review-panel"><h2>${h(t.notes)}</h2><p class="date-pill">${h(era.label)}</p><h3>${h(era.title)}</h3>
     ${legendary ? `<h3>${h(t.early.legend)}</h3>` : ''}<p>${h(depiction)}</p>
     ${legendary ? rivoalto421Notes(locale) : ''}
     ${limits ? `<h3>${h(t.early.limits)}</h3><p>${h(limits)}</p>` : ''}
+    ${['c1000', 'c1100', 'c1120'].includes(era.id) ? `<p>${h(ducalNote)}</p>` : ''}
     ${era.id === 'c1346' ? sanSalvadorAppearance(locale) : ''}
     ${roofs ? `<details data-domestic-roof-notes><summary>${locale === 'it' ? 'Coperture degli edifici' : 'Building roofs'}</summary>
       <p>${h(roofs.note[locale])}</p>${sourceList(roofs.sources, locale)}</details>` : ''}
@@ -545,8 +549,9 @@ const blockWords = {
     describe: (wall, roof, storeys, height) =>
       `${wall[0].toUpperCase() + wall.slice(1)} walls, ${roof} roof, ${storeys} ${storeys === 1 ? 'storey' : 'storeys'}, eaves at ${height} m.`,
     plotNote: 'No house is drawn on this lot. The lot stays open as a plot, yard or garden.',
-    groupNote: (units, plots, from, to, source) => `${units} ${units === 1 ? 'house' : 'houses'} and ${plots} open ${plots === 1 ? 'plot' : 'plots'}. ${
-      from === to ? from : `${from}–${to}`} ${to === 1 ? 'storey' : 'storeys'}. Carried back from the 1500 group ${source}.`,
+    groupNote: (units, plots, from, to, source, traces) => `${units} ${units === 1 ? 'house' : 'houses'} and ${plots} open ${plots === 1 ? 'plot' : 'plots'}. ${
+      from === to ? from : `${from}–${to}`} ${to === 1 ? 'storey' : 'storeys'}. ${traces
+      ? `Drawn on the lost buildings traced for 1500: ${traces.join(', ')}.` : `Carried back from the 1500 group ${source}.`}`,
     passage: 'A passage runs under the house, as in the 1500 group.',
     replaces: 'Replaces the representative group',
     reasoning: 'Grades and reasoning',
@@ -559,8 +564,9 @@ const blockWords = {
     describe: (wall, roof, storeys, height) =>
       `Pareti in ${wall}, tetto in ${roof}, ${storeys} ${storeys === 1 ? 'piano' : 'piani'}, gronda a ${height} m.`,
     plotNote: 'Su questo lotto non è disegnata alcuna casa. Il lotto resta libero come terreno, corte od orto.',
-    groupNote: (units, plots, from, to, source) => `${units} ${units === 1 ? 'casa' : 'case'} e ${plots} ${plots === 1 ? 'lotto libero' : 'lotti liberi'}. ${
-      from === to ? from : `${from}–${to}`} ${to === 1 ? 'piano' : 'piani'}. Riportato dal gruppo del 1500 ${source}.`,
+    groupNote: (units, plots, from, to, source, traces) => `${units} ${units === 1 ? 'casa' : 'case'} e ${plots} ${plots === 1 ? 'lotto libero' : 'lotti liberi'}. ${
+      from === to ? from : `${from}–${to}`} ${to === 1 ? 'piano' : 'piani'}. ${traces
+      ? `Disegnato sugli edifici scomparsi ricalcati per il 1500: ${traces.join(', ')}.` : `Riportato dal gruppo del 1500 ${source}.`}`,
     passage: 'Sotto la casa passa un sottoportico, come nel gruppo del 1500.',
     replaces: 'Sostituisce il gruppo esemplificativo',
     reasoning: 'Gradi e motivazioni',
@@ -917,7 +923,7 @@ export function earlyBlockCard(id, era, locale) {
       new Intl.NumberFormat(locale, { maximumFractionDigits: 1 }).format(f.height)))}</p>` : ''}
     ${f.kind === 'roof-unit' && f.base ? `<p>${h(t.passage)}</p>` : ''}
     ${f.kind === 'open-plot' ? `<p>${h(t.plotNote)}</p>` : ''}
-    ${g ? `<p>${h(t.groupNote(g.units, g.open_plots, g.storeys[0], g.storeys[1], g.block_1500))}</p>` : ''}
+    ${g ? `<p>${h(t.groupNote(g.units, g.open_plots, g.storeys[0], g.storeys[1], g.block_1500, g.traces))}</p>` : ''}
     ${isGroup ? `<ul>${settings.map(setting => `<li>${h(t.breakdown(blocks.profiles[setting].label[locale],
       entries.find(entry => entry.setting === setting && !entry.plot)?.count ?? 0,
       entries.find(entry => entry.setting === setting && entry.plot)?.count ?? 0))}</li>`).join('')}</ul>` : ''}

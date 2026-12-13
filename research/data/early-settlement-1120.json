@@ -18,16 +18,6 @@
       "url": "research/notes/early/early-1120.md",
       "access": "Repository note. The parishes and church discs of c. 1120, the households rule, the house shares and the Gradenigo canal front."
     },
-    "early-1050": {
-      "title": "c. 1050 · The Gradenigo market",
-      "url": "research/notes/early/early-1050.md",
-      "access": "Repository note. The Gradenigo canal front of July 1051, defined in research/data/early-1050.json."
-    },
-    "baracchi-1873": {
-      "title": "Antonio Baracchi (ed. Rinaldo Fulin), ‘Le carte del mille e del millecento che si conservano nel R. Archivio notarile di Venezia’, Archivio Veneto 6 (1873), doc. II, pp. 317–319",
-      "url": "https://archive.org/details/ArchivioVeneto6",
-      "access": "Read by the c. 1050 research."
-    },
     "lagoon-c1120": {
       "title": "Rivoalto archipelago at c. 1120",
       "url": "research/data/early-lagoon/rivoalto-archipelago-c1120.json"
@@ -127,15 +117,15 @@
       },
       "terrain": "research/data/early-lagoon/geometry-c1120.json",
       "archipelagoHouseholds": {
-        "value": 2049,
+        "value": 2047,
         "range": [
-          1125,
-          3002
+          1124,
+          2999
         ],
         "grade": "D",
         "reason": {
-          "en": "No population is known for c. 1120. The working value is the sum of the Rialto nuclei, 2,049 in all: every nucleus of c. 1100 with its households, Rialto Nova one fewer where the Gradenigo canal front takes its bank, and 14 church hamlets new at c. 1120 at 14 households per ha on the disc ground no older hamlet holds nearer; the range is the sum of their ranges. It follows from the ground, not from a record.",
-          "it": "Non si conosce alcuna popolazione per il 1120 circa. Il valore di lavoro è la somma dei nuclei di Rialto, 2049 in tutto: ogni nucleo del 1100 circa con i suoi nuclei familiari, Rialto Nova con uno in meno dove il fronte sul canale dei Gradenigo ne occupa la riva, e 14 nuovi abitati attorno alle chiese del 1120 circa a 14 nuclei per ha sul terreno del disco che nessun abitato più antico tiene più vicino; l’intervallo è la somma dei loro intervalli. Deriva dal terreno, non da una fonte."
+          "en": "The estimate keeps the established groups of c. 1100. Fourteen groups take 14 households per available hectare around church sites, including five reassessed after the fire of 1106. The total and range sum the Rialto groups. There is no contemporary census.",
+          "it": "La stima mantiene i gruppi consolidati del 1100 circa. Quattordici gruppi ricevono 14 nuclei per ettaro disponibile attorno alle chiese, inclusi cinque rivalutati dopo l’incendio del 1106. Totale e intervallo sommano i gruppi di Rialto. Manca un censimento coevo."
         },
         "sourceIds": [
           "early-1120",
@@ -369,40 +359,6 @@
           }
         }
       }
-    },
-    "rialto-nova": {
-      "c1120": {
-        "state": "present",
-        "text": {
-          "en": "Houses on the small Rialto island round San Giovanni Elemosinario and at San Silvestro, across the Grand Canal from the forum.",
-          "it": "Case sulla piccola isola di Rialto attorno a San Giovanni Elemosinario e a San Silvestro, di fronte al foro oltre il Canal Grande."
-        },
-        "massing": "default-on",
-        "households": {
-          "value": 55,
-          "range": [
-            40,
-            120
-          ],
-          "grade": "D",
-          "basis": {
-            "en": "The households of c. 1100 that the ground of the hamlet holds at no more than 20 per ha, the rule of c. 1100: 55 of 56. The Gradenigo canal front of 1051 takes the bank north of the market block with its frontage, so the hamlet holds a little less ground than at c. 1100. No record dates a loss of households.",
-            "it": "I nuclei familiari del 1100 circa che il terreno dell’abitato accoglie a non più di 20 per ha, la regola del 1100 circa: 55 su 56. Il fronte sul canale dei Gradenigo del 1051 occupa con il suo affaccio la riva a nord dell’isolato del mercato, perciò l’abitato ha un po’ meno terreno che intorno al 1100. Nessuna fonte data una perdita di nuclei familiari."
-          },
-          "sourceIds": [
-            "early-1120",
-            "early-1050"
-          ]
-        },
-        "extentHa": {
-          "value": 5.7,
-          "range": [
-            2,
-            8
-          ],
-          "grade": "D"
-        }
-      }
     }
   },
   "newNuclei": [
@@ -423,15 +379,15 @@
           },
           "massing": "default-on",
           "households": {
-            "value": 15,
+            "value": 14,
             "range": [
-              9,
-              22
+              8,
+              19
             ],
             "grade": "D",
             "basis": {
-              "en": "A church hamlet new at c. 1120, at the packet’s working density of 14 per ha (8–20) on the 1.1 ha of land in its church’s 80 m disc that no older hamlet holds nearer: 15 households (9–22).",
-              "it": "Un abitato attorno a una chiesa nuovo intorno al 1120, alla densità di lavoro del pacchetto di 14 per ha (8–20) sui 1,1 ha di terreno del disco di 80 m della sua chiesa che nessun abitato più antico occupa più da vicino: 15 nuclei familiari (9–22)."
+              "en": "The model assigns 14 households per hectare to 0.97 ha of available ground within 80 m of the church. This gives 14 households, with a range of 8–19 at 8–20 per hectare.",
+              "it": "Il modello assegna 14 nuclei familiari per ettaro ai 0,97 ha disponibili entro 80 m dalla chiesa. Ne risultano 14 nuclei, con un intervallo di 8–19 alla densità di 8–20 per ettaro."
             },
             "sourceIds": [
               "early-1120",
@@ -439,9 +395,9 @@
             ]
           },
           "extentHa": {
-            "value": 1.1,
+            "value": 0.97,
             "range": [
-              0.8,
+              0.68,
               8
             ],
             "grade": "D"
@@ -509,15 +465,15 @@
           },
           "massing": "default-on",
           "households": {
-            "value": 3,
+            "value": 1,
             "range": [
-              2,
-              4
+              1,
+              2
             ],
             "grade": "D",
             "basis": {
-              "en": "A church hamlet new at c. 1120, at the packet’s working density of 14 per ha (8–20) on the 0.2 ha of land in its church’s 80 m disc that no older hamlet holds nearer: 3 households (2–4).",
-              "it": "Un abitato attorno a una chiesa nuovo intorno al 1120, alla densità di lavoro del pacchetto di 14 per ha (8–20) sui 0,2 ha di terreno del disco di 80 m della sua chiesa che nessun abitato più antico occupa più da vicino: 3 nuclei familiari (2–4)."
+              "en": "The model assigns 14 households per hectare to 0.08 ha of available ground within 80 m of the church. This gives one household, with a range of 1–2 at 8–20 per hectare.",
+              "it": "Il modello assegna 14 nuclei familiari per ettaro agli 0,08 ha disponibili entro 80 m dalla chiesa. Ne risulta un nucleo, con un intervallo di 1–2 alla densità di 8–20 per ettaro."
             },
             "sourceIds": [
               "early-1120",
@@ -525,9 +481,9 @@
             ]
           },
           "extentHa": {
-            "value": 0.2,
+            "value": 0.08,
             "range": [
-              0.2,
+              0.06,
               8
             ],
             "grade": "D"
@@ -595,15 +551,15 @@
           },
           "massing": "default-on",
           "households": {
-            "value": 19,
+            "value": 18,
             "range": [
               11,
-              27
+              26
             ],
             "grade": "D",
             "basis": {
-              "en": "A church hamlet new at c. 1120, at the packet’s working density of 14 per ha (8–20) on the 1.3 ha of land in its church’s 80 m disc that no older hamlet holds nearer: 19 households (11–27).",
-              "it": "Un abitato attorno a una chiesa nuovo intorno al 1120, alla densità di lavoro del pacchetto di 14 per ha (8–20) sui 1,3 ha di terreno del disco di 80 m della sua chiesa che nessun abitato più antico occupa più da vicino: 19 nuclei familiari (11–27)."
+              "en": "The model assigns 14 households per hectare to 1.32 ha of available ground within 80 m of the church. This gives 18 households, with a range of 11–26 at 8–20 per hectare.",
+              "it": "Il modello assegna 14 nuclei familiari per ettaro ai 1,32 ha disponibili entro 80 m dalla chiesa. Ne risultano 18 nuclei, con un intervallo di 11–26 alla densità di 8–20 per ettaro."
             },
             "sourceIds": [
               "early-1120",
@@ -611,9 +567,9 @@
             ]
           },
           "extentHa": {
-            "value": 1.3,
+            "value": 1.32,
             "range": [
-              1,
+              0.92,
               8
             ],
             "grade": "D"
@@ -681,15 +637,15 @@
           },
           "massing": "default-on",
           "households": {
-            "value": 10,
+            "value": 11,
             "range": [
-              5,
-              14
+              6,
+              15
             ],
             "grade": "D",
             "basis": {
-              "en": "A church hamlet new at c. 1120, at the packet’s working density of 14 per ha (8–20) on the 0.7 ha of land in its church’s 80 m disc that no older hamlet holds nearer: 10 households (5–14).",
-              "it": "Un abitato attorno a una chiesa nuovo intorno al 1120, alla densità di lavoro del pacchetto di 14 per ha (8–20) sui 0,7 ha di terreno del disco di 80 m della sua chiesa che nessun abitato più antico occupa più da vicino: 10 nuclei familiari (5–14)."
+              "en": "The model assigns 14 households per hectare to 0.75 ha of available ground within 80 m of the church. This gives 11 households, with a range of 6–15 at 8–20 per hectare.",
+              "it": "Il modello assegna 14 nuclei familiari per ettaro ai 0,75 ha disponibili entro 80 m dalla chiesa. Ne risultano 11 nuclei, con un intervallo di 6–15 alla densità di 8–20 per ettaro."
             },
             "sourceIds": [
               "early-1120",
@@ -697,9 +653,9 @@
             ]
           },
           "extentHa": {
-            "value": 0.7,
+            "value": 0.75,
             "range": [
-              0.5,
+              0.53,
               8
             ],
             "grade": "D"
@@ -774,8 +730,8 @@
             ],
             "grade": "D",
             "basis": {
-              "en": "A church hamlet new at c. 1120, at the packet’s working density of 14 per ha (8–20) on the 0.3 ha of land in its church’s 80 m disc that no older hamlet holds nearer: 4 households (2–6).",
-              "it": "Un abitato attorno a una chiesa nuovo intorno al 1120, alla densità di lavoro del pacchetto di 14 per ha (8–20) sui 0,3 ha di terreno del disco di 80 m della sua chiesa che nessun abitato più antico occupa più da vicino: 4 nuclei familiari (2–6)."
+              "en": "The model assigns 14 households per hectare to 0.31 ha of available ground within 80 m of the church. This gives 4 households, with a range of 2–6 at 8–20 per hectare.",
+              "it": "Il modello assegna 14 nuclei familiari per ettaro ai 0,31 ha disponibili entro 80 m dalla chiesa. Ne risultano 4 nuclei, con un intervallo di 2–6 alla densità di 8–20 per ettaro."
             },
             "sourceIds": [
               "early-1120",
@@ -783,9 +739,9 @@
             ]
           },
           "extentHa": {
-            "value": 0.3,
+            "value": 0.31,
             "range": [
-              0.2,
+              0.22,
               8
             ],
             "grade": "D"
@@ -860,8 +816,8 @@
             ],
             "grade": "D",
             "basis": {
-              "en": "A church hamlet new at c. 1120, at the packet’s working density of 14 per ha (8–20) on the 2 ha of land in its church’s 80 m disc that no older hamlet holds nearer: 28 households (16–40).",
-              "it": "Un abitato attorno a una chiesa nuovo intorno al 1120, alla densità di lavoro del pacchetto di 14 per ha (8–20) sui 2 ha di terreno del disco di 80 m della sua chiesa che nessun abitato più antico occupa più da vicino: 28 nuclei familiari (16–40)."
+              "en": "The model assigns 14 households per hectare to 2.00 ha of available ground within 80 m of the church. This gives 28 households, with a range of 16–40 at 8–20 per hectare.",
+              "it": "Il modello assegna 14 nuclei familiari per ettaro ai 2,00 ha disponibili entro 80 m dalla chiesa. Ne risultano 28 nuclei, con un intervallo di 16–40 alla densità di 8–20 per ettaro."
             },
             "sourceIds": [
               "early-1120",
@@ -939,15 +895,15 @@
           },
           "massing": "default-on",
           "households": {
-            "value": 15,
+            "value": 16,
             "range": [
               9,
-              22
+              23
             ],
             "grade": "D",
             "basis": {
-              "en": "A church hamlet new at c. 1120, at the packet’s working density of 14 per ha (8–20) on the 1.1 ha of land in its church’s 80 m disc that no older hamlet holds nearer: 15 households (9–22).",
-              "it": "Un abitato attorno a una chiesa nuovo intorno al 1120, alla densità di lavoro del pacchetto di 14 per ha (8–20) sui 1,1 ha di terreno del disco di 80 m della sua chiesa che nessun abitato più antico occupa più da vicino: 15 nuclei familiari (9–22)."
+              "en": "The model assigns 14 households per hectare to 1.17 ha of available ground within 80 m of the church. This gives 16 households, with a range of 9–23 at 8–20 per hectare.",
+              "it": "Il modello assegna 14 nuclei familiari per ettaro ai 1,17 ha disponibili entro 80 m dalla chiesa. Ne risultano 16 nuclei, con un intervallo di 9–23 alla densità di 8–20 per ettaro."
             },
             "sourceIds": [
               "early-1120",
@@ -955,9 +911,9 @@
             ]
           },
           "extentHa": {
-            "value": 1.1,
+            "value": 1.17,
             "range": [
-              0.8,
+              0.82,
               8
             ],
             "grade": "D"
@@ -1032,8 +988,8 @@
             ],
             "grade": "D",
             "basis": {
-              "en": "A church hamlet new at c. 1120, at the packet’s working density of 14 per ha (8–20) on the 1.8 ha of land in its church’s 80 m disc that no older hamlet holds nearer: 25 households (14–36).",
-              "it": "Un abitato attorno a una chiesa nuovo intorno al 1120, alla densità di lavoro del pacchetto di 14 per ha (8–20) sui 1,8 ha di terreno del disco di 80 m della sua chiesa che nessun abitato più antico occupa più da vicino: 25 nuclei familiari (14–36)."
+              "en": "The model assigns 14 households per hectare to 1.80 ha of available ground within 80 m of the church. This gives 25 households, with a range of 14–36 at 8–20 per hectare.",
+              "it": "Il modello assegna 14 nuclei familiari per ettaro ai 1,80 ha disponibili entro 80 m dalla chiesa. Ne risultano 25 nuclei, con un intervallo di 14–36 alla densità di 8–20 per ettaro."
             },
             "sourceIds": [
               "early-1120",
@@ -1043,7 +999,7 @@
           "extentHa": {
             "value": 1.8,
             "range": [
-              1.3,
+              1.26,
               8
             ],
             "grade": "D"
@@ -1111,15 +1067,15 @@
           },
           "massing": "default-on",
           "households": {
-            "value": 28,
+            "value": 27,
             "range": [
               16,
               39
             ],
             "grade": "D",
             "basis": {
-              "en": "A church hamlet new at c. 1120, at the packet’s working density of 14 per ha (8–20) on the 2 ha of land in its church’s 80 m disc that no older hamlet holds nearer: 28 households (16–39).",
-              "it": "Un abitato attorno a una chiesa nuovo intorno al 1120, alla densità di lavoro del pacchetto di 14 per ha (8–20) sui 2 ha di terreno del disco di 80 m della sua chiesa che nessun abitato più antico occupa più da vicino: 28 nuclei familiari (16–39)."
+              "en": "The model assigns 14 households per hectare to 1.96 ha of available ground within 80 m of the church. This gives 27 households, with a range of 16–39 at 8–20 per hectare.",
+              "it": "Il modello assegna 14 nuclei familiari per ettaro ai 1,96 ha disponibili entro 80 m dalla chiesa. Ne risultano 27 nuclei, con un intervallo di 16–39 alla densità di 8–20 per ettaro."
             },
             "sourceIds": [
               "early-1120",
@@ -1127,9 +1083,9 @@
             ]
           },
           "extentHa": {
-            "value": 2,
+            "value": 1.96,
             "range": [
-              1.4,
+              1.37,
               8
             ],
             "grade": "D"
@@ -1204,8 +1160,8 @@
             ],
             "grade": "D",
             "basis": {
-              "en": "A church hamlet new at c. 1120, at the packet’s working density of 14 per ha (8–20) on the 1.8 ha of land in its church’s 80 m disc that no older hamlet holds nearer: 25 households (14–35).",
-              "it": "Un abitato attorno a una chiesa nuovo intorno al 1120, alla densità di lavoro del pacchetto di 14 per ha (8–20) sui 1,8 ha di terreno del disco di 80 m della sua chiesa che nessun abitato più antico occupa più da vicino: 25 nuclei familiari (14–35)."
+              "en": "The model assigns 14 households per hectare to 1.75 ha of available ground within 80 m of the church. This gives 25 households, with a range of 14–35 at 8–20 per hectare.",
+              "it": "Il modello assegna 14 nuclei familiari per ettaro ai 1,75 ha disponibili entro 80 m dalla chiesa. Ne risultano 25 nuclei, con un intervallo di 14–35 alla densità di 8–20 per ettaro."
             },
             "sourceIds": [
               "early-1120",
@@ -1213,9 +1169,9 @@
             ]
           },
           "extentHa": {
-            "value": 1.8,
+            "value": 1.75,
             "range": [
-              1.3,
+              1.23,
               8
             ],
             "grade": "D"
@@ -1290,8 +1246,8 @@
             ],
             "grade": "D",
             "basis": {
-              "en": "A church hamlet new at c. 1120, at the packet’s working density of 14 per ha (8–20) on the 1.3 ha of land in its church’s 80 m disc that no older hamlet holds nearer: 18 households (10–26).",
-              "it": "Un abitato attorno a una chiesa nuovo intorno al 1120, alla densità di lavoro del pacchetto di 14 per ha (8–20) sui 1,3 ha di terreno del disco di 80 m della sua chiesa che nessun abitato più antico occupa più da vicino: 18 nuclei familiari (10–26)."
+              "en": "The model assigns 14 households per hectare to 1.29 ha of available ground within 80 m of the church. This gives 18 households, with a range of 10–26 at 8–20 per hectare.",
+              "it": "Il modello assegna 14 nuclei familiari per ettaro ai 1,29 ha disponibili entro 80 m dalla chiesa. Ne risultano 18 nuclei, con un intervallo di 10–26 alla densità di 8–20 per ettaro."
             },
             "sourceIds": [
               "early-1120",
@@ -1299,7 +1255,7 @@
             ]
           },
           "extentHa": {
-            "value": 1.3,
+            "value": 1.29,
             "range": [
               0.9,
               8
@@ -1376,8 +1332,8 @@
             ],
             "grade": "D",
             "basis": {
-              "en": "A church hamlet new at c. 1120, at the packet’s working density of 14 per ha (8–20) on the 1.1 ha of land in its church’s 80 m disc that no older hamlet holds nearer: 16 households (9–23).",
-              "it": "Un abitato attorno a una chiesa nuovo intorno al 1120, alla densità di lavoro del pacchetto di 14 per ha (8–20) sui 1,1 ha di terreno del disco di 80 m della sua chiesa che nessun abitato più antico occupa più da vicino: 16 nuclei familiari (9–23)."
+              "en": "The model assigns 14 households per hectare to 1.14 ha of available ground within 80 m of the church. This gives 16 households, with a range of 9–23 at 8–20 per hectare.",
+              "it": "Il modello assegna 14 nuclei familiari per ettaro ai 1,14 ha disponibili entro 80 m dalla chiesa. Ne risultano 16 nuclei, con un intervallo di 9–23 alla densità di 8–20 per ettaro."
             },
             "sourceIds": [
               "early-1120",
@@ -1385,7 +1341,7 @@
             ]
           },
           "extentHa": {
-            "value": 1.1,
+            "value": 1.14,
             "range": [
               0.8,
               8
@@ -1455,15 +1411,15 @@
           },
           "massing": "default-on",
           "households": {
-            "value": 7,
+            "value": 8,
             "range": [
               4,
-              10
+              11
             ],
             "grade": "D",
             "basis": {
-              "en": "A church hamlet new at c. 1120, at the packet’s working density of 14 per ha (8–20) on the 0.5 ha of land in its church’s 80 m disc that no older hamlet holds nearer: 7 households (4–10).",
-              "it": "Un abitato attorno a una chiesa nuovo intorno al 1120, alla densità di lavoro del pacchetto di 14 per ha (8–20) sui 0,5 ha di terreno del disco di 80 m della sua chiesa che nessun abitato più antico occupa più da vicino: 7 nuclei familiari (4–10)."
+              "en": "The model assigns 14 households per hectare to 0.54 ha of available ground within 80 m of the church. This gives 8 households, with a range of 4–11 at 8–20 per hectare.",
+              "it": "Il modello assegna 14 nuclei familiari per ettaro ai 0,54 ha disponibili entro 80 m dalla chiesa. Ne risultano 8 nuclei, con un intervallo di 4–11 alla densità di 8–20 per ettaro."
             },
             "sourceIds": [
               "early-1120",
@@ -1471,9 +1427,9 @@
             ]
           },
           "extentHa": {
-            "value": 0.5,
+            "value": 0.54,
             "range": [
-              0.4,
+              0.38,
               8
             ],
             "grade": "D"
@@ -1547,8 +1503,8 @@
             ],
             "grade": "D",
             "basis": {
-              "en": "A church hamlet new at c. 1120, at the packet’s working density of 14 per ha (8–20) on the 0.2 ha of land in its church’s 80 m disc that no older hamlet holds nearer: 3 households (2–4).",
-              "it": "Un abitato attorno a una chiesa nuovo intorno al 1120, alla densità di lavoro del pacchetto di 14 per ha (8–20) sui 0,2 ha di terreno del disco di 80 m della sua chiesa che nessun abitato più antico occupa più da vicino: 3 nuclei familiari (2–4)."
+              "en": "The model assigns 14 households per hectare to 0.21 ha of available ground within 80 m of the church. This gives 3 households, with a range of 2–4 at 8–20 per hectare.",
+              "it": "Il modello assegna 14 nuclei familiari per ettaro ai 0,21 ha disponibili entro 80 m dalla chiesa. Ne risultano 3 nuclei, con un intervallo di 2–4 alla densità di 8–20 per ettaro."
             },
             "sourceIds": [
               "early-1120",
@@ -1556,9 +1512,9 @@
             ]
           },
           "extentHa": {
-            "value": 0.2,
+            "value": 0.21,
             "range": [
-              0.2,
+              0.15,
               8
             ],
             "grade": "D"
@@ -1606,137 +1562,6 @@
             45.45816
           ],
           "sourceId": "early-medieval"
-        }
-      ]
-    },
-    {
-      "id": "gradenigo-canal-front",
-      "name": {
-        "en": "The Gradenigo canal front",
-        "it": "Il fronte sul canale dei Gradenigo"
-      },
-      "kind": "market",
-      "area": "rivoalto",
-      "editions": {
-        "c1120": {
-          "state": "present",
-          "massing": "default-on",
-          "text": {
-            "en": "The Gradenigo canal front of July 1051: ten stalls with a timber upper floor on the bank of the Grand Canal at the north end of the market block, from the mouth of the rio of San Giovanni, carried from c. 1050, since no record dates their removal.",
-            "it": "Il fronte sul canale dei Gradenigo del luglio 1051: dieci botteghe con un piano superiore ligneo sulla riva del Canal Grande all’estremità settentrionale dell’isolato del mercato, dalla foce del rio di San Giovanni, riportate dal 1050 circa, poiché nessuna fonte ne data la scomparsa."
-          },
-          "extentHa": {
-            "value": 0.01,
-            "range": [
-              0.01,
-              0.01
-            ],
-            "grade": "C"
-          },
-          "market": {
-            "blockId": "rialto-market-block",
-            "bank": {
-              "stalls": 10,
-              "zone": "rivoalto-channel",
-              "setbackM": 0.5,
-              "clearM": 6,
-              "mouth": {
-                "end": -1,
-                "side": -1
-              }
-            },
-            "note": {
-              "en": "One straight row on the bank of the Grand Canal, “supra canale de rivoalto” as the deed of 1051 has it, its stalls side by side and facing the canal, each front at least half a metre behind the modelled bank, with no house, landing or boat between them and the water. The row starts at the mouth of the rio of San Giovanni Confessore, against which the deed puts Pietro Gradenigo’s three shares, and runs south-east along the bank: Pietro’s 58½ feet (20.3 m) on the canal, then Gradonico’s 19½ feet (position C).",
-              "it": "Una fila diritta sulla riva del Canal Grande, “supra canale de rivoalto” come dice l’atto del 1051, con le botteghe affiancate e rivolte al canale, ciascuna con il fronte almeno mezzo metro dietro la riva del modello, senza case, approdi o barche tra esse e l’acqua. La fila comincia alla foce del rio di San Giovanni Confessore, contro il quale l’atto pone le tre quote di Pietro Gradenigo, e corre verso sud-est lungo la riva: i 58½ piedi (20,3 m) di Pietro sul canale, poi i 19½ piedi di Gradonico (posizione C)."
-            },
-            "stall": {
-              "widthM": 2.6,
-              "depthM": 3.85,
-              "eavesM": 5.2,
-              "storeys": 2,
-              "wall": "timber",
-              "roof": "shingle",
-              "pitchDeg": 40,
-              "grades": {
-                "footprint": "C",
-                "height": "C",
-                "roof": "C",
-                "appearance": "C",
-                "date": "B",
-                "colour": "C"
-              },
-              "reason": {
-                "position": {
-                  "en": "The deed of 1051 puts Pietro Gradenigo’s three shares against the rio of San Giovanni Confessore, one end on the canal, with 58½ feet on the canal. Dorigo has the rio close his first market quadrangle, which the market block follows; Agazzi has it turn north to the Grand Canal, by the later Beccarie; either way it met the canal at the north end of the market ground. The terrain draws no rio, so the row starts on the modelled bank where the block’s north-west side, carried on past its north corner, meets the Grand Canal, the nearest point of the bank to the rio’s mouth in Dorigo’s reading (C).",
-                  "it": "L’atto del 1051 pone le tre quote di Pietro Gradenigo contro il rio di San Giovanni Confessore, con un’estremità sul canale e 58½ piedi sul canale. Per Dorigo il rio chiudeva il suo primo quadrilatero del mercato, che l’isolato segue; per Agazzi piegava a nord verso il Canal Grande, presso le future Beccarie; in entrambi i casi raggiungeva il canale all’estremità settentrionale dell’area del mercato. Il terreno non disegna il rio, perciò la fila comincia sulla riva del modello dove il lato nord-occidentale dell’isolato, prolungato oltre l’angolo settentrionale, incontra il Canal Grande, il punto della riva più vicino alla foce del rio nella lettura di Dorigo (C)."
-                },
-                "footprint": {
-                  "en": "The deed gives 58½ + 19½ = 78 feet on the canal. In the Venetian foot of 0.3477 m that is 27.1 m, the unit in which c. 1100 draws Dorigo's statio of 7–8 by 10–12 feet as 2.6 × 3.85 m, so the front holds about ten stalls; in the Roman foot it is 23.1 m (Agazzi).",
-                  "it": "L’atto dà 58½ + 19½ = 78 piedi sul canale. Nel piede veneto di 0,3477 m sono 27,1 m, l’unità in cui il 1100 circa disegna la statio di 7–8 per 10–12 piedi di Dorigo come 2,6 × 3,85 m, perciò il fronte accoglie circa dieci botteghe; nel piede romano sono 23,1 m (Agazzi)."
-                },
-                "height": {
-                  "en": "A ground storey with eaves at 2.6 m, as the c. 1100 stalls, and one timber upper floor, the deed's solarii (Agazzi: multi-storey buildings), of the same height, by the type.",
-                  "it": "Un piano terra con gronda a 2,6 m, come le bancarelle del 1100 circa, e un piano superiore ligneo, i solarii dell’atto (Agazzi: edifici a più piani), della stessa altezza, per tipo."
-                },
-                "roof": {
-                  "en": "Shingle, from the deeds' coverings of timber buildings, at 40° as on the c. 1100 stalls.",
-                  "it": "Scandole, dalle coperture degli edifici lignei negli atti, a 40° come sulle bancarelle del 1100 circa."
-                },
-                "appearance": {
-                  "en": "Timber stalls and a timber upper floor, the deed’s stationes and solarii, under shingle (C); their tones are those of weathered timber and shingle, inferred from those materials (C).",
-                  "it": "Botteghe e piano superiore di legno, le stationes e i solarii dell’atto, sotto le scandole (C); le loro tinte sono quelle del legno e delle scandole invecchiati, dedotte da quei materiali (C)."
-                },
-                "date": {
-                  "en": "The Gradenigo division of July 1051 (Codice diplomatico veneziano, nr. 114, read in Baracchi’s transcription) records these stalls with upper floors on the canal (date B). No record dates their removal, and Dorigo reads the Aurio gift of 1097 as placing the Aurio row among the Gradenigo stalls, so the front is carried to c. 1120.",
-                  "it": "La divisione Gradenigo del luglio 1051 (Codice diplomatico veneziano, nr. 114, letta nella trascrizione di Baracchi) registra queste botteghe con piani superiori sul canale (data B). Nessuna fonte ne data la scomparsa, e Dorigo legge il dono Aurio del 1097 come se ponesse la fila degli Aurio tra le botteghe dei Gradenigo, perciò il fronte è riportato al 1120 circa."
-                }
-              },
-              "sourceIds": [
-                "baracchi-1873",
-                "dorigo-1995",
-                "agazzi-2023",
-                "early-1050"
-              ]
-            }
-          }
-        }
-      },
-      "coordinate": [
-        12.334988,
-        45.438595
-      ],
-      "coordinateMethod": "Centre of the market block rialto-market-block in research/data/early-c1100-sites.json, as the c. 1050 packet locates the front.",
-      "coordinateSourceId": "early-1050",
-      "radiusM": 60,
-      "firstSecureDate": {
-        "earliest": 1051,
-        "latest": 1051,
-        "text": {
-          "en": "The Gradenigo division of July 1051 (Codice diplomatico veneziano, nr. 114), read in Baracchi’s transcription.",
-          "it": "La divisione Gradenigo del luglio 1051 (Codice diplomatico veneziano, nr. 114), letta nella trascrizione di Baracchi."
-        }
-      },
-      "sourceIds": [
-        "baracchi-1873",
-        "dorigo-1995",
-        "agazzi-2023",
-        "early-1050"
-      ],
-      "grades": {
-        "position": "C",
-        "date": "B"
-      },
-      "anchors": [
-        {
-          "name": {
-            "en": "the market block at San Giovanni Elemosinario",
-            "it": "l’isolato del mercato a San Giovanni Elemosinario"
-          },
-          "coordinate": [
-            12.334988,
-            45.438595
-          ],
-          "sourceId": "early-1050"
         }
       ]
     }

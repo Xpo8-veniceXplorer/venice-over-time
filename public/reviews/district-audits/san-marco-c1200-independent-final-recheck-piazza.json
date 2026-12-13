@@ -1,0 +1,160 @@
+{
+  "area": "san-marco",
+  "edition": "c1200",
+  "key": "san-marco/c1200",
+  "stage": "independent",
+  "status": "passed",
+  "reviewer": "Independent re-check after the Piazza lots · San Marco (GPT Sol)",
+  "date": "2026-12-13",
+  "record": "/reviews/district-audits/san-marco-c1200-independent-final-recheck-piazza.json",
+  "note": {
+    "en": "The c. 1200 Piazza change adds 45 grade-C houses in seven groups and one open plot on Terranova. The widest frontage is 8.79 m, below the 8.88 m limit. The sites of San Geminiano and the Orseolo hospice stay clear. The bilingual cards give the trace provenance and Terranova’s own evidence. The c. 1346 export is byte-identical to the base.",
+    "it": "La modifica della Piazza nel 1200 circa aggiunge 45 case di grado C in sette gruppi e un lotto libero a Terranova. Il fronte più largo misura 8,79 m, entro il limite di 8,88 m. I siti di San Geminiano e dell’ospizio Orseolo restano liberi. Le schede bilingui indicano la provenienza dei ricalchi e le fonti specifiche di Terranova. Il file esportato per il 1346 circa è identico byte per byte a quello di base."
+  },
+  "method": {
+    "en": "Independent re-check of the Piazza change only at 836a93487, covering every new lot and group, the Terranova plot and group, and the reserved church and hospice sites. Compared the exports with 1b4f042de and 3f7435826, measured the committed polygons in UTM 33N, checked the cited sources, generated all 54 affected reader cards in English and Italian, and exercised the app’s mesh and layer code in Node. The in-app camera views were unverified. The rest of the district’s final review stands.",
+    "it": "Riverifica indipendente della sola modifica della Piazza a 836a93487, estesa a tutti i nuovi lotti e gruppi, al lotto e al gruppo di Terranova e ai siti riservati della chiesa e dell’ospizio. Sono stati confrontati i file esportati con 1b4f042de e 3f7435826, misurati i poligoni in UTM 33N, verificate le fonti citate, generate tutte le 54 schede interessate in inglese e in italiano e verificato in Node il codice che genera le geometrie 3D e i livelli della mappa. Le viste nell’app restano da verificare. Il resto della revisione finale del sestiere resta valido."
+  },
+  "reviewedHead": "836a934874b27c0ccec7b6b2ae086e1f250e95d0",
+  "change": "c1200-romanesque-ground, 1b4f042de..836a93487, with the second-round corrections in 3f7435826..836a93487",
+  "rechecks": "/reviews/district-audits/san-marco-c1200-independent-final.json",
+  "checked": [
+    {
+      "ids": [
+        "c1200-san-marco-1500-procurators-range",
+        "c1200-san-marco-1500-west-wing-north",
+        "c1200-san-marco-1500-west-wing-south",
+        "c1200-san-marco-1500-piazzetta-hostelries",
+        "c1200-san-marco-1500-piazzetta-bread-shops",
+        "c1200-san-marco-1500-beccheria",
+        "c1200-san-marco-1500-zecca"
+      ],
+      "attributes": [
+        "position",
+        "footprint",
+        "height",
+        "roof",
+        "appearance",
+        "date",
+        "sources",
+        "bilingual reader"
+      ],
+      "finding": "Seven trace-derived groups contain 45 ordinary houses with grade-C evidence.",
+      "source": "research/data/period-city/san-marco-lost-buildings.json, di Lenardo et al. (2025) fig. 1, the Marciana construction plan, the mapped Zecca outline, Dorigo (1995), and the c. 1200 parish-core profile",
+      "fix": "The groups now carry trace IDs. The reader and research directory name the three kinds of trace evidence.",
+      "evidence": "The groups have 17, 2, 4, 8, 8, 2 and 4 houses in the order listed. The widest measured frontage along its trace axis is 8.785 m. The houses use the parish-core shares and range, yielding 15 brick and 30 timber houses, 15 tile and 30 shingle roofs, and 34 one-storey and 11 two-storey houses. Existing houses already cover parts of the southern west-wing trace. No new house intersects a mapped canal or working-water channel. All 52 house and group cards show the trace references and grade-C reasoning in both languages.",
+      "outcome": "holds"
+    },
+    {
+      "ids": [
+        "c1200-san-marco-terranova",
+        "c1200-san-marco-terranova-island"
+      ],
+      "attributes": [
+        "position",
+        "footprint",
+        "height",
+        "roof",
+        "appearance",
+        "date",
+        "sources",
+        "bilingual reader"
+      ],
+      "finding": "Terranova is one open plot with four granary traces and no houses.",
+      "source": "di Lenardo et al. (2025), §§3.3–3.4 and figs. 1, 15 and 16, and research/data/period-city/san-marco-lost-buildings.json",
+      "fix": "Both cards use Terranova’s own position and footprint reasoning and identify the assumed width around the outside of the granaries.",
+      "evidence": "One valid polygon of 5,035.94 m² covers at least 99% of each granary trace and has zero overlap with house footprints or canal and working-water channel polygons. Position, footprint, appearance and date are C. Height and roof are N. The bilingual reader distinguishes the survey’s 8 Venetian feet for internal alleys from the inferred perimeter width and gives 1341 as the date of the decision to build the granaries.",
+      "outcome": "holds"
+    },
+    {
+      "ids": [
+        "san-marco-1500-san-geminiano",
+        "san-marco-1500-san-geminiano-tower",
+        "san-marco-1500-ospizio-orseolo"
+      ],
+      "attributes": [
+        "exclusion",
+        "footprint clearance",
+        "date",
+        "bilingual notes"
+      ],
+      "finding": "The new house rows reserve the church, tower and hospice sites.",
+      "source": "di Lenardo et al. (2025), §3.3, the Orseolo hospice entry in san-marco-lost-buildings.json, and research/directory/gaps/medieval-open-ground.json",
+      "fix": "The round-two export removes the hospice group and its five lots, clips neighboring lots at its trace, and records the reason for the hold.",
+      "evidence": "The church and tower traces have zero overlap with building footprints. The exported hospice trace has only 0.047 m² of boundary overlap in total across its 831.36 m². The church’s 1173 rebuilding and the hospice’s foundation under Pietro I Orseolo in 976–978 support the holds. The hospice’s c. 1200 footprint remains an open research question.",
+      "outcome": "holds"
+    },
+    {
+      "ids": [
+        "research/data/period-city/blocks-c1200.geojson.gz",
+        "research/data/period-city/blocks-c1346.geojson.gz"
+      ],
+      "attributes": [
+        "edition scope",
+        "render data"
+      ],
+      "finding": "The feature delta is confined to the c. 1200 Piazza additions.",
+      "source": "Committed block exports at 1b4f042de, 3f7435826 and 836a93487, src/early-block-groups.js, and src/early-block-roofs.js",
+      "fix": "Round two preserves the 45 in-scope houses and replaces 1500 group references with the actual traces.",
+      "evidence": "Against the base, the c. 1200 feature list adds exactly 54 records and changes or deletes zero existing records. The c. 1346 Git blob is identical to the base. The mesh code emits pickable roof and gable triangles for all 45 houses at all three water settings. The plot and extrusion layers use the expected feature kinds.",
+      "outcome": "holds"
+    }
+  ],
+  "sameCause": {
+    "en": "All seven house groups use the same trace-based lot rule and parish-core profile. Terranova uses its own plot evidence. The c. 1346 export is byte-identical to the base.",
+    "it": "I sette gruppi di case usano la stessa regola di suddivisione dei ricalchi e il profilo dei nuclei parrocchiali. Terranova ha fonti specifiche per il lotto. Il file esportato per il 1346 circa è identico byte per byte a quello di base."
+  },
+  "visual": {
+    "cameras": [],
+    "closerViews": "The in-app camera views were unverified.",
+    "result": "The generated 3D meshes, map layer configuration and terrain intersections were checked directly. A browser-visible error count was unmeasured."
+  },
+  "visibleErrors": null,
+  "verdict": "passed",
+  "checksRun": [
+    "git diff --check 3f7435826..HEAD passed.",
+    "Focused c. 1200 Piazza test in test/period-city-medieval-blocks.test.js passed.",
+    "Compared decompressed feature records with the base and round-one head, and compared the c. 1346 blob with the base.",
+    "Measured all 54 changed polygons, the source traces, the reserved sites, the canal polygons and the three terrain scenarios with Shapely 2.2.0 and pyproj 3.8.0 in UTM 33N.",
+    "Generated all 54 affected earlyBlockCard records in English and Italian and checked the original 1500-group fallback on an existing group.",
+    "Exercised earlyBlockRoofGroup and earlyBlockLayers in Node, verifying roof and gable ownership for all 45 houses at low, working and high water.",
+    "Author’s reported checks at 836a93487 were lint and typecheck clean, 1606 tests passed with 9 skipped, build passed, and regenerated gzips matched the committed output."
+  ],
+  "sourcesOpened": [
+    "research/data/period-city/san-marco-lost-buildings.json",
+    "research/data/period-city/medieval-edges.json",
+    "research/notes/city/period-city-medieval-blocks.md",
+    "research/directory/gaps/medieval-open-ground.json",
+    "https://mdpi-res.com/d_attachment/heritage/heritage-08-00075/article_deploy/heritage-08-00075.xml",
+    "https://commons.wikimedia.org/wiki/File:Biblioteca_Marciana-construction_plan.jpg",
+    "https://en.wikipedia.org/wiki/Biblioteca_Marciana",
+    "https://en.wikipedia.org/wiki/Zecca_of_Venice",
+    "https://it.wikipedia.org/wiki/Procuratie_Nuove",
+    "https://www.treccani.it/enciclopedia/le-espressioni-d-arte-gli-edifici_%28Storia-di-Venezia%29/"
+  ],
+  "followUps": [
+    {
+      "ids": [
+        "c1200-san-marco-1500-beccheria-lot-01",
+        "c1200-san-marco-1500-beccheria-lot-02",
+        "c1200-san-marco-1500-zecca-lot-01",
+        "c1200-san-marco-1500-zecca-lot-02",
+        "c1200-san-marco-1500-zecca-lot-03",
+        "c1200-san-marco-1500-zecca-lot-04"
+      ],
+      "finding": "At high water, marsh covers about 15% and 100% of the two Beccheria lots and 48% to 61% of the four Zecca lots.",
+      "blocking": false,
+      "note": "The existing c. 1200 renderer draws these houses at every water level. The renderer follow-up was declined as outside the scope of this change."
+    }
+  ],
+  "registryEntry": {
+    "status": "passed",
+    "reviewer": "Independent re-check after the Piazza lots · San Marco (GPT Sol)",
+    "date": "2026-12-13",
+    "note": {
+      "en": "The c. 1200 Piazza change adds 45 grade-C houses in seven groups and one open plot on Terranova. The widest frontage is 8.79 m, below the 8.88 m limit. The sites of San Geminiano and the Orseolo hospice stay clear. The bilingual cards give the trace provenance and Terranova’s own evidence. The c. 1346 export is byte-identical to the base.",
+      "it": "La modifica della Piazza nel 1200 circa aggiunge 45 case di grado C in sette gruppi e un lotto libero a Terranova. Il fronte più largo misura 8,79 m, entro il limite di 8,88 m. I siti di San Geminiano e dell’ospizio Orseolo restano liberi. Le schede bilingui indicano la provenienza dei ricalchi e le fonti specifiche di Terranova. Il file esportato per il 1346 circa è identico byte per byte a quello di base."
+    },
+    "record": "/reviews/district-audits/san-marco-c1200-independent-final-recheck-piazza.json"
+  }
+}

@@ -9,6 +9,7 @@ import { attachPeople } from './people.js'
 import { earlyArcadeLandmarks } from './early-arcades.js'
 import { arsenaleMeshIds, earlyArsenaleLandmarks } from './early-arsenale.js'
 import { earlyDonatoLandmarks } from './early-donato.js'
+import { attachDucalPresence } from './ducal-presence.js'
 import { earlyDucalLandmarks } from './early-ducal.js'
 import { earlyPalmieriLandmarks, palmieriHouse, palmieriTowers } from './early-palmieri.js'
 import { drawsEarlyRoof } from './early-roof-forms.js'
@@ -211,11 +212,13 @@ export function createPeriodSceneLayer({ eraId, grade, reading, arcades = '', wa
     }
     return grades.get(id) ?? 'D'
   } : undefined, eraId, (map, scene, origin, scale) => {
+    const ground = relief ? point => reliefHeight(eraId, water, point, sites) : undefined
+    if (!grade) attachDucalPresence(map, scene, origin, scale, features, ground)
     const removeRoofs = drawsEarlyBlocks(eraId, settlement) ? earlyBlockRoofs({
-      eraId, grade, water, ground: relief ? point => reliefHeight(eraId, water, point, sites) : undefined, onBusy,
+      eraId, grade, water, ground, onBusy,
     })(map, scene, origin, scale) : undefined
     const removeShadows = grade ? undefined : attachGroundShadows(map, scene, origin, scale, earlyShadowCasters,
-      extrusionGround, relief ? lngLat => reliefHeight(eraId, water, lngLat, sites) : undefined)
+      extrusionGround, ground)
     // The boats of c. 1200 and c. 1346 float on the flat working water they were placed on, so the low and high water
     // scenarios leave them out; c. 700 and c. 840 draw theirs with the roofs.
     const removeBoats = hasBoats(eraId) && !relief && water === 'working'
@@ -223,7 +226,7 @@ export function createPeriodSceneLayer({ eraId, grade, reading, arcades = '', wa
     // The people at work stand on the working water's ground, on the relief where it is drawn; the low and high water
     // scenarios leave them out, and the settlement's people go with its houses.
     const removePeople = water === 'working' ? attachPeople(map, scene, eraId, origin, scale, {
-      grade, ground: relief ? lngLat => reliefHeight(eraId, water, lngLat, sites) : undefined,
+      grade, ground,
       settlement: drawsEarlyBlocks(eraId, settlement),
     }) : undefined
     // The medieval city's trodden ground at its true size (src/period-ground.js).

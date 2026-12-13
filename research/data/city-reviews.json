@@ -552,13 +552,13 @@
   "san-marco/c1200": {
     "independent": {
       "status": "passed",
-      "reviewer": "Independent re-check after the basin fix · San Marco (Claude)",
-      "date": "2026-12-08",
+      "reviewer": "Independent re-check after the Piazza lots · San Marco (GPT Sol)",
+      "date": "2026-12-13",
       "note": {
-        "en": "#353 extends the San Marco basin to the dated edge of built ground, which follows the 1500 waterfront: the basin cell gains 33.4 ha and the southern Rivoalto islands lose 5.5 ha, so the proxy ground in front of the Piazzetta and San Moisè is gone and the water meets the edge. Grades, notes and sources hold, the basin now cites the dated edges, no San Marco site record changes class in any water scenario and no block group stands on the new water. The row’s final review stands.",
-        "it": "#353 estende il bacino di San Marco fino al limite datato del suolo edificato, che segue la riva del 1500: la cella del bacino guadagna 33,4 ha e le isole meridionali di Rivoalto ne perdono 5,5, perciò il suolo sostitutivo davanti alla Piazzetta e a San Moisè scompare e l’acqua raggiunge il limite. Gradi, note e fonti reggono, il bacino cita ora i limiti datati, nessun sito di San Marco cambia classe in alcuno scenario dell’acqua e nessun gruppo di isolati sorge sulla nuova acqua. La revisione finale della sezione resta valida."
+        "en": "The c. 1200 Piazza change adds 45 grade-C houses in seven groups and one open plot on Terranova. The widest frontage is 8.79 m, below the 8.88 m limit. The sites of San Geminiano and the Orseolo hospice stay clear. The bilingual cards give the trace provenance and Terranova’s own evidence. The c. 1346 export is byte-identical to the base.",
+        "it": "La modifica della Piazza nel 1200 circa aggiunge 45 case di grado C in sette gruppi e un lotto libero a Terranova. Il fronte più largo misura 8,79 m, entro il limite di 8,88 m. I siti di San Geminiano e dell’ospizio Orseolo restano liberi. Le schede bilingui indicano la provenienza dei ricalchi e le fonti specifiche di Terranova. Il file esportato per il 1346 circa è identico byte per byte a quello di base."
       },
-      "record": "/reviews/district-audits/san-marco-c1200-independent-final-recheck-basin.json"
+      "record": "/reviews/district-audits/san-marco-c1200-independent-final-recheck-piazza.json"
     }
   },
   "san-marco/c1346": {

@@ -90,11 +90,13 @@ EARLY_CHURCH_GROUND = [
     patch((12.357473, 45.418516), 0.25, 1.5, 90),
 ]
 # Ground drawn at c. 1000 only.
-# - The San Marco campanile: the Procuratoria dates its foundations to 888–912, piles driven into the ground under two
-#   layers of oak planks and a stone base 12 m square. The tidal basin of c. 840 still covers the site, so a disc of
-#   0.045 ha round the centre of the base (ducal-campanile-base, early-rivoalto.json) holds it, about 3.5 m clear of
-#   each corner.
-CAMPANILE_GROUND = patch((12.33905, 45.43404), 0.045, 1, 0)
+# - The small open space in front of San Marco, stopping just west of the campanile (Lorenzoni).
+#   Its schematic west bank leaves water between it and San Geminiano. Keep all four corners of the
+#   12 m base on the ground and bring the open space east to the church forecourt.
+CAMPANILE_GROUND = [
+    (12.33891,45.43393),(12.33919,45.43399),(12.33945,45.43424),(12.33972,45.43432),
+    (12.33961,45.43469),(12.33879,45.43453),(12.33883,45.43421),
+]
 # - Palazzo Priuli Manfrin on the Cannaregio canal: by c. 1000 the excavated plot was emerged ground used for gardens
 #   or for penning stock, with a reed surface of 893–1155 and a stake pen of 892–1152 (Rossi et al. 2023). A bank of
 #   0.25 ha round the courtyard about 20 m west of the palace, its long axis along the later canal. It holds no house.
@@ -347,10 +349,9 @@ LAND_FORMS = [
         (12.3511,45.43202),(12.3524,45.4295),(12.3485,45.4276),(12.3449,45.4260),
         (12.3417,45.4263),(12.3403,45.4290),(12.3395,45.4307),(12.3367,45.4317),
     ]),
-    # At c. 1000 the campanile base stands on ground over the tidal basin at every water level, at +0.6 m like the
-    # early churches.
-    ("san-marco-campanile-ground", "Ground of the San Marco campanile", "Suolo del campanile di San Marco",
-     "procuratoria-campanile", {"c1000": .6}, {"c1000": [CAMPANILE_GROUND]}),
+    # Keep the forecourt level with the adjoining ducal ground at +0.9 m.
+    ("san-marco-campanile-ground", "Early square and San Marco campanile", "Piazza antica e campanile di San Marco",
+     "procuratoria-campanile lorenzoni", {"c1000": .9}, {"c1000": [CAMPANILE_GROUND]}),
     # San Giorgio in the 982 grant: the church with its building and vineyard, marsh, and the lake of a ruined ducal
     # mill (archipelago_c1000.py). The church ground stands at +0.6 m like the early churches.
     ("san-giorgio-marsh", "Marsh of San Giorgio", "Barene di San Giorgio",

@@ -701,7 +701,7 @@ function refresh() {
   prevControl.disabled = !i
   nextControl.disabled = i === eras.length - 1
   const city = state.view === '3d'
-  // The plain 3D scene before 900 says how far its relief is exaggerated (early-relief.js).
+  // Show the terrain scale for the lagoon editions.
   const relief = city && !state.inspection && reliefEditions.includes(era.id) ? ' · ' + t.early.reliefTag(reliefExaggeration) : ''
   $('historic-tag').textContent = state.terrainReference ? t.early.terrainReference : city && state.inspection === 'cadastre'
     ? rt.cadastre : city && state.inspection === 'tracings' ? rt.tracings : era.label + ' · ' + (city ? t.reconstruction + relief : era.title)
