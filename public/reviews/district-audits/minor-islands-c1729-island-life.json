@@ -1,0 +1,51 @@
+{
+  "area": "minor-islands",
+  "edition": "c1729",
+  "key": "minor-islands/c1729",
+  "stage": "independent",
+  "status": "passed",
+  "reviewer": "Independent island review · Isole minori",
+  "date": "2026-12-13",
+  "note": {
+    "en": "Checked 12 ordinary buildings, the dated changes and both languages. Estimated ranges illustrate occupation. Their cards retain the individual sources and distinguish the conjectural plans.",
+    "it": "Verificati 12 edifici ordinari, i cambiamenti datati e i testi nelle due lingue. I corpi di fabbrica illustrano la presenza delle comunità. Le schede conservano le singole fonti e distinguono le piante ipotetiche."
+  },
+  "record": "/reviews/district-audits/minor-islands-c1729-island-life.json",
+  "previous": "/reviews/district-audits/minor-islands-c1729-independent.json",
+  "reviewedHead": "ec30ab5a4e3be57ca46a86e4c3accf7467848ea4",
+  "bakedHead": "41fd6cfd",
+  "run": "minor-islands-c1729-ec30ab5a4",
+  "method": "First 12 or all distinct changed baked wall IDs in ascending SHA-256 order of UTF-8 run + \"|\" + building_id. Checked z16 walls, roof coverage, six grades, EN/IT featureCard, registered sources, rights, events and landmark states against 8d2d4c866. Projected baked geometry and landmark bounds at the fixed overview, boundary and three orbit cameras from review-cameras.js, 1280 × 800. No browser.",
+  "sample": [
+    "island-block-minor-islands-priorado",
+    "island-block-minor-islands-spirito-community",
+    "island-block-minor-islands-poveglia-house",
+    "island-block-minor-islands-clemente-community-2",
+    "island-block-minor-islands-grazia-community-2",
+    "island-block-minor-islands-servolo-community-2",
+    "island-block-minor-islands-secondo-community-3",
+    "island-block-minor-islands-alga-community",
+    "island-block-minor-islands-clemente-community-3",
+    "island-block-minor-islands-secondo-community-2",
+    "island-block-minor-islands-mekhitar-2",
+    "island-block-minor-islands-alga-community-2"
+  ],
+  "sampleAttributes": 72,
+  "failedSampleAttributes": 0,
+  "evidence": "Visentini’s plates of 1735–38 support the religious precincts and a three-storey house on Poveglia. Mekhitar’s cloister appears after the 1717 grant, with no later San Lazzaro tower or church yet.",
+  "limits": [
+    "Current path lines cross some illustrative plans. Those modern paths are hidden for this edition."
+  ],
+  "failures": [
+    "The EN/IT ordinary card heading says the D footprint is traced from a period source. The groups are illustrative."
+  ],
+  "traffic": "/reviews/district-audits/island-traffic-2026-12-13.json",
+  "recheck": {
+    "reviewed": "292d0bffbe80a774eb46b40dfc179e7982ed9323",
+    "result": "passed",
+    "fixes": [
+      "The D footprint heading now reads “Illustrative building group” and “Gruppo di edifici indicativo”."
+    ],
+    "evidence": "Verified both headings across 26 walls and both languages of the original 12 sampled cards."
+  }
+}

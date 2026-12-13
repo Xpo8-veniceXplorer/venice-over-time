@@ -1,0 +1,53 @@
+{
+  "area": "burano-torcello",
+  "edition": "c1863",
+  "key": "burano-torcello/c1863",
+  "stage": "independent",
+  "status": "passed",
+  "reviewer": "Independent island review · Burano e Torcello",
+  "date": "2026-12-13",
+  "note": {
+    "en": "Burano and Torcello. Checked 12 ordinary buildings, the dated changes and both languages against the sources. The building groups illustrate settlement. Individual house plans and planted plots remain estimates.",
+    "it": "Burano e Torcello. Verificati 12 edifici ordinari, i cambiamenti datati e i testi nelle due lingue sulle fonti. I gruppi illustrano l’abitato. Le piante delle singole case e i terreni coltivati sono ipotetici."
+  },
+  "record": "/reviews/district-audits/burano-torcello-c1863-island-life.json",
+  "previous": "/reviews/district-audits/burano-torcello-c1863-independent.json",
+  "reviewedHead": "ec30ab5a4e3be57ca46a86e4c3accf7467848ea4",
+  "bakedHead": "41fd6cfd",
+  "run": "lagoon-north-burano-torcello-c1863-ec30ab5a4",
+  "method": "First 12 SHA-256 hashes of JSON [area,edition,run,id] in auditPlan order, using distinct z16 ordinary wall IDs. Only newly drawn ordinary groups sampled. Checked six grades, EN/IT featureCard, sources, register, events and rights, baked footprints and roof eaves. Five fixed camera projections in review-cameras.js, overview, boundary and three orbits. No browser. Landmark states unchanged against base.",
+  "sample": [
+    "island-block-burano-torcello-canal-rows-5-u8",
+    "island-block-burano-torcello-canal-rows-13-u14",
+    "island-block-burano-torcello-canal-rows-25-u12",
+    "island-block-burano-torcello-canal-rows-3-u19",
+    "island-block-burano-torcello-canal-rows-9-u4",
+    "island-block-burano-torcello-canal-rows-57-u2",
+    "island-block-burano-torcello-canal-rows-82",
+    "island-block-burano-torcello-canal-rows-22-u10",
+    "island-block-burano-torcello-canal-rows-31-u8",
+    "island-block-burano-torcello-canal-rows-85",
+    "island-block-burano-torcello-canal-rows-29-u3",
+    "island-block-burano-torcello-canal-rows-28-u2"
+  ],
+  "sampleAttributes": 72,
+  "failedSampleAttributes": 0,
+  "evidence": "Paoletti (1837), the 1847 guide and the 1904 account support crowded canals and scattered houses on cultivated ground. Removed convents remain absent. The Deserto court returns after 1858. Garden geometry clears walls, water, locators and landmark clearances.",
+  "limits": [
+    "Some illustrative wings cross current path lines. Present-day paths are hidden in this edition."
+  ],
+  "failures": [
+    "EN/IT headings incorrectly describe illustrative whole groups as traced. Use a neutral heading for D footprints on mazzorbo-orchards, deserto-friary.",
+    "orchard-ground attributes scattered houses to the 1847 guide. The register cites the 1904 account for the houses and calls the 1847 cultivated ground orti, not specifically frutteti. Align both languages and the cited date."
+  ],
+  "traffic": "/reviews/district-audits/island-traffic-2026-12-13.json",
+  "recheck": {
+    "reviewed": "292d0bffbe80a774eb46b40dfc179e7982ed9323",
+    "result": "passed",
+    "fixes": [
+      "Illustrative group heading in both languages.",
+      "The 1847 guide describes cultivation. The 1904 account describes scattered houses."
+    ],
+    "evidence": "11 affected z16 wall IDs, EN and IT featureCard headings verified. Mazzorbo garden and house cards now agree."
+  }
+}

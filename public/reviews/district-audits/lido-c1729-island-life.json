@@ -1,0 +1,37 @@
+{
+  "area": "lido",
+  "edition": "c1729",
+  "key": "lido/c1729",
+  "stage": "independent",
+  "status": "passed",
+  "reviewer": "Independent island review · Lido",
+  "date": "2026-12-13",
+  "note": {
+    "en": "The narrow strip at Malamocco and the roof over it have been removed. The other buildings retain their previous evidence.",
+    "it": "Rimossi il lembo sottile a Malamocco e il tetto soprastante. Le fonti degli altri edifici sono invariate."
+  },
+  "record": "/reviews/district-audits/lido-c1729-island-life.json",
+  "previous": "/reviews/district-audits/lido-c1729-independent.json",
+  "reviewedHead": "ec30ab5a4e3be57ca46a86e4c3accf7467848ea4",
+  "bakedHead": "41fd6cfd",
+  "run": "lido-c1729-ec30ab5a4",
+  "method": "No changed ordinary walls. Compared decoded Lido wall geometry, properties and resolved evidence across 274 changed tiles against 8d2d4c866. Reviewed the fixed overview, boundary and three close projections with the landmark bounds. No browser.",
+  "sample": [],
+  "sampleAttributes": 0,
+  "failedSampleAttributes": 0,
+  "evidence": "No changed Lido walls in any edition. All 71,826 Lido tile wall entries in the affected tiles retain their geometry and evidence. San Nicolò retains its dated state.",
+  "limits": [],
+  "failures": [],
+  "traffic": "/reviews/district-audits/island-traffic-2026-12-13.json",
+  "recheck": {
+    "reviewed": "292d0bffbe80a774eb46b40dfc179e7982ed9323",
+    "result": "passed",
+    "fixes": [
+      "Removed the narrow Malamocco fragment and its roof."
+    ],
+    "evidence": "The input strip measures 1.72 m by twice area divided by perimeter. It no longer appears in either affected z16 tile or the roof triangles at this date.",
+    "features": [
+      "island-block-lido-malamocco-village-36"
+    ]
+  }
+}

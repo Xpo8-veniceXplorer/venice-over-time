@@ -1,0 +1,51 @@
+{
+  "area": "burano-torcello",
+  "edition": "c1600",
+  "key": "burano-torcello/c1600",
+  "stage": "independent",
+  "status": "passed",
+  "reviewer": "Independent island review · Burano e Torcello",
+  "date": "2026-12-13",
+  "note": {
+    "en": "Burano and Torcello. Checked 12 ordinary buildings, the dated changes and both languages against the sources. The building groups illustrate settlement. Individual house plans and planted plots remain estimates.",
+    "it": "Burano e Torcello. Verificati 12 edifici ordinari, i cambiamenti datati e i testi nelle due lingue sulle fonti. I gruppi illustrano l’abitato. Le piante delle singole case e i terreni coltivati sono ipotetici."
+  },
+  "record": "/reviews/district-audits/burano-torcello-c1600-island-life.json",
+  "previous": "/reviews/district-audits/burano-torcello-c1600-independent.json",
+  "reviewedHead": "ec30ab5a4e3be57ca46a86e4c3accf7467848ea4",
+  "bakedHead": "41fd6cfd",
+  "run": "lagoon-north-burano-torcello-c1600-ec30ab5a4",
+  "method": "First 12 SHA-256 hashes of JSON [area,edition,run,id] in auditPlan order, using distinct z16 ordinary wall IDs. Only newly drawn ordinary groups sampled. Checked six grades, EN/IT featureCard, sources, register, events and rights, baked footprints and roof eaves. Five fixed camera projections in review-cameras.js, overview, boundary and three orbits. No browser. Landmark states unchanged against base.",
+  "sample": [
+    "island-block-burano-torcello-parish-rows-u18",
+    "island-block-burano-torcello-parish-rows-28",
+    "island-block-burano-torcello-parish-rows-3-u15",
+    "island-block-burano-torcello-parish-rows-3-u14",
+    "island-block-burano-torcello-parish-rows-3-u9",
+    "island-block-burano-torcello-parish-rows-17-u8",
+    "island-block-burano-torcello-parish-rows-16-u9",
+    "island-block-burano-torcello-parish-rows-5-u18",
+    "island-block-burano-torcello-parish-rows-8-u1",
+    "island-block-burano-torcello-parish-rows-2-u15",
+    "island-block-burano-torcello-parish-rows-14-u8",
+    "island-block-burano-torcello-parish-rows-26-u8"
+  ],
+  "sampleAttributes": 72,
+  "failedSampleAttributes": 0,
+  "evidence": "San Martino in the 1500 woodcut and Paoletti support settlement. Rows and ranges on conjectural plots. The 1712 Rosario houses and the waterfront shown c. 1779 appear only in c. 1729. The San Martino church is a locator in 1500 and stands with its earlier tower in c. 1600.",
+  "limits": [
+    "Some illustrative wings cross current path lines. Present-day paths are hidden in this edition."
+  ],
+  "failures": [
+    "EN/IT headings incorrectly describe illustrative whole groups as traced. Use a neutral heading for D footprints on mazzorbetto-house, mazzorbo-court, torcello-precinct, deserto-friary."
+  ],
+  "traffic": "/reviews/district-audits/island-traffic-2026-12-13.json",
+  "recheck": {
+    "reviewed": "292d0bffbe80a774eb46b40dfc179e7982ed9323",
+    "result": "passed",
+    "fixes": [
+      "Illustrative group heading in both languages."
+    ],
+    "evidence": "13 affected z16 wall IDs, EN and IT featureCard headings verified."
+  }
+}

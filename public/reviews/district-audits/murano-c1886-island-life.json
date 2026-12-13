@@ -1,0 +1,68 @@
+{
+  "area": "murano",
+  "edition": "c1886",
+  "key": "murano/c1886",
+  "stage": "independent",
+  "status": "passed",
+  "reviewer": "Independent island review · Murano",
+  "date": "2026-12-13",
+  "note": {
+    "en": "Murano. Checked 12 ordinary buildings, the dated changes and both languages against the sources. The building groups illustrate settlement. Individual house plans and planted plots remain estimates.",
+    "it": "Murano. Verificati 12 edifici ordinari, i cambiamenti datati e i testi nelle due lingue sulle fonti. I gruppi illustrano l’abitato. Le piante delle singole case e i terreni coltivati sono ipotetici."
+  },
+  "record": "/reviews/district-audits/murano-c1886-island-life.json",
+  "previous": "/reviews/district-audits/murano-c1886-independent.json",
+  "reviewedHead": "ec30ab5a4e3be57ca46a86e4c3accf7467848ea4",
+  "bakedHead": "41fd6cfd",
+  "run": "lagoon-north-murano-c1886-ec30ab5a4",
+  "method": "First 12 SHA-256 hashes of JSON [area,edition,run,id] in auditPlan order, using distinct z16 ordinary wall IDs. Existing rows sampled as context for new gardens. Checked six grades, EN/IT featureCard, sources, register, events and rights, baked footprints and roof eaves. Five fixed camera projections in review-cameras.js, overview, boundary and three orbits. No browser. Landmark states unchanged against base.",
+  "sample": [
+    "island-block-murano-plan-blocks-16-u18",
+    "island-block-murano-plan-blocks-17-u1",
+    "island-block-murano-plan-blocks-52-u2",
+    "island-block-murano-plan-blocks-5-u17",
+    "island-block-murano-plan-blocks-13-u8",
+    "island-block-murano-plan-blocks-41-u6",
+    "island-block-murano-plan-blocks-69-u11",
+    "island-block-murano-plan-blocks-u51",
+    "island-block-murano-plan-blocks-79-u6",
+    "island-block-murano-plan-blocks-24-u28",
+    "island-block-murano-plan-blocks-15-u20",
+    "island-block-murano-plan-blocks-5-u13"
+  ],
+  "sampleAttributes": 72,
+  "failedSampleAttributes": 0,
+  "evidence": "The undated 1:5000 plan, c. 1870–1890, shows gardens and vineyards. Extent inferred, boundaries D. The existing 46.4 m p90 fit precludes parcels. Garden geometry clears walls, water, locators and landmark clearances.",
+  "limits": [
+    "Earlier wall geometry unchanged. The new garden overlaps about 21 m of modern footpath. That layer is hidden here."
+  ],
+  "failures": [],
+  "traffic": "/reviews/district-audits/island-traffic-2026-12-13.json",
+  "recheck": {
+    "reviewed": "292d0bffbe80a774eb46b40dfc179e7982ed9323",
+    "result": "passed",
+    "fixes": [
+      "Removed canal-edge strips too narrow to hold houses."
+    ],
+    "evidence": "Compared z16 tiles before and after. 17 strips gone, no matching walls or roof remnants at their representative points.",
+    "removedSuffixes": [
+      88,
+      93,
+      94,
+      97,
+      98,
+      99,
+      106,
+      111,
+      113,
+      117,
+      118,
+      120,
+      124,
+      125,
+      126,
+      129,
+      132
+    ]
+  }
+}

@@ -1,0 +1,547 @@
+{
+  "date": "2026-12-13",
+  "reviewer": {
+    "en": "Independent review agent who did not research, place, model or animate this island traffic.",
+    "it": "Agente di revisione indipendente che non ha ricercato, collocato, modellato o animato questo traffico insulare."
+  },
+  "finalHead": "41fd6cfd",
+  "boats": "research/data/boat-reviews.json",
+  "people": {
+    "1500": {
+      "status": "passed",
+      "run": "boats-1500-ec30ab5a",
+      "reviewed": "ec30ab5a",
+      "sample": [
+        "1500-island-malamocco-jdmqg3",
+        "1500-island-glass-l0maup",
+        "1500-island-glass-df3ls5",
+        "1500-island-glass-30eksr",
+        "1500-island-certosa-1oztn6",
+        "1500-island-quarantine-ovqyff",
+        "1500-island-parishes-501nwy",
+        "1500-island-quarantine-ep892x",
+        "1500-island-parishes-rpw36m",
+        "1500-island-torcello-csikv5",
+        "1500-island-deserto-1500-fpfjoi",
+        "1500-island-nicolo-ea5zxp"
+      ],
+      "pathPointsChecked": 1571,
+      "total": 35,
+      "walking": 32,
+      "method": {
+        "en": "Checked every added worker against the dated rules, site radius, target counts and bilingual evidence. Checked geometry through strides and tool strokes, open ground, water, walls and other workers every 0.125 m along every trip. Mounted Three.js scenes in Node to check visibility, inspection and the people switch. No browser or hardware rendering was used.",
+        "it": "Verifica di ogni lavoratore aggiunto rispetto a regole cronologiche, raggio del sito, conteggi previsti e schede bilingui. Controllate geometrie del passo e dell’uso degli attrezzi, suolo libero, acqua, muri e altri lavoratori ogni 0,125 m lungo ogni percorso. Scene Three.js montate in Node per verificare visibilità, ispezione e comando delle persone. Nessun uso del browser o del rendering hardware."
+      },
+      "recheck": {
+        "reviewed": "292d0bff",
+        "status": "passed",
+        "changed": [
+          "1500-island-glass-9zq6y5",
+          "1500-island-glass-l0maup",
+          "1500-island-glass-qfzfce"
+        ],
+        "method": {
+          "en": "City people, rules, activities and counts match origin/main. Rechecked moved figures and their loads at 0.125 m intervals on the rebuilt ground against structures and other people. Checked the switch and transition between dots and figures in Three.js scenes in Node. No browser or hardware rendering.",
+          "it": "Persone, regole, attività e conteggi cittadini corrispondono a origin/main. Figure spostate e carichi ricontrollati ogni 0,125 m sul suolo ricostruito rispetto alle strutture e alle altre persone. Controllati il comando e il passaggio dai punti alle figure in scene Three.js in Node. Nessun uso del browser o del rendering hardware."
+        }
+      }
+    },
+    "1846": {
+      "status": "passed",
+      "run": "boats-1846-ec30ab5a",
+      "reviewed": "ec30ab5a",
+      "sample": [
+        "1846-island-burano-81unwk",
+        "1846-island-malamocco-zdeeaw",
+        "1846-island-torcello-qsa6kt",
+        "1846-island-parishes-n2zoop",
+        "1846-island-glass-ktnb9w",
+        "1846-island-glass-o0p3tl",
+        "1846-island-malamocco-6el17w",
+        "1846-island-lazzaro-u99yaq",
+        "1846-island-burano-ot1f5m",
+        "1846-island-fields-uuhsth",
+        "1846-island-glass-pm4b5f",
+        "1846-island-parishes-adito0"
+      ],
+      "pathPointsChecked": 1180,
+      "total": 36,
+      "walking": 29,
+      "method": {
+        "en": "Checked every added worker against the dated rules, site radius, target counts and bilingual evidence. Checked geometry through strides and tool strokes, open ground, water, walls and other workers every 0.125 m along every trip. Mounted Three.js scenes in Node to check visibility, inspection and the people switch. No browser or hardware rendering was used.",
+        "it": "Verifica di ogni lavoratore aggiunto rispetto a regole cronologiche, raggio del sito, conteggi previsti e schede bilingui. Controllate geometrie del passo e dell’uso degli attrezzi, suolo libero, acqua, muri e altri lavoratori ogni 0,125 m lungo ogni percorso. Scene Three.js montate in Node per verificare visibilità, ispezione e comando delle persone. Nessun uso del browser o del rendering hardware."
+      },
+      "recheck": {
+        "reviewed": "292d0bff",
+        "status": "passed",
+        "changed": [
+          "1846-island-glass-4426qm",
+          "1846-island-glass-t5bpzh",
+          "1846-island-glass-o0p3tl"
+        ],
+        "method": {
+          "en": "City people, rules, activities and counts match origin/main. Rechecked moved figures and their loads at 0.125 m intervals on the rebuilt ground against structures and other people. Checked the switch and transition between dots and figures in Three.js scenes in Node. No browser or hardware rendering.",
+          "it": "Persone, regole, attività e conteggi cittadini corrispondono a origin/main. Figure spostate e carichi ricontrollati ogni 0,125 m sul suolo ricostruito rispetto alle strutture e alle altre persone. Controllati il comando e il passaggio dai punti alle figure in scene Three.js in Node. Nessun uso del browser o del rendering hardware."
+        }
+      }
+    },
+    "1913": {
+      "status": "passed",
+      "run": "boats-1913-ec30ab5a",
+      "reviewed": "ec30ab5a",
+      "sample": [
+        "1913-island-clemente-55h0h8",
+        "1913-island-parishes-wcuifr",
+        "1913-island-excelsior-wh4w7z",
+        "1913-island-steamer-sv3t97",
+        "1913-island-deserto-1863-mtqmgf",
+        "1913-island-glass-lf9hh2",
+        "1913-island-glass-rwl0a8",
+        "1913-island-burano-sn30aa",
+        "1913-island-servolo-oo8trk",
+        "1913-island-burano-787q8k",
+        "1913-island-parishes-j3i4sa",
+        "1913-island-burano-d26v4w"
+      ],
+      "pathPointsChecked": 1571,
+      "total": 43,
+      "walking": 32,
+      "method": {
+        "en": "Checked every added worker against the dated rules, site radius, target counts and bilingual evidence. Checked geometry through strides and tool strokes, open ground, water, walls and other workers every 0.125 m along every trip. Mounted Three.js scenes in Node to check visibility, inspection and the people switch. No browser or hardware rendering was used.",
+        "it": "Verifica di ogni lavoratore aggiunto rispetto a regole cronologiche, raggio del sito, conteggi previsti e schede bilingui. Controllate geometrie del passo e dell’uso degli attrezzi, suolo libero, acqua, muri e altri lavoratori ogni 0,125 m lungo ogni percorso. Scene Three.js montate in Node per verificare visibilità, ispezione e comando delle persone. Nessun uso del browser o del rendering hardware."
+      },
+      "recheck": {
+        "reviewed": "292d0bff",
+        "status": "passed",
+        "changed": [
+          "1913-island-glass-0f0xzx",
+          "1913-island-glass-h9xo3u"
+        ],
+        "method": {
+          "en": "City people, rules, activities and counts match origin/main. Rechecked moved figures and their loads at 0.125 m intervals on the rebuilt ground against structures and other people. Checked the switch and transition between dots and figures in Three.js scenes in Node. No browser or hardware rendering.",
+          "it": "Persone, regole, attività e conteggi cittadini corrispondono a origin/main. Figure spostate e carichi ricontrollati ogni 0,125 m sul suolo ricostruito rispetto alle strutture e alle altre persone. Controllati il comando e il passaggio dai punti alle figure in scene Three.js in Node. Nessun uso del browser o del rendering hardware."
+        }
+      }
+    },
+    "1997": {
+      "status": "passed",
+      "run": "boats-1997-ec30ab5a",
+      "reviewed": "ec30ab5a",
+      "sample": [
+        "1997-island-parishes-ij3lfw",
+        "1997-island-burano-cg8w9q",
+        "1997-island-parishes-8494k8",
+        "1997-island-burano-mce4z4",
+        "1997-island-burano-umxeoh",
+        "1997-island-lazzaro-rkzpg8",
+        "1997-island-housing-132zv9",
+        "1997-island-housing-idf9uv",
+        "1997-island-excelsior-rognwu",
+        "1997-island-modern-iezlt3",
+        "1997-island-parishes-vnjseq",
+        "1997-island-modern-l70yon"
+      ],
+      "pathPointsChecked": 1148,
+      "total": 36,
+      "walking": 24,
+      "method": {
+        "en": "Checked every added worker against the dated rules, site radius, target counts and bilingual evidence. Checked geometry through strides and tool strokes, open ground, water, walls and other workers every 0.125 m along every trip. Mounted Three.js scenes in Node to check visibility, inspection and the people switch. No browser or hardware rendering was used.",
+        "it": "Verifica di ogni lavoratore aggiunto rispetto a regole cronologiche, raggio del sito, conteggi previsti e schede bilingui. Controllate geometrie del passo e dell’uso degli attrezzi, suolo libero, acqua, muri e altri lavoratori ogni 0,125 m lungo ogni percorso. Scene Three.js montate in Node per verificare visibilità, ispezione e comando delle persone. Nessun uso del browser o del rendering hardware."
+      },
+      "recheck": {
+        "reviewed": "292d0bff",
+        "status": "passed",
+        "changed": [],
+        "method": {
+          "en": "City people, rules, activities and counts match origin/main. Rechecked moved figures and their loads at 0.125 m intervals on the rebuilt ground against structures and other people. Checked the switch and transition between dots and figures in Three.js scenes in Node. No browser or hardware rendering.",
+          "it": "Persone, regole, attività e conteggi cittadini corrispondono a origin/main. Figure spostate e carichi ricontrollati ogni 0,125 m sul suolo ricostruito rispetto alle strutture e alle altre persone. Controllati il comando e il passaggio dai punti alle figure in scene Three.js in Node. Nessun uso del browser o del rendering hardware."
+        }
+      }
+    },
+    "c700": {
+      "status": "passed",
+      "run": "people-c700-ec30ab5a",
+      "reviewed": "ec30ab5a",
+      "sample": [
+        "c700-island-torcello-port-8ugzv7",
+        "c700-island-torcello-port-dbajxq",
+        "c700-island-torcello-port-xfb48n"
+      ],
+      "pathPointsChecked": 51,
+      "total": 3,
+      "walking": 2,
+      "method": {
+        "en": "Checked every added worker against the dated rules, site radius, target counts and bilingual evidence. Checked geometry through strides and tool strokes, open ground, water, walls and other workers every 0.125 m along every trip. Mounted Three.js scenes in Node to check visibility, inspection and the people switch. No browser or hardware rendering was used.",
+        "it": "Verifica di ogni lavoratore aggiunto rispetto a regole cronologiche, raggio del sito, conteggi previsti e schede bilingui. Controllate geometrie del passo e dell’uso degli attrezzi, suolo libero, acqua, muri e altri lavoratori ogni 0,125 m lungo ogni percorso. Scene Three.js montate in Node per verificare visibilità, ispezione e comando delle persone. Nessun uso del browser o del rendering hardware."
+      },
+      "recheck": {
+        "reviewed": "292d0bff",
+        "status": "passed",
+        "changed": [],
+        "method": {
+          "en": "City people, rules, activities and counts match origin/main. Rechecked moved figures and their loads at 0.125 m intervals on the rebuilt ground against structures and other people. Checked the switch and transition between dots and figures in Three.js scenes in Node. No browser or hardware rendering.",
+          "it": "Persone, regole, attività e conteggi cittadini corrispondono a origin/main. Figure spostate e carichi ricontrollati ogni 0,125 m sul suolo ricostruito rispetto alle strutture e alle altre persone. Controllati il comando e il passaggio dai punti alle figure in scene Three.js in Node. Nessun uso del browser o del rendering hardware."
+        }
+      }
+    },
+    "c840": {
+      "status": "passed",
+      "run": "people-c840-ec30ab5a",
+      "reviewed": "ec30ab5a",
+      "sample": [
+        "c840-island-torcello-port-o82ys5",
+        "c840-island-torcello-port-ek6frk",
+        "c840-island-torcello-port-wpekqx"
+      ],
+      "pathPointsChecked": 35,
+      "total": 3,
+      "walking": 2,
+      "method": {
+        "en": "Checked every added worker against the dated rules, site radius, target counts and bilingual evidence. Checked geometry through strides and tool strokes, open ground, water, walls and other workers every 0.125 m along every trip. Mounted Three.js scenes in Node to check visibility, inspection and the people switch. No browser or hardware rendering was used.",
+        "it": "Verifica di ogni lavoratore aggiunto rispetto a regole cronologiche, raggio del sito, conteggi previsti e schede bilingui. Controllate geometrie del passo e dell’uso degli attrezzi, suolo libero, acqua, muri e altri lavoratori ogni 0,125 m lungo ogni percorso. Scene Three.js montate in Node per verificare visibilità, ispezione e comando delle persone. Nessun uso del browser o del rendering hardware."
+      },
+      "recheck": {
+        "reviewed": "292d0bff",
+        "status": "passed",
+        "changed": [],
+        "method": {
+          "en": "City people, rules, activities and counts match origin/main. Rechecked moved figures and their loads at 0.125 m intervals on the rebuilt ground against structures and other people. Checked the switch and transition between dots and figures in Three.js scenes in Node. No browser or hardware rendering.",
+          "it": "Persone, regole, attività e conteggi cittadini corrispondono a origin/main. Figure spostate e carichi ricontrollati ogni 0,125 m sul suolo ricostruito rispetto alle strutture e alle altre persone. Controllati il comando e il passaggio dai punti alle figure in scene Three.js in Node. Nessun uso del browser o del rendering hardware."
+        }
+      }
+    },
+    "c1000": {
+      "status": "passed",
+      "run": "people-c1000-ec30ab5a",
+      "reviewed": "ec30ab5a",
+      "sample": [
+        "c1000-island-torcello-port-zdxw37",
+        "c1000-island-torcello-port-j11pi6",
+        "c1000-island-torcello-port-0h2okv"
+      ],
+      "pathPointsChecked": 43,
+      "total": 3,
+      "walking": 2,
+      "method": {
+        "en": "Checked every added worker against the dated rules, site radius, target counts and bilingual evidence. Checked geometry through strides and tool strokes, open ground, water, walls and other workers every 0.125 m along every trip. Mounted Three.js scenes in Node to check visibility, inspection and the people switch. No browser or hardware rendering was used.",
+        "it": "Verifica di ogni lavoratore aggiunto rispetto a regole cronologiche, raggio del sito, conteggi previsti e schede bilingui. Controllate geometrie del passo e dell’uso degli attrezzi, suolo libero, acqua, muri e altri lavoratori ogni 0,125 m lungo ogni percorso. Scene Three.js montate in Node per verificare visibilità, ispezione e comando delle persone. Nessun uso del browser o del rendering hardware."
+      },
+      "recheck": {
+        "reviewed": "292d0bff",
+        "status": "passed",
+        "changed": [],
+        "method": {
+          "en": "City people, rules, activities and counts match origin/main. Rechecked moved figures and their loads at 0.125 m intervals on the rebuilt ground against structures and other people. Checked the switch and transition between dots and figures in Three.js scenes in Node. No browser or hardware rendering.",
+          "it": "Persone, regole, attività e conteggi cittadini corrispondono a origin/main. Figure spostate e carichi ricontrollati ogni 0,125 m sul suolo ricostruito rispetto alle strutture e alle altre persone. Controllati il comando e il passaggio dai punti alle figure in scene Three.js in Node. Nessun uso del browser o del rendering hardware."
+        }
+      }
+    },
+    "c1100": {
+      "status": "passed",
+      "run": "people-c1100-ec30ab5a",
+      "reviewed": "ec30ab5a",
+      "sample": [
+        "c1100-island-torcello-port-wy7re4",
+        "c1100-island-nicolo-i4gtj5",
+        "c1100-island-nicolo-xowtx3",
+        "c1100-island-torcello-port-nmhpa9",
+        "c1100-island-torcello-port-ployyn"
+      ],
+      "pathPointsChecked": 125,
+      "total": 5,
+      "walking": 3,
+      "method": {
+        "en": "Checked every added worker against the dated rules, site radius, target counts and bilingual evidence. Checked geometry through strides and tool strokes, open ground, water, walls and other workers every 0.125 m along every trip. Mounted Three.js scenes in Node to check visibility, inspection and the people switch. No browser or hardware rendering was used.",
+        "it": "Verifica di ogni lavoratore aggiunto rispetto a regole cronologiche, raggio del sito, conteggi previsti e schede bilingui. Controllate geometrie del passo e dell’uso degli attrezzi, suolo libero, acqua, muri e altri lavoratori ogni 0,125 m lungo ogni percorso. Scene Three.js montate in Node per verificare visibilità, ispezione e comando delle persone. Nessun uso del browser o del rendering hardware."
+      },
+      "recheck": {
+        "reviewed": "292d0bff",
+        "status": "passed",
+        "changed": [],
+        "method": {
+          "en": "City people, rules, activities and counts match origin/main. Rechecked moved figures and their loads at 0.125 m intervals on the rebuilt ground against structures and other people. Checked the switch and transition between dots and figures in Three.js scenes in Node. No browser or hardware rendering.",
+          "it": "Persone, regole, attività e conteggi cittadini corrispondono a origin/main. Figure spostate e carichi ricontrollati ogni 0,125 m sul suolo ricostruito rispetto alle strutture e alle altre persone. Controllati il comando e il passaggio dai punti alle figure in scene Three.js in Node. Nessun uso del browser o del rendering hardware."
+        }
+      }
+    },
+    "c1200": {
+      "status": "passed",
+      "run": "boats-c1200-ec30ab5a",
+      "reviewed": "ec30ab5a",
+      "sample": [
+        "c1200-island-parishes-9tk5rn",
+        "c1200-island-parishes-gor4wf",
+        "c1200-island-parishes-h8u2ek",
+        "c1200-island-parishes-ljjy5g",
+        "c1200-island-parishes-btd99u",
+        "c1200-island-parishes-yro2sw",
+        "c1200-island-torcello-faqwea",
+        "c1200-island-malamocco-h19ji2",
+        "c1200-island-nicolo-fj498p",
+        "c1200-island-torcello-5gng0h",
+        "c1200-island-nicolo-l4tkl2",
+        "c1200-island-malamocco-qfqyjq"
+      ],
+      "pathPointsChecked": 588,
+      "total": 12,
+      "walking": 12,
+      "method": {
+        "en": "Checked every added worker against the dated rules, site radius, target counts and bilingual evidence. Checked geometry through strides and tool strokes, open ground, water, walls and other workers every 0.125 m along every trip. Mounted Three.js scenes in Node to check visibility, inspection and the people switch. No browser or hardware rendering was used.",
+        "it": "Verifica di ogni lavoratore aggiunto rispetto a regole cronologiche, raggio del sito, conteggi previsti e schede bilingui. Controllate geometrie del passo e dell’uso degli attrezzi, suolo libero, acqua, muri e altri lavoratori ogni 0,125 m lungo ogni percorso. Scene Three.js montate in Node per verificare visibilità, ispezione e comando delle persone. Nessun uso del browser o del rendering hardware."
+      },
+      "recheck": {
+        "reviewed": "292d0bff",
+        "status": "passed",
+        "changed": [],
+        "method": {
+          "en": "City people, rules, activities and counts match origin/main. Rechecked moved figures and their loads at 0.125 m intervals on the rebuilt ground against structures and other people. Checked the switch and transition between dots and figures in Three.js scenes in Node. No browser or hardware rendering.",
+          "it": "Persone, regole, attività e conteggi cittadini corrispondono a origin/main. Figure spostate e carichi ricontrollati ogni 0,125 m sul suolo ricostruito rispetto alle strutture e alle altre persone. Controllati il comando e il passaggio dai punti alle figure in scene Three.js in Node. Nessun uso del browser o del rendering hardware."
+        }
+      }
+    },
+    "c1346": {
+      "status": "passed",
+      "run": "boats-c1346-ec30ab5a",
+      "reviewed": "ec30ab5a",
+      "sample": [
+        "c1346-island-glass-ww8evq",
+        "c1346-island-glass-e67w6u",
+        "c1346-island-parishes-kamaxt",
+        "c1346-island-glass-ukfb5k",
+        "c1346-island-nicolo-6bavg5",
+        "c1346-island-parishes-qvhnnt",
+        "c1346-island-parishes-crz49o",
+        "c1346-island-parishes-jwtv5y",
+        "c1346-island-glass-jk6umv",
+        "c1346-island-glass-u05bqk",
+        "c1346-island-torcello-sjsyx3",
+        "c1346-island-malamocco-82yr01"
+      ],
+      "pathPointsChecked": 1029,
+      "total": 21,
+      "walking": 21,
+      "method": {
+        "en": "Checked every added worker against the dated rules, site radius, target counts and bilingual evidence. Checked geometry through strides and tool strokes, open ground, water, walls and other workers every 0.125 m along every trip. Mounted Three.js scenes in Node to check visibility, inspection and the people switch. No browser or hardware rendering was used.",
+        "it": "Verifica di ogni lavoratore aggiunto rispetto a regole cronologiche, raggio del sito, conteggi previsti e schede bilingui. Controllate geometrie del passo e dell’uso degli attrezzi, suolo libero, acqua, muri e altri lavoratori ogni 0,125 m lungo ogni percorso. Scene Three.js montate in Node per verificare visibilità, ispezione e comando delle persone. Nessun uso del browser o del rendering hardware."
+      },
+      "recheck": {
+        "reviewed": "292d0bff",
+        "status": "passed",
+        "changed": [],
+        "method": {
+          "en": "City people, rules, activities and counts match origin/main. Rechecked moved figures and their loads at 0.125 m intervals on the rebuilt ground against structures and other people. Checked the switch and transition between dots and figures in Three.js scenes in Node. No browser or hardware rendering.",
+          "it": "Persone, regole, attività e conteggi cittadini corrispondono a origin/main. Figure spostate e carichi ricontrollati ogni 0,125 m sul suolo ricostruito rispetto alle strutture e alle altre persone. Controllati il comando e il passaggio dai punti alle figure in scene Three.js in Node. Nessun uso del browser o del rendering hardware."
+        }
+      }
+    },
+    "c1600": {
+      "status": "passed",
+      "run": "boats-c1600-ec30ab5a",
+      "reviewed": "ec30ab5a",
+      "sample": [
+        "c1600-island-torcello-85mog8",
+        "c1600-island-quarantine-xglrvd",
+        "c1600-island-nicolo-9h620h",
+        "c1600-island-san-michele-hulxlw",
+        "c1600-island-burano-5lszsd",
+        "c1600-island-parishes-s52h4g",
+        "c1600-island-vecchio-wyc8t5",
+        "c1600-island-glass-nsqts9",
+        "c1600-island-burano-mabwn9",
+        "c1600-island-parishes-j72wly",
+        "c1600-island-deserto-1500-nodrdr",
+        "c1600-island-vela-6xnqpp"
+      ],
+      "pathPointsChecked": 1622,
+      "total": 38,
+      "walking": 33,
+      "method": {
+        "en": "Checked every added worker against the dated rules, site radius, target counts and bilingual evidence. Checked geometry through strides and tool strokes, open ground, water, walls and other workers every 0.125 m along every trip. Mounted Three.js scenes in Node to check visibility, inspection and the people switch. No browser or hardware rendering was used.",
+        "it": "Verifica di ogni lavoratore aggiunto rispetto a regole cronologiche, raggio del sito, conteggi previsti e schede bilingui. Controllate geometrie del passo e dell’uso degli attrezzi, suolo libero, acqua, muri e altri lavoratori ogni 0,125 m lungo ogni percorso. Scene Three.js montate in Node per verificare visibilità, ispezione e comando delle persone. Nessun uso del browser o del rendering hardware."
+      },
+      "recheck": {
+        "reviewed": "292d0bff",
+        "status": "passed",
+        "changed": [
+          "c1600-island-glass-f9n51t",
+          "c1600-island-glass-ia4lms",
+          "c1600-island-glass-i6iley"
+        ],
+        "method": {
+          "en": "City people, rules, activities and counts match origin/main. Rechecked moved figures and their loads at 0.125 m intervals on the rebuilt ground against structures and other people. Checked the switch and transition between dots and figures in Three.js scenes in Node. No browser or hardware rendering.",
+          "it": "Persone, regole, attività e conteggi cittadini corrispondono a origin/main. Figure spostate e carichi ricontrollati ogni 0,125 m sul suolo ricostruito rispetto alle strutture e alle altre persone. Controllati il comando e il passaggio dai punti alle figure in scene Three.js in Node. Nessun uso del browser o del rendering hardware."
+        }
+      }
+    },
+    "c1729": {
+      "status": "passed",
+      "run": "boats-c1729-ec30ab5a",
+      "reviewed": "ec30ab5a",
+      "sample": [
+        "c1729-island-burano-l5r7fm",
+        "c1729-island-glass-7axabp",
+        "c1729-island-parishes-drmp56",
+        "c1729-island-quarantine-yhn7fn",
+        "c1729-island-fields-qo02d7",
+        "c1729-island-san-michele-eg1wbh",
+        "c1729-island-certosa-eynlbd",
+        "c1729-island-glass-7hoj0a",
+        "c1729-island-parishes-xe3ei0",
+        "c1729-island-glass-69aeko",
+        "c1729-island-parishes-fylz0b",
+        "c1729-island-nicolo-9hmfjs"
+      ],
+      "pathPointsChecked": 1600,
+      "total": 40,
+      "walking": 33,
+      "method": {
+        "en": "Checked every added worker against the dated rules, site radius, target counts and bilingual evidence. Checked geometry through strides and tool strokes, open ground, water, walls and other workers every 0.125 m along every trip. Mounted Three.js scenes in Node to check visibility, inspection and the people switch. No browser or hardware rendering was used.",
+        "it": "Verifica di ogni lavoratore aggiunto rispetto a regole cronologiche, raggio del sito, conteggi previsti e schede bilingui. Controllate geometrie del passo e dell’uso degli attrezzi, suolo libero, acqua, muri e altri lavoratori ogni 0,125 m lungo ogni percorso. Scene Three.js montate in Node per verificare visibilità, ispezione e comando delle persone. Nessun uso del browser o del rendering hardware."
+      },
+      "recheck": {
+        "reviewed": "292d0bff",
+        "status": "passed",
+        "changed": [
+          "c1729-island-glass-5ygrpl",
+          "c1729-island-glass-yleqgp",
+          "c1729-island-glass-6fn77k"
+        ],
+        "method": {
+          "en": "City people, rules, activities and counts match origin/main. Rechecked moved figures and their loads at 0.125 m intervals on the rebuilt ground against structures and other people. Checked the switch and transition between dots and figures in Three.js scenes in Node. No browser or hardware rendering.",
+          "it": "Persone, regole, attività e conteggi cittadini corrispondono a origin/main. Figure spostate e carichi ricontrollati ogni 0,125 m sul suolo ricostruito rispetto alle strutture e alle altre persone. Controllati il comando e il passaggio dai punti alle figure in scene Three.js in Node. Nessun uso del browser o del rendering hardware."
+        }
+      }
+    },
+    "c1863": {
+      "status": "passed",
+      "run": "boats-c1863-ec30ab5a",
+      "reviewed": "ec30ab5a",
+      "sample": [
+        "c1863-island-malamocco-nx75n7",
+        "c1863-island-fields-84dh6a",
+        "c1863-island-lazzaro-18ecl1",
+        "c1863-island-torcello-7kr99r",
+        "c1863-island-glass-r40vkt",
+        "c1863-island-torcello-wppkac",
+        "c1863-island-burano-0aycra",
+        "c1863-island-glass-8d5668",
+        "c1863-island-glass-hn0vz8",
+        "c1863-island-glass-8uzihl",
+        "c1863-island-glass-6r8889",
+        "c1863-island-servolo-wqwpi9"
+      ],
+      "pathPointsChecked": 1294,
+      "total": 38,
+      "walking": 29,
+      "method": {
+        "en": "Checked every added worker against the dated rules, site radius, target counts and bilingual evidence. Checked geometry through strides and tool strokes, open ground, water, walls and other workers every 0.125 m along every trip. Mounted Three.js scenes in Node to check visibility, inspection and the people switch. No browser or hardware rendering was used.",
+        "it": "Verifica di ogni lavoratore aggiunto rispetto a regole cronologiche, raggio del sito, conteggi previsti e schede bilingui. Controllate geometrie del passo e dell’uso degli attrezzi, suolo libero, acqua, muri e altri lavoratori ogni 0,125 m lungo ogni percorso. Scene Three.js montate in Node per verificare visibilità, ispezione e comando delle persone. Nessun uso del browser o del rendering hardware."
+      },
+      "recheck": {
+        "reviewed": "292d0bff",
+        "status": "passed",
+        "changed": [
+          "c1863-island-glass-r40vkt",
+          "c1863-island-glass-nvaoqh",
+          "c1863-island-glass-0ez41m"
+        ],
+        "method": {
+          "en": "City people, rules, activities and counts match origin/main. Rechecked moved figures and their loads at 0.125 m intervals on the rebuilt ground against structures and other people. Checked the switch and transition between dots and figures in Three.js scenes in Node. No browser or hardware rendering.",
+          "it": "Persone, regole, attività e conteggi cittadini corrispondono a origin/main. Figure spostate e carichi ricontrollati ogni 0,125 m sul suolo ricostruito rispetto alle strutture e alle altre persone. Controllati il comando e il passaggio dai punti alle figure in scene Three.js in Node. Nessun uso del browser o del rendering hardware."
+        }
+      }
+    },
+    "c1886": {
+      "status": "passed",
+      "run": "boats-c1886-ec30ab5a",
+      "reviewed": "ec30ab5a",
+      "sample": [
+        "c1886-island-malamocco-0i0xpa",
+        "c1886-island-torcello-e3sgyt",
+        "c1886-island-parishes-dkjkes",
+        "c1886-island-parishes-bcrfy2",
+        "c1886-island-glass-2ca5rx",
+        "c1886-island-parishes-u9tgpf",
+        "c1886-island-burano-q97rbm",
+        "c1886-island-burano-ee77sd",
+        "c1886-island-steamer-y3gqxl",
+        "c1886-island-glass-36vzpr",
+        "c1886-island-sessola-j6q88n",
+        "c1886-island-fields-jvoxu5"
+      ],
+      "pathPointsChecked": 1603,
+      "total": 43,
+      "walking": 35,
+      "method": {
+        "en": "Checked every added worker against the dated rules, site radius, target counts and bilingual evidence. Checked geometry through strides and tool strokes, open ground, water, walls and other workers every 0.125 m along every trip. Mounted Three.js scenes in Node to check visibility, inspection and the people switch. No browser or hardware rendering was used.",
+        "it": "Verifica di ogni lavoratore aggiunto rispetto a regole cronologiche, raggio del sito, conteggi previsti e schede bilingui. Controllate geometrie del passo e dell’uso degli attrezzi, suolo libero, acqua, muri e altri lavoratori ogni 0,125 m lungo ogni percorso. Scene Three.js montate in Node per verificare visibilità, ispezione e comando delle persone. Nessun uso del browser o del rendering hardware."
+      },
+      "recheck": {
+        "reviewed": "292d0bff",
+        "status": "passed",
+        "changed": [
+          "c1886-island-glass-4157qg",
+          "c1886-island-glass-pp5qqj"
+        ],
+        "method": {
+          "en": "City people, rules, activities and counts match origin/main. Rechecked moved figures and their loads at 0.125 m intervals on the rebuilt ground against structures and other people. Checked the switch and transition between dots and figures in Three.js scenes in Node. No browser or hardware rendering.",
+          "it": "Persone, regole, attività e conteggi cittadini corrispondono a origin/main. Figure spostate e carichi ricontrollati ogni 0,125 m sul suolo ricostruito rispetto alle strutture e alle altre persone. Controllati il comando e il passaggio dai punti alle figure in scene Three.js in Node. Nessun uso del browser o del rendering hardware."
+        }
+      }
+    },
+    "today": {
+      "status": "passed",
+      "run": "boats-today-ec30ab5a",
+      "reviewed": "ec30ab5a",
+      "sample": [
+        "today-island-marina-ssjd9j",
+        "today-island-deserto-1863-2cw1h3",
+        "today-island-housing-l7da9k",
+        "today-island-steamer-x6fan7",
+        "today-island-fields-srrtyw",
+        "today-island-vela-yt6ogq",
+        "today-island-malamocco-bn8adq",
+        "today-island-parishes-9kffhk",
+        "today-island-parishes-3nzn3p",
+        "today-island-fields-c90ruy",
+        "today-island-burano-k7nwun",
+        "today-island-marina-b4m19o"
+      ],
+      "pathPointsChecked": 1169,
+      "total": 41,
+      "walking": 27,
+      "method": {
+        "en": "Checked every added worker against the dated rules, site radius, target counts and bilingual evidence. Checked geometry through strides and tool strokes, open ground, water, walls and other workers every 0.125 m along every trip. Mounted Three.js scenes in Node to check visibility, inspection and the people switch. No browser or hardware rendering was used.",
+        "it": "Verifica di ogni lavoratore aggiunto rispetto a regole cronologiche, raggio del sito, conteggi previsti e schede bilingui. Controllate geometrie del passo e dell’uso degli attrezzi, suolo libero, acqua, muri e altri lavoratori ogni 0,125 m lungo ogni percorso. Scene Three.js montate in Node per verificare visibilità, ispezione e comando delle persone. Nessun uso del browser o del rendering hardware."
+      },
+      "recheck": {
+        "reviewed": "292d0bff",
+        "status": "passed",
+        "changed": [],
+        "method": {
+          "en": "City people, rules, activities and counts match origin/main. Rechecked moved figures and their loads at 0.125 m intervals on the rebuilt ground against structures and other people. Checked the switch and transition between dots and figures in Three.js scenes in Node. No browser or hardware rendering.",
+          "it": "Persone, regole, attività e conteggi cittadini corrispondono a origin/main. Figure spostate e carichi ricontrollati ogni 0,125 m sul suolo ricostruito rispetto alle strutture e alle altre persone. Controllati il comando e il passaggio dai punti alle figure in scene Three.js in Node. Nessun uso del browser o del rendering hardware."
+        }
+      }
+    },
+    "c1120": {
+      "status": "passed",
+      "run": "people-c1120-41fd6cfd",
+      "reviewed": "41fd6cfd",
+      "sample": [
+        "c1120-island-nicolo-xhopsn",
+        "c1120-island-torcello-port-16gfyt",
+        "c1120-island-torcello-port-b7ut6v",
+        "c1120-island-torcello-port-3g96mv",
+        "c1120-island-nicolo-dzo3z0"
+      ],
+      "pathPointsChecked": 101,
+      "total": 5,
+      "walking": 2,
+      "method": {
+        "en": "Checked the dates, grades, sources and bilingual cards of all five carriers. Tested their full reach, dry ground and separation from structures and people at 101 positions every 0.125 m. Checked settlement visibility in Three.js in Node. Compared all 1,366 city people with 1b4f042de and all c. 700–1100 placements with 452e2dcee. Both comparisons were unchanged.",
+        "it": "Verificati date, gradi, fonti e schede bilingui dei cinque portatori. Controllati ingombro, terreno asciutto e distanze da edifici e persone in 101 posizioni ogni 0,125 m. Verificata la visibilità degli insediamenti in Three.js con Node. Confrontate le 1.366 persone della città con 1b4f042de e tutte le posizioni dal 700 al 1100 circa con 452e2dcee. Nessuna variazione nei due confronti."
+      }
+    }
+  }
+}
