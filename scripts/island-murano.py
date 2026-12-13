@@ -10,7 +10,7 @@ check of each Today outline against the CTR raster (research/data/islands/murano
   renders the group as row units along that frontage.
 - c. 1729: the same blocks within 30 m of a canal bank, which the de' Barbari woodcut of 1500 shows built and the plan
   still draws built.
-- 1500: no ordinary block; the woodcut has not been fitted.
+- 1500: the same bank strips with lower estimated rows. The woodcut has not been fitted.
 - In every edition from 1500 to 1913, the buildings a dated source shows standing are groups of their own outlines.
 - 1997: every Today outline that the 1994 CTR raster (element 128093) draws hatched and outlined.
 - Before 1997, Sacca San Mattia and Sacca Serenella are water.
@@ -158,8 +158,8 @@ BLOCK_TEXT = {
     'plan': ({'en': 'The built land of the undated plan of Murano at 1:5000, of about 1870–1890, within today’s blocks between streets and canals. The plan is fitted to the canals and standing churches with an affine transform over 11 control points; held out one at a time, they fall a median 20 m and at most 47 m from their place, which allows blocks, not single buildings. Its holder and print date are not known, so it is used at C; the houses’ storeys are a placeholder.',
               'it': 'Il costruito della pianta non datata di Murano in scala 1:5000, del 1870–1890 circa, entro gli isolati odierni fra calli e canali. La pianta è adattata ai canali e alle chiese esistenti con una trasformazione affine su 11 punti di controllo; esclusi uno alla volta, cadono in mediana a 20 m e al massimo a 47 m dalla loro posizione, il che consente isolati, non singoli edifici. Il detentore e la data di stampa non sono noti, perciò è usata con grado C; i piani delle case sono provvisori.'},
              ('plan', 'osm')),
-    'banks': ({'en': 'The blocks within 30 m of a canal bank where the plan of about 1880 still draws built land. The de’ Barbari woodcut shows building along every bank of the Canal Grande, the Rio dei Vetrai and the canal of San Donato in 1500, so the bank frontage is bracketed by the two at C. Nothing behind the banks is drawn; the houses’ storeys are a placeholder.',
-               'it': 'Gli isolati entro 30 m da una riva di canale dove la pianta del 1880 circa disegna ancora terreno costruito. La xilografia di de’ Barbari mostra edifici lungo ogni riva del Canal Grande, del Rio dei Vetrai e del canale di San Donato nel 1500, perciò il fronte lungo le rive è delimitato dalle due fonti con grado C. Nulla è disegnato dietro le rive; i piani delle case sono provvisori.'},
+    'banks': ({'en': 'The blocks within 30 m of a canal bank where the plan of about 1880 still draws built land. The de’ Barbari woodcut shows building along every bank of the Canal Grande, the Rio dei Vetrai and the canal of San Donato in 1500, so the bank frontage is bracketed by the two at C. The number of storeys is an estimate.',
+               'it': 'Gli isolati entro 30 m da una riva di canale dove la pianta del 1880 circa disegna ancora terreno costruito. La xilografia di de’ Barbari mostra edifici lungo ogni riva del Canal Grande, del Rio dei Vetrai e del canale di San Donato nel 1500, perciò il fronte lungo le rive è delimitato dalle due fonti con grado C. Il numero dei piani è ipotetico.'},
               ('barbari', 'plan', 'osm')),
 }
 BLOCK_GRADES = {'position': 'C', 'footprint': 'C', 'height': 'D', 'roof': 'D', 'appearance': 'C', 'date': 'C'}
@@ -364,6 +364,7 @@ def main():
                        'geometry': geojson(geometry)}
                       for identifier, geometry in (('sacca-san-mattia', san_mattia), ('sacca-serenella', serenella))]
     for era, entry in data['editions'].items():
+        gardens = [item for item in entry.get('surfaces', []) if item['kind'] == 'garden']
         for key in ('builtExtent', 'keep', 'remove', 'height', 'blockGroups', 'surfaces'):
             entry.pop(key, None)
         if era == '1997':
@@ -397,6 +398,7 @@ def main():
                                    'geometry': geojson(outlines[DATED[name][0]].intersection(inside))}
                                   for name, label, note in (('san-pietro-martire', 'San Pietro Martire', REBUILDING['san-pietro-martire']),
                                                             ('santa-maria-degli-angeli', 'Santa Maria degli Angeli', REBUILDING['santa-maria-degli-angeli']))]
+        entry['surfaces'].extend(gardens)
     OUTPUT.write_text(dump(data))
     counts = {decision: sum(row['decision'] == decision for row in checked.values()) for decision in ('carried', 'disputed', 'absent')}
     (OUTPUT.parent / 'murano-1997.json').write_text(json.dumps({

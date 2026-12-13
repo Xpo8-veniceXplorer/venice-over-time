@@ -62,7 +62,8 @@ class DatedInput(unittest.TestCase):
             # Martino's undescribed church; the base map's pond on Torcello's baptistery site is ground before 1997.
             self.assertEqual([(item['id'], item['kind']) for item in entries[era]['surfaces']],
                              [('mazzorbo-canal-before-1927', 'land')] + ([('san-martino-before-rebuilding', 'site-locator')] if era == '1500' else [])
-                             + [('torcello-baptistery-site', 'land')])
+                             + [('torcello-baptistery-site', 'land')]
+                             + ([] if era in ('1500', 'c1729') else [('orchard-ground', 'garden')]))
         self.assertNotIn('surfaces', entries['1997'])
         # De Carlo's housing on Mazzorbo, built 1986–1995, stands in 1997 and in no earlier edition.
         housing = islands.project(Point(12.4106, 45.4869)).buffer(40)
@@ -73,6 +74,21 @@ class DatedInput(unittest.TestCase):
         self.assertTrue(len(houses) > 10)
         for identifier, anchor in houses:
             self.assertEqual(islands.standing_slots(entries, identifier, anchor)[0], SLOT['1997'], identifier)
+
+    def test_estimated_planted_ground_keeps_clear_of_water_and_buildings(self):
+        inputs = islands.load_inputs()
+        for area, start in [('murano', '1500'), ('sant-erasmo', 'c1729'), ('burano-torcello', '1846')]:
+            data = inputs[area]
+            for era, row in data['editions'].items():
+                gardens = [item for item in row.get('surfaces', []) if item['kind'] == 'garden']
+                self.assertEqual(len(gardens), int(SLOT[start] <= SLOT[era] <= SLOT['1913']), (area, era))
+                for garden in gardens:
+                    self.assertEqual(garden['grades']['footprint'], 'D')
+                    planted = shape(garden['geometry'])
+                    for item in row['blockGroups'] + [s for s in row['surfaces'] if s['kind'] in ('water', 'site-locator')]:
+                        self.assertTrue(planted.disjoint(shape(item['geometry'])), (area, era, item['id']))
+                    for site in data['sites'].values():
+                        self.assertTrue(planted.disjoint(shape(site['clearance'])), (area, era))
 
     def test_paved_ground_and_site_locators_validate_and_every_island_surface_names_its_area(self):
         burano = mapping(box(12.4160, 45.4845, 12.4165, 45.4850))
