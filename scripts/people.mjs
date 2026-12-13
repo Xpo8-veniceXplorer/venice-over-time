@@ -173,7 +173,7 @@ function bridgeSegments(points) {
   return segments
 }
 
-function segmentDistance([px, py], [ax, ay], [bx, by]) {
+export function segmentDistance([px, py], [ax, ay], [bx, by]) {
   const [dx, dy] = [bx - ax, by - ay]
   const t = dx || dy ? Math.max(0, Math.min(1, ((px - ax) * dx + (py - ay) * dy) / (dx * dx + dy * dy))) : 0
   return Math.hypot(px - ax - t * dx, py - ay - t * dy)

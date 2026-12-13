@@ -19,11 +19,13 @@ export function addIslandPeople(record, year) {
     for (const key of rule.position.sourceIds) record.sources[key] = islandWork.sources[key]
   }
 
-  // Borrow only stature, working clothes and their grades. A delivery does not imply a Rialto guild or market.
-  const model = record.activities['cart-porter'] ?? record.activities.porter ?? record.activities.gardener
+  // Borrow stature, working clothes and the carrier’s load where available. A delivery does not imply a Rialto guild or market.
+  const porter = record.activities['cart-porter'] ?? record.activities.porter
+  const model = porter ?? record.activities.gardener
   const { height, appearance } = model.grades
   const cart = model.form.pose === 'cart'
-  const sourceIds = year <= 1120 ? ['torcello-quays', 'torcello-banks'] : model.grades.date.sourceIds
+  const carriers = rules.filter(([, rule]) => Object.hasOwn(rule.mix, 'island-carrier'))
+  const sourceIds = [...new Set(carriers.flatMap(([, rule]) => rule.position.sourceIds))]
   record.activities['island-carrier'] = {
     name: { en: 'worker delivering supplies', it: 'addetto alle consegne' },
     description: cart
@@ -33,9 +35,9 @@ export function addIslandPeople(record, year) {
     form: { ...model.form, pose: cart ? 'cart' : 'sack' },
     grades: {
       height, appearance,
-      footprint: { grade: 'C', sourceIds, reason: {
-        en: 'The load and the space needed to move it follow the model of a Venetian carrier. Neither was measured here.',
-        it: 'Il carico e lo spazio per spostarlo seguono il modello di un portatore veneziano. Non si hanno misure locali.',
+      footprint: porter?.grades.footprint ?? { grade: 'C', sourceIds, reason: {
+        en: 'The excavations document a landing. The sack and the room needed to carry it are illustrative.',
+        it: 'Gli scavi documentano un approdo. Il sacco e lo spazio per trasportarlo sono indicativi.',
       } },
       date: { grade: 'C', sourceIds, reason: {
         en: 'A delivery is inferred from the dated use of this place. The lagoon’s transport practices suggest how supplies might have moved. No individual journey is recorded.',

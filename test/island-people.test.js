@@ -1,10 +1,12 @@
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import test from 'node:test'
-import { editionYear, peopleEditions, peopleOutputPath, PolygonIndex } from '../scripts/people.mjs'
+import { editionYear, peopleEditions, peopleOutputPath, PolygonIndex, segmentDistance } from '../scripts/people.mjs'
 import { toLocal } from '../scripts/boats.mjs'
 import { earlyLandscape } from '../src/early-landscape.js'
-import { personPlacement } from '../src/people-evidence.js'
+import { editionSlot } from '../src/evidence-editions.js'
+import { figureReach } from '../src/figure-forms.js'
+import { personEvidence, personPlacement } from '../src/people-evidence.js'
 
 const shipped = id => JSON.parse(readFileSync(peopleOutputPath(id), 'utf8'))
 
@@ -56,5 +58,39 @@ test('island work follows the inhabited sites, working fields and gaps in occupa
       assert.ok(year >= rule.years[0] && year <= rule.years[1], person.id)
       assert.equal(record.activities[person.activity].form.pose === 'cart', year >= 1997 && person.activity === 'island-carrier', person.id)
     }
+  }
+})
+
+test('each grower and the full reach of the hoe stay inside the dated field', () => {
+  const { features } = JSON.parse(readFileSync('public/city/revisions.geojson', 'utf8'))
+  for (const id of peopleEditions.filter(id => editionYear(id) >= 1600 && editionYear(id) <= 1913)) {
+    const fields = new PolygonIndex()
+    for (const { properties, geometry } of features) {
+      if (!['sant-erasmo-cultivated-ground', 'burano-torcello-orchard-ground'].includes(properties.id)) continue
+      if (editionSlot(id) < properties.first || editionSlot(id) > properties.last) continue
+      for (const polygon of geometry.coordinates) {
+        const rings = polygon.map(ring => ring.map(toLocal))
+        fields.add(rings, rings)
+      }
+    }
+    const { record, people } = shipped(id)
+    const reach = figureReach(record.activities['island-grower'].form)
+    for (const grower of people.map(personPlacement).filter(p => p.activity === 'island-grower')) {
+      const point = toLocal(grower.coordinate)
+      const field = fields.at(...point)
+      assert.ok(field, grower.id)
+      for (const ring of field) {
+        assert.ok(ring.every((b, i) => !i || segmentDistance(point, ring[i - 1], b) > reach), grower.id)
+      }
+    }
+  }
+})
+
+test('each island delivery cites its own site for the date and the carrier model for the load', () => {
+  const { record, people } = shipped('c1120')
+  for (const carrier of people.map(personPlacement).filter(p => p.activity === 'island-carrier')) {
+    const { attributes } = personEvidence(record, carrier)
+    assert.deepEqual(attributes.date.sourceIds, record.rules[carrier.rule].position.sourceIds)
+    assert.deepEqual(attributes.footprint.sourceIds, record.activities.porter.grades.footprint.sourceIds)
   }
 })
