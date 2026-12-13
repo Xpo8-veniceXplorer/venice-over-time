@@ -10,7 +10,7 @@ import {
   Sphere, Vector3,
 } from 'three'
 import { boatGeometry } from './boat-forms.js'
-import { boatEvidence, boatGrade, boatPlacement } from './boat-evidence.js'
+import { boatEvidence, boatGrade, boatPlacement, islandBoatAreas } from './boat-evidence.js'
 import {
   boatDetail, boatPose, boatRoute, boatSpeed, boatsAnimate, highDetailMinZoom, idShare, kelvinAngle, rowingInfluence,
   slowFrames, speedUp, swayFrequency, swayShare, tooSlowToAnimate,
@@ -40,6 +40,9 @@ gl_Position.z = min(gl_Position.z, 0.99999 * gl_Position.w);`)
 export const largeBoatM = 20
 export const smallBoatsMinZoom = 15.5
 export const smallBoatsReach = 700
+// The island fleets are sparse enough to see the traffic across the whole of Murano or Burano.
+const islandBoatsMinZoom = 14
+const islandBoatsReach = 1100
 const viewMarginM = 60
 
 /** Whether an edition has boats to draw. @param {string} eraId */
@@ -280,12 +283,13 @@ ${rockChunks[2]}`)
   let view = { zoom: 0, near: false, x: 0, y: 0, metre: 1, west: 0, south: 0, east: 0, north: 0 }
   /**
    * The detail a boat at a scene point shows at, or none outside the view or beyond the small boats' reach.
-   * @param {boolean} large @param {number} x @param {number} y
+   * @param {boolean} large @param {Boat} boat @param {number} x @param {number} y
    */
-  function detailAt(large, x, y) {
+  function detailAt(large, boat, x, y) {
     if (x < view.west || x > view.east || y < view.south || y > view.north) return
     const distance = Math.hypot(x - view.x, y - view.y) / view.metre
-    if (!large && !(view.near && distance <= smallBoatsReach)) return
+    if (!large && !(view.near && distance <= smallBoatsReach) &&
+      !(view.zoom >= islandBoatsMinZoom && distance <= islandBoatsReach && islandBoatAreas.includes(boat.evidence.area))) return
     return boatDetail(view.zoom, distance)
   }
   /** The still boats in view, rewritten only when they change. @param {typeof groups[number]} group */
@@ -293,7 +297,7 @@ ${rockChunks[2]}`)
     /** @type {Record<string, Boat[]>} */
     const shown = { high: [], low: [] }
     for (const boat of group.still) {
-      const detail = detailAt(group.large, boat.x, boat.y)
+      const detail = detailAt(group.large, boat, boat.x, boat.y)
       if (detail) shown[detail].push(boat)
     }
     for (const detail of details) {
@@ -315,7 +319,7 @@ ${rockChunks[2]}`)
       const counts = { high: group.shown.high.length, low: group.shown.low.length }
       for (const boat of group.movers) {
         const pose = boat.pose = boatPose(boat.route, clock)
-        const detail = detailAt(group.large, pose.x, pose.y)
+        const detail = detailAt(group.large, boat, pose.x, pose.y)
         if (!detail) continue
         transform.position.set(pose.x, pose.y, waterZ)
         transform.rotation.z = pose.heading
@@ -346,7 +350,7 @@ ${rockChunks[2]}`)
     const near = zoom >= smallBoatsMinZoom
     const bounds = map.getBounds()
     const key = [center.lng, center.lat, ...bounds.toArray().flat()].map(value => value.toFixed(6)).join() +
-      (zoom >= highDetailMinZoom) + near
+      (zoom >= highDetailMinZoom) + near + (zoom >= islandBoatsMinZoom)
     if (key !== last) {
       last = key
       const anchor = MercatorCoordinate.fromLngLat(center)

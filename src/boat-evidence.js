@@ -3,7 +3,11 @@
 import { speedUp } from './boat-motion.js'
 import { escape as h } from './template.js'
 
+export const islandBoatAreas = ['murano', 'burano-torcello', 'sant-erasmo', 'lido', 'minor-islands']
 const bi = (en, it) => ({ en, it })
+const islandPosition = bi(
+  'An illustrative boat near a settlement or landing of this period. The sources describe the craft and traffic of Venice. The number, mix and places around the islands are conjectural.',
+  'Una barca esemplificativa presso un abitato o un approdo dell’epoca. Le fonti descrivono le imbarcazioni e il traffico di Venezia. Il numero, i tipi e le posizioni intorno alle isole sono ipotetici.')
 const labels = {
   position: bi('Position', 'Posizione'), footprint: bi('Footprint', 'Impronta'), height: bi('Height', 'Altezza'),
   roof: bi('Roof', 'Copertura'), appearance: bi('Appearance', 'Aspetto'), date: bi('Date', 'Data'),
@@ -40,7 +44,9 @@ export function boatEvidence(record, placement) {
     : record[placement.rule === 'moored' ? 'moored' : 'underWay']
   /** @type {Record<string, {grade: string, reason: {en: string, it: string}, sourceIds: string[]}>} */
   const attributes = {
-    position: { grade: rule.grade, reason: rule.reason, sourceIds: rule.sourceIds },
+    position: placement.rule !== 'berth' && islandBoatAreas.includes(placement.area)
+      ? { grade: 'D', reason: islandPosition, sourceIds: rule.sourceIds }
+      : { grade: rule.grade, reason: rule.reason, sourceIds: rule.sourceIds },
     ...Object.fromEntries(['footprint', 'height', 'appearance', 'date'].map(key => [key, type.grades[key]])),
   }
   // A boat under way moves at its type's speed with its crew aboard, graded together as its motion.
@@ -68,9 +74,11 @@ export function boatCard(eraId, properties, locale) {
     ? `Lunghezza circa ${lengthM.toLocaleString('it')} m, larghezza ${beamM.toLocaleString('it')} m.`
     : `About ${lengthM} m long and ${beamM} m in the beam.`
   const where = boat.rule === 'berth' ? bi('Placed one by one.', 'Collocazione individuale.')
-    : boat.rule === 'moored' ? bi(`Moored along the bank of ${waters[boat.water].en}, at the edition’s density for this water.`,
-      `All’ormeggio lungo la riva di ${waters[boat.water].it}, alla densità dell’edizione per queste acque.`)
-      : bi(`Under way on ${waters[boat.water].en}.`, `In navigazione su ${waters[boat.water].it}.`)
+    : boat.rule === 'moored' && islandBoatAreas.includes(boat.area)
+      ? bi(`Moored by an island on ${waters[boat.water].en}.`, `All’ormeggio lungo la riva di un’isola, su ${waters[boat.water].it}.`)
+      : boat.rule === 'moored' ? bi(`Moored along the bank of ${waters[boat.water].en}, at the edition’s density for this water.`,
+        `All’ormeggio lungo la riva di ${waters[boat.water].it}, alla densità dell’edizione per queste acque.`)
+        : bi(`Under way on ${waters[boat.water].en}.`, `In navigazione su ${waters[boat.water].it}.`)
   const nudge = boat.nudgedM ? (locale === 'it'
     ? ` Spostamento di ${boat.nudgedM} m dal punto registrato, al posto più vicino libero sull’acqua.`
     : ` Moved ${boat.nudgedM} m from its recorded place to the nearest place clear on the water.`) : ''

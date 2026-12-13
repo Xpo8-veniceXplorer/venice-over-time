@@ -1,4 +1,5 @@
-// Place each edition's boats: node scripts/boats.mjs [edition ...]
+// Place each edition's boats: node scripts/boats.mjs [--islands] [edition ...]
+// --islands refreshes only the island pass when the city inputs have not changed.
 // Reads the edition's boat record (research/data/boats/<edition>.json) and its water, the pinned water tiles under the
 // edition's dated ground as the shoreline bake reads them (scripts/shore-tiles.mjs), and writes
 // public/city/boats/<edition>.json: the vessels placed one by one, the boats moored along the banks at the record's
@@ -20,6 +21,7 @@ import { earlySiteFeatures } from '../src/early-sites.js'
 import { giudeccaWaterTile, omittedWaterIds } from '../src/giudecca-water.js'
 import { boatPose, boatRoute, pointAt, routeHeading } from '../src/boat-motion.js'
 import { boatTriangles } from '../src/boat-forms.js'
+import { islandBoatAreas } from '../src/boat-evidence.js'
 import { editionSlot } from '../src/evidence-editions.js'
 
 const root = fileURLToPath(new URL('../', import.meta.url))
@@ -283,11 +285,13 @@ export function placeBoats(record, context) {
     if (!rules) continue
     for (const kind of Object.keys(lengths)) {
       if (!rules[kind]) continue
-      const range = rule === 'moored' ? rules[kind].per100m : rules[kind].count
-      const target = Math.round(rule === 'moored' ? range[1] * lengths[kind] / 100 : range[1])
+      const { per100m, count } = rules[kind]
+      const target = Math.round(per100m ? per100m[1] * lengths[kind] / 100 : count[1])
       const candidates = slots.filter(slot => slot.kind === kind)
         .map(slot => ({ slot, order: unitHash(record.edition + rule + slot.key) }))
         .sort((a, b) => a.order - b.order)
+      // Keep the island estimate conservative: a short sample of banks may yield fewer moving boats.
+      if (rule === 'underWay' && per100m) candidates.length = Math.min(candidates.length, 12 * target)
       // A boat of a type at a slot, placed if it fits there, and, under way, if it has a route.
       const place = (slot, type) => {
         const { lengthM, beamM } = size(type)
@@ -354,7 +358,7 @@ export function placeBoats(record, context) {
       if (types) stats[rule][kind + 'Types'] = types
       // Short of its target, the water holds no more boats with routes of their own: only its quota stops a type before
       // it has tried every place, so each type left short has tried them all.
-      if (types && placed < target) stats[rule][kind + 'Exhausted'] = true
+      if (types && !per100m && placed < target) stats[rule][kind + 'Exhausted'] = true
     }
   }
   if (routed) stats.routes = routeStats(fleet.boats, routes)
@@ -1054,11 +1058,11 @@ const fromTile = (u, v, tx, ty, z = zoom) => {
 }
 
 /** The city's production areas, in local metres. */
-export function areaPolygons() {
+export function areaPolygons(ids = cityAreas) {
   const areas = JSON.parse(readFileSync(join(root, 'research/data/production-areas.geojson'), 'utf8'))
-  return areas.features.filter(({ properties }) => cityAreas.includes(properties.areaId)).flatMap(({ properties, geometry }) =>
+  return areas.features.filter(({ properties }) => ids.includes(properties.areaId)).flatMap(({ properties, geometry }) =>
     (geometry.type === 'Polygon' ? [geometry.coordinates] : geometry.coordinates)
-      .map(polygon => ({ area: properties.areaId, rings: polygon.map(ring => ring.map(toLocal)) })))
+      .map(polygon => ({ area: properties.areaId, name: properties.name, rings: polygon.map(ring => ring.map(toLocal)) })))
 }
 
 function readTile(path) {
@@ -1203,14 +1207,14 @@ function insideBanded(x, y, { bands, box }) {
 }
 
 /** The city's areas, the 1 m rasters over them, and the area lookups. */
-function cityFrame() {
-  const areas = areaPolygons()
+function cityFrame(areas = areaPolygons()) {
+  const ids = [...new Set(areas.map(({ area }) => area))]
   const points = areas.flatMap(({ rings }) => rings[0])
   const margin = 400
   const bounds = [Math.min(...points.map(([x]) => x)) - margin, Math.min(...points.map(([, y]) => y)) - margin,
     Math.max(...points.map(([x]) => x)) + margin, Math.max(...points.map(([, y]) => y)) + margin]
   const areaGrid = new Grid(bounds)
-  areas.forEach(({ rings }, i) => areaGrid.fill(rings, cityAreas.indexOf(areas[i].area) + 1))
+  areas.forEach(({ rings }, i) => areaGrid.fill(rings, ids.indexOf(areas[i].area) + 1))
   const nearestArea = (x, y) => {
     let best
     let distance = 600
@@ -1224,7 +1228,7 @@ function cityFrame() {
     }
     return best
   }
-  return { bounds, water: new Grid(bounds), blocked: new Grid(bounds), areaAt: (x, y) => cityAreas[areaGrid.at(x, y) - 1], nearestArea }
+  return { bounds, water: new Grid(bounds), blocked: new Grid(bounds), areaAt: (x, y) => ids[areaGrid.at(x, y) - 1], nearestArea }
 }
 
 const polygonsOf = geometry => geometry.type === 'Polygon' ? [geometry.coordinates] : geometry.type === 'MultiPolygon' ? geometry.coordinates : []
@@ -1413,9 +1417,9 @@ function closedYard(id, bounds) {
 
 /** The water, banks and areas of a block-group edition, with the depth of its water, on the raster for the routes' search
  * and polygon by polygon for each pose they keep. Its dated buildings are kept clear (drawnBuildings). @param {string} id */
-export function earlyEditionContext(id) {
-  const { bounds, water, blocked, areaAt, nearestArea } = cityFrame()
-  const surfaces = earlySurfaces(id)
+export function earlyEditionContext(id, areas, shared) {
+  const { bounds, water, blocked, areaAt, nearestArea } = cityFrame(areas)
+  const surfaces = shared?.surfaces ?? earlySurfaces(id)
   // The depth of each 1 m cell's water in centimetres, up to 2.55 m; a point counts the shallowest water of the cells
   // about its own, so that the exact edge of a shallow cell lies within the raster's reach. Land is the water test's.
   const depth = new Grid(bounds)
@@ -1431,13 +1435,13 @@ export function earlyEditionContext(id) {
       for (let i = -1; i <= 1; i++) for (let j = -1; j <= 1; j++) least = Math.min(least, depth.at(x + i, y + j) || 255)
       return least / 100
     },
-    soundings: waterSoundings(id),
+    soundings: shared?.soundings ?? waterSoundings(id),
     blocked: (x, y) => blocked.at(x, y) === 1,
-    buildings: buildingIndex(drawnBuildings(id)),
+    buildings: shared?.buildings ?? buildingIndex(drawnBuildings(id)),
     yard: closedYard(id, bounds),
     areaAt, nearestArea,
-    shores: surfaces.flatMap(({ rings }) => rings),
-    exact: waterTest(id),
+    surfaces, shores: surfaces.flatMap(({ rings }) => rings),
+    exact: shared?.exact ?? waterTest(id),
   }
 }
 
@@ -1606,9 +1610,9 @@ function crosses(a, b, c, d) {
 }
 
 /** The water, banks, bridges, piers and areas of a city edition. @param {string} id */
-export function editionContext(id) {
-  if (earlyEditions.includes(id)) return earlyEditionContext(id)
-  const { bounds, water, blocked, areaAt, nearestArea } = cityFrame()
+export function editionContext(id, areas, shared) {
+  if (earlyEditions.includes(id)) return earlyEditionContext(id, areas, shared)
+  const { bounds, water, blocked, areaAt, nearestArea } = cityFrame(areas)
   const bridges = new Grid(bounds)
 
   const [u0, v0] = tileOf(toLngLat([bounds[0], bounds[3]]))
@@ -1657,13 +1661,13 @@ export function editionContext(id) {
   return {
     water: (x, y) => water.at(x, y) === 1,
     blocked: (x, y) => blocked.at(x, y) === 1,
-    buildings: buildingIndex(drawnBuildings(id)),
-    stillBuildings: buildingIndex(drawnBuildings(id, { anyHeight: true })),
+    buildings: shared?.buildings ?? buildingIndex(drawnBuildings(id)),
+    stillBuildings: shared?.stillBuildings ?? buildingIndex(drawnBuildings(id, { anyHeight: true })),
     bridges: (x, y) => bridges.at(x, y) === 1,
     yard: closedYard(id, bounds),
     areaAt, nearestArea,
     shores,
-    exact: exactWater(id),
+    exact: shared?.exact ?? exactWater(id),
   }
 }
 
@@ -1716,6 +1720,123 @@ export function shippedRoutes(routes) {
   })]))
 }
 
+// ---- Island traffic, estimated separately from the measured city samples ----
+
+// Where the island registers attest settlement or a landing. The polygons select a neighbourhood only:
+// every bank and every hull is read on the edition's own ground. See research/notes/city/boats-method.md.
+function islandBanks(id) {
+  const early = earlyEditions.includes(id)
+  const modern = pierEditions.includes(id)
+  const minor = JSON.parse(readFileSync(join(root, 'research/data/islands/minor-islands-events.json'), 'utf8'))
+    .editions[id === 'c1600' ? '1500' : id].islands
+  const areas = areaPolygons(islandBoatAreas)
+  // The cemetery islands are part of the old city bake but lack a production polygon.
+  if (!early) areas.push({ area: 'murano', name: 'San Michele', rings: [[
+    [12.3425, 45.4448], [12.350, 45.4448], [12.350, 45.4508], [12.3425, 45.4508], [12.3425, 45.4448],
+  ].map(toLocal)] })
+  return areas.filter(({ area, name }) => {
+    if (area === 'minor-islands') {
+      // The northern register covers these two convents before the minor-island inventory.
+      if (name === 'San Giacomo in Paludo' && boatEditions.indexOf(id) <= boatEditions.indexOf('c1729')) return true
+      if (name === 'Santa Cristina' && id === 'c1346') return true
+      const key = name.toLowerCase().replaceAll('’', '-').replaceAll(' ', '-')
+      const served = ['San Servolo', 'San Lazzaro degli Armeni', 'San Clemente', 'Sacca Sessola', 'Lazzaretto Vecchio',
+        'San Giacomo in Paludo', 'Santa Cristina']
+      if (!modern) served.push('La Grazia', 'Santo Spirito', 'Poveglia', 'San Secondo', 'San Giorgio in Alga', 'Sant’Angelo della Polvere')
+      return minor[key]?.status === 'present' && served.includes(name)
+    }
+    if (area === 'burano-torcello') return ['Burano', 'Mazzorbo', 'Torcello'].includes(name) ||
+      name === 'San Francesco del Deserto' && id !== 'c1200' || name === 'Mazzorbetto' && modern ||
+      name === 'Madonna del Monte' && id === 'c1346'
+    if (area === 'sant-erasmo') return ['Sant’Erasmo', 'Lazzaretto Nuovo'].includes(name) ||
+      name === 'La Certosa' && id !== 'c1200' || name === 'Sant’Andrea' && !early ||
+      name === 'Le Vignole' && boatEditions.indexOf(id) >= boatEditions.indexOf('1846')
+    return true
+  })
+}
+
+// Keep to the lagoon side of the long coastal islands and the settled part of Torcello.
+function settledBank(id, name, x, y) {
+  const near = (lng, lat, metres) => {
+    const [a, b] = toLocal([lng, lat])
+    return Math.hypot(x - a, y - b) < metres
+  }
+  if (name === 'Torcello') return near(12.418, 45.497, 450)
+  if (name === 'Sant’Erasmo') return near(12.38737, 45.45401, 380) ||
+    boatEditions.indexOf(id) >= boatEditions.indexOf('1846') && (near(12.39316, 45.44507, 280) || near(12.409, 45.458, 450))
+  if (name === 'Lido') return near(12.38153, 45.42792, 430) || near(12.33841, 45.37197, 380) ||
+    boatEditions.indexOf(id) >= boatEditions.indexOf('c1729') && near(12.36893, 45.41722, 400) ||
+    boatEditions.indexOf(id) >= boatEditions.indexOf('1846') && near(12.317, 45.345, 360)
+  return true
+}
+
+// The city's sampled mixes, restricted to lagoon working and passenger craft and renormalised. The
+// lower density on exposed water also applies at the small convent and farm islands.
+function islandRecord(record, name) {
+  const urban = ['Murano', 'Burano', 'Mazzorbo'].includes(name)
+  // Detached ponds and drainage ditches on the farming islands are not landing places.
+  const kinds = urban ? ['rio', 'canal', 'open'] : ['canal', 'open']
+  const allowed = ['barca', 'cargo-boat', 'burchio', 'sandolo', 'topo', 'peata', 'bragozzo', 'motor-launch', 'water-taxi']
+  const placement = rule => Object.fromEntries(kinds.map(kind => {
+    const shares = Object.entries(record[rule][kind].mix).filter(([type]) => allowed.includes(type))
+    const sum = shares.reduce((n, [, share]) => n + share, 0)
+    const mix = Object.fromEntries(shares.map(([type, share]) => [type, share / sum]))
+    const rate = rule === 'underWay' ? (urban ? 0.12 : 0.06)
+      : record.moored[kind].per100m[1] * (urban && kind !== 'open' ? 0.6 : 0.2)
+    return [kind, { mix, per100m: [0, rate, rate] }]
+  }))
+  const berths = record.berths?.filter(berth => berth.island === name)
+  return { edition: record.edition, types: record.types, berths, moored: placement('moored'), underWay: placement('underWay') }
+}
+
+// Keep the entire water of earlier passes clear, turns included. A box around each prior route,
+// widened by the full length of its boat, deliberately leaves space between neighbouring islands.
+function occupiedWater({ types }, { boats, routes }) {
+  return buildingIndex(boats.map(([id, type, lng, lat]) => {
+    const points = (routes[id] ?? [[lng, lat]]).map(toLocal)
+    const xs = points.map(([x]) => x), ys = points.map(([, y]) => y)
+    const pad = types[type].form.lengthM
+    const [a, b, c, d] = [Math.min(...xs) - pad, Math.min(...ys) - pad, Math.max(...xs) + pad, Math.max(...ys) + pad]
+    return { box: [a, b, c, d], rings: [[[a, b], [c, b], [c, d], [a, d]]] }
+  }))
+}
+
+/** Append the islands after the city so its reviewed boats, routes and observed counts stay unchanged. */
+function addIslandBoats(record, shared, output) {
+  const id = record.edition
+  const counts = output.stats.islands = {}
+  for (const island of islandBanks(id)) {
+    const context = editionContext(id, [island], shared)
+    const { areaAt, yard } = context
+    const occupied = occupiedWater(record, output)
+    context.areaAt = (x, y) => areaAt(x, y) && settledBank(id, island.name, x, y) ? island.area : undefined
+    // Santa Cristina’s fish-farm basins lie inside the island outline.
+    context.yard = (x, y) => yard(x, y) || occupied.at(x, y) || island.name === 'Santa Cristina' && Boolean(areaAt(x, y))
+    const { boats, routes } = placeBoats(islandRecord(record, island.name), context)
+    // On the coarse medieval terrain a documented island can be entirely working water.
+    // Show only passing traffic off its western edge, never a mooring where no bank is drawn.
+    if (!boats.length && earlyEditions.includes(id)) {
+      const [west, north] = island.rings[0].reduce((a, b) => a[0] < b[0] ? a : b)
+      const [x, y] = shippedPoint([west - 90, north])
+      const form = record.types.barca.form
+      const key = `${id}-w-${Math.floor(unitHash([x, y].join()) * 36 ** 6).toString(36)}`
+      const boat = { id: key, type: 'barca', x, y, bearing: Math.round(unitHash(key) * 180), area: island.area,
+        rule: 'under-way', water: 'open', nudgedM: 0, length: form.lengthM, beam: form.beamM }
+      const route = routeBoat(form, boat, { ...context, zone: (a, b) => !areaAt(a, b) }, new Fleet(), new Claims())
+      if (!route) continue
+      routes[key] = route
+      boats.push(boat)
+    }
+    if (!boats.length) continue
+    const row = counts[island.area] ??= { moored: 0, underWay: 0, berths: 0 }
+    row.moored += boats.filter(boat => boat.rule === 'moored').length
+    row.berths += boats.filter(boat => boat.rule === 'berth').length
+    row.underWay += Object.keys(routes).length
+    output.boats.push(...shippedBoats(boats))
+    Object.assign(output.routes, shippedRoutes(routes))
+  }
+}
+
 export const boatRecordPath = id => join(root, 'research/data/boats', id + '.json')
 export const boatOutputPath = id => join(root, 'public/city/boats', id + '.json')
 
@@ -1726,15 +1847,26 @@ if (argv[1] && import.meta.url === pathToFileURL(argv[1]).href && argv[2] === '-
   log(reviewSample(edition, run, boats.filter(row => row[5] !== 'berth').map(([id]) => id)).join('\n'))
 } else if (argv[1] && import.meta.url === pathToFileURL(argv[1]).href) {
   const available = readdirSync(join(root, 'research/data/boats')).map(name => name.replace(/\.json$/, ''))
-  const ids = argv.length > 2 ? argv.slice(2) : boatEditions.filter(id => available.includes(id))
+  const islandsOnly = argv[2] === '--islands'
+  const requested = argv.slice(islandsOnly ? 3 : 2)
+  const ids = requested.length ? requested : boatEditions.filter(id => available.includes(id))
   mkdirSync(join(root, 'public/city/boats'), { recursive: true })
   for (const id of ids) {
     if (!boatEditions.includes(id)) throw new Error(id + ' has no boat placement: its boats, if any, come with its settlement')
     const record = JSON.parse(readFileSync(boatRecordPath(id), 'utf8'))
     const context = editionContext(id)
-    const { boats, stats, routes } = placeBoats(record, context)
-    const moving = movesUnderWay(record) ? { routes: shippedRoutes(routes) } : {}
-    writeFileSync(boatOutputPath(id), JSON.stringify({ edition: id, stats, boats: shippedBoats(boats), ...moving }) + '\n')
-    log(id, boats.length, 'boats', JSON.stringify(stats))
+    let output
+    if (islandsOnly) {
+      output = JSON.parse(readFileSync(boatOutputPath(id), 'utf8'))
+      for (const [key, , , , , , , area] of output.boats) if (islandBoatAreas.includes(area)) delete output.routes[key]
+      output.boats = output.boats.filter(row => !islandBoatAreas.includes(row[7]))
+    } else {
+      const city = { ...record, berths: record.berths?.filter(berth => !berth.island) }
+      const { boats, stats, routes } = placeBoats(city, context)
+      output = { edition: id, stats, boats: shippedBoats(boats), routes: shippedRoutes(routes) }
+    }
+    addIslandBoats(record, context, output)
+    writeFileSync(boatOutputPath(id), JSON.stringify(output) + '\n')
+    log(id, output.boats.length, 'boats', JSON.stringify(output.stats))
   }
 }
