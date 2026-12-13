@@ -12,8 +12,8 @@
   ],
   "status": "source",
   "text": {
-   "en": "The speed limits in force in 1997 were not read: the Magistrato alle Acque’s ordinance no. 10806 of 18 August 1992 on the maximum speeds along the navigable ways, its amendment of 23 May 1994, and the City’s regulation of water traffic, approved by the council on 7 October 1996 and 28 July 1997. The 1997 speeds rest on the Province’s regulation of June 1998, on the commissioner’s ordinance of March 2002, which records the earlier ACTV derogations, and on ACTV’s timetable of 2025 carried back.",
-   "it": "Non si sono letti i limiti di velocità in vigore nel 1997: l’ordinanza del Magistrato alle Acque n. 10806 del 18 agosto 1992 sulle velocità massime lungo le vie navigabili, la sua modifica del 23 maggio 1994 e il regolamento comunale per la circolazione acquea, approvato dal consiglio il 7 ottobre 1996 e il 28 luglio 1997. Le velocità del 1997 poggiano sul regolamento della Provincia del giugno 1998, sull’ordinanza commissariale del marzo 2002, che ricorda le deroghe precedenti dell’ACTV, e sull’orario ACTV del 2025 riportato indietro."
+   "en": "The speed limits in force in 1997 were not read: the Magistrato alle Acque’s ordinance no. 10806 of 18 August 1992 on the maximum speeds along the navigable ways, its amendment of 23 May 1994, and the City’s regulation of water traffic, approved by the council on 7 October 1996 and 28 July 1997. The 1997 speeds rest on the Province’s regulation of June 1998, on the commissioner’s ordinance of March 2002, which records the earlier ACTV derogations, and on ACTV’s regular timetables of November 2026 carried back.",
+   "it": "Non si sono letti i limiti di velocità in vigore nel 1997: l’ordinanza del Magistrato alle Acque n. 10806 del 18 agosto 1992 sulle velocità massime lungo le vie navigabili, la sua modifica del 23 maggio 1994 e il regolamento comunale per la circolazione acquea, approvato dal consiglio il 7 ottobre 1996 e il 28 luglio 1997. Le velocità del 1997 poggiano sul regolamento della Provincia del giugno 1998, sull’ordinanza commissariale del marzo 2002, che ricorda le deroghe precedenti dell’ACTV, e sugli orari ordinari ACTV del novembre 2026 riportati indietro."
   },
   "settle": {
    "en": "The texts of ordinance no. 10806/1992 and of its amendment of 23 May 1994, the speed article of the City’s regulation as approved in 1996–97, and an ACTV timetable of 1997 giving the times of line 1 and of the Lido lines.",
@@ -67,6 +67,50 @@
   "settle": {
    "en": "A measured drawing of a gondola built since 1990 giving the heights of its stem, its stern and its ferro, such as a squero’s plans or Penzo’s survey.",
    "it": "Un disegno misurato di una gondola costruita dopo il 1990 con le altezze della prua, della poppa e del ferro, come i piani di uno squero o il rilievo di Penzo."
+  }
+ },
+ {
+  "id": "boats-modern-gondola-asymmetry",
+  "areaEditions": [
+   "cannaregio/1997",
+   "castello/1997",
+   "dorsoduro/1997",
+   "giudecca/1997",
+   "san-marco/1997",
+   "san-polo/1997",
+   "santa-croce/1997",
+   "cannaregio/today",
+   "castello/today",
+   "dorsoduro/today",
+   "giudecca/today",
+   "san-marco/today",
+   "san-polo/today",
+   "santa-croce/today"
+  ],
+  "status": "source",
+  "text": {
+   "en": "No source read measures how much wider the modern gondola’s port half is than its starboard half. Cherini gives the hull a sideways set of 24 cm to starboard and Penzo measures that set as 20.36 cm between the midline of the bottom and the line joining the posts, while the City’s regatta page gives the difference between the halves as 24 mm. The gondola is drawn with its port half 0.24 m wider, inferred from the set of the keel, and its footprint is graded C.",
+   "it": "Nessuna fonte letta misura di quanto la metà sinistra della gondola moderna sia più larga della destra. Cherini attribuisce allo scafo uno stacco laterale di 24 cm a dritta e Penzo misura quello stacco in 20,36 cm fra la mezzeria del fondo e la linea congiungente le aste, mentre la pagina del Comune sulla regata dà la differenza fra le due metà in 24 mm. La gondola è disegnata con la metà sinistra più larga di 0,24 m, dedotta dallo stacco della chiglia, e la sua sagoma è di grado C."
+  },
+  "settle": {
+   "en": "A measured plan of a gondola built since 1990 giving the half-breadths of both sides amidships, such as a squero’s plans or Penzo’s survey drawings.",
+   "it": "Una pianta misurata di una gondola costruita dopo il 1990 con le semilarghezze dei due lati a centro barca, come i piani di uno squero o i disegni del rilievo di Penzo."
+  }
+ },
+ {
+  "id": "boats-1997-modern-bridges",
+  "areaEditions": [
+   "santa-croce/1997",
+   "cannaregio/1997"
+  ],
+  "status": "source",
+  "text": {
+   "en": "The boats of 1997 are kept clear of the bridges of the modern map, which include the Ponte della Costituzione across the Grand Canal between Piazzale Roma and the railway station, opened in 2008. The 1997 bake treats it as standing, so boats moored or under way there keep clear of a bridge that was not yet built.",
+   "it": "Le barche del 1997 sono tenute lontane dai ponti della mappa moderna, fra cui il Ponte della Costituzione sul Canal Grande fra Piazzale Roma e la stazione ferroviaria, aperto nel 2008. Il calcolo del 1997 lo considera esistente, perciò le barche ormeggiate o in navigazione in quel tratto si tengono lontane da un ponte non ancora costruito."
+  },
+  "settle": {
+   "en": "Bridge outlines dated to 1997, such as the bridges read on the colour orthophoto of 9 July 1998, or the modern bridge layer with the Ponte della Costituzione removed for 1997.",
+   "it": "Sagome dei ponti datate al 1997, come i ponti letti sull’ortofoto a colori del 9 luglio 1998, o lo strato moderno dei ponti senza il Ponte della Costituzione per il 1997."
   }
  }
 ]
