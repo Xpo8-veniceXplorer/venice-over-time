@@ -1,0 +1,30 @@
+[
+  {
+    "path": "research/data/early-place-histories.json",
+    "title": {
+      "en": "Early place histories",
+      "it": "Storie dei luoghi della laguna antica"
+    },
+    "summary": {
+      "en": "Dated history entries for the twelve early lagoon places, from their first record to 1500, each with its source in English and Italian. The research page lays them on each place’s timeline. Each entry ends in its own year, so no edition of the map shows it as the place’s card.",
+      "it": "Voci di storia datate per i dodici luoghi della laguna antica, dalla prima attestazione al 1500, ciascuna con la sua fonte in inglese e in italiano. La pagina delle ricerche le dispone sulla linea del tempo di ogni luogo. Ogni voce si chiude nel proprio anno, così nessuna edizione della mappa la mostra come scheda del luogo."
+    },
+    "editions": [],
+    "areas": [],
+    "places": [
+      "early-altinum",
+      "early-torcello",
+      "early-olivolo",
+      "early-ammiana",
+      "early-lio-piccolo",
+      "early-san-francesco-del-deserto",
+      "early-murano",
+      "early-malamocco",
+      "early-fusina",
+      "early-cittanova",
+      "early-equilo",
+      "early-sant-ilario"
+    ],
+    "licence": "CC-BY-4.0"
+  }
+]

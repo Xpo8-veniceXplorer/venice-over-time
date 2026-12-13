@@ -82,6 +82,8 @@ const placeRecord = place => {
         era ??= edition.id
         for (const item of early.observations) observations.set(item.year + item.title.en, item)
       }
+    // Its dated history, which no edition shows as a card.
+    for (const item of place.observations) if (!observations.has(item.year + item.title.en)) observations.set(item.year + item.title.en, item)
   } else for (const item of place.observations) observations.set(item.year + item.title.en, item)
   return {
     id: place.id, name: place.name, aliases: place.aliases ?? [], district: place.district, era,

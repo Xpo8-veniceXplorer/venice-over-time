@@ -395,9 +395,12 @@ function placeStory(place, sourceLink) {
     ...index.editions.filter(era => modelled.has(era.id)).map(era => era.year)])
   const date = item => local(item.dateLabel) || item.year
   const spots = place.observations.map(item => at(item.year))
-  const rows = labelRows(spots.map(x => x > .8 ? x - .2 : x), .2)
+  // A long history would stack its titled flags many rows deep, so its flags show the date alone; the cards below carry the titles.
+  let rows = labelRows(spots.map(x => x > .8 ? x - .2 : x), .2)
+  const compact = Math.max(...rows) > 2
+  if (compact) rows = labelRows(spots.map(x => x > .8 ? x - .075 : x), .075)
   return section('story', t.storyTitle, t.storyNote, `<div class="axis-wrap"><div class="axis">
-    <div class="axis__flags" style="--rows:${Math.max(...rows) + 1}">${place.observations.map((item, k) => `<a class="flag${spots[k] > .8 ? ' flag--end' : ''}" style="--at:${spots[k].toFixed(4)};--row:${rows[k]}" href="#event-${k}"><b>${h(date(item))}</b><span>${h(local(item.title))}</span></a>`).join('')}</div>
+    <div class="axis__flags${compact ? ' axis__flags--compact' : ''}" style="--rows:${Math.max(...rows) + 1}">${place.observations.map((item, k) => `<a class="flag${spots[k] > .8 ? ' flag--end' : ''}" style="--at:${spots[k].toFixed(4)};--row:${rows[k]}" href="#event-${k}"${compact ? ` title="${h(local(item.title))}"` : ''}><b>${h(date(item))}</b>${compact ? '' : `<span>${h(local(item.title))}</span>`}</a>`).join('')}</div>
     <div class="axis__ticks">${eras.map((era, i) => `<span class="tick${modelled.has(era.id) ? ' tick--on' : ''}" style="--at:${positions[i].toFixed(4)}">${h(shortLabel(era.id))}</span>`).join('')}</div>
     <div class="axis__bands">${bands.map((band, k) => `<span style="--from:${edge(k).toFixed(4)};--to:${edge(k + 1).toFixed(4)}">${h(t.bands[band.id])}</span>`).join('')}</div>
   </div></div>
