@@ -321,7 +321,7 @@ ${rockChunks[2]}`)
         transform.rotation.z = pose.heading
         transform.scale.setScalar(boat.ratio)
         transform.updateMatrix()
-        write(group.meshes[detail], counts[detail]++, boat, transform.matrix, rowingInfluence(boat.id, clock))
+        write(group.meshes[detail], counts[detail]++, boat, transform.matrix, rowingInfluence(boat.id, clock, boat.route.speed / boat.ratio))
         if (running) wake(group, boat)
       }
       for (const detail of details) finish(group.meshes[detail], counts[detail])

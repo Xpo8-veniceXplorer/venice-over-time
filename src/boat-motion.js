@@ -69,12 +69,18 @@ export function swayShare(water, moving, lengthM) {
 export const swayFrequency = (id, lengthM) =>
   Math.min(0.6, Math.max(0.12, 0.5 * Math.sqrt(10 / lengthM))) * (0.9 + 0.2 * idShare(id, 2))
 
+// Each stroke of a Venetian oar carries the boat 5–6 m, at 10–13 strokes a minute when cruising (Cherini, Le gondole
+// di Venezia), so a boat drawn faster takes its strokes faster, within what a rower can keep up.
+const strokeM = 5.5
+const strokesPerMinute = [10, 20]
+
 /**
- * The rowers' share of the way through a stroke, 0 at its start and 1 at its end. A Venetian rower takes 10–13 strokes
- * a minute (Cherini, Le gondole di Venezia), whatever the boat's drawn speed. @param {string} id @param {number} t
+ * The rowers' share of the way through a stroke, 0 at its start and 1 at its end, the strokes coming as often as the
+ * boat's speed needs. @param {string} id @param {number} t @param {number} speed In metres a second.
  */
-export function rowingInfluence(id, t) {
-  const frequency = (10 + 3 * idShare(id, 3)) / 60
+export function rowingInfluence(id, t, speed) {
+  const perMinute = Math.min(strokesPerMinute[1], Math.max(strokesPerMinute[0], 60 * speed / strokeM))
+  const frequency = perMinute * (0.95 + 0.1 * idShare(id, 3)) / 60
   return (1 - Math.cos(2 * Math.PI * frequency * t + 2 * Math.PI * idShare(id, 4))) / 2
 }
 
