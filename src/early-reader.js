@@ -545,8 +545,9 @@ const blockWords = {
     describe: (wall, roof, storeys, height) =>
       `${wall[0].toUpperCase() + wall.slice(1)} walls, ${roof} roof, ${storeys} ${storeys === 1 ? 'storey' : 'storeys'}, eaves at ${height} m.`,
     plotNote: 'No house is drawn on this lot. The lot stays open as a plot, yard or garden.',
-    groupNote: (units, plots, from, to, source) => `${units} ${units === 1 ? 'house' : 'houses'} and ${plots} open ${plots === 1 ? 'plot' : 'plots'}. ${
-      from === to ? from : `${from}–${to}`} ${to === 1 ? 'storey' : 'storeys'}. Carried back from the 1500 group ${source}.`,
+    groupNote: (units, plots, from, to, source, traces) => `${units} ${units === 1 ? 'house' : 'houses'} and ${plots} open ${plots === 1 ? 'plot' : 'plots'}. ${
+      from === to ? from : `${from}–${to}`} ${to === 1 ? 'storey' : 'storeys'}. ${traces
+      ? `Drawn on the lost buildings traced for 1500: ${traces.join(', ')}.` : `Carried back from the 1500 group ${source}.`}`,
     passage: 'A passage runs under the house, as in the 1500 group.',
     replaces: 'Replaces the representative group',
     reasoning: 'Grades and reasoning',
@@ -559,8 +560,9 @@ const blockWords = {
     describe: (wall, roof, storeys, height) =>
       `Pareti in ${wall}, tetto in ${roof}, ${storeys} ${storeys === 1 ? 'piano' : 'piani'}, gronda a ${height} m.`,
     plotNote: 'Su questo lotto non è disegnata alcuna casa. Il lotto resta libero come terreno, corte od orto.',
-    groupNote: (units, plots, from, to, source) => `${units} ${units === 1 ? 'casa' : 'case'} e ${plots} ${plots === 1 ? 'lotto libero' : 'lotti liberi'}. ${
-      from === to ? from : `${from}–${to}`} ${to === 1 ? 'piano' : 'piani'}. Riportato dal gruppo del 1500 ${source}.`,
+    groupNote: (units, plots, from, to, source, traces) => `${units} ${units === 1 ? 'casa' : 'case'} e ${plots} ${plots === 1 ? 'lotto libero' : 'lotti liberi'}. ${
+      from === to ? from : `${from}–${to}`} ${to === 1 ? 'piano' : 'piani'}. ${traces
+      ? `Disegnato sugli edifici scomparsi ricalcati per il 1500: ${traces.join(', ')}.` : `Riportato dal gruppo del 1500 ${source}.`}`,
     passage: 'Sotto la casa passa un sottoportico, come nel gruppo del 1500.',
     replaces: 'Sostituisce il gruppo esemplificativo',
     reasoning: 'Gradi e motivazioni',
@@ -917,7 +919,7 @@ export function earlyBlockCard(id, era, locale) {
       new Intl.NumberFormat(locale, { maximumFractionDigits: 1 }).format(f.height)))}</p>` : ''}
     ${f.kind === 'roof-unit' && f.base ? `<p>${h(t.passage)}</p>` : ''}
     ${f.kind === 'open-plot' ? `<p>${h(t.plotNote)}</p>` : ''}
-    ${g ? `<p>${h(t.groupNote(g.units, g.open_plots, g.storeys[0], g.storeys[1], g.block_1500))}</p>` : ''}
+    ${g ? `<p>${h(t.groupNote(g.units, g.open_plots, g.storeys[0], g.storeys[1], g.block_1500, g.traces))}</p>` : ''}
     ${isGroup ? `<ul>${settings.map(setting => `<li>${h(t.breakdown(blocks.profiles[setting].label[locale],
       entries.find(entry => entry.setting === setting && !entry.plot)?.count ?? 0,
       entries.find(entry => entry.setting === setting && entry.plot)?.count ?? 0))}</li>`).join('')}</ul>` : ''}

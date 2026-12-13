@@ -9,7 +9,7 @@
       "medieval-san-polo-early": 1.0,
       "medieval-santa-croce-early": 1.0
     },
-    "blockGroups": 960,
+    "blockGroups": 968,
     "byArea": {
       "cannaregio": {
         "blockGroups": 186,
@@ -32,9 +32,9 @@
         "roofUnits": 0
       },
       "san-marco": {
-        "blockGroups": 241,
-        "openPlots": 583,
-        "roofUnits": 1667
+        "blockGroups": 249,
+        "openPlots": 584,
+        "roofUnits": 1712
       },
       "san-polo": {
         "blockGroups": 121,
@@ -141,7 +141,7 @@
       "outsideOrCut": 3447,
       "sliver": 983
     },
-    "gzipBytes": 741753,
+    "gzipBytes": 746737,
     "landmarks": {
       "campanili": [
         "san-samuele"
@@ -223,13 +223,48 @@
       },
       "palaces": []
     },
-    "openPlots": 2335,
+    "openPlots": 2336,
     "outlineOnly1500Groups": [
       "block-before-dogana-da-mar-built",
       "block-before-trinita-cleared-for-salute",
       "block-giudecca-san-biagio-east-frontage-block-1500",
       "block-giudecca-sant-eufemia-west-frontage-block-1500"
     ],
+    "piazza": {
+      "droppedLots": {},
+      "excluded": {
+        "san-marco-1500-ospizio-orseolo": "hospice founded in 976–978, kept clear of houses; its c. 1200 footprint is not established",
+        "san-marco-1500-san-geminiano": "church rebuilt in 1173, kept clear of houses",
+        "san-marco-1500-san-geminiano-tower": "church tower, kept clear of houses",
+        "san-marco-granaio-terranova-1": "granary, decided in 1341; the island is an open plot",
+        "san-marco-granaio-terranova-2": "granary, decided in 1341; the island is an open plot",
+        "san-marco-granaio-terranova-3": "granary, decided in 1341; the island is an open plot",
+        "san-marco-granaio-terranova-4": "granary, decided in 1341; the island is an open plot"
+      },
+      "lots": 45,
+      "lotsByTrace": {
+        "san-marco-1500-beccheria": 2,
+        "san-marco-1500-piazzetta-bread-shops": 8,
+        "san-marco-1500-piazzetta-hostelries": 8,
+        "san-marco-1500-procurators-range": 17,
+        "san-marco-1500-west-wing-north": 2,
+        "san-marco-1500-west-wing-south": 4,
+        "san-marco-1500-zecca": 4
+      },
+      "openPlots": 1,
+      "roofs": {
+        "clay-roof-tile": 15,
+        "shingle": 30
+      },
+      "storeys": {
+        "1": 34,
+        "2": 11
+      },
+      "walls": {
+        "altinella-brick": 15,
+        "timber": 30
+      }
+    },
     "removedM2": {
       "arsenale-vecchio-ground": 18881,
       "c1200-giudecca-channel-1": 2045,
@@ -277,7 +312,7 @@
       "rio-de-la-maddalena-fill": 534,
       "santa-lucia-church": 5032
     },
-    "roofUnits": 8778
+    "roofUnits": 8823
   },
   "c1346": {
     "absorbed": {
@@ -630,9 +665,10 @@
     "canals-c1200.geojson.gz": "d80f617797ca18f4d3128a329ab6e3228a2ff57e46473887a054c5636a0dc5ec",
     "canals-c1346.geojson.gz": "f41d373e4c3900f7dfc36b1742ddd53709f7d3db64065cddcf125112df951fd3",
     "earlySites": "3b8f8925b185407298a99436939279cd02a333a8a56261346d4621a205e100d0",
-    "events.json": "b38d44f9665dd22a7321141c4a9e5e19fb9246a71884ea7927b6c110284c00e7",
+    "events.json": "0ce06b67549fcbbdb4aba5341e996d95ff33d00af72a4069f2b93359c73973e6",
     "medieval-edges.json": "e6d12207a82bc4ebbebea313461ed3bbc48878b0c17d63f03ee307bbae8f41de",
-    "medieval-landmarks.json": "002dabfb172c60f34dce4f53464fd2e89f1f39d0e5bf1e41d32fb5fde376cbdd"
+    "medieval-landmarks.json": "002dabfb172c60f34dce4f53464fd2e89f1f39d0e5bf1e41d32fb5fde376cbdd",
+    "san-marco-lost-buildings.json": "3c76f599ea28f2ac8e6cb05478c30acb8289499c06616600c854cb2e139ef168"
   },
   "palaces": [
     {
