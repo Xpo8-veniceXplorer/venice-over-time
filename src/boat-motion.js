@@ -13,7 +13,7 @@ export const kelvinAngle = Math.asin(1 / 3)
 /** The mesh detail for a boat this far from the map centre at this zoom. @param {number} zoom @param {number} distanceM */
 export const boatDetail = (zoom, distanceM) => zoom >= highDetailMinZoom && distanceM <= highDetailReachM ? 'high' : 'low'
 
-// Further out a boat under way moves under ten pixels a second and its rocking and rowing are under a pixel, so
+// Further out a boat under way moves about ten pixels a second at most and its rocking and rowing are under a pixel, so
 // redrawing the whole city for them would cost a great deal and show little.
 export const animateMinZoom = 16
 
