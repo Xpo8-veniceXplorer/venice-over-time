@@ -1,6 +1,8 @@
 import assert from 'node:assert/strict'
+import { execFileSync } from 'node:child_process'
 import { readFileSync } from 'node:fs'
 import test from 'node:test'
+import reviews from '../research/data/boat-reviews.json' with { type: 'json' }
 import { boatEditions, boatOutputPath, boatRecordPath, toLocal, waterSoundings } from '../scripts/boats.mjs'
 import { boatEvidence, boatPlacement } from '../src/boat-evidence.js'
 
@@ -33,4 +35,10 @@ test('San Nicolò has its documented galley in c. 1200, without a round ship in 
   const { boats } = JSON.parse(readFileSync(boatOutputPath('c1200'), 'utf8'))
   const berths = boats.map(boatPlacement).filter(boat => boat.area === 'lido' && boat.rule === 'berth')
   assert.deepEqual(berths.map(boat => [boat.type, boat.coordinate, boat.nudgedM]), [['galley', [12.3785, 45.4297], 0]])
+})
+
+test('the recorded city sample still draws from the city fleet alone', () => {
+  const { run, sample } = reviews.c1729
+  const draw = execFileSync(process.execPath, ['scripts/boats.mjs', '--sample', 'c1729', run], { encoding: 'utf8' })
+  assert.deepEqual(draw.trim().split('\n'), sample)
 })

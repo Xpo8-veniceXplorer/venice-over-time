@@ -1841,10 +1841,11 @@ export const boatRecordPath = id => join(root, 'research/data/boats', id + '.jso
 export const boatOutputPath = id => join(root, 'public/city/boats', id + '.json')
 
 if (argv[1] && import.meta.url === pathToFileURL(argv[1]).href && argv[2] === '--sample') {
-  // node scripts/boats.mjs --sample <edition> <run>: the boats a review of the edition samples.
+  // node scripts/boats.mjs --sample <edition> <run>: reproduce the city review before the independent island draw.
   const [edition, run] = argv.slice(3)
   const { boats } = JSON.parse(readFileSync(boatOutputPath(edition), 'utf8'))
-  log(reviewSample(edition, run, boats.filter(row => row[5] !== 'berth').map(([id]) => id)).join('\n'))
+  const city = boats.filter(row => row[5] !== 'berth' && !islandBoatAreas.includes(row[7]))
+  log(reviewSample(edition, run, city.map(([id]) => id)).join('\n'))
 } else if (argv[1] && import.meta.url === pathToFileURL(argv[1]).href) {
   const available = readdirSync(join(root, 'research/data/boats')).map(name => name.replace(/\.json$/, ''))
   const islandsOnly = argv[2] === '--islands'
