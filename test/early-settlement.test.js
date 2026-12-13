@@ -159,7 +159,9 @@ test('each nucleus draws its working value of households, or fewer with the shor
       const p = group.properties
       const entry = inputs[edition].data.nuclei.find(({ id }) => id === p.setting).editions[edition]
       assert.equal(entry.massing, 'default-on', p.id)
-      assert.equal(p.households_target, entry.households?.value ?? 0, p.id)
+      // A hamlet counted from its ground (c. 1160) takes its households from its free disc ground at its density.
+      if (entry.yields?.perHa) assert.ok(Math.abs(p.households_target - p.disc_ground_ha * entry.yields.perHa) < 1, p.id)
+      else assert.equal(p.households_target, entry.households?.value ?? 0, p.id)
       const mine = buildings(edition).filter(({ properties }) => properties.block_id === p.id)
       const households = new Set(mine.filter(({ properties }) => properties.household).map(({ properties }) => properties.household))
       assert.equal(households.size, p.households, p.id)

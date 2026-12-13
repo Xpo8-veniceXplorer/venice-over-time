@@ -4,12 +4,12 @@ import reviewRecords from '../research/data/city-reviews.json' with { type: 'jso
 import places from '../research/data/places.json' with { type: 'json' }
 import { earlyCoverageRows, earlyEditionIds, earlyEditions, earlyPlaces } from '../src/early-editions.js'
 
-test('the nine early editions have localized reader metadata and source links', () => {
-  assert.deepEqual(earlyEditionIds, ['421', 'c540', 'c700', 'c840', 'c1000', 'c1100', 'c1120', 'c1200', 'c1346'])
+test('the ten early editions have localized reader metadata and source links', () => {
+  assert.deepEqual(earlyEditionIds, ['421', 'c540', 'c700', 'c840', 'c1000', 'c1100', 'c1120', 'c1160', 'c1200', 'c1346'])
   for (const locale of ['en', 'it']) {
     const editions = earlyEditions(locale)
     assert.deepEqual(editions.map(({ id }) => id), earlyEditionIds)
-    assert.deepEqual(editions.map(({ year }) => year), [421, 540, 700, 840, 1000, 1100, 1120, 1200, 1346])
+    assert.deepEqual(editions.map(({ year }) => year), [421, 540, 700, 840, 1000, 1100, 1120, 1160, 1200, 1346])
     assert.equal(editions[0].label, locale === 'en' ? '421 · legendary' : '421 · data leggendaria')
     assert.ok(editions[0].citations.some(({ url }) => url === 'https://archive.org/details/archiviostorico04patrgoog/page/274/mode/1up'))
     assert.equal(editions[1].url, 'https://fontesistrie.eu/537_CV3')
@@ -31,7 +31,10 @@ test('the nine early editions have localized reader metadata and source links', 
     // c. 1120 takes the packet's sentence: documents alone, with neither a picture nor a survey.
     assert.match(editions[6].accuracy, locale === 'en' ? /^Reconstructed from documents; no picture or survey survives\.$/
       : /^Ricostruzione da documenti; non sopravvive alcuna immagine né rilievo\.$/)
-    for (const edition of editions.slice(7)) {
+    // c. 1160 takes the packet's sentence: no bridge at Rialto, and neither a picture nor a survey.
+    assert.match(editions[7].accuracy, locale === 'en' ? /^No bridge crosses at Rialto; no picture or survey survives\.$/
+      : /^Nessun ponte attraversa a Rialto; non sopravvive alcuna immagine né rilievo\.$/)
+    for (const edition of editions.slice(8)) {
       assert.match(edition.accuracy, locale === 'en' ? /No survey survives/ : /Non si conserva alcun rilievo/)
     }
   }
@@ -60,13 +63,13 @@ test('the early place catalog reuses the existing Rialto anchor and distinguishe
   for (const id of ['early-altinum', 'early-torcello', 'early-olivolo', 'early-malamocco']) assert.ok(ids.has(id))
 })
 
-test('coverage keeps the 39 area–edition combinations and separates required and optional reviews', () => {
-  assert.equal(earlyCoverageRows.length, 39)
-  assert.equal(new Set(earlyCoverageRows.map(({ eraId, areaId }) => `${eraId}/${areaId}`)).size, 39)
+test('coverage keeps the 42 area–edition combinations and separates required and optional reviews', () => {
+  assert.equal(earlyCoverageRows.length, 42)
+  assert.equal(new Set(earlyCoverageRows.map(({ eraId, areaId }) => `${eraId}/${areaId}`)).size, 42)
   for (const [index, eraId] of earlyEditionIds.entries()) {
     const rows = earlyCoverageRows.filter(row => row.eraId === eraId)
     // Before c. 1200 the Rivoalto row holds the city areas.
-    assert.deepEqual(rows.map(row => row.areaId), index < 7
+    assert.deepEqual(rows.map(row => row.areaId), index < 8
       ? ['rivoalto', 'northern-lagoon', 'lido-mainland-edge']
       : ['cannaregio', 'castello', 'dorsoduro', 'san-marco', 'san-polo', 'santa-croce', 'giudecca', 'northern-lagoon', 'lido-mainland-edge'])
     for (const { areaId, name, gaps, citations, review, status } of rows) {

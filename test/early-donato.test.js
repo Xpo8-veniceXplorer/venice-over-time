@@ -92,13 +92,14 @@ test('ordinary view retains the pickable arcade and leaves the stock extrusion s
   }
 })
 
-test('Murano offers the canal approach in both languages for the two modeled editions', () => {
+test('Murano offers the canal approach in both languages for the three modeled editions', () => {
   const place = earlyPlaces.find(({ id }) => id === 'early-murano')
   for (const locale of ['en', 'it']) {
     for (const era of earlyEditions(locale)) {
       const story = earlyStory(era, place, place.observations[0], { water: 'working' }, locale, '#')
-      assert.equal(story.includes('data-approach="murano-donato"'), medieval.includes(era.id))
-      assert.equal(story.includes(`data-review-feature="${donatoId}"`), era.id === 'c1200')
+      // c. 1160 draws the apse of c. 1200 with the floor of 1141.
+      assert.equal(story.includes('data-approach="murano-donato"'), ['c1160', ...medieval].includes(era.id))
+      assert.equal(story.includes(`data-review-feature="${donatoId}"`), ['c1160', 'c1200'].includes(era.id))
     }
   }
   const camera = reviewCamera(place, 'murano-donato')

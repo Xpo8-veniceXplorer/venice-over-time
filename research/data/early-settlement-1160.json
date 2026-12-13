@@ -81,92 +81,18 @@
           "dorigo-1995"
         ],
         "atBank": true
+      },
+      "olderDiscs": {
+        "file": "research/data/early-lagoon/rivoalto-archipelago-c1160.json",
+        "reason": {
+          "en": "A hamlet new at c. 1160 takes the land of its church’s 80 m disc that none of the 48 discs of c. 1120 covers, as the packet founds a new hamlet where a new disc meets no c. 1120 disc, and an extension disc adds the land beyond the disc it extends.",
+          "it": "Un abitato nuovo intorno al 1160 prende il terreno del disco di 80 m della sua chiesa che nessuno dei 48 dischi del 1120 circa copre, come il pacchetto fonda un nuovo abitato dove un nuovo disco non incontra alcun disco del 1120 circa, e un disco di estensione aggiunge il terreno oltre il disco che estende."
+        }
       }
     }
   },
   "nuclei": {},
   "newNuclei": [
-    {
-      "id": "santa-ternita",
-      "name": {
-        "en": "Santa Ternita",
-        "it": "Santa Ternita"
-      },
-      "kind": "house-cluster",
-      "area": "rivoalto",
-      "editions": {
-        "c1160": {
-          "state": "present",
-          "text": {
-            "en": "Houses round Santa Ternita, a hamlet new at c. 1160.",
-            "it": "Case attorno a Santa Ternita, un abitato nuovo intorno al 1160."
-          },
-          "massing": "default-on",
-          "households": {
-            "grade": "D",
-            "basis": {
-              "en": "A church hamlet new at c. 1160, at the packet’s working density of 14 households per ha (8–20) on the land of its church’s 80 m disc that no older nucleus or hamlet holds, which the generator measures (disc_ground_ha).",
-              "it": "Un abitato attorno a una chiesa nuovo intorno al 1160, alla densità di lavoro del pacchetto di 14 nuclei familiari per ha (8–20) sul terreno del disco di 80 m della sua chiesa che nessun nucleo o abitato più antico occupa, che il generatore misura (disc_ground_ha)."
-            },
-            "sourceIds": [
-              "early-1160",
-              "synthesis-pre1000"
-            ]
-          },
-          "extentHa": {
-            "value": 1,
-            "range": [
-              0.1,
-              8
-            ],
-            "grade": "D"
-          },
-          "yields": {
-            "discM": 80,
-            "perHa": 14
-          }
-        }
-      },
-      "coordinate": [
-        12.34872,
-        45.43728
-      ],
-      "coordinateMethod": "Parish core in medieval-edges.json, as c. 1100 and c. 1120 centre the disc.",
-      "coordinateSourceId": "medieval-edges",
-      "radiusM": 60,
-      "firstSecureDate": {
-        "earliest": 1130,
-        "latest": 1130,
-        "text": {
-          "en": "A sale of half a stone house with a vineyard, a garden, a fishpond, a well and an oven at Santa Ternita in February 1130 (CDV nr. 708, read through Dorigo, n. 81).",
-          "it": "La vendita di metà di una casa di pietra con vigna, orto, peschiera, pozzo e forno a Santa Ternita nel febbraio 1130 (CDV nr. 708, letto tramite Dorigo, n. 81)."
-        }
-      },
-      "sourceIds": [
-        "early-1160",
-        "medieval-edges"
-      ],
-      "grades": {
-        "position": "C",
-        "date": "B",
-        "footprint": "D",
-        "height": "D",
-        "roof": "D"
-      },
-      "anchors": [
-        {
-          "name": {
-            "en": "the Santa Ternita church site",
-            "it": "il sito della chiesa di Santa Ternita"
-          },
-          "coordinate": [
-            12.34872,
-            45.43728
-          ],
-          "sourceId": "medieval-edges"
-        }
-      ]
-    },
     {
       "id": "san-daniele",
       "name": {

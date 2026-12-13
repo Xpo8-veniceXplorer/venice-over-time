@@ -13,7 +13,7 @@ import { earlySiteFeatures, earlySiteRecord, torcelloHouses } from './early-site
 import { appearanceFieldsFor, appearanceFor } from './period-materials.js'
 import { arcadeReading, arcadeRecord, arcadeView, farsetti, loredan, timberHouse } from './grand-canal-arcades.js'
 import { donatoBlocksId, donatoEras, donatoId, donatoPavement } from './murano-donato.js'
-import { alternativeReading, c1120Readings, churchReadings, inscriptionReading, settlementEditions, torcelloHouseReading, torcelloInscription as torcello } from './state.js'
+import { alternativeReading, c1120Readings, c1160Readings, churchReadings, inscriptionReading, settlementEditions, torcelloHouseReading, torcelloInscription as torcello } from './state.js'
 import ducal from '../research/data/early-ducal.json' with { type: 'json' }
 import north from '../research/data/early-north.json' with { type: 'json' }
 import pact from '../research/data/early-pact.json' with { type: 'json' }
@@ -47,6 +47,7 @@ const northernPlaceRecords = {
     c1000: torcello.featureId,
     c1100: 'torcello-cathedral-orseolo',
     c1120: 'torcello-cathedral-orseolo',
+    c1160: 'torcello-cathedral-orseolo',
     c1200: 'torcello-cathedral-orseolo',
     c1346: 'torcello-cathedral-orseolo',
   },
@@ -67,6 +68,7 @@ const northernPlaceRecords = {
     c1346: 'san-francesco-minorite-site',
   },
   'early-murano': {
+    c1160: donatoId,
     c1200: 'medieval-murano-donato-ground',
     c1346: 'medieval-murano-donato-ground',
   },
@@ -199,6 +201,65 @@ function c1120ReadingControls(key, state, locale) {
     </div>
     ${text.sources.map(id => storyCitation(sources[id].url, sources[id].title)).join('')}
     ${state[key] ? '' : `<div class="model-actions"><button class="notes" data-review-feature="${site}">${h(text.record[locale])}</button></div>`}
+  </section>`
+}
+
+// c. 1160's switchable readings, each with the sources of both readings from the record it names, and a line saying which
+// reading the scene shows.
+const c1160ReadingText = {
+  narthex: {
+    heading: { en: 'The west narthex of San Marco', it: 'Il nartece occidentale di San Marco' },
+    note: {
+      en: 'Dandolo, writing in the 14th century, has Doge Vitale Michiel buried “in atrio ducalis capele” in 1102, and Lorenzoni thinks the Contarini church probably had its atrium on the façade side; the Procuratoria keeps façade remains of the 11th or early 12th century. By default the scene draws the west narthex of c. 1200 in bare brick (date C). The other reading leaves it out, as at c. 1100.',
+      it: 'Dandolo, che scrive nel XIV secolo, fa seppellire il doge Vitale Michiel “in atrio ducalis capele” nel 1102, e Lorenzoni ritiene che la chiesa contariniana avesse probabilmente l’atrio sul lato della facciata; la Procuratoria conserva resti della facciata dell’XI o del primo XII secolo. Per impostazione la scena disegna il nartece occidentale del 1200 circa in laterizio a vista (data C). L’altra lettura lo omette, come nel 1100 circa.',
+    },
+    shown: { en: 'West narthex (Dandolo, Lorenzoni)', it: 'Nartece occidentale (Dandolo, Lorenzoni)' },
+    other: { en: 'Without the narthex, as at c. 1100', it: 'Senza nartece, come nel 1100 circa' },
+    record: 'ducal-basilica-west', sources: ['dandolo-pastorello', 'lorenzoni-1992', 'procuratoria-facade'],
+  },
+  batario: {
+    heading: { en: 'The Rio Batario', it: 'Il rio Batario' },
+    note: {
+      en: 'The Rio Batario crossed the square about 60 m from the basilica. The Associazione Piazza San Marco and di Lenardo et al. have it filled under Sebastiano Ziani in 1172–1178 (“probably buried in 1172”), so by default the scene keeps it open. Italian Wikipedia puts its filling in 1156 under Vitale II Michiel, without a citation; that reading fills the gap the terrain leaves for it.',
+      it: 'Il rio Batario attraversava la piazza a circa 60 m dalla basilica. L’Associazione Piazza San Marco e di Lenardo et al. lo fanno interrare sotto Sebastiano Ziani nel 1172–1178 («probably buried in 1172»), perciò per impostazione la scena lo tiene aperto. Wikipedia in italiano ne colloca l’interramento nel 1156 sotto Vitale II Michiel, senza citazione; quella lettura colma lo spazio che il terreno gli lascia.',
+    },
+    shown: { en: 'Open until Ziani’s works (Associazione; di Lenardo et al.)', it: 'Aperto fino ai lavori di Ziani (Associazione; di Lenardo et al.)' },
+    other: { en: 'Filled in 1156 (Italian Wikipedia, no citation)', it: 'Interrato nel 1156 (Wikipedia in italiano, senza citazione)' },
+    record: 'c1160-rio-batario-filled', sources: ['associazione-piazza', 'di-lenardo-2025', 'itwiki-piazza-san-marco'],
+  },
+  torcello: {
+    heading: { en: 'Torcello’s campanile and Santa Fosca', it: 'Il campanile di Torcello e Santa Fosca' },
+    note: {
+      en: 'The campanile’s 11th-century date rests on the regional record after Lorenzetti, and Santa Fosca’s on Lorenzoni’s proposal that it belongs to the Orseolo works, so by default both stand at c. 1160 (date C). The other reading keeps the cathedral alone, as c. 1100 draws it.',
+      it: 'La datazione all’XI secolo del campanile si fonda sulla scheda regionale dopo Lorenzetti, e quella di Santa Fosca sulla proposta di Lorenzoni che la pone nei lavori orseoliani, perciò per impostazione entrambi sorgono intorno al 1160 (data C). L’altra lettura tiene la sola cattedrale, come la disegna il 1100 circa.',
+    },
+    shown: { en: 'Cathedral, campanile and Santa Fosca (Lorenzoni)', it: 'Cattedrale, campanile e Santa Fosca (Lorenzoni)' },
+    other: { en: 'The cathedral alone, as at c. 1100', it: 'La sola cattedrale, come nel 1100 circa' },
+    record: 'torcello-santa-fosca', sources: ['lorenzoni-1992', 'lorenzoni-2000-venezia'],
+  },
+}
+
+/** The switch for one of c. 1160's readings. @param {'narthex' | 'batario' | 'torcello'} key */
+function c1160ReadingControls(key, state, locale) {
+  const text = c1160ReadingText[key]
+  const { value } = c1160Readings[key]
+  const it = locale === 'it'
+  const { sources } = earlySiteRecord(text.record, 'c1160')
+  const chosen = state[key] === value
+  return `<section class="model-note" aria-labelledby="c1160-${key}-heading">
+    <h3 id="c1160-${key}-heading">${h(text.heading[locale])}</h3>
+    <p>${h(text.note[locale])}</p>
+    <p class="reading-shown">${h(it ? 'La scena mostra: ' : 'The scene shows: ')}${h((chosen ? text.other : text.shown)[locale])}${h(chosen
+      ? (it ? '. Il testo della scheda qui sopra descrive la lettura predefinita.' : '. The card text above describes the default reading.') : '.')}</p>
+    <div class="early-controls">
+      <label>${it ? 'Lettura del 1160 circa' : 'c. 1160 reading'}
+        <select id="c1160-${key}" data-c1160-${key}>
+          ${option('', text.shown[locale], chosen ? value : '')}
+          ${option(value, text.other[locale], chosen ? value : '')}
+        </select>
+      </label>
+    </div>
+    ${text.sources.map(id => storyCitation(sources[id].url, localized(sources[id].title, locale))).join('')}
   </section>`
 }
 
@@ -384,7 +445,9 @@ export function earlyStory(era, place, observation, state, locale, terrainHref, 
   const arcades = era.id === 'c1200' && place?.id === 'ponte-di-rialto' ? arcadeControls(state, locale)
     : era.id === 'c540' && place?.id === 'early-torcello' ? torcelloHouseControls(state, locale)
       : era.id === 'c1120' && place?.id === 'basilica-di-san-marco' ? c1120ReadingControls('narthex', state, locale)
-        : era.id === 'c1120' && place?.id === 'early-torcello' ? c1120ReadingControls('fosca', state, locale) : ''
+        : era.id === 'c1120' && place?.id === 'early-torcello' ? c1120ReadingControls('fosca', state, locale)
+          : era.id === 'c1160' && place?.id === 'basilica-di-san-marco' ? c1160ReadingControls('narthex', state, locale) + c1160ReadingControls('batario', state, locale)
+            : era.id === 'c1160' && place?.id === 'early-torcello' ? c1160ReadingControls('torcello', state, locale) : ''
   if (area) return `<section class="story-card"><div class="story-copy">
     <p class="evidence"><span>${h(era.label)}</span>${h(t.early.landscape)}</p>
     ${brief(area.gaps.map(note => note[locale]), locale)}

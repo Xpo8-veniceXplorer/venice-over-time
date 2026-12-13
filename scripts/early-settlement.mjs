@@ -397,7 +397,14 @@ export function buildEditions() {
     for (const at of passes) {
       const group = later.filter(({ nucleus }) => nucleus.introducedIn === at).map(targetOf)
       const standing = [...placement.buildings, ...placement.landings].map(({ id, quad }) => ({ id, polygon: [[...quad, quad[0]]] }))
-      const held = holds.length === 1 ? holds[0] : (/** @type {number[]} */ point) => holds.some(holdsPoint => holdsPoint(point))
+      // Hamlets counted from their ground (c. 1160) take the land of their church's disc that no older church's disc
+      // covers, as the packet founds a hamlet where a new disc meets none of the edition before; older nuclei's buildings
+      // and landings stay clear of them.
+      const counted = group.some(({ perHa }) => perHa) && E.olderDiscs
+      const older = counted ? JSON.parse(read(E.olderDiscs.file)).method.discs.filter(disc => !disc[4])
+        .map(([, centre, radius]) => [toLocal(centre), radius]) : []
+      const held = counted ? (/** @type {number[]} */ point) => older.some(([[x, y], radius]) => Math.hypot(point[0] - x, point[1] - y) <= radius)
+        : holds.length === 1 ? holds[0] : (/** @type {number[]} */ point) => holds.some(holdsPoint => holdsPoint(point))
       const after = placeSettlement({
         edition, land, highLand, water: waterPolygons, exclusions: [...exclusions, ...standing], rules, nuclei: group, held,
       })

@@ -13,6 +13,7 @@ const waterSources = {
   c1000: ['datum', 'index2016', 'central2017', 'north2017', 'north1983'],
   c1100: ['datum', 'index2016', 'central2017', 'north2017', 'north1983'],
   c1120: ['datum', 'index2016', 'central2017', 'north2017', 'north1983'],
+  c1160: ['datum', 'index2016', 'central2017', 'north2017', 'north1983'],
   c1200: ['datum', 'index2016', 'central1999', 'north1983'],
   c1346: ['datum', 'index2016', 'central1999', 'north1983', 'stairs'],
   '1500': ['datum', 'stairs'],
@@ -212,15 +213,15 @@ const groundNotes = {
 }
 
 const before900 = new Set(['421', 'c540', 'c700', 'c840'])
-// The editions on the natural Rivoalto archipelago: those before 900, c. 1000, c. 1100 and c. 1120
+// The editions on the natural Rivoalto archipelago: those before 900, c. 1000, c. 1100, c. 1120 and c. 1160
 // (research/data/early-lagoon/build.py).
-const after1000 = new Set(['c1000', 'c1100', 'c1120'])
+const after1000 = new Set(['c1000', 'c1100', 'c1120', 'c1160'])
 const natural = new Set([...before900, ...after1000])
 // c. 1000, c. 1100 and c. 1120 stand on the c. 840 terrain: their cells take the reviewed grades, notes and sources of the
 // c. 840 cell of the same zone, unless terrain1000Notes, terrain1100Notes, terrain1120Notes and terrain1000Grades below
 // give their own.
 const reviewedId = (/** @type {string} */ eraId, /** @type {string} */ id) =>
-  after1000.has(eraId) ? id.replace(/^c1[01][02]0-/, 'c840-') : id
+  after1000.has(eraId) ? id.replace(/^c1(?:[01][02]|16)0-/, 'c840-') : id
 
 // Before 900 the channels and salt marshes of the 2002 survey (research/data/early-lagoon/bathymetry.py).
 const bathymetryGrades = {
@@ -356,6 +357,21 @@ const terrain1120Notes = {
   'castello-salt-pans': {
     en: 'One salt-pan complex of about 12 ha: closed water behind dikes. Hocquet has a salt pan built in 1106 between the rio dell’Arsenal and the rio di Castello and worked until 1181 at the latest; the rio di Castello is taken as the canal of San Pietro. It is drawn on the flats between the Olivolo channel, the later rio dell’Arsenal, and that canal, clear of San Pietro di Castello, at the size of the Luprio complex, whose salt pans had gone soon after 1107. The salt pans Hocquet records in Castello before 1046 are a separate record with no known place, so they are not drawn. The outline is an approximate extent of the basins, drawn with a dike round it. The place between the two rios is documented (C, through Hocquet); the outline and area are schematic (D).',
     it: 'Un complesso di saline di circa 12 ha: acqua chiusa da argini. Hocquet registra una salina costruita nel 1106 tra il rio dell’Arsenal e il rio di Castello e attiva al più tardi fino al 1181; il rio di Castello è inteso come il canale di San Pietro. È disegnata sulle velme tra il canale di Olivolo, il futuro rio dell’Arsenal, e quel canale, lontano da San Pietro di Castello, con la misura del complesso di Luprio, le cui saline erano scomparse poco dopo il 1107. Le saline che Hocquet registra a Castello prima del 1046 sono una scheda distinta senza luogo noto, perciò non sono disegnate. Il perimetro indica un’estensione approssimativa dei bacini, disegnata con un argine tutto intorno. Il luogo tra i due rii è documentato (C, tramite Hocquet); perimetro e superficie sono schematici (D).',
+  },
+}
+// What c. 1160 changes in the c. 1120 ground. Its other cells keep their c. 1120, c. 1100 or c. 1000 notes.
+const terrain1160Notes = {
+  'rivoalto-made-ground': {
+    en: 'Made ground of c. 1160, about 63 ha: the made ground of c. 1120, and the ground within 80 m of each church first eligible at c. 1160, which the deeds and chronicles of 1120–1160 place there. Their discs fill the marsh and, inside the later town, the tidal flats, as the discs of c. 1120 do, clear of the lakes, the canal, the salt pans of 1106 and the zones without houses. The fill is dated by the churches (C); its outlines, area and height are schematic (D).',
+    it: 'Terreni di riporto del 1160 circa, circa 63 ha: i terreni di riporto del 1120 circa, e il terreno entro 80 m da ogni chiesa ammessa per la prima volta intorno al 1160, che gli atti e le cronache del 1120–1160 vi collocano. I loro dischi colmano la barena e, entro la città più tarda, le velme, come i dischi del 1120 circa, lontano dai laghi, dal canale, dalle saline del 1106 e dalle zone senza case. L’interramento è datato dalle chiese (C); perimetri, superficie e quota sono schematici (D).',
+  },
+  'rivoalto-channel': {
+    en: 'The Grand Canal at c. 1160 is drawn as at c. 1000: the course of c. 840 between banks advanced by fill, about 58–84 m wide north of Rialto and 116–122 m to the south. No source dates a change to its banks between 1000 and 1160, and no bridge crosses it before 1173 or about 1180. Its course, widths and depth are schematic (D).',
+    it: 'Intorno al 1160 il Canal Grande è disegnato come intorno al 1000: il corso dell’840 circa tra rive avanzate con interramenti, largo circa 58–84 m a nord di Rialto e 116–122 m più a sud. Nessuna fonte data un cambiamento delle sue rive tra il 1000 e il 1160, e nessun ponte lo attraversa prima del 1173 o del 1180 circa. Corso, larghezze e profondità sono schematici (D).',
+  },
+  'brenta-sant-ilario': {
+    en: 'In 1143 Padua cut the Brenta at Stra and sent it into the lagoon at the Sant’Ilario delta, with a second branch south of Fusina (Bondesan and Furlanetto, §13; date C). The inflow follows the course the c. 1200 edition draws; its reach, width and banks are schematic (D).',
+    it: 'Nel 1143 Padova tagliò il Brenta a Stra e lo immise in laguna nel delta di Sant’Ilario, con un secondo ramo a sud di Fusina (Bondesan e Furlanetto, §13; data C). L’immissione segue il corso che disegna l’edizione del 1200 circa; tracciato, larghezza e sponde sono schematici (D).',
   },
 }
 const terrain1000Grades = {
@@ -511,11 +527,12 @@ export function earlyLandscape(eraId, water = 'working') {
       const channelLabel = rivoalto && rivoaltoEarlyChannelLabels[properties.zone]
       const medievalGround = eraId === 'c1346' && ['rivoalto-flats', 'rivoalto-north'].includes(properties.zone)
       const medievalCanal = eraId === 'c1346' && properties.zone === 'medieval-grand-canal'
-      const northScenario = ['c700', 'c840', 'c1000', 'c1100', 'c1120'].includes(eraId) && northScenarioZones.has(properties.zone)
+      const northScenario = ['c700', 'c840', 'c1000', 'c1100', 'c1120', 'c1160'].includes(eraId) && northScenarioZones.has(properties.zone)
       const reviewed = reviewedId(eraId, properties.id)
       const own1000 = eraId === 'c1000' ? terrain1000Notes[properties.zone]
         : eraId === 'c1100' ? terrain1100Notes[properties.zone] ?? terrain1000Notes[properties.zone]
-        : eraId === 'c1120' ? terrain1120Notes[properties.zone] ?? terrain1000Notes[properties.zone] : undefined
+        : eraId === 'c1120' ? terrain1120Notes[properties.zone] ?? terrain1000Notes[properties.zone]
+        : eraId === 'c1160' ? terrain1160Notes[properties.zone] ?? terrain1120Notes[properties.zone] ?? terrain1000Notes[properties.zone] : undefined
       const medievalNote = eraId === 'c1200' && cannaregio1200Terrain[properties.zone]
       const giudeccaNote = giudeccaTerrain[properties.zone]
       // On the natural archipelago the 2002 survey and the archipelago explain their own cells; a row's general note follows.

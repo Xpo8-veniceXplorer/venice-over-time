@@ -51,9 +51,9 @@
       "rights": "Citation only."
     },
     "procuratoria-campanile": {
-      "title": "Procuratoria di San Marco, ‘Campanile’",
+      "title": "Procuratoria di San Marco · Il campanile",
       "url": "https://www.basilicasanmarco.it/basilica/campanile-2/",
-      "rights": "Citation only."
+      "rights": "Procuratoria di San Marco. Chronology and dimensions cited."
     },
     "procuratoria-facades": {
       "title": "Procuratoria di San Marco, ‘La decorazione delle facciate’",
@@ -81,9 +81,9 @@
       "rights": "Citation only."
     },
     "di-lenardo-2025": {
-      "title": "di Lenardo et al., ‘Reconstructing Saint Mark’s Square in Venice’, Heritage 8:2 (2025), art. 75",
+      "title": "di Lenardo et al., Reconstructing Saint Mark’s Square in Venice, Heritage 8 (2025), §3.2.4 and figs. 2, 4–5",
       "url": "https://doi.org/10.3390/heritage8020075",
-      "rights": "Citation only."
+      "rights": "CC BY 4.0, https://creativecommons.org/licenses/by/4.0/. Original schematic geometry informed by figure comparisons."
     },
     "itwiki-piazza-san-marco": {
       "title": "Italian Wikipedia, ‘Piazza San Marco’",
@@ -100,30 +100,10 @@
     {
       "type": "Feature",
       "geometry": {
-        "type": "Polygon",
+        "type": "Point",
         "coordinates": [
-          [
-            [
-              12.3486733,
-              45.4373743
-            ],
-            [
-              12.3488623,
-              45.4372815
-            ],
-            [
-              12.3487667,
-              45.4371857
-            ],
-            [
-              12.3485777,
-              45.4372785
-            ],
-            [
-              12.3486733,
-              45.4373743
-            ]
-          ]
+          12.34872,
+          45.43728
         ]
       },
       "properties": {
@@ -131,28 +111,26 @@
         "eras": [
           "c1160"
         ],
-        "kind": "building",
-        "height": 7,
+        "kind": "locator",
+        "height": 0,
         "label": {
           "en": "Santa Ternita · early church",
           "it": "Santa Ternita · prima chiesa"
         },
         "note": {
-          "en": "A sale of February 1130 at Santa Ternita conveys half a stone house with a vineyard, a garden, a fishpond, a well and an oven (CDV nr. 708, read through Dorigo, n. 81; date B). The volume stands at the Santa Ternita parish core, on the axis of the church parcel the 1808 register draws 8 m from it (BV) (position C). No plan survives. The footprint is the generic early lagoon church, 13 × 18 m with its porch, from the measured three-aisled churches of Equilo (footprint C). The flat-topped volume rises to 7 m, the nave eaves of that type. The real height and the timber roof are unknown (D). Whether the walls were timber or masonry is unknown, so they carry a neutral schematic tone (D). No bell tower is drawn.",
-          "it": "Una vendita del febbraio 1130 a Santa Ternita trasferisce metà di una casa di pietra con vigna, orto, peschiera, pozzo e forno (CDV nr. 708, letto tramite Dorigo, n. 81; data B). Il volume sorge sul nucleo parrocchiale di Santa Ternita, sull’asse della particella della chiesa che il catasto del 1808 disegna a 8 m (BV) (posizione C). Non si conserva alcuna pianta. L’impronta è quella della chiesa lagunare altomedievale tipo, 13 × 18 m con il portico, ricavata dalle chiese a tre navate misurate a Equilo (impronta C). Il volume a sommità piana arriva a 7 m, la gronda della navata di quel tipo. L’altezza reale e il tetto di legno sono ignoti (D). Non si sa se i muri fossero di legno o in muratura, perciò hanno una tinta neutra schematica (D). Nessun campanile è disegnato."
+          "en": "A sale of February 1130 at Santa Ternita conveys half a stone house with a vineyard, a garden, a fishpond, a well and an oven (CDV nr. 708, read through Dorigo, n. 81; date B). The model’s Olivolo tidal channel covers the parish core and the whole of the church’s disc, so no volume can stand there and the church is a locator at its parish core (position C), without a hamlet; see the departures in the settlement note.",
+          "it": "Una vendita del febbraio 1130 a Santa Ternita trasferisce metà di una casa di pietra con vigna, orto, peschiera, pozzo e forno (CDV nr. 708, letto tramite Dorigo, n. 81; data B). Il canale di marea di Olivolo del modello copre il nucleo parrocchiale e tutto il disco della chiesa, perciò non vi può sorgere un volume e la chiesa è un indicatore sul suo nucleo parrocchiale (posizione C), senza abitato; si vedano gli scostamenti nella nota sugli insediamenti."
         },
         "grades": {
           "position": "C",
-          "footprint": "C",
-          "height": "D",
-          "roof": "D",
-          "appearance": "D",
+          "footprint": "N",
+          "height": "N",
+          "roof": "N",
+          "appearance": "N",
           "date": "B"
         },
         "sourceIds": [
-          "dorigo-1995-buildings",
-          "dorigo-1995-equilo",
-          "cadastre-1808-c1120"
+          "dorigo-1995-buildings"
         ],
         "site": "santa-ternita"
       }
@@ -224,23 +202,23 @@
         "coordinates": [
           [
             [
-              12.3279623,
+              12.3279495,
               45.431326
             ],
             [
-              12.3280706,
+              12.3280578,
               45.4314689
             ],
             [
-              12.3282177,
+              12.3282049,
               45.431414
             ],
             [
-              12.3281094,
+              12.3280966,
               45.4312711
             ],
             [
-              12.3279623,
+              12.3279495,
               45.431326
             ]
           ]
@@ -258,8 +236,8 @@
           "it": "Santa Maria della Carità · prima chiesa"
         },
         "note": {
-          "en": "About 1120 Marco Giuliani gave his goods to found Santa Maria della Carità, and Pope Calixtus II sent a blessed first stone; the church stood by 1134 and was consecrated on 5 April 1177 (Corner, p. 445; date C, secondary only). The record of 1109 sometimes given for it is the Badoer gift of Santa Croce in Luprio to the abbot of La Charité-sur-Loire. The volume stands at the Santa Maria della Carità parish core, on the axis of the church parcel the 1808 register draws there (VR) (position C). No plan survives. The footprint is the generic early lagoon church, 13 × 18 m with its porch, from the measured three-aisled churches of Equilo (footprint C). The flat-topped volume rises to 7 m, the nave eaves of that type. The real height and the timber roof are unknown (D). Whether the walls were timber or masonry is unknown, so they carry a neutral schematic tone (D). No bell tower is drawn.",
-          "it": "Intorno al 1120 Marco Giuliani donò i suoi beni per fondare Santa Maria della Carità, e papa Callisto II mandò una prima pietra benedetta; la chiesa esisteva nel 1134 e fu consacrata il 5 aprile 1177 (Corner, p. 445; data C, solo fonte secondaria). La fonte del 1109 talvolta citata per essa è il dono dei Badoer di Santa Croce in Luprio all’abate della Charité-sur-Loire. Il volume sorge sul nucleo parrocchiale di Santa Maria della Carità, sull’asse della particella della chiesa che il catasto del 1808 vi disegna (VR) (posizione C). Non si conserva alcuna pianta. L’impronta è quella della chiesa lagunare altomedievale tipo, 13 × 18 m con il portico, ricavata dalle chiese a tre navate misurate a Equilo (impronta C). Il volume a sommità piana arriva a 7 m, la gronda della navata di quel tipo. L’altezza reale e il tetto di legno sono ignoti (D). Non si sa se i muri fossero di legno o in muratura, perciò hanno una tinta neutra schematica (D). Nessun campanile è disegnato."
+          "en": "About 1120 Marco Giuliani gave his goods to found Santa Maria della Carità, and Pope Calixtus II sent a blessed first stone; the church stood by 1134 and was consecrated on 5 April 1177 (Corner, p. 445; date C, secondary only). The record of 1109 sometimes given for it is the Badoer gift of Santa Croce in Luprio to the abbot of La Charité-sur-Loire. The volume stands at the Santa Maria della Carità parish core, on the axis of the church parcel the 1808 register draws there (VR) (position C). It is moved 1 m from its locator, the least that sets it wholly on the model’s land. No plan survives. The footprint is the generic early lagoon church, 13 × 18 m with its porch, from the measured three-aisled churches of Equilo (footprint C). The flat-topped volume rises to 7 m, the nave eaves of that type. The real height and the timber roof are unknown (D). Whether the walls were timber or masonry is unknown, so they carry a neutral schematic tone (D). No bell tower is drawn.",
+          "it": "Intorno al 1120 Marco Giuliani donò i suoi beni per fondare Santa Maria della Carità, e papa Callisto II mandò una prima pietra benedetta; la chiesa esisteva nel 1134 e fu consacrata il 5 aprile 1177 (Corner, p. 445; data C, solo fonte secondaria). La fonte del 1109 talvolta citata per essa è il dono dei Badoer di Santa Croce in Luprio all’abate della Charité-sur-Loire. Il volume sorge sul nucleo parrocchiale di Santa Maria della Carità, sull’asse della particella della chiesa che il catasto del 1808 vi disegna (VR) (posizione C). È spostata di 1 m dal suo localizzatore, il minimo che la pone tutta sul terreno del modello. Non si conserva alcuna pianta. L’impronta è quella della chiesa lagunare altomedievale tipo, 13 × 18 m con il portico, ricavata dalle chiese a tre navate misurate a Equilo (impronta C). Il volume a sommità piana arriva a 7 m, la gronda della navata di quel tipo. L’altezza reale e il tetto di legno sono ignoti (D). Non si sa se i muri fossero di legno o in muratura, perciò hanno una tinta neutra schematica (D). Nessun campanile è disegnato."
         },
         "grades": {
           "position": "C",
@@ -831,8 +809,8 @@
     },
     "olivolo-early-cathedral": {
       "note": {
-        "en": "Orso’s cathedral of San Pietro (date B from the will of 853) burned with the whole bishop’s house and several houses beside it on 17 December 1120 (Annales Venetici breves, p. 71; date B), and Dorigo has the bishop’s palace rebuilt. No record gives the rebuilt church’s form, so the volume is drawn as at c. 1120 (position C, footprint C); its height, roof and fabric remain unknown (D).",
-        "it": "La cattedrale di San Pietro di Orso (data B dal testamento dell’853) bruciò con tutta la casa del vescovo e diverse case vicine il 17 dicembre 1120 (Annales Venetici breves, p. 71; data B), e Dorigo ne fa ricostruire il palazzo vescovile. Nessuna fonte dà la forma della chiesa ricostruita, perciò il volume è disegnato come intorno al 1120 (posizione C, impronta C); altezza, copertura e materiali restano ignoti (D)."
+        "en": "Orso’s cathedral of San Pietro (date B from the will of 853) burned with the whole bishop’s house and several houses beside it on 17 December 1120 (Annales Venetici breves, p. 71; date B), and Dorigo has the bishop’s palace rebuilt. No record gives the rebuilt church’s form, so the volume is drawn as at c. 1120 (position C, footprint C); its roof and fabric remain unknown (D).",
+        "it": "La cattedrale di San Pietro di Orso (data B dal testamento dell’853) bruciò con tutta la casa del vescovo e diverse case vicine il 17 dicembre 1120 (Annales Venetici breves, p. 71; data B), e Dorigo ne fa ricostruire il palazzo vescovile. Nessuna fonte dà la forma della chiesa ricostruita, perciò il volume è disegnato come intorno al 1120 (posizione C, impronta C); copertura e materiali restano ignoti (D)."
       },
       "grades": {},
       "sourceIds": [
@@ -1324,11 +1302,10 @@
     },
     "medieval-brenta-north-course": {
       "note": {
-        "en": "In 1143 Padua cut the Brenta at Stra and sent it into the lagoon at the Sant’Ilario delta, with a second branch south of Fusina (Bondesan and Furlanetto, §13, citing Cessi, Fersuoch and Bortolami; date C). The ribbon is the course of the c. 1200 edition carried back to c. 1160 (position and footprint C); its reach and banks are uncertain. Water has no height or roof.",
-        "it": "Nel 1143 Padova tagliò il Brenta a Stra e lo immise in laguna nel delta di Sant’Ilario, con un secondo ramo a sud di Fusina (Bondesan e Furlanetto, §13, che citano Cessi, Fersuoch e Bortolami; data C). La fascia è il corso dell’edizione del 1200 circa riportato al 1160 circa (posizione e impronta C); tracciato e sponde restano incerti. L’acqua non ha altezza né copertura."
+        "en": "In 1143 Padua cut the Brenta at Stra and sent it into the lagoon at the Sant’Ilario delta, with a second branch south of Fusina (Bondesan and Furlanetto, §13, citing Cessi, Fersuoch and Bortolami; date C). The ribbon is the course of the c. 1200 edition carried back to c. 1160 (position and footprint C); its reach, banks and depth are uncertain (depth D). Water has no roof.",
+        "it": "Nel 1143 Padova tagliò il Brenta a Stra e lo immise in laguna nel delta di Sant’Ilario, con un secondo ramo a sud di Fusina (Bondesan e Furlanetto, §13, che citano Cessi, Fersuoch e Bortolami; data C). La fascia è il corso dell’edizione del 1200 circa riportato al 1160 circa (posizione e impronta C); tracciato, sponde e profondità restano incerti (profondità D). L’acqua non ha copertura."
       },
       "grades": {
-        "height": "N",
         "roof": "N",
         "date": "C"
       },

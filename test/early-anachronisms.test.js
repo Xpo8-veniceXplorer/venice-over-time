@@ -73,6 +73,12 @@ test('the San Marco campanile has a plank roof only in 1500 and a spire in c. 12
     const landmarks = early ? earlySceneLandmarks(era, features) : landmarkDefinitions(era)
     const id = early ? 'ducal-campanile' : 'campanile-di-san-marco'
     const tower = landmarks.find(landmark => landmark.id === id)
+    // c. 1160 draws the finished shaft of 1148–1156 as a plain volume, flat-topped, without the head of the tower.
+    if (era === 'c1160') {
+      assert.equal(tower, undefined, era)
+      assert.ok(features.some(({ properties }) => properties.id === id), era)
+      continue
+    }
     if (year < 1200) {
       assert.equal(tower, undefined, era)
       assert.ok(!features.some(({ properties }) => properties.id === id), era)

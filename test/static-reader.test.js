@@ -6,7 +6,7 @@ const prePortSource = 'https://repository.royalholloway.ac.uk/file/3f95bce6-3672
 const excavationSource = 'https://iris.unive.it/handle/10278/43962'
 const cathedralSource = 'https://www.treccani.it/enciclopedia/espressioni-d-arte-i-principali-monumenti-architettonici_(Storia-di-Venezia)/'
 const editions = [
-  '421', 'c540', 'c700', 'c840', 'c1000', 'c1100', 'c1120', 'c1200', 'c1346', '1500',
+  '421', 'c540', 'c700', 'c840', 'c1000', 'c1100', 'c1120', 'c1160', 'c1200', 'c1346', '1500',
   'c1600', 'c1729', '1846', 'c1863', 'c1886', '1913', '1997', 'today',
 ]
 
@@ -28,6 +28,7 @@ for (const [locale, prePort, port, transition, episcopal, before1008, orseolo, c
       [`1000 · ${before1008}`, cathedralSource],
       [`1100 · ${orseolo}`, cathedralSource],
       [`1120 · ${campanile}`, cathedralSource],
+      [`1160 · ${campanile}`, cathedralSource],
       [`1200 · ${cathedral}`, cathedralSource],
     ])
     assert.match(article, locale === 'it'

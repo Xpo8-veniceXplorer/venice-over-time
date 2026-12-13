@@ -136,7 +136,8 @@ function visible(properties, era, reading, arcades) {
     (!properties.reading || era === 'c1000' || properties.reading === reading) &&
     (era !== 'c1200' || properties.id !== loredan || arcades === undefined || arcades === arcadeReading) &&
     (era !== 'c1120' || arcades === undefined || !arcades.split(',').includes(properties.id)) &&
-    (!properties.alternative || arcades === undefined || arcades === properties.alternative)
+    (era !== 'c1160' || arcades === undefined || !arcades.split(',').includes(properties.id)) &&
+    (!properties.alternative || arcades === undefined || arcades.split(',').includes(properties.alternative))
 }
 
 export function earlySiteRecord(id, era, reading = defaultChurchReading, arcades = undefined, inscription = undefined) {

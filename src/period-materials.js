@@ -22,7 +22,7 @@ export const periodAppearanceSources = {
   'murano-donato-ruskin': {
     ...donatoPacket.sources.ruskin,
     kind: 'survey',
-    scope: { buildingId: donatoId, eraIds: ['c1200'], fields: ['wall', 'trim', 'colour'] },
+    scope: { buildingId: donatoId, eraIds: ['c1160', 'c1200'], fields: ['wall', 'trim', 'colour'] },
   },
 }
 
@@ -139,6 +139,22 @@ const donatoApseAppearance = {
   facade: { value: 'none', grade: 'D', sourceIds: ['murano-donato-ruskin'] },
 }
 
+// c. 1160 draws the apse of c. 1200, carried back to the church of 1141: no curved tile before 1197, and no grade D on a
+// detailed site after 900.
+/** @type {Partial<Appearance>} */
+const donatoApse1160 = {
+  ...donatoApseAppearance,
+  trim: { ...donatoApseAppearance.trim, grade: /** @type {const} */ ('C'), note: {
+    en: 'The marble shafts and inlay of the standing apse are carried back to the church of 1141. The model simplifies their colours and carving.',
+    it: 'I fusti e gli intarsi marmorei dell’abside conservata sono riportati alla chiesa del 1141. Il modello ne semplifica tinte e intagli.',
+  } },
+  roof: { value: 'roman-flanged-roof-tile', grade: 'C', sourceIds: ['murano-donato-ruskin', 'altinum-late-church'], note: {
+    en: 'The atlas dates the lagoon’s curved tiles from 1197, so the low roofs of 1141 are drawn in reused Roman flanged tiles, as at Torcello and San Nicolò at c. 1120.',
+    it: 'L’atlante data i coppi della laguna dal 1197, perciò i bassi tetti del 1141 sono resi con tegole romane ad alette di reimpiego, come a Torcello e a San Nicolò intorno al 1120.',
+  } },
+  facade: { value: 'none', grade: 'C', sourceIds: ['murano-donato-ruskin'] },
+}
+
 /** @type {Partial<Appearance>} */
 const donatoBlocksDetails = {
   trim: { value: 'unspecified', grade: 'D', sourceIds: ['medieval-murano-appearance'] },
@@ -157,6 +173,7 @@ function overrideFor(eraId, buildingId) {
   if (eraId === 'c1200' && arcadeRecord(buildingId, eraId))
     return buildingId === timberHouse ? timberArcadeAppearance : palaceArcadeAppearance
   if (eraId === 'c1200' && buildingId === donatoId) return donatoApseAppearance
+  if (eraId === 'c1160' && buildingId === donatoId) return donatoApse1160
   const observed = buildingId && Object.hasOwn(overrides, buildingId)
     ? overrides[buildingId].find(record => record.eraIds.includes(eraId))
     : undefined
