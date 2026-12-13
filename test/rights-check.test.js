@@ -35,6 +35,12 @@ test('the rights checker gives the place histories the map card loads the resear
   assert.deepEqual(hits, rowsFor('research/place-forms.json'))
 })
 
+test('the rights checker gives the dated pictures on the place timelines their own row', () => {
+  const hits = rowsFor('place-histories/ponte-di-rialto-1496.webp')
+  assert.equal(hits.length, 1)
+  assert.match(rows[hits[0]][0], /place-histories\/\*\.webp/)
+})
+
 test('every row of the rights checker is a row of the table in docs/rights.md', () => {
   for (const [label] of rows) assert.ok(table.includes(label), label)
 })
