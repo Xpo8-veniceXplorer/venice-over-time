@@ -238,11 +238,12 @@ test('a walking porter stays pickable, reuses ground readings and only asks for 
   const baked = shipped('421')
   const [row] = baked.people
   const [lng, lat] = row.slice(2, 4)
+  let center = { lng, lat }
   const origin = maplibregl.MercatorCoordinate.fromLngLat([lng, lat])
   const scene = new Scene()
   const events = new Map()
   const map = {
-    getCenter: () => ({ lng, lat }), getZoom: () => zoom, getPixelRatio: () => 1, project: () => ({ x, y: 100 }),
+    getCenter: () => center, getZoom: () => zoom, getPixelRatio: () => 1, project: () => ({ x, y: 100 }),
     getCanvas: () => ({ clientWidth: 300, clientHeight: 200 }),
     on: (event, handler) => events.set(event, handler), off: event => events.delete(event),
     triggerRepaint: () => frames++,
@@ -282,6 +283,21 @@ test('a walking porter stays pickable, reuses ground readings and only asks for 
   zoom = 16.5
   events.get('move')()
   assert.equal(mesh.userData.people[ray.intersectObject(mesh)[0].instanceId].id, row[0])
+
+  // Pan east until this porter becomes a dot, while the others still animate as figures.
+  const east = metres => new maplibregl.MercatorCoordinate(origin.x + metres * origin.meterInMercatorCoordinateUnits(), origin.y).toLngLat()
+  center = east(601)
+  events.get('move')()
+  assert.ok(dots.visible && mesh.count > 0)
+  events.get('idle')()
+  now += 150
+  scene.onBeforeRender()
+  point.fromBufferAttribute(dots.geometry.getAttribute('position'), 0).setZ(moved.z)
+  assert.ok(point.distanceTo(moved) > 0.05, 'the dot moves with the nearby figures')
+  center = east(599)
+  events.get('move')()
+  assert.equal(mesh.userData.people[0].id, row[0])
+  assert.ok(point.distanceTo(position()) < 0.001, 'the figure keeps the step across the 600 m boundary')
   events.get('idle')()
   for (let i = 0; i < 8; i++) {
     t.mock.timers.tick(100)

@@ -204,6 +204,10 @@ export function mountPeople(map, scene, { record, people }, origin, scale, { gra
     if (now - lastFrame < 80) return
     clock += Math.min(0.2, (now - lastFrame) / 1000)
     lastFrame = now
+    if (walkingDots.size) {
+      walkingDots.forEach(positionDot)
+      positions.needsUpdate = true
+    }
     for (const batch of batches) {
       const { mesh, active } = batch
       if (!active.length) continue
@@ -248,6 +252,12 @@ export function mountPeople(map, scene, { record, people }, origin, scale, { gra
 
   // The map draws at device resolution. Keep the dots round and legible even at a steep pitch.
   const positions = new BufferAttribute(new Float32Array(people.length * 3), 3)
+  // On frames already drawn for nearby figures, keep walkers beyond 600 m on the same clock.
+  const walkingDots = new Map()
+  function positionDot(item, index) {
+    walkingStep(item)
+    positions.setXYZ(index, step.elements[12], step.elements[13], step.elements[14] + 1.2)
+  }
   const colours = new BufferAttribute(new Float32Array(people.length * 3), 3)
   const geometry = new BufferGeometry()
   geometry.setAttribute('position', positions)
@@ -292,6 +302,7 @@ export function mountPeople(map, scene, { record, people }, origin, scale, { gra
     const anchor = MercatorCoordinate.fromLngLat(center)
     const reach = peopleReach * anchor.meterInMercatorCoordinateUnits()
     let count = 0
+    walkingDots.clear()
     for (const batch of batches) {
       const { mesh, records, visible } = batch
       const shown = []
@@ -301,8 +312,8 @@ export function mountPeople(map, scene, { record, people }, origin, scale, { gra
           shown.push(item)
         } else {
           if (item.placement.walkM && motionPreference && !motionPreference.matches) {
-            walkingStep(item)
-            positions.setXYZ(count, step.elements[12], step.elements[13], step.elements[14] + 1.2)
+            positionDot(item, count)
+            if (near) walkingDots.set(count, item)
           } else {
             positions.setXYZ(count, (x - origin.x) / scale, (origin.y - y) / scale, z + 1.2)
           }
