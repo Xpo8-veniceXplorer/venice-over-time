@@ -1,0 +1,50 @@
+{
+  "area": "sant-erasmo",
+  "edition": "1846",
+  "key": "sant-erasmo/1846",
+  "stage": "independent",
+  "status": "passed",
+  "reviewer": "Independent island review · Sant’Erasmo",
+  "date": "2026-12-13",
+  "note": {
+    "en": "Sant’Erasmo. Checked 11 ordinary buildings, the dated changes and both languages against the sources. The building groups illustrate settlement. Individual house plans and planted plots remain estimates.",
+    "it": "Sant’Erasmo. Verificati 11 edifici ordinari, i cambiamenti datati e i testi nelle due lingue sulle fonti. I gruppi illustrano l’abitato. Le piante delle singole case e i terreni coltivati sono ipotetici."
+  },
+  "record": "/reviews/district-audits/sant-erasmo-1846-island-life.json",
+  "previous": "/reviews/district-audits/sant-erasmo-1846-independent.json",
+  "reviewedHead": "ec30ab5a4e3be57ca46a86e4c3accf7467848ea4",
+  "bakedHead": "41fd6cfd",
+  "run": "sant-erasmo-1846-ec30ab5a4",
+  "method": "First 12 or all distinct changed baked wall IDs in ascending SHA-256 order of UTF-8 run + \"|\" + building_id. Checked z16 walls, roof coverage, six grades, EN/IT featureCard, registered sources, rights, events and landmark states against 8d2d4c866. Projected baked geometry and landmark bounds at the fixed overview, boundary and three orbit cameras from review-cameras.js, 1280 × 800. No browser.",
+  "sample": [
+    "island-block-sant-erasmo-boarie-6",
+    "island-block-sant-erasmo-boarie-2",
+    "island-block-sant-erasmo-punta-vela",
+    "island-block-sant-erasmo-cultivation",
+    "island-block-sant-erasmo-boarie-5",
+    "island-block-sant-erasmo-boarie-4",
+    "island-block-sant-erasmo-cultivation-3",
+    "island-block-sant-erasmo-cultivation-4",
+    "island-block-sant-erasmo-boarie-3",
+    "island-block-sant-erasmo-boarie",
+    "island-block-sant-erasmo-cultivation-2"
+  ],
+  "sampleAttributes": 66,
+  "failedSampleAttributes": 0,
+  "evidence": "CRV-A_0001723 and 1738 report farms on the 1808 map. The 11 illustrative farms keep D layouts. Certosa and quarantine ranges disappear after the changes of use. The tower and casemate stand separately. All 31 field polygons clear the water, markers, walls and detailed sites.",
+  "limits": [
+    "Current path lines cross some illustrative plans. Those modern paths are hidden for this edition."
+  ],
+  "failures": [
+    "The EN/IT ordinary card heading says the D footprint is traced from a period source. The groups are illustrative."
+  ],
+  "traffic": "/reviews/district-audits/island-traffic-2026-12-13.json",
+  "recheck": {
+    "reviewed": "292d0bffbe80a774eb46b40dfc179e7982ed9323",
+    "result": "passed",
+    "fixes": [
+      "The D footprint heading now reads “Illustrative building group” and “Gruppo di edifici indicativo”."
+    ],
+    "evidence": "Verified both headings across 11 walls and both languages of the original 11 sampled cards."
+  }
+}

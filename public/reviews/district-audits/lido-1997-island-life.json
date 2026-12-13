@@ -1,0 +1,40 @@
+{
+  "area": "lido",
+  "edition": "1997",
+  "key": "lido/1997",
+  "stage": "independent",
+  "status": "passed",
+  "reviewer": "Independent island review · Lido",
+  "date": "2026-12-13",
+  "note": {
+    "en": "Focused check of the revised 1997 footprints and their roofs. All four outlines are valid. Heights and dates remain unchanged.",
+    "it": "Controllo mirato delle sagome del 1997 e dei tetti aggiornati. Tutte e quattro le sagome sono valide. Altezze e date sono invariate."
+  },
+  "record": "/reviews/district-audits/lido-1997-island-life.json",
+  "previous": "/reviews/district-audits/lido-1997-independent.json",
+  "reviewedHead": "ec30ab5a4e3be57ca46a86e4c3accf7467848ea4",
+  "bakedHead": "41fd6cfd",
+  "run": "lido-1997-ec30ab5a4",
+  "method": "No changed ordinary walls. Compared decoded Lido wall geometry, properties and resolved evidence across 274 changed tiles against 8d2d4c866. Reviewed the fixed overview, boundary and three close projections with the landmark bounds. No browser.",
+  "sample": [],
+  "sampleAttributes": 0,
+  "failedSampleAttributes": 0,
+  "evidence": "No changed Lido walls in any edition. All 71,826 Lido tile wall entries in the affected tiles retain their geometry and evidence. San Nicolò retains its dated state.",
+  "limits": [],
+  "failures": [],
+  "traffic": "/reviews/district-audits/island-traffic-2026-12-13.json",
+  "recheck": {
+    "reviewed": "292d0bffbe80a774eb46b40dfc179e7982ed9323",
+    "result": "passed",
+    "fixes": [
+      "Cleaned the rounded Lido footprints before generating the roofs."
+    ],
+    "evidence": "All four amended z16 wall rings are valid and retain their dates, heights and evidence. The retraced 316-u15 edge is gone. No roof remains over the detached ends of 8-u115 or 12-u25. Baked roofs cover 99.1–99.8% of the four retained footprints.",
+    "features": [
+      "island-block-lido-built-up-1997-273-u16",
+      "island-block-lido-built-up-1997-316-u15",
+      "island-block-lido-built-up-1997-8-u115",
+      "island-block-lido-built-up-1997-12-u25"
+    ]
+  }
+}

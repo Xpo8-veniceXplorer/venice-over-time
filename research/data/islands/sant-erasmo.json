@@ -177,8 +177,8 @@
             "it": "La Certosa · il monastero certosino"
           },
           "note": {
-            "en": "The Carthusians held the Certosa from 1424 and built their cells around a great cloister from 1430; the church was restored in 1490–1505 (Wikipedia; Corner, 1758). Visentini’s plate of 1735–38 shows the church, bell tower and cells, and Denaix’s survey of 1809–1811 draws the monastery at the island’s east end on the waterfront facing Sant’Andrea, where the locator stands. No plan is open and Denaix is not traced, so no building is drawn. Position and date C.",
-            "it": "I certosini tennero la Certosa dal 1424 e dal 1430 costruirono le celle attorno a un grande chiostro; la chiesa fu restaurata nel 1490–1505 (Wikipedia; Corner, 1758). La lastra di Visentini del 1735–38 mostra la chiesa, il campanile e le celle, e il rilievo di Denaix del 1809–1811 disegna il monastero all’estremità est dell’isola, sulla riva verso Sant’Andrea, dove sta il localizzatore. Nessuna pianta è aperta e Denaix non è ricalcato, perciò non si disegna alcun edificio. Posizione e data C."
+            "en": "The Carthusians held the Certosa from 1424 and built their cells around a great cloister from 1430; the church was restored in 1490–1505 (Wikipedia; Corner, 1758). Visentini’s plate of 1735–38 shows the church, bell tower and cells, and Denaix’s survey of 1809–1811 draws the monastery at the island’s east end on the waterfront facing Sant’Andrea, where the locator stands. The adjacent ranges suggest the cells. No plan is traced. Position and date C.",
+            "it": "I certosini tennero la Certosa dal 1424 e dal 1430 costruirono le celle attorno a un grande chiostro; la chiesa fu restaurata nel 1490–1505 (Wikipedia; Corner, 1758). La lastra di Visentini del 1735–38 mostra la chiesa, il campanile e le celle, e il rilievo di Denaix del 1809–1811 disegna il monastero all’estremità est dell’isola, sulla riva verso Sant’Andrea, dove sta il localizzatore. Le ali vicine suggeriscono le celle. Nessuna pianta è ricalcata. Posizione e data C."
           },
           "grades": {
             "position": "C",
@@ -313,9 +313,134 @@
         }
       ],
       "note": {
-        "en": "No view or plan of 1500 examined shows these islands: de’ Barbari’s woodcut ends at Sant’Elena. The documents place the Carthusian monastery on the Certosa, the lazzaretto of 1468, the fifteenth-century castle tower at Sant’Andrea and the old parish church at Sant’Erasmo’s north-west tip, but none fixes a footprint, so each is a site locator that draws no building. No ordinary building is drawn: no open source of this edition ties a farm, house or work to a present outline, so every outline is held, and the ordinary fabric is graded D. Today’s Sant’Andrea islet is the trace of the fort of 1543–1571 and its shore in 1500 is not known, so only the ground at the keep is land and the rest of the islet is water, a placeholder. The seaward shore is today’s, a D placeholder: the inlet maps of 1878 and 1897–1901 that show it cannot be reused. The jetties, outside this area’s ground, are held.",
-        "it": "Nessuna veduta o pianta del 1500 esaminata mostra queste isole: la xilografia di de’ Barbari termina a Sant’Elena. I documenti collocano il monastero certosino alla Certosa, il lazzaretto del 1468, il torrione quattrocentesco a Sant’Andrea e la vecchia chiesa parrocchiale sulla punta nord-ovest di Sant’Erasmo, ma nessuno ne fissa il sedime, perciò ciascuno è un localizzatore che non disegna alcun edificio. Nessun edificio ordinario è disegnato: nessuna fonte aperta di questa edizione lega un podere, una casa o un’opera a una sagoma odierna, perciò ogni sagoma resta in sospeso e il tessuto ordinario ha grado D. L’isolotto odierno di Sant’Andrea è il tracciato del forte del 1543–1571 e la sua riva nel 1500 non è nota, perciò è terra solo il suolo al mastio e il resto dell’isolotto è acqua, un segnaposto. La riva verso mare è quella odierna, un segnaposto D: le mappe della bocca del 1878 e del 1897–1901 che la mostrano non si possono riusare. Le dighe, fuori dal suolo di quest’area, restano in sospeso."
-      }
+        "en": "No view or plan of 1500 examined shows these islands: de’ Barbari’s woodcut ends at Sant’Elena. The documents place the Carthusian monastery on the Certosa, the lazzaretto of 1468, the fifteenth-century castle tower at Sant’Andrea and the old parish church at Sant’Erasmo’s north-west tip, but none fixes a footprint, so each is a site locator that draws no building. Scattered farms illustrate cultivation. The placement and dimensions of the ordinary ranges are conjectural (D). No individual farm outline is carried back. Today’s Sant’Andrea islet is the trace of the fort of 1543–1571 and its shore in 1500 is not known, so only the ground at the keep is land and the rest of the islet is water, a placeholder. The seaward shore is today’s, a D placeholder: the inlet maps of 1878 and 1897–1901 that show it cannot be reused. The jetties, outside this area’s ground, are held. Low ranges around the Certosa and quarantine sites suggest their use.",
+        "it": "Nessuna veduta o pianta del 1500 esaminata mostra queste isole: la xilografia di de’ Barbari termina a Sant’Elena. I documenti collocano il monastero certosino alla Certosa, il lazzaretto del 1468, il torrione quattrocentesco a Sant’Andrea e la vecchia chiesa parrocchiale sulla punta nord-ovest di Sant’Erasmo, ma nessuno ne fissa il sedime, perciò ciascuno è un localizzatore che non disegna alcun edificio. Case sparse illustrano la coltivazione. Posizione e dimensioni dei corpi ordinari sono ipotetiche (D). Non è riportata a ritroso la sagoma di alcun podere. L’isolotto odierno di Sant’Andrea è il tracciato del forte del 1543–1571 e la sua riva nel 1500 non è nota, perciò è terra solo il suolo al mastio e il resto dell’isolotto è acqua, un segnaposto. La riva verso mare è quella odierna, un segnaposto D: le mappe della bocca del 1878 e del 1897–1901 che la mostrano non si possono riusare. Le dighe, fuori dal suolo di quest’area, restano in sospeso. Corpi bassi presso la Certosa e il lazzaretto ne suggeriscono l’uso."
+      },
+      "blockGroups": [
+        {
+          "id": "certosa-cells",
+          "geometry": {"type":"MultiPolygon","coordinates":[[[[12.3773611,45.4352268],[12.3764891,45.4349667],[12.3764392,45.4350495],[12.3773111,45.4353096],[12.3773611,45.4352268]]],[[[12.3764341,45.4350576],[12.3762138,45.4354221],[12.3763316,45.4354572],[12.3765519,45.4350927],[12.3764341,45.4350576]]],[[[12.3770883,45.4356247],[12.3771332,45.4356031],[12.377306,45.4353177],[12.3771882,45.4352826],[12.376968,45.4356472],[12.3770538,45.4356724],[12.3770883,45.4356247]]],[[[12.3770461,45.4357021],[12.3770512,45.4356814],[12.3762087,45.4354302],[12.3761588,45.4355131],[12.3770307,45.4357732],[12.3770551,45.4357327],[12.3770461,45.4357021]]],[[[12.3758963,45.4355491],[12.3758617,45.4356076],[12.3762382,45.4357201],[12.376274,45.4356616],[12.3758963,45.4355491]]],[[[12.3758566,45.4356157],[12.3757862,45.4357318],[12.3758694,45.4357561],[12.3759385,45.43564],[12.3758566,45.4356157]]],[[[12.375781,45.4357399],[12.3757465,45.4357984],[12.3761229,45.4359109],[12.3761588,45.4358524],[12.375781,45.4357399]]]]},
+          "storeys": 1,
+          "type": "institutional",
+          "grades": {
+            "position": "D",
+            "footprint": "D",
+            "height": "D",
+            "roof": "D",
+            "appearance": "D",
+            "date": "C"
+          },
+          "sources": [
+            {
+              "id": "se-wiki-certosa",
+              "title": "Wikipedia (it), La Certosa",
+              "url": "https://it.wikipedia.org/wiki/La_Certosa"
+            },
+            {
+              "id": "se-denaix-29",
+              "title": "A. Denaix, Carta topografica idrografica militare della Laguna di Venezia, sheet 29 (1809–1811)",
+              "url": "https://phaidra.unipd.it/detail/o:329331"
+            },
+            {
+              "id": "se-visentini-certosa",
+              "title": "Antonio Visentini, Isolario Veneto, plate I, Isola della Certosa (1735–38), ETH Zürich 2014.373.5",
+              "url": "https://e-gs.ethz.ch/de/collection/item/54487/"
+            },
+            {
+              "id": "osm-islands-2026-12-11",
+              "title": "OpenStreetMap building outlines, 11 December 2026",
+              "url": "https://www.openstreetmap.org/copyright"
+            }
+          ],
+          "note": {
+            "en": "The Carthusians built cells from 1430. Visentini and Denaix place courts at the east end. Low ranges suggest the community before the monks left in 1807. Their extent and arrangement are conjectural.",
+            "it": "I certosini costruirono celle dal 1430. Visentini e Denaix collocano corti a levante. I corpi bassi suggeriscono la comunità prima della partenza dei monaci nel 1807. Estensione e disposizione sono ipotetiche."
+          },
+          "whole": true
+        },
+        {
+          "id": "quarantine-yards",
+          "geometry": {"type":"MultiPolygon","coordinates":[[[[12.3872932,45.456252],[12.3873278,45.4561656],[12.3869475,45.4560882],[12.3869117,45.4561746],[12.3872932,45.456252]]],[[[12.3858092,45.4562034],[12.3856825,45.4564491],[12.38579,45.4564761],[12.3859181,45.4562313],[12.3858092,45.4562034]]],[[[12.3862369,45.4570423],[12.3861933,45.457099],[12.3861818,45.4571251],[12.386662,45.4572214],[12.3866978,45.457135],[12.3862369,45.4570423]]]]},
+          "storeys": 1,
+          "type": "institutional",
+          "grades": {
+            "position": "D",
+            "footprint": "D",
+            "height": "D",
+            "roof": "D",
+            "appearance": "D",
+            "date": "C"
+          },
+          "sources": [
+            {
+              "id": "se-wiki-lazzaretto",
+              "title": "Wikipedia (it), Lazzaretto Nuovo",
+              "url": "https://it.wikipedia.org/wiki/Lazzaretto_Nuovo"
+            },
+            {
+              "id": "se-visentini-lazzaretto",
+              "title": "Antonio Visentini, Isolario Veneto, plate XIII, Isola del Lazzaretto Nuovo (1735–38), ETH Zürich 2014.373.17",
+              "url": "https://e-gs.ethz.ch/de/collection/item/55483/"
+            },
+            {
+              "id": "osm-islands-2026-12-11",
+              "title": "OpenStreetMap building outlines, 11 December 2026",
+              "url": "https://www.openstreetmap.org/copyright"
+            }
+          ],
+          "note": {
+            "en": "Quarantine began here in 1468. Low ranges evoke the enclosure, known from a later view. Their form and number in the earlier centuries are unknown. The Tezon Grande is a separate model from c. 1600.",
+            "it": "Il lazzaretto risale al 1468. Corpi bassi evocano il recinto noto da una veduta successiva. Forma e numero nei secoli precedenti sono ignoti. Il Tezon Grande ha un modello proprio dal 1600 circa."
+          },
+          "whole": true
+        },
+        {
+          "id": "cultivation",
+          "geometry": {"type":"MultiPolygon","coordinates":[[[[12.3966633,45.450811],[12.3964571,45.4507201],[12.3963969,45.4507894],[12.3966031,45.4508794],[12.3966633,45.450811]]],[[[12.3922881,45.4510621],[12.3920474,45.4510378],[12.392032,45.4511179],[12.3922727,45.4511422],[12.3922881,45.4510621]]],[[[12.4130026,45.4602313],[12.4128131,45.4601575],[12.4127567,45.4602286],[12.4129475,45.4603024],[12.4130026,45.4602313]]],[[[12.4182305,45.4651197],[12.4180679,45.4651917],[12.4181293,45.4652601],[12.4182919,45.465189],[12.4182305,45.4651197]]]]},
+          "storeys": 2,
+          "type": "casa",
+          "grades": {
+            "position": "D",
+            "footprint": "D",
+            "height": "D",
+            "roof": "D",
+            "appearance": "D",
+            "date": "D"
+          },
+          "sources": [
+            {
+              "id": "sant-erasmo-casa-rurale-monofamiliare-a-due-piani-sant-erasmo-scheda-crv-a-0001723",
+              "title": "Casa rurale monofamiliare a due piani, Sant'Erasmo (scheda CRV-A_0001723)",
+              "url": "https://beniculturali.regione.veneto.it/xway-front/application/crv/engine/crv.jsp?query=%28%5Bser_gen%5D%3D%22CRV-A_0001723%22%29&verbo=queryplain&view=%40completa"
+            },
+            {
+              "id": "sant-erasmo-casa-rurale-di-notevoli-dimensioni-via-dei-forti-23-a-sant-erasmo-scheda-crv-a-0001726",
+              "title": "Casa rurale di notevoli dimensioni, via dei Forti 23/A, Sant'Erasmo (scheda CRV-A_0001726)",
+              "url": "https://beniculturali.regione.veneto.it/xway-front/application/crv/engine/crv.jsp?query=%28%5Bser_gen%5D%3D%22CRV-A_0001726%22%29&verbo=queryplain&view=%40completa"
+            },
+            {
+              "id": "sant-erasmo-ca-milner-sant-erasmo-scheda-crv-a-0001738",
+              "title": "Ca' Milner, Sant'Erasmo (scheda CRV-A_0001738)",
+              "url": "https://beniculturali.regione.veneto.it/xway-front/application/crv/engine/crv.jsp?query=%28%5Bser_gen%5D%3D%22CRV-A_0001738%22%29&verbo=queryplain&view=%40completa"
+            },
+            {
+              "id": "se-wiki-santerasmo",
+              "title": "Wikipedia (it), Sant'Erasmo (Venezia)",
+              "url": "https://it.wikipedia.org/wiki/Sant'Erasmo_(Venezia)"
+            },
+            {
+              "id": "osm-islands-2026-12-11",
+              "title": "OpenStreetMap building outlines, 11 December 2026",
+              "url": "https://www.openstreetmap.org/copyright"
+            }
+          ],
+          "note": {
+            "en": "Scattered farmhouses evoke cultivation on Sant’Erasmo. The later rural buildings in the regional catalogue suggest the low farm type. The locations, number and continuity of these examples are conjectural, especially before the late seventeenth century.",
+            "it": "Case sparse evocano la coltivazione a Sant’Erasmo. Gli edifici rurali più tardi del catalogo regionale suggeriscono la tipologia della casa bassa. Posizioni, numero e continuità degli esempi sono ipotetici, soprattutto prima del tardo Seicento."
+          },
+          "whole": true
+        }
+      ]
     },
     "c1729": {
       "surfaces": [
@@ -412,8 +537,8 @@
             "it": "La Certosa · il monastero certosino"
           },
           "note": {
-            "en": "The Carthusians held the Certosa from 1424 and built their cells around a great cloister from 1430; the church was restored in 1490–1505 (Wikipedia; Corner, 1758). Visentini’s plate of 1735–38 shows the church, bell tower and cells, and Denaix’s survey of 1809–1811 draws the monastery at the island’s east end on the waterfront facing Sant’Andrea, where the locator stands. No plan is open and Denaix is not traced, so no building is drawn. Position and date C.",
-            "it": "I certosini tennero la Certosa dal 1424 e dal 1430 costruirono le celle attorno a un grande chiostro; la chiesa fu restaurata nel 1490–1505 (Wikipedia; Corner, 1758). La lastra di Visentini del 1735–38 mostra la chiesa, il campanile e le celle, e il rilievo di Denaix del 1809–1811 disegna il monastero all’estremità est dell’isola, sulla riva verso Sant’Andrea, dove sta il localizzatore. Nessuna pianta è aperta e Denaix non è ricalcato, perciò non si disegna alcun edificio. Posizione e data C."
+            "en": "The Carthusians held the Certosa from 1424 and built their cells around a great cloister from 1430; the church was restored in 1490–1505 (Wikipedia; Corner, 1758). Visentini’s plate of 1735–38 shows the church, bell tower and cells, and Denaix’s survey of 1809–1811 draws the monastery at the island’s east end on the waterfront facing Sant’Andrea, where the locator stands. The adjacent ranges suggest the cells. No plan is traced. Position and date C.",
+            "it": "I certosini tennero la Certosa dal 1424 e dal 1430 costruirono le celle attorno a un grande chiostro; la chiesa fu restaurata nel 1490–1505 (Wikipedia; Corner, 1758). La lastra di Visentini del 1735–38 mostra la chiesa, il campanile e le celle, e il rilievo di Denaix del 1809–1811 disegna il monastero all’estremità est dell’isola, sulla riva verso Sant’Andrea, dove sta il localizzatore. Le ali vicine suggeriscono le celle. Nessuna pianta è ricalcata. Posizione e data C."
           },
           "grades": {
             "position": "C",
@@ -465,6 +590,27 @@
             "appearance": "N",
             "date": "C"
           }
+        },
+        {
+          "id": "cultivated-ground",
+          "kind": "garden",
+          "label": {
+            "en": "Cultivated ground on Sant’Erasmo",
+            "it": "Terreni coltivati a Sant’Erasmo"
+          },
+          "note": {
+            "en": "The regional catalogue reports a vineyard at Punta Vela in 1552 and fields behind the dunes by 1691. Green suggests cultivation near the farms. Its extent and persistence are estimates.",
+            "it": "Il catalogo regionale segnala una vigna a Punta Vela nel 1552 e campi dietro le dune entro il 1691. Il verde suggerisce colture presso le case rurali. Estensione e persistenza sono ipotetiche."
+          },
+          "grades": {
+            "position": "D",
+            "footprint": "D",
+            "height": "N",
+            "roof": "N",
+            "appearance": "D",
+            "date": "C"
+          },
+          "geometry": {"type":"MultiPolygon","coordinates":[[[[12.3951434,45.4484221],[12.3947324,45.4480216],[12.3929398,45.4475527],[12.3928796,45.4477561],[12.393621,45.4484284],[12.3938822,45.4485869],[12.3944661,45.4486868],[12.3952241,45.4487282],[12.3951434,45.4484221]]],[[[12.3923201,45.4491278],[12.3925019,45.449171],[12.3927273,45.4483969],[12.3924008,45.4480684],[12.3923636,45.4480558],[12.3922753,45.4482826],[12.391936,45.4480882],[12.3919193,45.4483249],[12.3918617,45.4483483],[12.3917887,45.447937],[12.3915339,45.4483501],[12.3916108,45.4484293],[12.3914763,45.4484437],[12.3911729,45.4489352],[12.3912151,45.4490531],[12.3914379,45.449153],[12.3915211,45.449027],[12.3918976,45.4489298],[12.3920064,45.4490639],[12.3919936,45.4492142],[12.3923201,45.4491278]]],[[[12.3915173,45.449739],[12.3904917,45.4492889],[12.3898681,45.45027],[12.390201,45.4502718],[12.3907183,45.449811],[12.3909104,45.4497804],[12.3910781,45.4498263],[12.3915173,45.449739]]],[[[12.3951498,45.450027],[12.3954686,45.4500738],[12.3957375,45.4494293],[12.3954289,45.449234],[12.3952983,45.4491998],[12.394023,45.4491062],[12.3939373,45.4494311],[12.3945839,45.4495644],[12.3947324,45.4496796],[12.3945275,45.450441],[12.3949001,45.4504869],[12.3947093,45.4501881],[12.3950589,45.4500225],[12.3952612,45.4494446],[12.3953419,45.4494662],[12.3951498,45.450027]]],[[[12.3892061,45.4497534],[12.3889424,45.4500594],[12.3891114,45.4502232],[12.3897746,45.4502628],[12.3899475,45.4499874],[12.3897529,45.4498605],[12.390064,45.4498002],[12.3901255,45.449703],[12.3895608,45.449568],[12.3892061,45.4497534]]],[[[12.3975621,45.4501422],[12.3978041,45.4501899],[12.397991,45.4503087],[12.3979846,45.4506256],[12.3980922,45.4506634],[12.3984443,45.450171],[12.3976428,45.4499307],[12.3975621,45.4501422]]],[[[12.3935928,45.4504869],[12.3929693,45.4503816],[12.3923585,45.4500945],[12.3922881,45.450333],[12.3930141,45.4503969],[12.3932907,45.4506706],[12.3933073,45.4511782],[12.3934904,45.4511845],[12.3935928,45.4504869]]],[[[12.3914213,45.4511296],[12.3914174,45.4507507],[12.3905544,45.4507534],[12.3906133,45.4512133],[12.3907644,45.4511557],[12.3914213,45.4511296]]],[[[12.3958028,45.4515995],[12.3960359,45.4512511],[12.3961729,45.4511935],[12.3963547,45.4512043],[12.3964866,45.4512628],[12.3965608,45.4513618],[12.3964942,45.4516985],[12.3969052,45.451477],[12.3971216,45.4515014],[12.3972484,45.4515995],[12.397251,45.4517462],[12.3967529,45.452532],[12.3972087,45.4527183],[12.3975455,45.4523051],[12.3973035,45.452189],[12.3972151,45.4519703],[12.397452,45.4518758],[12.3976082,45.451865],[12.3984725,45.4521377],[12.3988809,45.4514635],[12.3981575,45.4512736],[12.398009,45.4511845],[12.397032,45.4509694],[12.3968822,45.4510252],[12.3966825,45.4510189],[12.3963291,45.4508047],[12.3958668,45.4506904],[12.3944917,45.4504995],[12.3942497,45.450586],[12.3936812,45.4505014],[12.3935864,45.4511395],[12.3938323,45.4510783],[12.3941191,45.4512853],[12.3942714,45.451234],[12.3944379,45.4513654],[12.3942932,45.4514689],[12.3940627,45.4513186],[12.3939078,45.4513816],[12.3935851,45.4511485],[12.3935198,45.4516004],[12.3944981,45.45191],[12.3948425,45.4514023],[12.3950179,45.4512835],[12.3952318,45.4512574],[12.3955775,45.4513555],[12.3958028,45.4515995]]],[[[12.3941677,45.4526679],[12.3941959,45.4524239],[12.3942817,45.4522556],[12.3934507,45.4520522],[12.3933624,45.4526976],[12.3941677,45.4526679]]],[[[12.3919539,45.4518533],[12.3918028,45.4518506],[12.3915903,45.4520621],[12.3912932,45.4520936],[12.3915915,45.4527201],[12.3917017,45.4531242],[12.3920909,45.4529604],[12.3921729,45.4528587],[12.3920064,45.4526976],[12.3919539,45.4518533]]],[[[12.3932727,45.4527084],[12.393306,45.4523816],[12.3929437,45.4524068],[12.3926274,45.4522565],[12.3926492,45.4526292],[12.3925775,45.4528236],[12.3932727,45.4527084]]],[[[12.3948707,45.4526697],[12.3947708,45.4528902],[12.3956402,45.4532331],[12.3957887,45.4531773],[12.3954686,45.452928],[12.3954238,45.4528065],[12.3954776,45.4526733],[12.394863,45.4524275],[12.3948707,45.4526697]]],[[[12.3926953,45.453207],[12.3929962,45.4533384],[12.3931716,45.4530693],[12.3930461,45.4528101],[12.3926825,45.4528713],[12.3926953,45.453207]]],[[[12.3952983,45.4531701],[12.3947106,45.4529388],[12.3944328,45.4531971],[12.3938771,45.4534581],[12.3949731,45.4534833],[12.3952983,45.4531701]]],[[[12.4120128,45.460387],[12.4125813,45.4597966],[12.4120691,45.4600387],[12.4116504,45.4600279],[12.4114699,45.4601089],[12.4120128,45.460387]]],[[[12.4120333,45.4599784],[12.4130717,45.4593087],[12.4131562,45.4591476],[12.4134174,45.4590729],[12.4135262,45.4589217],[12.4138143,45.4588092],[12.4135813,45.4586427],[12.4135391,45.4584923],[12.4128399,45.4581197],[12.4121127,45.458802],[12.4123239,45.4590198],[12.4123009,45.4591341],[12.4122036,45.4592196],[12.4120538,45.4592691],[12.4118707,45.4592439],[12.4114917,45.4589424],[12.4113201,45.4591161],[12.4118259,45.4594833],[12.4119475,45.459658],[12.4122548,45.4593753],[12.412315,45.4593915],[12.4117222,45.4599694],[12.4120333,45.4599784]]],[[[12.4154264,45.4597156],[12.4151383,45.4595122],[12.4151511,45.4592961],[12.4155378,45.4591845],[12.4152638,45.4590252],[12.415169,45.4590756],[12.4151344,45.4592592],[12.4148079,45.4593384],[12.4146556,45.4592988],[12.4144469,45.4591521],[12.4133726,45.4599316],[12.41337,45.460045],[12.4132958,45.460135],[12.4130743,45.4602331],[12.4129821,45.4603402],[12.4128335,45.4603276],[12.4126184,45.4606076],[12.4128988,45.4607516],[12.4136389,45.4614833],[12.4140487,45.4612601],[12.4159117,45.4599433],[12.4158015,45.4596778],[12.4155787,45.4597273],[12.4154264,45.4597156]],[[12.4138271,45.4609217],[12.4133316,45.4607561],[12.4132804,45.4606049],[12.4133393,45.4604203],[12.4134456,45.460315],[12.4137119,45.4602727],[12.4146978,45.4596382],[12.4149629,45.45964],[12.4150973,45.4596787],[12.4151408,45.4598731],[12.4150435,45.4599874],[12.4141613,45.460577],[12.414201,45.4607525],[12.4140602,45.4608875],[12.4138271,45.4609217]]],[[[12.4149462,45.4617894],[12.4155903,45.4613141],[12.4158771,45.4605707],[12.4141344,45.4618389],[12.4138694,45.4619289],[12.4140832,45.4621971],[12.4143572,45.462126],[12.4145531,45.4620045],[12.4146415,45.4618533],[12.4147772,45.461793],[12.4149462,45.4617894]]],[[[12.4175134,45.4637093],[12.417201,45.4638632],[12.41758,45.4640945],[12.4184059,45.4635248],[12.4190282,45.463153],[12.4180883,45.4630126],[12.4175378,45.4634932],[12.4175685,45.4636031],[12.4175134,45.4637093]]],[[[12.4196402,45.4633627],[12.4180448,45.4643645],[12.4182727,45.4648929],[12.4184763,45.464676],[12.4186172,45.4646247],[12.4187618,45.4646283],[12.4200371,45.4637003],[12.4196402,45.4633627]]],[[[12.420886,45.4655545],[12.4214251,45.4649775],[12.4216248,45.4648497],[12.4206376,45.4639496],[12.4193227,45.4649352],[12.4194661,45.4650306],[12.4199565,45.4651233],[12.4206364,45.4655536],[12.4207529,45.4654941],[12.420886,45.4655545]]],[[[12.4200512,45.4659676],[12.4198067,45.4658821],[12.4197939,45.465829],[12.4199334,45.4656841],[12.4196338,45.4654995],[12.4191831,45.465541],[12.4184686,45.4652997],[12.4184174,45.465432],[12.4183035,45.4655149],[12.4179475,45.4656058],[12.4176901,45.4655653],[12.4173086,45.4657849],[12.4169347,45.4658947],[12.4169424,45.4660909],[12.4167913,45.4662376],[12.4185352,45.4670324],[12.4193303,45.467495],[12.4205467,45.4664509],[12.420516,45.4660639],[12.4201972,45.4659028],[12.4200512,45.4659676]]],[[[12.423493,45.4660576],[12.4230794,45.4655959],[12.4229065,45.4657948],[12.4226364,45.4658605],[12.4224738,45.4657975],[12.4220423,45.4654212],[12.4218758,45.4654779],[12.4214609,45.4658848],[12.4215237,45.4659802],[12.4212522,45.4661242],[12.4222458,45.466766],[12.4222932,45.4668911],[12.4222292,45.4670639],[12.4226184,45.4674113],[12.4232343,45.4669019],[12.423493,45.4660576]]],[[[12.4258182,45.470505],[12.4258374,45.4706517],[12.4255224,45.4708992],[12.4268873,45.4709622],[12.4269206,45.4708137],[12.427023,45.4707129],[12.4272919,45.4706544],[12.4278233,45.4704005],[12.4275173,45.4701854],[12.4273086,45.4701908],[12.4270602,45.4702799],[12.426872,45.4702592],[12.4267554,45.4701746],[12.4265877,45.4698227],[12.4256492,45.4696463],[12.4250986,45.4697498],[12.4249898,45.4699019],[12.4253611,45.469991],[12.425589,45.4699757],[12.4257657,45.47009],[12.425781,45.4702043],[12.4256607,45.4703906],[12.4258182,45.470505]]],[[[12.4246248,45.4712439],[12.4248681,45.4711035],[12.4247093,45.4704716],[12.424507,45.4709037],[12.4243444,45.471081],[12.4246248,45.4712439]]],[[[12.4228323,45.4711296],[12.4228873,45.4717957],[12.4235519,45.4713402],[12.4237081,45.4710846],[12.4239552,45.4710099],[12.4239078,45.4707579],[12.4228323,45.4711296]]],[[[12.4270512,45.4719397],[12.4270768,45.4721422],[12.4273316,45.472387],[12.4274738,45.4721872],[12.4277017,45.4720972],[12.4278656,45.4709028],[12.4274494,45.4710828],[12.4272049,45.4710999],[12.4269834,45.4710558],[12.4268937,45.4712907],[12.4267132,45.4713672],[12.4268054,45.471505],[12.4270538,45.4715095],[12.4271319,45.4717174],[12.4270512,45.4719397]]],[[[12.428735,45.4718551],[12.4284776,45.4711782],[12.4282663,45.4722889],[12.4286184,45.4721593],[12.428735,45.4718551]]],[[[12.4272689,45.472432],[12.4269898,45.4721575],[12.4270102,45.4716139],[12.4267452,45.4715527],[12.4266082,45.4713501],[12.4253841,45.471324],[12.4251024,45.4715149],[12.4251639,45.4716976],[12.4254494,45.4717912],[12.4256402,45.4717165],[12.4257516,45.4717912],[12.4261575,45.4717399],[12.4261396,45.4717804],[12.4258067,45.4718452],[12.4253854,45.4720396],[12.4256044,45.4722889],[12.4261204,45.4725383],[12.4261421,45.4727714],[12.4265327,45.472703],[12.426589,45.4726463],[12.4272689,45.472432]],[[12.426073,45.4718848],[12.426347,45.4719694],[12.426356,45.4720684],[12.4260883,45.4721521],[12.425991,45.4721395],[12.4259437,45.4720423],[12.426073,45.4718848]]],[[[12.4250666,45.4718497],[12.4242497,45.4722241],[12.4243803,45.4725023],[12.4241959,45.4731566],[12.4242625,45.4732241],[12.4260525,45.472793],[12.4260551,45.4726112],[12.4258988,45.4726067],[12.4258246,45.472514],[12.4254238,45.4723339],[12.4250666,45.4718497]]]]}
         }
       ],
       "landmarks": {
@@ -544,12 +690,234 @@
           "id": "se-osm-certosa-mud-flat",
           "title": "OpenStreetMap, La Certosa, mud flat, way 694043791 v7",
           "url": "https://www.openstreetmap.org/way/694043791"
+        },
+        {
+          "id": "sant-erasmo-ca-bianca-la-vela-sant-erasmo-scheda-crv-a-0001739",
+          "title": "Ca' Bianca La Vela, Sant'Erasmo (scheda CRV-A_0001739)",
+          "url": "https://beniculturali.regione.veneto.it/xway-front/application/crv/engine/crv.jsp?query=%28%5Bser_gen%5D%3D%22CRV-A_0001739%22%29&verbo=queryplain&view=%40completa"
+        },
+        {
+          "id": "osm-islands-2026-12-11",
+          "title": "OpenStreetMap building outlines, 11 December 2026",
+          "url": "https://www.openstreetmap.org/copyright"
+        },
+        {
+          "id": "sant-erasmo-casa-rurale-monofamiliare-a-due-piani-sant-erasmo-scheda-crv-a-0001723",
+          "title": "Casa rurale monofamiliare a due piani, Sant'Erasmo (scheda CRV-A_0001723)",
+          "url": "https://beniculturali.regione.veneto.it/xway-front/application/crv/engine/crv.jsp?query=%28%5Bser_gen%5D%3D%22CRV-A_0001723%22%29&verbo=queryplain&view=%40completa"
+        },
+        {
+          "id": "sant-erasmo-casa-rurale-di-notevoli-dimensioni-via-dei-forti-23-a-sant-erasmo-scheda-crv-a-0001726",
+          "title": "Casa rurale di notevoli dimensioni, via dei Forti 23/A, Sant'Erasmo (scheda CRV-A_0001726)",
+          "url": "https://beniculturali.regione.veneto.it/xway-front/application/crv/engine/crv.jsp?query=%28%5Bser_gen%5D%3D%22CRV-A_0001726%22%29&verbo=queryplain&view=%40completa"
+        },
+        {
+          "id": "sant-erasmo-ca-milner-sant-erasmo-scheda-crv-a-0001738",
+          "title": "Ca' Milner, Sant'Erasmo (scheda CRV-A_0001738)",
+          "url": "https://beniculturali.regione.veneto.it/xway-front/application/crv/engine/crv.jsp?query=%28%5Bser_gen%5D%3D%22CRV-A_0001738%22%29&verbo=queryplain&view=%40completa"
         }
       ],
       "note": {
-        "en": "Ughi’s plan of 1729 stops at the Punta di Sant’Antonio. Visentini’s plates of 1735–38 show the Certosa, the Sant’Andrea fort and the Lazzaretto Nuovo at B for their own date, C carried to c. 1729, but give no footprints. The Tezon Grande, whose merchants’ inscriptions of 1593 are on the standing building, is drawn as its own model; the Certosa monastery, the lazzaretto’s other buildings and the old parish church are site locators. The farms of Sant’Erasmo and the Vignole are held, since the maps of 1691 and 1777 that describe them were not seen, and no fort stood on Sant’Erasmo or the Vignole. No ordinary building is drawn: no open source of this edition ties a farm, house or work to a present outline, so every outline is held, and the ordinary fabric is graded D. The seaward shore is today’s, a D placeholder: the inlet maps of 1878 and 1897–1901 that show it cannot be reused. The jetties, outside this area’s ground, are held.",
-        "it": "La pianta di Ughi del 1729 si ferma alla Punta di Sant’Antonio. Le lastre di Visentini del 1735–38 mostrano la Certosa, il forte di Sant’Andrea e il Lazzaretto Nuovo in B per la propria data, C se riportate al 1729 circa, ma non danno sedimi. Il Tezon Grande, le cui iscrizioni di mercanti del 1593 sono sull’edificio esistente, è disegnato come modello proprio; il monastero della Certosa, gli altri edifici del lazzaretto e la vecchia chiesa parrocchiale sono localizzatori. I poderi di Sant’Erasmo e delle Vignole restano in sospeso, perché le mappe del 1691 e del 1777 che li descrivono non sono state viste, e nessun forte sorgeva a Sant’Erasmo o alle Vignole. Nessun edificio ordinario è disegnato: nessuna fonte aperta di questa edizione lega un podere, una casa o un’opera a una sagoma odierna, perciò ogni sagoma resta in sospeso e il tessuto ordinario ha grado D. La riva verso mare è quella odierna, un segnaposto D: le mappe della bocca del 1878 e del 1897–1901 che la mostrano non si possono riusare. Le dighe, fuori dal suolo di quest’area, restano in sospeso."
-      }
+        "en": "Ughi’s plan of 1729 stops at the Punta di Sant’Antonio. Visentini’s plates of 1735–38 show the Certosa, the Sant’Andrea fort and the Lazzaretto Nuovo at B for their own date, C carried to c. 1729, but give no footprints. The Tezon Grande, whose merchants’ inscriptions of 1593 are on the standing building, is drawn as its own model; the Certosa monastery, the lazzaretto’s other buildings and the old parish church are site locators. Scattered farms illustrate cultivation. The placement and dimensions of the ordinary ranges are conjectural (D). No individual farm outline is carried back. The seaward shore is today’s, a D placeholder: the inlet maps of 1878 and 1897–1901 that show it cannot be reused. The jetties, outside this area’s ground, are held. Low ranges around the Certosa and quarantine sites suggest their use.",
+        "it": "La pianta di Ughi del 1729 si ferma alla Punta di Sant’Antonio. Le lastre di Visentini del 1735–38 mostrano la Certosa, il forte di Sant’Andrea e il Lazzaretto Nuovo in B per la propria data, C se riportate al 1729 circa, ma non danno sedimi. Il Tezon Grande, le cui iscrizioni di mercanti del 1593 sono sull’edificio esistente, è disegnato come modello proprio; il monastero della Certosa, gli altri edifici del lazzaretto e la vecchia chiesa parrocchiale sono localizzatori. Case sparse illustrano la coltivazione. Posizione e dimensioni dei corpi ordinari sono ipotetiche (D). Non è riportata a ritroso la sagoma di alcun podere. La riva verso mare è quella odierna, un segnaposto D: le mappe della bocca del 1878 e del 1897–1901 che la mostrano non si possono riusare. Le dighe, fuori dal suolo di quest’area, restano in sospeso. Corpi bassi presso la Certosa e il lazzaretto ne suggeriscono l’uso."
+      },
+      "blockGroups": [
+        {
+          "id": "certosa-cells",
+          "geometry": {"type":"MultiPolygon","coordinates":[[[[12.3773611,45.4352268],[12.3764891,45.4349667],[12.3764392,45.4350495],[12.3773111,45.4353096],[12.3773611,45.4352268]]],[[[12.3764341,45.4350576],[12.3762138,45.4354221],[12.3763316,45.4354572],[12.3765519,45.4350927],[12.3764341,45.4350576]]],[[[12.3770883,45.4356247],[12.3771332,45.4356031],[12.377306,45.4353177],[12.3771882,45.4352826],[12.376968,45.4356472],[12.3770538,45.4356724],[12.3770883,45.4356247]]],[[[12.3770461,45.4357021],[12.3770512,45.4356814],[12.3762087,45.4354302],[12.3761588,45.4355131],[12.3770307,45.4357732],[12.3770551,45.4357327],[12.3770461,45.4357021]]],[[[12.3758963,45.4355491],[12.3758617,45.4356076],[12.3762382,45.4357201],[12.376274,45.4356616],[12.3758963,45.4355491]]],[[[12.3758566,45.4356157],[12.3757862,45.4357318],[12.3758694,45.4357561],[12.3759385,45.43564],[12.3758566,45.4356157]]],[[[12.375781,45.4357399],[12.3757465,45.4357984],[12.3761229,45.4359109],[12.3761588,45.4358524],[12.375781,45.4357399]]]]},
+          "storeys": 1,
+          "type": "institutional",
+          "grades": {
+            "position": "D",
+            "footprint": "D",
+            "height": "D",
+            "roof": "D",
+            "appearance": "D",
+            "date": "C"
+          },
+          "sources": [
+            {
+              "id": "se-wiki-certosa",
+              "title": "Wikipedia (it), La Certosa",
+              "url": "https://it.wikipedia.org/wiki/La_Certosa"
+            },
+            {
+              "id": "se-denaix-29",
+              "title": "A. Denaix, Carta topografica idrografica militare della Laguna di Venezia, sheet 29 (1809–1811)",
+              "url": "https://phaidra.unipd.it/detail/o:329331"
+            },
+            {
+              "id": "se-visentini-certosa",
+              "title": "Antonio Visentini, Isolario Veneto, plate I, Isola della Certosa (1735–38), ETH Zürich 2014.373.5",
+              "url": "https://e-gs.ethz.ch/de/collection/item/54487/"
+            },
+            {
+              "id": "osm-islands-2026-12-11",
+              "title": "OpenStreetMap building outlines, 11 December 2026",
+              "url": "https://www.openstreetmap.org/copyright"
+            }
+          ],
+          "note": {
+            "en": "The Carthusians built cells from 1430. Visentini and Denaix place courts at the east end. Low ranges suggest the community before the monks left in 1807. Their extent and arrangement are conjectural.",
+            "it": "I certosini costruirono celle dal 1430. Visentini e Denaix collocano corti a levante. I corpi bassi suggeriscono la comunità prima della partenza dei monaci nel 1807. Estensione e disposizione sono ipotetiche."
+          },
+          "whole": true
+        },
+        {
+          "id": "quarantine-yards",
+          "geometry": {"type":"MultiPolygon","coordinates":[[[[12.3872932,45.456252],[12.3873278,45.4561656],[12.3869475,45.4560882],[12.3869117,45.4561746],[12.3872932,45.456252]]],[[[12.3858092,45.4562034],[12.3856825,45.4564491],[12.38579,45.4564761],[12.3859181,45.4562313],[12.3858092,45.4562034]]],[[[12.3862369,45.4570423],[12.3861933,45.457099],[12.3861818,45.4571251],[12.386662,45.4572214],[12.3866978,45.457135],[12.3862369,45.4570423]]]]},
+          "storeys": 1,
+          "type": "institutional",
+          "grades": {
+            "position": "D",
+            "footprint": "D",
+            "height": "D",
+            "roof": "D",
+            "appearance": "D",
+            "date": "C"
+          },
+          "sources": [
+            {
+              "id": "se-wiki-lazzaretto",
+              "title": "Wikipedia (it), Lazzaretto Nuovo",
+              "url": "https://it.wikipedia.org/wiki/Lazzaretto_Nuovo"
+            },
+            {
+              "id": "se-visentini-lazzaretto",
+              "title": "Antonio Visentini, Isolario Veneto, plate XIII, Isola del Lazzaretto Nuovo (1735–38), ETH Zürich 2014.373.17",
+              "url": "https://e-gs.ethz.ch/de/collection/item/55483/"
+            },
+            {
+              "id": "osm-islands-2026-12-11",
+              "title": "OpenStreetMap building outlines, 11 December 2026",
+              "url": "https://www.openstreetmap.org/copyright"
+            }
+          ],
+          "note": {
+            "en": "Quarantine began here in 1468. Low ranges evoke the enclosure, known from a later view. Their form and number in the earlier centuries are unknown. The Tezon Grande is a separate model from c. 1600.",
+            "it": "Il lazzaretto risale al 1468. Corpi bassi evocano il recinto noto da una veduta successiva. Forma e numero nei secoli precedenti sono ignoti. Il Tezon Grande ha un modello proprio dal 1600 circa."
+          },
+          "whole": true
+        },
+        {
+          "id": "cultivation",
+          "geometry": {"type":"MultiPolygon","coordinates":[[[[12.3966633,45.450811],[12.3964571,45.4507201],[12.3963969,45.4507894],[12.3966031,45.4508794],[12.3966633,45.450811]]],[[[12.3922881,45.4510621],[12.3920474,45.4510378],[12.392032,45.4511179],[12.3922727,45.4511422],[12.3922881,45.4510621]]],[[[12.4130026,45.4602313],[12.4128131,45.4601575],[12.4127567,45.4602286],[12.4129475,45.4603024],[12.4130026,45.4602313]]],[[[12.4182305,45.4651197],[12.4180679,45.4651917],[12.4181293,45.4652601],[12.4182919,45.465189],[12.4182305,45.4651197]]]]},
+          "storeys": 2,
+          "type": "casa",
+          "grades": {
+            "position": "D",
+            "footprint": "D",
+            "height": "D",
+            "roof": "D",
+            "appearance": "D",
+            "date": "D"
+          },
+          "sources": [
+            {
+              "id": "sant-erasmo-casa-rurale-monofamiliare-a-due-piani-sant-erasmo-scheda-crv-a-0001723",
+              "title": "Casa rurale monofamiliare a due piani, Sant'Erasmo (scheda CRV-A_0001723)",
+              "url": "https://beniculturali.regione.veneto.it/xway-front/application/crv/engine/crv.jsp?query=%28%5Bser_gen%5D%3D%22CRV-A_0001723%22%29&verbo=queryplain&view=%40completa"
+            },
+            {
+              "id": "sant-erasmo-casa-rurale-di-notevoli-dimensioni-via-dei-forti-23-a-sant-erasmo-scheda-crv-a-0001726",
+              "title": "Casa rurale di notevoli dimensioni, via dei Forti 23/A, Sant'Erasmo (scheda CRV-A_0001726)",
+              "url": "https://beniculturali.regione.veneto.it/xway-front/application/crv/engine/crv.jsp?query=%28%5Bser_gen%5D%3D%22CRV-A_0001726%22%29&verbo=queryplain&view=%40completa"
+            },
+            {
+              "id": "sant-erasmo-ca-milner-sant-erasmo-scheda-crv-a-0001738",
+              "title": "Ca' Milner, Sant'Erasmo (scheda CRV-A_0001738)",
+              "url": "https://beniculturali.regione.veneto.it/xway-front/application/crv/engine/crv.jsp?query=%28%5Bser_gen%5D%3D%22CRV-A_0001738%22%29&verbo=queryplain&view=%40completa"
+            },
+            {
+              "id": "se-wiki-santerasmo",
+              "title": "Wikipedia (it), Sant'Erasmo (Venezia)",
+              "url": "https://it.wikipedia.org/wiki/Sant'Erasmo_(Venezia)"
+            },
+            {
+              "id": "osm-islands-2026-12-11",
+              "title": "OpenStreetMap building outlines, 11 December 2026",
+              "url": "https://www.openstreetmap.org/copyright"
+            }
+          ],
+          "note": {
+            "en": "Scattered farmhouses evoke cultivation on Sant’Erasmo. The later rural buildings in the regional catalogue suggest the low farm type. The locations, number and continuity of these examples are conjectural, especially before the late seventeenth century.",
+            "it": "Case sparse evocano la coltivazione a Sant’Erasmo. Gli edifici rurali più tardi del catalogo regionale suggeriscono la tipologia della casa bassa. Posizioni, numero e continuità degli esempi sono ipotetici, soprattutto prima del tardo Seicento."
+          },
+          "whole": true
+        },
+        {
+          "id": "punta-vela",
+          "geometry": {"type":"MultiPolygon","coordinates":[[[[12.4254712,45.4719586],[12.425726,45.4718551],[12.4256492,45.4717615],[12.4253944,45.471865],[12.4254712,45.4719586]]]]},
+          "storeys": 2,
+          "type": "casa",
+          "grades": {
+            "position": "D",
+            "footprint": "D",
+            "height": "D",
+            "roof": "D",
+            "appearance": "D",
+            "date": "C"
+          },
+          "sources": [
+            {
+              "id": "sant-erasmo-ca-bianca-la-vela-sant-erasmo-scheda-crv-a-0001739",
+              "title": "Ca' Bianca La Vela, Sant'Erasmo (scheda CRV-A_0001739)",
+              "url": "https://beniculturali.regione.veneto.it/xway-front/application/crv/engine/crv.jsp?query=%28%5Bser_gen%5D%3D%22CRV-A_0001739%22%29&verbo=queryplain&view=%40completa"
+            },
+            {
+              "id": "osm-islands-2026-12-11",
+              "title": "OpenStreetMap building outlines, 11 December 2026",
+              "url": "https://www.openstreetmap.org/copyright"
+            }
+          ],
+          "note": {
+            "en": "The regional catalogue reports a house with a boathouse at Punta Vela on Gallo’s map of 1552. The house type follows the two levels in the catalogue. Its plan is conjectural.",
+            "it": "Il catalogo regionale segnala una casa con cavana a Punta Vela nella carta di Gallo del 1552. La tipologia segue i due piani del catalogo. La pianta è ipotetica."
+          },
+          "whole": true
+        },
+        {
+          "id": "boarie",
+          "geometry": {"type":"MultiPolygon","coordinates":[[[[12.3918899,45.4489748],[12.3915557,45.4490648],[12.3916108,45.4491656],[12.3919449,45.4490756],[12.3918899,45.4489748]]],[[[12.3920192,45.4492556],[12.3920704,45.4493483],[12.3923803,45.4492646],[12.3923303,45.4491719],[12.3920192,45.4492556]]],[[[12.3938118,45.4511206],[12.3937183,45.4511818],[12.3939283,45.4513393],[12.3940218,45.4512781],[12.3938118,45.4511206]]],[[[12.3943739,45.4513681],[12.394251,45.4512763],[12.3941665,45.4513312],[12.3942894,45.4514239],[12.3943739,45.4513681]]],[[[12.419904,45.4657768],[12.4198515,45.4658497],[12.4200563,45.4659226],[12.4201088,45.4658506],[12.419904,45.4657768]]],[[[12.4203752,45.4658713],[12.4203227,45.4659433],[12.4205045,45.466009],[12.420557,45.465937],[12.4203752,45.4658713]]]]},
+          "storeys": 2,
+          "type": "casa",
+          "grades": {
+            "position": "D",
+            "footprint": "D",
+            "height": "D",
+            "roof": "D",
+            "appearance": "D",
+            "date": "C"
+          },
+          "sources": [
+            {
+              "id": "sant-erasmo-casa-rurale-monofamiliare-a-due-piani-sant-erasmo-scheda-crv-a-0001723",
+              "title": "Casa rurale monofamiliare a due piani, Sant'Erasmo (scheda CRV-A_0001723)",
+              "url": "https://beniculturali.regione.veneto.it/xway-front/application/crv/engine/crv.jsp?query=%28%5Bser_gen%5D%3D%22CRV-A_0001723%22%29&verbo=queryplain&view=%40completa"
+            },
+            {
+              "id": "sant-erasmo-casa-rurale-di-notevoli-dimensioni-via-dei-forti-23-a-sant-erasmo-scheda-crv-a-0001726",
+              "title": "Casa rurale di notevoli dimensioni, via dei Forti 23/A, Sant'Erasmo (scheda CRV-A_0001726)",
+              "url": "https://beniculturali.regione.veneto.it/xway-front/application/crv/engine/crv.jsp?query=%28%5Bser_gen%5D%3D%22CRV-A_0001726%22%29&verbo=queryplain&view=%40completa"
+            },
+            {
+              "id": "sant-erasmo-ca-milner-sant-erasmo-scheda-crv-a-0001738",
+              "title": "Ca' Milner, Sant'Erasmo (scheda CRV-A_0001738)",
+              "url": "https://beniculturali.regione.veneto.it/xway-front/application/crv/engine/crv.jsp?query=%28%5Bser_gen%5D%3D%22CRV-A_0001738%22%29&verbo=queryplain&view=%40completa"
+            },
+            {
+              "id": "osm-islands-2026-12-11",
+              "title": "OpenStreetMap building outlines, 11 December 2026",
+              "url": "https://www.openstreetmap.org/copyright"
+            }
+          ],
+          "note": {
+            "en": "The regional records describe groups at the west and east ends by 1691 and on later drawings. These examples suggest working farms. Their positions and survival are inferred.",
+            "it": "Le schede regionali descrivono gruppi alle estremità occidentale e orientale entro il 1691 e in disegni successivi. Gli esempi suggeriscono aziende agricole. Posizioni e permanenza sono dedotte."
+          },
+          "whole": true
+        }
+      ]
     },
     "1846": {
       "surfaces": [
@@ -636,6 +1004,27 @@
             "appearance": "C",
             "date": "D"
           }
+        },
+        {
+          "id": "cultivated-ground",
+          "kind": "garden",
+          "label": {
+            "en": "Cultivated ground on Sant’Erasmo",
+            "it": "Terreni coltivati a Sant’Erasmo"
+          },
+          "note": {
+            "en": "The regional catalogue reports a vineyard at Punta Vela in 1552 and fields behind the dunes by 1691. Green suggests cultivation near the farms. Its extent and persistence are estimates.",
+            "it": "Il catalogo regionale segnala una vigna a Punta Vela nel 1552 e campi dietro le dune entro il 1691. Il verde suggerisce colture presso le case rurali. Estensione e persistenza sono ipotetiche."
+          },
+          "grades": {
+            "position": "D",
+            "footprint": "D",
+            "height": "N",
+            "roof": "N",
+            "appearance": "D",
+            "date": "C"
+          },
+          "geometry": {"type":"MultiPolygon","coordinates":[[[[12.3951434,45.4484221],[12.3947324,45.4480216],[12.3929398,45.4475527],[12.3928796,45.4477561],[12.393621,45.4484284],[12.3938822,45.4485869],[12.3944661,45.4486868],[12.3952241,45.4487282],[12.3951434,45.4484221]]],[[[12.3923201,45.4491278],[12.3925019,45.449171],[12.3927273,45.4483969],[12.3924008,45.4480684],[12.3923636,45.4480558],[12.3922753,45.4482826],[12.391936,45.4480882],[12.3919193,45.4483249],[12.3918617,45.4483483],[12.3917887,45.447937],[12.3915339,45.4483501],[12.3916108,45.4484293],[12.3914763,45.4484437],[12.3911729,45.4489352],[12.3912151,45.4490531],[12.3914379,45.449153],[12.3915211,45.449027],[12.3918976,45.4489298],[12.3920064,45.4490639],[12.3919936,45.4492142],[12.3923201,45.4491278]]],[[[12.3915173,45.449739],[12.3904917,45.4492889],[12.3898681,45.45027],[12.390201,45.4502718],[12.3907183,45.449811],[12.3909104,45.4497804],[12.3910781,45.4498263],[12.3915173,45.449739]]],[[[12.3951498,45.450027],[12.3954686,45.4500738],[12.3957375,45.4494293],[12.3954289,45.449234],[12.3952983,45.4491998],[12.394023,45.4491062],[12.3939373,45.4494311],[12.3945839,45.4495644],[12.3947324,45.4496796],[12.3945275,45.450441],[12.3949001,45.4504869],[12.3947093,45.4501881],[12.3950589,45.4500225],[12.3952612,45.4494446],[12.3953419,45.4494662],[12.3951498,45.450027]]],[[[12.3892061,45.4497534],[12.3889424,45.4500594],[12.3891114,45.4502232],[12.3897746,45.4502628],[12.3899475,45.4499874],[12.3897529,45.4498605],[12.390064,45.4498002],[12.3901255,45.449703],[12.3895608,45.449568],[12.3892061,45.4497534]]],[[[12.3975621,45.4501422],[12.3978041,45.4501899],[12.397991,45.4503087],[12.3979846,45.4506256],[12.3980922,45.4506634],[12.3984443,45.450171],[12.3976428,45.4499307],[12.3975621,45.4501422]]],[[[12.3935928,45.4504869],[12.3929693,45.4503816],[12.3923585,45.4500945],[12.3922881,45.450333],[12.3930141,45.4503969],[12.3932907,45.4506706],[12.3933073,45.4511782],[12.3934904,45.4511845],[12.3935928,45.4504869]]],[[[12.3914213,45.4511296],[12.3914174,45.4507507],[12.3905544,45.4507534],[12.3906133,45.4512133],[12.3907644,45.4511557],[12.3914213,45.4511296]]],[[[12.3958028,45.4515995],[12.3960359,45.4512511],[12.3961729,45.4511935],[12.3963547,45.4512043],[12.3964866,45.4512628],[12.3965608,45.4513618],[12.3964942,45.4516985],[12.3969052,45.451477],[12.3971216,45.4515014],[12.3972484,45.4515995],[12.397251,45.4517462],[12.3967529,45.452532],[12.3972087,45.4527183],[12.3975455,45.4523051],[12.3973035,45.452189],[12.3972151,45.4519703],[12.397452,45.4518758],[12.3976082,45.451865],[12.3984725,45.4521377],[12.3988809,45.4514635],[12.3981575,45.4512736],[12.398009,45.4511845],[12.397032,45.4509694],[12.3968822,45.4510252],[12.3966825,45.4510189],[12.3963291,45.4508047],[12.3958668,45.4506904],[12.3944917,45.4504995],[12.3942497,45.450586],[12.3936812,45.4505014],[12.3935864,45.4511395],[12.3938323,45.4510783],[12.3941191,45.4512853],[12.3942714,45.451234],[12.3944379,45.4513654],[12.3942932,45.4514689],[12.3940627,45.4513186],[12.3939078,45.4513816],[12.3935851,45.4511485],[12.3935198,45.4516004],[12.3944981,45.45191],[12.3948425,45.4514023],[12.3950179,45.4512835],[12.3952318,45.4512574],[12.3955775,45.4513555],[12.3958028,45.4515995]]],[[[12.3941677,45.4526679],[12.3941959,45.4524239],[12.3942817,45.4522556],[12.3934507,45.4520522],[12.3933624,45.4526976],[12.3941677,45.4526679]]],[[[12.3919539,45.4518533],[12.3918028,45.4518506],[12.3915903,45.4520621],[12.3912932,45.4520936],[12.3915915,45.4527201],[12.3917017,45.4531242],[12.3920909,45.4529604],[12.3921729,45.4528587],[12.3920064,45.4526976],[12.3919539,45.4518533]]],[[[12.3932727,45.4527084],[12.393306,45.4523816],[12.3929437,45.4524068],[12.3926274,45.4522565],[12.3926492,45.4526292],[12.3925775,45.4528236],[12.3932727,45.4527084]]],[[[12.3948707,45.4526697],[12.3947708,45.4528902],[12.3956402,45.4532331],[12.3957887,45.4531773],[12.3954686,45.452928],[12.3954238,45.4528065],[12.3954776,45.4526733],[12.394863,45.4524275],[12.3948707,45.4526697]]],[[[12.3926953,45.453207],[12.3929962,45.4533384],[12.3931716,45.4530693],[12.3930461,45.4528101],[12.3926825,45.4528713],[12.3926953,45.453207]]],[[[12.3952983,45.4531701],[12.3947106,45.4529388],[12.3944328,45.4531971],[12.3938771,45.4534581],[12.3949731,45.4534833],[12.3952983,45.4531701]]],[[[12.4120128,45.460387],[12.4125813,45.4597966],[12.4120691,45.4600387],[12.4116504,45.4600279],[12.4114699,45.4601089],[12.4120128,45.460387]]],[[[12.4120333,45.4599784],[12.4130717,45.4593087],[12.4131562,45.4591476],[12.4134174,45.4590729],[12.4135262,45.4589217],[12.4138143,45.4588092],[12.4135813,45.4586427],[12.4135391,45.4584923],[12.4128399,45.4581197],[12.4121127,45.458802],[12.4123239,45.4590198],[12.4123009,45.4591341],[12.4122036,45.4592196],[12.4120538,45.4592691],[12.4118707,45.4592439],[12.4114917,45.4589424],[12.4113201,45.4591161],[12.4118259,45.4594833],[12.4119475,45.459658],[12.4122548,45.4593753],[12.412315,45.4593915],[12.4117222,45.4599694],[12.4120333,45.4599784]]],[[[12.4154264,45.4597156],[12.4151383,45.4595122],[12.4151511,45.4592961],[12.4155378,45.4591845],[12.4152638,45.4590252],[12.415169,45.4590756],[12.4151344,45.4592592],[12.4148079,45.4593384],[12.4146556,45.4592988],[12.4144469,45.4591521],[12.4133726,45.4599316],[12.41337,45.460045],[12.4132958,45.460135],[12.4130743,45.4602331],[12.4129821,45.4603402],[12.4128335,45.4603276],[12.4126184,45.4606076],[12.4128988,45.4607516],[12.4136389,45.4614833],[12.4140487,45.4612601],[12.4159117,45.4599433],[12.4158015,45.4596778],[12.4155787,45.4597273],[12.4154264,45.4597156]],[[12.4138271,45.4609217],[12.4133316,45.4607561],[12.4132804,45.4606049],[12.4133393,45.4604203],[12.4134456,45.460315],[12.4137119,45.4602727],[12.4146978,45.4596382],[12.4149629,45.45964],[12.4150973,45.4596787],[12.4151408,45.4598731],[12.4150435,45.4599874],[12.4141613,45.460577],[12.414201,45.4607525],[12.4140602,45.4608875],[12.4138271,45.4609217]]],[[[12.4149462,45.4617894],[12.4155903,45.4613141],[12.4158771,45.4605707],[12.4141344,45.4618389],[12.4138694,45.4619289],[12.4140832,45.4621971],[12.4143572,45.462126],[12.4145531,45.4620045],[12.4146415,45.4618533],[12.4147772,45.461793],[12.4149462,45.4617894]]],[[[12.4175134,45.4637093],[12.417201,45.4638632],[12.41758,45.4640945],[12.4184059,45.4635248],[12.4190282,45.463153],[12.4180883,45.4630126],[12.4175378,45.4634932],[12.4175685,45.4636031],[12.4175134,45.4637093]]],[[[12.4196402,45.4633627],[12.4180448,45.4643645],[12.4182727,45.4648929],[12.4184763,45.464676],[12.4186172,45.4646247],[12.4187618,45.4646283],[12.4200371,45.4637003],[12.4196402,45.4633627]]],[[[12.420886,45.4655545],[12.4214251,45.4649775],[12.4216248,45.4648497],[12.4206376,45.4639496],[12.4193227,45.4649352],[12.4194661,45.4650306],[12.4199565,45.4651233],[12.4206364,45.4655536],[12.4207529,45.4654941],[12.420886,45.4655545]]],[[[12.4200512,45.4659676],[12.4198067,45.4658821],[12.4197939,45.465829],[12.4199334,45.4656841],[12.4196338,45.4654995],[12.4191831,45.465541],[12.4184686,45.4652997],[12.4184174,45.465432],[12.4183035,45.4655149],[12.4179475,45.4656058],[12.4176901,45.4655653],[12.4173086,45.4657849],[12.4169347,45.4658947],[12.4169424,45.4660909],[12.4167913,45.4662376],[12.4185352,45.4670324],[12.4193303,45.467495],[12.4205467,45.4664509],[12.420516,45.4660639],[12.4201972,45.4659028],[12.4200512,45.4659676]]],[[[12.423493,45.4660576],[12.4230794,45.4655959],[12.4229065,45.4657948],[12.4226364,45.4658605],[12.4224738,45.4657975],[12.4220423,45.4654212],[12.4218758,45.4654779],[12.4214609,45.4658848],[12.4215237,45.4659802],[12.4212522,45.4661242],[12.4222458,45.466766],[12.4222932,45.4668911],[12.4222292,45.4670639],[12.4226184,45.4674113],[12.4232343,45.4669019],[12.423493,45.4660576]]],[[[12.4258182,45.470505],[12.4258374,45.4706517],[12.4255224,45.4708992],[12.4268873,45.4709622],[12.4269206,45.4708137],[12.427023,45.4707129],[12.4272919,45.4706544],[12.4278233,45.4704005],[12.4275173,45.4701854],[12.4273086,45.4701908],[12.4270602,45.4702799],[12.426872,45.4702592],[12.4267554,45.4701746],[12.4265877,45.4698227],[12.4256492,45.4696463],[12.4250986,45.4697498],[12.4249898,45.4699019],[12.4253611,45.469991],[12.425589,45.4699757],[12.4257657,45.47009],[12.425781,45.4702043],[12.4256607,45.4703906],[12.4258182,45.470505]]],[[[12.4246248,45.4712439],[12.4248681,45.4711035],[12.4247093,45.4704716],[12.424507,45.4709037],[12.4243444,45.471081],[12.4246248,45.4712439]]],[[[12.4228323,45.4711296],[12.4228873,45.4717957],[12.4235519,45.4713402],[12.4237081,45.4710846],[12.4239552,45.4710099],[12.4239078,45.4707579],[12.4228323,45.4711296]]],[[[12.4270512,45.4719397],[12.4270768,45.4721422],[12.4273316,45.472387],[12.4274738,45.4721872],[12.4277017,45.4720972],[12.4278656,45.4709028],[12.4274494,45.4710828],[12.4272049,45.4710999],[12.4269834,45.4710558],[12.4268937,45.4712907],[12.4267132,45.4713672],[12.4268054,45.471505],[12.4270538,45.4715095],[12.4271319,45.4717174],[12.4270512,45.4719397]]],[[[12.428735,45.4718551],[12.4284776,45.4711782],[12.4282663,45.4722889],[12.4286184,45.4721593],[12.428735,45.4718551]]],[[[12.4272689,45.472432],[12.4269898,45.4721575],[12.4270102,45.4716139],[12.4267452,45.4715527],[12.4266082,45.4713501],[12.4253841,45.471324],[12.4251024,45.4715149],[12.4251639,45.4716976],[12.4254494,45.4717912],[12.4256402,45.4717165],[12.4257516,45.4717912],[12.4261575,45.4717399],[12.4261396,45.4717804],[12.4258067,45.4718452],[12.4253854,45.4720396],[12.4256044,45.4722889],[12.4261204,45.4725383],[12.4261421,45.4727714],[12.4265327,45.472703],[12.426589,45.4726463],[12.4272689,45.472432]],[[12.426073,45.4718848],[12.426347,45.4719694],[12.426356,45.4720684],[12.4260883,45.4721521],[12.425991,45.4721395],[12.4259437,45.4720423],[12.426073,45.4718848]]],[[[12.4250666,45.4718497],[12.4242497,45.4722241],[12.4243803,45.4725023],[12.4241959,45.4731566],[12.4242625,45.4732241],[12.4260525,45.472793],[12.4260551,45.4726112],[12.4258988,45.4726067],[12.4258246,45.472514],[12.4254238,45.4723339],[12.4250666,45.4718497]]]]}
         }
       ],
       "landmarks": {
@@ -747,12 +1136,157 @@
           "id": "se-osm-certosa-mud-flat",
           "title": "OpenStreetMap, La Certosa, mud flat, way 694043791 v7",
           "url": "https://www.openstreetmap.org/way/694043791"
+        },
+        {
+          "id": "sant-erasmo-ca-bianca-la-vela-sant-erasmo-scheda-crv-a-0001739",
+          "title": "Ca' Bianca La Vela, Sant'Erasmo (scheda CRV-A_0001739)",
+          "url": "https://beniculturali.regione.veneto.it/xway-front/application/crv/engine/crv.jsp?query=%28%5Bser_gen%5D%3D%22CRV-A_0001739%22%29&verbo=queryplain&view=%40completa"
+        },
+        {
+          "id": "osm-islands-2026-12-11",
+          "title": "OpenStreetMap building outlines, 11 December 2026",
+          "url": "https://www.openstreetmap.org/copyright"
+        },
+        {
+          "id": "sant-erasmo-casa-rurale-monofamiliare-a-due-piani-sant-erasmo-scheda-crv-a-0001723",
+          "title": "Casa rurale monofamiliare a due piani, Sant'Erasmo (scheda CRV-A_0001723)",
+          "url": "https://beniculturali.regione.veneto.it/xway-front/application/crv/engine/crv.jsp?query=%28%5Bser_gen%5D%3D%22CRV-A_0001723%22%29&verbo=queryplain&view=%40completa"
+        },
+        {
+          "id": "sant-erasmo-casa-rurale-di-notevoli-dimensioni-via-dei-forti-23-a-sant-erasmo-scheda-crv-a-0001726",
+          "title": "Casa rurale di notevoli dimensioni, via dei Forti 23/A, Sant'Erasmo (scheda CRV-A_0001726)",
+          "url": "https://beniculturali.regione.veneto.it/xway-front/application/crv/engine/crv.jsp?query=%28%5Bser_gen%5D%3D%22CRV-A_0001726%22%29&verbo=queryplain&view=%40completa"
+        },
+        {
+          "id": "sant-erasmo-ca-milner-sant-erasmo-scheda-crv-a-0001738",
+          "title": "Ca' Milner, Sant'Erasmo (scheda CRV-A_0001738)",
+          "url": "https://beniculturali.regione.veneto.it/xway-front/application/crv/engine/crv.jsp?query=%28%5Bser_gen%5D%3D%22CRV-A_0001738%22%29&verbo=queryplain&view=%40completa"
         }
       ],
       "note": {
-        "en": "The cadastre’s island sheets of the 1840s are the survey for this edition, but nothing read on them may enter the bake until the archive’s clearance covers them, so the edition rests on open sources. The Tezon Grande, the Torre Massimiliana (1843–44) and the Ridotto Nuovo’s casemate (1832–33) are drawn as their own models, graded each on its sources. The Certosa, handed to the military in 1810 and then demolished at a date no open source fixes, is held; so are the lost works, churches and farms, which no open source locates. Denaix’s sheet 29 (1809–1811) is a presence check only. No ordinary building is drawn: no open source of this edition ties a farm, house or work to a present outline, so every outline is held, and the ordinary fabric is graded D. The seaward shore is today’s, a D placeholder: the inlet maps of 1878 and 1897–1901 that show it cannot be reused. The jetties, outside this area’s ground, are held. ",
-        "it": "I fogli insulari del catasto degli anni Quaranta dell’Ottocento sono il rilievo di questa edizione, ma nulla di quanto vi si legge può entrare nell’elaborazione finché l’autorizzazione dell’archivio non li copre, perciò l’edizione poggia su fonti aperte. Il Tezon Grande, la Torre Massimiliana (1843–44) e la casamatta del Ridotto Nuovo (1832–33) sono disegnati come modelli propri, ciascuno con i gradi delle sue fonti. La Certosa, consegnata al militare nel 1810 e poi demolita in una data che nessuna fonte aperta fissa, resta in sospeso; così le opere, le chiese e i poderi scomparsi, che nessuna fonte aperta localizza. Il foglio 29 di Denaix (1809–1811) vale solo come verifica di presenza. Nessun edificio ordinario è disegnato: nessuna fonte aperta di questa edizione lega un podere, una casa o un’opera a una sagoma odierna, perciò ogni sagoma resta in sospeso e il tessuto ordinario ha grado D. La riva verso mare è quella odierna, un segnaposto D: le mappe della bocca del 1878 e del 1897–1901 che la mostrano non si possono riusare. Le dighe, fuori dal suolo di quest’area, restano in sospeso. "
-      }
+        "en": "The cadastre’s island sheets of the 1840s are the survey for this edition, but nothing read on them may enter the bake until the archive’s clearance covers them, so the edition rests on open sources. The Tezon Grande, the Torre Massimiliana (1843–44) and the Ridotto Nuovo’s casemate (1832–33) are drawn as their own models, graded each on its sources. The Certosa, handed to the military in 1810 and then demolished at a date no open source fixes, is held; so are the lost works, churches and farms, which no open source locates. Denaix’s sheet 29 (1809–1811) is a presence check only. Scattered farms illustrate cultivation. The placement and dimensions of the ordinary ranges are conjectural (D). No individual farm outline is carried back. The seaward shore is today’s, a D placeholder: the inlet maps of 1878 and 1897–1901 that show it cannot be reused. The jetties, outside this area’s ground, are held. ",
+        "it": "I fogli insulari del catasto degli anni Quaranta dell’Ottocento sono il rilievo di questa edizione, ma nulla di quanto vi si legge può entrare nell’elaborazione finché l’autorizzazione dell’archivio non li copre, perciò l’edizione poggia su fonti aperte. Il Tezon Grande, la Torre Massimiliana (1843–44) e la casamatta del Ridotto Nuovo (1832–33) sono disegnati come modelli propri, ciascuno con i gradi delle sue fonti. La Certosa, consegnata al militare nel 1810 e poi demolita in una data che nessuna fonte aperta fissa, resta in sospeso; così le opere, le chiese e i poderi scomparsi, che nessuna fonte aperta localizza. Il foglio 29 di Denaix (1809–1811) vale solo come verifica di presenza. Case sparse illustrano la coltivazione. Posizione e dimensioni dei corpi ordinari sono ipotetiche (D). Non è riportata a ritroso la sagoma di alcun podere. La riva verso mare è quella odierna, un segnaposto D: le mappe della bocca del 1878 e del 1897–1901 che la mostrano non si possono riusare. Le dighe, fuori dal suolo di quest’area, restano in sospeso. "
+      },
+      "blockGroups": [
+        {
+          "id": "cultivation",
+          "geometry": {"type":"MultiPolygon","coordinates":[[[[12.3966633,45.450811],[12.3964571,45.4507201],[12.3963969,45.4507894],[12.3966031,45.4508794],[12.3966633,45.450811]]],[[[12.3922881,45.4510621],[12.3920474,45.4510378],[12.392032,45.4511179],[12.3922727,45.4511422],[12.3922881,45.4510621]]],[[[12.4130026,45.4602313],[12.4128131,45.4601575],[12.4127567,45.4602286],[12.4129475,45.4603024],[12.4130026,45.4602313]]],[[[12.4182305,45.4651197],[12.4180679,45.4651917],[12.4181293,45.4652601],[12.4182919,45.465189],[12.4182305,45.4651197]]]]},
+          "storeys": 2,
+          "type": "casa",
+          "grades": {
+            "position": "D",
+            "footprint": "D",
+            "height": "D",
+            "roof": "D",
+            "appearance": "D",
+            "date": "D"
+          },
+          "sources": [
+            {
+              "id": "sant-erasmo-casa-rurale-monofamiliare-a-due-piani-sant-erasmo-scheda-crv-a-0001723",
+              "title": "Casa rurale monofamiliare a due piani, Sant'Erasmo (scheda CRV-A_0001723)",
+              "url": "https://beniculturali.regione.veneto.it/xway-front/application/crv/engine/crv.jsp?query=%28%5Bser_gen%5D%3D%22CRV-A_0001723%22%29&verbo=queryplain&view=%40completa"
+            },
+            {
+              "id": "sant-erasmo-casa-rurale-di-notevoli-dimensioni-via-dei-forti-23-a-sant-erasmo-scheda-crv-a-0001726",
+              "title": "Casa rurale di notevoli dimensioni, via dei Forti 23/A, Sant'Erasmo (scheda CRV-A_0001726)",
+              "url": "https://beniculturali.regione.veneto.it/xway-front/application/crv/engine/crv.jsp?query=%28%5Bser_gen%5D%3D%22CRV-A_0001726%22%29&verbo=queryplain&view=%40completa"
+            },
+            {
+              "id": "sant-erasmo-ca-milner-sant-erasmo-scheda-crv-a-0001738",
+              "title": "Ca' Milner, Sant'Erasmo (scheda CRV-A_0001738)",
+              "url": "https://beniculturali.regione.veneto.it/xway-front/application/crv/engine/crv.jsp?query=%28%5Bser_gen%5D%3D%22CRV-A_0001738%22%29&verbo=queryplain&view=%40completa"
+            },
+            {
+              "id": "se-wiki-santerasmo",
+              "title": "Wikipedia (it), Sant'Erasmo (Venezia)",
+              "url": "https://it.wikipedia.org/wiki/Sant'Erasmo_(Venezia)"
+            },
+            {
+              "id": "osm-islands-2026-12-11",
+              "title": "OpenStreetMap building outlines, 11 December 2026",
+              "url": "https://www.openstreetmap.org/copyright"
+            }
+          ],
+          "note": {
+            "en": "Scattered farmhouses evoke cultivation on Sant’Erasmo. The later rural buildings in the regional catalogue suggest the low farm type. The locations, number and continuity of these examples are conjectural, especially before the late seventeenth century.",
+            "it": "Case sparse evocano la coltivazione a Sant’Erasmo. Gli edifici rurali più tardi del catalogo regionale suggeriscono la tipologia della casa bassa. Posizioni, numero e continuità degli esempi sono ipotetici, soprattutto prima del tardo Seicento."
+          },
+          "whole": true
+        },
+        {
+          "id": "punta-vela",
+          "geometry": {"type":"MultiPolygon","coordinates":[[[[12.4254712,45.4719586],[12.425726,45.4718551],[12.4256492,45.4717615],[12.4253944,45.471865],[12.4254712,45.4719586]]]]},
+          "storeys": 2,
+          "type": "casa",
+          "grades": {
+            "position": "D",
+            "footprint": "D",
+            "height": "D",
+            "roof": "D",
+            "appearance": "D",
+            "date": "C"
+          },
+          "sources": [
+            {
+              "id": "sant-erasmo-ca-bianca-la-vela-sant-erasmo-scheda-crv-a-0001739",
+              "title": "Ca' Bianca La Vela, Sant'Erasmo (scheda CRV-A_0001739)",
+              "url": "https://beniculturali.regione.veneto.it/xway-front/application/crv/engine/crv.jsp?query=%28%5Bser_gen%5D%3D%22CRV-A_0001739%22%29&verbo=queryplain&view=%40completa"
+            },
+            {
+              "id": "osm-islands-2026-12-11",
+              "title": "OpenStreetMap building outlines, 11 December 2026",
+              "url": "https://www.openstreetmap.org/copyright"
+            }
+          ],
+          "note": {
+            "en": "The regional catalogue reports a house with a boathouse at Punta Vela on Gallo’s map of 1552. The house type follows the two levels in the catalogue. Its plan is conjectural.",
+            "it": "Il catalogo regionale segnala una casa con cavana a Punta Vela nella carta di Gallo del 1552. La tipologia segue i due piani del catalogo. La pianta è ipotetica."
+          },
+          "whole": true
+        },
+        {
+          "id": "boarie",
+          "geometry": {"type":"MultiPolygon","coordinates":[[[[12.3918899,45.4489748],[12.3915557,45.4490648],[12.3916108,45.4491656],[12.3919449,45.4490756],[12.3918899,45.4489748]]],[[[12.3920192,45.4492556],[12.3920704,45.4493483],[12.3923803,45.4492646],[12.3923303,45.4491719],[12.3920192,45.4492556]]],[[[12.3938118,45.4511206],[12.3937183,45.4511818],[12.3939283,45.4513393],[12.3940218,45.4512781],[12.3938118,45.4511206]]],[[[12.3943739,45.4513681],[12.394251,45.4512763],[12.3941665,45.4513312],[12.3942894,45.4514239],[12.3943739,45.4513681]]],[[[12.419904,45.4657768],[12.4198515,45.4658497],[12.4200563,45.4659226],[12.4201088,45.4658506],[12.419904,45.4657768]]],[[[12.4203752,45.4658713],[12.4203227,45.4659433],[12.4205045,45.466009],[12.420557,45.465937],[12.4203752,45.4658713]]]]},
+          "storeys": 2,
+          "type": "casa",
+          "grades": {
+            "position": "D",
+            "footprint": "D",
+            "height": "D",
+            "roof": "D",
+            "appearance": "D",
+            "date": "C"
+          },
+          "sources": [
+            {
+              "id": "sant-erasmo-casa-rurale-monofamiliare-a-due-piani-sant-erasmo-scheda-crv-a-0001723",
+              "title": "Casa rurale monofamiliare a due piani, Sant'Erasmo (scheda CRV-A_0001723)",
+              "url": "https://beniculturali.regione.veneto.it/xway-front/application/crv/engine/crv.jsp?query=%28%5Bser_gen%5D%3D%22CRV-A_0001723%22%29&verbo=queryplain&view=%40completa"
+            },
+            {
+              "id": "sant-erasmo-casa-rurale-di-notevoli-dimensioni-via-dei-forti-23-a-sant-erasmo-scheda-crv-a-0001726",
+              "title": "Casa rurale di notevoli dimensioni, via dei Forti 23/A, Sant'Erasmo (scheda CRV-A_0001726)",
+              "url": "https://beniculturali.regione.veneto.it/xway-front/application/crv/engine/crv.jsp?query=%28%5Bser_gen%5D%3D%22CRV-A_0001726%22%29&verbo=queryplain&view=%40completa"
+            },
+            {
+              "id": "sant-erasmo-ca-milner-sant-erasmo-scheda-crv-a-0001738",
+              "title": "Ca' Milner, Sant'Erasmo (scheda CRV-A_0001738)",
+              "url": "https://beniculturali.regione.veneto.it/xway-front/application/crv/engine/crv.jsp?query=%28%5Bser_gen%5D%3D%22CRV-A_0001738%22%29&verbo=queryplain&view=%40completa"
+            },
+            {
+              "id": "osm-islands-2026-12-11",
+              "title": "OpenStreetMap building outlines, 11 December 2026",
+              "url": "https://www.openstreetmap.org/copyright"
+            }
+          ],
+          "note": {
+            "en": "The regional records describe groups at the west and east ends by 1691 and on later drawings. These examples suggest working farms. Their positions and survival are inferred.",
+            "it": "Le schede regionali descrivono gruppi alle estremità occidentale e orientale entro il 1691 e in disegni successivi. Gli esempi suggeriscono aziende agricole. Posizioni e permanenza sono dedotte."
+          },
+          "whole": true
+        }
+      ]
     },
     "c1863": {
       "surfaces": [
@@ -839,6 +1373,27 @@
             "appearance": "C",
             "date": "D"
           }
+        },
+        {
+          "id": "cultivated-ground",
+          "kind": "garden",
+          "label": {
+            "en": "Cultivated ground on Sant’Erasmo",
+            "it": "Terreni coltivati a Sant’Erasmo"
+          },
+          "note": {
+            "en": "The regional catalogue reports a vineyard at Punta Vela in 1552 and fields behind the dunes by 1691. Green suggests cultivation near the farms. Its extent and persistence are estimates.",
+            "it": "Il catalogo regionale segnala una vigna a Punta Vela nel 1552 e campi dietro le dune entro il 1691. Il verde suggerisce colture presso le case rurali. Estensione e persistenza sono ipotetiche."
+          },
+          "grades": {
+            "position": "D",
+            "footprint": "D",
+            "height": "N",
+            "roof": "N",
+            "appearance": "D",
+            "date": "C"
+          },
+          "geometry": {"type":"MultiPolygon","coordinates":[[[[12.3951434,45.4484221],[12.3947324,45.4480216],[12.3929398,45.4475527],[12.3928796,45.4477561],[12.393621,45.4484284],[12.3938822,45.4485869],[12.3944661,45.4486868],[12.3952241,45.4487282],[12.3951434,45.4484221]]],[[[12.3923201,45.4491278],[12.3925019,45.449171],[12.3927273,45.4483969],[12.3924008,45.4480684],[12.3923636,45.4480558],[12.3922753,45.4482826],[12.391936,45.4480882],[12.3919193,45.4483249],[12.3918617,45.4483483],[12.3917887,45.447937],[12.3915339,45.4483501],[12.3916108,45.4484293],[12.3914763,45.4484437],[12.3911729,45.4489352],[12.3912151,45.4490531],[12.3914379,45.449153],[12.3915211,45.449027],[12.3918976,45.4489298],[12.3920064,45.4490639],[12.3919936,45.4492142],[12.3923201,45.4491278]]],[[[12.3915173,45.449739],[12.3904917,45.4492889],[12.3898681,45.45027],[12.390201,45.4502718],[12.3907183,45.449811],[12.3909104,45.4497804],[12.3910781,45.4498263],[12.3915173,45.449739]]],[[[12.3951498,45.450027],[12.3954686,45.4500738],[12.3957375,45.4494293],[12.3954289,45.449234],[12.3952983,45.4491998],[12.394023,45.4491062],[12.3939373,45.4494311],[12.3945839,45.4495644],[12.3947324,45.4496796],[12.3945275,45.450441],[12.3949001,45.4504869],[12.3947093,45.4501881],[12.3950589,45.4500225],[12.3952612,45.4494446],[12.3953419,45.4494662],[12.3951498,45.450027]]],[[[12.3892061,45.4497534],[12.3889424,45.4500594],[12.3891114,45.4502232],[12.3897746,45.4502628],[12.3899475,45.4499874],[12.3897529,45.4498605],[12.390064,45.4498002],[12.3901255,45.449703],[12.3895608,45.449568],[12.3892061,45.4497534]]],[[[12.3975621,45.4501422],[12.3978041,45.4501899],[12.397991,45.4503087],[12.3979846,45.4506256],[12.3980922,45.4506634],[12.3984443,45.450171],[12.3976428,45.4499307],[12.3975621,45.4501422]]],[[[12.3935928,45.4504869],[12.3929693,45.4503816],[12.3923585,45.4500945],[12.3922881,45.450333],[12.3930141,45.4503969],[12.3932907,45.4506706],[12.3933073,45.4511782],[12.3934904,45.4511845],[12.3935928,45.4504869]]],[[[12.3914213,45.4511296],[12.3914174,45.4507507],[12.3905544,45.4507534],[12.3906133,45.4512133],[12.3907644,45.4511557],[12.3914213,45.4511296]]],[[[12.3958028,45.4515995],[12.3960359,45.4512511],[12.3961729,45.4511935],[12.3963547,45.4512043],[12.3964866,45.4512628],[12.3965608,45.4513618],[12.3964942,45.4516985],[12.3969052,45.451477],[12.3971216,45.4515014],[12.3972484,45.4515995],[12.397251,45.4517462],[12.3967529,45.452532],[12.3972087,45.4527183],[12.3975455,45.4523051],[12.3973035,45.452189],[12.3972151,45.4519703],[12.397452,45.4518758],[12.3976082,45.451865],[12.3984725,45.4521377],[12.3988809,45.4514635],[12.3981575,45.4512736],[12.398009,45.4511845],[12.397032,45.4509694],[12.3968822,45.4510252],[12.3966825,45.4510189],[12.3963291,45.4508047],[12.3958668,45.4506904],[12.3944917,45.4504995],[12.3942497,45.450586],[12.3936812,45.4505014],[12.3935864,45.4511395],[12.3938323,45.4510783],[12.3941191,45.4512853],[12.3942714,45.451234],[12.3944379,45.4513654],[12.3942932,45.4514689],[12.3940627,45.4513186],[12.3939078,45.4513816],[12.3935851,45.4511485],[12.3935198,45.4516004],[12.3944981,45.45191],[12.3948425,45.4514023],[12.3950179,45.4512835],[12.3952318,45.4512574],[12.3955775,45.4513555],[12.3958028,45.4515995]]],[[[12.3941677,45.4526679],[12.3941959,45.4524239],[12.3942817,45.4522556],[12.3934507,45.4520522],[12.3933624,45.4526976],[12.3941677,45.4526679]]],[[[12.3919539,45.4518533],[12.3918028,45.4518506],[12.3915903,45.4520621],[12.3912932,45.4520936],[12.3915915,45.4527201],[12.3917017,45.4531242],[12.3920909,45.4529604],[12.3921729,45.4528587],[12.3920064,45.4526976],[12.3919539,45.4518533]]],[[[12.3932727,45.4527084],[12.393306,45.4523816],[12.3929437,45.4524068],[12.3926274,45.4522565],[12.3926492,45.4526292],[12.3925775,45.4528236],[12.3932727,45.4527084]]],[[[12.3948707,45.4526697],[12.3947708,45.4528902],[12.3956402,45.4532331],[12.3957887,45.4531773],[12.3954686,45.452928],[12.3954238,45.4528065],[12.3954776,45.4526733],[12.394863,45.4524275],[12.3948707,45.4526697]]],[[[12.3926953,45.453207],[12.3929962,45.4533384],[12.3931716,45.4530693],[12.3930461,45.4528101],[12.3926825,45.4528713],[12.3926953,45.453207]]],[[[12.3952983,45.4531701],[12.3947106,45.4529388],[12.3944328,45.4531971],[12.3938771,45.4534581],[12.3949731,45.4534833],[12.3952983,45.4531701]]],[[[12.4120128,45.460387],[12.4125813,45.4597966],[12.4120691,45.4600387],[12.4116504,45.4600279],[12.4114699,45.4601089],[12.4120128,45.460387]]],[[[12.4120333,45.4599784],[12.4130717,45.4593087],[12.4131562,45.4591476],[12.4134174,45.4590729],[12.4135262,45.4589217],[12.4138143,45.4588092],[12.4135813,45.4586427],[12.4135391,45.4584923],[12.4128399,45.4581197],[12.4121127,45.458802],[12.4123239,45.4590198],[12.4123009,45.4591341],[12.4122036,45.4592196],[12.4120538,45.4592691],[12.4118707,45.4592439],[12.4114917,45.4589424],[12.4113201,45.4591161],[12.4118259,45.4594833],[12.4119475,45.459658],[12.4122548,45.4593753],[12.412315,45.4593915],[12.4117222,45.4599694],[12.4120333,45.4599784]]],[[[12.4154264,45.4597156],[12.4151383,45.4595122],[12.4151511,45.4592961],[12.4155378,45.4591845],[12.4152638,45.4590252],[12.415169,45.4590756],[12.4151344,45.4592592],[12.4148079,45.4593384],[12.4146556,45.4592988],[12.4144469,45.4591521],[12.4133726,45.4599316],[12.41337,45.460045],[12.4132958,45.460135],[12.4130743,45.4602331],[12.4129821,45.4603402],[12.4128335,45.4603276],[12.4126184,45.4606076],[12.4128988,45.4607516],[12.4136389,45.4614833],[12.4140487,45.4612601],[12.4159117,45.4599433],[12.4158015,45.4596778],[12.4155787,45.4597273],[12.4154264,45.4597156]],[[12.4138271,45.4609217],[12.4133316,45.4607561],[12.4132804,45.4606049],[12.4133393,45.4604203],[12.4134456,45.460315],[12.4137119,45.4602727],[12.4146978,45.4596382],[12.4149629,45.45964],[12.4150973,45.4596787],[12.4151408,45.4598731],[12.4150435,45.4599874],[12.4141613,45.460577],[12.414201,45.4607525],[12.4140602,45.4608875],[12.4138271,45.4609217]]],[[[12.4149462,45.4617894],[12.4155903,45.4613141],[12.4158771,45.4605707],[12.4141344,45.4618389],[12.4138694,45.4619289],[12.4140832,45.4621971],[12.4143572,45.462126],[12.4145531,45.4620045],[12.4146415,45.4618533],[12.4147772,45.461793],[12.4149462,45.4617894]]],[[[12.4175134,45.4637093],[12.417201,45.4638632],[12.41758,45.4640945],[12.4184059,45.4635248],[12.4190282,45.463153],[12.4180883,45.4630126],[12.4175378,45.4634932],[12.4175685,45.4636031],[12.4175134,45.4637093]]],[[[12.4196402,45.4633627],[12.4180448,45.4643645],[12.4182727,45.4648929],[12.4184763,45.464676],[12.4186172,45.4646247],[12.4187618,45.4646283],[12.4200371,45.4637003],[12.4196402,45.4633627]]],[[[12.420886,45.4655545],[12.4214251,45.4649775],[12.4216248,45.4648497],[12.4206376,45.4639496],[12.4193227,45.4649352],[12.4194661,45.4650306],[12.4199565,45.4651233],[12.4206364,45.4655536],[12.4207529,45.4654941],[12.420886,45.4655545]]],[[[12.4200512,45.4659676],[12.4198067,45.4658821],[12.4197939,45.465829],[12.4199334,45.4656841],[12.4196338,45.4654995],[12.4191831,45.465541],[12.4184686,45.4652997],[12.4184174,45.465432],[12.4183035,45.4655149],[12.4179475,45.4656058],[12.4176901,45.4655653],[12.4173086,45.4657849],[12.4169347,45.4658947],[12.4169424,45.4660909],[12.4167913,45.4662376],[12.4185352,45.4670324],[12.4193303,45.467495],[12.4205467,45.4664509],[12.420516,45.4660639],[12.4201972,45.4659028],[12.4200512,45.4659676]]],[[[12.423493,45.4660576],[12.4230794,45.4655959],[12.4229065,45.4657948],[12.4226364,45.4658605],[12.4224738,45.4657975],[12.4220423,45.4654212],[12.4218758,45.4654779],[12.4214609,45.4658848],[12.4215237,45.4659802],[12.4212522,45.4661242],[12.4222458,45.466766],[12.4222932,45.4668911],[12.4222292,45.4670639],[12.4226184,45.4674113],[12.4232343,45.4669019],[12.423493,45.4660576]]],[[[12.4258182,45.470505],[12.4258374,45.4706517],[12.4255224,45.4708992],[12.4268873,45.4709622],[12.4269206,45.4708137],[12.427023,45.4707129],[12.4272919,45.4706544],[12.4278233,45.4704005],[12.4275173,45.4701854],[12.4273086,45.4701908],[12.4270602,45.4702799],[12.426872,45.4702592],[12.4267554,45.4701746],[12.4265877,45.4698227],[12.4256492,45.4696463],[12.4250986,45.4697498],[12.4249898,45.4699019],[12.4253611,45.469991],[12.425589,45.4699757],[12.4257657,45.47009],[12.425781,45.4702043],[12.4256607,45.4703906],[12.4258182,45.470505]]],[[[12.4246248,45.4712439],[12.4248681,45.4711035],[12.4247093,45.4704716],[12.424507,45.4709037],[12.4243444,45.471081],[12.4246248,45.4712439]]],[[[12.4228323,45.4711296],[12.4228873,45.4717957],[12.4235519,45.4713402],[12.4237081,45.4710846],[12.4239552,45.4710099],[12.4239078,45.4707579],[12.4228323,45.4711296]]],[[[12.4270512,45.4719397],[12.4270768,45.4721422],[12.4273316,45.472387],[12.4274738,45.4721872],[12.4277017,45.4720972],[12.4278656,45.4709028],[12.4274494,45.4710828],[12.4272049,45.4710999],[12.4269834,45.4710558],[12.4268937,45.4712907],[12.4267132,45.4713672],[12.4268054,45.471505],[12.4270538,45.4715095],[12.4271319,45.4717174],[12.4270512,45.4719397]]],[[[12.428735,45.4718551],[12.4284776,45.4711782],[12.4282663,45.4722889],[12.4286184,45.4721593],[12.428735,45.4718551]]],[[[12.4272689,45.472432],[12.4269898,45.4721575],[12.4270102,45.4716139],[12.4267452,45.4715527],[12.4266082,45.4713501],[12.4253841,45.471324],[12.4251024,45.4715149],[12.4251639,45.4716976],[12.4254494,45.4717912],[12.4256402,45.4717165],[12.4257516,45.4717912],[12.4261575,45.4717399],[12.4261396,45.4717804],[12.4258067,45.4718452],[12.4253854,45.4720396],[12.4256044,45.4722889],[12.4261204,45.4725383],[12.4261421,45.4727714],[12.4265327,45.472703],[12.426589,45.4726463],[12.4272689,45.472432]],[[12.426073,45.4718848],[12.426347,45.4719694],[12.426356,45.4720684],[12.4260883,45.4721521],[12.425991,45.4721395],[12.4259437,45.4720423],[12.426073,45.4718848]]],[[[12.4250666,45.4718497],[12.4242497,45.4722241],[12.4243803,45.4725023],[12.4241959,45.4731566],[12.4242625,45.4732241],[12.4260525,45.472793],[12.4260551,45.4726112],[12.4258988,45.4726067],[12.4258246,45.472514],[12.4254238,45.4723339],[12.4250666,45.4718497]]]]}
         }
       ],
       "landmarks": {
@@ -950,12 +1505,157 @@
           "id": "se-osm-certosa-mud-flat",
           "title": "OpenStreetMap, La Certosa, mud flat, way 694043791 v7",
           "url": "https://www.openstreetmap.org/way/694043791"
+        },
+        {
+          "id": "sant-erasmo-ca-bianca-la-vela-sant-erasmo-scheda-crv-a-0001739",
+          "title": "Ca' Bianca La Vela, Sant'Erasmo (scheda CRV-A_0001739)",
+          "url": "https://beniculturali.regione.veneto.it/xway-front/application/crv/engine/crv.jsp?query=%28%5Bser_gen%5D%3D%22CRV-A_0001739%22%29&verbo=queryplain&view=%40completa"
+        },
+        {
+          "id": "osm-islands-2026-12-11",
+          "title": "OpenStreetMap building outlines, 11 December 2026",
+          "url": "https://www.openstreetmap.org/copyright"
+        },
+        {
+          "id": "sant-erasmo-casa-rurale-monofamiliare-a-due-piani-sant-erasmo-scheda-crv-a-0001723",
+          "title": "Casa rurale monofamiliare a due piani, Sant'Erasmo (scheda CRV-A_0001723)",
+          "url": "https://beniculturali.regione.veneto.it/xway-front/application/crv/engine/crv.jsp?query=%28%5Bser_gen%5D%3D%22CRV-A_0001723%22%29&verbo=queryplain&view=%40completa"
+        },
+        {
+          "id": "sant-erasmo-casa-rurale-di-notevoli-dimensioni-via-dei-forti-23-a-sant-erasmo-scheda-crv-a-0001726",
+          "title": "Casa rurale di notevoli dimensioni, via dei Forti 23/A, Sant'Erasmo (scheda CRV-A_0001726)",
+          "url": "https://beniculturali.regione.veneto.it/xway-front/application/crv/engine/crv.jsp?query=%28%5Bser_gen%5D%3D%22CRV-A_0001726%22%29&verbo=queryplain&view=%40completa"
+        },
+        {
+          "id": "sant-erasmo-ca-milner-sant-erasmo-scheda-crv-a-0001738",
+          "title": "Ca' Milner, Sant'Erasmo (scheda CRV-A_0001738)",
+          "url": "https://beniculturali.regione.veneto.it/xway-front/application/crv/engine/crv.jsp?query=%28%5Bser_gen%5D%3D%22CRV-A_0001738%22%29&verbo=queryplain&view=%40completa"
         }
       ],
       "note": {
-        "en": "The models and surfaces of 1846 are carried forward, each with its own grades. The Tezon Grande, the Torre Massimiliana (1843–44) and the Ridotto Nuovo’s casemate (1832–33) are drawn as their own models, graded each on its sources. The Certosa, handed to the military in 1810 and then demolished at a date no open source fixes, is held; so are the lost works, churches and farms, which no open source locates. Denaix’s sheet 29 (1809–1811) is a presence check only. No ordinary building is drawn: no open source of this edition ties a farm, house or work to a present outline, so every outline is held, and the ordinary fabric is graded D. The seaward shore is today’s, a D placeholder: the inlet maps of 1878 and 1897–1901 that show it cannot be reused. The jetties, outside this area’s ground, are held. The battery of 1859–64 is held, since no open source locates it, and the Censo stabile attivato maps, which record building changes until 1868, were not consulted.",
-        "it": "I modelli e le superfici del 1846 sono riportati in avanti, ciascuno con i propri gradi. Il Tezon Grande, la Torre Massimiliana (1843–44) e la casamatta del Ridotto Nuovo (1832–33) sono disegnati come modelli propri, ciascuno con i gradi delle sue fonti. La Certosa, consegnata al militare nel 1810 e poi demolita in una data che nessuna fonte aperta fissa, resta in sospeso; così le opere, le chiese e i poderi scomparsi, che nessuna fonte aperta localizza. Il foglio 29 di Denaix (1809–1811) vale solo come verifica di presenza. Nessun edificio ordinario è disegnato: nessuna fonte aperta di questa edizione lega un podere, una casa o un’opera a una sagoma odierna, perciò ogni sagoma resta in sospeso e il tessuto ordinario ha grado D. La riva verso mare è quella odierna, un segnaposto D: le mappe della bocca del 1878 e del 1897–1901 che la mostrano non si possono riusare. Le dighe, fuori dal suolo di quest’area, restano in sospeso. La batteria del 1859–64 resta in sospeso, perché nessuna fonte aperta la localizza, e le mappe del Censo stabile attivato, che registrano i cambiamenti dei fabbricati fino al 1868, non sono state consultate."
-      }
+        "en": "The models and surfaces of 1846 are carried forward, each with its own grades. The Tezon Grande, the Torre Massimiliana (1843–44) and the Ridotto Nuovo’s casemate (1832–33) are drawn as their own models, graded each on its sources. The Certosa, handed to the military in 1810 and then demolished at a date no open source fixes, is held; so are the lost works, churches and farms, which no open source locates. Denaix’s sheet 29 (1809–1811) is a presence check only. Scattered farms illustrate cultivation. The placement and dimensions of the ordinary ranges are conjectural (D). No individual farm outline is carried back. The seaward shore is today’s, a D placeholder: the inlet maps of 1878 and 1897–1901 that show it cannot be reused. The jetties, outside this area’s ground, are held. The battery of 1859–64 is held, since no open source locates it, and the Censo stabile attivato maps, which record building changes until 1868, were not consulted.",
+        "it": "I modelli e le superfici del 1846 sono riportati in avanti, ciascuno con i propri gradi. Il Tezon Grande, la Torre Massimiliana (1843–44) e la casamatta del Ridotto Nuovo (1832–33) sono disegnati come modelli propri, ciascuno con i gradi delle sue fonti. La Certosa, consegnata al militare nel 1810 e poi demolita in una data che nessuna fonte aperta fissa, resta in sospeso; così le opere, le chiese e i poderi scomparsi, che nessuna fonte aperta localizza. Il foglio 29 di Denaix (1809–1811) vale solo come verifica di presenza. Case sparse illustrano la coltivazione. Posizione e dimensioni dei corpi ordinari sono ipotetiche (D). Non è riportata a ritroso la sagoma di alcun podere. La riva verso mare è quella odierna, un segnaposto D: le mappe della bocca del 1878 e del 1897–1901 che la mostrano non si possono riusare. Le dighe, fuori dal suolo di quest’area, restano in sospeso. La batteria del 1859–64 resta in sospeso, perché nessuna fonte aperta la localizza, e le mappe del Censo stabile attivato, che registrano i cambiamenti dei fabbricati fino al 1868, non sono state consultate."
+      },
+      "blockGroups": [
+        {
+          "id": "cultivation",
+          "geometry": {"type":"MultiPolygon","coordinates":[[[[12.3966633,45.450811],[12.3964571,45.4507201],[12.3963969,45.4507894],[12.3966031,45.4508794],[12.3966633,45.450811]]],[[[12.3922881,45.4510621],[12.3920474,45.4510378],[12.392032,45.4511179],[12.3922727,45.4511422],[12.3922881,45.4510621]]],[[[12.4130026,45.4602313],[12.4128131,45.4601575],[12.4127567,45.4602286],[12.4129475,45.4603024],[12.4130026,45.4602313]]],[[[12.4182305,45.4651197],[12.4180679,45.4651917],[12.4181293,45.4652601],[12.4182919,45.465189],[12.4182305,45.4651197]]]]},
+          "storeys": 2,
+          "type": "casa",
+          "grades": {
+            "position": "D",
+            "footprint": "D",
+            "height": "D",
+            "roof": "D",
+            "appearance": "D",
+            "date": "D"
+          },
+          "sources": [
+            {
+              "id": "sant-erasmo-casa-rurale-monofamiliare-a-due-piani-sant-erasmo-scheda-crv-a-0001723",
+              "title": "Casa rurale monofamiliare a due piani, Sant'Erasmo (scheda CRV-A_0001723)",
+              "url": "https://beniculturali.regione.veneto.it/xway-front/application/crv/engine/crv.jsp?query=%28%5Bser_gen%5D%3D%22CRV-A_0001723%22%29&verbo=queryplain&view=%40completa"
+            },
+            {
+              "id": "sant-erasmo-casa-rurale-di-notevoli-dimensioni-via-dei-forti-23-a-sant-erasmo-scheda-crv-a-0001726",
+              "title": "Casa rurale di notevoli dimensioni, via dei Forti 23/A, Sant'Erasmo (scheda CRV-A_0001726)",
+              "url": "https://beniculturali.regione.veneto.it/xway-front/application/crv/engine/crv.jsp?query=%28%5Bser_gen%5D%3D%22CRV-A_0001726%22%29&verbo=queryplain&view=%40completa"
+            },
+            {
+              "id": "sant-erasmo-ca-milner-sant-erasmo-scheda-crv-a-0001738",
+              "title": "Ca' Milner, Sant'Erasmo (scheda CRV-A_0001738)",
+              "url": "https://beniculturali.regione.veneto.it/xway-front/application/crv/engine/crv.jsp?query=%28%5Bser_gen%5D%3D%22CRV-A_0001738%22%29&verbo=queryplain&view=%40completa"
+            },
+            {
+              "id": "se-wiki-santerasmo",
+              "title": "Wikipedia (it), Sant'Erasmo (Venezia)",
+              "url": "https://it.wikipedia.org/wiki/Sant'Erasmo_(Venezia)"
+            },
+            {
+              "id": "osm-islands-2026-12-11",
+              "title": "OpenStreetMap building outlines, 11 December 2026",
+              "url": "https://www.openstreetmap.org/copyright"
+            }
+          ],
+          "note": {
+            "en": "Scattered farmhouses evoke cultivation on Sant’Erasmo. The later rural buildings in the regional catalogue suggest the low farm type. The locations, number and continuity of these examples are conjectural, especially before the late seventeenth century.",
+            "it": "Case sparse evocano la coltivazione a Sant’Erasmo. Gli edifici rurali più tardi del catalogo regionale suggeriscono la tipologia della casa bassa. Posizioni, numero e continuità degli esempi sono ipotetici, soprattutto prima del tardo Seicento."
+          },
+          "whole": true
+        },
+        {
+          "id": "punta-vela",
+          "geometry": {"type":"MultiPolygon","coordinates":[[[[12.4254712,45.4719586],[12.425726,45.4718551],[12.4256492,45.4717615],[12.4253944,45.471865],[12.4254712,45.4719586]]]]},
+          "storeys": 2,
+          "type": "casa",
+          "grades": {
+            "position": "D",
+            "footprint": "D",
+            "height": "D",
+            "roof": "D",
+            "appearance": "D",
+            "date": "C"
+          },
+          "sources": [
+            {
+              "id": "sant-erasmo-ca-bianca-la-vela-sant-erasmo-scheda-crv-a-0001739",
+              "title": "Ca' Bianca La Vela, Sant'Erasmo (scheda CRV-A_0001739)",
+              "url": "https://beniculturali.regione.veneto.it/xway-front/application/crv/engine/crv.jsp?query=%28%5Bser_gen%5D%3D%22CRV-A_0001739%22%29&verbo=queryplain&view=%40completa"
+            },
+            {
+              "id": "osm-islands-2026-12-11",
+              "title": "OpenStreetMap building outlines, 11 December 2026",
+              "url": "https://www.openstreetmap.org/copyright"
+            }
+          ],
+          "note": {
+            "en": "The regional catalogue reports a house with a boathouse at Punta Vela on Gallo’s map of 1552. The house type follows the two levels in the catalogue. Its plan is conjectural.",
+            "it": "Il catalogo regionale segnala una casa con cavana a Punta Vela nella carta di Gallo del 1552. La tipologia segue i due piani del catalogo. La pianta è ipotetica."
+          },
+          "whole": true
+        },
+        {
+          "id": "boarie",
+          "geometry": {"type":"MultiPolygon","coordinates":[[[[12.3918899,45.4489748],[12.3915557,45.4490648],[12.3916108,45.4491656],[12.3919449,45.4490756],[12.3918899,45.4489748]]],[[[12.3920192,45.4492556],[12.3920704,45.4493483],[12.3923803,45.4492646],[12.3923303,45.4491719],[12.3920192,45.4492556]]],[[[12.3938118,45.4511206],[12.3937183,45.4511818],[12.3939283,45.4513393],[12.3940218,45.4512781],[12.3938118,45.4511206]]],[[[12.3943739,45.4513681],[12.394251,45.4512763],[12.3941665,45.4513312],[12.3942894,45.4514239],[12.3943739,45.4513681]]],[[[12.419904,45.4657768],[12.4198515,45.4658497],[12.4200563,45.4659226],[12.4201088,45.4658506],[12.419904,45.4657768]]],[[[12.4203752,45.4658713],[12.4203227,45.4659433],[12.4205045,45.466009],[12.420557,45.465937],[12.4203752,45.4658713]]]]},
+          "storeys": 2,
+          "type": "casa",
+          "grades": {
+            "position": "D",
+            "footprint": "D",
+            "height": "D",
+            "roof": "D",
+            "appearance": "D",
+            "date": "C"
+          },
+          "sources": [
+            {
+              "id": "sant-erasmo-casa-rurale-monofamiliare-a-due-piani-sant-erasmo-scheda-crv-a-0001723",
+              "title": "Casa rurale monofamiliare a due piani, Sant'Erasmo (scheda CRV-A_0001723)",
+              "url": "https://beniculturali.regione.veneto.it/xway-front/application/crv/engine/crv.jsp?query=%28%5Bser_gen%5D%3D%22CRV-A_0001723%22%29&verbo=queryplain&view=%40completa"
+            },
+            {
+              "id": "sant-erasmo-casa-rurale-di-notevoli-dimensioni-via-dei-forti-23-a-sant-erasmo-scheda-crv-a-0001726",
+              "title": "Casa rurale di notevoli dimensioni, via dei Forti 23/A, Sant'Erasmo (scheda CRV-A_0001726)",
+              "url": "https://beniculturali.regione.veneto.it/xway-front/application/crv/engine/crv.jsp?query=%28%5Bser_gen%5D%3D%22CRV-A_0001726%22%29&verbo=queryplain&view=%40completa"
+            },
+            {
+              "id": "sant-erasmo-ca-milner-sant-erasmo-scheda-crv-a-0001738",
+              "title": "Ca' Milner, Sant'Erasmo (scheda CRV-A_0001738)",
+              "url": "https://beniculturali.regione.veneto.it/xway-front/application/crv/engine/crv.jsp?query=%28%5Bser_gen%5D%3D%22CRV-A_0001738%22%29&verbo=queryplain&view=%40completa"
+            },
+            {
+              "id": "osm-islands-2026-12-11",
+              "title": "OpenStreetMap building outlines, 11 December 2026",
+              "url": "https://www.openstreetmap.org/copyright"
+            }
+          ],
+          "note": {
+            "en": "The regional records describe groups at the west and east ends by 1691 and on later drawings. These examples suggest working farms. Their positions and survival are inferred.",
+            "it": "Le schede regionali descrivono gruppi alle estremità occidentale e orientale entro il 1691 e in disegni successivi. Gli esempi suggeriscono aziende agricole. Posizioni e permanenza sono dedotte."
+          },
+          "whole": true
+        }
+      ]
     },
     "c1886": {
       "surfaces": [
@@ -1042,6 +1742,27 @@
             "appearance": "C",
             "date": "D"
           }
+        },
+        {
+          "id": "cultivated-ground",
+          "kind": "garden",
+          "label": {
+            "en": "Cultivated ground on Sant’Erasmo",
+            "it": "Terreni coltivati a Sant’Erasmo"
+          },
+          "note": {
+            "en": "The regional catalogue reports a vineyard at Punta Vela in 1552 and fields behind the dunes by 1691. Green suggests cultivation near the farms. Its extent and persistence are estimates.",
+            "it": "Il catalogo regionale segnala una vigna a Punta Vela nel 1552 e campi dietro le dune entro il 1691. Il verde suggerisce colture presso le case rurali. Estensione e persistenza sono ipotetiche."
+          },
+          "grades": {
+            "position": "D",
+            "footprint": "D",
+            "height": "N",
+            "roof": "N",
+            "appearance": "D",
+            "date": "C"
+          },
+          "geometry": {"type":"MultiPolygon","coordinates":[[[[12.3951434,45.4484221],[12.3947324,45.4480216],[12.3929398,45.4475527],[12.3928796,45.4477561],[12.393621,45.4484284],[12.3938822,45.4485869],[12.3944661,45.4486868],[12.3952241,45.4487282],[12.3951434,45.4484221]]],[[[12.3923201,45.4491278],[12.3925019,45.449171],[12.3927273,45.4483969],[12.3924008,45.4480684],[12.3923636,45.4480558],[12.3922753,45.4482826],[12.391936,45.4480882],[12.3919193,45.4483249],[12.3918617,45.4483483],[12.3917887,45.447937],[12.3915339,45.4483501],[12.3916108,45.4484293],[12.3914763,45.4484437],[12.3911729,45.4489352],[12.3912151,45.4490531],[12.3914379,45.449153],[12.3915211,45.449027],[12.3918976,45.4489298],[12.3920064,45.4490639],[12.3919936,45.4492142],[12.3923201,45.4491278]]],[[[12.3915173,45.449739],[12.3904917,45.4492889],[12.3898681,45.45027],[12.390201,45.4502718],[12.3907183,45.449811],[12.3909104,45.4497804],[12.3910781,45.4498263],[12.3915173,45.449739]]],[[[12.3951498,45.450027],[12.3954686,45.4500738],[12.3957375,45.4494293],[12.3954289,45.449234],[12.3952983,45.4491998],[12.394023,45.4491062],[12.3939373,45.4494311],[12.3945839,45.4495644],[12.3947324,45.4496796],[12.3945275,45.450441],[12.3949001,45.4504869],[12.3947093,45.4501881],[12.3950589,45.4500225],[12.3952612,45.4494446],[12.3953419,45.4494662],[12.3951498,45.450027]]],[[[12.3892061,45.4497534],[12.3889424,45.4500594],[12.3891114,45.4502232],[12.3897746,45.4502628],[12.3899475,45.4499874],[12.3897529,45.4498605],[12.390064,45.4498002],[12.3901255,45.449703],[12.3895608,45.449568],[12.3892061,45.4497534]]],[[[12.3975621,45.4501422],[12.3978041,45.4501899],[12.397991,45.4503087],[12.3979846,45.4506256],[12.3980922,45.4506634],[12.3984443,45.450171],[12.3976428,45.4499307],[12.3975621,45.4501422]]],[[[12.3935928,45.4504869],[12.3929693,45.4503816],[12.3923585,45.4500945],[12.3922881,45.450333],[12.3930141,45.4503969],[12.3932907,45.4506706],[12.3933073,45.4511782],[12.3934904,45.4511845],[12.3935928,45.4504869]]],[[[12.3914213,45.4511296],[12.3914174,45.4507507],[12.3905544,45.4507534],[12.3906133,45.4512133],[12.3907644,45.4511557],[12.3914213,45.4511296]]],[[[12.3958028,45.4515995],[12.3960359,45.4512511],[12.3961729,45.4511935],[12.3963547,45.4512043],[12.3964866,45.4512628],[12.3965608,45.4513618],[12.3964942,45.4516985],[12.3969052,45.451477],[12.3971216,45.4515014],[12.3972484,45.4515995],[12.397251,45.4517462],[12.3967529,45.452532],[12.3972087,45.4527183],[12.3975455,45.4523051],[12.3973035,45.452189],[12.3972151,45.4519703],[12.397452,45.4518758],[12.3976082,45.451865],[12.3984725,45.4521377],[12.3988809,45.4514635],[12.3981575,45.4512736],[12.398009,45.4511845],[12.397032,45.4509694],[12.3968822,45.4510252],[12.3966825,45.4510189],[12.3963291,45.4508047],[12.3958668,45.4506904],[12.3944917,45.4504995],[12.3942497,45.450586],[12.3936812,45.4505014],[12.3935864,45.4511395],[12.3938323,45.4510783],[12.3941191,45.4512853],[12.3942714,45.451234],[12.3944379,45.4513654],[12.3942932,45.4514689],[12.3940627,45.4513186],[12.3939078,45.4513816],[12.3935851,45.4511485],[12.3935198,45.4516004],[12.3944981,45.45191],[12.3948425,45.4514023],[12.3950179,45.4512835],[12.3952318,45.4512574],[12.3955775,45.4513555],[12.3958028,45.4515995]]],[[[12.3941677,45.4526679],[12.3941959,45.4524239],[12.3942817,45.4522556],[12.3934507,45.4520522],[12.3933624,45.4526976],[12.3941677,45.4526679]]],[[[12.3919539,45.4518533],[12.3918028,45.4518506],[12.3915903,45.4520621],[12.3912932,45.4520936],[12.3915915,45.4527201],[12.3917017,45.4531242],[12.3920909,45.4529604],[12.3921729,45.4528587],[12.3920064,45.4526976],[12.3919539,45.4518533]]],[[[12.3932727,45.4527084],[12.393306,45.4523816],[12.3929437,45.4524068],[12.3926274,45.4522565],[12.3926492,45.4526292],[12.3925775,45.4528236],[12.3932727,45.4527084]]],[[[12.3948707,45.4526697],[12.3947708,45.4528902],[12.3956402,45.4532331],[12.3957887,45.4531773],[12.3954686,45.452928],[12.3954238,45.4528065],[12.3954776,45.4526733],[12.394863,45.4524275],[12.3948707,45.4526697]]],[[[12.3926953,45.453207],[12.3929962,45.4533384],[12.3931716,45.4530693],[12.3930461,45.4528101],[12.3926825,45.4528713],[12.3926953,45.453207]]],[[[12.3952983,45.4531701],[12.3947106,45.4529388],[12.3944328,45.4531971],[12.3938771,45.4534581],[12.3949731,45.4534833],[12.3952983,45.4531701]]],[[[12.4120128,45.460387],[12.4125813,45.4597966],[12.4120691,45.4600387],[12.4116504,45.4600279],[12.4114699,45.4601089],[12.4120128,45.460387]]],[[[12.4120333,45.4599784],[12.4130717,45.4593087],[12.4131562,45.4591476],[12.4134174,45.4590729],[12.4135262,45.4589217],[12.4138143,45.4588092],[12.4135813,45.4586427],[12.4135391,45.4584923],[12.4128399,45.4581197],[12.4121127,45.458802],[12.4123239,45.4590198],[12.4123009,45.4591341],[12.4122036,45.4592196],[12.4120538,45.4592691],[12.4118707,45.4592439],[12.4114917,45.4589424],[12.4113201,45.4591161],[12.4118259,45.4594833],[12.4119475,45.459658],[12.4122548,45.4593753],[12.412315,45.4593915],[12.4117222,45.4599694],[12.4120333,45.4599784]]],[[[12.4154264,45.4597156],[12.4151383,45.4595122],[12.4151511,45.4592961],[12.4155378,45.4591845],[12.4152638,45.4590252],[12.415169,45.4590756],[12.4151344,45.4592592],[12.4148079,45.4593384],[12.4146556,45.4592988],[12.4144469,45.4591521],[12.4133726,45.4599316],[12.41337,45.460045],[12.4132958,45.460135],[12.4130743,45.4602331],[12.4129821,45.4603402],[12.4128335,45.4603276],[12.4126184,45.4606076],[12.4128988,45.4607516],[12.4136389,45.4614833],[12.4140487,45.4612601],[12.4159117,45.4599433],[12.4158015,45.4596778],[12.4155787,45.4597273],[12.4154264,45.4597156]],[[12.4138271,45.4609217],[12.4133316,45.4607561],[12.4132804,45.4606049],[12.4133393,45.4604203],[12.4134456,45.460315],[12.4137119,45.4602727],[12.4146978,45.4596382],[12.4149629,45.45964],[12.4150973,45.4596787],[12.4151408,45.4598731],[12.4150435,45.4599874],[12.4141613,45.460577],[12.414201,45.4607525],[12.4140602,45.4608875],[12.4138271,45.4609217]]],[[[12.4149462,45.4617894],[12.4155903,45.4613141],[12.4158771,45.4605707],[12.4141344,45.4618389],[12.4138694,45.4619289],[12.4140832,45.4621971],[12.4143572,45.462126],[12.4145531,45.4620045],[12.4146415,45.4618533],[12.4147772,45.461793],[12.4149462,45.4617894]]],[[[12.4175134,45.4637093],[12.417201,45.4638632],[12.41758,45.4640945],[12.4184059,45.4635248],[12.4190282,45.463153],[12.4180883,45.4630126],[12.4175378,45.4634932],[12.4175685,45.4636031],[12.4175134,45.4637093]]],[[[12.4196402,45.4633627],[12.4180448,45.4643645],[12.4182727,45.4648929],[12.4184763,45.464676],[12.4186172,45.4646247],[12.4187618,45.4646283],[12.4200371,45.4637003],[12.4196402,45.4633627]]],[[[12.420886,45.4655545],[12.4214251,45.4649775],[12.4216248,45.4648497],[12.4206376,45.4639496],[12.4193227,45.4649352],[12.4194661,45.4650306],[12.4199565,45.4651233],[12.4206364,45.4655536],[12.4207529,45.4654941],[12.420886,45.4655545]]],[[[12.4200512,45.4659676],[12.4198067,45.4658821],[12.4197939,45.465829],[12.4199334,45.4656841],[12.4196338,45.4654995],[12.4191831,45.465541],[12.4184686,45.4652997],[12.4184174,45.465432],[12.4183035,45.4655149],[12.4179475,45.4656058],[12.4176901,45.4655653],[12.4173086,45.4657849],[12.4169347,45.4658947],[12.4169424,45.4660909],[12.4167913,45.4662376],[12.4185352,45.4670324],[12.4193303,45.467495],[12.4205467,45.4664509],[12.420516,45.4660639],[12.4201972,45.4659028],[12.4200512,45.4659676]]],[[[12.423493,45.4660576],[12.4230794,45.4655959],[12.4229065,45.4657948],[12.4226364,45.4658605],[12.4224738,45.4657975],[12.4220423,45.4654212],[12.4218758,45.4654779],[12.4214609,45.4658848],[12.4215237,45.4659802],[12.4212522,45.4661242],[12.4222458,45.466766],[12.4222932,45.4668911],[12.4222292,45.4670639],[12.4226184,45.4674113],[12.4232343,45.4669019],[12.423493,45.4660576]]],[[[12.4258182,45.470505],[12.4258374,45.4706517],[12.4255224,45.4708992],[12.4268873,45.4709622],[12.4269206,45.4708137],[12.427023,45.4707129],[12.4272919,45.4706544],[12.4278233,45.4704005],[12.4275173,45.4701854],[12.4273086,45.4701908],[12.4270602,45.4702799],[12.426872,45.4702592],[12.4267554,45.4701746],[12.4265877,45.4698227],[12.4256492,45.4696463],[12.4250986,45.4697498],[12.4249898,45.4699019],[12.4253611,45.469991],[12.425589,45.4699757],[12.4257657,45.47009],[12.425781,45.4702043],[12.4256607,45.4703906],[12.4258182,45.470505]]],[[[12.4246248,45.4712439],[12.4248681,45.4711035],[12.4247093,45.4704716],[12.424507,45.4709037],[12.4243444,45.471081],[12.4246248,45.4712439]]],[[[12.4228323,45.4711296],[12.4228873,45.4717957],[12.4235519,45.4713402],[12.4237081,45.4710846],[12.4239552,45.4710099],[12.4239078,45.4707579],[12.4228323,45.4711296]]],[[[12.4270512,45.4719397],[12.4270768,45.4721422],[12.4273316,45.472387],[12.4274738,45.4721872],[12.4277017,45.4720972],[12.4278656,45.4709028],[12.4274494,45.4710828],[12.4272049,45.4710999],[12.4269834,45.4710558],[12.4268937,45.4712907],[12.4267132,45.4713672],[12.4268054,45.471505],[12.4270538,45.4715095],[12.4271319,45.4717174],[12.4270512,45.4719397]]],[[[12.428735,45.4718551],[12.4284776,45.4711782],[12.4282663,45.4722889],[12.4286184,45.4721593],[12.428735,45.4718551]]],[[[12.4272689,45.472432],[12.4269898,45.4721575],[12.4270102,45.4716139],[12.4267452,45.4715527],[12.4266082,45.4713501],[12.4253841,45.471324],[12.4251024,45.4715149],[12.4251639,45.4716976],[12.4254494,45.4717912],[12.4256402,45.4717165],[12.4257516,45.4717912],[12.4261575,45.4717399],[12.4261396,45.4717804],[12.4258067,45.4718452],[12.4253854,45.4720396],[12.4256044,45.4722889],[12.4261204,45.4725383],[12.4261421,45.4727714],[12.4265327,45.472703],[12.426589,45.4726463],[12.4272689,45.472432]],[[12.426073,45.4718848],[12.426347,45.4719694],[12.426356,45.4720684],[12.4260883,45.4721521],[12.425991,45.4721395],[12.4259437,45.4720423],[12.426073,45.4718848]]],[[[12.4250666,45.4718497],[12.4242497,45.4722241],[12.4243803,45.4725023],[12.4241959,45.4731566],[12.4242625,45.4732241],[12.4260525,45.472793],[12.4260551,45.4726112],[12.4258988,45.4726067],[12.4258246,45.472514],[12.4254238,45.4723339],[12.4250666,45.4718497]]]]}
         }
       ],
       "landmarks": {
@@ -1153,12 +1874,157 @@
           "id": "se-osm-certosa-mud-flat",
           "title": "OpenStreetMap, La Certosa, mud flat, way 694043791 v7",
           "url": "https://www.openstreetmap.org/way/694043791"
+        },
+        {
+          "id": "sant-erasmo-ca-bianca-la-vela-sant-erasmo-scheda-crv-a-0001739",
+          "title": "Ca' Bianca La Vela, Sant'Erasmo (scheda CRV-A_0001739)",
+          "url": "https://beniculturali.regione.veneto.it/xway-front/application/crv/engine/crv.jsp?query=%28%5Bser_gen%5D%3D%22CRV-A_0001739%22%29&verbo=queryplain&view=%40completa"
+        },
+        {
+          "id": "osm-islands-2026-12-11",
+          "title": "OpenStreetMap building outlines, 11 December 2026",
+          "url": "https://www.openstreetmap.org/copyright"
+        },
+        {
+          "id": "sant-erasmo-casa-rurale-monofamiliare-a-due-piani-sant-erasmo-scheda-crv-a-0001723",
+          "title": "Casa rurale monofamiliare a due piani, Sant'Erasmo (scheda CRV-A_0001723)",
+          "url": "https://beniculturali.regione.veneto.it/xway-front/application/crv/engine/crv.jsp?query=%28%5Bser_gen%5D%3D%22CRV-A_0001723%22%29&verbo=queryplain&view=%40completa"
+        },
+        {
+          "id": "sant-erasmo-casa-rurale-di-notevoli-dimensioni-via-dei-forti-23-a-sant-erasmo-scheda-crv-a-0001726",
+          "title": "Casa rurale di notevoli dimensioni, via dei Forti 23/A, Sant'Erasmo (scheda CRV-A_0001726)",
+          "url": "https://beniculturali.regione.veneto.it/xway-front/application/crv/engine/crv.jsp?query=%28%5Bser_gen%5D%3D%22CRV-A_0001726%22%29&verbo=queryplain&view=%40completa"
+        },
+        {
+          "id": "sant-erasmo-ca-milner-sant-erasmo-scheda-crv-a-0001738",
+          "title": "Ca' Milner, Sant'Erasmo (scheda CRV-A_0001738)",
+          "url": "https://beniculturali.regione.veneto.it/xway-front/application/crv/engine/crv.jsp?query=%28%5Bser_gen%5D%3D%22CRV-A_0001738%22%29&verbo=queryplain&view=%40completa"
         }
       ],
       "note": {
-        "en": "The models and surfaces of 1846 are carried forward, each with its own grades. The Tezon Grande, the Torre Massimiliana (1843–44) and the Ridotto Nuovo’s casemate (1832–33) are drawn as their own models, graded each on its sources. The Certosa, handed to the military in 1810 and then demolished at a date no open source fixes, is held; so are the lost works, churches and farms, which no open source locates. Denaix’s sheet 29 (1809–1811) is a presence check only. No ordinary building is drawn: no open source of this edition ties a farm, house or work to a present outline, so every outline is held, and the ordinary fabric is graded D. The seaward shore is today’s, a D placeholder: the inlet maps of 1878 and 1897–1901 that show it cannot be reused. The jetties, outside this area’s ground, are held. The inlet jetties were built after the 1878 map and stood by 1897–1901; their state in c. 1886 is held. The IGM sheet of 1887 is the survey still to find.",
-        "it": "I modelli e le superfici del 1846 sono riportati in avanti, ciascuno con i propri gradi. Il Tezon Grande, la Torre Massimiliana (1843–44) e la casamatta del Ridotto Nuovo (1832–33) sono disegnati come modelli propri, ciascuno con i gradi delle sue fonti. La Certosa, consegnata al militare nel 1810 e poi demolita in una data che nessuna fonte aperta fissa, resta in sospeso; così le opere, le chiese e i poderi scomparsi, che nessuna fonte aperta localizza. Il foglio 29 di Denaix (1809–1811) vale solo come verifica di presenza. Nessun edificio ordinario è disegnato: nessuna fonte aperta di questa edizione lega un podere, una casa o un’opera a una sagoma odierna, perciò ogni sagoma resta in sospeso e il tessuto ordinario ha grado D. La riva verso mare è quella odierna, un segnaposto D: le mappe della bocca del 1878 e del 1897–1901 che la mostrano non si possono riusare. Le dighe, fuori dal suolo di quest’area, restano in sospeso. Le dighe della bocca furono costruite dopo la mappa del 1878 ed esistevano nel 1897–1901; il loro stato nel 1886 circa resta in sospeso. La tavoletta IGM del 1887 è il rilievo ancora da trovare."
-      }
+        "en": "The models and surfaces of 1846 are carried forward, each with its own grades. The Tezon Grande, the Torre Massimiliana (1843–44) and the Ridotto Nuovo’s casemate (1832–33) are drawn as their own models, graded each on its sources. The Certosa, handed to the military in 1810 and then demolished at a date no open source fixes, is held; so are the lost works, churches and farms, which no open source locates. Denaix’s sheet 29 (1809–1811) is a presence check only. Scattered farms illustrate cultivation. The placement and dimensions of the ordinary ranges are conjectural (D). No individual farm outline is carried back. The seaward shore is today’s, a D placeholder: the inlet maps of 1878 and 1897–1901 that show it cannot be reused. The jetties, outside this area’s ground, are held. The inlet jetties were built after the 1878 map and stood by 1897–1901; their state in c. 1886 is held. The IGM sheet of 1887 is the survey still to find.",
+        "it": "I modelli e le superfici del 1846 sono riportati in avanti, ciascuno con i propri gradi. Il Tezon Grande, la Torre Massimiliana (1843–44) e la casamatta del Ridotto Nuovo (1832–33) sono disegnati come modelli propri, ciascuno con i gradi delle sue fonti. La Certosa, consegnata al militare nel 1810 e poi demolita in una data che nessuna fonte aperta fissa, resta in sospeso; così le opere, le chiese e i poderi scomparsi, che nessuna fonte aperta localizza. Il foglio 29 di Denaix (1809–1811) vale solo come verifica di presenza. Case sparse illustrano la coltivazione. Posizione e dimensioni dei corpi ordinari sono ipotetiche (D). Non è riportata a ritroso la sagoma di alcun podere. La riva verso mare è quella odierna, un segnaposto D: le mappe della bocca del 1878 e del 1897–1901 che la mostrano non si possono riusare. Le dighe, fuori dal suolo di quest’area, restano in sospeso. Le dighe della bocca furono costruite dopo la mappa del 1878 ed esistevano nel 1897–1901; il loro stato nel 1886 circa resta in sospeso. La tavoletta IGM del 1887 è il rilievo ancora da trovare."
+      },
+      "blockGroups": [
+        {
+          "id": "cultivation",
+          "geometry": {"type":"MultiPolygon","coordinates":[[[[12.3966633,45.450811],[12.3964571,45.4507201],[12.3963969,45.4507894],[12.3966031,45.4508794],[12.3966633,45.450811]]],[[[12.3922881,45.4510621],[12.3920474,45.4510378],[12.392032,45.4511179],[12.3922727,45.4511422],[12.3922881,45.4510621]]],[[[12.4130026,45.4602313],[12.4128131,45.4601575],[12.4127567,45.4602286],[12.4129475,45.4603024],[12.4130026,45.4602313]]],[[[12.4182305,45.4651197],[12.4180679,45.4651917],[12.4181293,45.4652601],[12.4182919,45.465189],[12.4182305,45.4651197]]]]},
+          "storeys": 2,
+          "type": "casa",
+          "grades": {
+            "position": "D",
+            "footprint": "D",
+            "height": "D",
+            "roof": "D",
+            "appearance": "D",
+            "date": "D"
+          },
+          "sources": [
+            {
+              "id": "sant-erasmo-casa-rurale-monofamiliare-a-due-piani-sant-erasmo-scheda-crv-a-0001723",
+              "title": "Casa rurale monofamiliare a due piani, Sant'Erasmo (scheda CRV-A_0001723)",
+              "url": "https://beniculturali.regione.veneto.it/xway-front/application/crv/engine/crv.jsp?query=%28%5Bser_gen%5D%3D%22CRV-A_0001723%22%29&verbo=queryplain&view=%40completa"
+            },
+            {
+              "id": "sant-erasmo-casa-rurale-di-notevoli-dimensioni-via-dei-forti-23-a-sant-erasmo-scheda-crv-a-0001726",
+              "title": "Casa rurale di notevoli dimensioni, via dei Forti 23/A, Sant'Erasmo (scheda CRV-A_0001726)",
+              "url": "https://beniculturali.regione.veneto.it/xway-front/application/crv/engine/crv.jsp?query=%28%5Bser_gen%5D%3D%22CRV-A_0001726%22%29&verbo=queryplain&view=%40completa"
+            },
+            {
+              "id": "sant-erasmo-ca-milner-sant-erasmo-scheda-crv-a-0001738",
+              "title": "Ca' Milner, Sant'Erasmo (scheda CRV-A_0001738)",
+              "url": "https://beniculturali.regione.veneto.it/xway-front/application/crv/engine/crv.jsp?query=%28%5Bser_gen%5D%3D%22CRV-A_0001738%22%29&verbo=queryplain&view=%40completa"
+            },
+            {
+              "id": "se-wiki-santerasmo",
+              "title": "Wikipedia (it), Sant'Erasmo (Venezia)",
+              "url": "https://it.wikipedia.org/wiki/Sant'Erasmo_(Venezia)"
+            },
+            {
+              "id": "osm-islands-2026-12-11",
+              "title": "OpenStreetMap building outlines, 11 December 2026",
+              "url": "https://www.openstreetmap.org/copyright"
+            }
+          ],
+          "note": {
+            "en": "Scattered farmhouses evoke cultivation on Sant’Erasmo. The later rural buildings in the regional catalogue suggest the low farm type. The locations, number and continuity of these examples are conjectural, especially before the late seventeenth century.",
+            "it": "Case sparse evocano la coltivazione a Sant’Erasmo. Gli edifici rurali più tardi del catalogo regionale suggeriscono la tipologia della casa bassa. Posizioni, numero e continuità degli esempi sono ipotetici, soprattutto prima del tardo Seicento."
+          },
+          "whole": true
+        },
+        {
+          "id": "punta-vela",
+          "geometry": {"type":"MultiPolygon","coordinates":[[[[12.4254712,45.4719586],[12.425726,45.4718551],[12.4256492,45.4717615],[12.4253944,45.471865],[12.4254712,45.4719586]]]]},
+          "storeys": 2,
+          "type": "casa",
+          "grades": {
+            "position": "D",
+            "footprint": "D",
+            "height": "D",
+            "roof": "D",
+            "appearance": "D",
+            "date": "C"
+          },
+          "sources": [
+            {
+              "id": "sant-erasmo-ca-bianca-la-vela-sant-erasmo-scheda-crv-a-0001739",
+              "title": "Ca' Bianca La Vela, Sant'Erasmo (scheda CRV-A_0001739)",
+              "url": "https://beniculturali.regione.veneto.it/xway-front/application/crv/engine/crv.jsp?query=%28%5Bser_gen%5D%3D%22CRV-A_0001739%22%29&verbo=queryplain&view=%40completa"
+            },
+            {
+              "id": "osm-islands-2026-12-11",
+              "title": "OpenStreetMap building outlines, 11 December 2026",
+              "url": "https://www.openstreetmap.org/copyright"
+            }
+          ],
+          "note": {
+            "en": "The regional catalogue reports a house with a boathouse at Punta Vela on Gallo’s map of 1552. The house type follows the two levels in the catalogue. Its plan is conjectural.",
+            "it": "Il catalogo regionale segnala una casa con cavana a Punta Vela nella carta di Gallo del 1552. La tipologia segue i due piani del catalogo. La pianta è ipotetica."
+          },
+          "whole": true
+        },
+        {
+          "id": "boarie",
+          "geometry": {"type":"MultiPolygon","coordinates":[[[[12.3918899,45.4489748],[12.3915557,45.4490648],[12.3916108,45.4491656],[12.3919449,45.4490756],[12.3918899,45.4489748]]],[[[12.3920192,45.4492556],[12.3920704,45.4493483],[12.3923803,45.4492646],[12.3923303,45.4491719],[12.3920192,45.4492556]]],[[[12.3938118,45.4511206],[12.3937183,45.4511818],[12.3939283,45.4513393],[12.3940218,45.4512781],[12.3938118,45.4511206]]],[[[12.3943739,45.4513681],[12.394251,45.4512763],[12.3941665,45.4513312],[12.3942894,45.4514239],[12.3943739,45.4513681]]],[[[12.419904,45.4657768],[12.4198515,45.4658497],[12.4200563,45.4659226],[12.4201088,45.4658506],[12.419904,45.4657768]]],[[[12.4203752,45.4658713],[12.4203227,45.4659433],[12.4205045,45.466009],[12.420557,45.465937],[12.4203752,45.4658713]]]]},
+          "storeys": 2,
+          "type": "casa",
+          "grades": {
+            "position": "D",
+            "footprint": "D",
+            "height": "D",
+            "roof": "D",
+            "appearance": "D",
+            "date": "C"
+          },
+          "sources": [
+            {
+              "id": "sant-erasmo-casa-rurale-monofamiliare-a-due-piani-sant-erasmo-scheda-crv-a-0001723",
+              "title": "Casa rurale monofamiliare a due piani, Sant'Erasmo (scheda CRV-A_0001723)",
+              "url": "https://beniculturali.regione.veneto.it/xway-front/application/crv/engine/crv.jsp?query=%28%5Bser_gen%5D%3D%22CRV-A_0001723%22%29&verbo=queryplain&view=%40completa"
+            },
+            {
+              "id": "sant-erasmo-casa-rurale-di-notevoli-dimensioni-via-dei-forti-23-a-sant-erasmo-scheda-crv-a-0001726",
+              "title": "Casa rurale di notevoli dimensioni, via dei Forti 23/A, Sant'Erasmo (scheda CRV-A_0001726)",
+              "url": "https://beniculturali.regione.veneto.it/xway-front/application/crv/engine/crv.jsp?query=%28%5Bser_gen%5D%3D%22CRV-A_0001726%22%29&verbo=queryplain&view=%40completa"
+            },
+            {
+              "id": "sant-erasmo-ca-milner-sant-erasmo-scheda-crv-a-0001738",
+              "title": "Ca' Milner, Sant'Erasmo (scheda CRV-A_0001738)",
+              "url": "https://beniculturali.regione.veneto.it/xway-front/application/crv/engine/crv.jsp?query=%28%5Bser_gen%5D%3D%22CRV-A_0001738%22%29&verbo=queryplain&view=%40completa"
+            },
+            {
+              "id": "osm-islands-2026-12-11",
+              "title": "OpenStreetMap building outlines, 11 December 2026",
+              "url": "https://www.openstreetmap.org/copyright"
+            }
+          ],
+          "note": {
+            "en": "The regional records describe groups at the west and east ends by 1691 and on later drawings. These examples suggest working farms. Their positions and survival are inferred.",
+            "it": "Le schede regionali descrivono gruppi alle estremità occidentale e orientale entro il 1691 e in disegni successivi. Gli esempi suggeriscono aziende agricole. Posizioni e permanenza sono dedotte."
+          },
+          "whole": true
+        }
+      ]
     },
     "1913": {
       "surfaces": [
@@ -1245,6 +2111,27 @@
             "appearance": "C",
             "date": "D"
           }
+        },
+        {
+          "id": "cultivated-ground",
+          "kind": "garden",
+          "label": {
+            "en": "Cultivated ground on Sant’Erasmo",
+            "it": "Terreni coltivati a Sant’Erasmo"
+          },
+          "note": {
+            "en": "The regional catalogue reports a vineyard at Punta Vela in 1552 and fields behind the dunes by 1691. Green suggests cultivation near the farms. Its extent and persistence are estimates.",
+            "it": "Il catalogo regionale segnala una vigna a Punta Vela nel 1552 e campi dietro le dune entro il 1691. Il verde suggerisce colture presso le case rurali. Estensione e persistenza sono ipotetiche."
+          },
+          "grades": {
+            "position": "D",
+            "footprint": "D",
+            "height": "N",
+            "roof": "N",
+            "appearance": "D",
+            "date": "C"
+          },
+          "geometry": {"type":"MultiPolygon","coordinates":[[[[12.3951434,45.4484221],[12.3947324,45.4480216],[12.3929398,45.4475527],[12.3928796,45.4477561],[12.393621,45.4484284],[12.3938822,45.4485869],[12.3944661,45.4486868],[12.3952241,45.4487282],[12.3951434,45.4484221]]],[[[12.3923201,45.4491278],[12.3925019,45.449171],[12.3927273,45.4483969],[12.3924008,45.4480684],[12.3923636,45.4480558],[12.3922753,45.4482826],[12.391936,45.4480882],[12.3919193,45.4483249],[12.3918617,45.4483483],[12.3917887,45.447937],[12.3915339,45.4483501],[12.3916108,45.4484293],[12.3914763,45.4484437],[12.3911729,45.4489352],[12.3912151,45.4490531],[12.3914379,45.449153],[12.3915211,45.449027],[12.3918976,45.4489298],[12.3920064,45.4490639],[12.3919936,45.4492142],[12.3923201,45.4491278]]],[[[12.3915173,45.449739],[12.3904917,45.4492889],[12.3898681,45.45027],[12.390201,45.4502718],[12.3907183,45.449811],[12.3909104,45.4497804],[12.3910781,45.4498263],[12.3915173,45.449739]]],[[[12.3951498,45.450027],[12.3954686,45.4500738],[12.3957375,45.4494293],[12.3954289,45.449234],[12.3952983,45.4491998],[12.394023,45.4491062],[12.3939373,45.4494311],[12.3945839,45.4495644],[12.3947324,45.4496796],[12.3945275,45.450441],[12.3949001,45.4504869],[12.3947093,45.4501881],[12.3950589,45.4500225],[12.3952612,45.4494446],[12.3953419,45.4494662],[12.3951498,45.450027]]],[[[12.3892061,45.4497534],[12.3889424,45.4500594],[12.3891114,45.4502232],[12.3897746,45.4502628],[12.3899475,45.4499874],[12.3897529,45.4498605],[12.390064,45.4498002],[12.3901255,45.449703],[12.3895608,45.449568],[12.3892061,45.4497534]]],[[[12.3975621,45.4501422],[12.3978041,45.4501899],[12.397991,45.4503087],[12.3979846,45.4506256],[12.3980922,45.4506634],[12.3984443,45.450171],[12.3976428,45.4499307],[12.3975621,45.4501422]]],[[[12.3935928,45.4504869],[12.3929693,45.4503816],[12.3923585,45.4500945],[12.3922881,45.450333],[12.3930141,45.4503969],[12.3932907,45.4506706],[12.3933073,45.4511782],[12.3934904,45.4511845],[12.3935928,45.4504869]]],[[[12.3914213,45.4511296],[12.3914174,45.4507507],[12.3905544,45.4507534],[12.3906133,45.4512133],[12.3907644,45.4511557],[12.3914213,45.4511296]]],[[[12.3958028,45.4515995],[12.3960359,45.4512511],[12.3961729,45.4511935],[12.3963547,45.4512043],[12.3964866,45.4512628],[12.3965608,45.4513618],[12.3964942,45.4516985],[12.3969052,45.451477],[12.3971216,45.4515014],[12.3972484,45.4515995],[12.397251,45.4517462],[12.3967529,45.452532],[12.3972087,45.4527183],[12.3975455,45.4523051],[12.3973035,45.452189],[12.3972151,45.4519703],[12.397452,45.4518758],[12.3976082,45.451865],[12.3984725,45.4521377],[12.3988809,45.4514635],[12.3981575,45.4512736],[12.398009,45.4511845],[12.397032,45.4509694],[12.3968822,45.4510252],[12.3966825,45.4510189],[12.3963291,45.4508047],[12.3958668,45.4506904],[12.3944917,45.4504995],[12.3942497,45.450586],[12.3936812,45.4505014],[12.3935864,45.4511395],[12.3938323,45.4510783],[12.3941191,45.4512853],[12.3942714,45.451234],[12.3944379,45.4513654],[12.3942932,45.4514689],[12.3940627,45.4513186],[12.3939078,45.4513816],[12.3935851,45.4511485],[12.3935198,45.4516004],[12.3944981,45.45191],[12.3948425,45.4514023],[12.3950179,45.4512835],[12.3952318,45.4512574],[12.3955775,45.4513555],[12.3958028,45.4515995]]],[[[12.3941677,45.4526679],[12.3941959,45.4524239],[12.3942817,45.4522556],[12.3934507,45.4520522],[12.3933624,45.4526976],[12.3941677,45.4526679]]],[[[12.3919539,45.4518533],[12.3918028,45.4518506],[12.3915903,45.4520621],[12.3912932,45.4520936],[12.3915915,45.4527201],[12.3917017,45.4531242],[12.3920909,45.4529604],[12.3921729,45.4528587],[12.3920064,45.4526976],[12.3919539,45.4518533]]],[[[12.3932727,45.4527084],[12.393306,45.4523816],[12.3929437,45.4524068],[12.3926274,45.4522565],[12.3926492,45.4526292],[12.3925775,45.4528236],[12.3932727,45.4527084]]],[[[12.3948707,45.4526697],[12.3947708,45.4528902],[12.3956402,45.4532331],[12.3957887,45.4531773],[12.3954686,45.452928],[12.3954238,45.4528065],[12.3954776,45.4526733],[12.394863,45.4524275],[12.3948707,45.4526697]]],[[[12.3926953,45.453207],[12.3929962,45.4533384],[12.3931716,45.4530693],[12.3930461,45.4528101],[12.3926825,45.4528713],[12.3926953,45.453207]]],[[[12.3952983,45.4531701],[12.3947106,45.4529388],[12.3944328,45.4531971],[12.3938771,45.4534581],[12.3949731,45.4534833],[12.3952983,45.4531701]]],[[[12.4120128,45.460387],[12.4125813,45.4597966],[12.4120691,45.4600387],[12.4116504,45.4600279],[12.4114699,45.4601089],[12.4120128,45.460387]]],[[[12.4120333,45.4599784],[12.4130717,45.4593087],[12.4131562,45.4591476],[12.4134174,45.4590729],[12.4135262,45.4589217],[12.4138143,45.4588092],[12.4135813,45.4586427],[12.4135391,45.4584923],[12.4128399,45.4581197],[12.4121127,45.458802],[12.4123239,45.4590198],[12.4123009,45.4591341],[12.4122036,45.4592196],[12.4120538,45.4592691],[12.4118707,45.4592439],[12.4114917,45.4589424],[12.4113201,45.4591161],[12.4118259,45.4594833],[12.4119475,45.459658],[12.4122548,45.4593753],[12.412315,45.4593915],[12.4117222,45.4599694],[12.4120333,45.4599784]]],[[[12.4154264,45.4597156],[12.4151383,45.4595122],[12.4151511,45.4592961],[12.4155378,45.4591845],[12.4152638,45.4590252],[12.415169,45.4590756],[12.4151344,45.4592592],[12.4148079,45.4593384],[12.4146556,45.4592988],[12.4144469,45.4591521],[12.4133726,45.4599316],[12.41337,45.460045],[12.4132958,45.460135],[12.4130743,45.4602331],[12.4129821,45.4603402],[12.4128335,45.4603276],[12.4126184,45.4606076],[12.4128988,45.4607516],[12.4136389,45.4614833],[12.4140487,45.4612601],[12.4159117,45.4599433],[12.4158015,45.4596778],[12.4155787,45.4597273],[12.4154264,45.4597156]],[[12.4138271,45.4609217],[12.4133316,45.4607561],[12.4132804,45.4606049],[12.4133393,45.4604203],[12.4134456,45.460315],[12.4137119,45.4602727],[12.4146978,45.4596382],[12.4149629,45.45964],[12.4150973,45.4596787],[12.4151408,45.4598731],[12.4150435,45.4599874],[12.4141613,45.460577],[12.414201,45.4607525],[12.4140602,45.4608875],[12.4138271,45.4609217]]],[[[12.4149462,45.4617894],[12.4155903,45.4613141],[12.4158771,45.4605707],[12.4141344,45.4618389],[12.4138694,45.4619289],[12.4140832,45.4621971],[12.4143572,45.462126],[12.4145531,45.4620045],[12.4146415,45.4618533],[12.4147772,45.461793],[12.4149462,45.4617894]]],[[[12.4175134,45.4637093],[12.417201,45.4638632],[12.41758,45.4640945],[12.4184059,45.4635248],[12.4190282,45.463153],[12.4180883,45.4630126],[12.4175378,45.4634932],[12.4175685,45.4636031],[12.4175134,45.4637093]]],[[[12.4196402,45.4633627],[12.4180448,45.4643645],[12.4182727,45.4648929],[12.4184763,45.464676],[12.4186172,45.4646247],[12.4187618,45.4646283],[12.4200371,45.4637003],[12.4196402,45.4633627]]],[[[12.420886,45.4655545],[12.4214251,45.4649775],[12.4216248,45.4648497],[12.4206376,45.4639496],[12.4193227,45.4649352],[12.4194661,45.4650306],[12.4199565,45.4651233],[12.4206364,45.4655536],[12.4207529,45.4654941],[12.420886,45.4655545]]],[[[12.4200512,45.4659676],[12.4198067,45.4658821],[12.4197939,45.465829],[12.4199334,45.4656841],[12.4196338,45.4654995],[12.4191831,45.465541],[12.4184686,45.4652997],[12.4184174,45.465432],[12.4183035,45.4655149],[12.4179475,45.4656058],[12.4176901,45.4655653],[12.4173086,45.4657849],[12.4169347,45.4658947],[12.4169424,45.4660909],[12.4167913,45.4662376],[12.4185352,45.4670324],[12.4193303,45.467495],[12.4205467,45.4664509],[12.420516,45.4660639],[12.4201972,45.4659028],[12.4200512,45.4659676]]],[[[12.423493,45.4660576],[12.4230794,45.4655959],[12.4229065,45.4657948],[12.4226364,45.4658605],[12.4224738,45.4657975],[12.4220423,45.4654212],[12.4218758,45.4654779],[12.4214609,45.4658848],[12.4215237,45.4659802],[12.4212522,45.4661242],[12.4222458,45.466766],[12.4222932,45.4668911],[12.4222292,45.4670639],[12.4226184,45.4674113],[12.4232343,45.4669019],[12.423493,45.4660576]]],[[[12.4258182,45.470505],[12.4258374,45.4706517],[12.4255224,45.4708992],[12.4268873,45.4709622],[12.4269206,45.4708137],[12.427023,45.4707129],[12.4272919,45.4706544],[12.4278233,45.4704005],[12.4275173,45.4701854],[12.4273086,45.4701908],[12.4270602,45.4702799],[12.426872,45.4702592],[12.4267554,45.4701746],[12.4265877,45.4698227],[12.4256492,45.4696463],[12.4250986,45.4697498],[12.4249898,45.4699019],[12.4253611,45.469991],[12.425589,45.4699757],[12.4257657,45.47009],[12.425781,45.4702043],[12.4256607,45.4703906],[12.4258182,45.470505]]],[[[12.4246248,45.4712439],[12.4248681,45.4711035],[12.4247093,45.4704716],[12.424507,45.4709037],[12.4243444,45.471081],[12.4246248,45.4712439]]],[[[12.4228323,45.4711296],[12.4228873,45.4717957],[12.4235519,45.4713402],[12.4237081,45.4710846],[12.4239552,45.4710099],[12.4239078,45.4707579],[12.4228323,45.4711296]]],[[[12.4270512,45.4719397],[12.4270768,45.4721422],[12.4273316,45.472387],[12.4274738,45.4721872],[12.4277017,45.4720972],[12.4278656,45.4709028],[12.4274494,45.4710828],[12.4272049,45.4710999],[12.4269834,45.4710558],[12.4268937,45.4712907],[12.4267132,45.4713672],[12.4268054,45.471505],[12.4270538,45.4715095],[12.4271319,45.4717174],[12.4270512,45.4719397]]],[[[12.428735,45.4718551],[12.4284776,45.4711782],[12.4282663,45.4722889],[12.4286184,45.4721593],[12.428735,45.4718551]]],[[[12.4272689,45.472432],[12.4269898,45.4721575],[12.4270102,45.4716139],[12.4267452,45.4715527],[12.4266082,45.4713501],[12.4253841,45.471324],[12.4251024,45.4715149],[12.4251639,45.4716976],[12.4254494,45.4717912],[12.4256402,45.4717165],[12.4257516,45.4717912],[12.4261575,45.4717399],[12.4261396,45.4717804],[12.4258067,45.4718452],[12.4253854,45.4720396],[12.4256044,45.4722889],[12.4261204,45.4725383],[12.4261421,45.4727714],[12.4265327,45.472703],[12.426589,45.4726463],[12.4272689,45.472432]],[[12.426073,45.4718848],[12.426347,45.4719694],[12.426356,45.4720684],[12.4260883,45.4721521],[12.425991,45.4721395],[12.4259437,45.4720423],[12.426073,45.4718848]]],[[[12.4250666,45.4718497],[12.4242497,45.4722241],[12.4243803,45.4725023],[12.4241959,45.4731566],[12.4242625,45.4732241],[12.4260525,45.472793],[12.4260551,45.4726112],[12.4258988,45.4726067],[12.4258246,45.472514],[12.4254238,45.4723339],[12.4250666,45.4718497]]]]}
         }
       ],
       "landmarks": {
@@ -1366,14 +2253,668 @@
           "id": "se-osm-certosa-mud-flat",
           "title": "OpenStreetMap, La Certosa, mud flat, way 694043791 v7",
           "url": "https://www.openstreetmap.org/way/694043791"
+        },
+        {
+          "id": "sant-erasmo-ca-bianca-la-vela-sant-erasmo-scheda-crv-a-0001739",
+          "title": "Ca' Bianca La Vela, Sant'Erasmo (scheda CRV-A_0001739)",
+          "url": "https://beniculturali.regione.veneto.it/xway-front/application/crv/engine/crv.jsp?query=%28%5Bser_gen%5D%3D%22CRV-A_0001739%22%29&verbo=queryplain&view=%40completa"
+        },
+        {
+          "id": "osm-islands-2026-12-11",
+          "title": "OpenStreetMap building outlines, 11 December 2026",
+          "url": "https://www.openstreetmap.org/copyright"
+        },
+        {
+          "id": "sant-erasmo-casa-rurale-monofamiliare-a-due-piani-sant-erasmo-scheda-crv-a-0001723",
+          "title": "Casa rurale monofamiliare a due piani, Sant'Erasmo (scheda CRV-A_0001723)",
+          "url": "https://beniculturali.regione.veneto.it/xway-front/application/crv/engine/crv.jsp?query=%28%5Bser_gen%5D%3D%22CRV-A_0001723%22%29&verbo=queryplain&view=%40completa"
+        },
+        {
+          "id": "sant-erasmo-casa-rurale-di-notevoli-dimensioni-via-dei-forti-23-a-sant-erasmo-scheda-crv-a-0001726",
+          "title": "Casa rurale di notevoli dimensioni, via dei Forti 23/A, Sant'Erasmo (scheda CRV-A_0001726)",
+          "url": "https://beniculturali.regione.veneto.it/xway-front/application/crv/engine/crv.jsp?query=%28%5Bser_gen%5D%3D%22CRV-A_0001726%22%29&verbo=queryplain&view=%40completa"
+        },
+        {
+          "id": "sant-erasmo-ca-milner-sant-erasmo-scheda-crv-a-0001738",
+          "title": "Ca' Milner, Sant'Erasmo (scheda CRV-A_0001738)",
+          "url": "https://beniculturali.regione.veneto.it/xway-front/application/crv/engine/crv.jsp?query=%28%5Bser_gen%5D%3D%22CRV-A_0001738%22%29&verbo=queryplain&view=%40completa"
         }
       ],
       "note": {
-        "en": "The models and surfaces of 1846 are carried forward, each with its own grades, and the Sant’Andrea fort takes the form photographed by 1910. The Tezon Grande, the Torre Massimiliana (1843–44) and the Ridotto Nuovo’s casemate (1832–33) are drawn as their own models, graded each on its sources. The Certosa, handed to the military in 1810 and then demolished at a date no open source fixes, is held; so are the lost works, churches and farms, which no open source locates. Denaix’s sheet 29 (1809–1811) is a presence check only. No ordinary building is drawn: no open source of this edition ties a farm, house or work to a present outline, so every outline is held, and the ordinary fabric is graded D. The seaward shore is today’s, a D placeholder: the inlet maps of 1878 and 1897–1901 that show it cannot be reused. The jetties, outside this area’s ground, are held. No open dated source shows the jetties or the sand spit off the shore in 1913, so they are held. Molmenti and Mantovani’s photographs, published in 1910, show the Sant’Andrea fort and the Vignole landing; the landing’s house, church and boathouse are not located, so they are held, as are the range-finder towers and the Guardia di Finanza barracks.",
-        "it": "I modelli e le superfici del 1846 sono riportati in avanti, ciascuno con i propri gradi, e il forte di Sant’Andrea prende la forma fotografata entro il 1910. Il Tezon Grande, la Torre Massimiliana (1843–44) e la casamatta del Ridotto Nuovo (1832–33) sono disegnati come modelli propri, ciascuno con i gradi delle sue fonti. La Certosa, consegnata al militare nel 1810 e poi demolita in una data che nessuna fonte aperta fissa, resta in sospeso; così le opere, le chiese e i poderi scomparsi, che nessuna fonte aperta localizza. Il foglio 29 di Denaix (1809–1811) vale solo come verifica di presenza. Nessun edificio ordinario è disegnato: nessuna fonte aperta di questa edizione lega un podere, una casa o un’opera a una sagoma odierna, perciò ogni sagoma resta in sospeso e il tessuto ordinario ha grado D. La riva verso mare è quella odierna, un segnaposto D: le mappe della bocca del 1878 e del 1897–1901 che la mostrano non si possono riusare. Le dighe, fuori dal suolo di quest’area, restano in sospeso. Nessuna fonte aperta datata mostra le dighe o la lingua di sabbia davanti alla riva nel 1913, perciò restano in sospeso. Le fotografie di Molmenti e Mantovani, pubblicate nel 1910, mostrano il forte di Sant’Andrea e l’approdo delle Vignole; la casa, la chiesa e la cavana dell’approdo non sono localizzate, perciò restano in sospeso, come le torri telemetriche e la caserma della Guardia di Finanza."
-      }
+        "en": "The models and surfaces of 1846 are carried forward, each with its own grades, and the Sant’Andrea fort takes the form photographed by 1910. The Tezon Grande, the Torre Massimiliana (1843–44) and the Ridotto Nuovo’s casemate (1832–33) are drawn as their own models, graded each on its sources. The Certosa, handed to the military in 1810 and then demolished at a date no open source fixes, is held; so are the lost works, churches and farms, which no open source locates. Denaix’s sheet 29 (1809–1811) is a presence check only. Scattered farms illustrate cultivation. The placement and dimensions of the ordinary ranges are conjectural (D). No individual farm outline is carried back. The seaward shore is today’s, a D placeholder: the inlet maps of 1878 and 1897–1901 that show it cannot be reused. The jetties, outside this area’s ground, are held. No open dated source shows the jetties or the sand spit off the shore in 1913, so they are held. Molmenti and Mantovani’s photographs, published in 1910, show the Sant’Andrea fort and the Vignole landing. An estimated two-storey house suggests the landing. Its location is uncertain. The church, boathouse, range-finder towers and Guardia di Finanza barracks are omitted.",
+        "it": "I modelli e le superfici del 1846 sono riportati in avanti, ciascuno con i propri gradi, e il forte di Sant’Andrea prende la forma fotografata entro il 1910. Il Tezon Grande, la Torre Massimiliana (1843–44) e la casamatta del Ridotto Nuovo (1832–33) sono disegnati come modelli propri, ciascuno con i gradi delle sue fonti. La Certosa, consegnata al militare nel 1810 e poi demolita in una data che nessuna fonte aperta fissa, resta in sospeso; così le opere, le chiese e i poderi scomparsi, che nessuna fonte aperta localizza. Il foglio 29 di Denaix (1809–1811) vale solo come verifica di presenza. Case sparse illustrano la coltivazione. Posizione e dimensioni dei corpi ordinari sono ipotetiche (D). Non è riportata a ritroso la sagoma di alcun podere. La riva verso mare è quella odierna, un segnaposto D: le mappe della bocca del 1878 e del 1897–1901 che la mostrano non si possono riusare. Le dighe, fuori dal suolo di quest’area, restano in sospeso. Nessuna fonte aperta datata mostra le dighe o la lingua di sabbia davanti alla riva nel 1913, perciò restano in sospeso. Le fotografie di Molmenti e Mantovani, pubblicate nel 1910, mostrano il forte di Sant’Andrea e l’approdo delle Vignole. Una casa ipotetica a due piani suggerisce l’approdo. La sua posizione è incerta. Sono omesse la chiesa, la cavana, le torri telemetriche e la caserma della Guardia di Finanza."
+      },
+      "blockGroups": [
+        {
+          "id": "cultivation",
+          "geometry": {"type":"MultiPolygon","coordinates":[[[[12.3966633,45.450811],[12.3964571,45.4507201],[12.3963969,45.4507894],[12.3966031,45.4508794],[12.3966633,45.450811]]],[[[12.3922881,45.4510621],[12.3920474,45.4510378],[12.392032,45.4511179],[12.3922727,45.4511422],[12.3922881,45.4510621]]],[[[12.4130026,45.4602313],[12.4128131,45.4601575],[12.4127567,45.4602286],[12.4129475,45.4603024],[12.4130026,45.4602313]]],[[[12.4182305,45.4651197],[12.4180679,45.4651917],[12.4181293,45.4652601],[12.4182919,45.465189],[12.4182305,45.4651197]]]]},
+          "storeys": 2,
+          "type": "casa",
+          "grades": {
+            "position": "D",
+            "footprint": "D",
+            "height": "D",
+            "roof": "D",
+            "appearance": "D",
+            "date": "D"
+          },
+          "sources": [
+            {
+              "id": "sant-erasmo-casa-rurale-monofamiliare-a-due-piani-sant-erasmo-scheda-crv-a-0001723",
+              "title": "Casa rurale monofamiliare a due piani, Sant'Erasmo (scheda CRV-A_0001723)",
+              "url": "https://beniculturali.regione.veneto.it/xway-front/application/crv/engine/crv.jsp?query=%28%5Bser_gen%5D%3D%22CRV-A_0001723%22%29&verbo=queryplain&view=%40completa"
+            },
+            {
+              "id": "sant-erasmo-casa-rurale-di-notevoli-dimensioni-via-dei-forti-23-a-sant-erasmo-scheda-crv-a-0001726",
+              "title": "Casa rurale di notevoli dimensioni, via dei Forti 23/A, Sant'Erasmo (scheda CRV-A_0001726)",
+              "url": "https://beniculturali.regione.veneto.it/xway-front/application/crv/engine/crv.jsp?query=%28%5Bser_gen%5D%3D%22CRV-A_0001726%22%29&verbo=queryplain&view=%40completa"
+            },
+            {
+              "id": "sant-erasmo-ca-milner-sant-erasmo-scheda-crv-a-0001738",
+              "title": "Ca' Milner, Sant'Erasmo (scheda CRV-A_0001738)",
+              "url": "https://beniculturali.regione.veneto.it/xway-front/application/crv/engine/crv.jsp?query=%28%5Bser_gen%5D%3D%22CRV-A_0001738%22%29&verbo=queryplain&view=%40completa"
+            },
+            {
+              "id": "se-wiki-santerasmo",
+              "title": "Wikipedia (it), Sant'Erasmo (Venezia)",
+              "url": "https://it.wikipedia.org/wiki/Sant'Erasmo_(Venezia)"
+            },
+            {
+              "id": "osm-islands-2026-12-11",
+              "title": "OpenStreetMap building outlines, 11 December 2026",
+              "url": "https://www.openstreetmap.org/copyright"
+            }
+          ],
+          "note": {
+            "en": "Scattered farmhouses evoke cultivation on Sant’Erasmo. The later rural buildings in the regional catalogue suggest the low farm type. The locations, number and continuity of these examples are conjectural, especially before the late seventeenth century.",
+            "it": "Case sparse evocano la coltivazione a Sant’Erasmo. Gli edifici rurali più tardi del catalogo regionale suggeriscono la tipologia della casa bassa. Posizioni, numero e continuità degli esempi sono ipotetici, soprattutto prima del tardo Seicento."
+          },
+          "whole": true
+        },
+        {
+          "id": "punta-vela",
+          "geometry": {"type":"MultiPolygon","coordinates":[[[[12.4254712,45.4719586],[12.425726,45.4718551],[12.4256492,45.4717615],[12.4253944,45.471865],[12.4254712,45.4719586]]]]},
+          "storeys": 2,
+          "type": "casa",
+          "grades": {
+            "position": "D",
+            "footprint": "D",
+            "height": "D",
+            "roof": "D",
+            "appearance": "D",
+            "date": "C"
+          },
+          "sources": [
+            {
+              "id": "sant-erasmo-ca-bianca-la-vela-sant-erasmo-scheda-crv-a-0001739",
+              "title": "Ca' Bianca La Vela, Sant'Erasmo (scheda CRV-A_0001739)",
+              "url": "https://beniculturali.regione.veneto.it/xway-front/application/crv/engine/crv.jsp?query=%28%5Bser_gen%5D%3D%22CRV-A_0001739%22%29&verbo=queryplain&view=%40completa"
+            },
+            {
+              "id": "osm-islands-2026-12-11",
+              "title": "OpenStreetMap building outlines, 11 December 2026",
+              "url": "https://www.openstreetmap.org/copyright"
+            }
+          ],
+          "note": {
+            "en": "The regional catalogue reports a house with a boathouse at Punta Vela on Gallo’s map of 1552. The house type follows the two levels in the catalogue. Its plan is conjectural.",
+            "it": "Il catalogo regionale segnala una casa con cavana a Punta Vela nella carta di Gallo del 1552. La tipologia segue i due piani del catalogo. La pianta è ipotetica."
+          },
+          "whole": true
+        },
+        {
+          "id": "boarie",
+          "geometry": {"type":"MultiPolygon","coordinates":[[[[12.3918899,45.4489748],[12.3915557,45.4490648],[12.3916108,45.4491656],[12.3919449,45.4490756],[12.3918899,45.4489748]]],[[[12.3920192,45.4492556],[12.3920704,45.4493483],[12.3923803,45.4492646],[12.3923303,45.4491719],[12.3920192,45.4492556]]],[[[12.3938118,45.4511206],[12.3937183,45.4511818],[12.3939283,45.4513393],[12.3940218,45.4512781],[12.3938118,45.4511206]]],[[[12.3943739,45.4513681],[12.394251,45.4512763],[12.3941665,45.4513312],[12.3942894,45.4514239],[12.3943739,45.4513681]]],[[[12.419904,45.4657768],[12.4198515,45.4658497],[12.4200563,45.4659226],[12.4201088,45.4658506],[12.419904,45.4657768]]],[[[12.4203752,45.4658713],[12.4203227,45.4659433],[12.4205045,45.466009],[12.420557,45.465937],[12.4203752,45.4658713]]]]},
+          "storeys": 2,
+          "type": "casa",
+          "grades": {
+            "position": "D",
+            "footprint": "D",
+            "height": "D",
+            "roof": "D",
+            "appearance": "D",
+            "date": "C"
+          },
+          "sources": [
+            {
+              "id": "sant-erasmo-casa-rurale-monofamiliare-a-due-piani-sant-erasmo-scheda-crv-a-0001723",
+              "title": "Casa rurale monofamiliare a due piani, Sant'Erasmo (scheda CRV-A_0001723)",
+              "url": "https://beniculturali.regione.veneto.it/xway-front/application/crv/engine/crv.jsp?query=%28%5Bser_gen%5D%3D%22CRV-A_0001723%22%29&verbo=queryplain&view=%40completa"
+            },
+            {
+              "id": "sant-erasmo-casa-rurale-di-notevoli-dimensioni-via-dei-forti-23-a-sant-erasmo-scheda-crv-a-0001726",
+              "title": "Casa rurale di notevoli dimensioni, via dei Forti 23/A, Sant'Erasmo (scheda CRV-A_0001726)",
+              "url": "https://beniculturali.regione.veneto.it/xway-front/application/crv/engine/crv.jsp?query=%28%5Bser_gen%5D%3D%22CRV-A_0001726%22%29&verbo=queryplain&view=%40completa"
+            },
+            {
+              "id": "sant-erasmo-ca-milner-sant-erasmo-scheda-crv-a-0001738",
+              "title": "Ca' Milner, Sant'Erasmo (scheda CRV-A_0001738)",
+              "url": "https://beniculturali.regione.veneto.it/xway-front/application/crv/engine/crv.jsp?query=%28%5Bser_gen%5D%3D%22CRV-A_0001738%22%29&verbo=queryplain&view=%40completa"
+            },
+            {
+              "id": "osm-islands-2026-12-11",
+              "title": "OpenStreetMap building outlines, 11 December 2026",
+              "url": "https://www.openstreetmap.org/copyright"
+            }
+          ],
+          "note": {
+            "en": "The regional records describe groups at the west and east ends by 1691 and on later drawings. These examples suggest working farms. Their positions and survival are inferred.",
+            "it": "Le schede regionali descrivono gruppi alle estremità occidentale e orientale entro il 1691 e in disegni successivi. Gli esempi suggeriscono aziende agricole. Posizioni e permanenza sono dedotte."
+          },
+          "whole": true
+        },
+        {
+          "id": "vignole-landing",
+          "geometry": {"type":"MultiPolygon","coordinates":[[[[12.3787222,45.4412727],[12.3789373,45.4412961],[12.3789577,45.4412079],[12.3787426,45.4411836],[12.3787222,45.4412727]]]]},
+          "storeys": 2,
+          "type": "casa",
+          "grades": {
+            "position": "D",
+            "footprint": "D",
+            "height": "C",
+            "roof": "D",
+            "appearance": "D",
+            "date": "C"
+          },
+          "sources": [
+            {
+              "id": "sant-erasmo-le-isole-della-laguna-veneta-p-139-le-vignole-photograph-by-f-trombini",
+              "title": "Le isole della Laguna veneta, p. 139: Le Vignole (photograph by F. Trombini)",
+              "url": "https://archive.org/details/leisoledellalagu00molm/page/n152/mode/1up"
+            },
+            {
+              "id": "osm-islands-2026-12-11",
+              "title": "OpenStreetMap building outlines, 11 December 2026",
+              "url": "https://www.openstreetmap.org/copyright"
+            }
+          ],
+          "note": {
+            "en": "A house of two storeys by the landing appears in the photograph published in 1910. The precise landing and house plan are uncertain.",
+            "it": "Una casa di due piani presso lo sbarco compare nella fotografia pubblicata nel 1910. Il punto di approdo e la pianta della casa sono incerti."
+          },
+          "whole": true
+        }
+      ]
     },
     "1997": {
+      "keep": [
+        "island-ctrn-00083e85-3ac7-4474-9382-c960719730a3",
+        "island-ctrn-0028e872-720b-419a-9ab1-3374f9fcb09e",
+        "island-ctrn-0083b2f2-1982-4942-9d2d-48b9ef29b588",
+        "island-ctrn-0114768f-c4e5-477f-889c-e84c54d02561",
+        "island-ctrn-01740d75-dc9f-43f2-a665-1b8191b50821",
+        "island-ctrn-01a34c65-3fb0-4dab-8873-c21fb04cb856",
+        "island-ctrn-01c4963f-50ef-4d8f-8a70-5202d3609f5e",
+        "island-ctrn-01d30970-60ba-4c2e-b846-c43c8959dab1",
+        "island-ctrn-01f94942-7830-4bc8-bf89-c07d6281e270",
+        "island-ctrn-02b0f00e-38c5-47db-b398-7a4c077347ea",
+        "island-ctrn-02d02def-a8e9-424b-a994-3c443bb57df8",
+        "island-ctrn-036b03ae-b379-4b1b-8220-6762495f7d8a",
+        "island-ctrn-045356ff-446f-4f9b-9be5-e2c09ed0c0c1",
+        "island-ctrn-04b7fa24-7045-4c97-bd6c-0446e5fe6a09",
+        "island-ctrn-04defb55-d98e-414e-9f29-0a01c4de8b9d",
+        "island-ctrn-04e8cde3-3636-440c-9543-64b4fac09223",
+        "island-ctrn-04fe00c6-673f-4ba9-9d3a-0e9969174ff7",
+        "island-ctrn-0512eddd-cd78-4164-9428-1bde1add15e1",
+        "island-ctrn-0656aadd-fdd1-4791-8ddf-d0774d49b453",
+        "island-ctrn-06ac658c-cbf4-4293-b531-02d34239d696",
+        "island-ctrn-0745b7cc-1825-4e62-95aa-5f691673a5c3",
+        "island-ctrn-088db599-033f-4d3c-b100-9e710aeb850f",
+        "island-ctrn-08ec3684-ec52-4f5d-951c-3ec7b8956e0f",
+        "island-ctrn-094ee0f0-0ea2-4ff0-9d06-ca0cae747b78",
+        "island-ctrn-098babd5-896f-433a-bfa3-a2334e58c392",
+        "island-ctrn-0b28547c-10b8-457e-8e34-4ff2dd1ba335",
+        "island-ctrn-0b32932e-4db1-46db-ba57-11c0b445f094",
+        "island-ctrn-0bb80635-7885-4d4f-98d1-2d0ef1e3c481",
+        "island-ctrn-0c0a2a2b-94b4-4c0c-acd4-97857f7aa649",
+        "island-ctrn-0c875820-4cf4-4369-8f45-e9de6cf0a413",
+        "island-ctrn-0d494058-7a8f-4899-be30-ddc3f1b8b3b6",
+        "island-ctrn-0dacbbec-c3ec-42c3-8b3c-a566ef5bde0b",
+        "island-ctrn-0e386ed1-62c4-4b34-bacc-541edf9f081a",
+        "island-ctrn-10ca6794-95f6-4cc4-a01a-e743a492280b",
+        "island-ctrn-11fa488c-6d81-4851-87cd-bfe18030b48c",
+        "island-ctrn-1244135b-0167-4108-a54f-46cbc5df3935",
+        "island-ctrn-12ee0a9c-cbf6-4b9b-9b3a-aece84339565",
+        "island-ctrn-1339d1cf-5300-48d5-a1ef-2f0e50c97c36",
+        "island-ctrn-1408c4d5-d214-4af1-825e-cb6baefb84b1",
+        "island-ctrn-1455776c-aa61-4b5c-828e-d3e1378ab2e7",
+        "island-ctrn-14c88922-d3c3-41c3-a1e8-4c255b05609b",
+        "island-ctrn-14cb64df-5ee7-4fa9-ac71-c395839f2077",
+        "island-ctrn-151e4f90-dc08-434c-9b19-0b4a7edacfde",
+        "island-ctrn-168d1973-a36b-4abc-8a51-f7c71173a2c3",
+        "island-ctrn-16963387-72ab-422d-95ac-82c8703d4c74",
+        "island-ctrn-16ce430c-28f9-4d22-89d2-8651a42aa95d",
+        "island-ctrn-1739a79c-d390-46a5-858e-da76895177b3",
+        "island-ctrn-1788b4bb-83a4-4171-88b5-e1baade62f61",
+        "island-ctrn-1807af36-9e4e-496b-9425-b450ba6d8fd7",
+        "island-ctrn-181a2564-87aa-46ee-b635-30ef345a3d60",
+        "island-ctrn-183ffb59-f8f1-490b-8798-95eb82456428",
+        "island-ctrn-1850440b-0370-4d3e-8f11-850347046387",
+        "island-ctrn-192794aa-0a82-4d6a-889f-bb7781b1c6f4",
+        "island-ctrn-1a3de6f1-08e4-4ede-a47a-55d5e64ba6ef",
+        "island-ctrn-1a7dc544-4a7c-4ac5-8cda-d6777ccf8bbc",
+        "island-ctrn-1b8c7fd4-db5d-487f-bc10-ef105aee470d",
+        "island-ctrn-1ba2f5c8-9edb-4ca7-b2af-46bc54c10901",
+        "island-ctrn-1cc53291-e9fe-48d5-9f35-50dbe2b63fa2",
+        "island-ctrn-1cf7b614-a9d7-413e-bfe1-082d8f307966",
+        "island-ctrn-1d25864f-d14d-4f0a-929a-f8f9ff49e836",
+        "island-ctrn-1d595160-b9ac-44e8-a5bb-71d1c969697a",
+        "island-ctrn-1d9a34bc-6023-475a-b048-b83ba8041271",
+        "island-ctrn-1dd6cba4-2ad8-493b-a70f-99b053eb1fb8",
+        "island-ctrn-1e81e091-19ca-444c-aa98-60b99baeda92",
+        "island-ctrn-1f3fbcb8-2b9c-4114-aa24-8487b423a488",
+        "island-ctrn-1ffec746-5025-4e12-8768-4f25e35e7a98",
+        "island-ctrn-20e023db-9322-4442-9069-59336fc4a473",
+        "island-ctrn-2157aeec-0272-4161-98fa-8feca98356c7",
+        "island-ctrn-2185feaa-105f-44ff-9f14-d6d985e6fe7a",
+        "island-ctrn-22c86573-3891-495f-912b-f25d617544f4",
+        "island-ctrn-233dcd8d-32e4-4d3e-9314-8dc68afbb407",
+        "island-ctrn-235ff80f-5b80-4c86-83ab-81788edbc965",
+        "island-ctrn-238f0f7a-f199-41a9-8cd2-90ca1cac3ae5",
+        "island-ctrn-23a33762-9d60-4f0e-853c-53f135e08003",
+        "island-ctrn-246913ac-f00f-4d11-a29c-d064afbcc29e",
+        "island-ctrn-24eba74f-c35f-4ea5-b270-478d52468f65",
+        "island-ctrn-25e22c35-f261-4953-b9c3-214e7b90888f",
+        "island-ctrn-2679dfc8-7aec-4130-a1ff-f9509cbb8ce4",
+        "island-ctrn-26df11fa-8628-44d3-b533-3a6ca9c1a84d",
+        "island-ctrn-29b9d08f-57c0-4a0b-8cd4-e9678dd4b4b4",
+        "island-ctrn-2a0fd3f5-18c2-40a1-bf34-c5cd46ec1ca0",
+        "island-ctrn-2a3c5193-3d62-4d9e-ae21-c54a0ceb0f78",
+        "island-ctrn-2a5f980b-fda4-49f5-a77f-7574a0615c84",
+        "island-ctrn-2b65ffa1-a290-41fc-90f9-e4cc0944a39a",
+        "island-ctrn-2b8df483-ed88-4233-9d9f-06a13d80c8cc",
+        "island-ctrn-2c663680-2a4e-4adb-ab5a-e60cd070d65c",
+        "island-ctrn-2c75d1d8-6140-4dab-87ec-2f16dffd5d22",
+        "island-ctrn-2c879676-3a3b-4c02-922f-f03cd3f8abe1",
+        "island-ctrn-2cbd41a4-04af-4560-8ecc-0299dae1c638",
+        "island-ctrn-2cc9de7e-322b-48ef-a1f0-755ffd1d2025",
+        "island-ctrn-2d2e01db-af01-4cb4-822f-6b1a92ff76ff",
+        "island-ctrn-2d5e3bfc-ecce-4c3d-b551-f309de79f992",
+        "island-ctrn-2fc21a58-92b6-4e71-a3cb-cae23b02f2f2",
+        "island-ctrn-304effe3-24a0-42b9-8f6c-9e0796dec86b",
+        "island-ctrn-30af74f2-cd5e-4ecc-aa2a-49bb72f52e9a",
+        "island-ctrn-31ba940f-8005-4b6d-8002-95330e4cf969",
+        "island-ctrn-31dcce97-6b22-4fb9-b50e-accbe10dfb48",
+        "island-ctrn-32222567-8bb4-484f-b324-d8027ddfc388",
+        "island-ctrn-32239aad-e14c-4e97-a402-c2c86c55783b",
+        "island-ctrn-326b7c02-a05a-495e-bacb-6b511d849bf2",
+        "island-ctrn-32c3368e-a813-406d-81b3-2d0a764cf6dc",
+        "island-ctrn-33bc4a71-7e40-4123-b135-f059132a887a",
+        "island-ctrn-347f0c9b-bf5b-443f-a13c-40054b5b1848",
+        "island-ctrn-34a0bbe5-c940-4d91-bf7b-38a1f3052986",
+        "island-ctrn-34e12d1c-499c-45ce-b208-fd5dbe45d3ec",
+        "island-ctrn-3505ef7c-cd2d-4f06-a032-cb7e8ac55335",
+        "island-ctrn-3632482a-813e-4609-a1a4-2745fbde2b06",
+        "island-ctrn-37089924-9d54-4afd-a721-e51383e2dd51",
+        "island-ctrn-3837d221-fa0d-4a23-8d07-fb2f20451c00",
+        "island-ctrn-38e74678-a628-4c2b-9ad5-8642ef660693",
+        "island-ctrn-39100f21-773d-45dc-9d5b-c53f559ed92c",
+        "island-ctrn-39277eb6-0190-44a4-9d6a-7374026f3df7",
+        "island-ctrn-39325c62-26f7-40f2-93af-0a32a2280a5b",
+        "island-ctrn-3b063f58-8939-44e6-ab0c-47b30da2448c",
+        "island-ctrn-3bd7fd25-9e6c-40d5-b752-52fafd8e2e52",
+        "island-ctrn-3d59227c-93da-4a09-85a9-d25f58990e94",
+        "island-ctrn-3d65a04a-6db3-445d-9de9-2a1662edfe33",
+        "island-ctrn-3db1fe30-d22c-471f-97d0-3595ca17af13",
+        "island-ctrn-3e00edea-9cae-4456-bb3f-179d61a97575",
+        "island-ctrn-3e620dcd-a61e-4247-aa6e-2310377afb05",
+        "island-ctrn-3f1c74b4-473a-4ad1-9835-94a70e9d4eeb",
+        "island-ctrn-3fd2f7fb-36d8-4fdd-a2a0-eec26f597dd7",
+        "island-ctrn-3fe13ca6-15ed-442d-a033-52a17e58909d",
+        "island-ctrn-40a4d18e-ae97-49ee-ade5-75d493cbf646",
+        "island-ctrn-40e89e65-0d4a-408f-a59c-8aa6bd6a5274",
+        "island-ctrn-41151273-870b-429e-b285-8b44d0ba2899",
+        "island-ctrn-42084d8c-fcd5-4f17-8564-6978c8df3550",
+        "island-ctrn-44288577-bf4b-4c78-9766-cb803b498625",
+        "island-ctrn-44d41180-a6f6-4329-9777-49ea6eebb8ac",
+        "island-ctrn-4504d568-6871-499d-b2d9-d85b276380da",
+        "island-ctrn-451af129-5a23-4ee4-95c5-fa282b9872bf",
+        "island-ctrn-455f29e5-7528-428b-99a9-74c18defb0de",
+        "island-ctrn-463488d0-c2f8-4a78-b11d-90d38df73276",
+        "island-ctrn-469a12f2-71dc-4da6-9241-c089fd2cd4db",
+        "island-ctrn-469f3df5-294b-4e84-98ee-67a38784f30c",
+        "island-ctrn-476f7ad0-963e-4b6e-93be-ede5b51a959f",
+        "island-ctrn-47a79e85-256f-418f-af56-a4632836f74b",
+        "island-ctrn-4852f96b-8909-4e12-851e-18d2c658d41e",
+        "island-ctrn-494ea30e-1716-4d49-a151-ea80494cdbeb",
+        "island-ctrn-4b0cc22f-5f49-4cce-807d-34f0fce79d21",
+        "island-ctrn-4b94d069-a28e-4d36-8689-5283f55149f4",
+        "island-ctrn-4cb28a08-26ba-4e24-8618-d918337dc57c",
+        "island-ctrn-4d8f341e-6877-41a3-8cca-13d2c4c9bcf3",
+        "island-ctrn-4e4c4641-56d3-40c1-b0ae-e52970d6123f",
+        "island-ctrn-4e63f873-4ac7-45f3-bbbf-baa36b0703f2",
+        "island-ctrn-4e9d4ed0-a70d-4cf3-948a-65a433407eee",
+        "island-ctrn-4ea89b42-38c6-47fc-ac62-44789a0b5c96",
+        "island-ctrn-4ef743eb-d87d-4d26-9e15-793fdfd6ac93",
+        "island-ctrn-4f1c3ac6-a24a-4b5f-8095-b696931ebad2",
+        "island-ctrn-4f1d5f17-bef4-4ba8-b836-809a74e05a59",
+        "island-ctrn-4fb4fbb1-16f3-48ce-a83a-e0cd0dd2e174",
+        "island-ctrn-4fbb56df-23ce-4a2d-a844-6ec75e1edf7f",
+        "island-ctrn-4fce838c-567c-4187-9f0b-2341921b3a26",
+        "island-ctrn-4fe3c058-d24a-4ced-9419-9755bece2994",
+        "island-ctrn-50377a14-9ee6-4c35-818d-2bd8cfae15a5",
+        "island-ctrn-51034b47-c62d-470c-a36e-b5cc3ae3aa8e",
+        "island-ctrn-5105c725-3388-4b10-bad3-21d6c25c31cf",
+        "island-ctrn-51c52f64-9a5d-4d3d-b6db-6ab8e95d2a45",
+        "island-ctrn-5309008d-11d1-46ff-9532-01d4e3d72a41",
+        "island-ctrn-531e18f0-b46b-4e9c-85b3-3787c0c8b87c",
+        "island-ctrn-5321aa15-0e93-4548-a35d-f6037de6cdc4",
+        "island-ctrn-54704568-ac81-4cf1-9987-3cc4df63ca8a",
+        "island-ctrn-56eb4057-2fb1-4bee-bc30-53258736c8ab",
+        "island-ctrn-56ed54dc-e7f0-4d07-ab81-536e66da6980",
+        "island-ctrn-57cb6d45-2c5d-41ec-a361-44179a90b63d",
+        "island-ctrn-5831a765-274c-4f08-a20b-9608690f28cd",
+        "island-ctrn-5831c9b4-d76b-43aa-8f68-29d4a1a661e1",
+        "island-ctrn-596954cc-1c64-48a0-b381-2745df1a6b4d",
+        "island-ctrn-59f3da73-ba8c-4330-b13b-6ff4d04432f0",
+        "island-ctrn-5a9e9507-6d83-4b80-8e92-43b5195baac0",
+        "island-ctrn-5ba3a3cb-f25d-4476-9059-a18b3e6bbc07",
+        "island-ctrn-5c6fba9a-b276-4af0-88d3-22ebc877c14f",
+        "island-ctrn-5cf80111-77cf-432e-ad7d-fff9448a8287",
+        "island-ctrn-5d2cbb06-9465-4640-8a1a-aeff084f55a3",
+        "island-ctrn-5d3ac813-d9d3-4153-860b-cd1e31baa890",
+        "island-ctrn-5d54d9ef-99d6-4249-b334-e4981211e499",
+        "island-ctrn-5de86da1-d2bb-4f73-aad3-e61b84342fe7",
+        "island-ctrn-5ef4dfbf-cef0-4168-96da-0447f9c99a42",
+        "island-ctrn-5f5886db-a64b-441b-b1f7-be766708f92b",
+        "island-ctrn-61e06361-ea01-4318-8962-470b5ee5952a",
+        "island-ctrn-62b6f71d-cb73-46e5-9ccb-6bad583224d8",
+        "island-ctrn-62b92b02-7e38-402e-bf13-49bba9b024ec",
+        "island-ctrn-62baa6e5-0552-4584-b59d-f7ad8962a031",
+        "island-ctrn-62dbc7cc-c49a-4c87-9f32-7b53d898e1c7",
+        "island-ctrn-63547071-0a94-43f1-b259-51c3643789f6",
+        "island-ctrn-63928a5e-44f7-4b62-99c5-125c3aea65d9",
+        "island-ctrn-643107a7-1cd6-4c2c-9f8f-a251a7d85637",
+        "island-ctrn-655c2854-d4f4-4af7-9710-61f0a09b3a62",
+        "island-ctrn-662eaa0a-96eb-41f5-bd47-a89a84dbb672",
+        "island-ctrn-6697be9f-6932-48a7-b430-73b843d25ddb",
+        "island-ctrn-66c55e3e-880b-4242-a6a7-bc3b8928f23c",
+        "island-ctrn-67d4480a-8895-4d67-846c-4fa3c353b464",
+        "island-ctrn-6853e3c7-241a-46b7-94fa-c628dd2cb48a",
+        "island-ctrn-6925b04d-cfb1-4724-840a-ba0018bffb3f",
+        "island-ctrn-692f6a7b-4398-4896-a1b3-653da31081d9",
+        "island-ctrn-6a11d638-1344-400a-9e13-3126ea50e95f",
+        "island-ctrn-6ac9c8a8-6f8e-4fcc-9d51-e64ff8db521d",
+        "island-ctrn-6ad2ce8b-264d-48ea-8ac5-a5ed92c3981c",
+        "island-ctrn-6afc9e41-83a2-4fe7-a380-9012970820e7",
+        "island-ctrn-6b9df043-0925-4c0d-974b-058162ddb82b",
+        "island-ctrn-6bc87a1e-d6f0-4b88-98f9-9a37342d43aa",
+        "island-ctrn-6c106705-8110-44f8-8cf8-adc6385a9ea6",
+        "island-ctrn-6e76f9ff-7ec9-46e6-9278-bb9cb2e93b54",
+        "island-ctrn-6e92cbd9-6a47-440a-a47f-c71579a381b7",
+        "island-ctrn-6f6e3c83-9fc5-43e1-8dc8-f8191a4292b8",
+        "island-ctrn-6fb9b18e-9823-4e77-a5f8-2c14637c915f",
+        "island-ctrn-6ff10c5e-bd9c-4f4f-b9d2-b024bd076efa",
+        "island-ctrn-71517bbf-4e2d-4017-ac16-8a8e5a6749e5",
+        "island-ctrn-72ac9fc8-2b24-4e0b-8cc7-d29de123c343",
+        "island-ctrn-72ffb4bf-ec54-40a6-953c-df48c435b190",
+        "island-ctrn-737f2dd6-9311-457d-9b4a-6d7b19695063",
+        "island-ctrn-739f57c6-beae-4048-b211-61f8f4cfddcd",
+        "island-ctrn-74c87e6d-5659-4a6c-abab-f4a33eddd0bd",
+        "island-ctrn-75646034-0aa2-4524-9b7f-eb7a6c6abc3f",
+        "island-ctrn-7608c44c-0bb2-4bc6-ba61-25a86b3df61b",
+        "island-ctrn-761b43b1-05f1-440c-b331-26a0a0770841",
+        "island-ctrn-7674ca9f-b843-4a18-9d7b-aa0ed8f0013f",
+        "island-ctrn-76c8ea13-0b86-412a-8ec9-f70ec5feac82",
+        "island-ctrn-77676c77-9b06-4188-b3f2-bf8ddc6ba02e",
+        "island-ctrn-77850372-06ac-4326-90b6-7cbbf48dc293",
+        "island-ctrn-78fc3a1e-985d-46b1-a9c6-33a9cf0213d0",
+        "island-ctrn-7a1c453f-43ed-471e-b8a6-e3550082443a",
+        "island-ctrn-7a7406a8-2186-46cc-99d3-68591ace20de",
+        "island-ctrn-7ad158eb-8e2d-4efc-8bea-67938389ae84",
+        "island-ctrn-7b2d8d02-c29b-4712-86c5-c7541921050f",
+        "island-ctrn-7be138b9-437e-4377-bf9c-41c160a20877",
+        "island-ctrn-7c093b54-7062-4063-bb0e-28d847d955a1",
+        "island-ctrn-7c1e4235-8401-4f2d-84e0-eb88c2f7dba5",
+        "island-ctrn-7c221a4e-38f9-433b-81e6-10dad060c4d3",
+        "island-ctrn-7c7e2584-9101-466b-ba03-17db60823a3f",
+        "island-ctrn-7cb5309f-e7a7-4b92-8bfc-8142c162f1ff",
+        "island-ctrn-7db549e4-2ab6-4d6e-be91-c132b4eda3c3",
+        "island-ctrn-7df01cf9-55cc-46f3-98d3-f1e451a3bfac",
+        "island-ctrn-7e30e2d0-3b64-4294-a72e-c3568761aa03",
+        "island-ctrn-7e3bca7d-8624-4b40-bc8b-0c88c7cfe3a9",
+        "island-ctrn-7e534ab9-b38a-47b6-995c-54d42395e992",
+        "island-ctrn-7e7c3b5b-3ba7-411c-ac4d-08b4dc66b4cf",
+        "island-ctrn-7faf151d-9e7c-49ad-bed1-2b086e965c1a",
+        "island-ctrn-7fc6197c-899c-4020-a4bc-24ee4aee66d7",
+        "island-ctrn-7fe3b93d-308a-4707-9274-901663d00250",
+        "island-ctrn-806a7286-3401-4ee7-b37e-433d641bf8cf",
+        "island-ctrn-80aeeeb0-6fc8-49ca-b775-a69ca2007ea1",
+        "island-ctrn-8129ae00-407c-46f9-b57c-0d50248a3f8f",
+        "island-ctrn-824db456-25fd-4f84-b3b1-d42d3f4e6816",
+        "island-ctrn-83231d9d-991a-41c8-a8b8-837d2401a280",
+        "island-ctrn-833d33ac-dc8d-409d-8e37-a0ee38a41dbb",
+        "island-ctrn-836c8757-1644-4645-a490-9311d4e3013d",
+        "island-ctrn-8378bca5-e0f7-4aab-9559-9e0762b9b248",
+        "island-ctrn-83a03704-2aaf-4390-bd31-17dc96ff42d5",
+        "island-ctrn-8415f039-a554-4487-b729-1d655f379562",
+        "island-ctrn-84ea678a-c2ad-47e7-bf60-6906b642cf3b",
+        "island-ctrn-8739f4bd-8d22-4325-95f1-5ac9b7b19df6",
+        "island-ctrn-88f4a8a5-6023-499f-8fe0-4d398fb9ce81",
+        "island-ctrn-88fefeef-f967-4a41-9fd0-bedb60e2d7d9",
+        "island-ctrn-893f80f4-1d11-410a-a879-5830446d0354",
+        "island-ctrn-899708e9-05a2-49ac-8a85-92f2f9b8f7e0",
+        "island-ctrn-89bf97b3-1b44-4573-89b6-d59b91d1b1f0",
+        "island-ctrn-8a6c1a72-3bed-4652-84ca-6ecfbc098df8",
+        "island-ctrn-8b089cce-cf2b-4b44-b206-ff3667f80e19",
+        "island-ctrn-8c313ef6-1b52-41c6-b2ab-b790518b989f",
+        "island-ctrn-8c459881-7da1-4373-8ece-c3f9a8486f78",
+        "island-ctrn-8c999b16-18c5-4e61-abe9-04dc5dec06ff",
+        "island-ctrn-8cc9c7d9-9253-4752-b654-f0d26dd07d2e",
+        "island-ctrn-8cf83ba9-65c0-4603-bc1a-0181015fa7e5",
+        "island-ctrn-8d4a1990-12ab-4827-8bc3-781ab2fff126",
+        "island-ctrn-8e77f979-2816-4e7b-9363-7179b012a1dc",
+        "island-ctrn-8f04dc58-466d-48dc-bac7-fea729c68a15",
+        "island-ctrn-8f2402e6-c439-43c6-96fe-f57d725d028d",
+        "island-ctrn-8f830c7c-032e-4962-aa3e-7b142d346385",
+        "island-ctrn-914bc2d6-7498-4ef6-9680-a3948c54ca72",
+        "island-ctrn-91a874dd-ed59-4c15-abde-56f243916601",
+        "island-ctrn-91c187a8-1e99-4cc0-8516-0e996374f90e",
+        "island-ctrn-92d97598-2bdd-40dc-a8e7-c1290c785507",
+        "island-ctrn-942da493-49fe-4b36-b243-ee86d9f49299",
+        "island-ctrn-943d8d76-de33-427a-8bd6-9e0f0cc525e6",
+        "island-ctrn-958ea1c0-f7d0-4a48-933f-a9c5bf19c94e",
+        "island-ctrn-95bfe4f5-0085-415f-a712-b37ccc4c5148",
+        "island-ctrn-95cf8d70-1a41-4b5d-aa46-26020273d134",
+        "island-ctrn-95e2f27c-e9a6-440b-be31-6171689b6987",
+        "island-ctrn-97059067-8ffe-4b06-9718-0537b3aa15dc",
+        "island-ctrn-9755def2-e73a-4674-967c-41c0f3bdbeff",
+        "island-ctrn-977513ff-d09b-4dda-8067-f655a05c92a7",
+        "island-ctrn-9779cbce-6078-412f-a82a-67bf1cdc3045",
+        "island-ctrn-97bcf2ed-cd73-400c-a1dc-047deea48273",
+        "island-ctrn-98205408-6ee1-44c6-a06f-d3d847d4d368",
+        "island-ctrn-98479ba9-08b3-44dd-b4e1-afcd51915872",
+        "island-ctrn-9894385a-b51d-4a86-b783-0e8028b707a2",
+        "island-ctrn-9945bed8-4224-47ee-8a53-7a87d298f9c0",
+        "island-ctrn-9a09b928-c95c-473e-b5ca-e4656b645fe0",
+        "island-ctrn-9aa6fdd6-469c-40f6-bfa7-7ebf3ba969bc",
+        "island-ctrn-9ab75015-08ad-4f43-970b-187c92b861e1",
+        "island-ctrn-9ac7a81a-c4e3-4413-af7d-78f4a19215fa",
+        "island-ctrn-9b4dab31-221e-4d4b-910b-ce508de293f4",
+        "island-ctrn-9bc0bc4c-b9d9-43e8-86c9-5f0e3d522c9e",
+        "island-ctrn-9bd2b4dd-f9b0-460d-a8fd-2c65372a190a",
+        "island-ctrn-9c867377-2a1b-460e-b0f7-a16911fa399f",
+        "island-ctrn-9cc03309-38d5-4026-b686-53a9495b82c0",
+        "island-ctrn-9d00d021-5ddb-4156-beb9-03627176d3ef",
+        "island-ctrn-9d282366-e25e-4eb4-9d9e-a32c083ef0ff",
+        "island-ctrn-9dd5c199-8bba-4b7f-b82c-d8957113cb48",
+        "island-ctrn-9dfb7086-6a70-4eb9-88cb-f10103f5282c",
+        "island-ctrn-9ebaec2a-79dd-4f64-98b1-ba86fb65076f",
+        "island-ctrn-9f4678e6-dba9-4bc2-8f5d-7028edd57eab",
+        "island-ctrn-9f4b8ee9-a897-4989-a830-d341d8bb6b60",
+        "island-ctrn-9f89bd0e-bcdf-4c7d-80f2-18ed81db7d10",
+        "island-ctrn-9fd47335-0f8a-4635-a1ba-d80e22210732",
+        "island-ctrn-a01b43b6-4a01-4d9a-b437-3e5f734f5805",
+        "island-ctrn-a0963ebb-fc92-4063-b889-d01d54377472",
+        "island-ctrn-a1079807-f772-43db-943c-b6561a692c35",
+        "island-ctrn-a2126c64-47d3-4020-9334-d43cc004dbaa",
+        "island-ctrn-a2a8bf13-bd2a-4e0b-ace8-bb7907eec4cf",
+        "island-ctrn-a3ee9ffe-6951-4afe-a39b-828332c0c2ca",
+        "island-ctrn-a50c3b85-bede-49cd-8132-3ba25cc08d36",
+        "island-ctrn-a5bfcd4d-8f32-4ae1-8034-31a677dc2a08",
+        "island-ctrn-a6e076e8-8aab-45e9-8ad1-a03083537a91",
+        "island-ctrn-a7024cec-7996-4c44-8418-5870be5b35ae",
+        "island-ctrn-a765dafc-330d-4520-95ae-dc97fbc67d97",
+        "island-ctrn-a8e7cf17-cff5-4b04-9c53-4a3d0d0fc94e",
+        "island-ctrn-a9466fe7-160d-4f80-a9fd-d959203da165",
+        "island-ctrn-a9d9806d-be6e-405a-acf8-2965b784f56f",
+        "island-ctrn-a9f95d39-fac4-4146-a6ed-b56a39f5bd2f",
+        "island-ctrn-abb6ffbf-a9d6-4fef-aad1-99b687c3f077",
+        "island-ctrn-ac2774fa-6c57-4ee3-afd3-7083bd62b13c",
+        "island-ctrn-acd45766-7a1e-4f51-8126-708a604b921c",
+        "island-ctrn-ad03ea95-4451-4ecd-8312-2dcf982b71cd",
+        "island-ctrn-ae23b13b-5b79-41a5-9f63-e4cc8dcd4d1c",
+        "island-ctrn-ae5f5140-de30-4fe7-aba6-3e1d385f7b7d",
+        "island-ctrn-aeb05514-627b-4d57-a90e-3c438012c093",
+        "island-ctrn-aec5fa9a-f05d-42ef-b05f-37879c58fb7c",
+        "island-ctrn-af81fb18-224f-4d12-89e8-afa86c079248",
+        "island-ctrn-afcc47bb-5340-4c87-820a-f15ed57f8da4",
+        "island-ctrn-b00e68ba-0709-40aa-bb72-19c00d108bd2",
+        "island-ctrn-b116f2d4-51b4-4548-a3b3-d0b726ba0bb0",
+        "island-ctrn-b222d678-cf9e-4ab3-a9b6-88d5b0c747d8",
+        "island-ctrn-b24b29d7-b308-4680-988f-8850dc366f7c",
+        "island-ctrn-b28986da-7559-4e3f-a1f2-09345715dc84",
+        "island-ctrn-b2901968-71f1-48da-8383-b0f030baca14",
+        "island-ctrn-b37a97e7-b06b-4097-a359-46b56bdb3cec",
+        "island-ctrn-b4498156-b053-40da-bc3f-32b90c71820b",
+        "island-ctrn-b5c72315-04a1-4841-af4e-6d3190be2a95",
+        "island-ctrn-b601afaf-6088-495f-adf1-eaa27344040f",
+        "island-ctrn-b6142679-296b-4cec-849a-a5dcb15325b1",
+        "island-ctrn-b69a46b3-f975-48cf-ac51-d95824e81278",
+        "island-ctrn-b6a49043-bca0-4bf3-a8b2-b324dec222e8",
+        "island-ctrn-b72c3426-a43f-4f84-8091-864e981c18d2",
+        "island-ctrn-b98fa5f6-491a-4e38-ad03-f05ea702f672",
+        "island-ctrn-b9f1b61b-dfbc-4752-b707-5710c6a99f97",
+        "island-ctrn-ba007db1-e6fa-4b95-9557-863f0b7d937e",
+        "island-ctrn-bb726de0-1eaa-472c-861e-7ed27d30fde8",
+        "island-ctrn-bb9e0faf-6490-454d-aecf-8b6ba8032790",
+        "island-ctrn-bcdcf310-ea21-4a8a-9409-ff6418462ff4",
+        "island-ctrn-bcf8e410-b150-4420-a250-cdfd53e7ea01",
+        "island-ctrn-bd457def-a1ee-4716-987e-782a268b14ff",
+        "island-ctrn-bdabc646-485d-45d8-aeb3-7194f98dfb80",
+        "island-ctrn-be1b2841-d8fe-41b2-86bd-d13aca785d50",
+        "island-ctrn-be342218-496b-4b6d-a1f8-3fa45aed84eb",
+        "island-ctrn-be5e9acf-036b-4004-8957-4d6484d2524d",
+        "island-ctrn-bf261814-d8c7-4e5f-8381-a5cfcbe14a11",
+        "island-ctrn-bf6a198d-4192-4c8e-9d21-2c626c009eaf",
+        "island-ctrn-c1e28943-ff40-41da-95f6-fee2d23a5ae0",
+        "island-ctrn-c1f0fae0-ed03-4ada-8593-068aee089d80",
+        "island-ctrn-c23d0d3e-f546-402b-a500-7c9c3bd67788",
+        "island-ctrn-c366c9f2-83df-440c-8fb4-0c5760040422",
+        "island-ctrn-c39c32d0-6afb-4fb1-be28-baa166f745c5",
+        "island-ctrn-c4c59c40-e5a6-4f44-97db-8fac9b219b02",
+        "island-ctrn-c622ad33-4ddd-4c82-9ca4-2221f8aa6452",
+        "island-ctrn-c6680187-0731-49a3-a609-bf7144d5d9a9",
+        "island-ctrn-c6a7c567-1bc1-4559-8bb7-31e447d35033",
+        "island-ctrn-c7aff670-c9ae-44a2-a668-1955c270be8a",
+        "island-ctrn-c89a27cf-3eed-4926-aa0e-209dc80073fb",
+        "island-ctrn-c967fe39-d78d-430b-a923-fa5178cf4728",
+        "island-ctrn-ca4838e3-4585-4ec9-ae20-c3930e875ab7",
+        "island-ctrn-cad2e8a7-1eed-4316-ba48-f20ff76559ab",
+        "island-ctrn-cb1e96b9-c10a-467a-a67e-94e01497d617",
+        "island-ctrn-cd7076a2-e20d-4d70-969b-5a2d90d9b13f",
+        "island-ctrn-ce0d220a-8d75-4b3e-8dac-fefa8c9c74ec",
+        "island-ctrn-ce230e64-0384-4660-bc9c-9c3ac4bb541b",
+        "island-ctrn-ce35e135-3211-47c8-9ae9-b0ffacc1ee19",
+        "island-ctrn-ce55f7f7-2b16-4f7f-994e-2900ede84d00",
+        "island-ctrn-ce7c6d40-0c8e-4091-938e-63e2ce2b1b65",
+        "island-ctrn-cecfff94-6e6e-4233-bb95-77535717acfb",
+        "island-ctrn-cf155df9-8fb9-438c-a7e0-d658eb5885b3",
+        "island-ctrn-cf1d1b09-dde7-429a-89cb-e0dc32a75a4e",
+        "island-ctrn-d076cc1d-f23e-4449-b20c-cfda88c92b25",
+        "island-ctrn-d1debbd3-7a09-47fc-a346-7d77fe45f477",
+        "island-ctrn-d2417025-a539-4bee-9c80-149e9a21a8db",
+        "island-ctrn-d2daef37-6f09-41bf-8151-915c5ccf2534",
+        "island-ctrn-d5696f10-34c5-4b3d-9d35-0f88a9ebb305",
+        "island-ctrn-d66db350-c297-4cd5-a955-6bfa26b4e580",
+        "island-ctrn-d70eceaf-f59b-42c8-a61d-224439bf3321",
+        "island-ctrn-d753819d-4408-46e5-9686-9eb667944c7c",
+        "island-ctrn-d809cab0-b228-4fb3-a2bd-9e4d21868372",
+        "island-ctrn-d860f0d7-b728-407f-b52c-a4bcf8adeff5",
+        "island-ctrn-d97423a9-d7d3-4b95-9ca2-1ab21121e395",
+        "island-ctrn-da2023a5-bae1-4b7a-a0db-0a802a9e68c6",
+        "island-ctrn-da98f565-2c7a-479b-b868-c8cf09ea0fad",
+        "island-ctrn-dade7e2b-f229-40b0-9770-e8920e0f69ef",
+        "island-ctrn-dcbc0e8a-eecb-418c-9064-8ffcf4a7f0ed",
+        "island-ctrn-de564706-c656-4a00-be00-29a05bd2337a",
+        "island-ctrn-df0667a9-d291-495b-b95e-dc9957c1db1c",
+        "island-ctrn-df09555b-cd57-4db9-82e5-07ba513c5762",
+        "island-ctrn-df4ec362-9a07-4750-825d-1adbf52c9199",
+        "island-ctrn-df6c5200-24e5-40a2-8a21-3289010d0fd3",
+        "island-ctrn-dff1d51f-8248-4a30-ae17-0681cdf15bc5",
+        "island-ctrn-e02d9506-09c9-4ee8-a911-92c88b2fdffd",
+        "island-ctrn-e116893c-9ae4-433f-a49d-1fe93eb2815d",
+        "island-ctrn-e183d23c-6784-463f-9a0c-d3e737a70202",
+        "island-ctrn-e1a8dac9-2572-411e-ab12-9a7de800ef66",
+        "island-ctrn-e28aab9f-70fa-4714-b2dc-636a3e7dfea5",
+        "island-ctrn-e2a156f8-01a0-4b91-bd4f-5ce96ed42f3c",
+        "island-ctrn-e2d4bec8-be41-4ebe-94d1-0ca8f4d04500",
+        "island-ctrn-e34572a0-cd2c-42fc-8dc6-6e564334f8b6",
+        "island-ctrn-e36a95d9-1b23-4a0b-a557-11e4110b7f4f",
+        "island-ctrn-e4b611d1-0b55-40d3-8a44-7ba329297f56",
+        "island-ctrn-e5e16c7a-4bc0-464f-831b-5d3d32fff9c7",
+        "island-ctrn-e5ebc4d8-a43e-4e01-97d4-57e6f0094a39",
+        "island-ctrn-e7422681-2fd1-427f-a26d-79adef641f83",
+        "island-ctrn-e75ad68b-d2ae-4d2a-b35c-0ae4a64cb0f1",
+        "island-ctrn-e8510170-3726-4fac-b1f9-b13b06ef8b59",
+        "island-ctrn-e8a6be75-c99a-4988-8abd-afd75cc8230b",
+        "island-ctrn-e8c71837-ee8b-4883-87d8-97a1c2d10882",
+        "island-ctrn-e9e35ceb-d0b8-42fb-b603-e627acdf99a7",
+        "island-ctrn-ea2022d3-a874-4751-a75e-c736007d6d81",
+        "island-ctrn-eac82fa4-9bac-4c5e-8683-bf5fa80c335a",
+        "island-ctrn-eae099f6-4cce-4da0-956e-42e4539cd074",
+        "island-ctrn-eae57836-d35e-43e9-9e61-8baf0816db0c",
+        "island-ctrn-ebe2cf07-04ab-42cf-b6f6-27e181449209",
+        "island-ctrn-ed492929-6b40-43bd-b453-d226b1c52763",
+        "island-ctrn-ed62052b-6dee-4afa-bc36-b86af2c28ef0",
+        "island-ctrn-ee5456c2-b027-4203-a75d-9c6cb92c6baf",
+        "island-ctrn-eea6d908-89fe-48a0-820b-b28e1dc898de",
+        "island-ctrn-ef4070c4-250e-4fd0-a8d7-7791e3f7cb47",
+        "island-ctrn-f0029e36-fcd2-41d3-88c0-b9fcca53dcd0",
+        "island-ctrn-f3c71051-9c13-40cf-88de-059f061bbcea",
+        "island-ctrn-f3ff3674-cde3-43e3-ab9c-a234d63dec4f",
+        "island-ctrn-f488271c-d01c-40eb-90e8-b50320f17b50",
+        "island-ctrn-f5b2bdf1-5f14-400f-b3c5-0a6a8a2fa4ed",
+        "island-ctrn-f66c3b6b-3bce-4abc-8e98-57540e07dbe3",
+        "island-ctrn-f6c0148e-9026-4f3e-a12d-5cb83e87bcef",
+        "island-ctrn-f8ac32c2-2951-4b4f-9bd0-5811a85c91fe",
+        "island-ctrn-f8e5e1dc-685b-4568-940c-cfd94e5f442e",
+        "island-ctrn-f9fbe96c-b3cc-438e-8fa1-af6f2919bff3",
+        "island-ctrn-fa139f8f-4456-4a00-bfc9-4d57caa78293",
+        "island-ctrn-fac488bb-bcc8-4c32-91d6-76283f413b17",
+        "island-ctrn-facd0b62-50b3-4e31-ba70-a7d3f9fcda23",
+        "island-ctrn-fcd13d13-0194-420c-b9d2-f7c308355bb8",
+        "island-ctrn-fd7f75c5-6dcb-46ce-aaa6-5aa6a079a72d",
+        "island-ctrn-fde7ebe0-eb4a-4c84-8edf-c1c74336d953",
+        "island-ctrn-fe093614-21f2-4f88-b8ad-b72076428531",
+        "island-ctrn-fef182e2-171b-4be8-a51b-e138b401d11a",
+        "island-ctrn-fef65a79-74fc-4d57-8502-55ff879ecb3e",
+        "island-ctrn-ff98fb30-cf48-454d-8432-62e5c084ab71",
+        "island-osm-way-140950812",
+        "island-osm-way-140950873",
+        "island-osm-way-140950875",
+        "island-osm-way-140952344",
+        "island-osm-way-140952414",
+        "island-osm-way-141996595",
+        "island-osm-way-141996992",
+        "island-osm-way-141997189",
+        "island-osm-way-141997287",
+        "island-osm-way-141997436",
+        "island-osm-way-141997538",
+        "island-osm-way-141997592",
+        "island-osm-way-141997610",
+        "island-osm-way-141997958",
+        "island-osm-way-141998051",
+        "island-osm-way-141998087",
+        "island-osm-way-141998114",
+        "island-osm-way-141998253",
+        "island-osm-way-141998257",
+        "island-osm-way-141998280",
+        "island-osm-way-177048462"
+      ],
+      "height": {
+        "rule": "today"
+      },
       "surfaces": [
         {
           "id": "certosa-ground",
@@ -1426,12 +2967,12 @@
         "sant-erasmo-church": "standing"
       },
       "grades": {
-        "position": "D",
-        "footprint": "D",
+        "position": "C",
+        "footprint": "C",
         "height": "D",
-        "roof": "D",
+        "roof": "C",
         "appearance": "D",
-        "date": "D"
+        "date": "C"
       },
       "sources": [
         {
@@ -1523,11 +3064,26 @@
           "id": "se-osm-certosa-mud-flat",
           "title": "OpenStreetMap, La Certosa, mud flat, way 694043791 v7",
           "url": "https://www.openstreetmap.org/way/694043791"
+        },
+        {
+          "id": "minor-islands-pcn-orthophoto-1994",
+          "title": "MASE · national orthophoto, layer OI.ORTOIMMAGINI.1994.32 (WMS)",
+          "url": "https://wms.pcn.minambiente.it/ogc?map=/ms_ogc/WMS_v1.3/raster/ortofoto_bn_94.map&service=WMS&request=GetCapabilities&version=1.3.0"
+        },
+        {
+          "id": "minor-islands-pcn-orthophoto-2000",
+          "title": "MASE · national orthophoto, layer OI.ORTOIMMAGINI.2000.32 (WMS)",
+          "url": "https://wms.pcn.minambiente.it/ogc?map=/ms_ogc/WMS_v1.3/raster/ortofoto_colore_00.map&service=WMS&request=GetCapabilities&version=1.3.0"
+        },
+        {
+          "id": "osm-islands-2026-12-11",
+          "title": "OpenStreetMap building outlines, 11 December 2026",
+          "url": "https://www.openstreetmap.org/copyright"
         }
       ],
       "note": {
-        "en": "A building is kept or removed in 1997 only where interpretable frames cover it on both sides of 17 September 1997. The IUAV frames of 3 May 1994 and 31 August 1999 bracket the area but are online only as previews about 640 pixels across, too coarse for single buildings, and the 1994 frame misses Sant’Erasmo’s north-east. So no ordinary building is drawn and the ordinary fabric is graded D. The Torre Massimiliana, the Ridotto Nuovo’s casemate and the parish church of 1928–29, which the regional heritage records compiled in 1997 describe standing, and the Tezon Grande, which stood by 1593 and stands today, are drawn as their own models. The Certosa’s restoration began in 1997 and its marina dates from 2004, so its buildings are held, and whether its breakwater stood on 17 September 1997 is open (gap sant-erasmo-build-certosa-flats).",
-        "it": "Nel 1997 un edificio si mantiene o si rimuove solo dove fotogrammi leggibili lo coprono da entrambi i lati del 17 settembre 1997. I fotogrammi IUAV del 3 maggio 1994 e del 31 agosto 1999 delimitano l’area, ma in rete ci sono solo anteprime larghe circa 640 pixel, troppo grossolane per i singoli edifici, e il fotogramma del 1994 non copre il nord-est di Sant’Erasmo. Perciò non si disegna alcun edificio ordinario e il tessuto ordinario ha grado D. La Torre Massimiliana, la casamatta del Ridotto Nuovo e la chiesa parrocchiale del 1928–29, che le schede regionali compilate nel 1997 descrivono in piedi, e il Tezon Grande, in piedi entro il 1593 e ancora oggi, sono disegnati come modelli propri. Il restauro della Certosa iniziò nel 1997 e la darsena è del 2004, perciò i suoi edifici restano in sospeso, e se il suo frangiflutti esistesse il 17 settembre 1997 è una questione aperta (lacuna sant-erasmo-build-certosa-flats)."
+        "en": "Of 983 present-day outlines checked against the national orthophotos labelled 1994 and 2000, 473 show a building in both views and stand here. Sant’Erasmo has 388, the Vignole 74, the Lazzaretto Nuovo six and the Certosa five. The comparison includes north-east Sant’Erasmo, outside the 1994 IUAV preview. Trees, shadows and changes of use leave many small roofs uncertain. Neither layer clearly shows the other buildings on Sant’Andrea. The flight index returned a database error, so the local dates of photography are unconfirmed. Presence on 17 September 1997 and the outlines are inferred. The heights are carried back from Today. The fort, Tezon Grande, Torre Massimiliana, Ridotto Nuovo casemate and parish church have separate models. The Certosa’s marina dates from 2004. The date of its breakwater remains open.",
+        "it": "Su 983 sagome attuali confrontate con le ortofoto nazionali degli strati denominati 1994 e 2000, qui ne compaiono 473 per le quali si distingue un edificio in entrambe le immagini. Sono 388 a Sant’Erasmo, 74 alle Vignole, sei al Lazzaretto Nuovo e cinque alla Certosa. Il confronto comprende il nord-est di Sant’Erasmo, fuori dall’anteprima IUAV del 1994. Alberi, ombre e cambi d’uso lasciano incerta la lettura di molti tetti piccoli. Nessuno dei due strati mostra chiaramente gli altri edifici di Sant’Andrea. L’indice dei voli ha restituito un errore della banca dati e le date locali di ripresa restano da confermare. La presenza al 17 settembre 1997 e le sagome sono dedotte. Le altezze sono riportate da Oggi. Il forte, il Tezon Grande, la Torre Massimiliana, la casamatta del Ridotto Nuovo e la chiesa parrocchiale hanno modelli propri. La darsena della Certosa risale al 2004. La data della diga foranea resta da stabilire."
       }
     }
   }

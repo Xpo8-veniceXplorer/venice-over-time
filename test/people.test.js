@@ -6,7 +6,7 @@ import test from 'node:test'
 import maplibregl from 'maplibre-gl'
 import { Matrix4, Raycaster, Scene, Vector3 } from 'three'
 import {
-  clearanceM, editionYear, groundContext, peopleEditions, peopleOutputPath, peopleRecordPath, placePeople, shippedPeople,
+  clearanceM, editionYear, groundContext, peopleEditions, peopleOutputPath, placePeople, readPeopleRecord as record, shippedPeople,
 } from '../scripts/people.mjs'
 import { toLocal } from '../scripts/boats.mjs'
 import { figureGeometry, figureReach, poses, walkingPoseTypes } from '../src/figure-forms.js'
@@ -19,7 +19,6 @@ globalThis.location ??= new URL('https://example.org')
 
 const recorded = readdirSync(new URL('../research/data/people/', import.meta.url)).map(name => name.replace(/\.json$/, ''))
 const editions = peopleEditions.filter(id => recorded.includes(id))
-const record = id => JSON.parse(readFileSync(peopleRecordPath(id), 'utf8'))
 const shipped = id => JSON.parse(readFileSync(peopleOutputPath(id), 'utf8'))
 const bilingual = value => typeof value?.en === 'string' && value.en.length > 3 && typeof value?.it === 'string' && value.it.length > 3
 
@@ -379,11 +378,12 @@ test('people show at every zoom, with dots beyond the detailed figures and no du
   remove()
   assert.equal(scene.children.length, 0)
 
-  // Only the market remains when the conjectural settlement is hidden.
+  // The market and San Nicolò remain when the conjectural plots and Torcello landing are hidden.
   const settlement = shipped('c1100')
   const clear = mountPeople(/** @type {any} */ (map), scene, settlement, origin, scale, { settlement: false, grade: 'position' })
   const market = /** @type {import('three').Points} */ (scene.getObjectByName('people/dots'))
-  assert.equal(market.geometry.drawRange.count, settlement.stats['rialto-market'].placed + settlement.stats.marketgoers.placed)
+  assert.equal(market.geometry.drawRange.count, settlement.stats['rialto-market'].placed + settlement.stats.marketgoers.placed +
+    settlement.stats['island-nicolo'].placed)
   assert.ok(market.geometry.getAttribute('color').getX(0) > 0, 'inspection dots use grade colours')
   clear()
   assert.equal(scene.children.length, 0)

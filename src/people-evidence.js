@@ -42,7 +42,8 @@ export function personEvidence(record, placement) {
     height: activity.grades.height,
     roof: { grade: 'N', reason: noRoof, sourceIds: [] },
     appearance: activity.grades.appearance,
-    date: activity.grades.date,
+    // Island activities share a model across sites, but each delivery or harvest is dated locally.
+    date: placement.rule.startsWith('island-') ? { ...activity.grades.date, sourceIds: position.sourceIds } : activity.grades.date,
   }
   const sourceIds = [...new Set(Object.values(attributes).flatMap(({ sourceIds }) => sourceIds))]
   /** @type {{title: {en: string, it: string}, url: string}[]} */

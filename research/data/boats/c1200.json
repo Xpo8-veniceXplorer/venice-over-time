@@ -477,6 +477,21 @@
         },
         "sourceIds": ["jal-1841"]
       }
+    },
+    {
+      "id": "c1200-san-nicolo-galley",
+      "type": "galley",
+      "island": "Lido",
+      "coordinate": [12.3785, 45.4297],
+      "bearing": 45,
+      "position": {
+        "grade": "C",
+        "reason": {
+          "en": "Villehardouin lodges the crusaders of 1202 on the island of San Nicolò in the port. A single galley represents the port, with its berth inferred in the channel off the monastery.",
+          "it": "Villehardouin riferisce che i crociati del 1202 alloggiarono sull’isola di San Nicolò nel porto. Una sola galea rappresenta il porto, con ormeggio ipotizzato nel canale davanti al monastero."
+        },
+        "sourceIds": ["villehardouin"]
+      }
     }
   ],
   "exclusions": [
@@ -494,8 +509,8 @@
     },
     {
       "reason": {
-        "en": "Ships in the port of San Nicolò, where Villehardouin lodges the crusaders of 1202, lie beyond the city waters that boats are drawn on, so none is placed there.",
-        "it": "Le navi nel porto di San Nicolò, dove Villehardouin alloggia i crociati del 1202, stanno oltre le acque cittadine in cui sono disegnate le barche, perciò non ve n’è collocata alcuna."
+        "en": "The proposed round ship off San Nicolò needs 1.65 m by the draught rule, more than the depth of the modelled channel at that point.",
+        "it": "La nave tonda proposta al largo di San Nicolò richiede un pescaggio stimato di 1,65 m, superiore alla profondità del canale nel modello in quel punto."
       }
     },
     {

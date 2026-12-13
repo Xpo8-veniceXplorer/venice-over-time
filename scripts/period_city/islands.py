@@ -570,8 +570,11 @@ def row_units(part, frontage, depth, name):
             if not narrow:
                 return []
             front = part.boundary
-    # A part of about two houses or less is one unit.
+    # Ignore narrow bank fragments before treating a small part as one house. Twice area / perimeter
+    # approximates the width of a long strip. Some on Murano were under 2 m wide and over 100 m long.
     if part.area <= 2 * ROW_WIDTHS[-1] * depth:
+        if 2 * part.area / part.length < 2:
+            return []
         return [(name, part, ridge_bearing(part))]
     # The band ends square where the frontage stops, as a row does against a garden.
     band = part if narrow else part.intersection(front.buffer(depth, cap_style='flat'))
@@ -634,6 +637,13 @@ def block_groups(building, evidence, masks, inputs, record, rows, tree, cleared,
                         units, grades = row_units(part, frontage, group.get('depth', ROW_DEPTH), identifier), unit_grades(group)
                     for name, unit, bearing in units:
                         drawn = unit.simplify(0.4)
+                        # The wall writer rounds coordinates to six decimals. A narrow notch in a row
+                        # can collapse to a doubled edge at that precision. Clean it before roofing.
+                        if not group.get('whole') and drawn.minimum_clearance < 0.14:
+                            rounded = transform(drawn, lambda x, y: tuple(v.round(6) for v in geographic(x, y)), interleaved=False)
+                            if not rounded.is_valid:
+                                clean = rounded.buffer(0)
+                                drawn = project(max(getattr(clean, 'geoms', [clean]), key=lambda p: p.area))
                         if drawn.is_empty or drawn.area < MIN_AREA:
                             continue
                         if area_owner(drawn, rows, tree) != area:

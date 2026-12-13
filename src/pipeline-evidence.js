@@ -54,6 +54,7 @@ const forms = {
   'city-1997': bi('Ordinary building, September 1997', 'Edificio ordinario, settembre 1997'),
   'city-today': bi('Ordinary building', 'Edificio ordinario'),
   block: bi('Roof unit of a block carried back from the 1808 cadastre', 'Unità di tetto di un isolato desunto dal catasto del 1808'),
+  'block-units': bi('Estimated row of houses', 'Fila di case ipotetica'),
   'block-group': bi('Block traced from a period source', 'Isolato da un tracciato d’epoca'),
   typology: bi('Ordinary building, height from the storey rule', 'Edificio ordinario, altezza dalla regola dei piani'),
   // An island wall whose dated input carries the Today height back, or gives the building a height of its own
@@ -129,8 +130,11 @@ export function pipelineEvidence(properties, base) {
     return { ...base, attributes: { ...reviewed, height: attributes.height } }
   }
   const dated = String(properties.event_ids ?? '').split(',').filter(id => Object.hasOwn(events, id)).map(id => events[id])
+  const form = record.kind === 'block-group' && properties.footprint_grade === 'D'
+    ? bi('Illustrative building group', 'Gruppo di edifici indicativo')
+    : forms[/** @type {keyof typeof forms} */ (record.kind)] ?? base.form
   return {
-    ...base, ordinaryReview: false, form: forms[/** @type {keyof typeof forms} */ (record.kind)] ?? base.form, note, attributes,
+    ...base, ordinaryReview: false, form, note, attributes,
     sourceIds: [...new Set(withEventSources(Object.values(record.sources).flat()))], events: [...base.events, ...dated],
   }
 }

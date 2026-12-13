@@ -46,7 +46,7 @@ test('before 1997 Murano draws block groups and dated buildings, not single mode
     assert.deepEqual(drawn.filter(p => !String(p.building_id).startsWith('island-block-murano-')).map(p => p.building_id), [], era)
     // The tiles drop the ridge bearing, which only the roofscape reads (scripts/tile-city.mjs).
     assert.ok(drawn.every(p => p.height_source === 'period-city-blocks' && ['casa', 'palazzo', 'none'].includes(p.facade_type)), era)
-    assert.ok(drawn.length >= (era === '1500' ? 2 : 50), `${era}: ${drawn.length}`)
+    assert.ok(drawn.filter(p => p.facade_type === 'casa').length >= 100, `${era}: ${drawn.length}`)
     // The tiles keep the anchor to six decimals, a few centimetres from the bake's own point.
     const outside = drawn.filter(p => !entry.blockGroups.some((/** @type {any} */ group) =>
       inside([p.building_lon, p.building_lat], group.geometry) || edgeDistance([p.building_lon, p.building_lat], group.geometry) < 0.1))
