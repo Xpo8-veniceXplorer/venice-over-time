@@ -3,6 +3,7 @@ import { existsSync } from 'node:fs'
 import test from 'node:test'
 import places from '../research/data/places.json' with { type: 'json' }
 import histories from '../research/data/place-histories.json' with { type: 'json' }
+import gaps from '../research/directory/gaps/place-histories.json' with { type: 'json' }
 import { allPlaces, centuryLabel, withHistory } from '../src/catalog.js'
 import { buildIndex, placeHistoryFile, researchAssets } from '../scripts/research-page.mjs'
 
@@ -20,8 +21,8 @@ const entry = (id, item) => {
 }
 // The basis each grade of a date stands for, as in the dated event list (test/dated-change-rule.test.js).
 const bases = { A: 'primary-record', B: 'independent-sources', C: 'single-source' }
+// Every history entry and card account grades its date.
 const graded = (where, item) => {
-  if (item.grade === undefined) return assert.equal(item.basis, undefined, where)
   assert.ok(Object.keys(bases).includes(item.grade), `${where} grade`)
   assert.equal(item.basis, bases[item.grade], where)
   if (item.grade === 'C') bilingual(item.pending, `${where} pending`)
@@ -67,6 +68,17 @@ test('each place’s history runs in year order, and only a card entry’s long 
       pictured(where, item)
     }
   }
+})
+
+// Each grade C item says what would settle it, and the research directory counts them as one open question, as it does
+// for the dated changes (test/dated-change-rule.test.js).
+test('the research directory counts the timeline dates still resting on one source', () => {
+  const items = Object.values(histories).flat()
+  const pending = items.filter(item => item.grade === 'C').length
+  const gap = gaps.find(({ id }) => id === 'place-histories-corroboration')
+  assert.ok(gap, 'open question entry')
+  assert.match(gap.text.en, new RegExp(`\\b${pending} of the ${items.length.toLocaleString('en')} dated items\\b`))
+  assert.deepEqual(gap.places, Object.keys(histories).filter(id => histories[id].some(item => item.grade === 'C')))
 })
 
 test('a card entry’s long account takes its place in the list, under its title and with both sets of sources', () => {

@@ -41,6 +41,7 @@ export const rows = [
   ['`modern/{9–14}/**`, `modern/CREDITS.txt`', /^modern\/((9|1[0-4])\/|CREDITS\.txt$)/],
   ['`modern/lagoon-context.geojson`, `.geojson.gz`', /^modern\/lagoon-context\.geojson(\.gz)?$/],
   ['`modern/lagoon-context-fade.geojson`', /^modern\/lagoon-context-fade\.geojson$/],
+  ['`place-histories/*.webp`', /^place-histories\/[^/]+\.webp$/],
   ['`prints/1500-v1/{9–13}/**`, `prints/venice-1500-thumb.webp`, `prints/1500-v1/details/*.png`',
     /^prints\/(1500-v1\/(9|1[0-3])\/|venice-1500-thumb\.webp$|1500-v1\/details\/[^/]+\.png$)/],
   ['`reviews/*.json` except `paolino-c1346.json`, `reviews/district-audits/**`, `reviews/ordinary/**` except `dorsoduro-1846.json`',
