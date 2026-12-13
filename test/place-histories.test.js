@@ -20,8 +20,8 @@ const entry = (id, item) => {
 }
 // The basis each grade of a date stands for, as in the dated event list (test/dated-change-rule.test.js).
 const bases = { A: 'primary-record', B: 'independent-sources', C: 'single-source' }
+// Every history entry and card account grades its date.
 const graded = (where, item) => {
-  if (item.grade === undefined) return assert.equal(item.basis, undefined, where)
   assert.ok(Object.keys(bases).includes(item.grade), `${where} grade`)
   assert.equal(item.basis, bases[item.grade], where)
   if (item.grade === 'C') bilingual(item.pending, `${where} pending`)

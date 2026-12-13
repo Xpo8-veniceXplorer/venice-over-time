@@ -233,10 +233,12 @@ function acrossTime(place, timeline, current, opened) {
     return `${head}<details data-year="${o.year}"${o === current ? ' class="current"' : ''}${opened.has(String(o.year)) ? ' open' : ''}><summary><b>${h(o.dateLabel?.[locale] ?? o.year)}</b><span>${h(o.title[locale])}</span>${grade}</summary>${historyPicture(o.picture)}<p>${h(o.text[locale])}</p>${citations(o).join('')}${basis}</details>`
   }).join('')}</section>`
 }
-// A dated picture of the place, served with the build, with its caption and its credit linked to its Commons page.
+// A dated picture of the place, served with the build, with its caption, its credit linked to its Commons page and,
+// for a CC BY or CC BY-SA picture, its licence.
 function historyPicture(picture) {
   if (!picture?.src) return ''
-  return `<figure class="history-picture"><img src="${h(releasePath('/' + picture.src))}" width="${picture.width}" height="${picture.height}" alt="${h(picture.caption[locale])}" loading="lazy" decoding="async"><figcaption>${h(picture.caption[locale])} <a href="${h(picture.page)}" target="_blank" rel="noopener">${h(picture.attribution)}</a></figcaption></figure>`
+  const licence = picture.licenceUrl ? ` · <a href="${h(picture.licenceUrl)}" target="_blank" rel="noopener">${h(picture.licence)}</a>` : ''
+  return `<figure class="history-picture"><img src="${h(releasePath('/' + picture.src))}" width="${picture.width}" height="${picture.height}" alt="${h(picture.caption[locale])}" loading="lazy" decoding="async"><figcaption>${h(picture.caption[locale])} <a href="${h(picture.page)}" target="_blank" rel="noopener">${h(picture.attribution)}</a>${licence}</figcaption></figure>`
 }
 // Every place card ends with the way to correct it: a pre-filled GitHub issue that links the current view,
 // or the same as an email. record() keeps both links in step with the camera and divider.
