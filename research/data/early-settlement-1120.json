@@ -117,10 +117,10 @@
       },
       "terrain": "research/data/early-lagoon/geometry-c1120.json",
       "archipelagoHouseholds": {
-        "value": 2049,
+        "value": 2047,
         "range": [
           1124,
-          3001
+          2999
         ],
         "grade": "D",
         "reason": {
@@ -382,12 +382,12 @@
             "value": 14,
             "range": [
               8,
-              20
+              19
             ],
             "grade": "D",
             "basis": {
-              "en": "The model assigns 14 households per hectare to 1.00 ha of available ground within 80 m of the church. This gives 14 households, with a range of 8–20 at 8–20 per hectare.",
-              "it": "Il modello assegna 14 nuclei familiari per ettaro ai 1,00 ha disponibili entro 80 m dalla chiesa. Ne risultano 14 nuclei, con un intervallo di 8–20 alla densità di 8–20 per ettaro."
+              "en": "The model assigns 14 households per hectare to 0.97 ha of available ground within 80 m of the church. This gives 14 households, with a range of 8–19 at 8–20 per hectare.",
+              "it": "Il modello assegna 14 nuclei familiari per ettaro ai 0,97 ha disponibili entro 80 m dalla chiesa. Ne risultano 14 nuclei, con un intervallo di 8–19 alla densità di 8–20 per ettaro."
             },
             "sourceIds": [
               "early-1120",
@@ -395,9 +395,9 @@
             ]
           },
           "extentHa": {
-            "value": 1,
+            "value": 0.97,
             "range": [
-              0.7,
+              0.68,
               8
             ],
             "grade": "D"
@@ -465,15 +465,15 @@
           },
           "massing": "default-on",
           "households": {
-            "value": 2,
+            "value": 1,
             "range": [
               1,
               2
             ],
             "grade": "D",
             "basis": {
-              "en": "The model assigns 14 households per hectare to 0.12 ha of available ground within 80 m of the church. This gives 2 households, with a range of 1–2 at 8–20 per hectare.",
-              "it": "Il modello assegna 14 nuclei familiari per ettaro ai 0,12 ha disponibili entro 80 m dalla chiesa. Ne risultano 2 nuclei, con un intervallo di 1–2 alla densità di 8–20 per ettaro."
+              "en": "The model assigns 14 households per hectare to 0.08 ha of available ground within 80 m of the church. This gives one household, with a range of 1–2 at 8–20 per hectare.",
+              "it": "Il modello assegna 14 nuclei familiari per ettaro agli 0,08 ha disponibili entro 80 m dalla chiesa. Ne risulta un nucleo, con un intervallo di 1–2 alla densità di 8–20 per ettaro."
             },
             "sourceIds": [
               "early-1120",
@@ -481,9 +481,9 @@
             ]
           },
           "extentHa": {
-            "value": 0.12,
+            "value": 0.08,
             "range": [
-              0.08,
+              0.06,
               8
             ],
             "grade": "D"
@@ -551,15 +551,15 @@
           },
           "massing": "default-on",
           "households": {
-            "value": 19,
+            "value": 18,
             "range": [
               11,
-              27
+              26
             ],
             "grade": "D",
             "basis": {
-              "en": "The model assigns 14 households per hectare to 1.33 ha of available ground within 80 m of the church. This gives 19 households, with a range of 11–27 at 8–20 per hectare.",
-              "it": "Il modello assegna 14 nuclei familiari per ettaro ai 1,33 ha disponibili entro 80 m dalla chiesa. Ne risultano 19 nuclei, con un intervallo di 11–27 alla densità di 8–20 per ettaro."
+              "en": "The model assigns 14 households per hectare to 1.32 ha of available ground within 80 m of the church. This gives 18 households, with a range of 11–26 at 8–20 per hectare.",
+              "it": "Il modello assegna 14 nuclei familiari per ettaro ai 1,32 ha disponibili entro 80 m dalla chiesa. Ne risultano 18 nuclei, con un intervallo di 11–26 alla densità di 8–20 per ettaro."
             },
             "sourceIds": [
               "early-1120",
@@ -567,9 +567,9 @@
             ]
           },
           "extentHa": {
-            "value": 1.33,
+            "value": 1.32,
             "range": [
-              0.93,
+              0.92,
               8
             ],
             "grade": "D"

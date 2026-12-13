@@ -50,7 +50,7 @@ import math
 import random
 from pathlib import Path
 
-from shapely.geometry import Point, Polygon, shape
+from shapely.geometry import LineString, Point, Polygon, shape
 from shapely.ops import unary_union
 
 from archipelago import (
@@ -369,10 +369,12 @@ def main_c1120(made_c1100, islands, firm, lakes, canal, gregorio, survey, channe
     luprio = unary_union([rectangle(*entry[1:]) for entry in SALT_PANS["rivoalto"] if entry[0] in REMOVED_C1120])
     ground = unary_union([islands, later_town()])
     fill = new.intersection(ground).difference(firm).difference(lakes).difference(canal).difference(gregorio)
-    # The church catchments must not close the Batario before Ziani (1172–78). Retain the gap
-    # west of the campanile between the two earlier banks. Its course is schematic (Lorenzoni).
-    batario = Polygon([point(at) for at in [(12.33856, 45.43386), (12.33882, 45.43392),
-                                          (12.33869, 45.43475), (12.33849, 45.43472)]])
+    # Keep the Batario open until Ziani (1172–78). Follow the c. 1100 gap through its north bend.
+    # Reserve 16 m within the 8–20 m range for a secondary rio (land-and-water-use.md). The
+    # earlier banks still limit its width. Neither the course nor the width is measured.
+    course = [(12.3388, 45.4336), (12.33868, 45.43433), (12.33868, 45.4351),
+              (12.33882, 45.4353), (12.33903, 45.4355)]
+    batario = LineString([point(at) for at in course]).buffer(8, quad_segs=4)
     fill = fill.difference(survey).difference(channels).difference(luprio).difference(absent).difference(batario)
     # Every piece is kept, however small, as at c. 1100.
     added = unary_union([part for part in parts(fill.difference(made_c1100)) if part.area >= 1])

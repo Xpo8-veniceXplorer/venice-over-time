@@ -30,7 +30,7 @@ Positions are C where a text, parish or church places the ground; outlines, area
 
 The packet gives densities and no count, and no population is known for c. 1100. The counts follow from the packet’s densities on the ground each nucleus holds:
 
-- **The civitas** keeps its planned rows. The packet raises its density from 20–35 to 25–40 households per ha. The midpoint rises by 18%, so the strip’s 450 households of c. 1000 rise to 530, at 37.2 per ha on 14.26 ha.
+- **The civitas** keeps its planned rows. The packet raises its density from 20–35 to 25–40 households per ha. The midpoint rises by 18%, so the strip’s 450 households of c. 1000 rise to 530, at 37.1 per ha on 14.27 ha.
 - **The church hamlets and Rialto** stand at 8–20 households per ha (12–25 at c. 1000). The older household targets were capped at 20 per hectare on the ground available before the five extensions. Ca’ Foscari keeps its original target of 40 even where the extension towards San Barnaba increases the available ground. No record dates a loss before the fires of 1106.
 - **Two new hamlets** stand at the working density of 14 per ha on the ground round their churches that no older hamlet holds nearer: San Stin, whose plots the Badoer divided in 1038, and San Benetto, where a two-storey timber house stood on the monastery’s ground in 1069. Sant’Agata (San Boldo) joins the Luprio hamlet of San Giacomo dall’Orio.
 - **Five groups inferred from the fire.** The older settlements take their ground first. Each of the five groups then receives 14 households per hectare of remaining land within 80 m of the church site, rounded to the nearest household. A 24 m square centred on each locator keeps buildings and yards clear of the possible church site. Its dimensions allow the generic 13 × 18 m church at any angle. The date of the fire is secure. The presence of each neighbourhood around 1100 is inferred. The model leaves the five church sites clear. No fire damage appears in this edition.
@@ -38,7 +38,7 @@ The packet gives densities and no count, and no population is known for c. 1100.
 
 | Nucleus | Households (c. 1000) | Extent | Density |
 | --- | ---: | ---: | ---: |
-| Civitas strip | 530 (450) | 14.26 ha | 37.2 |
+| Civitas strip | 530 (450) | 14.27 ha | 37.1 |
 | San Zaccaria | 78 (80) | 3.9 ha | 19.9 |
 | San Lorenzo and San Severo | 70 (70) | 3.7 ha | 18.9 |
 | Olivolo | 120 (120) | 7.6 ha | 15.9 |
@@ -69,7 +69,7 @@ The Rialto archipelago draws 1,916 households, against 1,805 at c. 1000. The fiv
 ## Houses
 
 - **Type.** The packet’s ordinary house of 4 × 6 m to 5 × 10 m, its type the 5 × 9 m house of Torcello Area 1000: each house is drawn 4.5 or 5 m wide and 8, 9 or 10 m long, one storey with eaves at 2.6, 2.8 or 3.0 m, within the packet’s 2.5–3.2 m. c. 1000 keeps the sizes of the pre-1000 synthesis (2.0–2.8 m eaves, widths to 5.5 m), the departure [settlement, c. 1000](settlement-1000.md#houses) records. The model allows one shed or dependant’s house per household.
-- **Household yards.** Each secondary building stands behind its main house, within 25 m measured centre to centre, on the same stretch of firm ground. If the line between them crosses water or marsh, or no suitable plot is available, the model omits the shed. The 25 m limit is a placement choice (D). The 2,208 households drawn across the lagoon each have a main house. The model records separately how many of their secondary buildings fit.
+- **Household yards.** Each secondary building stands behind its main house, within 25 m measured centre to centre, on the same stretch of firm ground. If the line between them crosses water or marsh, or no suitable plot is available, the model omits the shed. The 25 m limit is a placement choice (D). The 2,193 households drawn across the lagoon each have a main house. The model records separately how many of their secondary buildings fit.
 - **Upper floors.** 10% of the households (5–15%, the packet) have a two-level house, spread through each nucleus, with eaves at 5.5 m, within the packet’s 5.0–6.5 m for two storeys. Dorigo finds an upper floor in 4 of 57 deeds before 1100: C for the direction, D for the value.
 - **Masonry.** 5% of the households (3–8%) have a masonry house: half the two-level houses, spread among them, drawn as Dorigo’s *domus maiores* at 8 × 15 m, the smallest of the packet’s 8–12 × 15–20 m, so that they fit the bank plots of the hamlets, with walls of reused Roman brick and of altinella brick in turn. Dorigo finds masonry in 3 of 57 deeds before 1100, and the oldest masonry reused Roman brick and stone. The atlas’s altinella brick starts in 1100. The other two-level houses keep the 5 × 9 m type.
 - **Roofs.** Reed thatch at 50° and shingle at 40° on the two-level and masonry houses and on 6% of the rest. No curved clay tile on any house: the tile kiln is first recorded in 1197.

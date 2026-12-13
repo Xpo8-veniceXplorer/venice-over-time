@@ -200,8 +200,8 @@ const pinned = {
   'early-lagoon/waterway-banks.json': '459cb442b4f992db9a083385b687abace23cea8b95cadd24e6d4529d54d7aa03',
   'early-settlement-c700.geojson': 'b1b32bd8abef3cfa2228ecee8624a47c646996e2ce4dadcc3f2a48288e848824',
   'early-settlement-c840.geojson': '9194f700c3bc31c06e49cc8b7581fab9b4b70d0c5232efad428d55446239ebe4',
-  'early-settlement-c1000.geojson': '0be360caa8b0e8dee3cce01416cbf6a62c6db78875f64b4e7a4eb2729ff83217',
-  'early-settlement-c1100.geojson': '2bc607de6b7ff3f88616e500922ca47d38b7d5c8c5839710938cfb7b05d70546',
+  'early-settlement-c1000.geojson': '6853a68ddff1268e9e2e58955eb7152a1e72eb7ad44704c891cd8fe88f3b9a5a',
+  'early-settlement-c1100.geojson': 'bb8b4c5794300b95986c5e2411c4f2627aed2b3a4b5f809e51fa55da437b9890',
 }
 
 test('adding c. 1120 leaves the earlier terrain and settlement outputs byte for byte, and writes c. 1120 to files of its own', () => {

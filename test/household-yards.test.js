@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import test from 'node:test'
+import { region } from '../src/early-settlement-placement.js'
 
 const read = name => JSON.parse(readFileSync(new URL('../research/data/' + name, import.meta.url), 'utf8'))
 const metres = ([lng, lat]) => [(lng - 12.33) * 111195 * Math.cos(45.437 * Math.PI / 180), (lat - 45.437) * 111195]
@@ -16,6 +17,13 @@ function inside(x, y, ring) {
   return odd
 }
 
+test('a yard can cross a shared land edge but not a thin strip of marsh', () => {
+  const strip = (a, b) => [[[a, 0], [b, 0], [b, 2], [a, 2], [a, 0]]]
+  const yard = right => region([strip(0, 2.1), strip(right, 5)]).containsSegment([1, 1], [4, 1])
+  assert.ok(yard(2.1))
+  assert.ok(!yard(2.2))
+})
+
 for (const edition of ['c700', 'c840', 'c1000', 'c1100', 'c1120']) {
   test(`${edition} sheds stand behind their own houses, within 25 m across firm ground`, () => {
     const { features } = read(`early-settlement-${edition}.geojson`)
@@ -23,6 +31,10 @@ for (const edition of ['c700', 'c840', 'c1000', 'c1100', 'c1120']) {
     const land = terrain.editions[edition].features.filter(cell => cell.classes[1] === 'land')
       .flatMap(({ geometry }) => geometry.type === 'Polygon' ? [geometry.coordinates] : geometry.coordinates)
       .map(polygon => polygon.map(ring => ring.map(metres)))
+    if (edition === 'c1000') {
+      // The former ca-foscari-shed-004 crossed 35 cm of non-land between half-metre probes.
+      assert.ok(!region(land).containsSegment(metres([12.3264392, 45.4343065]), metres([12.32631835, 45.43431675])))
+    }
     const houses = new Map(features.filter(({ properties }) => ['house', 'elite', 'large'].includes(properties.building))
       .map(({ properties, geometry }) => [key(properties), geometry.coordinates[0].map(metres)]))
     const sheds = features.filter(({ properties }) => properties.building === 'shed')

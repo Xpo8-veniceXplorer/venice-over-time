@@ -332,7 +332,12 @@ test('the small square connects the campanile to San Marco and leaves the Batari
         assert.ok(includesPoint(ground.geometry, point), era + ' ' + point)
       }
       assert.equal(ground.properties.classification, 'land')
-      assert.ok(includesPoint(cell(era, 'rivoalto-flats', water).geometry, [12.33868, 45.43433]))
+      // Follow the earlier inlet past the overlap of the San Geminiano and San Basso discs.
+      const flats = cell(era, 'rivoalto-flats', water)
+      for (const point of [[12.33868, 45.43398], [12.33868, 45.43433], [12.33868, 45.43483],
+        [12.33868, 45.4351], [12.33882, 45.4353], [12.33903, 45.4355]]) {
+        assert.ok(includesPoint(flats.geometry, point), era + ' ' + point)
+      }
     }
   }
 })

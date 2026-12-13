@@ -13,7 +13,7 @@ A separate note keeps the c. 700 and c. 840 outputs as they were: they cite the 
 - **Seventeen church hamlets** (15–25) of 45–120 households on 1.9–5.0 ha at 17–25 per ha: the nine nuclei of c. 840 grown, and the additions the island geography gives at c. 1000.
 - **Torcello** 160 houses (120–200) on 7.2 ha; **Murano** 105 (60–150) on 8.9 ha; **San Lorenzo di Ammiana** 12 of 25 (10–40), all its firm ground holds.
 - **Labels only**: Burano and Mazzorbo, where the c. 1000 terrain draws no firm ground, so Torcello alone takes its 120–200 and the 200–300 with the two islands is not drawn; Gemine, Canaleclo, Malamocco and Poveglia; Sant’Ilario at the edge.
-- **4,043 buildings**, 1,119 landings, 1,242 boats at the landings, 40 boats under way, 13 ships, 91 reed fish fences, 1,318 gardens and 262 pens, and two gardens and a pen without houses on the Priuli Manfrin bank. The terrain draws four salt-pan complexes; the settlement draws none of its own.
+- **4,043 buildings**, 1,119 landings, 1,242 boats at the landings, 40 boats under way, 13 ships, 91 reed fish fences, 1,323 gardens and 262 pens, and two gardens and a pen without houses on the Priuli Manfrin bank. The terrain draws four salt-pan complexes; the settlement draws none of its own.
 
 ## The civitas strip and its planned rows
 
