@@ -120,12 +120,14 @@ test('each boat’s speed lies within a tenth of its type’s, the same every ti
   assert.notEqual(boatSpeed('1846-a', 3.6), boatSpeed('1846-b', 3.6))
 })
 
-test('the rowers swing between the two ends of a stroke about twice in five seconds', () => {
-  const values = Array.from({ length: 1000 }, (_, i) => rowingInfluence('1846-gondola-1', i * 0.01))
-  assert.ok(values.every(value => value >= 0 && value <= 1))
-  assert.ok(Math.max(...values) > 0.99 && Math.min(...values) < 0.01)
-  const strokes = values.filter((value, i) => i && values[i - 1] < 0.5 && value >= 0.5).length
-  assert.ok(strokes >= 4 && strokes <= 5)
+test('the rowers take 10 to 13 strokes a minute, as Venetian rowers do', () => {
+  for (const id of ['1846-gondola-1', '1997-w-abc', 'today-w-xyz']) {
+    const values = Array.from({ length: 6000 }, (_, i) => rowingInfluence(id, i * 0.01))
+    assert.ok(values.every(value => value >= 0 && value <= 1))
+    assert.ok(Math.max(...values) > 0.99 && Math.min(...values) < 0.01)
+    const strokes = values.filter((value, i) => i && values[i - 1] < 0.5 && value >= 0.5).length
+    assert.ok(strokes >= 9 && strokes <= 13, id + ': ' + strokes + ' strokes a minute')
+  }
 })
 
 test('boats rock least in a rio and most in open water, and long vessels least', () => {

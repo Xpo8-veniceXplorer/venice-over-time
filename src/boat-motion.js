@@ -69,9 +69,12 @@ export function swayShare(water, moving, lengthM) {
 export const swayFrequency = (id, lengthM) =>
   Math.min(0.6, Math.max(0.12, 0.5 * Math.sqrt(10 / lengthM))) * (0.9 + 0.2 * idShare(id, 2))
 
-/** The rowers' share of the way through a stroke, 0 at its start and 1 at its end. @param {string} id @param {number} t */
+/**
+ * The rowers' share of the way through a stroke, 0 at its start and 1 at its end. A Venetian rower takes 10–13 strokes
+ * a minute, each carrying the boat 5–6 m (Cherini, Le gondole di Venezia). @param {string} id @param {number} t
+ */
 export function rowingInfluence(id, t) {
-  const frequency = 0.4 + 0.1 * idShare(id, 3)
+  const frequency = (10 + 3 * idShare(id, 3)) / 60
   return (1 - Math.cos(2 * Math.PI * frequency * t + 2 * Math.PI * idShare(id, 4))) / 2
 }
 
