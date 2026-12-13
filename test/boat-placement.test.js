@@ -263,6 +263,22 @@ test('a gondola passes under a bridge, while a masted boat stops before it with 
   assert.ok(routes.t.at(-1)[0] > 180, 'the masted boat stops well short of the bridge, at ' + routes.t.at(-1)[0].toFixed(1))
 })
 
+test('a gondola passes under bridges, but never through a building that stands on the water by one', () => {
+  // A rio 20 m wide between two basins, crossed by a bridge at 200–204 m, with a building over its southern 12 m there.
+  const water = (x, y) => x >= -100 && x <= 400 && ((y >= 0 && y <= 20) || ((x < 0 || x > 300) && y >= -50 && y <= 70))
+  const bridges = (x, y) => x >= 200 && x <= 204 && y >= -1 && y <= 21
+  const buildings = (x, y) => x >= 200 && x <= 204 && y >= -1 && y <= 12
+  const world = { water, blocked: (x, y) => bridges(x, y) || buildings(x, y), bridges, buildings }
+  const gondola = vessel('g', 'gondola', 100, 10, 90)
+  const route = routeBoats(fleetRecord, world, [gondola]).routes.g
+  assert.ok(route, 'the gondola has no route')
+  for (const pose of poses(gondola, route, 0.25)) {
+    for (const [x, y] of footprint([pose.x, pose.y], pose.bearing, pose.length, pose.beam)) {
+      assert.ok(!buildings(x, y), `the gondola runs into the building at ${x.toFixed(1)}, ${y.toFixed(1)}`)
+    }
+  }
+})
+
 test('a keeled boat under way keeps to the deep channel, while a small boat crosses the flats', () => {
   // Open water 800 m across, deep only along a channel 50 m wide, room for the galley to turn, that ends 100 m east.
   const water = (x, y) => x >= -400 && x <= 400 && y >= -200 && y <= 200
@@ -275,6 +291,46 @@ test('a keeled boat under way keeps to the deep channel, while a small boat cros
   assert.ok(routes.k.at(-1)[0] + galley.length / 2 <= 100 && routes.k[0][0] > -300.5, 'the galley leaves the channel')
   checkRoute(routes.s, gondola, water, [])
   assert.ok(routes.s.at(-1)[0] > 290 && routes.s[0][0] < -290, 'the gondola runs straight for 300 m each way')
+})
+
+test('a boat under way keeps to water at least as deep as it draws, 0.3 of its freeboard where the record gives none', () => {
+  // Open water 800 m across, with a flat 15 cm deep from 100 m to 200 m east. A cargo boat with 0.6 m of freeboard
+  // draws 0.18 m and stops short of it; a barca with 0.4 m draws 0.12 m and crosses it.
+  const types = {
+    cargo: { form: { ...drawn, hull: 'flat', lengthM: 12, beamM: 3, freeboardM: 0.6, speedKmh: 3 } },
+    barca: { form: { ...drawn, hull: 'flat', lengthM: 7, beamM: 1.6, freeboardM: 0.4, speedKmh: 5 } },
+  }
+  const water = (x, y) => x >= -400 && x <= 400 && y >= -200 && y <= 200
+  const depth = x => x >= 100 && x <= 200 ? 0.15 : 3
+  const boat = (id, type, y) => ({ id, type, x: 0, y, bearing: 90, rule: 'under-way', water: 'open', area: 'castello', nudgedM: 0,
+    length: types[type].form.lengthM, beam: types[type].form.beamM })
+  const boats = [boat('c', 'cargo', 0), boat('b', 'barca', 50)]
+  const { routes } = routeBoats({ types }, { water, depth, blocked: () => false }, boats)
+  const ahead = route => Math.max(...route.map(([x]) => x))
+  assert.ok(ahead(routes.c) + 6 + 1.5 <= 100, 'the cargo boat runs onto the flat, to ' + ahead(routes.c).toFixed(1))
+  assert.ok(ahead(routes.b) > 200, 'the barca does not cross the flat')
+})
+
+test('a type the record gives a zone is placed under way only in it, and keeps its whole route and turns there', () => {
+  // On the basin east of the rio, the ships keep to its southern part.
+  const types = {
+    gondola: kinds.gondola,
+    ship: { form: { ...drawn, hull: 'flat', lengthM: 16, beamM: 4, speedKmh: 5 } },
+  }
+  const area = [[200, -200], [600, -200], [600, -20], [200, -20], [200, -200]].map(toLngLat)
+  const zoned = { edition: '1846', types, underWay: { open: { count: [2, 6, 8], mix: { gondola: 0.5, ship: 0.5 } },
+    zones: [{ types: ['ship'], name: { en: 'x', it: 'x' }, area }], ...grade } }
+  const { boats, stats, routes } = placeBoats(zoned, context)
+  assert.deepEqual(stats.underWay.openTypes, { gondola: [3, 3], ship: [3, 3] })
+  assert.ok(boats.some(boat => boat.type === 'gondola' && boat.y > 0), 'the zone keeps the gondolas out of the north')
+  for (const boat of boats.filter(({ type }) => type === 'ship')) {
+    for (const pose of poses(boat, routes[boat.id], 0.25)) {
+      for (const [x, y] of footprint([pose.x, pose.y], pose.bearing, pose.length, pose.beam)) {
+        assert.ok(x >= 200 && x <= 600 && y >= -200 && y <= -20, `${boat.id} leaves its zone at ${x.toFixed(1)}, ${y.toFixed(1)}`)
+      }
+    }
+  }
+  assert.deepEqual(placeBoats(zoned, context), placeBoats(zoned, context))
 })
 
 test('a boat with no room to turn at one end stays still, and the routes repeat exactly', () => {
@@ -400,17 +456,29 @@ test('only an edition whose every type under way has a speed places its boats un
   for (const boat of boats) assert.ok(Math.abs((boat.y % 40 + 40) % 40 - 4) < 0.5, boat.id + ' lies off the middle of its rio')
 })
 
-/** A rowed boat's plan under way, [astern, ahead, starboard, port]: every part lower than 2 m in both poses of its stroke. */
+/**
+ * A boat's plan under way, [astern, ahead, starboard, port]: every part lower than 2 m in both poses of its stroke, each
+ * triangle cut at 2 m.
+ */
 function oarPlan(form) {
   const { positions, stroke } = boatTriangles(form, { underWay: true, sails: 'furled' })
   const plan = [Infinity, -Infinity, Infinity, -Infinity]
+  const add = (x, y) => {
+    plan[0] = Math.min(plan[0], x)
+    plan[1] = Math.max(plan[1], x)
+    plan[2] = Math.min(plan[2], y)
+    plan[3] = Math.max(plan[3], y)
+  }
   for (const corners of [positions, stroke]) {
-    for (let i = 0; i < corners.length; i += 3) {
-      if (corners[i + 2] >= 2) continue
-      plan[0] = Math.min(plan[0], corners[i])
-      plan[1] = Math.max(plan[1], corners[i])
-      plan[2] = Math.min(plan[2], corners[i + 1])
-      plan[3] = Math.max(plan[3], corners[i + 1])
+    for (let i = 0; i < corners.length; i += 9) {
+      for (let k = 0; k < 3; k++) {
+        const [a, b] = [i + 3 * k, i + 3 * ((k + 1) % 3)]
+        if (corners[a + 2] < 2) add(corners[a], corners[a + 1])
+        if ((corners[a + 2] < 2) !== (corners[b + 2] < 2)) {
+          const t = (2 - corners[a + 2]) / (corners[b + 2] - corners[a + 2])
+          add(corners[a] + (corners[b] - corners[a]) * t, corners[a + 1] + (corners[b + 1] - corners[a + 1]) * t)
+        }
+      }
     }
   }
   return plan

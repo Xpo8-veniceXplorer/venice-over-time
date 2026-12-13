@@ -15,11 +15,12 @@ import Pbf from 'pbf'
 import { createHash } from 'node:crypto'
 import { gunzipSync } from 'node:zlib'
 import { datedGround } from './shore-tiles.mjs'
-import { earlyLandscape } from '../src/early-landscape.js'
+import { earlyLandscape, earlySeaLevels } from '../src/early-landscape.js'
 import { earlySiteFeatures } from '../src/early-sites.js'
 import { giudeccaWaterTile, omittedWaterIds } from '../src/giudecca-water.js'
 import { boatPose, boatRoute, pointAt, routeHeading } from '../src/boat-motion.js'
 import { boatTriangles } from '../src/boat-forms.js'
+import { editionSlot } from '../src/evidence-editions.js'
 
 const root = fileURLToPath(new URL('../', import.meta.url))
 export const cityEditions = ['1500', 'c1600', 'c1729', '1846', 'c1863', 'c1886', '1913', '1997', 'today']
@@ -182,16 +183,19 @@ export function movesUnderWay(record) {
 
 /**
  * Place an edition's boats on its water. Where the runtime can move them (movesUnderWay), a boat under way is placed only
- * where it has a route, clear of every other boat's place and route (see routeBoat), and on a canal keeps to a lane;
- * elsewhere the boats under way lie still in the middle of their channels, with no routes.
+ * where it has a route, clear of every other boat's place and route (see routeBoat), on a canal keeps to a lane, and,
+ * where the record gives its type a zone, keeps its place, route and turns inside it (typeZones); elsewhere the boats
+ * under way lie still in the middle of their channels, with no routes.
  * @param {any} record The edition's boat record.
  * @param {{water: (x: number, y: number) => boolean, blocked: (x: number, y: number) => boolean,
  *   areaAt: (x: number, y: number) => string | undefined, nearestArea: (x: number, y: number) => string | undefined,
  *   shores: number[][][], exact?: (x: number, y: number) => boolean, deep?: (x: number, y: number) => boolean,
- *   yard?: (x: number, y: number) => boolean, bridges?: (x: number, y: number) => boolean}} context Local metres
- *   throughout. `deep` is the water a keeled vessel under way can cross, by default all of it; `yard` is a closed yard
- *   that holds only the vessels placed one by one; `bridges` is the part of `blocked` that a boat with neither masts nor
- *   funnels passes under.
+ *   yard?: (x: number, y: number) => boolean, bridges?: (x: number, y: number) => boolean,
+ *   depth?: (x: number, y: number) => number, buildings?: (x: number, y: number) => boolean}} context Local metres
+ *   throughout. `deep` is the water a keeled vessel under way can cross, by default all of it; `depth` is the water's
+ *   depth at the working level, by default enough for any boat; `yard` is a closed yard that holds only the vessels
+ *   placed one by one; `bridges` is the part of `blocked` that a boat with neither masts nor funnels passes under, and
+ *   `buildings` the part that none does, even by a bridge.
  * @returns {{boats: {id: string, type: string, x: number, y: number, bearing: number, rule: string, water: string,
  *   area: string, nudgedM: number, length: number, beam: number}[], stats: Record<string, Record<string, number>>,
  *   routes: Record<string, number[][]>}} The routes as routeBoat gives them, by boat id.
@@ -203,6 +207,7 @@ export function placeBoats(record, context) {
   const claims = new Claims()
   const routes = {}
   const size = type => record.types[type].form
+  const zoneOf = typeZones(record)
   // The raster finds the banks and their widths; whether a hull lies on water is read from the water polygons
   // themselves, as the 1 m cells along a bank can fall either side of it.
   const fits = boat => {
@@ -300,7 +305,11 @@ export function placeBoats(record, context) {
         if (!fits(boat)) return false
         // A boat under way with nowhere to go is not placed: the next place is tried instead.
         if (rule === 'underWay' && routed) {
-          const route = routeBoat(size(type), boat, context, fleet, claims)
+          const zone = zoneOf.get(type)
+          if (zone && footprint([boat.x, boat.y], boat.bearing, boat.length, boat.beam).some(([px, py]) => !zone(px, py))) {
+            return false
+          }
+          const route = routeBoat(size(type), boat, zone ? { ...context, zone } : context, fleet, claims)
           if (!route) return false
           routes[id] = route
         }
@@ -342,6 +351,28 @@ export function placeBoats(record, context) {
   }
   if (routed) stats.routes = routeStats(fleet.boats, routes)
   return { boats: fleet.boats, stats, routes }
+}
+
+/**
+ * The water a record keeps each type under way to, where its sources place the type on particular water: a record's
+ * `underWay.zones` lists each zone's types, its name and its area, a closed ring of [lng, lat]. A type in several zones
+ * may use any of them. @param {any} record @returns {Map<string, (x: number, y: number) => boolean>}
+ */
+function typeZones(record) {
+  const zones = new Map()
+  for (const { types, area } of record.underWay?.zones ?? []) {
+    const ring = area.map(toLocal)
+    const xs = ring.map(([x]) => x)
+    const ys = ring.map(([, y]) => y)
+    const [x0, y0, x1, y1] = [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)]
+    const within = (/** @type {number} */ x, /** @type {number} */ y) =>
+      x >= x0 && x <= x1 && y >= y0 && y <= y1 && inside([x, y], [ring])
+    for (const type of types) {
+      const before = zones.get(type)
+      zones.set(type, before ? (x, y) => before(x, y) || within(x, y) : within)
+    }
+  }
+  return zones
 }
 
 /**
@@ -431,25 +462,43 @@ const plans = new Map()
  * The plan of a boat under way as the runtime draws it (src/boat-forms.js), as [astern, ahead, starboard, port], each
  * in metres from its centre and to port positive: the rectangle of its length and beam, and every part of it lower than
  * a quay in both poses of the stroke, its sails furled or set, so that a stem or rudder beyond the hull's length counts,
- * and a rower's oar is swept from the catch to the end of the push. @param {any} form
+ * and a rower's oar is swept from the catch to the end of the push. Each triangle is cut at the quay's height, so a
+ * part that rises through it, such as a bowsprit, counts along all its length below. @param {any} form
  */
 function underWayPlan(form) {
   if (plans.has(form)) return plans.get(form)
   const plan = [-form.lengthM / 2, form.lengthM / 2, -form.beamM / 2, form.beamM / 2]
+  const add = (x, y) => {
+    plan[0] = Math.min(plan[0], x)
+    plan[1] = Math.max(plan[1], x)
+    plan[2] = Math.min(plan[2], y)
+    plan[3] = Math.max(plan[3], y)
+  }
   for (const sails of ['furled', 'set']) {
     const { positions, stroke } = boatTriangles(form, { underWay: true, sails })
-    for (const corners of [positions, stroke]) {
-      for (let i = 0; i < corners.length; i += 3) {
-        if (corners[i + 2] >= quayHeight) continue
-        plan[0] = Math.min(plan[0], corners[i])
-        plan[1] = Math.max(plan[1], corners[i])
-        plan[2] = Math.min(plan[2], corners[i + 1])
-        plan[3] = Math.max(plan[3], corners[i + 1])
-      }
-    }
+    for (const corners of [positions, stroke]) lowParts(corners, quayHeight, add)
   }
   plans.set(form, plan)
   return plan
+}
+
+/**
+ * Every point of a set of triangles, given as their corners x, y, z in turn, that bounds their parts lower than a height:
+ * each corner below it, and each point where an edge crosses it.
+ * @param {ArrayLike<number>} corners @param {number} height @param {(x: number, y: number) => void} add
+ */
+function lowParts(corners, height, add) {
+  for (let i = 0; i < corners.length; i += 9) {
+    for (let k = 0; k < 3; k++) {
+      const [a, b] = [i + 3 * k, i + 3 * ((k + 1) % 3)]
+      const [za, zb] = [corners[a + 2], corners[b + 2]]
+      if (za < height) add(corners[a], corners[a + 1])
+      if ((za < height) !== (zb < height)) {
+        const t = (height - za) / (zb - za)
+        add(corners[a] + (corners[b] - corners[a]) * t, corners[a + 1] + (corners[b + 1] - corners[a + 1]) * t)
+      }
+    }
+  }
 }
 
 /** The water the routes have claimed, on half-metre cells kept in chunks of 64 by 64. */
@@ -509,9 +558,11 @@ export function routeBoats(record, context, boats) {
   for (const boat of boats) if (boat.rule !== 'under-way') fleet.add(boat)
   const claims = new Claims()
   const routes = {}
+  const zoneOf = typeZones(record)
   for (const boat of boats) {
     if (boat.rule !== 'under-way') continue
-    const route = routeBoat(record.types[boat.type].form, boat, context, fleet, claims)
+    const zone = zoneOf.get(boat.type)
+    const route = routeBoat(record.types[boat.type].form, boat, zone ? { ...context, zone } : context, fleet, claims)
     if (route) routes[boat.id] = route
   }
   return { routes, stats: routeStats(boats, routes) }
@@ -530,13 +581,18 @@ export function routeBoats(record, context, boats) {
  * @param {number} [slack] How much larger all round the walk reads the hull.
  */
 function routeBoat(form, boat, context, fleet, claims, slack = walkSlack) {
-  const { water, blocked, bridges = () => false, exact = water, deep = water, yard = () => false } = context
+  const { water, blocked, bridges = () => false, buildings = () => false, exact = water, deep = water, depth = () => Infinity,
+    yard = () => false, zone = () => true } = context
   const { length, beam } = boat
   const keel = keeled.includes(form.hull)
+  // A boat keeps to water at least as deep as it draws at the working level; where the record gives no draught, it is
+  // taken as 0.3 of the freeboard.
+  const draught = form.draughtM ?? 0.3 * (form.freeboardM ?? 0)
   // Gondolas and sandoli pass under the city's bridges all day; a boat with masts or funnels stops before one, as does
-  // any boat running straight across open water.
+  // any boat running straight across open water. No boat passes through a building, though one may stand by a bridge.
   const underBridges = boat.water !== 'open' && !form.masts?.length && !form.funnels?.length
-  const passable = (x, y) => !(blocked(x, y) && !(underBridges && bridges(x, y))) && !yard(x, y) && (!keel || deep(x, y))
+  const passable = (x, y) => !(blocked(x, y) && !(underBridges && bridges(x, y) && !buildings(x, y))) && !yard(x, y) &&
+    (!keel || deep(x, y)) && depth(x, y) >= draught && zone(x, y)
   const free = (x, y) => water(x, y) && passable(x, y)
   // The raster finds the banks. A plan is read on the water polygons, as for placement, and the boat's centre must lie
   // on the raster, which ends at the model's edge. Under way it keeps clear of the water claimed by the routes before it.
@@ -1129,15 +1185,20 @@ function cityFrame() {
 
 const polygonsOf = geometry => geometry.type === 'Polygon' ? [geometry.coordinates] : geometry.type === 'MultiPolygon' ? geometry.coordinates : []
 
-/** The surfaces of a block-group edition in paint order, each water or not, and shallow where it is mudflat: the lagoon
- * at its working level, the canals of the city, then the ground and water of its dated sites. @param {string} id */
+/** The surfaces of a block-group edition in paint order, each water or not, shallow where it is mudflat, and with the
+ * depth of its water at the working level: the lagoon at that level, each cell's water down to its modelled ground,
+ * the canals of the city, then the ground and water of its dated sites, the depth of these two unmodelled and taken as
+ * enough for any boat. @param {string} id */
 function earlySurfaces(id) {
   const canals = JSON.parse(gunzipSync(readFileSync(join(root, `research/data/period-city/canals-${id}.geojson.gz`))).toString('utf8'))
-  const surface = (geometry, water, shallow = false) =>
-    polygonsOf(geometry).map(polygon => ({ rings: polygon.map(ring => ring.map(toLocal)), water, shallow }))
+  const working = earlySeaLevels[id].working
+  const surface = (geometry, water, shallow = false, depth = water ? Infinity : 0) =>
+    polygonsOf(geometry).map(polygon => ({ rings: polygon.map(ring => ring.map(toLocal)), water, shallow, depth }))
   return [
-    ...earlyLandscape(id, 'working').features.flatMap(({ properties, geometry }) =>
-      surface(geometry, ['channel', 'mudflat'].includes(properties.classification), properties.classification === 'mudflat')),
+    ...earlyLandscape(id, 'working').features.flatMap(({ properties, geometry }) => {
+      const water = ['channel', 'mudflat'].includes(properties.classification)
+      return surface(geometry, water, properties.classification === 'mudflat', water ? working - properties.surfaceM : 0)
+    }),
     ...canals.features.flatMap(({ geometry }) => surface(geometry, true)),
     ...earlySiteFeatures(id).features.filter(({ properties }) => ['water', 'land', 'marsh', 'block'].includes(properties.kind))
       .flatMap(({ properties, geometry }) => surface(geometry, properties.kind === 'water')),
@@ -1147,10 +1208,27 @@ function earlySurfaces(id) {
 /** The exact water test of any boat edition, polygon by polygon. @param {string} id */
 export function waterTest(id) {
   if (!earlyEditions.includes(id)) return exactWater(id)
+  const surfaceAt = earlySurfaceAt(id)
+  return (/** @type {number} */ x, /** @type {number} */ y) => surfaceAt(x, y)?.water ?? false
+}
+
+/**
+ * The depth of a block-group edition's water at a point at its working level, polygon by polygon: none on land, and
+ * Infinity where the edition models no depth. A city edition models none. @param {string} id
+ */
+export function waterDepth(id) {
+  if (!earlyEditions.includes(id)) return () => Infinity
+  const surfaceAt = earlySurfaceAt(id)
+  return (/** @type {number} */ x, /** @type {number} */ y) => surfaceAt(x, y)?.depth ?? 0
+}
+
+/** The surface last painted at a point of a block-group edition, polygon by polygon. @param {string} id */
+function earlySurfaceAt(id) {
   const surfaces = earlySurfaces(id).map(surface => {
     const xs = surface.rings[0].map(([x]) => x)
     const ys = surface.rings[0].map(([, y]) => y)
-    return { banded: bandedRings(surface.rings), water: surface.water, box: [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)] }
+    const box = [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)]
+    return { ...surface, banded: bandedRings(surface.rings), box }
   })
   // Each 200 m cell lists the surfaces whose box meets it, last painted first.
   const cells = new Map()
@@ -1164,12 +1242,9 @@ export function waterTest(id) {
       }
     }
   }
-  return (/** @type {number} */ x, /** @type {number} */ y) => {
-    for (const { banded, water, box } of cells.get(Math.floor(x / 200) + ',' + Math.floor(y / 200)) ?? []) {
-      if (x >= box[0] && x <= box[2] && y >= box[1] && y <= box[3] && insideBanded(x, y, banded)) return water
-    }
-    return false
-  }
+  return (/** @type {number} */ x, /** @type {number} */ y) =>
+    (cells.get(Math.floor(x / 200) + ',' + Math.floor(y / 200)) ?? [])
+      .find(({ banded, box }) => x >= box[0] && x <= box[2] && y >= box[1] && y <= box[3] && insideBanded(x, y, banded))
 }
 
 // The Arsenale's walled water: the Darsena Vecchia, the Darsena Grande, the Canal delle Galeazze and the Novissima,
@@ -1204,7 +1279,13 @@ function closedYard(id, bounds) {
 export function earlyEditionContext(id) {
   const { bounds, water, blocked, areaAt, nearestArea } = cityFrame()
   const surfaces = earlySurfaces(id)
-  for (const { rings, water: wet, shallow } of surfaces) water.fill(rings, wet ? shallow ? 2 : 1 : 0)
+  // The depth of each 1 m cell's water in centimetres, up to 2.55 m; a point counts the shallowest water of the cells
+  // about its own, so that the exact edge of a shallow cell lies within the raster's reach. Land is the water test's.
+  const depth = new Grid(bounds)
+  for (const { rings, water: wet, shallow, depth: metres } of surfaces) {
+    water.fill(rings, wet ? shallow ? 2 : 1 : 0)
+    depth.fill(rings, wet ? Math.max(1, Math.min(255, Math.round(metres * 100))) : 0)
+  }
   for (const { properties, geometry } of earlySiteFeatures(id).features) {
     if (properties.kind !== 'building') continue
     for (const polygon of polygonsOf(geometry)) blocked.fill(polygon.map(ring => ring.map(toLocal)), 1)
@@ -1212,12 +1293,65 @@ export function earlyEditionContext(id) {
   return {
     water: (x, y) => water.at(x, y) > 0,
     deep: (x, y) => water.at(x, y) === 1,
+    depth: (x, y) => {
+      let least = 255
+      for (let i = -1; i <= 1; i++) for (let j = -1; j <= 1; j++) least = Math.min(least, depth.at(x + i, y + j) || 255)
+      return least / 100
+    },
     blocked: (x, y) => blocked.at(x, y) === 1,
     yard: closedYard(id, bounds),
     areaAt, nearestArea,
     shores: surfaces.flatMap(({ rings }) => rings),
     exact: waterTest(id),
   }
+}
+
+/**
+ * The buildings a city edition draws, from the tiles the map draws them from (public/city/tiles, layer buildings, at
+ * zoom 16): the walls that stand in the edition, its slot between their first and last, and rise from lower than a
+ * quay above the water. Among them stand the landing stages' shelters and the buildings over the water, so no boat may
+ * lie in one. The test is exact, polygon by polygon, behind a 1 m raster of the cells a building comes near.
+ * @param {string} id
+ */
+export function drawnBuildings(id) {
+  const slot = editionSlot(id)
+  const folder = join(root, 'public/city/tiles/16')
+  const buildings = []
+  for (const column of readdirSync(folder)) {
+    for (const name of readdirSync(join(folder, column))) {
+      const layer = readTile(join(folder, column, name))?.layers.buildings
+      for (let i = 0; i < (layer?.length ?? 0); i++) {
+        const feature = layer.feature(i)
+        const { tier, first, last, base = 0 } = feature.properties
+        if (tier !== 'wall' || first > slot || last < slot || base >= quayHeight) continue
+        const rings = feature.loadGeometry()
+          .map(ring => ring.map(({ x, y }) => toLocal(fromTile(x, y, Number(column), parseInt(name), 16))))
+        const points = rings.flat()
+        const xs = points.map(([x]) => x)
+        const ys = points.map(([, y]) => y)
+        buildings.push({ rings, box: [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)] })
+      }
+    }
+  }
+  if (!buildings.length) return () => false
+  const near = new Grid([Math.min(...buildings.map(({ box }) => box[0])) - 2, Math.min(...buildings.map(({ box }) => box[1])) - 2,
+    Math.max(...buildings.map(({ box }) => box[2])) + 2, Math.max(...buildings.map(({ box }) => box[3])) + 2])
+  const cells = new Map()
+  const cell = (/** @type {number} */ x, /** @type {number} */ y) => Math.floor(x / 25) + ',' + Math.floor(y / 25)
+  for (const building of buildings) {
+    near.fill(building.rings, 1)
+    for (const ring of building.rings) for (let k = 1; k < ring.length; k++) mark(near, ring[k - 1], ring[k], 1)
+    const [x0, y0, x1, y1] = building.box
+    for (let i = Math.floor(x0 / 25); i <= Math.floor(x1 / 25); i++) {
+      for (let j = Math.floor(y0 / 25); j <= Math.floor(y1 / 25); j++) {
+        const key = i + ',' + j
+        if (!cells.has(key)) cells.set(key, [])
+        cells.get(key).push(building)
+      }
+    }
+  }
+  return (/** @type {number} */ x, /** @type {number} */ y) => near.at(x, y) === 1 && (cells.get(cell(x, y)) ?? [])
+    .some(({ rings, box }) => x >= box[0] && x <= box[2] && y >= box[1] && y <= box[3] && inside([x, y], rings))
 }
 
 /** The water, banks, bridges, piers and areas of a city edition. @param {string} id */
@@ -1269,9 +1403,11 @@ export function editionContext(id) {
   for (const { polygons, water: wet } of datedGround(id)) {
     for (const polygon of polygons) water.fill(polygon.map(ring => ring.map(toLocal)), wet ? 1 : 0)
   }
+  const building = drawnBuildings(id)
   return {
     water: (x, y) => water.at(x, y) === 1,
-    blocked: (x, y) => blocked.at(x, y) === 1,
+    blocked: (x, y) => blocked.at(x, y) === 1 || building(x, y),
+    buildings: building,
     bridges: (x, y) => bridges.at(x, y) === 1,
     yard: closedYard(id, bounds),
     areaAt, nearestArea,

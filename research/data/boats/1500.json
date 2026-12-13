@@ -1198,6 +1198,91 @@
     "nave-latina": 0.05
    }
   },
+  "zones": [
+   {
+    "types": [
+     "nave-latina"
+    ],
+    "name": {
+     "en": "The basin of San Marco, the Giudecca canal and the water off Castello and the Arsenale",
+     "it": "Il bacino di San Marco, il canale della Giudecca e le acque di Castello e dell’Arsenale"
+    },
+    "area": [
+     [
+      12.3175,
+      45.4318
+     ],
+     [
+      12.325,
+      45.4302
+     ],
+     [
+      12.33,
+      45.43
+     ],
+     [
+      12.335,
+      45.43
+     ],
+     [
+      12.3372,
+      45.4303
+     ],
+     [
+      12.3372,
+      45.4335
+     ],
+     [
+      12.342,
+      45.4343
+     ],
+     [
+      12.348,
+      45.4348
+     ],
+     [
+      12.353,
+      45.434
+     ],
+     [
+      12.356,
+      45.4345
+     ],
+     [
+      12.357,
+      45.438
+     ],
+     [
+      12.36,
+      45.44
+     ],
+     [
+      12.366,
+      45.44
+     ],
+     [
+      12.366,
+      45.4205
+     ],
+     [
+      12.347,
+      45.4235
+     ],
+     [
+      12.343,
+      45.4268
+     ],
+     [
+      12.3175,
+      45.4268
+     ],
+     [
+      12.3175,
+      45.4318
+     ]
+    ]
+   }
+  ],
   "grade": "C",
   "reason": {
    "en": "Counted on the woodcut: about 55 boats under way on the Grand Canal and about 70 on the open water round the city. The print hides most rii, so their count takes a fifth of the Grand Canal’s rate, about 80 boats on some 40 km of rio. Each boat is placed by rule, not where the print draws it. Drawn moving, each boat needs a stretch of water to itself, wide enough for its hull and any oars as it comes and goes, and room to turn at each end: the rii hold only 23 of the 48 gondolas and 28 of the 32 rowing boats due, so 51 boats are drawn under way there rather than 80.",

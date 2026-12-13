@@ -3,7 +3,8 @@ import assert from 'node:assert/strict'
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import test from 'node:test'
 import {
-  boatEditions, boatOutputPath, boatRecordPath, dryDockEditions, editionContext, footprint, movesUnderWay, toLocal, waterTest,
+  boatEditions, boatOutputPath, boatRecordPath, drawnBuildings, dryDockEditions, editionContext, footprint, movesUnderWay,
+  toLocal, waterDepth, waterTest,
 } from '../scripts/boats.mjs'
 import { boatCard, boatEvidence, boatPlacement } from '../src/boat-evidence.js'
 import { boatTriangles } from '../src/boat-forms.js'
@@ -17,19 +18,29 @@ const editions = boatEditions.filter(id => recorded.includes(id))
 /**
  * A boat under way as the runtime draws it (src/boats.js), its sails set on open water and furled elsewhere: every part
  * lower than a quay, 2 m above the water, in both poses of the stroke, as [astern, ahead, starboard, port] in metres
- * from its centre and to port, so that the oars are swept from the catch to the end of the push.
+ * from its centre and to port, so that the oars are swept from the catch to the end of the push. Each triangle is cut
+ * at 2 m, so a part rising through it, such as a bowsprit, counts along all its length below.
  * @param {any} form @param {'' | 'rio' | 'canal' | 'open'} water
  */
 function underWayPlan(form, water) {
   const { positions, stroke } = boatTriangles(form, { underWay: true, sails: water === 'open' ? 'set' : 'furled' })
   const plan = [Infinity, -Infinity, Infinity, -Infinity]
+  const add = (x, y) => {
+    plan[0] = Math.min(plan[0], x)
+    plan[1] = Math.max(plan[1], x)
+    plan[2] = Math.min(plan[2], y)
+    plan[3] = Math.max(plan[3], y)
+  }
   for (const corners of [positions, stroke]) {
-    for (let i = 0; i < corners.length; i += 3) {
-      if (corners[i + 2] >= 2) continue
-      plan[0] = Math.min(plan[0], corners[i])
-      plan[1] = Math.max(plan[1], corners[i])
-      plan[2] = Math.min(plan[2], corners[i + 1])
-      plan[3] = Math.max(plan[3], corners[i + 1])
+    for (let i = 0; i < corners.length; i += 9) {
+      for (let k = 0; k < 3; k++) {
+        const [a, b] = [i + 3 * k, i + 3 * ((k + 1) % 3)]
+        if (corners[a + 2] < 2) add(corners[a], corners[a + 1])
+        if ((corners[a + 2] < 2) !== (corners[b + 2] < 2)) {
+          const t = (2 - corners[a + 2]) / (corners[b + 2] - corners[a + 2])
+          add(corners[a] + (corners[b] - corners[a]) * t, corners[a + 1] + (corners[b + 1] - corners[a + 1]) * t)
+        }
+      }
     }
   }
   return plan
@@ -40,6 +51,16 @@ function planAt({ x, y, heading }, [astern, ahead, starboard, port]) {
   const [s, t] = [(astern + ahead) / 2, (starboard + port) / 2]
   return { x: x + Math.cos(heading) * s - Math.sin(heading) * t, y: y + Math.sin(heading) * s + Math.cos(heading) * t, heading,
     length: ahead - astern, beam: port - starboard }
+}
+
+/** Whether a point lies inside a ring, by the even–odd rule. @param {number[]} point @param {number[][]} ring */
+function insideRing([x, y], ring) {
+  let crossed = false
+  for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+    const [[ax, ay], [bx, by]] = [ring[i], ring[j]]
+    if ((ay > y) !== (by > y) && x < (bx - ax) * (y - ay) / (by - ay) + ax) crossed = !crossed
+  }
+  return crossed
 }
 
 /** An edition's water with its seams closed: the water polygons meet along seams where a point can fall in neither, so
@@ -57,10 +78,11 @@ test('every edition with a boat record ships its placements and loads the record
 })
 
 for (const id of editions) {
-  test(`${id}: every boat lies wholly on the edition’s water and every placed vessel is shipped`, () => {
+  test(`${id}: every boat lies wholly on the edition’s water, in none of its buildings, and every vessel is shipped`, () => {
     const record = JSON.parse(readFileSync(boatRecordPath(id), 'utf8'))
     const { boats } = JSON.parse(readFileSync(boatOutputPath(id), 'utf8'))
     const water = waterTest(id)
+    const building = drawnBuildings(id)
     const ids = new Set()
     for (const row of boats) {
       const boat = boatPlacement(row)
@@ -69,6 +91,7 @@ for (const id of editions) {
       const { lengthM, beamM } = record.types[boat.type].form
       for (const [x, y] of footprint(toLocal(boat.coordinate), boat.bearing, lengthM, beamM)) {
         assert.ok(water(x, y), `${boat.id} (${boat.type}) lies on land: re-run node scripts/boats.mjs ${id}`)
+        assert.ok(!building(x, y), `${boat.id} (${boat.type}) lies in a building: re-run node scripts/boats.mjs ${id}`)
       }
     }
     for (const berth of record.berths ?? []) assert.ok(ids.has(berth.id), berth.id + ' is not shipped')
@@ -144,7 +167,7 @@ for (const id of editions) {
     assert.equal(Boolean(stats.routes), movesUnderWay(record), id + ': stats.routes')
   })
 
-  test(`${id}: every boat under way moves, oars and all on the water and clear of every other boat, for an hour`, t => {
+  test(`${id}: every boat under way moves for an hour, oars and all on deep enough water in its zone, clear of all else`, t => {
     const { boats, routes, stats } = JSON.parse(readFileSync(boatOutputPath(id), 'utf8'))
     if (!routes) return t.skip('no routes baked yet')
     const record = JSON.parse(readFileSync(boatRecordPath(id), 'utf8'))
@@ -152,9 +175,14 @@ for (const id of editions) {
     for (const [kind, count] of Object.entries(stats.routes)) if (kind.endsWith('Still')) assert.equal(count, 0, `${id}: ${kind}`)
     // Each boat under way as the runtime moves and draws it, in local metres.
     const plans = new Map()
+    const zones = record.underWay.zones ?? []
     const movers = placements.filter(({ rule }) => rule === 'under-way').map(({ id: boatId, type, coordinate, bearing, water }) => {
       const { form } = record.types[type]
       const { lengthM, speedKmh } = form
+      // The water a zone keeps its types to, and the draught the record gives or 0.3 of the freeboard.
+      const rings = zones.filter(({ types }) => types.includes(type)).map(({ area }) => area.map(toLocal))
+      const zone = rings.length ? (x, y) => rings.some(ring => insideRing([x, y], ring)) : () => true
+      const draught = form.draughtM ?? 0.3 * form.freeboardM
       if (!plans.has(type + water)) plans.set(type + water, underWayPlan(form, water))
       assert.ok(routes[boatId], boatId + ' has no route')
       assert.ok(speedKmh > 0, boatId + ': its type has no speed')
@@ -163,7 +191,7 @@ for (const id of editions) {
         length: lengthM, speed: boatSpeed(boatId, speedKmh), start: toLocal(coordinate), heading: (90 - bearing) * Math.PI / 180,
       })
       assert.ok(route, boatId + ' does not move')
-      return { id: boatId, route, plan: plans.get(type + water) }
+      return { id: boatId, route, plan: plans.get(type + water), zone, draught }
     })
     const posed = (mover, time) => ({ id: mover.id, ...planAt(boatPose(mover.route, time), mover.plan) })
     // The boats that do not move, filed by 50 m cells.
@@ -195,13 +223,22 @@ for (const id of editions) {
         }
       }
     }
-    // And over one period of each boat, every half second, the whole of it stays on the water.
+    // And over one period of each boat, every half second, the whole of it stays on water at least as deep as it draws,
+    // in its zone, and in no building the edition draws.
     const wet = seamlessWater(id)
+    const depth = waterDepth(id)
+    // Deep enough, its seams closed as the water's are.
+    const deep = (x, y, draught) => depth(x, y) >= draught || (depth(x - 0.1, y) >= draught && depth(x + 0.1, y) >= draught) ||
+      (depth(x, y - 0.1) >= draught && depth(x, y + 0.1) >= draught)
+    const building = drawnBuildings(id)
     for (const mover of movers) {
       for (let time = 0; time < mover.route.period; time += 0.5) {
         const { x, y, heading, length, beam } = posed(mover, time)
         for (const [px, py] of footprint([x, y], 90 - heading * 180 / Math.PI, length, beam)) {
           assert.ok(wet(px, py), `${mover.id} leaves the water at ${time} s`)
+          assert.ok(deep(px, py, mover.draught), `${mover.id} runs aground at ${time} s, in ${depth(px, py)} m of water`)
+          assert.ok(mover.zone(px, py), `${mover.id} leaves its zone at ${time} s`)
+          assert.ok(!building(px, py), `${mover.id} runs into a building at ${time} s`)
         }
       }
     }
