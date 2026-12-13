@@ -216,7 +216,8 @@ def validate(data, area, scope):
         listed = entry.get('sources')
         entry_sources = {source.get('id') for source in listed if isinstance(source, dict)} if isinstance(listed, list) else set()
         if not isinstance(heights, dict) or not all(
-                isinstance(value, dict) and set(value) - {'appearance'} == {'metres', 'grade', 'note', 'sources'} and
+                isinstance(value, dict) and set(value) - {'appearance', 'rule'} == {'metres', 'grade', 'note', 'sources'} and
+                ('rule' not in value or value['rule'] == 'storey-rule' and value['grade'] == 'D') and
                 ('appearance' not in value or isinstance(value['appearance'], dict) and
                  set(value['appearance']) == {'grade', 'note'} and value['appearance']['grade'] in GRADES and
                  isinstance(value['appearance']['note'], dict) and text(value['appearance']['note'].get('en')) and
@@ -482,6 +483,10 @@ def dated_record(evidence, entry, rule, own, prefix):
         notes = {'height': own['note']}
         if 'appearance' in own:
             sources, notes = sources | {'appearance': own['sources']}, notes | {'appearance': own['appearance']['note']}
+        # Some retained heights are estimates even when the dated source locates the footprint.
+        if own.get('rule') == 'storey-rule':
+            sources['height'] = [ROW_SOURCE]
+            return evidence.key(prefix, 'typology', entry['note'], sources, notes)
         return evidence.key(prefix, 'island-height', entry['note'], sources, notes)
     if rule.get('rule', 'storey-rule') == 'storey-rule':
         cap = f' capped at {rule["storeyCap"]} storeys' if 'storeyCap' in rule else ''

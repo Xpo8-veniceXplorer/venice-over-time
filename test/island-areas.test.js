@@ -6,6 +6,7 @@ import maplibregl from 'maplibre-gl'
 import { coverageRows, productionAreas } from '../src/city-evidence.js'
 import { islandAreas, islandCoverage } from '../src/island-evidence.js'
 import { cityBounds, cityModelBounds, insideBounds, insideModel } from '../src/lagoon-coverage.js'
+import { pipelineEvidence } from '../src/pipeline-evidence.js'
 import { districtCamera, islandOrbit } from '../src/review-cameras.js'
 import { insideRing, tileFeatures } from './support/tile-walls.js'
 
@@ -156,7 +157,15 @@ test('named island buildings take their dated heights Today, and roof-only outli
   const tower = 'island-ctrn-b9479446-ec5f-45cc-94c5-f9c72fff1f30'
   const today = walls.find(w => w.building_id === tower && w.first === 7)
   assert.deepEqual([today.height, today.taper_rise, today.height_method], [32, 14, 'dated-height'])
-  assert.equal(walls.find(w => w.building_id === tower && w.first === 6).height, 6.2)
+  const previous = walls.find(w => w.building_id === tower && w.first === 6)
+  assert.equal(previous.height, 6.2)
+  const record = pipelineEvidence(previous, { events: [], attributes: {} })
+  assert.match(record.form.en, /storey rule/)
+  assert.match(record.form.it, /regola dei piani/)
+  assert.equal(record.attributes.height.grade, 'D')
+  assert.match(record.attributes.height.note.en, /two storeys/)
+  assert.match(record.attributes.height.note.it, /due piani/)
+  assert.match(pipelineEvidence(today, { events: [], attributes: {} }).form.en, /height from a dated source/)
   for (const locale of ['en', 'it']) assert.match(wall(tower).heightNote[locale], /46 m/)
   const centre = maplibregl.MercatorCoordinate.fromLngLat([today.building_lon, today.building_lat])
   for (const z of [12, 13, 14, 15, 16]) {
