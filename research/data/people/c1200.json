@@ -21,6 +21,13 @@
         "it": "Giannecchini e Moggi-Cecchi, la statura nei campioni archeologici dell’Italia centrale, 2008"
       },
       "url": "https://pubmed.ncbi.nlm.nih.gov/18000888/"
+    },
+    "palazzo-muve": {
+      "title": {
+        "en": "MUVE, guide to the Doge’s Palace and the Piazzetta",
+        "it": "MUVE, guida al Palazzo Ducale e alla Piazzetta"
+      },
+      "url": "https://palazzoducale.visitmuve.it/wp-content/uploads/sites/2/2025/07/Guida-Ducale-ENG.pdf"
     }
   },
   "activities": {
@@ -94,6 +101,79 @@
           ]
         }
       }
+    },
+    "pedestrian": {
+      "name": {
+        "en": "pedestrian",
+        "it": "pedone"
+      },
+      "description": {
+        "en": "A person walking or pausing in a public space. The route and the size of the crowd are illustrative.",
+        "it": "Una persona cammina o si ferma in uno spazio pubblico. Il percorso e la dimensione della folla sono indicativi."
+      },
+      "years": [
+        1200,
+        1200
+      ],
+      "form": {
+        "pose": "walk",
+        "dressTones": [
+          "#564838",
+          "#b8a88c",
+          "#6e6155"
+        ],
+        "heightM": 1.67,
+        "dress": "hose",
+        "coatShare": 0.25,
+        "colours": {
+          "skin": "#b98463",
+          "hair": "#3b2a1e",
+          "top": "#8a7356",
+          "bottom": "#6b5a45"
+        }
+      },
+      "grades": {
+        "footprint": {
+          "grade": "C",
+          "reason": {
+            "en": "The model allows space for a stride and swinging arms. The market record gives no measurement of a pedestrian.",
+            "it": "Il modello riserva lo spazio per il passo e il movimento delle braccia. La fonte sul mercato non dà le misure di un pedone."
+          },
+          "sourceIds": [
+            "agazzi-2023"
+          ]
+        },
+        "height": {
+          "grade": "C",
+          "reason": {
+            "en": "About 1.67 m for a man. Medieval men of central Italy measure 166.9 cm on average (Giannecchini and Moggi-Cecchi 2008). No skeletons from the lagoon of this date have been measured for stature here. C.",
+            "it": "Circa 1,67 m per un uomo. Gli uomini medievali dell’Italia centrale misurano in media 166,9 cm (Giannecchini e Moggi-Cecchi 2008). Nessuno scheletro della laguna di questa data è stato misurato qui per la statura. C."
+          },
+          "sourceIds": [
+            "stature-medieval"
+          ]
+        },
+        "appearance": {
+          "grade": "C",
+          "reason": {
+            "en": "Working dress follows the tradesmen carved on the arch of the trades of San Marco’s main portal in the thirteenth century: short tunics, hose and caps. The sculpture shows form, not colour, so the colours are illustrative. C.",
+            "it": "L’abito da lavoro segue gli artigiani scolpiti sull’arcone dei mestieri del portale maggiore di San Marco nel XIII secolo: tuniche corte, calze e berretti. La scultura mostra la forma, non il colore, perciò i colori sono indicativi. C."
+          },
+          "sourceIds": [
+            "san-marco-trades"
+          ]
+        },
+        "date": {
+          "grade": "C",
+          "reason": {
+            "en": "A working market implies people coming and going at this date. The model infers their presence and makes no claim about any individual.",
+            "it": "Un mercato attivo implica un via vai di persone a questa data. Il modello ne deduce la presenza senza identificare singole persone."
+          },
+          "sourceIds": [
+            "agazzi-2023"
+          ]
+        }
+      }
     }
   },
   "rules": {
@@ -126,9 +206,9 @@
         }
       ],
       "count": [
-        1,
-        2.5,
-        4
+        6,
+        17,
+        24
       ],
       "mix": {
         "porter": 1
@@ -144,14 +224,98 @@
           "agazzi-2023"
         ]
       }
+    },
+    "marketgoers": {
+      "anchors": "sites",
+      "count": [
+        15,
+        40,
+        80
+      ],
+      "mix": {
+        "pedestrian": 1
+      },
+      "facing": "any",
+      "position": {
+        "grade": "C",
+        "reason": {
+          "en": "People approach and pause around the market of this edition. The sites follow the dated trade. Paths and headcounts are inferred.",
+          "it": "Le persone si avvicinano al mercato di questa edizione e si fermano nei dintorni. I luoghi seguono le attività documentate. Percorsi e numeri sono dedotti."
+        },
+        "sourceIds": [
+          "agazzi-2023"
+        ]
+      },
+      "sites": [
+        {
+          "id": "rialto-market-bank",
+          "name": {
+            "en": "The Rialto market bank",
+            "it": "La riva del mercato di Rialto"
+          },
+          "coordinate": [
+            12.33455,
+            45.4375
+          ],
+          "radiusM": 25
+        },
+        {
+          "id": "rialto-san-giacomo",
+          "name": {
+            "en": "The market by San Giacomo di Rialto",
+            "it": "Il mercato presso San Giacomo di Rialto"
+          },
+          "coordinate": [
+            12.33513,
+            45.4388
+          ],
+          "radiusM": 25
+        }
+      ]
+    },
+    "san-marco": {
+      "anchors": "sites",
+      "count": [
+        20,
+        52,
+        120
+      ],
+      "mix": {
+        "pedestrian": 1
+      },
+      "facing": "any",
+      "position": {
+        "grade": "C",
+        "reason": {
+          "en": "Foot traffic is inferred on the open ground of San Marco around the ducal complex. Its extent follows this edition’s buildings and water.",
+          "it": "Il passaggio a piedi si deduce sul suolo aperto di San Marco presso il complesso ducale. Gli edifici e le acque di questa edizione ne delimitano l’estensione."
+        },
+        "sourceIds": [
+          "palazzo-muve"
+        ]
+      },
+      "sites": [
+        {
+          "id": "piazzetta",
+          "name": {
+            "en": "Piazzetta San Marco",
+            "it": "Piazzetta San Marco"
+          },
+          "coordinate": [
+            12.3399,
+            45.43395
+          ],
+          "radiusM": 23
+        }
+      ]
     }
   },
   "figures": [],
   "exclusions": [
     {
       "reason": {
-        "en": "The layer draws a sample of the people at work in the open, where a source places the work. It is not a count of the crowd or of the population, and it leaves out work done indoors and the people simply passing by.",
-        "it": "Lo strato disegna un campione delle persone al lavoro all’aperto, dove una fonte colloca il lavoro. Non è un conteggio della folla né della popolazione, e lascia fuori il lavoro al chiuso e chi semplicemente passa."
+        "en": "This sample includes outdoor work and pedestrians. The crowd size is illustrative. Indoor activities are omitted.",
+        "it": "Il campione comprende il lavoro all’aperto e i pedoni. Le dimensioni della folla sono indicative. Le attività al chiuso sono escluse."
       }
     },
     {

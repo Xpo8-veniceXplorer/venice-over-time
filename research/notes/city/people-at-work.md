@@ -1,19 +1,19 @@
 # People at work
 
-Each edition draws a sample of people at work in the open: water carriers at the wellheads, porters on the market banks, sellers in the Rialto markets, masons on dated building sites, street cleaners, and before 1200 the gardeners and herders of the conjectural settlement. A person stands only where a dated source places that work, does only work recorded at the edition's date, and is drawn at the stature and in the dress of that date. The people aboard boats belong to the boats of each edition ([boats method](boats-method.md)) and are not drawn here. The layer is on by default, and the **People at work** switch in the map's tools hides or shows it. A link with `people=hidden` keeps it off.
+Each edition draws a sample of outdoor workers, including water carriers at the wellheads, porters on the market banks, sellers in the Rialto markets, masons on dated building sites, street cleaners, and before 1200 the gardeners and herders of the conjectural settlement. The work follows the edition’s dated sources. Pedestrians join them from c. 1100. The people aboard boats belong to the boats of each edition ([boats method](boats-method.md)) and are not drawn here. The layer is on by default, and the **People** switch in the map's tools hides or shows it. A link with `people=hidden` keeps it off.
 
-The layer is a sample, not a crowd. It does not count the population or the people in the street, and it leaves out work done indoors and everyone simply passing by. Each person's card says so.
+Crowd sizes illustrate a busy moment. They cannot be used to compare populations or reconstruct footfall. The cards explain this in both languages. Indoor work is omitted.
 
 ## Scale
 
-At the map's closest zoom, 18, the map draws about 0.21 m per screen pixel at Venice's latitude, so a person of 1.65 m is about eight pixels tall. Faces and the cut of the clothes cannot be read. The pose and the load carry the work, as the small figures of a view do: a yoke and two buckets, a bale on the back, a block of stone, a basket of goods, a hand cart, a long-handled tool. People show from zoom 16.5, within 600 m of the map's centre.
+At the map's closest zoom, 18, the map draws about 0.21 m per screen pixel at Venice's latitude, so a person of 1.65 m is about eight pixels tall. Faces and the cut of the clothes cannot be read. The pose and the load carry the work, as the small figures of a view do: a yoke and two buckets, a bale on the back, a block of stone, a basket of goods, a hand cart, a long-handled tool. Black dots mark people across the 3D view at every distance. From zoom 16.5, figures replace the dots within 600 m of the map’s centre. A walking figure and its dot share the same point on the route when the zoom changes. Inspection colours both by the selected grade.
 
 ## Records
 
 Each edition's record is `research/data/people/<edition>.json`. It names:
 
 - **Activities.** Each kind of work with its name and description, the years it is recorded in Venice, its form (pose, height, dress and colours) and a grade with its reason and sources for footprint, height, appearance and date. A person has no roof, so the roof is graded N.
-- **Rules.** Where people stand: at the wellheads the edition draws, at the sites it lists, such as the market banks or a building site of its event register, or in the gardens and pens of the conjectural settlement. Each rule gives the number of people at each anchor as a low, working and high value, the mix of activities, and the grade of the position it gives, with the reason.
+- **Rules.** Where people stand: at the wellheads the edition draws, at the sites it lists, such as the market banks or a building site of its event register, near crossings and public squares, or in the gardens and pens of the conjectural settlement. Each rule gives the number of people at each anchor as a low, working and high value, the mix of activities, and the grade of the position it gives, with the reason.
 - **Figures.** People placed one by one where a dated view shows them, each with a graded reason.
 - **Exclusions.** What the layer leaves out, with the reason.
 
@@ -45,36 +45,39 @@ The grades follow the [accuracy standard](../../../docs/citywide-3d-delivery-pla
 
 [`scripts/people.mjs`](../../../scripts/people.mjs) places each edition's people and writes `public/city/people/<edition>.json` with the record and the people: each one's id, activity, position, heading, rule, anchor and any move.
 
-- **Open ground.** A person stands where every point of the body and its load, with 0.15 m to spare, lies on the edition's land and outside its walls. From 1500 to Today the land is the edition's water as the boats read it and the walls are the edition's own in the baked z16 tiles. In c. 1200 and c. 1346 they are the early lagoon's working water, the canals and the medieval block groups. Before 1200 they are the lagoon's working water, the dated sites and the houses and landings of the conjectural settlement.
+- **Open ground.** A person stands where every point of the body and its load, with 0.15 m to spare, lies on the edition's land and outside its walls. From 1500 to Today the land is the edition's water as the boats read it and the walls are the edition's own in the baked z16 tiles. Detailed landmarks replace some walls. Their oriented bounds keep people clear of the model, including columns and bridge ramps. In c. 1200 and c. 1346 they are the early lagoon's working water, the canals and the medieval block groups. Before 1200 they are the lagoon's working water, the dated sites and the houses and landings of the conjectural settlement.
 - **Bridges and wellheads.** A person keeps 3 m clear of the line of every bridge of the pinned modern map, so no one stands on a bridge's steps, and stands outside the step of every wellhead.
 - **Anchors.** Each anchor takes the working number of people on average: a seeded share of one more person, between the low and high values. Around a wellhead people stand just beyond its step, half facing it and half walking away. At a site each person searches out from a seeded distance within its radius, and then back towards its centre, so a site's people spread over it. In a garden or pen they stand wholly inside the plot.
-- **Each other.** Two people keep their reaches and 0.15 m apart.
+- **Pedestrians.** From c. 1100 the market supports an inference of foot traffic. From c. 1200 the model adds the Piazzetta. From 1500 it also uses Piazza San Marco, the campi located by the [fixtures](campo-fixtures-1500.md) even after wells disappear, and nearby ground at the [1500](bridges-1500.md) and [later crossings](bridges-1729-1997.md) that have a mapped outline. For c. 1600 only crossings common to 1500 and c. 1729 are used. Today uses surviving mapped crossings from 1997. The position of a pedestrian within a site is illustrative. From 1846 through 1913 the model avoids the mapped Royal and Papadopoli gardens because it has no public paths inside them. It also omits the Ponte de la Zecca approach in 1846, before the waterfront avenue opened to the public in 1857. A square or crossing can attract people without placing them directly on its steps.
+- **Each other.** Walkers try both directions along a bearing and turn at the ends of a clear two to six metre path. The bake checks the path every quarter metre against the ground and reserves its full length against other paths. Two people keep their reaches and 0.15 m apart. Where there is no clear walk they pause or work in place.
 
 [`test/people.test.js`](../../../test/people.test.js) re-checks every shipped person against the edition's open ground, every count against the record, every date against the edition's year and every grade against its sources. Re-run the script whenever an edition's ground, walls or wellheads change.
 
 ## Drawing
 
-[`src/figure-forms.js`](../../../src/figure-forms.js) builds a low figure in metres for each pose. [`src/people.js`](../../../src/people.js) draws one instanced mesh for each kind of work, on the city's street level from 1500, on the flat ground of c. 1200 and c. 1346, and on the relief before 1200. 421 draws its 3D scene for its people alone. Before 1500 the people stand at the working water only, as the boats do, and the people of the settlement's gardens and pens go with its houses when they are switched off. In the inspection modes each person takes the colour of its grade for the inspected attribute. Selecting a person opens its record.
+[`src/figure-forms.js`](../../../src/figure-forms.js) builds a low figure in metres for each pose. [`src/people.js`](../../../src/people.js) draws one instanced mesh per kind of work or pedestrian outfit, with four illustrative shirt colours per period, on the city's street level from 1500, on the flat ground of c. 1200 and c. 1346, and on the relief before 1200. 421 draws its 3D scene for its people alone. Before 1500 the people stand at the working water only, as the boats do, and the people of the settlement's gardens and pens go with its houses when they are switched off. In the inspection modes each person takes the colour of its grade for the inspected attribute. Selecting a person opens its record.
 
 ## Editions
 
+The totals include pedestrians from c. 1100. The last column lists the trades.
+
 | Edition | People | Kinds of work |
 | --- | ---: | --- |
-| 421 | 2 | Porters at Altinum's harbour gate |
-| c. 540 | 11 | Porters at Altinum and on Torcello's quay; salt workers and fishers at Lio Piccolo, conjectural |
-| c. 700 | 5 | Gardeners and herders of the conjectural settlement |
-| c. 840 | 74 | Gardeners and herders of the conjectural settlement |
-| c. 1000 | 221 | Gardeners and herders of the conjectural settlement |
-| c. 1100 | 224 | Gardeners and herders of the conjectural settlement; porters at the Rialto market |
-| c. 1200 | 6 | Porters at the Rialto market |
-| c. 1346 | 19 | Porters, vegetable sellers and fishmongers at Rialto; masons at the Doge's Palace and the Frari |
-| 1500 | 33 | Water carriers, Rialto porters, vegetable sellers and fishmongers |
-| c. 1600 | 41 | As 1500, with masons at the Prigioni Nuove and the Procuratie Nuove |
-| c. 1729 | 44 | As 1500, with porters at the Dogana da Mar and masons at the Gesuati, San Simeon Piccolo and Campo San Vidal |
-| 1846, c. 1863, c. 1886 | 33–35 | Water carriers, porters at Rialto and the Dogana da Mar, vegetable sellers and fishmongers |
-| 1913 | 17 | Porters at Rialto and the Dogana da Mar, vegetable sellers and fishmongers |
-| 1997 | 14 | Porters with hand carts at Rialto, vegetable sellers and fishmongers |
-| Today | 20 | As 1997, with Veritas street cleaners in six campi |
+| 421 | 24 | Porters at Altinum's harbour gate |
+| c. 540 | 71 | Porters at Altinum and on Torcello's quay; salt workers and fishers at Lio Piccolo, conjectural |
+| c. 700 | 48 | Gardeners and herders of the conjectural settlement |
+| c. 840 | 373 | Gardeners and herders of the conjectural settlement |
+| c. 1000 | 1107 | Gardeners and herders of the conjectural settlement |
+| c. 1100 | 1244 | Gardeners and herders of the conjectural settlement; porters at the Rialto market |
+| c. 1200 | 166 | Porters at the Rialto market |
+| c. 1346 | 260 | Porters, vegetable sellers and fishmongers at Rialto; masons at the Doge's Palace and the Frari |
+| 1500 | 1033 | Water carriers, Rialto porters, vegetable sellers and fishmongers |
+| c. 1600 | 1038 | As 1500, with masons at the Prigioni Nuove and the Procuratie Nuove |
+| c. 1729 | 1344 | As 1500, with porters at the Dogana da Mar and masons at the Gesuati, San Simeon Piccolo and Campo San Vidal |
+| 1846, c. 1863, c. 1886 | 1386, 1395, 1402 | Water carriers, porters at Rialto and the Dogana da Mar, vegetable sellers and fishmongers |
+| 1913 | 1351 | Porters at Rialto and the Dogana da Mar, vegetable sellers and fishmongers |
+| 1997 | 2158 | Porters with hand carts at Rialto, vegetable sellers and fishmongers |
+| Today | 2171 | As 1997, with Veritas street cleaners in six campi |
 
 ### 421 and c. 540
 
@@ -82,7 +85,7 @@ No picture survives from before 900, so these people rest on archaeology and doc
 
 ### c. 700 to c. 1100
 
-The conjectural settlement draws gardens and stock pens beside its houses ([land and water use](../early/pre1000/land-and-water-use.md)). About one garden in eight has a gardener with a hoe and one pen in five a herder with a staff. Gardens and vineyards lay beside the houses of the parishes ([Bortolami](https://www.treccani.it/enciclopedia/l-agricoltura_(Storia-di-Venezia)/)), and sheep and goats were kept by the house for milk and wool ([Fecchio 2023](https://hdl.handle.net/11577/3499594)). These people go with the settlement when it is switched off. By c. 1100 a market of shops stood on the Rialto bank, recorded in 1051 and 1097 ([Agazzi](https://iris.unive.it/retrieve/feb91477-e2c6-42cc-9fa0-cd2145971ba6/AGAZZI_2023_RIALTO_978-88-6969-670-1-ch-02.pdf)), and porters work there.
+The conjectural settlement draws gardens and stock pens beside its houses ([land and water use](../early/pre1000/land-and-water-use.md)). The model aims for a gardener with a hoe in seven gardens out of ten and a herder with a staff in four pens out of five. Gardens and vineyards lay beside the houses of the parishes ([Bortolami](https://www.treccani.it/enciclopedia/l-agricoltura_(Storia-di-Venezia)/)), and sheep and goats were kept by the house for milk and wool ([Fecchio 2023](https://hdl.handle.net/11577/3499594)). These people go with the settlement when it is switched off. By c. 1100 a market of shops stood on the Rialto bank, recorded in 1051 and 1097 ([Agazzi](https://iris.unive.it/retrieve/feb91477-e2c6-42cc-9fa0-cd2145971ba6/AGAZZI_2023_RIALTO_978-88-6969-670-1-ch-02.pdf)), and porters work there.
 
 ### c. 1200 and c. 1346
 

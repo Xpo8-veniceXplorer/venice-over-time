@@ -5,7 +5,7 @@
 // figure's right, y ahead of it, z up from the ground.
 import { BufferGeometry, Color, Float32BufferAttribute } from 'three'
 
-/** @typedef {'stand' | 'yoke' | 'sack' | 'kneel' | 'hoe' | 'staff' | 'basket' | 'cart' | 'broom'} Pose */
+/** @typedef {'stand' | 'walk' | 'yoke' | 'sack' | 'kneel' | 'hoe' | 'staff' | 'basket' | 'cart' | 'broom'} Pose */
 /**
  * @typedef {object} FigureForm
  * @property {Pose} pose
@@ -13,12 +13,14 @@ import { BufferGeometry, Color, Float32BufferAttribute } from 'three'
  * @property {'skirt' | 'hose'} dress A skirt to the ankles, or hose or trousers.
  * @property {number} [coatShare] How far a tunic or coat reaches down the legs, as a share of their length.
  * @property {boolean} [hat]
+ * @property {string[]} [dressTones] Alternate colours for the top of a pedestrian’s outfit.
  * @property {{skin: string, hair: string, top: string, bottom: string, prop?: string, load?: string}} colours
  */
 
 /** The poses and how far the body leans forward at the hips in each, in degrees. */
 export const poses = {
   stand: { lean: 4 },
+  walk: { lean: 4 },
   yoke: { lean: 3 },
   sack: { lean: 28 },
   kneel: { lean: 18, bend: 10 },
@@ -28,6 +30,8 @@ export const poses = {
   cart: { lean: 16 },
   broom: { lean: 22 },
 }
+
+export const walkingPoseTypes = ['walk', 'sack', 'yoke', 'cart']
 
 const radians = Math.PI / 180
 
@@ -112,7 +116,7 @@ export function figureTriangles(form, motion = 0) {
     frustum(0, 0, 0, hipZ + 0.04 * H, 0.3 * H, 0.22 * H, 0.2 * H, 0.13 * H, bottom,
       ([x, y, z]) => [z ? x : x + hem, y, z])
   } else {
-    const stride = form.pose === 'sack' || form.pose === 'cart' ? motion * 0.24 : 0
+    const stride = walkingPoseTypes.includes(form.pose) ? motion * 0.24 : 0
     for (const side of [-1, 1]) limb([side * legGap, 0, hipZ], [side * legGap * 1.15, 0, 0], legSize, bottom, side * stride)
   }
   // The tunic or coat over the legs, and the torso, tipped forward with the head and arms.
@@ -135,6 +139,12 @@ export function figureTriangles(form, motion = 0) {
     limb(shoulder(1), upright ? tip(right) : right, armSize, top)
   }
   switch (form.pose) {
+    case 'walk': {
+      // Swing each arm against the stride of the leg below it.
+      const swing = motion * 0.17
+      for (const side of [-1, 1]) limb(shoulder(side), [side * 0.15 * H, 0, hipZ], armSize, top, -side * swing)
+      break
+    }
     case 'yoke': {
       // A bigolo across the shoulders, a bucket hanging from each end on its hook.
       const yokeZ = shoulderZ + 0.015 * H
@@ -215,7 +225,7 @@ export function figureTriangles(form, motion = 0) {
 /** How far the figure and its load reach from its centre across the ground, in metres: what keeps it clear of walls,
  * water and other people. @param {FigureForm} form */
 export function figureReach(form) {
-  const { positions } = figureTriangles(form)
+  const { positions } = figureTriangles(form, form.pose === 'walk' ? 1 : 0)
   let reach = 0
   for (let i = 0; i < positions.length; i += 3) reach = Math.max(reach, Math.hypot(positions[i], positions[i + 1]))
   return Math.ceil(reach * 100) / 100
