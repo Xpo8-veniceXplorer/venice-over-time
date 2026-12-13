@@ -4,7 +4,7 @@
     "en": "Independent review agent who did not research, place, model or animate this island traffic.",
     "it": "Agente di revisione indipendente che non ha ricercato, collocato, modellato o animato questo traffico insulare."
   },
-  "finalHead": "8476d8b2",
+  "finalHead": "8171179d",
   "boats": "research/data/boat-reviews.json",
   "people": {
     "1500": {
@@ -550,6 +550,15 @@
     "evidence": {
       "en": "Only 30 Sant’Erasmo growers moved. At both ends of the hoe stroke, all 22 in c. 1600–1913 stay at least 6.33 m inside the dated plots after allowing for full reach. All 30, including eight in 1997 and Today, stand on dry ground clear of buildings and other paths. The 364 carriers’ bilingual records date each delivery by its site and describe 295 sacks and 69 hand carts. All 4,293 non-island placements and counts in c. 700–1120 match bbeea35a1. No new samples.",
       "it": "Si sono spostati solo 30 coltivatori di Sant’Erasmo. Tenuto conto dell’intero ingombro della zappa alle due estremità del gesto, i 22 del periodo dal 1600 circa al 1913 restano ad almeno 6,33 m dai margini interni degli appezzamenti datati. Tutti e 30, compresi gli otto del 1997 e di Oggi, si trovano su terreno asciutto, lontano da edifici e altri percorsi. Le schede bilingui dei 364 portatori datano ogni consegna in base al sito e descrivono 295 sacchi e 69 carrelli. Le 4.293 posizioni esterne alle isole e i conteggi dal 700 al 1120 circa coincidono con bbeea35a1. Nessun nuovo campione."
+    },
+    "failures": []
+  },
+  "sanLazzaroRecheck": {
+    "reviewed": "8171179d",
+    "status": "passed",
+    "evidence": {
+      "en": "Checked all five San Lazzaro deliveries. Four starting positions changed. In c. 1729 only the walking direction changed and the cloister is absent. Full loads and strides stayed on dry, open ground at 545 points every 5 cm. The complete paths cleared other walkers and the dated landmark bounds, with at least 22 cm to the cloister after allowing for the load. All other people and all boat files match caad6f823.",
+      "it": "Controllate tutte e cinque le consegne a San Lazzaro. Quattro punti di partenza sono cambiati. Nel 1729 circa è cambiata solo la direzione del cammino e il chiostro è assente. L’intero ingombro del carico e del passo resta su terreno asciutto e libero nei 545 punti verificati ogni 5 cm. I percorsi completi evitano gli altri pedoni e i modelli datati, lasciando almeno 22 cm dal chiostro incluso il carico. Tutte le altre persone e tutti i file delle barche coincidono con caad6f823."
     },
     "failures": []
   }

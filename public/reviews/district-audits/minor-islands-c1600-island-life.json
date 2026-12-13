@@ -13,7 +13,7 @@
   "record": "/reviews/district-audits/minor-islands-c1600-island-life.json",
   "previous": "/reviews/district-audits/minor-islands-c1600-independent.json",
   "reviewedHead": "ec30ab5a4e3be57ca46a86e4c3accf7467848ea4",
-  "bakedHead": "41fd6cfd",
+  "bakedHead": "8171179d",
   "run": "minor-islands-c1600-ec30ab5a4",
   "method": "First 12 or all distinct changed baked wall IDs in ascending SHA-256 order of UTF-8 run + \"|\" + building_id. Checked z16 walls, roof coverage, six grades, EN/IT featureCard, registered sources, rights, events and landmark states against 8d2d4c866. Projected baked geometry and landmark bounds at the fixed overview, boundary and three orbit cameras from review-cameras.js, 1280 × 800. No browser.",
   "sample": [
@@ -49,5 +49,16 @@
       "The c. 1600 cards retain the bilingual evidence for each estimated group."
     ],
     "evidence": "Verified both headings across 21 walls and both languages of the original 12 sampled cards. All 21 cards include their rationale, including the 39 × 12 m priorado and 115 × 14 m Tezon Vecchio of 1565."
+  },
+  "sanLazzaroRecheck": {
+    "status": "passed",
+    "recheckedHead": "8171179d07071f953212ff930ad461e24fdd292a",
+    "previousHead": "caad6f823e63584f62830ab558cd0d0f6650269f",
+    "method": "San Lazzaro only. Compared z16 tiles, roofscape and dated landmarks with source records and EN/IT cards. No new draw.",
+    "fixes": [
+      "The 1717 grant is now recorded as undrawn in both input editions."
+    ],
+    "evidence": "No ordinary walls, roof triangles or detailed building. Both languages distinguish the earlier hospital island from the Armenian monastery founded after 1717.",
+    "failures": []
   }
 }
