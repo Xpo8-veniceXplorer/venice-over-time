@@ -4,7 +4,7 @@
     "en": "Independent review agent who did not research, place, model or animate this island traffic.",
     "it": "Agente di revisione indipendente che non ha ricercato, collocato, modellato o animato questo traffico insulare."
   },
-  "finalHead": "41fd6cfd",
+  "finalHead": "8476d8b2",
   "boats": "research/data/boat-reviews.json",
   "people": {
     "1500": {
@@ -543,5 +543,14 @@
         "it": "Verificati date, gradi, fonti e schede bilingui dei cinque portatori. Controllati ingombro, terreno asciutto e distanze da edifici e persone in 101 posizioni ogni 0,125 m. Verificata la visibilità degli insediamenti in Three.js con Node. Confrontate le 1.366 persone della città con 1b4f042de e tutte le posizioni dal 700 al 1100 circa con 452e2dcee. Nessuna variazione nei due confronti."
       }
     }
+  },
+  "fieldAndSourceRecheck": {
+    "reviewed": "8476d8b2",
+    "status": "passed",
+    "evidence": {
+      "en": "Only 30 Sant’Erasmo growers moved. At both ends of the hoe stroke, all 22 in c. 1600–1913 stay at least 6.33 m inside the dated plots after allowing for full reach. All 30, including eight in 1997 and Today, stand on dry ground clear of buildings and other paths. The 364 carriers’ bilingual records date each delivery by its site and describe 295 sacks and 69 hand carts. All 4,293 non-island placements and counts in c. 700–1120 match bbeea35a1. No new samples.",
+      "it": "Si sono spostati solo 30 coltivatori di Sant’Erasmo. Tenuto conto dell’intero ingombro della zappa alle due estremità del gesto, i 22 del periodo dal 1600 circa al 1913 restano ad almeno 6,33 m dai margini interni degli appezzamenti datati. Tutti e 30, compresi gli otto del 1997 e di Oggi, si trovano su terreno asciutto, lontano da edifici e altri percorsi. Le schede bilingui dei 364 portatori datano ogni consegna in base al sito e descrivono 295 sacchi e 69 carrelli. Le 4.293 posizioni esterne alle isole e i conteggi dal 700 al 1120 circa coincidono con bbeea35a1. Nessun nuovo campione."
+    },
+    "failures": []
   }
 }
