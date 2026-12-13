@@ -13,7 +13,7 @@ import { boatGeometry } from './boat-forms.js'
 import { boatEvidence, boatGrade, boatPlacement } from './boat-evidence.js'
 import {
   boatDetail, boatPose, boatRoute, boatSpeed, boatsAnimate, highDetailMinZoom, idShare, kelvinAngle, rowingInfluence,
-  slowFrames, swayFrequency, swayShare, tooSlowToAnimate,
+  slowFrames, speedUp, swayFrequency, swayShare, tooSlowToAnimate,
 } from './boat-motion.js'
 import { boatEditionIds, loadBoatRecord } from './boat-records.js'
 import { gradeColors } from './grade-colors.js'
@@ -60,8 +60,6 @@ const wakeLift = 0.05
 // Pale broken water, added to the water's own colour, a faster boat's wake the brighter.
 const foam = new Color('#ece8e0')
 const fullWakeSpeed = 3
-// Boats under way are drawn two and a half times faster than their type's speed, so that their motion shows on the map.
-const speedUp = 2.5
 // The most a boat heaves, in metres, rolls and pitches, in radians, in open water.
 const heaveM = 0.04
 const rollRad = 0.035

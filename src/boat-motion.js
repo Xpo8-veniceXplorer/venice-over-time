@@ -13,8 +13,8 @@ export const kelvinAngle = Math.asin(1 / 3)
 /** The mesh detail for a boat this far from the map centre at this zoom. @param {number} zoom @param {number} distanceM */
 export const boatDetail = (zoom, distanceM) => zoom >= highDetailMinZoom && distanceM <= highDetailReachM ? 'high' : 'low'
 
-// Further out a boat under way moves less than two pixels a second and its rocking and rowing are under a pixel, so
-// redrawing the whole city for them would cost a great deal and show nothing.
+// Further out a boat under way moves under ten pixels a second and its rocking and rowing are under a pixel, so
+// redrawing the whole city for them would cost a great deal and show little.
 export const animateMinZoom = 16
 
 /**
@@ -54,6 +54,8 @@ export function idShare(id, salt = 0) {
 
 /** A boat's speed in metres a second: its type's, a tenth faster or slower by its id. @param {string} id @param {number} speedKmh */
 export const boatSpeed = (id, speedKmh) => speedKmh / 3.6 * (0.9 + 0.2 * idShare(id, 1))
+// Boats under way are drawn two and a half times faster than their type's speed, so that their motion shows on the map.
+export const speedUp = 2.5
 
 /**
  * How much a boat rocks, as a share of the most a boat rocks in open water: least in a rio, more on a canal or under
