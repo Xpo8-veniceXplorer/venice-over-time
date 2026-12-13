@@ -9,11 +9,11 @@ A separate note keeps the c. 700 and c. 840 outputs as they were: they cite the 
 ## What the scene shows
 
 - **About 1,800 households in the Rialto archipelago** (1,200–2,400): 1,805 drawn, 450 in the civitas of 897 and 1,355 in seventeen church hamlets. Each draws its working value; the generator prints none short.
-- **The civitas of Pietro Tribuno**, a strip along the basin from the ducal castle to Santa Maria Zobenigo, read with Lorenzoni and Dorigo as ending at the castle’s rio. 450 households (300–600) on 13.5 ha (9–15) at 33.4 per ha (25–40), 22% of it roofed (17–45%), in planned rows.
+- **The civitas of Pietro Tribuno**, a strip along the basin from the ducal castle to Santa Maria Zobenigo, read with Lorenzoni and Dorigo as ending at the castle’s rio. 450 households (300–600) on 13.3 ha (9–15) at 33.8 per ha (25–40), 22% of it roofed (17–45%), in planned rows.
 - **Seventeen church hamlets** (15–25) of 45–120 households on 1.9–5.0 ha at 17–25 per ha: the nine nuclei of c. 840 grown, and the additions the island geography gives at c. 1000.
 - **Torcello** 160 houses (120–200) on 7.2 ha; **Murano** 105 (60–150) on 8.9 ha; **San Lorenzo di Ammiana** 12 of 25 (10–40), all its firm ground holds.
 - **Labels only**: Burano and Mazzorbo, where the c. 1000 terrain draws no firm ground, so Torcello alone takes its 120–200 and the 200–300 with the two islands is not drawn; Gemine, Canaleclo, Malamocco and Poveglia; Sant’Ilario at the edge.
-- **4,114 buildings**, 1,134 landings, 1,242 boats at the landings, 40 boats under way, 13 ships, 91 reed fish fences, 1,299 gardens and 257 pens, and two gardens and a pen without houses on the Priuli Manfrin bank. The terrain draws four salt-pan complexes; the settlement draws none of its own.
+- **4,043 buildings**, 1,119 landings, 1,242 boats at the landings, 40 boats under way, 13 ships, 91 reed fish fences, 1,318 gardens and 262 pens, and two gardens and a pen without houses on the Priuli Manfrin bank. The terrain draws four salt-pan complexes; the settlement draws none of its own.
 
 ## The civitas strip and its planned rows
 
@@ -27,7 +27,7 @@ Each hamlet keeps its households within 2–5 ha at 12–25 per ha. A hamlet tha
 
 | Nucleus | Households (drawn, range) | Extent | Density | Anchors | Position, date |
 | --- | ---: | ---: | ---: | --- | --- |
-| Civitas strip | 450 (300–600) | 13.5 ha (9–15) | 33.4 | Palace, first San Marco, San Geminiano, San Moisè, Santa Maria Zobenigo | C, B (897) |
+| Civitas strip | 450 (300–600) | 13.3 ha (9–15) | 33.8 | Palace, first San Marco, San Geminiano, San Moisè, Santa Maria Zobenigo | C, B (897) |
 | San Zaccaria | 80 | 3.9 ha | 20.7 | San Zaccaria parish core | C, C |
 | San Lorenzo and San Severo | 70 | 2.9 ha | 23.9 | San Lorenzo, San Severo | C, C |
 | Olivolo | 120 | 5.0 ha | 23.9 | San Pietro di Castello | C, A (840) |
@@ -101,13 +101,15 @@ Beyond the nineteen, the scene draws **Santa Maria di Murano** as a generic chur
 
 **The ducal centre is a detailed site.** After 900 none of its attributes may be D, and no source gives a height of the castle or the first San Marco at c. 1000: the c. 840 heights are schematic, the Equilo springing of 3.5 m is the only measured height and it belongs to a generic church, and Otto III’s eastern tower of 1001 has no dimension. So at c. 1000 the castle enclosure, towers and hall and the first San Marco with its atrium are drawn as plans on the ground (kind `surface`, height 0) with the c. 840 footprints (C), height and roof N, appearance C and date B from John the Deacon’s account of the fire of 976, the Orseolo repairs and Otto III’s stay. Two records take date C: John names only the eastern of the three towers drawn (1001), and the doors of the atrium only in 976, so the other towers and the atrium’s survival after the fire are inferred. c. 1000 offers no choice of plan: it draws Dorigo’s, the crypt-based plan with an atrium that Di Lenardo et al. favour, which draws the atrium whose doors John names in 976, whatever reading a link carries; the other three readings stay in c. 840.
 
-**The campanile** is its base only, `ducal-campanile-base`, a 12 m square at the site of the tower rebuilt in 1912, the footprint of the c. 1200 tower: foundations of 888–912, a shaft raised from 939 and taken up to the bell chamber by 991, with no height given before 1148. It carries no height or roof, position and footprint C, appearance C (reused Roman brick and stone) and date C, and an id of its own, since `ducal-campanile` must not appear before 1200. The c. 1000 terrain still draws the San Marco tidal basin round the site, so a disc of ground of 0.045 ha at +0.6 m round the base (`san-marco-campanile-ground`) holds it at every water level, since the Procuratoria records its piles driven into the ground.
+**The campanile** is its base only, `ducal-campanile-base`, a 12 m square at the site of the tower rebuilt in 1912, the footprint of the c. 1200 tower: foundations of 888–912, a shaft raised from 939 and taken up to the bell chamber by 991, with no height given before 1148. It carries no height or roof, position and footprint C, appearance C (reused Roman brick and stone) and date C, and an id of its own, since `ducal-campanile` must not appear before 1200. The small square includes the entire base.
+
+In tilted 3D views, a fading stroke on the plans marks the buildings attested by John the Deacon. In c. 1000 these are the repaired church, palace enclosure, hall and eastern tower. In c. 1100 the Contarini basilica takes the church’s place. The strokes have no elevation in the model. The other palace towers and the possible surviving atrium remain plans alone.
 
 **Torcello**, the third detailed site, draws its first cathedral floor `torcello-cathedral-first` at c. 1000 as a footprint without height, date B: John the Deacon records the church renewed in 1008, worn out by age.
 
 **The forum of 942–959**, `rialto-forum`, is open ground of 40 × 50 m on the bank midway between San Bartolomeo and Santi Apostoli: position C from Dorigo’s deed of 1112, date B from John the Deacon, footprint D. It keeps the houses off.
 
-The square west of San Marco, small until Ziani more than doubled it in 1172–1178, ended just west of the campanile (Lorenzoni). Only the ground under the campanile’s base is drawn there: the c. 1000 terrain draws the San Marco tidal basin over the rest of it. The evidence markers of c. 700 and c. 840 (the dated reclamations, the Vendramin house site, the San Lorenzo vineyards and the Olivolo castle) stay in their editions.
+The square west of San Marco, small until Ziani more than doubled it in 1172–1178, ended just west of the campanile (Lorenzoni). The model reserves about 0.38 ha at the same level as the ducal ground for this open space and the campanile base. It keeps houses, landings and yards clear and leaves water to the west for the Batario. The edges and area are conjectural (D). The evidence markers of c. 700 and c. 840 (the dated reclamations, the Vendramin house site, the San Lorenzo vineyards and the Olivolo castle) stay in their editions.
 
 ## What must not appear
 
@@ -127,7 +129,7 @@ It writes [early-settlement-c1000.geojson](../../data/early-settlement-c1000.geo
 ## Gaps
 
 - **San Paternian’s ground.** The c. 1000 terrain draws marsh at the 1808 church; church ground there would let it be drawn.
-- **The square in front of San Marco** lies in the San Marco tidal basin of the c. 840 and c. 1000 terrain, though it existed at c. 1000; only a small patch round the campanile base of 888–912 is ground.
+- **The square in front of San Marco** has no surveyed extent for c. 1000. A dated paving or fill level could constrain the model’s western bank.
 - **Mazzorbo and Burano** have no firm ground in the terrain; Calaon’s 200–450 for the three islands cannot be drawn.
 - **Murano** has no bank near its church, so its houses stand inland without landings or boats, as at c. 840.
 - **Ammiana** holds 12 of its 25 households, and Ca’ Foscari’s ground is narrower than 2 ha.

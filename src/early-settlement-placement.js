@@ -206,6 +206,9 @@ export function region(polygons) {
     contains,
     /** Boundary edges in ring order, with the side of the set. */
     edges,
+    crossesBoundary(a, b) {
+      return index.near(bounds([a, b])).some(edge => segmentsMeet(a, b, edge.a, edge.b))
+    },
     /** Whether a whole quadrilateral lies inside the set. @param {number[][]} quad */
     containsQuad(quad) {
       if (!quad.every(contains)) return false
@@ -222,7 +225,8 @@ export function region(polygons) {
  */
 export function solid(area, rect, spacing) {
   if (!spacing) return true
-  const [a, b, , d] = corners(rect)
+  // Check the grid the exported footprint will have. Rounding can change the number of intervals along a side.
+  const [a, b, , d] = corners(rect).map(point => toLocal(toLngLat(point)))
   const u = [b[0] - a[0], b[1] - a[1]], v = [d[0] - a[0], d[1] - a[1]]
   const [m, n] = [u, v].map(side => Math.ceil(Math.hypot(side[0], side[1]) / spacing))
   for (let i = 0; i <= m; i++) {
@@ -510,7 +514,18 @@ export function placeSettlement({ edition, land: landPolygons, highLand: highPol
     const behind = house => [
       ...own.filter(slot => slot.sample === house.slot.sample && slot.row > house.row),
       ...own.filter(slot => slot.row > 0 && Math.hypot(slot.point[0] - house.slot.point[0], slot.point[1] - house.slot.point[1]) <= 25),
-    ]
+    ].filter(slot => {
+      // The bank samples may coincide even if the buildings lie far apart or across a channel.
+      const start = house.rect.centre, end = rectAt(slot, rules.types.shed).centre
+      const dx = end[0] - start[0], dy = end[1] - start[1]
+      const distance = Math.hypot(dx, dy)
+      if (distance > 25 || dx * house.rect.u[0] + dy * house.rect.u[1] <= 0 || land.crossesBoundary(start, end)) return false
+      // As in solid(), probe for narrow slivers missed by the bank index.
+      for (let step = 0.5; step < distance; step += 0.5) {
+        if (!land.contains([start[0] + dx * step / distance, start[1] + dy * step / distance])) return false
+      }
+      return true
+    })
     let households = 0, extra = 0, wanted = 0, twoLevel = 0, masonry = 0, owed = 0
     const extraPerHousehold = rules.buildingsPerHousehold - 1
     // A nucleus holds no more households than its firm ground carries at its highest density.

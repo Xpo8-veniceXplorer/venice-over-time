@@ -16,7 +16,7 @@ c. 1120 extends the generators of c. 1100 and keeps its inputs and outputs in fi
 
 - **Water.** The same fit at the year 1120: low −0.91 m, working −0.65 m, high −0.40 m. The low water lies 0.26 m below working water, so the open flats of the lagoon, 0.26 m below working water, read as marsh at low water, as at c. 1100.
 - **The c. 1100 ground.** Every landform of c. 1100 stays at its height above the water.
-- **Church discs.** The 48 discs of `builtGround.c1120.parts[church-discs].selectedIds`, 80 m round each locator the packet gives. The 26 discs of c. 1100 stand where they stood and add nothing new. The 22 new discs fill the archipelago’s marsh with made ground at +0.45 m, as at c. 1100, and also the tidal flats inside the later town, since nine of their churches stand on the flats of the model (see Departures). They keep off the firm ground, the lakes, the canal, the San Gregorio marsh, the five zones without houses of c. 1100 and the 2002 survey’s channels, and they fill nothing at Murano or San Servolo. The made ground grows from about 31 to about 52 ha.
+- **Church discs.** The 48 discs of `builtGround.c1120.parts[church-discs].selectedIds`, 80 m round each locator the packet gives. The 26 discs of c. 1100 stand where they stood and add nothing new. The 22 new discs fill the archipelago’s marsh with made ground at +0.45 m, as at c. 1100, and also the tidal flats inside the later town, since four still stand on the flats after the five earlier estimates (see Departures). They keep off the firm ground, the lakes, the canal, the San Gregorio marsh, the five zones without houses of c. 1100 and the 2002 survey’s channels, and they fill nothing at Murano or San Servolo. The made ground grows from about 40 to about 53 ha. It leaves the schematic course of the Batario open just west of the early square, before Ziani’s enlargement of 1172–78.
 - **Salt pans.** The Luprio complex is gone soon after 1107 (Hocquet), and its ground is the flats and marsh of c. 840 again. One complex of 1106, `castello-salt-pans`, lies between the rio dell’Arsenal and the canal of San Pietro, taken as Hocquet’s rio di Castello: 380 × 320 m (12.2 ha, the Luprio complex’s size) on the flats between the Olivolo channel, the later rio dell’Arsenal, and that canal, laid along the channel, clear of the San Pietro di Castello disc. Position C, footprint D, date C. The salt pans of Castello before 1046 stay present with their geometry held: no place is known for them.
 - **Unchanged.** No change at Metamauco, which is unlocated; no Brenta mouth at Fusina before 1143; the Lido shore at San Nicolò, Torcello and Murano as at c. 1100.
 
@@ -24,25 +24,25 @@ Positions are C where a text, parish or church places the ground; outlines, area
 
 ## Households
 
-No population is known for c. 1120. The densities stay those of c. 1100, and each c. 1100 nucleus keeps its households but Rialto Nova, which holds one fewer (see Departures): 2,049 in the Rialto archipelago, against 1,837 at c. 1100, and 2,329 in all, against 2,114. The total follows from the ground; it is D and is not a population. No record dates a loss of households in the fires or a gain after them.
+The model draws 2,049 households in the Rialto archipelago, against 1,917 at c. 1100. Across the lagoon it draws 2,329, against 2,194. These are conjectural counts (D). The fire accounts give no population figures.
 
-A church hamlet new at c. 1120 stands at the working density of 14 per ha on the land of its church’s 80 m disc that no older hamlet holds. The generator places the nuclei of c. 1100 first, as if the new hamlets were not there, and each new hamlet after them on the rest: the ground nearest its church, within its disc, outside the ground each older nucleus holds out to its extent; the middle of each of its buildings stands within the 80 m disc and off that held ground. It reports that ground for each hamlet (`disc_ground_ha`), and the hamlet’s households are 14 times it.
+The established groups retain their households except at Rialto Nova, where the market frontage takes the site of one house. The model then assigns 14 households per available hectare around the following 14 churches. Five groups replace provisional estimates for c. 1100 at San Barnaba, San Basilio, Angelo Raffaele, San Trovaso and San Vidal. The dated church plans take the place of the open cores reserved in the earlier model. No house is counted in both groups at the same date.
 
 | Hamlet | Households | Free disc ground | Record |
 | --- | ---: | ---: | --- |
-| Sant’Angelo | 15 | 1.08 ha | Burned 5 April 1106 |
-| San Maurizio | 3 | 0.22 ha | Burned 5 April 1106 |
+| Sant’Angelo | 14 | 1.01 ha | Burned 5 April 1106 |
+| San Maurizio | 2 | 0.12 ha | Burned 5 April 1106 |
 | San Vidal | 19 | 1.33 ha | Burned 5 April 1106 |
-| San Samuele | 10 | 0.68 ha | Burned 5 April 1106 |
+| San Samuele | 11 | 0.75 ha | Burned 5 April 1106 |
 | Sant’Agnese | 4 | 0.31 ha | Burned 5 April 1106 |
 | San Trovaso | 28 | 2.00 ha | Burned 5 April 1106 |
-| San Barnaba | 15 | 1.09 ha | Burned 5 April 1106 |
+| San Barnaba | 16 | 1.17 ha | Burned 5 April 1106 |
 | San Basilio | 25 | 1.80 ha | Burned 5 April 1106 |
-| Angelo Raffaele | 28 | 1.97 ha | Burned 5 April 1106 |
+| Angelo Raffaele | 27 | 1.96 ha | Burned 5 April 1106 |
 | San Nicolò dei Mendicoli | 25 | 1.75 ha | Burned 5 April 1106 (identification C) |
 | San Paternian | 18 | 1.29 ha | Burned 5 April 1106 (Dandolo) |
 | Santa Croce di Luprio | 16 | 1.14 ha | Given to the Cluniacs in 1109 |
-| San Tomà | 7 | 0.49 ha | Deed of March 1121 |
+| San Tomà | 8 | 0.54 ha | Deed of March 1121 |
 | San Salvatore di Murano | 3 | 0.21 ha | Built before 1068 |
 
 San Provolo, San Basso, San Marcuola and San Lio get no hamlet: San Zaccaria, the civitas, Ca’ Vendramin and the hamlets round them hold all the land of their discs. San Geminiano and San Salvador already anchor the civitas and the Rialto rise. San Cipriano and San Servolo have no houses, as the packet says, and nor do New Malamocco, the market block or the vineyard. Torcello, Murano and Ammiana keep their households of c. 1100, but most of their buildings stand elsewhere than at c. 1100 (see Departures).
@@ -51,7 +51,7 @@ San Provolo, San Basso, San Marcuola and San Lio get no hamlet: San Zaccaria, th
 
 - **Type, upper floors and roofs** as at c. 1100: houses of 4.5–5 × 8–10 m with eaves at 2.6–3.0 m; 10% of the households in a two-level house with eaves at 5.5 m; reed thatch at 50° and shingle at 40°, no curved clay tile.
 - **Masonry.** 5% of the households (3–8%) have a masonry house, a domus maior of 8 × 15 m with walls of reused Roman brick and altinella brick in turn. At c. 1120 each stands in the first row on the bank, its timber buildings behind it on the plot, as the deed of July 1115 at San Zulian describes a stone house with a stone upper building on the bank beside timber and stone buildings (placement C). A nucleus with no first-row slot, Murano, whose houses stand in inland rows, places its masonry houses by the rule of c. 1100, in any of its slots: five, as at c. 1100. Where a nucleus's first row has no slot left for a domus maior, as in the civitas, the household has a timber two-level house and the next two-level house is masonry instead, so the drawn share is 4.7%.
-- **Drawn.** 2,329 houses, of which 10.2% have an upper floor and 110 (4.7%) are masonry, 105 of them in the first row and Murano's five in its inland rows; 4,774 buildings in all, against 4,331 at c. 1100, and 1,336 landings.
+- **Drawn.** 2,329 houses, of which 10.1% have an upper floor and 110 (4.7%) are masonry, 105 of them in the first row and Murano's five in its inland rows; 4,666 buildings in all, against 4,386 at c. 1100, and 1,347 landings.
 
 ## The Rialto market and the Gradenigo canal front
 
@@ -102,7 +102,7 @@ No burned-area outline, ruin or rebuilt form, and no burned San Pietro di Castel
 
 ## Departures from the packet
 
-- **The new discs fill tidal flats.** The packet’s disc rule, as at c. 1100, fills only the archipelago’s marsh. Nine new churches (Sant’Angelo, San Maurizio, San Vidal, San Trovaso, San Barnaba, San Basilio, Angelo Raffaele, San Nicolò dei Mendicoli and Santa Croce di Luprio) stand on the model’s tidal flats, where that rule would leave them in the water without the houses the fire notices put beside them. So the 22 new discs also fill the flats inside the later town (`laterTown` of the c. 840 archipelago), never a channel, the Grand Canal, a lake or the 2002 survey’s channels; the 26 discs of c. 1100 are unchanged. They add about 20 ha, against 2 ha at c. 1100.
+- **The new discs fill tidal flats.** The packet’s disc rule, as at c. 1100, fills only the archipelago’s marsh. Four further churches (Sant’Angelo, San Maurizio, San Nicolò dei Mendicoli and Santa Croce di Luprio) stand on the earlier model’s tidal flats, where that rule would leave them in the water without the houses the fire notices put beside them. So the 22 new discs also fill the flats inside the later town (`laterTown` of the c. 840 archipelago), never a channel, the Grand Canal, a lake or the 2002 survey’s channels; the 26 discs of c. 1100 are unchanged. They add about 20 ha, against 2 ha at c. 1100.
 - **The zones without houses of c. 1000 lapse where the new hamlets stand.** At c. 1100 the generator still applied the broader polygons of c. 1000 for west Dorsoduro, the Luprio–Dorsoduro marsh and the Frari–San Tomà ponds beside the five discs. The packet measures the Mendicoli, Raffaele and San Basilio discs against the west-Dorsoduro disc, holds the Frari–San Tomà zone for c. 1000 only and keeps a Mendicoli hamlet, so at c. 1120 those three polygons lapse (`lapsedZones`); the five discs hold.
 - **San Basso is a locator.** Its 1808 parcel lies a few metres from the Contarini church’s north flank, on ground the model draws 0.45 m lower than the ducal ground; the relief cannot set a volume there level with its own ground without lifting it onto the basilica’s terrace, so it is a locator, as San Paternian was at c. 1100.
 - **San Geminiano has no earlier volume.** The packet says San Geminiano was drawn as a church from c. 1000; it was a settlement anchor only, so c. 1120 adds its volume.

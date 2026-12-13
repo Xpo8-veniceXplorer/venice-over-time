@@ -12,6 +12,20 @@
     "it": "Le voci del 1100 circa del pacchetto degli insediamenti, in un file a sé perché il pacchetto, di cui gli esiti del 700, dell’840 e del 1000 circa registrano l’impronta, resti com’era. scripts/early-settlement.mjs le aggiunge al pacchetto solo per il 1100 circa: i parametri, le misure e i piani delle case che sostituiscono quelli comuni, una voce per ogni nucleo che mantiene, i nuovi nuclei, le fonti e le voci su acque e cortili."
   },
   "sources": {
+    "annales-venetici-breves": {
+      "title": "Annales Venetici breves, ed. Henry Simonsfeld, MGH Scriptores 14 (1883), pp. 69–72",
+      "url": "https://archive.org/details/gri_33125006186684/page/70/mode/1up",
+      "access": "The 5 April 1106 fire on p. 70, checked against the page image for the c. 1120 research."
+    },
+    "epfl-1808": {
+      "title": "Napoleonic land register of 1808, vector edition by EPFL (commit 15dafe2)",
+      "url": "https://github.com/epfl-timemachine/venice-1808-landregister/tree/15dafe2f9d72bbcc4b6bec59f54ea1b95fa5c717",
+      "access": "The c. 1120 research locates San Barnaba, San Basilio and San Vidal by the centroids of the church parcels. CC BY 4.0."
+    },
+    "early-1120": {
+      "title": "The fires of 1106 and the church sites",
+      "url": "research/notes/early/early-1120.md"
+    },
     "agazzi-2023": {
       "title": "Michela Agazzi · The Medieval Rialto: The Transformation of an Area in the Developing City (2023)",
       "url": "https://iris.unive.it/retrieve/feb91477-e2c6-42cc-9fa0-cd2145971ba6/AGAZZI_2023_RIALTO_978-88-6969-670-1-ch-02.pdf"
@@ -68,7 +82,7 @@
       "drawnEavesM": [
         2.6,
         2.8,
-        3.0
+        3
       ],
       "grade": "D",
       "reason": {
@@ -90,19 +104,20 @@
       },
       "terrain": "research/data/early-lagoon/geometry-c1100.json",
       "archipelagoHouseholds": {
-        "value": 1837,
+        "value": 1917,
         "range": [
-          1004,
-          2698
+          1050,
+          2812
         ],
         "grade": "D",
         "reason": {
-          "en": "No population is known for c. 1100. The working value is the sum of the Rialto nuclei, 1,837 in all: the civitas grown with the packet’s density, the hamlets of c. 1000 as their ground holds them at no more than 20 per ha, and two new church hamlets; the range is the sum of their ranges.",
-          "it": "Non si conosce alcuna popolazione per il 1100 circa. Il valore di lavoro è la somma dei nuclei di Rialto. 1.837 in tutto: la civitas cresciuta con la densità del pacchetto. gli abitati del 1000 circa come il loro terreno li accoglie a non più di 20 per ha. e due nuovi abitati attorno a una chiesa; l’intervallo è la somma dei loro intervalli."
+          "en": "This is the sum of the working household counts and ranges for the Rialto settlements, including five groups inferred from the fire of 1106. No population total survives for c. 1100.",
+          "it": "I valori e gli intervalli di lavoro dei nuclei familiari degli abitati di Rialto comprendono cinque gruppi dedotti dalla notizia dell’incendio del 1106. Non si conosce la popolazione del 1100 circa."
         },
         "sourceIds": [
           "early-1000-1100",
-          "synthesis-pre1000"
+          "synthesis-pre1000",
+          "annales-venetici-breves"
         ]
       },
       "buildingsPerHousehold": {
@@ -136,7 +151,7 @@
         ],
         "storeys": 2,
         "eavesM": [
-          5.0,
+          5,
           6.5
         ],
         "drawnEavesM": 5.5,
@@ -329,6 +344,19 @@
         },
         "sourceIds": [
           "early-1000-1100",
+          "lagoon-c1100"
+        ]
+      },
+      "lapsedZones": {
+        "ids": [
+          "west-dorsoduro"
+        ],
+        "reason": {
+          "en": "The fire of 5 April 1106 names San Basilio and Angelo Raffaele with their neighbouring houses. The broader western Dorsoduro exclusion of earlier editions would block these sites. The 300 m exclusion around the western flats and all four other exclusion discs still apply.",
+          "it": "La notizia dell’incendio del 5 aprile 1106 nomina San Basilio e l’Angelo Raffaele con le case vicine. L’area esclusa a ovest di Dorsoduro nelle edizioni precedenti coprirebbe questi siti. Restano esclusi il disco di 300 m sulle velme occidentali e gli altri quattro dischi."
+        },
+        "sourceIds": [
+          "annales-venetici-breves",
           "lagoon-c1100"
         ]
       },
@@ -631,6 +659,216 @@
             "en": "The vineyard, parcelled but unbuilt in 1098, stays open: no conjectural house stands on the 50 × 40 m nearest the church. Its place and size are unknown, so it is a locator and this zone keeps the houses off (outline D).",
             "it": "La vigna, lottizzata ma non edificata nel 1098, resta aperta: nessuna casa congetturale sorge sui 50 × 40 m più vicini alla chiesa. Posizione e misura sono ignote, perciò è un indicatore e questa zona tiene lontane le case (perimetro D)."
           }
+        },
+        {
+          "id": "san-barnaba-church-core",
+          "label": {
+            "en": "San Barnaba church site",
+            "it": "Sito della chiesa di San Barnaba"
+          },
+          "polygon": [
+            [
+              12.3252922,
+              45.4329541
+            ],
+            [
+              12.3255998,
+              45.4329541
+            ],
+            [
+              12.3255998,
+              45.4331699
+            ],
+            [
+              12.3252922,
+              45.4331699
+            ],
+            [
+              12.3252922,
+              45.4329541
+            ]
+          ],
+          "grade": {
+            "presence": "C",
+            "outline": "D"
+          },
+          "sourceIds": [
+            "annales-venetici-breves",
+            "epfl-1808"
+          ],
+          "reason": {
+            "en": "The notice of 1106 names the church. A 24 m square keeps houses and yards clear of its inferred site. Its size and shape are illustrative.",
+            "it": "La notizia del 1106 nomina la chiesa. Un quadrato di 24 m di lato tiene lontane case e corti dal sito ipotizzato. Forma e dimensioni sono indicative."
+          },
+          "only": "c1100"
+        },
+        {
+          "id": "san-basilio-church-core",
+          "label": {
+            "en": "San Basilio church site",
+            "it": "Sito della chiesa di San Basilio"
+          },
+          "polygon": [
+            [
+              12.3210342,
+              45.4312091
+            ],
+            [
+              12.3213418,
+              45.4312091
+            ],
+            [
+              12.3213418,
+              45.4314249
+            ],
+            [
+              12.3210342,
+              45.4314249
+            ],
+            [
+              12.3210342,
+              45.4312091
+            ]
+          ],
+          "grade": {
+            "presence": "C",
+            "outline": "D"
+          },
+          "sourceIds": [
+            "annales-venetici-breves",
+            "epfl-1808"
+          ],
+          "reason": {
+            "en": "The notice of 1106 names the church. A 24 m square keeps houses and yards clear of its inferred site. Its size and shape are illustrative.",
+            "it": "La notizia del 1106 nomina la chiesa. Un quadrato di 24 m di lato tiene lontane case e corti dal sito ipotizzato. Forma e dimensioni sono indicative."
+          },
+          "only": "c1100"
+        },
+        {
+          "id": "angelo-raffaele-church-core",
+          "label": {
+            "en": "Angelo Raffaele church site",
+            "it": "Sito della chiesa dell’Angelo Raffaele"
+          },
+          "polygon": [
+            [
+              12.3188362,
+              45.4323321
+            ],
+            [
+              12.3191438,
+              45.4323321
+            ],
+            [
+              12.3191438,
+              45.4325479
+            ],
+            [
+              12.3188362,
+              45.4325479
+            ],
+            [
+              12.3188362,
+              45.4323321
+            ]
+          ],
+          "grade": {
+            "presence": "C",
+            "outline": "D"
+          },
+          "sourceIds": [
+            "annales-venetici-breves",
+            "medieval-edges"
+          ],
+          "reason": {
+            "en": "The notice of 1106 names the church. A 24 m square keeps houses and yards clear of its inferred site. Its size and shape are illustrative.",
+            "it": "La notizia del 1106 nomina la chiesa. Un quadrato di 24 m di lato tiene lontane case e corti dal sito ipotizzato. Forma e dimensioni sono indicative."
+          },
+          "only": "c1100"
+        },
+        {
+          "id": "san-trovaso-church-core",
+          "label": {
+            "en": "San Trovaso church site",
+            "it": "Sito della chiesa di San Trovaso"
+          },
+          "polygon": [
+            [
+              12.3258762,
+              45.4306821
+            ],
+            [
+              12.3261838,
+              45.4306821
+            ],
+            [
+              12.3261838,
+              45.4308979
+            ],
+            [
+              12.3258762,
+              45.4308979
+            ],
+            [
+              12.3258762,
+              45.4306821
+            ]
+          ],
+          "grade": {
+            "presence": "C",
+            "outline": "D"
+          },
+          "sourceIds": [
+            "annales-venetici-breves",
+            "medieval-edges"
+          ],
+          "reason": {
+            "en": "The notice of 1106 names the church. A 24 m square keeps houses and yards clear of its inferred site. Its size and shape are illustrative.",
+            "it": "La notizia del 1106 nomina la chiesa. Un quadrato di 24 m di lato tiene lontane case e corti dal sito ipotizzato. Forma e dimensioni sono indicative."
+          },
+          "only": "c1100"
+        },
+        {
+          "id": "san-vidal-church-core",
+          "label": {
+            "en": "San Vidal church site",
+            "it": "Sito della chiesa di San Vidal"
+          },
+          "polygon": [
+            [
+              12.3293312,
+              45.4323091
+            ],
+            [
+              12.3296388,
+              45.4323091
+            ],
+            [
+              12.3296388,
+              45.4325249
+            ],
+            [
+              12.3293312,
+              45.4325249
+            ],
+            [
+              12.3293312,
+              45.4323091
+            ]
+          ],
+          "grade": {
+            "presence": "C",
+            "outline": "D"
+          },
+          "sourceIds": [
+            "annales-venetici-breves",
+            "epfl-1808"
+          ],
+          "reason": {
+            "en": "The notice of 1106 names the church. A 24 m square keeps houses and yards clear of its inferred site. Its size and shape are illustrative.",
+            "it": "La notizia del 1106 nomina la chiesa. Un quadrato di 24 m di lato tiene lontane case e corti dal sito ipotizzato. Forma e dimensioni sono indicative."
+          },
+          "only": "c1100"
         }
       ],
       "largeBuilding": null
@@ -738,7 +976,7 @@
           ]
         },
         "extentHa": {
-          "value": 5.0,
+          "value": 5,
           "range": [
             2,
             8
@@ -874,7 +1112,7 @@
           ]
         },
         "extentHa": {
-          "value": 5.0,
+          "value": 5,
           "range": [
             2,
             8
@@ -1078,7 +1316,7 @@
           ]
         },
         "extentHa": {
-          "value": 5.0,
+          "value": 5,
           "range": [
             2,
             8
@@ -1620,6 +1858,441 @@
             45.43566
           ],
           "sourceId": "medieval-edges"
+        }
+      ]
+    },
+    {
+      "id": "san-barnaba",
+      "name": {
+        "en": "San Barnaba",
+        "it": "San Barnaba"
+      },
+      "kind": "house-cluster",
+      "area": "rivoalto",
+      "editions": {
+        "c1100": {
+          "state": "present",
+          "text": {
+            "en": "The annals name San Barnaba and the neighbouring houses in the fire of 5 April 1106. We infer a small settlement here six years earlier. The individual houses and their locations are conjectural.",
+            "it": "Gli annali ricordano la chiesa e le case vicine a San Barnaba nell’incendio del 5 aprile 1106. Ipotizziamo che sei anni prima esistesse qui un piccolo abitato. Le singole case e la loro posizione sono congetturali."
+          },
+          "massing": "default-on",
+          "households": {
+            "value": 7,
+            "range": [
+              4,
+              10
+            ],
+            "grade": "D",
+            "basis": {
+              "en": "At 14 households per hectare on 0.50 ha of available ground within 80 m of the church site, the model places 7 households here. The working range of 8–20 per hectare gives 4–10. No count survives.",
+              "it": "Su 0,50 ha di terreno disponibile entro 80 m dal sito della chiesa, il modello colloca 7 nuclei familiari alla densità di 14 per ettaro. Con 8–20 nuclei per ettaro se ne ottengono 4–10. Non si conservano conteggi."
+            },
+            "sourceIds": [
+              "early-1000-1100",
+              "lagoon-c1100"
+            ]
+          },
+          "extentHa": {
+            "value": 0.5,
+            "range": [
+              0.35,
+              2.01
+            ],
+            "grade": "D"
+          },
+          "yields": {
+            "discM": 80
+          },
+          "dateGrade": "C"
+        }
+      },
+      "coordinate": [
+        12.325446,
+        45.433062
+      ],
+      "coordinateMethod": "Centroid of the 1808 parcel of Chiesa Parrocchiale di San Barnaba (parcel VE), EPFL way/8343.",
+      "coordinateSourceId": "epfl-1808",
+      "radiusM": 60,
+      "firstSecureDate": {
+        "earliest": 1106,
+        "latest": 1106,
+        "text": {
+          "en": "The fire of 5 April 1106, which burned the church with the houses beside it (Annales Venetici breves, p. 70).",
+          "it": "L’incendio del 5 aprile 1106, che bruciò la chiesa con le case vicine (Annales Venetici breves, p. 70)."
+        }
+      },
+      "sourceIds": [
+        "annales-venetici-breves",
+        "early-1120",
+        "epfl-1808"
+      ],
+      "grades": {
+        "position": "C",
+        "date": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "D"
+      },
+      "anchors": [
+        {
+          "name": {
+            "en": "the San Barnaba church site",
+            "it": "il sito della chiesa di San Barnaba"
+          },
+          "coordinate": [
+            12.325446,
+            45.433062
+          ],
+          "sourceId": "epfl-1808"
+        }
+      ]
+    },
+    {
+      "id": "san-basilio",
+      "name": {
+        "en": "San Basilio",
+        "it": "San Basilio"
+      },
+      "kind": "house-cluster",
+      "area": "rivoalto",
+      "editions": {
+        "c1100": {
+          "state": "present",
+          "text": {
+            "en": "The annals name San Basilio and the neighbouring houses in the fire of 5 April 1106. We infer a small settlement here six years earlier. The individual houses and their locations are conjectural.",
+            "it": "Gli annali ricordano la chiesa e le case vicine a San Basilio nell’incendio del 5 aprile 1106. Ipotizziamo che sei anni prima esistesse qui un piccolo abitato. Le singole case e la loro posizione sono congetturali."
+          },
+          "massing": "default-on",
+          "households": {
+            "value": 22,
+            "range": [
+              12,
+              31
+            ],
+            "grade": "D",
+            "basis": {
+              "en": "At 14 households per hectare on 1.56 ha of available ground within 80 m of the church site, the model places 22 households here. The working range of 8–20 per hectare gives 12–31. No count survives.",
+              "it": "Su 1,56 ha di terreno disponibile entro 80 m dal sito della chiesa, il modello colloca 22 nuclei familiari alla densità di 14 per ettaro. Con 8–20 nuclei per ettaro se ne ottengono 12–31. Non si conservano conteggi."
+            },
+            "sourceIds": [
+              "early-1000-1100",
+              "lagoon-c1100"
+            ]
+          },
+          "extentHa": {
+            "value": 1.56,
+            "range": [
+              1.09,
+              2.01
+            ],
+            "grade": "D"
+          },
+          "yields": {
+            "discM": 80
+          },
+          "dateGrade": "C"
+        }
+      },
+      "coordinate": [
+        12.321188,
+        45.431317
+      ],
+      "coordinateMethod": "Centroid of the 1808 parcel of Chiesa di San Basilio, subsidiary of San Trovaso (parcel UT), EPFL way/31058.",
+      "coordinateSourceId": "epfl-1808",
+      "radiusM": 60,
+      "firstSecureDate": {
+        "earliest": 1106,
+        "latest": 1106,
+        "text": {
+          "en": "The fire of 5 April 1106, which burned the church with the houses beside it (Annales Venetici breves, p. 70).",
+          "it": "L’incendio del 5 aprile 1106, che bruciò la chiesa con le case vicine (Annales Venetici breves, p. 70)."
+        }
+      },
+      "sourceIds": [
+        "annales-venetici-breves",
+        "early-1120",
+        "epfl-1808"
+      ],
+      "grades": {
+        "position": "C",
+        "date": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "D"
+      },
+      "anchors": [
+        {
+          "name": {
+            "en": "the San Basilio church site",
+            "it": "il sito della chiesa di San Basilio"
+          },
+          "coordinate": [
+            12.321188,
+            45.431317
+          ],
+          "sourceId": "epfl-1808"
+        }
+      ]
+    },
+    {
+      "id": "angelo-raffaele",
+      "name": {
+        "en": "Angelo Raffaele",
+        "it": "Angelo Raffaele"
+      },
+      "kind": "house-cluster",
+      "area": "rivoalto",
+      "editions": {
+        "c1100": {
+          "state": "present",
+          "text": {
+            "en": "The annals name Angelo Raffaele and the neighbouring houses in the fire of 5 April 1106. We infer a small settlement here six years earlier. The individual houses and their locations are conjectural.",
+            "it": "Gli annali ricordano la chiesa e le case vicine all’Angelo Raffaele nell’incendio del 5 aprile 1106. Ipotizziamo che sei anni prima esistesse qui un piccolo abitato. Le singole case e la loro posizione sono congetturali."
+          },
+          "massing": "default-on",
+          "households": {
+            "value": 22,
+            "range": [
+              13,
+              31
+            ],
+            "grade": "D",
+            "basis": {
+              "en": "At 14 households per hectare on 1.57 ha of available ground within 80 m of the church site, the model places 22 households here. The working range of 8–20 per hectare gives 13–31. No count survives.",
+              "it": "Su 1,57 ha di terreno disponibile entro 80 m dal sito della chiesa, il modello colloca 22 nuclei familiari alla densità di 14 per ettaro. Con 8–20 nuclei per ettaro se ne ottengono 13–31. Non si conservano conteggi."
+            },
+            "sourceIds": [
+              "early-1000-1100",
+              "lagoon-c1100"
+            ]
+          },
+          "extentHa": {
+            "value": 1.57,
+            "range": [
+              1.1,
+              2.01
+            ],
+            "grade": "D"
+          },
+          "yields": {
+            "discM": 80
+          },
+          "dateGrade": "C"
+        }
+      },
+      "coordinate": [
+        12.31899,
+        45.43244
+      ],
+      "coordinateMethod": "The parish core angelo-raffaele of medieval-edges.json, from the OpenStreetMap church (ODbL).",
+      "coordinateSourceId": "medieval-edges",
+      "radiusM": 60,
+      "firstSecureDate": {
+        "earliest": 1106,
+        "latest": 1106,
+        "text": {
+          "en": "The fire of 5 April 1106, which burned the church with the houses beside it (Annales Venetici breves, p. 70).",
+          "it": "L’incendio del 5 aprile 1106, che bruciò la chiesa con le case vicine (Annales Venetici breves, p. 70)."
+        }
+      },
+      "sourceIds": [
+        "annales-venetici-breves",
+        "early-1120",
+        "medieval-edges"
+      ],
+      "grades": {
+        "position": "C",
+        "date": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "D"
+      },
+      "anchors": [
+        {
+          "name": {
+            "en": "the Angelo Raffaele parish core",
+            "it": "il nucleo parrocchiale dell’Angelo Raffaele"
+          },
+          "coordinate": [
+            12.31899,
+            45.43244
+          ],
+          "sourceId": "medieval-edges"
+        }
+      ]
+    },
+    {
+      "id": "san-trovaso",
+      "name": {
+        "en": "San Trovaso",
+        "it": "San Trovaso"
+      },
+      "kind": "house-cluster",
+      "area": "rivoalto",
+      "editions": {
+        "c1100": {
+          "state": "present",
+          "text": {
+            "en": "The annals name San Trovaso and the neighbouring houses in the fire of 5 April 1106. We infer a small settlement here six years earlier. The individual houses and their locations are conjectural.",
+            "it": "Gli annali ricordano la chiesa e le case vicine a San Trovaso nell’incendio del 5 aprile 1106. Ipotizziamo che sei anni prima esistesse qui un piccolo abitato. Le singole case e la loro posizione sono congetturali."
+          },
+          "massing": "default-on",
+          "households": {
+            "value": 25,
+            "range": [
+              14,
+              36
+            ],
+            "grade": "D",
+            "basis": {
+              "en": "At 14 households per hectare on 1.78 ha of available ground within 80 m of the church site, the model places 25 households here. The working range of 8–20 per hectare gives 14–36. No count survives.",
+              "it": "Su 1,78 ha di terreno disponibile entro 80 m dal sito della chiesa, il modello colloca 25 nuclei familiari alla densità di 14 per ettaro. Con 8–20 nuclei per ettaro se ne ottengono 14–36. Non si conservano conteggi."
+            },
+            "sourceIds": [
+              "early-1000-1100",
+              "lagoon-c1100"
+            ]
+          },
+          "extentHa": {
+            "value": 1.78,
+            "range": [
+              1.25,
+              2.01
+            ],
+            "grade": "D"
+          },
+          "yields": {
+            "discM": 80
+          },
+          "dateGrade": "C"
+        }
+      },
+      "coordinate": [
+        12.32603,
+        45.43079
+      ],
+      "coordinateMethod": "The parish core san-trovaso of medieval-edges.json, from the OpenStreetMap church (ODbL).",
+      "coordinateSourceId": "medieval-edges",
+      "radiusM": 60,
+      "firstSecureDate": {
+        "earliest": 1106,
+        "latest": 1106,
+        "text": {
+          "en": "The fire of 5 April 1106, which burned the church with the houses beside it (Annales Venetici breves, p. 70).",
+          "it": "L’incendio del 5 aprile 1106, che bruciò la chiesa con le case vicine (Annales Venetici breves, p. 70)."
+        }
+      },
+      "sourceIds": [
+        "annales-venetici-breves",
+        "early-1120",
+        "medieval-edges"
+      ],
+      "grades": {
+        "position": "C",
+        "date": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "D"
+      },
+      "anchors": [
+        {
+          "name": {
+            "en": "the San Trovaso parish core",
+            "it": "il nucleo parrocchiale di San Trovaso"
+          },
+          "coordinate": [
+            12.32603,
+            45.43079
+          ],
+          "sourceId": "medieval-edges"
+        }
+      ]
+    },
+    {
+      "id": "san-vidal",
+      "name": {
+        "en": "San Vidal",
+        "it": "San Vidal"
+      },
+      "kind": "house-cluster",
+      "area": "rivoalto",
+      "editions": {
+        "c1100": {
+          "state": "present",
+          "text": {
+            "en": "The annals name San Vidal and the neighbouring houses in the fire of 5 April 1106. We infer a small settlement here six years earlier. The individual houses and their locations are conjectural.",
+            "it": "Gli annali ricordano la chiesa e le case vicine a San Vidal nell’incendio del 5 aprile 1106. Ipotizziamo che sei anni prima esistesse qui un piccolo abitato. Le singole case e la loro posizione sono congetturali."
+          },
+          "massing": "default-on",
+          "households": {
+            "value": 4,
+            "range": [
+              3,
+              6
+            ],
+            "grade": "D",
+            "basis": {
+              "en": "At 14 households per hectare on 0.32 ha of available ground within 80 m of the church site, the model places 4 households here. The working range of 8–20 per hectare gives 3–6. No count survives.",
+              "it": "Su 0,32 ha di terreno disponibile entro 80 m dal sito della chiesa, il modello colloca 4 nuclei familiari alla densità di 14 per ettaro. Con 8–20 nuclei per ettaro se ne ottengono 3–6. Non si conservano conteggi."
+            },
+            "sourceIds": [
+              "early-1000-1100",
+              "lagoon-c1100"
+            ]
+          },
+          "extentHa": {
+            "value": 0.32,
+            "range": [
+              0.22,
+              2.01
+            ],
+            "grade": "D"
+          },
+          "yields": {
+            "discM": 80
+          },
+          "dateGrade": "C"
+        }
+      },
+      "coordinate": [
+        12.329485,
+        45.432417
+      ],
+      "coordinateMethod": "Centroid of the 1808 parcel of Chiesa di S. Vitale (parcel BB), EPFL way/6802.",
+      "coordinateSourceId": "epfl-1808",
+      "radiusM": 60,
+      "firstSecureDate": {
+        "earliest": 1106,
+        "latest": 1106,
+        "text": {
+          "en": "The fire of 5 April 1106, which burned the church with the houses beside it (Annales Venetici breves, p. 70).",
+          "it": "L’incendio del 5 aprile 1106, che bruciò la chiesa con le case vicine (Annales Venetici breves, p. 70)."
+        }
+      },
+      "sourceIds": [
+        "annales-venetici-breves",
+        "early-1120",
+        "epfl-1808"
+      ],
+      "grades": {
+        "position": "C",
+        "date": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "D"
+      },
+      "anchors": [
+        {
+          "name": {
+            "en": "the San Vidal church site",
+            "it": "il sito della chiesa di San Vidal"
+          },
+          "coordinate": [
+            12.329485,
+            45.432417
+          ],
+          "sourceId": "epfl-1808"
         }
       ]
     },

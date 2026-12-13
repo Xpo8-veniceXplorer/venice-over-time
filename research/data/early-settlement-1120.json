@@ -129,13 +129,13 @@
       "archipelagoHouseholds": {
         "value": 2049,
         "range": [
-          1125,
-          3002
+          1124,
+          3001
         ],
         "grade": "D",
         "reason": {
-          "en": "No population is known for c. 1120. The working value is the sum of the Rialto nuclei, 2,049 in all: every nucleus of c. 1100 with its households, Rialto Nova one fewer where the Gradenigo canal front takes its bank, and 14 church hamlets new at c. 1120 at 14 households per ha on the disc ground no older hamlet holds nearer; the range is the sum of their ranges. It follows from the ground, not from a record.",
-          "it": "Non si conosce alcuna popolazione per il 1120 circa. Il valore di lavoro è la somma dei nuclei di Rialto, 2049 in tutto: ogni nucleo del 1100 circa con i suoi nuclei familiari, Rialto Nova con uno in meno dove il fronte sul canale dei Gradenigo ne occupa la riva, e 14 nuovi abitati attorno alle chiese del 1120 circa a 14 nuclei per ha sul terreno del disco che nessun abitato più antico tiene più vicino; l’intervallo è la somma dei loro intervalli. Deriva dal terreno, non da una fonte."
+          "en": "The estimate keeps the established groups of c. 1100, with one fewer household at Rialto Nova. Fourteen groups take 14 households per available hectare around church sites, including five reassessed after the fire of 1106. The total and range sum the Rialto groups. There is no contemporary census.",
+          "it": "La stima mantiene i gruppi consolidati del 1100 circa, con un nucleo familiare in meno a Rialto Nova. Quattordici gruppi ricevono 14 nuclei per ettaro disponibile attorno alle chiese, inclusi cinque rivalutati dopo l’incendio del 1106. Totale e intervallo sommano i gruppi di Rialto. Manca un censimento coevo."
         },
         "sourceIds": [
           "early-1120",
@@ -423,15 +423,15 @@
           },
           "massing": "default-on",
           "households": {
-            "value": 15,
+            "value": 14,
             "range": [
-              9,
-              22
+              8,
+              20
             ],
             "grade": "D",
             "basis": {
-              "en": "A church hamlet new at c. 1120, at the packet’s working density of 14 per ha (8–20) on the 1.1 ha of land in its church’s 80 m disc that no older hamlet holds nearer: 15 households (9–22).",
-              "it": "Un abitato attorno a una chiesa nuovo intorno al 1120, alla densità di lavoro del pacchetto di 14 per ha (8–20) sui 1,1 ha di terreno del disco di 80 m della sua chiesa che nessun abitato più antico occupa più da vicino: 15 nuclei familiari (9–22)."
+              "en": "The model assigns 14 households per hectare to 1.00 ha of available ground within 80 m of the church. This gives 14 households, with a range of 8–20 at 8–20 per hectare.",
+              "it": "Il modello assegna 14 nuclei familiari per ettaro ai 1,00 ha disponibili entro 80 m dalla chiesa. Ne risultano 14 nuclei, con un intervallo di 8–20 alla densità di 8–20 per ettaro."
             },
             "sourceIds": [
               "early-1120",
@@ -439,9 +439,9 @@
             ]
           },
           "extentHa": {
-            "value": 1.1,
+            "value": 1,
             "range": [
-              0.8,
+              0.7,
               8
             ],
             "grade": "D"
@@ -509,15 +509,15 @@
           },
           "massing": "default-on",
           "households": {
-            "value": 3,
+            "value": 2,
             "range": [
-              2,
-              4
+              1,
+              2
             ],
             "grade": "D",
             "basis": {
-              "en": "A church hamlet new at c. 1120, at the packet’s working density of 14 per ha (8–20) on the 0.2 ha of land in its church’s 80 m disc that no older hamlet holds nearer: 3 households (2–4).",
-              "it": "Un abitato attorno a una chiesa nuovo intorno al 1120, alla densità di lavoro del pacchetto di 14 per ha (8–20) sui 0,2 ha di terreno del disco di 80 m della sua chiesa che nessun abitato più antico occupa più da vicino: 3 nuclei familiari (2–4)."
+              "en": "The model assigns 14 households per hectare to 0.12 ha of available ground within 80 m of the church. This gives 2 households, with a range of 1–2 at 8–20 per hectare.",
+              "it": "Il modello assegna 14 nuclei familiari per ettaro ai 0,12 ha disponibili entro 80 m dalla chiesa. Ne risultano 2 nuclei, con un intervallo di 1–2 alla densità di 8–20 per ettaro."
             },
             "sourceIds": [
               "early-1120",
@@ -525,9 +525,9 @@
             ]
           },
           "extentHa": {
-            "value": 0.2,
+            "value": 0.12,
             "range": [
-              0.2,
+              0.08,
               8
             ],
             "grade": "D"
@@ -602,8 +602,8 @@
             ],
             "grade": "D",
             "basis": {
-              "en": "A church hamlet new at c. 1120, at the packet’s working density of 14 per ha (8–20) on the 1.3 ha of land in its church’s 80 m disc that no older hamlet holds nearer: 19 households (11–27).",
-              "it": "Un abitato attorno a una chiesa nuovo intorno al 1120, alla densità di lavoro del pacchetto di 14 per ha (8–20) sui 1,3 ha di terreno del disco di 80 m della sua chiesa che nessun abitato più antico occupa più da vicino: 19 nuclei familiari (11–27)."
+              "en": "The model assigns 14 households per hectare to 1.33 ha of available ground within 80 m of the church. This gives 19 households, with a range of 11–27 at 8–20 per hectare.",
+              "it": "Il modello assegna 14 nuclei familiari per ettaro ai 1,33 ha disponibili entro 80 m dalla chiesa. Ne risultano 19 nuclei, con un intervallo di 11–27 alla densità di 8–20 per ettaro."
             },
             "sourceIds": [
               "early-1120",
@@ -611,9 +611,9 @@
             ]
           },
           "extentHa": {
-            "value": 1.3,
+            "value": 1.33,
             "range": [
-              1,
+              0.93,
               8
             ],
             "grade": "D"
@@ -681,15 +681,15 @@
           },
           "massing": "default-on",
           "households": {
-            "value": 10,
+            "value": 11,
             "range": [
-              5,
-              14
+              6,
+              15
             ],
             "grade": "D",
             "basis": {
-              "en": "A church hamlet new at c. 1120, at the packet’s working density of 14 per ha (8–20) on the 0.7 ha of land in its church’s 80 m disc that no older hamlet holds nearer: 10 households (5–14).",
-              "it": "Un abitato attorno a una chiesa nuovo intorno al 1120, alla densità di lavoro del pacchetto di 14 per ha (8–20) sui 0,7 ha di terreno del disco di 80 m della sua chiesa che nessun abitato più antico occupa più da vicino: 10 nuclei familiari (5–14)."
+              "en": "The model assigns 14 households per hectare to 0.75 ha of available ground within 80 m of the church. This gives 11 households, with a range of 6–15 at 8–20 per hectare.",
+              "it": "Il modello assegna 14 nuclei familiari per ettaro ai 0,75 ha disponibili entro 80 m dalla chiesa. Ne risultano 11 nuclei, con un intervallo di 6–15 alla densità di 8–20 per ettaro."
             },
             "sourceIds": [
               "early-1120",
@@ -697,9 +697,9 @@
             ]
           },
           "extentHa": {
-            "value": 0.7,
+            "value": 0.75,
             "range": [
-              0.5,
+              0.53,
               8
             ],
             "grade": "D"
@@ -774,8 +774,8 @@
             ],
             "grade": "D",
             "basis": {
-              "en": "A church hamlet new at c. 1120, at the packet’s working density of 14 per ha (8–20) on the 0.3 ha of land in its church’s 80 m disc that no older hamlet holds nearer: 4 households (2–6).",
-              "it": "Un abitato attorno a una chiesa nuovo intorno al 1120, alla densità di lavoro del pacchetto di 14 per ha (8–20) sui 0,3 ha di terreno del disco di 80 m della sua chiesa che nessun abitato più antico occupa più da vicino: 4 nuclei familiari (2–6)."
+              "en": "The model assigns 14 households per hectare to 0.31 ha of available ground within 80 m of the church. This gives 4 households, with a range of 2–6 at 8–20 per hectare.",
+              "it": "Il modello assegna 14 nuclei familiari per ettaro ai 0,31 ha disponibili entro 80 m dalla chiesa. Ne risultano 4 nuclei, con un intervallo di 2–6 alla densità di 8–20 per ettaro."
             },
             "sourceIds": [
               "early-1120",
@@ -783,9 +783,9 @@
             ]
           },
           "extentHa": {
-            "value": 0.3,
+            "value": 0.31,
             "range": [
-              0.2,
+              0.22,
               8
             ],
             "grade": "D"
@@ -860,8 +860,8 @@
             ],
             "grade": "D",
             "basis": {
-              "en": "A church hamlet new at c. 1120, at the packet’s working density of 14 per ha (8–20) on the 2 ha of land in its church’s 80 m disc that no older hamlet holds nearer: 28 households (16–40).",
-              "it": "Un abitato attorno a una chiesa nuovo intorno al 1120, alla densità di lavoro del pacchetto di 14 per ha (8–20) sui 2 ha di terreno del disco di 80 m della sua chiesa che nessun abitato più antico occupa più da vicino: 28 nuclei familiari (16–40)."
+              "en": "The model assigns 14 households per hectare to 2.00 ha of available ground within 80 m of the church. This gives 28 households, with a range of 16–40 at 8–20 per hectare.",
+              "it": "Il modello assegna 14 nuclei familiari per ettaro ai 2,00 ha disponibili entro 80 m dalla chiesa. Ne risultano 28 nuclei, con un intervallo di 16–40 alla densità di 8–20 per ettaro."
             },
             "sourceIds": [
               "early-1120",
@@ -939,15 +939,15 @@
           },
           "massing": "default-on",
           "households": {
-            "value": 15,
+            "value": 16,
             "range": [
               9,
-              22
+              23
             ],
             "grade": "D",
             "basis": {
-              "en": "A church hamlet new at c. 1120, at the packet’s working density of 14 per ha (8–20) on the 1.1 ha of land in its church’s 80 m disc that no older hamlet holds nearer: 15 households (9–22).",
-              "it": "Un abitato attorno a una chiesa nuovo intorno al 1120, alla densità di lavoro del pacchetto di 14 per ha (8–20) sui 1,1 ha di terreno del disco di 80 m della sua chiesa che nessun abitato più antico occupa più da vicino: 15 nuclei familiari (9–22)."
+              "en": "The model assigns 14 households per hectare to 1.17 ha of available ground within 80 m of the church. This gives 16 households, with a range of 9–23 at 8–20 per hectare.",
+              "it": "Il modello assegna 14 nuclei familiari per ettaro ai 1,17 ha disponibili entro 80 m dalla chiesa. Ne risultano 16 nuclei, con un intervallo di 9–23 alla densità di 8–20 per ettaro."
             },
             "sourceIds": [
               "early-1120",
@@ -955,9 +955,9 @@
             ]
           },
           "extentHa": {
-            "value": 1.1,
+            "value": 1.17,
             "range": [
-              0.8,
+              0.82,
               8
             ],
             "grade": "D"
@@ -1032,8 +1032,8 @@
             ],
             "grade": "D",
             "basis": {
-              "en": "A church hamlet new at c. 1120, at the packet’s working density of 14 per ha (8–20) on the 1.8 ha of land in its church’s 80 m disc that no older hamlet holds nearer: 25 households (14–36).",
-              "it": "Un abitato attorno a una chiesa nuovo intorno al 1120, alla densità di lavoro del pacchetto di 14 per ha (8–20) sui 1,8 ha di terreno del disco di 80 m della sua chiesa che nessun abitato più antico occupa più da vicino: 25 nuclei familiari (14–36)."
+              "en": "The model assigns 14 households per hectare to 1.80 ha of available ground within 80 m of the church. This gives 25 households, with a range of 14–36 at 8–20 per hectare.",
+              "it": "Il modello assegna 14 nuclei familiari per ettaro ai 1,80 ha disponibili entro 80 m dalla chiesa. Ne risultano 25 nuclei, con un intervallo di 14–36 alla densità di 8–20 per ettaro."
             },
             "sourceIds": [
               "early-1120",
@@ -1043,7 +1043,7 @@
           "extentHa": {
             "value": 1.8,
             "range": [
-              1.3,
+              1.26,
               8
             ],
             "grade": "D"
@@ -1111,15 +1111,15 @@
           },
           "massing": "default-on",
           "households": {
-            "value": 28,
+            "value": 27,
             "range": [
               16,
               39
             ],
             "grade": "D",
             "basis": {
-              "en": "A church hamlet new at c. 1120, at the packet’s working density of 14 per ha (8–20) on the 2 ha of land in its church’s 80 m disc that no older hamlet holds nearer: 28 households (16–39).",
-              "it": "Un abitato attorno a una chiesa nuovo intorno al 1120, alla densità di lavoro del pacchetto di 14 per ha (8–20) sui 2 ha di terreno del disco di 80 m della sua chiesa che nessun abitato più antico occupa più da vicino: 28 nuclei familiari (16–39)."
+              "en": "The model assigns 14 households per hectare to 1.96 ha of available ground within 80 m of the church. This gives 27 households, with a range of 16–39 at 8–20 per hectare.",
+              "it": "Il modello assegna 14 nuclei familiari per ettaro ai 1,96 ha disponibili entro 80 m dalla chiesa. Ne risultano 27 nuclei, con un intervallo di 16–39 alla densità di 8–20 per ettaro."
             },
             "sourceIds": [
               "early-1120",
@@ -1127,9 +1127,9 @@
             ]
           },
           "extentHa": {
-            "value": 2,
+            "value": 1.96,
             "range": [
-              1.4,
+              1.37,
               8
             ],
             "grade": "D"
@@ -1204,8 +1204,8 @@
             ],
             "grade": "D",
             "basis": {
-              "en": "A church hamlet new at c. 1120, at the packet’s working density of 14 per ha (8–20) on the 1.8 ha of land in its church’s 80 m disc that no older hamlet holds nearer: 25 households (14–35).",
-              "it": "Un abitato attorno a una chiesa nuovo intorno al 1120, alla densità di lavoro del pacchetto di 14 per ha (8–20) sui 1,8 ha di terreno del disco di 80 m della sua chiesa che nessun abitato più antico occupa più da vicino: 25 nuclei familiari (14–35)."
+              "en": "The model assigns 14 households per hectare to 1.75 ha of available ground within 80 m of the church. This gives 25 households, with a range of 14–35 at 8–20 per hectare.",
+              "it": "Il modello assegna 14 nuclei familiari per ettaro ai 1,75 ha disponibili entro 80 m dalla chiesa. Ne risultano 25 nuclei, con un intervallo di 14–35 alla densità di 8–20 per ettaro."
             },
             "sourceIds": [
               "early-1120",
@@ -1213,9 +1213,9 @@
             ]
           },
           "extentHa": {
-            "value": 1.8,
+            "value": 1.75,
             "range": [
-              1.3,
+              1.23,
               8
             ],
             "grade": "D"
@@ -1290,8 +1290,8 @@
             ],
             "grade": "D",
             "basis": {
-              "en": "A church hamlet new at c. 1120, at the packet’s working density of 14 per ha (8–20) on the 1.3 ha of land in its church’s 80 m disc that no older hamlet holds nearer: 18 households (10–26).",
-              "it": "Un abitato attorno a una chiesa nuovo intorno al 1120, alla densità di lavoro del pacchetto di 14 per ha (8–20) sui 1,3 ha di terreno del disco di 80 m della sua chiesa che nessun abitato più antico occupa più da vicino: 18 nuclei familiari (10–26)."
+              "en": "The model assigns 14 households per hectare to 1.29 ha of available ground within 80 m of the church. This gives 18 households, with a range of 10–26 at 8–20 per hectare.",
+              "it": "Il modello assegna 14 nuclei familiari per ettaro ai 1,29 ha disponibili entro 80 m dalla chiesa. Ne risultano 18 nuclei, con un intervallo di 10–26 alla densità di 8–20 per ettaro."
             },
             "sourceIds": [
               "early-1120",
@@ -1299,7 +1299,7 @@
             ]
           },
           "extentHa": {
-            "value": 1.3,
+            "value": 1.29,
             "range": [
               0.9,
               8
@@ -1376,8 +1376,8 @@
             ],
             "grade": "D",
             "basis": {
-              "en": "A church hamlet new at c. 1120, at the packet’s working density of 14 per ha (8–20) on the 1.1 ha of land in its church’s 80 m disc that no older hamlet holds nearer: 16 households (9–23).",
-              "it": "Un abitato attorno a una chiesa nuovo intorno al 1120, alla densità di lavoro del pacchetto di 14 per ha (8–20) sui 1,1 ha di terreno del disco di 80 m della sua chiesa che nessun abitato più antico occupa più da vicino: 16 nuclei familiari (9–23)."
+              "en": "The model assigns 14 households per hectare to 1.14 ha of available ground within 80 m of the church. This gives 16 households, with a range of 9–23 at 8–20 per hectare.",
+              "it": "Il modello assegna 14 nuclei familiari per ettaro ai 1,14 ha disponibili entro 80 m dalla chiesa. Ne risultano 16 nuclei, con un intervallo di 9–23 alla densità di 8–20 per ettaro."
             },
             "sourceIds": [
               "early-1120",
@@ -1385,7 +1385,7 @@
             ]
           },
           "extentHa": {
-            "value": 1.1,
+            "value": 1.14,
             "range": [
               0.8,
               8
@@ -1455,15 +1455,15 @@
           },
           "massing": "default-on",
           "households": {
-            "value": 7,
+            "value": 8,
             "range": [
               4,
-              10
+              11
             ],
             "grade": "D",
             "basis": {
-              "en": "A church hamlet new at c. 1120, at the packet’s working density of 14 per ha (8–20) on the 0.5 ha of land in its church’s 80 m disc that no older hamlet holds nearer: 7 households (4–10).",
-              "it": "Un abitato attorno a una chiesa nuovo intorno al 1120, alla densità di lavoro del pacchetto di 14 per ha (8–20) sui 0,5 ha di terreno del disco di 80 m della sua chiesa che nessun abitato più antico occupa più da vicino: 7 nuclei familiari (4–10)."
+              "en": "The model assigns 14 households per hectare to 0.54 ha of available ground within 80 m of the church. This gives 8 households, with a range of 4–11 at 8–20 per hectare.",
+              "it": "Il modello assegna 14 nuclei familiari per ettaro ai 0,54 ha disponibili entro 80 m dalla chiesa. Ne risultano 8 nuclei, con un intervallo di 4–11 alla densità di 8–20 per ettaro."
             },
             "sourceIds": [
               "early-1120",
@@ -1471,9 +1471,9 @@
             ]
           },
           "extentHa": {
-            "value": 0.5,
+            "value": 0.54,
             "range": [
-              0.4,
+              0.38,
               8
             ],
             "grade": "D"
@@ -1547,8 +1547,8 @@
             ],
             "grade": "D",
             "basis": {
-              "en": "A church hamlet new at c. 1120, at the packet’s working density of 14 per ha (8–20) on the 0.2 ha of land in its church’s 80 m disc that no older hamlet holds nearer: 3 households (2–4).",
-              "it": "Un abitato attorno a una chiesa nuovo intorno al 1120, alla densità di lavoro del pacchetto di 14 per ha (8–20) sui 0,2 ha di terreno del disco di 80 m della sua chiesa che nessun abitato più antico occupa più da vicino: 3 nuclei familiari (2–4)."
+              "en": "The model assigns 14 households per hectare to 0.21 ha of available ground within 80 m of the church. This gives 3 households, with a range of 2–4 at 8–20 per hectare.",
+              "it": "Il modello assegna 14 nuclei familiari per ettaro ai 0,21 ha disponibili entro 80 m dalla chiesa. Ne risultano 3 nuclei, con un intervallo di 2–4 alla densità di 8–20 per ettaro."
             },
             "sourceIds": [
               "early-1120",
@@ -1556,9 +1556,9 @@
             ]
           },
           "extentHa": {
-            "value": 0.2,
+            "value": 0.21,
             "range": [
-              0.2,
+              0.15,
               8
             ],
             "grade": "D"

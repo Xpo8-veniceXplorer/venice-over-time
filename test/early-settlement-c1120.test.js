@@ -69,7 +69,7 @@ test('the Rialto archipelago draws every household of its nuclei at c. 1120, fro
   assert.equal(JSON.parse(read('research/data/early-settlement-1120.json')).inherits, 'c1100')
 })
 
-test('each nucleus of c. 1100 keeps its households at c. 1120, all of them drawn where c. 1100 drew them all', () => {
+test('the c. 1120 groups replace the five pre-fire estimates once and keep the other c. 1100 households', () => {
   const was = new Map(groupsOf(before).map(properties => [properties.setting, properties]))
   // The Gradenigo front takes the bank north of the market block with its frontage, so Rialto Nova, at c. 1100's 20
   // households per ha at most, holds one household fewer.
@@ -77,6 +77,11 @@ test('each nucleus of c. 1100 keeps its households at c. 1120, all of them drawn
   for (const [id, old] of was) {
     const now = group(id)
     assert.ok(now, id)
+    if (old.disc_ground_ha !== undefined) {
+      assert.equal(groups.filter(p => p.setting === id).length, 1, id)
+      assert.equal(now.households, Math.round(now.disc_ground_ha * 14), id)
+      continue
+    }
     assert.equal(now.households_target, old.households_target - (fewer[id] ?? 0), id)
     assert.equal(now.households, old.households - (fewer[id] ?? 0), id)
   }
@@ -89,15 +94,15 @@ test('each nucleus of c. 1100 keeps its households at c. 1120, all of them drawn
   }
 })
 
-test('a church hamlet new at c. 1120 stands at 14 households per ha on the land of its disc that no older hamlet holds', () => {
+test('a church hamlet assessed at c. 1120 stands at 14 households per ha on the land of its disc that no older hamlet holds', () => {
   // The nuclei placed before the new hamlets, and how far from its anchors each has a building.
   const older = data.nuclei.filter(({ editions }) => editions.c1120?.massing === 'default-on' && !editions.c1120.yields && !editions.c1120.market)
     .map(nucleus => ({ id: nucleus.id, anchors: (nucleus.editions.c1120.anchors ?? nucleus.anchors).map(({ coordinate }) => toLocal(coordinate)) }))
   const reachOf = (point, { anchors }) => Math.min(...anchors.map(anchor => distance(point, anchor)))
   const holderReach = new Map(older.map(nucleus => [nucleus.id,
     Math.max(0, ...buildings.filter(({ properties }) => properties.setting === nucleus.id).map(building => reachOf(centroid(ringOf(building)), nucleus)))]))
-  const fresh = groups.filter(({ setting }) => !groupsOf(before).some(old => old.setting === setting) && group(setting).stalls === undefined)
-  assert.ok(fresh.length >= 10, `${fresh.length} new hamlets`)
+  const fresh = groups.filter(group => group.disc_ground_ha !== undefined)
+  assert.equal(fresh.length, 14)
   for (const hamlet of fresh) {
     assert.ok(rule.newAtC1120.includes(hamlet.setting), hamlet.setting)
     // The households follow the ground the generator reports for the hamlet: its disc, less the ground older nuclei hold.

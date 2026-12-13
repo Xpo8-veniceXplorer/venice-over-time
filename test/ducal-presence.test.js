@@ -9,7 +9,7 @@ const origin = maplibregl.MercatorCoordinate.fromLngLat([12.335, 45.435])
 const scale = origin.meterInMercatorCoordinateUnits()
 
 test('San Marco ink follows the selected plans and only the tower documented in 1001', () => {
-  for (const era of ['c1000', 'c1100']) {
+  for (const era of ['c1000', 'c1100', 'c1120']) {
     const { features } = earlySiteFeatures(era)
     const plan = id => features.find(({ properties }) => properties.id === id).geometry.coordinates
     const towers = plan('ducal-castrum-towers')
@@ -75,7 +75,7 @@ test('the English and Italian notes explain what the fading strokes mean', async
     const eras = editions(locale)
     const notes = id => earlyEditionNotes(eras.find(era => era.id === id), locale)
     const phrase = locale === 'it' ? /linee sfumate.*altezza.*torre orientale/ : /fading lines.*height.*eastern tower/
-    for (const id of ['c1000', 'c1100']) assert.match(notes(id), phrase)
+    for (const id of ['c1000', 'c1100', 'c1120']) assert.match(notes(id), phrase)
     for (const id of ['c840', 'c1200']) assert.doesNotMatch(notes(id), phrase)
   }
 })

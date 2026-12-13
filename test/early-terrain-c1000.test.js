@@ -242,7 +242,7 @@ test('c. 1000 keeps the regional landforms of c. 840 and changes only the Rialto
   const working = era => earlySeaLevels[era].working
   const [c840, c1000] = ['c840', 'c1000'].map(era => new Map(earlyLandscape(era).features.map(feature => [feature.properties.zone, feature])))
   const changed = new Set(['rivoalto-flats', 'dorsoduro-flats', 'western-flats', 'murano-flats', 'rivoalto-marsh-islands', 'rivoalto-creeks',
-    'rivoalto-channel', 'rivoalto-north', 'rivoalto-south', 'san-marco-tidal-basin', 'early-church-ground'])
+    'rivoalto-channel', 'rivoalto-north', 'rivoalto-south', 'san-marco-tidal-basin', 'san-marco-settlement-ground', 'early-church-ground'])
   for (const [zone, feature] of c840) {
     const later = c1000.get(zone)
     assert.ok(later, zone)
@@ -292,7 +292,8 @@ test('the San Marco campanile base of 888–912 stands on ground at every water 
   }
   const ground = cell('c1000', 'san-marco-campanile-ground')
   assert.ok(ground.properties.sourceIds.includes('procuratoria-campanile'))
-  assert.ok(hectares(ground.geometry) < 0.06, 'a small patch')
+  assert.ok(ground.properties.sourceIds.includes('lorenzoni'))
+  assert.ok(Math.abs(hectares(ground.geometry) - 0.38) < 0.01, 'small pre-Ziani square')
   for (const era of [...before, 'c1200', 'c1346', '1500']) assert.equal(cell(era, 'san-marco-campanile-ground'), undefined, era)
   assert.doesNotMatch(base.properties.note.en, /water’s edge/)
   // The square in front of San Marco was small and ended by the campanile; Ziani filled the rio Batario and enlarged it.
@@ -320,5 +321,18 @@ test('adding c. 1000 leaves every other edition of the terrain as it was', () =>
   assert.deepEqual(Object.keys(model.editions).sort(), [...Object.keys(records), 'c1000'].sort())
   for (const [era, hash] of Object.entries(records)) {
     assert.equal(createHash('sha256').update(JSON.stringify(model.editions[era])).digest('hex'), hash, era)
+  }
+})
+
+test('the small square connects the campanile to San Marco and leaves the Batario open', () => {
+  for (const era of ['c1000', 'c1100', 'c1120']) {
+    for (const water of scenarios) {
+      const ground = cell(era, 'san-marco-campanile-ground', water)
+      for (const point of [[12.33905, 45.43404], [12.33905, 45.43424], [12.33912, 45.43442]]) {
+        assert.ok(includesPoint(ground.geometry, point), era + ' ' + point)
+      }
+      assert.equal(ground.properties.classification, 'land')
+      assert.ok(includesPoint(cell(era, 'rivoalto-flats', water).geometry, [12.33868, 45.43433]))
+    }
   }
 })

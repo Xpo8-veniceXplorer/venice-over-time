@@ -355,7 +355,7 @@ export function earlyEditionNotes(era, locale) {
     ${legendary ? `<h3>${h(t.early.legend)}</h3>` : ''}<p>${h(depiction)}</p>
     ${legendary ? rivoalto421Notes(locale) : ''}
     ${limits ? `<h3>${h(t.early.limits)}</h3><p>${h(limits)}</p>` : ''}
-    ${['c1000', 'c1100'].includes(era.id) ? `<p>${h(ducalNote)}</p>` : ''}
+    ${['c1000', 'c1100', 'c1120'].includes(era.id) ? `<p>${h(ducalNote)}</p>` : ''}
     ${era.id === 'c1346' ? sanSalvadorAppearance(locale) : ''}
     ${roofs ? `<details data-domestic-roof-notes><summary>${locale === 'it' ? 'Coperture degli edifici' : 'Building roofs'}</summary>
       <p>${h(roofs.note[locale])}</p>${sourceList(roofs.sources, locale)}</details>` : ''}

@@ -40,7 +40,7 @@ test('lagoon terrain and buildings share one vertical scale at every water level
 })
 
 test('the ducal centre rises 90 cm above working water in the terrain tiles', () => {
-  for (const era of ['c840', 'c1000', 'c1100']) {
+  for (const era of ['c840', 'c1000', 'c1100', 'c1120']) {
     const height = reliefHeight(era, 'working', [12.3397, 45.4345])
     assert.ok(Math.abs(height - 0.9) < 0.001, `${era} San Marco stands ${height} m above water`)
   }

@@ -114,7 +114,7 @@ test('the packet’s c. 1100 discs: 80 m round each church marked yes, yes-c or 
 test('c. 1100 keeps the c. 1000 ground and fills the archipelago’s marsh within each disc, outside the zones without houses', () => {
   const [made1000, made1100] = ['c1000', 'c1100'].map(era => cell(era, 'rivoalto-made-ground'))
   const [a1000, a1100] = [made1000, made1100].map(({ geometry }) => hectares(geometry))
-  assert.ok(a1100 - a1000 >= 1 && a1100 - a1000 <= 10, `${a1000.toFixed(2)} → ${a1100.toFixed(2)} ha`)
+  assert.ok(a1100 - a1000 >= 11 && a1100 - a1000 <= 12, `${a1000.toFixed(2)} → ${a1100.toFixed(2)} ha`)
   assert.equal(Math.round((made1100.properties.surfaceM - earlySeaLevels.c1100.working) * 100), Math.round((made1000.properties.surfaceM - earlySeaLevels.c1000.working) * 100))
   assert.equal(made1100.properties.classification, 'land')
   // The fill the discs add; the ground of the early churches and of San Marco keeps its own cells over part of it.
@@ -192,10 +192,10 @@ test('the San Nicolò shore joins the Lido at c. 1100, after the monastery’s f
   assert.ok(cell('c1100', 'piave-vecchia'))
 })
 
-test('c. 1100 keeps every landform of c. 1000 at its height above the water, and changes only the made ground and the marsh it fills', () => {
+test('c. 1100 keeps every landform of c. 1000 at its height above the water, and changes the made ground, marsh and flats around the churches', () => {
   const working = era => earlySeaLevels[era].working
   const [c1000, c1100] = ['c1000', 'c1100'].map(era => new Map(earlyLandscape(era).features.map(feature => [feature.properties.zone, feature])))
-  const changed = new Set(['rivoalto-made-ground', 'rivoalto-marsh-islands', 'lagoon', 'lagoon-channels', 'lido-barrier'])
+  const changed = new Set(['rivoalto-made-ground', 'rivoalto-marsh-islands', 'rivoalto-flats', 'dorsoduro-flats', 'lagoon', 'lagoon-channels', 'lido-barrier'])
   for (const [zone, feature] of c1000) {
     const later = c1100.get(zone)
     assert.ok(later, zone)
@@ -228,18 +228,30 @@ test('c. 1100 partitions the map at every water level, with sources and grades f
   assert.ok(reliefHeight('c1100', 'working', [12.3328, 45.43262]) > 0)
 })
 
-// #418's terrain and settlement outputs at 8b108b82, which c. 1100 must leave byte for byte.
+// Pin the earlier outputs independently of the additional neighbourhoods at c. 1100.
 const pinned = {
-  'early-lagoon/geometry.json': 'd4995142cf3393c4c3198ce0af1b8471e70d28d3a605478f9281dc8e5ddce772',
+  'early-lagoon/geometry.json': 'ed8c462ddce5b53a8b2b80e3f3ecb4031d8c92a909efa35012bad84c5df89991',
   'early-lagoon/rivoalto-archipelago-c1000.json': '7826554cb5da9fa56e43d5e9c90662c17282361c3476546eae8c34ba7d6b9ec9',
   'early-lagoon/waterway-banks.json': '459cb442b4f992db9a083385b687abace23cea8b95cadd24e6d4529d54d7aa03',
-  'early-settlement-c1000.geojson': '5d9a04d6dda396c9d43347c184d11b5eee74cbcd82b0ff13da6711b40ee106e0',
-  'early-settlement-c840.geojson': 'c1d9b641c8971d1d5db37eb05f5611f79250c88b164ee419e6cc95f10e45a863',
-  'early-settlement-c700.geojson': '3952008ad3759ee6678d930b9b98a80c135036a4df751e20adfe91bb887d6648',
+  'early-settlement-c1000.geojson': '0be360caa8b0e8dee3cce01416cbf6a62c6db78875f64b4e7a4eb2729ff83217',
+  'early-settlement-c840.geojson': '9194f700c3bc31c06e49cc8b7581fab9b4b70d0c5232efad428d55446239ebe4',
+  'early-settlement-c700.geojson': 'b1b32bd8abef3cfa2228ecee8624a47c646996e2ce4dadcc3f2a48288e848824',
 }
 
 test('adding c. 1100 leaves the c. 1000 terrain and settlement outputs byte for byte, and writes c. 1100 to files of its own', () => {
   for (const [path, hash] of Object.entries(pinned)) assert.equal(createHash('sha256').update(text(path)).digest('hex'), hash, path)
   assert.deepEqual(Object.keys(read('early-lagoon/geometry-c1100.json').editions), ['c1100'])
   assert.ok(!Object.hasOwn(read('early-lagoon/geometry.json').editions, 'c1100'))
+})
+
+test('the five pre-fire neighbourhoods have dry cores by c. 1100 without backdating that ground to c. 1000', () => {
+  const parishes = read('early-1120.json').parishes
+  assert.ok(cell('c1100', 'rivoalto-made-ground').properties.sourceIds.includes('annales-venetici-breves'))
+  const ids = ['san-barnaba', 'san-basilio', 'angelo-raffaele', 'san-trovaso', 'san-vidal']
+  for (const id of ids) {
+    const { locator: { coordinate }, evidence } = parishes.find(p => p.id === id)
+    assert.match(evidence, /1106/)
+    assert.ok(includesPoint(cell('c1000', 'dorsoduro-flats').geometry, coordinate), id)
+    assert.ok(includesPoint(cell('c1100', 'rivoalto-made-ground').geometry, coordinate), id)
+  }
 })

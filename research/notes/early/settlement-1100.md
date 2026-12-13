@@ -1,24 +1,26 @@
 # Settlement at Rivoalto and in the lagoon, c. 1100
 
-This note supplies the terrain, the conjectural settlement, the churches and the detailed sites of the c. 1100 edition. It extends [settlement, c. 1000](settlement-1000.md), whose rule, houses, placement and water-and-yards block it keeps, and takes every parameter from the [c. 1000 and c. 1100 packet](early-1000-1100.md) ([data](../../data/early-1000-1100.json)): the edge of built ground, the parishes and their c. 1100 status, the ordinary houses table and the landmarks. Grades follow the [accuracy standard](../../../docs/citywide-3d-delivery-plan.md#accuracy-standard). No picture or survey survives from c. 1100.
+This note supplies the terrain, the conjectural settlement, the churches and the detailed sites of the c. 1100 edition. It extends [settlement, c. 1000](settlement-1000.md), whose rule, houses, placement and water-and-yards block it keeps, and uses the [c. 1000 and c. 1100 packet](early-1000-1100.md) ([data](../../data/early-1000-1100.json)) for the edge of built ground, the parish records, ordinary houses and landmarks. The [fire list for April 1106](early-1120.md#the-fires) supplies evidence for five further neighbourhoods. Grades follow the [accuracy standard](../../../docs/citywide-3d-delivery-plan.md#accuracy-standard). No picture or survey survives from c. 1100.
 
 The owner’s rule holds as at c. 1000: before 1500 conjectural massing may show a documented settlement with footprint, height and roof at grade D, in a style that can be switched off, its position C or better where a record locates the nucleus. After 900 no attribute of a detailed site may be D.
 
 ## Files of its own
 
-c. 1100 extends #418’s generators rather than copying them, but keeps its inputs and outputs in files of its own, so that the c. 700, c. 840 and c. 1000 outputs, which hash their inputs, stay byte for byte:
+The c. 1100 edition uses the shared generators with its own inputs and outputs. Changes to its packet leave the input hashes of earlier editions intact.
 
 - [archipelago_c1000.py](../../data/early-lagoon/archipelago_c1000.py) also writes [rivoalto-archipelago-c1100.json](../../data/early-lagoon/rivoalto-archipelago-c1100.json); [build.py](../../data/early-lagoon/build.py) writes the c. 1100 terrain to [geometry-c1100.json](../../data/early-lagoon/geometry-c1100.json).
 - The settlement packet’s c. 1100 entries are in [early-settlement-1100.json](../../data/early-settlement-1100.json), which [early-settlement.mjs](../../../scripts/early-settlement.mjs) adds to the shared packet for c. 1100 only.
 - The c. 1100 site records, and the state at c. 1100 of each record of c. 1000 or c. 1200 that the edition draws, are in [early-c1100-sites.json](../../data/early-c1100-sites.json).
 
-`npm test` pins the hashes of #418’s terrain and settlement files and checks that the generator writes them unchanged.
+`npm test` checks the earlier editions’ input hashes and compares the generated settlements with the stored outputs.
 
 ## Terrain
 
 - **Water.** The same fit as c. 1000 at the year 1100: low −0.91 m, working −0.66 m, high −0.41 m. The band is 0.25 m either side of working water, a centimetre wider than at c. 1000, so the open lagoon flats, 0.25 m below working water, read as marsh at low water.
 - **The c. 1000 ground.** Every landform of c. 1000 stays at its height above the water: the firm ground and marsh of c. 840, the made ground of c. 1000, the narrower Grand Canal, the lakes and ponds, the salt pans, San Giorgio and the patches at the campanile and Palazzo Priuli Manfrin.
-- **Church discs.** A disc of 80 m round each of the 26 churches the packet marks yes, yes-c or probable at c. 1100, centred on the parish core of `medieval-edges.json` or the packet’s locator; San Severo and San Boldo, which the packet locates only by their demolished churches’ 1808 parcels, stand on those parcels’ centroids. A disc fills the archipelago’s marsh with made ground at +0.45 m, as at c. 1000, and keeps off the firm ground, the lakes, the canal, the San Gregorio marsh and the five places where the packet puts no house at either date (north Cannaregio, west Dorsoduro, the San Gregorio marsh, east Castello and the Giudecca). It fills no open water, so the discs at San Giorgio, Murano and the Lido add nothing. Most of the discs’ ground was already firm or made at c. 1000; they add about 2 ha, and the Rialto group holds about 106 ha of firm and made ground.
+- **Church discs.** A disc of 80 m round each of the 26 churches the packet marks yes, yes-c or probable at c. 1100, centred on the parish core of `medieval-edges.json` or the packet’s locator; San Severo and San Boldo, which the packet locates only by their demolished churches’ 1808 parcels, stand on those parcels’ centroids. A disc fills the archipelago’s marsh with made ground at +0.45 m, as at c. 1000, and keeps off the firm ground, the lakes, the canal, the San Gregorio marsh and the five places where the packet puts no house at either date (north Cannaregio, west Dorsoduro, the San Gregorio marsh, east Castello and the Giudecca). It fills no open water, so the discs at San Giorgio, Murano and the Lido add nothing. These 26 discs add about 2.75 ha.
+- **Five sites named in 1106.** On 5 April 1106 the *Annales Venetici breves* record churches burning *cum omnibus adiecenciis casis*, with all the adjoining houses (Simonsfeld, p. 70). The [parish records](../../data/early-1120.json) put San Trovaso and Angelo Raffaele at the later parish cores and San Barnaba, San Basilio and San Vidal at the centres of the 1808 church parcels. San Vidal is across the Grand Canal in San Marco. At all five points the c. 1000 terrain shows tidal flats. We infer that some land was already habitable six years before the fire (C). The annals give no date of reclamation, shoreline or count of houses.
+- **Extent of the inferred ground.** The 80 m radius defines where to search for house sites. For the shoreline the model uses the same seeded patches as the c. 1000 reclamations, with the area of an 80 m disc, a 1.5 aspect ratio and the direction of the nearest Grand Canal reach. Each patch uses the parish identifier as its seed. The model limits the fill to the later town and leaves the surveyed and modelled channels, lakes, firm ground, San Gregorio marsh and five exclusion discs untouched. This adds about 9 ha to the model. The broad western Dorsoduro exclusion in earlier editions would cover both San Basilio and Angelo Raffaele. Its 300 m western exclusion disc remains in force.
 - **San Nicolò.** The Lido shore at the monastery of 1053–1063 joins the terrain, as in c. 1200.
 - **Not yet.** The Brenta reaches the lagoon only after 1143; the Piave Vecchia still enters it.
 
@@ -28,19 +30,20 @@ Positions are C where a text, parish or church places the ground; outlines, area
 
 The packet gives densities and no count, and no population is known for c. 1100. The counts follow from the packet’s densities on the ground each nucleus holds:
 
-- **The civitas** keeps its planned rows. The packet raises its density from 20–35 to 25–40 households per ha; the middle of the range rises by 18%, so the strip’s 450 households of c. 1000 rise to 530, at 39 per ha on 13.5 ha.
-- **The church hamlets and Rialto** stand at 8–20 households per ha (12–25 at c. 1000). Each keeps its households of c. 1000 where its ground holds them at no more than 20 per ha; where it holds fewer, it draws what the ground carries at 20 per ha. No record dates a loss before the fires of 1106: the difference comes from the packet’s lower densities.
+- **The civitas** keeps its planned rows. The packet raises its density from 20–35 to 25–40 households per ha. The midpoint rises by 18%, so the strip’s 450 households of c. 1000 rise to 530, at 37.2 per ha on 14.26 ha.
+- **The church hamlets and Rialto** stand at 8–20 households per ha (12–25 at c. 1000). The older household targets were capped at 20 per hectare on the ground available before the five extensions. Ca’ Foscari keeps its original target of 40 even where the extension towards San Barnaba increases the available ground. No record dates a loss before the fires of 1106.
 - **Two new hamlets** stand at the working density of 14 per ha on the ground round their churches that no older hamlet holds nearer: San Stin, whose plots the Badoer divided in 1038, and San Benetto, where a two-storey timber house stood on the monastery’s ground in 1069. Sant’Agata (San Boldo) joins the Luprio hamlet of San Giacomo dall’Orio.
-- **Torcello, Murano and Ammiana** are drawn as at c. 1000.
+- **Five groups inferred from the fire.** The older settlements take their ground first. Each of the five groups then receives 14 households per hectare of remaining land within 80 m of the church site, rounded to the nearest household. A 24 m square centred on each locator keeps buildings and yards clear of the possible church site. Its dimensions allow the generic 13 × 18 m church at any angle. The date of the fire is secure. The presence of each neighbourhood around 1100 is inferred. The model leaves the five church sites clear. No fire damage appears in this edition.
+- **Torcello, Murano and Ammiana** keep their household targets of c. 1000.
 
 | Nucleus | Households (c. 1000) | Extent | Density |
 | --- | ---: | ---: | ---: |
-| Civitas strip | 530 (450) | 13.5 ha | 39.3 |
+| Civitas strip | 530 (450) | 14.26 ha | 37.2 |
 | San Zaccaria | 78 (80) | 3.9 ha | 19.9 |
 | San Lorenzo and San Severo | 70 (70) | 3.7 ha | 18.9 |
 | Olivolo | 120 (120) | 7.6 ha | 15.9 |
-| Ca’ Foscari | 40 (45) | 2.0 ha | 19.9 |
-| Malibran | 57 (70) | 2.9 ha | 19.9 |
+| Ca’ Foscari | 40 (45) | 3.20 ha | 12.5 |
+| Malibran | 57 (70) | 2.86 ha | 20.0 |
 | Ca’ Vendramin | 54 (65) | 2.7 ha | 19.9 |
 | The Rialto rise | 80 (80) | 4.4 ha | 18.3 |
 | The bend at San Polo | 100 (100) | 7.9 ha | 12.6 |
@@ -55,12 +58,18 @@ The packet gives densities and no count, and no population is known for c. 1100.
 | San Zan Degolà | 46 (55) | 2.4 ha | 19.6 |
 | San Stin | 10 (—) | 0.7 ha | 14.3 |
 | San Benetto | 30 (—) | 2.2 ha | 13.8 |
+| San Barnaba | 7 (—) | 0.50 ha | 14.0 |
+| San Basilio | 22 (—) | 1.56 ha | 14.1 |
+| Angelo Raffaele | 22 (—) | 1.57 ha | 14.0 |
+| San Trovaso | 25 (—) | 1.78 ha | 14.0 |
+| San Vidal | 4 (—) | 0.32 ha | 12.6 |
 
-The Rialto archipelago draws 1,837 households, against 1,805 at c. 1000. Every count, extent and density is D. Rialto Nova loses ground to the market block and the San Silvestro vineyard, as the 1051 division puts shops and houses on the market ground.
+The Rialto archipelago draws 1,917 households, against 1,805 at c. 1000. The five inferred groups account for 80 households on 5.73 ha. Every count, extent and density is D. Rialto Nova loses ground to the market block and the San Silvestro vineyard, as the 1051 division puts shops and houses on the market ground.
 
 ## Houses
 
-- **Type.** The packet’s ordinary house of 4 × 6 m to 5 × 10 m, its type the 5 × 9 m house of Torcello Area 1000: each house is drawn 4.5 or 5 m wide and 8, 9 or 10 m long, one storey with eaves at 2.6, 2.8 or 3.0 m, within the packet’s 2.5–3.2 m. c. 1000 keeps the sizes of the pre-1000 synthesis (2.0–2.8 m eaves, widths to 5.5 m), the departure [settlement, c. 1000](settlement-1000.md#houses) records. Each household has a shed or dependant’s house, as at c. 1000.
+- **Type.** The packet’s ordinary house of 4 × 6 m to 5 × 10 m, its type the 5 × 9 m house of Torcello Area 1000: each house is drawn 4.5 or 5 m wide and 8, 9 or 10 m long, one storey with eaves at 2.6, 2.8 or 3.0 m, within the packet’s 2.5–3.2 m. c. 1000 keeps the sizes of the pre-1000 synthesis (2.0–2.8 m eaves, widths to 5.5 m), the departure [settlement, c. 1000](settlement-1000.md#houses) records. The model allows one shed or dependant’s house per household.
+- **Household yards.** Each secondary building stands behind its main house, within 25 m measured centre to centre, on the same stretch of firm ground. If the line between them crosses water or marsh, or no suitable plot is available, the model omits the shed. The 25 m limit is a placement choice (D). The 2,208 households drawn across the lagoon each have a main house. The model records separately how many of their secondary buildings fit.
 - **Upper floors.** 10% of the households (5–15%, the packet) have a two-level house, spread through each nucleus, with eaves at 5.5 m, within the packet’s 5.0–6.5 m for two storeys. Dorigo finds an upper floor in 4 of 57 deeds before 1100: C for the direction, D for the value.
 - **Masonry.** 5% of the households (3–8%) have a masonry house: half the two-level houses, spread among them, drawn as Dorigo’s *domus maiores* at 8 × 15 m, the smallest of the packet’s 8–12 × 15–20 m, so that they fit the bank plots of the hamlets, with walls of reused Roman brick and of altinella brick in turn. Dorigo finds masonry in 3 of 57 deeds before 1100, and the oldest masonry reused Roman brick and stone. The atlas’s altinella brick starts in 1100. The other two-level houses keep the 5 × 9 m type.
 - **Roofs.** Reed thatch at 50° and shingle at 40° on the two-level and masonry houses and on 6% of the rest. No curved clay tile on any house: the tile kiln is first recorded in 1197.

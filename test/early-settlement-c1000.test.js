@@ -43,11 +43,11 @@ const probes = feature => {
 }
 const sides = ring => ring.slice(1).map((point, i) => Math.hypot(point[0] - ring[i][0], point[1] - ring[i][1]))
 
-test('c. 700 and c. 840 keep every house, boat and record: only the hash of the settlement packet changes', () => {
-  // The outputs of c. 700 and c. 840 without their input hashes, as they were before c. 1000 was added.
+test('c. 700 and c. 840 retain their own household groups, yards and site footprints', () => {
+  // The outputs of c. 700 and c. 840 without their input hashes, after checking the distances across the yards.
   const pinned = {
-    c700: ['459a856a6824d900e46bbf7402dc368f105173bc04f24562fc14a68d2b6d9037', '80b5989427ea1e5cff9e1bacf145b056c53e734d1b68543490a33f7470286c8e'],
-    c840: ['816dfafc9a63a2dc802093dda1a49d757d0340cde55b57b607e66df9835e8894', '3e561f748e8701d14132154e40e8b548d2b8d59689ad65deafa3c22e698bd9b6'],
+    c700: ['25435a90d95d7c2399ef2796f03a9446ea27f563924e4fe310b6b9cc28ab4114', '80b5989427ea1e5cff9e1bacf145b056c53e734d1b68543490a33f7470286c8e'],
+    c840: ['a874ceaa14e1fe04d9a8377149ba158a8537a812c2a80e0c23b653e892ef47ac', '3e561f748e8701d14132154e40e8b548d2b8d59689ad65deafa3c22e698bd9b6'],
   }
   for (const [edition, [content, sites]] of Object.entries(pinned)) {
     const { inputs, ...rest } = JSON.parse(read(outputPath(edition)))
