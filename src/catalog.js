@@ -136,8 +136,8 @@ const earlyCityAnchors = {
     }),
     'basilica-di-san-marco': anchor('Contarini basilica of San Marco', 'Basilica contariniana di San Marco', 'structure', {
       text: {
-        en: 'The Contarini church, dedicated on 8 October 1094, was partly burned on 5 April 1106 and in use again within a few years. A doge was buried in its atrium in 1102, so its bare brick west narthex is drawn. Its domes were still low; the marble skin, the raised domes and the horses came later.',
-        it: 'La chiesa contariniana, dedicata l’8 ottobre 1094, bruciò in parte il 5 aprile 1106 e fu di nuovo in uso entro pochi anni. Un doge fu sepolto nel suo atrio nel 1102, perciò è disegnato il nartece occidentale in laterizio a vista. Le cupole erano ancora basse; il rivestimento marmoreo, le cupole rialzate e i cavalli vennero più tardi.',
+        en: 'The Contarini church, dedicated on 8 October 1094, was partly burned on 5 April 1106 and in use again within a few years. A doge was buried in its atrium in 1102, so the default reading draws its bare brick west narthex; the reading without it can be chosen below. Its domes were still low; the marble skin, the raised domes and the horses came later.',
+        it: 'La chiesa contariniana, dedicata l’8 ottobre 1094, bruciò in parte il 5 aprile 1106 e fu di nuovo in uso entro pochi anni. Un doge fu sepolto nel suo atrio nel 1102, perciò la lettura predefinita disegna il nartece occidentale in laterizio a vista; la lettura senza nartece si può scegliere qui sotto. Le cupole erano ancora basse; il rivestimento marmoreo, le cupole rialzate e i cavalli vennero più tardi.',
       },
     }),
   },

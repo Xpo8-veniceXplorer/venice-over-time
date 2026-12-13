@@ -140,7 +140,7 @@ test('the reader and the catalogue open every c. 1120 place, terrain cell and re
       const [entry] = placeForEra(era, id, locale).observations
       return [entry.url, ...(entry.citations ?? []).map(({ url }) => url)]
     }
-    for (const url of ['https://archive.org/details/rerumitalicarums121card', 'https://doi.org/10.4000/geomorphologie.9815']) assert.ok(cited('early-fusina').includes(url), url)
+    for (const url of ['https://archive.org/details/rerumitalicarums121card/page/227/mode/1up', 'https://doi.org/10.4000/geomorphologie.9815']) assert.ok(cited('early-fusina').includes(url), url)
     assert.deepEqual(cited('early-sant-ilario'), [
       'https://www.treccani.it/enciclopedia/espressioni-d-arte-i-principali-monumenti-architettonici_(Storia-di-Venezia)/',
       'https://archive.org/details/notiziestoriched00corn',

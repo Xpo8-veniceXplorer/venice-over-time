@@ -208,6 +208,10 @@ test('the market block keeps its one-storey stalls, and the Gradenigo front of 1
   })
   const fromRio = point => Math.abs((n[0] - w[0]) * (point[1] - w[1]) - (n[1] - w[1]) * (point[0] - w[0])) / distance(w, n)
   assert.ok(fromRio(centres[0]) <= spec.stallM.width / 2 + 0.6, `first stall ${fromRio(centres[0]).toFixed(2)} m from the rio's line`)
+  // No stall reaches past the rio's line: the row begins on it and keeps to the far side.
+  const side = point => Math.sign((n[0] - w[0]) * (centres.at(-1)[1] - w[1]) - (n[1] - w[1]) * (centres.at(-1)[0] - w[0])) *
+    ((n[0] - w[0]) * (point[1] - w[1]) - (n[1] - w[1]) * (point[0] - w[0])) / distance(w, n)
+  for (const stall of front) for (const corner of ringOf(stall)) assert.ok(side(corner) >= -0.1, `${stall.properties.id} ${(-side(corner)).toFixed(2)} m past the rio's line`)
   assert.ok(distance(centres[0], n) < distance(centres[0], w), 'beyond the north corner, towards the canal')
   assert.ok(fromRio(centres.at(-1)) > fromRio(centres[0]) + 20, 'the row runs away from the rio')
   // Each stall stands on land with its front to the Grand Canal, its front between half a metre and a metre and a half
@@ -229,6 +233,18 @@ test('the market block keeps its one-storey stalls, and the Gradenigo front of 1
       }
     }
     assert.ok(toWater >= spec.stallM.depth / 2 + 0.45 && toWater <= spec.stallM.depth / 2 + 1.5, `${stall.properties.id} ${toWater.toFixed(2)} m from the canal`)
+    // Every point of the stall's outline, not only its middle, keeps half a metre from the water.
+    const ring = ringOf(stall).slice(0, 4)
+    for (const [i, a] of ring.entries()) {
+      const b = ring[(i + 1) % 4]
+      for (let s = 0; s <= 1; s += 0.05) {
+        const p = [a[0] + (b[0] - a[0]) * s, a[1] + (b[1] - a[1]) * s]
+        for (let k = 0; k < 36; k++) {
+          const q = [p[0] + Math.cos(k * Math.PI / 18) * 0.45, p[1] + Math.sin(k * Math.PI / 18) * 0.45]
+          assert.ok(!wet(q), `${stall.properties.id} outline within 0.45 m of the canal`)
+        }
+      }
+    }
     // Nothing else stands between the stall and the water, nor on the water for 6 m before it: no house, landing, plot,
     // boat or ship.
     const across = [-outward[1], outward[0]]
