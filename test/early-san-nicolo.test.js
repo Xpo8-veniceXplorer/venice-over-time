@@ -51,7 +51,10 @@ test('San Nicolò is a selectable basilica on its own ground in both medieval sc
 })
 
 test('the c. 1120 card locates the probable kitchens and distinguishes the later extension', () => {
-  for (const [locale, location] of [['en', /South of the basilica.*east wing.*probably.*kitchens/], ['it', /A sud delle absidi.*ala orientale.*probabile.*cucine/]]) {
+  for (const [locale, location] of [
+    ['en', /South of the basilica.*east wing probably stood.*may have housed the kitchens.*garden from the north/],
+    ['it', /A sud delle absidi è probabile.*ala orientale.*Forse ospitava le cucine.*orto da nord/],
+  ]) {
     const card = earlyFeatureCard(sanNicoloId, 'c1120', undefined, locale)
     assert.match(card, location)
     assert.ok(card.includes('1496') && card.includes('Bernardello'))
