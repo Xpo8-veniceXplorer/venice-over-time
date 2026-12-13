@@ -133,7 +133,11 @@ test('gardens, the vineyard and pens stand on firm ground inside their nucleus, 
       }
     }
     const E = inputs[edition].data.parameters[edition]
-    for (const { id, polygon } of [...data.parameters.neverZones, ...(E.neverZones ?? [])]) sites.push([id, polygon.map(toLocal)])
+    // The shared zones without houses before 1000, less those an edition lets lapse (c. 1120).
+    const lapsed = E.lapsedZones?.ids ?? []
+    for (const { id, polygon } of [...data.parameters.neverZones.filter(({ id }) => !lapsed.includes(id)), ...(E.neverZones ?? [])]) {
+      sites.push([id, polygon.map(toLocal)])
+    }
     // At c. 1000 the discs of the lagoon model where no house stood before 1000, and at c. 1100 those of either date.
     const discs = (E.neverBefore1000 ? JSON.parse(read(E.neverBefore1000.file))[E.neverBefore1000.key] : [])
       .map(([id, centre, radius]) => ({ id, centre: toLocal(centre), radius }))
@@ -214,8 +218,9 @@ test('no salt pan is drawn before 958, and at c. 1000 the settlement counts the 
   assert.equal(W.saltPans.drawn, false)
   const years = Object.fromEntries(timeline('en').map(era => [era.id, era.year]))
   for (const edition of editions) {
-    // The c. 1000 terrain draws one complex at the edge of the Rialto group and three at Murano; c. 1100 keeps them.
-    if (edition === 'c1000' || edition === 'c1100') assert.equal(outputs[edition].summary.waterAndYards.saltPans, 4)
+    // The c. 1000 terrain draws one complex at the edge of the Rialto group and three at Murano; c. 1100 keeps them, and
+    // c. 1120 replaces the Luprio complex with that of 1106 in Castello.
+    if (['c1000', 'c1100', 'c1120'].includes(edition)) assert.equal(outputs[edition].summary.waterAndYards.saltPans, 4)
     else {
       assert.ok(years[edition] < W.saltPans.firstRecordYear, edition)
       assert.equal(outputs[edition].summary.waterAndYards.saltPans, 0)

@@ -3,7 +3,7 @@
 import { readFileSync } from 'node:fs'
 import { join, posix } from 'node:path'
 import { Marked } from 'marked'
-import { allPlaces, editions, placesForEra } from '../src/catalog.js'
+import { allPlaces, editions, placesForEra, withHistory } from '../src/catalog.js'
 import { detailedSiteIds, evidenceEditionIds, featureEvidence } from '../src/city-evidence.js'
 import { earlyCoverageRows } from '../src/early-editions.js'
 import { reviewStatus } from '../src/review-status.js'
@@ -19,6 +19,10 @@ export const indexFile = 'research/directory.json'
 export const sourcesFile = 'research/sources.csv'
 // The map's place panel reads this small file rather than the whole index or the evidence code behind it.
 export const placeFormsFile = 'research/place-forms.json'
+// Each place's dated history, which the research page lays on its timeline and the map's place card loads, one file a
+// place, when that place first opens. It stays out of the map's startup script and out of the detailed sites' evidence records.
+export const placeHistoryFile = id => `research/place-histories/${id}.json`
+const historiesData = 'research/data/place-histories.json'
 export const noteFile = path => 'research/note/' + path.replace(/^research\/notes\//, '').replace(/\.md$/, '').replace(/\//g, '--') + '.html'
 
 const attributes = ['position', 'footprint', 'height', 'roof', 'appearance', 'date']
@@ -73,7 +77,7 @@ export function renderNote(path, text) {
   return { html, headings: rendering.headings }
 }
 
-const placeRecord = place => {
+const placeRecord = (place, history = []) => {
   const observations = new Map()
   let era
   if (place.id.startsWith('early-')) {
@@ -86,7 +90,7 @@ const placeRecord = place => {
   return {
     id: place.id, name: place.name, aliases: place.aliases ?? [], district: place.district, era,
     coordinate: place.coordinate, coordinateSource: place.coordinateSource,
-    observations: [...observations.values()].sort((a, b) => a.year - b.year).map(item => ({
+    observations: withHistory([...observations.values()], history).map(item => ({
       year: item.year, dateLabel: item.dateLabel, title: item.title, text: item.text, source: item.source, url: item.url,
       citations: (item.citations ?? []).map(({ title, url }) => ({ title, url })),
     })),
@@ -128,6 +132,7 @@ export function buildIndex(root = repoRoot) {
   const files = researchFiles(root)
   const cited = citations(root, files.cited, inspectorLinks())
   const reviews = JSON.parse(readFileSync(join(root, 'research/data/city-reviews.json'), 'utf8'))
+  const histories = JSON.parse(readFileSync(join(root, historiesData), 'utf8'))
   const [english, italian] = [editions('en'), editions('it')]
   const areaNames = new Map(earlyCoverageRows.map(row => [row.areaId, row.name]))
   for (const [id, { label }] of Object.entries(islandAreas)) areaNames.set(id, label)
@@ -171,7 +176,7 @@ export function buildIndex(root = repoRoot) {
     notes, datasets, sources,
     sampledEaves: sampledEavesSummary(join(root, 'public'), root),
     gaps: directory.gaps.map(strip).sort((a, b) => (a.work?.priority ?? Infinity) - (b.work?.priority ?? Infinity) || a.id.localeCompare(b.id)),
-    places: allPlaces.map(placeRecord),
+    places: allPlaces.map(place => placeRecord(place, histories[place.id])),
   }
 }
 
@@ -196,6 +201,8 @@ export function researchAssets(root = repoRoot) {
     assets.set(noteFile(note.path), html)
   }
   assets.set(indexFile, JSON.stringify(index))
+  for (const [id, history] of Object.entries(JSON.parse(readFileSync(join(root, historiesData), 'utf8'))))
+    assets.set(placeHistoryFile(id), JSON.stringify(history))
   assets.set(placeFormsFile, JSON.stringify(Object.fromEntries(index.places.filter(place => place.forms.length).map(place => [place.id, place.forms]))))
   return assets
 }
@@ -216,7 +223,7 @@ export function researchPagePlugin() {
       })
       server.middlewares.use((req, res, next) => {
         const path = decodeURIComponent(req.url?.slice(1).split('?')[0] ?? '')
-        if (path !== indexFile && path !== sourcesFile && path !== placeFormsFile && !path.startsWith('research/note/')) return next()
+        if (path !== indexFile && path !== sourcesFile && path !== placeFormsFile && !path.startsWith('research/place-histories/') && !path.startsWith('research/note/')) return next()
         assets ??= researchAssets()
         if (!assets.has(path)) return next()
         res.setHeader('Content-Type', path.endsWith('.json') ? 'application/json' : path.endsWith('.csv') ? 'text/csv; charset=utf-8' : 'text/html; charset=utf-8')

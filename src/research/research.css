@@ -633,6 +633,8 @@ details.section > .list { margin-top: 12px; }
 .flag--end { left: auto; right: calc((1 - var(--at)) * 100%); padding: 0 8px 0 0; border-left: 0; border-right: 1.5px solid var(--accent); text-align: right; align-items: flex-end; }
 .flag--end::after { left: auto; right: -6px; }
 .flag b, .flag span { background: var(--bg); padding-right: 4px; position: relative; z-index: 1; }
+.axis__flags--compact { height: calc(var(--rows) * 24px + 34px); }
+.axis__flags--compact .flag { height: calc(28px + var(--row) * 24px); }
 .axis__ticks { position: relative; height: 30px; }
 .tick { position: absolute; top: 6px; left: calc(var(--at) * 100%); transform: translateX(-50%); font-size: .72rem; color: var(--ink-3); white-space: nowrap; }
 .tick--on { color: var(--accent); font-weight: 700; }

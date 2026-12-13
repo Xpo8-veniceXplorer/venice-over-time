@@ -18,7 +18,7 @@ test('a person at work opens their record, and the switch hides the people and k
   }).toPass()
   await expect(card).toContainText('Water carrier')
   await expect(card).toContainText('1500 / 1500-wells-9lpuhc')
-  await expect(card).toContainText('a sample of the people at work')
+  await expect(card).toContainText('Group sizes are illustrative')
   await expect(card.locator('div').filter({ hasText: 'Roof' }).locator('summary')).toHaveText('N · Not applicable')
   await expect(card.getByRole('link', { name: /Manente/ })).toBeVisible()
   await page.keyboard.press('Escape')
@@ -35,4 +35,30 @@ test('a person at work opens their record, and the switch hides the people and k
   await expect(toggle).toHaveAttribute('aria-pressed', 'false')
   await toggle.click()
   await expect(page).not.toHaveURL(/people=/)
+})
+
+test('distant people leave black dots on the Piazza until the layer is hidden', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.goto('/?view=3d&era=today&cam=12.33831,45.43418,16,40,0&people=hidden')
+  await expect(page.locator('#geography')).toHaveAttribute('aria-busy', 'false', { timeout: 30000 })
+  const blackPixels = async () => {
+    const image = await page.locator('#geography canvas').screenshot({
+      style: '#app { visibility: hidden } #geography canvas { visibility: visible }',
+    })
+    return page.evaluate(async encoded => {
+      const bitmap = await createImageBitmap(await (await fetch('data:image/png;base64,' + encoded)).blob())
+      const context = document.createElement('canvas').getContext('2d')
+      context.drawImage(bitmap, bitmap.width / 2 - 150, bitmap.height / 2 - 75, 300, 150, 0, 0, 300, 150)
+      bitmap.close()
+      const { data } = context.getImageData(0, 0, 300, 150)
+      let black = 0
+      for (let i = 0; i < data.length; i += 4) if (data[i] + data[i + 1] + data[i + 2] < 30) black++
+      return black
+    }, image.toString('base64'))
+  }
+  const empty = await blackPixels()
+  await page.locator('#people-toggle').click()
+  await expect.poll(blackPixels).toBeGreaterThan(empty + 100)
+  await page.locator('#people-toggle').click()
+  await expect.poll(blackPixels).toBeLessThan(empty + 20)
 })

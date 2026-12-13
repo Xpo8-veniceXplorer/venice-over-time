@@ -20,11 +20,11 @@ import { timelinePositions } from '../src/timeline.js'
 
 const packet = JSON.parse(readFileSync(new URL('../research/data/early-1000-1100.json', import.meta.url), 'utf8'))
 
+// c. 1100 comes after c. 1000 and before c. 1200, which editions added later may stand between.
 const between = (list, name) => {
   const at = list.indexOf('c1100')
-  assert.ok(at > 0, name)
-  assert.equal(list[at - 1], 'c1000', name)
-  if (list.includes('c1200')) assert.equal(list[at + 1], 'c1200', name)
+  assert.ok(list.indexOf('c1000') >= 0 && list.indexOf('c1000') < at, name)
+  if (list.includes('c1200')) assert.ok(at < list.indexOf('c1200'), name)
 }
 
 test('c. 1100 sits between c. 1000 and c. 1200 wherever the editions are listed', () => {

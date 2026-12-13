@@ -246,7 +246,8 @@ for (const id of editions) {
     const record = JSON.parse(readFileSync(boatRecordPath(id), 'utf8'))
     const placements = boats.map(boatPlacement)
     for (const [kind, count] of Object.entries(stats.routes)) if (kind.endsWith('Still')) assert.equal(count, 0, `${id}: ${kind}`)
-    // Each boat under way as the runtime moves and draws it, in local metres.
+    // Each boat under way as the runtime draws it, in local metres; the runtime's speed-up changes only when it reaches
+    // each place, not where it goes.
     const plans = new Map()
     const zones = record.underWay.zones ?? []
     const movers = placements.filter(({ rule }) => rule === 'under-way').map(({ id: boatId, type, coordinate, bearing, water }) => {

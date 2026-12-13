@@ -3,9 +3,9 @@ import './style.css'
 import { hasStoredSession } from './account-common.js'
 import { contact, suggestEditMail, suggestEditURL } from './contribute.js'
 import { copy } from './copy.js'
-import { allPlaces, editions, places, placeForEra, placesForEra, nearestObservation, normalized } from './catalog.js'
+import { allPlaces, centuryLabel, editions, places, placeForEra, placesForEra, nearestObservation, normalized, withHistory } from './catalog.js'
 import { escape as h, icon, illustration, placeIcon } from './markup.js'
-import { alternativeReading, churchReadings, defaultChurchReading, defaultSurveySplit, earlyBounds, editionView, hiddenSettlement, inscriptionReading, lidoMainlandAreaEditions, lidoMainlandOverview, northernLagoonOverview, readState, stateURL, torcelloHouseReading, waterLevels } from './state.js'
+import { alternativeReading, c1120Readings, churchReadings, defaultChurchReading, defaultSurveySplit, earlyBounds, editionView, hiddenSettlement, inscriptionReading, lidoMainlandAreaEditions, lidoMainlandOverview, northernLagoonOverview, readState, stateURL, torcelloHouseReading, waterLevels } from './state.js'
 import { hasPeople, showPeople } from './people-switch.js'
 import { reconstructionNotes } from './reconstruction-notes.js'
 import { roofTerraceNotes } from './roof-terrace-notes.js'
@@ -66,6 +66,20 @@ function loadPlaceForms() {
     .then(() => renderStory())
   return placeFormsLoad
 }
+// Each place's dated history, one file a place built with the research directory, loads when the place first opens and
+// redraws its card on arrival. A place without a history, or a failed request, gets an empty one.
+/** @type {Map<string, any[] | undefined>} */
+const placeHistories = new Map()
+function loadPlaceHistory(id) {
+  placeHistories.set(id, undefined)
+  fetch(releasePath(`/research/place-histories/${id}.json`))
+    .then(response => response.ok ? response.json() : [])
+    .catch(() => [])
+    .then(history => {
+      placeHistories.set(id, Array.isArray(history) ? history : [])
+      if (findPlace()?.id === id) renderStory()
+    })
+}
 // The city inspector, its evidence cards and their dependencies load on first use.
 let inspector, inspectorLoad
 function loadInspector() {
@@ -120,9 +134,9 @@ try {
 // A link that sets a reading, sea level, terrain reference or hidden conjectural houses other than the default opens Evidence and readings,
 // on load and on Back or Forward. Early links always carry the sea level and reading, so their presence alone does not.
 // Opening or closing it holds across editions.
-const setsReading = ({ water, reading, inscription, arcades, houses, settlement, terrainReference }) =>
+const setsReading = ({ water, reading, inscription, arcades, houses, narthex, fosca, settlement, terrainReference }) =>
   water !== 'working' || reading !== defaultChurchReading || inscription !== inscriptionReading('') ||
-  Boolean(arcades || houses || settlement || terrainReference)
+  Boolean(arcades || houses || narthex || fosca || settlement || terrainReference)
 let readingsOpen = setsReading(state)
 const heading = () => Math.round(((state.camera.bearing % 360) + 360) % 360)
 function cameraReadout() {
@@ -202,10 +216,27 @@ function placeList() {
       .join('') || '<p>' + t.empty + '</p>'
 }
 function citations(observation) {
-  const sources = [{ url: observation.url, title: observation.source },
+  const sources = [{ url: observation.url, title: locale === 'it' ? observation.sourceIt ?? observation.source : observation.source },
     ...(observation.citations ?? []).map(source => ({ url: source.url, title: source.title[locale] }))]
   return sources.map(({ url, title }) =>
     `<a class="citation" href="${h(url)}" target="_blank" rel="noopener">${icon('book')}<span>${h(title)}</span><span aria-hidden="true">↗</span></a>`)
+}
+// A place's dated entries under century headings. Each opens to its picture, account and sources and the basis of its
+// date. The entry the card leads with is marked, and the entries a reader opened (`opened`, by year) stay open.
+function acrossTime(place, timeline, current, opened) {
+  let century = ''
+  return `<section class="across" data-place="${h(place.id)}"><h3>${t.across}</h3>${timeline.map(o => {
+    const heading = centuryLabel(o.year, locale)
+    const head = heading === century ? '' : `<h4>${h(century = heading)}</h4>`
+    const grade = o.grade ? `<i class="grade-${h(o.grade.toLowerCase())}" title="${h(t.dateBasis[o.basis])}">${h(o.grade)}</i>` : ''
+    const basis = o.grade ? `<p class="date-basis"><b>${h(t.dateGrade)} ${h(o.grade)}</b> · ${h(t.dateBasis[o.basis])}${o.pending ? `. ${h(t.datePending)} ${h(o.pending[locale])}` : ''}</p>` : ''
+    return `${head}<details data-year="${o.year}"${o === current ? ' class="current"' : ''}${opened.has(String(o.year)) ? ' open' : ''}><summary><b>${h(o.dateLabel?.[locale] ?? o.year)}</b><span>${h(o.title[locale])}</span>${grade}</summary>${historyPicture(o.picture)}<p>${h(o.text[locale])}</p>${citations(o).join('')}${basis}</details>`
+  }).join('')}</section>`
+}
+// A dated picture of the place, served with the build, with its caption and its credit linked to its Commons page.
+function historyPicture(picture) {
+  if (!picture?.src) return ''
+  return `<figure class="history-picture"><img src="${h(releasePath('/' + picture.src))}" width="${picture.width}" height="${picture.height}" alt="${h(picture.caption[locale])}" loading="lazy" decoding="async"><figcaption>${h(picture.caption[locale])} <a href="${h(picture.page)}" target="_blank" rel="noopener">${h(picture.attribution)}</a></figcaption></figure>`
 }
 // Every place card ends with the way to correct it: a pre-filled GitHub issue that links the current view,
 // or the same as an email. record() keeps both links in step with the camera and divider.
@@ -232,8 +263,19 @@ function renderStory() {
   if (shown) readingsOpen = Boolean(shown.open)
   const p = findPlace(),
     era = findEra()
+  // The entries a reader opened stay open while the card redraws for the same place, as it does when each file arrives.
+  const across = /** @type {HTMLElement | null} */ ($('story').querySelector('.across[data-place]'))
+  const opened = new Set(p && across?.dataset.place === p.id ? [...across.querySelectorAll('details[open]')].map(item => /** @type {HTMLElement} */ (item).dataset.year) : [])
   const area = state.area ? earlyCoverageRows.find(row => row.eraId === era.id && row.areaId === state.area) : undefined
-  const closest = p && nearestObservation(p, era.year)
+  // A place's card lists its own dated entries with its history once that has loaded. At an early date the place shows
+  // only that edition's entry, so the list takes the place's entries from the catalogue. At dates from 1500 the card
+  // leads with the entry nearest the edition.
+  if (p && !placeHistories.has(p.id)) loadPlaceHistory(p.id)
+  const own = p && era.mode === 'early' ? allPlaces.find(place => place.id === p.id)?.observations ?? p.observations : p?.observations
+  const timeline = p ? withHistory(own, placeHistories.get(p.id)) : []
+  const closest = p && nearestObservation(era.mode === 'early' ? p : { observations: timeline }, era.year)
+  // The headline keeps a card entry's own short text; its long account opens in the list below.
+  const lead = p && (p.observations.find(item => item.year === closest.year) ?? closest)
   const title = state.terrainReference ? t.early.terrainReference : area?.name[locale] ?? p.name
   const context = state.terrainReference || area ? era.label : p.district
   $('peek').innerHTML =
@@ -241,7 +283,8 @@ function renderStory() {
   const header = `<header><p>${h(context)}</p><h2>${h(title)}</h2><button class="detail-hide" data-detail-hide aria-label="${h(t.hideDetails)}" title="${h(t.hideDetails)}">${icon('cu')}</button></header>`
   if (era.mode === 'early') {
     $('story').innerHTML = header + (earlyReader
-      ? earlyReader.earlyStory(era, p, closest, state, locale, terrainLink(), area) + (p ? fixSection() : '')
+      ? earlyReader.earlyStory(era, p, closest, state, locale, terrainLink(), area) +
+        (p ? (timeline.length > 1 ? acrossTime(p, timeline, undefined, opened) : '') + fixSection() : '')
       : earlyReader === null ? earlyReaderFallback() : '')
     keepReadings()
     if (!earlyReaderLoad) loadEarlyReader().then(() => {
@@ -288,16 +331,16 @@ function renderStory() {
     <p class="grade-legend">${gradeLegend(locale)}</p></section>` : ''
   // The dated observation and its first source lead, then the actions. Its further sources, and the reconstruction's
   // notes and alternative views, wait in Evidence and readings.
-  const [source, ...moreSources] = citations(closest)
+  const [source, ...moreSources] = citations(lead)
   const readings = (moreSources.length ? `<section class="model-note"><h3>${h(t.otherSources)}</h3><div>${moreSources.join('')}</div></section>` : '') +
     (model ? `${rialto}<section class="model-note"><h3>${t.modelNotes}</h3><p>${h(model.place)}</p><a href="${h(model.url)}" target="_blank" rel="noopener">${h(model.credit)}</a>
       <div class="how-sure"><h4>${h(t.howSure)}</h4><p>${h(t.howSureNote)}</p><p class="grade-legend">${gradeLegend(locale)}</p></div></section>${camerlenghi}` : '')
   $('story').innerHTML =
-    header + `<section class="story-card">${hero}<div class="story-copy"><p class="evidence"><span>${h(closest.dateLabel?.[locale] ?? closest.year)}</span>${exact ? t.evidence : t.nearest}</p>
-    <h3>${h(closest.title[locale])}</h3><p>${h(closest.text[locale])}</p>${source}</div></section>${formCard}
+    header + `<section class="story-card">${hero}<div class="story-copy"><p class="evidence"><span>${h(lead.dateLabel?.[locale] ?? lead.year)}</span>${exact ? t.evidence : t.nearest}</p>
+    <h3>${h(lead.title[locale])}</h3><p>${h(lead.text[locale])}</p>${source}</div></section>${formCard}
     ${model ? `<div class="model-actions story-actions">${mouthView}${rialtoView ? `<button class="notes" data-approach="${h(rialtoView.approach)}">${h(rialtoView.label[locale])}</button>` : ''}<button class="notes" data-review>${h(rt.title)}</button><button class="notes" data-source>${icon('book')}${t.openSource}</button>${era.id === 'today' ? '' : `<button class="notes" data-compare-today>${icon('swap')}${t.compareToday}</button>`}</div>` : ''}
     ${readings ? `<details class="readings"><summary>${h(t.readings)}</summary>${readings}</details>` : ''}
-    <section class="across"><h3>${t.across}</h3>${p.observations.map((o) => `<details><summary><b>${h(o.dateLabel?.[locale] ?? o.year)}</b><span>${h(o.title[locale])}</span></summary><p>${h(o.text[locale])}</p>${citations(o).join('')}</details>`).join('')}</section>
+    ${acrossTime(p, timeline, closest, opened)}
     <p class="research-place">${researchLink('place', { place: p.id }, locale)}${form ? researchLink('trail', { place: p.id, view: 'trail', era: era.id }, locale) : ''}</p>
     <button class="notes" data-info>${icon('info')}${t.notes}</button>${fixSection()}`
   keepReadings()
@@ -443,7 +486,7 @@ async function renderMap() {
       const early = era.mode === 'early' || state.terrainReference
       const legacyCity = city && !early
       const todaySplit = city && state.todaySplit && era.id !== 'today'
-      const earlyDetails = city && !state.terrainReference && ['421', 'c540', 'c700', 'c840', 'c1000', 'c1100', 'c1200', 'c1346'].includes(era.id)
+      const earlyDetails = city && !state.terrainReference && ['421', 'c540', 'c700', 'c840', 'c1000', 'c1100', 'c1120', 'c1200', 'c1346'].includes(era.id)
       if (!geography || (early && !earlyRenderer) || ((legacyCity || todaySplit) && !reconstruction) ||
           (earlyDetails && !earlyReconstruction)) {
         if (city) host.setAttribute('data-scene-loading', '')
@@ -802,6 +845,8 @@ document.addEventListener('change', (event) => {
   if (field.matches('[data-early-water]')) state.water = waterLevels.find(level => level === field.value) ?? state.water
   else if (field.matches('[data-arcade-reading]')) state.arcades = field.value === arcadeReading ? arcadeReading : ''
   else if (field.matches('[data-torcello-houses]')) state.houses = field.value === torcelloHouseReading ? torcelloHouseReading : ''
+  else if (field.matches('[data-c1120-narthex]')) state.narthex = field.value === c1120Readings.narthex.value ? field.value : ''
+  else if (field.matches('[data-c1120-fosca]')) state.fosca = field.value === c1120Readings.fosca.value ? field.value : ''
   else if (field.matches('[data-early-settlement]')) state.settlement = field.value === hiddenSettlement ? hiddenSettlement : ''
   else if (field.matches('[data-early-reading]')) state.reading = churchReadings.find(reading => reading === field.value) ?? state.reading
   else if (field.matches('[data-early-inscription]')) state.inscription = inscriptionReading(field.value)
@@ -1304,7 +1349,8 @@ window.addEventListener('popstate', () => {
     (state.era !== bovolo.edition || state.view !== '3d')
   const sampleOutOfView = infoControl.querySelector('[data-santa-croce-sample]') &&
     (previous.building !== state.building || previous.era !== state.era || previous.view !== state.view)
-  if (infoControl.open && (previous.terrainReference !== state.terrainReference || previous.arcades !== state.arcades || previous.houses !== state.houses || bovoloOutOfView || sampleOutOfView ||
+  if (infoControl.open && (previous.terrainReference !== state.terrainReference || previous.arcades !== state.arcades || previous.houses !== state.houses ||
+      previous.narthex !== state.narthex || previous.fosca !== state.fosca || bovoloOutOfView || sampleOutOfView ||
       (traceDialog && (previous.era !== state.era || previous.trace !== state.trace)))) infoControl.close()
   restoreTrace()
   // A restored entry that sets a reading shows it, as the link does on load.

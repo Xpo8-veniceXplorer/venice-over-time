@@ -1,6 +1,7 @@
-// The lagoon terrain of every early edition. research/data/early-lagoon/build.py writes c. 1100 to a file of its own,
-// so adding it left geometry.json, which the settlement outputs of the earlier editions hash, as it was.
+// The lagoon terrain of every early edition. research/data/early-lagoon/build.py writes c. 1100 and c. 1120 to files of
+// their own, so adding them left geometry.json, which the settlement outputs of the earlier editions hash, as it was.
 import model from '../research/data/early-lagoon/geometry.json' with { type: 'json' }
 import model1100 from '../research/data/early-lagoon/geometry-c1100.json' with { type: 'json' }
+import model1120 from '../research/data/early-lagoon/geometry-c1120.json' with { type: 'json' }
 
-export const lagoonModel = { bounds: model.bounds, editions: { ...model.editions, ...model1100.editions } }
+export const lagoonModel = { bounds: model.bounds, editions: { ...model.editions, ...model1100.editions, ...model1120.editions } }

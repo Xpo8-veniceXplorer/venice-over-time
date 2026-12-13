@@ -3,7 +3,7 @@ import 'maplibre-gl/dist/maplibre-gl.css'
 import { calleOrbiWallId, formentiSouthWallId, parcel2091WallId } from './domestic-facades.js'
 import { measureOrbit } from './orbit-benchmark.js'
 import { siteAtPoint } from './relief-pick.js'
-import { insideFootprint, settlementEditions } from './state.js'
+import { alternativeReading, insideFootprint, settlementEditions } from './state.js'
 import { modernStyle } from './modern.js'
 import { frameCamera, insideBounds, insideModel, lagoonBounds, lagoonMinZoom, lagoonReferenceStyle } from './lagoon-coverage.js'
 import { addDistrictTraces } from './district-tracings.js'
@@ -125,6 +125,10 @@ export function mountMap(
   let reading = state.reading
   let arcades = state.arcades
   let houses = state.houses
+  let narthex = state.narthex
+  let fosca = state.fosca
+  // The one alternative reading the site packets take for the edition shown (state.js).
+  const alternative = () => alternativeReading(current.id, { arcades, houses, narthex, fosca })
   let settlement = state.settlement
   let terrainReference = state.terrainReference
   let selected = state.place
@@ -146,7 +150,7 @@ export function mountMap(
   const earlyGrade = () => evidenceAttributes.includes(inspection) ? inspection : ''
   const style = () => {
     if (renderers.earlyStyle) return renderers.earlyStyle(current.id, {
-      water, reading, arcades: current.id === 'c540' ? houses : arcades, terrainReference, flat: view !== '3d', grade: earlyGrade(),
+      water, reading, arcades: alternative(), terrainReference, flat: view !== '3d', grade: earlyGrade(),
       settlement,
     })
     if (!city) return view === 'historic' ? historicalStyle(current) : modernStyle({ lagoon: true })
@@ -241,7 +245,7 @@ export function mountMap(
             eraId: current.id,
             grade: early ? earlyGrade() : inspection,
             reading,
-            arcades: current.id === 'c540' ? houses : arcades,
+            arcades: alternative(),
             water,
             settlement,
             onBusy(busy) {
@@ -765,6 +769,7 @@ export function mountMap(
       const earlyOptionsChanged = early && (
         water !== next.water || reading !== next.reading || terrainReference !== next.terrainReference ||
         (nextEra.id === 'c1200' && arcades !== next.arcades) || (nextEra.id === 'c540' && houses !== next.houses) ||
+        (nextEra.id === 'c1120' && (narthex !== next.narthex || fosca !== next.fosca)) ||
         (settlementEditions.includes(nextEra.id) && settlement !== next.settlement)
       )
       const splitChanged = todaySplit !== next.todaySplit
@@ -773,6 +778,8 @@ export function mountMap(
       reading = next.reading
       arcades = next.arcades
       houses = next.houses
+      narthex = next.narthex
+      fosca = next.fosca
       settlement = next.settlement
       terrainReference = next.terrainReference
       building = next.building

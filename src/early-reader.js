@@ -13,7 +13,7 @@ import { earlySiteFeatures, earlySiteRecord, torcelloHouses } from './early-site
 import { appearanceFieldsFor, appearanceFor } from './period-materials.js'
 import { arcadeReading, arcadeRecord, arcadeView, farsetti, loredan, timberHouse } from './grand-canal-arcades.js'
 import { donatoBlocksId, donatoEras, donatoId, donatoPavement } from './murano-donato.js'
-import { alternativeReading, churchReadings, inscriptionReading, settlementEditions, torcelloHouseReading, torcelloInscription as torcello } from './state.js'
+import { alternativeReading, c1120Readings, churchReadings, inscriptionReading, settlementEditions, torcelloHouseReading, torcelloInscription as torcello } from './state.js'
 import ducal from '../research/data/early-ducal.json' with { type: 'json' }
 import north from '../research/data/early-north.json' with { type: 'json' }
 import pact from '../research/data/early-pact.json' with { type: 'json' }
@@ -46,6 +46,7 @@ const northernPlaceRecords = {
     c840: torcello.featureId,
     c1000: torcello.featureId,
     c1100: 'torcello-cathedral-orseolo',
+    c1120: 'torcello-cathedral-orseolo',
     c1200: 'torcello-cathedral-orseolo',
     c1346: 'torcello-cathedral-orseolo',
   },
@@ -149,6 +150,55 @@ function arcadeControls(state, locale) {
       ${state.arcades === arcadeReading ? `<button class="notes" data-review-feature="${loredan}">Ca’ Loredan</button>` : ''}
       <button class="notes" data-review-feature="${timberHouse}">${it ? 'Casa in legno' : 'Timber house'}</button>
     </div>
+  </section>`
+}
+
+// c. 1120's two contested readings, each switched where its site stands (state.js, c1120Readings), with the sources
+// of each reading from the site's record.
+const c1120ReadingText = {
+  narthex: {
+    heading: { en: 'The west narthex of San Marco', it: 'Il nartece occidentale di San Marco' },
+    note: {
+      en: 'Dandolo, writing in the 14th century, has Doge Vitale Michiel buried “in atrio ducalis capele” in 1102, and Lorenzoni thinks the Contarini church probably had its atrium on the façade side; the Procuratoria keeps façade remains of the 11th or early 12th century. By default the scene draws the west narthex of c. 1200 in bare brick (date C). The other reading leaves it out, as at c. 1100: no record before 1102 names the atrium, and Dandolo’s chronicle is later.',
+      it: 'Dandolo, che scrive nel XIV secolo, fa seppellire il doge Vitale Michiel “in atrio ducalis capele” nel 1102, e Lorenzoni ritiene che la chiesa contariniana avesse probabilmente l’atrio sul lato della facciata; la Procuratoria conserva resti della facciata dell’XI o del primo XII secolo. Per impostazione la scena disegna il nartece occidentale del 1200 circa in laterizio a vista (data C). L’altra lettura lo omette, come nel 1100 circa: nessuna fonte anteriore al 1102 nomina l’atrio, e la cronaca di Dandolo è più tarda.',
+    },
+    shown: { en: 'West narthex (Dandolo, Lorenzoni)', it: 'Nartece occidentale (Dandolo, Lorenzoni)' },
+    other: { en: 'Without the narthex, as at c. 1100', it: 'Senza nartece, come nel 1100 circa' },
+    record: { en: 'West narthex', it: 'Nartece occidentale' },
+    sources: ['dandolo-pastorello', 'lorenzoni-1992', 'procuratoria-facade'],
+  },
+  fosca: {
+    heading: { en: 'The date of Santa Fosca at Torcello', it: 'La datazione di Santa Fosca a Torcello' },
+    note: {
+      en: 'Lorenzoni places the martyrium of Santa Fosca in the Orseolo works of the first half of the 11th century, before the Contarini San Marco, against its traditional 12th-century date, which no source read in the atlas supports. By default the scene follows Lorenzoni and draws it at c. 1120 (date C). The other reading follows the traditional date and leaves it out.',
+      it: 'Lorenzoni colloca il martyrium di Santa Fosca nei lavori orseoliani della prima metà dell’XI secolo, prima del San Marco contariniano, contro la tradizionale datazione al XII secolo, che nessuna fonte letta nell’atlante sostiene. Per impostazione la scena segue Lorenzoni e la disegna intorno al 1120 (data C). L’altra lettura segue la datazione tradizionale e la omette.',
+    },
+    shown: { en: 'In the Orseolo works (Lorenzoni)', it: 'Nei lavori orseoliani (Lorenzoni)' },
+    other: { en: 'Traditional 12th-century date: left out', it: 'Datazione tradizionale al XII secolo: omessa' },
+    record: { en: 'Santa Fosca', it: 'Santa Fosca' },
+    sources: ['lorenzoni-1992', 'lorenzoni-2000-venezia'],
+  },
+}
+
+/** The switch for one of c. 1120's readings. @param {'narthex' | 'fosca'} key */
+function c1120ReadingControls(key, state, locale) {
+  const text = c1120ReadingText[key]
+  const { value, site } = c1120Readings[key]
+  const it = locale === 'it'
+  const { sources } = earlySiteRecord(site, 'c1120')
+  return `<section class="model-note" aria-labelledby="c1120-${key}-heading">
+    <h3 id="c1120-${key}-heading">${h(text.heading[locale])}</h3>
+    <p>${h(text.note[locale])}</p>
+    <div class="early-controls">
+      <label>${it ? 'Lettura del 1120 circa' : 'c. 1120 reading'}
+        <select id="c1120-${key}" data-c1120-${key}>
+          ${option('', text.shown[locale], state[key])}
+          ${option(value, text.other[locale], state[key])}
+        </select>
+      </label>
+    </div>
+    ${text.sources.map(id => storyCitation(sources[id].url, sources[id].title)).join('')}
+    ${state[key] ? '' : `<div class="model-actions"><button class="notes" data-review-feature="${site}">${h(text.record[locale])}</button></div>`}
   </section>`
 }
 
@@ -328,7 +378,9 @@ export function earlyStory(era, place, observation, state, locale, terrainHref, 
     ${readings(earlyControls(era, state, locale), locale)}`
   const rt = reviewWords(locale)
   const arcades = era.id === 'c1200' && place?.id === 'ponte-di-rialto' ? arcadeControls(state, locale)
-    : era.id === 'c540' && place?.id === 'early-torcello' ? torcelloHouseControls(state, locale) : ''
+    : era.id === 'c540' && place?.id === 'early-torcello' ? torcelloHouseControls(state, locale)
+      : era.id === 'c1120' && place?.id === 'basilica-di-san-marco' ? c1120ReadingControls('narthex', state, locale)
+        : era.id === 'c1120' && place?.id === 'early-torcello' ? c1120ReadingControls('fosca', state, locale) : ''
   if (area) return `<section class="story-card"><div class="story-copy">
     <p class="evidence"><span>${h(era.label)}</span>${h(t.early.landscape)}</p>
     ${brief(area.gaps.map(note => note[locale]), locale)}
@@ -357,7 +409,7 @@ export function earlyStory(era, place, observation, state, locale, terrainHref, 
     ? `<button class="notes" data-review-feature="${donatoId}">${locale === 'it' ? 'Scheda dell’abside e del pavimento' : 'Apse and pavement record'}</button>` : ''
   // The observation's first source stays on the card. Its further sources wait in Evidence and readings.
   const note = `<h3>${h(observation.title[locale])}</h3>${brief([observation.text[locale]], locale)}
-    ${storyCitation(observation.url, observation.source)}
+    ${storyCitation(observation.url, locale === 'it' ? observation.sourceIt ?? observation.source : observation.source)}
     ${record ? `<button class="notes" data-review-feature="${h(record.properties.id)}">${h(rt.record)}</button>` : ''}
     ${donatoCard}${donatoView}`
   const sources = `${(observation.citations ?? []).map(source => storyCitation(source.url, source.title[locale])).join('')}
@@ -612,7 +664,8 @@ const settlementWords = {
       `eaves at ${eaves} m, ${roof} roof at ${pitch}°, walls of ${wall}.`,
     landingNote: 'A plank landing on posts in front of its house, for the household’s boats, afloat or drawn up beside it.',
     high: 'Hidden in the high-water scenario, where the terrain model shows marsh under it.',
-    count: (g, n) => g.stalls_target ? `${g.stalls} of ${g.stalls_target} timber stalls drawn in rows in the market block of ${n(g.extent_ha)} ha, ` +
+    count: (g, n) => g.on_bank ? `${g.stalls} of ${g.stalls_target} timber stalls drawn side by side in one row on the canal bank, facing the water.` :
+      g.stalls_target ? `${g.stalls} of ${g.stalls_target} timber stalls drawn in rows in the market block of ${n(g.extent_ha)} ha, ` +
       `${n(g.roofed_share_pct)}% of it roofed; the rest is open market ground.` :
       !g.households_target ? `${g.buildings} of ${g.buildings_target} work ${g.buildings_target === 1 ? 'hut' : 'huts'} drawn beside ` +
       `the dated reclamation patch, on ${n(g.extent_ha)} ha of firm ground (target ${n(g.extent_target_ha)} ha).` :
@@ -688,7 +741,8 @@ const settlementWords = {
       `gronda a ${eaves} m, tetto in ${roof} a ${pitch}°, pareti di ${wall}.`,
     landingNote: 'Un approdo di tavole su pali davanti alla sua casa, per le barche della famiglia, in acqua o tirate in secco accanto.',
     high: 'Nascosto nello scenario di acqua alta, in cui il modello del terreno vi mostra una barena.',
-    count: (g, n) => g.stalls_target ? `Disegnate ${g.stalls} bancarelle lignee su ${g.stalls_target}, in file nell’isolato del mercato di ${n(g.extent_ha)} ha, ` +
+    count: (g, n) => g.on_bank ? `Disegnate ${g.stalls} bancarelle lignee su ${g.stalls_target}, affiancate in una sola fila sulla riva del canale, rivolte verso l’acqua.` :
+      g.stalls_target ? `Disegnate ${g.stalls} bancarelle lignee su ${g.stalls_target}, in file nell’isolato del mercato di ${n(g.extent_ha)} ha, ` +
       `coperto per il ${n(g.roofed_share_pct)}%; il resto è terreno aperto da mercato.` :
       !g.households_target ? `Disegnate ${g.buildings} capanne da lavoro su ${g.buildings_target} accanto all’area di ` +
       `bonifica datata, su ${n(g.extent_ha)} ha di terreno solido (obiettivo ${n(g.extent_target_ha)} ha).` :

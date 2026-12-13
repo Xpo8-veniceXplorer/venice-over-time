@@ -105,6 +105,34 @@
         "it": "Gaetano Zompini, Le arti che vanno per via nella città di Venezia, 1753, National Gallery of Art"
       },
       "url": "https://www.nga.gov/artworks/76619-le-arti-che-vanno-nella-citta-di-venezia"
+    },
+    "palazzo-muve": {
+      "title": {
+        "en": "MUVE, guide to the Doge’s Palace and the Piazzetta",
+        "it": "MUVE, guida al Palazzo Ducale e alla Piazzetta"
+      },
+      "url": "https://palazzoducale.visitmuve.it/wp-content/uploads/sites/2/2025/07/Guida-Ducale-ENG.pdf"
+    },
+    "piazza": {
+      "title": {
+        "en": "OpenStreetMap, Piazza San Marco",
+        "it": "OpenStreetMap, Piazza San Marco"
+      },
+      "url": "https://www.openstreetmap.org/way/172349507"
+    },
+    "vpc-placements": {
+      "title": {
+        "en": "Venice Project Center, VPC_Cartography tracings of the de’ Barbari view, pinned",
+        "it": "Venice Project Center, tracciati VPC_Cartography della veduta di de’ Barbari, versione fissata"
+      },
+      "url": "https://raw.githubusercontent.com/veniceprojectcenter/VPC_Cartography/319cba7b883454ee3f07c32db59cd1264f27d479/data/placements.csv"
+    },
+    "osm": {
+      "title": {
+        "en": "OpenStreetMap contributors, present-day crossings and campi",
+        "it": "Contributori di OpenStreetMap, attraversamenti e campi odierni"
+      },
+      "url": "https://www.openstreetmap.org/copyright"
     }
   },
   "activities": {
@@ -486,16 +514,91 @@
           ]
         }
       }
+    },
+    "pedestrian": {
+      "name": {
+        "en": "pedestrian",
+        "it": "pedone"
+      },
+      "description": {
+        "en": "A person walking or pausing in a public space. The route and the size of the crowd are illustrative.",
+        "it": "Una persona cammina o si ferma in uno spazio pubblico. Il percorso e la dimensione della folla sono indicativi."
+      },
+      "years": [
+        1729,
+        1729
+      ],
+      "form": {
+        "pose": "walk",
+        "dressTones": [
+          "#e2d8c6",
+          "#774036",
+          "#405367"
+        ],
+        "heightM": 1.66,
+        "dress": "hose",
+        "coatShare": 0.25,
+        "colours": {
+          "skin": "#b98463",
+          "hair": "#3a2b20",
+          "top": "#7d4b33",
+          "bottom": "#4c4a5a"
+        }
+      },
+      "grades": {
+        "footprint": {
+          "grade": "C",
+          "reason": {
+            "en": "The model allows space for a stride and swinging arms. The market record gives no measurement of a pedestrian.",
+            "it": "Il modello riserva lo spazio per il passo e il movimento delle braccia. La fonte sul mercato non dà le misure di un pedone."
+          },
+          "sourceIds": [
+            "rialto-market"
+          ]
+        },
+        "height": {
+          "grade": "C",
+          "reason": {
+            "en": "About 1.66 m for a man. No stature of Venetians of this date has been read. The figure lies between the medieval mean of central Italy, 166.9 cm for men (Giannecchini and Moggi-Cecchi 2008), and the 162.4 cm of Italian conscripts born in 1854 (Arcaleni 2006). C.",
+            "it": "Circa 1,66 m per un uomo. Nessuna statura di veneziani di questa data è stata letta. Il valore sta tra la media medievale dell’Italia centrale, 166,9 cm per gli uomini (Giannecchini e Moggi-Cecchi 2008), e i 162,4 cm dei coscritti italiani nati nel 1854 (Arcaleni 2006). C."
+          },
+          "sourceIds": [
+            "stature-medieval",
+            "stature-conscripts"
+          ]
+        },
+        "appearance": {
+          "grade": "C",
+          "reason": {
+            "en": "Working dress follows Zompini’s etchings of the street trades, 1753, and Grevembroch’s watercolours of Venetian dress of about the same years, among them the porters. Both are some 25 years later than the edition, so the colours are illustrative. C.",
+            "it": "L’abito da lavoro segue le acqueforti dei mestieri di strada di Zompini, 1753, e gli acquerelli di Grevembroch sugli abiti veneziani degli stessi anni, tra cui i facchini. Entrambi sono di circa 25 anni posteriori all’edizione, perciò i colori sono indicativi. C."
+          },
+          "sourceIds": [
+            "zompini",
+            "grevembroch"
+          ]
+        },
+        "date": {
+          "grade": "C",
+          "reason": {
+            "en": "A working market implies people coming and going at this date. The model infers their presence and makes no claim about any individual.",
+            "it": "Un mercato attivo implica un via vai di persone a questa data. Il modello ne deduce la presenza senza identificare singole persone."
+          },
+          "sourceIds": [
+            "rialto-market"
+          ]
+        }
+      }
     }
   },
   "rules": {
     "wells": {
       "anchors": "wellheads",
-      "radiusM": 6,
+      "radiusM": 9,
       "count": [
-        0,
-        1.25,
-        2
+        1,
+        4.5,
+        6
       ],
       "mix": {
         "water-carrier": 1
@@ -508,8 +611,8 @@
       "position": {
         "grade": "C",
         "reason": {
-          "en": "Beside a wellhead the edition draws, one or two at a well, because water was drawn from the public cistern wells and carried from them. How many stood at a well at any moment is not recorded, so the count is a working sample. C.",
-          "it": "Accanto a una vera che l’edizione disegna, una o due a pozzo, perché l’acqua si attingeva dai pozzi pubblici a cisterna e da lì si portava. Quante persone stessero a un pozzo in un dato momento non è registrato, perciò il numero è un campione indicativo. C."
+          "en": "Beside a wellhead the edition draws, in a small group, because water was drawn from the public cistern wells and carried from them. How many stood at a well at any moment is not recorded, so the count is a working sample. C.",
+          "it": "Accanto a una vera che l’edizione disegna, in un piccolo gruppo, perché l’acqua si attingeva dai pozzi pubblici a cisterna e da lì si portava. Quante persone stessero a un pozzo in un dato momento non è registrato, perciò il numero è un campione indicativo. C."
         },
         "sourceIds": [
           "pozzo-venezia",
@@ -558,9 +661,9 @@
         }
       ],
       "count": [
-        1,
-        2.5,
-        4
+        3,
+        10.5,
+        14
       ],
       "mix": {
         "porter": 1
@@ -594,9 +697,9 @@
         }
       ],
       "count": [
-        1,
-        2.5,
-        4
+        5,
+        12.5,
+        18
       ],
       "mix": {
         "porter": 1
@@ -630,9 +733,9 @@
         }
       ],
       "count": [
-        2,
-        4,
-        6
+        6,
+        17,
+        24
       ],
       "mix": {
         "vegetable-seller": 1
@@ -666,9 +769,9 @@
         }
       ],
       "count": [
-        2,
-        4,
-        6
+        6,
+        17,
+        24
       ],
       "mix": {
         "fishmonger": 1
@@ -715,9 +818,9 @@
         }
       ],
       "count": [
-        2,
-        3.5,
-        5
+        3,
+        10,
+        15
       ],
       "mix": {
         "mason": 1
@@ -733,6 +836,219 @@
           "event-gesuati",
           "event-san-simeon"
         ]
+      }
+    },
+    "marketgoers": {
+      "anchors": "sites",
+      "count": [
+        15,
+        44,
+        80
+      ],
+      "mix": {
+        "pedestrian": 1
+      },
+      "facing": "any",
+      "position": {
+        "grade": "C",
+        "reason": {
+          "en": "People approach and pause around the market of this edition. The sites follow the dated trade. Paths and headcounts are inferred.",
+          "it": "Le persone si avvicinano al mercato di questa edizione e si fermano nei dintorni. I luoghi seguono le attività documentate. Percorsi e numeri sono dedotti."
+        },
+        "sourceIds": [
+          "rialto-market",
+          "pescaria"
+        ]
+      },
+      "sites": [
+        {
+          "id": "erbaria",
+          "name": {
+            "en": "Erbaria, the Rialto vegetable market",
+            "it": "Erbaria, il mercato delle erbe di Rialto"
+          },
+          "coordinate": [
+            12.3348,
+            45.43895
+          ],
+          "radiusM": 26
+        },
+        {
+          "id": "pescaria",
+          "name": {
+            "en": "Pescaria, the Rialto fish market",
+            "it": "Pescaria, il mercato del pesce di Rialto"
+          },
+          "coordinate": [
+            12.33345,
+            45.43955
+          ],
+          "radiusM": 26
+        },
+        {
+          "id": "rialto-san-polo",
+          "name": {
+            "en": "Rialto approach on the San Polo bank",
+            "it": "Accesso a Rialto dalla riva di San Polo"
+          },
+          "coordinate": [
+            12.33554,
+            45.43826
+          ],
+          "radiusM": 26
+        },
+        {
+          "id": "rialto-san-marco",
+          "name": {
+            "en": "Rialto approach on the San Marco bank",
+            "it": "Accesso a Rialto dalla riva di San Marco"
+          },
+          "coordinate": [
+            12.33636,
+            45.43781
+          ],
+          "radiusM": 26
+        },
+        {
+          "id": "san-giacomo",
+          "name": {
+            "en": "By San Giacomo di Rialto",
+            "it": "Presso San Giacomo di Rialto"
+          },
+          "coordinate": [
+            12.33513,
+            45.4388
+          ],
+          "radiusM": 30
+        },
+        {
+          "id": "riva-del-ferro",
+          "name": {
+            "en": "Near the Riva del Ferro",
+            "it": "Presso la Riva del Ferro"
+          },
+          "coordinate": [
+            12.3365,
+            45.4377
+          ],
+          "radiusM": 26
+        }
+      ]
+    },
+    "san-marco": {
+      "anchors": "sites",
+      "count": [
+        20,
+        60,
+        120
+      ],
+      "mix": {
+        "pedestrian": 1
+      },
+      "facing": "any",
+      "position": {
+        "grade": "C",
+        "reason": {
+          "en": "Foot traffic is inferred on the open ground of San Marco around the ducal complex. Its extent follows this edition’s buildings and water.",
+          "it": "Il passaggio a piedi si deduce sul suolo aperto di San Marco presso il complesso ducale. Gli edifici e le acque di questa edizione ne delimitano l’estensione."
+        },
+        "sourceIds": [
+          "palazzo-muve",
+          "piazza"
+        ]
+      },
+      "sites": [
+        {
+          "id": "piazzetta",
+          "name": {
+            "en": "Piazzetta San Marco",
+            "it": "Piazzetta San Marco"
+          },
+          "coordinate": [
+            12.3399,
+            45.43395
+          ],
+          "radiusM": 23
+        },
+        {
+          "id": "piazza-west",
+          "name": {
+            "en": "Piazza San Marco",
+            "it": "Piazza San Marco"
+          },
+          "coordinate": [
+            12.33794,
+            45.43403
+          ],
+          "radiusM": 31
+        },
+        {
+          "id": "piazza-east",
+          "name": {
+            "en": "Piazza San Marco",
+            "it": "Piazza San Marco"
+          },
+          "coordinate": [
+            12.33865,
+            45.43427
+          ],
+          "radiusM": 31
+        }
+      ]
+    },
+    "campi": {
+      "anchors": "campi",
+      "count": [
+        6,
+        16.5,
+        32
+      ],
+      "mix": {
+        "pedestrian": 1
+      },
+      "facing": "any",
+      "position": {
+        "grade": "C",
+        "reason": {
+          "en": "The campi are located from the fixtures in the 1500 view and the modern map. People use nearby open ground even after the wells disappear. The numbers are illustrative.",
+          "it": "I campi si localizzano dagli arredi nella veduta del 1500 e dalla carta moderna. Le persone usano il suolo libero vicino anche dopo la scomparsa dei pozzi. I numeri sono indicativi."
+        },
+        "sourceIds": [
+          "vpc-placements",
+          "osm"
+        ]
+      },
+      "radiusM": 26,
+      "where": {
+        "en": "In or near a campo.",
+        "it": "In un campo o nei suoi pressi."
+      }
+    },
+    "approaches": {
+      "anchors": "crossings",
+      "count": [
+        1,
+        1.75,
+        7
+      ],
+      "mix": {
+        "pedestrian": 1
+      },
+      "facing": "any",
+      "position": {
+        "grade": "C",
+        "reason": {
+          "en": "Near a crossing in the atlas’s dated bridge inventory. The modern map locates its banks. The exact path and number of passers-by are inferred.",
+          "it": "Nei pressi di un attraversamento dell’inventario datato dei ponti dell’atlante. La carta moderna ne localizza le rive. Il percorso preciso e il numero dei passanti sono dedotti."
+        },
+        "sourceIds": [
+          "osm"
+        ]
+      },
+      "radiusM": 28,
+      "where": {
+        "en": "Near a bridge.",
+        "it": "Vicino a un ponte."
       }
     }
   },
@@ -813,8 +1129,8 @@
   "exclusions": [
     {
       "reason": {
-        "en": "The layer draws a sample of the people at work in the open, where a source places the work. It is not a count of the crowd or of the population, and it leaves out work done indoors and the people simply passing by.",
-        "it": "Lo strato disegna un campione delle persone al lavoro all’aperto, dove una fonte colloca il lavoro. Non è un conteggio della folla né della popolazione, e lascia fuori il lavoro al chiuso e chi semplicemente passa."
+        "en": "This sample includes outdoor work and pedestrians. The crowd size is illustrative. Indoor activities are omitted.",
+        "it": "Il campione comprende il lavoro all’aperto e i pedoni. Le dimensioni della folla sono indicative. Le attività al chiuso sono escluse."
       }
     },
     {

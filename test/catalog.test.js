@@ -41,8 +41,8 @@ test('published catalog covers the landmark inventory and both languages', () =>
     for (const p of places) assert.ok(page.includes('id="read-' + p.id + '"'))
   }
 })
-test('the public timeline includes eight early editions and the city editions in slot order', () => {
-  const early = ['421', 'c540', 'c700', 'c840', 'c1000', 'c1100', 'c1200', 'c1346']
+test('the public timeline includes nine early editions and the city editions in slot order', () => {
+  const early = ['421', 'c540', 'c700', 'c840', 'c1000', 'c1100', 'c1120', 'c1200', 'c1346']
   const legacy = ['1500', 'c1600', 'c1729', '1846', 'c1863', 'c1886', '1913', '1997', 'today']
   // Tile and tracing ranges use each edition's slot, which rises with the list (src/evidence-editions.js).
   assert.deepEqual(legacy.map(editionSlot), [0, 0.5, 1, 2, 3, 4, 5, 6, 7])
@@ -131,6 +131,7 @@ test('the northern place notes follow the evidence available in each edition', (
         /spoliazione e l’abbandono.*inizio del IX secolo.*864–867/],
       [/still the church of the ninth century.*Orso Orseolo began in 1008/, /ancora la chiesa del IX secolo.*avviata nel 1008/],
       [/Orso Orseolo began rebuilding.*second phase.*cathedral alone/, /Orso Orseolo avviò.*seconda fase.*solo la cattedrale/],
+      [/campanile and the martyrium of Santa Fosca.*reused Roman flanged tiles/, /campanile e il martyrium di Santa Fosca.*tegole romane ad alette/],
       [/rebuilding Santa Maria Assunta in 1008/, /ricostruzione di Santa Maria Assunta nel 1008/],
       [/rebuilding Santa Maria Assunta in 1008/, /ricostruzione di Santa Maria Assunta nel 1008/],
     ],
@@ -142,6 +143,7 @@ test('the northern place notes follow the evidence available in each edition', (
       [/Burials/, /sepolture/], [/840 pact.*gap in known occupation/, /patto dell’840.*lacuna nei livelli di frequentazione/],
       [/occupation levels again from the tenth century.*church after 1000/, /frequentazione dal X secolo.*chiesa scavata/],
       [/church after 1000.*around 1100 remain unresolved/, /dopo il Mille.*intorno al 1100/],
+      [/church after 1000.*around 1120 remain unresolved/, /dopo il Mille.*intorno al 1120/],
       [/1185.*Benedictine nunnery/, /1185.*monastero benedettino femminile/],
       [/Benedictine nuns.*around 1346.*1438/, /Intorno al 1346.*monache benedettine.*1438/],
     ],
@@ -153,6 +155,7 @@ test('the northern place notes follow the evidence available in each edition', (
     ],
     'san-francesco-del-deserto': [
       [/excavation vicinity/, /area degli scavi/], [/survived around 540 remains uncertain/, /Resta incerto.*intorno al 540/],
+      [/no dated structures/, /non mostra strutture per questo periodo/],
       [/no dated structures/, /non mostra strutture per questo periodo/],
       [/no dated structures/, /non mostra strutture per questo periodo/],
       [/no dated structures/, /non mostra strutture per questo periodo/],
@@ -190,20 +193,20 @@ test('Malamocco is a modern reference and Metamauco appears as an unlocated pact
 })
 test('the stable Rialto link resolves to a landscape or the correct bridge in both languages', () => {
   const expected = {
-    en: ['Rialto tidal area', 'Rialto tidal flats', 'Rivoalto banks', 'Rivoalto banks', 'Rialto forum', 'Rialto market',
+    en: ['Rialto tidal area', 'Rialto tidal flats', 'Rivoalto banks', 'Rivoalto banks', 'Rialto forum', 'Rialto market', 'Rialto market',
       'Rialto crossing on boats', 'Rialto bridge on piles'],
     it: ['Zona di marea di Rialto', 'Piane di marea di Rialto', 'Rive di Rivoalto', 'Rive di Rivoalto', 'Foro di Rialto', 'Mercato di Rialto',
-      'Passaggio di Rialto su barche', 'Ponte di Rialto su pali'],
+      'Mercato di Rialto', 'Passaggio di Rialto su barche', 'Ponte di Rialto su pali'],
   }
   for (const [locale, names] of Object.entries(expected)) {
-    for (const [index, era] of editions(locale).slice(0, 8).entries()) {
+    for (const [index, era] of editions(locale).slice(0, 9).entries()) {
       const list = placesForEra(era, locale)
       const rialto = placeForEra(era, 'ponte-di-rialto', locale)
       assert.ok(list.includes(rialto))
       assert.equal(rialto.name, names[index])
-      assert.equal(rialto.type, index < 6 ? 'locator' : 'structure')
+      assert.equal(rialto.type, index < 7 ? 'locator' : 'structure')
       assert.equal(nearestObservation(rialto, era.year).title[locale], names[index])
-      if (index < 6) {
+      if (index < 7) {
         assert.ok(!list.some(({ name }) => /Ponte di Rialto|Palazzo Ducale|Basilica di San Marco|Teatro Malibran|San Pietro di Castello/.test(name)))
       }
     }

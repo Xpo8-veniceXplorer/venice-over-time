@@ -1,0 +1,135 @@
+[
+  {
+    "path": "research/data/early-lagoon/rivoalto-archipelago-c1120.json",
+    "title": {
+      "en": "Rivoalto archipelago at c. 1120",
+      "it": "Arcipelago di Rivoalto intorno al 1120"
+    },
+    "summary": {
+      "en": "What archipelago_c1000.py changes in the c. 1100 islands for c. 1120: a disc of 80 m round each of the 48 churches research/data/early-1120.json selects, centred on its locator, the 22 new ones filling the archipelago’s marsh and, inside the later town, its tidal flats with made ground, outside the firm ground, the lakes, the canal, the San Gregorio marsh, the five places without houses and the 2002 survey’s channels; the Luprio salt pans removed; and the salt-pan complex of 1106 between the rio dell’Arsenal and the canal of San Pietro. It lists the discs, where each centre comes from and whether it is new, the fill they add, the made ground of c. 1120 and the salt pans. It inherits ODbL because the parish cores derive from OpenStreetMap.",
+      "it": "Ciò che archipelago_c1000.py cambia nelle isole del 1100 circa per il 1120 circa: un disco di 80 m attorno a ciascuna delle 48 chiese che research/data/early-1120.json sceglie, centrato sul suo localizzatore, i 22 nuovi colmati con terreno di riporto sulle barene dell’arcipelago e, entro la città più tarda, sulle velme, fuori dal suolo stabile, dai laghi, dal canale, dalla palude di San Gregorio, dai cinque luoghi senza case e dai canali del rilievo del 2002; le saline di Luprio tolte; e il complesso di saline del 1106 tra il rio dell’Arsenal e il canale di San Pietro. Elenca i dischi, l’origine di ciascun centro e se è nuovo, l’interramento che aggiungono, i terreni di riporto del 1120 circa e le saline. È sotto ODbL perché i nuclei parrocchiali derivano da OpenStreetMap."
+    },
+    "editions": [
+      "c1120"
+    ],
+    "areas": [
+      "rivoalto"
+    ],
+    "places": [
+      "arsenale",
+      "san-pietro-di-castello"
+    ],
+    "licence": "ODbL-1.0"
+  },
+  {
+    "path": "research/data/early-lagoon/geometry-c1120.json",
+    "title": {
+      "en": "Lagoon terrain at c. 1120",
+      "it": "Terreno lagunare intorno al 1120"
+    },
+    "summary": {
+      "en": "The c. 1120 terrain that build.py writes to a file of its own, so that geometry.json and geometry-c1100.json, which the earlier settlement outputs hash, stay byte for byte. It is the c. 1100 terrain at the water of the year 1120 (low −0.91 m, working −0.65 m, high −0.40 m), with the made ground of c. 1120 and the salt pans of 1106 in Castello in place of those of the Luprio margin. Each cell has its zone, label, sources, surface and class at the three water levels. Positions are C where a text, parish or church places the ground; outlines, areas and heights are D. It inherits ODbL from the OpenStreetMap-derived parish cores and edges.",
+      "it": "Il terreno del 1120 circa che build.py scrive in un file a sé, perché geometry.json e geometry-c1100.json, di cui gli esiti insediativi precedenti registrano l’impronta, restino identici byte per byte. È il terreno del 1100 circa al livello dell’acqua dell’anno 1120 (basso −0,91 m, di riferimento −0,65 m, alto −0,40 m), con i terreni di riporto del 1120 circa e le saline del 1106 a Castello al posto di quelle del margine di Luprio. Ogni unità ha zona, etichetta, fonti, quota e classe ai tre livelli dell’acqua. Le posizioni sono C dove un testo, una parrocchia o una chiesa colloca il terreno; perimetri, superfici e quote sono D. È sotto ODbL per i nuclei parrocchiali e i margini derivati da OpenStreetMap."
+    },
+    "editions": [
+      "c1120"
+    ],
+    "areas": [
+      "rivoalto",
+      "northern-lagoon",
+      "lido-mainland-edge"
+    ],
+    "places": [],
+    "licence": "ODbL-1.0"
+  },
+  {
+    "path": "research/data/early-settlement-1120.json",
+    "title": {
+      "en": "Settlement packet for c. 1120",
+      "it": "Pacchetto degli insediamenti per il 1120 circa"
+    },
+    "summary": {
+      "en": "The c. 1120 entries of the settlement packet, in a file of their own; scripts/early-settlement.mjs reads them after the c. 1100 file, which c. 1120 inherits from. It gives the c. 1120 parameters from the c. 1120 packet: the shares of c. 1100 with the masonry houses at the bank front, after the deed of 1115, the terrain and zones without houses of c. 1120 and the zones of c. 1000 that lapse; the church hamlets new at c. 1120, each at 14 households per ha on the land of its disc no older hamlet holds; and the Gradenigo canal front of 1051 from the c. 1050 packet, ten two-storey stalls on the Grand Canal.",
+      "it": "Le voci del 1120 circa del pacchetto degli insediamenti, in un file a sé; scripts/early-settlement.mjs le legge dopo il file del 1100 circa, da cui il 1120 circa eredita. Dà i parametri del 1120 circa tratti dal pacchetto del 1120 circa: le quote del 1100 circa con le case in muratura sul fronte di riva, secondo l’atto del 1115, il terreno e le zone senza case del 1120 circa e le zone del 1000 circa che decadono; i nuovi abitati attorno alle chiese del 1120 circa, ciascuno a 14 nuclei per ha sul terreno del suo disco che nessun abitato più antico occupa; e il fronte sul canale dei Gradenigo del 1051 dal pacchetto del 1050 circa, dieci botteghe a due piani sul Canal Grande."
+    },
+    "editions": [
+      "c1120"
+    ],
+    "areas": [
+      "rivoalto",
+      "northern-lagoon"
+    ],
+    "places": [],
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "research/data/early-settlement-c1120.geojson",
+    "title": {
+      "en": "Conjectural settlement at c. 1120",
+      "it": "Insediamento congetturale intorno al 1120"
+    },
+    "summary": {
+      "en": "The conjectural houses, landings, boats, ships, fences, gardens and pens of c. 1120, the timber stalls of the Rialto market and the Gradenigo canal front, as scripts/early-settlement.mjs places them on the c. 1120 terrain: 2,329 households in 4,774 buildings, 2,049 of them in the Rialto archipelago, with a block-group record for each nucleus giving its households, extent, density and, for a new church hamlet, its free disc ground. Footprint, height and roof are D; the market's stalls keep their C size, height, roof and timber in conjectural rows, and the canal front, on the Grand Canal bank, keeps the C and B of its deed.",
+      "it": "Le case, gli approdi, le barche, le navi, le recinzioni, gli orti e i recinti congetturali del 1120 circa, le bancarelle lignee del mercato di Rialto e il fronte sul canale dei Gradenigo, come scripts/early-settlement.mjs li colloca sul terreno del 1120 circa: 2.329 nuclei familiari in 4.774 edifici, 2.049 nell’arcipelago di Rialto, con una scheda per ciascun nucleo che ne dà nuclei familiari, estensione, densità e, per un nuovo abitato attorno a una chiesa, il terreno libero del disco. Sagoma, altezza e tetto sono D; le bancarelle del mercato mantengono misura, altezza, copertura e legno di grado C in file congetturali, e il fronte sul canale, sulla riva del Canal Grande, mantiene i gradi C e B del suo atto."
+    },
+    "editions": [
+      "c1120"
+    ],
+    "areas": [
+      "rivoalto",
+      "northern-lagoon"
+    ],
+    "places": [
+      "early-torcello",
+      "early-murano",
+      "early-ammiana",
+      "ponte-di-rialto"
+    ],
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "research/data/early-c1120-sites.json",
+    "title": {
+      "en": "Sites of the c. 1120 edition",
+      "it": "Siti dell’edizione del 1120 circa"
+    },
+    "summary": {
+      "en": "The site records c. 1120 adds, the generic churches first drawn at c. 1120 on their 1808 parcels or parish cores and the mint’s locator, and the state at c. 1120 of each record of c. 1000, c. 1100 or c. 1200 it draws: the fire dates of the churches named in 1106 and 1117, San Paternian as a volume, the Contarini church dated by the annals, its west narthex in bare brick and the Torcello campanile and Santa Fosca, all C. It inherits ODbL from the parish cores and the 1808 parcels’ OpenStreetMap-derived outlines where they apply.",
+      "it": "Le schede dei siti che il 1120 circa aggiunge, le chiese tipo disegnate per la prima volta intorno al 1120 sulle particelle del 1808 o sui nuclei parrocchiali e l’indicatore della moneta, e lo stato intorno al 1120 di ogni scheda del 1000, del 1100 o del 1200 circa che disegna: le date degli incendi delle chiese nominate nel 1106 e nel 1117, San Paternian come volume, la chiesa contariniana datata dagli annali, il suo nartece occidentale in laterizio a vista e il campanile e Santa Fosca di Torcello, tutti C. È sotto ODbL per i nuclei parrocchiali derivati da OpenStreetMap."
+    },
+    "editions": [
+      "c1120"
+    ],
+    "areas": [
+      "rivoalto",
+      "northern-lagoon",
+      "lido-mainland-edge"
+    ],
+    "places": [
+      "basilica-di-san-marco",
+      "palazzo-ducale",
+      "campanile-di-san-marco",
+      "early-torcello",
+      "early-murano",
+      "ponte-di-rialto"
+    ],
+    "licence": "ODbL-1.0"
+  },
+  {
+    "path": "research/data/people/c1120.json",
+    "title": {
+      "en": "People at work in c. 1120",
+      "it": "Persone al lavoro nel 1120 circa"
+    },
+    "summary": {
+      "en": "The kinds of work the c. 1120 edition draws (gardener, herder, porter), each with its form, its dates and graded footprint, height, appearance and date, as at c. 1100; the 3 rules that place them in the gardens and pens of the conjectural settlement and at the Rialto market, behind the Gradenigo stalls on the Grand Canal, with the grade of the position each gives; and what the layer leaves out.",
+      "it": "I lavori che l’edizione del 1120 circa disegna (ortolano, pastore, facchino), ciascuno con la forma, le date e i gradi di impronta, altezza, aspetto e data, come nel 1100 circa; le 3 regole che li collocano negli orti e nei recinti dell’insediamento congetturale e al mercato di Rialto, dietro le botteghe dei Gradenigo sul Canal Grande, con il grado della posizione che ciascuna dà; e ciò che lo strato lascia fuori."
+    },
+    "editions": [
+      "c1120"
+    ],
+    "areas": [],
+    "places": [],
+    "licence": "CC-BY-4.0"
+  }
+]

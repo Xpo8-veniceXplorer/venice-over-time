@@ -24,7 +24,7 @@ test('the startup script leaves the inspector, Three.js and MapLibre to later ch
   for (const excluded of [/\/node_modules\/three\//, /\/node_modules\/maplibre-gl\//, /\/src\/review-reader\.js$/, /\/src\/evidence-cards\//, /\/src\/city-evidence\.js$/,
     /\/data\/giudecca-1997\.json$/, /\/src\/island-evidence\.js$/, /\/research\/data\/islands\//,
     /\/src\/evidence-revisions\.js$/, /\/research\/data\/period-city\/event-surfaces\.json$/, /\/src\/c1600-cards\.js$/,
-    /\/research\/data\/period-city\/c1600-cards\.json$/])
+    /\/research\/data\/period-city\/c1600-cards\.json$/, /\/research\/data\/place-histories\.json$/])
     assert.ok(!modules.some(id => excluded.test(id)), String(excluded))
 
   const inspector = chunkOf('/src/review-reader.js')

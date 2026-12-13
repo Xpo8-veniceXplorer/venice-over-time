@@ -29,6 +29,12 @@ test('the rights checker gives the boat record of every edition with boats one s
   assert.equal(new Set(hitRows).size, 1)
 })
 
+test('the rights checker gives the place histories the map card loads the research directory’s row', () => {
+  const hits = rowsFor('research/place-histories/ponte-di-rialto.json')
+  assert.equal(hits.length, 1)
+  assert.deepEqual(hits, rowsFor('research/place-forms.json'))
+})
+
 test('every row of the rights checker is a row of the table in docs/rights.md', () => {
   for (const [label] of rows) assert.ok(table.includes(label), label)
 })

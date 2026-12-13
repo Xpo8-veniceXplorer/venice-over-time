@@ -1,0 +1,1745 @@
+{
+  "id": "early-settlement-1120",
+  "title": {
+    "en": "Settlement packet, c. 1120",
+    "it": "Pacchetto degli insediamenti, 1120 circa"
+  },
+  "status": "research",
+  "method": "research/notes/early/settlement-1120.md",
+  "extends": "research/data/early-settlement-1100.json",
+  "inherits": "c1100",
+  "note": {
+    "en": "The c. 1120 entries of the settlement packet, in a file of their own so that the packet and the c. 1100 file, which the earlier outputs hash, stay as they were. scripts/early-settlement.mjs reads them for c. 1120 only, after the c. 1100 file: c. 1120 takes every c. 1100 parameter, nucleus entry and water-and-yards entry it does not give itself (inherits), and adds the parameters below, the new church hamlets and the Gradenigo canal front of 1051.",
+    "it": "Le voci del 1120 circa del pacchetto degli insediamenti, in un file a sé perché il pacchetto e il file del 1100 circa, di cui gli esiti precedenti registrano l’impronta, restino com’erano. scripts/early-settlement.mjs le legge solo per il 1120 circa, dopo il file del 1100 circa: il 1120 circa prende ogni parametro, voce di nucleo e voce su acque e cortili del 1100 circa che non dà da sé (inherits), e aggiunge i parametri qui sotto, i nuovi abitati attorno alle chiese e il fronte sul canale dei Gradenigo del 1051."
+  },
+  "sources": {
+    "early-1120": {
+      "title": "c. 1120 · After the great fires",
+      "url": "research/notes/early/early-1120.md",
+      "access": "Repository note. The parishes and church discs of c. 1120, the households rule, the house shares and the Gradenigo canal front."
+    },
+    "early-1050": {
+      "title": "c. 1050 · The Gradenigo market",
+      "url": "research/notes/early/early-1050.md",
+      "access": "Repository note. The Gradenigo canal front of July 1051, defined in research/data/early-1050.json."
+    },
+    "baracchi-1873": {
+      "title": "Antonio Baracchi (ed. Rinaldo Fulin), ‘Le carte del mille e del millecento che si conservano nel R. Archivio notarile di Venezia’, Archivio Veneto 6 (1873), doc. II, pp. 317–319",
+      "url": "https://archive.org/details/ArchivioVeneto6",
+      "access": "Read by the c. 1050 research."
+    },
+    "lagoon-c1120": {
+      "title": "Rivoalto archipelago at c. 1120",
+      "url": "research/data/early-lagoon/rivoalto-archipelago-c1120.json"
+    },
+    "annales-venetici-breves": {
+      "title": "Annales Venetici breves, ed. Henry Simonsfeld, MGH Scriptores 14 (1883), p. 70",
+      "url": "https://archive.org/details/gri_33125006186684/page/70/mode/1up",
+      "access": "Read by the c. 1120 research: the fires of 28 January and 5 April 1106."
+    },
+    "annales-p71": {
+      "title": "Annales Venetici breves, MGH Scriptores 14, p. 71",
+      "url": "https://archive.org/details/gri_33125006186684/page/71/mode/1up",
+      "access": "Read by the c. 1120 research: the earthquake and fire of 3 January 1117."
+    },
+    "dandolo-pastorello": {
+      "title": "Andrea Dandolo, Chronica per extensum descripta, ed. Ester Pastorello, RIS² XII/1",
+      "url": "https://archive.org/details/rerumitalicarums121card",
+      "access": "Read by the c. 1120 research, pp. 224–232."
+    },
+    "epfl-1808": {
+      "title": "Isabella di Lenardo et al. (EPFL), The 1808 Napoleonic Land Registers of Venice",
+      "url": "https://doi.org/10.5281/zenodo.16761169",
+      "access": "The church parcels that locate the churches new at c. 1120, as research/data/early-1120.json gives them."
+    },
+    "early-medieval": {
+      "title": "Medieval detailed sites",
+      "url": "research/data/early-medieval.json",
+      "access": "Repository file. The Murano locators of San Salvatore and San Cipriano."
+    }
+  },
+  "sharedParameters": {
+    "houseFootprintM": {
+      "type": [
+        5,
+        9
+      ],
+      "range": [
+        [
+          4,
+          5
+        ],
+        [
+          6,
+          10
+        ]
+      ],
+      "drawnWidths": [
+        4.5,
+        5
+      ],
+      "drawnLengths": [
+        8,
+        9,
+        10
+      ],
+      "grade": {
+        "type": "C",
+        "drawn": "D"
+      },
+      "reason": {
+        "en": "The c. 1120 packet, as the c. 1100 packet, gives ordinary houses of 4 × 6 m to 5 × 10 m, the type the 5 × 9 m house of Torcello Area 1000 (C for the type). Each drawn house takes a width of 4.5 or 5 m and a length of 8, 9 or 10 m, within that range and close to the type (D).",
+        "it": "Il pacchetto del 1120 circa, come quello del 1100 circa, dà case ordinarie da 4 × 6 m a 5 × 10 m, con il tipo nella casa di 5 × 9 m dell’Area 1000 di Torcello (C per il tipo). Ogni casa disegnata ha una larghezza di 4,5 o 5 m e una lunghezza di 8, 9 o 10 m, entro quell’intervallo e vicino al tipo (D)."
+      },
+      "sourceIds": [
+        "early-1120",
+        "torcello-scavata-2"
+      ]
+    },
+    "storeys": {
+      "value": 1,
+      "eavesM": [
+        2.5,
+        3.2
+      ],
+      "drawnEavesM": [
+        2.6,
+        2.8,
+        3
+      ],
+      "grade": "D",
+      "reason": {
+        "en": "One storey, with eaves at 2.6, 2.8 or 3.0 m, within the 2.5–3.2 m the c. 1120 packet gives, as at c. 1100, for a one-storey house. No wall height survives in the lagoon (D).",
+        "it": "Un piano, con la gronda a 2,6, 2,8 o 3,0 m, entro i 2,5–3,2 m che il pacchetto del 1120 circa dà, come nel 1100, per una casa a un piano. In laguna non si conserva alcuna altezza di parete (D)."
+      },
+      "sourceIds": [
+        "early-1120",
+        "dorigo-1995"
+      ]
+    }
+  },
+  "parameters": {
+    "c1120": {
+      "method": "research/notes/early/settlement-1120.md",
+      "title": {
+        "en": "Settlement at Rivoalto and in the lagoon, c. 1120",
+        "it": "Insediamenti a Rivoalto e in laguna, 1120 circa"
+      },
+      "terrain": "research/data/early-lagoon/geometry-c1120.json",
+      "archipelagoHouseholds": {
+        "value": 2049,
+        "range": [
+          1125,
+          3002
+        ],
+        "grade": "D",
+        "reason": {
+          "en": "No population is known for c. 1120. The working value is the sum of the Rialto nuclei, 2,049 in all: every nucleus of c. 1100 with its households, Rialto Nova one fewer where the Gradenigo canal front takes its bank, and 14 church hamlets new at c. 1120 at 14 households per ha on the disc ground no older hamlet holds nearer; the range is the sum of their ranges. It follows from the ground, not from a record.",
+          "it": "Non si conosce alcuna popolazione per il 1120 circa. Il valore di lavoro è la somma dei nuclei di Rialto, 2049 in tutto: ogni nucleo del 1100 circa con i suoi nuclei familiari, Rialto Nova con uno in meno dove il fronte sul canale dei Gradenigo ne occupa la riva, e 14 nuovi abitati attorno alle chiese del 1120 circa a 14 nuclei per ha sul terreno del disco che nessun abitato più antico tiene più vicino; l’intervallo è la somma dei loro intervalli. Deriva dal terreno, non da una fonte."
+        },
+        "sourceIds": [
+          "early-1120",
+          "early-1000-1100"
+        ]
+      },
+      "elite": {
+        "where": "a share of the households of every nucleus, spread among them",
+        "sharePct": {
+          "value": 10,
+          "range": [
+            5,
+            15
+          ]
+        },
+        "footprintM": [
+          5,
+          9
+        ],
+        "storeys": 2,
+        "eavesM": [
+          5,
+          6.5
+        ],
+        "drawnEavesM": 5.5,
+        "roof": "shingle",
+        "grade": {
+          "form": "C",
+          "share": "D",
+          "eaves": "D"
+        },
+        "reason": {
+          "en": "A two-level house of 9 × 5 m with an upper floor, as the Torcello Area 1000 house, for 10% of the households, spread through each nucleus and roofed with shingle. The c. 1120 packet keeps the share of c. 1100 (5–15%): Dorigo finds an upper floor in 4 of 57 deeds before 1100, and no count of the deeds of 1100–1125 exists, so the direction of the share is C and its value D. The eaves are drawn at 5.5 m, within the packet’s 5.0–6.5 m for two storeys.",
+          "it": "Una casa su due livelli di 9 × 5 m con un piano superiore, come la casa dell’Area 1000 di Torcello, per il 10% dei nuclei familiari, distribuita in ogni nucleo e coperta di scandole. Il pacchetto del 1120 circa mantiene la quota del 1100 circa (5–15%): Dorigo trova un piano superiore in 4 atti su 57 anteriori al 1100, e non esiste un conteggio degli atti del 1100–1125, perciò la tendenza della quota è C e il suo valore D. La gronda è disegnata a 5,5 m, entro i 5,0–6,5 m del pacchetto per due piani."
+        },
+        "sourceIds": [
+          "early-1120",
+          "dorigo-1995",
+          "torcello-scavata-2",
+          "synthesis-pre1000"
+        ]
+      },
+      "masonry": {
+        "sharePct": {
+          "value": 5,
+          "range": [
+            3,
+            8
+          ]
+        },
+        "walls": [
+          "reused-roman-brick",
+          "altinella-brick"
+        ],
+        "footprintM": [
+          8,
+          15
+        ],
+        "storeys": 2,
+        "drawnEavesM": 5.5,
+        "grade": {
+          "direction": "C",
+          "share": "D",
+          "material": "C"
+        },
+        "reason": {
+          "en": "5% of the households (3–8%, the c. 1120 packet, as at c. 1100) have a masonry house: half the two-level houses, spread among them, drawn as Dorigo’s domus maiores at 8 × 15 m, two storeys with eaves at 5.5 m, with walls of reused Roman brick and of altinella brick in turn and a roof of shingle. Each stands in the first row on the bank, with the timber buildings of its plot behind it, as the deed of July 1115 at San Zulian describes a stone house with a stone upper building on the bank beside timber and stone buildings (placement C). Murano is the exception: its houses stand in inland rows, none in a first row on the bank, so its masonry houses stand among them in those rows, as at c. 1100. Dorigo spreads the push to brick that the fires gave over 1106–1167 without a count, so the share is not raised (direction C, value D).",
+          "it": "Il 5% dei nuclei familiari (3–8%, il pacchetto del 1120 circa, come nel 1100) ha una casa in muratura: metà delle case su due livelli, distribuite tra loro, disegnate come le domus maiores di Dorigo di 8 × 15 m, a due piani con gronda a 5,5 m, con pareti alternativamente di laterizi romani di reimpiego e di altinelle e tetto di scandole. Ognuna sorge nella prima fila sulla riva, con gli edifici lignei del suo lotto dietro, come l’atto del luglio 1115 a San Zulian descrive una casa di pietra con un solaio di pietra sulla riva accanto a edifici di legno e di pietra (collocazione C). Fa eccezione Murano: le sue case sorgono in file interne, nessuna in una prima fila sulla riva, perciò le sue case in muratura sorgono tra esse in quelle file, come nel 1100 circa. Dorigo distribuisce sul 1106–1167 la spinta al laterizio data dagli incendi senza un conteggio, perciò la quota non è aumentata (tendenza C, valore D)."
+        },
+        "sourceIds": [
+          "early-1120",
+          "dorigo-1995"
+        ],
+        "atBank": true
+      },
+      "densityPerHa": {
+        "value": 14,
+        "range": [
+          8,
+          20
+        ],
+        "civitas": {
+          "value": 32.5,
+          "range": [
+            25,
+            40
+          ]
+        },
+        "grade": "D",
+        "reason": {
+          "en": "Across a nucleus, gardens and yards included: the civitas 25–40 per ha and the church hamlets and Rialto 8–20 per ha, the values of c. 1100 that the c. 1120 packet keeps, and 14 per ha for the church hamlets new at c. 1120. No record dates a loss of households in the fires of 1106 and 1117 or a gain after them.",
+          "it": "Sull’intero nucleo, orti e corti compresi: la civitas 25–40 per ha e gli abitati attorno alle chiese e Rialto 8–20 per ha, i valori del 1100 circa che il pacchetto del 1120 circa mantiene, e 14 per ha per i nuovi abitati attorno alle chiese del 1120 circa. Nessuna fonte data una perdita di nuclei familiari negli incendi del 1106 e del 1117 né un aumento dopo."
+        },
+        "sourceIds": [
+          "early-1120",
+          "dorigo-1995"
+        ]
+      },
+      "shingleSharePct": {
+        "value": 6,
+        "range": [
+          2,
+          11
+        ],
+        "grade": "D",
+        "reason": {
+          "en": "The two-level and masonry houses take shingle, and so do 6% of the other buildings, as at c. 1100; the rest are reed thatch. Dorigo describes the houses the fires of 1106–1167 spread through as timber roofed with straw or at most shingles. No clay tile: the tile kiln is first recorded in 1197.",
+          "it": "Le case su due livelli e in muratura hanno le scandole, e così il 6% degli altri edifici, come intorno al 1100; gli altri hanno la canna palustre. Dorigo descrive le case attraversate dagli incendi del 1106–1167 come lignee coperte di paglia o al più di scandole. Nessun coppo: la fornace di coppi è attestata per la prima volta nel 1197."
+        },
+        "sourceIds": [
+          "early-1120",
+          "dorigo-1995"
+        ]
+      },
+      "lapsedZones": {
+        "ids": [
+          "west-dorsoduro",
+          "luprio-dorsoduro-marsh",
+          "frari-san-toma-ponds"
+        ],
+        "reason": {
+          "en": "The zones without houses at c. 1120 are the five discs of c. 1100 (neverBefore1000). The broader outlines of c. 1000 for west Dorsoduro, the Luprio–Dorsoduro marsh and the Frari–San Tomà ponds lapse: the fire of April 1106 burned San Basilio, San Raffaele and San Nicolò de Dorsoduro with the houses beside them, and the packet holds the Frari–San Tomà zone for c. 1000 only. The new discs fill only their own ground there, so houses stand nowhere else in those outlines.",
+          "it": "Le zone senza case intorno al 1120 sono i cinque dischi del 1100 circa (neverBefore1000). I perimetri più ampi del 1000 circa per Dorsoduro occidentale, la palude tra Luprio e Dorsoduro e gli stagni dei Frari e di San Tomà decadono: l’incendio dell’aprile 1106 bruciò San Basilio, San Raffaele e San Nicolò de Dorsoduro con le case vicine, e il pacchetto mantiene la zona dei Frari e di San Tomà solo per il 1000 circa. I nuovi dischi colmano lì soltanto il proprio terreno, perciò le case non sorgono altrove in quei perimetri."
+        },
+        "sourceIds": [
+          "early-1120",
+          "lagoon-c1120"
+        ]
+      },
+      "laterLand": {
+        "file": "research/data/period-city/medieval-edges.json",
+        "kind": "later-land",
+        "reason": {
+          "en": "The packet leaves out every later-land zone of medieval-edges.json, ground that is water or marsh at c. 1200 and c. 1346, such as the water before the Arsenale dry docks, so no house, landing or plot stands in one.",
+          "it": "Il pacchetto esclude ogni zona di terra successiva di medieval-edges.json, terreni che sono acqua o barena intorno al 1200 e al 1346, come le acque prima dei bacini di carenaggio dell’Arsenale, perciò nessuna casa, approdo o lotto vi sorge."
+        },
+        "sourceIds": [
+          "early-1120",
+          "medieval-edges"
+        ]
+      },
+      "neverBefore1000": {
+        "file": "research/data/early-lagoon/rivoalto-archipelago-c1120.json",
+        "key": "neverAt1120",
+        "grade": {
+          "presence": "C",
+          "outline": "D"
+        },
+        "reason": {
+          "en": "The discs where the packets put no house at c. 1100 or c. 1120: north Cannaregio, west Dorsoduro, the San Gregorio marsh, east Castello and the Giudecca, as at c. 1100. The new discs of Angelo Raffaele, San Basilio and San Nicolò dei Mendicoli lie outside the west-Dorsoduro disc.",
+          "it": "I dischi dove i pacchetti non pongono case intorno al 1100 né al 1120: Cannaregio settentrionale, Dorsoduro occidentale, la palude di San Gregorio, Castello orientale e la Giudecca, come nel 1100. I nuovi dischi dell’Angelo Raffaele, di San Basilio e di San Nicolò dei Mendicoli restano fuori dal disco di Dorsoduro occidentale."
+        },
+        "sourceIds": [
+          "early-1120",
+          "lagoon-c1120"
+        ]
+      }
+    }
+  },
+  "nuclei": {
+    "rialto-market": {
+      "c1120": {
+        "state": "present",
+        "massing": "default-on",
+        "text": {
+          "en": "Rows of one-storey timber stalls in the market block at San Giovanni Elemosinario, on Gradenigo and Aurio land.",
+          "it": "File di bancarelle lignee a un piano nell’isolato del mercato a San Giovanni Elemosinario, su terre Gradenigo e Aurio."
+        },
+        "extentHa": {
+          "value": 0.63,
+          "range": [
+            0.63,
+            0.63
+          ],
+          "grade": "C"
+        },
+        "market": {
+          "blockId": "rialto-market-block",
+          "rowsM": [
+            33.5,
+            1.95,
+            -1.95,
+            -33.5
+          ],
+          "edgeM": 3,
+          "stall": {
+            "widthM": 2.6,
+            "depthM": 3.85,
+            "eavesM": 2.6,
+            "wall": "timber",
+            "roof": "shingle",
+            "pitchDeg": 40,
+            "grades": {
+              "footprint": "C",
+              "height": "C",
+              "roof": "C",
+              "appearance": "C",
+              "colour": "C"
+            },
+            "reason": {
+              "position": {
+                "en": "The stalls stand inside the market block that Dorigo’s first market of 300 × 240 Roman feet gives at San Giovanni Elemosinario (C), in four rows along it: one along each long side and two back to back down the middle, with open market ground between. The rows are conjectural.",
+                "it": "Le bancarelle sorgono entro l’isolato del mercato che il primo mercato di Dorigo, di 300 × 240 piedi romani, colloca a San Giovanni Elemosinario (C), in quattro file lungo di esso: una lungo ciascun lato lungo e due schiena contro schiena al centro, con terreno aperto da mercato tra loro. Le file sono congetturali."
+              },
+              "footprint": {
+                "en": "A statio measured 7–8 by 10–12 feet, about 2.4–2.8 by 3.5–4.2 m (Dorigo, from the deeds); each stall is drawn 2.6 × 3.85 m, side by side in its row (C).",
+                "it": "Una statio misurava 7–8 per 10–12 piedi, circa 2,4–2,8 per 3,5–4,2 m (Dorigo, dagli atti); ogni bancarella è disegnata di 2,6 × 3,85 m, affiancata alle altre nella sua fila (C)."
+              },
+              "height": {
+                "en": "One storey, as Dorigo reads the deeds’ stationes (C); some had a timber upper floor, which is not drawn. The eaves are drawn at 2.6 m, within the packet’s 2.5–3.2 m for one storey.",
+                "it": "Un piano, come Dorigo legge le stationes degli atti (C); alcune avevano un piano superiore di legno, che non è disegnato. La gronda è disegnata a 2,6 m, entro i 2,5–3,2 m del pacchetto per un piano."
+              },
+              "roof": {
+                "en": "A gable of shingle: the deeds of the period name straw, reed and shingle on timber buildings and no clay tile, which the tile kiln of 1197 first records (C, Dorigo). The pitch of 40° is the packet’s for shingle and is illustrative.",
+                "it": "Un tetto a due falde di scandole: gli atti del periodo nominano paglia, canna e scandole sugli edifici di legno e nessun coppo, che la fornace del 1197 attesta per la prima volta (C, Dorigo). La pendenza di 40° è quella del pacchetto per le scandole ed è indicativa."
+              },
+              "appearance": {
+                "en": "Timber, as Dorigo’s deeds describe the stalls (C); their tones are those of weathered timber and shingle, inferred from those materials (C).",
+                "it": "Legno, come gli atti di Dorigo descrivono le bancarelle (C); le loro tinte sono quelle del legno e delle scandole invecchiati, dedotte da quei materiali (C)."
+              }
+            },
+            "sourceIds": [
+              "dorigo-1995",
+              "agazzi-2023",
+              "early-1000-1100"
+            ]
+          },
+          "note": {
+            "en": "The deeds of 1051 and 1097 count shops, upper rooms and houses on the market ground, not their number or layout, so the layout of the rows and the count of stalls are conjectural (D). Each stall keeps the grades of its readings: the deeds’ size of a statio, one storey, timber walls and a shingle roof (C).",
+            "it": "Gli atti del 1051 e del 1097 elencano botteghe, solai e case sull’area del mercato, non il loro numero né la disposizione, perciò la disposizione delle file e il numero delle bancarelle sono congetturali (D). Ogni bancarella mantiene i gradi delle sue letture: la misura di una statio data dagli atti, un piano, pareti di legno e tetto di scandole (C)."
+          }
+        }
+      }
+    },
+    "rialto-nova": {
+      "c1120": {
+        "state": "present",
+        "text": {
+          "en": "Houses on the small Rialto island round San Giovanni Elemosinario and at San Silvestro, across the Grand Canal from the forum.",
+          "it": "Case sulla piccola isola di Rialto attorno a San Giovanni Elemosinario e a San Silvestro, di fronte al foro oltre il Canal Grande."
+        },
+        "massing": "default-on",
+        "households": {
+          "value": 55,
+          "range": [
+            40,
+            120
+          ],
+          "grade": "D",
+          "basis": {
+            "en": "The households of c. 1100 that the ground of the hamlet holds at no more than 20 per ha, the rule of c. 1100: 55 of 56. The Gradenigo canal front of 1051 takes the bank north of the market block with its frontage, so the hamlet holds a little less ground than at c. 1100. No record dates a loss of households.",
+            "it": "I nuclei familiari del 1100 circa che il terreno dell’abitato accoglie a non più di 20 per ha, la regola del 1100 circa: 55 su 56. Il fronte sul canale dei Gradenigo del 1051 occupa con il suo affaccio la riva a nord dell’isolato del mercato, perciò l’abitato ha un po’ meno terreno che intorno al 1100. Nessuna fonte data una perdita di nuclei familiari."
+          },
+          "sourceIds": [
+            "early-1120",
+            "early-1050"
+          ]
+        },
+        "extentHa": {
+          "value": 5.7,
+          "range": [
+            2,
+            8
+          ],
+          "grade": "D"
+        }
+      }
+    }
+  },
+  "newNuclei": [
+    {
+      "id": "sant-angelo",
+      "name": {
+        "en": "Sant’Angelo",
+        "it": "Sant’Angelo"
+      },
+      "kind": "house-cluster",
+      "area": "rivoalto",
+      "editions": {
+        "c1120": {
+          "state": "present",
+          "text": {
+            "en": "Houses round Sant’Angelo, whose church burned with the houses beside it in 1106.",
+            "it": "Case attorno a Sant’Angelo, la cui chiesa bruciò con le case vicine nel 1106."
+          },
+          "massing": "default-on",
+          "households": {
+            "value": 15,
+            "range": [
+              9,
+              22
+            ],
+            "grade": "D",
+            "basis": {
+              "en": "A church hamlet new at c. 1120, at the packet’s working density of 14 per ha (8–20) on the 1.1 ha of land in its church’s 80 m disc that no older hamlet holds nearer: 15 households (9–22).",
+              "it": "Un abitato attorno a una chiesa nuovo intorno al 1120, alla densità di lavoro del pacchetto di 14 per ha (8–20) sui 1,1 ha di terreno del disco di 80 m della sua chiesa che nessun abitato più antico occupa più da vicino: 15 nuclei familiari (9–22)."
+            },
+            "sourceIds": [
+              "early-1120",
+              "synthesis-pre1000"
+            ]
+          },
+          "extentHa": {
+            "value": 1.1,
+            "range": [
+              0.8,
+              8
+            ],
+            "grade": "D"
+          },
+          "yields": {
+            "discM": 80
+          }
+        }
+      },
+      "coordinate": [
+        12.331971,
+        45.434087
+      ],
+      "coordinateMethod": "Centroid of the 1808 parcel of Chiesa Parrocchiale di S. Angelo (parcel M), EPFL way/6501.",
+      "coordinateSourceId": "epfl-1808",
+      "radiusM": 60,
+      "firstSecureDate": {
+        "earliest": 1106,
+        "latest": 1106,
+        "text": {
+          "en": "The fire of 5 April 1106, which burned the church with the houses beside it (Annales Venetici breves, p. 70).",
+          "it": "L’incendio del 5 aprile 1106, che bruciò la chiesa con le case vicine (Annales Venetici breves, p. 70)."
+        }
+      },
+      "sourceIds": [
+        "annales-venetici-breves",
+        "early-1120",
+        "epfl-1808"
+      ],
+      "grades": {
+        "position": "C",
+        "date": "B",
+        "footprint": "D",
+        "height": "D",
+        "roof": "D"
+      },
+      "anchors": [
+        {
+          "name": {
+            "en": "the Sant’Angelo church site",
+            "it": "il sito della chiesa di Sant’Angelo"
+          },
+          "coordinate": [
+            12.331971,
+            45.434087
+          ],
+          "sourceId": "epfl-1808"
+        }
+      ]
+    },
+    {
+      "id": "san-maurizio",
+      "name": {
+        "en": "San Maurizio",
+        "it": "San Maurizio"
+      },
+      "kind": "house-cluster",
+      "area": "rivoalto",
+      "editions": {
+        "c1120": {
+          "state": "present",
+          "text": {
+            "en": "Houses round San Maurizio, whose church burned with the houses beside it in 1106.",
+            "it": "Case attorno a San Maurizio, la cui chiesa bruciò con le case vicine nel 1106."
+          },
+          "massing": "default-on",
+          "households": {
+            "value": 3,
+            "range": [
+              2,
+              4
+            ],
+            "grade": "D",
+            "basis": {
+              "en": "A church hamlet new at c. 1120, at the packet’s working density of 14 per ha (8–20) on the 0.2 ha of land in its church’s 80 m disc that no older hamlet holds nearer: 3 households (2–4).",
+              "it": "Un abitato attorno a una chiesa nuovo intorno al 1120, alla densità di lavoro del pacchetto di 14 per ha (8–20) sui 0,2 ha di terreno del disco di 80 m della sua chiesa che nessun abitato più antico occupa più da vicino: 3 nuclei familiari (2–4)."
+            },
+            "sourceIds": [
+              "early-1120",
+              "synthesis-pre1000"
+            ]
+          },
+          "extentHa": {
+            "value": 0.2,
+            "range": [
+              0.2,
+              8
+            ],
+            "grade": "D"
+          },
+          "yields": {
+            "discM": 80
+          }
+        }
+      },
+      "coordinate": [
+        12.331547,
+        45.433131
+      ],
+      "coordinateMethod": "Centroid of the 1808 parcel of Chiesa Parrocchiale di S. Maurizio (parcel G), EPFL way/6920.",
+      "coordinateSourceId": "epfl-1808",
+      "radiusM": 60,
+      "firstSecureDate": {
+        "earliest": 1106,
+        "latest": 1106,
+        "text": {
+          "en": "The fire of 5 April 1106, which burned the church with the houses beside it (Annales Venetici breves, p. 70).",
+          "it": "L’incendio del 5 aprile 1106, che bruciò la chiesa con le case vicine (Annales Venetici breves, p. 70)."
+        }
+      },
+      "sourceIds": [
+        "annales-venetici-breves",
+        "early-1120",
+        "epfl-1808"
+      ],
+      "grades": {
+        "position": "C",
+        "date": "B",
+        "footprint": "D",
+        "height": "D",
+        "roof": "D"
+      },
+      "anchors": [
+        {
+          "name": {
+            "en": "the San Maurizio church site",
+            "it": "il sito della chiesa di San Maurizio"
+          },
+          "coordinate": [
+            12.331547,
+            45.433131
+          ],
+          "sourceId": "epfl-1808"
+        }
+      ]
+    },
+    {
+      "id": "san-vidal",
+      "name": {
+        "en": "San Vidal",
+        "it": "San Vidal"
+      },
+      "kind": "house-cluster",
+      "area": "rivoalto",
+      "editions": {
+        "c1120": {
+          "state": "present",
+          "text": {
+            "en": "Houses round San Vidal, whose church burned with the houses beside it in 1106.",
+            "it": "Case attorno a San Vidal, la cui chiesa bruciò con le case vicine nel 1106."
+          },
+          "massing": "default-on",
+          "households": {
+            "value": 19,
+            "range": [
+              11,
+              27
+            ],
+            "grade": "D",
+            "basis": {
+              "en": "A church hamlet new at c. 1120, at the packet’s working density of 14 per ha (8–20) on the 1.3 ha of land in its church’s 80 m disc that no older hamlet holds nearer: 19 households (11–27).",
+              "it": "Un abitato attorno a una chiesa nuovo intorno al 1120, alla densità di lavoro del pacchetto di 14 per ha (8–20) sui 1,3 ha di terreno del disco di 80 m della sua chiesa che nessun abitato più antico occupa più da vicino: 19 nuclei familiari (11–27)."
+            },
+            "sourceIds": [
+              "early-1120",
+              "synthesis-pre1000"
+            ]
+          },
+          "extentHa": {
+            "value": 1.3,
+            "range": [
+              1,
+              8
+            ],
+            "grade": "D"
+          },
+          "yields": {
+            "discM": 80
+          }
+        }
+      },
+      "coordinate": [
+        12.329485,
+        45.432417
+      ],
+      "coordinateMethod": "Centroid of the 1808 parcel of Chiesa di S. Vitale (parcel BB), EPFL way/6802.",
+      "coordinateSourceId": "epfl-1808",
+      "radiusM": 60,
+      "firstSecureDate": {
+        "earliest": 1106,
+        "latest": 1106,
+        "text": {
+          "en": "The fire of 5 April 1106, which burned the church with the houses beside it (Annales Venetici breves, p. 70).",
+          "it": "L’incendio del 5 aprile 1106, che bruciò la chiesa con le case vicine (Annales Venetici breves, p. 70)."
+        }
+      },
+      "sourceIds": [
+        "annales-venetici-breves",
+        "early-1120",
+        "epfl-1808"
+      ],
+      "grades": {
+        "position": "C",
+        "date": "B",
+        "footprint": "D",
+        "height": "D",
+        "roof": "D"
+      },
+      "anchors": [
+        {
+          "name": {
+            "en": "the San Vidal church site",
+            "it": "il sito della chiesa di San Vidal"
+          },
+          "coordinate": [
+            12.329485,
+            45.432417
+          ],
+          "sourceId": "epfl-1808"
+        }
+      ]
+    },
+    {
+      "id": "san-samuele",
+      "name": {
+        "en": "San Samuele",
+        "it": "San Samuele"
+      },
+      "kind": "house-cluster",
+      "area": "rivoalto",
+      "editions": {
+        "c1120": {
+          "state": "present",
+          "text": {
+            "en": "Houses round San Samuele, whose church burned with the houses beside it in 1106.",
+            "it": "Case attorno a San Samuele, la cui chiesa bruciò con le case vicine nel 1106."
+          },
+          "massing": "default-on",
+          "households": {
+            "value": 10,
+            "range": [
+              5,
+              14
+            ],
+            "grade": "D",
+            "basis": {
+              "en": "A church hamlet new at c. 1120, at the packet’s working density of 14 per ha (8–20) on the 0.7 ha of land in its church’s 80 m disc that no older hamlet holds nearer: 10 households (5–14).",
+              "it": "Un abitato attorno a una chiesa nuovo intorno al 1120, alla densità di lavoro del pacchetto di 14 per ha (8–20) sui 0,7 ha di terreno del disco di 80 m della sua chiesa che nessun abitato più antico occupa più da vicino: 10 nuclei familiari (5–14)."
+            },
+            "sourceIds": [
+              "early-1120",
+              "synthesis-pre1000"
+            ]
+          },
+          "extentHa": {
+            "value": 0.7,
+            "range": [
+              0.5,
+              8
+            ],
+            "grade": "D"
+          },
+          "yields": {
+            "discM": 80
+          }
+        }
+      },
+      "coordinate": [
+        12.32829,
+        45.43362
+      ],
+      "coordinateMethod": "The parish core san-samuele of medieval-edges.json, from the OpenStreetMap church (ODbL).",
+      "coordinateSourceId": "medieval-edges",
+      "radiusM": 60,
+      "firstSecureDate": {
+        "earliest": 1106,
+        "latest": 1106,
+        "text": {
+          "en": "The fire of 5 April 1106, which burned the church with the houses beside it (Annales Venetici breves, p. 70).",
+          "it": "L’incendio del 5 aprile 1106, che bruciò la chiesa con le case vicine (Annales Venetici breves, p. 70)."
+        }
+      },
+      "sourceIds": [
+        "annales-venetici-breves",
+        "early-1120",
+        "medieval-edges"
+      ],
+      "grades": {
+        "position": "C",
+        "date": "B",
+        "footprint": "D",
+        "height": "D",
+        "roof": "D"
+      },
+      "anchors": [
+        {
+          "name": {
+            "en": "the San Samuele parish core",
+            "it": "il nucleo parrocchiale di San Samuele"
+          },
+          "coordinate": [
+            12.32829,
+            45.43362
+          ],
+          "sourceId": "medieval-edges"
+        }
+      ]
+    },
+    {
+      "id": "sant-agnese",
+      "name": {
+        "en": "Sant’Agnese",
+        "it": "Sant’Agnese"
+      },
+      "kind": "house-cluster",
+      "area": "rivoalto",
+      "editions": {
+        "c1120": {
+          "state": "present",
+          "text": {
+            "en": "Houses round Sant’Agnese, whose church burned with the houses beside it in 1106.",
+            "it": "Case attorno a Sant’Agnese, la cui chiesa bruciò con le case vicine nel 1106."
+          },
+          "massing": "default-on",
+          "households": {
+            "value": 4,
+            "range": [
+              2,
+              6
+            ],
+            "grade": "D",
+            "basis": {
+              "en": "A church hamlet new at c. 1120, at the packet’s working density of 14 per ha (8–20) on the 0.3 ha of land in its church’s 80 m disc that no older hamlet holds nearer: 4 households (2–6).",
+              "it": "Un abitato attorno a una chiesa nuovo intorno al 1120, alla densità di lavoro del pacchetto di 14 per ha (8–20) sui 0,3 ha di terreno del disco di 80 m della sua chiesa che nessun abitato più antico occupa più da vicino: 4 nuclei familiari (2–6)."
+            },
+            "sourceIds": [
+              "early-1120",
+              "synthesis-pre1000"
+            ]
+          },
+          "extentHa": {
+            "value": 0.3,
+            "range": [
+              0.2,
+              8
+            ],
+            "grade": "D"
+          },
+          "yields": {
+            "discM": 80
+          }
+        }
+      },
+      "coordinate": [
+        12.328165,
+        45.429836
+      ],
+      "coordinateMethod": "Centroid of the 1808 parcel of Chiesa Parrocchiale di Sant’Agnese (parcel VS), EPFL way/1045.",
+      "coordinateSourceId": "epfl-1808",
+      "radiusM": 60,
+      "firstSecureDate": {
+        "earliest": 1106,
+        "latest": 1106,
+        "text": {
+          "en": "The fire of 5 April 1106, which burned the church with the houses beside it (Annales Venetici breves, p. 70).",
+          "it": "L’incendio del 5 aprile 1106, che bruciò la chiesa con le case vicine (Annales Venetici breves, p. 70)."
+        }
+      },
+      "sourceIds": [
+        "annales-venetici-breves",
+        "early-1120",
+        "epfl-1808"
+      ],
+      "grades": {
+        "position": "C",
+        "date": "B",
+        "footprint": "D",
+        "height": "D",
+        "roof": "D"
+      },
+      "anchors": [
+        {
+          "name": {
+            "en": "the Sant’Agnese church site",
+            "it": "il sito della chiesa di Sant’Agnese"
+          },
+          "coordinate": [
+            12.328165,
+            45.429836
+          ],
+          "sourceId": "epfl-1808"
+        }
+      ]
+    },
+    {
+      "id": "san-trovaso",
+      "name": {
+        "en": "San Trovaso",
+        "it": "San Trovaso"
+      },
+      "kind": "house-cluster",
+      "area": "rivoalto",
+      "editions": {
+        "c1120": {
+          "state": "present",
+          "text": {
+            "en": "Houses round San Trovaso, whose church burned with the houses beside it in 1106.",
+            "it": "Case attorno a San Trovaso, la cui chiesa bruciò con le case vicine nel 1106."
+          },
+          "massing": "default-on",
+          "households": {
+            "value": 28,
+            "range": [
+              16,
+              40
+            ],
+            "grade": "D",
+            "basis": {
+              "en": "A church hamlet new at c. 1120, at the packet’s working density of 14 per ha (8–20) on the 2 ha of land in its church’s 80 m disc that no older hamlet holds nearer: 28 households (16–40).",
+              "it": "Un abitato attorno a una chiesa nuovo intorno al 1120, alla densità di lavoro del pacchetto di 14 per ha (8–20) sui 2 ha di terreno del disco di 80 m della sua chiesa che nessun abitato più antico occupa più da vicino: 28 nuclei familiari (16–40)."
+            },
+            "sourceIds": [
+              "early-1120",
+              "synthesis-pre1000"
+            ]
+          },
+          "extentHa": {
+            "value": 2,
+            "range": [
+              1.4,
+              8
+            ],
+            "grade": "D"
+          },
+          "yields": {
+            "discM": 80
+          }
+        }
+      },
+      "coordinate": [
+        12.32603,
+        45.43079
+      ],
+      "coordinateMethod": "The parish core san-trovaso of medieval-edges.json, from the OpenStreetMap church (ODbL).",
+      "coordinateSourceId": "medieval-edges",
+      "radiusM": 60,
+      "firstSecureDate": {
+        "earliest": 1106,
+        "latest": 1106,
+        "text": {
+          "en": "The fire of 5 April 1106, which burned the church with the houses beside it (Annales Venetici breves, p. 70).",
+          "it": "L’incendio del 5 aprile 1106, che bruciò la chiesa con le case vicine (Annales Venetici breves, p. 70)."
+        }
+      },
+      "sourceIds": [
+        "annales-venetici-breves",
+        "early-1120",
+        "medieval-edges"
+      ],
+      "grades": {
+        "position": "C",
+        "date": "B",
+        "footprint": "D",
+        "height": "D",
+        "roof": "D"
+      },
+      "anchors": [
+        {
+          "name": {
+            "en": "the San Trovaso parish core",
+            "it": "il nucleo parrocchiale di San Trovaso"
+          },
+          "coordinate": [
+            12.32603,
+            45.43079
+          ],
+          "sourceId": "medieval-edges"
+        }
+      ]
+    },
+    {
+      "id": "san-barnaba",
+      "name": {
+        "en": "San Barnaba",
+        "it": "San Barnaba"
+      },
+      "kind": "house-cluster",
+      "area": "rivoalto",
+      "editions": {
+        "c1120": {
+          "state": "present",
+          "text": {
+            "en": "Houses round San Barnaba, whose church burned with the houses beside it in 1106.",
+            "it": "Case attorno a San Barnaba, la cui chiesa bruciò con le case vicine nel 1106."
+          },
+          "massing": "default-on",
+          "households": {
+            "value": 15,
+            "range": [
+              9,
+              22
+            ],
+            "grade": "D",
+            "basis": {
+              "en": "A church hamlet new at c. 1120, at the packet’s working density of 14 per ha (8–20) on the 1.1 ha of land in its church’s 80 m disc that no older hamlet holds nearer: 15 households (9–22).",
+              "it": "Un abitato attorno a una chiesa nuovo intorno al 1120, alla densità di lavoro del pacchetto di 14 per ha (8–20) sui 1,1 ha di terreno del disco di 80 m della sua chiesa che nessun abitato più antico occupa più da vicino: 15 nuclei familiari (9–22)."
+            },
+            "sourceIds": [
+              "early-1120",
+              "synthesis-pre1000"
+            ]
+          },
+          "extentHa": {
+            "value": 1.1,
+            "range": [
+              0.8,
+              8
+            ],
+            "grade": "D"
+          },
+          "yields": {
+            "discM": 80
+          }
+        }
+      },
+      "coordinate": [
+        12.325446,
+        45.433062
+      ],
+      "coordinateMethod": "Centroid of the 1808 parcel of Chiesa Parrocchiale di San Barnaba (parcel VE), EPFL way/8343.",
+      "coordinateSourceId": "epfl-1808",
+      "radiusM": 60,
+      "firstSecureDate": {
+        "earliest": 1106,
+        "latest": 1106,
+        "text": {
+          "en": "The fire of 5 April 1106, which burned the church with the houses beside it (Annales Venetici breves, p. 70).",
+          "it": "L’incendio del 5 aprile 1106, che bruciò la chiesa con le case vicine (Annales Venetici breves, p. 70)."
+        }
+      },
+      "sourceIds": [
+        "annales-venetici-breves",
+        "early-1120",
+        "epfl-1808"
+      ],
+      "grades": {
+        "position": "C",
+        "date": "B",
+        "footprint": "D",
+        "height": "D",
+        "roof": "D"
+      },
+      "anchors": [
+        {
+          "name": {
+            "en": "the San Barnaba church site",
+            "it": "il sito della chiesa di San Barnaba"
+          },
+          "coordinate": [
+            12.325446,
+            45.433062
+          ],
+          "sourceId": "epfl-1808"
+        }
+      ]
+    },
+    {
+      "id": "san-basilio",
+      "name": {
+        "en": "San Basilio",
+        "it": "San Basilio"
+      },
+      "kind": "house-cluster",
+      "area": "rivoalto",
+      "editions": {
+        "c1120": {
+          "state": "present",
+          "text": {
+            "en": "Houses round San Basilio, whose church burned with the houses beside it in 1106.",
+            "it": "Case attorno a San Basilio, la cui chiesa bruciò con le case vicine nel 1106."
+          },
+          "massing": "default-on",
+          "households": {
+            "value": 25,
+            "range": [
+              14,
+              36
+            ],
+            "grade": "D",
+            "basis": {
+              "en": "A church hamlet new at c. 1120, at the packet’s working density of 14 per ha (8–20) on the 1.8 ha of land in its church’s 80 m disc that no older hamlet holds nearer: 25 households (14–36).",
+              "it": "Un abitato attorno a una chiesa nuovo intorno al 1120, alla densità di lavoro del pacchetto di 14 per ha (8–20) sui 1,8 ha di terreno del disco di 80 m della sua chiesa che nessun abitato più antico occupa più da vicino: 25 nuclei familiari (14–36)."
+            },
+            "sourceIds": [
+              "early-1120",
+              "synthesis-pre1000"
+            ]
+          },
+          "extentHa": {
+            "value": 1.8,
+            "range": [
+              1.3,
+              8
+            ],
+            "grade": "D"
+          },
+          "yields": {
+            "discM": 80
+          }
+        }
+      },
+      "coordinate": [
+        12.321188,
+        45.431317
+      ],
+      "coordinateMethod": "Centroid of the 1808 parcel of Chiesa di San Basilio, subsidiary of San Trovaso (parcel UT), EPFL way/31058.",
+      "coordinateSourceId": "epfl-1808",
+      "radiusM": 60,
+      "firstSecureDate": {
+        "earliest": 1106,
+        "latest": 1106,
+        "text": {
+          "en": "The fire of 5 April 1106, which burned the church with the houses beside it (Annales Venetici breves, p. 70).",
+          "it": "L’incendio del 5 aprile 1106, che bruciò la chiesa con le case vicine (Annales Venetici breves, p. 70)."
+        }
+      },
+      "sourceIds": [
+        "annales-venetici-breves",
+        "early-1120",
+        "epfl-1808"
+      ],
+      "grades": {
+        "position": "C",
+        "date": "B",
+        "footprint": "D",
+        "height": "D",
+        "roof": "D"
+      },
+      "anchors": [
+        {
+          "name": {
+            "en": "the San Basilio church site",
+            "it": "il sito della chiesa di San Basilio"
+          },
+          "coordinate": [
+            12.321188,
+            45.431317
+          ],
+          "sourceId": "epfl-1808"
+        }
+      ]
+    },
+    {
+      "id": "angelo-raffaele",
+      "name": {
+        "en": "Angelo Raffaele",
+        "it": "Angelo Raffaele"
+      },
+      "kind": "house-cluster",
+      "area": "rivoalto",
+      "editions": {
+        "c1120": {
+          "state": "present",
+          "text": {
+            "en": "Houses round Angelo Raffaele, whose church burned with the houses beside it in 1106.",
+            "it": "Case attorno a Angelo Raffaele, la cui chiesa bruciò con le case vicine nel 1106."
+          },
+          "massing": "default-on",
+          "households": {
+            "value": 28,
+            "range": [
+              16,
+              39
+            ],
+            "grade": "D",
+            "basis": {
+              "en": "A church hamlet new at c. 1120, at the packet’s working density of 14 per ha (8–20) on the 2 ha of land in its church’s 80 m disc that no older hamlet holds nearer: 28 households (16–39).",
+              "it": "Un abitato attorno a una chiesa nuovo intorno al 1120, alla densità di lavoro del pacchetto di 14 per ha (8–20) sui 2 ha di terreno del disco di 80 m della sua chiesa che nessun abitato più antico occupa più da vicino: 28 nuclei familiari (16–39)."
+            },
+            "sourceIds": [
+              "early-1120",
+              "synthesis-pre1000"
+            ]
+          },
+          "extentHa": {
+            "value": 2,
+            "range": [
+              1.4,
+              8
+            ],
+            "grade": "D"
+          },
+          "yields": {
+            "discM": 80
+          }
+        }
+      },
+      "coordinate": [
+        12.31899,
+        45.43244
+      ],
+      "coordinateMethod": "The parish core angelo-raffaele of medieval-edges.json, from the OpenStreetMap church (ODbL).",
+      "coordinateSourceId": "medieval-edges",
+      "radiusM": 60,
+      "firstSecureDate": {
+        "earliest": 1106,
+        "latest": 1106,
+        "text": {
+          "en": "The fire of 5 April 1106, which burned the church with the houses beside it (Annales Venetici breves, p. 70).",
+          "it": "L’incendio del 5 aprile 1106, che bruciò la chiesa con le case vicine (Annales Venetici breves, p. 70)."
+        }
+      },
+      "sourceIds": [
+        "annales-venetici-breves",
+        "early-1120",
+        "medieval-edges"
+      ],
+      "grades": {
+        "position": "C",
+        "date": "B",
+        "footprint": "D",
+        "height": "D",
+        "roof": "D"
+      },
+      "anchors": [
+        {
+          "name": {
+            "en": "the Angelo Raffaele parish core",
+            "it": "il nucleo parrocchiale di Angelo Raffaele"
+          },
+          "coordinate": [
+            12.31899,
+            45.43244
+          ],
+          "sourceId": "medieval-edges"
+        }
+      ]
+    },
+    {
+      "id": "san-nicolo-dei-mendicoli",
+      "name": {
+        "en": "San Nicolò dei Mendicoli",
+        "it": "San Nicolò dei Mendicoli"
+      },
+      "kind": "house-cluster",
+      "area": "rivoalto",
+      "editions": {
+        "c1120": {
+          "state": "present",
+          "text": {
+            "en": "Houses round San Nicolò dei Mendicoli, whose church burned with the houses beside it in 1106.",
+            "it": "Case attorno a San Nicolò dei Mendicoli, la cui chiesa bruciò con le case vicine nel 1106."
+          },
+          "massing": "default-on",
+          "households": {
+            "value": 25,
+            "range": [
+              14,
+              35
+            ],
+            "grade": "D",
+            "basis": {
+              "en": "A church hamlet new at c. 1120, at the packet’s working density of 14 per ha (8–20) on the 1.8 ha of land in its church’s 80 m disc that no older hamlet holds nearer: 25 households (14–35).",
+              "it": "Un abitato attorno a una chiesa nuovo intorno al 1120, alla densità di lavoro del pacchetto di 14 per ha (8–20) sui 1,8 ha di terreno del disco di 80 m della sua chiesa che nessun abitato più antico occupa più da vicino: 25 nuclei familiari (14–35)."
+            },
+            "sourceIds": [
+              "early-1120",
+              "synthesis-pre1000"
+            ]
+          },
+          "extentHa": {
+            "value": 1.8,
+            "range": [
+              1.3,
+              8
+            ],
+            "grade": "D"
+          },
+          "yields": {
+            "discM": 80
+          }
+        }
+      },
+      "coordinate": [
+        12.3159,
+        45.43252
+      ],
+      "coordinateMethod": "The parish core san-nicolo-dei-mendicoli of medieval-edges.json, from the OpenStreetMap church (ODbL).",
+      "coordinateSourceId": "medieval-edges",
+      "radiusM": 60,
+      "firstSecureDate": {
+        "earliest": 1106,
+        "latest": 1106,
+        "text": {
+          "en": "The fire of 5 April 1106, which burned “Sancti Nicolay de Dorsoduro” with the houses beside it (Annales Venetici breves, p. 70); the identification with San Nicolò dei Mendicoli is C.",
+          "it": "L’incendio del 5 aprile 1106, che bruciò “Sancti Nicolay de Dorsoduro” con le case vicine (Annales Venetici breves, p. 70); l’identificazione con San Nicolò dei Mendicoli è C."
+        }
+      },
+      "sourceIds": [
+        "annales-venetici-breves",
+        "early-1120",
+        "medieval-edges"
+      ],
+      "grades": {
+        "position": "C",
+        "date": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "D"
+      },
+      "anchors": [
+        {
+          "name": {
+            "en": "the San Nicolò dei Mendicoli parish core",
+            "it": "il nucleo parrocchiale di San Nicolò dei Mendicoli"
+          },
+          "coordinate": [
+            12.3159,
+            45.43252
+          ],
+          "sourceId": "medieval-edges"
+        }
+      ]
+    },
+    {
+      "id": "san-paternian",
+      "name": {
+        "en": "San Paternian",
+        "it": "San Paternian"
+      },
+      "kind": "house-cluster",
+      "area": "rivoalto",
+      "editions": {
+        "c1120": {
+          "state": "present",
+          "text": {
+            "en": "Houses round San Paternian, whose church burned with the houses beside it in 1106.",
+            "it": "Case attorno a San Paternian, la cui chiesa bruciò con le case vicine nel 1106."
+          },
+          "massing": "default-on",
+          "households": {
+            "value": 18,
+            "range": [
+              10,
+              26
+            ],
+            "grade": "D",
+            "basis": {
+              "en": "A church hamlet new at c. 1120, at the packet’s working density of 14 per ha (8–20) on the 1.3 ha of land in its church’s 80 m disc that no older hamlet holds nearer: 18 households (10–26).",
+              "it": "Un abitato attorno a una chiesa nuovo intorno al 1120, alla densità di lavoro del pacchetto di 14 per ha (8–20) sui 1,3 ha di terreno del disco di 80 m della sua chiesa che nessun abitato più antico occupa più da vicino: 18 nuclei familiari (10–26)."
+            },
+            "sourceIds": [
+              "early-1120",
+              "synthesis-pre1000"
+            ]
+          },
+          "extentHa": {
+            "value": 1.3,
+            "range": [
+              0.9,
+              8
+            ],
+            "grade": "D"
+          },
+          "yields": {
+            "discM": 80
+          }
+        }
+      },
+      "coordinate": [
+        12.334286,
+        45.43533
+      ],
+      "coordinateMethod": "Centroid of the 1808 parcel of Chiesa sopressa di S. Paterniano (parcel 1264), as cited by the event campo-manin-san-paternian, EPFL way/6260.",
+      "coordinateSourceId": "epfl-1808",
+      "radiusM": 60,
+      "firstSecureDate": {
+        "earliest": 1106,
+        "latest": 1106,
+        "text": {
+          "en": "Dandolo names the church among those burned on 5 April 1106 with the houses beside them; the annals leave it out.",
+          "it": "Dandolo nomina la chiesa tra quelle bruciate il 5 aprile 1106 con le case vicine; gli annali la tralasciano."
+        }
+      },
+      "sourceIds": [
+        "dandolo-pastorello",
+        "early-1120",
+        "epfl-1808"
+      ],
+      "grades": {
+        "position": "C",
+        "date": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "D"
+      },
+      "anchors": [
+        {
+          "name": {
+            "en": "the San Paternian church site",
+            "it": "il sito della chiesa di San Paternian"
+          },
+          "coordinate": [
+            12.334286,
+            45.43533
+          ],
+          "sourceId": "epfl-1808"
+        }
+      ]
+    },
+    {
+      "id": "santa-croce-di-luprio",
+      "name": {
+        "en": "Santa Croce di Luprio",
+        "it": "Santa Croce di Luprio"
+      },
+      "kind": "house-cluster",
+      "area": "rivoalto",
+      "editions": {
+        "c1120": {
+          "state": "present",
+          "text": {
+            "en": "Houses round Santa Croce di Luprio, whose church is recorded in 1109.",
+            "it": "Case attorno a Santa Croce di Luprio, la cui chiesa è attestata nel 1109."
+          },
+          "massing": "default-on",
+          "households": {
+            "value": 16,
+            "range": [
+              9,
+              23
+            ],
+            "grade": "D",
+            "basis": {
+              "en": "A church hamlet new at c. 1120, at the packet’s working density of 14 per ha (8–20) on the 1.1 ha of land in its church’s 80 m disc that no older hamlet holds nearer: 16 households (9–23).",
+              "it": "Un abitato attorno a una chiesa nuovo intorno al 1120, alla densità di lavoro del pacchetto di 14 per ha (8–20) sui 1,1 ha di terreno del disco di 80 m della sua chiesa che nessun abitato più antico occupa più da vicino: 16 nuclei familiari (9–23)."
+            },
+            "sourceIds": [
+              "early-1120",
+              "synthesis-pre1000"
+            ]
+          },
+          "extentHa": {
+            "value": 1.1,
+            "range": [
+              0.8,
+              8
+            ],
+            "grade": "D"
+          },
+          "yields": {
+            "discM": 80
+          }
+        }
+      },
+      "coordinate": [
+        12.320575,
+        45.438834
+      ],
+      "coordinateMethod": "Centroid of the 1808 parcel of Chiesa delle RR. MM. Francescane di Santa Croce (parcel TX), the church rebuilt by 1342 on its site, EPFL way/17978.",
+      "coordinateSourceId": "epfl-1808",
+      "radiusM": 60,
+      "firstSecureDate": {
+        "earliest": 1109,
+        "latest": 1109,
+        "text": {
+          "en": "The Badoer gift of the church to the Cluniacs in 1109 (Dandolo; Corner).",
+          "it": "La donazione della chiesa ai Cluniacensi da parte dei Badoer nel 1109 (Dandolo; Corner)."
+        }
+      },
+      "sourceIds": [
+        "dandolo-pastorello",
+        "early-1120",
+        "epfl-1808"
+      ],
+      "grades": {
+        "position": "C",
+        "date": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "D"
+      },
+      "anchors": [
+        {
+          "name": {
+            "en": "the Santa Croce di Luprio church site",
+            "it": "il sito della chiesa di Santa Croce di Luprio"
+          },
+          "coordinate": [
+            12.320575,
+            45.438834
+          ],
+          "sourceId": "epfl-1808"
+        }
+      ]
+    },
+    {
+      "id": "san-toma",
+      "name": {
+        "en": "San Tomà",
+        "it": "San Tomà"
+      },
+      "kind": "house-cluster",
+      "area": "rivoalto",
+      "editions": {
+        "c1120": {
+          "state": "present",
+          "text": {
+            "en": "Houses round San Tomà, whose church a deed of March 1121 implies.",
+            "it": "Case attorno a San Tomà, la cui chiesa è implicata da un atto del marzo 1121."
+          },
+          "massing": "default-on",
+          "households": {
+            "value": 7,
+            "range": [
+              4,
+              10
+            ],
+            "grade": "D",
+            "basis": {
+              "en": "A church hamlet new at c. 1120, at the packet’s working density of 14 per ha (8–20) on the 0.5 ha of land in its church’s 80 m disc that no older hamlet holds nearer: 7 households (4–10).",
+              "it": "Un abitato attorno a una chiesa nuovo intorno al 1120, alla densità di lavoro del pacchetto di 14 per ha (8–20) sui 0,5 ha di terreno del disco di 80 m della sua chiesa che nessun abitato più antico occupa più da vicino: 7 nuclei familiari (4–10)."
+            },
+            "sourceIds": [
+              "early-1120",
+              "synthesis-pre1000"
+            ]
+          },
+          "extentHa": {
+            "value": 0.5,
+            "range": [
+              0.4,
+              8
+            ],
+            "grade": "D"
+          },
+          "yields": {
+            "discM": 80
+          }
+        }
+      },
+      "coordinate": [
+        12.32776,
+        45.43594
+      ],
+      "coordinateMethod": "The parish core san-toma of medieval-edges.json, from the OpenStreetMap church (ODbL).",
+      "coordinateSourceId": "medieval-edges",
+      "radiusM": 60,
+      "firstSecureDate": {
+        "earliest": 1121,
+        "latest": 1121,
+        "text": {
+          "en": "A division of land and a house at San Tomà in March 1121, with a well, an oven and a share in a piscina (Dorigo, from the Codice diplomatico veneziano, nr. 591), which implies the church a little before.",
+          "it": "Una divisione di terreno e di una casa a San Tomà nel marzo 1121, con pozzo, forno e una quota di una piscina (Dorigo, dal Codice diplomatico veneziano, nr. 591), che implica la chiesa poco prima."
+        }
+      },
+      "sourceIds": [
+        "early-1120",
+        "medieval-edges"
+      ],
+      "grades": {
+        "position": "C",
+        "date": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "D"
+      },
+      "anchors": [
+        {
+          "name": {
+            "en": "the San Tomà parish core",
+            "it": "il nucleo parrocchiale di San Tomà"
+          },
+          "coordinate": [
+            12.32776,
+            45.43594
+          ],
+          "sourceId": "medieval-edges"
+        }
+      ]
+    },
+    {
+      "id": "murano-san-salvatore",
+      "name": {
+        "en": "San Salvatore di Murano",
+        "it": "San Salvatore di Murano"
+      },
+      "kind": "house-cluster",
+      "area": "northern-lagoon",
+      "editions": {
+        "c1120": {
+          "state": "present",
+          "text": {
+            "en": "Houses round San Salvatore di Murano, whose church the judge Domenico Mauro built before 1068.",
+            "it": "Case attorno a San Salvatore di Murano, la cui chiesa il giudice Domenico Mauro costruì prima del 1068."
+          },
+          "massing": "default-on",
+          "households": {
+            "value": 3,
+            "range": [
+              2,
+              4
+            ],
+            "grade": "D",
+            "basis": {
+              "en": "A church hamlet new at c. 1120, at the packet’s working density of 14 per ha (8–20) on the 0.2 ha of land in its church’s 80 m disc that no older hamlet holds nearer: 3 households (2–4).",
+              "it": "Un abitato attorno a una chiesa nuovo intorno al 1120, alla densità di lavoro del pacchetto di 14 per ha (8–20) sui 0,2 ha di terreno del disco di 80 m della sua chiesa che nessun abitato più antico occupa più da vicino: 3 nuclei familiari (2–4)."
+            },
+            "sourceIds": [
+              "early-1120",
+              "synthesis-pre1000"
+            ]
+          },
+          "extentHa": {
+            "value": 0.2,
+            "range": [
+              0.2,
+              8
+            ],
+            "grade": "D"
+          },
+          "yields": {
+            "discM": 80
+          }
+        }
+      },
+      "coordinate": [
+        12.35511,
+        45.45816
+      ],
+      "coordinateMethod": "Feature medieval-murano-san-salvatore in early-medieval.json: a point on today’s Rio Terà San Salvador, which keeps the church’s name; position C. The same locator as the c. 1160 packet.",
+      "coordinateSourceId": "early-medieval",
+      "radiusM": 60,
+      "firstSecureDate": {
+        "earliest": 1068,
+        "latest": 1068,
+        "text": {
+          "en": "The church the judge Domenico Mauro built before a sentence of April 1068 (Castagnetti’s summary).",
+          "it": "La chiesa che il giudice Domenico Mauro costruì prima di una sentenza dell’aprile 1068 (sunto di Castagnetti)."
+        }
+      },
+      "sourceIds": [
+        "castagnetti-1992",
+        "early-1120",
+        "early-medieval"
+      ],
+      "grades": {
+        "position": "C",
+        "date": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "D"
+      },
+      "anchors": [
+        {
+          "name": {
+            "en": "the San Salvatore di Murano church site",
+            "it": "il sito della chiesa di San Salvatore di Murano"
+          },
+          "coordinate": [
+            12.35511,
+            45.45816
+          ],
+          "sourceId": "early-medieval"
+        }
+      ]
+    },
+    {
+      "id": "gradenigo-canal-front",
+      "name": {
+        "en": "The Gradenigo canal front",
+        "it": "Il fronte sul canale dei Gradenigo"
+      },
+      "kind": "market",
+      "area": "rivoalto",
+      "editions": {
+        "c1120": {
+          "state": "present",
+          "massing": "default-on",
+          "text": {
+            "en": "The Gradenigo canal front of July 1051: ten stalls with a timber upper floor on the bank of the Grand Canal at the north end of the market block, from the mouth of the rio of San Giovanni, carried from c. 1050, since no record dates their removal.",
+            "it": "Il fronte sul canale dei Gradenigo del luglio 1051: dieci botteghe con un piano superiore ligneo sulla riva del Canal Grande all’estremità settentrionale dell’isolato del mercato, dalla foce del rio di San Giovanni, riportate dal 1050 circa, poiché nessuna fonte ne data la scomparsa."
+          },
+          "extentHa": {
+            "value": 0.01,
+            "range": [
+              0.01,
+              0.01
+            ],
+            "grade": "C"
+          },
+          "market": {
+            "blockId": "rialto-market-block",
+            "bank": {
+              "stalls": 10,
+              "zone": "rivoalto-channel",
+              "setbackM": 0.5,
+              "clearM": 6,
+              "mouth": {
+                "end": -1,
+                "side": -1
+              }
+            },
+            "note": {
+              "en": "One straight row on the bank of the Grand Canal, “supra canale de rivoalto” as the deed of 1051 has it, its stalls side by side and facing the canal, each front at least half a metre behind the modelled bank, with no house, landing or boat between them and the water. The row starts at the mouth of the rio of San Giovanni Confessore, against which the deed puts Pietro Gradenigo’s three shares, and runs south-east along the bank: Pietro’s 58½ feet (20.3 m) on the canal, then Gradonico’s 19½ feet (position C).",
+              "it": "Una fila diritta sulla riva del Canal Grande, “supra canale de rivoalto” come dice l’atto del 1051, con le botteghe affiancate e rivolte al canale, ciascuna con il fronte almeno mezzo metro dietro la riva del modello, senza case, approdi o barche tra esse e l’acqua. La fila comincia alla foce del rio di San Giovanni Confessore, contro il quale l’atto pone le tre quote di Pietro Gradenigo, e corre verso sud-est lungo la riva: i 58½ piedi (20,3 m) di Pietro sul canale, poi i 19½ piedi di Gradonico (posizione C)."
+            },
+            "stall": {
+              "widthM": 2.6,
+              "depthM": 3.85,
+              "eavesM": 5.2,
+              "storeys": 2,
+              "wall": "timber",
+              "roof": "shingle",
+              "pitchDeg": 40,
+              "grades": {
+                "footprint": "C",
+                "height": "C",
+                "roof": "C",
+                "appearance": "C",
+                "date": "B",
+                "colour": "C"
+              },
+              "reason": {
+                "position": {
+                  "en": "The deed of 1051 puts Pietro Gradenigo’s three shares against the rio of San Giovanni Confessore, one end on the canal, with 58½ feet on the canal. Dorigo has the rio close his first market quadrangle, which the market block follows; Agazzi has it turn north to the Grand Canal, by the later Beccarie; either way it met the canal at the north end of the market ground. The terrain draws no rio, so the row starts on the modelled bank where the block’s north-west side, carried on past its north corner, meets the Grand Canal, the nearest point of the bank to the rio’s mouth in Dorigo’s reading (C).",
+                  "it": "L’atto del 1051 pone le tre quote di Pietro Gradenigo contro il rio di San Giovanni Confessore, con un’estremità sul canale e 58½ piedi sul canale. Per Dorigo il rio chiudeva il suo primo quadrilatero del mercato, che l’isolato segue; per Agazzi piegava a nord verso il Canal Grande, presso le future Beccarie; in entrambi i casi raggiungeva il canale all’estremità settentrionale dell’area del mercato. Il terreno non disegna il rio, perciò la fila comincia sulla riva del modello dove il lato nord-occidentale dell’isolato, prolungato oltre l’angolo settentrionale, incontra il Canal Grande, il punto della riva più vicino alla foce del rio nella lettura di Dorigo (C)."
+                },
+                "footprint": {
+                  "en": "The deed gives 58½ + 19½ = 78 feet on the canal. In the Venetian foot of 0.3477 m that is 27.1 m, the unit in which c. 1100 draws Dorigo's statio of 7–8 by 10–12 feet as 2.6 × 3.85 m, so the front holds about ten stalls; in the Roman foot it is 23.1 m (Agazzi).",
+                  "it": "L’atto dà 58½ + 19½ = 78 piedi sul canale. Nel piede veneto di 0,3477 m sono 27,1 m, l’unità in cui il 1100 circa disegna la statio di 7–8 per 10–12 piedi di Dorigo come 2,6 × 3,85 m, perciò il fronte accoglie circa dieci botteghe; nel piede romano sono 23,1 m (Agazzi)."
+                },
+                "height": {
+                  "en": "A ground storey with eaves at 2.6 m, as the c. 1100 stalls, and one timber upper floor, the deed's solarii (Agazzi: multi-storey buildings), of the same height, by the type.",
+                  "it": "Un piano terra con gronda a 2,6 m, come le bancarelle del 1100 circa, e un piano superiore ligneo, i solarii dell’atto (Agazzi: edifici a più piani), della stessa altezza, per tipo."
+                },
+                "roof": {
+                  "en": "Shingle, from the deeds' coverings of timber buildings, at 40° as on the c. 1100 stalls.",
+                  "it": "Scandole, dalle coperture degli edifici lignei negli atti, a 40° come sulle bancarelle del 1100 circa."
+                },
+                "appearance": {
+                  "en": "Timber stalls and a timber upper floor, the deed’s stationes and solarii, under shingle (C); their tones are those of weathered timber and shingle, inferred from those materials (C).",
+                  "it": "Botteghe e piano superiore di legno, le stationes e i solarii dell’atto, sotto le scandole (C); le loro tinte sono quelle del legno e delle scandole invecchiati, dedotte da quei materiali (C)."
+                },
+                "date": {
+                  "en": "The Gradenigo division of July 1051 (Codice diplomatico veneziano, nr. 114, read in Baracchi’s transcription) records these stalls with upper floors on the canal (date B). No record dates their removal, and Dorigo reads the Aurio gift of 1097 as placing the Aurio row among the Gradenigo stalls, so the front is carried to c. 1120.",
+                  "it": "La divisione Gradenigo del luglio 1051 (Codice diplomatico veneziano, nr. 114, letta nella trascrizione di Baracchi) registra queste botteghe con piani superiori sul canale (data B). Nessuna fonte ne data la scomparsa, e Dorigo legge il dono Aurio del 1097 come se ponesse la fila degli Aurio tra le botteghe dei Gradenigo, perciò il fronte è riportato al 1120 circa."
+                }
+              },
+              "sourceIds": [
+                "baracchi-1873",
+                "dorigo-1995",
+                "agazzi-2023",
+                "early-1050"
+              ]
+            }
+          }
+        }
+      },
+      "coordinate": [
+        12.334988,
+        45.438595
+      ],
+      "coordinateMethod": "Centre of the market block rialto-market-block in research/data/early-c1100-sites.json, as the c. 1050 packet locates the front.",
+      "coordinateSourceId": "early-1050",
+      "radiusM": 60,
+      "firstSecureDate": {
+        "earliest": 1051,
+        "latest": 1051,
+        "text": {
+          "en": "The Gradenigo division of July 1051 (Codice diplomatico veneziano, nr. 114), read in Baracchi’s transcription.",
+          "it": "La divisione Gradenigo del luglio 1051 (Codice diplomatico veneziano, nr. 114), letta nella trascrizione di Baracchi."
+        }
+      },
+      "sourceIds": [
+        "baracchi-1873",
+        "dorigo-1995",
+        "agazzi-2023",
+        "early-1050"
+      ],
+      "grades": {
+        "position": "C",
+        "date": "B"
+      },
+      "anchors": [
+        {
+          "name": {
+            "en": "the market block at San Giovanni Elemosinario",
+            "it": "l’isolato del mercato a San Giovanni Elemosinario"
+          },
+          "coordinate": [
+            12.334988,
+            45.438595
+          ],
+          "sourceId": "early-1050"
+        }
+      ]
+    }
+  ],
+  "waterAndYards": {}
+}

@@ -1,5 +1,6 @@
 // What the reader says about one boat: its type, why it lies where it does, its size, a grade for each attribute
 // with the reason, and the sources, all from the edition's boat record (research/data/boats/<edition>.json).
+import { speedUp } from './boat-motion.js'
 import { escape as h } from './template.js'
 
 const bi = (en, it) => ({ en, it })
@@ -73,6 +74,10 @@ export function boatCard(eraId, properties, locale) {
   const nudge = boat.nudgedM ? (locale === 'it'
     ? ` Spostamento di ${boat.nudgedM} m dal punto registrato, al posto più vicino libero sull’acqua.`
     : ` Moved ${boat.nudgedM} m from its recorded place to the nearest place clear on the water.`) : ''
+  // The motion's reason gives the type's speed; the map draws it faster.
+  const pace = boat.attributes.motion ? (locale === 'it'
+    ? ` Sulla mappa si muove a ${speedUp.toLocaleString('it')} volte la velocità indicata alla voce Movimento.`
+    : ` On the map it moves at ${speedUp} times the speed given under Motion.`) : ''
   /** @type {[string, {grade: string, reason: {en: string, it: string}}][]} */
   const rows = [...Object.entries(boat.attributes).slice(0, 3), ['roof', { grade: 'N', reason: noRoof }],
     ...Object.entries(boat.attributes).slice(3)]
@@ -82,7 +87,7 @@ export function boatCard(eraId, properties, locale) {
     <h3>${h(boat.name[locale].charAt(0).toLocaleUpperCase(locale) + boat.name[locale].slice(1))}</h3>
     <p class="record-id">${h([eraId, boat.id].join(' / '))}</p>
     <p>${h(boat.description[locale])} ${h(size)}</p>
-    <p>${h(where[locale])}${h(nudge)}</p>
+    <p>${h(where[locale])}${h(nudge)}${h(pace)}</p>
     <dl class="attribute-grades">${rows.map(([key, { grade, reason }]) =>
     `<div><dt>${h(labels[key][locale])}</dt><dd><details><summary>${h(grade)}</summary><p>${h(reason[locale])}</p></details></dd></div>`).join('')}</dl>
     <h3>${locale === 'it' ? 'Fonti' : 'Sources'}</h3><ul>${links}</ul></section>`

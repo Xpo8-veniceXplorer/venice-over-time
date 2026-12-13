@@ -1,4 +1,4 @@
-// The roof form over each c. 1100, c. 1200 and c. 1346 site volume that has one. Shared with the early map
+// The roof form over each c. 1100, c. 1120, c. 1200 and c. 1346 site volume that has one. Shared with the early map
 // style without loading Three.js. A flat extrusion top with no entry here is a placeholder: ordinary
 // fabric grades its roof D, and a detailed site may not keep one after 900.
 //
@@ -41,6 +41,13 @@ export const earlyRoofForms = {
   c1100: {
     'torcello-cathedral-orseolo': torcello['torcello-cathedral-orseolo'],
     'ducal-basilica': ducal['ducal-basilica'],
+    'medieval-lido-san-nicolo-church': { form: 'mesh' },
+  },
+  // c. 1120 adds the campanile and Santa Fosca at Torcello and the west narthex of San Marco, in the forms of c. 1200.
+  c1120: {
+    ...torcello,
+    'ducal-basilica': ducal['ducal-basilica'],
+    'ducal-basilica-west': { form: 'terrace' },
     'medieval-lido-san-nicolo-church': { form: 'mesh' },
   },
   c1200: {
@@ -107,3 +114,12 @@ export function drawsEarlyRoof(eraId, id) {
 // The basilica and open walls draw their own walls, so the map style leaves them out of its extrusions.
 export const roofMeshVolumes = [...new Set(Object.values(earlyRoofForms).flatMap(forms => Object.entries(forms)
   .filter(([, { form }]) => form === 'basilica' || form === 'walls').map(([id]) => id)))]
+
+// Where the relief is drawn, MapLibre would stand a tower's extruded shaft on each zoom's relief and its roof mesh stands
+// on zoom 14's (early-relief.js), so the mesh draws the walls too, and shaft and roof share one ground at every zoom.
+// c. 1120 is the only edition with the relief and a tower under a pyramid or drum roof.
+const towerMeshEditions = ['c1120']
+
+/** The towers of an edition whose mesh draws their walls under the roof. @param {string} eraId */
+export const towerMeshVolumes = eraId => towerMeshEditions.includes(eraId) ? Object.entries(earlyRoofForms[eraId])
+  .filter(([, { form }]) => form === 'pyramid' || form === 'drum').map(([id]) => id) : []

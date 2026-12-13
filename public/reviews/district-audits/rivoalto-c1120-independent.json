@@ -1,0 +1,764 @@
+{
+  "area": "rivoalto",
+  "edition": "c1120",
+  "key": "rivoalto/c1120",
+  "stage": "independent",
+  "status": "passed",
+  "reviewer": "Independent review of the c. 1120 edition (GPT Sol)",
+  "date": "2026-12-13",
+  "note": {
+    "en": "The Gradenigo position correction passes. The closest stall corner clears the inferred rio line by 0.011 m, and the minimum outline distance to the canal is 0.533 m.",
+    "it": "La correzione della posizione delle botteghe dei Gradenigo supera la verifica. L’angolo più vicino dista 0,011 m dalla linea ipotizzata del rio e la distanza minima dei perimetri dal canale è di 0,533 m."
+  },
+  "record": "/reviews/district-audits/rivoalto-c1120-independent.json",
+  "reviewedHead": "cbbd1121334d959ae65e82cf3e2224cee4be433d",
+  "reviewRounds": 3,
+  "method": {
+    "en": "One independent pass on the c. 1120 revision over the stack base. Compared the effective site, settlement and terrain records with the checked-in research, the dated sources as transcribed or cited there, and the documented departures. Checked all six attributes of each detailed site, the bilingual edition and place texts, and the source register. Measured the generated polygons independently on a local metre grid. Captured the production viewer at fixed cameras. External historical sources were assessed through the readings in the repository.",
+    "it": "Un’unica revisione indipendente del 1120 circa rispetto alla revisione di base. Le schede effettive dei siti, degli abitati e del terreno sono state confrontate con la ricerca nel repository, le fonti datate come trascritte o citate e gli scostamenti dichiarati. Sono stati verificati i sei attributi di ogni sito di dettaglio, i testi bilingui dell’edizione e dei luoghi e il registro delle fonti. I poligoni generati sono stati misurati indipendentemente su una griglia metrica locale. Le inquadrature fisse sono state riprese nella versione di produzione. Le fonti storiche esterne sono state valutate attraverso le letture nel repository."
+  },
+  "sample": {
+    "run": "c1120-54e1cc4a143bcd56db58a7cb523dc76a642d8948",
+    "method": "SHA-256 of JSON.stringify([area, edition, run, featureId]), lexicographic digest order with feature ID as tie-break. First 12 household roof units, including sheds. Market stalls were reviewed with the market.",
+    "population": 4083,
+    "requested": 12,
+    "ordinary": [
+      "c1120-rialto-nova-shed-045",
+      "c1120-rialto-nova-shed-044",
+      "c1120-san-zaccaria-shed-041",
+      "c1120-grand-canal-bend-house-001",
+      "c1120-san-toma-shed-001",
+      "c1120-civitas-strip-shed-252",
+      "c1120-olivolo-shed-071",
+      "c1120-san-benetto-shed-029",
+      "c1120-upper-bend-shed-045",
+      "c1120-civitas-strip-shed-002",
+      "c1120-san-zulian-shed-027",
+      "c1120-rialto-nova-house-008"
+    ],
+    "attributes": [
+      "position",
+      "footprint",
+      "height",
+      "roof",
+      "appearance",
+      "date"
+    ],
+    "checkedAttributes": 72,
+    "failedAttributes": 0,
+    "failureRate": 0,
+    "notes": [
+      "The population comprises 4,083 Rivoalto household roof units, including 2,050 houses and 2,033 sheds. Market stalls are checked with the market.",
+      "The seeded draw contains two timber-frame houses and ten sheds. The two houses are 4.50 × 10.00 m and 5.00 × 9.01 m measured, with 2.8 and 3.0 m eaves. The ten sheds are about 3.5 × 6 m at 2.2 m eaves, with the inherited plank shed type. Sampled roofs are reed thatch at 50° or shingles at 40°. Positions, dates and materials follow each conjectural settlement profile.",
+      "The civitas is at 35.3 households per ha. All populated Rivoalto hamlets and Rialto groups lie within 8–20 per ha. The wider house check counted 208 two-level and 96 masonry houses in Rivoalto, or 10.1% and 4.7%. Across the edition the figures are 237 and 105 of 2,330, or 10.2% and 4.5%. All 105 masonry houses are first-row slots. Three lie in San Zulian, where the 1115 deed supports bank placement. This also checked house types outside the seeded draw."
+    ],
+    "measurements": [
+      {
+        "id": "c1120-rialto-nova-shed-045",
+        "type": "shed",
+        "widthM": 3.5,
+        "lengthM": 6,
+        "eavesM": 2.2,
+        "roof": "reed-thatch",
+        "pitchDeg": 50,
+        "groundDensityPerHa": 20,
+        "grades": {
+          "position": "C",
+          "footprint": "D",
+          "height": "D",
+          "roof": "D",
+          "appearance": "D",
+          "date": "C",
+          "material": "C",
+          "colour": "D"
+        }
+      },
+      {
+        "id": "c1120-rialto-nova-shed-044",
+        "type": "shed",
+        "widthM": 3.5,
+        "lengthM": 6,
+        "eavesM": 2.2,
+        "roof": "reed-thatch",
+        "pitchDeg": 50,
+        "groundDensityPerHa": 20,
+        "grades": {
+          "position": "C",
+          "footprint": "D",
+          "height": "D",
+          "roof": "D",
+          "appearance": "D",
+          "date": "C",
+          "material": "C",
+          "colour": "D"
+        }
+      },
+      {
+        "id": "c1120-san-zaccaria-shed-041",
+        "type": "shed",
+        "widthM": 3.5,
+        "lengthM": 6,
+        "eavesM": 2.2,
+        "roof": "shingle",
+        "pitchDeg": 40,
+        "groundDensityPerHa": 19.4,
+        "grades": {
+          "position": "C",
+          "footprint": "D",
+          "height": "D",
+          "roof": "D",
+          "appearance": "D",
+          "date": "C",
+          "material": "C",
+          "colour": "D"
+        }
+      },
+      {
+        "id": "c1120-grand-canal-bend-house-001",
+        "type": "house",
+        "widthM": 4.5,
+        "lengthM": 10,
+        "eavesM": 2.8,
+        "roof": "reed-thatch",
+        "pitchDeg": 50,
+        "groundDensityPerHa": 12.5,
+        "grades": {
+          "position": "C",
+          "footprint": "D",
+          "height": "D",
+          "roof": "D",
+          "appearance": "D",
+          "date": "C",
+          "material": "C",
+          "colour": "D"
+        }
+      },
+      {
+        "id": "c1120-san-toma-shed-001",
+        "type": "shed",
+        "widthM": 3.5,
+        "lengthM": 6,
+        "eavesM": 2.2,
+        "roof": "reed-thatch",
+        "pitchDeg": 50,
+        "groundDensityPerHa": 14.2,
+        "grades": {
+          "position": "C",
+          "footprint": "D",
+          "height": "D",
+          "roof": "D",
+          "appearance": "D",
+          "date": "C",
+          "material": "C",
+          "colour": "D"
+        }
+      },
+      {
+        "id": "c1120-civitas-strip-shed-252",
+        "type": "shed",
+        "widthM": 3.5,
+        "lengthM": 6,
+        "eavesM": 2.2,
+        "roof": "reed-thatch",
+        "pitchDeg": 50,
+        "groundDensityPerHa": 35.3,
+        "grades": {
+          "position": "C",
+          "footprint": "D",
+          "height": "D",
+          "roof": "D",
+          "appearance": "D",
+          "date": "C",
+          "material": "C",
+          "colour": "D"
+        }
+      },
+      {
+        "id": "c1120-olivolo-shed-071",
+        "type": "shed",
+        "widthM": 3.5,
+        "lengthM": 6,
+        "eavesM": 2.2,
+        "roof": "reed-thatch",
+        "pitchDeg": 50,
+        "groundDensityPerHa": 15.9,
+        "grades": {
+          "position": "C",
+          "footprint": "D",
+          "height": "D",
+          "roof": "D",
+          "appearance": "D",
+          "date": "C",
+          "material": "C",
+          "colour": "D"
+        }
+      },
+      {
+        "id": "c1120-san-benetto-shed-029",
+        "type": "shed",
+        "widthM": 3.5,
+        "lengthM": 6,
+        "eavesM": 2.2,
+        "roof": "reed-thatch",
+        "pitchDeg": 50,
+        "groundDensityPerHa": 13.6,
+        "grades": {
+          "position": "C",
+          "footprint": "D",
+          "height": "D",
+          "roof": "D",
+          "appearance": "D",
+          "date": "C",
+          "material": "C",
+          "colour": "D"
+        }
+      },
+      {
+        "id": "c1120-upper-bend-shed-045",
+        "type": "shed",
+        "widthM": 3.5,
+        "lengthM": 6,
+        "eavesM": 2.2,
+        "roof": "reed-thatch",
+        "pitchDeg": 50,
+        "groundDensityPerHa": 17.7,
+        "grades": {
+          "position": "C",
+          "footprint": "D",
+          "height": "D",
+          "roof": "D",
+          "appearance": "D",
+          "date": "C",
+          "material": "C",
+          "colour": "D"
+        }
+      },
+      {
+        "id": "c1120-civitas-strip-shed-002",
+        "type": "shed",
+        "widthM": 3.5,
+        "lengthM": 6,
+        "eavesM": 2.2,
+        "roof": "reed-thatch",
+        "pitchDeg": 50,
+        "groundDensityPerHa": 35.3,
+        "grades": {
+          "position": "C",
+          "footprint": "D",
+          "height": "D",
+          "roof": "D",
+          "appearance": "D",
+          "date": "C",
+          "material": "C",
+          "colour": "D"
+        }
+      },
+      {
+        "id": "c1120-san-zulian-shed-027",
+        "type": "shed",
+        "widthM": 3.5,
+        "lengthM": 6,
+        "eavesM": 2.2,
+        "roof": "reed-thatch",
+        "pitchDeg": 50,
+        "groundDensityPerHa": 18.2,
+        "grades": {
+          "position": "C",
+          "footprint": "D",
+          "height": "D",
+          "roof": "D",
+          "appearance": "D",
+          "date": "C",
+          "material": "C",
+          "colour": "D"
+        }
+      },
+      {
+        "id": "c1120-rialto-nova-house-008",
+        "type": "house",
+        "widthM": 5,
+        "lengthM": 9,
+        "eavesM": 3,
+        "roof": "reed-thatch",
+        "pitchDeg": 50,
+        "groundDensityPerHa": 20,
+        "grades": {
+          "position": "C",
+          "footprint": "D",
+          "height": "D",
+          "roof": "D",
+          "appearance": "D",
+          "date": "C",
+          "material": "C",
+          "colour": "D"
+        }
+      }
+    ]
+  },
+  "originalFailures": [
+    {
+      "id": "gradenigo-canal-front",
+      "attributes": [
+        "position"
+      ],
+      "finding": "The 1051 division places the stalls directly on the Rialto canal. The ten modelled footprints are 26.7–33.7 m from the Grand Canal terrain polygon and 12.7–28.3 m from the nearest dry ground edge at working water. The nearest line from stall 010 to the canal crosses about 15 m of c1120-rialto-nova-elite-005. The market view shows a row of conjectural buildings occupying the bank in front of the stalls.",
+      "evidence": [
+        "research/data/early-1050.json#houses.parameters.c1050.marketCanalFront",
+        "research/notes/early/early-1050.md#the-rialto-bank-in-july-1051",
+        "research/data/early-settlement-c1120.geojson",
+        "research/data/early-lagoon/geometry-c1120.json",
+        "research/notes/early/settlement-1120.md#the-rialto-market-and-the-gradenigo-canal-front"
+      ],
+      "correction": "Place the Gradenigo row on the inferred north canal bank, clear its water frontage of conjectural housing and reconcile the market boundary with the canal plot. Verify against the shoreline as well as the market centre.",
+      "status": "resolved",
+      "round2Finding": "All ten footprints stand on land, 0.48–0.50 m from the modelled Grand Canal polygon. Their frontage is clear through 6 m of canal water. All 124 market stall footprints match c. 1100. The 1051 deed and the two readings of the local rio support the inferred bank reach at C. The exact placement along the bank is identified as conjectural (D) in the method note.",
+      "round3Finding": "The original bank and blocked frontage failure remains resolved. The moved row sits wholly on dry land, faces clear water for 6 m beyond the bank, and leaves all 124 market stall footprints unchanged. The 1051 deed supports the sequence of Pietro’s 58½ feet followed by Gradonico’s 19½ feet. The bilingual rationale credits Dorigo’s quadrangle and Agazzi’s alternative, explains that the terrain draws no rio and supports inferred position C. The as-built northwest end projects about 1.6 m past the point where the extended northwest side meets the channel, and its shortest measured outward clearance is 0.23 m despite the documented 0.5 m minimum."
+    },
+    {
+      "id": "ducal-basilica-west",
+      "attributes": [
+        "date",
+        "footprint"
+      ],
+      "finding": "The packet and the site card promise a selectable reading without the west narthex. All four accepted church reading values still include the west narthex in both the feature collection and landmark mesh. The reading control is scoped to the c. 840 plans.",
+      "evidence": [
+        "research/data/early-1120.json#contested",
+        "research/notes/early/early-1120.md#contested-readings",
+        "research/data/early-c1120-sites.json",
+        "src/state.js",
+        "src/early-sites.js",
+        "src/early-ducal.js",
+        "src/early-reader.js",
+        "docs/citywide-3d-delivery-plan.md#accuracy-standard",
+        "research/notes/early/settlement-1120.md#contested-readings"
+      ],
+      "correction": "Add a cited c. 1120 alternative that hides both the west narthex footprint and the additive façade mesh, and verify that the default and alternative round-trip in the view.",
+      "status": "resolved",
+      "round2Finding": "The English and Italian records describe the alternative, and the research packet still calls it switchable. The accuracy standard requires a cited, switchable reading. All four c. 840 values retain the footprint at c. 1120, and the two ducal captures with different values are pixel-identical. To resolve this, keep the bare-brick narthex as the default and add a cited bilingual c. 1120 control for the no-narthex reading. The alternative must remove the footprint in flat view and the additive façade mesh in 3D, keep the rest of the basilica, and re-open the selected reading from a shared URL. Verify switching in both directions and both views.",
+      "round3Finding": "The cited San Marco control works in English and Italian. In both flat and 3D views the default draws the west narthex. The absent reading removes its footprint and façade mesh while retaining the basilica. The Share button’s URLs reopen both readings in each view."
+    },
+    {
+      "id": "gradenigo-canal-front",
+      "attributes": [
+        "appearance"
+      ],
+      "finding": "The stationes and solarii support inferred timber at C. The profile separately assigns the detailed frontage colour D and calls it a schematic tone.",
+      "evidence": [
+        "research/data/early-1050.json#houses.parameters.c1050.marketCanalFront",
+        "research/data/early-settlement-c1120.geojson",
+        "docs/citywide-3d-delivery-plan.md#accuracy-standard",
+        "AGENTS.md"
+      ],
+      "correction": "Use a cited grade C inference from the documented timber and shingle materials for the visible tone, or withhold the unsupported detailed colour treatment.",
+      "status": "resolved",
+      "round2Finding": "The generated profile gives both material and colour C. The English and Italian reasoning derives the visible tones from weathered timber and shingle and cites the evidence for the timber stalls and upper floors."
+    },
+    {
+      "id": "rialto-market",
+      "attributes": [
+        "appearance"
+      ],
+      "finding": "The 114 ordinary stalls in the detailed market have an appearance grade of C for the timber type, with explicit D colour and a schematic tone. The bilingual area reader also calls the timber stalls broadly grade D, although the individual profiles grade their inferred form and materials C.",
+      "evidence": [
+        "research/data/early-settlement-c1120.geojson",
+        "research/notes/early/settlement-1120.md#the-rialto-market-and-the-gradenigo-canal-front",
+        "src/early-editions.js",
+        "docs/citywide-3d-delivery-plan.md#accuracy-standard",
+        "AGENTS.md"
+      ],
+      "correction": "Use a cited grade C inference for the timber and shingle tones or withhold the unsupported detailed colour treatment. In both languages, attach grade D to the conjectural row layout and counts and state the applicable grades for the individual stalls.",
+      "status": "resolved",
+      "round2Finding": "The c. 1120 profile grades colour C as an inference from weathered timber and shingle, with the deeds cited. The two area summaries reserve D for the stall rows and count. The byte-identical c. 1100 output retains its separate D colour grade."
+    },
+    {
+      "id": "ducal-castrum-hall",
+      "attributes": [
+        "date"
+      ],
+      "finding": "The c. 1120 override assigns B to the mapped hall based on the partial palace fire and Henry V’s stay. Dandolo is a later source and describes the palace as a whole. The packet grades the stay C. The cited evidence dates the older hall and the continued use of the palace, but survival of this particular hall into c. 1120 is inferred.",
+      "evidence": [
+        "research/data/early-c1120-sites.json",
+        "research/data/early-c1100-sites.json",
+        "research/notes/early/early-1120.md#written-anchors",
+        "docs/citywide-3d-delivery-plan.md#accuracy-standard"
+      ],
+      "correction": "Grade the c. 1120 survival of the hall C and cite the earlier hall, the annals for the palace fire and Dandolo for the continued use of the palace separately.",
+      "status": "resolved",
+      "round2Finding": "The effective site record grades survival of this hall C in both languages. It uses John the Deacon for the earlier hall, the annals for the 1106 palace fire, and Dandolo for the partial damage and Henry V’s lodging in 1116."
+    },
+    {
+      "id": "ducal-campanile-base",
+      "attributes": [
+        "appearance"
+      ],
+      "finding": "The c. 1120 site card retains the grade C appearance and rendered brick-tone plan marker but overrides the c. 1100 note that identifies reused Roman brick and stone as an inference. There is no c. 1120 surface appearance entry to give the reasoning to the reader.",
+      "evidence": [
+        "research/data/early-c1120-sites.json",
+        "research/data/early-c1100-sites.json",
+        "research/data/early-ducal.json",
+        "research/data/period-appearance.json",
+        "src/early-reader.js",
+        "docs/citywide-3d-delivery-plan.md#accuracy-standard"
+      ],
+      "correction": "Restore the cited brick-and-stone inference and distinguish the plan marker tint from a historical colour in the English and Italian c. 1120 record.",
+      "status": "resolved",
+      "round2Finding": "The effective English and Italian notes give the grade C inference of reused Roman brick and stone from the Procuratoria and Dorigo. They identify the plan tint as a convention for the base and distinguish it from a recorded colour."
+    },
+    {
+      "id": "san-basso-early-church",
+      "attributes": [
+        "footprint"
+      ],
+      "finding": "The Point and N footprint correctly implement the documented locator departure. Both reader notes still say that a volume marks the church’s presence before explaining that there is no volume.",
+      "evidence": [
+        "research/data/early-c1120-sites.json",
+        "research/notes/early/settlement-1120.md#departures-from-the-packet"
+      ],
+      "correction": "Say that the locator marks the documented church site in both languages.",
+      "status": "resolved",
+      "round2Finding": "The effective English and Italian notes both identify the documented church site as a locator, matching the Point geometry and N footprint."
+    }
+  ],
+  "observations": [
+    "All 48 selected IDs, centre coordinates, locator derivations, 80 m radii and 22 new-disc flags agree with the packet. The 26 earlier centres are retained. All selected churches have a site record, with 47 volumes and the documented San Basso locator departure. The 21 new generic volumes use the Equilo footprint and schematic height and roof. Fire dates agree with the January and April 1106 and January 1117 lists in both languages. The December 1120 San Pietro fire is later than the scene. Santa Scolastica, San Secondo and San Giacomo in Paludo are held, and Santa Maria della Carità is absent.",
+    "Low, working and high water are −0.91, −0.65 and −0.40 m relative to ZMPS. Made ground measures 52.05 ha against 31.49 ha at c. 1100, at 0.45 m above working water. The site note explicitly documents the additional c. 1120 flat fill inside the later town and its grade D outline and height. The altered ground and the reader’s seven sensitive Rivoalto cells, about 7.4 km², agree with the terrain audit.",
+    "The Luprio pans are removed. Their former 12.16 ha draws mainly as tidal flat, with a small marsh fringe at working water. The east-Castello complex is 12.17 ha and lies on the flats west of the San Pietro channel, clear of its 80 m disc. The scale comes from the Luprio analogue. The local rio identification and position are C, with D extent and C date, openly attributed to Hocquet. The pre-1046 Castello pans remain a separate held record.",
+    "The 13 new Rivoalto hamlets add 213 households on free disc ground at the working rate of 14 per ha, preserving 1,837 households in the older nuclei. No household roof footprint intersects any of the five retained never-zones, the modelled vineyard or forum, the market block, a lake, a salt pan or the mill lake by more than 0.005 m². The c. 1120 lapsed polygons, San Basso and the rounded Gradenigo frontage are explicitly documented departures.",
+    "The required exclusions hold in the edition data and rendered checks. They include the Rialto bridge, Arsenale, Luprio pans, pre-1148 campanile elevation, later San Marco cladding and Piazza, curved roof tiles, post-window foundations and relics, fire outlines and ruin forms, the Fusina Brenta mouth, old Metamauco geometry and houses at New Malamocco. San Pietro retains the c. 1100 representation.",
+    "The bilingual edition title and summary match the packet. The Olivolo history places the December 1120 fire after the scene, and the campanile and Arsenale histories distinguish the pre-height shaft and the 1106 salt pans from later building work. The claimed San Stae site classes were independently checked as marsh, mudflat and open water. Source IDs on the effective site records all resolve. The c. 1200 overview shows the later crossing and denser land instead of carrying the c. 1120 scene forward."
+  ],
+  "siteChecks": [
+    {
+      "id": "ducal-basilica",
+      "grades": {
+        "position": "A",
+        "footprint": "C",
+        "height": "C",
+        "roof": "C",
+        "appearance": "C",
+        "date": "B"
+      },
+      "evidence": [
+        "research/data/early-c1120-sites.json",
+        "research/data/early-ducal.json",
+        "research/data/period-appearance.json",
+        "research/notes/early/early-1120.md#landmarks"
+      ],
+      "finding": "Surveyed surviving alignment supports position A. The simplified Greek cross and apses, 19 m to the dome springing, five low brick domes and inferred bare brick support the four C form or appearance grades. The researched 8 October 1094 dedication supports the packet’s documentary date B. The 1106 fire leaves the form unchanged in the reconstruction."
+    },
+    {
+      "id": "ducal-basilica-west",
+      "grades": {
+        "position": "C",
+        "footprint": "C",
+        "height": "C",
+        "roof": "C",
+        "appearance": "C",
+        "date": "C"
+      },
+      "evidence": [
+        "research/data/early-c1120-sites.json",
+        "research/data/early-ducal.json",
+        "research/data/period-appearance.json",
+        "research/data/early-1120.json#contested"
+      ],
+      "finding": "The west front alignment, 10 m carried-back height and flat terrace are inferred from the later fit. Dandolo’s 1102 atrium burial, Lorenzoni’s façade-side reading and the surviving early façade evidence support date C and the bare brick default. The selectable no-narthex reading removes the footprint in flat view and its façade mesh in 3D."
+    },
+    {
+      "id": "ducal-castrum",
+      "grades": {
+        "position": "C",
+        "footprint": "C",
+        "height": "N",
+        "roof": "N",
+        "appearance": "C",
+        "date": "B"
+      },
+      "evidence": [
+        "research/data/early-c1120-sites.json",
+        "research/data/early-c1100-sites.json",
+        "research/data/early-ducal.json",
+        "research/notes/early/early-1120.md#landmarks"
+      ],
+      "finding": "The ground plan follows the inherited, clipped enclosure, with C position and footprint and an inferred masonry plan tint. The 1106 palace notice supports the packet’s documentary castle date B. Its zero height and lack of a roof correctly carry N."
+    },
+    {
+      "id": "ducal-castrum-towers",
+      "grades": {
+        "position": "C",
+        "footprint": "C",
+        "height": "N",
+        "roof": "N",
+        "appearance": "C",
+        "date": "C"
+      },
+      "evidence": [
+        "research/data/early-c1120-sites.json",
+        "research/data/early-c1100-sites.json",
+        "research/data/early-ducal.json"
+      ],
+      "finding": "The three zero-height plan marks retain the inferred corner positions, footprints and masonry tint, with N for height and roof. John the Deacon names the east tower only, so the survival of the ensemble is C."
+    },
+    {
+      "id": "ducal-castrum-hall",
+      "grades": {
+        "position": "C",
+        "footprint": "C",
+        "height": "N",
+        "roof": "N",
+        "appearance": "C",
+        "date": "B"
+      },
+      "evidence": [
+        "research/data/early-c1120-sites.json",
+        "research/data/early-c1100-sites.json",
+        "research/data/early-ducal.json",
+        "research/notes/early/early-1120.md#written-anchors"
+      ],
+      "finding": "The carried plan and inferred masonry tint support position, footprint and appearance C, with height and roof N. The packet’s records name the palace and support inferred survival of the modelled hall at C."
+    },
+    {
+      "id": "ducal-campanile-base",
+      "grades": {
+        "position": "C",
+        "footprint": "C",
+        "height": "N",
+        "roof": "N",
+        "appearance": "C",
+        "date": "C"
+      },
+      "evidence": [
+        "research/data/early-c1120-sites.json",
+        "research/data/early-c1100-sites.json",
+        "research/data/early-ducal.json",
+        "research/notes/early/early-1120.md#landmarks"
+      ],
+      "finding": "Its four measured sides are 12.0 m, and it marks the later tower site without a volume, belfry or spire. Position and footprint C follow the known site and inherited base. Height and roof N apply to the drawn plan. The Procuratoria chronology supports date C for the 939–991 shaft in this edition, and the 1117 report names no tower. The appearance inference needs to be visible in the c. 1120 card."
+    },
+    {
+      "id": "rialto-market-block",
+      "grades": {
+        "position": "C",
+        "footprint": "C",
+        "height": "N",
+        "roof": "N",
+        "appearance": "C",
+        "date": "B"
+      },
+      "evidence": [
+        "research/data/early-c1120-sites.json",
+        "research/data/early-c1100-sites.json",
+        "research/data/early-settlement-c1120.geojson",
+        "research/notes/early/settlement-1120.md#the-rialto-market-and-the-gradenigo-canal-front"
+      ],
+      "finding": "The open ground covers 6,318 m², consistent with the approximately 89 × 71 m inference from Dorigo’s 300 × 240 Roman feet. The 1808 church alignments guide its grade C position and orientation. The deed’s open plots and garden support the grade C unpaved appearance. Height and roof are N for ground. The 1051 and 1097 records support the documentary date, with the confinio also recorded in 1120."
+    },
+    {
+      "id": "rialto-market",
+      "grades": {
+        "position": "C",
+        "footprint": "C",
+        "height": "C",
+        "roof": "C",
+        "appearance": "C",
+        "date": "C",
+        "material": "C",
+        "colour": "D"
+      },
+      "evidence": [
+        "research/data/early-settlement-c1120.geojson",
+        "research/notes/early/settlement-1120.md#the-rialto-market-and-the-gradenigo-canal-front",
+        "research/notes/early/settlement-1100.md#the-rialto-market"
+      ],
+      "finding": "All 114 remaining stalls have the 2.6 × 3.85 m statio section, timber walls, a single 2.6 m storey and 40° shingle gables from the period type. The C position is inferred from the market block and the exact rows and count are conjectural. Date C distinguishes the inferred stalls from the deed-dated market. The profile separately grades schematic colour D."
+    },
+    {
+      "id": "gradenigo-canal-front",
+      "grades": {
+        "position": "C",
+        "footprint": "C",
+        "height": "C",
+        "roof": "C",
+        "appearance": "C",
+        "date": "B",
+        "material": "C",
+        "colour": "C"
+      },
+      "evidence": [
+        "research/data/early-settlement-c1120.geojson",
+        "research/data/early-lagoon/geometry-c1120.json",
+        "research/data/early-1050.json#houses.parameters.c1050.marketCanalFront",
+        "research/notes/early/early-1050.md#the-rialto-bank-in-july-1051",
+        "research/data/early-settlement-1120.json",
+        "research/notes/early/settlement-1120.md#the-rialto-market-and-the-gradenigo-canal-front"
+      ],
+      "finding": "The ten 2.6 × 3.85 m footprints form a straight row about 26.00 m long, the documented approximation of the deed’s 27.1 m in Venetian feet. All nine neighbour pairs share both edge vertices and have no interior overlap. Each stall retains a timber upper floor, 5.2 m eaves and a 40° shingle roof. The 1051 division and Dorigo’s reading of the 1097 Aurio gift support date B and retention into c. 1120. The generated record assigns inferred position and colour C, with no D grade."
+    },
+    {
+      "id": "rialto-mint",
+      "grades": {
+        "position": "C",
+        "footprint": "N",
+        "height": "N",
+        "roof": "N",
+        "appearance": "N",
+        "date": "B"
+      },
+      "evidence": [
+        "research/data/early-c1120-sites.json",
+        "research/notes/early/early-1120.md#written-anchors"
+      ],
+      "finding": "Point around 6 m inside the modelled San Bartolomeo bank, at the later bridge landing indicated by Dorigo. The September 1112 deed is cited through Dorigo. As a locator it has no footprint, height, roof or appearance."
+    },
+    {
+      "id": "rialto-forum",
+      "grades": {
+        "position": "C",
+        "footprint": "N",
+        "height": "N",
+        "roof": "N",
+        "appearance": "N",
+        "date": "B"
+      },
+      "evidence": [
+        "research/data/early-c1120-sites.json",
+        "research/data/early-rivoalto.json",
+        "research/notes/early/early-1120.md#written-anchors"
+      ],
+      "finding": "The Point recalls John the Deacon’s forum and the position between San Demetrio and Santi Apostoli in the 1112 deed as read by Dorigo. Position C and date B are consistent with those readings. Footprint, height, roof and appearance are N. The modelled exclusion keeps it open."
+    },
+    {
+      "id": "san-silvestro-vineyard",
+      "grades": {
+        "position": "C",
+        "footprint": "N",
+        "height": "N",
+        "roof": "N",
+        "appearance": "N",
+        "date": "C"
+      },
+      "evidence": [
+        "research/data/early-c1120-sites.json",
+        "research/data/early-settlement-c1120.geojson",
+        "research/notes/early/early-1120.md#the-edge-of-built-ground"
+      ],
+      "finding": "Grade C position and date rely on Agazzi’s account of the 1098 parcel division and the remembered site. Its four N grades reflect a Point locator. The modelled vineyard area remains clear of household buildings."
+    }
+  ],
+  "visual": {
+    "browser": "Headless Chromium 159.0.8154.6 through the repository’s Playwright, with a local Vite production preview",
+    "cameras": [
+      "overview 12.34330,45.43480,14.50,29.0,0.0",
+      "ducal 12.34020,45.43367,16.80,45.0,345.0",
+      "market 12.33499,45.43860,18.00,45.0,325.0"
+    ],
+    "modes": [
+      "3D working water",
+      "3D high water",
+      "flat working water",
+      "c. 1100 and c. 1200 overview in 3D at working water"
+    ],
+    "captures": 11,
+    "consoleErrors": 0,
+    "pageErrors": 0,
+    "httpErrors": 0,
+    "externalRequests": 0,
+    "screenshots": "System temporary directory",
+    "findings": [
+      "Five low brick domes, the bare west narthex, the castle plans, the campanile base and the market rows are legible. The bank-side household buildings in front of the Gradenigo row are visible in the 3D and flat market views.",
+      "The higher water covers the shallow flats while keeping the core sites visible. The open Rialto channel is consistent across c. 1100 and c. 1120. The c. 1200 view adds the crossing. No modern scene asset requests were observed.",
+      "Chromium emitted four WebGL ReadPixels stall warnings during capture. No console, page, HTTP or unexpected request failures occurred."
+    ]
+  },
+  "regression": {
+    "stackBase": "18549ab71becde4c20d8a438938c3398c2e408ca",
+    "result": "All four documented generators exited successfully and git status was clean before this audit record was written. The c. 1100 settlement GeoJSON, site packet, archipelago and terrain files match the stack base byte for byte. The c. 1100 row of the shared sea-level file also matches. All 29 tests in the three c. 1120 edition, settlement and terrain test files passed."
+  },
+  "sources": [
+    "docs/citywide-3d-delivery-plan.md#accuracy-standard",
+    "research/notes/early/early-1120.md",
+    "research/data/early-1120.json",
+    "research/data/early-1050.json#houses.parameters.c1050.marketCanalFront",
+    "research/notes/early/early-1050.md",
+    "research/notes/early/settlement-1120.md",
+    "research/notes/early/settlement-1100.md",
+    "research/data/early-c1100-sites.json",
+    "research/data/early-c1120-sites.json",
+    "research/data/early-ducal.json",
+    "research/data/early-rivoalto.json",
+    "research/data/period-appearance.json",
+    "research/data/early-settlement-c1120.geojson",
+    "research/data/early-settlement-1120.json",
+    "research/data/early-lagoon/rivoalto-archipelago-c1120.json",
+    "research/data/early-lagoon/geometry-c1120.json",
+    "research/data/early-lagoon/sea-levels.json",
+    "research/directory/datasets/c1120-edition.json",
+    "research/directory/notes/c1120-edition.json",
+    "research/directory/sources/c1120-edition.json",
+    "research/directory/gaps/c1120-edition.json"
+  ],
+  "rechecks": [
+    {
+      "run": "c1120-recheck-926f2ae589cbe3cd457e84f051be2f04b92cc2d4",
+      "date": "2026-12-12",
+      "reviewedHead": "926f2ae589cbe3cd457e84f051be2f04b92cc2d4",
+      "status": "corrections-required",
+      "original": {
+        "status": "corrections-required",
+        "reviewedHead": "54e1cc4a143bcd56db58a7cb523dc76a642d8948",
+        "note": {
+          "en": "The Gradenigo stalls stand behind the modelled canal bank, and the no-narthex reading cannot be selected. The market colours, the date grade of the castle hall and two reader records need corrections. The church discs, household sample and generator regression checks passed.",
+          "it": "Le botteghe dei Gradenigo si trovano arretrate rispetto alla riva del canale nel modello, e la lettura senza nartece non è selezionabile. Vanno corretti i colori del mercato, il grado della datazione della sala del castello e due schede del lettore. Sono state superate le verifiche dei dischi delle chiese, del campione delle abitazioni e della riproducibilità della generazione."
+        }
+      },
+      "visual": {
+        "browser": "Headless Chromium 159.0.8154.6 through Playwright, against a local Vite production preview at working water",
+        "cameras": [
+          "market 12.33499,45.43860,18.00,45.0,325.0",
+          "ducal 12.34020,45.43367,16.80,45.0,345.0"
+        ],
+        "captures": 4,
+        "screenshots": "System temporary directory",
+        "finding": "The 3D and flat Rialto captures show the ten bank-side Gradenigo stalls facing open water and the retained four market rows. The two 3D ducal captures show the same west narthex and five low domes with the c. 840 Cattaneo and Herzner link values. No console errors, page errors, failed HTTP responses or external requests. Chromium logged four WebGL ReadPixels performance warnings."
+      },
+      "regression": {
+        "stackBase": "18549ab71becde4c20d8a438938c3398c2e408ca",
+        "result": "Re-ran all four documented generators from the reviewed commit in temporary storage. The c. 1100 settlement, terrain and archipelago outputs and both input packets match the base byte for byte. The regenerated c. 1100 row of the shared sea-level file also matches. The re-generated c. 1120 outputs match the reviewed commit. All 41 focused c. 1100 and c. 1120 tests passed."
+      }
+    },
+    {
+      "run": "c1120-recheck-ad16b4d47c6109959b86e4192b2466afb1063682",
+      "date": "2026-12-13",
+      "reviewedHead": "ad16b4d47c6109959b86e4192b2466afb1063682",
+      "status": "corrections-required",
+      "note": {
+        "en": "The coordinator limited round 3 to the open San Marco narthex reading and the two Gradenigo changes, position and footprint. The narthex switch and straight, edge-sharing stall row pass. The row’s northwest end projects about 1.6 m past the modelled mouth, and its canal-facing corner comes within 0.23 m of the channel against the documented 0.5 m minimum. The review requires that the placement and its description agree.",
+        "it": "Il coordinatore ha limitato il terzo riesame alla lettura ancora aperta del nartece di San Marco e alle due modifiche al fronte dei Gradenigo, posizione e pianta. Il selettore del nartece e la fila diritta di botteghe con lati in comune superano il riesame. L’estremità nord-occidentale della fila sporge di circa 1,6 m oltre la foce ricostruita e il suo angolo verso il canale dista 0,23 m dall’acqua, a fronte del minimo dichiarato di 0,5 m. La collocazione e la sua descrizione devono coincidere."
+      },
+      "visual": {
+        "browser": "Headless Chromium 159.0.8154.6 through Playwright, against a local Vite production preview at working water",
+        "cameras": [
+          "ducal 3D 12.34015,45.43400,17.30,45.0,345.0",
+          "ducal flat 12.34015,45.43400,17.30,0.0,345.0",
+          "market 3D 12.33495,45.43887,17.75,45.0,325.0",
+          "market flat 12.33495,45.43887,17.75,0.0,325.0"
+        ],
+        "captures": 6,
+        "screenshots": "System temporary directory",
+        "finding": "Captured both San Marco readings in flat and 3D and the Gradenigo front in flat and 3D. The captions and citations were checked in both languages. No console errors, page errors, failed HTTP responses or external requests. Chromium logged WebGL ReadPixels performance warnings."
+      },
+      "regression": {
+        "stackBase": "8d2d4c866",
+        "result": "The checked-in c. 1100 settlement, terrain, archipelago, site packet and people outputs match merged main byte for byte, and the shared c. 1100 sea-level entry matches. Fresh generation of the c. 1100 settlement also matches merged main byte for byte. The production build and all 62 focused tests passed."
+      },
+      "confirmation": {
+        "reviewedHead": "cbbd1121334d959ae65e82cf3e2224cee4be433d",
+        "status": "passed",
+        "note": {
+          "en": "Stall 001 clears the extended northwest side of the market block by 0.011 m. Stall 010 sets the minimum canal clearance at 0.533 m. All ten stalls stand on dry land, share nine full edges without overlap, and face unobstructed water for 6 m beyond the bank. The 124 market stalls and the c. 1100 outputs are unchanged.",
+          "it": "La bottega 001 dista 0,011 m dal prolungamento del lato nord-occidentale dell’isolato del mercato. La distanza minima dal canale è di 0,533 m, alla bottega 010. Le dieci botteghe sorgono su terreno asciutto, condividono nove lati interi senza sovrapporsi e hanno davanti acqua libera per 6 m oltre la riva. Le 124 botteghe del mercato e i dati prodotti per il 1100 circa sono invariati."
+        }
+      }
+    }
+  ]
+}

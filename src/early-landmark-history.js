@@ -13,11 +13,12 @@ const arsenalRecords = reference('Archivio di Stato di Venezia · Commemoriali I
 const arsenalGate = reference('Giuseppe Tassini · The Arsenale land portal', 'Giuseppe Tassini · Porta monumentale dell’Arsenale', 'https://www.conoscerevenezia.it/?p=36418')
 const isolotto = reference('Claudio Menichelli · The surviving fourteenth-century slip on the Isolotto', 'Claudio Menichelli · La tesa trecentesca superstite dell’Isolotto', 'https://dsdra.web.uniroma1.it/sites/default/files/Materiali%20e%20strutture%2014.pdf')
 const redentore = reference('Palladio Museum · Church of the Redentore, record 9', 'Palladio Museum · Chiesa del Redentore, scheda 9', 'https://mediateca.palladiomuseum.org/palladio/opera.php?id=9')
+const hocquet = reference('Jean-Claude Hocquet · The salt pans', 'Jean-Claude Hocquet · Le saline', 'https://www.treccani.it/enciclopedia/le-saline_(Storia-di-Venezia)/')
 const terrain = reference('Ammerman et al. 2017 · Northern Rivoalto islands in the atlas terrain', 'Ammerman et al. 2017 · Isole settentrionali di Rivoalto nel terreno dell’atlante', 'https://doi.org/10.15184/aqy.2017.164')
 
 const before900 = ['421', 'c540', 'c700', 'c840']
 const before1100 = [...before900, 'c1000']
-const before1200 = [...before1100, 'c1100']
+const before1200 = [...before1100, 'c1100', 'c1120']
 // The atlas terrain classifies the San Stae point in the Northern Rivoalto islands.
 const earlyMarsh = ['421', 'c540']
 const earlyDryGround = ['c700', 'c840']
@@ -55,6 +56,9 @@ const histories = {
     phase(['c1100'], 'present', bi('The same shaft beside the new church', 'La stessa canna accanto alla nuova chiesa'),
       bi('Around 1100 the campanile is still the shaft of 939–991 beside the Contarini church: the Procuratoria records it raised to 60 m only in 1148–1156, and the bell chamber dates from 1156–1172. No source gives its height before 1148; it stood below 60 m. No height is modelled.',
         'Intorno al 1100 il campanile è ancora la canna del 939–991 accanto alla chiesa contariniana: la Procuratoria ne registra il rialzo a 60 m solo nel 1148–1156, e la cella campanaria risale al 1156–1172. Nessuna fonte ne indica l’altezza prima del 1148; era inferiore a 60 m. L’altezza non è modellata.'), campanile),
+    phase(['c1120'], 'present', bi('The same shaft after the fires', 'La stessa canna dopo gli incendi'),
+      bi('Around 1120 the campanile is still the shaft of 939–991 beside the Contarini church. The fire of 1106 is not recorded at the tower, and the notice of towers that fell in the earthquake of 1117 names no Venetian tower. The Procuratoria records it raised to 60 m only in 1148–1156, and the bell chamber dates from 1156–1172. No source gives its height before 1148; it stood below 60 m. No height is modelled.',
+        'Intorno al 1120 il campanile è ancora la canna del 939–991 accanto alla chiesa contariniana. L’incendio del 1106 non è registrato per la torre, e la notizia delle torri crollate nel terremoto del 1117 non nomina alcuna torre veneziana. La Procuratoria ne registra il rialzo a 60 m solo nel 1148–1156, e la cella campanaria risale al 1156–1172. Nessuna fonte ne indica l’altezza prima del 1148; era inferiore a 60 m. L’altezza non è modellata.'), campanile),
     phase(medieval, 'present', bi('Medieval campanile with a spire', 'Campanile medievale con cuspide'),
       bi('The Procuratoria dates the raising of the shaft to 1148–1156 and the belfry and spire to 1156–1172. These dates support the spired tower in both medieval editions. Its total medieval height and the precise profile of the spire remain uncertain.',
         'La Procuratoria data il rialzo della canna al 1148–1156 e la cella campanaria e la cuspide al 1156–1172. Queste date attestano il campanile con cuspide in entrambe le edizioni medievali. Restano incerti l’altezza complessiva e il profilo preciso della cuspide medievale.'), campanile),
@@ -80,6 +84,9 @@ const histories = {
     phase(['c1100'], 'absent', bi('Tidal flat before the church', 'Velma prima della chiesa'),
       bi('No building is recorded here. The first certain mention of the church dates from 1127. The atlas terrain places the site on the Rivoalto tidal flats, as mudflat at low and working water and open water at high water.',
         'Qui non è documentato alcun edificio. La prima attestazione certa della chiesa risale al 1127. Il terreno dell’atlante colloca il sito sulle piane di marea di Rivoalto, come velma con acqua bassa e di riferimento e acqua aperta con acqua alta.'), sanStae),
+    phase(['c1120'], 'absent', bi('Tidal flat before the church', 'Velma prima della chiesa'),
+      bi('No building is recorded here. The first certain mention of the church dates from 1127, and Corner notes that it is missing from the fire notices of 1106 though its neighbours burned. The atlas terrain places the site on the Rivoalto tidal flats, as marsh at low water, mudflat at working water and open water at high water.',
+        'Qui non è documentato alcun edificio. La prima attestazione certa della chiesa risale al 1127, e Corner nota che manca dalle notizie degli incendi del 1106 benché le chiese vicine bruciassero. Il terreno dell’atlante colloca il sito sulle piane di marea di Rivoalto, come barena con acqua bassa, velma con acqua di riferimento e acqua aperta con acqua alta.'), sanStae),
     phase(['c1200'], 'present', bi('Earlier church of San Stae', 'Chiesa precedente di San Stae'),
       bi('San Stae is attested in 1127 as a church dependent on San Pietro. A marker locates the church site. Its plan, elevations and tower position in c. 1200 are not drawn, because no source of that date describes them.',
         'Nel 1127 San Stae è attestata come chiesa dipendente da San Pietro. Un indicatore localizza il sito della chiesa. Pianta, alzati e posizione del campanile intorno al 1200 non sono disegnati, perché nessuna fonte di quel periodo li descrive.'), sanStae),
@@ -103,6 +110,9 @@ const histories = {
     phase(['c1100'], 'absent', bi('No state shipyard yet', 'Nessun cantiere di Stato'),
       bi('The founding of the Arsenale in 1104 rests only on tradition, recorded on a plaque of 1825. Dorigo places the early state shipyard in the twelfth century, after this edition. The local shore and any earlier uses remain uncertain.',
         'La fondazione dell’Arsenale nel 1104 si basa solo sulla tradizione, registrata su una lapide del 1825. Dorigo colloca il primo cantiere di Stato nel XII secolo, dopo questa edizione. Restano incerti la riva e gli eventuali usi precedenti.'), dorigo, arsenalRecords),
+    phase(['c1120'], 'absent', bi('Salt pans, no state shipyard yet', 'Saline, nessun cantiere di Stato'),
+      bi('The founding of the Arsenale in 1104 rests only on tradition, and nothing read supports a yard by 1120. Dorigo places the early state shipyard in the twelfth century, undated within it. Hocquet records a salt pan built in 1106 between the rio dell’Arsenal and the rio di Castello, so the scene draws salt pans here. Their outline and the local shore remain uncertain.',
+        'La fondazione dell’Arsenale nel 1104 si basa solo sulla tradizione, e nulla di quanto letto attesta un cantiere entro il 1120. Dorigo colloca il primo cantiere di Stato nel XII secolo, senza una data più precisa. Hocquet registra una salina costruita nel 1106 tra il rio dell’Arsenal e il rio di Castello, perciò la scena vi disegna delle saline. Restano incerti il loro perimetro e la riva.'), dorigo, hocquet),
     phase(before1100, 'absent', bi('Before the documented state shipyard', 'Prima del cantiere di Stato documentato'),
       bi('Dorigo places the early state shipyard in the twelfth century. The earlier editions predate that yard and the later monumental gateways. The local shore and any earlier uses remain uncertain.',
         'Dorigo colloca il primo cantiere di Stato nel XII secolo. Le edizioni precedono quel cantiere e gli ingressi monumentali successivi. Restano incerti la riva e gli eventuali usi precedenti.'), dorigo, arsenalRecords),

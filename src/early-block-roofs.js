@@ -332,13 +332,16 @@ export function earlyBlockRoofGroup(blocks, origin, scale, grade = '', { water =
   /** Feet along a run, with feet added between two wherever the ground between them leaves the line joining them by more
    * than `tolerance`, so a sharp fold of the ×20 relief shows no sky under a wall and buries no fence. A wall's foot reaches
    * under the ground, so only a dip counts for it; a fence stands on the ground, so a rise counts too. On level ground and
-   * even slopes the feet stay those of `along`. @param {number[][]} points @param {number} tolerance @param {boolean} [rises] */
-  const follow = (points, tolerance, rises = false) => points.flatMap((point, i) => {
+   * even slopes the feet stay those of `along`. The ground is probed midway between two feet, or at each of `probes`, the
+   * shares of the way between them, and feet come no closer than `shortest` metres.
+   * @param {number[][]} points @param {number} tolerance @param {boolean} [rises] @param {number} [shortest] @param {number[]} [probes] */
+  const follow = (points, tolerance, rises = false, shortest = 0.2, probes = [0.5]) => points.flatMap((point, i) => {
     if (!i || !ground) return [point]
     const between = (a, b) => {
       const middle = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2]
-      const dip = (groundAt(a[0], a[1]) + groundAt(b[0], b[1])) / 2 - groundAt(middle[0], middle[1])
-      if (Math.hypot(b[0] - a[0], b[1] - a[1]) < 0.2 || (rises ? Math.abs(dip) : dip) <= tolerance) return [b]
+      const [ga, gb] = [groundAt(a[0], a[1]), groundAt(b[0], b[1])]
+      const dip = Math.max(...probes.map(t => ga + (gb - ga) * t - groundAt(a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t)))
+      if (Math.hypot(b[0] - a[0], b[1] - a[1]) < shortest || (rises ? Math.abs(dip) : dip) <= tolerance) return [b]
       return [...between(a, middle), ...between(middle, b)]
     }
     return between(points[i - 1], point)
@@ -402,7 +405,10 @@ export function earlyBlockRoofGroup(blocks, origin, scale, grade = '', { water =
       const ring = /** @type {GeoJSON.Polygon} */ (geometry).coordinates[0].map(local)
       const height = Number(properties.height)
       add(roofs, 'conjectural-' + (properties.roof ?? properties.wall), sheet(grid(ring, groundStep), (x, y) => groundAt(x, y) + height), owner)
-      add(unitWalls, 'conjectural-' + properties.wall, upright(along(ring, hullStep), base => base - foot, base => base + height), owner)
+      // Where the bank folds more sharply between two samples than the sides reach under it, as at a quay's drop, feet
+      // are added between them, down to a few centimetres apart.
+      add(unitWalls, 'conjectural-' + properties.wall, upright(follow(along(ring, hullStep), foot + 0.05, false, 0.02, [1, 2, 3, 4, 5, 6, 7].map(k => k / 8)),
+        base => base - foot, base => base + height), owner)
       cast(ring, height)
       continue
     }
