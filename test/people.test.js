@@ -9,9 +9,9 @@ import {
   clearanceM, editionYear, groundContext, peopleEditions, peopleOutputPath, peopleRecordPath, placePeople, shippedPeople,
 } from '../scripts/people.mjs'
 import { toLocal } from '../scripts/boats.mjs'
-import { figureGeometry, figureReach, poses } from '../src/figure-forms.js'
+import { figureGeometry, figureReach, poses, walkingPoseTypes } from '../src/figure-forms.js'
 import { personCard, personEvidence, personGrade, personPlacement } from '../src/people-evidence.js'
-import { mountPeople, peopleMinZoom, walkingPose } from '../src/people.js'
+import { mountPeople, walkingPose } from '../src/people.js'
 import { hasPeople, peopleEditionIds, peopleShown, showPeople } from '../src/people-switch.js'
 import { readState, stateURL } from '../src/state.js'
 
@@ -31,6 +31,18 @@ test('the switch, the bake and the renderer name the same editions, and each has
   for (const id of editions) {
     assert.ok(existsSync(peopleOutputPath(id)), id + ': run node scripts/people.mjs ' + id)
     assert.deepEqual(shipped(id).record, record(id), id + ': the shipped record is stale, run node scripts/people.mjs ' + id)
+  }
+})
+
+test('each edition has a crowd and the medieval and later markets have walkers', () => {
+  // Minimum samples by period, including the smaller port and settlement editions.
+  for (const id of editions) {
+    const { people } = shipped(id)
+    const minimum = { '421': 20, c540: 50, c700: 40, c840: 300, c1000: 900, c1100: 900, c1200: 100, c1346: 150 }[id] ?? 400
+    assert.ok(people.length >= minimum, id + ': ' + people.length)
+    if (editionYear(id) >= 1200) {
+      assert.ok(people.filter(row => row[1] === 'pedestrian' && row[8]).length >= 40, id + ': walking pedestrians')
+    }
   }
 })
 
@@ -96,11 +108,14 @@ for (const id of editions) {
         person.path.push([px, py, reach])
       }
     }
-    const carries = person => ['sack', 'yoke', 'cart'].includes(data.activities[person.activity].form.pose)
+    const carries = person => walkingPoseTypes.includes(data.activities[person.activity].form.pose)
     if (placed.some(carries)) assert.ok(placed.some(person => person.walkM), id + ' has no walks')
     for (const [i, a] of placed.entries()) {
       assert.ok(a.path.length && (!a.walkM || carries(a)), a.id)
       for (const b of placed.slice(i + 1)) {
+        // Distant paths cannot overlap, even with both walkers heading towards each other.
+        const [ax, ay, ar] = a.path[0], [bx, by, br] = b.path[0]
+        if (Math.hypot(ax - bx, ay - by) > Math.abs(a.walkM) + Math.abs(b.walkM) + ar + br + clearanceM) continue
         for (const [x, y, reach] of a.path) for (const [u, v, other] of b.path) {
           assert.ok(Math.hypot(x - u, y - v) >= reach + other + clearanceM - 0.01, `${a.id} and ${b.id} overlap`)
         }
@@ -140,6 +155,14 @@ for (const id of editions) {
   })
 }
 
+test('the Royal Gardens are closed to public foot traffic in 1846', () => {
+  const { open } = groundContext('1846', record('1846'))
+  assert.equal(open(...toLocal([12.338833, 45.4330338]), 0.4), false)
+  const zecca = 'san-marco-ponte-de-la-zecca-o-de-la-pescaria'
+  assert.ok(!shipped('1846').people.some(row => row[6] === zecca))
+  assert.ok(shipped('c1863').people.some(row => row[6] === zecca))
+})
+
 test('the placement repeats exactly', () => {
   for (const id of editions.slice(0, 2)) {
     const data = record(id)
@@ -176,7 +199,7 @@ test('each work stroke and both sides of a stride fit inside the ground cleared 
     const reach = figureReach(form)
     assert.equal(motion.length, rest.length)
     assert.notDeepEqual(motion, rest, form.pose)
-    for (const sign of ['sack', 'yoke', 'cart'].includes(form.pose) ? [1, -1] : [1]) {
+    for (const sign of walkingPoseTypes.includes(form.pose) ? [1, -1] : [1]) {
       const at = i => rest[i] + sign * (motion[i] - rest[i])
       for (let i = 0; i < rest.length; i += 3) {
         assert.ok(Math.hypot(at(i), at(i + 1)) <= reach, form.pose)
@@ -210,16 +233,17 @@ test('a walking porter stays pickable, reuses ground readings and only asks for 
     delete globalThis.document
   })
   t.mock.timers.enable({ apis: ['setTimeout'] })
-  let now = 0, frames = 0, readings = 0, x = 100
+  let now = 0, frames = 0, readings = 0, x = 100, zoom = 18
   t.mock.method(performance, 'now', () => now)
   const baked = shipped('421')
   const [row] = baked.people
   const [lng, lat] = row.slice(2, 4)
+  let center = { lng, lat }
   const origin = maplibregl.MercatorCoordinate.fromLngLat([lng, lat])
   const scene = new Scene()
   const events = new Map()
   const map = {
-    getCenter: () => ({ lng, lat }), getZoom: () => 18, project: () => ({ x, y: 100 }),
+    getCenter: () => center, getZoom: () => zoom, getPixelRatio: () => 1, project: () => ({ x, y: 100 }),
     getCanvas: () => ({ clientWidth: 300, clientHeight: 200 }),
     on: (event, handler) => events.set(event, handler), off: event => events.delete(event),
     triggerRepaint: () => frames++,
@@ -251,6 +275,29 @@ test('a walking porter stays pickable, reuses ground readings and only asks for 
   const shin = new Raycaster(new Vector3(2, 0.16, 0.13).applyMatrix4(matrix),
     new Vector3(-1, 0, 0).transformDirection(matrix))
   assert.equal(shin.intersectObject(mesh)[0]?.instanceId, 0)
+  zoom = 16.49
+  events.get('move')()
+  const dots = /** @type {import('three').Points} */ (scene.getObjectByName('people/dots'))
+  const point = new Vector3().fromBufferAttribute(dots.geometry.getAttribute('position'), 0)
+  assert.ok(point.setZ(moved.z).distanceTo(moved) < 0.001, 'the dot stays on the current step')
+  zoom = 16.5
+  events.get('move')()
+  assert.equal(mesh.userData.people[ray.intersectObject(mesh)[0].instanceId].id, row[0])
+
+  // Pan east until this porter becomes a dot, while the others still animate as figures.
+  const east = metres => new maplibregl.MercatorCoordinate(origin.x + metres * origin.meterInMercatorCoordinateUnits(), origin.y).toLngLat()
+  center = east(601)
+  events.get('move')()
+  assert.ok(dots.visible && mesh.count > 0)
+  events.get('idle')()
+  now += 150
+  scene.onBeforeRender()
+  point.fromBufferAttribute(dots.geometry.getAttribute('position'), 0).setZ(moved.z)
+  assert.ok(point.distanceTo(moved) > 0.05, 'the dot moves with the nearby figures')
+  center = east(599)
+  events.get('move')()
+  assert.equal(mesh.userData.people[0].id, row[0])
+  assert.ok(point.distanceTo(position()) < 0.001, 'the figure keeps the step across the 600 m boundary')
   events.get('idle')()
   for (let i = 0; i < 8; i++) {
     t.mock.timers.tick(100)
@@ -293,37 +340,52 @@ test('every graded attribute but the roof names the sources its reasoning rests 
   }
 })
 
-test('the people show near the map centre once close, hide with the switch, and leave the scene when removed', () => {
-  const [id] = editions
-  const baked = shipped(id)
+test('people show at every zoom, with dots beyond the detailed figures and no duplicates', () => {
+  const baked = shipped('c540')
   const [first] = baked.people.map(personPlacement)
   const origin = maplibregl.MercatorCoordinate.fromLngLat([12.335, 45.435])
   const scale = origin.meterInMercatorCoordinateUnits()
-  const handlers = []
-  let zoom = 18
+  const handlers = new Map()
+  let zoom = 9
   const map = {
     getCenter: () => ({ lng: first.coordinate[0], lat: first.coordinate[1] }),
-    getZoom: () => zoom,
-    on: (_, handler) => handlers.push(handler),
-    off: () => handlers.splice(0),
+    getZoom: () => zoom, getPixelRatio: () => 2,
+    on: (event, handler) => handlers.set(event, handler),
+    off: event => handlers.delete(event),
     triggerRepaint: () => {},
   }
   const scene = new Scene()
-  const shown = () => scene.children.reduce((sum, mesh) => sum + /** @type {any} */ (mesh).count, 0)
   const remove = mountPeople(/** @type {any} */ (map), scene, baked, origin, scale, { settlement: true })
-  assert.equal(scene.children.length, new Set(baked.people.map(row => row[1])).size)
-  assert.ok(shown() > 0)
-  const mesh = scene.children.find(child => child.userData.people.length)
-  assert.equal(mesh.userData.people[0].attributes.roof.grade, 'N')
+  const dots = /** @type {import('three').Points} */ (scene.getObjectByName('people/dots'))
+  assert.ok(dots?.isPoints)
+  const figures = scene.children.filter(child => child !== dots)
+  const detailed = () => figures.reduce((sum, mesh) => sum + /** @type {any} */ (mesh).count, 0)
+  const total = () => detailed() + (dots.visible ? dots.geometry.drawRange.count : 0)
+  for (zoom = 9; zoom <= 18; zoom += 0.25) {
+    handlers.get('move')()
+    assert.equal(total(), baked.people.length, 'zoom ' + zoom)
+    assert.equal(detailed() > 0, zoom >= 16.5)
+    assert.ok(dots.visible, 'other islands still have dots')
+  }
+  assert.equal(figures.find(child => child.userData.people.length).userData.people[0].attributes.roof.grade, 'N')
   showPeople(false)
   assert.equal(peopleShown(), false)
-  assert.equal(shown(), 0)
+  assert.equal(total(), 0)
+  zoom = 11
+  handlers.get('move')()
+  assert.equal(total(), 0)
   showPeople(true)
-  assert.ok(shown() > 0)
-  zoom = peopleMinZoom - 0.1
-  handlers.forEach(handler => handler())
-  assert.equal(shown(), 0)
+  assert.equal(total(), baked.people.length)
   remove()
+  assert.equal(scene.children.length, 0)
+
+  // Only the market remains when the conjectural settlement is hidden.
+  const settlement = shipped('c1100')
+  const clear = mountPeople(/** @type {any} */ (map), scene, settlement, origin, scale, { settlement: false, grade: 'position' })
+  const market = /** @type {import('three').Points} */ (scene.getObjectByName('people/dots'))
+  assert.equal(market.geometry.drawRange.count, settlement.stats['rialto-market'].placed + settlement.stats.marketgoers.placed)
+  assert.ok(market.geometry.getAttribute('color').getX(0) > 0, 'inspection dots use grade colours')
+  clear()
   assert.equal(scene.children.length, 0)
 })
 

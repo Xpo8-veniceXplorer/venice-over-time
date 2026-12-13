@@ -92,6 +92,11 @@ const gardens = {
 
 export const cityGardenIds = Object.keys(gardens)
 
+/** Planted ground where the atlas has no public walking paths to follow. */
+export function cityGardenOutlines(eraId) {
+  return editions.includes(eraId) ? cityGardenIds.map(id => gardens[id].outline) : []
+}
+
 /** The evidence attributes of a dated garden in an edition, or undefined where it is not drawn. */
 export function cityGardenAttributes(eraId, id) {
   const garden = gardens[id]

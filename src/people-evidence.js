@@ -85,8 +85,8 @@ export function personCard(eraId, properties, locale) {
     ? 'Congetturale: questo lavoro sta in un luogo che l’atlante disegna per congettura, e ne condivide l’incertezza.'
     : 'Conjectural: this work stands in a place the atlas draws by conjecture, and shares its uncertainty.') : ''
   const sample = locale === 'it'
-    ? 'Lo strato mostra un campione delle persone al lavoro, non la folla né la popolazione della città.'
-    : 'The layer shows a sample of the people at work, not the crowd or the population of the city.'
+    ? 'La mappa mostra un campione di persone. Le dimensioni dei gruppi sono indicative.'
+    : 'The map shows a sample of people. Group sizes are illustrative.'
   const rows = evidenceAttributes.map((attribute, index) => {
     const { grade, reason } = person.attributes[attribute]
     const word = grade === 'N' ? t.notApplicable : t.grades['ABCD'.indexOf(grade)]

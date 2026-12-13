@@ -12,12 +12,17 @@ import { join } from 'node:path'
 import { gunzipSync } from 'node:zlib'
 import { VectorTile } from '@mapbox/vector-tile'
 import Pbf from 'pbf'
+import { Box3 } from 'three'
 import { exactWater, toLngLat, toLocal, unitHash, waterTest } from './boats.mjs'
+import { bridges1500 } from '../src/bridges-1500.js'
+import { periodBridgeEditions } from '../src/bridges-period.js'
 import { campoFixtureForms, campoFixturesFor } from '../src/campo-fixture-evidence.js'
+import { cityGardenOutlines } from '../src/city-gardens.js'
+import { landmarkDefinitions } from '../src/city-landmarks.js'
 import { earlyLandscape } from '../src/early-landscape.js'
 import { earlySiteFeatures } from '../src/early-sites.js'
 import { editionSlot } from '../src/evidence-editions.js'
-import { figureReach } from '../src/figure-forms.js'
+import { figureReach, walkingPoseTypes } from '../src/figure-forms.js'
 
 const root = fileURLToPath(new URL('../', import.meta.url))
 export const cityEditions = ['1500', 'c1600', 'c1729', '1846', 'c1863', 'c1886', '1913', '1997', 'today']
@@ -127,6 +132,19 @@ function cityWalls(id, points) {
       for (const polygon of polygonsOf(feature.toGeoJSON(tx, ty, 16).geometry)) walls.add(localRings(polygon))
     }
   }
+  // Landmark cutouts in the wall tiles are occupied by the separate 3D models. Keep even a swinging arm
+  // outside their oriented bounds, including the columns of the Procuratie and the wings of the Fondaco.
+  for (const { coordinate, bearing, build } of landmarkDefinitions(id)) {
+    const [cx, cy] = toLocal(coordinate)
+    if (!points.some(point => {
+      const [x, y] = toLocal(point)
+      return Math.hypot(x - cx, y - cy) < 200
+    })) continue
+    const { min, max } = new Box3().setFromObject(build(false))
+    const sin = Math.sin(bearing * radians), cos = Math.cos(bearing * radians)
+    const corners = [[min.x, min.y], [max.x, min.y], [max.x, max.y], [min.x, max.y]]
+    walls.add([corners.map(([x, y]) => [cx + x * cos + y * sin, cy - x * sin + y * cos])])
+  }
   return walls
 }
 
@@ -143,7 +161,11 @@ function bridgeSegments(points) {
         ? geometry.coordinates : polygonsOf(geometry).flat()
       for (const line of lines) {
         const local = line.map(toLocal)
-        for (let k = 1; k < local.length; k++) segments.push([local[k - 1], local[k]])
+        for (let k = 1; k < local.length; k++) {
+          const a = local[k - 1], b = local[k]
+          segments.push({ a, b, left: Math.min(a[0], b[0]), right: Math.max(a[0], b[0]),
+            bottom: Math.min(a[1], b[1]), top: Math.max(a[1], b[1]) })
+        }
       }
     }
   }
@@ -156,6 +178,25 @@ function segmentDistance([px, py], [ax, ay], [bx, by]) {
   return Math.hypot(px - ax - t * dx, py - ay - t * dy)
 }
 
+/** Use the same anchors when loading nearby obstacles and when placing the people. */
+function sitesFor(id, rule) {
+  if (rule.anchors === 'campi') {
+    // The public spaces survive the removal of the wellheads themselves.
+    return campoFixturesFor('1500').map(({ id, coordinate }) => ({ id, coordinate }))
+  }
+  if (rule.anchors === 'crossings') {
+    // For 1600 infer continuity only where the print and Ughi agree. For Today keep the mapped survivors.
+    const bridges = id === '1500' ? bridges1500
+      : id === 'c1600' ? bridges1500.filter(b => b.features.some(key => periodBridgeEditions.c1729.forms.has(key)))
+        : id === 'today' ? periodBridgeEditions['1997'].bridges.filter(b => !b.last && b.features.length)
+          : periodBridgeEditions[id].bridges.filter(b => b.features.length)
+    // The 1846 Royal Gardens include the waterfront avenue west of the Zecca until it opens in 1857.
+    return bridges.filter(bridge => id !== '1846' || bridge.id !== 'san-marco-ponte-de-la-zecca-o-de-la-pescaria')
+      .map(({ id, lonLat }) => ({ id, coordinate: lonLat }))
+  }
+  return rule.sites ?? []
+}
+
 /**
  * The open ground of an edition near the record's anchors: whether a person of a given reach can stand at a point,
  * and the anchors themselves.
@@ -165,7 +206,7 @@ function segmentDistance([px, py], [ax, ay], [bx, by]) {
  */
 export function groundContext(id, record) {
   const points = [
-    ...Object.values(record.rules ?? {}).flatMap(rule => (rule.sites ?? []).map(site => site.coordinate)),
+    ...Object.values(record.rules ?? {}).flatMap(rule => sitesFor(id, rule).map(site => site.coordinate)),
     ...(record.figures ?? []).map(figure => figure.coordinate),
   ]
   /** @type {{id: string, x: number, y: number}[]} */
@@ -186,6 +227,7 @@ export function groundContext(id, record) {
     const index = cityWalls(id, points)
     walls.items = index.items
     walls.cells = index.cells
+    for (const outline of cityGardenOutlines(id)) walls.add([outline.map(toLocal)])
     segments = bridgeSegments(points)
   } else if (blockEditions.includes(id)) {
     water = waterTest(id)
@@ -232,7 +274,9 @@ export function groundContext(id, record) {
       const r = reach + clearanceM
       const samples = [[0, 0], ...Array.from({ length: 12 }, (_, k) => [Math.cos(k * Math.PI / 6) * r, Math.sin(k * Math.PI / 6) * r])]
       if (samples.some(([dx, dy]) => water(x + dx, y + dy) || blocked(x + dx, y + dy))) return false
-      return !segments.some(([a, b]) => segmentDistance([x, y], a, b) < bridgeClearanceM + reach)
+      const pad = bridgeClearanceM + reach
+      return !segments.some(s => x > s.left - pad && x < s.right + pad && y > s.bottom - pad && y < s.top + pad &&
+        segmentDistance([x, y], s.a, s.b) < pad)
     },
     wells, plots,
   }
@@ -253,7 +297,7 @@ export function placePeople(record, { open, wells, plots }) {
   const placed = []
   const walkers = []
   const ids = new Set()
-  const reachOf = activity => figureReach(record.activities[activity].form)
+  const reaches = Object.fromEntries(Object.entries(record.activities).map(([key, activity]) => [key, figureReach(activity.form)]))
   const clear = (x, y, reach) => open(x, y, reach) &&
     placed.every(other => Math.hypot(other.x - x, other.y - y) >= other.reach + reach + clearanceM)
   // A person is checked where they ship: at their rounded coordinate.
@@ -270,7 +314,7 @@ export function placePeople(record, { open, wells, plots }) {
   // Figures placed one by one: at their recorded place, or the nearest open ground within their radius.
   for (const figure of record.figures ?? []) {
     const [fx, fy] = toLocal(figure.coordinate)
-    const reach = reachOf(figure.activity)
+    const reach = reaches[figure.activity]
     let spot
     for (let radius = 0; radius <= (figure.radiusM ?? 10) && !spot; radius += 0.5) {
       const steps = radius ? Math.ceil(2 * Math.PI * radius / 0.5) : 1
@@ -293,7 +337,7 @@ export function placePeople(record, { open, wells, plots }) {
         const ys = plot.rings[0].map(([, y]) => y)
         return { id: plot.id, x: (Math.min(...xs) + Math.max(...xs)) / 2, y: (Math.min(...ys) + Math.max(...ys)) / 2, plot }
       })
-        : rule.sites.map(site => {
+        : sitesFor(record.edition, rule).map(site => {
           const [x, y] = toLocal(site.coordinate)
           return { id: site.id, x, y, radius: site.radiusM ?? rule.radiusM, count: site.count }
         })
@@ -306,7 +350,7 @@ export function placePeople(record, { open, wells, plots }) {
       for (let k = 0; k < want; k++) {
         const key = `${record.edition}/${ruleId}/${anchor.id}/${k}`
         const activity = pick(rule.mix, unitHash(key + 'activity'))
-        const reach = reachOf(activity)
+        const reach = reaches[activity]
         let spot
         if (anchor.plot) {
           // A seeded point inside the plot whose whole reach stays in it.
@@ -322,7 +366,9 @@ export function placePeople(record, { open, wells, plots }) {
           // Rings out from a seeded distance, each started at a seeded angle, then back in towards the anchor, so the
           // people of a site spread over it; a wellhead's people stand just beyond its step.
           const near = rule.anchors === 'wellheads' ? campoFixtureForms.wellhead.step[0] / 2 + reach + 0.2 : 0
-          const start = near + Math.floor(unitHash(key + 'start') * (rule.anchors === 'wellheads' ? 3 : 0.7 * anchor.radius) * 2) / 2
+          const seed = unitHash(key + 'start')
+          const spread = activity === 'pedestrian' ? Math.sqrt(seed) * anchor.radius : seed * (rule.anchors === 'wellheads' ? 3 : 0.7 * anchor.radius)
+          const start = near + Math.floor(spread * 2) / 2
           const radii = []
           for (let radius = start; radius <= anchor.radius; radius += 0.5) radii.push(radius)
           for (let radius = start - 0.5; radius >= near; radius -= 0.5) radii.push(radius)
@@ -345,7 +391,7 @@ export function placePeople(record, { open, wells, plots }) {
         const person = { id: `${record.edition}-${ruleId}-${Math.floor(unitHash(key) * 36 ** 6).toString(36).padStart(6, '0')}`,
           activity, x, y, bearing: Math.round(((facing % 360) + 360) % 360), rule: ruleId, anchor: anchor.id, nudgedM: 0, reach }
         add(person)
-        if (anchor.radius && ['sack', 'yoke', 'cart'].includes(record.activities[activity].form.pose)) walkers.push({ person, anchor })
+        if (anchor.radius && walkingPoseTypes.includes(record.activities[activity].form.pose)) walkers.push({ person, anchor })
         stat.placed++
       }
     }
@@ -353,13 +399,17 @@ export function placePeople(record, { open, wells, plots }) {
   // Keep every original placement. A carrier can walk either way along the bearing, within the site's radius.
   // Check each quarter metre against the ground and reserve the whole walk against later carriers, even on turns.
   const point = (p, d) => [p.x + d * Math.sin(p.bearing * radians), p.y + d * Math.cos(p.bearing * radians)]
+  const maxWalk = 6
   for (const { person, anchor } of walkers) {
+    // Only nearby routes can intersect, even if both walkers head straight towards each other.
+    const neighbours = placed.filter(other => other !== person && Math.hypot(other.x - person.x, other.y - person.y) <=
+      2 * maxWalk + person.reach + other.reach + clearanceM + 0.02)
     const length = direction => {
       let distance = 0
-      for (let d = 0.25; d <= 6; d += 0.25) {
+      for (let d = 0.25; d <= maxWalk; d += 0.25) {
         const [x, y] = point(person, direction * d)
         if (Math.hypot(x - anchor.x, y - anchor.y) > anchor.radius || !open(x, y, person.reach)) break
-        if (placed.some(other => other !== person &&
+        if (neighbours.some(other =>
           segmentDistance([x, y], [other.x, other.y], point(other, other.walkM ?? 0)) < person.reach + other.reach + clearanceM + 0.02)) break
         distance = d
       }
