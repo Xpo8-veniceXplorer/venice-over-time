@@ -22,7 +22,7 @@ const entry = (id, item) => {
 const bases = { A: 'primary-record', B: 'independent-sources', C: 'single-source' }
 const graded = (where, item) => {
   if (item.grade === undefined) return assert.equal(item.basis, undefined, where)
-  assert.ok(Object.hasOwn(bases, item.grade), `${where} grade`)
+  assert.ok(Object.keys(bases).includes(item.grade), `${where} grade`)
   assert.equal(item.basis, bases[item.grade], where)
   if (item.grade === 'C') bilingual(item.pending, `${where} pending`)
 }
