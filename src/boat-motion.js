@@ -71,7 +71,7 @@ export const swayFrequency = (id, lengthM) =>
 
 /**
  * The rowers' share of the way through a stroke, 0 at its start and 1 at its end. A Venetian rower takes 10–13 strokes
- * a minute, each carrying the boat 5–6 m (Cherini, Le gondole di Venezia). @param {string} id @param {number} t
+ * a minute (Cherini, Le gondole di Venezia), whatever the boat's drawn speed. @param {string} id @param {number} t
  */
 export function rowingInfluence(id, t) {
   const frequency = (10 + 3 * idShare(id, 3)) / 60
