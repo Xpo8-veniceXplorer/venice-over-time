@@ -1347,8 +1347,8 @@
     "ducal-campanile": {
       "height": 60,
       "note": {
-        "en": "The campanile at its full height: the Procuratoria dates the raising of the shaft to 60 m to 1148–1156 under Doge Domenico Morosini, Dorigo has it completed from the 22nd ponte about 1152, and a charter of January 1151 quits the brothers Pietro and Giovanni Basilio of San Giovanni Grisostomo for finishing it “a vigintiduobus pontibus in alto … usque ad capellam” for 2,000 lire (ASVe, printed by Ongania, doc. 79, p. 9; date B). The shaft is the 12 m square and 60 m height of the c. 1200 record (position A, footprint C, height C), in brick (appearance C). It has a flat top: whether the capella of 1151 was the bell chamber is open, and the Procuratoria and the Agostini chronicle put the bell chamber and the gilded spire in 1156–1172, so neither is drawn and no covering is asserted (roof N).",
-        "it": "Il campanile alla sua piena altezza: la Procuratoria data il rialzo della canna a 60 m al 1148–1156 sotto il doge Domenico Morosini, Dorigo lo fa completare dal 22° ponte verso il 1152, e una quietanza del gennaio 1151 libera i fratelli Pietro e Giovanni Basilio di San Giovanni Grisostomo per averlo compiuto “a vigintiduobus pontibus in alto … usque ad capellam” per 2.000 lire (ASVe, edita da Ongania, doc. 79, p. 9; data B). La canna ha i 12 m di lato e i 60 m di altezza della scheda del 1200 circa (posizione A, impronta C, altezza C), in laterizio (aspetto C). Ha la sommità piana: resta aperto se la capella del 1151 fosse la cella campanaria, e la Procuratoria e la cronaca Agostini collocano la cella e la cuspide dorata nel 1156–1172, perciò nessuna delle due è disegnata e nessuna copertura è asserita (copertura N)."
+        "en": "The campanile at its full height: the Procuratoria dates the raising of the shaft to 60 m to 1148–1156 under Doge Domenico Morosini, Dorigo has it completed from the 22nd ponte about 1152, and a charter of January 1151 quits the brothers Pietro and Giovanni Basilio of San Giovanni Grisostomo for finishing it “a vigintiduobus pontibus in alto … usque ad capellam” for 2,000 lire (ASVe, printed by Ongania, doc. 79, p. 9; date B). The shaft is the 12 m square and 60 m height of the c. 1200 record (position A, footprint C, height C). Its bare brick is inferred, not observed: the shaft stood until it fell in 1902 and was rebuilt as it was in brick, and Dorigo has the century’s masonry in altinella brick; no record describes its surface in 1160 (appearance C). It has a flat top: whether the capella of 1151 was the bell chamber is open, and the Procuratoria and the Agostini chronicle put the bell chamber and the gilded spire in 1156–1172, so neither is drawn and no covering is asserted (roof N).",
+        "it": "Il campanile alla sua piena altezza: la Procuratoria data il rialzo della canna a 60 m al 1148–1156 sotto il doge Domenico Morosini, Dorigo lo fa completare dal 22° ponte verso il 1152, e una quietanza del gennaio 1151 libera i fratelli Pietro e Giovanni Basilio di San Giovanni Grisostomo per averlo compiuto “a vigintiduobus pontibus in alto … usque ad capellam” per 2.000 lire (ASVe, edita da Ongania, doc. 79, p. 9; data B). La canna ha i 12 m di lato e i 60 m di altezza della scheda del 1200 circa (posizione A, impronta C, altezza C). Il laterizio a vista è dedotto, non osservato: la canna rimase in piedi finché crollò nel 1902 e fu ricostruita com’era in laterizio, e Dorigo attribuisce alle murature del secolo l’altinella; nessuna fonte ne descrive la superficie nel 1160 (aspetto C). Ha la sommità piana: resta aperto se la capella del 1151 fosse la cella campanaria, e la Procuratoria e la cronaca Agostini collocano la cella e la cuspide dorata nel 1156–1172, perciò nessuna delle due è disegnata e nessuna copertura è asserita (copertura N)."
       },
       "grades": {
         "position": "A",
@@ -1381,33 +1381,38 @@
     },
     "medieval-murano-donato-ground": {
       "note": {
-        "en": "The ground of Santi Maria e Donato, the church of the charter of February 999 rebuilt with the floor of September 1141, carried back from the c. 1200 edition (position and footprint C, date C). Its outline is the c. 1200 record’s, and the houses of Murano stand on it.",
-        "it": "Il terreno dei Santi Maria e Donato, la chiesa della carta del febbraio 999 ricostruita con il pavimento del settembre 1141, riportato dall’edizione del 1200 circa (posizione e impronta C, data C). Il perimetro è quello della scheda del 1200 circa, e le case di Murano vi sorgono."
+        "en": "The ground of Santi Maria e Donato, the church of the charter of February 999 rebuilt with the floor of September 1141, carried back from the c. 1200 edition (position and footprint C, date C). Its outline is the c. 1200 record’s, and the houses of Murano stand on it. It is drawn as the settled bank round the church, trodden ground and yards, dry at every water level with the houses on it, as made ground is: a church rebuilt with a mosaic floor and the houses round it stood on ground kept above the tides, though no record gives its surface or level in 1160 (appearance C). Ground has no height or roof.",
+        "it": "Il terreno dei Santi Maria e Donato, la chiesa della carta del febbraio 999 ricostruita con il pavimento del settembre 1141, riportato dall’edizione del 1200 circa (posizione e impronta C, data C). Il perimetro è quello della scheda del 1200 circa, e le case di Murano vi sorgono. È disegnato come la riva abitata attorno alla chiesa, terra battuta e corti, asciutta a ogni livello dell’acqua con le case che vi sorgono, come i terreni di riporto: una chiesa ricostruita con un pavimento a mosaico e le case attorno sorgevano su un terreno tenuto sopra le maree, anche se nessuna fonte ne dà la superficie o la quota nel 1160 (aspetto C). Un terreno non ha altezza né copertura."
       },
-      "grades": {},
+      "grades": {
+        "height": "N",
+        "roof": "N",
+        "appearance": "C"
+      },
       "sourceIds": [],
       "settled": true
     },
     "medieval-murano-donato-channel": {
       "note": {
-        "en": "The canal beside Santi Maria e Donato, carried back from the c. 1200 edition with the church of 1141 (position and footprint C, date C). No house, landing or plot of Murano stands in it.",
-        "it": "Il canale accanto ai Santi Maria e Donato, riportato dall’edizione del 1200 circa con la chiesa del 1141 (posizione e impronta C, data C). Nessuna casa, approdo o orto di Murano vi sorge."
+        "en": "The canal beside Santi Maria e Donato, carried back from the c. 1200 edition with the church of 1141 (position and footprint C, date C). The relief cuts it to the water through the raised Murano flats, and no house, landing or plot of Murano stands in it.",
+        "it": "Il canale accanto ai Santi Maria e Donato, riportato dall’edizione del 1200 circa con la chiesa del 1141 (posizione e impronta C, data C). Il rilievo lo scava fino all’acqua attraverso le velme rialzate di Murano, e nessuna casa, approdo o orto di Murano vi sorge."
       },
       "grades": {},
-      "sourceIds": []
+      "sourceIds": [],
+      "cutsRelief": true
     },
     "medieval-burano-pievi": {
       "note": {
-        "en": "The pievi of Burano, among those a papal privilege of 1064 lists for the diocese of Torcello and the privilege of 1106 repeats; in 1151 the pievani of Burano, Murano and Costanziaco sign a settlement (Rando; date C). A locator, carried back from the c. 1200 edition; their churches’ forms are unknown.",
-        "it": "Le pievi di Burano, tra quelle che un privilegio papale del 1064 elenca per la diocesi di Torcello e il privilegio del 1106 ripete; nel 1151 i pievani di Burano, Murano e Costanziaco firmano un accordo (Rando; data C). Un indicatore, riportato dall’edizione del 1200 circa; la forma delle loro chiese è ignota."
+        "en": "The two pievi of Burano, which the papal privilege of 1064 counts among the seven of the diocese of Torcello and the privilege of 1106 repeats; a pievano of Burano signs the settlement of 1151 (Rando; date C). A locator, carried back from the c. 1200 edition: which churches they were and where their houses stood is not documented.",
+        "it": "Le due pievi di Burano, che il privilegio papale del 1064 conta fra le sette della diocesi di Torcello e il privilegio del 1106 ripete; un pievano di Burano firma l’accordo del 1151 (Rando; data C). Un indicatore, riportato dall’edizione del 1200 circa: quali chiese fossero e dove sorgessero le loro case non è documentato."
       },
       "grades": {},
       "sourceIds": []
     },
     "medieval-mazzorbo-pieve": {
       "note": {
-        "en": "The pievi of Mazzorbo, among those a papal privilege of 1064 lists for the diocese of Torcello and the privilege of 1106 repeats; in 1151 the pievani of Burano, Murano and Costanziaco sign a settlement (Rando; date C). A locator, carried back from the c. 1200 edition; their churches’ forms are unknown.",
-        "it": "Le pievi di Mazzorbo, tra quelle che un privilegio papale del 1064 elenca per la diocesi di Torcello e il privilegio del 1106 ripete; nel 1151 i pievani di Burano, Murano e Costanziaco firmano un accordo (Rando; data C). Un indicatore, riportato dall’edizione del 1200 circa; la forma delle loro chiese è ignota."
+        "en": "The pieve of Mazzorbo, which the papal privilege of 1064 lists under the bishop of Torcello and the privilege of 1106 repeats (Rando; date C). A locator, carried back from the c. 1200 edition: its church’s form and where its houses stood are not documented.",
+        "it": "La pieve di Mazzorbo, che il privilegio papale del 1064 elenca sotto il vescovo di Torcello e il privilegio del 1106 ripete (Rando; data C). Un indicatore, riportato dall’edizione del 1200 circa: la forma della sua chiesa e il luogo delle sue case non sono documentati."
       },
       "grades": {},
       "sourceIds": []

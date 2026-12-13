@@ -86,6 +86,8 @@ test('no conjectural house stands in water or marsh at the working water, and hi
   for (const edition of editions) {
     const working = cellsOf(edition, 1)
     const high = cellsOf(edition, 2)
+    // A settled site ground, such as the Murano bank at c. 1160, is drawn dry at every water level with the houses on it.
+    const settled = earlySiteFeatures(edition).features.filter(({ properties }) => properties.settled).flatMap(({ geometry }) => local(geometry))
     for (const feature of buildings(edition)) {
       const points = samples(feature)
       const wet = points.filter(point => classAt(working, point)?.cls !== 'land')
@@ -93,7 +95,8 @@ test('no conjectural house stands in water or marsh at the working water, and hi
       // The corners themselves too: marsh may clip a corner by a few centimetres, inside the sampled grid's edge. Made
       // ground, raised and kept by its builders, keeps its houses at high water, as the built ground of c. 1200 does.
       const marsh = [...points, ...feature.geometry.coordinates[0].slice(0, 4).map(toLocal)]
-        .some(point => classAt(high, point)?.cls !== 'land' && classAt(working, point)?.zone !== 'rivoalto-made-ground')
+        .some(point => classAt(high, point)?.cls !== 'land' && classAt(working, point)?.zone !== 'rivoalto-made-ground' &&
+          !settled.some(polygon => inPolygon(point, polygon)))
       assert.equal(Boolean(feature.properties.marsh_at_high), marsh, `${edition} ${feature.properties.id} at high water`)
     }
     // A landing reaches out from the bank, off the firm ground.

@@ -303,7 +303,10 @@ export function buildEditions() {
     const land = polygonsOf(({ classes }) => classes[1] === 'land')
     // Made ground was raised and kept by its builders, so, like the built ground of c. 1200, its houses stand at every
     // water level, though the model classes it as marsh at the high level.
-    const highLand = polygonsOf(({ classes, zone }) => classes[2] === 'land' || (classes[1] === 'land' && madeGround.has(zone)))
+    // A settled site ground, such as the Murano bank carried back to c. 1160, is drawn dry at every water level, and so are
+    // the houses on it.
+    const highLand = [...polygonsOf(({ classes, zone }) => classes[2] === 'land' || (classes[1] === 'land' && madeGround.has(zone))),
+      ...earlySiteFeatures(edition).features.filter(({ properties }) => properties.settled).flatMap(({ geometry }) => localPolygons(geometry))]
     const waterPolygons = polygonsOf(({ classes }) => water.includes(classes[1]))
     const excludedZones = new Set(nuclei.flatMap(({ nucleus }) => nucleus.excludeTerrainZones ?? []))
     // Leave the pre-Ziani square clear of domestic buildings, plots and landings.

@@ -117,8 +117,8 @@ test('the filled Rio Batario stands at the ground beside it, and the default rea
     assert.ok(ground > 0.5, `${water} ground ${ground}`)
     assert.equal(reliefHeight('c1160', water, point, { reading: 'dorigo', arcades: '' }), 0, water)
     assert.ok(Math.abs(reliefHeight('c1160', water, point, { reading: 'dorigo', arcades: alternative }) - ground) < 0.01, water)
-    // The square keeps its level and the palace dock beyond the rio's mouth stays water in both readings.
-    for (const [place, at] of [['square', [12.3393, 45.4344]], ['dock', sites.get('c1160-ducal-dock').geometry.coordinates]]) {
+    // The square keeps its level, and the basin just beyond the rio's mouth and the palace dock stay water, in both readings.
+    for (const [place, at] of [['square', [12.3393, 45.4344]], ['basin', [12.33868, 45.4338]], ['dock', sites.get('c1160-ducal-dock').geometry.coordinates]]) {
       const levels = ['', alternative].map(arcades => reliefHeight('c1160', water, at, { reading: 'dorigo', arcades }))
       assert.equal(levels[0], levels[1], `${water} ${place}`)
       assert.equal(levels[0] > 0.5, place === 'square', `${water} ${place}`)
@@ -169,6 +169,12 @@ test('the records the c. 1160 review corrected say what their sources support', 
   for (const id of ['medieval-murano-donato-ground', 'medieval-murano-donato-channel']) assert.notEqual(sites.get(id)?.geometry.type, 'Point', id)
   for (const id of ['medieval-burano-pievi', 'medieval-mazzorbo-pieve']) assert.equal(sites.get(id)?.properties.kind, 'locator', id)
   assert.ok(!sites.has('medieval-torcello-groups') && ![...sites.keys()].some(id => /baptistery/.test(id)))
+  // Ground has no height or roof; its settled surface is an inference (C), not a D, on a detailed record after 900.
+  assert.deepEqual(['height', 'roof', 'appearance'].map(key => record('medieval-murano-donato-ground').grades[key]), ['N', 'N', 'C'])
+  const mazzorbo = record('medieval-mazzorbo-pieve').note
+  assert.ok(/^The pieve of Mazzorbo/.test(mazzorbo.en) && /^La pieve di Mazzorbo/.test(mazzorbo.it) && !/1151/.test(mazzorbo.en + mazzorbo.it))
+  // The relief cuts the Donato canal to the water through the raised Murano flats.
+  for (const water of /** @type {const} */ (['low', 'working', 'high'])) assert.equal(reliefHeight('c1160', water, [12.35775, 45.4578]), 0, water)
   assert.ok(!record('torcello-santa-fosca').note.en.includes('switches to it. The roofs'))
   assert.deepEqual(['san-salvador-early-church', 'san-toma-early-church'].map(id => record(id).grades.date), ['B', 'B'])
   assert.ok(!/1109/.test(record('san-salvador-early-church').note.en) && /February 1109/.test(record('murano-san-salvatore-early-church').note.en))

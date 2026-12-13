@@ -187,4 +187,11 @@ test('no house, shed or plot stands in the Donato channel, and every house and s
   // The ground that is not land at the working level: channels, flats and marsh, slivers among them.
   const wet = indexOf(terrain.editions.c1160.features.filter(({ classes }) => classes[1] !== 'land').map(({ geometry }) => geometry))
   for (const feature of buildings) assert.ok(!meetsAny(ringOf(feature), wet), feature.properties.id)
+  // The Donato ground is drawn dry at every water level, and so are the houses wholly on it.
+  const ground = indexOf([earlySiteFeatures('c1160').features.find(({ properties }) => properties.id === 'medieval-murano-donato-ground').geometry])
+  const outside = indexOf([{ type: 'Polygon', coordinates: [[[12.3, 45.4], [12.4, 45.4], [12.4, 45.5], [12.3, 45.5], [12.3, 45.4]],
+    earlySiteFeatures('c1160').features.find(({ properties }) => properties.id === 'medieval-murano-donato-ground').geometry.coordinates[0]] }])
+  const onGround = buildings.filter(feature => meetsAny(ringOf(feature), ground) && !meetsAny(ringOf(feature), outside))
+  assert.ok(onGround.length >= 10, `${onGround.length} on the ground`)
+  for (const feature of onGround) assert.ok(!feature.properties.marsh_at_high, feature.properties.id)
 })

@@ -133,6 +133,8 @@ export function reliefTile(eraId, water, z, x, y, size = tileSize, readings = {}
   const left = x / 2 ** z - margin * step
   const top = y / 2 ** z - margin * step
   const raised = cellHeights(eraId, water, left, top, step, width)
+  // A dated canal the terrain does not draw, such as the Donato canal carried back to c. 1160, is cut to the water.
+  for (const [column, row] of cutPixels(eraId, readings, left, top, step, width)) raised[row * width + column] = 0
   const heights = raised.slice()
   bankDown(heights, width, rise)
   // A scene model stands on the zoom 14 relief (reliefHeight), which alone levels the ground under it. At a coarser zoom
@@ -202,10 +204,11 @@ function shore(raised, width, rise) {
 }
 
 /**
- * @typedef {{level: number, footprints: number[][][], shadows: number[][][], box: number[], model: boolean}} Terrace
+ * @typedef {{level: number, footprints: number[][][], shadows: number[][][], fills: number[][][], box: number[], model: boolean}} Terrace
  * Footprints are the volumes' outer rings and shadows the ground each sweeps from an edge
- * (prismShadow), as closed rings in Mercator units; box is [left, top, right, bottom]. Model marks
- * a terrace only scene models stand on.
+ * (prismShadow), as closed rings in Mercator units; box is [left, top, right, bottom]. Fills are the
+ * footprints of ground a reading fills, which raise only the pixels inside them. Model marks a terrace
+ * only scene models stand on.
  */
 
 /**
@@ -231,12 +234,13 @@ function distanceTo(shapes, [x, y]) {
 
 /**
  * The pixels, `step` Mercator units apart, that MapLibre blends into a point of some shapes:
- * every pixel within a diagonal of them.
+ * every pixel within a diagonal of them, or with `inside` only those within them.
  * @param {number[][][]} shapes @param {number[]} box @param {number} left @param {number} top @param {number} step @param {number} width
+ * @param {boolean} [inside]
  * @returns {number[][]} [column, row] pairs inside the square of `width` pixels from (`left`, `top`).
  */
-function pixelsNear(shapes, box, left, top, step, width) {
-  const reach = Math.SQRT2 * step
+function pixelsNear(shapes, box, left, top, step, width, inside = false) {
+  const reach = inside ? 0 : Math.SQRT2 * step
   const pixels = []
   if (!shapes.length) return pixels
   for (let row = Math.max(0, Math.ceil((box[1] - reach - top) / step)); row <= Math.min(width - 1, (box[3] + reach - top) / step); row++) {
@@ -257,7 +261,11 @@ function pixelsNear(shapes, box, left, top, step, width) {
  * @param {Terrace[]} levels @param {number} left @param {number} top @param {number} step @param {number} width @param {number} rise
  */
 function levelTerraces(heights, raised, levels, left, top, step, width, rise) {
-  const quays = levels.map(({ footprints, box }) => pixelsNear(footprints, box, left, top, step, width))
+  // A filled rio raises only the pixels inside it, so the basin beyond its mouth stays water.
+  const quays = levels.map(({ footprints, fills, box }) => [
+    ...pixelsNear(footprints.filter(footprint => !fills.includes(footprint)), box, left, top, step, width),
+    ...pixelsNear(fills, box, left, top, step, width, true),
+  ])
   const shades = levels.map(({ shadows, box }) => pixelsNear(shadows, box, left, top, step, width))
   if (![...quays, ...shades].some(pixels => pixels.length)) return
   // The highest the ground may stand, and the lowest negated, from the terraces outwards.
@@ -280,6 +288,26 @@ function levelTerraces(heights, raised, levels, left, top, step, width, rise) {
 
 /** @type {Map<string, Terrace[]>} */
 const terraceCache = new Map()
+/** @type {Map<string, {rings: number[][][], box: number[]}[]>} */
+const cutCache = new Map()
+
+/**
+ * The pixels of a tile's square inside the water sites a reading marks `cutsRelief`.
+ * @param {string} eraId @param {Readings} readings @param {number} left @param {number} top @param {number} step @param {number} width
+ */
+function cutPixels(eraId, readings, left, top, step, width) {
+  const key = `${eraId}/${readingKey(readings)}`
+  if (!cutCache.has(key)) {
+    const { reading = defaultChurchReading, arcades = '' } = readings
+    cutCache.set(key, earlySiteFeatures(eraId, reading, arcades).features
+      .filter(({ geometry, properties }) => properties.cutsRelief && geometry.type === 'Polygon')
+      .map(({ geometry }) => {
+        const rings = [/** @type {GeoJSON.Polygon} */ (geometry).coordinates[0].map(([lng, lat]) => [mercatorX(lng), mercatorY(lat)])]
+        return { rings, box: [0, 1, 0, 1].map((axis, i) => (i < 2 ? Math.min : Math.max)(...rings[0].map(point => point[axis]))) }
+      }))
+  }
+  return cutCache.get(key).flatMap(({ rings, box }) => pixelsNear(rings, box, left, top, step, width, true))
+}
 
 /**
  * The level terraces of an edition at a water level, in a reading. Each volume the reading
@@ -339,6 +367,7 @@ export function terraces(eraId, water, readings = {}) {
     level,
     footprints: members.map(({ footprint }) => footprint),
     shadows: members.flatMap(({ sweeps }) => sweeps),
+    fills: members.filter(({ fill }) => fill).map(({ footprint }) => footprint),
     box: [0, 1, 2, 3].map(i => (i < 2 ? Math.min : Math.max)(...members.map(({ box }) => box[i]))),
     model: members.every(({ model }) => model),
   }))
@@ -363,7 +392,7 @@ function standingVolumes(eraId, { reading = defaultChurchReading, arcades = '' }
       const [footprint] = geometry.coordinates.map(ring => ring.map(([lng, lat]) => [mercatorX(lng), mercatorY(lat)]))
       const box = [0, 1, 0, 1].map((axis, i) => (i < 2 ? Math.min : Math.max)(...footprint.map(point => point[axis])))
       const area = Math.abs(footprint.slice(1).reduce((sum, [bx, by], i) => sum + footprint[i][0] * by - bx * footprint[i][1], 0)) / 2
-      return [{ footprint, sweeps: [], box, centroid: [mercatorX(properties.raisesTo[0]), mercatorY(properties.raisesTo[1])], area, model: false }]
+      return [{ footprint, sweeps: [], box, centroid: [mercatorX(properties.raisesTo[0]), mercatorY(properties.raisesTo[1])], area, model: false, fill: true }]
     }
     const top = Number(properties.height)
     if (!(top > (Number(properties.base) || 0))) return []
@@ -384,7 +413,7 @@ function standingVolumes(eraId, { reading = defaultChurchReading, arcades = '' }
       const corners = [footprint, ...sweeps].flat()
       const box = [0, 1, 0, 1].map((axis, i) => (i < 2 ? Math.min : Math.max)(...corners.map(point => point[axis])))
       const area = Math.abs(footprint.slice(1).reduce((sum, [bx, by], i) => sum + footprint[i][0] * by - bx * footprint[i][1], 0)) / 2
-      return { footprint, sweeps, box, centroid, area, model: meshes.includes(properties.id) }
+      return { footprint, sweeps, box, centroid, area, model: meshes.includes(properties.id), fill: false }
     })
   })
 }
