@@ -3,7 +3,7 @@ import {
   MeshLambertMaterial, NotEqualStencilFunc, ReplaceStencilOp, ShapeUtils, Vector2,
 } from 'three'
 import { bridgeDeckZoom } from './city-ground.js'
-import { cityBounds, insideBounds, insideModel } from './lagoon-coverage.js'
+import { cityBounds, clipShore, insideBounds, insideModel } from './lagoon-coverage.js'
 import { shadowStep } from './key-light.js'
 import { todayBridgeForm } from './today-bridges.js'
 
@@ -199,14 +199,7 @@ export function attachQuayWalls(map, scene, origin, scale) {
     for (const { geometry } of features) {
       const lines = geometry.type === 'LineString' ? [geometry.coordinates]
         : geometry.type === 'MultiLineString' ? geometry.coordinates : []
-      for (const line of lines) {
-        let start = 0
-        for (let i = 0; i <= line.length; i++) {
-          if (i < line.length && insideModel(line[i])) continue
-          if (i - start >= 2) draw(start === 0 && i === line.length ? line : line.slice(start, i))
-          start = i + 1
-        }
-      }
+      for (const line of lines) for (const run of clipShore(line)) draw(run)
     }
   }
   const removeWalls = attachTiles(map, scene, origin, scale, {

@@ -6,7 +6,7 @@ import Pbf from 'pbf'
 import maplibregl from 'maplibre-gl'
 import { BackSide, Color, FrontSide, Mesh, Raycaster, Scene, Vector3 } from 'three'
 import {
-  attachBridgeDecks, attachGroundShadows, attachQuayWalls, bridgeDeck, bridgeRise, planarShadow, prismShadow, quayBands,
+  attachBridgeDecks, attachGroundShadows, attachQuayWalls, bridgeDeck, bridgeRise, localFrame, planarShadow, prismShadow, quayBands,
   quayDepth, quayShadow, quayWall, shadowFade, shadowOnGround, timberRise,
 } from '../src/ground-relief.js'
 import { keyLight, shadowStep } from '../src/key-light.js'
@@ -598,6 +598,34 @@ test('shore tiles outside the island model leave the muted lagoon clear of quays
   const dispose = attachQuayWalls(/** @type {any} */ (map), scene, origin, scale)
   await settle()
   assert.equal(scene.children.length, 0)
+  dispose()
+})
+
+test('quays and their shade stop and resume at the island boundary even when both endpoints are inside', async () => {
+  // Two Today shore segments in tile 14/8756/5865. Reverse the first so both cast shade.
+  // The first crosses about 7 m of muted water, the second ends outside the model.
+  const a = [12.408687472343445, 45.442872567894995], b = [12.408483624458313, 45.44284622140535]
+  const c = [12.40953505039215, 45.44335433010764], d = [12.409669160842896, 45.44346724253114]
+  const shore = { source: 'shore', tile: { z: 14, x: 8756, y: 5865 }, properties: {},
+    geometry: { type: 'MultiLineString', coordinates: [[a, b], [c, d]] } }
+  const scene = new Scene()
+  const map = new FakeMap({ zoom: 16, layers: { 'city-water-depth': {} }, features: [shore] })
+  const dispose = attachQuayWalls(/** @type {any} */ (map), scene, origin, scale)
+  await settle()
+
+  // Intersections with the model polygon, calculated independently with Shapely.
+  const runs = [
+    [a, [12.408683543353886, 45.44287206008947]],
+    [[12.408594352246993, 45.44286053251059], b],
+    [c, [12.409584149105697, 45.443395668084705]],
+  ].map(line => line.map(localFrame(origin, scale)))
+  const walls = [], shade = []
+  for (const run of runs) quayWall(run, walls, [])
+  quayShadow(runs, shade)
+  assert.equal(scene.children.length, 3)
+  for (const mesh of scene.children) {
+    assert.deepEqual(mesh.geometry.getAttribute('position').array, new Float32Array(mesh.material.stencilWrite ? shade : walls))
+  }
   dispose()
 })
 
