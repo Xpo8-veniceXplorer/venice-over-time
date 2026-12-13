@@ -64,9 +64,11 @@ function loadPlaceForms() {
   const load = path => fetch(releasePath(path))
     .then(response => { if (!response.ok) throw new Error(String(response.status)); return response.json() })
     .catch(() => ({}))
-  placeFormsLoad ??= Promise.all([load('/research/place-forms.json'), load('/research/place-histories.json')])
-    .then(([forms, histories]) => { placeForms = forms; placeHistories = histories })
-    .then(() => renderStory())
+  // Each file redraws the card as it arrives, so a slow history never holds back the forms.
+  placeFormsLoad ??= Promise.all([
+    load('/research/place-forms.json').then(forms => { placeForms = forms; renderStory() }),
+    load('/research/place-histories.json').then(histories => { placeHistories = histories; renderStory() }),
+  ])
   return placeFormsLoad
 }
 // The city inspector, its evidence cards and their dependencies load on first use.
