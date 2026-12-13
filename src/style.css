@@ -1022,6 +1022,52 @@ body:has(#reader:target) #app {
   color: var(--brick);
   margin-right: 6px;
 }
+.across h4 {
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin: 14px 0 2px;
+}
+.across summary i {
+  font-style: normal;
+  font-size: 0.62rem;
+  font-weight: 700;
+  border: 1px solid currentColor;
+  border-radius: 4px;
+  padding: 0 4px;
+  margin-left: 6px;
+}
+.across .grade-a { color: #167d75; }
+.across .grade-b { color: #5477ad; }
+.across .grade-c { color: #c69338; }
+.across details.current > summary span {
+  font-weight: 700;
+}
+.across details p.date-basis {
+  font-size: 0.7rem;
+  color: var(--muted);
+}
+.across details p.date-basis b {
+  color: inherit;
+}
+.history-picture {
+  margin: 8px 0 0;
+}
+.history-picture img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 6px;
+  background: var(--line);
+}
+.history-picture figcaption {
+  font-size: 0.68rem;
+  line-height: 1.45;
+  color: var(--muted);
+  margin-top: 4px;
+}
 .notes {
   font-size: 0.73rem;
   min-height: 36px;
