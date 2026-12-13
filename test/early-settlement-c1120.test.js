@@ -211,7 +211,7 @@ test('the market block keeps its one-storey stalls, and the Gradenigo front of 1
   // No stall reaches past the rio's line: the row begins on it and keeps to the far side.
   const side = point => Math.sign((n[0] - w[0]) * (centres.at(-1)[1] - w[1]) - (n[1] - w[1]) * (centres.at(-1)[0] - w[0])) *
     ((n[0] - w[0]) * (point[1] - w[1]) - (n[1] - w[1]) * (point[0] - w[0])) / distance(w, n)
-  for (const stall of front) for (const corner of ringOf(stall)) assert.ok(side(corner) >= -0.1, `${stall.properties.id} ${(-side(corner)).toFixed(2)} m past the rio's line`)
+  for (const stall of front) for (const corner of ringOf(stall)) assert.ok(side(corner) >= 0, `${stall.properties.id} ${(-side(corner)).toFixed(2)} m past the rio's line`)
   assert.ok(distance(centres[0], n) < distance(centres[0], w), 'beyond the north corner, towards the canal')
   assert.ok(fromRio(centres.at(-1)) > fromRio(centres[0]) + 20, 'the row runs away from the rio')
   // Each stall stands on land with its front to the Grand Canal, its front between half a metre and a metre and a half

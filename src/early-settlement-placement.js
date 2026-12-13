@@ -662,9 +662,10 @@ export function placeBankStalls({ edition, nucleus, start, along, land, highLand
   settle()
   // Where the bank runs at an angle to that line, the first stall's inland corner would reach past it: move the row on.
   const alongUnit = [along[0] / Math.hypot(...along), along[1] / Math.hypot(...along)]
-  const behind = Math.min(...corners(rectAt(0, front)).map(p => (p[0] - start[0]) * alongUnit[0] + (p[1] - start[1]) * alongUnit[1]))
-  if (behind < 0) {
-    startAlong -= behind / Math.max(0.1, dir[0] * alongUnit[0] + dir[1] * alongUnit[1])
+  // Stepping inland moves that corner along the line again, so repeat until it clears the line by a centimetre.
+  const behind = () => Math.min(...corners(rectAt(0, front)).map(p => (p[0] - start[0]) * alongUnit[0] + (p[1] - start[1]) * alongUnit[1])) - 0.01
+  for (let pass = 0; pass < 8 && behind() < 0; pass++) {
+    startAlong -= behind() / Math.max(0.1, dir[0] * alongUnit[0] + dir[1] * alongUnit[1])
     settle()
   }
   const stalls = []
