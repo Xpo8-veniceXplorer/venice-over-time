@@ -71,8 +71,8 @@ export function boatCard(eraId, properties, locale) {
       `All’ormeggio lungo la riva di ${waters[boat.water].it}, alla densità dell’edizione per queste acque.`)
       : bi(`Under way on ${waters[boat.water].en}.`, `In navigazione su ${waters[boat.water].it}.`)
   const nudge = boat.nudgedM ? (locale === 'it'
-    ? ` Spostamento di ${boat.nudgedM} m dal punto registrato, per stare interamente sull’acqua.`
-    : ` Moved ${boat.nudgedM} m from its recorded place to lie wholly on the water.`) : ''
+    ? ` Spostamento di ${boat.nudgedM} m dal punto registrato, al posto più vicino libero sull’acqua.`
+    : ` Moved ${boat.nudgedM} m from its recorded place to the nearest place clear on the water.`) : ''
   /** @type {[string, {grade: string, reason: {en: string, it: string}}][]} */
   const rows = [...Object.entries(boat.attributes).slice(0, 3), ['roof', { grade: 'N', reason: noRoof }],
     ...Object.entries(boat.attributes).slice(3)]
