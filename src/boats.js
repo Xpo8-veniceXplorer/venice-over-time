@@ -60,6 +60,8 @@ const wakeLift = 0.05
 // Pale broken water, added to the water's own colour, a faster boat's wake the brighter.
 const foam = new Color('#ece8e0')
 const fullWakeSpeed = 3
+// Boats under way are drawn two and a half times faster than their type's speed, so that their motion shows on the map.
+const speedUp = 2.5
 // The most a boat heaves, in metres, rolls and pitches, in radians, in open water.
 const heaveM = 0.04
 const rollRad = 0.035
@@ -187,7 +189,7 @@ ${rockChunks[2]}`)
       const path = grade || placement.rule !== 'under-way' ? undefined : routes[placement.id]
       const route = path && boatRoute(path.map(([lng, lat]) => scenePoint(lng, lat)), path.map(([, , clearM]) => clearM * ratio), {
         length: form.lengthM * ratio, start: [x, y], heading,
-        speed: form.speedKmh && boatSpeed(placement.id, form.speedKmh) * ratio,
+        speed: form.speedKmh && boatSpeed(placement.id, form.speedKmh) * speedUp * ratio,
       })
       return {
         id: placement.id, x, y, ratio, matrix: transform.matrix.clone(), evidence, route,
