@@ -1051,6 +1051,7 @@ body:has(#reader:target) #app {
 }
 .across details p.date-basis b {
   color: inherit;
+  margin-right: 0;
 }
 .history-picture {
   margin: 8px 0 0;
