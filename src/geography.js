@@ -202,6 +202,8 @@ export function mountMap(
   }
   if (city || current.mode === 'early') host.setAttribute('aria-busy', 'true')
   else host.removeAttribute('aria-busy')
+  // aria-busy also covers camera motion. Only announce a new scene while its tiles and roofs load.
+  if (city) host.setAttribute('data-scene-loading', '')
   primary.on('movestart', () => {
     if (city || current.mode === 'early') host.setAttribute('aria-busy', 'true')
   })
@@ -370,6 +372,7 @@ export function mountMap(
   })
   primary.on('idle', () => {
     if (sceneLoading || roofsBusy || blocksBusy || todayBusy || primaryContextLost || !(city || current.mode === 'early')) return
+    host.removeAttribute('data-scene-loading')
     if (host.getAttribute('aria-busy') !== 'false') host.setAttribute('aria-busy', 'false')
     if (styleStarted !== undefined && !baseFailed) {
       const ms = Math.round(performance.now() - styleStarted)
@@ -629,6 +632,7 @@ export function mountMap(
     today.fire = (event, properties) =>
       /** @type {any} */ (event)?.type === 'moveend' && /** @type {any} */ (event).following ? today : fire(event, properties)
     todayBusy = true
+    host.setAttribute('data-scene-loading', '')
     host.setAttribute('aria-busy', 'true')
     today.getCanvas().tabIndex = -1
     overlay.setAttribute('aria-hidden', 'true')
@@ -786,6 +790,7 @@ export function mountMap(
           roofsBusy = false
           retireBlocks()
           styleStarted = performance.now()
+          if (city) host.setAttribute('data-scene-loading', '')
           baseFailed = false
           if (city || early) host.setAttribute('aria-busy', 'true')
           else host.removeAttribute('aria-busy')
@@ -892,6 +897,7 @@ export function mountMap(
       retireBlocks()
       primary.remove()
       host.replaceChildren()
+      host.removeAttribute('data-scene-loading')
       host.removeAttribute('aria-busy')
     },
   }

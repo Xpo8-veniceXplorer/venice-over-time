@@ -1,5 +1,7 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
+import { VectorTile } from '@mapbox/vector-tile'
+import Pbf from 'pbf'
 import { createPropertyExpression, featureFilter, latest } from '@maplibre/maplibre-gl-style-spec'
 import { cityGroundImage, cityGroundMaterial, cityGroundPattern } from '../src/city-ground.js'
 import { cityStyle } from '../src/city-style.js'
@@ -151,6 +153,34 @@ test('the island ground left bare inside the city rectangle is the island areasâ
   for (const { properties, geometry } of cityGroundIslands.features) {
     assert.ok(Object.hasOwn(islandAreas, properties.areaId), properties.areaId)
     for (const [lng, lat] of geometry.coordinates.flat()) assert.ok(lng >= west && lng <= east && lat >= south && lat <= north)
+  }
+})
+
+test('Today shows the Lido road network, fields, salt marsh and sand under paving and water', () => {
+  const { layers } = cityStyle('today')
+  const ids = layers.map(layer => layer.id)
+  const cover = 'city-present-landcover'
+  const roads = 'city-present-roads'
+  const order = ['city-ground-islands', cover, roads, 'city-island-paving', 'city-water', 'city-buildings']
+  for (const [i, id] of order.entries()) assert.ok(ids.indexOf(id) > (i ? ids.indexOf(order[i - 1]) : -1), id)
+  for (const [era, options] of [['1997', {}], ['today', { grade: 'appearance' }], ['today', { tracings: true }]]) {
+    assert.ok(!cityStyle(era, options).layers.some(layer => [cover, roads].includes(layer.id)))
+  }
+  const accepts = id => {
+    const filter = featureFilter(layers.find(layer => layer.id === id).filter)
+    return feature => filter.filter({ zoom: 16 }, feature)
+  }
+  const road = accepts(roads)
+  for (const brunnel of ['bridge', 'tunnel']) assert.ok(!road({ type: 2, properties: { class: 'minor', brunnel } }))
+  for (const [tile, kinds, streets] of [['8755/5866', ['sand'], ['tertiary', 'minor']], ['8756/5864', ['farmland', 'wetland'], ['track']]]) {
+    const url = new URL(`../public/modern/14/${tile}.pbf`, import.meta.url)
+    const { landcover, transportation } = new VectorTile(new Pbf(Uint8Array.from(readFileSync(url)))).layers
+    const drawn = (layer, filter) => Array.from({ length: layer.length }, (_, i) => layer.feature(i))
+      .filter(filter).map(f => f.properties.class)
+    const classes = drawn(transportation, road)
+    for (const kind of streets) assert.ok(classes.includes(kind), kind)
+    for (const kind of ['ferry', 'pier', 'path']) assert.ok(!classes.includes(kind))
+    for (const kind of kinds) assert.ok(drawn(landcover, accepts(cover)).includes(kind), kind)
   }
 })
 

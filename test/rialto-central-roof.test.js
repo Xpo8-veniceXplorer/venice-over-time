@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
+import { quayDepth } from '../src/ground-relief.js'
 import { landmarkDefinitions } from '../src/city-landmarks.js'
 
 function triangles(edition, overview) {
@@ -22,11 +23,13 @@ test('Today separates Rialto crest roof slopes from the stone gable ends without
   for (const overview of [false, true]) {
     const historical = triangles('c1729', overview)
     const modern = triangles('today', overview)
-    const key = ({ vertices }) => JSON.stringify(vertices)
+    // Compare the crest relative to the water in each model.
+    for (const row of modern) for (const point of row.vertices) point[2] += quayDepth
+    const key = ({ vertices }) => JSON.stringify(vertices.map(p => p.map(v => v.toFixed(4))))
     const crest = row => row.vertices.every(([, , z]) => z >= 16.64)
     assert.deepEqual(modern.filter(crest).map(key).sort(), historical.filter(crest).map(key).sort())
     const priorRoles = new Map(historical.map(row => [key(row), row.role]))
-    const reassigned = modern.filter(row =>
+    const reassigned = modern.filter(crest).filter(row =>
       row.role === 'landmark-roof' && row.role !== priorRoles.get(key(row)))
     assert.equal(reassigned.length, 8)
     assert.ok(reassigned.every(row => row.role === 'landmark-roof' &&
@@ -39,20 +42,41 @@ test('Today separates Rialto crest roof slopes from the stone gable ends without
   }
 })
 
+test('the 24 modern shops have ridges along their rows and stepped eaves', () => {
+  for (const overview of [false, true]) {
+    const slopes = triangles('today', overview).filter(row => row.role === 'landmark-roof' && row.up > 0.5 &&
+      row.vertices.every(([x]) => Math.abs(x) > 3.4))
+    assert.equal(slopes.length, 24 * 4)
+    for (const row of [-1, 1]) for (const side of [-1, 1]) {
+      const roofs = slopes.filter(({ vertices: [[x, y]] }) => Math.sign(y) === row && Math.sign(x) === side)
+      const heights = []
+      for (let i = 0; i < 6; i++) {
+        const start = 3.415 + 3.25 * i
+        const faces = roofs.filter(({ vertices }) => vertices.every(([x]) => x * side >= start - 0.001 && x * side <= start + 3.251))
+        assert.equal(faces.length, 4)
+        const ridge = faces.flatMap(face => face.vertices).filter(([, y]) => Math.abs(y * row - 5.73) < 0.001)
+        assert.equal(new Set(ridge.map(([x]) => x)).size, 2)
+        assert.equal(new Set(ridge.map(([, , z]) => z)).size, 1)
+        heights.push(ridge[0][2])
+      }
+      assert.ok(heights.every((z, i) => !i || z < heights[i - 1]))
+    }
+  }
+})
+
 test('Today colors Rialto stair tops charcoal and keeps the step faces pale', () => {
   for (const overview of [false, true]) {
     const historical = triangles('c1729', overview)
     const modern = triangles('today', overview)
-    const priorRoles = new Map(historical.map(row => [JSON.stringify(row.vertices), row.role]))
+    assert.ok(historical.every(row => row.role !== 'landmark-tread'))
     const treads = modern.filter(row => row.role === 'landmark-tread')
-    assert.equal(treads.length, 112)
-    assert.ok(treads.every(row => row.up === 1 &&
-      priorRoles.get(JSON.stringify(row.vertices)) === 'landmark-trim'))
+    assert.equal(treads.length, 2 * 2 * 52)
+    assert.ok(treads.every(row => row.up === 1))
     const deck = modern.filter(row => row.role === 'landmark-stone' && row.up > 0.8 &&
       row.vertices.some(([, y]) => y === -11.875) && row.vertices.some(([, y]) => y === 11.875))
     const risers = modern.filter(row => row.role === 'landmark-trim' &&
       row.vertices.every(([x, y]) => x === row.vertices[0][0] && Math.abs(y) === 11.625))
-    assert.equal(risers.length, 4 * 56)
+    assert.equal(risers.length, 4 * 104)
     assert.ok(deck.length > 0)
     for (const { vertices } of treads) {
       const xs = vertices.map(([x]) => x)

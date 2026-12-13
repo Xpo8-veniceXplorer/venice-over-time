@@ -1,7 +1,8 @@
 import { expect, test } from '@playwright/test'
 import { contextLand, contextWater } from '../src/lagoon-coverage.js'
 
-const torcelloCamera = '12.41870,45.49621,13.25,35.0,15.0'
+// Torcello itself now has a 3D model. Use the lagoon northwest of it for the muted context.
+const torcelloCamera = '12.39200,45.50821,15.50,35.0,15.0'
 const rialtoCamera = '12.33593,45.43804,16.25,35.0,22.0'
 const mutedColors = [contextLand, contextWater].sort()
 const params = page => new URL(page.url()).searchParams
@@ -37,6 +38,13 @@ async function centerColors(page) {
     return [...colors].sort()
   }, image.toString('base64'))
 }
+
+test('Today draws the Ponte del Diavolo area on Torcello inside the island model', async ({ page }) => {
+  await page.goto('/?era=today&view=3d&cam=12.41611,45.49677,18.00,54.0,20.0')
+  await expect(page.locator('#geography')).toHaveAttribute('aria-busy', 'false', { timeout: 30000 })
+  await expect(page.locator('#map-status')).toBeHidden()
+  expect(await onlyMutedContext(page)).toBe(false)
+})
 
 test('keeps the Torcello camera across model dates, restores the URL and labels present-day context', async ({ page, context }) => {
   test.setTimeout(90_000)

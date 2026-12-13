@@ -93,6 +93,7 @@ export function shell(locale, prefix = '') {
       <aside id="detail" class="card"><button id="peek" aria-expanded="false"></button><div id="story"></div></aside>
       <aside id="review-key" hidden></aside>
       <p id="map-status" role="status" hidden></p>
+      <p id="scene-loading" role="status" hidden>${t.sceneLoading}</p>
       <button class="survey-credit" id="survey-credit" data-info></button>
     </main>
     <footer class="dock"><div class="dock-heading"><div><span class="rule"></span><h2>${t.timeline}</h2></div><label>${t.date} <select id="date">${eras.map((era) => `<option value="${escape(era.id)}">${escape(era.label)} · ${escape(era.title)}</option>`).join('')}</select></label>

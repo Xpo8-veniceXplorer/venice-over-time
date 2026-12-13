@@ -17,6 +17,18 @@ const placement = addReference('piazza-paving-mapped-square', 'OpenStreetMap · 
     rights: bi('© OpenStreetMap contributors, ODbL 1.0.', '© Contributori di OpenStreetMap, ODbL 1.0.'),
   })
 
+const orthophoto = addReference('piazza-agea-2012', 'AGEA 2012 · Piazza San Marco', 'MASE Geoportale Nazionale',
+  'https://wms.pcn.minambiente.it/ogc?map=/ms_ogc/WMS_v1.3/raster/ortofoto_colore_12.map&service=WMS&version=1.1.1&request=GetMap&srs=EPSG:4326&bbox=12.33625,45.43320,12.33966,45.43505&width=1200&height=920&format=image/png&layers=OI.ORTOIMMAGINI.2012.32&styles=', {
+    record: '128130w', depiction: bi('30 May 2012', '30 maggio 2012'),
+    limits: bi('Visual comparison for the two patterned zones and the central strip. The model does not trace the photograph.',
+      'Confronto visivo per le due zone decorate e la fascia centrale. Il modello non ricalca la fotografia.'),
+  })
+const flight = addReference('piazza-agea-flight', 'AGEA · Piazza San Marco flight date', 'MASE Geoportale Nazionale',
+  'https://wms.pcn.minambiente.it/ogc?map=/ms_ogc/WMS_v1.3/raster/ortofoto_colore_12.map&service=WMS&version=1.1.1&request=GetFeatureInfo&srs=EPSG:4326&bbox=12.33625,45.43320,12.33966,45.43505&width=1200&height=920&format=image/png&layers=OI.DATEVOLO.2012&styles=&query_layers=OI.DATEVOLO.2012&info_format=text/plain&x=600&y=400', {
+    title: bi('AGEA · Piazza San Marco flight date', 'AGEA · Data del volo su Piazza San Marco'),
+    record: '980 · 128130w', depiction: bi('30 May 2012', '30 maggio 2012'),
+  })
+
 export const cityPavingId = 'san-marco-piazza-paving'
 export const cityPavingLayerId = 'city-piazza-paving'
 export const cityPavingLabel = bi('Piazza San Marco · paving', 'Piazza San Marco · pavimentazione')
@@ -47,6 +59,33 @@ const interior = {
     [12.33886574, 45.43447834], [12.33776769, 45.43410943], [12.33759, 45.434035],
   ]],
 }
+// An inset of the present square, clear of the Campanile and the arcades.
+/** @type {GeoJSON.Polygon} */
+const presentInterior = {
+  type: 'Polygon',
+  coordinates: [[
+    [12.33723535, 45.43391993], [12.33875258, 45.43457503], [12.33895648, 45.43391329],
+    [12.33746195, 45.43348976], [12.33723535, 45.43391993],
+  ]],
+}
+
+// Carry the two longitudinal zones seen in 2012 into the modern trapezoid.
+// The regular divisions are illustrative. Leave the middle strip unmarked.
+function presentBands() {
+  const [nw, ne, se, sw] = presentInterior.coordinates[0]
+  const along = (a, b, t) => a.map((value, i) => value + t * (b[i] - value))
+  const point = (u, v) => along(along(nw, ne, u), along(sw, se, u), v)
+  const lines = []
+  for (const [near, far] of [[0.08, 0.38], [0.62, 0.92]]) {
+    for (const v of [near, far]) lines.push([point(0.04, v), point(0.96, v)])
+    for (let i = 0; i <= 8; i++) {
+      const u = 0.04 + 0.92 * i / 8
+      lines.push([point(u, near), point(u, far)])
+    }
+  }
+  return lines
+}
+
 const brick = { image: 'piazza-brick-paving', color: '#a96953', rgb: [169, 105, 83], slab: 8, course: 4 }
 const trachyte = { image: 'piazza-trachyte-paving', color: '#77766c', rgb: [119, 118, 108], slab: 16, course: 8 }
 const chronology = bi('The Thyssen-Bornemisza catalogue dates Tirali’s repaving to 1723–1734. The phase of work in this interior area around 1729 remains uncertain.',
@@ -72,14 +111,42 @@ const stonePaving = {
   date: { grade: 'C', sourceIds: [repaving, materials], note: chronology },
 }
 
+const presentPaving = {
+  material: trachyte,
+  position: {
+    grade: 'C',
+    sourceIds: [placement, orthophoto],
+    note: bi('The model shows an inset of the mapped Piazza between the arcades and the Campanile. The 2012 orthophoto distinguishes two patterned zones and a central strip.',
+      'Il modello mostra una parte interna della Piazza cartografata tra i portici e il Campanile. L’ortofoto del 2012 distingue due zone decorate e una fascia centrale.'),
+  },
+  height: {
+    grade: 'N', sourceIds: [],
+    note: bi('The paving is a ground surface. The model gives it no separate height.',
+      'La pavimentazione è una superficie del suolo. Il modello non le assegna un’altezza distinta.'),
+  },
+  appearance: {
+    grade: 'C',
+    sourceIds: [materials, orthophoto],
+    note: bi('Pale bands divide the dark trachyte on either side of the central strip. Their spacing and width are illustrative. The model omits the finer stonework.',
+      'Fasce chiare suddividono la trachite scura ai lati della fascia centrale. Interassi e larghezza sono indicativi. Il modello omette i dettagli più minuti del disegno in pietra.'),
+  },
+  date: {
+    grade: 'C', sourceIds: [orthophoto, flight],
+    note: bi('The model carries the general layout visible on 30 May 2012 into Today. Individual repairs since that flight remain unverified.',
+      'Il modello riprende per Oggi lo schema generale visibile il 30 maggio 2012. Restano da verificare i singoli interventi successivi al volo.'),
+  },
+}
+
 export function cityPavingFor(eraId) {
+  if (eraId === 'today') return presentPaving
   if (eraId === '1500') return brickPaving
-  if (['1846', 'c1863', 'c1886', '1913', '1997', 'today'].includes(eraId)) return stonePaving
+  if (['1846', 'c1863', 'c1886', '1913', '1997'].includes(eraId)) return stonePaving
   return undefined
 }
 
 export function cityPavingAttributes(record) {
-  return { position, footprint: position, height, roof, appearance: record.appearance, date: record.date }
+  const location = record.position ?? position
+  return { position: location, footprint: location, height: record.height ?? height, roof, appearance: record.appearance, date: record.date }
 }
 
 /** @param {import('maplibre-gl').StyleSpecification} style */
@@ -87,17 +154,30 @@ export function addCityPaving(style, eraId, grade) {
   const record = cityPavingFor(eraId)
   if (!record) return
   const source = cityPavingLayerId
-  const gradeColor = grade === 'roof' ? '#dedcd4' : gradeColors[cityPavingAttributes(record)[grade]?.grade ?? 'D']
+  const rating = cityPavingAttributes(record)[grade]?.grade ?? 'D'
+  const gradeColor = rating === 'N' ? '#dedcd4' : gradeColors[rating]
   style.sources[source] = {
     type: 'geojson',
-    data: { type: 'Feature', geometry: interior, properties: { id: cityPavingId } },
+    data: { type: 'Feature', geometry: eraId === 'today' ? presentInterior : interior, properties: { id: cityPavingId } },
   }
-  const layers = /** @type {import('maplibre-gl').FillLayerSpecification[]} */ ([
+  const layers = /** @type {import('maplibre-gl').LayerSpecification[]} */ ([
     { id: cityPavingLayerId, type: 'fill', source, minzoom: 13,
       paint: { 'fill-color': grade ? gradeColor : record.material.color } },
     ...(!grade ? [{ id: cityPavingLayerId + '-pattern', type: 'fill', source, minzoom: 15,
       paint: { 'fill-pattern': record.material.image } }] : []),
   ])
+  if (eraId === 'today' && !grade) {
+    const id = cityPavingLayerId + '-bands'
+    style.sources[id] = {
+      type: 'geojson',
+      data: { type: 'Feature', geometry: { type: 'MultiLineString', coordinates: presentBands() }, properties: { id: cityPavingId } },
+    }
+    // The detailed ground pass inserts itself immediately above the pattern.
+    // At Venice's latitude 0.5 m spans about 2.4 pixels at zoom 18.
+    layers.push({ id, type: 'line', source: id, minzoom: 15, paint: {
+      'line-color': '#e5ddc9', 'line-width': ['interpolate', ['exponential', 2], ['zoom'], 15, 0.6, 21, 19.2],
+    } })
+  }
   style.layers.splice(style.layers.findIndex(layer => layer.id === 'lagoon-context'), 0, ...layers)
 }
 

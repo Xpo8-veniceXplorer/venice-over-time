@@ -1,4 +1,5 @@
 import { LandmarkGeometry } from './landmark-geometry.js'
+import { procuratieTodayId } from './piazza-today.js'
 import { procuratie1500Id } from './san-marco-1500-landmarks.js'
 
 export { procuratie1500Id }
@@ -44,4 +45,31 @@ export function medievalProcuratie(overview = false) {
     g.box((-33.5 + i) * width / 68, 0, 9.75, 0.88, 0.46, 0.65, 'trim')
   }
   return g.finish('Medieval Procuratie · north arcade and loggia')
+}
+
+// The two north-front tile edges run from 166.7 m to 11.9 m west of the
+// tower in its local frame. The stock walls and their roofs stay in place.
+// The face sits about a metre ahead of them, like the Ala Napoleonica relief.
+function northFront(overview) {
+  const g = new LandmarkGeometry()
+  const width = 154
+  const bays = 50
+  const pitch = width / bays
+  arcade(g, bays, width, 0, 3.7, 5.55, 0.54, 0.6, overview ? 6 : 12)
+  g.box(0, 0.6, 0, width, 0.14, 5.55, 'ink')
+  g.box(0, 0.54, 5.55, width, 1.14, 12.45)
+  for (const z of [5.55, 11.55, 17.6]) g.box(0, 0.34, z, width, 1.56, 0.4, 'trim')
+  for (const z of [6.9, 12.9]) {
+    for (let i = 0; i < bays * 2; i++) {
+      const x = (i + 0.5 - bays) * pitch / 2
+      g.archedPanel(x, -0.05, z, 1.08, 3.36)
+      if (!overview) g.box(x, -0.14, z - 0.18, 1.32, 0.28, 0.18, 'trim')
+    }
+  }
+  return g.finish('Procuratie Vecchie · north arcade')
+}
+
+/** @type {ReturnType<typeof import('./city-landmarks.js').landmarkDefinitions>[number]} */
+export const procuratieToday = {
+  id: procuratieTodayId, coordinate: [12.337999, 45.43428], bearing: -31.6, checkExtrusions: true, build: northFront,
 }

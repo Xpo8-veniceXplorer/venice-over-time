@@ -1,9 +1,12 @@
 import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
 import test from 'node:test'
+import { VectorTile } from '@mapbox/vector-tile'
+import Pbf from 'pbf'
 import maplibregl from 'maplibre-gl'
-import { BackSide, Color, FrontSide, Mesh, Scene, Vector3 } from 'three'
+import { BackSide, Color, FrontSide, Mesh, Raycaster, Scene, Vector3 } from 'three'
 import {
-  attachBridgeDecks, attachGroundShadows, attachQuayWalls, bridgeDeck, bridgeRise, planarShadow, prismShadow, quayBands,
+  attachBridgeDecks, attachGroundShadows, attachQuayWalls, bridgeDeck, bridgeRise, localFrame, planarShadow, prismShadow, quayBands,
   quayDepth, quayShadow, quayWall, shadowFade, shadowOnGround, timberRise,
 } from '../src/ground-relief.js'
 import { keyLight, shadowStep } from '../src/key-light.js'
@@ -587,6 +590,45 @@ test('the near banks hide what lies below the street behind them, and the shade 
   assert.equal(scene.children.length, 0)
 })
 
+test('shore tiles outside the island model leave the muted lagoon clear of quays and shadows', async () => {
+  const shore = { source: 'shore', tile: { z: 14, x: 8755, y: 5861 }, properties: {},
+    geometry: { type: 'LineString', coordinates: [[12.3922, 45.50821], [12.3920, 45.50821]] } }
+  const scene = new Scene()
+  const map = new FakeMap({ zoom: 16, layers: { 'city-water-depth': {} }, features: [shore] })
+  const dispose = attachQuayWalls(/** @type {any} */ (map), scene, origin, scale)
+  await settle()
+  assert.equal(scene.children.length, 0)
+  dispose()
+})
+
+test('quays and their shade stop and resume at the island boundary even when both endpoints are inside', async () => {
+  // Two Today shore segments in tile 14/8756/5865. Reverse the first so both cast shade.
+  // The first crosses about 7 m of muted water, the second ends outside the model.
+  const a = [12.408687472343445, 45.442872567894995], b = [12.408483624458313, 45.44284622140535]
+  const c = [12.40953505039215, 45.44335433010764], d = [12.409669160842896, 45.44346724253114]
+  const shore = { source: 'shore', tile: { z: 14, x: 8756, y: 5865 }, properties: {},
+    geometry: { type: 'MultiLineString', coordinates: [[a, b], [c, d]] } }
+  const scene = new Scene()
+  const map = new FakeMap({ zoom: 16, layers: { 'city-water-depth': {} }, features: [shore] })
+  const dispose = attachQuayWalls(/** @type {any} */ (map), scene, origin, scale)
+  await settle()
+
+  // Intersections with the model polygon, calculated independently with Shapely.
+  const runs = [
+    [a, [12.408683543353886, 45.44287206008947]],
+    [[12.408594352246993, 45.44286053251059], b],
+    [c, [12.409584149105697, 45.443395668084705]],
+  ].map(line => line.map(localFrame(origin, scale)))
+  const walls = [], shade = []
+  for (const run of runs) quayWall(run, walls, [])
+  quayShadow(runs, shade)
+  assert.equal(scene.children.length, 3)
+  for (const mesh of scene.children) {
+    assert.deepEqual(mesh.geometry.getAttribute('position').array, new Float32Array(mesh.material.stencilWrite ? shade : walls))
+  }
+  dispose()
+})
+
 test('Today builds the bridges in view as one mesh and skips those outside the city model', async () => {
   const part = (tile, lng) => ({ source: 'venice', id: 7, tile, properties: { class: 'bridge' }, geometry: square(lng, 45.435, 0.00008) })
   const features = [
@@ -611,6 +653,63 @@ test('Today builds the bridges in view as one mesh and skips those outside the c
   assert.ok(Math.max(...xs) - Math.min(...xs) < 15)
   dispose()
   assert.equal(scene.children.length, 0)
+})
+
+// Use the shipped outlines, paths and banks. A change to a basemap id should fail these checks.
+async function todayDeck(id, centre, x, y) {
+  const tile = { z: 14, x, y }
+  const features = (directory, source, name) => {
+    const url = new URL(`../public/${directory}/14/${x}/${y}.pbf`, import.meta.url)
+    const layer = new VectorTile(new Pbf(Uint8Array.from(readFileSync(url)))).layers[name]
+    return Array.from({ length: layer.length }, (_, i) => layer.feature(i))
+      .filter(f => source === 'shore' || f.id === id || (f.type === 2 && f.properties.brunnel === 'bridge'))
+      .map(f => ({ ...f.toGeoJSON(x, y, 14), source, tile }))
+  }
+  const map = new FakeMap({ zoom: 16, layers: { 'city-present-bridges': {}, 'city-water-depth': {} }, features: [
+    ...features('modern', 'venice', 'transportation'), ...features('city/shore/today', 'shore', 'shore'),
+  ] })
+  const scene = new Scene()
+  const anchor = maplibregl.MercatorCoordinate.fromLngLat(centre)
+  const dispose = attachBridgeDecks(/** @type {any} */ (map), scene, anchor, anchor.meterInMercatorCoordinateUnits(), [])
+  await settle()
+  const [deck] = scene.children
+  assert.ok(deck instanceof Mesh, `missing bridge ${id}`)
+  // Ground meshes disable picking. Use the same geometry with Three's raycaster enabled.
+  const mesh = new Mesh(deck.geometry, deck.material)
+  dispose()
+  return mesh
+}
+
+test('Ponte Chiodo and Torcello’s Ponte del Diavolo have open sides above the treads', async () => {
+  for (const [id, centre, x, y] of [[5561190222, [12.33472, 45.442844], 8753, 5865], [4917832302, [12.41611, 45.49677], 8757, 5861]]) {
+    const deck = await todayDeck(id, centre, x, y)
+    const positions = [...deck.geometry.getAttribute('position').array]
+    const colours = [...deck.geometry.getAttribute('color').array]
+    const crown = Math.max(...coloured(colours, '#bab3a7').map(i => positions[i + 2]))
+    assert.ok(crown > 1, 'the deck climbs to its crown')
+    const top = Math.max(...positions.filter((_, i) => i % 3 === 2))
+    assert.equal(top, crown, `no parapet above the crown of ${id}`)
+  }
+})
+
+test('Today’s Ponte dei Tre Archi has three openings between its banks, two solid piers and brick parapets', async () => {
+  const deck = await todayDeck(5565517692, [12.320735, 45.445573], 8752, 5864)
+  const along = new Vector3(1, 1, 0).normalize()
+  const across = new Vector3(1, -1, 0).normalize()
+  // Look through the bridge from the canal, just above the water.
+  const view = metres => new Raycaster(new Vector3(0, 0, -1.7).addScaledVector(along, metres).addScaledVector(across, -8), across)
+    .intersectObject(deck)
+  for (const m of [-11, 0, 11]) assert.equal(view(m).length, 0, `opening at ${m}`)
+  for (const m of [-7, 7]) assert.ok(view(m).length, `pier at ${m}`)
+  for (const sign of [-1, 1]) {
+    const [hit] = new Raycaster(new Vector3(0, 0, -1.7), along.clone().multiplyScalar(sign)).intersectObject(deck)
+    assert.ok(hit && hit.distance > 5 && hit.distance < 7, 'solid face towards the middle opening')
+  }
+  const colours = [...deck.geometry.getAttribute('color').array]
+  const positions = deck.geometry.getAttribute('position').array
+  const brickTop = Math.max(...coloured(colours, '#8f6d5b').map(i => positions[i + 2]))
+  assert.ok(brickTop > bridgeRise(28) + 0.4, 'brick parapets above the crown')
+  assert.ok(coloured(colours, '#ebe5d9').some(i => positions[i + 2] > brickTop), 'stone coping')
 })
 
 test('Today steps each bridge along the footpath the map draws over it', async () => {

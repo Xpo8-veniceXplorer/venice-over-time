@@ -118,6 +118,9 @@ test('the built index links every source to the files that cite it and withholds
     }
   }
   const report = checkSampledEaves()
+  const mill = report.results.find(row => row.edition === 'today' && row.sampled === 'ctrn-2826165-9695d228bd0903e2')
+  assert.equal(mill.id, 'osm-20804210-f6726d0537930a01-east')
+  assert.deepEqual([mill.sourceId, mill.heightM, mill.eavesM, mill.differenceM], ['2826165', 30.02, 32.64, -2.62])
   assert.equal(index.sampledEaves.run, report.run)
   for (const [era, counts] of Object.entries(index.sampledEaves.editions)) {
     const drawn = report.results.filter(row => row.edition === era)

@@ -6,6 +6,7 @@ import maplibregl from 'maplibre-gl'
 import { coverageRows, productionAreas } from '../src/city-evidence.js'
 import { islandAreas, islandCoverage } from '../src/island-evidence.js'
 import { cityBounds, cityModelBounds, insideBounds, insideModel } from '../src/lagoon-coverage.js'
+import { pipelineEvidence } from '../src/pipeline-evidence.js'
 import { districtCamera, islandOrbit } from '../src/review-cameras.js'
 import { insideRing, tileFeatures } from './support/tile-walls.js'
 
@@ -133,7 +134,7 @@ test('the stock summary counts the stock’s own grades, and a type only OpenStr
   assert.deepEqual(typed.filter((/** @type {any} */ item) => item.properties.grades.appearance !== 'C').map((/** @type {any} */ item) => item.properties.id), [])
 })
 
-test('named Lido buildings take their dated heights Today, and roof-only outlines grade appearance D', () => {
+test('named island buildings take their dated heights Today, and roof-only outlines grade appearance D', () => {
   /** @param {string} id */
   const wall = id => stock.find((/** @type {any} */ item) => item.properties.id === id)?.properties
   // The Excelsior and the Des Bains in place of a LiDAR proxy of a low part, the Hungaria in place of OpenStreetMap's
@@ -143,6 +144,7 @@ test('named Lido buildings take their dated heights Today, and roof-only outline
     'island-ctrn-31ff4c39-5c7a-4b2e-a5ab-ff13da9b0345': [18.6, ['nicoletto-2024', 'osm-islands-2026-12-11']],
     'island-ctrn-8d90cdac-66cf-41e8-9529-b75a78ca3f83': [20, ['nicoletto-2024', 'osm-islands-2026-12-11']],
     'island-ctrn-945ceb48-5b36-4797-9227-8d904d93b01f': [19, ['levi-1890']],
+    'island-ctrn-b9479446-ec5f-45cc-94c5-f9c72fff1f30': [32, ['levi-1890-murano']],
   }
   for (const [id, [metres, sources]] of Object.entries(dated)) {
     const props = wall(id)
@@ -152,6 +154,26 @@ test('named Lido buildings take their dated heights Today, and roof-only outline
   }
   assert.deepEqual(stock.filter((/** @type {any} */ item) => item.properties.method === 'dated-height')
     .map((/** @type {any} */ item) => item.properties.id).sort(), Object.keys(dated).sort())
+  const tower = 'island-ctrn-b9479446-ec5f-45cc-94c5-f9c72fff1f30'
+  const today = walls.find(w => w.building_id === tower && w.first === 7)
+  assert.deepEqual([today.height, today.taper_rise, today.height_method], [32, 14, 'dated-height'])
+  const previous = walls.find(w => w.building_id === tower && w.first === 6)
+  assert.equal(previous.height, 6.2)
+  const record = pipelineEvidence(previous, { events: [], attributes: {} })
+  assert.match(record.form.en, /storey rule/)
+  assert.match(record.form.it, /regola dei piani/)
+  assert.equal(record.attributes.height.grade, 'D')
+  assert.match(record.attributes.height.note.en, /two storeys/)
+  assert.match(record.attributes.height.note.it, /due piani/)
+  assert.match(pipelineEvidence(today, { events: [], attributes: {} }).form.en, /height from a dated source/)
+  for (const locale of ['en', 'it']) assert.match(wall(tower).heightNote[locale], /46 m/)
+  const centre = maplibregl.MercatorCoordinate.fromLngLat([today.building_lon, today.building_lat])
+  for (const z of [12, 13, 14, 15, 16]) {
+    const tiers = tileFeatures(z, Math.floor(centre.x * 2 ** z), Math.floor(centre.y * 2 ** z))
+      .map(feature => feature.properties).filter(p => p.building_id === tower && p.tier === 'spire-overview')
+    assert.ok(tiers.length && tiers.every(p => p.first === 7 && p.last === 7))
+    assert.equal(Math.max(...tiers.map(p => p.height)), 46)
+  }
   // An open roof such as Burano's waterbus-stop shelter is drawn as a closed pavilion, so its appearance is D.
   const burano = wall('island-ctrn-d4ffcd2c-af5d-4bed-8006-bc0d9fe024ae')
   assert.deepEqual([burano.openRoof, burano.kind, burano.grades.appearance], [true, 'small', 'D'])

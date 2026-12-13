@@ -43,8 +43,10 @@ const attribute = (grade, sourceIds, note) => ({ grade, sourceIds, note })
 function palaceEvidence(eraId) {
   const modern = eraId === '1997' || eraId === 'today'
   const outline = modern ? ['osm-138803915', 'today'] : ['osm-138803915', 'cadastre-1808', 'muve-guide']
-  const placement = modern
-    ? bi('The wings follow the outlines of OpenStreetMap way 138803915 and its building parts.',
+  const placement = eraId === 'today'
+    ? bi('The wings follow OpenStreetMap way 138803915 and its building parts. The enclosed Ponte dei Sospiri follows the mapped crossing between the palace and the New Prisons.',
+      'Le ali seguono l’elemento lineare 138803915 di OpenStreetMap e le sue parti. Il passaggio coperto del Ponte dei Sospiri segue il tracciato cartografico fra il palazzo e le Prigioni Nuove.')
+    : modern ? bi('The wings follow the outlines of OpenStreetMap way 138803915 and its building parts.',
       'Le ali seguono le sagome dell’elemento lineare 138803915 di OpenStreetMap e delle sue parti.')
     : bi('The present outline is carried back: MUVE records that the fires of 1574 and 1577 left the structure standing and that the restorations kept its appearance. The 1808 parcel leaves out the public arcades, so it does not bound the wings.',
       'La sagoma attuale è riportata indietro: MUVE ricorda che gli incendi del 1574 e del 1577 lasciarono in piedi la struttura e che i restauri ne conservarono l’aspetto. Il mappale del 1808 esclude i portici pubblici, perciò non delimita le ali.')
