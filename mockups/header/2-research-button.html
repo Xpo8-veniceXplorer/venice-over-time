@@ -1,0 +1,763 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Research button header</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    color-scheme: light;
+    --navy: #14314f;
+    --deep: #0f3f63;
+    --brick: #970610;
+    --rose: #fdecec;
+    --pale: #f3f4f6;
+    --sand: #f7f7f8;
+    --line: #e5e7eb;
+    --muted: #65687b;
+    --teal: #247971;
+    --parchment: #efe3c8;
+    --ink: #7a5a2e;
+    --page: #faf9f6;
+    --water: #b9d9da;
+    --body-text: #2b3a4f;
+    --sans: Roboto, 'Helvetica Neue', Arial, sans-serif;
+    --serif: Charter, 'Iowan Old Style', Georgia, serif;
+    --mast-shadow: 0 2px 10px 2px #00000014;
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--page);
+    color: var(--navy);
+    font-family: var(--sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  button { font: inherit; cursor: pointer; }
+
+  /* ---------- Document chrome ---------- */
+  .doc { max-width: 1524px; margin: 0 auto; padding: 56px 40px 96px; }
+  .doc-head { max-width: 880px; }
+  .eyebrow {
+    margin: 0 0 14px;
+    font: 700 .75rem/1 var(--sans);
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--brick);
+  }
+  h1 {
+    margin: 0 0 16px;
+    font: 700 2.5rem/1.1 var(--serif);
+    letter-spacing: -.01em;
+    color: var(--navy);
+  }
+  .lede { margin: 0 0 20px; font-size: 1.0625rem; line-height: 1.6; color: var(--body-text); }
+  .facts { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; }
+  .facts li {
+    display: inline-flex; align-items: center; gap: 6px;
+    height: 30px; padding: 0 12px;
+    border: 1px solid var(--line); border-radius: 999px; background: #fff;
+    font-size: .8125rem; font-weight: 500;
+  }
+  .facts .ic { width: 14px; height: 14px; color: var(--teal); }
+
+  .frame { margin-top: 64px; }
+  .frame-label { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 16px; }
+  .tag {
+    flex: none; width: 28px; height: 28px; border-radius: 7px;
+    display: grid; place-items: center;
+    background: var(--navy); color: #fff; font-size: .875rem; font-weight: 700;
+  }
+  .frame-label h2 { margin: 2px 0 0; font-size: 1.125rem; font-weight: 700; }
+  .frame-label p { margin: 4px 0 0; font-size: .875rem; color: var(--muted); }
+
+  .window {
+    overflow-x: auto;
+    border: 1px solid var(--line); border-radius: 12px; background: #fff;
+    box-shadow: 0 1px 2px #0000000a, 0 12px 28px -14px #14314f33;
+  }
+  .screen { position: relative; overflow: hidden; background: var(--water); }
+  .w1440 { width: 1440px; }
+  .w1024 { width: 1024px; }
+  .window.fit { width: fit-content; max-width: 100%; }
+
+  /* Annotation notes */
+  .notes { list-style: none; margin: 22px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+  .notes li { display: grid; grid-template-columns: 22px 1fr; gap: 10px; font-size: .875rem; line-height: 1.5; color: var(--body-text); }
+  .notes b { display: block; color: var(--navy); }
+  .num {
+    width: 22px; height: 22px; border-radius: 50%;
+    display: grid; place-items: center;
+    background: var(--teal); color: #fff; font-size: .75rem; font-weight: 700;
+  }
+  .pin {
+    position: absolute; left: 50%; top: calc(100% + 24px); transform: translateX(-50%);
+    width: 22px; height: 22px; border-radius: 50%;
+    background: var(--teal); color: #fff;
+    font: 700 .75rem/22px var(--sans); text-align: center;
+    box-shadow: 0 0 0 3px #ffffffd9, 0 2px 6px #00000033;
+    z-index: 6; pointer-events: none;
+  }
+  .pin::before {
+    content: ''; position: absolute; left: 50%; bottom: calc(100% + 3px);
+    width: 1.5px; height: 18px; margin-left: -.75px; background: var(--teal);
+  }
+  .pin.up { top: auto; bottom: calc(100% + 24px); }
+  .pin.up::before { bottom: auto; top: calc(100% + 3px); }
+
+  /* ---------- Icons ---------- */
+  .ic {
+    width: 16px; height: 16px; flex: none;
+    fill: none; stroke: currentColor; stroke-width: 1.9;
+    stroke-linecap: round; stroke-linejoin: round;
+  }
+
+  /* ---------- The header (mast) ---------- */
+  .mast {
+    position: relative; z-index: 4;
+    display: flex; align-items: center; gap: 24px;
+    height: 79px; padding: 0 29px;
+    background: #fff; box-shadow: var(--mast-shadow);
+  }
+  .w1024 .mast { padding: 0 20px; gap: 16px; }
+
+  .brand { display: flex; align-items: center; flex: none; color: inherit; text-decoration: none; }
+  .wordmark { display: block; width: 94px; height: 40px; object-fit: contain; }
+  .pinmark { display: block; width: 28px; height: 34px; object-fit: contain; overflow: hidden; }
+  .brand .rule { width: 1px; height: 40px; margin: 0 16px; background: var(--line); }
+  .w1024 .brand .rule { margin: 0 14px; }
+  .brand-text { display: flex; flex-direction: column; }
+  .brand-title { font-size: 1.2rem; font-weight: 700; line-height: 1.2; color: var(--navy); white-space: nowrap; }
+  .brand-sub { margin-top: 2px; font-size: .72rem; font-weight: 500; color: var(--muted); white-space: nowrap; }
+  .brand-sub .dot { color: var(--brick); }
+
+  .views {
+    position: relative;
+    display: flex; gap: 2px; padding: 4px; margin: 0 auto;
+    background: var(--pale); border-radius: 8px;
+  }
+  .views button {
+    height: 36px; padding: 0 12px;
+    border: 0; border-radius: 6px; background: transparent;
+    font-size: .875rem; font-weight: 500; color: var(--navy); white-space: nowrap;
+  }
+  .w1024 .views button { padding: 0 10px; }
+  .views button[aria-pressed="true"] {
+    background: #fff; color: var(--brick); font-weight: 700;
+    box-shadow: 0 1px 3px #0000001f, 0 1px 2px #00000014;
+  }
+
+  .actions { display: flex; align-items: center; gap: 8px; flex: none; }
+  .actions .sep { width: 1px; height: 24px; margin: 0 4px; background: var(--line); }
+
+  .btn {
+    position: relative;
+    display: inline-flex; align-items: center; gap: 6px;
+    height: 36px; padding: 0 12px;
+    border: 1px solid var(--line); border-radius: 8px; background: #fff;
+    font-size: .875rem; font-weight: 500; color: var(--navy);
+    white-space: nowrap; text-decoration: none;
+  }
+  .btn-icon { width: 36px; padding: 0; justify-content: center; }
+  .btn.is-open { background: var(--pale); border-color: #cfd4dc; }
+
+  /* The one primary action */
+  .btn-research {
+    gap: 8px; padding: 0 5px 0 12px;
+    border-color: var(--brick); background: var(--brick); color: #fff;
+    box-shadow: 0 1px 2px #97061033, 0 3px 8px -2px #97061040;
+  }
+  .btn-research .label { font-weight: 700; letter-spacing: .005em; }
+  .btn-research .proof {
+    display: inline-flex; align-items: center; gap: 5px;
+    height: 26px; padding: 0 8px 0 7px; border-radius: 5px;
+    background: #ffffff26; font-size: .75rem; font-weight: 500; color: #fff;
+  }
+  .btn-research .proof .ic { width: 13px; height: 13px; stroke-width: 2.2; }
+  .btn-research.compact { padding: 0 12px; gap: 7px; }
+
+  /* Map stage */
+  .stage { position: relative; height: 521px; background: var(--water); }
+  .stage.short { height: 56px; }
+  .map { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  .zoom {
+    position: absolute; right: 24px; bottom: 24px;
+    display: flex; flex-direction: column; overflow: hidden;
+    border-radius: 8px; background: #fff; box-shadow: 0 2px 8px #0000001f;
+  }
+  .zoom span { width: 36px; height: 36px; display: grid; place-items: center; color: var(--navy); }
+  .zoom span + span { border-top: 1px solid var(--line); }
+
+  /* ---------- More menu ---------- */
+  .more-wrap { position: relative; display: inline-flex; }
+  .menu {
+    position: absolute; top: calc(100% + 30px); right: 0; z-index: 8;
+    width: 340px; padding: 6px;
+    border: 1px solid var(--line); border-radius: 12px; background: #fff;
+    box-shadow: 0 16px 36px -10px #14314f40, 0 4px 10px #0000000d;
+    text-align: left;
+  }
+  .menu-group + .menu-group { margin-top: 6px; padding-top: 6px; border-top: 1px solid var(--line); }
+  .menu-heading {
+    margin: 0; padding: 8px 10px 4px;
+    font-size: .6875rem; font-weight: 700; letter-spacing: .07em; text-transform: uppercase;
+    color: var(--muted);
+  }
+  .menu-item {
+    display: grid; grid-template-columns: 32px 1fr 16px; align-items: center; gap: 12px;
+    padding: 8px 10px; border-radius: 8px;
+    color: var(--navy); text-decoration: none;
+  }
+  .menu-item.is-hover { background: var(--pale); }
+  .mi-icon {
+    width: 32px; height: 32px; border-radius: 8px;
+    display: grid; place-items: center;
+    background: var(--sand); border: 1px solid var(--line); color: var(--deep);
+  }
+  .menu-item strong { display: block; font-size: .875rem; font-weight: 500; line-height: 1.3; }
+  .menu-item .desc { display: block; margin-top: 1px; font-size: .78rem; line-height: 1.35; color: var(--muted); }
+  .menu-item .trail { width: 14px; height: 14px; color: #9ca3af; }
+
+  /* ---------- Frame b: crop + table ---------- */
+  .split { display: grid; grid-template-columns: 760px 1fr; gap: 40px; align-items: start; }
+  .crop {
+    position: relative; width: 760px; height: 592px; overflow: hidden;
+    border: 1px solid var(--line); border-radius: 12px; background: var(--water);
+    box-shadow: 0 1px 2px #0000000a, 0 12px 28px -14px #14314f33;
+  }
+  .crop .screen { width: 1440px; height: 100%; margin-left: -682px; }
+  .crop .stage { height: calc(100% - 79px); }
+  .crop::after {
+    content: ''; position: absolute; inset: 0 auto 0 0; width: 96px; z-index: 9;
+    background: linear-gradient(90deg, var(--page) 0%, #faf9f600 100%);
+  }
+
+  .moves h3 { margin: 4px 0 12px; font-size: 1rem; font-weight: 700; }
+  .moves table { width: 100%; border-collapse: collapse; font-size: .8125rem; background: #fff; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+  .moves th {
+    padding: 10px 12px; text-align: left;
+    font-size: .6875rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted);
+    background: var(--sand); border-bottom: 1px solid var(--line);
+  }
+  .moves td { padding: 9px 12px; border-bottom: 1px solid var(--line); color: var(--body-text); vertical-align: middle; }
+  .moves tr:last-child td { border-bottom: 0; }
+  .moves td:first-child { font-weight: 500; color: var(--navy); }
+  .moves tr.hl td { background: var(--rose); }
+  .chip {
+    display: inline-flex; align-items: center; height: 22px; padding: 0 8px; border-radius: 999px;
+    font-size: .75rem; font-weight: 500; white-space: nowrap;
+  }
+  .chip.red { background: var(--brick); color: #fff; font-weight: 700; }
+  .chip.same { background: var(--pale); color: var(--muted); }
+  .chip.more { background: #e8f2f1; color: var(--teal); }
+  .moves .small { margin: 12px 0 0; font-size: .8125rem; line-height: 1.5; color: var(--muted); }
+
+  /* ---------- Frame c: phones ---------- */
+  .phones { display: grid; grid-template-columns: 412px 412px 1fr; gap: 48px; align-items: start; }
+  .phone {
+    width: 412px; padding: 11px; border-radius: 50px;
+    background: #1d2533;
+    box-shadow: 0 0 0 1px #0f141c, 0 24px 48px -20px #14314f66;
+  }
+  .phone-screen {
+    position: relative; width: 390px; height: 800px; overflow: hidden;
+    border-radius: 40px; background: var(--water);
+  }
+  .phone-top { position: relative; z-index: 5; background: #fff; box-shadow: var(--mast-shadow); }
+  .phone-top.flat { box-shadow: 0 1px 0 var(--line); }
+  .status {
+    position: relative; height: 47px; padding: 0 30px 0 36px;
+    display: flex; align-items: center; justify-content: space-between;
+    font-size: .9375rem; font-weight: 700; color: #111;
+  }
+  .island { position: absolute; left: 50%; top: 11px; width: 122px; height: 34px; margin-left: -61px; border-radius: 20px; background: #0b0d10; }
+  .status-icons { display: flex; align-items: center; gap: 6px; }
+  .mast-phone { height: 56px; padding: 0 16px; gap: 10px; box-shadow: none; }
+  .mast-phone .brand-title { font-size: 1rem; }
+  .mast-phone .brand-sub { margin-top: 1px; font-size: .6875rem; }
+  .mast-phone .pinmark { width: 26px; height: 30px; margin-right: 10px; }
+  .mast-phone .actions { margin-left: auto; }
+  .phone .stage { position: absolute; inset: 0; height: auto; }
+
+  .float-views {
+    position: absolute; left: 16px; right: 16px; bottom: 34px; z-index: 3;
+    display: flex; gap: 2px; padding: 4px;
+    border-radius: 10px; background: #fff;
+    box-shadow: 0 4px 14px #14314f2e, 0 1px 3px #0000001a;
+  }
+  .float-views span:not(.pin) {
+    flex: 1 1 auto; height: 34px; padding: 0 6px; border-radius: 7px;
+    display: grid; place-items: center;
+    font-size: .8125rem; font-weight: 500; color: var(--navy); white-space: nowrap;
+  }
+  .float-views .on { background: var(--pale); color: var(--brick); font-weight: 700; }
+  .home-bar { position: absolute; left: 50%; bottom: 8px; z-index: 9; width: 134px; height: 5px; margin-left: -67px; border-radius: 3px; background: #111; }
+
+  .scrim { position: absolute; inset: 103px 0 0; z-index: 3; background: #14314f61; }
+  .sheet {
+    position: absolute; left: 0; right: 0; top: 103px; z-index: 4;
+    padding: 6px 12px 14px; border-radius: 0 0 20px 20px; background: #fff;
+    box-shadow: 0 18px 36px -14px #14314f59;
+  }
+  .sheet .menu-heading { padding: 10px 4px 6px; }
+  .sheet .menu-item { padding: 7px 4px; gap: 12px; }
+  .sheet .menu-group + .menu-group { margin-top: 4px; padding-top: 4px; }
+  .lang { display: flex; gap: 2px; padding: 4px; border-radius: 8px; background: var(--pale); }
+  .lang span {
+    flex: 1; height: 34px; border-radius: 6px;
+    display: grid; place-items: center;
+    font-size: .875rem; font-weight: 500; color: var(--navy);
+  }
+  .lang .on { background: #fff; color: var(--brick); font-weight: 700; box-shadow: 0 1px 3px #0000001f; }
+  .sheet-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; padding-bottom: 6px; }
+  .sheet-actions .btn { justify-content: center; }
+
+  .phone-notes { list-style: none; margin: 0; padding: 8px 0 0; display: grid; gap: 22px; }
+  .phone-notes li { display: grid; grid-template-columns: 22px 1fr; gap: 10px; font-size: .875rem; line-height: 1.55; color: var(--body-text); }
+  .phone-notes b { display: block; color: var(--navy); }
+  .phone-caption { margin: 14px 0 0; text-align: center; font-size: .8125rem; color: var(--muted); }
+</style>
+</head>
+<body>
+
+<!-- Icon sprite and map shapes -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.25"/><path d="m8.4 12.3 2.5 2.5 4.8-5.2"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19"/><path d="M12 2.5a14.5 14.5 0 0 1 3.8 9.5 14.5 14.5 0 0 1-3.8 9.5 14.5 14.5 0 0 1-3.8-9.5A14.5 14.5 0 0 1 12 2.5z"/></symbol>
+    <symbol id="i-share" viewBox="0 0 24 24"><path d="M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7"/><path d="m16 6-4-4-4 4"/><path d="M12 2v13"/></symbol>
+    <symbol id="i-more" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.7" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.7" fill="currentColor" stroke="none"/><circle cx="19" cy="12" r="1.7" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></symbol>
+    <symbol id="i-landmark" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></symbol>
+    <symbol id="i-doc" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M16 13H8"/><path d="M16 17H8"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M12 16.5v-5"/><path d="M12 8h.01"/></symbol>
+    <symbol id="i-pencil" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4z"/></symbol>
+    <symbol id="i-signpost" viewBox="0 0 24 24"><path d="M12 3v3"/><path d="M18.5 13h-13L2 9.5 5.5 6h13L22 9.5z"/><path d="M12 13v8"/></symbol>
+    <symbol id="i-github" viewBox="0 0 16 16"><path fill="currentColor" stroke="none" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></symbol>
+    <symbol id="i-external" viewBox="0 0 24 24"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14"/><path d="M5 12h14"/></symbol>
+    <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+
+    <!-- Placeholder lagoon: flat water, pale land, kept simple -->
+    <g id="lagoon">
+      <path d="M40 430C150 380 262 402 300 470C332 530 250 604 140 604C56 604 10 520 40 430Z" fill="#c4e0e0"/>
+      <path d="M1080 64C1160 32 1282 52 1322 112C1352 160 1292 192 1220 182C1150 172 1060 122 1080 64Z" fill="#c4e0e0"/>
+      <path d="M0 0H380C350 50 270 92 180 112C110 128 50 150 0 166Z" fill="#ece7dc" stroke="#d8d0bf" stroke-width="1.5"/>
+      <path d="M172 118 338 288" stroke="#e7e1d3" stroke-width="6" stroke-linecap="round" fill="none"/>
+      <path d="M332 300C356 232 456 192 556 186C648 180 718 160 800 170C900 180 982 202 1060 232C1130 258 1180 292 1198 330C1212 366 1178 396 1120 410C1040 430 960 440 880 446C800 452 720 470 640 466C560 460 480 440 420 410C368 384 322 348 332 300Z" fill="#f6f3ec" stroke="#d9d1c0" stroke-width="1.5"/>
+      <path d="M800 172C812 240 862 300 846 446M962 196C950 280 992 360 980 438M520 190C544 242 502 292 522 336M1060 236C1040 300 1086 352 1070 420" stroke="#cfe5e5" stroke-width="3" fill="none"/>
+      <path d="M336 318C430 300 520 318 590 286C650 258 718 250 736 300C752 346 668 372 650 412C636 446 700 456 762 446C820 438 852 444 876 456" fill="none" stroke="#b9d9da" stroke-width="10" stroke-linecap="round"/>
+      <path d="M430 504C520 492 640 494 760 502C792 505 800 522 770 530C660 542 540 540 440 532C414 529 408 508 430 504Z" fill="#f6f3ec" stroke="#d9d1c0" stroke-width="1.5"/>
+      <ellipse cx="890" cy="508" rx="36" ry="18" fill="#f6f3ec" stroke="#d9d1c0" stroke-width="1.5"/>
+      <path d="M900 62C940 42 1000 46 1022 72C1038 98 992 118 952 112C910 106 880 86 900 62Z" fill="#f6f3ec" stroke="#d9d1c0" stroke-width="1.5"/>
+      <rect x="836" y="124" width="62" height="34" rx="6" fill="#f6f3ec" stroke="#d9d1c0" stroke-width="1.5"/>
+      <path d="M1262 660C1300 540 1352 440 1420 344L1460 320V366C1384 452 1334 548 1300 660Z" fill="#f6f3ec" stroke="#d9d1c0" stroke-width="1.5"/>
+    </g>
+  </defs>
+</svg>
+
+<main class="doc">
+
+  <header class="doc-head">
+    <p class="eyebrow">Header concept 2 · Venice Over Time</p>
+    <h1>Research as the primary button</h1>
+    <p class="lede">Research becomes the header’s one filled button: brick red, first in the right-hand cluster, with the review figure “86/86 reviewed” printed on it, so a single click from any map view opens the research directory. GitHub, Contribute, the landmark index, project documents and notices move into a quiet “More” menu, while Language, Share and Sign in stay visible on desktop. On the phone Research stays a red pill beside the menu button and is never folded into it.</p>
+    <ul class="facts">
+      <li><svg class="ic"><use href="#i-check"/></svg>Desktop header: one row, 79 px, as today</li>
+      <li><svg class="ic"><use href="#i-check"/></svg>Research: one click from the map at every width</li>
+      <li><svg class="ic"><use href="#i-check"/></svg>Nothing removed: 5 items move into More</li>
+    </ul>
+  </header>
+
+  <!-- ===================== a · Desktop 1440 ===================== -->
+  <section class="frame" aria-labelledby="fa">
+    <div class="frame-label">
+      <span class="tag">a</span>
+      <div>
+        <h2 id="fa">Desktop, 1440 px: map page</h2>
+        <p>3D city view. One row at 79 px. Research is the only filled button and comes first on the right.</p>
+      </div>
+    </div>
+
+    <div class="window">
+      <div class="screen w1440">
+        <header class="mast">
+          <a class="brand" href="/">
+            <img class="wordmark" src="../../public/vx-logo.png" alt="VeniceXplorer" width="94" height="40">
+            <span class="rule"></span>
+            <span class="brand-text">
+              <span class="brand-title">Venice Over Time</span>
+              <span class="brand-sub">Research preview <span class="dot">·</span> 421–Today</span>
+            </span>
+          </a>
+
+          <nav class="views" aria-label="Map view">
+            <button aria-pressed="true">3D city</button>
+            <button aria-pressed="false">Flat</button>
+            <button aria-pressed="false">Original print</button>
+            <button aria-pressed="false">Historic</button>
+            <button aria-pressed="false">Split</button>
+            <button aria-pressed="false">Today</button>
+            <span class="pin">4</span>
+          </nav>
+
+          <div class="actions">
+            <a class="btn btn-research" href="/research/" title="Research directory: notes, data, sources and open questions" aria-label="Research directory. 86 of 86 area–editions accepted by independent review">
+              <svg class="ic"><use href="#i-book"/></svg>
+              <span class="label">Research</span>
+              <span class="proof"><svg class="ic"><use href="#i-check"/></svg>86/86 reviewed</span>
+              <span class="pin">1</span>
+            </a>
+            <span class="sep"></span>
+            <button class="btn" lang="it" aria-label="Italiano"><svg class="ic"><use href="#i-globe"/></svg>IT</button>
+            <button class="btn"><svg class="ic"><use href="#i-share"/></svg>Share<span class="pin">2</span></button>
+            <button class="btn" aria-haspopup="menu" aria-expanded="false"><svg class="ic"><use href="#i-more"/></svg>More<span class="pin">3</span></button>
+            <button class="btn"><svg class="ic"><use href="#i-user"/></svg>Sign in</button>
+          </div>
+        </header>
+
+        <div class="stage">
+          <svg class="map" viewBox="0 0 1440 640" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#lagoon"/></svg>
+          <div class="zoom" aria-hidden="true">
+            <span><svg class="ic"><use href="#i-plus"/></svg></span>
+            <span><svg class="ic"><use href="#i-minus"/></svg></span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <ol class="notes">
+      <li><span class="num">1</span><span><b>Research, one click</b>The only filled button, brick red, opens <code>/research/</code> straight away: sources, notes and data, places, open questions, areas by date. The figure is part of the same link; its full wording, “86 of 86 area–editions accepted by independent review”, is in the accessible name and tooltip.</span></li>
+      <li><span class="num">2</span><span><b>Language, Share, Sign in</b>Stay where they are, same outline style. GitHub and Contribute leave the row, which pays for the wider Research button.</span></li>
+      <li><span class="num">3</span><span><b>More</b>A quiet outline button for links people use less often: landmark index, project documents, notices, Contribute, the contributing guide and GitHub. See frame b.</span></li>
+      <li><span class="num">4</span><span><b>Map view</b>The segmented control is unchanged and stays centred between the brand and the actions.</span></li>
+    </ol>
+  </section>
+
+  <!-- ===================== a′ · 1024 ===================== -->
+  <section class="frame" aria-labelledby="fa2">
+    <div class="frame-label">
+      <span class="tag">a′</span>
+      <div>
+        <h2 id="fa2">Narrow desktop, 1024 px: below the 1040 px breakpoint</h2>
+        <p>As today, the wordmark becomes the pin mark and button labels drop. Research is the one button that keeps its word; only its figure drops.</p>
+      </div>
+    </div>
+
+    <div class="window fit">
+      <div class="screen w1024">
+        <header class="mast">
+          <a class="brand" href="/">
+            <img class="pinmark" src="../../public/vx-pin.svg" alt="VeniceXplorer" width="28" height="34">
+            <span class="rule"></span>
+            <span class="brand-text">
+              <span class="brand-title">Venice Over Time</span>
+              <span class="brand-sub">Research preview <span class="dot">·</span> 421–Today</span>
+            </span>
+          </a>
+          <nav class="views" aria-label="Map view">
+            <button aria-pressed="true">3D city</button>
+            <button aria-pressed="false">Flat</button>
+            <button aria-pressed="false">Original print</button>
+            <button aria-pressed="false">Historic</button>
+            <button aria-pressed="false">Split</button>
+            <button aria-pressed="false">Today</button>
+          </nav>
+          <div class="actions">
+            <a class="btn btn-research compact" href="/research/" aria-label="Research directory. 86 of 86 area–editions accepted by independent review">
+              <svg class="ic"><use href="#i-book"/></svg><span class="label">Research</span>
+            </a>
+            <span class="sep"></span>
+            <button class="btn btn-icon" lang="it" aria-label="Italiano"><svg class="ic"><use href="#i-globe"/></svg></button>
+            <button class="btn btn-icon" aria-label="Share"><svg class="ic"><use href="#i-share"/></svg></button>
+            <button class="btn btn-icon" aria-label="More" aria-haspopup="menu"><svg class="ic"><use href="#i-more"/></svg></button>
+            <button class="btn btn-icon" aria-label="Sign in"><svg class="ic"><use href="#i-user"/></svg></button>
+          </div>
+        </header>
+        <div class="stage short">
+          <svg class="map" viewBox="200 160 1024 56" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#lagoon"/></svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== b · More menu open ===================== -->
+  <section class="frame" aria-labelledby="fb">
+    <div class="frame-label">
+      <span class="tag">b</span>
+      <div>
+        <h2 id="fb">The More menu, open</h2>
+        <p>Right-hand end of the 1440 px header. Three short groups; each link says where it goes in one line.</p>
+      </div>
+    </div>
+
+    <div class="split">
+      <div class="crop">
+        <div class="screen">
+          <header class="mast">
+            <a class="brand" href="/">
+              <img class="wordmark" src="../../public/vx-logo.png" alt="VeniceXplorer" width="94" height="40">
+              <span class="rule"></span>
+              <span class="brand-text">
+                <span class="brand-title">Venice Over Time</span>
+                <span class="brand-sub">Research preview <span class="dot">·</span> 421–Today</span>
+              </span>
+            </a>
+            <nav class="views" aria-label="Map view">
+              <button aria-pressed="true">3D city</button>
+              <button aria-pressed="false">Flat</button>
+              <button aria-pressed="false">Original print</button>
+              <button aria-pressed="false">Historic</button>
+              <button aria-pressed="false">Split</button>
+              <button aria-pressed="false">Today</button>
+            </nav>
+            <div class="actions">
+              <a class="btn btn-research" href="/research/" aria-label="Research directory. 86 of 86 area–editions accepted by independent review">
+                <svg class="ic"><use href="#i-book"/></svg>
+                <span class="label">Research</span>
+                <span class="proof"><svg class="ic"><use href="#i-check"/></svg>86/86 reviewed</span>
+              </a>
+              <span class="sep"></span>
+              <button class="btn" lang="it" aria-label="Italiano"><svg class="ic"><use href="#i-globe"/></svg>IT</button>
+              <button class="btn"><svg class="ic"><use href="#i-share"/></svg>Share</button>
+              <div class="more-wrap">
+                <button class="btn is-open" aria-haspopup="menu" aria-expanded="true"><svg class="ic"><use href="#i-more"/></svg>More</button>
+                <div class="menu" role="menu" aria-label="More">
+                  <div class="menu-group">
+                    <p class="menu-heading">Explore</p>
+                    <a class="menu-item is-hover" role="menuitem" href="#">
+                      <span class="mi-icon"><svg class="ic"><use href="#i-landmark"/></svg></span>
+                      <span><strong>Landmark index</strong><span class="desc">Every landmark on the map, by area and date</span></span>
+                      <svg class="ic trail"><use href="#i-chevron"/></svg>
+                    </a>
+                  </div>
+                  <div class="menu-group">
+                    <p class="menu-heading">Project</p>
+                    <a class="menu-item" role="menuitem" href="#">
+                      <span class="mi-icon"><svg class="ic"><use href="#i-doc"/></svg></span>
+                      <span><strong>Project documents</strong><span class="desc">Rights, plans and release status</span></span>
+                      <svg class="ic trail"><use href="#i-chevron"/></svg>
+                    </a>
+                    <a class="menu-item" role="menuitem" href="#">
+                      <span class="mi-icon"><svg class="ic"><use href="#i-info"/></svg></span>
+                      <span><strong>Notices</strong><span class="desc">Licences and credits for maps and data</span></span>
+                      <svg class="ic trail"><use href="#i-chevron"/></svg>
+                    </a>
+                  </div>
+                  <div class="menu-group">
+                    <p class="menu-heading">Take part</p>
+                    <a class="menu-item" role="menuitem" href="#">
+                      <span class="mi-icon"><svg class="ic"><use href="#i-pencil"/></svg></span>
+                      <span><strong>Contribute</strong><span class="desc">Send a correction or a source</span></span>
+                      <svg class="ic trail"><use href="#i-chevron"/></svg>
+                    </a>
+                    <a class="menu-item" role="menuitem" href="#">
+                      <span class="mi-icon"><svg class="ic"><use href="#i-signpost"/></svg></span>
+                      <span><strong>Contributing guide</strong><span class="desc">How changes are proposed and reviewed</span></span>
+                      <svg class="ic trail"><use href="#i-chevron"/></svg>
+                    </a>
+                    <a class="menu-item" role="menuitem" href="#">
+                      <span class="mi-icon"><svg class="ic"><use href="#i-github"/></svg></span>
+                      <span><strong>GitHub</strong><span class="desc">Code, issues and pull requests</span></span>
+                      <svg class="ic trail"><use href="#i-external"/></svg>
+                    </a>
+                  </div>
+                </div>
+              </div>
+              <button class="btn"><svg class="ic"><use href="#i-user"/></svg>Sign in</button>
+            </div>
+          </header>
+          <div class="stage">
+            <svg class="map" viewBox="0 0 1440 640" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#lagoon"/></svg>
+            <div class="zoom" aria-hidden="true">
+              <span><svg class="ic"><use href="#i-plus"/></svg></span>
+              <span><svg class="ic"><use href="#i-minus"/></svg></span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="moves">
+        <h3>Where each header item goes</h3>
+        <table>
+          <thead><tr><th>Item</th><th>Today</th><th>Concept 2</th></tr></thead>
+          <tbody>
+            <tr class="hl"><td>Research directory</td><td>Inside “Research ▾”</td><td><span class="chip red">Primary button</span></td></tr>
+            <tr><td>Map view</td><td>Centre</td><td><span class="chip same">Unchanged</span></td></tr>
+            <tr><td>Language (IT)</td><td>Button</td><td><span class="chip same">Unchanged</span></td></tr>
+            <tr><td>Share</td><td>Button</td><td><span class="chip same">Unchanged</span></td></tr>
+            <tr><td>Sign in</td><td>Button</td><td><span class="chip same">Unchanged</span></td></tr>
+            <tr><td>Landmark index</td><td>Inside “Research ▾”</td><td><span class="chip more">More › Explore</span></td></tr>
+            <tr><td>Project documents</td><td>Inside “Research ▾”</td><td><span class="chip more">More › Project</span></td></tr>
+            <tr><td>Notices</td><td>Inside “Research ▾”</td><td><span class="chip more">More › Project</span></td></tr>
+            <tr><td>Contribute</td><td>Button</td><td><span class="chip more">More › Take part</span></td></tr>
+            <tr><td>Contributing guide</td><td>Inside “Research ▾”</td><td><span class="chip more">More › Take part</span></td></tr>
+            <tr><td>GitHub</td><td>Button, and again in “Research ▾”</td><td><span class="chip more">More › Take part</span></td></tr>
+          </tbody>
+        </table>
+        <p class="small">“Research ▾” stops being a dropdown: it held one research link and five that are not research. On the phone, Language, Share and Sign in join the menu too, but Research stays in the header (frame c).</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== c · Phone ===================== -->
+  <section class="frame" aria-labelledby="fc">
+    <div class="frame-label">
+      <span class="tag">c</span>
+      <div>
+        <h2 id="fc">Phone, 390 px: map page</h2>
+        <p>Research stays a visible red pill beside the menu button: one tap from the map, and still there while the menu is open.</p>
+      </div>
+    </div>
+
+    <div class="phones">
+      <!-- Phone: closed -->
+      <div>
+        <div class="phone">
+          <div class="phone-screen">
+            <div class="phone-top">
+              <div class="status">
+                <span>9:41</span>
+                <span class="island"></span>
+                <span class="status-icons" aria-hidden="true">
+                  <svg width="18" height="12" viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1" fill="#111"/><rect x="5" y="5.5" width="3" height="6.5" rx="1" fill="#111"/><rect x="10" y="3" width="3" height="9" rx="1" fill="#111"/><rect x="15" y="0" width="3" height="12" rx="1" fill="#111"/></svg>
+                  <svg width="16" height="12" viewBox="0 0 16 12"><path d="M8 11.5 5.6 9a3.4 3.4 0 0 1 4.8 0z" fill="#111"/><path d="M3.4 6.8a6.5 6.5 0 0 1 9.2 0" stroke="#111" stroke-width="1.8" fill="none" stroke-linecap="round"/><path d="M1 4.4a9.9 9.9 0 0 1 14 0" stroke="#111" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg>
+                  <svg width="27" height="13" viewBox="0 0 27 13"><rect x=".5" y=".5" width="23" height="12" rx="3.5" fill="none" stroke="#11111166"/><rect x="2.5" y="2.5" width="17" height="8" rx="2" fill="#111"/><rect x="25" y="4.5" width="1.5" height="4" rx=".75" fill="#11111166"/></svg>
+                </span>
+              </div>
+              <header class="mast mast-phone">
+                <a class="brand" href="/">
+                  <img class="pinmark" src="../../public/vx-pin.svg" alt="VeniceXplorer" width="28" height="34">
+                  <span class="brand-text">
+                    <span class="brand-title">Venice Over Time</span>
+                    <span class="brand-sub">421–Today</span>
+                  </span>
+                </a>
+                <div class="actions">
+                  <a class="btn btn-research compact" href="/research/" aria-label="Research directory. 86 of 86 area–editions accepted by independent review">
+                    <svg class="ic"><use href="#i-book"/></svg><span class="label">Research</span>
+                    <span class="pin">1</span>
+                  </a>
+                  <button class="btn btn-icon" aria-label="Menu" aria-expanded="false"><svg class="ic"><use href="#i-menu"/></svg><span class="pin">2</span></button>
+                </div>
+              </header>
+            </div>
+            <div class="stage">
+              <svg class="map" viewBox="460 -160 720 1100" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#lagoon"/></svg>
+            </div>
+            <nav class="float-views" aria-label="Map view">
+              <span class="on">3D</span><span>Flat</span><span>Print</span><span>Historic</span><span>Split</span><span>Today</span>
+              <span class="pin up" style="left:50%">3</span>
+            </nav>
+            <span class="home-bar"></span>
+          </div>
+        </div>
+        <p class="phone-caption">Map open, menu closed</p>
+      </div>
+
+      <!-- Phone: menu open -->
+      <div>
+        <div class="phone">
+          <div class="phone-screen">
+            <div class="phone-top flat">
+              <div class="status">
+                <span>9:41</span>
+                <span class="island"></span>
+                <span class="status-icons" aria-hidden="true">
+                  <svg width="18" height="12" viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1" fill="#111"/><rect x="5" y="5.5" width="3" height="6.5" rx="1" fill="#111"/><rect x="10" y="3" width="3" height="9" rx="1" fill="#111"/><rect x="15" y="0" width="3" height="12" rx="1" fill="#111"/></svg>
+                  <svg width="16" height="12" viewBox="0 0 16 12"><path d="M8 11.5 5.6 9a3.4 3.4 0 0 1 4.8 0z" fill="#111"/><path d="M3.4 6.8a6.5 6.5 0 0 1 9.2 0" stroke="#111" stroke-width="1.8" fill="none" stroke-linecap="round"/><path d="M1 4.4a9.9 9.9 0 0 1 14 0" stroke="#111" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg>
+                  <svg width="27" height="13" viewBox="0 0 27 13"><rect x=".5" y=".5" width="23" height="12" rx="3.5" fill="none" stroke="#11111166"/><rect x="2.5" y="2.5" width="17" height="8" rx="2" fill="#111"/><rect x="25" y="4.5" width="1.5" height="4" rx=".75" fill="#11111166"/></svg>
+                </span>
+              </div>
+              <header class="mast mast-phone">
+                <a class="brand" href="/">
+                  <img class="pinmark" src="../../public/vx-pin.svg" alt="VeniceXplorer" width="28" height="34">
+                  <span class="brand-text">
+                    <span class="brand-title">Venice Over Time</span>
+                    <span class="brand-sub">421–Today</span>
+                  </span>
+                </a>
+                <div class="actions">
+                  <a class="btn btn-research compact" href="/research/" aria-label="Research directory. 86 of 86 area–editions accepted by independent review">
+                    <svg class="ic"><use href="#i-book"/></svg><span class="label">Research</span>
+                  </a>
+                  <button class="btn btn-icon is-open" aria-label="Close menu" aria-expanded="true"><svg class="ic"><use href="#i-close"/></svg></button>
+                </div>
+              </header>
+            </div>
+            <div class="stage">
+              <svg class="map" viewBox="460 -160 720 1100" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#lagoon"/></svg>
+            </div>
+            <div class="scrim"></div>
+            <div class="sheet" role="menu" aria-label="Menu">
+              <p class="menu-heading">Language</p>
+              <div class="lang"><span class="on">English</span><span lang="it">Italiano</span></div>
+              <div class="sheet-actions">
+                <a class="btn" href="#"><svg class="ic"><use href="#i-share"/></svg>Share</a>
+                <a class="btn" href="#"><svg class="ic"><use href="#i-user"/></svg>Sign in</a>
+              </div>
+              <div class="menu-group">
+                <p class="menu-heading">Explore</p>
+                <a class="menu-item" role="menuitem" href="#">
+                  <span class="mi-icon"><svg class="ic"><use href="#i-landmark"/></svg></span>
+                  <span><strong>Landmark index</strong><span class="desc">Every landmark, by area and date</span></span>
+                  <svg class="ic trail"><use href="#i-chevron"/></svg>
+                </a>
+              </div>
+              <div class="menu-group">
+                <p class="menu-heading">Project</p>
+                <a class="menu-item" role="menuitem" href="#">
+                  <span class="mi-icon"><svg class="ic"><use href="#i-doc"/></svg></span>
+                  <span><strong>Project documents</strong><span class="desc">Rights, plans and release status</span></span>
+                  <svg class="ic trail"><use href="#i-chevron"/></svg>
+                </a>
+                <a class="menu-item" role="menuitem" href="#">
+                  <span class="mi-icon"><svg class="ic"><use href="#i-info"/></svg></span>
+                  <span><strong>Notices</strong><span class="desc">Licences and credits</span></span>
+                  <svg class="ic trail"><use href="#i-chevron"/></svg>
+                </a>
+              </div>
+              <div class="menu-group">
+                <p class="menu-heading">Take part</p>
+                <a class="menu-item" role="menuitem" href="#">
+                  <span class="mi-icon"><svg class="ic"><use href="#i-pencil"/></svg></span>
+                  <span><strong>Contribute</strong><span class="desc">Send a correction or a source</span></span>
+                  <svg class="ic trail"><use href="#i-chevron"/></svg>
+                </a>
+                <a class="menu-item" role="menuitem" href="#">
+                  <span class="mi-icon"><svg class="ic"><use href="#i-signpost"/></svg></span>
+                  <span><strong>Contributing guide</strong></span>
+                  <svg class="ic trail"><use href="#i-chevron"/></svg>
+                </a>
+                <a class="menu-item" role="menuitem" href="#">
+                  <span class="mi-icon"><svg class="ic"><use href="#i-github"/></svg></span>
+                  <span><strong>GitHub</strong></span>
+                  <svg class="ic trail"><use href="#i-external"/></svg>
+                </a>
+              </div>
+            </div>
+            <span class="home-bar"></span>
+          </div>
+        </div>
+        <p class="phone-caption">Menu open: Research is still in the header</p>
+      </div>
+
+      <ol class="phone-notes">
+        <li><span class="num">1</span><span><b>Research pill, one tap</b>Same brick red as on desktop, with its label kept. Only the “86/86” figure drops at this width. It is never moved into the menu, so it stays one tap from the map with the menu open or closed.</span></li>
+        <li><span class="num">2</span><span><b>Menu</b>Language, Share and Sign in join the More links here, because they no longer fit in the row. Everything from desktop is still one tap behind this button.</span></li>
+        <li><span class="num">3</span><span><b>Map view</b>Moves out of the header to a floating control over the map, with short labels (3D, Flat, Print, Historic, Split, Today). That keeps the phone header to one 56 px row.</span></li>
+      </ol>
+    </div>
+  </section>
+
+</main>
+</body>
+</html>

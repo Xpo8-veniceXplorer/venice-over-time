@@ -5,8 +5,9 @@ import './research.css'
 import { copy } from './copy.js'
 import { dateArt, placeArt } from './art.js'
 import { evidenceAttributes } from '../evidence-editions.js'
-import { contact, repository } from '../contribute.js'
-import { illustration } from '../markup.js'
+import { contact, contributingGuides, repository } from '../contribute.js'
+import { noticesFile, noticesLabel } from '../map-credits.js'
+import { icon, illustration } from '../markup.js'
 import { eraBands, timelinePositions } from '../timeline.js'
 import {
   areaMapQuery, byHolder, catalogue, coveringFiles, fileCovers, filterSources, httpUrl, isLanding, parseRoute, placeSources, routeHref,
@@ -52,15 +53,26 @@ const citation = title => `${t.brand}, ${t.directory}, “${title}”, ${locatio
 const crumbs = items => `<nav class="crumbs" aria-label="${h(t.breadcrumb)}">${items.map(([label, href], i) =>
   (i ? '<span aria-hidden="true">›</span>' : '') + (href ? `<a href="${h(href)}">${h(label)}</a>` : `<span>${h(label)}</span>`)).join('')}</nav>`
 
+// The map's header (the mast in src/template.js) with the Research tab current.
 function header(route) {
   const query = location.search + location.hash
+  const other = locale === 'en' ? 'it' : 'en'
+  const out = ' target="_blank" rel="noopener"'
   return `<header class="site-header"><div class="site-header__inner">
-    <a class="brand" href="?"><img class="brand__logo" src="${h(root)}/vx-logo.png" alt="VeniceXplorer" width="94" height="40"><span class="brand__divider" aria-hidden="true"></span>
-      <span class="brand__text"><b>${h(t.directory)}</b></span></a>
+    <div class="brand"><a class="brand__mark" href="https://venicexplorer.com/"><picture><source media="(max-width: 1040px)" srcset="${h(root)}/vx-pin.svg"><img class="brand__logo" src="${h(root)}/vx-logo.png" alt="VeniceXplorer" width="94" height="40"></picture></a>
+      <span class="brand__divider" aria-hidden="true"></span><span class="brand__text"><b>${h(t.brand)}</b><small>${h(t.releaseStatus)} · ${h(index.editions[0].year)}–${h(t.today)}</small></span></div>
+    <nav class="sections" aria-label="${h(t.mainNav)}"><a class="section-tab" href="${h(mapPath)}">${icon('map', root)}${h(t.mapTab)}</a><a class="section-tab" href="?" aria-current="page">${icon('book', root)}${h(t.research)}</a></nav>
     ${route.page === 'browse' && route.tab !== 'areas' ? `<form class="search" role="search">${searchIcon}
       <input class="search__input" type="search" name="q" value="${h(route.q)}" placeholder="${h(t.search)}" aria-label="${h(t.search)}" autocomplete="off"></form>` : ''}
-    <nav class="site-actions" aria-label="${h(t.mainNav)}"><a class="btn-map" aria-label="${h(t.backToMap)}" href="${h(mapPath)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2Zm0 0v14m6-12v14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><span>${h(t.backToMap)}</span></a>
-      <div class="lang"><a href="${h(root + '/research/' + query)}" lang="en"${locale === 'en' ? ' aria-current="true"' : ''}>EN</a><a href="${h(root + '/it/research/' + query)}" lang="it"${locale === 'it' ? ' aria-current="true"' : ''}>IT</a></div></nav>
+    <div class="site-actions"><a id="lang" class="mast-btn" href="${h(root + (other === 'it' ? '/it' : '') + '/research/' + query)}" lang="${other}" aria-label="${other === 'it' ? 'Italiano' : 'English'}">${icon('globe', root)}${other.toUpperCase()}</a>
+      <a class="mast-btn mast-btn--contribute" href="${h(contributingGuides[locale])}"${out} aria-label="${h(t.contribute)}">${icon('github', root)}<span>${h(t.contribute)}</span></a>
+      <a class="mast-btn mast-btn--github" href="${h(repository)}"${out} aria-label="GitHub" title="GitHub">${icon('github', root)}</a>
+      <details class="more-menu"><summary class="mast-btn"><span>${h(t.more)}</span>${icon('cd', root)}</summary><nav aria-label="${h(t.more)}">
+        <a href="${h(mapPath + '#reader')}"><b>${h(t.landmarkIndex)}</b></a>
+        <a href="${h(repository + '/tree/main/docs')}"${out}><b>${h(t.projectDocs)}</b><small>${h(t.projectDocsNote)}</small></a>
+        <a href="${h(contributingGuides[locale])}"${out}><b>${h(t.contribute)}</b><small>${h(t.contributingGuide)}</small></a>
+        <a href="${h(repository)}"${out}><b>GitHub</b><small>${h(t.githubNote)}</small></a>
+        <a href="${h(root + '/' + noticesFile)}"><b>${h(noticesLabel[locale])}</b></a></nav></details></div>
   </div></header>`
 }
 
@@ -722,6 +734,12 @@ mount.addEventListener('click', async event => {
   }
 })
 window.addEventListener('popstate', () => { clearTimeout(typing); render() })
+// Close the More menu when a click lands outside it or on one of its links.
+document.addEventListener('click', event => {
+  const menu = mount.querySelector('.more-menu[open]')
+  const target = /** @type {Element} */ (event.target)
+  if (menu instanceof HTMLDetailsElement && (!menu.contains(target) || target.closest('.more-menu a'))) menu.open = false
+})
 
 fetch(root + '/research/directory.json')
   .then(response => { if (!response.ok) throw new Error(String(response.status)); return response.json() })

@@ -296,6 +296,70 @@ body:has(#reader:target) #app {
   font-weight: 700;
   box-shadow: 0 1px 3px #0000001f;
 }
+/* Map and Research, the site's two sections, sit beside the brand. The research page repeats them. */
+.sections {
+  display: flex;
+  align-self: stretch;
+  gap: 4px;
+  margin: 0 auto 0 20px;
+}
+.section-tab {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 14px;
+  color: var(--dark);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.section-tab .icon {
+  width: 18px;
+  height: 18px;
+  color: #7b8597;
+}
+.section-tab:hover,
+.section-tab[aria-current='page'],
+.section-tab[aria-current='page'] .icon {
+  color: var(--brick);
+}
+.section-tab[aria-current='page'] {
+  font-weight: 700;
+}
+.section-tab[aria-current='page']::after {
+  content: '';
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  bottom: 0;
+  height: 3px;
+  border-radius: 3px 3px 0 0;
+  background: var(--brick);
+}
+@media (min-width: 761px) {
+  /* The view switch floats over the top of the map, between the panels and clear of the camera
+     controls, and scrolls sideways where they leave it too little room. */
+  .mast .segments {
+    position: absolute;
+    top: calc(100% + 16px);
+    left: calc(var(--left) + 24px);
+    right: calc(var(--right) + 80px);
+    width: fit-content;
+    max-width: calc(100% - var(--left) - var(--right) - 104px);
+    margin-inline: auto;
+    overflow-x: auto;
+    scrollbar-width: thin;
+    border: 6px solid #fff;
+    border-radius: 12px;
+    box-shadow: 0 2px 10px 2px #00000014;
+  }
+  .mast .segments button {
+    flex: none;
+    white-space: nowrap;
+  }
+}
 .mast-actions {
   gap: 8px;
 }
@@ -1512,7 +1576,15 @@ dialog input {
     height: 77px;
   }
   .segments button {
-    padding: 0 13px;
+    padding: 0 10px;
+  }
+  .section-tab .icon {
+    display: none;
+  }
+  /* The view switch takes the full width between the panels; the camera controls sit below the tags. */
+  .mast .segments {
+    right: calc(var(--right) + 24px);
+    max-width: calc(100% - var(--left) - var(--right) - 48px);
   }
   .search-row {
     margin-inline: 10px;
@@ -1551,8 +1623,26 @@ dialog input {
     right: calc(var(--right) + 28px);
   }
   #tools {
-    top: 60px;
+    top: 126px;
     right: calc(var(--right) + 32px);
+  }
+}
+@media (min-width: 761px) and (max-width: 1040px) and (max-height: 680px) {
+  /* Short tablet screens: the camera groups sit beside people, the compass and the angles, so the
+     column ends above the timeline. The edge labels stack their two columns clear of the wider one. */
+  #tools {
+    display: grid;
+    grid-template-columns: auto auto;
+    grid-template-rows: auto auto 1fr;
+    align-items: start;
+    justify-items: center;
+  }
+  #camera-menu {
+    grid-row: 1 / -1;
+  }
+  .stage .map-edge-labels {
+    right: calc(var(--right) + 170px);
+    flex-direction: column;
   }
   .camera-group {
     grid-template-columns: repeat(2, 32px);
@@ -1992,44 +2082,63 @@ dialog input {
   display: none;
 }
 @media (max-width: 760px) {
-  /* Two rows: the title, language and research menu, then the view switch with Share,
-     Contribute and the account under the research menu, so the title keeps its full width. */
+  /* Two rows: the pin, the Map and Research tabs, language and the More menu, then the view switch
+     with Share, Contribute and the account under the More menu. The title stays for screen readers. */
   .mast {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) auto auto auto auto;
+    grid-template-columns: auto minmax(0, 1fr) auto auto auto auto;
   }
   .mast-actions {
     display: contents;
   }
-  #lang {
+  .brand-mark {
+    padding-right: 0;
+    border-right: 0;
+  }
+  .brand > div {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .sections {
     grid-area: 1 / 2;
+    margin: 0;
+    gap: 0;
+  }
+  .section-tab {
+    padding: 0 8px;
+    font-size: 0.875rem;
+  }
+  .section-tab .icon {
+    display: none;
+  }
+  .section-tab[aria-current='page']::after {
+    left: 4px;
+    right: 4px;
+  }
+  #lang {
+    grid-area: 1 / 3;
   }
   .docs-menu {
-    grid-area: 1 / 3 / 2 / 6;
+    grid-area: 1 / 4 / 2 / 7;
   }
   .docs-menu summary {
     display: flex;
   }
   .mast .segments {
-    grid-area: 2 / 1 / 3 / 3;
+    grid-area: 2 / 1 / 3 / 4;
   }
   #share {
-    grid-area: 2 / 3;
-  }
-  .mast-actions .contribute {
     grid-area: 2 / 4;
   }
-  #account {
+  .mast-actions .contribute {
     grid-area: 2 / 5;
   }
-  .brand > div {
-    min-width: 0;
-  }
-  .brand h1,
-  .brand p {
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
+  #account {
+    grid-area: 2 / 6;
   }
 }
 .survey-credit strong {
@@ -2393,6 +2502,15 @@ dialog input {
   justify-content: space-between;
   gap: 6px;
 }
+@media (min-width: 761px) {
+  /* Below the floating view switch: its 16px offset, 56px height and a 10px gap. */
+  .map-tags {
+    top: 82px;
+  }
+  .map-edge-labels {
+    top: 120px;
+  }
+}
 .map-edge-labels > div {
   display: grid;
   align-content: start;
@@ -2469,7 +2587,7 @@ dialog input {
 .mast-actions .contribute .icon {
   display: none;
 }
-/* Headers narrower than 1281px drop the separate GitHub link, so the account fits; the research menu still links it. */
+/* Headers narrower than 1281px drop the separate GitHub link, so the account fits; the More menu still links it. */
 @media (max-width: 1280px) {
   .mast-actions .github {
     display: none;
@@ -2497,7 +2615,7 @@ dialog input {
     display: none;
   }
 }
-/* On phones the three icon buttons together match the research menu above them. */
+/* On phones the three icon buttons together match the More menu above them. */
 @media (max-width: 760px) {
   #share,
   .mast-actions .contribute,
@@ -2581,7 +2699,7 @@ dialog input {
   text-decoration: underline;
 }
 
-/* The research menu: the research directory, the reader and the project's documents. */
+/* The More menu: the reader and the project's documents. */
 .docs-menu {
   position: relative;
 }

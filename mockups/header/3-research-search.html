@@ -1,0 +1,674 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Search the evidence</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    color-scheme: light;
+    --navy: #14314f;
+    --deep: #0f3f63;
+    --brick: #970610;
+    --rose: #fdecec;
+    --pale: #f3f4f6;
+    --sand: #f7f7f8;
+    --line: #e5e7eb;
+    --muted: #65687b;
+    --teal: #247971;
+    --teal-tint: #e3f0ee;
+    --parch: #efe3c8;
+    --ink: #7a5a2e;
+    --page: #faf9f6;
+    --water: #b9d9da;
+    --sans: Roboto, 'Helvetica Neue', Arial, sans-serif;
+    --serif: Charter, 'Iowan Old Style', Georgia, serif;
+  }
+  * { box-sizing: border-box; }
+  html { background: var(--page); }
+  body {
+    margin: 0;
+    background: var(--page);
+    color: var(--navy);
+    font-family: var(--sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; text-decoration: none; }
+  button { font: inherit; color: inherit; }
+  .i {
+    width: 16px; height: 16px; flex-shrink: 0;
+    fill: none; stroke: currentColor; stroke-width: 1.75;
+    stroke-linecap: round; stroke-linejoin: round;
+  }
+
+  /* ---------- Mockup page ---------- */
+  .sheet { max-width: 1520px; margin: 0 auto; padding: 48px 40px 88px; }
+  .intro { max-width: 880px; }
+  .eyebrow {
+    margin: 0 0 12px; font-size: 12px; font-weight: 700; letter-spacing: .08em;
+    text-transform: uppercase; color: var(--brick);
+  }
+  .intro h1 {
+    margin: 0 0 14px; font-family: var(--serif); font-size: 40px; line-height: 1.1;
+    font-weight: 700; color: var(--navy);
+  }
+  .caption { margin: 0 0 18px; font-size: 17px; line-height: 1.6; color: #34405a; }
+  .facts { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+  .facts li {
+    display: inline-flex; align-items: center; gap: 6px; padding: 6px 11px;
+    border-radius: 999px; border: 1px solid var(--line); background: #fff;
+    font-size: 13px; font-weight: 500; color: var(--navy);
+  }
+  .facts li.trade { background: var(--parch); border-color: #e2d1a9; color: var(--ink); }
+  .facts .i { width: 14px; height: 14px; }
+
+  .block { margin-top: 56px; }
+  .label {
+    display: flex; align-items: center; flex-wrap: wrap; gap: 10px; margin: 0 0 14px;
+    font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--navy);
+  }
+  .label .tag {
+    display: grid; place-items: center; width: 22px; height: 22px; border-radius: 6px;
+    background: var(--navy); color: #fff; font-size: 12px; letter-spacing: 0; text-transform: none;
+  }
+  .label em { font-style: normal; font-weight: 400; letter-spacing: 0; text-transform: none; color: var(--muted); font-size: 14px; }
+  .scroller {
+    width: fit-content; max-width: 100%;
+    overflow-x: auto; border-radius: 14px; border: 1px solid #dfddd6; background: #fff;
+    box-shadow: 0 1px 2px #0000000a, 0 14px 36px -14px #14314f40;
+  }
+  .frame { position: relative; width: 1440px; overflow: hidden; background: var(--water); }
+  .frame-a { height: 560px; }
+  .frame-b { height: 790px; }
+
+  /* ---------- Map stage ---------- */
+  .stage { position: absolute; inset: 79px 0 0 0; background: var(--water); }
+  .stage > svg { display: block; width: 100%; height: 100%; }
+  .stage.dim::after { content: ""; position: absolute; inset: 0; background: rgba(15, 40, 64, .14); }
+  .zoom {
+    position: absolute; right: 24px; bottom: 24px; display: flex; flex-direction: column;
+    background: #fff; border-radius: 8px; box-shadow: 0 2px 8px #14314f26; overflow: hidden;
+  }
+  .zoom span { display: grid; place-items: center; width: 36px; height: 36px; color: var(--navy); }
+  .zoom span + span { border-top: 1px solid var(--line); }
+
+  /* ---------- Header (mast) ---------- */
+  .mast {
+    position: relative; z-index: 3; height: 79px; display: flex; align-items: center; gap: 16px;
+    padding: 0 29px; background: #fff; box-shadow: 0 2px 10px 2px #00000014;
+  }
+  .brand { display: flex; align-items: center; gap: 12px; flex-shrink: 0; }
+  .brand img { display: block; width: 94px; height: 40px; object-fit: contain; }
+  .brand-rule { width: 1px; height: 32px; background: var(--line); }
+  .brand-text { display: flex; flex-direction: column; gap: 3px; }
+  .brand-title { font-size: 1.2rem; line-height: 1.15; font-weight: 700; color: var(--navy); white-space: nowrap; }
+  .brand-sub { font-size: .72rem; font-weight: 500; color: var(--muted); white-space: nowrap; }
+  .brand-sub b { color: var(--brick); font-weight: 700; }
+
+  /* The research search: link + field in one control */
+  .finder {
+    position: relative; display: flex; flex-shrink: 0; height: 36px;
+    border: 1px solid var(--line); border-radius: 8px; background: #fff;
+  }
+  .finder-link {
+    position: relative; display: flex; align-items: center; gap: 6px; padding: 0 12px;
+    background: var(--pale); border-right: 1px solid var(--line); border-radius: 7px 0 0 7px;
+    font-size: 14px; font-weight: 500; color: var(--navy); white-space: nowrap;
+  }
+  .finder-field {
+    position: relative; display: flex; align-items: center; gap: 8px; min-width: 270px;
+    padding: 0 8px 0 12px; font-size: 14px; color: var(--muted); white-space: nowrap;
+  }
+  .finder-field kbd, .key {
+    display: inline-grid; place-items: center; min-width: 20px; height: 20px; padding: 0 5px;
+    border: 1px solid var(--line); border-radius: 4px; background: var(--sand);
+    font: 500 11px/1 var(--sans); color: var(--muted);
+  }
+  .finder-field kbd { margin-left: auto; }
+  .finder.open { border-color: var(--brick); box-shadow: 0 0 0 3px var(--rose); }
+  .finder.open .finder-field { color: var(--navy); }
+  .q { color: var(--navy); }
+  .caret { display: inline-block; width: 1.5px; height: 18px; margin-left: -6px; background: var(--brick); }
+  .clear {
+    margin-left: auto; display: grid; place-items: center; width: 22px; height: 22px;
+    border-radius: 50%; background: var(--pale); color: var(--muted);
+  }
+  .clear .i { width: 12px; height: 12px; stroke-width: 2.25; }
+
+  /* Map view segmented control */
+  .seg { display: flex; flex-shrink: 0; padding: 4px; background: var(--pale); border-radius: 8px; margin-left: auto; }
+  .seg span {
+    display: flex; align-items: center; height: 36px; padding: 0 12px; border-radius: 6px;
+    font-size: .875rem; font-weight: 500; color: var(--navy); white-space: nowrap;
+  }
+  .seg span.on { background: #fff; color: var(--brick); font-weight: 700; box-shadow: 0 1px 2px #0000001f, 0 1px 1px #0000000d; }
+
+  .actions { display: flex; gap: 8px; flex-shrink: 0; margin-left: auto; }
+  .btn {
+    position: relative; display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 12px;
+    border: 1px solid var(--line); border-radius: 8px; background: #fff;
+    font-size: .875rem; font-weight: 500; color: var(--navy); white-space: nowrap;
+  }
+  .btn .chev { width: 14px; height: 14px; color: var(--muted); }
+
+  /* Annotation markers (mockup only) */
+  .n {
+    position: absolute; left: 50%; top: calc(100% + 30px); transform: translateX(-50%); z-index: 4;
+    width: 22px; height: 22px; border-radius: 50%; background: var(--deep); color: #fff;
+    font: 700 12px/22px var(--sans); text-align: center; box-shadow: 0 0 0 3px #fff, 0 3px 8px #0f3f6366;
+  }
+  .n::before {
+    content: ""; position: absolute; left: 50%; bottom: calc(100% + 3px); width: 2px; height: 26px;
+    margin-left: -1px; background: var(--deep); border-radius: 1px;
+  }
+
+  /* Notes under frame (a) */
+  .notes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin-top: 22px; }
+  .note { display: flex; gap: 12px; align-items: flex-start; }
+  .note .n-s {
+    flex-shrink: 0; width: 22px; height: 22px; border-radius: 50%; background: var(--deep); color: #fff;
+    font: 700 12px/22px var(--sans); text-align: center;
+  }
+  .note h3 { margin: 1px 0 6px; font-size: 15px; font-weight: 700; color: var(--navy); }
+  .note p { margin: 0; font-size: 14px; line-height: 1.55; color: #3e4759; }
+  .note p + p { margin-top: 8px; }
+  .menu-card {
+    margin-top: 12px; width: 100%; max-width: 300px; padding: 6px; background: #fff;
+    border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 10px 24px -10px #14314f40;
+  }
+  .menu-card a { display: flex; align-items: flex-start; gap: 10px; padding: 8px 10px; border-radius: 6px; font-size: 14px; font-weight: 500; }
+  .menu-card a .i { margin-top: 1px; color: var(--muted); }
+  .menu-card small { display: block; margin-top: 2px; font-size: 12px; font-weight: 400; color: var(--muted); }
+  .menu-card hr { margin: 6px 4px; border: 0; border-top: 1px solid var(--line); }
+
+  /* ---------- Search panel (frame b) ---------- */
+  .panel {
+    position: absolute; top: calc(100% + 10px); left: -1px; width: 680px;
+    background: #fff; border: 1px solid var(--line); border-radius: 12px; overflow: hidden;
+    box-shadow: 0 24px 48px -16px #0f3f634d, 0 2px 6px #0000000f;
+  }
+  .scopes { display: flex; gap: 6px; padding: 12px; border-bottom: 1px solid var(--line); }
+  .scope {
+    display: inline-flex; align-items: center; gap: 5px; height: 28px; padding: 0 10px;
+    border: 1px solid var(--line); border-radius: 999px; font-size: 13px; font-weight: 500; color: var(--navy); white-space: nowrap;
+  }
+  .scope i { font-style: normal; color: var(--muted); font-weight: 400; }
+  .scope.on { background: var(--rose); border-color: transparent; color: var(--brick); }
+  .scope.on i { color: var(--brick); }
+  .group { padding: 4px 0; }
+  .group + .group { border-top: 1px solid #f0f1f3; }
+  .group-h {
+    display: flex; justify-content: space-between; align-items: baseline; padding: 8px 16px 4px;
+    font-size: 11px; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; color: var(--muted);
+  }
+  .group-h a { font-size: 12px; font-weight: 500; letter-spacing: 0; text-transform: none; color: var(--deep); }
+  .hit {
+    display: grid; grid-template-columns: 32px minmax(0, 1fr) auto; gap: 12px; align-items: center;
+    min-height: 52px; padding: 7px 16px;
+  }
+  .hit.active { background: var(--sand); box-shadow: inset 3px 0 0 var(--brick); }
+  .ico { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 8px; }
+  .ico-place { background: var(--teal-tint); color: var(--teal); }
+  .ico-source { background: #e9eef4; color: var(--deep); }
+  .ico-note { background: var(--parch); color: var(--ink); }
+  .ico-q { background: var(--rose); color: var(--brick); }
+  .ico-area { background: var(--teal-tint); color: var(--teal); }
+  .hit-t { display: block; font-size: 14px; font-weight: 500; color: var(--navy); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .hit-m { display: block; margin-top: 2px; font-size: 12px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  mark { background: var(--rose); color: var(--brick); border-radius: 2px; padding: 0 1px; }
+  .aside { display: flex; align-items: center; gap: 8px; }
+  .chip {
+    display: inline-flex; align-items: center; gap: 4px; height: 22px; padding: 0 8px; border-radius: 4px;
+    background: var(--pale); font-size: 12px; font-weight: 500; color: var(--navy); white-space: nowrap;
+  }
+  .chip .i { width: 12px; height: 12px; stroke-width: 2.25; }
+  .chip-open { background: var(--parch); color: var(--ink); }
+  .chip-ok { background: var(--teal-tint); color: var(--teal); }
+  .mini {
+    display: inline-flex; align-items: center; gap: 5px; height: 28px; padding: 0 10px;
+    border: 1px solid var(--line); border-radius: 6px; background: #fff; font-size: 12px; font-weight: 500; color: var(--navy);
+  }
+  .mini .i { width: 14px; height: 14px; }
+  .panel-foot {
+    display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    padding: 11px 16px; border-top: 1px solid var(--line); background: var(--sand);
+  }
+  .dir-link { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 500; color: var(--brick); }
+  .keys { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--muted); }
+  .keys .key + .sp { margin-left: 2px; }
+  .keys .gap { width: 8px; }
+
+  /* ---------- Phones (frame c) ---------- */
+  .phones { display: flex; flex-wrap: wrap; gap: 56px; align-items: flex-start; overflow-x: auto; padding-bottom: 8px; }
+  .phone-col { width: 406px; flex-shrink: 0; }
+  .phone { width: 406px; height: 860px; padding: 8px; border-radius: 58px; background: #15181d; box-shadow: 0 24px 48px -18px #14314f59; }
+  .screen { position: relative; width: 390px; height: 844px; border-radius: 50px; overflow: hidden; background: #fff; display: flex; flex-direction: column; }
+  .island { position: absolute; top: 11px; left: 50%; z-index: 10; width: 122px; height: 35px; margin-left: -61px; border-radius: 20px; background: #000; }
+  .status {
+    flex-shrink: 0; height: 52px; display: flex; align-items: center; justify-content: space-between;
+    padding: 6px 30px 0 44px; background: #fff; font-size: 16px; font-weight: 700; color: #000;
+  }
+  .status-icons { display: flex; align-items: center; gap: 6px; }
+  .home { position: absolute; bottom: 8px; left: 50%; z-index: 10; width: 134px; height: 5px; margin-left: -67px; border-radius: 3px; background: #111; }
+  .phone-cap { margin: 16px 4px 0; font-size: 14px; line-height: 1.5; color: #3e4759; }
+  .phone-cap b { color: var(--navy); }
+
+  .m-mast {
+    position: relative; z-index: 3; flex-shrink: 0; height: 60px; display: flex; align-items: center; gap: 8px;
+    padding: 0 16px; background: #fff; box-shadow: 0 2px 10px 2px #00000014;
+  }
+  .m-brand { display: flex; align-items: center; gap: 10px; margin-right: auto; min-width: 0; }
+  .m-brand img { display: block; width: 26px; height: 32px; object-fit: contain; }
+  .m-title { display: block; font-size: 1rem; font-weight: 700; line-height: 1.15; white-space: nowrap; }
+  .m-sub { display: block; margin-top: 2px; font-size: .68rem; font-weight: 500; color: var(--muted); white-space: nowrap; }
+  .m-sub b { color: var(--brick); }
+  .m-research { position: relative; }
+  .icon-btn {
+    display: grid; place-items: center; width: 36px; height: 36px; flex-shrink: 0;
+    border: 1px solid var(--line); border-radius: 8px; background: #fff; color: var(--navy);
+  }
+  .m-stage { position: relative; flex: 1; background: var(--water); }
+  .m-stage > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .m-seg-wrap {
+    position: absolute; top: 12px; left: 12px; right: 0; overflow: hidden;
+    -webkit-mask-image: linear-gradient(90deg, #000 82%, transparent);
+    mask-image: linear-gradient(90deg, #000 82%, transparent);
+  }
+  .m-seg { display: inline-flex; padding: 4px; background: #fff; border-radius: 8px; box-shadow: 0 2px 8px #14314f2e; }
+  .m-seg span { display: flex; align-items: center; height: 32px; padding: 0 11px; border-radius: 6px; font-size: 13px; font-weight: 500; white-space: nowrap; }
+  .m-seg span.on { background: var(--rose); color: var(--brick); font-weight: 700; }
+  .m-stage .zoom { right: 12px; bottom: 36px; }
+
+  /* Phone search sheet */
+  .m-search {
+    flex-shrink: 0; height: 64px; display: flex; align-items: center; gap: 8px; padding: 0 16px 0 10px;
+    background: #fff; border-bottom: 1px solid var(--line);
+  }
+  .m-back { display: grid; place-items: center; width: 36px; height: 36px; color: var(--navy); }
+  .m-back .i { width: 22px; height: 22px; }
+  .m-field {
+    flex: 1; display: flex; align-items: center; gap: 8px; height: 42px; padding: 0 12px;
+    border: 1px solid var(--brick); border-radius: 8px; box-shadow: 0 0 0 3px var(--rose);
+    font-size: 15px; color: var(--muted); white-space: nowrap; overflow: hidden;
+  }
+  .m-field .i { color: var(--navy); }
+  .m-field .caret { margin-left: 0; margin-right: -6px; height: 20px; }
+  .m-body { flex: 1; overflow: hidden; padding: 6px 16px 0; background: var(--page); }
+  .m-h { margin: 18px 4px 10px; font-family: var(--serif); font-size: 18px; font-weight: 700; color: var(--navy); }
+  .m-list { margin: 0; padding: 0; list-style: none; background: #fff; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+  .m-row { display: grid; grid-template-columns: 34px minmax(0, 1fr) 16px; gap: 12px; align-items: center; padding: 11px 14px; }
+  .m-row + .m-row { border-top: 1px solid #eef0f2; }
+  .m-row .ico { width: 34px; height: 34px; }
+  .m-row b { display: block; font-size: 15px; font-weight: 500; color: var(--navy); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .m-row small { display: block; margin-top: 2px; font-size: 12.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .m-row small.ok { color: var(--teal); font-weight: 500; }
+  .m-row > .i { color: #a3a6b4; }
+  .m-foot { flex-shrink: 0; padding: 12px 16px 34px; background: #fff; border-top: 1px solid var(--line); }
+  .cta {
+    display: flex; align-items: center; justify-content: center; gap: 8px; height: 48px; border-radius: 10px;
+    background: var(--brick); color: #fff; font-size: 15px; font-weight: 500;
+  }
+
+  @media (max-width: 1100px) {
+    .notes { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 640px) {
+    .sheet { padding: 28px 16px 56px; }
+    .intro h1 { font-size: 30px; }
+    .caption { font-size: 16px; }
+    .phones { gap: 32px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Icon and map sprites -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15 15 0 0 1 0 20a15 15 0 0 1 0-20z"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+    <symbol id="i-chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-chev-r" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+    <symbol id="i-chev-l" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></symbol>
+    <symbol id="i-source" viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/><path d="M8 13h8"/><path d="M8 17h5"/></symbol>
+    <symbol id="i-note" viewBox="0 0 24 24"><path d="M4 4h16v11l-5 5H4z"/><path d="M15 20v-5h5"/><path d="M8 9h8"/><path d="M8 13h4"/></symbol>
+    <symbol id="i-q" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></symbol>
+    <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/><path d="m9 15.5 2 2 4-4"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14"/><path d="M5 12h14"/></symbol>
+    <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></symbol>
+    <symbol id="i-share" viewBox="0 0 24 24"><path d="M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7"/><path d="m16 6-4-4-4 4"/><path d="M12 2v13"/></symbol>
+    <symbol id="i-pen" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></symbol>
+    <symbol id="i-guide" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/><path d="m9 10 2 2 4-4"/></symbol>
+    <symbol id="i-gh" viewBox="0 0 24 24"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.1-1.3-.3-2.5-1-3.5.3-1.2.3-2.4 0-3.5 0 0-1 0-3 1.5-2.6-.5-5.4-.5-8 0C6 2 5 2 5 2c-.3 1.1-.3 2.3 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.4.5-.7 1-.8 1.6-.2.6-.2 1.3-.2 1.9v4"/><path d="M9 18c-4.5 2-5-2-7-2"/></symbol>
+    <symbol id="i-landmark" viewBox="0 0 24 24"><path d="M3 22h18"/><path d="M6 18v-7"/><path d="M10 18v-7"/><path d="M14 18v-7"/><path d="M18 18v-7"/><path d="M12 2 20 7H4z"/></symbol>
+    <symbol id="i-docs" viewBox="0 0 24 24"><path d="M15 2H8a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7z"/><path d="M15 2v5h5"/><path d="M3 7v13a2 2 0 0 0 2 2h10"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 2 10 5-10 5L2 7z"/><path d="m2 12 10 5 10-5"/><path d="m2 17 10 5 10-5"/></symbol>
+
+    <!-- Simplified lagoon: water plus a few pale land shapes -->
+    <g id="venice">
+      <rect x="-800" y="-800" width="3200" height="2400" fill="#b9d9da"/>
+      <g fill="#f5f1e8" stroke="#ddd4bf" stroke-width="1">
+        <path d="M-800 -800H560V-10C520 30 470 52 410 60C330 72 260 62 190 86C120 110 60 112-800 150Z"/>
+        <path d="M800 40C840 26 900 30 930 46C946 58 930 80 900 84C860 90 820 82 804 68C792 58 790 46 800 40Z"/>
+        <path d="M772 112L816 110L818 132L774 135Z"/>
+        <path d="M1100 40C1160 30 1240 50 1300 90C1290 104 1250 100 1200 86C1150 74 1104 64 1100 40Z"/>
+        <path d="M455 246C462 214 512 192 560 186C610 180 650 170 700 168C760 166 800 176 850 182C905 189 955 196 992 214C1018 228 1022 256 1000 274C964 302 900 318 840 326C780 334 720 330 668 326C610 322 556 326 512 312C478 300 452 276 455 246Z"/>
+        <path d="M500 352C580 342 690 342 800 350C812 351 816 364 804 366C700 362 600 364 510 372C496 373 490 354 500 352Z"/>
+        <path d="M868 352C886 344 912 346 920 358C922 370 900 376 880 372C866 369 860 358 868 352Z"/>
+        <path d="M1060 296C1150 326 1260 380 1440 470L1600 560V600C1400 480 1260 410 1150 352C1100 330 1050 318 1046 306C1044 298 1052 293 1060 296Z"/>
+      </g>
+      <path d="M330 70L468 238" stroke="#ece6d8" stroke-width="5" fill="none"/>
+      <path d="M525 228C580 222 650 210 720 214C760 216 762 240 732 262C704 282 692 300 722 306C762 313 820 318 862 328" stroke="#b9d9da" stroke-width="5" fill="none" stroke-linecap="round"/>
+      <path d="M812 58C840 60 880 62 916 64" stroke="#b9d9da" stroke-width="4" fill="none" stroke-linecap="round"/>
+    </g>
+  </defs>
+</svg>
+
+<main class="sheet">
+
+  <header class="intro">
+    <p class="eyebrow">Header concepts · Venice Over Time</p>
+    <h1>3 — Search the evidence</h1>
+    <p class="caption">Research leaves the dropdown and becomes a search field in the map header, so a source, a note, a place or an open question is one keystroke away from anywhere on the map, with answers grouped the way the research directory is. A plain Research link leads the field for people who would rather browse, and on a phone the field folds into a labelled Research button that opens the same search full screen.</p>
+    <ul class="facts">
+      <li><svg class="i"><use href="#i-check"/></svg>Desktop header stays one row, 79&nbsp;px</li>
+      <li><svg class="i"><use href="#i-check"/></svg>Research visible without a menu at every width</li>
+      <li class="trade"><svg class="i"><use href="#i-info"/></svg>Trade-off: Share, Contribute, GitHub and the document links move into More</li>
+    </ul>
+  </header>
+
+  <!-- (a) Desktop at rest -->
+  <section class="block">
+    <h2 class="label"><span class="tag">a</span>Desktop · 1440 px <em>Map at rest</em></h2>
+    <div class="scroller">
+      <div class="frame frame-a">
+        <header class="mast">
+          <a class="brand" href="#">
+            <img src="../../public/vx-logo.png" width="94" height="40" alt="VeniceXplorer">
+            <span class="brand-rule" aria-hidden="true"></span>
+            <span class="brand-text">
+              <span class="brand-title">Venice Over Time</span>
+              <span class="brand-sub">Research preview <b>·</b> 421–Today</span>
+            </span>
+          </a>
+
+          <div class="finder" role="search">
+            <a class="finder-link" href="#"><svg class="i"><use href="#i-book"/></svg>Research<span class="n">1</span></a>
+            <span class="finder-field"><svg class="i"><use href="#i-search"/></svg>Search sources, notes, places…<kbd>/</kbd><span class="n">2</span></span>
+          </div>
+
+          <nav class="seg" aria-label="Map view">
+            <span class="on">3D city</span><span>Flat</span><span>Original print</span><span>Historic</span><span>Split</span><span>Today</span>
+          </nav>
+
+          <div class="actions">
+            <a class="btn" href="#"><svg class="i"><use href="#i-globe"/></svg>IT</a>
+            <span class="btn">More<svg class="i chev"><use href="#i-chev"/></svg><span class="n">3</span></span>
+            <a class="btn" href="#"><svg class="i"><use href="#i-user"/></svg>Sign in</a>
+          </div>
+        </header>
+
+        <div class="stage">
+          <svg viewBox="0 0 1440 481" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#venice"/></svg>
+          <div class="zoom"><span><svg class="i"><use href="#i-plus"/></svg></span><span><svg class="i"><use href="#i-minus"/></svg></span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="notes">
+      <div class="note">
+        <span class="n-s">1</span>
+        <div>
+          <h3>Research</h3>
+          <p>A plain link to the research directory, for browsing by Sources, Notes and data, Places, Open questions and Areas by date. It replaces the old Research dropdown.</p>
+        </div>
+      </div>
+      <div class="note">
+        <span class="n-s">2</span>
+        <div>
+          <h3>Search field</h3>
+          <p>Searches the whole research directory without leaving the map. Press <span class="key">/</span> anywhere to start typing.</p>
+          <p>Between 1040 and 1400&nbsp;px the placeholder shortens to “Search research…”. The Research label never drops, even where other button labels do.</p>
+        </div>
+      </div>
+      <div class="note">
+        <span class="n-s">3</span>
+        <div>
+          <h3>More</h3>
+          <p>Everything else from the old header and the old Research dropdown, in one menu:</p>
+          <div class="menu-card" aria-label="More menu (static)">
+            <a href="#"><svg class="i"><use href="#i-share"/></svg><span>Share this view</span></a>
+            <a href="#"><svg class="i"><use href="#i-pen"/></svg><span>Contribute</span></a>
+            <a href="#"><svg class="i"><use href="#i-guide"/></svg><span>Contributing guide</span></a>
+            <a href="#"><svg class="i"><use href="#i-gh"/></svg><span>GitHub</span></a>
+            <hr>
+            <a href="#"><svg class="i"><use href="#i-landmark"/></svg><span>Read the landmark index</span></a>
+            <a href="#"><svg class="i"><use href="#i-docs"/></svg><span>Project documents<small>Rights, plans and release status</small></span></a>
+            <a href="#"><svg class="i"><use href="#i-info"/></svg><span>Notices</span></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- (b) Search open -->
+  <section class="block">
+    <h2 class="label"><span class="tag">b</span>Search open <em>Typing “rialto” · results grouped like the research directory</em></h2>
+    <div class="scroller">
+      <div class="frame frame-b">
+        <header class="mast">
+          <a class="brand" href="#">
+            <img src="../../public/vx-logo.png" width="94" height="40" alt="VeniceXplorer">
+            <span class="brand-rule" aria-hidden="true"></span>
+            <span class="brand-text">
+              <span class="brand-title">Venice Over Time</span>
+              <span class="brand-sub">Research preview <b>·</b> 421–Today</span>
+            </span>
+          </a>
+
+          <div class="finder open" role="search">
+            <a class="finder-link" href="#"><svg class="i"><use href="#i-book"/></svg>Research</a>
+            <span class="finder-field"><svg class="i"><use href="#i-search"/></svg><span class="q">rialto</span><span class="caret"></span><span class="clear"><svg class="i"><use href="#i-x"/></svg></span></span>
+
+            <div class="panel" role="listbox" aria-label="Research results">
+              <div class="scopes">
+                <span class="scope on">All <i>31</i></span>
+                <span class="scope">Sources <i>12</i></span>
+                <span class="scope">Notes and data <i>8</i></span>
+                <span class="scope">Places <i>6</i></span>
+                <span class="scope">Open questions <i>3</i></span>
+                <span class="scope">Areas by date <i>2</i></span>
+              </div>
+
+              <div class="group">
+                <div class="group-h">Places <a href="#">All 6</a></div>
+                <a class="hit active" href="#">
+                  <span class="ico ico-place"><svg class="i"><use href="#i-pin"/></svg></span>
+                  <span><span class="hit-t">Palazzo dei Camerlenghi</span><span class="hit-m">San Polo · at the foot of the <mark>Rialto</mark> bridge · rebuilt 1525–28</span></span>
+                  <span class="aside"><span class="mini"><svg class="i"><use href="#i-pin"/></svg>Show on map</span><span class="key">↵</span></span>
+                </a>
+                <a class="hit" href="#">
+                  <span class="ico ico-place"><svg class="i"><use href="#i-pin"/></svg></span>
+                  <span><span class="hit-t">Ponte di <mark>Rialto</mark></span><span class="hit-m">Stone bridge of 1588–91 · timber bridges before it</span></span>
+                  <span class="aside"><span class="chip">Place</span></span>
+                </a>
+              </div>
+
+              <div class="group">
+                <div class="group-h">Sources <a href="#">All 12</a></div>
+                <a class="hit" href="#">
+                  <span class="ico ico-source"><svg class="i"><use href="#i-source"/></svg></span>
+                  <span><span class="hit-t">Jacopo de’ Barbari · View of Venice, 1500</span><span class="hit-m">Woodcut on six blocks · shows the timber <mark>Rialto</mark> bridge, raised</span></span>
+                  <span class="aside"><span class="chip">1500</span></span>
+                </a>
+                <a class="hit" href="#">
+                  <span class="ico ico-source"><svg class="i"><use href="#i-source"/></svg></span>
+                  <span><span class="hit-t">Catastici of 1740 · San Giacomo di <mark>Rialto</mark></span><span class="hit-m">Dieci Savi sopra le decime · parish returns, house by house</span></span>
+                  <span class="aside"><span class="chip">1740</span></span>
+                </a>
+              </div>
+
+              <div class="group">
+                <div class="group-h">Notes and data <a href="#">All 8</a></div>
+                <a class="hit" href="#">
+                  <span class="ico ico-note"><svg class="i"><use href="#i-note"/></svg></span>
+                  <span><span class="hit-t"><mark>Rialto</mark> market before and after the fire of 1514</span><span class="hit-m">Note · 9 sources · editions c. 1500 and c. 1600</span></span>
+                  <span class="aside"><span class="chip">Note</span></span>
+                </a>
+              </div>
+
+              <div class="group">
+                <div class="group-h">Open questions <a href="#">All 3</a></div>
+                <a class="hit" href="#">
+                  <span class="ico ico-q"><svg class="i"><use href="#i-q"/></svg></span>
+                  <span><span class="hit-t">Where did the <mark>Rialto</mark> market’s canal edge run before 1200?</span><span class="hit-m">Would be settled by a dated survey or an excavation report</span></span>
+                  <span class="aside"><span class="chip chip-open">Open</span></span>
+                </a>
+              </div>
+
+              <div class="group">
+                <div class="group-h">Areas by date <a href="#">All 2</a></div>
+                <a class="hit" href="#">
+                  <span class="ico ico-area"><svg class="i"><use href="#i-cal"/></svg></span>
+                  <span><span class="hit-t"><mark>Rialto</mark> · c. 1500</span><span class="hit-m">San Polo · reviewed after its last re-bake</span></span>
+                  <span class="aside"><span class="chip chip-ok"><svg class="i"><use href="#i-check"/></svg>Accepted</span></span>
+                </a>
+              </div>
+
+              <div class="panel-foot">
+                <a class="dir-link" href="#"><svg class="i"><use href="#i-book"/></svg>Open the research directory<svg class="i"><use href="#i-arrow"/></svg></a>
+                <span class="keys">
+                  <span class="key">↑</span><span class="key">↓</span><span>move</span><span class="gap"></span>
+                  <span class="key">↵</span><span>open</span><span class="gap"></span>
+                  <span class="key">esc</span><span>close</span>
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <nav class="seg" aria-label="Map view">
+            <span class="on">3D city</span><span>Flat</span><span>Original print</span><span>Historic</span><span>Split</span><span>Today</span>
+          </nav>
+
+          <div class="actions">
+            <a class="btn" href="#"><svg class="i"><use href="#i-globe"/></svg>IT</a>
+            <span class="btn">More<svg class="i chev"><use href="#i-chev"/></svg></span>
+            <a class="btn" href="#"><svg class="i"><use href="#i-user"/></svg>Sign in</a>
+          </div>
+        </header>
+
+        <div class="stage dim">
+          <svg viewBox="0 -60 1440 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#venice"/></svg>
+          <div class="zoom"><span><svg class="i"><use href="#i-plus"/></svg></span><span><svg class="i"><use href="#i-minus"/></svg></span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- (c) Phone -->
+  <section class="block">
+    <h2 class="label"><span class="tag">c</span>Phone · 390 px <em>Research stays labelled and one tap away</em></h2>
+    <div class="phones">
+
+      <div class="phone-col">
+        <div class="phone">
+          <div class="screen">
+            <span class="island"></span>
+            <div class="status">
+              <span>9:41</span>
+              <span class="status-icons" aria-hidden="true">
+                <svg width="18" height="12" viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1" fill="#000"/><rect x="5" y="5.5" width="3" height="6.5" rx="1" fill="#000"/><rect x="10" y="3" width="3" height="9" rx="1" fill="#000"/><rect x="15" y="0" width="3" height="12" rx="1" fill="#000"/></svg>
+                <svg width="16" height="12" viewBox="0 0 16 12"><path d="M8 11.5 5.6 9a3.4 3.4 0 0 1 4.8 0z" fill="#000"/><path d="M3.4 6.8a6.5 6.5 0 0 1 9.2 0" stroke="#000" stroke-width="1.8" fill="none" stroke-linecap="round"/><path d="M1 4.3a10 10 0 0 1 14 0" stroke="#000" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg>
+                <svg width="27" height="13" viewBox="0 0 27 13"><rect x=".5" y=".5" width="23" height="12" rx="3.5" stroke="#000" stroke-opacity=".4" fill="none"/><rect x="2" y="2" width="18" height="9" rx="2" fill="#000"/><rect x="25" y="4.5" width="1.5" height="4" rx=".75" fill="#000" fill-opacity=".45"/></svg>
+              </span>
+            </div>
+
+            <header class="m-mast">
+              <a class="m-brand" href="#">
+                <img src="../../public/vx-pin.svg" width="26" height="32" alt="VeniceXplorer">
+                <span>
+                  <span class="m-title">Venice Over Time</span>
+                  <span class="m-sub">Research preview <b>·</b> 421–Today</span>
+                </span>
+              </a>
+              <a class="btn m-research" href="#"><svg class="i"><use href="#i-search"/></svg>Research</a>
+              <span class="icon-btn" aria-label="Menu"><svg class="i"><use href="#i-menu"/></svg></span>
+            </header>
+
+            <div class="m-stage">
+              <svg viewBox="560 30 352 662" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#venice"/></svg>
+              <div class="m-seg-wrap">
+                <nav class="m-seg" aria-label="Map view">
+                  <span class="on">3D city</span><span>Flat</span><span>Original print</span><span>Historic</span><span>Split</span><span>Today</span>
+                </nav>
+              </div>
+              <div class="zoom"><span><svg class="i"><use href="#i-plus"/></svg></span><span><svg class="i"><use href="#i-minus"/></svg></span></div>
+            </div>
+            <span class="home"></span>
+          </div>
+        </div>
+        <p class="phone-cap"><b>Map page.</b> The field folds into a labelled Research button beside the menu. The menu holds IT, Sign in and everything in More; the map views sit in a swipeable strip on the map.</p>
+      </div>
+
+      <div class="phone-col">
+        <div class="phone">
+          <div class="screen">
+            <span class="island"></span>
+            <div class="status">
+              <span>9:41</span>
+              <span class="status-icons" aria-hidden="true">
+                <svg width="18" height="12" viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1" fill="#000"/><rect x="5" y="5.5" width="3" height="6.5" rx="1" fill="#000"/><rect x="10" y="3" width="3" height="9" rx="1" fill="#000"/><rect x="15" y="0" width="3" height="12" rx="1" fill="#000"/></svg>
+                <svg width="16" height="12" viewBox="0 0 16 12"><path d="M8 11.5 5.6 9a3.4 3.4 0 0 1 4.8 0z" fill="#000"/><path d="M3.4 6.8a6.5 6.5 0 0 1 9.2 0" stroke="#000" stroke-width="1.8" fill="none" stroke-linecap="round"/><path d="M1 4.3a10 10 0 0 1 14 0" stroke="#000" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg>
+                <svg width="27" height="13" viewBox="0 0 27 13"><rect x=".5" y=".5" width="23" height="12" rx="3.5" stroke="#000" stroke-opacity=".4" fill="none"/><rect x="2" y="2" width="18" height="9" rx="2" fill="#000"/><rect x="25" y="4.5" width="1.5" height="4" rx=".75" fill="#000" fill-opacity=".45"/></svg>
+              </span>
+            </div>
+
+            <div class="m-search" role="search">
+              <span class="m-back" aria-label="Back to map"><svg class="i"><use href="#i-chev-l"/></svg></span>
+              <span class="m-field"><svg class="i"><use href="#i-search"/></svg><span class="caret"></span>Search sources, notes, places…</span>
+            </div>
+
+            <div class="m-body">
+              <h3 class="m-h">Browse the research directory</h3>
+              <ul class="m-list">
+                <li class="m-row"><span class="ico ico-source"><svg class="i"><use href="#i-source"/></svg></span><span><b>Sources</b><small>Maps, views, surveys and archives</small></span><svg class="i"><use href="#i-chev-r"/></svg></li>
+                <li class="m-row"><span class="ico ico-note"><svg class="i"><use href="#i-note"/></svg></span><span><b>Notes and data</b><small>Research notes and the data behind the map</small></span><svg class="i"><use href="#i-chev-r"/></svg></li>
+                <li class="m-row"><span class="ico ico-place"><svg class="i"><use href="#i-pin"/></svg></span><span><b>Places</b><small>Churches, palaces, bridges and squares</small></span><svg class="i"><use href="#i-chev-r"/></svg></li>
+                <li class="m-row"><span class="ico ico-q"><svg class="i"><use href="#i-q"/></svg></span><span><b>Open questions</b><small>What the evidence can’t settle yet</small></span><svg class="i"><use href="#i-chev-r"/></svg></li>
+                <li class="m-row"><span class="ico ico-area"><svg class="i"><use href="#i-cal"/></svg></span><span><b>Areas by date</b><small class="ok">86 of 86 accepted by independent review</small></span><svg class="i"><use href="#i-chev-r"/></svg></li>
+              </ul>
+
+              <h3 class="m-h">Recently opened</h3>
+              <ul class="m-list">
+                <li class="m-row"><span class="ico ico-source"><svg class="i"><use href="#i-source"/></svg></span><span><b>Jacopo de’ Barbari · View of Venice, 1500</b><small>Source · woodcut on six blocks</small></span><svg class="i"><use href="#i-chev-r"/></svg></li>
+                <li class="m-row"><span class="ico ico-source"><svg class="i"><use href="#i-source"/></svg></span><span><b>Catastici of 1740 · San Pantalon</b><small>Source · parish returns, house by house</small></span><svg class="i"><use href="#i-chev-r"/></svg></li>
+                <li class="m-row"><span class="ico ico-q"><svg class="i"><use href="#i-q"/></svg></span><span><b>Where did the early Piazza’s edge run?</b><small>Open question · c. 1000 and c. 1100</small></span><svg class="i"><use href="#i-chev-r"/></svg></li>
+              </ul>
+            </div>
+
+            <div class="m-foot">
+              <a class="cta" href="#"><svg class="i"><use href="#i-book"/></svg>Open the research directory<svg class="i"><use href="#i-arrow"/></svg></a>
+            </div>
+            <span class="home"></span>
+          </div>
+        </div>
+        <p class="phone-cap"><b>After one tap.</b> The same search opens full screen, with the directory’s five sections to browse and recent items. The back arrow returns to the map where it was.</p>
+      </div>
+
+    </div>
+  </section>
+
+</main>
+</body>
+</html>
