@@ -234,10 +234,10 @@ function acrossTime(place, timeline, current, opened) {
   }).join('')}</section>`
 }
 // A dated picture of the place, served with the build, with its caption, its credit linked to its Commons page and,
-// for a CC BY or CC BY-SA picture, its licence.
+// for a CC BY or CC BY-SA picture, its licence and the note that the build resized it.
 function historyPicture(picture) {
   if (!picture?.src) return ''
-  const licence = picture.licenceUrl ? ` · <a href="${h(picture.licenceUrl)}" target="_blank" rel="noopener">${h(picture.licence)}</a>` : ''
+  const licence = picture.licenceUrl ? ` · <a href="${h(picture.licenceUrl)}" target="_blank" rel="noopener">${h(picture.licence)}</a>, ${h(t.pictureResized)}` : ''
   return `<figure class="history-picture"><img src="${h(releasePath('/' + picture.src))}" width="${picture.width}" height="${picture.height}" alt="${h(picture.caption[locale])}" loading="lazy" decoding="async"><figcaption>${h(picture.caption[locale])} <a href="${h(picture.page)}" target="_blank" rel="noopener">${h(picture.attribution)}</a>${licence}</figcaption></figure>`
 }
 // Every place card ends with the way to correct it: a pre-filled GitHub issue that links the current view,
