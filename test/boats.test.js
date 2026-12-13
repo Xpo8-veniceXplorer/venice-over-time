@@ -151,6 +151,18 @@ for (const id of editions) {
     for (const berth of record.berths ?? []) assert.ok(ids.has(berth.id), berth.id + ' is not shipped')
   })
 
+  test(`${id}: the landing stages’ shelters are among the buildings the boats keep out of`, t => {
+    // Drawn as canopies 3–5 m up over the landings' pontoons, from 1997.
+    const landings = { 'San Zaccaria': [12.342249, 45.433357], 'Santa Maria del Giglio': [12.332641, 45.431448],
+      'San Marcuola': [12.328835, 45.442447], 'Piazzale Roma': [12.318831, 45.438909] }
+    if (!['1997', 'today'].includes(id)) return t.skip('no landing stages drawn')
+    const meetsBuilding = buildingsMet(id)
+    for (const [name, [lng, lat]] of Object.entries(landings)) {
+      const [x, y] = toLocal([lng, lat])
+      assert.ok(meetsBuilding({ x, y, heading: 0, length: 0.1, beam: 0.1 }), `${id}: the shelter at ${name} is not kept clear`)
+    }
+  })
+
   test(`${id}: the moored density and the boats under way fall inside the record’s ranges, or short of a full network`, () => {
     const record = JSON.parse(readFileSync(boatRecordPath(id), 'utf8'))
     const { stats, boats } = JSON.parse(readFileSync(boatOutputPath(id), 'utf8'))

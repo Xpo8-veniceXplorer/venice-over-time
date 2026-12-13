@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import test from 'node:test'
 import {
-  boatRecordPath, buildingIndex, footprint, movesUnderWay, placeBoats, routeBoats, stations, toLngLat, waterClass,
+  boatRecordPath, buildingIndex, footprint, landingShelter, movesUnderWay, placeBoats, routeBoats, stations, toLngLat, waterClass,
 } from '../scripts/boats.mjs'
 import { boatTriangles } from '../src/boat-forms.js'
 import { boatPose, boatRoute, routeHeading } from '../src/boat-motion.js'
@@ -285,6 +285,21 @@ test('a gondola passes under bridges, but never through a building that stands o
   for (const pose of poses(gondola, route, 0.25)) {
     assert.ok(separated(pose, building.rectangle), 'the gondola runs into the building')
   }
+})
+
+test('a raised piece over the water is a landing’s shelter if it touches one bank or none, not if it spans the rio', () => {
+  // A rio 20 m wide, its banks y = 0 and y = 20, open to the east into a basin.
+  const water = (x, y) => (y > 0 && y < 20) || x > 100
+  const piece = ([x0, y0, x1, y1]) => [[[[x0, y0], [x1, y0], [x1, y1], [x0, y1], [x0, y0]]]]
+  assert.equal(landingShelter(piece([40, 2, 52, 8]), water), true, 'a pontoon’s shelter off the bank')
+  assert.equal(landingShelter(piece([40, -1, 52, 8]), water), true, 'a shelter against one bank')
+  assert.equal(landingShelter(piece([40, -2, 44, 22]), water), false, 'a room spanning the rio, on land at both ends')
+  assert.equal(landingShelter(piece([40, -10, 52, 1]), water), false, 'a canopy mostly over the quay')
+  // A shelter cut in two where a tile ends is read whole: neither half's cut edge counts as a bank.
+  const halves = [piece([40, -1, 47, 8])[0], piece([45, -1, 52, 8])[0]]
+  assert.equal(landingShelter(halves, water), true, 'a shelter cut by a tile')
+  const spanHalves = [piece([40, -2, 44, 12])[0], piece([40, 10, 44, 22])[0]]
+  assert.equal(landingShelter(spanHalves, water), false, 'a span cut by a tile')
 })
 
 test('a boat keeps clear of a building that lies between the points its outline is read at', () => {

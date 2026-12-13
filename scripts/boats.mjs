@@ -1341,9 +1341,11 @@ export function earlyEditionContext(id) {
 /**
  * The buildings an edition draws, as polygons of local metres with their boxes. A city edition's come from the tiles
  * the map draws them from (public/city/tiles, layer buildings, at zoom 16): the walls that stand in the edition, its slot
- * between their first and last, and rise from lower than a quay above the water. Among them stand the landing stages'
- * shelters and the buildings over the water. A block-group edition's are its dated sites' buildings, among them the
- * crossing on boats at Rialto. No boat may meet one. @param {string} id
+ * between their first and last, and rise from lower than a quay above the water, among them the buildings over the
+ * water; and the landing stages' shelters, drawn as canopies 3–5 m up, under which float their pontoons (landingShelter).
+ * The pieces raised above a quay that span a rio, such as rooms or bridges between its banks, are passed under. A
+ * block-group edition's are its dated sites' buildings, among them the crossing on boats at Rialto. No boat may meet
+ * one. @param {string} id
  * @returns {{rings: number[][][], box: number[]}[]}
  */
 export function drawnBuildings(id) {
@@ -1362,19 +1364,72 @@ export function drawnBuildings(id) {
   }
   const slot = editionSlot(id)
   const folder = join(root, 'public/city/tiles/16')
+  // The raised pieces of each building, gathered from every tile that clips one.
+  const raised = new Map()
   for (const column of readdirSync(folder)) {
     for (const name of readdirSync(join(folder, column))) {
       const layer = readTile(join(folder, column, name))?.layers.buildings
       for (let i = 0; i < (layer?.length ?? 0); i++) {
         const feature = layer.feature(i)
-        const { tier, first, last, base = 0 } = feature.properties
-        if (tier !== 'wall' || first > slot || last < slot || base >= quayHeight) continue
+        const { tier, first, last, base = 0, building_id: building } = feature.properties
+        if (tier !== 'wall' || first > slot || last < slot) continue
         const [tx, ty] = [Number(column), parseInt(name)]
-        add(feature.loadGeometry().map(ring => ring.map(({ x, y }) => toLocal(fromTile(x, y, tx, ty, 16)))))
+        const rings = feature.loadGeometry().map(ring => ring.map(({ x, y }) => toLocal(fromTile(x, y, tx, ty, 16))))
+        if (base < quayHeight) add(rings)
+        else raised.set(building, [...raised.get(building) ?? [], rings])
       }
     }
   }
+  const water = waterTest(id)
+  for (const pieces of raised.values()) if (landingShelter(pieces, water)) pieces.forEach(add)
   return buildings
+}
+
+/**
+ * Whether a building piece raised above a quay is a landing stage's shelter, under which floats its pontoon: at least
+ * half its footprint lies on water, and its outline touches no more than one bank, where a room or bridge spanning a rio
+ * touches land on both sides. The piece is given as the polygons each tile clips it to; its outline is read every
+ * quarter metre, leaving out the edges that lie well inside another of its polygons, where a tile cut it.
+ * @param {number[][][][]} pieces @param {(x: number, y: number) => boolean} water
+ */
+export function landingShelter(pieces, water) {
+  const within = point => pieces.some(rings => inside(point, rings))
+  const points = pieces.flat(2)
+  const [x0, y0, x1, y1] = [Math.min(...points.map(([x]) => x)), Math.min(...points.map(([, y]) => y)),
+    Math.max(...points.map(([x]) => x)), Math.max(...points.map(([, y]) => y))]
+  let [area, wet] = [0, 0]
+  for (let x = x0 + 0.25; x < x1; x += 0.5) {
+    for (let y = y0 + 0.25; y < y1; y += 0.5) {
+      if (!within([x, y])) continue
+      area++
+      if (water(x, y)) wet++
+    }
+  }
+  if (!area || wet < area / 2) return false
+  // The points of its outline on land, gathered into banks: points less than 2 m apart lie on the same bank.
+  const land = []
+  const wellInside = (point, rings) => inside(point, rings) &&
+    rings.every(ring => ring.every((corner, k) => !k || segmentDistance(point, ring[k - 1], corner) > 0.05))
+  pieces.forEach((rings, i) => {
+    for (const ring of rings) {
+      for (let k = 1; k < ring.length; k++) {
+        const [a, b] = [ring[k - 1], ring[k]]
+        const span = Math.hypot(b[0] - a[0], b[1] - a[1])
+        for (let s = 0; s < span; s += 0.25) {
+          const point = [a[0] + (b[0] - a[0]) * s / span, a[1] + (b[1] - a[1]) * s / span]
+          if (!water(...point) && !pieces.some((other, j) => j !== i && wellInside(point, other))) land.push(point)
+        }
+      }
+    }
+  })
+  const bank = land.map((_, k) => k)
+  const bankOf = k => bank[k] === k ? k : (bank[k] = bankOf(bank[k]))
+  for (let a = 0; a < land.length; a++) {
+    for (let b = a + 1; b < land.length; b++) {
+      if (Math.hypot(land[a][0] - land[b][0], land[a][1] - land[b][1]) < 2) bank[bankOf(a)] = bankOf(b)
+    }
+  }
+  return new Set(land.map((_, k) => bankOf(k))).size <= 1
 }
 
 /**
