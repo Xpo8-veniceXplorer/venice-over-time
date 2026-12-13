@@ -34,35 +34,7 @@
   --serif: Charter, 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;
   --mono: ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  color-scheme: light dark;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #15191c;
-    --water: #70c4b4;
-    --surface: #1d2024;
-    --surface-2: #25292e;
-    --ink: #ecebe7;
-    --ink-2: #b7bbc0;
-    --ink-3: #8a9096;
-    --line: #30353b;
-    --line-2: #3c4249;
-    --accent: #f0908f;
-    --accent-strong: #f6b3b2;
-    --accent-soft: #3b1d20;
-    --accent-ink: #1d0b0c;
-    --navy: #9cc3e6;
-    --parch: #3a3326;
-    --parch-2: #4a4130;
-    --parch-ink: #d9c39a;
-    --cleared: #7cc79a;     --cleared-soft: #1f3327;
-    --holder: #8ab8e6;      --holder-soft: #1d2b3a;
-    --own: #aea6e8;         --own-soft: #2a2740;
-    --unverified: #e0b25e;  --unverified-soft: #3a2f1b;
-    --restricted: #ec9a85;  --restricted-soft: #3d241e;
-    --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 6px 20px rgba(0, 0, 0, .25);
-  }
+  color-scheme: light;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
