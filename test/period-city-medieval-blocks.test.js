@@ -201,7 +201,8 @@ test('storeys stay in the research range for each setting and never exceed the 1
     assert.deepEqual(ranges.outskirts, era === 'c1200' ? [1, 1] : [1, 2])
     for (const { properties: unit } of units(era)) {
       const masonry = unit.wall !== 'timber'
-      const [low, high] = ranges[unit.setting]
+      // The lots round the Piazza take the parish cores' storeys.
+      const [low, high] = ranges[unit.setting === 'piazza' ? 'core' : unit.setting]
       assert.ok(unit.storeys >= 1 && unit.storeys <= unit.source_storeys, unit.id)
       // Masonry takes the top of the range and timber the bottom, unless 1500 has fewer storeys.
       assert.equal(unit.storeys, Math.min(masonry ? high : low, unit.source_storeys), unit.id)
@@ -210,6 +211,55 @@ test('storeys stay in the research range for each setting and never exceed the 1
       if ('base' in unit) assert.ok(unit.height - unit.base >= 2.4, unit.id)
     }
   }
+})
+
+test('c. 1200 builds lots on the lost buildings round the Piazza, keeps Terranova open and San Geminiano clear', () => {
+  const lost = JSON.parse(readFileSync(new URL('../research/data/period-city/san-marco-lost-buildings.json', import.meta.url)))
+  const trace = id => shapes(lost.features.find(({ properties }) => properties.id === id).geometry)
+  const houses = units('c1200').map(({ geometry, properties }) => ({ properties, polygon: shapes(geometry) }))
+  const lots = houses.filter(({ properties }) => properties.setting === 'piazza')
+  // The share of a trace that houses cover, on a 1 m grid.
+  const covered = polygon => {
+    const [x0, y0, x1, y1] = polygon[0].box
+    let inside = 0, built = 0
+    for (let x = Math.ceil(x0); x < x1; x++) {
+      for (let y = Math.ceil(y0); y < y1; y++) {
+        if (!depth([x, y], polygon)) continue
+        inside++
+        if (houses.some(({ polygon: house }) => depth([x, y], house) > 0)) built++
+      }
+    }
+    return built / inside
+  }
+  const ranges = ['san-marco-1500-procurators-range', 'san-marco-1500-ospizio-orseolo', 'san-marco-1500-west-wing-north',
+    'san-marco-1500-west-wing-south', 'san-marco-1500-piazzetta-hostelries', 'san-marco-1500-piazzetta-bread-shops',
+    'san-marco-1500-beccheria', 'san-marco-1500-zecca']
+  for (const id of ranges) {
+    assert.ok(lots.some(({ properties }) => properties.trace === id), `${id}: lots`)
+    assert.ok(covered(trace(id)) > 0.6, `${id}: ${(covered(trace(id)) * 100).toFixed(0)}% built`)
+  }
+  // The lots have the frontage of Dorigo's small plots, at most 30 Roman feet.
+  assert.ok(lots.length >= ranges.length * 2, `${lots.length} lots`)
+  // The granaries were decided in 1341, and a church is not a house.
+  const granaries = [1, 2, 3, 4].map(n => `san-marco-granaio-terranova-${n}`)
+  for (const id of [...granaries, 'san-marco-1500-san-geminiano', 'san-marco-1500-san-geminiano-tower']) {
+    assert.ok(covered(trace(id)) < 0.02, `${id}: ${(covered(trace(id)) * 100).toFixed(0)}% built`)
+  }
+  const island = parts('c1200').find(({ properties }) => properties.id === 'c1200-san-marco-terranova-island')
+  assert.equal(island?.properties.kind, 'open-plot')
+  for (const id of granaries) assert.ok(depth(metric(centroid(polygonsOf(lost.features.find(({ properties }) => properties.id === id).geometry)[0][0])),
+    shapes(island.geometry)) > 0, `${id}: on the open island`)
+  // The record says where the lot comes from and why the island is open.
+  const blocks = prepareEarlyBlocks(collections.c1200)
+  for (const locale of ['en', 'it']) {
+    const edition = editions(locale).find(({ id }) => id === 'c1200')
+    const card = earlyBlockCard(lots[0].properties.id, edition, locale)
+    assert.ok(card.includes(blocks.profiles.piazza.label[locale]) && card.includes('di Lenardo'), locale)
+    assert.ok(card.includes(`href="${blocks.sources['dilenardo-2025'].url}"`), locale)
+    assert.ok(earlyBlockCard(island.properties.id, edition, locale).includes('1341'), locale)
+  }
+  // c. 1346 keeps its own reading of the Piazza.
+  assert.ok(!parts('c1346').some(({ properties }) => properties.setting === 'piazza'))
 })
 
 test('c. 1200 has no Istrian stone and neither edition has marmorino or later brick', () => {

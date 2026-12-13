@@ -6,7 +6,8 @@ channels of the early landscape, the canals filled between the edition and 1500,
 network of medieval_canals.py. Every surviving unit is placed in a parish core, on reclaimed
 ground or in the outskirts. Its walls,
 covering, storeys and any open plot are drawn deterministically from the research shares for
-that setting. See research/notes/city/period-city-medieval-blocks.md.
+that setting. In c. 1200 the lost buildings of the Piazza traced for 1500 stand in for the lots the 1808
+register lacks round the Piazza and Piazzetta. See research/notes/city/period-city-medieval-blocks.md.
 """
 
 import argparse
@@ -14,7 +15,7 @@ from collections import Counter, defaultdict
 import gzip
 from hashlib import sha256
 import json
-from math import atan2, cos, degrees, radians, sin
+from math import atan2, ceil, cos, degrees, radians, sin
 from pathlib import Path
 from subprocess import check_output
 from types import SimpleNamespace
@@ -23,7 +24,7 @@ from pyproj import Transformer
 from shapely import STRtree, make_valid, normalize, orient_polygons, prepare, set_precision, transform, union_all
 from shapely.geometry import LineString, MultiPolygon, Point, Polygon, mapping, shape
 
-from .medieval_landmarks import build_landmarks, landmark_sources, palace_status
+from .medieval_landmarks import build_landmarks, frame, landmark_sources, palace_status, placer, rectangle
 
 ROOT = Path(__file__).resolve().parents[2]
 DATA = ROOT / 'research' / 'data' / 'period-city'
@@ -31,6 +32,7 @@ BLOCKS_1500 = DATA / 'blocks-1500.geojson.gz'
 EDGES = DATA / 'medieval-edges.json'
 EVENTS = DATA / 'events.json'
 LANDMARKS = DATA / 'medieval-landmarks.json'
+LOST_BUILDINGS = DATA / 'san-marco-lost-buildings.json'
 SITES_SCRIPT = ROOT / 'scripts' / 'period_city' / 'early_sites.mjs'
 SOURCE_PAGE = 'https://github.com/AuvreyDurelle/vx-interactive-old-map/blob/main'
 TO_METRIC = Transformer.from_crs(4326, 32633, always_xy=True).transform
@@ -86,6 +88,20 @@ DOCUMENTED_OPEN = (
          en='Crouzet-Pavan records the fishponds and marsh of San Samuele, and a public piscina still there in 1335.',
          it='Crouzet-Pavan ricorda le peschiere e le paludi di San Samuele e una piscina pubblica ancora presente nel 1335.'),
 )
+# The 1808 register has no ordinary parcels on the south and west sides of the Piazza, on the Piazzetta or
+# on the Molo: the Procuratie Nuove, the Libreria and the rebuilt Zecca stood there, and the Ala Napoleonica was
+# being built. In c. 1200 the lost buildings traced for 1500 stand in for those lots instead. The granaries were
+# decided in 1341 (di Lenardo et al. 2025, §3.4), so their island stays open ground. San Geminiano, rebuilt in
+# 1173, is a church, not a house, and its site stays clear.
+TRACED_EDITIONS = {'c1200'}
+TERRANOVA = ('san-marco-granaio-terranova-1', 'san-marco-granaio-terranova-2', 'san-marco-granaio-terranova-3',
+             'san-marco-granaio-terranova-4')
+TRACED_CHURCH = ('san-marco-1500-san-geminiano', 'san-marco-1500-san-geminiano-tower')
+# Dorigo's small plots run 15 to 30 feet a side. A traced range is cut across its long axis into lots of
+# at most 30 Roman feet.
+LOT_FRONTAGE_M = 30 * 0.296
+# The 1785–1786 survey gives the alleys round the granaries as 8 Venetian feet of 0.3477 m.
+TERRANOVA_ALLEY_M = 8 * 0.3477
 # OpenStreetMap, © OpenStreetMap contributors, ODbL 1.0. Present street on the filled course.
 PINNED_OSM = {
     'way/172200633': dict(version=12, coordinates=[
@@ -98,6 +114,7 @@ SETTING_LABELS = {
     'core': ('Parish core', 'Nucleo parrocchiale'),
     'outskirts': ('Outskirts', 'Periferia'),
     'reclaimed': ('Reclaimed ground', 'Terreno bonificato'),
+    'piazza': ('Piazza and Piazzetta', 'Piazza e Piazzetta'),
 }
 MATERIAL_LABELS = {
     'timber': ('timber', 'legno'),
@@ -330,7 +347,173 @@ def setting_profiles(edition, mix):
     return profiles
 
 
-def build(blocks, edges, events, exported, landmark_data, canals):
+def piazza_profile(edition, core):
+    """The lots cut from the lost buildings of the Piazza, drawn with the shares of the parish cores."""
+    brick_en, brick_it = MATERIAL_LABELS[BRICK[edition]]
+    masonry, tile = percent(core['masonry']), percent(core['tile'])
+    label_en, label_it = SETTING_LABELS['piazza']
+    return dict(
+        label=dict(en=label_en, it=label_it),
+        shares=dict(masonry=core['masonry'], tile=core['tile'], open=0, masonryRange=core['masonryRange'],
+                    tileRange=core['tileRange'], storeys=core['storeys']),
+        note=dict(
+            en='On the south and west sides of Ziani’s Piazza, on the Piazzetta and on the Molo, the 1808 register has no '
+               'parcels of the period. The lots are cut from the lost buildings traced for 1500 instead and drawn with the '
+               f'shares of the parish cores: {masonry}% masonry, {tile}% tiled roofs. As in the cores, every lot holds a house. '
+               'The Terranova island is open ground.',
+            it='Sui lati sud e ovest della Piazza di Ziani, sulla Piazzetta e sul Molo il catasto del 1808 non ha particelle '
+               'dell’epoca. I lotti sono ricavati invece dagli edifici scomparsi ricalcati per il 1500 e disegnati con le quote '
+               f'dei nuclei parrocchiali: {italian(masonry)}% in muratura, {italian(tile)}% con coppi. Come nei nuclei, ogni '
+               'lotto ha la sua casa. L’isola di Terranova è terreno libero.'),
+        grades=dict.fromkeys(ATTRIBUTES, 'C'),
+        plotGrades=dict(dict.fromkeys(ATTRIBUTES, 'C'), height='N', roof='N'),
+        plotReasoning=dict(
+            appearance=dict(
+                en='The Terranova island, south of the Piazza between its canals, is drawn as open ground on the outline of '
+                   'the four granaries of 1500 and their alleys of 8 Venetian feet. Di Lenardo et al. (2025, §3.4) date the '
+                   'decision to build the granaries to 1341, and the atlas research records no earlier building on the island.',
+                it='L’isola di Terranova, a sud della Piazza tra i suoi rii, è disegnata come terreno libero sul contorno dei '
+                   'quattro granai del 1500 e delle loro calli di 8 piedi veneti. Di Lenardo et al. (2025, §3.4) datano al 1341 '
+                   'la decisione di costruire i granai, e la ricerca dell’atlante non registra edifici più antichi sull’isola.'),
+            date=dict(
+                en='Di Lenardo et al. (2025, §3.3) call the present Rio dei Giardinetti, north of the island, the Rivus Terre '
+                   'Nove in their account of the square’s west end in 1173, so the island is kept as ground. That it stood '
+                   'open at this date is inferred from the absence of a dated building, not from a record of the lot.',
+                it='Di Lenardo et al. (2025, §3.3) chiamano Rivus Terre Nove l’attuale rio dei Giardinetti, a nord dell’isola, '
+                   'nel descrivere il lato ovest della piazza nel 1173, perciò l’isola resta terreno. Che fosse libera a questa '
+                   'data si deduce dall’assenza di un edificio datato, non da un documento sul lotto.'),
+        ),
+        sources=dict(
+            position=['dilenardo-2025', 'san-marco-lost-buildings', 'medieval-edges'],
+            footprint=['dilenardo-2025', 'san-marco-lost-buildings', 'dorigo-1995'],
+            height=['dorigo-1995', 'san-marco-lost-buildings'],
+            roof=['dorigo-1995', 'crouzet-pavan-1997', 'medieval-edges'],
+            appearance=['dorigo-1995', 'crouzet-pavan-1995', 'medieval-edges'],
+            date=['medieval-edges', 'dilenardo-2025', 'dorigo-1995'],
+        ),
+        reasoning=dict(
+            position=dict(
+                en='The lot lies on a lost building of the Piazza traced for 1500 from the plan in di Lenardo et al. (2025, '
+                   'fig. 1), registered to OpenStreetMap, inside the dated edge of built ground for this edition. That plan is '
+                   'the authors’ synthesis of historians’ reconstructions, not a survey. The 1808 register has no parcel of the '
+                   'period here, because later buildings stood on the older sites: the Procuratie Nuove, the Libreria, the '
+                   'rebuilt Zecca and the works for the Ala Napoleonica.',
+                it='Il lotto si trova su un edificio scomparso della Piazza ricalcato per il 1500 dalla pianta di di Lenardo et al. '
+                   '(2025, fig. 1), georeferenziata su OpenStreetMap, entro il limite datato del suolo edificato di questa '
+                   'edizione. Quella pianta riassume le ricostruzioni degli storici e non è un rilievo. Il catasto del 1808 non ha '
+                   'qui particelle dell’epoca, perché sui siti più antichi sorgevano edifici successivi: le Procuratie Nuove, la '
+                   'Libreria, la Zecca ricostruita e il cantiere dell’Ala Napoleonica.'),
+            footprint=dict(
+                en='The traced building is cut across its long axis into lots of equal frontage, at most 30 feet (8.9 m at the '
+                   'Roman foot of 0.296 m), the upper end of the small plots of 15 to 30 feet a side that Dorigo’s deeds '
+                   'describe. Its use in 1500, as procurators’ houses, hospice, inn, meat market or mint, is not carried back. '
+                   'No survey of this date exists.',
+                it='L’edificio ricalcato è diviso trasversalmente al suo asse lungo in lotti di uguale fronte, al massimo 30 '
+                   'piedi (8,9 m al piede romano di 0,296 m), il limite superiore dei piccoli lotti di 15–30 piedi di lato '
+                   'descritti negli atti citati da Dorigo. La sua funzione nel 1500, come case dei procuratori, ospizio, osteria, '
+                   'beccheria o zecca, non è riportata indietro. Non esiste un rilievo di questa data.'),
+            height=dict(
+                en=f'The research gives these storeys for the parish cores: “{core["storeys"]["en"]}” Masonry houses take the top '
+                   'of that range and timber houses the bottom, and no lot has more storeys than the eaves of its traced building '
+                   'hold at 3.1 m a storey. Masonry houses take Dorigo’s domus a statio heights: 30 Roman feet (8.9 m) for two '
+                   'storeys. One masonry storey is modeled as 4.45 m, half the two-storey height, which is an assumption. Timber '
+                   'houses take the 3.1 m storey.',
+                it=f'La ricerca indica per i nuclei parrocchiali: “{core["storeys"]["it"]}” Le case in muratura prendono il valore '
+                   'più alto dell’intervallo e quelle in legno il più basso, e nessun lotto ha più piani di quanti ne contenga la '
+                   'gronda del suo edificio ricalcato a 3,1 m per piano. Le case in muratura prendono le altezze della domus a '
+                   'statio di Dorigo: 30 piedi romani (8,9 m) per due piani. Un piano in muratura è modellato a 4,45 m, metà '
+                   'dell’altezza di due piani, come ipotesi. Le case in legno prendono il piano di 3,1 m.'),
+            roof=dict(
+                en=f'The covering is drawn for each lot from the research share for the parish cores: {tile}% clay tile. Untiled '
+                   'houses take shingle, as on the masonry house roofed with shingle at San Marco in 1161. The ridge follows the '
+                   'traced building of 1500. The pitch is inferred from the covering.',
+                it=f'Il manto è estratto per ogni lotto dalla quota della ricerca per i nuclei parrocchiali: {italian(tile)}% in '
+                   'coppi. Le case senza coppi hanno scandole, come la casa in muratura coperta di scandole a San Marco nel 1161. '
+                   'Il colmo segue l’edificio ricalcato del 1500. La pendenza è desunta dal manto.'),
+            appearance=dict(
+                en=f'The wall material is drawn for each lot from the research share for the parish cores: {masonry}% masonry of '
+                   f'{brick_en}, the rest timber. The shares are the midpoints of the research ranges, which the research grades C '
+                   'as modeling assumptions. Colours are the period material colours, not observed ones.',
+                it=f'Il materiale delle pareti è estratto per ogni lotto dalla quota della ricerca per i nuclei parrocchiali: '
+                   f'{italian(masonry)}% in muratura di {brick_it}, il resto in legno. Le quote sono i valori medi degli intervalli '
+                   'della ricerca, che li classifica C come ipotesi di modello. I colori sono quelli dei materiali d’epoca, non '
+                   'osservati.'),
+            date=dict(
+                en='The lot stands because its ground is built in this edition’s dated edge, round the Piazza and Piazzetta that '
+                   'Ziani enlarged in 1172–1178. Which of the traced buildings stood by c. 1200, and in what form, is not '
+                   'established, so the house is an ordinary one of the parish cores.',
+                it='Il lotto è presente perché il suo suolo risulta edificato nel limite datato di questa edizione, attorno alla '
+                   'Piazza e alla Piazzetta ampliate da Ziani nel 1172–1178. Non è accertato quali edifici ricalcati esistessero '
+                   'entro il 1200 circa, né in quale forma, perciò la casa è una casa comune dei nuclei parrocchiali.'),
+        ),
+    )
+
+
+def place_traced(edition, lost, allowed, edge, placed, core):
+    """Houses on lots cut from the lost buildings of the Piazza, and the Terranova island as one open plot.
+
+    Returns the features and, for each group, its houses, open plots and outline.
+    """
+    traces = {f['properties']['id']: f for f in lost['features'] if f['properties']['first'] == 0}
+    clear = union_all([metric(shape(traces[key]['geometry'])) for key in TRACED_CHURCH])
+    room = allowed.difference(placed).difference(clear)
+    features, groups, skipped = [], {}, Counter()
+
+    def kept(geometry):
+        parts = [part for part in polygons(make_valid(geometry))
+                 if part.area >= MIN_UNIT_M2 and not part.buffer(-SLIVER_M).is_empty]
+        if not parts:
+            return None
+        piece = max(parts, key=lambda part: (part.area, part.wkb))
+        if not edge.contains(piece) and piece.intersection(edge).area < piece.area / 2:
+            return None
+        return piece
+
+    for key in sorted(set(traces) - set(TERRANOVA) - set(TRACED_CHURCH)):
+        trace = traces[key]['properties']
+        outline = metric(shape(traces[key]['geometry']))
+        centre, u, v, length, width = frame(outline)
+        place = placer(centre, u, v)
+        count = max(1, ceil(length / LOT_FRONTAGE_M - 1e-9))
+        group_id = f'{edition}-{key}'
+        record = dict(units=[], open=[], events=set(), outline=outline, source=key)
+        source_storeys = max(1, int(trace['height'] / TIMBER_STOREY + 1e-9))
+        for index in range(count):
+            # Equal strips across the long axis; the end strips reach 1 m past the frame for rounding.
+            start = -length / 2 + index * length / count - (1 if index == 0 else 0)
+            end = -length / 2 + (index + 1) * length / count + (1 if index == count - 1 else 0)
+            piece = kept(outline.intersection(rectangle(place, -width, width, start, end)).intersection(room))
+            if piece is None:
+                skipped['sliver'] += 1
+                continue
+            lot_id = f'{group_id}-lot-{index + 1:02d}'
+            masonry = draw(edition, lot_id, 'wall') < core['masonry']
+            tile = draw(edition, lot_id, 'roof') < core['tile']
+            storeys = storeys_for(edition, 'core', masonry, source_storeys)
+            properties = dict(
+                id=lot_id, block_id=group_id, area='san-marco', setting='piazza', kind='roof-unit', trace=key,
+                wall=BRICK[edition] if masonry else 'timber', roof=covering(tile, masonry, 'core'), storeys=storeys,
+                height=height_for(storeys, masonry), ridge=true_bearing(piece.centroid, trace['roof']['ridgeDeg']),
+                source_storeys=source_storeys)
+            features.append(dict(type='Feature', geometry=lonlat(piece), properties=properties))
+            record['units'].append((piece, properties))
+        groups[group_id] = record
+
+    granaries = union_all([metric(shape(traces[key]['geometry'])) for key in TERRANOVA])
+    island = granaries.buffer(TERRANOVA_ALLEY_M, join_style='mitre')
+    taken = union_all([piece for record in groups.values() for piece, _ in record['units']])
+    piece = kept(island.intersection(room.difference(taken)))
+    if piece is not None:
+        group_id = f'{edition}-san-marco-terranova'
+        features.append(dict(type='Feature', geometry=lonlat(piece), properties=dict(
+            id=f'{group_id}-island', block_id=group_id, area='san-marco', setting='piazza', kind='open-plot',
+            traces=list(TERRANOVA))))
+        groups[group_id] = dict(units=[], open=[piece], events=set(), outline=island,
+                                source='san-marco-granaio-terranova-1–4')
+    return features, groups, skipped
+
+
+def build(blocks, edges, events, exported, landmark_data, canals, lost):
     zones = [(zone, metric(shape(zone['geometry']))) for zone in edges['zones']]
     units_1500 = sorted((f for f in blocks['features'] if f['properties']['kind'] == 'roof-unit'),
                         key=lambda f: f['properties']['id'])
@@ -487,12 +670,34 @@ def build(blocks, edges, events, exported, landmark_data, canals):
             groups[group_id]['units'].append((piece, unit_properties))
             groups[group_id]['events'].update(hit)
 
+        traced, traced_summary = {}, None
+        if edition in TRACED_EDITIONS:
+            placed = union_all([piece for record in groups.values() for piece, _ in record['units']] +
+                               [piece for record in groups.values() for piece in record['open']])
+            traced_features, traced, skipped = place_traced(edition, lost, allowed, edge, placed, mix['core'])
+            features += traced_features
+            groups.update(traced)
+            profiles['piazza'] = piazza_profile(edition, mix['core'])
+            traced_units = [unit for record in traced.values() for _, unit in record['units']]
+            traced_summary = dict(
+                lots=len(traced_units), openPlots=sum(len(record['open']) for record in traced.values()),
+                droppedLots=dict(sorted(skipped.items())),
+                lotsByTrace=dict(sorted((record['source'], len(record['units'])) for record in traced.values() if record['units'])),
+                excluded={key: 'granary, decided in 1341; the island is an open plot' for key in TERRANOVA} |
+                         {key: 'church site, kept clear of houses' for key in TRACED_CHURCH},
+                walls=dict(sorted(Counter(unit['wall'] for unit in traced_units).items())),
+                roofs=dict(sorted(Counter(unit['roof'] for unit in traced_units).items())),
+                storeys=dict(sorted(Counter(str(unit['storeys']) for unit in traced_units).items())))
+
         group_features = []
         for group_id in sorted(groups):
             record = groups[group_id]
             source_id = group_id.removeprefix(f'{edition}-')
-            source = groups_1500[source_id]['properties']
-            outline = make_valid(group_shapes[source_id].intersection(allowed))
+            if group_id in traced:
+                source_id, area, source_outline = record['source'], 'san-marco', record['outline']
+            else:
+                area, source_outline = groups_1500[source_id]['properties']['area'], group_shapes[source_id]
+            outline = make_valid(source_outline.intersection(allowed))
             geometry = lonlat(union_all([part for part in polygons(outline) if part.area >= MIN_UNIT_M2]))
             if geometry is None:
                 geometry = lonlat(union_all([piece for piece, _ in record['units']] + record['open']))
@@ -501,8 +706,8 @@ def build(blocks, edges, events, exported, landmark_data, canals):
                 settings[unit['setting']] += piece.area
             storeys = [unit['storeys'] for _, unit in record['units']]
             props = dict(
-                id=group_id, kind='block-group', area=source['area'], block_1500=source_id,
-                setting=(max(sorted(settings), key=settings.get) if settings else 'outskirts'),
+                id=group_id, kind='block-group', area=area, block_1500=source_id,
+                setting=('piazza' if group_id in traced else max(sorted(settings), key=settings.get) if settings else 'outskirts'),
                 units=len(record['units']), open_plots=len(record['open']),
                 storeys=[min(storeys), max(storeys)] if storeys else [0, 0],
                 walls=dict(sorted(Counter(unit['wall'] for _, unit in record['units']).items())),
@@ -560,7 +765,8 @@ def build(blocks, edges, events, exported, landmark_data, canals):
         collections[edition] = dict(
             type='FeatureCollection', edition=edition, method='research/notes/city/period-city-medieval-blocks.md',
             sources=dict(sorted({**source_catalogue(blocks, edges),
-                                 **landmark_sources(landmark_data, edges, landmarks['records'])}.items())),
+                                 **landmark_sources(landmark_data, edges, landmarks['records']),
+                                 **(traced_sources(lost) if traced else {})}.items())),
             profiles=profiles, landmarks=landmarks,
             documented={rule['core']: documented_record(rule, cores_by_id[rule['core']]['name']) for rule, _ in documented},
             features=all_features)
@@ -570,6 +776,8 @@ def build(blocks, edges, events, exported, landmark_data, canals):
             removedM2=dict(sorted(cut_areas.items())), absorbed=dict(sorted(absorbed.items())),
             outlineOnly1500Groups=sorted(key for key in groups_1500 if not children[key]),
             churchSites=dict(sorted(church_sites.items())), landmarks=landmark_summary)
+        if traced_summary:
+            summary[edition]['piazza'] = traced_summary
     return collections, summary
 
 
@@ -589,6 +797,15 @@ def source_catalogue(blocks, edges):
         'osm-maddalena': dict(title='OpenStreetMap contributors, Rio Terà de la Maddalena, way 172200633 v12 (ODbL 1.0)',
                               url='https://www.openstreetmap.org/way/172200633/history/12'),
     }.items()))
+
+
+def traced_sources(lost):
+    dilenardo = lost['sources']['dilenardo-2025']
+    return {
+        'dilenardo-2025': dict(title=dilenardo['title'], url=dilenardo['url']),
+        'san-marco-lost-buildings': dict(title='Atlas record of the lost buildings of Piazza San Marco, the Piazzetta and Terranova',
+                                         url=f'{SOURCE_PAGE}/research/data/period-city/san-marco-lost-buildings.json'),
+    }
 
 
 def palace_rows(edges, exported, landmark_data, collections):
@@ -620,7 +837,7 @@ def main():
     edges, events, landmark_data = read(EDGES), read(EVENTS), read(LANDMARKS)
     exported = export_sites()
     canals = {edition: json.loads(gzip.decompress(path.read_bytes())) for edition, path in CANALS.items()}
-    collections, summary = build(blocks, edges, events, exported, landmark_data, canals)
+    collections, summary = build(blocks, edges, events, exported, landmark_data, canals, read(LOST_BUILDINGS))
     args.output.mkdir(parents=True, exist_ok=True)
     for edition, collection in collections.items():
         encoded = json.dumps(collection, sort_keys=True, separators=(',', ':'), ensure_ascii=False).encode('utf-8')
@@ -635,6 +852,7 @@ def main():
         'medieval-edges.json': sha256(EDGES.read_bytes()).hexdigest(),
         'events.json': sha256(EVENTS.read_bytes()).hexdigest(),
         'medieval-landmarks.json': sha256(LANDMARKS.read_bytes()).hexdigest(),
+        'san-marco-lost-buildings.json': sha256(LOST_BUILDINGS.read_bytes()).hexdigest(),
         'earlySites': sha256(json.dumps(exported, sort_keys=True).encode()).hexdigest(),
         **{path.name: sha256(path.read_bytes()).hexdigest() for path in CANALS.values()},
     }
