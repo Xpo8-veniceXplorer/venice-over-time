@@ -191,17 +191,19 @@ export function movesUnderWay(record) {
  *   areaAt: (x: number, y: number) => string | undefined, nearestArea: (x: number, y: number) => string | undefined,
  *   shores: number[][][], exact?: (x: number, y: number) => boolean, deep?: (x: number, y: number) => boolean,
  *   yard?: (x: number, y: number) => boolean, bridges?: (x: number, y: number) => boolean,
- *   depth?: (x: number, y: number) => number, buildings?: (x: number, y: number) => boolean}} context Local metres
- *   throughout. `deep` is the water a keeled vessel under way can cross, by default all of it; `depth` is the water's
- *   depth at the working level, by default enough for any boat; `yard` is a closed yard that holds only the vessels
- *   placed one by one; `bridges` is the part of `blocked` that a boat with neither masts nor funnels passes under, and
- *   `buildings` the part that none does, even by a bridge.
+ *   depth?: (x: number, y: number) => number, exactDepth?: (x: number, y: number) => number,
+ *   buildings?: ReturnType<typeof buildingIndex>}} context Local metres throughout. `deep` is the water a keeled vessel
+ *   under way can cross, by default all of it; `depth` is the water's depth at the working level for the routes' search,
+ *   by default enough for any boat, and `exactDepth` the same read exactly for each pose; `yard` is a closed yard that
+ *   holds only the vessels placed one by one; `bridges` is the part of `blocked` that a boat with neither masts nor
+ *   funnels passes under; `buildings` are the edition's buildings, which no boat meets, even by a bridge.
  * @returns {{boats: {id: string, type: string, x: number, y: number, bearing: number, rule: string, water: string,
  *   area: string, nudgedM: number, length: number, beam: number}[], stats: Record<string, Record<string, number>>,
  *   routes: Record<string, number[][]>}} The routes as routeBoat gives them, by boat id.
  */
 export function placeBoats(record, context) {
-  const { water, blocked, areaAt, nearestArea, shores, exact = water, deep = water, yard = () => false } = context
+  const { water, blocked, areaAt, nearestArea, shores, exact = water, deep = water, yard = () => false,
+    buildings = noBuildings } = context
   const fleet = new Fleet()
   const routed = movesUnderWay(record)
   const claims = new Claims()
@@ -209,10 +211,13 @@ export function placeBoats(record, context) {
   const size = type => record.types[type].form
   const zoneOf = typeZones(record)
   // The raster finds the banks and their widths; whether a hull lies on water is read from the water polygons
-  // themselves, as the 1 m cells along a bank can fall either side of it.
+  // themselves, as the 1 m cells along a bank can fall either side of it. The boat as it is drawn, at any height, meets no
+  // building, read polygon by polygon.
   const fits = boat => {
     const points = footprint([boat.x, boat.y], boat.bearing, boat.length, boat.beam)
-    return points.every(([x, y]) => !blocked(x, y)) && fleet.clear(boat) && points.every(([x, y]) => exact(x, y))
+    const whole = planAt([boat.x, boat.y], boat.bearing, drawnPlan(size(boat.type), boat.rule === 'under-way', Infinity))
+    return points.every(([x, y]) => !blocked(x, y)) && fleet.clear(boat) && !buildings.meets(whole) &&
+      points.every(([x, y]) => exact(x, y))
   }
   // A boat is checked where it ships: at its rounded coordinate and whole-degree heading.
   const make = (id, type, x, y, bearing, rule, area, nudgedM = 0, water = '') => {
@@ -376,15 +381,17 @@ function typeZones(record) {
 }
 
 /**
- * Each type's quota of `count` boats, as [placed, quota], by its share of the mix: the running total of the shares,
- * rounded, so that the quotas add up to the count. @param {Record<string, number>} mix @param {number} count
+ * Each type's quota of `count` boats, as [placed, quota], by its share of the mix: the running total of the shares, as
+ * parts of their sum, rounded, so that the quotas add up to the count even where the shares do not quite add up to 1.
+ * @param {Record<string, number>} mix @param {number} count
  */
 function quotas(mix, count) {
+  const total = Object.values(mix).reduce((sum, share) => sum + share, 0)
   let sum = 0
   return Object.fromEntries(Object.entries(mix).map(([type, share]) => {
-    const from = Math.round(sum * count)
+    const from = Math.round(sum / total * count)
     sum += share
-    return [type, [0, Math.round(sum * count) - from]]
+    return [type, [0, Math.round(sum / total * count) - from]]
   }))
 }
 
@@ -440,7 +447,7 @@ const claimCell = 0.5
 const routeGap = 0.3
 const claimReach = routeGap + Math.SQRT2 * claimCell
 // The runtime's poses are read every half metre along a route, more often where its heading turns by more than 1°
-// in that, and in 283 even steps of time through each turn: as the heading eases through half a circle, the most it
+// in that (stations), and in 283 even steps of time through each turn: as the heading eases through half a circle, the most it
 // turns in a step is π²/566, just under 1°. Between two poses a rotating plan sweeps past both near its corners, by
 // its half-breadth over the cosine of its corner's angle times half the step: under 2 cm for a rowed gondola, under
 // 4 cm for the longest vessels. The poses across the channel come first, as they fail soonest.
@@ -459,14 +466,18 @@ const shippedPoint = point => toLocal(toLngLat(point).map(value => +value.toFixe
 
 const plans = new Map()
 /**
- * The plan of a boat under way as the runtime draws it (src/boat-forms.js), as [astern, ahead, starboard, port], each
- * in metres from its centre and to port positive: the rectangle of its length and beam, and every part of it lower than
- * a quay in both poses of the stroke, its sails furled or set, so that a stem or rudder beyond the hull's length counts,
- * and a rower's oar is swept from the catch to the end of the push. Each triangle is cut at the quay's height, so a
- * part that rises through it, such as a bowsprit, counts along all its length below. @param {any} form
+ * The plan of a boat as the runtime draws it (src/boat-forms.js), as [astern, ahead, starboard, port], each in metres
+ * from its centre and to port positive: the rectangle of its length and beam, and every part of it lower than a height.
+ * Under way it is drawn with its crew in both poses of the stroke and its sails furled or set, so that a rower's oar is
+ * swept from the catch to the end of the push; moored, as it lies. Each triangle is cut at the height, so a part that
+ * rises through it, such as a bowsprit, counts along all its length below. A boat's plan lower than a quay keeps it off
+ * the banks; its whole plan, at any height, keeps it out of the buildings.
+ * @param {any} form @param {boolean} underWay @param {number} height
  */
-function underWayPlan(form) {
-  if (plans.has(form)) return plans.get(form)
+function drawnPlan(form, underWay, height) {
+  if (!plans.has(form)) plans.set(form, new Map())
+  const key = underWay + '/' + height
+  if (plans.get(form).has(key)) return plans.get(form).get(key)
   const plan = [-form.lengthM / 2, form.lengthM / 2, -form.beamM / 2, form.beamM / 2]
   const add = (x, y) => {
     plan[0] = Math.min(plan[0], x)
@@ -474,12 +485,27 @@ function underWayPlan(form) {
     plan[2] = Math.min(plan[2], y)
     plan[3] = Math.max(plan[3], y)
   }
-  for (const sails of ['furled', 'set']) {
-    const { positions, stroke } = boatTriangles(form, { underWay: true, sails })
-    for (const corners of [positions, stroke]) lowParts(corners, quayHeight, add)
+  for (const sails of underWay ? ['furled', 'set'] : ['furled']) {
+    const { positions, stroke } = boatTriangles(form, { underWay, sails })
+    for (const corners of [positions, stroke]) lowParts(corners, height, add)
   }
-  plans.set(form, plan)
+  plans.get(form).set(key, plan)
   return plan
+}
+
+/** A boat under way's plan lower than a quay. @param {any} form */
+const underWayPlan = form => drawnPlan(form, true, quayHeight)
+
+/**
+ * A plan's rectangle about a boat at a point and bearing, grown all round, its centre ahead of the boat's and to port.
+ * @param {number[]} point @param {number} bearing @param {number[]} plan @param {number} [grow]
+ */
+function planAt([x, y], bearing, [astern, ahead, starboard, port], grow = 0) {
+  const [ux, uy] = [Math.sin(bearing * radians), Math.cos(bearing * radians)]
+  const [s, t] = [(astern + ahead) / 2, (starboard + port) / 2]
+  return {
+    x: x + ux * s - uy * t, y: y + uy * s + ux * t, bearing, length: ahead - astern + 2 * grow, beam: port - starboard + 2 * grow,
+  }
 }
 
 /**
@@ -581,8 +607,8 @@ export function routeBoats(record, context, boats) {
  * @param {number} [slack] How much larger all round the walk reads the hull.
  */
 function routeBoat(form, boat, context, fleet, claims, slack = walkSlack) {
-  const { water, blocked, bridges = () => false, buildings = () => false, exact = water, deep = water, depth = () => Infinity,
-    yard = () => false, zone = () => true } = context
+  const { water, blocked, bridges = () => false, buildings = noBuildings, exact = water, deep = water, depth = () => Infinity,
+    exactDepth = depth, yard = () => false, zone = () => true } = context
   const { length, beam } = boat
   const keel = keeled.includes(form.hull)
   // A boat keeps to water at least as deep as it draws at the working level; where the record gives no draught, it is
@@ -591,37 +617,37 @@ function routeBoat(form, boat, context, fleet, claims, slack = walkSlack) {
   // Gondolas and sandoli pass under the city's bridges all day; a boat with masts or funnels stops before one, as does
   // any boat running straight across open water. No boat passes through a building, though one may stand by a bridge.
   const underBridges = boat.water !== 'open' && !form.masts?.length && !form.funnels?.length
-  const passable = (x, y) => !(blocked(x, y) && !(underBridges && bridges(x, y) && !buildings(x, y))) && !yard(x, y) &&
+  const passable = (x, y) => !buildings.at(x, y) && !(blocked(x, y) && !(underBridges && bridges(x, y))) && !yard(x, y) &&
     (!keel || deep(x, y)) && depth(x, y) >= draught && zone(x, y)
   const free = (x, y) => water(x, y) && passable(x, y)
   // The raster finds the banks. A plan is read on the water polygons, as for placement, and the boat's centre must lie
   // on the raster, which ends at the model's edge. Under way it keeps clear of the water claimed by the routes before it.
-  const holds = ([x, y], plan, allowed) => water(x, y) && fleet.clear(plan) &&
+  // Its whole plan, at any height, meets no building, read polygon by polygon.
+  const holds = ([x, y], plan, allowed, whole) => water(x, y) && fleet.clear(plan) && !buildings.meets(whole) &&
     everyPoint([plan.x, plan.y], plan.bearing, plan.length, plan.beam, (px, py) => allowed(px, py) && exact(px, py))
   const unclaimed = (x, y) => passable(x, y) && !claims.has(x, y)
   // The boat under way, oars and all, about a centre ahead of its own and to port, grown all round. It travels its
   // route both ways, its oars on the other side of the route each way, so where its plan is lopsided both are read.
-  const [astern, bow, starboard, port] = underWayPlan(form)
-  const plan = ([x, y], bearing, grow) => {
-    const [ux, uy] = [Math.sin(bearing * radians), Math.cos(bearing * radians)]
-    const [s, t] = [(astern + bow) / 2, (starboard + port) / 2]
-    return {
-      x: x + ux * s - uy * t, y: y + uy * s + ux * t, bearing, length: bow - astern + 2 * grow, beam: port - starboard + 2 * grow,
-    }
-  }
+  const lowPlan = underWayPlan(form)
+  const whole = drawnPlan(form, true, Infinity)
+  const [astern, bow, starboard, port] = lowPlan
   const ways = astern === -bow && starboard === -port ? [0] : [0, 180]
   // Each pose the runtime gives the boat is read all round its outline as well, every tenth of a metre, so that no
-  // corner of a bank slips between the points of the half-metre grid.
+  // corner of a bank slips between the points of the half-metre grid; and on the depth of the water polygons.
+  const sounded = (x, y) => unclaimed(x, y) && exactDepth(x, y) >= draught
   const posed = ([x, y, bearing]) => {
-    const at = plan([x, y], bearing, 0)
-    return everyEdgePoint([at.x, at.y], bearing, at.length, at.beam, (px, py) => unclaimed(px, py) && exact(px, py)) &&
-      holds([x, y], at, unclaimed)
+    const at = planAt([x, y], bearing, lowPlan)
+    return everyEdgePoint([at.x, at.y], bearing, at.length, at.beam, (px, py) => sounded(px, py) && exact(px, py)) &&
+      holds([x, y], at, sounded, planAt([x, y], bearing, whole))
   }
   // The route is walked with the boat a little larger all round, so that the runtime's poses, which look along a chord
   // over the boat's length rather than along each segment, keep clear as well; and as the box about its centre that
   // holds its plan either way, which the runtime's poses are then read against both ways.
-  const [reach, breadth] = [Math.max(-astern, bow) + slack, Math.max(-starboard, port) + slack]
-  const fits = ([x, y], bearing) => holds([x, y], { x, y, bearing, length: 2 * reach, beam: 2 * breadth }, unclaimed)
+  const box = ([astern, ahead, starboard, port]) =>
+    [Math.max(-astern, ahead) + slack, Math.max(-starboard, port) + slack].map(half => 2 * half)
+  const [[reach, breadth], [wholeReach, wholeBreadth]] = [box(lowPlan), box(whole)]
+  const fits = ([x, y], bearing) => holds([x, y], { x, y, bearing, length: reach, beam: breadth }, unclaimed,
+    { x, y, bearing, length: wholeReach, beam: wholeBreadth })
   const turns = (point, heading) => turnings.every(turn => fits(point, heading + turn))
   // At a vertex the hull swings from the heading of one segment to that of the next, read every 5° or less.
   const swings = (point, from, to) => {
@@ -833,8 +859,10 @@ function routeBoat(form, boat, context, fleet, claims, slack = walkSlack) {
   // How far the centre may move sideways at each vertex, clear of the land and the placed boats: the most the hull may
   // grow on both sides, in steps of 0.1 m, and still fit at the vertex at the heading of each segment meeting there,
   // and all along both segments, so that the lesser clearM of a segment's ends holds anywhere along it.
-  const roomy = (point, bearing, width, extent = length) =>
-    holds(point, { x: point[0], y: point[1], bearing, length: extent, beam: width }, passable)
+  const roomy = (point, bearing, width, extent = length) => {
+    const rectangle = { x: point[0], y: point[1], bearing, length: extent, beam: width }
+    return holds(point, rectangle, passable, rectangle)
+  }
   const room = test => {
     let [low, high] = [0, widestClear * 10]
     while (low < high) {
@@ -857,7 +885,7 @@ function routeBoat(form, boat, context, fleet, claims, slack = walkSlack) {
     return [...point, Math.min(room(width => headings.every(heading => roomy(point, heading, width))), ...sides)]
   })
   // The route's water, and the boat's own place, are its own.
-  for (const [x, y, bearing] of [[...start, boat.bearing], ...poses]) claims.claim(plan([x, y], bearing, 0))
+  for (const [x, y, bearing] of [[...start, boat.bearing], ...poses]) claims.claim(planAt([x, y], bearing, lowPlan))
   return route
 }
 
@@ -872,18 +900,24 @@ function spaced(from, to) {
   return Array.from({ length: n + 1 }, (_, k) => from + (to - from) * k / n)
 }
 
-/** Distances along a route from one to another, both included, no more than half a metre and 1° of heading apart. */
-function stations(route, from, to) {
-  const distances = []
-  for (const distance of spaced(from, to)) {
-    const last = distances.at(-1)
-    if (last !== undefined) {
-      const turn = Math.abs(((routeHeading(route, distance) - routeHeading(route, last)) / radians % 360 + 540) % 360 - 180)
-      const n = Math.ceil(turn / headingStep)
-      for (let i = 1; i < n; i++) distances.push(last + (distance - last) * i / n)
-    }
-    distances.push(distance)
+/**
+ * Distances along a route from one to another, both included, no more than half a metre and 1° of heading apart. The
+ * heading looks along a chord whose ends run along the route, so between the distances where an end passes a vertex
+ * the chord's ends move along straight segments and its heading turns one way only. The route is cut at those
+ * distances, and each piece halved until its ends lie close enough: within a piece no heading lies outside its ends'.
+ * @param {import('../src/boat-motion.js').BoatRoute} route @param {number} from @param {number} to
+ */
+export function stations(route, from, to) {
+  const turn = (a, b) => Math.abs(((routeHeading(route, b) - routeHeading(route, a)) / radians % 360 + 540) % 360 - 180)
+  const distances = [from]
+  const halve = (a, b) => {
+    if (b - a <= poseStep && turn(a, b) <= headingStep) return distances.push(b)
+    halve(a, (a + b) / 2)
+    halve((a + b) / 2, b)
   }
+  const cuts = route.along.flatMap(at => [at - route.window, at + route.window]).filter(at => at > from && at < to)
+  const ends = [from, ...[...new Set(cuts)].sort((a, b) => a - b), to]
+  for (let k = 1; k < ends.length; k++) halve(ends[k - 1], ends[k])
   return distances
 }
 
@@ -1274,8 +1308,8 @@ function closedYard(id, bounds) {
   return (/** @type {number} */ x, /** @type {number} */ y) => yard.at(x, y) === 1
 }
 
-/** The water, banks and areas of a block-group edition. Its dated buildings are kept clear, among them the
- * crossing on boats at Rialto. @param {string} id */
+/** The water, banks and areas of a block-group edition, with the depth of its water, on the raster for the routes' search
+ * and polygon by polygon for each pose they keep. Its dated buildings are kept clear (drawnBuildings). @param {string} id */
 export function earlyEditionContext(id) {
   const { bounds, water, blocked, areaAt, nearestArea } = cityFrame()
   const surfaces = earlySurfaces(id)
@@ -1286,10 +1320,6 @@ export function earlyEditionContext(id) {
     water.fill(rings, wet ? shallow ? 2 : 1 : 0)
     depth.fill(rings, wet ? Math.max(1, Math.min(255, Math.round(metres * 100))) : 0)
   }
-  for (const { properties, geometry } of earlySiteFeatures(id).features) {
-    if (properties.kind !== 'building') continue
-    for (const polygon of polygonsOf(geometry)) blocked.fill(polygon.map(ring => ring.map(toLocal)), 1)
-  }
   return {
     water: (x, y) => water.at(x, y) > 0,
     deep: (x, y) => water.at(x, y) === 1,
@@ -1298,7 +1328,9 @@ export function earlyEditionContext(id) {
       for (let i = -1; i <= 1; i++) for (let j = -1; j <= 1; j++) least = Math.min(least, depth.at(x + i, y + j) || 255)
       return least / 100
     },
+    exactDepth: waterDepth(id),
     blocked: (x, y) => blocked.at(x, y) === 1,
+    buildings: buildingIndex(drawnBuildings(id)),
     yard: closedYard(id, bounds),
     areaAt, nearestArea,
     shores: surfaces.flatMap(({ rings }) => rings),
@@ -1307,16 +1339,29 @@ export function earlyEditionContext(id) {
 }
 
 /**
- * The buildings a city edition draws, from the tiles the map draws them from (public/city/tiles, layer buildings, at
- * zoom 16): the walls that stand in the edition, its slot between their first and last, and rise from lower than a
- * quay above the water. Among them stand the landing stages' shelters and the buildings over the water, so no boat may
- * lie in one. The test is exact, polygon by polygon, behind a 1 m raster of the cells a building comes near.
- * @param {string} id
+ * The buildings an edition draws, as polygons of local metres with their boxes. A city edition's come from the tiles
+ * the map draws them from (public/city/tiles, layer buildings, at zoom 16): the walls that stand in the edition, its slot
+ * between their first and last, and rise from lower than a quay above the water. Among them stand the landing stages'
+ * shelters and the buildings over the water. A block-group edition's are its dated sites' buildings, among them the
+ * crossing on boats at Rialto. No boat may meet one. @param {string} id
+ * @returns {{rings: number[][][], box: number[]}[]}
  */
 export function drawnBuildings(id) {
+  const buildings = []
+  const add = rings => {
+    const points = rings.flat()
+    const xs = points.map(([x]) => x)
+    const ys = points.map(([, y]) => y)
+    buildings.push({ rings, box: [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)] })
+  }
+  if (earlyEditions.includes(id)) {
+    for (const { properties, geometry } of earlySiteFeatures(id).features) {
+      if (properties.kind === 'building') for (const polygon of polygonsOf(geometry)) add(polygon.map(ring => ring.map(toLocal)))
+    }
+    return buildings
+  }
   const slot = editionSlot(id)
   const folder = join(root, 'public/city/tiles/16')
-  const buildings = []
   for (const column of readdirSync(folder)) {
     for (const name of readdirSync(join(folder, column))) {
       const layer = readTile(join(folder, column, name))?.layers.buildings
@@ -1324,34 +1369,78 @@ export function drawnBuildings(id) {
         const feature = layer.feature(i)
         const { tier, first, last, base = 0 } = feature.properties
         if (tier !== 'wall' || first > slot || last < slot || base >= quayHeight) continue
-        const rings = feature.loadGeometry()
-          .map(ring => ring.map(({ x, y }) => toLocal(fromTile(x, y, Number(column), parseInt(name), 16))))
-        const points = rings.flat()
-        const xs = points.map(([x]) => x)
-        const ys = points.map(([, y]) => y)
-        buildings.push({ rings, box: [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)] })
+        const [tx, ty] = [Number(column), parseInt(name)]
+        add(feature.loadGeometry().map(ring => ring.map(({ x, y }) => toLocal(fromTile(x, y, tx, ty, 16)))))
       }
     }
   }
-  if (!buildings.length) return () => false
-  const near = new Grid([Math.min(...buildings.map(({ box }) => box[0])) - 2, Math.min(...buildings.map(({ box }) => box[1])) - 2,
-    Math.max(...buildings.map(({ box }) => box[2])) + 2, Math.max(...buildings.map(({ box }) => box[3])) + 2])
+  return buildings
+}
+
+/**
+ * Buildings filed by the 25 m cells their boxes meet, each read exactly: whether a point lies in one, and whether a
+ * rectangle {x, y, bearing, length, beam} meets one, its sides crossing an edge or either holding a point of the other.
+ * @param {{rings: number[][][], box: number[]}[]} buildings
+ */
+export function buildingIndex(buildings) {
   const cells = new Map()
-  const cell = (/** @type {number} */ x, /** @type {number} */ y) => Math.floor(x / 25) + ',' + Math.floor(y / 25)
+  const key = (/** @type {number} */ i, /** @type {number} */ j) => (i + 32768) * 65536 + j + 32768
   for (const building of buildings) {
-    near.fill(building.rings, 1)
-    for (const ring of building.rings) for (let k = 1; k < ring.length; k++) mark(near, ring[k - 1], ring[k], 1)
     const [x0, y0, x1, y1] = building.box
     for (let i = Math.floor(x0 / 25); i <= Math.floor(x1 / 25); i++) {
       for (let j = Math.floor(y0 / 25); j <= Math.floor(y1 / 25); j++) {
-        const key = i + ',' + j
-        if (!cells.has(key)) cells.set(key, [])
-        cells.get(key).push(building)
+        if (!cells.has(key(i, j))) cells.set(key(i, j), [])
+        cells.get(key(i, j)).push(building)
       }
     }
   }
-  return (/** @type {number} */ x, /** @type {number} */ y) => near.at(x, y) === 1 && (cells.get(cell(x, y)) ?? [])
-    .some(({ rings, box }) => x >= box[0] && x <= box[2] && y >= box[1] && y <= box[3] && inside([x, y], rings))
+  return {
+    at: (/** @type {number} */ x, /** @type {number} */ y) => (cells.get(key(Math.floor(x / 25), Math.floor(y / 25))) ?? [])
+      .some(({ rings, box }) => x >= box[0] && x <= box[2] && y >= box[1] && y <= box[3] && inside([x, y], rings)),
+    meets: ({ x, y, bearing, length, beam }) => {
+      const [ux, uy] = [Math.sin(bearing * radians), Math.cos(bearing * radians)]
+      const corners = [[1, 1], [1, -1], [-1, -1], [-1, 1]]
+        .map(([s, t]) => [x + (ux * s * length + uy * t * beam) / 2, y + (uy * s * length - ux * t * beam) / 2])
+      const xs = corners.map(([cx]) => cx)
+      const ys = corners.map(([, cy]) => cy)
+      const [x0, y0, x1, y1] = [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)]
+      const within = ([px, py]) => Math.abs((px - x) * ux + (py - y) * uy) <= length / 2 &&
+        Math.abs((px - x) * uy - (py - y) * ux) <= beam / 2
+      const seen = new Set()
+      for (let i = Math.floor(x0 / 25); i <= Math.floor(x1 / 25); i++) {
+        for (let j = Math.floor(y0 / 25); j <= Math.floor(y1 / 25); j++) {
+          for (const building of cells.get(key(i, j)) ?? []) {
+            if (seen.has(building)) continue
+            seen.add(building)
+            const { rings, box } = building
+            if (box[0] > x1 || box[2] < x0 || box[1] > y1 || box[3] < y0) continue
+            if (corners.some(corner => inside(corner, rings))) return true
+            for (const ring of rings) {
+              for (let k = 0; k < ring.length; k++) {
+                if (within(ring[k])) return true
+                const next = ring[(k + 1) % ring.length]
+                if (corners.some((corner, c) => crosses(corner, corners[(c + 1) % 4], ring[k], next))) return true
+              }
+            }
+          }
+        }
+      }
+      return false
+    },
+  }
+}
+
+/** No buildings, for water that has none. */
+const noBuildings = buildingIndex([])
+
+/** Whether two segments meet, touching included. */
+function crosses(a, b, c, d) {
+  const side = (p, q, r) => Math.sign((q[0] - p[0]) * (r[1] - p[1]) - (q[1] - p[1]) * (r[0] - p[0]))
+  const [d1, d2, d3, d4] = [side(a, b, c), side(a, b, d), side(c, d, a), side(c, d, b)]
+  if (d1 * d2 > 0 || d3 * d4 > 0) return false
+  // Collinear segments meet only where their extents overlap.
+  return d1 || d2 || d3 || d4 || Math.max(a[0], b[0]) >= Math.min(c[0], d[0]) && Math.max(c[0], d[0]) >= Math.min(a[0], b[0]) &&
+    Math.max(a[1], b[1]) >= Math.min(c[1], d[1]) && Math.max(c[1], d[1]) >= Math.min(a[1], b[1])
 }
 
 /** The water, banks, bridges, piers and areas of a city edition. @param {string} id */
@@ -1403,11 +1492,10 @@ export function editionContext(id) {
   for (const { polygons, water: wet } of datedGround(id)) {
     for (const polygon of polygons) water.fill(polygon.map(ring => ring.map(toLocal)), wet ? 1 : 0)
   }
-  const building = drawnBuildings(id)
   return {
     water: (x, y) => water.at(x, y) === 1,
-    blocked: (x, y) => blocked.at(x, y) === 1 || building(x, y),
-    buildings: building,
+    blocked: (x, y) => blocked.at(x, y) === 1,
+    buildings: buildingIndex(drawnBuildings(id)),
     bridges: (x, y) => bridges.at(x, y) === 1,
     yard: closedYard(id, bounds),
     areaAt, nearestArea,

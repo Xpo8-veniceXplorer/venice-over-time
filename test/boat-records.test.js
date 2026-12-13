@@ -30,7 +30,8 @@ function checkGrade(record, graded, where) {
 
 /**
  * A zone of water a record keeps some types under way to: the types, each its own and under way; a name; and an area, a
- * closed ring of [lng, lat] inside the model that does not cross itself.
+ * closed ring of [lng, lat] inside the model that does not cross itself and encloses some water: a ring of no area
+ * would keep every boat of its types out.
  */
 function checkZone(record, { types, name, area, ...rest }, where) {
   assert.deepEqual(Object.keys(rest), [], where + ': unknown keys')
@@ -45,6 +46,10 @@ function checkZone(record, { types, name, area, ...rest }, where) {
     assert.ok(point.length === 2 && lng > west && lng < east && lat > south && lat < north, where + ': ' + point)
   }
   assert.deepEqual(area.at(-1), area[0], where + ': area is not closed')
+  // Its area in square metres, by the shoelace formula on metres east and north of its first corner.
+  const metres = area.map(([lng, lat]) => [(lng - area[0][0]) * 78050, (lat - area[0][1]) * 111195])
+  const enclosed = Math.abs(metres.slice(1).reduce((sum, [x, y], i) => sum + metres[i][0] * y - x * metres[i][1], 0)) / 2
+  assert.ok(enclosed >= 1, `${where}: area encloses ${enclosed.toFixed(2)} m²`)
   const cross = (a, b, c) => (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0])
   for (let i = 1; i < area.length; i++) {
     for (let j = i + 2; j < area.length; j++) {
@@ -142,6 +147,14 @@ test('every vessel type has a drawable form, a supported date range and graded a
       }
     }
   }
+})
+
+test('a zone whose area encloses nothing is refused', () => {
+  const { record } = records.find(({ record }) => record.underWay?.zones?.length)
+  const zone = record.underWay.zones[0]
+  const [a, b] = zone.area
+  assert.throws(() => checkZone(record, { ...zone, area: [a, b, a] }, 'flat'), /area needs a ring/)
+  assert.throws(() => checkZone(record, { ...zone, area: [a, b, [2 * b[0] - a[0], 2 * b[1] - a[1]], a] }, 'flat'), /encloses 0/)
 })
 
 test('mooring densities, boats under way and placed vessels refer to the edition’s own types', () => {

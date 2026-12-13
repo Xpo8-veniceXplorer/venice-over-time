@@ -1,9 +1,11 @@
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import test from 'node:test'
-import { boatRecordPath, footprint, movesUnderWay, placeBoats, routeBoats, toLngLat, waterClass } from '../scripts/boats.mjs'
+import {
+  boatRecordPath, buildingIndex, footprint, movesUnderWay, placeBoats, routeBoats, stations, toLngLat, waterClass,
+} from '../scripts/boats.mjs'
 import { boatTriangles } from '../src/boat-forms.js'
-import { boatPose, boatRoute } from '../src/boat-motion.js'
+import { boatPose, boatRoute, routeHeading } from '../src/boat-motion.js'
 
 // A rio 10 m wide running east for 200 m, crossed by a bridge at 100–104 m, opens into a basin 400 m across.
 const rio = (x, y) => x >= 0 && x <= 200 && y >= 0 && y <= 10
@@ -263,18 +265,64 @@ test('a gondola passes under a bridge, while a masted boat stops before it with 
   assert.ok(routes.t.at(-1)[0] > 180, 'the masted boat stops well short of the bridge, at ' + routes.t.at(-1)[0].toFixed(1))
 })
 
+/** A building as a rectangle of local metres, [west, south, east, north]: its polygon, and the same as a boat-like box. */
+function block([x0, y0, x1, y1]) {
+  return {
+    polygon: { rings: [[[x0, y0], [x1, y0], [x1, y1], [x0, y1], [x0, y0]]], box: [x0, y0, x1, y1] },
+    rectangle: { x: (x0 + x1) / 2, y: (y0 + y1) / 2, bearing: 90, length: x1 - x0, beam: y1 - y0 },
+  }
+}
+
 test('a gondola passes under bridges, but never through a building that stands on the water by one', () => {
   // A rio 20 m wide between two basins, crossed by a bridge at 200–204 m, with a building over its southern 12 m there.
   const water = (x, y) => x >= -100 && x <= 400 && ((y >= 0 && y <= 20) || ((x < 0 || x > 300) && y >= -50 && y <= 70))
   const bridges = (x, y) => x >= 200 && x <= 204 && y >= -1 && y <= 21
-  const buildings = (x, y) => x >= 200 && x <= 204 && y >= -1 && y <= 12
-  const world = { water, blocked: (x, y) => bridges(x, y) || buildings(x, y), bridges, buildings }
+  const building = block([200, -1, 204, 12])
+  const world = { water, blocked: bridges, bridges, buildings: buildingIndex([building.polygon]) }
   const gondola = vessel('g', 'gondola', 100, 10, 90)
   const route = routeBoats(fleetRecord, world, [gondola]).routes.g
   assert.ok(route, 'the gondola has no route')
   for (const pose of poses(gondola, route, 0.25)) {
-    for (const [x, y] of footprint([pose.x, pose.y], pose.bearing, pose.length, pose.beam)) {
-      assert.ok(!buildings(x, y), `the gondola runs into the building at ${x.toFixed(1)}, ${y.toFixed(1)}`)
+    assert.ok(separated(pose, building.rectangle), 'the gondola runs into the building')
+  }
+})
+
+test('a boat keeps clear of a building that lies between the points its outline is read at', () => {
+  // A post 0.2 m square under the galley's place, between the half-metre points of its footprint.
+  const post = block([405.15, 0.15, 405.35, 0.35])
+  const withPost = { ...context, buildings: buildingIndex([post.polygon]) }
+  const { boats } = placeBoats({ ...record, moored: undefined, underWay: undefined }, withPost)
+  const galley = boats.find(({ id }) => id === '1500-galley')
+  assert.ok(galley.nudgedM > 0, 'the galley lies over the post')
+  assert.ok(separated(galley, post.rectangle), 'the galley meets the post')
+  // And a gondola under way across open water stops short of such a post on its line.
+  const water = (x, y) => x >= -400 && x <= 400 && y >= -200 && y <= 200
+  const onLine = block([100.15, 0.05, 100.35, 0.25])
+  const gondola = vessel('s', 'gondola', 0, 0, 90, 'under-way', 'open')
+  const world = { water, blocked: () => false, buildings: buildingIndex([onLine.polygon]) }
+  const { routes } = routeBoats(fleetRecord, world, [gondola])
+  assert.ok(routes.s, 'the gondola has no route')
+  for (const pose of poses(gondola, routes.s, 0.25)) {
+    assert.ok(separated(pose, onLine.rectangle), 'the gondola runs into the post')
+  }
+})
+
+test('a route is read no more than half a metre and 1° of heading apart, however its chord turns', () => {
+  // A zigzag of short legs, whose chord over the boat's length turns unevenly between its vertices.
+  const path = [[0, 0], [20, 0], [24, 6], [30, 6], [33, 1], [60, 1], [61, 20], [90, 22]]
+  const route = boatRoute(path, path.map(() => 0), { length: 11, speed: 1, start: path[0], heading: 0 })
+  const distances = stations(route, 0, route.total)
+  assert.equal(distances[0], 0)
+  assert.equal(distances.at(-1), route.total)
+  for (let k = 1; k < distances.length; k++) {
+    const [a, b] = [distances[k - 1], distances[k]]
+    assert.ok(b > a && b - a <= 0.5 + 1e-9, `stations ${a} and ${b}`)
+    // Within each step the heading turns one way: checked finely, it never strays more than 1° from where it started.
+    const start = routeHeading(route, a)
+    for (let t = 0; t <= 1; t += 0.05) {
+      const heading = routeHeading(route, a + (b - a) * t)
+      const turn = Math.abs(Math.atan2(Math.sin(heading - start), Math.cos(heading - start)))
+      assert.ok(turn <= Math.PI / 180 + 1e-9, `the heading turns ${(turn * 180 / Math.PI).toFixed(2)}° between ${a} and ${b}`)
     }
   }
 })
@@ -309,6 +357,25 @@ test('a boat under way keeps to water at least as deep as it draws, 0.3 of its f
   const ahead = route => Math.max(...route.map(([x]) => x))
   assert.ok(ahead(routes.c) + 6 + 1.5 <= 100, 'the cargo boat runs onto the flat, to ' + ahead(routes.c).toFixed(1))
   assert.ok(ahead(routes.b) > 200, 'the barca does not cross the flat')
+})
+
+test('each pose keeps to water deep enough on the polygons, whatever the raster the route is searched on reads', () => {
+  // The raster reads the water deep throughout, but the polygons hold a flat 15 cm deep from 100 m to 200 m east.
+  const types = { cargo: { form: { ...drawn, hull: 'flat', lengthM: 12, beamM: 3, freeboardM: 0.6, speedKmh: 3 } } }
+  const water = (x, y) => x >= -400 && x <= 400 && y >= -200 && y <= 200
+  const exactDepth = x => x >= 100 && x <= 200 ? 0.15 : 3
+  const boat = { id: 'c', type: 'cargo', x: 0, y: 0, bearing: 90, rule: 'under-way', water: 'open', area: 'castello', nudgedM: 0,
+    length: 12, beam: 3 }
+  const { routes } = routeBoats({ types }, { water, depth: () => 3, exactDepth, blocked: () => false }, [boat])
+  // Turning at its end, the boat sweeps a circle as wide as its corners reach.
+  assert.ok(Math.max(...routes.c.map(([x]) => x)) + Math.hypot(6, 1.5) <= 100, 'the cargo boat runs onto the flat')
+})
+
+test('quotas add up to the target even where the mix’s shares add up to a little less than 1', () => {
+  const open = { ...network, water: (x, y) => through(x, y) || basins(x, y), shores: network.shores.slice(2) }
+  const short = { ...rii, underWay: { ...rii.underWay, rio: { count: [1, 100, 200], mix: { gondola: 0.495, topo: 0.495 } } } }
+  const { rioTypes } = placeBoats(short, open).stats.underWay
+  assert.deepEqual(Object.values(rioTypes).map(([, quota]) => quota), [50, 50])
 })
 
 test('a type the record gives a zone is placed under way only in it, and keeps its whole route and turns there', () => {

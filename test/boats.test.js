@@ -16,14 +16,15 @@ const recorded = readdirSync(new URL('../research/data/boats/', import.meta.url)
 const editions = boatEditions.filter(id => recorded.includes(id))
 
 /**
- * A boat under way as the runtime draws it (src/boats.js), its sails set on open water and furled elsewhere: every part
- * lower than a quay, 2 m above the water, in both poses of the stroke, as [astern, ahead, starboard, port] in metres
- * from its centre and to port, so that the oars are swept from the catch to the end of the push. Each triangle is cut
- * at 2 m, so a part rising through it, such as a bowsprit, counts along all its length below.
- * @param {any} form @param {'' | 'rio' | 'canal' | 'open'} water
+ * A boat as the runtime draws it (src/boats.js): under way with its crew, its sails set on open water and furled
+ * elsewhere, or moored, as it lies; every part lower than a height in both poses of the stroke, as [astern, ahead,
+ * starboard, port] in metres from its centre and to port, so that the oars are swept from the catch to the end of the
+ * push. Each triangle is cut at the height, so a part rising through it, such as a bowsprit, counts along all its
+ * length below. Lower than a quay, 2 m, the plan keeps to the water; at any height, out of the buildings.
+ * @param {any} form @param {'' | 'rio' | 'canal' | 'open'} water @param {boolean} [underWay] @param {number} [height]
  */
-function underWayPlan(form, water) {
-  const { positions, stroke } = boatTriangles(form, { underWay: true, sails: water === 'open' ? 'set' : 'furled' })
+function drawnPlan(form, water, underWay = true, height = 2) {
+  const { positions, stroke } = boatTriangles(form, { underWay, sails: underWay && water === 'open' ? 'set' : 'furled' })
   const plan = [Infinity, -Infinity, Infinity, -Infinity]
   const add = (x, y) => {
     plan[0] = Math.min(plan[0], x)
@@ -35,15 +36,61 @@ function underWayPlan(form, water) {
     for (let i = 0; i < corners.length; i += 9) {
       for (let k = 0; k < 3; k++) {
         const [a, b] = [i + 3 * k, i + 3 * ((k + 1) % 3)]
-        if (corners[a + 2] < 2) add(corners[a], corners[a + 1])
-        if ((corners[a + 2] < 2) !== (corners[b + 2] < 2)) {
-          const t = (2 - corners[a + 2]) / (corners[b + 2] - corners[a + 2])
+        if (corners[a + 2] < height) add(corners[a], corners[a + 1])
+        if ((corners[a + 2] < height) !== (corners[b + 2] < height)) {
+          const t = (height - corners[a + 2]) / (corners[b + 2] - corners[a + 2])
           add(corners[a] + (corners[b] - corners[a]) * t, corners[a + 1] + (corners[b + 1] - corners[a + 1]) * t)
         }
       }
     }
   }
   return plan
+}
+
+/**
+ * An edition's buildings filed by 50 m cells, and whether a rectangle {x, y, heading, length, beam}, its heading
+ * anticlockwise from east, meets one: a corner of either inside the other, or a side of each crossing. @param {string} id
+ */
+function buildingsMet(id) {
+  const cells = new Map()
+  for (const building of drawnBuildings(id)) {
+    const [x0, y0, x1, y1] = building.box
+    for (let i = Math.floor(x0 / 50); i <= Math.floor(x1 / 50); i++) {
+      for (let j = Math.floor(y0 / 50); j <= Math.floor(y1 / 50); j++) {
+        if (!cells.has(i + ',' + j)) cells.set(i + ',' + j, new Set())
+        cells.get(i + ',' + j).add(building)
+      }
+    }
+  }
+  const crossing = (a, b, c, d) => {
+    const side = (p, q, r) => (q[0] - p[0]) * (r[1] - p[1]) - (q[1] - p[1]) * (r[0] - p[0])
+    return side(a, b, c) * side(a, b, d) <= 0 && side(c, d, a) * side(c, d, b) <= 0
+  }
+  return ({ x, y, heading, length, beam }) => {
+    const [ax, ay, cx, cy] = [Math.cos(heading), Math.sin(heading), -Math.sin(heading), Math.cos(heading)]
+    const corners = [[1, 1], [1, -1], [-1, -1], [-1, 1]]
+      .map(([s, t]) => [x + (ax * s * length + cx * t * beam) / 2, y + (ay * s * length + cy * t * beam) / 2])
+    const inRectangle = ([px, py]) => Math.abs((px - x) * ax + (py - y) * ay) <= length / 2 &&
+      Math.abs((px - x) * cx + (py - y) * cy) <= beam / 2
+    const reach = Math.hypot(length, beam) / 2
+    const near = new Set()
+    for (let i = Math.floor((x - reach) / 50); i <= Math.floor((x + reach) / 50); i++) {
+      for (let j = Math.floor((y - reach) / 50); j <= Math.floor((y + reach) / 50); j++) {
+        for (const building of cells.get(i + ',' + j) ?? []) near.add(building)
+      }
+    }
+    for (const { rings } of near) {
+      if (corners.some(corner => rings.filter(ring => insideRing(corner, ring)).length % 2)) return true
+      for (const ring of rings) {
+        for (let k = 0; k < ring.length; k++) {
+          if (inRectangle(ring[k])) return true
+          const previous = ring[(k + ring.length - 1) % ring.length]
+          if (corners.some((corner, c) => crossing(corner, corners[(c + 1) % 4], previous, ring[k]))) return true
+        }
+      }
+    }
+    return false
+  }
 }
 
 /** A boat's plan at a pose, as a rectangle about its own centre, with the heading anticlockwise from east. */
@@ -82,24 +129,31 @@ for (const id of editions) {
     const record = JSON.parse(readFileSync(boatRecordPath(id), 'utf8'))
     const { boats } = JSON.parse(readFileSync(boatOutputPath(id), 'utf8'))
     const water = waterTest(id)
-    const building = drawnBuildings(id)
+    const meetsBuilding = buildingsMet(id)
+    const plans = new Map()
     const ids = new Set()
     for (const row of boats) {
       const boat = boatPlacement(row)
       assert.ok(!ids.has(boat.id), boat.id + ' is listed twice')
       ids.add(boat.id)
-      const { lengthM, beamM } = record.types[boat.type].form
-      for (const [x, y] of footprint(toLocal(boat.coordinate), boat.bearing, lengthM, beamM)) {
+      const { form } = record.types[boat.type]
+      for (const [x, y] of footprint(toLocal(boat.coordinate), boat.bearing, form.lengthM, form.beamM)) {
         assert.ok(water(x, y), `${boat.id} (${boat.type}) lies on land: re-run node scripts/boats.mjs ${id}`)
-        assert.ok(!building(x, y), `${boat.id} (${boat.type}) lies in a building: re-run node scripts/boats.mjs ${id}`)
       }
+      // The boat as it is drawn where it lies, at any height, meets no building.
+      const underWay = boat.rule === 'under-way'
+      const key = boat.type + underWay + boat.water
+      if (!plans.has(key)) plans.set(key, drawnPlan(form, boat.water, underWay, Infinity))
+      const [x, y] = toLocal(boat.coordinate)
+      const lying = planAt({ x, y, heading: (90 - boat.bearing) * Math.PI / 180 }, plans.get(key))
+      assert.ok(!meetsBuilding(lying), `${boat.id} (${boat.type}) meets a building: re-run node scripts/boats.mjs ${id}`)
     }
     for (const berth of record.berths ?? []) assert.ok(ids.has(berth.id), berth.id + ' is not shipped')
   })
 
   test(`${id}: the moored density and the boats under way fall inside the record’s ranges, or short of a full network`, () => {
     const record = JSON.parse(readFileSync(boatRecordPath(id), 'utf8'))
-    const { stats } = JSON.parse(readFileSync(boatOutputPath(id), 'utf8'))
+    const { stats, boats } = JSON.parse(readFileSync(boatOutputPath(id), 'utf8'))
     for (const [kind, rule] of Object.entries(record.moored ?? {})) {
       if (!rule.per100m || !stats.moored[kind]) continue
       const density = stats.moored[kind + 'Placed'] / stats.moored[kind] * 100
@@ -108,7 +162,9 @@ for (const id of editions) {
     }
     for (const [kind, rule] of Object.entries(record.underWay ?? {})) {
       if (!rule.count) continue
-      const placed = stats.underWay[kind + 'Placed']
+      // The boats under way the file ships on this class of water, which its stats must count.
+      const placed = boats.map(boatPlacement).filter(boat => boat.rule === 'under-way' && boat.water === kind).length
+      assert.equal(placed, stats.underWay[kind + 'Placed'], `${id} ${kind}: the stats count the boats under way wrong`)
       assert.ok(placed <= rule.count[2], `${id} ${kind}: ${placed} under way, above ${rule.count[0]}–${rule.count[2]}`)
       // Where every boat under way has a route of its own, the water may hold fewer than the record's range, once every
       // place has been tried.
@@ -183,7 +239,7 @@ for (const id of editions) {
       const rings = zones.filter(({ types }) => types.includes(type)).map(({ area }) => area.map(toLocal))
       const zone = rings.length ? (x, y) => rings.some(ring => insideRing([x, y], ring)) : () => true
       const draught = form.draughtM ?? 0.3 * form.freeboardM
-      if (!plans.has(type + water)) plans.set(type + water, underWayPlan(form, water))
+      if (!plans.has(type + water)) plans.set(type + water, [drawnPlan(form, water), drawnPlan(form, water, true, Infinity)])
       assert.ok(routes[boatId], boatId + ' has no route')
       assert.ok(speedKmh > 0, boatId + ': its type has no speed')
       const path = routes[boatId].map(([lng, lat]) => toLocal([lng, lat]))
@@ -191,7 +247,8 @@ for (const id of editions) {
         length: lengthM, speed: boatSpeed(boatId, speedKmh), start: toLocal(coordinate), heading: (90 - bearing) * Math.PI / 180,
       })
       assert.ok(route, boatId + ' does not move')
-      return { id: boatId, route, plan: plans.get(type + water), zone, draught }
+      const [plan, whole] = plans.get(type + water)
+      return { id: boatId, route, plan, whole, zone, draught }
     })
     const posed = (mover, time) => ({ id: mover.id, ...planAt(boatPose(mover.route, time), mover.plan) })
     // The boats that do not move, filed by 50 m cells.
@@ -230,16 +287,17 @@ for (const id of editions) {
     // Deep enough, its seams closed as the water's are.
     const deep = (x, y, draught) => depth(x, y) >= draught || (depth(x - 0.1, y) >= draught && depth(x + 0.1, y) >= draught) ||
       (depth(x, y - 0.1) >= draught && depth(x, y + 0.1) >= draught)
-    const building = drawnBuildings(id)
+    const meetsBuilding = buildingsMet(id)
     for (const mover of movers) {
       for (let time = 0; time < mover.route.period; time += 0.5) {
-        const { x, y, heading, length, beam } = posed(mover, time)
+        const pose = boatPose(mover.route, time)
+        const { x, y, heading, length, beam } = planAt(pose, mover.plan)
         for (const [px, py] of footprint([x, y], 90 - heading * 180 / Math.PI, length, beam)) {
           assert.ok(wet(px, py), `${mover.id} leaves the water at ${time} s`)
           assert.ok(deep(px, py, mover.draught), `${mover.id} runs aground at ${time} s, in ${depth(px, py)} m of water`)
           assert.ok(mover.zone(px, py), `${mover.id} leaves its zone at ${time} s`)
-          assert.ok(!building(px, py), `${mover.id} runs into a building at ${time} s`)
         }
+        assert.ok(!meetsBuilding(planAt(pose, mover.whole)), `${mover.id} runs into a building at ${time} s`)
       }
     }
   })
