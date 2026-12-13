@@ -166,7 +166,7 @@ class Islands(unittest.TestCase):
         sites = c1600.island_sites(decided, ISLAND_INPUTS, [], lambda geometry: geometry)
         self.assertEqual(set(sites), {'murano/palazzo-giustinian-bishops', 'burano-torcello/mazzorbo-bank',
                                       'burano-torcello/bt-mdm-rosario-1712', 'sant-erasmo/boarie',
-                                      'minor-islands/san-lazzaro-1717-mekhitar', 'minor-islands/poveglia-house'})
+                                      'minor-islands/poveglia-house'})
         for site, geometry in sites.items():
             self.assertGreater(geometry.area, 0, site)
 

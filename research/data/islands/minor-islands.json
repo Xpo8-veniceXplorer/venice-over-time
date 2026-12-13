@@ -721,8 +721,8 @@
         }
       ],
       "note": {
-        "en": "Simple ranges suggest documented communities and working sites. Their plans and positions are conjectural. The register holds every footprint: nothing depicts these islands within thirty years of 1500 except the woodcut’s view of San Secondo, which gives no footprint, and San Lazzaro’s hospital church waits for a historical fit. Sacca Sessola, made from port spoil in 1860–1870, Isola Nuova delle Tresse, a twentieth-century fill, and the nineteenth-century battery islands of Ex Poveglia, Campalto, Tessera, the Trezze, Fisolo and Carbonera are lagoon. San Lazzaro stands at its area before the fill of 1815, 7,900 m², around the monastery, its position and outline inferred from that area (C), and San Servolo and San Clemente only on the ground of their convents, since no source dates the shores of their later fills. Every other island keeps today’s shoreline as a placeholder, and Santa Cristina’s modern swimming pool is ground.",
-        "it": "Semplici corpi di fabbrica suggeriscono le comunità e le attività documentate. Piante e posizioni sono ipotetiche. Il registro sospende ogni impronta: nessuna raffigurazione entro trent’anni dal 1500, salvo la veduta di San Secondo nella xilografia, che non dà impronte, e la chiesa dell’ospedale di San Lazzaro attende una collocazione storica. Sacca Sessola, formata con i fanghi del porto nel 1860–1870, l’Isola Nuova delle Tresse, una colmata novecentesca, e le isole-batteria ottocentesche di Ex Poveglia, Campalto, Tessera, Trezze, Fisolo e Carbonera sono laguna. San Lazzaro è disegnata con l’area anteriore alla colmata del 1815, 7.900 m², attorno al monastero, con posizione e contorno dedotti da quell’area (C), e San Servolo e San Clemente solo sul suolo dei loro conventi, poiché nessuna fonte data le rive delle colmate successive. Le altre isole conservano il contorno attuale come segnaposto, e la piscina moderna di Santa Cristina è terreno."
+        "en": "Simple ranges suggest documented communities and working sites. Their plans and positions are conjectural. The register holds every footprint: nothing depicts these islands within thirty years of 1500 except the woodcut’s view of San Secondo, which gives no footprint, and San Lazzaro’s hospital church waits for a historical fit. Sacca Sessola, made from port spoil in 1860–1870, Isola Nuova delle Tresse, a twentieth-century fill, and the nineteenth-century battery islands of Ex Poveglia, Campalto, Tessera, the Trezze, Fisolo and Carbonera are lagoon. San Lazzaro stands at its area before the fill of 1815, 7,900 m², around the monastery, its position and outline inferred from that area (C), and San Servolo and San Clemente only on the ground of their convents, since no source dates the shores of their later fills. Every other island keeps today’s shoreline as a placeholder, and Santa Cristina’s modern swimming pool is ground. No plan locates the earlier refuge on San Lazzaro, so it is omitted.",
+        "it": "Semplici corpi di fabbrica suggeriscono le comunità e le attività documentate. Piante e posizioni sono ipotetiche. Il registro sospende ogni impronta: nessuna raffigurazione entro trent’anni dal 1500, salvo la veduta di San Secondo nella xilografia, che non dà impronte, e la chiesa dell’ospedale di San Lazzaro attende una collocazione storica. Sacca Sessola, formata con i fanghi del porto nel 1860–1870, l’Isola Nuova delle Tresse, una colmata novecentesca, e le isole-batteria ottocentesche di Ex Poveglia, Campalto, Tessera, Trezze, Fisolo e Carbonera sono laguna. San Lazzaro è disegnata con l’area anteriore alla colmata del 1815, 7.900 m², attorno al monastero, con posizione e contorno dedotti da quell’area (C), e San Servolo e San Clemente solo sul suolo dei loro conventi, poiché nessuna fonte data le rive delle colmate successive. Le altre isole conservano il contorno attuale come segnaposto, e la piscina moderna di Santa Cristina è terreno. Nessuna pianta localizza l’antico ricovero a San Lazzaro, perciò è omesso."
       },
       "blockGroups": [
         {
@@ -1004,47 +1004,6 @@
           "note": {
             "en": "San Giacomo in Paludo. The records attest a religious community on the island. Simple wings suggest the occupied precinct. Neither the exact plan, the size of the community nor continuity of the individual buildings can be established.",
             "it": "San Giacomo in Paludo. Le fonti attestano una comunità religiosa sull’isola. Semplici ali suggeriscono il complesso occupato. Non si conoscono la pianta esatta, il numero dei religiosi e la continuità dei singoli edifici."
-          },
-          "whole": true
-        },
-        {
-          "id": "refuge",
-          "geometry": {"type":"MultiPolygon","coordinates":[[[[12.360886,45.4123654],[12.3612638,45.4124779],[12.3613137,45.4123951],[12.360936,45.4122826],[12.360886,45.4123654]]]]},
-          "storeys": 2,
-          "type": "institutional",
-          "grades": {
-            "position": "D",
-            "footprint": "D",
-            "height": "D",
-            "roof": "D",
-            "appearance": "D",
-            "date": "D"
-          },
-          "sources": [
-            {
-              "id": "minor-islands-notizie-storiche-delle-chiese-e-monasteri-di-venezia-e-di-torcello-p-497",
-              "title": "Notizie storiche delle chiese e monasteri di Venezia, e di Torcello, p. 497",
-              "url": "https://archive.org/details/notiziestoriched00corn/page/n570/mode/1up"
-            },
-            {
-              "id": "minor-islands-venezia-e-le-sue-lagune-vol-ii-part-ii-p-496",
-              "title": "Venezia e le sue lagune, vol. II, part II, p. 496",
-              "url": "https://archive.org/details/veneziaelesuelag22corr/page/496/mode/1up"
-            },
-            {
-              "id": "minor-islands-regeneration-issues-of-the-armenian-mekhitarist-congregation-monastic-complex-on-san-lazzaro-island",
-              "title": "Regeneration Issues of the Armenian Mekhitarist Congregation Monastic Complex on San Lazzaro Island",
-              "url": "https://www.athena-publishing.com/series/atssh/ahti-22/articles/166/view"
-            },
-            {
-              "id": "osm-islands-2026-12-11",
-              "title": "OpenStreetMap building outlines, 11 December 2026",
-              "url": "https://www.openstreetmap.org/copyright"
-            }
-          ],
-          "note": {
-            "en": "The medieval hospital island still sheltered the poor after the lepers left. A modest range indicates this use. Its form and survival are uncertain.",
-            "it": "Dopo la partenza dei lebbrosi l’isola dell’ospedale medievale ospitava ancora poveri. Un modesto corpo di fabbrica suggerisce questo uso. Forma e durata sono incerte."
           },
           "whole": true
         },
@@ -1753,8 +1712,8 @@
         }
       ],
       "note": {
-        "en": "Simple ranges suggest documented communities and working sites. Their plans and positions are conjectural. The bell tower of San Vitale on Poveglia is modelled: the Ministry’s record says it outlived its church because it served as a lighthouse, and Visentini’s plate of 1735–1738 shows it. The other religious islands stood, as Visentini’s plates show, but no open plan of the period has been read, so their exact footprints remain unknown. San Lazzaro, in Mekhitar’s rebuilding of 1717–1740 and before his bell tower, stands at its pre-1815 area, its position and outline inferred from that area (C), and San Servolo and San Clemente only on the ground of their convents. Sacca Sessola, the Tresse fill and the nineteenth-century battery islands of Ex Poveglia, Campalto, Tessera, the Trezze, Fisolo and Carbonera are lagoon; other shorelines are today’s as a placeholder, and Santa Cristina’s modern swimming pool is ground.",
-        "it": "Semplici corpi di fabbrica suggeriscono le comunità e le attività documentate. Piante e posizioni sono ipotetiche. È modellato il campanile di San Vitale a Poveglia: la scheda del Ministero dice che sopravvisse alla chiesa perché usato come faro, e la tavola di Visentini del 1735–1738 lo mostra. Le altre isole religiose esistevano, come mostrano le tavole di Visentini, ma non è stata letta alcuna pianta aperta del periodo, perciò le impronte esatte restano ignote. San Lazzaro, nella ricostruzione di Mechitar del 1717–1740 e prima del suo campanile, ha l’area anteriore al 1815, con posizione e contorno dedotti da quell’area (C), e San Servolo e San Clemente sono disegnate solo sul suolo dei loro conventi. Sacca Sessola, la colmata delle Tresse e le isole-batteria ottocentesche di Ex Poveglia, Campalto, Tessera, Trezze, Fisolo e Carbonera sono laguna; gli altri contorni sono quelli attuali come segnaposto, e la piscina moderna di Santa Cristina è terreno."
+        "en": "Simple ranges suggest documented communities and working sites. Their plans and positions are conjectural. The bell tower of San Vitale on Poveglia is modelled: the Ministry’s record says it outlived its church because it served as a lighthouse, and Visentini’s plate of 1735–1738 shows it. The other religious islands stood, as Visentini’s plates show, but no open plan of the period has been read, so their exact footprints remain unknown. San Lazzaro, in Mekhitar’s rebuilding of 1717–1740 and before his bell tower, stands at its pre-1815 area, its position and outline inferred from that area (C), and San Servolo and San Clemente only on the ground of their convents. Sacca Sessola, the Tresse fill and the nineteenth-century battery islands of Ex Poveglia, Campalto, Tessera, the Trezze, Fisolo and Carbonera are lagoon; other shorelines are today’s as a placeholder, and Santa Cristina’s modern swimming pool is ground. The extent of the works at San Lazzaro in this year is unknown, so the unfinished monastery is omitted.",
+        "it": "Semplici corpi di fabbrica suggeriscono le comunità e le attività documentate. Piante e posizioni sono ipotetiche. È modellato il campanile di San Vitale a Poveglia: la scheda del Ministero dice che sopravvisse alla chiesa perché usato come faro, e la tavola di Visentini del 1735–1738 lo mostra. Le altre isole religiose esistevano, come mostrano le tavole di Visentini, ma non è stata letta alcuna pianta aperta del periodo, perciò le impronte esatte restano ignote. San Lazzaro, nella ricostruzione di Mechitar del 1717–1740 e prima del suo campanile, ha l’area anteriore al 1815, con posizione e contorno dedotti da quell’area (C), e San Servolo e San Clemente sono disegnate solo sul suolo dei loro conventi. Sacca Sessola, la colmata delle Tresse e le isole-batteria ottocentesche di Ex Poveglia, Campalto, Tessera, Trezze, Fisolo e Carbonera sono laguna; gli altri contorni sono quelli attuali come segnaposto, e la piscina moderna di Santa Cristina è terreno. Non si conosce lo stato dei lavori a San Lazzaro in questo anno, perciò si omette il monastero in costruzione."
       },
       "blockGroups": [
         {
@@ -2036,47 +1995,6 @@
           "note": {
             "en": "San Giacomo in Paludo. The records attest a religious community on the island. Simple wings suggest the occupied precinct. Neither the exact plan, the size of the community nor continuity of the individual buildings can be established.",
             "it": "San Giacomo in Paludo. Le fonti attestano una comunità religiosa sull’isola. Semplici ali suggeriscono il complesso occupato. Non si conoscono la pianta esatta, il numero dei religiosi e la continuità dei singoli edifici."
-          },
-          "whole": true
-        },
-        {
-          "id": "mekhitar",
-          "geometry": {"type":"MultiPolygon","coordinates":[[[[12.3615455,45.4123069],[12.3608886,45.4121566],[12.3608489,45.4122421],[12.3615058,45.4123924],[12.3615455,45.4123069]]],[[[12.3609667,45.4122781],[12.3608451,45.4122511],[12.360758,45.4124392],[12.3608796,45.4124671],[12.3609667,45.4122781]]],[[[12.3615019,45.4124005],[12.3613803,45.4123735],[12.3612932,45.4125617],[12.3614149,45.4125896],[12.3615019,45.4124005]]],[[[12.3613662,45.4126823],[12.3613726,45.4126814],[12.361411,45.4125977],[12.3607542,45.4124473],[12.3607145,45.4125329],[12.3613662,45.4126823]]]]},
-          "storeys": 2,
-          "type": "institutional",
-          "grades": {
-            "position": "D",
-            "footprint": "D",
-            "height": "D",
-            "roof": "D",
-            "appearance": "D",
-            "date": "C"
-          },
-          "sources": [
-            {
-              "id": "minor-islands-isola-di-san-lazzaro-plate-xi-of-the-isolario-veneto-copper-plate",
-              "title": "Isola di San Lazzaro, plate XI of the Isolario Veneto (copper plate)",
-              "url": "https://doi.org/10.16903/ethz-grs-2014.0373.15"
-            },
-            {
-              "id": "minor-islands-regeneration-issues-of-the-armenian-mekhitarist-congregation-monastic-complex-on-san-lazzaro-island",
-              "title": "Regeneration Issues of the Armenian Mekhitarist Congregation Monastic Complex on San Lazzaro Island",
-              "url": "https://www.athena-publishing.com/series/atssh/ahti-22/articles/166/view"
-            },
-            {
-              "id": "minor-islands-convento-dei-padri-mechitaristi-di-san-lazzaro-scheda-crv-a-0001379",
-              "title": "Convento dei Padri Mechitaristi di San Lazzaro (scheda CRV-A_0001379)",
-              "url": "https://beniculturali.regione.veneto.it/xway-front/application/crv/engine/crv.jsp?query=%28%5Bser_gen%5D%3D%22CRV-A_0001379%22%29&verbo=queryplain&view=%40completa"
-            },
-            {
-              "id": "osm-islands-2026-12-11",
-              "title": "OpenStreetMap building outlines, 11 December 2026",
-              "url": "https://www.openstreetmap.org/copyright"
-            }
-          ],
-          "note": {
-            "en": "Mekhitar’s community rebuilt from 1717. The ranges suggest the cloister visible in later sources, without reconstructing individual wings or later additions. The church and bell tower have separate dates.",
-            "it": "La comunità di Mechitar ricostruì dal 1717. Le ali suggeriscono il chiostro noto da fonti successive, senza ricostruire i singoli corpi o le aggiunte posteriori. Chiesa e campanile hanno date proprie."
           },
           "whole": true
         },
@@ -2563,7 +2481,7 @@
       ],
       "landmarks": {
         "poveglia-bell-tower": "present",
-        "san-lazzaro-degli-armeni": "bell-tower"
+        "san-lazzaro-degli-armeni": "bell-tower-and-cloister"
       },
       "grades": {
         "position": "D",
@@ -2681,8 +2599,8 @@
         }
       ],
       "note": {
-        "en": "Simple ranges suggest documented communities and working sites. Their plans and positions are conjectural. The 1847 description shows the churches of San Clemente and San Servolo standing, but no dated source gives their height, roof or front, so they are held rather than drawn with placeholders. Mekhitar’s bell tower on San Lazzaro, the detailed site, and the bell tower of San Vitale on Poveglia are modelled. San Lazzaro stands at its area after the fill of 1815, 13,700 m², its position and outline inferred from that area (C); San Servolo, doubled to the south in 1822–1824, at twice the ground of its convent; San Clemente on the ground of its church and convent. Every other footprint waits for a dated plan, since the island sheets of the 1840s cadastre stay unpublished until the archive’s clearance covers them. Sacca Sessola and the Tresse fill are lagoon, and Santa Cristina’s modern swimming pool is ground. The battery islands of Ex Poveglia, Campalto, Tessera, the Trezze, Fisolo and Carbonera keep today’s ground as a placeholder, held: the free-port boundary of 1829, quoted in Venezia e le sue lagune (1847), already passes the destroyed batteries of Campalto and at the meeting of the Tresse canals, but no source dates the other four, or any of the six outlines, before the Genio civile names them in 1873–77.",
-        "it": "Semplici corpi di fabbrica suggeriscono le comunità e le attività documentate. Piante e posizioni sono ipotetiche. La descrizione del 1847 mostra esistenti le chiese di San Clemente e San Servolo, ma nessuna fonte datata ne indica altezza, tetto o facciata, perciò restano sospese invece di essere disegnate con valori segnaposto. Sono modellati il campanile di Mechitar a San Lazzaro, sito di dettaglio, e il campanile di San Vitale a Poveglia. San Lazzaro ha l’area successiva alla colmata del 1815, 13.700 m², con posizione e contorno dedotti da quell’area (C); San Servolo, raddoppiata verso sud nel 1822–1824, il doppio del suolo del convento; San Clemente il suolo della chiesa e del convento. Ogni altra impronta attende una pianta datata, poiché i fogli insulari del catasto degli anni 1840 restano inediti finché il nulla osta dell’archivio non li copre. Sacca Sessola e la colmata delle Tresse sono laguna, e la piscina moderna di Santa Cristina è terreno. Le isole-batteria di Ex Poveglia, Campalto, Tessera, Trezze, Fisolo e Carbonera conservano il suolo attuale come segnaposto, in sospeso: il confine del porto franco del 1829, riportato in Venezia e le sue lagune (1847), passa già per le batterie distrutte di Campalto e dell’incontro dei canali delle Tresse, ma nessuna fonte data le altre quattro, né alcuna delle sei sagome, prima che il Genio civile le nomini nel 1873–77."
+        "en": "Simple ranges suggest documented communities and working sites. Their plans and positions are conjectural. The 1847 description shows the churches of San Clemente and San Servolo standing, but no dated source gives their height, roof or front, so they are held rather than drawn with placeholders. Mekhitar’s bell tower on San Lazzaro, the detailed site, and the bell tower of San Vitale on Poveglia are modelled. San Lazzaro stands at its area after the fill of 1815, 13,700 m², its position and outline inferred from that area (C); San Servolo, doubled to the south in 1822–1824, at twice the ground of its convent; San Clemente on the ground of its church and convent. Every other footprint waits for a dated plan, since the island sheets of the 1840s cadastre stay unpublished until the archive’s clearance covers them. Sacca Sessola and the Tresse fill are lagoon, and Santa Cristina’s modern swimming pool is ground. The battery islands of Ex Poveglia, Campalto, Tessera, the Trezze, Fisolo and Carbonera keep today’s ground as a placeholder, held: the free-port boundary of 1829, quoted in Venezia e le sue lagune (1847), already passes the destroyed batteries of Campalto and at the meeting of the Tresse canals, but no source dates the other four, or any of the six outlines, before the Genio civile names them in 1873–77. At San Lazzaro the model uses the surviving cloister to infer the core of the monastery completed in 1740.",
+        "it": "Semplici corpi di fabbrica suggeriscono le comunità e le attività documentate. Piante e posizioni sono ipotetiche. La descrizione del 1847 mostra esistenti le chiese di San Clemente e San Servolo, ma nessuna fonte datata ne indica altezza, tetto o facciata, perciò restano sospese invece di essere disegnate con valori segnaposto. Sono modellati il campanile di Mechitar a San Lazzaro, sito di dettaglio, e il campanile di San Vitale a Poveglia. San Lazzaro ha l’area successiva alla colmata del 1815, 13.700 m², con posizione e contorno dedotti da quell’area (C); San Servolo, raddoppiata verso sud nel 1822–1824, il doppio del suolo del convento; San Clemente il suolo della chiesa e del convento. Ogni altra impronta attende una pianta datata, poiché i fogli insulari del catasto degli anni 1840 restano inediti finché il nulla osta dell’archivio non li copre. Sacca Sessola e la colmata delle Tresse sono laguna, e la piscina moderna di Santa Cristina è terreno. Le isole-batteria di Ex Poveglia, Campalto, Tessera, Trezze, Fisolo e Carbonera conservano il suolo attuale come segnaposto, in sospeso: il confine del porto franco del 1829, riportato in Venezia e le sue lagune (1847), passa già per le batterie distrutte di Campalto e dell’incontro dei canali delle Tresse, ma nessuna fonte data le altre quattro, né alcuna delle sei sagome, prima che il Genio civile le nomini nel 1873–77. A San Lazzaro il modello ricava dal chiostro superstite il nucleo del monastero ultimato nel 1740."
       },
       "blockGroups": [
         {
@@ -2723,47 +2641,6 @@
           "note": {
             "en": "San Clemente. The records attest a religious community on the island. Simple wings suggest the occupied precinct. Neither the exact plan, the size of the community nor continuity of the individual buildings can be established.",
             "it": "San Clemente. Le fonti attestano una comunità religiosa sull’isola. Semplici ali suggeriscono il complesso occupato. Non si conoscono la pianta esatta, il numero dei religiosi e la continuità dei singoli edifici."
-          },
-          "whole": true
-        },
-        {
-          "id": "mekhitar",
-          "geometry": {"type":"MultiPolygon","coordinates":[[[[12.3615455,45.4123069],[12.3608886,45.4121566],[12.3608489,45.4122421],[12.3615058,45.4123924],[12.3615455,45.4123069]]],[[[12.3609667,45.4122781],[12.3608451,45.4122511],[12.360758,45.4124392],[12.3608796,45.4124671],[12.3609667,45.4122781]]],[[[12.3615019,45.4124005],[12.3613803,45.4123735],[12.3612932,45.4125617],[12.3614149,45.4125896],[12.3615019,45.4124005]]],[[[12.3613662,45.4126823],[12.3613726,45.4126814],[12.361411,45.4125977],[12.3607542,45.4124473],[12.3607145,45.4125329],[12.3613662,45.4126823]]]]},
-          "storeys": 2,
-          "type": "institutional",
-          "grades": {
-            "position": "D",
-            "footprint": "D",
-            "height": "D",
-            "roof": "D",
-            "appearance": "D",
-            "date": "C"
-          },
-          "sources": [
-            {
-              "id": "minor-islands-isola-di-san-lazzaro-plate-xi-of-the-isolario-veneto-copper-plate",
-              "title": "Isola di San Lazzaro, plate XI of the Isolario Veneto (copper plate)",
-              "url": "https://doi.org/10.16903/ethz-grs-2014.0373.15"
-            },
-            {
-              "id": "minor-islands-regeneration-issues-of-the-armenian-mekhitarist-congregation-monastic-complex-on-san-lazzaro-island",
-              "title": "Regeneration Issues of the Armenian Mekhitarist Congregation Monastic Complex on San Lazzaro Island",
-              "url": "https://www.athena-publishing.com/series/atssh/ahti-22/articles/166/view"
-            },
-            {
-              "id": "minor-islands-convento-dei-padri-mechitaristi-di-san-lazzaro-scheda-crv-a-0001379",
-              "title": "Convento dei Padri Mechitaristi di San Lazzaro (scheda CRV-A_0001379)",
-              "url": "https://beniculturali.regione.veneto.it/xway-front/application/crv/engine/crv.jsp?query=%28%5Bser_gen%5D%3D%22CRV-A_0001379%22%29&verbo=queryplain&view=%40completa"
-            },
-            {
-              "id": "osm-islands-2026-12-11",
-              "title": "OpenStreetMap building outlines, 11 December 2026",
-              "url": "https://www.openstreetmap.org/copyright"
-            }
-          ],
-          "note": {
-            "en": "Mekhitar’s community rebuilt from 1717. The ranges suggest the cloister visible in later sources, without reconstructing individual wings or later additions. The church and bell tower have separate dates.",
-            "it": "La comunità di Mechitar ricostruì dal 1717. Le ali suggeriscono il chiostro noto da fonti successive, senza ricostruire i singoli corpi o le aggiunte posteriori. Chiesa e campanile hanno date proprie."
           },
           "whole": true
         },
@@ -3327,7 +3204,7 @@
       ],
       "landmarks": {
         "poveglia-bell-tower": "present",
-        "san-lazzaro-degli-armeni": "bell-tower"
+        "san-lazzaro-degli-armeni": "bell-tower-and-cloister"
       },
       "grades": {
         "position": "D",
@@ -3440,51 +3317,10 @@
         }
       ],
       "note": {
-        "en": "Simple ranges suggest documented communities and working sites. Their plans and positions are conjectural. San Clemente is a building site: of the convent only the church was kept while the women’s asylum went up from 1858, and the church is held, as in 1846. San Servolo’s fills of 1849 and 1863–1867, its entrance of 1858 and its infirmary wing have no dated outline and are held, so the island keeps its 1846 ground, and San Clemente keeps the ground of its church and convent until the enlargement reported in 1875. Poveglia’s bell tower and Mekhitar’s tower on San Lazzaro are modelled as in 1846, and San Lazzaro keeps its post-1815 area (C). Sacca Sessola is forming from the spoil of the Santa Marta port in 1860–1870: it is drawn as made ground at today’s outline, a placeholder, with no building. The Tresse fill is lagoon, and Santa Cristina’s modern swimming pool is ground. The battery islands keep today’s ground as a placeholder, held, as in 1846.",
-        "it": "Semplici corpi di fabbrica suggeriscono le comunità e le attività documentate. Piante e posizioni sono ipotetiche. San Clemente è un cantiere: del convento fu conservata solo la chiesa mentre dal 1858 sorgeva il manicomio femminile, e la chiesa resta sospesa, come nel 1846. Le colmate di San Servolo del 1849 e del 1863–1867, l’ingresso del 1858 e l’ala dell’infermeria non hanno sagoma datata e restano sospese, perciò l’isola conserva il suolo del 1846, e San Clemente conserva il suolo della chiesa e del convento fino all’ampliamento riferito nel 1875. Il campanile di Poveglia e quello di Mechitar a San Lazzaro sono modellati come nel 1846, e San Lazzaro conserva l’area successiva al 1815 (C). Sacca Sessola si sta formando con i fanghi del porto di Santa Marta nel 1860–1870: è disegnata come terreno di riporto al contorno attuale, un segnaposto, senza edifici. La colmata delle Tresse è laguna, e la piscina moderna di Santa Cristina è terreno. Le isole-batteria conservano il suolo attuale come segnaposto, in sospeso, come nel 1846."
+        "en": "Simple ranges suggest documented communities and working sites. Their plans and positions are conjectural. San Clemente is a building site: of the convent only the church was kept while the women’s asylum went up from 1858, and the church is held, as in 1846. San Servolo’s fills of 1849 and 1863–1867, its entrance of 1858 and its infirmary wing have no dated outline and are held, so the island keeps its 1846 ground, and San Clemente keeps the ground of its church and convent until the enlargement reported in 1875. Poveglia’s bell tower and Mekhitar’s tower on San Lazzaro are modelled as in 1846, and San Lazzaro keeps its post-1815 area (C). Sacca Sessola is forming from the spoil of the Santa Marta port in 1860–1870: it is drawn as made ground at today’s outline, a placeholder, with no building. The Tresse fill is lagoon, and Santa Cristina’s modern swimming pool is ground. The battery islands keep today’s ground as a placeholder, held, as in 1846. At San Lazzaro the model uses the surviving cloister to infer the core of the monastery completed in 1740.",
+        "it": "Semplici corpi di fabbrica suggeriscono le comunità e le attività documentate. Piante e posizioni sono ipotetiche. San Clemente è un cantiere: del convento fu conservata solo la chiesa mentre dal 1858 sorgeva il manicomio femminile, e la chiesa resta sospesa, come nel 1846. Le colmate di San Servolo del 1849 e del 1863–1867, l’ingresso del 1858 e l’ala dell’infermeria non hanno sagoma datata e restano sospese, perciò l’isola conserva il suolo del 1846, e San Clemente conserva il suolo della chiesa e del convento fino all’ampliamento riferito nel 1875. Il campanile di Poveglia e quello di Mechitar a San Lazzaro sono modellati come nel 1846, e San Lazzaro conserva l’area successiva al 1815 (C). Sacca Sessola si sta formando con i fanghi del porto di Santa Marta nel 1860–1870: è disegnata come terreno di riporto al contorno attuale, un segnaposto, senza edifici. La colmata delle Tresse è laguna, e la piscina moderna di Santa Cristina è terreno. Le isole-batteria conservano il suolo attuale come segnaposto, in sospeso, come nel 1846. A San Lazzaro il modello ricava dal chiostro superstite il nucleo del monastero ultimato nel 1740."
       },
       "blockGroups": [
-        {
-          "id": "mekhitar",
-          "geometry": {"type":"MultiPolygon","coordinates":[[[[12.3615455,45.4123069],[12.3608886,45.4121566],[12.3608489,45.4122421],[12.3615058,45.4123924],[12.3615455,45.4123069]]],[[[12.3609667,45.4122781],[12.3608451,45.4122511],[12.360758,45.4124392],[12.3608796,45.4124671],[12.3609667,45.4122781]]],[[[12.3615019,45.4124005],[12.3613803,45.4123735],[12.3612932,45.4125617],[12.3614149,45.4125896],[12.3615019,45.4124005]]],[[[12.3613662,45.4126823],[12.3613726,45.4126814],[12.361411,45.4125977],[12.3607542,45.4124473],[12.3607145,45.4125329],[12.3613662,45.4126823]]]]},
-          "storeys": 2,
-          "type": "institutional",
-          "grades": {
-            "position": "D",
-            "footprint": "D",
-            "height": "D",
-            "roof": "D",
-            "appearance": "D",
-            "date": "C"
-          },
-          "sources": [
-            {
-              "id": "minor-islands-isola-di-san-lazzaro-plate-xi-of-the-isolario-veneto-copper-plate",
-              "title": "Isola di San Lazzaro, plate XI of the Isolario Veneto (copper plate)",
-              "url": "https://doi.org/10.16903/ethz-grs-2014.0373.15"
-            },
-            {
-              "id": "minor-islands-regeneration-issues-of-the-armenian-mekhitarist-congregation-monastic-complex-on-san-lazzaro-island",
-              "title": "Regeneration Issues of the Armenian Mekhitarist Congregation Monastic Complex on San Lazzaro Island",
-              "url": "https://www.athena-publishing.com/series/atssh/ahti-22/articles/166/view"
-            },
-            {
-              "id": "minor-islands-convento-dei-padri-mechitaristi-di-san-lazzaro-scheda-crv-a-0001379",
-              "title": "Convento dei Padri Mechitaristi di San Lazzaro (scheda CRV-A_0001379)",
-              "url": "https://beniculturali.regione.veneto.it/xway-front/application/crv/engine/crv.jsp?query=%28%5Bser_gen%5D%3D%22CRV-A_0001379%22%29&verbo=queryplain&view=%40completa"
-            },
-            {
-              "id": "osm-islands-2026-12-11",
-              "title": "OpenStreetMap building outlines, 11 December 2026",
-              "url": "https://www.openstreetmap.org/copyright"
-            }
-          ],
-          "note": {
-            "en": "Mekhitar’s community rebuilt from 1717. The ranges suggest the cloister visible in later sources, without reconstructing individual wings or later additions. The church and bell tower have separate dates.",
-            "it": "La comunità di Mechitar ricostruì dal 1717. Le ali suggeriscono il chiostro noto da fonti successive, senza ricostruire i singoli corpi o le aggiunte posteriori. Chiesa e campanile hanno date proprie."
-          },
-          "whole": true
-        },
         {
           "id": "priorado",
           "geometry": {"type":"MultiPolygon","coordinates":[[[[12.3589257,45.4060927],[12.359379,45.4059451],[12.3593137,45.405847],[12.3588617,45.4059955],[12.3589257,45.4060927]]]]},
@@ -3924,7 +3760,7 @@
       ],
       "landmarks": {
         "poveglia-bell-tower": "present",
-        "san-lazzaro-degli-armeni": "bell-tower"
+        "san-lazzaro-degli-armeni": "bell-tower-and-cloister"
       },
       "grades": {
         "position": "D",
@@ -3997,51 +3833,10 @@
         }
       ],
       "note": {
-        "en": "Simple ranges suggest documented communities and working sites. Their plans and positions are conjectural. San Clemente’s asylum, quadrilateral with eleven corridors in an 1875 report, has no dated outline and is shown schematically, while its church, San Servolo’s church and new wings and San Lazzaro’s library rotunda of 1866 are held. Poveglia’s and San Lazzaro’s bell towers are modelled, and San Lazzaro keeps its post-1815 area (C). Sacca Sessola, made by 1870 and the city’s petroleum depot from 1875, has an illustrative depot on today’s ground. San Servolo, at its final size after 1867, and the enlarged San Clemente stand at today’s outlines as placeholders. Spignon’s lighthouse lies outside the area’s registered islands and is not drawn. The Tresse fill is lagoon, and the modern swimming pools of Santa Cristina, San Clemente and Sacca Sessola and Sacca Sessola’s channel are ground.",
-        "it": "Semplici corpi di fabbrica suggeriscono le comunità e le attività documentate. Piante e posizioni sono ipotetiche. Il manicomio di San Clemente, quadrilatero con undici corridoi in un resoconto del 1875, è rappresentato schematicamente in assenza di sagome datate. Restano sospese la sua chiesa, la chiesa e le nuove ali di San Servolo e la rotonda della biblioteca di San Lazzaro del 1866. Sono modellati i campanili di Poveglia e di San Lazzaro, e San Lazzaro conserva l’area successiva al 1815 (C). Sacca Sessola, formata entro il 1870 e deposito comunale del petrolio dal 1875, ha un deposito indicativo sul suolo attuale. San Servolo, alla misura finale dopo il 1867, e San Clemente ampliata hanno il contorno attuale come segnaposto. Il faro dello Spignon è fuori dalle isole registrate dell’area e non è disegnato. La colmata delle Tresse è laguna, e le piscine moderne di Santa Cristina, San Clemente e Sacca Sessola e il canale di Sacca Sessola sono terreno."
+        "en": "Simple ranges suggest documented communities and working sites. Their plans and positions are conjectural. San Clemente’s asylum, quadrilateral with eleven corridors in an 1875 report, has no dated outline and is shown schematically, while its church, San Servolo’s church and new wings and San Lazzaro’s library rotunda of 1866 are held. Poveglia’s and San Lazzaro’s bell towers are modelled, and San Lazzaro keeps its post-1815 area (C). Sacca Sessola, made by 1870 and the city’s petroleum depot from 1875, has an illustrative depot on today’s ground. San Servolo, at its final size after 1867, and the enlarged San Clemente stand at today’s outlines as placeholders. Spignon’s lighthouse lies outside the area’s registered islands and is not drawn. The Tresse fill is lagoon, and the modern swimming pools of Santa Cristina, San Clemente and Sacca Sessola and Sacca Sessola’s channel are ground. At San Lazzaro the model uses the surviving cloister to infer the core of the monastery completed in 1740.",
+        "it": "Semplici corpi di fabbrica suggeriscono le comunità e le attività documentate. Piante e posizioni sono ipotetiche. Il manicomio di San Clemente, quadrilatero con undici corridoi in un resoconto del 1875, è rappresentato schematicamente in assenza di sagome datate. Restano sospese la sua chiesa, la chiesa e le nuove ali di San Servolo e la rotonda della biblioteca di San Lazzaro del 1866. Sono modellati i campanili di Poveglia e di San Lazzaro, e San Lazzaro conserva l’area successiva al 1815 (C). Sacca Sessola, formata entro il 1870 e deposito comunale del petrolio dal 1875, ha un deposito indicativo sul suolo attuale. San Servolo, alla misura finale dopo il 1867, e San Clemente ampliata hanno il contorno attuale come segnaposto. Il faro dello Spignon è fuori dalle isole registrate dell’area e non è disegnato. La colmata delle Tresse è laguna, e le piscine moderne di Santa Cristina, San Clemente e Sacca Sessola e il canale di Sacca Sessola sono terreno. A San Lazzaro il modello ricava dal chiostro superstite il nucleo del monastero ultimato nel 1740."
       },
       "blockGroups": [
-        {
-          "id": "mekhitar",
-          "geometry": {"type":"MultiPolygon","coordinates":[[[[12.3615455,45.4123069],[12.3608886,45.4121566],[12.3608489,45.4122421],[12.3615058,45.4123924],[12.3615455,45.4123069]]],[[[12.3609667,45.4122781],[12.3608451,45.4122511],[12.360758,45.4124392],[12.3608796,45.4124671],[12.3609667,45.4122781]]],[[[12.3615019,45.4124005],[12.3613803,45.4123735],[12.3612932,45.4125617],[12.3614149,45.4125896],[12.3615019,45.4124005]]],[[[12.3613662,45.4126823],[12.3613726,45.4126814],[12.361411,45.4125977],[12.3607542,45.4124473],[12.3607145,45.4125329],[12.3613662,45.4126823]]]]},
-          "storeys": 2,
-          "type": "institutional",
-          "grades": {
-            "position": "D",
-            "footprint": "D",
-            "height": "D",
-            "roof": "D",
-            "appearance": "D",
-            "date": "C"
-          },
-          "sources": [
-            {
-              "id": "minor-islands-isola-di-san-lazzaro-plate-xi-of-the-isolario-veneto-copper-plate",
-              "title": "Isola di San Lazzaro, plate XI of the Isolario Veneto (copper plate)",
-              "url": "https://doi.org/10.16903/ethz-grs-2014.0373.15"
-            },
-            {
-              "id": "minor-islands-regeneration-issues-of-the-armenian-mekhitarist-congregation-monastic-complex-on-san-lazzaro-island",
-              "title": "Regeneration Issues of the Armenian Mekhitarist Congregation Monastic Complex on San Lazzaro Island",
-              "url": "https://www.athena-publishing.com/series/atssh/ahti-22/articles/166/view"
-            },
-            {
-              "id": "minor-islands-convento-dei-padri-mechitaristi-di-san-lazzaro-scheda-crv-a-0001379",
-              "title": "Convento dei Padri Mechitaristi di San Lazzaro (scheda CRV-A_0001379)",
-              "url": "https://beniculturali.regione.veneto.it/xway-front/application/crv/engine/crv.jsp?query=%28%5Bser_gen%5D%3D%22CRV-A_0001379%22%29&verbo=queryplain&view=%40completa"
-            },
-            {
-              "id": "osm-islands-2026-12-11",
-              "title": "OpenStreetMap building outlines, 11 December 2026",
-              "url": "https://www.openstreetmap.org/copyright"
-            }
-          ],
-          "note": {
-            "en": "Mekhitar’s community rebuilt from 1717. The ranges suggest the cloister visible in later sources, without reconstructing individual wings or later additions. The church and bell tower have separate dates.",
-            "it": "La comunità di Mechitar ricostruì dal 1717. Le ali suggeriscono il chiostro noto da fonti successive, senza ricostruire i singoli corpi o le aggiunte posteriori. Chiesa e campanile hanno date proprie."
-          },
-          "whole": true
-        },
         {
           "id": "priorado",
           "geometry": {"type":"MultiPolygon","coordinates":[[[[12.3589257,45.4060927],[12.359379,45.4059451],[12.3593137,45.405847],[12.3588617,45.4059955],[12.3589257,45.4060927]]]]},
@@ -4563,7 +4358,7 @@
       ],
       "landmarks": {
         "poveglia-bell-tower": "present",
-        "san-lazzaro-degli-armeni": "bell-tower-and-church"
+        "san-lazzaro-degli-armeni": "bell-tower-church-and-cloister"
       },
       "grades": {
         "position": "D",
@@ -4636,51 +4431,10 @@
         }
       ],
       "note": {
-        "en": "Simple ranges suggest documented communities and working sites. Their plans and positions are conjectural. On San Lazzaro the church, its apse extended in 1899, joins Mekhitar’s bell tower in the detailed site, and the island stands at its 1912 area, 16,970 m², its position and outline inferred from that area (C). Poveglia’s bell tower is modelled. The churches of San Clemente and San Servolo stay held; San Servolo lost its infirmary and other wings in 1903–1905, and what replaced them has no dated outline. Sacca Sessola’s hospital buildings are contested between works from 1892 and plans from 1904, so they are held. No source gives how far the Tresse fill had been tipped by 1913, so it is lagoon. The modern swimming pools of Santa Cristina, San Clemente and Sacca Sessola and Sacca Sessola’s channel are ground.",
-        "it": "Semplici corpi di fabbrica suggeriscono le comunità e le attività documentate. Piante e posizioni sono ipotetiche. A San Lazzaro la chiesa, con l’abside prolungata nel 1899, si aggiunge al campanile di Mechitar nel sito di dettaglio, e l’isola ha l’area del 1912, 16.970 m², con posizione e contorno dedotti da quell’area (C). È modellato il campanile di Poveglia. Le chiese di San Clemente e San Servolo restano sospese; San Servolo perse l’infermeria e altre ali nel 1903–1905, e ciò che le sostituì non ha sagoma datata. Gli edifici ospedalieri di Sacca Sessola sono contesi tra lavori dal 1892 e progetti dal 1904, perciò restano sospesi. Nessuna fonte dice fin dove fosse colmata nel 1913 l’Isola Nuova delle Tresse, perciò è laguna. Le piscine moderne di Santa Cristina, San Clemente e Sacca Sessola e il canale di Sacca Sessola sono terreno."
+        "en": "Simple ranges suggest documented communities and working sites. Their plans and positions are conjectural. On San Lazzaro the church, its apse extended in 1899, joins Mekhitar’s bell tower in the detailed site, and the island stands at its 1912 area, 16,970 m², its position and outline inferred from that area (C). Poveglia’s bell tower is modelled. The churches of San Clemente and San Servolo stay held; San Servolo lost its infirmary and other wings in 1903–1905, and what replaced them has no dated outline. Sacca Sessola’s hospital buildings are contested between works from 1892 and plans from 1904, so they are held. No source gives how far the Tresse fill had been tipped by 1913, so it is lagoon. The modern swimming pools of Santa Cristina, San Clemente and Sacca Sessola and Sacca Sessola’s channel are ground. At San Lazzaro the model uses the surviving cloister to infer the core of the monastery completed in 1740.",
+        "it": "Semplici corpi di fabbrica suggeriscono le comunità e le attività documentate. Piante e posizioni sono ipotetiche. A San Lazzaro la chiesa, con l’abside prolungata nel 1899, si aggiunge al campanile di Mechitar nel sito di dettaglio, e l’isola ha l’area del 1912, 16.970 m², con posizione e contorno dedotti da quell’area (C). È modellato il campanile di Poveglia. Le chiese di San Clemente e San Servolo restano sospese; San Servolo perse l’infermeria e altre ali nel 1903–1905, e ciò che le sostituì non ha sagoma datata. Gli edifici ospedalieri di Sacca Sessola sono contesi tra lavori dal 1892 e progetti dal 1904, perciò restano sospesi. Nessuna fonte dice fin dove fosse colmata nel 1913 l’Isola Nuova delle Tresse, perciò è laguna. Le piscine moderne di Santa Cristina, San Clemente e Sacca Sessola e il canale di Sacca Sessola sono terreno. A San Lazzaro il modello ricava dal chiostro superstite il nucleo del monastero ultimato nel 1740."
       },
       "blockGroups": [
-        {
-          "id": "mekhitar",
-          "geometry": {"type":"MultiPolygon","coordinates":[[[[12.3615455,45.4123069],[12.3608886,45.4121566],[12.3608489,45.4122421],[12.3615058,45.4123924],[12.3615455,45.4123069]]],[[[12.3609667,45.4122781],[12.3608451,45.4122511],[12.360758,45.4124392],[12.3608796,45.4124671],[12.3609667,45.4122781]]],[[[12.3615019,45.4124005],[12.3613803,45.4123735],[12.3612932,45.4125617],[12.3614149,45.4125896],[12.3615019,45.4124005]]],[[[12.3613662,45.4126823],[12.3613726,45.4126814],[12.361411,45.4125977],[12.3607542,45.4124473],[12.3607145,45.4125329],[12.3613662,45.4126823]]]]},
-          "storeys": 2,
-          "type": "institutional",
-          "grades": {
-            "position": "D",
-            "footprint": "D",
-            "height": "D",
-            "roof": "D",
-            "appearance": "D",
-            "date": "C"
-          },
-          "sources": [
-            {
-              "id": "minor-islands-isola-di-san-lazzaro-plate-xi-of-the-isolario-veneto-copper-plate",
-              "title": "Isola di San Lazzaro, plate XI of the Isolario Veneto (copper plate)",
-              "url": "https://doi.org/10.16903/ethz-grs-2014.0373.15"
-            },
-            {
-              "id": "minor-islands-regeneration-issues-of-the-armenian-mekhitarist-congregation-monastic-complex-on-san-lazzaro-island",
-              "title": "Regeneration Issues of the Armenian Mekhitarist Congregation Monastic Complex on San Lazzaro Island",
-              "url": "https://www.athena-publishing.com/series/atssh/ahti-22/articles/166/view"
-            },
-            {
-              "id": "minor-islands-convento-dei-padri-mechitaristi-di-san-lazzaro-scheda-crv-a-0001379",
-              "title": "Convento dei Padri Mechitaristi di San Lazzaro (scheda CRV-A_0001379)",
-              "url": "https://beniculturali.regione.veneto.it/xway-front/application/crv/engine/crv.jsp?query=%28%5Bser_gen%5D%3D%22CRV-A_0001379%22%29&verbo=queryplain&view=%40completa"
-            },
-            {
-              "id": "osm-islands-2026-12-11",
-              "title": "OpenStreetMap building outlines, 11 December 2026",
-              "url": "https://www.openstreetmap.org/copyright"
-            }
-          ],
-          "note": {
-            "en": "Mekhitar’s community rebuilt from 1717. The ranges suggest the cloister visible in later sources, without reconstructing individual wings or later additions. The church and bell tower have separate dates.",
-            "it": "La comunità di Mechitar ricostruì dal 1717. Le ali suggeriscono il chiostro noto da fonti successive, senza ricostruire i singoli corpi o le aggiunte posteriori. Chiesa e campanile hanno date proprie."
-          },
-          "whole": true
-        },
         {
           "id": "priorado",
           "geometry": {"type":"MultiPolygon","coordinates":[[[[12.3589257,45.4060927],[12.359379,45.4059451],[12.3593137,45.405847],[12.3588617,45.4059955],[12.3589257,45.4060927]]]]},

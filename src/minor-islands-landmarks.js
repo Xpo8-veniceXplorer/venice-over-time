@@ -1,9 +1,9 @@
-import { ExtrudeGeometry, LatheGeometry, Shape, Vector2 } from 'three'
+import { BufferGeometry, ExtrudeGeometry, Float32BufferAttribute, LatheGeometry, Shape, Vector2 } from 'three'
 import { LandmarkGeometry } from './landmark-geometry.js'
 import {
   churchEaves, churchRidge, povegliaAnchor, povegliaBearing, povegliaTop, povegliaTowerEditions, povegliaTowerId,
   sanLazzaroAnchor, sanLazzaroBearing, sanLazzaroChurchEditions, sanLazzaroChurchId, sanLazzaroTowerEditions,
-  sanLazzaroTowerId, towerTop,
+  sanLazzaroCloisterEditions, sanLazzaroCloisterId, sanLazzaroTowerId, towerTop,
 } from './minor-islands-evidence.js'
 
 export { povegliaTowerId, sanLazzaroChurchId, sanLazzaroTowerId } from './minor-islands-evidence.js'
@@ -117,6 +117,31 @@ function church(photographed) {
   return g.finish('San Lazzaro degli Armeni church')
 }
 
+// The regional survey’s central courtyard, with the arms reduced to their common depth. The roof hips
+// meet along the four diagonals. The ridge rise takes the church nave’s 2.5 m rise over a 6.95 m run.
+function cloister() {
+  const g = new LandmarkGeometry()
+  const x = 14, y = 12.25, depth = 8.75, eaves = 7.83
+  for (const side of [-1, 1]) {
+    g.box(0, side * (y + depth / 2), 0, 2 * (x + depth), depth, eaves, 'undetermined')
+    g.box(side * (x + depth / 2), 0, 0, depth, 2 * y, eaves, 'undetermined')
+  }
+  const corners = (offset, z) => [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([a, b]) => [a * (x + offset), b * (y + offset), z])
+  const ridge = corners(depth / 2, eaves + (churchRidge - churchEaves) * depth / 13.9)
+  const faces = []
+  for (const [outer, inner] of [[corners(depth, eaves), ridge], [ridge, corners(0, eaves)]]) {
+    for (let i = 0; i < 4; i++) {
+      const j = (i + 1) % 4
+      faces.push(outer[i], outer[j], inner[j], outer[i], inner[j], inner[i])
+    }
+  }
+  const roof = new BufferGeometry().setAttribute('position', new Float32BufferAttribute(faces.flat(), 3))
+  roof.setAttribute('uv', new Float32BufferAttribute(new Float32Array(faces.length * 2), 2))
+  roof.computeVertexNormals()
+  g.add(roof, 'undetermined')
+  return g.finish('San Lazzaro degli Armeni cloister')
+}
+
 /**
  * San Vitale's bell tower on Poveglia. Today it is drawn as the 2024 photograph shows it: a brick shaft, a pale belfry
  * with one large round-headed opening a face, a brick ring and a tall octagonal brick spire with a cross. Earlier editions
@@ -160,6 +185,10 @@ export function minorIslandsLandmarks(eraId) {
   if (sanLazzaroChurchEditions.includes(eraId)) {
     parts.push({ id: sanLazzaroChurchId, coordinate: sanLazzaroAnchor, bearing: churchBearing, pickable: true, checkExtrusions: true,
       build: () => church(photographed) })
+  }
+  if (sanLazzaroCloisterEditions.includes(eraId)) {
+    parts.push({ id: sanLazzaroCloisterId, coordinate: [12.36127, 45.412287], bearing: -29, pickable: true, checkExtrusions: true,
+      build: cloister })
   }
   if (povegliaTowerEditions.includes(eraId)) {
     parts.push({ id: povegliaTowerId, coordinate: povegliaAnchor, bearing: povegliaBearing, pickable: true, checkExtrusions: true,

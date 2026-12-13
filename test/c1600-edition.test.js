@@ -223,7 +223,7 @@ test('the island areas are built back from c. 1729, with the changes after 1600 
   // Giustinian (1689), Santa Maria Elisabetta (parish of 1627) and Malamocco's bell tower (17th century) stand from c. 1729.
   const later = build.islands.events.lido['santa-maria-elisabetta-church'].keep.concat(build.islands.unlisted.lido['malamocco-bell-tower'].keep)
   const after1600 = ['murano-palazzo-giustinian', 'burano-torcello-rosario-houses', 'burano-torcello-mazzorbo-bank',
-    'sant-erasmo-boarie', 'minor-islands-mekhitar', 'minor-islands-poveglia-house']
+    'sant-erasmo-boarie', 'minor-islands-poveglia-house']
   const laterIsland = id => after1600.some(group => id.startsWith('island-block-' + group)) || later.includes(id)
   const island = at => new Set(walls.filter(p => String(p.building_id).startsWith('island-') && p.first <= at && at <= p.last)
     .map(p => p.building_id))

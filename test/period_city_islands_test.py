@@ -705,11 +705,13 @@ class MinorIslands(unittest.TestCase):
     def test_san_lazzaro_draws_only_its_detailed_site_until_1997(self):
         # The 1866 rotunda, the 1869–1875 museum and observatory and the 1912 boathouse have no dated outline, so
         # in c. 1863, as in every edition before 1997, no stock stands on the island; the detailed site draws the
-        # bell tower from 1846 and the church, with its 1899 apse, from 1913.
+        # cloister core and bell tower from 1846 and the church, with its 1899 apse, from 1913.
         self.assertEqual(self.standing('23074594'), {'1997'})
         states = {era: entry['landmarks']['san-lazzaro-degli-armeni'] for era, entry in self.input.items()}
-        self.assertEqual(states, {'1500': 'held', 'c1729': 'held', '1846': 'bell-tower', 'c1863': 'bell-tower',
-                                  'c1886': 'bell-tower', '1913': 'bell-tower-and-church', '1997': 'bell-tower-and-church'})
+        self.assertEqual(states, {'1500': 'held', 'c1729': 'held', '1846': 'bell-tower-and-cloister',
+                                  'c1863': 'bell-tower-and-cloister',
+                                  'c1886': 'bell-tower-and-cloister',
+                                  '1913': 'bell-tower-church-and-cloister', '1997': 'bell-tower-and-church'})
         self.assertNotIn('island-ctrn-d5c5e3e2-60dc-47e6-b995-5ec251bbfd6e', self.input['1997']['keep'])
 
     def test_no_modern_outline_stands_before_1997(self):

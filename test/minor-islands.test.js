@@ -6,7 +6,7 @@ import Pbf from 'pbf'
 import { Box3, Mesh, Raycaster, Vector3 } from 'three'
 import { coverageFor, evidenceAttributes, featureEvidence } from '../src/city-evidence.js'
 import { landmarkDefinitions } from '../src/city-landmarks.js'
-import { povegliaTop, povegliaTowerEditions, sanLazzaroStates, towerTop } from '../src/minor-islands-evidence.js'
+import { povegliaTop, povegliaTowerEditions, sanLazzaroCloisterId, sanLazzaroStates, towerTop } from '../src/minor-islands-evidence.js'
 import { povegliaTowerId, sanLazzaroChurchId, sanLazzaroTowerId } from '../src/minor-islands-landmarks.js'
 import { insideRing, tileFeatures } from './support/tile-walls.js'
 import { editionAtSlot } from '../src/evidence-editions.js'
@@ -14,13 +14,13 @@ import { editionAtSlot } from '../src/evidence-editions.js'
 const read = (/** @type {string} */ path) => JSON.parse(readFileSync(new URL('../' + path, import.meta.url), 'utf8'))
 const input = read('research/data/islands/minor-islands.json').editions
 const eras = ['1500', 'c1729', '1846', 'c1863', 'c1886', '1913', '1997', 'today']
-const parts = [sanLazzaroTowerId, sanLazzaroChurchId, povegliaTowerId]
+const parts = [sanLazzaroTowerId, sanLazzaroChurchId, sanLazzaroCloisterId, povegliaTowerId]
 const drawn = (/** @type {string} */ era) => landmarkDefinitions(era).map(({ id }) => id).filter(id => parts.includes(id))
 
-test('San Lazzaro’s tower stands from 1846, its church from 1913, and Poveglia’s tower from c. 1729', () => {
+test('San Lazzaro’s tower and cloister stand from 1846, its church from 1913, and Poveglia’s tower from c. 1729', () => {
   assert.deepEqual(Object.fromEntries(eras.map(era => [era, drawn(era)])), {
-    '1500': [], c1729: [povegliaTowerId], '1846': [sanLazzaroTowerId, povegliaTowerId], c1863: [sanLazzaroTowerId, povegliaTowerId],
-    c1886: [sanLazzaroTowerId, povegliaTowerId], '1913': [sanLazzaroTowerId, sanLazzaroChurchId, povegliaTowerId],
+    '1500': [], c1729: [povegliaTowerId], '1846': [sanLazzaroTowerId, sanLazzaroCloisterId, povegliaTowerId], c1863: [sanLazzaroTowerId, sanLazzaroCloisterId, povegliaTowerId],
+    c1886: [sanLazzaroTowerId, sanLazzaroCloisterId, povegliaTowerId], '1913': [sanLazzaroTowerId, sanLazzaroChurchId, sanLazzaroCloisterId, povegliaTowerId],
     '1997': [sanLazzaroTowerId, sanLazzaroChurchId, povegliaTowerId], today: [sanLazzaroTowerId, sanLazzaroChurchId, povegliaTowerId],
   })
   // The models follow the landmark states that the bake records from the area’s dated input.
@@ -154,6 +154,26 @@ test('the nineteenth-century battery islands are lagoon in 1500 and c. 1729, and
   }
   // Campana is an octagon of Sanmicheli’s time in 1847 and a nineteenth-century battery in the Comune’s pages, so it stays held.
   for (const era of eras.slice(0, 7)) assert.deepEqual(held(era, outline(93486706)), [''], `Campana ${era}`)
+})
+
+test('only detailed models occupy San Lazzaro before the surveyed stock takes over in 1997', () => {
+  const island = outline(23074594)
+  const onIsland = walls.filter(wall => insideRing([wall.building_lon, wall.building_lat], island))
+  assert.ok(onIsland.length)
+  assert.deepEqual(onIsland.filter(wall => wall.first < 6).map(wall => wall.building_id), [])
+  for (const era of ['1846', 'c1863', 'c1886', '1913']) {
+    const cloister = landmarkDefinitions(era).find(site => site.id === sanLazzaroCloisterId)
+    assert.ok(cloister)
+    assert.ok(insideRing(cloister.coordinate, island))
+    assert.deepEqual(covering(era, cloister.coordinate), '')
+    const model = cloister.build(false)
+    const { min, max } = new Box3().setFromObject(model)
+    assert.equal(max.x - min.x, 45.5)
+    assert.equal(max.y - min.y, 42)
+    const cast = (x, y) => new Raycaster(new Vector3(x, y, 20), new Vector3(0, 0, -1)).intersectObject(model)
+    assert.equal(cast(0, 0).length, 0)
+    for (const [x, y] of [[-18, 0], [18, 0], [0, -16], [0, 16]]) assert.ok(cast(x, y)[0].point.z > 7.83)
+  }
 })
 
 test('San Lazzaro’s dated land, part of its detailed site, takes no D and records why its position and outline are C', () => {

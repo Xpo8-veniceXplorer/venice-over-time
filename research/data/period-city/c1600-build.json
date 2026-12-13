@@ -288,13 +288,10 @@
           }
         },
         "san-lazzaro-1717-mekhitar": {
-          "treatment": "revert",
-          "blockGroups": [
-            "mekhitar"
-          ],
-          "note": {
-            "en": "The Armenian cloister followed the grant of 1717. The earlier refuge is poorly documented.",
-            "it": "Il chiostro armeno è successivo alla concessione del 1717. Il ricovero precedente è poco documentato."
+          "treatment": "undrawn",
+          "reason": {
+            "en": "The register holds San Lazzaro’s buildings in 1500 and c. 1729, and the island’s water and fills are the same in both, so c. 1600 holds them too.",
+            "it": "Il registro tiene in sospeso gli edifici di San Lazzaro nel 1500 e nel 1729 circa, e le acque e i riempimenti dell’isola sono gli stessi in entrambi, perciò anche il 1600 circa li tiene in sospeso."
           }
         }
       },

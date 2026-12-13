@@ -9,18 +9,22 @@ import { addReference, bilingual as bi } from './evidence-sources.js'
 
 export const sanLazzaroTowerId = 'san-lazzaro-campanile'
 export const sanLazzaroChurchId = 'san-lazzaro-church'
+export const sanLazzaroCloisterId = 'san-lazzaro-cloister'
 /** The centre of the tower's OpenStreetMap outline (way 141987051 v3). @type {[number, number]} */
 export const sanLazzaroAnchor = [12.3618467, 45.4125323]
 // The outline's long sides run 8.1° north of east.
 export const sanLazzaroBearing = -8.1
 /** Each edition's state, as `landmarks['san-lazzaro-degli-armeni']` in research/data/islands/minor-islands.json. */
 export const sanLazzaroStates = {
-  '1500': 'held', c1600: 'held', c1729: 'held', '1846': 'bell-tower', c1863: 'bell-tower', c1886: 'bell-tower',
-  '1913': 'bell-tower-and-church', '1997': 'bell-tower-and-church', today: 'bell-tower-and-church',
+  '1500': 'held', c1600: 'held', c1729: 'held',
+  '1846': 'bell-tower-and-cloister', c1863: 'bell-tower-and-cloister', c1886: 'bell-tower-and-cloister',
+  '1913': 'bell-tower-church-and-cloister', '1997': 'bell-tower-and-church', today: 'bell-tower-and-church',
 }
-/** The editions that draw each part. */
-export const sanLazzaroTowerEditions = Object.keys(sanLazzaroStates).filter(era => sanLazzaroStates[era].startsWith('bell-tower'))
-export const sanLazzaroChurchEditions = Object.keys(sanLazzaroStates).filter(era => sanLazzaroStates[era] === 'bell-tower-and-church')
+/** The editions that draw each part. In 1997 and Today the surveyed stock includes the cloister. */
+const editionsWith = part => Object.keys(sanLazzaroStates).filter(era => sanLazzaroStates[era].includes(part))
+export const sanLazzaroTowerEditions = editionsWith('bell-tower')
+export const sanLazzaroChurchEditions = editionsWith('church')
+export const sanLazzaroCloisterEditions = editionsWith('cloister')
 
 // The 2 m surface model of February 2008 over the tower and the church: the tower's highest return, the island
 // stock's eaves proxy over the nave and the highest return over the church.
@@ -121,6 +125,39 @@ const povegliaOutline = addReference('poveglia-osm-tower', 'OpenStreetMap · Pov
       'Cartografa il campanile attuale a 6,1 × 5,7 m. La sua impronta nel rilievo regionale è di 29 m².'),
   })
 
+const convent = addReference('san-lazzaro-convent', 'Convento dei Padri Mechitaristi di San Lazzaro', 'Regione del Veneto',
+  'https://beniculturali.regione.veneto.it/xway-front/application/crv/engine/crv.jsp?query=%28%5Bser_gen%5D%3D%22CRV-A_0001379%22%29&verbo=queryplain&view=%40completa', {
+    record: 'CRV-A_0001379', acquisition: 'inspected',
+    limits: bi('Describes the cloister, levels and hipped pantile roofs. It gives no measured nineteenth-century plan.',
+      'Descrive il chiostro, i piani e le coperture a padiglione in coppi. Non dà una pianta quotata ottocentesca.'),
+  })
+
+const cloisterEvidence = {
+  label: bi('San Lazzaro degli Armeni · monastery cloister', 'San Lazzaro degli Armeni · chiostro del monastero'),
+  note: bi('The model follows the surviving court to suggest the monastery completed in 1740. Later wings and the library rotunda are omitted. The historical dimensions are inferred.',
+    'Il modello segue il cortile superstite per suggerire il monastero ultimato nel 1740. Omette le ali successive e la rotonda della biblioteca. Le misure storiche sono dedotte.'),
+  attributes: {
+    position: { grade: 'C', sourceIds: ['veneto-edifici-2010', convent, account],
+      note: bi('The square cloister in the catalogue identifies the large court in the regional survey. Its centre and orientation are assumed to persist from the convent described in 1847.',
+        'Il chiostro quadrato del catalogo identifica il grande cortile nel rilievo regionale. Si ipotizza che centro e orientamento risalgano al convento descritto nel 1847.') },
+    footprint: { grade: 'C', sourceIds: ['veneto-edifici-2010', convent],
+      note: bi('The surveyed opening of about 28 × 24.5 m and the north and south wall lines suggest four wings about 8.75 m deep. The model squares the corners and omits projections.',
+        'Il vano rilevato di circa 28 × 24,5 m e i muri a nord e a sud suggeriscono quattro ali profonde circa 8,75 m. Il modello regolarizza gli angoli e omette le sporgenze.') },
+    height: { grade: 'C', sourceIds: [lidar, convent],
+      note: bi('The two main levels take the monastery’s 2008 eaves estimate of 7.83 m from 567 paired cells. The third level at the south corner has no secure date and is omitted.',
+        'I due piani principali riprendono la quota di gronda del monastero stimata nel 2008 in 7,83 m da 567 celle appaiate. Il terzo piano all’angolo sud non ha data certa ed è omesso.') },
+    roof: { grade: 'C', sourceIds: [convent, lidar],
+      note: bi('The hipped roofs follow the catalogue. Their pitch is inferred from the rise over the adjacent church nave in the 2008 survey.',
+        'Le coperture a padiglione seguono il catalogo. La pendenza è dedotta dal dislivello sul tetto della vicina navata nel rilievo del 2008.') },
+    appearance: { grade: 'C', sourceIds: [convent, plate],
+      note: bi('Visentini shows long ranges and the catalogue records pantiles. Only the silhouette is shown in neutral tones because the finishes and openings are undated.',
+        'Visentini mostra corpi allungati e il catalogo segnala i coppi. Si mostra solo il profilo in tinte neutre perché finiture e aperture non sono datate.') },
+    date: { grade: 'C', sourceIds: [phases, account],
+      note: bi('Work after the grant of 1717 ended in 1740. The account of 1847 describes the rebuilt convent. Its court is assumed to survive later additions.',
+        'I lavori successivi alla concessione del 1717 terminarono nel 1740. Il resoconto del 1847 descrive il convento ricostruito. Si presume che il cortile sia sopravvissuto agli ampliamenti.') },
+  },
+}
+
 const towerLabel = bi('San Lazzaro degli Armeni · bell tower', 'San Lazzaro degli Armeni · campanile')
 const churchLabel = bi('San Lazzaro degli Armeni · church', 'San Lazzaro degli Armeni · chiesa')
 /** How a present-day observation reaches an edition: at Today it is carried a few years forward, earlier it is carried back.
@@ -178,8 +215,8 @@ function churchEvidence(eraId) {
     note: later
       ? bi('The church stands on today’s mapped outline, with the apse extended in 1899, as in 1913. The national orthophotos of the layers labelled 1994 and 2000 show its roof; the rest of the monastery is the island stock.',
         'La chiesa poggia sulla sagoma cartografata attuale, con l’abside prolungata nel 1899, come nel 1913. Le ortofoto nazionali degli strati intitolati 1994 e 2000 ne mostrano il tetto; il resto del monastero è lo stock insulare.')
-      : bi('Today’s church outline includes the apse extended in 1899, so the register admits it from 1913. The walls rise to the eaves the 2008 surface model measures over the nave and carry a pitched roof; the rest of the monastery has no dated outline in 1913 and is held.',
-        'La sagoma attuale della chiesa comprende l’abside prolungata nel 1899, perciò il registro la ammette dal 1913. I muri salgono alla gronda misurata dal modello di superficie del 2008 sulla navata e portano un tetto a falde; il resto del monastero non ha sagoma datata nel 1913 e resta sospeso.'),
+      : bi('Today’s church outline includes the apse extended in 1899, so the register admits it from 1913. The walls rise to the eaves the 2008 surface model measures over the nave and carry a pitched roof; the adjoining cloister has its own record.',
+        'La sagoma attuale della chiesa comprende l’abside prolungata nel 1899, perciò il registro la ammette dal 1913. I muri salgono alla gronda misurata dal modello di superficie del 2008 sulla navata e portano un tetto a falde; il chiostro adiacente ha una scheda propria.'),
     attributes: {
       position: { grade: 'C', sourceIds: [churchOutline, phases, ...(later ? [orthophoto] : [])],
         note: bi(`The mapped outline of the standing church, ${en}.`, `La sagoma cartografata della chiesa attuale, ${it}.`) },
@@ -254,7 +291,8 @@ function povegliaEvidence(eraId) {
 export function minorIslandsEvidence(eraId, id) {
   const evidence = id === sanLazzaroTowerId && sanLazzaroTowerEditions.includes(eraId) ? towerEvidence(eraId)
     : id === sanLazzaroChurchId && sanLazzaroChurchEditions.includes(eraId) ? churchEvidence(eraId)
-      : id === povegliaTowerId && povegliaTowerEditions.includes(eraId) ? povegliaEvidence(eraId) : undefined
+      : id === sanLazzaroCloisterId && sanLazzaroCloisterEditions.includes(eraId) ? cloisterEvidence
+        : id === povegliaTowerId && povegliaTowerEditions.includes(eraId) ? povegliaEvidence(eraId) : undefined
   if (!evidence) return undefined
   const { label, note, attributes } = evidence
   const sourceIds = [...new Set(Object.values(attributes).flatMap(attribute => attribute.sourceIds))]
@@ -265,5 +303,6 @@ export function minorIslandsEvidence(eraId, id) {
 export const minorIslandsFeatureIds = eraId => [
   ...(sanLazzaroTowerEditions.includes(eraId) ? [sanLazzaroTowerId] : []),
   ...(sanLazzaroChurchEditions.includes(eraId) ? [sanLazzaroChurchId] : []),
+  ...(sanLazzaroCloisterEditions.includes(eraId) ? [sanLazzaroCloisterId] : []),
   ...(povegliaTowerEditions.includes(eraId) ? [povegliaTowerId] : []),
 ]
