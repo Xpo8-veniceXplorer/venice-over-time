@@ -127,7 +127,7 @@ code, .mono { font-family: var(--mono); font-size: .86em; }
   .mast-btn--contribute span { display: none; }
 }
 @media (max-width: 760px) {
-  .brand__divider, .brand__text, .mast-btn--contribute { display: none; }
+  .brand__divider, .brand__text { display: none; }
   .sections { margin-left: 0; gap: 0; }
   .section-tab { padding: 0 8px; font-size: .875rem; }
   .section-tab[aria-current="page"]::after { left: 4px; right: 4px; }
