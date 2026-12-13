@@ -47,17 +47,25 @@ function vertices(site, overview = false) {
   return points
 }
 
-test('before 1997 the area draws only its dated landmarks and holds every ordinary building, as the register does', () => {
+test('Burano grows from indicative parish rows to a dense canal core, with no undated modern houses', () => {
   const failures = []
   for (const wall of walls) {
     // c. 1600 (slot 0.5) is built back from c. 1729's input (scripts/period_city/c1600.py).
     for (const slot of [0, 0.5, 1, 2, 3, 4, 5].filter(slot => wall.first <= slot && slot <= wall.last)) {
-      if (!input.editions[eras[Math.ceil(slot)]].keep.includes(wall.building_id)) failures.push(`${wall.building_id}/${editionAtSlot(slot)}`)
+      const entry = input.editions[eras[Math.ceil(slot)]]
+      const group = entry.blockGroups.find(row => wall.building_id.startsWith('island-block-burano-torcello-' + row.id))
+      if (group) {
+        assert.equal(wall.footprint_grade, 'D')
+        assert.equal(wall.height_source, 'period-city-blocks')
+      } else if (!entry.keep.includes(wall.building_id)) failures.push(`${wall.building_id}/${editionAtSlot(slot)}`)
     }
   }
   assert.deepEqual(failures, [])
-  // No open dated source bounds Burano's or Mazzorbo's fabric at block scale either (review round 1 of #429).
-  for (const era of eras.slice(0, 7)) assert.equal(input.editions[era].blockGroups, undefined, era)
+  const houses = slot => new Set(walls.filter(wall => wall.first <= slot && slot <= wall.last &&
+    wall.facade_type === 'casa-a-schiera').map(wall => wall.building_id)).size
+  assert.ok(houses(0) > 30)
+  assert.ok(houses(2) > 2 * houses(0))
+  assert.equal(input.editions['1997'].blockGroups, undefined)
   // Santa Caterina of Mazzorbo, rebuilt in 1283–1291, stands from 1500; the Cappuccine church of 1533 from c. 1600, built
   // back from c. 1729.
   const standing = id => walls.filter(wall => wall.building_id === id).map(wall => editionAtSlot(wall.first))

@@ -33,7 +33,7 @@ const drawn = era => landmarkDefinitions(era).filter(({ id }) => sites.includes(
  * from c. 1729 (scripts/period_city/c1600.py). @param {string} id */
 const surfaceSlots = id => revisions.filter((/** @type {any} */ { properties }) => properties.id === id).map((/** @type {any} */ { properties }) => properties.last).sort()
 
-test('the Certosa has dated ground in every edition from 1500 to 1997 and no building before Today', () => {
+test('the Certosa has dated ground in every edition from 1500 to 1997 and only the monastic ranges before 1997', () => {
   const centre = /** @type {[number, number]} */ ([12.3720, 45.4335])
   assert.ok(insideRing(centre, certosa))
   const id = 'sant-erasmo-certosa-ground'
@@ -48,7 +48,9 @@ test('the Certosa has dated ground in every edition from 1500 to 1997 and no bui
     assert.equal(Object.values(featureEvidence(era, id).attributes).map(({ grade }) => grade).join(''), 'CDNNCC')
   }
   // Before PR #392 six modern outlines stood on the west of the Certosa from 1500 to 1913.
-  const early = walls.filter(wall => Number(wall.first) <= 6 && insideRing([wall.building_lon, wall.building_lat], certosa))
+  const before = walls.filter(wall => Number(wall.first) < 6 && insideRing([wall.building_lon, wall.building_lat], certosa))
+  assert.ok(before.some(wall => wall.first === 0 && wall.last === 1))
+  const early = before.filter(wall => !wall.building_id.startsWith('island-block-sant-erasmo-certosa-cells') || wall.last > 1)
   assert.deepEqual(early.map(wall => `${wall.building_id}/${eras[wall.first]}`), [])
   assert.ok(walls.some(wall => Number(wall.first) === 7 && insideRing([wall.building_lon, wall.building_lat], certosa)))
 })
@@ -126,9 +128,13 @@ test('in 1500 the Sant’Andrea islet is land only at the keep, not on the fort�
   assert.match(water.note.it, /non è nota/)
 })
 
-test('no ordinary building stands before Today, and the named structures stand from the editions their sources support', () => {
-  const early = walls.filter(wall => wall.island_area === 'sant-erasmo' && Number(wall.first) <= 6)
-  assert.deepEqual(early.map(wall => wall.building_id), [])
+test('scattered farms and dated sites leave present-day buildings out of the earlier views', () => {
+  const areaWalls = walls.filter(wall => wall.island_area === 'sant-erasmo')
+  const early = areaWalls.filter(wall => Number(wall.first) < 6)
+  assert.ok(early.some(wall => wall.first === 0 && wall.building_id.startsWith('island-block-sant-erasmo-cultivation')))
+  assert.ok(early.every(wall => wall.footprint_grade === 'D' && wall.height_source === 'period-city-blocks' && wall.last < 6))
+  const aerial = areaWalls.filter(wall => wall.first <= 6 && wall.last >= 6)
+  assert.ok(aerial.length && aerial.every(wall => input.editions['1997'].keep.includes(wall.building_id)))
   const first = { 'forte-sant-andrea': 1, 'tezon-grande': 1, 'torre-massimiliana': 2, 'ridotto-nuovo-casemate': 2, 'sant-erasmo-church': 6 }
   for (const [id, slot] of Object.entries(first)) {
     assert.deepEqual(eras.filter(era => drawn(era).some(site => site.id === id)), eras.slice(slot), id)

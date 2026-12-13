@@ -6,7 +6,7 @@ import Pbf from 'pbf'
 import { Box3, Mesh, Raycaster, Vector3 } from 'three'
 import { coverageFor, evidenceAttributes, featureEvidence } from '../src/city-evidence.js'
 import { landmarkDefinitions } from '../src/city-landmarks.js'
-import { povegliaTop, povegliaTowerEditions, sanLazzaroStates, towerTop } from '../src/minor-islands-evidence.js'
+import { povegliaTop, povegliaTowerEditions, sanLazzaroCloisterId, sanLazzaroStates, towerTop } from '../src/minor-islands-evidence.js'
 import { povegliaTowerId, sanLazzaroChurchId, sanLazzaroTowerId } from '../src/minor-islands-landmarks.js'
 import { insideRing, tileFeatures } from './support/tile-walls.js'
 import { editionAtSlot } from '../src/evidence-editions.js'
@@ -14,13 +14,13 @@ import { editionAtSlot } from '../src/evidence-editions.js'
 const read = (/** @type {string} */ path) => JSON.parse(readFileSync(new URL('../' + path, import.meta.url), 'utf8'))
 const input = read('research/data/islands/minor-islands.json').editions
 const eras = ['1500', 'c1729', '1846', 'c1863', 'c1886', '1913', '1997', 'today']
-const parts = [sanLazzaroTowerId, sanLazzaroChurchId, povegliaTowerId]
+const parts = [sanLazzaroTowerId, sanLazzaroChurchId, sanLazzaroCloisterId, povegliaTowerId]
 const drawn = (/** @type {string} */ era) => landmarkDefinitions(era).map(({ id }) => id).filter(id => parts.includes(id))
 
-test('San Lazzaro’s tower stands from 1846, its church from 1913, and Poveglia’s tower from c. 1729', () => {
+test('San Lazzaro’s tower and cloister stand from 1846, its church from 1913, and Poveglia’s tower from c. 1729', () => {
   assert.deepEqual(Object.fromEntries(eras.map(era => [era, drawn(era)])), {
-    '1500': [], c1729: [povegliaTowerId], '1846': [sanLazzaroTowerId, povegliaTowerId], c1863: [sanLazzaroTowerId, povegliaTowerId],
-    c1886: [sanLazzaroTowerId, povegliaTowerId], '1913': [sanLazzaroTowerId, sanLazzaroChurchId, povegliaTowerId],
+    '1500': [], c1729: [povegliaTowerId], '1846': [sanLazzaroTowerId, sanLazzaroCloisterId, povegliaTowerId], c1863: [sanLazzaroTowerId, sanLazzaroCloisterId, povegliaTowerId],
+    c1886: [sanLazzaroTowerId, sanLazzaroCloisterId, povegliaTowerId], '1913': [sanLazzaroTowerId, sanLazzaroChurchId, sanLazzaroCloisterId, povegliaTowerId],
     '1997': [sanLazzaroTowerId, sanLazzaroChurchId, povegliaTowerId], today: [sanLazzaroTowerId, sanLazzaroChurchId, povegliaTowerId],
   })
   // The models follow the landmark states that the bake records from the area’s dated input.
@@ -84,23 +84,33 @@ const walls = readdirSync(new URL('../public/city/tiles/14/', import.meta.url)).
   readdirSync(new URL(`../public/city/tiles/14/${x}/`, import.meta.url)).flatMap(file => tileFeatures(14, Number(x), Number(file.slice(0, -4)))))
   .map(feature => feature.properties).filter(props => props.tier === 'wall' && props.island_area === 'minor-islands')
 
-test('before Today the minor islands draw only the outlines their dated input keeps', () => {
+test('minor islands use illustrative ranges before 1997 and only dated outlines in 1997', () => {
   assert.ok(walls.length)
   for (const [index, era] of eras.slice(0, 7).entries()) {
     const active = walls.filter(({ first, last }) => first <= index && index <= last)
-    const standing = new Set(active.map(({ building_id }) => building_id))
+    const ranges = active.filter(wall => wall.building_id.startsWith('island-block-minor-islands-'))
+    assert.equal(ranges.length > 0, index < 6, era)
+    for (const wall of ranges) {
+      assert.ok(input[era].blockGroups.some(group => wall.building_id.startsWith('island-block-minor-islands-' + group.id)))
+      assert.equal(wall.footprint_grade, 'D')
+      assert.equal(wall.height_source, 'period-city-blocks')
+    }
+    const stock = active.filter(wall => !ranges.includes(wall))
+    const standing = new Set(stock.map(({ building_id }) => building_id))
     assert.deepEqual([...standing].filter(id => !(input[era].keep ?? []).includes(id)), [], era)
     // Each dated wall carries its entry’s grades, D for the height it takes from Today, unless the entry gives it its own
     // height, and with it, for San Lazzaro’s monastery in 1997, its own appearance.
-    for (const wall of active) {
+    for (const wall of stock) {
       const own = input[era].heights?.[wall.building_id]
       const grades = { ...input[era].grades, ...(own ? { height: own.grade } : {}), ...(own?.appearance ? { appearance: own.appearance.grade } : {}) }
       for (const attribute of evidenceAttributes) assert.equal(wall[`${attribute}_grade`], grades[attribute], `${era} ${wall.building_id}`)
     }
-    // Sacca Sessola (12.316–12.325° E, 45.403–45.408° N) has no building before 1997.
+    // On Sacca Sessola only the short-lived depot is shown before 1997.
     if (index < 6) {
-      assert.ok(!walls.some(({ first, last, building_lon, building_lat }) => first <= index && index <= last &&
-        building_lon > 12.316 && building_lon < 12.325 && building_lat > 45.403 && building_lat < 45.408), era)
+      const sessola = active.filter(({ building_lon, building_lat }) =>
+        building_lon > 12.316 && building_lon < 12.325 && building_lat > 45.403 && building_lat < 45.408)
+      assert.equal(sessola.length > 0, era === 'c1886', era)
+      assert.ok(sessola.every(wall => wall.building_id.startsWith('island-block-minor-islands-sessola-depot')))
     }
   }
   // The church's and the towers' survey footprints give way to their models: the nave piece stands in no edition.
@@ -144,6 +154,26 @@ test('the nineteenth-century battery islands are lagoon in 1500 and c. 1729, and
   }
   // Campana is an octagon of Sanmicheli’s time in 1847 and a nineteenth-century battery in the Comune’s pages, so it stays held.
   for (const era of eras.slice(0, 7)) assert.deepEqual(held(era, outline(93486706)), [''], `Campana ${era}`)
+})
+
+test('only detailed models occupy San Lazzaro before the surveyed stock takes over in 1997', () => {
+  const island = outline(23074594)
+  const onIsland = walls.filter(wall => insideRing([wall.building_lon, wall.building_lat], island))
+  assert.ok(onIsland.length)
+  assert.deepEqual(onIsland.filter(wall => wall.first < 6).map(wall => wall.building_id), [])
+  for (const era of ['1846', 'c1863', 'c1886', '1913']) {
+    const cloister = landmarkDefinitions(era).find(site => site.id === sanLazzaroCloisterId)
+    assert.ok(cloister)
+    assert.ok(insideRing(cloister.coordinate, island))
+    assert.deepEqual(covering(era, cloister.coordinate), '')
+    const model = cloister.build(false)
+    const { min, max } = new Box3().setFromObject(model)
+    assert.equal(max.x - min.x, 45.5)
+    assert.equal(max.y - min.y, 42)
+    const cast = (x, y) => new Raycaster(new Vector3(x, y, 20), new Vector3(0, 0, -1)).intersectObject(model)
+    assert.equal(cast(0, 0).length, 0)
+    for (const [x, y] of [[-18, 0], [18, 0], [0, -16], [0, 16]]) assert.ok(cast(x, y)[0].point.z > 7.83)
+  }
 })
 
 test('San Lazzaro’s dated land, part of its detailed site, takes no D and records why its position and outline are C', () => {

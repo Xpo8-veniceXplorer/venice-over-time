@@ -16,6 +16,7 @@ import { Box3 } from 'three'
 import { exactWater, toLngLat, toLocal, unitHash, waterTest } from './boats.mjs'
 import { bridges1500 } from '../src/bridges-1500.js'
 import { periodBridgeEditions } from '../src/bridges-period.js'
+import { addIslandPeople, islandClearances } from './island-people.mjs'
 import { campoFixtureForms, campoFixturesFor } from '../src/campo-fixture-evidence.js'
 import { cityGardenOutlines } from '../src/city-gardens.js'
 import { landmarkDefinitions } from '../src/city-landmarks.js'
@@ -172,7 +173,7 @@ function bridgeSegments(points) {
   return segments
 }
 
-function segmentDistance([px, py], [ax, ay], [bx, by]) {
+export function segmentDistance([px, py], [ax, ay], [bx, by]) {
   const [dx, dy] = [bx - ax, by - ay]
   const t = dx || dy ? Math.max(0, Math.min(1, ((px - ax) * dx + (py - ay) * dy) / (dx * dx + dy * dy))) : 0
   return Math.hypot(px - ax - t * dx, py - ay - t * dy)
@@ -228,6 +229,9 @@ export function groundContext(id, record) {
     walls.items = index.items
     walls.cells = index.cells
     for (const outline of cityGardenOutlines(id)) walls.add([outline.map(toLocal)])
+    for (const geometry of islandClearances) {
+      for (const polygon of polygonsOf(geometry)) walls.add(localRings(polygon))
+    }
     segments = bridgeSegments(points)
   } else if (blockEditions.includes(id)) {
     water = waterTest(id)
@@ -433,6 +437,7 @@ export function shippedPeople(people) {
 }
 
 export const peopleRecordPath = id => join(root, 'research/data/people', id + '.json')
+export const readPeopleRecord = id => addIslandPeople(JSON.parse(readFileSync(peopleRecordPath(id), 'utf8')), editionYear(id))
 export const peopleOutputPath = id => join(root, 'public/city/people', id + '.json')
 
 if (argv[1] && import.meta.url === pathToFileURL(argv[1]).href) {
@@ -440,7 +445,7 @@ if (argv[1] && import.meta.url === pathToFileURL(argv[1]).href) {
   const ids = argv.length > 2 ? argv.slice(2) : peopleEditions.filter(id => available.includes(id))
   mkdirSync(join(root, 'public/city/people'), { recursive: true })
   for (const id of ids) {
-    const record = JSON.parse(readFileSync(peopleRecordPath(id), 'utf8'))
+    const record = readPeopleRecord(id)
     const { people, stats } = placePeople(record, groundContext(id, record))
     writeFileSync(peopleOutputPath(id), JSON.stringify({ edition: id, stats, record, people: shippedPeople(people) }) + '\n')
     log(id, people.length, 'people', JSON.stringify(stats))

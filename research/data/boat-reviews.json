@@ -35,6 +35,72 @@
         "en": "Confirmation of the final bake by an independent agent at 67b47ebf: passed. The berths, the moored boats and the 55 boats under way keep their places, 4 of them on new routes; every hull point of every boat under way, posed every half second through a full period, lies on water at least as deep as its drawn draught (0.20 m or more), and every boat under way, oars and all, posed every twentieth of a second, keeps off land, houses, the Rialto crossing and the closed Arsenale and meets no still boat and no other boat over an hour.",
         "it": "Conferma del calcolo finale da parte di un agente indipendente a 67b47ebf: superata. Gli ormeggi singoli, le barche ormeggiate e le 55 barche in navigazione restano ai loro posti, 4 di esse su rotte nuove; ogni punto dello scafo di ogni barca in navigazione, mossa ogni mezzo secondo lungo un intero periodo, sta su acqua profonda almeno quanto il pescaggio con cui è disegnata (0,20 m o più), e ogni barca in navigazione, remi compresi, mossa ogni ventesimo di secondo, resta fuori da terra, case, passaggio di Rialto e Arsenale chiuso e in un’ora non tocca alcuna barca ferma né alcun’altra barca."
       }
+    },
+    "islands": {
+      "status": "passed",
+      "reviewed": "ec30ab5a",
+      "run": "boats-c1200-ec30ab5a",
+      "reviewer": {
+        "en": "Independent review agent who did not research, place, model or animate this island traffic.",
+        "it": "Agente di revisione indipendente che non ha ricercato, collocato, modellato o animato questo traffico insulare."
+      },
+      "date": "2026-12-13",
+      "method": {
+        "en": "Compared city traffic with 8d2d4c866. Checked all added boats against dated types, grades, crew, route and area counts, banks, buildings and modelled depth. Tested every moving boat, including oar reach and turns, at 0.25 s intervals through a full period and all potentially overlapping vessel pairs on the shared clock for an hour. Seeded 12 non-berth island boats with scripts/boats.mjs reviewSample. Checked the sample and added berth for picking, inspection and visibility at both detail levels in Three.js scenes in Node, and checked hidden and reduced-motion controls. Checked reader cards in both languages. No browser or hardware rendering was used.",
+        "it": "Traffico cittadino confrontato con 8d2d4c866. Verificate tutte le barche aggiunte rispetto a tipi datati, gradi, equipaggi, conteggi per percorso e area, rive, edifici e profondità del modello. Controllata ogni barca in movimento, con ingombro dei remi e virate, ogni 0,25 s per un intero periodo e ogni coppia di imbarcazioni a possibile contatto per un’ora sullo stesso orologio. Campione di 12 barche insulari, esclusi gli ormeggi individuali, estratto con reviewSample di scripts/boats.mjs. Verificate selezione, ispezione e visibilità ai due livelli di dettaglio del campione e dell’ormeggio aggiunto in scene Three.js in Node, oltre alla pausa a scheda nascosta e alla riduzione del movimento. Schede controllate nelle due lingue. Nessun uso del browser o del rendering hardware."
+      },
+      "sample": [
+        "c1200-m-7204za",
+        "c1200-m-1kri78",
+        "c1200-m-82nij3",
+        "c1200-w-vkiv2j",
+        "c1200-m-9t61fb",
+        "c1200-w-pwrtnp",
+        "c1200-m-czknml",
+        "c1200-m-2lloar",
+        "c1200-w-rbdw0w",
+        "c1200-m-8zer4p",
+        "c1200-w-7we8cr",
+        "c1200-m-7qu99p"
+      ],
+      "berthsChecked": 1,
+      "failures": [],
+      "total": 32,
+      "underWay": 17,
+      "posesChecked": 56780,
+      "nearbyPairsChecked": 15,
+      "berths": [
+        "c1200-san-nicolo-galley"
+      ],
+      "berthReview": {
+        "en": "Villehardouin supports the use of the port in 1202. The galley’s inferred position at 12.3785, 45.4297, bearing 45°, is graded C and ships without displacement. The model’s 1.65 m draught test excludes the proposed round ship at 12.377, 45.429.",
+        "it": "Villehardouin documenta l’uso del porto nel 1202. La galea è collocata senza spostamenti alle coordinate ipotizzate 12.3785, 45.4297, orientamento 45°, con grado C. Il controllo del pescaggio di 1,65 m nel modello esclude la nave tonda proposta a 12.377, 45.429."
+      },
+      "recheck": {
+        "result": "passed",
+        "reviewed": "292d0bff",
+        "sample": [
+          "c1200-m-7204za",
+          "c1200-m-1kri78",
+          "c1200-m-82nij3",
+          "c1200-w-vkiv2j",
+          "c1200-m-9t61fb",
+          "c1200-w-pwrtnp",
+          "c1200-m-czknml",
+          "c1200-m-2lloar",
+          "c1200-w-rbdw0w",
+          "c1200-m-8zer4p",
+          "c1200-w-7we8cr",
+          "c1200-m-7qu99p"
+        ],
+        "changedRoutes": 0,
+        "changedMoorings": 0,
+        "poses": 0,
+        "method": {
+          "en": "City fleet, routes and counts match origin/main. Retained the original sample and used its seed for replacements. Checked all changed routes through a cycle at 0.1 s intervals at 2.5× speed including turns, oars, dated buildings, banks and bridge clearances. Checked all potentially intersecting island traffic pairs for an hour at 0.25 s intervals. Checked selection, grade display, visibility and bilingual speed notices in Node.",
+          "it": "Flotta, rotte e conteggi cittadini corrispondono a origin/main. Conservato il campione originale e riutilizzato il suo seme per le sostituzioni. Controllate tutte le rotte cambiate per un ciclo ogni 0,1 s a velocità 2,5×, incluse virate, remi, edifici datati, rive e distanze dai ponti. Verificate per un’ora ogni 0,25 s tutte le coppie potenzialmente in conflitto con le barche insulari. Verificate selezione, gradi, visibilità e indicazioni bilingui di velocità in Node."
+        }
+      }
     }
   },
   "c1346": {
@@ -86,6 +152,66 @@
       "note": {
         "en": "Re-check of the fixed feature by an independent agent at b60d5cd2, and confirmation of the final bake at 67b47ebf: passed. Every hull point of every boat under way, posed every half second through a full period, lies on water at least as deep as its drawn draught: the cargo boats on 0.23 m or more, the rascone on 0.26 m or more, and only the small lagoon boats on the 0.15 m Rivoalto flats. The rii hold 2 of 5 cargo boats, 47 boats under way of 50, as the under-way reason states in both languages; the berths and moored boats are unchanged and the 107 boats under way keep their places, 10 of them on new routes in the final bake; and every boat under way, oars and all, posed every twentieth of a second, keeps off land, houses, the Rialto and Guglie bridges and the closed Arsenale and meets no still boat and no other boat over an hour.",
         "it": "Nuova verifica dell’elemento corretto da parte di un agente indipendente a b60d5cd2, e conferma del calcolo finale a 67b47ebf: superata. Ogni punto dello scafo di ogni barca in navigazione, mossa ogni mezzo secondo lungo un intero periodo, sta su acqua profonda almeno quanto il pescaggio con cui è disegnata: le barche da carico su 0,23 m o più, le rascone su 0,26 m o più, e solo le barche lagunari sulle velme di Rivoalto da 0,15 m. I rii accolgono 2 barche da carico su 5, 47 barche in navigazione su 50, come dichiara la motivazione della navigazione in entrambe le lingue; gli ormeggi singoli e le barche ormeggiate sono invariati e le 107 barche in navigazione restano ai loro posti, 10 di esse su rotte nuove nel calcolo finale; e ogni barca in navigazione, remi compresi, mossa ogni ventesimo di secondo, resta fuori da terra, case, ponti di Rialto e delle Guglie e Arsenale chiuso e in un’ora non tocca alcuna barca ferma né alcun’altra barca."
+      }
+    },
+    "islands": {
+      "status": "passed",
+      "reviewed": "ec30ab5a",
+      "run": "boats-c1346-ec30ab5a",
+      "reviewer": {
+        "en": "Independent review agent who did not research, place, model or animate this island traffic.",
+        "it": "Agente di revisione indipendente che non ha ricercato, collocato, modellato o animato questo traffico insulare."
+      },
+      "date": "2026-12-13",
+      "method": {
+        "en": "Compared city traffic with 8d2d4c866. Checked all added boats against dated types, grades, crew, route and area counts, banks, buildings and modelled depth. Tested every moving boat, including oar reach and turns, at 0.25 s intervals through a full period and all potentially overlapping vessel pairs on the shared clock for an hour. Seeded 12 non-berth island boats with scripts/boats.mjs reviewSample. Checked the sample and added berth for picking, inspection and visibility at both detail levels in Three.js scenes in Node, and checked hidden and reduced-motion controls. Checked reader cards in both languages. No browser or hardware rendering was used.",
+        "it": "Traffico cittadino confrontato con 8d2d4c866. Verificate tutte le barche aggiunte rispetto a tipi datati, gradi, equipaggi, conteggi per percorso e area, rive, edifici e profondità del modello. Controllata ogni barca in movimento, con ingombro dei remi e virate, ogni 0,25 s per un intero periodo e ogni coppia di imbarcazioni a possibile contatto per un’ora sullo stesso orologio. Campione di 12 barche insulari, esclusi gli ormeggi individuali, estratto con reviewSample di scripts/boats.mjs. Verificate selezione, ispezione e visibilità ai due livelli di dettaglio del campione e dell’ormeggio aggiunto in scene Three.js in Node, oltre alla pausa a scheda nascosta e alla riduzione del movimento. Schede controllate nelle due lingue. Nessun uso del browser o del rendering hardware."
+      },
+      "sample": [
+        "c1346-w-bpico8",
+        "c1346-m-it24aw",
+        "c1346-w-p2686o",
+        "c1346-w-mi5wb3",
+        "c1346-m-5hzaux",
+        "c1346-w-daef33",
+        "c1346-m-mt0oc7",
+        "c1346-m-mnggp7",
+        "c1346-w-5hqtcj",
+        "c1346-w-5pfnj1",
+        "c1346-m-r0t22j",
+        "c1346-m-hoybh6"
+      ],
+      "berthsChecked": 0,
+      "failures": [],
+      "total": 49,
+      "underWay": 24,
+      "posesChecked": 84434,
+      "nearbyPairsChecked": 25,
+      "berths": [],
+      "recheck": {
+        "result": "passed",
+        "reviewed": "292d0bff",
+        "sample": [
+          "c1346-w-bpico8",
+          "c1346-m-it24aw",
+          "c1346-w-p2686o",
+          "c1346-w-mi5wb3",
+          "c1346-m-5hzaux",
+          "c1346-w-daef33",
+          "c1346-m-mt0oc7",
+          "c1346-m-mnggp7",
+          "c1346-w-5hqtcj",
+          "c1346-w-5pfnj1",
+          "c1346-m-r0t22j",
+          "c1346-m-hoybh6"
+        ],
+        "changedRoutes": 0,
+        "changedMoorings": 0,
+        "poses": 0,
+        "method": {
+          "en": "City fleet, routes and counts match origin/main. Retained the original sample and used its seed for replacements. Checked all changed routes through a cycle at 0.1 s intervals at 2.5× speed including turns, oars, dated buildings, banks and bridge clearances. Checked all potentially intersecting island traffic pairs for an hour at 0.25 s intervals. Checked selection, grade display, visibility and bilingual speed notices in Node.",
+          "it": "Flotta, rotte e conteggi cittadini corrispondono a origin/main. Conservato il campione originale e riutilizzato il suo seme per le sostituzioni. Controllate tutte le rotte cambiate per un ciclo ogni 0,1 s a velocità 2,5×, incluse virate, remi, edifici datati, rive e distanze dai ponti. Verificate per un’ora ogni 0,25 s tutte le coppie potenzialmente in conflitto con le barche insulari. Verificate selezione, gradi, visibilità e indicazioni bilingui di velocità in Node."
+        }
       }
     }
   },
@@ -139,6 +265,66 @@
         "en": "Re-check of the fixed feature by an independent agent at b60d5cd2 and again at the final bake, 67b47ebf: passed. The record keeps the lateen ships under way to a zone of the basin of San Marco, the Giudecca canal and the water off Castello and the Arsenale; the three sail off Castello, by San Giorgio and in the Giudecca canal, every part of each inside the zone over a full period, and the motion reason says so in both languages. The re-bakes that keep boats out of drawn buildings, tested against each boat’s whole drawn plan, replaced 7 moored rows in all, each of which met a drawn building, with others on water and clear of buildings and of every other boat, the berths and densities unchanged; no still boat’s whole plan meets a drawn building, and every boat under way, posed over an hour, keeps its hull and oars off land, out of buildings, from under bridges if masted, and clear of still boats and other boats. The shortfall sentences state the rii’s 23 of 48 gondolas and 29 of 32 rowing boats, 52 rather than 80, which placing the rowing boats alone confirms, and the canals’ 32 of 33 gondolas, 54 rather than 55, as the shipped statistics give, in both languages.",
         "it": "Nuova verifica dell’elemento corretto da parte di un agente indipendente a b60d5cd2 e di nuovo sul calcolo finale, 67b47ebf: superata. Il record tiene le navi latine in navigazione in una zona che comprende il bacino di San Marco, il canale della Giudecca e le acque davanti a Castello e all’Arsenale; le tre navi navigano davanti a Castello, presso San Giorgio e nel canale della Giudecca, ogni loro parte dentro la zona per un intero periodo, e la motivazione del movimento lo dice in entrambe le lingue. I nuovi calcoli, che tengono le barche fuori dagli edifici disegnati verificando l’intera pianta disegnata di ogni barca, hanno sostituito in tutto 7 barche ormeggiate, ciascuna delle quali toccava un edificio disegnato, con altre sull’acqua, lontane dagli edifici e da ogni altra barca, con ormeggi singoli e densità invariati; la pianta intera di nessuna barca ferma tocca un edificio disegnato, e ogni barca in navigazione, mossa per un’ora, tiene scafo e remi fuori da terra e dagli edifici, lontano dai ponti se alberata e lontano dalle barche ferme e dalle altre barche. Le frasi sulle carenze indicano, in entrambe le lingue, nei rii 23 gondole su 48 e 29 barche a remi su 32, 52 anziché 80, come conferma la prova delle barche a remi collocate da sole, e nei canali 32 gondole su 33, 54 anziché 55, come danno le statistiche pubblicate."
       }
+    },
+    "islands": {
+      "status": "passed",
+      "reviewed": "ec30ab5a",
+      "run": "boats-1500-ec30ab5a",
+      "reviewer": {
+        "en": "Independent review agent who did not research, place, model or animate this island traffic.",
+        "it": "Agente di revisione indipendente che non ha ricercato, collocato, modellato o animato questo traffico insulare."
+      },
+      "date": "2026-12-13",
+      "method": {
+        "en": "Compared city traffic with 8d2d4c866. Checked all added boats against dated types, grades, crew, route and area counts, banks, buildings and modelled depth. Tested every moving boat, including oar reach and turns, at 0.25 s intervals through a full period and all potentially overlapping vessel pairs on the shared clock for an hour. Seeded 12 non-berth island boats with scripts/boats.mjs reviewSample. Checked the sample and added berth for picking, inspection and visibility at both detail levels in Three.js scenes in Node, and checked hidden and reduced-motion controls. Checked reader cards in both languages. No browser or hardware rendering was used.",
+        "it": "Traffico cittadino confrontato con 8d2d4c866. Verificate tutte le barche aggiunte rispetto a tipi datati, gradi, equipaggi, conteggi per percorso e area, rive, edifici e profondità del modello. Controllata ogni barca in movimento, con ingombro dei remi e virate, ogni 0,25 s per un intero periodo e ogni coppia di imbarcazioni a possibile contatto per un’ora sullo stesso orologio. Campione di 12 barche insulari, esclusi gli ormeggi individuali, estratto con reviewSample di scripts/boats.mjs. Verificate selezione, ispezione e visibilità ai due livelli di dettaglio del campione e dell’ormeggio aggiunto in scene Three.js in Node, oltre alla pausa a scheda nascosta e alla riduzione del movimento. Schede controllate nelle due lingue. Nessun uso del browser o del rendering hardware."
+      },
+      "sample": [
+        "1500-m-rbc94i",
+        "1500-w-bz2q3a",
+        "1500-w-vdjfn0",
+        "1500-w-grvz44",
+        "1500-m-541na0",
+        "1500-m-fz5wkd",
+        "1500-m-1z59nv",
+        "1500-w-29dbz8",
+        "1500-m-g1ec92",
+        "1500-m-gzmoqy",
+        "1500-m-3x3g4c",
+        "1500-m-4x550g"
+      ],
+      "berthsChecked": 0,
+      "failures": [],
+      "total": 251,
+      "underWay": 22,
+      "posesChecked": 47433,
+      "nearbyPairsChecked": 140,
+      "berths": [],
+      "recheck": {
+        "result": "passed",
+        "reviewed": "292d0bff",
+        "sample": [
+          "1500-m-rbc94i",
+          "1500-w-bz2q3a",
+          "1500-w-grvz44",
+          "1500-m-541na0",
+          "1500-m-fz5wkd",
+          "1500-m-1z59nv",
+          "1500-w-29dbz8",
+          "1500-m-g1ec92",
+          "1500-m-gzmoqy",
+          "1500-m-3x3g4c",
+          "1500-m-4x550g",
+          "1500-m-tsqaip"
+        ],
+        "changedRoutes": 5,
+        "changedMoorings": 1,
+        "poses": 11150,
+        "method": {
+          "en": "City fleet, routes and counts match origin/main. Retained the original sample and used its seed for replacements. Checked all changed routes through a cycle at 0.1 s intervals at 2.5× speed including turns, oars, dated buildings, banks and bridge clearances. Checked all potentially intersecting island traffic pairs for an hour at 0.25 s intervals. Checked selection, grade display, visibility and bilingual speed notices in Node.",
+          "it": "Flotta, rotte e conteggi cittadini corrispondono a origin/main. Conservato il campione originale e riutilizzato il suo seme per le sostituzioni. Controllate tutte le rotte cambiate per un ciclo ogni 0,1 s a velocità 2,5×, incluse virate, remi, edifici datati, rive e distanze dai ponti. Verificate per un’ora ogni 0,25 s tutte le coppie potenzialmente in conflitto con le barche insulari. Verificate selezione, gradi, visibilità e indicazioni bilingui di velocità in Node."
+        }
+      }
     }
   },
   "c1729": {
@@ -176,6 +362,66 @@
       "note": {
         "en": "Re-checks by an independent agent of the re-bakes and the fixed nits at b60d5cd2 and finally 67b47ebf: passed. The five moored rows the two re-bakes replaced for touching drawn buildings, three and then two, gave way to rows that lie wholly on the water, in no drawn building and clear of every boat, as does every other placed boat; the berths and all other moored rows are unchanged. After both re-bakes the rii hold 29 of 56 gondolas without felze and 31 of 64 small rowing boats, 100 boats under way of 160, as the regenerated reason states in both languages, every other type in full. Every boat under way, posed every quarter second over an hour, stays on the water, out of every drawn building and clear of every other boat, with no masted vessel under a bridge. The forward gondolier’s ochre jacket, the tartana’s bare near yards, and the burchiello’s rowed 4 km/h beside the towed passage and Keysler’s Italian miles are stated as drawn, in English and Italian, and the boats changed at b60d5cd2 read right on the map and in the reader.",
         "it": "Nuove verifiche da parte di un agente indipendente dei nuovi calcoli e dei rilievi minori corretti a b60d5cd2 e infine a 67b47ebf: superate. Le cinque barche ormeggiate che i due nuovi calcoli hanno sostituito perché toccavano edifici disegnati, tre e poi due, hanno lasciato il posto a barche che stanno interamente sull’acqua, in nessun edificio disegnato e lontane da ogni barca, come ogni altra barca collocata; gli ormeggi singoli e tutte le altre barche ormeggiate sono invariati. Dopo i due nuovi calcoli i rii accolgono 29 gondole senza felze su 56 e 31 barchette a remi su 64, 100 barche in navigazione su 160, come dichiara in entrambe le lingue la motivazione rigenerata, e ogni altro tipo per intero. Ogni barca in navigazione, mossa ogni quarto di secondo per un’ora, resta sull’acqua, fuori da ogni edificio disegnato e lontana da ogni altra barca, e nessuna imbarcazione alberata passa sotto un ponte. La giubba ocra del gondoliere di prua, i pennoni nudi dei bastimenti più vicini e i 4 km/h a remi del burchiello, accanto al viaggio rimorchiato e alle miglia italiane di Keysler, sono dichiarati come disegnati, in inglese e in italiano, e le barche cambiate a b60d5cd2 sono corrette sulla mappa e nella scheda."
+      }
+    },
+    "islands": {
+      "status": "passed",
+      "reviewed": "ec30ab5a",
+      "run": "boats-c1729-ec30ab5a",
+      "reviewer": {
+        "en": "Independent review agent who did not research, place, model or animate this island traffic.",
+        "it": "Agente di revisione indipendente che non ha ricercato, collocato, modellato o animato questo traffico insulare."
+      },
+      "date": "2026-12-13",
+      "method": {
+        "en": "Compared city traffic with 8d2d4c866. Checked all added boats against dated types, grades, crew, route and area counts, banks, buildings and modelled depth. Tested every moving boat, including oar reach and turns, at 0.25 s intervals through a full period and all potentially overlapping vessel pairs on the shared clock for an hour. Seeded 12 non-berth island boats with scripts/boats.mjs reviewSample. Checked the sample and added berth for picking, inspection and visibility at both detail levels in Three.js scenes in Node, and checked hidden and reduced-motion controls. Checked reader cards in both languages. No browser or hardware rendering was used.",
+        "it": "Traffico cittadino confrontato con 8d2d4c866. Verificate tutte le barche aggiunte rispetto a tipi datati, gradi, equipaggi, conteggi per percorso e area, rive, edifici e profondità del modello. Controllata ogni barca in movimento, con ingombro dei remi e virate, ogni 0,25 s per un intero periodo e ogni coppia di imbarcazioni a possibile contatto per un’ora sullo stesso orologio. Campione di 12 barche insulari, esclusi gli ormeggi individuali, estratto con reviewSample di scripts/boats.mjs. Verificate selezione, ispezione e visibilità ai due livelli di dettaglio del campione e dell’ormeggio aggiunto in scene Three.js in Node, oltre alla pausa a scheda nascosta e alla riduzione del movimento. Schede controllate nelle due lingue. Nessun uso del browser o del rendering hardware."
+      },
+      "sample": [
+        "c1729-m-ms5xzy",
+        "c1729-m-uc2g4r",
+        "c1729-m-d9k8w9",
+        "c1729-m-3jxmhn",
+        "c1729-m-eu2i50",
+        "c1729-m-rocud0",
+        "c1729-m-p8frqg",
+        "c1729-m-blf7nh",
+        "c1729-m-kxr9da",
+        "c1729-m-s15kea",
+        "c1729-m-me5e4f",
+        "c1729-m-ycicq7"
+      ],
+      "berthsChecked": 0,
+      "failures": [],
+      "total": 240,
+      "underWay": 24,
+      "posesChecked": 71741,
+      "nearbyPairsChecked": 158,
+      "berths": [],
+      "recheck": {
+        "result": "passed",
+        "reviewed": "292d0bff",
+        "sample": [
+          "c1729-m-ms5xzy",
+          "c1729-m-uc2g4r",
+          "c1729-m-d9k8w9",
+          "c1729-m-3jxmhn",
+          "c1729-m-eu2i50",
+          "c1729-m-rocud0",
+          "c1729-m-p8frqg",
+          "c1729-m-blf7nh",
+          "c1729-m-kxr9da",
+          "c1729-m-s15kea",
+          "c1729-m-me5e4f",
+          "c1729-m-ycicq7"
+        ],
+        "changedRoutes": 7,
+        "changedMoorings": 0,
+        "poses": 16396,
+        "method": {
+          "en": "City fleet, routes and counts match origin/main. Retained the original sample and used its seed for replacements. Checked all changed routes through a cycle at 0.1 s intervals at 2.5× speed including turns, oars, dated buildings, banks and bridge clearances. Checked all potentially intersecting island traffic pairs for an hour at 0.25 s intervals. Checked selection, grade display, visibility and bilingual speed notices in Node.",
+          "it": "Flotta, rotte e conteggi cittadini corrispondono a origin/main. Conservato il campione originale e riutilizzato il suo seme per le sostituzioni. Controllate tutte le rotte cambiate per un ciclo ogni 0,1 s a velocità 2,5×, incluse virate, remi, edifici datati, rive e distanze dai ponti. Verificate per un’ora ogni 0,25 s tutte le coppie potenzialmente in conflitto con le barche insulari. Verificate selezione, gradi, visibilità e indicazioni bilingui di velocità in Node."
+        }
       }
     }
   },
@@ -333,6 +579,66 @@
         "en": "Re-check of the fixed features by an independent agent, at b9ee2e6c, ae9542da and finally 3866333f: passed. Every boat under way moves on its own water, with no hull or oar meeting land, a moored boat or another boat over an hour; each type meets its quota except the gondolas of the rii, as the record states; the gondoliers’ dress, the ferro and the trabaccolo’s bowsprit match their reasons; and the hulls draw whole at pitch 0. Re-checks by an independent agent of the re-bakes at b60d5cd2 and finally 67b47ebf: passed. The seven moored rows the two re-bakes replaced for touching drawn buildings, four and then three, among them the sampled 1846-m-5b2rdq, gave way to rows that lie wholly on the water, in no drawn building and clear of every boat, as does every other placed boat; the berths and all other moored rows are unchanged. Eleven boats under way in the rii changed at b60d5cd2 and seven routes moved at 67b47ebf; every type still meets its quota except the rii’s gondolas, 21 of 45, with 76 of 100 boats under way there, as the regenerated reason states. Every boat under way, posed every quarter second over an hour, stays on the water, out of every drawn building and clear of every other boat, with no masted vessel under a bridge. The sandolo’s motion reason takes its starboard oar from Penzo’s gondola page and its stroke as the principal of his three kinds of Venetian rowing, as those pages say, in English and Italian, and the boats changed at b60d5cd2 read right on the map and in the reader.",
         "it": "Nuova verifica degli elementi corretti da parte di un agente indipendente, a b9ee2e6c, ae9542da e infine 3866333f: superata. Ogni barca in navigazione si muove su un’acqua propria, senza che scafo o remo tocchi terra, una barca ormeggiata o un’altra barca in un’ora; ogni tipo raggiunge la sua quota salvo le gondole dei rii, come dichiara il record; l’abito dei gondolieri, il ferro e il bompresso del trabaccolo corrispondono alle motivazioni; e gli scafi sono disegnati per intero a inclinazione 0. Nuove verifiche da parte di un agente indipendente dei nuovi calcoli a b60d5cd2 e infine a 67b47ebf: superate. Le sette barche ormeggiate che i due nuovi calcoli hanno sostituito perché toccavano edifici disegnati, quattro e poi tre, fra cui la 1846-m-5b2rdq del campione, hanno lasciato il posto a barche che stanno interamente sull’acqua, in nessun edificio disegnato e lontane da ogni barca, come ogni altra barca collocata; gli ormeggi singoli e tutte le altre barche ormeggiate sono invariati. A b60d5cd2 sono cambiate undici barche in navigazione nei rii e a 67b47ebf si sono spostate sette rotte; ogni tipo raggiunge ancora la sua quota salvo le gondole dei rii, 21 su 45, con 76 barche in navigazione nei rii su 100, come dichiara la motivazione rigenerata. Ogni barca in navigazione, mossa ogni quarto di secondo per un’ora, resta sull’acqua, fuori da ogni edificio disegnato e lontana da ogni altra barca, e nessuna imbarcazione alberata passa sotto un ponte. La motivazione del movimento del sandolo trae il remo a destra dalla pagina di Penzo sulla gondola e la voga dalla principale dei suoi tre tipi di voga alla veneta, come dicono quelle pagine, in inglese e in italiano, e le barche cambiate a b60d5cd2 sono corrette sulla mappa e nella scheda."
       }
+    },
+    "islands": {
+      "status": "passed",
+      "reviewed": "ec30ab5a",
+      "run": "boats-1846-ec30ab5a",
+      "reviewer": {
+        "en": "Independent review agent who did not research, place, model or animate this island traffic.",
+        "it": "Agente di revisione indipendente che non ha ricercato, collocato, modellato o animato questo traffico insulare."
+      },
+      "date": "2026-12-13",
+      "method": {
+        "en": "Compared city traffic with 8d2d4c866. Checked all added boats against dated types, grades, crew, route and area counts, banks, buildings and modelled depth. Tested every moving boat, including oar reach and turns, at 0.25 s intervals through a full period and all potentially overlapping vessel pairs on the shared clock for an hour. Seeded 12 non-berth island boats with scripts/boats.mjs reviewSample. Checked the sample and added berth for picking, inspection and visibility at both detail levels in Three.js scenes in Node, and checked hidden and reduced-motion controls. Checked reader cards in both languages. No browser or hardware rendering was used.",
+        "it": "Traffico cittadino confrontato con 8d2d4c866. Verificate tutte le barche aggiunte rispetto a tipi datati, gradi, equipaggi, conteggi per percorso e area, rive, edifici e profondità del modello. Controllata ogni barca in movimento, con ingombro dei remi e virate, ogni 0,25 s per un intero periodo e ogni coppia di imbarcazioni a possibile contatto per un’ora sullo stesso orologio. Campione di 12 barche insulari, esclusi gli ormeggi individuali, estratto con reviewSample di scripts/boats.mjs. Verificate selezione, ispezione e visibilità ai due livelli di dettaglio del campione e dell’ormeggio aggiunto in scene Three.js in Node, oltre alla pausa a scheda nascosta e alla riduzione del movimento. Schede controllate nelle due lingue. Nessun uso del browser o del rendering hardware."
+      },
+      "sample": [
+        "1846-w-uk9ez8",
+        "1846-m-14tn5g",
+        "1846-w-j3mx7z",
+        "1846-m-wiunsx",
+        "1846-m-xsykgb",
+        "1846-m-3dqs26",
+        "1846-m-clprto",
+        "1846-m-wg65i4",
+        "1846-m-3pffji",
+        "1846-m-viy02l",
+        "1846-m-owyl74",
+        "1846-m-w136lv"
+      ],
+      "berthsChecked": 0,
+      "failures": [],
+      "total": 347,
+      "underWay": 32,
+      "posesChecked": 84602,
+      "nearbyPairsChecked": 196,
+      "berths": [],
+      "recheck": {
+        "result": "passed",
+        "reviewed": "292d0bff",
+        "sample": [
+          "1846-w-uk9ez8",
+          "1846-m-14tn5g",
+          "1846-w-j3mx7z",
+          "1846-m-wiunsx",
+          "1846-m-xsykgb",
+          "1846-m-3dqs26",
+          "1846-m-clprto",
+          "1846-m-wg65i4",
+          "1846-m-3pffji",
+          "1846-m-viy02l",
+          "1846-m-owyl74",
+          "1846-m-w136lv"
+        ],
+        "changedRoutes": 6,
+        "changedMoorings": 0,
+        "poses": 12293,
+        "method": {
+          "en": "City fleet, routes and counts match origin/main. Retained the original sample and used its seed for replacements. Checked all changed routes through a cycle at 0.1 s intervals at 2.5× speed including turns, oars, dated buildings, banks and bridge clearances. Checked all potentially intersecting island traffic pairs for an hour at 0.25 s intervals. Checked selection, grade display, visibility and bilingual speed notices in Node.",
+          "it": "Flotta, rotte e conteggi cittadini corrispondono a origin/main. Conservato il campione originale e riutilizzato il suo seme per le sostituzioni. Controllate tutte le rotte cambiate per un ciclo ogni 0,1 s a velocità 2,5×, incluse virate, remi, edifici datati, rive e distanze dai ponti. Verificate per un’ora ogni 0,25 s tutte le coppie potenzialmente in conflitto con le barche insulari. Verificate selezione, gradi, visibilità e indicazioni bilingui di velocità in Node."
+        }
+      }
     }
   },
   "c1863": {
@@ -370,6 +676,66 @@
       "note": {
         "en": "Re-check by an independent agent of what the fix re-bakes and the nit fixes changed, at b60d5cd2 and finally 67b47ebf: passed. Five moored rows were replaced, four that lay in drawn buildings and a trabaccolo whose bowsprit met one, each by a place clear of every building; the berths and the sample are unchanged. Every boat under way, posed every half second for an hour, keeps its whole plan clear of land, drawn buildings, the walled Arsenale, moored boats and other boats, with no masted vessel over a bridge; the rii hold 76 boats under way, 21 of the 45 gondolas, as the record states. The revised motion, appearance and date reasons match Penzo and Murray’s pages 344 and 545 in both languages.",
         "it": "Nuova verifica da parte di un agente indipendente di ciò che i nuovi calcoli e le correzioni minori hanno cambiato, a b60d5cd2 e infine a 67b47ebf: superata. Cinque barche ormeggiate sono state sostituite, quattro che stavano in edifici disegnati e un trabaccolo il cui bompresso ne toccava uno, ciascuna con un posto lontano da ogni edificio; ormeggi singoli e campione sono invariati. Ogni barca in navigazione, mossa ogni mezzo secondo per un’ora, tiene tutta la sua pianta lontana da terra, dagli edifici disegnati, dalle acque cintate dell’Arsenale, dalle barche ormeggiate e dalle altre barche, senza alcuna imbarcazione con alberi sopra un ponte; i rii accolgono 76 barche in navigazione, 21 gondole su 45, come dichiara il record. Le motivazioni riviste di movimento, aspetto e data corrispondono a Penzo e alle pagine 344 e 545 di Murray in entrambe le lingue."
+      }
+    },
+    "islands": {
+      "status": "passed",
+      "reviewed": "ec30ab5a",
+      "run": "boats-c1863-ec30ab5a",
+      "reviewer": {
+        "en": "Independent review agent who did not research, place, model or animate this island traffic.",
+        "it": "Agente di revisione indipendente che non ha ricercato, collocato, modellato o animato questo traffico insulare."
+      },
+      "date": "2026-12-13",
+      "method": {
+        "en": "Compared city traffic with 8d2d4c866. Checked all added boats against dated types, grades, crew, route and area counts, banks, buildings and modelled depth. Tested every moving boat, including oar reach and turns, at 0.25 s intervals through a full period and all potentially overlapping vessel pairs on the shared clock for an hour. Seeded 12 non-berth island boats with scripts/boats.mjs reviewSample. Checked the sample and added berth for picking, inspection and visibility at both detail levels in Three.js scenes in Node, and checked hidden and reduced-motion controls. Checked reader cards in both languages. No browser or hardware rendering was used.",
+        "it": "Traffico cittadino confrontato con 8d2d4c866. Verificate tutte le barche aggiunte rispetto a tipi datati, gradi, equipaggi, conteggi per percorso e area, rive, edifici e profondità del modello. Controllata ogni barca in movimento, con ingombro dei remi e virate, ogni 0,25 s per un intero periodo e ogni coppia di imbarcazioni a possibile contatto per un’ora sullo stesso orologio. Campione di 12 barche insulari, esclusi gli ormeggi individuali, estratto con reviewSample di scripts/boats.mjs. Verificate selezione, ispezione e visibilità ai due livelli di dettaglio del campione e dell’ormeggio aggiunto in scene Three.js in Node, oltre alla pausa a scheda nascosta e alla riduzione del movimento. Schede controllate nelle due lingue. Nessun uso del browser o del rendering hardware."
+      },
+      "sample": [
+        "c1863-m-o86ejd",
+        "c1863-m-3n0zld",
+        "c1863-m-wa44m7",
+        "c1863-m-ieqhe2",
+        "c1863-m-z4nasf",
+        "c1863-m-y6wdlf",
+        "c1863-m-ijag7m",
+        "c1863-m-gch3l0",
+        "c1863-m-8555y2",
+        "c1863-m-hqijpe",
+        "c1863-m-8fh3tf",
+        "c1863-m-72zs6g"
+      ],
+      "berthsChecked": 0,
+      "failures": [],
+      "total": 352,
+      "underWay": 32,
+      "posesChecked": 82611,
+      "nearbyPairsChecked": 224,
+      "berths": [],
+      "recheck": {
+        "result": "passed",
+        "reviewed": "292d0bff",
+        "sample": [
+          "c1863-m-o86ejd",
+          "c1863-m-3n0zld",
+          "c1863-m-wa44m7",
+          "c1863-m-ieqhe2",
+          "c1863-m-z4nasf",
+          "c1863-m-y6wdlf",
+          "c1863-m-ijag7m",
+          "c1863-m-gch3l0",
+          "c1863-m-8555y2",
+          "c1863-m-hqijpe",
+          "c1863-m-8fh3tf",
+          "c1863-m-72zs6g"
+        ],
+        "changedRoutes": 7,
+        "changedMoorings": 0,
+        "poses": 17239,
+        "method": {
+          "en": "City fleet, routes and counts match origin/main. Retained the original sample and used its seed for replacements. Checked all changed routes through a cycle at 0.1 s intervals at 2.5× speed including turns, oars, dated buildings, banks and bridge clearances. Checked all potentially intersecting island traffic pairs for an hour at 0.25 s intervals. Checked selection, grade display, visibility and bilingual speed notices in Node.",
+          "it": "Flotta, rotte e conteggi cittadini corrispondono a origin/main. Conservato il campione originale e riutilizzato il suo seme per le sostituzioni. Controllate tutte le rotte cambiate per un ciclo ogni 0,1 s a velocità 2,5×, incluse virate, remi, edifici datati, rive e distanze dai ponti. Verificate per un’ora ogni 0,25 s tutte le coppie potenzialmente in conflitto con le barche insulari. Verificate selezione, gradi, visibilità e indicazioni bilingui di velocità in Node."
+        }
       }
     }
   },
@@ -422,6 +788,66 @@
       "note": {
         "en": "Re-check of the fixed feature, and of what the fix re-bakes and the nit fixes changed, by an independent agent at b60d5cd2 and finally 67b47ebf: passed. The five vaporetti run only inside the record’s two zones on Baedeker’s line, from Santa Chiara to the Scalzi, in the upper Grand Canal, by the Accademia and at the canal’s mouth, and none leaves them in an hour. Eight moored rows were replaced, six that lay in drawn buildings and two trabaccoli whose bowsprits met one, each by a place clear of every building; the berths and the sample are unchanged. Every boat under way keeps its whole plan clear of land, drawn buildings, the walled Arsenale, moored boats and other boats, with no masted or funnelled vessel over a bridge; the rii hold 79 boats under way, 24 of the 45 gondolas. The under-way, vaporetto and felze reasons match ANVO, Baedeker and the drawn counts in both languages, and say where the sources differ on 1881 and 1883.",
         "it": "Nuova verifica dell’elemento corretto, e di ciò che i nuovi calcoli e le correzioni minori hanno cambiato, da parte di un agente indipendente a b60d5cd2 e infine a 67b47ebf: superata. I cinque vaporetti percorrono solo le due zone del record sulla linea di Baedeker, da Santa Chiara agli Scalzi, nel Canal Grande superiore, presso l’Accademia e alla foce del canale, e nessuno ne esce in un’ora. Otto barche ormeggiate sono state sostituite, sei che stavano in edifici disegnati e due trabaccoli il cui bompresso ne toccava uno, ciascuna con un posto lontano da ogni edificio; ormeggi singoli e campione sono invariati. Ogni barca in navigazione tiene tutta la sua pianta lontana da terra, dagli edifici disegnati, dalle acque cintate dell’Arsenale, dalle barche ormeggiate e dalle altre barche, senza alcuna imbarcazione con alberi o fumaiolo sopra un ponte; i rii accolgono 79 barche in navigazione, 24 gondole su 45. Le motivazioni della navigazione, del vaporetto e della gondola con felze corrispondono all’ANVO, a Baedeker e ai numeri disegnati in entrambe le lingue, e dicono dove le fonti discordano sul 1881 e sul 1883."
+      }
+    },
+    "islands": {
+      "status": "passed",
+      "reviewed": "ec30ab5a",
+      "run": "boats-c1886-ec30ab5a",
+      "reviewer": {
+        "en": "Independent review agent who did not research, place, model or animate this island traffic.",
+        "it": "Agente di revisione indipendente che non ha ricercato, collocato, modellato o animato questo traffico insulare."
+      },
+      "date": "2026-12-13",
+      "method": {
+        "en": "Compared city traffic with 8d2d4c866. Checked all added boats against dated types, grades, crew, route and area counts, banks, buildings and modelled depth. Tested every moving boat, including oar reach and turns, at 0.25 s intervals through a full period and all potentially overlapping vessel pairs on the shared clock for an hour. Seeded 12 non-berth island boats with scripts/boats.mjs reviewSample. Checked the sample and added berth for picking, inspection and visibility at both detail levels in Three.js scenes in Node, and checked hidden and reduced-motion controls. Checked reader cards in both languages. No browser or hardware rendering was used.",
+        "it": "Traffico cittadino confrontato con 8d2d4c866. Verificate tutte le barche aggiunte rispetto a tipi datati, gradi, equipaggi, conteggi per percorso e area, rive, edifici e profondità del modello. Controllata ogni barca in movimento, con ingombro dei remi e virate, ogni 0,25 s per un intero periodo e ogni coppia di imbarcazioni a possibile contatto per un’ora sullo stesso orologio. Campione di 12 barche insulari, esclusi gli ormeggi individuali, estratto con reviewSample di scripts/boats.mjs. Verificate selezione, ispezione e visibilità ai due livelli di dettaglio del campione e dell’ormeggio aggiunto in scene Three.js in Node, oltre alla pausa a scheda nascosta e alla riduzione del movimento. Schede controllate nelle due lingue. Nessun uso del browser o del rendering hardware."
+      },
+      "sample": [
+        "c1886-w-yfp0in",
+        "c1886-m-t0f62w",
+        "c1886-m-wglme6",
+        "c1886-w-mszqfv",
+        "c1886-m-37t98w",
+        "c1886-m-ggenw8",
+        "c1886-m-f8u1x2",
+        "c1886-m-zjfaqf",
+        "c1886-w-4s8qcy",
+        "c1886-w-1gxjrg",
+        "c1886-m-xogryw",
+        "c1886-m-6f6zdk"
+      ],
+      "berthsChecked": 0,
+      "failures": [],
+      "total": 362,
+      "underWay": 35,
+      "posesChecked": 103461,
+      "nearbyPairsChecked": 240,
+      "berths": [],
+      "recheck": {
+        "result": "passed",
+        "reviewed": "292d0bff",
+        "sample": [
+          "c1886-w-yfp0in",
+          "c1886-m-t0f62w",
+          "c1886-m-wglme6",
+          "c1886-w-mszqfv",
+          "c1886-m-37t98w",
+          "c1886-m-ggenw8",
+          "c1886-m-f8u1x2",
+          "c1886-m-zjfaqf",
+          "c1886-w-4s8qcy",
+          "c1886-w-1gxjrg",
+          "c1886-m-xogryw",
+          "c1886-m-6f6zdk"
+        ],
+        "changedRoutes": 7,
+        "changedMoorings": 1,
+        "poses": 19206,
+        "method": {
+          "en": "City fleet, routes and counts match origin/main. Retained the original sample and used its seed for replacements. Checked all changed routes through a cycle at 0.1 s intervals at 2.5× speed including turns, oars, dated buildings, banks and bridge clearances. Checked all potentially intersecting island traffic pairs for an hour at 0.25 s intervals. Checked selection, grade display, visibility and bilingual speed notices in Node.",
+          "it": "Flotta, rotte e conteggi cittadini corrispondono a origin/main. Conservato il campione originale e riutilizzato il suo seme per le sostituzioni. Controllate tutte le rotte cambiate per un ciclo ogni 0,1 s a velocità 2,5×, incluse virate, remi, edifici datati, rive e distanze dai ponti. Verificate per un’ora ogni 0,25 s tutte le coppie potenzialmente in conflitto con le barche insulari. Verificate selezione, gradi, visibilità e indicazioni bilingui di velocità in Node."
+        }
       }
     }
   },
@@ -487,6 +913,66 @@
       "note": {
         "en": "Re-checked by an independent agent at b60d5cd2 and again on the final bake at 67b47ebf: passed. The bake’s plan and the hour test cut every triangle at 2 m, so the trabaccolo’s bowsprit counts out to 13.59 m ahead. Posed every half second over a full period, with every part lower than 2 m read every 0.1 m along the mesh’s edges, none of the 198 boats under way touches land, a drawn building, a bridge (for those with masts or funnels), a moored boat or another boat under way over an hour; no pose’s whole drawn plan meets a building; and 1913-w-7fj3dc turns clear of the Riva, only its bowsprit’s tip, above 2 m, reaching the quay’s edge. The moored rows the building rule replaced, nine at a4995e19 and five at ef3327c4, lie on water, in no building and clear of other boats, and the berths are unchanged. The gondola’s motion reason states Baedeker’s advice of two gondoliers and Cherini’s 10–13 strokes a minute; the lower bow, stem head 0.90 m and ferro top 1.47 m, lies within the re-measured 0.85–1.0 m and 1.3–1.6 m and near this reviewer’s own estimate; the asymmetry is graded C; the rii’s 58 boats under way are stated as short of the record’s lowest 60; a gondola at 4 km/h takes about 12 strokes a minute; the nits are fixed, and both languages agree.",
         "it": "Nuova verifica da parte di un agente indipendente a b60d5cd2 e di nuovo sul calcolo finale a 67b47ebf: superata. La pianta del calcolo e il test di un’ora tagliano ogni triangolo a 2 m, perciò il bompresso del trabaccolo conta fino a 13,59 m a proravia. Mosse ogni mezzo secondo lungo un intero periodo, con ogni parte più bassa di 2 m letta ogni 0,1 m lungo i lati della mesh, nessuna delle 198 barche in navigazione tocca terra, un edificio disegnato, un ponte (per quelle con alberi o fumaioli), una barca ormeggiata o un’altra barca in navigazione in un’ora; in nessuna posizione l’intera pianta disegnata tocca un edificio; e 1913-w-7fj3dc vira discosta dalla Riva, con la sola punta del bompresso, sopra i 2 m, che giunge al bordo della banchina. Le barche ormeggiate ricollocate dalla regola degli edifici, nove a a4995e19 e cinque a ef3327c4, stanno sull’acqua, in nessun edificio e lontane dalle altre barche, e gli ormeggi singoli sono invariati. La motivazione del movimento della gondola riporta il consiglio del Baedeker di due gondolieri e le 10–13 battute al minuto di Cherini; la prua più bassa, con la cima della ruota a 0,90 m e la cima del ferro a 1,47 m, sta entro gli 0,85–1,0 m e gli 1,3–1,6 m rimisurati e vicino alla stima di questo revisore; l’asimmetria ha il grado C; le 58 barche in navigazione nei rii sono dichiarate al di sotto della stima più bassa del record, 60; una gondola a 4 km/h fa circa 12 battute al minuto; le osservazioni minori sono corrette, e le due lingue concordano."
+      }
+    },
+    "islands": {
+      "status": "passed",
+      "reviewed": "ec30ab5a",
+      "run": "boats-1913-ec30ab5a",
+      "reviewer": {
+        "en": "Independent review agent who did not research, place, model or animate this island traffic.",
+        "it": "Agente di revisione indipendente che non ha ricercato, collocato, modellato o animato questo traffico insulare."
+      },
+      "date": "2026-12-13",
+      "method": {
+        "en": "Compared city traffic with 8d2d4c866. Checked all added boats against dated types, grades, crew, route and area counts, banks, buildings and modelled depth. Tested every moving boat, including oar reach and turns, at 0.25 s intervals through a full period and all potentially overlapping vessel pairs on the shared clock for an hour. Seeded 12 non-berth island boats with scripts/boats.mjs reviewSample. Checked the sample and added berth for picking, inspection and visibility at both detail levels in Three.js scenes in Node, and checked hidden and reduced-motion controls. Checked reader cards in both languages. No browser or hardware rendering was used.",
+        "it": "Traffico cittadino confrontato con 8d2d4c866. Verificate tutte le barche aggiunte rispetto a tipi datati, gradi, equipaggi, conteggi per percorso e area, rive, edifici e profondità del modello. Controllata ogni barca in movimento, con ingombro dei remi e virate, ogni 0,25 s per un intero periodo e ogni coppia di imbarcazioni a possibile contatto per un’ora sullo stesso orologio. Campione di 12 barche insulari, esclusi gli ormeggi individuali, estratto con reviewSample di scripts/boats.mjs. Verificate selezione, ispezione e visibilità ai due livelli di dettaglio del campione e dell’ormeggio aggiunto in scene Three.js in Node, oltre alla pausa a scheda nascosta e alla riduzione del movimento. Schede controllate nelle due lingue. Nessun uso del browser o del rendering hardware."
+      },
+      "sample": [
+        "1913-m-a0km5j",
+        "1913-m-umfn7v",
+        "1913-m-mhuw4q",
+        "1913-m-7xw63t",
+        "1913-m-qli0tv",
+        "1913-m-an68r1",
+        "1913-m-ag0zqq",
+        "1913-m-9ham60",
+        "1913-m-qg88uc",
+        "1913-m-dlmkn4",
+        "1913-m-w9zt8z",
+        "1913-m-6iwruv"
+      ],
+      "berthsChecked": 0,
+      "failures": [],
+      "total": 467,
+      "underWay": 35,
+      "posesChecked": 118862,
+      "nearbyPairsChecked": 366,
+      "berths": [],
+      "recheck": {
+        "result": "passed",
+        "reviewed": "292d0bff",
+        "sample": [
+          "1913-m-a0km5j",
+          "1913-m-umfn7v",
+          "1913-m-mhuw4q",
+          "1913-m-7xw63t",
+          "1913-m-qli0tv",
+          "1913-m-an68r1",
+          "1913-m-ag0zqq",
+          "1913-m-9ham60",
+          "1913-m-qg88uc",
+          "1913-m-dlmkn4",
+          "1913-m-w9zt8z",
+          "1913-m-6iwruv"
+        ],
+        "changedRoutes": 8,
+        "changedMoorings": 1,
+        "poses": 26720,
+        "method": {
+          "en": "City fleet, routes and counts match origin/main. Retained the original sample and used its seed for replacements. Checked all changed routes through a cycle at 0.1 s intervals at 2.5× speed including turns, oars, dated buildings, banks and bridge clearances. Checked all potentially intersecting island traffic pairs for an hour at 0.25 s intervals. Checked selection, grade display, visibility and bilingual speed notices in Node.",
+          "it": "Flotta, rotte e conteggi cittadini corrispondono a origin/main. Conservato il campione originale e riutilizzato il suo seme per le sostituzioni. Controllate tutte le rotte cambiate per un ciclo ogni 0,1 s a velocità 2,5×, incluse virate, remi, edifici datati, rive e distanze dai ponti. Verificate per un’ora ogni 0,25 s tutte le coppie potenzialmente in conflitto con le barche insulari. Verificate selezione, gradi, visibilità e indicazioni bilingui di velocità in Node."
+        }
       }
     }
   },
@@ -592,6 +1078,66 @@
         "en": "Re-checks of the fixed features by an independent agent at b60d5cd2, 67b47ebf and 9f9f5c45. The gondola’s footprint, graded C with the keel’s set and the City’s 24 mm stated; the rowing, which follows each boat’s drawn speed at 5.5 m a stroke, about 12 strokes a minute for a gondola, as watched on the map; the second San Zaccaria motonave, clear of the landing and graded C for its drawn place in both languages; and the routes: over an hour no hull or oar of a boat under way enters any building the edition draws, at any height. At 67b47ebf 1997-m-ywkok6 still lay with its centre under the raised canopy at Piazzale Roma (osm-18047380-4a72d56a6bd81c4a), hidden and unclickable, and 1997-m-5y13q6 and 1997-m-3qft2m lay partly under it and under osm-918676790-0e03a1ea3b4fc373. At 9f9f5c45 every moored boat and berth keeps its whole drawn plan clear of every building piece the edition draws, walls, roofs and ridges at any height; the three boats are replaced, the boats by the Piazzale Roma canopy show on the map and open their cards in English and Italian, and the moored densities stay in the record’s ranges: passed.",
         "it": "Nuove verifiche degli elementi corretti da parte di un agente indipendente a b60d5cd2, 67b47ebf e 9f9f5c45. L’impronta della gondola, di grado C con lo stacco della chiglia e i 24 mm del Comune dichiarati; la voga, che segue la velocità disegnata di ogni barca a 5,5 m per passata, circa 12 passate al minuto per una gondola, come osservato sulla mappa; la seconda motonave di San Zaccaria, fuori dal pontile e con il grado C per la posizione disegnata, in entrambe le lingue; e le rotte: in un’ora nessuno scafo o remo di una barca in navigazione entra in un edificio disegnato dall’edizione, a qualsiasi altezza. A 67b47ebf 1997-m-ywkok6 aveva ancora il centro sotto la pensilina sollevata di Piazzale Roma (osm-18047380-4a72d56a6bd81c4a), nascosta e non cliccabile, e 1997-m-5y13q6 e 1997-m-3qft2m stavano in parte sotto di essa e sotto osm-918676790-0e03a1ea3b4fc373. A 9f9f5c45 ogni barca ormeggiata e ogni ormeggio singolo tiene l’intera pianta disegnata lontana da ogni parte di edificio disegnata dall’edizione, muri, tetti e colmi a qualsiasi altezza; le tre barche sono sostituite, quelle presso la pensilina di Piazzale Roma si vedono sulla mappa e aprono la loro scheda in inglese e in italiano, e le densità d’ormeggio restano negli intervalli del record: superata."
       }
+    },
+    "islands": {
+      "status": "passed",
+      "reviewed": "ec30ab5a",
+      "run": "boats-1997-ec30ab5a",
+      "reviewer": {
+        "en": "Independent review agent who did not research, place, model or animate this island traffic.",
+        "it": "Agente di revisione indipendente che non ha ricercato, collocato, modellato o animato questo traffico insulare."
+      },
+      "date": "2026-12-13",
+      "method": {
+        "en": "Compared city traffic with 8d2d4c866. Checked all added boats against dated types, grades, crew, route and area counts, banks, buildings and modelled depth. Tested every moving boat, including oar reach and turns, at 0.25 s intervals through a full period and all potentially overlapping vessel pairs on the shared clock for an hour. Seeded 12 non-berth island boats with scripts/boats.mjs reviewSample. Checked the sample and added berth for picking, inspection and visibility at both detail levels in Three.js scenes in Node, and checked hidden and reduced-motion controls. Checked reader cards in both languages. No browser or hardware rendering was used.",
+        "it": "Traffico cittadino confrontato con 8d2d4c866. Verificate tutte le barche aggiunte rispetto a tipi datati, gradi, equipaggi, conteggi per percorso e area, rive, edifici e profondità del modello. Controllata ogni barca in movimento, con ingombro dei remi e virate, ogni 0,25 s per un intero periodo e ogni coppia di imbarcazioni a possibile contatto per un’ora sullo stesso orologio. Campione di 12 barche insulari, esclusi gli ormeggi individuali, estratto con reviewSample di scripts/boats.mjs. Verificate selezione, ispezione e visibilità ai due livelli di dettaglio del campione e dell’ormeggio aggiunto in scene Three.js in Node, oltre alla pausa a scheda nascosta e alla riduzione del movimento. Schede controllate nelle due lingue. Nessun uso del browser o del rendering hardware."
+      },
+      "sample": [
+        "1997-m-yn8mhy",
+        "1997-m-zufxik",
+        "1997-m-tt73of",
+        "1997-m-sxq8tl",
+        "1997-m-pux1ey",
+        "1997-m-ociwjj",
+        "1997-m-3x177j",
+        "1997-m-ykhavi",
+        "1997-m-1cm9hg",
+        "1997-m-qvep4h",
+        "1997-m-fherb1",
+        "1997-m-4ualom"
+      ],
+      "berthsChecked": 0,
+      "failures": [],
+      "total": 539,
+      "underWay": 42,
+      "posesChecked": 97608,
+      "nearbyPairsChecked": 433,
+      "berths": [],
+      "recheck": {
+        "result": "passed",
+        "reviewed": "292d0bff",
+        "sample": [
+          "1997-m-yn8mhy",
+          "1997-m-zufxik",
+          "1997-m-tt73of",
+          "1997-m-sxq8tl",
+          "1997-m-pux1ey",
+          "1997-m-ociwjj",
+          "1997-m-3x177j",
+          "1997-m-ykhavi",
+          "1997-m-1cm9hg",
+          "1997-m-qvep4h",
+          "1997-m-fherb1",
+          "1997-m-4ualom"
+        ],
+        "changedRoutes": 0,
+        "changedMoorings": 0,
+        "poses": 0,
+        "method": {
+          "en": "City fleet, routes and counts match origin/main. Retained the original sample and used its seed for replacements. Checked all changed routes through a cycle at 0.1 s intervals at 2.5× speed including turns, oars, dated buildings, banks and bridge clearances. Checked all potentially intersecting island traffic pairs for an hour at 0.25 s intervals. Checked selection, grade display, visibility and bilingual speed notices in Node.",
+          "it": "Flotta, rotte e conteggi cittadini corrispondono a origin/main. Conservato il campione originale e riutilizzato il suo seme per le sostituzioni. Controllate tutte le rotte cambiate per un ciclo ogni 0,1 s a velocità 2,5×, incluse virate, remi, edifici datati, rive e distanze dai ponti. Verificate per un’ora ogni 0,25 s tutte le coppie potenzialmente in conflitto con le barche insulari. Verificate selezione, gradi, visibilità e indicazioni bilingui di velocità in Node."
+        }
+      }
     }
   },
   "today": {
@@ -696,6 +1242,66 @@
         "en": "Re-checks of the fixed features by an independent agent at b60d5cd2, 67b47ebf and 9f9f5c45. The gondola’s footprint, graded C; the rowing, which follows each boat’s drawn speed at 5.5 m a stroke, about 12 strokes a minute for a gondola, as watched on the map; the motor craft’s motion reasons, whose counts and waters match the map (motorboats 16, 13 and 30, topi 9, 40 and 20, water taxis 5, 39 and 30), and the canals’ shortfall, 152 boats of 200, in both languages; and the routes: over an hour no hull or oar of a boat under way enters any building the edition draws, at any height. At 67b47ebf today-m-ywkok6 still lay with its centre under the raised canopy at Piazzale Roma (osm-18047380-4a72d56a6bd81c4a), hidden and unclickable, and today-m-5y13q6 and today-m-ux8aip lay partly under it and under osm-918676790-0e03a1ea3b4fc373. At 9f9f5c45 every moored boat and berth keeps its whole drawn plan clear of every building piece the edition draws, walls, roofs and ridges at any height; the three boats are gone and one is added, the boats by the Piazzale Roma canopy show on the map and open their cards in English and Italian, and the canals’ moorings, 5.41 per 100 m of bank, stay inside the record’s 4–10.5: passed.",
         "it": "Nuove verifiche degli elementi corretti da parte di un agente indipendente a b60d5cd2, 67b47ebf e 9f9f5c45. L’impronta della gondola, di grado C; la voga, che segue la velocità disegnata di ogni barca a 5,5 m per passata, circa 12 passate al minuto per una gondola, come osservato sulla mappa; le motivazioni del movimento delle barche a motore, i cui numeri e le cui acque corrispondono alla mappa (barche a motore 16, 13 e 30, topi 9, 40 e 20, taxi acquei 5, 39 e 30), e l’ammanco dei canali, 152 barche su 200, in entrambe le lingue; e le rotte: in un’ora nessuno scafo o remo di una barca in navigazione entra in un edificio disegnato dall’edizione, a qualsiasi altezza. A 67b47ebf today-m-ywkok6 aveva ancora il centro sotto la pensilina sollevata di Piazzale Roma (osm-18047380-4a72d56a6bd81c4a), nascosta e non cliccabile, e today-m-5y13q6 e today-m-ux8aip stavano in parte sotto di essa e sotto osm-918676790-0e03a1ea3b4fc373. A 9f9f5c45 ogni barca ormeggiata e ogni ormeggio singolo tiene l’intera pianta disegnata lontana da ogni parte di edificio disegnata dall’edizione, muri, tetti e colmi a qualsiasi altezza; le tre barche sono tolte e una è aggiunta, quelle presso la pensilina di Piazzale Roma si vedono sulla mappa e aprono la loro scheda in inglese e in italiano, e gli ormeggi dei canali, 5,41 ogni 100 m di riva, restano entro i 4–10,5 del record: superata."
       }
+    },
+    "islands": {
+      "status": "passed",
+      "reviewed": "ec30ab5a",
+      "run": "boats-today-ec30ab5a",
+      "reviewer": {
+        "en": "Independent review agent who did not research, place, model or animate this island traffic.",
+        "it": "Agente di revisione indipendente che non ha ricercato, collocato, modellato o animato questo traffico insulare."
+      },
+      "date": "2026-12-13",
+      "method": {
+        "en": "Compared city traffic with 8d2d4c866. Checked all added boats against dated types, grades, crew, route and area counts, banks, buildings and modelled depth. Tested every moving boat, including oar reach and turns, at 0.25 s intervals through a full period and all potentially overlapping vessel pairs on the shared clock for an hour. Seeded 12 non-berth island boats with scripts/boats.mjs reviewSample. Checked the sample and added berth for picking, inspection and visibility at both detail levels in Three.js scenes in Node, and checked hidden and reduced-motion controls. Checked reader cards in both languages. No browser or hardware rendering was used.",
+        "it": "Traffico cittadino confrontato con 8d2d4c866. Verificate tutte le barche aggiunte rispetto a tipi datati, gradi, equipaggi, conteggi per percorso e area, rive, edifici e profondità del modello. Controllata ogni barca in movimento, con ingombro dei remi e virate, ogni 0,25 s per un intero periodo e ogni coppia di imbarcazioni a possibile contatto per un’ora sullo stesso orologio. Campione di 12 barche insulari, esclusi gli ormeggi individuali, estratto con reviewSample di scripts/boats.mjs. Verificate selezione, ispezione e visibilità ai due livelli di dettaglio del campione e dell’ormeggio aggiunto in scene Three.js in Node, oltre alla pausa a scheda nascosta e alla riduzione del movimento. Schede controllate nelle due lingue. Nessun uso del browser o del rendering hardware."
+      },
+      "sample": [
+        "today-w-qhssoq",
+        "today-m-d6t57r",
+        "today-m-1oemjh",
+        "today-w-yuqdjz",
+        "today-m-tvksmc",
+        "today-m-32n0kl",
+        "today-w-ms2s98",
+        "today-m-4rhjmv",
+        "today-m-1nd1m4",
+        "today-m-xsuyb8",
+        "today-m-zw5hmy",
+        "today-m-f3njdb"
+      ],
+      "berthsChecked": 0,
+      "failures": [],
+      "total": 587,
+      "underWay": 44,
+      "posesChecked": 95858,
+      "nearbyPairsChecked": 477,
+      "berths": [],
+      "recheck": {
+        "result": "passed",
+        "reviewed": "292d0bff",
+        "sample": [
+          "today-w-qhssoq",
+          "today-m-d6t57r",
+          "today-m-1oemjh",
+          "today-w-yuqdjz",
+          "today-m-tvksmc",
+          "today-m-32n0kl",
+          "today-w-ms2s98",
+          "today-m-4rhjmv",
+          "today-m-1nd1m4",
+          "today-m-xsuyb8",
+          "today-m-zw5hmy",
+          "today-m-f3njdb"
+        ],
+        "changedRoutes": 0,
+        "changedMoorings": 0,
+        "poses": 0,
+        "method": {
+          "en": "City fleet, routes and counts match origin/main. Retained the original sample and used its seed for replacements. Checked all changed routes through a cycle at 0.1 s intervals at 2.5× speed including turns, oars, dated buildings, banks and bridge clearances. Checked all potentially intersecting island traffic pairs for an hour at 0.25 s intervals. Checked selection, grade display, visibility and bilingual speed notices in Node.",
+          "it": "Flotta, rotte e conteggi cittadini corrispondono a origin/main. Conservato il campione originale e riutilizzato il suo seme per le sostituzioni. Controllate tutte le rotte cambiate per un ciclo ogni 0,1 s a velocità 2,5×, incluse virate, remi, edifici datati, rive e distanze dai ponti. Verificate per un’ora ogni 0,25 s tutte le coppie potenzialmente in conflitto con le barche insulari. Verificate selezione, gradi, visibilità e indicazioni bilingui di velocità in Node."
+        }
+      }
     }
   },
   "c1600": {
@@ -747,6 +1353,66 @@
       "note": {
         "en": "Re-check of the fixed feature by an independent agent at b60d5cd2 and again at the final bake, 67b47ebf: passed. The under-way reason says, in both languages, that the gondolas, placed first for their larger turning circle, take the stretches the rowing boats would use, so that 33 gondolas and 2 rowing boats, about 94% gondolas against the record’s 60%, are drawn under way in the rii; placed alone at the final bake the rii hold 32 rowing boats, which the reason gives as about thirty. The re-bakes replaced 7 moored rows in all, each of which met a drawn building, with others on water and clear of buildings and of every other boat, densities unchanged; no still boat’s whole plan meets a drawn building, and every boat under way, posed over an hour, keeps off land, buildings, still boats and other boats.",
         "it": "Nuova verifica dell’elemento corretto da parte di un agente indipendente a b60d5cd2 e di nuovo sul calcolo finale, 67b47ebf: superata. La motivazione della navigazione dice, in entrambe le lingue, che le gondole, collocate per prime per il loro raggio di virata più ampio, occupano i tratti che userebbero le barche a remi, così che nei rii sono disegnate in navigazione 33 gondole e 2 barche a remi, circa il 94% di gondole contro il 60% del record; collocate da sole, nel calcolo finale i rii accolgono 32 barche a remi, che la motivazione indica come circa trenta. I nuovi calcoli hanno sostituito in tutto 7 barche ormeggiate, ciascuna delle quali toccava un edificio disegnato, con altre sull’acqua, lontane dagli edifici e da ogni altra barca, con densità invariate; la pianta intera di nessuna barca ferma tocca un edificio disegnato, e ogni barca in navigazione, mossa per un’ora, resta lontana da terra, edifici, barche ferme e altre barche."
+      }
+    },
+    "islands": {
+      "status": "passed",
+      "reviewed": "ec30ab5a",
+      "run": "boats-c1600-ec30ab5a",
+      "reviewer": {
+        "en": "Independent review agent who did not research, place, model or animate this island traffic.",
+        "it": "Agente di revisione indipendente che non ha ricercato, collocato, modellato o animato questo traffico insulare."
+      },
+      "date": "2026-12-13",
+      "method": {
+        "en": "Compared city traffic with 8d2d4c866. Checked all added boats against dated types, grades, crew, route and area counts, banks, buildings and modelled depth. Tested every moving boat, including oar reach and turns, at 0.25 s intervals through a full period and all potentially overlapping vessel pairs on the shared clock for an hour. Seeded 12 non-berth island boats with scripts/boats.mjs reviewSample. Checked the sample and added berth for picking, inspection and visibility at both detail levels in Three.js scenes in Node, and checked hidden and reduced-motion controls. Checked reader cards in both languages. No browser or hardware rendering was used.",
+        "it": "Traffico cittadino confrontato con 8d2d4c866. Verificate tutte le barche aggiunte rispetto a tipi datati, gradi, equipaggi, conteggi per percorso e area, rive, edifici e profondità del modello. Controllata ogni barca in movimento, con ingombro dei remi e virate, ogni 0,25 s per un intero periodo e ogni coppia di imbarcazioni a possibile contatto per un’ora sullo stesso orologio. Campione di 12 barche insulari, esclusi gli ormeggi individuali, estratto con reviewSample di scripts/boats.mjs. Verificate selezione, ispezione e visibilità ai due livelli di dettaglio del campione e dell’ormeggio aggiunto in scene Three.js in Node, oltre alla pausa a scheda nascosta e alla riduzione del movimento. Schede controllate nelle due lingue. Nessun uso del browser o del rendering hardware."
+      },
+      "sample": [
+        "c1600-m-itg2i5",
+        "c1600-m-um3lca",
+        "c1600-m-vt6z4o",
+        "c1600-m-vgpeww",
+        "c1600-m-7d6j87",
+        "c1600-w-tiiht3",
+        "c1600-m-nuu3w1",
+        "c1600-w-rezao2",
+        "c1600-m-euw9l2",
+        "c1600-m-yi5byg",
+        "c1600-m-xrx3l0",
+        "c1600-m-hnalcx"
+      ],
+      "berthsChecked": 0,
+      "failures": [],
+      "total": 242,
+      "underWay": 22,
+      "posesChecked": 42425,
+      "nearbyPairsChecked": 138,
+      "berths": [],
+      "recheck": {
+        "result": "passed",
+        "reviewed": "292d0bff",
+        "sample": [
+          "c1600-m-itg2i5",
+          "c1600-m-um3lca",
+          "c1600-m-vt6z4o",
+          "c1600-m-vgpeww",
+          "c1600-m-7d6j87",
+          "c1600-w-tiiht3",
+          "c1600-m-nuu3w1",
+          "c1600-w-rezao2",
+          "c1600-m-euw9l2",
+          "c1600-m-yi5byg",
+          "c1600-m-xrx3l0",
+          "c1600-m-hnalcx"
+        ],
+        "changedRoutes": 5,
+        "changedMoorings": 0,
+        "poses": 9380,
+        "method": {
+          "en": "City fleet, routes and counts match origin/main. Retained the original sample and used its seed for replacements. Checked all changed routes through a cycle at 0.1 s intervals at 2.5× speed including turns, oars, dated buildings, banks and bridge clearances. Checked all potentially intersecting island traffic pairs for an hour at 0.25 s intervals. Checked selection, grade display, visibility and bilingual speed notices in Node.",
+          "it": "Flotta, rotte e conteggi cittadini corrispondono a origin/main. Conservato il campione originale e riutilizzato il suo seme per le sostituzioni. Controllate tutte le rotte cambiate per un ciclo ogni 0,1 s a velocità 2,5×, incluse virate, remi, edifici datati, rive e distanze dai ponti. Verificate per un’ora ogni 0,25 s tutte le coppie potenzialmente in conflitto con le barche insulari. Verificate selezione, gradi, visibilità e indicazioni bilingui di velocità in Node."
+        }
       }
     }
   }

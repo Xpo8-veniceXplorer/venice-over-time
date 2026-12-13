@@ -1,0 +1,41 @@
+{
+  "area": "sant-erasmo",
+  "edition": "1997",
+  "key": "sant-erasmo/1997",
+  "stage": "independent",
+  "status": "passed",
+  "reviewer": "Independent island review · Sant’Erasmo",
+  "date": "2026-12-13",
+  "note": {
+    "en": "The 12 sampled outlines have probable roofs in both sets of aerial photographs. Of 983 candidate buildings, 473 are shown. The local flight dates remain uncertain.",
+    "it": "Le 12 sagome del campione hanno tetti probabili in entrambe le serie di fotografie aeree. Dei 983 edifici esaminati ne sono rappresentati 473. Le date dei voli locali restano incerte."
+  },
+  "record": "/reviews/district-audits/sant-erasmo-1997-island-life.json",
+  "previous": "/reviews/district-audits/sant-erasmo-1997-independent.json",
+  "reviewedHead": "ec30ab5a4e3be57ca46a86e4c3accf7467848ea4",
+  "bakedHead": "41fd6cfd",
+  "run": "sant-erasmo-1997-ec30ab5a4",
+  "method": "First 12 or all distinct changed baked wall IDs in ascending SHA-256 order of UTF-8 run + \"|\" + building_id. Checked z16 walls, roof coverage, six grades, EN/IT featureCard, registered sources, rights, events and landmark states against 8d2d4c866. Projected baked geometry and landmark bounds at the fixed overview, boundary and three orbit cameras from review-cameras.js, 1280 × 800. No browser.",
+  "sample": [
+    "island-ctrn-5a9e9507-6d83-4b80-8e92-43b5195baac0",
+    "island-ctrn-3d65a04a-6db3-445d-9de9-2a1662edfe33",
+    "island-ctrn-2fc21a58-92b6-4e71-a3cb-cae23b02f2f2",
+    "island-ctrn-d076cc1d-f23e-4449-b20c-cfda88c92b25",
+    "island-ctrn-bf6a198d-4192-4c8e-9d21-2c626c009eaf",
+    "island-ctrn-abb6ffbf-a9d6-4fef-aad1-99b687c3f077",
+    "island-ctrn-c366c9f2-83df-440c-8fb4-0c5760040422",
+    "island-ctrn-97059067-8ffe-4b06-9718-0537b3aa15dc",
+    "island-ctrn-6fb9b18e-9823-4e77-a5f8-2c14637c915f",
+    "island-ctrn-a8e7cf17-cff5-4b04-9c53-4a3d0d0fc94e",
+    "island-ctrn-f6c0148e-9026-4f3e-a12d-5cb83e87bcef",
+    "island-ctrn-95e2f27c-e9a6-440b-be31-6171689b6987"
+  ],
+  "sampleAttributes": 72,
+  "failedSampleAttributes": 0,
+  "evidence": "MASE 1994 and 2000 orthophoto pairs, in sample order at contact-sheet indices 807, 240, 933, 321, 370, 90, 30, 484, 759, 162, 465, 367, support likely presence at C. Of 983 candidate outlines the 473 selected and baked comprise 388 Sant’Erasmo, 74 Le Vignole, 6 Lazzaretto Nuovo and 5 La Certosa. Heights and plans match Today, with height and appearance graded D.",
+  "limits": [
+    "Local flight dates unconfirmed. The 1994-labelled series spans 1994–98. A dockside building spans the mapped Le Vignole bank as both photos show. Three pairs share sub-square-metre rounding slivers as Today. A retraced edge lies entirely outside tile 16/35024/23457 in its buffer only. The visible 35025 ring is valid."
+  ],
+  "failures": [],
+  "traffic": "/reviews/district-audits/island-traffic-2026-12-13.json"
+}

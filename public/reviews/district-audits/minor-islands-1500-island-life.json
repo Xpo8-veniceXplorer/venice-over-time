@@ -1,0 +1,62 @@
+{
+  "area": "minor-islands",
+  "edition": "1500",
+  "key": "minor-islands/1500",
+  "stage": "independent",
+  "status": "passed",
+  "reviewer": "Independent island review · Isole minori",
+  "date": "2026-12-13",
+  "note": {
+    "en": "Checked 12 ordinary buildings, the dated changes and both languages. Estimated ranges illustrate occupation. Their cards retain the individual sources and distinguish the conjectural plans.",
+    "it": "Verificati 12 edifici ordinari, i cambiamenti datati e i testi nelle due lingue. I corpi di fabbrica illustrano la presenza delle comunità. Le schede conservano le singole fonti e distinguono le piante ipotetiche."
+  },
+  "record": "/reviews/district-audits/minor-islands-1500-island-life.json",
+  "previous": "/reviews/district-audits/minor-islands-1500-independent.json",
+  "reviewedHead": "ec30ab5a4e3be57ca46a86e4c3accf7467848ea4",
+  "bakedHead": "8171179d",
+  "run": "minor-islands-1500-ec30ab5a4",
+  "method": "First 12 or all distinct changed baked wall IDs in ascending SHA-256 order of UTF-8 run + \"|\" + building_id. Checked z16 walls, roof coverage, six grades, EN/IT featureCard, registered sources, rights, events and landmark states against 8d2d4c866. Projected baked geometry and landmark bounds at the fixed overview, boundary and three orbit cameras from review-cameras.js, 1280 × 800. No browser.",
+  "sample": [
+    "island-block-minor-islands-servolo-community",
+    "island-block-minor-islands-priorado",
+    "island-block-minor-islands-clemente-community-3",
+    "island-block-minor-islands-secondo-community",
+    "island-block-minor-islands-spirito-community-2",
+    "island-block-minor-islands-clemente-community-2",
+    "island-block-minor-islands-alga-community-2",
+    "island-block-minor-islands-giacomo-community",
+    "island-block-minor-islands-alga-community",
+    "island-block-minor-islands-alga-community-3",
+    "island-block-minor-islands-refuge",
+    "island-block-minor-islands-giacomo-community-2"
+  ],
+  "sampleAttributes": 72,
+  "failedSampleAttributes": 0,
+  "evidence": "Original sample before the San Lazzaro correction. Corner (1758), the 1500 woodcut of San Secondo and the 1847 accounts support island communities, with the San Lazzaro refuge at D. Queiroz de Oliveira (2025) gives the prior’s house two floors and about 39 × 12 m. No warehouse of 1565 yet.",
+  "limits": [
+    "Current path lines cross some illustrative plans. Those modern paths are hidden for this edition."
+  ],
+  "failures": [
+    "The EN/IT ordinary card heading says the D footprint is traced from a period source. The groups are illustrative."
+  ],
+  "traffic": "/reviews/district-audits/island-traffic-2026-12-13.json",
+  "recheck": {
+    "reviewed": "292d0bffbe80a774eb46b40dfc179e7982ed9323",
+    "result": "passed",
+    "fixes": [
+      "The D footprint heading now reads “Illustrative building group” and “Gruppo di edifici indicativo”."
+    ],
+    "evidence": "Verified both headings across 21 walls and both languages of the original 12 sampled cards."
+  },
+  "sanLazzaroRecheck": {
+    "status": "passed",
+    "recheckedHead": "8171179d07071f953212ff930ad461e24fdd292a",
+    "previousHead": "caad6f823e63584f62830ab558cd0d0f6650269f",
+    "method": "San Lazzaro only. Compared z16 tiles, roofscape and dated landmarks with source records and EN/IT cards. No new draw.",
+    "fixes": [
+      "Removed the speculative refuge and its roof."
+    ],
+    "evidence": "No ordinary walls, roof triangles or detailed building on this island. Both languages explain why the unlocated refuge is omitted.",
+    "failures": []
+  }
+}

@@ -6,7 +6,7 @@ import {
   boatEditions, boatOutputPath, boatRecordPath, drawnBuildings, dryDockEditions, editionContext, footprint, movesUnderWay,
   toLocal, waterSoundings, waterTest,
 } from '../scripts/boats.mjs'
-import { boatCard, boatEvidence, boatPlacement } from '../src/boat-evidence.js'
+import { boatCard, boatEvidence, boatPlacement, islandBoatAreas } from '../src/boat-evidence.js'
 import { boatTriangles } from '../src/boat-forms.js'
 import { boatPose, boatRoute, boatSpeed } from '../src/boat-motion.js'
 import { boatEditionIds } from '../src/boat-records.js'
@@ -179,8 +179,9 @@ for (const id of editions) {
     }
     for (const [kind, rule] of Object.entries(record.underWay ?? {})) {
       if (!rule.count) continue
-      // The boats under way the file ships on this class of water, which its stats must count.
-      const placed = boats.map(boatPlacement).filter(boat => boat.rule === 'under-way' && boat.water === kind).length
+      // The city count excludes the islands, which have their own estimates and totals.
+      const placed = boats.map(boatPlacement).filter(boat => boat.rule === 'under-way' && boat.water === kind &&
+        !islandBoatAreas.includes(boat.area)).length
       assert.equal(placed, stats.underWay[kind + 'Placed'], `${id} ${kind}: the stats count the boats under way wrong`)
       assert.ok(placed <= rule.count[2], `${id} ${kind}: ${placed} under way, above ${rule.count[0]}–${rule.count[2]}`)
       // Where every boat under way has a route of its own, the water may hold fewer than the record's range, once every
