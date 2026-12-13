@@ -1,19 +1,12 @@
 import santaCroce from '../research/data/early-santa-croce.json' with { type: 'json' }
 import surveys from '../research/data/surveys.json' with { type: 'json' }
 import places from '../research/data/places.json' with { type: 'json' }
-import earlyHistories from '../research/data/early-place-histories.json' with { type: 'json' }
 import c1600 from '../research/data/period-city/c1600.json' with { type: 'json' }
 import { copy } from './copy.js'
 import { earlyEditionIds, earlyEditions, earlyPlaces } from './early-editions.js'
 
 export { earlyEditionIds, places }
-// An early place's dated history follows its edition cards. Each history entry ends (`until`) in its own year, so no
-// edition picks it as its card; the research page's timeline shows it.
-/** @type {Record<string, typeof earlyPlaces[number]['observations']>} */
-const histories = /** @type {any} */ (earlyHistories)
-export const allPlaces = [...places, ...earlyPlaces.map(place => histories[place.id]
-  ? { ...place, observations: [...place.observations, ...histories[place.id]] }
-  : place)]
+export const allPlaces = [...places, ...earlyPlaces]
 
 /** @typedef {'site' | 'edge' | 'locator' | 'future-site' | 'structure'} PlaceType */
 /** @typedef {(typeof places)[number] & {type?: PlaceType, positionGrade?: 'C' | 'D', recordId?: string, camera?: {zoom: number, pitch: number, bearing: number}}} Place */

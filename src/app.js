@@ -57,12 +57,15 @@ function loadEarlyReader() {
     () => (earlyReader = null),
   )
 }
-// The forms and grades of the detailed places, built with the research directory, load when a place first opens.
-let placeForms, placeFormsLoad
+// The forms and grades of the detailed places and every place's dated history, built with the research directory, load
+// when a place first opens.
+let placeForms, placeHistories, placeFormsLoad
 function loadPlaceForms() {
-  placeFormsLoad ??= fetch(releasePath('/research/place-forms.json'))
+  const load = path => fetch(releasePath(path))
     .then(response => { if (!response.ok) throw new Error(String(response.status)); return response.json() })
-    .then(data => (placeForms = data), () => (placeForms = {}))
+    .catch(() => ({}))
+  placeFormsLoad ??= Promise.all([load('/research/place-forms.json'), load('/research/place-histories.json')])
+    .then(([forms, histories]) => { placeForms = forms; placeHistories = histories })
     .then(() => renderStory())
   return placeFormsLoad
 }
@@ -233,7 +236,10 @@ function renderStory() {
   const p = findPlace(),
     era = findEra()
   const area = state.area ? earlyCoverageRows.find(row => row.eraId === era.id && row.areaId === state.area) : undefined
-  const closest = p && nearestObservation(p, era.year)
+  // Once its history has loaded, a city place's card leads with the dated entry nearest this edition and lists them all.
+  const history = p && era.mode !== 'early' ? placeHistories?.[p.id] : undefined
+  const observations = history ? [...p.observations, ...history].sort((a, b) => a.year - b.year) : p?.observations
+  const closest = p && nearestObservation({ observations }, era.year)
   const title = state.terrainReference ? t.early.terrainReference : area?.name[locale] ?? p.name
   const context = state.terrainReference || area ? era.label : p.district
   $('peek').innerHTML =
@@ -297,7 +303,7 @@ function renderStory() {
     <h3>${h(closest.title[locale])}</h3><p>${h(closest.text[locale])}</p>${source}</div></section>${formCard}
     ${model ? `<div class="model-actions story-actions">${mouthView}${rialtoView ? `<button class="notes" data-approach="${h(rialtoView.approach)}">${h(rialtoView.label[locale])}</button>` : ''}<button class="notes" data-review>${h(rt.title)}</button><button class="notes" data-source>${icon('book')}${t.openSource}</button>${era.id === 'today' ? '' : `<button class="notes" data-compare-today>${icon('swap')}${t.compareToday}</button>`}</div>` : ''}
     ${readings ? `<details class="readings"><summary>${h(t.readings)}</summary>${readings}</details>` : ''}
-    <section class="across"><h3>${t.across}</h3>${p.observations.map((o) => `<details><summary><b>${h(o.dateLabel?.[locale] ?? o.year)}</b><span>${h(o.title[locale])}</span></summary><p>${h(o.text[locale])}</p>${citations(o).join('')}</details>`).join('')}</section>
+    <section class="across"><h3>${t.across}</h3>${observations.map((o) => `<details><summary><b>${h(o.dateLabel?.[locale] ?? o.year)}</b><span>${h(o.title[locale])}</span></summary><p>${h(o.text[locale])}</p>${citations(o).join('')}</details>`).join('')}</section>
     <p class="research-place">${researchLink('place', { place: p.id }, locale)}${form ? researchLink('trail', { place: p.id, view: 'trail', era: era.id }, locale) : ''}</p>
     <button class="notes" data-info>${icon('info')}${t.notes}</button>${fixSection()}`
   keepReadings()
