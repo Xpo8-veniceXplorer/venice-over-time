@@ -248,6 +248,79 @@
           ]
         }
       }
+    },
+    "pedestrian": {
+      "name": {
+        "en": "pedestrian",
+        "it": "pedone"
+      },
+      "description": {
+        "en": "A person walking or pausing in a public space. The route and the size of the crowd are illustrative.",
+        "it": "Una persona cammina o si ferma in uno spazio pubblico. Il percorso e la dimensione della folla sono indicativi."
+      },
+      "years": [
+        1120,
+        1120
+      ],
+      "form": {
+        "pose": "walk",
+        "dressTones": [
+          "#564838",
+          "#b8a88c",
+          "#6e6155"
+        ],
+        "heightM": 1.67,
+        "dress": "hose",
+        "coatShare": 0.25,
+        "colours": {
+          "skin": "#b98463",
+          "hair": "#3b2a1e",
+          "top": "#8a7356",
+          "bottom": "#6b5a45"
+        }
+      },
+      "grades": {
+        "footprint": {
+          "grade": "C",
+          "reason": {
+            "en": "The model allows space for a stride and swinging arms. The market record gives no measurement of a pedestrian.",
+            "it": "Il modello riserva lo spazio per il passo e il movimento delle braccia. La fonte sul mercato non dà le misure di un pedone."
+          },
+          "sourceIds": [
+            "agazzi-2023"
+          ]
+        },
+        "height": {
+          "grade": "C",
+          "reason": {
+            "en": "About 1.67 m for a man. Medieval men of central Italy measure 166.9 cm on average (Giannecchini and Moggi-Cecchi 2008). No skeletons from the lagoon of this date have been measured for stature here. C.",
+            "it": "Circa 1,67 m per un uomo. Gli uomini medievali dell’Italia centrale misurano in media 166,9 cm (Giannecchini e Moggi-Cecchi 2008). Nessuno scheletro della laguna di questa data è stato misurato qui per la statura. C."
+          },
+          "sourceIds": [
+            "stature-medieval"
+          ]
+        },
+        "appearance": {
+          "grade": "C",
+          "reason": {
+            "en": "Plain undyed and earth-dyed wool and linen: early Venice kept sheep by its houses for milk and wool (Fecchio 2023). No picture of the lagoon’s people survives from before 900 and none of working dress from these dates has been read, so the colours are illustrative. C.",
+            "it": "Lana e lino semplici, grezzi o tinti con terre: la prima Venezia teneva pecore accanto alle case per latte e lana (Fecchio 2023). Nessuna immagine degli abitanti della laguna sopravvive da prima del 900 e nessuna di abiti da lavoro di queste date è stata letta, perciò i colori sono indicativi. C."
+          },
+          "sourceIds": [
+            "fecchio-2023"
+          ]
+        },
+        "date": {
+          "grade": "C",
+          "reason": {
+            "en": "A working market implies people coming and going at this date. The model infers their presence and makes no claim about any individual.",
+            "it": "Un mercato attivo implica un via vai di persone a questa data. Il modello ne deduce la presenza senza identificare singole persone."
+          },
+          "sourceIds": [
+            "agazzi-2023"
+          ]
+        }
+      }
     }
   },
   "rules": {
@@ -259,7 +332,7 @@
       ],
       "count": [
         0,
-        0.12,
+        0.7,
         1
       ],
       "mix": {
@@ -273,8 +346,8 @@
       "position": {
         "grade": "C",
         "reason": {
-          "en": "Inside a garden the conjectural settlement draws beside a house, about one garden in eight. The plot is itself part of the conjectural settlement, so the person goes with it when the settlement is switched off. C.",
-          "it": "Dentro un orto che l’insediamento congetturale disegna accanto a una casa, circa un orto su otto. L’appezzamento fa parte dell’insediamento congetturale, perciò la persona scompare con esso quando l’insediamento è spento. C."
+          "en": "Inside a garden the conjectural settlement draws beside a house, with a worker in roughly seven gardens out of ten. The plot is itself part of the conjectural settlement, so the person goes with it when the settlement is switched off. C.",
+          "it": "Dentro un orto che l’insediamento congetturale disegna accanto a una casa, con una persona in circa sette orti su dieci. L’appezzamento fa parte dell’insediamento congetturale, perciò la persona scompare con esso quando l’insediamento è spento. C."
         },
         "sourceIds": [
           "bortolami-agriculture"
@@ -289,7 +362,7 @@
       ],
       "count": [
         0,
-        0.2,
+        0.8,
         1
       ],
       "mix": {
@@ -303,8 +376,8 @@
       "position": {
         "grade": "C",
         "reason": {
-          "en": "Inside a stock pen the conjectural settlement draws, about one pen in five. The plot is itself part of the conjectural settlement, so the person goes with it when the settlement is switched off. C.",
-          "it": "Dentro un recinto che l’insediamento congetturale disegna, circa un recinto su cinque. L’appezzamento fa parte dell’insediamento congetturale, perciò la persona scompare con esso quando l’insediamento è spento. C."
+          "en": "Inside a stock pen the conjectural settlement draws, with a herder in roughly four pens out of five. The plot is itself part of the conjectural settlement, so the person goes with it when the settlement is switched off. C.",
+          "it": "Dentro un recinto che l’insediamento congetturale disegna, con un pastore in circa quattro recinti su cinque. L’appezzamento fa parte dell’insediamento congetturale, perciò la persona scompare con esso quando l’insediamento è spento. C."
         },
         "sourceIds": [
           "fecchio-2023"
@@ -328,9 +401,9 @@
         }
       ],
       "count": [
-        2,
-        4,
-        6
+        6,
+        17,
+        24
       ],
       "mix": {
         "porter": 1
@@ -346,14 +419,50 @@
           "agazzi-2023"
         ]
       }
+    },
+    "marketgoers": {
+      "anchors": "sites",
+      "count": [
+        15,
+        58,
+        80
+      ],
+      "mix": {
+        "pedestrian": 1
+      },
+      "facing": "any",
+      "position": {
+        "grade": "C",
+        "reason": {
+          "en": "People approach and pause around the market of this edition. The sites follow the dated trade. Paths and headcounts are inferred.",
+          "it": "Le persone si avvicinano al mercato di questa edizione e si fermano nei dintorni. I luoghi seguono le attività documentate. Percorsi e numeri sono dedotti."
+        },
+        "sourceIds": [
+          "agazzi-2023"
+        ]
+      },
+      "sites": [
+        {
+          "id": "rialto-market-block",
+          "name": {
+            "en": "The market of shops on the Rialto bank",
+            "it": "Il mercato di botteghe sulla riva di Rialto"
+          },
+          "coordinate": [
+            12.334988,
+            45.438595
+          ],
+          "radiusM": 50
+        }
+      ]
     }
   },
   "figures": [],
   "exclusions": [
     {
       "reason": {
-        "en": "The layer draws a sample of the people at work in the open, where a source places the work. It is not a count of the crowd or of the population, and it leaves out work done indoors and the people simply passing by.",
-        "it": "Lo strato disegna un campione delle persone al lavoro all’aperto, dove una fonte colloca il lavoro. Non è un conteggio della folla né della popolazione, e lascia fuori il lavoro al chiuso e chi semplicemente passa."
+        "en": "This sample includes outdoor work and pedestrians. The crowd size is illustrative. Indoor activities are omitted.",
+        "it": "Il campione comprende il lavoro all’aperto e i pedoni. Le dimensioni della folla sono indicative. Le attività al chiuso sono escluse."
       }
     },
     {
