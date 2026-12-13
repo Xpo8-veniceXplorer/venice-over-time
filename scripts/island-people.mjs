@@ -23,7 +23,7 @@ export function addIslandPeople(record, year) {
   const model = record.activities['cart-porter'] ?? record.activities.porter ?? record.activities.gardener
   const { height, appearance } = model.grades
   const cart = model.form.pose === 'cart'
-  const sourceIds = year <= 1100 ? ['torcello-quays', 'torcello-banks'] : model.grades.date.sourceIds
+  const sourceIds = year <= 1120 ? ['torcello-quays', 'torcello-banks'] : model.grades.date.sourceIds
   record.activities['island-carrier'] = {
     name: { en: 'worker delivering supplies', it: 'addetto alle consegne' },
     description: cart

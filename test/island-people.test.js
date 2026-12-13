@@ -14,7 +14,7 @@ test('island work follows the inhabited sites, working fields and gaps in occupa
     const { people, record } = shipped(id)
     const sample = people.map(personPlacement).filter(person => person.rule.startsWith('island-'))
     const present = site => sample.some(person => person.anchor === site)
-    assert.equal(present('torcello-quay'), year >= 700 && year <= 1100, id)
+    assert.equal(present('torcello-quay'), year >= 700 && year <= 1120, id)
     assert.equal(present('murano-donato'), year >= 1200, id)
     assert.equal(present('malamocco'), year >= 1200, id)
     assert.equal(present('burano-martino'), year >= 1500, id)
