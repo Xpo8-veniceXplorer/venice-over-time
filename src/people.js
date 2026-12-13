@@ -4,7 +4,7 @@
 // or shows them (src/people-switch.js). Each instance carries its graded record for the reader.
 import maplibregl from 'maplibre-gl'
 import { Color, InstancedMesh, MathUtils, Matrix4, Mesh, MeshStandardMaterial, Object3D } from 'three'
-import { figureGeometry } from './figure-forms.js'
+import { figureGeometry, walkingPoseTypes } from './figure-forms.js'
 import { gradeColors } from './grade-colors.js'
 import { personEvidence, personGrade, personPlacement } from './people-evidence.js'
 import { hasPeople, onPeopleShown, peopleShown } from './people-switch.js'
@@ -76,12 +76,18 @@ export function mountPeople(map, scene, { record, people }, origin, scale, { gra
   for (const placement of people.map(personPlacement)) {
     // The people of the conjectural settlement's plots and landings go with it.
     if (!settlement && ['plots', 'landings'].includes(record.rules[placement.rule]?.anchors)) continue
-    if (!byActivity.has(placement.activity)) byActivity.set(placement.activity, [])
-    byActivity.get(placement.activity).push(placement)
+    // Vary the crowd's clothing without a draw call per person. Keep early cloth in undyed tones.
+    const form = record.activities[placement.activity].form
+    const variant = !grade && form.dressTones ? placement.bearing % (form.dressTones.length + 1) : 0
+    const key = variant ? placement.activity + '-' + variant : placement.activity
+    if (!byActivity.has(key)) {
+      const outfit = variant ? { ...form, colours: { ...form.colours, top: form.dressTones[variant - 1] } } : form
+      byActivity.set(key, { form: outfit, placements: [] })
+    }
+    byActivity.get(key).placements.push(placement)
   }
   const batches = []
-  for (const [activity, placements] of byActivity) {
-    const form = record.activities[activity].form
+  for (const [activity, { form, placements }] of byActivity) {
     const records = placements.map(placement => {
       const anchor = MercatorCoordinate.fromLngLat(placement.coordinate)
       const evidence = personEvidence(record, placement)
@@ -114,7 +120,7 @@ export function mountPeople(map, scene, { record, people }, origin, scale, { gra
     mesh.visible = false
     mesh.userData.people = []
     scene.add(mesh)
-    const carrier = ['sack', 'cart', 'yoke'].includes(form.pose)
+    const carrier = walkingPoseTypes.includes(form.pose)
     batches.push({ mesh, stroke, records, carrier, active: /** @type {number[]} */ ([]), visible: /** @type {typeof records} */ ([]) })
   }
 

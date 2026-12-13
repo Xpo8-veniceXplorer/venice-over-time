@@ -9,7 +9,7 @@ import {
   clearanceM, editionYear, groundContext, peopleEditions, peopleOutputPath, peopleRecordPath, placePeople, shippedPeople,
 } from '../scripts/people.mjs'
 import { toLocal } from '../scripts/boats.mjs'
-import { figureGeometry, figureReach, poses } from '../src/figure-forms.js'
+import { figureGeometry, figureReach, poses, walkingPoseTypes } from '../src/figure-forms.js'
 import { personCard, personEvidence, personGrade, personPlacement } from '../src/people-evidence.js'
 import { mountPeople, peopleMinZoom, walkingPose } from '../src/people.js'
 import { hasPeople, peopleEditionIds, peopleShown, showPeople } from '../src/people-switch.js'
@@ -31,6 +31,18 @@ test('the switch, the bake and the renderer name the same editions, and each has
   for (const id of editions) {
     assert.ok(existsSync(peopleOutputPath(id)), id + ': run node scripts/people.mjs ' + id)
     assert.deepEqual(shipped(id).record, record(id), id + ': the shipped record is stale, run node scripts/people.mjs ' + id)
+  }
+})
+
+test('each edition has a crowd and the medieval and later markets have walkers', () => {
+  // Minimum samples by period, including the smaller port and settlement editions.
+  for (const id of editions) {
+    const { people } = shipped(id)
+    const minimum = { '421': 20, c540: 50, c700: 40, c840: 300, c1000: 900, c1100: 900, c1200: 100, c1346: 150 }[id] ?? 400
+    assert.ok(people.length >= minimum, id + ': ' + people.length)
+    if (editionYear(id) >= 1200) {
+      assert.ok(people.filter(row => row[1] === 'pedestrian' && row[8]).length >= 40, id + ': walking pedestrians')
+    }
   }
 })
 
@@ -96,11 +108,14 @@ for (const id of editions) {
         person.path.push([px, py, reach])
       }
     }
-    const carries = person => ['sack', 'yoke', 'cart'].includes(data.activities[person.activity].form.pose)
+    const carries = person => walkingPoseTypes.includes(data.activities[person.activity].form.pose)
     if (placed.some(carries)) assert.ok(placed.some(person => person.walkM), id + ' has no walks')
     for (const [i, a] of placed.entries()) {
       assert.ok(a.path.length && (!a.walkM || carries(a)), a.id)
       for (const b of placed.slice(i + 1)) {
+        // Distant paths cannot overlap, even with both walkers heading towards each other.
+        const [ax, ay, ar] = a.path[0], [bx, by, br] = b.path[0]
+        if (Math.hypot(ax - bx, ay - by) > Math.abs(a.walkM) + Math.abs(b.walkM) + ar + br + clearanceM) continue
         for (const [x, y, reach] of a.path) for (const [u, v, other] of b.path) {
           assert.ok(Math.hypot(x - u, y - v) >= reach + other + clearanceM - 0.01, `${a.id} and ${b.id} overlap`)
         }
@@ -176,7 +191,7 @@ test('each work stroke and both sides of a stride fit inside the ground cleared 
     const reach = figureReach(form)
     assert.equal(motion.length, rest.length)
     assert.notDeepEqual(motion, rest, form.pose)
-    for (const sign of ['sack', 'yoke', 'cart'].includes(form.pose) ? [1, -1] : [1]) {
+    for (const sign of walkingPoseTypes.includes(form.pose) ? [1, -1] : [1]) {
       const at = i => rest[i] + sign * (motion[i] - rest[i])
       for (let i = 0; i < rest.length; i += 3) {
         assert.ok(Math.hypot(at(i), at(i + 1)) <= reach, form.pose)

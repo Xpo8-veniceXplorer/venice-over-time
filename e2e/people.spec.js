@@ -18,7 +18,7 @@ test('a person at work opens their record, and the switch hides the people and k
   }).toPass()
   await expect(card).toContainText('Water carrier')
   await expect(card).toContainText('1500 / 1500-wells-9lpuhc')
-  await expect(card).toContainText('a sample of the people at work')
+  await expect(card).toContainText('Group sizes are illustrative')
   await expect(card.locator('div').filter({ hasText: 'Roof' }).locator('summary')).toHaveText('N · Not applicable')
   await expect(card.getByRole('link', { name: /Manente/ })).toBeVisible()
   await page.keyboard.press('Escape')
