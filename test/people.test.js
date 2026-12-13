@@ -378,11 +378,12 @@ test('people show at every zoom, with dots beyond the detailed figures and no du
   remove()
   assert.equal(scene.children.length, 0)
 
-  // Only the market remains when the conjectural settlement is hidden.
+  // The market and San Nicolò remain when the conjectural plots and Torcello landing are hidden.
   const settlement = shipped('c1100')
   const clear = mountPeople(/** @type {any} */ (map), scene, settlement, origin, scale, { settlement: false, grade: 'position' })
   const market = /** @type {import('three').Points} */ (scene.getObjectByName('people/dots'))
-  assert.equal(market.geometry.drawRange.count, settlement.stats['rialto-market'].placed + settlement.stats.marketgoers.placed)
+  assert.equal(market.geometry.drawRange.count, settlement.stats['rialto-market'].placed + settlement.stats.marketgoers.placed +
+    settlement.stats['island-nicolo'].placed)
   assert.ok(market.geometry.getAttribute('color').getX(0) > 0, 'inspection dots use grade colours')
   clear()
   assert.equal(scene.children.length, 0)
