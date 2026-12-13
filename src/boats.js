@@ -13,7 +13,7 @@ import { boatGeometry } from './boat-forms.js'
 import { boatEvidence, boatGrade, boatPlacement } from './boat-evidence.js'
 import {
   boatDetail, boatPose, boatRoute, boatSpeed, boatsAnimate, highDetailMinZoom, idShare, kelvinAngle, rowingInfluence,
-  slowFrames, swayFrequency, swayShare, tooSlowToAnimate,
+  slowFrames, speedUp, swayFrequency, swayShare, tooSlowToAnimate,
 } from './boat-motion.js'
 import { boatEditionIds, loadBoatRecord } from './boat-records.js'
 import { gradeColors } from './grade-colors.js'
@@ -187,7 +187,7 @@ ${rockChunks[2]}`)
       const path = grade || placement.rule !== 'under-way' ? undefined : routes[placement.id]
       const route = path && boatRoute(path.map(([lng, lat]) => scenePoint(lng, lat)), path.map(([, , clearM]) => clearM * ratio), {
         length: form.lengthM * ratio, start: [x, y], heading,
-        speed: form.speedKmh && boatSpeed(placement.id, form.speedKmh) * ratio,
+        speed: form.speedKmh && boatSpeed(placement.id, form.speedKmh) * speedUp * ratio,
       })
       return {
         id: placement.id, x, y, ratio, matrix: transform.matrix.clone(), evidence, route,
