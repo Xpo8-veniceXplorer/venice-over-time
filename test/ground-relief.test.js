@@ -590,6 +590,17 @@ test('the near banks hide what lies below the street behind them, and the shade 
   assert.equal(scene.children.length, 0)
 })
 
+test('shore tiles outside the island model leave the muted lagoon clear of quays and shadows', async () => {
+  const shore = { source: 'shore', tile: { z: 14, x: 8755, y: 5861 }, properties: {},
+    geometry: { type: 'LineString', coordinates: [[12.3922, 45.50821], [12.3920, 45.50821]] } }
+  const scene = new Scene()
+  const map = new FakeMap({ zoom: 16, layers: { 'city-water-depth': {} }, features: [shore] })
+  const dispose = attachQuayWalls(/** @type {any} */ (map), scene, origin, scale)
+  await settle()
+  assert.equal(scene.children.length, 0)
+  dispose()
+})
+
 test('Today builds the bridges in view as one mesh and skips those outside the city model', async () => {
   const part = (tile, lng) => ({ source: 'venice', id: 7, tile, properties: { class: 'bridge' }, geometry: square(lng, 45.435, 0.00008) })
   const features = [

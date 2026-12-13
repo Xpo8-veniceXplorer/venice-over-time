@@ -194,9 +194,19 @@ export function attachQuayWalls(map, scene, origin, scale) {
   const active = (/** @type {number} */ zoom) => zoom >= 15.5
   /** @param {import('maplibre-gl').GeoJSONFeature[]} features @param {(line: number[][]) => void} draw */
   const eachShore = (features, draw) => {
+    // The shoreline tiles fill the model's bounding box, including stretches of marsh
+    // outside the individual islands. The flat context cannot hide a 3D quay there.
     for (const { geometry } of features) {
-      if (geometry.type === 'LineString') draw(geometry.coordinates)
-      if (geometry.type === 'MultiLineString') geometry.coordinates.forEach(draw)
+      const lines = geometry.type === 'LineString' ? [geometry.coordinates]
+        : geometry.type === 'MultiLineString' ? geometry.coordinates : []
+      for (const line of lines) {
+        let start = 0
+        for (let i = 0; i <= line.length; i++) {
+          if (i < line.length && insideModel(line[i])) continue
+          if (i - start >= 2) draw(start === 0 && i === line.length ? line : line.slice(start, i))
+          start = i + 1
+        }
+      }
     }
   }
   const removeWalls = attachTiles(map, scene, origin, scale, {
