@@ -498,6 +498,10 @@ class DatedInput(unittest.TestCase):
         self.assertAlmostEqual(footprint.area, block.area - kept.area - water.area - site.area, delta=5)
         self.assertEqual(record['murano']['blockWalls'], {'1846': 1})
 
+    def test_a_long_remnant_of_a_bank_is_not_a_house(self):
+        self.assertEqual(islands.row_units(box(0, 0, 170, 1), None, 12, 'bank'), [])
+        self.assertEqual(len(islands.row_units(box(0, 0, 10, 6), None, 12, 'house')), 1)
+
     def test_a_group_is_rendered_as_row_units_along_its_frontage_with_its_interior_open(self):
         murano = max(islands.area_polygons()['murano'], key=lambda polygon: polygon.area)
         centre = murano.representative_point()

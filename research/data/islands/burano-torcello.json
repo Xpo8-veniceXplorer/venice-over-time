@@ -1053,12 +1053,12 @@
           "id": "orchard-ground",
           "kind": "garden",
           "label": {
-            "en": "Mazzorbo’s orchards",
-            "it": "Frutteti di Mazzorbo"
+            "en": "Cultivated ground on Mazzorbo",
+            "it": "Orti di Mazzorbo"
           },
           "note": {
-            "en": "The 1847 guide describes Mazzorbo as mostly orchards with scattered houses. Later editions assume continued cultivation. Green suggests its extent without locating individual plots.",
-            "it": "La guida del 1847 descrive Mazzorbo in gran parte a frutteti con case sparse. Le edizioni successive ipotizzano la continuità delle colture. Il verde suggerisce l’estensione senza localizzare i singoli poderi."
+            "en": "The 1847 guide describes much of Mazzorbo under cultivation. Later editions assume continued cultivation. Green suggests its extent without locating individual plots.",
+            "it": "La guida del 1847 descrive Mazzorbo in gran parte a orti. Le edizioni successive ipotizzano la continuità delle colture. Il verde suggerisce l’estensione senza localizzare i singoli poderi."
           },
           "grades": {
             "position": "D",
@@ -1155,7 +1155,7 @@
         }
       ],
       "note": {
-        "en": "The cadastre sheets of the Burano group of 1841–1846 are restricted until the archive confirms that the clearance covers them (human-only action 30), so this edition rests on the 1837 and 1847 accounts: Burano dense and crowded with buildings, Mazzorbo mostly orchards, Torcello a few damaged buildings, two churches and the palaces on the square. Santa Caterina of Mazzorbo, rebuilt in 1283–1291, stands on its present outline; its bell tower, which the survey takes into the church’s footprint, is cut from it and modelled on its own. The Cappuccine church of Santa Maria delle Grazie, built in 1533, stands on its present outline. At Torcello the Palazzo del Consiglio and the Palazzo dell’Archivio stand on their present outlines on the square, as the 1847 guide and Ruskin describe them. Illustrative rows suggest the dense core of Burano and scattered houses the orchards of Mazzorbo. The sources give no building lines or precise limits. San Martino and its bell tower, Santa Caterina’s bell tower and the Torcello cathedral, its bell tower and Santa Fosca are modelled sites with their own records. The continuation of the Mazzorbo canal dug in 1927, which split the island of Santa Caterina and cut off an uninhabited islet (Wikipedia, Mazzorbo), is land: the channel is traced on the 1994–1998 orthophoto and closed straight across its mouths (C). In front of the Torcello cathedral the base map’s pond on the excavated baptistery site (OpenStreetMap way 1563057420, mapped as water in 2026) is ground: no source gives open water there at this date.",
+        "en": "The cadastre sheets of the Burano group of 1841–1846 are restricted until the archive confirms that the clearance covers them (human-only action 30), so this edition rests on the 1837 and 1847 accounts: Burano dense and crowded with buildings, much of Mazzorbo under cultivation, Torcello a few damaged buildings, two churches and the palaces on the square. Santa Caterina of Mazzorbo, rebuilt in 1283–1291, stands on its present outline; its bell tower, which the survey takes into the church’s footprint, is cut from it and modelled on its own. The Cappuccine church of Santa Maria delle Grazie, built in 1533, stands on its present outline. At Torcello the Palazzo del Consiglio and the Palazzo dell’Archivio stand on their present outlines on the square, as the 1847 guide and Ruskin describe them. Illustrative rows suggest the dense core of Burano and scattered houses the orchards of Mazzorbo. The sources give no building lines or precise limits. San Martino and its bell tower, Santa Caterina’s bell tower and the Torcello cathedral, its bell tower and Santa Fosca are modelled sites with their own records. The continuation of the Mazzorbo canal dug in 1927, which split the island of Santa Caterina and cut off an uninhabited islet (Wikipedia, Mazzorbo), is land: the channel is traced on the 1994–1998 orthophoto and closed straight across its mouths (C). In front of the Torcello cathedral the base map’s pond on the excavated baptistery site (OpenStreetMap way 1563057420, mapped as water in 2026) is ground: no source gives open water there at this date.",
         "it": "I fogli catastali del gruppo di Burano del 1841–1846 restano riservati finché l’archivio non conferma che l’autorizzazione li comprende (azione umana 30), perciò questa edizione si fonda sulle descrizioni del 1837 e del 1847: Burano densa e gremita di fabbriche, Mazzorbo soprattutto orti, Torcello pochi edifici guasti, due chiese e i palazzi sulla piazza. Santa Caterina di Mazzorbo, ricostruita nel 1283–1291, sta sulla sagoma attuale; il campanile, che il rilievo include nell’impronta della chiesa, ne è tolto e modellato a sé. La chiesa delle Cappuccine, Santa Maria delle Grazie, costruita nel 1533, sta sulla sagoma attuale. A Torcello il palazzo del Consiglio e il palazzo dell’Archivio stanno sulle sagome attuali sulla piazza, come li descrivono la guida del 1847 e Ruskin. File indicative di case suggeriscono il nucleo fitto di Burano e case sparse gli orti di Mazzorbo. Le fonti non danno allineamenti o limiti precisi. San Martino con il suo campanile, il campanile di Santa Caterina e la cattedrale di Torcello con il campanile e Santa Fosca sono siti modellati con schede proprie. La prosecuzione del canale di Mazzorbo scavata nel 1927, che divise l’isola di Santa Caterina e staccò un isolotto disabitato (Wikipedia, Mazzorbo), è terra: il canale è ricalcato sull’ortofoto del 1994–1998 e chiuso in linea retta alle due bocche (C). Davanti alla cattedrale di Torcello lo stagno della base sul sito scavato del battistero (elemento OpenStreetMap 1563057420, cartografato come acqua nel 2026) è terra: nessuna fonte vi dà acqua libera a questa data."
       },
       "blockGroups": [
@@ -1236,7 +1236,7 @@
             }
           ],
           "note": {
-            "en": "The 1847 guide describes orchards on Mazzorbo and the 1904 account scattered houses. The dispersed examples stand for this pattern. Neither a count nor a plot is known.",
+            "en": "The 1847 guide describes market gardens on Mazzorbo and the 1904 account scattered houses. The dispersed examples stand for this pattern. Neither a count nor a plot is known.",
             "it": "La guida del 1847 descrive orti a Mazzorbo e il resoconto del 1904 case sparse. Gli esempi illustrano questo tipo di abitato. Numero e particelle sono ignoti."
           },
           "whole": true
@@ -1331,12 +1331,12 @@
           "id": "orchard-ground",
           "kind": "garden",
           "label": {
-            "en": "Mazzorbo’s orchards",
-            "it": "Frutteti di Mazzorbo"
+            "en": "Cultivated ground on Mazzorbo",
+            "it": "Orti di Mazzorbo"
           },
           "note": {
-            "en": "The 1847 guide describes Mazzorbo as mostly orchards with scattered houses. Later editions assume continued cultivation. Green suggests its extent without locating individual plots.",
-            "it": "La guida del 1847 descrive Mazzorbo in gran parte a frutteti con case sparse. Le edizioni successive ipotizzano la continuità delle colture. Il verde suggerisce l’estensione senza localizzare i singoli poderi."
+            "en": "The 1847 guide describes much of Mazzorbo under cultivation. Later editions assume continued cultivation. Green suggests its extent without locating individual plots.",
+            "it": "La guida del 1847 descrive Mazzorbo in gran parte a orti. Le edizioni successive ipotizzano la continuità delle colture. Il verde suggerisce l’estensione senza localizzare i singoli poderi."
           },
           "grades": {
             "position": "D",
@@ -1514,7 +1514,7 @@
             }
           ],
           "note": {
-            "en": "The 1847 guide describes orchards on Mazzorbo and the 1904 account scattered houses. The dispersed examples stand for this pattern. Neither a count nor a plot is known.",
+            "en": "The 1847 guide describes market gardens on Mazzorbo and the 1904 account scattered houses. The dispersed examples stand for this pattern. Neither a count nor a plot is known.",
             "it": "La guida del 1847 descrive orti a Mazzorbo e il resoconto del 1904 case sparse. Gli esempi illustrano questo tipo di abitato. Numero e particelle sono ignoti."
           },
           "whole": true
@@ -1645,12 +1645,12 @@
           "id": "orchard-ground",
           "kind": "garden",
           "label": {
-            "en": "Mazzorbo’s orchards",
-            "it": "Frutteti di Mazzorbo"
+            "en": "Cultivated ground on Mazzorbo",
+            "it": "Orti di Mazzorbo"
           },
           "note": {
-            "en": "The 1847 guide describes Mazzorbo as mostly orchards with scattered houses. Later editions assume continued cultivation. Green suggests its extent without locating individual plots.",
-            "it": "La guida del 1847 descrive Mazzorbo in gran parte a frutteti con case sparse. Le edizioni successive ipotizzano la continuità delle colture. Il verde suggerisce l’estensione senza localizzare i singoli poderi."
+            "en": "The 1847 guide describes much of Mazzorbo under cultivation. Later editions assume continued cultivation. Green suggests its extent without locating individual plots.",
+            "it": "La guida del 1847 descrive Mazzorbo in gran parte a orti. Le edizioni successive ipotizzano la continuità delle colture. Il verde suggerisce l’estensione senza localizzare i singoli poderi."
           },
           "grades": {
             "position": "D",
@@ -1848,7 +1848,7 @@
             }
           ],
           "note": {
-            "en": "The 1847 guide describes orchards on Mazzorbo and the 1904 account scattered houses. The dispersed examples stand for this pattern. Neither a count nor a plot is known.",
+            "en": "The 1847 guide describes market gardens on Mazzorbo and the 1904 account scattered houses. The dispersed examples stand for this pattern. Neither a count nor a plot is known.",
             "it": "La guida del 1847 descrive orti a Mazzorbo e il resoconto del 1904 case sparse. Gli esempi illustrano questo tipo di abitato. Numero e particelle sono ignoti."
           },
           "whole": true
@@ -1979,12 +1979,12 @@
           "id": "orchard-ground",
           "kind": "garden",
           "label": {
-            "en": "Mazzorbo’s orchards",
-            "it": "Frutteti di Mazzorbo"
+            "en": "Cultivated ground on Mazzorbo",
+            "it": "Orti di Mazzorbo"
           },
           "note": {
-            "en": "The 1847 guide describes Mazzorbo as mostly orchards with scattered houses. Later editions assume continued cultivation. Green suggests its extent without locating individual plots.",
-            "it": "La guida del 1847 descrive Mazzorbo in gran parte a frutteti con case sparse. Le edizioni successive ipotizzano la continuità delle colture. Il verde suggerisce l’estensione senza localizzare i singoli poderi."
+            "en": "The 1847 guide describes much of Mazzorbo under cultivation. Later editions assume continued cultivation. Green suggests its extent without locating individual plots.",
+            "it": "La guida del 1847 descrive Mazzorbo in gran parte a orti. Le edizioni successive ipotizzano la continuità delle colture. Il verde suggerisce l’estensione senza localizzare i singoli poderi."
           },
           "grades": {
             "position": "D",
@@ -2177,7 +2177,7 @@
             }
           ],
           "note": {
-            "en": "The 1847 guide describes orchards on Mazzorbo and the 1904 account scattered houses. The dispersed examples stand for this pattern. Neither a count nor a plot is known.",
+            "en": "The 1847 guide describes market gardens on Mazzorbo and the 1904 account scattered houses. The dispersed examples stand for this pattern. Neither a count nor a plot is known.",
             "it": "La guida del 1847 descrive orti a Mazzorbo e il resoconto del 1904 case sparse. Gli esempi illustrano questo tipo di abitato. Numero e particelle sono ignoti."
           },
           "whole": true

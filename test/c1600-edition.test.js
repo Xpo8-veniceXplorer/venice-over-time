@@ -63,6 +63,17 @@ const standing = (id, at = slot) => walls.filter(p => p.building_id === id && p.
 const revisions = JSON.parse(read('public/city/revisions.geojson')).features.map(({ properties }) => properties)
 const surfaceAt = (id, at = slot) => revisions.some(p => p.id === id && p.first <= at && at <= p.last)
 
+test('estimated island groups keep their own sources in c. 1600 and do not claim to be traced', () => {
+  for (const [group, year] of [['sant-erasmo-punta-vela', '1552'], ['minor-islands-tezon', '1565']]) {
+    const [wall] = standing('island-block-' + group)
+    assert.ok(wall, group)
+    for (const [lang, label] of [['en', 'Illustrative building group'], ['it', 'Gruppo di edifici indicativo']]) {
+      const html = featureCard('c1600', 'ordinary-building', lang, wall)
+      assert.ok(html.includes(label) && html.includes(year), group + ' ' + lang)
+    }
+  }
+})
+
 test('the bake and the front end share one edition table, with c. 1600 at slot 0.5 and bit 8', () => {
   const python = [...read('scripts/period_city/slots.py').matchAll(/\('([a-z0-9]+)', (\d+), ([\d.]+), (\d+)\)/g)]
     .map(([, id, year, at, bit]) => ({ id, year: Number(year), slot: Number(at), bit: Number(bit) }))

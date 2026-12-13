@@ -145,6 +145,9 @@ function withParcelEvents(card, buildingId) {
 function withIslandNote(card, properties) {
   const area = String(properties.island_area ?? '')
   if (!Object.hasOwn(islandAreas, area)) return card
+  // Estimated blocks have their own source notes. Replacing them with area coverage loses the
+  // evidence for individual groups such as the warehouse of 1565 and Punta Vela.
+  if (properties.footprint_grade === 'D' && String(properties.building_id).startsWith('island-block-')) return card
   const own = islandCoverage(/** @type {keyof typeof islandAreas} */ (area), 'c1600').note
   const inherited = /** @type {any} */ (card).note
   return { ...card, note: own, attributes: Object.fromEntries(Object.entries(card.attributes).map(([name, row]) =>
