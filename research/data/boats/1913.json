@@ -287,11 +287,11 @@
         "lengthM": 10.75,
         "beamM": 1.41,
         "freeboardM": 0.3,
-        "bowRiseM": 0.8,
+        "bowRiseM": 0.6,
         "sternRiseM": 0.7,
         "asymmetryM": 0.24,
         "bowIron": {
-          "heightM": 0.75
+          "heightM": 0.7
         },
         "speedKmh": 4,
         "crew": [
@@ -309,20 +309,21 @@
       },
       "grades": {
         "footprint": {
-          "grade": "A",
+          "grade": "C",
           "reason": {
-            "en": "Two measured gondolas bracket 1913 in the table of Pergolis and Pizzarello that Cherini reproduces: Fincati’s of the second half of the 19th century, 10.87 × 1.42 m, and Casal’s of the first half of the 20th, 10.75 × 1.41 m. It is drawn at Casal’s size.",
-            "it": "Due gondole misurate inquadrano il 1913 nella tavola di Pergolis e Pizzarello riprodotta da Cherini: quella di Fincati, della seconda metà dell’Ottocento, di 10,87 × 1,42 m, e quella di Casal, della prima metà del Novecento, di 10,75 × 1,41 m. È disegnata con le misure di Casal."
+            "en": "Two measured gondolas bracket 1913 in the table of Pergolis and Pizzarello that Cherini reproduces: Fincati’s of the second half of the 19th century, 10.87 × 1.42 m, and Casal’s of the first half of the 20th, 10.75 × 1.41 m. It is drawn at Casal’s size. Its port half is drawn 0.24 m wider than its starboard half amidships: that difference is inferred from the sideways set of 24 cm that Cherini gives Tramontin’s hull (“uno stacco laterale, a dritta, di 24 centimetri”), not measured, and Italian Wikipedia holds that the asymmetry was strongly accentuated only in the early 20th century, so the plan is graded C.",
+            "it": "Due gondole misurate inquadrano il 1913 nella tavola di Pergolis e Pizzarello riprodotta da Cherini: quella di Fincati, della seconda metà dell’Ottocento, di 10,87 × 1,42 m, e quella di Casal, della prima metà del Novecento, di 10,75 × 1,41 m. È disegnata con le misure di Casal. La sua metà sinistra è disegnata più larga di 0,24 m della destra a mezza nave: la differenza è dedotta dallo stacco laterale di 24 cm che Cherini attribuisce allo scafo di Tramontin («uno stacco laterale, a dritta, di 24 centimetri»), non misurata, e Wikipedia in italiano sostiene che l’asimmetria fu accentuata in modo deciso solo all’inizio del Novecento, perciò la pianta ha il grado C."
           },
           "sourceIds": [
             "cherini-gondole"
-          ]
+          ,
+            "itwiki-gondola"]
         },
         "height": {
           "grade": "C",
           "reason": {
-            "en": "The same table gives a hull depth of 0.48 m. The 0.3 m of freeboard is read from the 1912 autochromes and Arras’s 1913 photographs of the Molo. Arras photographed a gondola under way before the Grand Hotel in 1913 from close by: measured against its forward gondolier, who stands about 2.5 m aft of the stem, and allowing for the bow lying nearer the camera, the stem head stands about 1.05–1.15 m above the water and the top of the ferro about 1.6–1.8 m, its teeth running down the face of the stem below the head. The bow is drawn rising 0.8 m, so that the stem head stands 1.1 m above the water, and the ferro 0.75 m tall from its foot set into the stem, its top 1.7 m above the water; the drawn iron keeps one standard form, its teeth higher on the stem than the photograph shows. The stern rises 0.7 m.",
-            "it": "La stessa tavola dà un’altezza di scafo di 0,48 m. Il bordo libero di 0,3 m è letto nelle autocromie del 1912 e nelle fotografie del Molo scattate da Arras nel 1913. Nel 1913 Arras fotografò da vicino una gondola in navigazione davanti al Grand Hotel: misurate rispetto al gondoliere di prua, in piedi circa 2,5 m a poppavia della ruota, e tenendo conto che la prua è più vicina all’obiettivo, la cima della ruota di prua sta a circa 1,05–1,15 m sull’acqua e la cima del ferro a circa 1,6–1,8 m, con i denti che scendono lungo la ruota sotto la cima. La prua è disegnata alzata di 0,8 m, perciò la cima della ruota sta a 1,1 m sull’acqua, e il ferro è alto 0,75 m dal piede infisso nella ruota, con la cima a 1,7 m sull’acqua; il ferro disegnato mantiene una forma unica, con i denti più in alto sulla ruota di quanto mostri la fotografia. La poppa si alza di 0,7 m."
+            "en": "The same table gives a hull depth of 0.48 m. The 0.3 m of freeboard is read from the 1912 autochromes and Arras’s 1913 photographs of the Molo. Arras photographed a gondola under way before the Grand Hotel in 1913 from close by, its bow turned towards the camera. Measured against its forward gondolier, taken as 1.75–1.85 m from the water to the top of his head, who stands about 4 m aft of the stem, and allowing for the perspective that the hull’s foreshortening between the stem and the stern gives, the stem head stands about 0.85–1.0 m above the water and the top of the ferro about 1.3–1.6 m, its teeth running down the face of the stem below the head; the range follows how tall the gondolier and how far aft he is taken to be. The bow is drawn rising 0.6 m, so that the stem head stands about 0.9 m above the water, and the ferro 0.7 m tall from its foot set into the stem, its top 1.47 m above the water, both within the measured range. The drawn iron keeps one standard form, its teeth higher on the stem than the photograph shows. The stern rises 0.7 m.",
+            "it": "La stessa tavola dà un’altezza di scafo di 0,48 m. Il bordo libero di 0,3 m è letto nelle autocromie del 1912 e nelle fotografie del Molo scattate da Arras nel 1913. Nel 1913 Arras fotografò da vicino una gondola in navigazione davanti al Grand Hotel, con la prua rivolta verso l’obiettivo. Misurate rispetto al gondoliere di prua, preso alto 1,75–1,85 m dall’acqua alla sommità del capo e in piedi circa 4 m a poppavia della ruota, e tenendo conto della prospettiva che dà lo scorcio dello scafo fra la ruota e la poppa, la cima della ruota di prua sta a circa 0,85–1,0 m sull’acqua e la cima del ferro a circa 1,3–1,6 m, con i denti che scendono lungo la ruota sotto la cima; l’intervallo dipende da quanto alto e quanto a poppavia si prende il gondoliere. La prua è disegnata alzata di 0,6 m, perciò la cima della ruota sta a circa 0,9 m sull’acqua, e il ferro è alto 0,7 m dal piede infisso nella ruota, con la cima a 1,47 m sull’acqua, entrambe entro l’intervallo misurato. Il ferro disegnato mantiene una forma unica, con i denti più in alto sulla ruota di quanto mostri la fotografia. La poppa si alza di 0,7 m."
           },
           "sourceIds": [
             "cherini-gondole",
@@ -334,8 +335,8 @@
         "appearance": {
           "grade": "B",
           "reason": {
-            "en": "Léon’s autochromes of October 1912 show the gondolas black, and Baedeker (1913) says they are entirely black and calls the heavy indented iron prow, the ferro, the highest part of the craft. Arras’s photograph of a gondola under way in 1913 shows the ferro with six teeth forward and one aft, as it is drawn. The gondolier is drawn in a white shirt, bareheaded and without a sash, as Arras photographs the forward of that gondola’s two gondoliers, and as the coloured lantern slide made from the photograph paints both their shirts; the dark brimmed felt hat that its stern gondolier wears, as do the gondoliers of Arras’s slide at sunset, is not drawn. A man in a striped shirt and a neckerchief, by his dress a gondolier, stands beside a wedding party’s gondola in a photograph printed in Rudé květy in 1913; no source of 1913 read shows a gondolier in a straw hat. The hull is drawn 0.24 m wider to port than to starboard: Cherini, after describing the gondola at the end of the 19th century, credits Domenico Tramontin, whose yard opened in 1884, with making the hull asymmetric, 24 cm off centre, as rowing by two declined, and the register of historic firms says the other builders adopted his changes to the hull. Italian Wikipedia holds that designs of the late 19th century were only slightly asymmetric and that the asymmetry was strongly accentuated only in the early 20th century.",
-            "it": "Le autocromie di Léon dell’ottobre 1912 mostrano le gondole nere, e il Baedeker (1913) dice che sono interamente nere e chiama la pesante prua di ferro dentata, il ferro, la parte più alta della barca. La fotografia di Arras di una gondola in navigazione nel 1913 mostra il ferro con sei denti in avanti e uno indietro, come è disegnato. Il gondoliere è disegnato in camicia bianca, a capo scoperto e senza fascia, come Arras fotografa il primo dei due gondolieri di quella gondola, e come la diapositiva colorata tratta dalla fotografia dipinge le camicie di entrambi; il cappello di feltro scuro a tesa del gondoliere di poppa, portato anche dai gondolieri della diapositiva di Arras al tramonto, non è disegnato. Un uomo in maglia a righe e fazzoletto al collo, a giudicare dall’abito un gondoliere, sta accanto alla gondola di un corteo nuziale in una fotografia pubblicata su Rudé květy nel 1913; nessuna fonte del 1913 fra quelle lette mostra un gondoliere con il cappello di paglia. Lo scafo è disegnato più largo di 0,24 m a sinistra che a destra: Cherini, dopo aver descritto la gondola della fine dell’Ottocento, attribuisce a Domenico Tramontin, il cui squero aprì nel 1884, lo scafo reso asimmetrico, con uno stacco di 24 cm, al decadere della voga a due, e il registro delle imprese storiche dice che gli altri costruttori adottarono le sue modifiche allo scafo. Wikipedia in italiano sostiene che i progetti della fine dell’Ottocento erano solo marginalmente asimmetrici e che l’asimmetria fu accentuata in modo deciso solo all’inizio del Novecento."
+            "en": "Léon’s autochromes of October 1912 show the gondolas black, and Baedeker (1913) says they are entirely black and calls the heavy indented iron prow, the ferro, the highest part of the craft. Arras’s photograph of a gondola under way in 1913 shows the ferro with six teeth forward and one aft, as it is drawn, though the aft tooth stands level with the top forward tooth where it is drawn halfway down the teeth. The gondolier is drawn in a white shirt, bareheaded and without a sash, as Arras photographs the forward of that gondola’s two gondoliers, and as the coloured lantern slide made from the photograph paints both their shirts; the dark brimmed felt hat that its stern gondolier wears, as do the gondoliers of Arras’s slide at sunset, is not drawn. A man in a striped shirt and a neckerchief, by his dress a gondolier, stands beside a wedding party’s gondola in a photograph printed in Rudé květy in 1913; no source of 1913 read shows a gondolier in a straw hat. The hull is drawn 0.24 m wider to port than to starboard: Cherini, after describing the gondola at the end of the 19th century, credits Domenico Tramontin, whose yard opened in 1884, with making the hull asymmetric as rowing by two declined, by “uno stacco laterale, a dritta, di 24 centimetri”, a sideways set of 24 cm to starboard, read as a port half 0.24 m wider than the starboard half, and the register of historic firms says the other builders adopted his changes to the hull. Italian Wikipedia holds that designs of the late 19th century were only slightly asymmetric and that the asymmetry was strongly accentuated only in the early 20th century.",
+            "it": "Le autocromie di Léon dell’ottobre 1912 mostrano le gondole nere, e il Baedeker (1913) dice che sono interamente nere e chiama la pesante prua di ferro dentata, il ferro, la parte più alta della barca. La fotografia di Arras di una gondola in navigazione nel 1913 mostra il ferro con sei denti in avanti e uno indietro, come è disegnato, benché il dente posteriore stia all’altezza del dente anteriore più alto, dove è disegnato a metà dei denti. Il gondoliere è disegnato in camicia bianca, a capo scoperto e senza fascia, come Arras fotografa il primo dei due gondolieri di quella gondola, e come la diapositiva colorata tratta dalla fotografia dipinge le camicie di entrambi; il cappello di feltro scuro a tesa del gondoliere di poppa, portato anche dai gondolieri della diapositiva di Arras al tramonto, non è disegnato. Un uomo in maglia a righe e fazzoletto al collo, a giudicare dall’abito un gondoliere, sta accanto alla gondola di un corteo nuziale in una fotografia pubblicata su Rudé květy nel 1913; nessuna fonte del 1913 fra quelle lette mostra un gondoliere con il cappello di paglia. Lo scafo è disegnato più largo di 0,24 m a sinistra che a destra: Cherini, dopo aver descritto la gondola della fine dell’Ottocento, attribuisce a Domenico Tramontin, il cui squero aprì nel 1884, lo scafo reso asimmetrico al decadere della voga a due, con «uno stacco laterale, a dritta, di 24 centimetri», letto come una metà sinistra più larga di 0,24 m della destra, e il registro delle imprese storiche dice che gli altri costruttori adottarono le sue modifiche allo scafo. Wikipedia in italiano sostiene che i progetti della fine dell’Ottocento erano solo marginalmente asimmetrici e che l’asimmetria fu accentuata in modo deciso solo all’inizio del Novecento."
           },
           "sourceIds": [
             "kahn-a4012",
@@ -365,15 +366,16 @@
         "motion": {
           "grade": "C",
           "reason": {
-            "en": "One gondolier, standing on the stern deck and facing the bow, rows with a single oar on a forcola to starboard, the principal Venetian stroke as Penzo describes it and as Arras photographs the stern gondolier of a gondola on the Grand Canal in 1913, his oar running forward on the far, starboard side. Baedeker’s tariff of 1913 hires a gondola with one rower and says one suffices in the town, a second rower costing double, and Arras photographs gondolas under way in 1913 rowed by one gondolier at the stern off San Giorgio and by two on the Grand Canal. Drawn at 4 km/h: Baedeker gives three quarters of an hour by gondola to the Lido, a trip his tariff prices with one rower, and from the Molo to the landing of Santa Maria Elisabetta is about 2.8 km in a straight line and about 3 km by water.",
-            "it": "Un gondoliere, in piedi sulla coperta di poppa e rivolto verso la prua, voga con un solo remo sulla forcola a destra, la voga principale come la descrive Penzo e come Arras fotografa nel 1913 il gondoliere di poppa di una gondola sul Canal Grande, con il remo che corre in avanti sul lato lontano, il destro. La tariffa del Baedeker del 1913 noleggia la gondola con un rematore e dice che uno basta in città, mentre un secondo rematore costa il doppio, e Arras fotografa nel 1913 gondole in navigazione vogate da un gondoliere a poppa davanti a San Giorgio e da due sul Canal Grande. Disegnata a 4 km/h: il Baedeker indica tre quarti d’ora in gondola fino al Lido, un tragitto che la sua tariffa prevede con un rematore, e dal Molo all’approdo di Santa Maria Elisabetta ci sono circa 2,8 km in linea retta e circa 3 km per acqua."
+            "en": "One gondolier, standing on the stern deck and facing the bow, rows with a single oar on a forcola to starboard, the principal Venetian stroke as Penzo describes it and as Arras photographs the stern gondolier of a gondola on the Grand Canal in 1913, his oar running forward on the far, starboard side. Baedeker’s tariff of 1913 hires a gondola with one rower and says one suffices in the town, a second rower costing double, and Arras photographs gondolas under way in 1913 rowed by one gondolier at the stern off San Giorgio and by two on the Grand Canal. Drawn at 4 km/h, an upper estimate for one rower. Baedeker gives three quarters of an hour by gondola to the Lido, and from the Molo to the landing of Santa Maria Elisabetta is about 2.8 km in a straight line and about 3 km by water, about 4 km/h; but the same sentence advises two gondoliers at all times and calls them necessary in wind, so the time may be for two. Cherini gives a gondola 10 to 13 strokes a minute, each carrying it 5–6 m, about 3–4.7 km/h.",
+            "it": "Un gondoliere, in piedi sulla coperta di poppa e rivolto verso la prua, voga con un solo remo sulla forcola a destra, la voga principale come la descrive Penzo e come Arras fotografa nel 1913 il gondoliere di poppa di una gondola sul Canal Grande, con il remo che corre in avanti sul lato lontano, il destro. La tariffa del Baedeker del 1913 noleggia la gondola con un rematore e dice che uno basta in città, mentre un secondo rematore costa il doppio, e Arras fotografa nel 1913 gondole in navigazione vogate da un gondoliere a poppa davanti a San Giorgio e da due sul Canal Grande. Disegnata a 4 km/h, una stima per eccesso per un solo rematore. Il Baedeker indica tre quarti d’ora in gondola fino al Lido, e dal Molo all’approdo di Santa Maria Elisabetta ci sono circa 2,8 km in linea retta e circa 3 km per acqua, cioè circa 4 km/h; ma la stessa frase consiglia due gondolieri in ogni caso e li dice necessari con il vento, perciò il tempo può valere per due. Cherini dà alla gondola da 10 a 13 battute al minuto, ciascuna di 5–6 m, cioè circa 3–4,7 km/h."
           },
           "sourceIds": [
             "penzo-voga",
             "baedeker-1913",
             "arras-lagoon-gondolas",
             "arras-gondola-1913",
-            "osm"
+            "osm",
+            "cherini-gondole"
           ]
         }
       }
@@ -396,11 +398,11 @@
         "lengthM": 10.75,
         "beamM": 1.41,
         "freeboardM": 0.3,
-        "bowRiseM": 0.8,
+        "bowRiseM": 0.6,
         "sternRiseM": 0.7,
         "asymmetryM": 0.24,
         "bowIron": {
-          "heightM": 0.75
+          "heightM": 0.7
         },
         "colours": {
           "hull": "#141414"
@@ -417,20 +419,21 @@
       },
       "grades": {
         "footprint": {
-          "grade": "A",
+          "grade": "C",
           "reason": {
-            "en": "Two measured gondolas bracket 1913 in the table of Pergolis and Pizzarello that Cherini reproduces: Fincati’s of the second half of the 19th century, 10.87 × 1.42 m, and Casal’s of the first half of the 20th, 10.75 × 1.41 m. It is drawn at Casal’s size.",
-            "it": "Due gondole misurate inquadrano il 1913 nella tavola di Pergolis e Pizzarello riprodotta da Cherini: quella di Fincati, della seconda metà dell’Ottocento, di 10,87 × 1,42 m, e quella di Casal, della prima metà del Novecento, di 10,75 × 1,41 m. È disegnata con le misure di Casal."
+            "en": "Two measured gondolas bracket 1913 in the table of Pergolis and Pizzarello that Cherini reproduces: Fincati’s of the second half of the 19th century, 10.87 × 1.42 m, and Casal’s of the first half of the 20th, 10.75 × 1.41 m. It is drawn at Casal’s size. Its port half is drawn 0.24 m wider than its starboard half amidships: that difference is inferred from the sideways set of 24 cm that Cherini gives Tramontin’s hull (“uno stacco laterale, a dritta, di 24 centimetri”), not measured, and Italian Wikipedia holds that the asymmetry was strongly accentuated only in the early 20th century, so the plan is graded C.",
+            "it": "Due gondole misurate inquadrano il 1913 nella tavola di Pergolis e Pizzarello riprodotta da Cherini: quella di Fincati, della seconda metà dell’Ottocento, di 10,87 × 1,42 m, e quella di Casal, della prima metà del Novecento, di 10,75 × 1,41 m. È disegnata con le misure di Casal. La sua metà sinistra è disegnata più larga di 0,24 m della destra a mezza nave: la differenza è dedotta dallo stacco laterale di 24 cm che Cherini attribuisce allo scafo di Tramontin («uno stacco laterale, a dritta, di 24 centimetri»), non misurata, e Wikipedia in italiano sostiene che l’asimmetria fu accentuata in modo deciso solo all’inizio del Novecento, perciò la pianta ha il grado C."
           },
           "sourceIds": [
             "cherini-gondole"
-          ]
+          ,
+            "itwiki-gondola"]
         },
         "height": {
           "grade": "C",
           "reason": {
-            "en": "The felze was not measured. It is drawn 1.05 m above the floor, low over the hull as the 1913 photographs of the Molo show it. The hull, the bow and the ferro are as for the open gondola, measured on Arras’s 1913 photograph of a gondola under way: the stem head stands 1.1 m above the water and the ferro’s top 1.7 m.",
-            "it": "Il felze non è stato misurato. È disegnato alto 1,05 m sopra il pagliolo, basso sullo scafo come lo mostrano le fotografie del Molo del 1913. Lo scafo, la prua e il ferro sono come nella gondola scoperta, misurati sulla fotografia di Arras del 1913 di una gondola in navigazione: la cima della ruota di prua sta a 1,1 m sull’acqua e la cima del ferro a 1,7 m."
+            "en": "The felze was not measured. It is drawn 1.05 m above the floor, low over the hull as the 1913 photographs of the Molo show it. The hull, the bow and the ferro are drawn as for the open gondola, the stem head about 0.9 m and the ferro’s top 1.47 m above the water, within the 0.85–1.0 m and 1.3–1.6 m that Arras’s 1913 photograph of a gondola under way gives.",
+            "it": "Il felze non è stato misurato. È disegnato alto 1,05 m sopra il pagliolo, basso sullo scafo come lo mostrano le fotografie del Molo del 1913. Lo scafo, la prua e il ferro sono disegnati come nella gondola scoperta, con la cima della ruota di prua a circa 0,9 m e la cima del ferro a 1,47 m sull’acqua, entro gli 0,85–1,0 m e gli 1,3–1,6 m che dà la fotografia di Arras del 1913 di una gondola in navigazione."
           },
           "sourceIds": [
             "arras-piazzetta",
@@ -836,8 +839,8 @@
         "appearance": {
           "grade": "C",
           "reason": {
-            "en": "The form follows Penzo: two masts with lug sails, set under way on open water and furled on their yards otherwise, and no bowsprit. No colour source of 1913 was found: the dark hull, the timber spars and the ochre sails are inferred, the sails as an undated autochrome by Georges Maroniez (1865–1933) shows bragozzi at Chioggia under red-brown, ochre and yellow lug sails. The crew is drawn bareheaded, in light shirts and without sashes, also inferred.",
-            "it": "La forma segue Penzo: due alberi con vele al terzo, alzate in navigazione sull’acqua aperta e serrate sui pennoni negli altri casi, e nessun bompresso. Non si è trovata alcuna fonte a colori del 1913: lo scafo scuro, l’alberatura di legno e le vele ocra sono dedotti, le vele come un’autocromia non datata di Georges Maroniez (1865–1933) mostra i bragozzi a Chioggia con vele al terzo rosso bruno, ocra e gialle. L’equipaggio è disegnato a capo scoperto, in camicia chiara e senza fascia, anch’esso dedotto."
+            "en": "The form follows Penzo: two masts with lug sails, set under way on open water and furled on their yards otherwise, and no bowsprit. No colour source of 1913 was found: the dark hull, the timber spars and the ochre sails are inferred, the sails as an undated autochrome by Georges Maroniez (1865–1933), labelled by the BnF “Venise. Quai Chioggia”, shows bragozzi under red-brown, ochre and yellow lug sails. The crew is drawn bareheaded, in light shirts and without sashes, also inferred.",
+            "it": "La forma segue Penzo: due alberi con vele al terzo, alzate in navigazione sull’acqua aperta e serrate sui pennoni negli altri casi, e nessun bompresso. Non si è trovata alcuna fonte a colori del 1913: lo scafo scuro, l’alberatura di legno e le vele ocra sono dedotti, le vele come un’autocromia non datata di Georges Maroniez (1865–1933), intitolata dalla BnF «Venise. Quai Chioggia», mostra i bragozzi con vele al terzo rosso bruno, ocra e gialle. L’equipaggio è disegnato a capo scoperto, in camicia chiara e senza fascia, anch’esso dedotto."
           },
           "sourceIds": [
             "penzo-cargo-fishing",
@@ -957,8 +960,8 @@
         "appearance": {
           "grade": "C",
           "reason": {
-            "en": "The form follows Penzo: two masts with lug sails, set under way on open water and furled otherwise, and a bowsprit, drawn with a stay to the forward mast and no jib, as Penzo names only the lug sails. No colour source of 1913 was found: the dark hull, the timber spars and the ochre sails are inferred, the sails as for the bragozzo, whose red-brown, ochre and yellow lug sails an undated autochrome by Georges Maroniez (1865–1933) shows at Chioggia. The crew is drawn bareheaded, in light shirts and without sashes, also inferred.",
-            "it": "La forma segue Penzo: due alberi con vele al terzo, alzate in navigazione sull’acqua aperta e serrate negli altri casi, e un bompresso, disegnato con uno strallo all’albero di prua e senza fiocco, poiché Penzo nomina solo le vele al terzo. Non si è trovata alcuna fonte a colori del 1913: lo scafo scuro, l’alberatura di legno e le vele ocra sono dedotti, le vele come nel bragozzo, le cui vele al terzo rosso bruno, ocra e gialle sono mostrate a Chioggia da un’autocromia non datata di Georges Maroniez (1865–1933). L’equipaggio è disegnato a capo scoperto, in camicia chiara e senza fascia, anch’esso dedotto."
+            "en": "The form follows Penzo: two masts with lug sails, set under way on open water and furled otherwise, and a bowsprit, drawn with a stay to the forward mast and no jib, as Penzo names only the lug sails. No colour source of 1913 was found: the dark hull, the timber spars and the ochre sails are inferred, the sails as for the bragozzo, whose red-brown, ochre and yellow lug sails an undated autochrome by Georges Maroniez (1865–1933), labelled by the BnF “Venise. Quai Chioggia”, shows. The crew is drawn bareheaded, in light shirts and without sashes, also inferred.",
+            "it": "La forma segue Penzo: due alberi con vele al terzo, alzate in navigazione sull’acqua aperta e serrate negli altri casi, e un bompresso, disegnato con uno strallo all’albero di prua e senza fiocco, poiché Penzo nomina solo le vele al terzo. Non si è trovata alcuna fonte a colori del 1913: lo scafo scuro, l’alberatura di legno e le vele ocra sono dedotti, le vele come nel bragozzo, le cui vele al terzo rosso bruno, ocra e gialle sono mostrate da un’autocromia non datata di Georges Maroniez (1865–1933), intitolata dalla BnF «Venise. Quai Chioggia». L’equipaggio è disegnato a capo scoperto, in camicia chiara e senza fascia, anch’esso dedotto."
           },
           "sourceIds": [
             "penzo-cargo-fishing",
@@ -1092,8 +1095,8 @@
         "appearance": {
           "grade": "C",
           "reason": {
-            "en": "Penzo’s photographs of no. 20 show the fully open bow of the Regina Margherita series. No colour source of 1913 was found, so the dark hull and varnished cabin are inferred; the people aboard are drawn in dark clothes, as Arras photographs the passengers of a gondola in 1913 in dark coats, a tone in a black-and-white photograph.",
-            "it": "Le fotografie di Penzo del n. 20 mostrano la prua completamente aperta dei vaporetti della serie Regina Margherita. Non si è trovata alcuna fonte a colori del 1913, perciò lo scafo scuro e la cabina verniciata sono dedotti; le persone a bordo sono disegnate in abiti scuri, come Arras fotografa nel 1913 i passeggeri di una gondola in cappotti scuri, un tono in una fotografia in bianco e nero."
+            "en": "Penzo’s photographs of no. 20 show the fully open bow of the Regina Margherita series. No colour source of 1913 was found, so the dark hull and varnished cabin are inferred; the people aboard are drawn bareheaded in dark clothes, as Arras photographs the passengers of a gondola in 1913 in dark coats, a tone in a black-and-white photograph; the hats they wear there are not drawn.",
+            "it": "Le fotografie di Penzo del n. 20 mostrano la prua completamente aperta dei vaporetti della serie Regina Margherita. Non si è trovata alcuna fonte a colori del 1913, perciò lo scafo scuro e la cabina verniciata sono dedotti; le persone a bordo sono disegnate a capo scoperto e in abiti scuri, come Arras fotografa nel 1913 i passeggeri di una gondola in cappotti scuri, un tono in una fotografia in bianco e nero; i cappelli che vi portano non sono disegnati."
           },
           "sourceIds": [
             "penzo-vaporetto-1905",
