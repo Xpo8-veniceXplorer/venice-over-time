@@ -9,7 +9,7 @@
       "medieval-san-polo-early": 1.0,
       "medieval-santa-croce-early": 1.0
     },
-    "blockGroups": 969,
+    "blockGroups": 968,
     "byArea": {
       "cannaregio": {
         "blockGroups": 186,
@@ -32,9 +32,9 @@
         "roofUnits": 0
       },
       "san-marco": {
-        "blockGroups": 250,
+        "blockGroups": 249,
         "openPlots": 584,
-        "roofUnits": 1717
+        "roofUnits": 1712
       },
       "san-polo": {
         "blockGroups": 121,
@@ -141,7 +141,7 @@
       "outsideOrCut": 3447,
       "sliver": 983
     },
-    "gzipBytes": 746304,
+    "gzipBytes": 746737,
     "landmarks": {
       "campanili": [
         "san-samuele"
@@ -233,17 +233,17 @@
     "piazza": {
       "droppedLots": {},
       "excluded": {
-        "san-marco-1500-san-geminiano": "church site, kept clear of houses",
-        "san-marco-1500-san-geminiano-tower": "church site, kept clear of houses",
+        "san-marco-1500-ospizio-orseolo": "hospice founded in 976–978, kept clear of houses; its c. 1200 footprint is not established",
+        "san-marco-1500-san-geminiano": "church rebuilt in 1173, kept clear of houses",
+        "san-marco-1500-san-geminiano-tower": "church tower, kept clear of houses",
         "san-marco-granaio-terranova-1": "granary, decided in 1341; the island is an open plot",
         "san-marco-granaio-terranova-2": "granary, decided in 1341; the island is an open plot",
         "san-marco-granaio-terranova-3": "granary, decided in 1341; the island is an open plot",
         "san-marco-granaio-terranova-4": "granary, decided in 1341; the island is an open plot"
       },
-      "lots": 50,
+      "lots": 45,
       "lotsByTrace": {
         "san-marco-1500-beccheria": 2,
-        "san-marco-1500-ospizio-orseolo": 5,
         "san-marco-1500-piazzetta-bread-shops": 8,
         "san-marco-1500-piazzetta-hostelries": 8,
         "san-marco-1500-procurators-range": 17,
@@ -253,16 +253,16 @@
       },
       "openPlots": 1,
       "roofs": {
-        "clay-roof-tile": 18,
-        "shingle": 32
+        "clay-roof-tile": 15,
+        "shingle": 30
       },
       "storeys": {
-        "1": 37,
-        "2": 13
+        "1": 34,
+        "2": 11
       },
       "walls": {
-        "altinella-brick": 17,
-        "timber": 33
+        "altinella-brick": 15,
+        "timber": 30
       }
     },
     "removedM2": {
@@ -312,7 +312,7 @@
       "rio-de-la-maddalena-fill": 534,
       "santa-lucia-church": 5032
     },
-    "roofUnits": 8828
+    "roofUnits": 8823
   },
   "c1346": {
     "absorbed": {

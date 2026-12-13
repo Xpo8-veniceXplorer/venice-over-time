@@ -213,7 +213,7 @@ test('storeys stay in the research range for each setting and never exceed the 1
   }
 })
 
-test('c. 1200 builds lots on the lost buildings round the Piazza, keeps Terranova open and San Geminiano clear', () => {
+test('c. 1200 builds lots on the lost buildings round the Piazza, keeps Terranova open and San Geminiano and the hospice clear', () => {
   const lost = JSON.parse(readFileSync(new URL('../research/data/period-city/san-marco-lost-buildings.json', import.meta.url)))
   const trace = id => shapes(lost.features.find(({ properties }) => properties.id === id).geometry)
   const houses = units('c1200').map(({ geometry, properties }) => ({ properties, polygon: shapes(geometry) }))
@@ -231,32 +231,35 @@ test('c. 1200 builds lots on the lost buildings round the Piazza, keeps Terranov
     }
     return built / inside
   }
-  const ranges = ['san-marco-1500-procurators-range', 'san-marco-1500-ospizio-orseolo', 'san-marco-1500-west-wing-north',
-    'san-marco-1500-west-wing-south', 'san-marco-1500-piazzetta-hostelries', 'san-marco-1500-piazzetta-bread-shops',
-    'san-marco-1500-beccheria', 'san-marco-1500-zecca']
+  const ranges = ['san-marco-1500-procurators-range', 'san-marco-1500-west-wing-north', 'san-marco-1500-west-wing-south',
+    'san-marco-1500-piazzetta-hostelries', 'san-marco-1500-piazzetta-bread-shops', 'san-marco-1500-beccheria', 'san-marco-1500-zecca']
   for (const id of ranges) {
     assert.ok(lots.some(({ properties }) => properties.trace === id), `${id}: lots`)
     assert.ok(covered(trace(id)) > 0.6, `${id}: ${(covered(trace(id)) * 100).toFixed(0)}% built`)
   }
-  // The lots have the frontage of Dorigo's small plots, at most 30 Roman feet.
+  // A count check: the traces are cut into lots, not kept whole.
   assert.ok(lots.length >= ranges.length * 2, `${lots.length} lots`)
-  // The granaries were decided in 1341, and a church is not a house.
+  // The granaries were decided in 1341, and neither a church nor the hospice founded in 976–978 is a house.
   const granaries = [1, 2, 3, 4].map(n => `san-marco-granaio-terranova-${n}`)
-  for (const id of [...granaries, 'san-marco-1500-san-geminiano', 'san-marco-1500-san-geminiano-tower']) {
+  for (const id of [...granaries, 'san-marco-1500-san-geminiano', 'san-marco-1500-san-geminiano-tower', 'san-marco-1500-ospizio-orseolo']) {
     assert.ok(covered(trace(id)) < 0.02, `${id}: ${(covered(trace(id)) * 100).toFixed(0)}% built`)
   }
   const island = parts('c1200').find(({ properties }) => properties.id === 'c1200-san-marco-terranova-island')
   assert.equal(island?.properties.kind, 'open-plot')
   for (const id of granaries) assert.ok(depth(metric(centroid(polygonsOf(lost.features.find(({ properties }) => properties.id === id).geometry)[0][0])),
     shapes(island.geometry)) > 0, `${id}: on the open island`)
-  // The record says where the lot comes from and why the island is open.
+  // The records say where the lot comes from and why the island is open, and the island's own footprint.
   const blocks = prepareEarlyBlocks(collections.c1200)
   for (const locale of ['en', 'it']) {
     const edition = editions(locale).find(({ id }) => id === 'c1200')
     const card = earlyBlockCard(lots[0].properties.id, edition, locale)
     assert.ok(card.includes(blocks.profiles.piazza.label[locale]) && card.includes('di Lenardo'), locale)
-    assert.ok(card.includes(`href="${blocks.sources['dilenardo-2025'].url}"`), locale)
-    assert.ok(earlyBlockCard(island.properties.id, edition, locale).includes('1341'), locale)
+    for (const key of ['dilenardo-2025', 'marciana-zones']) assert.ok(card.includes(`href="${blocks.sources[key].url}"`), `${locale}: ${key}`)
+    assert.match(card, locale === 'en' ? /Drawn on the lost buildings traced for 1500: san-marco-1500-/ : /Disegnato sugli edifici scomparsi ricalcati per il 1500: san-marco-1500-/)
+    const islandCard = earlyBlockCard(island.properties.id, edition, locale)
+    assert.ok(islandCard.includes('1341'), locale)
+    assert.match(islandCard, locale === 'en' ? /not divided into lots/ : /non è diviso in lotti minori/)
+    assert.doesNotMatch(islandCard, locale === 'en' ? /cut across its long axis/ : /diviso trasversalmente/)
   }
   // c. 1346 keeps its own reading of the Piazza.
   assert.ok(!parts('c1346').some(({ properties }) => properties.setting === 'piazza'))
